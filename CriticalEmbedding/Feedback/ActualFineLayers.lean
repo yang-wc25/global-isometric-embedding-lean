@@ -563,17 +563,14 @@ theorem OriginalTerminalTemplates.registered_actual_tail [DecidableEq L]
     exact (registered_iterate_density_threshold P.beta_pos p fees).choose_spec
       site.amplitude site.positive (under.trans (min_le_right _ _))
 
-  have low : 1 ≤ orderCap := by omega
-  have floor (i : ↥part.labels) :=
-    RegisteredFailedStage.registered_center_jets_with_prices (aux:=aux) failed smooth hμ hμ₁ P geometry phase wave
-      (prices.prices failed.stage).2.1 source 0 low (owner i.val) (part.equation rooms i).domain
-      (part.equation rooms i).openDomain
-      (fun z hz => (rooms i.val).normal.inside ((rooms i.val).packet.inDomain ((rooms i.val).subset hz)))
-      (seen i.val)
-
-  obtain ⟨np,prim,masked⟩ := part.registered_gauge_masked_grid rooms
-    (fun i => right bank (rooms i.val) (trace i.val)) order p scalar step atoms P band v
-    (narrow.trans within) bumps cut rate value rp early weightL α ha admitted (fun i => (floor i).1)
+  obtain ⟨np,prim,masked,_⟩ := RegisteredFailedStage.registered_masked_strain_purchase
+    (aux:=aux) (h:=qFrame) (tensor:=j₀) (metric:=met) (H:=fun o => momentCore o) (r:=rad)
+    (laws:=fun o => nativeRadialLaws (ordinaryLaw o))
+    (body:=fun o => nativeRadialBodies (ordinaryBody o))
+    failed smooth hμ hμ₁ P geometry phase wave (prices.prices failed.stage).2.1
+    source (registeredIntegralDepth n q last trunc) (highBudget.trans grade) band (own:=owner)
+    rooms part seen widthEq order p scalar step atoms v (narrow.trans within) bumps cut rate value rp
+    early rightFee ha (fun i => right bank (rooms i.val) (trace i.val)) admitted
   refine ⟨prim,masked,?_⟩
   intro seed charge ticket I₀ loc c strength row den response term bill
   have iter := (buy bank failed smooth hμ hμ₁ P phase wave prices (orderCap:=orderCap) (aux:=aux)

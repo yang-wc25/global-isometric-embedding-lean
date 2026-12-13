@@ -953,6 +953,90 @@ theorem registered_elected_degree_covers (ids : ℕ → ℕ → Finset (ℕ × �
 #print axioms registered_stage_demand_ge
 #print axioms registered_elected_degree_covers
 
+/-- Both Hermite tables and the direct real and imaginary sums use the
+same input rectangle. At each step the spare annular moments are still
+available at the preceding order, even if a smaller output is read. -/
+theorem registered_primary_hermite_inputs
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ) :
+    let extra := registeredPrimarySectionSlots ids
+    let grade := fun i => registeredPrimaryOrder ids extra N J (ℓ+1-i)
+    let rect := registeredPrimaryRectangles ids N J ℓ
+    ∀ i : Fin (ℓ+1), ∀ m ≤ grade (i.val+1),
+      m+1 ≤ grade i.val ∧
+      (∀ p ∈ Finset.Iic (m+2,m+1) ∪ Finset.Iic (m+1,m+2),
+        ids p.1 p.2 ⊆ rect i ∧
+        (ids p.1 p.2).sup Prod.fst + N ≤ grade i.val ∧
+        (ids p.1 p.2).sup Prod.snd ≤ grade i.val ∧
+        ∀ z ∈ ids p.1 p.2, z.1 + N ≤ grade i.val ∧ z.2 ≤ grade i.val) ∧
+      (∀ w ≤ m, ∀ l ∈ Finset.range (m+2),
+        (w,l) ∈ rect i ∧ w+N ≤ grade i.val ∧ l ≤ grade i.val) := by
+  intro extra grade rect i m hm
+  obtain ⟨_,eq,mom,der,_⟩ := (registered_primary_rectangles_fit ids N J ℓ).2 i
+  change rect i = registeredPrimaryRequest ids extra (grade (i.val+1)) at eq
+  have bound (z : ℕ × ℕ) (hz : z ∈ rect i) :
+      z.1 + N ≤ grade i.val ∧ z.2 ≤ grade i.val :=
+    ⟨(Nat.add_le_add_right (Finset.le_sup (f:=Prod.fst) hz) N).trans mom,
+     (Finset.le_sup (f:=Prod.snd) hz).trans der⟩
+  have direct (w l : ℕ) (hw : w ≤ m) (hl : l ≤ m+1) : (w,l) ∈ rect i := by
+    rw [eq]
+    exact Finset.mem_union_right _ (Finset.mem_Iic.mpr
+      ⟨hw.trans hm,hl.trans (Nat.add_le_add_right hm 1)⟩)
+  refine ⟨(bound (m,m+1) (direct _ _ le_rfl le_rfl)).2,?_,?_⟩
+  · intro p hp
+    have sub : ids p.1 p.2 ⊆ rect i := by
+      rw [eq]
+      intro z hz
+      refine Finset.mem_union_left _ ?_
+      rcases Finset.mem_union.mp hp with left | right
+      · refine Finset.mem_union_left _ ?_
+        exact Finset.mem_biUnion.mpr ⟨p,Finset.mem_Iic.mpr
+          ((Finset.mem_Iic.mp left).trans
+            ⟨Nat.add_le_add_right hm 2,Nat.add_le_add_right hm 1⟩),hz⟩
+      · refine Finset.mem_union_right _ ?_
+        exact Finset.mem_biUnion.mpr ⟨p,Finset.mem_Iic.mpr
+          ((Finset.mem_Iic.mp right).trans
+            ⟨Nat.add_le_add_right hm 1,Nat.add_le_add_right hm 2⟩),hz⟩
+    refine ⟨sub,?_,?_,fun z hz => bound z (sub hz)⟩
+    · have h : (ids p.1 p.2).sup Prod.fst ≤ (rect i).sup Prod.fst := Finset.sup_mono sub
+      exact (Nat.add_le_add_right h N).trans mom
+    · have h : (ids p.1 p.2).sup Prod.snd ≤ (rect i).sup Prod.snd := Finset.sup_mono sub
+      exact h.trans der
+  · intro w hw l hl
+    have mem := direct w l hw (Nat.le_of_lt_succ (Finset.mem_range.mp hl))
+    exact ⟨mem,bound (w,l) mem⟩
+
+#print axioms registered_primary_hermite_inputs
+
+/-- The profile at step i uses the order after reading its source.
+The infinite sequence stabilizes at the final order. This supplies
+the extra derivative of the cutoff at every index of primary_series. -/
+theorem registered_primary_profile_orders
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ) :
+    let extra := registeredPrimarySectionSlots ids
+    let need := registeredPrimaryOrder ids extra N J (ℓ+1)
+    let profile := fun i => registeredPrimaryOrder ids extra N J (ℓ-i)
+    profile ℓ = J ∧ (∀ i, J ≤ profile i ∧ profile i+1 ≤ need) ∧
+      ∀ (i : ℕ) (hi : i < ℓ),
+        let following := registeredPrimaryRectangles ids N J ℓ ⟨i+1,Nat.succ_lt_succ hi⟩
+        following.sup Prod.fst+N ≤ profile i ∧ following.sup Prod.snd ≤ profile i := by
+  intro extra need profile
+  have orders := registered_primary_orders ids extra N J ℓ
+  have top : profile 0+1 ≤ need := by
+    simpa only [profile,need,Nat.sub_zero,Nat.add_sub_cancel] using
+      ((registered_primary_orders ids extra N J (ℓ+1)).2.2 0 (Nat.succ_pos ℓ)).2.2.2
+  refine ⟨orders.1,?_,?_⟩
+  · intro i
+    have sub := registered_primary_orders ids extra N J (ℓ-i)
+    exact ⟨sub.1.ge.trans (sub.2.1 (ℓ-i)),
+      (Nat.add_le_add_right (orders.2.1 i) 1).trans top⟩
+  · intro i hi following
+    have fit := (registered_primary_rectangles_fit ids N J ℓ).2 ⟨i+1,Nat.succ_lt_succ hi⟩
+    have h : registeredPrimaryOrder ids extra N J (ℓ+1-(i+1)) = profile i := by
+      rw [show ℓ+1-(i+1) = ℓ-i by omega]
+    exact ⟨fit.2.2.1.trans h.le,fit.2.2.2.1.trans h.le⟩
+
+#print axioms registered_primary_profile_orders
+
 def registeredPrimaryDirect {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (w J : ℕ) (u v : SchwartzMap X (StrongDual ℝ K)) : ℝ :=
   (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l v) +
@@ -988,6 +1072,103 @@ theorem registered_primary_rect_inputs {K : Type*} [NormedAddCommGroup K] [Norme
   exact (add_le_add (direct w hw v right) (direct w hw u left)).trans_eq (by ring)
 
 #print axioms registered_primary_rect_inputs
+
+set_option maxHeartbeats 6400000 in
+theorem registered_primary_weighted_step_price {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (R : ℝ) (N : ℕ) (rp : 0 < R) (J w : ℕ) (d width gate : Pos) (s C T shift cG G₀ price gap : ℝ)
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ))
+    (input : Fin 2 → SchwartzMap X ℂ) (u v : SchwartzMap X (StrongDual ℝ K))
+    (Ksec Kact h₀ η E «D» P sectionFee : ℝ)
+    (ns : 0 ≤ Ksec) (na : 0 ≤ Kact) (hp : 0 < h₀) (nn : 0 ≤ sectionFee) :
+    let g := registeredMomentGate gate R N rp
+    let cost := fun a b => registeredKernelFee j ξ β J d width g s C T shift cG G₀ a price gap b
+    let size := registeredGainSize input (registeredGainSlots ids J)
+    let action := Kact*h₀^(-η)*registeredGainSize input (extra J)
+    let direct := registeredPrimaryDirect w J u v
+    sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * (direct +
+      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action) →
+    (size ≤ E*P ∧ registeredGainSize input (extra J) ≤ E*P ∧ direct ≤ «D»*P) →
+    registeredWeightedKernelFee R N j ξ β J d width gate s C T shift cG G₀ sectionFee price gap size ≤
+      registeredGainStep cost J Ksec Kact h₀ η E «D» * P := by
+  intro g cost size action direct sectionBound rows
+  have pos : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have limit : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * («D» +
+      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E)) * P := by
+    have cap := mul_le_mul_of_nonneg_left rows.2.1
+      (show 0 ≤ Kact*h₀^(-η) by positivity)
+    apply sectionBound.trans
+    refine (mul_le_mul_of_nonneg_left (add_le_add rows.2.2
+      (mul_le_mul_of_nonneg_left cap (by positivity :
+        0 ≤ ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)))) (by positivity :
+        0 ≤ |(2:ℝ)|⁻¹*Ksec)).trans_eq ?_
+    ring
+  apply (registered_weighted_kernel_upper R N rp j ξ β J d width gate s C T shift cG G₀
+    price gap sectionFee size nn pos).trans
+  exact (add_le_add (mul_le_mul_of_nonneg_left limit (le_max_left _ _))
+    (mul_le_mul_of_nonneg_left rows.1 (le_max_left _ _))).trans_eq
+      (by unfold registeredGainStep; ring)
+
+#print axioms registered_primary_weighted_step_price
+
+set_option maxHeartbeats 12500000 in
+/-- Sum the actual weighted charges of the requested next rectangle.
+One reading of the current Hermite rectangle pays the two scalar slots,
+the action and the complementary sums at every weight in the next one. -/
+theorem registered_primary_weighted_rectangle {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (R : ℝ) (N : ℕ) (rp : 0 < R) (J : ℕ) (d width gate : Pos) (s C T shift cG G₀ price gap : ℝ)
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (input : Fin 2 → SchwartzMap X ℂ)
+    (u v : SchwartzMap X (StrongDual ℝ K)) (A : Fin 2 → ℝ) (B D₀ Ksec Kact h₀ η P : ℝ)
+    (sectionFee : ℕ → ℝ) (rect : Finset (ℕ × ℕ))
+    (ns : 0 ≤ Ksec) (na : 0 ≤ Kact) (hp : 0 < h₀) (np : 0 ≤ P)
+    (nb : 0 ≤ B) (nd : 0 ≤ D₀) (nn : ∀ i, 0 ≤ A i)
+    (moments : rect.sup Prod.fst+N ≤ J) (orders : rect.sup Prod.snd ≤ J) :
+    let extra := registeredPrimarySectionSlots ids
+    let request := registeredPrimaryRequest ids extra J
+    let p := schwartzSeminormFamily ℂ X ℂ
+    let q := schwartzSeminormFamily ℝ X (StrongDual ℝ K)
+    let g := registeredMomentGate gate R N rp
+    let cost := fun a b => registeredKernelFee j ξ β J d width g s C T shift cG G₀ a price gap b
+    let E := ∑ i, A i
+    let «D» := ((J+2:ℕ):ℝ)*(D₀+B)
+    let size := registeredGainSize input (registeredGainSlots ids J)
+    let action := Kact*h₀^(-η)*registeredGainSize input (extra J)
+    let charge := fun w => registeredWeightedKernelFee R N j ξ β J d width gate s C T shift cG G₀
+      (sectionFee w) price gap size
+    (∀ i, (request.sup p) (input i) ≤ A i*P) → (request.sup q) u ≤ B*P →
+    (request.sup q) v ≤ D₀*P →
+    (∀ w ≤ J, 0 ≤ sectionFee w ∧ sectionFee w ≤ |(2:ℝ)|⁻¹*Ksec *
+      (registeredPrimaryDirect w J u v + ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action)) →
+    (∀ r ∈ rect, r.1+N ≤ J ∧ r.2 ≤ J) ∧
+    (∑ r ∈ rect, max 0 (charge r.1)) ≤
+      ((rect.card:ℝ)*registeredGainStep cost J Ksec Kact h₀ η E «D»)*P := by
+  intro extra request p q g cost E «D» size action charge slots realPart imagPart fee
+  have inputs := registered_primary_rect_inputs ids extra J input u v A B D₀ P slots realPart imagPart
+  have fit (r : ℕ × ℕ) (hr : r ∈ rect) : r.1+N ≤ J ∧ r.2 ≤ J :=
+    ⟨(Nat.add_le_add_right (Finset.le_sup (f:=Prod.fst) hr) N).trans moments,
+     (Finset.le_sup (f:=Prod.snd) hr).trans orders⟩
+  have e : 0 ≤ E := Finset.sum_nonneg fun i _ => nn i
+  have nz : 0 ≤ «D» := by unfold «D»; positivity
+  have pos : 0 ≤ registeredGainStep cost J Ksec Kact h₀ η E «D» := by
+    unfold registeredGainStep
+    have x : 0 ≤ max 0 (cost 1 0) := le_max_left _ _
+    have y : 0 ≤ max 0 (cost 0 1) := le_max_left _ _
+    positivity
+  refine ⟨fit,?_⟩
+  calc
+    _ ≤ ∑ _r ∈ rect, registeredGainStep cost J Ksec Kact h₀ η E «D» * P := by
+      apply Finset.sum_le_sum
+      intro r hr
+      have hw : r.1 ≤ J := (Nat.le_add_right _ _).trans (fit r hr).1
+      exact max_le (mul_nonneg pos np)
+        (registered_primary_weighted_step_price j ξ β R N rp J r.1 d width gate s C T shift cG G₀
+          price gap ids extra input u v Ksec Kact h₀ η E «D» P (sectionFee r.1)
+          ns na hp (fee r.1 hw).1 (fee r.1 hw).2
+          ⟨inputs.1,inputs.2.1,inputs.2.2 r.1 hw⟩)
+    _ = _ := by rw [Finset.sum_const,nsmul_eq_mul,mul_assoc]
+
+#print axioms registered_primary_weighted_rectangle
 
 open CriticalEmbedding.NewBatch08
 

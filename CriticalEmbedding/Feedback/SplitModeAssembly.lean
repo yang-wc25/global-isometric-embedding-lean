@@ -444,7 +444,7 @@ theorem secondary_cell_words (L : Site) (U W B C : Weight) (i : Fin 3)
       (fun l ↦ l ∈ integerPrimaryWords p 3)
       (mixed V Z (old₂ V paid) left y hy) (mixed W H new₂ right y hy)
 
-private theorem secondary_palette_at (L : Site) {U W : Weight}
+theorem secondary_palette_at (L : Site) {U W : Weight}
     (P : MixedPrimaryCover L U) (Q : MixedPrimaryCover L W) (b : «ι») (z : X)
     (hz : z ∈ (L.chart b).target) :
     ∃ O : Set X, IsOpen O ∧ O ⊆ (L.chart b).target ∧ z ∈ O ∧

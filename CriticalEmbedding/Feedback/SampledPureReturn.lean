@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
-import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Endpoint.NativeOriginalCubature
 
 noncomputable section

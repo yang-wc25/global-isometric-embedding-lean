@@ -905,6 +905,58 @@ theorem exists_registered_native_plateau_prices (n N : ℕ) :
   simpa only [mul_pow,Real.sq_sqrt (Nat.cast_nonneg n)] using sum
 
 #print axioms exists_registered_ball_plateau_prices
+
+theorem exists_registered_double_plateau_prices (n N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (c : CriticalEmbedding.E n) (b : Pos),
+      ∃ χ : CriticalEmbedding.E n → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
+        tsupport χ ⊆ Metric.ball c (2*(b:ℝ)) ∧
+        (∀ z ∈ Metric.closedBall c ((7/4:ℝ)*(b:ℝ)), χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+        ForcingJet N b univ univ χ C := by
+  let r := (7/4:ℝ)
+  have inside : Metric.closedBall (0 : CriticalEmbedding.E n) r ⊆ Metric.ball 0 ((2:ℝ)) := by
+    intro z hz
+    exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hz).trans_lt (by unfold r; norm_num))
+  obtain ⟨f,V,reg,cc,supp,_,op,sub,flat⟩ :=
+    Smoothing.exists_buffer_cutoff (isCompact_closedBall (0 : CriticalEmbedding.E n) r)
+      Metric.isOpen_ball inside
+  obtain ⟨C,paid⟩ := registered_plateau_rescaling N f reg cc
+  refine ⟨C,?_⟩
+  intro c b
+  let x₀ := -((b:ℝ)⁻¹ • c)
+  let read := fun z : CriticalEmbedding.E n ↦ x₀+(b:ℝ)⁻¹ • z
+  let χ := fun z ↦ f (read z)
+  have smooth : ContDiff ℝ ∞ read := contDiff_const.add (contDiff_id.const_smul _)
+  have radial (z : CriticalEmbedding.E n) : dist (read z) 0 = dist z c / (b:ℝ) := by
+    have eq : read z = (b:ℝ)⁻¹ • (z-c) := by
+      dsimp only [read,x₀]
+      rw [smul_sub]
+      abel
+    rw [dist_zero_right,eq,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos b.property,
+      inv_mul_eq_div,← dist_eq_norm]
+  have closed : tsupport χ ⊆ read ⁻¹' tsupport f := by
+    refine closure_minimal ?_ ((isClosed_tsupport f).preimage smooth.continuous)
+    intro z hz
+    change read z ∈ tsupport f
+    exact subset_tsupport f hz
+  have placed : tsupport χ ⊆ Metric.ball c (2*(b:ℝ)) := by
+    intro z hz
+    have active : read z ∈ tsupport f := closed hz
+    have withinBall : dist (read z) 0 < (2:ℝ) := Metric.mem_ball.mp (supp active)
+    rw [radial] at withinBall
+    exact Metric.mem_ball.mpr ((div_lt_iff₀ b.property).mp withinBall)
+  have compact : IsCompact (tsupport χ) :=
+    (isCompact_closedBall c (2*(b:ℝ))).of_isClosed_subset
+      (isClosed_tsupport χ) (fun _ hz ↦ Metric.mem_closedBall.mpr (Metric.mem_ball.mp (placed hz)).le)
+  refine ⟨χ,reg.comp smooth,compact,placed,?_,paid x₀ b⟩
+  intro z hz
+  have core : read z ∈ Metric.closedBall (0 : CriticalEmbedding.E n) r := by
+    apply Metric.mem_closedBall.mpr
+    rw [radial]
+    exact (div_le_iff₀ b.property).mpr (Metric.mem_closedBall.mp hz)
+  exact (flat.eventuallyEq_of_mem (op.mem_nhds (sub core))).comp_tendsto
+    (smooth.continuous.continuousAt : ContinuousAt read z)
+
+#print axioms exists_registered_double_plateau_prices
 #print axioms exists_registered_native_plateau_prices
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end

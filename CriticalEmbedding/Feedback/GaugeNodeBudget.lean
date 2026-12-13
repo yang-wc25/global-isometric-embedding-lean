@@ -100,7 +100,7 @@ private theorem registered_gauge_node_choice {site : Site}
 
 /-- Reserve the spatial coordinate on the true support in offset variables,
 including the cutoff boundary. -/
-private theorem registered_node_offset {n : ℕ}
+theorem registered_node_offset {n : ℕ}
     (z : CriticalEmbedding.E n) (d : Pos) (τ : ℝ) (hp : 0 < τ) (one : τ ≤ 1)
     (χ : CriticalEmbedding.E n → ℝ) (inside : tsupport χ ⊆ Metric.closedBall 0 2)
     (V : Set (CriticalEmbedding.E n)) (cp : IsCompact V)
@@ -389,7 +389,7 @@ theorem registered_node_native_jet {site : Site} (T U : FixedGaussianMaterial si
 
 #print axioms registered_node_native_jet
 
-private theorem registered_node_lift {ξ b : StrongDual ℝ X} {price α value R₀ : ℝ}
+theorem registered_node_lift {ξ b : StrongDual ℝ X} {price α value R₀ : ℝ}
     (ha : 0 < α) (freq : ‖ξ‖ ≤ value) (size : ‖b‖ ≤ R₀) (lift : StrongDual ℝ X → Y)
     (paid : ∀ v, ‖lift v‖ ≤ |price| * (‖v‖/α)) :
     let P := |price| * (R₀/α)
@@ -864,301 +864,80 @@ theorem ReachedGaussianPartition.registered_gauge_masked_grid {K : ℝ}
 
 #print axioms ReachedGaussianPartition.registered_gauge_masked_grid
 
-section RegisteredActualProfiles
-open Metric
+/-- The origin belongs to the set of charges, even on an empty window. -/
+theorem registered_window_cost_nonneg {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (m : ℕ) (δ : Pos) (Z : Set X) (f : X → V) :
+    0 ≤ registeredWindowCost m δ Z f := by
+  unfold registeredWindowCost
+  exact Real.sSup_nonneg' ⟨0,Set.mem_insert _ _,le_rfl⟩
 
-def registeredReturnTariff (k : ℕ) (A value P : ℝ) : ℝ :=
-  let B := value+P+value*P*2
-  2^(k+1)*A*B + 2^(k+1)*A*B
+#print axioms registered_window_cost_nonneg
 
-set_option maxHeartbeats 15000000 in
-private theorem registered_return_profile_pair {value P A : ℝ}
-    (U : FixedGaussianMaterial site) (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (z : X) (d : Pos) (χ : X → ℝ) (center : U.center = z)
-    (width : U.width = d) (cut : U.cutoff = χ)
-    (C₀ C₁ : Y) (L₀ L₁ : X →L[ℝ] Y)
-    (n₀ : ‖m.realCoeff 0‖ ≤ value) (n₁ : ‖m.imagCoeff 0‖ ≤ value)
-    (p₀ : ‖C₀‖ ≤ P) (p₁ : ‖C₁‖ ≤ P) (l₀ : ‖L₀‖ ≤ value*P) (l₁ : ‖L₁‖ ≤ value*P)
-    (small : (d:ℝ) ≤ 1) (Z : Set X) (k : ℕ)
-    (coord : ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (fun y : X => (d:ℝ) • y) 2)
-    (sig : ∀ b, ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (registeredGaugeSignal m χ b) A) :
-    let c := registeredGroundCarrier m χ 1 d z false
-    let s := registeredGroundCarrier m χ 1 d z true
-    let V := fun g f => registeredGaugeField g f z ((d:ℝ)^2)
-      (m.realCoeff 0) (m.imagCoeff 0) C₀ C₁ L₀ L₁
-    U.nativeReal = V c s → U.nativeImag = V s (-c) →
-    ∃ f g : X → Y,
-      U.nativeReal = GaussianPrimary.realPosition m.frequency f g z d ∧
-      U.nativeImag = GaussianPrimary.imagPosition m.frequency f g z d ∧
-      ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (fun y => GaussianPrimary.envelope y • f y)
-        (registeredReturnTariff k A value P) ∧
-      ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (fun y => GaussianPrimary.envelope y • g y)
-        (registeredReturnTariff k A value P) := by
-  intro c s V re im
-  let H := { U with frequency := m.frequency }
-  obtain ⟨B,_,ctr,wd,fr,co,_,br,bi⟩ := registered_gauge_material H m rfl C₀ C₁ L₀ L₁
-  have ctr' : B.center = z := ctr.trans center
-  have wd' : B.width = d := wd.trans width
-  have co' : B.cutoff = χ := co.trans cut
-  obtain ⟨r,i⟩ := registered_gauge_profiles B m fr C₀ C₁ L₀ L₁
-    (by simpa only [ctr,wd,co] using br) (by simpa only [ctr,wd,co] using bi)
-  change B.frequency = m.frequency at fr
-  simp only [H,center,width,cut] at br bi
-  simp only [wd',co'] at r i
-  refine ⟨B.realShape,B.imagShape,?_,?_,?_,?_⟩
-  · have eq : U.nativeReal = B.nativeReal := re.trans br.symm
-    rw [eq,FixedGaussianMaterial.nativeReal,fr,ctr',wd']
-  · have eq : U.nativeImag = B.nativeImag := im.trans bi.symm
-    rw [eq,FixedGaussianMaterial.nativeImag,fr,ctr',wd']
-  all_goals
-    have ds : (d:ℝ)^2 ≤ 1 := pow_le_one₀ d.property.le small
-    have nr : ‖m.realCoeff 0+(d:ℝ)^2 • C₁‖ ≤ value+P := by
-      refine (norm_add_le _ _).trans (add_le_add n₀ ?_)
-      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
-      exact (mul_le_of_le_one_left (norm_nonneg _) ds).trans p₁
-    have ni : ‖m.imagCoeff 0-(d:ℝ)^2 • C₀‖ ≤ value+P := by
-      refine (norm_sub_le _ _).trans (add_le_add n₁ ?_)
-      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
-      exact (mul_le_of_le_one_left (norm_nonneg _) ds).trans p₀
-    have pr := (ForcingJet.sub isOpen_univ (subset_univ Z)
-      (ForcingJet.const (m.realCoeff 0+(d:ℝ)^2 • C₁))
-      (ForcingJet.linear isOpen_univ (subset_univ Z) L₀ coord)).increase
-        (add_le_add nr (mul_le_mul_of_nonneg_right l₀ (by norm_num : (0:ℝ) ≤ 2)))
-    have pi₁ := (ForcingJet.sub isOpen_univ (subset_univ Z)
-      (ForcingJet.const (m.imagCoeff 0-(d:ℝ)^2 • C₀))
-      (ForcingJet.linear isOpen_univ (subset_univ Z) L₁ coord)).increase
-        (add_le_add ni (mul_le_mul_of_nonneg_right l₁ (by norm_num : (0:ℝ) ≤ 2)))
-  · change ForcingJet _ _ _ _ (registeredCoreProfile B false) _
-    rw [r]
-    exact ForcingJet.sub isOpen_univ (subset_univ Z)
-      (ForcingJet.product isOpen_univ (subset_univ Z) (sig false) pr)
-      (ForcingJet.product isOpen_univ (subset_univ Z) (sig true) pi₁)
-  · change ForcingJet _ _ _ _ (registeredCoreProfile B true) _
-    rw [i]
-    exact ForcingJet.add isOpen_univ (subset_univ Z)
-      (ForcingJet.product isOpen_univ (subset_univ Z) (sig true) pr)
-      (ForcingJet.product isOpen_univ (subset_univ Z) (sig false) pi₁)
+/-- The two Taylor remainders and the carrier amplitudes are charged at
+different widths. This coefficient is independent of both widths. -/
+def registeredGaugeTailPrice (N : ℕ) (B₁ B₂ C : ℝ)
+    (A B C₀ C₁ : Y) (L₀ L₁ : X →L[ℝ] Y) : ℝ :=
+  ((2:ℝ)^N)^2*C*(B₂*(‖A‖+‖B‖)+B₁*(‖C₀‖+‖C₁‖+2*(‖L₀‖+‖L₁‖)))
 
+set_option maxHeartbeats 2800000 in
+/-- The fast derivative removes one carrier width. One reference
+increment is then paired with a first-order motion, the other with
+the bounded leading term. Both give the square of the support radius. -/
+theorem registered_gauge_tail_cost_le (N : ℕ) (δ : Pos)
+    (ρ r R₁ R₂ «D» E B₁ B₂ C : ℝ)
+    (A B C₀ C₁ : Y) (L₀ L₁ : X →L[ℝ] Y) (u v : X)
+    (wide : (δ:ℝ) ≤ ρ) (hr : 0 ≤ r) (h₁ : 0 ≤ R₁) (h₂ : 0 ≤ R₂)
+    (hd : 0 ≤ «D») (he : 0 ≤ E) (coord : r ≤ ρ)
+    (first : R₁ ≤ ρ*B₁) (second : R₂ ≤ ρ^2*B₂)
+    (cosine : «D» ≤ (δ:ℝ)*C) (sine : E ≤ (δ:ℝ)*C) :
+    registeredGaugeTailCost N δ r R₁ R₂ «D» E A B C₀ C₁ L₀ L₁ u v ≤
+      ρ^2 * registeredGaugeTailPrice N B₁ B₂ C A B C₀ C₁ L₀ L₁ * ‖u‖ * ‖v‖ := by
+  have hp : 0 < (δ:ℝ) := δ.property
+  have hρ := hp.le.trans wide
+  have dc : «D»/(δ:ℝ) ≤ C := (div_le_iff₀ hp).mpr (cosine.trans_eq (mul_comm _ _))
+  have ds : E/(δ:ℝ) ≤ C := (div_le_iff₀ hp).mpr (sine.trans_eq (mul_comm _ _))
+  have hc : 0 ≤ C := (div_nonneg hd hp.le).trans dc
+  have radius := mul_le_mul_of_nonneg_right wide hc
+  have hk : (0:ℝ) ≤ 2^N := by positivity
+  have p := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left dc (norm_nonneg u)) hk
+  have q := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ds (norm_nonneg u)) hk
+  have base := add_le_add (mul_le_mul_of_nonneg_right p (norm_nonneg A))
+    (mul_le_mul_of_nonneg_right q (norm_nonneg B))
+  have a : ‖(δ:ℝ) • C₁‖ ≤ ρ*‖C₁‖ := by
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos hp]
+    exact mul_le_mul_of_nonneg_right wide (norm_nonneg C₁)
+  have b : ‖(-(δ:ℝ)) • C₀‖ ≤ ρ*‖C₀‖ := by
+    rw [norm_smul,Real.norm_eq_abs,abs_neg,abs_of_pos hp]
+    exact mul_le_mul_of_nonneg_right wide (norm_nonneg C₀)
+  have posCost := mul_nonneg hk (mul_nonneg (norm_nonneg u) hc)
+  have posScale := mul_nonneg hk (mul_nonneg hρ hc)
+  have nnA := add_nonneg (norm_nonneg ((δ:ℝ) • C₁)) (mul_nonneg (norm_nonneg L₀) hr)
+  have nnB := add_nonneg (norm_nonneg ((-(δ:ℝ)) • C₀)) (mul_nonneg (norm_nonneg L₁) hr)
+  have x := mul_le_mul p (add_le_add a (mul_le_mul_of_nonneg_left coord (norm_nonneg L₀)))
+    nnA posCost
+  have y := mul_le_mul q (add_le_add b (mul_le_mul_of_nonneg_left coord (norm_nonneg L₁)))
+    nnB posCost
+  have z := mul_le_mul (mul_le_mul_of_nonneg_left (cosine.trans radius) hk)
+    (L₀.le_opNorm u) (norm_nonneg (L₀ u)) posScale
+  have t := mul_le_mul (mul_le_mul_of_nonneg_left (sine.trans radius) hk)
+    (L₁.le_opNorm u) (norm_nonneg (L₁ u)) posScale
+  have move := add_le_add (add_le_add (add_le_add x y) z) t
+  have r₂ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left second (norm_nonneg v)) hk
+  have r₁ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left first (norm_nonneg v)) hk
+  have nn₂ := mul_nonneg hk (mul_nonneg (norm_nonneg v) (h₂.trans second))
+  have nn₁ := mul_nonneg hk (mul_nonneg (norm_nonneg v) (h₁.trans first))
+  have np := mul_nonneg hk (mul_nonneg (norm_nonneg u) (div_nonneg hd hp.le))
+  have nq := mul_nonneg hk (mul_nonneg (norm_nonneg u) (div_nonneg he hp.le))
+  have nb := add_nonneg (mul_nonneg np (norm_nonneg A)) (mul_nonneg nq (norm_nonneg B))
+  have nm := add_nonneg (add_nonneg (add_nonneg (mul_nonneg np nnA) (mul_nonneg nq nnB))
+    (mul_nonneg (mul_nonneg hk hd) (norm_nonneg (L₀ u))))
+    (mul_nonneg (mul_nonneg hk he) (norm_nonneg (L₁ u)))
+  dsimp only [registeredGaugeTailCost]
+  refine (add_le_add (mul_le_mul r₂ base nb nn₂) (mul_le_mul r₁ move nm nn₁)).trans ?_
+  unfold registeredGaugeTailPrice
+  exact le_of_eq (by ring)
 
-set_option maxHeartbeats 45000000 in
-theorem ReachedGaussianPartition.registered_actual_profiles
-    (order k : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
-    (z : X) (hz : z ∈ (E₀.equation R i).domain)
-    (θ : (R i.val).packet.commonBody) (T U : FixedGaussianMaterial site)
-    (cut : (R i.val).ground.cut = physicalGroundCutoff n)
-    (rate value : ℝ) (positive : 0 < rate)
-    (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
-    {weight α K : ℝ} (ha : 0 < α) (right : (R i.val).packet.RightPrice K)
-    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
-      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α)
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
-    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
-    (w : Pos) (within : Real.sqrt (site.amplitude^x) ≤ (w:ℝ)) (bumps : E₀.PhysicalBumps R w) :
-    let d : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let τ := site.amplitude^par.β
-    let «D» := E₀.chargedGridBody R order par (x:=x) site.positive i a z
-    let Z := GaussianPrimary.offset z d '' «D»
-    let m := ((E₀.gaussian R order i).menu a).mark θ ((d:ℝ),z)
-    let fee := registeredReturnTariff k (registeredNodeSignalPrice site rate value positive (k+1))
-      value (K/α)
-    T.cutoff = (fun y => materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
-      (z+(d:ℝ) • y) * (R i.val).ground.cut (τ • y)) →
-    T.source = owner i.val → T.chart.symm '' T.body ⊆ tsupport (E₀.amplitude R i) →
-    E₀.RegisteredActualStrain R order i a z d θ T U →
-    U.source = owner i.val ∧ U.body ⊆ «D» ∧
-    ∃ f g : X → Y,
-      U.nativeReal = GaussianPrimary.realPosition m.frequency f g z d ∧
-      U.nativeImag = GaussianPrimary.imagPosition m.frequency f g z d ∧
-      ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (fun y => GaussianPrimary.envelope y • f y) fee ∧
-      ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (fun y => GaussianPrimary.envelope y • g y) fee := by
-  intro d τ «D» Z m fee masked home held strain
-  obtain ⟨src,ctr,wd,_,co,body,re,im,_⟩ := strain
-  have sub : U.body ⊆ «D» := by
-    intro y hy
-    refine ⟨?_,?_⟩
-    · have same : tsupport U.cutoff ⊆ tsupport (fun v => (R i.val).ground.cut (τ • v)) := by
-        rw [co,masked]
-        apply closure_mono
-        intro v hv
-        exact (mul_ne_zero_iff.mp hv).2
-      change y ∈ primaryCutoffBody U.cutoff U.center U.width at hy
-      rw [ctr,wd] at hy
-      exact (primaryCutoffBody_offset _ z d y).2 (same ((primaryCutoffBody_offset _ z d y).1 hy))
-    · have eq : T.chart = site.chart (owner i.val) := congrArg site.chart home
-      rw [eq] at held
-      exact held ⟨y,body ▸ hy,rfl⟩
-  refine ⟨src.trans home,sub,?_⟩
-  have tp : 0 < τ := Real.rpow_pos_of_pos site.positive _
-  have tone : τ ≤ 1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
-  have fine : (d:ℝ) ≤ τ := by
-    change Real.sqrt (site.amplitude^x) ≤ site.amplitude^par.β
-    rw [Real.sqrt_eq_rpow,← Real.rpow_mul site.positive.le]
-    apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-    rcases band with h | h <;> rw [h] <;> linarith only [par.fine_width,blockExponent_pos stage]
-  have small := fine.trans tone
-  let D₀ := primaryCutoffBody (fun y => (R i.val).ground.cut (τ • y)) z d
-  have cp : IsCompact D₀ := primaryCutoffBody_compact _
-    (by
-      have co : IsCompact (tsupport (fun y : X => (R i.val).ground.cut (τ • y))) := by
-        apply (isCompact_closedBall (0:X) (2/τ)).of_isClosed_subset (isClosed_tsupport _)
-        intro y hy
-        have live := (R i.val).ground.cutSupport
-          ((tsupport_comp_subset_preimage _ (continuous_const_smul τ)) hy)
-        rw [Metric.mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_pos tp,mul_comm] at live
-        rw [Metric.mem_closedBall,dist_zero_right]
-        exact (le_div_iff₀ tp).mpr live
-      exact co) z d
-  have coord : ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (fun y : X => (d:ℝ) • y) 2 := by
-    have id₀ := registered_node_offset z d τ tp tone (R i.val).ground.cut (R i.val).ground.cutSupport
-      D₀ cp Subset.rfl (k+1)
-    have into : «D» ⊆ D₀ := inter_subset_left
-    have id₁ := registered_trim_jet id₀ Subset.rfl (Set.image_mono into)
-    apply (ForcingJet.scale isOpen_univ (subset_univ Z) (d:ℝ) id₁).increase
-    rw [abs_of_pos d.property]
-    exact (mul_le_mul_of_nonneg_right fine (by positivity : 0 ≤ 2/τ)).trans_eq
-      (by rw [mul_comm,div_mul_cancel₀ _ tp.ne'])
-  have sig (b : Bool) : ForcingJet (k+1) ⟨1,one_pos⟩ univ Z (registeredGaugeSignal m T.cutoff b)
-      (registeredNodeSignalPrice site rate value positive (k+1)) := by
-    rw [masked]
-    exact E₀.registered_gauge_signal R order (k+1) i a cut rate value positive early d w small within
-      bumps site.smallScale τ ⟨tp.le,tone⟩ z hz θ Z b
-  let A := R i.val
-  let field := A.packet.original a
-  let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
-  let N := fun k => field.angular.realGround k pt
-  let ξ := m.frequency
-  let b := field.angular.right pt
-  let lift := registeredSlowColumn (site:=site) (owner i.val) z
-  let C := fun k => lift (b k)
-  let L₀ := registeredGaugeSlope ξ (b 0) (C 0) (lift ξ)
-  let L₁ := registeredGaugeSlope ξ (b 1) (C 1) (lift ξ)
-  have size : ‖(m.frequency,(m.damping,(m.chirp,(m.realCoeff 0,m.imagCoeff 0))))‖ ≤ value :=
-    ((R i.val).gaussian_mark_bounds (materialChartPart (site.chart (owner i.val)) (E₀.part i))
-      (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1 order rate value early a θ ⟨z,hz⟩ (d:ℝ)).2
-  simp only [Prod.norm_def,max_le_iff] at size
-  have paid : ∀ β, ‖lift β‖ ≤ |site.slope| * (‖β‖/α) :=
-    fun β => (registered_slow_column (site:=site) (owner i.val) z β ha floor).1
-  have uniform := E₀.registered_node_slope R i a z hz θ ha right
-  obtain ⟨v₀,h₀⟩ := registered_node_lift ha size.1 (le_max_left ‖b 0‖ ‖b 1‖) lift paid
-  obtain ⟨v₁,h₁⟩ := registered_node_lift ha size.1 (le_max_right ‖b 0‖ ‖b 1‖) lift paid
-  have hn := mul_le_mul_of_nonneg_left uniform ((norm_nonneg _).trans size.1)
-  have gate : A.ground.gate z = 1 := (A.ground.plateau z (subset_closure hz)).eq_of_nhds
-  have rc : m.realCoeff 0 = N 0 := by
-    change A.ground.gate z • N 0 = N 0
-    rw [gate,one_smul]
-  have ic : m.imagCoeff 0 = N 1 := by
-    change A.ground.gate z • N 1 = N 1
-    rw [gate,one_smul]
-  apply registered_return_profile_pair U m z d T.cutoff ctr wd co (C 0) (C 1) L₀ L₁
-    size.2.2.2.1 size.2.2.2.2 (v₀.trans uniform) (v₁.trans uniform) (h₀.trans hn) (h₁.trans hn)
-    small Z k coord sig
-  · try dsimp only
-    rw [rc,ic]
-    exact re
-  · try dsimp only
-    rw [rc,ic]
-    exact im
-
-#print axioms ReachedGaussianPartition.registered_actual_profiles
-end RegisteredActualProfiles
-
-/-- The original spacing pays the Jacobian and the original target jets
-pay the positive part of the strength. This leaves at most one 4096th
-of the block exponent, independently of the number of feedback stages. -/
-theorem ReachedGaussianPartition.registered_node_spacing
-    (i : ↥E₀.labels) (order p J : ℕ) (scalar : ℝ) (a : Fin (R i.val).packet.count)
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (step d w : Pos) (small : (d:ℝ) ≤ w) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
-    (z : X) (hz : z ∈ (E₀.equation R i).domain) (fees : ℕ → ℝ × ℝ)
-    (source : ∀ j ≤ p, WeightedJetBound (J-j) w (E₀.equation R i).domain
-      (fun y => (w:ℝ)^j • (E₀.sharedTargets R order scalar j).densityRead R E₀ order j scalar i a y)
-      (fees j).2) (A : ℝ) :
-    let jac := ((step:ℝ)/(d:ℝ))^n
-    let density := ((R i.val).packet.density a:ℝ)
-    let strength := density * max 0 (E₀.actualStrength R order p scalar i a d z)
-    let K := density * physicalDensityPolynomialFee p 0 fees * A^2
-    jac*strength*A^2/(site.amplitude^par.β)^2 ≤ K*site.amplitude^(-(blockExponent stage/4096)) ∧
-      K*site.amplitude^(-(blockExponent stage/4096)) ≤
-        K*site.amplitude^(-((1021/1024:ℝ)*blockExponent stage)) := by
-  intro jac density strength K
-  have dp : 0 ≤ density := ((R i.val).packet.density a).property
-  have bound := registered_placed_strength R E₀ i order p J scalar a d w small z hz fees source
-  have sn : 0 ≤ strength := mul_nonneg dp (le_max_left _ _)
-  have kn : 0 ≤ K := mul_nonneg (mul_nonneg dp ((le_max_left _ _).trans bound)) (sq_nonneg _)
-  have jp : jac ≤ 1 := by
-    dsimp only [jac]
-    rw [spacing,mul_comm (d:ℝ),mul_div_cancel_right₀ _ d.property.ne']
-    exact pow_le_one₀ (Real.rpow_nonneg site.positive.le _)
-      (Real.rpow_le_one site.positive.le site.small par.beta_pos.le)
-  have reduced : jac*strength*A^2 ≤ K := by
-    apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-    exact (mul_le_of_le_one_left sn jp).trans (mul_le_mul_of_nonneg_left bound dp)
-  constructor
-  · rw [div_eq_mul_inv,pow_two (site.amplitude^par.β),← Real.rpow_add site.positive,← Real.rpow_neg site.positive.le]
-    exact mul_le_mul reduced
-      (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [par.fine_width]))
-      (Real.rpow_nonneg site.positive.le _) kn
-  · exact mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-        (by linarith only [blockExponent_pos stage])) kn
-
-#print axioms ReachedGaussianPartition.registered_node_spacing
-
-/-- Keeping the exact lattice Jacobian cancels the inverse square in the
-actual node bill and leaves the remaining powers available for counting. -/
-theorem ReachedGaussianPartition.registered_actual_grid_spacing
-    (i : ↥E₀.labels) (order p J : ℕ) (scalar : ℝ) (a : Fin (R i.val).packet.count)
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (step d w : Pos) (small : (d:ℝ) ≤ w) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
-    (z : X) (hz : z ∈ (E₀.equation R i).domain) (fees : ℕ → ℝ × ℝ)
-    (source : ∀ j ≤ p, WeightedJetBound (J-j) w (E₀.equation R i).domain
-      (fun y => (w:ℝ)^j • (E₀.sharedTargets R order scalar j).densityRead R E₀ order j scalar i a y)
-      (fees j).2)
-    (dim : 2 ≤ n) (k : ℕ) (A value P : ℝ) :
-    let τ := site.amplitude^par.β
-    let jac := ((step:ℝ)/(d:ℝ))^n
-    let density := ((R i.val).packet.density a:ℝ)
-    let strength := density * max 0 (E₀.actualStrength R order p scalar i a d z)
-    jac * strength * registeredGaugeNodePrice k τ A value P ≤
-      τ^(n-2) * (density * physicalDensityPolynomialFee p 0 fees) *
-        registeredGaugeNodePrice k 1 A value P := by
-  intro τ jac density strength
-  have tp : 0 < τ := Real.rpow_pos_of_pos site.positive _
-  have eq : jac = τ^(n-2)*τ^2 := by
-    dsimp only [jac]
-    rw [spacing,mul_comm (d:ℝ),mul_div_cancel_right₀ _ d.property.ne',← pow_add,Nat.sub_add_cancel dim]
-  have bound := registered_placed_strength R E₀ i order p J scalar a d w small z hz fees source
-  have dp : 0 ≤ density := ((R i.val).packet.density a).property
-  calc
-    _ = τ^(n-2) * strength * registeredGaugeNodePrice k 1 A value P := by
-      rw [eq]
-      unfold registeredGaugeNodePrice
-      field_simp
-      <;> ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bound dp) (pow_nonneg tp.le _))
-      (registeredGaugeNodePrice_nonneg _ _ _ _ _)
-
-#print axioms ReachedGaussianPartition.registered_actual_grid_spacing
-
-/-- The same selected partition is used for every order and for both
-wavelengths. The lattice and the corrected table are chosen before any
-of their derivative indices. -/
-def ReachedGaussianPartition.RegisteredAdmittedGrids
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (scalar rate value α K : ℝ) (positive : 0 < rate) : Prop :=
-  ∀ (x : ℝ) (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β),
-    let d : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let τ := site.amplitude^par.β
-    let step : Pos := ⟨(d:ℝ)*τ,mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-    let F := fun k => registeredGaugeNodePrice k τ
-      (registeredNodeSignalPrice site rate value positive (k+1)) value (K/α)
-    (∀ k, 0 ≤ F k) ∧ ∀ (order p : ℕ)
-      (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-        OriginalAngularAtoms (E₀.gaussian R order i).law₀),
-      ∃ (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-        GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
-        E₀.RegisteredActualGrid R order p scalar step atoms par band prim F
+#print axioms registered_gauge_tail_cost_le
 
 end GaugeNodeBudget
 end GaugeFeedbackRows

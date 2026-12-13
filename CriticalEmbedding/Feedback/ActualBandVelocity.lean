@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.GaugeNodeBudget
+import CriticalEmbedding.Feedback.ActualSupportCosts
 import CriticalEmbedding.Feedback.JoinedSlots
 
 noncomputable section
@@ -450,6 +450,143 @@ theorem registered_joined_full_velocity
     exact registered_double_paid pos site.positive low one (each 0) (each 1)
 
 #print axioms registered_joined_full_velocity
+/-- For a fixed physical primary, a fresh receipt may use different
+extensions of the phases. On the support the two charts and phase germs
+agree, and outside it the corresponding velocities are zero. -/
+theorem registered_same_primary_velocity
+    (site : Site) (U : Weight) (other : Letter → M → ℝ) (wave : Letter → ℝ)
+    (src prior : Fin U.weight.count → FixedGaussianMaterial site)
+    (geom : Fin U.weight.count → L × Model × StrongDual ℝ Model)
+    (P : MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister src other) wave) U)
+    (Q : MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister prior other) wave) U)
+    (current : ChargedPhaseLayout P src geom) (previous : ChargedPhaseLayout Q prior geom)
+    (named : U.label = sampledPrimaryLabel) (zero : U.weight.mean = 0)
+    {o : L} {z : Model} {N : ℕ} {ell : Pos} {rate : ForcingSeedRate} {τ : ℝ}
+    (observed : (site.withMaterialPhases (chargedPhaseRegister prior other) wave).observedVelocityWindow
+      U o N ell rate τ 0 z) :
+    (site.withMaterialPhases (chargedPhaseRegister src other) wave).observedVelocityWindow
+      U o N ell rate τ 0 z := by
+  obtain ⟨O,fee,opened,here,chart,table,paid⟩ := observed
+  let A := site.withMaterialPhases (chargedPhaseRegister src other) wave
+  let e := site.chart o
+  let tab := WeightCarrierTable.integer U.weight U.label (A.phase o) (A.wavelength o)
+  let cost := fun a => fee (some a)
+  have inside : ({z} : Set Model) ⊆ O := Set.singleton_subset_iff.mpr here
+  refine ⟨O,Option.elim' 0 cost,opened,here,chart,?_,?_⟩
+  · apply fullVelocityJetTable_of_zero_mean_modes tab e
+      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale)
+      N ell O {z} opened inside chart zero cost
+    intro a
+    have label : U.label a = Finsupp.single (Sum.inl a.val) 1 := by rw [named] <;> rfl
+    have eq (y : Model) (hy : y ∈ O) :=
+      registered_velocity_slot P Q current previous other wave wave a a label label
+        rfl rfl rfl rfl o y (chart hy) rfl rfl
+    have modes := table (some a)
+    exact ⟨ForcingJet.congr opened inside modes.1 (fun y hy => congrArg Prod.fst (eq y hy)),
+      ForcingJet.congr opened inside modes.2 (fun y hy => congrArg Prod.snd (eq y hy))⟩
+  · have total : (∑ a, Option.elim' (0:ℝ) cost a) = ∑ a, fee (some a) := by
+      rw [Fintype.sum_option]
+      exact zero_add _
+    rw [total]
+    refine paid.down (Finset.sum_nonneg (fun a _ => (table (some a)).1.budget.2.1)) ?_
+    rw [Fintype.sum_option]
+    exact le_add_of_nonneg_left (table none).1.budget.2.1
+
+#print axioms registered_same_primary_velocity
+
+/-- Only the change of observation width costs powers of the amplitude.
+Keeping the original width still uses the tariff at the full jet order. -/
+def registeredPrimaryWidthRate (count : ForcingSeedRate) (sample shape freq chart : ℝ≥0)
+    (N transit : ℕ) : ForcingSeedRate :=
+  count.times ⟨chart*(sample*shape*(1+(2:ℝ≥0)^N*freq)),transit⟩
+
+theorem registered_primary_width_native (count : ForcingSeedRate) (sample shape freq chart : ℝ≥0)
+    (N : ℕ) :
+    registeredPrimaryWidthRate count sample shape freq chart N N =
+      sampledPrimarySeedRate count sample shape freq chart N := rfl
+
+theorem registered_primary_width_loss (count : ForcingSeedRate) (sample shape freq chart : ℝ≥0)
+    (N : ℕ) :
+    (registeredPrimaryWidthRate count sample shape freq chart N 0).loss = count.loss := by
+  change count.loss + ((0:ℕ):ℝ≥0) = count.loss
+  rw [Nat.cast_zero,add_zero]
+
+#print axioms registered_primary_width_native
+#print axioms registered_primary_width_loss
+
+/-- Read a primary at the exponent used by the owner estimate. At index
+zero the increased exponent preserves the same coefficient and loss. -/
+theorem registered_primary_velocity_raise
+    (site : Site) (U : Weight) {o : L} {z : Model} {N : ℕ} {ell : Pos}
+    {rate : ForcingSeedRate} {β η : ℝ} (extra : 0 ≤ η)
+    (observed : site.observedVelocityWindow U o N ell rate β 0 z) :
+    site.observedVelocityWindow U o N ell rate (β+η) 0 z := by
+  obtain ⟨O,fee,op,here,inside,table,paid⟩ := observed
+  refine ⟨O,fee,op,here,inside,table,paid.nonneg,paid.bound.trans ?_⟩
+  simp only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
+  apply mul_le_mul_of_nonneg_left _ rate.coefficient.property
+  apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+  rw [neg_mul,neg_mul]
+  exact neg_le_neg (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right extra) rate.loss.property)
+
+#print axioms registered_primary_velocity_raise
+
+/-- The primary count has loss at least two. One copy of eta absorbs
+the whole extra transit and a second remains available to sum both bands. -/
+theorem registered_primary_transit_loss {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (hn : 0 < n) (reserve : ℕ) (funded : (reserve:ℝ)*par.β < par.η)
+    (tags : ℕ) (sample shape freq chart : ℝ≥0) (N transit : ℕ) :
+    let count := primaryGridCountRate n tags 2 2
+    let high := registeredPrimaryWidthRate count sample shape freq chart N (transit+reserve)
+    let low := registeredPrimaryWidthRate count sample shape freq chart N transit
+    (high.loss:ℝ)*par.β + par.η ≤ (low.loss:ℝ)*(par.β+par.η) := by
+  intro count high low
+  have two : 2 ≤ (low.loss:ℝ) := by
+    change 2 ≤ (((n:ℝ≥0)*2 + transit : ℝ≥0):ℝ)
+    push_cast
+    have np : (1:ℝ) ≤ n := by exact_mod_cast Nat.succ_le_of_lt hn
+    linarith only [np,Nat.cast_nonneg transit (α:=ℝ)]
+  have lossEq : (high.loss:ℝ) = (low.loss:ℝ)+(reserve:ℝ) := by
+    change ((count.loss+((transit+reserve:ℕ):ℝ≥0):ℝ≥0):ℝ) =
+      ((count.loss+(transit:ℝ≥0):ℝ≥0):ℝ) + (reserve:ℝ)
+    simp only [Nat.cast_add,NNReal.coe_add,NNReal.coe_natCast,add_assoc]
+  rw [lossEq]
+  linarith only [funded,mul_le_mul_of_nonneg_right two par.eta_pos.le]
+
+#print axioms registered_primary_transit_loss
+
+/-- Transfer a raw physical observation across either band at the
+original count exponent. The coefficient still quotes the full order. -/
+theorem registered_primary_velocity_reserved
+    (site : Site) (U : Weight) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (hn : 0 < n) (reserve : ℕ) (funded : (reserve:ℝ)*par.β < par.η)
+    {tags : ℕ} {sample shape freq chart : ℝ≥0} {N transit : ℕ}
+    {o : L} {z : Model} {ell : Pos}
+    (observed : site.observedVelocityWindow U o N ell
+      (registeredPrimaryWidthRate (primaryGridCountRate n tags 2 2)
+        sample shape freq chart N (transit+reserve)) par.β 0 z) :
+    site.observedVelocityWindow U o N ell
+      (registeredPrimaryWidthRate (primaryGridCountRate n tags 2 2)
+        sample shape freq chart N transit) (par.β+par.η) 0 z := by
+  let count := primaryGridCountRate n tags 2 2
+  let high := registeredPrimaryWidthRate count sample shape freq chart N (transit+reserve)
+  let low := registeredPrimaryWidthRate count sample shape freq chart N transit
+  have eq : high.coefficient = low.coefficient := rfl
+  have bound : (high.loss:ℝ)*par.β + par.η ≤ (low.loss:ℝ)*(par.β+par.η) :=
+    registered_primary_transit_loss par hn reserve funded tags sample shape freq chart N transit
+  obtain ⟨O,fee,op,here,inside,table,paid⟩ := observed
+  refine ⟨O,fee,op,here,inside,table,paid.nonneg,paid.bound.trans ?_⟩
+  change high.value site.amplitude site.δ par.β 0 ≤
+    low.value site.amplitude site.δ (par.β+par.η) 0
+  simp only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
+  rw [eq]
+  apply mul_le_mul_of_nonneg_left _ low.coefficient.property
+  apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+  rw [neg_mul,neg_mul]
+  exact neg_le_neg ((le_add_of_nonneg_right par.eta_pos.le).trans bound)
+
+#print axioms registered_primary_velocity_reserved
+
 end TwoBandPrices
 
 section RegisteredGridSingle
@@ -739,16 +876,10 @@ theorem ReachedGaussianPartition.registered_return_sampled
   let V := U j
   let r₀ := V.onManifold V.nativeReal
   let r₁ := V.onManifold V.nativeImag
-  have er : B.realPosition j = magnitude • r₀ := by
-    change Real.sqrt (Q.weight j) • (Real.sqrt (gain ⟨i,l⟩) • (raw i l).realPosition (Q.point j)) = _
-    rw [smul_comm]
-    change Real.sqrt (gain ⟨i,l⟩) • (Q.positions (raw i l)).realPosition j = _
-    rw [re,smul_smul] <;> rfl
-  have ei : B.imagPosition j = magnitude • r₁ := by
-    change Real.sqrt (Q.weight j) • (Real.sqrt (gain ⟨i,l⟩) • (raw i l).imagPosition (Q.point j)) = _
-    rw [smul_comm]
-    change Real.sqrt (gain ⟨i,l⟩) • (Q.positions (raw i l)).imagPosition j = _
-    rw [im,smul_smul] <;> rfl
+  obtain ⟨er₀,ei₀,_⟩ := Q.registered_reweighted_position (raw i l) j V step d
+    ((R i.val).packet.density a) (E₀.actualStrength R order p C i a d z) (gain ⟨i,l⟩) re im
+  have er : B.realPosition j = magnitude • r₀ := er₀
+  have ei : B.imagPosition j = magnitude • r₁ := ei₀
   have eq : V.chart = e := congrArg site.chart spot
   have cap : V.chart.symm '' V.body ⊆ e.symm '' «D» := by rw [eq]; exact Set.image_mono inside
   refine ⟨src,home,ctr,wd,freq,wide,subset,window,?_,?_,r₀,r₁,?_⟩
@@ -978,6 +1109,202 @@ theorem ReachedGaussianPartition.registered_return_native [DecidableEq L]
 set_option maxHeartbeats 90000000 in
 /-- Full nonzero modes of the reweighted, corrected grid. The profiles
 are those of the corrected material, demodulated with the original mark. -/
+theorem ReachedGaussianPartition.registered_actual_band_velocity_reach_width [DecidableEq L]
+    (order p N J sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (raw : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (F : ℕ → ℝ) (grid : E₀.RegisteredMaskedGrid R order p C step atoms par band raw F)
+    (gain : E₀.registeredSheetIndex R step → ℝ)
+    {weight α K : ℝ} (ha : 0 < α) (right : ∀ i : ↥E₀.labels, (R i.val).packet.RightPrice K)
+    (floor : ∀ (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
+      (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
+        ((site.chart (owner i.val)).symm : Model → M)) z ∈ Installation.FirstJetClass.firstJets weight α)
+    {η : ℝ} (low : η < 1/2) (close : ∀ i, |gain i - 1| ≤ η/(1-η))
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ)
+    (fees:ℕ→ℝ×ℝ) (μcap sheetCap:ℝ≥0) (lawBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤μcap)
+    (sheetMass:∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (paid:∀(i:↥E₀.labels) a j, j≤p→WeightedJetBound (J-j) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i l => (raw i l).reweight (fun _ => gain ⟨i,l⟩)
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let mass:ℝ≥0 := ⟨2*Real.sqrt μcap,by positivity⟩
+    let material:ℝ≥0 := ⟨Real.sqrt ((sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees),Real.sqrt_nonneg _⟩
+    let tariff := registeredReturnTariff N (registeredNodeSignalPrice site rate value positive (N+1))
+      value (K/α)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    let wave := chargedWaveRegister U.weight.count d later
+    ∃src:Fin U.weight.count→FixedGaussianMaterial site,
+      let phase:=chargedPhaseRegister src other
+      let observed:=site.withMaterialPhases phase wave
+      ∃cover:MixedPrimaryCover observed U,cover.countRate=count.coefficient ∧
+        cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+        E₀.ChargedBufferedLayout R cover src (E₀.chargedGridPhaseData R order step d atoms) (E₀.chargedGridRoom R order step atoms) ∧
+        (∀ a,cover.body a ⊆ closedBall (E₀.chargedGridPhaseData R order step d atoms a).2.1
+          (Real.sqrt (n:ℝ)*((d:ℝ)*(2/site.amplitude^par.β)))) ∧
+        ∀k≤N,∀chart:ℝ≥0,
+        returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k≤chart →
+        ∀y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→
+        ∀ transit : ℕ, (k ≤ transit ∨ (transit = 0 ∧ y = x)) →
+        ∀o:L,∀z∈site.obs o,
+          let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          observed.observedVelocityWindow U o k v (registeredPrimaryWidthRate count (mass*material)
+            tariff.toNNReal value.toNNReal chart N transit) par.β 0 z := by
+  classical
+  intro d prim U mass material tariff count wave
+  obtain ⟨cover,countEq,lossEq,src,geom,reach,letter⟩ := E₀.registered_return_native_reach R
+    order p N sheets angles C par band small step spacing w within bumps siteSmall sheetBound cut rate value
+    positive early admitted atoms raw F grid gain ha right floor angleBound other later
+  refine ⟨src,?_⟩
+  intro phase observed
+  let originalCover : MixedPrimaryCover observed U :=
+    ⟨cover.source,cover.body,cover.primary,cover.closed,cover.realBody,cover.imagBody,
+      cover.label,cover.countRate,cover.loss,cover.count⟩
+  refine ⟨originalCover,countEq,lossEq,geom,reach,?_⟩
+  intro k grade chart chartBound y receiver transit mode o z hz v
+  let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+  let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+  let room := fun a:Fin U.weight.count=>(enum a).1.1
+  let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+  let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+  let jac:=((step:ℝ)/(d:ℝ))^n
+  let scalar := fun a : Fin U.weight.count => Real.sqrt (gain (enum a).1) * (Real.sqrt jac *
+      Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2 *
+        (((R (room a).val).packet.density (pick a).1:ℝ) *
+          max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))))
+  have mesh : (step:ℝ)≤d := spacing.le.trans (mul_le_of_le_one_right d.property.le
+    (Real.rpow_le_one site.positive.le small par.beta_pos.le))
+  have scalarCap (a:Fin U.weight.count) : scalar a≤(mass*material:ℝ≥0) := by
+    have hc : center a∈(E₀.equation R (room a)).domain := by
+      apply ((E₀.buffer (room a).val).2.trans inter_subset_left)
+      exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
+    have mag := E₀.registered_one_band_magnitude R order p J C (room a) (pick a).1 d w step within mesh
+      (center a) hc fees (paid _ _) μcap sheetCap (lawBound _) (sheetMass _ _) (atoms _ _) (enum a).2.2
+    have limit : η/(1-η) ≤ 1 := (div_le_one (by linarith : 0 < 1-η)).mpr (by linarith)
+    have gt : gain (enum a).1 ≤ 2 := by
+      have z := ((le_abs_self _).trans (close (enum a).1)).trans limit
+      linarith
+    have root : Real.sqrt (gain (enum a).1) ≤ 2 :=
+      (Real.sqrt_le_iff.mpr ⟨by norm_num,gt.trans (by norm_num)⟩)
+    have jp : 0 ≤ jac := pow_nonneg (div_nonneg step.property.le d.property.le) _
+    dsimp only [scalar]
+    rw [← Real.sqrt_mul jp,mul_left_comm jac,← mul_assoc jac,Real.sqrt_mul
+      ((atoms (room a) (enum a).1.2).positive (enum a).2.2).le]
+    have purchased := mul_le_mul root mag (by positivity) (by norm_num)
+    simpa only [mass,material,NNReal.coe_mul,mul_assoc] using purchased
+  let tab := fun t:L=>WeightCarrierTable.integer U.weight U.label (observed.phase t) (observed.wavelength t)
+  let active := activeIntegerPacketModes site.chart cover.source cover.body o z
+  let T := site.atlas.returnedVelocityTransition site.window site.closed site.inside k
+  let τ := par.β
+  let sourceCap := ((mass*material:ℝ≥0):ℝ)*(tariff.toNNReal:ℝ)*(1+(2:ℝ)^N*(value.toNNReal:ℝ))
+  let moved := site.amplitude^(-(transit:ℝ)*τ)
+  let eachFee := (chart:ℝ)*(moved*sourceCap)
+  let list : Option (Fin U.weight.count) → ℝ := Option.elim' 0 (fun a=>if a∈active then eachFee else 0)
+  have target : z∈(site.chart o).target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hz
+  have y0 : 0≤y := by rcases receiver with rfl | rfl <;> linarith only [blockExponent_pos stage,par.beta_pos]
+  have smallV : (v:ℝ)≤1 := (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le small y0)).trans_eq Real.sqrt_one
+  have mv : 0≤moved := Real.rpow_nonneg site.positive.le _
+  have sc : 0≤sourceCap := by dsimp only [sourceCap]; positivity
+  have ef : 0≤eachFee := mul_nonneg chart.property (mul_nonneg mv sc)
+  have carried (a:Fin U.weight.count) (hit:a∈active) :
+      ∃O:Set Model,IsOpen O ∧ z∈O ∧
+        ForcingJet k v O {z} (fun y=>(fullIntegerVelocityOperators (tab o) (site.chart o) y (some a)).1) eachFee ∧
+        ForcingJet k v O {z} (fun y=>(fullIntegerVelocityOperators (tab o) (site.chart o) y (some a)).2) eachFee := by
+    obtain ⟨_,_,_,_,freq,window,Ω,openΩ,marked,domain,re,im⟩ := letter a
+    obtain ⟨p₀,hp₀,eqp⟩ := (Finset.mem_filter.mp hit).2
+    let e := site.chart (cover.source a)
+    have atSource : (site.chart o).symm z∈e.source := eqp ▸ e.map_target (domain (marked hp₀))
+    have atP : e ((site.chart o).symm z)=p₀ := by rw [←eqp];exact e.right_inv (domain (marked hp₀))
+    let rawFee := scalar a*tariff*(1+(2:ℝ)^N*‖(src a).frequency‖)
+    let factor := (max 1 ((v:ℝ)/(d:ℝ)))^k
+    have fr : ForcingJet k v Ω (cover.body a)
+        (fun y=>(fullIntegerVelocityOperators (tab (cover.source a)) e y (some a)).1) (factor*rawFee) :=
+      re.change_width grade Subset.rfl Subset.rfl
+    have fi : ForcingJet k v Ω (cover.body a)
+        (fun y=>(fullIntegerVelocityOperators (tab (cover.source a)) e y (some a)).2) (factor*rawFee) :=
+      im.change_width grade Subset.rfl Subset.rfl
+    have factorBound : factor ≤ moved := by
+      rcases mode with enough | ⟨free,same⟩
+      · have kk : (k:ℝ) ≤ transit := by exact_mod_cast enough
+        exact (forcingSeed_width_ratio site.positive small par.beta_pos.le
+          (le_refl (0:ℝ)) band receiver k).trans
+            (Real.rpow_le_rpow_of_exponent_ge site.positive small (by
+              dsimp only [τ]
+              nlinarith only [mul_le_mul_of_nonneg_right kk par.beta_pos.le]))
+      · have widthEq : (v:ℝ) = (d:ℝ) := by
+          change Real.sqrt (site.amplitude^y) = Real.sqrt (site.amplitude^x)
+          rw [same]
+        dsimp only [factor,moved]
+        simpa only [widthEq,div_self d.property.ne',max_self,one_pow,free,Nat.cast_zero,neg_zero,
+          zero_mul,Real.rpow_zero] using (le_refl (1:ℝ))
+    have rawCap : rawFee ≤ sourceCap := by
+      have mag : 0 ≤ scalar a := by dsimp only [scalar]; positivity
+      exact mul_le_mul
+        ((mul_le_mul_of_nonneg_left (Real.le_coe_toNNReal tariff) mag).trans
+          (mul_le_mul_of_nonneg_right (scalarCap a) (NNReal.coe_nonneg _)))
+        (add_le_add le_rfl (mul_le_mul_of_nonneg_left (freq.trans (Real.le_coe_toNNReal _)) (by positivity)))
+        (by positivity) (by positivity)
+    have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside k
+    obtain ⟨V,op,mem,rr,ii⟩ := returnedVelocity_at_observer U site phase wave
+      (cover.source a) o (some a) k v smallV Ω (cover.body a) openΩ z target atSource T (by exact_mod_cast tr.1)
+      (by change e ((site.chart o).symm z)∈Ω;rw [atP];exact marked hp₀)
+      (by change e ((site.chart o).symm z)∈cover.body a;rw [atP];exact hp₀)
+      (fun l positive enough=>tr.2 site.center site.scale site.smallScale _ _ z hz
+        (window ⟨p₀,hp₀,eqp⟩) l positive (by omega)) (factor*rawFee) ⟨fr,fi⟩
+    have price : (returnedVelocityChartPrice T k:ℝ)*(factor*rawFee)≤eachFee :=
+      mul_le_mul (by exact_mod_cast chartBound) (mul_le_mul factorBound rawCap re.budget.2.1 mv)
+        fr.budget.2.1 chart.property
+    exact ⟨V,op,mem,rr.increase price,ii.increase price⟩
+  have off (a:Fin U.weight.count) (outside:a∉active) :
+      (site.chart o).symm z∉tsupport (U.weight.realField a)∪tsupport (U.weight.imagField a) := by
+    intro hit
+    exact outside (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hit.elim (cover.realBody a) (cover.imagBody a)⟩)
+  have mean := fullIntegerVelocityOperators_mean (tab o) (site.chart o)
+    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale) k v (site.chart o).target {z}
+    (site.chart o).open_target (Set.singleton_subset_iff.mpr target) Subset.rfl 0 le_rfl (by
+      intro j _ y _
+      change (v:ℝ)^j*‖iteratedFDeriv ℝ (j+1) (fun _:Model=>(0:PacketTarget)) y‖≤0
+      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j) (0:PacketTarget),Pi.zero_apply,norm_zero,mul_zero])
+  obtain ⟨O,op,member,ins,table⟩ := exists_singleton_fullVelocityJetTable (tab o) (site.chart o) z target
+    k v (site.chart o).target (site.chart o).open_target target active (fun _=>eachFee) 0 off mean carried
+  refine ⟨O,list,op,member,ins,table,?_⟩
+  have countPaid : count.Pays site.amplitude site.δ τ 0 (active.card:ℝ) := by
+    refine ⟨Nat.cast_nonneg _,(cover.count o z hz).trans ?_⟩
+    rw [countEq,lossEq]
+    dsimp only [τ,ForcingSeedRate.value,NNReal.coe_mul]
+    simp only [Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
+    apply mul_le_mul_of_nonneg_left _ count.coefficient.property
+    apply Real.rpow_le_rpow_of_exponent_ge site.positive small
+    exact le_of_eq (by ring)
+  let word : ForcingSeedRate := ⟨chart*((mass*material)*tariff.toNNReal*(1+(2:ℝ≥0)^N*value.toNNReal)),transit⟩
+  have single : word.Pays site.amplitude site.δ τ 0 eachFee := by
+    refine ⟨ef,?_⟩
+    dsimp only [word,eachFee,moved,sourceCap,ForcingSeedRate.value]
+    push_cast
+    simp only [Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
+    exact le_of_eq (by ring)
+  have total : (∑a,list a)=(active.card:ℝ)*eachFee := by
+    rw [Fintype.sum_option]
+    have restrict : (∑i,list (some i))=∑i∈active,list (some i) :=
+      (Finset.sum_subset (Finset.subset_univ active) (fun _ _ hi=>by simp [list,hi])).symm
+    have constant : (∑i∈active,list (some i))=∑_i∈active,eachFee :=
+      Finset.sum_congr rfl (fun i hi=>by simp [list,hi])
+    rw [restrict,constant]
+    simp [list,nsmul_eq_mul]
+  rw [total]
+  exact countPaid.mul site.positive (Real.rpow_pos_of_pos site.positive _) single
+
+#print axioms ReachedGaussianPartition.registered_actual_band_velocity_reach_width
+
+set_option maxHeartbeats 90000000 in
 theorem ReachedGaussianPartition.registered_actual_band_velocity_reach [DecidableEq L]
     (order p N J sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
     {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
@@ -1027,139 +1354,16 @@ theorem ReachedGaussianPartition.registered_actual_band_velocity_reach [Decidabl
             tariff.toNNReal value.toNNReal chart N) par.β 0 z := by
   classical
   intro d prim U mass material tariff count wave
-  obtain ⟨cover,countEq,lossEq,src,geom,reach,letter⟩ := E₀.registered_return_native_reach R
-    order p N sheets angles C par band small step spacing w within bumps siteSmall sheetBound cut rate value
-    positive early admitted atoms raw F grid gain ha right floor angleBound other later
+  obtain ⟨src,cover,amount,loss,geom,reach,allWidths⟩ :=
+    E₀.registered_actual_band_velocity_reach_width R order p N J sheets angles C par band
+      small step spacing w within bumps siteSmall sheetBound cut rate value positive early
+      admitted atoms raw F grid gain ha right floor low close angleBound other later fees μcap
+      sheetCap lawBound sheetMass paid
   refine ⟨src,?_⟩
   intro phase observed
-  let originalCover : MixedPrimaryCover observed U :=
-    ⟨cover.source,cover.body,cover.primary,cover.closed,cover.realBody,cover.imagBody,
-      cover.label,cover.countRate,cover.loss,cover.count⟩
-  refine ⟨originalCover,countEq,lossEq,geom,reach,?_⟩
-  intro k grade chart chartBound y receiver o z hz v
-  let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
-  let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
-  let room := fun a:Fin U.weight.count=>(enum a).1.1
-  let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
-  let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
-  let jac:=((step:ℝ)/(d:ℝ))^n
-  let scalar := fun a : Fin U.weight.count => Real.sqrt (gain (enum a).1) * (Real.sqrt jac *
-      Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2 *
-        (((R (room a).val).packet.density (pick a).1:ℝ) *
-          max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))))
-  have mesh : (step:ℝ)≤d := spacing.le.trans (mul_le_of_le_one_right d.property.le
-    (Real.rpow_le_one site.positive.le small par.beta_pos.le))
-  have scalarCap (a:Fin U.weight.count) : scalar a≤(mass*material:ℝ≥0) := by
-    have hc : center a∈(E₀.equation R (room a)).domain := by
-      apply ((E₀.buffer (room a).val).2.trans inter_subset_left)
-      exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
-    have mag := E₀.registered_one_band_magnitude R order p J C (room a) (pick a).1 d w step within mesh
-      (center a) hc fees (paid _ _) μcap sheetCap (lawBound _) (sheetMass _ _) (atoms _ _) (enum a).2.2
-    have limit : η/(1-η) ≤ 1 := (div_le_one (by linarith : 0 < 1-η)).mpr (by linarith)
-    have gt : gain (enum a).1 ≤ 2 := by
-      have z := ((le_abs_self _).trans (close (enum a).1)).trans limit
-      linarith
-    have root : Real.sqrt (gain (enum a).1) ≤ 2 :=
-      (Real.sqrt_le_iff.mpr ⟨by norm_num,gt.trans (by norm_num)⟩)
-    have jp : 0 ≤ jac := pow_nonneg (div_nonneg step.property.le d.property.le) _
-    dsimp only [scalar]
-    rw [← Real.sqrt_mul jp,mul_left_comm jac,← mul_assoc jac,Real.sqrt_mul
-      ((atoms (room a) (enum a).1.2).positive (enum a).2.2).le]
-    have purchased := mul_le_mul root mag (by positivity) (by norm_num)
-    simpa only [mass,material,NNReal.coe_mul,mul_assoc] using purchased
-  let tab := fun t:L=>WeightCarrierTable.integer U.weight U.label (observed.phase t) (observed.wavelength t)
-  let active := activeIntegerPacketModes site.chart cover.source cover.body o z
-  let T := site.atlas.returnedVelocityTransition site.window site.closed site.inside k
-  let τ := par.β
-  let sourceCap := ((mass*material:ℝ≥0):ℝ)*(tariff.toNNReal:ℝ)*(1+(2:ℝ)^N*(value.toNNReal:ℝ))
-  let moved := site.amplitude^(-(N:ℝ)*τ)
-  let eachFee := (chart:ℝ)*(moved*sourceCap)
-  let list : Option (Fin U.weight.count) → ℝ := Option.elim' 0 (fun a=>if a∈active then eachFee else 0)
-  have target : z∈(site.chart o).target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hz
-  have y0 : 0≤y := by rcases receiver with rfl | rfl <;> linarith only [blockExponent_pos stage,par.beta_pos]
-  have smallV : (v:ℝ)≤1 := (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le small y0)).trans_eq Real.sqrt_one
-  have mv : 0≤moved := Real.rpow_nonneg site.positive.le _
-  have sc : 0≤sourceCap := by dsimp only [sourceCap]; positivity
-  have ef : 0≤eachFee := mul_nonneg chart.property (mul_nonneg mv sc)
-  have carried (a:Fin U.weight.count) (hit:a∈active) :
-      ∃O:Set Model,IsOpen O ∧ z∈O ∧
-        ForcingJet k v O {z} (fun y=>(fullIntegerVelocityOperators (tab o) (site.chart o) y (some a)).1) eachFee ∧
-        ForcingJet k v O {z} (fun y=>(fullIntegerVelocityOperators (tab o) (site.chart o) y (some a)).2) eachFee := by
-    obtain ⟨_,_,_,_,freq,window,Ω,openΩ,marked,domain,re,im⟩ := letter a
-    obtain ⟨p₀,hp₀,eqp⟩ := (Finset.mem_filter.mp hit).2
-    let e := site.chart (cover.source a)
-    have atSource : (site.chart o).symm z∈e.source := eqp ▸ e.map_target (domain (marked hp₀))
-    have atP : e ((site.chart o).symm z)=p₀ := by rw [←eqp];exact e.right_inv (domain (marked hp₀))
-    let rawFee := scalar a*tariff*(1+(2:ℝ)^N*‖(src a).frequency‖)
-    let factor := (max 1 ((v:ℝ)/(d:ℝ)))^k
-    have fr : ForcingJet k v Ω (cover.body a)
-        (fun y=>(fullIntegerVelocityOperators (tab (cover.source a)) e y (some a)).1) (factor*rawFee) :=
-      re.change_width grade Subset.rfl Subset.rfl
-    have fi : ForcingJet k v Ω (cover.body a)
-        (fun y=>(fullIntegerVelocityOperators (tab (cover.source a)) e y (some a)).2) (factor*rawFee) :=
-      im.change_width grade Subset.rfl Subset.rfl
-    have factorBound : factor≤moved :=
-      (forcingSeed_width_ratio site.positive small par.beta_pos.le (le_refl (0:ℝ)) band receiver k).trans
-        (Real.rpow_le_rpow_of_exponent_ge site.positive small (by
-          have kk:(k:ℝ)≤N:=by exact_mod_cast grade
-          dsimp only [τ]
-          nlinarith only [mul_le_mul_of_nonneg_right kk par.beta_pos.le]))
-    have rawCap : rawFee ≤ sourceCap := by
-      have mag : 0 ≤ scalar a := by dsimp only [scalar]; positivity
-      exact mul_le_mul
-        ((mul_le_mul_of_nonneg_left (Real.le_coe_toNNReal tariff) mag).trans
-          (mul_le_mul_of_nonneg_right (scalarCap a) (NNReal.coe_nonneg _)))
-        (add_le_add le_rfl (mul_le_mul_of_nonneg_left (freq.trans (Real.le_coe_toNNReal _)) (by positivity)))
-        (by positivity) (by positivity)
-    have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside k
-    obtain ⟨V,op,mem,rr,ii⟩ := returnedVelocity_at_observer U site phase wave
-      (cover.source a) o (some a) k v smallV Ω (cover.body a) openΩ z target atSource T (by exact_mod_cast tr.1)
-      (by change e ((site.chart o).symm z)∈Ω;rw [atP];exact marked hp₀)
-      (by change e ((site.chart o).symm z)∈cover.body a;rw [atP];exact hp₀)
-      (fun l positive enough=>tr.2 site.center site.scale site.smallScale _ _ z hz
-        (window ⟨p₀,hp₀,eqp⟩) l positive (by omega)) (factor*rawFee) ⟨fr,fi⟩
-    have price : (returnedVelocityChartPrice T k:ℝ)*(factor*rawFee)≤eachFee :=
-      mul_le_mul (by exact_mod_cast chartBound) (mul_le_mul factorBound rawCap re.budget.2.1 mv)
-        fr.budget.2.1 chart.property
-    exact ⟨V,op,mem,rr.increase price,ii.increase price⟩
-  have off (a:Fin U.weight.count) (outside:a∉active) :
-      (site.chart o).symm z∉tsupport (U.weight.realField a)∪tsupport (U.weight.imagField a) := by
-    intro hit
-    exact outside (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hit.elim (cover.realBody a) (cover.imagBody a)⟩)
-  have mean := fullIntegerVelocityOperators_mean (tab o) (site.chart o)
-    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale) k v (site.chart o).target {z}
-    (site.chart o).open_target (Set.singleton_subset_iff.mpr target) Subset.rfl 0 le_rfl (by
-      intro j _ y _
-      change (v:ℝ)^j*‖iteratedFDeriv ℝ (j+1) (fun _:Model=>(0:PacketTarget)) y‖≤0
-      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j) (0:PacketTarget),Pi.zero_apply,norm_zero,mul_zero])
-  obtain ⟨O,op,member,ins,table⟩ := exists_singleton_fullVelocityJetTable (tab o) (site.chart o) z target
-    k v (site.chart o).target (site.chart o).open_target target active (fun _=>eachFee) 0 off mean carried
-  refine ⟨O,list,op,member,ins,table,?_⟩
-  have countPaid : count.Pays site.amplitude site.δ τ 0 (active.card:ℝ) := by
-    refine ⟨Nat.cast_nonneg _,(cover.count o z hz).trans ?_⟩
-    rw [countEq,lossEq]
-    dsimp only [τ,ForcingSeedRate.value,NNReal.coe_mul]
-    simp only [Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
-    apply mul_le_mul_of_nonneg_left _ count.coefficient.property
-    apply Real.rpow_le_rpow_of_exponent_ge site.positive small
-    exact le_of_eq (by ring)
-  let word : ForcingSeedRate := ⟨chart*((mass*material)*tariff.toNNReal*(1+(2:ℝ≥0)^N*value.toNNReal)),N⟩
-  have single : word.Pays site.amplitude site.δ τ 0 eachFee := by
-    refine ⟨ef,?_⟩
-    dsimp only [word,eachFee,moved,sourceCap,ForcingSeedRate.value]
-    push_cast
-    simp only [Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
-    exact le_of_eq (by ring)
-  have total : (∑a,list a)=(active.card:ℝ)*eachFee := by
-    rw [Fintype.sum_option]
-    have restrict : (∑i,list (some i))=∑i∈active,list (some i) :=
-      (Finset.sum_subset (Finset.subset_univ active) (fun _ _ hi=>by simp [list,hi])).symm
-    have constant : (∑i∈active,list (some i))=∑_i∈active,eachFee :=
-      Finset.sum_congr rfl (fun i hi=>by simp [list,hi])
-    rw [restrict,constant]
-    simp [list,nsmul_eq_mul]
-  rw [total]
-  exact countPaid.mul site.positive (Real.rpow_pos_of_pos site.positive _) single
+  refine ⟨cover,amount,loss,geom,reach,?_⟩
+  intro k grade chart chartBound y receiver
+  exact allWidths k grade chart chartBound y receiver N (Or.inl grade)
 
 #print axioms ReachedGaussianPartition.registered_actual_band_velocity_reach
 

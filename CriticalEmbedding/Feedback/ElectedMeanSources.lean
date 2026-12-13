@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.IntegralDepth
+import CriticalEmbedding.Feedback.PaidPalette
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

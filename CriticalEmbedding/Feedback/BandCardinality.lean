@@ -161,6 +161,53 @@ theorem registered_native_count_factor (nPos : 0<n) (C sheets slots : ℕ) :
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast tags) (zero_le _)
 
+/-- After transferring both source observations to the requested
+width, use the actual coarse tag allowance to join them. No further
+increase of the velocity exponent is needed. -/
+theorem registered_joined_reserved_width
+    (site : Site) (U : Fin 2 → Weight)
+    (other : Letter → M → ℝ) (wv : Fin 2 → Letter → ℝ)
+    (prior : ∀ t, Fin (U t).weight.count → FixedGaussianMaterial site)
+    (geom : ∀ t, Fin (U t).weight.count → L × Model × StrongDual ℝ Model)
+    (Q : ∀ t, MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister (prior t) other) (wv t)) (U t))
+    (older : ∀ t, ChargedPhaseLayout (Q t) (prior t) (geom t))
+    (named : ∀ t, (U t).label = sampledPrimaryLabel)
+    (zero : ∀ t, (U t).weight.mean = 0)
+    (o : L) (z : Model) (N : ℕ) (ell : Pos) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (hn : 0 < n) (C sheets slots : ℕ) (sample shape freq chart : ℝ≥0) :
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2
+    let large := primaryGridCountRate n (registeredCoarseCount n C M L sheets*slots) 2 2
+    let raw := registeredPrimaryWidthRate count sample shape freq chart N 0
+    let total := registeredPrimaryWidthRate large sample shape freq chart N 0
+    (∀ t, (site.withMaterialPhases (chargedPhaseRegister (prior t) other) (wv t)).observedVelocityWindow
+      (U t) o N ell raw (par.β+par.η) 0 z) →
+    let W := registered_band_weight U
+    let I := Σ t : Fin 2, Fin (U t).weight.count
+    let read : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
+    let picked := fun a => geom (read a).1 (read a).2
+    ∀ (src : Fin W.weight.count → FixedGaussianMaterial site) (wave : Letter → ℝ),
+      let A := site.withMaterialPhases (chargedPhaseRegister src other) wave
+      ∀ P : MixedPrimaryCover A W, ChargedPhaseLayout P src picked →
+        (∀ a, wave (Sum.inl a.val) = wv (read a).1 (Sum.inl (read a).2.val)) →
+        A.observedVelocityWindow W o N ell total (par.β+par.η) 0 z := by
+  intro count large raw total observed
+  have factor : 2*count.coefficient ≤ large.coefficient :=
+    registered_native_count_factor (M:=M) (L:=L) hn C sheets slots
+  have coeff : 2*raw.coefficient ≤ total.coefficient := by
+    let unit := chart*(sample*shape*(1+(2:ℝ≥0)^N*freq))
+    change 2*(count.coefficient*unit) ≤ large.coefficient*unit
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right factor (zero_le _)
+  have loss : raw.loss ≤ total.loss := le_rfl
+  intro W I read picked src wave A P layout waves
+  have joined := registered_joined_at_rate site U other wv prior geom Q older named zero o z N ell
+    raw (par.β+par.η) 0 total (add_nonneg par.beta_pos.le par.eta_pos.le) le_rfl coeff loss
+    observed src wave P layout waves
+  rw [add_zero] at joined
+  exact joined
+
+#print axioms registered_joined_reserved_width
+
 variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M→L}
   {tensor : S≃ₗ[ℝ] SymmetricSquare Model} {metric : S≃L[ℝ] StrongDual ℝ S} {H : L→Type*}
   {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}

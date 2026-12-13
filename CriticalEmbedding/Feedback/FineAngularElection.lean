@@ -43,7 +43,7 @@ local notation "Pos" => {s:ℝ//0<s}
 
 /-- Two angular trials with the same fine spacing fit the original
 cluster estimate after doubling the sheet count used in the estimate. -/
-theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [NormedAddCommGroup S]
+theorem registered_fine_reference_entry_reserved {L : Type*} {S : Type} [Fintype L] [NormedAddCommGroup S]
     [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
@@ -51,16 +51,16 @@ theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [Norm
     (stage grade sheets slots : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
     (dimension : ℕ) (power : Pos) (ε₀ : ℝ) (thin : 0 < ε₀)
     (single pair reserve : ℝ≥0) (positive : 0 < reserve)
-    (A : ℝ) (one : 1 ≤ A) (q : ℕ) :
+    (A : ℝ) (one : 1 ≤ A) (q : ℕ) (spatialLoss : ℕ) :
     let par := registeredCalibratedStart (q:=q) tensor dual basis geo stage grade early
-      (registeredPhysicalSeed det) dimension power
+      (registeredReservedSeed det spatialLoss) dimension power
     let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
     let C₁ := A*factor
     let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
     (∀ (rates : Fin 3 → MixedInverseRates) (count : ℕ) (pre : ℝ)
         (mass material tariff value : ℝ≥0),
-      let cost := registeredFirstMovement (registeredPhysicalAtoms geo stage grade count slots det
-        dimension power pre mass material tariff value)
+      let cost := registeredFirstMovement (registeredPhysicalAtomsFrom geo stage grade count slots
+        (registeredReservedSeed det spatialLoss) dimension power pre mass material tariff value)
       pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geo stage grade rates cost = par) ∧
     ∃ entry > 0, entry ≤ 1 ∧ ∀ h:ℝ, 0<h → h≤entry →
       let e := blockExponent stage
@@ -75,7 +75,8 @@ theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [Norm
       Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
         ((4*(Fintype.card (Option (Fin 4→Fin 3))*clusterCap^4):ℕ)+1:ℝ) < 1 := by
   intro par factor C₁ span
-  obtain ⟨unchanged,entry,positiveEntry,smallEntry,pay⟩ := registered_reference_entry tensor dual basis
+  obtain ⟨unchanged,entry,positiveEntry,smallEntry,pay⟩ := registered_reference_entry_reserved
+    (spatialLoss:=spatialLoss) tensor dual basis
     geo stage grade (2*sheets) slots early det dimension power ε₀ thin single pair reserve positive A one q
   refine ⟨unchanged,entry,positiveEntry,smallEntry,?_⟩
   intro h hp small e x halo step clusterCap cost₁ cost₂
@@ -108,6 +109,42 @@ theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [Norm
       (Nat.pow_le_pow_left count _)))) le_rfl
   · dsimp only [cost₁,cost₂]
     positivity
+
+#print axioms registered_fine_reference_entry_reserved
+
+theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [NormedAddCommGroup S]
+    [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    {atlas : BufferedScalarAtlas L n M} (geo : MixedPriceGeometry atlas)
+    (stage grade sheets slots : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
+    (dimension : ℕ) (power : Pos) (ε₀ : ℝ) (thin : 0 < ε₀)
+    (single pair reserve : ℝ≥0) (positive : 0 < reserve)
+    (A : ℝ) (one : 1 ≤ A) (q : ℕ) :
+    let par := registeredCalibratedStart (q:=q) tensor dual basis geo stage grade early
+      (registeredPhysicalSeed det) dimension power
+    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+    let C₁ := A*factor
+    let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    (∀ (rates : Fin 3 → MixedInverseRates) (count : ℕ) (pre : ℝ)
+        (mass material tariff value : ℝ≥0),
+      let cost := registeredFirstMovement (registeredPhysicalAtoms geo stage grade count slots det
+        dimension power pre mass material tariff value)
+      pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geo stage grade rates cost = par) ∧
+    ∃ entry > 0, entry ≤ 1 ∧ ∀ h:ℝ, 0<h → h≤entry →
+      let e := blockExponent stage
+      let x := fun t:Fin 2 => e+2*par.β
+      let halo := span*h^(e/2-par.β)
+      let step := fun t => Real.sqrt (h^(x t))*h^par.β
+      let clusterCap := ⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*
+        (2*(halo/step t)+5)^n⌉₊
+      let cost₁ := (single:ℝ)*h^(par.η-par.β)
+      let cost₂ := (pair:ℝ)*h^((power:ℝ)*par.η-2*(dimension:ℝ)*par.β)
+      h^(par.η/2)<ε₀ ∧ (∀ t,0<step t) ∧
+      Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*clusterCap^4):ℕ)+1:ℝ) < 1 := by
+  exact registered_fine_reference_entry_reserved tensor dual basis geo stage grade sheets slots early det dimension power
+    ε₀ thin single pair reserve positive A one q 0
 
 #print axioms registered_fine_reference_entry
 theorem registered_fine_comparison

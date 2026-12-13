@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
-import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Endpoint.NativeOriginalCubature
 
 noncomputable section
@@ -245,17 +244,41 @@ def registeredIntegralBlocks (B aux : ℕ → TransferBlock) (k : ℕ) : Transfe
     overlap := (aux k).overlap, partitionPrice := (aux k).partitionPrice,
     transitionPrice := (aux k).transitionPrice }
 
+/-- The ordinary receipt is unchanged when the extra observations are
+omitted. The enlarged receipt records both on the same witnesses. -/
+abbrev RegisteredSourceFields (retain : Bool) (ordinary extra : Prop) : Prop :=
+  match retain with
+  | false => ordinary
+  | true => ordinary ∧ extra
+
+theorem RegisteredSourceFields.mk (retain : Bool) {ordinary extra : Prop}
+    (old : ordinary) (more : extra) : RegisteredSourceFields retain ordinary extra := by
+  cases retain with
+  | false => exact old
+  | true => exact ⟨old,more⟩
+
+theorem registered_integral_observation_lower
+    {atlas : BufferedScalarAtlas L n M} {B : TransferBlock} {j m : ℕ}
+    (obs : CorrectionSourceObservation atlas B m) (hj : j ≤ m) :
+    CorrectionSourceObservation atlas B j := by
+  intro c s hs i z hz
+  exact (obs c s hs i z hz).lower_grade hj
+
+#print axioms registered_integral_observation_lower
+
 set_option maxHeartbeats 12000000 in
 /-- Book the integral orders before requesting the first amplitude. The
 unweighted rows of the elected map are used only at stage zero. Later
 thresholds can be intersected with the material schedule after election. -/
-theorem exists_registered_integral_purchase
+theorem exists_registered_integral_purchase_with_atlas
     (atlas : BufferedScalarAtlas L n M) (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
     (chosen : PhysicalTransferBlocks atlas) {comparison velocity : ℕ → ℝ≥0}
     (prices : ObservedQuarticBlockPrices chosen comparison velocity)
     (room : ℝ) (pos : 0 < room) (wanted : ℕ → ℕ) :
     let orders := fun k => max (chosen.block (k+1)).grade (wanted k)
-    ∃ (aux : ℕ → TransferBlock) (firstCap : ℝ), 0 < firstCap ∧
+    ∃ (aux : ℕ → TransferBlock) (firstCap : ℝ),
+    (∀ k, CorrectionSourceObservation atlas (registeredIntegralBlocks chosen.block aux k) (orders k)) ∧
+    0 < firstCap ∧
     ∀ {initial : ℕ → ℝ}, initial 0 ≤ firstCap →
     ∀ (g : Reference.Draft.Metric n M) (F : M → CriticalEmbedding.E (criticalDim n))
       (c : L → CriticalEmbedding.E n) (e : {v : ℝ // 0 < v}) (small : (e:ℝ) ≤ 1)
@@ -299,7 +322,7 @@ theorem exists_registered_integral_purchase
     (physicalUniformThreshold_spec atlas B (fun _ => 1) room pos (fun _ => zero_lt_one) r).1
   obtain ⟨_,first,_,firstPos,_,perturb⟩ := exists_physicalComparisonFirstArray_perturbation_cap
     atlas (B 0).grade (orders 0) (B 0).ε_pos pos.le
-  refine ⟨aux,min first (exitCap 0),lt_min firstPos (exitPos 0),?_⟩
+  refine ⟨aux,min first (exitCap 0),obs,lt_min firstPos (exitPos 0),?_⟩
   intro initial entry g F c e small μ weightL α hμ hμ1 smooth G wide rows paid h₀
   obtain ⟨old,fees,zero,_,table,read⟩ := paid
   choose later laterPos laterBelow laterRows using fun k : ℕ => exists_physicalComparisonFirstArray_cap
@@ -363,6 +386,43 @@ theorem exists_registered_integral_purchase
   | succ k =>
     exact laterRows k p.amplitude p.width p.positive (slot.trans ((min_le_right _ _).trans (min_le_left _ _)))
       p.width_pos p.width_le_one μ hμ.le hμ1 p.position p.smooth lowPaid demand j hj hJ i y hy
+
+#print axioms exists_registered_integral_purchase_with_atlas
+
+set_option maxHeartbeats 12000000 in
+theorem exists_registered_integral_purchase
+    (atlas : BufferedScalarAtlas L n M) (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (chosen : PhysicalTransferBlocks atlas) {comparison velocity : ℕ → ℝ≥0}
+    (prices : ObservedQuarticBlockPrices chosen comparison velocity)
+    (room : ℝ) (pos : 0 < room) (wanted : ℕ → ℕ) :
+    let orders := fun k => max (chosen.block (k+1)).grade (wanted k)
+    ∃ (aux : ℕ → TransferBlock) (firstCap : ℝ), 0 < firstCap ∧
+    ∀ {initial : ℕ → ℝ}, initial 0 ≤ firstCap →
+    ∀ (g : Reference.Draft.Metric n M) (F : M → CriticalEmbedding.E (criticalDim n))
+      (c : L → CriticalEmbedding.E n) (e : {v : ℝ // 0 < v}) (small : (e:ℝ) ≤ 1)
+      (μ weightL α : ℝ), 0 < μ → μ ≤ 1 →
+      ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F →
+    ∀ G : ℕ, orders 0 ≤ G →
+    (∀ i y, y ∈ atlas.observationSet c e i → ∀ j : ℕ, 1 ≤ j → j ≤ G →
+      ‖iteratedFDeriv ℝ (j+1) (nativePosition (F ∘ ((atlas.chart i).symm :
+        CriticalEmbedding.E n → M)) (c i) e) y‖ ≤ 1/2) →
+    OriginalFeedbackRefinement atlas chosen g F c e small μ weightL α room pos initial G →
+    let h₀ := installedQuarticAmplitude atlas chosen initial room pos
+    ∃ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ initial r) ∧ tail 0 = initial 0 ∧
+      installedQuarticAmplitude atlas chosen tail room pos = h₀ ∧
+      EndpointReferenceTable atlas chosen c e F tail room pos ∧
+      ∀ r (p : PhysicalIterationState (n:=n) (M:=M)),
+      PhysicalIterationStandard atlas c e small chosen.block g F ((e:ℝ)*μ) r p →
+      p.amplitude ≤ h₀ → p.amplitude ≤ finiteExitCap atlas chosen tail room pos r →
+      ‖p.low atlas c e‖ ≤ room →
+      PhysicalCorrectionOrderAt atlas c e chosen.block g F μ weightL α room r
+        (firstMeasuredFeedbackOrder chosen G r) p ∧
+      PhysicalCorrectionOrderAt atlas c e (registeredIntegralBlocks chosen.block aux)
+        g F μ weightL α room r (orders r) p := by
+  intro orders
+  obtain ⟨aux,firstCap,_,positive,paid⟩ :=
+    exists_registered_integral_purchase_with_atlas atlas unit chosen prices room pos wanted
+  exact ⟨aux,firstCap,positive,paid⟩
 
 #print axioms exists_registered_integral_purchase
 

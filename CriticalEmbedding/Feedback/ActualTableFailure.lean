@@ -128,9 +128,9 @@ set_option maxHeartbeats 180000000 in
 /-- For any actual degree and feedback order request, prepay the table
 and all four cutoffs before asking for the installed family. Every later
 rule on that partition yields the positive reweighting and signed return. -/
-abbrev RegisteredRadialData.ActualTableRoomObstructionAt
+abbrev RegisteredRadialData.ActualTableRoomObstructionRows
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook) (retainRows : Bool)
     (spatialLoss : ℕ → ℕ := fun _ => 0) : Prop :=
     let atlas := data.preferredAtlas
     let chart := fun i : ↥data.indices => i.val
@@ -151,7 +151,9 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
     let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
 
     ∃ q trunc material : ℕ → ℕ,
-    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
+    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧
+      RegisteredSourceFields retainRows (0 < trunc k)
+        (registeredFineNeed (M:=M) (parAt k) + 1 ≤ q k) ∧
       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + p k ≤ material k ∧
       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + 1 ≤ material k) ∧
     let wanted := fun k => max 1 (material k)+514
@@ -166,7 +168,9 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
     ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch data.P),
     ∃ quote : bank.WeakMaterialQuote tol physical γ scalar
       ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
-    quote.AngularStageLaw (anchors:=bank) true ∧ ∃ initialFee:ℝ,
+    RegisteredSourceFields retainRows (quote.AngularStageLaw (anchors:=bank) true)
+      (∀ k, CorrectionSourceObservation atlas (registeredIntegralBlocks chosen.block aux k)
+        (max (chosen.block (k+1)).grade (wanted k))) ∧ ∃ initialFee:ℝ,
     ∃ highSlow : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 1 ≤ highSlow k B I) ∧
 
     (∀ k, parAt k = registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
@@ -305,7 +309,8 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
             Nonempty (RadialFixedMomentPacket a (degrees stage) (slots stage))) ∧
         (∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm) true ∧
           (PurchasedNormalRowBounds (R xm).normal (registeredStressCoordinateMetric n) J (R xm).packet.window t (rowCost stage) (inverseCost stage)) ∧
-          (R xm).packet.window=Metric.ball (R xm).center t ∧
+          RegisteredMaterialWindow retainRows (R xm).normal (R xm).packet.window (R xm).center
+            t t (material stage) (rowCost stage) (inverseCost stage) ∧
           (∀ hw:0<t/128,∀ Z⊆(R xm).packet.window,
             (R xm).packet.JointCoefficientPrice (material stage) ⟨t/128,hw⟩ Z (integralPrice stage)) ∧
           ∀ (v:{s:ℝ // 0<s}), (v:ℝ)≤1 → (v:ℝ)≤2*t → ∀ Z ⊆ (R xm).packet.window,
@@ -417,14 +422,20 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
           (1/2:ℝ)≤∑ k : Fin (p+1), d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
-set_option maxHeartbeats 450000000 in
-theorem RegisteredRadialData.actual_table_room
+abbrev RegisteredRadialData.ActualTableRoomObstructionAt
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
     (data : RegisteredRadialData metric distance) (book : data.RoomBook)
-    (shell : book.originalOuterShell) {spatialLoss : ℕ → ℕ} (paid : data.CappedMaterialRoomObstructionAt book spatialLoss) :
-    data.ActualTableRoomObstructionAt book spatialLoss := by
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Prop :=
+  data.ActualTableRoomObstructionRows book false spatialLoss
+
+set_option maxHeartbeats 450000000 in
+theorem RegisteredRadialData.actual_table_room_row_orders (retainRows : Bool)
+    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (shell : book.originalOuterShell) {spatialLoss : ℕ → ℕ} (paid : data.CappedMaterialRoomObstructionRows book retainRows spatialLoss) :
+    data.ActualTableRoomObstructionRows book retainRows spatialLoss := by
   classical
-  unfold RegisteredRadialData.ActualTableRoomObstructionAt
+  unfold RegisteredRadialData.ActualTableRoomObstructionRows
   intro atlas chart r tol
   obtain ⟨δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
     cap₂,hcap,capOne,smoothed,serve⟩ := paid
@@ -448,7 +459,7 @@ theorem RegisteredRadialData.actual_table_room
   intro demandFee count₀ M₀ value rp rawBound
   choose rightFee base gridLimit nn buy using fun (k:ℕ) (z:ℝ) =>
     OriginalTerminalTemplates.registered_actual_small (parameter:=data.p) (cbk:=book) shell
-      (p k) (q k) (N k) (q k+1) (trunc k) (material k) (budget k).2.1 (budget k).2.2.1
+      (p k) (q k) (N k) (q k+1) (trunc k) (material k) (RegisteredSourceFields.original (budget k).2.1) (budget k).2.2.1
       (budget k).2.2.2 (degrees k) count₀ weightL α z quote.«λ» value (bigAngular k) bigCoord
       hα rp geometry M₀ bank.productMassFee_one
   have higher (k:ℕ) := (budget k).1
@@ -515,7 +526,39 @@ theorem RegisteredRadialData.actual_table_room
   simp only [Real.rpow_zero] at purchased
   exact purchased ready under tail smallTail
 
+#print axioms RegisteredRadialData.actual_table_room_row_orders
+
+set_option maxHeartbeats 450000000 in
+theorem RegisteredRadialData.actual_table_room
+    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (shell : book.originalOuterShell) {spatialLoss : ℕ → ℕ} (paid : data.CappedMaterialRoomObstructionAt book spatialLoss) :
+    data.ActualTableRoomObstructionAt book spatialLoss :=
+  RegisteredRadialData.actual_table_room_row_orders false data book shell (spatialLoss:=spatialLoss) paid
+
 #print axioms RegisteredRadialData.actual_table_room
+
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved_row_orders (retainRows : Bool)
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
+    (spatialLoss : ℕ → ℕ) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.ActualTableRoomObstructionRows book retainRows spatialLoss := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+
+  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
+    CriticalEmbedding.Endpoint.original_metric_capped_material_fields_reserved_row_orders retainRows g dimension absent spatialLoss
+  exact ⟨data,book,bills,windows,pivots,actual,RegisteredRadialData.actual_table_room_row_orders retainRows data book bills.1 (spatialLoss:=spatialLoss) paid⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved_row_orders
 
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved
     (g : Reference.Draft.Metric n M)
@@ -530,12 +573,8 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_actual_table_fields_re
       (∀ i side room,(book.template i side room).QuadraticWindows) ∧
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
       OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
-      data.ActualTableRoomObstructionAt book spatialLoss := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-
-  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
-    CriticalEmbedding.Endpoint.original_metric_capped_material_fields_reserved g dimension absent spatialLoss
-  exact ⟨data,book,bills,windows,pivots,actual,data.actual_table_room book bills.1 (spatialLoss:=spatialLoss) paid⟩
+      data.ActualTableRoomObstructionAt book spatialLoss :=
+  CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved_row_orders false g dimension absent spatialLoss
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved
 

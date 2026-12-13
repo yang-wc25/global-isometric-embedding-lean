@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.JoinedSlots
+import CriticalEmbedding.Feedback.GramGrade
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -413,9 +413,9 @@ set_option maxRecDepth 18000
 /-- One solution for both registered signs at every matching row of a
 nonempty grid cell. Both observations use the same plateaux, real fields,
 clock and kernel prices. Only the selected packet's own node is tested. -/
-theorem exists_registered_cross_chart_pair_all_orders
-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ,
+abbrev RegisteredCrossChartPairAt
+    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
+    ∃ fee : ℕ → ℕ → ℝ,
     (∀ k l, 0 ≤ fee k l) ∧
     ∀ grade depth : ℕ,
     let m := quarticFeedbackBase grade depth 0
@@ -688,11 +688,19 @@ theorem exists_registered_cross_chart_pair_all_orders
           (∀ b, ∀ y ∈ site.obs b, NativePacketBound (site.chart b) y (m+2) site.δ
             (fields a).imagField (data.packetValue b y a)) ∧
           (∀ b, ∀ y ∈ site.obs b, 0 ≤ data.packetValue b y a ∧
-            ∀ k ≤ m, 0 ≤ data.packetError b y k a) := by
+            ∀ k ≤ m, 0 ≤ data.packetError b y k a)
+
+theorem exists_registered_cross_chart_pair_all_orders_uniform
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    let ids := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
+    RegisteredCrossChartPairAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
   classical
-  obtain ⟨ids,fee,nn,plans⟩ := exists_registered_cross_chart_slot_all_orders
+  intro ids
+  unfold RegisteredCrossChartPairAt
+  obtain ⟨fee,nn,plans⟩ := exists_registered_cross_chart_slot_all_orders_uniform
     (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper
-  refine ⟨ids,fee,nn,?_⟩
+  refine ⟨fee,nn,?_⟩
   intro grade depth m J₀ high site owner tensor met Host law body rad rooms part
   obtain ⟨K,nK,provide⟩ := plans grade depth J₀ high (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
     (Host:=Host) (law:=law) (body:=body) (rad:=rad) rooms part
@@ -809,6 +817,16 @@ theorem exists_registered_cross_chart_pair_all_orders
         exact (paid b y hy (Or.inr (Or.inr mem))).1
       · exact (sign b y hy).1
     exact ⟨bound.1.trans le,fun k hk => (bound.2 k hk).trans le⟩
+
+#print axioms exists_registered_cross_chart_pair_all_orders_uniform
+
+theorem exists_registered_cross_chart_pair_all_orders
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
+      RegisteredCrossChartPairAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
+  exact ⟨(exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
+    exists_registered_cross_chart_pair_all_orders_uniform (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper⟩
 
 #print axioms exists_registered_cross_chart_pair_all_orders
 

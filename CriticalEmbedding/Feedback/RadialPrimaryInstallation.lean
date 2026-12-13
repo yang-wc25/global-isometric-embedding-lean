@@ -44,9 +44,100 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 open Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 attribute [local instance 2500] registeredRootRiemannianENorm
 
+/-- This inverse price uses the row and inverse prices already known
+before the failed state, and is shared by all cells and all lower orders. -/
+abbrev registeredMaterialInversePrice (n m : ℕ) (B I : ℝ) : ℝ :=
+  (registered_integral_metric_and_reader (CriticalEmbedding.E (criticalDim n-n))
+    (registeredStressCoordinateMetric n) (registeredStressCoordinateMetric_positive n)
+    (m+513) B I).choose
+
+/-- At the original window, keep the full row and reader receipt when
+requested. At false this reduces to the old window equality. -/
+abbrev RegisteredMaterialWindow
+    {F : M → CriticalEmbedding.E (criticalDim n)}
+    {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
+    (retainRows : Bool)
+    (N : NormalMeanChart (StressCoordinateModel n) (criticalDim n-n) F e σ)
+    (Z : Set (CriticalEmbedding.E n)) (y : CriticalEmbedding.E n) (t w : ℝ)
+    (m : ℕ) (B I : ℝ) : Prop :=
+  match retainRows with
+  | false => Z = Metric.ball y t
+  | true => Z = Metric.ball y t ∧
+      let K := registeredMaterialInversePrice n m B I
+      0 < K ∧
+      (∀ z ∈ Z, FullMeanReaderJetPrice (registeredStressCoordinateMetric n) (m+513) K (N.row z)) ∧
+      ∀ j ≤ m, PurchasedNormalRowBounds N (registeredStressCoordinateMetric n) j Z w (B+1) K
+
+/-- The same cell has the high row, its derivative and the frame. One
+application of the metric and reader estimate suffices for every order. -/
+theorem registered_material_window_paid
+    {F : M → CriticalEmbedding.E (criticalDim n)}
+    {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
+    (retainRows : Bool)
+    (N : NormalMeanChart (StressCoordinateModel n) (criticalDim n-n) F e σ)
+    {Z : Set (CriticalEmbedding.E n)} {y : CriticalEmbedding.E n} {t B I : ℝ}
+    {J : ℕ} (m : ℕ) (ht : 0 < t) (window : Z = Metric.ball y t)
+    (rows : PurchasedNormalRowBounds N (registeredStressCoordinateMetric n) J Z t B I)
+    (full : ∀ (v : {s : ℝ // 0 < s}), (v : ℝ) ≤ 1 → (v : ℝ) ≤ 2*t → ∀ T ⊆ Z,
+      WeightedJetBound (max 1 m) v T N.row (B+1) ∧
+      WeightedJetBound (max 1 m) v T (fderiv ℝ N.row) (B+1) ∧
+      WeightedJetBound (max 1 m) v T N.frame 2) :
+    RegisteredMaterialWindow retainRows N Z y t (min t (1/2)) m B I := by
+  cases retainRows with
+  | false => exact window
+  | true =>
+    have buy := (registered_integral_metric_and_reader (CriticalEmbedding.E (criticalDim n-n))
+      (registeredStressCoordinateMetric n) (registeredStressCoordinateMetric_positive n)
+      (m+513) B I).choose_spec
+    have first := (rows.2 ⟨2*t,by positivity⟩ le_rfl Z Subset.rfl).1
+    have atPoint (z : CriticalEmbedding.E n) (hz : z ∈ Z) :=
+      buy.2 (N.row z) (by
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using first.2 0 (Nat.zero_le _) z hz)
+        (J+513) (rows.1 z hz)
+    refine ⟨window,?_⟩
+    intro K
+    refine ⟨buy.1,fun z hz => (atPoint z hz).2,?_⟩
+    intro j enough
+    constructor
+    · intro z hz
+      obtain ⟨onto,sectionR,price,all⟩ := (atPoint z hz).1
+      exact ⟨onto,sectionR,price,fun k hk => all k (hk.trans (Nat.add_le_add_right enough 513))⟩
+    · intro v fits T inside
+      have one : (v:ℝ) ≤ 1 := by linarith only [fits,min_le_right t (1/2:ℝ)]
+      have twice : (v:ℝ) ≤ 2*t := by linarith only [fits,min_le_left t (1/2:ℝ)]
+      obtain ⟨row,jet,frame⟩ := full v one twice T inside
+      have le : j ≤ max 1 m := enough.trans (le_max_right _ _)
+      exact ⟨⟨row.1,fun l hl => row.2 l (hl.trans le)⟩,
+        ⟨jet.1,fun l hl => jet.2 l (hl.trans le)⟩,
+        ⟨frame.1,fun l hl => frame.2 l (hl.trans le)⟩⟩
+
+#print axioms registered_material_window_paid
+
+/-- This extra cap is independent of the selected packet, angular order
+and flight loss. Hence the original width can be retained after election. -/
+theorem registered_material_width_cap (stage : ℕ) :
+    ∃ c > (0:ℝ), ∀ h > (0:ℝ), h ≤ c → ∀ β : ℝ,
+      min ((1+32:ℝ)*h^(blockExponent stage/2-β-(blockExponent stage/640-β))) (1/2) =
+        (1+32:ℝ)*h^(blockExponent stage/2-β-(blockExponent stage/640-β)) := by
+  let gain := blockExponent stage/2-blockExponent stage/640
+  have pos : 0 < gain := by
+    dsimp only [gain]
+    linarith only [blockExponent_pos stage]
+  refine ⟨((1:ℝ)/66)^gain⁻¹,Real.rpow_pos_of_pos (by norm_num) _,?_⟩
+  intro h hp small β
+  have paid := Real.rpow_le_rpow hp.le small pos.le
+  rw [Real.rpow_inv_rpow (by norm_num : (0:ℝ) ≤ 1/66) pos.ne'] at paid
+  apply min_eq_left
+  rw [show blockExponent stage/2-β-(blockExponent stage/640-β) = gain by
+    dsimp only [gain]
+    ring]
+  linarith only [paid]
+
+#print axioms registered_material_width_cap
+
 set_option maxHeartbeats 50000000 in
 /-- The integral and original material thresholds are paid on the very same installation. -/
-theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_material_receipts
+abbrev RegisteredJointStageReceipts (retainRows : Bool)
     {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
     {atlas : BufferedScalarAtlas L n M} {chart : L → M}
     {hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
@@ -56,7 +147,6 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
       (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1:ℝ)) B'}
     {p : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
     {r tol : ℝ}
-    (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
     (installed : OriginalRadialPrimaryInstallationWithJointShell true true (tol:=tol)
       (j₀:=registeredMaterialTensor n) (basis₀:=basis₀) (chart:=chart)
       (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
@@ -66,7 +156,7 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
       (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
       (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-      (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») r (fun book => book.originalOuterShell)) :
+      (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») r (fun book => book.originalOuterShell)) : Prop :=
     ∃ book : OriginalTerminalTemplates (names:=inventoryMeasuredRowNames «D») (atlas:=atlas)
       (g:=g) (spray:=live) (q:=p) (fields:=fields) (registeredMaterialTensor n) basis₀ chart
       (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
@@ -91,7 +181,9 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
     ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),
     ∃ quote : bank.WeakMaterialQuote tol physical γ scalar
       ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
-    quote.AngularStageLaw (anchors:=bank) true ∧ ∃ initialFee:ℝ,
+    RegisteredSourceFields retainRows (quote.AngularStageLaw (anchors:=bank) true)
+      (∀ k, CorrectionSourceObservation atlas (registeredIntegralBlocks chosen.block aux k)
+        (max (chosen.block (k+1)).grade (wanted k))) ∧ ∃ initialFee:ℝ,
     ∃ highSlow : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 1 ≤ highSlow k B I) ∧
     ∀ (parAt : ∀ k, PhysicalFeedbackParameters n k) (required : ℕ → ℝ),
     ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
@@ -218,7 +310,8 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
         (∀xm:M,(R xm).packet.count≤∑o:L,Fintype.card (bank.Label o true)) ∧
         (∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm) true ∧
           (PurchasedNormalRowBounds (R xm).normal (registeredStressCoordinateMetric n) J (R xm).packet.window t (rowCost stage) (inverseCost stage)) ∧
-          (R xm).packet.window=Metric.ball (R xm).center t ∧
+          RegisteredMaterialWindow retainRows (R xm).normal (R xm).packet.window (R xm).center
+            t (min t (1/2)) (material stage) (rowCost stage) (inverseCost stage) ∧
           (∀ hw:0<t/128,∀ Z⊆(R xm).packet.window,
             (R xm).packet.JointCoefficientPrice (material stage) ⟨t/128,hw⟩ Z (integralPrice stage)) ∧
           ∀ (v:{s:ℝ // 0<s}), (v:ℝ)≤1 → (v:ℝ)≤2*t → ∀ Z ⊆ (R xm).packet.window,
@@ -253,8 +346,34 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
         ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
           (1/2:ℝ)≤∑ k : Fin (p+1), d^k.val*(target k.val).intensities R E₀ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2 := by
+            ((G i).labels z a).1 ((G i).labels z a).2
+
+set_option maxHeartbeats 50000000 in
+theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_material_receipts_row_orders (retainRows : Bool)
+    {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {atlas : BufferedScalarAtlas L n M} {chart : L → M}
+    {hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
+    {rawSmooth : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)}
+    {B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
+    {live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1:ℝ)) B'}
+    {p : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+    {r tol : ℝ}
+    (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (installed : OriginalRadialPrimaryInstallationWithJointShell true true (tol:=tol)
+      (j₀:=registeredMaterialTensor n) (basis₀:=basis₀) (chart:=chart)
+      (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (laws:=fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
+      (bodies:=fun _ _ k => nativeSamplingUnitBall k)
+      (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+      (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») r (fun book => book.originalOuterShell)) :
+    RegisteredJointStageReceipts (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) («D»:=«D») (live:=live) retainRows installed := by
   classical
+  unfold RegisteredJointStageReceipts
   obtain ⟨book,δ₁,hδ,small,bank,fit,cash,shell,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,serve⟩ := installed
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,shell,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
@@ -266,8 +385,8 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
   intro room positive within comparison velocity
   obtain ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,law,depthPaid,readerPaid,
     early,hEarly,entries⟩ := select room positive within comparison velocity
-  obtain ⟨aux,firstCap,firstPos,purchase⟩ :=
-    exists_registered_integral_purchase atlas unit chosen prices room positive wanted
+  obtain ⟨aux,firstCap,sourceObs,firstPos,purchase⟩ :=
+    exists_registered_integral_purchase_with_atlas atlas unit chosen prices room positive wanted
   have prepaid:=OriginalTerminalTemplates.Anchors.sampledBookPricesAt.gaussian
     (holdPivot:=true) (quadratic:=true) cash
   let firstRow:=max 1 (tol+quote.Kfast+quote.η)
@@ -287,7 +406,8 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
   let highSlow (k:ℕ) (B I:ℝ):=registeredIntegralRawFee (material k) bank.stemBudget (B+1)
     (reader k B I) (whole k) ‖(registeredStressCoordinateMetric n).symm.toContinuousLinearMap‖
   have highOne (k:ℕ) (B I:ℝ):1≤highSlow k B I:=(le_max_right _ _).trans (le_max_right _ _)
-  refine ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,?_⟩
+  refine ⟨chosen,prices,source,aux,collar,rooms,quote,
+    RegisteredSourceFields.mk retainRows law sourceObs,initialFee,highSlow,highOne,?_⟩
   intro parAt required
   obtain ⟨degrees,gap⟩ := registered_degree_schedule parAt required
   obtain ⟨slots,reserve,speeds,layout,coord,angular,inventory,ask⟩ := entries parAt degrees
@@ -473,7 +593,13 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
         intro j count coeff agrees l
         have jets:=purchased j count coeff agrees l
         exact ⟨jets.1,fun k hk=>jets.2 k (hk.trans (le_max_right _ _))⟩
-      refine ⟨prior,rows,window,?_,reprice⟩
+      have ht : 0 < t₁ := by
+        have paidWidth : 0 < t₁/128 := rest.choose
+        linarith only [paidWidth]
+      have highWindow := registered_material_window_paid retainRows (R xm).normal
+        (material stage) ht window rows
+        (fun v oneV fits Z inside => (fullCharge xm v oneV fits Z inside).2)
+      refine ⟨prior,rows,highWindow,?_,reprice⟩
       intro hw Z inside
       have power:state.amplitude^(blockExponent stage/2-par.β-(blockExponent stage/640-par.β))≤1 :=
         Real.rpow_le_one state.positive.le state.small.le (by linarith only [blockExponent_pos stage])
@@ -510,6 +636,36 @@ theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_materia
     refine readerPaidAt stage (rowCost stage) (inverseCost stage) _ ?_ (J+513)
       ((trace xm).2.1.1 z (A.subset hz))
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using rows.2 0 (Nat.zero_le _) z hz
+
+#print axioms OriginalRadialPrimaryInstallationWithJointShell.registered_stage_material_receipts_row_orders
+
+set_option maxHeartbeats 50000000 in
+theorem OriginalRadialPrimaryInstallationWithJointShell.registered_stage_material_receipts
+    {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {atlas : BufferedScalarAtlas L n M} {chart : L → M}
+    {hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
+    {rawSmooth : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)}
+    {B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
+    {live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1:ℝ)) B'}
+    {p : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+    {r tol : ℝ}
+    (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (installed : OriginalRadialPrimaryInstallationWithJointShell true true (tol:=tol)
+      (j₀:=registeredMaterialTensor n) (basis₀:=basis₀) (chart:=chart)
+      (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (laws:=fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
+      (bodies:=fun _ _ k => nativeSamplingUnitBall k)
+      (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+      (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») r (fun book => book.originalOuterShell)) :
+    RegisteredJointStageReceipts (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) («D»:=«D») (live:=live) false installed :=
+  OriginalRadialPrimaryInstallationWithJointShell.registered_stage_material_receipts_row_orders
+    (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) («D»:=«D») (live:=live) false unit installed
 
 #print axioms OriginalRadialPrimaryInstallationWithJointShell.registered_stage_material_receipts
 

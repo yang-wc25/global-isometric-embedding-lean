@@ -980,18 +980,16 @@ theorem OriginalTerminalTemplates.registered_mass_initial_jet_with_prices [Decid
     rw [show blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β) =
       blockExponent failed.stage/2-blockExponent failed.stage/640 by ring]
     exact (flight.2.2 x band).2.1
-  have floor (i : ↥part.labels) :=
-    RegisteredFailedStage.registered_center_jets_with_prices (aux:=aux) failed smooth hμ hμ₁ P geometry phase wave
-      (prices.prices failed.stage).2.1 source 0 low (owner i.val) (part.equation rooms i).domain
-      (part.equation rooms i).openDomain
-      (fun z hz => (rooms i.val).normal.inside ((rooms i.val).packet.inDomain ((rooms i.val).subset hz)))
-      (seen i.val)
   constructor
   · obtain ⟨K,_,right⟩ := OriginalTerminalTemplates.originalOuterShell.pays_right (cbk:=cbk)
       (parameter:=parameter) shell
-    obtain ⟨np,prim,actual⟩ := part.registered_gauge_masked_grid rooms
-      (fun i => right bank (rooms i.val) (trace i.val)) order p scalar step atoms P band v narrow bumps cut
-      rate value rp early weightL α ha admitted (fun i => (floor i).1)
+    obtain ⟨np,prim,actual,_⟩ := RegisteredFailedStage.registered_masked_strain_purchase
+      (aux:=aux) (h:=qFrame) (tensor:=j₀) (metric:=met) (H:=fun o => momentCore o) (r:=rad)
+      (laws:=fun o => nativeRadialLaws (ordinaryLaw o))
+      (body:=fun o => nativeRadialBodies (ordinaryBody o))
+      failed smooth hμ hμ₁ P geometry phase wave (prices.prices failed.stage).2.1
+      source depth grade band (own:=owner) rooms part seen widthEq order p scalar step atoms
+      v narrow bumps cut rate value rp early K ha (fun i => right bank (rooms i.val) (trace i.val)) admitted
     exact ⟨prim,_,np,actual⟩
   intro prim F actual loss target high threshold under seed B₁ coeff bp data observer
   apply registered_slot_scale (J:=J) (w:=w) (fun j => (seed j).chartRead observer)

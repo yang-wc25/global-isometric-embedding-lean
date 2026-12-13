@@ -449,6 +449,42 @@ theorem MixedPhysicalSite.fourthExit_width {n stage : ℕ} {κ «ι» M : Type*}
   exact fourthExitSlope_width par site.positive site.small
 
 #print axioms MixedPhysicalSite.fourthExit_width
+
+open scoped BigOperators
+
+/-- Transport the very same filtered list to the last observation.
+At derivative order zero the error sum is unchanged. At positive orders
+scale the entire inequality, so no sign assumption on individual fees
+or on their sum is needed. -/
+theorem quarticModeBill.radial_exit {n stage m g N : ℕ} {κ idx M : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    {site : MixedPhysicalSite κ idx n M} {i : Fin 4}
+    {data : QuarticComponentData n idx N} {keep : Fin N → Prop} [DecidablePred keep]
+    (paid : quarticModeBill site i g data keep)
+    (fit : (site.fourthExit stage).δ ≤ site.δ) (grade : m ≤ g) :
+    quarticModeBill (site.fourthExit stage) i m
+      (data.exitPrices site.δ (site.fourthExit stage).δ) keep := by
+  let w := (site.fourthExit stage).δ
+  have hw : 0 < w := Real.rpow_pos_of_pos site.positive _
+  have hd : 0 < site.δ := hw.trans_le fit
+  have move : site.δ ^ (-3*(i.val:ℝ)/2) ≤ w ^ (-3*(i.val:ℝ)/2) := by
+    rw [neg_mul,neg_div,Real.rpow_neg hw.le,Real.rpow_neg hd.le]
+    exact inv_anti₀ (Real.rpow_pos_of_pos hw _) (Real.rpow_le_rpow hw.le fit (by positivity))
+  intro b z hz
+  obtain ⟨value,errors⟩ := paid b z hz
+  refine ⟨value.trans (mul_le_mul_of_nonneg_left move (Real.rpow_nonneg site.positive.le _)),?_⟩
+  intro k hk
+  have ratio : 0 ≤ w / site.δ := div_nonneg hw.le hd.le
+  have small : (w / site.δ)^k ≤ 1 :=
+    pow_le_one₀ ratio ((div_le_one hd).mpr fit)
+  change (Real.sqrt site.amplitude)^(i.val+1) *
+    (∑ a with keep a, (w/site.δ)^k * data.packetError b z k a) ≤ site.amplitude^(2+1/8:ℝ)
+  rw [← Finset.mul_sum,mul_left_comm]
+  exact (mul_le_mul_of_nonneg_left (errors k (hk.trans grade)) (pow_nonneg ratio k)).trans
+    (mul_le_of_le_one_left (Real.rpow_nonneg site.positive.le _) small)
+
+#print axioms quarticModeBill.radial_exit
+
 end CriticalEmbedding.Convergence
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

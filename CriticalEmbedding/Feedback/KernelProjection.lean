@@ -1036,19 +1036,15 @@ set_option maxHeartbeats 75000000 in
 /-- Start with the prescribed homogeneous Gaussian and force every
 subsequent solve by the negative of the preceding measured remainder.
 Both columns retain their actual section and all moment prices. -/
-theorem MaterialHaarRoom.registered_primary_series
+abbrev MaterialHaarRoom.RegisteredPrimarySeriesAt
     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
     {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
     {yc : X} (P : MaterialHaarRoom law body N₁ yc)
-    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
-    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
-    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
-    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
-    :
-    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
+    (ε : ℝ) (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
+    ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
     ∀ (χ : ℕ → X → ℝ) (compact : ∀ i, HasCompactSupport (χ i))
     (J₀ : ℕ → ℕ) {ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
     (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : ∀ i, tsupport (χ i) ⊆ ball y₀ r)
@@ -1169,11 +1165,30 @@ theorem MaterialHaarRoom.registered_primary_series
     let cov := fun i => ordinaryReturnCovectors c d β carrier (A i) (B i) (a i) (b i)
     let H := fun i => (homogeneousStress N₁.stress G (fun w ↦ χ i w • (cov i w).1) x k : ℂ) +
       Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ i w • (cov i w).2) x k : ℂ)
-    (∑ i ∈ Finset.range (L₀+1), H i) = -(carrier x * src (L₀+1) y q) := by
+    (∑ i ∈ Finset.range (L₀+1), H i) = -(carrier x * src (L₀+1) y q)
+
+set_option maxHeartbeats 75000000 in
+theorem MaterialHaarRoom.registered_primary_series_uniform
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    :
+    let ids₀ := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
+    MaterialHaarRoom.RegisteredPrimarySeriesAt P j c center t basis ε ids₀ := by
   classical
-  obtain ⟨ids₀,fee₀,nn,inverse⟩ := exists_priced_registered_feedback_profiles
+  intro ids₀
+  unfold MaterialHaarRoom.RegisteredPrimarySeriesAt
+  obtain ⟨fee₀,nn,inverse⟩ := exists_priced_registered_feedback_profiles_uniform
     (n:=n) (M:=M) (Vg:=S) (qFrame:=h) floor cap lower upper
-  refine ⟨ids₀,fee₀,nn,?_⟩
+  refine ⟨fee₀,nn,?_⟩
   intro χ compact J₀ ord Z mesh y₀ r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C room sample held metric geo
     order ell hc reg cut field addr ξ β sym physical tests pair W gap raw Q chirp rank
   have banks (i : ℕ) := P.registered_kernel_on_ball_gain_unit j c center t
@@ -1246,6 +1261,27 @@ theorem MaterialHaarRoom.registered_primary_series
       rw [Finset.sum_range_succ,ih (by omega),actual m (by omega)]
       ring
   exact telescopes (L₀+1) le_rfl
+
+#print axioms MaterialHaarRoom.registered_primary_series_uniform
+
+set_option maxHeartbeats 75000000 in
+theorem MaterialHaarRoom.registered_primary_series
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    :
+    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ),
+      MaterialHaarRoom.RegisteredPrimarySeriesAt P j c center t basis ε ids₀ := by
+  exact ⟨(exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
+    P.registered_primary_series_uniform std j c center t basis lower upper pos sel paid⟩
 
 #print axioms MaterialHaarRoom.registered_primary_series
 
@@ -1433,21 +1469,15 @@ set_option maxHeartbeats 95000000 in
 the projection error displayed separately. The same fixed rectangles
 certify all finite prefixes, and their depth is not tied to the order
 of the projection series. -/
-theorem MaterialHaarRoom.registered_primary_fields
+abbrev MaterialHaarRoom.RegisteredPrimaryFieldsAt
     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
     {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
     {yc : X} (P : MaterialHaarRoom law body N₁ yc)
-    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
-    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
-    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
-    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
-    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
-    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
-    :
-    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
+    (ε : ℝ) (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
+    ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
     ∀ (χ : ℕ → X → ℝ) (compact : ∀ i, HasCompactSupport (χ i))
     (J₀ : ℕ → ℕ) {ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
     (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : ∀ i, tsupport (χ i) ⊆ ball y₀ r)
@@ -1588,10 +1618,31 @@ theorem MaterialHaarRoom.registered_primary_fields
         let q := back (registeredProjectionSeries (proj x - proj c) v m)
         let drift := -proj x ((⇑(proj x-proj c))^[m+1] v)
         (strain (∑ i ∈ I, U i) : ℂ) + Complex.I*(strain (∑ i ∈ I, V i) : ℂ) =
-          2 * (-(carrier x * src (L₀+1) ((d:ℝ)⁻¹ • (x-c)) q) - ∑ i ∈ I, hom i drift) := by
+          2 * (-(carrier x * src (L₀+1) ((d:ℝ)⁻¹ • (x-c)) q) - ∑ i ∈ I, hom i drift)
+
+set_option maxHeartbeats 95000000 in
+theorem MaterialHaarRoom.registered_primary_fields_uniform
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    :
+    let ids₀ := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
+    MaterialHaarRoom.RegisteredPrimaryFieldsAt P j c center t basis ε ids₀ := by
   classical
-  obtain ⟨ids₀,fee₀,nn,purchase⟩ := P.registered_primary_series std j c center t basis lower upper pos sel paid
-  refine ⟨ids₀,fee₀,nn,?_⟩
+  intro ids₀
+  unfold MaterialHaarRoom.RegisteredPrimaryFieldsAt
+  obtain ⟨fee₀,nn,purchase⟩ := P.registered_primary_series_uniform std j c center t basis lower upper pos sel paid
+  refine ⟨fee₀,nn,?_⟩
   intro χ compact J₀ ord Z mesh y₀ r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C room sample held metric geo
     order ell hc reg cut field addr ξ β sym physical tests pair W gap raw Q chirp rank
   obtain ⟨K₀,F₀',nk,nf,bank⟩ := purchase χ compact J₀ room sample held metric geo order ell hc reg cut rank
@@ -1620,6 +1671,29 @@ theorem MaterialHaarRoom.registered_primary_fields
   dsimp only at eq
   rw [backX] at eq
   exact eq
+
+#print axioms MaterialHaarRoom.registered_primary_fields_uniform
+
+set_option maxHeartbeats 95000000 in
+theorem MaterialHaarRoom.registered_primary_fields
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    :
+    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ),
+      MaterialHaarRoom.RegisteredPrimaryFieldsAt P j c center t basis ε ids₀ := by
+  exact ⟨(exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
+    P.registered_primary_fields_uniform std j c center t basis he sF nonzero lower upper pos sel paid⟩
 
 #print axioms MaterialHaarRoom.registered_primary_fields
 

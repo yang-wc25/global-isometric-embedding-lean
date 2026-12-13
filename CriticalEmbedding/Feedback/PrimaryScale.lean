@@ -1103,6 +1103,201 @@ theorem registered_gain_step_rate (j : S ≃ₗ[ℝ] SymmetricSquare X)
 #print axioms registered_gain_rates
 #print axioms registered_gain_step_rate
 
+/-- The annular factor acts on the differentiated cutoff only. We may
+therefore evaluate the old numerical rate at this effective width. This
+does not change the cutoff or its support in the analytic estimate. -/
+def registeredMomentGate (gate : Pos) (R : ℝ) (N : ℕ) (rp : 0 < R) : Pos :=
+  ⟨(gate:ℝ)*R^N,mul_pos gate.property (pow_pos rp _)⟩
+
+set_option maxHeartbeats 6400000 in
+theorem registered_weighted_kernel_upper (R : ℝ) (N : ℕ) (rp : 0 < R)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ price gap : ℝ) :
+    let g := registeredMomentGate gate R N rp
+    let cost := fun a b => registeredKernelFee j ξ β J d width g K C T shift cG G₀ a price gap b
+    ∀ a b : ℝ, 0 ≤ a → 0 ≤ b →
+      registeredWeightedKernelFee R N j ξ β J d width gate K C T shift cG G₀ a price gap b ≤
+        max 0 (cost 1 0)*a + max 0 (cost 0 1)*b := by
+  intro g cost a b na nb
+  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+  let comp := registeredComplementFee j ξ J d C T shift H
+  let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+    (b*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/width*(1+gap⁻¹))))
+  let grad := fun v : Pos => b*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/v*(1+gap⁻¹)))
+  have gc : max 0 (grad gate)/R^N = max 0 (grad g) := by
+    have hi : 0 ≤ (R^N)⁻¹ := inv_nonneg.mpr (pow_nonneg rp.le _)
+    have eq : grad g = (R^N)⁻¹*grad gate := by
+      dsimp only [grad,g,registeredMomentGate]
+      simp only [div_eq_mul_inv,mul_inv_rev]
+      ring
+    rw [eq,mul_max_of_nonneg _ _ hi,mul_zero,div_eq_mul_inv,mul_comm]
+  have lin (t : ℝ) : comp t = comp 1*t := by
+    dsimp only [comp,registeredComplementFee]
+    ring
+  have charge : cost 1 0 = comp 1+(2:ℝ)^J*comp 1 := by
+    dsimp only [cost,registeredKernelFee,comp,H]
+    simp only [zero_mul,mul_zero,max_self,zero_add,Complex.norm_I,mul_one]
+  have limit : comp 1+comp 1 ≤ max 0 (cost 1 0) := by
+    rcases le_total 0 (comp 1) with h | h
+    · apply le_trans _ (le_max_right _ _)
+      rw [charge]
+      exact add_le_add le_rfl (le_mul_of_one_le_left h (one_le_pow₀ (by norm_num)))
+    · exact (add_nonpos h h).trans (le_max_left _ _)
+  have scalar : max 0 off + max 0 (grad g) = cost 0 1*b := by
+    have decomp : cost 0 b = cost 1 0*0 + cost 0 1*b :=
+      registered_gain_kernel_linear j ξ β J d width g K C T shift cG G₀ price gap 0 b nb
+    change max 0 off + max 0 (grad g) + comp 0 + (2:ℝ)^J*‖Complex.I‖*comp 0 = _ at decomp
+    simpa only [lin 0,mul_zero,add_zero,zero_add] using decomp
+  change max 0 off + max 0 (grad gate)/R^N + comp a + comp a ≤ _
+  rw [gc,scalar,lin a]
+  exact (show cost 0 1*b+comp 1*a+comp 1*a = (comp 1+comp 1)*a+cost 0 1*b by ring).le.trans
+    (add_le_add (mul_le_mul_of_nonneg_right limit na)
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) nb))
+
+#print axioms registered_weighted_kernel_upper
+
+/-- Anchor the subtraction at the actual centre c. This avoids any
+unpriced difference between the projection at c and at the mask centre.
+The same window and projection are used in both estimates. -/
+theorem registered_primary_gate_projection {J : ℕ} {d w gate : Pos}
+    {C : ℝ} {u c : X} {proj : X → S →L[ℝ] S}
+    (paid : ForcingJet (J+1) w (ball u (2*(gate:ℝ))) (ball u (2*(gate:ℝ))) proj C)
+    (inside : c ∈ ball u (2*(gate:ℝ))) (fits : (d:ℝ) ≤ gate)
+    (narrow : (d:ℝ) ≤ w) (small : (w:ℝ) ≤ 1) (q : S) (fixed : proj c q = q) :
+    let U := ball u (2*(gate:ℝ))
+    let ev := ContinuousLinearMap.apply ℝ S q
+    let shift := ‖ev‖*(4*((gate:ℝ)/w)*C)
+    ForcingJet J d U U (fun z => proj z q) (‖ev‖*C) ∧
+      ForcingJet J d U U (fun z => proj z q-q) shift := by
+  intro U ev shift
+  obtain ⟨full,diff,_⟩ :=
+    registered_projection_on_ball (d:=d) paid c c inside (narrow.trans small)
+  simp only [max_eq_right narrow,div_self w.property.ne',max_self,one_pow,one_mul,
+    sub_self,norm_zero,add_zero] at full diff
+  have distance : dist u c < 2*(gate:ℝ) := by rw [dist_comm]; exact mem_ball.mp inside
+  have bound : max ((2*(gate:ℝ)+dist u c)/(w:ℝ)) ((d:ℝ)/w) ≤ 4*((gate:ℝ)/w) := by
+    rw [← mul_div_assoc]
+    exact max_le (div_le_div_of_nonneg_right (by linarith only [distance]) w.property.le)
+      (div_le_div_of_nonneg_right (by linarith only [fits,gate.property]) w.property.le)
+  exact registered_projection_test isOpen_ball full
+    (diff.increase (mul_le_mul_of_nonneg_right bound paid.budget.2.1)) q fixed
+
+/-- Seven moments suppress the cutoff derivative. Neither the gate
+radius nor the source radius is substituted for the projection width.
+A constant fraction of the enlarged flat ball is sufficient. -/
+theorem registered_primary_gate_ratio (d w gate : Pos) (a δ B ρ T : ℝ)
+    (hp : 0 < a) (np : 0 < ρ) (nt : 0 ≤ T)
+    (fits : (d:ℝ) ≤ gate) (small : (w:ℝ) ≤ 1)
+    (width : (gate:ℝ) ≤ B*(w:ℝ)*a^(7*δ)) :
+    let R := ρ*a^(-δ)
+    let g := registeredMomentGate gate R 7 (mul_pos np (Real.rpow_pos_of_pos hp _))
+    let L := max (max B (ρ^7)⁻¹) (max (4*T*B) B)
+    registeredGainRatio d w g (T*(4*((gate:ℝ)/w))) ≤ L*a^(7*δ) := by
+  intro R g L
+  have ap := (Real.rpow_pos_of_pos hp (7*δ)).le
+  have ratio : (gate:ℝ)/w ≤ B*a^(7*δ) :=
+    (div_le_iff₀ w.property).mpr (width.trans_eq (by ring))
+  have dw : (d:ℝ)/w ≤ B*a^(7*δ) :=
+    (div_le_div_of_nonneg_right fits w.property.le).trans ratio
+  have dd : (d:ℝ) ≤ B*a^(7*δ) :=
+    ((le_div_iff₀ w.property).mpr (mul_le_of_le_one_right d.property.le small)).trans dw
+  have norm : 0 ≤ (gate:ℝ)/w := div_nonneg gate.property.le w.property.le
+  have dr : |T*(4*((gate:ℝ)/w))| ≤ (4*T*B)*a^(7*δ) := by
+    rw [abs_of_nonneg (mul_nonneg nt (mul_nonneg (by norm_num) norm))]
+    exact (show T*(4*((gate:ℝ)/w)) = (4*T)*((gate:ℝ)/w) by ring).le.trans
+      ((mul_le_mul_of_nonneg_left ratio (by positivity : 0 ≤ 4*T)).trans_eq (by ring))
+  have dg : (d:ℝ)/g ≤ (ρ^7)⁻¹*a^(7*δ) := by
+    apply (div_le_iff₀ g.property).mpr
+    apply fits.trans_eq
+    change (gate:ℝ) = (ρ^7)⁻¹*a^(7*δ)*((gate:ℝ)*(ρ*a^(-δ))^7)
+    rw [mul_pow,← Real.rpow_mul_natCast hp.le,
+      show -δ*((7:ℕ):ℝ) = -(7*δ) by norm_num <;> ring,Real.rpow_neg hp.le]
+    have pp := Real.rpow_pos_of_pos hp (7*δ)
+    field_simp <;> ring
+  unfold registeredGainRatio L
+  refine max_le (max_le (dw.trans ?_) (dg.trans ?_)) (max_le (dr.trans ?_) (dd.trans ?_))
+  · exact mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_left _ _)) ap
+  · exact mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_left _ _)) ap
+  · exact mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_right _ _)) ap
+  · exact mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) ap
+
+#print axioms registered_primary_gate_projection
+#print axioms registered_primary_gate_ratio
+
+/-- A flat germ about the solving centre gives membership in the
+actual cutoff window, even for an anchor chosen by another cell. -/
+theorem registered_primary_projection_from_flat {J : ℕ} {d w gate : Pos}
+    {C R : ℝ} {u c : X} {proj : X → S →L[ℝ] S} {θ : X → ℝ}
+    (paid : ForcingJet (J+1) w (ball u (2*(gate:ℝ))) (ball u (2*(gate:ℝ))) proj C)
+    (held : tsupport θ ⊆ ball u (2*(gate:ℝ)))
+    (rp : 0 < R) (flat : ∀ y : X, ‖y‖ < R → θ =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1)
+    (fits : (d:ℝ) ≤ gate) (narrow : (d:ℝ) ≤ w) (small : (w:ℝ) ≤ 1)
+    (q : S) (fixed : proj c q = q) :
+    let U := ball u (2*(gate:ℝ))
+    let ev := ContinuousLinearMap.apply ℝ S q
+    let T := ‖ev‖*C
+    c ∈ U ∧ 0 ≤ T ∧
+      ForcingJet J d U U (fun z => proj z q) T ∧
+      ForcingJet J d U U (fun z => proj z q-q) (T*(4*((gate:ℝ)/w))) := by
+  intro U ev T
+  have eq : θ c = 1 := by
+    simpa only [smul_zero,add_zero] using
+      (flat 0 (by simpa only [norm_zero] using rp)).eq_of_nhds
+  have inside : c ∈ U := held (subset_tsupport θ (ne_of_eq_of_ne eq one_ne_zero))
+  have both := registered_primary_gate_projection paid inside fits narrow small q fixed
+  refine ⟨inside,mul_nonneg (norm_nonneg _) paid.budget.2.1,both.1,?_⟩
+  exact both.2.increase (show ‖ev‖*(4*((gate:ℝ)/w)*C) ≤ T*(4*((gate:ℝ)/w)) by
+    unfold T
+    exact le_of_eq (by ring))
+
+#print axioms registered_primary_projection_from_flat
+
+set_option maxHeartbeats 12000000 in
+/-- The plateau radius controls the differentiated cutoff. The incoming
+profile may already carry its own spatial moment and is charged once. -/
+theorem registered_primary_gate_step_rate
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d w gate : Pos) (K C T cG G₀ price gap : ℝ)
+    (Ksec Kact a η W E «D» δ B ρ : ℝ)
+    (hp : 0 < a) (small : a ≤ 1) (ne : 0 ≤ η)
+    (ns : 0 ≤ Ksec) (nk : 0 ≤ Kact) (e : 0 ≤ E) (nd : 0 ≤ «D»)
+    (angle : 0 ≤ price*(1+gap⁻¹)) (bound : price*(1+gap⁻¹) ≤ W*a^(-η))
+    (np : 0 < ρ) (nt : 0 ≤ T)
+    (fits : (d:ℝ) ≤ gate) (short : (w:ℝ) ≤ 1)
+    (width : (gate:ℝ) ≤ B*(w:ℝ)*a^(7*δ)) :
+    let R := ρ*a^(-δ)
+    let g := registeredMomentGate gate R 7 (mul_pos np (Real.rpow_pos_of_pos hp _))
+    let shift := T*(4*((gate:ℝ)/w))
+    let cost := fun s b => registeredKernelFee j ξ β J d w g K C T shift cG G₀ s price gap b
+    let L₀ := max (max B (ρ^7)⁻¹) (max (4*T*B) B)
+    let rates := registeredGainRates j ξ β J K C T cG G₀
+    let fixed := rates.1*(|(2:ℝ)|⁻¹*Ksec*
+      («D»+((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*E))) + rates.2*W*E
+    0 ≤ fixed*L₀ ∧
+      registeredGainStep cost J Ksec Kact a η E «D» ≤ fixed*L₀*a^(-η)*a^(7*δ) := by
+  intro R g shift cost L₀ rates fixed
+  have smallRatio : registeredGainRatio d w g shift ≤ L₀*a^(7*δ) :=
+    registered_primary_gate_ratio d w gate a δ B ρ T hp np nt fits short width
+  have nw : 0 ≤ W := by
+    by_contra! h
+    exact (not_lt_of_ge (angle.trans bound))
+      (mul_neg_of_neg_of_pos h (Real.rpow_pos_of_pos hp _))
+  have nl : 0 ≤ L₀ := (inv_nonneg.mpr (pow_nonneg np.le 7)).trans
+    ((le_max_right _ _).trans (le_max_left _ _))
+  obtain ⟨_,n₁,n₂,_⟩ := registered_gain_rates j ξ β J d w g K C T shift cG G₀ price gap angle
+  have nf : 0 ≤ fixed := by
+    change 0 ≤ rates.1 at n₁
+    change 0 ≤ rates.2 at n₂
+    unfold fixed
+    positivity
+  refine ⟨mul_nonneg nf nl,?_⟩
+  have rate := registered_gain_step_rate j ξ β J d w g K C T shift cG G₀ price gap
+    Ksec Kact a η W E «D» hp small ne ns nk e nd angle bound
+  exact rate.trans ((mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left smallRatio nf) (Real.rpow_nonneg hp.le (-η))).trans_eq (by ring))
+
+#print axioms registered_primary_gate_step_rate
+
 theorem registered_gain_order_floor (ids : ℕ → ℕ → Finset (ℕ × ℕ))
     (extra : ℕ → Finset (ℕ × ℕ)) (J k : ℕ) :
     J+k ≤ registeredGainOrder ids extra J k := by

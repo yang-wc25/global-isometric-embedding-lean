@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.JoinedSlots
+import CriticalEmbedding.Feedback.GramGrade
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -719,9 +719,9 @@ end RegisteredQuadraticTotals
 /-- Diagonal placement of every selected quadratic single-letter row.
 The witness records the shared physical purchase, including both signs and
 the exact tariffs from which the diagonal entries were read. -/
-theorem exists_registered_quadratic_total_all_orders
-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ,
+abbrev RegisteredQuadraticTotalAt
+    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
+    ∃ fee : ℕ → ℕ → ℝ,
     (∀ k l, 0 ≤ fee k l) ∧
     ∀ grade depth : ℕ,
     let m := quarticFeedbackBase grade depth 0
@@ -1054,11 +1054,19 @@ theorem exists_registered_quadratic_total_all_orders
               meanError := 0
               packetError := fun b y k a => if active a ∧ (site.chart b).symm y ∈ room then feeAt k else 0 }
           raw = data ∧ placed = mode
-    registeredPairTotal grid origins mesh idx m timing witness := by
+    registeredPairTotal grid origins mesh idx m timing witness
+
+theorem exists_registered_quadratic_total_all_orders_uniform
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    let ids := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
+    RegisteredQuadraticTotalAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
   classical
-  obtain ⟨ids,fee,nn,plans⟩ := exists_registered_cross_chart_pair_all_orders
+  intro ids
+  unfold RegisteredQuadraticTotalAt
+  obtain ⟨fee,nn,plans⟩ := exists_registered_cross_chart_pair_all_orders_uniform
     (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper
-  refine ⟨ids,fee,nn,?_⟩
+  refine ⟨fee,nn,?_⟩
   intro grade depth m J₀ high site owner tensor met Host law body rad rooms part
   obtain ⟨K,nK,provide⟩ := plans grade depth J₀ high (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
     (Host:=Host) (law:=law) (body:=body) (rad:=rad) rooms part
@@ -1298,6 +1306,16 @@ theorem exists_registered_quadratic_total_all_orders
   have gone : (site.chart b₀).symm y ∉ room :=
     fun h => outside (union_subset_union Subset.rfl incl h)
   simp [data,gone]
+
+#print axioms exists_registered_quadratic_total_all_orders_uniform
+
+theorem exists_registered_quadratic_total_all_orders
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
+      RegisteredQuadraticTotalAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
+  exact ⟨(exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
+    exists_registered_quadratic_total_all_orders_uniform (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper⟩
 
 #print axioms exists_registered_quadratic_total_all_orders
 

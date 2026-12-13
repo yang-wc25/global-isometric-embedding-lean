@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
-import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Endpoint.NativeOriginalCubature
 
 noncomputable section
@@ -357,9 +356,9 @@ placing the return. The finite input indices and constants precede the
 choice of the sheet, center, radius, test directions and source mask.
 The complementary amplitudes use the fixed section of the original
 pencil, with its operator norm as price at every Schwartz order. -/
-theorem exists_priced_registered_harmonic_residual_with_section_and_fields
-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+private abbrev RegisteredHarmonicProfilesAt
+    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
+    ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
     ∀ {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
     {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
     {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
@@ -458,11 +457,19 @@ theorem exists_priced_registered_harmonic_residual_with_section_and_fields
         let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ f) x
         (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row v =
           2*carrier x*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ +
-            carrier x*row drift - 2*hom drift := by
+            carrier x*row drift - 2*hom drift
+
+theorem exists_priced_registered_harmonic_residual_with_section_and_fields_uniform
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    let ids := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose
+    RegisteredHarmonicProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
   classical
-  obtain ⟨ids,fee,nonneg,buy⟩ := exists_physical_double_rows_rectangle
-    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
-  refine ⟨ids,fee,nonneg,?_⟩
+  intro ids
+  unfold RegisteredHarmonicProfilesAt
+  obtain ⟨fee,nonneg,buy⟩ := (exists_physical_double_rows_uniform_rectangle
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose_spec floor cap lower upper
+  refine ⟨fee,nonneg,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P j std c hc t ε pos sel paid he sF nonzero κ _ A₀ B₀ C₀ pa pb pc
     ka kb kc ia ib ic sa sb sc source ss cs sub χ hχ cχ kχ buffer l harmonic hp grade d hd φ wave regφ Z ℓ Δ cG G₀ R₀ R_B F₀ E₀ ord
     Ω field addr ξ β sym label rows carrier G str physical tests pair W gap rank metric geo
@@ -580,6 +587,14 @@ theorem exists_priced_registered_harmonic_residual_with_section_and_fields
     dsimp only [row]; push_cast; ring
   rw [actual]
   linear_combination (norm := ring_nf) 2*kern + carrier x*hr - 2*hh
+
+theorem exists_priced_registered_harmonic_residual_with_section_and_fields
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
+      RegisteredHarmonicProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
+  exact ⟨(exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose,
+    exists_priced_registered_harmonic_residual_with_section_and_fields_uniform (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper⟩
 
 theorem exists_priced_registered_harmonic_residual_with_section
     (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
@@ -913,9 +928,9 @@ theorem MaterialHaarRoom.registered_remainder_moving_tests
 /-- Solve the next kernel equation on a general Schwartz source, with
 the sampled sheet, frequency and center fixed. The input already carries
 the sign of the previous error and receives no additional factor. -/
-theorem exists_priced_registered_feedback_profiles
-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+abbrev RegisteredFeedbackProfilesAt
+    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
+    ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
     ∀ {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
     {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
     {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
@@ -958,11 +973,19 @@ theorem exists_priced_registered_feedback_profiles
       (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
       ∀ k l : ℕ,
         SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
-        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er := by
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er
+
+theorem exists_priced_registered_feedback_profiles_uniform
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    let ids := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose
+    RegisteredFeedbackProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
   classical
-  obtain ⟨ids,fee,nonneg,buy⟩ := exists_physical_double_rows_rectangle
-    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
-  refine ⟨ids,fee,nonneg,?_⟩
+  intro ids
+  unfold RegisteredFeedbackProfilesAt
+  obtain ⟨fee,nonneg,buy⟩ := (exists_physical_double_rows_uniform_rectangle
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose_spec floor cap lower upper
+  refine ⟨fee,nonneg,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P j c hc t ε pos sel paid field addr ξ β sym
     physical tests pair W gap rank F input re im r s T
   obtain ⟨A,B,left,prices⟩ := buy P j c hc t pos sel paid input
@@ -1004,6 +1027,16 @@ theorem exists_priced_registered_feedback_profiles
     change H y q + Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = F y q
     apply Complex.ext <;> simp <;> linarith only [br,bi]
   · exact ⟨rfl,rfl,back,estimates.2⟩
+
+#print axioms exists_priced_registered_feedback_profiles_uniform
+
+theorem exists_priced_registered_feedback_profiles
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
+      RegisteredFeedbackProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
+  exact ⟨(exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose,
+    exists_priced_registered_feedback_profiles_uniform (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper⟩
 
 #print axioms exists_priced_registered_feedback_profiles
 
