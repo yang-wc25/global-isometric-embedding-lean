@@ -272,6 +272,85 @@ private theorem rawRows_assemble {P X K G B Y H I J : Type*}
     (fun t => ContDiffOn ℝ ∞ t U) (fun t => ContDiffOn ℝ ∞ t U)
     sw sc read stable keepA fixed
 
+/- Factor the two certificates before specializing the spaces. In particular,
+the normed structures on iterated operator spaces are inferred with free
+variables. The array law mentions neither the dual coordinates nor the
+operator witnessing the held readings. -/
+section RawTableCertificates
+variable {P X K B Y H I J : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [Fintype I] [Fintype J]
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private def rawInputData (E₁ : Type*) [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    (O : Set (P × X)) (β : P × X → J → B) (mask : P × X → J → ℝ)
+    (weak : P → X → B → B → I → ℝ) : Prop :=
+  ∃ (basis : I → E₁) (op : P × X → E₁ →L[ℝ] B →L[ℝ] B →L[ℝ] ℝ),
+    (ContDiffOn ℝ ∞ op O ∧ (∀ h,ContDiffOn ℝ ∞ (fun w => β w h) O) ∧
+      ∀ h,ContDiffOn ℝ ∞ (fun w => mask w h) O) ∧
+    (∀ p p' x, op (p,x) = op (p',x) ∧ β (p,x) = β (p',x) ∧ mask (p,x) = mask (p',x)) ∧
+    weak = fun p x u v h => op (p,x) (basis h) u v
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private def rawFieldData (O : Set (P × X)) (same : P → P → X → Prop)
+    (pair : Y →L[ℝ] K →L[ℝ] ℝ) (β : P × X → J → B) (mask : P × X → J → ℝ)
+    (native : ∀ p x, (p,x) ∈ O → (Fin 96 → K) → (Fin 2 → B) → J → Fin 2 → Fin 96 → Fin 96 → ℝ) : Prop :=
+  ∃ A : P × X → B →L[ℝ] B →L[ℝ] Y,
+    ContDiffOn ℝ ∞ A O ∧
+    (∀ p x (hx : (p,x) ∈ O), ∀ a b,
+      rawRows pair (A (p,x)) (β (p,x)) (mask (p,x)) a b = native p x hx a b) ∧
+    ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x → A (p,x) = A (p',x)
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private def rawArrayLaw (G : Type*) [Fintype G] (O : Set (P × X)) (same : P → P → X → Prop)
+    (weak : P → X → B → B → I → ℝ)
+    (native : ∀ p x, (p,x) ∈ O → (Fin 96 → K) → (Fin 2 → B) → J → Fin 2 → Fin 96 → Fin 96 → ℝ) : Prop :=
+  ∀ (U : Set ((P × X) × K)) (u : G → (P × X) × K → B) (r : G → (P × X) × K → Fin 2 → B)
+    (l : G → (P × X) × K → Fin 96 → K),
+    (∀ w ∈ U,w.1 ∈ O) →
+    (∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x →
+      ∀ v, let w := ((p,x),v); let w' := ((p',x),v); (w ∈ U ↔ w' ∈ U) ∧
+        ∀ j, u j w = u j w' ∧ r j w = r j w' ∧ l j w = l j w') →
+    (∀ j,ContDiffOn ℝ ∞ (u j) U ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) U) ∧
+      ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) U) →
+    ∃ (wk : ((P × X) × K) → G × Fin 2 → I → ℝ)
+      (col : ((P × X) × K) → G → J → Fin 2 → Fin 96 → Fin 96 → ℝ),
+      ContDiffOn ℝ ∞ wk U ∧ ContDiffOn ℝ ∞ col U ∧
+      (∀ w ∈ U, ∀ i, wk w i = weak w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)) ∧
+      (∀ w (_hw : w ∈ U) (hx : w.1 ∈ O) j, col w j = native w.1.1 w.1.2 hx (l j w) (r j w)) ∧
+      ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x →
+        ∀ v, wk ((p,x),v) = wk ((p',x),v) ∧ col ((p,x),v) = col ((p',x),v)
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private theorem rawRows_fromField (G : Type*) [Fintype G]
+    {O : Set (P × X)} {same : P → P → X → Prop}
+    {pair : Y →L[ℝ] K →L[ℝ] ℝ} {β : P × X → J → B} {mask : P × X → J → ℝ}
+    {weak : P → X → B → B → I → ℝ}
+    {native : ∀ p x, (p,x) ∈ O → (Fin 96 → K) → (Fin 2 → B) → J → Fin 2 → Fin 96 → Fin 96 → ℝ}
+    (data : rawInputData H O β mask weak) (cert : rawFieldData O same pair β mask native) :
+    rawArrayLaw G O same weak native := by
+  unfold rawInputData at data
+  unfold rawFieldData at cert
+  unfold rawArrayLaw
+  obtain ⟨basis,op,inputs,base,eq⟩ := data
+  subst weak
+  obtain ⟨A,regular,read,keep⟩ := cert
+  intro U u r l adm fixed smooth
+  exact rawRows_assemble O U same u r l A pair basis op β mask native
+    adm smooth inputs base regular read keep fixed
+
+end RawTableCertificates
+
 private theorem rawWindow_transport {Z V T : Type*} {U W : Set Z}
     {wk : Z → V} {col : Z → T} {good : V → Prop} {full : T → Prop}
     (test : ∀ w, w ∈ W ↔ w ∈ U ∧ good (wk w) ∧ full (col w))
@@ -501,6 +580,20 @@ private theorem MaterialKernelPatch.raw_table_read
   exact rawRows_read C₀.ker (Forms b P s) T (P.varyingStressEquiv b q a ha p x hx imm)
     A read (P.cubicBeta s) (P.cubicMask s) l r
 
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private theorem MaterialKernelPatch.raw_input_data
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    rawInputData (↥P.domain) P.rawSource
+      (fun w => P.cubicBeta (MarkAt w.1 w.2)) (fun w => P.cubicMask (MarkAt w.1 w.2))
+      (P.weakBasisValues b) := by
+  unfold rawInputData
+  refine ⟨(fun h => finBasis ℝ P.domain h), (fun w => P.cubicOperator b (MarkAt w.1 w.2)),
+    P.raw_table_inputs b hf hflag hsite, ?_, rfl⟩
+  exact fun _ _ _ => ⟨rfl,rfl,rfl⟩
+
 /- Eliminate the field certificate while p, x and the left/right
 coordinates are still free. The smooth-array argument never needs to
 unfold the equation for the kernel of the continued operator. -/
@@ -513,16 +606,15 @@ private theorem MaterialKernelPatch.raw_table_field
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     let C₀ := AtCompression q a ha imm
-    let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
-    ∃ A : Parameter × ChartSpace → Cov →L[ℝ] Cov →L[ℝ] Y,
-      ContDiffOn ℝ ∞ A P.rawSource ∧
-      (∀ p x (hx : (p,x)∈P.rawSource) l r,
-        rawRows (coefficientPair C₀.ker) (A (p,x)) (P.cubicBeta (MarkAt p x))
-          (P.cubicMask (MarkAt p x)) l r = P.rawSignedCubic b q a ha p x hx imm l r) ∧
-      ∀ p p' x, (p,x)∈P.rawSource → (p',x)∈P.rawSource →
-        (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0 =
-          materialPairRead z (f := f) ord radius B (μ x) p' i 0) → A (p,x) = A (p',x) := by
-  intro C₀ Y
+    rawFieldData (K:=CubicKernelCoordinates C₀.ker) (Y:=CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+      (B:=Cov) (J:=Label) P.rawSource
+      (fun p p' x => ∀ i, materialPairRead z (f:=f) ord radius B (μ x) p i 0 =
+        materialPairRead z (f:=f) ord radius B (μ x) p' i 0)
+      (coefficientPair C₀.ker)
+      (fun w => P.cubicBeta (MarkAt w.1 w.2)) (fun w => P.cubicMask (MarkAt w.1 w.2))
+      (fun p x hx => P.rawSignedCubic b q a ha p x hx imm) := by
+  intro C₀
+  unfold rawFieldData
   refine Exists.elim (P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite) ?_
   intro A spec
   have readings := spec.2.2.1
@@ -531,6 +623,26 @@ private theorem MaterialKernelPatch.raw_table_field
   refine P.raw_table_read b q a ha p x hx imm (A (p,x)) ?_
   intro v
   exact (readings p x hx v).2
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private theorem MaterialKernelPatch.raw_array_law
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    let C₀ := AtCompression q a ha imm
+    rawArrayLaw (K:=CubicKernelCoordinates C₀.ker) (B:=Cov)
+      (I:=Fin (finrank ℝ P.domain)) (J:=Label) G P.rawSource
+      (fun p p' x => ∀ i, materialPairRead z (f:=f) ord radius B (μ x) p i 0 =
+        materialPairRead z (f:=f) ord radius B (μ x) p' i 0)
+      (P.weakBasisValues b)
+      (fun p x hx => P.rawSignedCubic b q a ha p x hx imm) := by
+  intro C₀
+  exact rawRows_fromField (H:=↥P.domain) (Y:=CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+    G (P.raw_input_data b hf hflag hsite)
+    (P.raw_table_field b width spray q a ha imm hf hflag hsite)
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 100000 in
@@ -556,21 +668,7 @@ theorem MaterialKernelPatch.raw_group_arrays
         ∀ p p' x,(p,x)∈P.rawSource → (p',x)∈P.rawSource →
           (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0=materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
           ∀ v,wk ((p,x),v)=wk ((p',x),v) ∧ col ((p,x),v)=col ((p',x),v) := by
-  intro C₀ U u r l adm fixed smooth
-  refine Exists.elim (P.raw_table_field b width spray q a ha imm hf hflag hsite) ?_
-  intro A fieldData
-  let s := fun w : Parameter × ChartSpace => MarkAt w.1 w.2
-  have arrays := rawRows_assemble (P:=Parameter) (X:=ChartSpace) (K:=CubicKernelCoordinates C₀.ker)
-    («G»:=G) (B:=Cov) (Y:=CubicKernelCoordinates (Module.Dual ℝ C₀.ker)) (H:=↥P.domain)
-    (I:=Fin (finrank ℝ P.domain)) (J:=Label) P.rawSource U
-    (fun p p' x => ∀ i, materialPairRead z (f:=f) ord radius B (μ x) p i 0 =
-      materialPairRead z (f:=f) ord radius B (μ x) p' i 0)
-    u r l A (coefficientPair C₀.ker) (fun h => finBasis ℝ P.domain h)
-    (fun w => P.cubicOperator b (s w)) (fun w => P.cubicBeta (s w)) (fun w => P.cubicMask (s w))
-    (fun p x hx => P.rawSignedCubic b q a ha p x hx imm)
-    adm smooth (P.raw_table_inputs b hf hflag hsite) (fun _ _ _ => ⟨rfl,rfl,rfl⟩)
-    fieldData.1 fieldData.2.1 fieldData.2.2 fixed
-  exact arrays
+  exact P.raw_array_law b width spray q a ha imm hf hflag hsite
 
 end InputRegularity
 
