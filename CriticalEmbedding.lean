@@ -45310,6 +45310,396 @@ private theorem registered_pair_collect (cover : MixedPrimaryCover site W)
   · rw [← eq,(e (cellAt a)).right_inv (target _ (used a) hy)]
     exact hy
 
+/-- Uniform overlap of the enlarged *closed* native balls. This number
+is independent of the amplitude, the grid origins and the total box. -/
+def registeredClosedMultiplicity (n : ℕ) (charts : ℕ) : ℝ :=
+  (charts:ℝ) * (2*(Real.sqrt (n:ℝ)+1)+5)^n
+
+theorem registered_quadratic_closed_count
+    (o : L → X) (mesh : Pos) (index : Cut → Fin n → ℤ)
+    (distinct : Function.Injective (fun c => (G.origin c,index c)))
+    (cover : MixedPrimaryCover site W)
+    (palettes : ∀ x : M, ∃ P : Finset Key,
+      (P.card:ℝ) ≤ cover.countRate*site.amplitude^(-(cover.loss:ℝ)) ∧
+      ∀ t, x ∈ tsupport (G.partition t) → G.palette t ⊆ P)
+    (A : Finset (Fin G.count)) (x : M) :
+    let cuts := A.image (cellAt)
+    A.card ≤ ∑ c ∈ cuts, 2*(G.palette c).card →
+    (∀ c ∈ cuts, (tsupport (G.partition c)).Nonempty ∧
+      site.chart (G.origin c) x ∈ closedBall
+        (nativeGridCenter (o (G.origin c)) mesh (index c)) (materialGridRadius n mesh)) →
+    let B := registeredClosedMultiplicity n (Fintype.card L)
+    (cuts.card:ℝ) ≤ B ∧ (A.card:ℝ) ≤ (B*2*cover.countRate)*site.amplitude^(-(cover.loss:ℝ)) := by
+  intro cuts count hit B
+  let coord := fun l : L => (fun j => ((mesh:ℝ)⁻¹ • (site.chart l x - o l)) j)
+  have cells : (cuts.card:ℝ) ≤ B := by
+    apply primary_grid_card_of_real_coordinate_bounds cuts G.origin index distinct coord
+      (show 0 ≤ Real.sqrt (n:ℝ)+1 by positivity)
+    intro c hc
+    apply primaryGrid_coordinate_bound (o (G.origin c)) (site.chart (G.origin c) x) mesh (index c)
+    intro j
+    have h := (hit c hc).2
+    rw [mem_closedBall,dist_eq_norm,materialGridRadius,mul_comm (Real.sqrt (n:ℝ)+1)] at h
+    simpa only [Real.norm_eq_abs] using (PiLp.norm_apply_le
+      (site.chart (G.origin c) x - nativeGridCenter (o (G.origin c)) mesh (index c)) j).trans h
+  refine ⟨cells,?_⟩
+  let bound := (cover.countRate:ℝ)*site.amplitude^(-(cover.loss:ℝ))
+  have each (c) (hc : c ∈ cuts) : ((G.palette c).card:ℝ) ≤ bound := by
+    obtain ⟨p,hp⟩ := (hit c hc).1
+    obtain ⟨P,price,incl⟩ := palettes p
+    exact (Nat.cast_le.mpr (Finset.card_le_card (incl c hp))).trans price
+  have nn : 0 ≤ bound := mul_nonneg cover.countRate.2 (Real.rpow_nonneg site.positive.le _)
+  calc
+    _ ≤ ∑ c ∈ cuts, (2:ℝ)*((G.palette c).card:ℝ) := by exact_mod_cast count
+    _ ≤ ∑ _c ∈ cuts, (2:ℝ)*bound := Finset.sum_le_sum fun c hc =>
+      mul_le_mul_of_nonneg_left (each c hc) (by norm_num)
+    _ = (cuts.card:ℝ)*(2*bound) := by rw [Finset.sum_const,nsmul_eq_mul]
+    _ ≤ B*(2*bound) := mul_le_mul_of_nonneg_right cells (by positivity)
+    _ = _ := by unfold bound; ring
+
+#print axioms registered_quadratic_closed_count
+
+/-- Both charged bands admit the finest observation width, so neither
+chart transfer incurs a derivative loss from a change of scale. -/
+theorem registered_quadratic_width {a E y : ℝ} (ha : 0 < a) (small : a ≤ 1)
+    (fine : y ≤ E) : a^E ≤ (Real.sqrt (a^y))^2 := by
+  rw [Real.sq_sqrt (Real.rpow_nonneg ha.le _)]
+  exact Real.rpow_le_rpow_of_exponent_ge ha small fine
+
+def registeredQuadraticTransfer (T : ℝ) (m : ℕ) : ℝ :=
+  |packetTransitionPrice T (m+2)| + ∑ k ∈ Finset.range (m+1), |packetTransportPrice T k|
+
+private theorem registered_raw_transfer {a E v r s K speed total T : ℝ}
+    (m : ℕ) (pos : 0 < a) (fine : a^E ≤ v)
+    (left : 0 ≤ speed) (right : 0 ≤ total)
+    (real : speed ≤ K*a^(-r)) (err : total ≤ K*a^s) :
+    let P := registeredQuadraticTransfer T m
+    packetTransitionPrice T (m+2) * ((max 1 (a^E/v))^(m+2) *
+      ((max 1 (v/v))^(m+3)*speed/v)) ≤ (P*K)*a^(-r-E) ∧
+    ∀ k ≤ m, packetTransportPrice T k * (max 1 ((a^E/v)^k) * total) ≤ (P*K)*a^s := by
+  intro P
+  have width := Real.rpow_pos_of_pos pos E
+  have pv := width.trans_le fine
+  have narrow : a^E/v ≤ 1 := (div_le_one pv).mpr fine
+  have np : 0 ≤ P := add_nonneg (abs_nonneg _) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+  constructor
+  · have ht : packetTransitionPrice T (m+2) ≤ P :=
+      (le_abs_self _).trans (le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+    rw [max_eq_left narrow, div_self pv.ne', max_self, one_pow, one_pow, one_mul, one_mul]
+    have ratio : speed/v ≤ K*a^(-r)/a^E :=
+      (div_le_div_of_nonneg_left left width fine).trans (div_le_div_of_nonneg_right real width.le)
+    apply (mul_le_mul ht ratio (div_nonneg left pv.le) np).trans_eq
+    rw [Real.rpow_sub pos]
+    ring
+  intro k hk
+  have ht : packetTransportPrice T k ≤ P := (le_abs_self _).trans
+    ((Finset.single_le_sum (f := fun i => |packetTransportPrice T i|)
+      (fun _ _ => abs_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))).trans
+      (le_add_of_nonneg_left (abs_nonneg _)))
+  rw [max_eq_left (pow_le_one₀ (div_nonneg width.le pv.le) narrow : (a^E/v)^k ≤ 1),one_mul]
+  exact (mul_le_mul ht err right np).trans_eq (mul_assoc P K _).symm
+
+/-- The loss on the count has to be paid once. The raw speed is the
+velocity at the actual wavelength, before division by that wavelength.
+The second allowance concerns the untransported strain defect. -/
+def registeredQuadraticSlack (E loss r s : ℝ) : ℝ :=
+  min (E/2+1/40-loss-r) (s-loss-9/8)
+
+/-- The ceiling is chosen using the fixed coefficient and the two
+exponents only. It still works when the coefficient vanishes. -/
+def registeredQuadraticCeiling (C gap : ℝ) : ℝ :=
+  (1+|C|)^(-(1:ℝ)/gap)
+
+theorem registered_quadratic_ceiling_pos (C gap : ℝ) :
+    0 < registeredQuadraticCeiling C gap :=
+  Real.rpow_pos_of_pos (by positivity) _
+
+private theorem registered_quadratic_discount {a C gap q t : ℝ}
+    (pos : 0 < a) (small : a ≤ 1) (strict : 0 < gap)
+    (tiny : a ≤ registeredQuadraticCeiling C gap) (margin : t+gap ≤ q) :
+    C*a^q ≤ a^t := by
+  have base : 0 < 1+|C| := by positivity
+  have narrow := Real.rpow_le_rpow pos.le tiny strict.le
+  unfold registeredQuadraticCeiling at narrow
+  rw [← Real.rpow_mul base.le,div_mul_cancel₀ _ strict.ne',Real.rpow_neg_one] at narrow
+  have pay : (1+|C|)*a^gap ≤ 1 :=
+    (mul_le_mul_of_nonneg_left narrow base.le).trans_eq (mul_inv_cancel₀ base.ne')
+  calc
+    _ ≤ (1+|C|)*a^(t+gap) := mul_le_mul
+      ((le_abs_self C).trans (le_add_of_nonneg_left zero_le_one))
+      (Real.rpow_le_rpow_of_exponent_ge pos small margin) (Real.rpow_nonneg pos.le _) base.le
+    _ = ((1+|C|)*a^gap)*a^t := by rw [Real.rpow_add pos]; ring
+    _ ≤ a^t := mul_le_of_le_one_left (Real.rpow_nonneg pos.le _) pay
+
+/-- A uniform raw price need only grow more slowly than the available
+movement power. A positive residual gain pays any fixed transfer and
+overlap constants. In particular no such constants depend on the box. -/
+theorem registered_quadratic_power_sums {I : Type*} (A : Finset I)
+    (value : I → ℝ) (error : ℕ → I → ℝ)
+    (m : ℕ) (a E N loss K T r s : ℝ) (pos : 0 < a) (small : a ≤ 1)
+    (nk : 0 ≤ K) (count : (A.card:ℝ) ≤ N*a^(-loss))
+    (sources : ∀ i ∈ A, ∃ v speed total : ℝ, a^E ≤ v ∧ 0 ≤ speed ∧ 0 ≤ total ∧
+      speed ≤ K*a^(-r) ∧ total ≤ K*a^s ∧
+      (value i = 0 ∧ ∀ k ≤ m, error k i = 0 ∨
+       value i = packetTransitionPrice T (m+2) * ((max 1 (a^E/v))^(m+2) *
+         ((max 1 (v/v))^(m+3)*speed/v)) ∧
+       ∀ k ≤ m, error k i = packetTransportPrice T k * (max 1 ((a^E/v)^k) * total))) :
+    let C := N*(registeredQuadraticTransfer T m*K)
+    let gap := registeredQuadraticSlack E loss r s
+    (∑ i ∈ A, value i) ≤ C*a^(-loss-r-E) ∧
+    (∀ k ≤ m, (∑ i ∈ A, error k i) ≤ C*a^(s-loss)) ∧
+    (0 < gap → a ≤ registeredQuadraticCeiling C gap →
+      (∑ i ∈ A, value i) ≤ a^(-(1:ℝ)/40)*(a^E)^(-(3:ℝ)/2) ∧
+      ∀ k ≤ m, (∑ i ∈ A, error k i) ≤ a^(9/8:ℝ)) := by
+  intro C gap
+  let P := registeredQuadraticTransfer T m*K
+  have np : 0 ≤ P := mul_nonneg (add_nonneg (abs_nonneg _)
+    (Finset.sum_nonneg fun _ _ => abs_nonneg _)) nk
+  have rows (i : I) (hi : i ∈ A) :
+      value i ≤ P*a^(-r-E) ∧ ∀ k ≤ m, error k i ≤ P*a^s := by
+    obtain ⟨v,speed,total,fine,ns,nt,paid,defect,off | live⟩ := sources i hi
+    · exact ⟨off.1.trans_le (mul_nonneg np (Real.rpow_nonneg pos.le _)),
+        fun k hk => (off.2 k hk).trans_le (mul_nonneg np (Real.rpow_nonneg pos.le _))⟩
+    have bounds := registered_raw_transfer (T:=T) m pos fine ns nt paid defect
+    exact ⟨live.1.trans_le bounds.1,fun k hk => (live.2 k hk).trans_le (bounds.2 k hk)⟩
+  have sum (f : I → ℝ) (y : ℝ) (le : ∀ i ∈ A, f i ≤ P*a^y) :
+      (∑ i ∈ A, f i) ≤ C*a^(-loss+y) := by
+    calc
+      _ ≤ ∑ _i ∈ A, P*a^y := Finset.sum_le_sum le
+      _ = (A.card:ℝ)*(P*a^y) := by rw [Finset.sum_const,nsmul_eq_mul]
+      _ ≤ N*a^(-loss)*(P*a^y) :=
+        mul_le_mul_of_nonneg_right count (mul_nonneg np (Real.rpow_nonneg pos.le _))
+      _ = _ := by
+        change _ = N*P*a^(-loss+y)
+        rw [Real.rpow_add pos]
+        ring
+  have move := sum value (-r-E) fun i hi => (rows i hi).1
+  rw [show -loss+(-r-E) = -loss-r-E by ring] at move
+  have tail (k : ℕ) (hk : k ≤ m) : (∑ i ∈ A, error k i) ≤ C*a^(s-loss) := by
+    rw [show s-loss = -loss+s by ring]
+    exact sum (error k) s fun i hi => (rows i hi).2 k hk
+  refine ⟨move,tail,?_⟩
+  intro strict tiny
+  have g₁ : gap ≤ E/2+1/40-loss-r := min_le_left _ _
+  have g₂ : gap ≤ s-loss-9/8 := min_le_right _ _
+  constructor
+  · rw [← Real.rpow_mul pos.le,← Real.rpow_add pos]
+    exact move.trans (registered_quadratic_discount pos small strict tiny (by linarith only [g₁]))
+  · intro k hk
+    exact (tail k hk).trans (registered_quadratic_discount pos small strict tiny (by linarith only [g₂]))
+
+#print axioms registered_quadratic_ceiling_pos
+#print axioms registered_quadratic_power_sums
+
+/-- The fourth inventory line of the very same parameter election
+reserves four copies of the primary count. One copy suffices here. -/
+theorem registered_quadratic_elected_margin
+    {J F : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (stage m : ℕ) (R : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (count : ℝ≥0) (cover : MixedPrimaryCover site W) :
+    let P := nativeGridFeedbackParameters (κ:=Key) («ι»:=L) (q:=q) (M:=M)
+      j dual basis stage m R cost count
+    (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*(P.β+P.η) →
+    let gap := registeredQuadraticSlack site.exponent cover.loss (1/64) (73/64)
+    (cover.loss:ℝ) ≤ 1/640 ∧ 1/128 ≤ gap ∧
+    ∀ C, (1+|C|)^(-(128:ℝ)) ≤ registeredQuadraticCeiling C gap := by
+  intro P price gap
+  let inventory := nativeGridParameterLoss (κ:=Key) («ι»:=L) (q:=q) (M:=M)
+    j dual basis stage m R cost count
+  let book := prepaidGridBook (κ:=Key) («ι»:=L) (q:=q) (M:=M)
+    j dual basis m (nativeGridFeedbackDepth n stage) R cost count
+  have funded := physicalSamplingParameters_fee n stage Finset.univ inventory (Finset.mem_univ (2 : Fin 3))
+  change (4*(cost.primaryCount.loss:ℝ)+((book.1 2).loss:ℝ))*(P.β+P.η) ≤ 1/160 at funded
+  have extra := mul_nonneg (book.1 2).loss.property (add_nonneg P.beta_pos.le P.eta_pos.le)
+  have low : (cover.loss:ℝ) ≤ 1/640 := by nlinarith only [price,funded,extra]
+  have g : 1/128 ≤ gap := by
+    unfold gap registeredQuadraticSlack
+    exact le_min (by linarith only [low,site.exponent_nonneg]) (by linarith only [low])
+  refine ⟨low,g,?_⟩
+  intro C
+  have strict : 0 < gap := lt_of_lt_of_le (by norm_num : (0:ℝ) < 1/128) g
+  unfold registeredQuadraticCeiling
+  have base : 0 < 1+|C| := by positivity
+  rw [Real.rpow_def_of_pos base,Real.rpow_def_of_pos base]
+  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left
+    ((le_div_iff₀ strict).mpr (by linarith only [g]))
+    (Real.log_nonneg (le_add_of_nonneg_right (abs_nonneg C))))
+
+#print axioms registered_quadratic_elected_margin
+
+/-- Recover the two untransported numbers from the very same purchase.
+The zero case covers observations outside the carrier and mask. -/
+def registeredPairInvoice (m : ℕ) (T v speed total : ℝ)
+    (raw : QuarticComponentData n L G.count) (c : Cut) (t : Fin W.weight.count) : Prop :=
+  0 ≤ speed ∧ 0 ≤ total ∧ ∀ a, matchesAt c t a → ∀ b z,
+    (raw.packetValue b z a = 0 ∧ ∀ k ≤ m, raw.packetError b z k a = 0) ∨
+    (raw.packetValue b z a = packetTransitionPrice T (m+2) *
+      ((max 1 (site.δ/v))^(m+2)*((max 1 (v/v))^(m+3)*speed/v)) ∧
+    ∀ k ≤ m, raw.packetError b z k a =
+      packetTransportPrice T k * (max 1 ((site.δ/v)^k) * total))
+
+/-- Both fees have the same support test in the actual paired solve. -/
+theorem registered_pair_invoice (m : ℕ) (T v speed total : ℝ)
+    (raw : QuarticComponentData n L G.count) (c : Cut) (t : Fin W.weight.count)
+    (liveAt : L → X → Fin G.count → Prop) [∀ b z, DecidablePred (liveAt b z)]
+    (ns : 0 ≤ speed) (nt : 0 ≤ total)
+    (move : raw.packetValue = fun b z a => if liveAt b z a then packetTransitionPrice T (m+2) *
+      ((max 1 (site.δ/v))^(m+2)*((max 1 (v/v))^(m+3)*speed/v)) else 0)
+    (tail : raw.packetError = fun b z k a => if liveAt b z a then
+      packetTransportPrice T k * (max 1 ((site.δ/v)^k) * total) else 0) :
+    registeredPairInvoice G m T v speed total raw c t := by
+  refine ⟨ns,nt,?_⟩
+  intro a _ b z
+  rw [move,tail]
+  by_cases present : liveAt b z a
+  · exact Or.inr ⟨if_pos present,fun _ _ => if_pos present⟩
+  · exact Or.inl ⟨if_neg present,fun _ _ => if_neg present⟩
+
+#print axioms registered_pair_invoice
+
+/-- The finite maximum uses one item for each cell and primary slot,
+regardless of how many signs are selected. The inserted zero covers
+the empty grid. -/
+def registeredRawMaximum {I : Type*} [Fintype I] (a r s : ℝ) (speed total : I → ℝ) : ℝ :=
+  let f := fun i => max (speed i/a^(-r)) (total i/a^s)
+  let S := insert 0 (Finset.univ.image f)
+  S.max' (by exact ⟨0,Finset.mem_insert_self _ _⟩)
+
+theorem registered_raw_maximum_le {I : Type*} [Fintype I] {a : ℝ} (pos : 0 < a)
+    (r s : ℝ) (speed total : I → ℝ) (K : ℝ) :
+    registeredRawMaximum a r s speed total ≤ K ↔
+      0 ≤ K ∧ ∀ i, speed i ≤ K*a^(-r) ∧ total i ≤ K*a^s := by
+  let f := fun i => max (speed i/a^(-r)) (total i/a^s)
+  let S := insert 0 (Finset.univ.image f)
+  have ne : S.Nonempty := ⟨0,Finset.mem_insert_self _ _⟩
+  change S.max' ne ≤ K ↔ _
+  have one (i : I) : f i ≤ K ↔ speed i ≤ K*a^(-r) ∧ total i ≤ K*a^s := by
+    unfold f
+    rw [max_le_iff,div_le_iff₀ (Real.rpow_pos_of_pos pos _),div_le_iff₀ (Real.rpow_pos_of_pos pos _)]
+  constructor
+  · intro h
+    refine ⟨(Finset.le_max' S 0 (Finset.mem_insert_self _ _)).trans h,fun i => (one i).mp ?_⟩
+    exact (Finset.le_max' S (f i) (Finset.mem_insert_of_mem
+      (Finset.mem_image_of_mem f (Finset.mem_univ i)))).trans h
+  rintro ⟨nn,cap⟩
+  apply Finset.max'_le
+  intro y hy
+  rcases Finset.mem_insert.mp hy with rfl | hit
+  · exact nn
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hit
+  exact (one i).mpr (cap i)
+
+#print axioms registered_raw_maximum_le
+
+/-- This uses the paired purchase and the closed-ball count from
+`exists_registered_quadratic_total`. The only numerical read from a
+purchase is its two exact tariff formulae. No uniform bound on them is
+assumed. The final implication is conditional on the explicit ceiling
+for the chosen grid, so no uniformity in the amplitude is inferred. -/
+theorem registered_quadratic_billed
+    (o : L → X) (mesh : Pos) (index : Cut → Fin n → ℤ)
+    (distinct : Function.Injective (fun c => (G.origin c,index c)))
+    (cover : MixedPrimaryCover site W) (zero : W.weight.mean = 0)
+    (named : ∀ t, W.label t = Finsupp.single (Sum.inl t.val) 1)
+    (inside : ∀ c, G.body c ⊆ (site.chart (G.origin c)).target)
+    (palettes : ∀ x : M, ∃ P : Finset Key,
+      (P.card:ℝ) ≤ cover.countRate*site.amplitude^(-(cover.loss:ℝ)) ∧
+      ∀ t, x ∈ tsupport (G.partition t) → G.palette t ⊆ P)
+    (m : ℕ) (clock : Fin W.weight.count → ℝ) (fine : ∀ t, site.δ ≤ clock t)
+    (witness : Cut → Fin W.weight.count → QuarticComponentData n L G.count → QuarticModeField n M → Prop)
+    (data : QuarticComponentData n L G.count) (fields : Fin G.count → QuarticModeField n M)
+    (paired : ∀ c t, (∃ a, matchesAt c t a) →
+      ∃ (D₀ : QuarticComponentData n L G.count) (mode : QuarticModeField n M), witness c t D₀ mode ∧
+      ∀ a, oneRow a → matchesAt c t a →
+      data.wavelength a = clock t ∧ (∀ b y, data.packetValue b y a = D₀.packetValue b y a ∧
+        ∀ k, data.packetError b y k a = D₀.packetError b y k a) ∧
+      fields a = if tagAt a = doubleAt t then mode else mode.registered_neg_imag)
+    (located : ∀ b z, z ∈ site.obs b →
+      let A := registeredQuadraticActive G m data b z
+      let cuts := A.image (cellAt)
+      A.card ≤ ∑ c ∈ cuts, 2*(G.palette c).card ∧
+      ∀ c ∈ cuts, (tsupport (G.partition c)).Nonempty ∧
+        site.chart (G.origin c) ((site.chart b).symm z) ∈
+          closedBall (nativeGridCenter (o (G.origin c)) mesh (index c)) (materialGridRadius n mesh))
+    (decode : ∀ c t D₀ mode, witness c t D₀ mode → ∃ speed total,
+      registeredPairInvoice G m (site.transition m) (clock t) speed total D₀ c t) :
+    let A := registeredQuadraticActive G m data
+    let N := registeredClosedMultiplicity n (Fintype.card L)*2*cover.countRate
+    let loss := (cover.loss:ℝ)
+    let h₀ := site.amplitude
+    (∀ b z, z ∈ site.obs b → ((A b z).card:ℝ) ≤ N*h₀^(-loss)) ∧
+    ∃ speed total : Cut × Fin W.weight.count → ℝ,
+    (∀ c t, ((¬ ∃ a, matchesAt c t a) → speed (c,t) = 0 ∧ total (c,t) = 0) ∧
+      ((∃ a, matchesAt c t a) →
+      ∃ (D₀ : QuarticComponentData n L G.count) (mode : QuarticModeField n M), witness c t D₀ mode ∧
+      registeredPairInvoice G m (site.transition m) (clock t) (speed (c,t)) (total (c,t)) D₀ c t ∧
+      ∀ a, oneRow a → matchesAt c t a →
+      data.wavelength a = clock t ∧ (∀ b y, data.packetValue b y a = D₀.packetValue b y a ∧
+        ∀ k, data.packetError b y k a = D₀.packetError b y k a) ∧
+      fields a = if tagAt a = doubleAt t then mode else mode.registered_neg_imag)) ∧
+    ∀ r s : ℝ,
+    let K := registeredRawMaximum h₀ r s speed total
+    let C := N*(registeredQuadraticTransfer (site.transition m) m*K)
+    let gap := registeredQuadraticSlack site.exponent loss r s
+    (∀ b z, z ∈ site.obs b →
+      (∑ a ∈ A b z, data.packetValue b z a) ≤ C*h₀^(-loss-r-site.exponent) ∧
+      ∀ k ≤ m, (∑ a ∈ A b z, data.packetError b z k a) ≤ C*h₀^(s-loss)) ∧
+    (0 < gap → h₀ ≤ registeredQuadraticCeiling C gap →
+      quarticModeBill site (0:Fin 3).succ m data oneRow) := by
+  intro A N loss h₀
+  have count (b z) (hz : z ∈ site.obs b) : ((A b z).card:ℝ) ≤ N*h₀^(-loss) :=
+    (registered_quadratic_closed_count G o mesh index distinct cover palettes
+      (A b z) ((site.chart b).symm z) (located b z hz).1 (located b z hz).2).2
+  refine ⟨count,?_⟩
+  have select (c : Cut) (t : Fin W.weight.count) :
+      ∃ speed total : ℝ, ((¬ ∃ a, matchesAt c t a) → speed = 0 ∧ total = 0) ∧
+        ((∃ a, matchesAt c t a) →
+        ∃ (D₀ : QuarticComponentData n L G.count) (mode : QuarticModeField n M), witness c t D₀ mode ∧
+        registeredPairInvoice G m (site.transition m) (clock t) speed total D₀ c t ∧
+        ∀ a, oneRow a → matchesAt c t a →
+        data.wavelength a = clock t ∧ (∀ b y, data.packetValue b y a = D₀.packetValue b y a ∧
+          ∀ k, data.packetError b y k a = D₀.packetError b y k a) ∧
+        fields a = if tagAt a = doubleAt t then mode else mode.registered_neg_imag) := by
+    by_cases used : ∃ a, matchesAt c t a
+    · obtain ⟨D₀,mode,w,diagonal⟩ := paired c t used
+      obtain ⟨speed,total,paid⟩ := decode c t D₀ mode w
+      exact ⟨speed,total,fun h => False.elim (h used),fun _ => ⟨D₀,mode,w,paid,diagonal⟩⟩
+    exact ⟨0,0,fun _ => ⟨rfl,rfl⟩,fun h => False.elim (used h)⟩
+  choose S₀ E₀ vacant selected using select
+  let speed := Function.uncurry S₀
+  let total := Function.uncurry E₀
+  refine ⟨speed,total,fun c t => ⟨vacant c t,selected c t⟩,?_⟩
+  intro r s K C gap
+  have caps := (registered_raw_maximum_le site.positive r s speed total K).mp le_rfl
+  have sums (b z) (hz : z ∈ site.obs b) :
+      (∑ a ∈ A b z, data.packetValue b z a) ≤ C*h₀^(-loss-r-site.exponent) ∧
+      (∀ k ≤ m, (∑ a ∈ A b z, data.packetError b z k a) ≤ C*h₀^(s-loss)) ∧
+      (0 < gap → h₀ ≤ registeredQuadraticCeiling C gap →
+        (∑ a ∈ A b z, data.packetValue b z a) ≤ h₀^(-(1:ℝ)/40)*site.δ^(-(3:ℝ)/2) ∧
+        ∀ k ≤ m, (∑ a ∈ A b z, data.packetError b z k a) ≤ h₀^(9/8:ℝ)) := by
+    refine registered_quadratic_power_sums (A b z) (data.packetValue b z) (data.packetError b z)
+      m h₀ site.exponent N loss K (site.transition m) r s site.positive site.small caps.1 (count b z hz) ?_
+    intro a ha
+    have one : oneRow a := (Finset.mem_filter.mp ha).2.1
+    obtain ⟨t,_,dir,_⟩ := G.quadratic_double_slot cover zero named a one (inside _)
+    let c := cellAt a
+    have matchRow : matchesAt c t a := ⟨rfl,dir⟩
+    obtain ⟨D₀,mode,w,paid,diag⟩ := selected c t ⟨a,matchRow⟩
+    have eq := (diag a one matchRow).2.1 b z
+    refine ⟨clock t,speed (c,t),total (c,t),fine t,paid.1,paid.2.1,
+      (caps.2 (c,t)).1,(caps.2 (c,t)).2,?_⟩
+    rcases paid.2.2 a matchRow b z with off | live
+    · exact Or.inl ⟨eq.1.trans off.1,fun k hk => (eq.2 k).trans (off.2 k hk)⟩
+    · exact Or.inr ⟨eq.1.trans live.1,fun k hk => (eq.2 k).trans (live.2 k hk)⟩
+  refine ⟨fun b z hz => ⟨(sums b z hz).1,(sums b z hz).2.1⟩,?_⟩
+  intro strict tiny
+  exact (registered_quadratic_active_bill G m data).1.mpr
+    (fun b z hz => (sums b z hz).2.2 strict tiny)
+
+#print axioms registered_quadratic_billed
+
 end RegisteredQuadraticTotals
 
 /-- Diagonal placement of every selected quadratic single-letter row.
