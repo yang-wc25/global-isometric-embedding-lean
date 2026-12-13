@@ -78447,419 +78447,6 @@ variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι�
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
-local notation "Row" => κ →₀ ℤ
-local notation "Pos" => {t : ℝ // 0 < t}
-open Correction.IntegerCarriers
-open scoped Classical
-set_option maxHeartbeats 10000000
-set_option synthInstance.maxHeartbeats 350000
-set_option maxRecDepth 13000
-
-open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation
-open Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
-
-open Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.NewBatch08
-set_option maxHeartbeats 36000000
-
-/-- Extend the observed jet across the part of an observation window
-where both physical positions vanish. -/
-private theorem registered_pair_extend {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {N : ℕ} {v : Pos} {Ω Z : Set X} {f : X → V} {fee : ℝ}
-    (jet : ForcingJet N v Ω Z f fee) (sample : Set X)
-    (dead : ∀ x ∈ sample, x ∉ Z → f =ᶠ[𝓝 x] (0 : X → V)) :
-    ForcingJet N v Ω sample f fee := by
-  refine ⟨jet.smooth,jet.budget.1,jet.budget.2.1,?_⟩
-  intro k hk x hx
-  by_cases here : x ∈ Z
-  · exact jet.budget.2.2 k hk x here
-  change (v:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ ≤ fee
-  rw [((dead x hx here).iteratedFDeriv ℝ k).eq_of_nhds]
-  exact ((ForcingJet.zero (N:=N) (ell:=v) (U:=Ω) (Z:=sample) (V:=V)).budget.2.2 k hk x hx).trans
-    jet.budget.2.1
-
-/-- The two rotated real fields, their exact strain, and one home
-reading for both quadratures come from the same placement. -/
-theorem exists_registered_rotating_home
-    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
-    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
-    (grade : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
-    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
-    let g := grade+2
-    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
-    ∀ (site : MixedPhysicalSite (ℕ⊕ℕ) «ι» n M) (mat : FixedGaussianMaterial site)
-      (l : ℕ⊕ℕ) (h : ℤ) (_ : 1 ≤ h) (_ : h ≤ 4)
-      (low high x : ℝ) (_ : x = low ∨ x = high),
-    let e := mat.chart
-    let φ := site.phase mat.source
-    let wave := site.wavelength mat.source
-    let m := Finsupp.single l h
-    let carrier := materialIntegerPhase m φ wave
-    let G := site.reference ∘ (e.symm : X → M)
-    let μ := site.σ
-    φ l = mat.extension.phase ∘ (e.symm : X → M) → wave l = site.amplitude^x →
-    ∀ (Ω K : Set X) (b v w : Pos), (b:ℝ) ≤ 1 → (v:ℝ) ≤ b →
-      (v:ℝ) = registeredHarmonicScale (wave l) h → (w:ℝ)^2 = wave l →
-      IsOpen Ω → mat.body ⊆ Ω → Ω ⊆ e.target → IsCompact K → K ⊆ mat.body →
-    ∀ (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q),
-    let B := physicalMaterialShapeRow j μ G frame strength
-    PhysicalSourceRowGeometry j μ G frame strength Ω mat.body b b (g+2) cG G₀ R₀ R_B F₀ E₀ →
-    (∀ z ∈ mat.body, ‖B z‖ ≤ B₀) →
-    ∀ (χ : X → ℝ) (mask seed : ℝ) (N : ℕ) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)),
-    tsupport χ ⊆ K → ForcingJet (g+2) v Ω mat.body χ mask → 0 ≤ seed →
-    g+2 ≤ N → IntegerReturnInput Ω mat.body K (w:ℝ) N seed T →
-    ∀ (center : X) (β : Fin 2 → StrongDual ℝ X) (u₁ u₂ : SchwartzMap X ℂ)
-      (a₁ a₂ : SchwartzMap X (StrongDual ℝ X)) (lead tail : ℝ), 0 ≤ lead →
-    schwartzPacketPrice 0 (g+2) u₁ + schwartzPacketPrice 0 (g+2) u₂ ≤ lead*seed →
-    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₁ ≤ tail*seed →
-    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₂ ≤ tail*seed →
-    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
-    let t := (2:ℝ)^(g+2)
-    let W := ‖(1:ℂ)‖
-    let r := ‖Complex.reCLM‖+‖Complex.imCLM‖
-    let leading := t*(r*(t*W*lead))*‖sharp (β 0)‖ +
-      t*(r*(t*(t*W*‖Complex.I‖)*lead))*‖sharp (β 1)‖
-    let correction := ‖sharp‖*(t*(‖Complex.reCLM‖*W)*tail+t*(‖Complex.imCLM‖*W)*tail)
-    let profile := t*mask*(leading+correction)
-    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
-      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
-    let axis := ((ContinuousLinearMap.compL ℝ S X ℝ) mat.frequency).comp read
-    let H := registeredSlowStressPrice j (g+1) cG G₀
-    let unit := registeredGaussianUnit g A D₀ μ H ‖axis‖ ‖mat.frequency‖ profile t
-    let pair := ordinaryReturnCovectors center (v:ℝ) β carrier u₁ u₂ a₁ a₂
-    let H₁ := homogeneousStress j G (fun z ↦ χ z • (pair z).1)
-    let H₂ := homogeneousStress j G (fun z ↦ χ z • (pair z).2)
-    ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
-      tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
-      (∀ z ∈ Ω, ∀ a b : X, let s := j.symm (symmetricSquareProduct X a b)
-        let k := metricKernelProjection met (B z) s
-        let strain := fun f ↦ quarticPacketComponent e a b (linearStrain (I := IM) μ site.reference f) z
-        (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
-          carrier z * (((T.1 z s - T.1 z k : ℝ) : ℂ) + Complex.I * ((T.2 z s - T.2 z k : ℝ) : ℂ)) +
-            2 * ((H₁ z k : ℂ) + Complex.I * (H₂ z k : ℂ))) ∧
-      ∀ sample ⊆ Ω, ∀ allowance : ℝ, seed*unit ≤ allowance →
-        RegisteredHarmonicPairJet site grade low high allowance mat.source Ω sample m P := by
-  intro g
-  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_rotating_fields (M:=M) (κ:=ℕ⊕ℕ) (q:=q)
-    j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
-  refine ⟨A,D₀,ha,hd,?_⟩
-  intro site mat l h lo hi low high x band e φ wave m carrier G μ registered clock Ω K b v w
-    hb le scale width op sub target compact buffer frame strength B geo zero χ mask seed N T
-    cutoff cut ns order input center β u₁ u₂ a₁ a₂ lead tail hl main first second
-    sharp t W r leading correction profile read axis H unit pair H₁ H₂
-  have nz : μ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
-  have pos : 0 < wave l := by rw [clock]; exact Real.rpow_pos_of_pos site.positive _
-  have hp : 0 < h := by omega
-  have hr : (1:ℝ) ≤ h := by exact_mod_cast lo
-  have upper : (h:ℝ) ≤ 4 := by exact_mod_cast hi
-  have sq : (v:ℝ)^2 = 2*wave l/(h:ℝ) := by
-    rw [scale]
-    exact Real.sq_sqrt (by positivity)
-  have span : site.amplitude^x ≤ 2*(v:ℝ)^2 := by
-    rw [← clock,sq,← mul_div_assoc]
-    exact (le_div_iff₀ (zero_lt_one.trans_le hr)).mpr
-      ((mul_le_mul_of_nonneg_left upper pos.le).trans_eq (by ring))
-  have shift : (v:ℝ)^2 ≤ 2*(w:ℝ)^2 := by
-    rw [sq,width]
-    exact div_le_self (by positivity) hr
-  have rows := registered_harmonic_source_jets input ns order shift
-  have phase := mat.registered_envelope_phase l h φ registered g v op target
-  have fast (k : ℕ⊕ℕ) (hk : k ∈ m.support) : wave l ≤ wave k := by
-    have eq : k = l := by
-      by_contra ne
-      exact (Finsupp.mem_support_iff.mp hk) (Finsupp.single_eq_of_ne ne)
-    exact le_of_eq (congrArg wave eq.symm)
-  let cov := ordinaryReturnCovectors center (v:ℝ) β (fun _ ↦ 1) u₁ u₂ a₁ a₂
-  let C := fun z ↦ (cov z).1
-  let D₁ := fun z ↦ (cov z).2
-  let c := fun z ↦ χ z • C z
-  let d := fun z ↦ χ z • D₁ z
-  have uncut := registered_ordinary_profile_slow (N:=g+2) (d:=v) (w:=v) op sub le_rfl center β
-    u₁ u₂ a₁ a₂ (ForcingJet.const (1:ℝ)) carrier
-  have sc : ContDiffOn ℝ ∞ C Ω := by simpa only [one_smul] using uncut.1.smooth
-  have sd : ContDiffOn ℝ ∞ D₁ Ω := by simpa only [one_smul] using uncut.2.1.smooth
-  obtain ⟨P,smooth,left,right,strain,velocity⟩ := buy site.reference site.smooth e
-    mat.localPhase.smoothChart μ nz m φ wave (wave l) pos fast χ C D₁ T.1 T.2 frame strength
-    Ω mat.body K b hb op sub target compact (buffer.trans sub) cutoff input.2.2.1 cut.smooth sc sd
-    (fun k hk ↦ (phase k hk).1) input.1 input.2.1 (geo.lower (Nat.le_succ _)) zero
-  have paid := registered_ordinary_profile_slow (d:=v) op sub le_rfl center β u₁ u₂ a₁ a₂ cut carrier
-  refine ⟨P,smooth,left,right,?_,?_⟩
-  · have eq₁ : (fun z ↦ χ z • (pair z).1) =
-        (fun z ↦ (carrier z).re • c z + (-(carrier z).im) • d z) := by
-      funext z
-      dsimp only [pair]
-      rw [paid.2.2 z]
-      dsimp only [c,d,C,D₁,cov]
-      module
-    have eq₂ : (fun z ↦ χ z • (pair z).2) =
-        (fun z ↦ (carrier z).im • c z + (carrier z).re • d z) := by
-      funext z
-      dsimp only [pair]
-      rw [paid.2.2 z]
-      dsimp only [c,d,C,D₁,cov]
-      module
-    dsimp only [H₁,H₂]
-    rw [eq₁,eq₂]
-    exact strain
-  let L := registeredSlotProfileFee (g+2) v β u₁ u₂ a₁ a₂ mask W
-  have bound : L ≤ (v:ℝ)*profile*seed :=
-    registered_slow_profile_bound (g+2) v β u₁ u₂ a₁ a₂ cut.budget.2.1 ns hl main first second
-  have nn : 0 ≤ L := paid.1.budget.2.1
-  obtain ⟨hh,c₁,c₂,error₁,error₂⟩ :=
-    mat.registered_slow_residuals j l h hp φ wave pos registered g v op target sub scale
-      geo hcG hg le paid.1 paid.2.1 (registeredPaidLower rows.1) (registeredPaidLower rows.2)
-  let J₀ := H*(L/(v:ℝ)) + 2/(v:ℝ)^2*(‖axis‖*L) + |(1/2:ℝ)| * (t*seed)
-  let cost := A*(|μ| * L) + D₀*J₀
-  let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
-    (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * ‖mat.frequency‖)*((wave l)⁻¹*cost)
-  have same : fee = (v:ℝ)⁻¹*cost + (2:ℝ)^g*(2/(v:ℝ)^2)*‖mat.frequency‖*cost := by
-    dsimp only [fee]
-    rw [scale]
-    exact registered_harmonic_clock_fee l h hp wave pos g _ _
-  have price : (v:ℝ)^3*fee ≤ seed*unit := by
-    rw [same]
-    exact (registered_harmonic_unit_bound (μ:=μ) (source:=t) g v.property (le.trans hb) ns ha hd hh
-      (norm_nonneg axis) (norm_nonneg mat.frequency) nn rows.1.budget.2.1 bound le_rfl).2
-  let weight : QuarticWeight n M :=
-    ⟨1,fun _ ↦ 0,fun _ ↦ P.realField,fun _ ↦ P.imagField,contMDiff_const,
-      fun _ ↦ P.realSmooth,fun _ ↦ wave l⟩
-  let tab := WeightCarrierTable.integer weight (fun _ ↦ m) φ wave
-  let a : Fin weight.count := ⟨0,Nat.zero_lt_one⟩
-  have result := velocity v L J₀ (fun _ ↦ ‖mat.frequency‖) le c₁ c₂ error₁ error₂
-    (fun k hk ↦ (phase k hk).2) tab a rfl rfl rfl
-  intro sample inside allowance enough
-  have vanish (z : X) (hz : z ∈ sample) (out : z ∉ mat.body) :
-      ∀ᶠ y in 𝓝 z, fullIntegerVelocityOperators tab e y (some a) = 0 := by
-    have away : z ∉ K := fun h => out (buffer h)
-    filter_upwards [op.mem_nhds (inside hz),compact.isClosed.isOpen_compl.mem_nhds away] with y hy off
-    have notHere : e.symm y ∉ e.symm '' K := by
-      rintro ⟨u,hu,sameY⟩
-      have h₁ := congrArg e sameY
-      rw [e.right_inv (target (sub (buffer hu))),e.right_inv (target hy)] at h₁
-      exact off (h₁ ▸ hu)
-    exact fullIntegerVelocityOperators_zero_off_positions tab e y a
-      (fun h => notHere (left h)) (fun h => notHere (right h))
-  refine ⟨x,v,fee,band,span,?_,?_,price.trans enough⟩
-  · exact registered_pair_extend result.1 sample
-      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.fst eq)
-  · exact registered_pair_extend result.2 sample
-      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.snd eq)
-
-#print axioms exists_registered_rotating_home
-
-/-- Read a rotated mode in the actual grid chart. The chart need not be
-the original material chart. The registered phase derivative is charged
-on the measured samples, including any cutoff collar. -/
-theorem exists_registered_rotating_window
-    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
-    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
-    (grade : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
-    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
-    let g := grade+2
-    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
-    ∀ (site : MixedPhysicalSite κ «ι» n M) (src : «ι»)
-      (l : κ) (h : ℤ) (_ : 1 ≤ h) (_ : h ≤ 4)
-      (low high x : ℝ) (_ : x = low ∨ x = high),
-    let e := site.chart src
-    let φ := site.phase src
-    let wave := site.wavelength src
-    let m := Finsupp.single l h
-    let carrier := materialIntegerPhase m φ wave
-    let G := site.reference ∘ (e.symm : X → M)
-    let μ := site.σ
-    wave l = site.amplitude^x →
-    ∀ (Ω Z K : Set X) (b v w : Pos) (p : ℝ), (b:ℝ) ≤ 1 → (v:ℝ) ≤ b →
-      (v:ℝ) = registeredHarmonicScale (wave l) h → (w:ℝ)^2 = wave l →
-      IsOpen Ω → Z ⊆ Ω → Ω ⊆ e.target → IsCompact K → K ⊆ Ω →
-    ContDiffOn ℝ ∞ (φ l) Ω → ForcingJet (g+1) v Ω Z (fderiv ℝ (φ l)) p →
-    ∀ (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q),
-    let B := physicalMaterialShapeRow j μ G frame strength
-    PhysicalSourceRowGeometry j μ G frame strength Ω Z b b (g+2) cG G₀ R₀ R_B F₀ E₀ →
-    (∀ z ∈ Z, ‖B z‖ ≤ B₀) →
-    ∀ (χ : X → ℝ) (mask seed : ℝ) (N : ℕ) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)),
-    tsupport χ ⊆ K → ForcingJet (g+2) v Ω Z χ mask → 0 ≤ seed →
-    g+2 ≤ N → IntegerReturnInput Ω Z K (w:ℝ) N seed T →
-    ∀ (center : X) (β : Fin 2 → StrongDual ℝ X) (u₁ u₂ : SchwartzMap X ℂ)
-      (a₁ a₂ : SchwartzMap X (StrongDual ℝ X)) (lead tail : ℝ), 0 ≤ lead →
-    schwartzPacketPrice 0 (g+2) u₁ + schwartzPacketPrice 0 (g+2) u₂ ≤ lead*seed →
-    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₁ ≤ tail*seed →
-    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₂ ≤ tail*seed →
-    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
-    let t := (2:ℝ)^(g+2)
-    let W := ‖(1:ℂ)‖
-    let r := ‖Complex.reCLM‖+‖Complex.imCLM‖
-    let leading := t*(r*(t*W*lead))*‖sharp (β 0)‖ +
-      t*(r*(t*(t*W*‖Complex.I‖)*lead))*‖sharp (β 1)‖
-    let correction := ‖sharp‖*(t*(‖Complex.reCLM‖*W)*tail+t*(‖Complex.imCLM‖*W)*tail)
-    let profile := t*mask*(leading+correction)
-    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
-      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
-    let axis := (2:ℝ)^(g+1)*p*‖read‖
-    let H := registeredSlowStressPrice j (g+1) cG G₀
-    let unit := registeredGaussianUnit g A D₀ μ H axis p profile t
-    let pair := ordinaryReturnCovectors center (v:ℝ) β carrier u₁ u₂ a₁ a₂
-    let H₁ := homogeneousStress j G (fun z ↦ χ z • (pair z).1)
-    let H₂ := homogeneousStress j G (fun z ↦ χ z • (pair z).2)
-    ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
-      tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
-      (∀ z ∈ Ω, ∀ a b : X, let s := j.symm (symmetricSquareProduct X a b)
-        let k := metricKernelProjection met (B z) s
-        let strain := fun f ↦ quarticPacketComponent e a b (linearStrain (I := IM) μ site.reference f) z
-        (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
-          carrier z * (((T.1 z s - T.1 z k : ℝ) : ℂ) + Complex.I * ((T.2 z s - T.2 z k : ℝ) : ℂ)) +
-            2 * ((H₁ z k : ℂ) + Complex.I * (H₂ z k : ℂ))) ∧
-      ∀ sample ⊆ Ω, K ∩ sample ⊆ Z → ∀ allowance : ℝ, seed*unit ≤ allowance →
-        RegisteredHarmonicPairJet site grade low high allowance src Ω sample m P := by
-  intro g
-  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_rotating_fields (M:=M) (κ:=κ) (q:=q)
-    j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
-  refine ⟨A,D₀,ha,hd,?_⟩
-  intro site src l h lo hi low high x band e φ wave m carrier G μ clock Ω Z K b v w p
-    hb le scale width op sub target compact buffer regular phaseFee frame strength B geo zero χ mask seed N T
-    cutoff cut ns order input center β u₁ u₂ a₁ a₂ lead tail hl main first second
-    sharp t W r leading correction profile read axis H unit pair H₁ H₂
-  have nz : μ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
-  have pos : 0 < wave l := by rw [clock]; exact Real.rpow_pos_of_pos site.positive _
-  have hp : 0 < h := by omega
-  have hr : (1:ℝ) ≤ h := by exact_mod_cast lo
-  have upper : (h:ℝ) ≤ 4 := by exact_mod_cast hi
-  have sq : (v:ℝ)^2 = 2*wave l/(h:ℝ) := by
-    rw [scale]
-    exact Real.sq_sqrt (by positivity)
-  have span : site.amplitude^x ≤ 2*(v:ℝ)^2 := by
-    rw [← clock,sq,← mul_div_assoc]
-    exact (le_div_iff₀ (zero_lt_one.trans_le hr)).mpr
-      ((mul_le_mul_of_nonneg_left upper pos.le).trans_eq (by ring))
-  have shift : (v:ℝ)^2 ≤ 2*(w:ℝ)^2 := by
-    rw [sq,width]
-    exact div_le_self (by positivity) hr
-  have rows := registered_harmonic_source_jets input ns order shift
-  have sameLetter (k : κ) (hk : k ∈ m.support) : k = l := by
-    by_contra ne
-    exact (Finsupp.mem_support_iff.mp hk) (Finsupp.single_eq_of_ne ne)
-  have phase (k : κ) (hk : k ∈ m.support) :
-      ContDiffOn ℝ ∞ (φ k) Ω ∧ ForcingJet (g+1) v Ω Z (fderiv ℝ (φ k)) p := by
-    rw [sameLetter k hk]
-    exact ⟨regular,phaseFee⟩
-  have fast (k : κ) (hk : k ∈ m.support) : wave l ≤ wave k := by
-    have eq : k = l := by
-      by_contra ne
-      exact (Finsupp.mem_support_iff.mp hk) (Finsupp.single_eq_of_ne ne)
-    exact le_of_eq (congrArg wave eq.symm)
-  let cov := ordinaryReturnCovectors center (v:ℝ) β (fun _ ↦ 1) u₁ u₂ a₁ a₂
-  let C := fun z ↦ (cov z).1
-  let D₁ := fun z ↦ (cov z).2
-  let c := fun z ↦ χ z • C z
-  let d := fun z ↦ χ z • D₁ z
-  have uncut := registered_ordinary_profile_slow (N:=g+2) (d:=v) (w:=v) op sub le_rfl center β
-    u₁ u₂ a₁ a₂ (ForcingJet.const (1:ℝ)) carrier
-  have sc : ContDiffOn ℝ ∞ C Ω := by simpa only [one_smul] using uncut.1.smooth
-  have sd : ContDiffOn ℝ ∞ D₁ Ω := by simpa only [one_smul] using uncut.2.1.smooth
-  obtain ⟨P,smooth,left,right,strain,velocity⟩ := buy site.reference site.smooth e
-    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart src) _ _) μ nz m φ wave (wave l) pos fast χ C D₁ T.1 T.2 frame strength
-    Ω Z K b hb op sub target compact buffer cutoff input.2.2.1 cut.smooth sc sd
-    (fun k hk ↦ (phase k hk).1) input.1 input.2.1 (geo.lower (Nat.le_succ _)) zero
-  have paid := registered_ordinary_profile_slow (d:=v) op sub le_rfl center β u₁ u₂ a₁ a₂ cut carrier
-  refine ⟨P,smooth,left,right,?_,?_⟩
-  · have eq₁ : (fun z ↦ χ z • (pair z).1) =
-        (fun z ↦ (carrier z).re • c z + (-(carrier z).im) • d z) := by
-      funext z
-      dsimp only [pair]
-      rw [paid.2.2 z]
-      dsimp only [c,d,C,D₁,cov]
-      module
-    have eq₂ : (fun z ↦ χ z • (pair z).2) =
-        (fun z ↦ (carrier z).im • c z + (carrier z).re • d z) := by
-      funext z
-      dsimp only [pair]
-      rw [paid.2.2 z]
-      dsimp only [c,d,C,D₁,cov]
-      module
-    dsimp only [H₁,H₂]
-    rw [eq₁,eq₂]
-    exact strain
-  let L := registeredSlotProfileFee (g+2) v β u₁ u₂ a₁ a₂ mask W
-  have bound : L ≤ (v:ℝ)*profile*seed :=
-    registered_slow_profile_bound (g+2) v β u₁ u₂ a₁ a₂ cut.budget.2.1 ns hl main first second
-  have nn : 0 ≤ L := paid.1.budget.2.1
-  have pp := phaseFee.budget.2.1
-  have nx : 0 ≤ axis := by dsimp only [axis]; positivity
-  have c₁ := registeredPaidLower paid.1
-  have c₂ := registeredPaidLower paid.2.1
-  obtain ⟨hh,leftStress⟩ := geo.registered_slow_stress op sub hcG hg le paid.1
-  have rightStress := (geo.registered_slow_stress op sub hcG hg le paid.2.1).2
-  let J₀ := H*(L/(v:ℝ)) + 2/(v:ℝ)^2*(axis*L) + |(1/2:ℝ)| * (t*seed)
-  have residual := registered_rotating_residual_price j G c d T.1 T.2 m φ wave (wave l)
-    op sub L (H*(L/(v:ℝ))) (t*seed) (fun _ ↦ p) (fun k hk ↦ (phase k hk).2)
-    c₁ c₂ leftStress rightStress (registeredPaidLower rows.1) (registeredPaidLower rows.2)
-  let freq := |(wave l)⁻¹| * (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * p)
-  have frequency : freq = 2/(v:ℝ)^2*p := by
-    have hp' : (0:ℝ) < h := zero_lt_one.trans_le hr
-    rw [sq]
-    simp [freq,m,Finsupp.support_single l hp.ne',hp.ne',div_self pos.ne',abs_of_pos hp',
-      abs_of_pos hp,abs_of_pos (inv_pos.mpr pos)]
-      <;> field_simp [pos.ne',hp'.ne'] <;> ring
-  have charge : H*(L/(v:ℝ)) + (2:ℝ)^(g+1)*freq*(‖read‖*L) + |(1/2:ℝ)| * (t*seed) ≤ J₀ := by
-    rw [frequency]
-    exact le_of_eq (by dsimp only [J₀,axis]; ring)
-  have error₁ := residual.1.increase charge
-  have error₂ := residual.2.increase charge
-  let cost := A*(|μ| * L) + D₀*J₀
-  let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
-    (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * p)*((wave l)⁻¹*cost)
-  have same : fee = (v:ℝ)⁻¹*cost + (2:ℝ)^g*(2/(v:ℝ)^2)*p*cost := by
-    dsimp only [fee]
-    rw [scale]
-    exact registered_harmonic_clock_fee l h hp wave pos g _ _
-  have price : (v:ℝ)^3*fee ≤ seed*unit := by
-    rw [same]
-    exact (registered_harmonic_unit_bound (μ:=μ) (source:=t) g v.property (le.trans hb) ns ha hd hh
-      nx pp nn rows.1.budget.2.1 bound le_rfl).2
-  let weight : QuarticWeight n M :=
-    ⟨1,fun _ ↦ 0,fun _ ↦ P.realField,fun _ ↦ P.imagField,contMDiff_const,
-      fun _ ↦ P.realSmooth,fun _ ↦ wave l⟩
-  let tab := WeightCarrierTable.integer weight (fun _ ↦ m) φ wave
-  let a : Fin weight.count := ⟨0,Nat.zero_lt_one⟩
-  have result := velocity v L J₀ (fun _ ↦ p) le c₁ c₂ error₁ error₂
-    (fun k hk ↦ registeredPaidLower (phase k hk).2) tab a rfl rfl rfl
-  intro sample inside captured allowance enough
-  have vanish (z : X) (hz : z ∈ sample) (out : z ∉ Z) :
-      ∀ᶠ y in 𝓝 z, fullIntegerVelocityOperators tab e y (some a) = 0 := by
-    have away : z ∉ K := fun h => out (captured ⟨h,hz⟩)
-    filter_upwards [op.mem_nhds (inside hz),compact.isClosed.isOpen_compl.mem_nhds away] with y hy off
-    have notHere : e.symm y ∉ e.symm '' K := by
-      rintro ⟨u,hu,sameY⟩
-      have h₁ := congrArg e sameY
-      rw [e.right_inv (target (buffer hu)),e.right_inv (target hy)] at h₁
-      exact off (h₁ ▸ hu)
-    exact fullIntegerVelocityOperators_zero_off_positions tab e y a
-      (fun h => notHere (left h)) (fun h => notHere (right h))
-  refine ⟨x,v,fee,band,span,?_,?_,price.trans enough⟩
-  · exact registered_pair_extend result.1 sample
-      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.fst eq)
-  · exact registered_pair_extend result.2 sample
-      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.snd eq)
-
-#print axioms exists_registered_rotating_window
-
-end CriticalEmbedding.Convergence
-end
-
-noncomputable section
-open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
-open scoped BigOperators ContDiff Topology NNReal
-namespace CriticalEmbedding.Convergence
-open Endpoint Installation Correction.Phase1 Smoothing
-
-set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
-  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
-local notation "X" => E n
-local notation "Y" => E (criticalDim n)
-local notation "IM" => 𝓘(ℝ,X)
 local notation "Weight" => MixedPhysicalWeight κ n M
 local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Row" => κ →₀ ℤ
@@ -79452,6 +79039,7 @@ open Correction.IntegerCarriers
 open scoped Classical
 set_option maxHeartbeats 10000000
 set_option synthInstance.maxHeartbeats 350000
+set_option synthInstance.maxSize 4096
 set_option maxRecDepth 13000
 
 open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation
@@ -79638,7 +79226,7 @@ theorem registered_rotating_quadrature
   intro lift cut err R I
   have identity : err x = r x • R x + s x • I x := by
     dsimp only [err,cut,R,I]
-    rw [homogeneousStress_add j G _ _ (hr.differentiableAt.smul hc) (hs.differentiableAt.smul hd),
+    rw [homogeneousStress_add j G (fun y ↦ r y • C y) (fun y ↦ s y • «D» y) (hr.differentiableAt.smul hc) (hs.differentiableAt.smul hd),
       homogeneousStress_cutoff j G r C hr.differentiableAt hc,
       homogeneousStress_cutoff j G s «D» hs.differentiableAt hd,
       cutoffStress_eq_mixed,cutoffStress_eq_mixed,hr.fderiv,hs.fderiv]
@@ -79803,8 +79391,8 @@ theorem exists_registered_rotating_fields
   obtain ⟨dr,ds⟩ := registeredEnvelopeParts m φ wave w hw fast x
     (fun l hl ↦ (reg l hl).contDiffAt (op.mem_nhds hx))
   have neg : HasFDerivAt (fun z ↦ -s z) ((-r x) • ξ x) x := by
-    rw [neg_smul]
-    exact ds.neg
+    convert ds.neg using 1
+    exact neg_smul (r x) (ξ x)
   have dc : DifferentiableAt ℝ c x :=
     ((hχ.smul hc).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
   have dd : DifferentiableAt ℝ d x :=
@@ -79915,11 +79503,11 @@ theorem registered_kernel_phase_cancel (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (χ u v : ℝ) (a : StrongDual ℝ X) :
     let sharp := (InnerProductSpace.toDual ℝ X).symm
     let cut := χ • (d • (u • sharp (β 0) + v • sharp (β 1)) + d^2 • sharp a)
-    (mixedStressCovector j ((2/d^2) • ξ) (InnerProductSpace.toDual ℝ X cut)).comp B.ker.subtype =
+    (mixedStressCovector j ((2/d^2) • ξ) (InnerProductSpace.toDual ℝ X cut)).comp B.ker.subtypeL =
       χ • ((2:ℝ) • mixedStressPencil j B ξ a) := by
   intro sharp cut
   have restrict (p : StrongDual ℝ X) :
-      (mixedStressCovector j ξ p).comp B.ker.subtype = mixedStressPencil j B ξ p := by
+      (mixedStressCovector j ξ p).comp B.ker.subtypeL = mixedStressPencil j B ξ p := by
     apply ContinuousLinearMap.ext
     intro t
     rfl
@@ -80035,6 +79623,7 @@ open Correction.IntegerCarriers
 open scoped Classical
 set_option maxHeartbeats 10000000
 set_option synthInstance.maxHeartbeats 350000
+set_option synthInstance.maxSize 4096
 set_option maxRecDepth 13000
 
 open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation
@@ -80086,6 +79675,34 @@ private theorem registeredPaidLower {V : Type*} [NormedAddCommGroup V] [NormedSp
     (jet : ForcingJet (N+1) v Ω Z f C) : ForcingJet N v Ω Z f C :=
   ⟨jet.smooth,jet.smooth.of_le (by simp),jet.budget.2.1,
     fun i hi ↦ jet.budget.2.2 i (Nat.le_succ_of_le hi)⟩
+
+private abbrev registeredHarmonicDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] registeredHarmonicDualSeminorm
+
+private abbrev registeredHarmonicFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev registeredHarmonicFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] registeredHarmonicFormNorm registeredHarmonicFormSeminorm
+
+private abbrev registeredHarmonicFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] registeredHarmonicFormSpace
+
+private abbrev registeredHarmonicStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2400] registeredHarmonicStressReaderNorm
 
 def registeredSlowStressPrice (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (N : ℕ) (cG G₀ : ℝ) : ℝ :=
@@ -80568,6 +80185,419 @@ theorem registered_harmonic_paired_slots
 
 end HarmonicPairWindows
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Row" => κ →₀ ℤ
+local notation "Pos" => {t : ℝ // 0 < t}
+open Correction.IntegerCarriers
+open scoped Classical
+set_option maxHeartbeats 10000000
+set_option synthInstance.maxHeartbeats 350000
+set_option maxRecDepth 13000
+
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation
+open Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
+
+open Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.NewBatch08
+set_option maxHeartbeats 36000000
+
+/-- Extend the observed jet across the part of an observation window
+where both physical positions vanish. -/
+private theorem registered_pair_extend {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N : ℕ} {v : Pos} {Ω Z : Set X} {f : X → V} {fee : ℝ}
+    (jet : ForcingJet N v Ω Z f fee) (sample : Set X)
+    (dead : ∀ x ∈ sample, x ∉ Z → f =ᶠ[𝓝 x] (0 : X → V)) :
+    ForcingJet N v Ω sample f fee := by
+  refine ⟨jet.smooth,jet.budget.1,jet.budget.2.1,?_⟩
+  intro k hk x hx
+  by_cases here : x ∈ Z
+  · exact jet.budget.2.2 k hk x here
+  change (v:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ ≤ fee
+  rw [((dead x hx here).iteratedFDeriv ℝ k).eq_of_nhds]
+  exact ((ForcingJet.zero (N:=N) (ell:=v) (U:=Ω) (Z:=sample) (V:=V)).budget.2.2 k hk x hx).trans
+    jet.budget.2.1
+
+/-- The two rotated real fields, their exact strain, and one home
+reading for both quadratures come from the same placement. -/
+theorem exists_registered_rotating_home
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (grade : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    let g := grade+2
+    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
+    ∀ (site : MixedPhysicalSite (ℕ⊕ℕ) «ι» n M) (mat : FixedGaussianMaterial site)
+      (l : ℕ⊕ℕ) (h : ℤ) (_ : 1 ≤ h) (_ : h ≤ 4)
+      (low high x : ℝ) (_ : x = low ∨ x = high),
+    let e := mat.chart
+    let φ := site.phase mat.source
+    let wave := site.wavelength mat.source
+    let m := Finsupp.single l h
+    let carrier := materialIntegerPhase m φ wave
+    let G := site.reference ∘ (e.symm : X → M)
+    let μ := site.σ
+    φ l = mat.extension.phase ∘ (e.symm : X → M) → wave l = site.amplitude^x →
+    ∀ (Ω K : Set X) (b v w : Pos), (b:ℝ) ≤ 1 → (v:ℝ) ≤ b →
+      (v:ℝ) = registeredHarmonicScale (wave l) h → (w:ℝ)^2 = wave l →
+      IsOpen Ω → mat.body ⊆ Ω → Ω ⊆ e.target → IsCompact K → K ⊆ mat.body →
+    ∀ (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q),
+    let B := physicalMaterialShapeRow j μ G frame strength
+    PhysicalSourceRowGeometry j μ G frame strength Ω mat.body b b (g+2) cG G₀ R₀ R_B F₀ E₀ →
+    (∀ z ∈ mat.body, ‖B z‖ ≤ B₀) →
+    ∀ (χ : X → ℝ) (mask seed : ℝ) (N : ℕ) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)),
+    tsupport χ ⊆ K → ForcingJet (g+2) v Ω mat.body χ mask → 0 ≤ seed →
+    g+2 ≤ N → IntegerReturnInput Ω mat.body K (w:ℝ) N seed T →
+    ∀ (center : X) (β : Fin 2 → StrongDual ℝ X) (u₁ u₂ : SchwartzMap X ℂ)
+      (a₁ a₂ : SchwartzMap X (StrongDual ℝ X)) (lead tail : ℝ), 0 ≤ lead →
+    schwartzPacketPrice 0 (g+2) u₁ + schwartzPacketPrice 0 (g+2) u₂ ≤ lead*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₁ ≤ tail*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₂ ≤ tail*seed →
+    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    let t := (2:ℝ)^(g+2)
+    let W := ‖(1:ℂ)‖
+    let r := ‖Complex.reCLM‖+‖Complex.imCLM‖
+    let leading := t*(r*(t*W*lead))*‖sharp (β 0)‖ +
+      t*(r*(t*(t*W*‖Complex.I‖)*lead))*‖sharp (β 1)‖
+    let correction := ‖sharp‖*(t*(‖Complex.reCLM‖*W)*tail+t*(‖Complex.imCLM‖*W)*tail)
+    let profile := t*mask*(leading+correction)
+    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
+      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
+    let axis := ((ContinuousLinearMap.compL ℝ S X ℝ) mat.frequency).comp read
+    let H := registeredSlowStressPrice j (g+1) cG G₀
+    let unit := registeredGaussianUnit g A D₀ μ H ‖axis‖ ‖mat.frequency‖ profile t
+    let pair := ordinaryReturnCovectors center (v:ℝ) β carrier u₁ u₂ a₁ a₂
+    let H₁ := homogeneousStress j G (fun z ↦ χ z • (pair z).1)
+    let H₂ := homogeneousStress j G (fun z ↦ χ z • (pair z).2)
+    ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+      tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
+      (∀ z ∈ Ω, ∀ a b : X, let s := j.symm (symmetricSquareProduct X a b)
+        let k := metricKernelProjection met (B z) s
+        let strain := fun f ↦ quarticPacketComponent e a b (linearStrain (I := IM) μ site.reference f) z
+        (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
+          carrier z * (((T.1 z s - T.1 z k : ℝ) : ℂ) + Complex.I * ((T.2 z s - T.2 z k : ℝ) : ℂ)) +
+            2 * ((H₁ z k : ℂ) + Complex.I * (H₂ z k : ℂ))) ∧
+      ∀ sample ⊆ Ω, ∀ allowance : ℝ, seed*unit ≤ allowance →
+        RegisteredHarmonicPairJet site grade low high allowance mat.source Ω sample m P := by
+  intro g
+  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_rotating_fields (M:=M) (κ:=ℕ⊕ℕ) (q:=q)
+    j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
+  refine ⟨A,D₀,ha,hd,?_⟩
+  intro site mat l h lo hi low high x band e φ wave m carrier G μ registered clock Ω K b v w
+    hb le scale width op sub target compact buffer frame strength B geo zero χ mask seed N T
+    cutoff cut ns order input center β u₁ u₂ a₁ a₂ lead tail hl main first second
+    sharp t W r leading correction profile read axis H unit pair H₁ H₂
+  have nz : μ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have pos : 0 < wave l := by rw [clock]; exact Real.rpow_pos_of_pos site.positive _
+  have hp : 0 < h := by omega
+  have hr : (1:ℝ) ≤ h := by exact_mod_cast lo
+  have upper : (h:ℝ) ≤ 4 := by exact_mod_cast hi
+  have sq : (v:ℝ)^2 = 2*wave l/(h:ℝ) := by
+    rw [scale]
+    exact Real.sq_sqrt (by positivity)
+  have span : site.amplitude^x ≤ 2*(v:ℝ)^2 := by
+    rw [← clock,sq,← mul_div_assoc]
+    exact (le_div_iff₀ (zero_lt_one.trans_le hr)).mpr
+      ((mul_le_mul_of_nonneg_left upper pos.le).trans_eq (by ring))
+  have shift : (v:ℝ)^2 ≤ 2*(w:ℝ)^2 := by
+    rw [sq,width]
+    exact div_le_self (by positivity) hr
+  have rows := registered_harmonic_source_jets input ns order shift
+  have phase := mat.registered_envelope_phase l h φ registered g v op target
+  have fast (k : ℕ⊕ℕ) (hk : k ∈ m.support) : wave l ≤ wave k := by
+    have eq : k = l := by
+      by_contra ne
+      exact (Finsupp.mem_support_iff.mp hk) (Finsupp.single_eq_of_ne ne)
+    exact le_of_eq (congrArg wave eq.symm)
+  let cov := ordinaryReturnCovectors center (v:ℝ) β (fun _ ↦ 1) u₁ u₂ a₁ a₂
+  let C := fun z ↦ (cov z).1
+  let D₁ := fun z ↦ (cov z).2
+  let c := fun z ↦ χ z • C z
+  let d := fun z ↦ χ z • D₁ z
+  have uncut := registered_ordinary_profile_slow (N:=g+2) (d:=v) (w:=v) op sub le_rfl center β
+    u₁ u₂ a₁ a₂ (ForcingJet.const (1:ℝ)) carrier
+  have sc : ContDiffOn ℝ ∞ C Ω := by simpa only [one_smul] using uncut.1.smooth
+  have sd : ContDiffOn ℝ ∞ D₁ Ω := by simpa only [one_smul] using uncut.2.1.smooth
+  obtain ⟨P,smooth,left,right,strain,velocity⟩ := buy site.reference site.smooth e
+    mat.localPhase.smoothChart μ nz m φ wave (wave l) pos fast χ C D₁ T.1 T.2 frame strength
+    Ω mat.body K b hb op sub target compact (buffer.trans sub) cutoff input.2.2.1 cut.smooth sc sd
+    (fun k hk ↦ (phase k hk).1) input.1 input.2.1 (geo.lower (Nat.le_succ _)) zero
+  have paid := registered_ordinary_profile_slow (d:=v) op sub le_rfl center β u₁ u₂ a₁ a₂ cut carrier
+  refine ⟨P,smooth,left,right,?_,?_⟩
+  · have eq₁ : (fun z ↦ χ z • (pair z).1) =
+        (fun z ↦ (carrier z).re • c z + (-(carrier z).im) • d z) := by
+      funext z
+      dsimp only [pair]
+      rw [paid.2.2 z]
+      dsimp only [c,d,C,D₁,cov]
+      module
+    have eq₂ : (fun z ↦ χ z • (pair z).2) =
+        (fun z ↦ (carrier z).im • c z + (carrier z).re • d z) := by
+      funext z
+      dsimp only [pair]
+      rw [paid.2.2 z]
+      dsimp only [c,d,C,D₁,cov]
+      module
+    dsimp only [H₁,H₂]
+    rw [eq₁,eq₂]
+    exact strain
+  let L := registeredSlotProfileFee (g+2) v β u₁ u₂ a₁ a₂ mask W
+  have bound : L ≤ (v:ℝ)*profile*seed :=
+    registered_slow_profile_bound (g+2) v β u₁ u₂ a₁ a₂ cut.budget.2.1 ns hl main first second
+  have nn : 0 ≤ L := paid.1.budget.2.1
+  obtain ⟨hh,c₁,c₂,error₁,error₂⟩ :=
+    mat.registered_slow_residuals j l h hp φ wave pos registered g v op target sub scale
+      geo hcG hg le paid.1 paid.2.1 (registeredPaidLower rows.1) (registeredPaidLower rows.2)
+  let J₀ := H*(L/(v:ℝ)) + 2/(v:ℝ)^2*(‖axis‖*L) + |(1/2:ℝ)| * (t*seed)
+  let cost := A*(|μ| * L) + D₀*J₀
+  let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
+    (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * ‖mat.frequency‖)*((wave l)⁻¹*cost)
+  have same : fee = (v:ℝ)⁻¹*cost + (2:ℝ)^g*(2/(v:ℝ)^2)*‖mat.frequency‖*cost := by
+    dsimp only [fee]
+    rw [scale]
+    exact registered_harmonic_clock_fee l h hp wave pos g _ _
+  have price : (v:ℝ)^3*fee ≤ seed*unit := by
+    rw [same]
+    exact (registered_harmonic_unit_bound (μ:=μ) (source:=t) g v.property (le.trans hb) ns ha hd hh
+      (norm_nonneg axis) (norm_nonneg mat.frequency) nn rows.1.budget.2.1 bound le_rfl).2
+  let weight : QuarticWeight n M :=
+    ⟨1,fun _ ↦ 0,fun _ ↦ P.realField,fun _ ↦ P.imagField,contMDiff_const,
+      fun _ ↦ P.realSmooth,fun _ ↦ wave l⟩
+  let tab := WeightCarrierTable.integer weight (fun _ ↦ m) φ wave
+  let a : Fin weight.count := ⟨0,Nat.zero_lt_one⟩
+  have result := velocity v L J₀ (fun _ ↦ ‖mat.frequency‖) le c₁ c₂ error₁ error₂
+    (fun k hk ↦ (phase k hk).2) tab a rfl rfl rfl
+  intro sample inside allowance enough
+  have vanish (z : X) (hz : z ∈ sample) (out : z ∉ mat.body) :
+      ∀ᶠ y in 𝓝 z, fullIntegerVelocityOperators tab e y (some a) = 0 := by
+    have away : z ∉ K := fun h => out (buffer h)
+    filter_upwards [op.mem_nhds (inside hz),compact.isClosed.isOpen_compl.mem_nhds away] with y hy off
+    have notHere : e.symm y ∉ e.symm '' K := by
+      rintro ⟨u,hu,sameY⟩
+      have h₁ := congrArg e sameY
+      rw [e.right_inv (target (sub (buffer hu))),e.right_inv (target hy)] at h₁
+      exact off (h₁ ▸ hu)
+    exact fullIntegerVelocityOperators_zero_off_positions tab e y a
+      (fun h => notHere (left h)) (fun h => notHere (right h))
+  refine ⟨x,v,fee,band,span,?_,?_,price.trans enough⟩
+  · exact registered_pair_extend result.1 sample
+      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.fst eq)
+  · exact registered_pair_extend result.2 sample
+      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.snd eq)
+
+#print axioms exists_registered_rotating_home
+
+/-- Read a rotated mode in the actual grid chart. The chart need not be
+the original material chart. The registered phase derivative is charged
+on the measured samples, including any cutoff collar. -/
+theorem exists_registered_rotating_window
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (grade : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    let g := grade+2
+    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
+    ∀ (site : MixedPhysicalSite κ «ι» n M) (src : «ι»)
+      (l : κ) (h : ℤ) (_ : 1 ≤ h) (_ : h ≤ 4)
+      (low high x : ℝ) (_ : x = low ∨ x = high),
+    let e := site.chart src
+    let φ := site.phase src
+    let wave := site.wavelength src
+    let m := Finsupp.single l h
+    let carrier := materialIntegerPhase m φ wave
+    let G := site.reference ∘ (e.symm : X → M)
+    let μ := site.σ
+    wave l = site.amplitude^x →
+    ∀ (Ω Z K : Set X) (b v w : Pos) (p : ℝ), (b:ℝ) ≤ 1 → (v:ℝ) ≤ b →
+      (v:ℝ) = registeredHarmonicScale (wave l) h → (w:ℝ)^2 = wave l →
+      IsOpen Ω → Z ⊆ Ω → Ω ⊆ e.target → IsCompact K → K ⊆ Ω →
+    ContDiffOn ℝ ∞ (φ l) Ω → ForcingJet (g+1) v Ω Z (fderiv ℝ (φ l)) p →
+    ∀ (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q),
+    let B := physicalMaterialShapeRow j μ G frame strength
+    PhysicalSourceRowGeometry j μ G frame strength Ω Z b b (g+2) cG G₀ R₀ R_B F₀ E₀ →
+    (∀ z ∈ Z, ‖B z‖ ≤ B₀) →
+    ∀ (χ : X → ℝ) (mask seed : ℝ) (N : ℕ) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)),
+    tsupport χ ⊆ K → ForcingJet (g+2) v Ω Z χ mask → 0 ≤ seed →
+    g+2 ≤ N → IntegerReturnInput Ω Z K (w:ℝ) N seed T →
+    ∀ (center : X) (β : Fin 2 → StrongDual ℝ X) (u₁ u₂ : SchwartzMap X ℂ)
+      (a₁ a₂ : SchwartzMap X (StrongDual ℝ X)) (lead tail : ℝ), 0 ≤ lead →
+    schwartzPacketPrice 0 (g+2) u₁ + schwartzPacketPrice 0 (g+2) u₂ ≤ lead*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₁ ≤ tail*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₂ ≤ tail*seed →
+    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    let t := (2:ℝ)^(g+2)
+    let W := ‖(1:ℂ)‖
+    let r := ‖Complex.reCLM‖+‖Complex.imCLM‖
+    let leading := t*(r*(t*W*lead))*‖sharp (β 0)‖ +
+      t*(r*(t*(t*W*‖Complex.I‖)*lead))*‖sharp (β 1)‖
+    let correction := ‖sharp‖*(t*(‖Complex.reCLM‖*W)*tail+t*(‖Complex.imCLM‖*W)*tail)
+    let profile := t*mask*(leading+correction)
+    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
+      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
+    let axis := (2:ℝ)^(g+1)*p*‖read‖
+    let H := registeredSlowStressPrice j (g+1) cG G₀
+    let unit := registeredGaussianUnit g A D₀ μ H axis p profile t
+    let pair := ordinaryReturnCovectors center (v:ℝ) β carrier u₁ u₂ a₁ a₂
+    let H₁ := homogeneousStress j G (fun z ↦ χ z • (pair z).1)
+    let H₂ := homogeneousStress j G (fun z ↦ χ z • (pair z).2)
+    ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+      tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
+      (∀ z ∈ Ω, ∀ a b : X, let s := j.symm (symmetricSquareProduct X a b)
+        let k := metricKernelProjection met (B z) s
+        let strain := fun f ↦ quarticPacketComponent e a b (linearStrain (I := IM) μ site.reference f) z
+        (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
+          carrier z * (((T.1 z s - T.1 z k : ℝ) : ℂ) + Complex.I * ((T.2 z s - T.2 z k : ℝ) : ℂ)) +
+            2 * ((H₁ z k : ℂ) + Complex.I * (H₂ z k : ℂ))) ∧
+      ∀ sample ⊆ Ω, K ∩ sample ⊆ Z → ∀ allowance : ℝ, seed*unit ≤ allowance →
+        RegisteredHarmonicPairJet site grade low high allowance src Ω sample m P := by
+  intro g
+  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_rotating_fields (M:=M) (κ:=κ) (q:=q)
+    j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
+  refine ⟨A,D₀,ha,hd,?_⟩
+  intro site src l h lo hi low high x band e φ wave m carrier G μ clock Ω Z K b v w p
+    hb le scale width op sub target compact buffer regular phaseFee frame strength B geo zero χ mask seed N T
+    cutoff cut ns order input center β u₁ u₂ a₁ a₂ lead tail hl main first second
+    sharp t W r leading correction profile read axis H unit pair H₁ H₂
+  have nz : μ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have pos : 0 < wave l := by rw [clock]; exact Real.rpow_pos_of_pos site.positive _
+  have hp : 0 < h := by omega
+  have hr : (1:ℝ) ≤ h := by exact_mod_cast lo
+  have upper : (h:ℝ) ≤ 4 := by exact_mod_cast hi
+  have sq : (v:ℝ)^2 = 2*wave l/(h:ℝ) := by
+    rw [scale]
+    exact Real.sq_sqrt (by positivity)
+  have span : site.amplitude^x ≤ 2*(v:ℝ)^2 := by
+    rw [← clock,sq,← mul_div_assoc]
+    exact (le_div_iff₀ (zero_lt_one.trans_le hr)).mpr
+      ((mul_le_mul_of_nonneg_left upper pos.le).trans_eq (by ring))
+  have shift : (v:ℝ)^2 ≤ 2*(w:ℝ)^2 := by
+    rw [sq,width]
+    exact div_le_self (by positivity) hr
+  have rows := registered_harmonic_source_jets input ns order shift
+  have sameLetter (k : κ) (hk : k ∈ m.support) : k = l := by
+    by_contra ne
+    exact (Finsupp.mem_support_iff.mp hk) (Finsupp.single_eq_of_ne ne)
+  have phase (k : κ) (hk : k ∈ m.support) :
+      ContDiffOn ℝ ∞ (φ k) Ω ∧ ForcingJet (g+1) v Ω Z (fderiv ℝ (φ k)) p := by
+    rw [sameLetter k hk]
+    exact ⟨regular,phaseFee⟩
+  have fast (k : κ) (hk : k ∈ m.support) : wave l ≤ wave k := by
+    have eq : k = l := by
+      by_contra ne
+      exact (Finsupp.mem_support_iff.mp hk) (Finsupp.single_eq_of_ne ne)
+    exact le_of_eq (congrArg wave eq.symm)
+  let cov := ordinaryReturnCovectors center (v:ℝ) β (fun _ ↦ 1) u₁ u₂ a₁ a₂
+  let C := fun z ↦ (cov z).1
+  let D₁ := fun z ↦ (cov z).2
+  let c := fun z ↦ χ z • C z
+  let d := fun z ↦ χ z • D₁ z
+  have uncut := registered_ordinary_profile_slow (N:=g+2) (d:=v) (w:=v) op sub le_rfl center β
+    u₁ u₂ a₁ a₂ (ForcingJet.const (1:ℝ)) carrier
+  have sc : ContDiffOn ℝ ∞ C Ω := by simpa only [one_smul] using uncut.1.smooth
+  have sd : ContDiffOn ℝ ∞ D₁ Ω := by simpa only [one_smul] using uncut.2.1.smooth
+  obtain ⟨P,smooth,left,right,strain,velocity⟩ := buy site.reference site.smooth e
+    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart src) _ _) μ nz m φ wave (wave l) pos fast χ C D₁ T.1 T.2 frame strength
+    Ω Z K b hb op sub target compact buffer cutoff input.2.2.1 cut.smooth sc sd
+    (fun k hk ↦ (phase k hk).1) input.1 input.2.1 (geo.lower (Nat.le_succ _)) zero
+  have paid := registered_ordinary_profile_slow (d:=v) op sub le_rfl center β u₁ u₂ a₁ a₂ cut carrier
+  refine ⟨P,smooth,left,right,?_,?_⟩
+  · have eq₁ : (fun z ↦ χ z • (pair z).1) =
+        (fun z ↦ (carrier z).re • c z + (-(carrier z).im) • d z) := by
+      funext z
+      dsimp only [pair]
+      rw [paid.2.2 z]
+      dsimp only [c,d,C,D₁,cov]
+      module
+    have eq₂ : (fun z ↦ χ z • (pair z).2) =
+        (fun z ↦ (carrier z).im • c z + (carrier z).re • d z) := by
+      funext z
+      dsimp only [pair]
+      rw [paid.2.2 z]
+      dsimp only [c,d,C,D₁,cov]
+      module
+    dsimp only [H₁,H₂]
+    rw [eq₁,eq₂]
+    exact strain
+  let L := registeredSlotProfileFee (g+2) v β u₁ u₂ a₁ a₂ mask W
+  have bound : L ≤ (v:ℝ)*profile*seed :=
+    registered_slow_profile_bound (g+2) v β u₁ u₂ a₁ a₂ cut.budget.2.1 ns hl main first second
+  have nn : 0 ≤ L := paid.1.budget.2.1
+  have pp := phaseFee.budget.2.1
+  have nx : 0 ≤ axis := by dsimp only [axis]; positivity
+  have c₁ := registeredPaidLower paid.1
+  have c₂ := registeredPaidLower paid.2.1
+  obtain ⟨hh,leftStress⟩ := geo.registered_slow_stress op sub hcG hg le paid.1
+  have rightStress := (geo.registered_slow_stress op sub hcG hg le paid.2.1).2
+  let J₀ := H*(L/(v:ℝ)) + 2/(v:ℝ)^2*(axis*L) + |(1/2:ℝ)| * (t*seed)
+  have residual := registered_rotating_residual_price j G c d T.1 T.2 m φ wave (wave l)
+    op sub L (H*(L/(v:ℝ))) (t*seed) (fun _ ↦ p) (fun k hk ↦ (phase k hk).2)
+    c₁ c₂ leftStress rightStress (registeredPaidLower rows.1) (registeredPaidLower rows.2)
+  let freq := |(wave l)⁻¹| * (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * p)
+  have frequency : freq = 2/(v:ℝ)^2*p := by
+    have hp' : (0:ℝ) < h := zero_lt_one.trans_le hr
+    rw [sq]
+    simp [freq,m,Finsupp.support_single l hp.ne',hp.ne',div_self pos.ne',abs_of_pos hp',
+      abs_of_pos hp,abs_of_pos (inv_pos.mpr pos)]
+      <;> field_simp [pos.ne',hp'.ne'] <;> ring
+  have charge : H*(L/(v:ℝ)) + (2:ℝ)^(g+1)*freq*(‖read‖*L) + |(1/2:ℝ)| * (t*seed) ≤ J₀ := by
+    rw [frequency]
+    exact le_of_eq (by dsimp only [J₀,axis]; ring)
+  have error₁ := residual.1.increase charge
+  have error₂ := residual.2.increase charge
+  let cost := A*(|μ| * L) + D₀*J₀
+  let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
+    (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * p)*((wave l)⁻¹*cost)
+  have same : fee = (v:ℝ)⁻¹*cost + (2:ℝ)^g*(2/(v:ℝ)^2)*p*cost := by
+    dsimp only [fee]
+    rw [scale]
+    exact registered_harmonic_clock_fee l h hp wave pos g _ _
+  have price : (v:ℝ)^3*fee ≤ seed*unit := by
+    rw [same]
+    exact (registered_harmonic_unit_bound (μ:=μ) (source:=t) g v.property (le.trans hb) ns ha hd hh
+      nx pp nn rows.1.budget.2.1 bound le_rfl).2
+  let weight : QuarticWeight n M :=
+    ⟨1,fun _ ↦ 0,fun _ ↦ P.realField,fun _ ↦ P.imagField,contMDiff_const,
+      fun _ ↦ P.realSmooth,fun _ ↦ wave l⟩
+  let tab := WeightCarrierTable.integer weight (fun _ ↦ m) φ wave
+  let a : Fin weight.count := ⟨0,Nat.zero_lt_one⟩
+  have result := velocity v L J₀ (fun _ ↦ p) le c₁ c₂ error₁ error₂
+    (fun k hk ↦ registeredPaidLower (phase k hk).2) tab a rfl rfl rfl
+  intro sample inside captured allowance enough
+  have vanish (z : X) (hz : z ∈ sample) (out : z ∉ Z) :
+      ∀ᶠ y in 𝓝 z, fullIntegerVelocityOperators tab e y (some a) = 0 := by
+    have away : z ∉ K := fun h => out (captured ⟨h,hz⟩)
+    filter_upwards [op.mem_nhds (inside hz),compact.isClosed.isOpen_compl.mem_nhds away] with y hy off
+    have notHere : e.symm y ∉ e.symm '' K := by
+      rintro ⟨u,hu,sameY⟩
+      have h₁ := congrArg e sameY
+      rw [e.right_inv (target (buffer hu)),e.right_inv (target hy)] at h₁
+      exact off (h₁ ▸ hu)
+    exact fullIntegerVelocityOperators_zero_off_positions tab e y a
+      (fun h => notHere (left h)) (fun h => notHere (right h))
+  refine ⟨x,v,fee,band,span,?_,?_,price.trans enough⟩
+  · exact registered_pair_extend result.1 sample
+      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.fst eq)
+  · exact registered_pair_extend result.2 sample
+      (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.snd eq)
+
+#print axioms exists_registered_rotating_window
+
+end CriticalEmbedding.Convergence
 end
 
 noncomputable section
