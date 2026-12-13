@@ -8983,18 +8983,17 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price_full
 
 #print axioms OriginalTerminalTemplates.Anchors.charged_mixed_test_price_full
 
-/-- One choice of the original positive Gaussian moment packets works on both
-charged meshes. Its ordinary ratios and all mixed determinants are evaluated
-on the same cubature nodes and original registered sheet laws. -/
-theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full [DecidableEq L]
+/-- Both integer orders are fixed before the determinant margin and the chart bound. -/
+theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full_late_gain [DecidableEq L]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
     (pivots : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
-    (spatial : 2 ≤ n)
-    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) :
+    (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
     let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
-    0 < exponent ∧ ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
+    0 < exponent ∧ ∀ (sheets arityCap : ℕ) (inverseBound gain : ℝ),
+      1 ≤ inverseBound → 0 ≤ gain →
+      ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
       ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M}, site.amplitude^(par.η/2)<ε₀ →
       ∀ (own : M→L) (R : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
           (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
@@ -9048,11 +9047,13 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full
   classical
   obtain ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,price⟩ :=
     fullBank.charged_mixed_test_price_full dual basis windows pivots spatial
+  refine ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,?_⟩
+  intro sheets arityCap inverseBound gain boundOne gainNN
   obtain ⟨fee,feePos,mixedPrice⟩ := price inverseBound gain boundOne gainNN
   obtain ⟨sheetMass,massOne,upper⟩ := finite_radial_sheet_masses sheets arityCap
   let single : ℝ≥0 := (sheetMass*(fullBank.ordinaryRatioBudget/r)).toNNReal
   let pair : ℝ≥0 := ((sheetMass*sheetMass)*fee).toNNReal
-  refine ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,single,pair,?_⟩
+  refine ⟨single,pair,?_⟩
   intro stage par site thin own R E₀ trace w bumps widths step degree slots reserve reservePos count arity shape
     within strata halo nonnegative inside Sites Node centers owner zone ref ticket mass reading ratio cap h₀ cost₁ cost₂
     dependency coord fine idv chartRead rf wave
@@ -9136,6 +9137,74 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full
   rw [materialGridCenterMatrix_registered]
   have fixed : first (some sg,letters) = a := by simp only [first,dif_pos tested,a]
   simpa only [first,fastest,stress,word,fast,dif_pos tested,dif_pos visible,a] using allPassed sg letters tested
+
+#print axioms OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full_late_gain
+
+/-- One choice of the original positive Gaussian moment packets works on both
+charged meshes. Its ordinary ratios and all mixed determinants are evaluated
+on the same cubature nodes and original registered sheet laws. -/
+theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full [DecidableEq L]
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (pivots : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
+    (spatial : 2 ≤ n)
+    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
+    let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
+    0 < exponent ∧ ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
+      ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M}, site.amplitude^(par.η/2)<ε₀ →
+      ∀ (own : M→L) (R : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
+          (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
+          (r*site.amplitude^par.β) p) (E₀ : ReachedGaussianPartition R)
+        (trace : ∀p,OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (R p) true)
+        (w : ℝ) (bumps : E₀.PhysicalBumps R w) (widths : ∀x,E₀.width x≤16*w)
+        (step : Fin 2 → {s:ℝ // 0<s}) (degree slots : ℕ) (reserve : ℝ≥0),
+        0 < reserve → (∀i:↥E₀.labels,(R i.val).packet.count≤sheets) →
+        ∀ (arity : ∀i:↥E₀.labels,Fin (R i.val).packet.count → ℕ)
+          (shape : ∀i,(R i.val).packet.arity=fun j ↦ arity i j+1),
+          (∀i j,arity i j≤arityCap) → (∀i,RadialMomentStrata (arity i) degree slots reserve) →
+        ∀ halo : ℝ, 0 ≤ halo → halo ≤ w →
+        let Sites := fun t:Fin 2 ↦ Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)
+        let Node := Σt:Fin 2,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t) × Fin slots
+        let centers := fun a : Node ↦ physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+        let owner := fun a : Node ↦ own a.2.1.val
+        let zone := chargedVisibleClusterZone site.chart owner centers (fun a ↦ (R a.2.1.val).packet.window) halo
+        let ref := fun (a k : Node) ↦ (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
+        let ticket := fun a : Node ↦ a.2.2.1.1
+        let mass := fun a : Node ↦ radialMomentHaar (arity a.2.1)
+        let reading := fun a : Node ↦ (trace a.2.1.val).registered_sheet (anchors:=fullBank) (ticket a)
+        let ratio := fun a : Node ↦ (R a.2.1.val).packet.fieldRatio (ticket a) (centers a) ∘
+          (R a.2.1.val).packet.key (ticket a) ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+            (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+        let cap := ⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*
+          (2*(halo/(step t:ℝ))+5)^n⌉₊
+        let h₀ := site.amplitude
+        let cost₁ := (single:ℝ)*h₀^(par.η-par.β)
+        let cost₂ := (pair:ℝ)*h₀^(exponent*par.η-2*(dᵥ:ℝ)*par.β)
+        Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
+          ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ) < 1 →
+        ∀ (coord : Node → Node → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X) (fine : Node → Bool),
+        let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+        let chartRead := fun a k ↦ if a=k then idv else
+          if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
+        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
+          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
+            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let wave := fun t : Bool ↦ if t then h₀^(blockExponent stage+2*par.β) else h₀^(blockExponent stage)
+        ∃ packets : ∀ t:Fin 2,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
+          let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+          (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
+          ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+            (some sg,letters) ∈ registeredClusterTests zone →
+            let word := quarticOccurrenceWord sg letters
+            let fast := decide (∃ l∈word.support,fine l=true)
+            ∃ a∈word.support, ∃ visible : ref a a ∈ (R a.2.1.val).packet.window,
+              let frame := (R a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
+              gain*h₀^par.detLoss < |(materialGridCenterMatrix j₀ dual basis ((R a.2.1.val).normal.row (ref a a))
+                frame (∑ k∈word.support,((word k:ℝ)*(wave fast/wave (fine k))) • rf a k (draw k))).det| := by
+  obtain ⟨ε₀,hε,m,d,hm,hd,hp,buy⟩ :=
+    fullBank.exists_charged_mixed_grid_packets_full_late_gain dual basis windows pivots spatial
+  exact ⟨ε₀,hε,m,d,hm,hd,hp,buy sheets arityCap inverseBound gain boundOne gainNN⟩
 
 #print axioms OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_full
 
