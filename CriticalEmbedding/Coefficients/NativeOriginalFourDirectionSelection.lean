@@ -1,15 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeFourPivots
-import CriticalEmbedding.Coefficients.NativeElectedKernelPencil
-import CriticalEmbedding.Coefficients.NativeKernelJetWindows
+import CriticalEmbedding.Coefficients.NativeCubicSheetComparison
 import CriticalEmbedding.Coefficients.NativeOriginalGraphSelection
-import CriticalEmbedding.Coefficients.NativeCubicFrameCover
-import CriticalEmbedding.Coefficients.NativeCubicHighNode
-import CriticalEmbedding.Coefficients.NativeRegularCubicPencil
-
-/-! A single rotation in the original smooth coefficient field is
-selected after the actual endpoint, its independent radii, and the
-material kernel atlas. It retains all current graph derivatives as well
-as the simultaneous four-direction exclusion on every chart. -/
 
 noncomputable section
 set_option maxRecDepth 8192
@@ -144,53 +134,15 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
               OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
-  have basic := NativeMainlineWindow.basic (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      «D» raw z m ρ sf θ d ds b g lo hi δ C code full
-  have exactHeld := NativeBasicRankWindow.exact_held (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      «D» raw z m ρ sf θ d ds b g lo hi δ C code basic
-  obtain ⟨a,ha,fields⟩ := elect_original_kernel_graphs (lo:=lo) (hi:=hi) (f:=f)
-    b «D» raw z m ρ sf θ d ds δ C code seed g ord ((by decide : 100 ≤ 6400*(2048+1)).trans tail)
-    href imm hf hflag hsite hinner exactHeld
-  -- The same coupling supplies the original floor and the frame geometry.
-  obtain ⟨t,κframe,κ,ht,_,hκ,works⟩ :=
-    NativeMainlineWindow.original_floor_and_geometry (I := IM) (M := M) (n := n)
-      (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code full
-  refine ⟨min a t,lt_min ha ht,?_⟩
-  intro e he
-  obtain ⟨heField,heWindow⟩ := fourSelection_ranges he
-  obtain ⟨E,hE⟩ := fields e heField
-  obtain ⟨cg,cf,_⟩ := works e heWindow
-  refine ⟨E,?_⟩
-  intro radius rad hr
-  refine Exists.elim (hE radius rad hr) ?_
-  intro V hV
-  refine Exists.elim hV ?_
-  intro B hB
-  refine Exists.elim hB ?_
-  intro L data
-  have op := data.1
-  have slab := data.2.1
-  have smooth := data.2.2.2.1
-  have norm := data.2.2.2.2.1
-  have common := data.2.2.2.2.2.2.2
-  have compare := common.1
-  have spray := common.2.1
-  have atlas := common.2.2.1
-  obtain ⟨s,hs,graphs⟩ := common.2.2.2
-  refine ⟨V,B,op,slab,smooth,norm,compare,spray,?_⟩
-  intro extra good openSet ho origin
-  let decode := materialRawDecode (n := n)
-  let W := openSet ∩ decode ⁻¹' Metric.ball (0:Raw) s
-  have nearZero := fourSelection_neighborhood decode ho origin hs
-  let pick : Fin 2 ↪ Fin 96 := Fin.castLEEmb (by decide : 2 ≤ 96)
-  obtain ⟨q,_,_,hq,hext,_,physical,rest⟩ :=
-    elect_material_four_frame_fiber (F := Pivots) (κ := κ) (κframe := κframe)
-      (lo := lo) (hi := hi) (f := f)
-      (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ)
-      (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := e) (δ := δ) (C := C) (code := code) (g := g)
-      ord radius B atlas tail imm hf hflag hsite hκ cg cf numeric sw K O η installed allPivots pick
-      extra good W nearZero.1 nearZero.2
-  exact ⟨q,hq.1,hext,graphs (decode q) hq.2,physical,rest⟩
+  have comparison := original_kernel_graph_comparison
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+    (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (g := g) ((by decide : 100 ≤ 6400*(2048+1)).trans tail) imm hf
+  exact elect_original_four_rotations_with_spray_of_comparison
+    (lo := lo) (hi := hi) (f := f)
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b) (g := g)
+    ord tail href imm hf hflag hsite hinner comparison full numeric sw K O η installed
 
 /-- The four-direction election with its original output ordering. -/
 theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
@@ -214,19 +166,15 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
               OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
-  obtain ⟨t,ht,forCoupling⟩ := elect_original_four_rotations_with_spray
+  have comparison := original_kernel_graph_comparison
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+    (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (g := g) ((by decide : 100 ≤ 6400*(2048+1)).trans tail) imm hf
+  exact elect_original_four_rotations_of_comparison
     (lo := lo) (hi := hi) (f := f)
     («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b) (g := g)
-    ord tail href imm hf hflag hsite hinner full numeric sw K O η installed
-  refine ⟨t,ht,?_⟩
-  intro e he
-  obtain ⟨E,hE⟩ := forCoupling e he
-  refine ⟨E,?_⟩
-  intro radius rad hr
-  obtain ⟨V,B,opened,slab,smooth,norm,compare,_,rotate⟩ := hE radius rad hr
-  exact ⟨V,B,opened,slab,smooth,norm,compare,rotate⟩
-
+    ord tail href imm hf hflag hsite hinner comparison full numeric sw K O η installed
 
 section RegularRotation
 
@@ -304,48 +252,15 @@ theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshol
                       (∀ y∈S,Surjective (intrinsicTerminalSchur W A C₀ (φ y))) ∧
                       ∃ (J : Type) (_ : Countable J),
                         Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ S J) := by
-  have dimensions := fourSelection_threshold hn
-  have tail := dimensions.1
-  obtain ⟨t,ht,rotate⟩ := elect_original_four_rotations_with_spray
+  have comparison := original_kernel_graph_comparison
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+    (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (g := g) ((by decide : 100 ≤ 6400*(2048+1)).trans (fourSelection_threshold hn).2.1) imm hf
+  exact elect_original_regular_cubic_sheets_of_comparison
     (lo := lo) (hi := hi) (f := f)
     («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b)
-    (g := g) ord dimensions.2.1 href imm hf hflag hsite hinner full numeric sw K O η installed
-  obtain ⟨e,he,κ,hκ,geometry,atMark⟩ :=
-    NativeMainlineWindow.complex_directions (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      «D» raw hf z m ρ sf θ d ds b g lo hi δ C code full
-      (min upper t) (lt_min hu ht)
-  obtain ⟨E,fields⟩ := rotate e ⟨he.1,he.2.le.trans (min_le_right _ _)⟩
-  refine ⟨nativeComplexDirectionThreshold_fee hn,e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,κ,E,hκ,geometry,?_⟩
-  intro radius rad hr
-  obtain ⟨V,B,op,slab,sm,col,compare,spray,select⟩ := fields radius rad hr
-  refine ⟨V,B,op,slab,sm,col,compare,spray,?_⟩
-  intro extra good R hR h₀
-  obtain ⟨q,hq,accepted,rotation⟩ := select extra good R hR h₀
-  refine ⟨q,hq,accepted,rotation,?_⟩
-  obtain ⟨centers,U,μ,L,charts,_,represented,avoid⟩ := rotation.2.2
-  intro mark
-  obtain ⟨j,v,_,l,original,src⟩ := represented mark
-  refine ⟨μ j,v,charts j l,original,src,?_⟩
-  intro s hs W C₀ A
-  let P := charts j l
-  have onto := P.compression_onto_on_rawSource b g imm geometry q s src
-  have dim : finrank ℝ C₀.ker=n :=
-    (P.original_direction_geometry b g dimensions.2.2 imm geometry q s src onto).2.2.1
-  obtain ⟨c,hx,hp,same,subspace,bounds⟩ := P.complex_direction_geometry b imm q s src
-    (atMark (sprayMark ord (μ j v))).2
-  obtain ⟨one,two⟩ := bounds _ subspace
-  have inOriginal := subspace.trans same.le
-  refine ⟨c,hx,hp,dim,?_,one,two,?_⟩
-  · intro reg columns basic Q hQ nz
-    exact ((geometry.2.2 (sprayMark ord (μ j v))).2.2.2.1 c hx reg)
-      Q (inOriginal hQ) nz
-  intro i u normed rank schur
-  refine P.original_regular_direction_bad_charts b g tail imm geometry q s src rfl onto
-    (originalMaterialPivot (X := Cov) i) ?_ u normed rank schur
-  intro T φ x hT ht hφ hi
-  obtain ⟨w,hw,simultaneous⟩ := avoid T φ x hT ht hφ hi
-  exact ⟨w,hw,simultaneous j l (fun _ => i)⟩
+    (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b) (g := g)
+    hn ord href imm hf hflag hsite hinner comparison full numeric sw K O η installed upper hu
 
 end RegularRotation
 #print axioms elect_original_regular_cubic_sheets

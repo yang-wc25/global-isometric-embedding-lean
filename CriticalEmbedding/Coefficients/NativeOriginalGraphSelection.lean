@@ -96,6 +96,20 @@ local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => r
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 
+/-- Instantiate the comparison on the actual original metric. All
+radius functions, frames and frequency data are supplied at their own marks. -/
+theorem original_kernel_graph_comparison (hn : 100≤n)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) :
+    NativeKernelGraphComparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) b «D» raw z m ρ sf θ d ds δ C code g := by
+  intro e κ frames hsol y J inst c R hR k low high
+  exact original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 c b R
+    g hn (imm y.1) κ frames hR hf hsol k low high
+
+#print axioms original_kernel_graph_comparison
+
 -- The scale and the floor are uniform in the Fourier data. In particular
 -- neither depends on the endpoint later chosen by the spray election.
 /-- Every prescribed radius uses the same elected endpoint and all
@@ -136,10 +150,10 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
     (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
     (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
     ord hn href imm hf hflag hsite hinner ?_ win
-  intro e κ frames hsol y J inst c R hR k low high
-  exact original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 c b R
-    g hn (imm y.1) κ frames hR hf hsol k low high
+  exact original_kernel_graph_comparison
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+    (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (g := g) hn imm hf
 
 #print axioms elect_original_kernel_graphs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
