@@ -1,4 +1,6 @@
 import CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold
+import CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge
+import CriticalEmbedding.Endpoint.PrimaryWaveStress
 import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
 import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
@@ -33343,13 +33345,13 @@ theorem registered_harmonic_support_compact (c : X) {d : ℝ} (hd : 0 < d)
     ext y
     constructor
     · intro h
-      exact ⟨c+d • y,h,by rw [add_comm c,add_sub_cancel,smul_smul,inv_mul_cancel₀ hd.ne',one_smul]⟩
+      exact ⟨c+d • y,h,by simp only [add_sub_cancel_left,smul_smul,inv_mul_cancel₀ hd.ne',one_smul]⟩
     · rintro ⟨x,hx,rfl⟩
       change c+d • (d⁻¹ • (x-c)) ∈ tsupport χ
       rwa [smul_smul,mul_inv_cancel₀ hd.ne',one_smul,add_comm c,sub_add_cancel]
   rw [eq]
   exact (show IsCompact (tsupport χ) from compact).image
-    (continuous_const.smul (continuous_id.sub continuous_const))
+    ((continuous_id.sub continuous_const).const_smul d⁻¹)
 
 #print axioms registered_harmonic_support_compact
 
@@ -33480,7 +33482,7 @@ theorem registered_harmonic_next_input [FiniteDimensional ℝ K] {U Z : Set X}
     · have off : F y = 0 := image_eq_zero_of_notMem_tsupport (fun h => hz (supp h))
       rw [off,ContinuousLinearMap.zero_apply,mul_zero]
   · intro ids fee nonneg paid price
-    have hprice : 0 ≤ price := Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _) (nonneg i)
+    have hprice : 0 ≤ price := Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg (attach i)) (nonneg i)
     have bound (k l : ℕ) (h : (k,l) ∈ ids) : SchwartzMap.seminorm ℝ k l F ≤ price := by
       dsimp only [F]
       rw [map_neg_eq_map]
@@ -33951,8 +33953,31 @@ theorem registered_complement_displacement_rectangle
 #print axioms registered_complement_displacement_rectangle
 
 section RegisteredConnection
+set_option synthInstance.maxSize 640
+set_option backward.isDefEq.respectTransparency false
 
 open Installation Correction.Phase1 Smoothing
+
+
+private def registeredAxisCost {A B H P : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup P] [NormedSpace ℝ P]
+    (read : A →L[ℝ] B) (out : H →L[ℝ] P) (J : ℕ) (r h : ℝ) : ℝ :=
+  ‖out‖ * ((2:ℝ)^J * (‖read‖ * r) * h)
+
+private theorem registered_connection_pair {A B H P V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (read : A →L[ℝ] B →L[ℝ] H) (out : (V →L[ℝ] H) →L[ℝ] P)
+    {J : ℕ} {d : Pos} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
+    {f : X → A} {v : X → V →L[ℝ] B} {r h : ℝ}
+    (jet : ForcingJet J d U Z f r) (hess : ForcingJet J d U Z v h) :
+    ForcingJet J d U Z (fun x ↦ -out ((read (f x)).comp (v x))) (registeredAxisCost read out J r h) :=
+  ForcingJet.neg op sub (ForcingJet.linear op sub out
+    (ForcingJet.bilinear (V := B →L[ℝ] H) (P := V →L[ℝ] B) (Q := V →L[ℝ] H) op sub
+      (ContinuousLinearMap.compL ℝ V B H) (ContinuousLinearMap.norm_compL_le ℝ V B H)
+      (ForcingJet.linear op sub read jet) hess))
 
 -- Pair the raw Hessian with the tangent lift of a fixed vector.
 private def registeredGramReader (a : X) :
@@ -33981,7 +34006,16 @@ private theorem registered_connection_read (j : Vg ≃ₗ[ℝ] SymmetricSquare X
     ring
   unfold homogeneousStress
   rw [form,map_smul,smul_smul]
-  norm_num <;> rfl
+  apply ContinuousLinearMap.ext
+  intro v
+  simp only [smul_apply,neg_apply,smul_eq_mul]
+  ring
+
+
+private def registeredAxisPrice (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (a : X) (J : ℕ) (R H : ℝ) : ℝ :=
+  registeredAxisCost (A := X →L[ℝ] Target₁)
+    (B := (X →L[ℝ] Target₁) →L[ℝ] StrongDual ℝ X) (H := ChartForm X) (P := StrongDual ℝ Vg)
+    (registeredGramReader a) (integerFeedbackStressRead j) J R H
 
 -- Put d on the raw Hessian, before composing with the tangent inverse.
 -- Its price will follow from the J+1 position table at width d.
@@ -33991,13 +34025,11 @@ private theorem registered_scaled_connection (j : Vg ≃ₗ[ℝ] SymmetricSquare
     (tangent : ForcingJet J d U Z (fun x ↦ freeGramRightInverse (fderiv ℝ G x)) R)
     (hess : ForcingJet J d U Z ((d:ℝ) • ShapeResponse.rawHessian G) H) (a : X) :
     ForcingJet J d U Z ((d:ℝ) • homogeneousStress j G (fun _ ↦ a))
-      (‖integerFeedbackStressRead j‖*((2:ℝ)^J*(‖registeredGramReader a‖*R)*H)) := by
-  have left := ForcingJet.linear op sub (registeredGramReader a) tangent
-  have pair := ForcingJet.bilinear op sub
-    (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Target₁) (X →L[ℝ] ℝ))
-    (ContinuousLinearMap.norm_compL_le _ _ _ _) left hess
-  apply ForcingJet.congr op sub (ForcingJet.neg op sub
-    (ForcingJet.linear op sub (integerFeedbackStressRead j) pair))
+      (registeredAxisPrice j a J R H) := by
+  have pair := registered_connection_pair (A := X →L[ℝ] Target₁)
+    (B := X →L[ℝ] Target₁) (H := StrongDual ℝ X) (P := StrongDual ℝ Vg) (V := X)
+    (registeredGramReader a) (integerFeedbackStressRead j) op sub tangent hess
+  apply ForcingJet.congr op sub pair
   intro x hx
   change (d:ℝ) • homogeneousStress j G (fun _ ↦ a) x =
     -integerFeedbackStressRead j ((registeredGramReader a (freeGramRightInverse (fderiv ℝ G x))).comp
@@ -34009,8 +34041,7 @@ private abbrev registeredTangentCost (J : ℕ) (cG G₀ : ℝ) : ℝ :=
 
 private def registeredConnectionCost (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
     (J : ℕ) (cG G₀ T : ℝ) (i : Fin n) : ℝ :=
-  (2:ℝ)^J*(‖integerFeedbackStressRead j‖*((2:ℝ)^J*
-    (‖registeredGramReader (axes₁ i)‖*registeredTangentCost J cG G₀)*G₀))*T
+  (2:ℝ)^J*(registeredAxisPrice j (axes₁ i) J (registeredTangentCost J cG G₀) G₀)*T
 
 /-- The physical table also pays the first harmonic, whose width can
 exceed the base scale. The enlargement costs a fixed factor at each order. -/
@@ -34051,6 +34082,8 @@ private theorem registered_connection_from_geometry (j : Vg ≃ₗ[ℝ] Symmetri
     (ContinuousLinearMap.id ℝ (Vg →L[ℝ] ℝ))
     (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := Vg →L[ℝ] ℝ)) axis test
 
+#print axioms registered_connection_pair
+#print axioms registeredAxisPrice
 #print axioms registeredGramReader
 #print axioms registered_connection_read
 #print axioms registered_scaled_connection
@@ -58294,6 +58327,7 @@ private theorem registeredKernelColumns
       (B.smooth'.contDiffOn.mul (reg (-1) (by norm_num)))).congr
     intro y _
     dsimp only [total]
+    change ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y) = A y*(((d:ℝ):ℂ)*read 1 y) + B y*(((d:ℝ):ℂ)*read (-1) y)
     ring
   have second : ForcingJet J ⟨1,zero_lt_one⟩ O O total (max 0 grad) := by
     refine registeredKernelJet (d:=⟨1,zero_lt_one⟩) le_rfl smooth ?_
@@ -60631,9 +60665,10 @@ private theorem registered_weighted_three
     (pg : ‖y‖^p*‖iteratedFDeriv ℝ l g y‖ ≤ R)
     (ph : ‖y‖^p*‖iteratedFDeriv ℝ l h y‖ ≤ R) :
     ‖y‖^p*‖iteratedFDeriv ℝ l (fun x => f x + g x + Complex.I*h x) y‖ ≤ C + R + R := by
-  have last : ContDiffAt ℝ l (fun x => Complex.I • h x) y := contDiffAt_const.smul sh
+  have last : ContDiffAt ℝ l (fun x => Complex.I • h x) y := sh.const_smul Complex.I
   change ‖y‖^p*‖iteratedFDeriv ℝ l ((f+g)+(fun x => Complex.I • h x)) y‖ ≤ _
-  rw [iteratedFDeriv_add_apply (sf.add sg) last,iteratedFDeriv_add_apply sf sg,
+  have fg : ContDiffAt ℝ l (f+g) y := sf.add sg
+  rw [iteratedFDeriv_add_apply fg last,iteratedFDeriv_add_apply sf sg,
     iteratedFDeriv_const_smul_apply' sh]
   apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (norm_nonneg y) p)).trans
   rw [mul_add,norm_smul,Complex.norm_I,one_mul]
