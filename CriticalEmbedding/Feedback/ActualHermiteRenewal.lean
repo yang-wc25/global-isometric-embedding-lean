@@ -1,3 +1,9 @@
+import CriticalEmbedding.Feedback.ActualAngularChoice
+import CriticalEmbedding.Feedback.ActualClockPrices
+import CriticalEmbedding.Feedback.ActualSplitDifference
+import CriticalEmbedding.Feedback.ActualSplitInstallation
+import CriticalEmbedding.Feedback.ActualCarrierCenters
+import CriticalEmbedding.Feedback.ActualMeasuredRay
 import CriticalEmbedding.Feedback.ActualTiltTests
 import CriticalEmbedding.Feedback.ActualSplitDeterminants
 import CriticalEmbedding.Feedback.ActualMirror
@@ -595,6 +601,8 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                  cost.primary (par.β+par.η) 0 z) ∧
                              RegisteredMirrorFirst (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
                                site twinPhase twinWave stage grade rates cost U) ∧
+                        RegisteredStrainDecision (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+                          site stage grade rates cost U ∧
                         RegisteredTiltFirst (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
                           site stage grade rates cost U ∧
                         (∀ a b : ℝ, |a| ≤ 1 → |b| ≤ 1 →
@@ -631,7 +639,10 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                    ∀ m ≤ quarticFeedbackOrder grade depth, ∀ w : Pos, (w:ℝ) ≤ baseWidth →
                                      live.observedVelocityWindow mirror o m w cost.primary (par.β+par.η) 0 z) ∧
                              RegisteredTiltSplit site U a b src other later d₀ (quarticFeedbackOrder grade depth)
-                               baseWidth cost.primary (par.β+par.η)) ∧
+                               baseWidth cost.primary (par.β+par.η) ∧
+                             E₀.RegisteredSplitInstallation R mirror (src ∘ key) (geo ∘ key) (groups ∘ key)
+                               other later d₀ (quarticFeedbackOrder grade depth) baseWidth
+                               cost.primary (par.β+par.η) P) ∧
                         ∀ o : (↥data.indices) → X, ∃ box : Finset (Fin n → ℤ),
                         ∃ enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
                           gridCardinalStencil (nativeChart (site.chart a) (o a) baseWidth x) ⊆ box,
@@ -716,6 +727,32 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                  ∀ j (i : ↥E₀.labels), registeredWindowCost m d₀ (E₀.equation R i).domain
                                    (fun z => integerFeedbackStressRead (E₀.equation R i).stress (D j (own i.val) z)) ≤
                                      (d₀:ℝ)^2*(fee₀/(h₀^par.β)^2)) ∧
+                              (∀ a transit : ℕ, ∀ y : ℝ,
+                                (y = blockExponent stage ∨ y = blockExponent stage+2*par.β) →
+                                (a ≤ transit + spatialLoss stage ∨ (transit = 0 ∧ y = x)) →
+                                let chartFee := returnedVelocityChartPrice
+                                  (atlas.returnedVelocityTransition geometry.window geometry.closed geometry.inside a) a
+                                let tariff := registeredReturnTariff a (signal (a+1)) value (Kright/α)
+                                let rawCost := registeredPrimaryWidthRate
+                                  (primaryGridCountRate n (physicalMaterialOverlap (n:=n) M (↥data.indices)*count₀*(slots stage)) 2 2)
+                                  (reply.mass*reply.intensity) tariff.toNNReal value.toNNReal chartFee a transit
+                                let w : Pos := ⟨Real.sqrt (site.amplitude^y),
+                                  Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                                ∀ i : ↥E₀.labels,
+                                  E₀.RegisteredRawShiftPurchase R order step d₀ atoms prim nextGrid u i
+                                    phase wave a w rawCost (par.β+par.η)) ∧
+                              E₀.RegisteredTrialOutcome (codim:=criticalDim n-n) R dual basis order step atoms
+                                (p stage) (q stage) scalar par nextGrid (N stage) picked.total grade rates cost phase wave ∧
+                              E₀.RegisteredTrialComparison (codim:=criticalDim n-n) R dual basis order step atoms
+                                (p stage) (q stage) scalar par nextGrid prim u (N stage) picked.total grade rates cost phase wave ∧
+                              (∀ shape : ∀ i : ↥E₀.labels,
+                                  Fin (Fintype.card (E₀.chargedGridIndex R i step)) → (R i.val).packet.commonBody → ℝ,
+                                (∀ i l θ, 0 ≤ shape i l θ ∧ shape i l θ ≤ 1) →
+                                let weighted := fun i l => (nextGrid i l).reweight (shape i l)
+                                E₀.RegisteredPointComparison (codim:=criticalDim n-n) R dual basis order step atoms
+                                  (p stage) (q stage) scalar par weighted prim u (N stage) picked.total grade rates cost phase wave) ∧
+                              E₀.RegisteredCommonOutcome (codim:=criticalDim n-n) R dual basis order step atoms
+                                (p stage) (q stage) scalar par nextGrid prim u (N stage) picked.total grade rates cost phase wave ∧
                               E₀.RegisteredAngularOutcome (codim:=criticalDim n-n) R dual basis order step atoms prim
                                 (p stage) (q stage) scalar par u (N stage) (registeredNodeSignalPrice site quote.«λ» value rp)
                                 value (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total grade rates cost
@@ -911,8 +948,8 @@ theorem RegisteredRadialData.renewed_hermite_grid
   let liveCap (k : ℕ) : Pos :=
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
   let earlyCap (k : ℕ) (B I s j z : ℝ) : Pos :=
-    ⟨min (fourthCap k B I s j z:ℝ) (min (1/4) (liveCap k:ℝ)),
-      lt_min (fourthCap k B I s j z).property (lt_min (by norm_num) (liveCap k).property)⟩
+    ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (liveCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
+      lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (liveCap k).property) (registeredTrialThreshold k).property)⟩
   intro fineErr
   obtain ⟨fineFee,fineProfile,nonneg,positions⟩ :=
     purchase K hK charges requests budgetAt earlyCap fineErr
@@ -941,10 +978,12 @@ theorem RegisteredRadialData.renewed_hermite_grid
   refine ⟨caps,capBounds,atZero,same,successor,reference,failed,?_⟩
   intro stage state k h
   obtain ⟨both,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩ := actual
-  have bought : ceiling k ≤ min (1/4) (liveCap k:ℝ) :=
+  have jointCap : ceiling k ≤ min (min (1/4) (liveCap k:ℝ)) (registeredTrialThreshold k:ℝ) :=
     ((bound k).2.2.1.trans
       (limited k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))).trans
         (min_le_right _ _)
+  have bought := jointCap.trans (min_le_left _ _)
+  have cheap : h ≤ (registeredTrialThreshold k:ℝ) := entered.trans (jointCap.trans (min_le_right _ _))
   have quarter : ceiling stage ≤ 1/4 := bought.trans (min_le_left _ _)
   have enteredUnion : h ≤ (liveCap k:ℝ) := entered.trans (bought.trans (min_le_right _ _))
   have spec₁ := quoteProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
@@ -1197,7 +1236,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
         ((by decide : 0 < 7).trans_le data.h7) grade (3 * registeredAtlasMeshPrice atlas geometry)
         count₀ (slots stage) (costs stage) d power reply.pre reply.mass reply.intensity
         reply.shape reply.frequency amount₀ loss₀ highest
-    refine ⟨means,velocity,cover,held,reach,nodes,active,amount,loss,oneBase,roots,?_,?_,?_,?_⟩
+    refine ⟨means,velocity,cover,held,reach,nodes,active,amount,loss,oneBase,roots,?_,?_,?_,?_,?_⟩
     · intro mirror
       obtain ⟨key,twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ :=
         (paired (registeredMirrorPair U) (registered_mirror_pair_units U)).2.1
@@ -1210,6 +1249,10 @@ theorem RegisteredRadialData.renewed_hermite_grid
       exact registered_mirror_acquire (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
         site stage grade rates cost atoms fresh (fun _ => (d₀:ℝ)^2)
         means.2.2.2.2.1 means.2.2.2.2.2.1 means.2.2.2.2.2.2 twinPhase twinWave
+    · exact registered_strain_decision (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+        site stage grade rates cost U rfl rfl
+        (registered_mirror_lattice_smooth atoms fresh (fun _ => (d₀:ℝ)^2))
+        means.2.2.2.2.1 means.2.2.2.2.2.1 means.2.2.2.2.2.2
     · exact registered_tilt_acquire (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
         site stage grade rates cost atoms fresh (fun _ => (d₀:ℝ)^2)
         means.2.2.2.2.1 means.2.2.2.2.2.1 means.2.2.2.2.2.2
@@ -1221,15 +1264,17 @@ theorem RegisteredRadialData.renewed_hermite_grid
       obtain ⟨twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ := unshifted
       refine ⟨key,exactKey,?_⟩
       intro twinPhase twinWave twinSite
-      refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity,halfPaid,?_,?_⟩
+      refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity,halfPaid,?_,?_,?_⟩
       · intro l
         rw [bodies l]
         exact reach₀ (key l)
       · exact registered_split_paid site twin rfl twinPhase twinWave top baseWidth oneBase
           cost.primary (par.β+par.η) halfPaid
-      rw [exactKey] at halfPaid
-      exact registered_tilt_split site U a b src other later d₀ top baseWidth oneBase
-        cost.primary (par.β+par.η) halfPaid
+      · rw [exactKey] at halfPaid
+        exact registered_tilt_split site U a b src other later d₀ top baseWidth oneBase
+          cost.primary (par.β+par.η) halfPaid
+      exact E₀.registered_split_install R twin rfl (src ∘ key) (geo ∘ key) (groups ∘ key)
+        other later d₀ top baseWidth cost.primary (par.β+par.η) P twinLayout halfPaid
     intro origins
     obtain ⟨box,enough,inside,contained,all⟩ := grids origins
     refine ⟨box,enough,?_⟩
@@ -1297,7 +1342,96 @@ theorem RegisteredRadialData.renewed_hermite_grid
         funded scale (fun i => (widths i.val).ge) data.charted covering alphabet enteredUnion
     refine ⟨raw,paidRaw,?_⟩
     intro nextGrid frozen₁ A₁ D seen Live
-    refine ⟨support,?_,fullTable⟩
+    have trial := E₀.registered_trial_purchase (codim:=criticalDim n-n) R dual basis
+      order step atoms (p stage) (q stage) scalar par nextGrid (N stage) picked.total
+      grade rates cost phase₁ wave₁
+      (fun i => (by norm_num : (0:ℝ) < 1/2).trans_le (bounds i).1)
+      (fun i => (aggregate i).1) (renew order arity selected rules) (by
+        intro gain bound
+        obtain ⟨_,_,_,_,_,_,_,_,ok,run⟩ := fullTable gain bound
+        exact ⟨ok,fun j y hy o z hz => (run j y hy o z hz).2⟩)
+    have compare := E₀.registered_trial_compare (codim:=criticalDim n-n) R dual basis order step
+      atoms (p stage) (q stage) scalar par nextGrid prim u (N stage) picked.total grade rates cost
+      phase₁ wave₁ (fun j => registered_trial_margin stage state.positive cheap (u j) (close j))
+      solve means.2.2.1 trial
+    have shaped : ∀ shape : ∀ i : ↥E₀.labels,
+        Fin (Fintype.card (E₀.chargedGridIndex R i step)) → (R i.val).packet.commonBody → ℝ,
+      (∀ i l θ, 0 ≤ shape i l θ ∧ shape i l θ ≤ 1) →
+      let weighted := fun i l => (nextGrid i l).reweight (shape i l)
+      E₀.RegisteredPointComparison (codim:=criticalDim n-n) R dual basis order step atoms
+        (p stage) (q stage) scalar par weighted prim u (N stage) picked.total grade rates cost phase₁ wave₁ := by
+      intro shape range₁ weighted
+      let mult := registeredClosedMultiplicity n (Fintype.card (↥data.indices))
+      let cap₁ := ((slots stage):ℝ)*mult*8*(cost.primaryCount.coefficient:ℝ)*
+        site.amplitude^(-(C₀*(par.β+par.η)))
+      have fit₁ : grade+3 ≤ order₁ := Nat.add_le_add_right (quarticFeedbackBase_ge grade depth 0) 3
+      have maxTable := fullTable (fun _ => 2) (fun _ => le_rfl)
+      obtain ⟨_,_,_,_,_,_,counted,_,_,windows₁⟩ := maxTable
+      have buy := registered_point_purchase (I:=↥E₀.labels)
+        (angle:=fun i => (R i.val).packet.commonBody)
+        (law₁:=fun i => (E₀.gaussian R order i).law₀)
+        (points:=fun i => Fintype.card (E₀.chargedGridIndex R i step))
+        atoms nextGrid d₀ site phase₁ wave₁ grade order₁ fit₁ count cap₁
+        (Real.rpow_pos_of_pos site.positive _) (by
+          intro t ht s
+          obtain ⟨_,perSlot,priceAt,_⟩ := fullTable (fun _ => t) (fun _ => ht)
+          exact ⟨(perSlot s).1,_,priceAt s,(perSlot s).2⟩) counted
+      refine E₀.registered_point_compare (codim:=criticalDim n-n) R dual basis order step atoms
+        (p stage) (q stage) scalar par weighted prim u (N stage) picked.total grade rates cost
+        phase₁ wave₁ ?_
+      refine E₀.registered_trial_compare (codim:=criticalDim n-n) R dual basis order step atoms
+        (p stage) (q stage) scalar par weighted prim u (N stage) picked.total grade rates cost
+        phase₁ wave₁ (fun j => registered_trial_margin stage state.positive cheap (u j) (close j))
+        solve means.2.2.1 ?_
+      refine E₀.registered_trial_purchase (codim:=criticalDim n-n) R dual basis order step atoms
+        (p stage) (q stage) scalar par weighted (N stage) picked.total grade rates cost phase₁ wave₁
+        (fun i => (by norm_num : (0:ℝ) < 1/2).trans_le (bounds i).1)
+        (fun i => (aggregate i).1) (renew order arity selected rules) ?_
+      intro gain limit
+      let g := fun (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step))) θ => gain ⟨i,l⟩ * shape i l θ
+      have high (i l θ) : g i l θ ≤ 2 :=
+        (mul_le_mul_of_nonneg_right (limit ⟨i,l⟩) (range₁ i l θ).1).trans
+          (mul_le_of_le_one_right (by norm_num) (range₁ i l θ).2)
+      obtain ⟨ok,run⟩ := buy g high
+      have same : (fun i l => (weighted i l).reweight (fun _ => gain ⟨i,l⟩)) =
+          (fun i l => (nextGrid i l).reweight (g i l)) := by
+        funext i l
+        exact registered_primary_point_product (nextGrid i l) (shape i l) (gain ⟨i,l⟩)
+          (fun θ => (range₁ i l θ).1)
+      let installed₁ := (⟨originalSiteLatticeWeight atoms
+        (fun i l => (weighted i l).reweight (fun _ => gain ⟨i,l⟩))
+        (fun _ => (d₀:ℝ)^2),sampledPrimaryLabel⟩ : MixedPhysicalWeight (ℕ⊕ℕ) n M)
+      have eq : installed₁ = (⟨originalSiteLatticeWeight atoms
+          (fun i l => (nextGrid i l).reweight (g i l)) (fun _ => (d₀:ℝ)^2),
+          sampledPrimaryLabel⟩ : MixedPhysicalWeight (ℕ⊕ℕ) n M) := by
+        unfold installed₁
+        rw [same]
+      refine ⟨?_,?_⟩
+      · obtain ⟨p,sel,carr⟩ := ok
+        exact ⟨p,sel.trans eq.symm,carr⟩
+      · intro j y hy o z hz
+        let width₁ : {t:ℝ//0<t} :=
+          ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        change observed.observedVelocityWindow installed₁ o (quarticFeedbackSourceOrder grade depth j)
+          width₁ cost.primary (par.β+par.η) 0 z
+        rw [eq]
+        exact run o (quarticFeedbackSourceOrder grade depth j) width₁ cost.primary (par.β+par.η)
+          0 z (windows₁ j y hy o z hz).2
+    have commonChoice := E₀.registered_angular_choice (codim:=criticalDim n-n) R dual basis
+      order step atoms (p stage) (q stage) scalar par nextGrid prim u (N stage) picked.total
+      grade rates cost phase₁ wave₁
+      (fun j => registered_trial_margin stage state.positive cheap (u j) (close j))
+      solve means.2.2.1 shaped
+    refine ⟨support,?_,trial,compare,shaped,commonChoice,?_,fullTable⟩
+    · intro a transit y hy room chartFee tariff rawCost w i
+      have upper := registered_fine_primary_gain_solved es close
+      refine E₀.registered_raw_shift_purchase R order step d₀ atoms prim nextGrid u
+        (fun j => (pos j).le) upper i (receipts i.val).2.2.1 phase₁ wave₁ a w rawCost
+        (par.β+par.η) (quarticFeedbackSourceOrder grade depth 0) d₀ cost.primary
+        (fun z hz => velocity.2 a transit y hy room (own i.val) z hz) ?_
+      intro newGain boundedGain z hz
+      obtain ⟨_,_,_,_,_,_,_,_,_,speeds₁⟩ := fullTable newGain boundedGain
+      exact (speeds₁ 0 x band (own i.val) z hz).2
     refine E₀.registered_angular_tests (codim:=criticalDim n-n) R dual basis order step atoms prim
       (p stage) (q stage) scalar par u (N stage) (registeredNodeSignalPrice site quote.«λ» value rp)
       value (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total grade rates cost
