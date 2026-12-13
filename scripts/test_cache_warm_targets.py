@@ -103,6 +103,46 @@ class CacheSeedTests(unittest.TestCase):
         self.client.read_text.return_value = f"import {self.gap}\n"
         self.assertEqual(plan(), keep)
 
+    @patch("cache_warm_targets.file_patch")
+    def test_existing_theorem_delegating_to_new_proof(self, patch_text):
+        peer = Mock(spec=Path)
+        peer.read_text.return_value = "theorem general_case : True := trivial"
+        files = {self.old: self.client, self.fresh: peer}
+        self.client.read_text.return_value += "theorem original : True := by\n  exact general_case\n"
+        diff = f"@@ -1,3 +1,4 @@\n+import {self.fresh}\n-  exact h\n"
+
+        def plan(line):
+            patch_text.return_value = diff + line
+            return choose(files, {self.fresh}, lambda _: False, reworked=changed_seeds)
+
+        for line in ["+  exact general_case", "+  refine general_case _", "+  apply general_case"]:
+            self.assertEqual(plan(line), ([self.fresh], {self.old: [self.gap]}))
+        for line in ["+  exact unrelated", "+  -- exact general_case", "-  exact general_case"]:
+            self.assertEqual(plan(line), ([self.fresh, self.old], {}))
+
+    def test_multi_hop_compatibility_imports_do_not_restart_a_deferred_proof(self):
+        def source(dep):
+            path = Mock(spec=Path)
+            path.read_text.return_value = f"import {dep}\n"
+            return path
+
+        first, second = "CriticalEmbedding.Adapter", "CriticalEmbedding.Bridge"
+        third = "CriticalEmbedding.Unrelated"
+        files = {**self.files, first: source(second), second: source(self.old),
+                 third: source(self.fresh), "CriticalEmbedding": source(first)}
+
+        def plan(cached=()):
+            return choose(files, {self.fresh}, set(cached).__contains__,
+                          extracted=lambda p, _: p is self.client, linked=lambda _: set())
+
+        self.assertEqual(plan(), (["+CriticalEmbedding", self.fresh, third],
+                                  {self.old: [self.gap], second: [self.old], first: [second]}))
+        self.assertEqual(plan([second]), (["+CriticalEmbedding", first, second, self.fresh, third],
+                                          {self.old: [self.gap]}))
+        self.assertFalse(plan([self.gap])[1])
+        files[second].read_text.return_value = "import /-"
+        self.assertEqual(plan()[1], {self.old: [self.gap]})
+
     def test_root_wiring_always_builds(self):
         files = {"CriticalEmbedding": self.client, self.fresh: Path("Extracted.lean")}
         self.assertEqual(choose(files, {self.fresh}, lambda _: False,

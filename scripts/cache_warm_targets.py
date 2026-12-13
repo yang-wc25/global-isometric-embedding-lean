@@ -85,7 +85,7 @@ def changed_seeds(path, files, added):
     match of declaration names never verifies the declaration or its users.
     """
     inside = False
-    removed, inserted, gone = set(), set(), set()
+    removed, inserted, gone, calls = set(), set(), set(), set()
     wiring = True
     for line in file_patch(path).splitlines():
         if line.startswith("@@ "):
@@ -98,15 +98,41 @@ def changed_seeds(path, files, added):
                 wiring = False
                 if line[0] == "-" and (decl := DECL.match(line[1:])):
                     gone.add(decl[1])
+                # A specialized statement can keep its old name and delegate
+                # to a new, more general theorem in a separate module.
+                if call := re.match(r"^\+\s*(?:exact|apply|refine)\s+([\w.']+)(?:\s|$)", line):
+                    calls.add(call[1])
     if wiring and removed & files.keys():
         # A client can stop importing the edited module altogether.
         return inserted - removed
     candidates = (inserted - removed) & added
-    if not candidates or not gone:
+    if not candidates or not (gone or calls):
         return set()
-    gone -= names(path.read_text(encoding="utf-8"))
-    return {mod for mod in candidates if mod in files and gone and
-            gone.intersection(names(files[mod].read_text(encoding="utf-8")))}
+    references = (gone | calls) - names(path.read_text(encoding="utf-8"))
+    return {mod for mod in candidates if mod in files and references and
+            references.intersection(names(files[mod].read_text(encoding="utf-8")))}
+
+
+def defer_dependents(warm, deferred, files, added, cached):
+    """Prevent Lake from rebuilding a deferred client via another changed import."""
+    if not deferred:
+        return warm
+    candidates = {}
+    for mod in warm:
+        if mod.startswith("+") or mod in added or cached(mod):
+            continue
+        try:
+            imports = parse_header(files[mod].read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        if imports:
+            candidates[mod] = set(imports) & files.keys()
+    while True:
+        blocked = {mod: sorted(deps & deferred.keys()) for mod, deps in candidates.items()
+                   if mod not in deferred and not deps.isdisjoint(deferred)}
+        if not blocked:
+            return [mod for mod in warm if mod not in deferred]
+        deferred.update(blocked)
 
 
 def choose(files, added, cached, extracted=extraction_only, linked=import_additions,
@@ -128,7 +154,7 @@ def choose(files, added, cached, extracted=extraction_only, linked=import_additi
                         deferred[mod] = missing
                         continue
         warm.append("+" + mod if mod == "CriticalEmbedding" else mod)
-    return warm, deferred
+    return defer_dependents(warm, deferred, files, added, cached), deferred
 
 
 def main():
@@ -140,7 +166,7 @@ def main():
     )
     for mod, missing in deferred.items():
         print(f"::warning::Cache only. {mod} still requires its own native build. "
-              f"Missing cached inputs include {', '.join(missing[:4])}.", file=sys.stderr)
+              f"Uncached dependencies include {', '.join(missing[:4])}.", file=sys.stderr)
     print(*warm)
 
 
