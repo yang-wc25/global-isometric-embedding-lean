@@ -24882,7 +24882,19 @@ def registeredPhysicalSeed (det : Fin 3 → Pos) : NativeGridSeedCosts where
 coefficient remains zero. All the first source prices are retained. -/
 def registeredReservedSeed (det : Fin 3 → Pos) (K : ℕ) : NativeGridSeedCosts :=
   { registeredPhysicalSeed det with
-    mean := fun i => if i = 0 then ForcingSeedRate.fixed 0 else ⟨0,K⟩ }
+    mean := fun i => ⟨0,match K with
+      | 0 => 0
+      | m+1 => if i = 0 then 0 else ((m+1:ℕ) : ℝ≥0)⟩ }
+
+theorem registered_reserved_seed_zero (det : Fin 3 → Pos) :
+    registeredReservedSeed det 0 = registeredPhysicalSeed det := rfl
+
+theorem registered_reserved_seed_loss (det : Fin 3 → Pos) (K : ℕ) :
+    ((registeredReservedSeed det K).mean 1).loss = (K:ℝ≥0) := by
+  cases K <;> simp [registeredReservedSeed]
+
+#print axioms registered_reserved_seed_zero
+#print axioms registered_reserved_seed_loss
 
 def registeredPhysicalAtomsFrom
     (k m count slots : ℕ) (base : NativeGridSeedCosts) (d : ℕ) (power : Pos)
@@ -24901,6 +24913,43 @@ def registeredPhysicalAtoms
   registeredPhysicalAtomsFrom geometry k m count slots (registeredPhysicalSeed det) d power pre
     mass intensity shape frequency
 
+theorem registered_reserved_atoms_paid
+    (k m count slots reserve : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (pre : ℝ) (mass intensity shape frequency : ℝ≥0) :
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc
+    let raw := registeredPhysicalAtomsFrom geometry k m count slots (registeredReservedSeed det reserve) d power pre
+      mass intensity shape frequency
+    let actual := registeredFirstMovement raw
+    (raw.mean 0).loss = 0 ∧ pre ≤ ((raw.mean 0).coefficient:ℝ) ∧
+    ((N+3:ℕ):ℝ≥0)*(raw.mean 0).coefficient ≤ raw.meanMovement 0 ∧
+    (∀ eps : ℝ, eps ≤ 1 → 2*eps+eps ≤ (raw.meanError 0:ℝ)) ∧
+    actual.determinant = det ∧ 2*(n:ℝ) ≤ (actual.primaryCount.loss:ℝ) ∧
+    (∀ i, (actual.meanMovement i:ℝ) = 3) ∧ (∀ i, (actual.meanError i:ℝ) = 3) := by
+  intro N raw actual
+  let cost := registeredCalibratedSeed (registeredReservedSeed det reserve)
+  have bought := originalFirstMeanSeedCosts_paid cost N pre.toNNReal 0 0
+  have calibrated := registered_calibrated_seed_paid (registeredReservedSeed det reserve)
+  refine ⟨calibrated.1,(Real.le_coe_toNNReal pre).trans
+      (show (pre.toNNReal:ℝ) ≤ ((raw.mean 0).coefficient:ℝ) from bought.1),
+    bought.2.2.2.1,calibrated.2.2.2,rfl,
+    samplingGridCountRate_spatial n (count*slots) 2 (fun _ : Unit => d) (fun _ => power),?_,?_⟩
+  · intro i
+    by_cases hi : i = 0
+    · subst i
+      rfl
+    · simp only [actual,registeredFirstMovement,if_neg hi,raw,registeredPhysicalAtomsFrom,
+        calibratedSpatialMomentGaussianSeedCosts,NativeGridSeedCosts.withSampledPrimary,
+        originalFirstMeanSeedCosts,registeredCalibratedSeed,registeredReservedSeed,registeredPhysicalSeed] <;> norm_num
+  · intro i
+    change (↑(if i = 0 then max (3:ℝ≥0) ⟨3,by norm_num⟩ else (3:ℝ≥0)) : ℝ) = 3
+    split
+    · rw [NNReal.coe_max]
+      change max ((↑(3:ℝ≥0)):ℝ) 3 = 3
+      norm_num
+    · norm_num
+
+#print axioms registered_reserved_atoms_paid
+
 theorem registered_physical_atoms_paid
     (k m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
     (pre : ℝ) (mass intensity shape frequency : ℝ≥0) :
@@ -24913,28 +24962,7 @@ theorem registered_physical_atoms_paid
     (∀ eps : ℝ, eps ≤ 1 → 2*eps+eps ≤ (raw.meanError 0:ℝ)) ∧
     actual.determinant = det ∧ 2*(n:ℝ) ≤ (actual.primaryCount.loss:ℝ) ∧
     (∀ i, (actual.meanMovement i:ℝ) = 3) ∧ (∀ i, (actual.meanError i:ℝ) = 3) := by
-  intro N raw actual
-  let cost := registeredCalibratedSeed (registeredPhysicalSeed det)
-  have bought := originalFirstMeanSeedCosts_paid cost N pre.toNNReal 0 0
-  have calibrated := registered_calibrated_seed_paid (registeredPhysicalSeed det)
-  refine ⟨calibrated.1,(Real.le_coe_toNNReal pre).trans
-      (show (pre.toNNReal:ℝ) ≤ ((raw.mean 0).coefficient:ℝ) from bought.1),
-    bought.2.2.2.1,calibrated.2.2.2,rfl,
-    samplingGridCountRate_spatial n (count*slots) 2 (fun _ : Unit => d) (fun _ => power),?_,?_⟩
-  · intro i
-    by_cases hi : i = 0
-    · subst i
-      rfl
-    · simp only [actual,registeredFirstMovement,if_neg hi,raw,registeredPhysicalAtoms,registeredPhysicalAtomsFrom,
-        calibratedSpatialMomentGaussianSeedCosts,NativeGridSeedCosts.withSampledPrimary,
-        originalFirstMeanSeedCosts,registeredCalibratedSeed,registeredPhysicalSeed] <;> norm_num
-  · intro i
-    change (↑(if i = 0 then max (3:ℝ≥0) ⟨3,by norm_num⟩ else (3:ℝ≥0)) : ℝ) = 3
-    split
-    · rw [NNReal.coe_max]
-      change max ((↑(3:ℝ≥0)):ℝ) 3 = 3
-      norm_num
-    · norm_num
+  exact registered_reserved_atoms_paid geometry k m count slots 0 det d power pre mass intensity shape frequency
 
 variable [DecidableEq L]
 
@@ -25016,8 +25044,8 @@ theorem registered_reserved_spatial_loss
     1 1 (fun _ : Unit => d) (fun _ : Unit => power) 1 1 1 1
   let book := raw.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside k m
   have amount : ((book.mean 1).loss:ℝ) = (K:ℝ) := by
-    change ((K:ℝ≥0):ℝ) = (K:ℝ)
-    exact NNReal.coe_natCast K
+    exact (congrArg (fun x : ℝ≥0 => (x:ℝ)) (registered_reserved_seed_loss det K)).trans
+      (NNReal.coe_natCast K)
   have pay := original_prepaid_second_mean_loss (Key₁:=ℕ⊕ℕ) (Atlas₁:=L) (codim₁:=q)
     (Manifold₁:=M) tensor dual basis k m (fun i => (early i).buffered) book (nativeGridCountRate L n)
   refine ⟨?_,?_⟩
@@ -71879,6 +71907,34 @@ theorem registered_primary_rectangles_fit (ids : ℕ → ℕ → Finset (ℕ × 
 
 #print axioms registered_primary_rectangles_fit
 
+/-- The degree request uses only the a priori upper bound on β.
+It can be passed to the physical election even before the shape
+dimension and Gaussian exponent have been selected. -/
+def registeredPrimaryDemand (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (stage N J ℓ : ℕ) (required : ℝ) : ℝ :=
+  let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
+  max required ((need:ℝ)*(blockExponent stage/4096))
+
+theorem registered_primary_demand_paid (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (N J ℓ deg : ℕ) (required : ℝ)
+    (gap : registeredPrimaryDemand ids stage N J ℓ required < ((deg+1:ℕ):ℝ)*P.β) :
+    required < ((deg+1:ℕ):ℝ)*P.β ∧
+    registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1) ≤ deg ∧
+    ∀ i, ∀ z ∈ registeredPrimaryRectangles ids N J ℓ i, z.1 + N ≤ deg ∧ z.2 ≤ deg := by
+  let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
+  have top : P.β ≤ blockExponent stage/4096 := by linarith only [P.beta_pos,P.fine_width]
+  have lt : (need:ℝ)*P.β < ((deg+1:ℕ):ℝ)*P.β :=
+    ((mul_le_mul_of_nonneg_left top (Nat.cast_nonneg need)).trans (le_max_right _ _)).trans_lt gap
+  have lt' : (need:ℝ) < ((deg+1:ℕ):ℝ) := lt_of_mul_lt_mul_right lt P.beta_pos.le
+  have fit : need ≤ deg := Nat.le_of_lt_succ (show need < deg+1 by exact_mod_cast lt')
+  refine ⟨(le_max_left _ _).trans_lt gap,fit,?_⟩
+  intro i z hz
+  have v := ((registered_primary_rectangles_fit ids N J ℓ).2 i).2.2.2.2 z hz
+  exact ⟨v.1.trans fit,v.2.trans fit⟩
+
+#print axioms registered_primary_demand_paid
+
 def registeredPrimaryDirect {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (w J : ℕ) (u v : SchwartzMap X (StrongDual ℝ K)) : ℝ :=
   (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l v) +
@@ -72277,8 +72333,8 @@ theorem registered_elected_slot_moments
     (registered_physical_election_from (q:=q) tensor dual basis geo k m count slots
       base d power pre mass intensity shape frequency early rates).2.1
   have amount : ((costs.mean 1).loss:ℝ) = (K:ℝ) := by
-    change ((K:ℝ≥0):ℝ) = (K:ℝ)
-    exact NNReal.coe_natCast K
+    exact (congrArg (fun x : ℝ≥0 => (x:ℝ)) (registered_reserved_seed_loss det K)).trans
+      (NNReal.coe_natCast K)
   have pay := original_prepaid_second_mean_loss (Key₁:=ℕ⊕ℕ) (Atlas₁:=L) (codim₁:=q)
     (Manifold₁:=M) tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n)
   simp only [elected] at pay
@@ -72290,6 +72346,28 @@ theorem registered_elected_slot_moments
   exact pay.2 ℓ rect amount.ge h₀ R H site.positive site.small nonneg bound
 
 #print axioms registered_elected_slot_moments
+
+/-- Count growth in the actual purchased atlas dominates two
+spatial powers per dimension for every order of the mean. -/
+theorem registered_reserved_count_growth
+    (k m count slots : ℕ) (det : Fin 3 → Pos) (reserve d : ℕ) (power : Pos)
+    (pre : ℝ) (mass intensity shape frequency : ℝ≥0) :
+    let base := registeredReservedSeed det reserve
+    let raw := registeredPhysicalAtomsFrom geometry k m count slots base d power pre
+      mass intensity shape frequency
+    let actual := registeredFirstMovement raw
+    let costs := actual.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside k m
+    ∀ i : Fin 2, ∀ s : ℕ, s+1 ≤ (i.val+1)*(2*n) →
+      ((s+1:ℕ):ℝ) ≤ (((i.val+1:ℕ):ℝ≥0)*costs.primaryCount.loss:ℝ≥0) := by
+  intro base raw actual costs i s small
+  have paid : 2*(n:ℝ) ≤ (costs.primaryCount.loss:ℝ) :=
+    (registered_reserved_atoms_paid geometry k m count slots reserve det d power pre
+      mass intensity shape frequency).2.2.2.2.2.1
+  rw [NNReal.coe_mul,NNReal.coe_natCast]
+  apply le_trans _ (mul_le_mul_of_nonneg_left paid (Nat.cast_nonneg _))
+  exact_mod_cast small
+
+#print axioms registered_reserved_count_growth
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
