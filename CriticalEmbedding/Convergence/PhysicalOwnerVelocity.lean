@@ -29,8 +29,6 @@ def registeredOwnerTransition (atlas : BufferedScalarAtlas L n M)
   (compact_material_native_transition_price atlas.chart atlas.smoothChart geometry.window
     (fun i => (geometry.closed i).isCompact) geometry.inside (N+1)).choose
 
-variable [DecidableEq L]
-
 /-- The transition bill depends on the fixed atlas windows and the
 requested velocity order, before choosing a cell or an angular node. -/
 def registeredOwnerVelocityPrice (atlas : BufferedScalarAtlas L n M)
@@ -93,6 +91,8 @@ theorem registered_owner_velocity_at_sample
   · unfold costs
     rw [← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left paid.bound (NNReal.coe_nonneg _)
+
+variable [DecidableEq L]
 
 /-- At a point of the owner window take a single observing chart for
 all letters. Transport the paid pair with the full Jacobian, retaining
@@ -184,12 +184,11 @@ theorem RegisteredVelocityAt.of_observations
   rw [Nat.zero_add] at shift
   refine ⟨Finset.sum_nonneg (fun i _ => (vel i).1.budget.2.1),mass.trans_eq ?_⟩
   rw [shift]
-  simp only [ForcingSeedRate.value,ForcingSeedRate.fixed,NNReal.coe_zero,neg_zero,zero_mul,
-    Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
-  <;> rfl
+  simp [ForcingSeedRate.value,ForcingSeedRate.fixed]
 
 #print axioms RegisteredVelocityAt.of_observations
 
+omit [T2Space M] [CompactSpace M] in
 private theorem registered_velocity_if_needed {A : QuarticWeight n M} {pa : WeightCarrierTable A}
     {e : OpenPartialHomeomorph M X} {N : ℕ} {w : Pos} {z : X} {R : ForcingSeedRate}
     {h δ τ : ℝ} {grade : ℕ} {need : Prop}
