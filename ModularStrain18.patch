@@ -1,0 +1,2961 @@
+diff --git a/CriticalEmbedding/Feedback/ActualHermiteRenewal.lean b/CriticalEmbedding/Feedback/ActualHermiteRenewal.lean
+index 2dfd7557cb8ffba499a2700cc7c172e3738e6d1e..bbaa73f60318b2f381becef40f9b77ed8c44851e 100644
+--- a/CriticalEmbedding/Feedback/ActualHermiteRenewal.lean
++++ b/CriticalEmbedding/Feedback/ActualHermiteRenewal.lean
+@@ -1,3 +1,5 @@
++import CriticalEmbedding.Feedback.ActualTiltTests
++import CriticalEmbedding.Feedback.ActualSplitDeterminants
+ import CriticalEmbedding.Feedback.ActualMirror
+ import CriticalEmbedding.Feedback.ActualDensityTests
+ import CriticalEmbedding.Feedback.ActualUnionPalette
+@@ -598,6 +600,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
+                         (∀ a b : ℝ, |a| ≤ 1 → |b| ≤ 1 →
+                          let mirror := registeredTiltWeight U a b
+                          ∃ key : Fin mirror.weight.count → Fin U.weight.count,
++                           key = registeredTiltKey U a b ∧
+                            let twinPhase := chargedPhaseRegister (site:=site) (src ∘ key) other
+                            let twinWave := chargedWaveRegister mirror.weight.count d₀ later
+                            let twinSite := site.withMaterialPhases twinPhase twinWave
+@@ -615,7 +618,20 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
+                                let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr
+                                  (Real.rpow_pos_of_pos site.positive _)⟩
+                                twinSite.observedVelocityWindow mirror o (quarticFeedbackSourceOrder grade depth j) w
+-                                 cost.primary (par.β+par.η) 0 z)) ∧
++                                 cost.primary (par.β+par.η) 0 z) ∧
++                             (∀ o z, z ∈ site.obs o →
++                               twinSite.observedVelocityWindow mirror o (quarticFeedbackOrder grade depth) baseWidth
++                                 (registeredSplitHalf cost.primary) (par.β+par.η) 0 z) ∧
++                             (∀ direction : Fin mirror.weight.count → M → ℝ,
++                               (∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction j)) →
++                               ∃ rad : ℝ, 0 < rad ∧ ∀ t : ℝ, |t| ≤ rad →
++                                 let perturbed := registeredSplitPhase twinPhase direction t
++                                 let live := site.withMaterialPhases perturbed twinWave
++                                 ∀ o : (↥data.indices), ∀ z ∈ site.obs o,
++                                   ∀ m ≤ quarticFeedbackOrder grade depth, ∀ w : Pos, (w:ℝ) ≤ baseWidth →
++                                     live.observedVelocityWindow mirror o m w cost.primary (par.β+par.η) 0 z) ∧
++                             RegisteredTiltSplit site U a b src other later d₀ (quarticFeedbackOrder grade depth)
++                               baseWidth cost.primary (par.β+par.η)) ∧
+                         ∀ o : (↥data.indices) → X, ∃ box : Finset (Fin n → ℤ),
+                         ∃ enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
+                           gridCardinalStencil (nativeChart (site.chart a) (o a) baseWidth x) ⊆ box,
+@@ -1184,7 +1200,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
+     refine ⟨means,velocity,cover,held,reach,nodes,active,amount,loss,oneBase,roots,?_,?_,?_,?_⟩
+     · intro mirror
+       obtain ⟨key,twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ :=
+-        (paired (registeredMirrorPair U) (registered_mirror_pair_units U)).2
++        (paired (registeredMirrorPair U) (registered_mirror_pair_units U)).2.1
+       refine ⟨key,?_⟩
+       intro twinPhase twinWave twinSite
+       refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity,?_⟩
+@@ -1198,14 +1214,22 @@ theorem RegisteredRadialData.renewed_hermite_grid
+         site stage grade rates cost atoms fresh (fun _ => (d₀:ℝ)^2)
+         means.2.2.2.2.1 means.2.2.2.2.2.1 means.2.2.2.2.2.2
+     · intro a b ha hb twin
+-      obtain ⟨key,twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ :=
+-        (paired (registeredTiltPair U a b) (registered_tilt_pair_units U a b ha hb)).1
+-      refine ⟨key,?_⟩
++      obtain ⟨key,indexed,unshifted,reserved⟩ :=
++        (paired (registeredTiltPair U a b) (registered_tilt_pair_units U a b ha hb)).2.2
++      have exactKey : key = registeredTiltKey U a b := funext fun l => Fin.ext (indexed l)
++      have halfPaid := reserved ((by decide : 2 ≤ 7).trans data.h7)
++      obtain ⟨twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ := unshifted
++      refine ⟨key,exactKey,?_⟩
+       intro twinPhase twinWave twinSite
+-      refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity⟩
+-      intro l
+-      rw [bodies l]
+-      exact reach₀ (key l)
++      refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity,halfPaid,?_,?_⟩
++      · intro l
++        rw [bodies l]
++        exact reach₀ (key l)
++      · exact registered_split_paid site twin rfl twinPhase twinWave top baseWidth oneBase
++          cost.primary (par.β+par.η) halfPaid
++      rw [exactKey] at halfPaid
++      exact registered_tilt_split site U a b src other later d₀ top baseWidth oneBase
++        cost.primary (par.β+par.η) halfPaid
+     intro origins
+     obtain ⟨box,enough,inside,contained,all⟩ := grids origins
+     refine ⟨box,enough,?_⟩
+diff --git a/CriticalEmbedding/Feedback/ActualMirror.lean b/CriticalEmbedding/Feedback/ActualMirror.lean
+index a4dcd54e32b080fe7e60bdfb6d9824e4aec5b5c5..3834daac3c25313fde1b38cb81c59081b9ec4154 100644
+--- a/CriticalEmbedding/Feedback/ActualMirror.lean
++++ b/CriticalEmbedding/Feedback/ActualMirror.lean
+@@ -534,6 +534,18 @@ set_option maxHeartbeats 125000000
+ set_option maxRecDepth 34000
+ set_option synthInstance.maxSize 4096
+ 
++/-- Reserve half of the coefficient, leaving every loss unchanged. -/
++def registeredSplitHalf (rate : ForcingSeedRate) : ForcingSeedRate :=
++  ⟨rate.coefficient / 2, rate.loss⟩
++
++theorem registered_split_half_twice (rate : ForcingSeedRate) :
++    (registeredSplitHalf rate).times (ForcingSeedRate.fixed 2) = rate := by
++  cases rate
++  simp [registeredSplitHalf,ForcingSeedRate.times,ForcingSeedRate.fixed,
++    div_mul_cancel₀ _ (by norm_num : (2:ℝ≥0) ≠ 0)]
++
++#print axioms registered_split_half_twice
++
+ /-- Reuse the physical cover of the very same gain. The uninflated count
+ pays for two disjoint lists of names. The phase, wave, and room of each
+ new name are read back from the original material. -/
+@@ -577,7 +589,7 @@ theorem ReachedGaussianPartition.registered_pairwise_velocity [DecidableEq L]
+     ∀ D : Fin 2 → Weight,
+     (∀ t, D t = U ∨ ∃ s : ℝ, |s| ≤ 1 ∧ D t = U.rescaledModes (fun _ => s)) →
+     let valid := fun W : Weight =>
+-      ∃ key : Fin W.weight.count → Fin U.weight.count,
++      fun key : Fin W.weight.count → Fin U.weight.count =>
+         let phase₁ := chargedPhaseRegister (site:=site) (src ∘ key) other
+         let wave₁ := chargedWaveRegister W.weight.count d later
+         let live := site.withMaterialPhases phase₁ wave₁
+@@ -595,9 +607,18 @@ theorem ReachedGaussianPartition.registered_pairwise_velocity [DecidableEq L]
+             live.observedVelocityWindow W o (quarticFeedbackSourceOrder m depth j) w
+               cost.primary (par.β+par.η) 0 z
+     let combined := registered_band_weight D
+-    valid combined ∧ valid (combined.rescaledModes (fun _ => Real.sqrt (1/2:ℝ))) := by
++    let combinedSlots := Σ t : Fin 2, Fin (D t).weight.count
++    let decode : Fin combined.weight.count ≃ combinedSlots := (Fintype.equivFin combinedSlots).symm
++    (∃ key, valid combined key) ∧
++    (∃ key, valid (combined.rescaledModes (fun _ => Real.sqrt (1/2:ℝ))) key) ∧
++    ∃ key : Fin combined.weight.count → Fin U.weight.count,
++      (∀ l, (key l).val = (decode l).2.val) ∧ valid combined key ∧
++      (2 ≤ n → ∀ o z, z ∈ site.obs o →
++        (site.withMaterialPhases (chargedPhaseRegister (site:=site) (src ∘ key) other)
++          (chargedWaveRegister combined.weight.count d later)).observedVelocityWindow combined o N v
++            (registeredSplitHalf cost.primary) (par.β+par.η) 0 z) := by
+   classical
+-  intro depth N count chart raw cost v amount loss speeds D pair valid A
++  intro depth N count chart raw cost v amount loss speeds D pair valid A I read
+   let phase := chargedPhaseRegister src other
+   let wave := chargedWaveRegister U.weight.count d later
+   let original := site.withMaterialPhases phase wave
+@@ -659,8 +680,6 @@ theorem ReachedGaussianPartition.registered_pairwise_velocity [DecidableEq L]
+   let waves := fun t => chargedWaveRegister (D t).weight.count d later
+   let covers := fun t => (per t (size t)).choose
+   have each (t : Fin 2) := (per t (size t)).choose_spec
+-  let I := Σ t : Fin 2, Fin (D t).weight.count
+-  let read : Fin A.weight.count ≃ I := (Fintype.equivFin I).symm
+   let key := fun a => back (read a).1 (read a).2
+   let phase₁ := chargedPhaseRegister (site:=site) (src ∘ key) other
+   let wave₁ := chargedWaveRegister A.weight.count d later
+@@ -700,22 +719,25 @@ theorem ReachedGaussianPartition.registered_pairwise_velocity [DecidableEq L]
+     dsimp only [chart]
+     rw [← same]
+     exact returnedVelocityAtlasBudget_covers site m depth 0
+-  have coeff : 2*raw.coefficient ≤ cost.primary.coefficient := by
++  have allowance (doubler : ℝ≥0) (limit : doubler*count.coefficient ≤ cost.primaryCount.coefficient) :
++      doubler*raw.coefficient ≤ cost.primary.coefficient := by
+     let unit := (mass*intensity)*shape*(1+(2:ℝ≥0)^N*freq)
+-    change 2*(count.coefficient*(chart*unit)) ≤ cost.primaryCount.coefficient*(ledger*unit)
++    change doubler*(count.coefficient*(chart*unit)) ≤ cost.primaryCount.coefficient*(ledger*unit)
+     rw [← mul_assoc]
+-    exact mul_le_mul factor (mul_le_mul_of_nonneg_right fits (zero_le _)) (zero_le _) (zero_le _)
++    exact mul_le_mul limit (mul_le_mul_of_nonneg_right fits (zero_le _)) (zero_le _) (zero_le _)
+   have growth : raw.loss ≤ cost.primary.loss := add_le_add lossBound (le_refl (N:ℝ≥0))
+-  have full (o : L) (z : X) (hz : z ∈ site.obs o) :
+-      live.observedVelocityWindow A o N v cost.primary (par.β+par.η) 0 z := by
++  have fullAt (fee : ForcingSeedRate) (bits : 2*raw.coefficient ≤ fee.coefficient)
++      (expo : raw.loss ≤ fee.loss) (o : L) (z : X) (hz : z ∈ site.obs o) :
++      live.observedVelocityWindow A o N v fee (par.β+par.η) 0 z := by
+     have joined := registered_joined_at_rate site D other waves originals geom covers
+       (fun t => (each t).2.2.1.1) tagged zeroD
+-      o z N v raw (par.β+par.η) 0 cost.primary (add_nonneg par.beta_pos.le par.eta_pos.le)
+-      le_rfl coeff growth (fun t => (each t).2.2.2.2 o z hz) (src ∘ key) wave₁ P marked.1 (by
++      o z N v raw (par.β+par.η) 0 fee (add_nonneg par.beta_pos.le par.eta_pos.le)
++      le_rfl bits expo (fun t => (each t).2.2.2.2 o z hz) (src ∘ key) wave₁ P marked.1 (by
+         intro a
+         simp only [wave₁,waves,chargedWaveRegister,if_pos a.isLt,if_pos (read a).2.isLt])
+     rw [add_zero] at joined
+     exact joined
++  have full := fullAt cost.primary (allowance 2 factor) growth
+   have low (j : Fin 3) (y : ℝ) (hy : y = blockExponent stage ∨ y = blockExponent stage+2*par.β)
+       (o : L) (z : X) (hz : z ∈ site.obs o) :
+       let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr
+@@ -729,8 +751,23 @@ theorem ReachedGaussianPartition.registered_pairwise_velocity [DecidableEq L]
+   have imag (a : Fin A.weight.count) : ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (A.weight.imagField a) :=
+     smoothD (read a).1 (read a).2
+   let half := fun _ : Fin A.weight.count => Real.sqrt (1/2:ℝ)
+-  refine ⟨⟨key,letters,finalCover,marked,sameBody,rfl,rfl,low⟩,
+-    ⟨key,letters,finalCover.rescaledModes half,marked,sameBody,rfl,rfl,?_⟩⟩
++  have paidPair : valid A key := ⟨letters,finalCover,marked,sameBody,rfl,rfl,low⟩
++  refine ⟨⟨key,paidPair⟩,⟨key,letters,finalCover.rescaledModes half,marked,sameBody,rfl,rfl,?_⟩,
++    key,fun _ => rfl,paidPair,?_⟩
++  swap
++  · intro big
++    have spare : (2:ℝ≥0)^n*count.coefficient ≤ cost.primaryCount.coefficient :=
++      registered_window_actual_count (M:=M) (L:=L) (n:=n) cap sheets slots
++    have four : (4:ℝ≥0) ≤ 2^n := by
++      calc
++        (4:ℝ≥0) = 2^2 := by norm_num
++        _ ≤ _ := pow_le_pow_right₀ (by norm_num) big
++    have capacity := allowance 4 ((mul_le_mul_of_nonneg_right four (zero_le _)).trans spare)
++    have bits : 2*raw.coefficient ≤ (registeredSplitHalf cost.primary).coefficient := by
++      change 2*raw.coefficient ≤ cost.primary.coefficient/2
++      rw [le_div_iff₀ (by norm_num : (0:ℝ≥0) < 2)]
++      exact (show 2*raw.coefficient*2 = 4*raw.coefficient by ring).le.trans capacity
++    exact fullAt (registeredSplitHalf cost.primary) bits growth
+   intro j y hy o z hz w
+   have small (a : Fin A.weight.count) : |half a| ≤ 1 := by
+     rw [abs_of_nonneg (show 0 ≤ half a from Real.sqrt_nonneg _)]
+diff --git a/CriticalEmbedding/Feedback/ActualSplitDeterminants.lean b/CriticalEmbedding/Feedback/ActualSplitDeterminants.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..1759bb25d50fc4601658e9daefe49044c9a1f567
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/ActualSplitDeterminants.lean
+@@ -0,0 +1,631 @@
++import CriticalEmbedding.Feedback.ActualSplitPhases
++
++noncomputable section
++
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++
++open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
++open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
++open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open scoped Classical ContDiff Topology BigOperators NNReal
++
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {M : Type*} [TopologicalSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++  [T2Space M] [CompactSpace M]
++
++open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open NewBatch01 NewBatch06 Correction.IntegerCarriers
++
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++
++open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
++local notation "Model" => CriticalEmbedding.E n
++local notation "Target" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,Model)
++set_option maxHeartbeats 7200000
++set_option synthInstance.maxHeartbeats 250000
++set_option maxRecDepth 12000
++
++open GaussianPrimary Metric
++open scoped MeasureTheory
++@[reducible] private local instance (priority := 2500) registeredActualSplitDeterminantsRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++variable {L : Type*} [Fintype L] {h : ℕ}
++  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++
++local notation "Pos" => {s:ℝ // 0<s}
++local notation "X" => CriticalEmbedding.E n
++
++local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
++
++
++local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
++local notation "Letter" => (ℕ⊕ℕ)
++
++section RegisteredRephaseDeterminant
++
++open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch01
++open GlobalEmbedding.Upgrade GlobalEmbedding.Paper GlobalEmbedding.Offline
++open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Phase1
++set_option maxHeartbeats 42000000
++set_option backward.isDefEq.respectTransparency false
++set_option synthInstance.maxHeartbeats 450000
++
++variable {J F : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
++    {q : ℕ}
++local notation "RephaseRow" => (Letter →₀ ℤ)
++
++/-- The same chart columns are read on the chosen basis before and
++after the phase change. -/
++def registeredRephaseMatrix (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (inc : F →L[ℝ] S) (ξ : StrongDual ℝ X) : Matrix J J ℝ :=
++  fun i l => coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S) (dual l) (inc (basis i))
++
++theorem registered_rephase_matrix_det (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (inc : F →L[ℝ] S) (t : ℝ) (ξ : StrongDual ℝ X) :
++    (registeredRephaseMatrix j dual basis inc (t • ξ)).det =
++      t^(Fintype.card J) * (registeredRephaseMatrix j dual basis inc ξ).det := by
++  have same : registeredRephaseMatrix j dual basis inc (t • ξ) =
++      t • registeredRephaseMatrix j dual basis inc ξ := by
++    ext i l
++    change coordinatePencilOperator j (t • ξ) (ContinuousLinearMap.id ℝ S)
++      (dual l) (inc (basis i)) =
++      t * coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S) (dual l) (inc (basis i))
++    rw [coordinatePencilOperator_apply,coordinatePencilOperator_apply,
++      mixedStressCovector_apply,mixedStressCovector_apply] <;> rfl
++  simp only [same,Matrix.det_smul,smul_eq_mul]
++
++#print axioms registered_rephase_matrix_det
++
++/-- At an ordinary anchor the original direction has a two-dimensional
++right kernel. Every multiple, including both doubles and both signed
++pair frequencies obtained by radial splitting, has zero determinant. -/
++theorem registered_ordinary_radial_singular (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (B : S →L[ℝ] CriticalEmbedding.E q) (frame : B.ker ≃ₗᵢ[ℝ] F)
++    (ξ : StrongDual ℝ X) (ordinary : Module.finrank ℝ (mixedStressPencil j B ξ).ker = 2)
++    (t : ℝ) :
++    (materialGridCenterMatrix j dual basis B frame (t • ξ)).det = 0 := by
++  have zero : (materialGridCenterMatrix j dual basis B frame ξ).det = 0 := by
++    by_contra nonzero
++    rw [materialGridCenterMatrix_eq_intrinsic] at nonzero
++    have inv := integerFeedback_bijective_of_reading dual basis frame.symm.toContinuousLinearEquiv
++      (normedMixedStressPencil j B ξ) nonzero
++    have inj : Function.Injective (mixedStressPencil j B ξ) := by
++      intro v w same
++      apply inv.1
++      ext a
++      exact DFunLike.congr_fun same a
++    have bot : (mixedStressPencil j B ξ).ker = ⊥ := LinearMap.ker_eq_bot.mpr inj
++    rw [bot] at ordinary
++    simpa using ordinary
++  let inc := B.ker.subtypeL.comp frame.symm.toContinuousLinearEquiv.toContinuousLinearMap
++  have same (v : StrongDual ℝ X) : materialGridCenterMatrix j dual basis B frame v =
++      registeredRephaseMatrix j dual basis inc v := by
++    ext i l
++    rfl
++  rw [same] at zero
++  rw [same,registered_rephase_matrix_det,zero,mul_zero]
++
++#print axioms registered_ordinary_radial_singular
++
++/-- The measured source's factor-two spectral premise is inconsistent
++with a nominal direction on the ordinary ray of its own anchor. -/
++theorem registered_ordinary_source_not_radial
++    {T : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X}
++    {dual : Module.Basis J ℝ (StrongDual ℝ X)} {basis : Module.Basis J ℝ F}
++    {rates : MixedInverseRates} {book : MaterialGridKernelCosts} {N : ℕ}
++    {o : L} {m : RephaseRow} {z : X} {r x Δ : ℝ}
++    (source : MaterialGridCarrierSource (q:=q) T j dual basis rates book N o m z r x Δ)
++    (positive : 0 < Δ) (ξ : StrongDual ℝ X)
++    (ordinary : Module.finrank ℝ (mixedStressPencil j
++      (physicalMaterialShapeRow j T.slope (T.G ∘ ((T.chart o).symm : X → M))
++        source.frame source.strength z) ξ).ker = 2) (t : ℝ) :
++    source.nominal ≠ t • ξ := by
++  intro eq
++  have tested := source.spectrum
++  rw [eq,registered_ordinary_radial_singular j dual basis _ source.referenceBasis ξ ordinary t,
++    abs_zero] at tested
++  exact (not_le.mpr (mul_pos (by norm_num : (0:ℝ) < 2) positive)) tested
++
++#print axioms registered_ordinary_source_not_radial
++
++/-- Recover the full pre-buffer minor on the actual physical mask.
++The source alone only tests the nominal center. The radius estimate
++supplies the field of kernel frames on the mask. -/
++theorem registered_carrier_measured_minor [DecidableEq L] (T : Site)
++    (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++    (basis : Module.Basis J ℝ F) (rates : MixedInverseRates) (book : MaterialGridKernelCosts)
++    (N : ℕ) (m : RephaseRow) (x Δ : ℝ) (positive : 0 < Δ) (small : Δ ≤ 1)
++    (mass : (∑ l ∈ m.support, |(m l:ℝ)|) ≤ 4)
++    (size : materialGridRadius n b ≤ (book.spectralFraction j dual basis rates:ℝ)*Δ)
++    (source : MaterialGridCarrierSource (q:=q) T j dual basis rates book N o m
++      (nativeGridCenter (origins o) b idx) (materialGridRadius n b) x Δ) :
++    ∃ P : MaterialWordPatch T j o F q,
++      P.Measured dual basis (MaterialGridKernelCosts.rates basis rates) N m ∧
++      P.exponent = x ∧ P.determinant = Δ ∧
++      P.samples = physicalGridSourceBody T.atlas T.center T.scale origins b o idx ∧
++      P.frame = source.frame ∧ P.strength = source.strength ∧
++      P.kernel.inclusion (nativeGridCenter (origins o) b idx) =
++        (physicalMaterialShapeRow j T.slope (T.G ∘ ((T.chart o).symm : X → M))
++          source.frame source.strength (nativeGridCenter (origins o) b idx)).ker.subtypeL.comp
++            source.referenceBasis.symm.toContinuousLinearEquiv.toContinuousLinearMap ∧
++      ∀ y ∈ P.samples, Δ ≤ (P.cell m P.domain).kernelDet j dual basis (T.amplitude^x) y := by
++  obtain ⟨chart,_,columns,measured⟩ := materialGridCarrier_measured T origins b o idx j dual basis
++    rates book N m x Δ positive small mass size source
++  let P := materialKernelPatch T j o (nativeGridCenter (origins o) b idx) x Δ source.domain
++    (physicalGridSourceBody T.atlas T.center T.scale origins b o idx) source.frame source.strength chart
++  refine ⟨P,measured,rfl,rfl,rfl,rfl,rfl,columns,?_⟩
++  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,det,_⟩ := measured
++  exact det
++
++#print axioms registered_carrier_measured_minor
++
++/-- Rephase only the material register. This copies the actual kernel
++chart and mask, without manufacturing a new measurement or source. -/
++def registeredRephasePatch {T : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L}
++    (P : MaterialWordPatch T j o F q) (φ : Letter → M → ℝ) (ω : Letter → ℝ) (Δ : ℝ) :
++    MaterialWordPatch (T.withMaterialPhases φ ω) j o F q :=
++  ⟨P.exponent,Δ,P.domain,P.samples,P.body,P.frame,P.strength,P.center,P.kernel⟩
++
++/-- This equality applies to a new difference direction as well as to
++a radial rescaling. The old word can have several distinct letters. -/
++theorem registered_rephase_kernelDet {T : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L}
++    (P : MaterialWordPatch T j o F q) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++    (basis : Module.Basis J ℝ F) (φ : Letter → M → ℝ) (ω : Letter → ℝ)
++    (Δ : ℝ) (old fresh : RephaseRow) (w t : ℝ) (y : X) :
++    let newT := T.withMaterialPhases φ ω
++    forcingWordFrequency fresh (newT.phase o) (newT.wavelength o) w y =
++        t • forcingWordFrequency old (T.phase o) (T.wavelength o) w y →
++    ((registeredRephasePatch P φ ω Δ).cell fresh P.domain).kernelDet j dual basis w y =
++      |t|^(Fintype.card J) * (P.cell old P.domain).kernelDet j dual basis w y := by
++  intro newT eq
++  let ξ := forcingWordFrequency old (T.phase o) (T.wavelength o) w y
++  let η := forcingWordFrequency fresh (newT.phase o) (newT.wavelength o) w y
++  change η = t • ξ at eq
++  change |(registeredRephaseMatrix j dual basis (P.kernel.inclusion y) η).det| =
++    |t|^(Fintype.card J) * |(registeredRephaseMatrix j dual basis (P.kernel.inclusion y) ξ).det|
++  rw [eq,registered_rephase_matrix_det,abs_mul,abs_pow]
++
++#print axioms registered_rephase_kernelDet
++
++def registeredRadialPhases (base : Letter → M → ℝ) (k a b : Letter) (s : ℝ) : Letter → M → ℝ :=
++  fun l => if l = a then (1+s) • base k else if l = b then (1-s) • base k else base l
++
++def registeredRadialWaves (wave : Letter → ℝ) (k a b : Letter) : Letter → ℝ :=
++  fun l => if l = a ∨ l = b then wave k else wave l
++
++/-- All four signed frequencies on the same underlying physical cell.
++The old normalization w is left arbitrary, so both physical bands work. -/
++theorem registered_radial_pair_frequencies (T : Site)
++    (base : Letter → M → ℝ) (wave : Letter → ℝ) (k a b : Letter) (apart : a ≠ b)
++    (s w : ℝ) (o : L) (y : X) :
++    let old := T.withMaterialPhases base wave
++    let live := T.withMaterialPhases (registeredRadialPhases base k a b s) (registeredRadialWaves wave k a b)
++    let unit := fun l : Letter => Finsupp.single l (1:ℤ)
++    let ξ := forcingWordFrequency (unit k) (old.phase o) (old.wavelength o) w y
++    let read := fun m => forcingWordFrequency m (live.phase o) (live.wavelength o) w y
++    read (unit a - unit b) = (2*s) • ξ ∧
++      read (unit a + unit b) = (2:ℝ) • ξ ∧
++      read (unit a + unit a) = (2*(1+s)) • ξ ∧
++      read (unit b + unit b) = (2*(1-s)) • ξ := by
++  intro old live unit ξ read
++  let sum : RephaseRow →+ StrongDual ℝ X :=
++    { toFun := fun m => m.sum fun l t =>
++        ((t:ℝ)*(w / live.wavelength o l)) • fderiv ℝ (live.phase o l) y
++      map_zero' := by simp
++      map_add' := fun _ _ => Finsupp.sum_add_index' (fun _ => by simp)
++        (fun _ _ _ => by simp [add_mul,add_smul]) }
++  have single (l : Letter) : sum (unit l) =
++      (w / live.wavelength o l) • fderiv ℝ (live.phase o l) y := by simp [sum,unit]
++  have start : ξ = (w / wave k) • fderiv ℝ (old.phase o k) y := by
++    change (∑ l ∈ (Finsupp.single k (1:ℤ)).support,
++      (((Finsupp.single k (1:ℤ)) l:ℝ)*(w / wave l)) • fderiv ℝ (old.phase o l) y) = _
++    simp
++  have scale (t : ℝ) : (w / wave k) • fderiv ℝ (t • old.phase o k) y = t • ξ := by
++    rw [start,fderiv_const_smul_field,Pi.smul_apply,smul_comm]
++  have ha : live.phase o a = (1+s) • old.phase o k := by
++    funext z
++    simp [live,old,MixedPhysicalSite.withMaterialPhases,registeredRadialPhases]
++  have hb : live.phase o b = (1-s) • old.phase o k := by
++    funext z
++    simp [live,old,MixedPhysicalSite.withMaterialPhases,registeredRadialPhases,apart.symm]
++  have wa : live.wavelength o a = wave k := by
++    simp [live,MixedPhysicalSite.withMaterialPhases,registeredRadialWaves]
++  have wb : live.wavelength o b = wave k := by
++    simp [live,MixedPhysicalSite.withMaterialPhases,registeredRadialWaves]
++  have left : sum (unit a) = (1+s) • ξ := by rw [single,ha,wa,scale]
++  have right : sum (unit b) = (1-s) • ξ := by rw [single,hb,wb,scale]
++  have toSum (m : RephaseRow) : read m = sum m := rfl
++  refine ⟨?_,?_,?_,?_⟩ <;> simp only [toSum,map_sub,map_add,left,right] <;> module
++
++#print axioms registered_radial_pair_frequencies
++
++/-- Apply the four exact frequencies to the very same patch, before
++shrinking the domain or taking half the determinant for the inverse. -/
++theorem registered_radial_pair_det (T : Site) (base : Letter → M → ℝ) (wave : Letter → ℝ)
++    {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L}
++    (P : MaterialWordPatch (T.withMaterialPhases base wave) j o F q)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (k a b : Letter) (apart : a ≠ b) (s w Δ : ℝ) (y : X) :
++    let φ := registeredRadialPhases base k a b s
++    let ω := registeredRadialWaves wave k a b
++    let unit := fun l : Letter => Finsupp.single l (1:ℤ)
++    let old := (P.cell (unit k) P.domain).kernelDet j dual basis w y
++    let read := fun m => ((registeredRephasePatch P φ ω Δ).cell m P.domain).kernelDet j dual basis w y
++    read (unit a - unit b) = |2*s|^(Fintype.card J)*old ∧
++      read (unit a + unit b) = |(2:ℝ)|^(Fintype.card J)*old ∧
++      read (unit a + unit a) = |2*(1+s)|^(Fintype.card J)*old ∧
++      read (unit b + unit b) = |2*(1-s)|^(Fintype.card J)*old := by
++  intro φ ω unit old read
++  obtain ⟨minus,plus,high,low⟩ := registered_radial_pair_frequencies T base wave k a b apart s w o y
++  exact ⟨registered_rephase_kernelDet P dual basis φ ω Δ (unit k) _ w (2*s) y minus,
++    registered_rephase_kernelDet P dual basis φ ω Δ (unit k) _ w 2 y plus,
++    registered_rephase_kernelDet P dual basis φ ω Δ (unit k) _ w (2*(1+s)) y high,
++    registered_rephase_kernelDet P dual basis φ ω Δ (unit k) _ w (2*(1-s)) y low⟩
++
++#print axioms registered_radial_pair_det
++
++/-- The exact requested floor, in the units of the stage's determinant
++price. For 0 ≤ s ≤ 1/2 it is the difference which costs the most. -/
++theorem registered_radial_pair_floor (T : Site) (base : Letter → M → ℝ) (wave : Letter → ℝ)
++    {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L} {r : ℕ}
++    (P : MaterialWordPatch (T.withMaterialPhases base wave) j o F q)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (k a b : Letter) (apart : a ≠ b) (s : ℝ) (hs : 0 ≤ s) (small : s ≤ 1/2)
++    (par : PhysicalFeedbackParameters n r) (prices : NativeGridSeedCosts) (i : Fin 3)
++    {rates : MixedInverseRates} {N : ℕ}
++    (paid : P.Measured dual basis rates N (Finsupp.single k (1:ℤ))) :
++    let Δ := (2*s)^(Fintype.card J) * P.determinant
++    let φ := registeredRadialPhases base k a b s
++    let ω := registeredRadialWaves wave k a b
++    let Q := registeredRephasePatch P φ ω Δ
++    let unit := fun l : Letter => Finsupp.single l (1:ℤ)
++    T.amplitude^par.detLoss / (prices.det i:ℝ) ≤ Δ →
++    T.amplitude^par.detLoss ≤ (prices.det i:ℝ)*Q.determinant ∧
++      0 < Q.determinant ∧ Q.determinant ≤ 1 ∧
++      ∀ y ∈ Q.samples,
++        let read := fun m => (Q.cell m Q.domain).kernelDet j dual basis (T.amplitude^Q.exponent) y
++        Δ ≤ read (unit a - unit b) ∧ Δ ≤ read (unit a + unit b) ∧
++          Δ ≤ read (unit a + unit a) ∧ Δ ≤ read (unit b + unit b) := by
++  intro Δ φ ω Q unit floor
++  have cost : 0 < (prices.det i:ℝ) := (prices.determinant i).property
++  have debit : T.amplitude^par.detLoss ≤ (prices.det i:ℝ)*Δ :=
++    ((div_le_iff₀ cost).mp floor).trans_eq (mul_comm _ _)
++  have pos : 0 < Δ := (div_pos (Real.rpow_pos_of_pos T.positive _) cost).trans_le floor
++  obtain ⟨_,_,_,_,oldPos,oldSmall,_,_,_,_,_,_,_,det,_⟩ := paid
++  have two : 0 ≤ 2*s := by linarith only [hs]
++  have cap : Δ ≤ 1 :=
++    (mul_le_mul_of_nonneg_right (pow_le_one₀ two (by linarith only [small]) (n:=Fintype.card J))
++      oldPos.le).trans (by rw [one_mul]; exact oldSmall)
++  refine ⟨debit,pos,cap,?_⟩
++  intro y hy read
++  let w := T.amplitude^P.exponent
++  let old := (P.cell (unit k) P.domain).kernelDet j dual basis w y
++  have good : P.determinant ≤ old := det y hy
++  have keep (t : ℝ) (bound : 2*s ≤ t) : Δ ≤ |t|^(Fintype.card J)*old :=
++    mul_le_mul (pow_le_pow_left₀ two (bound.trans (le_abs_self t)) _) good oldPos.le
++      (pow_nonneg (abs_nonneg t) _)
++  obtain ⟨minus,plus,high,low⟩ := registered_radial_pair_det T base wave P dual basis k a b apart s w Δ y
++  exact ⟨(keep (2*s) le_rfl).trans_eq minus.symm,
++    (keep 2 (by linarith only [small])).trans_eq plus.symm,
++    (keep (2*(1+s)) (by linarith)).trans_eq high.symm,
++    (keep (2*(1-s)) (by linarith only [small])).trans_eq low.symm⟩
++
++#print axioms registered_radial_pair_floor
++
++/-- Phase stability in a neighborhood of zero does not suffice for
++a positive physical minor. This holds even with the true old minor in
++place of the lower receipt, for any fixed state of positive dimension. -/
++theorem registered_radial_small_fails [Nonempty J]
++    {r : ℕ} (par : PhysicalFeedbackParameters n r) (prices : NativeGridSeedCosts) (i : Fin 3)
++    {h₀ : ℝ} (positive : 0 < h₀) (old : ℝ) :
++    ∀ᶠ s : ℝ in 𝓝 0, |2*s|^(Fintype.card J)*old < h₀^par.detLoss/(prices.det i:ℝ) := by
++  have cost : 0 < (prices.det i:ℝ) := (prices.determinant i).property
++  have cont : Continuous (fun s : ℝ => |2*s|^(Fintype.card J)*old) := by fun_prop
++  apply cont.continuousAt.tendsto.eventually_lt_const
++  simp only [mul_zero,abs_zero,zero_pow (Fintype.card_pos.ne' : Fintype.card J ≠ 0),zero_mul]
++  exact div_pos (Real.rpow_pos_of_pos positive _) cost
++
++#print axioms registered_radial_small_fails
++
++/-- The dimension assumption of the preceding obstruction holds
++at every actual ordinary mark provided by the recursion material. -/
++theorem registered_ordinary_material_radial
++    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
++    {f : M → PacketTarget} {e : OpenPartialHomeomorph M X} {σ : ℝ}
++    {N : NormalMeanChart S q f e σ} {z : X} {c : KernelAtlasChart N.row (N.row z).ker z}
++    (raw : OrdinaryRecursionMaterial N c Z) (p : Z) (hp : p ∈ raw.domain)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (frame : (N.row (raw.center p)).ker ≃ₗᵢ[ℝ] F) (t : ℝ) :
++    (materialGridCenterMatrix N.stress dual basis (N.row (raw.center p)) frame
++      (t • raw.frequency p)).det = 0 :=
++  registered_ordinary_radial_singular N.stress dual basis _ frame _ (raw.ordinary p hp) t
++
++#print axioms registered_ordinary_material_radial
++
++/-- A direction built from a previously measured mixed word. Its
++differential uses the same wavelength factors as the old inverse. -/
++def registeredWordDirection (base : Letter → M → ℝ) (wave : Letter → ℝ)
++    (m : RephaseRow) (w : ℝ) : M → ℝ :=
++  fun p => ∑ l ∈ m.support, ((m l:ℝ)*(w / wave l)) • base l p
++
++theorem registered_direction_of_measured_word (T : Site)
++    (base : Letter → M → ℝ) (wave : Letter → ℝ)
++    {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L}
++    {P : MaterialWordPatch (T.withMaterialPhases base wave) j o F q}
++    {dual : Module.Basis J ℝ (StrongDual ℝ X)} {basis : Module.Basis J ℝ F}
++    {rates : MixedInverseRates} {N : ℕ} {m : RephaseRow}
++    (paid : P.Measured dual basis rates N m) (w : ℝ) (y : X) (hy : y ∈ P.samples) :
++    let old := T.withMaterialPhases base wave
++    fderiv ℝ (registeredWordDirection base wave m w ∘ ((T.chart o).symm : X → M)) y =
++      forcingWordFrequency m (old.phase o) (old.wavelength o) w y := by
++  intro old
++  obtain ⟨op,inside,_,_,_,_,_,_,phase,_⟩ := paid
++  have diff (l : Letter) (hl : l ∈ m.support) : DifferentiableAt ℝ (old.phase o l) y :=
++    ((phase l hl).contDiffAt (op.mem_nhds (inside hy))).differentiableAt (by simp)
++  let r := fun l => (m l:ℝ)*(w / wave l)
++  change fderiv ℝ (fun z => ∑ l ∈ m.support, r l • old.phase o l z) y =
++    ∑ l ∈ m.support, r l • fderiv ℝ (old.phase o l) y
++  exact (HasFDerivAt.fun_sum (u:=m.support)
++    (fun l hl => (diff l hl).hasFDerivAt.const_smul (r l))).fderiv
++
++#print axioms registered_direction_of_measured_word
++
++/-- This transfers only the actual determinant and price inequalities.
++The shifted phase and shape jets are separate obligations of Measured. -/
++theorem registered_direction_transfer_det
++    {T : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L} {r : ℕ}
++    {P : MaterialWordPatch T j o F q}
++    {dual : Module.Basis J ℝ (StrongDual ℝ X)} {basis : Module.Basis J ℝ F}
++    {rates : MixedInverseRates} {N : ℕ} {old : RephaseRow}
++    (paid : P.Measured dual basis rates N old)
++    (par : PhysicalFeedbackParameters n r) (prices : NativeGridSeedCosts) (i : Fin 3)
++    (φ : Letter → M → ℝ) (ω : Letter → ℝ) (fresh : RephaseRow) (t : ℝ) :
++    let w := T.amplitude^P.exponent
++    let newT := T.withMaterialPhases φ ω
++    let Δ := |t|^(Fintype.card J)*P.determinant
++    let Q := registeredRephasePatch P φ ω Δ
++    (T.amplitude^par.detLoss ≤ (prices.det i:ℝ)*Q.determinant ↔
++      T.amplitude^par.detLoss/(prices.det i:ℝ) ≤ Δ) ∧
++    ∀ y ∈ Q.samples, forcingWordFrequency fresh (newT.phase o) (newT.wavelength o) w y =
++        t • forcingWordFrequency old (T.phase o) (T.wavelength o) w y →
++      Q.determinant ≤ (Q.cell fresh Q.domain).kernelDet j dual basis w y := by
++  intro w newT Δ Q
++  have cost : 0 < (prices.det i:ℝ) := (prices.determinant i).property
++  refine ⟨?_,?_⟩
++  · change (_ ≤ (prices.det i:ℝ)*Δ) ↔ _
++    rw [div_le_iff₀ cost,mul_comm Δ]
++  intro y hy eq
++  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,det,_⟩ := paid
++  exact (mul_le_mul_of_nonneg_left (det y hy) (pow_nonneg (abs_nonneg t) (Fintype.card J))).trans_eq
++    (registered_rephase_kernelDet P dual basis φ ω Δ old fresh w t y eq).symm
++
++#print axioms registered_direction_transfer_det
++
++end RegisteredRephaseDeterminant
++
++section RegisteredAffineRay
++open CriticalEmbedding.NewBatch07.Sublevel
++open MeasureTheory Set
++set_option maxHeartbeats 42000000
++set_option backward.isDefEq.respectTransparency false
++
++variable {J I : Type*} [Fintype J] [DecidableEq J] [Fintype I]
++
++/-- The actual leading coefficient on a fixed kernel is the determinant
++of the perturbing matrix. The original matrix may be singular. -/
++theorem registered_affine_det_polynomial (A B : Matrix J J ℝ) (hB : B.det ≠ 0) :
++    ∃ p : Polynomial ℝ, p.Monic ∧ p.natDegree = Fintype.card J ∧
++      ∀ t : ℝ, (A + t • B).det = B.det * p.eval t := by
++  have unit : IsUnit B := B.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hB)
++  obtain ⟨U,rfl⟩ := unit
++  let K := -((↑(U⁻¹) : Matrix J J ℝ)*A)
++  refine ⟨K.charpoly,K.charpoly_monic,by simp,fun t => ?_⟩
++  have scalar : Matrix.scalar J t = t • (1 : Matrix J J ℝ) := by
++    ext i l
++    by_cases h : i = l <;> simp [Matrix.scalar_apply,Matrix.diagonal_apply,Matrix.one_apply,h]
++  have factor : (U : Matrix J J ℝ) * (Matrix.scalar J t - K) =
++      A + t • (U : Matrix J J ℝ) := by
++    simp only [K,scalar,sub_neg_eq_add,mul_add,mul_smul_comm,mul_one,← mul_assoc,
++      Units.mul_inv,one_mul] <;> exact add_comm _ _
++  rw [← factor,Matrix.det_mul,Matrix.eval_charpoly]
++
++#print axioms registered_affine_det_polynomial
++
++/-- For a family of m matrices on a radius R, reserve less than
++R / (2*(m+1)) of bad length per member. -/
++def registeredRayShare (d m : ℕ) (R : ℝ) : ℝ :=
++  (R / (2*((m:ℝ)+1)))^d / (2*coefficientLengthConstant d R)
++
++theorem registered_ray_share_pos (d m : ℕ) {R : ℝ} (hR : 0 < R) :
++    0 < registeredRayShare d m R :=
++  div_pos (pow_pos (div_pos hR (by positivity)) _)
++    (mul_pos (by norm_num) (coefficientLengthConstant_pos d hR.le))
++
++/-- One offset works for every matrix in the family, and it stays inside
++a prescribed small open interval. The bound uses only the dimension,
++the family size, the interval radius and the individual leading minors. -/
++theorem registered_affine_det_family (A B : I → Matrix J J ℝ) (regular : ∀ i, (B i).det ≠ 0)
++    {R : ℝ} (hR : 0 < R) :
++    ∃ t : ℝ, R/2 < t ∧ t < R ∧ ∀ i,
++      registeredRayShare (Fintype.card J) (Fintype.card I) R * |(B i).det| <
++        |(A i + t • B i).det| := by
++  classical
++  let d := Fintype.card J
++  let m := Fintype.card I
++  let length := R / (2*((m:ℝ)+1))
++  let C := coefficientLengthConstant d R
++  let s := registeredRayShare d m R
++  have hp : 0 < length := div_pos hR (by positivity)
++  have cp : 0 < C := coefficientLengthConstant_pos d hR.le
++  have sp : 0 < s := registered_ray_share_pos d m hR
++  let bad := fun i : I => {t : ℝ | t ∈ Ioo (R/2) R ∧ |(A i+t • B i).det| ≤ s * |(B i).det|}
++  have short (i : I) : volume (bad i) ≤ ENNReal.ofReal length := by
++    obtain ⟨p,monic,degree,read⟩ := registered_affine_det_polynomial (A i) (B i) (regular i)
++    have deg : p.natDegree = d := degree
++    have top : p.coeff d = 1 := by rw [← deg]; exact monic.coeff_natDegree
++    by_contra! long
++    have bound : length^d * |p.coeff d| ≤ C*s := by
++      apply length_pow_mul_abs_poly_coeff_le p deg.le hR.le hp sp.le long.le
++      intro t ht
++      refine ⟨(abs_of_pos ((half_pos hR).trans ht.1.1)).le.trans ht.1.2.le,?_⟩
++      have value := ht.2
++      rw [read,abs_mul,mul_comm s] at value
++      exact le_of_mul_le_mul_left value (abs_pos.mpr (regular i))
++    rw [top,abs_one,mul_one] at bound
++    have half : C*s = length^d/2 := by
++      change C*(length^d/(2*C)) = _
++      field_simp
++    rw [half] at bound
++    linarith only [bound,pow_pos hp d]
++  have room : (m:ℝ)*length < R - R/2 := by
++    dsimp only [length]
++    rw [← mul_div_assoc]
++    apply (div_lt_iff₀ (by positivity : 0 < 2*((m:ℝ)+1))).mpr
++    linarith only [hR]
++  have small : volume (⋃ i, bad i) < volume (Ioo (R/2) R) := by
++    calc
++      _ ≤ ∑ i, volume (bad i) := measure_iUnion_fintype_le _ _
++      _ ≤ ∑ _i : I, ENNReal.ofReal length := Finset.sum_le_sum (fun i _ => short i)
++      _ = ENNReal.ofReal ((m:ℝ)*length) := by
++        rw [← ENNReal.ofReal_sum_of_nonneg (fun (_ : I) _ => hp.le)]
++        simp [m]
++      _ < _ := by
++        rw [Real.volume_Ioo]
++        exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hR])).mpr room
++  have missed : ¬ Ioo (R/2) R ⊆ ⋃ i, bad i := fun all => (not_le.mpr small) (measure_mono all)
++  obtain ⟨t,ht,good⟩ := Set.not_subset.mp missed
++  refine ⟨t,ht.1,ht.2,?_⟩
++  intro i
++  exact lt_of_not_ge fun weak => good (Set.mem_iUnion.mpr ⟨i,ht,weak⟩)
++
++#print axioms registered_affine_det_family
++
++variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
++
++theorem registered_rephase_matrix_affine (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (inc : F →L[ℝ] S) (ξ η : StrongDual ℝ X) (t : ℝ) :
++    registeredRephaseMatrix j dual basis inc (ξ + t • η) =
++      registeredRephaseMatrix j dual basis inc ξ + t • registeredRephaseMatrix j dual basis inc η := by
++  ext i l
++  change coordinatePencilOperator j (ξ + t • η) (ContinuousLinearMap.id ℝ S)
++      (dual l) (inc (basis i)) =
++    coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S) (dual l) (inc (basis i)) +
++      t * coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S) (dual l) (inc (basis i))
++  simp only [coordinatePencilOperator_apply,mixedStressCovector_apply,
++    ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
++
++/-- One unperturbed slot and one slot displaced by t times a regular
++mixed direction. A common t works for the difference, sum, and moving
++double at every member of the finite family. The unchanged double stays
++on the original ray. The family may include different kernel frames. -/
++theorem registered_asymmetric_finite_det (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (inc : I → F →L[ℝ] S) (ξ η : I → StrongDual ℝ X) {R : ℝ} (hR : 0 < R) :
++    let read := fun i => registeredRephaseMatrix j dual basis (inc i)
++    let d := Fintype.card J
++    let s := registeredRayShare d (Fintype.card (I × Bool)) R
++    (∀ i, (read i (η i)).det ≠ 0) →
++    ∃ t : ℝ, R/2 < t ∧ t < R ∧ ∀ i,
++      let g := |(read i (η i)).det|
++      (R/2)^d*g ≤ |(read i (t • η i)).det| ∧
++        s*g < |(read i ((2:ℝ) • ξ i + t • η i)).det| ∧
++        (2:ℝ)^d*(s*g) < |(read i ((2:ℝ) • (ξ i + t • η i))).det| := by
++  intro read d s regular
++  let offset := fun i (b : Bool) => if b then (2:ℝ) • ξ i else ξ i
++  let A := fun x : I × Bool => read x.1 (offset x.1 x.2)
++  let B := fun x : I × Bool => read x.1 (η x.1)
++  obtain ⟨t,left,right,all⟩ := registered_affine_det_family A B (fun x => regular x.1) hR
++  refine ⟨t,left,right,?_⟩
++  intro i g
++  have affine (b : Bool) : s*g < |(read i (offset i b + t • η i)).det| := by
++    dsimp only [read]
++    rw [registered_rephase_matrix_affine]
++    exact all (i,b)
++  have scaled (a : ℝ) (ha : 0 ≤ a) (v : StrongDual ℝ X) :
++      |(read i (a • v)).det| = a^d * |(read i v).det| := by
++    dsimp only [read,d]
++    rw [registered_rephase_matrix_det,abs_mul,abs_pow,abs_of_nonneg ha]
++  refine ⟨?_,affine true,?_⟩
++  · rw [scaled t ((half_pos hR).trans left).le]
++    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (half_pos hR).le left.le d) (abs_nonneg _)
++  · rw [scaled 2 (by norm_num)]
++    exact mul_lt_mul_of_pos_left (affine false) (by positivity)
++
++#print axioms registered_rephase_matrix_affine
++#print axioms registered_asymmetric_finite_det
++
++end RegisteredAffineRay
++
++section RegisteredRawRay
++open CriticalEmbedding.Convergence
++set_option maxHeartbeats 44000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- At finitely many points of already purchased mixed words, take the
++perturbation from the actual normalized frequency of each such word.
++The inputs are the buffered word and price projections kept by the
++material election. No independent choice of a regular matrix is needed. -/
++theorem registered_asymmetric_raw_det
++    {I J F : Type*} [Fintype I] [Fintype J] [DecidableEq J]
++    [NormedAddCommGroup F] [NormedSpace ℝ F] {q r : ℕ}
++    (T : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++    (basis : Module.Basis J ℝ F) (rates : MixedInverseRates) (N : ℕ)
++    (par : PhysicalFeedbackParameters n r) (prices : NativeGridSeedCosts) (grade : Fin 3)
++    (D : I → MixedIntegerWord Letter L S F n q) (origin : I → L) (point : I → X)
++    (paid : ∀ i, rates.words j dual basis
++      ({(D i).blank with seed := 1} : MixedIntegerWord Letter L S F n q)
++      (T.chart (origin i)) T.G T.slope T.amplitude N)
++    (floor : ∀ i, T.amplitude^par.detLoss ≤ (prices.det grade:ℝ)*(D i).determinant)
++    (seen : ∀ i, point i ∈ (D i).domain) (ξ : I → StrongDual ℝ X) {R : ℝ} (hR : 0 < R) :
++    let inc := fun i => (D i).kernel.inclusion (point i)
++    let η := fun i => (D i).xi (T.amplitude^(D i).exponent) (point i)
++    let minor := fun i v => |(registeredRephaseMatrix j dual basis (inc i) v).det|
++    let d := Fintype.card J
++    let s := registeredRayShare d (Fintype.card (I × Bool)) R
++    ∃ t : ℝ, R/2 < t ∧ t < R ∧ ∀ i,
++      (R/2)^d*(D i).determinant ≤ minor i (t • η i) ∧
++      s*(D i).determinant < minor i ((2:ℝ) • ξ i + t • η i) ∧
++      (2:ℝ)^d*(s*(D i).determinant) < minor i ((2:ℝ) • (ξ i + t • η i)) := by
++  intro inc η minor d s
++  have bound (i : I) : (D i).determinant ≤ minor i (η i) := (paid i).det (point i) (seen i)
++  have regular (i : I) : (registeredRephaseMatrix j dual basis (inc i) (η i)).det ≠ 0 := by
++    have pos : 0 < (D i).determinant := pos_of_mul_pos_right
++      ((Real.rpow_pos_of_pos T.positive _).trans_le (floor i)) (prices.det grade).property
++    exact abs_pos.mp (pos.trans_le (bound i))
++  obtain ⟨t,left,right,good⟩ := registered_asymmetric_finite_det j dual basis inc ξ η hR regular
++  have sp : 0 < s := registered_ray_share_pos d _ hR
++  refine ⟨t,left,right,?_⟩
++  intro i
++  have low := mul_le_mul_of_nonneg_left (bound i) sp.le
++  exact ⟨(mul_le_mul_of_nonneg_left (bound i) (pow_nonneg (half_pos hR).le d)).trans (good i).1,
++    low.trans_lt (good i).2.1,
++    (mul_le_mul_of_nonneg_left low (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) d)).trans_lt (good i).2.2⟩
++
++#print axioms registered_asymmetric_raw_det
++
++end RegisteredRawRay
++
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
+diff --git a/CriticalEmbedding/Feedback/ActualSplitPhases.lean b/CriticalEmbedding/Feedback/ActualSplitPhases.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..5ffcd4e893de03a4257e0c737a78084a238a7fa9
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/ActualSplitPhases.lean
+@@ -0,0 +1,514 @@
++import CriticalEmbedding.Feedback.ActualTiltLabels
++
++noncomputable section
++
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++
++open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
++open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
++open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open scoped Classical ContDiff Topology BigOperators NNReal
++
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {M : Type*} [TopologicalSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++  [T2Space M] [CompactSpace M]
++
++open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open NewBatch01 NewBatch06 Correction.IntegerCarriers
++
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++
++open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
++local notation "Model" => CriticalEmbedding.E n
++local notation "Target" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,Model)
++set_option maxHeartbeats 7200000
++set_option synthInstance.maxHeartbeats 250000
++set_option maxRecDepth 12000
++
++open GaussianPrimary Metric
++open scoped MeasureTheory
++@[reducible] private local instance (priority := 2500) registeredActualSplitPhasesRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++variable {L : Type*} [Fintype L] {h : ℕ}
++  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++
++local notation "Pos" => {s:ℝ // 0<s}
++local notation "X" => CriticalEmbedding.E n
++
++local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
++
++
++local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
++local notation "Letter" => (ℕ⊕ℕ)
++
++section RegisteredSplitPhase
++
++set_option maxHeartbeats 52000000
++set_option maxRecDepth 24000
++
++/-- Change only the installed phases of the occupied register. The wave
++register and all original position fields remain unchanged. -/
++def registeredSplitPhase {k : ℕ} (base : Letter → M → ℝ)
++    (direction : Fin k → M → ℝ) (t : ℝ) : Letter → M → ℝ
++  | .inl j => if h : j < k then fun x => base (.inl j) x + t * direction ⟨j,h⟩ x
++              else base (.inl j)
++  | .inr j => base (.inr j)
++
++/-- Exact inverse-carrier multiplier for an additive change of the
++real material phase. The error is measured from the identity. -/
++private def registeredSplitError (wave t x : ℝ) : ℂ :=
++  Complex.exp (-(Complex.I * ((t*x/wave : ℝ) : ℂ))) - 1
++
++private theorem registered_split_small {k : ℕ} (site : Site)
++    (wave : Letter → ℝ) (direction : Fin k → M → ℝ)
++    (smooth : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction j))
++    (N : ℕ) (ε : ℝ) (pos : 0 < ε) :
++    ∀ᶠ t : ℝ in 𝓝 0, ∀ o : L, ∀ j : Fin k, ∀ m ≤ N, ∀ w : Pos, (w:ℝ) ≤ 1 →
++      ForcingJet m w (site.chart o).target (site.obs o)
++        (fun y => registeredSplitError (wave (.inl j.val)) t (direction j ((site.chart o).symm y))) ε := by
++  apply Filter.eventually_all.mpr
++  intro o
++  let e := site.chart o
++  let Ω := (Set.univ : Set ℝ) ×ˢ e.target
++  let F := fun (j : Fin k) (p : ℝ × X) =>
++    registeredSplitError (wave (.inl j.val)) p.1 (direction j (e.symm p.2))
++  have compact : IsCompact (site.obs o) :=
++    nativeOuterCutoff_hasCompactSupport (site.atlas.compactCutoff o) (site.center o) site.scale
++  have inside : site.obs o ⊆ e.target :=
++    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale
++  have regular (j : Fin k) : ContDiffOn ℝ ∞ (F j) Ω := by
++    have atlas : e ∈ IsManifold.maximalAtlas IM ∞ M :=
++      nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
++    have reg : ContDiffOn ℝ ∞ (direction j ∘ (e.symm : X → M)) e.target := by
++      intro z hz
++      exact (((smooth j _).comp z (contMDiffAt_symm_of_mem_maximalAtlas atlas hz)).contDiffAt).contDiffWithinAt
++    have a : ContDiffOn ℝ ∞ (fun p : ℝ × X =>
++        p.1 * direction j (e.symm p.2) / wave (.inl j.val)) Ω :=
++      (contDiff_fst.contDiffOn.mul (reg.comp contDiff_snd.contDiffOn (fun _ hx => hx.2))).div_const _
++    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn a)).neg.cexp.sub contDiffOn_const
++  obtain ⟨r,hr,small⟩ := CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterJetsStable
++    N F (fun _ => Ω) (fun _ => isOpen_univ.prod e.open_target)
++    (fun j => (regular j).of_le (by simp)) (site.obs o) compact 0
++    (fun _ _ hx => ⟨Set.mem_univ _,inside hx⟩) ε pos
++  filter_upwards [Metric.closedBall_mem_nhds (0:ℝ) hr] with t ht
++  intro j m hm w hw
++  have atZero : (fun y : X => F j (0,y)) = fun _ => (0:ℂ) := by
++    funext y
++    simp [F,registeredSplitError]
++  have live : ContDiffOn ℝ ∞ (fun y => F j (t,y)) e.target :=
++    (regular j).comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ hx => ⟨Set.mem_univ _,hx⟩)
++  refine ⟨live,live.of_le (by simp),pos.le,?_⟩
++  intro i hi y hy
++  have bound := small t ht j i (hi.trans hm) y hy
++  rw [atZero,iteratedFDeriv_fun_zero,Pi.zero_apply,sub_zero] at bound
++  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ w.property.le hw)).trans bound.le
++
++/-- A pointwise inverse character change rotates the two actual full
++velocities. Both quadratures keep their old fee plus the two error terms. -/
++private theorem registered_split_slot {U : QuarticWeight n M} (A B : WeightCarrierTable U)
++    (e : OpenPartialHomeomorph M X) (j : Fin U.count) {m : ℕ} {w : Pos} {O Z : Set X}
++    (op : IsOpen O) (sub : Z ⊆ O) {p ε : ℝ} {g : X → ℂ}
++    (rotate : ∀ y, (B.phase j y)⁻¹ = (1 + g y)*(A.phase j y)⁻¹)
++    (changeJet : ForcingJet m w O Z g ε)
++    (paid : ForcingJet m w O Z (fun y => (fullIntegerVelocityOperators A e y (some j)).1) p ∧
++      ForcingJet m w O Z (fun y => (fullIntegerVelocityOperators A e y (some j)).2) p) :
++    let fee := (1 + (2:ℝ)^(m+1)*ε)*p
++    ForcingJet m w O Z (fun y => (fullIntegerVelocityOperators B e y (some j)).1) fee ∧
++      ForcingJet m w O Z (fun y => (fullIntegerVelocityOperators B e y (some j)).2) fee := by
++  intro fee
++  have take (L₁ : ℂ →L[ℝ] ℝ) (le : ‖L₁‖ ≤ 1) :=
++    (ForcingJet.linear op sub L₁ changeJet).increase (mul_le_of_le_one_left changeJet.budget.2.1 le)
++  have re := take Complex.reCLM (by
++    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
++    intro a
++    simpa only [Complex.reCLM_apply,Real.norm_eq_abs,one_mul] using Complex.abs_re_le_norm a)
++  have im := take Complex.imCLM (by
++    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
++    intro a
++    simpa only [Complex.imCLM_apply,Real.norm_eq_abs,one_mul] using Complex.abs_im_le_norm a)
++  have price : p + (2:ℝ)^m*ε*p + (2:ℝ)^m*ε*p ≤ fee := by
++    apply le_of_eq
++    dsimp only [fee]
++    ring
++  constructor
++  · apply ForcingJet.congr op sub ((ForcingJet.add op sub
++      (ForcingJet.add op sub paid.1 (ForcingJet.product op sub re paid.1))
++      (ForcingJet.product op sub im paid.2)).increase price)
++    intro y _
++    simp only [Pi.add_apply,Function.comp_apply,Complex.reCLM_apply,Complex.imCLM_apply,
++      fullIntegerVelocityOperators,weightPhaseSlot,rotate,Complex.mul_re,Complex.mul_im,
++      Complex.add_re,Complex.add_im,Complex.one_re,Complex.one_im]
++    module
++  apply ForcingJet.congr op sub ((ForcingJet.sub op sub
++    (ForcingJet.add op sub paid.2 (ForcingJet.product op sub re paid.2))
++    (ForcingJet.product op sub im paid.1)).increase price)
++  intro y _
++  simp only [Pi.sub_apply,Pi.add_apply,Function.comp_apply,Complex.reCLM_apply,Complex.imCLM_apply,
++    fullIntegerVelocityOperators,weightPhaseSlot,rotate,Complex.mul_re,Complex.mul_im,
++    Complex.add_re,Complex.add_im,Complex.one_re,Complex.one_im]
++  module
++
++/-- One positive radius works simultaneously for the whole installed
++register, all charts, all orders through N and every width up to one.
++The requested multiplicative price can be arbitrarily close to one. -/
++theorem registered_split_velocity_window (site : Site) (W : Weight)
++    (named : W.label = sampledPrimaryLabel) (phase : Letter → M → ℝ) (wave : Letter → ℝ)
++    (direction : Fin W.weight.count → M → ℝ)
++    (smooth : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction j))
++    (N : ℕ) (q : ℝ≥0) (hq : 1 < q) :
++    ∃ r : ℝ, 0 < r ∧ ∀ t : ℝ, |t| ≤ r →
++      let old := site.withMaterialPhases phase wave
++      let live := site.withMaterialPhases (registeredSplitPhase phase direction t) wave
++      ∀ o : L, ∀ z ∈ site.obs o, ∀ m ≤ N, ∀ w : Pos, (w:ℝ) ≤ 1 →
++        ∀ (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ),
++          old.observedVelocityWindow W o m w rate τ prior z →
++          live.observedVelocityWindow W o m w (rate.times (ForcingSeedRate.fixed q)) τ prior z := by
++  classical
++  have qp : 1 < (q:ℝ) := by exact_mod_cast hq
++  let ε := ((q:ℝ)-1)/(2:ℝ)^(N+1)
++  have pos : 0 < ε := div_pos (sub_pos.mpr qp) (by positivity)
++  obtain ⟨a,ha,ball⟩ := Metric.mem_nhds_iff.mp
++    (registered_split_small site wave direction smooth N ε pos)
++  refine ⟨a/2,half_pos ha,?_⟩
++  intro t ht old live o z hz m hm w hw rate τ prior observed
++  have near : t ∈ Metric.ball (0:ℝ) a := by
++    rw [Metric.mem_ball,dist_zero_right,Real.norm_eq_abs]
++    exact ht.trans_lt (half_lt_self ha)
++  have ratio : 1 + (2:ℝ)^(m+1)*ε ≤ (q:ℝ) := by
++    calc
++      _ ≤ 1 + (2:ℝ)^(N+1)*ε := add_le_add le_rfl
++        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (Nat.succ_le_succ hm)) pos.le)
++      _ = _ := by
++        dsimp only [ε]
++        rw [mul_div_cancel₀ _ (by positivity : (2:ℝ)^(N+1) ≠ 0)]
++        ring
++  obtain ⟨O,fees,op,atZ,target,table,bill⟩ := observed
++  let e := site.chart o
++  let A := WeightCarrierTable.integer W.weight W.label (old.phase o) wave
++  let B := WeightCarrierTable.integer W.weight W.label (live.phase o) wave
++  have sub : ({z} : Set X) ⊆ O := Set.singleton_subset_iff.mpr atZ
++  refine ⟨O,fun j => (q:ℝ)*fees j,op,atZ,target,?_,?_⟩
++  · intro slot
++    cases slot with
++    | none =>
++      have limit := le_mul_of_one_le_left (table none).1.budget.2.1 qp.le
++      exact ⟨(table none).1.increase limit,(table none).2.increase limit⟩
++    | some j =>
++      let g := fun y => registeredSplitError (wave (.inl j.val)) t (direction j (e.symm y))
++      have rotate (y : X) : (B.phase j y)⁻¹ = (1 + g y)*(A.phase j y)⁻¹ := by
++        have single (φ : Letter → X → ℝ) :
++            materialIntegerPhase (W.label j) φ wave y =
++              Complex.exp (Complex.I * ((φ (.inl j.val) y / wave (.inl j.val) : ℝ) : ℂ)) := by
++          rw [named]
++          simp [materialIntegerPhase,sampledPrimaryLabel]
++        change (materialIntegerPhase (W.label j) (live.phase o) wave y)⁻¹ =
++          (1 + g y)*(materialIntegerPhase (W.label j) (old.phase o) wave y)⁻¹
++        rw [single,single]
++        have shift : live.phase o (.inl j.val) y =
++            old.phase o (.inl j.val) y + t * direction j (e.symm y) := by
++          change registeredSplitPhase phase direction t (.inl j.val) (e.symm y) = _
++          rw [registeredSplitPhase,dif_pos j.isLt] <;> rfl
++        rw [shift,add_div,Complex.ofReal_add,mul_add,Complex.exp_add,mul_inv_rev]
++        dsimp only [g,registeredSplitError]
++        rw [Complex.exp_neg]
++        ring
++      have err : ForcingJet m w O {z} g ε := by
++        have all := ball near o j m hm w hw
++        exact ⟨all.smooth.mono target,all.budget.1.mono target,pos.le,
++          fun k hk y hy => all.budget.2.2 k hk y (Set.singleton_subset_iff.mpr hz hy)⟩
++      have paid := registered_split_slot A B e j op sub rotate err (table (some j))
++      have limit := mul_le_mul_of_nonneg_right ratio (table (some j)).1.budget.2.1
++      exact ⟨paid.1.increase limit,paid.2.increase limit⟩
++  rw [← Finset.mul_sum,mul_comm]
++  have fixed : (ForcingSeedRate.fixed q).Pays site.amplitude site.δ τ 0 (q:ℝ) :=
++    ForcingSeedRate.fixed_pays q.property le_rfl
++  exact ForcingSeedRate.Pays.mul site.positive (Real.rpow_pos_of_pos site.positive _) bill fixed
++
++#print axioms registered_split_velocity_window
++
++/-- Only use the collar to extend an independently chosen covector.
++The old Gaussian position amplitudes are not re-evaluated. -/
++def registeredSplitDirection {site : Site} (U : FixedGaussianMaterial site) (ξ : StrongDual ℝ X) :
++    M → ℝ :=
++  ({U with frequency := ξ} : FixedGaussianMaterial site).extension.phase
++
++/-- A fresh covector for each source can be installed with either sign,
++including directions transverse to the original Gaussian frequency. -/
++theorem registered_split_charged (site : Site) (W : Weight)
++    (named : W.label = sampledPrimaryLabel)
++    (src : Fin W.weight.count → FixedGaussianMaterial site) (other : Letter → M → ℝ)
++    (wave : Letter → ℝ) (ξ : Fin W.weight.count → StrongDual ℝ X)
++    (c : Fin W.weight.count → ℝ) (N : ℕ) (q : ℝ≥0) (hq : 1 < q) :
++    let phase := chargedPhaseRegister src other
++    let direction := fun j => c j • registeredSplitDirection (src j) (ξ j)
++    ∃ r : ℝ, 0 < r ∧ ∀ t : ℝ, |t| ≤ r →
++      let phase₁ := registeredSplitPhase phase direction t
++      let old := site.withMaterialPhases phase wave
++      let live := site.withMaterialPhases phase₁ wave
++      (∀ j : Fin W.weight.count, phase₁ (.inl j.val) = phase (.inl j.val) +
++        (t*c j) • registeredSplitDirection (src j) (ξ j)) ∧
++      ∀ o : L, ∀ z ∈ site.obs o, ∀ m ≤ N, ∀ w : Pos, (w:ℝ) ≤ 1 →
++        ∀ (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ),
++          old.observedVelocityWindow W o m w rate τ prior z →
++          live.observedVelocityWindow W o m w (rate.times (ForcingSeedRate.fixed q)) τ prior z := by
++  intro phase direction
++  obtain ⟨r,hr,all⟩ := registered_split_velocity_window site W named phase wave direction
++    (fun j => ({src j with frequency := ξ j} : FixedGaussianMaterial site).extension.smooth.const_smul (c j))
++    N q hq
++  refine ⟨r,hr,?_⟩
++  intro t ht phase₁ old live
++  refine ⟨?_,all t ht⟩
++  intro j
++  funext x
++  simp only [phase₁,registeredSplitPhase,dif_pos j.isLt,direction,Pi.add_apply,
++    Pi.smul_apply,smul_eq_mul]
++  ring
++
++#print axioms registered_split_charged
++
++
++/-- The original phase disappears from the difference of two copies.
++The coefficient is exact for the common charged wavelength. -/
++theorem registered_split_difference_frequency {site : Site} {k : ℕ}
++    (src : Fin k → FixedGaussianMaterial site) (other : Letter → M → ℝ)
++    (later : Letter → ℝ) (d : Pos) (direction : Fin k → M → ℝ)
++    (i j : Fin k) (same : src j = src i) (opposite : direction j = -direction i)
++    (smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction i))
++    (t : ℝ) (o : L) (z : X) (hz : z ∈ (site.chart o).target) :
++    let phase := registeredSplitPhase (chargedPhaseRegister src other) direction t
++    let wave := chargedWaveRegister k d later
++    let live := site.withMaterialPhases phase wave
++    forcingWordFrequency (sampledPrimaryLabel i - sampledPrimaryLabel j)
++      (live.phase o) (live.wavelength o) ((d:ℝ)^2) z =
++      (2*t) • fderiv ℝ (direction i ∘ ((site.chart o).symm : X → M)) z := by
++  intro phase wave live
++  let read : (Letter →₀ ℤ) →+ StrongDual ℝ X :=
++    { toFun := fun m => m.sum (fun l a =>
++        ((a:ℝ)*((d:ℝ)^2 / wave l)) • fderiv ℝ (live.phase o l) z)
++      map_zero' := by simp
++      map_add' := fun _ _ => Finsupp.sum_add_index' (fun _ => by simp)
++        (fun _ _ _ => by simp [add_mul,add_smul]) }
++  have single (a : Fin k) :
++      read (sampledPrimaryLabel a) = fderiv ℝ (live.phase o (.inl a.val)) z := by
++    simp [read,sampledPrimaryLabel,wave,chargedWaveRegister,a.isLt,div_self (pow_ne_zero 2 d.property.ne')]
++  let e := site.chart o
++  let base := (src i).extension.phase ∘ (e.symm : X → M)
++  let slope := direction i ∘ (e.symm : X → M)
++  have atlas : e ∈ IsManifold.maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
++  have reg : DifferentiableAt ℝ base z :=
++    ((((src i).extension.smooth _).comp z
++      (contMDiffAt_symm_of_mem_maximalAtlas atlas hz)).contDiffAt).differentiableAt (by simp)
++  have dir : DifferentiableAt ℝ slope z :=
++    (((smooth _).comp z (contMDiffAt_symm_of_mem_maximalAtlas atlas hz)).contDiffAt).differentiableAt
++      (by simp)
++  have left : live.phase o (.inl i.val) = base + t • slope := by
++    funext y
++    change phase (.inl i.val) (e.symm y) = _
++    simp only [phase,registeredSplitPhase,dif_pos i.isLt,chargedPhaseRegister,base,slope,
++      Function.comp_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
++  have right : live.phase o (.inl j.val) = base - t • slope := by
++    funext y
++    change phase (.inl j.val) (e.symm y) = _
++    simp only [phase,registeredSplitPhase,dif_pos j.isLt,chargedPhaseRegister,same,opposite,base,slope,
++      Function.comp_apply,Pi.sub_apply,Pi.smul_apply,Pi.neg_apply,smul_eq_mul,mul_neg,sub_eq_add_neg]
++  change read (sampledPrimaryLabel i - sampledPrimaryLabel j) = (2*t) • fderiv ℝ slope z
++  rw [map_sub,single,single,left,right]
++  have plus : fderiv ℝ (base + t • slope) z = fderiv ℝ base z + t • fderiv ℝ slope z :=
++    (reg.hasFDerivAt.add (dir.hasFDerivAt.const_smul t)).fderiv
++  have minus : fderiv ℝ (base - t • slope) z = fderiv ℝ base z - t • fderiv ℝ slope z :=
++    (reg.hasFDerivAt.sub (dir.hasFDerivAt.const_smul t)).fderiv
++  rw [plus,minus]
++  module
++
++#print axioms registered_split_difference_frequency
++
++/-- Exact row on the occupied source body, in any observing chart.
++Its direction is the new mark pulled back by the genuine chart transition. -/
++theorem registered_split_marked_difference {site : Site} {k : ℕ}
++    (src : Fin k → FixedGaussianMaterial site) (other : Letter → M → ℝ)
++    (later : Letter → ℝ) (d : Pos) (ξ : Fin k → StrongDual ℝ X) (c : Fin k → ℝ)
++    (i j : Fin k) (same : src j = src i) (paired : ξ j = ξ i) (up : c i = 1) (down : c j = -1)
++    (t : ℝ) (o : L) (z : X) (hz : z ∈ (site.chart o).target)
++    (seen : (site.chart o).symm z ∈ (src i).chart.symm '' (src i).body) :
++    let direction := fun a => c a • registeredSplitDirection (src a) (ξ a)
++    let phase := registeredSplitPhase (chargedPhaseRegister src other) direction t
++    let live := site.withMaterialPhases phase (chargedWaveRegister k d later)
++    let transition := ((src i).chart : M → X) ∘ ((site.chart o).symm : X → M)
++    forcingWordFrequency (sampledPrimaryLabel i - sampledPrimaryLabel j)
++      (live.phase o) (live.wavelength o) ((d:ℝ)^2) z =
++      (2*t) • (ξ i).comp (fderiv ℝ transition z) := by
++  intro direction phase live transition
++  let e := site.chart o
++  let U : FixedGaussianMaterial site := {src i with frequency := ξ i}
++  have first : direction i = U.extension.phase := by
++    dsimp only [direction]
++    rw [up,one_smul] <;> rfl
++  have opposite : direction j = -direction i := by
++    simp only [direction,down,up,same,paired,neg_one_smul,one_smul]
++  have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction i) := by
++    rw [first]
++    exact U.extension.smooth
++  refine (registered_split_difference_frequency src other later d direction i j same opposite
++    smooth t o z hz).trans ?_
++  rw [first]
++  obtain ⟨p,hp,back⟩ := seen
++  have dom : p ∈ U.chart.target := U.target hp
++  have hit : e.symm z ∈ U.chart.source := back ▸ U.chart.map_target dom
++  have body : U.chart (e.symm z) ∈ U.body := by
++    change U.chart.symm p = e.symm z at back
++    rw [← back,U.chart.right_inv dom]
++    exact hp
++  have germ := (U.extension.observed_germ e hz hit body).symm
++  let Ω := e.target ∩ (e.symm : X → M) ⁻¹' U.chart.source
++  have reg : ContDiffOn ℝ ∞ transition Ω := maximalTransition_contDiffOn
++    U.localPhase.smoothChart (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) _ _)
++  have op : IsOpen Ω := e.isOpen_inter_preimage_symm U.chart.open_source
++  have diff := (reg.contDiffAt (op.mem_nhds ⟨hz,hit⟩)).differentiableAt (by simp)
++  apply congrArg (fun v : StrongDual ℝ X => (2*t) • v)
++  refine germ.fderiv_eq.trans ?_
++  exact ((ξ i).hasFDerivAt.comp z (diff.hasFDerivAt.sub_const (src i).center)).fderiv
++
++#print axioms registered_split_marked_difference
++
++end RegisteredSplitPhase
++
++section RegisteredTiltSplit
++
++set_option maxHeartbeats 64000000
++set_option maxRecDepth 26000
++
++/-- The two halves of the actual rate book pay for the inverse-carrier
++perturbation at every lower order and every smaller width. -/
++theorem registered_split_paid (site : Site) (W : Weight) (named : W.label = sampledPrimaryLabel)
++    (phase : Letter → M → ℝ) (wave : Letter → ℝ) (N : ℕ) (v : Pos) (small : (v:ℝ) ≤ 1)
++    (rate : ForcingSeedRate) (τ : ℝ)
++    (old : ∀ o z, z ∈ site.obs o →
++      (site.withMaterialPhases phase wave).observedVelocityWindow W o N v (registeredSplitHalf rate) τ 0 z)
++    (direction : Fin W.weight.count → M → ℝ)
++    (smooth : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction j)) :
++    ∃ r : ℝ, 0 < r ∧ ∀ t : ℝ, |t| ≤ r →
++      let live := site.withMaterialPhases (registeredSplitPhase phase direction t) wave
++      ∀ o : L, ∀ z ∈ site.obs o, ∀ m ≤ N, ∀ w : Pos, (w:ℝ) ≤ v →
++        live.observedVelocityWindow W o m w rate τ 0 z := by
++  obtain ⟨r,hr,run⟩ := registered_split_velocity_window site W named phase wave direction smooth
++    N 2 (by norm_num)
++  refine ⟨r,hr,?_⟩
++  intro t ht live o z hz m hm w hw
++  have paid := run t ht o z hz N le_rfl v small (registeredSplitHalf rate) τ 0 (old o z hz)
++  rw [registered_split_half_twice] at paid
++  exact registered_velocity_window_lower live W paid hm hw
++
++#print axioms registered_split_paid
++
++/-- Both real copies of every original letter carry mutually opposite
++phase increments, at the same old wavelength. -/
++def registeredTiltSign (U : Weight) (a b : ℝ)
++    (k : Fin (registeredTiltWeight U a b).weight.count) : ℝ :=
++  let p := (Fintype.equivFin (Σ r : Fin 2, Fin (registeredTiltPair U a b r).weight.count)).symm k
++  if p.1 = 0 then 1 else -1
++
++/-- One radius works simultaneously for all desired transverse marks
++of a fixed choice, all observations and all lower orders. -/
++def RegisteredTiltSplit (site : Site) (U : Weight) (a b : ℝ)
++    (src : Fin U.weight.count → FixedGaussianMaterial site) (other : Letter → M → ℝ)
++    (later : Letter → ℝ) (d : Pos) (N : ℕ) (v : Pos) (rate : ForcingSeedRate) (τ : ℝ) : Prop :=
++  let W := registeredTiltWeight U a b
++  let key := registeredTiltKey U a b
++  let slot := registeredTiltSlot U a b
++  let phase := chargedPhaseRegister (site:=site) (src ∘ key) other
++  let wave := chargedWaveRegister W.weight.count d later
++  ∀ ξ : Fin U.weight.count → StrongDual ℝ X,
++    let direction := fun j => registeredTiltSign U a b j •
++      registeredSplitDirection (src (key j)) (ξ (key j))
++    ∃ r : ℝ, 0 < r ∧ ∀ t : ℝ, |t| ≤ r →
++      let angles := registeredSplitPhase phase direction t
++      let live := site.withMaterialPhases angles wave
++      (∀ i : Fin U.weight.count,
++        angles (.inl (slot 0 i).val) = (src i).extension.phase + t • registeredSplitDirection (src i) (ξ i) ∧
++        angles (.inl (slot 1 i).val) = (src i).extension.phase - t • registeredSplitDirection (src i) (ξ i)) ∧
++      (∀ i : Fin U.weight.count, ∀ o : L, ∀ z ∈ (site.chart o).target,
++        (site.chart o).symm z ∈ (src i).chart.symm '' (src i).body →
++        forcingWordFrequency (W.label (slot 0 i) - W.label (slot 1 i))
++          (live.phase o) (live.wavelength o) ((d:ℝ)^2) z =
++          (2*t) • (ξ i).comp (fderiv ℝ (((src i).chart : M → X) ∘ ((site.chart o).symm : X → M)) z)) ∧
++      ∀ o : L, ∀ z ∈ site.obs o, ∀ m ≤ N, ∀ w : Pos, (w:ℝ) ≤ v →
++        live.observedVelocityWindow W o m w rate τ 0 z
++
++theorem registered_tilt_split (site : Site) (U : Weight) (a b : ℝ)
++    (src : Fin U.weight.count → FixedGaussianMaterial site) (other : Letter → M → ℝ)
++    (later : Letter → ℝ) (d : Pos) (N : ℕ) (v : Pos) (small : (v:ℝ) ≤ 1)
++    (rate : ForcingSeedRate) (τ : ℝ) :
++    let W := registeredTiltWeight U a b
++    let key := registeredTiltKey U a b
++    let phase := chargedPhaseRegister (site:=site) (src ∘ key) other
++    let wave := chargedWaveRegister W.weight.count d later
++    (∀ o z, z ∈ site.obs o →
++      (site.withMaterialPhases phase wave).observedVelocityWindow W o N v (registeredSplitHalf rate) τ 0 z) →
++    RegisteredTiltSplit site U a b src other later d N v rate τ := by
++  intro W key phase wave old
++  unfold RegisteredTiltSplit
++  intro W₁ key₁ slot phase₁ wave₁ ξ direction
++  have atSlot (t : Fin 2) (i : Fin U.weight.count) : key (slot t i) = i :=
++    registered_tilt_slot_key U a b t i
++  have sign (t : Fin 2) (i : Fin U.weight.count) :
++      registeredTiltSign U a b (slot t i) = if t = 0 then 1 else -1 := by
++    dsimp only [registeredTiltSign,slot,registeredTiltSlot]
++    rw [Equiv.symm_apply_apply]
++  obtain ⟨r,hr,run⟩ := registered_split_charged site W rfl (src ∘ key) other wave
++    (ξ ∘ key) (registeredTiltSign U a b) N 2 (by norm_num)
++  refine ⟨r,hr,?_⟩
++  intro t ht angles live
++  have actual := run t ht
++  have forward (i : Fin U.weight.count) : registeredTiltSign U a b (slot 0 i) = 1 :=
++    (sign 0 i).trans (if_pos rfl)
++  have backward (i : Fin U.weight.count) : registeredTiltSign U a b (slot 1 i) = -1 :=
++    (sign 1 i).trans (if_neg (by decide))
++  refine ⟨?_,?_,?_⟩
++  · intro i
++    constructor
++    · simpa only [chargedPhaseRegister,dif_pos (slot 0 i).isLt,Function.comp_apply,atSlot,forward,mul_one]
++        using actual.1 (slot 0 i)
++    simpa only [chargedPhaseRegister,dif_pos (slot 1 i).isLt,Function.comp_apply,atSlot,backward,
++      mul_neg_one,neg_smul,sub_eq_add_neg] using actual.1 (slot 1 i)
++  · intro i o z hz seen
++    have one : (src ∘ key) (slot 0 i) = src i := congrArg src (atSlot 0 i)
++    have two : (src ∘ key) (slot 1 i) = src i := congrArg src (atSlot 1 i)
++    have pick : (ξ ∘ key) (slot 0 i) = ξ i := congrArg ξ (atSlot 0 i)
++    have paired : (ξ ∘ key) (slot 1 i) = (ξ ∘ key) (slot 0 i) :=
++      (congrArg ξ (atSlot 1 i)).trans pick.symm
++    have read := registered_split_marked_difference (src ∘ key) other later d (ξ ∘ key)
++      (registeredTiltSign U a b) (slot 0 i) (slot 1 i) (two.trans one.symm) paired
++      (forward i) (backward i) t o z hz (by rw [one]; exact seen)
++    refine read.trans ?_
++    change (2*t) • ((ξ ∘ key) (slot 0 i)).comp
++      (fderiv ℝ ((((src ∘ key) (slot 0 i)).chart : M → X) ∘ ((site.chart o).symm : X → M)) z) = _
++    rw [one,pick]
++  intro o z hz m hm w hw
++  have paid := actual.2 o z hz N le_rfl v small (registeredSplitHalf rate) τ 0 (old o z hz)
++  rw [registered_split_half_twice] at paid
++  exact registered_velocity_window_lower live W paid hm hw
++
++#print axioms registered_tilt_split
++
++end RegisteredTiltSplit
++
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
+diff --git a/CriticalEmbedding/Feedback/ActualTiltLabels.lean b/CriticalEmbedding/Feedback/ActualTiltLabels.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..76c1ca1bcf5fa646843f40a589b5161998fc5879
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/ActualTiltLabels.lean
+@@ -0,0 +1,1223 @@
++import CriticalEmbedding.Feedback.ActualMirror
++
++noncomputable section
++
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++
++open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
++open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
++open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open scoped Classical ContDiff Topology BigOperators NNReal
++
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {M : Type*} [TopologicalSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++  [T2Space M] [CompactSpace M]
++
++open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open NewBatch01 NewBatch06 Correction.IntegerCarriers
++
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++
++open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
++local notation "Model" => CriticalEmbedding.E n
++local notation "Target" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,Model)
++set_option maxHeartbeats 7200000
++set_option synthInstance.maxHeartbeats 250000
++set_option maxRecDepth 12000
++
++open GaussianPrimary Metric
++open scoped MeasureTheory
++@[reducible] private local instance (priority := 2500) registeredActualTiltLabelsRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++variable {L : Type*} [Fintype L] {h : ℕ}
++  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++
++local notation "Pos" => {s:ℝ // 0<s}
++local notation "X" => CriticalEmbedding.E n
++
++local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
++
++
++local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
++local notation "Letter" => (ℕ⊕ℕ)
++
++section RegisteredMirrorSecond
++open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Endpoint CriticalEmbedding.Convergence
++open GlobalEmbedding.Offline GlobalEmbedding.Paper GlobalEmbedding.Upgrade
++set_option maxHeartbeats 38000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- In the actual field the two half-energy copies have a cross tensor
++equal to minus the entire old physical metric. -/
++theorem registered_mirror_physical_cross (U : Weight) (zero : U.weight.mean = 0) :
++    let c := Real.sqrt (1/2:ℝ)
++    let A := c • (registeredMirrorPair U 0).weight.field
++    let B := c • (registeredMirrorPair U 1).weight.field
++    (registeredMirrorWeight U).weight.field = A+B ∧
++      metricCrossTerm (I:=IM) A B = -inducedMetric (I:=IM) U.weight.field := by
++  intro c A B
++  let P := U.weight.field
++  have smooth : ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ P :=
++    (QuarticPacketFamily.ofWeights (fun _ => U.weight)).field_smooth 0
++  have pos : A = c • P := rfl
++  have neg : B = (-c) • P := by
++    have flip : (registeredMirrorPair U 1).weight.field = -P := by
++      rw [show registeredMirrorPair U 1 = U.rescaledModes (fun _ => -1) by
++        simp [registeredMirrorPair]]
++      change (0 : M → PacketTarget) + (∑ i, (-1:ℝ) • U.weight.realField i) =
++        -(U.weight.mean + ∑ i, U.weight.realField i)
++      simp [zero,Finset.sum_neg_distrib]
++    change c • (registeredMirrorPair U 1).weight.field = _
++    rw [flip,smul_neg,neg_smul]
++  rw [pos,neg]
++  constructor
++  · rw [registered_mirror_field U zero,neg_smul,add_neg_cancel]
++  funext x
++  ext a b
++  have vel (r : ℝ) : actualVelocity (I:=IM) (r • P) x =
++      r • actualVelocity (I:=IM) P x :=
++    const_smul_mfderiv (smooth.mdifferentiable (by simp) x) r
++  change inner ℝ (actualVelocity (I:=IM) (c • P) x a) (actualVelocity (I:=IM) ((-c) • P) x b) +
++      inner ℝ (actualVelocity (I:=IM) ((-c) • P) x a) (actualVelocity (I:=IM) (c • P) x b) =
++    -inner ℝ (actualVelocity (I:=IM) P x a) (actualVelocity (I:=IM) P x b)
++  rw [vel c,vel (-c)]
++  simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
++  have sq : c^2 = 1/2 := Real.sq_sqrt (by norm_num)
++  calc
++    _ = -(2*c^2) * inner ℝ (actualVelocity (I:=IM) P x a)
++        (actualVelocity (I:=IM) P x b) := by ring
++    _ = _ := by rw [sq]; ring
++
++#print axioms registered_mirror_physical_cross
++
++theorem registered_flat_induced (W : Weight) (flat : W.weight.field = 0) :
++    inducedMetric (I:=IM) W.weight.field = 0 := by
++  rw [flat]
++  funext x
++  ext a b
++  have off (v : TangentSpace IM x) : actualVelocity (I:=IM) (0 : M → PacketTarget) x v = 0 := by
++    change (mfderiv IM 𝓘(ℝ,PacketTarget) (fun _ : M => (0 : PacketTarget)) x) v = 0
++    simp
++  change inner ℝ (actualVelocity (I:=IM) (0 : M → PacketTarget) x a)
++    (actualVelocity (I:=IM) (0 : M → PacketTarget) x b) = 0
++  rw [off,inner_zero_left]
++
++#print axioms registered_flat_induced
++
++theorem registered_flat_second_source (T : Site) (W V Z : Weight) (flat : W.weight.field = 0) :
++    mixedLowerForcing T.demand W.weight V.weight Z.weight (0:Fin 2).castSucc = T.demand.val := by
++  change T.demand.val - inducedMetric (I:=IM) W.weight.field = _
++  rw [registered_flat_induced W flat,sub_zero]
++
++#print axioms registered_flat_second_source
++
++/-- The zero coefficient is minus the observed diagonal. At the installed
++angle the complete signed table realizes zero, so its nonzero part has
++exactly the size of the missing diagonal, with the opposite sign. -/
++theorem registered_flat_second_read (T : Site) (W V Z : Weight) (flat : W.weight.field = 0)
++    (b : L) (z u v : X) :
++    let i := (0:Fin 2).castSucc
++    let Q := mixedChartSelection T.demand W V Z T.phase T.wavelength i
++    let mean := (mixedChartLift T W V Z i).formalMean b (T.chart b) u v z
++    let g := W.observedGram W (T.phase b) (T.wavelength b) (T.chart b) z u v
++    let f := T.forcing W V Z i b u v z
++    let θ := materialIntegerAngle (T.phase b) (T.wavelength b) z
++    Q.observed b (T.chart b) z u v = quarticPacketComponent (T.chart b) u v T.demand.val z ∧
++      Q.observed b (T.chart b) z u v - mean = g ∧
++      f.1 0 = -g ∧ trigRealize θ f = 0 := by
++  intro i Q mean g f θ
++  have actual : Q.observed b (T.chart b) z u v =
++      quarticPacketComponent (T.chart b) u v T.demand.val z := by
++    rw [← Q.observed_eq]
++    change quarticPacketComponent (T.chart b) u v
++      (mixedLowerForcing T.demand W.weight V.weight Z.weight (0:Fin 2).castSucc) z = _
++    rw [registered_flat_second_source T W V Z flat]
++  have gap : Q.observed b (T.chart b) z u v - mean = g := by
++    rw [actual]
++    change quarticPacketComponent (T.chart b) u v T.demand.val z -
++      (quarticPacketComponent (T.chart b) u v T.demand.val z - g) = g
++    ring
++  have dc : f.1 0 = -g := by
++    let k := W.carriers (T.phase b) (T.wavelength b)
++    let G := physicalGramCoefficients k k (T.chart b) z u v
++    change (-G).1 0 = -(G.1 0)
++    rw [Prod.fst_neg,Finsupp.neg_apply]
++  have osc : Q.observed b (T.chart b) z u v - mean = trigRealize θ f - f.1 0 :=
++    mixedChartLift_oscillatory T W V Z i b z u v
++  refine ⟨actual,gap,dc,?_⟩
++  rw [gap,dc] at osc
++  linarith only [osc]
++
++#print axioms registered_flat_second_read
++
++section PaidMirrorGrid
++
++variable [DecidableEq L] {q : ℕ} {J F Cut : Type*} [Fintype J] [DecidableEq J]
++    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype Cut]
++    {j : S ≃ₗ[ℝ] SymmetricSquare X} {dual : Module.Basis J ℝ (StrongDual ℝ X)}
++    {basis : Module.Basis J ℝ F} {site : Site}
++    {phase : Letter → M → ℝ} {wave : Letter → ℝ}
++    {stage grade : ℕ} {rates : Fin 3 → MixedInverseRates} {cost : NativeGridSeedCosts}
++    {U : Weight}
++
++/-- Every actual partition reconstructs the old diagonal out of its
++selected nonzero words, even after changing all the material phases.
++The old Gram may be evaluated at arbitrary earlier chart phases. -/
++theorem registered_mirror_grid_balance
++    (ready : RegisteredMirrorFirst (q:=q) j dual basis site phase wave stage grade rates cost U)
++    (V Z : Weight)
++    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave)
++      (registeredMirrorWeight U) V Z (0:Fin 2).castSucc Cut)
++    (ψ : Letter → X → ℝ) (ω : Letter → ℝ)
++    (b : L) (z u v : X) (hz : z ∈ (site.chart b).target) :
++    let T := site.withMaterialPhases phase wave
++    let W := registeredMirrorWeight U
++    let mean := (mixedChartLift T W V Z (0:Fin 2).castSucc).formalMean b (T.chart b) u v z
++    let g := U.observedGram U ψ ω (site.chart b) z u v
++    (∑ a, G.entry a b z u v) = g ∧
++      mean + (∑ a, G.entry a b z u v) = quarticPacketComponent (site.chart b) u v site.demand.val z ∧
++      |g| ≤ ∑ a, |G.entry a b z u v| := by
++  intro T W mean g
++  let i := (0:Fin 2).castSucc
++  let f := T.forcing W V Z i b u v z
++  let θ := materialIntegerAngle (T.phase b) (T.wavelength b) z
++  let Q := mixedChartSelection T.demand W V Z T.phase T.wavelength i
++  let obs := Q.observed b (T.chart b) z u v
++  have same : W.observedGram W (T.phase b) (T.wavelength b) (T.chart b) z u v = g :=
++    ready.2.2.2.1 (T.phase b) ψ (T.wavelength b) ω (T.chart b) z u v
++  have read : obs = quarticPacketComponent (site.chart b) u v site.demand.val z ∧
++      obs - mean = g ∧ f.1 0 = -g ∧ trigRealize θ f = 0 := by
++    rw [← same]
++    exact registered_flat_second_read T W V Z ready.1 b z u v
++  have grid : trigRealize θ f = f.1 0 + ∑ a, G.entry a b z u v :=
++    mixedGrid_physical_fourier_sum site phase wave W V Z i G.origin G.palette G.body G.partition
++      G.support G.carries b z u v hz
++  rw [read.2.2.2,read.2.2.1] at grid
++  have eq : (∑ a, G.entry a b z u v) = g := by linarith only [grid]
++  refine ⟨eq,?_,?_⟩
++  · rw [eq,← read.2.1,← read.1]
++    ring
++  · rw [← eq]
++    exact Finset.abs_sum_le_sum_abs _ _
++
++#print axioms registered_mirror_grid_balance
++
++/-- Consequently any actual inverse data reading those words must
++deliver all of the previous observed Gram in the second principal. -/
++theorem registered_mirror_principal_balance
++    (ready : RegisteredMirrorFirst (q:=q) j dual basis site phase wave stage grade rates cost U)
++    (V Z : Weight)
++    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave)
++      (registeredMirrorWeight U) V Z (0:Fin 2).castSucc Cut)
++    (data : QuarticComponentData n L G.count) (reads : ∀ a, G.reads data a)
++    (ψ : Letter → X → ℝ) (ω : Letter → ℝ)
++    (b : L) (z u v : X) (hz : z ∈ (site.chart b).target) :
++    (∑ a, (data.carrier b a z * data.principal b a u v z).re) =
++      U.observedGram U ψ ω (site.chart b) z u v := by
++  let T := site.withMaterialPhases phase wave
++  let W := registeredMirrorWeight U
++  let i := (0:Fin 2).castSucc
++  let Q := mixedChartSelection T.demand W V Z T.phase T.wavelength i
++  let obs := Q.observed b (T.chart b) z u v
++  let mean := (mixedChartLift T W V Z i).formalMean b (T.chart b) u v z
++  have eq : obs - (∑ a, (data.carrier b a z * data.principal b a u v z).re) = mean :=
++    RegisteredGridSpectrum.principal_sum site phase wave G data reads b z u v hz
++  have gap : obs - mean = W.observedGram W (T.phase b) (T.wavelength b) (T.chart b) z u v :=
++    (registered_flat_second_read T W V Z ready.1 b z u v).2.1
++  calc
++    _ = obs - mean := by rw [← eq]; ring
++    _ = _ := gap.trans (ready.2.2.2.1 (T.phase b) ψ (T.wavelength b) ω (T.chart b) z u v)
++
++#print axioms registered_mirror_principal_balance
++
++end PaidMirrorGrid
++
++/-- Necessary estimate on the actual second output, to its entire
++purchased order. No estimate for a later weight enters the proof. -/
++theorem registered_flat_second_paid {T : Site} {W V Z : Weight} {m : ℕ} {price : ℝ × ℝ}
++    (flat : W.weight.field = 0)
++    (paid : PaidQuarticStage T m W V Z (0:Fin 2).castSucc price)
++    (b : L) (z : X) (hz : z ∈ T.obs b) (k : ℕ) (hk : k ≤ m) (u v : X) :
++    T.amplitude * (T.δ^k * ‖iteratedFDerivWithin ℝ k (quarticPacketComponent (T.chart b) u v
++      (T.demand.val - linearStrain (I:=IM) T.σ T.reference paid.output.weight.field))
++        (T.chart b).target z‖) ≤ price.2 * T.amplitude^(2+1/8:ℝ) * (‖u‖*‖v‖) := by
++  obtain ⟨prices⟩ := paid.weightPrices (fun no => by omega) (fun no => by omega) b z hz
++  obtain ⟨slot⟩ := prices.slot k hk u v
++  let weights : Fin 4 → QuarticWeight n M := ![W.weight,paid.output.weight,V.weight,Z.weight]
++  have nz : T.σ ≠ 0 := mul_ne_zero T.scale.property.ne' T.slope_ne
++  have hit : z ∈ (T.chart b).target :=
++    nativeOuterCutoff_support_in_chart (T.atlas.supportCutoff b) (T.center b) T.scale hz
++  have packet := QuarticWeightSlot.install weights T.demand T.reference T.σ T.δ (T.chart b)
++    1 u v z k (prices.errorPrice k) slot
++  have bound := packet.bound T.smooth nz (Real.rpow_nonneg T.positive.le _) hit
++  change T.δ^k * ‖iteratedFDerivWithin ℝ k (quarticPacketComponent (T.chart b) u v
++      (T.demand.val - (linearStrain (I:=IM) T.σ T.reference paid.output.weight.field +
++        inducedMetric (I:=IM) W.weight.field))) (T.chart b).target z‖ ≤
++      prices.errorPrice k * (‖u‖*‖v‖) at bound
++  rw [registered_flat_induced W flat,add_zero] at bound
++  have cap : |Real.sqrt T.amplitude|^2 * prices.errorPrice k ≤
++      price.2 * T.amplitude^(2+1/8:ℝ) := prices.error k hk
++  rw [sq_abs,Real.sq_sqrt T.positive.le] at cap
++  refine (mul_le_mul_of_nonneg_left bound T.positive.le).trans ?_
++  rw [← mul_assoc]
++  exact mul_le_mul_of_nonneg_right cap (mul_nonneg (norm_nonneg _) (norm_nonneg _))
++
++#print axioms registered_flat_second_paid
++
++/-- In particular the strain of the second field alone must supply the
++original demand, up to the order-two error allocation. -/
++theorem registered_flat_second_lower {T : Site} {W V Z : Weight} {m : ℕ} {price : ℝ × ℝ}
++    (flat : W.weight.field = 0)
++    (paid : PaidQuarticStage T m W V Z (0:Fin 2).castSucc price)
++    (b : L) (z : X) (hz : z ∈ T.obs b) (u v : X) :
++    T.amplitude * |quarticPacketComponent (T.chart b) u v T.demand.val z| ≤
++      T.amplitude * |quarticPacketComponent (T.chart b) u v
++        (linearStrain (I:=IM) T.σ T.reference paid.output.weight.field) z| +
++      price.2 * T.amplitude^(2+1/8:ℝ) * (‖u‖*‖v‖) := by
++  let d := quarticPacketComponent (T.chart b) u v T.demand.val z
++  let a := quarticPacketComponent (T.chart b) u v
++    (linearStrain (I:=IM) T.σ T.reference paid.output.weight.field) z
++  have cap := registered_flat_second_paid flat paid b z hz 0 (Nat.zero_le _) u v
++  rw [pow_zero,one_mul,norm_iteratedFDerivWithin_zero,Real.norm_eq_abs] at cap
++  change T.amplitude * |d-a| ≤ _ at cap
++  have bound : |d| ≤ |a| + |d-a| := by
++    have h := abs_add_le a (d-a)
++    rw [show a + (d-a) = d by ring] at h
++    exact h
++  have scaled := mul_le_mul_of_nonneg_left bound T.positive.le
++  rw [mul_add] at scaled
++  exact scaled.trans (add_le_add le_rfl cap)
++
++#print axioms registered_flat_second_lower
++
++end RegisteredMirrorSecond
++
++section RegisteredMirrorRephase
++open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Endpoint CriticalEmbedding.Convergence
++open GlobalEmbedding.Offline GlobalEmbedding.Paper GlobalEmbedding.Upgrade
++set_option maxHeartbeats 38000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- Replacing a carrier table leaves every remodulated velocity unchanged.
++At order zero the demodulated velocity also has the same coordinate norm.
++The multiplier relating the two slow readings is the ratio of carriers. -/
++theorem registered_rephase_velocity (W : Weight) (A B : WeightCarrierTable W.weight)
++    (e : OpenPartialHomeomorph M X) (s : Option (Fin W.weight.count))
++    (z u : X) (l : Fin (criticalDim n)) :
++    let a := weightPhaseSlot A.phase s z
++    let b := weightPhaseSlot B.phase s z
++    let f := weightFourierVelocity W.weight A.phase e s z u l
++    let g := weightFourierVelocity W.weight B.phase e s z u l
++    b*g = a*f ∧ g = (b⁻¹*a)*f ∧ ‖g‖ = ‖f‖ := by
++  intro a b f g
++  let R := weightChartVelocity e (weightRealSlot W.weight s) z u
++  let I := weightChartVelocity e (weightImagSlot W.weight s) z u
++  have equal : b*g = a*f :=
++    (demodulatedVelocity_recovers (B.slot_ne_zero s z) R I l).trans
++      (demodulatedVelocity_recovers (A.slot_ne_zero s z) R I l).symm
++  have ratio : g = (b⁻¹*a)*f := by
++    rw [mul_assoc,← equal,← mul_assoc,inv_mul_cancel₀ (show b ≠ 0 from B.slot_ne_zero s z),one_mul]
++  refine ⟨equal,ratio,?_⟩
++  rw [ratio,norm_mul,norm_mul,norm_inv,show ‖b‖ = 1 from B.slot_unit s z,
++    show ‖a‖ = 1 from A.slot_unit s z,inv_one,one_mul,one_mul]
++
++#print axioms registered_rephase_velocity
++
++variable {J F : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
++    {q : ℕ}
++local notation "MirrorWord" => MixedIntegerWord Letter L S F n q
++
++/-- A difference word measures the difference of the two actual gradients
++in common units. A phase offset alone does not enter this formula. -/
++theorem registered_difference_xi (D : MirrorWord) (a b : Letter)
++    (label : D.label = Finsupp.single a (1:ℤ) - Finsupp.single b (1:ℤ)) (w : ℝ) (y : X) :
++    D.xi w y = (w / D.wavelength a) • fderiv ℝ (D.phase a) y -
++      (w / D.wavelength b) • fderiv ℝ (D.phase b) y := by
++  let read : (Letter →₀ ℤ) →+ StrongDual ℝ X :=
++    { toFun := fun m => m.sum fun l k => ((k:ℝ)*(w / D.wavelength l)) • fderiv ℝ (D.phase l) y
++      map_zero' := by simp
++      map_add' := fun _ _ => Finsupp.sum_add_index'
++        (fun _ => by simp) (fun _ _ _ => by simp [add_mul,add_smul]) }
++  change read D.label = _
++  rw [label,map_sub]
++  simp [read]
++
++#print axioms registered_difference_xi
++
++/-- Exact homogeneity of the determinant in the measured normalized
++frequency, on the very kernel chart of the physical word. -/
++theorem registered_word_frequency_det (D : MirrorWord) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (w : ℝ) (y : X) (t : ℝ) (ξ : StrongDual ℝ X) (eq : D.xi w y = t • ξ) :
++    D.kernelDet j dual basis w y = |t|^(Fintype.card J) *
++      |Matrix.det (fun i l => coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S)
++        (dual l) (D.kernel.inclusion y (basis i)))| := by
++  let mat := fun v : StrongDual ℝ X => (fun i l =>
++    coordinatePencilOperator j v (ContinuousLinearMap.id ℝ S)
++      (dual l) (D.kernel.inclusion y (basis i)) : Matrix J J ℝ)
++  have scaled : mat (D.xi w y) = t • mat ξ := by
++    rw [eq]
++    ext i l
++    change coordinatePencilOperator j (t • ξ) (ContinuousLinearMap.id ℝ S)
++      (dual l) (D.kernel.inclusion y (basis i)) =
++      t * coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S)
++        (dual l) (D.kernel.inclusion y (basis i))
++    rw [coordinatePencilOperator_apply,coordinatePencilOperator_apply,
++      mixedStressCovector_apply,mixedStressCovector_apply] <;> rfl
++  change |(mat (D.xi w y)).det| = |t|^(Fintype.card J) * |(mat ξ).det|
++  simp only [scaled,Matrix.det_smul,smul_eq_mul,abs_mul,abs_pow]
++
++#print axioms registered_word_frequency_det
++
++/-- No positive determinant receipt exists at even one sample where
++the two normalized phase gradients coincide, in positive dimension. -/
++theorem registered_difference_measured_ne [Nonempty J]
++    {T : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L}
++    {P : MaterialWordPatch T j o F q}
++    {dual : Module.Basis J ℝ (StrongDual ℝ X)} {basis : Module.Basis J ℝ F}
++    {rates : MixedInverseRates} {N : ℕ} (a b : Letter)
++    (paid : P.Measured dual basis rates N (Finsupp.single a (1:ℤ) - Finsupp.single b (1:ℤ)))
++    (y : X) (hy : y ∈ P.samples) :
++    let w := T.amplitude^P.exponent
++    (w / T.wavelength o a) • fderiv ℝ (T.phase o a) y ≠
++      (w / T.wavelength o b) • fderiv ℝ (T.phase o b) y := by
++  intro w same
++  let label := Finsupp.single a (1:ℤ) - Finsupp.single b (1:ℤ)
++  let D := P.cell label P.domain
++  obtain ⟨_,_,_,_,pos,_,_,_,_,_,_,_,_,det,_⟩ := paid
++  have gt : 0 < D.kernelDet j dual basis w y := pos.trans_le (det y hy)
++  have zero : D.xi w y = (0:ℝ) • (0:StrongDual ℝ X) := by
++    rw [registered_difference_xi D a b rfl,zero_smul]
++    exact sub_eq_zero.mpr same
++  rw [registered_word_frequency_det D j dual basis w y 0 0 zero,
++    abs_zero,zero_pow (Fintype.card_pos.ne' : Fintype.card J ≠ 0),zero_mul] at gt
++  exact lt_irrefl _ gt
++
++#print axioms registered_difference_measured_ne
++
++/-- Use the old minus new label for the ratio in the demodulated reading.
++It is a real difference word of the material table. -/
++theorem registered_word_ratio (D : MirrorWord) (old later : Letter →₀ ℤ)
++    (label : D.label = old - later) (y : X) :
++    D.carrier y = (materialIntegerPhase later D.phase D.wavelength y)⁻¹ *
++      materialIntegerPhase old D.phase D.wavelength y := by
++  change materialIntegerPhase D.label D.phase D.wavelength y = _
++  rw [label,materialIntegerPhase_sub,
++    Complex.inv_eq_conj (materialIntegerPhase_unit later D.phase D.wavelength y)]
++
++/-- For the actual carrier, the derivative at the square-root radius
++costs precisely the normalized frequency divided by that radius. -/
++theorem registered_word_carrier_rate (D : MirrorWord) {w : ℝ} (hw : 0 < w)
++    (fast : ∀ l ∈ D.label.support, w ≤ D.wavelength l) (y : X)
++    (reg : ∀ l ∈ D.label.support, ContDiffAt ℝ ∞ (D.phase l) y) :
++    DifferentiableAt ℝ D.carrier y ∧ ∀ u : X,
++      Real.sqrt w * ‖fderiv ℝ D.carrier y u‖ = |D.xi w y u| / Real.sqrt w := by
++  let angle := fun z => ∑ l ∈ D.label.support, (D.label l:ℝ)*D.phase l z/D.wavelength l
++  have same : D.carrier = fun z => Complex.exp (Complex.I*(angle z:ℂ)) :=
++    Correction.IntegerCarriers.integer_carrier_product_eq_exp D.label D.phase D.wavelength
++  have ca : ContDiffAt ℝ ∞ angle y := by
++    apply ContDiffAt.sum
++    intro l hl
++    simp only [div_eq_mul_inv]
++    exact (contDiffAt_const.mul (reg l hl)).mul contDiffAt_const
++  have comp : DifferentiableAt ℝ (fun z => (angle z:ℂ)) y :=
++    Complex.ofRealCLM.differentiableAt.comp y (ca.differentiableAt (by simp))
++  refine ⟨by rw [same]; exact ((differentiableAt_const Complex.I).mul comp).cexp,?_⟩
++  intro u
++  have cov := (Correction.IntegerCarriers.normalized_carrier_fderiv_and_jet_bound
++    D.label D.phase D.wavelength hw fast 0 y (fun l hl => (reg l hl).of_le (by simp))).1
++  have read : (-Complex.I*(w:ℂ)*(D.carrier y)⁻¹)*fderiv ℝ D.carrier y u =
++      ((D.xi w y u:ℝ):ℂ) := by
++    rw [same]
++    exact congrArg (fun L : X →L[ℝ] ℂ => L u) cov
++  have unit : ‖D.carrier y‖ = 1 := materialIntegerPhase_unit D.label D.phase D.wavelength y
++  have size := congrArg norm read
++  simp only [norm_mul,norm_neg,Complex.norm_I,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hw,
++    norm_inv,unit,inv_one,mul_one,one_mul] at size
++  apply (eq_div_iff (Real.sqrt_pos.mpr hw).ne').mpr
++  calc
++    _ = (Real.sqrt w)^2 * ‖fderiv ℝ D.carrier y u‖ := by ring
++    _ = _ := by rw [Real.sq_sqrt hw.le]; exact size
++
++#print axioms registered_word_ratio
++#print axioms registered_word_carrier_rate
++
++/-- A derivative price for both demodulations must absorb this amount
++on every common sample with nonzero velocity. This is a necessary bound
++even when cancellations improve the estimates for the new derivative. -/
++theorem registered_word_rephase_lower (D : MirrorWord) {w : ℝ} (hw : 0 < w)
++    (fast : ∀ l ∈ D.label.support, w ≤ D.wavelength l) (y u : X)
++    (reg : ∀ l ∈ D.label.support, ContDiffAt ℝ ∞ (D.phase l) y)
++    (f : X → ℂ) (df : DifferentiableAt ℝ f y) :
++    let g := fun z => D.carrier z * f z
++    |D.xi w y u| / Real.sqrt w * ‖f y‖ ≤
++      Real.sqrt w * ‖fderiv ℝ g y u‖ + Real.sqrt w * ‖fderiv ℝ f y u‖ := by
++  intro g
++  obtain ⟨dc,rate⟩ := registered_word_carrier_rate D hw fast y reg
++  have diff : fderiv ℝ D.carrier y u * f y =
++      fderiv ℝ g y u - D.carrier y * fderiv ℝ f y u := by
++    dsimp only [g]
++    rw [(dc.hasFDerivAt.mul df.hasFDerivAt).fderiv]
++    simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
++    <;> ring
++  have unit : ‖D.carrier y‖ = 1 := materialIntegerPhase_unit D.label D.phase D.wavelength y
++  rw [← rate u,mul_assoc,← norm_mul,diff,← mul_add]
++  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
++  exact (norm_sub_le _ _).trans_eq (by rw [norm_mul,unit,one_mul])
++
++#print axioms registered_word_rephase_lower
++
++end RegisteredMirrorRephase
++
++section RegisteredMirrorVelocityCosts
++open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Endpoint CriticalEmbedding.Convergence
++open GlobalEmbedding.Offline GlobalEmbedding.Paper GlobalEmbedding.Upgrade
++set_option maxHeartbeats 48000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- Both projections use the actual direction and the same target
++coordinate. The sine component of the real table is minus the imaginary
++part of the demodulated velocity. -/
++def registeredSlotRead (u : X) (l : Fin (criticalDim n)) :
++    (X →L[ℝ] PacketTarget) →L[ℝ] ℂ :=
++  Complex.ofRealCLM.comp ((EuclideanSpace.proj l).comp (ContinuousLinearMap.apply ℝ PacketTarget u))
++
++theorem registered_slot_full_jet (W : Weight) (A : WeightCarrierTable W.weight)
++    (e : OpenPartialHomeomorph M X) {N : ℕ} {ell : Pos} {O Z : Set X}
++    {fees : Option (Fin W.weight.count) → ℝ}
++    (openO : IsOpen O) (inside : Z ⊆ O) (paid : FullVelocityJetTable A e N ell O Z fees)
++    (s : Option (Fin W.weight.count)) (u : X) (l : Fin (criticalDim n)) :
++    ForcingJet N ell O Z (fun y => weightFourierVelocity W.weight A.phase e s y u l)
++      (‖registeredSlotRead u l‖ * fees s + ‖Complex.I • registeredSlotRead u l‖ * fees s) := by
++  have real := ForcingJet.linear openO inside (registeredSlotRead u l) (paid s).1
++  have imag := ForcingJet.linear openO inside (Complex.I • registeredSlotRead u l) (paid s).2
++  apply ForcingJet.congr openO inside (ForcingJet.sub openO inside real imag)
++  intro y _
++  let v := weightFourierVelocity W.weight A.phase e s y u l
++  have same := fullIntegerVelocityOperators_apply A e y u s
++  have re := congrArg (fun p : PacketTarget × PacketTarget => p.1 l) same
++  have im := congrArg (fun p : PacketTarget × PacketTarget => p.2 l) same
++  change (fullIntegerVelocityOperators A e y s).1 u l = v.re at re
++  change (fullIntegerVelocityOperators A e y s).2 u l = -v.im at im
++  change v = (((fullIntegerVelocityOperators A e y s).1 u l : ℝ):ℂ) -
++    Complex.I * (((fullIntegerVelocityOperators A e y s).2 u l : ℝ):ℂ)
++  rw [re,im]
++  apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im] <;> ring
++
++#print axioms registered_slot_full_jet
++
++variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {q : ℕ}
++
++/-- Necessary combined cost on the two purchased velocity tables for a
++change of name on an unchanged position. The two buffers may differ.
++Only one sample, one input direction and one target coordinate are used. -/
++theorem registered_slot_rephase_cost (W : Weight) (e : OpenPartialHomeomorph M X)
++    (D : MixedIntegerWord Letter L S F n q) (old later : Fin W.weight.count → Letter →₀ ℤ)
++    (s : Fin W.weight.count) (label : D.label = old s - later s)
++    {w : ℝ} (hw : 0 < w) (fast : ∀ k ∈ D.label.support, w ≤ D.wavelength k)
++    (y d u : X) (l : Fin (criticalDim n))
++    (reg : ∀ k ∈ D.label.support, ContDiffAt ℝ ∞ (D.phase k) y)
++    {O P : Set X} (op : IsOpen O) (op' : IsOpen P) (hit : y ∈ O) (hit' : y ∈ P)
++    {N : ℕ} (depth : 1 ≤ N) {p r : Option (Fin W.weight.count) → ℝ} :
++    let ell : Pos := ⟨Real.sqrt w,Real.sqrt_pos.mpr hw⟩
++    let A := WeightCarrierTable.integer W.weight old D.phase D.wavelength
++    let B := WeightCarrierTable.integer W.weight later D.phase D.wavelength
++    FullVelocityJetTable A e N ell O {y} p → FullVelocityJetTable B e N ell P {y} r →
++    |D.xi w y d| / Real.sqrt w * ‖weightFourierVelocity W.weight A.phase e (some s) y u l‖ ≤
++      (‖registeredSlotRead u l‖ + ‖Complex.I • registeredSlotRead u l‖) *
++        (p (some s) + r (some s)) * ‖d‖ := by
++  intro ell A B first second
++  let f := fun z => weightFourierVelocity W.weight A.phase e (some s) z u l
++  let g := fun z => weightFourierVelocity W.weight B.phase e (some s) z u l
++  have relation : g = fun z => D.carrier z * f z := by
++    funext z
++    change g z = D.carrier z * f z
++    rw [registered_word_ratio D (old s) (later s) label]
++    exact (registered_rephase_velocity W A B e (some s) z u l).2.1
++  have oldJet := registered_slot_full_jet W A e op (Set.singleton_subset_iff.mpr hit)
++    first (some s) u l
++  have newJet := registered_slot_full_jet W B e op' (Set.singleton_subset_iff.mpr hit')
++    second (some s) u l
++  have df : DifferentiableAt ℝ f y :=
++    (oldJet.smooth.contDiffAt (op.mem_nhds hit)).differentiableAt (by simp)
++  have gap : |D.xi w y d| / Real.sqrt w * ‖f y‖ ≤
++      Real.sqrt w * ‖fderiv ℝ g y d‖ + Real.sqrt w * ‖fderiv ℝ f y d‖ := by
++    rw [relation]
++    exact registered_word_rephase_lower D hw fast y d reg f df
++  have read {h : X → ℂ} {C : ℝ} {U : Set X} (paid : ForcingJet N ell U {y} h C) :
++      Real.sqrt w * ‖fderiv ℝ h y d‖ ≤ C * ‖d‖ := by
++    have one : Real.sqrt w * ‖fderiv ℝ h y‖ ≤ C := by
++      simpa only [pow_one,norm_iteratedFDeriv_one] using paid.budget.2.2 1 depth y (Set.mem_singleton y)
++    refine (mul_le_mul_of_nonneg_left ((fderiv ℝ h y).le_opNorm d) (Real.sqrt_nonneg _)).trans ?_
++    rw [← mul_assoc]
++    exact mul_le_mul_of_nonneg_right one (norm_nonneg _)
++  refine (gap.trans (add_le_add (read newJet) (read oldJet))).trans_eq ?_
++  ring
++
++#print axioms registered_slot_rephase_cost
++
++end RegisteredMirrorVelocityCosts
++
++section RegisteredMirrorDuplicatedKeys
++open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Endpoint CriticalEmbedding.Convergence
++open GlobalEmbedding.Offline GlobalEmbedding.Paper GlobalEmbedding.Upgrade
++set_option maxHeartbeats 32000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- On the phase register used by the paired velocity purchase, every
++key repeated at two slots gives a difference word with zero determinant
++on its entire domain. In positive dimension its measurement can therefore
++hold only on an empty sample set. This does not assume the word active. -/
++theorem registered_charged_difference_empty
++    {J F : Type*} [Fintype J] [DecidableEq J] [Nonempty J]
++    [NormedAddCommGroup F] [NormedSpace ℝ F] {q k r : ℕ}
++    {site : Site} (src : Fin k → FixedGaussianMaterial site) (key : Fin r → Fin k)
++    (d : ℝ) (other : Letter → M → ℝ) (later : Letter → ℝ)
++    (a b : Fin r) (same : key a = key b)
++    {j : S ≃ₗ[ℝ] SymmetricSquare X} {o : L}
++    {dual : Module.Basis J ℝ (StrongDual ℝ X)} {basis : Module.Basis J ℝ F}
++    {rates : MixedInverseRates} {N : ℕ} :
++    let phase := chargedPhaseRegister (site:=site) (src ∘ key) other
++    let wave := chargedWaveRegister r d later
++    let T := site.withMaterialPhases phase wave
++    ∀ P : MaterialWordPatch T j o F q,
++      P.Measured dual basis rates N (sampledPrimaryLabel a - sampledPrimaryLabel b) →
++      P.samples = ∅ := by
++  intro phase wave T P paid
++  have phases : phase (Sum.inl a.val) = phase (Sum.inl b.val) := by
++    simp [phase,chargedPhaseRegister,a.isLt,b.isLt,same]
++  have waves : wave (Sum.inl a.val) = wave (Sum.inl b.val) := by
++    simp [wave,chargedWaveRegister,a.isLt,b.isLt]
++  have localEq : T.phase o (Sum.inl a.val) = T.phase o (Sum.inl b.val) :=
++    congrArg (fun f : M → ℝ => f ∘ ((site.chart o).symm : X → M)) phases
++  have localWave : T.wavelength o (Sum.inl a.val) = T.wavelength o (Sum.inl b.val) := waves
++  apply Set.eq_empty_iff_forall_notMem.mpr
++  intro y hy
++  apply registered_difference_measured_ne (Sum.inl a.val) (Sum.inl b.val) paid y hy
++  rw [localEq,localWave]
++
++#print axioms registered_charged_difference_empty
++
++/-- The repeated-key obstruction is present for every choice of the
++back map when the initial alphabet is nonempty. -/
++theorem registered_mirror_repeated_key (U : Weight) (nonempty : 0 < U.weight.count)
++    (key : Fin (registeredMirrorWeight U).weight.count → Fin U.weight.count) :
++    ∃ a b, a ≠ b ∧ key a = key b := by
++  have size : (registeredMirrorWeight U).weight.count = U.weight.count + U.weight.count :=
++    (registered_joined_position_layout (registeredMirrorPair U)).1
++  by_contra absent
++  have injective : Function.Injective key := by
++    intro a b eq
++    by_contra ne
++    exact absent ⟨a,b,ne,eq⟩
++  have bound := Fintype.card_le_of_injective key injective
++  rw [Fintype.card_fin,Fintype.card_fin,size] at bound
++  omega
++
++#print axioms registered_mirror_repeated_key
++
++end RegisteredMirrorDuplicatedKeys
++
++section RegisteredQuadraticDifference
++open CriticalEmbedding.Convergence CriticalEmbedding.Endpoint CriticalEmbedding.Installation
++open scoped Classical BigOperators
++set_option maxHeartbeats 42000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- The ordered cosine and sine entries in the product-to-sum formula
++at a difference of two letters, before the forcing sign is applied. -/
++def registeredDifferenceCos {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
++    (x y : Y × Y) : ℝ := (inner ℝ x.1 y.1 + inner ℝ x.2 y.2)/2
++
++def registeredDifferenceSin {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
++    (x y : Y × Y) : ℝ := (inner ℝ x.2 y.1 - inner ℝ x.1 y.2)/2
++
++private theorem registered_difference_entries (W : Weight) (named : W.label = sampledPrimaryLabel)
++    (i j : Fin W.weight.count) (ne : i ≠ j) :
++    let m := W.label i - W.label j
++    m (Sum.inl i.val) = 1 ∧ m (Sum.inl j.val) = -1 := by
++  intro m
++  have distinct : i.val ≠ j.val := fun h => ne (Fin.ext h)
++  simp [m,named,sampledPrimaryLabel,Finsupp.single_apply,distinct,Ne.symm distinct]
++
++/-- Only the indicated pair has this difference. No sum of two
++unsigned letters, even allowing the zero slot, can have this label. -/
++theorem registered_difference_unique (W : Weight) (named : W.label = sampledPrimaryLabel)
++    (i j : Fin W.weight.count) (ne : i ≠ j) (φ : Letter → X → ℝ) (ω : Letter → ℝ) :
++    let m := W.label i - W.label j
++    let k := (W.carriers φ ω).slotLabel
++    ∀ s t, (k s - k t = m ↔ s = some i ∧ t = some j) ∧ k s + k t ≠ m := by
++  intro m k
++  have coord (s : Option (Fin W.weight.count)) (a : Fin W.weight.count) :
++      k s (Sum.inl a.val) = if s = some a then 1 else 0 := by
++    cases s with
++    | none =>
++      change (0:ℤ) = _
++      simp
++    | some b =>
++      change W.label b (Sum.inl a.val) = _
++      by_cases h : b = a
++      · subst b
++        simp [named,sampledPrimaryLabel]
++      have d : b.val ≠ a.val := fun e => h (Fin.ext e)
++      simp [named,sampledPrimaryLabel,Finsupp.single_apply,h,d,Ne.symm d]
++  have nn (s) (a : Fin W.weight.count) : 0 ≤ k s (Sum.inl a.val) := by
++    rw [coord]
++    split <;> norm_num
++  have first : m (Sum.inl i.val) = 1 := (registered_difference_entries W named i j ne).1
++  have last : m (Sum.inl j.val) = -1 := (registered_difference_entries W named i j ne).2
++  intro s t
++  refine ⟨⟨?_,?_⟩,?_⟩
++  · intro eq
++    constructor
++    · by_contra h
++      have x := DFunLike.congr_fun eq (Sum.inl i.val)
++      rw [Finsupp.sub_apply,first,coord s i,if_neg h] at x
++      linarith only [x,nn t i]
++    by_contra h
++    have x := DFunLike.congr_fun eq (Sum.inl j.val)
++    rw [Finsupp.sub_apply,last,coord t j,if_neg h] at x
++    linarith only [x,nn s j]
++  · rintro ⟨rfl,rfl⟩
++    rfl
++  intro eq
++  have x := DFunLike.congr_fun eq (Sum.inl j.val)
++  rw [Finsupp.add_apply,last] at x
++  linarith only [x,nn s j,nn t j]
++
++#print axioms registered_difference_unique
++
++/-- At the signed difference there is exactly one ordered contribution
++to the negative quadratic Gram. The field may have a nonzero mean. -/
++theorem registered_difference_raw (T : Site) (W V Z : Weight)
++    (named : W.label = sampledPrimaryLabel) (i j : Fin W.weight.count) (ne : i ≠ j)
++    (o : L) (z u v : X) :
++    let m := W.label i - W.label j
++    let f := T.forcing W V Z 0 o u v z
++    let slot := W.observedSlot (T.phase o) (T.wavelength o) (T.chart o) z
++    f.1 m = -registeredDifferenceCos (slot u i) (slot v j) ∧
++    f.2 m = -registeredDifferenceSin (slot u i) (slot v j) := by
++  classical
++  intro m f slot
++  let K := W.carriers (T.phase o) (T.wavelength o)
++  let P := WeightCarrierTable.integer W.weight W.label (T.phase o) (T.wavelength o)
++  let x := realVelocityCoefficients P (T.chart o) z u
++  let y := realVelocityCoefficients P (T.chart o) z v
++  let G := physicalGramCoefficients K K (T.chart o) z u v
++  have uniq := registered_difference_unique W named i j ne (T.phase o) (T.wavelength o)
++  have avoid (s t) : K.slotLabel s + K.slotLabel t ≠ m := (uniq s t).2
++  have keep (F : Option (Fin W.weight.count) → Option (Fin W.weight.count) → ℝ) :
++      (∑ s, ∑ t, if K.slotLabel s - K.slotLabel t = m then F s t else 0) =
++        F (some i) (some j) := by
++    rw [Finset.sum_eq_single (some i)]
++    · rw [Finset.sum_eq_single (some j)]
++      · exact if_pos ((uniq _ _).1.mpr ⟨rfl,rfl⟩)
++      · intro t _ miss
++        exact if_neg fun eq => miss (((uniq _ _).1.mp eq).2)
++      exact fun h => (h (Finset.mem_univ _)).elim
++    · intro s _ miss
++      apply Finset.sum_eq_zero
++      intro t _
++      exact if_neg fun eq => miss (((uniq _ _).1.mp eq).1)
++    exact fun h => (h (Finset.mem_univ _)).elim
++  change (-G).1 m = -registeredDifferenceCos (x (some i)) (y (some j)) ∧
++    (-G).2 m = -registeredDifferenceSin (x (some i)) (y (some j))
++  simp only [Prod.fst_neg,Prod.snd_neg,Finsupp.neg_apply,neg_inj]
++  constructor <;>
++    simp only [G,physicalGramCoefficients,trigGramCoefficients,Prod.fst_sum,Prod.snd_sum,
++      Finsupp.finsetSum_apply,Finsupp.add_apply,Finsupp.single_apply] <;>
++    simp only [Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,
++      Sum.elim_inl,Sum.elim_inr,Prod.fst_zero,Prod.snd_zero,inner_zero_left,inner_zero_right,
++      avoid,if_false,sub_zero,zero_div,ite_self,add_zero,zero_add,Finset.sum_const_zero]
++  · exact keep (fun s t => registeredDifferenceCos (x s) (y t))
++  · exact keep (fun s t => registeredDifferenceSin (x s) (y t))
++
++#print axioms registered_difference_raw
++
++/-- Folding adds the two cosine entries and subtracts the reversed sine
++entry. The second sign includes the factor -I in foldedIntegerSource. -/
++theorem registered_difference_source (T : Site) (W V Z : Weight)
++    (named : W.label = sampledPrimaryLabel) (i j : Fin W.weight.count) (ne : i ≠ j)
++    (o : L) (z u v : X) :
++    let m := W.label i - W.label j
++    let f := T.forcing W V Z 0 o u v z
++    let slot := W.observedSlot (T.phase o) (T.wavelength o) (T.chart o) z
++    (foldedIntegerSource f m).re =
++      -(registeredDifferenceCos (slot u i) (slot v j) + registeredDifferenceCos (slot u j) (slot v i)) ∧
++    (foldedIntegerSource f m).im =
++      registeredDifferenceSin (slot u i) (slot v j) - registeredDifferenceSin (slot u j) (slot v i) := by
++  intro m f slot
++  obtain ⟨c,s⟩ := registered_difference_raw T W V Z named i j ne o z u v
++  obtain ⟨cr,sr⟩ := registered_difference_raw T W V Z named j i (Ne.symm ne) o z u v
++  dsimp only [foldedIntegerSource,f,m]
++  rw [neg_sub,c,s,cr,sr]
++  constructor <;> simp [Complex.mul_re,Complex.mul_im,slot] <;> ring
++
++#print axioms registered_difference_source
++
++/-- The precise criterion for a detected signed difference at order
++two. Only its two letters have to be in the palette. No assumption
++on unrelated entries of the forcing table is needed. -/
++theorem registered_difference_selected_iff (T : Site) (W V Z : Weight)
++    (named : W.label = sampledPrimaryLabel) (i j : Fin W.weight.count) (ne : i ≠ j)
++    (o : L) (P : Finset Letter) (O : Set X) :
++    let m := W.label i - W.label j
++    let f := T.forcing W V Z 0 o
++    let slot := W.observedSlot (T.phase o) (T.wavelength o) (T.chart o)
++    (∃! a, a ∈ selectedReturnWordSet P 2 O f ∧ (m = a ∨ m = -a)) ↔
++    Sum.inl i.val ∈ P ∧ Sum.inl j.val ∈ P ∧ ∃ z ∈ O, ∃ u v : X,
++      registeredDifferenceCos (slot z u i) (slot z v j) + registeredDifferenceCos (slot z u j) (slot z v i) ≠ 0 ∨
++      registeredDifferenceSin (slot z u i) (slot z v j) - registeredDifferenceSin (slot z u j) (slot z v i) ≠ 0 := by
++  classical
++  intro m f slot
++  have read (z u v : X) :
++      foldedIntegerSource (f u v z) m ≠ 0 ↔
++      registeredDifferenceCos (slot z u i) (slot z v j) + registeredDifferenceCos (slot z u j) (slot z v i) ≠ 0 ∨
++      registeredDifferenceSin (slot z u i) (slot z v j) - registeredDifferenceSin (slot z u j) (slot z v i) ≠ 0 := by
++    obtain ⟨realPart,imagPart⟩ := registered_difference_source T W V Z named i j ne o z u v
++    constructor
++    · intro live
++      by_contra h
++      apply live
++      apply Complex.ext
++      · exact realPart.trans (neg_eq_zero.mpr (not_not.mp fun bad => h (Or.inl bad)))
++      exact imagPart.trans (not_not.mp fun bad => h (Or.inr bad))
++    intro live dead
++    rcases live with h | h
++    · exact h (neg_eq_zero.mp (realPart.symm.trans (congrArg Complex.re dead)))
++    exact h (imagPart.symm.trans (congrArg Complex.im dead))
++  have first : m (Sum.inl i.val) = 1 := (registered_difference_entries W named i j ne).1
++  have last : m (Sum.inl j.val) = -1 := (registered_difference_entries W named i j ne).2
++  constructor
++  · rintro ⟨a,⟨ha,sign⟩,_⟩
++    obtain ⟨_,sub,_,z,hz,u,v,seen⟩ := selectedReturnWordSet_spec ha
++    have keep (l : Letter) (nz : m l ≠ 0) : l ∈ P := by
++      apply sub
++      apply Finsupp.mem_support_iff.mpr
++      intro h
++      apply nz
++      rcases sign with eq | eq
++      · rw [eq,h]
++      rw [eq,Finsupp.neg_apply,h,neg_zero]
++    refine ⟨keep _ (by rw [first]; norm_num),keep _ (by rw [last]; norm_num),
++      z,hz,u,v,(read z u v).mp ?_⟩
++    rcases sign with eq | eq
++    · rw [eq]
++      exact seen
++    have back : a = -m := by rw [eq,neg_neg]
++    rw [back,foldedIntegerSource_neg] at seen
++    exact fun vanish => seen (by rw [vanish,map_zero])
++  rintro ⟨pi,pj,z,hz,u,v,active⟩
++  have letter (s : Fin W.weight.count) (hs : Sum.inl s.val ∈ P) : W.label s ∈ integerPrimaryWords P 1 :=
++    integerPrimaryWords_of_letter ((mem_integerPrimaryLetters _ _).2
++      (Or.inr ⟨_,hs,Or.inl (by rw [named] <;> rfl)⟩))
++  have word : m ∈ integerPrimaryWords P 2 := integerPrimaryWords_sub (letter i pi) (letter j pj)
++  have nz : m ≠ 0 := by
++    intro h
++    rw [h,Finsupp.zero_apply] at first
++    exact zero_ne_one first
++  apply orientIntegerRows_complete
++  apply Finset.mem_filter.mpr
++  exact ⟨word,nz,(z,u,v),hz,(foldedIntegerSource_ne_zero_iff _ _).mp ((read z u v).mpr active)⟩
++
++#print axioms registered_difference_selected_iff
++
++end RegisteredQuadraticDifference
++
++section RegisteredTiltLabels
++set_option maxHeartbeats 36000000
++
++def registeredTiltSlot (U : Weight) (a b : ℝ) (t : Fin 2) (i : Fin U.weight.count) :
++    Fin (registeredTiltWeight U a b).weight.count :=
++  Fintype.equivFin (Σ r : Fin 2, Fin (registeredTiltPair U a b r).weight.count) ⟨t,i⟩
++
++def registeredTiltKey (U : Weight) (a b : ℝ) :
++    Fin (registeredTiltWeight U a b).weight.count → Fin U.weight.count :=
++  fun k => ((Fintype.equivFin
++    (Σ r : Fin 2, Fin (registeredTiltPair U a b r).weight.count)).symm k).2
++
++theorem registered_tilt_slot_key (U : Weight) (a b : ℝ) (t : Fin 2) (i : Fin U.weight.count) :
++    registeredTiltKey U a b (registeredTiltSlot U a b t i) = i := by
++  unfold registeredTiltKey registeredTiltSlot
++  rw [Equiv.symm_apply_apply]
++
++theorem registered_tilt_slot_ne (U : Weight) (a b : ℝ) (i : Fin U.weight.count) :
++    registeredTiltSlot U a b 0 i ≠ registeredTiltSlot U a b 1 i := by
++  let I := Σ r : Fin 2, Fin (registeredTiltPair U a b r).weight.count
++  intro same
++  have bad : (0:Fin 2) = 1 := congrArg (fun x : I => x.1) ((Fintype.equivFin I).injective same)
++  exact zero_ne_one bad
++
++#print axioms registered_tilt_slot_key
++#print axioms registered_tilt_slot_ne
++
++theorem registered_tilt_slot_position (U : Weight) (a b : ℝ) (t : Fin 2) (i : Fin U.weight.count) :
++    let W := registeredTiltWeight U a b
++    let k := registeredTiltSlot U a b t i
++    let c := if t = 0 then a else b
++    W.weight.realField k = c • U.weight.realField i ∧
++      W.weight.imagField k = c • U.weight.imagField i := by
++
++  intro W k c
++  let D := registeredTiltPair U a b
++  let I := Σ r : Fin 2, Fin (D r).weight.count
++  let p : I := ⟨t,i⟩
++  let realAt := fun q : I => (D q.1).weight.realField q.2
++  let imagAt := fun q : I => (D q.1).weight.imagField q.2
++  change realAt ((Fintype.equivFin I).symm (Fintype.equivFin I p)) = realAt p ∧
++    imagAt ((Fintype.equivFin I).symm (Fintype.equivFin I p)) = imagAt p
++  rw [Equiv.symm_apply_apply]
++  exact ⟨rfl,rfl⟩
++
++#print axioms registered_tilt_slot_position
++
++theorem registered_tilt_slot_velocity (U : Weight) (named : U.label = sampledPrimaryLabel)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (a b : ℝ) (t : Fin 2) (i : Fin U.weight.count)
++    (T B : Site)
++    (o : L) (e : OpenPartialHomeomorph M X) (z u : X) :
++    let W := registeredTiltWeight U a b
++    let k := registeredTiltSlot U a b t i
++    let c := if t = 0 then a else b
++    T.phase o (Sum.inl k.val) z = B.phase o (Sum.inl i.val) z →
++    T.wavelength o (Sum.inl k.val) = B.wavelength o (Sum.inl i.val) →
++    W.observedSlot (T.phase o) (T.wavelength o) e z u k =
++      c • U.observedSlot (B.phase o) (B.wavelength o) e z u i := by
++  intro W k c phase freq
++  let A := U.rescaledModes (fun _ => c)
++  obtain ⟨re,im⟩ := registered_tilt_slot_position U a b t i
++
++  have eqR : W.weight.realField k = A.weight.realField i := re
++  have eqI : W.weight.imagField k = A.weight.imagField i := im
++  have label : W.label k = Finsupp.single (Sum.inl k.val) 1 := rfl
++  have base : A.label i = Finsupp.single (Sum.inl i.val) 1 :=
++    congrFun named i
++  let top := WeightCarrierTable.integer W.weight W.label (T.phase o) (T.wavelength o)
++  let low := WeightCarrierTable.integer A.weight A.label (B.phase o) (B.wavelength o)
++  have carrier : top.phase k z = low.phase i z := by
++    change materialIntegerPhase (W.label k) (T.phase o) (T.wavelength o) z =
++      materialIntegerPhase (A.label i) (B.phase o) (B.wavelength o) z
++    rw [label,base]
++    have support (j : ℕ) : (Finsupp.single (Sum.inl j : Letter) (1:ℤ)).support = {Sum.inl j} :=
++      by simp
++    simp only [materialIntegerPhase,Finsupp.prod,support,Finset.prod_singleton,phase,freq,Finsupp.single_eq_same]
++  refine Eq.trans ?_ (U.rescaledModes_slot (fun _ => c) smooth (B.phase o) (B.wavelength o) e z u i)
++  change realVelocityCoefficients top e z u (some k) = realVelocityCoefficients low e z u (some i)
++  simp only [realVelocityCoefficients,weightFourierVelocity,weightPhaseSlot,weightRealSlot,weightImagSlot,
++    carrier,eqR,eqI]
++
++#print axioms registered_tilt_slot_velocity
++
++/-- Detect the original difference word on a true observation cell.
++The diagonal read of either component is enough. -/
++theorem registered_tilt_difference (U : Weight) (named : U.label = sampledPrimaryLabel)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (a b : ℝ) (i : Fin U.weight.count) (T B : Site) (o : L) (z u : X) :
++
++    let W := registeredTiltWeight U a b
++    let k := fun t => registeredTiltSlot U a b t i
++    let m := W.label (k 0) - W.label (k 1)
++    let x := U.observedSlot (B.phase o) (B.wavelength o) (T.chart o) z u i
++    (∀ t, T.phase o (Sum.inl (k t).val) z = B.phase o (Sum.inl i.val) z ∧
++      T.wavelength o (Sum.inl (k t).val) = B.wavelength o (Sum.inl i.val)) →
++    let f := T.forcing W W W 0 o u u z
++    (foldedIntegerSource f m).re = -(a*b)*(‖x.1‖^2+‖x.2‖^2) ∧
++    (foldedIntegerSource f m).im = 0 := by
++  intro W k m x same f
++  let row := W.observedSlot (T.phase o) (T.wavelength o) (T.chart o) z u
++  have atRow (t) : row (k t) = (if t = 0 then a else b) • x :=
++    registered_tilt_slot_velocity U named smooth a b t i T B o (T.chart o) z u
++      (same t).1 (same t).2
++  have left : row (k 0) = a • x := by simpa using atRow 0
++  have right : row (k 1) = b • x := by simpa using atRow 1
++  obtain ⟨c,s⟩ := registered_difference_source T W W W rfl (k 0) (k 1)
++    (registered_tilt_slot_ne U a b i) o z u u
++  constructor
++  · refine c.trans ?_
++    change -(registeredDifferenceCos (row (k 0)) (row (k 1)) +
++      registeredDifferenceCos (row (k 1)) (row (k 0))) = _
++    rw [left,right]
++    simp only [registeredDifferenceCos,Prod.smul_fst,Prod.smul_snd,real_inner_smul_left,
++      real_inner_smul_right,real_inner_self_eq_norm_sq]
++    ring
++  refine s.trans ?_
++  change registeredDifferenceSin (row (k 0)) (row (k 1)) -
++    registeredDifferenceSin (row (k 1)) (row (k 0)) = _
++  rw [left,right]
++  simp only [registeredDifferenceSin,Prod.smul_fst,Prod.smul_snd,real_inner_smul_left,real_inner_smul_right]
++  ring
++
++#print axioms registered_tilt_difference
++
++
++/-- The orientation is chosen by the actual grid. If the old slot has
++positive energy and the physical amplitude is strictly below one, then
++the selected difference or its negative cannot be paid on any nonempty
++sample set with the shared phase. -/
++theorem registered_tilt_active_difference
++    {J F : Type*} [Fintype J] [DecidableEq J] [Nonempty J]
++    [NormedAddCommGroup F] [NormedSpace ℝ F] {q : ℕ}
++    (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (U : Weight) (named : U.label = sampledPrimaryLabel)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (a b : ℝ) (unit : a^2+b^2 = 1) (low : |a+b| < 1)
++    (i : Fin U.weight.count) (T B : Site) (o : L) (z u : X)
++    (palette : Finset Letter) (O : Set X) (hz : z ∈ O) :
++    let W := registeredTiltWeight U a b
++    let k := fun t => registeredTiltSlot U a b t i
++    let m := W.label (k 0) - W.label (k 1)
++    let x := U.observedSlot (B.phase o) (B.wavelength o) (T.chart o) z u i
++    (∀ t, T.phase o (Sum.inl (k t).val) = B.phase o (Sum.inl i.val) ∧
++      T.wavelength o (Sum.inl (k t).val) = B.wavelength o (Sum.inl i.val)) →
++    (∀ t, Sum.inl (k t).val ∈ palette) →
++    0 < ‖x.1‖^2+‖x.2‖^2 →
++
++    (∃! l, l ∈ selectedReturnWordSet palette 2 O (T.forcing W W W 0 o) ∧ (m = l ∨ m = -l)) ∧
++    ∀ (l : Letter →₀ ℤ), m = l ∨ m = -l →
++      ∀ (rates : MixedInverseRates) (N : ℕ) (P : MaterialWordPatch T j o F q),
++        P.Measured dual basis rates N l → P.samples = ∅ := by
++  intro W k m x same active positive
++  have clash (r s : Fin 2) (rates : MixedInverseRates) (N : ℕ) (P : MaterialWordPatch T j o F q)
++      (paid : P.Measured dual basis rates N (W.label (k r) - W.label (k s))) :
++      P.samples = ∅ := by
++    apply Set.eq_empty_iff_forall_notMem.mpr
++    intro y hy
++    apply registered_difference_measured_ne (Sum.inl (k r).val) (Sum.inl (k s).val) paid y hy
++    rw [(same r).1,(same r).2,(same s).1,(same s).2]
++  constructor
++  · have ne := registered_tilt_slot_ne U a b i
++    apply (registered_difference_selected_iff T W W W rfl (k 0) (k 1) ne o palette O).mpr
++    refine ⟨active 0,active 1,z,hz,u,u,Or.inl ?_⟩
++    have neg : a*b < 0 := by
++      have bound := (sq_lt_sq₀ (abs_nonneg (a+b)) zero_le_one).mpr low
++      rw [sq_abs] at bound
++      nlinarith only [unit,bound]
++    have heat := (registered_tilt_difference U named smooth a b i T B o z u
++      (fun t => ⟨congrFun (same t).1 z,(same t).2⟩)).1
++    have read := (registered_difference_source T W W W rfl (k 0) (k 1) ne o z u u).1
++
++    have strict := mul_pos (neg_pos.mpr neg) positive
++    intro vanish
++    have posRead := lt_of_lt_of_eq strict (read.symm.trans heat).symm
++    rw [vanish,neg_zero] at posRead
++    exact (lt_irrefl _ posRead)
++  intro l label rates N P paid
++  rcases label with h | h
++  · rw [← h] at paid
++    exact clash 0 1 rates N P paid
++  have rev : l = W.label (k 1) - W.label (k 0) := by
++    calc
++      _ = -m := by rw [h,neg_neg]
++      _ = _ := neg_sub _ _
++  rw [rev] at paid
++  exact clash 1 0 rates N P paid
++
++#print axioms registered_tilt_active_difference
++
++end RegisteredTiltLabels
++
++section RegisteredTiltOccupation
++open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence CriticalEmbedding.Installation
++open scoped Classical
++set_option maxHeartbeats 36000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- A positive observed Gram forces a nonzero slot on the actual chart.
++The mean slot vanishes by the global zero-mean identity. No separation
++of the remaining integer labels is required. -/
++theorem registered_gram_positive_slot (U : Weight) (zero : U.weight.mean = 0)
++    (φ : Letter → X → ℝ) (ω : Letter → ℝ) (e : OpenPartialHomeomorph M X)
++    (z u : X) (positive : 0 < U.observedGram U φ ω e z u u) :
++    ∃ i : Fin U.weight.count,
++      let x := U.observedSlot φ ω e z u i
++      0 < ‖x.1‖^2 + ‖x.2‖^2 := by
++  by_contra absent
++  let carrier := WeightCarrierTable.integer U.weight U.label φ ω
++  have vanish (s : Option (Fin U.weight.count)) :
++      realVelocityCoefficients carrier e z u s = 0 := by
++    cases s with
++    | none => exact realVelocityCoefficients_none_of_zero_mean carrier zero e z u
++    | some i =>
++      let x := U.observedSlot φ ω e z u i
++      change x = 0
++      apply Prod.ext
++      · change x.1 = 0
++        by_contra h
++        exact absent ⟨i,add_pos_of_pos_of_nonneg (pow_pos (norm_pos_iff.mpr h) 2) (sq_nonneg _)⟩
++      · change x.2 = 0
++        by_contra h
++        exact absent ⟨i,add_pos_of_nonneg_of_pos (sq_nonneg _) (pow_pos (norm_pos_iff.mpr h) 2)⟩
++  apply positive.ne'
++  exact (physicalGram_zero_of_no_resonance (U.carriers φ ω) (U.carriers φ ω) e z u u 0
++    (fun s _ active _ => (active (vanish s)).elim)).1
++
++#print axioms registered_gram_positive_slot
++
++/-- The same material point is in both closed mode supports. Transport
++the two position fields before making any phase comparison. -/
++theorem registered_tilt_slot_hit (U : Weight) (a b : ℝ) (unit : a^2+b^2 = 1) (low : |a+b| < 1)
++    (i : Fin U.weight.count) (T B : Site) (o : L) (z u : X) :
++    let W := registeredTiltWeight U a b
++    let k := fun t => registeredTiltSlot U a b t i
++    let x := U.observedSlot (B.phase o) (B.wavelength o) (T.chart o) z u i
++    0 < ‖x.1‖^2 + ‖x.2‖^2 →
++    ∀ t, (T.chart o).symm z ∈
++      tsupport (W.weight.realField (k t)) ∪ tsupport (W.weight.imagField (k t)) := by
++  intro W k x positive
++  have old : (T.chart o).symm z ∈
++      tsupport (U.weight.realField i) ∪ tsupport (U.weight.imagField i) := by
++    by_contra off
++    have dead : x = 0 := realVelocityCoefficients_zero_off_support
++      (WeightCarrierTable.integer U.weight U.label (B.phase o) (B.wavelength o)) (T.chart o) z u i off
++    simp [dead] at positive
++  have neg : a*b < 0 := by
++    have bound := (sq_lt_sq₀ (abs_nonneg (a+b)) zero_le_one).mpr low
++    rw [sq_abs] at bound
++    nlinarith only [unit,bound]
++  intro t
++  let c := if t = 0 then a else b
++  have hc : c ≠ 0 := by
++    dsimp only [c]
++    split
++    · exact fun h => neg.ne (by rw [h,zero_mul])
++    · exact fun h => neg.ne (by rw [h,mul_zero])
++  let A := U.rescaledModes (fun _ => c)
++  obtain ⟨re,im⟩ := registered_tilt_slot_position U a b t i
++  have eqR : W.weight.realField (k t) = A.weight.realField i := re
++  have eqI : W.weight.imagField (k t) = A.weight.imagField i := im
++  obtain ⟨r,s⟩ := U.rescaledModes_support_eq (fun _ => c) i hc
++  have reSupport : tsupport (W.weight.realField (k t)) = tsupport (U.weight.realField i) :=
++    (congrArg tsupport eqR).trans r
++  have imSupport : tsupport (W.weight.imagField (k t)) = tsupport (U.weight.imagField i) :=
++    (congrArg tsupport eqI).trans s
++  rw [reSupport,imSupport]
++  exact old
++
++#print axioms registered_tilt_slot_hit
++
++/-- Both letters really occur in the same physical room. -/
++theorem registered_tilt_occupied (U : Weight) (a b : ℝ) (unit : a^2+b^2 = 1) (low : |a+b| < 1)
++    (i : Fin U.weight.count) (T B : Site) (o : L) (z u : X) (room : Set M)
++    (here : (T.chart o).symm z ∈ room) :
++    let W := registeredTiltWeight U a b
++    let k := fun t => registeredTiltSlot U a b t i
++    let x := U.observedSlot (B.phase o) (B.wavelength o) (T.chart o) z u i
++    0 < ‖x.1‖^2 + ‖x.2‖^2 →
++    ∀ t, Sum.inl (k t).val ∈ occupiedFeedbackPalette W W W 0 room := by
++  intro W k x positive t
++  have hit := registered_tilt_slot_hit U a b unit low i T B o z u positive t
++  have live : k t ∈ W.occupiedModes room :=
++    Finset.mem_filter.mpr ⟨Finset.mem_univ _,(T.chart o).symm z,here,hit⟩
++  have named : Sum.inl (k t).val ∈ (W.label (k t)).support := by
++    apply Finsupp.mem_support_iff.mpr
++    change Finsupp.single (Sum.inl (k t).val : Letter) (1:ℤ) (Sum.inl (k t).val) ≠ 0
++    rw [Finsupp.single_eq_same]
++    exact one_ne_zero
++  have used : Sum.inl (k t).val ∈ W.occupiedLetters room :=
++    Finset.mem_biUnion.mpr ⟨k t,live,named⟩
++  exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl used)))
++
++#print axioms registered_tilt_occupied
++
++/-- A single witness in the observed cell places both true primary
++letters in that cell's palette for any cover of the installed table. -/
++theorem registered_tilt_cell_palette (U : Weight) (a b : ℝ) (unit : a^2+b^2 = 1) (low : |a+b| < 1)
++    (i : Fin U.weight.count) (T B : Site) (o : L) (z u : X)
++    (cover : MixedPrimaryCover T (registeredTiltWeight U a b)) (O : Set X) (hz : z ∈ O) :
++    let W := registeredTiltWeight U a b
++    let k := fun t => registeredTiltSlot U a b t i
++    let x := U.observedSlot (B.phase o) (B.wavelength o) (T.chart o) z u i
++    0 < ‖x.1‖^2 + ‖x.2‖^2 →
++    ∀ t, Sum.inl (k t).val ∈ fourierCellPrimaryPalette T W cover o O := by
++  intro W k x positive t
++  have hit := registered_tilt_slot_hit U a b unit low i T B o z u positive t
++  have body := hit.elim (fun h => cover.realBody (k t) h) (fun h => cover.imagBody (k t) h)
++  have key : cover.primary (k t) = Sum.inl (k t).val := by
++    by_contra other
++    have label : (registeredTiltWeight U a b).label (k t) = Finsupp.single (Sum.inl (k t).val) 1 := rfl
++    have tag : (registeredTiltWeight U a b).label (k t) (Sum.inl (k t).val) = 1 := by
++      rw [label,Finsupp.single_eq_same]
++    rcases cover.label (k t) with h | h <;>
++      rw [h,Finsupp.single_eq_of_ne (Ne.symm other)] at tag <;> norm_num at tag
++  exact Finset.mem_image.mpr ⟨k t,Finset.mem_filter.mpr ⟨Finset.mem_univ _,z,hz,body⟩,key⟩
++
++#print axioms registered_tilt_cell_palette
++
++end RegisteredTiltOccupation
++
++section RegisteredTiltCell
++
++set_option maxHeartbeats 34000000
++
++/-- Exact occurrence on the cell of a positive diagonal reading. The
++selected orientation is returned, so the test applies to the actual
++word request independently of the choice of orientation. -/
++theorem registered_tilt_cell_singular
++    {J F : Type*} [Fintype J] [DecidableEq J] [Nonempty J]
++    [NormedAddCommGroup F] [NormedSpace ℝ F] {q : ℕ}
++    (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (U : Weight) (zero : U.weight.mean = 0) (named : U.label = sampledPrimaryLabel)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (a b : ℝ) (unit : a^2+b^2 = 1) (low : |a+b| < 1)
++    (site : Site) (src : Fin U.weight.count → FixedGaussianMaterial site)
++    (d : ℝ) (other : Letter → M → ℝ) (later : Letter → ℝ)
++    (o : L) (z u : X) (O : Set X) (hz : z ∈ O) :
++    let W := registeredTiltWeight U a b
++    let key := registeredTiltKey U a b
++    let B := site.withMaterialPhases (chargedPhaseRegister src other)
++      (chargedWaveRegister U.weight.count d later)
++    let T := site.withMaterialPhases (chargedPhaseRegister (site:=site) (src ∘ key) other)
++      (chargedWaveRegister W.weight.count d later)
++    0 < U.observedGram U (B.phase o) (B.wavelength o) (site.chart o) z u u →
++    ∀ (cover : MixedPrimaryCover T W) (Q : Set X), z ∈ Q →
++    ∃ l ∈ selectedReturnWordSet (fourierCellPrimaryPalette T W cover o Q) 2 O (T.forcing W W W 0 o),
++      (∃ i : Fin U.weight.count,
++        let m := W.label (registeredTiltSlot U a b 0 i) - W.label (registeredTiltSlot U a b 1 i)
++        m = l ∨ m = -l) ∧
++      ∀ (rates : MixedInverseRates) (N : ℕ) (P : MaterialWordPatch T j o F q),
++        P.Measured dual basis rates N l → P.samples = ∅ := by
++  intro W key B T positive cover Q seen
++  obtain ⟨i,heat⟩ := registered_gram_positive_slot U zero (B.phase o) (B.wavelength o)
++    (site.chart o) z u positive
++  let k := fun t => registeredTiltSlot U a b t i
++  have same (t) : T.phase o (Sum.inl (k t).val) = B.phase o (Sum.inl i.val) ∧
++      T.wavelength o (Sum.inl (k t).val) = B.wavelength o (Sum.inl i.val) := by
++    have e : key (k t) = i := registered_tilt_slot_key U a b t i
++    have eq : chargedPhaseRegister (site:=site) (src ∘ key) other (Sum.inl (k t).val) =
++        chargedPhaseRegister src other (Sum.inl i.val) := by
++      simp [chargedPhaseRegister,(k t).isLt,i.isLt,e]
++    refine ⟨congrArg (fun f : M → ℝ => f ∘ ((site.chart o).symm : X → M)) eq,?_⟩
++    change chargedWaveRegister W.weight.count d later (Sum.inl (k t).val) =
++      chargedWaveRegister U.weight.count d later (Sum.inl i.val)
++    simp [chargedWaveRegister,(k t).isLt,i.isLt]
++  have used := registered_tilt_cell_palette U a b unit low i T B o z u cover Q seen heat
++  obtain ⟨⟨l,⟨active,sign⟩,_⟩,miss⟩ :=
++    registered_tilt_active_difference (q:=q) j dual basis U named smooth a b unit low i T B o z u
++      (fourierCellPrimaryPalette T W cover o Q) O hz same used heat
++  exact ⟨l,active,⟨i,sign⟩,miss l sign⟩
++
++#print axioms registered_tilt_cell_singular
++
++end RegisteredTiltCell
++
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
+diff --git a/CriticalEmbedding/Feedback/ActualTiltTests.lean b/CriticalEmbedding/Feedback/ActualTiltTests.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..4a154a2fefcc8911666f27e756328122c1824e68
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/ActualTiltTests.lean
+@@ -0,0 +1,369 @@
++import CriticalEmbedding.Feedback.ActualMirror
++
++noncomputable section
++
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++
++open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
++open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
++open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open scoped Classical ContDiff Topology BigOperators NNReal
++
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {M : Type*} [TopologicalSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++  [T2Space M] [CompactSpace M]
++
++open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open NewBatch01 NewBatch06 Correction.IntegerCarriers
++
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++
++open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
++local notation "Model" => CriticalEmbedding.E n
++local notation "Target" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,Model)
++set_option maxHeartbeats 7200000
++set_option synthInstance.maxHeartbeats 250000
++set_option maxRecDepth 12000
++
++open GaussianPrimary Metric
++open scoped MeasureTheory
++@[reducible] private local instance (priority := 2500) registeredActualTiltTestsRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++variable {L : Type*} [Fintype L] {h : ℕ}
++  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++
++local notation "Pos" => {s:ℝ // 0<s}
++local notation "X" => CriticalEmbedding.E n
++
++local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
++
++
++local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
++local notation "Letter" => (ℕ⊕ℕ)
++
++section RegisteredTiltFront
++open CriticalEmbedding.Installation CriticalEmbedding.Endpoint CriticalEmbedding.Correction.Phase1
++open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
++open GlobalEmbedding.Paper GlobalEmbedding.Offline Set
++set_option maxHeartbeats 42000000
++set_option backward.isDefEq.respectTransparency false
++
++/-- A directional measurement of the realized first forcing. Order
++zero includes every value reading. No chart direction is suppressed. -/
++structure RegisteredTiltProbe (T : Site) (N : ℕ) where
++  o : L
++  z : X
++  inside : z ∈ T.obs o
++  u : X
++  v : X
++  k : ℕ
++  order : k ≤ N
++  d : Fin k → X
++
++variable {N : ℕ}
++
++def registeredTiltJet (T : Site) (p : RegisteredTiltProbe T N) (f : X → ℝ) : ℝ :=
++  T.δ^p.k * (iteratedFDeriv ℝ p.k f p.z) p.d
++
++def registeredTiltG (T : Site) (U : Weight) (p : RegisteredTiltProbe T N) : ℝ :=
++  registeredTiltJet T p (fun y =>
++    U.observedGram U (T.phase p.o) (T.wavelength p.o) (T.chart p.o) y p.u p.v)
++
++def registeredTiltQ (T : Site) (U : Weight) (p : RegisteredTiltProbe T N) : ℝ :=
++  registeredTiltJet T p (chartBilinCoefficient (T.chart p.o)
++    (inducedMetric (I:=IM) U.weight.field) p.u p.v)
++
++def registeredTiltR (T : Site) (W V Z : Weight) (p : RegisteredTiltProbe T N) : ℝ :=
++  registeredTiltJet T p (fun y =>
++    let f := T.forcing W V Z 0 p.o p.u p.v y
++    trigRealize (materialIntegerAngle (T.phase p.o) (T.wavelength p.o) y) f - f.1 0)
++
++/-- Both the scalar and its derivatives use the actual finite Fourier
++forcing at the observation point. The phase array need not be smooth,
++since the realized and the diagonal readings are physical tensors. -/
++theorem registered_tilt_jet_eq (T : Site) (U : Weight) (zero : U.weight.mean = 0)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (named : U.label = sampledPrimaryLabel) (a b : ℝ) (unit : a^2+b^2 = 1)
++    (V Z : Weight) (p : RegisteredTiltProbe T N) :
++    registeredTiltR T (registeredTiltWeight U a b) V Z p =
++      registeredTiltG T U p - (a+b)^2 * registeredTiltQ T U p := by
++  let W := registeredTiltWeight U a b
++  let e := T.chart p.o
++  let φ := T.phase p.o
++  let ω := T.wavelength p.o
++  let metric := fun F : M → PacketTarget =>
++    chartBilinCoefficient e (inducedMetric (I:=IM) F) p.u p.v
++  let g := fun y => U.observedGram U φ ω e y p.u p.v
++  let h := metric U.weight.field
++  let read := fun (A : Weight) (y : X) =>
++    let f := T.forcing A V Z 0 p.o p.u p.v y
++    trigRealize (materialIntegerAngle φ ω y) f - f.1 0
++  have raw (y : X) : read U y = g y - h y := by
++    let k := U.carriers φ ω
++    let G := physicalGramCoefficients k k e y p.u p.v
++    let θ := materialIntegerAngle φ ω y
++    have ev : trigRealize θ G = h y := by
++      have full := physicalGramCoefficients_realize k k e y p.u p.v rfl
++      rw [weightFourierPairing_eq] at full
++      exact full
++    change trigRealize θ (-G) - (-G).1 0 = G.1 0 - h y
++    rw [map_neg,ev,Prod.fst_neg,Finsupp.neg_apply]
++    ring
++  have affine : read W = g - (a+b)^2 • h := by
++    funext y
++    have val : read W y = (a+b)^2 * read U y + (1-(a+b)^2)*g y :=
++      registered_tilt_nonconstant T U zero smooth named a b unit V Z p.o p.u p.v y
++    change read W y = g y - (a+b)^2 * h y
++    rw [val,raw]
++    ring
++  have atlas : e ∈ IsManifold.maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (T.atlas.smoothChart p.o) (T.center p.o) T.scale
++  have mem : p.z ∈ e.target :=
++    nativeOuterCutoff_support_in_chart (T.atlas.supportCutoff p.o) (T.center p.o) T.scale p.inside
++  have reg (F : M → PacketTarget) (sf : ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ F) :
++      ContDiffAt ℝ p.k (metric F) p.z :=
++    ((inducedMetric_chart_contDiffOn e atlas F sf p.u p.v).contDiffAt
++      (e.open_target.mem_nhds mem)).of_le (by simp)
++  have rh : ContDiffAt ℝ p.k h p.z :=
++    reg U.weight.field (U.weight.meanSmooth.add (contMDiff_finsetSum' (t:=Finset.univ)
++      (f:=U.weight.realField) (fun i _ => U.weight.realSmooth i)))
++  have rg : ContDiffAt ℝ p.k g p.z := by
++    let mode := fun i => (1/2:ℝ) • (metric (U.weight.realField i) + metric (U.weight.imagField i))
++    have eq : g = metric U.weight.mean + (fun y => ∑ i, mode i y) := by
++      funext y
++      have val := registered_observed_real_fields U named φ ω e y p.u p.v
++      simp only [registeredRealFieldGram,ContinuousLinearMap.sum_apply] at val
++      exact val
++    rw [eq]
++    refine (reg _ U.weight.meanSmooth).add ?_
++    apply ContDiffAt.sum
++    intro i _
++    exact ((reg _ (U.weight.realSmooth i)).add (reg _ (smooth i))).const_smul (1/2:ℝ)
++  change registeredTiltJet T p (read W) = registeredTiltJet T p g - (a+b)^2 * registeredTiltJet T p h
++  unfold registeredTiltJet
++  rw [affine,iteratedFDeriv_sub_apply rg (rh.const_smul ((a+b)^2)),
++    iteratedFDeriv_const_smul_apply' rh]
++  change T.δ^p.k * ((iteratedFDeriv ℝ p.k g p.z) p.d -
++    (a+b)^2 * (iteratedFDeriv ℝ p.k h p.z) p.d) =
++    T.δ^p.k * (iteratedFDeriv ℝ p.k g p.z) p.d -
++      (a+b)^2 * (T.δ^p.k * (iteratedFDeriv ℝ p.k h p.z) p.d)
++  ring
++
++#print axioms registered_tilt_jet_eq
++
++/-- Intersect a single scalar test with the prepaid interval [0,H].
++For a zero slope, a failed constant test gives the empty interval. -/
++def registeredTiltLo (g q fee : ℝ) : ℝ :=
++  max 0 (if 0 < q then (g-fee)/q else if q < 0 then (g+fee)/q
++    else if |g| ≤ fee then 0 else 1)
++
++def registeredTiltHi (H g q fee : ℝ) : ℝ :=
++  min H (if 0 < q then (g+fee)/q else if q < 0 then (g-fee)/q
++    else if |g| ≤ fee then H else 0)
++
++theorem registered_tilt_interval (H g q fee x : ℝ) :
++    x ∈ Set.Icc (registeredTiltLo g q fee) (registeredTiltHi H g q fee) ↔
++      x ∈ Set.Icc 0 H ∧ |g-x*q| ≤ fee := by
++  unfold registeredTiltLo registeredTiltHi
++  simp only [Set.mem_Icc,max_le_iff,le_min_iff]
++  rcases lt_trichotomy 0 q with pos | eq | neg
++  · rw [if_pos pos,if_pos pos,div_le_iff₀ pos,le_div_iff₀ pos,abs_le]
++    constructor
++    · rintro ⟨⟨nn,lo⟩,up,hi⟩
++      exact ⟨⟨nn,up⟩,by linarith only [hi],by linarith only [lo]⟩
++    rintro ⟨⟨nn,up⟩,lo,hi⟩
++    exact ⟨⟨nn,by linarith only [hi]⟩,up,by linarith only [lo]⟩
++  · subst q
++    simp only [lt_self_iff_false,if_false,mul_zero,sub_zero]
++    by_cases ok : |g| ≤ fee
++    · rw [if_pos ok,if_pos ok]
++      exact ⟨fun h => ⟨⟨h.1.1,h.2.1⟩,ok⟩,fun h => ⟨⟨h.1.1,h.1.1⟩,h.1.2,h.1.2⟩⟩
++    rw [if_neg ok,if_neg ok]
++    exact ⟨fun h => (not_le_of_gt (zero_lt_one : (0:ℝ)<1) (h.1.2.trans h.2.2)).elim,
++      fun h => (ok h.2).elim⟩
++  · rw [if_neg neg.not_gt,if_neg neg.not_gt,if_pos neg,if_pos neg,
++      div_le_iff_of_neg neg,le_div_iff_of_neg neg,abs_le]
++    constructor
++    · rintro ⟨⟨nn,lo⟩,up,hi⟩
++      exact ⟨⟨nn,up⟩,by linarith only [lo],by linarith only [hi]⟩
++    rintro ⟨⟨nn,up⟩,lo,hi⟩
++    exact ⟨⟨nn,by linarith only [lo]⟩,up,by linarith only [hi]⟩
++
++#print axioms registered_tilt_interval
++
++def registeredTiltChoice (U : Weight) (t : ℝ) : Weight :=
++  registeredTiltWeight U ((t + Real.sqrt (2-t^2))/2) ((t - Real.sqrt (2-t^2))/2)
++
++/-- The first restriction is paid on the chosen actual field. All
++later weights and all admitted directional measurements are quantified. -/
++def RegisteredTiltFeasible (T : Site) (U : Weight) (m : ℕ)
++    (fee : RegisteredTiltProbe T N → ℝ) (t : ℝ) : Prop :=
++  t ∈ Set.Icc (0:ℝ) 1 ∧
++  registeredTiltCharge T (registeredTiltChoice U t) m ≤ T.amplitude^(13/8:ℝ) ∧
++  ∀ (V Z : Weight) (p : RegisteredTiltProbe T N), |registeredTiltR T (registeredTiltChoice U t) V Z p| ≤ fee p
++
++/-- Exact intersection criterion for one common amplitude. The cap is
++included separately so an empty family of observations is allowed. -/
++theorem registered_tilt_feasible_iff (T : Site) (U : Weight) (zero : U.weight.mean = 0)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (named : U.label = sampledPrimaryLabel) (m : ℕ)
++    (fee : RegisteredTiltProbe T N → ℝ) (t : ℝ) :
++    let L₀ := registeredTiltLimit T U m
++    let lo := fun p : RegisteredTiltProbe T N => registeredTiltLo (registeredTiltG T U p) (registeredTiltQ T U p) (fee p)
++    let hi := fun p : RegisteredTiltProbe T N => registeredTiltHi (L₀^2) (registeredTiltG T U p) (registeredTiltQ T U p) (fee p)
++    RegisteredTiltFeasible T U m fee t ↔
++      t ∈ Set.Icc (0:ℝ) L₀ ∧ ∀ p, t^2 ∈ Set.Icc (lo p) (hi p) := by
++  intro L₀ lo hi
++  obtain ⟨lp,one,limit⟩ := registered_tilt_limit T U m
++  by_cases ok : t ∈ Set.Icc (0:ℝ) 1
++  · let a := (t + Real.sqrt (2-t^2))/2
++    let b := (t - Real.sqrt (2-t^2))/2
++    have circ := registered_tilt_circle t ok.1 ok.2
++    have sum : a+b = t := circ.1
++    have unit : a^2+b^2 = 1 := circ.2.1
++    have charge : registeredTiltCharge T (registeredTiltChoice U t) m = t * registeredTiltCharge T U m := by
++      rw [registered_tilt_scale T U (registeredTiltChoice U t) m t (by
++        change (registeredTiltWeight U a b).weight.field = _
++        rw [registered_tilt_field U zero,sum]),abs_of_nonneg ok.1]
++    have read (V Z : Weight) (p : RegisteredTiltProbe T N) :
++        registeredTiltR T (registeredTiltChoice U t) V Z p =
++        registeredTiltG T U p - t^2 * registeredTiltQ T U p := by
++      have e := registered_tilt_jet_eq T U zero smooth named a b unit V Z p
++      rw [sum] at e
++      exact e
++    have test (p : RegisteredTiltProbe T N) :
++        t^2 ∈ Set.Icc (lo p) (hi p) ↔
++          t^2 ∈ Set.Icc 0 (L₀^2) ∧ |registeredTiltG T U p - t^2 * registeredTiltQ T U p| ≤ fee p :=
++      registered_tilt_interval _ _ _ _ _
++    constructor
++    · rintro ⟨_,paid,all⟩
++      rw [charge] at paid
++      have bound : t ≤ L₀ := (limit t).mpr ⟨ok.2,paid⟩
++      refine ⟨⟨ok.1,bound⟩,fun p => (test p).mpr ⟨⟨sq_nonneg t,(sq_le_sq₀ ok.1 lp.le).mpr bound⟩,?_⟩⟩
++      rw [← read U U p]
++      exact all U U p
++    rintro ⟨range,each⟩
++    refine ⟨ok,charge.trans_le ((limit t).mp range.2).2,?_⟩
++    intro V Z p
++    rw [read V Z p]
++    exact ((test p).mp (each p)).2
++  constructor
++  · exact fun h => (ok h.1).elim
++  exact fun h => (ok ⟨h.1.1,h.1.2.trans one⟩).elim
++
++#print axioms registered_tilt_feasible_iff
++
++/-- The infimum of all upper endpoints is attainable exactly when all
++lower endpoints are below all upper endpoints. A strict violation uses
++at most two physical probes, which may coincide. -/
++theorem registered_tilt_front (T : Site) (U : Weight) (zero : U.weight.mean = 0)
++    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField i))
++    (named : U.label = sampledPrimaryLabel) (m : ℕ)
++    (fee : RegisteredTiltProbe T N → ℝ) :
++    let L₀ := registeredTiltLimit T U m
++    let lo := fun p : RegisteredTiltProbe T N => registeredTiltLo (registeredTiltG T U p) (registeredTiltQ T U p) (fee p)
++    let hi := fun p : RegisteredTiltProbe T N => registeredTiltHi (L₀^2) (registeredTiltG T U p) (registeredTiltQ T U p) (fee p)
++    let top := Real.sqrt (sInf (insert (L₀^2) (Set.range hi)))
++    ((∀ p q, lo p ≤ hi q) ∧ IsGreatest {t | RegisteredTiltFeasible T U m fee t} top) ∨
++    ((∃ p q, hi q < lo p) ∧ ¬ ∃ t, RegisteredTiltFeasible T U m fee t) := by
++  classical
++  intro L₀ lo hi top
++  have lp : 0 ≤ L₀ := (registered_tilt_limit T U m).1.le
++  have low (p) : 0 ≤ lo p := le_max_left _ _
++  have high (p) : hi p ≤ L₀^2 := min_le_left _ _
++  have exactTest (t : ℝ) : RegisteredTiltFeasible T U m fee t ↔
++      t ∈ Set.Icc (0:ℝ) L₀ ∧ ∀ p, t^2 ∈ Set.Icc (lo p) (hi p) :=
++    registered_tilt_feasible_iff T U zero smooth named m fee t
++  by_cases consistent : ∀ p q, lo p ≤ hi q
++  · let D := insert (L₀^2) (Set.range hi)
++    have cap : L₀^2 ∈ D := Set.mem_insert _ _
++    have point (p) : hi p ∈ D := Or.inr ⟨p,rfl⟩
++    have lower : ∀ y ∈ D, 0 ≤ y := by
++      rintro y (rfl | ⟨q,rfl⟩)
++      · exact sq_nonneg _
++      exact (low q).trans (consistent q q)
++    have bounded : BddBelow D := ⟨0,lower⟩
++    have positive : 0 ≤ sInf D := le_csInf ⟨_,cap⟩ lower
++    have sq : top^2 = sInf D := Real.sq_sqrt positive
++    have nn : 0 ≤ top := Real.sqrt_nonneg _
++    have topRange : top ≤ L₀ := (sq_le_sq₀ nn lp).mp (sq.trans_le (csInf_le bounded cap))
++    refine Or.inl ⟨consistent,?_,?_⟩
++    · apply (exactTest top).mpr
++      refine ⟨⟨nn,topRange⟩,?_⟩
++      intro p
++      rw [sq]
++      refine ⟨le_csInf ⟨_,cap⟩ ?_,csInf_le bounded (point p)⟩
++      rintro y (rfl | ⟨q,rfl⟩)
++      · exact (consistent p p).trans (high p)
++      exact consistent p q
++    intro t feasible
++    obtain ⟨ht,all⟩ := (exactTest t).mp feasible
++    apply (sq_le_sq₀ ht.1 nn).mp
++    rw [sq]
++    apply le_csInf ⟨_,cap⟩
++    rintro y (rfl | ⟨q,rfl⟩)
++    · exact (sq_le_sq₀ ht.1 lp).mpr ht.2
++    exact (all q).2
++  obtain ⟨p,fail⟩ := not_forall.mp consistent
++  obtain ⟨q,miss⟩ := not_forall.mp fail
++  have strict := lt_of_not_ge miss
++  refine Or.inr ⟨⟨p,q,strict⟩,?_⟩
++  rintro ⟨t,feasible⟩
++  have all := ((exactTest t).mp feasible).2
++  exact strict.not_ge ((all p).1.trans (all q).2)
++
++#print axioms registered_tilt_front
++
++/-- A single operator-norm charge is recovered from its directional
++tests with no dimensional loss, also at order zero. -/
++theorem registered_tilt_jet_norm_iff (T : Site) (W V Z : Weight)
++    (p : RegisteredTiltProbe T N) (fee : ℝ) :
++    let f := fun y : X =>
++      let F := T.forcing W V Z 0 p.o p.u p.v y
++      trigRealize (materialIntegerAngle (T.phase p.o) (T.wavelength p.o) y) F - F.1 0
++    T.δ^p.k * ‖iteratedFDeriv ℝ p.k f p.z‖ ≤ fee ↔
++      0 ≤ fee ∧ ∀ d : Fin p.k → X,
++        |registeredTiltR T W V Z {p with d := d}| ≤ fee * ∏ i, ‖d i‖ := by
++  intro f
++  let A := T.δ^p.k • (iteratedFDeriv ℝ p.k f p.z)
++  have nn : 0 ≤ T.δ^p.k := pow_nonneg (Real.rpow_nonneg T.positive.le _) _
++  have norm : ‖A‖ = T.δ^p.k * ‖iteratedFDeriv ℝ p.k f p.z‖ := by
++    dsimp only [A]
++    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg nn]
++  have value (d : Fin p.k → X) : ‖A d‖ = |registeredTiltR T W V Z {p with d := d}| :=
++    Real.norm_eq_abs _
++  rw [← norm]
++  constructor
++  · intro bound
++    refine ⟨(norm_nonneg A).trans bound,?_⟩
++    intro d
++    rw [← value d]
++    exact (A.le_opNorm d).trans (mul_le_mul_of_nonneg_right bound (by positivity))
++  rintro ⟨pos,all⟩
++  apply ContinuousMultilinearMap.opNorm_le_bound pos
++  intro d
++  exact (value d).trans_le (all d)
++
++#print axioms registered_tilt_jet_norm_iff
++
++end RegisteredTiltFront
++
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
