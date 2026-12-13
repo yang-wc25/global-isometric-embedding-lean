@@ -44931,6 +44931,24 @@ theorem registered_node_budget (site : Site) :
 
 #print axioms registered_node_budget
 
+/-- The angular budget is selected on the template before the site.
+At a charged center no additional factor is paid for its slope. -/
+theorem ReachedGaussianPartition.registered_node_slope
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+    (z:X) (hz:z∈(E₀.equation R i).domain) (θ:(R i.val).packet.commonBody)
+    {α K:ℝ} (positive:0<α) (selected:(R i.val).packet.RightPrice K) :
+    let A:=R i.val
+    let field:=A.packet.original a
+    let pt:=(z,field.offset z+A.packet.samplingRadius • (A.packet.key a θ).val)
+    let b:=field.angular.right pt
+    |site.slope|*(max ‖b 0‖ ‖b 1‖/α) ≤ K/α := by
+  intro A field pt b
+  have paid:=selected z (A.subset hz) a (A.packet.key a θ)
+  exact (mul_le_of_le_one_left (div_nonneg ((norm_nonneg (b 0)).trans (le_max_left _ ‖b 1‖)) positive.le)
+    site.slope_le).trans (div_le_div_of_nonneg_right paid.2 positive.le)
+
+#print axioms ReachedGaussianPartition.registered_node_slope
+
 end GaugeNodeBudget
 
 end GaugeFeedbackRows

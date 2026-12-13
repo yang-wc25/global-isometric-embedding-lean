@@ -12963,6 +12963,151 @@ theorem MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds
   · rw [freshEq]
     exact radialGaussianParameters_norm_le (cap.le.trans below) range tuple paid₀
 
+section RecoverRightColumns
+open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
+  GlobalEmbedding.Upgrade
+
+private theorem right_from_diagonal {ξ b c:StrongDual ℝ Model} (nz:ξ≠0)
+    (diag:∀ u,ξ u*b u=ξ u*c u) : b=c := by
+  obtain ⟨u,hu⟩:∃ u,ξ u≠0:=by
+    by_contra! h
+    apply nz
+    apply ContinuousLinearMap.ext
+    exact h
+  have first:=mul_left_cancel₀ hu (diag u)
+  apply ContinuousLinearMap.ext
+  intro v
+  by_cases hv:ξ v=0
+  · have h:=diag (u+v)
+    simp only [map_add,hv,add_zero,first] at h
+    exact add_left_cancel (mul_left_cancel₀ hu h)
+  exact mul_left_cancel₀ hv (diag v)
+
+private theorem ground_diagonal {N:NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {z:Model}
+    (hz:z∈N.domain) {ξ b:StrongDual ℝ Model}
+    (null:mixedStressPencil N.stress (N.row z) ξ b=0) (u:Model) :
+    let q:=N.stress.symm (symmetricSquareProduct Model u u)
+    let coeff:=metricRowCoefficient (N.metric z) (N.row z) (mixedStressCovector N.stress ξ b)
+    coeff (N.row z q)=ξ u*b u := by
+  intro q coeff
+  have recovered:=N.groundVector_recovered hz ξ b
+    ((mem_normedMixedStressPencil_ker_iff _ _ _ _).mpr
+      ((mem_mixedStressPencil_ker_iff _ _ _ _).mp null))
+  refine (DFunLike.congr_fun recovered q).trans ?_
+  dsimp only [q]
+  rw [mixedStressCovector_apply,N.stress.apply_symm_apply,contractionKernelCovectorEval_apply,
+    contractionKernelQuotientMap_product]
+  simp only [map_smul,map_add,smul_eq_mul] <;> ring!
+
+private theorem physical_ground_right_unique {N:NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {z:Model} (hz:z∈N.domain) {ξ b c:StrongDual ℝ Model} (nz:ξ≠0)
+    (hb:mixedStressPencil N.stress (N.row z) ξ b=0)
+    (hc:mixedStressPencil N.stress (N.row z) ξ c=0)
+    (eq:N.groundVector z ξ b=N.groundVector z ξ c) : b=c := by
+  unfold NormalMeanChart.groundVector at eq
+  have same:=physical_mean_frame_injective (N:=N) (hy:=hz) eq
+  have coeff:metricRowCoefficient (N.metric z) (N.row z) (mixedStressCovector N.stress ξ b)=
+      metricRowCoefficient (N.metric z) (N.row z) (mixedStressCovector N.stress ξ c):=
+    (InnerProductSpace.toDual ℝ (CriticalEmbedding.E qFrame)).symm.injective same
+  apply right_from_diagonal nz
+  intro u
+  exact (ground_diagonal hz hb u).symm.trans
+    ((congrArg (fun f:StrongDual ℝ (CriticalEmbedding.E qFrame)=>
+      f (N.row z (N.stress.symm (symmetricSquareProduct Model u u)))) coeff).trans (ground_diagonal hz hc u))
+
+/-- At the actual sampling radius the two columns are bounded uniformly
+in the material center, and the chart frequency is nonzero. -/
+def MaterialHaarRoom.RightPrice (K:ℝ) : Prop :=
+  ∀ z∈P.window,∀ j:Fin P.count,∀ θ:body (P.sheet j) (P.arity j),
+    let s:=P.original j
+    let p:=(z,s.offset z+P.samplingRadius • θ.val)
+    s.frequency p≠0 ∧ max ‖s.angular.right p 0‖ ‖s.angular.right p 1‖≤K
+
+end RecoverRightColumns
+
+set_option maxHeartbeats 9000000 in
+/-- A radial reading fixes the right columns as well. The old and new
+normal charts can have different frames. Their ambient Hessian pairing
+is unchanged because they read the same reference map. -/
+theorem MaterialHaarRoom.RadialGaussianReadings.right_price
+    {y':Model} {N':NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {P':MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y'}
+    {labels:Fin P.count≃Fin P'.count} (same:P.RadialGaussianReadings P' labels)
+    (window:P'.window=P.window) (radius:P'.samplingRadius=P.samplingRadius)
+    {r K:ℝ} (within:P.samplingRadius≤r) (paid:P.RightPrice K) :
+    P'.RightPrice ((1+r)^n*K) := by
+  intro z hz label
+  obtain ⟨l,rfl⟩:=labels.surjective label
+  intro θ fresh q
+  obtain ⟨change,bodyMap,formula⟩:=same.gaussian l
+  let read:=nativeRadialSourceSplit (P.arity l) (change.symm θ.val)
+  let old:(body (P.sheet l) (P.arity l)):=⟨read.1,(bodyMap θ).1⟩
+  let s:=P.samplingRadius
+  let α:=1+s/2+s*read.2
+  have rad : -(1/2:ℝ)≤read.2 ∧ read.2≤1/2 := (bodyMap θ).2
+  have lo:=mul_le_mul_of_nonneg_left rad.1 P.radius_pos.le
+  have hi:=mul_le_mul_of_nonneg_left rad.2 P.radius_pos.le
+  have range:α∈Icc 1 (1+r) := by
+    refine ⟨?_,?_⟩ <;> dsimp only [α,s] <;> linarith only [lo,hi,within]
+  have pos:0<α:=zero_lt_one.trans_le range.1
+  let prior:=P.original l
+  let p:=(z,prior.offset z+s • old.val)
+  have inOld:z∈P.window:=by rwa [←window]
+  have hit:=prior.inside z inOld old
+  have hit':=fresh.inside z hz θ
+  obtain ⟨nz,bound⟩:=paid z inOld l old
+  let tuple:=prior.gaussianParameters z (s • old.val)
+  have eq:fresh.gaussianParameters z (P'.samplingRadius • θ.val)=radialGaussianParameters n α tuple:=by
+    rw [radius]
+    have gate:0<1+s/2+(nativeRadialSourceSplit (P.arity l) (change.symm (s • θ.val))).2:=by
+      simpa [α,read,map_smul,smul_eq_mul] using pos
+    simpa only [map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using formula z (s • θ.val) gate
+  have freq:fresh.frequency q=α • prior.frequency p:=congrArg (fun v:RadialGaussianTuple n=>v.1) eq
+  let g:=radialGroundGain n α
+  have gp:0<g:=radialGroundGain_pos n pos
+  have hp:0≤g/α:=div_nonneg gp.le pos.le
+  have coefficient:g/α≤(1+r)^n:=by
+    have root {x:ℝ} (hx:1≤x):Real.sqrt x≤x:=by
+      nlinarith only [Real.sq_sqrt (zero_le_one.trans hx),hx,sq_nonneg (Real.sqrt x-1)]
+    have step:1≤α^n:=one_le_pow₀ range.1 n
+    have one:1≤Real.sqrt (α^n):=by simpa using Real.sqrt_le_sqrt step
+    apply (div_le_self gp.le range.1).trans
+    exact (div_le_self (Real.sqrt_nonneg (Real.sqrt (α^n))) range.1).trans
+      (((root one).trans (root step)).trans (pow_le_pow_left₀ pos.le range.2 n))
+  have price (k:Fin 2):‖fresh.angular.right q k‖≤(1+r)^n*K:=by
+    have vectors:fresh.angular.realGround k q=g • prior.angular.realGround k p:=by
+      fin_cases k
+      · exact congrArg (fun v:RadialGaussianTuple n=>v.2.2.2.1) eq
+      · exact congrArg (fun v:RadialGaussianTuple n=>v.2.2.2.2) eq
+    have unique:fresh.angular.right q k=(g/α) • prior.angular.right p k:=by
+      apply right_from_diagonal (ξ:=prior.frequency p) nz
+      intro u
+      have a:=fresh.angular.realGround_hessian_pairing k hit' u u
+      have b:=prior.angular.realGround_hessian_pairing k hit u u
+      change scaleₙ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ (Fₙ ∘ (eₙ.symm : Model → M))) z u u)
+        (fresh.angular.realGround k q) =
+        (1/2:ℝ)*(fresh.frequency q u*fresh.angular.right q k u+fresh.frequency q u*fresh.angular.right q k u) at a
+      rw [vectors,freq,real_inner_smul_right,ContinuousLinearMap.smul_apply,smul_eq_mul] at a
+      change scaleₙ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ (Fₙ ∘ (eₙ.symm : Model → M))) z u u)
+        (prior.angular.realGround k p) =
+        (1/2:ℝ)*(prior.frequency p u*prior.angular.right p k u+prior.frequency p u*prior.angular.right p k u) at b
+      rw [ContinuousLinearMap.smul_apply,smul_eq_mul]
+      apply mul_left_cancel₀ pos.ne'
+      calc
+        _ = g*(prior.frequency p u*prior.angular.right p k u) := by
+          rw [mul_left_comm _ g,b] at a
+          linarith only [a]
+        _ = _ := by field_simp <;> ring
+    have upper:‖prior.angular.right p k‖≤K:=by
+      fin_cases k
+      · exact (le_max_left _ _).trans bound
+      · exact (le_max_right _ _).trans bound
+    rw [unique,norm_smul,Real.norm_eq_abs,abs_of_nonneg hp]
+    exact mul_le_mul coefficient upper (norm_nonneg _) (hp.trans coefficient)
+  exact ⟨fun h=>(smul_ne_zero pos.ne' nz) (freq.symm.trans h),max_le (price 0) (price 1)⟩
+
+#print axioms MaterialHaarRoom.RadialGaussianReadings.right_price
+
 /-- All material parameters and the observation move together.
 The first compact buffer extends the offset. The second is chosen in the
 preimage of the genuine angular guard under that extended lift. Its plateau
@@ -14153,6 +14298,40 @@ def OriginalTerminalTemplates.AngularHaarBounds (δ₁ strength₁ upper M₀ γ
 def OriginalTerminalTemplates.AngularHaarJets (δ₁ upper scale:ℝ) (J:ℕ) (price:ℝ) : Prop :=
   book.WholeColumnTest δ₁ upper (fun _ _ a host =>
     ∀ k≤J,‖iteratedFDeriv ℝ k (a.jointColumnAtScale (registry:=book) scale) host‖≤price)
+
+/-- The bound refers to the two covectors on the original angular guard. -/
+def OriginalTerminalTemplates.RightBounds (K:ℝ) : Prop :=
+  ∀ i side (a:book.Address i side),∀ stem:HaarStem,
+    _root_.dist stem (a.mark,a.action)≤r/2 → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.dist (row,jet) (a.nominalJetPair book)≤r/2 →
+    let host:=(stem,(row,jet))
+    let T:=book.template i side a.room
+    let c:=T.cell a.center
+    ∀ scale∈Icc 0 r,∀ θ∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),
+      let p:=(host,c.sectionPoint host+scale • θ)
+      max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard
+
+/-- One angular constant for both signs and all rooms. -/
+theorem OriginalTerminalTemplates.whole_right_before_scale
+    (cp:∀ i,ContinuousOn (value₁ i) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn (jet₁ i) (pencilShellAt i))
+    (compact:∀ i l k,IsCompact (bodies i l k)) :
+    ∃ K>0,book.RightBounds K := by
+  classical
+  let I:=Σ i:«ι»,Σ side:Bool,book.rooms i side
+  have each (j:I):=(book.template j.1 j.2.1 j.2.2).joint_right_before_scale
+    (cp j.1) (ca j.1) (compact j.1)
+  choose K pos pay using each
+  refine ⟨1+∑ j,K j,add_pos_of_pos_of_nonneg one_pos
+    (Finset.sum_nonneg fun j _=>(pos j).le),?_⟩
+  intro i side a stem move row jet close host T c scale hs θ hθ
+  let j:I:=⟨i,side,a.room⟩
+  let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
+  have paid:=pay j a.center live a.selected (stem,(row,jet)) (max_le move close) scale hs θ hθ
+  have single:=Finset.single_le_sum (fun l _=>(pos l).le) (Finset.mem_univ j)
+  exact ⟨paid.1.trans (single.trans (le_add_of_nonneg_left zero_le_one)),paid.2⟩
+
+#print axioms OriginalTerminalTemplates.whole_right_before_scale
 
 /-- The smallest eigenvalue is tested on every direction. The amplitude
 may vanish, and the compact angular body is the one selected by the original cell. -/
@@ -18986,6 +19165,72 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.common_coefficient_price
     contraction K cap hcap (fun θ hθ=>menu.product_body_bound anchors hx stamp kernel frames cap hcap
       angles θ (fun j=>hθ j (Set.mem_univ j))) (fun θ hθ=>hθ j (Set.mem_univ j)) coefficient same l
 
+set_option maxHeartbeats 12000000 in
+/-- Recovery uses both the physical null condition and the ambient vectors
+of the very same Gaussian read. No identity of independently selected
+kernel bases is needed. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.right_price
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (stress:N.stress=j₀) (metric:∀ z∈P.window,N.metric z=met)
+    (close:∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r/2)
+    {K:ℝ} (paid:book.RightBounds K) :
+    P.RightPrice K := by
+  intro z hz j θ s p
+  let l:anchors.Label i true:=(menu.index j).val
+  let fixed:=anchors.frozen l
+  obtain ⟨t,ht,pair⟩:=registered j
+  let live:=anchors.matched l t ht
+  let T:=book.template i true live.room
+  let c:=T.cell live.center
+  let src:=T.source live.center.val
+  let stem:=(fixed.mark,fixed.action)
+  let w:=frozen_mean_jet N stem z
+  have move:_root_.dist stem (live.mark,live.action)≤r/2:=
+    ((anchors.family i true l.1).stem_near l.2 t ht).le.trans (by linarith only [δpos,δsmall])
+  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤r/2:=by
+    rw [show live.nominalJetPair book=nominal from pair]
+    exact close z hz
+  obtain ⟨u,_,actual⟩:=menu.sheet_gaussian anchors hx stamp kernel frames j z (metric z hz) θ
+  have radius:P.samplingRadius∈Icc 0 r:=⟨P.radius_pos.le,menu.radius.le.trans menu.scale_le⟩
+  have bound:=paid i true live stem move (N.row z) (fderiv ℝ N.row z) fits
+    P.samplingRadius radius u.val u.property
+  let point:=(w,c.sectionPoint w+P.samplingRadius • u.val)
+  let ξ:=src.chart (1,c.angle point)
+  have nz:ξ≠0:=by
+    intro zero
+    have h:((1:ℝ),c.angle point)=0:=src.chart.injective (zero.trans (map_zero src.chart).symm)
+    have bad: (1:ℝ)=0:=congrArg Prod.fst h
+    exact one_ne_zero bad
+  obtain ⟨_,_,_,works,_⟩:=live.gaussian_guard_domain book
+  have active:=works w ⟨N.onto z (P.inDomain hz),
+    (max_le move fits).trans_lt (by linarith only [δpos,δsmall])⟩
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,physical,_,_⟩:=active.2
+  have kernel (k:Fin 2):mixedStressPencil N.stress (N.row z) ξ (c.right point k)=0:=by
+    rw [stress]
+    exact (physical point bound.2).1.1 k
+  have same:=((P.sheetPolynomial_parameters j z (P.samplingRadius • θ.val) 1).symm.trans
+    (actual P.samplingRadius 1)).trans
+    (jointPhysicalGaussianRaw_at_chart j₀ met eb src c N z stem P.samplingRadius u.val stress (metric z hz))
+  have freq:s.frequency p=ξ:=congrArg (fun v:RadialGaussianTuple n=>v.1) same
+  have columns (k:Fin 2):s.angular.right p k=c.right point k:=by
+    have hk:= (s.angular.physical p (s.inside z hz θ)).1 k
+    have ground:N.groundVector z (s.frequency p) (s.angular.right p k)=N.groundVector z ξ (c.right point k):=by
+      fin_cases k
+      · exact congrArg (fun v:RadialGaussianTuple n=>v.2.2.2.1) same
+      · exact congrArg (fun v:RadialGaussianTuple n=>v.2.2.2.2) same
+    rw [freq] at ground
+    change mixedStressPencil N.stress (N.row z) (s.frequency p) (s.angular.right p k)=0 at hk
+    rw [freq] at hk
+    exact physical_ground_right_unique (P.inDomain hz) nz hk (kernel k) ground
+  refine ⟨fun h=>nz (freq.symm.trans h),?_⟩
+  rw [columns 0,columns 1]
+  exact bound.1
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.right_price
+
 /-- The common damping floor and the complete zeroth-order price apply
 to the same polynomial that enters the Gaussian table. -/
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_bounds
@@ -19903,6 +20148,40 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_common_pair
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
     (anchors.matched l z₀ member) v physical
+
+include hh rawSmooth in
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_right_price
+    (a:M) (charts:∀ l,(atlas.chart l).toPartialEquiv=extChartAt IM (chart l))
+    (center:Model) (hy:center+(terminalWidth:ℝ) • y∈(extChartAt IM (chart i)).target)
+    (actual:(extChartAt IM (chart i)).symm (center+(terminalWidth:ℝ) • y)=x)
+    (solve:HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (hs:1≤strength) (rangeχ:∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked:∀ h,tsupport (d h)⊆interior {z | χ h z=1})
+    (imm:∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) (rad:ℝ)
+    (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot:OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hflag:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hsite:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (smooth:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth x)
+      (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) P angularScale) {upper rawCost γ:ℝ}
+    (W:menu.TemplateWindow anchors hx _ _ _
+      (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+        (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
+       originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y) upper rawCost γ)
+    (domain:W.domain=P.window) (metric:N.metric=fun _=>met) (stress:N.stress=j₀)
+    (half:δ₁≤r/2) {K:ℝ} (paid:book.RightBounds K) : P.RightPrice K := by
+  have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
+    anchors hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
+  exact menu.right_price anchors hx _ _ _ _ registered stress (fun z _=>congrFun metric z)
+    (fun z hz=>(W.row_near z (domain.symm ▸ hz)).le.trans half) paid
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.reached_right_price
 
 include hh rawSmooth in
 /-- A reached room uses the same sheet, source and Hessian as its early
@@ -20974,6 +21253,85 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_uniform (book
     have atJet:=bought i side a stem move row jet «near» frame fit
     refine ⟨?_,atJet⟩
     simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J)
+
+theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_with_right (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (framePrice:ℝ) :
+    ∃ K>0,book.RightBounds K ∧ ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      δ₁≤r/2 ∧ A.PrepaidGaussianBounds framePrice ∧
+        ∀ J:ℕ,∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J cost := by
+  classical
+  have cut (i:«ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+    simpa only [←charts i] using atlas.supportCutoff i
+  have data (i:«ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
+    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old regular order rawRadius κ jets total geometry
+    rawPos hk chart (originalCutoffBody atlas chart)
+    (fun l=>originalCutoffBody_compact atlas chart l (cut l))
+    (fun l=>originalCutoffBody_source atlas chart l (cut l)) menus i geom smooth hf hd hsf hds solved
+    names met positive eb
+  obtain ⟨K,hK,rights⟩:=book.whole_right_before_scale
+    (fun i=>(data i).2.2.1) (fun i=>(data i).2.2.2.1) compact
+  obtain ⟨δ₁,hδ,small,A,readers,M₀,hM,floorAt,jets,«λ»,hλ,V,hV,gaussian,gaussianJets⟩:=
+    book.original_anchored_gaussian_prices_uniform_scales hr charts href imm old regular order
+      rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
+      haar compact mass framePrice
+  let w:=min δ₁ (r/2)
+  have wp:0<w:=lt_min hδ (half_pos hr)
+  have cut₁:w≤δ₁:=min_le_left _ _
+  obtain ⟨A'⟩:=book.has_anchors w wp (cut₁.trans small)
+  have all (J:ℕ):∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets w framePrice scale J cost:=by
+    obtain ⟨price,hp,atJ⟩:=jets J
+    exact ⟨price,hp,fun u hu=>book.whole_column_restrict cut₁ (atJ u hu)⟩
+  obtain ⟨_,_,_,_,_,upper⟩:=floorAt 1 zero_lt_one
+  refine ⟨K,hK,rights,w,wp,cut₁.trans small,A',min_le_right _ _,
+    ⟨?_,M₀,hM,?_,?_,?_,«λ»,hλ,V,hV,book.whole_column_restrict cut₁ gaussian,?_⟩,all⟩
+  · intro J
+    obtain ⟨p,hp,prices⟩:=readers J
+    exact ⟨p,hp,fun δ h=>prices δ (h.trans cut₁)⟩
+  · intro i side a stem move row jet close frame fit
+    have bound:=(upper i side a stem (move.trans cut₁) row jet (close.trans cut₁) frame fit).1 r ⟨hr.le,le_rfl⟩
+    refine ⟨bound,?_⟩
+    intro k hk
+    have zero:k=0:=Nat.eq_zero_of_le_zero hk
+    simpa only [zero,norm_iteratedFDeriv_zero] using bound
+  · intro held hheld
+    obtain ⟨physical,hphysical,_,_,_,paid⟩:=floorAt held hheld
+    obtain ⟨γ,hγ,margin⟩:=A'.coordinate_margin charts physical hphysical
+    refine ⟨physical,hphysical,?_,γ,hγ,margin⟩
+    intro i side a stem move row jet close frame fit gain v tested
+    exact (paid i side a stem (move.trans cut₁) row jet (close.trans cut₁) frame fit).2 gain r ⟨hr,le_rfl⟩ v tested
+  · intro J
+    obtain ⟨p,hp,each⟩:=all J
+    have bought:=each r ⟨hr.le,le_rfl⟩
+    refine ⟨p,hp,?_⟩
+    intro i side a stem move row jet close frame fit
+    have atJet:=bought i side a stem move row jet close frame fit
+    exact ⟨by simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J),atJet⟩
+  · intro J
+    obtain ⟨p,hp,atJ⟩:=gaussianJets J
+    exact ⟨p,hp,book.whole_column_restrict cut₁ atJ⟩
+
+#print axioms OriginalTerminalTemplates.original_prepaid_gaussian_bounds_with_right
 
 theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)

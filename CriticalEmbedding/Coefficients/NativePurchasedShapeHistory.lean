@@ -8268,6 +8268,122 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
 #print axioms ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
 
 
+/-- Control the two actual right columns on the half-radius material tube
+before choosing an angular dilation, a frame or a reached state. -/
+theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
+    {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model} {metric : Fibre≃L[ℝ]StrongDual ℝ Fibre}
+    {basis : Basis (Fin n) ℝ Model}
+    {packet : A₁→Fibre→L[ℝ]Full₁} {angular : A₁→Model→L[ℝ]Fibre→L[ℝ]Full₁}
+    {stress : A₁→Fibre} {sign : A₁→ℝ} {r₀ : ℝ}
+    {law : B₁→∀ d,Measure (NativeMarkSource 96 d)}
+    {body : B₁→∀ d,Set (NativeMarkSource 96 d)}
+    (T : ReferenceOutputRoom.SamplingTemplate room tensor metric basis packet angular stress sign law body r₀)
+    (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
+    (compact : ∀ x d,IsCompact (body x d)) :
+    let anchors := room.core ×ˢ orthogonalOutputActions Out₁
+    let nominal := fun z:Stem₁=>
+      (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
+    ∃ K>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
+      ∀ w:Raw₁,dist w (nominal z.val)≤r₀/2 →
+      ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+        let c:=T.cell k
+        let p:=(w,c.sectionPoint w+a • θ)
+        max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard := by
+  classical
+  intro anchors nominal
+  have ck : ContinuousOn (room.shape packet) room.core :=
+    room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ Fibre Full₁ Out₁).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have lift (u:Stem₁) (hu:u∈anchors) : u.1∈room.core := hu.1
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn lift)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ Fibre Out₁ Out₁).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn lift)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have kb : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N:=Out₁))).image_of_continuousOn cn
+  let family (k:T.centers) := (fun z:anchors=>nominal z.val) '' T.window k
+  have each (k:T.centers) :
+      ∃ K>0,∀ v∈family k,∀ w:Raw₁,dist w v≤r₀/2 →
+        ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+          let c:=T.cell k
+          let p:=(w,c.sectionPoint w+a • θ)
+          max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard := by
+    let x:B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
+    obtain ⟨_,_,scale,_,og,rg,test⟩ := T.paid k
+    have incl : family k⊆nominal '' anchors := by
+      rintro _ ⟨z,_,rfl⟩
+      exact ⟨z.val,z.property,rfl⟩
+    have wf : ∀ v∈family k,∀ w:Raw₁,dist w v≤r₀ →
+        (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
+      rintro _ ⟨z,hz,rfl⟩ w hw
+      have ds : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
+      have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
+        simpa only [dist_eq_norm] using
+          (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
+            (le_max_left _ _).trans ((le_max_right _ _).trans hw))
+      have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
+        simpa only [dist_eq_norm] using
+          (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
+            (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+      exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (stress z.val.1)
+        (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
+        (by simpa only [sub_self,abs_zero] using T.positive.le)).1
+    let c:=T.cell k
+    let Θ:=NativeMarkSource 96 c.d
+    let H:Set Raw₁:=(fun t:Raw₁×Raw₁=>t.1+t.2) ''
+      (closure (family k) ×ˢ Metric.closedBall 0 (r₀/2))
+    have cpH:IsCompact H:=
+      ((kb.of_isClosed_subset isClosed_closure (closure_minimal incl kb.isClosed)).prod
+        (isCompact_closedBall _ _)).image (continuous_fst.add continuous_snd)
+    have active (w:Raw₁) (hw:w∈H):c.works tensor metric basis (T.source k.val) (law x _) (body x _) w:=by
+      obtain ⟨⟨s,u⟩,⟨hs,hu⟩,rfl⟩:=hw
+      obtain ⟨v,hv,nearby⟩:=Metric.mem_closure_iff.mp hs (r₀/2) (half_pos T.positive)
+      apply wf v hv
+      change dist (s+u) v≤r₀
+      have half:dist (s+u) s≤r₀/2:=by
+        rw [dist_eq_norm,add_sub_cancel_left]
+        simpa only [Metric.mem_closedBall,dist_zero_right] using hu
+      exact (dist_triangle _ s _).trans (by linarith only [half,nearby])
+    let L:=body x c.d
+    let F:Set Θ:=(fun t:ℝ×Θ=>t.1 • t.2) '' (Icc 0 r₀ ×ˢ L)
+    have cpF:IsCompact F:=(isCompact_Icc.prod (compact x _)).image (continuous_fst.smul continuous_snd)
+    let f:=fun p:Raw₁×Θ=>(p.1,c.sectionPoint p.1+p.2)
+    have cont:ContinuousOn c.sectionPoint H:=fun w hw=>(active w hw).2.1.continuousAt.continuousWithinAt
+    have smooth:ContinuousOn f (H ×ˢ F):=continuous_fst.continuousOn.prodMk
+      ((cont.comp continuous_fst.continuousOn (show MapsTo Prod.fst (H ×ˢ F) H from fun _ hp=>hp.1)).add continuous_snd.continuousOn)
+    have inside:MapsTo f (H ×ˢ F) c.guard:=by
+      rintro ⟨w,t⟩ ⟨hw,ht⟩
+      obtain ⟨⟨a,θ⟩,⟨ha,hθ⟩,rfl⟩:=ht
+      have ok:=active w hw
+      change (w,c.sectionPoint w+a • θ)∈c.guard
+      by_cases az:a=0
+      · simpa only [az,zero_smul,add_zero] using ok.1
+      obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩:=ok
+      exact (fiber a (lt_of_le_of_ne ha.1 (Ne.symm az)) (ha.2.trans scale)).1 hθ
+    have reg (l:Fin 2):ContinuousOn (fun p=>c.right (f p) l) (H ×ˢ F):=
+      (rg.1 l).continuousOn.comp smooth inside
+    obtain ⟨D,bound⟩:=(cpH.prod cpF).exists_bound_of_continuousOn
+      (f:=fun p=>(c.right (f p) 0,c.right (f p) 1)) ((reg 0).prodMk (reg 1))
+    refine ⟨|D|+1,by positivity,?_⟩
+    intro v hv w hw a ha θ hθ c₁ p
+    have mem:w∈H:=⟨(v,w-v),⟨subset_closure hv,by simpa only [Metric.mem_closedBall,dist_zero_right,
+      dist_eq_norm,sub_zero] using hw⟩,by change v+(w-v)=w; abel⟩
+    have hit:(w,a • θ)∈H ×ˢ F:=⟨mem,⟨(a,θ),⟨ha,hθ⟩,rfl⟩⟩
+    exact ⟨(bound _ hit).trans ((le_abs_self _).trans (le_add_of_nonneg_right zero_le_one)),inside hit⟩
+  choose K pos pay using each
+  refine ⟨1+∑ k,K k,add_pos_of_pos_of_nonneg one_pos
+    (Finset.sum_nonneg fun k _=>(pos k).le),?_⟩
+  intro k z hz w hw a ha θ hθ c p
+  have h:=pay k (nominal z.val) ⟨z,hz,rfl⟩ w hw a ha θ hθ
+  have one:=Finset.single_le_sum (fun l _=>(pos l).le) (Finset.mem_univ k)
+  exact ⟨h.1.trans (one.trans (le_add_of_nonneg_left zero_le_one)),h.2⟩
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
+
 /-- The finite original sampling template buys a common damping floor
 and an early zeroth-order price for the complete Gaussian parameters.
 Every higher joint derivative is then priced on the same raw tube,
