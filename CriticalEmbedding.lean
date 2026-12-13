@@ -63387,6 +63387,72 @@ theorem registered_actual_ticket_window [DecidableEq L]
 
 #print axioms registered_actual_ticket_window
 
+section RestrictedElection
+variable {Node Key : Type*} [Fintype Node] [Fintype Key] [DecidableEq Node] [DecidableEq Key]
+
+def registeredActualZone (emb : Node → Key) (zone : Key → Finset Key) (a : Node) : Finset Node :=
+  Finset.univ.filter (fun k => emb k ∈ zone (emb a))
+
+/-- Restrict a chosen test bank to an injective grid. Cancellations occur
+before the support is counted, including for repeated occurrences. -/
+theorem registered_actual_restrict
+    (emb : Node → Key) (inj : Function.Injective emb) (zone : Key → Finset Key)
+    (fine : Key → Bool) (wave : Bool → ℝ)
+    (field : Key → Key → StrongDual ℝ Model) (valid : Key → StrongDual ℝ Model → Prop)
+    (passed : ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Key), (some sg,letters) ∈ registeredClusterTests zone →
+       let word := quarticOccurrenceWord sg letters
+       let fast := decide (∃ k ∈ word.support, fine k = true)
+       ∃ a ∈ word.support, valid a
+         (∑ k ∈ word.support, ((word k:ℝ)*(wave fast/wave (fine k))) • field a k)) :
+    ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+       (some sg,letters) ∈ registeredClusterTests (registeredActualZone emb zone) →
+       let word := quarticOccurrenceWord sg letters
+       let fast := decide (∃ k ∈ word.support, fine (emb k) = true)
+       ∃ a ∈ word.support, valid (emb a)
+         (∑ k ∈ word.support, ((word k:ℝ)*(wave fast/wave (fine (emb k)))) • field (emb a) (emb k)) := by
+  classical
+  intro sg letters test word fast
+  let big := quarticOccurrenceWord sg (emb ∘ letters)
+  have value (a : Node) : big (emb a) = word a := by
+    simp only [big,word,quarticOccurrenceWord,Finsupp.finsetSum_apply,Finsupp.single_apply,
+      Function.comp_apply,inj.eq_iff]
+  have support : big.support = word.support.image emb := by
+    ext j
+    constructor
+    · intro hj
+      obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg (emb ∘ letters) hj)
+      refine Finset.mem_image.mpr ⟨letters i,?_,rfl⟩
+      rw [Finsupp.mem_support_iff,← value]
+      exact Finsupp.mem_support_iff.mp hj
+    · intro hj
+      obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hj
+      rw [Finsupp.mem_support_iff,value]
+      exact Finsupp.mem_support_iff.mp ha
+  have near : ∀ i j, letters j ∈ registeredActualZone emb zone (letters i) :=
+    (Finset.mem_filter.mp test).2.1
+  have many : 2 ≤ word.support.card := (Finset.mem_filter.mp test).2.2
+  have active : (some sg,emb ∘ letters) ∈ registeredClusterTests zone := by
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,fun i j => (Finset.mem_filter.mp (near i j)).2,?_⟩
+    change 2 ≤ big.support.card
+    rw [support,Finset.card_image_of_injective _ inj]
+    exact many
+  have eqFast : decide (∃ k ∈ big.support, fine k = true) = fast := by
+    simp [support,fast]
+  obtain ⟨j,hj,good⟩ := passed sg (emb ∘ letters) active
+  change j ∈ big.support at hj
+  rw [support] at hj
+  obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hj
+  refine ⟨a,ha,?_⟩
+  change valid (emb a) (∑ k ∈ big.support, ((big k:ℝ)*
+    (wave (decide (∃ l ∈ big.support,fine l = true))/wave (fine k))) • field (emb a) k) at good
+  rw [eqFast,support,Finset.sum_image inj.injOn] at good
+  simpa only [value] using good
+
+#print axioms registered_actual_restrict
+
+end RestrictedElection
+
 section RegisteredFourthMaterial
 open Installation.PolarGap
 local notation "MaterialWeight" => MixedPhysicalWeight (ℕ⊕ℕ) n M
@@ -73358,6 +73424,170 @@ theorem registered_selected_entry {stage : ℕ} (par : PhysicalFeedbackParameter
   exact fit
 
 #print axioms registered_selected_entry
+
+/-- The selected wavelength table reads the square of the actual physical width. -/
+theorem registered_actual_wavelength (k : ℕ) (h : ℝ) (pos : 0 < h) (x : ℝ) (later : Letter → ℝ) :
+    chargedWaveRegister k (Real.sqrt (h^x)) later =
+      chargedWavelengthRegister (fun _ : Fin k => h^x) later := by
+  funext l
+  cases l with
+  | inl j =>
+    by_cases hj : j < k <;>
+      simp [chargedWaveRegister,chargedWavelengthRegister,hj,Real.sq_sqrt (Real.rpow_pos_of_pos pos x).le]
+  | inr j => rfl
+
+#print axioms registered_actual_wavelength
+
+/-- Pull the common election back to the actual primary. The occupied
+letters of the two later weights use the same enlarged observation room. -/
+theorem registered_actual_selected
+    {L₁ : Type*} [Fintype L₁] [DecidableEq L₁]
+    {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
+    (tensor : S₁ ≃ₗ[ℝ] SymmetricSquare Model) (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (site : MixedPhysicalSite Letter L₁ n M) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (owner:M→L₁) (H:L₁→Type*) (laws:∀i,H i→∀k,Measure (NativeMarkSource 96 k))
+    (bodies:∀i,H i→∀k,Set (NativeMarkSource 96 k)) (r:ℝ)
+    (R:∀x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (laws (owner x)) (bodies (owner x)) r x)
+    (E₀:ReachedGaussianPartition R) (U:Weight) (src:Fin U.weight.count→FixedGaussianMaterial site)
+    (other:Letter→M→ℝ) (color:Bool) (later:Letter→ℝ) (charge:ℝ) :
+    let exp₀ := blockExponent stage
+    let fine := fun _ : Fin U.weight.count => color
+    let wave₀ := fun t : Bool => if t then site.amplitude^(exp₀+2*par.β) else site.amplitude^exp₀
+    let waves := chargedWavelengthRegister (fun a => wave₀ (fine a)) later
+    let installed := site.withMaterialPhases (chargedPhaseRegister src other) waves
+    ∀ (cover : MixedPrimaryCover installed U) (geometry : Fin U.weight.count→L₁×Model×StrongDual ℝ Model),
+    (∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1) →
+    ∀ {Node Key : Type*} [Fintype Node] [DecidableEq Node] [Fintype Key] [DecidableEq Key]
+      (number : Node ≃ Fin U.weight.count) (emb : Node → Key), Function.Injective emb →
+    ∀ (bank : Key → Finset Key) (base : Key → Model) (label₀ : Key → ↥E₀.labels)
+      (ref : Key → Key → Model) (read : Key → Key → StrongDual ℝ Model),
+    let zone := registeredActualZone emb bank
+    let center := fun a => base (emb a)
+    let tag := fun a => label₀ (emb a)
+    let own := fun a => owner (tag a).val
+    let field := fun a k => read (emb a) (emb k)
+    (∀ a,(geometry (number a)).1 = own a) →
+    (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Key), (some sg,letters) ∈ registeredClusterTests bank →
+       let word := quarticOccurrenceWord sg letters
+       let fast := decide (∃ _k ∈ word.support, color = true)
+       ∃ a ∈ word.support, ∃ visible : ref a a ∈ (R (label₀ a).val).packet.window,
+          let frame := (R (label₀ a).val).packet.actualKernelCoordinates (ref a a) visible
+          charge*site.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+            ((R (label₀ a).val).normal.row (ref a a)) frame
+            (∑ k ∈ word.support, ((word k:ℝ)*(wave₀ fast/wave₀ color)) • read a k)).det|) →
+    ∀ (b large : Pos) (δ A : ℝ), 1 ≤ A →
+      ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
+      2*materialGridRadius n b ≤ site.atlas.radius →
+      (large:ℝ) = (4*((n:ℝ)+1)*(1+A*(A*2+2)))*(b:ℝ) →
+    let radius := ((n:ℝ)+1)*(b:ℝ)
+    (site.scale:ℝ)*(A*(2*radius)+2*radius) ≤ δ →
+    (∀ (origins:L₁→Model) (o:L₁) (idx:Fin n→ℤ),
+        (physicalGridSourceBody site.atlas site.center site.scale origins large o idx).Nonempty →
+        let z₀ := nativeGridCenter (origins o) large idx
+        let hit := fun a : Node => ∃ y ∈ nativeGridPaletteWindow site origins large o idx,
+          (site.chart o).symm y ∈ (site.chart (cover.source (number a))).symm '' cover.body (number a)
+        let J := fun a : Node => fderiv ℝ ((site.chart (own a):M→Model) ∘ ((site.chart o).symm:Model→M)) z₀
+        ∀ a k, hit a → hit k →
+          emb k ∈ bank (emb a) ∧ ref (emb a) (emb a) = center a ∧
+          ‖(geometry (number k)).2.2.comp (J k) - (field a k).comp (J a)‖ ≤ site.amplitude^par.detLoss/4) →
+    ∀ (origins : L₁ → Model) (V Z : Weight) (i : Fin 3) {Cut : Type*} [Fintype Cut]
+      (G : RegisteredGridSpectrum installed U V Z i Cut) (index : Cut → Fin n → ℤ),
+      let room := fun c => tsupport (physicalGridMask site.atlas site.center site.scale origins b (G.origin c) (index c))
+      let window := fun c => (site.chart (G.origin c)).symm ''
+        (nativeGridPaletteWindow site origins b (G.origin c) (index c) ∪
+          Metric.closedBall (nativeGridCenter (origins (G.origin c)) b (index c)) (materialGridRadius n b))
+      (∀ c, G.body c = physicalGridSourceBody site.atlas site.center site.scale origins b (G.origin c) (index c)) →
+      (∀ c, G.palette c = occupiedFeedbackPalette U V Z i (room c)) →
+      (1 ≤ i.val → V.carriedByRooms window (fun c => U.occupiedLetters (room c))) →
+      (2 ≤ i.val → Z.carriedByRooms window (fun c => U.occupiedLetters (room c) ∪ V.occupiedLetters (room c))) →
+          let label := mixedGridLabel G.labels
+          let cell := mixedGridCell G.labels
+          let many := fun a : Fin G.count => 2 ≤ (label a).support.card
+          let ownerAt := fun a => G.origin (cell a)
+          (∀ t : Fin G.count,
+           let o := ownerAt t
+           let idx := index (cell t)
+           let word := label t
+          let z := nativeGridCenter (origins o) b idx
+          let shifted := fun _ : L₁ => z
+          let zero := fun _ : Fin n => (0:ℤ)
+          let O := nativeGridPaletteWindow installed shifted large o zero
+          nativeGridCenter (shifted o) large zero = z ∧
+          (physicalGridSourceBody site.atlas site.center site.scale shifted large o zero).Nonempty ∧
+          word ∈ integerPrimaryWords (fourierCellPrimaryPalette installed U cover o O) (i.val+2) ∧
+                 (2 ≤ word.support.card →
+                  let J₀ := fun a => fderiv ℝ (((site.chart (own a)):M→Model) ∘
+                    ((site.chart (o)).symm:Model→M)) z
+                  let ξ := chargedObservedFrequency site.chart geometry other (site.chart (o)) z
+                  let key := fun k : Node => (Sum.inl (number k).val : ℕ⊕ℕ)
+                  let hit := fun k : Node => ∃ y ∈ O, (site.chart (o)).symm y ∈
+                    (site.chart (cover.source (number k))).symm '' cover.body (number k)
+                  let wave := fun t : Bool => if t then site.amplitude^(exp₀+2*par.β) else site.amplitude^exp₀
+                  let y := if ∃ l ∈ word.support, chargedBandAt fine l = true then exp₀+2*par.β else exp₀
+                  ∃ sg : Fin 4 → Fin 3, ∃ letters : Fin 4 → Node,
+                    (some sg,letters) ∈ registeredClusterTests zone ∧
+                    let u := quarticOccurrenceWord sg letters
+                    let fast := decide (∃ k ∈ u.support, fine (number k) = true)
+                    u.support.image key = word.support ∧ (∀ k ∈ u.support, hit k) ∧
+                    wave fast = site.amplitude^y ∧
+                    ∃ a ∈ u.support,
+                      let reference := ∑ k ∈ u.support,
+                        ((u k:ℝ)*(wave fast/wave (fine (number k)))) • field a k
+                      let actual := ∑ l ∈ word.support, ((word l:ℝ)*(site.amplitude^y/waves l)) • ξ l
+                      ‖reference.comp (J₀ a) - actual‖ ≤ site.amplitude^par.detLoss ∧
+                      ∃ visible : center a ∈ (R (tag a).val).packet.window,
+                        let frame := (R (tag a).val).packet.actualKernelCoordinates (center a) visible
+                        charge*site.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+                          ((R (tag a).val).normal.row (center a)) frame reference).det|)) := by
+  classical
+  intro exp₀ fine wave₀ waves installed cover geometry named Node Key _ _ _ _ number emb inj bank base
+    label₀ ref read zone center tag own field home passed b large δ A one compare carry fits scale
+    radius collar comparisonRows origins V Z i Cut _ G index room window domain alphabet second third
+    label cell many ownerAt t o idx word z shifted zero O
+  have roomFit : 4*(radius+A*(A*(2*radius)+2*radius)) ≤ (large:ℝ) := by
+    rw [scale]
+    dsimp only [radius]
+    exact le_of_eq (by ring)
+  have selected : word ∈ selectedReturnWordSet (G.palette (cell t)) (i.val+2)
+      (G.body (cell t)) (installed.forcing U V Z i (G.origin (cell t))) :=
+    (mixedGridIndex G.labels t).2.property
+  rw [alphabet,domain] at selected
+  obtain ⟨originEq,nonempty,member,_⟩ := registered_selected_word_window installed U V Z cover named
+    carry origins b G.origin index fits δ A one compare large i (cell t) collar roomFit
+    second third word selected
+  refine ⟨originEq,nonempty,member,?_⟩
+  intro mixed J₀ ξ key hit wave y
+  have bound : i.val+2 ≤ 4 := by omega
+  let valid := fun (k:Key) (frequency : StrongDual ℝ Model) =>
+    ∃ visible : ref k k ∈ (R (label₀ k).val).packet.window,
+      let frame := (R (label₀ k).val).packet.actualKernelCoordinates (ref k k) visible
+      charge*site.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+        ((R (label₀ k).val).normal.row (ref k k)) frame frequency).det|
+  have accepted := registered_actual_restrict emb inj bank (fun _ => color) wave₀ read valid passed
+  have comparison := comparisonRows shifted o zero nonempty
+  rw [show nativeGridCenter (shifted o) large zero = z from originEq] at comparison
+  have certified := registered_chosen_frequency_receipt cover named number zone o O (i.val+2)
+    bound word mixed member fine later exp₀ par.β par.detLoss par.beta_pos.le geometry other z own
+    field home (fun a => valid (emb a)) accepted (fun j k hj hk => by
+      obtain ⟨withinZone,_,err⟩ := comparison j k hj hk
+      exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,withinZone⟩,err⟩)
+  obtain ⟨sg,letters,test,rows⟩ := certified
+  refine ⟨sg,letters,test,?_⟩
+  intro u fast
+  obtain ⟨same,active,exactWave,k,hk,separation,error,_⟩ := rows
+  refine ⟨same,active,exactWave,k,hk,?_⟩
+  intro reference actual
+  refine ⟨error,?_⟩
+  have self : ref (emb k) (emb k) = center k :=
+    (comparison k k (active k hk) (active k hk)).2.1
+  change valid (emb k) reference at separation
+  dsimp only [valid] at separation
+  rw [self] at separation
+  exact separation
+
+#print axioms registered_actual_selected
 
 /-- Read only the selected mixed entries, retaining the all-singleton alternative.
 The quadratic blank uses the shortened depth. Later blanks also carry their
