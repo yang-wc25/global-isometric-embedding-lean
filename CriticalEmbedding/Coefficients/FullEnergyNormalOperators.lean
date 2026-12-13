@@ -143,6 +143,21 @@ private def normalSheetOn {X B I : Type} [TopologicalSpace X] [TopologicalSpace 
   exact ⟨fun w => (tr (e w.val)).2,continuous_snd.comp
     (tr.continuousOn.comp_continuous cont lands)⟩
 
+-- Read the dependent equality and the deck equation in an arbitrary
+-- orientation atlas, before unfolding any energy spaces or costalks.
+private theorem normalAtlasNumber {B I : Type} [TopologicalSpace B]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (T : Atlas (ι := I) N) (j : I) (y : T.Total) (t : B) (v : N t)
+    (eq : (⟨T.proj y,(T.primitive y).val⟩ : Σ a : B, N a) = ⟨t,v⟩) :
+    (T.core.localTriv j y).2.val = T.read j t v :=
+  (T.chart_reads j y).trans (congrArg (fun u : Σ a : B, N a => T.read j u.1 u.2) eq)
+
+private theorem normalAtlasFlip {B I : Type} [TopologicalSpace B]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (T : Atlas (ι := I) N) (j : I) (y y' : T.Total) (eq : y' = T.deck y) :
+    (T.core.localTriv j y').2 = IntegralOrientationCover.flip (T.core.localTriv j y).2 :=
+  (congrArg (fun u : T.Total => (T.core.localTriv j u).2) eq).trans (T.chart_deck j y)
+
 -- First return from the ambient chart to the rectangle, then project onto its base.
 private def normalBaseOn {X : TopCat.{0}} {B P Y : Type} [TopologicalSpace B]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -622,6 +637,24 @@ private abbrev orientationFieldsOfCover {B X I : Type}
   domainLaw := fun T => dom T.domain
   readingLaw := reads
 
+-- Unpack all dependencies with the eight abstract field types fixed.
+-- In particular the two local laws are projections of the same row
+-- for the same atlas, coefficient map and covering equivalence.
+private theorem normalOrientationOfSupply
+    (F : NormalOrientationFields) (Result : Type)
+    (make : ∀ (T : F.atlasType) (ξ : F.coefficientType) (e : F.coverType T),
+      F.projectionLaw T e → F.minusLaw T e → F.primitiveLaw T ξ e →
+      F.domainLaw T → F.readingLaw T → Result)
+    {covered : F.atlasType → Prop}
+    {rows : ∀ T : F.atlasType, F.coefficientType → F.coverType T → Prop}
+    (supply : ∃ (T : F.atlasType) (ξ : F.coefficientType) (e : F.coverType T),
+      covered T ∧ F.projectionLaw T e ∧ F.minusLaw T e ∧ F.primitiveLaw T ξ e ∧ rows T ξ e)
+    (splitRows : ∀ T ξ e, rows T ξ e → F.domainLaw T ∧ F.readingLaw T) :
+    Nonempty Result := by
+  obtain ⟨T,ξ,e,_,project,minus,primitive,all⟩ := supply
+  have laws := splitRows T ξ e all
+  exact ⟨make T ξ e project minus primitive laws.1 laws.2⟩
+
 private def normalNativeFields : NormalOrientationFields :=
   orientationFieldsOfCover (B := ↥Disc) (X := Mk) (I := Mk)
     (L := fun m₀ : Mk => ↥(Orientation m₀))
@@ -642,6 +675,7 @@ local notation "roomFields" => normalNativeFields (M := M) (n := n) (pos := pos)
 -- the eight field types are needed. Avoid expanding the energy atlas.
 section
 attribute [local irreducible] normalNativeFields
+set_option backward.isDefEq.respectTransparency true
 -- This structure records the original atlas and laws. It has no recursive
 -- arguments and is used only by projecting those eight fields.
 set_option genSizeOf false
@@ -673,16 +707,14 @@ theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt 
     x s c b R hR hf hs metric hn inj η frames
   refine Exists.elim supply ?_
   intro L hT
-  refine Exists.elim hT ?_
-  intro T hξ
-  refine Exists.elim hξ ?_
-  intro ξ hE
-  refine Exists.elim hE ?_
-  intro E facts
-  have rows := facts.2.2.2.2
-  exact ⟨L,⟨⟨T,ξ,E,facts.2.1,facts.2.2.1,facts.2.2.2.1,
-    (fun i t ht hp => (rows i t ht hp).1),
-    (fun i t ht hp => (rows i t ht hp).2.2)⟩⟩⟩
+  refine ⟨L,normalOrientationOfSupply
+    (normalNativeFields (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+      hR hf hs metric hn inj η frames L) (Orients L)
+    (fun T ξ e proj neg value dom read => ⟨T,ξ,e,proj,neg,value,dom,read⟩) hT ?_⟩
+  intro T ξ e rows
+  exact ⟨fun i t ht hp => (rows i t ht hp).1,
+    fun i t ht hp => (rows i t ht hp).2.2⟩
 
 variable (S : FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H)
@@ -711,13 +743,16 @@ local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := cod
 
 theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
     ((χ i) w).val=S.atlas.read i.index (π₀ i w) (prim w.val) := by
-  exact (S.atlas.chart_reads i.index (S.cover w.val)).trans
-    (congrArg (fun v : Σ t : Disc,costalk trueGood t.val cDim => S.atlas.read i.index v.1 v.2)
-      (S.primitive w.val))
+  exact normalAtlasNumber (B := ↥Disc) (I := ↥Disc)
+    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
+    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
+    S.atlas i.index (S.cover w.val) (π₀ i w) (prim w.val) (S.primitive w.val)
 
 theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) := by
-  exact (congrArg (fun v : S.atlas.Total => (S.atlas.core.localTriv i.index v).2)
-    (S.minus w.val)).trans (S.atlas.chart_deck i.index (S.cover w.val))
+  exact normalAtlasFlip (B := ↥Disc) (I := ↥Disc)
+    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
+    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
+    S.atlas i.index (S.cover w.val) (S.cover (Atlas.pullbackNeg full μ w.val)) (S.minus w.val)
 
 variable (i : FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H)
