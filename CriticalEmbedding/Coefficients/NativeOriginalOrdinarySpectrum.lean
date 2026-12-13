@@ -12,6 +12,8 @@ angular chart of the original compression. -/
 
 noncomputable section
 set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxSize 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -25,10 +27,11 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.PhysicalRegister Incidence.FundedInventory
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
@@ -273,7 +276,6 @@ private theorem reserve_map_germ {k : ℕ}
   exact inc (Metric.ball_subset_ball ((min_le_left β ρ).trans (min_le_right α δ)) hy)
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
