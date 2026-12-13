@@ -167,6 +167,10 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
+set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency true
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -193,6 +197,7 @@ local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds
 local notation:max "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation:max "AtMark" t:arg => sprayMark ord (μ t)
 
+set_option maxHeartbeats 5000000 in
 /-- One continued table, including its equality on every fixed
 zeroth-value fiber. Each original group keeps its own center data. -/
 structure MaterialKernelPatch.RawSignedProgram (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
@@ -237,6 +242,7 @@ structure MaterialKernelPatch.RawSignedProgram (q : Parameter) (a : ChartSpace) 
           weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
             packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (right i.1 w i.2)) t.val
 
+set_option maxHeartbeats 4000000 in
 private theorem MaterialKernelPatch.atlasProgramOfTables
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (room : 17*96≤n) (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
