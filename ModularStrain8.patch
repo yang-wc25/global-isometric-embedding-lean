@@ -1,0 +1,572 @@
+diff --git a/CriticalEmbedding/Feedback/ActualPaidPalette.lean b/CriticalEmbedding/Feedback/ActualPaidPalette.lean
+index d28ccad37462d4213d8d9f04ae1e689c77da4871..c543eb95c625b54aec8a3d5f97b3f39f067f5dfb 100644
+--- a/CriticalEmbedding/Feedback/ActualPaidPalette.lean
++++ b/CriticalEmbedding/Feedback/ActualPaidPalette.lean
+@@ -415,6 +415,8 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMean (reserveMean : Bool)
+                     let geo := E₀.chargedGridPhaseData R order step d₀ atoms
+                     let groups := E₀.chargedGridRoom R order step atoms
+                     (if reserveMean then
++                      E₀.RegisteredReplacementWindow R order step atoms prim (p stage) (q stage)
++                        scalar par band η u ∧
+                       3 ≤ (cost.meanError 0:ℝ) ∧
+                       (∀ o z, z ∈ site.obs o →
+                         (∑ a, registeredPrimaryPositionPrice site U grade o z a) ≤
+@@ -861,13 +863,20 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
+             exact ⟨jets.1, fun m hm => jets.2 m (hm.trans depthOK)⟩) aggregate
+           movement
+       have tight := E₀.registered_elected_mean_two (q:=criticalDim n-n) R dual basis
+-        phase₁ wave₁ stage grade order rates _ lossPaid _ _ means sourcePaid combined step atoms fresh
++        phase₁ wave₁ stage grade order rates
++        (registeredPhysicalAtoms geometry stage grade tags (slots stage) (det stage) d power
++          reply.pre reply.mass reply.intensity reply.shape reply.frequency)
++        lossPaid (E₀.triangleMean R order (p stage) scalar (d₀:ℝ))
++        (registeredSignedMeanScale ((d₀:ℝ)^2) normal) means sourcePaid combined step atoms fresh
+         widthPaid movePaid movement (fun o => (evaluated o).1) (fun _ => (d₀:ℝ)^2)
+       cases reserveMean with
+       | false =>
+         exact registered_first_mean_forget_share (q:=criticalDim n-n) (raw:=cost) (portion:=2)
+           (by norm_num <;> exact (by norm_num : (2:ℝ) ≤ 3).trans errPaid) (tight phase₁ wave₁)
+       | true =>
++        refine ⟨E₀.registered_replacement_window R order step atoms prim (p stage) (q stage)
++          scalar par band η u (fun j => lt_of_lt_of_le (by norm_num : (0:ℝ)<1/2) (bounds j).1)
++          rows solve,?_⟩
+         let liveCore (o : ↥data.indices) : Type _ :=
+           ↥(nominalUnitChartCore (f:=data.P) data.b data.inventory data.raw'
+             data.z data.m data.ρ data.sf data.θ data.d data.ds data.ε 1 data.C data.code
+diff --git a/CriticalEmbedding/Feedback/CombinedReturn.lean b/CriticalEmbedding/Feedback/CombinedReturn.lean
+index a7386164bf17fef0f70784a0a9b733eae11b4a4b..073b45a0f73b653248f639d58e09f299b232cdb8 100644
+--- a/CriticalEmbedding/Feedback/CombinedReturn.lean
++++ b/CriticalEmbedding/Feedback/CombinedReturn.lean
+@@ -912,6 +912,476 @@ theorem ReachedGaussianPartition.registered_aggregate_correction (order : ℕ) (
+     rfl
+   exact ⟨eq,fun k => eq.iteratedFDerivWithin (𝕜:=ℝ) k⟩
+ 
++section RegisteredReplacement
++
++/-- Take the signed sum against the old gains before estimating it.
++The absolute row bound is used only for the new inverse. -/
++theorem registered_gain_displacement {I : Type*} [Fintype I]
++    (B : I → ℝ) (floor : ∀ i, 0 < B i) (R₀ R₁ : I → I → ℝ)
++    (u v : I → ℝ) {θ : ℝ} (small : θ < 1)
++    (row : ∀ i, ∑ j, |R₁ i j| ≤ θ*B i)
++    (old : ∀ i, u i * B i = B i - ∑ j, u j * R₀ i j)
++    (new : ∀ i, v i * B i = B i - ∑ j, v j * R₁ i j)
++    (ε : ℝ) (paid : ∀ i, |∑ j, u j * (R₁ i j-R₀ i j)| ≤ ε*B i) :
++    ∀ i, |v i-u i| ≤ ε/(1-θ) := by
++  classical
++  intro i
++  obtain ⟨p,_,hmax⟩ := Finset.exists_max_image (Finset.univ : Finset I)
++    (fun j => |v j-u j|) ⟨i,Finset.mem_univ i⟩
++  let D₀ := |v p-u p|
++  have large (j : I) : |v j-u j| ≤ D₀ := hmax j (Finset.mem_univ j)
++  have diff : (v p-u p)*B p =
++      -((∑ j, (v j-u j)*R₁ p j) + ∑ j, u j*(R₁ p j-R₀ p j)) := by
++    rw [sub_mul,new p,old p]
++    simp only [sub_mul,mul_sub,Finset.sum_sub_distrib]
++    ring
++  have absorb : D₀*B p ≤ (D₀*θ+ε)*B p := by
++    calc
++      _ = |(v p-u p)*B p| := by rw [abs_mul,abs_of_pos (floor p)]
++      _ ≤ (∑ j, |(v j-u j)*R₁ p j|) + ε*B p := by
++        rw [diff,abs_neg]
++        exact (abs_add_le _ _).trans
++          (add_le_add (Finset.abs_sum_le_sum_abs _ _) (paid p))
++      _ ≤ D₀*(∑ j, |R₁ p j|) + ε*B p := by
++        rw [Finset.mul_sum]
++        exact add_le_add (Finset.sum_le_sum fun j _ => by
++          rw [abs_mul]
++          exact mul_le_mul_of_nonneg_right (large j) (abs_nonneg _)) le_rfl
++      _ ≤ D₀*(θ*B p) + ε*B p :=
++        add_le_add (mul_le_mul_of_nonneg_left (row p) (abs_nonneg _)) le_rfl
++      _ = _ := by ring
++  have h := (mul_le_mul_iff_left₀ (floor p)).mp absorb
++  apply (large i).trans
++  rw [le_div_iff₀ (sub_pos.mpr small)]
++  linarith only [h]
++
++/-- Recompute the positive gains before comparing the new mean. -/
++theorem registered_gain_retune {I : Type*} [Fintype I]
++    (B : I → ℝ) (floor : ∀ i, 0 < B i) (R₀ R₁ : I → I → ℝ)
++    (u : I → ℝ) {η γ : ℝ} (small : η+γ < 1/2)
++    (row : ∀ i, ∑ j, |R₀ i j| ≤ η*B i)
++    (old : ∀ i, u i * B i = B i - ∑ j, u j * R₀ i j)
++    (budget : ∀ i, ∑ j, |R₁ i j-R₀ i j| ≤ γ*B i) :
++    (∀ i, ∑ j, |R₁ i j| ≤ (η+γ)*B i) ∧
++    ∃ v : I → ℝ, (∀ i, 0 < v i) ∧ (∀ i, v i ≤ 2) ∧
++      (∀ i, |v i-1| ≤ (η+γ)/(1-(η+γ))) ∧
++      (∀ i, v i*B i = B i - ∑ j, v j*R₁ i j) ∧
++      ∀ ε : ℝ, (∀ i, |∑ j, u j*(R₁ i j-R₀ i j)| ≤ ε*B i) →
++        ∀ i, |v i-u i| ≤ ε/(1-(η+γ)) := by
++  have rows (i : I) : ∑ j, |R₁ i j| ≤ (η+γ)*B i := by
++    rw [add_mul]
++    apply le_trans _ (add_le_add (row i) (budget i))
++    rw [← Finset.sum_add_distrib]
++    exact Finset.sum_le_sum fun j _ => by
++      calc
++        _ = |R₀ i j + (R₁ i j-R₀ i j)| := by congr 1 <;> ring
++        _ ≤ _ := abs_add_le _ _
++  obtain ⟨v,pos,close,solve,_⟩ := registered_slot_feedback B floor R₁ small rows
++  refine ⟨rows,v,pos,?_,close,solve,registered_gain_displacement B floor R₀ R₁ u v
++    (θ:=η+γ) (by linarith only [small]) rows old solve⟩
++  intro i
++  have one : (η+γ)/(1-(η+γ)) ≤ 1 := by
++    rw [div_le_iff₀ (by linarith only [small] : 0 < 1-(η+γ))]
++    linarith only [small]
++  linarith only [(le_abs_self _).trans ((close i).trans one)]
++
++#print axioms registered_gain_displacement
++#print axioms registered_gain_retune
++
++set_option maxHeartbeats 8000000 in
++theorem ReachedGaussianPartition.registered_column_change
++    {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ} (d : Pos)
++    (Q : OriginalAngularAtoms ν) (F G H : GlobalSamplingPrimary Θ n M)
++    (i : ↥E₀.labels) (z : X) (hz : z ∈ (E₀.equation R i).domain) :
++    (E₀.registeredNormalizedColumn R d Q F H).chartRead i z -
++      (E₀.registeredNormalizedColumn R d Q F G).chartRead i z =
++      (E₀.registeredNormalizedColumn R d Q G H).chartRead i z := by
++  let A := fun U V => E₀.registeredNormalizedColumn R d Q U V
++  rw [(A F H).same i hz,(A F G).same i hz,(A G H).same i hz]
++  simp only [A,(E₀.equation R i).readGlobalMeanTensor_eq_fixedStressRead,Function.comp_apply,
++    E₀.registered_normalized_read R,Pi.smul_apply,Pi.sub_apply,map_smul,map_sub]
++  simp only [smul_sub]
++  abel
++
++#print axioms ReachedGaussianPartition.registered_column_change
++
++set_option maxHeartbeats 14000000 in
++/-- The frozen field cancels from the signed history before any
++derivative is estimated. Only the old to new column is needed. -/
++theorem ReachedGaussianPartition.registered_density_change
++    {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ} (d : Pos)
++    (Q : OriginalAngularAtoms ν) (F G H : GlobalSamplingPrimary Θ n M)
++    (order m : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
++    (z : X) (hz : z ∈ (E₀.equation R i).domain) :
++    let D₀ := fun U V => ((E₀.registeredNormalizedColumn R d Q U V).registeredSignedStage
++      R E₀ order m).densityRead R E₀ order 1 0 i a z
++    D₀ F H - D₀ F G = D₀ G H := by
++  let A := fun U V => E₀.registeredNormalizedColumn R d Q U V
++  let pair : Fin 2 → ReachedGaussianTarget R E₀ := ![A F G,A G H]
++  have init (j : ↥E₀.labels) (y : X) (hy : y ∈ (E₀.equation R j).domain) :
++      (A F H).chartRead j y = ∑ k, (1:ℝ) • (pair k).chartRead j y := by
++    rw [Fin.sum_univ_two,one_smul,one_smul]
++    rw [add_comm]
++    exact sub_eq_iff_eq_add.mp (E₀.registered_column_change R d Q F G H j y hy)
++  have row : ((A F H).registeredSignedStage R E₀ order m).chartRead i z =
++      ((A F G).registeredSignedStage R E₀ order m).chartRead i z +
++      ((A G H).registeredSignedStage R E₀ order m).chartRead i z := by
++    have lin := E₀.registered_history_linear R pair (fun _ => 1) order (A F H) init m i z hz
++    rw [Fin.sum_univ_two,one_smul,one_smul] at lin
++    exact lin
++  intro D₀
++  rw [sub_eq_iff_eq_add,add_comm]
++  dsimp only [A] at row
++  simp [D₀,ReachedGaussianTarget.densityRead,SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected,
++    row,map_add]
++
++#print axioms ReachedGaussianPartition.registered_density_change
++
++set_option maxHeartbeats 13000000 in
++/-- Evaluate the gain defect from a single aggregate history, with
++the summation over the old physical weights inside every stage. -/
++theorem ReachedGaussianPartition.registered_gain_signed_read
++    {I : Type*} [Fintype I] (seed : I → ReachedGaussianTarget R E₀)
++    (u : I → ℝ) (order q : ℕ) (d : ℝ)
++    (room : I → ↥E₀.labels) (slot : ∀ i, Fin (R (room i).val).packet.count)
++    (z : I → X) (i : I) (hz : z i ∈ (E₀.equation R (room i)).domain) :
++    let T := E₀.registeredAggregateTarget R seed u
++    let density := fun j m k => ((seed j).registeredSignedStage R E₀ order m).densityRead
++      R E₀ order 1 0 (room k) (slot k) (z k)
++    (∑ j, u j * (d^2 * registeredSignedResponse q d density i j)) =
++      -(d^2 * ∑ m : Fin (q+1), (T.registeredWeightedStage R E₀ order d m.val).densityRead
++        R E₀ order 1 0 (room i) (slot i) (z i)) := by
++  intro T density
++  have stage (m : Fin (q+1)) :
++      (T.registeredWeightedStage R E₀ order d m.val).densityRead
++        R E₀ order 1 0 (room i) (slot i) (z i) = d^m.val * ∑ j, u j * density j m.val i := by
++    rw [T.registered_weighted_density R E₀]
++    have sum := E₀.registered_history_sum R seed u order m.val (room i) (z i) hz
++    change (T.registeredSignedStage R E₀ order m.val).chartRead (room i) (z i) = _ at sum
++    simp [ReachedGaussianTarget.densityRead,SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected,
++      sum,density,map_sum,map_smul,smul_eq_mul]
++  simp only [stage,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,Finset.mul_sum]
++  apply congrArg Neg.neg
++  rw [Finset.sum_comm]
++  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
++
++#print axioms ReachedGaussianPartition.registered_gain_signed_read
++
++/-- A test for every replacement of the primary on exactly the same
++grid and exactly the same angular rule. Only the response of the change
++is tested. The new normal fields and the new positive gains are solved
++together. No smallness of the original to new pointwise Gram difference
++at the final comparison tolerance is required. -/
++abbrev ReachedGaussianPartition.RegisteredReplacementWindow (order : ℕ) (step : Pos)
++    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
++      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
++    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
++      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
++    (p q : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
++    (η : ℝ) (u : E₀.registeredSheetIndex R step → ℝ) : Prop :=
++    let width : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
++    let d := (width:ℝ)
++    let a := d^2
++    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d step
++    let I₀ := E₀.registeredSheetIndex R step
++    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
++    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
++    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d (c i)
++    let Family := ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
++      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M
++    let seed := fun (U V : Family) => fun j : I₀ => E₀.registeredNormalizedColumn R width (atoms j.1 j.2)
++      (U j.1 j.2) (V j.1 j.2)
++    let Hⱼ := fun U V j => (seed U V j).registeredSignedStage R E₀ order
++    let density := fun U V j m (i : I₀) => (Hⱼ U V j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
++    let response := fun U V i j => a * registeredSignedResponse q d (density U V) i j
++    ∀ (nextGrid : Family),
++    let Δ := response prim nextGrid
++    let old := response frozen prim
++    let new := response frozen nextGrid
++    let shift := E₀.registeredAggregateTarget R (seed prim nextGrid) u
++    let signed := fun i : I₀ => -(a * ∑ m : Fin (q+1),
++      (shift.registeredWeightedStage R E₀ order d m.val).densityRead
++        R E₀ order 1 0 i.1 (loc i).1 (c i))
++    (∀ i j, new i j - old i j = Δ i j) ∧
++    (∀ i, (∑ j, u j*Δ i j) = signed i) ∧
++    ∀ γ : ℝ, η+γ < 1/2 → (∀ i, ∑ j, |Δ i j| ≤ γ*B i) →
++    (∀ i, ∑ j, |new i j| ≤ (η+γ)*B i) ∧
++    ∃ v : I₀ → ℝ, (∀ i, 0 < v i) ∧ (∀ i, v i ≤ 2) ∧
++    (∀ i, |v i-1| ≤ (η+γ)/(1-(η+γ))) ∧
++    (∀ i, v i*B i = B i - ∑ j, v j*new i j) ∧
++    (∀ ε : ℝ, (∀ i, |signed i| ≤ ε*B i) →
++      ∀ i, |v i-u i| ≤ ε/(1-(η+γ))) ∧
++    let T := E₀.registeredAggregateTarget R (seed frozen nextGrid) v
++    let W := fun m => T.registeredWeightedStage R E₀ order d m
++    ∃ P : Fin (q+1) → ↥E₀.labels → QuarticMeanField n M,
++      (∀ j i, tsupport (P j i).field ⊆ tsupport (E₀.amplitude R i)) ∧
++      (∀ j, E₀.PlacedMaterialGerms R order 1 0
++        (T.registeredSignedStage R E₀ order j.val).tensorField (P j)) ∧
++      let normal := finiteNormalMean Finset.univ (fun j : Fin (q+1) =>
++        registeredSignedMeanScale (d^j.val) (finiteNormalMean Finset.univ (P j)))
++      let fresh := fun i l => (nextGrid i l).reweight (fun _ => v ⟨i,l⟩)
++      ∀ o : L,
++        let ob := site.chart o
++        let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
++        let base := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
++        let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
++          (registeredSignedMeanScale a normal).field)
++        let residual := fun z => a • ∑ m : Fin (q+1), ∑ i : ↥E₀.labels,
++          (W m.val).registeredOwnerDifference R E₀ order p (q-m.val) C par band step i (atoms i) ob z
++        EqOn (changed - base + strain) residual ob.target ∧
++        ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - base + strain) ob.target)
++          (iteratedFDerivWithin ℝ k residual ob.target) ob.target
++
++set_option maxHeartbeats 65000000 in
++theorem ReachedGaussianPartition.registered_replacement_window (order : ℕ) (step : Pos)
++    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
++      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
++    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
++      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
++    (p q : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
++    (η : ℝ) (u : E₀.registeredSheetIndex R step → ℝ) :
++    let width : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
++    let d := (width:ℝ)
++    let a := d^2
++    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d step
++    let I₀ := E₀.registeredSheetIndex R step
++    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
++    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
++    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d (c i)
++    let seed := fun j : I₀ => E₀.registeredNormalizedColumn R width (atoms j.1 j.2)
++      (frozen j.1 j.2) (prim j.1 j.2)
++    let Hⱼ := fun j => (seed j).registeredSignedStage R E₀ order
++    let density := fun j m (i : I₀) => (Hⱼ j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
++    let response := fun i j => a * registeredSignedResponse q d density i j
++    (∀ i, 0 < B i) → (∀ i, ∑ j, |response i j| ≤ η*B i) →
++    (∀ i, u i*B i = B i - ∑ j, u j*response i j) →
++    E₀.RegisteredReplacementWindow R order step atoms prim p q C par band η u := by
++  classical
++  intro width d a frozen I₀ loc c B first hist den response floor rows solve
++  unfold ReachedGaussianPartition.RegisteredReplacementWindow
++  intro w d₁ a₁ frozen₁ I₁ loc₁ c₁ B₁ Family seed Hⱼ density read nextGrid Δ old new shift signed
++  have difference (i j : I₁) : new i j - old i j = Δ i j := by
++    have hc : c i ∈ (E₀.equation R i.1).domain :=
++      (E₀.buffer i.1.val).2.trans inter_subset_left
++        ((mem_physicalLatticeSites (closedBall (R i.1.val).center (E₀.width i.1.val))
++          (isCompact_closedBall _ _) step _).mp (loc i).2.property)
++    dsimp only [new,old,Δ,read,registeredSignedResponse]
++    rw [← mul_sub,show ∀ s t : ℝ, -s - -t = -(s-t) from fun s t => by ring,← Finset.sum_sub_distrib]
++    apply congrArg (fun y : ℝ => a₁ * -y)
++    apply Finset.sum_congr rfl
++    intro m _
++    rw [← mul_sub]
++    exact congrArg (fun y : ℝ => d₁^m.val * y)
++      (E₀.registered_density_change R width (atoms j.1 j.2) (frozen j.1 j.2) (prim j.1 j.2)
++        (nextGrid j.1 j.2) order m.val i.1 (loc i).1 (c i) hc)
++  have defect (i : I₁) : (∑ j, u j*Δ i j) = signed i := by
++    have hc : c i ∈ (E₀.equation R i.1).domain :=
++      (E₀.buffer i.1.val).2.trans inter_subset_left
++        ((mem_physicalLatticeSites (closedBall (R i.1.val).center (E₀.width i.1.val))
++          (isCompact_closedBall _ _) step _).mp (loc i).2.property)
++    exact E₀.registered_gain_signed_read R (seed prim nextGrid) u order q d
++      (fun j => j.1) (fun j => (loc j).1) c i hc
++  refine ⟨difference,defect,?_⟩
++  intro γ small cap
++  obtain ⟨bound,v,pos,top,close,balanced,motion⟩ :=
++    registered_gain_retune B floor old new u (η:=η) (γ:=γ) small rows solve
++      (fun i => by simp only [difference]; exact cap i)
++  refine ⟨bound,v,pos,top,close,balanced,?_,?_⟩
++  · intro ε paid
++    apply motion ε
++    intro i
++    simp only [difference,defect]
++    exact paid i
++  exact E₀.registered_aggregate_correction R order step atoms nextGrid p q C par band
++    v floor pos balanced
++
++#print axioms ReachedGaussianPartition.registered_replacement_window
++end RegisteredReplacement
++
++section RegisteredAggregateRetune
++
++set_option maxHeartbeats 9000000 in
++/-- A column equality on the physical room transfers the jet of the
++whole signed change. No equality of the extensions outside the room
++is needed. -/
++theorem ReachedGaussianPartition.registered_aggregate_change_read {I : Type*} [Fintype I]
++    (seed fresh delta : I → ReachedGaussianTarget R E₀) (u : I → ℝ)
++    (same : ∀ j i z, z ∈ (E₀.equation R i).domain →
++      (fresh j).chartRead i z - (seed j).chartRead i z = (delta j).chartRead i z)
++    (J : ℕ) (w : Pos) {changeFee : ℝ} :
++    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
++    let D := E₀.registeredAggregateTarget R delta u
++    (∀ i, WeightedJetBound J w (O i) (D.chartRead i) changeFee) →
++    ∀ i, WeightedJetBound J w (O i)
++      (fun z => ∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)) changeFee := by
++  intro O D paid i
++  have jet : ForcingJet J w (O i) (O i) (D.chartRead i) changeFee :=
++    ⟨(D.smooth i).contDiffOn,(D.smooth i).contDiffOn.of_le (by simp),paid i⟩
++  have eq : EqOn (fun z => ∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z))
++      (D.chartRead i) (O i) := by
++    intro z hz
++    change (∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)) =
++      ∑ j, u j • (delta j).chartRead i z
++    exact Finset.sum_congr rfl fun j _ => congrArg (u j • ·) (same j i z hz)
++  exact (ForcingJet.congr (E₀.equation R i).openDomain Subset.rfl jet eq).budget.2
++
++#print axioms ReachedGaussianPartition.registered_aggregate_change_read
++
++set_option maxHeartbeats 14000000 in
++/-- The signed sum at the old gains is a single purchase. Only the
++second difference uses the displacement of the gains. Both comparisons
++use the original open domain and the same observing width. -/
++theorem ReachedGaussianPartition.registered_aggregate_shift {I : Type*} [Fintype I]
++    (seed fresh : I → ReachedGaussianTarget R E₀) (u v : I → ℝ)
++    (J : ℕ) (w : Pos) (i : ↥E₀.labels) {total changeFee gainFee : ℝ} :
++    let O := (E₀.equation R i).domain
++    let A := E₀.registeredAggregateTarget R seed u
++    let B := E₀.registeredAggregateTarget R fresh v
++    WeightedJetBound J w O (A.chartRead i) total →
++    WeightedJetBound J w O
++      (fun z => ∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)) changeFee →
++    WeightedJetBound J w O
++      (fun z => ∑ j, (v j-u j) • (fresh j).chartRead i z) gainFee →
++    WeightedJetBound J w O (B.chartRead i - A.chartRead i) (changeFee+gainFee) ∧
++    WeightedJetBound J w O (B.chartRead i) (total+changeFee+gainFee) := by
++  intro O A B paid changed moved
++  let delta := fun z => ∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)
++  let shift := fun z => ∑ j, (v j-u j) • (fresh j).chartRead i z
++  have split : B.chartRead i - A.chartRead i = delta + shift := by
++    funext z
++    change (∑ j, v j • (fresh j).chartRead i z) - (∑ j, u j • (seed j).chartRead i z) =
++      (∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)) +
++        (∑ j, (v j-u j) • (fresh j).chartRead i z)
++    rw [← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
++    apply Finset.sum_congr rfl
++    intro j _
++    rw [smul_sub,sub_smul]
++    abel
++  have op : IsOpen O := (E₀.equation R i).openDomain
++  have sd : ContDiffOn ℝ ∞ delta O :=
++    (ContDiff.sum (s:=Finset.univ) (fun j _ =>
++      (((fresh j).smooth i).sub ((seed j).smooth i)).const_smul (u j))).contDiffOn
++  have ss : ContDiffOn ℝ ∞ shift O :=
++    (ContDiff.sum (s:=Finset.univ) (fun j _ =>
++      ((fresh j).smooth i).const_smul (v j-u j))).contDiffOn
++  have prior : ForcingJet J w O O (A.chartRead i) total :=
++    ⟨(A.smooth i).contDiffOn,(A.smooth i).contDiffOn.of_le (by simp),paid⟩
++  have diff : ForcingJet J w O O delta changeFee := ⟨sd,sd.of_le (by simp),changed⟩
++  have motion : ForcingJet J w O O shift gainFee := ⟨ss,ss.of_le (by simp),moved⟩
++  have combined := ForcingJet.add op Subset.rfl diff motion
++  rw [← split] at combined
++  have full := ForcingJet.add op Subset.rfl prior combined
++  rw [show A.chartRead i + (B.chartRead i - A.chartRead i) = B.chartRead i by abel,
++    ← add_assoc] at full
++  exact ⟨combined.budget.2,full.budget.2⟩
++
++set_option maxHeartbeats 18000000 in
++/-- A pointwise sum of the new column norms suffices. The old columns
++need no individual prices, and no supremum is taken before summing the
++signed column differences at the original gains. -/
++theorem ReachedGaussianPartition.registered_aggregate_retune {I : Type*} [Fintype I]
++    (seed fresh : I → ReachedGaussianTarget R E₀) (u v : I → ℝ)
++    (J : ℕ) (w : Pos) {total changeFee gap mass : ℝ}
++    (gp : 0 ≤ gap) (mp : 0 ≤ mass) (smallGain : ∀ j, |v j-u j| ≤ gap) :
++    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
++    let A := E₀.registeredAggregateTarget R seed u
++    let B := E₀.registeredAggregateTarget R fresh v
++    (∀ i, WeightedJetBound J w (O i) (A.chartRead i) total) →
++    (∀ i, WeightedJetBound J w (O i)
++      (fun z => ∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)) changeFee) →
++    (∀ i, ∀ k ≤ J, ∀ z ∈ O i,
++      (∑ j, (w:ℝ)^k * ‖iteratedFDeriv ℝ k ((fresh j).chartRead i) z‖) ≤ mass) →
++    ∀ i, WeightedJetBound J w (O i) (B.chartRead i - A.chartRead i) (changeFee+gap*mass) ∧
++      WeightedJetBound J w (O i) (B.chartRead i) (total+changeFee+gap*mass) := by
++  intro O A B paid changed columns i
++  refine E₀.registered_aggregate_shift R seed fresh u v J w i (gainFee:=gap*mass) (paid i) (changed i)
++    ⟨mul_nonneg gp mp,?_⟩
++  intro k hk z hz
++  let f := fun j => (fresh j).chartRead i
++  let b := fun j => v j-u j
++  have reg (j) : ContDiffAt ℝ k (f j) z := ((fresh j).smooth i).contDiffAt.of_le (by simp)
++  have eq : (fun y => ∑ j, b j • f j y) = ∑ j, b j • f j := by
++    funext y
++    simp only [Finset.sum_apply,Pi.smul_apply]
++  change (w:ℝ)^k * ‖iteratedFDeriv ℝ k (fun y => ∑ j, b j • f j y) z‖ ≤ gap*mass
++  rw [eq,iteratedFDeriv_sum_apply (f:=fun j => b j • f j) (u:=Finset.univ)
++    (fun j _ => (reg j).const_smul (b j))]
++  refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg w.property.le _)).trans ?_
++  refine le_trans ?_ (mul_le_mul_of_nonneg_left (columns i k hk z hz) gp)
++  rw [Finset.mul_sum,Finset.mul_sum]
++  apply Finset.sum_le_sum
++  intro j _
++  rw [iteratedFDeriv_const_smul_apply (reg j),norm_smul,Real.norm_eq_abs,mul_left_comm]
++  exact mul_le_mul_of_nonneg_right (smallGain j)
++    (mul_nonneg (pow_nonneg w.property.le _) (norm_nonneg _))
++
++#print axioms ReachedGaussianPartition.registered_aggregate_shift
++#print axioms ReachedGaussianPartition.registered_aggregate_retune
++
++set_option maxHeartbeats 28000000 in
++/-- The normalized fine columns are purchased at width d after
++multiplication by the square of the mesh ratio. Count only the active
++new columns. The width loss and the division by the mesh square apply
++only to the displaced gains. -/
++theorem ReachedGaussianPartition.registered_aggregate_retune_active
++    (J : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    (step d w width : Pos) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
++    (narrow : (d:ℝ) ≤ width) (bumps : E₀.PhysicalBumps R w)
++    (count : ℕ) (sheets : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ count)
++    (seed fresh : E₀.registeredSheetIndex R step → ReachedGaussianTarget R E₀)
++    (u v : E₀.registeredSheetIndex R step → ℝ)
++    (off : ∀ j, (fresh j).registeredVanish R E₀
++      {x | ¬ E₀.registeredFeedbackLive R step d par.β x j})
++    {total changeFee gap cost : ℝ} (gp : 0 ≤ gap) (nn : 0 ≤ cost)
++    (smallGain : ∀ j, |v j-u j| ≤ gap) :
++    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
++    let A := E₀.registeredAggregateTarget R seed u
++    let B := E₀.registeredAggregateTarget R fresh v
++    let active := (registeredReturnCount n M L count:ℝ)*(9^n*site.amplitude^(-(blockExponent stage/1024)))
++    let a := (site.amplitude^par.β)^2
++    let gainFee := ((width:ℝ)/(d:ℝ))^J * (gap*(active*(cost/a)))
++    (∀ i, WeightedJetBound J width (O i) (A.chartRead i) total) →
++    (∀ i, WeightedJetBound J width (O i)
++      (fun z => ∑ j, u j • ((fresh j).chartRead i z - (seed j).chartRead i z)) changeFee) →
++    (∀ j i, WeightedJetBound J d (O i) (a • (fresh j).chartRead i) cost) →
++    ∀ i, WeightedJetBound J width (O i) (B.chartRead i - A.chartRead i) (changeFee+gainFee) ∧
++      WeightedJetBound J width (O i) (B.chartRead i) (total+changeFee+gainFee) := by
++  classical
++  intro O A B active a gainFee paid changed each i
++  refine E₀.registered_aggregate_shift R seed fresh u v J width i (gainFee:=gainFee) (paid i) (changed i) ?_
++  let ob := site.chart (owner i.val)
++  let f := fun j => (fresh j).chartRead i
++  let live := fun z => E₀.registeredFeedbackLive R step d par.β (ob.symm z)
++  have op : IsOpen (O i) := (E₀.equation R i).openDomain
++  have ap : 0 < a := pow_pos (Real.rpow_pos_of_pos site.positive _) _
++  have an : 0 ≤ active := by
++    have hp := site.positive
++    dsimp only [active]
++    positivity
++  have fine := registered_tail_sum f (fun j => (fresh j).smooth i) live J d (O i) a cost active
++    ap nn an (fun j => each j i)
++    (fun z _ => E₀.registered_feedback_count R par count w bumps sheets step d spacing (ob.symm z))
++    (by
++      intro z hz j dead
++      have mem : z ∈ ob.target := (E₀.equation R i).inside hz
++      let Z := {x | E₀.registeredFeedbackLive R step d par.β x j}
++      have gone : ∀ᶠ y in 𝓝 z, ob.symm y ∈ Zᶜ :=
++        (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds mem)).preimage_mem_nhds
++          ((E₀.registered_live_closed R step d par.β j).isOpen_compl.mem_nhds dead)
++      filter_upwards [gone,op.mem_nhds hz] with y hy hy'
++      have eq := (fresh j).same i hy'
++      rw [(E₀.equation R i).readGlobalMeanTensor_eq_fixedStressRead,Function.comp_apply,
++        off j (owner i.val) y ((E₀.equation R i).inside hy') hy,map_zero] at eq
++      exact eq)
++    (fun j => v j-u j) gap gp smallGain
++  exact weighted_jet_scale_comparison _ (O i) d width J fine
++    ((one_le_div d.property).mpr narrow) (by rw [div_mul_cancel₀ _ d.property.ne'])
++
++#print axioms ReachedGaussianPartition.registered_aggregate_retune_active
++
++end RegisteredAggregateRetune
+ 
+ theorem ReachedGaussianTarget.registered_weighted_stage_price
+     (order m J : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+diff --git a/CriticalEmbedding/Feedback/ObserverNodePrices.lean b/CriticalEmbedding/Feedback/ObserverNodePrices.lean
+index d8b36eacee1eba7021cb705fddc35267aead5429..95bec9d2c4fc25d231f8d19ad20c377b4ce10928 100644
+--- a/CriticalEmbedding/Feedback/ObserverNodePrices.lean
++++ b/CriticalEmbedding/Feedback/ObserverNodePrices.lean
+@@ -900,22 +900,24 @@ theorem ReachedGaussianPartition.registered_contribution_sum (order k : ℕ) (i
+     simp only [off,smul_zero,Finset.sum_const_zero]
+ 
+ set_option maxHeartbeats 12000000 in
+-/-- Aggregate first, then run the registered signed history once. Equality
++/-- Pass a linear identity through every signed history stage. Equality
+ is asserted on the actual open rooms, so no arbitrary extension is compared. -/
+-theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
+-    let sumSeed := E₀.registeredAggregateTarget R targets coeff
++theorem ReachedGaussianPartition.registered_history_linear (order : ℕ)
++    (sumSeed : ReachedGaussianTarget R E₀)
++    (initial : ∀ (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
++      sumSeed.chartRead i z = ∑ j, coeff j • (targets j).chartRead i z) :
+     let row := fun k j => (targets j).registeredSignedStage R E₀ order k
+     ∀ (k : ℕ) (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
+       (sumSeed.registeredSignedStage R E₀ order k).chartRead i z =
+         ∑ j, coeff j • (row k j).chartRead i z := by
+-  intro sumSeed row k
++  intro row k
+   induction k using Nat.strong_induction_on with
+   | h k ih =>
+     intro i z hz
+     cases k with
+     | zero =>
+       simp only [row,ReachedGaussianTarget.registered_signed_zero]
+-      rfl
++      exact initial i z hz
+     | succ k =>
+       let prev := fun b : Fin (k+1) => k+1-(b.val+1)
+       let obs := site.chart (owner i.val)
+@@ -939,6 +941,21 @@ theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
+       rw [Finset.sum_comm (s:=(Finset.univ : Finset I))]
+       exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+ 
++set_option maxHeartbeats 12000000 in
++/-- Aggregate first, then run the registered signed history once. Equality
++is asserted on the actual open rooms, so no arbitrary extension is compared. -/
++theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
++    let sumSeed := E₀.registeredAggregateTarget R targets coeff
++    let row := fun k j => (targets j).registeredSignedStage R E₀ order k
++    ∀ (k : ℕ) (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
++      (sumSeed.registeredSignedStage R E₀ order k).chartRead i z =
++        ∑ j, coeff j • (row k j).chartRead i z := by
++  intro sumSeed row
++  exact E₀.registered_history_linear R targets coeff order sumSeed (fun _ _ _ => rfl)
++
++#print axioms ReachedGaussianPartition.registered_history_linear
++#print axioms ReachedGaussianPartition.registered_history_sum
++
+ set_option maxHeartbeats 12000000 in
+ /-- Charge the two covariant slots after summing all centers of one room.
+ The transition derivatives are sampled only where the amplitude is live. -/
