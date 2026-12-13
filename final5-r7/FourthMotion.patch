@@ -1,0 +1,796 @@
+diff --git a/CriticalEmbedding/Feedback/FundedFourthOperator.lean b/CriticalEmbedding/Feedback/FundedFourthOperator.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFourthOperator.lean
+@@ -0,0 +1,319 @@
++import CriticalEmbedding.Feedback.FundedOwnerPositions
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical
++
++section FundedFourthOperator
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedFourthOperatorFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedFourthOperatorFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++
++/-- A pullback is linear in the tensor when its two vector slots are fixed. -/
++private def fundedRoomPull (D : X →L[ℝ] X) : Form →L[ℝ] Form :=
++  ((ContinuousLinearMap.compL ℝ X (StrongDual ℝ X) (StrongDual ℝ X))
++    ((ContinuousLinearMap.compL ℝ X X ℝ).flip D)).comp
++      ((ContinuousLinearMap.compL ℝ X X (StrongDual ℝ X)).flip D)
++
++private theorem fundedRoomPull_bound (D : X →L[ℝ] X) (T : Form) :
++    ‖fundedRoomPull D T‖ ≤ ‖D‖^2*‖T‖ := by
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro u
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro v
++  change ‖T (D u) (D v)‖ ≤ _
++  calc
++    _ ≤ (‖T‖ * ‖D u‖) * ‖D v‖ := ((T (D u)).le_opNorm _).trans
++      (mul_le_mul_of_nonneg_right (T.le_opNorm _) (norm_nonneg _))
++    _ ≤ (‖T‖ * (‖D‖*‖u‖)) * (‖D‖*‖v‖) :=
++      mul_le_mul (mul_le_mul_of_nonneg_left (D.le_opNorm _) (norm_nonneg _)) (D.le_opNorm _)
++        (norm_nonneg _) (by positivity)
++    _ = _ := by ring
++
++/-- Priced solely from the fixed atlas. In the reverse transition the
++owner point is the source observation and the observer body is the
++destination window. -/
++def fundedReturnOverlap (ag : BufferedScalarAtlas idx n M) : ℝ :=
++  ag.integerPacketTransitionCost ag.observationBody
++    (fun i ↦ (ag.compact_observationBody i).isClosed) ag.observationBody_subset_source 0
++
++variable (site : Site) (chart : Room → idx)
++  (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++  (N : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ)
++local notation "owner" => (fun l ↦ site.chart (chart l))
++
++/-- A room responds linearly to a chart tensor. The physical cutoff,
++frame, row inverse and both pullback slots vary with the observation. -/
++private def fundedRoomMap (l : Room) (a : idx) (z : X) : Form →L[ℝ] Y :=
++  let ob := site.chart a
++  let e := owner l
++  let x := ob.symm z
++  let p := e x
++  let D := fderiv ℝ ((ob : M → X) ∘ (e.symm : X → M)) p
++  let R := metricRowRightInverse ((N l).metric p) ((N l).row p)
++  let H := (integerFeedbackStressRead (N l).stress).comp (fundedRoomPull D)
++  let J := (InnerProductSpace.toDual ℝ V).symm.toContinuousLinearEquiv.toContinuousLinearMap
++  ((N l).frame p).comp (J.comp ((-1/2:ℝ) •
++    (((ContinuousLinearMap.compL ℝ V S ℝ).flip R).comp (part l x • H))))
++
++/-- The operator of the actual partition, with all masks inside the sum. -/
++def fundedReturnOperator (a : idx) (z : X) : Form →L[ℝ] Y :=
++  ∑ l, fundedRoomMap site chart part N l a z
++
++theorem fundedReturnOperator_apply {T : SymmetricTensorSection (I:=IM) (M:=M)}
++    {returned : Room → QuarticMeanField n M}
++    (formula : FundedOwnerFormula site part owner N T returned)
++    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
++    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
++    (a : idx) (z : X) (hz : z ∈ (site.chart a).target) :
++    (finiteNormalMean Finset.univ returned).field ((site.chart a).symm z) =
++      fundedReturnOperator site chart part N a z (chartTensorField (site.chart a) T.val z) := by
++  let ob := site.chart a
++  let x := ob.symm z
++  change (∑ l, (returned l).field) x =
++    (∑ l, fundedRoomMap site chart part N l a z) (chartTensorField ob T.val z)
++  rw [Finset.sum_apply,ContinuousLinearMap.sum_apply]
++  refine Finset.sum_congr rfl ?_
++  intro l _
++  let e := owner l
++  let p := e x
++  let D := fderiv ℝ ((ob : M → X) ∘ (e.symm : X → M)) p
++  have maximal (i : idx) : site.chart i ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
++  rw [show (returned l).field x = fundedOwnerField site part owner N T l ob z from
++    congrFun (formula.field_eq src mapped l ob) z]
++  have cov : part l x • (N l).readGlobalMeanTensor T p =
++      part l x • integerFeedbackStressRead (N l).stress (fundedRoomPull D (chartTensorField ob T.val z)) := by
++    by_cases off : part l x = 0
++    · rw [off,zero_smul,zero_smul]
++    have hit : x ∈ e.source := src l (subset_tsupport _ off)
++    have back : e.symm p = x := e.left_inv hit
++    have atObs : e.symm p ∈ ob.source := by rw [back]; exact ob.map_target hz
++    have tensor : chartTensorField e T.val p = fundedRoomPull D (chartTensorField ob T.val z) := by
++      apply ContinuousLinearMap.ext
++      intro u
++      apply ContinuousLinearMap.ext
++      intro v
++      have same := quarticPacketComponent_chart_transition ob e (maximal a) (maximal (chart l))
++        T.val p u v (e.map_source hit) atObs
++      have here : ob (e.symm p) = z := by rw [back]; exact ob.right_inv hz
++      change quarticPacketComponent e u v T.val p =
++        quarticPacketComponent ob (D u) (D v) T.val (ob (e.symm p)) at same
++      rw [here] at same
++      exact same
++    rw [(N l).readGlobalMeanTensor_eq_fixedStressRead T,Function.comp_apply,tensor]
++  let R := metricRowRightInverse ((N l).metric p) ((N l).row p)
++  let J := (InnerProductSpace.toDual ℝ V).symm
++  change (N l).frame p (J ((-1/2:ℝ) • (part l x • (N l).readGlobalMeanTensor T p).comp R)) =
++    (N l).frame p (J ((-1/2:ℝ) • (part l x • integerFeedbackStressRead (N l).stress
++      (fundedRoomPull D (chartTensorField ob T.val z))).comp R))
++  rw [cov]
++
++#print axioms fundedReturnOperator_apply
++
++/-- A uniform frozen price from the given frame, inverse and fixed
++reader. There is no cardinality or derivative of a partition in it. -/
++theorem fundedReturnOperator_bound
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (B : ℝ)
++    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
++    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
++    (covered : ∀ l, (N l).support ⊆ site.obs (chart l))
++    (stress : ∀ l, (N l).stress = j)
++    (frame : ∀ l, ∀ p ∈ (N l).domain, ‖(N l).frame p‖ ≤ 1)
++    (inverse : ∀ l, ∀ p ∈ (N l).domain,
++      ‖metricRowRightInverse ((N l).metric p) ((N l).row p)‖ ≤ B)
++    (a : idx) (z : X) (hz : z ∈ site.obs a) :
++    ‖fundedReturnOperator site chart part N a z‖ ≤
++      (1/2:ℝ)*B*‖integerFeedbackStressRead j‖*(fundedReturnOverlap site.atlas)^2 := by
++  let ag := site.atlas
++  let ob := site.chart a
++  let x := ob.symm z
++  let τ := fundedReturnOverlap ag
++  let C := (1/2:ℝ)*B*‖integerFeedbackStressRead j‖*τ^2
++  have tr := ag.integerPacketTransitionCost_spec ag.observationBody
++    (fun i ↦ (ag.compact_observationBody i).isClosed) ag.observationBody_subset_source 0
++  have view : x ∈ ag.observationBody a := by
++    refine ⟨site.center a + (site.scale:ℝ) • z,?_,rfl⟩
++    change z ∈ tsupport (nativeOuterCutoff (ag.cutoff a) (site.center a) site.scale) at hz
++    rwa [nativeOuterCutoff_tsupport] at hz
++  have one : ∑ l, part l x = 1 := by
++    simpa only [finsum_eq_sum_of_fintype] using part.sum_eq_one (Set.mem_univ x)
++  have per (l : Room) : ‖fundedRoomMap site chart part N l a z‖ ≤ part l x * C := by
++    let e := owner l
++    let p := e x
++    let D := fderiv ℝ ((ob : M → X) ∘ (e.symm : X → M)) p
++    let R := metricRowRightInverse ((N l).metric p) ((N l).row p)
++    let J := (InnerProductSpace.toDual ℝ V).symm
++    by_cases live : part l x = 0
++    · have zero : fundedRoomMap site chart part N l a z = 0 := by
++        apply ContinuousLinearMap.ext
++        intro T
++        change (N l).frame p (J ((-1/2:ℝ) • (part l x • integerFeedbackStressRead
++          (N l).stress (fundedRoomPull D T)).comp R)) = 0
++        simp [live]
++      rw [zero,norm_zero,live,zero_mul]
++    have hit : x ∈ tsupport (part l) := subset_tsupport _ live
++    have supp : p ∈ (N l).support := by
++      rw [mapped l]
++      exact ⟨x,hit,rfl⟩
++    have inside := (N l).buffered supp
++    have obs := covered l supp
++    have back : e.symm p = x := e.left_inv (src l hit)
++    have same : e.symm p ∈ ag.observationBody a := by rw [back]; exact view
++    have jac : ‖D‖ ≤ τ := by
++      simpa only [norm_iteratedFDeriv_one,pow_one] using
++        tr.2 site.center site.scale site.smallScale a (chart l) p obs same 1 le_rfl (by norm_num)
++    have mask := part.nonneg l x
++    have inv : ‖R‖ ≤ B := inverse l p inside
++    have hB := (norm_nonneg _).trans inv
++    have hC : 0 ≤ C := by dsimp only [C]; positivity
++    apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg mask hC)
++    intro T
++    let φ := integerFeedbackStressRead j (fundedRoomPull D T)
++    have read : ‖φ‖ ≤ ‖integerFeedbackStressRead j‖ * (τ^2 * ‖T‖) := by
++      refine ((integerFeedbackStressRead j).le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_
++        (norm_nonneg _))
++      exact (fundedRoomPull_bound D T).trans
++        (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) jac 2) (norm_nonneg _))
++    change ‖(N l).frame p (J ((-1/2:ℝ) • (part l x • integerFeedbackStressRead
++      (N l).stress (fundedRoomPull D T)).comp R))‖ ≤ _
++    rw [stress l]
++    calc
++      _ ≤ ‖(N l).frame p‖ * ‖J ((-1/2:ℝ) • (part l x • φ).comp R)‖ := ((N l).frame p).le_opNorm _
++      _ ≤ 1 * ‖J ((-1/2:ℝ) • (part l x • φ).comp R)‖ :=
++        mul_le_mul_of_nonneg_right (frame l p inside) (norm_nonneg _)
++      _ = (1/2:ℝ) * ‖(part l x • φ).comp R‖ := by
++        rw [one_mul,J.norm_map,norm_smul,show ‖(-1/2:ℝ)‖ = 1/2 by norm_num [Real.norm_eq_abs]]
++      _ ≤ (1/2:ℝ) * (‖part l x • φ‖ * ‖R‖) :=
++        mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (by norm_num)
++      _ = (1/2:ℝ) * (part l x * ‖φ‖ * ‖R‖) := by rw [norm_smul,Real.norm_of_nonneg mask]
++      _ ≤ (1/2:ℝ) * (part l x * (‖integerFeedbackStressRead j‖ * (τ^2*‖T‖)) * B) :=
++        mul_le_mul_of_nonneg_left (mul_le_mul (mul_le_mul_of_nonneg_left read mask) inv
++          (norm_nonneg _) (by positivity)) (by norm_num)
++      _ = _ := by dsimp only [C]; ring
++  calc
++    _ ≤ ∑ l, ‖fundedRoomMap site chart part N l a z‖ := norm_sum_le _ _
++    _ ≤ ∑ l, part l x * C := Finset.sum_le_sum fun l _ ↦ per l
++    _ = C := by rw [← Finset.sum_mul,one,one_mul]
++
++#print axioms fundedReturnOperator_bound
++
++/-- The operator field is smooth through mask boundaries. Outside a
++support the whole room map has a zero germ. -/
++theorem fundedReturnOperator_smooth
++    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
++    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
++    (a : idx) (z : X) (hz : z ∈ (site.chart a).target) :
++    ContDiffAt ℝ ∞ (fundedReturnOperator site chart part N a) z := by
++  let ob := site.chart a
++  let x := ob.symm z
++  have maximal (i : idx) : site.chart i ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
++  change ContDiffAt ℝ ∞ (fun y ↦ ∑ l, fundedRoomMap site chart part N l a y) z
++  apply ContDiffAt.sum
++  intro l _
++  let e := owner l
++  let back := (e : M → X) ∘ (ob.symm : X → M)
++  let front := (ob : M → X) ∘ (e.symm : X → M)
++  by_cases active : x ∈ tsupport (part l)
++  · let both := ob.target ∩ (ob.symm : X → M) ⁻¹' e.source
++    let U := both ∩ back ⁻¹' (N l).domain
++    let O := e.target ∩ (e.symm : X → M) ⁻¹' ob.source
++    have enter : back z ∈ (N l).domain := (N l).buffered (by
++      rw [mapped l]
++      exact ⟨x,active,rfl⟩)
++    have atU : z ∈ U := ⟨⟨hz,src l active⟩,enter⟩
++    have op : IsOpen both := ob.isOpen_inter_preimage_symm e.open_source
++    have opO : IsOpen O := e.isOpen_inter_preimage_symm ob.open_source
++    have b : ContDiffOn ℝ ∞ back both := maximalTransition_contDiffOn (maximal (chart l)) (maximal a)
++    have opU : IsOpen U := b.continuousOn.isOpen_inter_preimage op (N l).openDomain
++    have reg : ContDiffOn ℝ ∞ back U := b.mono inter_subset_left
++    have land : MapsTo back U (N l).domain := fun _ hy ↦ hy.2
++    have dualLand : MapsTo back U O := by
++      intro y hy
++      refine ⟨e.map_source hy.1.2,?_⟩
++      change e.symm (e (ob.symm y)) ∈ ob.source
++      rw [e.left_inv hy.1.2]
++      exact ob.map_target hy.1.1
++    have tr : ContDiffOn ℝ ∞ front O := maximalTransition_contDiffOn (maximal a) (maximal (chart l))
++    let D := (fderiv ℝ front) ∘ back
++    have jac : ContDiffOn ℝ ∞ D U :=
++      (tr.fderiv_of_isOpen opO (m:=∞) (by simp)).comp reg dualLand
++    have pull : ContDiffOn ℝ ∞ (fun y ↦ fundedRoomPull (D y)) U := by
++      let L := ContinuousLinearMap.compL ℝ X (StrongDual ℝ X) (StrongDual ℝ X)
++      have left := L.contDiff.comp_contDiffOn
++        ((ContinuousLinearMap.compL ℝ X X ℝ).flip.contDiff.comp_contDiffOn jac)
++      have right := (ContinuousLinearMap.compL ℝ X X (StrongDual ℝ X)).flip.contDiff.comp_contDiffOn jac
++      exact left.clm_comp right
++    have mask : ContDiffOn ℝ ∞ (fun y ↦ part l (ob.symm y)) U :=
++      ((part l).contMDiff.comp_contMDiffOn
++        (contMDiffOn_symm_of_mem_maximalAtlas (maximal a))).contDiffOn.mono (fun _ hy ↦ hy.1.1)
++    have read := (contDiffOn_const (c:=integerFeedbackStressRead (N l).stress)).clm_comp pull
++    let R := fun p ↦ metricRowRightInverse ((N l).metric p) ((N l).row p)
++    have inv : ContDiffOn ℝ ∞ R (N l).domain :=
++      (contMDiffOn_metricRowRightInverse (N l).metric (N l).row (N l).metricSmooth.contMDiffOn
++        (N l).rowSmooth.contMDiffOn (N l).positive (N l).onto).contDiffOn
++    have post := (ContinuousLinearMap.compL ℝ V S ℝ).flip.contDiff.comp_contDiffOn
++      (inv.comp reg land)
++    let J := (InnerProductSpace.toDual ℝ V).symm.toContinuousLinearEquiv.toContinuousLinearMap
++    have values := (contDiffOn_const (c:=J)).clm_comp
++      ((post.clm_comp (mask.smul read)).const_smul (-1/2:ℝ))
++    exact (((N l).frameSmooth.comp reg land).clm_comp values).contDiffAt (opU.mem_nhds atU)
++  · have op : IsOpen (ob.target ∩ (ob.symm : X → M) ⁻¹' (tsupport (part l))ᶜ) :=
++      ob.isOpen_inter_preimage_symm (isClosed_tsupport _).isOpen_compl
++    apply (contDiffAt_const (c:=(0 : Form →L[ℝ] Y))).congr_of_eventuallyEq
++    filter_upwards [op.mem_nhds (show z ∈ ob.target ∩
++      (ob.symm : X → M) ⁻¹' (tsupport (part l))ᶜ from ⟨hz,active⟩)] with y hy
++    have off : part l (ob.symm y) = 0 := image_eq_zero_of_notMem_tsupport hy.2
++    change fundedRoomMap site chart part N l a y = 0
++    dsimp only [fundedRoomMap]
++    simp [show part l ((site.chart a).symm y) = 0 from off]
++
++#print axioms fundedReturnOperator_smooth
++
++theorem fundedReturnOperator_germ {T : SymmetricTensorSection (I:=IM) (M:=M)}
++    {returned : Room → QuarticMeanField n M}
++    (formula : FundedOwnerFormula site part owner N T returned)
++    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
++    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
++    (a : idx) (z : X) (hz : z ∈ site.obs a) :
++    let e := site.chart a
++    let A := fundedReturnOperator site chart part N a
++    let Q := finiteNormalMean Finset.univ returned
++    ContDiffAt ℝ ∞ A z ∧
++    Q.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] (fun y ↦ A y (chartTensorField e T.val y)) := by
++  intro e A Q
++  have hit : z ∈ e.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  refine ⟨fundedReturnOperator_smooth site chart part N src mapped a z hit,?_⟩
++  filter_upwards [e.open_target.mem_nhds hit] with y hy
++  exact fundedReturnOperator_apply site chart part N formula src mapped a y hy
++
++#print axioms fundedReturnOperator_germ
++end FundedFourthOperator
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFourthRaw.lean b/CriticalEmbedding/Feedback/FundedFourthRaw.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFourthRaw.lean
+@@ -0,0 +1,325 @@
++import CriticalEmbedding.Feedback.FundedAggregateMean
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical
++
++section FundedRawGram
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedRawGramFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedRawGramFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++open scoped InnerProductSpace
++variable {idx J F M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
++  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Key" => (ℕ ⊕ ℕ)
++local notation "Site" => MixedPhysicalSite Key idx n M
++
++private def fundedGramPair {n : ℕ} :
++    (E n →L[ℝ] E (criticalDim n)) →L[ℝ] (E n →L[ℝ] E (criticalDim n)) →L[ℝ] ChartForm (E n) :=
++  (LinearMap.mk₂ ℝ (fun (A B : E n →L[ℝ] E (criticalDim n)) ↦
++    (innerSL ℝ (E := E (criticalDim n))).bilinearComp A B)
++    (by intro A B «D»; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_left])
++    (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_left])
++    (by intro A B «D»; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_right])
++    (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_right])).toContinuousBilinearMap
++
++private theorem fundedGramPair_norm : ‖fundedGramPair (n:=n)‖ ≤ 1 := by
++  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
++  intro A
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro B
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro u
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro v
++  change ‖inner ℝ (A u) (B v)‖ ≤ 1*‖A‖*‖B‖*‖u‖*‖v‖
++  exact (norm_inner_le_norm _ _).trans ((mul_le_mul (A.le_opNorm _) (B.le_opNorm _)
++    (norm_nonneg _) (by positivity)).trans_eq (by ring))
++
++variable (site : Site) (P : QuarticMeanField n M)
++  (r m : ℕ) (cost : NativeGridSeedCosts)
++local notation "w₀" => Real.sqrt (site.amplitude^(blockExponent r))
++local notation "G₀" => quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
++local notation "G₄" => quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2
++/-- The entire negative Gram is controlled at the coarse radius up to
++the last fourth velocity order. -/
++theorem funded_negative_gram_jet (τ : ℝ) (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (k : ℕ) (hk : k ≤ G₄+3)
++    (quiet : ¬ FundedTotalVelocity site P r m τ cost) :
++    let e := site.chart a
++    let V := (cost.mean 0).value site.amplitude site.δ τ 1
++    let w : {t : ℝ // 0 < t} := ⟨w₀,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
++    ForcingJet k w e.target {z} (chartTensorField e (fundedNegativeGram P).val)
++      ((2:ℝ)^k*V*V) := by
++  intro e V w
++  have levels : G₄+3 ≤ G₀+2 := by
++    obtain ⟨zero,_,two⟩ := quarticFeedbackBase_values m (nativeGridFeedbackDepth n r)
++    rw [zero,two]
++    omega
++  have hit : z ∈ e.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  have op := e.open_target
++  have seen := singleton_subset_iff.mpr hit
++  have he : e ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
++  let f := P.field ∘ (e.symm : X → M)
++  have reg : ContDiffOn ℝ ∞ f e.target :=
++    (P.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
++  have nn : 0 ≤ V := (cost.mean 0).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _) τ 1
++  have paid : ForcingJet k w e.target {z} (fderiv ℝ f) V := by
++    apply ForcingJet.derivative op reg nn
++    intro t ht y hy
++    rw [mem_singleton_iff.mp hy]
++    exact le_of_not_gt fun high ↦ quiet ⟨a,z,hz,t,ht.trans (hk.trans levels),high⟩
++  have gram := ForcingJet.neg op seen
++    (ForcingJet.bilinear op seen fundedGramPair fundedGramPair_norm paid paid)
++  apply ForcingJet.congr op seen gram
++  intro y hy
++  ext u v
++  exact fundedNegativeGram_component P he u v y hy
++
++/-- The orders in a product add up to k. The exponent gain is paid
++once for their sum, even in the two endpoint Leibniz terms. -/
++private theorem funded_raw_order {h b x τ t : ℝ} (hp : 0 < h)
++    (A : ForcingSeedRate) (k : ℕ)
++    (paid : Real.sqrt (h^b)^k * t ≤ (2:ℝ)^k*A.value h (h^x) τ 1*A.value h (h^x) τ 1) :
++    (h^x)^k * t ≤ (2:ℝ)^k*(A.coefficient:ℝ)*(A.coefficient:ℝ)*
++      h^((x-b/2)*(k:ℝ)-2*(A.loss:ℝ)*τ-3*x) := by
++  let y := (x-b/2)*(k:ℝ)
++  have scale : (h^x)^k = h^y * Real.sqrt (h^b)^k := by
++    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul_natCast hp.le,
++      ← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp]
++    congr 1
++    dsimp only [y]
++    ring
++  rw [scale,mul_assoc]
++  refine (mul_le_mul_of_nonneg_left paid (Real.rpow_nonneg hp.le y)).trans_eq ?_
++  simp only [ForcingSeedRate.value,Nat.cast_one,mul_one,← Real.rpow_mul hp.le]
++  rw [show (x-b/2)*(k:ℝ)-2*(A.loss:ℝ)*τ-3*x =
++    y+(-(A.loss:ℝ)*τ+x*(-3/2))+(-(A.loss:ℝ)*τ+x*(-3/2)) by dsimp only [y]; ring]
++  simp only [Real.rpow_add hp]
++  ring
++
++variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++  (basis : Module.Basis J ℝ F) (inverse : Fin 3 → MixedInverseRates)
++local notation "params" => pricedGridParameters (κ:=Key) (q:=q) j dual basis site.atlas
++  (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas) r m
++  (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates basis (inverse i)) cost
++local notation "τ₀" => ((params).β+(params).η)
++local notation "V₀" => (cost.mean 0).value site.amplitude site.δ τ₀ 1
++local notation "quiet₀" => (¬ FundedTotalVelocity site P r m τ₀ cost)
++local notation "A₀" => ((cost.mean 0).coefficient:ℝ)
++
++/-- The full tensor jet already meets the original fourth error fee at
++high orders. The conclusion concerns the input before applying any
++variable projector, room mask or change of coordinates. -/
++theorem funded_negative_gram_high (paid : fundedFourthBudget (n:=n) r m cost)
++    (quiet : quiet₀) (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (k : ℕ) (hk : k ≤ G₄)
++    (high : 11/80+3*site.exponent ≤ (site.exponent-blockExponent r/2)*(k:ℝ)) :
++    site.δ^k * ‖iteratedFDeriv ℝ k
++      (chartTensorField (site.chart a) (fundedNegativeGram P).val) z‖ ≤
++      (cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ) := by
++  have jet := funded_negative_gram_jet site P r m cost τ₀ a z hz k (by omega) quiet
++  have coarse := jet.budget.2.2 k le_rfl z (mem_singleton _)
++  have exactPrice := funded_raw_order (b:=blockExponent r) (x:=site.exponent) (τ:=τ₀)
++    site.positive (cost.mean 0) k coarse
++  have loss := funded_mean_loss (q:=q) j dual basis site r m inverse cost
++  have power : (2:ℝ)^k ≤ (2:ℝ)^G₄ := pow_le_pow_right₀ (by norm_num) hk
++  have reserve : (2:ℝ)^k*A₀*A₀ ≤ (cost.meanError 2:ℝ) :=
++    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right power (cost.mean 0).coefficient.2)
++      (cost.mean 0).coefficient.2).trans paid
++  apply exactPrice.trans
++  refine mul_le_mul reserve ?_ (Real.rpow_nonneg site.positive.le _) (cost.meanError 2).2
++  apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
++  change ((cost.mean 0).loss:ℝ)*τ₀ ≤ 1/160 at loss
++  linarith only [loss,high]
++
++/-- A single fixed linear map of the raw Gram is cheaper than the
++fourth velocity scale at every order, including zero. The displayed
++allowance is for the entire finite sum of d+3 derivative prices. -/
++theorem funded_negative_gram_fixed_velocity {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
++    (quiet : quiet₀) (width : site.exponent = blockExponent r + 2*(params).β)
++    (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (k : ℕ) (hk : k ≤ G₄+2) (L : ChartForm X →L[ℝ] Z) :
++    let f := chartTensorField (site.chart a) (fundedNegativeGram P).val
++    let W := ((G₄+3:ℕ):ℝ)*‖L‖*(2:ℝ)^(G₄+3)*A₀*A₀
++    ((G₄+3:ℕ):ℝ) * (site.δ^k * ‖iteratedFDeriv ℝ (k+1) (L ∘ f) z‖) ≤
++      (W*site.amplitude^(1/80:ℝ)) * site.amplitude^(-(1/40:ℝ)) * site.δ^(-9/2:ℝ) := by
++  intro f W
++  have step : k+1 ≤ G₄+3 := by omega
++  have jet := funded_negative_gram_jet site P r m cost τ₀ a z hz (k+1) step quiet
++  have hit : z ∈ (site.chart a).target :=
++    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  have lin := ForcingJet.linear (site.chart a).open_target (singleton_subset_iff.mpr hit) L jet
++  have h := site.positive
++  have dp : 0 < site.δ := Real.rpow_pos_of_pos h _
++  have d1 : site.δ ≤ 1 := Real.rpow_le_one h.le site.small site.exponent_nonneg
++  have coarse : site.δ ≤ w₀ := by
++    rw [Real.sqrt_eq_rpow,← Real.rpow_mul h.le]
++    apply Real.rpow_le_rpow_of_exponent_ge h site.small
++    linarith only [width,(params).beta_pos,site.exponent_nonneg]
++  let t := ‖iteratedFDeriv ℝ (k+1) (L ∘ f) z‖
++  have bound : site.δ^(k+1)*t ≤ ‖L‖*((2:ℝ)^(G₄+3)*V₀*V₀) := by
++    have smaller := pow_le_pow_left₀ dp.le coarse (k+1)
++    have nn : 0 ≤ V₀ := (cost.mean 0).value_nonneg h.le dp.le _ _
++    have power : (2:ℝ)^(k+1) ≤ (2:ℝ)^(G₄+3) := pow_le_pow_right₀ (by norm_num) step
++    exact (mul_le_mul_of_nonneg_right smaller (norm_nonneg _)).trans
++      ((lin.budget.2.2 (k+1) le_rfl z (mem_singleton _)).trans
++        (mul_le_mul_of_nonneg_left
++          (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right power nn) nn) (norm_nonneg _)))
++  have loss := funded_mean_loss (q:=q) j dual basis site r m inverse cost
++  have height : (site.amplitude^(-((cost.mean 0).loss:ℝ)*τ₀))^2 ≤
++      site.amplitude^(1/80:ℝ)*site.amplitude^(-(1/40:ℝ)) := by
++    rw [pow_two,← Real.rpow_add h,← Real.rpow_add h]
++    apply Real.rpow_le_rpow_of_exponent_ge h site.small
++    change ((cost.mean 0).loss:ℝ)*τ₀ ≤ 1/160 at loss
++    linarith only [loss]
++  have radius : (site.δ^(-3/2:ℝ))^2 ≤ site.δ * site.δ^(-9/2:ℝ) := by
++    rw [pow_two,← Real.rpow_add dp,show site.δ * site.δ^(-9/2:ℝ) =
++      site.δ^(1 + -9/2:ℝ) by rw [Real.rpow_add dp,Real.rpow_one]]
++    exact Real.rpow_le_rpow_of_exponent_ge dp d1 (by norm_num)
++  have Wn : 0 ≤ W := by dsimp only [W]; positivity
++  let count := ((G₄+3:ℕ):ℝ)
++  have countNN : 0 ≤ count := Nat.cast_nonneg _
++  refine le_of_mul_le_mul_left ?_ dp
++  calc
++    _ = count * (site.δ^(k+1)*t) := by dsimp only [count,t]; rw [pow_succ]; ring
++    _ ≤ count * (‖L‖*((2:ℝ)^(G₄+3)*V₀*V₀)) := mul_le_mul_of_nonneg_left bound countNN
++    _ = W * (site.amplitude^(-((cost.mean 0).loss:ℝ)*τ₀))^2 * (site.δ^(-3/2:ℝ))^2 := by
++      simp only [count,W,ForcingSeedRate.value,Nat.cast_one,mul_one]
++      ring
++    _ ≤ W * (site.amplitude^(1/80:ℝ)*site.amplitude^(-(1/40:ℝ))) *
++        (site.δ * site.δ^(-9/2:ℝ)) :=
++      mul_le_mul (mul_le_mul_of_nonneg_left height Wn) radius (sq_nonneg _) (by positivity)
++    _ = _ := by ring
++
++local notation "count₄" => ((G₄+3:ℕ):ℝ)
++local notation "fee₄" => ((cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ))
++
++/-- The operator is frozen at the same observation as the derivative.
++Failure either costs more than half the velocity fee on the moving
++coefficient, or the explicit quote for the frozen map is too small. -/
++theorem funded_fourth_velocity_split
++    (quiet : quiet₀) (width : site.exponent = blockExponent r + 2*(params).β)
++    (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (k : ℕ) (hk : k ≤ G₄+2) (Q : QuarticMeanField n M)
++    (A : X → ChartForm X →L[ℝ] Y) :
++    let e := site.chart a
++    let f := chartTensorField e (fundedNegativeGram P).val
++    let g := Q.field ∘ (e.symm : X → M)
++    let W := count₄*‖A z‖*(2:ℝ)^(G₄+3)*A₀*A₀
++    g =ᶠ[𝓝 z] (fun y ↦ A y (f y)) →
++    fee₄ < count₄ * (site.δ^k * ‖iteratedFDeriv ℝ (k+1) g z‖) →
++    (cost.meanMovement 2:ℝ) < 2*W*site.amplitude^(1/80:ℝ) ∨
++      fee₄/2 < count₄ * (site.δ^k *
++        ‖iteratedFDeriv ℝ (k+1) (fun y ↦ (A y - A z) (f y)) z‖) := by
++  intro e f g W same big
++  apply or_iff_not_imp_left.mpr
++  intro small
++  have paid := funded_negative_gram_fixed_velocity (q:=q) site P r m cost j dual basis
++    inverse quiet width a z hz k hk (A z)
++  have hp := site.positive
++  have dp : 0 < site.δ := Real.rpow_pos_of_pos hp _
++  have limit : W*site.amplitude^(1/80:ℝ) ≤ (cost.meanMovement 2:ℝ)/2 := by
++    linarith only [le_of_not_gt small]
++  have low : count₄ * (site.δ^k * ‖iteratedFDeriv ℝ (k+1) (A z ∘ f) z‖) ≤ fee₄/2 := by
++    refine paid.trans ((mul_le_mul_of_nonneg_right
++      (mul_le_mul_of_nonneg_right limit (Real.rpow_nonneg hp.le _))
++        (Real.rpow_nonneg dp.le _)).trans_eq ?_)
++    ring
++  have hit : z ∈ e.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  have he : e ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
++  have sg : ContDiffAt ℝ (k+1 : ℕ) g z :=
++    (((Q.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).contDiffAt
++      (e.open_target.mem_nhds hit)).of_le (by simp)
++  have sf : ContDiffAt ℝ (k+1 : ℕ) (A z ∘ f) z :=
++    (((A z).contDiff.comp_contDiffOn (fundedNegativeGram_smooth P he)).contDiffAt
++      (e.open_target.mem_nhds hit)).of_le (by simp)
++  have diff : (fun y ↦ (A y - A z) (f y)) =ᶠ[𝓝 z] g - (A z ∘ f) := by
++    filter_upwards [same] with y hy
++    change A y (f y) - A z (f y) = g y - A z (f y)
++    rw [hy]
++  rw [(diff.iteratedFDeriv ℝ (k+1)).eq_of_nhds,iteratedFDeriv_sub_apply sg sf]
++  let U := iteratedFDeriv ℝ (k+1) g z
++  let V := iteratedFDeriv ℝ (k+1) (A z ∘ f) z
++  have triangle : ‖U‖ ≤ ‖U-V‖+‖V‖ := by
++    simpa only [sub_add_cancel] using norm_add_le (U-V) V
++  have nn : 0 ≤ count₄ := Nat.cast_nonneg _
++  have cmp := mul_le_mul_of_nonneg_left
++    (mul_le_mul_of_nonneg_left triangle (pow_nonneg dp.le k)) nn
++  dsimp only [U,V] at cmp
++  linarith only [cmp,low,big]
++
++/-- At the first derivative the moving price is precisely the derivative
++of the coefficient applied to the value of the negative Gram. -/
++theorem funded_fourth_velocity_zero
++    (quiet : quiet₀) (width : site.exponent = blockExponent r + 2*(params).β)
++    (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (Q : QuarticMeanField n M) (A : X → ChartForm X →L[ℝ] Y)
++    (reg : DifferentiableAt ℝ A z) :
++    let e := site.chart a
++    let f := chartTensorField e (fundedNegativeGram P).val
++    let g := Q.field ∘ (e.symm : X → M)
++    let W := count₄*‖A z‖*(2:ℝ)^(G₄+3)*A₀*A₀
++    g =ᶠ[𝓝 z] (fun y ↦ A y (f y)) →
++    fee₄ < count₄ * ‖fderiv ℝ g z‖ →
++    (cost.meanMovement 2:ℝ) < 2*W*site.amplitude^(1/80:ℝ) ∨
++      fee₄/2 < count₄ * ‖(fderiv ℝ A z).flip (f z)‖ := by
++  intro e f g W same big
++  have bad := funded_fourth_velocity_split (q:=q) site P r m cost j dual basis inverse quiet
++    width a z hz 0 (Nat.zero_le _) Q A same
++  have over : fee₄ < count₄ * (site.δ^0 * ‖iteratedFDeriv ℝ (0+1) g z‖) := by
++    rw [pow_zero,one_mul,← norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_zero]
++    exact big
++  rcases bad over with first | more
++  · exact Or.inl first
++  right
++  rw [pow_zero,one_mul,← norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_zero] at more
++  have hit : z ∈ e.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  have he : e ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
++  have df : DifferentiableAt ℝ f z := ((fundedNegativeGram_smooth P he).contDiffAt
++    (e.open_target.mem_nhds hit)).differentiableAt (by simp)
++  have eq : fderiv ℝ (fun y ↦ (A y - A z) (f y)) z = (fderiv ℝ A z).flip (f z) := by
++    have diff := reg.sub (differentiableAt_const (A z))
++    have sub : fderiv ℝ (fun y ↦ A y - A z) z = fderiv ℝ A z := by
++      rw [fderiv_sub_const]
++    apply ContinuousLinearMap.ext
++    intro u
++    have test := congrArg (fun T : X →L[ℝ] Y ↦ T u) (fderiv_clm_apply diff df)
++    change fderiv ℝ (fun y ↦ (A y - A z) (f y)) z u =
++      (A z - A z) (fderiv ℝ f z u) + fderiv ℝ (fun y ↦ A y - A z) z u (f z) at test
++    rw [sub_self,ContinuousLinearMap.zero_apply,zero_add,sub] at test
++    exact test
++  rw [eq] at more
++  exact more
++
++#print axioms funded_negative_gram_jet
++#print axioms funded_negative_gram_high
++#print axioms funded_negative_gram_fixed_velocity
++#print axioms funded_fourth_velocity_split
++#print axioms funded_fourth_velocity_zero
++end FundedRawGram
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFourthMotion.lean b/CriticalEmbedding/Feedback/FundedFourthMotion.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFourthMotion.lean
+@@ -0,0 +1,137 @@
++import CriticalEmbedding.Feedback.FundedFourthValue
++import CriticalEmbedding.Feedback.FundedFourthOperator
++import CriticalEmbedding.Feedback.FundedFourthRaw
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical
++
++section FundedFourthMotion
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedFourthMotionFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedFourthMotionFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++variable {idx J F M Room : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
++  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Key" => (ℕ ⊕ ℕ)
++local notation "Site" => MixedPhysicalSite Key idx n M
++variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++  (basis : Module.Basis J ℝ F) (site : Site) (r m : ℕ)
++  (inverse : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
++  (chart : Room → idx) (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++  (N : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ)
++  (means returned : Room → QuarticMeanField n M) {B : ℝ}
++local notation "params" => pricedGridParameters (κ:=Key) (q:=q) j dual basis site.atlas
++  (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas) r m
++  (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates basis (inverse i)) cost
++
++/-- The full price is chosen from the original atlas, preselected
++row inverse bound, stress reader, grade and seed. -/
++def fundedFourthMotionLimit (ag : BufferedScalarAtlas idx n M)
++    (reader : S ≃ₗ[ℝ] SymmetricSquare X) (stage grade : ℕ) (seed : NativeGridSeedCosts)
++    (bound : ℝ) : {t : ℝ // 0 < t} :=
++  let d := quarticFeedbackBase grade (nativeGridFeedbackDepth n stage) 2
++  let L := (1/2:ℝ)*bound*‖integerFeedbackStressRead reader‖*(fundedReturnOverlap ag)^2
++  let A := ((seed.mean 0).coefficient:ℝ)
++  let C := ((d+3:ℕ):ℝ)*L*(2:ℝ)^(d+3)*A*A
++  ⟨fixedSourceThreshold (max 0 (2*C)) (1/80) 1,
++    (fixedSourceThreshold_spec (le_max_left 0 (2*C)) (by norm_num : (0:ℝ) < 1/80) zero_lt_one).1⟩
++
++local notation "owner" => (fun l ↦ site.chart (chart l))
++
++/-- The paid principal term drops out. In the first derivative the
++remaining term is exactly the derivative of the coefficient map on
++the observed Gram value. -/
++def FundedFourthMotion : Prop :=
++  let name := (Fintype.equivFin Room).symm
++  let P := finiteNormalMean Finset.univ (fun i ↦ means (name i))
++  let d := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2
++  let L₂ := (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ)
++  let K := fundedRoomResidual site part owner N (fundedNegativeGram P)
++  (¬ FundedTotalVelocity site P r m ((params).β+(params).η) cost) →
++  (∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d+2,
++    let A := fundedReturnOperator site chart part N a
++    let f := chartTensorField (site.chart a) (fundedNegativeGram P).val
++    L₂/2 < ((d+3:ℕ):ℝ) * (site.δ^k * ‖iteratedFDeriv ℝ (k+1)
++      (fun y ↦ (A y - A z) (f y)) z‖) ∧
++    (k = 0 → L₂/2 < ((d+3:ℕ):ℝ) * ‖(fderiv ℝ A z).flip (f z)‖)) ∨
++  (∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d, ∃ u v : X,
++    ((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))*(‖u‖*‖v‖) <
++      site.δ^k * ‖iteratedFDeriv ℝ k (K a u v) z‖)
++
++theorem funded_fourth_motion_of_total
++    (contact : FundedInverseContact site part owner N j B cost means returned)
++    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
++    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
++    (covered : ∀ l, (N l).support ⊆ site.obs (chart l))
++    (stress : ∀ l, (N l).stress = j)
++    (frame : ∀ l, ∀ p ∈ (N l).domain, ‖(N l).frame p‖ ≤ 1)
++    (unit : 1 ≤ (cost.meanMovement 2:ℝ))
++    (cap : site.amplitude ≤ (fundedFourthMotionLimit site.atlas j r m cost B:ℝ))
++    (width : site.exponent = blockExponent r + 2*(params).β)
++    (formula :
++      let name := (Fintype.equivFin Room).symm
++      let P := finiteNormalMean Finset.univ (fun i ↦ means (name i))
++      FundedOwnerFormula site part owner N (fundedNegativeGram P) returned)
++    (bad : FundedFourthTotal j dual basis site r m inverse cost chart part N means returned) :
++    FundedFourthMotion j dual basis site r m inverse cost chart part N means := by
++  unfold FundedFourthMotion
++  intro name P d L₂ K quiet
++  rcases bad quiet with ⟨a,z,hz,k,hk,large⟩ | kernel
++  · let A := fundedReturnOperator site chart part N a
++    let f := chartTensorField (site.chart a) (fundedNegativeGram P).val
++    let Q := finiteNormalMean Finset.univ returned
++    let L := (1/2:ℝ)*B*‖integerFeedbackStressRead j‖*(fundedReturnOverlap site.atlas)^2
++    let C := ((cost.mean 0).coefficient:ℝ)
++    let W := ((d+3:ℕ):ℝ)*‖A z‖*(2:ℝ)^(d+3)*C*C
++    let W₀ := ((d+3:ℕ):ℝ)*L*(2:ℝ)^(d+3)*C*C
++    have bound : ‖A z‖ ≤ L := fundedReturnOperator_bound site chart part N j B src mapped
++      covered stress frame contact.inverse a z hz
++    have same : FundedOwnerFormula site part owner N (fundedNegativeGram P) returned := formula
++    obtain ⟨smooth,germ⟩ := fundedReturnOperator_germ site chart part N same src mapped a z hz
++    have le : W ≤ W₀ := by
++      dsimp only [W,W₀]
++      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
++        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg _))
++          (by positivity)) (cost.mean 0).coefficient.2) (cost.mean 0).coefficient.2
++    have paid : 2*W*site.amplitude^(1/80:ℝ) ≤ (cost.meanMovement 2:ℝ) := by
++      have price := fixedSourceThreshold_spec (le_max_left 0 (2*W₀))
++        (by norm_num : (0:ℝ) < 1/80) zero_lt_one
++      have nn : 0 ≤ 2*W := by dsimp only [W,C]; positivity
++      have limit : 2*W ≤ max 0 (2*W₀) :=
++        (mul_le_mul_of_nonneg_left le (by norm_num : (0:ℝ) ≤ 2)).trans (le_max_right _ _)
++      refine le_trans ?_ unit
++      simpa only [one_mul,pow_one,mul_comm] using
++        price.2.2 site.amplitude 1 site.positive cap zero_lt_one le_rfl 1 le_rfl (2*W) nn limit
++    have split := funded_fourth_velocity_split (q:=q) site P r m cost j dual basis inverse
++      quiet width a z hz k hk Q A germ large
++    refine Or.inl ⟨a,z,hz,k,hk,split.resolve_left (not_lt_of_ge paid),?_⟩
++    intro zero
++    subst k
++    rw [pow_zero,one_mul,← norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_zero] at large
++    exact (funded_fourth_velocity_zero (q:=q) site P r m cost j dual basis inverse quiet
++      width a z hz Q A (smooth.differentiableAt (by simp)) germ large).resolve_left (not_lt_of_ge paid)
++  exact Or.inr kernel
++
++#print axioms funded_fourth_motion_of_total
++end FundedFourthMotion
++end CriticalEmbedding.Convergence
++end
