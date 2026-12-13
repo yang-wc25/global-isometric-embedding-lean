@@ -60530,6 +60530,322 @@ theorem registered_primary_weighted_columns
 
 #print axioms registered_primary_weighted_columns
 
+set_option maxHeartbeats 7500000 in
+/-- Pointwise charging avoids replacing a moment by the radius of
+the support when estimating the complementary columns. -/
+theorem registered_primary_weighted_complement (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
+    (ξ : StrongDual ℝ X) (k : X → S) (q : S) (χ : X → ℝ) (c : X)
+    {J : ℕ} {d : Pos} {U : Set X} {C T shift : ℝ} {H : Fin n → ℝ}
+    (op : IsOpen U) (_small : (d:ℝ) ≤ 1)
+    (test : ForcingJet J d U U k T) (moving : ForcingJet J d U U (fun z => k z-q) shift)
+    (cut : ForcingJet (J+1) d U U χ C)
+    (connection : ∀ i, ForcingJet J d U U
+      (fun z => (d:ℝ)*homogeneousStress j G (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) z (k z)) (H i))
+    (h : SchwartzMap X (StrongDual ℝ X)) {A : ℝ}
+    (p l : ℕ) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ U)
+    (funded : (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i h) ≤ A) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let e := fun u => (InnerProductSpace.toDual ℝ X).symm (h ((d:ℝ)⁻¹ • (u-c)))
+    let comp := fun y => (χ (x y):ℂ)*(Complex.I*2)*(mixedStressCovector j ξ (h y) (k (x y)-q) : ℂ) +
+      ((d:ℝ):ℂ)^2*((χ (x y):ℂ)*(homogeneousStress j G e (x y) (k (x y)) : ℂ) +
+        (mixedStressCovector j (fderiv ℝ χ (x y)) (h y) (k (x y)) : ℂ))
+    ‖y‖^p * ‖iteratedFDeriv ℝ l comp y‖ ≤ registeredComplementFee j ξ J d C T shift H A := by
+  intro x O e comp
+  let w := fun z : X => h ((d:ℝ)⁻¹ • (z-c))
+  have here : {x y} ⊆ U := Set.singleton_subset_iff.mpr hy
+  obtain ⟨t,profile,price⟩ := registered_profile_at (J+1) p U c y d h
+  have mask := registered_at_point cut hy
+  have test₀ := registered_at_point test hy
+  have move := registered_at_point moving hy
+  have conn := fun i => registered_at_point (connection i) hy
+  let ev := fun i : Fin n => ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.basisFun (Fin n) ℝ i)
+  let a := fun i z => χ z*w z (EuclideanSpace.basisFun (Fin n) ℝ i)
+  have slot (i : Fin n) : ForcingJet (J+1) d U {x y} (a i) ((2:ℝ)^(J+1)*C*‖ev i‖*t) := by
+    apply (ForcingJet.product op here mask (ForcingJet.linear op here (ev i) profile)).increase
+    exact le_of_eq (by ring)
+  have form := registered_coordinate_stress j G k op here test₀ conn a slot
+  have disp := ForcingJet.linear op here Complex.ofRealCLM
+    (ForcingJet.scale op here (d:ℝ) form)
+  have opJet := ForcingJet.linear op here (contractionKernelCovectorOperator j.toLinearMap)
+    (registered_lower_jet profile)
+  have value := ForcingJet.linear op here ξ (ForcingJet.bilinear op here
+    (ContinuousLinearMap.id ℝ (S →L[ℝ] X)) ContinuousLinearMap.norm_id_le opJet move)
+  have drift := ForcingJet.bilinear op here (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const (Complex.I*2))
+    (ForcingJet.linear op here Complex.ofRealCLM
+      (ForcingJet.product op here (registered_lower_jet mask) value))
+  let f := fun z => Complex.I*2*((χ z*mixedStressCovector j ξ (w z) (k z-q):ℝ):ℂ) +
+    (((d:ℝ)*((d:ℝ)*homogeneousStress j G (primaryRealCovector (fun u i => a i u)) z (k z)):ℝ):ℂ)
+  have jet : ForcingJet J d U {x y} f (registeredComplementFee j ξ J d C T shift H t) :=
+    ForcingJet.add op here drift disp
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx
+  have same : comp =ᶠ[𝓝 y] (fun z => f (c+(d:ℝ) • z)) := by
+    filter_upwards [oo.mem_nhds (show y ∈ O from hy)] with z hz
+    have sw := (profile.smooth.contDiffAt (op.mem_nhds (show x z ∈ U from hz))).differentiableAt (by simp)
+    have sc := (cut.smooth.contDiffAt (op.mem_nhds (show x z ∈ U from hz))).differentiableAt (by simp)
+    have eq := registered_cut_stress j G k w χ (x z) sw sc
+    change homogeneousStress j G (primaryRealCovector (fun z i => a i z)) (x z) (k (x z)) =
+      χ (x z)*homogeneousStress j G e (x z) (k (x z)) +
+        mixedStressCovector j (fderiv ℝ χ (x z)) (w (x z)) (k (x z)) at eq
+    have inv : w (x z) = h z := by simp [w,x,smul_smul,d.2.ne']
+    change comp z = Complex.I*2*((χ (x z)*mixedStressCovector j ξ (w (x z)) (k (x z)-q):ℝ):ℂ) +
+      (((d:ℝ)*((d:ℝ)*homogeneousStress j G (primaryRealCovector (fun z i => a i z)) (x z) (k (x z))):ℝ):ℂ)
+    rw [eq,inv]
+    simp only [comp,Complex.ofReal_mul,Complex.ofReal_add]
+    ring
+  rw [(same.iteratedFDeriv ℝ l).eq_of_nhds,registered_affine_jet_norm]
+  have linear (a : ℝ) : registeredComplementFee j ξ J d C T shift H a =
+      registeredComplementFee j ξ J d C T shift H 1 * a := by
+    unfold registeredComplementFee
+    ring
+  have coeff : 0 ≤ registeredComplementFee j ξ J d C T shift H 1 := by
+    have nc := cut.budget.2.1
+    have nt := test.budget.2.1
+    have ns := moving.budget.2.1
+    have nn : 0 ≤ registeredDisplacementCost j J C T H :=
+      registered_displacement_cost_nonneg j nc nt (fun i => (connection i).budget.2.1)
+    dsimp only [registeredComplementFee]
+    positivity
+  apply (mul_le_mul_of_nonneg_left (jet.budget.2.2 l hl (x y) (Set.mem_singleton _))
+    (pow_nonneg (norm_nonneg y) p)).trans
+  rw [linear t,linear A,mul_left_comm]
+  exact mul_le_mul_of_nonneg_left (price.trans funded) coeff
+
+#print axioms registered_primary_weighted_complement
+
+private theorem registered_weighted_three
+    {f g h : X → ℂ} {p l : ℕ} {y : X} {C R : ℝ}
+    (sf : ContDiffAt ℝ l f y) (sg : ContDiffAt ℝ l g y) (sh : ContDiffAt ℝ l h y)
+    (pf : ‖y‖^p*‖iteratedFDeriv ℝ l f y‖ ≤ C)
+    (pg : ‖y‖^p*‖iteratedFDeriv ℝ l g y‖ ≤ R)
+    (ph : ‖y‖^p*‖iteratedFDeriv ℝ l h y‖ ≤ R) :
+    ‖y‖^p*‖iteratedFDeriv ℝ l (fun x => f x + g x + Complex.I*h x) y‖ ≤ C + R + R := by
+  have last : ContDiffAt ℝ l (fun x => Complex.I • h x) y := contDiffAt_const.smul sh
+  change ‖y‖^p*‖iteratedFDeriv ℝ l ((f+g)+(fun x => Complex.I • h x)) y‖ ≤ _
+  rw [iteratedFDeriv_add_apply (sf.add sg) last,iteratedFDeriv_add_apply sf sg,
+    iteratedFDeriv_const_smul_apply' sh]
+  apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (norm_nonneg y) p)).trans
+  rw [mul_add,norm_smul,Complex.norm_I,one_mul]
+  apply add_le_add _ ph
+  apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (norm_nonneg y) p)).trans
+  rw [mul_add]
+  exact add_le_add pf pg
+
+/-- The weighted charge includes the actual plateau radius and the
+order of the unused moments. -/
+def registeredWeightedKernelFee (R : ℝ) (N : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ : ℝ)
+    (sectionFee price gap size : ℝ) : ℝ :=
+  let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+    (size*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/width*(1+gap⁻¹))))
+  let grad := size*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/gate*(1+gap⁻¹)))
+  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+  let comp := registeredComplementFee j ξ J d C T shift H
+  max 0 off + max 0 grad / R^N + comp sectionFee + comp sectionFee
+
+set_option maxHeartbeats 16000000 in
+/-- All three components of the measured negative feedback source can
+be priced before discarding its offset weight. -/
+theorem MaterialHaarRoom.registered_primary_weighted_kernel
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {J ord : ℕ} {d width gate : Pos} {U Ω Z : Set X}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ K C T shift : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (inside : U ⊆ Ω) (sample : U ⊆ Z) (order : J+1 ≤ ord)
+    (ell : 0 < ℓ) (hc : 0 < cG) (fit : (d:ℝ) ≤ width) (small : (width:ℝ) ≤ 1)
+    (fits : (d:ℝ) ≤ gate) (cut : ForcingJet (J+1) gate U U χ C)
+    (hk : 0 ≤ K)
+    (pos : RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t q 1))
+    (neg : RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t q (-1)))
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ)
+    (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+    {invFee : ℝ}
+    (sectionPaid : ∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er)
+    {u v gap : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (pg : 0 < gap)
+    (cost : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i))
+    (p N l : ℕ) (hw : p+N ≤ J) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ U)
+    {R : ℝ} (radius_pos : 0 < R)
+    (flat : ‖y‖ < R → χ =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1) :
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let k := fun z => metricKernelProjection (N₁.metric z) (N₁.row z) q.val
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i ei) +
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i er)
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    ForcingJet J d U U k T → ForcingJet J d U U (fun z => k z-q.val) shift →
+    ‖y‖^p * ‖iteratedFDeriv ℝ l
+      (fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ) y‖ ≤
+      registeredWeightedKernelFee R N N₁.stress ξ β J d width gate K C T shift cG row
+        sectionFee price gap size := by
+  intro field addr ξ β k x O out req size price sectionFee row test moving
+  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have hb : 0 ≤ ∑ i ∈ out, fee i.1 i.2 := Finset.sum_nonneg fun i _ => hfee _ _
+  have hp : 0 ≤ price := by unfold price; positivity
+  have paid := registered_profile_rectangle J ids fee hfee input A B hu hv pg cost
+  have columns := registeredKernelColumns N₁.stress β k χ c op fit small hk fits cut test
+    (P.ordinaryOffsetSymbols j c t q) pos neg A B hp hs pg paid
+  have localGeo := registered_slot_geometry geo inside sample order ell d
+  have hr : 0 ≤ row := by unfold row; positivity
+  have conn := registered_connection_from_geometry N₁.stress localGeo op Subset.rfl hc hr
+    (le_refl (J+1)) (by linarith only [d.2] : (d:ℝ) ≤ 2*(d:ℝ)) k test
+  have comp := registeredKernelComplement N₁.stress (F₁ ∘ (chart.symm : X → M)) ξ k q.val χ c
+    op (fit.trans small) test moving (registered_smaller_width fits cut) conn
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx
+  have fund₀ := registered_section_rectangle a b er ei (le_refl invFee) sectionPaid 0 J
+  have nonneg₀ (f : SchwartzMap X (StrongDual ℝ X)) :
+      0 ≤ ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i f :=
+    Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have fund := registered_section_rectangle a b er ei (le_refl invFee) sectionPaid p J
+  have nonneg (f : SchwartzMap X (StrongDual ℝ X)) :
+      0 ≤ ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i f :=
+    Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have real₀ := comp a ((le_add_of_nonneg_right (nonneg₀ b)).trans fund₀)
+  have other₀ := comp b ((le_add_of_nonneg_left (nonneg₀ a)).trans fund₀)
+
+  have atY := oo.mem_nhds (show y ∈ O from hy)
+  have main := registered_primary_weighted_columns N₁.stress β k χ c op fit small hk fits cut test
+    (P.ordinaryOffsetSymbols j c t q) pos neg A B hp hs pg paid p N l hw hl y hy radius_pos flat
+  have weight := registered_primary_weighted_complement N₁.stress (F₁ ∘ (chart.symm : X → M)) ξ k q.val χ c
+    op (fit.trans small) test moving (registered_smaller_width fits cut) conn
+  have left := weight a p l hl y hy ((le_add_of_nonneg_right (nonneg b)).trans fund)
+  have right := weight b p l hl y hy ((le_add_of_nonneg_left (nonneg a)).trans fund)
+  exact registered_weighted_three (p:=p) (l:=l) (y:=y) ((columns.smooth.contDiffAt atY).of_le (by simp))
+    ((real₀.smooth.contDiffAt atY).of_le (by simp)) ((other₀.smooth.contDiffAt atY).of_le (by simp))
+    main left right
+
+#print axioms MaterialHaarRoom.registered_primary_weighted_kernel
+
+set_option maxHeartbeats 26000000 in
+/-- For the same source selected by the physical series, transfer each
+required moment to the previous profiles. No positive power of the
+offset support radius enters the outgoing estimate. -/
+theorem MaterialHaarRoom.registered_primary_weighted_input
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j))
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {J ord : ℕ} {d width gate : Pos} {U Ω Z : Set X}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ K C : ℝ}
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (tests : Fin 2 → (N₁.row c).ker) {T shift : I → ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (inside : U ⊆ Ω) (sample : U ⊆ Z) (order : J+1 ≤ ord)
+    (ell : 0 < ℓ) (hc : 0 < cG) (fit : (d:ℝ) ≤ width) (small : (width:ℝ) ≤ 1)
+    (fits : (d:ℝ) ≤ gate) (cut : ForcingJet (J+1) gate U U χ C)
+    (hk : 0 ≤ K)
+    (pos : ∀ i, RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t (basis i) 1))
+    (neg : ∀ i, RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t (basis i) (-1)))
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ)
+    (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+    {invFee : ℝ}
+    (sectionPaid : ∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er)
+    {u v gap : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (pg : 0 < gap)
+    (cost : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i))
+    (N : ℕ) {R : ℝ} (hr : 0 < R)
+    (flat : ∀ y : X, ‖y‖ < R → χ =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1)
+    (held : tsupport χ ⊆ U) (compact : HasCompactSupport χ)
+    (F : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (read : ∀ y q, F y q = -P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ) :
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let k := fun i z => metricKernelProjection (N₁.metric z) (N₁.row z) (basis i).val
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    let sectionFee := fun p => |(2:ℝ)|⁻¹ * invFee *
+      ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i ei) +
+        ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i er)
+    let fixed := fun i p => registeredWeightedKernelFee R N N₁.stress ξ β J d width gate K C
+        (T i) (shift i) cG row (sectionFee p) price gap size
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
+    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+    let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+    (∀ i, ForcingJet J d U U (k i) (T i)) →
+    (∀ i, ForcingJet J d U U (fun z => k i z-(basis i).val) (shift i)) →
+    ∀ rect : Finset (ℕ × ℕ), rect.sup Prod.fst+N ≤ J → rect.sup Prod.snd ≤ J →
+    let charge := fun i => ∑ r ∈ rect, max 0 (fixed i r.1)
+    let outgoing := ∑ i, ‖attach i‖ * charge i
+    (∀ j, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (SchwartzMap.postcompCLM (evaluate j) F) ≤
+      ‖evaluate j‖ * outgoing) ∧
+    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ (N₁.row c).ker)))
+      (SchwartzMap.postcompCLM re F) ≤ ‖re‖ * outgoing ∧
+    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ (N₁.row c).ker)))
+      (SchwartzMap.postcompCLM im F) ≤ ‖im‖ * outgoing := by
+  classical
+  intro field addr ξ β k x O out req size price row sectionFee fixed attach evaluate re im
+    test moving rect moments derivatives charge outgoing
+  let L := fun y => -(F y).toLinearMap
+  have eq (y : X) (q : (N₁.row c).ker) : L y q = P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ := by
+    change -(F y q) = _
+    rw [read,neg_neg]
+  have smooth (i : I) : ContDiffOn ℝ ∞ (fun y => L y (basis i)) univ :=
+    (((ContinuousLinearMap.apply ℝ ℂ (basis i)).contDiff.comp F.smooth').neg).contDiffOn
+  let D₀ := x ⁻¹' tsupport χ
+  have finite : IsCompact D₀ := registered_harmonic_support_compact c d.2 χ compact
+  have off (y : X) (_ : y ∈ (univ : Set X)) (hy : y ∉ D₀) (i : I) : L y (basis i) = 0 :=
+    (eq y _).trans (P.registered_remainder_off j c y t _ d A B a b χ hy)
+  obtain ⟨F₁',_,same,_,_,paid⟩ := registered_harmonic_next_input isOpen_univ finite
+    (subset_univ _) basis tests L smooth off
+  have back : F₁' = F := by
+    apply DFunLike.ext
+    intro y
+    apply ContinuousLinearMap.ext
+    intro q
+    rw [same y (mem_univ _),eq,read]
+  rw [back] at paid
+  apply paid rect charge (fun i => Finset.sum_nonneg fun _ _ => le_max_left _ _)
+  intro i p l hit y hy
+  have hp : p ≤ rect.sup Prod.fst := Finset.le_sup (f:=Prod.fst) hit
+  have hw : p+N ≤ J := by omega
+  have hl : l ≤ J := (Finset.le_sup (f:=Prod.snd) hit).trans derivatives
+  have bound := P.registered_primary_weighted_kernel j c t (basis i) A B a b χ
+    geo op inside sample order ell hc fit small fits cut hk (pos i) (neg i)
+    ids fee hfee input er ei sectionPaid hu hv pg cost p N l hw hl y (held hy) hr (flat y)
+    (test i) (moving i)
+  rw [show (fun z => L z (basis i)) =
+    (fun z => P.ordinaryDoubleKernelRemainder j c z t (basis i) d A B a b χ) from funext fun z => eq z _]
+  apply bound.trans
+  exact (le_max_right 0 (fixed i p)).trans (Finset.single_le_sum
+    (f:=fun r : ℕ × ℕ => max 0 (fixed i r.1)) (fun _ _ => le_max_left _ _) hit)
+
+#print axioms MaterialHaarRoom.registered_primary_weighted_input
+
 variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
   [FiniteDimensional ℝ Kg] [Fintype Ig]
 
