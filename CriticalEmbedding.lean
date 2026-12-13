@@ -73148,6 +73148,225 @@ theorem registered_selected_joined_blanks
 
 #print axioms registered_selected_joined_blanks
 
+section RegisteredKeep
+open CriticalEmbedding.Phase1
+
+/-- Constant kernel chart used only at indices outside the mixed filter.
+Its kernel is the one at a real room center. -/
+private def registered_idle_word
+    {L₁ : Type*} {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
+    [FiniteDimensional ℝ S₁] {h : ℕ} (o : L₁)
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁) (B : S₁ →L[ℝ] CriticalEmbedding.E h)
+    (e : B.ker ≃ₗᵢ[ℝ] Model) :
+    MixedIntegerWord Letter L₁ S₁ Model n h :=
+  let i := e.symm.toContinuousLinearEquiv
+  let ker : KernelAtlasChart (fun _ : Model => B) Model 0 :=
+    { domain := univ
+      isOpen_domain := isOpen_univ
+      center_mem := mem_univ _
+      inclusion := fun _ => B.ker.subtypeL.comp i.toContinuousLinearMap
+      smooth_inclusion := contDiffOn_const
+      coordinates := i.symm.toContinuousLinearMap.comp B.ker.orthogonalProjectionOnto
+      fiberEquiv := fun _ _ => i
+      inclusion_eq := fun _ _ _ => rfl
+      coordinates_eq := by
+        intro x hx v
+        change i.symm (B.ker.orthogonalProjectionOnto (v : S₁)) = i.symm v
+        simp }
+  ⟨o,0,0,0,0,0,0,∅,∅,∅,fun _ => metric,fun _ => B,0,0,0,ker,0⟩
+
+set_option maxHeartbeats 145000000 in
+/-- Elect all three charges before the sampling parameters. The same
+maximum budget buys every selected mixed cell. The remaining indices
+are never read by the mixed solver. -/
+theorem registered_prepaid_joined_kept
+    {L₁ : Type*} [Fintype L₁] [DecidableEq L₁]
+    {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
+    (tensor : S₁ ≃ₗ[ℝ] SymmetricSquare Model) (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (atlas:BufferedScalarAtlas L₁ n M) (windows:MixedPriceGeometry atlas)
+    (J h:ℕ) (orderPos:1≤J)
+    (C:{z:ℝ//0<z}) (α₀:{z:ℝ//0<z}) (L₀ R₀ K value:ℝ) (nonneg:0≤value) :
+    let T:ℝ:=atlas.integerPacketTransitionCost windows.window windows.closed windows.inside J
+    ∃ inverse : Fin 3 → MixedInverseRates, ∃ kernel : Fin 3 → MaterialGridKernelCosts,
+    ∃ charge : ℝ, 0 ≤ charge ∧
+      let rates := fun t => MaterialGridKernelCosts.rates basis (inverse t)
+      let angles := fun j => (kernel j).spectralFraction tensor dual basis (inverse j)
+      ∀ (stage:ℕ) (par:PhysicalFeedbackParameters n stage) (c:L₁→Model) (s:{u:ℝ//0<u}) (small:(s:ℝ)≤1) (blocks:ℕ→TransferBlock)
+        (g₁:Reference.Draft.Metric n M) (F:M→Target) (regular:ContMDiff IM 𝓘(ℝ,Target) ∞ F)
+        (μ low:ℝ) (hμ:0<μ) (one:μ≤1) (state:PhysicalIterationState (n:=n) (M:=M)),
+        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        PhysicalIterationStandard atlas c s small blocks g₁ F ((s:ℝ)*μ) stage state →
+        (blocks stage).ε=blockExponent stage/2048 →
+      ∀(ph:L₁→(ℕ⊕ℕ)→Model→ℝ) (wv:L₁→(ℕ⊕ℕ)→ℝ),
+        let site:=physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
+          stage par.β par.beta_pos.le par.fine_width state ph wv
+        ∀ (owner:M→L₁) (H:L₁→Type*) (laws:∀i,H i→∀k,Measure (NativeMarkSource 96 k))
+          (bodies:∀i,H i→∀k,Set (NativeMarkSource 96 k)) (r:ℝ)
+          (R:∀x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (laws (owner x)) (bodies (owner x)) r x)
+          (E₀:ReachedGaussianPartition R) (U:MixedPhysicalWeight (ℕ⊕ℕ) n M)
+          (src:Fin U.weight.count→FixedGaussianMaterial site) (other:(ℕ⊕ℕ)→M→ℝ) (fine:Fin U.weight.count→Bool) (later:(ℕ⊕ℕ)→ℝ),
+          let exp₀:=blockExponent stage
+          let waves:=chargedWavelengthRegister (fun a=>if fine a then state.amplitude^(exp₀+2*par.β) else state.amplitude^exp₀) later
+          let phase:=chargedPhaseRegister src other
+          let installed:=site.withMaterialPhases phase waves
+          ∀ (cover:MixedPrimaryCover installed U) (geometry:Fin U.weight.count→L₁×Model×StrongDual ℝ Model)
+            (room:Fin U.weight.count→↥E₀.labels),E₀.ChargedBufferedLayout R cover src geometry room →
+            (∀a,U.label a=Finsupp.single (Sum.inl a.val) 1) → (∀a,‖(geometry a).2.2‖≤value) →
+          ∀(w:{u:ℝ//0<u}), (w:ℝ)=33*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 →
+            E₀.PhysicalBumps R w → (∀i:↥E₀.labels,16*(w:ℝ)≤E₀.width i.val) →
+          ∀(δ B:ℝ), ∀ (hB:1≤B) (hd:0<δ), ChargedAtlasComparisonNear atlas windows δ B →
+            (∀o:L₁,tsupport (atlas.part o)⊆windows.window o) →
+
+
+          state.amplitude ≤ (registered_selected_entry par B δ atlas.radius K R₀ hB hd atlas.radius_pos C).choose →
+          ∀ (book : NativeGridSeedCosts) (i : Fin 3), (C:ℝ) ≤ (book.det i:ℝ) →
+          OriginalChargedRadialMeshAt atlas windows par (commonMaterialSpectralFraction angles)
+            (commonMaterialDeterminantPrice book.determinant) state.amplitude state.positive →
+          (∀ i : ↥E₀.labels,
+            PurchasedNormalRowBounds (R i.val).normal metric J (R i.val).packet.window
+              (128*(w:ℝ)) R₀ K) →
+          ∀ {Node : Type*} [Fintype Node] [DecidableEq Node]
+            (number : Node ≃ Fin U.weight.count) (zone : Node → Finset Node)
+            (center : Node → Model) (tag : Node → ↥E₀.labels)
+            (band : Node → ℝ) (field : Node → Node → StrongDual ℝ Model),
+          (∀ a, band a = exp₀ ∨ band a = exp₀+2*par.β) →
+          let own := fun a => owner (tag a).val
+          (∀ a, room (number a) = tag a ∧ (src (number a)).center = center a ∧
+            cover.body (number a) ⊆ Metric.closedBall (center a)
+              (Real.sqrt (n:ℝ)*(Real.sqrt (state.amplitude^(band a))*(2/state.amplitude^par.β))) ∧
+            center a ∈ Metric.closedBall (R (tag a).val).center (E₀.width (tag a).val) ∧
+            (geometry (number a)).1 = own a) →
+          let b : Pos := ⟨Real.sqrt (state.amplitude^exp₀),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
+          ∀ large : Pos, (large:ℝ) = 4*((n:ℝ)+1)*(1+B*(B*2+2))*(b:ℝ) →
+
+          ∀ (origins : L₁ → Model) (V Z : Weight) {Cut : Type*} [Fintype Cut]
+            (G : RegisteredGridSpectrum installed U V Z i Cut) (index : Cut → Fin n → ℤ),
+          (∀ t, G.body t = physicalGridSourceBody atlas c s origins b (G.origin t) (index t)) →
+          (∀ t, (G.partition t : M → ℝ) = physicalGridMask atlas c s origins b (G.origin t) (index t)) →
+          let label := mixedGridLabel G.labels
+          let cell := mixedGridCell G.labels
+          let many := fun a : Fin G.count => 2 ≤ (label a).support.card
+          let ownerAt := fun a => G.origin (cell a)
+          (∀ t : Fin G.count,
+           let o := ownerAt t
+           let idx := index (cell t)
+           let word := label t
+          let z := nativeGridCenter (origins o) b idx
+          let shifted := fun _ : L₁ => z
+          let zero := fun _ : Fin n => (0:ℤ)
+          let O := nativeGridPaletteWindow installed shifted large o zero
+          nativeGridCenter (shifted o) large zero = z ∧
+          (physicalGridSourceBody atlas c s shifted large o zero).Nonempty ∧
+          word ∈ integerPrimaryWords (fourierCellPrimaryPalette installed U cover o O) (i.val+2) ∧
+                 (2 ≤ word.support.card →
+                  let J₀ := fun a => fderiv ℝ (((site.chart (own a)):M→Model) ∘
+                    ((site.chart (o)).symm:Model→M)) z
+                  let ξ := chargedObservedFrequency site.chart geometry other (site.chart (o)) z
+                  let key := fun k : Node => (Sum.inl (number k).val : ℕ⊕ℕ)
+                  let hit := fun k : Node => ∃ y ∈ O, (site.chart (o)).symm y ∈
+                    (site.chart (cover.source (number k))).symm '' cover.body (number k)
+                  let wave := fun t : Bool => if t then state.amplitude^(exp₀+2*par.β) else state.amplitude^exp₀
+                  let y := if ∃ l ∈ word.support, chargedBandAt fine l = true then exp₀+2*par.β else exp₀
+                  ∃ sg : Fin 4 → Fin 3, ∃ letters : Fin 4 → Node,
+                    (some sg,letters) ∈ registeredClusterTests zone ∧
+                    let u := quarticOccurrenceWord sg letters
+                    let fast := decide (∃ k ∈ u.support, fine (number k) = true)
+                    u.support.image key = word.support ∧ (∀ k ∈ u.support, hit k) ∧
+                    wave fast = state.amplitude^y ∧
+                    ∃ a ∈ u.support,
+                      let reference := ∑ k ∈ u.support,
+                        ((u k:ℝ)*(wave fast/wave (fine (number k)))) • field a k
+                      let actual := ∑ l ∈ word.support, ((word l:ℝ)*(state.amplitude^y/waves l)) • ξ l
+                      ‖reference.comp (J₀ a) - actual‖ ≤ state.amplitude^par.detLoss ∧
+                      ∃ visible : center a ∈ (R (tag a).val).packet.window,
+                        let frame := (R (tag a).val).packet.actualKernelCoordinates (center a) visible
+                        charge*state.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+                          ((R (tag a).val).normal.row (center a)) frame reference).det|)) →
+
+          ∀ grade : ℕ,
+          let depth := nativeGridFeedbackDepth n stage
+          J = quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage grade)
+            depth (0:Fin 2).castSucc + 3 →
+          let N := quarticFeedbackSourceOrder grade depth i
+          let rows := if i = 0 then quarticFeedbackBase grade depth 0+3+(depth-520) else N
+          let prices := book.physicalAtlasPrices atlas windows.window windows.closed windows.inside
+            stage grade
+          let amounts := prepaidGridBook (κ:=Letter) («ι»:=L₁) (q:=h) (M:=M) tensor dual basis
+            grade depth (fun t => (rates t).buffered) prices (nativeGridCountRate L₁ n)
+          let τ := par.β+par.η
+          let velocity := fun (Y : Weight) (rate : ForcingSeedRate) (prior : ℕ) =>
+            ∀ y : ℝ, y = exp₀ ∨ y = exp₀+2*par.β → ∀ o z, z ∈ installed.obs o →
+              let v : Pos := ⟨Real.sqrt (installed.amplitude^y), Real.sqrt_pos.mpr
+                (Real.rpow_pos_of_pos installed.positive _)⟩
+              installed.observedVelocityWindow Y o N v rate τ prior z
+          ∀ _point : M,
+          ∃ shape : Cut → (Letter →₀ ℤ) → MixedIntegerWord Letter L₁ S₁ Model n h,
+            let base := mixedGridWord installed G.labels G.origin shape
+            let maskAt := fun (a : Fin G.count) (y : Model) =>
+              G.partition (cell a) ((installed.chart (ownerAt a)).symm y)
+            (∀ a, many a →
+              (rates i).buffered.words tensor dual basis
+                ({(base a).blank with seed := 1} : MixedIntegerWord Letter L₁ S₁ Model n h)
+                (installed.chart (ownerAt a)) installed.G installed.slope installed.amplitude rows) ∧
+            (∀ a, many a → (base a).domain ∩ tsupport (maskAt a) ⊆ (base a).outerBody) ∧
+            (∀ a, many a → (base a).samples = G.body (cell a)) ∧
+            (∀ a, many a → G.body (cell a) ⊆ (base a).domain) ∧
+            (∀ a, many a → (installed.chart (ownerAt a)).symm '' (base a).outerBody ⊆ installed.window (ownerAt a)) ∧
+            (∀ a, many a → (base a).exponent = exp₀ ∨ (base a).exponent = exp₀+2*par.β) ∧
+            (∀ a, many a → installed.amplitude^par.detLoss ≤ (prices.det i:ℝ)*(base a).determinant) ∧
+            (velocity U (amounts.2 0) 0 → (1 ≤ i.val → velocity V (amounts.2 1) 1) →
+             (2 ≤ i.val → velocity Z (amounts.2 2) 2) →
+             ∀ a, many a → ∀ z ∈ (base a).samples ∩ tsupport (maskAt a),
+               Nonempty (MixedCellPointTables (base a) installed U V Z i N (maskAt a)
+                 (prices.mask i) (amounts.2 0) (amounts.2 1) (amounts.2 2) τ z)) := by
+  classical
+  intro T
+  have elect (i : Fin 3) := registered_selected_joined_blanks tensor metric dual basis atlas windows
+    J h i orderPos C α₀ L₀ R₀ K value nonneg
+  choose A hA P₀ hP gain nn pay using elect
+  let cost := fun (i : Fin 3) (j : ℕ) => ∑ l : Fin h,
+    materialTensorPullbackPrice j (A i)*(‖physicalNormalColumnRead tensor l‖*R₀)
+  let inverse := fun i => measuredGridInverseRates α₀ L₀ (cost i J) (1+P₀ i*K)
+    (((J.factorial:ℝ)*(A i)^J)*2) value T J
+  let kernel := fun i => measuredGridKernelCosts (cost i 1) value T (i.val+2)
+  let charge := ∑ i, gain i
+  have bound (i : Fin 3) : gain i ≤ charge :=
+    Finset.single_le_sum (f:=gain) (fun j _ => nn j) (Finset.mem_univ i)
+  refine ⟨inverse,kernel,charge,Finset.sum_nonneg (fun i _ => nn i),?_⟩
+  intro rates angles stage par c s small blocks g₁ F regular μ low hμ one state source std exp ph wv
+    site owner H laws bodies r R E₀ U src other fine later exp₀ waves phase installed cover geometry room
+    layout named bounded w width bumps wide δ B hB hd compare carried early book i detLe funded prices
+    Node finite dec number zone center tag band field bands own matched b large big origins V Z Cut fint G
+    index body mask label cell many ownerAt selected grade depth orderEq N rows atlasPrices amounts τ velocity point
+  have available := pay i stage par c s small blocks g₁ F regular μ low hμ one state source std exp ph wv
+    owner H laws bodies r R E₀ U src other fine later cover geometry room layout named bounded
+    w width bumps wide δ B hB hd compare carried early charge inverse kernel book rfl rfl detLe (bound i)
+    funded prices number zone center tag band field bands matched large big origins V Z G index body mask
+    selected grade orderEq
+  rcases available with onlySingles | ⟨shape,purchased⟩
+  · let A₀ := R point
+    let idle := registered_idle_word (owner point) metric (A₀.normal.row A₀.center)
+      (A₀.packet.actualKernelCoordinates A₀.center (A₀.subset (Metric.mem_ball_self A₀.positive)))
+    refine ⟨fun _ _ => idle,?_⟩
+    intro base maskAt
+    have empty (a) (ha : many a) : False := (Nat.not_lt_of_ge ha) (Nat.lt_succ_of_le (onlySingles a))
+    exact ⟨fun a ha => (empty a ha).elim,fun a ha => (empty a ha).elim,
+      fun a ha => (empty a ha).elim,fun a ha => (empty a ha).elim,
+      fun a ha => (empty a ha).elim,fun a ha => (empty a ha).elim,
+      fun a ha => (empty a ha).elim,fun _ _ _ a ha => (empty a ha).elim⟩
+  refine ⟨shape,?_⟩
+  intro base maskAt
+  obtain ⟨raw,tables⟩ := purchased
+  exact ⟨fun a ha => (raw a ha).1,fun a ha => (raw a ha).2.1,
+    fun a ha => (raw a ha).2.2.2.2.2.2,fun a ha => (raw a ha).2.2.1,
+    fun a ha => (raw a ha).2.2.2.1,fun a ha => (raw a ha).2.2.2.2.1,
+    fun a ha => (raw a ha).2.2.2.2.2.1,
+    tables (amounts.2 0) (amounts.2 1) (amounts.2 2) τ⟩
+
+#print axioms registered_prepaid_joined_kept
+end RegisteredKeep
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 noncomputable section
