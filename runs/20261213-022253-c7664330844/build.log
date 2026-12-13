@@ -1,0 +1,1848 @@
+$ lake build CriticalEmbedding.ThirdBatch01.KernelChecks
+[exit=0 duration=17.22s]
+ℹ [1890/1922] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularPivot
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1891/1922] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover
+info: CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean:46:0: 'CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [1938/1942] Built CriticalEmbedding.ThirdBatch04.GramRegularity.Dimension (3.3s)
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean: imports `Mathlib.LinearAlgebra.Matrix.SesquilinearForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch04/GramRegularity/Dimension.lean: imports `Mathlib.Data.Sym.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1939/1942] Built CriticalEmbedding.ThirdBatch01.MovingRegisterRestriction (4.4s)
+✔ [1940/1942] Built CriticalEmbedding.ThirdBatch01.MovingRegisterKernel (4.7s)
+⚠ [1941/1942] Built CriticalEmbedding.ThirdBatch01.MovingRegisterKernelDimension (2.5s)
+warning: CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean:46:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean:47:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean:48:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean:49:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch01/MovingRegisterKernelDimension.lean:50:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1942/1942] Built CriticalEmbedding.ThirdBatch01.KernelChecks (2.8s)
+warning: CriticalEmbedding/ThirdBatch01/KernelChecks.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch01/KernelChecks.lean: imports `Mathlib.LinearAlgebra.Dimension.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch01/KernelChecks.lean:40:0: @registerSymmetricKernelCoordinates.{u_1, u_2,
+    u_3} : ∀ {K : ⋯} {M : ⋯} {N : ⋯} [inst : ⋯] [inst_1 : ⋯] [inst_2 : ⋯] [inst_3 : ⋯] (A : ⋯) {r : ⋯} (i : ⋯) (j : ⋯),
+  ⋯ →
+    have S :=
+      @selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+        (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+          (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+            (@one.{u_1, u_2} M K inst_3
+              (@MulZeroClass.toZero.{u_1} K
+                (@instMulZeroClassOfSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@AddMonoidWithOne.toOne.{u_1} K
+                (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                  (@Ring.toAddGroupWithOne.{u_1} K
+                    (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+        inst_3;
+    have T :=
+      @selfAdjointMatricesSubmodule.{u_1, 0} K (Fin r) (@Field.toCommRing.{u_1} K inst) (Fin.fintype r)
+        (@OfNat.ofNat.{u_1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (nat_lit 1)
+          (@One.toOfNat1.{u_1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+            (@one.{u_1, 0} (Fin r) K (instDecidableEqFin r)
+              (@MulZeroClass.toZero.{u_1} K
+                (@instMulZeroClassOfSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@AddMonoidWithOne.toOne.{u_1} K
+                (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                  (@Ring.toAddGroupWithOne.{u_1} K
+                    (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+        (instDecidableEqFin r);
+    have Z :=
+      @LinearMap.ker.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K (↥S) (Matrix.{u_3, u_3, u_1} N N K)
+        (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@addCommMonoid.{u_1, u_2, u_2} M M K
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@module.{u_1, u_2, u_2, u_1} M M K K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Semiring.toModule.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          S)
+        (@addCommMonoid.{u_1, u_3, u_3} N N K
+          (@Semiring.toAddCommMonoid.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@addCommMonoid.{u_1, u_2, u_2} M M K
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@module.{u_1, u_2, u_2, u_1} M M K K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Semiring.toModule.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          S)
+        (@module.{u_1, u_3, u_3, u_1} N N K K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Semiring.toAddCommMonoid.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Semiring.toModule.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@RingHom.id.{u_1} K
+          (@Semiring.toNonAssocSemiring.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@LinearMap.domRestrict.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K (Matrix.{u_2, u_2, u_1} M M K)
+          (Matrix.{u_3, u_3, u_1} N N K)
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@addCommMonoid.{u_1, u_2, u_2} M M K
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@addCommMonoid.{u_1, u_3, u_3} N N K
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@module.{u_1, u_2, u_2, u_1} M M K K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Semiring.toModule.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@module.{u_1, u_3, u_3, u_1} N N K K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Semiring.toModule.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@RingHom.id.{u_1} K
+            (@Semiring.toNonAssocSemiring.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+          (@registerFormPullback.{u_1, u_2, u_3} K M N inst inst_1 A) S);
+    have C :=
+      @submatrix.{u_1, u_2, u_2, u_3, 0} M M N (Fin r) K A (@id.{u_2 + 1} M)
+        (@DFunLike.coe.{u_3 + 1, 1, u_3 + 1} (Function.Embedding.{1, u_3 + 1} (Fin r) N) (Fin r) (fun x => N)
+          (@Function.instFunLikeEmbedding.{1, u_3 + 1} (Fin r) N) j);
+    ∃ L e,
+      And
+        (@Eq.{u_1 + 1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+          (@HMul.hMul.{max u_1 u_2, max u_1 u_2, u_1} (Matrix.{0, u_2, u_1} (Fin r) M K)
+            (Matrix.{u_2, 0, u_1} M (Fin r) K) (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+            (@instHMulOfFintypeOfMulOfAddCommMonoid.{u_1, 0, u_2, 0} (Fin r) M (Fin r) K inst_1
+              (@Distrib.toMul.{u_1} K
+                (@instDistribOfSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            L C)
+          (@OfNat.ofNat.{u_1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (nat_lit 1)
+            (@One.toOfNat1.{u_1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+              (@one.{u_1, 0} (Fin r) K (instDecidableEqFin r)
+                (@MulZeroClass.toZero.{u_1} K
+                  (@instMulZeroClassOfSemiring.{u_1} K
+                    (@CommSemiring.toSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                (@AddMonoidWithOne.toOne.{u_1} K
+                  (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                    (@Ring.toAddGroupWithOne.{u_1} K
+                      (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst)))))))))
+        (And
+          (∀ (Q : ↥S),
+            @Eq.{u_1 + 1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+              (@Subtype.val.{u_1 + 1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                (fun x =>
+                  @Membership.mem.{u_1, u_1} (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                    (@Submodule.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                      (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                        (@Semiring.toAddCommMonoid.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                      (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@Semiring.toAddCommMonoid.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                        (@Semiring.toModule.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                    (@SetLike.instMembership.{u_1, u_1}
+                      (@Submodule.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                      (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                      (@Submodule.setLike.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))))
+                    T x)
+                (@Prod.snd.{max u_1 u_2, u_1} (↥Z) (↥T)
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1)}
+                    (@LinearEquiv.{u_1, u_1, max u_1 u_2, max u_1 u_2} K K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                      (@RingHom.id.{u_1} K
+                        (@Semiring.toNonAssocSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@RingHom.id.{u_1} K
+                        (@Semiring.toNonAssocSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      ⋯ ⋯ (↥S) (Prod.{max u_1 u_2, u_1} ↥Z ↥T)
+                      (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, u_2, u_2} M M K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, u_2, u_2, u_1} M M K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        S)
+                      (@Prod.instAddCommMonoid.{max u_1 u_2, u_1} (↥Z) (↥T)
+                        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          Z)
+                        (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          T))
+                      (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, u_2, u_2} M M K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, u_2, u_2, u_1} M M K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        S)
+                      (@Prod.instModule.{u_1, max u_1 u_2, u_1} K (↥Z) (↥T)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          Z)
+                        (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          T)
+                        (@Submodule.module.{u_1, max u_1 u_2} K (↥S)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          Z)
+                        (@Submodule.module.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          T)))
+                    (↥S) (fun x => Prod.{max u_1 u_2, u_1} ↥Z ↥T)
+                    (@EquivLike.toFunLike.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1)}
+                      (@LinearEquiv.{u_1, u_1, max u_1 u_2, max u_1 u_2} K K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                        (@RingHom.id.{u_1} K
+                          (@Semiring.toNonAssocSemiring.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                        (@RingHom.id.{u_1} K
+                          (@Semiring.toNonAssocSemiring.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                        ⋯ ⋯ (↥S) (Prod.{max u_1 u_2, u_1} ↥Z ↥T)
+                        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          S)
+                        (@Prod.instAddCommMonoid.{max u_1 u_2, u_1} (↥Z) (↥T)
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            Z)
+                          (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            T))
+                        (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          S)
+                        (@Prod.instModule.{u_1, max u_1 u_2, u_1} K (↥Z) (↥T)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            Z)
+                          (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            T)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (↥S)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            Z)
+                          (@Submodule.module.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            T)))
+                      (↥S) (Prod.{max u_1 u_2, u_1} ↥Z ↥T)
+                      (@DFinsupp.instEquivLikeLinearEquiv.{u_1, u_1, max u_1 u_2, max u_1 u_2} K K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                        (@RingHom.id.{u_1} K
+                          (@Semiring.toNonAssocSemiring.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                        (@RingHom.id.{u_1} K
+                          (@Semiring.toNonAssocSemiring.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                        ⋯ ⋯ (↥S) (Prod.{max u_1 u_2, u_1} ↥Z ↥T)
+                        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          S)
+                        (@Prod.instAddCommMonoid.{max u_1 u_2, u_1} (↥Z) (↥T)
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            Z)
+                          (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            T))
+                        (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          S)
+                        (@Prod.instModule.{u_1, max u_1 u_2, u_1} K (↥Z) (↥T)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            Z)
+                          (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            T)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (↥S)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              (@module.{u_1, u_2, u_2, u_1} M M K K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                                (@Semiring.toAddCommMonoid.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                                (@Semiring.toModule.{u_1} K
+                                  (@CommSemiring.toSemiring.{u_1} K
+                                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                              S)
+                            Z)
+                          (@Submodule.module.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                            T))))
+                    e Q)))
+              (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), u_1 + 1}
+                (@LinearMap.{u_1, u_1, max u_1 u_2, u_1} K K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                  (@RingHom.id.{u_1} K
+                    (@Semiring.toNonAssocSemiring.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (Matrix.{u_2, u_2, u_1} M M K) (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                  (@addCommMonoid.{u_1, u_2, u_2} M M K
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@module.{u_1, u_2, u_2, u_1} M M K K
+                    (@CommSemiring.toSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Semiring.toModule.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                    (@CommSemiring.toSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Semiring.toModule.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+                (Matrix.{u_2, u_2, u_1} M M K) (fun x => Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                (@LinearMap.instFunLike.{u_1, u_1, max u_1 u_2, u_1} K K (Matrix.{u_2, u_2, u_1} M M K)
+                  (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                  (@addCommMonoid.{u_1, u_2, u_2} M M K
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@module.{u_1, u_2, u_2, u_1} M M K K
+                    (@CommSemiring.toSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Semiring.toModule.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                    (@CommSemiring.toSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                    (@Semiring.toAddCommMonoid.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Semiring.toModule.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                  (@RingHom.id.{u_1} K
+                    (@Semiring.toNonAssocSemiring.{u_1} K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+                (@registerFormPullback.{u_1, u_2, 0} K M (Fin r) inst inst_1 C)
+                (@Subtype.val.{max (u_1 + 1) (u_2 + 1)} (Matrix.{u_2, u_2, u_1} M M K)
+                  (fun x =>
+                    @Membership.mem.{max u_1 u_2, max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                      (@Submodule.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, u_2, u_2} M M K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, u_2, u_2, u_1} M M K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                      (@SetLike.instMembership.{max u_1 u_2, max u_1 u_2}
+                        (@Submodule.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                        (Matrix.{u_2, u_2, u_1} M M K)
+                        (@Submodule.setLike.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))))
+                      S x)
+                  Q)))
+          (And
+            (∀ (z : ⋯) (D : ⋯),
+              @Eq.{max (u_1 + 1) (u_2 + 1)} (Matrix.{u_2, u_2, u_1} M M K)
+                (@Subtype.val.{max (u_1 + 1) (u_2 + 1)} (Matrix.{u_2, u_2, u_1} M M K)
+                  (fun x =>
+                    @Membership.mem.{max u_1 u_2, max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                      (@Submodule.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, u_2, u_2} M M K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, u_2, u_2, u_1} M M K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                      (@SetLike.instMembership.{max u_1 u_2, max u_1 u_2}
+                        (@Submodule.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                        (Matrix.{u_2, u_2, u_1} M M K)
+                        (@Submodule.setLike.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, u_2, u_2} M M K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, u_2, u_2, u_1} M M K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))))
+                      S x)
+                  (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1)}
+                    (@LinearEquiv.{u_1, u_1, max u_1 u_2, max u_1 u_2} K K
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                      (@CommSemiring.toSemiring.{u_1} K
+                        (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                      (@RingHom.id.{u_1} K
+                        (@Semiring.toNonAssocSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@RingHom.id.{u_1} K
+                        (@Semiring.toNonAssocSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      ⋯ ⋯ (Prod.{max u_1 u_2, u_1} ↥Z ↥T) (↥S)
+                      (@Prod.instAddCommMonoid.{max u_1 u_2, u_1} (↥Z) (↥T)
+                        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          Z)
+                        (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          T))
+                      (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                        (@addCommMonoid.{u_1, u_2, u_2} M M K
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        (@module.{u_1, u_2, u_2, u_1} M M K K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@Semiring.toAddCommMonoid.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                          (@Semiring.toModule.{u_1} K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                        S)
+                      (@Prod.instModule.{u_1, max u_1 u_2, u_1} K (↥Z) (↥T)
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (↥S)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Semiring.toModule.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            S)
+                          Z)
+                        (@Submodule.addCommMonoid.{u_1, u_1} K (Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                          (@addCommMonoid.{u_1, 0, 0} (Fin r) (Fin r) K
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          (@module.{u_1, 0, 0, u_1} (Fin r) (Fin r) K K
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                            (@Semiring.toAddCommMonoid.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst))))
+                            (@Semiring.toModule.{u_1} K
+                              (@CommSemiring.toSemiring.{u_1} K
+                                (@CommRing.toCommSemiring.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                          T)
+                        (@Submodule.module.{u_1, max u_1 u_2} K (↥S)
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+                            (@CommSemiring.toSemiring.{u_1} K
+                              (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (@addCommMonoid.{u_1, u_2, u_2} M M K
+                              (@Semiring.toAddCommMonoid.{u_1} K
+                                (@CommSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                            (@module.{u_1, u_2, u_2, u_1} M M K K (@CommSemiring.toSemiring.{u_1} ⋯ ⋯) ⋯ ⋯) ⋯)
+                          ⋯ ⋯)
+                        ⋯)
+                      ⋯)
+                    ⋯ ⋯ ⋯ ⋯ ⋯))
+                ⋯)
+            ⋯))
+info: CriticalEmbedding/ThirdBatch01/KernelChecks.lean:44:0: @registerSymmetricKernelFinrank.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} M]
+  [inst_2 : Fintype.{u_3} N] [inst_3 : DecidableEq.{u_2 + 1} M] (A : Matrix.{u_2, u_3, u_1} M N K),
+  @Eq.{1} Nat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@Module.finrank.{u_1, max u_1 u_2} K
+        (↥(@LinearMap.ker.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K
+            (↥(@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (Matrix.{u_3, u_3, u_1} N N K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (@addCommMonoid.{u_1, u_3, u_3} N N K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (@module.{u_1, u_3, u_3, u_1} N N K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@RingHom.id.{u_1} K
+              (@Semiring.toNonAssocSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@LinearMap.domRestrict.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K (Matrix.{u_2, u_2, u_1} M M K)
+              (Matrix.{u_3, u_3, u_1} N N K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@addCommMonoid.{u_1, u_3, u_3} N N K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_3, u_3, u_1} N N K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@RingHom.id.{u_1} K
+                (@Semiring.toNonAssocSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@registerFormPullback.{u_1, u_2, u_3} K M N inst inst_1 A)
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))))
+        (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K
+          (↥(@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+              (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                  (@one.{u_1, u_2} M K inst_3
+                    (@MulZeroClass.toZero.{u_1} K
+                      (@instMulZeroClassOfSemiring.{u_1} K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                    (@AddMonoidWithOne.toOne.{u_1} K
+                      (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                        (@Ring.toAddGroupWithOne.{u_1} K
+                          (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+              inst_3))
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@addCommMonoid.{u_1, u_2, u_2} M M K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@module.{u_1, u_2, u_2, u_1} M M K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+              (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                  (@one.{u_1, u_2} M K inst_3
+                    (@MulZeroClass.toZero.{u_1} K
+                      (@instMulZeroClassOfSemiring.{u_1} K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                    (@AddMonoidWithOne.toOne.{u_1} K
+                      (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                        (@Ring.toAddGroupWithOne.{u_1} K
+                          (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+              inst_3))
+          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@addCommMonoid.{u_1, u_2, u_2} M M K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@module.{u_1, u_2, u_2, u_1} M M K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+              (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                  (@one.{u_1, u_2} M K inst_3
+                    (@MulZeroClass.toZero.{u_1} K
+                      (@instMulZeroClassOfSemiring.{u_1} K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                    (@AddMonoidWithOne.toOne.{u_1} K
+                      (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                        (@Ring.toAddGroupWithOne.{u_1} K
+                          (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+              inst_3))
+          (@LinearMap.ker.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K
+            (↥(@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (Matrix.{u_3, u_3, u_1} N N K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (@addCommMonoid.{u_1, u_3, u_3} N N K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (@module.{u_1, u_3, u_3, u_1} N N K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@RingHom.id.{u_1} K
+              (@Semiring.toNonAssocSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@LinearMap.domRestrict.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K (Matrix.{u_2, u_2, u_1} M M K)
+              (Matrix.{u_3, u_3, u_1} N N K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@addCommMonoid.{u_1, u_3, u_3} N N K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_3, u_3, u_1} N N K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@RingHom.id.{u_1} K
+                (@Semiring.toNonAssocSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@registerFormPullback.{u_1, u_2, u_3} K M N inst inst_1 A)
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))))
+        (@Submodule.module.{u_1, max u_1 u_2} K
+          (↥(@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+              (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                  (@one.{u_1, u_2} M K inst_3
+                    (@MulZeroClass.toZero.{u_1} K
+                      (@instMulZeroClassOfSemiring.{u_1} K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                    (@AddMonoidWithOne.toOne.{u_1} K
+                      (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                        (@Ring.toAddGroupWithOne.{u_1} K
+                          (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+              inst_3))
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@addCommMonoid.{u_1, u_2, u_2} M M K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@module.{u_1, u_2, u_2, u_1} M M K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+              (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                  (@one.{u_1, u_2} M K inst_3
+                    (@MulZeroClass.toZero.{u_1} K
+                      (@instMulZeroClassOfSemiring.{u_1} K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                    (@AddMonoidWithOne.toOne.{u_1} K
+                      (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                        (@Ring.toAddGroupWithOne.{u_1} K
+                          (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+              inst_3))
+          (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@addCommMonoid.{u_1, u_2, u_2} M M K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@module.{u_1, u_2, u_2, u_1} M M K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+              (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                  (@one.{u_1, u_2} M K inst_3
+                    (@MulZeroClass.toZero.{u_1} K
+                      (@instMulZeroClassOfSemiring.{u_1} K
+                        (@CommSemiring.toSemiring.{u_1} K
+                          (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                    (@AddMonoidWithOne.toOne.{u_1} K
+                      (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                        (@Ring.toAddGroupWithOne.{u_1} K
+                          (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+              inst_3))
+          (@LinearMap.ker.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K
+            (↥(@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (Matrix.{u_3, u_3, u_1} N N K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Submodule.addCommMonoid.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (@addCommMonoid.{u_1, u_3, u_3} N N K
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@Submodule.module.{u_1, max u_1 u_2} K (Matrix.{u_2, u_2, u_1} M M K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3))
+            (@module.{u_1, u_3, u_3, u_1} N N K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@RingHom.id.{u_1} K
+              (@Semiring.toNonAssocSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@LinearMap.domRestrict.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K (Matrix.{u_2, u_2, u_1} M M K)
+              (Matrix.{u_3, u_3, u_1} N N K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@addCommMonoid.{u_1, u_3, u_3} N N K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_3, u_3, u_1} N N K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@RingHom.id.{u_1} K
+                (@Semiring.toNonAssocSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@registerFormPullback.{u_1, u_2, u_3} K M N inst inst_1 A)
+              (@selfAdjointMatricesSubmodule.{u_1, u_2} K M (@Field.toCommRing.{u_1} K inst) inst_1
+                (@OfNat.ofNat.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K) (nat_lit 1)
+                  (@One.toOfNat1.{max u_1 u_2} (Matrix.{u_2, u_2, u_1} M M K)
+                    (@one.{u_1, u_2} M K inst_3
+                      (@MulZeroClass.toZero.{u_1} K
+                        (@instMulZeroClassOfSemiring.{u_1} K
+                          (@CommSemiring.toSemiring.{u_1} K
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                      (@AddMonoidWithOne.toOne.{u_1} K
+                        (@AddGroupWithOne.toAddMonoidWithOne.{u_1} K
+                          (@Ring.toAddGroupWithOne.{u_1} K
+                            (@DivisionRing.toRing.{u_1} K (@Field.toDivisionRing.{u_1} K inst))))))))
+                inst_3)))))
+      (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fintype.card.{u_2} M inst_1)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Fintype.card.{u_2} M inst_1)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+info: CriticalEmbedding/ThirdBatch01/KernelChecks.lean:46:0: 'CriticalEmbedding.ThirdBatch01.registerSymmetricKernelCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch01/KernelChecks.lean:47:0: 'CriticalEmbedding.ThirdBatch01.registerSymmetricKernelFinrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1942 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.75s]
+@CriticalEmbedding.ThirdBatch01.registerSymmetricKernelCoordinates : ∀ {K : Type u_1} {M : Type u_2} {N : Type u_3}
+  [inst : Field K] [inst_1 : Fintype M] [inst_2 : Fintype N] [inst_3 : DecidableEq M] (A : Matrix M N K) {r : ℕ}
+  (i : Fin r ↪ M) (j : Fin r ↪ N),
+  CriticalEmbedding.ThirdBatch01.RegisterRestrictionAt A i j →
+    have S := selfAdjointMatricesSubmodule 1;
+    have T := selfAdjointMatricesSubmodule 1;
+    have Z := ((CriticalEmbedding.ThirdBatch01.registerFormPullback A).domRestrict S).ker;
+    have C := A.submatrix id ⇑j;
+    ∃ L e,
+      L * C = 1 ∧
+        (∀ (Q : ↥S), ↑(e Q).2 = (CriticalEmbedding.ThirdBatch01.registerFormPullback C) ↑Q) ∧
+          (∀ (z : ↥Z) (D : ↥T), ↑(e.symm (z, D)) = ↑↑z + (CriticalEmbedding.ThirdBatch01.registerFormPullback L) ↑D) ∧
+            ∀ (k : ℕ),
+              ⇑e '' {Q | ((CriticalEmbedding.ThirdBatch01.registerFormPullback A) ↑Q).rank ≤ k} =
+                Set.univ ×ˢ {D | (↑D).rank ≤ k}
+'CriticalEmbedding.ThirdBatch01.registerSymmetricKernelCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch01.registerSymmetricKernelFinrank : ∀ {K : Type u_1} {M : Type u_2} {N : Type u_3}
+  [inst : Field K] [inst_1 : Fintype M] [inst_2 : Fintype N] [inst_3 : DecidableEq M] (A : Matrix M N K),
+  Module.finrank K
+        ↥((CriticalEmbedding.ThirdBatch01.registerFormPullback A).domRestrict (selfAdjointMatricesSubmodule 1)).ker +
+      A.rank * (A.rank + 1) / 2 =
+    Fintype.card M * (Fintype.card M + 1) / 2
+'CriticalEmbedding.ThirdBatch01.registerSymmetricKernelFinrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
