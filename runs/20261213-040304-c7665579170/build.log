@@ -1,0 +1,129 @@
+$ lake build CriticalEmbedding.NewBatch07.Sublevel.ChecksHausdorff
+[exit=0 duration=15.41s]
+⚠ [2716/2730] Replayed CriticalEmbedding.NewBatch07.Sublevel.HausdorffEmbedding
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2717/2730] Replayed CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2718/2730] Replayed CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2777/2779] Built CriticalEmbedding.NewBatch07.Sublevel.HausdorffPushforward (4.3s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffPushforward.lean: imports `Mathlib.MeasureTheory.Integral.IntegrableOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2778/2779] Built CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure (4.5s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2779/2779] Built CriticalEmbedding.NewBatch07.Sublevel.ChecksHausdorff (3.1s)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:3:0: @CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]
+  [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F] [inst_7 : BorelSpace F]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (S : Set E),
+        LipschitzOnWith L f S →
+          (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (f '' S) ≤ ↑κ * ↑L ^ Module.finrank ℝ E * μ S
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:4:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:6:0: @CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F]
+  [inst_7 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (g : F → E) (S : Set E),
+        Set.LeftInvOn g f S →
+          LipschitzOnWith L g (f '' S) →
+            μ S ≤ ↑κ * ↑L ^ Module.finrank ℝ E * (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (f '' S)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:7:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:9:0: @CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]
+  [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F] [inst_7 : BorelSpace F]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        ∀ (Lf Lg : NNReal) (f : E → F) (g : F → E) (K : Set E),
+          MeasurableSet K →
+            Set.LeftInvOn g f K →
+              LipschitzOnWith Lf f K →
+                LipschitzOnWith Lg g (f '' K) →
+                  MeasureTheory.Measure.map f (μ.restrict K) ≤
+                      (↑a * ↑Lg ^ Module.finrank ℝ E) •
+                        (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ∧
+                    (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ≤
+                      (↑b * ↑Lf ^ Module.finrank ℝ E) • MeasureTheory.Measure.map f (μ.restrict K)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:10:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_hausdorff_pushforward_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:12:0: @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F]
+  [inst_7 : MeasurableSpace F] [inst_8 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (f : E → F)
+  (g : F → E) {K : Set E},
+  IsCompact K →
+    (∀ x ∈ K, ContDiffAt ℝ 1 f x) →
+      (∀ y ∈ f '' K, ContDiffAt ℝ 1 g y) →
+        Set.LeftInvOn g f K →
+          ∃ C D,
+            0 < C ∧
+              0 < D ∧
+                MeasureTheory.Measure.map f (μ.restrict K) ≤
+                    ↑C • (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ∧
+                  (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K) ≤
+                    ↑D • MeasureTheory.Measure.map f (μ.restrict K)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:13:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_hausdorff_measure_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:15:0: @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F]
+  [inst_7 : MeasurableSpace F] [inst_8 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (f : E → F)
+  (g : F → E) {K : Set E},
+  IsCompact K →
+    (∀ x ∈ K, ContDiffAt ℝ 1 f x) →
+      (∀ y ∈ f '' K, ContDiffAt ℝ 1 g y) →
+        Set.LeftInvOn g f K →
+          ∀ (ρ : E → NNReal),
+            ContinuousOn ρ K →
+              ∃ C,
+                0 < C ∧
+                  MeasureTheory.Measure.map f ((μ.restrict K).withDensity fun x => ↑(ρ x)) ≤
+                    ↑C • (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)).restrict (f '' K)
+info: CriticalEmbedding/NewBatch07/Sublevel/ChecksHausdorff.lean:16:0: 'CriticalEmbedding.NewBatch07.Sublevel.exists_compact_immersed_weighted_hausdorff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2779 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.89s]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]
+  [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F] [inst_7 : BorelSpace F]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (S : Set E),
+        LipschitzOnWith L f S →
+          (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (f '' S) ≤ ↑κ * ↑L ^ Module.finrank ℝ E * μ S
+'CriticalEmbedding.NewBatch07.Sublevel.exists_hausdorff_image_factor_of_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [inst_5 : EMetricSpace F] [inst_6 : MeasurableSpace F]
+  [inst_7 : BorelSpace F] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ∃ κ,
+    0 < κ ∧
+      ∀ (L : NNReal) (f : E → F) (g : F → E) (S : Set E),
+        Set.LeftInvOn g f S →
+          LipschitzOnWith L g (f '' S) →
+            μ S ≤ ↑κ * ↑L ^ Module.finrank ℝ E * (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (f '' S)
+'CriticalEmbedding.NewBatch07.Sublevel.exists_haar_factor_of_hausdorff_image_left_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
