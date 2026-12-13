@@ -48660,6 +48660,368 @@ theorem registered_two_hop_budget {I : Type*} [Fintype I] {V : Type*}
 
 end SignedTwoHop
 
+section JointGaugeMoments
+
+open GlobalEmbedding.Upgrade GlobalEmbedding.Paper.SymmetricSquareNorms
+  Installation.NativeAccelerationJets Metric
+
+/-- A fixed chart diagonal reader. No moving inverse, kernel basis or
+second selection of angular directions is involved. -/
+def registeredGroundDiagonal {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (_N : NormalMeanChart S h F e σ) (z u : X) : Y →L[ℝ] ℝ :=
+  let Fc := F ∘ (e.symm : X → M)
+  let II := (LinearMap.range (fderiv ℝ Fc z).toLinearMap)ᗮ.starProjection
+    (fderiv ℝ (fderiv ℝ Fc) z u u)
+  σ⁻¹ • innerSL ℝ II
+
+theorem registered_ground_diagonal {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (N : NormalMeanChart S h F e σ) (z : X) (hz : z ∈ N.domain)
+    {ξ b : StrongDual ℝ X} (null : mixedStressPencil N.stress (N.row z) ξ b = 0) (u : X) :
+    registeredGroundDiagonal N z u (N.groundVector z ξ b) = ξ u * b u := by
+  let q := N.stress.symm (symmetricSquareProduct X u u)
+  let coeff := metricRowCoefficient (N.metric z) (N.row z) (mixedStressCovector N.stress ξ b)
+  have recovered := N.groundVector_recovered hz ξ b
+    ((mem_normedMixedStressPencil_ker_iff _ _ _ _).mpr
+      ((mem_mixedStressPencil_ker_iff _ _ _ _).mp null))
+  have diag : coeff (N.row z q) = ξ u * b u := by
+    refine (DFunLike.congr_fun recovered q).trans ?_
+    dsimp only [q]
+    rw [mixedStressCovector_apply,N.stress.apply_symm_apply,contractionKernelCovectorEval_apply,
+      contractionKernelQuotientMap_product]
+    simp only [map_smul,map_add,smul_eq_mul] <;> ring!
+  let w := (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm coeff
+  have read : inner ℝ w (N.row z q) = ξ u * b u := by
+    change (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)) w (N.row z q) = ξ u * b u
+    rw [show (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)) w = coeff from
+      (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).apply_symm_apply coeff]
+    exact diag
+  dsimp only [q] at read
+  rw [N.shape z hz,real_inner_smul_right,(N.frame z).adjoint_inner_right,real_inner_comm] at read
+  exact read
+
+private def jointFrequencyMass (ξ : StrongDual ℝ X) : ℝ :=
+  ∑ i, (ξ (nativeSlotBasis n i))^2
+
+private theorem jointFrequencyMass_pos {ξ : StrongDual ℝ X} (nz : ξ ≠ 0) :
+    0 < jointFrequencyMass ξ := by
+  obtain ⟨i,hi⟩ : ∃ i, ξ (nativeSlotBasis n i) ≠ 0 := by
+    by_contra! all
+    apply nz
+    have eq : ξ.toLinearMap = (0 : StrongDual ℝ X).toLinearMap :=
+      (nativeSlotBasis n).ext (fun j => all j)
+    exact ContinuousLinearMap.ext fun v => DFunLike.congr_fun eq v
+  exact (sq_pos_of_ne_zero hi).trans_le
+    (Finset.single_le_sum (f:=fun i => (ξ (nativeSlotBasis n i))^2)
+      (fun _ _ => sq_nonneg _) (Finset.mem_univ i))
+
+private theorem jointSmoothInverse {K : Set ℝ} (compact : IsCompact K) (nz : 0 ∉ K) :
+    ∃ inv : ℝ → ℝ, ContDiff ℝ ∞ inv ∧ ∀ s ∈ K, inv s * s = 1 := by
+  obtain ⟨χ,_,sm,_,supp,_,_,inside,one⟩ := Smoothing.exists_buffer_cutoff compact
+    (isClosed_singleton : IsClosed ({0} : Set ℝ)).isOpen_compl (fun s hs eq => nz ((show s = 0 from eq) ▸ hs))
+  have zero : χ 0 = 0 := image_eq_zero_of_notMem_tsupport fun hit => supp hit rfl
+  let den := fun s : ℝ => s^2 + (1-χ s)^2
+  have good (s : ℝ) : den s ≠ 0 := by
+    by_cases h : s = 0
+    · simp [den,h,zero]
+    · exact (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero h) (sq_nonneg _)).ne'
+  have smooth : ContDiff ℝ ∞ den := (contDiff_id.pow 2).add ((contDiff_const.sub sm).pow 2)
+  refine ⟨fun s => s / den s,contDiff_id.div smooth good,?_⟩
+  intro s hs
+  have sn : s ≠ 0 := fun h => nz (h ▸ hs)
+  have unit : χ s = 1 := one (inside hs)
+  dsimp only [den]
+  rw [unit,sub_self,zero_pow (by decide : 2 ≠ 0),add_zero]
+  field_simp [sn] <;> ring
+
+
+/-- The right covectors are smooth observations of the original Gaussian
+parameters on every compact family of nonzero frequencies. The inverse
+is regularized only off that family. -/
+theorem registered_joint_reader {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (N : NormalMeanChart S h F e σ) (z : X) (hz : z ∈ N.domain)
+    (K : Set (StrongDual ℝ X)) (compact : IsCompact K) (nz : 0 ∉ K) :
+    ∃ read : StrongDual ℝ X × Y → StrongDual ℝ X, ContDiff ℝ ∞ read ∧
+      ∀ ξ ∈ K, ∀ b : StrongDual ℝ X, mixedStressPencil N.stress (N.row z) ξ b = 0 →
+        read (ξ,N.groundVector z ξ b) = b := by
+  classical
+  have smooth : ContDiff ℝ ∞ (jointFrequencyMass (n:=n)) := by
+    unfold jointFrequencyMass
+    exact ContDiff.sum fun i _ => (contDiff_id.clm_apply contDiff_const).pow 2
+  have gone : 0 ∉ jointFrequencyMass '' K := by
+    rintro ⟨ξ,hξ,bad⟩
+    exact (jointFrequencyMass_pos (show ξ ≠ 0 from fun h => nz (h ▸ hξ))).ne' bad.symm
+  obtain ⟨inv,reg,back⟩ := jointSmoothInverse (compact.image smooth.continuous) gone
+  let E := nativeSlotBasis n
+  let D := registeredGroundDiagonal N z
+  let val := fun (p : StrongDual ℝ X × Y) (v : X) =>
+    inv (jointFrequencyMass p.1) * ∑ i : Fin n,
+      (p.1 (E i) * (D (E i+v) p.2 - D (E i) p.2 - D v p.2) - p.1 v * D (E i) p.2)
+  let read := fun p => ∑ j : Fin n, val p (E j) • (E.coord j).toContinuousLinearMap
+  refine ⟨read,?_,?_⟩
+  · unfold read
+    apply ContDiff.sum
+    intro j _
+    refine ContDiff.smul ?_ contDiff_const
+    unfold val
+    refine (reg.comp (smooth.comp contDiff_fst)).mul ?_
+    apply ContDiff.sum
+    intro i _
+    exact ((contDiff_fst.clm_apply contDiff_const).mul
+      ((((D (E i+E j)).contDiff.comp contDiff_snd).sub ((D (E i)).contDiff.comp contDiff_snd)).sub
+        ((D (E j)).contDiff.comp contDiff_snd))).sub
+      ((contDiff_fst.clm_apply contDiff_const).mul ((D (E i)).contDiff.comp contDiff_snd))
+  · intro ξ hξ b null
+    let ground := N.groundVector z ξ b
+    have value (v : X) : val (ξ,ground) v = b v := by
+      have term (i : Fin n) :
+          ξ (E i) * (D (E i+v) ground - D (E i) ground - D v ground) - ξ v * D (E i) ground =
+            (ξ (E i))^2 * b v := by
+        have eq (u) : D u ground = ξ u * b u := registered_ground_diagonal N z hz null u
+        rw [eq,eq,eq,map_add,map_add]
+        ring
+      dsimp only [val]
+      simp only [term,← Finset.sum_mul]
+      rw [← mul_assoc,show inv (jointFrequencyMass ξ) * ∑ i, (ξ (E i))^2 = 1 from
+        back _ ⟨ξ,hξ,rfl⟩,one_mul]
+    have eq : (read (ξ,ground)).toLinearMap = b.toLinearMap := by
+      apply E.ext
+      intro j
+      change read (ξ,ground) (E j) = b (E j)
+      simp [read,value,Module.Basis.coord_apply]
+    exact ContinuousLinearMap.ext fun v => DFunLike.congr_fun eq v
+
+
+variable (Rᵣ:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
+    (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
+    (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) r xm)
+    (Eᵣ:ReachedGaussianPartition Rᵣ)
+
+set_option maxHeartbeats 9000000 in
+/-- Recover both right columns at every actual angle before the nodes are
+selected. Nonvanishing comes from the original physical sample. -/
+theorem ReachedGaussianPartition.registered_radial_reader
+    (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count)
+    (arity : Fin (Rᵣ i.val).packet.count → ℕ)
+    (selected : (Rᵣ i.val).packet.arity = fun j => arity j+1)
+    (z : X) (hz : z ∈ (Eᵣ.equation Rᵣ i).domain) {J : ℕ} {cost : ℝ}
+    (paid : (Rᵣ i.val).packet.FrozenAngularJets J cost) :
+    let P := (Rᵣ i.val).packet
+    let field := P.original a
+    let point := radialMomentCommonRead P.sheet P.arity arity selected
+    let pt := fun θ => (z,field.offset z + P.samplingRadius • (point θ).val a)
+    ∃ read : StrongDual ℝ X × Y → StrongDual ℝ X, ContDiff ℝ ∞ read ∧
+      ∀ θ : radialMomentBody arity, ∀ l : Fin 2,
+        read (field.frequency (pt θ),field.angular.realGround l (pt θ)) =
+          field.angular.right (pt θ) l := by
+  intro P field point pt
+  let N := (Rᵣ i.val).normal
+  have window : z ∈ P.window := (Rᵣ i.val).subset hz
+  have live (θ : radialMomentBody arity) : pt θ ∈ field.angular.guard :=
+    P.phasePoint_mem a (point θ) z window
+  letI : CompactSpace (radialMomentBody arity) :=
+    isCompact_iff_compactSpace.mp (isCompact_univ_pi
+      (fun j => nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity j))))
+  let angle := fun θ : radialMomentBody arity => P.samplingRadius • (point θ).val a
+  have coord (θ : radialMomentBody arity) :
+      radialMomentSheetProjection a (congrFun selected a) θ.val = (point θ).val a :=
+    (radialMomentSheet_cast a (congrFun selected a) θ.val).trans
+      (radialMomentCommonRead_coordinate P.sheet P.arity arity selected θ a).symm
+  have ac : Continuous angle := by
+    simp only [angle,← coord]
+    exact ((radialMomentSheetProjection a (congrFun selected a)).continuous.comp
+      continuous_subtype_val).const_smul _
+  obtain ⟨U,_,regular,valid⟩ := paid a z window
+  have hit (θ : radialMomentBody arity) : angle θ ∈ U :=
+    (valid (P.key a (point θ)) _ ⟨P.radius_pos.le,le_rfl⟩).1
+  let freq := fun θ => field.frequency (pt θ)
+  have fc : Continuous freq :=
+    (regular.continuousOn.comp_continuous ac hit).fst
+  have nz : 0 ∉ Set.range freq := by
+    rintro ⟨θ,eq⟩
+    exact (registered_native_polarizations (field.angular.physical (pt θ) (live θ))).1 eq
+  obtain ⟨read,sm,eq⟩ := registered_joint_reader N z (P.inDomain window) (Set.range freq)
+    (isCompact_range fc) nz
+  refine ⟨read,sm,?_⟩
+  intro θ l
+  exact eq _ (mem_range_self (f:=freq) θ) _ ((field.angular.physical (pt θ) (live θ)).1 l)
+
+
+local notation "JT" => RadialGaussianTuple n
+local notation "JP" => RadialGaussianTuple n × CriticalEmbedding.E n
+
+def registeredJointGaugeResponse (read : StrongDual ℝ X × Y → StrongDual ℝ X)
+    (lift : StrongDual ℝ X →L[ℝ] Y) (χ : X → ℝ) (d : Pos) (u v : X) (p : JP) : ℝ :=
+  let ξ := p.1.1
+  let b := read (ξ,p.1.2.2.2.1)
+  let c := read (ξ,p.1.2.2.2.2)
+  let L := registeredGaugeSlope ξ b (lift b) (lift ξ)
+  let K := registeredGaugeSlope ξ c (lift c) (lift ξ)
+  let a₀ := fun y => χ y * Real.exp (-(p.1.2.1 y y)/2) * Real.cos (p.1.2.2.1 y y/2)
+  let a₁ := fun y => χ y * Real.exp (-(p.1.2.1 y y)/2) * Real.sin (p.1.2.2.1 y y/2)
+  let P := registeredGaugeProfile a₀ a₁ d (lift b) (lift c) L K
+  let Q := registeredGaugeProfile a₁ (-a₀) d (lift b) (lift c) L K
+  registeredGaugeCorrection P Q ξ d p.2 u v
+
+private theorem jointRowSmooth (P Q : JP → Y) (d : Pos) (u : X)
+    (a : ContDiff ℝ ∞ P) (b : ContDiff ℝ ∞ Q) :
+    ContDiff ℝ ∞ (fun p : JP =>
+      registeredGaugeRow (fun y => P (p.1,y)) (fun y => Q (p.1,y)) p.1.1 d p.2 u) := by
+  have partialRow : ContDiff ℝ ∞ (Function.uncurry fun (p : JP) (y : X) => P (p.1,y)) :=
+    a.comp (by fun_prop)
+  have derivative : ContDiff ℝ ∞ (fun p : JP => fderiv ℝ (fun y => P (p.1,y)) p.2 u) :=
+    partialRow.fderiv_apply contDiff_snd contDiff_const (by simp)
+  exact (derivative.const_smul (d:ℝ)).sub ((contDiff_fst.fst.clm_apply contDiff_const).smul b)
+
+set_option maxHeartbeats 4500000 in
+theorem registered_joint_gauge_smooth (read : StrongDual ℝ X × Y → StrongDual ℝ X)
+    (sm : ContDiff ℝ ∞ read) (lift : StrongDual ℝ X →L[ℝ] Y) (χ : X → ℝ)
+    (sc : ContDiff ℝ ∞ χ) (d : Pos) (u v : X) :
+    ContDiff ℝ ∞ (registeredJointGaugeResponse read lift χ d u v) := by
+  let ξ := fun p : JP => p.1.1
+  let b := fun p : JP => read (ξ p,p.1.2.2.2.1)
+  let c := fun p : JP => read (ξ p,p.1.2.2.2.2)
+  have sf : ContDiff ℝ ∞ ξ := contDiff_fst.fst
+  have sb : ContDiff ℝ ∞ b := sm.comp (sf.prodMk contDiff_fst.snd.snd.snd.fst)
+  have sd : ContDiff ℝ ∞ c := sm.comp (sf.prodMk contDiff_fst.snd.snd.snd.snd)
+  let slope := fun (f : JP → StrongDual ℝ X) (p : JP) =>
+    registeredGaugeSlope (ξ p) (f p) (lift (f p)) (lift (ξ p)) p.2
+  have ss (f : JP → StrongDual ℝ X) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (slope f) :=
+    (((sf.clm_apply contDiff_snd).smul (lift.contDiff.comp hf)).add
+      ((hf.clm_apply contDiff_snd).smul (lift.contDiff.comp sf))).const_smul (1/2:ℝ)
+  let amp := fun p : JP => χ p.2 * Real.exp (-(p.1.2.1 p.2 p.2)/2)
+  let t := fun p : JP => p.1.2.2.1 p.2 p.2/2
+  have sa : ContDiff ℝ ∞ amp := (sc.comp contDiff_snd).mul
+    ((((contDiff_fst.snd.fst.clm_apply contDiff_snd).clm_apply contDiff_snd).neg.div_const 2).exp)
+  have st : ContDiff ℝ ∞ t :=
+    ((contDiff_fst.snd.snd.fst.clm_apply contDiff_snd).clm_apply contDiff_snd).div_const _
+  let first := fun p => (d:ℝ) • lift (c p) - slope b p
+  let last := fun p => (-(d:ℝ)) • lift (b p) - slope c p
+  have left : ContDiff ℝ ∞ first := ((lift.contDiff.comp sd).const_smul _).sub (ss b sb)
+  have right : ContDiff ℝ ∞ last := ((lift.contDiff.comp sb).const_smul _).sub (ss c sd)
+  let P := fun p => (amp p * Real.cos (t p)) • first p - (amp p * Real.sin (t p)) • last p
+  let Q := fun p => (amp p * Real.sin (t p)) • first p - (-(amp p * Real.cos (t p))) • last p
+  have sp : ContDiff ℝ ∞ P := ((sa.mul st.cos).smul left).sub ((sa.mul st.sin).smul right)
+  have sq : ContDiff ℝ ∞ Q := ((sa.mul st.sin).smul left).sub ((sa.mul st.cos).neg.smul right)
+  exact contDiff_const.mul (((jointRowSmooth P Q d u sp sq).inner ℝ
+      (jointRowSmooth P Q d v sp sq)).add
+    ((jointRowSmooth Q (-P) d u sq sp.neg).inner ℝ (jointRowSmooth Q (-P) d v sq sp.neg)))
+
+
+open Installation.FirstJetClass in
+def registeredJointLift {site : Site} (i : L) (z : X) : StrongDual ℝ X →L[ℝ] Y :=
+  let G := site.reference ∘ ((site.chart i).symm : X → M)
+  let T := (site.scale:ℝ)⁻¹ • fderiv ℝ G z
+  site.slope • (freeGramRightInverse T).comp
+    (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+
+set_option maxHeartbeats 13000000 in
+/-- The gauge term on the same positive radial rule. The response price
+is uniform in the nodes, weights and slot count. The cutoff is frozen at
+the chosen center, not differentiated as an angular parameter. -/
+theorem ReachedGaussianPartition.registered_joint_atoms
+    (order : ℕ) (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count)
+    (arity : Fin (Rᵣ i.val).packet.count → ℕ)
+    (selected : (Rᵣ i.val).packet.arity = fun j => arity j+1)
+    (z : X) (hz : z ∈ (Eᵣ.equation Rᵣ i).domain)
+    (degree m : ℕ) (cost coord : ℝ)
+    (paid : (Rᵣ i.val).packet.FrozenAngularJets (degree+1+m) cost)
+    (one : 1 ≤ coord)
+    (forward : ‖(nativeMomentEuclidean (fun j=>arity j+1)).toContinuousLinearMap‖ ≤ coord)
+    (backward : ‖(nativeMomentEuclidean (fun j=>arity j+1)).symm.toContinuousLinearMap‖ ≤ coord)
+    (χ : X → ℝ) (sc : ContDiff ℝ ∞ χ) (d : Pos) (u v : X) (Z : Set X) (compact : IsCompact Z) :
+    let P := (Rᵣ i.val).packet
+    let field := P.original a
+    let lift := registeredSlowColumn (site:=site) (owner i.val) z
+    let correction := fun θ : P.commonBody =>
+      let pt := (z,field.offset z + P.samplingRadius • θ.val a)
+      let g := P.sheetPolynomial a 1 pt (d:ℝ)
+      let ξ := field.frequency pt
+      let b := field.angular.right pt
+      let C := fun l => lift (b l)
+      let L := fun l => registeredGaugeSlope ξ (b l) (C l) (lift ξ)
+      let c := registeredGaugeSignal g χ false
+      let s := registeredGaugeSignal g χ true
+      let R₀ := registeredGaugeProfile c s d (C 0) (C 1) (L 0) (L 1)
+      let R₁ := registeredGaugeProfile s (-c) d (C 0) (C 1) (L 0) (L 1)
+      fun y => registeredGaugeCorrection R₀ R₁ ξ d y u v
+    let J := degree+1+m
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ slots : ℕ, ∀ rule : RadialFixedMomentPacket arity degree slots,
+      let Q := Eᵣ.radialSiteMomentAtoms Rᵣ order i arity selected rule
+      Q.count = slots ∧ ∀ y ∈ Z,
+        let jets := fun θ => iteratedFDeriv ℝ m (correction θ) y
+        ‖Q.read jets - ∫ θ, jets θ ∂(Eᵣ.gaussian Rᵣ order i).law₀‖ ≤
+          (radialMomentHaar arity).real univ *
+            (2*(m.factorial:ℝ)*((J.factorial:ℝ)*fee*(max 1 cost)^J*coord^J)*
+              coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1) := by
+  intro P field lift correction J
+  obtain ⟨read,sm,recover⟩ := Eᵣ.registered_radial_reader Rᵣ i a arity selected z hz paid
+  let point := radialMomentCommonRead P.sheet P.arity arity selected
+  let L := registeredJointLift (site:=site) (owner i.val) z
+  let response := registeredJointGaugeResponse read L χ d u v
+  have smooth : ContDiff ℝ ∞ response := registered_joint_gauge_smooth read sm L χ sc d u v
+  let box := closedBall (0 : JT) cost ×ˢ Z
+  have ck : IsCompact box := (isCompact_closedBall _ _).prod compact
+  obtain ⟨fee,nn,cap⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => box)
+    (fun _ => ck) (fun _ => response) (fun _ _ _ => smooth.contDiffAt) 0 J
+  refine ⟨fee,nn,?_⟩
+  intro slots rule Q
+  refine ⟨rfl,?_⟩
+  intro y hy jets
+  have law : MeasurePreserving point (radialMomentHaar arity) (Eᵣ.gaussian Rᵣ order i).law₀ :=
+    radialMomentCommonRead_law P.sheet P.arity arity selected
+  have coordinate (θ : radialMomentBody arity) :
+      radialMomentSheetProjection a (congrFun selected a) θ.val = (point θ).val a :=
+    (radialMomentSheet_cast a (congrFun selected a) θ.val).trans
+      (radialMomentCommonRead_coordinate P.sheet P.arity arity selected θ a).symm
+  have window : z ∈ P.window := (Rᵣ i.val).subset hz
+  obtain ⟨_,_,_,valid⟩ := paid a z window
+  let raw := fun θ : radialMomentBody arity => fun t : ℝ =>
+    field.gaussianParameters z (t • (point θ).val a)
+  have price (θ : radialMomentBody arity) (t : ℝ) (ht : t ∈ Icc (0:ℝ) P.samplingRadius)
+      (k : ℕ) (hk : k ≤ J) :
+      ‖iteratedFDeriv ℝ k response (raw θ t,y)‖ ≤ fee := by
+    have size : ‖raw θ t‖ ≤ cost := by
+      simpa only [norm_iteratedFDeriv_zero] using
+        (valid (P.key a (point θ)) t ht).2 0 (Nat.zero_le _)
+    exact cap () k hk _ ⟨Metric.mem_closedBall.mpr (by rwa [dist_zero_right]),hy⟩
+  have bought := paid.radial_moment_response rule a (congrFun selected a)
+    (fun _ hθ => hθ) z window (d:ℝ) coord one forward backward response smooth y fee nn
+    (fun θ t ht k hk => by
+      try dsimp only
+      rw [P.sheetPolynomial_parameters,coordinate]
+      exact price θ t ht k hk)
+  try dsimp only at bought
+  simp only [P.sheetPolynomial_parameters,coordinate] at bought
+  let actual := fun θ : radialMomentBody arity => jets (point θ)
+  have matchJets (θ : radialMomentBody arity) :
+      iteratedFDeriv ℝ m (fun w => response (raw θ P.samplingRadius,w)) y = actual θ := by
+    have same : (fun w => response (raw θ P.samplingRadius,w)) = correction (point θ) := by
+      funext w
+      dsimp only [response,registeredJointGaugeResponse,raw,MaterialHaarField.gaussianParameters]
+      have eq (l : Fin 2) :
+          let t := (z,field.offset z + P.samplingRadius • (point θ).val a)
+          read (field.frequency t,field.angular.realGround l t) = field.angular.right t l := recover θ l
+      rw [eq 0,eq 1]
+      dsimp only [correction,registeredGaugeSignal,MaterialHaarRoom.sheetPolynomial]
+      simp only [one_smul] <;> rfl
+    rw [same]
+    rfl
+  rw [← law.integral_comp' jets]
+  change ‖rule.atoms.read actual - ∫ θ, actual θ ∂(radialMomentHaar arity)‖ ≤ _
+  change ‖rule.atoms.read (fun θ => iteratedFDeriv ℝ m
+      (fun w => response (raw θ P.samplingRadius,w)) y) -
+    ∫ θ, iteratedFDeriv ℝ m (fun w => response (raw θ P.samplingRadius,w)) y
+      ∂(radialMomentHaar arity)‖ ≤ _ at bought
+  simpa only [matchJets] using bought
+
+#print axioms registered_ground_diagonal
+#print axioms registered_joint_reader
+#print axioms ReachedGaussianPartition.registered_radial_reader
+#print axioms registered_joint_gauge_smooth
+#print axioms ReachedGaussianPartition.registered_joint_atoms
+
+end JointGaugeMoments
+
 end UniformCore
 
 
