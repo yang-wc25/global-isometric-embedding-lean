@@ -1,0 +1,304 @@
+diff --git a/CriticalEmbedding/Feedback/FundedFramePrice.lean b/CriticalEmbedding/Feedback/FundedFramePrice.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFramePrice.lean
+@@ -0,0 +1,149 @@
++import CriticalEmbedding.Convergence.PhysicalTerminalShapeRows
++import NormalPolar.ConstructionPolarAlgebra
++import Mathlib.Analysis.Normed.Module.FiniteDimension
++
++noncomputable section
++
++namespace CriticalEmbedding.Convergence
++open GlobalEmbedding.NormalPolar
++open CriticalEmbedding.Installation.PolarGap
++open CriticalEmbedding.Installation.TerminalShapeBudget
++open CriticalEmbedding.Installation.TerminalMetricBudget
++open scoped Classical BigOperators
++
++section FundedFramePrice
++
++set_option maxHeartbeats 1800000
++set_option synthInstance.maxHeartbeats 160000
++set_option backward.isDefEq.respectTransparency false
++
++variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
++  [FiniteDimensional ℝ V]
++
++/-- In finite dimensions, summability of the actual binomial series implies
++summability of the series for its square. Outside its domain of summability
++the totalized series is zero. -/
++private theorem funded_binomial_alternative (A : V →L[ℝ] V) :
++    actualInvSqrt A = 0 ∨ actualInvSqrt A * actualInvSqrt A * (1 - A) = 1 := by
++  let f := fun j : ℕ ↦ Ring.choose (-1 / 2 : ℝ) j • (-A) ^ j
++  by_cases good : Summable f
++  · right
++    have conv (j : ℕ) : (∑ ij ∈ Finset.antidiagonal j, f ij.1 * f ij.2) = A ^ j := by
++      calc
++        _ = (∑ ij ∈ Finset.antidiagonal j,
++            Ring.choose (-1 / 2 : ℝ) ij.1 * Ring.choose (-1 / 2 : ℝ) ij.2) • (-A) ^ j := by
++          rw [Finset.sum_smul]
++          apply Finset.sum_congr rfl
++          intro ij hij
++          dsimp only [f]
++          rw [smul_mul_smul_comm, ← pow_add, Finset.mem_antidiagonal.mp hij]
++        _ = (-1 : ℝ) ^ j • (-A) ^ j := by rw [minus_half_choose_convolution]
++        _ = A ^ j := by
++          rw [← neg_one_smul ℝ A, smul_pow, smul_smul, ← mul_pow]
++          norm_num
++    have hg : Summable (fun j : ℕ ↦ A ^ j) := by
++      simpa only [conv] using
++        summable_sum_mul_antidiagonal_of_summable_norm' good.norm good good.norm good
++    rw [actualInvSqrt_eq_tsum]
++    change (∑' j, f j) * (∑' j, f j) * (1 - A) = 1
++    rw [tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm good.norm good.norm,
++      tsum_congr conv]
++    exact hg.tsum_pow_mul_one_sub
++  · left
++    rw [actualInvSqrt_eq_tsum]
++    exact tsum_eq_zero_of_not_summable good
++
++/-- The total ambient polar is either zero or an isometry before restriction
++to the initial normal space. -/
++private theorem funded_ambient_polar_bound (P R : V →L[ℝ] V)
++    (hP : IsStarProjection P) (hR : IsStarProjection R) (v : V) :
++    ‖actualAmbientPolar P R v‖ ≤ ‖v‖ := by
++  rcases funded_binomial_alternative (projectionDefect P R) with off | hS
++  · simp only [actualAmbientPolar, off, zero_mul, ContinuousLinearMap.zero_apply, norm_zero]
++    exact norm_nonneg v
++  have unit : star (actualAmbientPolar P R) * actualAmbientPolar P R = 1 := by
++    have hcomm : Commute (actualInvSqrt (projectionDefect P R)) (projectionComparison R P) := by
++      simpa only [projectionDefect_swap] using
++        actualInvSqrt_projectionComparison_commute R P hR.isIdempotentElem hP.isIdempotentElem
++    rw [star_actualAmbientPolar P R hP.isSelfAdjoint hR.isSelfAdjoint, actualAmbientPolar]
++    calc
++      _ = (actualInvSqrt (projectionDefect P R) * actualInvSqrt (projectionDefect P R)) *
++          (projectionComparison R P * projectionComparison P R) := by
++        rw [hcomm.symm.eq, mul_assoc, ← mul_assoc (projectionComparison R P), hcomm.symm.eq]
++        simp only [mul_assoc]
++      _ = (actualInvSqrt (projectionDefect P R) * actualInvSqrt (projectionDefect P R)) *
++          (1 - projectionDefect P R) := by
++        rw [projectionComparison_swap_mul P R hP.isIdempotentElem hR.isIdempotentElem]
++      _ = 1 := hS
++  change (actualAmbientPolar P R).adjoint.comp (actualAmbientPolar P R) =
++    ContinuousLinearMap.id ℝ V at unit
++  exact ((ContinuousLinearMap.norm_map_iff_adjoint_comp_self _).mpr unit v).le
++
++theorem funded_polar_contraction (K L : Submodule ℝ V) (v : V) :
++    ‖actualPolarOperator K.starProjection L.starProjection v‖ ≤ ‖v‖ := by
++  rw [← actualAmbientPolar_mul_new _ _ L.isIdempotentElem_starProjection]
++  exact (funded_ambient_polar_bound _ _ (isStarProjection_starProjection (U := K))
++    (isStarProjection_starProjection (U := L)) (L.starProjection v)).trans
++      (L.norm_starProjection_apply_le v)
++
++variable {n p q d : ℕ}
++local notation "Eu" i:arg => EuclideanSpace ℝ (Fin i)
++
++/-- Ordinary gains lie in the unit interval. Both remaining gains equal one. -/
++private theorem funded_held_strength_bound (fr : OldFrame n p q) {C : ℝ} (hC : 1 ≤ C)
++    (x : Eu n) (cut : ∀ i, fr.kind i = .ordinary → 0 ≤ fr.cutoff i x ∧ fr.cutoff i x ≤ 1)
++    (v : Eu q) : ‖terminalHeldStrength fr C x v‖ ≤ ‖v‖ := by
++  have upper (i : Fin q) : |fr.gain C i x| ≤ 1 := by
++    have pos := (inv_pos.mpr (zero_lt_one.trans_le hC)).trans_le
++      (OldFrame.gain_lower fr C hC x i (cut i))
++    rw [abs_of_pos pos]
++    cases tag : fr.kind i with
++    | ordinary =>
++      have h := div_le_self (cut i tag).1 hC
++      simp only [OldFrame.gain, tag]
++      linarith only [h]
++    | pulse => simp [OldFrame.gain, tag]
++    | spare => simp [OldFrame.gain, tag]
++  let e := EuclideanSpace.basisFun (Fin q) ℝ
++  let b : Eu q := WithLp.toLp 2 (fun i ↦ v i * fr.gain C i x)
++  have diag : terminalHeldStrength fr C x v = b := by
++    rw [← e.sum_repr v, map_sum]
++    simp only [map_smul, e, EuclideanSpace.basisFun_repr, terminalHeldStrength_basis, smul_smul]
++    exact e.sum_repr b
++  rw [diag, ← sq_le_sq₀ (norm_nonneg b) (norm_nonneg v),
++    EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq]
++  apply Finset.sum_le_sum
++  intro i _
++  apply sq_le_sq.mpr
++  change |v i * fr.gain C i x| ≤ |v i|
++  rw [abs_mul]
++  exact mul_le_of_le_one_right (abs_nonneg _) (upper i)
++
++/-- Both polar transports act on the same measured frame. The estimate is
++uniform even in the updated map, the smoothing width and the room. -/
++theorem funded_terminal_frame_norm
++    {Reg Label Donor Copy : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy]
++    {w : Window Reg Label Donor Copy n d p} {fr : OldFrame n p q} {C : ℝ}
++    {f₀ fbar : Eu n → Eu p} {frame : Eu n → Eu q →L[ℝ] Eu p}
++    (same : frame = fun x ↦
++      (carrierTransportedFrame f₀ fbar (terminalCarrierFrame w fr) x).comp (terminalHeldStrength fr C x))
++    (hC : 1 ≤ C) (x : Eu n)
++    (cut : ∀ i, fr.kind i = .ordinary → 0 ≤ fr.cutoff i x ∧ fr.cutoff i x ≤ 1) :
++    ‖frame x‖ ≤ 1 := by
++  rw [same]
++  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
++  intro v
++  rw [one_mul]
++  let u := terminalHeldStrength fr C x v
++  let N := fun g : Eu n → Eu p ↦ firstJetNormal (fderiv ℝ g x)
++  exact (funded_polar_contraction (N fbar) (N f₀) (terminalCarrierFrame w fr x u)).trans
++    ((funded_polar_contraction (N (w.old + w.Z)) (N w.old) (fr.frame x u)).trans
++      (((fr.frame x).norm_map u).le.trans (funded_held_strength_bound fr hC x cut v)))
++
++#print axioms funded_polar_contraction
++#print axioms funded_terminal_frame_norm
++
++end FundedFramePrice
++end CriticalEmbedding.Convergence
++
++end
+diff --git a/CriticalEmbedding/Feedback/FundedInverseSchedule.lean b/CriticalEmbedding/Feedback/FundedInverseSchedule.lean
+--- a/CriticalEmbedding/Feedback/FundedInverseSchedule.lean
++++ b/CriticalEmbedding/Feedback/FundedInverseSchedule.lean
+@@ -1,6 +1,7 @@
+ import CriticalEmbedding.Feedback.FundedRowInverse
++import CriticalEmbedding.Feedback.FundedFramePrice
+ 
+ noncomputable section
+ 
+ open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+ open GlobalEmbedding.Paper.SymmetricSquareNorms
+@@ -99,10 +100,12 @@
+ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+ 
+ variable {κ : Type*} [DecidableEq κ] (requestedJ : ℕ)
+ 
+ section GroupedInstallation
++
++open DirectedMasterFunding Endpoint.InvoicePrimitives
+ 
+ open SignedPencils SignedPencils.P03 SignedPencils.P04 Correction.IntegerCarriers
+ open Installation.FirstJetClass Installation.PolarGap Installation.TerminalShapeBudget CriticalEmbedding.NewBatch09
+ open GlobalEmbedding.Upgrade GlobalEmbedding.NormalPolar SignedPencilScratch
+ local notation "lowerₚ" => materialPulseLower 4
+@@ -142,12 +145,14 @@
+         let fbar := nativeReferenceMap ag c e Fbar i
+         let moved := carrierTransportedFrame f₀ fbar ef
+         ∃ upd : Endpoint.NormalMeanChart S q Fbar ep ((e:ℝ)*μ),
+           upd.domain = old.domain ∧ upd.support = old.support ∧ upd.metric = old.metric ∧
+           upd.stress = old.stress ∧ upd.frame = (fun z ↦ (moved z).comp (gainF z)) ∧
+-          upd.row = physicalMaterialShapeRow jg μ fbar moved gainF ∧ ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ B ∧
+-            ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ B
++          upd.row = physicalMaterialShapeRow jg μ fbar moved gainF ∧
++          upd.support ⊆ ag.observationSet c e i ∧
++          ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ B ∧
++            ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ B ∧ ‖upd.frame x‖ ≤ 1
+ 
+ /-- Forget the inverse estimate without changing the partition or the
+ charts on either side of the smoothing step. -/
+ theorem _root_.CriticalEmbedding.Endpoint.FundedRightInverseRows.toRows
+     {idx : Type*} [Fintype idx] {ag : BufferedScalarAtlas idx n M}
+@@ -160,11 +165,11 @@
+   refine ⟨rooms,chart,part,total,inside,?_⟩
+   intro mOrd c l i ep f₀
+   obtain ⟨old,ef,gain,support,stress,frame,row,atState⟩ := per mOrd c l
+   refine ⟨old,ef,gain,support,stress,frame,row,?_⟩
+   intro state low β hp h1 small T pair Fbar fbar moved
+-  obtain ⟨upd,domain,supp,metric,st,fr,rr,prices⟩ := atState state low β hp h1 small T
++  obtain ⟨upd,domain,supp,metric,st,fr,rr,_,prices⟩ := atState state low β hp h1 small T
+   exact ⟨upd,domain,supp,metric,st,fr,rr,fun x hx ↦ (prices x hx).1⟩
+ 
+ #print axioms CriticalEmbedding.Endpoint.FundedRightInverseRows.toRows
+ 
+ local notation "GroupedFundedInverseSchedules" inventory:arg basis:arg bounds:arg =>
+@@ -271,11 +276,11 @@
+   obtain ⟨within,blocks,ticket,mc,mcPos,metric,atRequest⟩ :=
+     Endpoint.absoluteEndpoint_native_priced_guard (K:=K) (fee:=fee) (g:=g) (h₇:=h₇)
+       (hA:=unitCut) (hcb:=margins.1) (hdb:=margins.2.1) radius hradius atGuard
+   refine ⟨blocks,ticket,mc,mcPos,metric,?_⟩
+   intro request req analytic h spec depth
+-  obtain ⟨UG,RG,charge,posCharge,minimum,_,atStrength⟩ := atRequest request req
++  obtain ⟨UG,RG,charge,posCharge,minimum,hMinimum,atStrength⟩ := atRequest request req
+   obtain ⟨ax,_,initialPrice,_,B₀,low,hl,stages,_,col,_,fund,_,hist,fees,bill,_,τ,_,_,t,_,maxA,maxPos,price,_,atAmplitude⟩ :=
+     atStrength minimum le_rfl
+   let A := maxA/2
+   obtain ⟨η,_,u,pl,sg,atCeiling⟩ := atAmplitude A ⟨half_pos maxPos,half_lt_self maxPos⟩
+   obtain ⟨base,_,_,_,widths,pulse,e,_,_,_,_,doors,oldCap,_,starts,selected⟩ := atCeiling 1 zero_lt_one
+@@ -303,11 +308,23 @@
+     refine ⟨old,_,_,hSupport,hStress,hFrame,hRow,?_⟩
+     intro state low β hβ unitβ small D₀ pair Fbar fbar moved
+     let updates := picked.choose_spec.choose_spec.choose_spec.2
+     obtain ⟨upd,inUpd,toOld,sSupport,sStress,sMetric,_,_,sFrame,sRow,atX⟩ :=
+       updates state ((low.trans (min_le_left _ _)).trans radiusLow) β hβ unitβ small D₀
+-    refine ⟨upd,toOld.antisymm (inV.trans inUpd),sSupport,sMetric,sStress,sFrame,sRow,?_⟩
++    refine ⟨upd,toOld.antisymm (inV.trans inUpd),sSupport,sMetric,sStress,sFrame,sRow,?_,?_⟩
++    · rw [sSupport,hSupport]
++      rintro _ ⟨x,hx,rfl⟩
++      have member := (history.choose_spec.1.1 l hx).2
++      have hc := RG.supported l.val (ag.chart i x)
++        (Metric.ball_subset_closedBall (Metric.ball_subset_ball
++          (show RG.radius l.val/8 ≤ RG.radius l.val by linarith [RG.positive l.val]) member))
++      change nativeChart (ag.chart i) (c i) e x ∈ tsupport (nativeOuterCutoff (ag.cutoff i) (c i) e)
++      rw [nativeOuterCutoff_tsupport,Set.mem_preimage]
++      change (nativeCoordinateHomeomorph (c i) e).symm
++        ((nativeCoordinateHomeomorph (c i) e) (ag.chart i x)) ∈ tsupport (ag.cutoff i)
++      rw [Homeomorph.symm_apply_apply]
++      exact subset_tsupport _ (hc.2.1.trans_ne one_ne_zero)
+     intro x hx
+     obtain ⟨gi,key,lift,_,_,_,_,_,inK,_,_,_,_,_,_,fit,_,whole⟩ :=
+       ((atX x (inV (toOld hx))).2.2 (le_max_left 1 preordered)).2
+     have close := (fit tol tol (by simpa only [min_self] using spent.choose)).1.le
+     simp only [min_self] at close
+@@ -316,10 +333,24 @@
+       calc
+         ‖a‖ = ‖(a-b)+b‖ := by rw [sub_add_cancel]
+         _ ≤ ‖a-b‖+‖b‖ := norm_add_le _ _
+         _ ≤ tol+nominalPrice := add_le_add withinTol model
+         _ = _ := add_comm _ _
++    have frameBound : ‖upd.frame x‖ ≤ 1 := by
++      refine funded_terminal_frame_norm sFrame hMinimum x ?_
++      intro k _
++      let foot : M := (ag.chart i).symm (c i + (e:ℝ) • x)
++      let fraction := fun a : Fin bCount ↦ donorFraction χ
++        (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) a.castSucc
++      let t : Fin bCount ⊕ (Unit ⊕ Rnormal) → ℝ := fun slot ↦
++        match slot with
++        | .inl a => fraction a foot
++        | .inr _ => 0
++      change 0 ≤ t (names k) ∧ t (names k) ≤ 1
++      cases names k with
++      | inl a => exact donorFraction_range χ ranged upperSiteLabel a.castSucc foot
++      | inr _ => exact ⟨le_rfl,zero_le_one⟩
+     have namedBound := bound close (normNom gi key inK)
+     have inverse : ‖metricRowRightInverse
+         (InnerProductSpace.toDual ℝ (StressCoordinateModel n)).toContinuousLinearEquiv (upd.row x)‖ ≤
+           tol⁻¹ := by
+       refine funded_row_price_of_named (upd.row x) tolPos close ?_ ⟨_,(whole x (inV (toOld hx))).2.1⟩
+@@ -354,11 +385,11 @@
+       obtain ⟨tag,owner⟩ := ready.2.1 ix ⟨(key,v),inTile,unit,hv⟩
+       have paid := ((ready.2.2.1 ix tag).2.2.2 _ owner (key,v)
+         (by simpa only [dist_self] using nn) candidate (small.trans (ready.1 ix).2)
+         _ (same _) _ (same _) _ (sameSign _)).1
+       exact funded_sample_onto ((paid.2.2.2.2.2.2.2.2.2.2.2.1 _ paid.1).1)
+-    refine ⟨le_trans ?_ (le_max_left _ _),inverse.trans (le_max_right _ _)⟩
++    refine ⟨le_trans ?_ (le_max_left _ _),inverse.trans (le_max_right _ _),frameBound⟩
+     apply ContinuousLinearMap.opNorm_le_bound _ (add_nonneg hNom hTol)
+     intro v
+     rw [(whole x (inV (toOld hx))).2.1 v, LinearIsometryEquiv.norm_map]
+     exact (ContinuousLinearMap.le_opNorm _ _).trans
+       (mul_le_mul_of_nonneg_right namedBound (norm_nonneg _))
+diff --git a/CriticalEmbedding/Feedback/FundedInverseFailure.lean b/CriticalEmbedding/Feedback/FundedInverseFailure.lean
+--- a/CriticalEmbedding/Feedback/FundedInverseFailure.lean
++++ b/CriticalEmbedding/Feedback/FundedInverseFailure.lean
+@@ -50,12 +50,14 @@
+             let fbar := nativeReferenceMap ag c s site.reference i
+             let moved := carrierTransportedFrame f₀ fbar ef
+             ∃ upd : NormalMeanChart S q site.reference ep ((s:ℝ)*μ),
+               upd.domain = old.domain ∧ upd.support = old.support ∧ upd.metric = old.metric ∧
+               upd.stress = old.stress ∧ upd.frame = (fun z ↦ (moved z).comp (gainF z)) ∧
+-              upd.row = physicalMaterialShapeRow j μ fbar moved gainF ∧ ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ rowBound ∧
+-                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound := by
++              upd.row = physicalMaterialShapeRow j μ fbar moved gainF ∧
++              upd.support ⊆ site.obs i ∧
++              ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ rowBound ∧
++                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 := by
+   obtain ⟨rooms,chart,part,total,inside,updates⟩ := funded
+   refine ⟨rooms,chart,part,total,inside,?_⟩
+   intro c r l i ep f₀
+   obtain ⟨old,ef,gainF,support,stress,frame,row,move⟩ := updates (blocks.block r).grade c l
+   refine ⟨old,ef,gainF,support,stress,frame,row,?_⟩
