@@ -45977,7 +45977,7 @@ theorem registered_gauge_slope_rebalance (ξ b : StrongDual ℝ X) (C U : Y) (μ
     ContinuousLinearMap.smulRight_apply,smul_eq_mul,smul_smul,mul_comm (b v) μ]
 
 def registeredGaugeSlopePrice (J : ℕ) (fee right lift₀ lift₁ : ℝ) : ℝ :=
-  |(1/2:ℝ)|*((2:ℝ)^J*fee*lift₁+(2:ℝ)^J*right*lift₀)
+  |(1/2:ℝ)| * ((2:ℝ)^J*fee*lift₁+(2:ℝ)^J*right*lift₀)
 
 theorem registered_center_slope_jet {J : ℕ} {w : Pos} {O : Set X} (op : IsOpen O)
     {ξ b : X → StrongDual ℝ X} {C U : X → Y} {μ fee right lift₀ lift₁ : ℝ}
