@@ -1,0 +1,41 @@
+$ lake build CriticalEmbedding.NewBatch04.NormalizationAxioms
+[exit=0 duration=13.41s]
+ℹ [2572/2572] Built CriticalEmbedding.NewBatch04.NormalizationAxioms (7.6s)
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:5:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:6:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:7:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:8:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:9:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:10:0: 'CriticalEmbedding.NewBatch04.hardyExponentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:11:0: 'CriticalEmbedding.NewBatch04.hardyExponentEquiv_add_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:12:0: 'CriticalEmbedding.NewBatch04.degree_hardyExponentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:13:0: 'CriticalEmbedding.NewBatch04.normalizedCoeff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:14:0: 'CriticalEmbedding.NewBatch04.polynomialHardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:15:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:16:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:17:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:18:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:19:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:20:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_denseRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:21:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:22:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:23:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:24:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:25:0: 'CriticalEmbedding.NewBatch04.normalizedKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:26:0: 'CriticalEmbedding.NewBatch04.normalizedKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/NormalizationAxioms.lean:27:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2572 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=16.3s]
+@CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos : ∀ {m : ℕ} (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  0 < CriticalEmbedding.NewBatch04.hardyMonomialNorm a
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise : ∀ {m : ℕ} (j : Fin m)
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  CriticalEmbedding.NewBatch04.hardyMonomialNorm (CriticalEmbedding.NewBatch04.raise j a) =
+    CriticalEmbedding.NewBatch04.shiftWeight j a * CriticalEmbedding.NewBatch04.hardyMonomialNorm a
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
