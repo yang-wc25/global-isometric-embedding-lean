@@ -138,6 +138,33 @@ private theorem unitFrame_energy {V H : Type*}
   obtain ⟨L,rfl⟩ := linear
   exact stress_energy_reindex L pair pos
 
+-- Transfer the two scalar laws through the tensor projection before
+-- instantiating the dependent mark and its concrete stress kernel.
+private theorem unitFrame_read_energy {T V Y D₀ H : Type*}
+    [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (S : Submodule ℝ H) (frame : V ≃ S)
+    (linear : ∃ L : V ≃ₗ[ℝ] S, frame = L.toEquiv)
+    (pair : H →L[ℝ] H →L[ℝ] ℝ) (pos : ∀ u, u ≠ 0 → 0 < pair u u)
+    (pack : T × V → Y) (t : T) (read : Y → D₀) (place : H → D₀)
+    (display : ∀ v, read (pack (t,v)) = place (frame v).val)
+    (diagonal : D₀ → ℝ) (value : ∀ z, diagonal (place z) = pair z z) :
+    let energy := fun v => diagonal (read (pack (t,v)))
+    (∀ v, v ≠ 0 → 0 < energy v) ∧ ∀ v (r : ℝ), energy (r • v) = r*r*energy v := by
+  intro energy
+  have same : energy = fun v => pair (frame v).val (frame v).val :=
+    funext fun v => (congrArg diagonal (display v)).trans (value _)
+  rw [same]
+  exact unitFrame_energy S frame linear pair pos
+
+private theorem unitFrame_read_zero {T V Y D₀ H : Type*}
+    [Zero V] [Zero H] (pack : T × V → Y) (t : T)
+    (read : Y → D₀) (place : H → D₀) (value : V → H)
+    (display : ∀ v, read (pack (t,v)) = place (value v))
+    (hz : value 0 = 0) (vanish : D₀ → Prop) (zero : vanish (place 0)) :
+    vanish (read (pack (t,0))) := by
+  rw [display, hz]
+  exact zero
+
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 
@@ -282,8 +309,13 @@ theorem MaterialKernelPatch.movingStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) :
     (fun z : UnitTensor => z.snd = 0) (P.movingStressMarkMap b q a ha imm (t,0)).val.2.1 :=
-  Eq.mpr (congrArg (fun z : UnitTensor => z.snd = 0) (P.moving_tensor_at b q a ha imm t 0))
+  unitFrame_read_zero (H:=Old (NativeAt t.val.2).1)
+    (P.movingStressMarkMap b q a ha imm) t (fun y : Moving => y.val.2.1)
+    (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val.2).1)
+    (fun v => (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v).val)
+    (P.moving_tensor_at b q a ha imm t)
     (P.markTensorEquiv_zero b q a ha t.val.1 t.val.2 t.property imm)
+    (fun z : UnitTensor => z.snd = 0) rfl
 
 set_option maxHeartbeats 620000 in
 /-- At fixed raw parameter the same map sends zero to zero. -/
@@ -292,28 +324,30 @@ theorem MaterialKernelPatch.originalStressMarkMap_zero
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (t : {x : ChartSpace // (q,x)∈P.rawSource}) :
     (fun z : UnitTensor => z.snd = 0) (P.originalStressMarkMap b q a ha imm (t,0)).val.1 :=
-  Eq.mpr (congrArg (fun z : UnitTensor => z.snd = 0) (P.fixed_tensor_at b q a ha imm t 0))
+  unitFrame_read_zero (H:=Old (NativeAt t.val).1)
+    (P.originalStressMarkMap b q a ha imm) t (fun y => y.val.1)
+    (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val).1)
+    (fun v => (P.markTensorEquiv b q a ha q t.val t.property imm v).val)
+    (P.fixed_tensor_at b q a ha imm t)
     (P.markTensorEquiv_zero b q a ha q t.val t.property imm)
+    (fun z : UnitTensor => z.snd = 0) rfl
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (t : P.rawSource) :
     let energy (v : Coords q a ha imm) := (fun y : Moving =>
       stressMetricForm g y.val.2.1.proj y.val.2.1.snd y.val.2.1.snd) (P.movingStressMarkMap b q a ha imm (t,v))
-    (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v := by
-  intro energy
-  let value := fun v => P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v
-  let p := (NativeAt t.val.2).1
-  have atMark : energy = fun v => stressMetricCLM g p (value v).val (value v).val := by
-    funext v
-    exact congrArg (fun z : UnitTensor => stressMetricForm g z.proj z.snd z.snd)
-      (P.moving_tensor_at b q a ha imm t v)
-  rw [atMark]
-  exact unitFrame_energy (V:=Coords q a ha imm) (H:=Old (NativeAt t.val.2).1)
+    (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v :=
+  unitFrame_read_energy (V:=Coords q a ha imm) (H:=Old (NativeAt t.val.2).1)
     (KernelAt t.val.1 t.val.2)
     (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm)
     (P.markTensorEquiv_linear b q a ha t.val.1 t.val.2 t.property imm)
     (stressMetricCLM g (NativeAt t.val.2).1) (stressMetricForm_pos g (NativeAt t.val.2).1)
+    (P.movingStressMarkMap b q a ha imm) t (fun y : Moving => y.val.2.1)
+    (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val.2).1)
+    (P.moving_tensor_at b q a ha imm t)
+    (fun z : UnitTensor => stressMetricForm g z.proj z.snd z.snd)
+    (fun v => (stressMetricCLM_apply g (NativeAt t.val.2).1 v v).symm)
 
 include b in
 set_option maxHeartbeats 900000 in
