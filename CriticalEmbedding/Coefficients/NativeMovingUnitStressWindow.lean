@@ -254,14 +254,36 @@ private theorem MaterialKernelPatch.markTensorEquiv_zero
     (KernelAt p x) (P.markTensorEquiv b q a ha p x hx imm)
     (P.markTensorEquiv_linear b q a ha p x hx imm)
 
+-- Read a packed tensor in the total space, so comparing fibers never
+-- requires reducing an entire moving mark under the zero instance.
+local notation "UnitTensor" => TotalSpace (SymmetricSquare Model) (fun u : M => Old u)
+
+set_option maxHeartbeats 620000 in
+private theorem MaterialKernelPatch.moving_tensor_at
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) (v : Coords q a ha imm) :
+    (P.movingStressMarkMap b q a ha imm (t,v)).val.2.1 =
+      TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val.2).1
+        (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v).val := rfl
+
+set_option maxHeartbeats 620000 in
+private theorem MaterialKernelPatch.fixed_tensor_at
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (t : {x : ChartSpace // (q,x)∈P.rawSource}) (v : Coords q a ha imm) :
+    (P.originalStressMarkMap b q a ha imm (t,v)).val.1 =
+      TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val).1
+        (P.markTensorEquiv b q a ha q t.val t.property imm v).val := rfl
+
 set_option maxHeartbeats 620000 in
 /-- The zero numerical coefficient gives the zero tensor at this
 very moving mark, independently of the metric chosen for the shell. -/
 theorem MaterialKernelPatch.movingStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) :
-    (P.movingStressMarkMap b q a ha imm (t,0)).val.2.1.snd = 0 :=
-  P.markTensorEquiv_zero b q a ha t.val.1 t.val.2 t.property imm
+    (fun z : UnitTensor => z.snd = 0) (P.movingStressMarkMap b q a ha imm (t,0)).val.2.1 :=
+  Eq.mpr (congrArg (fun z : UnitTensor => z.snd = 0) (P.moving_tensor_at b q a ha imm t 0))
+    (P.markTensorEquiv_zero b q a ha t.val.1 t.val.2 t.property imm)
 
 set_option maxHeartbeats 620000 in
 /-- At fixed raw parameter the same map sends zero to zero. -/
@@ -269,8 +291,9 @@ theorem MaterialKernelPatch.originalStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (t : {x : ChartSpace // (q,x)∈P.rawSource}) :
-    (P.originalStressMarkMap b q a ha imm (t,0)).val.1.snd = 0 :=
-  P.markTensorEquiv_zero b q a ha q t.val t.property imm
+    (fun z : UnitTensor => z.snd = 0) (P.originalStressMarkMap b q a ha imm (t,0)).val.1 :=
+  Eq.mpr (congrArg (fun z : UnitTensor => z.snd = 0) (P.fixed_tensor_at b q a ha imm t 0))
+    (P.markTensorEquiv_zero b q a ha q t.val t.property imm)
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
@@ -278,6 +301,14 @@ private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Paramete
     let energy (v : Coords q a ha imm) := (fun y : Moving =>
       stressMetricForm g y.val.2.1.proj y.val.2.1.snd y.val.2.1.snd) (P.movingStressMarkMap b q a ha imm (t,v))
     (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v := by
+  intro energy
+  let value := fun v => P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v
+  let p := (NativeAt t.val.2).1
+  have atMark : energy = fun v => stressMetricCLM g p (value v).val (value v).val := by
+    funext v
+    exact congrArg (fun z : UnitTensor => stressMetricForm g z.proj z.snd z.snd)
+      (P.moving_tensor_at b q a ha imm t v)
+  rw [atMark]
   exact unitFrame_energy (V:=Coords q a ha imm) (H:=Old (NativeAt t.val.2).1)
     (KernelAt t.val.1 t.val.2)
     (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm)
