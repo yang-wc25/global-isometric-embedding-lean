@@ -1,0 +1,249 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index 72679ec6232a0a8a20cca73b2d0053933c2e4165..e1c93ca1fde814fbd9ea735c894fcce7dd4201c7 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -86513,6 +86513,109 @@ theorem RegisteredMaterialWindow.feedback_rows
+ 
+ #print axioms RegisteredMaterialWindow.feedback_rows
+ 
++/-- The flat part of the old fine grid has radius proportional to
++h^(-β) in the translated coordinates. Buy the number of moments only
++after β is known, before the cubature, degrees and failed state. -/
++def registeredFineMoments {k : ℕ} (P : PhysicalFeedbackParameters n k) : ℕ :=
++  (exists_nat_gt ((blockExponent k/640)/P.β)).choose
++
++theorem registered_fine_moments {k : ℕ} (P : PhysicalFeedbackParameters n k) :
++    7*(blockExponent k/5120) < (registeredFineMoments P : ℝ)*P.β := by
++  have high : blockExponent k/640 < (registeredFineMoments P : ℝ)*P.β :=
++    (div_lt_iff₀ P.beta_pos).mp (exists_nat_gt ((blockExponent k/640)/P.β)).choose_spec
++  linarith only [high,blockExponent_pos k]
++
++/-- The Gaussian seed uses the singleton, the subsequent profiles use
++the uniform physical rectangle. This is a cover, not an identification. -/
++def registeredFineSlots (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (a b : ℕ) :
++    Finset (ℕ × ℕ) := insert (a,b) (ids a b)
++
++theorem registered_fine_slots (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (J : ℕ)
++    (slots : ℕ → ℕ → Finset (ℕ × ℕ))
++    (which : slots = ids ∨ slots = fun a b => {(a,b)}) :
++    registeredPrimaryRequest slots (registeredPrimarySectionSlots slots) J ⊆
++      registeredPrimaryRequest (registeredFineSlots ids)
++        (registeredPrimarySectionSlots (registeredFineSlots ids)) J := by
++  have cover (a b : ℕ) : slots a b ⊆ registeredFineSlots ids a b := by
++    intro z hz
++    rcases which with eq | eq
++    · rw [eq] at hz
++      exact Finset.mem_insert_of_mem hz
++    · rw [eq] at hz
++      exact Finset.mem_insert.mpr (Or.inl (Finset.mem_singleton.mp hz))
++  have subset (out : Finset (ℕ × ℕ)) :
++      (out.biUnion fun r => slots r.1 r.2) ⊆
++        (out.biUnion fun r => registeredFineSlots ids r.1 r.2) := by
++    intro z hz
++    obtain ⟨r,hr,hit⟩ := Finset.mem_biUnion.mp hz
++    exact Finset.mem_biUnion.mpr ⟨r,hr,cover r.1 r.2 hit⟩
++  exact Finset.union_subset_union (Finset.union_subset_union (subset (Finset.Iic (J+2,J+1))) (subset (Finset.Iic (J+1,J+2))))
++    (fun _ hz => hz)
++
++/-- A table with an additional last rectangle, so even the last
++weighted output has a fully paid destination. -/
++def registeredFineNeed {k : ℕ} (P : PhysicalFeedbackParameters n k) : ℕ :=
++  let ids := registeredFineSlots (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
++    (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
++  let D := nativeGridFeedbackDepth n k
++  let J := quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) D 0+3
++  let ℓ := 2*D+1
++  registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) (registeredFineMoments P) J (ℓ+1+1)
++
++theorem RegisteredSourceFields.original {retain : Bool} {ordinary extra : Prop}
++    (p : RegisteredSourceFields retain ordinary extra) : ordinary := by
++  cases retain with
++  | false => exact p
++  | true => exact p.1
++
++/-- Read the late moments against the same q, material order and angular
++degree. In particular the derivative of the last rotating cutoff and
++the extra jet of the projection are included. -/
++theorem registered_fine_orders_purchased {k : ℕ} (P : PhysicalFeedbackParameters n k)
++    (q trunc tail material degree : ℕ)
++    (order : registeredFineNeed (M:=M) P + 1 ≤ q)
++    (paid : registeredIntegralDepth n q (tail+q+5) trunc + 1 ≤ material)
++    (loss : (blockExponent k/2+2*P.β)*(n:ℝ)+P.β*((q:ℝ)+1) ≤ P.β*((degree:ℝ)+1)) :
++    let ids := registeredFineSlots (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
++      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
++    let D := nativeGridFeedbackDepth n k
++    let g := quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) D
++    let J := g 0+3
++    let ℓ := 2*D+1
++    let N := registeredFineMoments P
++    let profile := fun i => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1-i)
++    let rect := registeredPrimaryRectangles ids N J (ℓ+1)
++    let need := registeredFineNeed (M:=M) P
++    7*(blockExponent k/5120) < (N:ℝ)*P.β ∧ need+1 ≤ material ∧ need+1 ≤ degree ∧
++      (∀ t : Fin 3, ∀ i, g t+4 ≤ profile i+1 ∧ profile i+1 ≤ need) ∧
++      (∀ i : Fin (ℓ+1), (rect i.succ).sup Prod.fst + N ≤ profile i.val ∧
++        (rect i.succ).sup Prod.snd ≤ profile i.val) ∧
++      (∀ i : Fin (ℓ+1+1), (rect i).sup Prod.fst + N ≤ need ∧ (rect i).sup Prod.snd ≤ need) := by
++  intro ids D g J ℓ N profile rect need
++  have lower := registered_tail_depth n q (tail+q+5) trunc
++  have qmat : q ≤ material :=
++    (((Nat.le_add_left q tail).trans (Nat.le_add_right _ 5)).trans lower).trans
++      ((Nat.le_add_right _ 1).trans paid)
++  have extra : 0 ≤ (blockExponent k/2+2*P.β)*(n:ℝ) := by
++    have e := blockExponent_pos k
++    have b := P.beta_pos
++    positivity
++  have sc := le_of_mul_le_mul_left ((le_add_of_nonneg_left extra).trans loss) P.beta_pos
++  have qdeg : q ≤ degree := Nat.cast_le.mp (le_of_add_le_add_right sc)
++  refine ⟨registered_fine_moments P,order.trans qmat,order.trans qdeg,
++    (registered_primary_rotation_orders ids (Checks.outputGrade (blockExponent (k+1))) D N (ℓ+1)).1,
++    ?_,?_⟩
++  · intro i
++    exact (registered_primary_profile_orders ids N J (ℓ+1)).2.2 i.val i.isLt
++  · intro i
++    have fit := (registered_primary_rectangles_fit ids N J (ℓ+1)).2 i
++    exact ⟨fit.2.2.1.trans fit.1,fit.2.2.2.1.trans fit.1⟩
++
++#print axioms registered_fine_moments
++#print axioms registered_fine_slots
++#print axioms RegisteredSourceFields.original
++#print axioms registered_fine_orders_purchased
++
+ set_option maxHeartbeats 140000000 in
+ /-- The displayed calibrated start uses the prescribed grade, so that
+ the required derivative orders can be selected before the first window.
+@@ -86540,7 +86643,9 @@ abbrev RegisteredRadialData.CappedMaterialRoomObstructionRows
+     let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
+ 
+     ∃ q trunc material : ℕ → ℕ,
+-    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
++    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧
++      RegisteredSourceFields retainRows (0 < trunc k)
++        (registeredFineNeed (M:=M) (parAt k) + 1 ≤ q k) ∧
+       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + p k ≤ material k ∧
+       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + 1 ≤ material k) ∧
+     let wanted := fun k => max 1 (material k)+514
+@@ -86738,13 +86843,20 @@ theorem RegisteredRadialData.capped_material_room_row_orders (retainRows : Bool)
+   refine ⟨δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
+     cap₂,hcap,capOne,smoothed,?_⟩
+   intro dual basis early det d power p N required parAt costs
+-  obtain ⟨q,grow⟩ := registered_degree_schedule parAt required
++  obtain ⟨q₀,grow⟩ := registered_degree_schedule parAt required
++  let q := fun k => max (q₀ k) (registeredFineNeed (M:=M) (parAt k)+1)
+   choose trunc material first pay using fun k : ℕ =>
+     registered_actual_tail_orders (parAt k) (p k) (q k) (N k+q k+5) 0
+   refine ⟨q,trunc,material,?_,?_⟩
+   · intro k
+-    refine ⟨?_,(pay k).1,(pay k).2.1,(pay k).2.2.1⟩
+-    simpa only [Nat.cast_add,Nat.cast_one,mul_comm] using (grow k).2.2
++    have fine : registeredFineNeed (M:=M) (parAt k)+1 ≤ q k := le_max_right _ _
++    refine ⟨?_,RegisteredSourceFields.mk retainRows (pay k).1 fine,
++      (pay k).2.1,(pay k).2.2.1⟩
++    have low : (9/8:ℝ) < (parAt k).β*((q₀ k:ℝ)+1) := by
++      simpa only [Nat.cast_add,Nat.cast_one,mul_comm] using (grow k).2.2
++    exact low.trans_le (mul_le_mul_of_nonneg_left
++      (add_le_add (Nat.cast_le.mpr (show q₀ k ≤ q k from le_max_left _ _)) le_rfl)
++      (parAt k).beta_pos.le)
+   intro wanted
+   obtain ⟨weightL,α,radius,hL,hα,hr,one,below,select⟩:=serve material
+   refine ⟨weightL,α,radius,hL,hα,hr,one,below,?_⟩
+@@ -87014,7 +87126,9 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionRows
+     let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
+ 
+     ∃ q trunc material : ℕ → ℕ,
+-    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
++    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧
++      RegisteredSourceFields retainRows (0 < trunc k)
++        (registeredFineNeed (M:=M) (parAt k) + 1 ≤ q k) ∧
+       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + p k ≤ material k ∧
+       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + 1 ≤ material k) ∧
+     let wanted := fun k => max 1 (material k)+514
+@@ -87320,7 +87434,7 @@ theorem RegisteredRadialData.actual_table_room_row_orders (retainRows : Bool)
+   intro demandFee count₀ M₀ value rp rawBound
+   choose rightFee base gridLimit nn buy using fun (k:ℕ) (z:ℝ) =>
+     OriginalTerminalTemplates.registered_actual_small (parameter:=data.p) (cbk:=book) shell
+-      (p k) (q k) (N k) (q k+1) (trunc k) (material k) (budget k).2.1 (budget k).2.2.1
++      (p k) (q k) (N k) (q k+1) (trunc k) (material k) (RegisteredSourceFields.original (budget k).2.1) (budget k).2.2.1
+       (budget k).2.2.2 (degrees k) count₀ weightL α z quote.«λ» value (bigAngular k) bigCoord
+       hα rp geometry M₀ bank.productMassFee_one
+   have higher (k:ℕ) := (budget k).1
+@@ -90773,6 +90887,41 @@ theorem RegisteredHermiteBudget.terminal
+ 
+ #print axioms RegisteredHermiteBudget.terminal
+ 
++/-- In translated Schwartz coordinates the weighted visit never uses
++a support-radius bound. Its spatial price is one, at every moment,
++including post-election moments above the old reserve. -/
++theorem RegisteredHermiteBudget.fine_terminal
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids 7 J ℓ par d power a material degree)
++    (schedule : ℓ = 2*nativeGridFeedbackDepth n k+1)
++    (fee : Fin (ℓ+1) → ℝ) (nn : ∀ i, 0 ≤ fee i)
++    (old err : Pos) (initial : ℝ) :
++    let limit := registeredGainCut old err ((∏ i, fee i)*initial)
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++    let gain := 7*(blockExponent k/5120)
++    (limit:ℝ) ≤ old ∧
++    ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ limit →
++    ∀ vals : Fin (ℓ+1+1) → ℝ, 0 ≤ vals 0 → vals 0 ≤ initial →
++      (∀ i : Fin (ℓ+1), vals i.succ ≤ (fee i*h^(-par.η)*h^gain)*vals i.castSucc) →
++      vals (Fin.last (ℓ+1))*h^(-(4*C*(par.β+par.η))) ≤ h^(2:ℝ)*(err:ℝ) := by
++  intro limit C gain
++  have high := paid.terminal schedule fee nn old err 1 initial zero_le_one
++  simp only [one_pow,mul_one] at high
++  refine ⟨high.1,?_⟩
++  intro h hp small entered vals start cap step
++  refine high.2 h hp small entered (fun _ => 1) (fun _ => 0) vals (fun _ => le_rfl)
++    (fun _ => Nat.zero_le _) ?_ start cap ?_
++  · intro _ b
++    simp only [one_pow,one_mul]
++    rw [← Real.rpow_zero h]
++    apply Real.rpow_le_rpow_of_exponent_ge hp small
++    exact neg_nonpos.mpr (mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le)
++  · intro i
++    simpa only [one_pow,mul_one] using step i
++
++#print axioms RegisteredHermiteBudget.fine_terminal
++
+ /-- Preserve every clause of the ordinary payment when extra numerical
+ bounds are recorded on its witnesses. -/
+ abbrev registeredKeptDegree
+@@ -90896,6 +91045,26 @@ theorem RegisteredHermiteBudget.purchased_rows
+ 
+ #print axioms RegisteredHermiteBudget.purchased_rows
+ 
++/-- Read all late projection jets on the installed material window. -/
++theorem registered_fine_purchased_rows
++    {k : ℕ} {P : PhysicalFeedbackParameters n k} {material : ℕ}
++    {F : M → CriticalEmbedding.E (criticalDim n)}
++    {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
++    {D₁ : NormalMeanChart (StressCoordinateModel n) (criticalDim n-n) F e σ}
++    {Z : Set (CriticalEmbedding.E n)} {y : CriticalEmbedding.E n} {t B I : ℝ}
++    (enough : registeredFineNeed (M:=M) P + 1 ≤ material)
++    (paid : RegisteredMaterialWindow true D₁ Z y t t material B I)
++    {w : Pos} (width : (w:ℝ) = t/128) :
++    let need := registeredFineNeed (M:=M) P
++    let K := registeredMaterialInversePrice n material B I
++    ∀ j ≤ need, PurchasedNormalRowBounds D₁ (registeredStressCoordinateMetric n) (j+1) Z
++      (128*(w:ℝ)) (B+1) K := by
++  intro need K j hj
++  rw [show 128*(w:ℝ) = t by rw [width]; ring]
++  exact paid.2.2.2 (j+1) ((Nat.succ_le_succ hj).trans enough)
++
++#print axioms registered_fine_purchased_rows
++
+ set_option maxHeartbeats 210000000 in
+ /-- The selected one-band grid pays for all mixed supports. The inverse
+ rates, kernels and angular threshold are fixed before the failed stage. -/
+@@ -90928,7 +91097,9 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionRows
+     let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
+ 
+     ∃ q trunc material : ℕ → ℕ,
+-    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
++    (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧
++      RegisteredSourceFields retainRows (0 < trunc k)
++        (registeredFineNeed (M:=M) (parAt k) + 1 ≤ q k) ∧
+       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + p k ≤ material k ∧
+       registeredIntegralDepth n (q k) (N k+q k+5) (trunc k) + 1 ≤ material k) ∧
+     let wanted := fun k => max 1 (material k)+514
