@@ -47600,6 +47600,394 @@ theorem ReachedGaussianTarget.registered_signed_primary
 
 end NormalizedColumns
 
+section ObserverNodePrices
+
+open Metric GlobalEmbedding.Paper.SymmetricSquareNorms Installation.NativeAccelerationJets
+
+private def observerNodeSlot (f:Fin n×Fin n→ℝ) : ChartForm X :=
+  ∑ i:Fin n,∑ j:Fin n,f (i,j) •
+    (((nativeSlotBasis n).coord i).toContinuousLinearMap.smulRight ((nativeSlotBasis n).coord j).toContinuousLinearMap)
+
+private theorem observerNodeSlot_read (f:Fin n×Fin n→ℝ) (i j:Fin n) :
+    observerNodeSlot f (nativeSlotBasis n i) (nativeSlotBasis n j)=f (i,j) := by
+  classical
+  simp [observerNodeSlot,ContinuousLinearMap.smulRight_apply,Module.Basis.coord_apply]
+
+private def observerNodeAssembler : (Fin n×Fin n→ℝ)→L[ℝ]ChartForm X :=
+  LinearMap.toContinuousLinearMap {
+    toFun:=observerNodeSlot
+    map_add':=by
+      intro a b
+      apply signedChartSlots
+      intro i j
+      simp only [ContinuousLinearMap.add_apply,observerNodeSlot_read,Pi.add_apply]
+    map_smul':=by
+      intro c a
+      apply signedChartSlots
+      intro i j
+      simp only [RingHom.id_apply,ContinuousLinearMap.smul_apply,observerNodeSlot_read,Pi.smul_apply,
+        smul_eq_mul] }
+
+def registeredNodeAssemblyPrice (n : ℕ) : ℝ :=
+  ‖observerNodeAssembler (n:=n)‖ *
+    ∑ a : Fin n × Fin n, ‖nativeSlotBasis n a.1‖ * ‖nativeSlotBasis n a.2‖
+
+theorem registered_node_assembly_nonneg (n : ℕ) : 0 ≤ registeredNodeAssemblyPrice n :=
+  mul_nonneg (norm_nonneg _) (Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+
+private theorem observerNativeRead (T : FixedGaussianMaterial site) {Θ : Type*}
+    (F : GlobalSamplingPrimary Θ n M) (θ : Θ) (amp : ℝ)
+    (fr : F.realPosition θ = amp • T.onManifold T.nativeReal)
+    (fi : F.imagPosition θ = amp • T.onManifold T.nativeImag)
+    (e : OpenPartialHomeomorph M X) (eq : T.chart = e)
+    (y : X) (hy : y ∈ e.target) (u v : X) :
+    F.chartMean e θ y u v = amp^2 * registeredNativeGram T y u v := by
+  subst e
+  have atlas : T.chart ∈ IsManifold.maximalAtlas IM ∞ M := signedObserverAtlas (site:=site) T.source
+  have h := registered_slot_pull T F θ amp fr fi T.chart atlas y hy (T.chart.map_target hy) u v
+  have germ : (T.chart : M → X) ∘ (T.chart.symm : X → M) =ᶠ[𝓝 y] id :=
+    eventuallyEq_of_mem (T.chart.open_target.mem_nhds hy) (fun x hx => T.chart.right_inv hx)
+  change F.chartMean T.chart θ y u v = amp^2 * registeredNativeGram T
+    (T.chart (T.chart.symm y)) (fderiv ℝ ((T.chart : M → X) ∘ T.chart.symm) y u)
+      (fderiv ℝ ((T.chart : M → X) ∘ T.chart.symm) y v) at h
+  rw [germ.fderiv_eq (𝕜:=ℝ),fderiv_id,T.chart.right_inv hy] at h
+  exact h
+
+set_option maxHeartbeats 9000000 in
+private theorem observerNativeMatrix (T U : FixedGaussianMaterial site)
+    (src : U.source = T.source) {Θ : Type*} (F G : GlobalSamplingPrimary Θ n M)
+    (θ : Θ) (amp : ℝ)
+    (fr : F.realPosition θ = amp • T.onManifold T.nativeReal)
+    (fi : F.imagPosition θ = amp • T.onManifold T.nativeImag)
+    (gr : G.realPosition θ = amp • U.onManifold U.nativeReal)
+    (gi : G.imagPosition θ = amp • U.onManifold U.nativeImag)
+    (J : ℕ) (d : Pos) (fee : ℝ) (nn : 0 ≤ fee)
+    (jet : ∀ u v : X,
+      ForcingJet J d univ univ
+        ((fun y => registeredNativeGram T y u v) - (fun y => registeredNativeGram U y u v))
+        ((d:ℝ)^2 * fee * (‖u‖ * ‖v‖))) :
+    WeightedJetBound J d T.chart.target (F.chartMean T.chart θ - G.chartMean T.chart θ)
+      (amp^2 * (d:ℝ)^2 * fee * registeredNodeAssemblyPrice n) := by
+
+  classical
+  let e := T.chart
+  let b := nativeSlotBasis n
+  let f := fun a : Fin n × Fin n => (fun y => registeredNativeGram T y (b a.1) (b a.2)) -
+    (fun y => registeredNativeGram U y (b a.1) (b a.2))
+  let c := fun a : Fin n × Fin n => ‖b a.1‖ * ‖b a.2‖
+  let price := (d:ℝ)^2 * fee * ∑ a, c a
+  have cn (a) : 0 ≤ c a := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  have pn : 0 ≤ price := mul_nonneg (mul_nonneg (sq_nonneg _) nn) (Finset.sum_nonneg fun a _ => cn a)
+  have per (a : Fin n × Fin n) : ForcingJet J d univ univ (f a) price := by
+    apply (jet (b a.1) (b a.2)).increase
+    exact mul_le_mul_of_nonneg_left (Finset.single_le_sum (fun i _ => cn i) (Finset.mem_univ a))
+      (mul_nonneg (sq_nonneg _) nn)
+  have regular (a) : ContDiffOn ℝ ∞ (f a) univ := (per a).smooth
+  have family := weighted_jet_finite_family f isOpen_univ regular Subset.rfl d J price pn
+    (fun a => (per a).budget.2)
+  let slot := fun y a => f a y
+  let g := observerNodeAssembler (n:=n) ∘ slot
+  have raw := weighted_jet_linear_image observerNodeAssembler slot isOpen_univ
+    (contDiffOn_pi.mpr regular) Subset.rfl d J le_rfl family
+  have sm : ContDiffOn ℝ ∞ g univ :=
+    observerNodeAssembler.contDiff.comp_contDiffOn (contDiffOn_pi.mpr regular)
+  have full : ForcingJet J d univ univ g (‖observerNodeAssembler (n:=n)‖ * price) :=
+    ⟨sm,sm.of_le (by simp),raw⟩
+  have scaled := ForcingJet.scale isOpen_univ (Subset.rfl : (univ : Set X) ⊆ univ) (amp^2) full
+  rw [abs_of_nonneg (sq_nonneg amp)] at scaled
+  have eq : EqOn (F.chartMean e θ - G.chartMean e θ) (amp^2 • g) e.target := by
+    intro y hy
+    apply signedChartSlots
+    intro p q
+    rw [Pi.sub_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply,
+      observerNativeRead T F θ amp fr fi e rfl y hy,
+      observerNativeRead U G θ amp gr gi e (congrArg site.chart src) y hy,← mul_sub]
+    change _ = amp^2 * observerNodeSlot (slot y) (b p) (b q)
+    rw [observerNodeSlot_read] <;> rfl
+  have cost : amp^2 * (d:ℝ)^2 * fee * registeredNodeAssemblyPrice n =
+      amp^2 * (‖observerNodeAssembler (n:=n)‖ * price) := by
+    dsimp only [registeredNodeAssemblyPrice,price,c,b]
+    ring
+  rw [cost]
+  refine ⟨scaled.budget.2.1,?_⟩
+  intro k hk y hy
+  rw [((eq.eventuallyEq_of_mem (e.open_target.mem_nhds hy)).iteratedFDeriv ℝ k).eq_of_nhds]
+  exact scaled.budget.2.2 k hk y (mem_univ _)
+
+
+def registeredNodeTransition (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (J : ℕ) : ℝ :=
+  (compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+    (fun i => (site.closed i).isCompact) site.inside (J+1)).choose
+
+def registeredNodeObserverPrice (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (J : ℕ) : ℝ :=
+  materialTensorPullbackPrice J (registeredNodeTransition site J) * registeredNodeAssemblyPrice n
+
+theorem registered_node_observer_nonneg (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (J : ℕ) :
+    0 ≤ registeredNodeObserverPrice site J := by
+  have nn : 0 ≤ registeredNodeTransition site J :=
+    zero_le_one.trans (compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart
+      site.window (fun i => (site.closed i).isCompact) site.inside (J+1)).choose_spec.1
+  apply mul_nonneg _ (registered_node_assembly_nonneg _)
+  dsimp only [materialTensorPullbackPrice]
+  positivity
+
+set_option maxHeartbeats 13000000 in
+/-- Pull the old-minus-new tensor through the actual covariant chart
+transition. The price is common to all rooms and all spatial nodes. -/
+theorem registered_node_observer (T U : FixedGaussianMaterial site)
+    (src : U.source = T.source) (body : U.body = T.body) {Θ : Type*} (F G : GlobalSamplingPrimary Θ n M)
+    (θ : Θ) (amp : ℝ)
+    (fr : F.realPosition θ = amp • T.onManifold T.nativeReal)
+    (fi : F.imagPosition θ = amp • T.onManifold T.nativeImag)
+    (gr : G.realPosition θ = amp • U.onManifold U.nativeReal)
+    (gi : G.imagPosition θ = amp • U.onManifold U.nativeImag)
+    (J : ℕ) (d : Pos) (one : (d:ℝ) ≤ 1) (fee : ℝ) (nn : 0 ≤ fee)
+    (jet : ∀ u v : X,
+      ForcingJet J d univ univ
+        ((fun y => registeredNativeGram T y u v) - (fun y => registeredNativeGram U y u v))
+        ((d:ℝ)^2 * fee * (‖u‖ * ‖v‖)))
+    (o : L) (O : Set X) (op : IsOpen O) (inside : O ⊆ CenteredGaussianMenu.sourceInterior site o) :
+    let ob := site.chart o
+    ForcingJet J d O O (F.chartMean ob θ - G.chartMean ob θ)
+      (amp^2 * (d:ℝ)^2 * fee * registeredNodeObserverPrice site J) := by
+  intro ob
+  let e := T.chart
+  let g := (e : M → X) ∘ (ob.symm : X → M)
+  let Ω := ob.target ∩ (ob.symm : X → M) ⁻¹' e.source
+  let V := F.chartMean e θ - G.chartMean e θ
+  let W := F.chartMean ob θ - G.chartMean ob θ
+  let tr := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+    (fun i => (site.closed i).isCompact) site.inside (J+1)
+  have he : e ∈ maximalAtlas IM ∞ M := signedObserverAtlas (site:=site) T.source
+  have ho := signedObserverAtlas (site:=site) o
+  have domain : O ⊆ ob.target := fun _ h => (interior_subset (inside h)).1
+  have sw : ContDiffOn ℝ ∞ W O :=
+    ((F.chartMean_smooth ob ho θ).sub (G.chartMean_smooth ob ho θ)).mono domain
+  have sv : ContDiffOn ℝ ∞ V e.target := (F.chartMean_smooth e he θ).sub (G.chartMean_smooth e he θ)
+  have paid := observerNativeMatrix T U src F G θ amp fr fi gr gi J d fee nn jet
+  have cost : amp^2 * (d:ℝ)^2 * fee * registeredNodeObserverPrice site J =
+      materialTensorPullbackPrice J (registeredNodeTransition site J) *
+        (amp^2 * (d:ℝ)^2 * fee * registeredNodeAssemblyPrice n) := by
+    unfold registeredNodeObserverPrice
+    ring
+  have cap : 0 ≤ amp^2 * (d:ℝ)^2 * fee * registeredNodeObserverPrice site J :=
+    mul_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) nn) (registered_node_observer_nonneg _ _)
+  refine ⟨sw,sw.of_le (by simp),cap,?_⟩
+  intro k hk z hz
+
+  by_cases hit : ob.symm z ∈ T.chart.symm '' T.body
+  · have active : ob.symm z ∈ e.source := by
+      obtain ⟨y,hy,eq⟩ := hit
+      exact eq ▸ T.chart.map_target (T.target hy)
+    have here : z ∈ Ω := ⟨domain hz,active⟩
+    have opened : IsOpen Ω := ob.isOpen_inter_preimage_symm e.open_source
+    have sg : ContDiffOn ℝ ∞ g Ω := maximalTransition_contDiffOn he ho
+    have bounds (l : ℕ) (lo : 1 ≤ l) (hi : l ≤ J+1) :
+        ‖iteratedFDeriv ℝ l g z‖ ≤ (registeredNodeTransition site J)^l :=
+      tr.choose_spec.2 T.source o (site.center T.source) (site.center o) site.scale site.smallScale
+        l lo hi z here.1 ⟨T.window hit,(interior_subset (inside hz)).2⟩
+    have atSource : WeightedJetBound J d {g z} V
+        (amp^2 * (d:ℝ)^2 * fee * registeredNodeAssemblyPrice n) := by
+      refine ⟨paid.1,?_⟩
+      intro l hl y hy
+      rw [mem_singleton_iff.mp hy]
+      exact paid.2 l hl (g z) (e.map_source active)
+    have pulled := material_tensor_pullback_point_price g V opened e.open_target sg sv z here
+      (e.map_source active) d one J tr.choose_spec.1 atSource bounds
+    have near : W =ᶠ[𝓝 z] (fun y => (V (g y)).bilinearComp (fderiv ℝ g y) (fderiv ℝ g y)) := by
+      filter_upwards [opened.mem_nhds here] with y hy
+      have pull (H : GlobalSamplingPrimary Θ n M) : H.chartMean ob θ y =
+          (H.chartMean e θ (g y)).bilinearComp (fderiv ℝ g y) (fderiv ℝ g y) := by
+        unfold GlobalSamplingPrimary.chartMean
+        rw [chartTensorField_eq_maximalCoordinates,chartTensorField_eq_maximalCoordinates]
+        exact maximalTensorCoordinates_transition he ho _ hy.1 hy.2
+      change F.chartMean ob θ y - G.chartMean ob θ y = _
+      rw [pull,pull] <;> ext u v <;> rfl
+    rw [(near.iteratedFDeriv ℝ k).eq_of_nhds,cost]
+    exact pulled.2 k hk z (mem_singleton _)
+  · have outside : ∀ᶠ y in 𝓝 z, ob.symm y ∉ T.chart.symm '' T.body :=
+      (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds (domain hz))).preimage_mem_nhds
+        (T.closedBody.isOpen_compl.mem_nhds hit)
+    have chart : U.chart = T.chart := congrArg site.chart src
+    have dead : W =ᶠ[𝓝 z] (fun _ => (0 : ChartForm X)) := by
+      filter_upwards [outside,ob.open_target.mem_nhds (domain hz)] with y off hy
+      have gone : ob.symm y ∉ U.chart.symm '' U.body := by rwa [chart,body]
+      change F.chartMean ob θ y - G.chartMean ob θ y = 0
+      rw [registered_slot_off T F θ amp fr fi ob ho y hy off,
+        registered_slot_off U G θ amp gr gi ob ho y hy gone,sub_zero]
+    rw [(dead.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+    exact cap
+
+#print axioms registered_node_observer
+
+
+set_option maxHeartbeats 9500000 in
+/-- Remove the width square after transport. The angular weight in each
+physical pair is charged once, with no lower bound on individual masses. -/
+theorem ReachedGaussianPartition.registered_observer_seed
+    (step d : Pos) (one : (d:ℝ) ≤ 1) (β : ℝ) (j : E₀.registeredSheetIndex R step)
+    {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ} (Q : OriginalAngularAtoms ν)
+    (F G : GlobalSamplingPrimary Θ n M) (T U : Fin Q.count → FixedGaussianMaterial site)
+    (jac strength : ℝ) (jp : 0 ≤ jac) (sp : 0 ≤ strength)
+    (J : ℕ) (fee : ℝ) (nn : 0 ≤ fee) :
+    let loc := (Fintype.equivFin (E₀.chargedGridIndex R j.1 step)).symm j.2
+    let c := physicalLatticeSite (step:ℝ) loc.2.val
+    let seed := E₀.registeredNormalizedColumn R d Q F G
+    (∀ a, let amp := Real.sqrt jac * Real.sqrt (Q.weight a * strength)
+      (U a).source = (T a).source ∧ (U a).body = (T a).body ∧ (T a).source = owner j.1.val ∧
+      (T a).chart.symm '' (T a).body ⊆ tsupport (E₀.amplitude R j.1) ∧
+      (∀ y ∈ (T a).body, ∀ k, |(y-c) k| ≤ (d:ℝ)*(3/site.amplitude^β)) ∧
+      (Q.positions F).realPosition a = amp • (T a).onManifold (T a).nativeReal ∧
+      (Q.positions F).imagPosition a = amp • (T a).onManifold (T a).nativeImag ∧
+      (Q.positions G).realPosition a = amp • (U a).onManifold (U a).nativeReal ∧
+      (Q.positions G).imagPosition a = amp • (U a).onManifold (U a).nativeImag ∧
+      ∀ u v : X, ForcingJet J d univ univ
+        ((fun y => registeredNativeGram (T a) y u v) - (fun y => registeredNativeGram (U a) y u v))
+        ((d:ℝ)^2 * fee * (‖u‖ * ‖v‖))) →
+    (∀ o : L, ∀ z ∈ (site.chart o).target,
+      ¬ E₀.registeredFeedbackLive R step d β ((site.chart o).symm z) j →
+      ∀ a : Fin Q.count, registeredGaugeSlotLoad F G (Q.point a) (site.chart o) z d ≤ 0) ∧
+    ∀ i : ↥E₀.labels, ForcingJet J d (E₀.equation R i).domain (E₀.equation R i).domain (seed.chartRead i)
+      (‖integerFeedbackStressRead tensor‖ * (ν.real univ *
+        (jac * strength * fee * registeredNodeObserverPrice site J))) := by
+  intro loc c seed fields
+  let amp := fun a => Real.sqrt jac * Real.sqrt (Q.weight a * strength)
+  constructor
+  · intro o z hz dead a
+    obtain ⟨src,bd,home,held,tight,fr,fi,gr,gi,_⟩ := fields a
+    let ob := site.chart o
+    have off : ob.symm z ∉ (T a).chart.symm '' (T a).body := by
+      intro hit
+      apply dead
+      refine ⟨held hit,?_⟩
+      obtain ⟨y,hy,eq⟩ := hit
+      have back : site.chart (owner j.1.val) (ob.symm z) = y := by
+        rw [← eq,← home]
+        exact (T a).chart.right_inv ((T a).target hy)
+      change ∀ k, |(site.chart (owner j.1.val) (ob.symm z)-c) k| ≤ _
+      rw [back]
+      exact tight y hy
+    have gone : ob.symm z ∉ (U a).chart.symm '' (U a).body := by
+      rw [show (U a).chart = (T a).chart from congrArg site.chart src,bd]
+      exact off
+    have atlas := signedObserverAtlas (site:=site) o
+    apply le_of_mul_le_mul_left _ (Q.positive a)
+    rw [← Q.registered_slot_mass,registeredGaugeSlotLoad,
+      registered_slot_off (T a) (Q.positions F) a (amp a) fr fi ob atlas z hz off,
+      registered_slot_off (U a) (Q.positions G) a (amp a) gr gi ob atlas z hz gone,
+      sub_zero,norm_zero,zero_div,mul_zero]
+
+  · intro i
+    let N := E₀.equation R i
+    let ob := site.chart (owner i.val)
+    let cost := jac * strength * fee * registeredNodeObserverPrice site J
+    have sub : N.domain ⊆ CenteredGaussianMenu.sourceInterior site (owner i.val) :=
+      fun _ h => (R i.val).source (subset_closure h)
+    have per (a : Fin Q.count) : ForcingJet J d N.domain N.domain
+        (F.chartMean ob (Q.point a) - G.chartMean ob (Q.point a)) ((d:ℝ)^2 * cost) := by
+      obtain ⟨src,bd,_,_,_,fr,fi,gr,gi,jet⟩ := fields a
+      have observed := registered_node_observer (T a) (U a) src bd (Q.positions F) (Q.positions G)
+        a (amp a) fr fi gr gi J d one fee nn jet (owner i.val) N.domain N.openDomain sub
+      have bought := ForcingJet.scale N.openDomain (Subset.rfl : N.domain ⊆ N.domain) (Q.weight a)⁻¹ observed
+      have same : |(Q.weight a)⁻¹| * ((amp a)^2 * (d:ℝ)^2 * fee * registeredNodeObserverPrice site J) =
+          (d:ℝ)^2 * cost := by
+        dsimp only [amp,cost]
+        rw [abs_of_pos (inv_pos.mpr (Q.positive a)),mul_pow,Real.sq_sqrt jp,
+          Real.sq_sqrt (mul_nonneg (Q.positive a).le sp)]
+        field_simp [(Q.positive a).ne'] <;> ring
+      rw [same] at bought
+      apply ForcingJet.congr N.openDomain Subset.rfl bought
+      intro y _
+      have wt (B : GlobalSamplingPrimary Θ n M) :
+          (Q.positions B).chartMean ob a y = Q.weight a • B.chartMean ob (Q.point a) y :=
+        (B.select Q.point).chartMean_reweight Q.weight (fun l => (Q.positive l).le) ob a y
+      change F.chartMean ob (Q.point a) y - G.chartMean ob (Q.point a) y =
+        (Q.weight a)⁻¹ • ((Q.positions F).chartMean ob a y - (Q.positions G).chartMean ob a y)
+      rw [wt,wt,← smul_sub,inv_smul_smul₀ (Q.positive a).ne']
+    have initial := E₀.registered_normalized_start R d Q F G i J (fun _ => cost) per
+    have eq : (E₀.equation R i).stress = tensor := (R i.val).tensor_eq
+    simpa only [← Finset.sum_mul,Q.mass,eq] using initial
+
+#print axioms ReachedGaussianPartition.registered_observer_seed
+
+variable (H₁ : ReachedGaussianTarget R E₀)
+
+/-- The price for the signed density on the old, wider integration
+domain, obtained from the actual normalized history. -/
+theorem ReachedGaussianTarget.registered_signed_density_reprice
+    (order m N q : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (d w : Pos) (inside : (d:ℝ) ≤ w) (D : ℝ) :
+    let O := (E₀.equation R i).domain
+    let K := closedBall (R i.val).center (E₀.width i.val)
+    let f := (H₁.registeredSignedStage R E₀ order m).densityRead R E₀ order 1 0 i a
+    WeightedJetBound (N+(q+5)) d O (fun z => (d:ℝ)^m • f z) D →
+    WeightedJetBound (N+(q+5)) w K f (((w:ℝ)/(d:ℝ))^(N+(q+5)) * (D/(d:ℝ)^m)) := by
+  intro O K f price
+  have raw := unscale_material_source (E₀.equation R i).openDomain f
+    (((H₁.registeredSignedStage R E₀ order m).densityRead_spec R E₀ order 1 0 i a).1.contDiffOn)
+    d m D price
+  have sub : K ⊆ O := (E₀.buffer i.val).2.trans inter_subset_left
+  have small : WeightedJetBound (N+(q+5)) d K f (D/(d:ℝ)^m) :=
+    ⟨raw.1,fun l hl z hz => raw.2 l hl z (sub hz)⟩
+  exact weighted_jet_scale_comparison f K d w _ small ((one_le_div d.property).mpr inside)
+    (by rw [div_mul_cancel₀ _ d.property.ne'])
+
+/-- The order-dependent gain is measured against the width of the
+seed, even if the selected integration chart has a wider window. -/
+theorem registered_signed_width_balance (m N q : ℕ) (seed target w : Pos) (D : ℝ) :
+    (target:ℝ)^m * (((target:ℝ)/(w:ℝ))^(q+5) *
+      (((w:ℝ)/(seed:ℝ))^(N+(q+5)) * (D/(seed:ℝ)^m))) =
+      (((target:ℝ)/(seed:ℝ))^(m+(q+5)) * ((w:ℝ)/(seed:ℝ))^N) * D := by
+  rw [pow_add ((w:ℝ)/(seed:ℝ)) N, pow_add ((target:ℝ)/(seed:ℝ)) m]
+  simp only [div_pow]
+  field_simp [seed.property.ne',w.property.ne'] <;> ring
+
+/-- This is a limitation of the absolute price, not a lower bound on
+the signed error itself. It holds independently of the mesh order. -/
+theorem registered_same_band_price_loss (m N q : ℕ) {h x D eps : ℝ}
+    (hp : 0 < h) (small : h < 1) (upper : x ≤ 1/100)
+    (pos : 0 < eps) (cost : eps ≤ D) (d w : Pos)
+    (same : (d:ℝ) = Real.sqrt (h^x)) (inside : (d:ℝ) ≤ w) :
+    eps * h^(9/8:ℝ) < (d:ℝ)^2 *
+      ((d:ℝ)^m * (((d:ℝ)/(w:ℝ))^(q+5) *
+        (((w:ℝ)/(d:ℝ))^(N+(q+5)) * (D/(d:ℝ)^m)))) := by
+  rw [registered_signed_width_balance,div_self d.property.ne',one_pow,one_mul]
+  have short := registered_gauge_scale_shortfall hp small upper pos cost
+  rw [← same,mul_comm D] at short
+  exact short.trans_le (mul_le_mul_of_nonneg_left
+    (le_mul_of_one_le_left (pos.le.trans cost)
+      (one_le_pow₀ ((one_le_div d.property).mpr inside))) (sq_nonneg _))
+
+/-- The two real bands do have a strict separation. For a source on
+the first band, a finite depth chosen before h pays any fixed exponent
+of loss when returned through the second band. -/
+theorem registered_narrow_return_depth {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (loss : ℝ) :
+    ∃ q : ℕ, ∀ h : ℝ, 0 < h → h ≤ 1 →
+      let a := Real.sqrt (h^blockExponent stage)
+      let b := Real.sqrt (h^(blockExponent stage+2*par.β))
+      ∀ m : ℕ, (b/a)^(m+(q+5)) * h^(-loss) ≤ h^(9/8:ℝ) := by
+  obtain ⟨q,gt⟩ := exists_nat_gt ((9/8+loss)/par.β)
+  have fit := (div_lt_iff₀ par.beta_pos).mp gt
+  refine ⟨q,?_⟩
+  intro h hp small a b m
+  have eq : b/a = h^par.β := by
+    dsimp only [b,a]
+    rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul hp.le,
+      ← Real.rpow_sub hp]
+    congr 1
+    ring
+  rw [eq,← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp]
+  apply Real.rpow_le_rpow_of_exponent_ge hp small
+  push_cast
+  nlinarith only [fit,par.beta_pos,mul_nonneg par.beta_pos.le (Nat.cast_nonneg m : (0:ℝ) ≤ m)]
+
+#print axioms ReachedGaussianTarget.registered_signed_density_reprice
+#print axioms registered_same_band_price_loss
+#print axioms registered_narrow_return_depth
+
+end ObserverNodePrices
+
 end UniformCore
 
 
