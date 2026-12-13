@@ -79893,6 +79893,34 @@ theorem registered_rotating_residual_price (j : S ≃ₗ[ℝ] SymmetricSquare X)
     ForcingJet.sub op sub (ForcingJet.add op sub hd (registeredPhaseStress_jet j op sub field c))
       (ForcingJet.scale op sub (1/2:ℝ) t₂)⟩
 
+/-- Reinsert the measured carrier before differentiating the two
+fields. This cost is independent of the table used to read velocity. -/
+def registeredRotationFee (g : ℕ) (carrier envelope : ℝ) : ℝ :=
+  (2:ℝ)^(g+1) * ((‖Complex.reCLM‖+‖Complex.imCLM‖) * carrier) * envelope
+
+private theorem registered_rotation_jets {Ω Z : Set X}
+    (op : IsOpen Ω) (sub : Z ⊆ Ω) {g : ℕ} {d v : Pos}
+    {A C : ℝ} {carrier : X → ℂ} {a b f h : X → Y}
+    (left : ForcingJet (g+1) v Ω Z a C) (right : ForcingJet (g+1) v Ω Z b C)
+    (narrow : (d:ℝ) ≤ v) (osc : ForcingJet (g+1) d Ω Z carrier A)
+    (rotate : ∀ x ∈ Ω, f x = (carrier x).re • a x + (-(carrier x).im) • b x ∧
+      h x = (carrier x).im • a x + (carrier x).re • b x) :
+    ForcingJet (g+1) d Ω Z f (registeredRotationFee g A C) ∧
+    ForcingJet (g+1) d Ω Z h (registeredRotationFee g A C) := by
+  have u := registeredEnvelopeNarrow narrow left
+  have w := registeredEnvelopeNarrow narrow right
+  have re := ForcingJet.linear op sub Complex.reCLM osc
+  have im := ForcingJet.linear op sub Complex.imCLM osc
+  constructor
+  · have choice := ForcingJet.add op sub (ForcingJet.product op sub re u)
+      (ForcingJet.product op sub (ForcingJet.neg op sub im) w)
+    refine ForcingJet.congr op sub (choice.increase ?_) (fun x hx => (rotate x hx).1)
+    exact le_of_eq (by unfold registeredRotationFee; ring)
+  · have choice := ForcingJet.add op sub (ForcingJet.product op sub im u)
+      (ForcingJet.product op sub re w)
+    refine ForcingJet.congr op sub (choice.increase ?_) (fun x hx => (rotate x hx).2)
+    exact le_of_eq (by unfold registeredRotationFee; ring)
+
 /-- The two real fields are placed once. The local strain and the velocity
 row below are read from that same placement. The residual can be priced
 after cancellation or by registered_rotating_residual_price. -/
@@ -79943,6 +79971,9 @@ theorem exists_registered_rotating_fields
           let cost := A * (|μ| * L) + D₀ * J
           let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
             (∑ l ∈ m.support, |(m l:ℝ)*(w/wave l)| * p l)*(w⁻¹*cost)
+          (∀ (d₀ : Pos) (E₀ : ℝ), (d₀:ℝ) ≤ v → ForcingJet (g+1) d₀ Ω Z carrier E₀ →
+            ForcingJet (g+1) d₀ Ω Z (P.realField ∘ (e.symm : X → M)) (registeredRotationFee g E₀ cost) ∧
+            ForcingJet (g+1) d₀ Ω Z (P.imagField ∘ (e.symm : X → M)) (registeredRotationFee g E₀ cost)) ∧
           ∀ {W : QuarticWeight n M} (tab : WeightCarrierTable W) (i : Fin W.count),
             W.realField i = P.realField → W.imagField i = P.imagField → tab.phase i = carrier →
             ForcingJet g v Ω Z (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
@@ -79996,30 +80027,40 @@ theorem exists_registered_rotating_fields
     dsimp only [strain]
     rw [ru x hx u v,rv x hx u v]
     apply Complex.ext <;> simp [realRow,imagRow,t,k,H₁,H₂,r,s,B,G,Complex.mul_re,Complex.mul_im] <;> ring
-  intro v L J p narrow cut₁ cut₂ stress₁ stress₂ paid cost fee W tab i wi wj same
+  intro v L J p narrow cut₁ cut₂ stress₁ stress₂ paid cost fee
   have price := buy μ G frame strength Ω Z b hb op inside geo zero v L J
   have left : ForcingJet (g+1) v Ω Z (lift c R) cost := price c R narrow cut₁ stress₁
   have right : ForcingJet (g+1) v Ω Z (lift d I) cost := price d I narrow cut₂ stress₂
+  have rotate (x : X) (hx : x ∈ Ω) :
+      U (e.symm x) = r x • lift c R x + (-s x) • lift d I x ∧
+      V (e.symm x) = s x • lift c R x + r x • lift d I x := by
+    have hu := (localU x hx).self_of_nhds
+    have hv := (localV x hx).self_of_nhds
+    obtain ⟨dr,ds⟩ := registeredEnvelopeParts m φ wave w hw fast x
+      (fun l hl ↦ (reg l hl).contDiffAt (op.mem_nhds hx))
+    have neg : HasFDerivAt (fun z ↦ -s z) ((-r x) • ξ x) x := by
+      convert ds.neg using 1
+      exact neg_smul (r x) (ξ x)
+    have dc : DifferentiableAt ℝ c x :=
+      ((hχ.smul hc).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+    have dd : DifferentiableAt ℝ d x :=
+      ((hχ.smul hd').contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+    have ur : U (e.symm x) = r x • lift c R x + (-s x) • lift d I x :=
+      hu.trans (registered_rotating_quadrature j met μ G frame strength c d T₁ T₂ r
+        (fun z ↦ -s z) ξ x dr neg dc dd)
+    have vi : V (e.symm x) = s x • lift c R x + r x • lift d I x :=
+      hv.trans (registered_rotating_quadrature j met μ G frame strength c d T₁ T₂ s r ξ x ds dr dc dd)
+    exact ⟨ur,vi⟩
+  refine ⟨fun d₀ E₀ hv osc₀ =>
+    registered_rotation_jets op inside left right hv osc₀ rotate,?_⟩
+  intro W tab i wi wj same
   refine fullIntegerVelocityOperators_of_envelope_germ tab e chart i m φ wave w hw same fast
     g v Ω Z op inside target (lift c R) (lift d I) p _ _
     (ForcingEnvelopePrices.of_slow_jets op inside hw left right) reg paid ?_
   intro y hy t
   rw [wi,wj,same]
-  filter_upwards [op.mem_nhds hy,localU y hy,localV y hy] with x hx hu hv
-  obtain ⟨dr,ds⟩ := registeredEnvelopeParts m φ wave w hw fast x
-    (fun l hl ↦ (reg l hl).contDiffAt (op.mem_nhds hx))
-  have neg : HasFDerivAt (fun z ↦ -s z) ((-r x) • ξ x) x := by
-    convert ds.neg using 1
-    exact neg_smul (r x) (ξ x)
-  have dc : DifferentiableAt ℝ c x :=
-    ((hχ.smul hc).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
-  have dd : DifferentiableAt ℝ d x :=
-    ((hχ.smul hd').contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
-  have ur : U (e.symm x) = r x • lift c R x + (-s x) • lift d I x :=
-    hu.trans (registered_rotating_quadrature j met μ G frame strength c d T₁ T₂ r
-      (fun z ↦ -s z) ξ x dr neg dc dd)
-  have vi : V (e.symm x) = s x • lift c R x + r x • lift d I x :=
-    hv.trans (registered_rotating_quadrature j met μ G frame strength c d T₁ T₂ s r ξ x ds dr dc dd)
+  filter_upwards [op.mem_nhds hy] with x hx
+  obtain ⟨ur,vi⟩ := rotate x hx
   change (U (e.symm x) t:ℂ) + Complex.I*(V (e.symm x) t:ℂ) =
     carrier x * integerComplexEnvelope (lift c R) (lift d I) t x
   rw [ur,vi]
@@ -80425,7 +80466,7 @@ def registeredGaussianUnit (g : ℕ) (A D₀ μ H axis p profile source : ℝ) :
   (1+(2:ℝ)^g*2*p) *
     (A*(|μ| * profile) + D₀*(H*profile + 2*(axis*profile) + |(1/2:ℝ)| * source))
 
-theorem registered_harmonic_unit_bound
+private theorem registered_harmonic_joint_bound
     (g : ℕ) {d seed L T A D₀ μ H axis p profile source : ℝ}
     (dp : 0 < d) (one : d ≤ 1) (ns : 0 ≤ seed)
     (ha : 0 ≤ A) (hd : 0 ≤ D₀) (hh : 0 ≤ H) (hx : 0 ≤ axis) (hp : 0 ≤ p)
@@ -80433,7 +80474,8 @@ theorem registered_harmonic_unit_bound
     let J := H*(L/d) + 2/d^2*(axis*L) + |(1/2:ℝ)| * T
     let cost := A*(|μ| * L) + D₀*J
     let fee := d⁻¹*cost + (2:ℝ)^g*(2/d^2)*p*cost
-    0 ≤ fee ∧ d^3*fee ≤ seed*registeredGaussianUnit g A D₀ μ H axis p profile source := by
+    (0 ≤ fee ∧ d^3*fee ≤ seed*registeredGaussianUnit g A D₀ μ H axis p profile source) ∧
+    cost ≤ seed*registeredGaussianUnit g A D₀ μ H axis p profile source / d := by
   intro J cost fee
   have nj : 0 ≤ J := by unfold J; positivity
   have nc : 0 ≤ cost := by unfold cost; positivity
@@ -80460,13 +80502,29 @@ theorem registered_harmonic_unit_bound
       _ ≤ A*|μ| * (profile*seed) + D₀*((H*profile + 2*(axis*profile) + |(1/2:ℝ)| * source)*seed) :=
         add_le_add (mul_le_mul_of_nonneg_left dL (by positivity)) (mul_le_mul_of_nonneg_left mid hd)
       _ = _ := by ring
-  refine ⟨by unfold fee; positivity,?_⟩
-  calc
-    _ = (d+(2:ℝ)^g*2*p)*(d*cost) := by dsimp only [fee]; field_simp [dp.ne'] <;> ring
-    _ ≤ (1+(2:ℝ)^g*2*p)*
-        ((A*(|μ| * profile) + D₀*(H*profile + 2*(axis*profile) + |(1/2:ℝ)| * source))*seed) :=
-      mul_le_mul (add_le_add one le_rfl) cst (by positivity) (by positivity)
-    _ = _ := by unfold registeredGaussianUnit; ring
+  refine ⟨⟨by unfold fee; positivity,?_⟩,?_⟩
+  · calc
+      _ = (d+(2:ℝ)^g*2*p)*(d*cost) := by dsimp only [fee]; field_simp [dp.ne'] <;> ring
+      _ ≤ (1+(2:ℝ)^g*2*p)*
+          ((A*(|μ| * profile) + D₀*(H*profile + 2*(axis*profile) + |(1/2:ℝ)| * source))*seed) :=
+        mul_le_mul (add_le_add one le_rfl) cst (by positivity) (by positivity)
+      _ = _ := by unfold registeredGaussianUnit; ring
+  · apply (le_div_iff₀ dp).mpr
+    rw [mul_comm cost d]
+    exact cst.trans ((le_mul_of_one_le_left ((mul_nonneg dp.le nc).trans cst)
+      (show 1 ≤ 1+(2:ℝ)^g*2*p by exact le_add_of_nonneg_right (by positivity))).trans_eq
+        (by unfold registeredGaussianUnit; ring))
+
+theorem registered_harmonic_unit_bound
+    (g : ℕ) {d seed L T A D₀ μ H axis p profile source : ℝ}
+    (dp : 0 < d) (one : d ≤ 1) (ns : 0 ≤ seed)
+    (ha : 0 ≤ A) (hd : 0 ≤ D₀) (hh : 0 ≤ H) (hx : 0 ≤ axis) (hp : 0 ≤ p)
+    (hl : 0 ≤ L) (ht : 0 ≤ T) (cut : L ≤ d*profile*seed) (row : T ≤ source*seed) :
+    let J := H*(L/d) + 2/d^2*(axis*L) + |(1/2:ℝ)| * T
+    let cost := A*(|μ| * L) + D₀*J
+    let fee := d⁻¹*cost + (2:ℝ)^g*(2/d^2)*p*cost
+    0 ≤ fee ∧ d^3*fee ≤ seed*registeredGaussianUnit g A D₀ μ H axis p profile source := by
+  exact (registered_harmonic_joint_bound (μ:=μ) g dp one ns ha hd hh hx hp hl ht cut row).1
 
 
 def registeredGaussianSlot (grade : ℕ) (fixed : ℝ≥0) : ForcingSeedRate :=
@@ -80998,8 +81056,8 @@ theorem exists_registered_rotating_home
       fun _ ↦ P.realSmooth,fun _ ↦ wave l⟩
   let tab := WeightCarrierTable.integer weight (fun _ ↦ m) φ wave
   let a : Fin weight.count := ⟨0,Nat.zero_lt_one⟩
-  have result := velocity v L J₀ (fun _ ↦ ‖mat.frequency‖) le c₁ c₂ error₁ error₂
-    (fun k hk ↦ (phase k hk).2) tab a rfl rfl rfl
+  have result := (velocity v L J₀ (fun _ ↦ ‖mat.frequency‖) le c₁ c₂ error₁ error₂
+    (fun k hk ↦ (phase k hk).2)).2 tab a rfl rfl rfl
   intro sample inside allowance enough
   have vanish (z : X) (hz : z ∈ sample) (out : z ∉ mat.body) :
       ∀ᶠ y in 𝓝 z, fullIntegerVelocityOperators tab e y (some a) = 0 := by
@@ -81081,8 +81139,14 @@ theorem exists_registered_rotating_window
         (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
           carrier z * (((T.1 z s - T.1 z k : ℝ) : ℂ) + Complex.I * ((T.2 z s - T.2 z k : ℝ) : ℂ)) +
             2 * ((H₁ z k : ℂ) + Complex.I * (H₂ z k : ℂ))) ∧
-      ∀ sample ⊆ Ω, K ∩ sample ⊆ Z → ∀ allowance : ℝ, seed*unit ≤ allowance →
-        RegisteredHarmonicPairJet site grade low high allowance src Ω sample m P := by
+      ∀ sample ⊆ Ω, K ∩ sample ⊆ Z →
+        (∀ (d₀ : Pos) (C₀ : ℝ), (d₀:ℝ) ≤ v → ForcingJet (g+1) d₀ Ω Z carrier C₀ →
+          let cost := registeredRotationFee g C₀ (seed*unit/(v:ℝ))
+          let fee := (max 1 (site.δ/(d₀:ℝ)))^g * (cost/(d₀:ℝ))
+          ∀ z ∈ sample, NativePacketBound e z g site.δ P.realField fee ∧
+            NativePacketBound e z g site.δ P.imagField fee) ∧
+        ∀ allowance : ℝ, seed*unit ≤ allowance →
+          RegisteredHarmonicPairJet site grade low high allowance src Ω sample m P := by
   intro g
   obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_rotating_fields (M:=M) (κ:=κ) (q:=q)
     j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
@@ -81184,22 +81248,48 @@ theorem exists_registered_rotating_window
     dsimp only [fee]
     rw [scale]
     exact registered_harmonic_clock_fee l h hp wave pos g _ _
-  have price : (v:ℝ)^3*fee ≤ seed*unit := by
-    rw [same]
-    exact (registered_harmonic_unit_bound (μ:=μ) (source:=t) g v.property (le.trans hb) ns ha hd hh
-      nx pp nn rows.1.budget.2.1 bound le_rfl).2
+  have joint := registered_harmonic_joint_bound (μ:=μ) (source:=t) g v.property (le.trans hb)
+    ns ha hd hh nx pp nn rows.1.budget.2.1 bound le_rfl
+  have price : (v:ℝ)^3*fee ≤ seed*unit := by rw [same]; exact joint.1.2
   let weight : QuarticWeight n M :=
     ⟨1,fun _ ↦ 0,fun _ ↦ P.realField,fun _ ↦ P.imagField,contMDiff_const,
       fun _ ↦ P.realSmooth,fun _ ↦ wave l⟩
   let tab := WeightCarrierTable.integer weight (fun _ ↦ m) φ wave
   let a : Fin weight.count := ⟨0,Nat.zero_lt_one⟩
-  have result := velocity v L J₀ (fun _ ↦ p) le c₁ c₂ error₁ error₂
-    (fun k hk ↦ registeredPaidLower (phase k hk).2) tab a rfl rfl rfl
-  intro sample inside captured allowance enough
+  have purchase := velocity v L J₀ (fun _ ↦ p) le c₁ c₂ error₁ error₂
+    (fun k hk ↦ registeredPaidLower (phase k hk).2)
+  have result := purchase.2 tab a rfl rfl rfl
+  intro sample inside captured
+  have away (z : X) (hz : z ∈ sample) (out : z ∉ Z) : e.symm z ∉ e.symm '' K := by
+    rintro ⟨u,hu,sameY⟩
+    have h₁ := congrArg e sameY
+    rw [e.right_inv (target (buffer hu)),e.right_inv (target (inside hz))] at h₁
+    exact out (captured ⟨h₁ ▸ hu,hz⟩)
+  have collar (f : M → Y) (support : tsupport f ⊆ e.symm '' K)
+      (z : X) (hz : z ∈ sample) (out : z ∉ Z) :
+      (f ∘ (e.symm : X → M)) =ᶠ[𝓝 z] (0 : X → Y) := by
+    have zero : e.symm z ∉ tsupport f := fun h => away z hz out (support h)
+    exact (notMem_tsupport_iff_eventuallyEq.mp zero).comp_tendsto
+      (e.continuousAt_symm (target (inside hz)))
+  constructor
+  · intro d₀ C₀ narrow osc₀ native fee₀ z hz
+    have enough : registeredRotationFee g C₀ cost ≤ native := by
+      have posC := osc₀.budget.2.1
+      exact mul_le_mul_of_nonneg_left joint.2 (by positivity)
+    have give (f : M → Y) (support : tsupport f ⊆ e.symm '' K)
+        (localJet : ForcingJet (g+1) d₀ Ω Z (f ∘ (e.symm : X → M)) (registeredRotationFee g C₀ cost)) :
+        NativePacketBound e z g site.δ f fee₀ :=
+      ForcingJet.harmonic_native_bound
+        (registered_pair_extend (localJet.increase enough) sample (collar f support))
+        hz (target (inside hz)) (narrow.trans (le.trans hb))
+        (Real.rpow_pos_of_pos site.positive _).le
+    have fields := purchase.1 d₀ C₀ narrow osc₀
+    exact ⟨give _ left fields.1,give _ right fields.2⟩
+  intro allowance enough
   have vanish (z : X) (hz : z ∈ sample) (out : z ∉ Z) :
       ∀ᶠ y in 𝓝 z, fullIntegerVelocityOperators tab e y (some a) = 0 := by
-    have away : z ∉ K := fun h => out (captured ⟨h,hz⟩)
-    filter_upwards [op.mem_nhds (inside hz),compact.isClosed.isOpen_compl.mem_nhds away] with y hy off
+    have gone : z ∉ K := fun h => out (captured ⟨h,hz⟩)
+    filter_upwards [op.mem_nhds (inside hz),compact.isClosed.isOpen_compl.mem_nhds gone] with y hy off
     have notHere : e.symm y ∉ e.symm '' K := by
       rintro ⟨u,hu,sameY⟩
       have h₁ := congrArg e sameY
