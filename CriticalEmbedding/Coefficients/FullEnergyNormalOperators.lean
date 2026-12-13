@@ -997,6 +997,11 @@ private structure NormalRetainedRectangle {P Q Y B : Type}
   tangent_eq : ∀ {X : TopCat.{0}} (p : X ⟶ TopCat.of W) (L : Set X)
     (inside : ∀ w : L,p w.val ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
     (w w' : L), p w.val = p w'.val → tangent p L inside w = tangent p L inside w'
+  -- Keep the retained discriminant as one subtype. Only the abstract
+  -- rectangle constructor transports its complement proof through e.
+  lossAt : ∀ t : ↥((normalRoomRestriction W A)ᶜ),
+    t.val ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val →
+      e.symm t.val.val ∉ U
   evaluate : ∀ (t : W)
     (hit : t ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
     (loss : t.val ∉ A) (outside : e.symm t.val ∉ U)
@@ -1032,19 +1037,25 @@ private theorem normalRetainedEvaluateAt {P Q Y B : Type}
     {e : OpenPartialHomeomorph P B} {W A : Set B} {op : IsOpen W}
     {r : RadiusPair D₀.coordinates}
     (data : NormalRetainedRectangle D₀ positive e W A op r)
-    (t : W) (hit : t ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
-    (loss : t.val ∉ A) (outside : e.symm t.val ∉ U)
-    (hg : ∃ g : CostalkMapGerms.Germ U A (e.symm t.val) t.val,
+    (t : ↥((normalRoomRestriction W A)ᶜ))
+    (hit : t.val ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
+    (hg : ∃ g : CostalkMapGerms.Germ U A (e.symm t.val.val) t.val.val,
       g.f = e ∧ ∀ m,Bijective (g.push m))
-    (nh : realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ∈ 𝓝 t) :
+    (nh : realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ∈ 𝓝 t.val) :
     let liftToAmbient := AddEquiv.ofBijective (hg.choose.push k) (hg.choose_spec.2 k)
-    let includeToAmbient := AddEquiv.ofBijective ((retainedInclusion W A t).push k)
-      (retained_bijective W A t (op.mem_nhds t.property) k)
+    let includeToAmbient := AddEquiv.ofBijective ((retainedInclusion W A t.val).push k)
+      (retained_bijective W A t.val (op.mem_nhds t.val.property) k)
     NormalReadSquare data.rect.number
-      (fun v : costalk (normalRoomRestriction W A) t k => v.val ⟨_,nh⟩)
-      (D₀.reading positive (e.symm t.val) hit.2.1 outside)
+      (fun v : costalk (normalRoomRestriction W A) t.val k => v.val ⟨_,nh⟩)
+      (D₀.reading positive (e.symm t.val.val) hit.2.1 (data.lossAt t hit))
       (liftToAmbient.trans includeToAmbient.symm) :=
-  ⟨fun v => data.evaluate t hit loss outside hg.choose hg.choose_spec.1 (hg.choose_spec.2 k) v nh⟩
+  ⟨fun v => data.evaluate t.val hit t.property (data.lossAt t hit)
+    hg.choose hg.choose_spec.1 (hg.choose_spec.2 k) v nh⟩
+
+-- Transfer nonmembership along the chart equality in an arbitrary space.
+private theorem normalLossAtInverse {B : Type} (G : Set B) {u v : B} {P : Prop}
+    (same : u = v) (loss : v ∉ G) (agrees : u ∈ G ↔ P) : ¬ P :=
+  fun h => loss ((congrArg (fun y => y ∈ G) same).mp (agrees.mpr h))
 
 private def normalRealizeRectangle {P Q Y B : Type}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -1064,6 +1075,10 @@ private def normalRealizeRectangle {P Q Y B : Type}
       (normalRoomRestriction W A) r src kept agrees) (D₀.numeric positive) positive D₀.dim
   tangent := fun {X} p L inside => normalBaseOn (X := X) D₀.coordinates r e W p L inside
   tangent_eq := fun {X} p L inside => normalBaseOn_congr (X := X) D₀.coordinates r e W p L inside
+  lossAt := fun t hit =>
+    normalLossAtInverse A (u := e (e.symm t.val.val)) (v := t.val.val)
+      (P := e.symm t.val.val ∈ U) (e.right_inv hit.1) t.property
+      (agrees _ hit.2 (kept hit.2))
   evaluate := fun t hit loss _ g acts bij v _ =>
     RealizedRoomReadings.rectangle_numeric D₀.coordinates U D₀.good e W r src kept
       t hit A g acts agrees loss op k bij (D₀.numeric positive) v
@@ -1101,27 +1116,21 @@ def fullRoomNumeric : localGroup trueGood V₀ cDim ≃+ ℤ :=
 local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
 
--- Transfer nonmembership along the chart equality in an arbitrary space.
-private theorem normalLossAtInverse {B : Type} (G : Set B) {u v : B} {P : Prop}
-    (same : u = v) (loss : v ∉ G) (agrees : u ∈ G ↔ P) : ¬ P :=
-  fun h => loss ((congrArg (fun y => y ∈ G) same).mp (agrees.mpr h))
-
 section
 attribute [local irreducible] normalEnergyRectangle
 attribute [local reducible] fullRoomNumeric retainedChart physicalChart
 set_option backward.isDefEq.respectTransparency true
 
 -- Fix the two exact maps used by normalNativeSource before inserting S.
-private theorem normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀)
-    (bad : place j₀ t ∉ U₀) :
+private theorem normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀) :
     NormalReadSquare roomNum
       (fun v : costalk trueGood t.val cDim => v.val ⟨V₀,nearZ i t hit⟩)
-      (patchRead (At j₀) (PolAt j₀) (H j₀) (place j₀ t) (i.guard_inside hit.2).1 bad)
+      (patchRead (At j₀) (PolAt j₀) (H j₀) (place j₀ t) (i.guard_inside hit.2).1 ((roomData).lossAt t hit))
       (retainedChart (M := M) (n := n) (pos := pos) (Nmin := Nmin)
         (f := f) (lo := lo) (hi := hi) (code := code)
         «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) (place j₀ t) t.val
         ((E₀').right_inv hit.1) keptOpen cDim) :=
-  normalRetainedEvaluateAt (roomData) t.val hit t.property bad
+  normalRetainedEvaluateAt (roomData) t hit
     (chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) (place j₀ t) t.val
       ((E₀').right_inv hit.1)) (nearZ i t hit)
@@ -1134,18 +1143,11 @@ set_option backward.isDefEq.respectTransparency true
 
 theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueGood t.val cDim) :
     roomNum (v.val ⟨V₀,nearZ i t hit⟩)=S.atlas.read j₀ t v := by
-  let p := place j₀ t
-  have hp : p∈A₀' := hit.2
-  have ht := hit.1
-  have eq : E₀' p=t.val.val := (E₀').right_inv ht
-  have keep : E₀' p∈remaining := i.keep hp
-  have bad : p∉U₀ :=
-    normalLossAtInverse ambientGood eq t.property (match₀ p hp keep)
   exact normalReadSquare_to_atlas
     (normalEnergyReadAt (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i t hit bad)
-    (S.atlas.read j₀ t) (S.read j₀ t ht (i.guard_inside hp).1 bad) v
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i t hit)
+    (S.atlas.read j₀ t) (S.read j₀ t hit.1 (i.guard_inside hit.2).1 ((roomData).lossAt t hit)) v
 
 private theorem normalRoomSheetNumber (w : X₀ i) :
     roomNum ((prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩) = ((χ i) w).val :=
