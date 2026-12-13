@@ -53805,35 +53805,6 @@ theorem registered_signed_action_price (J : ℕ) :
 
 #print axioms registered_signed_action_price
 
-private theorem registered_signed_schwartz_cap
-    (out : Finset (ℕ × ℕ)) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
-    (fee : ℕ → ℕ → ℝ) (nn : ∀ k l, 0 ≤ fee k l)
-    (input : Fin 2 → SchwartzMap X ℂ) (A B : SchwartzMap X ℂ)
-    {v w : ℝ} (nw : 0 ≤ w) (cost : v ≤ w)
-    (pay : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
-      fee k l * v * ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
-    let p := schwartzSeminormFamily ℂ X ℂ
-    let req := out.biUnion fun i => ids i.1 i.2
-    let size := ∑ i : Fin 2, (req.sup p) (input i)
-    (out.sup p) A + (out.sup p) B ≤ (2*∑ i ∈ out, fee i.1 i.2)*w*size := by
-  intro p req size
-  let charge := ∑ i ∈ out, fee i.1 i.2
-  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
-  have nc : 0 ≤ charge := Finset.sum_nonneg fun i _ => nn i.1 i.2
-  have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ charge*w*size := by
-    have cap : fee i.1 i.2 ≤ charge := Finset.single_le_sum (fun j _ => nn j.1 j.2) hi
-    have incl : (ids i.1 i.2).sup p ≤ req.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
-    have h₁ := mul_le_mul_of_nonneg_left cost (nn i.1 i.2)
-    exact (pay i.1 i.2).trans (mul_le_mul (h₁.trans (mul_le_mul_of_nonneg_right cap nw))
-      (Finset.sum_le_sum fun j _ => incl (input j))
-      (Finset.sum_nonneg fun _ _ => apply_nonneg _ _) (mul_nonneg nc nw))
-  have pos : 0 ≤ charge*w*size := mul_nonneg (mul_nonneg nc nw) hs
-  have left := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=A) pos
-    (fun i hi => (le_add_of_nonneg_right (apply_nonneg (p i) B)).trans (each i hi))
-  have right := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=B) pos
-    (fun i hi => (le_add_of_nonneg_left (apply_nonneg (p i) A)).trans (each i hi))
-  exact (add_le_add left right).trans_eq (by unfold charge; ring)
-
 private theorem registered_signed_residual_sum
     {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (J : ℕ) (T : ℂ →L[ℝ] ℝ) (r : SchwartzMap X (StrongDual ℝ K))
@@ -53923,7 +53894,7 @@ theorem registered_signed_section_fee
   obtain ⟨sec,spec⟩ := uniform i j c hc t
   have inv : invFee ≤ Ksec := sec T sectionEq
   have ang := spec h₀ η hp small ep
-  have bound := registered_signed_schwartz_cap out ids fee nn input A B
+  have bound := CriticalEmbedding.Convergence.registered_signed_schwartz_cap out ids fee nn input A B
     (mul_nonneg ng (Real.rpow_nonneg hp.le _)) ang (fun k l => by
       apply (pay k l).trans_eq
       dsimp only [gap]
@@ -54474,6 +54445,34 @@ theorem registered_half_band_mean (U : Fin 2 → Weight)
 
 #print axioms registered_rescaled_diagonal
 #print axioms registered_half_band_mean
+
+/-- Supply the first grid mean on exactly the two selected lists. The
+receiver may choose its later fields after the equal-energy normalization. -/
+theorem registered_first_mean_of_two_bands [DecidableEq L]
+    {q : ℕ} {J F : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {j : S ≃ₗ[ℝ] SymmetricSquare Model} {β : Module.Basis J ℝ (StrongDual ℝ Model)}
+    {basis : Module.Basis J ℝ F} {site : Site} {phase : Letter → M → ℝ} {wave : Letter → ℝ}
+    {r m : ℕ} {rates : Fin 3 → MixedInverseRates} {raw : NativeGridSeedCosts}
+    (U : Fin 2 → Weight)
+    (zero : ∀ t, (U t).weight.mean = 0)
+    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
+    (named : ∀ t, (U t).label = sampledPrimaryLabel)
+    (paid : ∀ t, Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw
+      (U t) (U t) (U t) (0:Fin 2).castSucc)) (V Z : Weight) :
+    let A := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
+    Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw
+      A V Z (0:Fin 2).castSucc) := by
+  intro A
+  obtain ⟨first⟩ := paid 0
+  obtain ⟨second⟩ := paid 1
+  refine ⟨MaterialGridMeanData.average (U:=A) (V:=V) (Z:=Z) first second ?_⟩
+  intro T a u v y
+  have eq := registered_half_band_mean U zero smooth named T V Z a u v y
+  dsimp only at eq
+  rw [Fin.sum_univ_two] at eq
+  exact eq
+
+#print axioms registered_first_mean_of_two_bands
 
 /-- On the live support two purchases with the same phase geometry
 agree in every chart. Away from it both physical velocities vanish. -/
