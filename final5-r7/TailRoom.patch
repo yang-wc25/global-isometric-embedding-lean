@@ -1,0 +1,794 @@
+diff --git a/CriticalEmbedding/Feedback/FundedTailResponse.lean b/CriticalEmbedding/Feedback/FundedTailResponse.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailResponse.lean
+@@ -0,0 +1,93 @@
++import CriticalEmbedding.Feedback.FundedTailSystem
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Metric CriticalEmbedding.Phase1
++open scoped ContDiff Topology InnerProductSpace
++
++section FundedTailResponse
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4800000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++variable {Y X S V F : Type*}
++  [NormedAddCommGroup Y] [NormedSpace ℝ Y]
++  [NormedAddCommGroup X] [NormedSpace ℝ X]
++  [NormedAddCommGroup S] [NormedSpace ℝ S]
++  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
++  [NormedAddCommGroup F] [NormedSpace ℝ F]
++
++local notation "Inputs" => FundedTailInputs Y X S
++local notation "Primal" => (Y × X × S)
++local notation "Duals" => (StrongDual ℝ Y × StrongDual ℝ X × StrongDual ℝ S)
++
++/-- The input and output maps of the solve are constant over each chart. -/
++def fundedTailResponseMap (I : F →L[ℝ] StrongDual ℝ S) :
++    (Duals →L[ℝ] Primal) →L[ℝ] F →L[ℝ] Y :=
++  let right : F →L[ℝ] Duals := (0 : F →L[ℝ] StrongDual ℝ Y).prod
++    ((0 : F →L[ℝ] StrongDual ℝ X).prod ((-1/2:ℝ) • I))
++  let out := ContinuousLinearMap.fst ℝ Y (X × S)
++  ((ContinuousLinearMap.compL ℝ F Primal Y) out).comp
++    ((ContinuousLinearMap.compL ℝ F Duals Primal).flip right)
++
++def fundedTailResponse (I : F →L[ℝ] StrongDual ℝ S) (P : Inputs) : F →L[ℝ] Y :=
++  fundedTailResponseMap (Y:=Y) (X:=X) I (fundedTailSystem P).inverse
++
++/-- The transpose in the third block is essential.  In these coordinates
++the annihilation of the stress slack uses only the defining metric
++orthogonality of the right inverse, even for a nonsymmetric coercive form. -/
++theorem fundedTailResponse_apply (I : F →L[ℝ] StrongDual ℝ S) (P : Inputs)
++    (inv : (fundedTailSystem P).IsInvertible)
++    (M : S ≃L[ℝ] StrongDual ℝ S) (pos : ∀ t : S, t ≠ 0 → 0 < M t t)
++    (transpose : P.2.2 = M.toContinuousLinearMap.flip)
++    (row : S →L[ℝ] V) (onto : Surjective row)
++    (frame : V →L[ℝ] Y)
++    (range : ∀ v : Y, P.1 v = 0 ↔ v ∈ frame.range)
++    (read : ∀ d : V, ∀ t : S, P.2.1 (frame d) t = inner ℝ d (row t))
++    (f : F) :
++    fundedTailResponse I P f = frame ((InnerProductSpace.toDual ℝ V).symm
++      ((-1/2:ℝ) • (I f).comp (metricRowRightInverse M row))) := by
++  let rhs : Duals := (0,0,(-1/2:ℝ) • I f)
++  let sol := (fundedTailSystem P).inverse rhs
++  let v := sol.1
++  let u := sol.2.1
++  let t := sol.2.2
++  let R := metricRowRightInverse M row
++  have eq : fundedTailSystem P (v,u,t) = rhs := inv.self_apply_inverse rhs
++  have balance : P.1.flip u + P.2.1.flip t = 0 := congrArg Prod.fst eq
++  have normal : P.1 v = 0 := congrArg (fun w : Duals ↦ w.2.1) eq
++  have force : P.2.1 v + P.2.2 t = (-1/2:ℝ) • I f := congrArg (fun w : Duals ↦ w.2.2) eq
++  have kernel : t ∈ row.ker := by
++    have perp : P.1 (frame (row t)) = 0 :=
++      (range _).mpr ⟨row t,rfl⟩
++    have diag : P.1 (frame (row t)) u + P.2.1 (frame (row t)) t = 0 :=
++      congrArg (fun φ : StrongDual ℝ Y ↦ φ (frame (row t))) balance
++    rw [perp,ContinuousLinearMap.zero_apply,zero_add,read] at diag
++    change row t = 0
++    by_contra ne
++    exact (ne_of_gt (real_inner_self_pos.mpr ne)) diag
++  obtain ⟨d,hd⟩ := (range v).mp normal
++  change frame d = v at hd
++  have right : ∀ w, row (R w) = w := metricRowRightInverse_rightInverse M pos row onto
++  have recover : InnerProductSpace.toDual ℝ V d = (-1/2:ℝ) • (I f).comp R := by
++    apply ContinuousLinearMap.ext
++    intro w
++    have orth : M (R w) t = 0 := by
++      have h := metricKernelProjection_orthogonal M row (R w) t kernel
++      change M (R w - (R w - R (row (R w)))) t = 0 at h
++      rw [sub_sub_cancel,right] at h
++      exact h
++    have test : P.2.1 v (R w) + P.2.2 t (R w) = (-1/2:ℝ)*I f (R w) :=
++      congrArg (fun φ : StrongDual ℝ S ↦ φ (R w)) force
++    rw [← hd,read,right,transpose] at test
++    change inner ℝ d w + M (R w) t = _ at test
++    rw [orth,add_zero] at test
++    exact test
++  change v = frame ((InnerProductSpace.toDual ℝ V).symm ((-1/2:ℝ) • (I f).comp R))
++  rw [← recover,LinearIsometryEquiv.symm_apply_apply]
++  exact hd.symm
++
++#print axioms fundedTailResponse_apply
++end FundedTailResponse
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailGeometry.lean b/CriticalEmbedding/Feedback/FundedTailGeometry.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailGeometry.lean
+@@ -0,0 +1,156 @@
++import CriticalEmbedding.Feedback.FundedTailResponse
++import CriticalEmbedding.Feedback.FundedMetricPull
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailGeometry
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailGFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailGFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Slot" => (Fin n × Fin n)
++
++local notation "Hess" => (X →L[ℝ] X →L[ℝ] Y)
++
++/-- Both varying readings are fixed continuous linear images of the
++first two derivative arrays. In particular the second reading uses
++the raw Hessian, without differentiating a normal projection. -/
++def fundedTailTangent : (X →L[ℝ] Y) →L[ℝ] (Y →L[ℝ] StrongDual ℝ X) :=
++  (ContinuousLinearMap.flipₗᵢ ℝ X Y ℝ).toContinuousLinearEquiv.toContinuousLinearMap.comp
++    ((ContinuousLinearMap.compL ℝ X Y (StrongDual ℝ Y)) (innerSL ℝ (E:=Y)))
++
++def fundedTailHessian (μ : ℝ) (j : S ≃ₗ[ℝ] SymmetricSquare X) :
++    Hess →L[ℝ] (Y →L[ℝ] StrongDual ℝ S) :=
++  let read : StrongDual ℝ Y →L[ℝ] Hess →L[ℝ] Form :=
++    (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (StrongDual ℝ X)).comp
++      (ContinuousLinearMap.compL ℝ X Y ℝ)
++  let pair := (read.comp (innerSL ℝ (E:=Y))).flip
++  ((ContinuousLinearMap.compL ℝ Y Form (StrongDual ℝ S))
++    (integerFeedbackStressRead j)).comp (μ⁻¹ • pair)
++
++def fundedTailGeometry (μ : ℝ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (G : X → Y) (M₀ : X → S ≃L[ℝ] StrongDual ℝ S) (z : X) : FundedTailInputs Y X S :=
++  (fundedTailTangent (fderiv ℝ G z), fundedTailHessian μ j (fderiv ℝ (fderiv ℝ G) z),
++    (M₀ z).toContinuousLinearMap.flip)
++
++theorem fundedTailGeometry_tangent (μ : ℝ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (G : X → Y) (M₀ : X → S ≃L[ℝ] StrongDual ℝ S) (z u : X) :
++    (fundedTailGeometry μ j G M₀ z).1.flip u = innerSL ℝ (fderiv ℝ G z u) := rfl
++
++section Read
++variable {F : M → Y} {e : OpenPartialHomeomorph M X} {μ : ℝ}
++local notation "Fc" => (F ∘ (e.symm : X → M))
++
++theorem fundedTailGeometry_range (N : NormalMeanChart S q F e μ)
++    {z : X} (hz : z ∈ N.domain) (dim : q+n = criticalDim n)
++    (imm : Injective (fderiv ℝ Fc z)) (v : Y) :
++    (fundedTailGeometry μ N.stress Fc N.metric z).1 v = 0 ↔ v ∈ (N.frame z).range := by
++  rw [N.funded_frame_range hz dim imm]
++  constructor
++  · intro zero y hy
++    obtain ⟨u,rfl⟩ := hy
++    exact congrArg (fun φ : StrongDual ℝ X ↦ φ u) zero
++  · intro normal
++    apply ContinuousLinearMap.ext
++    intro u
++    exact normal _ ⟨u,rfl⟩
++
++theorem fundedTailGeometry_read (N : NormalMeanChart S q F e μ)
++    {z : X} (hz : z ∈ N.domain) (sm : ContDiffAt ℝ ∞ Fc z) (d : V) (t : S) :
++    (fundedTailGeometry μ N.stress Fc N.metric z).2.1 (N.frame z d) t =
++      inner ℝ d (N.row z t) := by
++  let w := N.frame z d
++  let H := fderiv ℝ (fderiv ℝ Fc) z
++  let K := firstJetNormal (fderiv ℝ Fc z)
++  let R : Form := ((ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (StrongDual ℝ X))
++    ((ContinuousLinearMap.compL ℝ X Y ℝ) (innerSL ℝ w))) H
++  have same : integerFeedbackStressRead N.stress (μ⁻¹ • R) =
++      (InnerProductSpace.toDual ℝ V d).comp (N.row z) := by
++    apply N.nativeSlotMap_injective
++    funext i
++    let u := nativeSlotBasis n i.1
++    let v := nativeSlotBasis n i.2
++    change integerFeedbackStressRead N.stress (μ⁻¹ • R)
++      (N.stress.symm (symmetricSquareProduct X u v)) =
++      inner ℝ d (N.row z (N.stress.symm (symmetricSquareProduct X u v)))
++    rw [integerFeedbackStressRead_product,N.shape z hz u v,
++      real_inner_smul_right,(N.frame z).adjoint_inner_right]
++    have symm : H v u = H u v := (sm.isSymmSndFDerivAt (by simp)).eq v u
++    have contact : inner ℝ w (H u v) = inner ℝ w (K.starProjection (H u v)) := by
++      have orth : inner ℝ (H u v - K.starProjection (H u v)) w = 0 :=
++        Submodule.starProjection_inner_eq_zero _ _ (N.normal z hz d)
++      rw [inner_sub_left,sub_eq_zero] at orth
++      exact (real_inner_comm _ _).trans (orth.trans (real_inner_comm _ _))
++    change (μ⁻¹ * inner ℝ w (H u v) + μ⁻¹ * inner ℝ w (H v u)) / 2 =
++      μ⁻¹ * inner ℝ w (K.starProjection (H u v))
++    rw [symm,contact]
++    ring
++  exact congrArg (fun φ : StrongDual ℝ S ↦ φ t) same
++
++end Read
++
++/-- The genuine operator on the whole space of forms is the response
++of the linear block system. Neither coordinates nor frame are transferred
++to another point in this identity. -/
++theorem fundedMetricOne_tail_response (site : Site) (g : MetricG) (i : idx)
++    (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    (dim : q+n = criticalDim n)
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    {z : X} (hz : z ∈ N.domain) :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let C := fundedMetricChart site g i N
++    let P := fundedTailGeometry site.slope N.stress G C.metric z
++    (fundedTailSystem P).IsInvertible →
++    fundedMetricOne site g i N z = fundedTailResponse (integerFeedbackStressRead N.stress) P := by
++  intro G C P inv
++  let D := NormalMeanChart.fundedDivided site i C
++  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
++    (show ContDiff ℝ ∞ (fun w : Y ↦ (site.scale:ℝ)⁻¹ • w) from
++      contDiff_id.const_smul ((site.scale:ℝ)⁻¹)).contMDiff.comp site.smooth
++  have chart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
++  have sm : ContDiffAt ℝ ∞ G z :=
++    ((smooth _).comp z (contMDiffAt_symm_of_mem_maximalAtlas chart (N.inside hz))).contDiffAt
++  have inj := funded_divided_chart_injective site imm i z (N.inside hz)
++  apply ContinuousLinearMap.ext
++  intro f
++  exact (fundedTailResponse_apply (integerFeedbackStressRead N.stress) P inv
++    (D.metric z) (D.positive z hz) rfl (D.row z) (D.onto z hz) (D.frame z)
++    (fundedTailGeometry_range D hz dim inj) (fundedTailGeometry_read D hz sm) f).symm
++
++#print axioms fundedTailGeometry_range
++#print axioms fundedTailGeometry_read
++#print axioms fundedMetricOne_tail_response
++end FundedTailGeometry
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailLower.lean b/CriticalEmbedding/Feedback/FundedTailLower.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailLower.lean
+@@ -0,0 +1,154 @@
++import CriticalEmbedding.Feedback.FundedTailGeometry
++import CriticalEmbedding.Feedback.FundedTailMetric
++import CriticalEmbedding.Feedback.FundedNormalTangent
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailLower
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailLowerFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailLowerFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++/-- Test the Hessian on any right inverse of the row. The frame need
++not be isometric and the right inverse may have been bought for a
++different positive stress metric. -/
++theorem fundedTailGeometry_kernel
++    {F : M → Y} {e : OpenPartialHomeomorph M X} {μ B : ℝ}
++    (N : NormalMeanChart S q F e μ) {z : X} (hz : z ∈ N.domain)
++    (dim : q+n = criticalDim n)
++    (imm : Injective (fderiv ℝ (F ∘ (e.symm : X → M)) z))
++    (sm : ContDiffAt ℝ ∞ (F ∘ (e.symm : X → M)) z)
++    (frame : ‖N.frame z‖ ≤ 1) (R : V →L[ℝ] S)
++    (right : RightInverse R (N.row z)) (price : ‖R‖ ≤ B) :
++    let P := fundedTailGeometry μ N.stress (F ∘ (e.symm : X → M)) N.metric z
++    ∀ v : Y, P.1 v = 0 → ‖v‖ ≤ B * ‖P.2.1 v‖ := by
++  intro P v zero
++  obtain ⟨d,hd⟩ := (fundedTailGeometry_range N hz dim imm v).mp zero
++  change N.frame z d = v at hd
++  subst v
++  have same : (P.2.1 (N.frame z d)).comp R = innerSL ℝ d := by
++    apply ContinuousLinearMap.ext
++    intro w
++    rw [ContinuousLinearMap.comp_apply]
++    exact (fundedTailGeometry_read N hz sm d (R w)).trans
++      (congrArg (fun t : V ↦ inner ℝ d t) (right w))
++  calc
++    ‖N.frame z d‖ ≤ ‖d‖ :=
++      ((N.frame z).le_opNorm d).trans (mul_le_of_le_one_left (norm_nonneg _) frame)
++    _ = ‖innerSL ℝ d‖ := (innerSL_apply_norm ℝ d).symm
++    _ = ‖(P.2.1 (N.frame z d)).comp R‖ := congrArg norm same.symm
++    _ ≤ ‖P.2.1 (N.frame z d)‖ * B :=
++      ((P.2.1 (N.frame z d)).opNorm_comp_le R).trans
++        (mul_le_mul_of_nonneg_left price (norm_nonneg _))
++    _ = B * ‖P.2.1 (N.frame z d)‖ := mul_comm _ _
++
++/-- The two input lower bounds share one price. The metric used in
++the system is the physical metric. The inverse price comes from the
++original selected room, before this change of metric. -/
++theorem FundedStableRoom.tail_lower
++    {site : Site} {g : MetricG} {j : S ≃ₗ[ℝ] SymmetricSquare X} {B α : ℝ}
++    {i : idx} {N : NormalMeanChart S q site.reference (site.chart i) site.σ}
++    (room : FundedStableRoom site g j B i N)
++    (dim : q+n = criticalDim n) (ha : 0 < α)
++    (lower : ∀ z ∈ site.obs i, ∀ u, α * ‖u‖ ≤
++      ‖fderiv ℝ (site.G ∘ ((site.chart i).symm : X → M)) z u‖) :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let C := fundedMetricChart site g i N
++    let P := fundedTailGeometry site.slope N.stress G C.metric
++    (∀ z ∈ N.support, ∀ u : X, ‖u‖ ≤ max α⁻¹ B * ‖(P z).1.flip u‖) ∧
++    (∀ z ∈ N.support, ∀ v : Y, (P z).1 v = 0 → ‖v‖ ≤ max α⁻¹ B * ‖(P z).2.1 v‖) := by
++  intro G C P
++  have slope (z : X) (hz : z ∈ N.support) (u : X) :
++      ‖u‖ ≤ α⁻¹ * ‖fderiv ℝ G z u‖ :=
++    (le_inv_mul_iff₀ ha).mpr (lower z (room.1 hz) u)
++  constructor
++  · intro z hz u
++    have eq : (P z).1.flip u = innerSL ℝ (fderiv ℝ G z u) :=
++      fundedTailGeometry_tangent site.slope N.stress G C.metric z u
++    rw [eq,innerSL_apply_norm]
++    exact (slope z hz u).trans
++      (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
++  intro z hz v zero
++  have live := N.buffered hz
++  have inj : Injective (fderiv ℝ G z) := by
++    apply (injective_iff_map_eq_zero (fderiv ℝ G z)).2
++    intro u hu
++    have h := slope z hz u
++    rw [hu,norm_zero,mul_zero] at h
++    exact norm_le_zero_iff.mp h
++  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
++    (show ContDiff ℝ ∞ (fun w : Y ↦ (site.scale:ℝ)⁻¹ • w) from
++      contDiff_id.const_smul ((site.scale:ℝ)⁻¹)).contMDiff.comp site.smooth
++  have chart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
++  have sm : ContDiffAt ℝ ∞ G z :=
++    ((smooth _).comp z (contMDiffAt_symm_of_mem_maximalAtlas chart (N.inside live))).contDiffAt
++  let D := NormalMeanChart.fundedDivided site i C
++  have right := metricRowRightInverse_rightInverse (N.metric z) (N.positive z live)
++    (N.row z) (N.onto z live)
++  obtain ⟨frame,price⟩ := room.2.1 z live
++  exact fundedTailGeometry_kernel D live dim inj sm frame
++    (metricRowRightInverse (N.metric z) (N.row z)) right
++    (price.trans (le_max_right _ _)) v zero
++
++/-- Read the slope lower bound from the same correction-order receipt
++already used at the reached state. -/
++theorem PhysicalCorrectionOrderAt.funded_tail_lower
++    {ag : BufferedScalarAtlas idx n M} (blocks : PhysicalTransferBlocks ag)
++    {g : Reference.Draft.Metric n M} {F : M → Y} (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
++    {μ L α guard : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
++    {center : idx → X} {s : {v : ℝ // 0 < v}} (hs : (s:ℝ) ≤ 1)
++    {r order : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
++    (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag (ℕ ⊕ ℕ))
++    (source : PhysicalCorrectionOrderAt ag center s blocks.block g F μ L α guard r order p)
++    (dim : q+n = criticalDim n) (ha : 0 < α) :
++    let site := reachedMixedPhysicalSite ag blocks center s hs g F smooth μ hμ hμ₁ r sampling p windows
++    ∀ (i : idx) (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++      {j : S ≃ₗ[ℝ] SymmetricSquare X} {B : ℝ},
++    FundedStableRoom site g j B i N →
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let C := fundedMetricChart site g i N
++    let P := fundedTailGeometry site.slope N.stress G C.metric
++    (∀ z ∈ N.support, ∀ u : X, ‖u‖ ≤ max α⁻¹ B * ‖(P z).1.flip u‖) ∧
++    (∀ z ∈ N.support, ∀ v : Y, (P z).1 v = 0 → ‖v‖ ≤ max α⁻¹ B * ‖(P z).2.1 v‖) := by
++  intro site i N j B room
++  exact room.tail_lower dim ha (fun z hz ↦
++    (source.funded_native_tangent_data blocks smooth hμ hμ₁ hs sampling windows i z hz).1)
++
++#print axioms fundedTailGeometry_kernel
++#print axioms FundedStableRoom.tail_lower
++#print axioms PhysicalCorrectionOrderAt.funded_tail_lower
++
++end FundedTailLower
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailMetric.lean b/CriticalEmbedding/Feedback/FundedTailMetric.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailMetric.lean
+@@ -0,0 +1,90 @@
++import CriticalEmbedding.Feedback.FundedMetricProjection
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailMetric
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailMetricFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailMetricFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++/-- The owner metric and its coercivity are read from the original
++compact menu at the same sampled points for every attained installation. -/
++theorem exists_funded_tail_metric_price
++    (ag : BufferedScalarAtlas idx n M) (g : MetricG) (j : S ≃ₗ[ℝ] SymmetricSquare X) (d : ℕ) :
++    ∃ Mmetric : ℝ, 0 ≤ Mmetric ∧ ∃ c : ℝ, 0 < c ∧
++      ∀ site : Site, site.atlas = ag →
++      ∀ (i : idx) (N : NormalMeanChart S q site.reference (site.chart i) site.σ),
++      N.stress = j → N.support ⊆ site.obs i →
++      ∀ ell : {v : ℝ // 0 < v}, (ell:ℝ) ≤ 1 →
++      let C := fundedMetricChart site g i N
++      ForcingJet d ell N.domain N.support (fun y ↦ (C.metric y).toContinuousLinearMap) Mmetric ∧
++      ∀ z ∈ N.support, ∀ w : S, c * ‖w‖^2 ≤ C.metric z w w := by
++  let menu := BufferedScalarAtlas.actualChartStressMetricMenu ag g (fun _ ↦ j)
++  obtain ⟨Mmetric,hM,c,hc,buy⟩ := exists_compact_metric_menu_pullback_price d
++    menu.1.domain menu.1.samples menu.1.openDomain menu.1.compact menu.1.inside
++    menu.1.metric menu.1.smooth menu.1.positive
++  refine ⟨Mmetric,hM,c,hc,?_⟩
++  intro site same i N stress seen ell unit C
++  let aff := fun y : X ↦ site.center i + (site.scale:ℝ) • y
++  have wide : (ell:ℝ)*(site.scale:ℝ) ≤ 1 :=
++    (mul_le_of_le_one_left site.scale.2.le unit).trans site.smallScale
++  have valid : MapsTo aff N.domain (menu.1.domain i) := by
++    rw [menu.2.1]
++    change MapsTo aff N.domain (ag.chart i).target
++    rw [← same]
++    exact fun _ hy ↦ N.inside hy
++  have sample : MapsTo aff N.support (menu.1.samples i) := by
++    rw [menu.2.2.1]
++    change MapsTo aff N.support (tsupport (ag.cutoff i))
++    rw [← same]
++    intro y hy
++    have obs := seen hy
++    change y ∈ tsupport (nativeOuterCutoff (site.atlas.cutoff i) (site.center i) site.scale) at obs
++    rw [nativeOuterCutoff_tsupport] at obs
++    exact obs
++  have chosen : EqOn (fun y ↦ (C.metric y).toContinuousLinearMap)
++      (fun y ↦ (menu.1.metric i (aff y)).toContinuousLinearMap) N.domain := by
++    intro y _
++    change ((BufferedScalarAtlas.actualChartStressMetricMenu site.atlas g
++      (fun _ ↦ N.stress)).1.metric i (aff y)).toContinuousLinearMap = _
++    rw [stress,same] <;> rfl
++  obtain ⟨jet,_,coercive⟩ := buy i (site.center i) site.scale ell N.domain N.support C.metric
++    wide N.openDomain N.buffered valid sample chosen
++  exact ⟨jet,coercive⟩
++
++#print axioms exists_funded_tail_metric_price
++
++end FundedTailMetric
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailInputsJet.lean b/CriticalEmbedding/Feedback/FundedTailInputsJet.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailInputsJet.lean
+@@ -0,0 +1,126 @@
++import CriticalEmbedding.Feedback.FundedTailGeometry
++import CriticalEmbedding.Feedback.FundedTailMetric
++import CriticalEmbedding.Feedback.FundedTailSystemInverse
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailInputsJet
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailIJFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailIJFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Pos" => {v : ℝ // 0 < v}
++local notation "Op" => (X →L[ℝ] Y)
++local notation "Hess" => (X →L[ℝ] X →L[ℝ] Y)
++local notation "Inputs" => FundedTailInputs Y X S
++local notation "Tangent" => (Y →L[ℝ] StrongDual ℝ X)
++local notation "Shape" => (Y →L[ℝ] StrongDual ℝ S)
++local notation "MetricOp" => (S →L[ℝ] StrongDual ℝ S)
++
++/-- A single estimate for the triple, by adding three fixed linear
++images in the product space. Prices are independent of the sampled set. -/
++theorem exists_funded_tail_inputs_price
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ L M₀ : ℝ) (d : ℕ) :
++    ∃ D : ℝ, 0 ≤ D ∧ ∀ (ell : Pos) (U Z : Set X) (G : X → Y)
++      (H : X → S ≃L[ℝ] StrongDual ℝ S),
++      IsOpen U → Z ⊆ U →
++      ForcingJet d ell U Z (fderiv ℝ G) L →
++      ForcingJet d ell U Z (fderiv ℝ (fderiv ℝ G)) L →
++      ForcingJet d ell U Z (fun x ↦ (H x).toContinuousLinearMap) M₀ →
++      ForcingJet d ell U Z (fundedTailGeometry μ j G H) D := by
++  let A : Op →L[ℝ] Inputs :=
++    (ContinuousLinearMap.inl ℝ Tangent (Shape × MetricOp)).comp fundedTailTangent
++  let post := ContinuousLinearMap.inr ℝ Tangent (Shape × MetricOp)
++  let B : Hess →L[ℝ] Inputs := post.comp
++    ((ContinuousLinearMap.inl ℝ Shape MetricOp).comp (fundedTailHessian μ j))
++  let flip : MetricOp →L[ℝ] MetricOp :=
++    (ContinuousLinearMap.flipₗᵢ ℝ S S ℝ).toContinuousLinearEquiv.toContinuousLinearMap
++  let C : MetricOp →L[ℝ] Inputs := post.comp ((ContinuousLinearMap.inr ℝ Shape MetricOp).comp flip)
++  let cost := ‖A‖*L + ‖B‖*L + ‖C‖*M₀
++  refine ⟨max 0 cost,le_max_left _ _,?_⟩
++  intro ell U Z G H op inside first second met
++  have left := ForcingJet.linear op inside A first
++  have mid := ForcingJet.linear op inside B second
++  have right := ForcingJet.linear op inside C met
++  refine (ForcingJet.congr op inside
++    (ForcingJet.add op inside (ForcingJet.add op inside left mid) right) ?_).increase
++      (le_max_right 0 cost)
++  intro x _
++  change (fundedTailTangent (fderiv ℝ G x),fundedTailHessian μ j (fderiv ℝ (fderiv ℝ G) x),
++    (H x).toContinuousLinearMap.flip) =
++    ((fundedTailTangent (fderiv ℝ G x),0,0) : Inputs) +
++    (0,fundedTailHessian μ j (fderiv ℝ (fderiv ℝ G) x),0) +
++    (0,0,(H x).toContinuousLinearMap.flip)
++  simp only [Prod.mk_add_mk,add_zero,zero_add]
++
++theorem ForcingJet.funded_tail_restrict
++    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++    {d : ℕ} {ell : Pos} {U Z U' Z' : Set X} {G : X → V} {L : ℝ}
++    (paid : ForcingJet d ell U Z G L) (domain : U' ⊆ U) (sample : Z' ⊆ Z) :
++    ForcingJet d ell U' Z' G L :=
++  ⟨paid.smooth.mono domain,paid.budget.1.mono domain,paid.budget.2.1,
++    fun k hk x hx ↦ paid.budget.2.2 k hk x (sample hx)⟩
++
++/-- The normalized Hessian, not the owner coefficients, bears the
++installation slope. The third input is the transpose of the selected
++physical metric. -/
++theorem exists_funded_tail_system_inputs (ag : BufferedScalarAtlas idx n M)
++    (g : MetricG) (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ L : ℝ) (d : ℕ) :
++    ∃ D : ℝ, 0 ≤ D ∧ ∃ c : ℝ, 0 < c ∧
++    ∀ site : Site, site.atlas = ag → site.slope = μ →
++      ∀ (i : idx) (N : NormalMeanChart S q site.reference (site.chart i) site.σ),
++      N.stress = j → N.support ⊆ site.obs i → ∀ ell : Pos, (ell:ℝ) ≤ 1 →
++      let G := site.G ∘ ((site.chart i).symm : X → M)
++      let C := fundedMetricChart site g i N
++      let P := fundedTailGeometry site.slope N.stress G C.metric
++      ForcingJet d ell (site.chart i).target (site.obs i) (fderiv ℝ G) L →
++      ForcingJet d ell (site.chart i).target (site.obs i) (fderiv ℝ (fderiv ℝ G)) L →
++      ForcingJet d ell N.domain N.support P D ∧
++      ∀ x ∈ N.support, ∀ t : S, c*‖t‖^2 ≤ (P x).2.2 t t := by
++  obtain ⟨M₀,_,c,hc,buy⟩ := exists_funded_tail_metric_price (q:=q) ag g j d
++  obtain ⟨D,hd,combine⟩ := exists_funded_tail_inputs_price j μ L M₀ d
++  refine ⟨D,hd,c,hc,?_⟩
++  intro site eq slope i N stress seen ell unit G C P first second
++  obtain ⟨met,positive⟩ := buy site eq i N stress seen ell unit
++  refine ⟨?_,positive⟩
++  dsimp only [P]
++  rw [slope,stress]
++  exact combine ell N.domain N.support G C.metric N.openDomain N.buffered
++    (first.funded_tail_restrict N.inside seen) (second.funded_tail_restrict N.inside seen) met
++
++#print axioms exists_funded_tail_inputs_price
++#print axioms exists_funded_tail_system_inputs
++end FundedTailInputsJet
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailRoom.lean b/CriticalEmbedding/Feedback/FundedTailRoom.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailRoom.lean
+@@ -0,0 +1,145 @@
++import CriticalEmbedding.Feedback.FundedTailInputsJet
++import CriticalEmbedding.Feedback.FundedTailLower
++import CriticalEmbedding.Feedback.FundedTailJets
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailRoom
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailRoomFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailRoomFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Pos" => {v : ℝ // 0 < v}
++
++/-- The observation and inverse prices are those of the original room,
++even if the domain was later restricted to install the physical metric.
++Only support and stress equality are needed to transfer the lower bounds. -/
++theorem exists_funded_tail_room_response (ag : BufferedScalarAtlas idx n M)
++    (g : MetricG) (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ B L α : ℝ) (ha : 0 < α) (d : ℕ) :
++    ∃ K : ℝ, 0 ≤ K ∧ ∀ site : Site, site.atlas = ag → site.slope = μ →
++      q+n = criticalDim n →
++      (∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x)) →
++      ∀ (i : idx) (N D₀ : NormalMeanChart S q site.reference (site.chart i) site.σ),
++      N.stress = j → FundedStableRoom site g j B i N →
++      D₀.support = N.support → D₀.stress = N.stress →
++      ∀ ell : Pos, (ell:ℝ) ≤ 1 →
++      let G := site.G ∘ ((site.chart i).symm : X → M)
++      (∀ z ∈ site.obs i, ∀ u, α * ‖u‖ ≤ ‖fderiv ℝ G z u‖) →
++      ForcingJet d ell (site.chart i).target (site.obs i) (fderiv ℝ G) L →
++      ForcingJet d ell (site.chart i).target (site.obs i) (fderiv ℝ (fderiv ℝ G)) L →
++      ∃ O : Set X, IsOpen O ∧ D₀.support ⊆ O ∧ O ⊆ D₀.domain ∧
++        ForcingJet d ell O D₀.support (fundedMetricOne site g i D₀) K := by
++  obtain ⟨D,_,c,hc,input⟩ := exists_funded_tail_system_inputs (q:=q) ag g j μ L d
++  obtain ⟨C,hC,buy⟩ := exists_fundedTailSystem_inverse_price (n:=n) (Y:=Y) (X:=X)
++    (S:=S) d D (max α⁻¹ B) c hc
++  let out := fundedTailResponseMap (Y:=Y) (X:=X) (integerFeedbackStressRead j)
++  refine ⟨‖out‖ * C,mul_nonneg (norm_nonneg _) hC,?_⟩
++  intro site atlas slope dim imm i N D₀ stress room supp read ell unit G lower first second
++  let A := fundedMetricChart site g i D₀
++  let P := fundedTailGeometry site.slope D₀.stress G A.metric
++  have chosen : D₀.stress = j := read.trans stress
++  have covered : D₀.support ⊆ site.obs i := by rw [supp]; exact room.1
++  obtain ⟨jet,pos⟩ := input site atlas slope i D₀ chosen covered ell unit first second
++  obtain ⟨tan,core⟩ := room.tail_lower dim ha lower
++  have t₀ : ∀ z ∈ D₀.support, ∀ u : X, ‖u‖ ≤ max α⁻¹ B * ‖(P z).1.flip u‖ := by
++    rw [supp]
++    exact tan
++  have k₀ : ∀ z ∈ D₀.support, ∀ v : Y, (P z).1 v = 0 →
++      ‖v‖ ≤ max α⁻¹ B * ‖(P z).2.1 v‖ := by
++    rw [supp]
++    intro z hz v hv
++    change ‖v‖ ≤ max α⁻¹ B * ‖fundedTailHessian site.slope D₀.stress
++      (fderiv ℝ (fderiv ℝ G) z) v‖
++    rw [read]
++    exact core z hz v hv
++  obtain ⟨O,op,left,right,valid,sold⟩ := buy ell D₀.domain D₀.support P D₀.openDomain
++    D₀.buffered jet t₀ k₀ pos
++  refine ⟨O,op,left,right,ForcingJet.congr op left (ForcingJet.linear op left out sold) ?_⟩
++  intro z hz
++  have same : fundedMetricOne site g i D₀ z =
++      fundedTailResponse (integerFeedbackStressRead D₀.stress) (P z) :=
++    fundedMetricOne_tail_response site g i D₀ dim imm (right hz) (valid z hz)
++  rw [chosen] at same
++  exact same
++
++#print axioms exists_funded_tail_room_response
++
++/-- This price is fixed after installation and before selecting any
++later state, support, observation point or active room. -/
++def fundedTailRoomPrice (q : ℕ) (ag : BufferedScalarAtlas idx n M) (g : MetricG)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ B L α : ℝ) (ha : 0 < α) (d : ℕ) : ℝ :=
++  (exists_funded_tail_room_response (q:=q) ag g j μ B (max L 1) α ha d).choose
++
++theorem fundedTailRoomPrice_nonneg (q : ℕ) (ag : BufferedScalarAtlas idx n M) (g : MetricG)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ B L α : ℝ) (ha : 0 < α) (d : ℕ) :
++    0 ≤ fundedTailRoomPrice q ag g j μ B L α ha d :=
++  (exists_funded_tail_room_response (q:=q) ag g j μ B (max L 1) α ha d).choose_spec.1
++
++theorem PhysicalCorrectionOrderAt.funded_tail_room
++    {ag : BufferedScalarAtlas idx n M} (blocks : PhysicalTransferBlocks ag)
++    {g : Reference.Draft.Metric n M} {F : M → Y} (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
++    {μ L α guard : ℝ} (hm : 0 < μ) (hu : μ ≤ 1) (hg : 0 < guard)
++    {center : idx → X} {s : Pos} (hs : (s:ℝ) ≤ 1)
++    {r order : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
++    (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag (ℕ ⊕ ℕ))
++    (source : PhysicalCorrectionOrderAt ag center s blocks.block g F μ L α guard r order p)
++    (dim : q+n = criticalDim n) (ha : 0 < α)
++    (low : ‖p.low ag center s‖ ≤ guard) (d : ℕ)
++    (entry : p.amplitude ≤ (fundedTailReferenceLimit ag center s hs F smooth
++      (blocks.block r) guard hg d : ℝ)) :
++    let site := reachedMixedPhysicalSite ag blocks center s hs g F smooth μ hm hu r sampling p windows
++    let b := fundedTailWidth p (blocks.block r)
++    ∀ (i : idx) (N D₀ : NormalMeanChart S q site.reference (site.chart i) site.σ)
++      {j : S ≃ₗ[ℝ] SymmetricSquare X} {B : ℝ},
++      N.stress = j → FundedStableRoom site g j B i N →
++      D₀.support = N.support → D₀.stress = N.stress →
++      ∃ O : Set X, IsOpen O ∧ D₀.support ⊆ O ∧ O ⊆ D₀.domain ∧
++        ForcingJet d b O D₀.support (fundedMetricOne site g i D₀)
++          (fundedTailRoomPrice q ag g j μ B L α ha d) := by
++  intro site b i N D₀ j B stress room supp read
++  have buy := (exists_funded_tail_room_response (q:=q) ag g j μ B (max L 1) α ha d).choose_spec.2
++  have imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x) := (source.native_source hs).2.1
++  have unit : (b:ℝ) ≤ 1 :=
++    (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le (blocks.block r).ε)
++      p.width_le_one).trans (Real.rpow_le_one p.positive.le p.small.le (blocks.block r).ε_pos.le)
++  obtain ⟨first,second⟩ := source.funded_tail_reference (blocks:=blocks) hs smooth
++    hm hu hg sampling windows low d entry i
++  exact buy site rfl rfl dim imm i N D₀ stress room supp read b unit
++    (fun z hz ↦ (source.funded_native_tangent_data blocks smooth hm hu hs
++      sampling windows i z hz).1) first second
++
++#print axioms PhysicalCorrectionOrderAt.funded_tail_room
++end FundedTailRoom
++end CriticalEmbedding.Convergence
++end
