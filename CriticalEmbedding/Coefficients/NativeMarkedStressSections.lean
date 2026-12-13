@@ -55,6 +55,14 @@ private def fixedTensorPack {M F R : Type*} {E : M → Type*}
     {w : TotalSpace F E × R // U (w.1.proj,w.2) w.1.snd} :=
   ⟨(TotalSpace.mk' F (E := E) k.1 z.val,k.2),z.property⟩
 
+private theorem fixedTensorPack_recover {M F R V H : Type*} {E : M → Type*}
+    (U : ∀ k : M × R, E k.1 → Prop) (k : M × R) (e : V ≃ {v : E k.1 // U k v})
+    (anchor : TotalSpace F E → H) (coord : E k.1 → H) (read : H → V)
+    (eval : ∀ z : E k.1, anchor (TotalSpace.mk' F (E:=E) k.1 z) = coord z)
+    (inv : ∀ z : {v : E k.1 // U k v}, read (coord z.val) = e.symm z) (v : V) :
+    read (anchor (fixedTensorPack U k (e v)).val.1) = v :=
+  (congrArg read (eval (e v).val)).trans ((inv (e v)).trans (e.symm_apply_apply v))
+
 private theorem fixedTensorPack_decode {M F R V : Type*} {E : M → Type*}
     (U : ∀ k : M × R, E k.1 → Prop)
     (k : M × R) (e : V ≃ {v : E k.1 // U k v})
@@ -299,17 +307,16 @@ private theorem MaterialKernelPatch.originalStressMarkMap_recover
     (w : Admitted q × Coords q a ha imm) :
     P.originalStressRecovery b q a ha imm w.1.val
       (P.originalStressAnchor (P.originalStressMarkMap b q a ha imm w).val.1) = w.2 := by
-  let x := w.1.val
-  let hs := P.within_support (materialRawDecode (n := n) q,x) w.1.property
-  let e := P.markTensorEquiv b q a ha q x w.1.property imm
-  have chart : P.originalStressAnchor (P.originalStressMarkMap b q a ha imm w).val.1 =
-      P.originalStressChart b q a ha imm x w.2 :=
-    (P.originalStressAnchor_apply x hs (e w.2).val).trans
-      (P.originalStressChart_realizes b q a ha imm x w.1.property w.2)
-  exact (congrArg (P.originalStressRecovery b q a ha imm x) chart).trans
-    (ProbeRetraction.retract_left (NativeNormalCoefficients.coordinatePairing StressModel)
-      NativeNormalCoefficients.coordinatePairing_pos (P.originalStressChart b q a ha imm x)
-      (P.originalStressChart_injective b q a ha imm x w.1.property) w.2)
+  exact fixedTensorPack_recover (F:=SF) (E:=fun u : M => Old u)
+    (R:=Angles × Icc lo hi) (V:=Coords q a ha imm) (H:=StressModel)
+    (fun k v => v ∈ NativeKer radius B (materialRawDecode (n := n) q) k)
+    (NativeAt w.1.val) (P.markTensorEquiv b q a ha q w.1.val w.1.property imm)
+    P.originalStressAnchor
+    (P.ambient w.1.val (P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property))
+    (P.originalStressRecovery b q a ha imm w.1.val)
+    (P.originalStressAnchor_apply w.1.val
+      (P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property))
+    (fun Q => P.originalStressRecovery_read b q a ha imm w.1.val w.1.property Q) w.2
 
 set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.originalStressMarkMap_decode
