@@ -291,25 +291,34 @@ private def normalRoomVertexLaw :=
 set_option backward.isDefEq.respectTransparency true in
 theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     normalVertexAt (X := TopCat.of Lift) (P := TopCat.of remaining)
-      deckFull trueGood (carrier i) cDim point₀ prim (nr i) (entry i) σ :=
+      deckFull trueGood (carrier i) cDim (fun x => foot x) prim (nr i)
+      (normalCarrierOperator (X := TopCat.of Lift) (P := TopCat.of remaining)
+        deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct) σ :=
   normalRoomVertexLaw (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i σ
 
 end
 
-local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames H S
+local notation "entry" => (fun j : Idx =>
+  normalCarrierOperator (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull trueGood (carrier j) cDim
+    (fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H j) (χ j)
+    (normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H S j))
 
 local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H
 
 section
-attribute [local irreducible] fullRoomOperator
+
 
 theorem fullRoom_calibrated :
     CostalkFlagProducts.Calibrated deckFull trueGood foot cDim prim carrier nr entry :=
   normalCalibrateVertices (X := TopCat.of Lift) (P := TopCat.of remaining) (I := Idx)
-    deckFull trueGood foot cDim prim carrier nr entry
+    deckFull trueGood foot cDim prim carrier nr
+    entry
     (normalRoomVertexLaw (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S)
 
