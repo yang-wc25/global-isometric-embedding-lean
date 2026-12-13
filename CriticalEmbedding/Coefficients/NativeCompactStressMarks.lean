@@ -208,6 +208,37 @@ private structure CompactChartRead {V K H : Type*} (frame : V ≃ K)
     (coord : K → H) (chart : V → H) : Prop where
   value : ∀ v, coord (frame v) = chart v
 
+/- Read the mark, tensor and fixed chart from one equality of pairs.
+The concrete pack is private to NativeMarkedStressSections. -/
+private structure CompactDisplay {X V M R F H : Type*} {E : M → Type*}
+    {Q : TotalSpace F E × R → Prop} (pack : X × V → Subtype Q)
+    (place : X → M × R) (tensor : ∀ x, V → E (place x).1)
+    (anchor : TotalSpace F E → H) (chart : X → V → H) : Prop where
+  foot : ∀ w, ((pack w).val.1.proj,(pack w).val.2) = place w.1
+  value : ∀ w, anchor (pack w).val.1 = chart w.1 w.2
+  first : ∀ x v, (pack (x,v)).val.1 = TotalSpace.mk' F (E:=E) (place x).1 (tensor x v)
+
+private theorem compactDisplay_of_frame {X V M R F H : Type*} {E : M → Type*}
+    {Q : TotalSpace F E × R → Prop} (pack : X × V → Subtype Q)
+    (place : X → M × R) {K : X → Type*} (frame : ∀ x, V ≃ K x)
+    (project : ∀ x, K x → E (place x).1)
+    (anchor : TotalSpace F E → H) (coord : ∀ x, E (place x).1 → H)
+    (chart : X → V → H)
+    (same : ∀ x v, (pack (x,v)).val =
+      (TotalSpace.mk' F (E:=E) (place x).1 (project x (frame x v)),(place x).2))
+    (eval : ∀ x z, anchor (TotalSpace.mk' F (E:=E) (place x).1 z) = coord x z)
+    (law : ∀ x, CompactChartRead (frame x) (fun z => coord x (project x z)) (chart x)) :
+    CompactDisplay pack place (fun x v => project x (frame x v)) anchor chart := by
+  have first (x : X) (v : V) : (pack (x,v)).val.1 =
+      TotalSpace.mk' F (E:=E) (place x).1 (project x (frame x v)) :=
+    congrArg Prod.fst (same x v)
+  refine ⟨?_,?_,first⟩
+  · rintro ⟨x,v⟩
+    exact congrArg (fun y : TotalSpace F E × R => (y.1.proj,y.2)) (same x v)
+  · rintro ⟨x,v⟩
+    exact (congrArg anchor (first x v)).trans
+      ((eval x (project x (frame x v))).trans ((law x).value v))
+
 private theorem compactChartRead_linear {V A B K H : Type*}
     [AddCommMonoid V] [Module ℝ V] [AddCommMonoid A] [Module ℝ A]
     [AddCommMonoid B] [Module ℝ B] [AddCommMonoid K] [Module ℝ K]
@@ -249,24 +280,22 @@ private theorem compactFrameLaw_of_chart {V K H Z : Type*}
     simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
     ring
 
-private theorem compactFrameLaw_pack {V M F : Type*} {E : M → Type*}
-    [AddCommGroup V] [Module ℝ V] (p : M) (Q : E p → Prop)
-    (frame : V ≃ {u // Q u}) (tensor : V → TotalSpace F E)
-    (pair : ∀ x, E x → E x → ℝ)
-    (law : CompactFrameLaw frame (fun z => pair p z.val z.val))
-    (same : ∀ v, tensor v = TotalSpace.mk' F (E:=E) p (frame v).val) :
-    let energy := fun v => pair (tensor v).proj (tensor v).snd (tensor v).snd
-    (∀ v, v ≠ 0 → 0 < energy v) ∧ ∀ v (r : ℝ), energy (r • v) = r*r*energy v := by
-  intro energy
-  have value (v : V) : energy v = pair p (frame v).val (frame v).val :=
-    congrArg (fun w : TotalSpace F E => pair w.proj w.snd w.snd) (same v)
-  constructor
-  · intro v h
-    rw [value]
-    exact law.positive v h
-  · intro v r
-    rw [value,value]
-    exact law.scale v r
+/- Transport one scalar function along the tensor equality. Keeping the
+kernel abstract avoids matching its subtype predicate against a second
+expansion of the graph and its compression. -/
+private theorem compactFrameLaw_pack {V K Y : Type*}
+    [AddCommGroup V] [Module ℝ V] (frame : V ≃ K) (metric : K → ℝ)
+    (law : CompactFrameLaw frame metric)
+    (project : K → Y) (tensor : V → Y) (evaluate : Y → ℝ)
+    (same : ∀ v, tensor v = project (frame v))
+    (read : ∀ z, evaluate (project z) = metric z) :
+    (∀ v, v ≠ 0 → 0 < evaluate (tensor v)) ∧
+      ∀ v (r : ℝ), evaluate (tensor (r • v)) = r*r*evaluate (tensor v) := by
+  have value (v : V) : evaluate (tensor v) = metric (frame v) :=
+    (congrArg evaluate (same v)).trans (read (frame v))
+  exact ⟨fun v hv => (law.positive v hv).trans_eq (value v).symm,
+    fun v r => (value (r • v)).trans ((law.scale v r).trans
+      (congrArg (fun t => r*r*t) (value v).symm))⟩
 
 /- Evaluate a continuous section of bilinear forms diagonally on the
 total space. The evaluation identity uses the inverse of the very
@@ -377,6 +406,13 @@ def materialUnitStressMarks (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ 
       (lo := lo) (hi := hi) radius B q) :=
   {y | stressMetricForm g y.val.1.proj y.val.1.snd y.val.1.snd=1}
 
+private def compactDiagonal (v : TotalSpace SF (fun x : M => Old x)) : ℝ :=
+  stressMetricForm g v.proj v.snd v.snd
+
+private theorem compactDiagonal_mk (p : M) (v : Old p) :
+    compactDiagonal g (TotalSpace.mk' SF (E:=fun x : M => Old x) p v) =
+      stressMetricCLM g p v v := rfl
+
 theorem originalStressEnergy_continuous :
     Continuous (fun v : TotalSpace SF (fun x : M => Old x) => stressMetricForm g v.proj v.snd v.snd) := by
   exact continuous_diagonal_bundle (F:=SF) (E:=fun x : M => Old x) (stressMetricCLM g)
@@ -452,25 +488,41 @@ private theorem MaterialKernelPatch.compact_pack_val (q : Parameter) (a : ChartS
   rfl
 
 set_option maxHeartbeats 800000 in
+private theorem MaterialKernelPatch.compact_display (q : Parameter) (a : ChartSpace)
+    (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    CompactDisplay (X:=Admitted q) (V:=Coords q a ha imm) (F:=SF) (E:=fun u : M => Old u)
+      (R:=Torus (n/20) × Icc lo hi) (H:=EuclideanSpace ℝ (Fin (Module.finrank ℝ SF)))
+      (P.originalStressMarkMap b q a ha imm) (fun x => NativeAt x.val)
+      (fun x v => (P.markTensorEquiv b q a ha q x.val x.property imm v).val)
+      P.originalStressAnchor (fun x => P.originalStressChart b q a ha imm x.val) :=
+  compactDisplay_of_frame (X:=Admitted q) (V:=Coords q a ha imm) (F:=SF) (E:=fun u : M => Old u)
+    (R:=Torus (n/20) × Icc lo hi) (H:=EuclideanSpace ℝ (Fin (Module.finrank ℝ SF)))
+    (P.originalStressMarkMap b q a ha imm) (fun x => NativeAt x.val)
+    (K:=fun x => ↥(chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      radius B (materialRawDecode (n:=n) q) (NativeAt x.val)))
+    (fun x => P.markTensorEquiv b q a ha q x.val x.property imm)
+    (fun _ z => z.val) P.originalStressAnchor
+    (fun x => P.ambient x (P.within_support (materialRawDecode (n:=n) q,x.val) x.property))
+    (fun x => P.originalStressChart b q a ha imm x.val)
+    (P.compact_pack_val b q a ha imm)
+    (fun x => P.originalStressAnchor_apply x.val
+      (P.within_support (materialRawDecode (n:=n) q,x.val) x.property))
+    (fun x => P.compact_frame_read b q a ha imm x.val x.property)
+
+set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.compact_pack_foot (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (w : Admitted q × Coords q a ha imm) :
-    MarkOf (P.originalStressMarkMap b q a ha imm w) = NativeAt w.1.val := by
-  rcases w with ⟨x,v⟩
-  rw [P.compact_pack_val b q a ha imm x v] <;> rfl
+    MarkOf (P.originalStressMarkMap b q a ha imm w) = NativeAt w.1.val :=
+  (P.compact_display b q a ha imm).foot w
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.compact_pack_anchor (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (w : Admitted q × Coords q a ha imm) :
     P.originalStressAnchor (P.originalStressMarkMap b q a ha imm w).val.1 =
-      P.originalStressChart b q a ha imm w.1.val w.2 := by
-  rcases w with ⟨x,v⟩
-  rw [P.compact_pack_val b q a ha imm x v]
-  exact (P.originalStressAnchor_apply x.val
-    (P.within_support (materialRawDecode (n:=n) q,x.val) x.property)
-    (P.markTensorEquiv b q a ha q x.val x.property imm v).val).trans
-    ((P.compact_frame_read b q a ha imm x.val x.property).value v)
+      P.originalStressChart b q a ha imm w.1.val w.2 :=
+  (P.compact_display b q a ha imm).value w
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.compact_chart_continuous (q : Parameter) (a : ChartSpace)
@@ -517,18 +569,17 @@ private theorem MaterialKernelPatch.compact_frame_energy
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : Admitted q) :
-    let energy (v : Coords q a ha imm) := (fun y : Physical q =>
-      stressMetricForm g y.val.1.proj y.val.1.snd y.val.1.snd) (P.originalStressMarkMap b q a ha imm (x,v))
+    let energy := fun v => compactDiagonal g (P.originalStressMarkMap b q a ha imm (x,v)).val.1
     (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v :=
-  compactFrameLaw_pack (V:=Coords q a ha imm) (F:=SF) (E:=fun u : M => Old u)
-    (NativeAt x.val).1
-    (fun v => v ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-      radius B (materialRawDecode (n:=n) q) (NativeAt x.val))
+  compactFrameLaw_pack (V:=Coords q a ha imm) (Y:=TotalSpace SF (fun u : M => Old u))
     (P.markTensorEquiv b q a ha q x.val x.property imm)
-    (fun v => (P.originalStressMarkMap b q a ha imm (x,v)).val.1)
-    (fun y v w => stressMetricCLM g y v w)
+    (fun z => stressMetricCLM g (NativeAt x.val).1 z.val z.val)
     (P.compact_frame_energy b g q a ha imm x.val x.property)
-    (fun v => congrArg Prod.fst (P.compact_pack_val b q a ha imm x v))
+    (fun z => TotalSpace.mk' SF (E:=fun u : M => Old u) (NativeAt x.val).1 z.val)
+    (fun v => (P.originalStressMarkMap b q a ha imm (x,v)).val.1)
+    (compactDiagonal g)
+    ((P.compact_display b q a ha imm).first x)
+    (fun z => compactDiagonal_mk g (NativeAt x.val).1 z.val)
 
 set_option maxHeartbeats 900000 in
 /-- Choose one compact piece of the original unit shell above a base
@@ -544,10 +595,11 @@ theorem MaterialKernelPatch.compact_unit_stress_window (q : Parameter) (a : Char
   let U := {x : ChartSpace | (q,x)∈P.rawSource}
   have op : IsOpen U := P.raw_submersion.1.preimage ((continuous_const (y:=q)).prodMk continuous_id)
   have hs := P.original_mark_section a (P.within_support (materialRawDecode (n := n) q,a) ha)
-  let energy (y : Physical q) := stressMetricForm g y.val.1.proj y.val.1.snd y.val.1.snd
+  let energy (y : Physical q) := compactDiagonal g y.val.1
   have ec : Continuous energy :=
     (originalStressEnergy_continuous g).comp (continuous_fst.comp continuous_subtype_val)
-  exact fixed_unit_window_of_section op a ha (fun x : ChartSpace => NativeAt x)
+  exact fixed_unit_window_of_section (T:=ChartSpace) (L:=Marks) (Y:=Physical q)
+    (V:=Coords q a ha imm) (U:=U) op a ha (fun x : ChartSpace => NativeAt x)
     (fun y : Physical q => MarkOf y) hs
     (P.originalStressMarkMap b q a ha imm) (P.originalStressMarkMap_continuous b q a ha imm)
     energy ec (P.unit_tensor_coordinates b g q a ha imm)
