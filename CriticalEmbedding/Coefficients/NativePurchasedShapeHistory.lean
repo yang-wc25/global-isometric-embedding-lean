@@ -27,6 +27,12 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 columns and the terminal jet comparison at their original polar charts. -/
 
 noncomputable section
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4800000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -34,15 +40,18 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -53,6 +62,31 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+open Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.DonorGramJets
+open Installation.PulseStageMetricBudget Installation.FiniteStageMetricBudget Correction.Phase1
+open GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2100) purchasedFormNorm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    SeminormedAddCommGroup (ChartForm X) := inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
+
+private theorem purchasedRawDistance {A X Y : Type*}
+    [PseudoMetricSpace A] [NormedAddCommGroup X] [NormedAddCommGroup Y]
+    (v w : A × X × Y) {r : ℝ} :
+    _root_.dist v w ≤ r ↔ _root_.dist v.1 w.1 ≤ r ∧
+      ‖v.2.1 - w.2.1‖ ≤ r ∧ ‖v.2.2 - w.2.2‖ ≤ r := by
+  change max (_root_.dist v.1 w.1) (max (_root_.dist v.2.1 w.2.1) (_root_.dist v.2.2 w.2.2)) ≤ r ↔ _
+  rw [max_le_iff, max_le_iff, dist_eq_norm v.2.1 w.2.1, dist_eq_norm v.2.2 w.2.2]
+
+private theorem purchasedRowDistanceLt {X : Type*} [NormedAddCommGroup X]
+    {x y : X} {r : ℝ} (h : _root_.dist x y < r) : ‖x-y‖ < r := by
+  rwa [dist_eq_norm x y] at h
+
+private theorem purchasedClosedBall {X : Type*} [NormedAddCommGroup X]
+    (x y : X) {r : ℝ} : x ∈ Metric.closedBall y r ↔ ‖x-y‖ ≤ r := by
+  rw [Metric.mem_closedBall, dist_eq_norm x y]
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -60,213 +94,202 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+open Installation.FiniteInstallationFamily
 
-
-open CategoryTheory
+local notation "Pulse" => Icc (0 : ℝ) 1
+local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 open scoped Manifold
-
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "Label" => Fin (4*n)
-
-attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-
-local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-
-open MeasureTheory
-open scoped MeasureTheory
-attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
-
-local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-
-
 open NativeStress
+private abbrev purchasedRawDecode :
+    (Fin (Module.finrank ℝ Raw) → ℝ) ≃L[ℝ] Raw :=
+  (Module.finBasis ℝ Raw).equivFun.toContinuousLinearEquiv.symm
+
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-
-open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
-local notation "Q" => ((n-2)*(n-1)/2)
 
 variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
-  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
-  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
-  seed orderₚ radius₁ B spray (materialRawDecode q) pulse
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B spray (purchasedRawDecode (n := n) q) pulse
 
 
-variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
-  (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
-  (q : Parameter) (u : M → Amb)
+  (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+  (u : M → ReferenceAmbient n)
 
-local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
-local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
-local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+local notation "innerDebitₚ" => Hdebit ε ratios rp rt strength
+local notation "referenceGraphMapₚ" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "Th" t:arg => Tread B spray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
-variable (place : Placed)
+variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
+  ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
+    (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
 
-local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
-local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+private abbrev purchasedWindowRecipe : Recipe M «D».beforePulse 4 :=
+  ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+      amplitude := fun i => physicalDonorWeight χ
+        (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+        strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => purchasedWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
-local notation "initial" => referenceGraph u physicalHeight s
-local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
-local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
+local notation "initialGraphₚ" => referenceGraph u physicalHeight s
+local notation "historyColumnsₚ" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
+local notation "historyValidₚ" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
 
-
-local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
+local notation "historyRatesₚ" => (fun i : Fin «D».beforePulse => A*ratios i)
 local notation "αp" => (A*rp)
 local notation "αt" => (A*rt)
 local notation "bCount" => «D».beforePulse
-variable (width : Fin «D».beforePulse → Scale) (pulseWidth : Scale)
-local notation "st" => realize (n := n) innerData columns initial width α pulseWidth αp
-variable (doors : ∀ j≤bCount,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
-local notation "rows" => historyDebit (n := n) innerData columns initial width α pulseWidth αp
-local notation "slope" => historySlope α αp
-local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
-local notation "prior" => st bCount
-local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
-local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
-local notation "table" => Th time
-local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
-local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (st j).F)
-local notation "errs" => ActualMetricHistory.stageError moves rows slope
-
-local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-  (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-    place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
-    width α pulseWidth αp doors x))
-local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
-
-local notation "ψ" => originalPaidCopyWeight core copies
-local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
-local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
-local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
-  table lastLift paidPhase paidStrength
-
-open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
-  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
-local notation "paid" => criticalHistoryColumns «D» h₇ columns
-local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
-local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
-  (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+variable (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (pulseWidth : Installation.FiniteInstallationFamily.Scale)
+local notation "historyStageₚ" => realize (n := n) innerData historyColumnsₚ initialGraphₚ width historyRatesₚ pulseWidth αp
+variable (doors : ∀ j≤«D».beforePulse,
+  let recipe₀ :=
+    ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+        amplitude := fun i => physicalDonorWeight χ
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+          strength i.castSucc } : Recipe M «D».beforePulse 4)
+  let cols₀ := actualGraphColumns recipe₀ f u (inventoryHeight «D» height) s
+    place.immersive place.door weak (fun i x _ => (And.left (And.right (And.right (And.right fields)))) i x)
+  let hist₀ := realize (n := n) recipe₀ cols₀ (referenceGraph u (inventoryHeight «D» height) s)
+    width (fun i => A*ratios i) pulseWidth (A*rp)
+  ProjectionDoor (n := n) (hist₀ j).F (hist₀ (j+1)).F)
+local notation "historyCarryₚ" => realize_carries innerData historyColumnsₚ initialGraphₚ width historyRatesₚ pulseWidth αp historyValidₚ doors bCount
+local notation "historyPriorₚ" => historyStageₚ bCount
+local notation "pulseSpeedₚ" => incomingPulseMark innerData historyColumnsₚ initialGraphₚ historyPriorₚ historyValidₚ historyCarryₚ pulseWidth
+local notation "pulseTimeₚ" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (pulseSpeedₚ x))
+local notation "pulseTableₚ" => Th pulseTimeₚ
+local notation "paidColumnsₚ" => criticalHistoryColumns «D» h₇ historyColumnsₚ
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "lastLift" => (fun x : M => LinearIsometry.comp
+  (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
+  (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    place.immersive place.door weak member₄ (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
+    width historyRatesₚ pulseWidth αp doors x))
+local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+variable (rawSmooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.FiniteInstallationFamily.Scale)
+
+local notation "copyWeightsₚ" => originalPaidCopyWeight core copies
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (pulseSpeedₚ x))
+local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» innerDebitₚ z m raw rawSmooth ε copyWeightsₚ
+  pulseTableₚ lastLift paidPhase paidStrength
+
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+  Installation.NativeAccelerationJets Installation.DonorGramJets
+local notation "preterminalMapₚ" => historyMap (n := n) innerData paidColumnsₚ referenceGraphMapₚ width historyRatesₚ pulseWidth αp (bCount+1)
+local notation "Fout" => terminalInstalledMap pulseTableₚ innerDebitₚ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice preterminalMapₚ terminalWidth αt strength
+
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "Cells" => physicalTerminalLabels H₁
-local notation "Ev" => MainPacket.Event Cells (criticalDim n)
-local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "pull" i => ((atlas.chart i).symm : Model → M)
-local notation "chartBill" i => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
-  (terminalDebitChartData H₁ (pull i))
-local notation "startAt" i win fund rad => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
-  (pull i) win fund rad
-local notation "workAt" i win fund rad => withNativeTangentLift
-  (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
-    (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
-    (pre ∘ (pull i)) (startAt i win fund rad))
-
+local notation "Cells" => physicalTerminalLabels innerDebitₚ
+private abbrev purchasedChartPull (i : «ι») : Model → M := (atlas.chart i).symm
+local notation "chartPullₚ" i:arg => purchasedChartPull atlas i
+open Installation.PolarGap Installation.FiniteStageMetricBudget GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
+open scoped NNReal
 variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j)
   (guard : ℝ) (hg : 0<guard)
-local notation "entry" => installedQuarticAmplitude atlas blocks analytic guard hg
+local notation "firstEntryₚ" => installedQuarticAmplitude atlas blocks analytic guard hg
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
-local notation "grade" => (blocks.block 0).grade
-local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry entrySpec.1 entrySpec.2.1
-local notation "Prefix" a => nativePrefixGramError innerData paid physical width α pulseWidth αp (atlas.chart a)
-local notation "receipt" i U charge hist c₀ c₁ held =>
-  ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
-    (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
-    (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := materialRawDecode q)
-    (atlas := atlas) i grade U (fun _ => charge) hist c₀ c₁ held
-
+private abbrev purchasedFirstOrder (b₀ : PhysicalTransferBlocks atlas) : ℕ := (b₀.block 0).grade
+local notation "firstGradeₚ" => purchasedFirstOrder atlas blocks
+local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) firstEntryₚ (entrySpec).1 (entrySpec).2.1
 variable {atlas}
-variable (U : PrefixChartCollars atlas bCount)
-local notation "ord" t => (fun i : Fin bCount => prefixRatio t i.castSucc)
-local notation "pulseR" t => prefixRatio t (Fin.last bCount)
-local notation "termR" τ t => totalRatio τ t
+variable (U : PrefixChartCollars atlas «D».beforePulse)
+local notation "axisRatioₚ" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
+local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
+local notation "termR" τ:arg t:arg => totalRatio τ t
 
-
-local notation "debit" held τ t => Hdebit ε (ord t) (pulseR t) (termR τ t) held
-local notation "recipe" held => innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
-local notation "col" held u p => actualGraphColumns (recipe held) f u physicalHeight s (p).immersive (p).door weak member₄
-local notation "criticalF" u => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Φ" => solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+local notation "debit" held:arg τ:arg t:arg => Hdebit ε (axisRatioₚ t) (pulseR t) (termR τ t) held
+local notation "recipe" held:arg => purchasedWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := held) (weight := weight) (χ := χ)
+local notation "graphColumnsₚ" held:arg v:arg pl:arg => actualGraphColumns (recipe held) f v physicalHeight s (OriginalGraphAt.immersive pl) (OriginalGraphAt.door pl) weak member₄
+local notation "criticalF" v:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph v height s)
+local notation "solvedPhasesₚ" => solvedScalarFamily (CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
-
 
 open Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
 
-variable {qFrame : ℕ} (names : Fin qFrame≃Fin bCount⊕(Unit⊕Fin ((2*n-1)-n)))
+variable {qFrame : ℕ} (names : Fin qFrame≃Fin «D».beforePulse⊕(Unit⊕Fin ((2*n-1)-n)))
 variable (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
-local notation "seedBank" held u pl =>
+local notation "seedBank" held:arg u:arg smoothPl:arg immersivePl:arg doorPl:arg =>
   OriginalPolarSeeds «D» raw z m ρ θ ds χ ε held weight weak fields u height s h₇
-    (pl).smooth hh (pl).immersive (pl).door rooms names
-local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "ballAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
-local notation "initialBall" a => Metric.ball (atlas.chart (rooms.chart a) a)
+    smoothPl hh immersivePl doorPl rooms names
+local notation "donorFractionₚ" => (fun j : Fin bCount => donorFraction χ (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc j))
+local notation "ballAt" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
+local notation "initialBall" a:arg => Metric.ball (atlas.chart (rooms.chart a) a)
   (FundedPolarChartCover.collarRadius (rooms.radius a) 0)
 
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+open CategoryTheory MeasureTheory Correction.Phase1 GlobalEmbedding.Offline
+open scoped MeasureTheory
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+local notation "Label" => Fin (4*n)
+local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (purchasedRawDecode (n := n) q) y i
 
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
-  (material : Str ≃ₗ[ℝ] SymmetricSquare Model)
+  (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
-local notation "shapeRoom" rooms a order charge radius held h η late => ElectedShapeChartRoom
-  («D»:=«D») (seed:=seed) (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight)
-  (weak:=weak) (fields:=fields) (h:=qFrame) material (atlas.chart ((rooms).chart a)) rawSmooth order
-  (Metric.closedBall (atlas.chart ((rooms).chart a) a) ((rooms).radius a/8))
-  (Metric.ball (atlas.chart ((rooms).chart a) a) ((rooms).radius a/4)) charge radius held h η late
+local notation "shapeRoom" roomIndex:arg roomRadius:arg a:arg order:arg charge:arg radius:arg held:arg h:arg η:arg late:arg => ElectedShapeChartRoom
+  («D»:=«D») (seed:=seed) (spray:=spray) (q:=purchasedRawDecode (n:=n) q) (σ:=χ) (weight:=weight)
+  (weak:=weak) (fields:=fields) (h:=qFrame) material (atlas.chart roomIndex) rawSmooth order
+  (Metric.closedBall (atlas.chart roomIndex a) (roomRadius/8))
+  (Metric.ball (atlas.chart roomIndex a) (roomRadius/4)) charge radius held h η late
 
 local notation "fullMenu" => physicalTerminalLabels (Hdebit ε (fun _ => 1) 1 1 1)
-local notation "columnRoom" h η cost => TwoColumnRoom (n:=n) (d:=criticalDim n) (p:=criticalDim n)
+local notation "columnRoom" h:arg η:arg cost:arg => TwoColumnRoom (n:=n) (d:=criticalDim n) (p:=criticalDim n)
   (q:=qFrame) (Reg:=Register n) (Lab:=fullMenu) (Donor:=Fin bCount) (Copy:=Fin 2) h η cost
 
 /-- The strengthened branch records the initial normal frame for these same column readings. -/
@@ -278,44 +301,44 @@ same graph, positive terminal scale and family of funded starts. -/
 def OriginalMeasuredShapeHistoryFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
-  ∃ seeds : seedBank held u pl,∀ bound>(0:ℝ),∃ base : Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
-    RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-    ∃ (width : Fin bCount → Scale) (p e : Scale),
-      let paid := criticalHistoryColumns «D» h₇ (col held u pl)
-      let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
+  ∃ seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door),∀ bound>(0:ℝ),∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+    RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) firstEntryₚ firstGradeₚ base ∧
+    ∃ (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale),
+      let paid := criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl)
+      let run := realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s) width
         (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
-      NativePrefixPayment U (recipe held) paid (criticalF u) grade t τ (entry/4) A base width p e ∧
+      NativePrefixPayment U (recipe held) paid (criticalF u) firstGradeₚ t τ (firstEntryₚ/4) A base width p e ∧
       ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
         OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
         OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
         OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-            (blocks.block 1).grade (blocks.block 0).ε entry ∧
+            (blocks.block 1).grade (blocks.block 0).ε firstEntryₚ ∧
         OriginalMeasuredAnalyticAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=analytic) (guard:=guard) (hg:=hg) L₀ α₀ ∧
         OriginalPolarAxisRows (hh:=hh) (fields:=fields) (rooms:=rooms) (names:=names)
           G held τ t A fee η u pl seeds base width p axisPrice ∧
         ∃ err : ℝ,PrefixInitialData U (recipe held) paid (criticalF u) G A base upper lower initialPrice err ∧
-          FixedPrefixChartPrices U (recipe held) paid (criticalF u) G t τ (entry/4) A
-            base width p upper lower stages column err ∧ ∃ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) ∧
+          FixedPrefixChartPrices U (recipe held) paid (criticalF u) G t τ (firstEntryₚ/4) A
+            base width p upper lower stages column err ∧ ∃ cap : ℝ,cap≤τ^2*(firstEntryₚ/4)/((bCount:ℝ)+2) ∧
           (∀ i,PrefixChartReadings (recipe held) paid (criticalF u) (atlas.chart i) (U.patch i) G width p
             (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A/(base:ℝ)) upper lower column cap) ∧
           ∃ starts : «ι» → Model → Window (Register n) (physicalTerminalLabels (debit held τ t))
             (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),(∀ i center,
             FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+              (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -325,17 +348,17 @@ def OriginalMeasuredShapeHistoryFor {keepNormals : Bool} (radius : ℝ) (L₀ α
             let win := starts i center
             purchasedPolarColumns keepNormals
               (OriginalPolarInitialNormalsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+              (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win)
               (OriginalPolarColumnsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+              (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win) ∧
             OriginalPolarShapeJetAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+              (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) material i a center win radius
@@ -362,14 +385,14 @@ theorem OriginalTightPolarHistory.spend_shape_for {keepNormals : Bool}
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
     (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (tiny late : ℝ) (reader threshold : ↥rooms.centers→ℝ) :
     let costs := fun a : ↥rooms.centers => fundedShapePrices (fees (rooms.chart a.1)) (hist (rooms.chart a.1))
       j bCount qFrame B₀ low hl ⟨column,hc⟩ ⟨bill,hb⟩ ⟨ax,hx⟩ 2
-    (∀ a,shapeRoom rooms a.1 j charge radius held (costs a) tiny late) →
+    (∀ a,shapeRoom (rooms.chart a.1) (rooms.radius a.1) a.1 j charge radius held (costs a) tiny late) →
     (∀ a,columnRoom (costs a) (threshold a) (reader a)) →
     τ*(2*(1+(2:ℝ))*ax)≤1 →
-    (∀ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
+    (∀ cap : ℝ,cap≤τ^2*(firstEntryₚ/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
       A*totalRatio τ t≤tiny ∧ cap+τ+A*totalRatio τ t≤late ∧
       A*totalRatio τ t≤threshold a ∧ (A*totalRatio τ t)*reader a≤1) →
     OriginalTightPolarHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -391,10 +414,10 @@ theorem OriginalTightPolarHistory.spend_shape_for {keepNormals : Bool}
   intro a ha center
   let k : ↥rooms.centers := ⟨a,ha⟩
   let i := rooms.chart a
-  let bank := criticalHistoryColumns «D» h₇ (col held u pl)
+  let bank := criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl)
   let F := criticalF u
   let L := A/(base:ℝ)
-  have rates := paid_chart_rate_identities U (recipe held) bank F _ t τ (entry/4) A base width p e payment
+  have rates := paid_chart_rate_identities U (recipe held) bank F _ t τ (firstEntryₚ/4) A base width p e payment
   have preg := original_prefix_smooth_immersions (hh:=hh) (place:=pl)
     (width:=width) (pulseWidth:=p) (doors:=doors) refSmooth refImm regular ranged heldPos solved
     (bCount+1) le_rfl
@@ -433,14 +456,14 @@ theorem OriginalTightPolarHistory.spend_shape
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
     (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (tiny late : ℝ) (reader threshold : ↥rooms.centers→ℝ) :
     let costs := fun a : ↥rooms.centers => fundedShapePrices (fees (rooms.chart a.1)) (hist (rooms.chart a.1))
       j bCount qFrame B₀ low hl ⟨column,hc⟩ ⟨bill,hb⟩ ⟨ax,hx⟩ 2
-    (∀ a,shapeRoom rooms a.1 j charge radius held (costs a) tiny late) →
+    (∀ a,shapeRoom (rooms.chart a.1) (rooms.radius a.1) a.1 j charge radius held (costs a) tiny late) →
     (∀ a,columnRoom (costs a) (threshold a) (reader a)) →
     τ*(2*(1+(2:ℝ))*ax)≤1 →
-    (∀ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
+    (∀ cap : ℝ,cap≤τ^2*(firstEntryₚ/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
       A*totalRatio τ t≤tiny ∧ cap+τ+A*totalRatio τ t≤late ∧
       A*totalRatio τ t≤threshold a ∧ (A*totalRatio τ t)*reader a≤1) →
     OriginalTightPolarHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -468,10 +491,10 @@ theorem elect_original_measured_shape_history_observed_for {keepNormals : Bool} 
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code copyWeightsₚ ε solvedPhasesₚ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     : ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas material tolerance cap₂ ∧
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -486,7 +509,7 @@ theorem elect_original_measured_shape_history_observed_for {keepNormals : Bool} 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -499,7 +522,7 @@ theorem elect_original_measured_shape_history_observed_for {keepNormals : Bool} 
     elect_original_prepaid_shape_history_observed (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
       material tolerance hTolerance shapeOrder hShape unitCutoff refSmooth refImm regular ranged
-      hsf hds hd outer layer firsts hn hz solved prices
+      hsf hds hd outer layer (@firsts) hn hz solved prices
   refine ⟨cap₂,pos₂,one₂,smoothTwo,L,α,r,hL,hα,hr,unit,guarded,?_⟩
   intro room positive cap compare velocity
   obtain ⟨chosen,quartic,mc,mcPos,metric,atRequest⟩ := elect room positive cap compare velocity
@@ -532,10 +555,10 @@ theorem elect_original_measured_shape_history_observed (tolerance : ℝ) (hToler
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code copyWeightsₚ ε solvedPhasesₚ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     : ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas material tolerance cap₂ ∧
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -550,7 +573,7 @@ theorem elect_original_measured_shape_history_observed (tolerance : ℝ) (hToler
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -561,7 +584,7 @@ theorem elect_original_measured_shape_history_observed (tolerance : ℝ) (hToler
   exact elect_original_measured_shape_history_observed_for (keepNormals:=false)
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (atlas:=atlas) (names:=names) material tolerance hTolerance shapeOrder hShape
-    unitCutoff refSmooth refImm regular ranged hsf hds hd outer layer firsts hn hz solved prices
+    unitCutoff refSmooth refImm regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices
 
 /-- Retain the numerical statement for callers using the original quartic prices. -/
 theorem elect_original_measured_shape_history (tolerance : ℝ) (hTolerance : 0<tolerance)
@@ -572,10 +595,10 @@ theorem elect_original_measured_shape_history (tolerance : ℝ) (hTolerance : 0<
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code copyWeightsₚ ε solvedPhasesₚ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     : ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas material tolerance cap₂ ∧
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -590,7 +613,7 @@ theorem elect_original_measured_shape_history (tolerance : ℝ) (hTolerance : 0<
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -601,7 +624,7 @@ theorem elect_original_measured_shape_history (tolerance : ℝ) (hTolerance : 0<
   obtain ⟨cap,pCap,uCap,smooth,L,α,r,hL,hα,hr,one,guarded,elect⟩ := elect_original_measured_shape_history_observed
     (hh:=hh) (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (atlas:=atlas) (names:=names) material tolerance hTolerance shapeOrder hShape unitCutoff refSmooth refImm regular ranged
-    hsf hds hd outer layer firsts hn hz solved prices
+    hsf hds hd outer layer (@firsts) hn hz solved prices
   refine ⟨cap,pCap,uCap,smooth,L,α,r,hL,hα,hr,one,guarded,?_⟩
   intro δ hδ small comparison velocity
   obtain ⟨chosen,ticket,after⟩ := elect δ hδ small comparison velocity
@@ -649,7 +672,7 @@ def MeasuredShapePurchaseFor {keepNormals : Bool} (tolerance : ℝ) (shapeOrder 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -673,8 +696,8 @@ def BufferedMeasuredPencilProgramFor {keepNormals : Bool} (imm : ∀ x,Injective
         ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
         (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B' y i) v∈Nrm y.1) ∧ ‖B' y i‖=1) ∧
         (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
-        ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
+          (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        ∃ live : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ W : Set Parameter,IsOpen W → 0∈W →
           ∃ q∈W,∃ p∈W,extra p ∧ OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B' imm p ∧ OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
             (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B' p y i)=1) ∧
@@ -715,10 +738,10 @@ theorem BufferedGaussianProgram.to_measured_pencil_for {keepNormals : Bool} (uni
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code copyWeightsₚ ε solvedPhasesₚ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (large : physicalSchurThreshold≤n) {rad : ℝ}
     (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (rotation : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
@@ -743,7 +766,7 @@ theorem BufferedGaussianProgram.to_measured_pencil_for {keepNormals : Bool} (uni
   exact elect_original_measured_shape_history_observed_for (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
     material tolerance positive shapeOrder one unitCutoff href imm (fun i => (inner i).1) (fun i => (inner i).2)
-    hsf hds hd outer layer firsts hn hz solved prices
+    hsf hds hd outer layer (@firsts) hn hz solved prices
 
 theorem BufferedGaussianProgram.to_measured_pencil (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -752,10 +775,10 @@ theorem BufferedGaussianProgram.to_measured_pencil (unitCutoff : ∀ i y,|atlas.
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code copyWeightsₚ ε solvedPhasesₚ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (large : physicalSchurThreshold≤n) {rad : ℝ}
     (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (rotation : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
@@ -766,7 +789,7 @@ theorem BufferedGaussianProgram.to_measured_pencil (unitCutoff : ∀ i y,|atlas.
       (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (names:=names) (atlas:=atlas) (material:=material) imm := by
   exact BufferedGaussianProgram.to_measured_pencil_for (keepNormals:=false) (b:=b) (hh:=hh) (seed:=seed)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) (material:=material)
-    unitCutoff href imm inner hsf hds hd outer layer firsts hn hz solved prices large geom rotation
+    unitCutoff href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices large geom rotation
 
 /-- Keep the integer table and the pulse parameter through the copy
 election, the signed room estimates and the terminal shape estimates. -/
@@ -794,12 +817,12 @@ theorem NamedBufferedGaussianGraphFiber.elect_measured_pencil (large : physicalS
           ((z.normalized (fundedTorusAxis n),z.normalizedShift),m)∈J ∧
           NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds lowerₚ upperₚ C code z m ∧
           ∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
-            SignedSolvedAt «D» raw' z m ρ θ d ds δ C code ε ∧
+            HistoryCoordinates.solvedWindow «D» raw' z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry «D» raw' z seed m ρ sf θ d ds ε δ C code b g weight r ∧
             WholePaymentFirsts «D» z m raw' sf d ds C code (originalPaidCopyWeight K copies) ε
-              (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+              (solvedScalarFamily (CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
                 restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw' i x) ε) ∧
-            GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+            HistoryCoordinates.GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
             BufferedMeasuredPencilProgram (b:=b) («D»:=«D») (raw:=raw') (z:=z) (m:=m)
               (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
               (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
@@ -819,11 +842,11 @@ theorem NamedBufferedGaussianGraphFiber.elect_measured_pencil (large : physicalS
   refine ⟨z,m,member,candidate,?_⟩
   intro upper positive
   obtain ⟨ε,interval,⟨solved,geom,buffer,prices⟩,firsts⟩ := buy upper positive
-  refine ⟨ε,interval,solved,geom,firsts,prices,?_⟩
+  refine ⟨ε,interval,solved,geom,(@firsts),prices,?_⟩
   exact BufferedGaussianProgram.to_measured_pencil (b:=b) (hh:=hh) (seed:=seed)
     (rawSmooth:=smoothRaw) (core:=K) (copies:=copies) (atlas:=atlas) (names:=names) (material:=material)
     unitCutoff href imm inner prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth
-    sites.layout.selector_plateau layer firsts hn hz solved prices large geom buffer
+    sites.layout.selector_plateau layer (@firsts) hn hz solved prices large geom buffer
 
 open SignedPencils.P03 SignedPencils.P04
 
@@ -831,7 +854,7 @@ open SignedPencils.P03 SignedPencils.P04
 pulse parameter. The sectors cover the whole angle and pulse fibre over
 each member of a finite material cover. -/
 def MeasuredGroupedFrames (floor : ℝ) : Prop :=
-  nativeTerminalScoreFloor «D» raw z m ρ sf θ d ds b g δ C code ε floor ∧
+  nativeTerminalScoreFloor «D» raw z m ρ sf θ d ds b g (lo := lowerₚ) (hi := upperₚ) δ C code ε floor ∧
   ∃ (base : Finset M) (center : M → «D».atlas.centers) (groups : M → Set M)
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
     (H : NativeHeldNormalAtlas (V:=CriticalEmbedding.E (n-1)) «D» raw z b m ρ θ d ds δ C code
@@ -884,19 +907,19 @@ theorem measured_terminal_grouped_mark
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
     (groups : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (i : «ι») (center y : Model) (inside : center+(terminalWidth:ℝ) • y∈(atlas.chart i).target) :
-    let point := fun v : Model => (pull i) (center+(terminalWidth:ℝ) • v)
-    let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (speed (point v))
+    let point := fun v : Model => (chartPullₚ i) (center+(terminalWidth:ℝ) • v)
+    let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (pulseSpeedₚ (point v))
     ∃ (j : T.ids) (a : HeldChartMark Model (n/20)) (t : Model → HeldChartMark Model (n/20)),
       a∈T.K j ∧ T.decode j a=mark y ∧
       ((H.frame j a).range=(nativeAtlasHeld «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε T j a).ker ∧
         Injective (H.frame j a) ∧ Surjective (nativeAtlasHeld «D» raw z b m ρ θ d ds δ C code
           lowerₚ upperₚ ε T j a)) ∧
       ((∀ l,3≤Module.finrank ℝ
-          (materialSpray (f:=f) radius₁ B (materialRawDecode q) ((T.decode j a).1,(T.decode j a).2.2) l).toLinearMap.range) ∧
+          (materialSpray (f:=f) radius₁ B (purchasedRawDecode (n:=n) q) ((T.decode j a).1,(T.decode j a).2.2) l).toLinearMap.range) ∧
         Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code
-          (f:=f) radius₁ B (materialRawDecode q) (T.decode j a))) ∧
+          (f:=f) radius₁ B (purchasedRawDecode (n:=n) q) (T.decode j a))) ∧
       (∃ (μ : MaterialChart → UnitMark) (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code
           (f:=f) orderₚ radius₁ B μ) (x : MaterialChart),∃ hx : (q,x)∈P.rawSource,
         sprayMark orderₚ (μ x)=T.decode j a ∧ P.regularSignedGroupFiber b imm q
@@ -911,17 +934,18 @@ theorem measured_terminal_grouped_mark
   intro point mark
   have affine : Continuous (fun v : Model => center+(terminalWidth:ℝ) • v) :=
     continuous_const.add (continuous_const.smul continuous_id)
-  have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp y affine.continuousAt
+  have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp affine.continuousAt
   have phasePaid := (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
-  have pulseSmooth := incomingPulseMark_smooth innerData columns initial prior valid carry fields.1 phasePaid pulseWidth
-  have speedContinuous : Continuous speed := continuous_subtype_rng.mpr pulseSmooth.continuous
-  have pulseAt : ContinuousAt (fun v => speed (point v)) y :=
-    speedContinuous.continuousAt.comp y pointAt
+  have pulseSmooth := incomingPulseMark_smooth innerData historyColumnsₚ initialGraphₚ historyPriorₚ historyValidₚ historyCarryₚ fields.1 phasePaid pulseWidth
+  have speedContinuous : Continuous pulseSpeedₚ :=
+    pulseSmooth.continuous.subtype_mk (fun x => (pulseSpeedₚ x).property)
+  have pulseAt : ContinuousAt (fun v => pulseSpeedₚ (point v)) y :=
+    speedContinuous.continuousAt.comp pointAt
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (masterSlowMap (fundedTorusAxis n) raw) :=
     masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
   have each k : ContinuousAt (fun v => masterSlowMap (fundedTorusAxis n) raw (point v) k /
       (terminalWidth:ℝ)) y :=
-    (((continuous_apply k).comp slow.continuous).div_const _).continuousAt.comp y pointAt
+    (((continuous_apply k).comp slow.continuous).div_const _).continuousAt.comp pointAt
   obtain ⟨seed₀,rep⟩ := nativeClosedAngleMark_onto (mark y)
   obtain ⟨j,sector⟩ := T.covering seed₀
   have inCore : seed₀∈T.core j := interior_subset sector
@@ -933,7 +957,7 @@ theorem measured_terminal_grouped_mark
   have actual : T.decode j a=mark y :=
     (nativeLiftDecode_coordinates (I:=IM) (T.center j:M) j.val.2.2 seed₀ (T.source j seed₀ inCore)).trans rep
   obtain ⟨t,cont,at₀,read⟩ := GroupedTerminalMarkAtlas.native_physical_mark_local_lift «D» raw
-    (T.center j:M) terminalWidth y point (fun v => speed (point v)) seed₀ rep chart pointAt pulseAt each
+    (T.center j:M) terminalWidth y point (fun v => pulseSpeedₚ (point v)) seed₀ rep chart pointAt pulseAt each
   have decoded : ∀ᶠ v in 𝓝 y,T.decode j (t v)=mark v := read
   have localU : ∀ᶠ v in 𝓝 y,t v∈T.U j :=
     cont ((T.openU j).mem_nhds (by rw [at₀]; exact T.contained j seed₀ inCore))
@@ -949,7 +973,7 @@ theorem measured_terminal_grouped_mark
   refine ⟨hdom,hU,eq,samePoint ▸ H.foot_polar j (t v) hU,?_⟩
   intro k l h
   rw [eq]
-  exact registered_physical_mark_angle «D» raw z (point v) terminalWidth (speed (point v)) k l h
+  exact registered_physical_mark_angle «D» raw z (point v) terminalWidth (pulseSpeedₚ (point v)) k l h
 
 /-- A positive polar observation always lies in the target of its previously
 funded material chart, at every terminal center and scale of this history. -/
@@ -1003,12 +1027,12 @@ def FundedGroupedPencilFiberFor {keepNormals : Bool}
           ∃ floor>(0:ℝ),∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
             MeasuredGroupedFrames («D»:=«D») (raw:=raw') (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf)
               (θ:=θ) (d:=d) (ds:=ds) (g:=g) (δ:=δ) (C:=C) (code:=code) (ε:=ε) (f:=f) floor ∧
-            SignedSolvedAt «D» raw' z m ρ θ d ds δ C code ε ∧
+            HistoryCoordinates.solvedWindow «D» raw' z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry «D» raw' z seed m ρ sf θ d ds ε δ C code b g weight r ∧
             WholePaymentFirsts «D» z m raw' sf d ds C code (originalPaidCopyWeight K copies) ε
-              (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+              (solvedScalarFamily (CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
                 restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw' i x) ε) ∧
-            GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+            HistoryCoordinates.GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
             BufferedMeasuredPencilProgramFor (keepNormals:=keepNormals) (b:=b) («D»:=«D») (raw:=raw') (z:=z) (m:=m)
               (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
               (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
@@ -1067,11 +1091,11 @@ theorem NamedBufferedGaussianGraphFiber.elect_grouped_measured_pencil_with_data_
   intro upper positive
   obtain ⟨ε,interval,⟨solved,geom,buffer,prices⟩,firsts⟩ := buy (min upper cap) (lt_min positive capPos)
   refine ⟨ε,⟨interval.1,interval.2.trans_le (min_le_left _ _)⟩,
-    frames ε ⟨interval.1,interval.2.le.trans (min_le_right _ _)⟩,solved,geom,firsts,prices,?_⟩
+    frames ε ⟨interval.1,interval.2.le.trans (min_le_right _ _)⟩,solved,geom,(@firsts),prices,?_⟩
   exact BufferedGaussianProgram.to_measured_pencil_for (keepNormals:=keepNormals) (b:=b) (hh:=hh) (seed:=seed)
     (rawSmooth:=smoothRaw) (core:=K) (copies:=copies) (atlas:=atlas) (names:=names) (material:=material)
     unitCutoff href imm inner prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth
-    sites.layout.selector_plateau layer firsts hn hz solved prices ((le_max_left _ _).trans large) geom buffer
+    sites.layout.selector_plateau layer (@firsts) hn hz solved prices ((le_max_left _ _).trans large) geom buffer
 
 theorem NamedBufferedGaussianGraphFiber.elect_grouped_measured_pencil_with_data
     (large : max physicalSchurThreshold exactNativeGroupThreshold≤n)
@@ -1122,12 +1146,12 @@ theorem NamedBufferedGaussianGraphFiber.elect_grouped_measured_pencil
           ∃ floor>(0:ℝ),∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
             MeasuredGroupedFrames («D»:=«D») (raw:=raw') (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf)
               (θ:=θ) (d:=d) (ds:=ds) (g:=g) (δ:=δ) (C:=C) (code:=code) (ε:=ε) (f:=f) floor ∧
-            SignedSolvedAt «D» raw' z m ρ θ d ds δ C code ε ∧
+            HistoryCoordinates.solvedWindow «D» raw' z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry «D» raw' z seed m ρ sf θ d ds ε δ C code b g weight r ∧
             WholePaymentFirsts «D» z m raw' sf d ds C code (originalPaidCopyWeight K copies) ε
-              (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+              (solvedScalarFamily (CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
                 restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw' i x) ε) ∧
-            GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+            HistoryCoordinates.GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
             BufferedMeasuredPencilProgram (b:=b) («D»:=«D») (raw:=raw') (z:=z) (m:=m)
               (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
               (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
@@ -1223,7 +1247,7 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
     let mark : PaidMark n M lowerₚ upperₚ := (x,angle,pulse x)
     let held := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
     let cols := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-      spray (materialRawDecode q) (fun v => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse v))
+      spray (purchasedRawDecode (n:=n) q) (fun v => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse v))
     let residual := originalFourierResidual «D» raw z sf ds x (fun l => (cols l x).toLinearMap) angle
     groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
       (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q) mark order basis tensor chart =
@@ -1244,9 +1268,8 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
         (materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l).toLinearMap) angle=residual :=
     congrArg (fun columns => originalFourierResidual «D» raw z sf ds x columns angle)
       (funext fun l => congrArg (fun L : FourEnergy →L[ℝ] Nrm x => L.toLinearMap) (column l))
-  apply congrArg (chartNamedShape tensor chart)
-  change completePacketOperator order basis _ _ = _
-  rw [sameHeld,sameResidual]
+  exact congrArg (chartNamedShape tensor chart)
+    (congrArg₂ (completePacketOperator order basis) sameHeld sameResidual)
 
 variable (selectedSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names)
@@ -1259,11 +1282,12 @@ theorem purchased_polar_nominal_value
     (i : «ι») (c a : M) (preferred : (atlas.chart i).toPartialEquiv=extChartAt IM c)
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (center y : Model)
     (hy : center+(terminalWidth:ℝ) • y∈(extChartAt IM c).target)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (hs : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (hs : 1≤strength)
     (ranged : ∀ h,Set.range (χ h)⊆Icc 0 1) (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1}) :
     let x := (extChartAt IM c).symm (center+(terminalWidth:ℝ) • y)
-    let mark := registeredPhysicalPaidMark «D» raw x terminalWidth (speed x)
-    originalPolarTerminalModel (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+    let mark := registeredPhysicalPaidMark «D» raw x terminalWidth (pulseSpeedₚ x)
+    originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=selectedSeeds) (terminalWidth:=terminalWidth) tensor i a center y =
       groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
         (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q)
@@ -1271,22 +1295,22 @@ theorem purchased_polar_nominal_value
   intro x mark
   have eq₀ := groupedNominalRow_at_pulse («D»:=«D») (raw:=raw) (z:=z) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-    (B:=B) (q:=q) (spray:=spray) speed x (physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw)
+    (B:=B) (q:=q) (spray:=spray) pulseSpeedₚ x (physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw)
       terminalWidth x) names (selectedSeeds.basis a x) tensor ((extChartAt IM c).map_target hy)
   rw [show groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q) mark names
     (selectedSeeds.basis a x) tensor ((extChartAt IM c).map_target hy)=_ from eq₀]
-  have invEq : (pull i)=((extChartAt IM c).symm : Model→M) :=
+  have invEq : (chartPullₚ i)=((extChartAt IM c).symm : Model→M) :=
     congrArg (fun tab : PartialEquiv M Model => (tab.symm : Model→M)) preferred
   have rows := elected_packet_tensor_original
     («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=χ) (strength:=strength) (weight:=weight)
     (u:=u) (height:=physicalHeight) (h₀:=s) (hu:=place.smooth) (hh:=inventoryHeight_smooth «D» hh)
-    (hi:=place.immersive) (door:=place.door) (weak:=weak) (fields:=fields) (radii:=width) (slopes:=α)
+    (hi:=place.immersive) (door:=place.door) (weak:=weak) (fields:=fields) (radii:=width) (slopes:=historyRatesₚ)
     (rp:=pulseWidth) (up:=αp) (gap:=doors) (names:=names) (S:=selectedSeeds.original a)
     (basis:=selectedSeeds.basis a) (same:=selectedSeeds.original_columns a)
     (horizontal:=selectedSeeds.horizontal_read a) (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray)
-    (rotation:=materialRawDecode q) (ord:=ratios) (pulseRatio:=rp) (terminalRatio:=rt)
+    (rotation:=purchasedRawDecode (n:=n) q) (ord:=ratios) (pulseRatio:=rp) (terminalRatio:=rt)
     tensor rawSmooth solved.2.1 hs ranged marked b c center terminalWidth y hy
   apply ContinuousLinearMap.ext
   intro Q₀
@@ -1303,21 +1327,24 @@ theorem purchased_polar_grouped_value
     (i : «ι») (c a : M) (preferred : (atlas.chart i).toPartialEquiv=extChartAt IM c)
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (center y : Model)
     (hy : center+(terminalWidth:ℝ) • y∈(extChartAt IM c).target)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (hs : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (hs : 1≤strength)
     (ranged : ∀ h,Set.range (χ h)⊆Icc 0 1) (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (rad : ℝ) (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (groups : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q) :
     let x := (extChartAt IM c).symm (center+(terminalWidth:ℝ) • y)
-    let mark := registeredPhysicalPaidMark «D» raw x terminalWidth (speed x)
-    let model := originalPolarTerminalModel (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+    let mark := registeredPhysicalPaidMark «D» raw x terminalWidth (pulseSpeedₚ x)
+    let model := originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=selectedSeeds) (terminalWidth:=terminalWidth) tensor i a center y
     let nominal := fun (k : PaidMark n M lowerₚ upperₚ) (atX : k.1=x) =>
       groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
         (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q) k names
         (selectedSeeds.basis a k.1) tensor (atX.symm ▸ (extChartAt IM c).map_target hy)
     ∃ (j : T.ids) (v : HeldChartMark Model (n/20)) (atMark : T.decode j v=mark),
-      v∈T.K j ∧ model=nominal (T.decode j v) (congrArg Prod.fst atMark) ∧ Surjective model := by
+      v∈T.K j ∧ model=nominal (T.decode j v) (by
+        have projected := congrArg Prod.fst atMark
+        exact projected) ∧ Surjective model := by
   classical
   intro x mark model nominal
   obtain ⟨seed₀,rep⟩ := nativeClosedAngleMark_onto mark
@@ -1328,13 +1355,16 @@ theorem purchased_polar_grouped_value
   have decoder : T.decode j v=mark :=
     (nativeLiftDecode_coordinates (I:=IM) (T.center j:M) j.val.2.2 seed₀ (T.source j seed₀ hK)).trans rep
   have modelEq : model=nominal mark rfl := purchased_polar_nominal_value
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed)
     (b:=b) (rawSmooth:=rawSmooth) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (selectedSeeds:=selectedSeeds) (terminalWidth:=terminalWidth) i c a preferred tensor center y
     hy solved hs ranged marked
   have onto : Surjective (nominal mark rfl) := groupedNominalRow_surjective
     (spray:=spray) imm rad geom groups mark names (selectedSeeds.basis a x) tensor ((extChartAt IM c).map_target hy)
   have same (k : PaidMark n M lowerₚ upperₚ) (hk : k=mark) :
-      model=nominal k (congrArg Prod.fst hk) := by
+      model=nominal k (by
+        have projected := congrArg Prod.fst hk
+        exact projected) := by
     subst k
     exact modelEq
   exact ⟨j,v,decoder,member,same _ decoder,modelEq.symm ▸ onto⟩
@@ -1352,16 +1382,16 @@ and the derivative of the physical pulse therefore use their original
 normalizations. -/
 theorem smooth_terminal_grouped_coordinates
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (i : «ι») (center y : Model)
     (hy : center+(terminalWidth:ℝ) • y∈(atlas.chart i).target) :
-    let point := fun v : Model => (pull i) (center+(terminalWidth:ℝ) • v)
+    let point := fun v : Model => (chartPullₚ i) (center+(terminalWidth:ℝ) • v)
     let φ := fun (v : Model) (l : Fin (n/20)) =>
       masterSlowMap (fundedTorusAxis n) raw (point v) l/(terminalWidth:ℝ)
-    let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (speed (point v))
+    let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (pulseSpeedₚ (point v))
     ∃ (j : T.ids) (t : Model → HeldChartMark Model (n/20)),
       t y∈T.K j ∧ T.decode j (t y)=mark y ∧ ContDiffAt ℝ ∞ t y ∧
-      (∀ v : Model,(t v).2.2=(speed (point v):ℝ)) ∧
+      (∀ v : Model,(t v).2.2=(pulseSpeedₚ (point v):ℝ)) ∧
       (∀ l,fderiv ℝ (fun v => (t v).2.1 l) y=fderiv ℝ (fun v => φ v l) y) ∧
       ∀ᶠ v in 𝓝 y,t v∈T.U j ∧ t v∈T.smoothDomain j ∧ T.decode j (t v)=mark v := by
   classical
@@ -1371,7 +1401,7 @@ theorem smooth_terminal_grouped_coordinates
   have core := interior_subset sector
   let c := (T.center j:M)
   have foot : s₀.1=point y := congrArg (fun p : PaidMark n M lowerₚ upperₚ => p.1) rep
-  have atPulse : s₀.2.2=speed (point y) := congrArg (fun p : PaidMark n M lowerₚ upperₚ => p.2.2) rep
+  have atPulse : s₀.2.2=pulseSpeedₚ (point y) := congrArg (fun p : PaidMark n M lowerₚ upperₚ => p.2.2) rep
   have angleRep (l : Fin (n/20)) : ((s₀.2.1 l:ℝ):Real.Angle)=(φ y l:Real.Angle) :=
     congrArg (fun p : PaidMark n M lowerₚ upperₚ => p.2.1 l) rep
   have inChart : point y∈(extChartAt IM c).source := foot ▸ T.source j s₀ core
@@ -1384,7 +1414,7 @@ theorem smooth_terminal_grouped_coordinates
     apply (chartAt Model c).open_source.mem_nhds
     simpa only [extChartAt_source] using inChart
   have psi := (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
-  have pulse := incomingPulseMark_smooth innerData columns initial prior valid carry fields.1 psi pulseWidth
+  have pulse := incomingPulseMark_smooth innerData historyColumnsₚ initialGraphₚ historyPriorₚ historyValidₚ historyCarryₚ fields.1 psi pulseWidth
   have smoothSlow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (masterSlowMap (fundedTorusAxis n) raw) :=
     masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
   have smoothφ (l : Fin (n/20)) : ContDiffAt ℝ ∞ (fun v => φ v l) y :=
@@ -1392,7 +1422,7 @@ theorem smooth_terminal_grouped_coordinates
   let θ₀ := fun (l : Fin (n/20)) => (s₀.2.1 l:ℝ)
   let θv := fun (v : Model) (l : Fin (n/20)) => θ₀ l+(φ v l-φ y l)
   let t : Model → HeldChartMark Model (n/20) :=
-    fun v => (extChartAt IM c (point v),θv v,(speed (point v):ℝ))
+    fun v => (extChartAt IM c (point v),θv v,(pulseSpeedₚ (point v):ℝ))
   have angleSmooth : ContDiffAt ℝ ∞ θv y :=
     contDiffAt_pi.mpr fun l => contDiffAt_const.add ((smoothφ l).sub contDiffAt_const)
   have smooth : ContDiffAt ℝ ∞ t y :=
@@ -1400,7 +1430,7 @@ theorem smooth_terminal_grouped_coordinates
       (angleSmooth.prodMk (((pulse (point y)).comp y pointReg).contDiffAt))
   have anchor : t y=nativeLiftCoordinates (I:=IM) c s₀ := by
     have atAngle : θv y=θ₀ := by funext l; simp only [θv,sub_self,add_zero]
-    change (extChartAt IM c (point y),θv y,(speed (point y):ℝ))=
+    change (extChartAt IM c (point y),θv y,(pulseSpeedₚ (point y):ℝ))=
       (extChartAt IM c s₀.1,θ₀,(s₀.2.2:ℝ))
     rw [atAngle,foot,atPulse]
   have inK : t y∈T.K j := ⟨s₀,core,anchor.symm⟩
@@ -1421,10 +1451,10 @@ theorem smooth_terminal_grouped_coordinates
       simp only [θv,θ₀,Real.Angle.coe_add,Real.Angle.coe_sub,angleRep l]
       abel
     change ((extChartAt IM c).symm (extChartAt IM c (point v)),(fun l => (θv v l:Real.Angle)),
-      projIcc lowerₚ upperₚ _ (speed (point v):ℝ)) =
-      (point v,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) terminalWidth (point v),speed (point v))
+      projIcc lowerₚ upperₚ _ (pulseSpeedₚ (point v):ℝ)) =
+      (point v,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) terminalWidth (point v),pulseSpeedₚ (point v))
     rw [(extChartAt IM c).left_inv hv,projIcc_val]
-    exact congrArg (fun u₀ : Fin (n/20) → Real.Angle => (point v,u₀,speed (point v))) (funext ang)
+    exact congrArg (fun u₀ : Fin (n/20) → Real.Angle => (point v,u₀,pulseSpeedₚ (point v))) (funext ang)
 
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
   [FiniteDimensional ℝ Fibre]
@@ -1455,11 +1485,12 @@ theorem purchased_polar_grouped_germ
     (i : «ι») (c a : M) (preferred : (atlas.chart i).toPartialEquiv=extChartAt IM c)
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (center y : Model)
     (hy : center+(terminalWidth:ℝ) • y∈(extChartAt IM c).target)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (hs : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (hs : 1≤strength)
     (ranged : ∀ h,Set.range (χ h)⊆Icc 0 1) (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1}) :
     let point := fun v : Model => (extChartAt IM c).symm (center+(terminalWidth:ℝ) • v)
-    let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (speed (point v))
-    let model := originalPolarTerminalModel (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
+    let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (pulseSpeedₚ (point v))
+    let model := originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
       (q:=q) (seeds:=fixedSeeds) (terminalWidth:=terminalWidth) tensor i a center
     ∃ (j : T.ids) (t : Model → HeldChartMark Model (n/20)),
       let nominal := groupedSectorNominal («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
@@ -1470,12 +1501,12 @@ theorem purchased_polar_grouped_germ
         model=ᶠ[𝓝 y] nominal ∘ t ∧ fderiv ℝ model y=fderiv ℝ (nominal ∘ t) y := by
   classical
   intro point mark model
-  have invEq : (pull i)=((extChartAt IM c).symm : Model→M) :=
+  have invEq : (chartPullₚ i)=((extChartAt IM c).symm : Model→M) :=
     congrArg (fun tab : PartialEquiv M Model => (tab.symm : Model→M)) preferred
   have inChart : center+(terminalWidth:ℝ) • y∈(atlas.chart i).target := by
     simpa only [←preferred] using hy
   obtain ⟨j,t,inK,dec,regular,_,_,«near»⟩ := smooth_terminal_grouped_coordinates
-    (hh:=hh) (place:=place) (rawSmooth:=rawSmooth) (doors:=doors) (terminalWidth:=terminalWidth)
+    (width:=width) (pulseWidth:=pulseWidth) (hh:=hh) (place:=place) (rawSmooth:=rawSmooth) (doors:=doors) (terminalWidth:=terminalWidth)
     (atlas:=atlas) T solved i center y inChart
   refine ⟨j,t,?_⟩
   intro nominal
@@ -1488,6 +1519,7 @@ theorem purchased_polar_grouped_germ
   have same : model=ᶠ[𝓝 y] nominal ∘ t := by
     filter_upwards [nearby,inTarget] with v hv hTarget
     have read := purchased_polar_nominal_value
+      (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed)
       (b:=b) (rawSmooth:=rawSmooth) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
       (q:=q) (selectedSeeds:=fixedSeeds) (terminalWidth:=terminalWidth)
       i c a preferred tensor center v hTarget solved hs ranged marked
@@ -1509,42 +1541,42 @@ widths, for the original seed and the same projection doors. -/
 def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
-    let paid := criticalHistoryColumns «D» h₇ (col held u pl)
-    let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
+    (seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) : Prop :=
+    let paid := criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl)
+    let run := realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s) width
       (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
-    NativePrefixPayment U (recipe held) paid (criticalF u) grade t τ (entry/4) A base width p e ∧
+    NativePrefixPayment U (recipe held) paid (criticalF u) firstGradeₚ t τ (firstEntryₚ/4) A base width p e ∧
     ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
       OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+        (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
         (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
       OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+        (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
         (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
       OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-          (blocks.block 1).grade (blocks.block 0).ε entry ∧
+          (blocks.block 1).grade (blocks.block 0).ε firstEntryₚ ∧
       OriginalMeasuredAnalyticAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+        (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
         (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (analytic:=analytic) (guard:=guard) (hg:=hg) L₀ α₀ ∧
       OriginalPolarAxisRows (hh:=hh) (fields:=fields) (rooms:=rooms) (names:=names)
         G held τ t A fee η u pl seeds base width p axisPrice ∧
       ∃ err : ℝ,PrefixInitialData U (recipe held) paid (criticalF u) G A base upper lower initialPrice err ∧
-        FixedPrefixChartPrices U (recipe held) paid (criticalF u) G t τ (entry/4) A
-          base width p upper lower stages column err ∧ ∃ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) ∧
+        FixedPrefixChartPrices U (recipe held) paid (criticalF u) G t τ (firstEntryₚ/4) A
+          base width p upper lower stages column err ∧ ∃ cap : ℝ,cap≤τ^2*(firstEntryₚ/4)/((bCount:ℝ)+2) ∧
         (∀ i,PrefixChartReadings (recipe held) paid (criticalF u) (atlas.chart i) (U.patch i) G width p
           (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A/(base:ℝ)) upper lower column cap) ∧
         ∃ starts : «ι» → Model → Window (Register n) (physicalTerminalLabels (debit held τ t))
           (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),(∀ i center,
           FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -1554,17 +1586,17 @@ def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisP
           let win := starts i center
           purchasedPolarColumns keepNormals
             (OriginalPolarInitialNormalsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win)
             (OriginalPolarColumnsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win) ∧
           OriginalPolarShapeJetAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) material i a center win radius
@@ -1572,7 +1604,7 @@ def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisP
 def MeasuredTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
+    (seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) : Prop :=
   MeasuredTerminalRunFor (keepNormals:=false) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
@@ -1584,7 +1616,7 @@ and all initial windows are the witnesses in the supplied strong run. -/
 theorem MeasuredTerminalRunFor.forget_initial_normals (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) :
+    (seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) :
     MeasuredTerminalRunFor (keepNormals:=true) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
@@ -1611,7 +1643,7 @@ def PricedMeasuredTerminalHistoryFor {keepNormals : Bool}
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1627,10 +1659,10 @@ def PricedMeasuredTerminalHistoryFor {keepNormals : Bool}
       smoothWeight rawSmooth hd hflag hsite solve.2.1 (originalCutoffBody atlas chart i)
       (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
     let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
-    ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
-      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
-        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+    ∃ seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door),∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
+      ∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) firstEntryₚ firstGradeₚ base ∧
+        ∃ (width : Fin bCount→Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale), (∀ l,(width l:ℝ)≤base) ∧
           (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
           (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
             (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
@@ -1644,7 +1676,7 @@ def PricedMeasuredTerminalHistory
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1667,7 +1699,7 @@ theorem OriginalMeasuredShapeHistoryFor.select_terminal_widths {keepNormals : Bo
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1719,8 +1751,8 @@ theorem OriginalMeasuredShapeHistoryFor.select_terminal_widths {keepNormals : Bo
     (payment.ordinary_nesting l).trans (prior l.val l.isLt.le)
   have pulse : (p:ℝ)≤base := payment.pulse_nesting.trans (prior bCount le_rfl)
   have ratio : (e:ℝ)/(p:ℝ)=τ :=
-    (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (col held u pl))
-      (criticalF u) grade t τ (entry/4) A base width p e payment).2.2.2.symm
+    (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl))
+      (criticalF u) firstGradeₚ t τ (firstEntryₚ/4) A base width p e payment).2.2.2.symm
   have terminal : (e:ℝ)≤p := by
     simpa only [one_mul] using (div_le_iff₀ p.property).mp (ratio.trans_le unitRatio)
   have lastHalf := small.trans (min_le_right _ _)
@@ -1732,7 +1764,7 @@ theorem OriginalMeasuredShapeHistory.select_terminal_widths
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1776,7 +1808,7 @@ theorem MeasuredShapePurchaseFor.purchase_terminal_widths_observed {keepNormals 
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1809,7 +1841,7 @@ theorem MeasuredShapePurchaseFor.purchase_terminal_widths_observed {keepNormals 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedMeasuredTerminalHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -1852,19 +1884,19 @@ theorem MeasuredShapePurchaseFor.purchase_terminal_widths_observed {keepNormals 
 def MeasuredQuarticTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
+    (seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) : Prop :=
   MeasuredTerminalRunFor (keepNormals:=true) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
       material radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
       hist fees held τ t A fee η u pl seeds base width p e ∧
   ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n)
-      ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+      ((realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
         width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) j).F
-      ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+      ((realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
         width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) (j+1)).F,
     OriginalMeasuredFeedbackAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-      (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+      (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
       (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (analytic:=analytic) (guard:=guard) (hg:=hg) G L₀ α₀
@@ -1873,19 +1905,19 @@ def MeasuredQuarticTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice
 theorem MeasuredQuarticTerminalRun.feedback_for_doors (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale)
+    (seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale)
     (paid : MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
       material radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
       hist fees held τ t A fee η u pl seeds base width p e)
     (doors : ∀ j≤bCount,ProjectionDoor (n:=n)
-      ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+      ((realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
         width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) j).F
-      ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+      ((realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
         width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) (j+1)).F) :
     OriginalMeasuredFeedbackAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-      (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+      (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
       (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (analytic:=analytic) (guard:=guard) (hg:=hg) G L₀ α₀ := by
@@ -1897,7 +1929,7 @@ def PricedQuarticTerminalHistory
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1913,10 +1945,10 @@ def PricedQuarticTerminalHistory
       smoothWeight rawSmooth hd hflag hsite solve.2.1 (originalCutoffBody atlas chart i)
       (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
     let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
-    ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
-      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
-        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+    ∃ seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door),∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
+      ∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) firstEntryₚ firstGradeₚ base ∧
+        ∃ (width : Fin bCount→Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale), (∀ l,(width l:ℝ)≤base) ∧
           (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
           (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
             (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
@@ -1930,7 +1962,7 @@ theorem OriginalTightFeedbackHistory.spend_terminal
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -1962,13 +1994,13 @@ theorem OriginalTightFeedbackHistory.spend_terminal
     let costs := fun a : ↥rooms.centers => fundedShapePrices (fees (rooms.chart a.1)) (hist (rooms.chart a.1))
       shapeOrder bCount qFrame upper lower hl ⟨column,hc⟩ ⟨bill,hb⟩ ⟨axisPrice,hx⟩ 2
     (∀ a:↥rooms.centers,ElectedShapeChartRoom
-      («D»:=«D») (seed:=seed) (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight)
+      («D»:=«D») (seed:=seed) (spray:=spray) (q:=purchasedRawDecode (n:=n) q) (σ:=χ) (weight:=weight)
       (weak:=weak) (fields:=fields) (h:=qFrame) tensor (atlas.chart (rooms.chart a.1)) rawSmooth shapeOrder
       (Metric.closedBall (atlas.chart (rooms.chart a.1) a.1) (rooms.radius a.1/8))
       (Metric.ball (atlas.chart (rooms.chart a.1) a.1) (rooms.radius a.1/4)) charge radius held (costs a) tiny late) →
     (∀ a,columnRoom (costs a) (threshold a) (reader a)) →
     τ*(2*(1+(2:ℝ))*axisPrice)≤1 →
-    (∀ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
+    (∀ cap : ℝ,cap≤τ^2*(firstEntryₚ/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
       A*totalRatio τ t≤tiny ∧ cap+τ+A*totalRatio τ t≤late ∧
       A*totalRatio τ t≤threshold a ∧ (A*totalRatio τ t)*reader a≤1) →
     PricedQuarticTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -1999,8 +2031,8 @@ theorem OriginalTightFeedbackHistory.spend_terminal
     (payment.ordinary_nesting l).trans (prior l.val l.isLt.le)
   have pulse : (p:ℝ)≤base := payment.pulse_nesting.trans (prior bCount le_rfl)
   have ratio : (e:ℝ)/(p:ℝ)=τ :=
-    (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (col held u pl))
-      (criticalF u) grade t τ (entry/4) A base width p e payment).2.2.2.symm
+    (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl))
+      (criticalF u) firstGradeₚ t τ (firstEntryₚ/4) A base width p e payment).2.2.2.symm
   have terminal : (e:ℝ)≤p := by
     simpa only [one_mul] using (div_le_iff₀ p.property).mp (ratio.trans_le unitRatio)
   have lastHalf := small.trans (min_le_right _ _)
@@ -2014,10 +2046,10 @@ theorem OriginalTightFeedbackHistory.spend_terminal
   intro a ha center
   let k : ↥rooms.centers := ⟨a,ha⟩
   let i := rooms.chart a
-  let bank := criticalHistoryColumns «D» h₇ (col held u pl)
+  let bank := criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl)
   let F := criticalF u
   let L := A/(base:ℝ)
-  have rates := paid_chart_rate_identities U (recipe held) bank F _ t τ (entry/4) A base width p e payment
+  have rates := paid_chart_rate_identities U (recipe held) bank F _ t τ (firstEntryₚ/4) A base width p e payment
   have preg := original_prefix_smooth_immersions (hh:=hh) (place:=pl)
     (width:=width) (pulseWidth:=p) (doors:=doors) href imm regular ranged heldPos solve
     (bCount+1) le_rfl
@@ -2041,7 +2073,7 @@ def OriginalQuarticShapePurchase
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2078,7 +2110,7 @@ def OriginalQuarticShapePurchase
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedQuarticTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2092,7 +2124,7 @@ theorem elect_full_quartic_measured_terminal
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2103,9 +2135,9 @@ theorem elect_full_quartic_measured_terminal
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
     (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code copyWeightsₚ ε solvedPhasesₚ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
     let fullOrder:=max shapeOrder (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1)
     let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
       simpa only [←charts i] using atlas.supportCutoff i
@@ -2135,7 +2167,7 @@ theorem elect_full_quartic_measured_terminal
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedQuarticTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2150,7 +2182,7 @@ theorem elect_full_quartic_measured_terminal
   obtain ⟨cap₂,pos₂,one₂,smoothTwo,L,α,r,hL,hα,hr,unit,guarded,elect⟩ := elect_full_quartic_prepaid_shape_history
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (atlas:=atlas) (names:=names) tensor tolerance hTolerance shapeOrder hShape unitCutoff href imm regular ranged
-    hflag hsite hd outer layer firsts hn hz solve prices
+    hflag hsite hd outer layer (@firsts) hn hz solve prices
   refine ⟨ratioPos,cap₂,pos₂,one₂,smoothTwo,L,α,r,hL,hα,hr,unit,guarded,?_⟩
   intro room roomPos cap compare velocity
   obtain ⟨chosen,quartic,high,orders,mc,mcPos,metric,atRequest⟩ := elect room roomPos cap compare velocity
@@ -2185,7 +2217,7 @@ theorem MeasuredShapePurchase.purchase_terminal_widths_observed
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2218,7 +2250,7 @@ theorem MeasuredShapePurchase.purchase_terminal_widths_observed
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedMeasuredTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2239,7 +2271,7 @@ theorem MeasuredShapePurchase.purchase_terminal_widths
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2272,7 +2304,7 @@ theorem MeasuredShapePurchase.purchase_terminal_widths
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedMeasuredTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2298,7 +2330,7 @@ charts, including all the observations of each elected terminal center. -/
 def InstalledReferenceCurvatureAt (order:ℕ) (early late:ℝ) : Prop :=
   ∀ i:«ι»,∀ center y:Model,y∈atlas.observationSet (fun _=>center) terminalWidth i →
     ∀ k≤order,‖αt⁻¹ • iteratedFDeriv ℝ (k+2)
-      (nativePosition (Fout ∘ (pull i)) center terminalWidth) y‖≤early+1+(if k=0 then late else 1)
+      (nativePosition (Fout ∘ (chartPullₚ i)) center terminalWidth) y‖≤early+1+(if k=0 then late else 1)
 
 /-- Use exactly the funded starts stored in the measured quartic run. The
 terminal bill precedes all held strengths and requests. Later prefix tables
@@ -2306,16 +2338,16 @@ supply a ratio ceiling and a Hessian price, and the responding graph
 supplies a base ceiling. Only the Hessian retains the later prefix price. -/
 theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (charge:ℝ) (cost:0≤charge)
     (hflag:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) :
+    (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) :
     ∃ early>0,∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
-      ∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤initPrice → 0≤stages →
+      ∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤ initPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
-      ∃ bmax>0,∀ (seeds:seedBank held u pl) (base:Scale) (width:Fin bCount→Scale)
-        (p e:Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
+      ∃ bmax>0,∀ (seeds:seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base:Installation.FiniteInstallationFamily.Scale) (width:Fin bCount→Installation.FiniteInstallationFamily.Scale)
+        (p e:Installation.FiniteInstallationFamily.Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
         ∀ (radius L₀ α₀ axes:ℝ) (shapeOrder G:ℕ) (fund column oldBill:ℝ)
           (fees:«ι»→FundedShapeCaps),J+1≤G →
         MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2323,11 +2355,11 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
           (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
           material radius L₀ α₀ axes initPrice shapeOrder G charge fund upper lower stages column oldBill
           hist fees held τ t A fee η u pl seeds base width p e →
-        let seq₀:=realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+        let seq₀:=realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
           width (fun j=>A*prefixRatio t j.castSucc) p (A*pulseR t)
         ∀ doors₀:∀ j≤bCount,ProjectionDoor (n:=n) (seq₀ j).F (seq₀ (j+1)).F,
           InstalledReferenceCurvatureAt (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors₀)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) J early H := by
   classical
@@ -2339,14 +2371,14 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
   refine ⟨early,earlyPos,?_⟩
   intro blocks₁ analytic₁ hα₁ guard₁ hg₁ held upper lower initPrice stages lo iniNN stNN hist
   have ph:=contMDiff_pi_module_iff.mp solved.2.1
-  obtain ⟨H,hH,r₁,hr₁,prefix⟩:=original_prefix_window_before_chart_grade U (recipe held)
+  obtain ⟨H,hH,r₁,hr₁,prefixWindow⟩:=original_prefix_window_before_chart_grade U (recipe held)
     (fun i=>ph i.castSucc) (ph (Fin.last bCount)) J upper lower initPrice stages lo iniNN stNN
   obtain ⟨r₂,hr₂,s₂,hs₂,terminal⟩:=chartPrices hist
   refine ⟨H,hH,min r₁ r₂,lt_min hr₁ hr₂,s₂,hs₂,?_⟩
   intro τ t ht under rates A fee η aSmall amp u pl
-  let bank:=criticalHistoryColumns «D» h₇ (col held u pl)
+  let bank:=criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl)
   let F:=criticalF u
-  obtain ⟨bmax,hbmax,graph⟩:=prefix A τ t aSmall ht (under.trans (min_le_left _ _))
+  obtain ⟨bmax,hbmax,graph⟩:=prefixWindow A τ t aSmall ht (under.trans (min_le_left _ _))
     rates bank F pl.graph_smooth
   refine ⟨bmax,hbmax,?_⟩
   intro seeds base width p e bsmall unitBase radius L₀ α₀ axes shapeOrder G fund column oldBill fees
@@ -2359,7 +2391,7 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
   have visible:center+(e:ℝ) • y∈tsupport (atlas.cutoff i):=by
     change y∈tsupport (nativeOuterCutoff (atlas.cutoff i) center e) at seen
     rwa [nativeOuterCutoff_tsupport] at seen
-  have jets:=terminal i (ord t) (pulseR t) (termR τ t) held _ _ _ rfl
+  have jets:=terminal i (axisRatioₚ t) (pulseR t) (termR τ t) held _ _ _ rfl
     (original_window_lower_order good gradeOK) covered (under.trans (min_le_right _ _)) amp
   exact graph G gradeOK (installedQuarticAmplitude atlas blocks₁ analytic₁ guard₁ hg₁/4) err column base width p e bsmall unitBase ini stagesAt payment i center
     (Register n) _ (Fin bCount) (Fin 2) _ _ _ _ good rfl old _ _ whole early jets
@@ -2371,14 +2403,14 @@ requests. The earlier curvature bound is the same witness used by the
 version quantified before all blocks and requests. -/
 theorem original_measured_reference_curvature_purchase (J:ℕ) (charge:ℝ) (cost:0≤charge)
     (hflag:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) :
-    ∃ early>0,∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤initPrice → 0≤stages →
+    (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) :
+    ∃ early>0,∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤ initPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
-      ∃ bmax>0,∀ (seeds:seedBank held u pl) (base:Scale) (width:Fin bCount→Scale)
-        (p e:Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
+      ∃ bmax>0,∀ (seeds:seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base:Installation.FiniteInstallationFamily.Scale) (width:Fin bCount→Installation.FiniteInstallationFamily.Scale)
+        (p e:Installation.FiniteInstallationFamily.Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
         ∀ (radius L₀ α₀ axes:ℝ) (shapeOrder G:ℕ) (fund column oldBill:ℝ)
           (fees:«ι»→FundedShapeCaps),J+1≤G →
         MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2386,11 +2418,11 @@ theorem original_measured_reference_curvature_purchase (J:ℕ) (charge:ℝ) (cos
           (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
           material radius L₀ α₀ axes initPrice shapeOrder G charge fund upper lower stages column oldBill
           hist fees held τ t A fee η u pl seeds base width p e →
-        let seq₀:=realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+        let seq₀:=realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
           width (fun j=>A*prefixRatio t j.castSucc) p (A*pulseR t)
         ∀ doors₀:∀ j≤bCount,ProjectionDoor (n:=n) (seq₀ j).F (seq₀ (j+1)).F,
           InstalledReferenceCurvatureAt (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors₀)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) J early H := by
   obtain ⟨early,positive,paid⟩:=original_measured_reference_curvature_purchase_before_request
@@ -2408,7 +2440,7 @@ def PricedQuarticTerminalHistoryWithCurvature
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2425,10 +2457,10 @@ def PricedQuarticTerminalHistoryWithCurvature
       smoothWeight rawSmooth hd hflag hsite solve.2.1 (originalCutoffBody atlas chart i)
       (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
     let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
-    ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
-      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
-        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+    ∃ seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door),∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
+      ∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) firstEntryₚ firstGradeₚ base ∧
+        ∃ (width : Fin bCount→Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale), (∀ l,(width l:ℝ)≤base) ∧
           (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
           (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
             (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
@@ -2437,11 +2469,11 @@ def PricedQuarticTerminalHistoryWithCurvature
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
             tensor radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
       hist fees held τ t A fee η u pl seeds base width p e ∧
-          let seq₁:=realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+          let seq₁:=realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
             width (fun j=>A*prefixRatio t j.castSucc) p (A*pulseR t)
           ∀ doors₁:∀ j≤bCount,ProjectionDoor (n:=n) (seq₁ j).F (seq₁ (j+1)).F,
             InstalledReferenceCurvatureAt (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+              (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors₁)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) J early late
 
@@ -2451,7 +2483,7 @@ theorem PricedQuarticTerminalHistory.with_curvature
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2467,18 +2499,18 @@ theorem PricedQuarticTerminalHistory.with_curvature
       tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
       radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
       hist fees held τ t A fee η u pl)
-    (curvature:∀ (seeds:seedBank held u pl) (base:Scale) (width:Fin bCount→Scale) (p e:Scale),
+    (curvature:∀ (seeds:seedBank held u (pl.smooth) (pl.immersive) (pl.door)) (base:Installation.FiniteInstallationFamily.Scale) (width:Fin bCount→Installation.FiniteInstallationFamily.Scale) (p e:Installation.FiniteInstallationFamily.Scale),
       (base:ℝ)≤bmax → (base:ℝ)≤1 →
       MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
             tensor radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
       hist fees held τ t A fee η u pl seeds base width p e →
-      let seq₁:=realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+      let seq₁:=realize (n:=n) (recipe held) (graphColumnsₚ held u pl) (referenceGraph u physicalHeight s)
         width (fun j=>A*prefixRatio t j.castSucc) p (A*pulseR t)
       ∀ doors₁:∀ j≤bCount,ProjectionDoor (n:=n) (seq₁ j).F (seq₁ (j+1)).F,
         InstalledReferenceCurvatureAt (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=axisRatioₚ t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors₁)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) J early late) :
     PricedQuarticTerminalHistoryWithCurvature (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2502,7 +2534,7 @@ price to the full original terminal history. -/
 theorem original_measured_reference_curvature_history_before_request
     (tensor:Fibre≃ₗ[ℝ]SymmetricSquare Model) (basis₀:Module.Basis (Fin n) ℝ Model)
     (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve:HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2511,10 +2543,10 @@ theorem original_measured_reference_curvature_history_before_request
     (packetRadius:ℝ) (J:ℕ) (charge:ℝ) (cost:0≤charge) :
     ∃ early>0,∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
-      ∀ (held upper lower initialPrice stages:ℝ),0<lower → 0≤initialPrice → 0≤stages →
+      ∀ (held upper lower initialPrice stages:ℝ),0<lower → 0≤ initialPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∀ (radius L₀ α₀ axisPrice:ℝ) (shapeOrder G:ℕ) (fund column bill:ℝ)
         (fees:«ι»→FundedShapeCaps),J+1≤G →
@@ -2563,7 +2595,7 @@ theorem original_fixed_collar_terminal_purchase
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2582,7 +2614,7 @@ theorem original_fixed_collar_terminal_purchase
       ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
       (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -2593,7 +2625,7 @@ theorem original_fixed_collar_terminal_purchase
           hist fees held τ t A fee η u pl) →
       ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -2617,7 +2649,7 @@ theorem original_fixed_collar_terminal_purchase
       (Metric.ball_subset_ball (show rooms.radius a.1/4≤rooms.radius a.1 by linarith) hx))
     exact U.patch_target _ inside.1
   obtain ⟨minimum,oneMinimum,summer⟩:=exists_elected_shape_atlas_room («D»:=«D») (seed:=seed)
-    (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+    (spray:=spray) (q:=purchasedRawDecode (n:=n) q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
     (h:=qFrame) tensor rawSmooth ec (fun a=>atlas.smoothChart (rooms.chart a.1))
     shapeOrder shapePositive K Ω (fun _=>isCompact_closedBall _ _) (fun _=>Metric.isOpen_ball)
     nested target (fun _=>charge) (fun _=>radius) (fun _=>chargeNonnegative) (fun _=>radiusPositive)
@@ -2680,7 +2712,7 @@ theorem original_fixed_collar_curvature_purchase
     (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -2695,11 +2727,11 @@ theorem original_fixed_collar_curvature_purchase
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
       ∀ (G:ℕ),shapeOrder+1≤G → J+1≤G → ∀ held≥minimum,
       ∀ (L₀ α₀ axisPrice initialPrice upper lower stages column bill fund:ℝ),
-      0≤axisPrice → 0≤initialPrice → 0<lower → 0≤stages → 0≤column → 0≤bill →
+      0≤axisPrice → 0≤ initialPrice → 0<lower → 0≤stages → 0≤column → 0≤bill →
       ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
       (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -2711,7 +2743,7 @@ theorem original_fixed_collar_curvature_purchase
       ∃ H>0,
       ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -3050,8 +3082,8 @@ label and every source tensor specified directly by the inventory. -/
 def CanonicalGroupedMeasuredMaterial
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (g : Reference.Draft.Metric n M)
     (neighborhoods : M→Set M) (Nmin : Fin 2→ℕ)
-    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E Q)
-    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
     (s : ℝ) (dist : M→M→ℝ) (cb db : ℝ) (lim : M→Amb)
     {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M) : Prop :=
     let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
@@ -3107,8 +3139,8 @@ theorem original_metric_canonical_measured_starts
       ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
-      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
-        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x)) ∧
+      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height,
+        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) height x)) ∧
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
@@ -3131,7 +3163,7 @@ theorem original_metric_canonical_measured_starts
     readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,buffered⟩ :=
     original_metric_preferred_buffered_starts_of_horizontalStart
-      (originalMeasuredThreshold_spec large).1 g U hU Nmin horizontal
+      (originalMeasuredThreshold_spec large).1 g U hU Nmin
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,?_⟩
@@ -3162,8 +3194,8 @@ def PreferredMeasuredGaussianProgram
         ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
         (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B' y i) v∈Nrm y.1) ∧ ‖B' y i‖=1) ∧
         (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
-        ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
+          (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        ∃ live : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
         ∃ q∈Metric.ball (0:Parameter) 1,∃ p∈Metric.ball (0:Parameter) 1,OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B' imm p ∧ OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
             (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B' p y i)=1) ∧
             OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
@@ -3199,7 +3231,7 @@ theorem BufferedMeasuredPencilProgram.preferred_gaussian_program
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) {rad : ℝ}
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) {rad : ℝ}
     (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (program : BufferedMeasuredPencilProgram (hh:=hh) (seed:=seed) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
       (θ:=θ) (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (ε:=ε) (g:=g) (g₀:=g₀) (h₇:=h₇)
@@ -3284,12 +3316,12 @@ def FundedPreferredGaussianFiber
           ∃ floor>(0:ℝ),∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
             MeasuredGroupedFrames («D»:=«D») (raw:=raw') (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf)
               (θ:=θ) (d:=d) (ds:=ds) (g:=g) (δ:=δ) (C:=C) (code:=code) (ε:=ε) (f:=f) floor ∧
-            SignedSolvedAt «D» raw' z m ρ θ d ds δ C code ε ∧
+            HistoryCoordinates.solvedWindow «D» raw' z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry «D» raw' z seed m ρ sf θ d ds ε δ C code b g weight r ∧
             WholePaymentFirsts «D» z m raw' sf d ds C code (originalPaidCopyWeight K copies) ε
-              (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+              (solvedScalarFamily (CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
                 restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw' i x) ε) ∧
-            GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+            HistoryCoordinates.GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
             PreferredMeasuredGaussianProgram (b:=b) («D»:=«D») (raw:=raw') (z:=z) (m:=m)
               (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
               (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
@@ -3332,7 +3364,7 @@ theorem FundedGroupedPencilFiber.preferred_gaussian_fiber
   refine ⟨z,m,member,candidate,main,mixed,directions,initial,floor,floorPos,?_⟩
   intro upper upperPos
   obtain ⟨ε,hε,groups,solve,geom,firsts,prices,program⟩ := next upper upperPos
-  refine ⟨ε,hε,groups,solve,geom,firsts,prices,?_⟩
+  refine ⟨ε,hε,groups,solve,geom,(@firsts),prices,?_⟩
   exact BufferedMeasuredPencilProgram.preferred_gaussian_program
     (b:=b) («D»:=«D») (hh:=hh) (seed:=seed) (rawSmooth:=smoothRaw) (core:=K) (copies:=copies)
     (atlas:=atlas) (names:=names) tensor chart charts href imm sites.layout.donor_smooth
@@ -3343,8 +3375,8 @@ are fixed before asking for a terminal tolerance. -/
 def OriginalPreferredGaussianMaterial
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (g : Reference.Draft.Metric n M)
     (neighborhoods : M→Set M) (Nmin : Fin 2→ℕ)
-    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E Q)
-    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
     (s : ℝ) (dist : M→M→ℝ) (cb db : ℝ) (lim : M→Amb)
     {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) : Prop :=
@@ -3408,8 +3440,8 @@ theorem original_metric_preferred_gaussian_histories
       ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
-      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
-        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x)) ∧
+      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height,
+        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) height x)) ∧
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
@@ -3641,9 +3673,9 @@ theorem originalCompleteMatrixRows_kernel_frame
 end FullMatrixRows
 
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
-local notation "criticalMark" x angle pulse => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
+local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
 local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
-  radius₁ B spray (materialRawDecode q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
+  radius₁ B spray (purchasedRawDecode (n:=n) q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
 
 /-- The explicit matrix of the full original held and Fourier packet in the
 registered coordinates of this observation. -/
@@ -3691,9 +3723,9 @@ theorem ElectedPulseGeometry.complete_registered_rows
 
   have held : ExactHeldMap n G := ((geom.choose_spec.2.2.1 mark).1).1
   have same : R.domRestrict G.ker=
-      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q) mark).toLinearMap :=
+      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (purchasedRawDecode (n:=n) q) mark).toLinearMap :=
     electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code (materialPulseInterval 4).2.1
-      radius₁ B spray (materialRawDecode q) pulse x angle
+      radius₁ B spray (purchasedRawDecode (n:=n) q) pulse x angle
   have hR : Surjective (R.domRestrict G.ker) := by
     rw [same]
     exact (rot.2.1 mark).2
@@ -3729,8 +3761,8 @@ def RegisteredPreferredGaussianProgram
         ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
         (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B' y i) v∈Nrm y.1) ∧ ‖B' y i‖=1) ∧
         (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
-        ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
+          (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        ∃ live : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
         ∃ q∈Metric.ball (0:Parameter) 1,∃ p∈Metric.ball (0:Parameter) 1,OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B' imm p ∧ OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
             (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B' p y i)=1) ∧
             OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
@@ -3831,12 +3863,12 @@ def FundedRegisteredCriticalFiber
           ∃ floor>(0:ℝ),∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
             MeasuredGroupedFrames («D»:=«D») (raw:=raw') (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf)
               (θ:=θ) (d:=d) (ds:=ds) (g:=g) (δ:=δ) (C:=C) (code:=code) (ε:=ε) (f:=f) floor ∧
-            SignedSolvedAt «D» raw' z m ρ θ d ds δ C code ε ∧
+            HistoryCoordinates.solvedWindow «D» raw' z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry «D» raw' z seed m ρ sf θ d ds ε δ C code b g weight r ∧
             WholePaymentFirsts «D» z m raw' sf d ds C code (originalPaidCopyWeight K copies) ε
-              (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+              (solvedScalarFamily (CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
                 restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw' i x) ε) ∧
-            GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+            HistoryCoordinates.GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
             (∀ (mark : PaidMark n M lowerₚ upperₚ) (c : M) (src : mark.1∈(extChartAt IM c).source),
               OriginalRegisteredGammaAt (b:=b) («D»:=«D») (raw:=raw') (z:=z) (m:=m) (ρ:=ρ) (θ:=θ)
                 (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (ε:=ε) mark src) ∧
@@ -3878,7 +3910,7 @@ theorem FundedPreferredGaussianFiber.registered_candidate
   refine ⟨z,m,member,candidate,main,mixed,directions,initial,floor,floorPos,?_⟩
   intro upper upperPos
   obtain ⟨ε,hε,groups,solve,geom,firsts,prices,program⟩ := next upper upperPos
-  refine ⟨ε,hε,groups,solve,geom,firsts,prices,?_,?_⟩
+  refine ⟨ε,hε,groups,solve,geom,(@firsts),prices,?_,?_⟩
   · intro mark c src
     exact ElectedPulseGeometry.registered_gamma_rows (rawSmooth:=smoothRaw) r geom mark src
   · exact PreferredMeasuredGaussianProgram.registered_menus
@@ -3890,8 +3922,8 @@ held matrix and full critical matrix at the winning Gaussian rotation. -/
 def OriginalRegisteredCriticalMaterial
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (g : Reference.Draft.Metric n M)
     (neighborhoods : M→Set M) (Nmin : Fin 2→ℕ)
-    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E Q)
-    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
     (s : ℝ) (dist : M→M→ℝ) (cb db : ℝ) (lim : M→Amb)
     {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) : Prop :=
@@ -3946,8 +3978,8 @@ theorem original_metric_registered_critical_starts
       ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
-      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
-        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x)) ∧
+      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height,
+        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) height x)) ∧
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
@@ -4160,7 +4192,7 @@ theorem OriginalCriticalPacketRows.unit_kernel
     let co := originalStressCoordinates b chart
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε k
     let cols := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
-      (materialRawDecode q) (fun y => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse y))
+      (purchasedRawDecode (n:=n) q) (fun y => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse y))
     let R := originalFourierResidual «D» raw z sf ds x (fun l => (cols l x).toLinearMap) angle
     let full := completePacketOperator (inventoryMeasuredRowNames «D») frame G R
     let A := originalReadingMatrix co full
@@ -4439,7 +4471,7 @@ variable {Fibre W X : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ F
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 local notation "MaterialTotal" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x)
-local notation "MaterialTotalModel" => IM.prod 𝓘(ℝ,SymmetricSquare Model)
+local notation "MaterialTotalModel" => (IM).prod 𝓘(ℝ,SymmetricSquare Model)
 
 /-- The total-space lift of material chart coordinates, using the original
 bundle trivialization and the chosen material tensor coordinates. -/
@@ -4499,7 +4531,7 @@ private theorem localMaterialEnergy_smooth (b₀ : Basis (Fin n) ℝ Model) (c :
   have foot : ContMDiffOn 𝓘(ℝ,Model×Fibre) IM ∞ (fun p => (carrier p).proj) Ω :=
     fun p hp => (Bundle.contMDiffWithinAt_totalSpace.mp (lift p hp)).1
   have metric := (contMDiff_stressMetricCLM g).comp_contMDiffOn foot
-  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (IM.prod 𝓘(ℝ,ℝ)) ∞
+  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) ((IM).prod 𝓘(ℝ,ℝ)) ∞
       (fun p => TotalSpace.mk' ℝ (E:=fun _ : M => ℝ) (carrier p).proj
         (stressMetricCLM g (carrier p).proj (carrier p).snd (carrier p).snd)) Ω :=
     metric.clm_bundle_apply₂ lift lift
@@ -4660,7 +4692,7 @@ theorem weighted_jet_fderiv {X₀ Y₀ : Type*}
   calc
     ((v:ℝ)^k*‖iteratedFDeriv ℝ (k+1) field x‖)*(v:ℝ) =
         (v:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) field x‖ := by rw [pow_succ]; ring
-    _≤R:=price.2 (k+1) (Nat.add_le_add_right hk 1) x hx
+    _≤R:=price.2 (k+1) (add_le_add hk le_rfl) x hx
 
 
 /-- The actual changing reader acts on the actual changing complete
@@ -4836,8 +4868,8 @@ open MeasureTheory Metric NewBatch06 GlobalEmbedding.Upgrade Correction.Phase1 G
 open scoped MeasureTheory ComplexOrder MatrixOrder
 
 variable {Fibre : Type} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
-  {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M Model} {σ : ℝ} {h : ℕ}
-  {N : NormalMeanChart Fibre h F e σ} {y : Model} {hy : y ∈ N.domain}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ} {h : ℕ}
+  {N : NormalMeanChart Fibre h F e σ} {y : (CriticalEmbedding.E n)} {hy : y ∈ N.domain}
   {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Orthogonal projection preserves the value of the original covector
@@ -4916,10 +4948,10 @@ dimensions. Integration on a sheet remains integration under its original law. -
 private theorem measurable_physical_sheet {J : Type*} (Θ : J → Type*)
     [m : ∀ j, MeasurableSpace (Θ j)] (j : J) : MeasurableEmbedding (@Sigma.mk J Θ j) where
   injective := fun _ _ h => by cases h; rfl
-  measurable := fun _ hs => measurableSet_iInf.mp hs j
+  measurable := Measurable.of_le_map (iInf_le _ j)
   measurableSet_image' := by
     intro s hs
-    apply measurableSet_iInf.mpr
+    apply MeasurableSpace.measurableSet_iInf.mpr
     intro i
     change MeasurableSet (Sigma.mk i ⁻¹' (Sigma.mk j '' s))
     by_cases eq : i = j
@@ -4929,7 +4961,8 @@ private theorem measurable_physical_sheet {J : Type*} (Θ : J → Type*)
     · have empty : Sigma.mk i ⁻¹' (Sigma.mk j '' s) = ∅ := by
         apply Set.eq_empty_iff_forall_notMem.mpr
         rintro t ⟨θ,_,same⟩
-        exact eq (congrArg Sigma.fst same).symm
+        have projected := congrArg Sigma.fst same
+        exact eq projected.symm
       rw [empty]; exact MeasurableSet.empty
 
 def physical_tagged_menu {count dim : ℕ} (hc : 0 < count)
@@ -5116,7 +5149,7 @@ section OriginalAngularSheet
 variable {r : ℕ} {A P K κ : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K] [Fintype κ] [DecidableEq κ]
-  {C₀ : Fibre →L[ℝ] CriticalEmbedding.E h} {dC₀ : Model →L[ℝ] Fibre →L[ℝ] CriticalEmbedding.E h}
+  {C₀ : Fibre →L[ℝ] CriticalEmbedding.E h} {dC₀ : (CriticalEmbedding.E n) →L[ℝ] Fibre →L[ℝ] CriticalEmbedding.E h}
 
 /-- The cell's original parameter is fixed while both coordinates of
 its shape jet vary with the reached map. -/
@@ -5128,9 +5161,9 @@ theorem frozen_mean_jet_smooth (N : NormalMeanChart Fibre h F e σ) (p : A) :
   contDiffOn_const.prodMk (N.rowSmooth.prodMk (N.rowSmooth.fderiv_of_isOpen N.openDomain (m:=∞) (by simp)))
 
 variable (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre)
-  (basis : Basis (Fin n) ℝ Model)
+  (basis : Basis (Fin n) ℝ (CriticalEmbedding.E n))
   (source : NativeCubicCenter r N.stress metric basis C₀ dC₀ P K κ)
-  (cell : NativeMarkedCell r A P Model Fibre (CriticalEmbedding.E h) (Fin n))
+  (cell : NativeMarkedCell r A P (CriticalEmbedding.E n) Fibre (CriticalEmbedding.E h) (Fin n))
   (stem : A)
 
 def frozen_mean_point (p : Model × NativeMarkSource r cell.d) :=
@@ -5172,7 +5205,7 @@ def frozen_purchased_angular_field (positive : ∀ w : Fibre,w≠0 → 0<metric 
     positive (N.positive p.1 hp.1) basis _ _ _ _ _ (samples (inc p) hp.2).1
 
 /-- The compact restriction retains the original positive Haar mass. -/
-private theorem original_body_mass {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+theorem original_body_mass {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z] (ν : Measure Z)
     [ν.IsAddHaarMeasure] (L : Set Z) (hc : IsCompact L) (pos : 0 < ν L) :
     0 < compactMaterialHaar L ν univ := by
@@ -5353,12 +5386,12 @@ theorem terminalNonordinaryProjection_fixed {n₁ p₁ q₁:ℕ}
   · rw [if_pos ordinary,supported i ordinary,zero_mul]
   · rw [if_neg ordinary,mul_one]
 
-/-- The complete physical terminal frame is the original diagonal
-followed by the two actual polar operators. Hence it dominates the
-original weak projection uniformly in the later held strength. -/
 open Installation Installation.PolarGap Installation.FiniteInstallationFamily
   Installation.TerminalMetricBudget Installation.NativeAccelerationJets
   Installation.DonorGramJets Installation.PulseStageMetricBudget in
+/-- The complete physical terminal frame is the original diagonal
+followed by the two actual polar operators. Hence it dominates the
+original weak projection uniformly in the later held strength. -/
 theorem physical_terminal_nonordinary_floor {n₁ q₁ p₁ d₁:ℕ}
     {Reg La Do Co:Type*} [Fintype La] [Fintype Do] [Fintype Co]
     (w:Window Reg La Do Co n₁ d₁ p₁) (frame:OldFrame n₁ p₁ q₁)
@@ -5415,11 +5448,11 @@ local notation "JFrame" => (JOut →L[ℝ] CriticalEmbedding.E (criticalDim n))
 local notation "JRaw" => (A × ((Fibre →L[ℝ] JOut) × (Model →L[ℝ] Fibre →L[ℝ] JOut)))
 local notation "JHost" => (JRaw × JFrame)
 local notation "JDual" => StrongDual ℝ Fibre
-variable (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre ≃L[ℝ] JDual)
-  (basis : Basis (Fin n) ℝ Model)
-  {C₀ : Fibre →L[ℝ] JOut} {dC₀ : Model →L[ℝ] Fibre →L[ℝ] JOut}
+variable (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (metric : Fibre ≃L[ℝ] (StrongDual ℝ Fibre))
+  (basis : Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  {C₀ : Fibre →L[ℝ] (CriticalEmbedding.E h)} {dC₀ : (CriticalEmbedding.E n) →L[ℝ] Fibre →L[ℝ] (CriticalEmbedding.E h)}
   (src : NativeCubicCenter r tensor metric basis C₀ dC₀ P K κ)
-  (cell : NativeMarkedCell r A P Model Fibre JOut (Fin n))
+  (cell : NativeMarkedCell r A P (CriticalEmbedding.E n) Fibre (CriticalEmbedding.E h) (Fin n))
 
 /-- The ambient normal vector uses the actual frame and both entries of
 the measured covector. No choice of frame coordinates is made here. -/
@@ -5737,8 +5770,8 @@ theorem jointPhysicalHaarColumn_tube
     (μ : Measure (NativeMarkSource r cell.d)) [μ.IsAddHaarMeasure]
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard) (ρ bmax : ℝ) (hρ : 0<ρ)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w : JRaw, dist w v≤ρ → cell.works tensor metric basis src μ L w) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w : JRaw,dist w v≤δ₀ →
+    (bought : ∀ v∈V,∀ w : JRaw, _root_.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
+    ∃ δ₀>0,δ₀≤ρ ∧ ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w : JRaw,_root_.dist w v≤δ₀ →
       ∀ b : JFrame,‖b‖≤bmax →
         let f := jointPhysicalHaarColumn tensor metric basis src cell a L μ
         ‖f (w,b)‖≤price ∧ ∀ k≤J,‖iteratedFDeriv ℝ k f (w,b)‖≤price := by
@@ -5764,16 +5797,13 @@ theorem jointPhysicalHaarColumn_tube
   have room (w : JRaw) (hw : w∈tube) : w∈«near» ∧ Surjective (row w) := by
     obtain ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩ := hw
     have hu : ‖u‖≤δ₀ := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
-    have dx : dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
+    have dx : _root_.dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
     obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (ρ-δ₀) (sub_pos.mpr gap)
     refine ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr ?_⟩,?_⟩
     · exact (dist_triangle _ x _).trans_lt (by linarith)
     · have base : x∈B := (closure_minimal inside kB.isClosed) inV
       apply stable _ ⟨x,base,rfl⟩ _
-      have dc : dist (row (x+u)) (row x) ≤ dist (x+u) x :=
-        (le_max_left _ _).trans (le_max_right _ _)
-      exact (show ‖row (x+u)-row x‖≤δ₀ by simpa only [dist_eq_norm] using dc.trans dx).trans
-        (min_le_left _ _)
+      exact ((purchasedRawDistance (x+u) x).mp dx).2.1.trans (min_le_left _ _)
   let K₀ : Set JHost := tube ×ˢ Metric.closedBall (0:JFrame) bmax
   have k₀ : IsCompact K₀ := kt.prod (isCompact_closedBall _ _)
   have sub : K₀⊆O := fun z hz => room z.1 hz.1
@@ -5903,8 +5933,8 @@ theorem jointHaarWeight_paid
 private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1) :
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ H : Set JRaw, IsCompact H ∧
-      (∀ v∈V,∀ w,dist w v≤δ₀ → w∈H) ∧
-      ∀ w∈H,Surjective w.2.1 ∧ ∃ v∈V,dist w v<ρ := by
+      (∀ v∈V,∀ w,_root_.dist w v≤δ₀ → w∈H) ∧
+      ∀ w∈H,Surjective w.2.1 ∧ ∃ v∈V,_root_.dist w v<ρ := by
   classical
   let «near» : Set JRaw := ⋃ v : V,Metric.ball (v:JRaw) ρ
   have on : IsOpen «near» := isOpen_iUnion fun _ => Metric.isOpen_ball
@@ -5924,16 +5954,13 @@ private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
   have room (w : JRaw) (hw : w∈tube) : w∈«near» ∧ Surjective (row w) := by
     obtain ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩ := hw
     have hu : ‖u‖≤δ₀ := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
-    have dx : dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
+    have dx : _root_.dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
     obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (ρ-δ₀) (sub_pos.mpr gap)
     refine ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr ?_⟩,?_⟩
     · exact (dist_triangle _ x _).trans_lt (by linarith)
     · have base : x∈B := (closure_minimal inside kB.isClosed) inV
       apply stable _ ⟨x,base,rfl⟩ _
-      have dc : dist (row (x+u)) (row x) ≤ dist (x+u) x :=
-        (le_max_left _ _).trans (le_max_right _ _)
-      exact (show ‖row (x+u)-row x‖≤δ₀ by simpa only [dist_eq_norm] using dc.trans dx).trans
-        (min_le_left _ _)
+      exact ((purchasedRawDistance (x+u) x).mp dx).2.1.trans (min_le_left _ _)
   refine ⟨δ₀,hd₀,gap.le,tube,kt,?_,?_⟩
   · intro v hv w hw
     refine ⟨(v,w-v),⟨subset_closure hv,?_⟩,?_⟩
@@ -6008,8 +6035,8 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w : JRaw,dist w v≤ρ → cell.works tensor metric basis src μ L w) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∀ strength:ℝ,0<strength → ∃ floor>0,∀ v∈V,∀ w : JRaw,dist w v≤δ₀ →
+    (bought : ∀ v∈V,∀ w : JRaw,_root_.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
+    ∃ δ₀>0,δ₀≤ρ ∧ ∀ strength:ℝ,0<strength → ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.dist w v≤δ₀ →
       ∀ b:JFrame,‖b‖≤frameBound → (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
       ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
         (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
@@ -6042,7 +6069,7 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
       t.val hit (raw w hw).1 work b).2.1
     let lifted : L → NativeMarkSource r cell.d × JHost := fun θ => (θ.val,(w,b))
     have liftCont : Continuous lifted := continuous_subtype_val.prodMk continuous_const
-    exact atPoint.comp t liftCont.continuousAt
+    exact atPoint.comp liftCont.continuousAt
   have ih : Integrable f₁ ν := by
     rw [←integrableOn_univ]
     exact ct.continuousOn.integrableOn_compact isCompact_univ
@@ -6068,8 +6095,8 @@ theorem jointPhysicalHaarColumn_signed_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ strength frameBound : ℝ) (hρ : 0<ρ) (hs : 0<strength) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w : JRaw,dist w v≤ρ → cell.works tensor metric basis src μ L w) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w : JRaw,dist w v≤δ₀ →
+    (bought : ∀ v∈V,∀ w : JRaw,_root_.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
+    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.dist w v≤δ₀ →
       ∀ b:JFrame,‖b‖≤frameBound → (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
       ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
         (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
@@ -6129,7 +6156,7 @@ private theorem compact_joint_haar_column_upper
   have liftCont : Continuous lift :=
     (continuous_const.smul continuous_subtype_val).prodMk continuous_const
   have cf : Continuous (fun t=>fn (lift t)) :=
-    continuous_iff_continuousAt.mpr fun t=>(atShift _ (hLift t)).comp t liftCont.continuousAt
+    continuous_iff_continuousAt.mpr fun t=>(atShift _ (hLift t)).comp liftCont.continuousAt
   have ih : Integrable (fun t=>fn (lift t)) ν := by
     rw [←integrableOn_univ]
     exact cf.continuousOn.integrableOn_compact isCompact_univ
@@ -6156,11 +6183,11 @@ theorem jointPhysicalHaarColumn_uniform_scale_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w:JRaw,dist w v≤ρ→cell.works tensor metric basis src μ L w) :
+    (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ M₀>0,
-      (∀ v∈V,∀ w:JRaw,dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
+      (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
         ∀ a∈Icc 0 ρ,‖jointPhysicalHaarColumn tensor metric basis src cell a L μ (w,b)‖≤M₀) ∧
-      ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 ρ,∀ v∈V,∀ w:JRaw,dist w v≤δ₀ →
+      ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 ρ,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k (jointPhysicalHaarColumn tensor metric basis src cell a L μ) (w,b)‖≤price := by
   classical
@@ -6275,11 +6302,11 @@ theorem jointPhysicalHaarColumn_upper_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w:JRaw,dist w v≤ρ→cell.works tensor metric basis src μ L w) :
+    (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ M₀>0,
-      (∀ v∈V,∀ w:JRaw,dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
+      (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
         ∀ a∈Icc 0 ρ,‖jointPhysicalHaarColumn tensor metric basis src cell a L μ (w,b)‖≤M₀) ∧
-      ∀ a∈Ioc 0 ρ,∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,dist w v≤δ₀ →
+      ∀ a∈Ioc 0 ρ,∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k (jointPhysicalHaarColumn tensor metric basis src cell a L μ) (w,b)‖≤price := by
   classical
@@ -6336,9 +6363,9 @@ private theorem compact_joint_gaussian_raw
     (H : Set JRaw) (kH : IsCompact H) (onto : ∀ w∈H,Surjective w.2.1)
     (bought : ∀ w∈H,cell.works tensor metric basis src μ L w) :
     let raw := jointPhysicalGaussianRaw tensor metric basis src cell
-    ∃ λ>0,
+    ∃ «λ»>0,
       (∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,∀ b:JFrame,‖b‖≤frameBound →
-        ∀ u:Model,λ*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
+        ∀ u:Model,«λ»*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
       ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k raw (a • t,(w,b))‖≤price := by
@@ -6370,13 +6397,13 @@ private theorem compact_joint_gaussian_raw
     cr.snd.fst.comp continuous_fst.continuousOn (fun _ h=>h.1)
   have cont : ContinuousOn (fun q:(Θ×JHost)×Model=>(raw q.1).2.1 q.2 q.2) sphereBody :=
     (form.clm_apply continuous_snd.continuousOn).clm_apply continuous_snd.continuousOn
-  obtain ⟨λ,hλ,unit⟩ := ks.exists_forall_le' cont (a:=0) (by
+  obtain ⟨«λ»,hλ,unit⟩ := ks.exists_forall_le' cont (a:=0) (by
     intro q hq
     apply (atV q.1 hq.1).2 q.2
     intro zero
     have h := hq.2
     simpa [zero] using h)
-  have floor (p:Θ×JHost) (hp:p∈V) (y:Model) : λ*‖y‖^2≤(raw p).2.1 y y := by
+  have floor (p:Θ×JHost) (hp:p∈V) (y:Model) : «λ»*‖y‖^2≤(raw p).2.1 y y := by
     by_cases z:y=0
     · simp [z]
     have pos := norm_pos_iff.mpr z
@@ -6388,12 +6415,12 @@ private theorem compact_joint_gaussian_raw
     have scale : (raw p).2.1 y y=‖y‖^2*(raw p).2.1 u u := by
       calc _ = (raw p).2.1 (‖y‖ • u) (‖y‖ • u) := by rw [recover]
            _ = _ := by simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul];ring
-    rw [scale,mul_comm λ]
+    rw [scale,mul_comm «λ»]
     exact mul_le_mul_of_nonneg_left read (sq_nonneg _)
   have placed (a:ℝ) (ha:a∈Icc 0 ρ) (t:Θ) (ht:t∈L) (w:JRaw) (hw:w∈H)
       (b:JFrame) (hb:‖b‖≤frameBound) : (a • t,(w,b))∈V :=
     ⟨⟨(a,t),⟨ha,ht⟩,rfl⟩,hw,by simpa only [Metric.mem_closedBall,dist_zero_right] using hb⟩
-  refine ⟨λ,hλ,fun a ha t ht w hw b hb=>floor _ (placed a ha t ht w hw b hb),?_⟩
+  refine ⟨«λ»,hλ,fun a ha t ht w hw b hb=>floor _ (placed a ha t ht w hw b hb),?_⟩
   intro J
   have each (k:ℕ) : ∃ fee>0,∀ p∈V,‖iteratedFDeriv ℝ k raw p‖≤fee := by
     have continuous : ContinuousOn (iteratedFDeriv ℝ k raw) V := fun p hp=>
@@ -6419,23 +6446,23 @@ theorem jointPhysicalGaussianRaw_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w:JRaw,dist w v≤ρ→cell.works tensor metric basis src μ L w) :
+    (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     let raw := jointPhysicalGaussianRaw tensor metric basis src cell
-    ∃ δ₀>0,δ₀≤ρ ∧ ∃ λ>0,
-      (∀ v∈V,∀ w:JRaw,dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
-        ∀ a∈Icc 0 ρ,∀ t∈L,∀ u:Model,λ*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
-      ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,dist w v≤δ₀ →
+    ∃ δ₀>0,δ₀≤ρ ∧ ∃ «λ»>0,
+      (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
+        ∀ a∈Icc 0 ρ,∀ t∈L,∀ u:Model,«λ»*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
+      ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ a∈Icc 0 ρ,∀ t∈L,∀ k≤J,
           ‖iteratedFDeriv ℝ k raw (a • t,(w,b))‖≤price := by
   intro raw
   obtain ⟨δ₀,hd,below,H,kH,contain,«near»⟩ :=
     compact_signed_raw_tube ρ hρ B V kB inside onto
-  obtain ⟨λ,hλ,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
+  obtain ⟨«λ»,hλ,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
     positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(«near» w hw).1) (by
       intro w hw
       obtain ⟨v,hv,close⟩ := («near» w hw).2
       exact bought v hv w close.le)
-  refine ⟨δ₀,hd,below,λ,hλ,?_,?_⟩
+  refine ⟨δ₀,hd,below,«λ»,hλ,?_,?_⟩
   · intro v hv w hw b hb a ha t ht
     exact floor a ha t ht w (contain v hv w hw) b hb
   · intro J
@@ -7045,7 +7072,7 @@ theorem jointPhysicalHaarColumn_integrable
       t.val within onto bought frame).2.1
     let lifted:L→NativeMarkSource r cell.d × JHost:=fun θ=>(θ.val,(w,frame))
     have liftCont:Continuous lifted:=continuous_subtype_val.prodMk continuous_const
-    exact atPoint.comp t liftCont.continuousAt
+    exact atPoint.comp liftCont.continuousAt
   rw [←integrableOn_univ]
   exact continuous.continuousOn.integrableOn_compact isCompact_univ
 
@@ -7238,13 +7265,13 @@ theorem jointPhysicalHaarColumn_signed_tube_of_projected_right {WeakSpace:Type*}
     (og:IsOpen cell.guard) (rg:cell.smoothOnGuard)
     (ρ frameBound:ℝ) (hρ:0<ρ) (small:ρ≤cell.scale)
     (B V:Set JRaw) (kB:IsCompact B) (inside:V⊆B) (onto:∀ v∈B,Surjective v.2.1)
-    (bought:∀ v∈V,∀ w:JRaw,dist w v≤ρ→cell.works tensor metric basis src μ L w)
+    (bought:∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w)
     (W:JOut→L[ℝ]WeakSpace)
-    (seen:∀ v∈V,∀ w:JRaw,dist w v≤ρ→∀ a∈Icc 0 ρ,∀ t∈L,∃ i:Fin 2,
+    (seen:∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→∀ a∈Icc 0 ρ,∀ t∈L,∃ i:Fin 2,
       let pt:=(w,cell.sectionPoint w+a • t)
       let ξ:=src.chart (1,cell.angle pt)
       W (jointPhysicalRightLift tensor metric w.2.1 ξ (cell.right pt i))≠0) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w:JRaw,dist w v≤δ₀ →
+    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
       ∀ frame:JFrame,‖frame‖≤frameBound →
       (∀ u:JOut,‖W u‖≤‖frame u‖) → ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
       (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
@@ -7315,10 +7342,10 @@ theorem jointPhysicalRightPair_continuousAt
   let p:Θ×JRaw:=(t,w)
   let pt:Θ×JRaw→JRaw×Θ:=fun x=>(x.2,cell.sectionPoint x.2+x.1)
   let ξ:=fun x:Θ×JRaw=>src.chart (1,cell.angle (pt x))
-  have section:ContDiffAt ℝ ∞ (fun x:Θ×JRaw=>cell.sectionPoint x.2) p:=
+  have sectionSmooth : ContDiffAt ℝ ∞ (fun x:Θ×JRaw=>cell.sectionPoint x.2) p:=
     bought.2.1.comp p contDiff_snd.contDiffAt
   have joint:ContDiffAt ℝ ∞ pt p:=
-    contDiff_snd.contDiffAt.prodMk (section.add contDiff_fst.contDiffAt)
+    contDiff_snd.contDiffAt.prodMk (sectionSmooth.add contDiff_fst.contDiffAt)
   have face:ContDiffAt ℝ ∞ ξ p:=
     src.chart.contDiff.contDiffAt.comp p
       (contDiffAt_const.prodMk ((rg.2.2.2.contDiffAt (og.mem_nhds within)).comp p joint))
@@ -7547,7 +7574,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤framePrice →
+      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤framePrice →
         ‖column k (w,b)‖≤price ∧ ∀ l≤J,‖iteratedFDeriv ℝ l (column k) (w,b)‖≤price := by
   classical
   intro anchors nominal column
@@ -7569,7 +7596,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices
     exact (T.source ⟨z,hz⟩).onto
   let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
   have each (k:T.centers) :
-      ∃ d>0,d≤r₀ ∧ ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,dist w v≤d →
+      ∃ d>0,d≤r₀ ∧ ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
         ∀ b:Frames₁,‖b‖≤framePrice →
           ‖column k (w,b)‖≤price ∧ ∀ l≤J,‖iteratedFDeriv ℝ l (column k) (w,b)‖≤price := by
     let x : B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
@@ -7582,15 +7609,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices
       positive a ha (hs.trans scale) (body x _) (compact x _) (law x _) og rg r₀ framePrice
       T.positive (nominal '' anchors) (family k) kb incl onto ?_
     rintro _ ⟨z,hz,rfl⟩ w hw
-    have dp : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
-    have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
-      simpa only [dist_eq_norm] using
-        (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
-          (le_max_left _ _).trans ((le_max_right _ _).trans hw))
-    have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-      simpa only [dist_eq_norm] using
-        (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-          (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+    obtain ⟨dp,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
     exact (test z hz w.1 dp w.2.1 dc w.2.2 dj
       (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) z : Fibre)
       (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
@@ -7662,14 +7681,11 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ₀)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
       (hD:‖D₁-outputOrbitJet (room.jet angular) z‖≤δ₀) :
-      dist (R.raw l C D₁)
+      _root_.dist (R.raw l C D₁)
         (z.val,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))≤δ₀ := by
-    change max (dist (R.stem l) z.val)
-      (max (dist C (outputOrbitShape (room.shape packet) z))
-        (dist D₁ (outputOrbitJet (room.jet angular) z)))≤δ₀
-    refine max_le ((R.stem_near l z hz).le.trans (by linarith)) (max_le ?_ ?_)
-    · simpa only [dist_eq_norm] using hC
-    · simpa only [dist_eq_norm] using hD
+    exact (purchasedRawDistance (R.raw l C D₁)
+      (z.val,outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z)).mpr
+        ⟨(R.stem_near l z hz).le.trans (by linarith only [hδ₀]),hC,hD⟩
   obtain ⟨M₀,hM₀,zeroPrice⟩ := priced 0
   refine ⟨δ₀,hδ₀,below,R,M₀,hM₀,?_,?_⟩
   · intro l z hz C hC D₁ hD b hb
@@ -7742,7 +7758,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∀ strength:ℝ,0<strength → ∃ γ>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         (∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q := by
@@ -7767,7 +7783,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
   let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
   have each (k:T.centers) :
       ∃ d>0,d≤r₀ ∧ ∀ strength:ℝ,0<strength → ∃ l>0,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤d → ∀ b:Frames₁,‖b‖≤frameBound →
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           (∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
           ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
             l≤sg*column k a (w,b) q := by
@@ -7777,18 +7793,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    have wf : ∀ v∈family k,∀ w:Raw₁,dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
-      have ds : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
-      have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
-            (le_max_left _ _).trans ((le_max_right _ _).trans hw))
-      have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-            (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+      obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
       exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (stress z.val.1)
         (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
         (by simpa only [sub_self,abs_zero] using T.positive.le)).1
@@ -7801,15 +7809,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
     obtain ⟨l,hl,pay⟩:=floorAt strength strengthPos
     refine ⟨l,hl,?_⟩
     intro z hz w hw b hb floorB a ha sl q hq sg hsg
-    have dp : dist w.1 z.val≤r₀ := (le_max_left _ _).trans (hw.trans below)
-    have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
-      simpa only [dist_eq_norm] using
-        (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
-          (le_max_left _ _).trans ((le_max_right _ _).trans (hw.trans below)))
-    have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-      simpa only [dist_eq_norm] using
-        (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-          (le_max_right _ _).trans ((le_max_right _ _).trans (hw.trans below)))
+    obtain ⟨dp,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp (hw.trans below)
     have node := (T.haar_box k z hz w.1 dp w.2.1 dc w.2.2 dj q hq sg hsg).2 a ha sl
     exact pay _ ⟨z,hz,rfl⟩ w hw b hb floorB a ha sl q sg (fun θ hθ => (node.1 θ hθ).1.le)
   choose d hd below floorAt using each
@@ -7843,7 +7843,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ γ>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         (∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q := by
@@ -7877,10 +7877,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_angular_haar_norms
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,
-      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ →
+      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ →
         ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,‖column k a (w,b)‖≤M₀) ∧
       ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 r₀,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   classical
   intro anchors nominal column
@@ -7903,9 +7903,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_angular_haar_norms
   let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
   have each (k:T.centers) :
       ∃ d>0,d≤r₀ ∧ ∃ c>0,
-        (∀ v∈family k,∀ w:Raw₁,dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
+        (∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           ∀ a∈Icc 0 r₀,‖column k a (w,b)‖≤c) ∧
-        ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 r₀,∀ v∈family k,∀ w:Raw₁,dist w v≤d →
+        ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 r₀,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
     let x : B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
     letI : (law x (T.cell k).d).IsAddHaarMeasure := haar _ _
@@ -7913,18 +7913,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_angular_haar_norms
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    have wf : ∀ v∈family k,∀ w:Raw₁,dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
-      have ds : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
-      have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
-            (le_max_left _ _).trans ((le_max_right _ _).trans hw))
-      have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-            (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+      obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
       exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (stress z.val.1)
         (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
         (by simpa only [sub_self,abs_zero] using T.positive.le)).1
@@ -7972,10 +7964,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_norms_before_scale
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,
-      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ →
+      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ →
         ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,‖column k a (w,b)‖≤M₀) ∧
       ∀ a∈Ioc 0 r₀,∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   intro anchors nominal column
   obtain ⟨δ₀,positiveδ,small,M₀,positiveM,value,all⟩:=
@@ -8007,13 +7999,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices_before_strength
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,(∀ strength:ℝ,0<strength → ∃ γ>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
       (∀ a∈Icc 0 r₀, ‖column k a (w,b)‖≤M₀) ∧
       ((∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q)) ∧
       ∀ a∈Ioc 0 r₀,∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   intro anchors nominal column
   obtain ⟨du,hdu,bu,M₀,hM,upper,jets⟩ := T.joint_haar_norms_before_scale positive cp ca haar compact frameBound
@@ -8051,13 +8043,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices_before_scale
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,∃ γ>0,(∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
       (∀ a∈Icc 0 r₀, ‖column k a (w,b)‖≤M₀) ∧
       ((∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q)) ∧
       ∀ a∈Ioc 0 r₀,∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   intro anchors nominal column
   obtain ⟨δ₀,hδ,small,M₀,hM,lowerAt,jets⟩:=
@@ -8118,14 +8110,11 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices_before_scale
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ₀)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
       (hD:‖D₁-outputOrbitJet (room.jet angular) z‖≤δ₀) :
-      dist (R.raw l C D₁)
+      _root_.dist (R.raw l C D₁)
         (z.val,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))≤δ₀ := by
-    change max (dist (R.stem l) z.val)
-      (max (dist C (outputOrbitShape (room.shape packet) z))
-        (dist D₁ (outputOrbitJet (room.jet angular) z)))≤δ₀
-    refine max_le ((R.stem_near l z hz).le.trans (by linarith)) (max_le ?_ ?_)
-    · simpa only [dist_eq_norm] using hC
-    · simpa only [dist_eq_norm] using hD
+    exact (purchasedRawDistance (R.raw l C D₁)
+      (z.val,outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z)).mpr
+        ⟨(R.stem_near l z hz).le.trans (by linarith only [hδ₀]),hC,hD⟩
   refine ⟨δ₀,hδ₀,below,R,M₀,hM,γ,hγ,?_,?_⟩
   · intro l z hz C hC D₁ hD b hb
     have both := priced (R.index l) z (R.inside l hz) (R.raw l C D₁) («near» l z hz C hC D₁ hD) b hb
@@ -8195,8 +8184,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
     intro u hu
     refine ⟨?_,mem_univ _⟩
     rw [Metric.mem_ball]
-    change max (dist u.1.1 nominal.val)
-      (max (dist u.1.2.1 Cnom) (dist u.1.2.2 Dnom))<δ₀
+    change max (_root_.dist u.1.1 nominal.val)
+      (max (_root_.dist u.1.2.1 Cnom) (_root_.dist u.1.2.2 Dnom))<δ₀
     have stem:u.1.1=R.stem l:=mem_singleton_iff.mp hu.1.1
     rw [stem]
     exact max_lt ((R.stem_near l nominal inWindow).trans thirdSmall)
@@ -8207,23 +8196,17 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
   have sur:∀ u∈O,Surjective u.1.2.1:=by
     intro u hu
     apply onto
-    have «near»:dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
-    have rowDist:dist u.1.2.1 Cnom<δ₀:=
+    have «near»:_root_.dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
+    have rowDist:_root_.dist u.1.2.1 Cnom<δ₀:=
       ((le_max_left _ _).trans (le_max_right _ _)).trans_lt «near»
-    simpa only [dist_eq_norm] using rowDist
+    exact purchasedRowDistanceLt rowDist
   have works:∀ u∈O,(T.cell (R.index l)).works tensor metric basis
       (T.source (R.index l).val)
       (law (R.nomination l) (T.cell (R.index l)).d)
       (body (R.nomination l) (T.cell (R.index l)).d) u.1:=by
     intro u hu
-    have «near»:dist u.1 rawNom≤r₀:=(Metric.mem_ball.mp hu.1).le.trans small
-    have stem:dist u.1.1 nominal.val≤r₀:=(le_max_left _ _).trans «near»
-    have row:‖u.1.2.1-Cnom‖≤r₀:=by
-      simpa only [dist_eq_norm] using
-        (show dist u.1.2.1 Cnom≤r₀ from ((le_max_left _ _).trans (le_max_right _ _)).trans «near»)
-    have jet:‖u.1.2.2-Dnom‖≤r₀:=by
-      simpa only [dist_eq_norm] using
-        (show dist u.1.2.2 Dnom≤r₀ from ((le_max_right _ _).trans (le_max_right _ _)).trans «near»)
+    have «near»:_root_.dist u.1 rawNom≤r₀:=(Metric.mem_ball.mp hu.1).le.trans small
+    obtain ⟨stem,row,jet⟩ := (purchasedRawDistance u.1 rawNom).mp «near»
     exact (test nominal (R.inside l inWindow) u.1.1 stem u.1.2.1 row u.1.2.2 jet
       (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) nominal:Fibre)
       (by simpa only [sub_self,norm_zero] using T.positive.le) (sign nominal.val.1)
@@ -8234,12 +8217,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
       (body (R.nomination l) (T.cell (R.index l)).d) (compact _ _)
       (law (R.nomination l) (T.cell (R.index l)).d) O openO og rg sur works
   have first (u:Raw₁×Frames₁) (hu:u∈K₀):‖fderiv ℝ column u‖≤price:=by
-    have row:‖u.1.2.1-Cnom‖≤δ₀:=
-      (show ‖u.1.2.1-Cnom‖≤δ₀/2 by
-        simpa only [Metric.mem_closedBall,dist_eq_norm] using hu.1.2.1).trans halfSmall.le
-    have jet:‖u.1.2.2-Dnom‖≤δ₀:=
-      (show ‖u.1.2.2-Dnom‖≤δ₀/2 by
-        simpa only [Metric.mem_closedBall,dist_eq_norm] using hu.1.2.2).trans halfSmall.le
+    have row:‖u.1.2.1-Cnom‖≤δ₀ :=
+      ((purchasedClosedBall u.1.2.1 Cnom).mp hu.1.2.1).trans halfSmall.le
+    have jet:‖u.1.2.2-Dnom‖≤δ₀ :=
+      ((purchasedClosedBall u.1.2.2 Dnom).mp hu.1.2.2).trans halfSmall.le
     have frame:‖u.2‖≤upper:=by
       simpa only [Metric.mem_closedBall,dist_zero_right] using hu.2
     have atRaw:=priced u.1.2.1 row u.1.2.2 jet u.2 frame
@@ -8251,13 +8232,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
     simpa only [norm_iteratedFDeriv_one] using atRaw
   have base:frozen_mean_host N₀ (R.stem l) y₀∈K₀:=by
     refine ⟨⟨by simp,?_,?_⟩,?_⟩
-    · simpa only [Metric.mem_closedBall,dist_eq_norm] using rowBase
-    · simpa only [Metric.mem_closedBall,dist_eq_norm] using jetBase
+    · exact (purchasedClosedBall _ _).mpr rowBase
+    · exact (purchasedClosedBall _ _).mpr jetBase
     · simpa only [Metric.mem_closedBall,dist_zero_right] using frameBase
   have point:frozen_mean_host N₀ (R.stem l) z∈K₀:=by
     refine ⟨⟨by simp,?_,?_⟩,?_⟩
-    · simpa only [Metric.mem_closedBall,dist_eq_norm] using rowPoint
-    · simpa only [Metric.mem_closedBall,dist_eq_norm] using jetPoint
+    · exact (purchasedClosedBall _ _).mpr rowPoint
+    · exact (purchasedClosedBall _ _).mpr jetPoint
     · simpa only [Metric.mem_closedBall,dist_zero_right] using framePoint
   have actual:=convexK.norm_image_sub_le_of_norm_fderiv_le
     (fun u hu=>(regular.contDiffAt (openO.mem_nhds (included hu))).differentiableAt (by simp))
@@ -8288,14 +8269,14 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
       (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
     let raw := fun k:T.centers=>
       jointPhysicalGaussianRaw tensor metric basis (T.source k.val) (T.cell k)
-    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ λ>0,∃ M₀>0,
+    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ «λ»>0,∃ M₀>0,
       (∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
-          (∀ u:Model,λ*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
+          (∀ u:Model,«λ»*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
           ‖raw k (a • θ,(w,b))‖≤M₀) ∧
       ∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
           ∀ l≤J,‖iteratedFDeriv ℝ l (raw k) (a • θ,(w,b))‖≤price := by
   classical
@@ -8319,11 +8300,11 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     exact (T.source ⟨z,hz⟩).onto
   let family (k:T.centers) := (fun z:anchors=>nominal z.val) '' T.window k
   have each (k:T.centers) :
-      ∃ d>0,d≤r₀ ∧ ∃ λ>0,
-        (∀ v∈family k,∀ w:Raw₁,dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∃ d>0,d≤r₀ ∧ ∃ «λ»>0,
+        (∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
-            ∀ u:Model,λ*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
-        ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,dist w v≤d →
+            ∀ u:Model,«λ»*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
+        ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
             ∀ l≤J,‖iteratedFDeriv ℝ l (raw k) (a • θ,(w,b))‖≤price := by
@@ -8332,18 +8313,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    have wf : ∀ v∈family k,∀ w:Raw₁,dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
-      have ds : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
-      have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
-            (le_max_left _ _).trans ((le_max_right _ _).trans hw))
-      have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-            (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+      obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
       exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (stress z.val.1)
         (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
         (by simpa only [sub_self,abs_zero] using T.positive.le)).1
@@ -8352,7 +8325,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
       (nominal '' anchors) (family k) kb incl onto wf
   choose radius posRadius below lower posLower floor jets using each
   obtain ⟨δ₀,hδ,small⟩ := positive_floor_on_finset radius posRadius Finset.univ
-  obtain ⟨λ,hλ,lowerLe⟩ := positive_floor_on_finset lower posLower Finset.univ
+  obtain ⟨«λ»,hλ,lowerLe⟩ := positive_floor_on_finset lower posLower Finset.univ
   choose value posValue valuePrice using fun k:T.centers=>jets k 0
   let M₀ := 1+∑ k,value k
   have sumValue : 0≤∑ k,value k := Finset.sum_nonneg fun k _=>(posValue k).le
@@ -8360,7 +8333,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     have h := Finset.single_le_sum (fun j _=>(posValue j).le) (Finset.mem_univ k)
     dsimp only [M₀]
     linarith
-  refine ⟨min r₀ δ₀,lt_min T.positive hδ,min_le_left _ _,λ,hλ,M₀,
+  refine ⟨min r₀ δ₀,lt_min T.positive hδ,min_le_left _ _,«λ»,hλ,M₀,
     by dsimp only [M₀];linarith,?_,?_⟩
   · intro k z hz w hw b hb a ha θ hθ
     have close := hw.trans ((min_le_right _ _).trans (small k (Finset.mem_univ k)))
@@ -8395,7 +8368,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
     (positive : ∀ w:Fibre,w≠0→0<metric w w)
     (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
     (compact : ∀ x d,IsCompact (body x d)) (frameBound : ℝ) :
-    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ λ>0,∃ M₀>0,
+    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ «λ»>0,∃ M₀>0,
       ∀ (δ:ℝ) (hδ:0<δ) (below:δ≤r₀),δ≤δ₀ →
       ∀ R:(T.smaller δ hδ below).AnchoredFamily,
         let raw := fun l:Fin R.count=>
@@ -8405,7 +8378,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
           ∀ D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁,‖D₁-outputOrbitJet (room.jet angular) z‖≤δ →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body (R.nomination l) (T.cell (R.index l)).d,
-            (∀ u:Model,λ*‖u‖^2≤(raw l (a • θ,(R.raw l C D₁,b))).2.1 u u) ∧
+            (∀ u:Model,«λ»*‖u‖^2≤(raw l (a • θ,(R.raw l C D₁,b))).2.1 u u) ∧
               ‖raw l (a • θ,(R.raw l C D₁,b))‖≤M₀) ∧
         ∀ J:ℕ,∃ price>0,∀ l:Fin R.count,∀ z:room.core ×ˢ orthogonalOutputActions Out₁,z∈R.window l →
           ∀ C:Fibre→L[ℝ]Out₁,‖C-outputOrbitShape (room.shape packet) z‖≤δ →
@@ -8413,24 +8386,21 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body (R.nomination l) (T.cell (R.index l)).d,∀ k≤J,
             ‖iteratedFDeriv ℝ k (raw l) (a • θ,(R.raw l C D₁,b))‖≤price := by
-  obtain ⟨δ₀,hδ₀,small,λ,hλ,M₀,hM,zero,all⟩ :=
+  obtain ⟨δ₀,hδ₀,small,«λ»,hλ,M₀,hM,zero,all⟩ :=
     T.joint_gaussian_prices_before_scale positive cp ca compact frameBound
-  refine ⟨δ₀,hδ₀,small,λ,hλ,M₀,hM,?_⟩
+  refine ⟨δ₀,hδ₀,small,«λ»,hλ,M₀,hM,?_⟩
   intro δ hδ below paid R raw
   have «near» (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
       (hz:z∈R.window l) (C:Fibre→L[ℝ]Out₁)
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
       (hD:‖D₁-outputOrbitJet (room.jet angular) z‖≤δ) :
-      dist (R.raw l C D₁)
+      _root_.dist (R.raw l C D₁)
         (z.val,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))≤δ₀ := by
     apply le_trans (b:=δ) _ paid
-    change max (dist (R.stem l) z.val)
-      (max (dist C (outputOrbitShape (room.shape packet) z))
-        (dist D₁ (outputOrbitJet (room.jet angular) z)))≤δ
-    refine max_le ((R.stem_near l z hz).le.trans (by linarith)) (max_le ?_ ?_)
-    · simpa only [dist_eq_norm] using hC
-    · simpa only [dist_eq_norm] using hD
+    exact (purchasedRawDistance (R.raw l C D₁)
+      (z.val,outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z)).mpr
+        ⟨(R.stem_near l z hz).le.trans (by linarith only [hδ]),hC,hD⟩
   constructor
   · intro l z hz C hC D₁ hD b hb a ha θ hθ
     exact zero (R.index l) z (R.inside l hz) (R.raw l C D₁)
@@ -8770,7 +8740,7 @@ theorem physical_menu_coordinate_floor
       let Q:=(originalChartTensorEquiv tensor hx).symm q
       stressMetricForm g₀ x Q Q=1 → ∃ j,margin≤P₀.column j q) :
     ∀ u:CriticalEmbedding.E P₀.dim,‖u‖=1 →
-      ∃ j,margin/(K₀*G₀*U₀)≤inner ℝ (P₀.vector j) u := by
+      ∃ j,margin/(K₀*G₀*U₀)≤ inner ℝ (P₀.vector j) u := by
   intro u unitU
   have nu : u≠0 := by intro zero; simp only [zero,norm_zero] at unitU; norm_num at unitU
   obtain ⟨v,nv,dual⟩ := physical_right_kernel_read (hy:=hy) P₀.coordinates u nu
@@ -8826,7 +8796,7 @@ theorem original_cutoff_coordinate_margin_all
         (∀ q:Fibre,q∈(N₁.row z).ker →
           let Q:=(originalChartTensorEquiv tensor (inside i hx)).symm q
           stressMetricForm g₀ x Q Q=1 → ∃ j,physicalMargin≤P₁.column j q) →
-          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤inner ℝ (P₁.vector j) u := by
+          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤ inner ℝ (P₁.vector j) u := by
   intro cut inside
   obtain ⟨S,kS,_,_,_,unit⟩ := original_cutoff_unit_stress_compact (atlas:=atlas)
     (g:=g₀) b₀ tensor chart charts
@@ -8861,7 +8831,7 @@ theorem original_cutoff_coordinate_margin
         (∀ q:Fibre,q∈(N₁.row z).ker →
           let Q:=(originalChartTensorEquiv tensor (inside i hx)).symm q
           stressMetricForm g₀ x Q Q=1 → ∃ j,physicalMargin≤P₁.column j q) →
-          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤inner ℝ (P₁.vector j) u := by
+          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤ inner ℝ (P₁.vector j) u := by
   intro cut inside
   obtain ⟨γ,hγ,works⟩ := original_cutoff_coordinate_margin_all (atlas:=atlas) b₀ tensor g₀
     chart charts metric physicalMargin hp
@@ -8891,9 +8861,9 @@ theorem near_identity_equiv_with_inverse_bound (a : Y₀ →L[ℝ] Y₀)
       calc
         ‖v‖ = ‖a v - (a - ContinuousLinearMap.id ℝ Y₀) v‖ := congrArg norm split
         _ ≤ ‖a v‖ + ‖(a - ContinuousLinearMap.id ℝ Y₀) v‖ := norm_sub_le _ _
-        _ ≤ ‖a v‖ + ((1:ℝ)/2) * ‖v‖ := add_le_add_left
+        _ ≤ ‖a v‖ + ((1:ℝ)/2) * ‖v‖ := add_le_add le_rfl
           (((a - ContinuousLinearMap.id ℝ Y₀).le_opNorm v).trans
-            (mul_le_mul_of_nonneg_right «near» (norm_nonneg v))) _
+            (mul_le_mul_of_nonneg_right «near» (norm_nonneg v)))
     linarith
   have injective : Injective a := by
     intro u v same
@@ -8947,7 +8917,7 @@ theorem nativeKernelRowCost_le_of_rightInverse
     apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
     intro w
     exact (b₀.kerᗮ.norm_orthogonalProjectionOnto_apply_le (R₀ w)).trans (R₀.le_opNorm w)
-  exact add_le_add_left (invPrice.trans price) 1
+  exact add_le_add le_rfl (invPrice.trans price)
 
 /-- The actual left and right blocks have the same center inverse fee;
 the product-coordinate norm introduces no extra dimension factor. -/
@@ -8994,7 +8964,12 @@ theorem kernel_parametrization_normalized_of_row
   have leftEq :
       supportedKernelLeftBlock (supportedRankKernelChartOperator b₀ onto c₀) =
       supportedKernelLeftBlock (supportedRankKernelChartOperator b₀ onto (c₀-b₀)) := by
-    simp only [map_sub,supportedRankKernelChartOperator_left,sub_zero]
+    have vanish : supportedKernelLeftBlock (supportedRankKernelChartOperator b₀ onto b₀) = 0 := by
+      apply ContinuousLinearMap.ext
+      intro u
+      change q (b₀ ((u:S₀)+0)) = 0
+      rw [add_zero,show b₀ (u:S₀) = 0 from u.property,map_zero]
+    simp only [map_sub,vanish,sub_zero]
   have rightEq :
       supportedKernelRightBlock (supportedRankKernelChartOperator b₀ onto c₀) -
         ContinuousLinearMap.id ℝ b₀.kerᗮ =
@@ -9027,9 +9002,9 @@ theorem kernel_parametrization_normalized_of_row
   change ‖(u:S₀)+(supportedRankKernelGraph b₀ onto c₀ u:S₀)‖ ≤ 2*‖u‖
   calc
     _ ≤ ‖u‖+‖supportedRankKernelGraph b₀ onto c₀ u‖ := norm_add_le _ _
-    _ ≤ ‖u‖+((1:ℝ)/2)*‖u‖ := add_le_add_left
+    _ ≤ ‖u‖+((1:ℝ)/2)*‖u‖ := add_le_add le_rfl
       (((supportedRankKernelGraph b₀ onto c₀).le_opNorm u).trans
-        (mul_le_mul_of_nonneg_right graphPrice (norm_nonneg _))) _
+        (mul_le_mul_of_nonneg_right graphPrice (norm_nonneg _)))
     _ ≤ _ := by nlinarith [norm_nonneg u]
 
 /-- The domain of this normalized graph is the displayed numerical
@@ -9284,7 +9259,7 @@ theorem normal_mean_frame_oscillation
   calc
     ‖N₀.frame z‖=‖(N₀.frame z-N₀.frame y₀)+N₀.frame y₀‖:=by rw [sub_add_cancel]
     _≤‖N₀.frame z-N₀.frame y₀‖+‖N₀.frame y₀‖:=norm_add_le _ _
-    _≤R₀*s₀+‖N₀.frame y₀‖:=add_le_add_right changePrice _
+    _≤R₀*s₀+‖N₀.frame y₀‖:=add_le_add changePrice le_rfl
     _=‖N₀.frame y₀‖+R₀*s₀:=add_comm _ _
 
 theorem normal_mean_frame_small_on_ball
@@ -9320,8 +9295,8 @@ theorem uniform_material_packing_price {X₀ : Type*}
     (ratio : ℝ) :
     ∃ K : ℕ,0<K ∧ ∀ {κ : Type*} [Fintype κ]
       (points : κ→X₀) (center : X₀) (scale : ℝ),0<scale →
-      (∀ i,dist (points i) center≤ratio*scale) →
-      (∀ i j,i≠j→scale<dist (points i) (points j)) →
+      (∀ i,_root_.dist (points i) center≤ratio*scale) →
+      (∀ i j,i≠j→scale<_root_.dist (points i) (points j)) →
       Fintype.card κ≤K := by
   classical
   have cover : (Metric.closedBall (0:X₀) ratio)⊆
@@ -9342,7 +9317,7 @@ theorem uniform_material_packing_price {X₀ : Type*}
     calc
       scale⁻¹*‖points i-center‖≤scale⁻¹*(ratio*scale) := paid
       _=ratio := by field_simp [hs.ne']
-  have each (i:κ) : ∃ p∈net,dist (unit i) p<(1/3:ℝ) := by
+  have each (i:κ) : ∃ p∈net,_root_.dist (unit i) p<(1/3:ℝ) := by
     obtain ⟨p,hp,close⟩ := mem_iUnion₂.mp (covered (inBall i))
     exact ⟨p,hp,Metric.mem_ball.mp close⟩
   choose point member «near» using each
@@ -9350,20 +9325,21 @@ theorem uniform_material_packing_price {X₀ : Type*}
   have injective : Injective choosePoint := by
     intro i j eqn
     by_contra different
-    have same : point i=point j := congrArg Subtype.val eqn
-    have nearI : dist (unit i) (point j)<(1/3:ℝ) := by
+    have projected := congrArg Subtype.val eqn
+    have same : point i=point j := projected
+    have nearI : _root_.dist (unit i) (point j)<(1/3:ℝ) := by
       simpa only [same] using «near» i
-    have close : dist (unit i) (unit j)<(2/3:ℝ) :=
+    have close : _root_.dist (unit i) (unit j)<(2/3:ℝ) :=
       (dist_triangle (unit i) (point j) (unit j)).trans_lt (by
         rw [dist_comm (point j) (unit j)]
         linarith only [nearI,«near» j])
-    have scaleEq : dist (unit i) (unit j)=dist (points i) (points j)/scale := by
-      change dist (scale⁻¹ • (points i-center)) (scale⁻¹ • (points j-center))=_
+    have scaleEq : _root_.dist (unit i) (unit j)=_root_.dist (points i) (points j)/scale := by
+      change _root_.dist (scale⁻¹ • (points i-center)) (scale⁻¹ • (points j-center))=_
       rw [dist_eq_norm,←smul_sub,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos hs]
       have sameDiff : (points i-center)-(points j-center)=points i-points j := by abel
       rw [sameDiff,dist_eq_norm,div_eq_inv_mul]
     rw [scaleEq] at close
-    have far : (1:ℝ)<dist (points i) (points j)/scale :=
+    have far : (1:ℝ)<_root_.dist (points i) (points j)/scale :=
       (one_lt_div hs).2 (separated i j different)
     linarith
   have card : Fintype.card κ≤net.card := by
@@ -9377,11 +9353,11 @@ theorem finite_material_separated_selection {P₀ L₀ X₀ : Type*}
     [PseudoMetricSpace X₀] (source : Finset P₀) (owner : P₀→L₀)
     (point : P₀→X₀) (scale : ℝ) (hs : 0≤scale) :
     ∃ selected : Finset P₀,selected⊆source ∧
-      (∀ x∈selected,∀ y∈selected,x≠y→owner x=owner y→scale<dist (point x) (point y)) ∧
-      ∀ x∈source,∃ y∈selected,owner y=owner x ∧ dist (point x) (point y)≤scale := by
+      (∀ x∈selected,∀ y∈selected,x≠y→owner x=owner y→scale<_root_.dist (point x) (point y)) ∧
+      ∀ x∈source,∃ y∈selected,owner y=owner x ∧ _root_.dist (point x) (point y)≤scale := by
   classical
   let separated := fun I:Finset P₀=>
-    ∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<dist (point x) (point y)
+    ∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.dist (point x) (point y)
   let choices := source.powerset.filter separated
   have inhabited : choices.Nonempty := by
     refine ⟨∅,Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.empty_subset _),?_⟩⟩
@@ -9397,7 +9373,7 @@ theorem finite_material_separated_selection {P₀ L₀ X₀ : Type*}
     intro hit
     exact failure ⟨x,hit,rfl,by simpa using hs⟩
   have far (y:P₀) (hy:y∈I) (same:owner y=owner x) :
-      scale<dist (point x) (point y) := by
+      scale<_root_.dist (point x) (point y) := by
     apply lt_of_not_ge
     intro «near»
     exact failure ⟨y,hy,same,«near»⟩
@@ -9426,9 +9402,9 @@ theorem finite_separated_material_cover {L₀ : Type*}
     (material : ∀ x,(charts (owner x)).symm (point x)=x)
     (scale : ℝ) (hs : 0<scale) :
     ∃ I : Finset M,
-      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<dist (point x) (point y)) ∧
+      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.dist (point x) (point y)) ∧
       ∀ p:M,∃ x∈I,p∈(charts (owner x)).source ∧
-        dist ((charts (owner x)) p) (point x)<2*scale := by
+        _root_.dist ((charts (owner x)) p) (point x)<2*scale := by
   classical
   let B := fun x:M=>(charts (owner x)).source ∩
     (charts (owner x)) ⁻¹' Metric.ball (point x) scale
@@ -9591,7 +9567,7 @@ theorem euclidean_material_part (e : OpenPartialHomeomorph M Model)
   refine ⟨regular,compact,supportEq,inside,?_,materialChartPart_on_target e mask,?_⟩
   · intro z hz
     have h := Metric.mem_ball.mp (inside hz)
-    have nn : 0≤dist z center := dist_nonneg
+    have nn : 0≤_root_.dist z center := dist_nonneg
     exact (buffer (Metric.mem_closedBall.mpr (by linarith))).2
   · funext p
     by_cases hp : p∈e.source
@@ -9874,7 +9850,7 @@ theorem finite_active_euclidean_partition
 section SquaredMaterialPartition
 
 variable {κ : Type*} [Fintype κ]
-  (P : SmoothPartitionOfUnity κ IM M (univ:Set M))
+  (P : SmoothPartitionOfUnity κ 𝓘(ℝ,CriticalEmbedding.E n) M (univ:Set M))
 
 /-- The denominator is evaluated on the already selected physical
 partition. It is positive at every material point, even when no global
@@ -10208,12 +10184,14 @@ theorem normalized_material_amplitude_price (J K : ℕ) (R:ℝ) (nonneg:0≤R) :
 section PhysicalBumpNormalization
 
 variable {κ : Type*} [Fintype κ]
-  (bump : κ→M→ℝ) (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (bump i))
+  (bump : κ→M→ℝ) (smooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (bump i))
   (nonneg : ∀ i x,0≤bump i x) (covered : ∀ x,∃ i,bump i x=1)
 
-theorem material_bump_sum_pos (x:M) : 0<∑ i,bump i x := by
+include nonneg covered in
+theorem material_bump_sum_pos (x : M) : 0 < ∑ i, bump i x := by
   obtain ⟨i,one⟩ := covered x
-  have lower := Finset.single_le_sum (fun j _=>nonneg j x) (Finset.mem_univ i)
+  have lower : bump i x ≤ ∑ j, bump j x :=
+    Finset.single_le_sum (fun j _ => nonneg j x) (Finset.mem_univ i)
   rw [one] at lower
   exact zero_lt_one.trans_le lower
 
@@ -10224,7 +10202,7 @@ def normalizedMaterialPartition : SmoothPartitionOfUnity κ IM M (univ:Set M) wh
     have total : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x:M=>∑ j,bump j x) :=
       ContMDiff.sum (t:=Finset.univ) (fun j _=>smooth j)
     intro x
-    exact (smooth i x).div (total x) (material_bump_sum_pos bump nonneg covered x).ne'⟩
+    exact (smooth i x).div₀ (total x) (material_bump_sum_pos bump nonneg covered x).ne'⟩
   locallyFinite' := locallyFinite_of_finite _
   nonneg' i x := div_nonneg (nonneg i x) (material_bump_sum_pos bump nonneg covered x).le
   sum_eq_one' x _ := by
@@ -10263,7 +10241,7 @@ theorem normalizedMaterialPartition_amplitude (i:κ) (x:M) :
     change (∑ j,(bump j x/total)^2)=energy/total^2
     simp_rw [div_pow]
     exact (Finset.sum_div ..).symm
-  rw [materialSquareAmplitude,eqn,Real.sqrt_div,Real.sqrt_sq ht.le]
+  rw [materialSquareAmplitude,eqn,Real.sqrt_div he.le,Real.sqrt_sq ht.le]
   change (bump i x/total)*(Real.sqrt energy/total)⁻¹=bump i x*(Real.sqrt energy)⁻¹
   field_simp [ht.ne',(Real.sqrt_pos.2 he).ne']
 
@@ -10282,13 +10260,13 @@ theorem uniform_material_chart_overlap {X₀ : Type*}
     {L₀ : Type*} [Fintype L₀] (ratio:ℝ) :
     ∃ K:ℕ,∀ {P₀:Type*} (I:Finset P₀) (owner:P₀→L₀) (points:P₀→X₀)
       (centers:L₀→X₀) (scale:ℝ),0<scale →
-      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<dist (points x) (points y)) →
-      (I.filter (fun i=>dist (points i) (centers (owner i))≤ratio*scale)).card≤K := by
+      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.dist (points x) (points y)) →
+      (I.filter (fun i=>_root_.dist (points i) (centers (owner i))≤ratio*scale)).card≤K := by
   classical
   obtain ⟨K,_,packing⟩ := uniform_material_packing_price (X₀:=X₀) ratio
   refine ⟨Fintype.card L₀*K,?_⟩
   intro P₀ I owner points centers scale hs apart
-  let active := I.filter (fun i=>dist (points i) (centers (owner i))≤ratio*scale)
+  let active := I.filter (fun i=>_root_.dist (points i) (centers (owner i))≤ratio*scale)
   let labels := ↥active
   let fibre := fun l:L₀=>{i:labels // owner i.val=l}
   have fibrePrice (l:L₀) : Fintype.card (fibre l)≤K := by
@@ -10333,9 +10311,9 @@ theorem materialScaledBump_range (center:Model) (scale:{s:ℝ // 0<s}) (z:Model)
   ⟨materialBumpProfile.nonneg,materialBumpProfile.le_one⟩
 
 theorem materialScaledBump_one (center:Model) (scale:{s:ℝ // 0<s}) {z:Model}
-    (close:dist z center≤2*(scale:ℝ)) : materialScaledBump center scale z=1 := by
+    (close:_root_.dist z center≤2*(scale:ℝ)) : materialScaledBump center scale z=1 := by
   apply materialBumpProfile.one_of_mem_closedBall
-  change dist ((scale:ℝ)⁻¹ • (z-center)) 0≤2
+  change _root_.dist ((scale:ℝ)⁻¹ • (z-center)) 0≤2
   rw [dist_zero_right,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos scale.property,
     ←div_eq_inv_mul]
   exact (div_le_iff₀ scale.property).2 (by simpa only [dist_eq_norm] using close)
@@ -10348,7 +10326,7 @@ theorem materialScaledBump_support (center:Model) (scale:{s:ℝ // 0<s}) :
   rw [materialBumpProfile.support_eq]
   simp only [Metric.mem_ball,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_inv,
     abs_of_pos scale.property]
-  change (scale:ℝ)⁻¹*‖z-center‖<4 ↔ dist z center<4*(scale:ℝ)
+  change (scale:ℝ)⁻¹*‖z-center‖<4 ↔ _root_.dist z center<4*(scale:ℝ)
   rw [←div_eq_inv_mul,div_lt_iff₀ scale.property,dist_eq_norm]
 
 theorem materialScaledBump_tsupport (center:Model) (scale:{s:ℝ // 0<s}) :
@@ -10372,9 +10350,9 @@ theorem materialScaledBump_prices (J:ℕ) :
   choose bound nonneg paid using bounded
   let B := (∑ k:Fin (J+1),bound k)+1
   have positive : 0<B := by
-    have h := Finset.sum_nonneg (fun k (_:k∈(Finset.univ:Finset (J+1)))=>nonneg k)
-    dsimp only [B]
-    linarith
+    have h : 0 ≤ ∑ k : Fin (J+1), bound k :=
+      Finset.sum_nonneg (fun k _ => nonneg k)
+    exact add_pos_of_nonneg_of_pos h zero_lt_one
   refine ⟨B,positive,?_⟩
   intro center scale
   refine ⟨positive.le,?_⟩
@@ -10448,7 +10426,7 @@ theorem materialPhysicalBump_range
 
 theorem materialPhysicalBump_one
     (chart:OpenPartialHomeomorph M Model) (center:Model) (scale:{s:ℝ // 0<s}) {x:M}
-    (src:x∈chart.source) (close:dist (chart x) center≤2*(scale:ℝ)) :
+    (src:x∈chart.source) (close:_root_.dist (chart x) center≤2*(scale:ℝ)) :
     materialPhysicalBump chart center scale x=1 := by
   rw [materialPhysicalBump,indicator_of_mem src]
   exact materialScaledBump_one center scale close
@@ -10474,7 +10452,7 @@ theorem materialPhysicalBump_support_read
     (chart:OpenPartialHomeomorph M Model) (center:Model) (scale:{s:ℝ // 0<s})
     (buffer:Metric.closedBall center (4*(scale:ℝ))⊆chart.target) {x:M}
     (live:x∈tsupport (materialPhysicalBump chart center scale)) :
-    x∈chart.source ∧ dist (chart x) center≤4*(scale:ℝ) := by
+    x∈chart.source ∧ _root_.dist (chart x) center≤4*(scale:ℝ) := by
   obtain ⟨z,hz,rfl⟩ := materialPhysicalBump_tsupport chart center scale buffer live
   exact ⟨chart.map_target (buffer hz),by
     rw [chart.right_inv (buffer hz)]
@@ -10495,7 +10473,7 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
       ∃ (I:Finset M) (P:SmoothPartitionOfUnity ↥I IM M (univ:Set M)),
         let bump:=fun i:↥I=>materialPhysicalBump (charts (owner i.val)) (point i.val) scale
         (∀ p:M,∃ x∈I,p∈(charts (owner x)).source ∧
-          dist ((charts (owner x)) p) (point x)<2*(scale:ℝ)) ∧
+          _root_.dist ((charts (owner x)) p) (point x)<2*(scale:ℝ)) ∧
         P.IsSubordinate (fun i=>(charts (owner i.val)).source ∩
           (charts (owner i.val)) ⁻¹' Metric.ball (point i.val) (8*(scale:ℝ))) ∧
         (∀ i,tsupport (P i:M→ℝ)=tsupport (bump i)) ∧
@@ -10528,7 +10506,7 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
     refine ⟨src,Metric.mem_ball.mpr ?_⟩
     linarith only [«near»,scale.property]
   · intro p
-    let «near»:=I.filter (fun x=>dist (point x) ((charts (owner x)) p)≤4*(scale:ℝ))
+    let «near»:=I.filter (fun x=>_root_.dist (point x) ((charts (owner x)) p)≤4*(scale:ℝ))
     let live:=Finset.univ.filter (fun i:↥I=>p∈tsupport (bump i))
     have localPrice : «near».card≤K :=
       packing I owner point (fun l=>(charts l) p) scale scale.property apart
@@ -10539,7 +10517,8 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
         simpa only [dist_comm] using h⟩⟩
     have injective : Injective code := by
       intro i j eqn
-      exact Subtype.ext (Subtype.ext (congrArg Subtype.val eqn))
+      have same := congrArg Subtype.val eqn
+      exact Subtype.ext (Subtype.ext same)
     have card : live.card≤«near».card := by
       simpa only [Fintype.card_coe] using Fintype.card_le_of_injective code injective
     exact card.trans localPrice
@@ -10587,7 +10566,7 @@ theorem scaled_material_transition_host_price
     (transition:Model→Model) {Ω:Set Model} (opened:IsOpen Ω)
     (smooth:ContDiffOn ℝ ∞ transition Ω) (center:Model)
     (scale:{s:ℝ // 0<s}) (small:(scale:ℝ)≤1) (J:ℕ) {A:ℝ} (one:1≤A)
-    (z:Model) (hz:z∈Ω) (close:dist (transition z) center≤4*(scale:ℝ))
+    (z:Model) (hz:z∈Ω) (close:_root_.dist (transition z) center≤4*(scale:ℝ))
     (positive:∀ k,1≤k→k≤J→‖iteratedFDeriv ℝ k transition z‖≤A^k) :
     WeightedJetBound J scale ({z}:Set Model)
       (fun y=>(scale:ℝ)⁻¹ • (transition y-center)) (max 4 (A^J)) := by
@@ -10678,23 +10657,23 @@ theorem materialPhysicalBump_observer_prices (J:ℕ) (A:ℝ) (one:1≤A) :
       (materialPhysicalBump_support_read chart center scale buffer live).1
     let Ω:=observer.target∩observer.symm ⁻¹' chart.source
     have opened:IsOpen Ω:=observer.isOpen_inter_preimage_symm chart.open_source
-    have at:z∈Ω:=⟨inside hz,own⟩
+    have inDomain : z∈Ω :=⟨inside hz,own⟩
     let transition:Model→Model:=(chart:M→Model) ∘ observer.symm
     have smooth:ContDiffOn ℝ ∞ transition Ω:=maximalTransition_contDiffOn chartMax observerMax
     let host:=fun y:Model=>(scale:ℝ)⁻¹ • (transition y-center)
     have hostSmooth:ContDiffOn ℝ ∞ host Ω:=(smooth.sub contDiffOn_const).const_smul _
     have hostPrice:=scaled_material_transition_host_price transition opened smooth center scale
-      small J one z at (materialPhysicalBump_support_read chart center scale buffer live).2
+      small J one z inDomain (materialPhysicalBump_support_read chart center scale buffer live).2
       (transitionPrice z hz live)
     have same:field=ᶠ[𝓝 z] (materialBumpProfile ∘ host) := by
-      filter_upwards [opened.mem_nhds at] with y hy
+      filter_upwards [opened.mem_nhds inDomain] with y hy
       exact indicator_of_mem hy.2 _
     have jet:iteratedFDeriv ℝ k field z=
         iteratedFDeriv ℝ k (materialBumpProfile ∘ host) z :=
       (same.iteratedFDeriv ℝ k).eq_of_nhds
     rw [jet]
     exact weighted_spatial_operator_comp_price host (materialBumpProfile:Model→ℝ)
-      opened isOpen_univ hostSmooth materialBumpProfile.contDiff.contDiffOn z at
+      opened isOpen_univ hostSmooth materialBumpProfile.contDiff.contDiffOn z inDomain
       (by simp) (mem_univ _) scale J (max 4 (A^J)) profileFee hostPrice
       (fun l hl=>profileBound _ l hl) k hk
   · have zero:=notMem_tsupport_iff_eventuallyEq.mp live
@@ -11002,7 +10981,7 @@ theorem exists_positive_global_primary_sample
   obtain ⟨r,hr,P,paid⟩ := exists_simultaneous_mean_sample A.family ν vmax (ε/2)
     hvmax (half_pos he)
   let Q := OriginalAngularAtoms.ofCells P ν P.origin
-  have admissible : ∀ i, dist (P.origin i) (P.origin i) < r := by
+  have admissible : ∀ i, _root_.dist (P.origin i) (P.origin i) < r := by
     intro i
     simpa using hr
   have same (p : Γ) (b : κ) :
@@ -11291,16 +11270,16 @@ theorem weighted_jet_fixed_scalar {X₀ Y₀:Type*}
     (smooth:ContDiffOn ℝ ∞ field Ω) (inside:B⊆Ω)
     (scale:{s:ℝ // 0<s}) (J:ℕ) {R:ℝ} (price:WeightedJetBound J scale B field R)
     (factor:ℝ) :
-    WeightedJetBound J scale B (fun x=>factor • field x) (|factor|*R) := by
+    WeightedJetBound J scale B (fun x=>factor • field x) (|factor| *R) := by
   refine ⟨mul_nonneg (abs_nonneg _) price.1,?_⟩
   intro k hk x hx
   have regular:ContDiffAt ℝ k field x :=
     (smooth.contDiffAt (opened.mem_nhds (inside hx))).of_le (by simp)
   rw [iteratedFDeriv_const_smul_apply' regular,norm_smul,Real.norm_eq_abs]
   calc
-    (scale:ℝ)^k*(|factor|*‖iteratedFDeriv ℝ k field x‖)=
-        |factor|*((scale:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
-    _≤|factor|*R := mul_le_mul_of_nonneg_left (price.2 k hk x hx) (abs_nonneg _)
+    (scale:ℝ)^k*(|factor| *‖iteratedFDeriv ℝ k field x‖)=
+        |factor| *((scale:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
+    _≤|factor| *R := mul_le_mul_of_nonneg_left (price.2 k hk x hx) (abs_nonneg _)
 
 /-- Paying one further derivative of the amplitude pays its full
 differential multiplied by the actual source radius. -/
@@ -11322,7 +11301,7 @@ theorem weighted_jet_scaled_differential {X₀:Type*}
   calc
     (scale:ℝ)^k*((scale:ℝ)*‖iteratedFDeriv ℝ (k+1) amplitude x‖)=
         (scale:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) amplitude x‖ := by rw [pow_succ]; ring
-    _≤R := price.2 (k+1) (Nat.add_le_add_right hk 1) x hx
+    _≤R := price.2 (k+1) (add_le_add hk le_rfl) x hx
 
 /-- Evaluation on a vector of norm at most one preserves the entire
 jet budget of a differential field. -/
@@ -11393,7 +11372,7 @@ theorem scaledMaterialMaskWeights_price {X₀:Type*}
     have estimate:=half.2 k hk x hx
     have positive:0≤2^J*R*R:=product.1
     simpa only [smul_eq_mul,mul_assoc] using estimate.trans
-      (by norm_num; linarith : |(1/2:ℝ)|*(2^J*R*R)≤2^J*R*R)
+      (by norm_num; linarith : |(1/2:ℝ)| *(2^J*R*R)≤2^J*R*R)
   have final:WeightedJetBound J scale B (fun x=>du x*dv x) (2^J*R*R) := by
     simpa only [smul_eq_mul] using weighted_jet_scalar_product du dv opened su sv inside scale J pu pv
   have regular (j:Fin 4) :
@@ -12218,10 +12197,10 @@ private theorem exists_original_translated_schwartz_mass (n₁:ℕ)
     ∫x:CriticalEmbedding.E n₁,‖iteratedFDeriv ℝ j (f₁:CriticalEmbedding.E n₁→ℝ) x‖
   have jetsNonnegative:0≤jets:=by
     exact Finset.sum_nonneg (fun j _=>integral_nonneg (fun _=>norm_nonneg _))
-  refine ⟨|∫x:CriticalEmbedding.E n₁,f₁ x|+constant*jets+1,by positivity,?_⟩
+  refine ⟨|∫x:CriticalEmbedding.E n₁,f₁ x| + constant*jets+1,by positivity,?_⟩
   intro mesh positive small shift sites
   have summable:=original_translated_grid_summable n₁ f₁ mesh shift positive
-  have partial:(∑m₁∈sites,f₁ (shift+mesh • nativeIntegerPoint m₁))≤
+  have partialBound : (∑m₁∈sites,f₁ (shift+mesh • nativeIntegerPoint m₁))≤
       ∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁):=
     Summable.sum_le_tsum sites (fun _ _=>nonnegative _) summable
   have «near»:
@@ -12237,9 +12216,9 @@ private theorem exists_original_translated_schwartz_mass (n₁:ℕ)
     linarith only [error,integralBound]
   calc
     _≤mesh^n₁*(∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁)):=
-      mul_le_mul_of_nonneg_left partial (pow_nonneg positive.le n₁)
+      mul_le_mul_of_nonneg_left partialBound (pow_nonneg positive.le n₁)
     _≤constant*jets+|∫x:CriticalEmbedding.E n₁,f₁ x|:=above
-    _≤|∫x:CriticalEmbedding.E n₁,f₁ x|+constant*jets+1:=by linarith
+    _≤|∫x:CriticalEmbedding.E n₁,f₁ x| + constant*jets+1:=by linarith
 
 
 /-- The same early Gaussian price controls the full original lattice and
@@ -12409,7 +12388,7 @@ theorem exists_original_gaussian_lattice_tail_series_price (n₁:ℕ) (rate:ℝ)
     · simp only [value,Set.indicator_of_mem hit]
       positivity
     · simp only [value,Set.indicator_of_notMem hit,le_refl]
-  have partial (sites:Finset (Fin n₁→ℤ)):
+  have partialBound (sites:Finset (Fin n₁→ℤ)):
       ((r₁:ℝ)/width)^n₁*(∑m₁∈sites,value m₁)≤ceiling*h₁^(ν*(N₁:ℝ)):=by
     have bound:=finite h₁ ν height r₁ width x positiveWidth small
       (sites.filter (fun m₁=>m₁∈discarded))
@@ -12418,7 +12397,7 @@ theorem exists_original_gaussian_lattice_tail_series_price (n₁:ℕ) (rate:ℝ)
   have factor:0<((r₁:ℝ)/width)^n₁:=pow_pos (div_pos r₁.property positiveWidth) n₁
   have bounded (sites:Finset (Fin n₁→ℤ)):
       (∑m₁∈sites,value m₁)≤(ceiling*h₁^(ν*(N₁:ℝ)))/((r₁:ℝ)/width)^n₁:=
-    (le_div_iff₀ factor).2 (by simpa only [mul_comm] using partial sites)
+    (le_div_iff₀ factor).2 (by simpa only [mul_comm] using partialBound sites)
   have summable:Summable value:=summable_of_sum_le nonnegative bounded
   refine ⟨summable,?_⟩
   simpa only [mul_comm] using (le_div_iff₀ factor).1 (summable.tsum_le_of_sum_le bounded)
@@ -12537,24 +12516,24 @@ theorem original_prepaid_grid_book_losses
     (primary : costs.primary.loss = costs'.primary.loss)
     (letters : costs.primaryCount.loss = costs'.primaryCount.loss)
     (means : ∀ i, (costs.mean i).loss = (costs'.mean i).loss) :
-    let left := prepaidGridBook (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    let left := prepaidGridBook (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ m depth rates costs count
-    let right := prepaidGridBook (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    let right := prepaidGridBook (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ m depth rates' costs' count'
     ∀ i : Fin 3, (left.1 i).loss = (right.1 i).loss ∧
       (left.2 i).loss = (right.2 i).loss := by
   classical
   have word (i : Fin 2) :
-      (prepaidGridReturn (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ (rates i.castSucc) (quarticFeedbackBase m depth i.castSucc)
           depth (costs.det i.castSucc)).2.loss =
-      (prepaidGridReturn (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ (rates' i.castSucc) (quarticFeedbackBase m depth i.castSucc)
           depth (costs'.det i.castSucc)).2.loss := by
-    exact (prepaidGridReturn_spec (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    exact (prepaidGridReturn_spec (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ (rates i.castSucc) (quarticFeedbackBase m depth i.castSucc)
         depth (costs.det i.castSucc)).2.trans
-      (prepaidGridReturn_spec (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      (prepaidGridReturn_spec (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ (rates' i.castSucc) (quarticFeedbackBase m depth i.castSucc)
           depth (costs'.det i.castSucc)).2.symm
   intro left right i
@@ -12574,18 +12553,18 @@ theorem original_native_grid_parameters_of_losses
     (primary : costs.primary.loss = costs'.primary.loss)
     (letters : costs.primaryCount.loss = costs'.primaryCount.loss)
     (means : ∀ i, (costs.mean i).loss = (costs'.mean i).loss) :
-    nativeGridFeedbackParameters (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    nativeGridFeedbackParameters (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ r m rates costs count =
-    nativeGridFeedbackParameters (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    nativeGridFeedbackParameters (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ r m rates' costs' count' := by
   have book := original_prepaid_grid_book_losses (Key₁:=Key₁) (Atlas₁:=Atlas₁)
     (codim₁:=codim₁) (Manifold₁:=Manifold₁) stress₁ dual₁ normal₁ m
       (nativeGridFeedbackDepth dim₁ r) rates rates' costs costs' count count'
       masks primary letters means
   have same :
-      nativeGridParameterLoss (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      nativeGridParameterLoss (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ r m rates costs count =
-      nativeGridParameterLoss (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      nativeGridParameterLoss (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ r m rates' costs' count' := by
     funext i
     simp only [nativeGridParameterLoss,letters,(book i).1]
@@ -12866,7 +12845,7 @@ theorem original_calibrated_spatial_moment_window {Test : Type*} [Fintype Test]
         min (P.η-P.β) ((exponent i:ℝ)*P.η-2*(dimension i:ℝ)*P.β) := by
   intro actual P
   apply nativeGridFeedbackParameters_sampling_window
-    (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
     stress₁ dual₁ normal₁ r m (fun i => (rates i).buffered)
     (actual.physicalAtlasPrices atlas windows.window windows.closed windows.inside r m)
     (nativeGridCountRate Atlas₁ dim₁) dimension exponent
@@ -13442,6 +13421,23 @@ theorem original_fixed_moment_angular_remainder
 
 end OriginalFixedMomentAngularRemainder
 
+
+#print axioms elect_original_measured_shape_history_observed_for
+#print axioms elect_original_measured_shape_history_observed
+#print axioms elect_original_measured_shape_history
+#print axioms BufferedGaussianProgram.to_measured_pencil_for
+#print axioms BufferedGaussianProgram.to_measured_pencil
+#print axioms NamedBufferedGaussianGraphFiber.elect_measured_pencil
+#print axioms measured_terminal_grouped_mark
+#print axioms NamedBufferedGaussianGraphFiber.elect_grouped_measured_pencil_with_data_for
+#print axioms purchased_polar_grouped_value
+#print axioms elect_full_quartic_measured_terminal
+#print axioms FundedGroupedPencilFiber.preferred_gaussian_fiber
+#print axioms FundedPreferredGaussianFiber.registered_candidate
+#print axioms original_body_mass
+#print axioms measurable_physical_sheet
+#print axioms uniform_material_packing_price
+#print axioms exists_quantitative_material_partition
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
