@@ -45311,6 +45311,568 @@ theorem MaterialHaarRoom.registered_kernel_next_source
 
 #print axioms MaterialHaarRoom.registered_kernel_next_source
 
+section RegisteredGainSteps
+
+/-- The first table is the request made by the two scalar slots. The
+second is the extra table used by registered_signed_section_fee. -/
+def registeredGainSlots (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (J : ℕ) : Finset (ℕ × ℕ) :=
+  (Finset.Iic (J+2,J+1)).biUnion fun p => ids p.1 p.2
+
+def registeredGainRequest (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (J : ℕ) : Finset (ℕ × ℕ) :=
+  registeredGainSlots ids J ∪ extra J ∪ Finset.Iic (0,J+1)
+
+/-- Starting at the final requested order, work backwards. The direct
+real and imaginary sections need precisely the derivatives 0 through J+1. -/
+def registeredGainOrder (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (J : ℕ) : ℕ → ℕ
+  | 0 => J
+  | k+1 => (registeredGainRequest ids extra (registeredGainOrder ids extra J k)).sup Prod.snd
+
+theorem registered_gain_orders (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (J L : ℕ) :
+    let grade := fun a : Fin (L+1) => registeredGainOrder ids extra J (L-a.val)
+    grade (Fin.last L) = J ∧ ∀ a : Fin L,
+      let rect := registeredGainRequest ids extra (grade a.succ)
+      grade a.castSucc = rect.sup Prod.snd ∧ grade a.succ+1 ≤ grade a.castSucc ∧
+      ∀ N : ℕ, (∀ p ∈ rect, p.2 ≤ N) ↔ grade a.castSucc ≤ N := by
+  intro grade
+  constructor
+  · simp [grade,registeredGainOrder]
+  intro a rect
+  have eq : grade a.castSucc = rect.sup Prod.snd := by
+    change registeredGainOrder ids extra J (L-a.val) = _
+    rw [show L-a.val = L-(a.val+1)+1 from by omega,registeredGainOrder] <;> rfl
+  rw [eq]
+  refine ⟨rfl,?_,?_⟩
+  · have mem : (0,grade a.succ+1) ∈ rect :=
+      Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
+    exact Finset.le_sup (f:=Prod.snd) mem
+  intro N
+  exact ⟨fun h => Finset.sup_le h,fun h p hp => (Finset.le_sup (f:=Prod.snd) hp).trans h⟩
+
+/-- Separate the actual kernel cost into its scalar and complementary
+inputs, without estimating the latter by the spectral gap twice. -/
+theorem registered_gain_kernel_linear (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ price gap : ℝ) :
+    let cost := fun a b => registeredKernelFee j ξ β J d width gate K C T shift cG G₀ a price gap b
+    ∀ a b : ℝ, 0 ≤ b → cost a b = cost 1 0 * a + cost 0 1 * b := by
+  intro cost a b nb
+  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+  let comp := registeredComplementFee j ξ J d C T shift H
+  let off := fun s : ℝ => (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+    (s*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/width*(1+gap⁻¹))))
+  let grad := fun s : ℝ => s*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/gate*(1+gap⁻¹)))
+  let read := fun u v => max 0 (off v) + max 0 (grad v) + comp u + (2:ℝ)^J*‖Complex.I‖*comp u
+  change read a b = read 1 0*a + read 0 1*b
+  have oc : off b = b*off 1 := by unfold off; ring
+  have gc : grad b = b*grad 1 := by unfold grad; ring
+  have oz : off 0 = 0 := by simp [off]
+  have gz : grad 0 = 0 := by simp [grad]
+  have lin (t : ℝ) : comp t = comp 1*t := by
+    dsimp only [comp,registeredComplementFee]
+    ring
+  have scale (x : ℝ) : max 0 (b*x) = b*max 0 x := by
+    rw [mul_max_of_nonneg _ _ nb,mul_zero]
+  dsimp only [read]
+  rw [oc,gc,oz,gz,lin a,lin 0,scale,scale,max_self]
+  ring
+
+#print axioms registered_gain_orders
+#print axioms registered_gain_kernel_linear
+
+def registeredGainDirect {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (J : ℕ) (u v : SchwartzMap X (StrongDual ℝ K)) : ℝ :=
+  (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l v) +
+    ∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l u
+
+def registeredGainSize (input : Fin 2 → SchwartzMap X ℂ) (req : Finset (ℕ × ℕ)) : ℝ :=
+  ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+
+/-- A single extension pays both scalar rectangles and both complementary
+sums. In particular the sum over J+2 terms is not a supremum. -/
+theorem registered_gain_rect_inputs {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ)) (J : ℕ)
+    (input : Fin 2 → SchwartzMap X ℂ) (u v : SchwartzMap X (StrongDual ℝ K))
+    (A : Fin 2 → ℝ) (B C P : ℝ) :
+    let rect := registeredGainRequest ids extra J
+    let p := schwartzSeminormFamily ℂ X ℂ
+    let q := schwartzSeminormFamily ℝ X (StrongDual ℝ K)
+    (∀ i, (rect.sup p) (input i) ≤ A i * P) → (rect.sup q) u ≤ B*P → (rect.sup q) v ≤ C*P →
+    registeredGainSize input (registeredGainSlots ids J) ≤ (∑ i, A i)*P ∧
+      registeredGainSize input (extra J) ≤ (∑ i, A i)*P ∧
+      registeredGainDirect J u v ≤ ((J+2:ℕ):ℝ)*(C+B)*P := by
+  intro rect p q prices left right
+  have size (s : Finset (ℕ × ℕ)) (hs : s ⊆ rect) :
+      registeredGainSize input s ≤ (∑ i, A i)*P := by
+    have incl : s.sup p ≤ rect.sup p := Finset.sup_mono hs
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum fun i _ => (incl (input i)).trans (prices i)
+  have direct (f : SchwartzMap X (StrongDual ℝ K)) {D : ℝ} (hf : (rect.sup q) f ≤ D) :
+      (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l f) ≤ ((J+2:ℕ):ℝ)*D := by
+    have bound (l : ℕ) (hl : l ∈ Finset.range (J+2)) : SchwartzMap.seminorm ℝ 0 l f ≤ D := by
+      have mem : (0,l) ∈ rect := Finset.mem_union_right _
+        (Finset.mem_Iic.mpr (show (0,l) ≤ (0,J+1) from ⟨le_rfl,Nat.le_of_lt_succ (Finset.mem_range.mp hl)⟩))
+      exact (Seminorm.le_finset_sup_apply (p:=q) (x:=f) mem).trans hf
+    exact (Finset.sum_le_sum bound).trans_eq (by rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul])
+  refine ⟨size _ (fun _ h => Finset.mem_union_left _ (Finset.mem_union_left _ h)),
+    size _ (fun _ h => Finset.mem_union_left _ (Finset.mem_union_right _ h)),?_⟩
+  exact (add_le_add (direct v right) (direct u left)).trans_eq (by ring)
+
+/-- One coefficient multiplying the previous weighted basis bill.
+Its two factors are computed by the very same kernel formula at the
+two unit inputs. The action constant is the one from the signed section. -/
+def registeredGainStep (cost : ℝ → ℝ → ℝ) (J : ℕ) (Ksec Kact h₀ η E D : ℝ) : ℝ :=
+  max 0 (cost 1 0) * (|(2:ℝ)|⁻¹*Ksec *
+    (D + ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E))) +
+    max 0 (cost 0 1) * E
+
+theorem registered_gain_step_price {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (s C T shift cG G₀ price gap : ℝ)
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ))
+    (input : Fin 2 → SchwartzMap X ℂ) (u v : SchwartzMap X (StrongDual ℝ K))
+    (Ksec Kact h₀ η E D P sectionFee : ℝ)
+    (ns : 0 ≤ Ksec) (na : 0 ≤ Kact) (hp : 0 < h₀) (nn : 0 ≤ sectionFee) :
+    let cost := fun a b => registeredKernelFee j ξ β J d width gate s C T shift cG G₀ a price gap b
+    let size := registeredGainSize input (registeredGainSlots ids J)
+    let action := Kact*h₀^(-η)*registeredGainSize input (extra J)
+    let direct := registeredGainDirect J u v
+    sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * (direct +
+      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action) →
+    (size ≤ E*P ∧ registeredGainSize input (extra J) ≤ E*P ∧ direct ≤ D*P) →
+    cost sectionFee size ≤ registeredGainStep cost J Ksec Kact h₀ η E D * P := by
+  intro cost size action direct sectionBound rows
+  have pos : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have limit : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * (D +
+      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E)) * P := by
+    have cap := mul_le_mul_of_nonneg_left rows.2.1
+      (show 0 ≤ Kact*h₀^(-η) by positivity)
+    apply sectionBound.trans
+    refine (mul_le_mul_of_nonneg_left (add_le_add rows.2.2
+      (mul_le_mul_of_nonneg_left cap (by positivity :
+        0 ≤ ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)))) (by positivity :
+        0 ≤ |(2:ℝ)|⁻¹*Ksec)).trans_eq ?_
+    ring
+  have lin : cost sectionFee size = cost 1 0 * sectionFee + cost 0 1 * size :=
+    registered_gain_kernel_linear j ξ β J d width gate s C T shift cG G₀ price gap sectionFee size pos
+  rw [lin]
+  exact (add_le_add (mul_le_mul (le_max_right 0 _) limit nn (le_max_left _ _))
+    (mul_le_mul (le_max_right 0 _) rows.1 pos (le_max_left _ _))).trans_eq
+      (by unfold registeredGainStep; ring)
+
+#print axioms registered_gain_rect_inputs
+#print axioms registered_gain_step_price
+
+
+/-- Apply the backward request to the actual harmonic remainder. The
+Schwartz field, its support, the two tests and the identity on every
+subsequent plateau are retained unchanged. -/
+theorem MaterialHaarRoom.registered_kernel_step_input
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (d : Pos) (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    {z : X} {radius : ℝ} (held : tsupport χ ⊆ ball z radius)
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (tests : Fin 2 → (N₁.row c).ker) {J : ℕ} {fee : I → ℝ} :
+    let K := (N₁.row c).ker
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' ball z radius
+    let Z := x ⁻¹' tsupport χ
+    let R := max 1 ((radius+dist z c)/(d:ℝ))
+    let rem := fun y q => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ K ℂ (basis.coord i).toContinuousLinearMap
+    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (fee i)) →
+    ∃ F : SchwartzMap X (K →L[ℝ] ℂ),
+      let input := fun j => SchwartzMap.postcompCLM (evaluate j) F
+      let u := SchwartzMap.postcompCLM re F
+      let v := SchwartzMap.postcompCLM im F
+      tsupport (F : X → K →L[ℝ] ℂ) ⊆ Z ∧
+      (∀ y q, F y q = -rem y q) ∧
+      (∀ i y, input i y = (u y (tests i) : ℂ) + Complex.I * (v y (tests i) : ℂ)) ∧
+      (∀ θ : X → ℝ, (∀ w ∈ tsupport χ, θ w = 1) → ∀ y q,
+        (θ (x y) : ℂ) * ((u y q : ℂ) + Complex.I * (v y q : ℂ)) = -rem y q) ∧
+      ∀ (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ)) (m : ℕ),
+        let rect := registeredGainRequest ids extra m
+        rect.sup Prod.snd ≤ J →
+        let price := R^(rect.sup Prod.fst)*(∑ i, ‖attach i‖ * fee i)
+        let E := ∑ i, ‖evaluate i‖
+        let D := ((m+2:ℕ):ℝ)*(‖im‖+‖re‖)
+        registeredGainSize input (registeredGainSlots ids m) ≤ E*price ∧
+          registeredGainSize input (extra m) ≤ E*price ∧ registeredGainDirect m u v ≤ D*price := by
+  intro K x O Z R rem attach evaluate re im paid
+  obtain ⟨F,supp,read,link,gate,prices⟩ := P.registered_kernel_next_source std j c hc t d
+    A B a b χ reg compact held basis tests paid
+  refine ⟨F,?_⟩
+  intro input u v
+  refine ⟨supp,read,link,gate,?_⟩
+  intro ids extra m rect ord price E D
+  obtain ⟨left,realPart,imagPart⟩ := prices rect ord
+  have eq : (∑ i, ‖attach i‖*(R^(rect.sup Prod.fst)*fee i)) = price := by
+    unfold price
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  exact registered_gain_rect_inputs ids extra m input u v (fun i => ‖evaluate i‖) ‖re‖ ‖im‖ price
+    (fun i => (left i).trans_eq (congrArg (fun t => ‖evaluate i‖*t) eq))
+    (realPart.trans_eq (congrArg (fun t => ‖re‖*t) eq))
+    (imagPart.trans_eq (congrArg (fun t => ‖im‖*t) eq))
+
+#print axioms MaterialHaarRoom.registered_kernel_step_input
+
+variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
+  [FiniteDimensional ℝ Kg] [Fintype Ig]
+
+private theorem registered_gain_attach (f : Kg →L[ℝ] ℝ) :
+    ‖ContinuousLinearMap.smulRightL ℝ Kg ℂ f‖ ≤ ‖Complex.ofRealCLM.comp f‖ := by
+  let L := Complex.ofRealCLM.comp f
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+  intro a
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro q
+  change ‖f q • a‖ ≤ ‖L‖*‖a‖*‖q‖
+  rw [norm_smul,mul_right_comm ‖L‖]
+  have eq : ‖f q‖ = ‖L q‖ := by simp [L]
+  exact mul_le_mul_of_nonneg_right (eq.trans_le (L.le_opNorm q)) (norm_nonneg _)
+
+/-- Bound the actual sum required by the projection inverse. Its common
+factor, including the norm of back, is never divided out. -/
+theorem registered_gain_basis_step (basis : Module.Basis Ig ℝ Kg)
+    (amount next coeff : Ig → ℝ) (weight moment gain : ℝ)
+    (ha : ∀ i, 0 ≤ amount i) (hw : 0 ≤ weight) (hm : 0 ≤ moment) (hg : 0 ≤ gain) :
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ Kg ℂ (basis.coord i).toContinuousLinearMap
+    let read := fun i => Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+    (∀ i, next i ≤ coeff i*(moment*∑ k, ‖attach k‖*amount k)) →
+    (∑ i, ‖read i‖*coeff i) ≤ gain →
+    (∑ i, ‖read i‖*weight*next i) ≤ moment*(∑ i, ‖read i‖*weight*amount i)*gain := by
+  intro attach read rows bound
+  let cost := ∑ k, ‖attach k‖*amount k
+  have nc : 0 ≤ cost := Finset.sum_nonneg fun k _ => mul_nonneg (norm_nonneg _) (ha k)
+  have price : cost ≤ ∑ k, ‖read k‖*amount k := Finset.sum_le_sum fun k _ =>
+    mul_le_mul_of_nonneg_right (registered_gain_attach _) (ha k)
+  calc
+    _ ≤ ∑ i, ‖read i‖*weight*(coeff i*(moment*cost)) := Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_left (rows i) (by positivity)
+    _ = (∑ i, ‖read i‖*coeff i)*(weight*(moment*cost)) := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    _ ≤ gain*(weight*(moment*∑ i, ‖read i‖*amount i)) :=
+      mul_le_mul bound (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left price hm) hw)
+        (by positivity) hg
+    _ = _ := by
+      rw [Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,Finset.sum_mul]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+
+/-- Reweight the entire table by the unused moments, so the recurrence
+seen by the high-gain theorem has the original one-step factor. -/
+theorem registered_gain_step_chain {J L : ℕ} {U Z : Set X} {d : Pos}
+    (sub : Z ⊆ U)
+    (small : (d:ℝ) ≤ 1) (basis : Module.Basis Ig ℝ Kg) (back : S →L[ℝ] Kg)
+    (rem : Fin (L+1) → X → Kg →ₗ[ℝ] ℂ)
+    (orders degree : Fin (L+1) → ℕ) (fee : Fin (L+1) → Ig → ℝ)
+    (coeff : Fin L → Ig → ℝ) (R g B : ℝ) (one : 1 ≤ R) (hg : 0 ≤ g)
+    (enough : ∀ a, J ≤ orders a)
+    (fixed : ∀ a i, ForcingJet (orders a) ⟨1,one_pos⟩ U U (fun y => rem a y (basis i)) (fee a i)) :
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ Kg ℂ (basis.coord i).toContinuousLinearMap
+    let read := fun i => Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+    let price := fun f : Ig → ℝ => ∑ i, (2:ℝ)^J * (‖read i‖ * (‖back‖ * 2)) * f i
+    let M := ∑ a, degree a
+    price (fee 0) ≤ B*g →
+    (∀ a : Fin L, ∀ i, fee a.succ i ≤ coeff a i*
+      (R^(degree a.castSucc)*(∑ k, ‖attach k‖*fee a.castSucc k))) →
+    (∀ a, (∑ i, ‖read i‖*coeff a i) ≤ g) →
+    ∃ paid : Fin (L+1) → Ig → ℝ,
+      (∀ a i, ForcingJet J d U Z (fun y => rem a y (basis i)) (paid a i)) ∧
+      price (paid 0) ≤ (R^M*B)*g ∧
+      ∀ a : Fin L, price (paid a.succ) ≤ price (paid a.castSucc)*g := by
+  intro attach read price M start step charge
+  let tail := fun a : Fin (L+1) => ∑ k ∈ Finset.Ici a, degree k
+  let paid := fun a i => R^(tail a)*fee a i
+  have rp := zero_le_one.trans one
+  have factor (a) : price (paid a) = R^(tail a)*price (fee a) := by
+    dsimp only [price,paid]
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  refine ⟨paid,?_,?_,?_⟩
+  · intro a i
+    have raw := (fixed a i).change_width (v:=d) (enough a) (Subset.refl U) sub
+    have x : ForcingJet J d U Z (fun y => rem a y (basis i)) (fee a i) := by
+      simpa only [div_one,max_eq_left small,one_pow,one_mul] using raw
+    exact x.increase (le_mul_of_one_le_left x.budget.2.1 (one_le_pow₀ one))
+  · have zero : Finset.Ici (0:Fin (L+1)) = Finset.univ := by
+      ext i
+      simp only [Finset.mem_Ici,Finset.mem_univ,iff_true]
+      omega
+    have eq : tail 0 = M := by unfold tail M; rw [zero]
+    rw [factor,eq,mul_assoc]
+    exact mul_le_mul_of_nonneg_left start (pow_nonneg rp _)
+  intro a
+  have split : tail a.castSucc = degree a.castSucc + tail a.succ := by
+    have same : Finset.Ici a.castSucc = insert a.castSucc (Finset.Ici a.succ) := by
+      ext k
+      simp only [Finset.mem_Ici,Finset.mem_insert]
+      omega
+    unfold tail
+    have outside : a.castSucc ∉ Finset.Ici a.succ := by rw [Finset.mem_Ici]; omega
+    rw [same,Finset.sum_insert outside]
+  have est := registered_gain_basis_step basis (fee a.castSucc) (fee a.succ) (coeff a)
+    ((2:ℝ)^J*(‖back‖*2)) (R^(degree a.castSucc)) g
+    (fun i => (fixed a.castSucc i).budget.2.1) (by positivity) (pow_nonneg rp _) hg
+    (step a) (charge a)
+  have unit (f : Ig → ℝ) :
+      price f = ∑ i, ‖read i‖*((2:ℝ)^J*(‖back‖*2))*f i :=
+    Finset.sum_congr rfl fun _ _ => by ring
+  rw [factor,factor,split,pow_add,unit,unit]
+  exact (mul_le_mul_of_nonneg_left est (pow_nonneg rp (tail a.succ))).trans_eq (by ring)
+
+#print axioms registered_gain_basis_step
+#print axioms registered_gain_step_chain
+
+/-- Intersect an existing entrance threshold with a number chosen solely
+from the fixed tariff and the desired allowance. No sample is used here. -/
+def registeredGainCut (old err : Pos) (C : ℝ) : Pos :=
+  ⟨min (old:ℝ) (((err:ℝ)/(1+|C|))^2),
+    lt_min old.property (pow_pos (div_pos err.property (by positivity)) _)⟩
+
+theorem registered_gain_cut_le (old err : Pos) (C : ℝ) :
+    (registeredGainCut old err C : ℝ) ≤ old := min_le_left _ _
+
+theorem registered_gain_absorb (old err : Pos) {C a loss : ℝ}
+    (hp : 0 < a) (small : a ≤ 1) (room : loss ≤ 1/2)
+    (entered : a ≤ (registeredGainCut old err C:ℝ)) :
+    C * a^(-loss) * a^(3:ℝ) ≤ a^(2:ℝ)*(err:ℝ) := by
+  have e : Real.sqrt a ≤ (err:ℝ)/(1+|C|) :=
+    Real.sqrt_le_iff.mpr ⟨div_nonneg err.property.le (by positivity),entered.trans (min_le_right _ _)⟩
+  have pay : (1+|C|)*Real.sqrt a ≤ (err:ℝ) := by
+    rw [mul_comm]
+    exact (le_div_iff₀ (by positivity : 0 < 1+|C|)).mp e
+  have bound : C ≤ 1+|C| := (le_abs_self _).trans (le_add_of_nonneg_left zero_le_one)
+  have high : a^(-loss+3) ≤ a^(2:ℝ)*Real.sqrt a := by
+    rw [Real.sqrt_eq_rpow,← Real.rpow_add hp]
+    exact Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [room])
+  rw [mul_assoc,← Real.rpow_add hp]
+  apply (mul_le_mul bound high (Real.rpow_nonneg hp.le _) (by positivity)).trans
+  rw [mul_left_comm]
+  exact mul_le_mul_of_nonneg_left pay (Real.rpow_nonneg hp.le _)
+
+theorem registered_gain_bill (J : ℕ) {P B R H C t : ℝ} (p : 0 ≤ P)
+    (r : 0 ≤ R) (h₁ : 0 ≤ H) (c : 0 ≤ C) (one : 1 ≤ t) :
+    doubleReturnResidualFee J P (t*B) R H C ≤ t*doubleReturnResidualFee J P B R H C := by
+  let rest := (2:ℝ)^J * P * ((2:ℝ)^J * R * C) + 2 * ((2:ℝ)^J * H * C)
+  have nn : 0 ≤ rest := by unfold rest; positivity
+  have pos := le_mul_of_one_le_left nn one
+  unfold doubleReturnResidualFee
+  unfold rest at pos
+  linarith only [pos]
+
+/-- The moment exponent is accounted for once. The remaining coefficient
+has no support-radius factor; the same cut works for every pair of slots. -/
+theorem registered_gain_paid_slots
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (u v : X) (J m L₀ : ℕ)
+    (old err : Pos) (a β loss ρ H₀ P B R H C κ D₀ K : ℝ)
+    (hp : 0 < a) (small : a ≤ 1) (wide : 1 ≤ ρ) (nh : 0 ≤ H₀)
+    (radius : ρ^m ≤ H₀^m*a^(-((m:ℝ)*β))) (reserved : (m:ℝ)*β+loss ≤ 1/2)
+    (p : 0 ≤ P) (nb : 0 ≤ B) (r : 0 ≤ R) (hh : 0 ≤ H) (c : 0 ≤ C)
+    (nk : 0 ≤ κ) (nd : 0 ≤ D₀) (nn : 0 ≤ K)
+    (base : doubleReturnResidualFee J P B R H C * (κ*(4*D₀))^(L₀+1) ≤ K*a^(-loss)) :
+    let fixed := ‖Complex.reCLM‖*H₀^m*K*‖normalMeanStressReader j‖
+    let bill := doubleReturnResidualFee J P (ρ^m*B) R H C
+    let q := j.symm (symmetricSquareProduct X u v)
+    a ≤ (registeredGainCut old err fixed : ℝ) →
+    ∀ {U Z : Set X} {d : Pos} {f : X → ℝ},
+    ForcingJet J d U Z f (‖Complex.reCLM‖*(bill*(κ*(4*D₀))^(L₀+1)*a^(3:ℝ)*‖q‖)) →
+    ForcingJet J d U Z f (a^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
+  intro fixed bill q entered U Z d f jet
+  let boost := (κ*(4*D₀))^(L₀+1)
+  have np : 0 ≤ boost := by unfold boost; positivity
+  have bp : 0 ≤ bill := by
+    have pr := zero_le_one.trans wide
+    dsimp only [bill,doubleReturnResidualFee]
+    positivity
+  have first : bill*boost ≤ (H₀^m*a^(-((m:ℝ)*β)))*(K*a^(-loss)) := by
+    have low : 0 ≤ doubleReturnResidualFee J P B R H C * boost := by
+      unfold doubleReturnResidualFee
+      positivity
+    apply (mul_le_mul_of_nonneg_right (registered_gain_bill (B:=B) J p r hh c
+      (show 1 ≤ ρ^m from one_le_pow₀ wide)) np).trans
+    rw [mul_assoc]
+    exact mul_le_mul radius base low (by positivity)
+  have second := registered_gain_absorb (C:=fixed) old err hp small reserved entered
+  have qp : ‖q‖ ≤ ‖normalMeanStressReader j‖*‖u‖*‖v‖ :=
+    Endpoint.charged_pivot_slot_bound j u v
+  apply jet.increase
+  calc
+    _ ≤ ‖Complex.reCLM‖*(((H₀^m*a^(-((m:ℝ)*β)))*(K*a^(-loss)))*a^(3:ℝ)*
+        (‖normalMeanStressReader j‖*‖u‖*‖v‖)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul
+        (mul_le_mul_of_nonneg_right first (Real.rpow_nonneg hp.le _)) qp
+        (norm_nonneg _) (by positivity)) (norm_nonneg _)
+    _ = (fixed*a^(-((m:ℝ)*β+loss))*a^(3:ℝ))*‖u‖*‖v‖ := by
+      rw [neg_add,Real.rpow_add hp]
+      unfold fixed
+      ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right second (norm_nonneg _)) (norm_nonneg _)).trans_eq (by ring)
+
+#print axioms registered_gain_cut_le
+#print axioms registered_gain_absorb
+#print axioms registered_gain_bill
+#print axioms registered_gain_paid_slots
+
+/-- The four small parameters of the actual kernel estimate. The shift
+is the drift of a fixed projected test on this ball, not its derivative
+on the whole chart. -/
+def registeredGainRatio (d width gate : Pos) (shift : ℝ) : ℝ :=
+  max (max ((d:ℝ)/width) ((d:ℝ)/gate)) (max |shift| (d:ℝ))
+
+def registeredGainRates (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (K C T cG G₀ : ℝ) : ℝ × ℝ :=
+  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+  let drift := (2:ℝ)^J*‖Complex.I*2‖*(‖Complex.ofRealCLM‖*((2:ℝ)^J*C*
+    (‖ξ‖*((2:ℝ)^J*‖contractionKernelCovectorOperator j.toLinearMap‖))))
+  let move := ‖Complex.ofRealCLM‖*registeredDisplacementCost j J C T H
+  let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K)*(2:ℝ)^J)
+  let grad := (2:ℝ)^J*registeredCutCost j β J C T
+  ((1+(2:ℝ)^J*‖Complex.I‖)*(|drift|+|move|),|off|+|grad|)
+
+set_option maxHeartbeats 4400000 in
+theorem registered_gain_rates (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ price gap : ℝ)
+    (angle : 0 ≤ price*(1+gap⁻¹)) :
+    let cost := fun a b => registeredKernelFee j ξ β J d width gate K C T shift cG G₀ a price gap b
+    let ratio := registeredGainRatio d width gate shift
+    let rates := registeredGainRates j ξ β J K C T cG G₀
+    0 ≤ ratio ∧ 0 ≤ rates.1 ∧ 0 ≤ rates.2 ∧
+    max 0 (cost 1 0) ≤ rates.1*ratio ∧
+    max 0 (cost 0 1) ≤ rates.2*ratio*(price*(1+gap⁻¹)) := by
+  intro cost ratio rates
+  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+  let drift := (2:ℝ)^J*‖Complex.I*2‖*(‖Complex.ofRealCLM‖*((2:ℝ)^J*C*
+    (‖ξ‖*((2:ℝ)^J*‖contractionKernelCovectorOperator j.toLinearMap‖))))
+  let move := ‖Complex.ofRealCLM‖*registeredDisplacementCost j J C T H
+  let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K)*(2:ℝ)^J)
+  let grad := (2:ℝ)^J*registeredCutCost j β J C T
+  let a := 1+(2:ℝ)^J*‖Complex.I‖
+  let w := price*(1+gap⁻¹)
+  have dn := d.property.le
+  have hd : (d:ℝ) ≤ ratio := (le_max_right _ _).trans (le_max_right _ _)
+  have hs : |shift| ≤ ratio := (le_max_left _ _).trans (le_max_right _ _)
+  have nr := dn.trans hd
+  have na : 0 ≤ a := by unfold a; positivity
+  have cs : cost 1 0 = a*(drift*shift+move*(d:ℝ)) := by
+    dsimp only [cost,registeredKernelFee,registeredComplementFee,a,drift,move,H]
+    simp only [zero_mul,mul_zero,max_self,abs_of_pos d.property]
+    ring
+  have ct : cost 0 1 = max 0 (off*((d:ℝ)/width)*w) + max 0 (grad*((d:ℝ)/gate)*w) := by
+    dsimp only [cost,registeredKernelFee,registeredComplementFee,w,off,grad]
+    simp only [zero_mul,mul_zero,add_zero,one_mul]
+    congr 2 <;> ring
+  change 0 ≤ ratio ∧ 0 ≤ a*(|drift|+|move|) ∧ 0 ≤ |off|+|grad| ∧
+    max 0 (cost 1 0) ≤ a*(|drift|+|move|)*ratio ∧
+    max 0 (cost 0 1) ≤ (|off|+|grad|)*ratio*w
+  have nw : 0 ≤ w := angle
+  refine ⟨nr,by positivity,by positivity,?_,?_⟩
+  · rw [cs,mul_assoc a,add_mul]
+    apply max_le (by positivity)
+    apply mul_le_mul_of_nonneg_left _ na
+    have sd := (le_abs_self (drift*shift)).trans_eq (abs_mul _ _)
+    exact add_le_add (sd.trans (mul_le_mul_of_nonneg_left hs (abs_nonneg _)))
+      (mul_le_mul (le_abs_self _) hd dn (abs_nonneg _))
+  have each (x y : ℝ) (ny : 0 ≤ y) (hy : y ≤ ratio) :
+      max 0 (x*y*w) ≤ |x|*ratio*w :=
+    max_le (by positivity) (mul_le_mul_of_nonneg_right
+      (mul_le_mul (le_abs_self _) hy ny (abs_nonneg _)) nw)
+  rw [ct,add_mul,add_mul]
+  apply max_le (by positivity)
+  exact add_le_add
+    (each off _ (div_nonneg dn width.property.le) ((le_max_left _ _).trans (le_max_left _ _)))
+    (each grad _ (div_nonneg dn gate.property.le) ((le_max_right _ _).trans (le_max_left _ _)))
+
+theorem registered_gain_step_rate (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ price gap : ℝ)
+    (Ksec Kact a η W E D : ℝ) (hp : 0 < a) (small : a ≤ 1) (ne : 0 ≤ η)
+    (ns : 0 ≤ Ksec) (nk : 0 ≤ Kact) (e : 0 ≤ E) (nd : 0 ≤ D)
+    (angle : 0 ≤ price*(1+gap⁻¹)) (bound : price*(1+gap⁻¹) ≤ W*a^(-η)) :
+    let cost := fun s b => registeredKernelFee j ξ β J d width gate K C T shift cG G₀ s price gap b
+    let ratio := registeredGainRatio d width gate shift
+    let rates := registeredGainRates j ξ β J K C T cG G₀
+    let fixed := rates.1*(|(2:ℝ)|⁻¹*Ksec*
+      (D+((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*E))) + rates.2*W*E
+    registeredGainStep cost J Ksec Kact a η E D ≤ fixed*ratio*a^(-η) := by
+  intro cost ratio rates fixed
+  obtain ⟨nr,n₁,n₂,sec,scalar⟩ := registered_gain_rates j ξ β J d width gate K C T shift cG G₀ price gap angle
+  let count := ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)
+  have ncount : 0 ≤ count := by unfold count; positivity
+  have one : 1 ≤ a^(-η) := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp small (neg_nonpos.mpr ne)
+  have sectionBound : D+count*(Kact*a^(-η)*E) ≤ (D+count*(Kact*E))*a^(-η) := by
+    exact (add_le_add (le_mul_of_one_le_right nd one)
+      (le_refl (count*(Kact*a^(-η)*E)))).trans_eq (by ring)
+  have hi := mul_le_mul_of_nonneg_left sectionBound (show 0 ≤ |(2:ℝ)|⁻¹*Ksec by positivity)
+  have source := scalar.trans (mul_le_mul_of_nonneg_left bound (mul_nonneg n₂ nr))
+  have bottom : 0 ≤ |(2:ℝ)|⁻¹*Ksec * (D+count*(Kact*a^(-η)*E)) := by positivity
+  apply (add_le_add (mul_le_mul sec hi bottom (mul_nonneg n₁ nr))
+    (mul_le_mul_of_nonneg_right source e)).trans_eq
+  dsimp only [fixed,count,rates,ratio]
+  ring
+
+#print axioms registered_gain_rates
+#print axioms registered_gain_step_rate
+
+theorem registered_gain_order_floor (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (J k : ℕ) :
+    J+k ≤ registeredGainOrder ids extra J k := by
+  induction k with
+  | zero => exact le_rfl
+  | succ k ih =>
+    let m := registeredGainOrder ids extra J k
+    have mem : (0,m+1) ∈ registeredGainRequest ids extra m :=
+      Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
+    exact (Nat.succ_le_succ ih).trans (Finset.le_sup (f:=Prod.snd) mem)
+
+/-- On a coarse mesh the separate derivative-of-cutoff bound cannot
+provide decay by itself. This only tests the four-term majorant. -/
+theorem registered_gain_coarse_ratio (d width mesh : Pos) (shift : ℝ)
+    (coarse : (mesh:ℝ) ≤ d) :
+    let gate : Pos := ⟨max (d:ℝ) (mesh:ℝ),d.property.trans_le (le_max_left _ _)⟩
+    1 ≤ registeredGainRatio d width gate shift := by
+  intro gate
+  have same : (d:ℝ)/(gate:ℝ) = 1 := by
+    change (d:ℝ)/max (d:ℝ) (mesh:ℝ) = 1
+    rw [max_eq_left coarse,div_self d.property.ne']
+  exact same.ge.trans ((le_max_right _ _).trans (le_max_left _ _))
+
+/-- This optional refinement has exactly the arity of the limit in
+radial_return. The old threshold and all original parameter choices
+are preserved. -/
+def registeredGainLimit (limit : ℕ → ℝ → ℝ → ℝ → ℝ → Pos) (err : ℕ → Pos)
+    (tariff : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ) (k : ℕ) (b i s j : ℝ) : Pos :=
+  registeredGainCut (limit k b i s j) (err k) (tariff k b i s j)
+
+theorem registered_gain_limit_le (limit cap : ℕ → ℝ → ℝ → ℝ → ℝ → Pos) (err : ℕ → Pos)
+    (tariff : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ)
+    (leLimit : ∀ k b i s j, (limit k b i s j:ℝ) ≤ cap k b i s j)
+    (k : ℕ) (b i s j : ℝ) :
+    (registeredGainLimit limit err tariff k b i s j:ℝ) ≤ cap k b i s j :=
+  (registered_gain_cut_le _ _ _).trans (leLimit k b i s j)
+
+#print axioms registered_gain_order_floor
+#print axioms registered_gain_coarse_ratio
+#print axioms registered_gain_limit_le
+
+end RegisteredGainSteps
+
 /-- Nested gates in the value variable.  All gates stay inside the original
 owner mask, hence inside its original ball and observation cells. The common
 derivative price is fixed before the choice of scale, chart or slot. -/
