@@ -4,6 +4,7 @@ import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily
+import CriticalEmbedding.Endpoint.NativeOriginalCubature
 
 noncomputable section
 
@@ -43562,6 +43563,302 @@ theorem ReachedGaussianTarget.registered_gauge_source (H₁ : ReachedGaussianTar
 #print axioms ReachedGaussianTarget.registered_gauge_source
 
 end GaugeGridJets
+
+section GaugeCubatureResolve
+
+/-- One variable multiplies the entire angular rule at a spatial sheet.
+Its right hand side is one because the original strengths are already
+included in the two positions. -/
+theorem registered_slot_feedback {I : Type*} [Fintype I]
+    (B : I → ℝ) (floor : ∀ i, 0 < B i) (R₀ : I → I → ℝ)
+    {η : ℝ} (small : η < 1/2) (rows : ∀ i, ∑ j, |R₀ i j| ≤ η * B i) :
+    let T := fun i j => R₀ i j / B i
+    ∃ u : I → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - 1| ≤ η/(1-η)) ∧
+      (∀ i, u i * B i = B i - ∑ j, u j * R₀ i j) ∧
+      ∀ (V : Type) [AddCommGroup V] [Module ℝ V] (prior measured : I → V),
+        (∑ j, u j • measured j) = (∑ j, prior j) +
+          ∑ j, u j • (measured j - prior j - ∑ i, T i j • prior i) := by
+  intro T
+  have paid (i : I) : ∑ j, |T i j| * (1:ℝ) ≤ η * 1 := by
+    simp only [T, abs_div, abs_of_pos (floor i), mul_one, ← Finset.sum_div]
+    exact (div_le_iff₀ (floor i)).mpr (rows i)
+  obtain ⟨u,pos,close,solve,_⟩ := exists_positive_cubature_correction T (fun _ => 1)
+    (fun _ => one_pos) small paid
+  refine ⟨u,pos,fun i => by simpa only [mul_one] using close i,?_,?_⟩
+  · intro i
+    have h := congrArg (fun t : ℝ => t * B i) (solve i)
+    change (u i + ∑ j, T i j * u j) * B i = 1 * B i at h
+    rw [add_mul,Finset.sum_mul,one_mul] at h
+    rw [eq_sub_iff_add_eq]
+    refine Eq.trans ?_ h
+    apply congrArg (u i * B i + ·)
+    apply Finset.sum_congr rfl
+    intro j _
+    change u j * R₀ i j = R₀ i j / B i * u j * B i
+    field_simp [(floor i).ne'] <;> ring
+  · intro V _ _ prior measured
+    simpa only [one_smul] using corrected_cubature_readout T (fun _ => 1) u solve prior measured
+
+theorem OriginalAngularAtoms.registered_gain {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ}
+    (Q : OriginalAngularAtoms ν) (G : GlobalSamplingPrimary Θ n M) (t : ℝ) (nn : 0 ≤ t)
+    (ob : OpenPartialHomeomorph M X) (y : X) :
+    Q.diagonal (G.reweight (fun _ => t)) ob y = t • Q.diagonal G ob y := by
+  rw [Q.diagonal_eq_read,Q.diagonal_eq_read]
+  simp only [G.chartMean_reweight (fun _ => t) (fun _ => nn)]
+  exact Q.read_smul t (fun θ => G.chartMean ob θ y)
+
+abbrev ReachedGaussianPartition.registeredSheetIndex (step : Pos) :=
+  Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))
+
+/-- The chart read is formed from the same positive angular masses. Both
+positions of every angular packet receive the square root of its sheet gain. -/
+theorem ReachedGaussianPartition.registered_sheet_read (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (u : E₀.registeredSheetIndex R step → ℝ) (pos : ∀ i, 0 < u i)
+    (ob : OpenPartialHomeomorph M X) (y : X) :
+    chartTensorField ob (E₀.registeredGridTensor R order step atoms
+      (fun i l => (prim i l).reweight (fun _ => u ⟨i,l⟩))).val y =
+      ∑ j : E₀.registeredSheetIndex R step,
+        u j • (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y := by
+  rw [E₀.registered_grid_tensor_chart R order step atoms _ ob, Fintype.sum_sigma]
+  exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun l _ =>
+    (atoms i l).registered_gain (prim i l) _ (pos ⟨i,l⟩).le ob y))
+
+/-- Absolute row test in terms of the measured chart differences, before
+any normal placement. The absolute values are inside the sheet sum. -/
+theorem registered_sheet_row {I : Type*} [Fintype I]
+    (row : StrongDual ℝ S →L[ℝ] ℝ) (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (prior measured : I → ChartForm X) :
+    (∑ j, |row (integerFeedbackStressRead stress (measured j - prior j))|) ≤
+      ‖row‖ * ‖integerFeedbackStressRead stress‖ * ∑ j, ‖measured j - prior j‖ := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro j _
+  rw [← Real.norm_eq_abs, mul_assoc]
+  exact (row.le_opNorm _).trans (mul_le_mul_of_nonneg_left
+    ((integerFeedbackStressRead stress).le_opNorm _) (norm_nonneg row))
+
+/-- The original positive masses, with no division by the smallest
+angular weight, control each sheet term of the absolute row test. -/
+theorem OriginalAngularAtoms.registered_sheet_error {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ}
+    (Q : OriginalAngularAtoms ν) (F G : GlobalSamplingPrimary Θ n M)
+    (ob : OpenPartialHomeomorph M X) (y : X) :
+    ‖Q.diagonal G ob y - Q.diagonal F ob y‖ ≤
+      ∑ a, Q.weight a * ‖G.chartMean ob (Q.point a) y - F.chartMean ob (Q.point a) y‖ := by
+  simp only [OriginalAngularAtoms.diagonal_eq_read, OriginalAngularAtoms.read,
+    ← Finset.sum_sub_distrib, ← smul_sub]
+  apply (norm_sum_le _ _).trans
+  exact Finset.sum_le_sum fun a _ => by rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Q.positive a)]
+
+set_option maxHeartbeats 22000000 in
+/-- The finite matrix is evaluated at the original spatial centers with
+the original signed sheet response. The sign of the tensor given to the
+normal placement is opposite to the sign in the feedback matrix. -/
+theorem ReachedGaussianPartition.registered_resolve_grid (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    {η : ℝ} (small : η < 1/2) :
+    let d := Real.sqrt (site.amplitude^x)
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d step
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let e := fun i : I₀ => site.chart (owner i.1.val)
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d (c i)
+    let read := fun (i : I₀) (F : ChartForm X) =>
+      E₀.actualResponse R order i.1 (loc i).1 (c i)
+        (integerFeedbackStressRead (E₀.equation R i.1).stress F)
+    let prior := fun (ob : OpenPartialHomeomorph M X) (y : X) (j : I₀) =>
+      (atoms j.1 j.2).diagonal (frozen j.1 j.2) ob y
+    let measured := fun (ob : OpenPartialHomeomorph M X) (y : X) (j : I₀) =>
+      (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y
+    let response := fun i j => read i (measured (e i) (c i) j - prior (e i) (c i) j)
+    (∀ i a (z : (E₀.equation R i).domain), 0 < E₀.actualStrength R order p C i a d z.val) →
+    (∀ i, ∑ j, |response i j| ≤ η * B i) →
+    ∃ u : I₀ → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - 1| ≤ η/(1-η)) ∧
+      let old := fun i l => (frozen i l).reweight (fun _ => u ⟨i,l⟩)
+      let fresh := fun i l => (prim i l).reweight (fun _ => u ⟨i,l⟩)
+      let T := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms old)
+        (E₀.registeredGridTensor R order step atoms fresh)
+      ∃ H₁ : ReachedGaussianTarget R E₀, H₁.tensorField = T ∧
+        (∀ i, u i * B i = B i + H₁.densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)) ∧
+        ∀ (ob : OpenPartialHomeomorph M X) (y : X),
+          chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val y =
+            chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val y +
+            ∑ j, u j • (measured ob y j - prior ob y j -
+              ∑ i, (response i j / B i) • prior ob y i) := by
+  classical
+  intro d frozen I₀ loc c e B read prior measured response floor rows
+  have hit (i : I₀) : c i ∈ (E₀.equation R i.1).domain :=
+    (E₀.buffer i.1.val).2.trans inter_subset_left
+      ((mem_physicalLatticeSites (Metric.closedBall (R i.1.val).center (E₀.width i.1.val))
+        (isCompact_closedBall _ _) step _).mp (loc i).2.property)
+  have bp (i : I₀) : 0 < B i := floor i.1 (loc i).1 ⟨c i,hit i⟩
+  obtain ⟨u,pos,close,solve,balance⟩ := registered_slot_feedback B bp response small rows
+  refine ⟨u,pos,close,?_⟩
+  intro old fresh T
+  obtain ⟨H₁,same,_⟩ := E₀.registered_gauge_read_jet R order step atoms old fresh 0 step
+  refine ⟨H₁,same,?_,?_⟩
+  · intro i
+    have delta : chartTensorField (e i) H₁.tensorField.val (c i) =
+        -(∑ j, u j • (measured (e i) (c i) j - prior (e i) (c i) j)) := by
+      rw [same]
+      change chartTensorField (e i) ((E₀.registeredGridTensor R order step atoms old).val -
+        (E₀.registeredGridTensor R order step atoms fresh).val) (c i) = _
+      rw [chartTensorField_sub, Pi.sub_apply,
+        E₀.registered_sheet_read R order step atoms frozen u pos,
+        E₀.registered_sheet_read R order step atoms prim u pos]
+      simp only [measured, prior, smul_sub, Finset.sum_sub_distrib, neg_sub]
+    have actual : H₁.densityRead R E₀ order 1 0 i.1 (loc i).1 (c i) =
+        read i (chartTensorField (e i) H₁.tensorField.val (c i)) := by
+      have hr := H₁.same i.1 (hit i)
+      rw [(E₀.equation R i.1).readGlobalMeanTensor_eq_fixedStressRead] at hr
+      simp only [ReachedGaussianTarget.densityRead,
+        SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected,
+        Nat.one_ne_zero, ite_false, zero_mul, zero_add, hr, read, ReachedGaussianPartition.actualResponse,
+        Function.comp_apply, e]
+    rw [solve i, actual, delta]
+    simp only [response, read, map_neg, map_sum, map_smul, RingHom.id_apply, smul_eq_mul, sub_eq_add_neg]
+  · intro ob y
+    rw [E₀.registered_sheet_read R order step atoms prim u pos ob y,
+      E₀.registered_grid_tensor_chart R order step atoms frozen ob]
+    have h := balance (ChartForm X) (prior ob y) (measured ob y)
+    have reindex : (∑ i : I₀, prior ob y i) =
+        ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (frozen i l) ob y := by
+      rw [Fintype.sum_sigma]
+    rw [reindex] at h
+    exact h
+
+#print axioms registered_slot_feedback
+#print axioms ReachedGaussianPartition.registered_resolve_grid
+
+
+set_option maxHeartbeats 26000000 in
+/-- Combining the finite solve and the original normal placement leaves
+only the quadrature error of the signed sheet. The identity is valid on
+every observer domain and hence for every within derivative there. -/
+theorem ReachedGaussianPartition.registered_resolved_placement (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    {η : ℝ} (small : η < 1/2) :
+    let d := Real.sqrt (site.amplitude^x)
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d step
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let e := fun i : I₀ => site.chart (owner i.1.val)
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d (c i)
+    let read := fun (i : I₀) (F : ChartForm X) =>
+      E₀.actualResponse R order i.1 (loc i).1 (c i)
+        (integerFeedbackStressRead (E₀.equation R i.1).stress F)
+    let prior := fun (ob : OpenPartialHomeomorph M X) (y : X) (j : I₀) =>
+      (atoms j.1 j.2).diagonal (frozen j.1 j.2) ob y
+    let measured := fun (ob : OpenPartialHomeomorph M X) (y : X) (j : I₀) =>
+      (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y
+    let response := fun i j => read i (measured (e i) (c i) j - prior (e i) (c i) j)
+    (∀ i a (z : (E₀.equation R i).domain), 0 < E₀.actualStrength R order p C i a d z.val) →
+    (∀ i, ∑ j, |response i j| ≤ η * B i) →
+    ∃ u : I₀ → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - 1| ≤ η/(1-η)) ∧
+      let old := fun i l => (frozen i l).reweight (fun _ => u ⟨i,l⟩)
+      let fresh := fun i l => (prim i l).reweight (fun _ => u ⟨i,l⟩)
+      let T₀ := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms old)
+        (E₀.registeredGridTensor R order step atoms fresh)
+      ∃ H₁ : ReachedGaussianTarget R E₀, H₁.tensorField = T₀ ∧
+        let gain := fun i : I₀ => H₁.densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
+        (∀ i, u i * B i = B i + gain i) ∧
+        let N := E₀.equation R
+        let A := E₀.cover R
+        let table := E₀.table R order
+        let selected := fun i:↥E₀.labels => fitMeanField (A i) 1 0
+          (fun z:(N i).domain => (N i).readGlobalMeanTensor T₀ z.val)
+        let leading := fun (i:↥E₀.labels) (z:X) =>
+          if hz:z∈(N i).domain then (table i).operator 0 (selected i) ⟨z,hz⟩ else 0
+        ∃ P:↥E₀.labels→QuarticMeanField n M,(∀ i,tsupport (P i).field⊆tsupport (E₀.amplitude R i)) ∧
+          E₀.PlacedMaterialGerms R order 1 0 T₀ P ∧
+          ∀ (j:S≃ₗ[ℝ] SymmetricSquare X) (obs:OpenPartialHomeomorph M X),
+            obs∈IsManifold.maximalAtlas IM ∞ M →
+            let back := fun i:↥E₀.labels => (site.chart (owner i.val):M→X) ∘ (obs.symm:X→M)
+            let strain := fun y =>
+              integerFeedbackStressRead j (chartTensorField obs (linearStrain (I:=IM) site.σ
+                site.reference (finiteNormalMean Finset.univ P).field) y)
+            let right := fun y => ∑ i,(E₀.amplitude R i (obs.symm y))^2 •
+              ((leading i (back i y)).comp (meanObserverStressMap j (N i).stress (fderiv ℝ (back i) y)))
+            let signed := fun y => ∑ i : I₀, (gain i / B i) • prior obs y i
+            let changed := chartTensorField obs (E₀.registeredGridTensor R order step atoms fresh).val
+            let baseline := chartTensorField obs (E₀.registeredGridTensor R order step atoms frozen).val
+            let actual := fun y => integerFeedbackStressRead j (changed y - baseline y) + strain y
+            let remainder := fun y => integerFeedbackStressRead j (signed y) - right y
+            EqOn actual remainder obs.target ∧ ∀ k : ℕ,
+              EqOn (iteratedFDerivWithin ℝ k actual obs.target)
+                (iteratedFDerivWithin ℝ k remainder obs.target) obs.target := by
+  classical
+  intro d frozen I₀ loc c e B read prior measured response floor rows
+  obtain ⟨u,pos,close,H₁,same,solve,_⟩ :=
+    E₀.registered_resolve_grid R order step atoms prim p C par band small floor rows
+  refine ⟨u,pos,close,?_⟩
+  intro old fresh T₀
+  refine ⟨H₁,same,?_⟩
+  intro gain
+  refine ⟨solve,?_⟩
+  intro N A table selected leading
+  have reg (i : ↥E₀.labels) : ContDiffOn ℝ ∞ (chartTensorField (site.chart (owner i.val)) T₀.val)
+      (N i).domain := by
+    let ob := site.chart (owner i.val)
+    have maxe : ob ∈ IsManifold.maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val))
+        (site.center (owner i.val)) site.scale
+    exact (E₀.registered_gauge_grid_jet R order step atoms old fresh ob maxe 0 step ∅
+      isCompact_empty (empty_subset _)).smooth.mono (N i).inside
+  obtain ⟨P,support,germs,placed⟩ := E₀.place_common_tensor_with_germs R order 1 0 T₀ reg
+  refine ⟨P,support,germs,?_⟩
+  intro j obs maximal back strain right signed changed baseline actual remainder
+  have ratio (i : I₀) : gain i / B i = u i - 1 := by
+    have hit : c i ∈ (E₀.equation R i.1).domain :=
+      (E₀.buffer i.1.val).2.trans inter_subset_left
+        ((mem_physicalLatticeSites (Metric.closedBall (R i.1.val).center (E₀.width i.1.val))
+          (isCompact_closedBall _ _) step _).mp (loc i).2.property)
+    have bp : 0 < B i := floor i.1 (loc i).1 ⟨c i,hit⟩
+    have eq : u i * B i = B i + gain i := solve i
+    rw [div_eq_iff bp.ne', sub_mul, one_mul, eq, add_sub_cancel_left]
+  have eq : EqOn actual remainder obs.target := by
+    intro y hy
+    have base : baseline y = ∑ i : I₀, prior obs y i := by
+      dsimp only [baseline]
+      rw [E₀.registered_grid_tensor_chart R order step atoms frozen obs, Fintype.sum_sigma]
+    have signedEq : signed y =
+        chartTensorField obs (E₀.registeredGridTensor R order step atoms old).val y - baseline y := by
+      rw [base, E₀.registered_sheet_read R order step atoms frozen u pos obs y]
+      simp only [signed, ratio, sub_smul, one_smul, Finset.sum_sub_distrib, prior]
+    have split : chartTensorField obs T₀.val y = signed y - (changed y - baseline y) := by
+      change chartTensorField obs ((E₀.registeredGridTensor R order step atoms old).val -
+        (E₀.registeredGridTensor R order step atoms fresh).val) y = _
+      rw [chartTensorField_sub, Pi.sub_apply, signedEq]
+      change chartTensorField obs (E₀.registeredGridTensor R order step atoms old).val y -
+        changed y = _
+      abel
+    have place : integerFeedbackStressRead j (chartTensorField obs T₀.val y) - strain y = right y :=
+      (placed j obs maximal).1 hy
+    rw [split,map_sub] at place
+    change integerFeedbackStressRead j (changed y - baseline y) + strain y =
+      integerFeedbackStressRead j (signed y) - right y
+    rw [← place]
+    abel
+  exact ⟨eq,fun k _ hy => eq.iteratedFDerivWithin (𝕜:=ℝ) k hy⟩
+
+#print axioms ReachedGaussianPartition.registered_resolved_placement
+
+end GaugeCubatureResolve
 
 end UniformCore
 
