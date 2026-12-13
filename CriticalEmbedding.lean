@@ -42705,6 +42705,421 @@ theorem ReachedGaussianPartition.registered_gauge_placed_mean (order : ℕ) (ste
 
 #print axioms ReachedGaussianPartition.registered_gauge_placed_mean
 
+section GaugeReserve
+
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+
+/-- The coefficient of d² for one angular node. When applied to positions,
+the angular mass is already present in both fields. -/
+def registeredGaugeSlotLoad {Θ : Type*} (F G : GlobalSamplingPrimary Θ n M)
+    (θ : Θ) (ob : OpenPartialHomeomorph M X) (z : X) (d : Pos) : ℝ :=
+  ‖F.chartMean ob θ z - G.chartMean ob θ z‖ / (d:ℝ)^2
+
+private theorem registered_slot_off {site : Site} (T : FixedGaussianMaterial site)
+    {Θ : Type*} (F : GlobalSamplingPrimary Θ n M) (θ : Θ) (amp : ℝ)
+    (re : F.realPosition θ = amp • T.onManifold T.nativeReal)
+    (im : F.imagPosition θ = amp • T.onManifold T.nativeImag)
+    (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
+    (z : X) (hz : z ∈ ob.target) (off : ob.symm z ∉ T.chart.symm '' T.body) :
+    F.chartMean ob θ z = 0 := by
+  let G := F.select (fun _ : Unit => θ)
+  have supp : ∀ j, tsupport (G.realPosition j) ⊆ T.chart.symm '' T.body ∧
+      tsupport (G.imagPosition j) ⊆ T.chart.symm '' T.body := by
+    intro j
+    change tsupport (F.realPosition θ) ⊆ _ ∧ tsupport (F.imagPosition θ) ⊆ _
+    rw [re,im]
+    exact ⟨(tsupport_smul_subset_right (fun _ : M => amp) _).trans T.real_spec.2.1,
+      (tsupport_smul_subset_right (fun _ : M => amp) _).trans T.imag_spec.2.1⟩
+  exact (G.chartMean_eventually_zero_off ob maximal _ T.closedBody supp hz off).self_of_nhds ()
+
+set_option maxHeartbeats 3500000 in
+private theorem registered_slot_pull {site : Site} (T : FixedGaussianMaterial site)
+    {Θ : Type*} (F : GlobalSamplingPrimary Θ n M) (θ : Θ) (amp : ℝ)
+    (re : F.realPosition θ = amp • T.onManifold T.nativeReal)
+    (im : F.imagPosition θ = amp • T.onManifold T.nativeImag)
+    (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
+    (z : X) (hz : z ∈ ob.target) (live : ob.symm z ∈ T.chart.source) :
+    let t := (T.chart : M → X) ∘ ob.symm
+    ∀ u v : X, F.chartMean ob θ z u v =
+      amp^2 * registeredNativeGram T (t z) (fderiv ℝ t z u) (fderiv ℝ t z v) := by
+  intro t u v
+  let e := T.chart
+  let x := t z
+  have hx : x ∈ e.target := e.map_source live
+  have atlas : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart T.source) (site.center T.source) site.scale
+  have pull : F.chartMean ob θ z =
+      (F.chartMean e θ x).bilinearComp (fderiv ℝ t z) (fderiv ℝ t z) := by
+    unfold GlobalSamplingPrimary.chartMean
+    rw [chartTensorField_eq_maximalCoordinates,chartTensorField_eq_maximalCoordinates]
+    exact maximalTensorCoordinates_transition atlas maximal _ hz live
+  have dr : fderiv ℝ (F.realPosition θ ∘ (e.symm : X → M)) x = amp • fderiv ℝ T.nativeReal x := by
+    have germ : F.realPosition θ ∘ (e.symm : X → M) =ᶠ[𝓝 x] fun y => amp • T.nativeReal y := by
+      rw [re]
+      filter_upwards [T.real_spec.2.2 x hx] with y hy
+      exact congrArg (fun b : Y => amp • b) hy
+    exact (germ.fderiv_eq (𝕜 := ℝ)).trans
+      (((T.native_regular.1.differentiable (by simp) x).hasFDerivAt.const_smul amp).fderiv)
+  have di : fderiv ℝ (F.imagPosition θ ∘ (e.symm : X → M)) x = amp • fderiv ℝ T.nativeImag x := by
+    have germ : F.imagPosition θ ∘ (e.symm : X → M) =ᶠ[𝓝 x] fun y => amp • T.nativeImag y := by
+      rw [im]
+      filter_upwards [T.imag_spec.2.2 x hx] with y hy
+      exact congrArg (fun b : Y => amp • b) hy
+    exact (germ.fderiv_eq (𝕜 := ℝ)).trans
+      (((T.native_regular.2.differentiable (by simp) x).hasFDerivAt.const_smul amp).fderiv)
+  have readR (w : X) : weightChartVelocity e (F.realPosition θ) x w = amp • fderiv ℝ T.nativeReal x w :=
+    (fderiv_chart_repr_apply _ e atlas hx
+      ((F.realSmooth θ).contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+        (congrArg (fun l : X →L[ℝ] Y => l w) dr)
+  have readI (w : X) : weightChartVelocity e (F.imagPosition θ) x w = amp • fderiv ℝ T.nativeImag x w :=
+    (fderiv_chart_repr_apply _ e atlas hx
+      ((F.imagSmooth θ).contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+        (congrArg (fun l : X →L[ℝ] Y => l w) di)
+  rw [pull]
+  let A := fderiv ℝ t z
+  change (1/2:ℝ)*(inner ℝ (weightChartVelocity e (F.realPosition θ) x (A u))
+    (weightChartVelocity e (F.realPosition θ) x (A v)) +
+    inner ℝ (weightChartVelocity e (F.imagPosition θ) x (A u))
+      (weightChartVelocity e (F.imagPosition θ) x (A v))) =
+    amp^2 * registeredNativeGram T x (A u) (A v)
+  simp only [readR,readI,real_inner_smul_left,real_inner_smul_right,registeredNativeGram]
+  ring
+
+set_option maxHeartbeats 5000000 in
+/-- Evaluate the zeroth jet from registered_gauge_atom_gram on an arbitrary
+observer. Both slots use the same transition derivative. The complement of
+the original compact cutoff body costs exactly zero. -/
+theorem registered_gauge_slot_load {site : Site} (T U : FixedGaussianMaterial site)
+    (src : U.source = T.source) (body : U.body = T.body)
+    {Θ : Type*} (F G : GlobalSamplingPrimary Θ n M) (θ : Θ) (amp : ℝ)
+    (fr : F.realPosition θ = amp • T.onManifold T.nativeReal)
+    (fi : F.imagPosition θ = amp • T.onManifold T.nativeImag)
+    (gr : G.realPosition θ = amp • U.onManifold U.nativeReal)
+    (gi : G.imagPosition θ = amp • U.onManifold U.nativeImag)
+    (c : X) (d : Pos) (ξ : StrongDual ℝ X) (C D : Y) (L K : X →L[ℝ] Y) (ρ A : ℝ)
+    (jet : ∀ u v : X,
+      let read := fun (B : FixedGaussianMaterial site) (w : X) =>
+        registeredNativeGram (site:=site) B (c+(d:ℝ) • w) u v
+      ForcingJet 0 ⟨1,one_pos⟩ univ (GaussianPrimary.offset c d '' T.body)
+        (read U - read T) (registeredGaugeGramPrice 0 d ξ C D L K ρ A u v))
+    (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
+    (z : X) (hz : z ∈ ob.target) :
+    let t := (T.chart : M → X) ∘ ob.symm
+    let B := (2:ℝ)^(0+1:ℕ)*A*(‖(d:ℝ) • D‖ + ‖L‖*ρ) +
+      (2:ℝ)^(0+1:ℕ)*A*(‖(-(d:ℝ)) • C‖ + ‖K‖*ρ)
+    registeredGaugeSlotLoad F G θ ob z d ≤
+      if ob.symm z ∈ T.chart.symm '' T.body then
+        (amp * ((|(d:ℝ)| + ‖ξ‖) * |B| * ‖fderiv ℝ t z‖))^2 else 0 := by
+  classical
+  intro t B
+  have chart : U.chart = T.chart := congrArg site.chart src
+  by_cases live : ob.symm z ∈ T.chart.symm '' T.body
+  · rw [if_pos live]
+    have active : ob.symm z ∈ T.chart.source := by
+      obtain ⟨y,hy,eq⟩ := live
+      exact eq ▸ T.chart.map_target (T.target hy)
+    have mem : t z ∈ T.body := by
+      obtain ⟨y,hy,eq⟩ := live
+      change T.chart (ob.symm z) ∈ _
+      rw [← eq,T.chart.right_inv (T.target hy)]
+      exact hy
+    have old := registered_slot_pull T F θ amp fr fi ob maximal z hz active
+    have fresh := registered_slot_pull U G θ amp gr gi ob maximal z hz (by rw [chart]; exact active)
+    rw [chart] at fresh
+    let J := fderiv ℝ t z
+    let r := (|(d:ℝ)| + ‖ξ‖) * |B| * ‖J‖
+    let b := fun w : X => |(d:ℝ)|*(‖w‖*B) + |ξ w|*B
+    have bound (u : X) : |b (J u)| ≤ r*‖u‖ := by
+      have op : |ξ (J u)| ≤ ‖ξ‖*‖J u‖ := by simpa only [Real.norm_eq_abs] using ξ.le_opNorm (J u)
+      have eq : b (J u) = (|(d:ℝ)|*‖J u‖ + |ξ (J u)|)*B := by dsimp [b]; ring
+      rw [eq,abs_mul,abs_of_nonneg (by positivity : 0 ≤ |(d:ℝ)|*‖J u‖+|ξ (J u)|)]
+      calc
+        _ ≤ (|(d:ℝ)|*‖J u‖ + ‖ξ‖*‖J u‖)*|B| :=
+          mul_le_mul_of_nonneg_right (add_le_add le_rfl op) (abs_nonneg _)
+        _ = ((|(d:ℝ)| + ‖ξ‖)*|B|)*‖J u‖ := by ring
+        _ ≤ ((|(d:ℝ)| + ‖ξ‖)*|B|)*(‖J‖*‖u‖) :=
+          mul_le_mul_of_nonneg_left (J.le_opNorm _) (by positivity)
+        _ = _ := by dsimp [r]; ring
+    unfold registeredGaugeSlotLoad
+    apply (div_le_iff₀ (pow_pos d.property 2)).mpr
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro u
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro v
+    have row := (jet (J u) (J v)).budget.2.2 0 le_rfl (GaussianPrimary.offset c d (t z)) ⟨_,mem,rfl⟩
+    have back : c+(d:ℝ) • GaussianPrimary.offset c d (t z) = t z := by
+      dsimp only [GaussianPrimary.offset]
+      rw [smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
+      abel
+    have diff : |registeredNativeGram U (t z) (J u) (J v) -
+        registeredNativeGram T (t z) (J u) (J v)| ≤ (d:ℝ)^2 * (b (J u)*b (J v)) := by
+      simpa only [Pi.sub_apply,back,pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,
+        registeredGaugeGramPrice,b,B] using row
+    change ‖F.chartMean ob θ z u v - G.chartMean ob θ z u v‖ ≤ _
+    rw [Real.norm_eq_abs,abs_sub_comm,fresh,old,← mul_sub,abs_mul,abs_of_nonneg (sq_nonneg amp)]
+    have product : b (J u)*b (J v) ≤ (r*‖u‖)*(r*‖v‖) := by
+      apply (le_abs_self _).trans
+      rw [abs_mul]
+      exact mul_le_mul (bound u) (bound v) (abs_nonneg _) ((abs_nonneg _).trans (bound u))
+    exact (mul_le_mul_of_nonneg_left (diff.trans
+      (mul_le_mul_of_nonneg_left product (sq_nonneg _))) (sq_nonneg amp)).trans
+        (le_of_eq (by dsimp only [r,J]; ring))
+  · have off : ob.symm z ∉ U.chart.symm '' U.body := by rw [chart,body]; exact live
+    rw [if_neg live,registeredGaugeSlotLoad,registered_slot_off T F θ amp fr fi ob maximal z hz live,
+      registered_slot_off U G θ amp gr gi ob maximal z hz off,sub_zero,norm_zero,zero_div] <;> exact le_rfl
+
+/-- Both frequency bands leave a common exponent after the density reserve.
+Only the constraints on the actual feedback parameters are used. -/
+theorem registered_reserve_exponent {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β) :
+    par.β + par.η + (1023/1024:ℝ)*blockExponent stage ≤ x := by
+  have det := par.determinant_loss
+  unfold physicalFeedbackMargin at det
+  have nn : 0 ≤ 2*(n:ℝ)*par.β := mul_nonneg (by positivity) par.beta_pos.le
+  rcases band with eq | eq <;> rw [eq] <;>
+    linarith only [det,nn,par.fine_width,par.beta_pos,blockExponent_pos stage]
+
+/-- A fixed coefficient may also be bought before choosing the amplitude.
+This leaves a loss of 511/512 of the block exponent for all live nodes. -/
+theorem registered_reserve_entry (stage : ℕ) (C : ℝ) (nn : 0 ≤ C) :
+    let b := blockExponent stage
+    let cap := fixedSourceThreshold C (b/1024) 128
+    0 < cap ∧ ∀ a : ℝ, 0 < a → a ≤ cap →
+      C * a^(-((511/512:ℝ)*b)) ≤ 128 * a^(-((1023/1024:ℝ)*b)) := by
+  intro b cap
+  have pos : 0 < b := blockExponent_pos stage
+  have entry := fixedSourceThreshold_spec nn (show 0 < b/1024 by positivity)
+    (by norm_num : (0:ℝ) < 128)
+  refine ⟨entry.1,?_⟩
+  intro a ha under
+  have paid : a^(b/1024)*C ≤ 128 := by
+    simpa only [one_mul,pow_one] using entry.2.2 a 1 ha under one_pos le_rfl 1 le_rfl C nn le_rfl
+  calc
+    _ = (a^(b/1024)*C)*a^(-((1023/1024:ℝ)*b)) := by
+      rw [show -((511/512:ℝ)*b)=b/1024 + -((1023/1024:ℝ)*b) by ring,Real.rpow_add ha]
+      ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right paid (Real.rpow_nonneg ha.le _)
+
+private theorem registered_reserve_paid {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    {a : ℝ} (hp : 0 < a) (one : a ≤ 1) (d : Pos) (width : (d:ℝ)^2 = a^x)
+    {fee : ℝ} (cost : fee ≤ 128*a^(-((1023/1024:ℝ)*blockExponent stage))) :
+    fee*(d:ℝ)^2 ≤ 128*a^(par.β+par.η) := by
+  rw [width]
+  refine (mul_le_mul_of_nonneg_right cost (Real.rpow_nonneg hp.le _)).trans ?_
+  rw [mul_assoc,← Real.rpow_add hp]
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp one
+    (by linarith only [registered_reserve_exponent par band])) (by norm_num)
+
+set_option maxHeartbeats 6000000 in
+/-- Charge the actual discrete tensor in one observer. The sum uses the
+positions with their original angular weights, with no cardinality bound. -/
+theorem ReachedGaussianPartition.registered_gauge_grid_load (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (frozen prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (i : ↥E₀.labels) (z : X) (d : Pos) :
+    let T := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms frozen)
+      (E₀.registeredGridTensor R order step atoms prim)
+    let ob := site.chart (owner i.val)
+    let fee := ∑ j : ↥E₀.labels, ∑ l, ∑ a : Fin (atoms j l).count,
+      registeredGaugeSlotLoad ((atoms j l).positions (frozen j l))
+        ((atoms j l).positions (prim j l)) a ob z d
+    ‖(E₀.equation R i).readGlobalMeanTensor T z‖ ≤
+      (‖integerFeedbackStressRead tensor‖*fee)*(d:ℝ)^2 := by
+  intro T ob fee
+  have grid : ‖chartTensorField ob T.val z‖ ≤ fee*(d:ℝ)^2 := by
+    change ‖chartTensorField ob ((E₀.registeredGridTensor R order step atoms frozen).val -
+      (E₀.registeredGridTensor R order step atoms prim).val) z‖ ≤ _
+    rw [chartTensorField_sub,E₀.registered_grid_tensor_chart R order step atoms frozen ob,
+      E₀.registered_grid_tensor_chart R order step atoms prim ob,Pi.sub_apply]
+    simp only [fee,OriginalAngularAtoms.diagonal,← Finset.sum_sub_distrib,Finset.sum_mul]
+    apply (norm_sum_le _ _).trans
+    refine Finset.sum_le_sum fun j _ => (norm_sum_le _ _).trans ?_
+    refine Finset.sum_le_sum fun l _ => (norm_sum_le _ _).trans ?_
+    refine Finset.sum_le_sum fun a _ => ?_
+    rw [registeredGaugeSlotLoad,div_mul_cancel₀ _ (pow_ne_zero 2 d.property.ne')] <;> exact le_rfl
+  have stress : (E₀.equation R i).stress = tensor := (R i.val).tensor_eq
+  have read : (E₀.equation R i).readGlobalMeanTensor T z =
+      integerFeedbackStressRead tensor (chartTensorField ob T.val z) := by
+    rw [(E₀.equation R i).readGlobalMeanTensor_eq_fixedStressRead]
+    change integerFeedbackStressRead (E₀.equation R i).stress (chartTensorField ob T.val z) = _
+    rw [stress]
+  rw [read,mul_assoc]
+  exact ((integerFeedbackStressRead tensor).le_opNorm _).trans
+    (mul_le_mul_of_nonneg_left grid (norm_nonneg _))
+
+set_option maxHeartbeats 6000000 in
+/-- A zeroth-order receipt on the original signed solve needs neither a
+positive-order jet of the difference nor a supremum over an enlarged chart. -/
+theorem ReachedGaussianPartition.registered_gauge_grid_reserve (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    (i : ↥E₀.labels) (z : (E₀.equation R i).domain)
+    {m₀ : ℕ} (slots : Fin m₀ ≃ Fin (R i.val).packet.count) (count : ℕ) (hm : m₀ ≤ count)
+    (M₀ γ : ℝ) (positive : 0 < γ)
+    (value : ∀ y ∈ (E₀.equation R i).domain, ‖(R i.val).packet.templateRaw slots y‖ ≤ M₀)
+    (margin : ∀ y ∈ (E₀.equation R i).domain, ∀ a : Fin m₀, ∀ u : X, ‖u‖=1 →
+      let q := (R i.val).packet.templateRaw slots y a
+      ∃ k, γ ≤ inner ℝ (q.2.1 (q.1 k)) u) :
+    let d : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let frozen := fun j : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band j d step
+    let T := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms frozen)
+      (E₀.registeredGridTensor R order step atoms prim)
+    let ob := site.chart (owner i.val)
+    let fee := ∑ j : ↥E₀.labels, ∑ l, ∑ a : Fin (atoms j l).count,
+      registeredGaugeSlotLoad ((atoms j l).positions (frozen j l))
+        ((atoms j l).positions (prim j l)) a ob z.val d
+    let K := materialSheetPrice (StrongDual ℝ S) n count M₀ γ positive 0
+    let total := |K| * (‖integerFeedbackStressRead tensor‖ * fee)
+    let F := fitMeanField (E₀.cover R i) 1 0
+      (fun y => (E₀.equation R i).readGlobalMeanTensor T y.val)
+    let G := E₀.gaussian R order i
+    ∀ H₁ : ReachedGaussianTarget R E₀, H₁.tensorField = T →
+      ∀ a : Fin (R i.val).packet.count,
+        let Δ := F z (G.labels z a).1 (G.labels z a).2
+        |Δ| ≤ total*(d:ℝ)^2 ∧
+          (total ≤ 128*site.amplitude^(-((1023/1024:ℝ)*blockExponent stage)) →
+            |Δ| ≤ 128*site.amplitude^(par.β+par.η)) := by
+  intro d frozen T ob fee K total F G H₁ same a Δ
+  let N := E₀.equation R i
+  let w : Pos := ⟨1,one_pos⟩
+  have pt : ({z.val} : Set X) ⊆ N.domain := singleton_subset_iff.mpr z.property
+  have raw : WeightedJetBound 0 w {z.val} ((R i.val).packet.templateRaw slots) (max 1 M₀) := by
+    refine ⟨zero_le_one.trans (le_max_left _ _),?_⟩
+    intro k hk y hy
+    simpa only [Nat.eq_zero_of_le_zero hk,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      (value y (pt hy)).trans (le_max_right 1 M₀)
+  have val : WeightedJetBound 0 w {z.val} (H₁.chartRead i) ‖H₁.chartRead i z.val‖ := by
+    refine ⟨norm_nonneg _,?_⟩
+    intro k hk y hy
+    have eq : y = z.val := hy
+    simp only [eq,Nat.eq_zero_of_le_zero hk,pow_zero,one_mul,norm_iteratedFDeriv_zero,le_rfl]
+  have point := H₁.densityRead_paid R E₀ order 1 0 i slots count hm M₀ γ positive
+    0 w {z.val} pt (max 1 M₀) _ (le_max_left _ _) value margin raw val a
+  have first : |H₁.densityRead R E₀ order 1 0 i a z.val| ≤ K * ‖H₁.chartRead i z.val‖ := by
+    simpa only [K,pow_zero,one_mul,mul_one,Nat.factorial_zero,Nat.cast_one,
+      norm_iteratedFDeriv_zero,Real.norm_eq_abs,ite_self,norm_zero,max_eq_right (norm_nonneg _)] using
+      point.2 0 le_rfl z.val (mem_singleton _)
+  have density : H₁.densityRead R E₀ order 1 0 i a z.val = Δ := by
+    rw [(H₁.densityRead_spec R E₀ order 1 0 i a).2 z]
+    unfold ReachedGaussianTarget.intensities
+    rw [same] <;> rfl
+  rw [density,H₁.same i z.property,same] at first
+  have grid := E₀.registered_gauge_grid_load R order step atoms frozen prim i z.val d
+  have cost : |Δ| ≤ total*(d:ℝ)^2 := by
+    dsimp only [total]
+    rw [mul_assoc |K|]
+    exact first.trans (mul_le_mul (le_abs_self _) grid (norm_nonneg _) (abs_nonneg _))
+  refine ⟨cost,fun cap => cost.trans ?_⟩
+  exact registered_reserve_paid par band site.positive site.small d
+    (Real.sq_sqrt (Real.rpow_nonneg site.positive.le x)) cap
+
+#print axioms registered_gauge_slot_load
+#print axioms registered_reserve_exponent
+#print axioms registered_reserve_entry
+#print axioms ReachedGaussianPartition.registered_gauge_grid_load
+#print axioms ReachedGaussianPartition.registered_gauge_grid_reserve
+
+
+/-- The cardinality paid by the original two-radius return count consumes
+less than one 1024th of the block exponent. -/
+private theorem registered_active_reserve_count {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    {a : ℝ} (hp : 0 < a) (one : a ≤ 1) :
+    (2*((2:ℝ≥0):ℝ)*a^(-(P.β+P.β))+5)^n ≤
+      9^n * a^(-(blockExponent stage/1024)) := by
+  have large : 1 ≤ a^(-(P.β+P.β)) := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp one
+      (show -(P.β+P.β) ≤ (0:ℝ) by linarith only [P.beta_pos])
+  have det := P.determinant_loss
+  unfold physicalFeedbackMargin at det
+  have b := blockExponent_pos stage
+  have pos := Real.rpow_pos_of_pos hp (-(P.β+P.β))
+  calc
+    _ ≤ (9*a^(-(P.β+P.β)))^n := by
+      rw [NNReal.coe_ofNat]
+      exact pow_le_pow_left₀ (by positivity) (by linarith only [large]) n
+    _ = 9^n * a^(-(P.β+P.β)*(n:ℝ)) := by rw [mul_pow,Real.rpow_mul_natCast hp.le]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp one
+      (by linarith only [det,b,P.eta_pos])) (by positivity)
+
+set_option maxHeartbeats 7000000 in
+/-- The price test can be made one live atom at a time. Use the same
+enumeration as the charged grid, including the singleton lattice factor.
+The coefficient K includes the fixed sheet and stress-reader norms. -/
+theorem ReachedGaussianPartition.registered_gauge_active_budget
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (sheets angles order : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
+    (step : Pos) (spacing : (step:ℝ) = Real.sqrt site.δ*site.amplitude^P.β)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleCap : ∀ i l, (atoms i l).count ≤ angles)
+    (load : ∀ (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step))),
+      Fin (atoms i l).count → ℝ) (K C : ℝ) (nn : 0 ≤ C) :
+    let layout := Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))),
+      Fin 1 × Fin (atoms j.1 j.2).count
+    let enum := (Fintype.equivFin layout).symm
+    let room := fun a => (enum a).1.1
+    let pick := fun a => (Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a => physicalLatticeSite (step:ℝ) (pick a).2.val
+    let num := registeredReturnCount n M L sheets*angles
+    let b := blockExponent stage
+    let cap := fixedSourceThreshold ((num:ℝ)*9^n*C) (b/1024) 128
+    0 < cap ∧ ∀ src : Fin (Fintype.card layout) → FixedGaussianMaterial site,
+      (∀ a, (src a).source = owner (room a).val) →
+      (∀ a, (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude R (room a))) →
+      (∀ a, ∀ y ∈ (src a).body, ∀ j, |(y-center a) j| ≤ Real.sqrt site.δ*(((3:ℝ≥0):ℝ)/site.amplitude^P.β)) →
+      ∀ o z, z ∈ site.obs o → site.amplitude ≤ cap →
+      (∀ a, K * load (room a) (enum a).1.2 (enum a).2.2 ≤
+        if (site.chart o).symm z ∈ (src a).chart.symm '' (src a).body then
+          C * site.amplitude^(-((1021/1024:ℝ)*b)) else 0) →
+      K * (∑ i : ↥E₀.labels, ∑ l, ∑ j, load i l j) ≤
+        128*site.amplitude^(-((1023/1024:ℝ)*b)) := by
+  classical
+  intro layout enum room pick center num b cap
+  have entry := registered_reserve_entry stage ((num:ℝ)*9^n*C) (by positivity)
+  refine ⟨entry.1,?_⟩
+  intro src home held tight o z hz under paid
+  let active := activeIntegerPacketModes site.chart (fun a => (src a).source)
+    (fun a => (src a).body) o z
+  let single := C * site.amplitude^(-((1021/1024:ℝ)*b))
+  let term := fun j : layout => K * load j.1.1 j.1.2 j.2.2
+  have card : (active.card:ℝ) ≤ (num:ℝ)*(9^n*site.amplitude^(-(b/1024))) :=
+    (E₀.registered_primary_charged_count R P sheets angles order w bumps sheetCap
+      step spacing atoms angleCap src home held tight o z hz).trans
+        (mul_le_mul_of_nonneg_left (registered_active_reserve_count P site.positive site.small)
+          (Nat.cast_nonneg _))
+  have price : (∑ a, term (enum a)) ≤ ∑ _a ∈ active, single := by
+    unfold active activeIntegerPacketModes
+    rw [Finset.sum_filter]
+    exact Finset.sum_le_sum fun a _ => paid a
+  have sn : 0 ≤ single := mul_nonneg nn (Real.rpow_nonneg site.positive.le _)
+  calc
+    _ = ∑ j : layout, term j := by
+      simp only [layout,term,Fintype.sum_sigma,Fintype.sum_prod_type,Fin.sum_univ_one,Finset.mul_sum]
+    _ = ∑ a, term (enum a) := (enum.sum_comp term).symm
+    _ ≤ ∑ _a ∈ active, single := price
+    _ = (active.card:ℝ)*single := by rw [Finset.sum_const,nsmul_eq_mul]
+    _ ≤ (num:ℝ)*(9^n*site.amplitude^(-(b/1024)))*single :=
+      mul_le_mul_of_nonneg_right card sn
+    _ = ((num:ℝ)*9^n*C)*site.amplitude^(-((511/512:ℝ)*b)) := by
+      dsimp only [single]
+      rw [show -((511/512:ℝ)*b) = -(b/1024) + -((1021/1024:ℝ)*b) by ring,
+        Real.rpow_add site.positive]
+      ring
+    _ ≤ _ := entry.2 site.amplitude site.positive under
+
+#print axioms ReachedGaussianPartition.registered_gauge_active_budget
+
+end GaugeReserve
+
+
 /-- A positive diagonal remainder at either registered width exceeds
 the entire extra mean allowance as soon as its coefficient reaches eps. -/
 theorem registered_gauge_scale_shortfall {a x eps K : ℝ} (pos : 0 < a) (small : a < 1)
