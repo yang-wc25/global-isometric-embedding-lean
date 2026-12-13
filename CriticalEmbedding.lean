@@ -26835,8 +26835,9 @@ def RegisteredPhysicalQuote.PaidFailure
     (centers : L → CriticalEmbedding.E n) (e : Pos) (small : (e:ℝ) ≤ 1)
     (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
-    (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M)) : Prop :=
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+    (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    (spatialLoss : ℕ := 0) : Prop :=
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement raw
   let depth := nativeGridFeedbackDepth n stage
@@ -26891,9 +26892,10 @@ private theorem registered_paid_failure_budget
       ∀ r : ℕ, 4*(4:ℝ) ≤ (B.block r).velocityPrice ∧
         4*4+(2:ℝ)^(B.block (r+1)).grade*(10*4^2) ≤ (B.block r).comparisonPrice)
     (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
-    (early : Fin 3 → MixedInverseRates) (reply : RegisteredPhysicalQuote) (B K : ℝ) :
+    (early : Fin 3 → MixedInverseRates) (reply : RegisteredPhysicalQuote) (B K : ℝ)
+    (spatialLoss : ℕ := 0) :
     let P := registeredCalibratedStart (q:=q) tensor dual basis geometry stage m early
-      (registeredPhysicalSeed det) d power
+      (registeredReservedSeed det spatialLoss) d power
     ∃ W : ℝ, ∃ limit : Pos, ∀ u : ℝ, u ≤ 1 → u ≤ (limit:ℝ) →
     ∀ (chosen : PhysicalTransferBlocks atlas)
       (prices : QuarticBlockPrices chosen comparison velocityFee)
@@ -26907,14 +26909,15 @@ private theorem registered_paid_failure_budget
       (¬ PhysicalQuarticPacketSolve atlas centers e small chosen.block g Fout ((e:ℝ)*μ)
         stage (fourthExitSlope stage) state) →
       reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-        B K u chosen centers e small g Fout smooth μ μpos μone state := by
+        B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss := by
   intro P
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
-  have election := registered_physical_election (q:=q) tensor dual basis geometry stage m count slots det
+  have election := registered_physical_election_from (q:=q) tensor dual basis geometry stage m count slots
+    (registeredReservedSeed det spatialLoss)
     d power reply.pre reply.mass reply.intensity reply.shape reply.frequency early rates
-  have priced := registered_physical_atoms_paid geometry stage m count slots det d power reply.pre
+  have priced := registered_reserved_atoms_paid geometry stage m count slots spatialLoss det d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   obtain ⟨W,limit,buy⟩ := registered_short_feedback_purchase_budget (q:=q) tensor dual basis geometry comparison velocityFee budgets
     stage m reply.inverse reply.kernel raw reply.tags reply.halo reply.radius reply.frequency
@@ -28655,7 +28658,8 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_room_obstruction
 
 abbrev RegisteredRadialData.MaterialRoomObstructionAt
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Prop :=
     let atlas := data.preferredAtlas
     let chart := fun i : ↥data.indices => i.val
     let r := data.radius
@@ -28685,8 +28689,8 @@ abbrev RegisteredRadialData.MaterialRoomObstructionAt
       (early : ℕ → Fin 3 → MixedInverseRates) (det : ℕ → Fin 3 → {x:ℝ // 0<x})
       (d : ℕ) (power : {x:ℝ // 0<x}) (required : ℕ → ℝ),
     let parAt := fun k => registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredPhysicalSeed (det k)) d power
-    let costs := fun k => registeredPhysicalSeed (det k)
+      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power
+    let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
 
     ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
       required k < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
@@ -28752,7 +28756,7 @@ abbrev RegisteredRadialData.MaterialRoomObstructionAt
         dual basis geometry k (chosen.block (k+1)).grade (count k) (slots k) (det k) d power
         (parAt k) (quoteAt k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))
         (rowCost k) (inverseCost k) (ceiling k) chosen centers e widthSmall metric Fout smooth
-        slope slopePos slopeOne state ∧
+        slope slopePos slopeOne state (spatialLoss k) ∧
       PhysicalCorrectionOrderAt atlas centers e chosen.block metric Fout slope weightL α room stage
         (quarticFeedbackOrder (chosen.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
       PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) metric Fout
@@ -28825,8 +28829,9 @@ theorem RegisteredRadialData.material_room_obstruction
     (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
        ⟨target.toRiemannianMetric⟩
      distance = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal))
-    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness target F) :
-    ∃ book : data.RoomBook, book.originalOuterShell ∧ data.MaterialRoomObstructionAt book := by
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness target F)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) :
+    ∃ book : data.RoomBook, book.originalOuterShell ∧ data.MaterialRoomObstructionAt book spatialLoss := by
   classical
   obtain ⟨book,δ₁,hδ,small,bank,fit,cash,retained,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
     cap₂,hcap,capOne,smoothed,serve⟩ :=
@@ -28858,7 +28863,7 @@ theorem RegisteredRadialData.material_room_obstruction
     registered_paid_failure_budget (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis geometry
       registeredRoomComparison registeredRoomVelocity registered_room_initial_budget
       k (chosen.block (k+1)).grade (count k) (slots k) (det k) d power (early k)
-      (quoteAt k B I slow joint higher) B I
+      (quoteAt k B I slow joint higher) B I (spatialLoss k)
   let W (k:ℕ) (B I s j h:ℝ):=max |W₀ k B I s j h| |budgetAt k B I s j h|
   have firstLe (k:ℕ) (B I s j h:ℝ): |W₀ k B I s j h|≤|W k B I s j h| :=
     (le_max_left _ _).trans (le_abs_self _)
@@ -71935,6 +71940,36 @@ theorem registered_primary_demand_paid (ids : ℕ → ℕ → Finset (ℕ × ℕ
 
 #print axioms registered_primary_demand_paid
 
+/-- An ordinary request passes through unchanged. When an input
+order is specified, the request pays for it before β is fixed. -/
+def registeredStageDemand (minimum : Option (ℕ → ℕ)) (k : ℕ) (required : ℝ) : ℝ :=
+  match minimum with
+  | none => required
+  | some need => max required ((need k:ℝ)*(blockExponent k/4096))
+
+theorem registered_stage_demand_ge (minimum : Option (ℕ → ℕ)) (k : ℕ) (required : ℝ) :
+    required ≤ registeredStageDemand minimum k required := by
+  cases minimum with
+  | none => exact le_rfl
+  | some _ => exact le_max_left _ _
+
+/-- Read the actual elected degree against the same rectangles which
+determined the second mean loss. -/
+theorem registered_elected_degree_covers (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (N J ℓ : ℕ → ℕ) (stage : ℕ) (P : PhysicalFeedbackParameters n stage)
+    (deg : ℕ) (required : ℝ) :
+    let need := fun k => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
+      (N k) (J k) (ℓ k+1)
+    registeredStageDemand (some need) stage required < ((deg+1:ℕ):ℝ)*P.β →
+    required < ((deg+1:ℕ):ℝ)*P.β ∧ need stage ≤ deg ∧
+    ∀ i, ∀ z ∈ registeredPrimaryRectangles ids (N stage) (J stage) (ℓ stage) i,
+      z.1 + N stage ≤ deg ∧ z.2 ≤ deg := by
+  intro need gap
+  exact registered_primary_demand_paid ids P (N stage) (J stage) (ℓ stage) deg required gap
+
+#print axioms registered_stage_demand_ge
+#print axioms registered_elected_degree_covers
+
 def registeredPrimaryDirect {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (w J : ℕ) (u v : SchwartzMap X (StrongDual ℝ K)) : ℝ :=
   (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l v) +
@@ -86001,6 +86036,33 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_node_obstruction
       (parameter:=data.p) (cbk:=book) paid.1
   exact ⟨data,book,paid,windows,pivots,failed⟩
 
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_material_fields_reserved
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
+    (spatialLoss : ℕ → ℕ) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.MaterialRoomObstructionAt book spatialLoss := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨data,_,pivot⟩ :=
+    CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_joint_shell g dimension
+  obtain ⟨book,shell,failed⟩:=RegisteredRadialData.material_room_obstruction data pivot rfl absent spatialLoss
+  have rows:=OriginalTerminalTemplates.originalOuterShell.pays_rows (parameter:=data.p) (cbk:=book) shell
+  have right:=OriginalTerminalTemplates.originalOuterShell.pays_right (parameter:=data.p) (cbk:=book) shell
+  obtain ⟨windows,pivots⟩:=OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
+    (parameter:=data.p) (cbk:=book) shell
+  exact ⟨data,book,⟨shell,rows,right⟩,windows,pivots,
+    OriginalTerminalTemplates.registeredRightBills.actual_grid (parameter:=data.p) (cbk:=book) right,failed⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_paid_material_fields_reserved
+
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_material_fields
     (g : Reference.Draft.Metric n M)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
@@ -86014,16 +86076,7 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_material_fields
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
       OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
       data.MaterialRoomObstructionAt book := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨data,_,pivot⟩ :=
-    CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_joint_shell g dimension
-  obtain ⟨book,shell,failed⟩:=RegisteredRadialData.material_room_obstruction data pivot rfl absent
-  have rows:=OriginalTerminalTemplates.originalOuterShell.pays_rows (parameter:=data.p) (cbk:=book) shell
-  have right:=OriginalTerminalTemplates.originalOuterShell.pays_right (parameter:=data.p) (cbk:=book) shell
-  obtain ⟨windows,pivots⟩:=OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
-    (parameter:=data.p) (cbk:=book) shell
-  exact ⟨data,book,⟨shell,rows,right⟩,windows,pivots,
-    OriginalTerminalTemplates.registeredRightBills.actual_grid (parameter:=data.p) (cbk:=book) right,failed⟩
+  exact CriticalEmbedding.Endpoint.original_metric_paid_material_fields_reserved g dimension absent (fun _ => 0)
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_paid_material_fields
 
@@ -86058,7 +86111,8 @@ the required derivative orders can be selected before the first window.
 The auxiliary atlas prices change neither the parameter nor the room. -/
 abbrev RegisteredRadialData.CappedMaterialRoomObstructionAt
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Prop :=
     let atlas := data.preferredAtlas
     let chart := fun i : ↥data.indices => i.val
     let r := data.radius
@@ -86074,8 +86128,8 @@ abbrev RegisteredRadialData.CappedMaterialRoomObstructionAt
       (early : ℕ → Fin 3 → MixedInverseRates) (det : ℕ → Fin 3 → {x:ℝ // 0<x})
       (d : ℕ) (power : {x:ℝ // 0<x}) (p N : ℕ → ℕ) (required : ℕ → ℝ),
     let parAt := fun k => registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (Checks.outputGrade (blockExponent (k+1))) (early k) (registeredPhysicalSeed (det k)) d power
-    let costs := fun k => registeredPhysicalSeed (det k)
+      dual basis geometry k (Checks.outputGrade (blockExponent (k+1))) (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power
+    let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
 
     ∃ q trunc material : ℕ → ℕ,
     (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
@@ -86097,7 +86151,7 @@ abbrev RegisteredRadialData.CappedMaterialRoomObstructionAt
     ∃ highSlow : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 1 ≤ highSlow k B I) ∧
 
     (∀ k, parAt k = registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredPhysicalSeed (det k)) d power) ∧
+      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power) ∧
     ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
       required k < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
       (9/8:ℝ) < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
@@ -86174,7 +86228,7 @@ abbrev RegisteredRadialData.CappedMaterialRoomObstructionAt
         dual basis geometry k (chosen.block (k+1)).grade (count k) (slots k) (det k) d power
         (parAt k) (quoteAt k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))
         (rowCost k) (inverseCost k) (ceiling k) chosen centers e widthSmall metric Fout smooth
-        slope slopePos slopeOne state ∧
+        slope slopePos slopeOne state (spatialLoss k) ∧
       PhysicalCorrectionOrderAt atlas centers e chosen.block metric Fout slope weightL α room stage
         (quarticFeedbackOrder (chosen.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
       PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) metric Fout
@@ -86258,7 +86312,7 @@ set_option maxHeartbeats 180000000 in
 theorem RegisteredRadialData.capped_material_room
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
     (data : RegisteredRadialData metric distance) (book : data.RoomBook)
-    (paid : data.MaterialRoomObstructionAt book) : data.CappedMaterialRoomObstructionAt book := by
+    {spatialLoss : ℕ → ℕ} (paid : data.MaterialRoomObstructionAt book spatialLoss) : data.CappedMaterialRoomObstructionAt book spatialLoss := by
   classical
   unfold RegisteredRadialData.CappedMaterialRoomObstructionAt
   intro atlas chart r tol
@@ -86281,7 +86335,7 @@ theorem RegisteredRadialData.capped_material_room
   obtain ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,entries⟩:=select room positive within
   have calibrated (k:ℕ) : parAt k = registeredCalibratedStart (q:=criticalDim n-n)
       (registeredMaterialTensor n) dual basis geometry k (chosen.block (k+1)).grade
-      (early k) (registeredPhysicalSeed (det k)) d power := by
+      (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power := by
     rw [(prices.prices (k+1)).1] <;> rfl
   refine ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,?_⟩
   let loss := fun k => (blockExponent k/2+2*(parAt k).β)*(n:ℝ) + (parAt k).β*((q k:ℝ)+1)
@@ -86359,6 +86413,28 @@ theorem RegisteredRadialData.capped_material_room
 
 #print axioms RegisteredRadialData.capped_material_room
 
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_capped_material_fields_reserved
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
+    (spatialLoss : ℕ → ℕ) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.CappedMaterialRoomObstructionAt book spatialLoss := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+
+  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
+    CriticalEmbedding.Endpoint.original_metric_paid_material_fields_reserved g dimension absent spatialLoss
+  exact ⟨data,book,bills,windows,pivots,actual,data.capped_material_room book (spatialLoss:=spatialLoss) paid⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_capped_material_fields_reserved
+
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_capped_material_fields
     (g : Reference.Draft.Metric n M)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
@@ -86372,11 +86448,7 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_capped_material_fields
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
       OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
       data.CappedMaterialRoomObstructionAt book := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-
-  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
-    CriticalEmbedding.Endpoint.original_metric_paid_material_fields g dimension absent
-  exact ⟨data,book,bills,windows,pivots,actual,data.capped_material_room book paid⟩
+  exact CriticalEmbedding.Endpoint.original_metric_capped_material_fields_reserved g dimension absent (fun _ => 0)
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_capped_material_fields
 
@@ -86477,7 +86549,8 @@ and all four cutoffs before asking for the installed family. Every later
 rule on that partition yields the positive reweighting and signed return. -/
 abbrev RegisteredRadialData.ActualTableRoomObstructionAt
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Prop :=
     let atlas := data.preferredAtlas
     let chart := fun i : ↥data.indices => i.val
     let r := data.radius
@@ -86493,8 +86566,8 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
       (early : ℕ → Fin 3 → MixedInverseRates) (det : ℕ → Fin 3 → {x:ℝ // 0<x})
       (d : ℕ) (power : {x:ℝ // 0<x}) (p N : ℕ → ℕ) (required : ℕ → ℝ),
     let parAt := fun k => registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (Checks.outputGrade (blockExponent (k+1))) (early k) (registeredPhysicalSeed (det k)) d power
-    let costs := fun k => registeredPhysicalSeed (det k)
+      dual basis geometry k (Checks.outputGrade (blockExponent (k+1))) (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power
+    let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
 
     ∃ q trunc material : ℕ → ℕ,
     (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
@@ -86516,7 +86589,7 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
     ∃ highSlow : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 1 ≤ highSlow k B I) ∧
 
     (∀ k, parAt k = registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredPhysicalSeed (det k)) d power) ∧
+      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power) ∧
     ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
       required k < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
       (9/8:ℝ) < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
@@ -86608,7 +86681,7 @@ abbrev RegisteredRadialData.ActualTableRoomObstructionAt
         dual basis geometry k (chosen.block (k+1)).grade (count k) (slots k) (det k) d power
         (parAt k) (quoteAt k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))
         (rowCost k) (inverseCost k) (ceiling k) chosen centers e widthSmall metric Fout smooth
-        slope slopePos slopeOne state ∧
+        slope slopePos slopeOne state (spatialLoss k) ∧
       PhysicalCorrectionOrderAt atlas centers e chosen.block metric Fout slope weightL α room stage
         (quarticFeedbackOrder (chosen.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
       PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) metric Fout
@@ -86767,8 +86840,8 @@ set_option maxHeartbeats 450000000 in
 theorem RegisteredRadialData.actual_table_room
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
     (data : RegisteredRadialData metric distance) (book : data.RoomBook)
-    (shell : book.originalOuterShell) (paid : data.CappedMaterialRoomObstructionAt book) :
-    data.ActualTableRoomObstructionAt book := by
+    (shell : book.originalOuterShell) {spatialLoss : ℕ → ℕ} (paid : data.CappedMaterialRoomObstructionAt book spatialLoss) :
+    data.ActualTableRoomObstructionAt book spatialLoss := by
   classical
   unfold RegisteredRadialData.ActualTableRoomObstructionAt
   intro atlas chart r tol
@@ -86863,6 +86936,28 @@ theorem RegisteredRadialData.actual_table_room
 
 #print axioms RegisteredRadialData.actual_table_room
 
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
+    (spatialLoss : ℕ → ℕ) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.ActualTableRoomObstructionAt book spatialLoss := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+
+  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
+    CriticalEmbedding.Endpoint.original_metric_capped_material_fields_reserved g dimension absent spatialLoss
+  exact ⟨data,book,bills,windows,pivots,actual,data.actual_table_room book bills.1 (spatialLoss:=spatialLoss) paid⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved
+
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_actual_table_fields
     (g : Reference.Draft.Metric n M)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
@@ -86876,11 +86971,7 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_actual_table_fields
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
       OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
       data.ActualTableRoomObstructionAt book := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-
-  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
-    CriticalEmbedding.Endpoint.original_metric_capped_material_fields g dimension absent
-  exact ⟨data,book,bills,windows,pivots,actual,data.actual_table_room book bills.1 paid⟩
+  exact CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved g dimension absent (fun _ => 0)
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_actual_table_fields
 
@@ -88994,10 +89085,11 @@ theorem ReachedGaussianTarget.registered_elected_table_mean_paid
     (B K : ℝ)
     (joint₀ : ℝ) (fee : ℕ → ℝ × ℝ)
     (rows : ∀ x : M, PurchasedNormalRowBounds (R x).normal metric J₀ (R x).packet.window t B K)
-    (counts : ∀ x : M, (R x).packet.count ≤ count) :
+    (counts : ∀ x : M, (R x).packet.count ≤ count)
+    (spatialLoss : ℕ := 0) :
     let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
     let par := registeredCalibratedStart (q:=codim) tensor dual basis win stage m early
-      (registeredPhysicalSeed det) dim power
+      (registeredReservedSeed det spatialLoss) dim power
     let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc
     let w : Pos := ⟨t/128,hw⟩
     let J := N+2
@@ -89044,7 +89136,8 @@ theorem ReachedGaussianTarget.registered_elected_table_mean_paid
       joint₀ positive B K fee
     let signedFee := transport * ∑ j : Fin (q+1), cost j
     let pre := (firstFee.toNNReal:ℝ) + (signedFee.toNNReal:ℝ)
-    let raw := registeredPhysicalAtoms win stage m tags angles det dim power pre massCap intensity tariff freq
+    let raw := registeredPhysicalAtomsFrom win stage m tags angles
+      (registeredReservedSeed det spatialLoss) dim power pre massCap intensity tariff freq
     (raw.meanMovement 0:ℝ)*site.amplitude^(1/40:ℝ) ≤ 3 →
     let sourceMean := E₀.triangleMean R order p scalar d
     let signedMean := registeredSignedMeanScale (d^2) (finiteNormalMean Finset.univ
@@ -89076,9 +89169,9 @@ theorem ReachedGaussianTarget.registered_elected_table_mean_paid
     by rw [exp]; exact le_add_of_nonneg_right (mul_nonneg (by norm_num) par.beta_pos.le)
   have fit : d ≤ (v:ℝ) := Real.sqrt_le_sqrt
     (Real.rpow_le_rpow_of_exponent_ge site.positive site.small exp₀)
-  have election := registered_physical_election (q:=codim) tensor dual basis win stage m tags angles
-    det dim power pre massCap intensity tariff freq early rates
-  have paid := registered_physical_atoms_paid win stage m tags angles det dim power pre
+  have election := registered_physical_election_from (q:=codim) tensor dual basis win stage m tags angles
+    (registeredReservedSeed det spatialLoss) dim power pre massCap intensity tariff freq early rates
+  have paid := registered_reserved_atoms_paid win stage m tags angles spatialLoss det dim power pre
     massCap intensity tariff freq
   let left : NativeGridSeedCosts := {raw with mean := fun _ => ForcingSeedRate.fixed firstFee.toNNReal}
   let right : NativeGridSeedCosts := {raw with mean := fun _ => ForcingSeedRate.fixed signedFee.toNNReal}
@@ -89923,7 +90016,7 @@ theorem RegisteredRadialData.actual_palette_room
           geometry stage grade (early stage) (registeredPhysicalSeed (det stage)) d power).β := by
       rw [← calibrated stage] <;> rfl
     refine ⟨?_,?_⟩
-    · exact T.registered_elected_table_mean_paid (codim:=criticalDim n-n) R E₀ dual basis
+    · exact T.registered_elected_table_mean_paid (codim:=criticalDim n-n) (spatialLoss:=0) R E₀ dual basis
         phase₁ wave₁ stage grade order (N stage+q stage+5) (q stage) picked.total
         rates (early stage) (det stage) d power tags (slots stage)
         reply.mass reply.intensity reply.shape reply.frequency (p stage) J scalar t hw bumps widthSmall
@@ -90011,7 +90104,9 @@ set_option maxHeartbeats 210000000 in
 rates, kernels and angular threshold are fixed before the failed stage. -/
 abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (spatialLoss : ℕ → ℕ := fun _ => 0)
+    (minimum : Option (ℕ → ℕ) := none) : Prop :=
     let atlas := data.preferredAtlas
     let chart := fun i : ↥data.indices => i.val
     let r := data.radius
@@ -90032,8 +90127,8 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
     let p := fun k => nativeGridFeedbackDepth n k - 520
     let N := fun k => quarticFeedbackOrder (Checks.outputGrade (blockExponent (k+1))) (nativeGridFeedbackDepth n k)
     let parAt := fun k => registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (Checks.outputGrade (blockExponent (k+1))) (early k) (registeredPhysicalSeed (det k)) d power
-    let costs := fun k => registeredPhysicalSeed (det k)
+      dual basis geometry k (Checks.outputGrade (blockExponent (k+1))) (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power
+    let costs := fun k => registeredReservedSeed (det k) (spatialLoss k)
 
     ∃ q trunc material : ℕ → ℕ,
     (∀ k, (9/8:ℝ) < (parAt k).β*((q k:ℝ)+1) ∧ 0 < trunc k ∧
@@ -90055,9 +90150,9 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
     ∃ highSlow : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 1 ≤ highSlow k B I) ∧
 
     (∀ k, parAt k = registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
-      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredPhysicalSeed (det k)) d power) ∧
+      dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power) ∧
     ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
-      required k < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
+      registeredStageDemand minimum k (required k) < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
       (9/8:ℝ) < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
       registeredIterateDegree (parAt k) (material k) 0 ≤ degrees k ∧
       (blockExponent k/2+2*(parAt k).β)*(n:ℝ) + (parAt k).β*((q k:ℝ)+1) ≤
@@ -90182,7 +90277,7 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
         dual basis geometry k (chosen.block (k+1)).grade (count k) (slots k) (det k) d power
         (parAt k) (quoteAt k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))
         (rowCost k) (inverseCost k) (ceiling k) chosen centers e widthSmall metric Fout smooth
-        slope slopePos slopeOne state ∧
+        slope slopePos slopeOne state (spatialLoss k) ∧
       PhysicalCorrectionOrderAt atlas centers e chosen.block metric Fout slope weightL α room stage
         (quarticFeedbackOrder (chosen.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
       PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) metric Fout
@@ -90377,8 +90472,8 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
                     let depth := nativeGridFeedbackDepth n stage
                     let reply := quoteAt stage (rowCost stage) (inverseCost stage)
                       (slow stage) (joint stage) (integralPrice stage)
-                    let cost := registeredFirstMovement (registeredPhysicalAtoms geometry stage grade tags
-                      (slots stage) (det stage) d power reply.pre reply.mass reply.intensity reply.shape reply.frequency)
+                    let cost := registeredFirstMovement (registeredPhysicalAtomsFrom geometry stage grade tags
+                      (slots stage) (registeredReservedSeed (det stage) (spatialLoss stage)) d power reply.pre reply.mass reply.intensity reply.shape reply.frequency)
                     let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
                     let geo := E₀.chargedGridPhaseData R order step d₀ atoms
                     let groups := E₀.chargedGridRoom R order step atoms
@@ -90530,8 +90625,9 @@ theorem RegisteredRadialData.actual_kept_palette_room
     (quad : ∀ i side room,(book.template i side room).QuadraticWindows)
     (pivots : ∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius))
     (actual : OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book)
-    (paid : data.ActualTableRoomObstructionAt book) :
-    data.KeptPaletteRoomObstructionAt book := by
+    {spatialLoss : ℕ → ℕ} (paid : data.ActualTableRoomObstructionAt book spatialLoss)
+    (minimum : Option (ℕ → ℕ) := none) :
+    data.KeptPaletteRoomObstructionAt book spatialLoss minimum := by
   classical
   unfold RegisteredRadialData.KeptPaletteRoomObstructionAt
   intro atlas chart r tol
@@ -90550,7 +90646,8 @@ theorem RegisteredRadialData.actual_kept_palette_room
   refine ⟨d,power,?_⟩
   intro p N parAt costs
 
-  obtain ⟨q,trunc,material,budget,select⟩:=serve dual basis early det d power p N required
+  obtain ⟨q,trunc,material,budget,select⟩:=serve dual basis early det d power p N
+    (fun k => registeredStageDemand minimum k (required k))
   refine ⟨q,trunc,material,budget,?_⟩
   intro wanted
   obtain ⟨weightL,α,radius,hL,hα,hr,one,below,roomsAt⟩:=select
@@ -90826,10 +90923,11 @@ theorem RegisteredRadialData.actual_kept_palette_room
     intro phase₁ observed grade depth reply cost rates geo groups
     have exp : site.exponent = blockExponent stage + 2 *
         (registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
-          geometry stage grade (early stage) (registeredPhysicalSeed (det stage)) d power).β := by
+          geometry stage grade (early stage) (registeredReservedSeed (det stage) (spatialLoss stage)) d power).β := by
       rw [← calibrated stage] <;> rfl
     refine ⟨?_,?_⟩
-    · exact T.registered_elected_table_mean_paid (codim:=criticalDim n-n) R E₀ dual basis
+    · exact T.registered_elected_table_mean_paid (codim:=criticalDim n-n)
+        (spatialLoss:=spatialLoss stage) R E₀ dual basis
         phase₁ wave₁ stage grade order (N stage+q stage+5) (q stage) picked.total
         rates (early stage) (det stage) d power tags (slots stage)
         reply.mass reply.intensity reply.shape reply.frequency (p stage) J scalar t hw bumps widthSmall
@@ -90935,6 +91033,28 @@ theorem RegisteredRadialData.actual_kept_palette_room
 
 #print axioms RegisteredRadialData.actual_kept_palette_room
 
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_kept_palette_fields_reserved
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
+    (spatialLoss : ℕ → ℕ) (minimum : Option (ℕ → ℕ)) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.KeptPaletteRoomObstructionAt book spatialLoss minimum := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+
+  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
+    CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved g dimension absent spatialLoss
+  exact ⟨data,book,bills,windows,pivots,actual,data.actual_kept_palette_room book windows pivots actual (spatialLoss:=spatialLoss) paid minimum⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_kept_palette_fields_reserved
+
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_kept_palette_fields
     (g : Reference.Draft.Metric n M)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
@@ -90948,13 +91068,37 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_kept_palette_fields
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
       OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
       data.KeptPaletteRoomObstructionAt book := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-
-  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
-    CriticalEmbedding.Endpoint.original_metric_actual_table_fields g dimension absent
-  exact ⟨data,book,bills,windows,pivots,actual,data.actual_kept_palette_room book windows pivots actual paid⟩
+  exact CriticalEmbedding.Endpoint.original_metric_kept_palette_fields_reserved g dimension absent (fun _ => 0) none
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_kept_palette_fields
+
+/-- Elect the two physical seminorm tables before any Gaussian floor
+or cap. Their input orders and their total moment loss are both
+supplied to the same terminal installation. -/
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_prepaid_palette_fields
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
+    (N J ℓ : ℕ → ℕ) :
+    let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+    let reserve := fun k => registeredPrimaryReserve ids (N k) (J k) (ℓ k)
+    let need := fun k => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
+      (N k) (J k) (ℓ k+1)
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.KeptPaletteRoomObstructionAt book reserve (some need) := by
+  intro ids reserve need
+  exact CriticalEmbedding.Endpoint.original_metric_kept_palette_fields_reserved
+    g dimension absent reserve (some need)
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_prepaid_palette_fields
 
 end ActualKeptPalette
 
