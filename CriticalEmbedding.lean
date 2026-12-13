@@ -42411,6 +42411,143 @@ theorem registered_gain_feedback {site : Site} (T : FixedGaussianMaterial site)
 
 #print axioms registered_gain_feedback
 
+def registeredGainPhase {site : Site} (T : FixedGaussianMaterial site) (w : X) : ℂ :=
+  Complex.exp (Complex.I * ((T.frequency w/(T.width:ℝ):ℝ):ℂ))
+
+def registeredGainPhasePrice {site : Site} (T : FixedGaussianMaterial site) (N : ℕ) : ℝ :=
+  ‖Complex.ofRealCLM‖*(max 1 ‖T.frequency‖)^N +
+    ‖Complex.I • Complex.ofRealCLM‖*(max 1 ‖T.frequency‖)^N
+
+theorem registered_gain_phase_jet {site : Site} (T : FixedGaussianMaterial site) (N : ℕ) :
+    ForcingJet N T.width univ univ (registeredGainPhase T) (registeredGainPhasePrice T N) := by
+  obtain ⟨c,s⟩ := registered_K_trig T.frequency 0 T.width N
+  apply ForcingJet.congr isOpen_univ (Subset.refl univ) (ForcingJet.add isOpen_univ (Subset.refl univ)
+    (ForcingJet.linear isOpen_univ (Subset.refl univ) Complex.ofRealCLM c)
+    (ForcingJet.linear isOpen_univ (Subset.refl univ) (Complex.I • Complex.ofRealCLM) s))
+  intro w _
+  let t := T.frequency w/(T.width:ℝ)
+  have eq : registeredGainPhase T w = Complex.exp ((t:ℂ)*Complex.I) :=
+    congrArg Complex.exp (mul_comm _ _)
+  rw [eq]
+  apply Complex.ext <;> simp [Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im,
+    GaussianPrimary.phase,t,Complex.mul_re,Complex.mul_im]
+
+private theorem registered_gain_physical {site : Site} (T : FixedGaussianMaterial site)
+    {N : ℕ} {U : Set X} {f : X → ℂ} {K : ℝ} (op : IsOpen U)
+    (sub : registeredGainWindow T ⊆ U) (jet : ForcingJet N T.width U (registeredGainWindow T) f K) :
+    let δ : Pos := ⟨(T.width:ℝ)^2,pow_pos T.width.property _⟩
+    let off := GaussianPrimary.offset T.center T.width
+    ForcingJet N δ (off ⁻¹' U) T.body (fun x => (f (off x)).re) (‖Complex.reCLM‖*K) := by
+  intro δ off
+  let d := T.width
+  let z := T.center
+  have smooth : ContDiff ℝ ∞ off := (contDiff_id.sub contDiff_const).const_smul _
+  have so := op.preimage smooth.continuous
+  have here : T.body ⊆ off ⁻¹' U := fun x hx => sub ⟨x,hx,rfl⟩
+  have raw : ForcingJet N δ (off ⁻¹' U) T.body (f ∘ off) K := by
+    have sm : ContDiffOn ℝ ∞ (f ∘ off) (off ⁻¹' U) :=
+      jet.smooth.comp smooth.contDiffOn (fun _ h => h)
+    have same : (fun y => (f ∘ off) (z+(d:ℝ) • y)) = f :=
+      funext fun y => congrArg f (GaussianPrimary.offset_centered d.property.ne' z y)
+    refine ⟨sm,sm.of_le (by simp),jet.budget.2.1,?_⟩
+    intro k hk x hx
+    let y := off x
+    have back : z+(d:ℝ) • y = x := by
+      change z+(d:ℝ) • ((d:ℝ)⁻¹ • (x-z)) = x
+      rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
+    have b : (d:ℝ)^k * ‖iteratedFDeriv ℝ k f y‖ ≤ K :=
+      jet.budget.2.2 k hk y ⟨x,hx,rfl⟩
+    rw [← same,registered_affine_jet_norm,back,← mul_assoc,← mul_pow,← pow_two] at b
+    exact b
+  exact ForcingJet.linear so here Complex.reCLM raw
+
+set_option maxHeartbeats 6000000 in
+/-- The homogeneous rows live on the normalized window. Undo the offset
+and cancel the actual source before testing at the physical wavelength.
+The coefficient of h³ still includes the fixed-depth prices. -/
+theorem registered_gain_physical_return {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (u v : X)
+    {J L₀ stage : ℕ} (depth : L₀ = nativeGridFeedbackDepth n stage)
+    {b gap κ D₀ : ℝ} (tiny : (T.width:ℝ) ≤ 1/2)
+    (fit : (T.width:ℝ) ≤ b) (one : b ≤ 1) (pg : 0 < gap) (nk : 0 ≤ κ) (nd : 0 ≤ D₀)
+    (window : (T.width:ℝ)/(b*min 1 gap) ≤ D₀*site.amplitude^(physicalFeedbackGain stage))
+    {U : Set X} (op : IsOpen U) (sub : registeredGainWindow T ⊆ U) (inside : U ⊆ registeredGainDomain T)
+    (A : X → S₀ →L[ℝ] S₀) (incl : K₀ →L[ℝ] S₀) (back : S₀ →L[ℝ] K₀)
+    (basis : Module.Basis I₀ ℝ K₀)
+    (F : SchwartzMap X (K₀ →L[ℝ] ℂ))
+    (input : ∀ y ∈ U, ∀ q, F y q = registeredGainRow T j y (A y (incl q))/2)
+    (hom : Fin (L₀+1) → X → S₀ →L[ℝ] ℂ) (rem : Fin (L₀+1) → X → K₀ →ₗ[ℝ] ℂ)
+    (fee : Fin (L₀+1) → I₀ → ℝ) (C Δ M₀ : ℝ) (H : Fin (L₀+1) → ℝ) :
+    let d := T.width
+    let δ : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
+    let Z := registeredGainWindow T
+    let off := GaussianPrimary.offset T.center d
+    let test := j.symm (symmetricSquareProduct X u v)
+    let B := incl.comp back
+    let phase := registeredGainPhase T
+    let row := registeredGainRow T j
+    let read := fun i ↦ Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+    let price := fun a => ∑ i, (2:ℝ)^J * (‖read i‖ * (‖back‖ * 2)) * fee a i
+    let g := κ*(registeredHarmonicScale (δ:ℝ) 1/min 1 (2*b)*(1+gap⁻¹))
+    let bill := doubleReturnResidualFee J (registeredGainPhasePrice T J) M₀
+      (registeredGainPrice T j J) (∑ i, H i) ((2:ℝ)^J*C)
+    let response := fun y => phase y * (row y test - row y (A y test)) +
+      2 * (∑ i, hom i y (A y test))
+    (∀ y ∈ U, ∀ a, A y (A y a) = A y a) →
+    (∀ y ∈ U, ∀ a, hom 0 y (A y (B a)) =
+      phase y * (F y (back a) + rem 0 y (back a))) →
+    (∀ y ∈ U, ∀ i : Fin L₀, ∀ a, hom i.succ y (A y (B a)) =
+      phase y * (-rem i.castSucc y (back a) + rem i.succ y (back a))) →
+    (∀ a i, ForcingJet J d U Z (fun y ↦ rem a y (basis i)) (fee a i)) →
+    ForcingJet J d U Z A C → ForcingJet J d U Z (fun y ↦ A y-B) Δ →
+    (2:ℝ)^J*Δ ≤ 1/2 → (∀ i, ForcingJet J d U Z (hom i) (H i)) →
+    0 ≤ M₀ → (2:ℝ)^J*Δ ≤ g → price 0 ≤ M₀*g →
+    (∀ i : Fin L₀, price i.succ ≤ price i.castSucc*g) →
+    ForcingJet J δ (off ⁻¹' U) T.body
+      (fun x => T.spatialSite.sourceProjection site.reference site.σ u v x + (response (off x)).re)
+      (‖Complex.reCLM‖*(bill * (κ*(4*D₀))^(L₀+1) * site.amplitude^(3:ℝ) * ‖test‖)) := by
+  intro d δ Z off test B phase row read price g bill response idem first nextStep fixed proj diff
+    small stress nm slide start step
+  have sq : Real.sqrt (δ:ℝ) = (d:ℝ) := Real.sqrt_sq d.property.le
+  have forcing : ForcingJet J d U Z row (registeredGainPrice T j J) := by
+    have raw := (registered_gain_row_jet T j J).change_width (v:=d)
+      (le_refl J) inside (Subset.refl Z)
+    have le : (d:ℝ) ≤ 1 := fit.trans one
+    simpa only [div_one,max_eq_left le,one_pow,one_mul] using raw
+  have carrier : ForcingJet J d U Z phase (registeredGainPhasePrice T J) :=
+    registered_trim_jet (registered_gain_phase_jet T J) (subset_univ U) (subset_univ Z)
+  have firstRow (y : X) (hy : y ∈ U) (a : S₀) : hom 0 y (A y (B a)) =
+      phase y * (row y (A y (B a))/2 + rem 0 y (back a)) := by
+    rw [first y hy,input y hy] <;> rfl
+  have paid := ForcingJet.registered_harmonic_high_gain (m:=1) (W:=(δ:ℝ))
+    depth site.positive site.small le_rfl (by norm_num) δ.property
+    (by rw [sq]; exact tiny) (by rw [sq]; exact fit) one pg nk nd
+    (by rw [sq]; exact window) op sub A B idem back basis phase row hom rem fee C Δ
+    (registeredGainPhasePrice T J) (registeredGainPrice T j J) M₀ H firstRow nextStep
+    fixed proj diff small carrier forcing stress nm slide start step test
+  have so : ContDiff ℝ ∞ off := (contDiff_id.sub contDiff_const).const_smul _
+  have here : T.body ⊆ off ⁻¹' U := fun x hx => sub ⟨x,hx,rfl⟩
+  apply ForcingJet.congr (op.preimage so.continuous) here (registered_gain_physical T op sub paid)
+  intro x hx
+  have hx' : x ∈ T.chart.target := by
+    have home := inside (show off x ∈ U from hx)
+    change T.center + (d:ℝ) • ((d:ℝ)⁻¹ • (x-T.center)) ∈ T.chart.target at home
+    rwa [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel] at home
+  have clock : phase (off x) = Complex.exp (Complex.I *
+      ((T.frequency (x-T.center)/(d:ℝ)^2:ℝ):ℂ)) := by
+    dsimp only [phase,registeredGainPhase,off,GaussianPrimary.offset,d]
+    rw [map_smul,smul_eq_mul,div_eq_inv_mul,div_eq_inv_mul,inv_pow,pow_two,mul_assoc]
+  have exactRow : T.spatialSite.sourceProjection site.reference site.σ u v x +
+      (phase (off x) * row (off x) test).re = 0 := by
+    rw [clock]
+    exact registered_gain_row_exact T j x hx' u v
+  change _ = (response (off x) - phase (off x) * row (off x) test).re
+  rw [Complex.sub_re]
+  linarith only [exactRow]
+
+#print axioms registered_gain_phase_jet
+#print axioms registered_gain_physical_return
+
 end RegisteredGain
 
 end GaugeDiagonal
