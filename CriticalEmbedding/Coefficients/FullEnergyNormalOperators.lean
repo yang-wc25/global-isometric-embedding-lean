@@ -776,6 +776,14 @@ structure FullRoomOrientation : Type where
   domain : (roomFields).domainLaw atlas
   read : (roomFields).readingLaw atlas
 
+-- Build the public constructor while its field types are still sealed.
+-- This avoids comparing the dependent projections with the retained
+-- generator cover separately for each constructor argument.
+private def normalRoomAssembly : normalAtlasAssembly roomFields
+    (FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H) :=
+  fun T ξ e proj neg value dom read => ⟨T,ξ,e,proj,neg,value,dom,read⟩
+
 end
 
 attribute [reducible] normalNativeFields
@@ -785,11 +793,13 @@ local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos
 
 theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt t),Nonempty (Orients L) := by
   exact normalAtlasFromFamily (D₀ := (t : Disc) → Patch (At t) (PolAt t))
-    (fun L => normalNativeSource (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (normalNativeSource (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames L)
+      hR hf hs metric hn inj η frames)
     (fun L => Orients L)
-    (fun _ T ξ e proj neg value dom read => ⟨T,ξ,e,proj,neg,value,dom,read⟩)
+    (normalRoomAssembly (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+      hR hf hs metric hn inj η frames)
     (retained_energy_generator_cover (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε
       x s c b R hR hf hs metric hn inj η frames)
@@ -909,6 +919,53 @@ private abbrev normalAssembleRectangle
           D₀ U ok r k box number τ originalOp σ v (signs (CostalkFlagProducts.vertexPoint σ)).val
           (OriginalNormalProductComparison.read_vertex D₀ U ok τ p signs overBase opp
             k positive dimension generator r.hr r.box σ) eqn }
+
+-- Keep the chart reading next to the product from which its integer
+-- is computed.  In particular the inverse below uses the same germ and
+-- the same inclusion as the retained coefficient, in that order.
+private structure NormalRetainedRectangle {P Q Y B : Type}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [TopologicalSpace B] {a : P} {U : Set P} {k : ℕ}
+    (D₀ : ResidualOrientationCover.Chart Q Y U a k) (positive : 0 < k)
+    (e : OpenPartialHomeomorph P B) (W A : Set B) (op : IsOpen W)
+    (r : RadiusPair D₀.coordinates) where
+  rect : NormalRectangleData (normalRoomRestriction W A)
+    (realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val) k
+    (TopCat.of (ResidualHomologyPatch.Base (F := D₀.residual) (a := a) r.s))
+  evaluate : ∀ (t : W)
+    (hit : t ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
+    (loss : t.val ∉ A) (outside : e.symm t.val ∉ U)
+    (g : CostalkMapGerms.Germ U A (e.symm t.val) t.val), g.f = e → ∀ (bij : Bijective (g.push k))
+    (v : costalk (normalRoomRestriction W A) t k)
+    (nh : realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ∈ 𝓝 t),
+    let liftToAmbient := AddEquiv.ofBijective (g.push k) bij
+    let includeToAmbient := AddEquiv.ofBijective ((retainedInclusion W A t).push k)
+      (retained_bijective W A t (op.mem_nhds t.property) k)
+    rect.number (v.val ⟨_,nh⟩) =
+      D₀.reading positive (e.symm t.val) hit.2.1 outside
+        ((liftToAmbient.trans includeToAmbient.symm).symm v)
+
+private def normalRealizeRectangle {P Q Y B : Type}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [TopologicalSpace B] {a : P} {U : Set P} {k : ℕ}
+    (D₀ : ResidualOrientationCover.Chart Q Y U a k) (positive : 0 < k)
+    (e : OpenPartialHomeomorph P B) (W A : Set B) (op : IsOpen W)
+    (r : RadiusPair D₀.coordinates)
+    (src : (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ⊆ e.source)
+    (kept : MapsTo e (NormalHomologyCostalk.neighborhood D₀.coordinates r).val W)
+    (agrees : ∀ p ∈ (NormalHomologyCostalk.neighborhood D₀.coordinates r).val,
+      ∀ _ : e p ∈ W, e p ∈ A ↔ p ∈ U) :
+    NormalRetainedRectangle D₀ positive e W A op r where
+  rect := normalAssembleRectangle D₀.coordinates U D₀.good r k
+    (RealizedRoomReadings.rectangleIso D₀.coordinates U e W
+      (normalRoomRestriction W A) r src kept agrees) (D₀.numeric positive) positive D₀.dim
+  evaluate := fun t hit loss _ g acts bij v _ =>
+    RealizedRoomReadings.rectangle_numeric D₀.coordinates U D₀.good e W r src kept
+      t hit A g acts agrees loss op k bij (D₀.numeric positive) v
 end
 
 variable (i : FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
@@ -927,36 +984,18 @@ private theorem models_match (p : ModelAt j₀) (hp : p∈A₀') (h : E₀' p∈
 local notation "match₀" => models_match (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
 
-private abbrev normalRectangleIso :=
-  RealizedRoomReadings.rectangleIso H₀' U₀ E₀' remaining trueGood i.radii
-    i.source i.keep match₀
-
-local notation "actualIso" => normalRectangleIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames H i
-
-private abbrev normalChartNumber :=
-  ResidualOrientationCover.Chart.numeric (NChart j₀)
+private def normalEnergyRectangle :=
+  normalRealizeRectangle (P := ModelAt j₀) (Q := FC) (Y := Mod) (B := Sphere × Pol)
+    (a := origin j₀) (U := U₀) (k := cDim) (NChart j₀)
     (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
-
-local notation "num₀" => normalChartNumber (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames H i
-
-private abbrev normalEnergyRectangle :=
-  normalAssembleRectangle
-    (P := ModelAt j₀) (Y := ↥((H j₀).germ.read.toLinearMap.ker)) (B := ↥remaining)
-    (F := (H j₀).germ.residual) (a := origin j₀) (O := (H j₀).environment)
-    (G := trueGood) (V := V₀)
-    H₀' U₀ (H j₀).good i.radii cDim actualIso num₀
-    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (H j₀).dim
+    E₀' remaining ambientGood keptOpen i.radii i.source i.keep match₀
 
 local notation "roomData" => normalEnergyRectangle (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
 
 def fullRoomNumeric : localGroup trueGood V₀ cDim ≃+ ℤ :=
-  (roomData).number
+  (roomData).rect.number
 
 local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
@@ -976,12 +1015,8 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
   have bad : p∉U₀ :=
     normalLossAtInverse ambientGood eq t.property (match₀ p hp keep)
   let hg := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq
-  exact (RealizedRoomReadings.rectangle_numeric
-    (P := ModelAt j₀) (Y := ↥((H j₀).germ.read.toLinearMap.ker)) (B := Sphere × Pol)
-    (F := (H j₀).germ.residual) (a := origin j₀) (O := (H j₀).environment)
-    H₀' U₀ (H j₀).good E₀' remaining i.radii
-    i.source i.keep t.val hit ambientGood hg.choose hg.choose_spec.1 match₀ t.property
-    keptOpen cDim (hg.choose_spec.2 cDim) num₀ v).trans
+  exact ((roomData).evaluate t.val hit t.property bad hg.choose hg.choose_spec.1
+    (hg.choose_spec.2 cDim) v (nearZ i t hit)).trans
     (S.read j₀ t ht (i.guard_inside hp).1 bad v).symm
 
 private theorem normalRoomSheetNumber (w : X₀ i) :
@@ -1008,8 +1043,9 @@ local notation "negχ" => fullRoomSheet_deck (f := f) (lo := lo) (hi := hi) (cod
   hR hf hs metric hn inj η frames H S i
 
 include S in
-private abbrev normalEnergyProduct :=
-  (roomData).enter (X := X₀ i) (τ₀ i) base₀ (χ i) tangentDeck negχ
+private def normalEnergyProduct :
+    NormalMovedProduct trueGood V₀ cDim roomNum (τ₀ i) (χ i) :=
+  (roomData).rect.enter (X := X₀ i) (τ₀ i) base₀ (χ i) tangentDeck negχ
 
 local notation "roomProduct" => normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
@@ -1033,7 +1069,7 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
 
 theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
     IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  (roomData).away k neq
+  (roomData).rect.away k neq
 
 theorem fullRoom_off (k : ℕ) (high : cDim<k) :
     IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
