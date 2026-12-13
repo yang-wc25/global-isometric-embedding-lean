@@ -27669,7 +27669,7 @@ theorem registered_radial_determinant_price {I V S:Type*} [Fintype I] [Decidable
         _ = ρ^(n-2)*ρ^2 := by rw [←pow_add,Nat.sub_add_cancel two]
         _ ≤ _ := mul_le_mul (pow_le_pow_left₀ scale.le first _) (pow_le_pow_left₀ scale.le second _)
           (sq_nonneg _) (pow_nonneg (abs_nonneg _) _)
-    have lower:κ*h^(η/2)≤|(fderiv ℝ (fderiv ℝ p) u v) v|/2:=by linarith only [hessian]
+    have lower:κ*h^(η/2)≤|(fderiv ℝ (fderiv ℝ p) u v) v| / 2:=by linarith only [hessian]
     calc
       _ = ρ^n*(κ*h^(η/2)) := by ring
       _ ≤ _ := mul_le_mul products lower (mul_nonneg floor.le (Real.rpow_nonneg hp.le _))

@@ -8351,7 +8351,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
       (rg.1 l).continuousOn.comp smooth inside
     obtain ⟨«D»,bound⟩:=(cpH.prod cpF).exists_bound_of_continuousOn
       (f:=fun p=>(c.right (f p) 0,c.right (f p) 1)) ((reg 0).prodMk (reg 1))
-    refine ⟨|«D»|+1,by positivity,?_⟩
+    refine ⟨|«D»| + 1,by positivity,?_⟩
     intro v hv w hw a ha θ hθ c₁ p
     have mem:w∈H:=⟨(v,w-v),⟨subset_closure hv,by simpa only [Metric.mem_closedBall,dist_zero_right,
       dist_eq_norm,sub_zero] using hw⟩,by change v+(w-v)=w; abel⟩
@@ -11436,16 +11436,16 @@ theorem weighted_jet_fixed_scalar {X₀ Y₀:Type*}
     (smooth:ContDiffOn ℝ ∞ field Ω) (inside:B⊆Ω)
     (scale:{s:ℝ // 0<s}) (J:ℕ) {R:ℝ} (price:WeightedJetBound J scale B field R)
     (factor:ℝ) :
-    WeightedJetBound J scale B (fun x=>factor • field x) (|factor|*R) := by
+    WeightedJetBound J scale B (fun x=>factor • field x) (|factor| * R) := by
   refine ⟨mul_nonneg (abs_nonneg _) price.1,?_⟩
   intro k hk x hx
   have regular:ContDiffAt ℝ k field x :=
     (smooth.contDiffAt (opened.mem_nhds (inside hx))).of_le (by simp)
   rw [iteratedFDeriv_const_smul_apply' regular,norm_smul,Real.norm_eq_abs]
   calc
-    (scale:ℝ)^k*(|factor|*‖iteratedFDeriv ℝ k field x‖)=
-        |factor|*((scale:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
-    _≤|factor|*R := mul_le_mul_of_nonneg_left (price.2 k hk x hx) (abs_nonneg _)
+    (scale:ℝ)^k*(|factor| * ‖iteratedFDeriv ℝ k field x‖)=
+        |factor| * ((scale:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
+    _≤|factor| * R := mul_le_mul_of_nonneg_left (price.2 k hk x hx) (abs_nonneg _)
 
 /-- Paying one further derivative of the amplitude pays its full
 differential multiplied by the actual source radius. -/
@@ -11538,7 +11538,7 @@ theorem scaledMaterialMaskWeights_price {X₀:Type*}
     have estimate:=half.2 k hk x hx
     have positive:0≤2^J*R*R:=product.1
     simpa only [smul_eq_mul,mul_assoc] using estimate.trans
-      (by norm_num; linarith : |(1/2:ℝ)|*(2^J*R*R)≤2^J*R*R)
+      (by norm_num; linarith : |(1/2:ℝ)| * (2^J*R*R)≤2^J*R*R)
   have final:WeightedJetBound J scale B (fun x=>du x*dv x) (2^J*R*R) := by
     simpa only [smul_eq_mul] using weighted_jet_scalar_product du dv opened su sv inside scale J pu pv
   have regular (j:Fin 4) :
@@ -12363,7 +12363,7 @@ private theorem exists_original_translated_schwartz_mass (n₁:ℕ)
     ∫x:CriticalEmbedding.E n₁,‖iteratedFDeriv ℝ j (f₁:CriticalEmbedding.E n₁→ℝ) x‖
   have jetsNonnegative:0≤jets:=by
     exact Finset.sum_nonneg (fun j _=>integral_nonneg (fun _=>norm_nonneg _))
-  refine ⟨|∫x:CriticalEmbedding.E n₁,f₁ x|+constant*jets+1,by positivity,?_⟩
+  refine ⟨|∫x:CriticalEmbedding.E n₁,f₁ x| + constant*jets+1,by positivity,?_⟩
   intro mesh positive small shift sites
   have summable:=original_translated_grid_summable n₁ f₁ mesh shift positive
   have partial:(∑m₁∈sites,f₁ (shift+mesh • nativeIntegerPoint m₁))≤
@@ -12384,7 +12384,7 @@ private theorem exists_original_translated_schwartz_mass (n₁:ℕ)
     _≤mesh^n₁*(∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁)):=
       mul_le_mul_of_nonneg_left partial (pow_nonneg positive.le n₁)
     _≤constant*jets+|∫x:CriticalEmbedding.E n₁,f₁ x|:=above
-    _≤|∫x:CriticalEmbedding.E n₁,f₁ x|+constant*jets+1:=by linarith
+    _≤|∫x:CriticalEmbedding.E n₁,f₁ x| + constant*jets+1:=by linarith
 
 
 /-- The same early Gaussian price controls the full original lattice and
