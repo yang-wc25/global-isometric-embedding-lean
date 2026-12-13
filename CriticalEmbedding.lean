@@ -29910,6 +29910,314 @@ theorem registered_paid_slow_necessary (G V outer : X → Y) (z : X)
     _ = _ := by field_simp [positive.ne'] <;> ring
 
 #print axioms registered_paid_slow_necessary
+
+set_option maxHeartbeats 4000000 in
+/-- The diagonal compatibility equation eliminates the second derivative of
+the moving field. It applies even when its center value is changed. -/
+theorem registered_lowered_compatibility (G W : X → Y) (z u : X) (μ : ℝ)
+    (O : Set X) (op : IsOpen O) (mem : z ∈ O)
+    (reg : ContDiffOn ℝ ∞ G O) (smooth : ContDiffOn ℝ ∞ W O)
+    (low : ContDiffOn ℝ ∞ (μ⁻¹ • primaryLowered G W) O)
+    (strain : ContDiffOn ℝ ∞ (fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u) O) :
+    let L := μ⁻¹ • primaryLowered G W
+    let E := fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u
+    let H := fun y => fderiv ℝ (fderiv ℝ G) y u u
+    inner ℝ (fderiv ℝ (fderiv ℝ L) z u u) u =
+      (1/2:ℝ) * fderiv ℝ E z u +
+      μ⁻¹ * (inner ℝ (fderiv ℝ H z u) (W z) + inner ℝ (H z) (fderiv ℝ W z u)) := by
+  intro L E H
+  let A := fun y => inner ℝ (fderiv ℝ L y u) u
+  let B := fun y => inner ℝ (H y) (W y)
+  have dr := reg.fderiv_of_isOpen op (m:=∞) (by simp)
+  have eqn : A =ᶠ[𝓝 z] ((1/2:ℝ) • E + μ⁻¹ • B) := by
+    filter_upwards [op.mem_nhds mem] with y hy
+    have dg := (reg.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+    have dw := (smooth.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+    have dl : DifferentiableAt ℝ L y :=
+      (low.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+    have dj := (dr.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+    let J := fun w => fderiv ℝ G w u
+    have dJ : DifferentiableAt ℝ J y := dj.clm_apply (differentiableAt_const u)
+    have id : (fun w => inner ℝ (L w) u) =
+        μ⁻¹ • (fun w => inner ℝ (fderiv ℝ G w u) (W w)) := by
+      funext w
+      simp only [L,Pi.smul_apply,real_inner_smul_left,smul_eq_mul]
+      rw [show inner ℝ (primaryLowered G W w) u = inner ℝ (W w) (fderiv ℝ G w u)
+        from (fderiv ℝ G w).adjoint_inner_left u (W w),real_inner_comm (W w)]
+    have d := congrArg (fun f : X → ℝ => fderiv ℝ f y u) id
+    change fderiv ℝ (fun w => inner ℝ (L w) u) y u =
+      fderiv ℝ (fun w => μ⁻¹ • inner ℝ (J w) (W w)) y u at d
+    rw [fderiv_inner_apply ℝ dl (differentiableAt_const u),
+      ((dJ.inner ℝ dw).hasFDerivAt.const_smul μ⁻¹).fderiv,ContinuousLinearMap.smul_apply,
+      fderiv_inner_apply ℝ dJ dw] at d
+    unfold J at d
+    rw [fderiv_clm_apply dj (differentiableAt_const u)] at d
+    simp [smul_eq_mul] at d
+    have e := (increments_inducedMetric_hasDerivAt G W y u u dg dw).deriv
+    change incrementsCoordinateMetricVariation G W y u u = _ at e
+    simp only [A,B,E,H,Pi.add_apply,Pi.smul_apply,smul_eq_mul,e]
+    rw [real_inner_comm (fderiv ℝ W y u) (fderiv ℝ G y u)]
+    linear_combination d
+  have dd := ((dr.fderiv_of_isOpen op (m:=∞) (by simp)).contDiffAt
+    (op.mem_nhds mem)).differentiableAt (by simp)
+  have dH : DifferentiableAt ℝ H z :=
+    (dd.clm_apply (differentiableAt_const u)).clm_apply (differentiableAt_const u)
+  have dW := (smooth.contDiffAt (op.mem_nhds mem)).differentiableAt (by simp)
+  have dL : DifferentiableAt ℝ (fderiv ℝ L) z :=
+    ((low.fderiv_of_isOpen op (m:=∞) (by simp)).contDiffAt
+      (op.mem_nhds mem)).differentiableAt (by simp)
+  have dE : DifferentiableAt ℝ E z :=
+    (strain.contDiffAt (op.mem_nhds mem)).differentiableAt (by simp)
+  have dB : DifferentiableAt ℝ B z := dH.inner ℝ dW
+  have d : fderiv ℝ A z u = fderiv ℝ ((1/2:ℝ) • E + μ⁻¹ • B) z u := by rw [eqn.fderiv_eq]
+  change fderiv ℝ A z u = fderiv ℝ (fun w => (1/2:ℝ) • E w + μ⁻¹ • B w) z u at d
+  rw [((dE.hasFDerivAt.const_smul (1/2:ℝ)).add
+    (dB.hasFDerivAt.const_smul μ⁻¹)).fderiv] at d
+  unfold A B at d
+  rw [fderiv_inner_apply ℝ (dL.clm_apply (differentiableAt_const u)) (differentiableAt_const u),
+    fderiv_clm_apply dL (differentiableAt_const u),ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,fderiv_inner_apply ℝ dH dW] at d
+  simpa [smul_eq_mul,add_comm,real_inner_comm] using d
+
+#print axioms registered_lowered_compatibility
+
+set_option maxHeartbeats 6000000 in
+/-- A center test for *any* recentering preserving the real velocity. The
+three fees are the Taylor remainder, the strain and the lowered field. -/
+theorem registered_recenter_test (G V W : X → Y) (z u : X) (μ ξ b : ℝ)
+    (N : Y) (δ : Pos) (m : ℕ) (grade : 2 ≤ m) (O : Set X) (op : IsOpen O) (mem : z ∈ O)
+    (reg : ContDiffOn ℝ ∞ G O) (smooth : ContDiffOn ℝ ∞ V O)
+    (velocity : fderiv ℝ V z u = -ξ • N)
+    (pair : μ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) N = ξ*b)
+    (R S D : ℝ) (rem : ForcingJet (m+1) δ O {z} (V-W) R)
+    (strain : ForcingJet m δ O {z} (fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u) S)
+    (low : ForcingJet m δ O {z} (μ⁻¹ • primaryLowered G W) D) :
+    let H := fun y => fderiv ℝ (fderiv ℝ G) y u u
+    |ξ^2*b| ≤ |μ⁻¹| * (‖fderiv ℝ H z u‖ * (‖V z‖ + R) +
+        ‖H z‖ * (R / (δ:ℝ) * ‖u‖)) +
+        1/2 * (S / (δ:ℝ) * ‖u‖) + D / (δ:ℝ)^2 * ‖u‖ * ‖u‖ * ‖u‖ := by
+  intro H
+  let L := μ⁻¹ • primaryLowered G W
+  let E := fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u
+  let T := V-W
+  have sw : ContDiffOn ℝ ∞ W O := by
+    have h := smooth.sub rem.smooth
+    rw [sub_sub_cancel] at h
+    exact h
+  have eqn := registered_lowered_compatibility G W z u μ O op mem reg sw low.smooth strain.smooth
+  have dt : fderiv ℝ T z u = -ξ • N - fderiv ℝ W z u := by
+    unfold T
+    rw [fderiv_sub ((smooth.contDiffAt (op.mem_nhds mem)).differentiableAt (by simp))
+      ((sw.contDiffAt (op.mem_nhds mem)).differentiableAt (by simp)),
+      ContinuousLinearMap.sub_apply,velocity]
+  have id : ξ^2*b =
+      μ⁻¹ * (inner ℝ (fderiv ℝ H z u) (W z) - inner ℝ (H z) (fderiv ℝ T z u)) +
+      (1/2:ℝ) * fderiv ℝ E z u - inner ℝ (fderiv ℝ (fderiv ℝ L) z u u) u := by
+    change μ⁻¹ * inner ℝ (H z) N = ξ*b at pair
+    change inner ℝ (fderiv ℝ (fderiv ℝ L) z u u) u =
+      (1/2:ℝ) * fderiv ℝ E z u +
+      μ⁻¹ * (inner ℝ (fderiv ℝ H z u) (W z) + inner ℝ (H z) (fderiv ℝ W z u)) at eqn
+    rw [eqn,dt,inner_sub_right,real_inner_smul_right]
+    linear_combination -ξ * pair
+  have tv : ‖T z‖ ≤ R := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      rem.budget.2.2 0 (Nat.zero_le _) z (mem_singleton _)
+  have wv : ‖W z‖ ≤ ‖V z‖ + R := by
+    calc
+      _ = ‖V z - T z‖ := by simp [T]
+      _ ≤ _ := (norm_sub_le _ _).trans (add_le_add le_rfl tv)
+  have tr : ‖fderiv ℝ T z‖ ≤ R / (δ:ℝ) := by
+    apply (le_div_iff₀ δ.property).mpr
+    rw [mul_comm]
+    simpa only [pow_one,norm_iteratedFDeriv_one] using
+      rem.budget.2.2 1 (by omega) z (mem_singleton _)
+  have es : ‖fderiv ℝ E z‖ ≤ S / (δ:ℝ) := by
+    apply (le_div_iff₀ δ.property).mpr
+    rw [mul_comm]
+    simpa only [pow_one,norm_iteratedFDeriv_one] using
+      strain.budget.2.2 1 (by omega) z (mem_singleton _)
+  have ld : ‖fderiv ℝ (fderiv ℝ L) z‖ ≤ D / (δ:ℝ)^2 := by
+    apply (le_div_iff₀ (pow_pos δ.property 2)).mpr
+    rw [mul_comm]
+    have h := low.budget.2.2 2 grade z (mem_singleton _)
+    rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_one] at h
+    exact h
+  have subabs (a b : ℝ) : |a-b| ≤ |a| + |b| := by
+    simpa only [sub_eq_add_neg,abs_neg] using abs_add_le a (-b)
+  rw [id]
+  refine (subabs _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add ?_ ?_)) ?_)
+  · rw [abs_mul]
+    refine mul_le_mul_of_nonneg_left ((subabs _ _).trans (add_le_add ?_ ?_)) (abs_nonneg _)
+    · exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left wv (norm_nonneg _))
+    · exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left
+        (((fderiv ℝ T z).le_opNorm u).trans (mul_le_mul_of_nonneg_right tr (norm_nonneg _)))
+        (norm_nonneg _))
+  · rw [abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 1/2),← Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left (((fderiv ℝ E z).le_opNorm u).trans
+      (mul_le_mul_of_nonneg_right es (norm_nonneg _))) (by norm_num)
+  · let J := fderiv ℝ (fderiv ℝ L) z
+    exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right
+      (((J u).le_opNorm u).trans (mul_le_mul_of_nonneg_right
+        ((J.le_opNorm u).trans (mul_le_mul_of_nonneg_right ld (norm_nonneg _)))
+        (norm_nonneg _))) (norm_nonneg _))
+
+#print axioms registered_recenter_test
+
+set_option maxHeartbeats 5000000 in
+theorem OriginalSpatialSiteRoom.registered_recenter_limit {q : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {L H₀ : Type*} [Fintype L] {site : MixedPhysicalSite Key L n M} {i : L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : H₀ → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H₀ → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=q) site i tensor met laws body r x)
+    (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X) (hz : z ∈ R.active)
+    (V W : X → Y) (u : X) (δ : Pos) (m : ℕ) (grade : 2 ≤ m)
+    (O : Set X) (op : IsOpen O) (mem : z ∈ O) (sub : O ⊆ (site.chart i).target)
+    (smooth : ContDiffOn ℝ ∞ V O) (fee gain D₀ D₁ : ℝ) :
+    let field := R.packet.original j
+    let p := (z,field.offset z + R.packet.samplingRadius • (R.packet.key j θ).val)
+    let ξ := field.frequency p
+    let F := site.reference ∘ ((site.chart i).symm : X → M)
+    let G := (site.scale:ℝ)⁻¹ • F
+    let μ := site.slope
+    let H := fun y => fderiv ℝ (fderiv ℝ G) y u u
+    fderiv ℝ V z u = -(ξ u) • field.angular.realGround 1 p →
+    ForcingJet (m+1) δ O {z} (V-W) fee →
+    ForcingJet m δ O {z} (fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u)
+      (gain*(D₀*‖u‖*‖u‖)) →
+    ForcingJet m δ O {z} (μ⁻¹ • primaryLowered G W) ((δ:ℝ)*gain*D₁) →
+    |(ξ u)^2 * field.angular.right p 1 u| ≤
+      |μ⁻¹| * (‖fderiv ℝ H z u‖ * (‖V z‖ + fee) + ‖H z‖ * (fee / (δ:ℝ) * ‖u‖)) +
+      1/2 * (gain*(D₀*‖u‖*‖u‖) / (δ:ℝ) * ‖u‖) +
+      (δ:ℝ)*gain*D₁ / (δ:ℝ)^2 * ‖u‖ * ‖u‖ * ‖u‖ := by
+  intro field p ξ F G μ H vel rem strain low
+  have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have reg : ContDiffOn ℝ ∞ F O :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas atlas)).contDiffOn.mono sub
+  have sg : ContDiffOn ℝ ∞ G O := contDiffOn_const.smul reg
+  refine registered_recenter_test G V W z u μ (ξ u) (field.angular.right p 1 u)
+    (field.angular.realGround 1 p) δ m grade O op mem sg smooth vel ?_ _ _ _ rem strain low
+  have live : p ∈ field.angular.guard := R.packet.phasePoint_mem j θ z (R.subset hz)
+  have scaled : fderiv ℝ G =ᶠ[𝓝 z] (fun y => (site.scale:ℝ)⁻¹ • fderiv ℝ F y) := by
+    filter_upwards [op.mem_nhds mem] with y hy
+    exact (((reg.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt.const_smul _).fderiv
+  have dr := ((reg.fderiv_of_isOpen op (m:=∞) (by simp)).contDiffAt
+    (op.mem_nhds mem)).differentiableAt (by simp)
+  rw [scaled.fderiv_eq,(dr.hasFDerivAt.const_smul (site.scale:ℝ)⁻¹).fderiv,
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,real_inner_smul_left,← mul_assoc,
+    show μ⁻¹*(site.scale:ℝ)⁻¹ = site.σ⁻¹ by change _ = ((site.scale:ℝ)*μ)⁻¹; rw [mul_inv_rev]]
+  refine (field.angular.realGround_hessian_pairing 1 live u u).trans ?_
+  change (1/2:ℝ)*(ξ u * field.angular.right p 1 u + ξ u * field.angular.right p 1 u) = _
+  ring
+
+#print axioms OriginalSpatialSiteRoom.registered_recenter_limit
+
+section PolarizationCheck
+open GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
+open scoped ComplexOrder MatrixOrder
+
+set_option maxHeartbeats 4000000 in
+/-- Positivity of the true two-column Gram detects both polarizations.
+No real rotation of the original sample can kill the imaginary covector. -/
+theorem registered_native_polarizations
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {k : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {e : Module.Basis (Fin n) ℝ X} {C : S →L[ℝ] CriticalEmbedding.E k}
+    {D : X →L[ℝ] S →L[ℝ] CriticalEmbedding.E k}
+    {ξ : StrongDual ℝ X} {b : Fin 2 → StrongDual ℝ X} {Q : Fin 2 → S}
+    {H : Matrix (Fin n) (Fin n) ℂ}
+    (physical : NativePhysicalSampleAt j metric e C D ξ b Q H) :
+    ξ ≠ 0 ∧ ∀ r s : ℝ, r • b 0 + s • b 1 = 0 → r = 0 ∧ s = 0 := by
+  let T := nativePhysicalPair j metric e C D ξ b Q
+  let A := fun (i : Fin n) (w : StrongDual ℝ X) =>
+    e.coord i (contractionKernelCovectorEval (j (Q 0)) w)
+  let B := fun (i : Fin n) (w : StrongDual ℝ X) =>
+    ξ (contractionKernelCovectorEval (j (metricRowRightInverse metric C (D (e i) (Q 0)))) w)
+  have first (i : Fin n) : T.1 i 0 = ⟨A i (b 0), A i (b 1)⟩ := by
+    simp only [T,nativePhysicalPair,openedRightTable,physicalRightColumns,
+      Fintype.linearCombination_apply_single,one_smul] <;> rfl
+  have second (i : Fin n) : T.2 i 0 = ⟨B i (b 0), B i (b 1)⟩ := by
+    simp only [T,nativePhysicalPair,openedRightTable,physicalRightColumns,
+      Fintype.linearCombination_apply_single,one_smul] <;> rfl
+  have obstruction (h : ∀ i, A i (b 0) * B i (b 1) = A i (b 1) * B i (b 0)) : False := by
+    have gram : (phaseRowGram T.1 T.2).PosDef := physical.2.2.2.2.2.2.1
+    apply (gram.diag_pos (i:=0)).ne'
+    unfold phaseRowGram
+    rw [Matrix.smul_apply,Matrix.sub_apply,Matrix.mul_apply,Matrix.mul_apply]
+    suffices (∑ i, T.1.conjTranspose 0 i * T.2 i 0) =
+        (∑ i, T.2.conjTranspose 0 i * T.1 i 0) by rw [this,sub_self,smul_zero]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    rw [Matrix.conjTranspose_apply,Matrix.conjTranspose_apply,first,second]
+    apply Complex.ext
+    · simp [Complex.mul_re] <;> ring
+    · simp [Complex.mul_im] <;> linarith [h i]
+  constructor
+  · intro zero
+    apply obstruction
+    intro i
+    simp [B,zero]
+  intro r s lin
+  have pair (i : Fin n) :
+      r * A i (b 0) + s * A i (b 1) = 0 ∧ r * B i (b 0) + s * B i (b 1) = 0 := by
+    have a := congrArg (A i) lin
+    have g := congrArg (B i) lin
+    constructor
+    · simpa only [A,map_add,map_smul,map_zero,smul_eq_mul] using a
+    · simpa only [B,map_add,map_smul,map_zero,smul_eq_mul] using g
+  constructor
+  · by_contra nr
+    apply obstruction
+    intro i
+    apply mul_left_cancel₀ nr
+    linear_combination B i (b 1) * (pair i).1 - A i (b 1) * (pair i).2
+  · by_contra ns
+    apply obstruction
+    intro i
+    apply mul_left_cancel₀ ns
+    linear_combination A i (b 0) * (pair i).2 - B i (b 0) * (pair i).1
+
+#print axioms registered_native_polarizations
+end PolarizationCheck
+
+theorem OriginalSpatialSiteRoom.registered_polarization_direction {q : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {L H₀ : Type*} [Fintype L] {site : MixedPhysicalSite Key L n M} {i : L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : H₀ → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H₀ → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=q) site i tensor met laws body r x)
+    (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X) (hz : z ∈ R.active) :
+    let field := R.packet.original j
+    let p := (z,field.offset z + R.packet.samplingRadius • (R.packet.key j θ).val)
+    ∃ u : X, 0 < |(field.frequency p u)^2 * field.angular.right p 1 u| := by
+  intro field p
+  have live : p ∈ field.angular.guard := R.packet.phasePoint_mem j θ z (R.subset hz)
+  obtain ⟨nz,ind⟩ := registered_native_polarizations (field.angular.physical p live)
+  let ξ := field.frequency p
+  let b := field.angular.right p 1
+  have nb : b ≠ 0 := by
+    intro h
+    exact one_ne_zero (ind 0 1 (by rw [zero_smul,zero_add,one_smul]; exact h)).2
+  have pick (f : StrongDual ℝ X) (nf : f ≠ 0) : ∃ a, f a ≠ 0 := by
+    by_contra! all
+    exact nf (ContinuousLinearMap.ext fun a => all a)
+  obtain ⟨a,ha⟩ := pick ξ nz
+  obtain ⟨c,hc⟩ := pick b nb
+  have joint : ∃ u, ξ u ≠ 0 ∧ b u ≠ 0 := by
+    by_cases k : b a = 0
+    · by_cases l : ξ c = 0
+      · exact ⟨a+c,by rw [map_add,l,add_zero]; exact ha,by rw [map_add,k,zero_add]; exact hc⟩
+      exact ⟨c,l,hc⟩
+    exact ⟨a,ha,k⟩
+  obtain ⟨u,fu,bu⟩ := joint
+  exact ⟨u,abs_pos.mpr (mul_ne_zero (pow_ne_zero 2 fu) bu)⟩
+
+#print axioms OriginalSpatialSiteRoom.registered_polarization_direction
+
 end PaidSlowSource
 
 end RadialGaussianSource
