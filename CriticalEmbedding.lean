@@ -47740,40 +47740,6 @@ theorem ReachedGaussianPartition.registered_signed_live_row
   exact mul_le_mul_of_nonneg_right (E₀.registered_feedback_count R par count w bumps sheets step d spacing point)
     (mul_nonneg (mul_nonneg (norm_nonneg _) (sq_nonneg _)) (Finset.sum_nonneg fun m _ => nn m))
 
-/-- The exact scale remaining after the paid node loss and the live
-count are both charged. The velocity loses one power of the width. -/
-theorem registered_signed_live_scale (stage : ℕ) {h x : ℝ} (hp : 0 < h)
-    (K C : ℝ) :
-    let d := Real.sqrt (h^x)
-    let nodes := C * h^(-(blockExponent stage/1024))
-    let bill := d^2 * (K * h^(-(blockExponent stage/4096)))
-    nodes * bill = C*K*h^(x-5*blockExponent stage/4096) ∧
-      nodes * (bill/d) = C*K*h^(x/2-5*blockExponent stage/4096) := by
-  intro d nodes bill
-  have dd : d^2 = h^x := Real.sq_sqrt (Real.rpow_pos_of_pos hp _).le
-  have pos : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
-  have width : d = h^(x/2) := by
-    dsimp only [d]
-    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,show x * (1/2:ℝ) = x/2 by ring]
-  have factors (a : ℝ) :
-      nodes * (h^a * (K * h^(-(blockExponent stage/4096)))) =
-        C*K*h^(a-5*blockExponent stage/4096) := by
-    rw [show a-5*blockExponent stage/4096 =
-      -(blockExponent stage/1024)+a+(-(blockExponent stage/4096)) by ring,
-      Real.rpow_add hp,Real.rpow_add hp]
-    dsimp only [nodes]
-    ring
-  constructor
-  · dsimp only [bill]
-    rw [dd]
-    exact factors x
-  · have ratio : bill / d = h^(x/2) * (K * h^(-(blockExponent stage/4096))) := by
-      rw [← width]
-      dsimp only [bill]
-      field_simp [pos.ne'] <;> ring
-    rw [ratio]
-    exact factors (x/2)
-
 #print axioms ReachedGaussianPartition.registered_signed_live_row
 #print axioms registered_signed_live_scale
 
@@ -50315,92 +50281,6 @@ variable {I : Type*} [Fintype I]
 #print axioms registered_neumann_density_step
 #print axioms registered_neumann_residual
 #print axioms registered_neumann_depth
-
-/-- Differentiate the mass, keeping the preceding nodes fixed. For each
-receiving sheet the only variable is its center. There is no division
-by the moving strength, even at the highest retained derivative. -/
-theorem registered_neumann_mass_jet {n : ℕ} (q J t : ℕ)
-    (d w : {s : ℝ // 0 < s}) (narrow : (d:ℝ) ≤ w)
-    (B : I → ℝ) (floor : ∀ i, 0 < B i)
-    (center : I → E n) (field : I → ℕ → I → E n → ℝ) (v : I → ℝ)
-    (i : I) (O : Set (E n)) (op : IsOpen O) (fees : Fin (q+1) → ℝ) :
-    let a := (d:ℝ)^2
-    let density := fun j m k => field j m k (center k)
-    let R := fun k j => a * registeredSignedResponse q d density k j
-    let term := fun k : ℕ => ((registeredNeumannRow B R)^k) v
-    let read := fun (m : Fin (q+1)) (z : E n) => ∑ j, term t j * field j m.val i z
-    let mass := fun z => a * ∑ m : Fin (q+1), (d:ℝ)^m.val * read m z
-    term (t+1) i * B i = mass (center i) ∧
-      ((∀ m : Fin (q+1), ForcingJet J w O O (fun z => (w:ℝ)^m.val * read m z) (fees m)) →
-       ForcingJet J w O O mass (a * ∑ m, fees m)) := by
-  intro a density R term read mass
-  constructor
-  · have eq : term (t+1) i = mass (center i) / B i :=
-      registered_neumann_density_step q d a density B v t i
-    exact (eq_div_iff (floor i).ne').mp eq
-  intro paid
-  let f := fun (m : Fin (q+1)) (z : E n) => (d:ℝ)^m.val * read m z
-  have each (m : Fin (q+1)) : ForcingJet J w O O (f m) (fees m) := by
-    let c := ((d:ℝ)/(w:ℝ))^m.val
-    have nn : 0 ≤ c := pow_nonneg (div_nonneg d.property.le w.property.le) _
-    have le : c ≤ 1 := pow_le_one₀ (div_nonneg d.property.le w.property.le) ((div_le_one w.property).mpr narrow)
-    have sm := ForcingJet.scale op (Subset.rfl : O ⊆ O) c (paid m)
-    rw [abs_of_nonneg nn] at sm
-    refine ForcingJet.congr op Subset.rfl
-      (sm.increase (mul_le_of_le_one_left (paid m).budget.2.1 le)) ?_
-    intro z _
-    change (d:ℝ)^m.val * read m z = ((d:ℝ)/(w:ℝ))^m.val * ((w:ℝ)^m.val * read m z)
-    rw [div_pow,← mul_assoc,div_mul_cancel₀ _ (pow_ne_zero _ w.property.ne')]
-  have total := ForcingJet.sum op (Subset.rfl : O ⊆ O) Finset.univ f fees (fun m _ => each m)
-  have paidMass := ForcingJet.scale op (Subset.rfl : O ⊆ O) a total
-  rw [abs_of_nonneg (show 0 ≤ a from sq_nonneg _)] at paidMass
-  exact paidMass
-
-/-- Purchase a decaying row bound for the normalized upgrade before
-choosing the amplitude. The loss in the live count and the node bill
-is charged at the original two exponents. -/
-theorem registered_live_contraction_cap (stage : ℕ) (C K : ℝ)
-    (cn : 0 ≤ C) (kn : 0 ≤ K) :
-    ∃ cap : {s : ℝ // 0 < s}, ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ (cap:ℝ) →
-    let e := blockExponent stage
-    let η := h^(e/2)
-    0 < η ∧ η < 1/2 ∧
-    ∀ x : ℝ, e ≤ x → ∀ (B read price : ℝ), 1/2 ≤ B →
-      read * price ≤ K * h^(-(e/4096)) →
-      C * h^(-(e/1024)) * (read * (Real.sqrt (h^x))^2 * price) ≤ η * B := by
-  let e := blockExponent stage
-  have ep : 0 < e := blockExponent_pos _
-  let A := max 4 (2*C*K)
-  have hA : 0 ≤ A := le_trans (by norm_num : (0:ℝ) ≤ 4) (le_max_left _ _)
-  have buy := fixedSourceThreshold_spec hA (show 0 < e/4 by positivity) zero_lt_one
-  refine ⟨⟨fixedSourceThreshold A (e/4) 1,buy.1⟩,?_⟩
-  intro h hp small entered exponent η
-  have charge : A * h^(e/4) ≤ 1 := by
-    simpa only [one_mul,pow_one,mul_comm] using buy.2.2 h 1 hp entered zero_lt_one le_rfl 1 le_rfl A hA le_rfl
-  have pos : 0 < η := Real.rpow_pos_of_pos hp _
-  have quarter : 4 * h^(e/4) ≤ 1 :=
-    (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg hp.le _)).trans charge
-  have fee : 2*C*K * h^(e/4) ≤ 1 :=
-    (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)).trans charge
-  have shrink : η ≤ h^(e/4) := Real.rpow_le_rpow_of_exponent_ge hp small
-    (show e/4 ≤ e/2 by linarith)
-  refine ⟨pos,by linarith,?_⟩
-  intro x ex B read price floor cost
-  change e ≤ x at ex
-  calc
-    _ = C * h^(-(e/1024)) * ((Real.sqrt (h^x))^2 * (read*price)) := by
-      change C * h^(-(e/1024)) * _ = _
-      ring
-    _ ≤ C * h^(-(e/1024)) * ((Real.sqrt (h^x))^2 * (K*h^(-(e/4096)))) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left cost (sq_nonneg _)) (by positivity)
-    _ = C*K*h^(x-5*e/4096) := (registered_signed_live_scale (x:=x) stage hp K C).1
-    _ ≤ C*K*h^(e/2+e/4) := mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [ep,ex])) (mul_nonneg cn kn)
-    _ = η * (C*K*h^(e/4)) := by
-      change _ = h^(e/2) * _
-      rw [Real.rpow_add hp]
-      ring
-    _ ≤ η * B := mul_le_mul_of_nonneg_left (by linarith only [fee,floor]) pos.le
 
 #print axioms registered_neumann_mass_jet
 #print axioms registered_live_contraction_cap
