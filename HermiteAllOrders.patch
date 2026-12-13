@@ -1,0 +1,365 @@
+diff --git a/CriticalEmbedding/Feedback/FineAngularCells.lean b/CriticalEmbedding/Feedback/FineAngularCells.lean
+index 8253d5526cbc377f6973f9f4bc614436a7e6ac8d..d445789318930ab3fabf210a7c80fd48d4383ea9 100644
+--- a/CriticalEmbedding/Feedback/FineAngularCells.lean
++++ b/CriticalEmbedding/Feedback/FineAngularCells.lean
+@@ -269,7 +269,7 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
+ Only the geometric overlap enters the price. Each point in the scaled
+ support has a contributing cell, even if different cells used different
+ representatives when they entered the spectrum. -/
+-theorem registered_fine_fiber_row
++theorem registered_fine_fiber_row_at
+     {L Cut : Type*} [Fintype L] [DecidableEq L] [Fintype Cut] [DecidableEq Cut]
+     {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {phase : (ℕ⊕ℕ) → M → ℝ} {wave : (ℕ⊕ℕ) → ℝ}
+     {W : MixedPhysicalWeight (ℕ⊕ℕ) n M}
+@@ -283,7 +283,7 @@ theorem registered_fine_fiber_row
+     (origins : L → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+     (distinct : Function.Injective (fun c => (G.origin c,idx c)))
+     (live : Cut → Prop) (slot : Fin W.weight.count) (o : L) (c : X) (ξ : StrongDual ℝ X)
+-    (J : ℕ) (err v : Pos) (count price : ℝ) (np : 0 ≤ price) :
++    (J S₁ : ℕ) (err v : Pos) (count price : ℝ) (np : 0 ≤ price) :
+     let D := {q : Cut // live q}
+     let ob := site.chart o
+     let actual := site.withMaterialPhases phase wave
+@@ -296,7 +296,7 @@ theorem registered_fine_fiber_row
+     (∀ q : D,
+       let f := registeredFineSlotVelocity W slot (actual.phase o) (actual.wavelength o)
+         ob (U q) (V q) (each q).2.1.1
+-      ∀ k : ℕ, k+1 ≤ J →
++      ∀ k : ℕ, k+1 ≤ S₁ →
+         ForcingJet k v ob.target ob.target (fun z => (f z).1) price ∧
+         ForcingJet k v ob.target ob.target (fun z => (f z).2) price) →
+     let F := ∑ q : D, U q
+@@ -311,7 +311,7 @@ theorem registered_fine_fiber_row
+       (tsupport (G.partition q.val)).Nonempty ∧
+       site.chart (G.origin q.val) x ∈ closedBall
+         (nativeGridCenter (origins (G.origin q.val)) mesh (idx q.val)) (materialGridRadius n mesh)) ∧
+-    ∀ k : ℕ, k+1 ≤ J →
++    ∀ k : ℕ, k+1 ≤ S₁ →
+       ForcingJet k v ob.target ob.target (fun z => (g z).1) bill ∧
+       ForcingJet k v ob.target ob.target (fun z => (g z).2) bill := by
+   intro D ob actual guard U V each rows F H a F₁ H₁ sf₁ re im g bill
+@@ -366,6 +366,57 @@ theorem registered_fine_fiber_row
+     ob F H sf sh a F₁ H₁ sf₁ re im (N:=k) (v:=v) (Z:=ob.target) ob.open_target Subset.rfl
+     (sum.1.increase paid) (sum.2.increase paid)
+ 
++#print axioms registered_fine_fiber_row_at
++
++theorem registered_fine_fiber_row
++    {L Cut : Type*} [Fintype L] [DecidableEq L] [Fintype Cut] [DecidableEq Cut]
++    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {phase : (ℕ⊕ℕ) → M → ℝ} {wave : (ℕ⊕ℕ) → ℝ}
++    {W : MixedPhysicalWeight (ℕ⊕ℕ) n M}
++    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) W W W 0 Cut)
++    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) W)
++    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave G cover)
++    {C₀ β η : ℝ} {rate : ℝ≥0} (amount : cover.countRate = rate)
++    (loss : (cover.loss:ℝ) = C₀*(β+η))
++    (ticket : ∀ q : ℕ, (q:ℝ) ≤ registeredClosedMultiplicity n (Fintype.card L)*8*
++      (rate:ℝ)*site.amplitude^(-(C₀*(β+η))) → (q:ℝ) ≤ site.amplitude^(-(4*C₀*(β+η))))
++    (origins : L → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
++    (distinct : Function.Injective (fun c => (G.origin c,idx c)))
++    (live : Cut → Prop) (slot : Fin W.weight.count) (o : L) (c : X) (ξ : StrongDual ℝ X)
++    (J : ℕ) (err v : Pos) (count price : ℝ) (np : 0 ≤ price) :
++    let D := {q : Cut // live q}
++    let ob := site.chart o
++    let actual := site.withMaterialPhases phase wave
++    ∀ (guard : D → Set X) (U V : D → M → Y),
++    ∀ (each : ∀ q : D, (tsupport (G.partition q.val)).Nonempty ∧
++      RegisteredFineContribution site o (G.origin q.val)
++        (nativeGridCenter (origins (G.origin q.val)) mesh (idx q.val)) (materialGridRadius n mesh)
++        J err count v c ξ (guard q) (U q) (V q) ∧
++      ∃ p : registeredFineSlotsUsed G, p.val.1 = q.val),
++    (∀ q : D,
++      let f := registeredFineSlotVelocity W slot (actual.phase o) (actual.wavelength o)
++        ob (U q) (V q) (each q).2.1.1
++      ∀ k : ℕ, k+1 ≤ J →
++        ForcingJet k v ob.target ob.target (fun z => (f z).1) price ∧
++        ForcingJet k v ob.target ob.target (fun z => (f z).2) price) →
++    let F := ∑ q : D, U q
++    let H := ∑ q : D, V q
++    ∀ (a : ℝ) (F₁ H₁ : M → Y) (sf₁ : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁),
++    F₁ = a • F → H₁ = a • H →
++    let g := registeredFineSlotVelocity W slot (actual.phase o) (actual.wavelength o) ob F₁ H₁ sf₁
++    let bill := |a|*(registeredClosedMultiplicity n (Fintype.card L)*price)
++    tsupport F₁ ∪ tsupport H₁ ⊆ ob.symm '' CenteredGaussianMenu.sourceInterior site o ∧
++    (∀ x ∈ tsupport F₁ ∪ tsupport H₁, ∃ q : D,
++      x ∈ tsupport (U q) ∪ tsupport (V q) ∧
++      (tsupport (G.partition q.val)).Nonempty ∧
++      site.chart (G.origin q.val) x ∈ closedBall
++        (nativeGridCenter (origins (G.origin q.val)) mesh (idx q.val)) (materialGridRadius n mesh)) ∧
++    ∀ k : ℕ, k+1 ≤ J →
++      ForcingJet k v ob.target ob.target (fun z => (g z).1) bill ∧
++      ForcingJet k v ob.target ob.target (fun z => (g z).2) bill :=
++  registered_fine_fiber_row_at (site:=site) (phase:=phase) (wave:=wave)
++    G cover rooms (C₀:=C₀) (β:=β) (η:=η) amount loss ticket origins mesh idx distinct live
++    slot o c ξ J J err v count price np
++
+ #print axioms registered_fine_fiber_row
+ 
+ end RegisteredFineFiberRow
+@@ -721,7 +772,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_cells [DecidableEq L]
+             J err count v c ξ (guard q) (U q) (V q) ∧
+           (rooms i.val).RegisteredFineVisits a θ c v L₀ source (guard q) (U q) (V q) ∧
+           guard q ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
+-          RegisteredFineSharpClock ob J d₀ carrier (U q) (V q) (guard q) (positionPrice*h₀^(-par.η))
++          RegisteredFineSharpClock ob (J+registeredFineMoments par) d₀ carrier (U q) (V q) (guard q) (positionPrice*h₀^(-par.η))
+     ∀ i l j, ∃ F H : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ H ∧
+       receipt i l ((atoms i l).point j) F H := by
+   classical
+@@ -757,7 +808,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_cells [DecidableEq L]
+           J err count v c ξ T F H ∧
+         (rooms i.val).RegisteredFineVisits a θ c v L₀ source T F H ∧
+         T ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
+-        RegisteredFineSharpClock ob J d₀ carrier F H T (positionPrice*h₀^(-par.η)) := by
++        RegisteredFineSharpClock ob (J+registeredFineMoments par) d₀ carrier F H T (positionPrice*h₀^(-par.η)) := by
+     obtain ⟨k,_,p,atQ,atSlot⟩ := q.property
+     let node : Node := ⟨i,loc,k⟩
+     have occurs : ∃ a, mixedGridCell G.labels a = q.val ∧
+diff --git a/CriticalEmbedding/Feedback/FineFlight.lean b/CriticalEmbedding/Feedback/FineFlight.lean
+index cd0f166aeb60cddfb3ff8e8856796d1c1b3ea92f..3c7a12f6b45d3046464d5dab9bc90aa9f2e87860 100644
+--- a/CriticalEmbedding/Feedback/FineFlight.lean
++++ b/CriticalEmbedding/Feedback/FineFlight.lean
+@@ -462,7 +462,7 @@ abbrev OriginalTerminalTemplates.registeredFineGridFieldsWith [DecidableEq L]
+         tsupport guard ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
+         RegisteredFineSlowMotion ob J d₀ carrier (∑ p ∈ I, U p) (∑ p ∈ I, V p)
+           (tsupport guard) h₀ (h₀^(-(4*C₀*(par.β+par.η)))) ∧
+-        RegisteredFineSharpClock ob J d₀ carrier (∑ p ∈ I, U p) (∑ p ∈ I, V p)
++        RegisteredFineSharpClock ob (J+N) d₀ carrier (∑ p ∈ I, U p) (∑ p ∈ I, V p)
+           (tsupport guard) (positionPrice*h₀^(-par.η)) ∧
+         ∃ speed : ℝ, RegisteredFineGridMotion site (owner i.val) J d₀ fineWidth
+           (∑ p ∈ I, U p) (∑ p ∈ I, V p) (h₀^(-(4*C₀*(par.β+par.η)))) speed
+@@ -566,16 +566,17 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_fine_grid_positi
+   have nt : 0 ≤ transport := zero_le_one.trans (registered_fine_grid_transport_one geometry J)
+   obtain ⟨capSpeed,speedPaid⟩ := budget.fine_velocity_pair (M:=M)
+     fee solution nf ns initial start positionPrice npos transport nt
+-  let slowPrice := registeredFineSlowLiftPrice j₀ qFrame J cG G₀ Cχ freq Bβ B₁ invoice
++  let full := J+N
++  let slowPrice := registeredFineSlowLiftPrice j₀ qFrame full cG G₀ Cχ freq Bβ B₁ invoice
+   have slowNN : 0 ≤ slowPrice := abs_nonneg _
+-  obtain ⟨capSlow,slowPaid⟩ := budget.fine_slow_velocity (M:=M)
+-    fee solution nf ns initial start slowPrice freq slowNN high
++  let unit₁ := registeredFineValues fee 1 par.η gain initial
++  let base₁ := ∑ p : Fin (L₀+1), solution p*unit₁ p.val
++  let K₁ := (1+(2:ℝ)^full*(2*freq))*(slowPrice*base₁)
++  have sharpGate := budget.fine_sharp_count K₁
++  let capSlow : Pos := ⟨fixedSourceThreshold |K₁| ((3:ℝ)/160) 1,sharpGate.1⟩
+   let limit : Pos := ⟨min (stressLimit:ℝ) (min (capSpeed:ℝ) (capSlow:ℝ)),
+     lt_min stressLimit.property (lt_min capSpeed.property capSlow.property)⟩
+   have belowStress : (limit:ℝ) ≤ stressLimit := min_le_left _ _
+-  let unit₁ := registeredFineValues fee 1 par.η gain initial
+-  let base₁ := ∑ p : Fin (L₀+1), solution p*unit₁ p.val
+-  let K₁ := (1+(2:ℝ)^J*(2*freq))*(slowPrice*base₁)
+   let quoted := max positionPrice K₁
+   have quotedNN : 0 ≤ quoted := npos.trans (le_max_left _ _)
+   refine ⟨limit,fee,solution,quoted,nf,ns,quotedNN,
+@@ -680,27 +681,36 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_fine_grid_positi
+   have ownerAtlas : ob ∈ maximalAtlas IM ∞ M :=
+     nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val))
+       (site.center (owner i.val)) site.scale
++  have visits (p : Fin (L₀+1)) : full ≤ grade p.val :=
++    (registered_fine_visit_order slots N J L₀ p).1
++  have fullOrder : full+1 ≤ need+1 :=
++    (Nat.succ_le_succ (visits 0)).trans ((grades 0).trans (Nat.le_succ need))
+   have envelopes (p : Fin (L₀+1)) :=
+     registered_fine_slow_fields (site:=site) (o:=owner i.val)
+-      (J:=J) (d₀:=d₀) (h₀:=h₀) (η:=par.η)
++      (J:=full) (d₀:=d₀) (h₀:=h₀) (η:=par.η)
+       N₁ j₀ met c (P.inDomain room) (rooms i.val).tensor_eq (congrFun (rooms i.val).metric_eq c)
+-      geo (U₀:=U₀) isOpen_ball inside sample dom (inside.trans inter_subset_left) order
++      geo (U₀:=U₀) isOpen_ball inside sample dom (inside.trans inter_subset_left) fullOrder
+       fits close (close.trans sized) fit cg hg rows (field.angular.right addr) ξ rightPaid frequency
+-      A B a b χ grade solution vals p (profileOrder.2.1 p.val).1
++      A B a b χ grade solution vals p (visits p)
+       (cut p.val (grade p.val) (grades p.val)).2
+       (profiles p) (U p.val) (V p.val) (reps p.val)
+-  have slowMotion := slowPaid h₀ site.positive site.small slowEntry ob ownerAtlas U V d₀
+-    (close.trans sized) c ξ frequency (O:=U₀) (guard:=tsupport guard) isOpen_ball
+-    heldGuard (inside.trans inter_subset_right) envelopes
+   obtain ⟨speed,speedNN,speedCount,uJet,vJet⟩ :=
+     speedPaid h₀ site.positive site.small speedEntry ob U V d₀ (fun p => (jets p).2.2)
+   have heldOwner : ob.symm '' tsupport (χ L₀) ⊆ site.window (owner i.val) := by
+     rintro _ ⟨y,hy,rfl⟩
+     exact (interior_subset (interior (held L₀ hy))).2
+-  have sharp := registered_fine_slow_velocity_sharp (M:=M) (J:=J) (ℓ:=L₀) par
++  have sharp := registered_fine_slow_velocity_sharp (M:=M) (J:=full) (ℓ:=L₀) par
+     fee solution nf ns initial start slowPrice freq slowNN h₀ site.positive site.small
+     ob ownerAtlas U V d₀ (close.trans sized) c ξ frequency (O:=U₀)
+     isOpen_ball (inside.trans inter_subset_right) envelopes
++  have sharpPaid := sharpGate.2 h₀ site.positive slowEntry
++  have slowMotion : RegisteredFineSlowMotion ob J d₀ carrier
++      (∑ p ∈ Finset.range (L₀+1), U p) (∑ p ∈ Finset.range (L₀+1), V p)
++      (tsupport guard) h₀ (h₀^(-(4*C₀*(par.β+par.η)))) := by
++    refine ⟨U₀,K₁*h₀^(-par.η),isOpen_ball,heldGuard,inside.trans inter_subset_right,
++      sharp.2.1,sharpPaid,?_⟩
++    intro W tab l u₁ v₁ B₂ opened sub eq k hk
++    exact sharp.2.2 tab l u₁ v₁ opened sub eq k (hk.trans (Nat.le_add_right J N))
+   have sharpLe : K₁*h₀^(-par.η) ≤ quoted*h₀^(-par.η) :=
+     mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg site.positive.le _)
+   refine ⟨?_,heldGuard.trans home,slowMotion,?_,speed,?_⟩
+diff --git a/CriticalEmbedding/Feedback/FineSlowJets.lean b/CriticalEmbedding/Feedback/FineSlowJets.lean
+index e308669c2004f4f1fc9b305bb6f1f8ce50c8b940..ab922027e4c1613871381baae09f53a07685e7fc 100644
+--- a/CriticalEmbedding/Feedback/FineSlowJets.lean
++++ b/CriticalEmbedding/Feedback/FineSlowJets.lean
+@@ -1620,6 +1620,163 @@ theorem registered_fine_slow_velocity_sharp
+ 
+ #print axioms registered_fine_slow_velocity_sharp
+ 
++/-- The old threshold also works when the sharper quote is installed as
++the actual price. The count is paid only once, together with one loss. -/
++theorem RegisteredHermiteBudget.fine_sharp_count
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids 7 J ℓ par d power a material degree)
++    (K : ℝ) :
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d)
++      (fun _ => power)) : ℝ)
++    let cap := fixedSourceThreshold |K| ((3:ℝ)/160) 1
++    0 < cap ∧ ∀ h : ℝ, 0 < h → h ≤ cap →
++      K*h^(-par.η)*h^(-(4*C*(par.β+par.η))) ≤ h^(-(1:ℝ)/40) := by
++  intro C cap
++  have cut := fixedSourceThreshold_spec (abs_nonneg K) (by norm_num : (0:ℝ) < 3/160) one_pos
++  refine ⟨cut.1,?_⟩
++  intro h hp entered
++  have small : h ≤ 1 := entered.trans cut.2.1.le
++  have count : h^(-par.η)*h^(-(4*C*(par.β+par.η))) ≤ h^(-(1:ℝ)/160) := by
++    have bill := paid.product (fun _ => 1) (fun _ => 0) h 1 1 hp small zero_le_one
++      (fun _ => le_rfl) (fun _ => Nat.zero_le _) (by
++        intro _ b
++        simp only [one_pow,one_mul]
++        rw [← Real.rpow_zero h]
++        exact Real.rpow_le_rpow_of_exponent_ge hp small
++          (neg_nonpos.mpr (mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le))) (by omega)
++    simpa only [one_pow,Finset.prod_const_one,one_mul,pow_one] using bill
++  have discount : |K|*h^((3:ℝ)/160) ≤ 1 := by
++    simpa only [one_mul,mul_one,pow_one,mul_comm] using
++      cut.2.2 h 1 hp entered one_pos le_rfl 1 le_rfl |K| (abs_nonneg _) le_rfl
++  rw [mul_assoc]
++  calc
++    _ ≤ |K|*h^(-(1:ℝ)/160) :=
++      mul_le_mul (le_abs_self K) count
++        (mul_nonneg (Real.rpow_nonneg hp.le _) (Real.rpow_nonneg hp.le _)) (abs_nonneg _)
++    _ = |K|*h^((3:ℝ)/160)*h^(-(1:ℝ)/40) := by
++      rw [mul_assoc,← Real.rpow_add hp,
++        show (3:ℝ)/160 + -(1:ℝ)/40 = -(1:ℝ)/160 by norm_num]
++    _ ≤ _ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) discount
++
++#print axioms RegisteredHermiteBudget.fine_sharp_count
++
++/-- Every actual visit has a successor rectangle. Only the terminal
++remainder needs the output order without the extra moments. -/
++theorem registered_fine_visit_order (ids : ℕ → ℕ → Finset (ℕ × ℕ))
++    (N J ℓ : ℕ) (p : Fin (ℓ+1)) :
++    let extra := registeredPrimarySectionSlots ids
++    let grade := fun i => registeredPrimaryOrder ids extra N J (ℓ+1-i)
++    let need := registeredPrimaryOrder ids extra N J (ℓ+1+1)
++    J+N ≤ grade p.val ∧ grade p.val+1 ≤ need := by
++  intro extra grade need
++  have all := (registered_primary_profile_orders ids N J (ℓ+1)).2.1
++  have step : grade (p.val+1)+N ≤ grade p.val :=
++    ((registered_primary_orders ids extra N J (ℓ+1)).2.2 p.val p.isLt).2.2.1
++  exact ⟨(Nat.add_le_add_right (all (p.val+1)).1 N).trans step,(all p.val).2⟩
++
++#print axioms registered_fine_visit_order
++
++/-- The first rectangle sees the whole chain of radial losses. -/
++theorem registered_fine_reserve_depth (ids : ℕ → ℕ → Finset (ℕ × ℕ))
++    (J ℓ : ℕ) : J + 7*ℓ ≤ registeredPrimaryReserve ids 7 J ℓ := by
++  let extra := registeredPrimarySectionSlots ids
++  let grade := fun i => registeredPrimaryOrder ids extra 7 J i
++  have high (i : ℕ) : J+7*i ≤ grade i := by
++    induction i with
++    | zero => simp [grade,registeredPrimaryOrder]
++    | succ i ih =>
++      have step := ((registered_primary_orders ids extra 7 J (i+1)).2.2 0
++        (Nat.succ_pos i)).2.2.1
++      have add : grade i + 7 ≤ grade (i+1) := by
++        simpa only [grade,Nat.sub_zero,Nat.add_sub_cancel] using step
++      omega
++  let rect := registeredPrimaryRectangles ids 7 J ℓ
++  have mem : (grade ℓ,grade ℓ+1) ∈ rect 0 :=
++    Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++  have fst : grade ℓ ≤ (rect 0).sup Prod.fst := Finset.le_sup (f:=Prod.fst) mem
++  exact (high ℓ).trans (fst.trans (Finset.single_le_sum
++    (f:=fun i => (rect i).sup Prod.fst) (fun _ _ => Nat.zero_le _) (Finset.mem_univ 0)))
++
++#print axioms registered_fine_reserve_depth
++
++/-- The early radial reserve and the later Gaussian moment count use
++the same positive beta. In particular every source order is funded. -/
++theorem RegisteredHermiteBudget.fine_depth_paid
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids 7 J ℓ par d power a material degree) :
++    let K := registeredPrimaryReserve ids 7 J ℓ
++    let N := registeredFineMoments par
++    J + 7*ℓ ≤ K ∧ K < N ∧ J+7*ℓ+1 ≤ N := by
++  intro K N
++  have reserve : (K:ℝ)*par.β < par.η := paid.2.2.2.2.1
++  have margin : par.η ≤ physicalFeedbackMargin k/4 :=
++    (le_add_of_nonneg_right (mul_nonneg
++      (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (Nat.cast_nonneg n)) par.beta_pos.le)).trans
++        par.determinant_loss
++  have gain : par.η ≤ 7*(blockExponent k/5120) := by
++    unfold physicalFeedbackMargin at margin
++    linarith only [margin,blockExponent_pos k]
++  have actual : (K:ℝ)*par.β < (N:ℝ)*par.β :=
++    (reserve.trans_le gain).trans (registered_fine_moments par)
++  have late : K < N := Nat.cast_lt.mp (lt_of_mul_lt_mul_right actual par.beta_pos.le)
++  have first : J+7*ℓ ≤ K := registered_fine_reserve_depth ids J ℓ
++  exact ⟨first,late,Nat.succ_le_of_lt (first.trans_lt late)⟩
++
++#print axioms RegisteredHermiteBudget.fine_depth_paid
++
++/-- The first source attains the uniform order. The final unit is the
++derivative used to read a velocity. -/
++theorem registered_fine_sharp_order_eq (grade depth : ℕ) :
++    quarticFeedbackSourceOrder grade depth 0 = quarticFeedbackOrder grade depth ∧
++    quarticFeedbackOrder grade depth + 1 =
++      quarticFeedbackBase grade depth 0 + 3 + (depth + 1) := by
++  have first : quarticFeedbackSourceOrder grade depth 0 = quarticFeedbackOrder grade depth :=
++    (quarticFeedbackSourceOrder_values grade depth).1
++  refine ⟨first, ?_⟩
++  exact (congrArg Nat.succ first.symm).trans
++    (Nat.add_assoc (quarticFeedbackBase grade depth 0 + 3) depth 1)
++
++#print axioms registered_fine_sharp_order_eq
++
++theorem registered_fine_sharp_sources (grade depth : ℕ) :
++    ∀ i : Fin 3, quarticFeedbackSourceOrder grade depth i + 1 ≤
++      quarticFeedbackBase grade depth 0 + 3 + (depth + 1) := by
++  intro i
++  rw [← (registered_fine_sharp_order_eq grade depth).2]
++  exact Nat.succ_le_succ (quarticFeedbackSourceOrder_le grade depth i)
++
++#print axioms registered_fine_sharp_sources
++
++/-- All three source reads fit the actual visits, including the extra
++derivative to pass from a position to its velocity. -/
++theorem RegisteredHermiteBudget.fine_all_sources
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (grade depth : ℕ)
++    (paid : RegisteredHermiteBudget ids 7 (quarticFeedbackBase grade depth 0+3)
++      (2*depth+1) par d power a material degree) :
++    let J := quarticFeedbackBase grade depth 0+3
++    let N := registeredFineMoments par
++    let slots := registeredFineSlots ids
++    let extra := registeredPrimarySectionSlots slots
++    let level := fun i => registeredPrimaryOrder slots extra N J (2*depth+1+1-i)
++    let need := registeredPrimaryOrder slots extra N J (2*depth+1+1+1)
++    depth+1 ≤ N ∧ quarticFeedbackOrder grade depth+1 ≤ J+N ∧
++    (∀ i : Fin 3, quarticFeedbackSourceOrder grade depth i+1 ≤ J+N) ∧
++    ∀ p : Fin (2*depth+1+1), J+N ≤ level p.val ∧ level p.val+1 ≤ need := by
++  intro J N slots extra level need
++  have spare : J+7*(2*depth+1)+1 ≤ N := paid.fine_depth_paid.2.2
++  have gap : depth+1 ≤ N := by omega
++  have limit : quarticFeedbackOrder grade depth+1 ≤ J+N :=
++    (registered_fine_sharp_order_eq grade depth).2.le.trans (Nat.add_le_add_left gap J)
++  exact ⟨gap,limit,fun i => (Nat.succ_le_succ
++    (quarticFeedbackSourceOrder_le grade depth i)).trans limit,
++    registered_fine_visit_order slots N J (2*depth+1)⟩
++
++#print axioms RegisteredHermiteBudget.fine_all_sources
++
+ end RegisteredFineSharpVelocity
+ 
+ 
