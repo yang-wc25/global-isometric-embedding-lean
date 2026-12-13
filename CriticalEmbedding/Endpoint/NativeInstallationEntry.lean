@@ -230,6 +230,107 @@ end PhysicalPath
 section GraphInstallation
 
 set_option Elab.async false in
+/-- Reserve the margins and the common amplitude before specifying a last
+position. The whole history, including its final increment, is literal. -/
+private theorem native_installation_for_position.{uM,uPatch}
+    {n m k : ℕ} {M : Type uM} {Patch : Type uPatch}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+    (hn : 7≤n) (g : Reference.Draft.Metric n M)
+    (b : M → Eu (2*n+1)) (hb : ContMDiff (IM n) (IM (2*n+1)) ∞ b) (binj : Injective b)
+    (bimm : ∀ x, Injective (mfderiv (IM n) (IM (2*n+1)) b x)) (δ : ℝ) (δpos : 0<δ) :
+    letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distG := fun x y : M => (riemannianEDist (IM n) x y).toReal
+    let P : Eu (criticalDim n) →L[ℝ] Eu (2*n+1) := nativeInstalledHeightProjection n hn
+    ∃ cb db : ℝ, Reference.Draft.heightMargins (fun x => δ • b x) distG cb db ∧
+      ∀ a Kpre Kterm : ℝ, 0<a → 0≤Kpre → 0≤Kterm → ∃ α>0, α≤1 ∧
+      ∀ A : ℝ, 0<A → A<α → ∀ (u : M → Eu (2*n-1)) (data : Recipe M m k)
+        (bank : InitialColumns M (criticalDim n) m k) (r : Fin m → EntryScale) (σ : Fin m → ℝ)
+        (pulse r₀ term : EntryScale) (μp μ : ℝ), (r₀:ℝ)≤1 → (term:ℝ)≤r₀ → 0≤μ → μ≤A →
+        let raw : M → Eu (criticalDim n) := initialCriticalGraph hn δ u b
+        let maps : ℕ → M → Eu (criticalDim n) := historyMap (n:=n) data bank raw r σ pulse μp
+        let pre : M → Eu (criticalDim n) := maps (m+1)
+        ∀ last : M → Eu (criticalDim n),
+        let F : ℕ → M → Eu (criticalDim n) := nativeInstalledHistory (n:=n) data bank raw r σ pulse μp last
+        ∀ (e : Patch → OpenPartialHomeomorph M (Eu n)) (U : Patch → Set (Eu n)),
+        (∀ i, e i∈IsManifold.maximalAtlas (IM n) ∞ M) → (∀ i,U i⊆(e i).target) →
+        (∀ x, ∃ i, ∃ z∈U i,(e i).symm z=x) →
+        (∀ x v, |originalResidual g raw x v v|≤(1/2:ℝ)*g.inner x v v) →
+        (∀ i z, z∈U i → ∀ v : Eu n, a*‖v‖≤‖fderiv ℝ (raw ∘ ((e i).symm : Eu n → M)) z v‖) →
+        (∀ j≤m+1, ContMDiff (IM n) (IM (criticalDim n)) ∞ (maps j)) →
+        (∀ j≤m+1, ∀ x, ‖maps j x-raw x‖≤Kpre*A*(r₀:ℝ)) →
+        (∀ j≤m+1, ∀ i z, z∈U i → ‖fderiv ℝ (maps j ∘ ((e i).symm : Eu n → M)) z-
+          fderiv ℝ (raw ∘ ((e i).symm : Eu n → M)) z‖≤Kpre*A) →
+        ContMDiff (IM n) (IM (criticalDim n)) ∞ last →
+        (∀ x, ‖(last-pre) x‖≤(term:ℝ)*μ*Kterm) →
+        (∀ i z, z∈U i → ‖fderiv ℝ ((last-pre) ∘ ((e i).symm : Eu n → M)) z‖≤μ*Kterm) →
+        ∃ I : FiniteInstallationTo g (fun x => δ • b x) P last (cb/2) (db/4),
+          I.K=m+2 ∧ I.F=F ∧ I.U=(fun j => F (j+1)-F j) ∧
+          (∀ j≤m+1, I.F j=maps j) ∧ I.F (m+2)=last ∧
+          Reference.Draft.heightMargins (P ∘ last) distG (cb/2) (db/2) ∧
+          Topology.IsClosedEmbedding last := by
+  classical
+  letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro distG P
+  refine (Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) binj bimm).elim ?_
+  intro c below
+  refine below.elim ?_
+  intro d hb₀
+  have height : Reference.Draft.heightMargins (fun x => δ • b x) distG (δ*c) (δ*d) :=
+    Reference.heightMargins_scaled_isometry hb₀ δpos (LinearIsometry.id : Eu (2*n+1) →ₗᵢ[ℝ] Eu (2*n+1))
+  refine ⟨δ*c,δ*d,height,?_⟩
+  intro a Kpre Kterm ha np nt
+  let K := Kpre+Kterm
+  refine (native_installation_amplitude (m+2) a K (δ*c) (δ*d) ha (add_nonneg np nt)
+    height.1 height.2.1).elim ?_
+  intro α paid
+  have pay := paid.2.2
+  refine ⟨α,paid.1,paid.2.1,?_⟩
+  intro A hA less u data bank r σ pulse r₀ term μp μ unit width μnn slope raw maps pre last F
+    e U he target covers half floor reg val der lastReg lastVal lastDer
+  have atPre (j : ℕ) (hj : j≤m+1) : F j=maps j := by
+    dsimp only [F, nativeInstalledHistory]
+    exact if_pos hj
+  have atEnd : F (m+2)=last := by
+    dsimp only [F, nativeInstalledHistory]
+    exact if_neg (show ¬m+2≤m+1 by omega)
+  have begins : F 0=raw := nativeInstalledHistory_first (n:=n) data bank raw r σ pulse μp last
+  have rawReg : ContMDiff (IM n) (IM (criticalDim n)) ∞ raw := by
+    rw [← begins,atPre 0 (Nat.zero_le _)]; exact reg _ (Nat.zero_le _)
+  have regF (j : ℕ) (hj : j≤m+2) : ContMDiff (IM n) (IM (criticalDim n)) ∞ (F j) := by
+    by_cases old : j≤m+1
+    · rw [atPre j old]; exact reg j old
+    · rw [show j=m+2 by omega,atEnd]; exact lastReg
+  have lastPaid := terminal_prefix_combined_c1 raw pre last e he U target (reg (m+1) le_rfl) lastReg
+    Kpre Kterm A μ nt μnn slope r₀ term width (val (m+1) le_rfl) (der (m+1) le_rfl) lastVal lastDer
+  have preCost : Kpre*A≤K*A := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right nt) hA.le
+  have kn : 0≤K*A := mul_nonneg (add_nonneg np nt) hA.le
+  have vals (j : ℕ) (hj : j≤m+2) (x : M) : ‖F j x-raw x‖≤K*A := by
+    apply le_trans _ (mul_le_of_le_one_right kn unit)
+    by_cases h : j≤m+1
+    · rw [atPre j h]; exact (val j h x).trans (mul_le_mul_of_nonneg_right preCost r₀.property.le)
+    · rw [show j=m+2 by omega,atEnd]; exact lastPaid.1 x
+  have derivatives (j : ℕ) (hj : j≤m+2) :
+      ∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) (F j-raw) x‖≤(2/a)*(K*A) := by
+    apply prefix_intrinsic_difference g raw (F j) rawReg (regF j hj) e he U target covers a (K*A) ha kn half floor
+    intro i z hz
+    by_cases h : j≤m+1
+    · rw [atPre j h]; exact (der j h i z hz).trans preCost
+    · rw [show j=m+2 by omega,atEnd]; exact lastPaid.2 i z hz
+  have cert := native_finite_installation_of_prefixes g P
+    (nativeInstalledHeightProjection_contraction n hn) F (m+2) raw begins (δ*c/2) (δ*d/4) ((2/a)*(K*A)) (K*A)
+    (mul_nonneg (div_nonneg (by norm_num) ha.le) kn) regF vals (pay A hA less).1 (pay A hA less).2 derivatives
+  have projected : P ∘ raw=(fun x => δ • b x) := funext (nativeInstalledHeightProjection_initial hn δ u b)
+  rw [projected,atEnd] at cert
+  obtain ⟨I,hI,same,moves⟩ := cert
+  have retained : Reference.Draft.heightMargins (P ∘ last) distG ((δ*c)/2) ((δ*d)/2) := by
+    simpa only [Function.comp_def,show δ*c-δ*c/2=δ*c/2 by ring,show δ*d-2*(δ*d/4)=δ*d/2 by ring] using
+      I.heightMargins (cb:=δ*c) (db:=δ*d) height (by linarith only [height.1]) (by linarith only [height.2.1])
+  refine ⟨I,hI,same,moves,?_,?_,retained,
+    Reference.isClosedEmbedding_of_projected_heightMargins lastReg.continuous P retained⟩
+  · intro j hj; rw [same,atPre j hj]
+  · rw [same,atEnd]
+
+set_option Elab.async false in
 /-- Reserve the entire finite installation in the actual vertical
 height before choosing the horizontal graph or the stage scales.
 Both geometric separation clauses are retained. -/
@@ -277,62 +378,20 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
           (∀ j≤m+1, I.F j=maps j) ∧ I.F (m+2)=last ∧
           Reference.Draft.heightMargins (P ∘ last) distG (cb/2) (db/2) ∧
           Topology.IsClosedEmbedding last := by
-  classical
-  letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro distG P
-  obtain ⟨c,d,hb₀⟩ := Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) binj bimm
-  have height : Reference.Draft.heightMargins (fun x => δ • b x) distG (δ*c) (δ*d) :=
-    Reference.heightMargins_scaled_isometry hb₀ δpos (LinearIsometry.id : Eu (2*n+1) →ₗᵢ[ℝ] Eu (2*n+1))
-  refine ⟨δ*c,δ*d,height,?_⟩
+  refine (native_installation_for_position (m:=m) (k:=k) (Patch:=Patch) hn g b hb binj bimm δ δpos).elim ?_
+  intro cb second
+  refine second.elim ?_
+  intro db retained
+  refine ⟨cb,db,retained.1,?_⟩
   intro a Kpre Kterm ha np nt
-  let K := Kpre+Kterm
-  obtain ⟨α,pos,short,pay⟩ := native_installation_amplitude (m+2) a K (δ*c) (δ*d) ha (add_nonneg np nt)
-    height.1 height.2.1
-  refine ⟨α,pos,short,?_⟩
-  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat last F
-    e U he target covers half floor reg val der lastReg lastVal lastDer
-  have atPre (j : ℕ) (hj : j≤m+1) : F j=maps j := by
-    dsimp only [F, nativeInstalledHistory]
-    exact if_pos hj
-  have atEnd : F (m+2)=last := by
-    dsimp only [F, nativeInstalledHistory]
-    exact if_neg (show ¬m+2≤m+1 by omega)
-  have begins : F 0=raw := nativeInstalledHistory_first (n:=n) data bank raw r σ pulse μp last
-  have rawReg : ContMDiff (IM n) (IM (criticalDim n)) ∞ raw := by
-    rw [← begins,atPre 0 (Nat.zero_le _)]; exact reg _ (Nat.zero_le _)
-  have regF (j : ℕ) (hj : j≤m+2) : ContMDiff (IM n) (IM (criticalDim n)) ∞ (F j) := by
-    by_cases old : j≤m+1
-    · rw [atPre j old]; exact reg j old
-    · rw [show j=m+2 by omega,atEnd]; exact lastReg
-  have lastPaid := terminal_prefix_combined_c1 raw pre last e he U target (reg (m+1) le_rfl) lastReg
-    Kpre Kterm A μ nt μnn slope r₀ term width (val (m+1) le_rfl) (der (m+1) le_rfl) lastVal lastDer
-  have preCost : Kpre*A≤K*A := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right nt) hA.le
-  have kn : 0≤K*A := mul_nonneg (add_nonneg np nt) hA.le
-  have vals (j : ℕ) (hj : j≤m+2) (x : M) : ‖F j x-raw x‖≤K*A := by
-    apply le_trans _ (mul_le_of_le_one_right kn unit)
-    by_cases h : j≤m+1
-    · rw [atPre j h]; exact (val j h x).trans (mul_le_mul_of_nonneg_right preCost r₀.property.le)
-    · rw [show j=m+2 by omega,atEnd]; exact lastPaid.1 x
-  have derivatives (j : ℕ) (hj : j≤m+2) :
-      ∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) (F j-raw) x‖≤(2/a)*(K*A) := by
-    apply prefix_intrinsic_difference g raw (F j) rawReg (regF j hj) e he U target covers a (K*A) ha kn half floor
-    intro i z hz
-    by_cases h : j≤m+1
-    · rw [atPre j h]; exact (der j h i z hz).trans preCost
-    · rw [show j=m+2 by omega,atEnd]; exact lastPaid.2 i z hz
-  have cert := native_finite_installation_of_prefixes g P
-    (nativeInstalledHeightProjection_contraction n hn) F (m+2) raw begins (δ*c/2) (δ*d/4) ((2/a)*(K*A)) (K*A)
-    (mul_nonneg (div_nonneg (by norm_num) ha.le) kn) regF vals (pay A hA less).1 (pay A hA less).2 derivatives
-  have projected : P ∘ raw=(fun x => δ • b x) := funext (nativeInstalledHeightProjection_initial hn δ u b)
-  rw [projected,atEnd] at cert
-  obtain ⟨I,hI,same,moves⟩ := cert
-  have retained : Reference.Draft.heightMargins (P ∘ last) distG ((δ*c)/2) ((δ*d)/2) := by
-    simpa only [Function.comp_def,show δ*c-δ*c/2=δ*c/2 by ring,show δ*d-2*(δ*d/4)=δ*d/2 by ring] using
-      I.heightMargins (cb:=δ*c) (db:=δ*d) height (by linarith only [height.1]) (by linarith only [height.2.1])
-  refine ⟨I,hI,same,moves,?_,?_,retained,
-    Reference.isClosedEmbedding_of_projected_heightMargins lastReg.continuous P retained⟩
-  · intro j hj; rw [same,atPre j hj]
-  · rw [same,atEnd]
+  refine (retained.2 a Kpre Kterm ha np nt).elim ?_
+  intro α paid
+  have install := paid.2.2
+  refine ⟨α,paid.1,paid.2.1,?_⟩
+  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat
+  exact install A hA less u data bank r σ pulse r₀ term μp μ unit width μnn slope
+    (terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
+      (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C)
 
 variable {n m k : ℕ} {M Patch Reg Res Ax Mode Site Donor Copy : Type*}
   [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
