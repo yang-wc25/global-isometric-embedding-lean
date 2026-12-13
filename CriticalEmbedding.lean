@@ -38246,7 +38246,8 @@ theorem exists_registered_harmonic_cutoff_of_physical_gate (site : Site) (o : L)
 end RegisteredSharedGate
 
 section RegisteredGateSupports
-variable {Cell : Type*} [Fintype Cell] {baseSite : Site} {U V Z : Weight} {i : Fin 3}
+variable {Cell : Type*} [Fintype Cell] {baseSite : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
+  {U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M} {i : Fin 3}
 local notation "ModeVector" => CriticalEmbedding.E (criticalDim n)
 
 /-- Only pure slots have raw amplitudes. The modes are the actual two
@@ -69225,7 +69226,8 @@ theorem exists_registered_cross_chart_pair (grade depth : ℕ)
 section RegisteredQuadraticTotals
 open scoped Classical
 
-variable {Cut : Type*} [Fintype Cut] {W : Weight} {site : Site}
+variable {Cut : Type*} [Fintype Cut] {W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M}
+  {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
   (G : RegisteredGridSpectrum site W W W 0 Cut)
 
 local notation "oneRow" => (fun a : Fin G.count => (mixedGridLabel G.labels a).support.card ≤ 1)
@@ -77735,7 +77737,7 @@ theorem MixedPhysicalWeight.rescaledModes_occupiedLetters (U : Weight) (b : Fin 
   unfold occupiedLetters
   rw [U.rescaledModes_occupiedModes b hb B] <;> rfl
 
-variable {L : MixedPhysicalSite κ «ι» n M} {U : Weight}
+variable {L : MixedPhysicalSite κ «ι» n M} {U : MixedPhysicalWeight κ n M}
 
 /-- Keep the actual source, bodies, primary keys and the old cardinality
 proof. Even a vanishing scalar does not require moving a slot. -/
@@ -78857,7 +78859,7 @@ local notation "coarse" => (blockExponent r)
 local notation "fine" => (blockExponent r+2*(P).β)
 local notation "coarseRadius" => Real.sqrt (site.amplitude^coarse)
 
-variable {U V Z : Weight} {i : Fin 2}
+variable {U V Z : MixedPhysicalWeight κ n M} {i : Fin 2}
   (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost U V Z i.castSucc Cut)
 
 local notation "Out" => A.output
@@ -80723,7 +80725,7 @@ theorem registered_coarse_split_loss (fixed : Fin 2 → ℝ≥0) :
     (site:=site) (phase:=phase) (wave:=wave) (r:=r) (m:=m) (rawRates:=rawRates) (rawCost:=rawCost)
     (i:=t) factor (fixed t) (((t.val+1:ℕ):ℝ≥0)*(Q).primaryCount.loss) le_rfl).2.2.2.2.1
 
-variable {U V Z : Weight}
+variable {U V Z : MixedPhysicalWeight κ n M}
   (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost U V Z i.castSucc Cut)
 
 local notation "Out" => A.output
@@ -81032,9 +81034,11 @@ theorem RegisteredSplitStage.mixed_harmonic_book
       (fun a _ => by
         obtain ⟨_,sub,target,_,_,ball⟩ := geometry _ (active a)
         refine ⟨active a,?_⟩
-        rintro _ ⟨y,hy,rfl⟩
-        rw [(site.chart ((G).origin (cell a))).right_inv (target (sub hy))]
-        exact ball hy)
+        rintro z ⟨y,hy,rfl⟩
+        have chartEq := (site.chart ((G).origin (cell a))).right_inv (target (sub hy))
+        exact (congrArg (fun u => u ∈ Metric.closedBall
+          (nativeGridCenter (origin ((G).origin (cell a))) mesh (idx (cell a)))
+          (materialGridRadius n mesh)) chartEq).mpr (ball hy))
   refine ⟨par,prior,coeff,power,?_⟩
   intro k laterK N
   have below : N ≤ grade i.castSucc+2 := quarticFeedback_earlier_order m d i.castSucc k laterK
