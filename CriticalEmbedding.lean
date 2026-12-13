@@ -48299,6 +48299,189 @@ theorem registered_narrow_return_depth {stage : ℕ} (par : PhysicalFeedbackPara
 
 end ObserverNodePrices
 
+section SignedTwoHop
+
+open Metric Filter GlobalEmbedding.Paper.SymmetricSquareNorms Installation.NativeAccelerationJets
+open scoped Classical
+
+private theorem observerUnionCount {I J : Type*} [DecidableEq I]
+    (one : Finset I) (via : Finset J) (second : J → Finset I) {A : ℝ}
+    (h₁ : (one.card:ℝ) ≤ A) (h₂ : (via.card:ℝ) ≤ A)
+    (h₃ : ∀ i, ((second i).card:ℝ) ≤ A) :
+    ((one ∪ via.biUnion second).card:ℝ) ≤ A + A*A := by
+  have nn := (Nat.cast_nonneg one.card : (0:ℝ) ≤ _).trans h₁
+  have h : (one ∪ via.biUnion second).card ≤ one.card + ∑ i ∈ via, (second i).card :=
+    (Finset.card_union_le _ _).trans (Nat.add_le_add_left Finset.card_biUnion_le _)
+  have hc : ((one ∪ via.biUnion second).card:ℝ) ≤
+      (one.card:ℝ) + ∑ i ∈ via, ((second i).card:ℝ) := by exact_mod_cast h
+  refine hc.trans (add_le_add h₁ ?_)
+  calc
+    _ ≤ ∑ _i ∈ via, A := Finset.sum_le_sum fun i _ => h₃ i
+    _ = via.card * A := by rw [Finset.sum_const,nsmul_eq_mul]
+    _ ≤ _ := mul_le_mul_of_nonneg_right h₂ nn
+
+theorem ReachedGaussianPartition.registered_prior_dead
+    (step d : Pos) (β : ℝ) (j : E₀.registeredSheetIndex R step)
+    {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ} (Q : OriginalAngularAtoms ν)
+    (F : GlobalSamplingPrimary Θ n M) (T : Fin Q.count → FixedGaussianMaterial site)
+    (amp : Fin Q.count → ℝ) :
+    let loc := (Fintype.equivFin (E₀.chargedGridIndex R j.1 step)).symm j.2
+    let c := physicalLatticeSite (step:ℝ) loc.2.val
+    (∀ a, (T a).source = owner j.1.val ∧
+      (T a).chart.symm '' (T a).body ⊆ tsupport (E₀.amplitude R j.1) ∧
+      (∀ y ∈ (T a).body, ∀ k, |(y-c) k| ≤ (d:ℝ)*(3/site.amplitude^β)) ∧
+      (Q.positions F).realPosition a = amp a • (T a).onManifold (T a).nativeReal ∧
+      (Q.positions F).imagPosition a = amp a • (T a).onManifold (T a).nativeImag) →
+    ∀ o : L, ∀ z ∈ (site.chart o).target,
+      ¬ E₀.registeredFeedbackLive R step d β ((site.chart o).symm z) j →
+      Q.diagonal F (site.chart o) z = 0 := by
+  intro loc c fields o z hz dead
+  let ob := site.chart o
+  apply Finset.sum_eq_zero
+  intro a _
+  obtain ⟨home,held,tight,fr,fi⟩ := fields a
+  have off : ob.symm z ∉ (T a).chart.symm '' (T a).body := by
+    intro hit
+    apply dead
+    refine ⟨held hit,?_⟩
+    obtain ⟨y,hy,eq⟩ := hit
+    have back : site.chart (owner j.1.val) (ob.symm z) = y := by
+      rw [← eq,← home]
+      exact (T a).chart.right_inv ((T a).target hy)
+    change ∀ k, |(site.chart (owner j.1.val) (ob.symm z)-c) k| ≤ _
+    rw [back]
+    exact tight y hy
+  exact registered_slot_off (T a) (Q.positions F) a (amp a) fr fi ob
+    (signedObserverAtlas (site:=site) o) z hz off
+
+
+set_option maxHeartbeats 9000000 in
+/-- The signed terms travel by a sampling point, whereas the Taylor terms
+are local. Both legs use the actual registered spacing, possibly at
+different widths. A single set controls every derivative and every stage. -/
+theorem ReachedGaussianPartition.registered_two_hop
+    (order q : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (count : ℕ) (sheets : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ count)
+    (step d step₂ d₂ : Pos)
+    (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
+    (spacing₂ : (step₂:ℝ) = (d₂:ℝ)*site.amplitude^par.β)
+    (seed : E₀.registeredSheetIndex R step → ReachedGaussianTarget R E₀)
+    (off : ∀ j, (seed j).registeredVanish R E₀ {x | ¬ E₀.registeredFeedbackLive R step d par.β x j})
+    (o : L) (z : X) (hz : z ∈ (site.chart o).target)
+    (B : E₀.registeredSheetIndex R step₂ → ℝ)
+    (prior : X → E₀.registeredSheetIndex R step₂ → ChartForm X)
+    (priorOff : ∀ y ∈ (site.chart o).target, ∀ i,
+      ¬ E₀.registeredFeedbackLive R step₂ d₂ par.β ((site.chart o).symm y) i → prior y i = 0) :
+    let ob := site.chart o
+    let I₀ := E₀.registeredSheetIndex R step₂
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step₂)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step₂:ℝ) (loc i).2.val
+    let Hⱼ := fun j => (seed j).registeredSignedStage R E₀ order
+    let density := fun j m (i : I₀) => (Hⱼ j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
+    let signed := fun j m y => ∑ i : I₀, (density j m i / B i) • prior y i
+    let poly := fun j m y => ∑ l ∈ Finset.range (q-m+1), (d₂:ℝ)^l •
+      ∑ i : ↥E₀.labels, chartTensorField ob ((Hⱼ j m).contribution R E₀ order 1 l 0 i).val y
+    let active := (registeredReturnCount n M L count:ℝ)*(9^n*site.amplitude^(-(blockExponent stage/1024)))
+    ∃ keep : Finset (E₀.registeredSheetIndex R step), (keep.card:ℝ) ≤ active + active*active ∧
+      ∀ j ∉ keep, ∀ m : Fin (q+1),
+        (fun y => signed j m.val y - poly j m.val y) =ᶠ[𝓝 z] (fun _ => (0 : ChartForm X)) := by
+  classical
+  intro ob I₀ loc c Hⱼ density signed poly active
+  let live := E₀.registeredFeedbackLive R step d par.β
+  let live₂ := E₀.registeredFeedbackLive R step₂ d₂ par.β
+  let first := fun x => Finset.univ.filter (live x)
+  let via := Finset.univ.filter (live₂ (ob.symm z))
+  let point := fun i : I₀ => (site.chart (owner i.1.val)).symm (c i)
+  let second := fun i => first (point i)
+  have bound (x) : ((first x).card:ℝ) ≤ active :=
+    E₀.registered_feedback_count R par count w bumps sheets step d spacing x
+  have cap : (via.card:ℝ) ≤ active :=
+    E₀.registered_feedback_count R par count w bumps sheets step₂ d₂ spacing₂ (ob.symm z)
+  refine ⟨first (ob.symm z) ∪ via.biUnion second,
+    observerUnionCount _ _ _ (bound _) cap (fun i => bound (point i)),?_⟩
+  intro j hj m
+  let U := {x | ¬ live x j}
+  have op : IsOpen U := (E₀.registered_live_closed R step d par.β j).isOpen_compl
+  have dead : ob.symm z ∈ U := fun hit =>
+    hj (Finset.mem_union.mpr (.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hit⟩)))
+  have ct := ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)
+  have nearby : ∀ᶠ y in 𝓝 z, ob.symm y ∈ U := ct.preimage_mem_nhds (op.mem_nhds dead)
+  have stable : ∀ᶠ y in 𝓝 z, ∀ i, live₂ (ob.symm y) i → live₂ (ob.symm z) i := by
+    apply eventually_all.mpr
+    intro i
+    by_cases h : live₂ (ob.symm z) i
+    · exact Eventually.of_forall fun _ _ => h
+    have near : ∀ᶠ y in 𝓝 z, ¬ live₂ (ob.symm y) i :=
+      ct.preimage_mem_nhds ((E₀.registered_live_closed R step₂ d₂ par.β i).isOpen_compl.mem_nhds h)
+    exact near.mono fun _ nothit hit => (nothit hit).elim
+  have inactive := (seed j).registered_stage_off R E₀ order U op (off j) m.val
+  filter_upwards [nearby,stable,ob.open_target.mem_nhds hz] with y hy st hy'
+  have s : signed j m.val y = 0 := by
+    unfold signed
+    apply Finset.sum_eq_zero
+    intro i _
+    by_cases hit : live₂ (ob.symm y) i
+    · have iv : i ∈ via := Finset.mem_filter.mpr ⟨Finset.mem_univ _,st i hit⟩
+      have gone : point i ∈ U := fun h => hj (Finset.mem_union.mpr (.inr
+        (Finset.mem_biUnion.mpr ⟨i,iv,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩)))
+      have room : c i ∈ (E₀.equation R i.1).domain :=
+        (E₀.buffer i.1.val).2.trans inter_subset_left
+          ((mem_physicalLatticeSites (closedBall (R i.1.val).center (E₀.width i.1.val))
+            (isCompact_closedBall _ _) step₂ _).mp (loc i).2.property)
+      have zero : density j m.val i = 0 :=
+        (Hⱼ j m.val).registered_density_off R E₀ order U inactive i.1 (loc i).1 room gone
+      rw [zero,zero_div,zero_smul]
+    · rw [priorOff y hy' i hit,smul_zero]
+  have t : poly j m.val y = 0 := by
+    unfold poly
+    apply Finset.sum_eq_zero
+    intro l _
+    have zero : (∑ i : ↥E₀.labels,
+        chartTensorField ob ((Hⱼ j m.val).contribution R E₀ order 1 l 0 i).val y) = 0 :=
+      Finset.sum_eq_zero fun i _ =>
+        (Hⱼ j m.val).registered_contribution_off R E₀ order U op inactive l i o y hy' hy
+    rw [zero,smul_zero]
+  exact (congrArg₂ (· - ·) s t).trans (sub_zero _)
+
+
+/-- Only local charges on the retained columns are needed. -/
+theorem registered_two_hop_budget {I : Type*} [Fintype I] {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (d : Pos) (q k : ℕ)
+    (z : X) (err : I → Fin (q+1) → X → V) (A : ℝ)
+    (sparse : ∃ keep : Finset I, (keep.card:ℝ) ≤ A + A*A ∧
+      ∀ j ∉ keep, ∀ m, err j m =ᶠ[𝓝 z] (fun _ => 0))
+    (K : Fin (q+1) → ℝ) (nn : ∀ m, 0 ≤ K m)
+    (localCost : ∀ j (m : Fin (q+1)), (d:ℝ)^m.val * ‖iteratedFDeriv ℝ k (err j m) z‖ ≤ K m) :
+    ∃ fee : I → Fin (q+1) → ℝ,
+      (∀ j (m : Fin (q+1)), (d:ℝ)^m.val * ‖iteratedFDeriv ℝ k (err j m) z‖ ≤ fee j m) ∧
+      (∑ j, ∑ m, fee j m) ≤ (A + A*A) * ∑ m, K m := by
+  classical
+  obtain ⟨keep,card,zero⟩ := sparse
+  let fee := fun j : I => fun m => if j ∈ keep then K m else 0
+  refine ⟨fee,?_,?_⟩
+  · intro j m
+    dsimp only [fee]
+    split_ifs with h
+    · exact localCost j m
+    · rw [((zero j h m).iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,
+        Pi.zero_apply,norm_zero,mul_zero]
+  have reduce : (∑ j, ∑ m, fee j m) = ∑ _j ∈ keep, ∑ m, K m := by
+    trans ∑ j ∈ keep, ∑ m, fee j m
+    · symm
+      apply Finset.sum_subset (Finset.subset_univ keep)
+      intro j _ h
+      simp [fee,h]
+    · exact Finset.sum_congr rfl fun j h => by simp [fee,h]
+  rw [reduce,Finset.sum_const,nsmul_eq_mul]
+  exact mul_le_mul_of_nonneg_right card (Finset.sum_nonneg fun m _ => nn m)
+
+#print axioms ReachedGaussianPartition.registered_prior_dead
+#print axioms ReachedGaussianPartition.registered_two_hop
+#print axioms registered_two_hop_budget
+
+end SignedTwoHop
+
 end UniformCore
 
 
