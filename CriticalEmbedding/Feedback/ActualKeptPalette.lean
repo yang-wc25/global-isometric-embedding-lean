@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FineValues
 import CriticalEmbedding.Feedback.PaidPalette
 
 noncomputable section
@@ -40,7 +41,6 @@ open CriticalEmbedding.NewBatch01 Correction.IntegerCarriers
 local notation "X" => CriticalEmbedding.E n
 local notation "Model" => CriticalEmbedding.E n
 local notation "Pos" => {s:ℝ//0<s}
-
 
 /-- The two degrees belong to the same installation. The larger angular
 request and the spare projection derivative are both visible here. -/
@@ -388,12 +388,6 @@ def RegisteredFineRaw (rect : Finset (ℕ × ℕ)) (tests : Fin 2 → V)
     (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
       (SchwartzMap.postcompCLM im F) ≤ value
 
-/-- No maximum over realized fields enters this recurrence. -/
-def registeredFineValues {L : ℕ} (fee : Fin L → ℝ) (h η gain initial : ℝ) : ℕ → ℝ
-  | 0 => initial
-  | i+1 => if hi : i < L then (fee ⟨i,hi⟩ * h^(-η) * h^gain) *
-      registeredFineValues fee h η gain initial i else 0
-
 theorem RegisteredHermiteBudget.fine_path
     {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
     {d : ℕ} {power : Pos} {a material degree : ℕ}
@@ -453,7 +447,6 @@ theorem RegisteredHermiteBudget.fine_path
     exact ⟨zero,seed⟩
 
 #print axioms RegisteredHermiteBudget.fine_path
-
 
 set_option maxHeartbeats 12000000 in
 /-- The last rectangle contains each pair (0,i) through order J.
@@ -558,7 +551,6 @@ theorem RegisteredFineRaw.terminal
 
 #print axioms RegisteredFineRaw.terminal
 
-
 /-- Select the last member of the purchased path and restrict the
 translated estimate to the observation domain and its sample set. -/
 theorem registered_fine_terminal_source
@@ -578,7 +570,6 @@ theorem registered_fine_terminal_source
     (last.2 c d).change_width (v:=d) (le_refl J) (subset_univ U) (subset_univ Z)
 
 #print axioms registered_fine_terminal_source
-
 
 section RegisteredTerminalProjection
 open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
@@ -845,7 +836,6 @@ theorem registered_fine_far_profile {D₁ : Type*} [NormedAddCommGroup D₁] [No
 
 end RegisteredTerminalProjection
 
-
 /-- Preserve the full cubic factor during the induction. In particular
 the constant chosen in the cut still uses only the unit vacuum price. -/
 theorem registered_fine_vacuum_cubic {floor cap : ℝ} {d : Pos} {A B : SchwartzMap X ℂ}
@@ -877,15 +867,6 @@ theorem registered_fine_vacuum_cubic {floor cap : ℝ} {d : Pos} {A B : Schwartz
     (first.trans (mul_le_mul_of_nonneg_right bound nn))⟩
 
 #print axioms registered_fine_vacuum_cubic
-
-theorem registered_fine_values_succ {L : ℕ} (fee : Fin L → ℝ)
-    (h η gain initial : ℝ) (i : Fin L) :
-    registeredFineValues fee h η gain initial i.succ.val =
-      fee i*h^(-η)*h^gain*registeredFineValues fee h η gain initial i.castSucc.val := by
-  change registeredFineValues fee h η gain initial (i.val+1) = _
-  rw [registeredFineValues,dif_pos i.isLt]
-
-#print axioms registered_fine_values_succ
 
 theorem RegisteredHermiteBudget.fine_path_scaled
     {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
@@ -950,34 +931,6 @@ theorem RegisteredHermiteBudget.fine_path_scaled
     exact ⟨zero,seed⟩
 
 #print axioms RegisteredHermiteBudget.fine_path_scaled
-
-
-/-- The amplitude dependence factors out of each prefix. -/
-theorem registered_fine_prefix {L : ℕ} (fee : Fin L → ℝ)
-    (nn : ∀ p, 0 ≤ fee p) (h η gain initial : ℝ) (start : 0 ≤ initial) :
-    let unit := registeredFineValues fee 1 η gain initial
-    let vals := registeredFineValues fee h η gain initial
-    ∀ i ≤ L, 0 ≤ unit i ∧ vals i = unit i*(h^(-η)*h^gain)^i := by
-  intro unit vals i
-  induction i with
-  | zero =>
-    intro _
-    rw [pow_zero,mul_one]
-    exact ⟨start,rfl⟩
-  | succ i ih =>
-    intro hi
-    obtain ⟨nu,eq⟩ := ih (Nat.le_of_succ_le hi)
-    let p : Fin L := ⟨i,hi⟩
-    have move : vals (i+1) = fee p*h^(-η)*h^gain*vals i :=
-      registered_fine_values_succ fee h η gain initial p
-    have advance : unit (i+1) = fee p*unit i := by
-      have step := registered_fine_values_succ fee 1 η gain initial p
-      simp only [Real.one_rpow,mul_one] at step
-      exact step
-    rw [move,advance,eq,pow_succ]
-    exact ⟨mul_nonneg (nn p) nu,by ring⟩
-
-#print axioms registered_fine_prefix
 
 /-- At step i there are i earlier inverse losses and one present loss.
 A distant support needs only the remaining L-i increments. -/
