@@ -60,10 +60,10 @@ theorem OriginalOpeningReserve.fixed_material_trace
             pos (x,s)=pos₀ s ∧ neg (x,s)=neg₀ s) ∧
           ∀ a b : ℕ,price/((a:ℝ)+1)^2 ≤ |((a:ℝ)+1)*pos (x,t)+((b:ℝ)+1)*neg (x,t)| := by
   obtain ⟨p,L,t,R,slope,_,_,_,price,q,r₀,M₀,hp,pα,hL,lt,tr,Rα,hslope,_,_,_,hprice,_,_,
-    hit,_,_,_,on,_,central,_⟩ := reserve
+    hit,_,_,_,atTime,_,central,_⟩ := reserve
   refine ⟨p,L,t,R,price,q,fun s => r₀ (p,s),fun s => M₀ (p,s),?_⟩
   intro U₀ Z₀ pos₀ neg₀
-  refine ⟨hp,pα,hL,lt,tr,Rα,hprice,fun s hs => (on s hs).1,fun a b => (central a b).1,?_⟩
+  refine ⟨hp,pα,hL,lt,tr,Rα,hprice,fun s hs => (atTime s hs).1,fun a b => (central a b).1,?_⟩
   intro X normX spaceX completeX x A B valid here smooth same
   let ratio (s : ℝ) := spectralRatio (gramCross (Z₀ s)) (gramDet (Z₀ s))
   have inTime : ∀ᶠ s in 𝓝 t,s∈Icc L R := Icc_mem_nhds lt tr
@@ -72,14 +72,14 @@ theorem OriginalOpeningReserve.fixed_material_trace
     original_phase_material_time_price A B (fun s => r₀ (p,s)) (fun s => M₀ (p,s)) x t valid
       here smooth (by
         filter_upwards [inTime] with s hs
-        exact (on s hs).2.2.2.1.comp s pin.contDiffAt)
-      (on t ⟨lt.le,tr.le⟩).2.2.2.2.1 (by
+        exact (atTime s hs).2.2.2.1.comp s pin.contDiffAt)
+      (atTime t ⟨lt.le,tr.le⟩).2.2.2.2.1 (by
         filter_upwards [same,inTime] with s pair hs
         dsimp only
         rw [pair.1,pair.2]
-        obtain ⟨_,_,_,_,_,_,_,compat,_,_,_,_,_,positive,gram,_⟩ := on s hs
+        obtain ⟨_,_,_,_,_,_,_,compat,_,_,_,_,_,positive,gram,_⟩ := atTime s hs
         exact ⟨compat,positive,gram⟩)
-      q lt tr hslope ratio (fun s hs => (on s hs).2.1.le) hit (by
+      q lt tr hslope ratio (fun s hs => (atTime s hs).2.1.le) hit (by
         filter_upwards [same] with s pair
         dsimp only
         rw [pair.1] <;> rfl)
@@ -89,7 +89,7 @@ theorem OriginalOpeningReserve.fixed_material_trace
       pos (x,s)=pos₀ s ∧ neg (x,s)=neg₀ s := by
     filter_upwards [same,inTime,rootEq,center_time_germ window] with s pair hs eq atS
     obtain ⟨_,_,_,_,_,_,_,_,_,_,_,gram,_⟩ := atS.2
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,oldGram,_⟩ := on s hs
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,oldGram,_⟩ := atTime s hs
     have G : twoColumnGram (Z (x,s))=twoColumnGram (Z₀ s) := by
       calc
         _ = phaseRowGram (rightChartColumns (A (x,s)) (root (x,s)))
