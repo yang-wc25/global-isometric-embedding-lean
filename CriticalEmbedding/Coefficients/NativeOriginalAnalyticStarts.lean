@@ -226,25 +226,14 @@ theorem original_metric_buffered_reference_starts
             BufferedGaussianMaterialData refF imm g U Nmin g₀ h₇ height s dist cb db f := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let dist := fun x y : M => (riemannianEDist IM x y).toReal
   obtain ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-      readout,graph⟩ := original_reference_height_reserve h₇ g
-  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+    readout,graph,serve⟩ := original_metric_uniform_buffered_reference_starts hn g
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readout,graph,?_⟩
   intro f exactGram approximation
-  obtain ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,four,buy⟩ :=
-    four_directions_on_smooth_horizontal_reference ((le_max_left _ _).trans hn)
-      g₀ g f exactGram approximation U hU Nmin
-  have response := original_metric_graph_response g₀ g h₇ height s hh hs inject reserved half
-    dist cb db margins f refF buy
-  have material := FourDirectionPulseData.responding_material
-    (P:=refF) (imm:=immRef) (U:=U) (Nmin:=Nmin) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
-    (cb:=cb) (db:=db) (lim:=f) smoothRef four response
-  have buffered := RespondingMaterialData.buffered_gaussian_material
-    (f:=refF) (imm:=immRef) (U:=U) (Nmin:=Nmin) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
-    (cb:=cb) (db:=db) (lim:=f) ((le_max_right _ _).trans hn) smoothRef material
-  exact ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,material,buffered⟩
+  obtain ⟨refF,a,positive,small,smoothRef,immRef,close,der,both⟩ :=
+    serve f exactGram approximation
+  exact ⟨refF,a,positive,small,smoothRef,immRef,close,der,both U hU Nmin⟩
 
 /-- Choose the preferred physical atlas after the smooth reference has
 been fixed and before any subsequent price or scale. Both the original
