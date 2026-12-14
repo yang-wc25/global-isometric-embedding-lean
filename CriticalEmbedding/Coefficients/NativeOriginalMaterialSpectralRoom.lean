@@ -6137,12 +6137,12 @@ private theorem original_terminal_property_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M)
     {h : ℕ} (δ₁ : ℝ)
-    (property : (Fibre→L[ℝ] CriticalEmbedding.E h)→Prop)
+    (property : Host₀→(Fibre→L[ℝ] CriticalEmbedding.E h)→(Fibre→L[ℝ] CriticalEmbedding.E h)→Prop)
     (pays : ∀ w∈chartShell g materialCore,let x := (chart₀).symm w.1.1
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
       ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       let nominal := (completeObservationMap late (Nrm x) frame).comp (C₀ w.1)
-      ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-nominal‖≤δ₁ → property F) :
+      ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-nominal‖≤δ₁ → property w.1 nominal F) :
     ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : TerminalMetricBudget.Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
       let t := (rp:ℝ)⁻¹*(data₁).pulsePhase x
@@ -6152,7 +6152,7 @@ private theorem original_terminal_property_at
       ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
         ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
-        property F := by
+        property pt ((completeObservationMap late (Nrm x) frame).comp (C₀ pt)) F := by
   intro x hc hx s angle t pt canonical late frame F close
   have dim := nominalNativeOutputDimension b «D» j x late
   have dn : finrank ℝ Model=n := by simpa using b.equivFun.finrank_eq
@@ -6170,7 +6170,7 @@ private theorem original_terminal_property_at
          ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
          ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x',
          let C₁ := (completeObservationMap late (Nrm x') frame).comp (C₀ pt)
-         ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ → property F at step
+         ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ → property pt C₁ F at step
   rw [(chart₀).left_inv hx] at step
   apply step late frame F
   rwa [same]
@@ -6196,7 +6196,7 @@ theorem original_terminal_full_rank_at_of_bought
     (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
     (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-    g materialCore δ₁ (fun F => Surjective F) rank
+    g materialCore δ₁ (fun _ _ F => Surjective F) rank
 
 /-- The original interface consumes the same already purchased certificate. -/
 theorem original_terminal_full_rank_at
@@ -6248,7 +6248,7 @@ theorem original_terminal_metric_row_jets_at
     (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
     (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-    g materialCore δ₁ (FullMetricRowJetPrice metric order price) bought
+    g materialCore δ₁ (fun _ _ F => FullMetricRowJetPrice metric order price F) bought
 
 /-- The two actual complete readers at the original material point satisfy the
 same early bound, for any subsequent full stress demand. -/
@@ -6273,7 +6273,7 @@ theorem original_terminal_mean_reader_jets_at_of_bought
     (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
     (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-    g materialCore δ₁ (fun F => FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F) bought
+    g materialCore δ₁ (fun _ _ F => FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F) bought
 
 /-- The original interface consumes the same already purchased certificate. -/
 theorem original_terminal_mean_reader_jets_at
@@ -6471,32 +6471,19 @@ theorem original_terminal_kernel_recovery_at_of_bought
               weight Radii baseField parameter bounded c j g materialCore ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro x hc hx s angle t pt canonical late frame F close v null V unit
-  have dim := nominalNativeOutputDimension b «D» j x late
-  have dn : finrank ℝ Model=n := by simpa using b.equivFun.finrank_eq
-  have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
-  have ha : angle∈Metric.closedBall 0 Real.pi := by
-    simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ (s:ℝ) x
-  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber_at_source b «D» raw z m ρ sf θ d ds ε δ C code
-    weight Radii baseField spray parameter bounded c j g materialCore x hc hx angle
-    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) late frame fewer
-  have same : C₀ pt=C₀ canonical := congrArg Prod.fst
-    (nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-      spray parameter bounded c j (chart₀ x) angle t)
+  let recovers (p : Host₀) (A G : Fibre→L[ℝ] CriticalEmbedding.E h) : Prop :=
+    ∀ v∈G.ker,nominalChartEnergy b c j g (p.1,v)=1 →
+      ∃ u∈A.ker,nominalChartEnergy b c j g (p.1,u)=1 ∧
+        (p,u)∈chartShell g materialCore ∧ ‖v-u‖<tolerance
   have gain : nominalChartEnergy b c j g (chart₀ x,v)=1 :=
     (nominalChartEnergy_original b c j g x hx v).trans unit
-  have step := recovery (pt,anchor) mem
-  change let x' := (chart₀).symm (chart₀ x)
-         ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
-         ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x',
-         let C₁ := (completeObservationMap late (Nrm x') frame).comp (C₀ pt)
-         ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ →
-           ∀ v∈F.ker,nominalChartEnergy b c j g (chart₀ x,v)=1 →
-           ∃ u∈C₁.ker,nominalChartEnergy b c j g (chart₀ x,u)=1 ∧
-             (pt,u)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-               parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
-  rw [(chart₀).left_inv hx] at step
-  have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
-  obtain ⟨u,_,eu,um,uv⟩ := step late frame F close' v null gain
+  have step := original_terminal_property_at
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
+    (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
+    (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j) (h:=h)
+    g materialCore δ₁ recovers recovery x hc hx s late frame F close
+  obtain ⟨u,_,eu,um,uv⟩ := step v null gain
   let Q := (originalChartTensorEquiv j hx).symm u
   have unitQ : stressMetricForm g x Q Q=1 := (nominalChartEnergy_original b c j g x hx u).symm.trans eu
   have ket : Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
