@@ -304,6 +304,15 @@ theorem native_first_weight_schedule
     exact firstWeights
   · exact (logs j).1 (Nat.pos_of_ne_zero zero)
 
+/-- Use the distance induced by the auxiliary bundle in the series theorem
+and in each height hypothesis. -/
+@[reducible] private local instance (priority := 2500) firstPassRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 variable [CompactSpace M] [T2Space M]
 
 /-- The height price and reserve precede the choice of blocks, their
