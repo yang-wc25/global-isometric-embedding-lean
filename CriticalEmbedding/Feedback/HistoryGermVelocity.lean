@@ -72,7 +72,7 @@ theorem history_velocity_germ {W : QuarticWeight n M} (tab : WeightCarrierTable 
   have opened : IsOpen V := op.inter isOpen_interior
   have inside : Z ⊆ V := fun z hz => ⟨hit hz, mem_interior_iff_mem_nhds.mpr (germ z hz)⟩
   have eq : EqOn (tab.phase j) (doubleVisitPhase d c ξ) V :=
-    fun _ hx => interior_subset hx.2
+    fun x hx => show x ∈ E₀ from interior_subset hx.2
   obtain ⟨A,B,left,right,rotate⟩ := pair
   have restrict (f : X → Y) (jet : ForcingJet (J+1) d O O f ((d:ℝ)^2*K)) :
       ForcingJet (J+1) d V V f ((d:ℝ)^2*K) := by
