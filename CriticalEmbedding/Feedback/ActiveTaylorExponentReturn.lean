@@ -84,10 +84,10 @@ def ActiveTaylorExponentReturn (r : ℕ) (site : MixedPhysicalSite Reg idx n M)
       under * ‖u‖^2 < |w * quarticPacketComponent e u u site.demand.val y| ∧
       (∀ S : TensorSection (I := IM) (M := M),
         chartTensorField d S z v v = chartTensorField e S y u u) ∧
-      ∀ (β′ : ℝ) (bn : 0 ≤ β′) (fine : 2*β′ ≤ blockExponent r/4096)
+      ∀ (other : ℝ) (bn : 0 ≤ other) (fine : 2*other ≤ blockExponent r/4096)
         [CompactSpace M] (U : MixedPhysicalWeight Reg n M)
-        (cover : MixedPrimaryCover (site.withBlockExponent r β′ bn fine) U),
-        let G := historyMixedSpectrum (site.withBlockExponent r β′ bn fine)
+        (cover : MixedPrimaryCover (site.withBlockExponent r other bn fine) U),
+        let G := historyMixedSpectrum (site.withBlockExponent r other bn fine)
           origin mesh box enough U U U 0 cover (by simp) (by simp)
         (under * ‖u‖^2)/2 < |w *
           quarticPacketComponent e u u (quarticSecondForcing site.demand U.weight) y| ∨
@@ -109,14 +109,14 @@ theorem ActiveTaylorGridReturn.all_block_exponents
   refine ⟨c,?_⟩
   intro j e y w u
   refine ⟨pos,mx,count,point,body,ball,nz,bound,sign,loud,slots,?_⟩
-  intro β′ bn fine compact U cover G
+  intro other bn fine compact U cover G
   let back := cover.on_same_observations site rfl rfl rfl
   rcases @returns compact U back with rest | ret
   · exact Or.inl rest
-  have low : 0 ≤ blockExponent r+2*β′ := by linarith only [blockExponent_pos r,bn]
-  have high : blockExponent r+2*β′ ≤ 1/100 := by linarith only [blockExponent_le r,fine]
+  have low : 0 ≤ blockExponent r+2*other := by linarith only [blockExponent_pos r,bn]
+  have high : blockExponent r+2*other ≤ 1/100 := by linarith only [blockExponent_le r,fine]
   exact Or.inr ((history_second_return_withExponent site origin mesh box enough
-    (blockExponent r+2*β′) low high U cover c y u (under * ‖u‖^2)).2.mpr ret)
+    (blockExponent r+2*other) low high U cover c y u (under * ‖u‖^2)).2.mpr ret)
 
 variable {ag : BufferedScalarAtlas idx n M}
   {blocks : PhysicalTransferBlocks ag}
@@ -157,19 +157,19 @@ theorem PhysicalIterationStandard.active_exponent_return_of_packet_failure
     ∃ i z v, z ∈ atlasTaylorWindow ag.part (ag.nativeCharts c s) i ag.radius ∧ v ≠ 0 ∧
       SamePointTaylorSign g Fn σ p.amplitude site.demand (site.chart i) z v (B*‖v‖^2) ∧
       ActiveTaylorExponentReturn r site g Fn i z v B ∧
-      ∀ (β′ : ℝ) (bn : 0 ≤ β′) (fine′ : 2*β′ ≤ blockExponent r/4096),
-        site.withBlockExponent r β′ bn fine′ =
+      ∀ (other : ℝ) (bn : 0 ≤ other) (otherFine : 2*other ≤ blockExponent r/4096),
+        site.withBlockExponent r other bn otherFine =
           physicalMixedSite ag windows.geometry c s hs (blocks.block r) g Fstar smooth μ hμ hμ₁
-            r β′ bn fine′ p windows.phase windows.wavelength := by
+            r other bn otherFine p windows.phase windows.wavelength := by
   intro site σ Fn B atlas block pair
   obtain ⟨ref,demand,i,z,v,inside,live,sign,paid⟩ :=
     PhysicalIterationStandard.active_signed_grid_of_packet_failure
       (budget:=budget) (hg:=hg) K fee prices observe smooth hμ hμ₁ std entry β positive fine
       windows ε small slot missing
   refine ⟨ref,demand,i,z,v,inside,live,sign,paid.all_block_exponents r,?_⟩
-  intro β′ bn fine′
+  intro other bn otherFine
   exact physicalMixedSite_withBlockExponent ag windows.geometry c s hs (blocks.block r)
-    g Fstar smooth μ hμ hμ₁ r β β′ positive fine bn fine′ p windows.phase windows.wavelength
+    g Fstar smooth μ hμ hμ₁ r β other positive fine bn otherFine p windows.phase windows.wavelength
 
 #print axioms history_second_return_withExponent
 #print axioms ActiveTaylorExponentReturn

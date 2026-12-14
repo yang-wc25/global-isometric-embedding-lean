@@ -82,15 +82,15 @@ variable {idx : Type v} [Fintype idx] {ag : BufferedScalarAtlas idx n M}
   {p : PhysicalIterationState (n:=n) (M:=M)}
 
 private theorem width_order (p : PhysicalIterationState (n:=n) (M:=M))
-    {β β′ : ℝ} (order : β ≤ β′) (r : ℕ) :
-    p.amplitude^(blockExponent r+2*β′) ≤ p.amplitude^(blockExponent r+2*β) :=
+    {β other : ℝ} (order : β ≤ other) (r : ℕ) :
+    p.amplitude^(blockExponent r+2*other) ≤ p.amplitude^(blockExponent r+2*β) :=
   Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by linarith only [order])
 
 /-- A change of the outgoing exponent does not alter the incoming
 width used to smooth the reference and demand. -/
-theorem PricedPacketFamily.at_larger_exponent {β β′ : ℝ} {Q : QuarticPacketFamily n M}
-    (paid : PricedPacketFamily ag c s hs b g Fstar σ r β p Q) (order : β ≤ β′) :
-    PricedPacketFamily ag c s hs b g Fstar σ r β′ p Q := by
+theorem PricedPacketFamily.at_larger_exponent {β other : ℝ} {Q : QuarticPacketFamily n M}
+    (paid : PricedPacketFamily ag c s hs b g Fstar σ r β p Q) (order : β ≤ other) :
+    PricedPacketFamily ag c s hs b g Fstar σ r other p Q := by
   unfold PricedPacketFamily
   intro w d pair i z seen
   obtain ⟨cost⟩ := paid i z seen

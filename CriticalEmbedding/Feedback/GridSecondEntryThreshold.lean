@@ -39,7 +39,9 @@ private theorem large_weighted_member {Label : Type*} (labels active : Finset La
     _ = (active.card:ℝ)*limit := by rw [Finset.sum_const,nsmul_eq_mul]
     _ ≤ B := cap
 
-private theorem price_times_card {e h β price scale C A q count : ℝ}
+/-- The observed count times the entry threshold fits one fourth of the
+weighted demand price, uniformly over the permitted run exponents. -/
+theorem grid_second_price_times_card {e h β price scale C A q count : ℝ}
     (ep : 0 < e) (hp : 0 < h) (unit : h ≤ 1) (fine : 2*β ≤ e/4096)
     (nn : 0 ≤ C) (an : 0 ≤ A) (qn : 0 ≤ q)
     (sp : 0 < scale) (paid : h^(e/20000)*(4*C*A*scale) ≤ price)
@@ -130,7 +132,7 @@ theorem RegisteredGridSpectrum.second_entry_of_price
       by_contra seen
       exact missing (Finset.mem_filter.mpr ⟨member,seen⟩)
     simp only [term,gone,mul_zero,Complex.zero_re]
-  have cap := price_times_card (blockExponent_pos r) site.positive site.small fine
+  have cap := grid_second_price_times_card (blockExponent_pos r) site.positive site.small fine
     (sq_nonneg _) A.property (sq_nonneg ‖v‖) sp paid count
   obtain ⟨l,hl,large⟩ := large_weighted_member (G.labels c) active term w
     (Finset.filter_subset _ _) off cap sum
@@ -241,6 +243,7 @@ theorem GridSecondForcingAt.history_second_entry
 
 end History
 
+#print axioms grid_second_price_times_card
 #print axioms RegisteredGridSpectrum.second_diagonal_read
 #print axioms GridSecondEntryAt
 #print axioms RegisteredGridSpectrum.second_entry_of_price

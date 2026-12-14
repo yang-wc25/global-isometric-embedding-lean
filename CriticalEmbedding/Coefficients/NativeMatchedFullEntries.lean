@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeMatchedSheets
 import CriticalEmbedding.Coefficients.MatchedRoomEntryTransport
 import CriticalEmbedding.Coefficients.NativeMatchedFullRead
+import CriticalEmbedding.Coefficients.MatchedRoomEntryConstruction
 
 /-! Calibrate the large entries using the stable full reading and its deck sign. -/
 
@@ -169,22 +170,26 @@ local notation "e₂" => largeNumber (f := f) (lo := lo) (hi := hi) (code := cod
 
 local notation:max "d₂" i:max => SignedSubspaceChains.deck υ (Prod.fst (Subtype.val (largeN (i : Idx)))) (Subtype.property (largeN (i : Idx)))
 
-local notation "oddLarge" => @MatchedRoomEntryTransport.deckValue
-  (TopCat.of X₂) (TopCat.of remaining)
-  υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ (fun _ => rfl) negativeLarge
+-- Specialize the operator and its class equation together. This call
+-- instantiates the matched family, the deck sign and the numbering once.
+include S in
+private def realizedLargeEntries :=
+  @MatchedRoomEntryConstruction.assemble (TopCat.of X₂) (TopCat.of remaining)
+    υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ e₂ fixedLarge (fun _ => rfl) negativeLarge
+
+local notation "realizedLarge" => realizedLargeEntries (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 include S in
 def calibratedLarge (i : Idx) : Operator (d₂ i) cDim (region υ trueGood (largeN i)) :=
-  @roomEntry (TopCat.of X₂) (TopCat.of remaining)
-    υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ e₂ fixedLarge oddLarge i
+  (realizedLarge).val i
 
 local notation "ent₂" => calibratedLarge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
 theorem large_reads : @Calibrated (TopCat.of X₂) (TopCat.of remaining)
     υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ ent₂ := by
-  exact @roomEntriesRead (TopCat.of X₂) (TopCat.of remaining)
-    υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ e₂ fixedLarge oddLarge
+  exact (realizedLarge).property
 
 end MatchedEnergyRoom
 

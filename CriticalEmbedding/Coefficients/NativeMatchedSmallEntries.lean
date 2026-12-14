@@ -1,7 +1,9 @@
 import CriticalEmbedding.Coefficients.NativeMatchedValueSquare
 import CriticalEmbedding.Coefficients.NativeMatchedFullEntries
+import CriticalEmbedding.Coefficients.NativeMatchedSmallRead
+import CriticalEmbedding.Coefficients.MatchedRoomEntryConstruction
 
-/-! Pull constancy back through the same isomorphism and calibrate the small entries. -/
+/-! Calibrate the small entries using the reading pulled back by the room isomorphism. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -128,6 +130,15 @@ local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» 
 
 local notation "Idx" => MatchedNormalCarriers.Index τ υ φ inclP F
 
+-- Build the ordinary matched preorder while all four spaces and the
+-- room family are abstract. Its relation is still inclusion on both sides.
+private abbrev smallRoomOrder {U₀ V₀ A₀ B₀ : TopCat.{0}} {L₀ : Type*}
+    (t : U₀ ⟶ U₀) (u : V₀ ⟶ V₀) (j : U₀ ⟶ V₀) (q : A₀ ⟶ B₀)
+    (N₀ : L₀ → MatchedNormalCarriers.Rooms t u j q) :
+    Preorder (MatchedNormalCarriers.Index t u j q N₀) := inferInstance
+
+local notation "pairedOrder" => smallRoomOrder τ υ φ inclP F
+
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
 
@@ -155,47 +166,33 @@ local notation "negativeSmall" => smallPrimitive_flip (f := f) (lo := lo) (hi :=
   hR hf hs metric hn inj η frames P₀ S
 
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation "ne₂" => large_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation:max "v₁" i:max => MatchedRoomEntryTransport.roomValue
-    (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
-    τ smallGood π₁ cDim prim₁ smallN ne₁ (i : Idx)
-
-local notation "valueAt" => value_square (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames P₀ S
-local notation "fixedLarge" => large_read_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames P₀ S
-
-theorem small_read_near (i : Idx) (w : (smallN i).val.1) : ∀ᶠ u in 𝓝 w,v₁ i u=v₁ i w :=
-  MatchedRoomEntryTransport.inheritConstancy
-    (X := TopCat.of X₁) (Y := TopCat.of X₂)
-    (P := TopCat.of ↥retainedZeroSet) (Q := TopCat.of remaining)
-    τ υ φ inclP F smallGood trueGood pres π₁ π₂ cDim prim₁ prim₂ ne₁ ne₂ valueAt
-    (fun j => inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames j cDim)
-    fixedLarge i w
-
 local notation "e₁" => smallNumber (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 local notation:max "d₁" i:max => SignedSubspaceChains.deck τ (Prod.fst (Subtype.val (smallN (i : Idx)))) (Subtype.property (smallN (i : Idx)))
 
 local notation "fixedSmall" => small_read_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
-local notation "oddSmall" => MatchedRoomEntryTransport.deckValue
-  (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
-  τ smallGood π₁ cDim prim₁ smallN ne₁ (fun _ => rfl) negativeSmall
+
+-- Use the inherited constancy at the same small room and the sign
+-- of the primitive obtained by the inverse of the actual slice germ.
+include S in
+private def realizedSmallEntries :=
+  @MatchedRoomEntryConstruction.assemble (TopCat.of X₁) (TopCat.of ↥retainedZeroSet)
+    τ smallGood π₁ cDim prim₁ Idx pairedOrder smallN ne₁ e₁ fixedSmall (fun _ => rfl) negativeSmall
+
+local notation "realizedSmall" => realizedSmallEntries (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 include S in
 def calibratedSmall (i : Idx) : Operator (d₁ i) cDim (region τ smallGood (smallN i)) :=
-  roomEntry (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
-    τ smallGood π₁ cDim prim₁ smallN ne₁ e₁ fixedSmall oddSmall i
+  (realizedSmall).val i
 
 local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
-theorem small_reads : Calibrated (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
-    τ smallGood π₁ cDim prim₁ smallN ne₁ ent₁ := by
-  exact roomEntriesRead (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
-    τ smallGood π₁ cDim prim₁ smallN ne₁ e₁ fixedSmall oddSmall
+theorem small_reads : @Calibrated (TopCat.of X₁) (TopCat.of ↥retainedZeroSet)
+    τ smallGood π₁ cDim prim₁ Idx pairedOrder smallN ne₁ ent₁ := by
+  exact (realizedSmall).property
 
 end MatchedEnergyRoom
 
