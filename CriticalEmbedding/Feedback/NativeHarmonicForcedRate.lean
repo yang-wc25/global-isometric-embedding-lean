@@ -64,8 +64,9 @@ theorem ForcingSeedRate.Pays.native_harmonic_forced
     _ ≤ amount*(L*normal)*(2 * δ^(-3/2:ℝ)) :=
       mul_le_mul_of_nonneg_left bound (mul_nonneg paid.nonneg (mul_nonneg ln cn))
     _ = amount * rate.value h δ τ 1 := by
-      simp only [rate,nativeHarmonicForcedRate,ForcingSeedRate.fixed,ForcingSeedRate.value,
-        NNReal.coe_zero,neg_zero,zero_mul,Real.rpow_zero,mul_one,Nat.cast_one,L,normal]
+      have fee : (rate.coefficient:ℝ) = 2*(L*normal) := rfl
+      have zero : (rate.loss:ℝ) = 0 := rfl
+      simp only [ForcingSeedRate.value,fee,zero,neg_zero,zero_mul,Real.rpow_zero,mul_one,Nat.cast_one]
       ring
 
 #print axioms ForcingSeedRate.Pays.native_harmonic_forced
