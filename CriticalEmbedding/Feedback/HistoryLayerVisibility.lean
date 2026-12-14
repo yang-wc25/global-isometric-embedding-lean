@@ -109,14 +109,14 @@ theorem history_chart_overlap [Fintype Room] (site : MixedPhysicalSite (ℕ⊕�
   apply le_trans _ (many ((site.chart b).symm x))
   apply Finset.card_le_card
   intro i hi
-  obtain ⟨_,eq,near⟩ := Finset.mem_filter.mp hi
+  obtain ⟨_,eq,nearby⟩ := Finset.mem_filter.mp hi
   subst b
-  have here := inside i (mem_closedBall.mpr (by linarith only [near,u.property] :
+  have here := inside i (mem_closedBall.mpr (by linarith only [nearby,u.property] :
     dist x (center i) ≤ 4*(u:ℝ)))
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,subset_tsupport _ ?_⟩
   apply (one i _ ((site.chart (owner i)).map_target here) ?_).trans_ne one_ne_zero
   rw [(site.chart (owner i)).right_inv here]
-  linarith only [near,u.property]
+  linarith only [nearby,u.property]
 
 #print axioms history_chart_overlap
 
