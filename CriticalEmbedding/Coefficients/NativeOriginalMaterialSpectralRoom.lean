@@ -3316,34 +3316,6 @@ def spatialMeanReaderFee {X A S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ
   ∑ i∈Finset.range (k+1),(k.choose i:ℝ)*
     ((i.factorial:ℝ)*price*(spatialRowJetScale row x order)^i)*‖iteratedFDeriv ℝ (k-i) demand x‖
 
-private theorem spatial_reader_apply_price {X A S B : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup B] [NormedSpace ℝ B]
-    (row : X→A) (reader : A→StrongDual ℝ S→L[ℝ] B) (demand : X→StrongDual ℝ S)
-    {Ω : Set X} {U : Set A} (oΩ : IsOpen Ω) (oU : IsOpen U)
-    (sr : ContDiffOn ℝ ∞ row Ω) (so : ContDiffOn ℝ ∞ reader U) (sd : ContDiffOn ℝ ∞ demand Ω)
-    (x : X) (hx : x∈Ω) (hr : row x∈U) (order k : ℕ) (hk : k≤order)
-    (price : ℝ) (fees : ∀ i≤k,‖iteratedFDeriv ℝ i reader (row x)‖≤price) :
-    ‖iteratedFDeriv ℝ k (fun z => reader (row z) (demand z)) x‖≤
-      spatialMeanReaderFee row demand x order k price := by
-  let V := Ω∩row ⁻¹' U
-  have ov : IsOpen V := isOpen_spatial_operator_domain row oΩ oU sr.continuousOn
-  have hv : x∈V := ⟨hx,hr⟩
-  have sub : V⊆Ω := fun _ h => h.1
-  have map : MapsTo row V U := fun _ h => h.2
-  have comp := so.comp (sr.mono sub) map
-  have product := norm_iteratedFDerivWithin_clm_apply comp (sd.mono sub) ov.uniqueDiffOn hv
-    (by simp : (k:ℕ∞ω)≤∞)
-  rw [iteratedFDerivWithin_of_isOpen k ov hv] at product
-  apply product.trans
-  apply Finset.sum_le_sum
-  intro i hi
-  have ik := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-  rw [iteratedFDerivWithin_of_isOpen i ov hv,iteratedFDerivWithin_of_isOpen (k-i) ov hv]
-  have bound := spatial_operator_comp_price row reader oΩ oU sr so x hx hr order i (ik.trans hk)
-    price (fun t ht => fees t (ht.trans ik))
-  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left bound (by positivity)) (norm_nonneg _)
-
 /-- An operator and its full stress covector can both move with the spatial
 coordinate. The operator-lifting map has norm at most one. -/
 private theorem spatial_variable_demand_price {X A S B : Type*}
@@ -3356,19 +3328,28 @@ private theorem spatial_variable_demand_price {X A S B : Type*}
     (price : ℝ) (fees : ∀ i≤k,‖iteratedFDeriv ℝ i op (row x)‖≤price) :
     ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (op (row z))) x‖≤
       spatialMeanReaderFee row demand x order k price := by
-  let lift := (ContinuousLinearMap.compL ℝ B S ℝ).flip
+  let lift : (B→L[ℝ] S)→L[ℝ] (StrongDual ℝ S→L[ℝ] StrongDual ℝ B) :=
+    (ContinuousLinearMap.compL ℝ B S ℝ).flip
   have nl : ‖lift‖≤1 := by
     rw [show ‖lift‖=‖ContinuousLinearMap.compL ℝ B S ℝ‖ from ContinuousLinearMap.opNorm_flip _]
     exact ContinuousLinearMap.norm_compL_le ℝ B S ℝ
-  have lifted : ContDiffOn ℝ ∞ (lift ∘ op) U := lift.contDiff.comp_contDiffOn so
-  have sc := so.contDiffAt (oU.mem_nhds hr)
-  apply spatial_reader_apply_price row (lift ∘ op) demand oΩ oU sr lifted sd x hx hr order k hk price
+  let V := Ω∩row ⁻¹' U
+  have ov : IsOpen V := isOpen_spatial_operator_domain row oΩ oU sr.continuousOn
+  have hv : x∈V := ⟨hx,hr⟩
+  have sub : V⊆Ω := fun _ h => h.1
+  have map : MapsTo row V U := fun _ h => h.2
+  have comp := so.comp (sr.mono sub) map
+  have product := lift.norm_iteratedFDerivWithin_le_of_bilinear_of_le_one
+    comp (sd.mono sub) ov.uniqueDiffOn hv (by simp : (k:ℕ∞ω)≤∞) nl
+  rw [iteratedFDerivWithin_of_isOpen k ov hv] at product
+  apply product.trans
+  apply Finset.sum_le_sum
   intro i hi
-  have b₁ := lift.norm_iteratedFDeriv_comp_left sc (by simp : (i:ℕ∞ω)≤∞)
-  calc
-    _ ≤ ‖lift‖*‖iteratedFDeriv ℝ i op (row x)‖ := b₁
-    _ ≤ 1*‖iteratedFDeriv ℝ i op (row x)‖ := mul_le_mul_of_nonneg_right nl (norm_nonneg _)
-    _ ≤ price := by simpa only [one_mul] using fees i hi
+  have ik := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+  rw [iteratedFDerivWithin_of_isOpen i ov hv,iteratedFDerivWithin_of_isOpen (k-i) ov hv]
+  have bound := spatial_operator_comp_price row op oΩ oU sr so x hx hr order i (ik.trans hk)
+    price (fun t ht => fees t (ht.trans ik))
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left bound (by positivity)) (norm_nonneg _)
 
 /-- After a spatial chart and its forcing have been chosen, the earlier
 operator price gives all spatial derivatives. The row needs to be onto
@@ -5924,7 +5905,7 @@ theorem original_terminal_spatial_position_at
       width^k*spatialNormalPositionFee row demand frame y order (k+1) price := by
   intro coeff pos
   obtain ⟨hR,hP⟩ := original_terminal_mean_reader_jets_at
-    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=_) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (strength:=strength) (weight:=weight) (rp:=rp)
     (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded)
     (c:=c) (j:=j) g materialCore inside hf solved metric order δ₁ price bought
