@@ -127,7 +127,9 @@ private theorem MaterialPhaseCollar.receiver_price (i N : ℕ) :
     rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
     exact jet.budget.2.2 k hk z (mem_singleton _)
   · have zero := notMem_tsupport_iff_eventuallyEq.mp live
-    rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+    rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds]
+    change (b:ℝ)^k * ‖iteratedFDeriv ℝ k (fun _ : CriticalEmbedding.E n ↦ (0:ℝ)) z‖ ≤ C
+    rw [iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
     exact hC
 
 /-- Purchase a finite list of visits at their actual requested
