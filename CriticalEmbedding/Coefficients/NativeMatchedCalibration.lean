@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMatchedSlicePrimitives
+import CriticalEmbedding.Coefficients.NativeMatchedSlicePush
 /-! The zero-polynomial slice carries the unique original costalk class
 whose image is the full parameter orientation of the same sheet. These
 classes calibrate both sides of every matched rectangle, point by point. -/
@@ -333,9 +333,6 @@ local notation "slice" => sliceOrientation (f := f) (lo := lo) (hi := hi) (code 
 local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
-theorem slice_pushes (w : X₁) : (sliceAt (π₁ w)).push cDim (prim₁ w)=prim₂ (φ w) := by
-  exact germPushes (sliceAt (π₁ w)) cDim (sliceB w) (prim₂ (φ w))
-
 local notation "pushesAt" => slice_pushes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
@@ -490,7 +487,6 @@ theorem calibratedMixed_at_zero (v : Flag Idx 0) (k : ℕ) :
     (TopCat.ext fun _ => rfl) ent₁ ent₂ sys₁ sys₂ smallStart largeStart round₁ free₁ above₂ vert v k
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.slice_pushes
 #print axioms MatchedEnergyRoom.fullPrimitive_flip
 #print axioms MatchedEnergyRoom.smallPrimitive_flip
 #print axioms MatchedEnergyRoom.small_sheet_near
