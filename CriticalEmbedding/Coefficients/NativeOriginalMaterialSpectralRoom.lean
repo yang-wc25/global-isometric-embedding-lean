@@ -2195,7 +2195,8 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
         L.u L.right L.left (w₀ u ξ) group ∧
       InstalledCubicSuccess j metric coords (fr.comp (C₀ z₀)) des (originalChartTensorEquiv j hx σ₀) sign ∧
       (fr.comp (C₀ z₀)) (originalChartTensorEquiv j hx σ₀)=0 := by
-  have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
+  have ans := MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+    b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j L
     g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
     labels basis metric positive coords
   exact ⟨ans.1,ans.2.1.forget,ans.2.2⟩
@@ -2230,7 +2231,8 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
         L.u L.right L.left (w₀ u ξ) group ∧
       InstalledCubicSuccess j metric coords (fr.comp (C₀ z₀)) des (originalChartTensorEquiv j hx σ₀) sign := by
-  let h := L.nominal_core_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
+  let h := MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
+    b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j L
     g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
     labels basis metric positive coords
   exact ⟨h.1,h.2.1⟩
@@ -2428,7 +2430,8 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   have sameTensor : σᵢ=σ₀ :=
     (P.nativeStressAtMark_eq_tensor b parameter u hp imm lift).trans
       (P.heldTensor_eq_native_at_mark b (parameter,u) hp imm lift)
-  have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
+  have ans := MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+    b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j L
     g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
     labels (frame x) metric positive coords
   let z₀ : Host₀ := ((extChartAt IM c) x,a,t)
