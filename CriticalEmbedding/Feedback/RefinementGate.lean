@@ -88,12 +88,83 @@ theorem refinement_gate (stage : ℕ) {depth : ℕ}
 /-- All geometric constants in this price are independent of the
 number of chosen lattice points. The wider double carrier is charged at
 most a factor two per derivative on the original tensor. -/
+def gridCoefficient (n J : ℕ) (K : ℝ)
+    (rooms sheets angles : ℕ) (radius atom C transition : ℝ) : ℝ :=
+  let B := ((rooms*sheets*angles:ℕ):ℝ) * (2*radius+3)^n * atom
+  2^J*C + B*(forcingTransitionPrice transition J * visitOrderMass J K)
+
 def layerCoefficient (par : PhysicalFeedbackParameters n stage) (J : ℕ)
     (fee solution : Fin (ℓ+1) → ℝ) (initial P freq : ℝ)
     (rooms sheets angles : ℕ) (radius atom C transition : ℝ) : ℝ :=
   let B := ((rooms*sheets*angles:ℕ):ℝ) * (2*radius+3)^n * atom
   let K := unweightedVisitPrice par J fee solution initial P freq
   2^J*C + B*(forcingTransitionPrice transition J * visitOrderMass J K)
+
+theorem grid_defect_of_columns {Room : Type*} [Fintype Room]
+    (par : PhysicalFeedbackParameters n stage)
+    (smallAngle : par.η < blockExponent stage/400000)
+    (J : ℕ) (K : ℝ)
+    (site : Site) (T : Tensor) (A : PhysicalBand n M)
+    (W U : QuarticWeight n M) (j : Fin A.count → Fin W.count) (l : Fin A.count → Fin U.count)
+    (sw : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField (j i)))
+    (su : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (U.imagField (l i)))
+    (mass : Fin A.count → ℝ) (nn : ∀ i, 0 ≤ mass i)
+    (room : Fin A.count → Room) (sheet angle : Fin A.count → ℕ)
+    (index : Fin A.count → Fin n → ℤ)
+    (unique : Injective (fun i => (room i,sheet i,angle i,index i)))
+    (rooms sheets angles : ℕ)
+    (hs : ∀ i, sheet i < sheets) (ha : ∀ i, angle i < angles)
+    (owner : Room → idx) (S : Fin A.count → Set M)
+    (closed : ∀ i, IsClosed (S i)) (inside : ∀ i, S i ⊆ site.window (owner (room i)))
+    (old : ∀ i, tsupport (W.realField (j i)) ⊆ S i ∧ tsupport (W.imagField (j i)) ⊆ S i)
+    (live : ∀ i, tsupport (U.realField (l i)) ⊆ S i ∧ tsupport (U.imagField (l i)) ⊆ S i)
+    (step d doubled : Pos) (fine : (step:ℝ) ≤ d) (wide : (d:ℝ) ≤ doubled)
+    (tight : (doubled:ℝ) ≤ 2*d) (short : (doubled:ℝ) ≤ 1)
+    (radius atom C : ℝ) (nr : 0 ≤ radius) (na : 0 ≤ atom)
+    (overlap : ∀ x : M, ∃ kept : Finset Room, kept.card ≤ rooms ∧
+      ∀ i, x ∈ S i → room i ∈ kept)
+    (close : ∀ i, ∀ x ∈ S i, ∀ k,
+      |(site.chart (owner (room i)) x - physicalLatticeSite (step:ℝ) (index i)) k| ≤
+        (d:ℝ)*(radius/site.amplitude^par.β))
+    (massBound : ∀ i, mass i ≤ ((step:ℝ)/d)^n * atom) :
+    let h := site.amplitude
+    let r := h^(3*blockExponent stage/8192)
+    let before := A.measured W j sw mass
+    let after := A.measured U l su mass
+    let amount := gridCoefficient n J K rooms sheets angles
+      radius atom C (site.transition J)
+    (∀ i, let e := site.chart (owner (room i))
+          ForcingJet J doubled e.target (e '' S i)
+            (chartTensorField e (gramChange (W:=W) (U:=U) (j i) (l i)))
+            (visitOrderMass J K * h^incomingExponent par)) →
+    Priced site (before.defect site T) J d (C*r) →
+    Priced site (after.defect site T) J d (amount*r) := by
+  intro h r before after amount rows entry
+  let B := ((rooms*sheets*angles:ℕ):ℝ) * (2*radius+3)^n * atom
+  have count (x : M) : (∑ i : Fin A.count with x ∈ S i, |mass i|) ≤ B*h^(-(n:ℝ)*par.β) := by
+    obtain ⟨kept,size,active⟩ := overlap x
+    exact layer_mass_occupancy (Finset.univ.filter (fun i => x ∈ S i)) kept
+      room sheet angle index unique rooms sheets angles size
+      (fun i hi => active i (Finset.mem_filter.mp hi).2) (fun i _ => hs i) (fun i _ => ha i)
+      (fun c => site.chart (owner c) x) step d fine nr site.positive site.small par.beta_pos.le na
+      (fun i hi => close i x (Finset.mem_filter.mp hi).2) mass
+      (fun i _ => by rw [abs_of_nonneg (nn i)];exact massBound i)
+  have scaled : Priced site (before.defect site T) J doubled (2^J*C*r) := by
+    intro a
+    have q := (entry a).change_width (v:=doubled) (le_refl J) Subset.rfl Subset.rfl
+    apply q.increase
+    rw [mul_assoc (2^J)]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity)
+      (max_le (by norm_num) ((div_le_iff₀ d.property).mpr tight)) _) (entry a).budget.2.1
+  have shifted := owner_defect_of_columns par smallAngle J K
+    site T A W U j l sw su mass nn (fun i => owner (room i)) S closed inside old live
+    doubled short B (2^J*C) (by unfold B;positivity) count rows scaled
+  intro b
+  have back := (shifted b).change_width (v:=d) (le_refl J) Subset.rfl Subset.rfl
+  rw [max_eq_left ((div_le_one doubled.property).mpr wide),one_pow,one_mul] at back
+  exact back
+
+#print axioms grid_defect_of_columns
 
 theorem grid_defect {Room : Type*} [Fintype Room]
     (par : PhysicalFeedbackParameters n stage)
@@ -134,29 +205,17 @@ theorem grid_defect {Room : Type*} [Fintype Room]
     Priced site (before.defect site T) J d (C*r) →
     Priced site (after.defect site T) J d (amount*r) := by
   intro h r before after amount rows entry
-  let B := ((rooms*sheets*angles:ℕ):ℝ) * (2*radius+3)^n * atom
-  have count (x : M) : (∑ i : Fin A.count with x ∈ S i, |mass i|) ≤ B*h^(-(n:ℝ)*par.β) := by
-    obtain ⟨kept,size,active⟩ := overlap x
-    exact layer_mass_occupancy (Finset.univ.filter (fun i => x ∈ S i)) kept
-      room sheet angle index unique rooms sheets angles size
-      (fun i hi => active i (Finset.mem_filter.mp hi).2) (fun i _ => hs i) (fun i _ => ha i)
-      (fun c => site.chart (owner c) x) step d fine nr site.positive site.small par.beta_pos.le na
-      (fun i hi => close i x (Finset.mem_filter.mp hi).2) mass
-      (fun i _ => by rw [abs_of_nonneg (nn i)];exact massBound i)
-  have scaled : Priced site (before.defect site T) J doubled (2^J*C*r) := by
-    intro a
-    have q := (entry a).change_width (v:=doubled) (le_refl J) Subset.rfl Subset.rfl
-    apply q.increase
-    rw [mul_assoc (2^J)]
-    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity)
-      (max_le (by norm_num) ((div_le_iff₀ d.property).mpr tight)) _) (entry a).budget.2.1
-  have shifted := owner_defect par smallAngle J fee solution nf ns initial P freq start np fq
-    site T A W U j l sw su mass nn (fun i => owner (room i)) S closed inside old live
-    doubled short B (2^J*C) (by unfold B;positivity) count rows scaled
-  intro b
-  have back := (shifted b).change_width (v:=d) (le_refl J) Subset.rfl Subset.rfl
-  rw [max_eq_left ((div_le_one doubled.property).mpr wide),one_pow,one_mul] at back
-  exact back
+  let K := unweightedVisitPrice par J fee solution initial P freq
+  refine grid_defect_of_columns par smallAngle J K site T A W U j l sw su mass nn
+    room sheet angle index unique rooms sheets angles hs ha owner S closed inside old live
+    step d doubled fine wide tight short radius atom C nr na overlap close massBound ?_ entry
+  intro i
+  have maximal (b : idx) : site.chart b ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
+  exact priced_owner_column par smallAngle J fee solution nf ns initial P freq start np fq
+    site.positive site.small doubled short (site.chart (owner (room i))) (maximal _) (j i) (l i)
+    (sw i) (su i) (S i) (closed i) ((inside i).trans (site.inside _))
+    (old i) (live i) (rows i)
 
 #print axioms grid_defect
 

@@ -85,7 +85,7 @@ def visitOrderMass (J : ℕ) (P : ℝ) := visitGramPrice J P * (32^(8*(J+1)))^J
 def incomingExponent (par : PhysicalFeedbackParameters n stage) :=
   primaryVisitExponent par - (primaryVisitExponent par+2*par.η)/8
 
-theorem owner_gram_change (par : PhysicalFeedbackParameters n stage) (J : ℕ)
+theorem owner_gram_change_on_support (par : PhysicalFeedbackParameters n stage) (J : ℕ)
     {P h : ℝ} (cp : 0 < P) (hp : 0 < h) (unit : h ≤ 1)
     (d : Pos) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
     {W U : QuarticWeight n M} (early : WeightCarrierTable W) (late : WeightCarrierTable U)
@@ -95,7 +95,7 @@ theorem owner_gram_change (par : PhysicalFeedbackParameters n stage) (J : ℕ)
     (old : tsupport (W.realField j) ⊆ S ∧ tsupport (W.imagField j) ⊆ S)
     (live : tsupport (U.realField l) ⊆ S ∧ tsupport (U.imagField l) ⊆ S)
     (O : Set X) (op : IsOpen O) (inside : e '' S ⊆ O) (guard : O ⊆ e.target)
-    (first : ∀ x ∈ e.target, registeredPackSize (bandVelocity W j e x) ≤ P*h^(-par.η) ∧
+    (first : ∀ x ∈ e '' S, registeredPackSize (bandVelocity W j e x) ≤ P*h^(-par.η) ∧
       registeredPackSize (bandVelocity U l e x - bandVelocity W j e x) ≤ P*h^(blockExponent stage/1024))
     (base : RegisteredClockJet (8*(J+1)) d O
       (fun x => fullIntegerVelocityOperators early e x (some j)) (P*h^(-par.η)))
@@ -110,7 +110,7 @@ theorem owner_gram_change (par : PhysicalFeedbackParameters n stage) (J : ℕ)
   let amount := visitGramPrice J P
   have pn : 0 < amount := by unfold amount visitGramPrice;positivity
   have low (x : X) (hx : x ∈ e '' S) : ‖f x‖ ≤ amount*h^primaryVisitExponent par := by
-    obtain ⟨q,a⟩ := first x (guard (inside hx))
+    obtain ⟨q,a⟩ := first x hx
     rw [formula]
     exact (bandGram_value j l e x par hp unit cp q a).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
@@ -147,6 +147,29 @@ theorem owner_gram_change (par : PhysicalFeedbackParameters n stage) (J : ℕ)
   change (d:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ ≤ _
   rw [(eqLocal.iteratedFDeriv ℝ k).eq_of_nhds]
   exact paid.budget.2.2 k hk x (mem_univ _)
+
+#print axioms owner_gram_change_on_support
+
+theorem owner_gram_change (par : PhysicalFeedbackParameters n stage) (J : ℕ)
+    {P h : ℝ} (cp : 0 < P) (hp : 0 < h) (unit : h ≤ 1)
+    (d : Pos) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+    {W U : QuarticWeight n M} (early : WeightCarrierTable W) (late : WeightCarrierTable U)
+    (j : Fin W.count) (l : Fin U.count)
+    (sw : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField j)) (su : ContMDiff IM 𝓘(ℝ,Y) ∞ (U.imagField l))
+    (S : Set M) (closed : IsClosed S) (owned : S ⊆ e.source)
+    (old : tsupport (W.realField j) ⊆ S ∧ tsupport (W.imagField j) ⊆ S)
+    (live : tsupport (U.realField l) ⊆ S ∧ tsupport (U.imagField l) ⊆ S)
+    (O : Set X) (op : IsOpen O) (inside : e '' S ⊆ O) (guard : O ⊆ e.target)
+    (first : ∀ x ∈ e.target, registeredPackSize (bandVelocity W j e x) ≤ P*h^(-par.η) ∧
+      registeredPackSize (bandVelocity U l e x - bandVelocity W j e x) ≤ P*h^(blockExponent stage/1024))
+    (base : RegisteredClockJet (8*(J+1)) d O
+      (fun x => fullIntegerVelocityOperators early e x (some j)) (P*h^(-par.η)))
+    (last : RegisteredClockJet (8*(J+1)) d O
+      (fun x => fullIntegerVelocityOperators late e x (some l)) (P*h^(-par.η))) :
+    ForcingJet J d e.target (e '' S) (chartTensorField e (gramChange (W:=W) (U:=U) j l))
+      (visitOrderMass J P * h^incomingExponent par) := by
+  exact owner_gram_change_on_support par J cp hp unit d e he early late j l sw su S closed owned
+    old live O op inside guard (fun x hx => first x (guard (inside hx))) base last
 
 #print axioms owner_gram_change
 
