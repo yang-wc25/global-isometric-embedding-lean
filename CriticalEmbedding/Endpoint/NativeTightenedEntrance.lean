@@ -88,7 +88,10 @@ theorem EndpointReferenceTable.restrict_common_grid
     ∀ r t, t ≤ finiteExitCap A B tail guard hg r ↔
       t ≤ finiteExitCap A B budget guard hg r ∧ t ≤ common r ∧ t ≤ h := by
   intro h tail
-  have spec := installedQuarticAmplitude_spec A B budget paid guard hg
+  have capPos (r : ℕ) : 0 < finiteExitCap A B budget guard hg r :=
+    (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1,zero_lt_one⟩ le_rfl budget paid guard hg r).1
+  have spec := physicalInitialAmplitude_spec A B.block (finiteExitCap A B budget guard hg) guard hg capPos
+  have entered : h ≤ finiteExitCap A B budget guard hg 0 := spec.2.2.trans (min_le_left _ _)
   have under (r : ℕ) : tail r ≤ budget r := (min_le_left _ _).trans (min_le_left _ _)
   have paidHead : h ≤ budget 0 :=
     (installedQuarticAmplitude_tighter_iff A B budget budget guard hg le_rfl).mp rfl
@@ -103,7 +106,7 @@ theorem EndpointReferenceTable.restrict_common_grid
   refine ⟨fun r ↦ ⟨lt_min (lt_min (paid r) (pos r)) spec.1,under r⟩,
     min_eq_right (le_min paidHead first),
     (installedQuarticAmplitude_common_grid_iff A B budget common guard hg).mpr first,
-    (split 0 h).mpr ⟨spec.2.2,first,le_rfl⟩,?_,split⟩
+    (split 0 h).mpr ⟨entered,first,le_rfl⟩,?_,split⟩
   intro r t u hp limit
   exact table r t u hp ((split (r+1) t).mp limit).1
 

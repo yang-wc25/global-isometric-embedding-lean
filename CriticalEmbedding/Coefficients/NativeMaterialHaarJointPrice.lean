@@ -20,6 +20,7 @@ open CriticalEmbedding.Phase1 SignedPencils.P04 Installation
 open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+open scoped NativeRadialOperators
 
 theorem nativeRadialSourceSplit_contracts (k:ℕ) (t:NativeMarkSource 96 (k+1)) :
     ‖nativeRadialSourceSplit k t‖≤‖t‖ := by
@@ -168,6 +169,7 @@ theorem MaterialHaarRoom.RadialGaussianReadings.joint_price
     exact max_le_max ((collapse.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) cn)) le_rfl
   have mapBody (θ:Θ') (h:θ∈K') : collapse θ∈K := fun l _=>(stays l ⟨θ (labels l),h _ (mem_univ _)⟩).1
   have maps:MapsTo spatial observed' observed:=fun _ h=>⟨mapBody _ h.1,h.2⟩
+  dsimp only [MaterialHaarRoom.JointCoefficientPrice]
   intro label count coefficient germ l
   obtain ⟨j,rfl⟩:=labels.surjective label
   let last:Y'→L[ℝ]ℝ := ((ContinuousLinearMap.snd ℝ _ _).comp (split j)).comp (ContinuousLinearMap.fst ℝ _ _)

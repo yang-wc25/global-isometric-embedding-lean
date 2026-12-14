@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeRadialGaussianOperators
 import CriticalEmbedding.Coefficients.NativeRadialGaussianParameters
 import CriticalEmbedding.Coefficients.NativeWeightedJetPair
 
@@ -18,6 +19,7 @@ open scoped ContDiff Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+open scoped NativeRadialOperators
 
 /-- Precomposition with the contraction costs at most one at every order.
 The tuple and scale share the same width in the final composition. -/

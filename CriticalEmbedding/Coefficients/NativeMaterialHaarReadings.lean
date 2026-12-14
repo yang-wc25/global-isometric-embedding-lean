@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeRadialGaussianOperators
 import CriticalEmbedding.Feedback.MaterialHaarRoom
 import CriticalEmbedding.Feedback.RadialSamplingPrice
 import CriticalEmbedding.Coefficients.NativeRadialGaussianParameters
@@ -23,6 +24,7 @@ open CriticalEmbedding.Phase1 SignedPencils.P04
 open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+open scoped NativeRadialOperators
 
 variable {n : ℕ} {M : Type*}
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
