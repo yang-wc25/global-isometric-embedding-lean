@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredRowCalibration
 import CriticalEmbedding.Coefficients.NativeRadialAngularField
 import CriticalEmbedding.Coefficients.NativeMaterialHaarReadings
+import CriticalEmbedding.Coefficients.NativeWeakFrameTransport
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
@@ -1096,13 +1097,12 @@ theorem OriginalTerminalTemplates.Address.action_eq_registered (a:book.Address i
 /-- The weak read of the nominated covector at the live action is bounded
 by its physical image. Only the registered spare coordinates of the old
 frame are used, so the estimate is independent of the ordinary gains. -/
-theorem OriginalTerminalTemplates.Address.weak_read_at_registered
+theorem OriginalTerminalTemplates.Address.weak_read_at_projection
     (a:book.Address i side) (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u)
     (reads:a.readsFrame book frames) {n₁ p₁:ℕ} (F₀:OldFrame n₁ p₁ qFrame)
     (spare:∀ k:Rnormal,F₀.kind (names.symm (.inr (.inr k)))≠.ordinary)
-    (F₁:ObsOut→L[ℝ]Target) (phys:∀ v:ObsOut,‖terminalNonordinaryProjection F₀ v‖≤‖F₁ v‖)
     (cov:StrongDual ℝ ObsOut) :
-    ‖nativeWeakOutputRead names (cov.comp a.action)‖≤‖F₁ ((InnerProductSpace.toDual ℝ ObsOut).symm cov)‖ := by
+    ‖nativeWeakOutputRead names (cov.comp a.action)‖≤‖terminalNonordinaryProjection F₀ ((InnerProductSpace.toDual ℝ ObsOut).symm cov)‖ := by
   let v:ObsOut:=(InnerProductSpace.toDual ℝ ObsOut).symm cov
   let z:=terminalNonordinaryProjection F₀ v
   have agrees (k:Rnormal):z (names.symm (.inr (.inr k)))=v (names.symm (.inr (.inr k))):=by
@@ -1114,7 +1114,49 @@ theorem OriginalTerminalTemplates.Address.weak_read_at_registered
   have weak:=completeObservationOutputEquiv_weak_read_bound names names (Nrm p) (a.room.val.frame p)
     (frames p) cov z agrees
   rw [a.action_eq_registered book frames reads]
-  exact weak.trans (phys v)
+  exact weak
+
+
+theorem OriginalTerminalTemplates.Address.weak_read_at_registered
+    (a:book.Address i side) (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u)
+    (reads:a.readsFrame book frames) {n₁ p₁:ℕ} (F₀:OldFrame n₁ p₁ qFrame)
+    (spare:∀ k:Rnormal,F₀.kind (names.symm (.inr (.inr k)))≠.ordinary)
+    (F₁:ObsOut→L[ℝ]Target) (phys:∀ v:ObsOut,‖terminalNonordinaryProjection F₀ v‖≤‖F₁ v‖)
+    (cov:StrongDual ℝ ObsOut) :
+    ‖nativeWeakOutputRead names (cov.comp a.action)‖≤‖F₁ ((InnerProductSpace.toDual ℝ ObsOut).symm cov)‖ := by
+  exact (a.weak_read_at_projection book frames reads F₀ spare cov).trans
+    (phys ((InnerProductSpace.toDual ℝ ObsOut).symm cov))
+
+/-- The same registered action reads the retained projection after a
+single perturbation paid by the change of physical frames. The chosen
+action works for every covector of the original material cell. -/
+theorem OriginalTerminalTemplates.Address.weak_read_at_near_frame
+    (a:book.Address i side) (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u)
+    (reads:a.readsFrame book frames) {n₁ p₁:ℕ} (F₀:OldFrame n₁ p₁ qFrame)
+    (spare:∀ k:Rnormal,F₀.kind (names.symm (.inr (.inr k)))≠.ordinary)
+    (F G:ObsOut→L[ℝ]Target)
+    (phys:∀ v:ObsOut,‖terminalNonordinaryProjection F₀ v‖≤‖F v‖) :
+    ∃ action:ObsOut→L[ℝ]ObsOut,_root_.Dist.dist action a.action≤‖G-F‖ ∧
+      ∀ cov:StrongDual ℝ ObsOut,
+        ‖nativeWeakOutputRead names (cov.comp action)‖≤
+          ‖G ((InnerProductSpace.toDual ℝ ObsOut).symm cov)‖ := by
+  have idempotent:(terminalNonordinaryProjection F₀).comp
+      (terminalNonordinaryProjection F₀)=terminalNonordinaryProjection F₀ := by
+    apply ContinuousLinearMap.ext
+    intro v
+    apply terminalNonordinaryProjection_fixed F₀ (terminalNonordinaryProjection F₀ v)
+    intro j ordinary
+    rw [terminalNonordinaryProjection_coordinate,if_pos ordinary,mul_zero]
+  obtain ⟨action,close,read⟩ := exists_near_action_of_frame_domination
+    (terminalNonordinaryProjection F₀) a.action F G idempotent phys a.orthogonal
+  refine ⟨action,close,?_⟩
+  intro cov
+  obtain ⟨shifted,same,bound⟩ := read cov
+  rw [same]
+  exact (a.weak_read_at_projection book frames reads F₀ spare shifted).trans bound
+
+#print axioms OriginalTerminalTemplates.Address.weak_read_at_projection
+#print axioms OriginalTerminalTemplates.Address.weak_read_at_near_frame
 
 
 def OriginalTerminalTemplates.Address.physicalAt (a:book.Address i side) (x:M)
@@ -19226,9 +19268,97 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_prices
 
 include hh rawSmooth in
 /-- Every angular sample of an active fixed cell retains positive energy in the
-original two physical vectors. The weak covector is tested at the registered
-live action, while the section point and its right vectors stay at the fixed
-anchor. Both angular displacements and coefficients belong to that cell. -/
+original two physical vectors. The weak covector is tested at an action within
+the purchased radius of the registered live action, while the section point
+and its right vectors stay at the fixed anchor. Both angular displacements
+and coefficients belong to that cell. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales_near
+    (a:M) (charts:∀ l,(atlas.chart l).toPartialEquiv=extChartAt IM (chart l))
+    (center:Model) (hy:center+(terminalWidth:ℝ) • y∈(extChartAt IM (chart i)).target)
+    (actual:(extChartAt IM (chart i)).symm (center+(terminalWidth:ℝ) • y)=x)
+    (solve:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs:1≤strength) (rangeχ:∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked:∀ h,tsupport (d h)⊆interior {z | χ h z=1})
+    (imm:∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) (rad:ℝ)
+    (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot:OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hflag:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hsite:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (smooth:∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    {issuedScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth x)
+      (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) P issuedScale)
+    (strong:∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names))
+    {n₁ p₁:ℕ} (F₀:OldFrame n₁ p₁ qFrame)
+    (spare:∀ k:Rnormal,F₀.kind (names.symm (.inr (.inr k)))≠.ordinary)
+    (phys:∀ v:ObsOut,‖terminalNonordinaryProjection F₀ v‖≤‖N.frame y v‖)
+    (point:Model) (frameClose:‖N.frame point-N.frame y‖≤r)
+    (close:_root_.Dist.dist (N.row point,fderiv ℝ N.row point)
+      (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+        (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
+       originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)≤δ₁) :
+    ∀ amp∈Icc 0 r,∀ j:Fin P.count,let fixed:=anchors.frozen (menu.index j).val
+      fixed.GroundPairAtScale book (((fixed.mark,fixed.action),(N.row point,fderiv ℝ N.row point)),N.frame point) amp (r^2) := by
+  intro amp ampRange j
+  obtain ⟨v,_,_,live₀,member₀,physical₀,_⟩:=
+    (menu.selected (menu.index j).val).mp (menu.index j).property
+  let z₀:=live₀
+  have member:=member₀
+  have physical:=physical₀
+  let l := (menu.index j).val
+  let A := anchors.family i true l.1
+  let live := anchors.matched l z₀ member
+  let fixed := anchors.frozen l
+  let stem := (fixed.mark,fixed.action)
+  have move : _root_.Dist.dist stem (live.mark,live.action)≤δ₁ :=
+    (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos])
+  have real := OriginalTerminalTemplates.Address.reached_registered_pair (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
+    book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
+  have «near» : _root_.Dist.dist (N.row point,fderiv ℝ N.row point) (live.nominalJetPair book)≤δ₁ := by
+    rw [real]
+    exact close
+  let T:=book.template i true l.1
+  let sample:=(stem,(N.row point,fderiv ℝ N.row point))
+  let cell:=T.cell (A.index l.2)
+  let src:=T.source (A.index l.2).val
+  have hc:‖N.row point-(live.nominalJetPair book).1‖≤r:=by
+    apply le_trans _ δsmall
+    simpa only [←dist_eq_norm] using
+      (le_max_left (_root_.Dist.dist (N.row point) (live.nominalJetPair book).1)
+        (_root_.Dist.dist (fderiv ℝ N.row point) (live.nominalJetPair book).2)).trans «near»
+  have hd':‖fderiv ℝ N.row point-(live.nominalJetPair book).2‖≤r:=by
+    apply le_trans _ δsmall
+    simpa only [←dist_eq_norm] using
+      (le_max_right (_root_.Dist.dist (N.row point) (live.nominalJetPair book).1)
+        (_root_.Dist.dist (fderiv ℝ N.row point) (live.nominalJetPair book).2)).trans «near»
+  have rp:0<r:=T.positive
+  obtain ⟨action,actionMove,read⟩:=live.weak_read_at_near_frame book
+    (seeds.basis a) physical.1 F₀ spare (N.frame y) (N.frame point) phys
+  have readingMove:_root_.Dist.dist (live.mark,action) z₀.val≤r := by
+    change max (_root_.Dist.dist live.mark live.mark) (_root_.Dist.dist action live.action)≤r
+    rw [dist_self]
+    exact max_le rp.le (actionMove.trans frameClose)
+  change fixed.GroundPairAtScale book ((stem,(N.row point,fderiv ℝ N.row point)),N.frame point) amp (r^2)
+  intro t ht
+  let pt:=(sample,cell.sectionPoint sample+amp • t)
+  let cov:=metricRowCoefficient met (N.row point)
+    (mixedStressCovector j₀ (src.chart (1,cell.angle pt)) (cell.right pt 0))
+  have weak:=strong i true l.1 (A.index l.2) z₀ (A.inside l.2 member) stem
+    (move.trans δsmall) (N.row point) hc (fderiv ℝ N.row point) hd' amp ampRange.1 ampRange.2 t ht
+    (live.mark,action) readingMove
+  change r<‖nativeWeakOutputRead names (cov.comp action)‖ at weak
+  have visible:=read cov
+  let raw₀:=fixed.gaussianRaw book (amp • t,(sample,N.frame point))
+  have first:r≤‖raw₀.2.2.2.1‖:=weak.le.trans visible
+  change r^2≤‖raw₀.2.2.2.1‖^2+‖raw₀.2.2.2.2‖^2
+  exact (pow_le_pow_left₀ rp.le first 2).trans (le_add_of_nonneg_right (sq_nonneg _))
+
+
+include hh rawSmooth in
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
     (a:M) (charts:∀ l,(atlas.chart l).toPartialEquiv=extChartAt IM (chart l))
     (center:Model) (hy:center+(terminalWidth:ℝ) • y∈(extChartAt IM (chart i)).target)
@@ -19257,55 +19387,14 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)≤δ₁) :
     ∀ amp∈Icc 0 r,∀ j:Fin P.count,let fixed:=anchors.frozen (menu.index j).val
       fixed.GroundPairAtScale book (((fixed.mark,fixed.action),(N.row y,fderiv ℝ N.row y)),N.frame y) amp (r^2) := by
-  intro amp ampRange j
-  obtain ⟨v,_,_,live₀,member₀,physical₀,_⟩:=
-    (menu.selected (menu.index j).val).mp (menu.index j).property
-  let z₀:=live₀
-  have member:=member₀
-  have physical:=physical₀
-  let l := (menu.index j).val
-  let A := anchors.family i true l.1
-  let live := anchors.matched l z₀ member
-  let fixed := anchors.frozen l
-  let stem := (fixed.mark,fixed.action)
-  have move : _root_.dist stem (live.mark,live.action)≤δ₁ :=
-    (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos])
-  have real := OriginalTerminalTemplates.Address.reached_registered_pair (width:=width) (pulseWidth:=pulseWidth)
+  exact menu.reached_ground_pair_at_scales_near (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
-    book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-  have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
-    rw [real]
-    exact close
-  let T:=book.template i true l.1
-  let sample:=(stem,(N.row y,fderiv ℝ N.row y))
-  let cell:=T.cell (A.index l.2)
-  let src:=T.source (A.index l.2).val
-  have hc:‖N.row y-(live.nominalJetPair book).1‖≤r:=by
-    apply le_trans _ δsmall
-    simpa only [←dist_eq_norm] using
-      (le_max_left (_root_.dist (N.row y) (live.nominalJetPair book).1)
-        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
-  have hd':‖fderiv ℝ N.row y-(live.nominalJetPair book).2‖≤r:=by
-    apply le_trans _ δsmall
-    simpa only [←dist_eq_norm] using
-      (le_max_right (_root_.dist (N.row y) (live.nominalJetPair book).1)
-        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
-  have rp:0<r:=T.positive
-  intro t ht
-  let pt:=(sample,cell.sectionPoint sample+amp • t)
-  let cov:=metricRowCoefficient met (N.row y)
-    (mixedStressCovector j₀ (src.chart (1,cell.angle pt)) (cell.right pt 0))
-  have weak:=strong i true l.1 (A.index l.2) z₀ (A.inside l.2 member) stem
-    (move.trans δsmall) (N.row y) hc (fderiv ℝ N.row y) hd' amp ampRange.1 ampRange.2 t ht
-    z₀.val (by simpa only [dist_self] using rp.le)
-  change r<‖nativeWeakOutputRead names (cov.comp live.action)‖ at weak
-  have visible:=live.weak_read_at_registered book (seeds.basis a) physical.1 F₀ spare
-    (N.frame y) phys cov
-  let raw₀:=fixed.gaussianRaw book (amp • t,(sample,N.frame y))
-  have first:r≤‖raw₀.2.2.2.1‖:=weak.le.trans visible
-  change r^2≤‖raw₀.2.2.2.1‖^2+‖raw₀.2.2.2.2‖^2
-  exact (pow_le_pow_left₀ rp.le first 2).trans (le_add_of_nonneg_right (sq_nonneg _))
+    anchors hx a charts center hy actual solve hs rangeχ marked imm rad geom rot
+    hd hflag hsite smooth strong F₀ spare phys y
+    (by simpa only [sub_self,norm_zero] using (δpos.trans_le δsmall).le) close
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales_near
 
 
 include hh rawSmooth in
