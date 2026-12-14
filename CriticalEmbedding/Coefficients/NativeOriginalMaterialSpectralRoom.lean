@@ -1743,7 +1743,12 @@ theorem OriginalPolarSeeds.installed_signed_targets
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
               g imm old sign order κ jets tensor metric coords (chart i) (center i) s y Y₀ := by
   intro valid cores inside η early menus
-  have hwidth := seeds.original_terminal_width (Radii:=Radii) (baseField:=baseField)
+  have hwidth := OriginalPolarSeeds.original_terminal_width
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀) (h₇:=h₇)
+    (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) tensor b href imm hf hd hflag hsite solved smoothWeight
     chart charts total η htotal (originalStructuredTolerance_pos hk hgeo)
   obtain ⟨hratio,last,hlast,small⟩ := hwidth
@@ -1751,7 +1756,7 @@ theorem OriginalPolarSeeds.installed_signed_targets
   intro s ratio narrow x
   obtain ⟨a,ha,pay⟩ := funded_polar_material_full_jet («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀)
+    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀) (h₇:=h₇)
     (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
     (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (polarGap:=polarGap)
     (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
