@@ -64,15 +64,16 @@ theorem spectral_tangent_change {a c x : M} (ha : x∈(extChartAt IM a).source) 
   change tc v = (TrV a).coordChangeL ℝ (TrV c) x (ta v)
   rw [eq,ta.symm_apply_apply]
 
-variable (b : Module.Basis (Fin n) ℝ Model)
-
 /-- Convert the original primitive array at the anchor to the actual
 model of the stress trivialization, without choosing a frame at the point. -/
-def spectralAnchorMap (a : M) : Primitives →L[ℝ] SF₁ :=
-  (NativeStress.coordinateEquiv b).symm.toContinuousLinearMap.comp
-    (modelPrimitiveCoordinates (I := IM) b a).symm.toContinuousLinearMap
+def spectralAnchorMap (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (a : M) : Primitives →L[ℝ] SF₁ :=
+  let src : StressCoordinateModel n ≃L[ℝ] Primitives := modelPrimitiveCoordinates (I := IM) b a
+  let dst : SF₁ ≃L[ℝ] StressCoordinateModel n := NativeStress.coordinateEquiv b
+  dst.symm.toContinuousLinearMap.comp src.symm.toContinuousLinearMap
 
-theorem spectralAnchorMap_original {a x : M} (ha : x∈(extChartAt IM a).source)
+theorem spectralAnchorMap_original (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    {a x : M} (ha : x∈(extChartAt IM a).source)
     (Q : Old x) : spectralAnchorMap b a (originalStressCoordinates (I := IM) b ha Q) =
       (TrS a).continuousLinearEquivAt ℝ x (spectral_stress_base ha) Q := by
   let src := (TrS a).continuousLinearEquivAt ℝ x (spectral_stress_base ha)
@@ -81,7 +82,7 @@ theorem spectralAnchorMap_original {a x : M} (ha : x∈(extChartAt IM a).source)
   have recovered : (modelPrimitiveCoordinates (I := IM) b a) v =
       originalStressCoordinates (I := IM) b ha Q :=
     (modelPrimitiveCoordinates (I := IM) b a).apply_symm_apply _
-  change spectralAnchorMap b a _ = src Q
+  change spectralAnchorMap b a (originalStressCoordinates (I := IM) b ha Q) = src Q
   apply src.symm.injective
   rw [src.symm_apply_apply]
   apply (originalStressCoordinates (I := IM) b ha).injective
@@ -90,11 +91,14 @@ theorem spectralAnchorMap_original {a x : M} (ha : x∈(extChartAt IM a).source)
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
 /-- The recipient uses its own fixed material coordinates on its entire chart. -/
-def spectralRecipientMap (j : H ≃ₗ[ℝ] SF₁) (c : M) : SF₁ →L[ℝ] H :=
-  (chartMaterialStressFrame j b c).toContinuousLinearEquiv.toContinuousLinearMap.comp
-    (NativeStress.coordinateEquiv b).toContinuousLinearMap
+def spectralRecipientMap (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (j : H ≃ₗ[ℝ] SF₁) (c : M) : SF₁ →L[ℝ] H :=
+  let src : SF₁ ≃L[ℝ] StressCoordinateModel n := NativeStress.coordinateEquiv b
+  let dst : StressCoordinateModel n ≃ₗ[ℝ] H := chartMaterialStressFrame j b c
+  dst.toContinuousLinearEquiv.toContinuousLinearMap.comp src.toContinuousLinearMap
 
-theorem spectralRecipientMap_original (j : H ≃ₗ[ℝ] SF₁) {c x : M}
+theorem spectralRecipientMap_original (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (j : H ≃ₗ[ℝ] SF₁) {c x : M}
     (hc : x∈(extChartAt IM c).source) (Q : Old x) :
     originalChartTensorEquiv j hc Q =
       spectralRecipientMap b j c ((TrS c).continuousLinearEquivAt ℝ x (spectral_stress_base hc) Q) := by
@@ -105,7 +109,8 @@ theorem spectralRecipientMap_original (j : H ≃ₗ[ℝ] SF₁) {c x : M}
   exact (congrArg (originalChartTensorEquiv j hc) eq.symm).trans
     (chartMaterialStressFrame_original j b hc (e (dst Q)))
 
-theorem spectral_stress_change (j : H ≃ₗ[ℝ] SF₁) {a c x : M}
+theorem spectral_stress_change (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (j : H ≃ₗ[ℝ] SF₁) {a c x : M}
     (ha : x∈(extChartAt IM a).source) (hc : x∈(extChartAt IM c).source) (Q : Old x)
     {u : Primitives} (given : u = originalStressCoordinates (I := IM) b ha Q) :
     originalChartTensorEquiv j hc Q =
@@ -141,7 +146,8 @@ private theorem compact_chart_cost {X V H : Type*} [TopologicalSpace X]
 
 /-- On a compact parameter space only the transition operators and their
 evaluations on the two continuous arrays enter the common overlap price. -/
-theorem compact_chart_overlap {X : Type*} [TopologicalSpace X] [CompactSpace X]
+theorem compact_chart_overlap (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {m r : ℕ} (anchor c : M) (foot : X → M) (cf : Continuous foot)
     (inside : ∀ w,(foot w)∈(extChartAt IM anchor).source)
     (D₀ : Set M) (compactD : IsCompact D₀) (inChart : D₀⊆(extChartAt IM c).source)

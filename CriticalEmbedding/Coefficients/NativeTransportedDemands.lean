@@ -208,11 +208,11 @@ theorem fullMetricRow_output_change_derivative {X N₂ : Type*}
   have rg : DifferentiableAt ℝ R₂ x :=
     ((metricRowRightInverse_smooth metric positive (G x) fullG).differentiableAt (by simp)).comp x
       hG.differentiableAt
-  have on : ∀ᶠ z in 𝓝 x,Surjective (F z) :=
+  have fullNearby : ∀ᶠ z in 𝓝 x,Surjective (F z) :=
     hf.continuousAt.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds onto)
   have same : ∀ᶠ z in 𝓝 x,(R₂ z).comp (L z)=R z ∧
       metricKernelProjection metric (G z)=metricKernelProjection metric (F z) := by
-    filter_upwards [on,align] with z hz eq
+    filter_upwards [fullNearby,align] with z hz eq
     change (metricRowRightInverse metric (G z)).comp (output z).toContinuousLinearMap=metricRowRightInverse metric (F z) ∧ _
     rw [eq]
     exact fullMetricRow_output_change metric positive (F z) hz (output z)
