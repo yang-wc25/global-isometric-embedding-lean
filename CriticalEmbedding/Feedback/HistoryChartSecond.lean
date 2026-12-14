@@ -73,7 +73,10 @@ theorem history_chart_second
     rw [Submodule.starProjection_orthogonal_val,Submodule.starProjection_eq_self_iff.mpr
       (show fderiv ℝ g (back z) w ∈ (fderiv ℝ g (back z)).range from ⟨w,rfl⟩),sub_self]
   change (firstJetNormal (fderiv ℝ f z)).starProjection (fderiv ℝ (fderiv ℝ f) z u v) = _
-  rw [normal,rule,map_add,tangent,zero_add]
+  have projection : (firstJetNormal (fderiv ℝ f z)).starProjection =
+      (firstJetNormal (fderiv ℝ g (back z))).starProjection :=
+    congrArg (fun K : Submodule ℝ Y => K.starProjection) normal
+  rw [projection,rule,map_add,tangent,zero_add]
   <;> rfl
 
 #print axioms history_chart_second
