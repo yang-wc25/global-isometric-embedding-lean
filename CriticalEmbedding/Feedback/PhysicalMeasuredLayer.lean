@@ -125,7 +125,9 @@ theorem measured_layer
   refine ⟨address,?_,?_⟩
   · intro p q eq
     apply distinct rooms (fun i => (names i).1)
-    exact Prod.ext (index.injective (congrArg Prod.fst eq)) (congrArg Prod.snd eq)
+    have short := congrArg (fun x : Room × Address => x.2) eq
+    have same := congrArg (fun x : Room × Address => x.1) eq
+    exact Prod.ext (index.injective same) short
   intro p a
   let j := room rooms p
   let r := slot rooms p
