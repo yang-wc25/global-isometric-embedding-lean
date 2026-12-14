@@ -217,8 +217,16 @@ local notation "src" => homologyRadius (f := f) (lo := lo) (hi := hi) (code := c
 local notation "g₀" => ({v : EnergyTangentProduct (Subtype.val a) |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val a) v) 0 α)} :
   Set (EnergyTangentProduct (Subtype.val a)))
-local notation "Xloc" => TopCat.of (Prod.fst (Subtype.val (smallN (getM l))))
-local notation "d₁" => SignedSubspaceChains.deck τ (Prod.fst (Subtype.val (smallN (getM l)))) (Subtype.property (smallN (getM l)))
+
+-- The carrier projects to a set of actual lifts. Give the projection
+-- this type before using its subtype as an object of TopCat.
+private abbrev linkedHomologySupport : Set (Atlas.PullbackTotal full ν) :=
+  (smallN (getM l)).val.1
+
+local notation "support₁" => linkedHomologySupport (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
+local notation "Xloc" => TopCat.of ↥(support₁)
+local notation "d₁" => SignedSubspaceChains.deck τ support₁ (smallN (getM l)).property
 local notation "chart" => smallTangentSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 local notation "entry" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l)
 local notation "actualIso" => linkedSmallRectangleIso (f := f) (lo := lo) (hi := hi) (code := code)
