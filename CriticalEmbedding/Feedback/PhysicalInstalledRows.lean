@@ -99,15 +99,15 @@ theorem installed_rows (room : PhysicalSampleRoom n M)
       intro h
       apply hz
       exact (indicator_of_mem hit cut).trans ((agree hit).trans h)
-    have near : e (e.symm z) ∈ ball center (4*(u:ℝ)) :=
+    have nearby : e (e.symm z) ∈ ball center (4*(u:ℝ)) :=
       (inner (subset_tsupport plan.mask live)).2
-    rw [e.right_inv hit] at near
-    exact ball_subset_closedBall near
+    rw [e.right_inv hit] at nearby
+    exact ball_subset_closedBall nearby
   refine ⟨⟨names.1,fun p => ⟨(names.2 p).1.trans_le hs,(names.2 p).2.trans_le ha⟩⟩,?_,?_⟩
   · intro p z
     obtain ⟨live,mass,closed,window,realPos,imagPos,distance⟩ := rows p
     have active : e.target.indicator cut z ≠ 0 := (indicator_of_mem (placed p) cut).trans_ne live
-    have priceBound := mul_le_mul_of_nonneg_left upper (by positivity : 0 ≤ ((step:ℝ)/d)^n)
+    have priceBound := mul_le_mul_of_nonneg_left upper (pow_nonneg (div_nonneg step.property.le d.property.le) n)
     exact ⟨⟨mass.1,mass.2.trans priceBound⟩,closed,plan.contains_sample center u outer
       (e.target.indicator cut) localized z active (room.body p) window
       (fun x hx => (distance x hx).trans narrow),realPos,imagPos,distance⟩
