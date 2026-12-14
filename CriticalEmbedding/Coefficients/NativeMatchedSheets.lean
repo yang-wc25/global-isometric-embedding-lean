@@ -136,6 +136,8 @@ namespace MatchedEnergyRoom
 set_option backward.isDefEq.respectTransparency true
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
+-- Skip the expensive unused-section diagnostic on these dependent physical types.
+set_option linter.unusedSectionVars false
 
 variable (T : MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
