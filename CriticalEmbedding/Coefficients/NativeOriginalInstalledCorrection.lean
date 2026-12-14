@@ -769,7 +769,8 @@ def OriginalTightSeedHistoryWithAllRows (initialPrice : ℝ) (shapeOrder G : ℕ
 set_option maxHeartbeats 12000000 in
 /-- Select the chart collars and component charge before the analytic table and guard.
 Both terminal receipts use that same charge throughout the subsequent purchase. -/
-theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
+theorem elect_original_components_with_raw_rows
+    (rawOrder : ℕ → ℕ) (cover : ∀ G, G ≤ rawOrder G) (shapeOrder order₀ : ℕ)
     (coversFirst : grade ≤ order₀)
     (ordered : order₀ ≤ max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -781,7 +782,7 @@ theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
-    let G := max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade))
+    let G := rawOrder (max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
     ∃ U : PrefixChartCollars atlas bCount,∃ charge>(0:ℝ),
       ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
         (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
@@ -798,10 +799,12 @@ theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
             (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
   classical
   intro G
-  have shapePaid : shapeOrder+1≤G := le_max_left _ _
-  have firstOrder : grade≤G := ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
-  have nextOrder : (blocks.block 1).grade≤G := ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
-  have two : 2≤G := (le_max_left _ _).trans (le_max_right _ _)
+  have lower : max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)) ≤ G := cover _
+  have orderedRows : order₀ ≤ G := ordered.trans lower
+  have shapePaid : shapeOrder+1≤G := (le_max_left _ _).trans lower
+  have firstOrder : grade≤G := (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans lower
+  have nextOrder : (blocks.block 1).grade≤G := (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans lower
+  have two : 2≤G := ((le_max_left _ _).trans (le_max_right _ _)).trans lower
   let U := Classical.choice (exists_prefix_chart_collars atlas bCount)
   have charges := elected_buffered_component_book («D»:=«D») (σ:=χ) (atlas:=atlas) (seed:=seed) (spray:=spray) (q:=installedRawDecode (n:=n) q)
     (weight:=weight) (weak:=weak) (fields:=fields) h₇ U G refSmooth refImm rawSmooth hsf hds hd outer
@@ -935,7 +938,7 @@ theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
     (analytic:=requested) (hα:=positiveReq) (guard:=size) (hg:=sizePos) (U:=U)
     order₀ coversFirst t τ cap budget charge lead tail base small hist
-    (pay.lower_order ordered) rfl rfl rfl (original_table_lower_order rawTables ordered) refSmooth refImm regular ranged hsf hds hd
+    (pay.lower_order orderedRows) rfl rfl rfl (original_table_lower_order rawTables orderedRows) refSmooth refImm regular ranged hsf hds hd
     posHeld hn hz solved metricCap geom first posLast unitLast reservedRows allow (err t ratios A smallA cap capBound)
   have bought (i : «ι») (y : Model) := elected_component_chart_change_rates («D»:=«D») (seed:=seed) (spray:=spray) (q:=installedRawDecode (n:=n) q)
     (held:=held) (core:=core) (copies:=copies) (h₇:=h₇) (chart:=atlas.chart i) (K:=tsupport (atlas.cutoff i))
@@ -960,7 +963,7 @@ theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
   constructor
   · intro centers
     exact all centers (fun i => heldStart i (centers i)) (fun _ _ => fund) (fun _ _ => p)
-      (fun i => original_window_lower_order (heldRows i (centers i)).1 ordered)
+      (fun i => original_window_lower_order (heldRows i (centers i)).1 orderedRows)
       (fun i => (heldRows i (centers i)).2.1)
   · have slope : A*(termR τ t)≤A := installedScaleBound hA.1 ht ratios
     have geomFinal := funded_last_map_height (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
@@ -982,6 +985,38 @@ theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
         i center (heldStart i center) shapeOrder shapePaid (hist i) (fees i) Bjet highLead highTail
         (positionJets i) (highReceipts i) refSmooth refImm regular ranged posHeld solved
         (heldRows i center).1 (heldRows i center).2.1 (heldRows i center).2.2
+
+theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
+    (coversFirst : grade ≤ order₀)
+    (ordered : order₀ ≤ max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    let G := max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade))
+    ∃ U : PrefixChartCollars atlas bCount,∃ charge>(0:ℝ),
+      ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
+        (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
+      ∃ minimum≥(1:ℝ),∀ held≥minimum,
+      ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+      ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+      ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+      ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
+        ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+            (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
+            (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
+  exact elect_original_components_with_raw_rows (atlas:=atlas) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (fun G => G) (fun _ => le_rfl) shapeOrder order₀ coversFirst ordered
+    refSmooth refImm regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices
 
 theorem elect_original_components_before_entry (shapeOrder : ℕ)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
