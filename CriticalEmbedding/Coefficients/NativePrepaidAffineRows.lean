@@ -131,8 +131,9 @@ theorem prepaid_scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O
       exact ⟨s⁻¹ • v,map_smul _ _ _⟩
     · rintro ⟨v,rfl⟩
       refine ⟨s • v,?_⟩
-      change s⁻¹ • (fderiv ℝ F z) (s • v)=_
+      change s⁻¹ • (fderiv ℝ F z) (s • v) = (fderiv ℝ F z) v
       rw [map_smul,smul_smul,inv_mul_cancel₀ hs.ne',one_smul]
+  have sameProjection := congrArg (fun S : Submodule ℝ Target => S.starProjection) same
   refine ⟨same,?_⟩
   intro v w
   rw [physicalMaterialShapeRow_read tensor μ f₁ frame strength (smooth.contDiffAt (opened.mem_nhds hz)) v w]
@@ -140,7 +141,7 @@ theorem prepaid_scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O
       (fderiv ℝ (fderiv ℝ f₁) z v w)) =
     (s*μ)⁻¹ • ((combined z).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
       ((firstJetNormal (fderiv ℝ F z)).starProjection (fderiv ℝ (fderiv ℝ F) z v w))
-  rw [same,two]
+  rw [sameProjection,two]
   simp only [ContinuousLinearMap.comp_id,ContinuousLinearMap.smul_apply,map_smul,smul_smul,mul_inv_rev]
 
 theorem prepaid_physical_chart_immersion (F : M→Target) (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
