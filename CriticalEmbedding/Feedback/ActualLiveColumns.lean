@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.GaussianFreezing
 import CriticalEmbedding.Feedback.CombinedReturn
 
 noncomputable section
@@ -1013,6 +1014,86 @@ theorem ReachedGaussianPartition.registered_union_count
 end RegisteredMeasuredColumns
 
 section RegisteredLiveColumns
+
+/-- The order used in the lattice estimate at a truncation of positive
+length is already included in the purchased mixed derivative rows. -/
+theorem registered_freezing_order (n q J trunc material : ℕ) (positive : 0 < trunc)
+    (paid : registeredIntegralDepth n q J trunc + 1 ≤ material) :
+    J+(J+q+1)+n+2 ≤ material := by
+  have base : ∀ k, J+1 ≤ registeredIntegralDepth n q J k := by
+    intro k
+    induction k with
+    | zero => simp only [registeredIntegralDepth]; omega
+    | succ k ih => simp only [registeredIntegralDepth]; omega
+  cases trunc with
+  | zero => omega
+  | succ t =>
+    have h := base t
+    simp only [registeredIntegralDepth] at paid
+    omega
+
+#print axioms registered_freezing_order
+
+section OwnerFreezing
+open CriticalEmbedding.Feedback Metric
+
+/-- The estimate on the actual reached charts. The constant is chosen
+simultaneously over the rooms and their original sheets. The spatial
+weight is the square of the original owner amplitude and the sites are
+those of chargedGridIndex, without a change of mesh. -/
+theorem ReachedGaussianTarget.registered_owner_freezing
+    (T : ReachedGaussianTarget R E₀) (order j : ℕ) (C : ℝ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (J q : ℕ) (high : (9/8:ℝ) < par.β*((q:ℝ)+1)) :
+    ∃ fee ≥ (0:ℝ), ∀ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count),
+      let center := (R i.val).center
+      let window := E₀.width i.val
+      let χ := SpatialGaussianFamily.ownerPacketWindow center window (E₀.buffer i.val).1
+      let A₀ := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+      let weight := fun y => A₀ y ^ 2
+      let G := E₀.gaussian R order i
+      let source := fun f => G.windowedOriginalTensor (E₀.energy R order i) a
+        (T.intensities R E₀ j C i) 0 f
+      ∀ h₁ : ℝ, 0 < h₁ → h₁ ≤ 1 →
+        ∀ (step d v : Pos), (step:ℝ) = (d:ℝ) * h₁^par.β →
+        (d:ℝ) = Real.sqrt (h₁^(blockExponent stage + 2*par.β)) →
+        (v:ℝ) = Real.sqrt (h₁^(blockExponent stage)) →
+          let S₀ := physicalLatticeSites (closedBall center window) (isCompact_closedBall _ _) step
+          ForcingJet J v univ univ (((d:ℝ)^2)⁻¹ • (fun z =>
+            weight z • packetLattice S₀ step d (source χ) z -
+              packetLattice S₀ step d (source weight) z)) fee := by
+  classical
+  let weight := fun i : ↥E₀.labels =>
+    materialChartPart (site.chart (owner i.val)) (E₀.part i)
+  have support (i : ↥E₀.labels) : tsupport (weight i) ⊆
+      closedBall (R i.val).center (E₀.width i.val/2) := by
+    have src : tsupport (E₀.part i : M → ℝ) ⊆ (site.chart (owner i.val)).source :=
+      (E₀.subordinate i).trans inter_subset_left
+    unfold weight
+    rw [materialChartPart_tsupport _ _ src]
+    rintro _ ⟨x,hx,rfl⟩
+    exact mem_closedBall.mpr (mem_ball.mp (E₀.subordinate i hx).2).le
+  have available (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) :=
+    (E₀.gaussian R order i).windowedOriginalTensor_owner (E₀.energy R order i) a
+      (T.intensities R E₀ j C i) (T.coefficient R E₀ order j C i a)
+      (R i.val).center (E₀.width i.val) (E₀.buffer i.val).1
+      ((E₀.buffer i.val).2.trans inter_subset_left) (weight i)
+      (E₀.charts i).1 (support i) par J q high
+  choose price nonneg paid using available
+  let total := ∑ i : ↥E₀.labels, ∑ a, price i a
+  have nn (i : ↥E₀.labels) : 0 ≤ ∑ a, price i a :=
+    Finset.sum_nonneg fun a _ => nonneg i a
+  refine ⟨total,Finset.sum_nonneg fun i _ => nn i,?_⟩
+  intro i a center window χ A₀ W G source h₁ hpos hle step d v spacing fd fv S₀
+  have same : weight i = W := ((E₀.amplitude_data R).2.2.1 i).2.2.2
+  have lower : price i a ≤ total :=
+    (Finset.single_le_sum (f := price i) (fun l _ => nonneg i l) (Finset.mem_univ a)).trans
+      (Finset.single_le_sum (f := fun b => ∑ l, price b l) (fun b _ => nn b) (Finset.mem_univ i))
+  rw [← same]
+  exact (paid i a h₁ hpos hle step d v spacing fd fv).increase lower
+
+#print axioms ReachedGaussianTarget.registered_owner_freezing
+end OwnerFreezing
 
 /-- The actual owner amplitude and the original growing cutoff, in
 manifold coordinates. No observer window or new radius enters. -/
