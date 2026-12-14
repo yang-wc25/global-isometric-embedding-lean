@@ -1,0 +1,18 @@
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
+import CriticalEmbedding.Coefficients.NativeMatchedSlicePrimitives
+import CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
+import CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
+import CriticalEmbedding.Coefficients.NativeLinkedSheetCoordinates
+import CriticalEmbedding.Coefficients.NativeLinkedRoomGenerators
+
+/-! The tangent sheet chart and the integral generator on the linked
+zero-polynomial room are used together by the local Thom isomorphism. -/
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+#print axioms MatchedEnergyRoom.smallTangentSheet
+#print axioms MatchedEnergyRoom.smallTangentSheet_flip
+#print axioms MatchedEnergyRoom.actualSmallGenerator
+#print axioms MatchedEnergyRoom.actualSmallGenerator_val
+#print axioms MatchedEnergyRoom.linkedSmallRectangleIso
+#print axioms MatchedEnergyRoom.small_class_primitive
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
