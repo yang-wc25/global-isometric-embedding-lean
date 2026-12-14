@@ -15,19 +15,61 @@ open scoped Classical ContDiff Topology
 
 /-- Reading an operator against every continuous linear demand preserves
 its operator norm, also when either of its spaces is zero. -/
-private def fullDemandPullbackIsometry (X S : Type*)
+private theorem norm_metricRowTranspose {X S : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup S] [NormedSpace ℝ S] :
-    (X →L[ℝ] S) →ₗᵢ[ℝ] (StrongDual ℝ S →L[ℝ] StrongDual ℝ X) := by
-  let e := NormedSpace.inclusionInDoubleDualLi (E := S) ℝ
-  refine { (ContinuousLinearMap.compL ℝ X S ℝ).flip.toLinearMap with norm_map' := ?_ }
-  intro T
-  change ‖(ContinuousLinearMap.compL ℝ X S ℝ).flip T‖ = ‖T‖
-  have same : (ContinuousLinearMap.compL ℝ X S ℝ).flip T =
-      (e.toContinuousLinearMap.comp T).flip := by
-    ext demand x
-    rfl
-  rw [same, ContinuousLinearMap.opNorm_flip, e.norm_toContinuousLinearMap_comp]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] (T : X →L[ℝ] S) :
+    ‖metricRowTranspose T‖ = ‖T‖ := by
+  apply le_antisymm
+  · apply (metricRowTranspose T).opNorm_le_bound (norm_nonneg T)
+    intro d
+    exact (d.opNorm_comp_le T).trans_eq (mul_comm _ _)
+  · apply T.opNorm_le_bound (norm_nonneg (metricRowTranspose T))
+    intro x
+    apply NormedSpace.norm_le_dual_bound ℝ (T x)
+      (mul_nonneg (norm_nonneg (metricRowTranspose T)) (norm_nonneg x))
+    intro d
+    exact ((metricRowTranspose T d).le_opNorm x).trans
+      ((mul_le_mul_of_nonneg_right ((metricRowTranspose T).le_opNorm d) (norm_nonneg x)).trans_eq
+        (mul_right_comm _ _ _))
+
+/-- Build both isometries in the same ordinary normed-space context as
+the derivatives, then identify the supplied pair by its actual values. -/
+private theorem isometricFunctionPairAt {A U V Y Z : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (L : U → Y) (M : V → Z)
+    (addL : ∀ u v, L (u+v) = L u+L v)
+    (smulL : ∀ (c : ℝ) u, L (c • u) = c • L u)
+    (normL : ∀ u, ‖L u‖ = ‖u‖)
+    (addM : ∀ u v, M (u+v) = M u+M v)
+    (smulM : ∀ (c : ℝ) u, M (c • u) = c • M u)
+    (normM : ∀ u, ‖M u‖ = ‖u‖)
+    {R : A → U} {P : A → V} {x : A} (actual : A → Y × Z)
+    (same : ∀ t, actual t = (L (R t), M (P t)))
+    (dr : ContDiffAt ℝ ∞ R x) (dp : ContDiffAt ℝ ∞ P x) :
+    ContDiffAt ℝ ∞ actual x ∧ ∀ k : ℕ,
+      ‖iteratedFDeriv ℝ k actual x‖ =
+        max ‖iteratedFDeriv ℝ k R x‖ ‖iteratedFDeriv ℝ k P x‖ := by
+  let l : U →ₗᵢ[ℝ] Y :=
+    { toFun := L, map_add' := addL, map_smul' := smulL, norm_map' := normL }
+  let m : V →ₗᵢ[ℝ] Z :=
+    { toFun := M, map_add' := addM, map_smul' := smulM, norm_map' := normM }
+  have eq : actual = fun t => (L (R t), M (P t)) := funext same
+  rw [eq]
+  have a : ContDiffAt ℝ ∞ (L ∘ R) x := l.contDiff.comp_contDiffAt x dr
+  have b : ContDiffAt ℝ ∞ (M ∘ P) x := m.contDiff.comp_contDiffAt x dp
+  refine ⟨a.prodMk b, ?_⟩
+  intro k
+  have hk : (k : ℕ∞ω) ≤ ∞ := by simp
+  have h₁ : ‖iteratedFDeriv ℝ k (L ∘ R) x‖ = ‖iteratedFDeriv ℝ k R x‖ :=
+    l.norm_iteratedFDeriv_comp_left dr hk
+  have h₂ : ‖iteratedFDeriv ℝ k (M ∘ P) x‖ = ‖iteratedFDeriv ℝ k P x‖ :=
+    m.norm_iteratedFDeriv_comp_left dp hk
+  exact (congrArg norm (iteratedFDeriv_prodMk a b hk)).trans
+    ((ContinuousMultilinearMap.opNorm_prod _ _).trans (congrArg₂ max h₁ h₂))
 
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
@@ -46,29 +88,12 @@ theorem completeMeanReaders_apply (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
     (completeMeanReaders metric F).2 demand=demand.comp (metricKernelProjection metric F) :=
   ⟨rfl,rfl⟩
 
-private theorem completeMeanReaders_smooth (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
-    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) :
-    ContDiffOn ℝ ∞ (completeMeanReaders metric) {F : S₁→L[ℝ] N₁ | Surjective F} := by
-  let U : Set (S₁→L[ℝ] N₁) := {F | Surjective F}
-  have first : ContDiffOn ℝ ∞ (metricRowRightInverse metric : (S₁→L[ℝ] N₁)→N₁→L[ℝ] S₁) U :=
-    fun F h => (metricRowRightInverse_smooth metric positive F h).contDiffWithinAt
-  have second : ContDiffOn ℝ ∞ (metricKernelProjection metric : (S₁→L[ℝ] N₁)→S₁→L[ℝ] S₁) U :=
-    contDiffOn_metricKernelProjection (fun _ : S₁→L[ℝ] N₁ => metric) id
-      contDiffOn_const contDiff_id.contDiffOn (fun _ _ => positive) (fun _ h => h)
-  let pullRow := fullDemandPullbackIsometry N₁ S₁
-  let pullKernel := fullDemandPullbackIsometry S₁ S₁
-  change ContDiffOn ℝ ∞ (fun F : S₁ →L[ℝ] N₁ =>
-    (pullRow (metricRowRightInverse metric F), pullKernel (metricKernelProjection metric F))) U
-  exact (pullRow.contDiff.comp_contDiffOn first).prodMk
-    (pullKernel.contDiff.comp_contDiffOn second)
-
-/-- In every order the complete readers retain the larger of the two
-operator jet norms, since each dual pullback is an isometry. -/
-theorem norm_iteratedFDeriv_completeMeanReaders
+private theorem completeMeanReaders_at
     (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q : S₁, Q ≠ 0 → 0 < metric Q Q)
-    (F : S₁ →L[ℝ] N₁) (onto : Surjective F) (k : ℕ) :
-    ‖iteratedFDeriv ℝ k (completeMeanReaders metric) F‖ =
-      max ‖iteratedFDeriv ℝ k (metricRowRightInverse metric) F‖
+    (F : S₁ →L[ℝ] N₁) (onto : Surjective F) :
+    ContDiffAt ℝ ∞ (completeMeanReaders metric) F ∧ ∀ k : ℕ,
+      ‖iteratedFDeriv ℝ k (completeMeanReaders metric) F‖ =
+        max ‖iteratedFDeriv ℝ k (metricRowRightInverse metric) F‖
         ‖iteratedFDeriv ℝ k (metricKernelProjection metric) F‖ := by
   let A := S₁ →L[ℝ] N₁
   let U : Set A := {T | Surjective T}
@@ -80,17 +105,42 @@ theorem norm_iteratedFDeriv_completeMeanReaders
     contDiffOn_metricKernelProjection (fun _ : A => metric) id contDiffOn_const contDiff_id.contDiffOn
       (fun _ _ => positive) (fun _ h => h)
   have dp : ContDiffAt ℝ ∞ proj F := sp.contDiffAt (opened.mem_nhds onto)
-  let pullRow := fullDemandPullbackIsometry N₁ S₁
-  let pullKernel := fullDemandPullbackIsometry S₁ S₁
-  have drow : ContDiffAt ℝ ∞ (pullRow ∘ R) F := pullRow.contDiff.contDiffAt.comp F dr
-  have dkernel : ContDiffAt ℝ ∞ (pullKernel ∘ proj) F := pullKernel.contDiff.contDiffAt.comp F dp
-  have hk : (k : ℕ∞ω) ≤ ∞ := by simp
-  change ‖iteratedFDeriv ℝ k (fun T : A => ((pullRow ∘ R) T, (pullKernel ∘ proj) T)) F‖ =
-    max ‖iteratedFDeriv ℝ k R F‖ ‖iteratedFDeriv ℝ k proj F‖
-  exact (congrArg norm (iteratedFDeriv_prodMk drow dkernel hk)).trans
-    ((ContinuousMultilinearMap.opNorm_prod _ _).trans
-      (congrArg₂ max (pullRow.norm_iteratedFDeriv_comp_left dr hk)
-        (pullKernel.norm_iteratedFDeriv_comp_left dp hk)))
+  have same (T : A) : completeMeanReaders metric T =
+      (metricRowTranspose (R T), metricRowTranspose (proj T)) := by
+    apply Prod.ext <;> ext demand x <;> rfl
+  refine isometricFunctionPairAt
+    (fun T : N₁ →L[ℝ] S₁ => metricRowTranspose T)
+    (fun T : S₁ →L[ℝ] S₁ => metricRowTranspose T)
+    ?_ ?_ (fun T => norm_metricRowTranspose T)
+    ?_ ?_ (fun T => norm_metricRowTranspose T)
+    (completeMeanReaders metric) same dr dp
+  · intro T U
+    ext d x
+    exact d.map_add _ _
+  · intro c T
+    ext d x
+    exact d.map_smul c (T x)
+  · intro T U
+    ext d x
+    exact d.map_add _ _
+  · intro c T
+    ext d x
+    exact d.map_smul c (T x)
+
+private theorem completeMeanReaders_smooth (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) :
+    ContDiffOn ℝ ∞ (completeMeanReaders metric) {F : S₁→L[ℝ] N₁ | Surjective F} :=
+  fun F h => (completeMeanReaders_at metric positive F h).1.contDiffWithinAt
+
+/-- In every order the complete readers retain the larger of the two
+operator jet norms, since each dual pullback is an isometry. -/
+theorem norm_iteratedFDeriv_completeMeanReaders
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q : S₁, Q ≠ 0 → 0 < metric Q Q)
+    (F : S₁ →L[ℝ] N₁) (onto : Surjective F) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k (completeMeanReaders metric) F‖ =
+      max ‖iteratedFDeriv ℝ k (metricRowRightInverse metric) F‖
+        ‖iteratedFDeriv ℝ k (metricKernelProjection metric) F‖ :=
+  (completeMeanReaders_at metric positive F onto).2 k
 
 /-- A uniform operator price for the two readers automatically applies to
 every later demand by multiplication by its norm. -/
