@@ -787,19 +787,19 @@ theorem elect_original_components_with_component_quote
     (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
     let G := rawOrder (max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
-      ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
-        (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
-      ∃ minimum≥(1:ℝ),∀ held≥minimum,
-      ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
-      ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
-      ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-      ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
-      ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
-        ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
-        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
-          OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
-            (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
-            (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
+    ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
+      (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
+    ∃ minimum≥(1:ℝ),∀ held≥minimum,
+    ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+    ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+    ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+    ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+    ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
+      ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+      ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+        OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+          (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
+          (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
   classical
   intro G
   have lower : max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)) ≤ G := cover _
@@ -1003,19 +1003,19 @@ theorem elect_original_components_before_blocks
         (blocks.block 0).grade ≤ order₀ →
         order₀ ≤ max (shapeOrder+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade)) →
         let G := rawOrder (max (shapeOrder+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade)))
-          ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
-            (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
-          ∃ minimum≥(1:ℝ),∀ held≥minimum,
-          ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
-          ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
-          ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
-          ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
-            ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
-            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
-              OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
-                (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
-                (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
+        ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
+          (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
+        ∃ minimum≥(1:ℝ),∀ held≥minimum,
+        ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+        ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+        ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+        ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+        ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
+          ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+          ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+            OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+              (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
+              (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
   classical
   let U := Classical.choice (exists_prefix_chart_collars atlas bCount)
   have charges := elected_uniform_buffered_component_book («D»:=«D») (σ:=χ)
