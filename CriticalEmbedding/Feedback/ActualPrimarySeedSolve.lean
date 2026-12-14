@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.GainSteps
+import CriticalEmbedding.Feedback.ActualPrimaryTerminal
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -53,14 +54,15 @@ abbrev RegisteredActualKernelReading {V : Type*} [NormedAddCommGroup V] [NormedS
 /-- A forced step at the selected sheet. The two inverse estimates and
 the outgoing kernel source refer to the given seed. Every admissible
 rectangle reads that same outgoing source at the basis jet prices. -/
-abbrev MaterialHaarRoom.RegisteredActualSeedStep
+abbrev MaterialHaarRoom.RegisteredActualSeedStepAt
     (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
     (ε : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ)
     (χ : X → ℝ) (y₀ : X) (r : ℝ) (J : ℕ) (d : Pos)
     (seed dst : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
-    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) : Prop :=
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    (total drift : ℝ) (basisFee : I → ℝ) : Prop :=
     let field := P.original j
     let addr := (c,field.offset c + P.samplingRadius • t.val)
     let ξ := field.frequency addr
@@ -81,44 +83,59 @@ abbrev MaterialHaarRoom.RegisteredActualSeedStep
     let proj := fun w => metricKernelProjection (N₁.metric w) (N₁.row w)
     let x := fun y : X => c+(d:ℝ) • y
     let O := x ⁻¹' ball y₀ r
+    ForcingJet J d O O (proj ∘ x) total ∧
+    ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
+    0 < gap ∧
+    (∀ y q, P.ordinaryKernelAction j c t 2 A B y q +
+      Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = seed y q) ∧
+    (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
+        ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) ∧
+    let H := P.ordinaryKernelAction j c t 2 A B
+    let er := SchwartzMap.postcompCLM re seed-SchwartzMap.postcompCLM re H
+    let ei := SchwartzMap.postcompCLM im seed-SchwartzMap.postcompCLM im H
+    a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+    b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
+    (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+    (∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er) ∧
+    let rem := fun y q => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
+    (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (basisFee i)) ∧
+    tsupport (dst : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ x ⁻¹' tsupport χ ∧
+    (∀ y q, dst y q = -rem y q) ∧
+    (∀ y (q : (N₁.row c).ker),
+      let G := F₁ ∘ (chart.symm : X → M)
+      let k := proj (x y) q.val
+      let φ := fun _ : Unit => fun z => ξ (z-c)
+      let wave := fun _ : Unit => (d:ℝ)^2
+      let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
+      let cov := ordinaryReturnCovectors c d β carrier A B a b
+      (homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).1) (x y) k : ℂ) +
+        Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).2) (x y) k : ℂ) =
+        carrier (x y)*((χ (x y) : ℂ)*seed y q-dst y q)) ∧
+    (∀ k l, 0 ≤ fee k l) ∧
+    let R := max 1 ((r+dist y₀ c)/(d:ℝ))
+    let attach := fun i =>
+      ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
+    (∀ rect : Finset (ℕ × ℕ), rect.sup Prod.snd ≤ J →
+      RegisteredActualKernelReading rect tests dst (∑ i, ‖attach i‖ * (R^(rect.sup Prod.fst) * basisFee i))) ∧
+    let value := ∑ i, ‖attach i‖ * basisFee i
+    ForcingJet J ⟨1,zero_lt_one⟩ univ univ (dst : X → (N₁.row c).ker →L[ℝ] ℂ) value ∧
+      ForcingJet J d univ univ (fun w => dst ((d:ℝ)⁻¹ • (w-c))) value
+
+/-- Choose the two projection bounds and all basis prices for one step. -/
+abbrev MaterialHaarRoom.RegisteredActualSeedStep
+    (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (ε : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ)
+    (χ : X → ℝ) (y₀ : X) (r : ℝ) (J : ℕ) (d : Pos)
+    (seed dst : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) : Prop :=
     ∃ (total drift : ℝ) (basisFee : I → ℝ),
-      ForcingJet J d O O (proj ∘ x) total ∧
-      ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
-      0 < gap ∧
-      (∀ y q, P.ordinaryKernelAction j c t 2 A B y q +
-        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = seed y q) ∧
-      (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
-        fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
-          ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) ∧
-      let H := P.ordinaryKernelAction j c t 2 A B
-      let er := SchwartzMap.postcompCLM re seed-SchwartzMap.postcompCLM re H
-      let ei := SchwartzMap.postcompCLM im seed-SchwartzMap.postcompCLM im H
-      a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
-      b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
-      (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
-      (∀ k l : ℕ,
-        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
-        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er) ∧
-      let rem := fun y q => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
-      (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (basisFee i)) ∧
-      tsupport (dst : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ x ⁻¹' tsupport χ ∧
-      (∀ y q, dst y q = -rem y q) ∧
-      (∀ y (q : (N₁.row c).ker),
-        let G := F₁ ∘ (chart.symm : X → M)
-        let k := proj (x y) q.val
-        let φ := fun _ : Unit => fun z => ξ (z-c)
-        let wave := fun _ : Unit => (d:ℝ)^2
-        let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
-        let cov := ordinaryReturnCovectors c d β carrier A B a b
-        (homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).1) (x y) k : ℂ) +
-          Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).2) (x y) k : ℂ) =
-          carrier (x y)*((χ (x y) : ℂ)*seed y q-dst y q)) ∧
-      (∀ k l, 0 ≤ fee k l) ∧
-      let R := max 1 ((r+dist y₀ c)/(d:ℝ))
-      let attach := fun i =>
-        ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
-      ∀ rect : Finset (ℕ × ℕ), rect.sup Prod.snd ≤ J →
-        RegisteredActualKernelReading rect tests dst (∑ i, ‖attach i‖ * (R^(rect.sup Prod.fst) * basisFee i))
+      P.RegisteredActualSeedStepAt j c center t basis ε ids fee χ y₀ r J d
+        seed dst A B a b total drift basisFee
 
 /-- One set of profiles and its outgoing source realize the full step. -/
 abbrev MaterialHaarRoom.RegisteredActualSeedSolve
@@ -194,11 +211,14 @@ theorem MaterialHaarRoom.registered_actual_seed_solve
   · intro y q
     exact P.registered_primary_link std j c y center t q d d.property A B a b χ reg
       seed dst (solved y q) (nextEq y q)
-  · intro R attach rect low
-    have nr : 0 ≤ R := le_max_of_le_left zero_le_one
-    refine ⟨?_,readings rect low⟩
-    exact Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _)
-      (mul_nonneg (pow_nonneg nr _) (jets i).budget.2.1)
+  · intro R attach
+    refine ⟨?_,?_⟩
+    · intro rect low
+      have nr : 0 ≤ R := le_max_of_le_left zero_le_one
+      refine ⟨?_,readings rect low⟩
+      exact Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _)
+        (mul_nonneg (pow_nonneg nr _) (jets i).budget.2.1)
+    · exact P.registered_actual_primary_terminal j c t d A B a b χ held basis dst nextEq jets
 
 #print axioms MaterialHaarRoom.registered_actual_seed_solve
 
