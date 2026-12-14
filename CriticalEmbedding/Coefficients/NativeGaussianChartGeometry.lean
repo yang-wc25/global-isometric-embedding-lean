@@ -124,6 +124,11 @@ local notation:max "Forms" patchData:arg s:arg =>
 
 section BufferedCore
 
+-- The signed program and the cubic compression recur in the types of all
+-- the chart witnesses, even when only the geometry bound changes.
+set_option linter.unusedSectionVars false
+
+
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
 variable {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -163,6 +168,24 @@ private theorem MaterialKernelPatch.gaussian_anchor_tangent
   rw [originalStressTangent_read]
   exact (P.gaussianPrimitivePolar b point.2 hs A (b.coord i).toContinuousLinearMap η).symm
 
+/-- The geometry cost for this particular group in an actual preferred chart
+of the material atlas. Empty overlaps require no lower bound on a point. -/
+def MaterialKernelPatch.RawSignedProgram.chartGeometryOn
+    (L : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ)
+      (sign:=sign) (plane:=plane) (pivot:=originalMaterialPivot (X:=Cov) pivot) F) (j : Groups) (K : Set Z)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (D₀ : Set M)
+    (inChart : D₀⊆(extChartAt IM c).source) (price : ℝ) : Prop :=
+  ∀ w∈K,∀ base : (μ w.1.2).1.1∈D₀,∀ hp : w.1∈P.rawSource,
+    let hs := P.within_support (materialRawDecode (n:=n) w.1.1,w.1.2) hp
+    let cot := P.cotangentReindex (At w) hs
+    let mark := μ w.1.2
+    let source := inChart base
+    let Y := fun k => P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hp (L.left j w k)
+    (∑ ν : Fin 2,∑ i : Fin 96,‖(chart_tangent_equiv source).choose
+      (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))‖) *
+      (∑ k : Fin 96,‖originalChartTensorEquiv tensor source (Y k)‖) ≤ price
+
 /-- Before any rotation widths are chosen, price the chart coordinates of
 all actual left tensors and both right contractions on the overlap of the
 elected compact core with a compact material chart core. The latter uses
@@ -174,15 +197,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (c : M)
     (D₀ : Set M) (compactD : IsCompact D₀) (inChart : D₀⊆(extChartAt IM c).source) :
-    ∃ price>0,∀ w∈K,∀ base : (μ w.1.2).1.1∈D₀,∀ hp : w.1∈P.rawSource,
-      let hs := P.within_support (materialRawDecode (n:=n) w.1.1,w.1.2) hp
-      let cot := P.cotangentReindex (At w) hs
-      let mark := μ w.1.2
-      let source := inChart base
-      let Y := fun k => P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hp (L.left j w k)
-      (∑ ν : Fin 2,∑ i : Fin 96,‖(chart_tangent_equiv source).choose
-        (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))‖) *
-        (∑ k : Fin 96,‖originalChartTensorEquiv tensor source (Y k)‖) ≤ price := by
+    ∃ price>0,L.chartGeometryOn j K tensor c D₀ inChart price := by
   classical
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   let foot (w : K) := (μ w.val.1.2).1.1
@@ -209,24 +224,6 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
   exact paid ⟨w,hw⟩ base Y
     (fun i => P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
 
-/-- The geometry cost for this particular group in an actual preferred chart
-of the material atlas. Empty overlaps require no lower bound on a point. -/
-def MaterialKernelPatch.RawSignedProgram.chartGeometryOn
-    (L : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ)
-      (sign:=sign) (plane:=plane) (pivot:=originalMaterialPivot (X:=Cov) pivot) F) (j : Groups) (K : Set Z)
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-    (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (D₀ : Set M)
-    (inChart : D₀⊆(extChartAt IM c).source) (price : ℝ) : Prop :=
-  ∀ w∈K,∀ base : (μ w.1.2).1.1∈D₀,∀ hp : w.1∈P.rawSource,
-    let hs := P.within_support (materialRawDecode (n:=n) w.1.1,w.1.2) hp
-    let cot := P.cotangentReindex (At w) hs
-    let mark := μ w.1.2
-    let source := inChart base
-    let Y := fun k => P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hp (L.left j w k)
-    (∑ ν : Fin 2,∑ i : Fin 96,‖(chart_tangent_equiv source).choose
-      (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))‖) *
-      (∑ k : Fin 96,‖originalChartTensorEquiv tensor source (Y k)‖) ≤ price
-
 end BufferedCore
 
 /-- Pay a family of fixed prices with one number. The spare unit also
@@ -241,7 +238,25 @@ private theorem finite_geometry_budget {ι : Type*} [Fintype ι]
     Finset.single_le_sum (f:=G) (fun k _ => (positive k).le) (Finset.mem_univ i)
   exact le.trans ((le_add_of_nonneg_left zero_le_one).trans ample)
 
+/-- Keep one and the same existing witness when adding a charge. In
+particular the witness is fixed before the eventual budget is specified. -/
+private theorem price_existing_witness {A : Sort*} {Initial : A → Prop} {Priced : ℝ → A → Prop}
+    (paid : ∃ a,Initial a)
+    (extend : ∀ a,Initial a → ∃ threshold>(0:ℝ),∀ fee≥threshold,Priced fee a) :
+    ∃ threshold>(0:ℝ),∀ fee≥threshold,∃ a,Priced fee a := by
+  obtain ⟨a,ha⟩ := paid
+  obtain ⟨threshold,pos,nextPrice⟩ := extend a ha
+  exact ⟨threshold,pos,fun fee large => ⟨a,nextPrice fee large⟩⟩
+
+private theorem price_with_fixed_fact {A Initial : Prop} {Priced : ℝ → Prop}
+    (paid : A ∧ Initial)
+    (extend : Initial → ∃ threshold>(0:ℝ),∀ fee≥threshold,Priced fee) :
+    ∃ threshold>(0:ℝ),∀ fee≥threshold,A ∧ Priced fee := by
+  obtain ⟨threshold,pos,nextPrice⟩ := extend paid.2
+  exact ⟨threshold,pos,fun fee large => ⟨paid.1,nextPrice fee large⟩⟩
+
 section JointFiniteRooms
+set_option linter.unusedSectionVars false
 
 open CriticalEmbedding.ThirdBatch06
 attribute [local instance] geometryFormAddGroup
@@ -313,20 +328,20 @@ theorem PaidGaussianReaderRoom.with_chart_geometry
     (room : OldRoom sign O low high cap) :
     ∃ threshold>0,∀ geometry≥threshold,ChartRoom sign O low high cap geometry := by
   classical
-  refine Exists.elim room (fun μ r₀ => ?_)
-  refine Exists.elim r₀ (fun P r₁ => ?_)
-  refine Exists.elim r₁ (fun a r₂ => ?_)
-  refine Exists.elim r₂ (fun ha r₃ => ?_)
-  refine Exists.elim r₃ (fun onto r₄ => ?_)
-  refine Exists.elim r₄ (fun τ r₅ => ?_)
-  refine Exists.elim r₅ (fun plane r₆ => ?_)
-  refine Exists.elim r₆ (fun pivot r₇ => ?_)
-  have dim := r₇.1
-  refine Exists.elim r₇.2 (fun F r₈ => ?_)
-  refine Exists.elim r₈ (fun L r₉ => ?_)
-  refine Exists.elim r₉ (fun j r₁₀ => ?_)
-  refine Exists.elim r₁₀ (fun v r₁₁ => ?_)
-  refine Exists.elim r₁₁ (fun K fields => ?_)
+  refine price_existing_witness room (fun μ r₀ => ?_)
+  refine price_existing_witness r₀ (fun P r₁ => ?_)
+  refine price_existing_witness r₁ (fun a r₂ => ?_)
+  refine price_existing_witness r₂ (fun ha r₃ => ?_)
+  refine price_existing_witness r₃ (fun onto r₄ => ?_)
+  refine price_existing_witness r₄ (fun τ r₅ => ?_)
+  refine price_existing_witness r₅ (fun plane r₆ => ?_)
+  refine price_existing_witness r₆ (fun pivot r₇ => ?_)
+  refine price_with_fixed_fact r₇ (fun signed => ?_)
+  refine price_existing_witness signed (fun F r₈ => ?_)
+  refine price_existing_witness r₈ (fun L r₉ => ?_)
+  refine price_existing_witness r₉ (fun j r₁₀ => ?_)
+  refine price_existing_witness r₁₀ (fun v r₁₁ => ?_)
+  refine price_existing_witness r₁₁ (fun K fields => ?_)
   have compact := fields.1
   have sub := fields.2.1
   have core := fields.2.2.1
@@ -350,7 +365,7 @@ theorem PaidGaussianReaderRoom.with_chart_geometry
   obtain ⟨threshold,ht,large⟩ := finite_geometry_budget G positive
   refine ⟨threshold,ht,?_⟩
   intro geometry ample
-  refine ⟨μ,P,a,ha,onto,τ,plane,pivot,dim,F,L,j,v,K,compact,sub,core,jets,reader,?_,hit⟩
+  refine ⟨compact,sub,core,jets,reader,?_,hit⟩
   intro i w hw base hp
   exact (pay i w hw base hp).trans (large geometry ample i)
 

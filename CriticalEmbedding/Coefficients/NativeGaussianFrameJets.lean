@@ -96,7 +96,73 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+open scoped Matrix.Norms.Elementwise
+
+/-- A contraction reads one vector and one covector on the two selected
+stress columns, irrespective of their common coordinate basis. -/
+private theorem aligned_column_product {T V I : Type*} [Fintype I]
+    [AddCommGroup V] [Module ℝ V] (frame : Module.Basis I ℝ V)
+    (columns : Fin 96 → T) (vector : T → V) (covector : T → Module.Dual ℝ V)
+    (i l : Fin 96) {x y : T} {value : ℝ} (hx : x=columns i) (hy : y=columns l)
+    (read : covector y (vector x)=value) :
+    ((positionColumns frame (fun k => vector (columns k))).transpose *
+      covectorColumns frame (fun k => covector (columns k))) i l=value := by
+  rw [position_covector_matrix]
+  exact (congrArg₂ (fun u v => covector v (vector u)) hx.symm hy.symm).trans read
+
+/-- Reassembly of the four products takes place in fixed matrix spaces.
+Both pairs use the very same domain test, including its zero extension. -/
+private theorem same_indicated_pair_reading {I : Type*} [Fintype I]
+    {active : Prop} [Decidable active]
+    (leftPair rightPair : active → (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ))
+    (entries : ∀ ν σ : Fin 2,∀ i l : Fin 96,
+      (if h : active then (((leftPair h).1 ν).transpose * (leftPair h).2 σ) i l else 0) =
+      (if h : active then (((rightPair h).1 ν).transpose * (rightPair h).2 σ) i l else 0)) :
+    (if h : active then pairStructuredReading (leftPair h) else 0) =
+    (if h : active then pairStructuredReading (rightPair h) else 0) := by
+  by_cases ha : active
+  · rw [dif_pos ha,dif_pos ha]
+    have tables :
+        (fun ν σ => ((leftPair ha).1 ν).transpose * (leftPair ha).2 σ) =
+        (fun ν σ => ((rightPair ha).1 ν).transpose * (rightPair ha).2 σ) := by
+      funext ν σ i l
+      simpa only [dif_pos ha] using entries ν σ i l
+    exact (pairStructuredReading_prod (leftPair ha).1 (leftPair ha).2).trans
+      ((congrArg cubicStructuredReading tables).trans
+        (pairStructuredReading_prod (rightPair ha).1 (rightPair ha).2).symm)
+  · rw [dif_neg ha,dif_neg ha]
+
+private theorem ambient_jet_price_of_eqOn {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {U : Set X} (opened : IsOpen U) {w : X} (hw : w∈U)
+    {f g : X→Y} (same : EqOn f g U) (k : ℕ) {price : ℝ}
+    (paid : ‖iteratedFDeriv ℝ k f w‖≤price) :
+    ‖iteratedFDeriv ℝ k g w‖≤price := by
+  rw [←((same.eventuallyEq_of_mem (opened.mem_nhds hw)).iteratedFDeriv ℝ k).eq_of_nhds]
+  exact paid
+
+/-- Use the open neighborhood for every order, and only then restrict to K. -/
+private theorem product_and_target_jet_prices {X Y ι : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {U K : Set X} (opened : IsOpen U) (within : K⊆U)
+    {products replacements : ι → X → ℝ} {target other : X → Y}
+    (entries : ∀ i,EqOn (products i) (replacements i) U)
+    (same : EqOn target other U) {order : ℕ} {price : ℝ}
+    (paid : (∀ i k,k≤order → ∀ w∈K,‖iteratedFDeriv ℝ k (products i) w‖≤price) ∧
+      (∀ k,k≤order → ∀ w∈K,‖iteratedFDeriv ℝ k target w‖≤price)) :
+    (∀ i k,k≤order → ∀ w∈K,‖iteratedFDeriv ℝ k (replacements i) w‖≤price) ∧
+      (∀ k,k≤order → ∀ w∈K,‖iteratedFDeriv ℝ k other w‖≤price) :=
+  ⟨fun i k hk w hw => ambient_jet_price_of_eqOn opened (within hw)
+    (entries i) k (paid.1 i k hk w hw),
+   fun k hk w hw => ambient_jet_price_of_eqOn opened (within hw)
+    same k (paid.2 k hk w hw)⟩
+
 section ElectedProducts
+
+-- Only the instantiations below carry the full physical signed program.
+-- The section-variable linter would traverse it again at each use.
+set_option linter.unusedSectionVars false
 
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
@@ -119,9 +185,6 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
-
-open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-open scoped Matrix.Norms.Elementwise
 
 local notation "Gamma" => Fin (n/(17*96))
 
@@ -171,8 +234,11 @@ theorem MaterialKernelPatch.RawSignedProgram.gaussianProduct_common_lift
   have held : Surjective (Hold (sprayMark ord (μ w.1.2))) :=
     P.held_onto_from_dimensions (b:=b) imm w.1.2 hs
   let speed := P.gaussianSpeedPacket b w.1 (A i) (A l) (prog.right j w ν)
-  obtain ⟨Q,hQ⟩ := (P.gaussianJointPacket_image b width spray w.1 hp imm sur held speed).mpr
-    (P.gaussianSpeedPacket_normal b w.1 (A i) (A l) (prog.right j w ν))
+  have lift : ∃ Q,P.gaussianJointPacket b w.1 Q=speed :=
+    (P.gaussianJointPacket_image b width spray w.1 hp imm sur held speed).mpr
+      (P.gaussianSpeedPacket_normal b w.1 (A i) (A l) (prog.right j w ν))
+  let Q := lift.choose
+  have hQ : P.gaussianJointPacket b w.1 Q=speed := lift.choose_spec
   refine ⟨Q,hQ,?_⟩
   let co := originalStressCoordinates b (P.material_source w.1.2 hs)
   let Y := fun k => P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hp (prog.left j w k)
@@ -191,12 +257,12 @@ theorem MaterialKernelPatch.RawSignedProgram.gaussianProduct_common_lift
   let e := NativeNormalCoefficients.coefficients
     (packetStratumRows labels (normal w.1.2) (Hold (sprayMark ord v)).toLinearMap R).toContinuousLinearMap
     (packetPolarRow v.1.1 (cot (prog.u j w)) (cot (prog.right j w σ))).toContinuousLinearMap
-  have align := congrArg₂ (fun X Y : Old v.1.1 =>
-    physicalFastCovector «D» raw z sf d ds δ C code v.1.1 Y v.2 col labels (normal w.1.2) e
-      (gaussianPolarTangent v.1.1 X (cot (prog.right j w ν)))) (actual i) (actual l)
-  simp only [MaterialKernelPatch.RawSignedProgram.gaussianProduct,dif_pos hp,
-    MaterialKernelPatch.movingGaussianMatrices,position_covector_matrix]
-  exact align.symm.trans trueRead
+  let vector := fun X : Old v.1.1 => gaussianPolarTangent v.1.1 X (cot (prog.right j w ν))
+  let covector := fun Y₀ : Old v.1.1 =>
+    physicalFastCovector «D» raw z sf d ds δ C code v.1.1 Y₀ v.2 col labels (normal w.1.2) e
+  unfold MaterialKernelPatch.RawSignedProgram.gaussianProduct
+  refine Eq.trans (dif_pos hp) ?_
+  exact aligned_column_product (tangent w.1.2) Y vector covector i l (actual i) (actual l) trueRead
 
 variable {h' r' : ℕ} (labels : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
   (normal : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (μ x).1.1)
@@ -211,8 +277,9 @@ theorem MaterialKernelPatch.RawSignedProgram.gaussianProduct_eqOn_frames
       (prog.gaussianProduct labels normal tangent entry) prog.region := by
   intro w hw
   rcases entry with ⟨j,ν,σ,i,l⟩
-  obtain ⟨Q,_,read⟩ := prog.gaussianProduct_common_lift width spray hf w hw j ν σ i l
-  exact (read names basis coords).trans (read labels normal tangent).symm
+  have lift := prog.gaussianProduct_common_lift width spray hf w hw j ν σ i l
+  have reads := Exists.choose_spec lift
+  exact (reads.2 names basis coords).trans (reads.2 labels normal tangent).symm
 
 /-- Reassembly uses all four products with the same two physical columns. -/
 theorem MaterialKernelPatch.RawSignedProgram.continuedGaussianTarget_eqOn_frames
@@ -224,28 +291,12 @@ theorem MaterialKernelPatch.RawSignedProgram.continuedGaussianTarget_eqOn_frames
       prog.region := by
   intro w hw
   funext j
-  have hp : w.1∈P.rawSource := (prog.physical w hw).choose
-  let old := Pair w hp j
-  let current := P.movingGaussianMatrices b q a ha imm labels normal tangent w.1.1 w.1.2 hp
-    (prog.u j w) (prog.right j w) (prog.left j w)
-  simp only [MaterialKernelPatch.continuedGaussianTarget,dif_pos hp]
-  change pairStructuredReading (old.1,old.2)=pairStructuredReading (current.1,current.2)
-  rw [pairStructuredReading_prod,pairStructuredReading_prod]
-  apply congrArg cubicStructuredReading
-  funext ν σ i l
-  have eq := prog.gaussianProduct_eqOn_frames names basis coords labels normal tangent
-    width spray hf (j,ν,σ,i,l) hw
-  simp only [MaterialKernelPatch.RawSignedProgram.gaussianProduct,dif_pos hp] at eq
-  exact eq
-
-private theorem ambient_jet_price_of_eqOn {X Y : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {U : Set X} (opened : IsOpen U) {w : X} (hw : w∈U)
-    {f g : X→Y} (same : EqOn f g U) (k : ℕ) {price : ℝ}
-    (paid : ‖iteratedFDeriv ℝ k f w‖≤price) :
-    ‖iteratedFDeriv ℝ k g w‖≤price := by
-  rw [←((same.eventuallyEq_of_mem (opened.mem_nhds hw)).iteratedFDeriv ℝ k).eq_of_nhds]
-  exact paid
+  exact same_indicated_pair_reading (I:=Fin n) (active:=w.1∈P.rawSource)
+    (fun hp => Pair w hp j)
+    (fun hp => P.movingGaussianMatrices b q a ha imm labels normal tangent w.1.1 w.1.2 hp
+      (prog.u j w) (prog.right j w) (prog.left j w))
+    (fun ν σ i l => prog.gaussianProduct_eqOn_frames names basis coords labels normal tangent
+      width spray hf (j,ν,σ,i,l) hw)
 
 /-- The identical price buys every later frame on the original core.
 This assertion is about the contracted products and the structured target. -/
@@ -256,15 +307,12 @@ theorem MaterialKernelPatch.RawSignedProgram.gaussianJetBounds_in_frames
     {K : Set Z} (within : K⊆prog.region) {order : ℕ} {price : ℝ}
     (paid : prog.gaussianJetBounds names basis coords order K price) :
     prog.gaussianJetBounds labels normal tangent order K price := by
-  constructor
-  · intro entry k hk w hw
-    exact ambient_jet_price_of_eqOn prog.opened (within hw)
-      (prog.gaussianProduct_eqOn_frames names basis coords labels normal tangent width spray hf entry)
-      k (paid.1 entry k hk w hw)
-  · intro k hk w hw
-    exact ambient_jet_price_of_eqOn prog.opened (within hw)
-      (prog.continuedGaussianTarget_eqOn_frames names basis coords labels normal tangent width spray hf)
-      k (paid.2 k hk w hw)
+  exact product_and_target_jet_prices prog.opened within
+    (products:=prog.gaussianProduct names basis coords)
+    (replacements:=prog.gaussianProduct labels normal tangent)
+    (prog.gaussianProduct_eqOn_frames names basis coords labels normal tangent width spray hf)
+    (prog.continuedGaussianTarget_eqOn_frames names basis coords labels normal tangent width spray hf)
+    (order:=order) (price:=price) paid
 
 end ElectedProducts
 

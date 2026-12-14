@@ -101,7 +101,38 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+/-- The lower bound is independent of every later choice. Keep the
+family of all upper bounds intact until the coordinates are supplied. -/
+private theorem fix_gaussian_floor {Low : ℝ → Prop} {All : Prop}
+    (lower : ∃ κ : ℝ, 0 < κ ∧ Low κ) (upper : All) :
+    ∃ κ : ℝ, 0 < κ ∧ Low κ ∧ All := by
+  obtain ⟨κ,hκ,low⟩ := lower
+  exact ⟨κ,hκ,low,upper⟩
+
+/-- Specializing the upper bounds does not reselect the floor. -/
+private theorem specialize_gaussian_prices {Low : ℝ → Prop} {All Selected : Prop}
+    (paid : ∃ κ : ℝ, 0 < κ ∧ Low κ ∧ All) (select : All → Selected) :
+    ∃ κ : ℝ, 0 < κ ∧ Low κ ∧ Selected := by
+  obtain ⟨κ,hκ,low,prices⟩ := paid
+  exact ⟨κ,hκ,low,select prices⟩
+
+private theorem fixed_gaussian_order {Low : ℝ → Prop} {High : ℕ → ℝ → Prop} (order : ℕ)
+    (paid : ∃ κ : ℝ, 0 < κ ∧ Low κ ∧
+      ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k)) :
+    ∃ κ price : ℝ, 0 < κ ∧ 0 < price ∧ High order price ∧ Low κ := by
+  obtain ⟨κ,hκ,low,price,_,hp,high⟩ := paid
+  exact ⟨κ,price order,hκ,hp order,high order,low⟩
+
 section MaterialPatchProofs
+
+-- The section variables contain the entire dependent compression and
+-- its signed program. Traversing these types once more at every theorem
+-- would duplicate the same work for the three specializations below.
+set_option linter.unusedSectionVars false
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -145,23 +176,6 @@ variable {b P}
 attribute [local irreducible] MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.nativeStressAtMark MaterialKernelPatch.physicalWeakReading
   MaterialKernelPatch.RawSignedProgram.floorAt
-
-/-- Select the physical floor and one entire derivative budget independently,
-before the order to be used in the installation is supplied. -/
-private theorem fix_gaussian_floor {Low : ℝ → Prop} {High : ℕ → ℝ → Prop}
-    (lower : ∃ κ : ℝ, 0 < κ ∧ Low κ)
-    (upper : ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k)) :
-    ∃ κ : ℝ, 0 < κ ∧ Low κ ∧
-      ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k) := by
-  obtain ⟨κ,hκ,low⟩ := lower
-  exact ⟨κ,hκ,low,upper⟩
-
-private theorem fixed_gaussian_order {Low : ℝ → Prop} {High : ℕ → ℝ → Prop} (order : ℕ)
-    (paid : ∃ κ : ℝ, 0 < κ ∧ Low κ ∧
-      ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k)) :
-    ∃ κ price : ℝ, 0 < κ ∧ 0 < price ∧ High order price ∧ Low κ := by
-  obtain ⟨κ,hκ,low,price,_,hp,high⟩ := paid
-  exact ⟨κ,price order,hκ,hp order,high order,low⟩
 
 /-- These are the four numerical bounds, the original stress energy and
 the full physical weak reading at a common positive threshold on K. -/
@@ -211,9 +225,9 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds_be
           Module.Basis (Fin n) ℝ (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) (μ x).1.1)),
         ∃ price : ℕ → ℝ,Monotone price ∧ (∀ k,0<price k) ∧
           ∀ k,prog.gaussianJetBounds names₀ basis₀ coords₀ k K (price k) := by
-  obtain ⟨κ,hκ,low⟩ := prog.compact_original_gaussian_floor
-    (g:=g) width spray hf hflag hsite hinner hsol K compact within
-  refine ⟨κ,hκ,low,?_⟩
+  refine fix_gaussian_floor (Low:=prog.originalGaussianFloor (g:=g) K)
+    (prog.compact_original_gaussian_floor
+      (g:=g) width spray hf hflag hsite hinner hsol K compact within) ?_
   intro h₀ r₀ names₀ basis₀ coords₀
   exact prog.compact_gaussian_jet_prices names₀ basis₀ coords₀ width spray hf hflag hsite hinner
     hsol gonto K compact within
@@ -229,9 +243,10 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds_al
     ∃ κ>0,prog.originalGaussianFloor (g:=g) K κ ∧
       ∃ price : ℕ → ℝ,Monotone price ∧ (∀ k,0<price k) ∧
         ∀ k,prog.gaussianJetBounds names basis coords k K (price k) := by
-  obtain ⟨κ,hκ,low,prices⟩ := prog.compact_original_gaussian_bounds_before_frames
+  have allPrices := prog.compact_original_gaussian_bounds_before_frames
     (g:=g) width spray hf hflag hsite hinner hsol gonto K compact within
-  exact ⟨κ,hκ,low,prices h r names basis coords⟩
+  exact specialize_gaussian_prices (Low:=prog.originalGaussianFloor (g:=g) K)
+    allPrices (fun prices => prices h r names basis coords)
 
 /-- The complete physical price book keeps the prescribed-metric stress
 norm, the original normal-dual norm, all four numerical floors, and the
@@ -243,25 +258,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
     (order : ℕ) (K : Set Z) (compact : IsCompact K) (within : K⊆prog.region) :
     ∃ κ price : ℝ,0<κ ∧ 0<price ∧ prog.gaussianJetBounds names basis coords order K price ∧
-      ∀ w∈K,∃ hx : w.1∈P.rawSource,
-        let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-        let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
-        let frame := fun i : Gamma×Fin 96 =>
-          (nat (e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm (prog.left i.1 w i.2)))).val
-        let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx
-        let k := sprayMark ord (μ w.1.2)
-        let s := MarkAt w.1.1 w.1.2
-        let W := Forms b P s
-        let C' := AtCompression w.1.1 w.1.2 hx imm
-        prog.floorAt w hx κ ∧
-          (∀ t : Gamma×Fin 96 → ℝ,‖t‖=1 →
-            κ≤stressMetricForm g k.1 (∑ i,t i • frame i) (∑ i,t i • frame i)) ∧
-          ∃ (onto' : Surjective C') (right : ∀ j i,prog.right j w i∈rightAt W C' (prog.u j w)),
-            let weak := fun i : Gamma×Fin 2 => P.physicalWeakReading b w.1.1 s hs imm onto'
-              (prog.u i.1 w) ⟨_,right i.1 i.2⟩
-            ∀ t : Gamma×Fin 2 → ℝ,‖t‖=1 → κ≤‖(∑ i,t i • weak i).toContinuousLinearMap‖ := by
-  change ∃ κ price : ℝ,0<κ ∧ 0<price ∧
-    prog.gaussianJetBounds names basis coords order K price ∧ prog.originalGaussianFloor (g:=g) K κ
+      prog.originalGaussianFloor (g:=g) K κ := by
   have paid := prog.compact_original_gaussian_bounds_all_orders
     (g:=g) names basis coords width spray hf hflag hsite hinner hsol gonto K compact within
   exact fixed_gaussian_order (Low:=prog.originalGaussianFloor (g:=g) K)
