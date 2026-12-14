@@ -6086,7 +6086,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
     ((mul_le_of_le_one_left (norm_nonneg l) bu).trans slope)
   obtain ⟨_,centerUpper,centerLower⟩ := reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
-    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
+    (doors:=doors) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     (tensor:=tensor) a centers start Fbar facts.1 facts.2.1 small y initial inner σ N yN affine
   have ceiling (z:Model) (hz:z∈Z) : ‖N.frame z‖≤2 := by
@@ -19529,7 +19529,8 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_physical_ground_pair
       fixed.GroundPairAt book (((fixed.mark,fixed.action),(N.row y,fderiv ℝ N.row y)),N.frame y) (r^2) := by
   let all:=menu.reached_physical_ground_pair_at_scales (width:=width) (pulseWidth:=pulseWidth) (names:=names)
     (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
-    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth)
     anchors hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
     strong start gain close
   exact all r ⟨(δpos.trans_le δsmall).le,le_rfl⟩
@@ -21623,7 +21624,8 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_tested_feedback_windo
   have ground:=menu.reached_physical_ground_pair_at_scales
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-    (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts center hy actual solve
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth) anchors hx a charts center hy actual solve
     hs rangeχ marked imm rad geom rot hd hflag hsite smooth strong start gain
     ((«near» y yZ).1.trans (half_le_self δpos.le)) angularScale ⟨(lt_of_lt_of_eq P.radius_pos menu.radius).le,menu.scale_le⟩
   obtain ⟨W⟩:=menu.reached_ground_template_window
@@ -21806,7 +21808,8 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_
   obtain ⟨W,covers⟩:=menu.reached_tested_feedback_window
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-    (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
     atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw rfl hy
     3 physical γ M₀ K₀ K₁ price η ρ₁ hγ hM hK hp hη.le positive (isHaar i) (compact i)
     floor value one coordinate zeroJet firstJet stress (fun z _=>congrFun metN z) weakSource start gain
@@ -22225,7 +22228,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
   have facts:=highOrder.native_source small
   obtain ⟨_,_,gain⟩:=reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
-    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core)
+    (doors:=doors) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     (tensor:=j₀) a centers start Fbar facts.1 facts.2.1 small y normals hy σ N atN aff
   have margin:(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2:=
@@ -22260,7 +22263,8 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
     · exact menu.reached_tested_feedback_window
         (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
         (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-        (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+        (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
         atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw rfl hy
         3 physical γ M₀ K₀ K₁ price η ρ₁ hγ hM hK hp hη.le positive (isHaar i) (compact i)
         (MaterialAngularScales.take (tested) angularScale fitsAngle fixed) (MaterialAngularScales.take (value) angularScale fitsAngle fixed) (MaterialAngularScales.take (one) angularScale fitsAngle fixed) coordinate zeroJet firstJet stress (fun z _=>congrFun metN z) weak start (fun v=>(gain v).2)

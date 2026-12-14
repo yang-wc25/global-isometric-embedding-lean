@@ -112,7 +112,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -1025,7 +1025,7 @@ private theorem native_room_prescribed_stress_metric
       sec u x = inFiber x hx u := by
     exact (originalStressFrame_apply b c x hx (Jc u)).symm.trans (hJc x hx u)
   have smoothSection (x : M) (hx : x∈(extChartAt IM c).source) (u : Str) :
-      ContMDiffAt IM (IM.prod 𝓘(ℝ,SymmetricSquare Model)) ∞
+      ContMDiffAt IM (ModelWithCorners.prod IM 𝓘(ℝ,SymmetricSquare Model)) ∞
         (fun p => TotalSpace.mk' (SymmetricSquare Model) p (sec u p)) x := by
     have mem : x∈tr.baseSet := by
       change x∈(chartAt Model c).source
@@ -1038,7 +1038,7 @@ private theorem native_room_prescribed_stress_metric
     apply contDiffWithinAt_clm_apply.mpr
     intro v
     apply ContDiffAt.contDiffWithinAt
-    have reg₀ : ContMDiffAt IM (IM.prod 𝓘(ℝ)) ∞
+    have reg₀ : ContMDiffAt IM (ModelWithCorners.prod IM 𝓘(ℝ)) ∞
         (fun p => TotalSpace.mk' ℝ (E:=Bundle.Trivial M ℝ) p
           (stressMetricCLM g p (sec u p) (sec v p))) (foot y) :=
       ((contMDiff_stressMetricCLM g).contMDiffAt (x:=foot y)).clm_bundle_apply₂

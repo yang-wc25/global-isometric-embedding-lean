@@ -109,7 +109,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -4455,7 +4455,7 @@ variable {Fibre W X : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ F
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 local notation "MaterialTotal" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x)
-local notation "MaterialTotalModel" => IM.prod 𝓘(ℝ,SymmetricSquare Model)
+local notation "MaterialTotalModel" => ModelWithCorners.prod IM 𝓘(ℝ,SymmetricSquare Model)
 
 /-- The total-space lift of material chart coordinates, using the original
 bundle trivialization and the chosen material tensor coordinates. -/
@@ -4515,7 +4515,7 @@ private theorem localMaterialEnergy_smooth (b₀ : Basis (Fin n) ℝ Model) (c :
   have foot : ContMDiffOn 𝓘(ℝ,Model×Fibre) IM ∞ (fun p => (carrier p).proj) Ω :=
     fun p hp => (Bundle.contMDiffWithinAt_totalSpace.mp (lift p hp)).1
   have metric := (contMDiff_stressMetricCLM g).comp_contMDiffOn foot
-  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (IM.prod 𝓘(ℝ,ℝ)) ∞
+  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (ModelWithCorners.prod IM 𝓘(ℝ,ℝ)) ∞
       (fun p => TotalSpace.mk' ℝ (E:=fun _ : M => ℝ) (carrier p).proj
         (stressMetricCLM g (carrier p).proj (carrier p).snd (carrier p).snd)) Ω :=
     metric.clm_bundle_apply₂ lift lift
