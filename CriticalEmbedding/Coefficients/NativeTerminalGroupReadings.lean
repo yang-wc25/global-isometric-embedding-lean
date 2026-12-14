@@ -291,7 +291,8 @@ private theorem terminal_packet_transpose {x c : M} (chart : x∈(extChartAt IM 
     (∀ k (f₁ : Fin h→ℝ),
       (∀ A : Old x,∑ l,f₁ l*(packet A) l=originalPolarRow x (cot angle) (cot (rights k)) A) ↔
         f₁=e k) ∧
-    pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) =
+    physicalCubicTarget (columnsOfRealImag (tab 0).1 (tab 1).1)
+      (columnsOfRealImag (tab 0).2 (tab 1).2) =
       cubicStructuredReading (fun ν σ => (t ν).1.transpose*(t σ).2) := by
   intro change shape t left tab reads
   have names_eq (k : Fin 2) :
@@ -313,7 +314,8 @@ private theorem terminal_packet_transpose {x c : M} (chart : x∈(extChartAt IM 
     have whole := named_full_transpose_iff j chart metric positive shape ontoShape (change angle)
       (change (rights k)) (reads k).1 f₁
     simpa only [back,on_original,names_eq] using whole
-  · rw [pairStructuredReading_prod]
+  · change pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) = _
+    rw [pairStructuredReading_prod]
     simp only [table]
 
 /-- The four real matrix contractions for the complete shape jet in a reached
@@ -395,35 +397,11 @@ private theorem terminal_program_transpose_rows
     j metric positive chart angle (rights k) (core.2 k) Q coords jet
   exact ⟨row.1,row.2.1⟩
 
+-- Match the instance used to define terminalGroupTarget. The physical
+-- target is opened once in the proof, after the named rows are fixed.
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] physicalCubicTarget columnsOfRealImag fullShapeJetTableFor
-
-/-- The stored target uses the real and imaginary columns of these same
-two tables. Unfold only their packaging here. -/
-private theorem terminal_program_target
-    (L : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ) (sign:=sign)
-      (plane:=plane) (pivot:=originalMaterialPivot (X:=CriticalEmbedding.E n →L[ℝ] ℝ) pivot) F) (w : Z)
-    (hp : w.1∈P.rawSource) (group : Groups)
-    {h r : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-    (j : H≃ₗ[ℝ] SymmetricSquare Model) (metric : H≃L[ℝ] StrongDual ℝ H)
-    (coords : Basis (Fin n) ℝ Model)
-    {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source)
-    (jet : Model→L[ℝ] H→L[ℝ] CriticalEmbedding.E h) :
-    let p := w.1.1
-    let x := w.1.2
-    let mark := μ x
-    let cot := P.cotangentReindex (At w) (P.within_support (materialRawDecode (n:=n) p,x) hp)
-    let change := cot.trans (originalChartCotangentEquiv chart)
-    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B mark names frame p
-    let shape := chartNamedShape j chart packet.toLinearMap
-    let Q := fun i => P.gaussianLeftTensor b q a ha imm p x hp (L.left group w i)
-    let angle := L.u group w
-    let rights := L.right group w
-    let left := fun i => originalChartTensorEquiv j chart (Q i)
-    let tab := fun k => fullShapeJetTableFor j metric coords (shape,jet) (change angle) (change (rights k)) left
-    L.terminalGroupTarget w hp group names frame j metric coords chart jet =
-      pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) := rfl
+  MaterialKernelPatch.RawSignedProgram.terminalGroupTarget
 
 /-- For an actual elected room, the coordinates obtained by solving the full
 transpose agree, row by row, with the original Gaussian reader. The four
@@ -457,15 +435,20 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
     (∀ k (f₁ : Fin h→ℝ),
       (∀ A : Old mark.1.1,∑ l,f₁ l*(packet A) l=originalPolarRow mark.1.1 (cot angle) (cot (rights k)) A) ↔
         f₁=e k) ∧
-    L.terminalGroupTarget w hp group names frame j metric coords chart jet=
+    MaterialKernelPatch.RawSignedProgram.terminalGroupTarget
+      (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (b:=b) («D»:=«D»)
+      (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+      (ε:=ε) (δ:=δ) (C:=C) (code:=code) (lo:=lo) (hi:=hi) (f:=f)
+      (ord:=ord) (radius:=radius) (B:=B) (μ:=μ) (P:=P) (q:=q) (a:=a) (ha:=ha)
+      (imm:=imm) (onto:=onto) (τ:=τ) (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
+      (Fibre:=H) (h:=h) (r:=r) (c:=c) L w hp group names frame j metric coords chart jet=
       cubicStructuredReading (fun ν σ => (t ν).1.transpose*(t σ).2) := by
   intro p x mark cot change packet shape Q angle rights e t
   have rows := terminal_program_transpose_rows L w within hp group width spray gonto names frame
     j metric positive coords chart jet
-  have solved := terminal_packet_transpose chart j metric positive coords jet packet cot Q angle rights e
-    rows.1 rows.2
-  exact ⟨solved.1,solved.2.1,(terminal_program_target L w hp group names frame j metric coords chart jet).trans
-    solved.2.2⟩
+  delta MaterialKernelPatch.RawSignedProgram.terminalGroupTarget
+  exact terminal_packet_transpose (M:=M) (n:=n) (x:=mark.1.1) (c:=c) (h:=h) (H:=H)
+    chart j metric positive coords jet packet cot Q angle rights e rows.1 rows.2
 
 end TerminalReadings
 
