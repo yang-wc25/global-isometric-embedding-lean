@@ -143,7 +143,7 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
 
 local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -835,7 +835,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     orthonormal := fun x _ => terminalNamedAxes_orthonormal (lastLift ((pull i) x))
       (fun r : ↥Hc.axes => r.val) Subtype.val_injective
     perpendicular := fun x _ r v => terminalWeak_named (lastLift ((pull i) x)) v r.val
-    valid := original_window_lower_order HS.valid (Nat.le_succ j)
+    «valid» := original_window_lower_order HS.valid (Nat.le_succ j)
     covered := rec.2.1 }
   have posInputs : TerminalPositionInputs w j S.compact S.openSet S.initial :=
     TerminalPositionInputs.of_valid geo.valid
@@ -2308,7 +2308,7 @@ private theorem native_prepaid_signed_ray_collar
     (bought : NativeSignedUnitCellBook jg gm coords
       (fun p:(Σ i:Idx,Tile i×Bool) =>K p.1 p.2.1) (fun p=>C p.1) (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1)
       (fun p=>if p.2.2 then (-1:ℝ) else 1)
-      (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :=
+      (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :
   let templates := native_paired_templates_of_same_book Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
     compact cn cd ce epos resc bought
   let coverAt := templates.choose_spec.choose_spec.2
@@ -2327,12 +2327,13 @@ private theorem native_prepaid_signed_ray_collar
   let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
     ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
   let bases := Prod.fst '' graph
-  show ∃ pad:Set Par, IsCompact pad ∧ bases⊆interior pad ∧
+  ∃ pad:Set Par, IsCompact pad ∧ bases⊆interior pad ∧
     ∀ w∈pad,∀ site:↥sites,w∈tsupport (part site) →
       ∀ v:S,v≠0 → w.2.1 v=0 → ∃ (tag:↥(tags site)) (a:ℝ),
-        0<a ∧ ∀ bit:Bool,a • v∈tests site tag bit from by
+        0<a ∧ ∀ bit:Bool,a • v∈tests site tag bit := by
+    intro templates coverAt z sites tags part info prices ζ rad addr tests Par graph bases
     classical
-    let rays (site:↥sites) := native_open_kernel_stress_rays
+    let rays (site:↥sites) := native_open_kernel_stress_rays (N:=CriticalEmbedding.E k)
       (fun t:↥(tags site)=>tests site t false∩tests site t true)
       (fun t => Metric.isOpen_ball.inter Metric.isOpen_ball)
     let gate := ⋂ site:↥sites,(tsupport (part site))ᶜ ∪ (fun w:Par=>w.2.1) ⁻¹' (rays site).choose
