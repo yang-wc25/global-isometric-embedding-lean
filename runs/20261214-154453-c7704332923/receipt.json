@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49323103707",
+  "timestamp_utc": "2026-12-14T15:45:56Z",
+  "commit_sha": "a4d6600aaed55abe4bf992e0aa8551b04c110333",
+  "worker_session": "gh-actions-49323103707",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 138,
+    "removed": 15
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.HistoryAngularWidth"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.angular_width_jet",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_ray_series",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.uncut_angular_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.uncut_width_coefficient",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.uncut_width_series",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.native_center_series"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/HistoryAngularWidth.lean": {
+      "bytes": 8153,
+      "git_blob_sha": "0705ecc3fb9185d473228efde643dc382e5732ed"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 63.05,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.HistoryAngularWidth",
+      "exit_code": 0,
+      "duration_sec": 52.29,
+      "output_bytes": 2484969
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.79,
+      "output_bytes": 7984
+    }
+  ]
+}
