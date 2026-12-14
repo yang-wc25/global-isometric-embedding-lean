@@ -62,8 +62,10 @@ theorem registered_material_ceilings_with_first_exit
     (weight k (A k) (B k) (u k) (v k) (w k))
   refine ⟨fun k => entry k (A k) (B k) (u k) (v k) (w k),fun k => (all k).1,
     ?_,?_,fun k => (all k).2⟩
-  · rw [hA,hB,hu,hv,hw]
-  · rw [hA₁,hB₁,hu₁,hv₁,hw₁]
+  · change entry 0 (A 0) (B 0) (u 0) (v 0) (w 0) = entry 0 A₀ B₀ u₀ v₀ w₀
+    rw [hA,hB,hu,hv,hw]
+  · change entry 1 (A 1) (B 1) (u 1) (v 1) (w 1) = entry 1 A₁ B₁ u₁ v₁ w₁
+    rw [hA₁,hB₁,hu₁,hv₁,hw₁]
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
