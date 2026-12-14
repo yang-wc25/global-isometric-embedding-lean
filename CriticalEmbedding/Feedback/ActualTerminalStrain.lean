@@ -30,17 +30,17 @@ private theorem terminal_evaluation_jet
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
     {J : ℕ} {δ : Pos} {U : Set X} (op : IsOpen U)
-    {F : X → V →L[ℝ] W} {q : X → V} {C D : ℝ}
-    (field : ForcingJet J δ U U F C) (test : ForcingJet J δ U U q D) :
-    ForcingJet J δ U U (fun x => F x (q x)) ((2:ℝ)^J*C*D) :=
+    {F : X → V →L[ℝ] W} {q : X → V} {C D₁ : ℝ}
+    (field : ForcingJet J δ U U F C) (test : ForcingJet J δ U U q D₁) :
+    ForcingJet J δ U U (fun x => F x (q x)) ((2:ℝ)^J*C*D₁) :=
   ForcingJet.bilinear (V:=V →L[ℝ] W) (P:=V) (Q:=W) op (Subset.refl U)
     (ContinuousLinearMap.id ℝ (V →L[ℝ] W))
     (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=V →L[ℝ] W)) field test
 
 private theorem terminal_product_jet {J : ℕ} {δ : Pos} {U : Set X} (op : IsOpen U)
-    {phase value : X → ℂ} {C D : ℝ}
-    (osc : ForcingJet J δ U U phase C) (eval : ForcingJet J δ U U value D) :
-    ForcingJet J δ U U (fun x => phase x * value x) ((2:ℝ)^J*C*D) :=
+    {phase value : X → ℂ} {C D₁ : ℝ}
+    (osc : ForcingJet J δ U U phase C) (eval : ForcingJet J δ U U value D₁) :
+    ForcingJet J δ U U (fun x => phase x * value x) ((2:ℝ)^J*C*D₁) :=
   ForcingJet.bilinear (V:=ℂ) (P:=ℂ) (Q:=ℂ) op (Subset.refl U)
     (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) osc eval
 
@@ -64,8 +64,11 @@ private theorem terminal_phase_at
   have back : c+(d:ℝ) • ((d:ℝ)⁻¹ • (x-c)) = x := by
     rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
   have zero := kept ((d:ℝ)⁻¹ • (x-c))
-  rw [back,image_eq_zero_of_notMem_tsupport hit,zero_smul] at zero
-  rw [← zero,ContinuousLinearMap.zero_apply,mul_zero,mul_zero]
+  rw [back,image_eq_zero_of_notMem_tsupport hit] at zero
+  have atTest := congrArg (fun L : V →L[ℝ] ℂ => L q) zero.symm
+  change dst ((d:ℝ)⁻¹ • (x-c)) q = (0:ℝ) • dst ((d:ℝ)⁻¹ • (x-c)) q at atTest
+  have vanish : dst ((d:ℝ)⁻¹ • (x-c)) q = 0 := atTest.trans (zero_smul ℝ _)
+  rw [vanish,mul_zero,mul_zero]
 
 private theorem terminal_strain_cost (J : ℕ) (D₀ E₀ T r : ℝ) :
     2*((2:ℝ)^J*D₀*((2:ℝ)^J*E₀*(T*r))) = registeredTerminalStrainPrice J D₀ T*E₀*r := by
