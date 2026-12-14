@@ -13,6 +13,7 @@ open Set Function MeasureTheory
 open scoped BigOperators Classical ENNReal NNReal
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Endpoint
+set_option backward.isDefEq.respectTransparency false
 
 /-- On the distinguished coordinates, undoing the normalization of the
 chosen strata recovers precisely the restriction of the original product law. -/
@@ -158,8 +159,11 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
     by_cases hj:j∈S <;> simp [read,eU,e,MeasurableEquiv.piEquivPiSubtypeProd,Equiv.piEquivPiSubtypeProd,hj]
   change (Measure.pi (fun i:↥S=>law i.val)).real ((fun x=>read (eU.symm (x,y))) ⁻¹' B)≤_
   rw [rule]
-  simpa only [law,test,Set.preimage_setOf_eq,NNReal.coe_div,NNReal.coe_pow,Fintype.card_coe] using
-    fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
+  have sectionEq : ((fun x:(i:↥S)→↥(U i.val)=>
+      e.symm (fun i=>(x i).val,fun i=>(y i).val)) ⁻¹' B) =
+      ((fun x:(i:↥S)→↥(U i.val)=>fun i=>(x i).val) ⁻¹' test) := rfl
+  rw [sectionEq,NNReal.coe_div,NNReal.coe_pow,←Fintype.card_coe S]
+  exact fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
 
 #print axioms raw_stratum_product_measure
 #print axioms raw_stratum_rectangle_bound
