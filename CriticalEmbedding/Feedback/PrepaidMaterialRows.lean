@@ -181,6 +181,8 @@ theorem FundedPolarChartCover.prepaid_integral_stage_normal_readings
 /-- The earlier whole-window interface is a specialization of the
 center-only purchase; it is not used to construct the high-order table. -/
 theorem FundedPolarChartCover.prepaid_integral_stage_normal_prices
+    {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+    (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (stage m₀ J:ℕ) (ord:1≤J) (L₀ a₀ bill low R K limit η b:ℝ)
     (hα:0<a₀) (hb:0≤bill) (hl:0≤low)
     (limitPos:0<limit) (etaPos:0<η) (bPos:0<b) :
