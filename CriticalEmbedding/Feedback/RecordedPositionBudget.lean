@@ -85,14 +85,14 @@ variable {n : ℕ} {M idx : Type*} [TopologicalSpace M] [ChartedSpace (CriticalE
 
 local notation "State" => PhysicalIterationState (n:=n) (M:=M)
 
-variable {record : ℕ → State → State → Prop}
-
 /-- Sum the contributions up to a recorded observation. The charge is
 tested at each edge source, including the last edge of each stage. No
 bound on the length of a block or on the final state's amplitude relative
 to a newly entered threshold is needed. -/
 theorem recorded_prefix_budget
     {start p : PhysicalIterationState (n:=n) (M:=M)}
+    {record : ℕ → PhysicalIterationState (n:=n) (M:=M) →
+      PhysicalIterationState (n:=n) (M:=M) → Prop}
     (trace : (finiteExitSystem ag c s hs blocks.block g Fstar σ β
       (finiteExitCap ag blocks analytic ρ hρ) ρ).Reached record start r p)
     (Q : State → ℝ) (initial : Q start ≤ 0) {d : ℝ} (hd : 0 ≤ d)
@@ -141,6 +141,8 @@ theorem recorded_prefix_budget
 Every return and every advance is included with its own velocity price. -/
 theorem recorded_position_gain {p : PhysicalIterationState (n:=n) (M:=M)}
     {h : ℝ} {hp : 0 < h} {small : h < 1}
+    {record : ℕ → PhysicalIterationState (n:=n) (M:=M) →
+      PhysicalIterationState (n:=n) (M:=M) → Prop}
     (trace : (finiteExitSystem ag c s hs blocks.block g Fstar σ β
       (finiteExitCap ag blocks analytic ρ hρ) ρ).Reached record
         (PhysicalIterationState.first h hp small) r p) (x : M) :
