@@ -42,7 +42,7 @@ private theorem density_width_unit (N : ℕ) (w : Pos) (K : Set (ℝ × V))
   · rw [pow_one,norm_iteratedFDeriv_one,fst.fderiv]
     exact (mul_le_mul_of_nonneg_left op w.property.le).trans_eq (mul_inv_cancel₀ w.property.ne')
   · have same : fderiv ℝ (fst : ℝ × V → ℝ) = (fun _ ↦ fst) := funext fun u ↦ fst.fderiv
-    rw [← norm_iteratedFDeriv_fderiv,same,iteratedFDeriv_succ_const,norm_zero,mul_zero]
+    rw [← norm_iteratedFDeriv_fderiv,same,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero,mul_zero]
     exact zero_le_one
 
 private theorem density_width_product (N : ℕ) (w : Pos) (K : Set (ℝ × V))
@@ -65,7 +65,10 @@ private theorem density_monomial_price {N : ℕ} {w : Pos} {O : Set V} {I : Set 
     WeightedJetBound N w (I ×ˢ O) (fun u ↦ u.1^k*g u.2) (((2:ℝ)^N)^(k+1)*|C|) := by
   let proj := ContinuousLinearMap.snd ℝ ℝ V
   have contraction : ‖proj‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    (fun u ↦ by simpa only [one_mul] using le_max_right ‖u.1‖ ‖u.2‖)
+    (fun u ↦ by
+      rw [one_mul]
+      change ‖u.2‖ ≤ max ‖u.1‖ ‖u.2‖
+      exact le_max_right _ _)
   have lifted := weighted_jet_precompose_contraction proj contraction
     (fun z ↦ (w:ℝ)^k • g z) (Ω:=univ) (B:=O) (K:=I ×ˢ O)
     isOpen_univ (smooth.const_smul _).contDiffOn (subset_univ _) (fun _ hu ↦ hu.2) w N paid
