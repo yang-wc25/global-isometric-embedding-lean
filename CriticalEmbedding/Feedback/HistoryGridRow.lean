@@ -132,7 +132,8 @@ theorem history_grid_row (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     intro l _
     have bound := (low l).2.2 1 le_rfl z hz
     rw [show N.stress = tensor from nt] at bound
-    simpa only [one_pow,one_mul] using bound
+    simp only [one_pow,one_mul] at bound
+    exact bound
   · intro j jp jh z hz
     have ratio := div_nonneg ep v.property.le
     have paid : (ell/(v:ℝ))^j ≤ Δ :=
