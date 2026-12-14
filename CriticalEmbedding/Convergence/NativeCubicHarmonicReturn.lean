@@ -117,15 +117,8 @@ theorem native_cubic_harmonic_return
     let label := mixedGridLabel G.labels
     let selected := fun a : Fin G.count ↦ 2 ≤ (label a).support.card
     ((∀ a, (label a).support.card ≤ 1) ∨
-      ∃ geometry : Cut → (κ →₀ ℤ) → Word, ∀ a, selected a →
-        let W := mixedGridWord (live) G.labels G.origin geometry a
-        (ratesₛ 1).words j β basis ({W.blank with seed := 1} : Word)
-          (site.chart (G.origin (cell a))) site.G site.slope site.amplitude orderₛ ∧
-        W.domain ∩ tsupport (maskAt a) ⊆ W.outerBody ∧ G.body (cell a) ⊆ W.domain ∧
-        (site.chart (G.origin (cell a))).symm '' W.outerBody ⊆ site.window (G.origin (cell a)) ∧
-        (W.exponent = blockExponent r ∨ W.exponent = blockExponent r+2*(parsₛ).β) ∧
-        site.amplitude^(parsₛ).detLoss ≤ (cost.buffered.det 1:ℝ)*W.determinant ∧
-        W.samples = G.body (cell a)) →
+      ∃ geometry : Cut → (κ →₀ ℤ) → Word,
+        NativeCubicContact (q:=q) j β basis site phase wave r m₀ rawRates cost second G geometry) →
     ∃ A : RegisteredSplitStage (q:=q) j β basis site phase wave r m₀ rawRates cost U second.output U 1 Cut,
       A.spectrum = G ∧ A.mean.count = 0 ∧ A.output.weight.mean = 0 ∧ A.output.hasLetterOrder ((1 : Fin 3).val+2) ∧
       A.output.carriedByRooms
@@ -135,22 +128,7 @@ theorem native_cubic_harmonic_return
         ∃ t : Fin G.count, mixedGridCell A.spectrum.labels a = cell t ∧
           mixedGridLabel A.spectrum.labels a = mixedGridLabel G.labels t ∧
           A.modes a = p t ∧ A.data.wavelength a = freq t) ∧
-      ((∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1) ∨
-       ∃ geometry : Cut → (κ →₀ ℤ) → Word,
-      ∀ a : Fin A.spectrum.count, 2 ≤ (mixedGridLabel A.spectrum.labels a).support.card →
-        let base := mixedGridWord (live) A.spectrum.labels A.spectrum.origin geometry a
-        let mask := fun y : X ↦ A.spectrum.partition (mixedGridCell A.spectrum.labels a)
-          ((site.chart base.source).symm y)
-        let D₀ := base.prepaidMaterialCell j (live) U second.output U 1 mask orderₛ
-          ((pricesₛ).mask 1) ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ
-        let T := WeightCarrierTable.integer A.output.weight A.output.label ((live).phase D₀.source) ((live).wavelength D₀.source)
-        tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
-        ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed*(offerₛ).2.value site.amplitude site.δ 0 1 ∧
-          ∀ N ≤ grade₀+2, ∀ v : {t : ℝ // 0 < t},
-            let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)))^N*f
-            let e := site.chart D₀.source
-            ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
-            ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee) := by
+      NativeCubicVelocity (q:=q) j β basis site phase wave r m₀ rawRates cost second A := by
   intro label selected split
   obtain ⟨harm,wavelength,single,bill,imag⟩ :=
     native_harmonic_observed_slots site o b phase wave G index body maskOn unique collar
