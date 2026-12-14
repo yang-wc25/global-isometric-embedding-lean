@@ -186,7 +186,7 @@ theorem charged_owner_sample
       positivity
     refine ⟨good,Metric.mem_ball.mpr (step.trans_lt ?_)⟩
     unfold R
-    rw [two_mul]
+    rw [two_mul (A₀*((2*((n:ℝ)+1))*(mesh:ℝ)))]
     exact lt_add_of_pos_right _ grow
   · intro A big b size
     refine registered_actual_slot_moment_bound site P band A big b (by rwa [radial] at size)
