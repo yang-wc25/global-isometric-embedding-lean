@@ -22,10 +22,11 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.PhysicalRegister Incidence.FundedInventory
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
@@ -161,6 +162,8 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_an
   obtain ⟨price,hp,entries,target⟩ := prog.compact_gaussian_pullback_jets names basis coords width spray hf hflag
     hsite hinner hsol gonto order ψ K V compact opened within smooth maps
   exact ⟨κ,price,hκ,hp,fun x hx => low (ψ x) ⟨x,hx,rfl⟩,entries,target⟩
+
+local notation "Spatial" => (ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
 
 /-- The fixed-parameter derivative prices and all four floors hold together
 for the original compact raw family and marked core, with the same program. -/
