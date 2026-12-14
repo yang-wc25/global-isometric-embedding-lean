@@ -87,7 +87,7 @@ theorem prepaid_room_normal {S : Type} [NormedAddCommGroup S] [InnerProductSpace
     (sameAtlas : site.atlas = atlas) (sameWindow : site.window = win.window)
     {normal H factor : ℝ} (nonneg : 0 ≤ factor)
     (paid : ∀ i, (earlyNormalChartPrice atlas win J:ℝ)*(P i).price ≤ normal*factor)
-    (reserve : |normal|*factor ≤ H) :
+    (reserve : |normal| * factor ≤ H) :
     ∀ i, (normalMeanChartPrice site J:ℝ)*(P i).price ≤ H := by
   intro i
   rw [early_normal_chart_price atlas win site sameAtlas sameWindow]
