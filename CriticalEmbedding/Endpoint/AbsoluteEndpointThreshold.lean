@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeGaussianInstalledBlocks
 import CriticalEmbedding.Endpoint.ComplexOrdinaryDimension
 import CriticalEmbedding.Endpoint.FeedbackSourceEndpoint
 import CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint
