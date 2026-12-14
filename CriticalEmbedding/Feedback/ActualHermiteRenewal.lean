@@ -9,6 +9,10 @@ import CriticalEmbedding.Feedback.ActualSplitDeterminants
 import CriticalEmbedding.Feedback.ActualMirror
 import CriticalEmbedding.Feedback.ActualDensityTests
 import CriticalEmbedding.Feedback.ActualUnionPalette
+import CriticalEmbedding.Feedback.ActualPrimaryCover
+import CriticalEmbedding.Feedback.ActualPrimaryPalette
+import CriticalEmbedding.Feedback.ActualPrimaryWindow
+import CriticalEmbedding.Feedback.ActualPrimaryOwnerPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -812,7 +816,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                               let full := order₁+registeredFineMoments par
                               let price := |positionPrice|*h₀^(-par.η)
                               let B := registeredClosedMultiplicity n (Fintype.card (↥data.indices))
-                              (∀ s,
+                              ((∀ s,
                                 let i := (enum s).1.1
                                 let l := (enum s).1.2
                                 let θ := (atoms i l).point (enum s).2.2
@@ -840,6 +844,81 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                               let charge := (active.card:ℝ)*registeredFineObserverFee site k d₀ width₁ bill
                               cost.primary.Pays h₀ site.δ (par.β+par.η) 0 charge ∧
                                 observed.observedVelocityWindow elected chartIdx k width₁ cost.primary (par.β+par.η) 0 z) ∧
+                              ∃ coverR : MixedPrimaryCover observed elected,
+                                coverR.source = source ∧ coverR.countRate = cover.countRate ∧
+                                coverR.loss = cover.loss ∧
+                                (∀ s, (observed.chart (source s)).symm '' coverR.body s =
+                                  tsupport (F s) ∪ tsupport (H s)) ∧
+                                ChargedPhaseLayout coverR src geo ∧
+                                (∀ S : Set M, elected.occupiedLetters S ⊆
+                                  U.occupiedLetters (returnSourceRegion room window S)) ∧
+                                ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
+                                  (two : 1 ≤ i.val → V.hasLetterOrder 2)
+                                  (three : 2 ≤ i.val → Z.hasLetterOrder 3),
+                                let Gnew := RegisteredGridSpectrum.on_rooms observed elected V Z i
+                                  coverR.hasLetterOrder two three origin part inside
+                                (∀ x, (Gnew.partition.fintsupport x).card ≤ Fintype.card (↥data.indices) * 2^n) ∧
+                                (∀ c, Gnew.body c = physicalGridSourceBody site.atlas site.center site.scale
+                                  o baseWidth (Gnew.origin c) (idx c)) ∧
+                                (∀ c, (Gnew.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale
+                                  o baseWidth (Gnew.origin c) (idx c)) ∧
+                                (∀ c, Gnew.palette c = occupiedFeedbackPalette elected V Z i (room c)) ∧
+                                (∀ (v : Fin Gnew.count → ℝ) (mean : QuarticMeanField n M)
+                                    (modes : Fin Gnew.count → QuarticModeField n M),
+                                  (∀ a, (mixedGridLabel Gnew.labels a).support.card ≤ 1 →
+                                    let c := mixedGridCell Gnew.labels a
+                                    RegisteredCutoffMode (observed.chart (origin c))
+                                      (nativeGridCenter (o (origin c)) baseWidth (idx c))
+                                      (materialGridRadius n baseWidth) (modes a)) →
+                                  (∀ a, 2 ≤ (mixedGridLabel Gnew.labels a).support.card →
+                                    tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆
+                                      room (mixedGridCell Gnew.labels a)) →
+                                  let out : MixedPhysicalWeight (ℕ⊕ℕ) n M :=
+                                    ⟨QuarticWeight.fromComponents v mean modes,mixedGridLabel Gnew.labels⟩
+                                  out.hasLetterOrder (i.val+2) ∧ out.carriedByRooms window
+                                    (fun c => occupiedFeedbackPalette elected V Z i (room c))) ∧
+                                ((1 ≤ i.val → V.carriedByRooms window (fun c => elected.occupiedLetters (room c))) →
+                                (2 ≤ i.val → Z.carriedByRooms window
+                                  (fun c => elected.occupiedLetters (room c) ∪ V.occupiedLetters (room c))) →
+                                RegisteredGridSpectrum.roomPaletteBound site phase wave Gnew coverR ∧
+                                (∀ a : Fin Gnew.count,
+                                  let c := mixedGridCell Gnew.labels a
+                                  let m := mixedGridLabel Gnew.labels a
+                                  let largeOrigins := fun _ : (↥data.indices) =>
+                                    nativeGridCenter (o (origin c)) baseWidth (idx c)
+                                  let zero := fun _ : Fin n => (0:ℤ)
+                                  nativeGridCenter (largeOrigins (origin c)) b zero =
+                                    nativeGridCenter (o (origin c)) baseWidth (idx c) ∧
+                                  (physicalGridSourceBody site.atlas site.center site.scale
+                                    largeOrigins b (origin c) zero).Nonempty ∧
+                                  m ∈ integerPrimaryWords
+                                    (fourierCellPrimaryPalette observed U cover (origin c)
+                                      (nativeGridPaletteWindow observed largeOrigins b (origin c) zero)) (i.val+2) ∧
+                                  ∀ slot : Fin U.weight.count, Sum.inl slot.val ∈ m.support →
+                                    (∃ z ∈ nativeGridPaletteWindow observed largeOrigins b (origin c) zero,
+                                      (observed.chart (origin c)).symm z ∈
+                                        (observed.chart (cover.source slot)).symm '' cover.body slot) ∧
+                                    ∀ z ∈ Metric.closedBall
+                                        (nativeGridCenter (o (origin c)) baseWidth (idx c)) (materialGridRadius n baseWidth),
+                                      ChargedLatticeLetterAt site (own (groups slot).val)
+                                        (R (groups slot).val).center (src slot).center (w:ℝ)
+                                        (A*((2*(n+1:ℝ))*(b:ℝ)))
+                                        (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β)))
+                                        ((site.chart (origin c)).symm z)) ∧
+                                ∀ N : ℕ, ∃ θ : (↥cuts) → M → ℝ,
+                                  (∀ c, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (θ c) ∧
+                                    ∀ x ∈ tsupport (physicalGridMask site.atlas site.center site.scale
+                                        o baseWidth (origin c) (idx c)), θ c =ᶠ[𝓝 x] fun _ => 1) ∧
+                                  ∀ a : Fin Gnew.count,
+                                    let c := mixedGridCell Gnew.labels a
+                                    ∀ slot : Fin U.weight.count,
+                                      Sum.inl slot.val ∈ (mixedGridLabel Gnew.labels a).support →
+                                      RegisteredActualOwnerPrice site N baseWidth
+                                        ((site.chart (origin c)).symm '' Metric.ball
+                                          (nativeGridCenter (o (origin c)) baseWidth (idx c))
+                                          (materialGridRadius n baseWidth))
+                                        (physicalGridMask site.atlas site.center site.scale
+                                          o baseWidth (origin c) (idx c)) (θ c) (own (groups slot).val))) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -956,6 +1035,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
   intro atlas chart r tol
   obtain ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
     cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,serve⟩ := paid
+  have atlasCompare := compare
   refine ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
     cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,?_⟩
   intro dual basis early required det
@@ -981,11 +1061,21 @@ theorem RegisteredRadialData.renewed_hermite_grid
   obtain ⟨inverse,kernel,gain,gainNN,purchase⟩ := ask
   refine ⟨inverse,kernel,gain,gainNN,?_⟩
   intro K hK charges requests count quoteAt budgetAt fourthCap
+  have dimensionPos : 0 < n := (by decide : 0 < 7).trans_le data.h7
   let liveCap (k : ℕ) : Pos :=
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
+  let primaryCap (k : ℕ) : Pos :=
+    registeredActualPrimaryCap (parAt k) (Fintype.card (↥data.indices)) (slots k) d power dimensionPos
+  let paletteBox := 4*registeredAtlasMeshPrice atlas geometry
+  let paletteCap (k : ℕ) : Pos :=
+    registeredActualPaletteCap (parAt k) (Fintype.card (↥data.indices)) (slots k)
+      paletteBox d power dimensionPos
+  let pairedCap (k : ℕ) : Pos :=
+    ⟨min (liveCap k:ℝ) (min (primaryCap k:ℝ) (paletteCap k:ℝ)),
+      lt_min (liveCap k).property (lt_min (primaryCap k).property (paletteCap k).property)⟩
   let earlyCap (k : ℕ) (B I s j z : ℝ) : Pos :=
-    ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (liveCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
-      lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (liveCap k).property) (registeredTrialThreshold k).property)⟩
+    ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (pairedCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
+      lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (pairedCap k).property) (registeredTrialThreshold k).property)⟩
   intro fineErr
   obtain ⟨fineFee,fineProfile,nonneg,positions⟩ :=
     purchase K hK charges requests budgetAt earlyCap fineErr
@@ -1024,14 +1114,17 @@ theorem RegisteredRadialData.renewed_hermite_grid
   refine ⟨caps,capBounds,atZero,same,successor,reference,failed,?_⟩
   intro stage state k h
   obtain ⟨both,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩ := actual
-  have jointCap : ceiling k ≤ min (min (1/4) (liveCap k:ℝ)) (registeredTrialThreshold k:ℝ) :=
+  have jointCap : ceiling k ≤ min (min (1/4) (pairedCap k:ℝ)) (registeredTrialThreshold k:ℝ) :=
     ((bound k).2.2.1.trans
       (limited k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))).trans
         (min_le_right _ _)
   have bought := jointCap.trans (min_le_left _ _)
   have cheap : h ≤ (registeredTrialThreshold k:ℝ) := entered.trans (jointCap.trans (min_le_right _ _))
   have quarter : ceiling stage ≤ 1/4 := bought.trans (min_le_left _ _)
-  have enteredUnion : h ≤ (liveCap k:ℝ) := entered.trans (bought.trans (min_le_right _ _))
+  have prepaid : h ≤ min (liveCap k:ℝ) (min (primaryCap k:ℝ) (paletteCap k:ℝ)) :=
+    entered.trans (bought.trans (min_le_right _ _))
+  obtain ⟨enteredUnion,bothPrimary⟩ := le_min_iff.mp prepaid
+  obtain ⟨enteredPrimary,enteredPalette⟩ := le_min_iff.mp bothPrimary
   have spec₁ := quoteProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have purchased := revisitProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have revisitPaid := purchased.2 h state.positive both.2
@@ -1042,6 +1135,13 @@ theorem RegisteredRadialData.renewed_hermite_grid
   have movement := price.2.2.2.2.2.2.1
   obtain ⟨_,densityPaid,_,_⟩ := paidHere
   intro phase wave par J fee site t own baseWidth
+  have enteredHere : site.amplitude ≤
+      (registeredActualPrimaryCap par (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos:ℝ) :=
+    enteredPrimary
+  have enteredPaletteHere : site.amplitude ≤
+      (registeredActualPaletteCap par (Fintype.card (↥data.indices)) (slots stage)
+        (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩) d power dimensionPos:ℝ) :=
+    enteredPalette
   obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
     ⟨vMean,uMean,receipts⟩,motion,actualGrids,targets⟩ := fields phase wave
   refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
@@ -1330,7 +1430,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
     intro cuts part origin idx cellRoom window
     refine ⟨inside,contained,?_,all⟩
     intro unitErr G order₁ L₀ positionPrice C₀ count index Node number
-    obtain ⟨_,body,masks,alphabet,_,palette⟩ := all U U 0 (by simp) (by simp)
+    obtain ⟨overlap,body,masks,alphabet,_,palette⟩ := all U U 0 (by simp) (by simp)
     have roomsPaid := (palette (by simp) (by simp)).1
     have distinct : Function.Injective (fun c => (G.origin c,idx c)) := by
       intro a b h
@@ -1371,6 +1471,14 @@ theorem RegisteredRadialData.renewed_hermite_grid
       change t/4/2 = 16*(t/128)
       ring
     have funded := price.2.2.1
+    have fourCount := E₀.registered_actual_four_count R order (p stage) count₀ (slots stage) scalar
+      par band site.small step rfl v ((roots x band).trans narrow) bumps site.smallScale
+      (fun i => counts i.val) (fun i => (mass i.val).1) quote.«λ» value rp
+      (fun i => (mass i.val).2.1) (bands order x band) atoms prim F masked u
+      (weight:=weightL) (K:=Ksupport) hα (fun i => rightSupport i.val)
+      (fun i z hz => floorSupport (own i.val) z ((receipts i.val).2.2.1 hz))
+      (fun _ _ => le_rfl) dimensionPos rfl funded scale (fun i => (widths i.val).ge)
+      rfl chart data.charted covering (Cut:=↥cuts) (phase:=phase₁) (wave:=wave₁) G origins idx masks
     intro Used live visitOrder visitBill receipt centre jac strength₁
     have orderedCharge : RegisteredFineRevisitPaid visitIds order₁ par quote.«λ» value
         (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
@@ -1383,7 +1491,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (∑ p : Fin (L₀+1) with 0 < p.val, visitBill p) ≤
         (registeredPrimaryWidth d₀:ℝ)^3*site.amplitude^(blockExponent stage/1024) :=
       orderedCharge
-    obtain ⟨raw,paidRaw,support,fullTable⟩ :=
+    obtain ⟨raw,paidRaw,support,withCount⟩ :=
       OriginalTerminalTemplates.registered_fine_angular_live_billed
         (parameter:=data.p) (cbk:=book) (dim:=d) (degree:=degrees stage) (pow₀:=power)
         (site:=site) (owner:=own) (radius:=r*state.amplitude^par.β)
@@ -1400,6 +1508,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (fun i => rightSupport i.val)
         (fun i z hz => floorSupport (own i.val) z ((receipts i.val).2.2.1 hz))
         funded scale (fun i => (widths i.val).ge) data.charted covering alphabet enteredUnion
+    let fullTable := fun gain upper => (withCount gain upper).1
     refine ⟨visitCharge,raw,?_,?_⟩
     · intro i l θ hθ
       obtain ⟨guard,U₁,V₁,eu,ev,cells⟩ := paidRaw i l θ hθ
@@ -1510,7 +1619,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
       grade rates cost phase₁ wave₁
       (fun j => registered_trial_margin stage state.positive cheap (u j) (close j))
       solve means.2.2.1 shaped
-    refine ⟨support,?_,trial,compare,shaped,commonChoice,?_,fullTable⟩
+    refine ⟨support,?_,trial,compare,shaped,commonChoice,?_,?_⟩
     · intro a transit y hy room chartFee tariff rawCost w i
       have upper := registered_fine_primary_gain_solved es close
       refine E₀.registered_raw_shift_purchase R order step d₀ atoms prim nextGrid u
@@ -1528,6 +1637,169 @@ theorem RegisteredRadialData.renewed_hermite_grid
     intro newGain boundedGain
     obtain ⟨_,_,_,_,_,_,_,_,primary₁,speeds₁⟩ := fullTable newGain boundedGain
     exact ⟨primary₁,fun j y hy o z hz => (speeds₁ j y hy o z hz).2⟩
+    intro gain upper base revised elected F H layout₁ enum source mag full price B
+    refine ⟨fullTable gain upper,?_⟩
+    have rateEq : (cost.primaryCount.coefficient:ℝ) = ((tags*slots stage:ℕ):ℝ)*9^n := by
+      change ((samplingGridCountRate n (tags*slots stage) 2
+        (fun _ : Unit => d) (fun _ => power)).coefficient:ℝ) = _
+      rw [samplingGridCountRate_coefficient]
+      norm_num
+    have counted (x : M) :
+        ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+          (cover.countRate:ℝ)*observed.amplitude^(-(cover.loss:ℝ)) := by
+      rw [amount,loss]
+      have measured : ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+          ((slots stage):ℝ)*(B*8*(cost.primaryCount.coefficient:ℝ)*site.amplitude^(-((n:ℝ)*2*par.β))) := by
+        rw [rateEq]
+        exact (withCount gain upper).2.1 x
+      exact measured.trans (registered_actual_primary_absorb par
+        (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos
+        cost.primaryCount.coefficient site.positive enteredHere)
+    let coverR := registeredActualPrimaryCover observed elected source
+      (fun s => (src s).body) rfl (withCount gain upper).2.2.2.1
+      cover.countRate cover.loss counted
+    refine ⟨coverR,rfl,rfl,rfl,?_,?_,(withCount gain upper).2.2.2.2,?_⟩
+    · exact registered_actual_primary_body_image observed elected source
+        (fun s => (src s).body) (withCount gain upper).2.2.2.1
+    · intro s
+      exact ⟨rfl,(held.1 s).2.1.trans (held.1 s).1,
+        (held.1 s).2.2.1,(held.1 s).2.2.2.1,inter_subset_left⟩
+    intro V Z i two three Gnew
+    have spec := RegisteredGridSpectrum.on_rooms_spec observed elected V Z i
+      coverR.hasLetterOrder two three origin part inside
+    have sourceEq (t) : Gnew.palette t = occupiedFeedbackPalette elected V Z i (cellRoom t) :=
+      (spec.2.2 t).2
+    have newBody (t) : Gnew.body t = physicalGridSourceBody site.atlas site.center site.scale
+        origins baseWidth (Gnew.origin t) (idx t) := body t
+    refine ⟨overlap,newBody,masks,sourceEq,?_,?_⟩
+    · intro weights mean modes single mixed out
+      have placed := registered_split_mode_windows observed Gnew origins baseWidth idx
+        funded.2.2.2.1 (fun c _ hx => newBody c ▸ hx) modes single mixed
+      exact ⟨Gnew.hasLetterOrder weights mean modes,
+        Gnew.output_carried weights mean modes window
+          (fun c => occupiedFeedbackPalette elected V Z i (cellRoom c))
+          (fun c _ hx => sourceEq c ▸ hx) placed.2.1⟩
+    intro second third
+    refine ⟨?_,?_⟩
+    · refine RegisteredGridSpectrum.roomPaletteBound_of_supports site phase₁ wave₁ Gnew coverR
+        cellRoom window window second third (fun t _ ht => sourceEq t ▸ ht) ?_
+      intro z Bx
+      let A := returnSourceRegion cellRoom window (returnSourceRegion cellRoom window Bx)
+      let factor := registeredActualPaletteFactor n (Fintype.card (↥data.indices))
+        (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩)
+      have lifted : ((elected.occupiedModes A).card:ℝ) ≤
+          ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ)*((slots stage):ℝ) := by
+        exact_mod_cast (withCount gain upper).2.2.1 A
+      change ((elected.occupiedModes A).card:ℝ) ≤
+        (cover.countRate:ℝ)*site.amplitude^(-(cover.loss:ℝ))
+      refine lifted.trans ?_
+      rw [amount,loss]
+      have spatial : ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ) ≤
+          (factor:ℝ)*(((tags*slots stage:ℕ):ℝ)*9^n)*site.amplitude^(-((n:ℝ)*2*par.β)) :=
+        fourCount z
+      have measured : ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ)*((slots stage):ℝ) ≤
+          ((slots stage):ℝ)*((factor:ℝ)*(cost.primaryCount.coefficient:ℝ)*site.amplitude^(-((n:ℝ)*2*par.β))) := by
+        rw [rateEq]
+        exact (mul_le_mul_of_nonneg_right spatial (Nat.cast_nonneg _)).trans_eq (mul_comm _ _)
+      exact measured.trans (registered_actual_palette_absorb par (Fintype.card (↥data.indices))
+        (slots stage) (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩)
+        d power dimensionPos cost.primaryCount.coefficient site.positive enteredPaletteHere)
+    · have labelData : ∀ a : Fin Gnew.count,
+          let c := mixedGridCell Gnew.labels a
+          let m := mixedGridLabel Gnew.labels a
+          let largeOrigins := fun _ : (↥data.indices) =>
+            nativeGridCenter (origins (origin c)) baseWidth (idx c)
+          let zero := fun _ : Fin n => (0:ℤ)
+          nativeGridCenter (largeOrigins (origin c)) b zero =
+            nativeGridCenter (origins (origin c)) baseWidth (idx c) ∧
+          (physicalGridSourceBody site.atlas site.center site.scale
+            largeOrigins b (origin c) zero).Nonempty ∧
+          m ∈ integerPrimaryWords
+            (fourierCellPrimaryPalette observed U cover (origin c)
+              (nativeGridPaletteWindow observed largeOrigins b (origin c) zero)) (i.val+2) ∧
+          ∀ slot : Fin U.weight.count, Sum.inl slot.val ∈ m.support →
+            (∃ z ∈ nativeGridPaletteWindow observed largeOrigins b (origin c) zero,
+              (observed.chart (origin c)).symm z ∈
+                (observed.chart (cover.source slot)).symm '' cover.body slot) ∧
+            ∀ z ∈ Metric.closedBall
+                (nativeGridCenter (origins (origin c)) baseWidth (idx c)) (materialGridRadius n baseWidth),
+              ChargedLatticeLetterAt site (own (groups slot).val)
+                (R (groups slot).val).center (src slot).center (v:ℝ)
+                (A*((2*(n+1:ℝ))*(b:ℝ)))
+                (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β)))
+                ((site.chart (origin c)).symm z) := by
+        intro a c m largeOrigins zero
+        have carry (o : ↥data.indices) : tsupport (observed.atlas.part o) ⊆ observed.window o :=
+          (registered_part_carried atlas chart data.charted o).trans ((covering o).trans interior_subset)
+        have roomFit : 4*(baseRadius+A*(A*(2*baseRadius)+2*baseRadius)) ≤ (b:ℝ) := by
+          rw [bigEq]
+          dsimp only [baseRadius,big,factor]
+          exact le_of_eq (by ring)
+        have selected : m ∈ selectedReturnWordSet (Gnew.palette c) (i.val+2)
+            (Gnew.body c) (observed.forcing elected V Z i (Gnew.origin c)) :=
+          (mixedGridIndex Gnew.labels a).2.property
+        rw [sourceEq c,newBody c] at selected
+        obtain ⟨eqLarge,largeLive,admitted⟩ :=
+          registered_actual_selected_word_window observed U elected V Z cover coverR
+          (fun _ => rfl) carry origins baseWidth origin idx funded.2.2.2.1 δ₀ A hA atlasCompare
+          chart data.charted covering b fits i c path roomFit (withCount gain upper).2.2.2.2
+          second third m selected
+        refine ⟨eqLarge,largeLive,admitted,?_⟩
+        intro slot hs
+        have hit := registered_actual_primary_letter_hit cover (fun _ => rfl) (origin c)
+          (nativeGridPaletteWindow observed largeOrigins b (origin c) zero) (i.val+2) m admitted slot hs
+        refine ⟨hit,?_⟩
+        intro z hz
+        have ann : 0 ≤ A := zero_le_one.trans hA
+        have radiusNN : 0 ≤ baseRadius := by
+          change 0 ≤ ((n:ℝ)+1)*(baseWidth:ℝ)
+          exact mul_nonneg (by positivity) baseWidth.property.le
+        have twiceNN : 0 ≤ 2*baseRadius := mul_nonneg (by norm_num) radiusNN
+        have spreadNN : 0 ≤ A*(A*(2*baseRadius)+2*baseRadius) :=
+          mul_nonneg ann (add_nonneg (mul_nonneg ann twiceNN) twiceNN)
+        have smallRadius : (baseWidth:ℝ) ≤ baseRadius := by
+          change (baseWidth:ℝ) ≤ ((n:ℝ)+1)*(baseWidth:ℝ)
+          nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)) baseWidth.property.le]
+        have smallLarge : (baseWidth:ℝ) ≤ (b:ℝ) := smallRadius.trans
+          ((show baseRadius ≤ 4*baseRadius by linarith only [radiusNN]).trans
+            ((mul_le_mul_of_nonneg_left (le_add_of_nonneg_right spreadNN)
+              (by norm_num : (0:ℝ) ≤ 4)).trans roomFit))
+        have radiusBound : materialGridRadius n baseWidth ≤ materialGridRadius n b :=
+          mul_le_mul_of_nonneg_left smallLarge (add_nonneg (Real.sqrt_nonneg _) zero_le_one)
+        have largeBall : z ∈ Metric.closedBall (nativeGridCenter (largeOrigins (origin c)) b zero)
+            (materialGridRadius n b) := by
+          rw [eqLarge]
+          exact Metric.mem_closedBall.mpr ((Metric.mem_closedBall.mp hz).trans radiusBound)
+        have smallBody : cover.body slot ⊆ Metric.closedBall (src slot).center
+            (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β))) := by
+          rw [(held.1 slot).2.2.1]
+          exact reach slot
+        have node := nodes.1 (number.symm slot)
+        rw [number.apply_symm_apply] at node
+        have atCenter : (src slot).center ∈ Metric.closedBall (R (groups slot).val).center
+            (E₀.width (groups slot).val) := by
+          rw [node.1,node.2.1]
+          exact node.2.2.2.1
+        exact E₀.charged_lattice_letter_at R phase₁ wave₁ cover src geo groups held v bumps
+          (fun i => by rw [widths i.val]; linarith only [v.property])
+          δ₀ A hA atlasCompare carry largeOrigins b (origin c) zero collar₁ mesh
+          slot hit largeLive fits z largeBall _ smallBody atCenter
+      refine ⟨labelData,?_⟩
+      intro N
+      have buy (c : ↥cuts) := registered_actual_owner_grid_price site N baseWidth
+        oneBase funded.2.2.2.1 origins (origin c) (idx c)
+      choose θ smoothθ flatθ pricesθ using buy
+      refine ⟨θ,fun c => ⟨smoothθ c,flatθ c⟩,?_⟩
+      intro a c slot hs
+      have selected : mixedGridLabel Gnew.labels a ∈ selectedReturnWordSet (Gnew.palette c)
+          (i.val+2) (Gnew.body c) (observed.forcing elected V Z i (Gnew.origin c)) :=
+        (mixedGridIndex Gnew.labels a).2.property
+      obtain ⟨z,hz,_⟩ := (selectedReturnWordSet_spec selected).2.2.2
+      rw [newBody c] at hz
+      obtain ⟨p,hp,_⟩ := hz
+      refine pricesθ c (own (groups slot).val) ⟨p,hp⟩ ?_
+      rintro _ ⟨z,hz,rfl⟩
+      exact (((labelData a).2.2.2 slot hs).2 z (Metric.ball_subset_closedBall hz)).ownerWindow
 
 #print axioms RegisteredRadialData.renewed_hermite_grid
 
