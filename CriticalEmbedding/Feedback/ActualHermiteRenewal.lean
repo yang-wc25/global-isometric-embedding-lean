@@ -17,6 +17,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryProjection
 import CriticalEmbedding.Feedback.ActualPrimaryMoment
 import CriticalEmbedding.Feedback.ActualPrimaryNested
 import CriticalEmbedding.Feedback.ActualPrimaryQuadratic
+import CriticalEmbedding.Feedback.ActualPrimaryRowPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -931,7 +932,10 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                         RegisteredActualSlotMomentBound site par A x (src slot).center
                                           (site.chart (own (groups slot).val) anchor) ∧
                                         RegisteredActualNestedGates site par N (own (groups slot).val)
-                                          mask₀ (θ c) anchor)) ∧
+                                          mask₀ (θ c) anchor ∧
+                                        RegisteredActualDoubleRowPrices site phase wave elected par
+                                          (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+                                          mask₀ anchor cost.primary)) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -1870,11 +1874,16 @@ theorem RegisteredRadialData.renewed_hermite_grid
           (body:=fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
           R E₀ (groups slot) par funded v scale (widths (groups slot).val).ge carry
           origins (origin c) (idx c) N (θ c) anchor atCell nearAnchor win ownerPrice
-        refine ⟨anchor,atCell,projection,?_,?_⟩
+        refine ⟨anchor,atCell,projection,?_,?_,?_⟩
         · exact registered_actual_slot_moment_bound site par band A hA b bigEq (src slot).center
             (site.chart (own (groups slot).val) anchor) footprint.toLattice
         · exact registered_actual_nested_gates site par N (own (groups slot).val)
             mask₀ (θ c) anchor ownerPrice projection
+        · obtain ⟨_,_,_,_,_,_,_,_,_,speeds₁⟩ := fullTable gain upper
+          exact registered_actual_primary_row_prices site phase₁ wave₁ elected par
+            (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+            mask₀ anchor cost.primary rfl carry oneBase ownerPrice projection
+            (fun o z hz => (speeds₁ 0 (blockExponent stage) (Or.inl rfl) o z hz).2)
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale
           origins baseWidth (Gzero.origin t) (idx t) := body t
