@@ -16,7 +16,8 @@ open Endpoint.PhysicalAngles Endpoint.SpatialGaussianFamily Endpoint.GaussianPri
 open scoped NativeRadialOperators
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 private theorem assignedRowsBorel (k : ℕ) :
@@ -73,6 +74,94 @@ open Correction.IntegerCarriers PrimaryGaussianTransport GlobalEmbedding.Continu
 open CriticalEmbedding.NewBatch08 GlobalEmbedding.Upgrade
 local notation "Eout" => CriticalEmbedding.E (criticalDim n)
 namespace MaterialHaarRoom
+
+/-- The positions, charges, and Hermite profile receipts at a fixed
+predecessor tensor. The argument `rule` is the same simultaneous
+positive rule that is chosen before that predecessor. -/
+abbrev MaterialColumnReading
+    (R : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (A : (z : R.domain) → PhysicalMeanCover R z.1 z.2 Kθ)
+    (G : SpatialGaussianFamily (site:=site) (i:=i) A (Fin P.count))
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (single : ∀ j, (G.menu j).size = 1)
+    (par : PhysicalFeedbackParameters n stage)
+    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (N J q degree count cap L material ℓ : ℕ) (u v d r : Pos)
+    (C bill error value c atom t L₀ α price credit : ℝ)
+    (mask : M → ℝ) (cut : X → ℝ) :
+    let χ := flightWindow center u
+    let live := flight_window_compact center u
+    let sites := physicalLatticeSites (tsupport χ) live r
+    (Fin P.count → ↥sites → Fin L → Kθ) →
+    (Fin P.count → ↥sites → Fin L →
+      (ℕ → SchwartzMap X ℂ) → (ℕ → SchwartzMap X ℂ) →
+      (ℕ → SchwartzMap X (StrongDual ℝ X)) → (ℕ → SchwartzMap X (StrongDual ℝ X)) → Prop) →
+    (Fin P.count → ↥sites → PositiveMomentRule (samplingProbability G.law₀)
+      (polynomialMoments (polynomialMomentExponent (σ:=Axes Θ) q) (coords Kθ)) L) →
+    Tensor → Prop :=
+  let h := site.amplitude
+  let χ := flightWindow center u
+  let live := flight_window_compact center u
+  let sites := physicalLatticeSites (tsupport χ) live r
+  fun node receipt rule T =>
+    let family := fun a => PhysicalStencil.fromPolynomialRule q (coords Kθ) r χ live (rule a)
+    let room := G.activeRoom pol T C degree r d cut family
+    (∀ a j, (rule a j).node = node a j) ∧
+    (∀ a j, let φ := polynomialMoments (polynomialMomentExponent (σ:=Axes Θ) q) (coords Kθ)
+      (∑ t, G.law₀.real univ * (rule a j).weight t) = G.law₀.real univ ∧
+      (∑ t, (G.law₀.real univ * (rule a j).weight t) • φ ((rule a j).node t)) =
+        ∫ θ, φ θ ∂G.law₀) ∧
+    (∀ p : room.Point, cut (physicalLatticeSite (r:ℝ) (room.code p).2.2) ≠ 0) ∧
+    ∃ plan : NormalPlan.{_,_,0} S site T (N+2) v d,
+      plan.owner = i ∧ plan.mask = mask ∧ plan.region = (site.chart i).symm '' R.support ∧
+      (earlyNormalChartPrice atlas win (N+2):ℝ)*plan.price ≤ |bill| * h^(-par.η) ∧
+      (Injective room.code ∧ ∀ p : room.Point, (room.code p).1 < count ∧ (room.code p).2.1 < cap) ∧
+      (∀ p : room.Point,
+        let z := physicalLatticeSite (r:ℝ) (room.code p).2.2
+        room.mass p ∈ Ioc (0:ℝ) (((r:ℝ)/d)^n * atom) ∧
+        IsClosed (room.body p) ∧ room.body p ⊆ plan.region ∧
+        tsupport (room.positions.realPosition p) ⊆ room.body p ∧
+        tsupport (room.positions.imagPosition p) ⊆ room.body p ∧
+        ∀ x ∈ room.body p, ‖site.chart plan.owner x - z‖ ≤ (d:ℝ)*(2/h^par.β)) ∧
+      ForcingJet J d plan.chart.domain plan.chart.support
+        (plan.nominal - room.reading (site.chart plan.owner)) (error*h^(3*blockExponent stage/8192)) ∧
+    let trace := fun (j : Fin P.count) (a : ↥sites) (b : Fin L) β A₁ D₁ a₁ b₁ =>
+      let z := physicalLatticeSite (r:ℝ) a.val
+      let θ := node j a b
+      let field := P.original j
+      let p := (z,field.offset z + P.samplingRadius • θ.val j)
+      let mark := singleHistoryMark ((G.menu j).mark θ ((d:ℝ),z)) (single j)
+      β = field.angular.right p ∧
+      mark.frequency = field.frequency p ∧ mark.frequency ≠ 0 ∧
+      mark.damping = markHessianForm (field.angular.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
+      mark.chirp = markHessianForm (field.angular.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM ∧
+      SpectralSeparated (field.ratioAtShift z (P.samplingRadius • θ.val j)) (h^par.η) ∧
+      receipt j a b A₁ D₁ a₁ b₁
+    let retained := fun (j : Fin P.count) (a : ↥sites) (b : Fin L) =>
+      let z := physicalLatticeSite (r:ℝ) a.val
+      let m := singleHistoryMark ((G.menu j).mark (node j a b) ((d:ℝ),z)) (single j)
+      let field := (G.plan j).family d z
+      fun f g : M → Eout =>
+        NominalCompanion (site.chart i) (site.window i) z d (h^par.β) c value m
+          (G.menu j).coordinate (field.realPosition (node j a b)) (field.imagPosition (node j a b)) f g ∧
+        PlacedReturn (site:=site) (i:=i) N₁ ℓ (h^par.β) (ball center (8*(t/128))) z d m (trace j a b) f g
+    ∀ p : room.Point, ∃ u v : M → Eout,
+      ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Eout) ∞ u ∧ ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Eout) ∞ v ∧
+      tsupport u ⊆ room.body p ∧ tsupport v ⊆ room.body p ∧
+      (∃ (j : Fin P.count) (a : ↥sites) (b : Fin L),
+        let z := physicalLatticeSite (r:ℝ) a.val
+        room.code p = ((Fintype.equivFin (Fin P.count) j).val,b.val,a.val) ∧
+        (rule j a).node b = node j a b ∧
+        room.mass p = G.siteMass pol T C degree j r d (fun x => cut x * χ x) z (node j a b) ((rule j a).weight b) ∧
+        retained j a b u v) ∧
+      ∀ (U V : QuarticWeight n M) (k : Fin U.count) (l : Fin V.count),
+        U.realField k = room.positions.realPosition p →
+        U.imagField k = room.positions.imagPosition p →
+        V.realField l = u → V.imagField l = v →
+        SolvedColumn.{_,_,_,0} (W:=U) (T:=V) S par J material 2 credit L₀ α price
+          site d plan.owner k l (room.body p)
+
+#print axioms MaterialColumnReading
 
 theorem material_room_columns (par : PhysicalFeedbackParameters n stage)
     (enough : ((N+3:ℕ):ℝ)*par.β ≤ par.η) (positive : 0 < depth)
@@ -201,62 +290,9 @@ theorem material_room_columns (par : PhysicalFeedbackParameters n stage)
       (polynomialMoments (polynomialMomentExponent (σ:=Axes Θ) q) (coords Kθ)) L,
       (∀ a j, (rule a j).node = node a j) ∧
       ∀ T : Tensor, Priced site T grade w targetFee →
-      let family := fun a => PhysicalStencil.fromPolynomialRule q (coords Kθ) r χ live (rule a)
-      let room := G.activeRoom pol T C degree r d cut family
-      (∀ a j, (rule a j).node = node a j) ∧
-      (∀ a j, let φ := polynomialMoments (polynomialMomentExponent (σ:=Axes Θ) q) (coords Kθ)
-        (∑ t, G.law₀.real univ * (rule a j).weight t) = G.law₀.real univ ∧
-        (∑ t, (G.law₀.real univ * (rule a j).weight t) • φ ((rule a j).node t)) =
-          ∫ θ, φ θ ∂G.law₀) ∧
-      (∀ p : room.Point, cut (physicalLatticeSite (r:ℝ) (room.code p).2.2) ≠ 0) ∧
-    ∃ plan : NormalPlan.{_,_,0} S site T (N+2) v d,
-      plan.owner = i ∧ plan.mask = mask ∧ plan.region = (site.chart i).symm '' R.support ∧
-      (earlyNormalChartPrice atlas win (N+2):ℝ)*plan.price ≤ |bill| * h^(-par.η) ∧
-      (Injective room.code ∧ ∀ p : room.Point, (room.code p).1 < count ∧ (room.code p).2.1 < cap) ∧
-      (∀ p : room.Point,
-        let z := physicalLatticeSite (r:ℝ) (room.code p).2.2
-        room.mass p ∈ Ioc (0:ℝ) (((r:ℝ)/d)^n * atom) ∧
-        IsClosed (room.body p) ∧ room.body p ⊆ plan.region ∧
-        tsupport (room.positions.realPosition p) ⊆ room.body p ∧
-        tsupport (room.positions.imagPosition p) ⊆ room.body p ∧
-        ∀ x ∈ room.body p, ‖site.chart plan.owner x - z‖ ≤ (d:ℝ)*(2/h^par.β)) ∧
-      ForcingJet J d plan.chart.domain plan.chart.support
-        (plan.nominal - room.reading (site.chart plan.owner)) (error*h^(3*blockExponent stage/8192)) ∧
-    let trace := fun (j : Fin P.count) (a : ↥sites) (b : Fin L) β A₁ D₁ a₁ b₁ =>
-      let z := physicalLatticeSite (r:ℝ) a.val
-      let θ := node j a b
-      let field := P.original j
-      let p := (z,field.offset z + P.samplingRadius • θ.val j)
-      let mark := singleHistoryMark ((G.menu j).mark θ ((d:ℝ),z)) (single j)
-      β = field.angular.right p ∧
-      mark.frequency = field.frequency p ∧ mark.frequency ≠ 0 ∧
-      mark.damping = markHessianForm (field.angular.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
-      mark.chirp = markHessianForm (field.angular.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM ∧
-      SpectralSeparated (field.ratioAtShift z (P.samplingRadius • θ.val j)) (h^par.η) ∧
-      receipt j a b A₁ D₁ a₁ b₁
-    let retained := fun (j : Fin P.count) (a : ↥sites) (b : Fin L) =>
-      let z := physicalLatticeSite (r:ℝ) a.val
-      let m := singleHistoryMark ((G.menu j).mark (node j a b) ((d:ℝ),z)) (single j)
-      let field := (G.plan j).family d z
-      fun f g : M → Eout =>
-        NominalCompanion (site.chart i) (site.window i) z d (h^par.β) c value m
-          (G.menu j).coordinate (field.realPosition (node j a b)) (field.imagPosition (node j a b)) f g ∧
-        PlacedReturn (site:=site) (i:=i) N₁ ℓ (h^par.β) (ball center (8*(t/128))) z d m (trace j a b) f g
-    ∀ p : room.Point, ∃ u v : M → Eout,
-      ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Eout) ∞ u ∧ ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Eout) ∞ v ∧
-      tsupport u ⊆ room.body p ∧ tsupport v ⊆ room.body p ∧
-      (∃ (j : Fin P.count) (a : ↥sites) (b : Fin L),
-        let z := physicalLatticeSite (r:ℝ) a.val
-        room.code p = ((Fintype.equivFin (Fin P.count) j).val,b.val,a.val) ∧
-        (rule j a).node b = node j a b ∧
-        room.mass p = G.siteMass pol T C degree j r d (fun x => cut x * χ x) z (node j a b) ((rule j a).weight b) ∧
-        retained j a b u v) ∧
-      ∀ (U V : QuarticWeight n M) (k : Fin U.count) (l : Fin V.count),
-        U.realField k = room.positions.realPosition p →
-        U.imagField k = room.positions.imagPosition p →
-        V.realField l = u → V.imagField l = v →
-        SolvedColumn.{_,_,_,0} (W:=U) (T:=V) S par J material 2 (solution 0*vacuum) L₀ α price
-          site d plan.owner k l (room.body p) := by
+      P.MaterialColumnReading R A G pol single par atlas win N J q degree count cap L material ℓ
+        u v d r C bill error value c atom t L₀ α price (solution 0*vacuum) mask cut
+        node receipt rule T := by
   intro buy R₀ floor J degree h t gate low budget u width ρ radial window collar seen rows
     a size labels raw boundedRaw visible jets angularDegree frozen joint support cutN cutJ
     v w d r m C fee ratio error bill narrow scale sites cells solve node member separated
@@ -278,7 +314,7 @@ theorem material_room_columns (par : PhysicalFeedbackParameters n stage)
   refine ⟨G,pol,single,⟨names,law,rankEq,jac⟩,?_⟩
   obtain ⟨one,_,same,_⟩ := (material_radius_entry stage).choose_spec h site.positive gate
   have received := rows material le_rfl
-  rw [same] at received
+  rw [show min t (1/2) = t from same] at received
   have observed : ball center (32*(u:ℝ)) ⊆ site.obs i := by
     rw [show 32*(u:ℝ) = ρ by linarith only [width,radial]]
     exact seen
@@ -288,6 +324,7 @@ theorem material_room_columns (par : PhysicalFeedbackParameters n stage)
   have named : ∀ j a, (rule j a).node = node j a := fun j a => (data j a).1
   refine ⟨rule,named,?_⟩
   intro T priced
+  unfold MaterialColumnReading
   exact P.installed_haar_columns R A G pol par atlas win T N J q degree count cap L material
     u v d r C bill error value angular right c atom mask cut single allowed active zero multi chop
     rad L₀ α need moments tensor rowFee inverseFee hc pay solution vacuum fnn snn nn schedule high
