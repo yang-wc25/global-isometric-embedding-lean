@@ -29,6 +29,13 @@ theorem native_movement_remainder_nonneg {C x : ℝ}
     sub_pos.mpr (Real.rpow_lt_one hx.le small (by norm_num))
   exact div_nonneg (mul_nonneg hC (Real.rpow_nonneg hx.le _)) denominator.le
 
+private theorem geometric_tail_identity (A b d : ℝ) (ne : 1-d ≠ 0) :
+    A*b + A*(b*d)/(1-d) = A*b/(1-d) := by
+  calc
+    _ = (A*b*(1-d)+A*(b*d))/(1-d) := by
+      rw [add_div, mul_div_cancel_right₀ _ ne]
+    _ = _ := by congr 1 <;> ring
+
 /-- Paying one actual operation leaves enough for every further operation
 in this same block.  Its next amplitude is the original power `65/32`. -/
 theorem native_movement_remainder_step {C x : ℝ}
@@ -59,8 +66,68 @@ theorem native_movement_remainder_step {C x : ℝ}
       add_le_add le_rfl tail
     _ = nativeMovementRemainder C x := by
       rw [power]
-      dsimp only [nativeMovementRemainder]
-      field_simp [denominator.ne'] <;> ring
+      exact geometric_tail_identity C (x^(1/3 : ℝ))
+        (x^((1/3 : ℝ)*(65/32-1))) denominator.ne'
+
+/-- Prove the norm inequality once in a general space, before specializing
+to the physical jet space and its dependent installation parameters. -/
+private theorem movement_norm_step {X : Type*} [SeminormedAddCommGroup X]
+    {p q : X} {C x y : ℝ} (nonnegative : 0 ≤ C) (positive : 0 < x) (small : x < 1)
+    (amplitude : y = x^(65/32 : ℝ))
+    (cost : dist p q ≤ C*x^(1/3 : ℝ)) :
+    ‖q‖ + nativeMovementRemainder C y ≤ ‖p‖ + nativeMovementRemainder C x := by
+  have traveled : ‖q‖ ≤ ‖p‖ + C*x^(1/3 : ℝ) := by
+    calc
+      _ = dist (0 : X) q := (dist_zero_left q).symm
+      _ ≤ dist 0 p + dist p q := dist_triangle _ _ _
+      _ = ‖p‖ + dist p q := by rw [dist_zero_left]
+      _ ≤ ‖p‖ + C*x^(1/3 : ℝ) := add_le_add le_rfl cost
+  have remaining : C*x^(1/3 : ℝ) + nativeMovementRemainder C y ≤
+      nativeMovementRemainder C x := by
+    rw [amplitude]
+    exact native_movement_remainder_step nonnegative positive small
+  calc
+    _ ≤ (‖p‖ + C*x^(1/3 : ℝ)) + nativeMovementRemainder C y :=
+      add_le_add traveled le_rfl
+    _ = ‖p‖ + (C*x^(1/3 : ℝ) + nativeMovementRemainder C y) := add_assoc _ _ _
+    _ ≤ _ := add_le_add le_rfl remaining
+
+/-- The exit induction only needs the paid scalar estimates.  In
+particular an exit never asserts the next block's entrance predicate. -/
+private theorem recorded_movement_reserve {S : Type*} {L : Type*} [PseudoMetricSpace L]
+    (D : LocalCorrectionSystem S L) (record : ℕ → S → S → Prop) (start : S)
+    (used : S → ℝ) (remaining : ℕ → S → ℝ) (enters : ℕ → S → Prop) (quota : ℕ → ℝ)
+    (quota_nonneg : ∀ r, 0 ≤ quota r) (remaining_nonneg : ∀ r p, 0 ≤ remaining r p)
+    (start_zero : used start = 0) (start_cap : enters 0 start)
+    (fee : ∀ r p, enters r p → remaining r p ≤ quota r)
+    (travel : ∀ r p q, D.raw r p q → used q + remaining r q ≤ used p + remaining r p)
+    (entry : ∀ r p q, D.raw r p q → enters r p) :
+    ∀ r p, D.Reached record start r p →
+      used p ≤ ∑ k ∈ Finset.range (r+1), quota k ∧
+      (enters r p → used p + remaining r p ≤ ∑ k ∈ Finset.range (r+1), quota k) := by
+  intro r p reached
+  induction reached with
+  | initial =>
+    have paid := fee 0 start start_cap
+    constructor
+    · simpa only [start_zero,Finset.sum_range_succ,Finset.range_zero,
+        Finset.sum_empty,zero_add] using quota_nonneg 0
+    · intro _
+      simpa only [start_zero,Finset.sum_range_succ,Finset.range_zero,
+        Finset.sum_empty,zero_add] using paid
+  | @step r p q reached raw saved ih =>
+    have full := (travel r p q raw).trans (ih.2 (entry r p q raw))
+    exact ⟨(le_add_of_nonneg_right (remaining_nonneg r q)).trans full,fun _ ↦ full⟩
+  | @exit r p q reached raw saved residual placement ih =>
+    have full := (travel r p q raw).trans (ih.2 (entry r p q raw))
+    have used_at : used q ≤ ∑ k ∈ Finset.range (r+1), quota k :=
+      (le_add_of_nonneg_right (remaining_nonneg r q)).trans full
+    constructor
+    · rw [Finset.sum_range_succ]
+      exact used_at.trans (le_add_of_nonneg_right (quota_nonneg (r+1)))
+    · intro nextCap
+      rw [Finset.sum_range_succ]
+      exact add_le_add used_at (fee (r+1) q nextCap)
 
 universe u v
 variable {n : ℕ} {M : Type u} [TopologicalSpace M]
@@ -114,49 +181,19 @@ theorem native_reached_movement_reserve
       ‖q.low A c s‖ + nativeMovementRemainder (B.block r).velocityPrice q.amplitude ≤
         ‖p.low A c s‖ + nativeMovementRemainder (B.block r).velocityPrice p.amplitude := by
     have edge : PhysicalFiniteStep A c s hs B.block g F σ β cap ρ r p q := raw
-    have cost := (edge.priced smooth nonzero grades (exponents r) (betaNonneg r)
+    have cost : dist (p.low A c s) (q.low A c s) ≤
+        (B.block r).velocityPrice*p.amplitude^(1/3 : ℝ) :=
+      (edge.priced smooth nonzero grades (exponents r) (betaNonneg r)
       (betaSmall r) (finiteExitCap_spec A B c s hs analytic positive ρ hρ r).2.2.1
       (observe r)).2.2.2.2
-    have traveled : ‖q.low A c s‖ ≤ ‖p.low A c s‖ +
-        (B.block r).velocityPrice*p.amplitude^(1/3 : ℝ) := by
-      calc
-        _ = dist (0 : A.JetSpace c s 0 3 Y) (q.low A c s) := (dist_zero_left _).symm
-        _ ≤ dist 0 (p.low A c s) + dist (p.low A c s) (q.low A c s) := dist_triangle _ _ _
-        _ ≤ ‖p.low A c s‖ + (B.block r).velocityPrice*p.amplitude^(1/3 : ℝ) := by
-          simpa only [dist_zero_left] using
-            add_le_add (le_refl (dist 0 (p.low A c s))) cost
-    have remaining := native_movement_remainder_step (B.block r).velocityPrice.property p.positive p.small
-    rw [←edge.amplitude] at remaining
-    exact (add_le_add traveled
-      (le_refl (nativeMovementRemainder (B.block r).velocityPrice q.amplitude))).trans
-      (by linarith only [remaining])
-  intro r p reached
-  induction reached with
-  | initial =>
-    have fee := reserve 0 start entrance
-    constructor
-    · simpa only [zero,norm_zero,Finset.sum_range_succ,Finset.range_zero,
-        Finset.sum_empty,zero_add] using quota 0
-    · intro _
-      simpa only [zero,norm_zero,Finset.sum_range_succ,Finset.range_zero,
-        Finset.sum_empty,zero_add] using fee
-  | @step r p q reached raw saved ih =>
-    have edge : PhysicalFiniteStep A c s hs B.block g F σ β cap ρ r p q := raw
-    have full := (move r p q raw).trans (ih.2 edge.entry)
-    have nn := native_movement_remainder_nonneg (B.block r).velocityPrice.property q.positive q.small
-    exact ⟨(le_add_of_nonneg_right nn).trans full,fun _ ↦ full⟩
-  | @exit r p q reached raw saved residual placement ih =>
-    have edge : PhysicalFiniteStep A c s hs B.block g F σ β cap ρ r p q := raw
-    have full := (move r p q raw).trans (ih.2 edge.entry)
-    have nn := native_movement_remainder_nonneg (B.block r).velocityPrice.property q.positive q.small
-    have used : ‖q.low A c s‖ ≤ ∑ k ∈ Finset.range (r+1), movementQuota ρ k :=
-      (le_add_of_nonneg_right nn).trans full
-    constructor
-    · rw [Finset.sum_range_succ]
-      exact used.trans (le_add_of_nonneg_right (quota (r+1)))
-    · intro nextCap
-      rw [Finset.sum_range_succ]
-      exact add_le_add used (reserve (r+1) q nextCap)
+    exact movement_norm_step (X:=A.JetSpace c s 0 3 Y)
+      (B.block r).velocityPrice.property p.positive p.small edge.amplitude cost
+  exact recorded_movement_reserve D record start (fun p ↦ ‖p.low A c s‖)
+    (fun r p ↦ nativeMovementRemainder (B.block r).velocityPrice p.amplitude)
+    (fun r p ↦ p.amplitude ≤ cap r) (movementQuota ρ) quota
+    (fun r p ↦ native_movement_remainder_nonneg (B.block r).velocityPrice.property p.positive p.small)
+    (by rw [zero,norm_zero]) entrance reserve move
+    (fun r p q raw ↦ (show PhysicalFiniteStep A c s hs B.block g F σ β cap ρ r p q from raw).entry)
 
 /-- The displacement guard holds for every recorded reachable state,
 including a state at an exit before the next amplitude cap has been tested. -/
