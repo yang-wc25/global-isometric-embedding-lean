@@ -44,6 +44,15 @@ theorem radialGroundGain_sq (n : ℕ) {α : ℝ} (positive : 0 < α) :
   rw [radialGroundGain, mul_div_cancel₀ _ positive.ne',
     Real.sq_sqrt (Real.sqrt_nonneg _)]
 
+/-- Every contracted sample of the fixed radial interval has a positive
+factor in the same original range. The contraction may be zero. -/
+theorem radial_sampled_factor_mem_Icc {r s t : ℝ}
+    (scale : s ∈ Icc 0 r) (radial : t ∈ Icc (-(1/2 : ℝ)) (1/2 : ℝ)) :
+    1 + r/2 + s*t ∈ Icc 1 (1+r) := by
+  have lower := mul_le_mul_of_nonneg_left radial.1 scale.1
+  have upper := mul_le_mul_of_nonneg_left radial.2 scale.1
+  constructor <;> linarith only [lower, upper, scale.2]
+
 abbrev RadialGaussianTuple (m:ℕ) :=
   StrongDual ℝ (CriticalEmbedding.E m) ×
     (ChartForm (CriticalEmbedding.E m) × (ChartForm (CriticalEmbedding.E m) ×
@@ -127,6 +136,7 @@ theorem radialGaussianParameters_norm_le {r α value:ℝ} (rpos:0≤r)
 #print axioms radialGroundGain_pos
 #print axioms radialGroundGain_smooth
 #print axioms radialGroundGain_sq
+#print axioms radial_sampled_factor_mem_Icc
 #print axioms radialGaussianParameters_smooth
 #print axioms radialGaussianParameters_compact_price
 #print axioms radialGaussianParameters_norm_le

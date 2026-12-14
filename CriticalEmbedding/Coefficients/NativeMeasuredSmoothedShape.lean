@@ -11694,6 +11694,47 @@ theorem MaterialHaarRoom.RadialGaussianReadings.gaussian
   obtain ⟨change,bodyMap,formula⟩:=same j
   exact ⟨change,bodyMap,fun z shift h=>(formula z shift h).1⟩
 
+/-- On the actual radial body, every contracted angular sample pays the
+positivity condition in the full reading. One coordinate change is chosen
+before the sample, contraction and spatial point, and it recovers both
+the Gaussian parameters and the physical pair together. -/
+theorem MaterialHaarRoom.RadialGaussianReadings.at_sampled_scale
+    {P:MaterialHaarRoom μ body N y} {y':Model} {N':NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {P':MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y'}
+    {labels:Fin P.count≃Fin P'.count} (same:P.RadialGaussianReadings P' labels) :
+    ∀ j:Fin P.count,
+      ∃ change:NativeMarkSource 96 (P.arity j+1)≃ₗᵢ[ℝ]NativeMarkSource 96 (P'.arity (labels j)),
+        ∀ θ:nativeRadialBodies body (P'.sheet (labels j)) (P'.arity (labels j)),
+          let plane:=nativeRadialSourceSplit (P.arity j) (change.symm θ.val)
+          plane.1∈body (P.sheet j) (P.arity j) ∧
+          ∀ s∈Icc 0 P.samplingRadius,
+            let α:=1+P.samplingRadius/2+s*plane.2
+            α∈Icc 1 (1+P.samplingRadius) ∧
+            ∀ z:Model,
+              (P'.original (labels j)).gaussianParameters z (s • θ.val)=
+                radialGaussianParameters n α ((P.original j).gaussianParameters z (s • plane.1)) ∧
+              let oldPair:=(P.original j).physicalPairAtShift z (s • plane.1)
+              (P'.original (labels j)).physicalPairAtShift z (s • θ.val)=
+                ((oldPair.1.1,α • oldPair.1.2),α • oldPair.2) := by
+  intro j
+  obtain ⟨change,bodyMap,formula⟩:=same j
+  refine ⟨change,?_⟩
+  intro θ plane
+  refine ⟨(bodyMap θ).1,?_⟩
+  intro s hs α
+  have range:α∈Icc 1 (1+P.samplingRadius):=
+    radial_sampled_factor_mem_Icc hs (bodyMap θ).2
+  refine ⟨range,?_⟩
+  intro z
+  have gate : 0<1+P.samplingRadius/2+
+      (nativeRadialSourceSplit (P.arity j) (change.symm (s • θ.val))).2 := by
+    have positive:0<α:=zero_lt_one.trans_le range.1
+    simpa only [α,plane,map_smul,Prod.smul_snd,smul_eq_mul] using positive
+  simpa only [α,plane,map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using
+    formula z (s • θ.val) gate
+
+#print axioms MaterialHaarRoom.RadialGaussianReadings.at_sampled_scale
+
 /-- The radial variable is added at the menu election, before choosing a
 plan, energy certificate or spatial family. The same material domain,
 coordinate graph, label list and full projected columns therefore feed
@@ -12349,10 +12390,10 @@ theorem MaterialHaarRoom.sheetPolynomial_parameters (j:Fin P.count) (z:Model)
 
 /-- Bounds on the uncut polynomials of the chosen room, including the
 actual angular support and the original map from angular increments to fields. -/
-def MaterialHaarRoom.PolynomialGaussianBounds (radius λ value:ℝ) : Prop :=
+def MaterialHaarRoom.PolynomialGaussianBounds (radius «λ» value:ℝ) : Prop :=
   ∀ z∈P.window,∀ j:Fin P.count,∀ scale∈Icc 0 radius,∀ θ:body (P.sheet j) (P.arity j),∀ d:ℝ,
     let mark:=P.sheetPolynomial j 1 (z,(P.original j).offset z+scale • θ.val) d
-    (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧
+    (∀ u:Model,«λ»*‖u‖^2≤mark.damping u u) ∧
       ‖(mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))‖≤value
 
 /-- The selected radial Gaussian room retains the old positive damping
@@ -12367,25 +12408,17 @@ theorem MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds
     (paid:P.PolynomialGaussianBounds P.samplingRadius damp value) :
     P'.PolynomialGaussianBounds P.samplingRadius damp (((1+radius)+(1+radius)^n)*value) := by
   intro z hz label s hs θ d
-  let j:=labels.symm label
   obtain ⟨l,rfl⟩:=labels.surjective label
-  obtain ⟨change,bodyMap,formula⟩:=same.gaussian l
+  obtain ⟨change,sampled⟩:=same.at_sampled_scale l
   let read:=nativeRadialSourceSplit (P.arity l) (change.symm θ.val)
-  let old:(body (P.sheet l) (P.arity l)):=⟨read.1,(bodyMap θ).1⟩
+  let old:(body (P.sheet l) (P.arity l)):=⟨read.1,(sampled θ).1⟩
   let α:=1+P.samplingRadius/2+s*read.2
-  have rad : -(1/2:ℝ)≤read.2 ∧ read.2≤1/2 := (bodyMap θ).2
-  have lo:=mul_le_mul_of_nonneg_left rad.1 hs.1
-  have hi:=mul_le_mul_of_nonneg_left rad.2 hs.1
-  have range:α∈Icc 1 (1+radius) := by
-    refine ⟨?_,?_⟩ <;> dsimp only [α] <;> linarith [hs.2]
-  have positive:0<α:=zero_lt_one.trans_le range.1
+  obtain ⟨radialRange,readings⟩:=(sampled θ).2 s hs
+  have range:α∈Icc 1 (1+radius) :=
+    ⟨radialRange.1,radialRange.2.trans (add_le_add le_rfl below)⟩
   let tuple := (P.original l).gaussianParameters z (s • old.val)
   have eq : (P'.original (labels l)).gaussianParameters z (s • θ.val)=
-      radialGaussianParameters n α tuple := by
-    have gate : 0<1+P.samplingRadius/2+
-        (nativeRadialSourceSplit (P.arity l) (change.symm (s • θ.val))).2 := by
-      simpa [α,read,map_smul,smul_eq_mul] using positive
-    simpa only [map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using formula z (s • θ.val) gate
+      radialGaussianParameters n α tuple := (readings z).1
   have oldPaid:=paid z (window ▸ hz) l s hs old d
   have tupleEq:=P.sheetPolynomial_parameters l z (s • old.val) d
   have paid₀ : ‖tuple‖≤value := tupleEq ▸ oldPaid.2
