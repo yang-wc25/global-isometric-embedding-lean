@@ -40,8 +40,12 @@ def HistoryMenu.withGridCount {Tag Test : Type*} (menu : HistoryMenu Tag Test)
       let s := sizes r past k
       let roomCap := normalRegionCount n charts s.overlap
       let unit := HistoryMenu.withPrimaryUnit menu r past k none
-      {unit with multiplicity := (s.levels*roomCap)*s.maxSheet, nodes := s.maxSlot,
-        mass := 0, intensity := 0, shape := 0}
+      {unit with
+        multiplicity := (s.levels*roomCap)*s.maxSheet
+        nodes := s.maxSlot
+        mass := 0
+        intensity := 0
+        shape := 0}
     | some t => menu r past k t
 
 variable {Tag Test : Type*} [Fintype Tag] [Fintype Test] {n q : ℕ}
