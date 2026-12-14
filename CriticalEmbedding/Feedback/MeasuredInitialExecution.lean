@@ -40,6 +40,21 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ,CriticalEmbedding.E (criticalDim n))
 local notation "Pos" => {x : ℝ // 0 < x}
 
+/-- Exact value test in the units of the deposited history tensor.
+The selected chart and installed map are identical in the two tests. -/
+theorem measured_initial_demand_iff (smooth : ContMDiff IM IY ∞ Fstar)
+    (σ : ℝ) (h : Pos) (allowance : ℝ) (i : idx) (z : CriticalEmbedding.E n)
+    (hz : z ∈ ag.observationSet c s i) (hs : (s:ℝ) ≤ 1) :
+    ‖chartTensorField (ag.nativeCharts c s i)
+      (originalTransferDemand g Fstar σ (h:ℝ)).val z‖ ≤ allowance ↔
+    ‖chartHistoryTensor g σ Fstar (ag.nativeCharts c s i) z‖ ≤ allowance*(h:ℝ) := by
+  let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s hs
+  have ht : z ∈ (ag.nativeCharts c s i).target := (atlas.regular i).2.2 hz
+  have scaled := normalizedTransferDemand_jet_eq g Fstar σ smooth (ag.nativeCharts c s i)
+    (atlas.maximal i) z ht 0 1 h.2
+  rw [pow_zero,one_mul,one_mul,norm_iteratedFDeriv_zero,norm_iteratedFDeriv_zero] at scaled
+  rw [scaled,div_le_iff₀ h.2]
+
 /-- The initial table also pays the standard input on every Taylor
 window. No independently assumed standard class is required. -/
 theorem standard_first_of_installed_rows
@@ -139,6 +154,7 @@ theorem first_execution_of_installed_rows
   · exact LocalCorrectionSystem.Reached.exit .initial step joined passed.1 passed.2.1
   · exact LocalCorrectionSystem.Reached.exit .initial step actual passed.1 passed.2.1
 
+#print axioms measured_initial_demand_iff
 #print axioms standard_first_of_installed_rows
 #print axioms first_execution_of_installed_rows
 
