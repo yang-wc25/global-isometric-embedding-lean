@@ -28,7 +28,7 @@ open IsManifold
 variable {idx : Type*} [Fintype idx] [DecidableEq idx] [T2Space M] [CompactSpace M]
   [BoundarylessManifold 𝓘(ℝ,E n) M] {stage depth : ℕ}
 
-universe uVisit
+universe uVisit uPoint uNormal
 
 /-- The estimate and installed fields certified by a single numerical
 entry, at every finer admissible site. The Hermite index universe is
@@ -69,8 +69,8 @@ def EntryForRoomsWith
     let atom := weightLimit t
     ∀ {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
       {T : SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n)) (M:=M)}
-      {cnt : ℕ} (rooms : Fin cnt → PhysicalSampleRoom n M)
-      (P : Fin cnt → NormalPlan S site T J v d)
+      {cnt : ℕ} (rooms : Fin cnt → PhysicalSampleRoom.{_,uPoint} n M)
+      (P : Fin cnt → NormalPlan.{_,_,uNormal} S site T J v d)
       (order : ℕ) (radius C L α : ℝ),
     (∀ i, Injective (rooms i).code ∧ ∀ p : (rooms i).Point,
       ((rooms i).code p).1 < sheets ∧ ((rooms i).code p).2.1 < angles) →
@@ -117,7 +117,7 @@ theorem prepaid_realize_columns_with
     (bill reach weightLimit error normal fee ratio : Fin depth → ℝ)
     (feePositive : ∀ i, 0 < fee i) (ratioPositive : ∀ i, 0 < ratio i)
     (old : Fin depth → Pos) :
-    ∃ limit : Pos, EntryForRoomsWith.{uVisit} atlas win par N₀ grade sizes sheetLimit angleLimit
+    ∃ limit : Pos, EntryForRoomsWith.{uVisit,uPoint,uNormal} atlas win par N₀ grade sizes sheetLimit angleLimit
       bill reach weightLimit error normal fee ratio old limit := by
   obtain ⟨limit,enter⟩ := prepaid_layer_entry atlas win par positive angle
     grade sizes sheetLimit angleLimit bill reach weightLimit error normal fee ratio
@@ -205,8 +205,8 @@ def EntryForRooms
     let atom := weightLimit t
     ∀ {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
       {T : SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n)) (M:=M)}
-      {cnt : ℕ} (rooms : Fin cnt → PhysicalSampleRoom n M)
-      (P : Fin cnt → NormalPlan S site T J v d)
+      {cnt : ℕ} (rooms : Fin cnt → PhysicalSampleRoom.{_,uPoint} n M)
+      (P : Fin cnt → NormalPlan.{_,_,uNormal} S site T J v d)
       (order : ℕ) (radius C L α : ℝ),
     (∀ i, Injective (rooms i).code ∧ ∀ p : (rooms i).Point,
       ((rooms i).code p).1 < sheets ∧ ((rooms i).code p).2.1 < angles) →
@@ -248,9 +248,9 @@ theorem EntryForRoomsWith.forget
     {grade sizes sheetLimit angleLimit : Fin depth → ℕ}
     {bill reach weightLimit error normal fee ratio : Fin depth → ℝ}
     {old : Fin depth → Pos} {limit : Pos}
-    (applyRooms : EntryForRoomsWith.{uVisit} atlas win par N₀ grade sizes sheetLimit angleLimit
+    (applyRooms : EntryForRoomsWith.{uVisit,uPoint,uNormal} atlas win par N₀ grade sizes sheetLimit angleLimit
       bill reach weightLimit error normal fee ratio old limit) :
-    EntryForRooms.{uVisit} atlas win par N₀ grade sizes sheetLimit angleLimit
+    EntryForRooms.{uVisit,uPoint,uNormal} atlas win par N₀ grade sizes sheetLimit angleLimit
       bill reach weightLimit error normal fee ratio old limit := by
   unfold EntryForRoomsWith at applyRooms
   unfold EntryForRooms
@@ -283,9 +283,9 @@ theorem prepaid_realize_columns
     (bill reach weightLimit error normal fee ratio : Fin depth → ℝ)
     (feePositive : ∀ i, 0 < fee i) (ratioPositive : ∀ i, 0 < ratio i)
     (old : Fin depth → Pos) :
-    ∃ limit : Pos, EntryForRooms.{uVisit} atlas win par N₀ grade sizes sheetLimit angleLimit
+    ∃ limit : Pos, EntryForRooms.{uVisit,uPoint,uNormal} atlas win par N₀ grade sizes sheetLimit angleLimit
       bill reach weightLimit error normal fee ratio old limit := by
-  obtain ⟨limit,applyRooms⟩ := prepaid_realize_columns_with.{uVisit} atlas win par N₀ positive angle
+  obtain ⟨limit,applyRooms⟩ := prepaid_realize_columns_with.{uVisit,uPoint,uNormal} atlas win par N₀ positive angle
     grade sizes sheetLimit angleLimit bill reach weightLimit error normal fee ratio
     feePositive ratioPositive old
   refine ⟨limit,?_⟩
