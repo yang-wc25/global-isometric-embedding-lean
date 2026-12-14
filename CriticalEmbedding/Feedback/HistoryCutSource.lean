@@ -218,7 +218,7 @@ theorem prior_cut_remainder
     change ‖(((0:ℝ),u),(0:X))‖ ≤ 1*‖u‖
     simp [Prod.norm_def]
   have point (u : X) : ((d,(0:X)),y)+J u = ((d,u),y) := by simp [J]
-  have sub := material_affine_slice_bound ((v:ℝ)^ℓ • diff) (sd.const_smul _) ((d,0),y) J nj x j
+  have sub := material_affine_slice_bound ((v:ℝ)^ℓ • diff) (sd.const_smul ((v:ℝ)^ℓ)) ((d,0),y) J nj x j
   simp only [point] at sub
   change ‖iteratedFDeriv ℝ j (fun z => (v:ℝ)^ℓ • rem z) x‖ ≤ _ at sub
   rw [iteratedFDeriv_const_smul_apply' (sr.contDiffAt.of_le (by simp)),norm_smul,
