@@ -2422,7 +2422,7 @@ theorem nominalUnitChartCore_in_target
 Gaussian room represents the *same* original stress. The chosen sign's
 left/right groups supply the installed nominal jet on the entire output.
 The physical stress satisfies the kernel equation for that very shape. -/
-theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
+theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core_of_patches
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
     (sign : ℝ) (order : ℕ) (r κ jets total geometry : ℝ) (hr : 0≤r) (hk : 0≤κ)
@@ -2430,7 +2430,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
     (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
     (menu : FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
       ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
-    (i : J) (gonto : ∀ k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4),Surjective (Hold k))
+    (i : J)
     (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
     (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -2486,6 +2486,37 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   rw [sameTensor,(extChartAt IM c).left_inv hx,nominalStressCoordinate_at b c j hx σ₀]
   exact ⟨ans.2.2,ans.2.1⟩
 
+theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
+    (sign : ℝ) (order : ℕ) (r κ jets total geometry : ℝ) (hr : 0≤r) (hk : 0≤κ)
+    {J : Type*} [Fintype J] (chart : J→M) (cores : J→Set M)
+    (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
+    (menu : FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
+      ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
+    (i : J) (gonto : ∀ k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4),Surjective (Hold k))
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
+    (frame : ∀ x,CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x)
+    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
+    (coords : Basis (Fin n) ℝ Model) :
+    let c := chart i
+    let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    ∀ w∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
+      let x := (extChartAt IM c).symm w.1.1
+      let fr := completeObservationMap labels (Nrm x) (frame x)
+      let shape := fr.comp (A w.1)
+      let der := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ w.1)
+      shape w.2=0 ∧ InstalledWeakCubicSuccess labels j metric coords shape der w.2 sign := by
+  exact FiniteGaussianChartRooms.nominal_weak_success_on_unit_core_of_patches
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old sign order r κ jets total geometry hr hk
+    chart cores inside menu i smooth hf hd hsf hds solved labels frame metric positive coords
+
 theorem FiniteGaussianChartRooms.nominal_success_on_unit_core
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
@@ -2511,11 +2542,11 @@ theorem FiniteGaussianChartRooms.nominal_success_on_unit_core
       let shape := fr.comp (A w.1)
       let der := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ w.1)
       shape w.2=0 ∧ InstalledCubicSuccess j metric coords shape der w.2 sign := by
-  have strong := FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
+  have strong := FiniteGaussianChartRooms.nominal_weak_success_on_unit_core_of_patches
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old sign order r κ jets total geometry hr hk
-    chart cores inside menu i gonto smooth hf hd hsf hds solved labels frame metric positive coords
+    chart cores inside menu i smooth hf hd hsf hds solved labels frame metric positive coords
   intro c A D₁ w hw
   exact ⟨(strong w hw).1,(strong w hw).2.forget⟩
 
@@ -2540,7 +2571,7 @@ theorem nominalKernelSection_on {A : Type*} [TopologicalSpace A] {V : Type*}
 use one compact set of real chart coordinates and one nominal pair of
 operators. For either sign the corresponding earlier Gaussian numerical
 room supplies its own group at each original physical unit stress. -/
-theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
+theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields_of_menus
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
     (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
@@ -2552,7 +2583,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
     (menus : ∀ sign : ℝ, sign=1 ∨ sign= -1 →
       FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
         ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
-    (i : J) {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (i : J)
     (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
     (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -2595,17 +2626,99 @@ theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
   let frames (z₀ : M) : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm z₀ :=
     if e : z₀=x then e.symm ▸ frame else (dim z₀).some
   have frames_at : frames x=frame := by simp [frames]
-  have hG : ∀ k,Surjective (Hold k) := fun k => ((geom.choose_spec.2.2.1 k).1).1.1
-  have win := FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
+  have win := FiniteGaussianChartRooms.nominal_weak_success_on_unit_core_of_patches
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old sign order
-    r κ jets total geometry hr hk chart cores inside (menus sign hs) i hG smooth hf hd hsf hds solved
+    r κ jets total geometry hr hk chart cores inside (menus sign hs) i smooth hf hd hsf hds solved
     labels frames metric positive coords w hw
   change let fr := completeObservationMap labels (Nrm x) (frames x)
          (fr.comp (A w.1)) w.2=0 ∧ InstalledWeakCubicSuccess labels j metric coords (fr.comp (A w.1))
            ((ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ w.1)) w.2 sign at win
   simpa only [frames_at] using win
+
+theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
+    (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
+      materialRad baseField imm parameter)
+    (order : ℕ) (r κ jets total geometry : ℝ) (hr : 0≤r) (hk : 0≤κ)
+    {J : Type*} [Fintype J] (chart : J→M) (cores : J→Set M)
+    (compactCores : ∀ i,IsCompact (cores i))
+    (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
+    (menus : ∀ sign : ℝ, sign=1 ∨ sign= -1 →
+      FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
+        ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
+    (i : J) {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
+    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
+    (coords : Basis (Fin n) ℝ Model) :
+    let c := chart i
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    IsCompact B ∧ (∀ w∈B,w.1.1∈(extChartAt IM c).target) ∧
+      ContinuousOn (fun w : Host₀×Fibre => A w.1) B ∧
+      ContinuousOn (fun w : Host₀×Fibre => D₁ w.1) B ∧
+      ∀ sign : ℝ,sign=1 ∨ sign= -1 → ∀ w∈B,
+        let x := (extChartAt IM c).symm w.1.1
+        ∀ frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x,
+        let fr := completeObservationMap labels (Nrm x) frame
+        let C₁ := fr.comp (A w.1)
+        let D₂ := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ w.1)
+        C₁ w.2=0 ∧ InstalledWeakCubicSuccess labels j metric coords C₁ D₂ w.2 sign := by
+  exact FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields_of_menus
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order r κ jets total geometry hr hk
+    chart cores compactCores inside menus i smooth hf hd hsf hds solved labels metric positive coords
+
+theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields_of_menus
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
+    (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
+      materialRad baseField imm parameter)
+    (order : ℕ) (r κ jets total geometry : ℝ) (hr : 0≤r) (hk : 0≤κ)
+    {J : Type*} [Fintype J] (chart : J→M) (cores : J→Set M)
+    (compactCores : ∀ i,IsCompact (cores i))
+    (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
+    (menus : ∀ sign : ℝ, sign=1 ∨ sign= -1 →
+      FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
+        ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
+    (i : J)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
+    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
+    (coords : Basis (Fin n) ℝ Model) :
+    let c := chart i
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    IsCompact B ∧ (∀ w∈B,w.1.1∈(extChartAt IM c).target) ∧
+      ContinuousOn (fun w : Host₀×Fibre => A w.1) B ∧
+      ContinuousOn (fun w : Host₀×Fibre => D₁ w.1) B ∧
+      ∀ sign : ℝ,sign=1 ∨ sign= -1 → ∀ w∈B,
+        let x := (extChartAt IM c).symm w.1.1
+        ∀ frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x,
+        let fr := completeObservationMap labels (Nrm x) frame
+        let C₁ := fr.comp (A w.1)
+        let D₂ := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ w.1)
+        C₁ w.2=0 ∧ InstalledCubicSuccess j metric coords C₁ D₂ w.2 sign := by
+  have strong := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields_of_menus
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order r κ jets total geometry hr hk
+    chart cores compactCores inside menus i smooth hf hd hsf hds solved labels metric positive coords
+  intro c B A D₁
+  refine ⟨strong.1,strong.2.1,strong.2.2.1,strong.2.2.2.1,?_⟩
+  intro sign hs w hw x frame
+  have paid := strong.2.2.2.2 sign hs w hw frame
+  exact ⟨paid.1,paid.2.forget⟩
 
 theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
@@ -2640,16 +2753,11 @@ theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields
         let C₁ := fr.comp (A w.1)
         let D₂ := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ w.1)
         C₁ w.2=0 ∧ InstalledCubicSuccess j metric coords C₁ D₂ w.2 sign := by
-  have strong := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
+  exact FiniteGaussianChartRooms.nominal_unit_sampling_fields_of_menus
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order r κ jets total geometry hr hk
-    chart cores compactCores inside menus i geom smooth hf hd hsf hds solved labels metric positive coords
-  intro c B A D₁
-  refine ⟨strong.1,strong.2.1,strong.2.2.1,strong.2.2.2.1,?_⟩
-  intro sign hs w hw x frame
-  have paid := strong.2.2.2.2 sign hs w hw frame
-  exact ⟨paid.1,paid.2.forget⟩
+    chart cores compactCores inside menus i smooth hf hd hsf hds solved labels metric positive coords
 
 section ClosedRepresentative
 
@@ -7703,6 +7811,9 @@ end ElectedNamedTranspose
 #print axioms nominalPacketDerivative_original
 #print axioms MaterialKernelPatch.RawSignedProgram.nominal_core_installed
 #print axioms MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+#print axioms FiniteGaussianChartRooms.nominal_weak_success_on_unit_core_of_patches
+#print axioms FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields_of_menus
+#print axioms FiniteGaussianChartRooms.nominal_unit_sampling_fields_of_menus
 #print axioms FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
 #print axioms nominalUnitChartCore_compact
 #print axioms FiniteGaussianChartRooms.nominal_unit_sampling_fields
