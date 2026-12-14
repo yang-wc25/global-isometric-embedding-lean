@@ -49,6 +49,7 @@ theorem angular_width_jet (μ : Measure Θ) [IsFiniteMeasure μ] (key : Θ → P
   apply integral_congr_ae
   apply ae_of_all
   intro θ
+  change materialWidthCoefficient j f ((key θ,x),y) = ev (obs.jet j 0 θ)
   rw [materialWidthCoefficient_apply j f sf,iteratedDeriv_eq_iteratedFDeriv] <;> rfl
 
 #print axioms angular_width_jet
