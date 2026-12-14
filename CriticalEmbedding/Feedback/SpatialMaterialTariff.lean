@@ -176,14 +176,19 @@ theorem SamplingEntry.material_primary
     plan.inverse r = p.inverse := by
   intro base raised chosen
   obtain ⟨l,_,_,_,_,seed,inverse,_⟩ := entry
+  have keepMultiplicity := congrArg SamplingPrices.multiplicity chosen
+  have keepNodes := congrArg SamplingPrices.nodes chosen
+  have keepMass := congrArg SamplingPrices.mass chosen
+  have keepIntensity := congrArg SamplingPrices.intensity chosen
+  have keepShape := congrArg SamplingPrices.shape chosen
+  have keepFrequency := congrArg SamplingPrices.frequency chosen
+  have keepInverse := congrArg SamplingPrices.inverse chosen
   have same := primary_of_same_fields ag win r (loss r)
     ((price r).reserve n r l (raw r) metric) (p.observerPrimary ag win collar r)
-    (congrArg SamplingPrices.multiplicity chosen) (congrArg SamplingPrices.nodes chosen)
-    (congrArg SamplingPrices.mass chosen) (congrArg SamplingPrices.intensity chosen)
-    (congrArg SamplingPrices.shape chosen) (congrArg SamplingPrices.frequency chosen)
+    keepMultiplicity keepNodes keepMass keepIntensity keepShape keepFrequency
   exact ⟨(congrArg NativeGridSeedCosts.primary seed).trans same.1,
     (congrArg NativeGridSeedCosts.primaryCount seed).trans same.2,
-    inverse.trans (congrArg SamplingPrices.inverse chosen)⟩
+    inverse.trans keepInverse⟩
 
 #print axioms SamplingEntry.material_primary
 
