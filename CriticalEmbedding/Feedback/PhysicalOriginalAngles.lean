@@ -72,7 +72,8 @@ theorem original_law [MeasurableSpace V] [BorelSpace V]
     rw [Measure.map_apply measurable_subtype_coe op.measurableSet,Measure.restrict_apply op.measurableSet] at push
     change compactMaterialHaar K μ _ ≠ 0
     rw [push]
-    exact (mass.trans_le (measure_mono (fun _ h => ⟨h.1,interior_subset h.2⟩))).ne'
+    have fits : W ∩ interior K ⊆ W ∩ K := fun _ h => ⟨h.1,interior_subset h.2⟩
+    exact (mass.trans_le (measure_mono fits)).ne'
   have live : (univ : Set K).Nonempty := ⟨⟨0,interior_subset interiorZero⟩,mem_univ _⟩
   have nonzero := isOpen_univ.measure_ne_zero law live
   exact ⟨ENNReal.toReal_pos nonzero (measure_ne_top law _),
