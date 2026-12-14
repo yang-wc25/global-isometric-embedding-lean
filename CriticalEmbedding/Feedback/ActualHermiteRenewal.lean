@@ -28,6 +28,8 @@ import CriticalEmbedding.Feedback.ActualPrimaryIterated
 import CriticalEmbedding.Feedback.ActualPrimaryProfile
 import CriticalEmbedding.Feedback.ActualPrimaryInitialPrice
 import CriticalEmbedding.Feedback.ActualPrimaryInitial
+import CriticalEmbedding.Feedback.ActualPrimaryFlight
+import CriticalEmbedding.Feedback.ActualPrimaryBilled
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -214,6 +216,12 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
           (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)
           quote.«λ» value rp upper).choose value inv
     let profileCap := fun sh upper m inv => (profileBook sh upper m inv).choose
+    let flightGate := fun k => book.originalOuterShell ∧
+      RegisteredHermiteBudget
+        (exists_physical_double_rows_uniform_rectangle
+          (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose 7
+        (quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) (nativeGridFeedbackDepth n k) 0+3)
+        (2*nativeGridFeedbackDepth n k+1) (parAt k) d power (q k) (material k) (degrees k)
     ∀ K : ℝ, 0 ≤ K →
     ∀ (charges : RegisteredRadialCharges)
       (requests : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote),
@@ -384,6 +392,20 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
           (fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
           (site:=site) (owner:=own) R E₀
           (finePosition stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage)) true) ∧
+        OriginalTerminalTemplates.registeredActualFineGridFieldsWhen (parameter:=data.p) book
+          (J:=quarticFeedbackBase (Checks.outputGrade (blockExponent (stage+1)))
+            (nativeGridFeedbackDepth n stage) 0+3)
+          (L₀:=2*nativeGridFeedbackDepth n stage+1) (dim:=d) (degree:=degrees stage) (pow₀:=power)
+          par quote.«λ» value
+          (registeredFineTransitionTolerance atlas geometry
+            (quarticFeedbackBase (Checks.outputGrade (blockExponent (stage+1)))
+              (nativeGridFeedbackDepth n stage) 0+3)
+            (fineErr stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage)))
+          (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+          (fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+          (site:=site) (owner:=own) R E₀
+          (finePosition stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+          (flightGate stage) ∧
 
         (∀order:ℕ,
           let picked := table stage (rowCost stage) (inverseCost stage) (integralPrice stage)
@@ -754,6 +776,8 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                   (R i.val).RegisteredFineVisits a θ c d₀ L₀ source (guard q) (U q) (V q) ∧
                                   (R i.val).RegisteredBilledVisits a θ c d₀ L₀ source (guard q) (U q) (V q)
                                     visitOrder visitBill order₁ positionPrice ∧
+                                  (R i.val).RetainedBilledVisits a θ c d₀ L₀ source (guard q) (U q) (V q)
+                                    visitOrder visitBill order₁ positionPrice stage (flightGate stage) ∧
                                   (∀ j, (atoms i l).point j = θ →
                                     E₀.RegisteredTangentialComparison R order (p stage) scalar step atoms par band prim
                                       i l j source (U q) (V q) ∧
@@ -1239,7 +1263,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
   intro table bills cutoff normalFee tags massCap intensity signal tariffAt firstFee pre
   obtain ⟨inverse,kernel,gain,gainNN,purchase⟩ := ask
   refine ⟨inverse,kernel,gain,gainNN,?_⟩
-  intro profileBook profileCap K hK charges requests count quoteAt budgetAt fourthCap
+  intro profileBook profileCap flightGate K hK charges requests count quoteAt budgetAt fourthCap
   have dimensionPos : 0 < n := (by decide : 0 < 7).trans_le data.h7
   let liveCap (k : ℕ) : Pos :=
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
@@ -1256,18 +1280,62 @@ theorem RegisteredRadialData.renewed_hermite_grid
     ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (pairedCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
       lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (pairedCap k).property) (registeredTrialThreshold k).property)⟩
   intro fineErr
-  obtain ⟨fineFee,fineProfile,nonneg,positions⟩ :=
+  obtain ⟨baseFee,baseProfile,baseNonneg,positions⟩ :=
     purchase K hK charges requests budgetAt earlyCap fineErr
+  obtain ⟨basePosition,basePositionNN,entry⟩ := positions
+  let visitIds := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+    (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+  have gaussianNN : 0 ≤ value := by
+    have rr : 0 < r := hδ.trans_le small
+    have val : 0 < quote.gaussianValue := quote.numbers.2.2.2.2.2.2.2.2.2.1
+    dsimp only [value,radialMaterialValueFee]
+    positivity
+  let flightOffer := fun (k : ℕ) (B I s j z : ℝ) (enabled : flightGate k) =>
+    OriginalTerminalTemplates.originalOuterShell.registered_actual_fine_grid_positions
+      (parameter:=data.p) (cbk:=book)
+      (J:=quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) (nativeGridFeedbackDepth n k) 0+3)
+      (L₀:=2*nativeGridFeedbackDepth n k+1)
+      (dim:=d) (pow₀:=power) (a₀:=q k) (material:=material k) (degree:=degrees k)
+      geometry enabled.1 rfl (parAt k) rfl quote.«λ» value (α^2) (max weightL 1)
+      (B+1) (registeredMaterialInversePrice n (material k) B I)
+      rp gaussianNN (pow_pos hα _) (zero_le_one.trans (le_max_right _ _))
+      (earlyCap k B I s j z)
+      (registeredFineTransitionTolerance atlas geometry
+        (quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) (nativeGridFeedbackDepth n k) 0+3)
+        (fineErr k B I s j z)) enabled.2
+      (registered_fine_flight_orders (M:=M) (parAt k) (budget k)).2.1
+  let flightLimit := fun (k : ℕ) (B I s j z : ℝ) =>
+    if enabled : flightGate k then (flightOffer k B I s j z enabled).choose
+    else earlyCap k B I s j z
+  let fineFee := fun (k : ℕ) (B I s j z : ℝ) =>
+    if enabled : flightGate k then (flightOffer k B I s j z enabled).choose_spec.choose
+    else baseFee k B I s j z
+  let fineProfile := fun (k : ℕ) (B I s j z : ℝ) =>
+    if enabled : flightGate k then (flightOffer k B I s j z enabled).choose_spec.choose_spec.choose
+    else baseProfile k B I s j z
+  let finePosition := fun (k : ℕ) (B I s j z : ℝ) =>
+    if enabled : flightGate k then (flightOffer k B I s j z enabled).choose_spec.choose_spec.choose_spec.choose
+    else basePosition k B I s j z
+  have quoteNN (k : ℕ) (B I s j z : ℝ) :
+      (∀ p, 0 ≤ fineFee k B I s j z p) ∧ (∀ p, 0 ≤ fineProfile k B I s j z p) ∧
+        0 ≤ finePosition k B I s j z := by
+    by_cases enabled : flightGate k
+    · simp only [fineFee,fineProfile,finePosition,dif_pos enabled]
+      have paid := (flightOffer k B I s j z enabled).choose_spec.choose_spec.choose_spec.choose_spec
+      exact ⟨paid.1,paid.2.1,paid.2.2.1⟩
+    · simp only [fineFee,fineProfile,finePosition,dif_neg enabled]
+      exact ⟨fun p => (baseNonneg k B I s j z p).1,
+        fun p => (baseNonneg k B I s j z p).2,basePositionNN k B I s j z⟩
+  have nonneg (k : ℕ) (B I s j z : ℝ) (p) :=
+    And.intro ((quoteNN k B I s j z).1 p) ((quoteNN k B I s j z).2.1 p)
+  have positionNN (k : ℕ) (B I s j z : ℝ) := (quoteNN k B I s j z).2.2
   refine ⟨fineFee,fineProfile,nonneg,?_⟩
-  obtain ⟨finePosition,positionNN,entry⟩ := positions
   refine ⟨finePosition,positionNN,?_⟩
   intro fineEntry
   choose selectedEntry quoteProof using fun (k : ℕ) (B I s j z : ℝ) =>
     registered_fine_entry_quote geometry (parAt k) ((by decide : 0 < 7).trans_le data.h7)
       (chosen.block (k+1)).grade tags (slots k) d power (costs k) (quoteAt k B I s j z)
       (finePosition k B I s j z) (fineEntry k B I s j z)
-  let visitIds := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
-    (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
   have visitBudget (k : ℕ) : RegisteredHermiteBudget ids 7
       (quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) (nativeGridFeedbackDepth n k) 0+3)
       (2*nativeGridFeedbackDepth n k+1) (parAt k) d power (q k) (material k) (degrees k) :=
@@ -1276,7 +1344,10 @@ theorem RegisteredRadialData.renewed_hermite_grid
     (visitBudget k).fine_revisit_entry rfl visitIds quote.«λ» value
       (fineFee k B I s j z) (fineProfile k B I s j z) (nonneg k B I s j z)
       (selectedEntry k B I s j z)
-  obtain ⟨W,limit,limited,dominates,accepted⟩ := entry purchasedEntry
+  let enteredFlight := fun (k : ℕ) (B I s j z : ℝ) =>
+    (⟨min (flightLimit k B I s j z:ℝ) (purchasedEntry k B I s j z:ℝ),
+      lt_min (flightLimit k B I s j z).property (purchasedEntry k B I s j z).property⟩ : Pos)
+  obtain ⟨W,limit,limited,dominates,accepted⟩ := entry enteredFlight
   refine ⟨W,limit,fun k B I s j z =>
     (limited k B I s j z).trans (min_le_left _ _),dominates,?_⟩
   intro upperBound hUpper
@@ -1306,8 +1377,12 @@ theorem RegisteredRadialData.renewed_hermite_grid
   obtain ⟨enteredPrimary,enteredPalette⟩ := le_min_iff.mp bothPrimary
   have spec₁ := quoteProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have purchased := revisitProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
-  have revisitPaid := purchased.2 h state.positive both.2
-  have quoted := both.2.trans purchased.1
+  have flightPaid : h ≤ (flightLimit k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ) :=
+    both.2.trans (min_le_left _ _)
+  have revisitEntered : h ≤ (purchasedEntry k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ) :=
+    both.2.trans (min_le_right _ _)
+  have revisitPaid := purchased.2 h state.positive revisitEntered
+  have quoted := revisitEntered.trans purchased.1
   have paidQuote := spec₁.2 h state.positive quoted
   refine ⟨RegisteredSourceFields.mk true (both.1.trans (min_le_left _ _)) (quoted.trans spec₁.1),
     paidQuote,ready,paidHere,charged,entered,enteredUnion,spend,price,sourceHere,integral,?_⟩
@@ -1322,10 +1397,46 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩) d power dimensionPos:ℝ) :=
     enteredPalette
   obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
-    ⟨vMean,uMean,receipts⟩,motion,actualGrids,targets⟩ := fields phase wave
+    ⟨vMean,uMean,receipts⟩,baseMotion,actualGrids,targets⟩ := fields phase wave
   refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
   intro v
-  have mass := motion.1
+  have mass := baseMotion.1
+  have fineRun : OriginalTerminalTemplates.registeredActualFineGridFieldsWhen
+      (parameter:=data.p) book
+      (J:=quarticFeedbackBase (Checks.outputGrade (blockExponent (stage+1))) (nativeGridFeedbackDepth n stage) 0+3)
+      (L₀:=2*nativeGridFeedbackDepth n stage+1) (dim:=d) (degree:=degrees stage) (pow₀:=power)
+      par quote.«λ» value
+      (registeredFineTransitionTolerance atlas geometry
+        (quarticFeedbackBase (Checks.outputGrade (blockExponent (stage+1))) (nativeGridFeedbackDepth n stage) 0+3)
+        (fineErr stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage)))
+      (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+      (fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+      (site:=site) (owner:=own) R E₀
+      (finePosition stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+      (flightGate stage) := by
+    by_cases enabled : flightGate stage
+    · have quoted := (flightOffer stage (rowCost stage) (inverseCost stage)
+        (slow stage) (joint stage) (integralPrice stage) enabled).choose_spec.choose_spec.choose_spec.choose_spec
+      have entered : site.amplitude ≤ (flightOffer stage (rowCost stage) (inverseCost stage)
+          (slow stage) (joint stage) (integralPrice stage) enabled).choose := by
+        simpa only [flightLimit,dif_pos enabled] using flightPaid
+      obtain ⟨sameAtlas,sameWindow,carried,scale,_,pay⟩ :=
+        failed.registered_fine_flight (aux:=aux) smooth slopePos slopeOne hα par
+          geometry chart data.charted covering phase wave prices
+          (registered_fine_flight_orders (M:=M) par (budget stage)).2.1
+          sourceHere integral v rfl
+      have byOwner (xm : M) :=
+        pay (R xm) (receipts xm).1 (congrFun eq xm) (receipts xm).2.2.1 (trace xm).2.2.1
+      have strong := quoted.2.2.2.2 bank (site:=site) (owner:=own) R E₀ (fun y => (trace y).1)
+        (fun i => (mass i.val).2.1) entered sameAtlas sameWindow price.2.2.1 carried
+        (τ:=t) v rfl scale (fun i => ⟨(receipts i.val).1,congrFun eq i.val,(byOwner i.val).2⟩)
+      simpa only [fineFee,fineProfile,finePosition,dif_pos enabled] using
+        (OriginalTerminalTemplates.registeredActualFineGridFieldsWhen.of_weak_strong
+          (Gate:=flightGate stage) strong.forget (fun _ => strong))
+    · simpa only [fineFee,fineProfile,finePosition,dif_neg enabled] using
+        (OriginalTerminalTemplates.registeredActualFineGridFieldsWhen.of_weak_strong
+          (Gate:=flightGate stage) baseMotion.2.2 (fun bad => (enabled bad).elim))
+  have motion := And.intro baseMotion.1 (And.intro baseMotion.2.1 fineRun.forget)
   let liveCore (o : ↥data.indices) : Type _ :=
     ↥(nominalUnitChartCore (f:=data.P) data.b data.inventory data.raw'
       data.z data.m data.ρ data.sf data.θ data.d data.ds data.ε 1 data.C data.code
@@ -1537,7 +1648,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
       (by norm_num <;> exact (by norm_num : (2:ℝ) ≤ 3).trans errPaid) (tight φ ω)
     exact ⟨⟨receipt₁.count,receipt₁.summands,receipt₁.value,receipt₁.error,receipt₁.movement,
       receipt₁.remaining,receipt₁.paidPosition,receipt₁.paidError,receipt₁.jets⟩⟩
-  refine ⟨oneSlow,⟨vMean,uMean,receipts⟩,motion,renew,?_,targets⟩
+  refine ⟨oneSlow,⟨vMean,uMean,receipts⟩,motion,fineRun,renew,?_,targets⟩
   · intro order picked x band d₀ τ step
     obtain ⟨arity,selected,strata,traces,nnHalo,smallHalo,b,bigEq,path,fits,collar₁,mesh,coords,
       packets,tested,passed,prim,masked,bounds,ep,es,rows,iters,u,pos,close,solve,aggregate,fields,supp,
@@ -1656,17 +1767,17 @@ theorem RegisteredRadialData.renewed_hermite_grid
       dsimp only [order₁]
       rw [gradeEq]
       exact (gap stage).2
-    have bought := motion.2.2
-    rw [unitErr] at bought
-    have moved : OriginalTerminalTemplates.registeredFineGridFieldsWith
+    have retained : OriginalTerminalTemplates.registeredActualFineGridFieldsWhen
         (parameter:=data.p) book (J:=order₁) (L₀:=L₀) (dim:=d) (degree:=degrees stage) (pow₀:=power)
         par quote.«λ» value (registeredFineTransitionTolerance atlas geometry order₁ (⟨1,one_pos⟩ : Pos))
         (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
         (fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
-        (site:=site) (owner:=own) R E₀ positionPrice true := by
+        (site:=site) (owner:=own) R E₀ positionPrice (flightGate stage) := by
+      have kept := fineRun
+      rw [unitErr] at kept
       dsimp only [order₁]
       rw [gradeEq]
-      exact bought
+      exact kept
     have vNN : 0 ≤ value := by
       have rr : 0 < r := hδ.trans_le small
       have val : 0 < quote.gaussianValue := quote.numbers.2.2.2.2.2.2.2.2.2.1
@@ -1729,13 +1840,13 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (registeredPrimaryWidth d₀:ℝ)^3*site.amplitude^(blockExponent stage/1024) :=
       orderedCharge
     obtain ⟨raw,paidRaw,support,withCount⟩ :=
-      OriginalTerminalTemplates.registered_fine_angular_live_billed
+      OriginalTerminalTemplates.registered_fine_angular_live_retained (Gate:=flightGate stage)
         (parameter:=data.p) (cbk:=book) (dim:=d) (degree:=degrees stage) (pow₀:=power)
         (site:=site) (owner:=own) (radius:=r*state.amplitude^par.β)
         geometry par grade tags (costs stage) reply budget₁ quote.«λ» value
         (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
         (fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
-        R E₀ positionPrice rfl rfl rfl moved order step arity selected packets nnHalo tested
+        R E₀ positionPrice rfl rfl rfl retained order step arity selected packets nnHalo tested
         prim u other later src cover held (fun a => (nodes.1 a).1) G origins idx body masks roomsPaid distinct
         (p stage) J scalar fee M₀ v ((roots x band).trans narrow) rfl bumps (fun i => (mass i.val).1)
         rp vNN (fun i => (mass i.val).2.1) Kright α kpos hα
@@ -1763,18 +1874,18 @@ theorem RegisteredRadialData.renewed_hermite_grid
         exact E₀.registered_guarded_symbol R order (p stage) scalar step atoms par band prim F masked
           i l j L₀ order₁ positionPrice (sources t) (U₁ t) (V₁ t) visitOrder visitBill (guard t)
           (positionNN stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
-          (immersion i.val) visitCharge visits
+          (immersion i.val) visitCharge visits.forget
       intro t b mask source
       obtain ⟨active,contrib,visits,home,clock⟩ := cells t
-      refine ⟨active,contrib,visits.forget,visits,?_,home,clock⟩
+      refine ⟨active,contrib,visits.forget.forget,visits.forget,visits,?_,home,clock⟩
       intro j same
       subst θ
       exact ⟨E₀.registered_tangential_comparison R order (p stage) scalar step atoms par band prim
-        F masked i l j L₀ visitOrder visitBill source (U₁ t) (V₁ t) (guard t) (immersion i.val) visitCharge visits,
+        F masked i l j L₀ visitOrder visitBill source (U₁ t) (V₁ t) (guard t) (immersion i.val) visitCharge visits.forget,
         E₀.registered_visit_symbol R order (p stage) scalar step atoms par band prim F masked
           i l j L₀ order₁ positionPrice source (U₁ t) (V₁ t) visitOrder visitBill (guard t)
           (positionNN stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
-          (immersion i.val) visitCharge visits⟩
+          (immersion i.val) visitCharge visits.forget⟩
     intro nextGrid frozen₁ A₁ D seen Live
     have trial := E₀.registered_trial_purchase (codim:=criticalDim n-n) R dual basis
       order step atoms (p stage) (q stage) scalar par nextGrid (N stage) picked.total
