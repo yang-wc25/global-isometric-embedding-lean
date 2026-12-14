@@ -105,10 +105,10 @@ private theorem history_moment_bound {sheets labels : ℕ} (cover : labels ≤ s
   unfold source
   refine ⟨add_nonneg lower ?_,add_le_add higher ?_⟩
   · split
-    · exact mul_nonneg (norm_nonneg _) fp
+    · exact mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) fp
     · exact le_rfl
   · split
-    · exact mul_le_mul_of_nonneg_left ft (norm_nonneg _)
+    · exact mul_le_mul_of_nonneg_left ft (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress))
     · exact le_rfl
 
 /-- The left side is the price of `historyNormalPlan`, including the chart
