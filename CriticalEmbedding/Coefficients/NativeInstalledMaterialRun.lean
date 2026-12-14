@@ -60,6 +60,27 @@ def NativeTerminalMaterialAt
     (base:=base) (m:=T.nativeOrder r) std
     (Convergence.Checks.outputGrade (blockExponent (r+1))) T.primaryMove T.primaryError
 
+/-- The radial branch reads the same measured site on its own stencil.
+The order and both sets of row prices are fixed by the block plan. -/
+abbrev NativeRadialMaterialAt
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ V)
+    {A : BufferedScalarAtlas «ι» n M} (windows : MixedPriceGeometry A)
+    (r : ℕ) (T : TerminalMaterialBlockPrices) (c : «ι» → X) (s : {t : ℝ // 0 < t})
+    (hs : (s : ℝ) ≤ 1) (block : TransferBlock) (g : Draft.Metric n M) (F : M → Y)
+    (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+    (p : PhysicalIterationState (n:=n) (M:=M)) : Prop :=
+  let par := nativeSampling (κ:=κ) (q:=q) j β u A windows r T
+  let base : MixedPhysicalSite κ «ι» n M :=
+    physicalMixedSite A windows c s hs block g F smooth μ hμ unit
+      r par.β par.beta_pos.le par.fine_width p (fun _ _ _ ↦ 0) (fun _ _ ↦ 1)
+  ∃ (phase : κ → M → ℝ) (wave : κ → ℝ) (origin : «ι» → X),
+    let b := base.nativeRadialMesh r
+    let box := (exists_gridStencil_truncation base.atlas base.center base.scale origin b).choose
+    MaterialFactoryRunReadings (q:=q) j β u (fun i ↦ (T.nativeRows i).1)
+      (fun i ↦ (T.nativeRows i).2) T.bills base phase wave r
+      (T.nativeOrder r) origin b box (Convergence.Checks.outputGrade (blockExponent (r+1)))
+      T.primaryMove T.primaryError
+
 /-- Both productions share the preordered feedback grade, the installed
 height, and the clipped entrance. Only the construction of the physical
 packet on a state within this entrance depends on the selected mesh. -/
@@ -115,16 +136,8 @@ private theorem native_installed_grid_run (radial : Bool)
           IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p →
           FirstBlockFeedbackHessianAt A B orders c s F r p →
           if radial then
-            let base := physicalMixedSite A windows c s hs (B.block r) g F installed.1 μ hμ unit
-              r (par r).β (par r).beta_pos.le (par r).fine_width p
-              (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
-            ∃ (phase : κ → M → ℝ) (wave : κ → ℝ) (origin : «ι» → X),
-              let b := base.nativeRadialMesh r
-              let box := (exists_gridStencil_truncation A c s origin b).choose
-              MaterialFactoryRunReadings (q:=q) j β u (fun i ↦ ((plan r).nativeRows i).1)
-                (fun i ↦ ((plan r).nativeRows i).2) (plan r).bills base phase wave r
-                ((plan r).nativeOrder r) origin b box (Convergence.Checks.outputGrade (blockExponent (r+1)))
-                (plan r).primaryMove (plan r).primaryError
+            NativeRadialMaterialAt (κ:=κ) (q:=q) j β u windows r (plan r) c s hs
+              (B.block r) g F installed.1 μ hμ unit p
           else
             NativeTerminalMaterialAt (κ:=κ) (q:=q) (B:=B) j β u windows carry r (plan r)
               (observed.prices r).2.1 installed.1 hμ unit std small) →
@@ -306,16 +319,8 @@ theorem native_installed_radial_run
           QuarticFeedbackPassRows A B (nativeGridFeedbackDepth n) c s hs g F μ guard r p →
           IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p →
           FirstBlockFeedbackHessianAt A B orders c s F r p →
-          let base := physicalMixedSite A windows c s hs (B.block r) g F installed.1 μ hμ unit
-            r (par r).β (par r).beta_pos.le (par r).fine_width p
-            (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
-          ∃ (phase : κ → M → ℝ) (wave : κ → ℝ) (origin : «ι» → X),
-            let b := base.nativeRadialMesh r
-            let box := (exists_gridStencil_truncation A c s origin b).choose
-            MaterialFactoryRunReadings (q:=q) j β u (fun i ↦ ((plan r).nativeRows i).1)
-              (fun i ↦ ((plan r).nativeRows i).2) (plan r).bills base phase wave r
-              ((plan r).nativeOrder r) origin b box (Convergence.Checks.outputGrade (blockExponent (r+1)))
-              (plan r).primaryMove (plan r).primaryError) →
+          NativeRadialMaterialAt (κ:=κ) (q:=q) j β u windows r (plan r) c s hs
+            (B.block r) g F installed.1 μ hμ unit p) →
         FixedScaleQuarticResult A B.block g F c s hs μ (fun r ↦ (par r).β)
           (finiteExitCap A B clipped guard hg) guard h spec.1 spec.2.1) :=
   native_installed_grid_run (κ:=κ) (q:=q) true j β u A windows carry plan order g cut h₇ height
