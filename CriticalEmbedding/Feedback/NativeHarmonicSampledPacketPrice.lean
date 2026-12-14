@@ -93,8 +93,8 @@ theorem native_sampled_packet_reserve :
     (Finset.mem_univ (1:Fin 3))
   change (3*(cost.primaryCount.loss:ℝ)+((book.1 1).loss:ℝ))*(par.β+par.η) ≤ 1/160 at fee
   have nn := mul_nonneg cost.primaryCount.loss.property (add_nonneg par.beta_pos.le par.eta_pos.le)
-  rw [add_mul,mul_assoc] at fee
-  linarith only [bound,nn,fee]
+  rw [add_mul,mul_assoc,add_comm] at fee
+  exact (add_le_add bound (le_mul_of_one_le_left nn (by norm_num : (1:ℝ) ≤ 3))).trans fee
 
 private theorem pay_both {h δ x η tally loss charge : ℝ} (g n : ℕ) (b : ℝ)
     (packet owner strain err : ℝ≥0)
@@ -110,9 +110,9 @@ private theorem pay_both {h δ x η tally loss charge : ℝ} (g n : ℕ) (b : �
     (strain:ℝ)*charge ≤ (total:ℝ)*h^decay := by
   intro total growth decay
   have move : (packet:ℝ)*(owner:ℝ) ≤ (total:ℝ) :=
-    NNReal.coe_le_coe.mpr (le_max_left _ _)
+    NNReal.coe_le_coe.mpr (le_max_left (packet*owner) (strain*err))
   have error : (strain:ℝ)*(err:ℝ) ≤ (total:ℝ) :=
-    NNReal.coe_le_coe.mpr (le_max_right _ _)
+    NNReal.coe_le_coe.mpr (le_max_right (packet*owner) (strain*err))
   constructor
   · rw [width,← Real.rpow_mul hh.le,mul_assoc (owner:ℝ),← Real.rpow_add hh,← mul_assoc]
     refine mul_le_mul move (Real.rpow_le_rpow_of_exponent_ge hh small ?_)
