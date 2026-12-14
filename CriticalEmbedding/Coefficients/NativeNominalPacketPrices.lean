@@ -60,7 +60,9 @@ local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 variable (weight : Fin 4 → M → ℝ)
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i v.1)
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (materialPulseInterval 4).2.1.le (fun (i : OldLine n) (v : M×ℝ) => Radii i v.1) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) (f := f) raw z m ρ sf θ d ds ε δ C
+    (materialPulseInterval 4).2.1.le (fun (i : OldLine n) (v : M×ℝ) => Radii i v.1) baseField)
   (parameter : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))) → ℝ)
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 
