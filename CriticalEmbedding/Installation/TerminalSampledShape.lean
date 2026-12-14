@@ -12,6 +12,9 @@ import CriticalEmbedding.Coefficients.NativeBufferedGaussianData
 import CriticalEmbedding.Coefficients.NativeEmbeddedInitialMetric
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
 import CriticalEmbedding.Coefficients.NativeHeldTensorAgreement
+import CriticalEmbedding.Coefficients.NativeElectedTransposeRead
+import CriticalEmbedding.Coefficients.NativePolarAxisInstallation
+import CriticalEmbedding.Coefficients.NativePolarTerminalBudgets
 import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
@@ -867,12 +870,15 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
       intro y hy v v'
       let z₁ := w.point y
       let E₁ := inverseChartTangent e z₁
-      have hb := original_critical_prefix_book (hh:=hh) (seed:=seed) (spray:=spray)
+      have hb := original_elected_terminal_means (hh:=hh) (seed:=seed) (spray:=spray)
         (q:=q) (place:=place) width pulseWidth doors hn hz ((pull i) z₁) (E₁ v) (E₁ v')
-      have ht := native_terminal_debit_pullback (table) H₁ hprice.1 slow e
+      have ht := RegisteredChart.terminalPullback (table) H₁ hprice.1 slow e
         (atlas.smoothChart i) A z₁ (toTarget hy) v v'
+      have transfer (k : ℕ) : pref k = rows k :=
+        critical_history_debit «D» h₇ innerData columns u height s width α pulseWidth αp k
       change fullD (bCount+1) ((pull i) z₁) (E₁ v) (E₁ v') = terminalDebit T0 Hc A z₁ v v'
-      rw [show fullD (bCount+1)=lastD from if_pos rfl,lastAt]
+      rw [show fullD (bCount+1)=lastD from if_pos rfl,lastAt,hprice.2.1]
+      simp only [transfer]
       exact (hb.trans ht.symm).trans
         (elected_chart_terminal_debit («D»:=«D») (seed:=seed) (spray:=spray)
           (q:=materialRawDecode q) (σ:=χ) (fields:=fields) (atlas:=atlas)
@@ -3028,7 +3034,7 @@ private theorem native_room_reindexed_spray_column
     let rd := materialRawDecode (n:=n) q
     let pt : M × ℝ := (p.1,(p.2.2:ℝ))
     let tm := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 p.2.2
-    let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray rd tm l p.1
+    let col := SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray rd tm l p.1
     (Nrm p.1).subtypeL.comp col = referenceNormalSprayGlobalFamily (I:=IM) f
       (Prod.fst : M × ℝ → M) radius₁ (fun _ _ => (1:ℝ))
       (fun j s => energyColumnOperator (Bg s j)) (fun j => rd ((sprayLabel n).symm j)) pt l := by
@@ -3046,10 +3052,14 @@ private theorem native_room_reindexed_spray_column
       referenceNormalSphereTangent,supportedCoefficientTangent,(sprayLabel n).apply_symm_apply,baseAt]
   apply ContinuousLinearMap.ext
   intro v
-  exact (electedSliceColumn_value «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray rd tm l p.1 v).trans
-    (congrArg (fun K : FourEnergy →L[ℝ] Amb => K v) (back.symm.trans read))
+  exact congrArg (fun K : FourEnergy →L[ℝ] Amb => K v) (back.symm.trans read)
 
 #print axioms native_room_reindexed_spray_column
+
+private theorem native_spray_pulse_at_physical {a b : ℝ} (h : a < b) (p : Icc a b) :
+    _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayPulse a b h.le
+      (physicalPulseCoordinate h p) = p :=
+  sprayPulse_physicalPulseCoordinate h p
 
 include spray in
 /-- The original sphere field itself supplies the zero-parameter election seed. -/
@@ -3066,7 +3076,7 @@ private theorem native_zero_slice_supplies_grouped_seed
   let tm := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 pul
   let ys : M × Time := (x,tm x)
   let v : (M × Time) × Torus (n/20) := (ys,angles)
-  let Ek := fun l : OldLine n => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+  let Ek := fun l : OldLine n => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
     orderₚ radius₁ B spray (0:Raw) tm l x
   obtain ⟨_,zeroAt,_,rad,hRad,good⟩ := spray.choose_spec
   have at0 := good (0:Raw) (by simpa only [Metric.mem_ball,dist_self] using hRad) v
@@ -3074,9 +3084,8 @@ private theorem native_zero_slice_supplies_grouped_seed
     apply ContinuousLinearMap.ext
     intro u
     have z0 := congrArg (fun K : FourEnergy →L[ℝ] Amb => K u) (zeroAt ys ((sprayLabel n).symm l))
-    apply (electedSliceColumn_value «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-      spray (0:Raw) tm l x u).trans
-    simpa only [ys,tm,A,Equiv.apply_symm_apply,sprayPulse_physicalPulseCoordinate] using z0
+    simp only [ys,tm,Equiv.apply_symm_apply,native_spray_pulse_at_physical] at z0
+    exact z0
   have hn (l : OldLine n) (u : FourEnergy) : A l u ∈ Nrm x := by
     rw [←rawRead l]
     exact (Ek l u).property
@@ -3168,7 +3177,7 @@ private def native_room_marked_operator
     (bas : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm mk.1)
     {c : M} (hx : mk.1 ∈ (extChartAt IM c).source) : Shape :=
   let heldRows := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mk
-  let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
+  let col := SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
     (materialRawDecode q) (fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 mk.2.2)
   let weakRows := originalFourierResidual «D» raw z sf ds mk.1
     (fun l => (col l mk.1).toLinearMap) mk.2.1
@@ -3316,7 +3325,7 @@ private theorem native_room_nominal_packet_family
   let hx : x∈(extChartAt IM (T.center i:M)).source := (extChartAt IM (T.center i:M)).map_target ha.2
   let pt : M × ℝ := (x,(p.2.2:ℝ))
   let t₀ := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 p.2.2
-  let actual := fun l : OldLine n => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+  let actual := fun l : OldLine n => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
     orderₚ radius₁ B spray (materialRawDecode q) t₀ l x
   let g := originalSprayRawDecode (OldLine n) (2*n-1) qG
   let col := fun l : OldLine n => ((referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst
@@ -3568,7 +3577,7 @@ private theorem native_grouped_frozen_covector
     let β := fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘ (extChartAt IM c).symm) key.1
     let ins : Model →L[ℝ] CoreMark := (0 : Model →L[ℝ] Model).prod (β.prod 0)
     let fast := (fderiv ℝ nom key).comp ins
-    let col := fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁
+    let col := fun l => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁
       B spray (materialRawDecode q) (fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 mark₀.2.2) l x
     chartOutputCovector e (fast v₀ Q₀) =
       physicalFastCovector «D» raw z sf d ds δ C code x ((originalChartTensorEquiv material hx).symm Q₀)
@@ -3846,11 +3855,11 @@ private theorem native_grouped_gaussian_key_read
   intro mk z₀ c β fast z' same hx pkt
   subst z'
   let constTime := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 mk.2.2
-  let col := fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
+  let col := fun l => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
     (materialRawDecode q) constTime l mk.1
   have cols : materialMarkColumn (f:=f) orderₚ radius₁ B z₀ q=col := by
     funext l
-    simpa only [z₀,col,constTime,sprayPulse_physicalPulseCoordinate] using
+    simpa only [z₀,col,constTime,native_spray_pulse_at_physical] using
       materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code
         (materialPulseInterval 4).2.1 radius₁ B spray z₀ q l
   constructor
@@ -3917,7 +3926,7 @@ private theorem native_frozen_success_at_grouped_key
     rw [completePacketOperator_ker,show sprayPulse lowerₚ upperₚ orderₚ z₀.1.2=mk.2.2 from
       sprayPulse_physicalPulseCoordinate wid mk.2.2]
     simpa only [col,materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code wid radius₁ B spray,
-      z₀,sprayPulse_physicalPulseCoordinate] using
+      z₀,native_spray_pulse_at_physical] using
       (electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code radius₁ B wid spray
         (materialRawDecode q) (fun _ => mk.2.2) mk.1 mk.2.1)
   have atKer : σ∈(chartNamedShape jg hx pkt.toLinearMap).ker := by
