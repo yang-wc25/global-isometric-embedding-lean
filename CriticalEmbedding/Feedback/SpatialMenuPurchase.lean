@@ -180,10 +180,24 @@ theorem SamplingPrices.CoveredBy.mean (covered : request.CoveredBy common)
     ∀ i, request.movement i ≤ K.meanMovement i ∧ request.comparison i ≤ K.meanError i ∧
       (request.determinant i:ℝ) ≤ (K.determinant i:ℝ) := by
   intro K
-  obtain ⟨_,_,src,pos,vel,_,_,move,err,_,_⟩ := normalPurchase_paid n r loss common
-  exact ⟨covered.source.trans src,covered.position.trans pos,covered.velocity.trans vel,
-    covered.second,fun i ↦ ⟨(covered.movement i).trans (move i),
-      (covered.comparison i).trans (err i),covered.determinant i⟩⟩
+  let base := loss.seed common.determinant common.second common.movement common.comparison
+  let initial := originalFirstMeanSeedCosts base (firstMeanOrder n r)
+    common.source common.position common.velocity
+  have first := originalFirstMeanSeedCosts_paid base (firstMeanOrder n r)
+    common.source common.position common.velocity
+  refine ⟨covered.source.trans first.1,covered.position.trans first.2.1,
+    covered.velocity.trans first.2.2.1,covered.second,?_⟩
+  intro i
+  refine ⟨?_,(covered.comparison i).trans (le_max_right _ _),covered.determinant i⟩
+  have prior : request.movement i ≤ initial.meanMovement i :=
+    (covered.movement i).trans (first.2.2.2.2.2.1 i)
+  by_cases last : i = 2
+  · subst i
+    exact prior.trans (le_max_left _ _)
+  · change request.movement i ≤ (if i = 2 then max (initial.meanMovement 2)
+      (((firstMeanOrder n r+3:ℕ):ℝ≥0)*(initial.mean 0).coefficient) else initial.meanMovement i)
+    rw [if_neg last]
+    exact prior
 
 variable {M idx S F J : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
