@@ -79,7 +79,7 @@ theorem native_history_bound (degree N : ℕ) (v : Pos)
     apply paid.trans
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right upper
-        (measureReal_nonneg.trans hl)) ((norm_nonneg _).trans (ht a)))
+        (measureReal_nonneg.trans hl)) ((G.transport a).toContinuousLinearMap.opNorm_nonneg.trans (ht a)))
       (Real.exp_pos _).le) (Real.exp_pos _).le
   rw [same] at selected
   exact selected
