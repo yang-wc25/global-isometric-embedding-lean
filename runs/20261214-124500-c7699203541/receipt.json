@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49288440037",
+  "timestamp_utc": "2026-12-14T12:50:55Z",
+  "commit_sha": "afb6474814f254300c62b365c28c312fa1bc74dd",
+  "worker_session": "gh-actions-49288440037",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 429,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.PhysicalHistoryMean"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.windowed_error_jet",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.windowed_continuum",
+    "CriticalEmbedding.Endpoint.signed_tail_price",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.intensity_formula",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.history_positive",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.history_weight_nonnegative",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.history_mean_identity",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.physical_history_estimate"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/PhysicalHistoryMean.lean": {
+      "bytes": 8865,
+      "git_blob_sha": "230959a08423050954468d064d2274df35bfca4c"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 354.39,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.PhysicalHistoryMean",
+      "exit_code": 0,
+      "duration_sec": 348.33,
+      "output_bytes": 2789062
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.96,
+      "output_bytes": 13968
+    }
+  ]
+}
