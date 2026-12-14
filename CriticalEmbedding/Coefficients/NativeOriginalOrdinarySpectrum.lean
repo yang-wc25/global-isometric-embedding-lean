@@ -91,7 +91,7 @@ end OpeningTables
 time. Injectivity recovers their Riesz coordinates from the physical
 readings. Expansion in the elected basis then gives the actual sums. -/
 private theorem opening_axis_coordinates {J V Y H : Type*} [Fintype J]
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup Y] [Module ℝ Y]
+    [AddCommMonoid V] [Module ℝ V] [AddCommMonoid Y] [Module ℝ Y]
     (S : Submodule ℝ V) (base : Module.Basis J ℝ S)
     (vec : J → V) (same : ∀ i, (base i : V) = vec i)
     (R : V ≃ₗ[ℝ] Y) (read : V → H) (inj : Injective read)
@@ -271,6 +271,66 @@ local notation:max "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.withi
 
 local notation "Two" => (Fin 2 → ℝ)
 
+/-- The same two smooth multilinear tables read both the actual elected
+high rows and every pair of rows at an opened angular argument. -/
+private theorem MaterialKernelPatch.RawSignedProgram.ordinary_elected_tables
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hx : w.1∈P.rawSource) (j : G)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1)) :
+  let Y := Y_at w hx
+  let riesz := RieszAt w hx
+  let u := L.u j w
+  let v₀ := L.right j w
+  let vec (i : Fin 96) := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+    ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i))
+  let ref : Fin 96 → Y := fun i => riesz (vec i)
+  let pair := L.gaussianMatrices b P names normal basis w j
+  ∃ (X : Fin n → Cov →L[ℝ] Y →L[ℝ] ℝ) (V : Fin n → Cov →L[ℝ] Cov →L[ℝ] Y →L[ℝ] ℝ),
+    (∀ ν : Fin 2, openingReadTable X v₀ ref (Pi.single ν 1) = pair.1 ν ∧
+      openingReadTable (fun i => V i u) v₀ ref (Pi.single ν 1) = pair.2 ν) ∧
+    ∀ (ξ : Cov) (r : Fin 2 → Cov) (l : Fin 2 → Y),
+      let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) ξ r l
+      openingReadTable X r l = tab.1 ∧ openingReadTable (fun i => V i ξ) r l = tab.2 := by
+  classical
+  intro Y riesz u v₀ vec ref pair
+  let nat := Native w hx
+  let cot := Cot w hx
+  let k := μ w.1.2
+  obtain ⟨X,V,entries⟩ := P.opening_gaussian_entries b hf w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  have original (i : Fin 96) : (nat (riesz.symm (ref i))).val=
+      P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w i) := by
+    have held := P.nativeStressAtMark_eq_tensor b w.1.1 w.1.2 hx imm (vec i)
+    have restored := P.gaussianLeftTensor_eq_heldTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w i)
+    exact (congrArg (fun Q => (nat Q).val) (riesz.symm_apply_apply (vec i))).trans
+      (held.trans restored.symm)
+  have pairEq : pair=P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx u v₀ (L.left j w) := by
+    simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dif_pos hx,u,v₀]
+  refine ⟨X,V,?_,?_⟩
+  · intro ν
+    rw [pairEq]
+    constructor
+    · refine ordinary_table_basis X v₀ ref ν _ ?_
+      intro i t
+      exact (entries i u (v₀ ν) (ref t)).1.trans (congrArg
+        (fun Q => (basis w.1.2).coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 Q (cot (v₀ ν)))) (original t))
+    · refine ordinary_table_basis (fun i => V i u) v₀ ref ν _ ?_
+      intro i t
+      exact (entries i u (v₀ ν) (ref t)).2.trans (congrArg
+        (fun Q => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
+          (gaussianValueColumn (f := f) ord radius B k w.1.1) names (normal w.1.2)
+          (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) u (v₀ ν)) (basis w.1.2 i)) (original t))
+  · intro ξ r l tab
+    dsimp only [tab, MaterialKernelPatch.openedReadTables]
+    constructor
+    · refine ordinary_table_eq X r l _ ?_
+      intro ν i t
+      exact (entries i ξ (r ν) (l t)).1
+    · refine ordinary_table_eq (fun i => V i ξ) r l _ ?_
+      intro ν i t
+      exact (entries i ξ (r ν) (l t)).2
+
 private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
@@ -295,31 +355,12 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   let vec (i : Fin 96) := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
     ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i))
   let ref : Fin 96 → Y_at w hx := fun i => riesz (vec i)
-  obtain ⟨X,V,entries⟩ := P.opening_gaussian_entries b hf w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  obtain ⟨X,V,atBase,tableRead⟩ := L.ordinary_elected_tables w hx j hf names normal basis
   let T₀ := openingReadTable X v₀ ref
   let V₀ := openingReadTable (fun i => V i u) v₀ ref
   let pair := L.gaussianMatrices b P names normal basis w j
-  have original (i : Fin 96) : (nat (riesz.symm (ref i))).val=
-      P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w i) := by
-    have held := P.nativeStressAtMark_eq_tensor b w.1.1 w.1.2 hx imm (vec i)
-    have restored := P.gaussianLeftTensor_eq_heldTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w i)
-    exact (congrArg (fun Q => (nat Q).val) (riesz.symm_apply_apply (vec i))).trans
-      (held.trans restored.symm)
-  have pairEq : pair=P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx u v₀ (L.left j w) := by
-    simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dif_pos hx,u,v₀]
-  have basisRead (ν : Fin 2) : T₀ (Pi.single ν 1)=pair.1 ν ∧ V₀ (Pi.single ν 1)=pair.2 ν := by
-    rw [pairEq]
-    constructor
-    · refine ordinary_table_basis X v₀ ref ν _ ?_
-      intro i t
-      exact (entries i u (v₀ ν) (ref t)).1.trans (congrArg
-        (fun Q => (basis w.1.2).coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 Q (cot (v₀ ν)))) (original t))
-    · refine ordinary_table_basis (fun i => V i u) v₀ ref ν _ ?_
-      intro i t
-      exact (entries i u (v₀ ν) (ref t)).2.trans (congrArg
-        (fun Q => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
-          (gaussianValueColumn (f := f) ord radius B k w.1.1) names (normal w.1.2)
-          (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) u (v₀ ν)) (basis w.1.2 i)) (original t))
+  have basisRead (ν : Fin 2) : T₀ (Pi.single ν 1)=pair.1 ν ∧ V₀ (Pi.single ν 1)=pair.2 ν :=
+    atBase ν
   let e₂ : Fin 2 → Two := fun ν => Pi.single ν (1:ℝ)
   have high : (let T := columnsOfRealImag (T₀ (e₂ 0)) (T₀ (e₂ 1))
                 let A := columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1))
@@ -333,15 +374,8 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   let T (v : ℝ×ℝ) := openingReadTable X (r v) (l v)
   let Vel (v : ℝ×ℝ) := openingReadTable (fun i => V i (ξ v)) (r v) (l v)
   let rawTables (v : ℝ×ℝ) := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (ξ v) (r v) (l v)
-  have matrices (v : ℝ×ℝ) : T v=(rawTables v).1 ∧ Vel v=(rawTables v).2 := by
-    dsimp only [rawTables, MaterialKernelPatch.openedReadTables]
-    constructor
-    · refine ordinary_table_eq X (r v) (l v) _ ?_
-      intro ν i t
-      exact (entries i (ξ v) (r v ν) (l v t)).1
-    · refine ordinary_table_eq (fun i => V i (ξ v)) (r v) (l v) _ ?_
-      intro ν i t
-      exact (entries i (ξ v) (r v ν) (l v t)).2
+  have matrices (v : ℝ×ℝ) : T v=(rawTables v).1 ∧ Vel v=(rawTables v).2 :=
+    tableRead (ξ v) (r v) (l v)
   have axis := opening_axis_coordinates (leftAt (W_at w) (C_at w hx) u)
     base vec identified riesz nat nat.injective l a₀ c₀ c₁ centralL
   have cent (t : ℝ) : ξ (0,t)=u ∧ r (0,t)=v₀ ∧
