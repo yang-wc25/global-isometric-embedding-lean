@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49363451671",
+  "timestamp_utc": "2026-12-14T19:02:01Z",
+  "commit_sha": "70ae918417baafb605a75add071c4ae0f390337a",
+  "worker_session": "gh-actions-49363451671",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 382,
+    "removed": 210
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.PurchasedLetterResonance"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.purchased_letter_primary",
+    "CriticalEmbedding.Convergence.purchased_letter_input",
+    "CriticalEmbedding.Convergence.purchased_letter_divisor_one",
+    "CriticalEmbedding.Convergence.purchased_letter_divisor_neg",
+    "CriticalEmbedding.Convergence.purchased_letter_parent",
+    "CriticalEmbedding.Convergence.purchased_letter_resonance",
+    "CriticalEmbedding.Convergence.purchased_letter_mean",
+    "CriticalEmbedding.Convergence.purchased_letter_gram",
+    "CriticalEmbedding.Convergence.purchased_letter_ordered",
+    "CriticalEmbedding.Convergence.purchased_letter_folded_price",
+    "CriticalEmbedding.Convergence.purchased_letter_table",
+    "CriticalEmbedding.Convergence.purchased_letter_closed_jet",
+    "CriticalEmbedding.Convergence.purchased_letter_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/PurchasedLetterResonance.lean": {
+      "bytes": 20250,
+      "git_blob_sha": "6d242e5873fd3231bf2df9d86758d7d5df97f743"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 95.42,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.PurchasedLetterResonance",
+      "exit_code": 1,
+      "duration_sec": 93.25,
+      "output_bytes": 1042433
+    }
+  ]
+}
