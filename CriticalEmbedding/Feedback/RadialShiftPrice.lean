@@ -62,7 +62,7 @@ private theorem smaller_shift_price {b d gain C K R V : ℝ} {j : ℕ}
 /-- The common scale cancels before taking any absolute value. The
 origin may lie outside the observed set, so the centering constant is
 removed only after the first derivative. -/
-private theorem divided_smoothed_jet
+theorem divided_smoothed_jet
     (ag : BufferedScalarAtlas idx n M) (c : idx → Model) (s : Pos)
     (m : ℕ) {b μ : ℝ} (hb : 0 < b) (hμ : 0 < μ) (F W : M → Target)
     (hW : ContMDiff IM IY ∞ W) (demand : SymmetricTensorSection (I:=IM) (M:=M))
@@ -158,13 +158,17 @@ theorem exists_radial_shift_price (ag : BufferedScalarAtlas idx n M) :
     rw [Nat.succ_sub_one]
     by_cases early : j = 0
     · subst j
-      simpa only [Nat.zero_add,pow_zero,one_mul,norm_iteratedFDeriv_one] using third
+      rw [pow_zero,one_mul]
+      change ‖iteratedFDeriv ℝ 1 (ShapeResponse.rawHessian u) z‖ ≤ amount
+      rw [norm_iteratedFDeriv_one]
+      exact third
     rw [same]
     have real := high c s hs b hb hb₁ room W hW (j+2) (by omega) (by omega) i z hz
     rw [Nat.add_sub_cancel] at real
     exact smaller_shift_price hb hd.le hg hg₁ fit hc paid (norm_nonneg _) (norm_nonneg _)
       (by omega : 1 ≤ j) real
 
+#print axioms divided_smoothed_jet
 #print axioms exists_radial_shift_price
 
 end CriticalEmbedding.Convergence
