@@ -1,5 +1,7 @@
-import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
+import CriticalEmbedding.Installation.NativeJointFrameJets
+import CriticalEmbedding.Installation.UniformPolar
 import CriticalEmbedding.Convergence.Smoothing.AffineRowInverse
+import CriticalEmbedding.Convergence.Smoothing.MetricRowJetPrice
 
 /-! Uniform derivative prices for actual right inverses and normal projections. -/
 
@@ -18,14 +20,6 @@ open CriticalEmbedding.Installation.PolarGap CriticalEmbedding.Installation.Firs
 
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
-
-/-- The actual weighted right inverse and all its derivatives with respect
-to the entire shape operator at this point. -/
-def FullMetricRowJetPrice (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (order : ℕ) (price : ℝ)
-    (F : S₁→L[ℝ] N₁) : Prop :=
-  Surjective F ∧ Function.RightInverse (metricRowRightInverse metric F) F ∧
-  ‖metricRowRightInverse metric F‖≤price ∧
-  ∀ k≤order,‖iteratedFDeriv ℝ k (metricRowRightInverse metric : (S₁→L[ℝ] N₁)→N₁→L[ℝ] S₁) F‖≤price
 
 theorem norm_material_dilated_jet {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -224,7 +218,6 @@ theorem weighted_calibrated_row_of_measured_jet {X : Type*}
 
 #print axioms weighted_calibrated_row_of_measured_jet
 #print axioms weighted_affine_output_row
-#print axioms FullMetricRowJetPrice
 #print axioms norm_material_dilated_jet
 #print axioms bounded_material_dilated_jet
 #print axioms exists_weighted_frozen_projection_price

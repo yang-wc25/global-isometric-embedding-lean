@@ -10,9 +10,8 @@ set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
-open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open Set Function GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -21,7 +20,6 @@ section FrozenAffineFramePrice
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.PolarGap
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation.FirstJetClass GlobalEmbedding.NormalPolar
 
 /-- A fixed continuous linear read of a priced spatial field preserves
