@@ -34,8 +34,8 @@ def SamplingPrices.forOccupiedRooms (atlas : BufferedScalarAtlas idx n M)
     (win : MixedPriceGeometry atlas) (rim : MaterialPhaseCollar atlas win.window)
     (p : SamplingPrices Test) (tags : ℕ) :
     SamplingPrices Test :=
-  {p with multiplicity := max p.multiplicity
-    ((Fintype.card idx*2^n)*(rim.roomFactor*tags))}
+  { p with
+    multiplicity := max p.multiplicity ((Fintype.card idx*2^n)*(rim.roomFactor*tags)) }
 
 /-- Union of the real cell palettes at the physical point. This
 includes letters only present elsewhere in a room whose partition
@@ -85,7 +85,7 @@ theorem SamplingEntry.rooms_from_occupied
         exact Nat.cast_le.mpr Finset.card_biUnion_le
       _ ≤ ∑ _c ∈ cells, ((tags*(price r).nodes:ℕ):ℝ)*rad := Finset.sum_le_sum each
       _ = ((cells.card*(tags*(price r).nodes):ℕ):ℝ)*rad := by
-        rw [Finset.sum_const,nsmul_eq_mul,Nat.cast_mul,mul_assoc]
+        simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_mul,mul_assoc]
       _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr budget) nr
   obtain ⟨_,_,_,_,_,seed,_⟩ := entry
   have calibrated : count = samplingGridCountRate n ((price r).multiplicity*(price r).nodes)
