@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Convergence.Smoothing.FixedMomentParameterOrder
 import CriticalEmbedding.Convergence.Smoothing.PhysicalLatticeMass
 import CriticalEmbedding.Convergence.Smoothing.MixedDerivativeTransport
@@ -4220,15 +4221,6 @@ theorem OriginalCriticalPacketRows.unit_kernel
     exact eq
   · exact ⟨registeredUnitKernelHomeomorph co full (stressMetricCLM g x),fun _ => rfl,fun _ => rfl⟩
 
-/-- Riesz identification on the fixed Euclidean space of registered
-stress coordinates used by the finite-dimensional spectral reader. -/
-def registeredStressCoordinateMetric (n : ℕ) :
-    StressCoordinateModel n≃L[ℝ]StrongDual ℝ (StressCoordinateModel n) :=
-  (InnerProductSpace.toDual ℝ (StressCoordinateModel n)).toContinuousLinearEquiv
-
-theorem registeredStressCoordinateMetric_positive (n : ℕ) (v : StressCoordinateModel n) (nz : v≠0) :
-    0<registeredStressCoordinateMetric n v v :=
-  real_inner_self_pos.mpr nz
 
 /-- Forget the displayed matrices while retaining the finite signed rooms
 and the entire terminal purchase of this same rotation. -/

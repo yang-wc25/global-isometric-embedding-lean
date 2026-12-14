@@ -1,4 +1,7 @@
-import CriticalEmbedding.Feedback.SampledPrimaryReturn
+import CriticalEmbedding.Feedback.MaterialHaarRoom
+import CriticalEmbedding.Feedback.NormalPriceRows
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
+import CriticalEmbedding.Feedback.ChargedAtlasComparison
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -34,7 +37,7 @@ theorem registered_actual_projection_price_nonneg (n m : ℕ) (B I : ℝ) :
     (registeredStressCoordinateMetric n) (registeredStressCoordinateMetric_positive n) B I m).choose_spec.1
 
 variable {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
-  {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {yc : X}
+  {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {yc : CriticalEmbedding.E n}
 
 /-- Use the purchased spatial jets on the observation ball. In the
 registered stress coordinates the metric is the Euclidean Riesz map,
@@ -77,6 +80,8 @@ abbrev RegisteredActualProjectionPrices (site : Site) {stage : ℕ}
 
 #print axioms registered_actual_projection_price_nonneg
 #print axioms registered_actual_projection_price
+
+#print axioms RegisteredActualProjectionPrices
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
