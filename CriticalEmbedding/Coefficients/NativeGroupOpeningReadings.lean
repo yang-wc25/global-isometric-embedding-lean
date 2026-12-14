@@ -91,6 +91,30 @@ theorem physicalOpeningReadings_of_schur
     surNat squareRead diagonal square plane p u τ sign inPlane gauge positive
     normal r₀ inRight indR basis⟩
 
+/-- Select one node of the entire raw group before specializing the
+ambient spaces. The rank equality is transported by the given frame,
+and every coordinate of the ordered left basis is retained. -/
+private theorem physicalOpeningReadings_of_group
+    {I H : Type*} [AddCommGroup H] [Module ℝ H]
+    (frame : H ≃ₗ[ℝ] C.ker)
+    (values : I → X) (right : I → Fin 2 → X) (left : I → Fin 96 → C.ker)
+    (rows : (∀ Q v v', pencilAt W C v v' Q = polar (cot v) (cot v') (nat Q)) ∧
+      ∀ j, values j ∈ plane ∧ p (values j) = 1 ∧
+        0 < sign * squareRead (cot (values j)) (nat τ) ∧
+        finrank ℝ (rightAt W C (values j)) = 96 ∧
+        (∀ i, right j i ∈ rightAt W C (values j)) ∧
+        ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W C (values j)),
+          ∀ i, (basis i : C.ker) = left j i)
+    (surNat : Surjective nat)
+    (diagonal : ∀ t v, polar v v t = squareRead v t)
+    (j : I) (square₀ : finrank ℝ H = finrank ℝ X)
+    (indR : LinearIndependent ℝ (right j))
+    (normal : Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C (values j))) :
+    physicalOpeningReadings W C cot nat polar squareRead plane p (values j) τ sign (right j) (left j) :=
+  physicalOpeningReadings_of_schur W C cot nat polar squareRead plane p (values j) τ sign
+    (right j) (left j) rows.1 surNat diagonal (frame.finrank_eq.symm.trans square₀)
+    normal indR (rows.2 j)
+
 end PhysicalReadings
 
 private local instance compactAngle : CompactSpace Real.Angle := by
@@ -221,7 +245,7 @@ theorem MaterialKernelPatch.ordinary_pencil_read
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.markTensorEquiv intrinsicTerminalSchur
+  intrinsicTerminalSchur
 
 section Program
 
@@ -256,7 +280,7 @@ def MaterialKernelPatch.groupOpeningAt
   let τ' := e ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
   let K := NativeKer radius B (materialRawDecode (n := n) w.1.1) k
   let polar (v v' : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
-    packetPolarRow (n := n) (M := M) k.1 v v' t.val
+    HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v v'
   let sq (v : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
     originalSquare (I := IM) k.1 v t.val
   physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
@@ -273,31 +297,17 @@ theorem MaterialKernelPatch.groupOpeningAt_of_schur
     (normal : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (values j))) :
     MaterialKernelPatch.groupOpeningAt (b:=b) (P:=P) (q:=q) (a:=a) (ha:=ha) (imm:=imm)
       (sign:=sign) (plane:=plane) (pivot:=pivot) w hx (values j) (right j) (left j) := by
-  classical
-  let e := AtStress w hx
-  let nat := Native w hx
-  let cot := Cot w hx
-  let W' := W_at w
-  let C' := C_at w hx
-  let k := k₀ w
-  let u := values j
-  let τ' := e ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  let K := NativeKer radius B (materialRawDecode (n := n) w.1.1) k
-  let polar (v v' : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
-    packetPolarRow (n := n) (M := M) k.1 v v' t.val
-  let sq (v : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
-    originalSquare (I := IM) k.1 v t.val
-  have pair (T : C'.ker) (v v' : Cov) :
-      pencilAt W' C' v v' T = polar (cot v) (cot v') (nat T) :=
-    material.2.1 T v v'
-  have diagonal (t : K) (v : TangentSpace IM k.1 →L[ℝ] ℝ) : polar v v t = sq v t :=
-    HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v
-  have square : finrank ℝ C'.ker=finrank ℝ Cov := e.finrank_eq.symm.trans square₀
-  exact physicalOpeningReadings_of_schur (X := Cov) (E₀ := Fin (n-1) → ℝ)
-    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
-    W' C' cot nat polar sq plane pivot.read u τ' sign
-    (right j) (fun i => e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (left j i)))
-    pair nat.surjective diagonal square normal indR (material.2.2 j)
+  unfold MaterialKernelPatch.groupOpeningAt
+  intro k e nat cot W' C' τ' K polar sq
+  exact physicalOpeningReadings_of_group
+    (X:=Cov) (E₀:=Fin (n-1) → ℝ) (V:=TangentSpace IM k.1 →L[ℝ] ℝ)
+    (K:=↥K) (H:=↥(C₀).ker) (I:=G)
+    W' C' cot nat polar sq plane pivot.read τ' sign e values right
+    (fun g i => e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (left g i)))
+    material.2 nat.surjective
+    (fun t v => HeldPencil.bilinear_diagonal
+      (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v)
+    j square₀ indR normal
 
 end Program
 end MaterialPatchProofs
