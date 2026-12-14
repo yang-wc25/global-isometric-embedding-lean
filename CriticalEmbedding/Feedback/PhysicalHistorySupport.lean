@@ -73,7 +73,9 @@ theorem flight_window_one (c : X) (w : Pos) {x : X} (hx : x ∈ closedBall c (12
   apply (flightProfile n).one_of_mem_closedBall
   rw [Metric.mem_closedBall,dist_zero_right,siteOffset,norm_smul,Real.norm_eq_abs,
     abs_inv,abs_of_pos w.property,← div_eq_inv_mul]
-  exact (div_le_iff₀ w.property).mpr (by simpa only [dist_eq_norm] using Metric.mem_closedBall.mp hx)
+  change ‖x-c‖ / (w:ℝ) ≤ 12
+  rw [div_le_iff₀ w.property,← dist_eq_norm]
+  exact Metric.mem_closedBall.mp hx
 
 theorem flight_window_plateau (c : X) (w d : Pos) {ρ : ℝ} (pos : 0 < ρ)
     (flight : (d:ℝ)/ρ ≤ 4*(w:ℝ)) {z x : X} (hz : z ∈ closedBall c (4*(w:ℝ)))

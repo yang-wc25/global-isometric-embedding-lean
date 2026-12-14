@@ -121,6 +121,11 @@ variable {I P : Type*} [Fintype I] [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}
   {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
 
+@[reducible] private local instance planChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance planChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
 def historyNormalPlan
     (G : SpatialGaussianFamily A I)
     (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
@@ -175,9 +180,9 @@ def historyNormalPlan
     mask := mask
     smooth := reg
     supported := history_room_support center u mask subordinate outer
-    cut := history_room_mask (D:=«D») mask cut agree smooth jet width
+    cut := history_room_mask («D»:=«D») mask cut agree smooth jet width
     paid := G.history_normal_jets pol T C degree (J+1) w d v data hb hc raw
-      (history_room_target (D:=«D») seen read price) }
+      (history_room_target («D»:=«D») seen read price) }
 
 #print axioms historyNormalPlan
 
