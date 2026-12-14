@@ -10,6 +10,7 @@ import CriticalEmbedding.Feedback.ActualMirror
 import CriticalEmbedding.Feedback.ActualDensityTests
 import CriticalEmbedding.Feedback.ActualUnionPalette
 import CriticalEmbedding.Feedback.ActualPrimaryCover
+import CriticalEmbedding.Feedback.ActualPrimaryPalette
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -844,8 +845,17 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                               ∃ coverR : MixedPrimaryCover observed elected,
                                 coverR.source = source ∧ coverR.countRate = cover.countRate ∧
                                 coverR.loss = cover.loss ∧
-                                ∀ s, (observed.chart (source s)).symm '' coverR.body s =
+                                (∀ s, (observed.chart (source s)).symm '' coverR.body s =
                                   tsupport (F s) ∪ tsupport (H s)) ∧
+                                ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
+                                  (two : 1 ≤ i.val → V.hasLetterOrder 2)
+                                  (three : 2 ≤ i.val → Z.hasLetterOrder 3),
+                                let Gnew := RegisteredGridSpectrum.on_rooms observed elected V Z i
+                                  coverR.hasLetterOrder two three origin part inside
+                                (1 ≤ i.val → V.carriedByRooms window (fun c => elected.occupiedLetters (room c))) →
+                                (2 ≤ i.val → Z.carriedByRooms window
+                                  (fun c => elected.occupiedLetters (room c) ∪ V.occupiedLetters (room c))) →
+                                RegisteredGridSpectrum.roomPaletteBound site phase wave Gnew coverR) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -992,8 +1002,13 @@ theorem RegisteredRadialData.renewed_hermite_grid
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
   let primaryCap (k : ℕ) : Pos :=
     registeredActualPrimaryCap (parAt k) (Fintype.card (↥data.indices)) (slots k) d power dimensionPos
+  let paletteBox := 4*registeredAtlasMeshPrice atlas geometry
+  let paletteCap (k : ℕ) : Pos :=
+    registeredActualPaletteCap (parAt k) (Fintype.card (↥data.indices)) (slots k)
+      paletteBox d power dimensionPos
   let pairedCap (k : ℕ) : Pos :=
-    ⟨min (liveCap k:ℝ) (primaryCap k:ℝ),lt_min (liveCap k).property (primaryCap k).property⟩
+    ⟨min (liveCap k:ℝ) (min (primaryCap k:ℝ) (paletteCap k:ℝ)),
+      lt_min (liveCap k).property (lt_min (primaryCap k).property (paletteCap k).property)⟩
   let earlyCap (k : ℕ) (B I s j z : ℝ) : Pos :=
     ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (pairedCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
       lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (pairedCap k).property) (registeredTrialThreshold k).property)⟩
@@ -1042,9 +1057,10 @@ theorem RegisteredRadialData.renewed_hermite_grid
   have bought := jointCap.trans (min_le_left _ _)
   have cheap : h ≤ (registeredTrialThreshold k:ℝ) := entered.trans (jointCap.trans (min_le_right _ _))
   have quarter : ceiling stage ≤ 1/4 := bought.trans (min_le_left _ _)
-  have prepaid : h ≤ min (liveCap k:ℝ) (primaryCap k:ℝ) :=
+  have prepaid : h ≤ min (liveCap k:ℝ) (min (primaryCap k:ℝ) (paletteCap k:ℝ)) :=
     entered.trans (bought.trans (min_le_right _ _))
-  obtain ⟨enteredUnion,enteredPrimary⟩ := le_min_iff.mp prepaid
+  obtain ⟨enteredUnion,bothPrimary⟩ := le_min_iff.mp prepaid
+  obtain ⟨enteredPrimary,enteredPalette⟩ := le_min_iff.mp bothPrimary
   have spec₁ := quoteProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have purchased := revisitProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have revisitPaid := purchased.2 h state.positive both.2
@@ -1058,6 +1074,10 @@ theorem RegisteredRadialData.renewed_hermite_grid
   have enteredHere : site.amplitude ≤
       (registeredActualPrimaryCap par (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos:ℝ) :=
     enteredPrimary
+  have enteredPaletteHere : site.amplitude ≤
+      (registeredActualPaletteCap par (Fintype.card (↥data.indices)) (slots stage)
+        (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩) d power dimensionPos:ℝ) :=
+    enteredPalette
   obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
     ⟨vMean,uMean,receipts⟩,motion,actualGrids,targets⟩ := fields phase wave
   refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
@@ -1387,6 +1407,14 @@ theorem RegisteredRadialData.renewed_hermite_grid
       change t/4/2 = 16*(t/128)
       ring
     have funded := price.2.2.1
+    have fourCount := E₀.registered_actual_four_count R order (p stage) count₀ (slots stage) scalar
+      par band site.small step rfl v ((roots x band).trans narrow) bumps site.smallScale
+      (fun i => counts i.val) (fun i => (mass i.val).1) quote.«λ» value rp
+      (fun i => (mass i.val).2.1) (bands order x band) atoms prim F masked u
+      (weight:=weightL) (K:=Ksupport) hα (fun i => rightSupport i.val)
+      (fun i z hz => floorSupport (own i.val) z ((receipts i.val).2.2.1 hz))
+      (fun _ _ => le_rfl) dimensionPos rfl funded scale (fun i => (widths i.val).ge)
+      rfl chart data.charted covering (Cut:=↥cuts) (phase:=phase₁) (wave:=wave₁) G origins idx masks
     intro Used live visitOrder visitBill receipt centre jac strength₁
     have orderedCharge : RegisteredFineRevisitPaid visitIds order₁ par quote.«λ» value
         (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
@@ -1560,16 +1588,44 @@ theorem RegisteredRadialData.renewed_hermite_grid
       have measured : ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
           ((slots stage):ℝ)*(B*8*(cost.primaryCount.coefficient:ℝ)*site.amplitude^(-((n:ℝ)*2*par.β))) := by
         rw [rateEq]
-        exact (withCount gain upper).2 x
+        exact (withCount gain upper).2.1 x
       exact measured.trans (registered_actual_primary_absorb par
         (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos
         cost.primaryCount.coefficient site.positive enteredHere)
     let coverR := registeredActualPrimaryCover observed elected source
       (fun s => CenteredGaussianMenu.sourceInterior site (source s)) rfl
       (fun s => (rows₁ s).1) cover.countRate cover.loss counted
-    refine ⟨coverR,rfl,rfl,rfl,?_⟩
-    exact registered_actual_primary_body_image observed elected source
-      (fun s => CenteredGaussianMenu.sourceInterior site (source s)) (fun s => (rows₁ s).1)
+    refine ⟨coverR,rfl,rfl,rfl,?_,?_⟩
+    · exact registered_actual_primary_body_image observed elected source
+        (fun s => CenteredGaussianMenu.sourceInterior site (source s)) (fun s => (rows₁ s).1)
+    intro V Z i two three Gnew second third
+    have spec := RegisteredGridSpectrum.on_rooms_spec observed elected V Z i
+      coverR.hasLetterOrder two three origin part inside
+    have sourceEq (t) : Gnew.palette t = occupiedFeedbackPalette elected V Z i (cellRoom t) :=
+      (spec.2.2 t).2
+    refine RegisteredGridSpectrum.roomPaletteBound_of_supports site phase₁ wave₁ Gnew coverR
+      cellRoom window window second third (fun t _ ht => sourceEq t ▸ ht) ?_
+    intro z Bx
+    let A := returnSourceRegion cellRoom window (returnSourceRegion cellRoom window Bx)
+    let factor := registeredActualPaletteFactor n (Fintype.card (↥data.indices))
+      (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩)
+    have lifted : ((elected.occupiedModes A).card:ℝ) ≤
+        ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ)*((slots stage):ℝ) := by
+      exact_mod_cast (withCount gain upper).2.2 A
+    change ((elected.occupiedModes A).card:ℝ) ≤
+      (cover.countRate:ℝ)*site.amplitude^(-(cover.loss:ℝ))
+    refine lifted.trans ?_
+    rw [amount,loss]
+    have spatial : ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ) ≤
+        (factor:ℝ)*(((tags*slots stage:ℕ):ℝ)*9^n)*site.amplitude^(-((n:ℝ)*2*par.β)) :=
+      fourCount z
+    have measured : ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ)*((slots stage):ℝ) ≤
+        ((slots stage):ℝ)*((factor:ℝ)*(cost.primaryCount.coefficient:ℝ)*site.amplitude^(-((n:ℝ)*2*par.β))) := by
+      rw [rateEq]
+      exact (mul_le_mul_of_nonneg_right spatial (Nat.cast_nonneg _)).trans_eq (mul_comm _ _)
+    exact measured.trans (registered_actual_palette_absorb par (Fintype.card (↥data.indices))
+      (slots stage) (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩)
+      d power dimensionPos cost.primaryCount.coefficient site.positive enteredPaletteHere)
 
 #print axioms RegisteredRadialData.renewed_hermite_grid
 
