@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianCompactPrices
 import CriticalEmbedding.Coefficients.NativeGaussianParameterJets
 import CriticalEmbedding.Coefficients.NativeGaussianPriceFloors
 import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
@@ -120,15 +121,16 @@ open scoped Matrix.Norms.Elementwise
 
 local notation "Gamma" => Fin (n/(17*96))
 
-variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))}
+variable {ha : (q,a)∈P.rawSource}
   {imm : ∀ y,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f y)} {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)}
-  {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker} {sign : ℝ} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : CubicWitnessPivot (CriticalEmbedding.E n →L[ℝ] ℝ) ℝ}
-  {F : RegularSignedGroupFamily (X:=CriticalEmbedding.E n →L[ℝ] ℝ) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
+variable {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker} {sign : ℝ} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : CubicWitnessPivot (CriticalEmbedding.E n →L[ℝ] ℝ) ℝ}
+variable {F : RegularSignedGroupFamily (X:=CriticalEmbedding.E n →L[ℝ] ℝ) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
       (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm) onto τ sign plane
     (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
-  (prog : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ) (sign:=sign)
+variable (prog : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ) (sign:=sign)
     (plane:=plane) (pivot:=pivot) F)
-  {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+variable {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
   (basis : (x : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f (μ x).1.1)
   (coords : (x : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))) → Module.Basis (Fin n) ℝ (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) (μ x).1.1))
 
@@ -140,92 +142,22 @@ attribute [local irreducible] MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.nativeStressAtMark MaterialKernelPatch.physicalWeakReading
   MaterialKernelPatch.RawSignedProgram.floorAt
 
-/-- The original signed and span floors survive a genuine chart pullback,
-with the derivative price for that very pullback, on its full compact core. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (order : ℕ) (ψ : X→Z) (K V : Set X) (compact : IsCompact K) (opened : IsOpen V) (within : K⊆V)
-    (smooth : ContDiffOn ℝ ∞ ψ V) (maps : MapsTo ψ V prog.region) :
-    ∃ κ price : ℝ,0<κ ∧ 0<price ∧
-      (∀ x∈K,∃ hx : (ψ x).1∈P.rawSource,prog.floorAt (ψ x) hx κ) ∧
-      (∀ i k,k≤order → ∀ x∈K,
-        ‖iteratedFDeriv ℝ k (prog.gaussianProduct names basis coords i ∘ ψ) x‖≤price) ∧
-      (∀ k,k≤order → ∀ x∈K,‖iteratedFDeriv ℝ k
-        (P.continuedGaussianTarget b q a ha imm names basis coords prog.u prog.right prog.left ∘ ψ) x‖≤price) := by
-  have compactImage : IsCompact (ψ '' K) := compact.image_of_continuousOn (smooth.continuousOn.mono within)
-  have imageWithin : ψ '' K⊆prog.region := by
-    rintro _ ⟨x,hx,rfl⟩
-    exact maps (within hx)
-  obtain ⟨κ,hκ,low⟩ := prog.compact_floors width spray hf hflag hsite (ψ '' K) compactImage imageWithin
-  obtain ⟨price,hp,entries,target⟩ := prog.compact_gaussian_pullback_jets names basis coords width spray hf hflag
-    hsite hinner hsol gonto order ψ K V compact opened within smooth maps
-  exact ⟨κ,price,hκ,hp,fun x hx => low (ψ x) ⟨x,hx,rfl⟩,entries,target⟩
+/-- Select the physical floor and one entire derivative budget independently,
+before the order to be used in the installation is supplied. -/
+private theorem fix_gaussian_floor {Low : ℝ → Prop} {High : ℕ → ℝ → Prop}
+    (lower : ∃ κ : ℝ, 0 < κ ∧ Low κ)
+    (upper : ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k)) :
+    ∃ κ : ℝ, 0 < κ ∧ Low κ ∧
+      ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k) := by
+  obtain ⟨κ,hκ,low⟩ := lower
+  exact ⟨κ,hκ,low,upper⟩
 
-local notation "Spatial" => (ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
-
-/-- The fixed-parameter derivative prices and all four floors hold together
-for the original compact raw family and marked core, with the same program. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_prices_and_floors
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (order : ℕ) (A : Set Parameter) (K : Set Spatial) (compactA : IsCompact A) (compactK : IsCompact K)
-    (within : ∀ p∈A,∀ x∈K,((p,x.1),x.2)∈prog.region) :
-    ∃ κ price : ℝ,0<κ ∧ 0<price ∧
-      (∀ p∈A,∀ x∈K,∃ hx : (p,x.1)∈P.rawSource,prog.floorAt ((p,x.1),x.2) hx κ) ∧
-      (∀ i k,k≤order → ∀ p∈A,∀ x∈K,
-        ‖iteratedFDeriv ℝ k (fun y : Spatial => prog.gaussianProduct names basis coords i ((p,y.1),y.2)) x‖≤price) ∧
-      (∀ k,k≤order → ∀ p∈A,∀ x∈K,‖iteratedFDeriv ℝ k
-        (fun y : Spatial => P.continuedGaussianTarget b q a ha imm names basis coords
-          prog.u prog.right prog.left ((p,y.1),y.2)) x‖≤price) := by
-  let repack (v : Parameter×Spatial) : Z := ((v.1,v.2.1),v.2.2)
-  have smooth : ContDiff ℝ ∞ repack := (contDiff_fst.prodMk contDiff_snd.fst).prodMk contDiff_snd.snd
-  have compact : IsCompact (repack '' (A×ˢK)) := (compactA.prod compactK).image smooth.continuous
-  have contained : repack '' (A×ˢK)⊆prog.region := by
-    rintro _ ⟨v,hv,rfl⟩
-    exact within v.1 hv.1 v.2 hv.2
-  obtain ⟨κ,hκ,low⟩ := prog.compact_floors width spray hf hflag hsite (repack '' (A×ˢK)) compact contained
-  obtain ⟨price,hp,entries,target⟩ := prog.compact_gaussian_fixed_parameter_jets names basis coords width spray hf
-    hflag hsite hinner hsol gonto order A K compactA compactK within
-  exact ⟨κ,price,hκ,hp,fun p hpA x hx => low ((p,x.1),x.2) ⟨(p,x),⟨hpA,hx⟩,rfl⟩,entries,target⟩
-
-/-- The cost through order k includes the prices at each order from zero
-to k. This permits later restrictions in order without changing the core. -/
-private theorem monotone_gaussian_prices {Q : ℕ → ℝ → Prop}
-    (buy : ∀ k,∃ c>0,Q k c) (increase : ∀ k c d,c≤d → Q k c → Q k d) :
-    ∃ price : ℕ → ℝ,Monotone price ∧ (∀ k,0<price k) ∧ ∀ k,Q k (price k) := by
-  classical
-  choose c pos paid using buy
-  let price (k : ℕ) := ∑ i ∈ Finset.range (k+1),c i
-  have le (k : ℕ) : c k≤price k :=
-    Finset.single_le_sum (f:=c) (fun i _ => (pos i).le) (Finset.mem_range.mpr (Nat.lt_succ_self k))
-  refine ⟨price,?_,fun k => (pos k).trans_le (le k),fun k => increase k _ _ (le k) (paid k)⟩
-  intro k l h
-  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.succ_le_succ h))
-    (fun i _ _ => (pos i).le)
-
-/-- One nondecreasing sequence bounds the actual products and target on K
-with the appointed frames, without a regularity assumption on those frames. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_jet_prices
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (K : Set Z) (compact : IsCompact K) (within : K⊆prog.region) :
-    ∃ price : ℕ → ℝ,Monotone price ∧ (∀ k,0<price k) ∧
-      ∀ k,prog.gaussianJetBounds names basis coords k K (price k) := by
-  apply monotone_gaussian_prices (Q:=fun k => prog.gaussianJetBounds names basis coords k K)
-  · intro k
-    exact prog.compact_gaussian_jets names basis coords width spray hf hflag hsite hinner
-      hsol gonto k K compact within
-  · intro k c d le paid
-    exact MaterialKernelPatch.RawSignedProgram.gaussianJetBounds.mono prog names basis coords
-      (order:=k) (K:=K) le paid
+private theorem fixed_gaussian_order {Low : ℝ → Prop} {High : ℕ → ℝ → Prop} (order : ℕ)
+    (paid : ∃ κ : ℝ, 0 < κ ∧ Low κ ∧
+      ∃ price : ℕ → ℝ, Monotone price ∧ (∀ k, 0 < price k) ∧ ∀ k, High k (price k)) :
+    ∃ κ price : ℝ, 0 < κ ∧ 0 < price ∧ High order price ∧ Low κ := by
+  obtain ⟨κ,hκ,low,price,_,hp,high⟩ := paid
+  exact ⟨κ,price order,hκ,hp order,high order,low⟩
 
 /-- These are the four numerical bounds, the original stress energy and
 the full physical weak reading at a common positive threshold on K. -/
@@ -259,11 +191,11 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds_al
     ∃ κ>0,prog.originalGaussianFloor (g:=g) K κ ∧
       ∃ price : ℕ → ℝ,Monotone price ∧ (∀ k,0<price k) ∧
         ∀ k,prog.gaussianJetBounds names basis coords k K (price k) := by
-  obtain ⟨κ,hκ,low⟩ := prog.compact_original_group_norms (g:=g) width spray hf hflag hsite hinner hsol K compact within
-  refine ⟨κ,hκ,?_,?_⟩
-  · exact low
-  · exact prog.compact_gaussian_jet_prices names basis coords width spray hf hflag hsite hinner
-      hsol gonto K compact within
+  have low := prog.compact_original_group_norms (g:=g) width spray hf hflag hsite hinner hsol K compact within
+  have high := prog.compact_gaussian_jet_prices names basis coords width spray hf hflag hsite hinner
+    hsol gonto K compact within
+  exact fix_gaussian_floor (Low:=prog.originalGaussianFloor (g:=g) K)
+    (High:=fun k => prog.gaussianJetBounds names basis coords k K) low high
 
 /-- The complete physical price book keeps the prescribed-metric stress
 norm, the original normal-dual norm, all four numerical floors, and the
@@ -292,15 +224,13 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
             let weak := fun i : Gamma×Fin 2 => P.physicalWeakReading b w.1.1 s hs imm onto'
               (prog.u i.1 w) ⟨_,right i.1 i.2⟩
             ∀ t : Gamma×Fin 2 → ℝ,‖t‖=1 → κ≤‖(∑ i,t i • weak i).toContinuousLinearMap‖ := by
-  obtain ⟨κ,hκ,low,price,_,hp,high⟩ := prog.compact_original_gaussian_bounds_all_orders
+  have paid := prog.compact_original_gaussian_bounds_all_orders
     (g:=g) names basis coords width spray hf hflag hsite hinner hsol gonto K compact within
-  exact ⟨κ,price order,hκ,hp order,high order,low⟩
+  exact fixed_gaussian_order (Low:=prog.originalGaussianFloor (g:=g) K)
+    (High:=fun k => prog.gaussianJetBounds names basis coords k K) order paid
 
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_jet_prices
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds_all_orders
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_prices_and_floors
 
 end MaterialPatchProofs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
