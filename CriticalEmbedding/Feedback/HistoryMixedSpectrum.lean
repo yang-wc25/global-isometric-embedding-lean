@@ -12,6 +12,8 @@ open Set Function Metric Manifold GlobalEmbedding.Offline GlobalEmbedding.Paper
 open scoped BigOperators Classical ContDiff Topology NNReal
 namespace CriticalEmbedding.Feedback.PhysicalBand
 open Convergence Convergence.Smoothing Installation Endpoint Correction.IntegerCarriers
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype L] [DecidableEq L] [CompactSpace M] [T2Space M]
