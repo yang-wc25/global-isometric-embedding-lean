@@ -36,6 +36,11 @@ variable {n k p h : ℕ} {M A S F : Type*} [TopologicalSpace M] [T2Space M] [Com
 local notation "X" => CriticalEmbedding.E n
 local notation "Q" => CriticalEmbedding.E h
 
+private theorem history_self_distance {V : Type*} [NormedAddCommGroup V]
+    (x : V) {u : ℝ} (hu : 0 ≤ u) : ‖x - x‖ ≤ u := by
+  rw [sub_self,norm_zero]
+  exact hu
+
 theorem ReferenceOutputRoom.SamplingTemplate.history_template_frames
     (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ marks r)
     (windows : T.QuadraticWindows) (pivots : T.ShapePivotRadius (2*r)) (cell : T.centers)
@@ -54,11 +59,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.history_template_frames
   obtain ⟨_,_,_,_,_,raw,rad,contains,_⟩ := (windows cell).1
   have bounded : ∀ b ∈ orbit, ‖b‖ ≤ rad + ‖raw.2.1‖ := by
     rintro _ ⟨z,hz,rfl⟩
-    have sameJet {V : Type*} [NormedAddCommGroup V] (x : V) : ‖x - x‖ ≤ r := by
-      rw [sub_self,norm_zero]
-      exact T.positive.le
     have hit : (z.val,(C z.val,J z.val)) ∈ closedBall raw rad :=
-      contains ⟨z,hz,by simp [T.positive.le],by simp [C,T.positive.le],sameJet (J z.val)⟩
+      contains ⟨z,hz,by simp [T.positive.le],by simp [C,T.positive.le],history_self_distance (J z.val) T.positive.le⟩
     have close := mem_closedBall.mp hit
     change max (dist z.val raw.1)
       (max (dist (C z.val) raw.2.1) (dist (J z.val) raw.2.2)) ≤ rad at close
