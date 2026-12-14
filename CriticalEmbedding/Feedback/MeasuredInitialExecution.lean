@@ -117,17 +117,18 @@ theorem first_execution_of_installed_rows
       sys.Reached packets start 1 q ∧ sys.Reached records start 1 q := by
   intro cap start sys packets records
   let paid := firstAdvanceBudget ag blocks budget guard hg
-  have live := firstAdvanceBudget_positive ag blocks budget valid guard hg
-  have entry : (h:ℝ) ≤ cap 0 :=
-    installed.trans (installedQuarticAmplitude_spec ag blocks paid live guard hg).2.2
+  have initialGate : (h:ℝ) ≤ physicalUniformThreshold ag blocks.block cap guard hg 0 :=
+    installed.trans (min_le_right _ _)
+  have entry : (h:ℝ) ≤ cap 0 := initialGate.trans (min_le_left _ _)
   have grow : (blocks.block 0).grade ≤ (blocks.block 1).grade := by
     rw [(prices 0).1,(prices 1).1]
     exact physicalOutputGrade_mono 0
   have initial := standard_first_of_installed_rows (hs:=hs) (blocks:=blocks)
     smooth ((s:ℝ)*μ) h small (grow.trans high) rows
   have low : ‖start.low ag c s‖ < guard := by
-    rw [show start.low ag c s = 0 from PhysicalIterationState.first_low ag c s _ _ _,norm_zero]
-    exact hg
+    rw [show start.low ag c s = 0 from PhysicalIterationState.first_low ag c s _ _ _]
+    exact ((dist_zero_left (0 : ag.JetSpace c s 0 3
+      (CriticalEmbedding.E (criticalDim n)))).symm.trans (dist_self _)).trans_lt hg
   obtain ⟨parts,weight⟩ :=
     first_components_of_installed_demand (budget:=paid) (hg:=hg) (hs:=hs) (g:=g)
       cut prices smooth hμ hμ₁ h small entry (β 0) positive fine windows (blocks.block 1).grade
