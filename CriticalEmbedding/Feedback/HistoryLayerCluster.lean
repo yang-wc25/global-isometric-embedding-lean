@@ -143,7 +143,9 @@ theorem history_layer_cluster (par:PhysicalFeedbackParameters n stage)
       _ = (((weight*(ordinary/reserve):ℝ≥0):ℝ)*h^(par.η-par.β)+
           ((weight*(mixed/reserve^2):ℝ≥0):ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β))*
           (1+(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β)))) := by
-        dsimp only [p,weight]; push_cast; ring
+        simp only [p,NNReal.coe_mul,NNReal.coe_div,NNReal.coe_pow,
+          show (weight:ℝ) = Real.exp 1 from rfl]
+        ring
       _ ≤ 1/4 := entered
   apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
