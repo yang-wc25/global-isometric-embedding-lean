@@ -129,9 +129,9 @@ theorem RegisteredHermiteBudget.radial_visit_gate
   intro h t hp small enter lo hi y vals speed
   have yp : 0 < y := Real.rpow_pos_of_pos hp t
   have one : y ≤ 1 := Real.rpow_le_one hp.le small (zero_le_one.trans lo)
-  have save : |K|*h^((1:ℝ)/80) ≤ 1 := by
+  have save : (abs K)*h^((1:ℝ)/80) ≤ 1 := by
     simpa only [one_mul,mul_one,pow_one,mul_comm] using
-      cut.2.2 h 1 hp enter one_pos le_rfl 1 le_rfl |K| (abs_nonneg _) le_rfl
+      cut.2.2 h 1 hp enter one_pos le_rfl 1 le_rfl (abs K) (abs_nonneg _) le_rfl
   have loss : y^(-(1:ℝ)/160) ≤ h^(-(1:ℝ)/80) := by
     dsimp only [y]
     rw [← Real.rpow_mul hp.le]
@@ -151,10 +151,10 @@ theorem RegisteredHermiteBudget.radial_visit_gate
     _ = K*y^(-P.η + -(4*C*(P.β+P.η))) := by rw [mul_assoc,Real.rpow_add yp]
     _ ≤ K*y^(-(1:ℝ)/160) := mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow_of_exponent_ge yp one (by linarith only [count])) amount
-    _ ≤ |K|*h^(-(1:ℝ)/80) := mul_le_mul (le_abs_self _) loss
+    _ ≤ (abs K)*h^(-(1:ℝ)/80) := mul_le_mul (le_abs_self _) loss
       (Real.rpow_nonneg yp.le _) (abs_nonneg _)
-    _ = |K|*h^((1:ℝ)/80)*h^(-(1:ℝ)/40) := by
-      rw [mul_assoc,← Real.rpow_add hp,
+    _ = (abs K)*h^((1:ℝ)/80)*h^(-(1:ℝ)/40) := by
+      rw [mul_assoc (abs K) _ (h^(-(1:ℝ)/40)),← Real.rpow_add hp,
         show (1:ℝ)/80 + -(1:ℝ)/40 = -(1:ℝ)/80 by norm_num]
     _ ≤ _ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) save
 

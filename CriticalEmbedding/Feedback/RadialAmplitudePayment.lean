@@ -42,7 +42,7 @@ theorem radial_scalar_overlap {I : Type*} (A : Finset I)
     (nonnegative : ∀ i ∈ A, 0 ≤ fee i)
     (scaled : ∀ i ∈ A, |amplitude i| ≤ radius)
     (bought : ∀ i ∈ A, count*fee i ≤ price) :
-    (∑ i ∈ A, |amplitude i|*fee i) ≤ radius*price := by
+    (∑ i ∈ A, |amplitude i| * fee i) ≤ radius*price := by
   by_cases positive : 0 < count
   · have each (i) (hi : i ∈ A) : fee i ≤ price/count :=
       (le_div_iff₀ positive).mpr (by simpa only [mul_comm] using bought i hi)
@@ -73,7 +73,7 @@ theorem radial_weighted_projection {I V : Type*} [NormedAddCommGroup V] [NormedS
   calc
     _ ≤ δ^k * ∑ i ∈ A, ‖amplitude i • jet i‖ :=
       mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg dn k)
-    _ = ∑ i ∈ A, |amplitude i|*(δ^k*‖jet i‖) := by
+    _ = ∑ i ∈ A, |amplitude i| * (δ^k*‖jet i‖) := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _

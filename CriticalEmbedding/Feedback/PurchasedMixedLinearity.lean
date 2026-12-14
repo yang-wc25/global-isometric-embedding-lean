@@ -37,6 +37,20 @@ private theorem purchased_inverse_add {A B : Type*}
   rw [Function.rightInverse_invFun bij.surjective,map_add,
     Function.rightInverse_invFun bij.surjective,Function.rightInverse_invFun bij.surjective]
 
+private theorem purchased_covector_read_add {K : Type*}
+    [NormedAddCommGroup K] [NormedSpace ℝ K] (inc : K →L[ℝ] S)
+    (mixed : StrongDual ℝ X →L[ℝ] StrongDual ℝ K) (bij : Function.Bijective mixed)
+    (d : ℝ) (U V₀ W : StrongDual ℝ S) (eq : W = U + V₀) :
+    let solve := fun P : StrongDual ℝ S => Function.invFun mixed (P.comp inc)
+    let sharp := (InnerProductSpace.toDual ℝ X).symm
+    sharp (d • solve W) = sharp (d • solve U) + sharp (d • solve V₀) := by
+  intro solve sharp
+  have add : solve W = solve U + solve V₀ := by
+    dsimp only [solve]
+    rw [eq,ContinuousLinearMap.add_comp]
+    exact purchased_inverse_add mixed bij (U.comp inc) (V₀.comp inc)
+  rw [add,smul_add,map_add]
+
 private theorem purchased_covectors_add (geo : IntegerWordGeometry S n q)
     (A B T : Rows) {z : X} (bij : Function.Bijective (geo.mixed z))
     (left : T.1 z = A.1 z + B.1 z) (right : T.2 z = A.2 z + B.2 z) :
@@ -44,20 +58,10 @@ private theorem purchased_covectors_add (geo : IntegerWordGeometry S n q)
     (cov T).1 z = (cov A).1 z + (cov B).1 z ∧
       (cov T).2 z = (cov A).2 z + (cov B).2 z := by
   intro cov
-  let solve := fun U : StrongDual ℝ S =>
-    Function.invFun (geo.mixed z) (U.comp (geo.shape z).ker.subtypeL)
-  have add (U V₀ : StrongDual ℝ S) : solve (U+V₀) = solve U+solve V₀ := by
-    have comp : (U+V₀).comp (geo.shape z).ker.subtypeL =
-        U.comp (geo.shape z).ker.subtypeL + V₀.comp (geo.shape z).ker.subtypeL := by
-      ext v
-      rfl
-    unfold solve
-    rw [comp,purchased_inverse_add _ bij]
-  let sharp := (InnerProductSpace.toDual ℝ X).symm
-  have result (d : ℝ) (U V₀ W : StrongDual ℝ S) (eq : W = U + V₀) :
-      sharp (d • solve W) = sharp (d • solve U)+sharp (d • solve V₀) := by
-    rw [eq,add,smul_add,map_add]
-  exact ⟨result _ _ _ _ right,result _ _ _ _ left⟩
+  exact ⟨purchased_covector_read_add (geo.shape z).ker.subtypeL (geo.mixed z) bij
+      (1/2) (A.2 z) (B.2 z) (T.2 z) right,
+    purchased_covector_read_add (geo.shape z).ker.subtypeL (geo.mixed z) bij
+      (-1/2) (A.1 z) (B.1 z) (T.1 z) left⟩
 
 private theorem purchased_feedback_add (j : S ≃ₗ[ℝ] SymmetricSquare X) (w : ℝ)
     (G : X → Y) (U V₀ W : X → X) {z : X} (germ : W =ᶠ[𝓝 z] U + V₀)

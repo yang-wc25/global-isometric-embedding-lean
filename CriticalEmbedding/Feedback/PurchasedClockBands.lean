@@ -82,10 +82,10 @@ theorem purchased_visit_sum (par : PhysicalFeedbackParameters n stage)
     let unit := registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial
     let base := ∑ i, solution i*unit i.val
     let bill := purchasedVisitBill par fee solution initial amplitude d₂
-    (∑ i ∈ I, |mag|*(overlap*(velocity*(bill i/(d₂:ℝ)^3)))) ≤
-      |mag|*overlap*velocity*base*amplitude^α := by
+    (∑ i ∈ I, |mag| * (overlap*(velocity*(bill i/(d₂:ℝ)^3)))) ≤
+      |mag| * overlap*velocity*base*amplitude^α := by
   intro unit base bill
-  let A := |mag|*overlap*velocity
+  let A := |mag| * overlap*velocity
   have an : 0 ≤ A := mul_nonneg (mul_nonneg (abs_nonneg _) no) nv
   have nn (i : Fin (L₀+1)) : 0 ≤ solution i*unit i.val :=
     mul_nonneg (ns i) (registered_fine_prefix fee nf amplitude par.η
@@ -158,7 +158,7 @@ theorem OriginalSpatialSiteRoom.RegisteredActualVisitSlot.purchased_bands
     let d₂ := registeredPrimaryWidth w
     let unit := registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial
     let base := ∑ i, solution i*unit i.val
-    let cost := fun m => |mag|*overlap*
+    let cost := fun m => |mag| * overlap*
       registeredActualVisitPrice tensor h m cG G₀ positionPrice freq Bβ B₁ invoice*base
     ∃ layer : ℕ → X → RegisteredClockPair n,
       (∀ t : ℕ, ∀ z ∈ (site.chart o).target,
@@ -183,7 +183,7 @@ theorem OriginalSpatialSiteRoom.RegisteredActualVisitSlot.purchased_bands
   intro I m p α order fit radius rp v hv O op target far
   let velocity := registeredActualVisitPrice tensor h m cG G₀ positionPrice freq Bβ B₁ invoice
   let bill := purchasedVisitBill par fee solution initial site.amplitude d₂
-  let charge := fun i => |mag|*(overlap*(velocity*(bill i/(d₂:ℝ)^3)))
+  let charge := fun i => |mag| * (overlap*(velocity*(bill i/(d₂:ℝ)^3)))
   have nv : 0 ≤ velocity := by
     dsimp only [velocity,registeredActualVisitPrice]
     exact mul_nonneg (by positivity) (abs_nonneg _)
@@ -219,7 +219,7 @@ theorem OriginalSpatialSiteRoom.RegisteredActualVisitSlot.purchased_cubic_bands
       (∀ i, 0 ≤ fee i) → (∀ i, 0 ≤ solution i) → 0 ≤ initial →
     let unit := registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial
     let base := ∑ i, solution i*unit i.val
-    let cost := fun k => |mag|*overlap*
+    let cost := fun k => |mag| * overlap*
       registeredActualVisitPrice tensor h k cG G₀ positionPrice freq Bβ B₁ invoice*base
     R.RegisteredActualVisitSlot c w (2*depth+1) visit
       (purchasedVisitBill par fee solution initial site.amplitude d₂)
