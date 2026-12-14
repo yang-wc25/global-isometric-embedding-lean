@@ -44,6 +44,17 @@ private abbrev purchaseReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSp
 
 attribute [local instance 2400] purchaseReaderNorm
 
+private abbrev purchaseShapeAdd (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] :
+    AddCommMonoid (StrongDual ℝ V × ChartForm V × ChartForm V × W × W) := by
+  letI : AddCommMonoid (StrongDual ℝ V) :=
+    inferInstanceAs (AddCommMonoid (V →L[ℝ] ℝ))
+  letI : AddCommMonoid (ChartForm V) :=
+    inferInstanceAs (AddCommMonoid (V →L[ℝ] StrongDual ℝ V))
+  infer_instance
+
+attribute [local instance 2500] purchaseShapeAdd
+
 namespace SpatialGaussianFamily
 
 theorem flight_moment_price_nonneg (n count q : ℕ) (rate : ℝ)
@@ -284,7 +295,7 @@ theorem purchased_local_history (G : SpatialGaussianFamily A I)
   have nn (j : Fin degree) : 0 ≤ fee j := mul_nonneg hr
     (history_purchase_fee_nonneg tensor degree N count rate joint R mass initial floor hc hm hi _)
   have headPaid (z : O) b j : |G.signedPart pol T C 0 z b j| ≤ head := by
-    simpa only [stress] using G.signed_head_response pol T geo reader base C z b j
+    simpa only [head,historyHeadPrice,stress] using G.signed_head_response pol T geo reader base C z b j
   have tail := G.signed_tail_response pol T C geo reader
     (fun j : Fin (degree+1) => H j.val) (fun j z => same j.val z)
     (fun j => price j.val) (fun j => jets j.val (by omega))
