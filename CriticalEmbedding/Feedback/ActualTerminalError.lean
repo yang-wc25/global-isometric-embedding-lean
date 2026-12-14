@@ -55,12 +55,32 @@ private theorem terminal_chart_jet {J : ℕ} {width : Pos} {O : Set X} (op : IsO
   exact weighted_bilinear_jet_norm_le atPoint width.property nn
     (fun u v => (slots u v).budget.2.2 k hk z hz)
 
-private theorem terminal_product_norm (j : S ≃ₗ[ℝ] SymmetricSquare X) (u v : X) :
-    ‖j.symm (symmetricSquareProduct X u v)‖ ≤ ‖normalMeanStressReader j‖*‖u‖*‖v‖ := by
-  let t := j.symm (symmetricSquareProduct X u v)
-  let R := normalMeanStressReader j
+section Reader
+
+private abbrev terminalFormSemi (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂:=RingHom.id ℝ) (E:=V) (F:=StrongDual ℝ V)
+
+private abbrev terminalFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂:=RingHom.id ℝ) (𝕜':=ℝ) (E:=V) (F:=StrongDual ℝ V)
+
+attribute [local instance 2400] terminalFormSemi terminalFormSpace
+
+private abbrev terminalReaderNorm (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] :
+    Norm (StrongDual ℝ W →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂:=RingHom.id ℝ) (E:=StrongDual ℝ W) (F:=V →L[ℝ] V →L[ℝ] ℝ)
+
+attribute [local instance 2500] terminalReaderNorm
+
+private theorem terminal_product_norm {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (R : StrongDual ℝ W →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ) (u v : V)
+    (t : W) (same : ∀ f : StrongDual ℝ W, R f u v = f t) :
+    ‖t‖ ≤ ‖R‖*‖u‖*‖v‖ := by
   obtain ⟨f,hf,eval⟩ := exists_dual_vector'' ℝ t
-  have value : R f u v = ‖t‖ := eval
+  have value : R f u v = ‖t‖ := (same f).trans eval
   calc
     ‖t‖ = ‖R f u v‖ := by rw [value,norm_norm]
     _ ≤ ‖R‖*‖u‖*‖v‖ := (R f).le_of_opNorm₂_le_of_le (R.unit_le_opNorm f hf) le_rfl le_rfl
@@ -72,7 +92,21 @@ def registeredTerminalReaderPrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (price :
 
 theorem registered_terminal_reader_nonneg (j : S ≃ₗ[ℝ] SymmetricSquare X)
     {price : ℝ} (pn : 0 ≤ price) : 0 ≤ registeredTerminalReaderPrice j price :=
-  mul_nonneg (mul_nonneg (norm_nonneg _) pn) (norm_nonneg _)
+  mul_nonneg (mul_nonneg (norm_nonneg Complex.reCLM) pn)
+    (ContinuousLinearMap.opNorm_nonneg (normalMeanStressReader j))
+
+private theorem terminal_slot_price (j : S ≃ₗ[ℝ] SymmetricSquare X) (u v : X)
+    {price E : ℝ} (pn : 0 ≤ price) (en : 0 ≤ E) :
+    ‖Complex.reCLM‖*(price*E*‖j.symm (symmetricSquareProduct X u v)‖) ≤
+      registeredTerminalReaderPrice j price*E*‖u‖*‖v‖ := by
+  have bound := terminal_product_norm (normalMeanStressReader j) u v
+    (j.symm (symmetricSquareProduct X u v)) (fun _ => rfl)
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    bound (mul_nonneg pn en)) (norm_nonneg Complex.reCLM)).trans_eq
+  unfold registeredTerminalReaderPrice
+  ring
+
+end Reader
 
 /-- Read the real strain of the actual first field minus the oscillating
 folded row. The same chart tensor supplies the lower-order component
@@ -107,12 +141,7 @@ theorem registered_terminal_real_strain
         err z u v := by rfl
   have nn : 0 ≤ total := mul_nonneg (registered_terminal_reader_nonneg j pn) en
   have slots (u v : X) : ForcingJet J width O O (fun z => err z u v) (total*‖u‖*‖v‖) := by
-    let s := j.symm (symmetricSquareProduct X u v)
-    have le : ‖Complex.reCLM‖*(price*E*‖s‖) ≤ total*‖u‖*‖v‖ := by
-      apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-        (terminal_product_norm j u v) (mul_nonneg pn en)) (norm_nonneg Complex.reCLM)).trans_eq
-      unfold total registeredTerminalReaderPrice
-      ring
+    have le := terminal_slot_price j u v pn en
     have realPart := ForcingJet.linear op Subset.rfl Complex.reCLM (receipt u v)
     refine ForcingJet.congr op Subset.rfl (realPart.increase le) ?_
     intro z _
