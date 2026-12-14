@@ -1,6 +1,7 @@
 import CriticalEmbedding.Foundations.Target
 import CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linarith
 
@@ -24,6 +25,21 @@ open Convergence.Smoothing Continuation
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private local instance (priority := 2300) radialDualNorm {d : ℕ} :
+    NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2300) radialDualSpace {d : ℕ} :
+    NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] ℝ) := inferInstance
+
+private local instance (priority := 2300) radialFormNorm {d : ℕ} :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E d)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2300) radialFormSpace {d : ℕ} :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E d)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] ℝ))
+
 /-- Common real and imaginary ground-amplitude change under a positive
 radial dilation. The fourth root comes from the determinant of the
 actual imaginary Hessian in the Gaussian mass. -/
@@ -34,7 +50,8 @@ theorem radialGroundGain_pos (n:ℕ) {α:ℝ} (pos:0<α) : 0<radialGroundGain n 
 
 theorem radialGroundGain_smooth (n:ℕ) : ContDiffOn ℝ ∞ (radialGroundGain n) (Ioi 0) := by
   exact (((contDiffOn_id.pow n).sqrt (fun x hx=>(pow_pos hx n).ne')).sqrt
-    (fun x hx=>(Real.sqrt_pos.mpr (pow_pos hx n)).ne')).div contDiffOn_id (fun _ hx=>hx.ne')
+    (fun x hx=>(Real.sqrt_pos.mpr (pow_pos hx n)).ne')).div contDiffOn_id
+      (fun x hx => (show (0:ℝ) < x from hx).ne')
 
 /-- The square of the product of the radial factor and either ground
 gain is the square root of the determinant scaling. This includes
@@ -81,6 +98,7 @@ theorem radialGaussianParameters_compact_price (n J:ℕ) (r value:ℝ) :
     ∃price>0,∀α∈Icc 1 (1+r),∀q:RadialGaussianTuple n,‖q‖≤value→∀l≤J,
       ‖iteratedFDeriv ℝ l (fun p:ℝ×RadialGaussianTuple n=>radialGaussianParameters n p.1 p.2)
         (α,q)‖≤price := by
+  letI : ProperSpace (RadialGaussianTuple n) := FiniteDimensional.proper ℝ _
   let K:=Icc 1 (1+r) ×ˢ Metric.closedBall (0:RadialGaussianTuple n) value
   let Ω:=(Ioi 0: Set ℝ) ×ˢ (univ:Set (RadialGaussianTuple n))
   have inside : K⊆Ω := fun _ h=>⟨zero_lt_one.trans_le h.1.1,mem_univ _⟩
@@ -88,7 +106,7 @@ theorem radialGaussianParameters_compact_price (n J:ℕ) (r value:ℝ) :
     (fun _:Unit=>(fun p:ℝ×RadialGaussianTuple n=>radialGaussianParameters n p.1 p.2)) (fun _=>K) (fun _=>Ω)
     (fun _=>isCompact_Icc.prod (isCompact_closedBall _ _)) (fun _=>isOpen_Ioi.prod isOpen_univ)
     (fun _=>inside) (fun _=>(radialGaussianParameters_smooth n).of_le (by simp))
-  exact ⟨price,pos,fun α ha q hq l hl=>bound () l hl (α,q) ⟨ha,by simpa using hq⟩⟩
+  exact ⟨price,pos,fun α ha q hq l hl=>bound () l hl (α,q) ⟨ha,by rw [Metric.mem_closedBall, dist_zero_right]; exact hq⟩⟩
 
 variable {n : ℕ}
 
@@ -106,7 +124,6 @@ theorem radialGaussianParameters_norm_le {r α value:ℝ} (rpos:0≤r)
     have sq:=Real.sq_sqrt (zero_le_one.trans hc)
     have root:=Real.sqrt_nonneg c
     nlinarith only [sq,root,hc,sq_nonneg (Real.sqrt c-1)]
-  have valueNonneg := (norm_nonneg v).trans upper
   have maxGround : radialGroundGain n α≤a^n := by
     unfold radialGroundGain
     apply (div_le_iff₀ hα).mpr

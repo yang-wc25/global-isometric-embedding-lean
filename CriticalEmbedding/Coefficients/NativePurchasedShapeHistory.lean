@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeOriginalHaarMass
 import CriticalEmbedding.Coefficients.NativeMaterialTensorPullback
 import CriticalEmbedding.Coefficients.NativeOriginalAngularQuadrature
 import CriticalEmbedding.Coefficients.NativeMaskedMaterialSlots
@@ -5,6 +6,7 @@ import CriticalEmbedding.Coefficients.NativeFixedMomentAngularRemainder
 import CriticalEmbedding.Coefficients.NativeQuantitativePhysicalBumps
 import CriticalEmbedding.Coefficients.NativeSquaredMaterialPartition
 import CriticalEmbedding.Coefficients.NativeWeightedMaterialJets
+import CriticalEmbedding.Coefficients.NativeWeightedJetPair
 import CriticalEmbedding.Coefficients.NativeActiveMaterialPartition
 import CriticalEmbedding.Coefficients.NativeKernelGraphBounds
 import CriticalEmbedding.Coefficients.NativeMaterialPackingBounds
@@ -109,7 +111,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -4455,7 +4457,7 @@ variable {Fibre W X : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ F
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 local notation "MaterialTotal" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x)
-local notation "MaterialTotalModel" => IM.prod 𝓘(ℝ,SymmetricSquare Model)
+local notation "MaterialTotalModel" => ModelWithCorners.prod IM 𝓘(ℝ,SymmetricSquare Model)
 
 /-- The total-space lift of material chart coordinates, using the original
 bundle trivialization and the chosen material tensor coordinates. -/
@@ -4515,7 +4517,7 @@ private theorem localMaterialEnergy_smooth (b₀ : Basis (Fin n) ℝ Model) (c :
   have foot : ContMDiffOn 𝓘(ℝ,Model×Fibre) IM ∞ (fun p => (carrier p).proj) Ω :=
     fun p hp => (Bundle.contMDiffWithinAt_totalSpace.mp (lift p hp)).1
   have metric := (contMDiff_stressMetricCLM g).comp_contMDiffOn foot
-  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (IM.prod 𝓘(ℝ,ℝ)) ∞
+  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (ModelWithCorners.prod IM 𝓘(ℝ,ℝ)) ∞
       (fun p => TotalSpace.mk' ℝ (E:=fun _ : M => ℝ) (carrier p).proj
         (stressMetricCLM g (carrier p).proj (carrier p).snd (carrier p).snd)) Ω :=
     metric.clm_bundle_apply₂ lift lift
@@ -4622,30 +4624,6 @@ end LocalActualKernel
 section WeightedMaterialHost
 
 open CriticalEmbedding.Convergence.Smoothing
-
-/-- The product norm keeps the larger of the two actual spatial prices. -/
-theorem weighted_jet_pair {X₀ Y₀ Z₀ : Type*}
-    [NormedAddCommGroup X₀] [NormedSpace ℝ X₀]
-    [NormedAddCommGroup Y₀] [NormedSpace ℝ Y₀]
-    [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀]
-    (left : X₀→Y₀) (right : X₀→Z₀) {Ω B : Set X₀}
-    (opened : IsOpen Ω) (smoothLeft : ContDiffOn ℝ ∞ left Ω)
-    (smoothRight : ContDiffOn ℝ ∞ right Ω) (inside : B⊆Ω)
-    (v : {s:ℝ // 0<s}) (J : ℕ) {R S : ℝ}
-    (leftPrice : WeightedJetBound J v B left R)
-    (rightPrice : WeightedJetBound J v B right S) :
-    WeightedJetBound J v B (fun z => (left z,right z)) (max R S) := by
-  refine ⟨leftPrice.1.trans (le_max_left _ _),?_⟩
-  intro k hk x hx
-  have hl := smoothLeft.contDiffAt (opened.mem_nhds (inside hx))
-  have hr := smoothRight.contDiffAt (opened.mem_nhds (inside hx))
-  rw [iteratedFDeriv_prodMk hl hr (by simp : (k:ℕ∞ω)≤∞),
-    ContinuousMultilinearMap.opNorm_prod]
-  rcases le_total ‖iteratedFDeriv ℝ k left x‖ ‖iteratedFDeriv ℝ k right x‖ with h | h
-  · rw [max_eq_right h]
-    exact (rightPrice.2 k hk x hx).trans (le_max_right _ _)
-  · rw [max_eq_left h]
-    exact (leftPrice.2 k hk x hx).trans (le_max_left _ _)
 
 /-- A purchased stem is constant in the material coordinate; its only
 nonzero contribution to the full host price is its value. -/
@@ -5148,18 +5126,6 @@ def frozen_purchased_angular_field (positive : ∀ w : Fibre,w≠0 → 0<metric 
   have samples := works.2.2.2.2.2.2.2.2.2.2.2.1
   exact native_ground_sample_metric N.stress (N.row p.1) (N.onto p.1 hp.1) metric (N.metric p.1)
     positive (N.positive p.1 hp.1) basis _ _ _ _ _ (samples (inc p) hp.2).1
-
-/-- The compact restriction retains the original positive Haar mass. -/
-private theorem original_body_mass {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z] (ν : Measure Z)
-    [ν.IsAddHaarMeasure] (L : Set Z) (hc : IsCompact L) (pos : 0 < ν L) :
-    0 < compactMaterialHaar L ν univ := by
-  have same := congrArg (fun m : Measure Z => m univ) (compactMaterialHaar_spec L ν hc).2
-  have mass : compactMaterialHaar L ν univ = ν L := by
-    simpa [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,
-      Measure.restrict_apply MeasurableSet.univ] using same
-  exact mass.symm ▸ pos
-
 
 include hy opened smooth works in
 /-- Integrate both true polarizations over the original compact Haar

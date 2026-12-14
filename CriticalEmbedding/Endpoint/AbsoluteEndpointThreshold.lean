@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
 import CriticalEmbedding.Coefficients.NativeGaussianInstalledBlocks
 import CriticalEmbedding.Endpoint.ComplexOrdinaryDimension
 import CriticalEmbedding.Endpoint.FeedbackSourceEndpoint
@@ -8,6 +9,7 @@ import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Coefficients.NativeInstalledEndpointData
 import CriticalEmbedding.Endpoint.NativeInstalledReferencePrice
+import CriticalEmbedding.Coefficients.NativePrepaidFeedbackSeries
 import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Reference.H2Approximation
@@ -73,7 +75,7 @@ theorem absoluteEndpoint_finiteEmbeddingEntrance {n : ℕ} (hn : absoluteEndpoin
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (g : Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
     ∃ (R : E (criticalDim n) →L[ℝ] E (2*n+1)) (cb db κ : ℝ), 0 < cb ∧ 0 < db ∧ 0 < κ ∧
-      ∀ {ι : Type v} [Fintype ι] (A : BufferedScalarAtlas ι n M) (μ h : ℝ), 0 < μ → 0 < h →
+      ∀ {«ι» : Type v} [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M) (μ h : ℝ), 0 < μ → 0 < h →
       ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
         IsClosedEmbedding F ∧
         (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) ∧
@@ -124,7 +126,7 @@ theorem absoluteEndpoint_finiteEmbeddingEntrance {n : ℕ} (hn : absoluteEndpoin
     · exact (g₂.pos x v hv).le
   refine ⟨R,δ*cb,δ*db,δ^2*κ,mul_pos hδ margins.1,mul_pos hδ margins.2.1,
     mul_pos (sq_pos_of_pos hδ) hκ,?_⟩
-  intro ι _ A μ h hμ hh
+  intro «ι» _ A μ h hμ hh
   obtain ⟨B,hB,price⟩ := exists_initial_physical_metric_price A g
   let η := h / B^2
   have hη : 0 < η := div_pos hh (sq_pos_of_pos hB)
@@ -179,14 +181,14 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (g : Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
     ∃ (R : E (criticalDim n) →L[ℝ] E (2*n+1)) (cb db : ℝ), 0 < cb ∧ 0 < db ∧
-      ∀ {ι : Type v} [Fintype ι] (A : BufferedScalarAtlas ι n M) (μ h : ℝ), 0 < μ → 0 < h →
+      ∀ {«ι» : Type v} [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M) (μ h : ℝ), 0 < μ → 0 < h →
       ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
         (∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h) ∧
         Draft.heightMargins (R ∘ F) (fun x y ↦ (riemannianEDist 𝓘(ℝ,E n) x y).toReal) cb db := by
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨R,cb,db,κ,hcb,hdb,hκ,select⟩ := absoluteEndpoint_finiteEmbeddingEntrance.{u,v} hn g
   refine ⟨R,cb,db,hcb,hdb,?_⟩
-  intro ι _ A μ h hμ hh
+  intro «ι» _ A μ h hμ hh
   obtain ⟨F,hF,_,_,_,residual,height⟩ := select A μ h hμ hh
   exact ⟨F,hF,residual,height⟩
 
@@ -195,8 +197,8 @@ entrance map. At every sufficiently small scale the actual packet solves
 on that map produce the fixed-scale quartic series realizing the metric. -/
 theorem absoluteEndpoint_fixedScale_of_packets {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
     {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
-    (g : Draft.Metric n M) (A : BufferedScalarAtlas ι n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
+    (g : Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ reserve : ℝ, 0 < reserve ∧ ∀ comparison velocity : ℕ → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
       QuarticBlockPrices B comparison velocity ∧ ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve →
       ∀ (analytic β : ℕ → ℝ) (positive : ∀ r, 0 < analytic r), (∀ r, 0 ≤ β r) →
@@ -206,7 +208,7 @@ theorem absoluteEndpoint_fixedScale_of_packets {n : ℕ} (hn : absoluteEndpointT
         let seed := installedQuarticAmplitude_spec A B analytic positive ρ hρ
         ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
           ∀ upper : ℝ, 0 < upper → ∃ δ : ℝ, 0 < δ ∧ δ ≤ upper ∧ δ ≤ 1 ∧
-            ∀ (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ δ → ∀ (c : ι → E n) (hs : (s : ℝ) ≤ 1),
+            ∀ (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ δ → ∀ (c : «ι» → E n) (hs : (s : ℝ) ≤ 1),
               QuarticReturnAvailable A c s hs B.block g F ((s : ℝ)*μ) β cap ρ →
               FixedScaleQuarticResult A B.block g F c s hs μ β cap ρ h seed.1 seed.2.1 := by
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -234,8 +236,8 @@ are requested on reachable prefixes; no component decomposition is recovered
 from those prices. The initial Gram floor is fixed before every block fee. -/
 theorem absoluteEndpoint_recordedEntrance {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
     {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
-    (g : Draft.Metric n M) (A : BufferedScalarAtlas ι n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
+    (g : Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ reserve κ : ℝ, 0 < reserve ∧ 0 < κ ∧ ∀ K fee : ℕ → Fin 4 → ℝ≥0,
       ∃ B : PhysicalTransferBlocks A,
         QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
@@ -252,7 +254,7 @@ theorem absoluteEndpoint_recordedEntrance {n : ℕ} (hn : absoluteEndpointThresh
               (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) ∧
               (∀ x v, κ * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ,E n)) F x v v) ∧
               ∀ upper : ℝ, 0 < upper → ∃ δ : ℝ, 0 < δ ∧ δ ≤ upper ∧ δ ≤ 1 ∧
-                ∀ (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ δ → ∀ (c : ι → E n) (hs : (s : ℝ) ≤ 1),
+                ∀ (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ δ → ∀ (c : «ι» → E n) (hs : (s : ℝ) ≤ 1),
                   ReachablePricedQuarticWeights A c s hs B.block g F ((s : ℝ)*μ) K fee β cap ρ
                     (PhysicalIterationState.first h seed.1 seed.2.1) →
                   RecordedWeightResult A c s hs B.block g F K fee β cap ρ μ h seed.1 seed.2.1 := by
@@ -280,8 +282,8 @@ installed metric start. The finite installation witness and the initial
 block entrance come from that start at the chosen chart centers. -/
 theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
     {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
-    {g : Draft.Metric n M} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
+    {g : Draft.Metric n M} {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {height₀ : M → E ((n-2)*(n-1)/2)} {cb db reserve ρ : ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
     (evaluator : WaveformPricedEvaluator A B g g (criticalHeightReadout n h₇) (cb/2) (db/2) reserve K fee)
     (hρ : 0 < ρ) (within : ρ ≤ reserve) (analytic β : ℕ → ℝ) (positive : ∀ r, 0 < analytic r)
@@ -292,7 +294,7 @@ theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
     let h := installedQuarticAmplitude A B analytic ρ hρ
     let seed := installedQuarticAmplitude_spec A B analytic positive ρ hρ
     ∃ I : FiniteInstallationTo g height₀ (criticalHeightReadout n h₇) F (cb/2) (db/4),
-      2 ≤ I.K ∧ ∀ c : ι → E n, ∃ narrow : (e : ℝ) ≤ 1,
+      2 ≤ I.K ∧ ∀ c : «ι» → E n, ∃ narrow : (e : ℝ) ≤ 1,
         ReachablePricedQuarticWeights A c e narrow B.block g F ((e : ℝ)*μ) K fee β
           (finiteExitCap A B analytic ρ hρ) ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
         RecordedWeightResult A c e narrow B.block g F K fee β
@@ -422,7 +424,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 
-open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 
 local notation "Q" => ((n-2)*(n-1)/2)
@@ -445,7 +447,7 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
-local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "physicalGraphₜ" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation:max "Th" t:arg => Tread B spray q t
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
@@ -484,17 +486,17 @@ variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
   (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
 
 local notation "ψ" => originalPaidCopyWeight core copies
-local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
-local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
-local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
-local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
-  (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+local notation "pre" => historyMap (n := n) innerData paid physicalGraphₜ width α pulseWidth αp (bCount+1)
+local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 
@@ -541,64 +543,22 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continu
           g Fout αt c terminalWidth narrow K fee analytic (fun r ↦ (sampling r).β) hα guard hg L₀ α₀ := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro hd
-  let h := installedQuarticAmplitude atlas blocks analytic guard hg
-  let spec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
-  let depth := nativeGridFeedbackDepth n
-  have rowBound := Endpoint.nativeInstalledReferencePrice_spec g atlas
-  let F := Fout
-  obtain ⟨smooth,_,margin,⟨install,length⟩,entrances⟩ := data.embedded_start hd
+  have installed := data.embedded_start hd
+  obtain ⟨install,length⟩ := installed.2.2.2.1
   refine ⟨install,length,?_⟩
   intro c
   obtain ⟨narrow,refinement⟩ := data.feedback.2 c
-  refine ⟨narrow,?_⟩
-  let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
-  let j := max 1 (max requestedJ (need+1))
-  let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
-  have extra : allQuarticOrders blocks depth 0+1 ≤ G :=
-    ticket.1.preordered_feedback_grade requestedJ
-  have hessian : FeedbackReferenceTables atlas c terminalWidth F h (blocks.block 0).ε
-      (allQuarticOrders blocks depth 0) :=
-    Endpoint.native_feedback_hessian_of_position atlas c terminalWidth F smooth spec.2.1.le
-      (blocks.block 0).ε_pos.le extra (data.feedback.1 c)
-  have prepared : FeedbackPricedSourcePreparation atlas blocks (allQuarticOrders blocks depth) g F αt
-      c terminalWidth narrow K fee analytic (fun r ↦ (sampling r).β) hα guard hg L₀ α₀ := by
-    obtain ⟨budget,under,atZero,same,reference,order⟩ :=
-      refinement.at_quartic_order ((Nat.le_succ _).trans extra)
-    have reader : EndpointCorrectionOrderReader atlas blocks (allQuarticOrders blocks depth)
-        c terminalWidth narrow g F αt L₀ α₀ h budget guard hg := order
-    obtain ⟨_,_,entered,elliptic,_⟩ := entrances c
-    have covers : max 1 (blocks.block 1).grade ≤ G :=
-      max_le ((Nat.succ_le_succ (Nat.zero_le j)).trans (le_max_left _ _))
-        ((le_max_right (blocks.block 0).grade _).trans
-          ((le_max_right 2 _).trans (le_max_right (j+1) _)))
-    have measured := rowBound.2 F smooth elliptic.relative blocks.block c terminalWidth G covers
-      (data.feedback.1 c) h spec.1.le spec.2.1.le
-    refine ⟨budget,Endpoint.nativeInstalledReferencePrice g atlas,under,atZero,same,
-      zero_le_one.trans rowBound.1,reference,measured,reader,?_⟩
-    intro weights
-    have entered' : BlockEntrance (PhysicalIterationStandard atlas c terminalWidth narrow blocks.block g F
-        ((terminalWidth : ℝ)*αt)) PhysicalIterationState.amplitude (PhysicalIterationState.low atlas c terminalWidth)
-        0 (finiteExitCap atlas blocks budget guard hg) guard 0 (PhysicalIterationState.first h spec.1 spec.2.1) := by
-      refine ⟨entered.1,entered.2.1,entered.2.2.1,?_,entered.2.2.2.2⟩
-      rw [finiteExitCap_congr_at atlas blocks budget analytic guard hg 0 atZero]
-      exact entered.2.2.2.1
-    have use := ((exists_uniform_waveform_priced_evaluator g g atlas hA).choose_spec.2
-      (criticalHeightReadout n h₇) (half_pos hcb) (half_pos hdb)).choose_spec.2.2.2
-      K fee blocks ticket.1.prices (fun r c' e he i y hy ↦
-        (ticket.2 r c' e he i y hy).lower_grade (by unfold quarticFeedbackOrder; omega))
-    have recorded := use guard hg within budget (fun r ↦ (sampling r).β) (fun r ↦ (under r).1)
-      (fun r ↦ (sampling r).beta_pos.le) (fun r ↦ (sampling r).fine_width) F smooth c terminalWidth narrow
-      αt hμ hμ₁ h spec.1 spec.2.1 entered' margin weights
-    obtain ⟨H,W,prices,moves,witness⟩ := RecordedWeightResult.packetSeries atlas c terminalWidth narrow
-      blocks.block g F recorded
-    refine ⟨H,W,?_,moves,witness⟩
-    intro r
-    exact ⟨reader.on_run (β:=fun r ↦ (sampling r).β) (hp:=spec.1) (hsmall:=spec.2.1) H r,
-      reference.full_on_weight_run (hs:=narrow) (g:=g) (σ:=(terminalWidth : ℝ)*αt)
-        (β:=fun r ↦ (sampling r).β) (hp:=spec.1) (hsmall:=spec.2.1) measured H r,prices r⟩
-  exact uniformFeedbackPricedContinuation_of_preparation prepared hessian
+  obtain ⟨budget,under,atZero,same,nonnegative,reference,measured,reader,hessian,run⟩ :=
+    refinement.prepaid_native_series (K:=K) (fee:=fee) (h₇:=h₇)
+      (finer:=analytic) (finePos:=hα) (height:=fun x ↦ s • height x)
+      hα hA hcb hdb within ticket.1.prices ticket.2
+      (ticket.1.preordered_feedback_grade requestedJ) hμ hμ₁ installed le_rfl (data.feedback.1 c)
+  exact ⟨narrow,budget,Endpoint.nativeInstalledReferencePrice g atlas,under,atZero,same,nonnegative,
+    reference,measured,reader,hessian,
+    run (fun r ↦ (sampling r).β) (fun r ↦ (sampling r).beta_pos.le)
+      (fun r ↦ (sampling r).fine_width)⟩
 
-local notation "NativePricedExitAt" saved:arg slopePos:arg slopeBound:arg outcome:arg =>
+local notation:max "NativePricedExitAt" saved:arg slopePos:arg slopeBound:arg outcome:arg =>
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     dist = (fun x y : M ↦ (riemannianEDist IM x y).toReal) →
     let h := installedQuarticAmplitude atlas blocks analytic guard hg
@@ -793,7 +753,7 @@ abbrev _root_.CriticalEmbedding.Endpoint.NativePricedComponentRun
   Endpoint.NativePricedComponentRunWith ag g h7 heightMap chord gap L₀ α₀ guard hg labels velocity errorFee
     sampling (fun _ _ _ run ↦ run)
 
-local notation "GroupedNativeComponentExitBy" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg buy:arg =>
+local notation:max "GroupedNativeComponentExitBy" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg buy:arg =>
     ∃ (Tg : NativeCompactMarkAtlas (inventory).atlas n lowerₚ upperₚ)
       (ag : BufferedScalarAtlas Tg.ids n M) (unitCut : ∀ i y, |ag.cutoff i y| ≤ 1),
     ∃ (L₀ α₀ guard : ℝ) (hg : 0 < guard), 0 < L₀ ∧ 0 < α₀ ∧
@@ -802,22 +762,22 @@ local notation "GroupedNativeComponentExitBy" inventory:arg dimBound:arg protect
     buy (fun (K fee : ℕ → Fin 4 → ℝ≥0) (schedule : (r : ℕ) → PhysicalFeedbackParameters n r) ↦
       Endpoint.NativePricedComponentRun ag g dimBound protectedHeight chord gap L₀ α₀ guard hg κ K fee schedule)
 
-local notation "GroupedNativeComponentExitAt" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
+local notation:max "GroupedNativeComponentExitAt" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
   GroupedNativeComponentExitBy inventory dimBound protectedHeight chord gap bounds
     (fun (run : (ℕ → Fin 4 → ℝ≥0) → (ℕ → Fin 4 → ℝ≥0) → ((r : ℕ) → PhysicalFeedbackParameters n r) → Prop) ↦ run K fee sampling)
 
-local notation "GroupedNativeAllPrices" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
+local notation:max "GroupedNativeAllPrices" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
   GroupedNativeComponentExitBy inventory dimBound protectedHeight chord gap bounds
     (fun (run : (ℕ → Fin 4 → ℝ≥0) → (ℕ → Fin 4 → ℝ≥0) → ((r : ℕ) → PhysicalFeedbackParameters n r) → Prop) ↦ ∀ K fee, run K fee sampling)
 
-local notation "GroupedNativeAllSchedules" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
+local notation:max "GroupedNativeAllSchedules" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
   GroupedNativeComponentExitBy inventory dimBound protectedHeight chord gap bounds
     (fun (run : (ℕ → Fin 4 → ℝ≥0) → (ℕ → Fin 4 → ℝ≥0) → ((r : ℕ) → PhysicalFeedbackParameters n r) → Prop) ↦ ∀ K fee schedule, run K fee schedule)
 
-local notation "GroupedNativeComponentExit" inventory:arg bounds:arg =>
+local notation:max "GroupedNativeComponentExit" inventory:arg bounds:arg =>
   GroupedNativeComponentExitAt inventory h₇ (fun x ↦ s • height x) cb db bounds
 
-local notation "GroupedFundedRowSchedules" inventory:arg basis:arg bounds:arg =>
+local notation:max "GroupedFundedRowSchedules" inventory:arg basis:arg bounds:arg =>
     ∃ (Tg : NativeCompactMarkAtlas (inventory).atlas n lowerₚ upperₚ)
       (ag : BufferedScalarAtlas Tg.ids n M) (unitCut : ∀ i y, |ag.cutoff i y| ≤ 1),
     ∃ (L₀ α₀ guard : ℝ) (hg : 0 < guard), 0 < L₀ ∧ 0 < α₀ ∧
@@ -878,7 +838,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
       (Reg:=Register n) (Lab:=Fin (4*n)) (Donor:=Fin bCount) (Copy:=Fin 2)
       (S:=StressCoordinateModel n) (F:=CriticalEmbedding.E (criticalDim n))
       (q₁:=n) (m₁:=n) (s₁:=n) (v₁:=n) (d₁:=n) (p₁:=n)
-      (D:=«D») (raw:=raw) (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+      («D»:=«D») (raw:=raw) (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
       (δ:=δ) (C:=C) (code:=code) (lo:=lowerₚ) (hi:=upperₚ) (f:=f) (hr:=rawSmooth)
       (bandOrdered:=orderₚ) (hlarge:=hlarge) (hN:=by change 2*n-1=n+(n-1); omega)
       (sw:=sw) (choices:=choices) (K₀:=K₀) (O₀:=O₀) (dw:=dw) (sites:=sites)
@@ -974,14 +934,14 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
     have close := (fit tol tol (by simpa only [min_self] using spent.choose)).1.le
     simp only [min_self] at close
     have bound {U : Type*} [NormedAddCommGroup U] {a b : U}
-        (near : ‖a-b‖ ≤ tol) (model : ‖b‖ ≤ nominalPrice) : ‖a‖ ≤ nominalPrice+tol := by
+        (withinTol : ‖a-b‖ ≤ tol) (model : ‖b‖ ≤ nominalPrice) : ‖a‖ ≤ nominalPrice+tol := by
       calc
         ‖a‖ = ‖(a-b)+b‖ := by rw [sub_add_cancel]
         _ ≤ ‖a-b‖+‖b‖ := norm_add_le _ _
-        _ ≤ tol+nominalPrice := add_le_add near model
+        _ ≤ tol+nominalPrice := add_le_add withinTol model
         _ = _ := add_comm _ _
     have namedBound := bound close (normNom gi key inK)
-    apply ContinuousLinearMap.opNorm_le_bound (add_nonneg hNom hTol)
+    apply (upd.row x).opNorm_le_bound (add_nonneg hNom hTol)
     intro v
     rw [(whole x (inV (toOld hx))).2.1 v, LinearIsometryEquiv.norm_map]
     exact (ContinuousLinearMap.le_opNorm _ _).trans
@@ -1227,23 +1187,24 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas
   have hlarge : exactNativeGroupThreshold ≤ n := (le_max_left _ _).trans dimension
   have hg : max originalFourThreshold physicalSchurThreshold ≤ n := (le_max_right _ _).trans dimension
   have h7 : 7 ≤ n := (show 7 ≤ 6400*(2048+1) by decide).trans ((le_max_right _ _).trans ((le_max_left _ _).trans hg))
-  obtain ⟨b₀,smoothHeight,_,scale,posScale,reserved,chord,gap,_,_,bounds,elect⟩ :=
-    elected_buffered_gaussian_graphs_for_original_metric hg g (fun _ ↦ univ) (fun _ ↦ Filter.univ_mem) (fun _ ↦ 0)
+  obtain ⟨b₀,_,_,_,heightSmooth,_,_,scale,posScale,reserved,chord,gap,_,_,bounds,_,_,elect⟩ :=
+    original_metric_uniform_buffered_reference_starts hg g
   let inclusion := verticalHeightInclusion (Phase1Check.reference_inventory n h7).2.2.1
   let heightMap := inclusion ∘ b₀
-  have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ heightMap :=
-    inclusion.toContinuousLinearMap.contMDiff.comp smoothHeight
   obtain ⟨lim,exactMetric,contract⟩ := Reference.exists_c1_reference (by omega) reserved
-  obtain ⟨P,a,_,_,smooth,imm,_,_,material⟩ := elect lim exactMetric contract
+  obtain ⟨P,a,_,_,smooth,imm,_,_,serve⟩ := elect lim exactMetric contract
+  have material := (serve (fun _ ↦ univ) (fun _ ↦ Filter.univ_mem) (fun _ ↦ 0)).2
   obtain ⟨seed,weight,weak,fields,r,_,hpos,inventory,_,C,_,_,old,_,bank,_,library,w,t,_,_,atRegion⟩ := material
+  have dim : Module.finrank ℝ (CriticalEmbedding.E n) = n := by simp [CriticalEmbedding.E]
+  let basis := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr dim)
   have room : 0 < volume (univ : Set (Fin ((inventory.beforePulse+1)*colors n) → ℝ)) :=
     isOpen_univ.measure_pos volume Set.univ_nonempty
   refine ⟨h7,heightMap,scale,posScale,chord,gap,bounds,hpos,inventory,?_⟩
   exact Endpoint.absoluteEndpoint_buffered_fiber_atlas_schedules (κ:=κ)
     (requestedJ:=requestedJ) («D»:=inventory)
     (seed:=seed) (C:=C) (weight:=weight) (weak:=weak) (fields:=fields) (g:=g) (g₀:=reserved)
-    (h₇:=h7) (height:=heightMap) (s:=scale) (dist:=distance) (cb:=chord) (db:=gap) (lim:=lim) (hh:=hh)
-    (hlarge:=hlarge) (b:=_) (refSmooth:=smooth) (refImm:=imm) (r:=r) (Nmin:=fun _ ↦ 0)
+    (h₇:=h7) (height:=heightMap) (s:=scale) (dist:=distance) (cb:=chord) (db:=gap) (lim:=lim) (hh:=heightSmooth)
+    (hlarge:=hlarge) (b:=basis) (refSmooth:=smooth) (refImm:=imm) (r:=r) (Nmin:=fun _ ↦ 0)
     (f₀:=fun _ _ ↦ 0) (hf₀:=fun _ ↦ contMDiff_const) (t:=t) (old:=old) (bank:=bank)
     (library:=library) (w:=w) (region:=univ) (fiber:=atRegion univ room) (margins:=bounds) rfl
 
@@ -1399,7 +1360,7 @@ end FundedOriginalOperators
 
 section FundedMaterialGeometry
 
-variable {n q : ℕ} {ι M S : Type*} [Fintype ι]
+variable {n q : ℕ} {«ι» M S : Type*} [Fintype «ι»]
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S]
@@ -1416,7 +1377,7 @@ theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare
     (N : ℕ) (C cut read fullPrice : ℝ) (large : 1 ≤ C) (hc : 0 ≤ cut) (hr : 0 ≤ read)
     (hp : 0 ≤ fullPrice) :
     ∃ R₀ F₀ E₀ : ℝ, 0 ≤ R₀ ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧
-    ∀ (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+    ∀ (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
       (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M) (Fout : M → Y)
       (μ L a ρ h : ℝ) (ha : 0 < a) (hh : 0 < h) (small : h < 1),
       let p := PhysicalIterationState.first (n:=n) (M:=M) h hh small
@@ -1427,7 +1388,7 @@ theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare
       (∀ l y, y ∈ w.domain → fr.kind l = .ordinary → 0 ≤ fr.cutoff l y ∧ fr.cutoff l y ≤ 1) →
       (∀ l, fr.kind l = .ordinary → JetBudget N nativeScale w.domain w.observations (fr.cutoff l) cut) →
       JetBudget N nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
-      ∀ (i : ι) (O Z : Set X) (b : Pos), (b:ℝ) ≤ 1 → (b:ℝ) ≤ p.width*p.amplitude^(blocks 0).ε →
+      ∀ (i : «ι») (O Z : Set X) (b : Pos), (b:ℝ) ≤ 1 → (b:ℝ) ≤ p.width*p.amplitude^(blocks 0).ε →
       IsOpen O → Z ⊆ O → O ⊆ w.observations → O ⊆ A.observationSet c s i →
       let G := nativeReferenceMap A c s Fout i
       let frame := terminalCarrierFrame w fr
@@ -1486,11 +1447,11 @@ theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare
     ⟨full.1.mono inRoom,full.2.1,fun l hl x hx ↦ full.2.2 l hl x (inRoom (sub hx))⟩
   have component (i : Fin q) :
       JetBudget N nativeScale O Z (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) fee := by
-    let pair := normalHessianPair (X:=X) (H:=Y)
+    let pair := normalHessianPair («X»:=X) (H:=Y)
     have column : JetBudget N nativeScale O Z (physicalShapeColumns frame strength i) read :=
       ⟨(columns i).1.mono (inRoom.trans within),(columns i).2.1,
         fun l hl x hx ↦ (columns i).2.2 l hl x (inRoom (sub hx))⟩
-    have prod := JetBudget.bilinear op sub pair (norm_normalHessianPair_le_one (X:=X) (H:=Y)) column fullOn
+    have prod := JetBudget.bilinear op sub pair (norm_normalHessianPair_le_one («X»:=X) (H:=Y)) column fullOn
     have identity : normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) =
         fun x ↦ pair (physicalShapeColumns frame strength i x) (μ⁻¹ • nativeSecondFormArray G x) := by
       funext x
@@ -1525,7 +1486,7 @@ section FundedMarkedMaterial
 
 open PrimaryGaussianTransport GaussianPrimary SignedPencils.P04 NewBatch06 Matrix MvPolynomial
 open scoped Matrix ComplexOrder
-variable {n q : ℕ} {ι M S τ P : Type*} [Fintype ι] [Fintype τ]
+variable {n q : ℕ} {«ι» M S τ P : Type*} [Fintype «ι»] [Fintype τ]
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -1539,7 +1500,7 @@ local notation "Pos" => {v : ℝ // 0 < v}
 The mean chart, normal source and second form are attached to the original
 terminal map, and the same segment is used for every quadrature. -/
 theorem funded_terminal_marked_material_taylor_jets
-    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (Q D : ℕ)
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (Q «D» : ℕ)
     (K Ω : Set P) (ck : IsCompact K) (opΩ : IsOpen Ω) (within : K ⊆ Ω)
     (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X)
     (fs : List (P → Fin n → MvPolynomial (Fin n) ℂ))
@@ -1548,9 +1509,9 @@ theorem funded_terminal_marked_material_taylor_jets
     (pos : ∀ p ∈ Ω,(phaseImaginaryWeight (H p)).PosDef)
     (a L α C cut read P₀ : ℝ) (ha : 0 < a) (hα : 0 < α)
     (large : 1 ≤ C) (hc : 0 ≤ cut) (hr : 0 ≤ read) (hP : 0 ≤ P₀) :
-    let cap := n*(D+1)
+    let cap := n*(«D»+1)
     ∃ C₀ W K₀ : ℝ, 0 ≤ C₀ ∧ 0 ≤ W ∧ 0 ≤ K₀ ∧
-    ∀ (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+    ∀ (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
       (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M) (Fout : M → Y),
       ContMDiff IM IY ∞ Fout → ∀ (μ ρ h : ℝ) (hh : 0 < h) (small : h < 1), 0 < μ → μ ≤ 1 →
       let state := PhysicalIterationState.first (n:=n) (M:=M) h hh small
@@ -1562,7 +1523,7 @@ theorem funded_terminal_marked_material_taylor_jets
       (∀ l y, y ∈ w.domain → fr.kind l = .ordinary → 0 ≤ fr.cutoff l y ∧ fr.cutoff l y ≤ 1) →
       (∀ l, fr.kind l = .ordinary → JetBudget (Q+1) nativeScale w.domain w.observations (fr.cutoff l) cut) →
       JetBudget (Q+1) nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
-      ∀ (i : ι) (b d : Pos), (d:ℝ) ≤ b → (b:ℝ) ≤ 1 → (b:ℝ) ≤ state.width*state.amplitude^(blocks 0).ε →
+      ∀ (i : «ι») (b d : Pos), (d:ℝ) ≤ b → (b:ℝ) ≤ 1 → (b:ℝ) ≤ state.width*state.amplitude^(blocks 0).ε →
       ∀ (z V : X) (O : Set X), let x := z+(d:ℝ) • V
       let G := nativeReferenceMap A c s Fout i
       let frame := terminalCarrierFrame w fr
@@ -1577,17 +1538,17 @@ theorem funded_terminal_marked_material_taylor_jets
       PhysicalShapeRowSource μ α G frame strength O →
       ∀ p∈K, ∀ u : Fin fs.length × Fin 3, ∀ t : Fin n → Fin (cap+1), ∀ ri : Bool,
         let f := fun y => (WithLp.toLp 2 (fun l => primaryQuadrature ri
-          ((markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D l u.2 (p,y)).coeff
+          ((markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» l u.2 (p,y)).coeff
             (boundedMomentExponent cap t))) : Y)
         let err := fun y ↦ f y-frechetTaylor f Q z (y-z)
         ForcingJet Q d O {x} err (W*R) ∧ ForcingJet Q d O {x} (primaryLowered G err)
           (μ*((2:ℝ)^Q*(max L 1)*((2:ℝ)^(Q+1)*D₀*(W+K₀)*R+(2:ℝ)^Q*D₀*((W+K₀)*R)+K₀*R))) := by
   intro cap
-  obtain ⟨R₀,F₀,E₀,hR,hF,hE,elect⟩ := funded_terminal_material_row_geometry (ι:=ι) (M:=M) (q:=q)
+  obtain ⟨R₀,F₀,E₀,hR,hF,hE,elect⟩ := funded_terminal_material_row_geometry («ι»:=«ι») (M:=M) (q:=q)
     j (Q+1) C cut read P₀ large hc hr hP
   have hRB : 0 ≤ physicalShapeRieszPrice j/α := (div_pos (physicalShapeRieszPrice_pos j) hα).le
-  obtain ⟨C₀,W,K₀,hC,hW,hK,pay⟩ := exists_funded_marked_material_lowered_taylor_jets (ι:=ι) (M:=M) (k:=q)
-    basis j Q D K Ω ck opΩ within H ξ fs sH sξ sc symm pos a (max L 1) P₀ R₀
+  obtain ⟨C₀,W,K₀,hC,hW,hK,pay⟩ := exists_funded_marked_material_lowered_taylor_jets («ι»:=«ι») (M:=M) (k:=q)
+    basis j Q «D» K Ω ck opΩ within H ξ fs sH sξ sc symm pos a (max L 1) P₀ R₀
     (physicalShapeRieszPrice j/α) F₀ E₀ ha (zero_le_one.trans (le_max_right _ _)) hP hR hRB hF hE
   refine ⟨C₀,W,K₀,hC,hW,hK,?_⟩
   intro A c s hs blocks g Fout smooth μ ρ h hh small hμ unit state J grade source N order table Reg Id

@@ -50,7 +50,7 @@ theorem radial_affine_price {X:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   rcases k with _|k
   · rw [pow_one,norm_iteratedFDeriv_one,df]
     exact (mul_le_of_le_one_left (norm_nonneg _) hv).trans slope
-  · rw [←norm_iteratedFDeriv_fderiv,df,iteratedFDeriv_succ_const,norm_zero,mul_zero]
+  · rw [←norm_iteratedFDeriv_fderiv,df,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero,mul_zero]
     exact positive
 
 #print axioms weighted_jet_pair
