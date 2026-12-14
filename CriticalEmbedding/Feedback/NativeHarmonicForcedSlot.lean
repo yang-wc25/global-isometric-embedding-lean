@@ -109,9 +109,11 @@ theorem native_harmonic_forced_slot
     · intro x hx
       simp only [Function.comp_apply, ob.right_inv (target hx), Pi.zero_apply, smul_zero,
         sub_zero, zeroSlot, C]
+      rfl
     · intro x hx
       simp only [Function.comp_apply, ob.right_inv (target hx), Pi.zero_apply, smul_zero,
         add_zero, zeroSlot, D₁]
+      rfl
   intro x hx
   have hit := inside hx
   have formula (cut : X → X) (r s : X → ℝ) :
@@ -124,8 +126,12 @@ theorem native_harmonic_forced_slot
     exact native_harmonic_remove_rows N₁.stress (N₁.metric c) σ G N₁.frame cut R I r s x
   constructor
   · have real := formula C (fun y => (carrier y).re) (fun y => -(carrier y).im)
-    simp only [neg_smul, ← sub_eq_add_neg] at real
-    exact (reps.1 hit).trans (by simpa only [neg_smul, ← sub_eq_add_neg] using real)
+    have signs : (fun y => (carrier y).re • R y + (-(carrier y).im) • I y) =
+        (fun y => (carrier y).re • R y - (carrier y).im • I y) := by
+      funext y
+      rw [neg_smul, sub_eq_add_neg]
+    rw [signs] at real
+    exact (reps.1 hit).trans real
   · exact (reps.2 hit).trans (formula D₁ (fun y => (carrier y).im) (fun y => (carrier y).re))
 
 #print axioms native_harmonic_forced_slot

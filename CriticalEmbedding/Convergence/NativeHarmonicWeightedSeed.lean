@@ -102,6 +102,44 @@ theorem native_harmonic_projection_scale
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.2.le fit i) (norm_nonneg _)).trans
     (jet.budget.2.2 i hi (x y) hy)
 
+private theorem native_harmonic_contract
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {m : ℕ} {O : Set X} {price : ℝ} {f : X → V}
+    (op : IsOpen O) (L : V →L[ℝ] W) (short : ∀ x : V, ‖L x‖ ≤ ‖x‖)
+    (jet : ForcingJet m ⟨1,one_pos⟩ O O f price) :
+    ForcingJet m ⟨1,one_pos⟩ O O (L ∘ f) price := by
+  have bound : ‖L‖ ≤ 1 :=
+    L.opNorm_le_bound zero_le_one (fun x ↦ by rw [one_mul]; exact short x)
+  exact (ForcingJet.linear op Subset.rfl L jet).increase
+    (mul_le_of_le_one_left jet.budget.2.1 bound)
+
+private theorem native_harmonic_half_restrict
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (K : Submodule ℝ S) {m : ℕ} {O : Set X} {price : ℝ} {f : X → S →L[ℝ] ℂ}
+    (op : IsOpen O) (g : X → K →L[ℝ] ℂ)
+    (jet : ForcingJet m ⟨1,one_pos⟩ O O f price)
+    (read : ∀ y (q : K), g y q = f y q.val/2) :
+    ForcingJet m ⟨1,one_pos⟩ O O g (price/2) := by
+  let restrict : (S →L[ℝ] ℂ) →L[ℝ] (K →L[ℝ] ℂ) :=
+    (ContinuousLinearMap.compL ℝ K S ℂ).flip K.subtypeL
+  have short (a : S →L[ℝ] ℂ) : ‖restrict a‖ ≤ ‖a‖ :=
+    (a.opNorm_comp_le K.subtypeL).trans
+      (mul_le_of_le_one_right (norm_nonneg _) K.norm_subtypeL_le)
+  have lifted := native_harmonic_contract op restrict short jet
+  have half := ForcingJet.scale op Subset.rfl (1/2:ℝ) lifted
+  have cost : |(1/2:ℝ)| * price ≤ price/2 := by
+    apply le_of_eq
+    rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2),one_div,inv_mul_eq_div]
+  apply ForcingJet.congr op Subset.rfl (half.increase cost)
+  intro y _
+  apply ContinuousLinearMap.ext
+  intro q
+  change g y q = (1/2:ℝ) • f y q.val
+  rw [read,Complex.real_smul]
+  push_cast
+  ring
+
 /-- Restrict after applying the moving projection. The one-half factor
 belongs to the physical seed, before either of the two tests is read. -/
 theorem native_harmonic_projected_seed_jet
@@ -121,33 +159,9 @@ theorem native_harmonic_projected_seed_jet
   have op : IsOpen O := opened.preimage cont
   let compose := ContinuousLinearMap.compL ℝ S S ℂ
   have unit := ContinuousLinearMap.norm_compL_le ℝ S S ℂ
-  let restrict : (S →L[ℝ] ℂ) →L[ℝ] (K →L[ℝ] ℂ) :=
-    (ContinuousLinearMap.compL ℝ K S ℂ).flip K.subtypeL
-  letI : Norm ((S →L[ℝ] ℂ) →L[ℝ] (K →L[ℝ] ℂ)) :=
-    ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ)
-      (E := S →L[ℝ] ℂ) (F := K →L[ℝ] ℂ)
-  have norm : ‖restrict‖ ≤ 1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro a
-    rw [one_mul]
-    exact (a.opNorm_comp_le K.subtypeL).trans
-      (mul_le_of_le_one_right (norm_nonneg _) K.norm_subtypeL_le)
   have joined := ForcingJet.bilinear op Subset.rfl compose unit rows
     (native_harmonic_projection_scale moving c v fit)
-  have lifted := (ForcingJet.linear op Subset.rfl restrict joined).increase
-    (mul_le_of_le_one_left joined.budget.2.1 norm)
-  have half := ForcingJet.scale op Subset.rfl (1/2:ℝ) lifted
-  have cost : |(1/2:ℝ)| * ((2:ℝ)^m*price*fee) ≤ (2:ℝ)^m*price*fee/2 := by
-    apply le_of_eq
-    rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2),one_div,inv_mul_eq_div]
-  apply ForcingJet.congr op Subset.rfl (half.increase cost)
-  intro y _
-  apply ContinuousLinearMap.ext
-  intro q
-  change seed y q = (1/2:ℝ) • raw (x y) (proj (x y) q.val)
-  rw [read,Complex.real_smul]
-  push_cast
-  ring
+  exact native_harmonic_half_restrict K op (seed : X → K →L[ℝ] ℂ) joined read
 
 /-- The initial rectangular estimate can be used with any one of
 the fixed tests, including the real and imaginary section maps. -/

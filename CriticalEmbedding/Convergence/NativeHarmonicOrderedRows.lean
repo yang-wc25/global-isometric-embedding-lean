@@ -111,7 +111,7 @@ theorem native_harmonic_folded_price
     ha ha' hb hb' hc hc'
   simp only [purchasedFoldedPrice,mul_div_assoc,add_div]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left (add_le_add plus minus) transition) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left (add_le_add plus minus) transition) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead j)))
     (mul_nonneg (by positivity) hp)
 
 #print axioms native_harmonic_occupied_clocks
