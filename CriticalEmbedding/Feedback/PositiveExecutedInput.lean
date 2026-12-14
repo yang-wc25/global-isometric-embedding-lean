@@ -65,7 +65,7 @@ theorem executed_input_after_first
       PhysicalFiniteStep ag c s hs blocks.block g Fstar σ β cap guard t q p ∧ record t q p := by
     cases reached with
     | initial => exact (Nat.lt_irrefl _ stagePos).elim
-    | @step t q p past op actual => exact ⟨t,q,Or.inl rfl,past,op,actual⟩
+    | @step _ q p past op actual => exact ⟨_,q,Or.inl rfl,past,op,actual⟩
     | @exit t q p past op actual residual placement =>
       exact ⟨t,q,Or.inr ⟨rfl,residual,placement⟩,past,op,actual⟩
   obtain ⟨t,q,index,past,step,actual⟩ := predecessor
