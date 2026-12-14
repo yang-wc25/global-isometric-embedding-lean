@@ -30,7 +30,8 @@ theorem compact_physical_book (cost : NativeGridSeedCosts) :
     (compactPhysicalBook cost).mean = cost.mean ∧
     (compactPhysicalBook cost).meanError = cost.meanError ∧
     (compactPhysicalBook cost).det = cost.det := by
-  exact ⟨by norm_num [compactPhysicalBook],by simp [compactPhysicalBook],rfl,rfl,rfl⟩
+  refine ⟨?_,by simp [compactPhysicalBook],rfl,rfl,rfl⟩
+  simp only [compactPhysicalBook,ite_true] <;> rfl
 
 /-- The price is fixed before the amplitude and independent of a later
 field, observation point, failed state or chosen normal solution. -/
