@@ -15,6 +15,7 @@ open scoped BigOperators Classical ENNReal NNReal ContDiff
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Endpoint NativeStress CriticalEmbedding.Phase1 SignedPencils.P04
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
 
 /-- The three values encode one negative occurrence, a zero padding
 slot, and one positive occurrence of an actual registered letter. -/
@@ -46,20 +47,33 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
   let number:=Fintype.equivFin Occ
   have length:card≤4:=by
     have val:(card:ℝ)=∑a∈m.support,|(m a:ℝ)|:=by
-      simp only [card,Occ,Fintype.card_sigma,Fintype.card_fin,Nat.cast_sum]
-      rw [Finset.sum_coe_sort]
+      have count:card=∑a∈m.support,(m a).natAbs:=by
+        change Fintype.card (Σa:↥m.support,Fin (m a.val).natAbs)=_
+        simp only [Fintype.card_sigma,Fintype.card_fin]
+        exact Finset.sum_coe_sort m.support (fun a=>(m a).natAbs)
+      rw [count,Nat.cast_sum]
       apply Finset.sum_congr rfl
       intro i _
       exact_mod_cast Int.natCast_natAbs (m i)
     exact_mod_cast (val.trans_le mass)
-  let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>Fin.ext (congrArg Fin.val h)⟩
+  let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>
+    Fin.ext (congrArg (fun t:Fin 4=>t.val) h)⟩
   let key (i:Fin 4):Key:=if h:i.val<card then (number.symm ⟨i.val,h⟩).1.val else base
   let signOf(a:Key):Fin 3:=if 0≤m a then 2 else 0
   let s (i:Fin 4):Fin 3:=if i.val<card then signOf (key i) else 1
   let term (x:Occ):Key→₀ℤ:=Finsupp.single x.1.val (quarticOccurrenceSign (signOf x.1.val))
   have encoded:quarticOccurrenceWord s key=∑b:Occ,term b:=by
     have atIndex (b:Fin card):Finsupp.single (key (embed b)) (quarticOccurrenceSign (s (embed b)))=
-        term (number.symm b):=by simp [s,key,embed,term,b.isLt]
+        term (number.symm b):=by
+      have small:(embed b).val<card:=b.isLt
+      have original:key (embed b)=(number.symm b).1.val:=by
+        dsimp only [key]
+        rw [dif_pos small]
+        rfl
+      change Finsupp.single (key (embed b))
+        (quarticOccurrenceSign (if (embed b).val<card then signOf (key (embed b)) else 1))=_
+      rw [if_pos small,original]
+      rfl
     have off (b:Fin 4) (_:b∈Finset.univ) (absent:b∉Finset.univ.map embed):
         Finsupp.single (key b) (quarticOccurrenceSign (s b))=0:=by
       have h:¬b.val<card:=fun hb=>absent
@@ -72,7 +86,10 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
   refine ⟨s,key,encoded.trans ?_,?_⟩
   · ext a
     rw [Finsupp.finsetSum_apply]
-    simp only [Fintype.sum_sigma,term,Finsupp.single_apply]
+    simp only [term,Finsupp.single_apply]
+    change (∑x:(Σb:↥m.support,Fin (m b.val).natAbs),
+      if x.1.val=a then quarticOccurrenceSign (signOf x.1.val) else 0)=m a
+    rw [Fintype.sum_sigma]
     by_cases ha:a∈m.support
     · let x:↥m.support:=⟨a,ha⟩
       rw [Finset.sum_eq_single x]
@@ -229,13 +246,11 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
   let p:=fun ξ=>(nativeRegisteredPencilMatrix tensor basis rows ξ).det
   have smooth:ContDiff ℝ ∞ p:=by
     dsimp [p,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
     fun_prop
   let bad:Set ((i:Key)→Θ i):={v | |p (∑i∈m.support,c i • freq i (v i))|≤tol}
   have measurableBad:MeasurableSet bad:=by
     apply measurableSet_le _ measurable_const
-    apply Measurable.abs
+    apply continuous_abs.measurable.comp
     exact smooth.continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
       (meas i).comp (measurable_pi_apply i) |>.const_smul (c i)))
   let S:Finset Key:={a,b}
@@ -256,9 +271,9 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
   let tested:Set (Θ a×Θ b):={z | |p (shift+c a • freq a z.1+c b • freq b z.2)|≤tol}
   have tm:MeasurableSet tested:=by
     apply measurableSet_le _ measurable_const
-    exact (smooth.continuous.measurable.comp
+    exact continuous_abs.measurable.comp (smooth.continuous.measurable.comp
       ((measurable_const.add (((meas a).comp measurable_fst).const_smul (c a))).add
-         (((meas b).comp measurable_snd).const_smul (c b)))).abs
+         (((meas b).comp measurable_snd).const_smul (c b))))
   have coordinates (x:(i:↥S)→Θ i.val):
       (∑i∈m.support,c i • freq i ((e.symm (x,fun i=>(y i).val)) i))=
         shift+c a • freq a (read x).1+c b • freq b (read x).2:=by
@@ -317,7 +332,8 @@ private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [Decidab
       (x,fun j=>(y j).val)∈allBad}=read ⁻¹' B:=by
     ext x
     simp [allBad,Function.eval,MeasurableEquiv.piEquivPiSubtypeProd,
-      Equiv.piEquivPiSubtypeProd,read,MeasurableEquiv.piUnique,Equiv.piUnique,S,singleton]
+      Equiv.piEquivPiSubtypeProd,read,MeasurableEquiv.piUnique,Equiv.piUnique,S,singleton] <;>
+      congr 2 <;> exact Subsingleton.elim _ _
   rw [same,measureReal_def,←Measure.map_apply pres.measurable meas,pres.map_eq]
   exact unrestricted
 
@@ -348,14 +364,12 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       registeredQuarticFailure Θ tensor basis rows ratio freq wave fast ord tol e
         (fun a=>toMeasurable (μ a) (spectralFailure (ratio a) ord))
     (∀e,MeasurableSet (bad e)) ∧ ∀e∈registeredClusterTests zone,
-      (Measure.pi law).real {ω|(fun i=>ω (e.2 i))∈bad e} ≤ (single:ℝ)/reserve+(pair:ℝ)/(reserve:ℝ)^2 := by
+      (Measure.pi law).real {draw|(fun i=>draw (e.2 i))∈bad e} ≤ (single:ℝ)/reserve+(pair:ℝ)/(reserve:ℝ)^2 := by
   classical
   intro law bad
-  have smooth(e:QuarticStratumTest Key):ContDiff ℝ ∞ (fun ξ=>(nativeRegisteredPencilMatrix
+  have smooth(e:QuarticStratumTest Key):_root_.ContDiff ℝ (⊤:ℕ∞ω) (fun ξ=>(nativeRegisteredPencilMatrix
       tensor (basis e) (rows e) ξ).det):=by
     dsimp [nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
     fun_prop
   constructor
   · rintro ⟨tag,letters⟩
@@ -367,8 +381,9 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       by_cases enough:2≤(quarticOccurrenceWord s letters).support.card
       · simp only [enough,true_and]
         apply measurableSet_le _ measurable_const
-        exact ((smooth e).continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
-          ((mf e (letters i)).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _))).abs
+        exact continuous_abs.measurable.comp ((smooth e).continuous.measurable.comp
+          (Finset.measurable_sum _ (fun i _=>
+            ((mf e (letters i)).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _)))
       · simp [enough]
   · rintro ⟨tag,letters⟩ inside
     cases tag with
