@@ -68,9 +68,9 @@ theorem template_response (H : Cov) :
 #print axioms template_weight
 #print axioms template_response
 
+include sign column read in
 /-- The template pays its own inverse multiplier. No distortion bound
 for a later change to the physical menu coordinates is needed. -/
-include sign column read in
 theorem template_weight_bounds {cap δ size : ℝ} (hd : 0 < δ)
     (total : (P.count:ℝ) ≤ size) (inside : p ∈ PhysicalTemplate.body a cap δ) :
     P.positiveWeight (slot a) ∈ Icc (Real.exp (-((cap*cap)*(size/δ)))) size := by
