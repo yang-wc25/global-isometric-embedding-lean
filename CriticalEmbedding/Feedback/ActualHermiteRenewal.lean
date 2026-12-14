@@ -24,6 +24,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryProjectionPrice
 import CriticalEmbedding.Feedback.ActualPrimaryKernelPrice
 import CriticalEmbedding.Feedback.ActualPrimaryForced
 import CriticalEmbedding.Feedback.ActualPrimaryCarrier
+import CriticalEmbedding.Feedback.ActualPrimaryIterated
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -1002,7 +1003,15 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                             quote.«λ» value (site.amplitude^par.η) rp upper j centerIn
                                             ((R (groups slot).val).packet.key j mark)
                                             ((site.chart (own (groups slot).val)).target.indicator
-                                              ((θ c) ∘ ((site.chart (own (groups slot).val)).symm : X → M))))) ∧
+                                              ((θ c) ∘ ((site.chart (own (groups slot).val)).symm : X → M))) ∧
+                                          RegisteredActualIteratedKernelSource site par (own (groups slot).val)
+                                            (R (groups slot).val).packet elected src other wave slot mask₀ (θ c)
+                                            anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
+                                            (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+                                            (registeredMaterialInversePrice n (material stage)
+                                              (rowCost stage) (inverseCost stage)) (src slot).center d₀ 1
+                                            quote.«λ» value (site.amplitude^par.η) rp upper j centerIn
+                                            ((R (groups slot).val).packet.key j mark))) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -2097,26 +2106,47 @@ theorem RegisteredRadialData.renewed_hermite_grid
           have carrierSame := registered_actual_primary_carrier src other later d₀ slot
             (own (groups slot).val) (src slot).center ξ (src slot).body
             (held.2 slot).1 rfl frequency (Subset.refl _)
-          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,?_⟩
-          apply registered_actual_forced_kernel_source site par (own (groups slot).val) packet elected
-            src other wave₁ slot mask₀ anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
+          have forced : RegisteredActualForcedKernelSource site par (own (groups slot).val) packet elected
+              src other wave₁ slot mask₀ anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
+              (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+              (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled χ := by
+            apply registered_actual_forced_kernel_source site par (own (groups slot).val) packet elected
+              src other wave₁ slot mask₀ anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
+              (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+              (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled χ
+              pricedKernel (fun z hz => (gateFlat z (maskSupport hz)).eq_of_nhds)
+              (fun z hz => carrierSame (by rw [(held.2 slot).2.1]; exact home (gateHeld hz)))
+            intro m mN mJ seed mesh₀ cmp r₀ basis₀ ids₀ fee₀
+            have lowCut : ForcingJet (m+1) baseWidth univ univ χ
+                (registeredOldCellJetPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N) := by
+              simpa only [div_self baseWidth.property.ne',max_self,one_pow,one_mul] using
+                gateJet.change_width (v:=baseWidth) mN (Subset.refl univ) (Subset.refl univ)
+            exact packet.registered_actual_seed_solve (J:=m) std jSlot (src slot).center centerIn sampled basis₀
+              rp vNN (Real.rpow_pos_of_pos site.positive _) separated gaussian χ compactGate
+              (window.trans inter_subset_left)
+              (fun _ hz => ((E₀.buffer (groups slot).val).2 (home hz)).1) gateHeld fixedMetric paidGeometry
+              (Nat.succ_le_succ (mJ.trans_eq actualSourceOrder)) v.property gramPositive
+              (contDiffOn_univ.mp gateJet.smooth) lowCut rank d₀ (dLe.trans oneBase)
+              (site.chart (own (groups slot).val) anchor)
+              (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
+          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,forced,?_⟩
+          apply registered_actual_iterated_kernel_source site par (own (groups slot).val) packet elected
+            src other wave₁ slot mask₀ (θ c) anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
             (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
             (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
-            (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled χ
-            pricedKernel (fun z hz => (gateFlat z (maskSupport hz)).eq_of_nhds)
+            (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled forced
+            (registered_actual_nested_gates site par N (own (groups slot).val) mask₀ (θ c) anchor
+              ownerPrice projection)
             (fun z hz => carrierSame (by rw [(held.2 slot).2.1]; exact home (gateHeld hz)))
-          intro m mN mJ seed mesh₀ cmp r₀ basis₀ ids₀ fee₀
-          have lowCut : ForcingJet (m+1) baseWidth univ univ χ
-              (registeredOldCellJetPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N) := by
-            simpa only [div_self baseWidth.property.ne',max_self,one_pow,one_mul] using
-              gateJet.change_width (v:=baseWidth) mN (Subset.refl univ) (Subset.refl univ)
+          intro m mN mJ mesh₀ cmp r₀ basis₀ ids₀ fee₀ cutoff cutPrice compact₀ inside₀ smooth₀ jets₀ seed
           exact packet.registered_actual_seed_solve (J:=m) std jSlot (src slot).center centerIn sampled basis₀
-            rp vNN (Real.rpow_pos_of_pos site.positive _) separated gaussian χ compactGate
+            rp vNN (Real.rpow_pos_of_pos site.positive _) separated gaussian cutoff compact₀
             (window.trans inter_subset_left)
-            (fun _ hz => ((E₀.buffer (groups slot).val).2 (home hz)).1) gateHeld fixedMetric paidGeometry
+            (fun _ hz => ((E₀.buffer (groups slot).val).2 (home hz)).1) inside₀ fixedMetric paidGeometry
             (Nat.succ_le_succ (mJ.trans_eq actualSourceOrder)) v.property gramPositive
-            (contDiffOn_univ.mp gateJet.smooth) lowCut rank d₀ (dLe.trans oneBase)
-            (site.chart (own (groups slot).val) anchor)
+            smooth₀ jets₀ rank d₀ (dLe.trans oneBase) (site.chart (own (groups slot).val) anchor)
             (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale

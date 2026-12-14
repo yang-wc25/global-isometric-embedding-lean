@@ -24,17 +24,11 @@ set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 12000
 
-/-- At every positive grade the atlas price fixes the jet bound and the
-annular fraction before the owner, the cell or the test center is used.
-Both harmonic widths use the same sequence of gates. -/
-abbrev RegisteredActualNestedGates (site : Site) {stage : ℕ}
-    (par : PhysicalFeedbackParameters n stage) (N : ℕ) (o : L)
-    (mask θ : M → ℝ) (anchor : M) : Prop :=
-    ∀ (depth : ℕ) (order : 1 ≤ N),
-    let K := registeredOldCellJetPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N
-    let book := registered_nested_old_cell_gates (n:=n) N depth K order
-    let D₀ := book.choose
-    let ρ := book.choose_spec.2.choose
+/-- The chosen gates retain the two width estimates, cutoff prices and
+support inclusions when used by a finite sequence of returns. -/
+abbrev RegisteredActualNestedGateFamily (site : Site) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (N depth : ℕ) (o : L)
+    (mask θ : M → ℝ) (anchor : M) (c : X) (D₀ ρ : ℝ) (gate : ℕ → X → ℝ) : Prop :=
     let a := site.amplitude
     let mesh : Pos := ⟨Real.sqrt (a^(blockExponent stage)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d : Pos := ⟨Real.sqrt (a^(blockExponent stage+2*par.β)),
@@ -46,21 +40,34 @@ abbrev RegisteredActualNestedGates (site : Site) {stage : ℕ}
     let cmp := original_charged_chart_displacement_near site.atlas ⟨site.window,site.closed,site.inside⟩
     let r := cmp.choose_spec.2.choose*((2*((n:ℝ)+1))*(mesh:ℝ))
     let U := ball (u anchor) (2*r)
+    (∀ i, HasCompactSupport (gate i)) ∧
+    (∀ i, tsupport (gate i) ⊆ tsupport χ) ∧ (∀ i, tsupport (gate i) ⊆ U) ∧
+    (∀ i, ContDiff ℝ ∞ (gate i)) ∧
+    (∀ i, ∀ J ≤ N, ForcingJet J mesh univ univ (gate i) D₀ ∧ ForcingJet J mesh U U (gate i) D₀) ∧
+    (∀ i, ∀ z ∈ tsupport source, gate i =ᶠ[𝓝 z] fun _ => 1) ∧
+    (∀ i, (fun z => gate i z * source z) = source) ∧
+    (∀ i < depth, ∀ z ∈ tsupport (gate i), gate (i+1) =ᶠ[𝓝 z] fun _ => 1) ∧
+    (∀ i, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (gate i) →
+      ‖y‖ < ρ*a^(-par.β) → gate i =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1) ∧
+    (c ∉ U → ∀ i, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (gate i) → a^(-par.β) ≤ ‖y‖) ∧
+    (∀ i, ∀ y : X, c+(d₂:ℝ) • y ∈ tsupport (gate i) →
+      ‖y‖ < ρ/2*a^(-par.β) → gate i =ᶠ[𝓝 (c+(d₂:ℝ) • y)] fun _ => 1) ∧
+    (c ∉ U → ∀ i, ∀ y : X, c+(d₂:ℝ) • y ∈ tsupport (gate i) → ρ/2*a^(-par.β) ≤ ‖y‖)
+
+/-- At every positive grade the atlas price fixes the jet bound and the
+annular fraction before the owner, the cell or the test center is used.
+Both harmonic widths use the same sequence of gates. -/
+abbrev RegisteredActualNestedGates (site : Site) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (N : ℕ) (o : L)
+    (mask θ : M → ℝ) (anchor : M) : Prop :=
+    ∀ (depth : ℕ) (order : 1 ≤ N),
+    let K := registeredOldCellJetPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N
+    let book := registered_nested_old_cell_gates (n:=n) N depth K order
+    let D₀ := book.choose
+    let ρ := book.choose_spec.2.choose
     0 ≤ D₀ ∧ 0 < ρ ∧ ρ ≤ 1 ∧
     ∀ c : X, ∃ gate : ℕ → X → ℝ,
-      (∀ i, HasCompactSupport (gate i)) ∧
-      (∀ i, tsupport (gate i) ⊆ tsupport χ) ∧ (∀ i, tsupport (gate i) ⊆ U) ∧
-      (∀ i, ContDiff ℝ ∞ (gate i)) ∧
-      (∀ i, ∀ J ≤ N, ForcingJet J mesh univ univ (gate i) D₀ ∧ ForcingJet J mesh U U (gate i) D₀) ∧
-      (∀ i, ∀ z ∈ tsupport source, gate i =ᶠ[𝓝 z] fun _ => 1) ∧
-      (∀ i, (fun z => gate i z * source z) = source) ∧
-      (∀ i < depth, ∀ z ∈ tsupport (gate i), gate (i+1) =ᶠ[𝓝 z] fun _ => 1) ∧
-      (∀ i, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (gate i) →
-        ‖y‖ < ρ*a^(-par.β) → gate i =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1) ∧
-      (c ∉ U → ∀ i, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (gate i) → a^(-par.β) ≤ ‖y‖) ∧
-      (∀ i, ∀ y : X, c+(d₂:ℝ) • y ∈ tsupport (gate i) →
-        ‖y‖ < ρ/2*a^(-par.β) → gate i =ᶠ[𝓝 (c+(d₂:ℝ) • y)] fun _ => 1) ∧
-      (c ∉ U → ∀ i, ∀ y : X, c+(d₂:ℝ) • y ∈ tsupport (gate i) → ρ/2*a^(-par.β) ≤ ‖y‖)
+      RegisteredActualNestedGateFamily site par N depth o mask θ anchor c D₀ ρ gate
 
 /-- Transport the shared plateau and use its actual mask as the source.
 The projection window controls all exterior offsets, even for the
@@ -77,11 +84,21 @@ theorem registered_actual_nested_gates (site : Site) {stage : ℕ}
   classical
   intro mesh₀ price projection
   unfold RegisteredActualNestedGates
-  intro depth order K book D₀ ρ a mesh d d₂ u source χ cmp r U
+  intro depth order K book D₀ ρ
   have stored := book.choose_spec.2.choose_spec
   have short : ρ ≤ 1 := stored.2.1
   refine ⟨book.choose_spec.1,stored.1,short,?_⟩
   intro c
+  let a := site.amplitude
+  let mesh := mesh₀
+  let d : Pos := ⟨Real.sqrt (a^(blockExponent stage+2*par.β)),
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+  let u := site.chart o
+  let source := u.target.indicator (mask ∘ (u.symm : X → M))
+  let χ := u.target.indicator (θ ∘ (u.symm : X → M))
+  let cmp := original_charged_chart_displacement_near site.atlas ⟨site.window,site.closed,site.inside⟩
+  let r := cmp.choose_spec.2.choose*((2*((n:ℝ)+1))*(mesh:ℝ))
+  let U := ball (u anchor) (2*r)
   obtain ⟨_,_,_,_,support,_,held,_,_,_,flat,_,_,cut,_⟩ := price
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,project⟩ := projection
   obtain ⟨_,guardHeld,far⟩ := project χ held

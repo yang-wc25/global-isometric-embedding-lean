@@ -31,7 +31,7 @@ set_option maxRecDepth 24000
 /-- A single projected source supplies the two test readings and drives
 the forced inverse on the same sheet. The basis and inverse prices are
 fixed before reading any derivative grade. -/
-abbrev RegisteredActualForcedKernelSource (site : Site) {stage : ℕ}
+abbrev RegisteredActualForcedKernelReceipt (site : Site) {stage : ℕ}
     (par : PhysicalFeedbackParameters n stage) (o : L)
     {N₁ : NormalMeanChart (StressCoordinateModel n) (criticalDim n-n)
       site.reference (site.chart o) site.σ}
@@ -42,7 +42,7 @@ abbrev RegisteredActualForcedKernelSource (site : Site) {stage : ℕ}
     (rate : ForcingSeedRate) (J N J₀ : ℕ) (B I : ℝ) (c : X) (d : Pos) (A : ℝ)
     (floor cap ε : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap)
     (j : Fin P.count) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
-    (χ : X → ℝ) : Prop :=
+    (χ : X → ℝ) (seed : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : Prop :=
     let actual := site.withMaterialPhases (chargedPhaseRegister src other) wave
     let chart := site.chart o
     let source := chart.target.indicator (mask ∘ (chart.symm : X → M))
@@ -65,20 +65,36 @@ abbrev RegisteredActualForcedKernelSource (site : Site) {stage : ℕ}
       (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
     let fee := (exists_priced_registered_feedback_profiles_uniform
       (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n) floor cap lower upper).choose
-    ∃ seed : SchwartzMap X (K →L[ℝ] ℂ),
-      (∀ y (q : K),
-        let p := metricKernelProjection (N₁.metric (x y)) (N₁.row (x y)) q.val
-        seed y q = ((rows.1 (x y) p : ℂ)+Complex.I*(rows.2 (x y) p : ℂ))/2) ∧
-      tsupport seed ⊆ x ⁻¹' tsupport source ∧
-      (∀ y, χ (x y) • seed y = seed y) ∧
-      ∀ m : ℕ, m ≤ N → m ≤ J → m ≤ J₀ →
-        let velocity := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ m:ℝ) *
-          rate.value site.amplitude site.δ (par.β+par.η) 0
-        let rowFee := (2:ℝ)^m*C*(‖integerFeedbackStressRead N₁.stress‖*((2:ℝ)^m*velocity*velocity))
-        let rawFee := ‖rawRe‖*(A^m*rowFee)+‖rawIm‖*(A^m*rowFee)
-        RegisteredActualKernelMoments seed m R rawFee (registeredActualProjectionPrice n m B I) ∧
-        (m+1 ≤ N → MaterialHaarRoom.RegisteredActualCarriedSeedSolve P j c center t basis ε ids fee
-          χ z (2*r) m d seed (materialIntegerPhase label (actual.phase o) (actual.wavelength o)))
+    (∀ y (q : K),
+      let p := metricKernelProjection (N₁.metric (x y)) (N₁.row (x y)) q.val
+      seed y q = ((rows.1 (x y) p : ℂ)+Complex.I*(rows.2 (x y) p : ℂ))/2) ∧
+    tsupport seed ⊆ x ⁻¹' tsupport source ∧
+    (∀ y, χ (x y) • seed y = seed y) ∧
+    ∀ m : ℕ, m ≤ N → m ≤ J → m ≤ J₀ →
+      let velocity := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ m:ℝ) *
+        rate.value site.amplitude site.δ (par.β+par.η) 0
+      let rowFee := (2:ℝ)^m*C*(‖integerFeedbackStressRead N₁.stress‖*((2:ℝ)^m*velocity*velocity))
+      let rawFee := ‖rawRe‖*(A^m*rowFee)+‖rawIm‖*(A^m*rowFee)
+      RegisteredActualKernelMoments seed m R rawFee (registeredActualProjectionPrice n m B I) ∧
+      (m+1 ≤ N → MaterialHaarRoom.RegisteredActualCarriedSeedSolve P j c center t basis ε ids fee
+        χ z (2*r) m d seed (materialIntegerPhase label (actual.phase o) (actual.wavelength o)))
+
+/-- Keep the receipt attached to its single projected kernel source. -/
+abbrev RegisteredActualForcedKernelSource (site : Site) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (o : L)
+    {N₁ : NormalMeanChart (StressCoordinateModel n) (criticalDim n-n)
+      site.reference (site.chart o) site.σ}
+    (P : MaterialHaarRoom law body N₁ yc) (W : Weight)
+    (src : Fin W.weight.count → FixedGaussianMaterial site)
+    (other : Letter → M → ℝ) (wave : Letter → ℝ)
+    (slot : Fin W.weight.count) (mask : M → ℝ) (anchor : M)
+    (rate : ForcingSeedRate) (J N J₀ : ℕ) (B I : ℝ) (c : X) (d : Pos) (A : ℝ)
+    (floor cap ε : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap)
+    (j : Fin P.count) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (χ : X → ℝ) : Prop :=
+    ∃ seed : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ),
+      RegisteredActualForcedKernelReceipt site par o P W src other wave slot mask anchor
+        rate J N J₀ B I c d A floor cap ε lower upper j center t χ seed
 
 /-- Feed the actual source to the chosen inverse whenever the one extra
 cutoff derivative is available. All grades use the original two fields. -/
@@ -120,13 +136,15 @@ theorem registered_actual_forced_kernel_source (site : Site) {stage : ℕ}
         χ (site.chart o anchor) (2*r) m d seed) :
     RegisteredActualForcedKernelSource site par o P W src other wave slot mask anchor
       rate J N J₀ B I c d A floor cap ε lower upper j center t χ := by
-  unfold RegisteredActualForcedKernelSource
-  intro actual chart source ka label rows K x mesh cmp r z R C rawRe rawIm basis ids fee
   obtain ⟨u,v,_,read,support,plateau,moments⟩ := priced
+  let K := (N₁.row c).ker
   let re := (ContinuousLinearMap.compL ℝ K ℝ ℂ) Complex.ofRealCLM
   let im := (ContinuousLinearMap.compL ℝ K ℝ ℂ) (Complex.I • Complex.ofRealCLM)
   let seed := SchwartzMap.postcompCLM re u + SchwartzMap.postcompCLM im v
-  refine ⟨seed,read,support,plateau χ flat,?_⟩
+  refine ⟨seed,?_⟩
+  unfold RegisteredActualForcedKernelReceipt
+  intro actual chart source ka label rows K₀ x mesh cmp r z R C rawRe rawIm basis ids fee
+  refine ⟨read,support,plateau χ flat,?_⟩
   intro m mN mJ mJ₀ velocity rowFee rawFee
   refine ⟨moments m mN mJ mJ₀,?_⟩
   intro extra
