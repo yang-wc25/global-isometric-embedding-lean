@@ -315,7 +315,7 @@ theorem elect_original_measured_rows_before_blocks
         ∀ (request common : ℕ → ℝ) (req : ∀ i,0<request i) (posCommon : ∀ i,0<common i)
           (size : ℝ) (positiveSize : 0<size) (tolerance : {v:ℝ // 0<v}),
         ∃ (input : ℕ → ℝ) (live : ∀ i,0<input i),
-        (∀ i,input i≤request i) ∧ (∀ i,0<i → input i=request i) ∧
+        (∀ i, input i ≤ request i) ∧ (∀ i, 0 < i → input i = request i) ∧
         input 0≤metricCap ∧ input 0≤measuredExitCap atlas blocks 0 ∧
         let budget := nativeFirstGridBudget atlas blocks input common size positiveSize
         let budgetLive := fun i ↦
