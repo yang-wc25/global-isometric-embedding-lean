@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeInstalledEndpointData
 import CriticalEmbedding.Endpoint.NativeFirstGridBudget
+import CriticalEmbedding.Endpoint.QuarticFeedbackEndpoint
 import CriticalEmbedding.Feedback.ProtectedFirstRows
 
 /-!
