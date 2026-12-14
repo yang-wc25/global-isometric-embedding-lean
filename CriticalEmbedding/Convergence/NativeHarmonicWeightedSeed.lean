@@ -126,7 +126,14 @@ private theorem native_harmonic_half_restrict
   have short (a : S →L[ℝ] ℂ) : ‖restrict a‖ ≤ ‖a‖ :=
     (a.opNorm_comp_le K.subtypeL).trans
       (mul_le_of_le_one_right (norm_nonneg _) K.norm_subtypeL_le)
-  have lifted := native_harmonic_contract op restrict short jet
+  have lifted : ForcingJet m ⟨1,one_pos⟩ O O (restrict ∘ f) price := by
+    refine @native_harmonic_contract n (S →L[ℝ] ℂ) (K →L[ℝ] ℂ)
+      (ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := S) (F := ℂ))
+      (ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := S) (F := ℂ))
+      (ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := K) (F := ℂ))
+      (ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := K) (F := ℂ))
+      m O price f op restrict ?_ jet
+    exact short
   have half := ForcingJet.scale op Subset.rfl (1/2:ℝ) lifted
   have cost : |(1/2:ℝ)| * price ≤ price/2 := by
     apply le_of_eq

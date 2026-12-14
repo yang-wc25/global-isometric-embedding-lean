@@ -129,7 +129,11 @@ theorem native_harmonic_forced_slot
     have signs : (fun y => (carrier y).re • R y + (-(carrier y).im) • I y) =
         (fun y => (carrier y).re • R y - (carrier y).im • I y) := by
       funext y
-      rw [neg_smul, sub_eq_add_neg]
+      apply ContinuousLinearMap.ext
+      intro v
+      change (carrier y).re * R y v + (-(carrier y).im) * I y v =
+        (carrier y).re * R y v - (carrier y).im * I y v
+      rw [neg_mul,sub_eq_add_neg]
     rw [signs] at real
     exact (reps.1 hit).trans real
   · exact (reps.2 hit).trans (formula D₁ (fun y => (carrier y).im) (fun y => (carrier y).re))
