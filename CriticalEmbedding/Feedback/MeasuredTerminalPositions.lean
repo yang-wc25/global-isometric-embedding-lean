@@ -151,9 +151,11 @@ theorem exists_measured_terminal_geometry (A : BufferedScalarAtlas idx n M)
     (fun x hx ↦ (actual x (seen hx)).1)
     (fun k hk x hx ↦ ⟨hess k hk x hx,(actual x (seen hx)).2 k hk⟩)
     frame strength base jets
+  have pair := smoothedCorrectionPair_eq_physical A c s (blocks r).grade pos p.position demand
+  have sameReference : site.reference = Fbar :=
+    congrArg (fun W : M → Y ↦ installedPosition F W σ) (congrArg Prod.fst pair)
   have same : G = native :=
-    (physicalMixedSite_sourceComparison A windows c s hs (blocks r) g F smooth μ hμ hμ₁
-      r fine nonneg small p phase wave).2 i
+    congrArg (fun H : M → Y ↦ nativeReferenceMap A c s H i) sameReference
   have centered : fbar = fun y ↦ native y-(s:ℝ)⁻¹ • Fbar ((A.chart i).symm (c i)) :=
     native_centered_position_eq A c s Fbar i
   have columns : carrierTransportedFrame f fbar frame =

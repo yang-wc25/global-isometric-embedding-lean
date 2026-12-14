@@ -248,6 +248,7 @@ def MeasuredTerminalReadout (ag : BufferedScalarAtlas «ι» n M)
 private theorem measured_terminal_from_height (ag : BufferedScalarAtlas «ι» n M)
     (metric : Reference.Draft.Metric n M) (large : 7 ≤ n) (ch dh : ℝ)
     (e : Installation.FiniteInstallationFamily.Scale) (μ : ℝ) (F : M → Target)
+    (_smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
     (lastOrder : ℕ) (target amp : ℝ) (posμ : 0 < μ) (oneμ : μ ≤ 1)
     (read : measuredOriginalDistance metric = measuredOriginalDistance metric →
       Reference.Draft.heightMargins (criticalHeightReadout n large ∘ F)
@@ -414,8 +415,13 @@ theorem elect_original_measured_rows_before_blocks
     refine ⟨narrow,actual.2.1,actual.1,elliptic,outerZero,?_⟩
     rw [outerZero.trans fineZero.symm]
     exact fineLow
-  · refine measured_terminal_from_height atlas g h₇ cb db e (A*totalRatio τ t) _ order₀ _ _
-      slopePos slopeOne geometry.2.2 ?_ ?_
+  · let amp := installedQuarticAmplitude atlas blocks budget size positiveSize
+    let target := (firstDemandPrice atlas (blocks.block 1).grade tolerance ⟨amp,spec.1⟩ : ℝ)
+    -- Infer the map from this very installation before matching the outer
+    -- conclusion, whose terminal map is written with different local abbreviations.
+    have package := measured_terminal_from_height atlas g h₇ cb db e (A*totalRatio τ t)
+      _ geometry.1 order₀ target amp slopePos slopeOne geometry.2.2
+    refine package ?_ ?_
     · intro centers
       obtain ⟨narrow,jets,_⟩ := fineEntry centers
       exact (pay order₀ gradeFits g _ geometry.1 centers e narrow (A*totalRatio τ t) jets).2.2.1
