@@ -50,7 +50,7 @@ theorem history_multipliers (a : I) (d : Pos) (x : X) (hx : x ∈ «D».domain)
   let t := G.historyIntensity pol T C degree d
   change ((G.mother pol a).siteIntensity t x * G.jacobian a x) *
     (if x ∈ (G.plan a).tube.centerWindow then ((G.menu a).mark θ ((d:ℝ),x)).weight else 0) = _
-  rw [if_pos active,mul_assoc]
+  rw [ite_eq_left active,mul_assoc]
   exact congrArg (fun u : ℝ => u * (G.jacobian a x * ((G.menu a).mark θ ((d:ℝ),x)).weight))
     (G.mother_intensity pol a z t)
 
@@ -135,6 +135,18 @@ def stencilBody (p : Ix) : Set M :=
   (site.chart i).symm '' primaryCutoffBody
     (fun y => (G.menu p.1).cutoff (G.radius p.1 d • y)) ((family p.1).centre p.2) d
 
+private theorem cutoff_image_displacement (e : OpenPartialHomeomorph M X)
+    (χ : X → ℝ) (ρ : ℝ) (c : X) (w : Pos)
+    (target : primaryCutoffBody (fun y => χ (ρ • y)) c w ⊆ e.target) :
+    ∀ y ∈ e.symm '' primaryCutoffBody (fun t => χ (ρ • t)) c w,
+      ∃ v : X, ρ • v ∈ tsupport χ ∧ e y - c = (w:ℝ) • v := by
+  rintro _ ⟨z,hz,rfl⟩
+  rw [e.right_inv (target hz)]
+  obtain ⟨v,hv,rfl⟩ := hz
+  have dilation : Continuous (fun t : X => ρ • t) := continuous_const_smul ρ
+  have live : ρ • v ∈ tsupport χ := tsupport_comp_subset_preimage χ dilation hv
+  exact ⟨v,live,add_sub_cancel_left c ((w:ℝ) • v)⟩
+
 /-- Both components occupy the very same closed body in the source chart. -/
 theorem stencil_body_spec
     (cap : ∀ a, (d:ℝ) ≤ (G.plan a).cap)
@@ -162,13 +174,7 @@ theorem stencil_body_spec
   · change tsupport (((G.plan a).family d x).imagPosition θ) ⊆ body
     rw [positions]
     exact B.imag_spec.2.1
-  · rintro _ ⟨z,hz,rfl⟩
-    have inside : z ∈ (site.chart i).target := B.target hz
-    rw [(site.chart i).right_inv inside]
-    obtain ⟨v,hv,rfl⟩ := hz
-    refine ⟨v,tsupport_comp_subset_preimage (G.menu a).cutoff
-      (continuous_const.smul continuous_id) hv,?_⟩
-    exact add_sub_cancel_left _ _
+  · exact cutoff_image_displacement (site.chart i) (G.menu a).cutoff (G.radius a d) x d B.target
 
 #print axioms stencil_body_spec
 

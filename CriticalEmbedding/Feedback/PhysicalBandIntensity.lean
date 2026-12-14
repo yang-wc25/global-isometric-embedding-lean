@@ -16,9 +16,9 @@ variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (
 
 namespace PhysicalMeanMenu
 variable {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F e σ}
-  {z : E n} {hz : z ∈ D.domain} {Ω : Type*} [MeasurableSpace Ω]
-  (P : PhysicalMeanMenu D z hz Ω)
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F e σ}
+  {z : E n} {hz : z ∈ «D».domain} {Ω : Type*} [MeasurableSpace Ω]
+  (P : PhysicalMeanMenu «D» z hz Ω)
 
 private theorem exp_le_tangent_payment (s : ℝ) :
     Real.exp s ≤ 1 + Real.exp s * s := by
@@ -75,12 +75,12 @@ namespace SpatialGaussianFamily
 variable {«ι» I P : Type*} [Fintype «ι»] [Fintype I] [T2Space M]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
   {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
-  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
   (G : SpatialGaussianFamily A I)
 
 include G in
-theorem menu_count (z : D.domain) (b : Fin (A z).count) :
+theorem menu_count (z : «D».domain) (b : Fin (A z).count) :
     ((A z).menu b).count ≤ Fintype.card I := by
   let f := fun j : Fin ((A z).menu b).count => (G.labels z).symm ⟨b,j⟩
   have hf : Function.Injective f := by
@@ -90,13 +90,13 @@ theorem menu_count (z : D.domain) (b : Fin (A z).count) :
   simpa only [Fintype.card_fin] using Fintype.card_le_of_injective f hf
 
 include G in
-theorem menu_weight_upper (z : D.domain) (b : Fin (A z).count) (j : Fin ((A z).menu b).count) :
+theorem menu_weight_upper (z : «D».domain) (b : Fin (A z).count) (j : Fin ((A z).menu b).count) :
     ((A z).menu b).positiveWeight j ≤ (Fintype.card I:ℝ) :=
   (((A z).menu b).positive_weight_le_count ((A z).signed b) j).trans
     (Nat.cast_le.mpr (G.menu_count z b))
 
 include G in
-theorem menu_weight_bounds (z : D.domain) (b : Fin (A z).count) {K δ : ℝ}
+theorem menu_weight_bounds (z : «D».domain) (b : Fin (A z).count) {K δ : ℝ}
     (hd : 0 < δ)
     (visible : ∀ u : E ((A z).menu b).dim, u ≠ 0 →
       ∃ j, δ * ‖u‖ ≤ inner ℝ (((A z).menu b).vector j) u)
@@ -107,7 +107,7 @@ theorem menu_weight_bounds (z : D.domain) (b : Fin (A z).count) {K δ : ℝ}
     (Nat.cast_le.mpr (G.menu_count z b)) visible j bounded
 
 include G in
-theorem menu_weight_bounds_of_unit (z : D.domain) (b : Fin (A z).count) {K δ : ℝ}
+theorem menu_weight_bounds_of_unit (z : «D».domain) (b : Fin (A z).count) {K δ : ℝ}
     (hd : 0 < δ)
     (visible : ∀ u : E ((A z).menu b).dim, ‖u‖ = 1 →
       ∃ j, δ ≤ inner ℝ (((A z).menu b).vector j) u)
