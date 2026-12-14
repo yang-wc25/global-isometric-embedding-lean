@@ -104,9 +104,9 @@ def physicalResponse {J : ℕ} (W : X → ℝ) (r d : ℝ) (S : Finset Ix) (F : 
 /-- One finite signed solve on a physical stencil. The rough tail price,
 the row sum and the choice of depth are derived here. The only remaining
 aggregate prices concern the finitely many retained signed terms. -/
-theorem physical_gain_from_finite_rows (par : PhysicalFeedbackParameters n stage)
-    (J : ℕ) (c : ℝ) (hc : 0 < c) :
-    ∃ depth : ℕ, 0 < depth ∧
+theorem physical_gain_depth (par : PhysicalFeedbackParameters n stage)
+    (J : ℕ) :
+    ∃ depth : ℕ, 0 < depth ∧ ∀ c : ℝ, 0 < c →
     ∀ P M cost : ℝ, 0 ≤ P → 0 ≤ M → 0 ≤ cost → ∃ cap : Pos,
     ∀ a : ℝ, 0 < a → a ≤ (cap:ℝ) →
     ∀ (r d v w : Pos), (r:ℝ) ≤ d → (d:ℝ) ≤ w →
@@ -132,9 +132,10 @@ theorem physical_gain_from_finite_rows (par : PhysicalFeedbackParameters n stage
   let gain := blockExponent stage / 640
   have gp : 0 < gain := div_pos (blockExponent_pos _) (by norm_num)
   obtain ⟨depth,dp,entry⟩ := signed_balance_entry gp (nativeJetLoss par J)
+  refine ⟨depth,dp,?_⟩
+  intro c hc
   obtain ⟨K,hK,columns⟩ := physical_column_total (V:=V) n J c hc
   obtain ⟨Q,hQ,prices⟩ := physical_signed_row (V:=V) n J c hc
-  refine ⟨depth,dp,?_⟩
   intro P M cost np nm nc
   let C := cost * (Q*P*M) * (128/33)
   let V₀ := K*P*M
@@ -177,6 +178,36 @@ theorem physical_gain_from_finite_rows (par : PhysicalFeedbackParameters n stage
       (fun _ i _ _ => (regular i).contDiffAt) v J bill (fun k hk _ => head k hk)
       (fun _ k hk z _ => tail z k hk)
   exact ⟨u,range,solution,read ()⟩
+
+#print axioms physical_gain_depth
+
+theorem physical_gain_from_finite_rows (par : PhysicalFeedbackParameters n stage)
+    (J : ℕ) (c : ℝ) (hc : 0 < c) :
+    ∃ depth : ℕ, 0 < depth ∧
+    ∀ P M cost : ℝ, 0 ≤ P → 0 ≤ M → 0 ≤ cost → ∃ cap : Pos,
+    ∀ a : ℝ, 0 < a → a ≤ (cap:ℝ) →
+    ∀ (r d v w : Pos), (r:ℝ) ≤ d → (d:ℝ) ≤ w →
+      (d:ℝ) = Real.sqrt (a^(blockExponent stage + 2*par.β)) →
+      (v:ℝ) = Real.sqrt (a^blockExponent stage) →
+      (w:ℝ) = 33*a^(blockExponent stage/2-blockExponent stage/640)/128 →
+    ∀ W : X → ℝ, ContDiff ℝ ∞ W → WeightedJetBound (J+1) w univ W P →
+    ∀ (S : Finset Ix) (F : Ix → X → V), (∀ i ∈ S, ContDiff ℝ ∞ (F i)) →
+      (∀ i ∈ S, ∀ y, ∀ k ≤ J, ‖iteratedFDeriv ℝ k (F i) y‖ ≤ M * Real.exp (-c*‖y‖^2)) →
+    ∀ (B : ↥S → ℝ) (x : ↥S → X)
+      (L : ↥S → ∀ k : Fin (J+1), (X [×k.val]→L[ℝ] V) →L[ℝ] ℝ),
+      (∀ i, 0 < B i) → (∀ i, (∑ k, ‖L i k‖) ≤ cost * B i) →
+      let R := physicalResponse W r d S F x L
+      let A := fun j : ↥S => ((d:ℝ)^2)⁻¹ • physicalColumn W r d j.val (F j.val)
+      let G := -signedResponse B R
+      ∀ bill : ℕ → ℝ,
+      (∀ k < depth, WeightedJetBound J v univ (fun z =>
+        ∑ i, (G^k) (1 : ↥S → ℝ) i • A i z) (bill k)) →
+      ∃ u : ↥S → ℝ, (∀ i, 1/2 ≤ u i ∧ u i ≤ 3/2) ∧
+        (∀ i, u i * B i = B i - ∑ j, u j * R i j) ∧
+        WeightedJetBound J v univ (fun z => ∑ j, u j • A j z)
+          ((∑ k ∈ Finset.range depth, bill k) + a^(9/8:ℝ)) := by
+  obtain ⟨depth,pos,pay⟩ := physical_gain_depth (V:=V) par J
+  exact ⟨depth,pos,pay c hc⟩
 
 #print axioms physical_gain_from_finite_rows
 

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.MeasuredGain
 import CriticalEmbedding.Feedback.HistoryFreezing
 import CriticalEmbedding.Feedback.AngularFreezing
 import CriticalEmbedding.Feedback.CombinedReturn
@@ -1128,6 +1129,54 @@ theorem ReachedGaussianPartition.registered_history_freezing
     (Finset.single_le_sum (f:=fee) (fun a _ => nonneg a) (Finset.mem_univ i))
 
 #print axioms ReachedGaussianPartition.registered_history_freezing
+
+/-- The owner result on the actual reached zero coefficient with its
+original polarization and its actual chart partition. -/
+theorem ReachedGaussianTarget.registered_smooth_owner_gain
+    (T : ReachedGaussianTarget R E₀) (order j : ℕ) (C : ℝ)
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (J q : ℕ)
+    (high : (9/8:ℝ) < par.β*((q:ℝ)+1)) :
+    ∃ depth : ℕ, 0 < depth ∧
+    let N := registeredIntegralDepth n J J depth
+    ∀ fees : Fin (J+1) → ℝ, (∀ k, 0 ≤ fees k) →
+    let z₀ := (R i.val).center
+    let w := E₀.width i.val
+    let χ := SpatialGaussianFamily.ownerPacketWindow z₀ w (E₀.buffer i.val).1
+    let H := (E₀.gaussian R order i).windowedOriginalTensor
+      (E₀.energy R order i) a (T.intensities R E₀ j C i) 0 χ
+    let W := materialChartPart (site.chart (owner i.val)) (E₀.part i)
+    ∃ amount ≥ (0:ℝ), ∃ cap : Pos, ∀ h₁ : ℝ, 0 < h₁ → h₁ ≤ (cap:ℝ) →
+      ∀ step d v : Pos, (step:ℝ) = (d:ℝ)*h₁^par.β →
+        (d:ℝ) = Real.sqrt (h₁^(blockExponent stage+2*par.β)) →
+        (v:ℝ) = Real.sqrt (h₁^blockExponent stage) →
+      let S₀ := physicalLatticeSites (closedBall z₀ w) (isCompact_closedBall _ _) step
+      ∀ B : ↥S₀ → ℝ, (∀ i, 0 < B i) →
+      ∀ L : ∀ k : Fin (J+1), X → (X [×k.val]→L[ℝ] (StrongDual ℝ S)) →L[ℝ] ℝ,
+        (∀ k, SpatialGaussianFamily.responseSlotPrice (Y:=(StrongDual ℝ S)) N v k.val (L k) (fees k)) →
+        let x := fun i : ↥S₀ => physicalLatticeSite (step:ℝ) i.val
+        let profile := fun (i : Fin n → ℤ) y => H (physicalLatticeSite (step:ℝ) i,y)
+        let adjusted := physicalResponse W step d S₀ profile x (fun i k => B i • L k (x i))
+        let column := fun i : ↥S₀ => ((d:ℝ)^2)⁻¹ • physicalColumn W step d i.val (profile i.val)
+        ∃ u : ↥S₀ → ℝ, (∀ i, 1/2 ≤ u i ∧ u i ≤ 3/2) ∧
+          (∀ i, u i * B i = B i - ∑ j, u j * adjusted i j) ∧
+          WeightedJetBound J v univ (fun y => ∑ i : ↥S₀, u i • column i y) amount := by
+  obtain ⟨depth,dp,solve⟩ :=
+    (E₀.gaussian R order i).solve_owner_freezing (E₀.energy R order i) par J q high
+  refine ⟨depth,dp,?_⟩
+  intro N fees nn z₀ w χ field W
+  have support : tsupport W ⊆ closedBall z₀ (w/2) := by
+    have src : tsupport (E₀.part i : M → ℝ) ⊆ (site.chart (owner i.val)).source :=
+      (E₀.subordinate i).trans inter_subset_left
+    unfold W
+    rw [materialChartPart_tsupport _ _ src]
+    rintro _ ⟨p,hp,rfl⟩
+    exact mem_closedBall.mpr (mem_ball.mp (E₀.subordinate i hp).2).le
+  exact solve a (T.intensities R E₀ j C i) (T.coefficient R E₀ order j C i a)
+    z₀ w (E₀.buffer i.val).1 ((E₀.buffer i.val).2.trans inter_subset_left)
+    W (E₀.charts i).1 support fees nn
+
+#print axioms ReachedGaussianTarget.registered_smooth_owner_gain
 
 end OwnerFreezing
 
