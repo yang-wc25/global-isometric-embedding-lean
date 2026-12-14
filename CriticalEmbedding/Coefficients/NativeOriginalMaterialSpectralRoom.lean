@@ -5103,7 +5103,7 @@ theorem original_prefix_window_curvature {m₀ degrees:ℕ} {Idx:Type*} [Fintype
 the positive jets of the actual projected material row. The unrestricted
 prefix Hessian enters only the later amplitude ceiling. Order one is
 paid even at unit spatial scale. -/
-theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
+theorem elected_original_frozen_positive_jet_prices_on_observations {Idx S:Type*} [Fintype Idx]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] {q₀:ℕ}
     (tensor:S≃ₗ[ℝ]SymmetricSquare (E n)) (atlas:BufferedScalarAtlas Idx n M)
     (m₀ J:ℕ) (a L bill low columns:ℝ) (positive:0<a)
@@ -5122,7 +5122,7 @@ theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
         let e:=atlas.chart i
         let prior:=nativePosition (F ∘ (e.symm:E n→M)) (centers i) s
         let fn:=nativePosition (Fbar ∘ (e.symm:E n→M)) (centers i) s
-        ContDiffOn ℝ ∞ fn Ω → (∀ x∈Ω,Injective (fderiv ℝ fn x)) →
+        ContDiffOn ℝ ∞ fn Ω →
         (∀ x∈K,fderiv ℝ fn x∈FirstJetClass.firstJets L a) →
         (∀ z∈K,∀ k≤J,‖μ⁻¹ • iteratedFDeriv ℝ (k+2) prior z‖≤bill+1+(if k=0 then H else 1)) →
         ∀ U:E q₀→L[ℝ] E (criticalDim n),‖U‖≤columns →
@@ -5145,7 +5145,7 @@ theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
   have hB:0≤B:=mul_nonneg (hzNN.trans (le_max_left _ _)) (pow_nonneg (by linarith) _)
   refine ⟨(1+B)⁻¹,inv_pos.mpr (by linarith),?_⟩
   intro centers s small β μ bp bu buffer pos cap F W hF hW reached demand i Ω K v op inside observed
-    unit fit native pair Fbar e prior fn smooth immersion classAt source U bound ref row k hk kJ z hz
+    unit fit native pair Fbar e prior fn smooth classAt source U bound ref row k hk kJ z hz
   have nativeEq:=smoothedCorrectionPair_eq_physical atlas centers s m₀ bp W demand
   have pay (l:ℕ) (ord:l≤J) (x:E n) (inK:x∈K) :
       β^(l-1)*‖μ⁻¹ • (iteratedFDeriv ℝ (l+2) fn x-iteratedFDeriv ℝ (l+2) prior x)‖≤C*low := by
@@ -5199,11 +5199,61 @@ theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
     calc _ = (v:ℝ)*(μ*B):=by dsimp only [B];ring
          _ ≤ μ*B:=mul_le_of_le_one_left (mul_nonneg pos.le hB) unit
          _ ≤ 1:=by nlinarith only [smallAmplitude,pos]
-  have covered:=projection v Ω K op inside fn smooth immersion classAt μ hess high pos hzNN hiNN scaled zero above
-  have paid:=frozen_material_positive_jets tensor v op inside fn smooth μ hess high P pos hzNN hiNN
+  let V := Ω ∩ (fderiv ℝ fn) ⁻¹' {A | Injective A}
+  have ov : IsOpen V :=
+    (smooth.fderiv_of_isOpen (m := 0) op (by simp)).continuousOn.isOpen_inter_preimage
+      op ContinuousLinearMap.isOpen_injective
+  have sub : V ⊆ Ω := inter_subset_left
+  have insideV : K ⊆ V := fun x hx => ⟨inside hx,
+    CriticalEmbedding.Installation.UniformPolar.injective_of_lower
+      (fderiv ℝ fn x) a positive (classAt x hx).2⟩
+  have covered:=projection v V K ov insideV fn (smooth.mono sub) (fun _ h => h.2) classAt
+    μ hess high pos hzNN hiNN scaled zero above
+  have paid:=frozen_material_positive_jets tensor v ov insideV fn (smooth.mono sub) μ hess high P pos hzNN hiNN
     covered zero above U columns bound k hk kJ z hz
   change (v:ℝ)^k*‖iteratedFDeriv ℝ k row z‖≤1+money
   exact paid.trans (by change money≤1+money; linarith)
+
+/-- The original open-domain interface reuses the price selected solely
+from its observation-set first-jet bounds. No price or amplitude cap is
+selected again when the immersion hypothesis is supplied. -/
+theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] {q₀:ℕ}
+    (tensor:S≃ₗ[ℝ]SymmetricSquare (E n)) (atlas:BufferedScalarAtlas Idx n M)
+    (m₀ J:ℕ) (a L bill low columns:ℝ) (positive:0<a)
+    (billNN:0≤bill) (lowNN:0≤low) (columnsNN:0≤columns) :
+    ∃ price>0,∀ H:ℝ,0≤H → ∃ maxAmplitude>0,
+      ∀ (centers:Idx→E n) (s:TerminalMetricBudget.Scale) (small:(s:ℝ)≤1) (β μ:ℝ),
+      0<β → β≤1 → 2*β≤atlas.radius → 0<μ → μ≤maxAmplitude →
+      ∀ (F W:M→E (criticalDim n)),ContMDiff IM 𝓘(ℝ,E (criticalDim n)) ∞ F →
+      ∀ hW:ContMDiff IM 𝓘(ℝ,E (criticalDim n)) ∞ W,‖atlas.lowPosition centers s W hW‖≤low →
+      ∀ (demand:SymmetricTensorSection (I:=IM) (M:=M)) (i:Idx)
+        (Ω K:Set (E n)) (v:TerminalMetricBudget.Scale),IsOpen Ω → K⊆Ω → K⊆atlas.observationSet centers s i →
+        (v:ℝ)≤1 → (J≤1 ∨ (v:ℝ)≤β) →
+        let native:=TransferAtlas.ofBufferedScalarAtlas atlas centers s small
+        let pair:=smoothedCorrectionPair m₀ β native.part native.chart native.cutoff W demand
+        let Fbar:=installedPosition F pair.1 ((s:ℝ)*μ)
+        let e:=atlas.chart i
+        let prior:=nativePosition (F ∘ (e.symm:E n→M)) (centers i) s
+        let fn:=nativePosition (Fbar ∘ (e.symm:E n→M)) (centers i) s
+        ContDiffOn ℝ ∞ fn Ω → (∀ x∈Ω,Injective (fderiv ℝ fn x)) →
+        (∀ x∈K,fderiv ℝ fn x∈FirstJetClass.firstJets L a) →
+        (∀ z∈K,∀ k≤J,‖μ⁻¹ • iteratedFDeriv ℝ (k+2) prior z‖≤bill+1+(if k=0 then H else 1)) →
+        ∀ U:E q₀→L[ℝ] E (criticalDim n),‖U‖≤columns →
+          let ref:=fun z=>(firstJetNormal (fderiv ℝ fn z)).starProjection.comp U
+          let row:=CriticalEmbedding.Convergence.physicalMaterialShapeRow tensor μ fn ref
+            (fun _=>ContinuousLinearMap.id ℝ (E q₀))
+          ∀ k,0<k → k≤J → ∀ z∈K,(v:ℝ)^k*‖iteratedFDeriv ℝ k row z‖≤price := by
+  obtain ⟨price,pricePos,select⟩:=elected_original_frozen_positive_jet_prices_on_observations (q₀:=q₀)
+    tensor atlas m₀ J a L bill low columns positive billNN lowNN columnsNN
+  refine ⟨price,pricePos,?_⟩
+  intro H hH
+  obtain ⟨cap,capPos,use⟩:=select H hH
+  refine ⟨cap,capPos,?_⟩
+  intro centers s small β μ bp bu buffer pos smallAmplitude F W hF hW reached demand i Ω K v op inside observed
+    unit fit native pair Fbar e prior fn smooth immersion classAt source
+  exact use centers s small β μ bp bu buffer pos smallAmplitude F W hF hW reached demand i Ω K v
+    op inside observed unit fit smooth classAt source
 
 end OriginalTerminalCurvature
 
@@ -7347,6 +7397,7 @@ end ElectedNamedTranspose
 #print axioms exists_original_divided_terminal_price
 #print axioms original_prefix_window_before_chart_grade
 #print axioms original_prefix_window_curvature
+#print axioms elected_original_frozen_positive_jet_prices_on_observations
 #print axioms elected_original_frozen_positive_jet_prices
 #print axioms exists_original_preterminal_history_price
 #print axioms exists_preterminal_pulse_increment_price
