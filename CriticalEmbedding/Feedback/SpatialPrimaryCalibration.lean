@@ -158,7 +158,7 @@ theorem SamplingEntry.calibrated_cover
       2 (loss r).dimension (loss r).exponent (activeIntegerPacketModes L.chart source body b z)
       L.positive L.small (δ:=1) zero_le_one (by simpa only [NNReal.coe_ofNat] using actual)
     rw [calibrated]
-    simpa only [ForcingSeedRate.value,NNReal.coe_mul,τ,Nat.cast_zero,mul_zero,zero_div,
+    simpa only [ForcingSeedRate.value,NNReal.coe_mul,show (τ:ℝ) = P.β+P.η from rfl,Nat.cast_zero,mul_zero,zero_div,
       Real.rpow_zero,mul_one,neg_mul] using bought.bound
   exact ⟨⟨source,body,primary,closed,re,im,label,count.coefficient,count.loss*τ,paid⟩,
     rfl,rfl,rfl,rfl,rfl⟩
