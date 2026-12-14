@@ -57,14 +57,15 @@ private theorem band_cost {a b w m : ℝ} {r : ℕ} (cost : ℝ≥0) (target : P
   have unit : u ≤ 1 := Real.rpow_le_one positive.le small hp.le
   have front : (1+|m|)*u ≤ 2 := by
     rw [Real.rpow_neg positive.le] at speed
-    have bound : |m|*u ≤ 1 := (mul_le_mul_of_nonneg_right speed live.le).trans_eq
+    have bound : |m| * u ≤ 1 := (mul_le_mul_of_nonneg_right speed live.le).trans_eq
       (inv_mul_cancel₀ live.ne')
     rw [add_mul,one_mul]
     exact (add_le_add unit bound).trans_eq (by norm_num)
   have amount : u*(2*(cost:ℝ)) ≤ min (target:ℝ) 1 := by
     have cap := fixedSourceThreshold_spec nn hp (lt_min target.property zero_lt_one)
-    simpa only [one_mul,pow_one] using cap.2.2 a 1 positive paid zero_lt_one le_rfl
-      1 le_rfl (2*(cost:ℝ)) nn le_rfl
+    have price := cap.2.2 a 1 positive paid zero_lt_one le_rfl 1 le_rfl (2*(cost:ℝ)) nn le_rfl
+    rw [one_mul,pow_one] at price
+    exact price
   let gain := a^(physicalFeedbackMargin r)
   have hg : 0 ≤ gain := Real.rpow_nonneg positive.le _
   have ratio : w/b ≤ gain*(u*u) := (div_le_iff₀ hb).mpr credit
@@ -117,7 +118,7 @@ theorem transport_product_after_spatial_loss (n r : ℕ) (a : ℝ)
     exact balance.trans (nativeGridFeedbackDepth_spec n r).1.le
   have amount : (∏ i, factor i) ≤ a^(desired+loss) := calc
     _ ≤ ∏ _i : Fin count, a^(physicalFeedbackMargin r) :=
-      Finset.prod_le_prod (fun i _ ↦ nonneg i) (fun i _ ↦ bounded i)
+      Finset.prod_le_prod₀ (fun i _ ↦ nonneg i) (fun i _ ↦ bounded i)
     _ = (a^(physicalFeedbackMargin r))^count := by
       rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
     _ = a^(physicalFeedbackMargin r*(count:ℝ)) :=
