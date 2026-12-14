@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.AngularDegree
 import CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
 import Mathlib.Analysis.Convex.Caratheodory
@@ -872,28 +873,6 @@ theorem registered_fine_lattice_coarse_price (n J N : ℕ) (enough : J ≤ N) :
   rw [mul_add]
   exact add_le_add mid err
 
-/-- The actual fine mesh pays the lattice loss exactly, with no change
-of either wavelength or the lattice spacing. -/
-theorem registered_fine_lattice_ratio {n stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    {h : ℝ} (hp : 0 < h) (small : h ≤ 1) :
-    let w := Real.sqrt (h^blockExponent stage)
-    let d := Real.sqrt (h^(blockExponent stage+2*par.β))
-    let step := d*h^par.β
-    step ≤ d ∧ w/d*(step/d) = 1 := by
-  intro w d step
-  have dp : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
-  have wp : 0 < w := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
-  have eq : d/w = h^par.β := by
-    dsimp only [d,w]
-    rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul hp.le,
-      ← Real.rpow_sub hp]
-    congr 1
-    ring
-  refine ⟨mul_le_of_le_one_right dp.le (Real.rpow_le_one hp.le small par.beta_pos.le),?_⟩
-  dsimp only [step]
-  rw [← eq]
-  field_simp [dp.ne',wp.ne']
-
 /-- Apply the signed read to the assembled coarse jet, keeping the
 fine target and the original integration width. -/
 theorem registered_fine_assembled_gain {n stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -983,57 +962,6 @@ theorem registered_fine_angular_price (n J N : ℕ) (enough : J ≤ N) :
     _ = _ := by
       simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,common,diff,Finset.sum_sub_distrib]
       ring
-
-/-- Choose the number of angular moments before the price of the finite
-rule is known. The amplitude is chosen last. This allows the coefficient
-to depend on the degree and all spatial derivatives in the observation. -/
-theorem registered_angular_degree {β : ℝ} (positive : 0 < β) (J : ℕ) (loss target : ℝ) :
-    ∃ first : ℕ, ∀ degree : ℕ, first ≤ degree → ∀ C radius : ℝ, 0 ≤ C → 0 ≤ radius →
-    ∃ cap : {s : ℝ // 0 < s}, ∀ h : ℝ, 0 < h → h ≤ (cap:ℝ) →
-    ∀ w d step : {s : ℝ // 0 < s}, (step:ℝ) = (d:ℝ) * h^β →
-    (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 →
-    ∀ (n : ℕ) (charge : ℝ), charge ≤ C * h^(-loss) * (radius * h^β)^(degree+1) →
-      |((step:ℝ)/(d:ℝ))^n| * ((max 1 ((w:ℝ)/(d:ℝ)))^J * charge) ≤ h^target := by
-  obtain ⟨q,hq⟩ := exists_nat_gt ((target + 1 + loss) / β)
-  refine ⟨J+q,?_⟩
-  intro degree enough C radius nn nr
-  let A := C * radius^(degree+1)
-  have na : 0 ≤ A := mul_nonneg nn (pow_nonneg nr _)
-  have buy := fixedSourceThreshold_spec na zero_lt_one zero_lt_one
-  refine ⟨⟨fixedSourceThreshold A 1 1,buy.1⟩,?_⟩
-  intro h hp entered w d step hs fit n charge paid
-  have small : h ≤ 1 := entered.trans buy.2.1.le
-  have budget : h * A ≤ 1 := by
-    simpa only [one_mul,pow_one,Real.rpow_one] using
-      buy.2.2 h 1 hp entered zero_lt_one le_rfl 1 le_rfl A na le_rfl
-  have ratio : (step:ℝ)/(d:ℝ) = h^β := by rw [hs,mul_div_cancel_left₀ _ d.property.ne']
-  rw [ratio] at fit ⊢
-  have hpβ := Real.rpow_pos_of_pos hp β
-  have narrow := Real.rpow_le_one hp.le small positive.le
-  have eq : (w:ℝ)/(d:ℝ) = h^(-β) := by
-    rw [Real.rpow_neg hp.le]
-    exact eq_inv_of_mul_eq_one_left fit
-  have large : 1 ≤ (w:ℝ)/(d:ℝ) := by
-    exact fit.symm.le.trans (mul_le_of_le_one_right (div_nonneg w.property.le d.property.le) narrow)
-  have expo : target + 1 ≤ -β * (J:ℝ) + -loss + β * ((degree+1:ℕ):ℝ) := by
-    have ht := (div_lt_iff₀ positive).mp hq
-    have extra : (J:ℝ) + q ≤ ((degree+1:ℕ):ℝ) := by exact_mod_cast enough.trans (Nat.le_succ _)
-    nlinarith only [ht,mul_le_mul_of_nonneg_left extra positive.le]
-  rw [max_eq_right large,eq,abs_of_nonneg (pow_nonneg hpβ.le _)]
-  calc
-    _ ≤ (h^β)^n * ((h^(-β))^J * (C * h^(-loss) * (radius * h^β)^(degree+1))) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left paid (by positivity)) (by positivity)
-    _ ≤ (h^(-β))^J * (C * h^(-loss) * (radius * h^β)^(degree+1)) :=
-      mul_le_of_le_one_left (by positivity) (pow_le_one₀ hpβ.le narrow)
-    _ = A * h^(-β * (J:ℝ) + -loss + β * ((degree+1:ℕ):ℝ)) := by
-      rw [mul_pow radius,← Real.rpow_mul_natCast hp.le,← Real.rpow_mul_natCast hp.le,
-        Real.rpow_add hp,Real.rpow_add hp]
-      unfold A
-      ring
-    _ ≤ A * h^(target+1) :=
-      mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp small expo) na
-    _ = h * A * h^target := by rw [Real.rpow_add hp,Real.rpow_one]; ring
-    _ ≤ _ := mul_le_of_le_one_left (by positivity) budget
 
 section FineNeumann
 variable {I : Type*} [Fintype I]
@@ -1368,14 +1296,6 @@ theorem registered_live_truncation (stage : ℕ) (C K loss : ℝ) (cn : 0 ≤ C)
   intro V _ _ f budget
   exact (err t V f).trans (deep h η hp hs pos.le le_rfl _ budget)
 
-/-- Number of center derivatives needed on the mass, counted backwards
-from the last retained Neumann term. At a step with output order j we
-use the lattice rule N=j. -/
-def registeredIntegralDepth (n q L : ℕ) : ℕ → ℕ
-  | 0 => L+(L+n+1)
-  | k+1 => let j := registeredIntegralDepth n q L k + q
-           j+(j+n+1)
-
 theorem registered_integral_depth_cost (n q L k : ℕ) :
     registeredIntegralDepth n q L k + (2*q+n+1) =
       2^k * (L+(L+n+1)+(2*q+n+1)) := by
@@ -1476,28 +1396,6 @@ section ActualTail
 open Filter
 open scoped Topology
 
-/-- First choose the degree independently of the angular price constant.
-The same amplitude cap then works for every room, including empty tables. -/
-theorem registered_fine_room_degree {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (J : ℕ) (loss target : ℝ) :
-    ∃ first : ℕ, ∀ degree : ℕ, first ≤ degree → ∀ B radius : ℝ, 0 ≤ B → 0 ≤ radius →
-    ∃ cap : Pos, ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ (cap:ℝ) →
-      ∀ w d step : Pos, (w:ℝ) = Real.sqrt (h^blockExponent stage) →
-        (d:ℝ) = Real.sqrt (h^(blockExponent stage+2*par.β)) → (step:ℝ) = (d:ℝ) * h^par.β →
-        (step:ℝ) ≤ d ∧ (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 ∧
-          ∀ charge : ℝ, charge ≤ B * h^(-loss) * (radius * h^par.β)^(degree+1) →
-            |((step:ℝ)/(d:ℝ))^n| * ((max 1 ((w:ℝ)/(d:ℝ)))^J * charge) ≤ h^target := by
-  obtain ⟨first,selectDegree⟩ := registered_angular_degree par.beta_pos J loss target
-  refine ⟨first,?_⟩
-  intro degree enough B radius nn nr
-  obtain ⟨cap,buy⟩ := selectDegree degree enough B radius nn nr
-  refine ⟨cap,?_⟩
-  intro h hp small entered w d step hw hd hs
-  have mesh : (step:ℝ) ≤ d ∧ (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 := by
-    rw [hs,hd,hw]
-    exact registered_fine_lattice_ratio par hp small
-  exact ⟨mesh.1,mesh.2,buy h hp entered w d step hs mesh.2 n⟩
-
 /-- Sum only the active functions at each point. Vanishing on a neighborhood
 removes all derivatives of an inactive contribution. -/
 theorem registered_tail_sum {X I V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fintype I]
@@ -1589,12 +1487,6 @@ theorem registered_tail_threshold (stage J : ℕ) (β C K cost : ℝ)
         dsimp only [z,e,registeredTailLoss]
         congr 1
         ring
-
-/-- One degree suffices for the full decreasing order schedule. -/
-def registeredIterateDegree {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
-    (budget : ℕ) (target : ℝ) : ℕ :=
-  (Finset.range (budget+1)).sup fun J =>
-    (registered_fine_room_degree P J ((blockExponent stage/2+2*P.β)*(n:ℝ)) target).choose
 
 theorem registered_iterate_threshold {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
     (budget : ℕ) (target : ℝ) (degree : ℕ)
