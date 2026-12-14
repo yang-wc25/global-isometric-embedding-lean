@@ -98,17 +98,6 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance openingSubspaceFree {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (U : Submodule ℝ X) : Module.Free ℝ U :=
-  Module.Free.of_divisionRing ℝ U
-
-private local instance openingLinearSpace {X Y : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
-    NormedSpace ℝ (X →L[ℝ] Y) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := Y)
-
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch (n := n) (M := M) (pos := pos) (Nmin := Nmin)
@@ -149,11 +138,16 @@ local notation:max "W_at" w:arg => Forms b P (mark₀ w)
 local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 
+-- Keep the native compression and the field instances of its signed
+-- program fixed across the value, the pointwise result and the window.
+variable (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ)
+  (sign := sign) (plane := plane) (pivot := pivot) F)
+
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
 /-- The full physical meaning of an ordinary opening of one specified
 group and the two elected rows of left coefficients. -/
-def MaterialKernelPatch.RawSignedProgram.ordinaryOpeningAt (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
+def MaterialKernelPatch.RawSignedProgram.ordinaryOpeningAt
     (w : Z) (hx : w.1∈P.rawSource) (j : G) : Prop :=
   P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
     (L.u j w) (L.right j w) (L.left j w)
@@ -166,7 +160,7 @@ local notation "programOpening" =>
 /-- Reuse the actual high-node group, including both nominated right
 directions and the entire identified basis of original left stresses. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
+    (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
     (normal : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w))) :
     programOpening L w hx j := by
   let values : G → Cov := fun i => L.u i w
@@ -189,7 +183,6 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
 /-- In particular all groups have their prescribed ordinary opening at
 every mark in one open neighborhood of the elected high group. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) :
