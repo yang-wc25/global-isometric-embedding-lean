@@ -23,7 +23,6 @@ open CriticalEmbedding.Phase1 SignedPencils.P04 Installation Convergence
 open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary _root_.CriticalEmbedding.Endpoint.SpatialGaussianFamily
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-open _root_.CriticalEmbedding.Endpoint.PhysicalAngles
 
 variable {n : ℕ} {M : Type*}
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
