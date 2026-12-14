@@ -114,12 +114,13 @@ theorem history_selected_address
     obtain ⟨j,hj,rfl⟩ := (support k).mp hk
     simp only [level,history_pad_read]
     obtain ⟨wave,_,inner,visit,_,price⟩ := active j hj
+    change 0 < u at up
     have atCenter := price (point j)
       (closedBall_subset_closedBall (by linarith only [up] : 4*u ≤ 8*u) inner)
     have equal : letter j = draw j (point j) := by
       have delta := atCenter.2
-      rw [dist_self,mul_zero,norm_nonpos_iff,sub_eq_zero] at delta
-      exact delta
+      rw [dist_self,mul_zero] at delta
+      exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm delta (norm_nonneg _)))
     have top := history_wave_ratio par positive base.positive base.small (high j) le_rfl
     have fastest : ref = (bandWidth par levels h levels)^2 := by
       rw [(band_endpoints (h:=h) par positive).2,Real.sq_sqrt (Real.rpow_nonneg base.positive.le _)] <;> rfl
