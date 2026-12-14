@@ -264,7 +264,7 @@ theorem PhysicalFiniteStep.original_decay
     have powers := operation_decay_powers hh hh1 hβ₀ hβ step.input.2
     calc
       _ ≤ sourceState.amplitude^(blockExponent t/2) := by
-        simpa only [pow_one] using powers.1 1 (by omega)
+        simpa only [PhysicalIterationState.width,pow_one] using powers.1 1 (by omega)
       _ ≤ _ := by
         apply Real.rpow_le_rpow_of_exponent_ge hh hh1
         rw [heps]
