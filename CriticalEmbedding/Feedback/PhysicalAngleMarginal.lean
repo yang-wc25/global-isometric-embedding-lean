@@ -33,7 +33,7 @@ theorem sheet_marginal (compact : ∀ j, IsCompact (K j)) (j : J) :
   let B := Set.univ.pi K
   have full := (compactMaterialHaar_spec B (Measure.pi μ) (isCompact_univ_pi compact)).2
   have one := (compactMaterialHaar_spec (K j) (μ j) (compact j)).2
-  have emb := MeasurableEmbedding.subtypeVal (compact j).measurableSet
+  have emb := MeasurableEmbedding.subtype_coe (compact j).measurableSet
   have comm : (Subtype.val : K j → Y j) ∘ sheetRead K j =
       (Function.eval j : (∀ i, Y i) → Y j) ∘ (Subtype.val : B → (∀ i, Y i)) := rfl
   apply emb.map_injective
