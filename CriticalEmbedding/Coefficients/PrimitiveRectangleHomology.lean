@@ -1,0 +1,112 @@
+import CriticalEmbedding.Coefficients.CalibratedRectangleHomology
+
+/-! Primitive vertex classes determine the local Thom isomorphism on a
+complete split normal rectangle. The signed chain relation supplies the
+deck sign, and the boundary of a path supplies constancy on each sheet.
+The integer reading therefore factors through the discrete sheet set. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+namespace CriticalEmbedding.Coefficients.PrimitiveRectangleHomology
+
+open Set Filter Function CategoryTheory CategoryTheory.Limits
+open FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSlicePatches ResidualHomologyPatch
+  IntegralOrientationCover SignedNormalChainComparison SingularSubdivision.Realization
+  SignedSingular NormalChains LocalRelativeHomology
+open scoped Classical Topology Simplicial
+
+variable {X : TopCat.{0}} {τ : X ⟶ X} {c : ℕ} {P : TopPair.{0}}
+
+/-- The class assigned by the operator to the constant zero simplex. -/
+def vertexClass (A : Operator τ c P) (x : X) : Group P c :=
+  classOf P c (atVertex A (LowNormalHomology.point x))
+
+theorem vertexClass_atVertex (A : Operator τ c P) (σ : Simplex X 0) :
+    classOf P c (atVertex A σ) = vertexClass A (CostalkFlagProducts.vertexPoint σ) :=
+  congrArg (fun s => classOf P c (atVertex A s)) (LowNormalHomology.point_vertex σ).symm
+
+/-- The operator sends the boundary of a path to a relative boundary. -/
+theorem vertexClass_path (A : Operator τ c P) {x y : X} (γ : Path x y) :
+    vertexClass A y = vertexClass A x := by
+  apply (classOf_eq P c _ _).mpr
+  refine ⟨A.value 1 (projection τ 1 (atom (LowNormalHomology.pathEdge γ))), ?_⟩
+  have h := A.boundary 0 (projection τ 1 (atom (LowNormalHomology.pathEdge γ)))
+  rw [SignedSingular.boundary_project, LowNormalHomology.path_boundary, map_sub, map_sub] at h
+  exact h
+
+/-- The signed source quotient forces the deck action to negate every vertex class. -/
+theorem vertexClass_flip (A : Operator τ c P) (x : X) :
+    vertexClass A (τ x) = -vertexClass A x := by
+  let σ := LowNormalHomology.point (X := X) x
+  have hp : post τ σ = LowNormalHomology.point (X := X) (τ x) := by
+    apply (TopCat.toSSetObjEquiv X _).injective
+    simp only [post_map, σ, LowNormalHomology.point, Equiv.apply_symm_apply] <;> rfl
+  have ha : atVertex A (post τ σ) = -atVertex A σ := by
+    apply Subtype.ext
+    change A.value 0 (projection τ 0 (atom (post τ σ))) =
+      -(A.value 0 (projection τ 0 (atom σ)))
+    rw [SignedSingular.atom_deck_changes_sign, map_neg]
+  change classOf P c (atVertex A (LowNormalHomology.point (X := X) (τ x))) =
+    -classOf P c (atVertex A σ)
+  rw [← hp, ha, map_neg]
+
+/-- Every integer reading of the vertex classes is continuous on a convex
+base times the discrete orientation sheets. -/
+theorem continuous_vertex_read {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (Z : Set W) (convex : Convex ℝ Z) (center : Z)
+    (e : X ≃ₜ Z × Sheet) (A : Operator τ c P) (read : Group P c → ℤ) :
+    Continuous fun x : X => read (vertexClass A x) := by
+  let contraction := NormalProductPatches.convexPatch Z convex center
+  let χ : Sheet → ℤ := fun sheet => read (vertexClass A (e.symm (center, sheet)))
+  have same : (fun x : X => read (vertexClass A x)) = fun x : X => χ (e x).2 := by
+    funext x
+    let γ : Path (e.symm (center, (e x).2)) x :=
+      { toFun := fun t => e.symm (contraction (t, (e x).1), (e x).2)
+        continuous_toFun := e.symm.continuous.comp
+          ((contraction.continuous.comp (continuous_id.prodMk continuous_const)).prodMk continuous_const)
+        source' := congrArg (fun u => e.symm (u, (e x).2)) (contraction.map_zero_left (e x).1)
+        target' := (congrArg (fun u => e.symm (u, (e x).2))
+          (contraction.map_one_left (e x).1)).trans (e.symm_apply_apply x) }
+    exact congrArg read (vertexClass_path A γ)
+  rw [same]
+  exact (continuous_of_discreteTopology : Continuous χ).comp (continuous_snd.comp e.continuous)
+
+variable {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+  {F : V → Y} {a : V} {O : Set V}
+
+/-- A signed operator on the actual split rectangle is a Thom isomorphism
+when its vertex classes are integral generators. The chain laws supply
+the continuity and sign needed by the calibrated comparison. -/
+theorem induced_isIso (H : ResidualCoordinates F a O) (G : Set V)
+    (good : ∀ p ∈ H.chart.source, p ∈ G ↔ (H.chart p).2 ≠ 0)
+    (i : RadiusPair H) (R : originalPair H G i.s i.r ≅ P)
+    (τ : X ⟶ X) (round : τ ≫ τ = 𝟙 X) (free : ∀ x, τ x ≠ x)
+    (c : ℕ) (pos : 0 < c) (b : Module.Basis (Fin c) ℝ Y)
+    (e : X ≃ₜ Base (F := F) (a := a) i.s × Sheet)
+    (de : ∀ x, e (τ x) = ((e x).1, flip (e x).2))
+    (A : Operator τ c P)
+    (primitive : ∀ σ : Simplex X 0, ∃ r : Group P c ≃+ ℤ,
+      r (classOf P c (atVertex A σ)) = 1) (k : ℕ) :
+    IsIso (NormalProductHomology.induced A k) := by
+  let read : Group P c ≃+ ℤ := (NormalOrientationClass.underlyingGroup
+    ((integral c).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box c)).trans
+      (SignedNormalCharts.normalRead Y pos b)
+  let center : Base (F := F) (a := a) i.s := ⟨0, Metric.mem_ball_self i.hs⟩
+  have co : Continuous fun x : X => read (vertexClass A x) :=
+    continuous_vertex_read (Base (F := F) (a := a) i.s) (convex_ball _ _) center e A read
+  exact CalibratedRectangleHomology.induced_isIso H G good i R τ round free c pos b e de
+    (vertexClass A) (fun x => primitive (LowNormalHomology.point (X := X) x)) co
+    (vertexClass_flip A) A (vertexClass_atVertex A) k
+
+#print axioms vertexClass
+#print axioms vertexClass_atVertex
+#print axioms vertexClass_path
+#print axioms vertexClass_flip
+#print axioms continuous_vertex_read
+#print axioms induced_isIso
+
+end CriticalEmbedding.Coefficients.PrimitiveRectangleHomology

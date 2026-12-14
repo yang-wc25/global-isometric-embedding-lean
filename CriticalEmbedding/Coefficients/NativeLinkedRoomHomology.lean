@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeLinkedRoomPrimitives
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
-import CriticalEmbedding.Coefficients.CalibratedRectangleHomology
+import CriticalEmbedding.Coefficients.PrimitiveRectangleHomology
 
 /-! The calibrated operator uses the independently constructed primitive and
 rectangle isomorphism on the same linked small room. Its signed product
@@ -42,8 +42,8 @@ open CategoryTheory FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSli
   ResidualHomologyPatch IntegralOrientationCover SignedNormalChainComparison
   SingularSubdivision.Realization SignedSingular NormalChains LocalRelativeHomology
 
--- Fix the normal basis and its numerical read in the same coordinate
--- model. Local constancy holds for that read, whichever basis was chosen.
+-- Fix the normal basis in the actual coordinate model. The signed
+-- operator itself supplies the continuity and deck sign of its vertex classes.
 private theorem linkedRoomIso {V Y : Type}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] {F : V → Y} {a : V} {O : Set V}
@@ -53,17 +53,14 @@ private theorem linkedRoomIso {V Y : Type}
     (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y = c)
     (e : X ≃ₜ Base (F := F) (a := a) i.s × Sheet) (de : ∀ x,e (τ x)=((e x).1,IntegralOrientationCover.flip (e x).2))
     (v : X → NormalChains.Group P c) (prim : ∀ x,∃ r : NormalChains.Group P c ≃+ ℤ,r (v x)=1)
-    (stable : ∀ x,∀ᶠ y in 𝓝 x,v y=v x) (odd : ∀ x,v (τ x)= -v x)
     (A : Operator τ c P)
     (ev : ∀ σ : Simplex X 0,classOf P c (atVertex A σ)=v (CostalkFlagProducts.vertexPoint σ)) (k : ℕ) :
     IsIso (NormalProductHomology.induced A k) := by
   let b : Module.Basis (Fin c) ℝ Y := (Module.finBasis ℝ Y).reindex (finCongr dim)
-  let read : NormalChains.Group P c ≃+ ℤ := (NormalOrientationClass.underlyingGroup
-    ((integral c).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box c)).trans
-      (SignedNormalCharts.normalRead Y pos b)
-  exact CalibratedRectangleHomology.induced_isIso H G good i R τ round free c pos b e de v prim
-    (CostalkVertexOperators.continuous_number (P := P) (c := c) (X := X) v stable read)
-    odd A ev k
+  refine PrimitiveRectangleHomology.induced_isIso H G good i R τ round free c pos b e de A ?_ k
+  intro σ
+  obtain ⟨r,hr⟩ := prim (CostalkFlagProducts.vertexPoint σ)
+  exact ⟨r,(congrArg r (ev σ)).trans hr⟩
 
 end MatchedEnergyRoom
 
@@ -196,16 +193,12 @@ local notation "actualIso" => linkedSmallRectangleIso (f := f) (lo := lo) (hi :=
 theorem linked_small_room_homology (k : ℕ) : IsIso (NormalProductHomology.induced entry k) := by
   have sq : d₁ ≫ d₁=𝟙 Xloc := TopCat.ext fun w => Subtype.ext (fullFlip_squared full ν w.val)
   have free (w : Xloc) : d₁ w≠w := fun eq => fullFlip_free full ν w.val (congrArg Subtype.val eq)
-  have neg (w : Xloc) : ptClass (d₁ w)= -ptClass w :=
-    congrArg (fun t : costalk smallGood (π₁ w.val) cDim => t.val ⟨(smallN T).val.2,ne₁ T w⟩)
-      (smallPrimitive_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S w.val)
   exact linkedRoomIso (P := region τ smallGood (smallN T)) (X := Xloc)
     (H₀).small g₀ (H₀).source_good src actualIso d₁ sq free
     cDim (linkedPositiveDegree n) (H₀).dimension chart
     (smallTangentSheet_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l)
     ptClass (small_class_primitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l)
-    (small_read_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames P₀ S T) neg entry
+    entry
     (small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S T) k
 
