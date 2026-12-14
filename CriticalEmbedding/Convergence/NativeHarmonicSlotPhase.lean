@@ -47,8 +47,12 @@ theorem RegisteredGridSpectrum.native_harmonic_slot
   have present : l ∈ m.support := by
     have positive : 0 < (k:ℤ) := by exact_mod_cast hk
     rw [Finsupp.mem_support_iff]
-    rcases sign with eq|eq <;> change mixedGridLabel G.labels a l ≠ 0 <;> rw [eq] <;>
-      simp [positive.ne']
+    change mixedGridLabel G.labels a l ≠ 0
+    rcases sign with eq|eq
+    · rw [eq,Finsupp.single_eq_same]
+      exact positive.ne'
+    · rw [eq,Finsupp.neg_apply,Finsupp.single_eq_same]
+      exact neg_ne_zero.mpr positive.ne'
   have member := (integerPrimaryWords_support_mass admitted).1 present
   unfold fourierCellPrimaryPalette at member
   obtain ⟨slot,footprint,same⟩ := Finset.mem_image.mp member

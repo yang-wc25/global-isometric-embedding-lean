@@ -68,11 +68,11 @@ theorem native_harmonic_moment_payment
   have kn : 0 ≤ K := by unfold K; positivity
   have hn' : 0 ≤ (2*H)^p := by positivity
   let extra : ForcingSeedRate := ⟨((2*H)^p*K).toNNReal,loss⟩
-  have over : h^(-((p:ℝ)*β)) ≤ h^(-(loss:ℝ)*τ) := by
+  have absorb : h^(-((p:ℝ)*β)) ≤ h^(-(loss:ℝ)*τ) := by
     apply Real.rpow_le_rpow_of_exponent_ge hp small
     rw [neg_mul]
     exact neg_le_neg enough
-  have radius := mass.trans (mul_le_mul_of_nonneg_left over hn')
+  have radius := mass.trans (mul_le_mul_of_nonneg_left absorb hn')
   have invoice : extra.Pays h δ τ 0 (R^p*K) := by
     refine ⟨mul_nonneg (pow_nonneg rn _) kn,?_⟩
     simp only [ForcingSeedRate.value,extra,Real.coe_toNNReal _ (mul_nonneg hn' kn),
