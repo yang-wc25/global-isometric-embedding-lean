@@ -123,9 +123,12 @@ theorem MixedPrimaryCover.active_from_moment_coordinates
     intro a b eq
     have first : full a = full b := congrArg Prod.fst eq
     have second : cell a = cell b := congrArg Prod.snd eq
-    have same : (slot a).1 = (slot b).1 :=
-      unique (Prod.ext (congrArg Prod.fst first) second)
-    exact slot.injective (Prod.ext same (congrArg Prod.snd first))
+    have tags : tag (slot a).1 = tag (slot b).1 :=
+      congrArg (fun x : Tag × Fin nodes ↦ x.1) first
+    have grid : (slot a).2 = (slot b).2 :=
+      congrArg (fun x : Tag × Fin nodes ↦ x.2) first
+    have same : (slot a).1 = (slot b).1 := unique (Prod.ext tags second)
+    exact slot.injective (Prod.ext same grid)
   have raw := primary_grid_card_of_real_coordinate_bounds
     (activeIntegerPacketModes L.chart cover.source cover.body b z) full cell inj
     (fun j ↦ coordinate j.1) (mul_nonneg (by norm_num : (0:ℝ) ≤ 2)
