@@ -152,20 +152,11 @@ local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) 
 local notation "negativeLarge" => fullPrimitive_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
-theorem smallPrimitive_flip (w : X₁) : prim₁ (τ w)= -prim₁ w := by
-  -- The deck action keeps the foot, so both readings use this one germ.
-  apply (sliceB w).1
-  rw [map_neg]
-  calc
-    (sliceAt (π₁ w)).push cDim (prim₁ (τ w)) = prim₂ (φ (τ w)) :=
-      slice_pushes (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-        (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (τ w)
-    _ = -prim₂ (φ w) := negativeLarge (φ w)
-    _ = -((sliceAt (π₁ w)).push cDim (prim₁ w)) :=
-      congrArg (fun q => -q) (slice_pushes (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-        (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S w).symm
+-- Both lifts have the same small foot. Apply the sign law of this
+-- single inverse germ before specializing its additive-map calculation.
+theorem smallPrimitive_flip (w : X₁) : prim₁ (τ w)= -prim₁ w :=
+  germNegative (P₀ := ↥retainedZeroSet) (Q₀ := ↥remaining) (G₀ := smallGood) (H₀ := trueGood)
+    (sliceAt (π₁ w)) cDim (sliceB w) (prim₂ (φ (τ w))) (prim₂ (φ w)) (negativeLarge (φ w))
 
 end MatchedEnergyRoom
 
