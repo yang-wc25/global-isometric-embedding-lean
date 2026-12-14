@@ -14,6 +14,7 @@ open Set Filter Function Manifold IsManifold GlobalEmbedding.Paper
 open scoped ContDiff Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Convergence.Smoothing Installation
+open Installation.PolarGap
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "X" => CriticalEmbedding.E n
