@@ -34,6 +34,12 @@ set_option maxHeartbeats 2100000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 
+@[reducible] private local instance historyChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance historyChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+
 /-- Convert the paid geometry back to the same original reference. The
 Gram and derivative costs acquire the square and the first power of the
 installation scale, respectively. The normal reader bill stays fixed. -/
@@ -65,7 +71,7 @@ theorem reference_hermite_geometry (site : MixedPhysicalSite κ ι₀ n M) (i : 
     exact geo.smooth.const_smul s
   have immersion (x : X) (hx : x ∈ O) : Injective (fderiv ℝ F x) := by
     intro u v e
-    rw [deriv,ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply] at e
+    rw [deriv,smul_apply,smul_apply] at e
     apply geo.immersion x hx
     simpa only [inv_smul_smul₀ sp.ne'] using congrArg (fun y : Y => s⁻¹ • y) e
   have gram (x : X) (hx : x ∈ O) (u : X) :
