@@ -13,6 +13,8 @@ noncomputable section
 open Set Function Filter Metric Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
+
+set_option quotPrecheck false
 open Endpoint Installation Correction.Phase1 Smoothing
 
 variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
