@@ -39,7 +39,7 @@ private local instance measuredOrigRelClosed {V : Type*} [NormedAddCommGroup V] 
 private local instance measuredOrigSqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance measuredOrigCompactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -55,7 +55,7 @@ section
 open Installation.PolarGap
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-  [CompactSpace M] {pos : 0<n}
+  [CompactSpace M] {pos : 0 < n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
@@ -194,8 +194,8 @@ private abbrev measuredOrigInstalledChartPull (i : «ι») : Model → M := (atl
 local notation "pull" i:arg => measuredOrigInstalledChartPull atlas i
 open Installation.PolarGap Installation.FiniteStageMetricBudget GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
 open scoped NNReal
-variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j)
-  (guard : ℝ) (hg : 0<guard)
+variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα : ∀ j, 0 < analytic j)
+  (guard : ℝ) (hg : 0 < guard)
 local notation "entry" => installedQuarticAmplitude atlas blocks analytic guard hg
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
 private abbrev measuredOrigInstalledFirstOrder (b₀ : PhysicalTransferBlocks atlas) : ℕ := (b₀.block 0).grade
@@ -229,7 +229,7 @@ def measuredOriginalDistance (metric : Reference.Draft.Metric n M) : M → M →
 
 /-- Both normalized and ordinary residual estimates use the same chart
 and the same stress width. The margin concerns this actual last map. -/
-def OriginalMeasuredTerminal (order₀ : ℕ) (tolerance : {v:ℝ // 0<v}) : Prop :=
+def OriginalMeasuredTerminal (order₀ : ℕ) (tolerance : {v:ℝ // 0 < v}) : Prop :=
   let target := (firstDemandPrice atlas (blocks.block 1).grade tolerance ⟨entry,(entrySpec).1⟩ : ℝ)
   0 < αt ∧ αt ≤ 1 ∧
   Reference.Draft.heightMargins (criticalHeightReadout n h₇ ∘ Fout)
@@ -245,7 +245,7 @@ def OriginalMeasuredTerminal (order₀ : ℕ) (tolerance : {v:ℝ // 0<v}) : Pro
 
 /-- Preserve every paid component and the complete positive reference
 table when returning from the finer tolerance. -/
-def OriginalMeasuredHistory (order₀ : ℕ) (tolerance : {v:ℝ // 0<v}) (initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
+def OriginalMeasuredHistory (order₀ : ℕ) (tolerance : {v:ℝ // 0 < v}) (initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
   ∀ bound>(0:ℝ),∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
@@ -312,9 +312,9 @@ theorem elect_original_measured_rows_before_blocks
       ∀ blocks : PhysicalTransferBlocks atlas,
         let order₀ := max (shapeOrder+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
         let G := rawOrder order₀
-        ∀ (request common : ℕ → ℝ) (req : ∀ i,0<request i) (posCommon : ∀ i,0<common i)
-          (size : ℝ) (positiveSize : 0<size) (tolerance : {v:ℝ // 0<v}),
-        ∃ (input : ℕ → ℝ) (live : ∀ i,0<input i),
+        ∀ (request common : ℕ → ℝ) (req : ∀ i, 0 < request i) (posCommon : ∀ i, 0 < common i)
+          (size : ℝ) (positiveSize : 0 < size) (tolerance : {v:ℝ // 0 < v}),
+        ∃ (input : ℕ → ℝ) (live : ∀ i, 0 < input i),
         (∀ i, input i ≤ request i) ∧ (∀ i, 0 < i → input i = request i) ∧
         input 0≤metricCap ∧ input 0≤measuredExitCap atlas blocks 0 ∧
         let budget := nativeFirstGridBudget atlas blocks input common size positiveSize
