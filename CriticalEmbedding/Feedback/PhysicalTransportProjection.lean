@@ -112,7 +112,8 @@ theorem exists_physical_transport_projection (j : S ≃ₗ[ℝ] SymmetricSquare 
   let R := (2:ℝ)^J*G₀*slowInverseMajorant cG⁻¹ ((2:ℝ)^J*G₀^2) J
   have hr : 0 ≤ R := mul_nonneg (mul_nonneg (by positivity) hg)
     (slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
-  have stressNonneg : 0 ≤ ‖integerFeedbackStressRead j‖ := norm_nonneg _
+  have stressNonneg : 0 ≤ ‖integerFeedbackStressRead j‖ :=
+    (integerFeedbackStressRead j).opNorm_nonneg
   let cost := ‖integerFeedbackStressRead j‖*((2:ℝ)^J*R*G₀)
   have front : 0 ≤ (2:ℝ)^J*R := mul_nonneg (by positivity) hr
   refine ⟨cost,mul_nonneg stressNonneg (mul_nonneg front hg),max v p,

@@ -38,7 +38,7 @@ private theorem transport_scalar_charge {a e b d w m K : ℝ}
     Real.rpow_le_one pos.le small (div_nonneg he.le (by norm_num))
   have price : (1+|m|)*x ≤ 2 := by
     rw [Real.rpow_neg pos.le] at speed
-    have bound : |m|*x ≤ 1 := (mul_le_mul_of_nonneg_right speed hx.le).trans_eq
+    have bound : |m| * x ≤ 1 := (mul_le_mul_of_nonneg_right speed hx.le).trans_eq
       (inv_mul_cancel₀ hx.ne')
     rw [add_mul,one_mul]
     exact (add_le_add unit bound).trans_eq (by norm_num)
@@ -89,8 +89,10 @@ theorem PhysicalFiniteStep.measured_transport_decay
     (div_pos (blockExponent_pos r) (by norm_num : (0:ℝ) < 1280)) target.property
   refine (transport_scalar_charge p.positive p.small.le (blockExponent_pos r) positive
     actual.2.1 fit cost.property speed).trans ?_
-  simpa only [one_mul,pow_one] using amount.2.2 p.amplitude 1 p.positive admitted zero_lt_one
+  have paid := amount.2.2 p.amplitude 1 p.positive admitted zero_lt_one
     le_rfl 1 le_rfl (256*(cost:ℝ)) hc le_rfl
+  rw [one_mul,pow_one] at paid
+  exact paid
 
 #print axioms measuredTransportCap_pos
 #print axioms PhysicalFiniteStep.measured_transport_decay
