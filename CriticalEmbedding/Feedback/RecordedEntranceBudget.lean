@@ -88,9 +88,12 @@ theorem EndpointReferenceTable.restore_requested_entrance
   let prior := finiteExitCap A B old ρ hρ
   have tail (j : ℕ) (hj : 0 < j) : cap j = prior j :=
     finiteExitCap_congr_at A B budget old ρ hρ j (later j hj)
+  have rises (j : ℕ) : old j ≤ budget j := by
+    cases j with
+    | zero => exact (bought 0).2.trans_eq zero.symm
+    | succ j => exact (later _ (Nat.succ_pos j)).symm.le
   have under : h ≤ cap 0 :=
-    (installedQuarticAmplitude_spec A B request positive ρ hρ).2.2.trans_eq
-      (finiteExitCap_congr_at A B budget request ρ hρ 0 zero).symm
+    first.symm.le.trans (finiteExitCap_mono A B old budget ρ hρ rises 0)
   have same (j : ℕ) (t : ℝ) (ht : t ≤ h) : t ≤ cap j ↔ t ≤ prior j := by
     cases j with
     | zero => exact ⟨fun _ => ht.trans_eq first.symm,fun _ => ht.trans under⟩
