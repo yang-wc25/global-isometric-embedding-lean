@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49358386768",
+  "timestamp_utc": "2026-12-14T18:32:46Z",
+  "commit_sha": "838c4622b291bf4a82161c8677071dfe3d12566f",
+  "worker_session": "gh-actions-49358386768",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 44,
+    "removed": 167
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.NativeHarmonicSelectedPrice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.native_integer_gram_selected",
+    "CriticalEmbedding.Convergence.native_integer_gram_at_letter",
+    "CriticalEmbedding.Convergence.native_integer_gram_letter_price",
+    "CriticalEmbedding.Convergence.ForcingJet.native_harmonic_letter",
+    "CriticalEmbedding.Convergence.ForcingJet.native_harmonic_operand",
+    "CriticalEmbedding.Convergence.native_integer_gram_operands"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/NativeHarmonicSelectedPrice.lean": {
+      "bytes": 10672,
+      "git_blob_sha": "6aa2d9978357f7b7e28303c0ca0196378b1bb72d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 47.7,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.NativeHarmonicSelectedPrice",
+      "exit_code": 0,
+      "duration_sec": 41.81,
+      "output_bytes": 648274
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.48,
+      "output_bytes": 7422
+    }
+  ]
+}
