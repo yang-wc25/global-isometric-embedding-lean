@@ -1,0 +1,63 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49380730962",
+  "timestamp_utc": "2026-12-14T20:19:56Z",
+  "commit_sha": "f9133e58525cd7beb253ab9f9075220737bb93b7",
+  "worker_session": "gh-actions-49380730962",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 10,
+    "removed": 200
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.HistoryQuarticTests"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quarticOccurrenceWord_support",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quarticOccurrenceWord_of_mass",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quarticOccurrenceWord_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registeredQuarticFailure_word",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registeredClusterTests_complete",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_quartic_test_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/HistoryQuarticTests.lean": {
+      "bytes": 24726,
+      "git_blob_sha": "8e06a3a1eb92b5a39f7a2efb931a957064ceeaf8"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 34.77,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.HistoryQuarticTests",
+      "exit_code": 1,
+      "duration_sec": 26.46,
+      "output_bytes": 3384324
+    }
+  ]
+}
