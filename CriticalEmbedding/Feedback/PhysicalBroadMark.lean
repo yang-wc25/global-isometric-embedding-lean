@@ -8,7 +8,7 @@ held fixed throughout the angular estimate. -/
 
 noncomputable section
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped ContDiff Topology BigOperators Classical NNReal ENNReal
+open scoped ContDiff Topology BigOperators Classical NNReal
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2150000
@@ -68,7 +68,7 @@ attribute [local instance 2400] broadFormSpace
 
 namespace SpatialGaussianFamily
 
-variable {n : ℕ} {τ Θ Y : Type*} [Fintype τ] [MetricSpace Θ] [CompactSpace Θ]
+variable {n : ℕ} {τ Θ Y : Type*} [Fintype τ] [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
 local notation "X" => CriticalEmbedding.E n
 local notation "Ang" => EuclideanSpace ℝ τ
@@ -154,7 +154,6 @@ theorem realize_broad_mark (s m : ℕ) (d : Pos)
       ⟨(ρ,θ),⟨⟨hr,le_rfl⟩,mem_univ _⟩,rfl⟩
     change broadMark s d (f (L (0+ρ • angularVector coords θ),x)) = _
     rw [(agree _ mem x hx).self_of_nhds,zero_add,map_smul]
-    rfl
   · intro b hb x hx y
     obtain ⟨θ,t,ht,eq⟩ := native b hb
     change c*‖y‖^2 ≤ (f (L b,x)).2.1 y y
