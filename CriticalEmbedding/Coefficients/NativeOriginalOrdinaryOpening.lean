@@ -100,16 +100,6 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-private abbrev openingOperatorGroup {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
-    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) := inferInstance
-
-private abbrev openingOperatorSpace {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
-    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
-
-attribute [local instance 2300] openingOperatorGroup openingOperatorSpace
-
 private local instance openingSubspaceFree {X : Type*} [AddCommGroup X] [Module ℝ X]
     (U : Submodule ℝ X) : Module.Free ℝ U :=
   Module.Free.of_divisionRing ℝ U
@@ -134,14 +124,14 @@ local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
 
-local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
-
 open CriticalEmbedding.SignedPencils.P04
 
-attribute [local irreducible] MaterialKernelPatch.cubicCompression
-  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
-  MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.markTensorEquiv intrinsicTerminalSchur
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  materialPencilRead intrinsicTerminalSchur SignedPencilScratch.pencilAt
+  coefficientPair MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.groupOpeningAt
 
 section Program
 
@@ -153,7 +143,7 @@ variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] Refer
     (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 
 local notation "C₀" => AtCompression q a ha imm
-local notation "Z" => Zraw C₀
+local notation "Z" => ((Parameter×ChartSpace)×CubicKernelCoordinates (AtCompression q a ha imm).ker)
 local notation:max "mark₀" w:arg => MarkAt (w).1.1 (w).1.2
 local notation:max "W_at" w:arg => Forms b P (mark₀ w)
 local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
@@ -168,17 +158,33 @@ def MaterialKernelPatch.RawSignedProgram.ordinaryOpeningAt (L : P.RawSignedProgr
   P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
     (L.u j w) (L.right j w) (L.left j w)
 
+local notation "programOpening" =>
+  MaterialKernelPatch.RawSignedProgram.ordinaryOpeningAt
+      (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
+      (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
+
 /-- Reuse the actual high-node group, including both nominated right
 directions and the entire identified basis of original left stresses. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
     (normal : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w))) :
-    L.ordinaryOpeningAt w hx j := by
+    programOpening L w hx j := by
+  let values : G → Cov := fun i => L.u i w
+  let right : G → Fin 2 → Cov := fun i => L.right i w
+  let left : G → Fin 96 → CubicKernelCoordinates (C₀).ker := fun i => L.left i w
+  have group : P.rawSchurGroupAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+      values right left := (L.physical w hw).choose_spec.1
+  have square₀ : finrank ℝ (C₀).ker = finrank ℝ Cov :=
+    RegularSignedGroupFamily.square_at_group
+      (X := Cov) (E := Fin (n-1) → ℝ) (J := Label)
+      (W := Forms b P (MarkAt q a)) (C := C₀) F j
+  have indR : LinearIndependent ℝ (right j) :=
+    MaterialKernelPatch.RawSignedProgram.rightPair_independent
+      (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
+      (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
+      L w hw j
   exact P.groupOpeningAt_of_schur b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    (fun i => L.u i w)
-    (fun i => L.right i w) (fun i => L.left i w) (L.physical w hw).choose_spec.1 j
-    (RegularSignedGroupFamily.square_at_group (W := Forms b P (MarkAt q a)) (C := C₀) F j)
-    (L.rightPair_independent w hw j) normal
+    values right left group j square₀ indR normal
 
 /-- In particular all groups have their prescribed ordinary opening at
 every mark in one open neighborhood of the elected high group. -/
@@ -188,12 +194,19 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) :
     ∃ O : Set Z,IsOpen O ∧ ((q,a),cubicKernelCoordinatesEquiv (C₀).ker τ)∈O ∧ O⊆L.region ∧
-      ∀ w∈O,∃ hx : w.1∈P.rawSource,∀ j,L.ordinaryOpeningAt w hx j := by
-  obtain ⟨O,opened,center,sub,epi⟩ := L.regular_schur_window width spray hf hflag hsite
+      ∀ w∈O,∃ hx : w.1∈P.rawSource,∀ j,programOpening L w hx j := by
+  obtain ⟨O,opened,center,sub,epi⟩ :=
+    MaterialKernelPatch.RawSignedProgram.regular_schur_window
+      (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
+      (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
+      L width spray hf hflag hsite
   refine ⟨O,opened,center,sub,?_⟩
   intro w hw
   obtain ⟨hx,normals⟩ := epi w hw
-  exact ⟨hx,fun j => L.ordinary_opening_of_schur w (sub hw) hx j (normals j).1⟩
+  exact ⟨hx,fun j => MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
+      (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
+      (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
+      L w (sub hw) hx j (normals j).1⟩
 
 end Program
 end MaterialPatchProofs
