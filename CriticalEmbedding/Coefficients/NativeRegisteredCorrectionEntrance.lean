@@ -689,7 +689,7 @@ theorem registered_original_correction_entry
     (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
     (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
-    (centers:=centers) (U:=U) grade le_rfl base fund rad refSmooth refImm regular ranged
+    (atlas:=atlas) (centers:=centers) (U:=U) grade le_rfl base fund rad refSmooth refImm regular ranged
     hsf hds hd hs hn hz solved metricCap geom first slopePos unit down small slowRadius within
     tables opened seen target cost low early hist charge budget c₀ c₁ reserved allowance
     validWindow covered lastError
