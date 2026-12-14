@@ -852,10 +852,30 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                   (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                                 let Gnew := RegisteredGridSpectrum.on_rooms observed elected V Z i
                                   coverR.hasLetterOrder two three origin part inside
-                                (1 ≤ i.val → V.carriedByRooms window (fun c => elected.occupiedLetters (room c))) →
+                                (∀ x, (Gnew.partition.fintsupport x).card ≤ Fintype.card (↥data.indices) * 2^n) ∧
+                                (∀ c, Gnew.body c = physicalGridSourceBody site.atlas site.center site.scale
+                                  o baseWidth (Gnew.origin c) (idx c)) ∧
+                                (∀ c, (Gnew.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale
+                                  o baseWidth (Gnew.origin c) (idx c)) ∧
+                                (∀ c, Gnew.palette c = occupiedFeedbackPalette elected V Z i (room c)) ∧
+                                (∀ (v : Fin Gnew.count → ℝ) (mean : QuarticMeanField n M)
+                                    (modes : Fin Gnew.count → QuarticModeField n M),
+                                  (∀ a, (mixedGridLabel Gnew.labels a).support.card ≤ 1 →
+                                    let c := mixedGridCell Gnew.labels a
+                                    RegisteredCutoffMode (observed.chart (origin c))
+                                      (nativeGridCenter (o (origin c)) baseWidth (idx c))
+                                      (materialGridRadius n baseWidth) (modes a)) →
+                                  (∀ a, 2 ≤ (mixedGridLabel Gnew.labels a).support.card →
+                                    tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆
+                                      room (mixedGridCell Gnew.labels a)) →
+                                  let out : MixedPhysicalWeight (ℕ⊕ℕ) n M :=
+                                    ⟨QuarticWeight.fromComponents v mean modes,mixedGridLabel Gnew.labels⟩
+                                  out.hasLetterOrder (i.val+2) ∧ out.carriedByRooms window
+                                    (fun c => occupiedFeedbackPalette elected V Z i (room c))) ∧
+                                ((1 ≤ i.val → V.carriedByRooms window (fun c => elected.occupiedLetters (room c))) →
                                 (2 ≤ i.val → Z.carriedByRooms window
                                   (fun c => elected.occupiedLetters (room c) ∪ V.occupiedLetters (room c))) →
-                                RegisteredGridSpectrum.roomPaletteBound site phase wave Gnew coverR) ∧
+                                RegisteredGridSpectrum.roomPaletteBound site phase wave Gnew coverR)) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -1366,7 +1386,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
     intro cuts part origin idx cellRoom window
     refine ⟨inside,contained,?_,all⟩
     intro unitErr G order₁ L₀ positionPrice C₀ count index Node number
-    obtain ⟨_,body,masks,alphabet,_,palette⟩ := all U U 0 (by simp) (by simp)
+    obtain ⟨overlap,body,masks,alphabet,_,palette⟩ := all U U 0 (by simp) (by simp)
     have roomsPaid := (palette (by simp) (by simp)).1
     have distinct : Function.Injective (fun c => (G.origin c,idx c)) := by
       intro a b h
@@ -1598,11 +1618,22 @@ theorem RegisteredRadialData.renewed_hermite_grid
     refine ⟨coverR,rfl,rfl,rfl,?_,?_⟩
     · exact registered_actual_primary_body_image observed elected source
         (fun s => CenteredGaussianMenu.sourceInterior site (source s)) (fun s => (rows₁ s).1)
-    intro V Z i two three Gnew second third
+    intro V Z i two three Gnew
     have spec := RegisteredGridSpectrum.on_rooms_spec observed elected V Z i
       coverR.hasLetterOrder two three origin part inside
     have sourceEq (t) : Gnew.palette t = occupiedFeedbackPalette elected V Z i (cellRoom t) :=
       (spec.2.2 t).2
+    have newBody (t) : Gnew.body t = physicalGridSourceBody site.atlas site.center site.scale
+        origins baseWidth (Gnew.origin t) (idx t) := body t
+    refine ⟨overlap,newBody,masks,sourceEq,?_,?_⟩
+    · intro weights mean modes single mixed out
+      have placed := registered_split_mode_windows observed Gnew origins baseWidth idx
+        funded.2.2.2.1 (fun c _ hx => newBody c ▸ hx) modes single mixed
+      exact ⟨Gnew.hasLetterOrder weights mean modes,
+        Gnew.output_carried weights mean modes window
+          (fun c => occupiedFeedbackPalette elected V Z i (cellRoom c))
+          (fun c _ hx => sourceEq c ▸ hx) placed.2.1⟩
+    intro second third
     refine RegisteredGridSpectrum.roomPaletteBound_of_supports site phase₁ wave₁ Gnew coverR
       cellRoom window window second third (fun t _ ht => sourceEq t ▸ ht) ?_
     intro z Bx
