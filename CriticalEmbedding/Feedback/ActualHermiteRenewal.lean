@@ -26,6 +26,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryForced
 import CriticalEmbedding.Feedback.ActualPrimaryCarrier
 import CriticalEmbedding.Feedback.ActualPrimaryIterated
 import CriticalEmbedding.Feedback.ActualPrimaryProfile
+import CriticalEmbedding.Feedback.ActualPrimaryInitialPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -978,6 +979,11 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                           (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
                                           (registeredMaterialInversePrice n (material stage)
                                             (rowCost stage) (inverseCost stage)) (src slot).center d₀ 1 ∧
+                                        RegisteredActualFullKernelPrice site par (own (groups slot).val)
+                                          (R (groups slot).val).packet elected src other wave slot mask₀ anchor
+                                          (((massCap*reply.intensity:ℝ≥0):ℝ)*(B*price)) (full-1) N
+                                          (rowCost stage+1) (registeredMaterialInversePrice n (material stage)
+                                            (rowCost stage) (inverseCost stage)) (src slot).center d₀ ∧
                                         ∃ upper : 0 ≤ value,
                                         ∃ j : Fin (R (groups slot).val).packet.count,
                                         ∃ mark : (R (groups slot).val).packet.commonBody,
@@ -1022,6 +1028,17 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                               (rowCost stage) (inverseCost stage)) (src slot).center d₀ 1
                                             quote.«λ» value (site.amplitude^par.η) rp upper j centerIn
                                             ((R (groups slot).val).packet.key j mark) ∧
+                                          RegisteredActualFullForcedKernelSource site par (own (groups slot).val)
+                                            (R (groups slot).val).packet elected src other wave slot mask₀ anchor
+                                            cost.primary (quarticFeedbackSourceOrder grade depth 0) N
+                                            (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+                                            (registeredMaterialInversePrice n (material stage)
+                                              (rowCost stage) (inverseCost stage)) (src slot).center d₀ 1
+                                            quote.«λ» value (site.amplitude^par.η) rp upper j centerIn
+                                            ((R (groups slot).val).packet.key j mark)
+                                            ((site.chart (own (groups slot).val)).target.indicator
+                                              ((θ c) ∘ ((site.chart (own (groups slot).val)).symm : X → M)))
+                                            (((massCap*reply.intensity:ℝ≥0):ℝ)*(B*price)) (full-1) ∧
                                           ∀ sh : book.originalOuterShell,
                                             MaterialHaarRoom.RegisteredActualProfilePrices
                                               (R (groups slot).val).packet j (src slot).center centerIn
@@ -1606,6 +1623,9 @@ theorem RegisteredRadialData.renewed_hermite_grid
     have projectionRows (xm : M) := RegisteredMaterialWindow.feedback_rows
       (w:=v) (N:=N stage) (q:=q stage) (trunc:=trunc stage)
       (trace xm).2.2.1 (budget stage).2.2.2 rfl
+    have highRank := registered_fine_flight_orders (M:=M) par (budget stage)
+    have highProjectionRows (xm : M) := registered_fine_purchased_rows highRank.2.1
+      (trace xm).2.2.1 (w:=v) rfl
     have projectionOrder : quarticFeedbackSourceOrder grade depth 0 ≤ N stage+1 := by
       exact actualSourceOrder.le.trans (Nat.le_succ _)
     have samples (key : Key) := OriginalTerminalTemplates.Anchors.registered_fine_sample
@@ -1835,6 +1855,17 @@ theorem RegisteredRadialData.renewed_hermite_grid
     exact ⟨primary₁,fun j y hy o z hz => (speeds₁ j y hy o z hz).2⟩
     intro gain upper base revised elected F H layout₁ enum source mag full price B
     refine ⟨fullTable gain upper,?_⟩
+    have fullPositive : 0 < full := by
+      change 0 < order₁+registeredFineMoments par
+      dsimp only [order₁]
+      omega
+    have fullOrder : full+1 ≤ registeredFineNeed (M:=M) par := by
+      have visits := registered_fine_visit_order (registeredFineSlots visitIds)
+        (registeredFineMoments par) order₁ L₀ (0 : Fin (L₀+1))
+      change order₁+registeredFineMoments par+1 ≤ _
+      dsimp only [order₁] at visits ⊢
+      rw [gradeEq] at visits ⊢
+      exact (Nat.succ_le_succ visits.1).trans (highRank.2.2 0)
     have rateEq : (cost.primaryCount.coefficient:ℝ) = ((tags*slots stage:ℕ):ℝ)*9^n := by
       change ((samplingGridCountRate n (tags*slots stage) 2
         (fun _ : Unit => d) (fun _ => power)).coefficient:ℝ) = _
@@ -2069,6 +2100,38 @@ theorem RegisteredRadialData.renewed_hermite_grid
             (dLe.trans (le_mul_of_one_le_left baseWidth.property.le (by norm_num : (1:ℝ) ≤ 2))) (by
               obtain ⟨_,_,_,_,_,_,held,under,_⟩ := projection
               exact held.trans under)
+          have highProjection : RegisteredActualProjectionPrices site par (R (groups slot).val).packet
+              (full-1) (rowCost stage+1)
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)) anchor := by
+            unfold RegisteredActualProjectionPrices
+            intro mesh₀ cmp r₀ O₀ m hm width₀ fits₀
+            obtain ⟨_,_,_,_,_,_,_,_,_,window₀,_⟩ := projection
+            have boughtWidth : (width₀:ℝ) ≤ 2*(128*(v:ℝ)) := fits₀.trans (by
+              change 2*(baseWidth:ℝ) ≤ 2*(128*(v:ℝ))
+              linarith only [narrow,v.property])
+            exact registered_actual_projection_price site (own (groups slot).val)
+              (R (groups slot).val).packet (R (groups slot).val).metric_eq
+              (highProjectionRows (groups slot).val (registeredFineNeed (M:=M) par) le_rfl)
+              m (by omega) width₀ boughtWidth O₀ Metric.isOpen_ball (window₀.trans inter_subset_left)
+          have fullPrice : RegisteredActualFullKernelPrice site par (own (groups slot).val)
+              (R (groups slot).val).packet elected src other wave₁ slot mask₀ anchor
+              (((massCap*reply.intensity:ℝ≥0):ℝ)*(B*price)) (full-1) N (rowCost stage+1)
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+              (src slot).center d₀ := by
+            apply registered_actual_full_kernel_price site par (own (groups slot).val)
+              (R (groups slot).val).packet elected src other wave₁ slot mask₀ anchor
+              (((massCap*reply.intensity:ℝ≥0):ℝ)*(B*price)) (full-1) N (rowCost stage+1)
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+              (src slot).center d₀ rfl highProjection dLe ownerPrice projection
+            intro m hm
+            obtain ⟨_,_,_,_,_,rowsHi,_⟩ := fullTable gain upper
+            have paid := (rowsHi slot).2 m (by omega)
+            have clock := (((registered_fine_primary_clock atoms fresh revised site d₀).2.2.2.2
+              src other later slot).2.2.2 (source slot)).2.2
+            exact ⟨ForcingJet.congr (site.chart (source slot)).open_target Subset.rfl paid.1
+                (fun y _ => congrArg Prod.fst (clock (site.chart (source slot)) y)),
+              ForcingJet.congr (site.chart (source slot)).open_target Subset.rfl paid.2
+                (fun y _ => congrArg Prod.snd (clock (site.chart (source slot)) y))⟩
           refine ⟨rowPrices,
             registered_actual_primary_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
@@ -2076,7 +2139,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
             registered_actual_primary_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
               mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) rowPrices secondSquare,
-            firstUnit,secondUnit,kernelSource,projectionPrices,pricedKernel,?_⟩
+            firstUnit,secondUnit,kernelSource,projectionPrices,pricedKernel,fullPrice,?_⟩
           let keyNode : Key := ⟨0,number.symm slot⟩
           let packet := (R (groups slot).val).packet
           let jSlot : Fin packet.count := keyNode.2.2.1.1
@@ -2161,7 +2224,13 @@ theorem RegisteredRadialData.renewed_hermite_grid
               (contDiffOn_univ.mp gateJet.smooth) lowCut rank d₀ (dLe.trans oneBase)
               (site.chart (own (groups slot).val) anchor)
               (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
-          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,forced,?_,?_⟩
+          have fullForced := registered_actual_full_forced_kernel_source site par
+            (own (groups slot).val) packet elected src other wave₁ slot mask₀ anchor cost.primary
+            (quarticFeedbackSourceOrder grade depth 0) N (quarticFeedbackSourceOrder grade depth 0)
+            (rowCost stage+1) (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+            (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled χ
+            (((massCap*reply.intensity:ℝ≥0):ℝ)*(B*price)) (full-1) forced fullPrice
+          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,forced,?_,fullForced,?_⟩
           · apply registered_actual_iterated_kernel_source site par (own (groups slot).val) packet elected
               src other wave₁ slot mask₀ (θ c) anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
               (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
