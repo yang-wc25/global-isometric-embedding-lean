@@ -12,7 +12,7 @@ open scoped ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Smoothing Correction.Phase1 Correction.IntegerCarriers
 
-variable {idx M : Type*} {n : ℕ} [TopologicalSpace M]
+variable {idx M : Type*} {n : ℕ} [TopologicalSpace M] [T2Space M] [Fintype idx]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   {site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M}
 
