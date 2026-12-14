@@ -227,30 +227,47 @@ def measuredOriginalDistance (metric : Reference.Draft.Metric n M) : M → M →
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨metric.toRiemannianMetric⟩
   fun x y ↦ (riemannianEDist IM x y).toReal
 
-/-- Specialize the geometric clause before expanding the actual map.
-The distance on both sides is the one defined by the prescribed metric. -/
-private theorem installed_measured_margin (metric : Reference.Draft.Metric n M)
-    {dimen : ℕ} {H : M → CriticalEmbedding.E dimen} {c₀ d₀ : ℝ} {other : Prop}
-    (read : measuredOriginalDistance metric = measuredOriginalDistance metric →
-      Reference.Draft.heightMargins H (measuredOriginalDistance metric) c₀ d₀ ∧ other) :
-    Reference.Draft.heightMargins H (measuredOriginalDistance metric) c₀ d₀ :=
-  (read rfl).1
+/-- Both tensor estimates and the height margin are read on one specified map.
+Keeping this map explicit avoids unfolding the full history in each projection. -/
+def MeasuredTerminalReadout (ag : BufferedScalarAtlas «ι» n M)
+    (metric : Reference.Draft.Metric n M) (large : 7 ≤ n) (ch dh : ℝ)
+    (e : Installation.FiniteInstallationFamily.Scale) (μ : ℝ) (F : M → Target)
+    (lastOrder : ℕ) (target amp : ℝ) : Prop :=
+  0 < μ ∧ μ ≤ 1 ∧
+  Reference.Draft.heightMargins (criticalHeightReadout n large ∘ F)
+    (measuredOriginalDistance metric) (ch/2) (dh/2) ∧
+  (∀ (centers : «ι» → Model) i y, y ∈ ag.observationSet centers e i →
+    ‖chartHistoryTensor metric ((e:ℝ)*μ) F
+      (ag.nativeCharts centers e i) y‖ ≤ target*amp) ∧
+  ∀ (centers : «ι» → Model) i y, y ∈ ag.observationSet centers e i →
+    ∀ k ≤ lastOrder, ‖iteratedFDeriv ℝ k
+      (chartTensorField (ag.nativeCharts centers e i)
+        (originalTransferDemand metric F ((e:ℝ)*μ) amp).val) y‖ ≤
+          min target (amp^(33/32:ℝ))
 
-/-- Both normalized and ordinary residual estimates use the same chart
-and the same stress width. The margin concerns this actual last map. -/
+private theorem measured_terminal_from_height (ag : BufferedScalarAtlas «ι» n M)
+    (metric : Reference.Draft.Metric n M) (large : 7 ≤ n) (ch dh : ℝ)
+    (e : Installation.FiniteInstallationFamily.Scale) (μ : ℝ) (F : M → Target)
+    (lastOrder : ℕ) (target amp : ℝ) (posμ : 0 < μ) (oneμ : μ ≤ 1)
+    (read : measuredOriginalDistance metric = measuredOriginalDistance metric →
+      Reference.Draft.heightMargins (criticalHeightReadout n large ∘ F)
+        (measuredOriginalDistance metric) (ch/2) (dh/2) ∧ Topology.IsClosedEmbedding F)
+    (value : ∀ (centers : «ι» → Model) i y, y ∈ ag.observationSet centers e i →
+      ‖chartHistoryTensor metric ((e:ℝ)*μ) F
+        (ag.nativeCharts centers e i) y‖ ≤ target*amp)
+    (demand : ∀ (centers : «ι» → Model) i y, y ∈ ag.observationSet centers e i →
+      ∀ k ≤ lastOrder, ‖iteratedFDeriv ℝ k
+        (chartTensorField (ag.nativeCharts centers e i)
+          (originalTransferDemand metric F ((e:ℝ)*μ) amp).val) y‖ ≤
+            min target (amp^(33/32:ℝ))) :
+    MeasuredTerminalReadout ag metric large ch dh e μ F lastOrder target amp :=
+  ⟨posμ,oneμ,(read rfl).1,value,demand⟩
+
+/-- The readout uses the actual installed height and original metric.
+The target is computed from the original measured entrance. -/
 def OriginalMeasuredTerminal (order₀ : ℕ) (tolerance : {v:ℝ // 0 < v}) : Prop :=
   let target := (firstDemandPrice atlas (blocks.block 1).grade tolerance ⟨entry,(entrySpec).1⟩ : ℝ)
-  0 < αt ∧ αt ≤ 1 ∧
-  Reference.Draft.heightMargins (criticalHeightReadout n h₇ ∘ Fout)
-    (measuredOriginalDistance g) (cb/2) (db/2) ∧
-  (∀ (centers : «ι» → Model) i y, y ∈ atlas.observationSet centers terminalWidth i →
-    ‖chartHistoryTensor g ((terminalWidth:ℝ)*αt) Fout
-        (atlas.nativeCharts centers terminalWidth i) y‖ ≤ target*entry) ∧
-  ∀ (centers : «ι» → Model) i y, y ∈ atlas.observationSet centers terminalWidth i →
-    ∀ k ≤ order₀, ‖iteratedFDeriv ℝ k
-      (chartTensorField (atlas.nativeCharts centers terminalWidth i)
-        (originalTransferDemand g Fout ((terminalWidth:ℝ)*αt) entry).val) y‖ ≤
-          min target (entry^(33/32:ℝ))
+  MeasuredTerminalReadout atlas g h₇ cb db terminalWidth αt Fout order₀ target entry
 
 /-- Preserve every paid component and the complete positive reference
 table when returning from the finer tolerance. -/
@@ -397,8 +414,8 @@ theorem elect_original_measured_rows_before_blocks
     refine ⟨narrow,actual.2.1,actual.1,elliptic,outerZero,?_⟩
     rw [outerZero.trans fineZero.symm]
     exact fineLow
-  · have margin := installed_measured_margin g geometry.2.2
-    refine ⟨slopePos,slopeOne,margin,?_,?_⟩
+  · refine measured_terminal_from_height atlas g h₇ cb db e (A*totalRatio τ t) _ order₀ _ _
+      slopePos slopeOne geometry.2.2 ?_ ?_
     · intro centers
       obtain ⟨narrow,jets,_⟩ := fineEntry centers
       exact (pay order₀ gradeFits g _ geometry.1 centers e narrow (A*totalRatio τ t) jets).2.2.1
