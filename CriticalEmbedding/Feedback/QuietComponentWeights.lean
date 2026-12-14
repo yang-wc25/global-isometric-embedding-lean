@@ -49,12 +49,24 @@ private theorem quiet_forcing (site : Site) (Q : QuarticPacketFamily n M)
   fin_cases i
   · rfl
   · change site.demand.val - inducedMetric (I:=IM) (Q.field 0) = site.demand.val
-    rw [zero,gram,sub_zero]
+    rw [zero,gram]
+    funext x
+    ext u v
+    change site.demand.val x u v - (0 : ℝ) = site.demand.val x u v
+    exact sub_zero _
   · change -metricCrossTerm (I:=IM) (Q.field 0) (Q.field 1) = 0
-    rw [zero 1,quiet_cross,neg_zero]
+    rw [zero 1,quiet_cross]
+    funext x
+    ext u v
+    change -(0 : ℝ) = 0
+    exact neg_zero
   · change -(metricCrossTerm (I:=IM) (Q.field 0) (Q.field 2) +
       inducedMetric (I:=IM) (Q.field 1)) = 0
-    rw [zero 2,zero 1,quiet_cross,gram,add_zero,neg_zero]
+    rw [zero 2,zero 1,quiet_cross,gram]
+    funext x
+    ext u v
+    change -((0 : ℝ) + 0) = 0
+    simp only [add_zero,neg_zero]
 
 /-- Supply all the actual components at the original output grade. The
 full second fee can be used since every modal contribution is zero. -/
