@@ -19,6 +19,7 @@ set_option synthInstance.maxSize 4096
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
 open CriticalEmbedding.NewBatch09 Installation.NativeAccelerationJets
+open CriticalEmbedding.Feedback CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 variable {n : ℕ}
 local notation "X" => CriticalEmbedding.E n
@@ -307,7 +308,7 @@ theorem paid_local_flight
     have valued := actual.increase (mul_le_mul_of_nonneg_right (cost a) label.budget.2.1)
     let f := density a • ((v:ℝ)^p • (geo a).extendedSelected p C (H p))
     have sf : ContDiff ℝ ∞ f :=
-      (((geo a).extendedSelected_smooth p C (H p) (reg p)).const_smul _).const_smul _
+      (((geo a).extendedSelected_smooth p C (H p) (reg p)).const_smul ((v:ℝ)^p)).const_smul (density a)
     have tie (u : Z) : (v:ℝ)^p*(E₀ p a).density u = f u.2.2 := by
       change (v:ℝ)^p*((geo a).extendedSelected p C (H p) u.2.2 * (unit a).density u) =
         density a*((v:ℝ)^p*(geo a).extendedSelected p C (H p) u.2.2)
