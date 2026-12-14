@@ -62,7 +62,8 @@ theorem owner_full_cross {I : Type*} [Fintype I] (K : Submodule ℝ Y)
     rw [owner_projection_remainder]
     exact (abs_real_inner_le_norm _ _).trans (mul_le_mul left right (norm_nonneg _)
       ((norm_nonneg _).trans left))
-  simpa only [map_sum,sum_inner,inner_sum,Finset.sum_sub_distrib] using held
+  simp only [map_sum,sum_inner] at held
+  simpa only [inner_sum,Finset.sum_sub_distrib] using held
 
 #print axioms owner_full_cross
 
