@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.ChargedColumn
+import CriticalEmbedding.Feedback.InstalledColumn
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
