@@ -133,7 +133,7 @@ theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos :
   intro depth J rad τ ord orders
   let base := fun t => historyOwnerPrice par J (need t) k stress L α row inverse freq right
     (fee t) (solution t) (initial t)
-  have each (t : Fin levels) := history_owner_envelope (M:=M) (ι₀:=ι₀) (k:=k)
+  let each := fun t : Fin levels => history_owner_envelope (M:=M) (ι₀:=ι₀) (k:=k)
     par angle J order (need t) ord stress L α row inverse freq right floor
     (fee t) (solution t) (initial t) (nf t) (ns t) (start t) (grade t)
     (fun p => (orders t p).1) (fun p => (orders t p).2)
@@ -144,7 +144,7 @@ theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos :
   refine ⟨⟨min (gate first:ℝ) (limit:ℝ),lt_min (gate first).property limit.property⟩,?_⟩
   intro atlas win centers scale hs blocks g F₀ sm μ ρ mp unit p phase tune₀ Q source large
     std exp small site h R w s width collar family U scheduled cover owner same
-  subst owner
+  rw [← same]
   intro center point ξ offset φ tune live count mass intensity shape frequency high thick
     strong amount loss retained v chart price
   have bounds : h ≤ (gate first:ℝ) ∧ h ≤ (limit:ℝ) := le_min_iff.mp small
@@ -161,13 +161,16 @@ theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos :
     (ball_subset_ball (by linarith only [rp] : 8*(R/128) ≤ R/4)).trans visible
   have cap : (d:ℝ) ≤ Real.sqrt (h^rad) :=
     (band_range par pos site.positive site.small t.succ.val (Nat.succ_le_of_lt t.isLt)).2.2.1
-  obtain ⟨nn,hf,target,pair,_⟩ := (each t).choose_spec atlas win centers scale hs blocks
+  have result := (each t).choose_spec atlas win centers scale hs blocks
     g F₀ sm μ ρ mp unit p phase tune₀ Q source large std exp
     (bounds.1.trans (least t (Finset.mem_univ t))) (cover.source j)
     N met (ball (center j) R) (center j) (point j) d tensor metric hit sub inside seen cap rows
     mark trace f g₁ tuple placed paid
-  rw [readFrequency] at hf pair
-  exact ⟨hit,body,target,nn,hf,weight,f,g₁,wc,re,im,pair⟩
+  refine ⟨hit,body,result.2.2.1,result.1,?_,weight,f,g₁,wc,re,im,?_⟩
+  · rw [← readFrequency]
+    exact result.2.1
+  · rw [← readFrequency]
+    exact result.2.2.2.1
 
 #print axioms history_installed_velocity
 
