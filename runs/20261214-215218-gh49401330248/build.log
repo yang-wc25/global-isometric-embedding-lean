@@ -1,0 +1,8 @@
+$ lake build CriticalEmbedding.Coefficients.NativeNominalMaterialRows
+[exit=1 duration=12.07s]
+✖ [2/2] Running CriticalEmbedding.Coefficients.NativeNominalMaterialRows
+error: no such file or directory (error code: 2)
+  file: /content/repo/CriticalEmbedding/Coefficients/NativeNominalMaterialRows.lean
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.NativeNominalMaterialRows
+error: build failed
