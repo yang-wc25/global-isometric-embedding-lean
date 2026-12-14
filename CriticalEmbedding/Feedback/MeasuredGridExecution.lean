@@ -69,7 +69,7 @@ def MeasuredGridExecution (g : Reference.Draft.Metric n M)
       sys.raw 0 start first ∧
       passesNextGrade (sys.residual 0) (sys.placement 0) sys.amplitude (cap 1) first ∧
       sys.Reached weights start 1 first ∧
-      (¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) →
+      ((¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) →
       let trace := prescribedFirstEdge packet start first
       let eligible := fun r (p : PhysicalIterationState (n:=n) (M:=M)) ↦
         sys.Reached trace start r p ∧ sys.standard r p ∧
@@ -80,7 +80,7 @@ def MeasuredGridExecution (g : Reference.Draft.Metric n M)
         p.amplitude ≤ request r ∧ p.amplitude ≤ common r ∧ p.amplitude ≤ h ∧
         ¬ PhysicalQuarticPacketSolve atlas c s hs blocks.block g Fstar σ r (β r) p ∧
         (∀ i, 0 < i → i < r → ∀ x, eligible i x →
-          PhysicalQuarticPacketSolve atlas c s hs blocks.block g Fstar σ i (β i) x)
+          PhysicalQuarticPacketSolve atlas c s hs blocks.block g Fstar σ i (β i) x))
 
 /-- Select the measured block family after its exact derivative orders,
 but before the analytic budget and the installed reference. -/
