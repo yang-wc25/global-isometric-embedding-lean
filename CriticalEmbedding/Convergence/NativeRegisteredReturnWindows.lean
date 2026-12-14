@@ -391,7 +391,9 @@ private theorem registered_harmonic_margin {h δ β η : ℝ} {count k : ℕ}
     simp only [ForcingSeedRate.value,loss,NNReal.coe_zero,neg_zero,zero_mul,Real.rpow_zero,mul_one]
     dsimp only [factor]
     rw [mul_one] at bound
-    exact bound.trans_eq (by ring)
+    have reorder (a b c : ℝ) : a*b*(c*(1/2)) = a*(c*b)/2 := by
+      rw [← mul_assoc (a*b) c (1/2:ℝ), mul_one_div, mul_assoc a b c, mul_comm b c]
+    exact bound.trans_eq (reorder _ _ _)
   have total : full = (A.coefficient:ℝ)*factor + (B.coefficient:ℝ)*factor :=
     amount.trans (add_mul _ _ _)
   linarith only [left,right,total]
