@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FirstInstallationAccuracy
 import CriticalEmbedding.Coefficients.NativeNamedAnalyticWindow
 import CriticalEmbedding.Coefficients.NativePolarSeedElection
 
@@ -423,7 +424,16 @@ theorem OriginalMeasuredFeedbackAt.installed_first_quartic
 
 /-- The rows and analytic refinement refer to the same seeds, widths, doors
 and chart windows throughout the original installed history. -/
-def OriginalTightFeedbackHistory (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
+def OriginalFirstDemandAt (order₀ : ℕ) (price₀ : ℝ) : Prop :=
+  ∀ centers : «ι» → Model, ∀ i y, y ∈ atlas.observationSet centers terminalWidth i →
+    ∀ j ≤ order₀,
+      ‖iteratedFDeriv ℝ j (chartTensorField (atlas.nativeCharts centers terminalWidth i)
+        (originalTransferDemand g Fout ((terminalWidth:ℝ)*αt) firstEntryₚ).val) y‖ ≤ price₀
+
+/-- The finer accuracy concerns only the normalized tensor of this
+installation. The request, caps, reference and all earlier charges
+outside the installation are those of the original amplitude. -/
+def OriginalTightFeedbackHistoryAtPrice (keepDemand : Bool) (price₀ : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
   ∃ seeds : seedBank held u (pl.smooth) (pl.immersive) (pl.door),∀ bound>(0:ℝ),∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
@@ -434,11 +444,19 @@ def OriginalTightFeedbackHistory (L₀ α₀ axisPrice initialPrice : ℝ) (shap
         (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
       NativePrefixPayment U (recipe held) paid (criticalF u) firstGradeₚ t τ (firstEntryₚ/4) A base width p e ∧
       ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
-        OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
-          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
-          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
-          (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
+        (let installed :=
+            OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+              (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+              (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
+         if keepDemand then installed ∧
+              OriginalFirstDemandAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+                (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+                (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+                (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+                (analytic:=analytic) (guard:=guard) (hg:=hg) G (min price₀ (firstEntryₚ^(33/32:ℝ)))
+         else installed) ∧
         OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
@@ -469,6 +487,15 @@ def OriginalTightFeedbackHistory (L₀ α₀ axisPrice initialPrice : ℝ) (shap
               (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
               i center (starts i center) shapeOrder (hist i) (fees i) bill
 
+def OriginalTightFeedbackHistory (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
+  OriginalTightFeedbackHistoryAtPrice (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+    (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+    false 1 L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages
+    column bill hist fees held τ t A fee η u pl
+
 open GlobalEmbedding.Offline
 
 /-- The quartic prices and all local exit tests belong to the same elected
@@ -485,7 +512,10 @@ structure ObservedQuarticBlockPrices {A : BufferedScalarAtlas «ι» n M} (B : P
 /-- Select the original graph inside the preassigned frame ceiling.
 The measured analytic and shape estimates, the weighted weak start
 and the complete local bases belong to a single funded family. -/
-theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
+theorem elect_first_feedback_polar_history_at_price
+    (keepDemand : Bool)
+    (priceFor : PhysicalTransferBlocks atlas → {v : ℝ // 0 < v} → {v : ℝ // 0 < v})
+    (shapeOrder : ℕ)
     (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
@@ -515,9 +545,11 @@ theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
           ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
-            OriginalTightFeedbackHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+            OriginalTightFeedbackHistoryAtPrice (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
               (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) (names:=names) (rooms:=rooms)
+              keepDemand (priceFor chosen ⟨installedQuarticAmplitude atlas chosen initial room positive,
+                (installedQuarticAmplitude_spec atlas chosen initial hp room positive).1⟩ : ℝ)
               L α axisPrice initialPrice shapeOrder G charge fund upper lower stages
               column bill hist fees held τ t A fee η u pl := by
   obtain ⟨L,α,radius,hL,hα,hr,one,buyClass⟩ := prepaid_installed_feedback_refinement atlas unitCutoff g
@@ -542,9 +574,10 @@ theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
   have enough:(chosen.block 1).grade≤highGrade:=
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   obtain ⟨metricLimit,positiveLimit,originalMetric,refineAt⟩:=buyClass room positive within chosen monoGrade source highGrade enough
+  have firstGrade : (chosen.block 0).grade ≤ highGrade := (monoGrade 0).trans enough
   obtain ⟨collar,charge,hcharge,reserved⟩:=
-    elect_original_components_before_entry (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) shapeOrder
+    elect_original_components_at_order (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) shapeOrder highGrade firstGrade le_rfl
       refSmooth refImm regular ranged hsf hds hd outer layer (finiteInstallationPaymentFirsts «D» (@firsts)) hn hz solved prices
   obtain ⟨rooms⟩:=exists_reference_polar_chart_cover refSmooth refImm atlas collar
   refine ⟨chosen,⟨priced,observe⟩,source,collar,rooms,charge,hcharge,?_⟩
@@ -562,7 +595,14 @@ theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
       ((finiteExitCap_le_uniform atlas chosen initial room positive 0).trans
         ((physicalUniformThreshold_spec atlas chosen.block initial room positive hp 0).2.2.1.trans
           (requested.trans (min_le_right _ _))))
-  obtain ⟨minimum,hmin,buyHeld⟩:=reserved initial hp room positive mc metric requested
+  let h:=installedQuarticAmplitude atlas chosen initial room positive
+  have hs:=installedQuarticAmplitude_spec atlas chosen initial hp room positive
+  let demandPrice := priceFor chosen ⟨h,hs.1⟩
+  let purchase : {v : ℝ // 0 < v} :=
+    ⟨min (demandPrice:ℝ) (h^(33/32:ℝ)),lt_min demandPrice.2 (Real.rpow_pos_of_pos hs.1 _)⟩
+  obtain ⟨fine,finePos,below,_,small,normalized⟩ :=
+    first_installation_request atlas chosen initial hp room positive purchase
+  obtain ⟨minimum,hmin,buyHeld⟩:=reserved fine finePos room positive mc metric ((below 0).trans requested)
   refine ⟨ceilingAt,minimum,hmin,?_⟩
   intro held large
   obtain ⟨R,hR,B₀,a₀,ha₀,stages,hst,column,hcol,fund,hfund,hist,fees,bill,hbill,atRates⟩ := buyHeld held large
@@ -598,9 +638,29 @@ theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
     seeds.critical pl.graph_smooth seeds.regular G
   refine ⟨η,hη,u,pl,seeds,?_⟩
   intro bound hb
-  obtain ⟨base,boundBase,unitBase,tables,width,p,e,paid,doors,entrance,geometry,allRows,err,
-    initialRows,fixed,cap,capBound,reads,starts,components⟩ :=
+  obtain ⟨base,boundBase,unitBase,rawTables,width,p,e,finePaid,doors,fineEntry,geometry,allRows,err,
+    initialRows,fineFixed,cap,fineBound,reads,starts,components⟩ :=
     atWidth (min bound (min cutMax basisMax)) (lt_min hb (lt_min hcutMax hbasis))
+  have quarter := div_le_div_of_nonneg_right small (show (0:ℝ) ≤ 4 by norm_num)
+  have tables := raw_horizontal_at_outer_accuracy rawTables small
+  have paid := finePaid.at_outer_accuracy quarter
+  have fixed := fineFixed.at_outer_accuracy quarter
+  have capBound := fineBound.trans (prefix_cap_at_outer_accuracy quarter)
+  have entrance :
+        OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
+          (analytic:=initial) (hα:=hp) (guard:=room) (hg:=positive) := by
+    intro centers
+    obtain ⟨narrow,jets,_,elliptic,_,_⟩ := fineEntry centers
+    have lifted := first_entrance_at_outer_accuracy (atlas:=atlas) (blocks:=chosen) (c:=centers)
+      (s:=e) (g:=g) (μ:=A*(termR τ t)) narrow geometry.1 hp positive small
+        (fun i y hy j hj => jets i y hy j (hj.trans firstGrade))
+    refine ⟨narrow,fun i y hy j hj => (jets i y hy j (hj.trans firstGrade)).trans small,lifted.1,elliptic,?_,?_⟩
+    · exact PhysicalIterationState.first_low atlas centers e h hs.1 hs.2.1
+    · rw [PhysicalIterationState.first_low,norm_zero]
+      exact positive
   have innerWidth := boundBase.trans (min_le_right _ _)
   have preCut := innerWidth.trans (min_le_left _ _)
   have preBasis := innerWidth.trans (min_le_right _ _)
@@ -618,15 +678,23 @@ theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
   have paidCut := cutPaid p ((paid.pulse_nesting.trans past).trans preCut)
   have post := buyAxes d₁ bank F rfl rfl valid seeds.critical base width p A err stages cap unitBase
     hA.1 pulseA paid.ordinary_nesting paid.pulse_nesting initialRows (fun i => fixed.1 i bCount le_rfl) readSlope
-  let h:=installedQuarticAmplitude atlas chosen initial room positive
-  have hs:=installedQuarticAmplitude_spec atlas chosen initial hp room positive
   have two:2≤G:=(le_max_left _ _).trans (le_max_right _ _)
   have firstTable:=positive_rows_to_first_table (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
     (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (chosen.block 1).grade
     G (chosen.block 0).ε h hs.1.le hs.2.1.le (chosen.block 0).ε_pos.le two enough geometry.1 allRows
-  refine ⟨base,boundBase.trans (min_le_left _ _),unitBase,tables,width,p,e,paid,doors,entrance,
+  refine ⟨base,boundBase.trans (min_le_left _ _),unitBase,tables,width,p,e,paid,doors,?_,
     geometry,firstTable,?_,?_,err,initialRows,fixed,cap,capBound,reads,starts,components⟩
+  · cases keepDemand
+    · exact entrance
+    · refine ⟨entrance,?_⟩
+      intro centers i y hy j hj
+      obtain ⟨narrow,jets,_⟩ := fineEntry centers
+      let charts := TransferAtlas.ofBufferedScalarAtlas atlas centers e narrow
+      have measured := normalizedTransferDemand_jet_eq g _ ((e:ℝ)*(A*(termR τ t))) geometry.1
+        (charts.chart i) (charts.maximal i) y ((charts.regular i).2.2 hy) j 1 hs.1
+      rw [one_pow,one_mul,one_mul] at measured
+      exact measured.le.trans ((div_le_div_of_nonneg_right (jets i y hy j hj) hs.1.le).trans normalized)
   · refine ⟨allRows,?_⟩
     intro centers
     obtain ⟨small,_,entryAt,_,_,_⟩:=entrance centers
@@ -656,6 +724,47 @@ theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
     · simpa only [prior,postRun,ordinaryRates,pulseRate] using axisRowsPaid
     · exact paidCut a
 
+
+theorem elect_first_feedback_polar_history_before_request (shapeOrder : ℕ)
+    (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    : ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+      ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
+      ∃ chosen : PhysicalTransferBlocks atlas,ObservedQuarticBlockPrices chosen comparison velocity ∧
+      (∀ r,CorrectionSourceObservation atlas (chosen.block r)
+        (quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+      ∃ collar : PrefixChartCollars atlas bCount,
+      ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
+      ∀ ceiling:ℝ,0<ceiling →
+      ∃ mc : ℝ,∃ mcPos : 0<mc,mc≤ceiling ∧ WeightMetricAllowance g atlas mc ∧ ∀ request : ℕ → ℝ,∀ req : ∀ j,0<request j,
+        let initial := weightInitialAllowance request mc
+        let hp := weightInitialAllowance_pos req mcPos
+        let G := max (shapeOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+        installedQuarticAmplitude atlas chosen initial room positive≤ceiling ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
+          ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+          ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+          ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+            OriginalTightFeedbackHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
+              (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) (names:=names) (rooms:=rooms)
+              L α axisPrice initialPrice shapeOrder G charge fund upper lower stages
+              column bill hist fees held τ t A fee η u pl := by
+  exact elect_first_feedback_polar_history_at_price
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (atlas:=atlas) (names:=names) false (fun _ _ => ⟨1,zero_lt_one⟩)
+    shapeOrder unitCutoff refSmooth refImm regular ranged hsf hds hd outer layer
+    (@firsts) hn hz solved prices
 
 /-- Specialize the collar-dependent first entrance to unit ceiling. The polar
 cover, component price, and original physical history are retained. -/
