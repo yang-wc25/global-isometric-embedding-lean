@@ -34,7 +34,7 @@ theorem history_visit_radius (j : ℕ) :
   induction j with
   | zero => norm_num [historyVisitRadius]
   | succ j ih =>
-    rw [historyVisitRadius (j+1+1),historyVisitRadius (j+1)]
+    simp only [historyVisitRadius]
     exact ⟨by linarith only [ih.1],by linarith only [ih.2.1],by linarith only [ih.2.1]⟩
 
 def historyVisitProfile (n j : ℕ) : ContDiffBump (0 : CriticalEmbedding.E n) :=
@@ -54,8 +54,9 @@ theorem history_visit_norm (z : X) (w : Pos) (ρ : ℝ) (j : ℕ)
     ‖ρ • siteOffset (registeredPrimaryWidth w) x z‖ ≤ historyVisitRadius (2*j+1) := by
   let φ := historyVisitProfile n j
   let f := fun x : X => ρ • siteOffset (registeredPrimaryWidth w) x z
-  have cont : Continuous f :=
-    continuous_const.smul (continuous_const.smul (continuous_id.sub continuous_const))
+  have cont : Continuous f := by
+    change Continuous (fun x : X => ρ • (((registeredPrimaryWidth w):ℝ)⁻¹ • (x-z)))
+    fun_prop
   have mem : f x ∈ tsupport (φ : X → ℝ) := tsupport_comp_subset_preimage _ cont hx
   rw [φ.tsupport_eq,mem_closedBall,dist_zero_right] at mem
   exact mem
@@ -64,8 +65,9 @@ theorem history_visit_plateau (z : X) (w : Pos) (ρ : ℝ) (j : ℕ)
     {x : X} (hx : ‖ρ • siteOffset (registeredPrimaryWidth w) x z‖ < historyVisitRadius (2*j)) :
     historyVisitMask z w ρ j =ᶠ[𝓝 x] (fun _ => 1) := by
   let f := fun x : X => ρ • siteOffset (registeredPrimaryWidth w) x z
-  have cont : Continuous f :=
-    continuous_const.smul (continuous_const.smul (continuous_id.sub continuous_const))
+  have cont : Continuous f := by
+    change Continuous (fun x : X => ρ • (((registeredPrimaryWidth w):ℝ)⁻¹ • (x-z)))
+    fun_prop
   have small : ∀ᶠ y in 𝓝 x, ‖f y‖ < historyVisitRadius (2*j) :=
     cont.norm.continuousAt.eventually (gt_mem_nhds hx)
   filter_upwards [small] with y hy
