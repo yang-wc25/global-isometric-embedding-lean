@@ -38,7 +38,9 @@ theorem flight_compact_rows (f : X → X → V) (g : X × X → V) (sg : ContDif
       funext p
       let b : X × X := (0,p.2)
       have pt (x : X) : b+ContinuousLinearMap.inl ℝ X X x = (x,p.2) := by simp [b]
-      simpa only [pt] using material_affine_slice_jet g sg b (ContinuousLinearMap.inl ℝ X X) p.1 j
+      have h := material_affine_slice_jet g sg b (ContinuousLinearMap.inl ℝ X X) p.1 j
+      simp only [pt] at h
+      exact h
     rw [eq]
     exact L.continuous.comp (sg.iteratedFDeriv_right (i:=j) (m:=∞) (by simp)).continuous
   choose cost priced using fun j => (co.prod ck).exists_bound_of_continuousOn (sr j).continuousOn
@@ -66,7 +68,8 @@ theorem flight_compact_rows (f : X → X → V) (g : X × X → V) (sg : ContDif
   · by_cases hy : y ∈ K
     · apply (sg.comp (contDiff_id.prodMk (contDiff_const (c:=y)))).contDiffOn.congr
       intro x hx
-      simpa only [indicator_of_mem hy] using actual y x hx
+      change f y x = g (x,y)
+      rw [actual y x hx,indicator_of_mem hy]
     · apply (contDiff_const (c:=(0:V))).contDiffOn.congr
       intro x hx
       simpa only [indicator_of_notMem hy] using actual y x hx
