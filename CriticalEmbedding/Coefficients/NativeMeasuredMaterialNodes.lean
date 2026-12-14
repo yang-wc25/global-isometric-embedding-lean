@@ -310,7 +310,8 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
   have point : E y (tenAt Q)=t₂ Q :=
     (congrArg (fun e : S≃L[ℝ] S₂ => e (tenAt Q)) center).trans (originalStressChartChange_original j hx j₂ hx₂ Q)
   have corr : T₂ Δ=originalPolarRow x A V (t₂.symm Δ) := by
-    simpa only [t₂.apply_symm_apply] using originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ)
+    exact (congrArg T₂ (t₂.apply_symm_apply Δ)).symm.trans
+      (originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ))
   change γ (fderiv ℝ G y η (E y (tenAt Q)))=
     β (fderiv ℝ F (φ y) (fderiv ℝ φ y η) (tenAt Q))-T₂ Δ at old
   simpa only [point,corr] using old
@@ -380,12 +381,18 @@ theorem full_table_original_sample (metric : S≃L[ℝ] StrongDual ℝ S) (e : B
       originalSampleTables j hx metric e rowOp rowJet a v (fun k => (tenAt).symm (left k)) := by
   apply Prod.ext
   · funext i k
-    have h := originalChartTensorEquiv_position j hx e ((tenAt).symm (left k)) v i
-    simpa only [(tenAt).apply_symm_apply] using h
+    let read := fun z : S => e.coord i (contractionKernelCovectorOperator j.toLinearMap v z)
+    exact (congrArg read ((tenAt).apply_symm_apply (left k))).symm.trans
+      (originalChartTensorEquiv_position j hx e ((tenAt).symm (left k)) v i)
   · funext i k
-    change _ = metricRowCoefficient metric rowOp (mixedStressCovector j a v)
-      (rowJet (tangAt ((tangAt).symm (e i))) (tenAt ((tenAt).symm (left k))))
+    change metricRowCoefficient metric rowOp (mixedStressCovector j a v) (rowJet (e i) (left k)) =
+      metricRowCoefficient metric rowOp (mixedStressCovector j a v)
+        (rowJet (tangAt ((tangAt).symm (e i))) (tenAt ((tenAt).symm (left k))))
     rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
+
+private theorem measured_mixed_pullback (Q : Old x) (a v : StrongDual ℝ Model) :
+    mixedStressCovector j a v (tenAt Q) = originalPolarRow x (pullAt a) (pullAt v) Q :=
+  originalChartTensorEquiv_mixed j hx Q a v
 
 /-- Transport of the actual ordinary mixed equations to intrinsic cotangents
 and tensors. The signed margin scales with the norm of the input tensor in
@@ -445,10 +452,10 @@ theorem source_sample_original_signed_rows
       ext t
       change v ((tangAt).symm (tangAt t))=v t
       rw [(tangAt).symm_apply_apply]
-    have mixed := originalChartTensorEquiv_mixed j hx (actual k) a w
+    have mixed := measured_mixed_pullback j hx (actual k) a w
     rw [back] at mixed
-    rw [←mixed]
-    simpa only [actual,(tenAt).apply_symm_apply] using hleft.2 w
+    exact mixed.symm.trans ((congrArg (mixedStressCovector j a w)
+      ((tenAt).apply_symm_apply (left k))).trans (hleft.2 w))
   · change (openedRightTable _,openedRightTable _)=_
     have each (k : Fin 2) : fullShapeJetTable j metric e (rowOp,rowJet) a (right k) left=tables k :=
       full_table_original_sample j hx metric e rowOp rowJet a (right k) left
@@ -674,7 +681,8 @@ theorem installed_high_named_transpose
     rightNull,?_,rightInd,actualInd,normal,?_,?_⟩
   · rw [pairStructuredReading_prod]
     simp only [tt]
-  · rwa [←originalChartTensorEquiv_mixed j hx stress a a]
+  · rw [←measured_mixed_pullback j hx stress a a]
+    exact sign
   · intro k
     change tenAt ((tenAt).symm (source k))∈C₁.ker ∧
       ∀ v,mixedStressCovector j a v (tenAt ((tenAt).symm (source k)))=0
@@ -729,7 +737,7 @@ theorem original_named_projection_differential
   intro proj read
   have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
     positive onto inside u Q null
-  have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
+  have polar := measured_mixed_pullback j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
   rw [(tenAt).apply_symm_apply] at polar
   calc
     _ = -mixedStressCovector j a v (fderiv ℝ proj y u Q) := congrArg (fun w : ℝ => -w) polar.symm
@@ -776,7 +784,7 @@ theorem original_normal_mean_sample_readings
     have null : Q∈(row y).ker :=
       metricKernelProjection_mem (met y) (positive y inside) (row y) (onto y inside) (tenAt A)
     have killed := (mem_normedMixedStressPencil_ker_iff j (row y) a (right k)).mp (physical.1 k) Q null
-    have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm Q) a (right k)
+    have polar := measured_mixed_pullback j hx ((tenAt).symm Q) a (right k)
     rw [(tenAt).apply_symm_apply] at polar
     exact polar.symm.trans killed
   · intro k f₁
