@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ActualPrimaryCover
 import CriticalEmbedding.Feedback.FineChosenSlots
 
 noncomputable section
@@ -131,10 +132,6 @@ theorem registered_fine_replace_read (W : MixedPhysicalWeight (ℕ⊕ℕ) n M)
     clock,re,im] <;> rfl
 
 #print axioms registered_fine_replace_read
-
-/-- Exactly the replaced slots whose new positions meet the given point. -/
-def registeredFineReplaceActive {d : ℕ} (A : Finset (Fin d)) (U V : Fin d → M → Y) (x : M) :=
-  A.filter fun i => x ∈ tsupport (U i) ∪ tsupport (V i)
 
 #print axioms registeredFineReplaceActive
 
@@ -708,7 +705,6 @@ local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw 
 variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
   (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
   (fun _ _ k ↦ nativeSamplingUnitBall k) r}
-
 
 section RegisteredFineContributions
 open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
