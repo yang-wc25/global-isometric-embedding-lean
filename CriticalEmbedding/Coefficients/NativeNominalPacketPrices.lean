@@ -115,6 +115,11 @@ theorem nominalPacket_smooth
   · exact (join₀).contDiff.comp_contDiffOn ss
   · exact contDiffOn_const.clm_comp (ds₀.clm_comp (contDiffOn_const.clm_comp dphi))
 
+-- Resolve the actual nested operator seminorm directly. Coercing first
+-- to an unrelated group instance sends inference through the stress bundle.
+attribute [local instance 2100] ContinuousLinearMap.toSeminormedAddCommGroup
+  ContinuousLinearMap.toNormedAddCommGroup
+
 /-- The whole ambient full shape and the unscaled angular derivative have one
 finite-order price on a compact material chart and both closed phase intervals.
 The price is chosen before any output frame or transfer history. -/
@@ -240,8 +245,52 @@ theorem nominalPulseRepresentative_mark (x : M) (t : ℝ) :
     apply Subtype.ext
     change Real.sqrt (pulseWeightSquare (fun i => weight i x,u+2*Real.pi))=
       Real.sqrt (pulseWeightSquare (fun i => weight i x,u))
-    rw [pulseWeightSquare_periodic _ u]
+    exact congrArg Real.sqrt (pulseWeightSquare_periodic (fun i => weight i x) u)
   exact ((congrArg (fun z : ℝ => pulseMark x z) hk).trans (per.int_mul k s)).symm
+
+section TranslatedPacket
+
+variable {X A Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup A] [NormedSpace ℝ A]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+
+private theorem reduce_pulse {V : Type*} (F : ℝ → V)
+    (per : Periodic F (2*Real.pi)) (t : ℝ) :
+    F (nominalPulseRepresentative t)=F t := by
+  obtain ⟨k,hk⟩ := nominalPulseRepresentative_period t
+  exact ((congrArg F hk).trans (per.int_mul k _)).symm
+
+private theorem shift_packet (F : X×A×ℝ → Y)
+    (per : ∀ u a,Periodic (fun t => F (u,a,t)) (2*Real.pi)) :
+    (fun y : X×A×ℝ => F (y+((0,0,2*Real.pi) : X×A×ℝ)))=F := by
+  funext y
+  rcases y with ⟨u,a,t⟩
+  change F (u+0,a+0,t+2*Real.pi)=F (u,a,t)
+  rw [add_zero,add_zero]
+  exact per u a t
+
+private theorem shift_packet_derivative (F : X×A×ℝ → Y)
+    (per : ∀ u a,Periodic (fun t => F (u,a,t)) (2*Real.pi)) (u : X) (a : A) :
+    Periodic (fun t => fderiv ℝ F (u,a,t)) (2*Real.pi) := by
+  intro t
+  have move := fderiv_comp_add_right (𝕜:=ℝ) (f:=F) (x:=(u,a,t)) ((0,0,2*Real.pi) : X×A×ℝ)
+  rw [shift_packet F per] at move
+  change fderiv ℝ F (u,a,t)=fderiv ℝ F (u+0,a+0,t+2*Real.pi) at move
+  simpa only [add_zero] using move.symm
+
+private theorem reduce_packet_jets (F : X×A×ℝ → Y)
+    (per : ∀ u a,Periodic (fun t => F (u,a,t)) (2*Real.pi))
+    (k : ℕ) (u : X) (a : A) (t : ℝ) :
+    iteratedFDeriv ℝ k F (u,a,nominalPulseRepresentative t)=iteratedFDeriv ℝ k F (u,a,t) := by
+  refine reduce_pulse (fun z => iteratedFDeriv ℝ k F (u,a,z)) ?_ t
+  intro z
+  have shift : (u,a,z+2*Real.pi)=(u,a,z)+((0,0,2*Real.pi) : X×A×ℝ) := by
+    change (u,a,z+2*Real.pi)=(u+0,a+0,z+2*Real.pi)
+    rw [add_zero,add_zero]
+  change iteratedFDeriv ℝ k F (u,a,z+2*Real.pi)=iteratedFDeriv ℝ k F (u,a,z)
+  rw [shift,← iteratedFDeriv_comp_add_right k ((0,0,2*Real.pi) : X×A×ℝ) (u,a,z),shift_packet F per]
+
+end TranslatedPacket
 
 /-- The entire free packet and its full Fréchet derivative agree at
 the canonical scalar phase and the closed representative. Translation
@@ -250,28 +299,11 @@ theorem freeMaterialPacket_on_closed_representative (t : ℝ) :
     ∀ (u : Model) (a : Vel),
       free₀ (u,a,nominalPulseRepresentative t)=free₀ (u,a,t) ∧
       fderiv ℝ free₀ (u,a,nominalPulseRepresentative t)=fderiv ℝ free₀ (u,a,t) := by
-  let s := nominalPulseRepresentative t
-  obtain ⟨k,hk⟩ := nominalPulseRepresentative_period t
-  let T : ℝ := (k:ℝ)*(2*Real.pi)
-  let shift : Host₀ := (0,0,T)
-  have per (u : Model) (a : Vel) :=
-    freeMaterialPacket_periodic b «D» raw z m ρ sf θ d ds ε δ C code weight bounded materialRad
-      baseField spray parameter c u a
-  have translate (y : Host₀) : free₀ (y+shift)=free₀ y := by
-    rcases y with ⟨u,a,pulse⟩
-    change free₀ (u+0,a+0,pulse+T)=free₀ (u,a,pulse)
-    simpa only [add_zero] using (per u a).int_mul k pulse
-  have fEq : (fun y : Host₀ => free₀ (y+shift))=free₀ := funext translate
+  have per := freeMaterialPacket_periodic b «D» raw z m ρ sf θ d ds ε δ C code weight bounded
+    materialRad baseField spray parameter c
   intro u a
-  have move : (u,a,s)+shift=(u,a,t) := by
-    change (u+0,a+0,s+T)=(u,a,t)
-    simpa only [add_zero] using congrArg (fun p : ℝ => (u,a,p)) hk.symm
-  constructor
-  · calc
-      _ = free₀ ((u,a,s)+shift) := (translate _).symm
-      _ = free₀ (u,a,t) := congrArg free₀ move
-  · have got := fderiv_comp_add_right (𝕜:=ℝ) (f:=free₀) (x:=(u,a,s)) shift
-    rwa [fEq,move] at got
+  exact ⟨reduce_pulse (fun z => free₀ (u,a,z)) (per u a) t,
+    reduce_pulse (fun z => fderiv ℝ free₀ (u,a,z)) (shift_packet_derivative free₀ per u a) t⟩
 
 /-- Equality of the complete nominal pair used by the sampling guard.
 It holds before a material output basis or a particular row is chosen. -/
@@ -286,39 +318,30 @@ theorem nominalPacket_on_closed_representative (u : Model) (a : Vel) (t : ℝ) :
     let speed := fderiv ℝ (Φ ∘ (chart₀).symm) u
     exact congrArg (fun T : Host₀→L[ℝ] Val₀ => (join₀).comp (T.comp (insert.comp speed))) D₁
 
+private theorem nominal_derivative_period (u : Model) (a : Vel) :
+    Periodic (fun t => packetDerivative₀ (u,a,t)) (2*Real.pi) := by
+  have per := freeMaterialPacket_periodic b «D» raw z m ρ sf θ d ds ε δ C code weight bounded
+    materialRad baseField spray parameter c
+  let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
+  let speed := fderiv ℝ (Φ ∘ (chart₀).symm) u
+  intro t
+  exact congrArg (fun T : Host₀→L[ℝ] Val₀ => (join₀).comp (T.comp (insert.comp speed)))
+    (shift_packet_derivative free₀ per u a t)
+
 /-- Derivatives of every order agree after moving the pulse by its full
 integer period. The argument translates the whole ambient domain, including
 the spatial and angular variables. It differentiates the unwrapped packet. -/
 theorem nominalPacket_pulse_jet_eq (k : ℕ) (u : Model) (a : Vel) (t : ℝ) :
     iteratedFDeriv ℝ k C₀ (u,a,nominalPulseRepresentative t)=iteratedFDeriv ℝ k C₀ (u,a,t) ∧
     iteratedFDeriv ℝ k packetDerivative₀ (u,a,nominalPulseRepresentative t)=iteratedFDeriv ℝ k packetDerivative₀ (u,a,t) := by
-  let t₀ := nominalPulseRepresentative t
-  obtain ⟨l,cover⟩ := nominalPulseRepresentative_period t
-  let shift : Host₀ := (0,0,(l:ℝ)*(2*Real.pi))
-  have free (y : Host₀) : free₀ (y+shift)=free₀ y := by
-    rcases y with ⟨u₁,a₁,p₁⟩
-    change free₀ (u₁+0,a₁+0,p₁+(l:ℝ)*(2*Real.pi))=free₀ (u₁,a₁,p₁)
-    simpa only [add_zero] using (freeMaterialPacket_periodic b «D» raw z m ρ sf θ d ds ε δ C code
-      weight bounded materialRad baseField spray parameter c u₁ a₁).int_mul l p₁
-  have dFree (y : Host₀) : fderiv ℝ free₀ (y+shift)=fderiv ℝ free₀ y := by
-    have hf := fderiv_comp_add_right (𝕜:=ℝ) (f:=free₀) (x:=y) shift
-    rw [show (fun y : Host₀ => free₀ (y+shift))=free₀ from funext free] at hf
-    exact hf.symm
-  have vShift (y : Host₀) : C₀ (y+shift)=C₀ y := congrArg join₀ (free y)
-  let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-  have jShift (y : Host₀) : packetDerivative₀ (y+shift)=packetDerivative₀ y := by
-    change (join₀).comp ((fderiv ℝ free₀ (y+shift)).comp (insert.comp
-      (fderiv ℝ (Φ ∘ (chart₀).symm) (y.1+0))))=
-      (join₀).comp ((fderiv ℝ free₀ y).comp (insert.comp (fderiv ℝ (Φ ∘ (chart₀).symm) y.1)))
-    rw [add_zero,dFree]
-  have move : (u,a,t₀)+shift=(u,a,t) := by
-    change (u+0,a+0,t₀+(l:ℝ)*(2*Real.pi))=(u,a,t)
-    simpa only [add_zero] using congrArg (fun p : ℝ => (u,a,p)) cover.symm
-  have value := iteratedFDeriv_comp_add_right (𝕜:=ℝ) (f:=C₀) k shift (u,a,t₀)
-  have derivative := iteratedFDeriv_comp_add_right (𝕜:=ℝ) (f:=packetDerivative₀) k shift (u,a,t₀)
-  rw [show (fun y : Host₀ => C₀ (y+shift))=C₀ from funext vShift,move] at value
-  rw [show (fun y : Host₀ => packetDerivative₀ (y+shift))=packetDerivative₀ from funext jShift,move] at derivative
-  exact ⟨value,derivative⟩
+  have per (u₁ : Model) (a₁ : Vel) : Periodic (fun z => C₀ (u₁,a₁,z)) (2*Real.pi) := by
+    intro z₁
+    exact congrArg join₀ (freeMaterialPacket_periodic b «D» raw z m ρ sf θ d ds ε δ C code
+      weight bounded materialRad baseField spray parameter c u₁ a₁ z₁)
+  exact ⟨reduce_packet_jets C₀ per k u a t,
+    reduce_packet_jets packetDerivative₀
+      (nominal_derivative_period b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+        spray parameter bounded c j) k u a t⟩
 
 /-- The same earlier price controls every actual unwrapped pulse phase
 of a later history, even at a cut of the principal pulse representative. -/
@@ -386,7 +409,7 @@ theorem nominalPacket_complete_first_price
   refine ⟨cap*price,mul_pos pos₂ pos₁,?_⟩
   intro s i x hx t w h names frame carrier
   let a := centeredMaterialAngle Φ (s:ℝ) x
-  have ha : a∈Metric.closedBall 0 Real.pi := by
+  have ha : a∈Metric.closedBall (0:Vel) Real.pi := by
     simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ (s:ℝ) x
   let w₀ : Host₀ := ((extChartAt IM (chart i)) x,a,nominalPulseRepresentative t)
   have base : ‖A i w₀‖≤price ∧ ‖P i w₀‖≤price := by
