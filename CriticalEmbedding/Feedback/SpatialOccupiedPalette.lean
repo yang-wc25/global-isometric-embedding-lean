@@ -159,7 +159,7 @@ theorem MixedPrimaryCover.radial_occupied
   rw [Finset.card_attach,Fintype.card_prod,Fintype.card_fin,Fintype.card_coe] at localBound
   apply localBound.trans
   refine le_trans ?_ (rim.roomFactor_price L.positive P.β tags nodes)
-  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.mul_le_mul_right nodes size)) (show 0 ≤ (2*(2*X₀)+5)^n by positivity)
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.mul_le_mul_right nodes size)) (show 0 ≤ (2*((2+A)*X₀)+5)^n by positivity)
 
 #print axioms MixedPrimaryCover.radial_occupied
 end CriticalEmbedding.Convergence
