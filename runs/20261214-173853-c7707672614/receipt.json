@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49346667086",
+  "timestamp_utc": "2026-12-14T17:40:10Z",
+  "commit_sha": "1f2ac0c219035a15e0129af98f98fccd6b5150af",
+  "worker_session": "gh-actions-49346667086",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 46,
+    "removed": 46
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.HistoryContinuumPurchase"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.continuum_history_fee_nonneg",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.band_continuum_fee_nonneg",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.continuum_band_gain",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.continuum_history",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.band_continuum_history"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/HistoryContinuumPurchase.lean": {
+      "bytes": 19638,
+      "git_blob_sha": "8c57506ab2f369c5a97e428f375696191dba50c9"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 76.73,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.HistoryContinuumPurchase",
+      "exit_code": 0,
+      "duration_sec": 70.61,
+      "output_bytes": 2863383
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.74,
+      "output_bytes": 7113
+    }
+  ]
+}
