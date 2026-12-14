@@ -29,45 +29,6 @@ open scoped AtlasParameterInstances
 
 open MatchedRoomComparisons
 
-section InverseOnMarkedCover
-
-open IntegralOrientationCover MarkedRectangleRestrictions NormalHomologyCostalk
-
-private theorem readAtSameFoot {Y Q : Type} [TopologicalSpace Q] (foot : Y → Q)
-    (H : Set Q) (k : ℕ) (u : ∀ y : Y, costalk H (foot y) k)
-    {x y : Y} {b : Q} (same : x = y) (hx : foot x = b) (hy : foot y = b) :
-    Eq.ndrec (motive := fun t => ↥(costalk H t k)) (u x) hx =
-      Eq.ndrec (motive := fun t => ↥(costalk H t k)) (u y) hy := by
-  cases same
-  rfl
-
--- Keep the actual germ over each base point. The involution changes its
--- lifted generator but leaves the base and both ends of the germ fixed.
-private theorem equivariantGermInverse {B I A₁ A₂ P Q : Type}
-    [TopologicalSpace B] [TopologicalSpace A₁] [TopologicalSpace A₂]
-    [TopologicalSpace P] [TopologicalSpace Q]
-    {L : B → Type} [gL : ∀ b, AddCommGroup (L b)] (T : Atlas (ι := I) L)
-    (m : C(A₁,B)) (n : C(A₂,B)) (j : C(A₁,A₂)) (over : ∀ d, m d = n (j d))
-    (G : Set P) (H : Set Q) (p : A₁ → P) (q : A₂ → Q) (k : ℕ)
-    (g : ∀ d, CostalkMapGerms.Germ G H (p d) (q (j d)))
-    (bij : ∀ z : Atlas.PullbackTotal T m, Bijective ((g z.val.1).push k))
-    (u : ∀ z : Atlas.PullbackTotal T n, costalk H (q z.val.1) k)
-    (anti : ∀ z, u (fullFlip T n z) = -u z) (w : Atlas.PullbackTotal T m) :
-    let pull := fun z : Atlas.PullbackTotal T m =>
-      MatchedEnergyRoom.germPrimitive (g z.val.1) k (bij z) (u (globalLift T m n j over z))
-    pull (fullFlip T m w) = -pull w := by
-  let lift := globalLift T m n j over
-  have square : lift (fullFlip T m w) = fullFlip T n (lift w) :=
-    globalLift_deck T m n j over w
-  have foot : (fullFlip T m w).val.1 = w.val.1 := rfl
-  have read : u (lift (fullFlip T m w)) = u (fullFlip T n (lift w)) :=
-    readAtSameFoot (fun z : Atlas.PullbackTotal T n => q z.val.1) H k u
-      (b := q (j w.val.1)) square (congrArg (fun d => q (j d)) foot) rfl
-  exact MatchedEnergyRoom.germNegative (g w.val.1) k (bij w)
-    (u (lift (fullFlip T m w))) (u (lift w)) (read.trans (anti (lift w)))
-
-end InverseOnMarkedCover
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -161,6 +122,7 @@ local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (c
 local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
 local notation "ν" => ContinuousMap.comp μ inclD
+local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
 local notation "τ" => fullFlip full ν
 
 namespace MatchedEnergyRoom
@@ -171,6 +133,9 @@ attribute [local instance 2300] operatorColumnInner
 set_option linter.unusedSectionVars false
 
 local notation "X₁" => (Atlas.PullbackTotal full ν)
+local notation "π₁" => calibrationSmallFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
@@ -188,13 +153,19 @@ local notation "negativeLarge" => fullPrimitive_flip (f := f) (lo := lo) (hi := 
   hR hf hs metric hn inj η frames P₀ S
 
 theorem smallPrimitive_flip (w : X₁) : prim₁ (τ w)= -prim₁ w := by
-  exact equivariantGermInverse
-    (B := Mk) (I := Mk) (A₁ := ↥smallDisc) (A₂ := ↥Disc)
-    (P := ↥retainedZeroSet) (Q := ↥remaining)
-    (L := fun v : Mk => ↥(Orientation v))
-    (gL := fun v => AddSubgroup.toAddCommGroup (Orientation v))
-    full ν μ inclD (fun _ => rfl) smallGood trueGood Subtype.val Subtype.val cDim
-    (fun t => sliceAt t.val) sliceB prim₂ negativeLarge w
+  -- The deck action keeps the foot, so both readings use this one germ.
+  apply (sliceB w).1
+  rw [map_neg]
+  calc
+    (sliceAt (π₁ w)).push cDim (prim₁ (τ w)) = prim₂ (φ (τ w)) :=
+      slice_pushes (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (τ w)
+    _ = -prim₂ (φ w) := negativeLarge (φ w)
+    _ = -((sliceAt (π₁ w)).push cDim (prim₁ w)) :=
+      congrArg (fun q => -q) (slice_pushes (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S w).symm
 
 end MatchedEnergyRoom
 
