@@ -199,8 +199,16 @@ local notation "locS" => ((Subtype.val : smallDisc → ↥retainedZeroSet) ⁻¹
 local notation "g₀" => ({v : EnergyTangentProduct (Subtype.val a) |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val a) v) 0 α)} :
   Set (EnergyTangentProduct (Subtype.val a)))
-local notation "Xloc" => TopCat.of (Prod.fst (Subtype.val (smallN (getM l))))
-local notation "d₁" => SignedSubspaceChains.deck τ (Prod.fst (Subtype.val (smallN (getM l)))) (Subtype.property (smallN (getM l)))
+
+-- The carrier projects to a set of actual lifts. Give the projection
+-- this type before using its subtype as an object of TopCat.
+private abbrev linkedSheetSupport : Set (Atlas.PullbackTotal full ν) :=
+  (smallN (getM l)).val.1
+
+local notation "support₁" => linkedSheetSupport (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
+local notation "Xloc" => TopCat.of ↥(support₁)
+local notation "d₁" => SignedSubspaceChains.deck τ support₁ (smallN (getM l)).property
 local notation "smallB" => EnergySliceProductCharts.smallRootBox (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR p₀ H₀ (MatchedEnergyRoom.first T) (MatchedEnergyRoom.second T) (MatchedEnergyRoom.boxes T)
 local notation "tan" => (ResidualHomologyPatch.Base («F» := fun u : EnergyTangentProduct (Subtype.val a) =>
@@ -208,7 +216,7 @@ local notation "tan" => (ResidualHomologyPatch.Base («F» := fun u : EnergyTang
 local notation "sat" => small_saturated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 
 private def linkedCoordinates :
-    {e : Xloc ≃ₜ tan × Sheet // ∀ w, e (d₁ w) = ((e w).1,IntegralOrientationCover.flip (e w).2)} :=
+    {e : Xloc ≃ₜ tan × Sheet // ∀ w : Xloc, e (d₁ w) = ((e w).1,IntegralOrientationCover.flip (e w).2)} :=
   linkedSheetChart (EnergySliceProductCharts.small H₀) g₀ (EnergySliceProductCharts.source_good H₀)
     src full ν (MatchedEnergyRoom.markChart T) locS sat smallB
 
@@ -221,7 +229,7 @@ def smallTangentSheet : Xloc ≃ₜ tan × Sheet :=
 
 local notation "chart" => smallTangentSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 
-theorem smallTangentSheet_flip (w : Xloc) : chart (d₁ w)=((chart w).1,flip (chart w).2) :=
+theorem smallTangentSheet_flip (w : Xloc) : chart (d₁ w)=((chart w).1,IntegralOrientationCover.flip (chart w).2) :=
   (coords).property w
 
 end MatchedEnergyRoom
