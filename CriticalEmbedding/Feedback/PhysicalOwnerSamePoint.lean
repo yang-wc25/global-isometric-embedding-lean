@@ -103,7 +103,9 @@ theorem physical_owner_same_point
   calc
     _ ≤ ‖(normal z).starProjection-(normal y).starProjection‖ +
         ‖(normal y).starProjection-(normal ((site.chart i) x)).starProjection‖ :=
-      norm_sub_le _ _ _
+      by simpa only [dist_eq_norm] using
+        dist_triangle (normal z).starProjection (normal y).starProjection
+          (normal ((site.chart i) x)).starProjection
     _ ≤ cost*gain + cost*gain := add_le_add (moving z hz).1 (by
       rw [norm_sub_rev]
       exact (moving ((site.chart i) x) hit).1)

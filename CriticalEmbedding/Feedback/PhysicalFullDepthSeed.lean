@@ -43,7 +43,8 @@ theorem physical_full_depth_seed (n stage m : ℕ) (seed : NativeGridSeedCosts) 
   intro i
   by_cases last : i = 1
   · subst i
-    simp only [early,physicalFullDepthSeed,ite_true]
+    change (seed.mean 1).coefficient = (seed.mean 1).coefficient ∧
+      (seed.mean 1).loss ≤ max (seed.mean 1).loss (physicalFullDepthLoss n stage m : ℝ≥0)
     exact ⟨rfl,le_max_left _ _⟩
   · simp [early,physicalFullDepthSeed,last]
 

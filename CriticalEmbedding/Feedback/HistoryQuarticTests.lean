@@ -54,7 +54,8 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
       rw [count,Nat.cast_sum]
       apply Finset.sum_congr rfl
       intro i _
-      exact_mod_cast Int.natCast_natAbs (m i)
+      have cast := congrArg (fun z : ℤ => (z : ℝ)) (Int.natCast_natAbs (m i))
+      simpa only [Int.cast_natCast,Int.cast_abs] using cast
     exact_mod_cast (val.trans_le mass)
   let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>
     Fin.ext (congrArg (fun t:Fin 4=>t.val) h)⟩
@@ -73,7 +74,6 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
       change Finsupp.single (key (embed b))
         (quarticOccurrenceSign (if (embed b).val<card then signOf (key (embed b)) else 1))=_
       rw [if_pos small,original]
-      rfl
     have off (b:Fin 4) (_:b∈Finset.univ) (absent:b∉Finset.univ.map embed):
         Finsupp.single (key b) (quarticOccurrenceSign (s b))=0:=by
       have h:¬b.val<card:=fun hb=>absent
@@ -226,6 +226,19 @@ private theorem two_raw_labels_law {Key:Type*} [DecidableEq Key] (X:Key→Type*)
   rw [exactRead]
   exact h₂.comp (h₁.symm reindex)
 
+private theorem registered_pencil_smooth {V I S₀:Type*}
+    [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+    (tensor:S₀≃ₗ[ℝ]SymmetricSquare V) (basis:I→StrongDual ℝ V) (rows:I→S₀) :
+    ContDiff ℝ ∞ (fun ξ => (nativeRegisteredPencilMatrix tensor basis rows ξ).det) := by
+  have entry (i l:I) : ContDiff ℝ ∞
+      (fun ξ => nativeRegisteredPencilMatrix tensor basis rows ξ i l) := by
+    let col : S₀ →L[ℝ] V := contractionKernelCovectorOperator tensor.toLinearMap (basis l)
+    change ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ (col (rows i)))
+    exact (contDiff_id : ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ)).clm_apply contDiff_const
+  simp only [Matrix.det_apply']
+  fun_prop
+
 private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [DecidableEq Key]
     [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
@@ -244,9 +257,7 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
   classical
   intro law
   let p:=fun ξ=>(nativeRegisteredPencilMatrix tensor basis rows ξ).det
-  have smooth:ContDiff ℝ ∞ p:=by
-    dsimp [p,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    fun_prop
+  have smooth:ContDiff ℝ ∞ p:=registered_pencil_smooth tensor basis rows
   let bad:Set ((i:Key)→Θ i):={v | |p (∑i∈m.support,c i • freq i (v i))|≤tol}
   have measurableBad:MeasurableSet bad:=by
     apply measurableSet_le _ measurable_const
@@ -332,8 +343,8 @@ private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [Decidab
       (x,fun j=>(y j).val)∈allBad}=read ⁻¹' B:=by
     ext x
     simp [allBad,Function.eval,MeasurableEquiv.piEquivPiSubtypeProd,
-      Equiv.piEquivPiSubtypeProd,read,MeasurableEquiv.piUnique,Equiv.piUnique,S,singleton] <;>
-      congr 2 <;> exact Subsingleton.elim _ _
+      Equiv.piEquivPiSubtypeProd,read,MeasurableEquiv.piUnique,Equiv.piUnique,S,singleton,default] <;>
+      rfl
   rw [same,measureReal_def,←Measure.map_apply pres.measurable meas,pres.map_eq]
   exact unrestricted
 
@@ -368,9 +379,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
   classical
   intro law bad
   have smooth(e:QuarticStratumTest Key):_root_.ContDiff ℝ (⊤:ℕ∞ω) (fun ξ=>(nativeRegisteredPencilMatrix
-      tensor (basis e) (rows e) ξ).det):=by
-    dsimp [nativeRegisteredPencilMatrix,Matrix.det_apply']
-    fun_prop
+      tensor (basis e) (rows e) ξ).det):=registered_pencil_smooth tensor (basis e) (rows e)
   constructor
   · rintro ⟨tag,letters⟩
     cases tag with
@@ -381,9 +390,17 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       by_cases enough:2≤(quarticOccurrenceWord s letters).support.card
       · simp only [enough,true_and]
         apply measurableSet_le _ measurable_const
+        have coordinate (i:Fin 4) : Measurable
+            (fun draw : (j:Fin 4) → ↥(U (letters j)) => (draw i).val) :=
+          measurable_subtype_coe.comp (measurable_pi_apply i)
+        have summand (i:Fin 4) : Measurable
+            (fun draw : (j:Fin 4) → ↥(U (letters j)) =>
+              ((quarticOccurrenceSign (s i):ℝ)*(fast e/wave (letters i))) •
+                freq e (letters i) (draw i).val) :=
+          ((mf e (letters i)).comp (coordinate i)).const_smul
+            ((quarticOccurrenceSign (s i):ℝ)*(fast e/wave (letters i)))
         exact continuous_abs.measurable.comp ((smooth e).continuous.measurable.comp
-          (Finset.measurable_sum _ (fun i _=>
-            ((mf e (letters i)).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _)))
+          (Finset.measurable_sum _ (fun i _=>summand i)))
       · simp [enough]
   · rintro ⟨tag,letters⟩ inside
     cases tag with
