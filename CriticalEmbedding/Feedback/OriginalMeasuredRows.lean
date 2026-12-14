@@ -227,6 +227,15 @@ def measuredOriginalDistance (metric : Reference.Draft.Metric n M) : M → M →
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨metric.toRiemannianMetric⟩
   fun x y ↦ (riemannianEDist IM x y).toReal
 
+/-- Specialize the geometric clause before expanding the actual map.
+The distance on both sides is the one defined by the prescribed metric. -/
+private theorem installed_measured_margin (metric : Reference.Draft.Metric n M)
+    {dimen : ℕ} {H : M → CriticalEmbedding.E dimen} {c₀ d₀ : ℝ} {other : Prop}
+    (read : measuredOriginalDistance metric = measuredOriginalDistance metric →
+      Reference.Draft.heightMargins H (measuredOriginalDistance metric) c₀ d₀ ∧ other) :
+    Reference.Draft.heightMargins H (measuredOriginalDistance metric) c₀ d₀ :=
+  (read rfl).1
+
 /-- Both normalized and ordinary residual estimates use the same chart
 and the same stress width. The margin concerns this actual last map. -/
 def OriginalMeasuredTerminal (order₀ : ℕ) (tolerance : {v:ℝ // 0 < v}) : Prop :=
@@ -382,13 +391,14 @@ theorem elect_original_measured_rows_before_blocks
   refine ⟨base,boundBase,unitBase,tables,width,p,e,payment,doors,?_,?_,geometry,allRows,err,
     initialRows,fixed,cap,capBound,reads,starts,components⟩
   · intro centers
-    obtain ⟨narrow,jets,_,elliptic,_,_⟩ := fineEntry centers
+    obtain ⟨narrow,jets,_,elliptic,fineZero,fineLow⟩ := fineEntry centers
     have actual := pay order₀ gradeFits g _ geometry.1 centers e narrow (A*totalRatio τ t) jets
-    refine ⟨narrow,actual.2.1,actual.1,elliptic,?_,?_⟩
-    · exact PhysicalIterationState.first_low atlas centers e _ spec.1 spec.2.1
-    · rw [PhysicalIterationState.first_low,norm_zero]
-      exact positiveSize
-  · refine ⟨slopePos,slopeOne,(geometry.2.2 rfl).1,?_,?_⟩
+    have outerZero := PhysicalIterationState.first_low atlas centers e _ spec.1 spec.2.1
+    refine ⟨narrow,actual.2.1,actual.1,elliptic,outerZero,?_⟩
+    rw [outerZero.trans fineZero.symm]
+    exact fineLow
+  · have margin := installed_measured_margin g geometry.2.2
+    refine ⟨slopePos,slopeOne,margin,?_,?_⟩
     · intro centers
       obtain ⟨narrow,jets,_⟩ := fineEntry centers
       exact (pay order₀ gradeFits g _ geometry.1 centers e narrow (A*totalRatio τ t) jets).2.2.1
