@@ -1,0 +1,164 @@
+import CriticalEmbedding.Feedback.HistoryVisitMasks
+import CriticalEmbedding.Feedback.HistoryGaussianColumn
+import CriticalEmbedding.Feedback.DrawScale
+
+/-! # A centred room for the forced Hermite solve
+
+The clock mesh, open room and successive cutoffs are chosen directly
+from the Gaussian node. Both the window constant and all cutoff prices
+are fixed before choosing the state, the sheet or its angular atom. -/
+
+noncomputable section
+open Set Filter Metric Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped Topology ContDiff BigOperators NNReal Classical
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open Endpoint Endpoint.GaussianPrimary Convergence Convergence.Smoothing Installation
+open CriticalEmbedding.Feedback
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+variable {n stage : ℕ}
+local notation "X" => CriticalEmbedding.E n
+local notation "Pos" => {s : ℝ // 0 < s}
+
+/-- A radius wide enough for every visit also fits the charged scale
+with exponent 7e/5120. The extra room comes from β ≤ e/8192. -/
+theorem history_fine_radius (par : PhysicalFeedbackParameters n stage) :
+    ∃ limit : Pos, ∀ h : ℝ, 0 < h → h ≤ limit →
+      let e := blockExponent stage
+      let w := 33*h^(e/2-e/640)/128
+      let gain := 7*(e/5120)
+      ∀ d : Pos, (d:ℝ) ≤ Real.sqrt (h^e) →
+        let d₀ := registeredPrimaryWidth d
+        let r₁ := (d₀:ℝ)/h^par.β
+        h ≤ 1 ∧ 0 < w ∧ w ≤ 1 ∧ (d₀:ℝ) ≤ r₁ ∧ r₁ ≤ w ∧
+          r₁ ≤ 8*w*h^gain ∧
+          ∀ z c : X, c ∈ closedBall z (4*w) →
+            ball c (2*r₁) ⊆ closedBall z (16*w) := by
+  obtain ⟨limit,run⟩ := draw_room_entry par 2
+  refine ⟨limit,?_⟩
+  intro h hp small e w gain d width d₀ r₁
+  obtain ⟨unit,wp,ws,_,gs,room⟩ := run h hp small
+  have ep : 0 < e := blockExponent_pos _
+  have bp : 0 < h^par.β := Real.rpow_pos_of_pos hp _
+  have twice : (d₀:ℝ) ≤ 2*(d:ℝ) := by
+    nlinarith only [registeredPrimaryWidth_sq d,d.property,sq_nonneg (d:ℝ)]
+  have bounds : (d₀:ℝ) ≤ r₁ :=
+    (le_div_iff₀ bp).mpr (mul_le_of_le_one_right d₀.property.le
+      (Real.rpow_le_one hp.le unit par.beta_pos.le))
+  have radius : r₁ ≤ w := by
+    have step : r₁ ≤ (d:ℝ)*(2/h^par.β) := by
+      rw [← mul_div_assoc,mul_comm (d:ℝ)]
+      exact div_le_div_of_nonneg_right twice bp.le
+    exact (div_le_one wp).mp (((room d width).2.2 _ step).1.trans gs)
+  have mass : r₁ ≤ 8*w*h^gain := by
+    have half : Real.sqrt (h^e) = h^(e/2) := by
+      rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,show e*(1/2:ℝ) = e/2 by ring]
+    have exp : e/2-e/640+gain+par.β ≤ e/2 := by
+      have fine : 2*par.β ≤ e/4096 := par.fine_width
+      unfold gain
+      linarith only [ep,fine]
+    apply (div_le_iff₀ bp).mpr
+    calc
+      _ ≤ 2*(d:ℝ) := twice
+      _ ≤ 2*h^(e/2) := mul_le_mul_of_nonneg_left (width.trans_eq half) (by norm_num)
+      _ ≤ (8*33/128)*h^(e/2-e/640+gain+par.β) := mul_le_mul (by norm_num)
+        (Real.rpow_le_rpow_of_exponent_ge hp unit exp) (Real.rpow_nonneg hp.le _) (by norm_num)
+      _ = _ := by
+        rw [Real.rpow_add hp,Real.rpow_add hp]
+        unfold w
+        ring
+  refine ⟨unit,wp,ws,bounds,radius,mass,?_⟩
+  intro z c hc x hx
+  have h₁ : dist x c < 2*r₁ := mem_ball.mp hx
+  have h₂ : dist c z ≤ 4*w := mem_closedBall.mp hc
+  exact mem_closedBall.mpr ((dist_triangle x c z).trans
+    (by linarith only [h₁,h₂,radius,show 0 < w from wp]))
+
+#print axioms history_fine_radius
+
+/-- Extend the finite prefix constantly. The all-natural-number
+regularity requirements therefore have the very same finite prices. -/
+def historyFineMask (ℓ : ℕ) (z : X) (w : Pos) (ρ : ℝ) (p : ℕ) :=
+  historyVisitMask z w ρ (min p ℓ)
+
+theorem history_fine_masks (n ℓ need : ℕ) :
+    ∃ Cχ ≥ (1:ℝ), ∀ (grade : ℕ → ℕ), (∀ p, grade p ≤ need) →
+    ∀ (z : CriticalEmbedding.E n) (w : Pos) (ρ : ℝ), 0 < ρ → ρ ≤ 1 →
+      let d₀ := registeredPrimaryWidth w
+      let r₁ := (d₀:ℝ)/ρ
+      let U₀ := ball z (2*r₁)
+      let χ := historyFineMask ℓ z w ρ
+      let K := primaryCutoffBody (fun y => physicalGroundCutoff n (ρ • y)) z w
+      (∀ p, HasCompactSupport (χ p)) ∧
+      (∀ p, tsupport (χ p) ⊆ U₀) ∧ (∀ p, tsupport (χ p) ⊆ K) ∧
+      (∀ p, ContDiff ℝ ∞ (χ p)) ∧
+      (∀ p, ∀ O : Set (CriticalEmbedding.E n), ForcingJet (grade p+1) d₀ O O (χ p) Cχ) ∧
+      (∀ p < ℓ, ∀ x ∈ tsupport (χ p), χ (p+1) x = 1) ∧
+      (z ∉ U₀ → ∀ (p : ℕ) (y : CriticalEmbedding.E n), z+(d₀:ℝ) • y ∈ tsupport (χ p) →
+        (1/4:ℝ)*ρ⁻¹ ≤ ‖y‖) ∧
+      (∀ (p : ℕ) (y : CriticalEmbedding.E n), ‖y‖ < (1/4:ℝ)*ρ⁻¹ →
+        χ p =ᶠ[𝓝 (z+(d₀:ℝ) • y)] (fun _ => 1)) ∧
+      (∀ y : CriticalEmbedding.E n, ‖y‖ < (1/4:ℝ)*ρ⁻¹ →
+        χ 0 =ᶠ[𝓝 (z+(w:ℝ) • y)] (fun _ => 1)) ∧ χ 0 z = 1 := by
+  obtain ⟨C,one,paid⟩ := history_visit_price n ℓ (fun _ => need)
+  refine ⟨C,one,?_⟩
+  intro grade high z w ρ pos small d₀ r₁ U₀ χ K
+  have inside (p : ℕ) : tsupport (χ p) ⊆ K := history_visit_body z w ρ (min p ℓ)
+  have compact : IsCompact K := (history_column_body z w pos).1
+  have radius : 0 < r₁ := div_pos d₀.property pos
+  have zero : z ∈ U₀ := mem_ball_self (by linarith only [radius])
+  have support (p : ℕ) : tsupport (χ p) ⊆ U₀ := by
+    intro x hx
+    have norm : ‖ρ • siteOffset d₀ x z‖ < 1 :=
+      (history_visit_norm z w ρ (min p ℓ) hx).trans_lt (history_visit_radius _).2.1
+    rw [siteOffset,norm_smul,norm_smul,Real.norm_of_nonneg pos.le,Real.norm_eq_abs,
+      abs_inv,abs_of_pos d₀.property,← mul_assoc,← div_eq_mul_inv] at norm
+    have le : ‖x-z‖ < r₁ := by
+      have h : r₁⁻¹*‖x-z‖ < 1 := by
+        unfold r₁
+        rw [inv_div]
+        exact norm
+      simpa only [mul_one] using (inv_mul_lt_iff₀ radius).mp h
+    exact mem_ball.mpr (by rw [dist_eq_norm]; linarith only [le,radius])
+  have flat (p : ℕ) (y : CriticalEmbedding.E n) (hy : ‖y‖ < (1/4:ℝ)*ρ⁻¹) :
+      χ p =ᶠ[𝓝 (z+(d₀:ℝ) • y)] fun _ => 1 := by
+    have first : historyVisitMask z w ρ 0 =ᶠ[𝓝 (z+(d₀:ℝ) • y)] fun _ => 1 := by
+      apply history_visit_plateau
+      change ‖ρ • GaussianPrimary.offset z d₀ (z+(d₀:ℝ) • y)‖ < 1/4
+      rw [GaussianPrimary.offset_centered d₀.property.ne',norm_smul,Real.norm_of_nonneg pos.le]
+      rw [← div_eq_mul_inv,lt_div_iff₀ pos,mul_comm] at hy
+      exact hy
+    have all (j : ℕ) : historyVisitMask z w ρ j =ᶠ[𝓝 (z+(d₀:ℝ) • y)] fun _ => 1 := by
+      induction j with
+      | zero => exact first
+      | succ j ih =>
+        exact history_visit_nested z w ρ j (subset_tsupport _ (by
+          change historyVisitMask z w ρ j (z+(d₀:ℝ) • y) ≠ 0
+          rw [ih.eq_of_nhds]
+          exact one_ne_zero))
+    exact all (min p ℓ)
+  refine ⟨fun p => compact.of_isClosed_subset (isClosed_tsupport _) (inside p),
+    support,inside,fun p => history_visit_smooth z w ρ _,?_,?_,
+    fun miss => (miss zero).elim,flat,fun _ hy => history_visit_core z w pos hy,?_⟩
+  · intro p O
+    have price := paid z w ρ ⟨pos.le,small⟩ O ⟨min p ℓ,Nat.lt_succ_of_le (min_le_right ..)⟩
+    refine ⟨price.smooth,price.smooth.of_le (by simp),price.budget.2.1,?_⟩
+    intro j hj x hx
+    exact price.budget.2.2 j (hj.trans (Nat.succ_le_succ (high p))) x hx
+  · intro p hp x hx
+    change x ∈ tsupport (historyVisitMask z w ρ (min p ℓ)) at hx
+    change historyVisitMask z w ρ (min (p+1) ℓ) x = 1
+    rw [min_eq_left hp.le] at hx
+    rw [min_eq_left (show p+1 ≤ ℓ from hp)]
+    exact (history_visit_nested z w ρ p hx).eq_of_nhds
+  · have hv := (flat 0 0 (by rw [norm_zero]; positivity)).eq_of_nhds
+    simpa only [smul_zero,add_zero] using hv
+
+#print axioms historyFineMask
+#print axioms history_fine_masks
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
