@@ -98,7 +98,7 @@ theorem history_center_entry (par : PhysicalFeedbackParameters n stage)
       ((mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)).trans gate)
     refine ⟨moved.trans reserve.2.1,?_⟩
     intro registered original tested bound
-    apply (mul_le_mul_left (zero_lt_one.trans_le hg)).mp
+    apply le_of_mul_le_mul_left _ (zero_lt_one.trans_le hg)
     calc
       graph*(row*(chart*(2*δ)+motion)) ≤ graph*(row*(chart*(2*δ)+2*δ)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
