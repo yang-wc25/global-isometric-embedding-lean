@@ -1,4 +1,5 @@
-import CriticalEmbedding.Feedback.ActualKeptPalette
+import CriticalEmbedding.Feedback.PrimaryHermiteBudget
+import CriticalEmbedding.Convergence.PhysicalPrepaidGridStages
 import CriticalEmbedding.Feedback.ActualTerminalClock
 
 /-! Absolute prices of the two unentered visits. Each increment contains

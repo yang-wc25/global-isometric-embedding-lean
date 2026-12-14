@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PrimaryOrderRequests
 import CriticalEmbedding.Feedback.KernelProjection
 
 noncomputable section
@@ -46,11 +47,6 @@ variable [DecidableEq L]
 section RegisteredKernelProjection
 
 section RegisteredGainSteps
-
-/-- The first table is the request made by the two scalar slots. The
-second is the extra table used by registered_signed_section_fee. -/
-def registeredGainSlots (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (J : ℕ) : Finset (ℕ × ℕ) :=
-  (Finset.Iic (J+2,J+1)).biUnion fun p => ids p.1 p.2
 
 def registeredGainRequest (ids : ℕ → ℕ → Finset (ℕ × ℕ))
     (extra : ℕ → Finset (ℕ × ℕ)) (J : ℕ) : Finset (ℕ × ℕ) :=
