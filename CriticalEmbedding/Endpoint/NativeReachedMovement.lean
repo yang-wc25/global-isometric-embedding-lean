@@ -92,6 +92,10 @@ private theorem movement_norm_step {V₀ : Type*} [SeminormedAddCommGroup V₀]
     _ = ‖p‖ + (C*x^(1/3 : ℝ) + nativeMovementRemainder C y) := add_assoc _ _ _
     _ ≤ _ := add_le_add le_rfl remaining
 
+private theorem movement_initial_norm {V₀ : Type*} [SeminormedAddCommGroup V₀]
+    {x : V₀} (zero : x = 0) : ‖x‖ = 0 := by
+  rw [zero,norm_zero]
+
 /-- The exit induction only needs the paid scalar estimates.  In
 particular an exit never asserts the next block's entrance predicate. -/
 private theorem recorded_movement_reserve {S : Type*} {L : Type*} [PseudoMetricSpace L]
@@ -192,7 +196,7 @@ theorem native_reached_movement_reserve
     (fun r p ↦ nativeMovementRemainder (B.block r).velocityPrice p.amplitude)
     (fun r p ↦ p.amplitude ≤ cap r) (movementQuota ρ) quota
     (fun r p ↦ native_movement_remainder_nonneg (B.block r).velocityPrice.property p.positive p.small)
-    (by rw [zero,norm_zero]) entrance reserve move
+    (movement_initial_norm (V₀:=A.JetSpace c s 0 3 Y) zero) entrance reserve move
     (fun r p q raw ↦ (show PhysicalFiniteStep A c s hs B.block g F σ β cap ρ r p q from raw).entry)
 
 /-- The displacement guard holds for every recorded reachable state,
