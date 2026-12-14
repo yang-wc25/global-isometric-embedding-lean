@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.ActualUnionPalette
 import CriticalEmbedding.Feedback.ActualPrimaryOccupancy
+import CriticalEmbedding.Feedback.ActualPrimarySlotSupport
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -513,8 +514,13 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
           (fun c => (site.chart (G.origin c)).symm ''
             (nativeGridPaletteWindow site origins mesh (G.origin c) (idx c) ∪
               closedBall (nativeGridCenter (origins (G.origin c)) mesh (idx c)) (materialGridRadius n mesh))) A)).card * slots) ∧
-      ∀ s, tsupport (F s) ∪ tsupport (H s) ⊆
-        (site.chart (source s)).symm '' (src s).body := by
+      (∀ s, tsupport (F s) ∪ tsupport (H s) ⊆
+        (site.chart (source s)).symm '' (src s).body) ∧
+      ∀ A : Set M, R.occupiedLetters A ⊆
+        W.occupiedLetters (returnSourceRegion (fun c => tsupport (G.partition c))
+          (fun c => (site.chart (G.origin c)).symm ''
+            (nativeGridPaletteWindow site origins mesh (G.origin c) (idx c) ∪
+              closedBall (nativeGridCenter (origins (G.origin c)) mesh (idx c)) (materialGridRadius n mesh))) A) := by
   classical
   intro depth J L₀ floor freq fee solution radius site owner rooms part positionPrice same
     windows width bought order step arity selected slots packets halo haloNN
@@ -683,8 +689,9 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
             (nativeGridCenter (origins (G.origin p.val.1)) mesh (idx p.val.1))
             (materialGridRadius n mesh)) ∧
         x ∈ cellWindow p.val.1 ∧
-        ∃ t : Fin slots,
+        (∃ t : Fin slots,
           number ⟨(number.symm p.val.2).1,(number.symm p.val.2).2.1,t⟩ = s) ∧
+        s ∈ W.occupiedModes (tsupport (G.partition p.val.1))) ∧
       (∀ k : ℕ, k+1 ≤ full →
         ForcingJet k v ob.target ob.target (fun z => (g z).1) (|mag s|*(B*price)) ∧
         ForcingJet k v ob.target ob.target (fun z => (g z).2) (|mag s|*(B*price))) ∧
@@ -741,8 +748,15 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
     refine ⟨re,im,⟨sh,position,strain⟩,assembled.1,?_,assembled.2.2,?_⟩
     · intro x hx
       obtain ⟨q,active,occupied,placed⟩ := assembled.2.1 x hx
-      obtain ⟨t,_,p,atCell,atSlot⟩ := q.property
-      refine ⟨p,?_,?_,j,?_⟩
+      obtain ⟨t,equalθ,p,atCell,atSlot⟩ := q.property
+      have old := registered_used_slot_occupied (site:=site) (phase:=phase) (wave:=wave)
+        G rfl (fun c => tsupport (G.partition c)) alphabet p
+      have oldSlot := registered_actual_slot_occupied
+        (site:=site) (owner:=owner) (Host:=fun a => momentCore a) (h:=qFrame)
+        (tensor:=j₀) (metric:=met) (radius:=radius) rooms part order step v arity selected
+        (packets 0) fresh i l t j equalθ p.val.2 s atSlot node
+        (tsupport (G.partition p.val.1)) old
+      refine ⟨p,?_,?_,⟨j,?_⟩,oldSlot⟩
       · rw [atCell]
         exact ⟨occupied,placed⟩
       · rw [atCell]
@@ -775,7 +789,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
         (occupied ×ˢ (Finset.univ : Finset (Fin slots))).image expand := by
       intro s hs
       have active : x ∈ tsupport (F s) ∪ tsupport (H s) := (Finset.mem_filter.mp hs).2
-      obtain ⟨p,placed,_,t,eq⟩ := (one s).2.2.2.2.1 x active
+      obtain ⟨p,placed,_,⟨t,eq⟩,_⟩ := (one s).2.2.2.2.1 x active
       exact Finset.mem_image.mpr
         ⟨(p.val.2,t),Finset.mem_product.mpr
           ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,p,rfl,placed⟩,Finset.mem_univ _⟩,eq⟩
@@ -792,8 +806,20 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
     refine registered_actual_primary_occupied_count (site:=site) (phase:=phase) (wave:=wave) (W:=W)
       G rfl (fun c => tsupport (G.partition c)) cellWindow alphabet R slots expand ?_ A
     intro s x hx
-    obtain ⟨p,_,placed,t,eq⟩ := (one s).2.2.2.2.1 x hx
+    obtain ⟨p,_,placed,⟨t,eq⟩,_⟩ := (one s).2.2.2.2.1 x hx
     exact ⟨p,placed,t,eq⟩
+  have sameModes (A : Set M) : R.occupiedModes A ⊆
+      W.occupiedModes (returnSourceRegion (fun c => tsupport (G.partition c)) cellWindow A) := by
+    intro s hs
+    obtain ⟨_,x,hx,live⟩ := Finset.mem_filter.mp hs
+    obtain ⟨p,_,placed,_,old⟩ := (one s).2.2.2.2.1 x live
+    obtain ⟨_,y,hy,active⟩ := Finset.mem_filter.mp old
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,y,Or.inr ⟨p.val.1,hy,x,hx,placed⟩,active⟩
+  have sameLetters (A : Set M) : R.occupiedLetters A ⊆
+      W.occupiedLetters (returnSourceRegion (fun c => tsupport (G.partition c)) cellWindow A) := by
+    intro l hl
+    obtain ⟨s,hs,key⟩ := Finset.mem_biUnion.mp hl
+    exact Finset.mem_biUnion.mpr ⟨s,sameModes A hs,key⟩
   have materialBody (s : Fin W.weight.count) : tsupport (F s) ∪ tsupport (H s) ⊆
       (site.chart (source s)).symm '' (src s).body := (one s).2.2.2.2.2.2
   have slotFields (s : Fin W.weight.count) := And.intro (one s).1 (one s).2.1
@@ -807,7 +833,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
     have bound := registered_fine_fiber_active_count (site:=site) (phase:=phase) (wave:=wave)
       G cover palette origins mesh idx distinct number F H x
       (fun s hs => by
-        obtain ⟨p,placed,_,t,eq⟩ := (one s).2.2.2.2.1 x hs
+        obtain ⟨p,placed,_,⟨t,eq⟩,_⟩ := (one s).2.2.2.2.1 x hs
         exact ⟨p,placed,t,eq⟩)
     rw [amount,loss] at bound
     exact bound
@@ -894,7 +920,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       (by norm_num)) rate.property) (Real.rpow_nonneg site.positive.le _)
   have budgets := (registered_fine_weighted_gain (M₀:=magCap)
     (spatial:=h₀^((n:ℝ)*par.β/2)) mag bn cn entryQuote.2 slotGain).2
-  refine ⟨?_,spatialCount,allSets,materialBody⟩
+  refine ⟨?_,spatialCount,allSets,materialBody,sameLetters⟩
   refine ⟨fun s => ⟨slotGain s,slotFields s⟩,perSlot,budgets,hit,?_⟩
   intro bill
   refine ⟨tableEq,rows,counted,joint entryQuote.2,?_,readyWindow⟩
