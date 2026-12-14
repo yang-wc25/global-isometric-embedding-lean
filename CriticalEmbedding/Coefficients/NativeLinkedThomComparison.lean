@@ -134,11 +134,14 @@ open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts N
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
 
 local notation "X₁" => (Atlas.PullbackTotal full ν)
+local notation "X₂" => (Atlas.PullbackTotal full μ)
 local notation "π₁" => calibrationSmallFoot (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 open NestedCarrierResolution
+local notation "JJ" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "fullN" => normalRoomCarrier (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
@@ -148,10 +151,25 @@ variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) 
 local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "ent₂" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+attribute [local irreducible] normalEnergyProduct
+
+-- Use the projections of the same full carrier as the flag edges.
+local notation "ent₂" => (fun j : JJ =>
+  normalCarrierOperator (X := TopCat.of X₂) (P := TopCat.of remaining)
+    υ trueGood (fullN j) cDim
+    (fullRoomNumeric (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ j)
+    (fullRoomSheet (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S j)
+    (normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S j))
+
 local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "sys₂" => NestedFlagTransport.elected υ trueGood fullN
+local notation "sys₂" => NestedFlagTransport.elected
+  (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim)
+  υ trueGood fullN
   (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂
 
 local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
@@ -165,14 +183,20 @@ local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) 
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
 def linkedSmallEdges (i j : L) (ij : i≤j) :
-    Comparison (upperEdge τ smallGood ls entryS ij) (lowerEdge τ smallGood ls entryS ij) :=
+    Comparison
+      (upperEdge (X := TopCat.of X₁) (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+        τ smallGood ls entryS ij)
+      (lowerEdge (X := TopCat.of X₁) (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+        τ smallGood ls entryS ij) :=
   CostalkFlagProducts.edge (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := L)
     τ smallGood π₁ cDim prim₁ ls footS entryS
     (fun l => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l))
     roundS freeS offS i j ij
 
 local notation "edges" => linkedSmallEdges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "sysS" => NestedFlagTransport.elected τ smallGood ls roundS freeS entryS edges offS
+local notation "sysS" => NestedFlagTransport.elected
+  (X := TopCat.of X₁) (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+  τ smallGood ls roundS freeS entryS edges offS
 local notation "id₁" => (𝟙 (TopCat.of X₁))
 local notation "id₂" => (𝟙 (TopCat.of remaining))
 local notation "idL" => (OrderHom.id : L →o L)
@@ -194,12 +218,28 @@ local notation "lv" => onCover_deck τ N τ ls idL id₁ comm₁ send₁
 local notation "rv" => onCover_deck τ N υ fullN getF φ comm₂ send₂
 local notation "va" => (fun (i : L) => NormalThomCoverCone.pull (v₁ i) (lv i) (move (p₁ i) (entryS i)))
 local notation "vb" => (fun (i : L) => NormalThomCoverCone.pull (v₂ i) (rv i) (move (p₂ i) (ent₂ (getF i))))
-local notation "As" => along τ trueGood N τ smallGood ls idL id₁ comm₁ inclP pres send₁ land₁ sysS
-local notation "Al" => along τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
-local notation "tS" => NestedResolutionMaps.totalMap τ τ N ls idL id₁ send₁ comm₁
-local notation "tL" => NestedResolutionMaps.totalMap τ υ N fullN getF φ send₂ comm₂
-local notation "smMap" => NestedThomEvaluation.chainMap τ smallGood ls roundS freeS entryS edges offS
-local notation "lgMap" => NestedThomEvaluation.chainMap υ trueGood fullN (fullFlip_squared full μ) (fullFlip_free full μ)
+local notation "As" => along
+  (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+  (Y := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (J := L) (c := cDim)
+  τ trueGood N τ smallGood ls idL id₁ comm₁ inclP pres send₁ land₁ sysS
+local notation "Al" => along
+  (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+  (Y := TopCat.of X₂) (P := TopCat.of remaining) (J := JJ) (c := cDim)
+  τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
+local notation "tS" => NestedResolutionMaps.totalMap
+  (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+  (Y := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (J := L)
+  τ τ N ls idL id₁ send₁ comm₁
+local notation "tL" => NestedResolutionMaps.totalMap
+  (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+  (Y := TopCat.of X₂) (P := TopCat.of remaining) (J := JJ)
+  τ υ N fullN getF φ send₂ comm₂
+local notation "smMap" => NestedThomEvaluation.chainMap
+  (X := TopCat.of X₁) (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+  τ smallGood ls roundS freeS entryS edges offS
+local notation "lgMap" => NestedThomEvaluation.chainMap
+  (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim)
+  υ trueGood fullN (fullFlip_squared full μ) (fullFlip_free full μ)
   ent₂ rs₂ off₂
 local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
@@ -211,20 +251,41 @@ vertex comparison supplies the homotopy on the common mixed total. -/
 def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushP) (tL ≫ lgMap) := by
   let H₀ := homotopy_from_vertices (X := TopCat.of X₁) (M := TopCat.of remaining)
     (I := L) (c := cDim) τ trueGood N As Al roundS freeS (fun l => off₂ (getF l)) va vb
-    (evaluationAlongZero τ trueGood N τ smallGood ls idL id₁ comm₁ inclP pres send₁ land₁
-      sysS entryS (NestedFlagTransport.elected_vertex τ smallGood ls roundS freeS entryS edges offS))
-    (evaluationAlongZero τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂
-      sys₂ ent₂ (NestedFlagTransport.elected_vertex υ trueGood fullN (fullFlip_squared full μ)
+    (evaluationAlongZero
+      (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+      (Y := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (J := L) (c := cDim)
+      τ trueGood N τ smallGood ls idL id₁ comm₁ inclP pres send₁ land₁
+      sysS entryS (NestedFlagTransport.elected_vertex
+        (X := TopCat.of X₁) (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+        τ smallGood ls roundS freeS entryS edges offS))
+    (evaluationAlongZero
+      (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+      (Y := TopCat.of X₂) (P := TopCat.of remaining) (J := JJ) (c := cDim)
+      τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂
+      sys₂ ent₂ (NestedFlagTransport.elected_vertex
+        (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim)
+        υ trueGood fullN (fullFlip_squared full μ)
         (fullFlip_free full μ) ent₂ rs₂ off₂))
     (fun i => linkedVertex (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S i)
-  have smallSquare := NestedEvaluationNaturality.chain_square τ trueGood τ smallGood N ls idL id₁ comm₁ inclP pres send₁ land₁ sysS
-  have largeSquare := NestedEvaluationNaturality.chain_square τ trueGood υ trueGood N fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
-  have ident : NestedEvaluationNaturality.ambientPair trueGood trueGood id₂ pres₂=𝟙 (TopPair.ofSubset (X := TopCat.of remaining) trueGood) := by
+  have smallSquare := NestedEvaluationNaturality.chain_square
+    (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+    (Y := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (J := L) (c := cDim)
+    τ trueGood τ smallGood N ls idL id₁ comm₁ inclP pres send₁ land₁ sysS
+  have largeSquare := NestedEvaluationNaturality.chain_square
+    (X := TopCat.of X₁) (M := TopCat.of remaining) (I := L)
+    (Y := TopCat.of X₂) (P := TopCat.of remaining) (J := JJ) (c := cDim)
+    τ trueGood υ trueGood N fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
+  have ident : NestedEvaluationNaturality.ambientPair
+      (M := TopCat.of remaining) (P := TopCat.of remaining) trueGood trueGood id₂ pres₂ = 𝟙 (TopPair.ofSubset (X := TopCat.of remaining) trueGood) := by
     refine evaluationPairEq _ _ ?_
     exact TopCat.ext fun _ => rfl
   exact saturatedTransport (c := cDim) H₀ smallSquare largeSquare
-    (SignedNormalTotals.elected_map τ smallGood ls roundS freeS entryS edges offS)
-    (SignedNormalTotals.elected_map υ trueGood fullN (fullFlip_squared full μ)
+    (SignedNormalTotals.elected_map
+      (X := TopCat.of X₁) (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+      τ smallGood ls roundS freeS entryS edges offS)
+    (SignedNormalTotals.elected_map
+      (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim)
+      υ trueGood fullN (fullFlip_squared full μ)
       (fullFlip_free full μ) ent₂ rs₂ off₂)
     (actual_pair (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R) ident
