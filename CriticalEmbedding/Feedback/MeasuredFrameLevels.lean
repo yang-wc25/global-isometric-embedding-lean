@@ -69,13 +69,15 @@ private theorem fixed_material_levels {P I : Type*} [NormedAddCommGroup P] [Norm
   · exact (bound.2.2 h u hh (allowed (by omega)) hu small 1 i k (by omega) hk x hx).trans
       (le_max_left _ _)
 
-variable {O Z : Set Model} {μ R α F₀ E₀ V Rold : ℝ} {J : ℕ}
-  {f : Model → Y} {frame : Model → Q →L[ℝ] Y} {strength : Model → Q →L[ℝ] Q}
+variable {O Z : Set (CriticalEmbedding.E n)} {μ R α F₀ E₀ V Rold : ℝ} {J : ℕ}
+  {f : CriticalEmbedding.E n → CriticalEmbedding.E (criticalDim n)}
+  {frame : CriticalEmbedding.E n → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E (criticalDim n)}
+  {strength : CriticalEmbedding.E n → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q}
 
 /-- A single late cutoff pays all four original tables on the same
 sample. It is used only if the order exceeds the installed order. -/
 theorem MeasuredFrameSamples.exists_material_level
-    (base : MeasuredFrameSamples μ f frame strength O Z R α)
+    (base : MeasuredFrameSamples (n:=n) (q:=q) μ f frame strength O Z R α)
     (opened : IsOpen O) (compact : IsCompact Z) (sample : Z ⊆ O)
     (regular : ContDiffOn ℝ ∞ f O) (first : 1 ≤ J)
     (jets : MeasuredFrameJets 1 μ f frame strength Z J F₀ E₀ V Rold)
@@ -114,7 +116,7 @@ theorem MeasuredFrameSamples.exists_material_level
 /-- Refine the given price list before the failure search. In particular,
 the installed first two entries remain unchanged. -/
 theorem MeasuredFrameSamples.exists_material_grid
-    (base : MeasuredFrameSamples μ f frame strength O Z R α)
+    (base : MeasuredFrameSamples (n:=n) (q:=q) μ f frame strength O Z R α)
     (opened : IsOpen O) (compact : IsCompact Z) (sample : Z ⊆ O)
     (regular : ContDiffOn ℝ ∞ f O) (first : 1 ≤ J)
     (jets : MeasuredFrameJets 1 μ f frame strength Z J F₀ E₀ V Rold)
@@ -129,9 +131,9 @@ theorem MeasuredFrameSamples.exists_material_grid
   choose limit positive read using fun r : ℕ ↦
     base.exists_material_level opened compact sample regular first jets (orders r) (blocks r).ε_pos
   let cap := fun r ↦ if orders r ≤ J then entry r else min (entry r) (limit r)
-  have fixed (r : ℕ) (hr : orders r ≤ J) : cap r = entry r := if_pos hr
+  have fixed (r : ℕ) (hr : orders r ≤ J) : cap r = entry r := ite_eq_left hr
   have later (r : ℕ) (hr : J < orders r) : cap r = min (entry r) (limit r) :=
-    if_neg (not_le.mpr hr)
+    ite_eq_right (not_le.mpr hr)
   refine ⟨cap,?_,fixed,fun r hr ↦ fixed r (booked r hr),?_⟩
   · intro r
     rcases le_or_gt (orders r) J with early|late

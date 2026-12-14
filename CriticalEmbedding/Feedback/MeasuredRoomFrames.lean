@@ -45,7 +45,8 @@ attribute [local instance 2300] measuredFramesMapNorm measuredFramesMapSeminorm 
 open Installation.FirstJetClass Installation.NativeAccelerationJets
 
 open Installation.TerminalMetricBudget Installation.TerminalShapeBudget
-open Installation.DonorGramJets (nativeScale) GlobalEmbedding.NormalPolar
+open Installation.DonorGramJets (nativeScale)
+open GlobalEmbedding.NormalPolar
 
 variable {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy] {d : ℕ}
 local notation "Win" => Window Reg Id Donor Copy n d (criticalDim n)
@@ -153,7 +154,7 @@ theorem exists_measured_room_frame_prices (models : Set Tensor) (compact : IsCom
     (basisCost cutoffCost : Fin q → ℝ≥0) (Sm : ℝ),
     ∃ η F₀ E₀ V : ℝ, 0 < η ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ V ∧
     ∀ (K U : Set Model) (initial : MainPacket.Event Id d → ℝ)
-      (w : Win) (f : OldFrame n (criticalDim n) q) (history : ShapeInputs J K U initial hist w f),
+      (w : Win) (f : OldFrame n (criticalDim n) q) (_history : ShapeInputs J K U initial hist w f),
     w.μ ≤ η → TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
     ∀ K₀ KC : ℝ, let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
     fee ≤ α/2 → JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →

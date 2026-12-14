@@ -82,17 +82,16 @@ private theorem signed_transport_linear_bound (j : S ≃ₗ[ℝ] SymmetricSquare
   let contract := contractionKernelCovectorOperator j.toLinearMap
   let ev : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S Q
   let read := fun a : Fin 2 ↦ Complex.ofRealCLM.comp ((mixedStressCovector j η (β a)).comp ev)
-  have nn := (norm_nonneg _).trans (angles 0)
   have one (a : Fin 2) : ‖read a‖ ≤ W*‖η‖ := by
     have covector : ‖mixedStressCovector j η (β a)‖ ≤ ‖η‖*(‖contract‖*angular) :=
       (ContinuousLinearMap.opNorm_comp_le η (contract (β a))).trans
         (mul_le_mul_of_nonneg_left ((contract.le_opNorm _).trans
-          (mul_le_mul_of_nonneg_left (angles a) (norm_nonneg _))) (norm_nonneg _))
+          (mul_le_mul_of_nonneg_left (angles a) contract.opNorm_nonneg)) η.opNorm_nonneg)
     have measured : ‖(mixedStressCovector j η (β a)).comp ev‖ ≤
         (‖η‖*(‖contract‖*angular))*kernel :=
       (ContinuousLinearMap.opNorm_comp_le _ _).trans
         (mul_le_mul covector ((offset_kernel_test Q).trans vector)
-          (norm_nonneg _) (mul_nonneg (norm_nonneg _) (mul_nonneg (norm_nonneg _) nn)))
+          ev.opNorm_nonneg ((mixedStressCovector j η (β a)).opNorm_nonneg.trans covector))
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans
       ((mul_le_mul_of_nonneg_left measured (norm_nonneg _)).trans_eq ?_)
     change ‖Complex.ofRealCLM‖*((‖η‖*(‖contract‖*angular))*kernel) =
@@ -120,8 +119,8 @@ theorem exists_signed_transport_cost (j : S ≃ₗ[ℝ] SymmetricSquare Model)
   let projected := ((W+W)*frequency + ∑ i : Fin n, (W+W)*axisPrice i)*fee
   let entry := (2:ℝ)^J*(cost*angular)*(kernel*fee)
   let scalar := ‖Complex.ofRealCLM‖*entry
-  have hw : 0 ≤ W := mul_nonneg (norm_nonneg _)
-    (mul_nonneg (mul_nonneg (norm_nonneg _) ha) hq)
+  have hw : 0 ≤ W := mul_nonneg Complex.ofRealCLM.opNorm_nonneg
+    (mul_nonneg (mul_nonneg (contractionKernelCovectorOperator j.toLinearMap).opNorm_nonneg ha) hq)
   have hn : 0 ≤ entry := mul_nonneg (mul_nonneg (by positivity) (mul_nonneg hc ha))
     (mul_nonneg hq hf)
   have hs : 0 ≤ scalar := mul_nonneg (norm_nonneg _) hn
