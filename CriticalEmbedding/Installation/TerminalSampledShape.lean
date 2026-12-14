@@ -11,6 +11,7 @@ import CriticalEmbedding.Installation.TerminalSampleGauge
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianData
 import CriticalEmbedding.Coefficients.NativeEmbeddedInitialMetric
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
+import CriticalEmbedding.Coefficients.NativeHeldTensorAgreement
 import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
@@ -3930,7 +3931,7 @@ private theorem native_frozen_success_at_grouped_key
     (f:=f) (lo:=lowerₚ) (hi:=upperₚ) radius₁ B
   let y : Moving := ⟨(q,(TotalSpace.mk' (SymmetricSquare Model) (E:=fun x : M => Old x) mk.1 t,mk.2)),srcKer⟩
   obtain ⟨count,opens,room,cover⟩ := paidRooms
-  obtain ⟨index,hy⟩ := cover y ht (by change _root_.dist q q≤rad; simpa only [dist_self] using hrad)
+  obtain ⟨index,hy⟩ := cover y ht (by change _root_.Dist.dist q q≤rad; simpa only [dist_self] using hrad)
   obtain ⟨_,low,high,low_ge,_,μg,Pg,a₀,ha₀,onto₀,τ₀,plane,pivot,rank,F,L,group,v,K,hK,sub,core,jets,lift⟩ := room index
   obtain ⟨w,win,hit⟩ := lift y hy
   let zG := μg w.1.val.2
@@ -3971,17 +3972,22 @@ private theorem native_frozen_success_at_grouped_key
             coeff ((chart_tangent_equiv ch).choose.symm v)
       rw [hp]
       exact efast)
-  have success := L.installed_at_core_of_jet_distance wid spray group v K low core sub ww win w.1.property hgo
+  have success := L.installed_at_core_of_jet_distance (g:=g) wid spray group v K low core sub ww win w.1.property hgo
     nm (bs zG.1.1) jg gm coords ch fast (by rw [exactTarget,dist_self]; exact hκ.trans low_ge)
   let readStress (v : Moving) : Fibre :=
     if hv : v.val.2.1.proj∈(extChartAt IM c).source then originalChartTensorEquiv jg hv v.val.2.1.snd else 0
   let t₁ := Pg.varyingStressEquiv b q₀ a₀ ha₀ w.1.val.1 w.1.val.2 w.1.property imm
     ((cubicKernelCoordinatesEquiv _).symm w.2)
+  let tᵢ := Pg.intrinsicStressAtMark b w.1.val.1 w.1.val.2 w.1.property imm t₁
   let t₂ := Pg.nativeStressAtMark b w.1.val.1 w.1.val.2 w.1.property imm t₁
+  have sameTensor : tᵢ.val=t₂.val :=
+    (Pg.nativeStressAtMark_eq_tensor b w.1.val.1 w.1.val.2 w.1.property imm t₁).trans
+      (Pg.heldTensor_eq_native_at_mark b w.1.val w.1.property imm t₁)
   have stress : originalChartTensorEquiv jg ch t₂.val=σ := by
     have fixed := congrArg readStress hit
-    change (if hv : zG.1.1∈(extChartAt IM c).source then originalChartTensorEquiv jg hv t₂.val else 0)
+    change (if hv : zG.1.1∈(extChartAt IM c).source then originalChartTensorEquiv jg hv tᵢ.val else 0)
       =(if hv : mk.1∈(extChartAt IM c).source then originalChartTensorEquiv jg hv t else 0) at fixed
+    rw [sameTensor] at fixed
     simpa only [dif_pos ch,dif_pos hx,t,(originalChartTensorEquiv jg hx).apply_symm_apply] using fixed
   change InstalledCubicSuccess jg gm coords _ fast (originalChartTensorEquiv jg ch t₂.val) sign at success
   rwa [←valueEq,stress] at success
