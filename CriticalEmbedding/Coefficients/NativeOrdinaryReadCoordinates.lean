@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeHeldTensorAgreement
 import CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients
 import CriticalEmbedding.Coefficients.NativeOriginalMovingRows
 import CriticalEmbedding.SignedPencils.P03.PhysicalMarkedStressCharts
@@ -292,8 +293,8 @@ theorem MaterialKernelPatch.ordinaryLeftPrimitive_tensor
         ((MarkRiesz c hc imm).symm l))).val := by
   intro co
   rw [MaterialKernelPatch.ordinaryLeftPrimitive,P.gaussianLeftPrimitive_original b c.1 c.2 hc imm p hp,
-    LinearEquiv.symm_apply_apply,P.nativeStressAtMark_eq_tensor]
-  simp only [MaterialKernelPatch.gaussianLeftTensor,LinearEquiv.symm_apply_apply]
+    LinearEquiv.symm_apply_apply,P.gaussianLeftTensor_eq_heldTensor,LinearEquiv.symm_apply_apply]
+  exact P.heldTensor_eq_native_at_mark b p hp imm _
 
 /-- Both actual tables, linearly evaluated on the same two right coefficients. -/
 def MaterialKernelPatch.ordinaryMaterialTables
