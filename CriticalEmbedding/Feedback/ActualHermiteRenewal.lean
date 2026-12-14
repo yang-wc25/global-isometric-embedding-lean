@@ -847,6 +847,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                 coverR.loss = cover.loss ∧
                                 (∀ s, (observed.chart (source s)).symm '' coverR.body s =
                                   tsupport (F s) ∪ tsupport (H s)) ∧
+                                ChargedPhaseLayout coverR src geo ∧
                                 ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                                   (two : 1 ≤ i.val → V.hasLetterOrder 2)
                                   (three : 2 ≤ i.val → Z.hasLetterOrder 3),
@@ -1595,7 +1596,6 @@ theorem RegisteredRadialData.renewed_hermite_grid
     exact ⟨primary₁,fun j y hy o z hz => (speeds₁ j y hy o z hz).2⟩
     intro gain upper base revised elected F H layout₁ enum source mag full price B
     refine ⟨fullTable gain upper,?_⟩
-    obtain ⟨_,_,_,_,_,rows₁,_,_,_,_⟩ := fullTable gain upper
     have rateEq : (cost.primaryCount.coefficient:ℝ) = ((tags*slots stage:ℕ):ℝ)*9^n := by
       change ((samplingGridCountRate n (tags*slots stage) 2
         (fun _ : Unit => d) (fun _ => power)).coefficient:ℝ) = _
@@ -1613,11 +1613,14 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos
         cost.primaryCount.coefficient site.positive enteredHere)
     let coverR := registeredActualPrimaryCover observed elected source
-      (fun s => CenteredGaussianMenu.sourceInterior site (source s)) rfl
-      (fun s => (rows₁ s).1) cover.countRate cover.loss counted
-    refine ⟨coverR,rfl,rfl,rfl,?_,?_⟩
+      (fun s => (src s).body) rfl (withCount gain upper).2.2.2
+      cover.countRate cover.loss counted
+    refine ⟨coverR,rfl,rfl,rfl,?_,?_,?_⟩
     · exact registered_actual_primary_body_image observed elected source
-        (fun s => CenteredGaussianMenu.sourceInterior site (source s)) (fun s => (rows₁ s).1)
+        (fun s => (src s).body) (withCount gain upper).2.2.2
+    · intro s
+      exact ⟨rfl,(held.1 s).2.1.trans (held.1 s).1,
+        (held.1 s).2.2.1,(held.1 s).2.2.2.1,inter_subset_left⟩
     intro V Z i two three Gnew
     have spec := RegisteredGridSpectrum.on_rooms_spec observed elected V Z i
       coverR.hasLetterOrder two three origin part inside
@@ -1642,7 +1645,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
       (4*registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩)
     have lifted : ((elected.occupiedModes A).card:ℝ) ≤
         ((U.occupiedModes (returnSourceRegion cellRoom window A)).card:ℝ)*((slots stage):ℝ) := by
-      exact_mod_cast (withCount gain upper).2.2 A
+      exact_mod_cast (withCount gain upper).2.2.1 A
     change ((elected.occupiedModes A).card:ℝ) ≤
       (cover.countRate:ℝ)*site.amplitude^(-(cover.loss:ℝ))
     refine lifted.trans ?_

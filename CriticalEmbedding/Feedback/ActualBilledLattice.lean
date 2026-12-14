@@ -508,11 +508,13 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
         actual.observedVelocityWindow R o k width₁ cost.primary (par.β+par.η) 0 z) ∧
       (∀ x : M, ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
         (slots:ℝ)*(B*8*((unionTags:ℝ)*9^n)*h₀^(-((n:ℝ)*2*par.β)))) ∧
-      ∀ A : Set M, (R.occupiedModes A).card ≤
+      (∀ A : Set M, (R.occupiedModes A).card ≤
         (W.occupiedModes (returnSourceRegion (fun c => tsupport (G.partition c))
           (fun c => (site.chart (G.origin c)).symm ''
             (nativeGridPaletteWindow site origins mesh (G.origin c) (idx c) ∪
-              closedBall (nativeGridCenter (origins (G.origin c)) mesh (idx c)) (materialGridRadius n mesh))) A)).card * slots := by
+              closedBall (nativeGridCenter (origins (G.origin c)) mesh (idx c)) (materialGridRadius n mesh))) A)).card * slots) ∧
+      ∀ s, tsupport (F s) ∪ tsupport (H s) ⊆
+        (site.chart (source s)).symm '' (src s).body := by
   classical
   intro depth J L₀ floor freq fee solution radius site owner rooms part positionPrice same
     windows width bought order step arity selected slots packets halo haloNN
@@ -683,9 +685,10 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
         x ∈ cellWindow p.val.1 ∧
         ∃ t : Fin slots,
           number ⟨(number.symm p.val.2).1,(number.symm p.val.2).2.1,t⟩ = s) ∧
-      ∀ k : ℕ, k+1 ≤ full →
+      (∀ k : ℕ, k+1 ≤ full →
         ForcingJet k v ob.target ob.target (fun z => (g z).1) (|mag s|*(B*price)) ∧
-        ForcingJet k v ob.target ob.target (fun z => (g z).2) (|mag s|*(B*price)) := by
+        ForcingJet k v ob.target ob.target (fun z => (g z).2) (|mag s|*(B*price))) ∧
+      tsupport (F s) ∪ tsupport (H s) ⊆ ob.symm '' (src s).body := by
     intro i l j θ o ob g
     let loc := index i l
     let P := (rooms i.val).packet
@@ -735,19 +738,26 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       rw [installed.2]
       exact (show ContDiff ℝ ∞ (fun y : Y => mag s • y) from contDiff_id.const_smul _).contMDiff.comp
         (contMDiff_finsetSum' (t:=Finset.univ) (f:=V) (fun q _ => (bundle q).2.1.2.1))
-    refine ⟨re,im,⟨sh,position,strain⟩,assembled.1,?_,assembled.2.2⟩
-    intro x hx
-    obtain ⟨q,active,occupied,placed⟩ := assembled.2.1 x hx
-    obtain ⟨t,_,p,atCell,atSlot⟩ := q.property
-    refine ⟨p,?_,?_,j,?_⟩
-    · rw [atCell]
-      exact ⟨occupied,placed⟩
-    · rw [atCell]
-      obtain ⟨_,_,ku,kv,_,grid,_⟩ := (bundle q).2.1
-      have seen := (grid.2 x (union_subset ku kv active)).1
-      exact ⟨site.chart (G.origin q.val) x,Or.inr placed,(site.chart (G.origin q.val)).left_inv seen⟩
-    · rw [atSlot,number.symm_apply_apply]
-      exact (congrArg number node.symm).trans (number.apply_symm_apply s)
+    refine ⟨re,im,⟨sh,position,strain⟩,assembled.1,?_,assembled.2.2,?_⟩
+    · intro x hx
+      obtain ⟨q,active,occupied,placed⟩ := assembled.2.1 x hx
+      obtain ⟨t,_,p,atCell,atSlot⟩ := q.property
+      refine ⟨p,?_,?_,j,?_⟩
+      · rw [atCell]
+        exact ⟨occupied,placed⟩
+      · rw [atCell]
+        obtain ⟨_,_,ku,kv,_,grid,_⟩ := (bundle q).2.1
+        have seen := (grid.2 x (union_subset ku kv active)).1
+        exact ⟨site.chart (G.origin q.val) x,Or.inr placed,(site.chart (G.origin q.val)).left_inv seen⟩
+      · rw [atSlot,number.symm_apply_apply]
+        exact (congrArg number node.symm).trans (number.apply_symm_apply s)
+    · intro x hx
+      obtain ⟨q,active,_,_⟩ := assembled.2.1 x hx
+      obtain ⟨_,_,ku,kv,_⟩ := (bundle q).2.1
+      have home : T q ⊆ (src s).body := by
+        rw [material]
+        exact (bundle q).2.2.2.1
+      exact image_mono home (union_subset ku kv active)
   have spatialCount (x : M) :
       ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
         (slots:ℝ)*(B*8*((unionTags:ℝ)*9^n)*h₀^(-((n:ℝ)*2*par.β))) := by
@@ -784,6 +794,8 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
     intro s x hx
     obtain ⟨p,_,placed,t,eq⟩ := (one s).2.2.2.2.1 x hx
     exact ⟨p,placed,t,eq⟩
+  have materialBody (s : Fin W.weight.count) : tsupport (F s) ∪ tsupport (H s) ⊆
+      (site.chart (source s)).symm '' (src s).body := (one s).2.2.2.2.2.2
   have slotFields (s : Fin W.weight.count) := And.intro (one s).1 (one s).2.1
   have perSlot (s : Fin W.weight.count) := (one s).2.2.1
   have hit : ∀ s, ∀ x ∈ tsupport (F s) ∪ tsupport (H s), Nonempty Used := by
@@ -843,7 +855,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
     intro observed s e f
     refine ⟨(one s).2.2.2.1,?_⟩
     intro k hk
-    have jets := (one s).2.2.2.2.2 k hk
+    have jets := (one s).2.2.2.2.2.1 k hk
     have increase : |mag s|*(B*price) ≤ bill₁ :=
       mul_le_mul_of_nonneg_right (fit s) (mul_nonneg mult nonneg)
     exact ⟨jets.1.increase increase,jets.2.increase increase⟩
@@ -882,7 +894,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       (by norm_num)) rate.property) (Real.rpow_nonneg site.positive.le _)
   have budgets := (registered_fine_weighted_gain (M₀:=magCap)
     (spatial:=h₀^((n:ℝ)*par.β/2)) mag bn cn entryQuote.2 slotGain).2
-  refine ⟨?_,spatialCount,allSets⟩
+  refine ⟨?_,spatialCount,allSets,materialBody⟩
   refine ⟨fun s => ⟨slotGain s,slotFields s⟩,perSlot,budgets,hit,?_⟩
   intro bill
   refine ⟨tableEq,rows,counted,joint entryQuote.2,?_,readyWindow⟩
