@@ -113,6 +113,7 @@ theorem physical_unit_lift (a : I)
     apply interior_maximal _ outer.openBody
     intro z hz
     apply subset_tsupport
+    change outer.cutoff z ≠ 0
     rw [outer.plateau hz]
     exact one_ne_zero
   have contains : «D».domain ⊆ K := subset_closure.trans (thick.trans interior_subset)
@@ -144,18 +145,31 @@ theorem physical_unit_lift (a : I)
       (sk.continuous.tendsto (θ.val,(r,x)))
     filter_upwards [eq] with p hp
     exact congrArg (entry p.2.1) hp
-  refine ⟨{buffer := (Prod.snd : ℝ × X → X) ⁻¹' «D».domain,
-    openBuffer := «D».openDomain.preimage continuous_snd,centers := fun _ hz => hz,
-    inside := fun _ hz => hz,placed := fun _ hz => (G.plan a).tube.centers (placed hz),
-    raw := raw,smooth := sr,marks := ?_,density := fun _ => mass,smoothDensity := contDiff_const,
-    certified := ?_,compactCenters := K,compact := outer.compact,contains := contains,definite := ?_},
-    thick,rfl,rfl,outer.supported,fun _ => ⟨rfl,rfl⟩,germ⟩
+  refine ⟨{
+    buffer := (Prod.snd : ℝ × X → X) ⁻¹' «D».domain
+    openBuffer := «D».openDomain.preimage continuous_snd
+    centers := fun _ hz => hz
+    inside := fun _ hz => hz
+    placed := fun _ hz => (G.plan a).tube.centers (placed hz)
+    raw := raw
+    smooth := sr
+    marks := ?_
+    density := fun _ => mass
+    smoothDensity := contDiff_const
+    certified := ?_
+    compactCenters := K
+    compact := outer.compact
+    contains := contains
+    definite := ?_ },thick,rfl,rfl,outer.supported,fun _ => ⟨rfl,rfl⟩,germ⟩
   · rintro ⟨r,x⟩ hx θ
     exact (germ x (contains hx) θ r).self_of_nhds.trans (menu θ x hx r).symm
   · rintro ⟨r,x⟩ hx θ
-    simpa only [unitIntensity,one_mul] using (volumeFactor x hx θ).symm
+    change mass = 1 * G.jacobian a x * (G.weights a x θ : ℝ)
+    rw [one_mul,volumeFactor x hx θ]
   · intro θ ht x hx y hy
-    rw [(germ x hx ⟨θ,ht⟩ 0).self_of_nhds]
+    have onBody : raw (θ,(0,x)) = entry 0 (shape x (ρ • read θ)) :=
+      (germ x hx ⟨θ,ht⟩ 0).self_of_nhds
+    rw [onBody]
     exact field.damping_definite (EuclideanSpace.equiv (Fin n) ℝ)
       (inside x (outer.supported hx) ⟨θ,ht⟩) y hy
 
