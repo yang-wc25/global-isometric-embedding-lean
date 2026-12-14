@@ -127,7 +127,7 @@ theorem history_normal_price (par : PhysicalFeedbackParameters n stage)
     (chart:ℝ) * materialNormalBill stress k (N+2) row 2 inverse cut
       (∑ j ∈ Finset.range (degree+1), (max 1 (v/w))^(N+3) * ((d/w)^j *
         (normalMomentPrice n labels j B c +
-          if j = 0 then ‖integerFeedbackStressRead stress‖*fee else 0))) ≤ |C|*h^(-par.η) := by
+          if j = 0 then ‖integerFeedbackStressRead stress‖*fee else 0))) ≤ |C| * h^(-par.η) := by
   intro v w d C
   let x := (max 1 (v/w))^(N+3)
   let M₀ := materialNormalBill stress k (N+2) row 2 inverse cut 1
@@ -150,12 +150,12 @@ theorem history_normal_price (par : PhysicalFeedbackParameters n stage)
       ((mul_le_of_le_one_left (data j).1 (pow_le_one₀ dn short)).trans (data j).2)
       (mul_nonneg (pow_nonneg dn j) (data j).1) (Real.rpow_nonneg hp.le _)
   rw [history_normal_bill_linear]
-  change (chart:ℝ)*(M₀*amount) ≤ |C|*h^(-par.η)
+  change (chart:ℝ)*(M₀*amount) ≤ |C| * h^(-par.η)
   calc
-    _ ≤ (chart:ℝ)*(|M₀|*(h^(-par.η)*total)) :=
+    _ ≤ (chart:ℝ)*(|M₀| * (h^(-par.η)*total)) :=
       mul_le_mul_of_nonneg_left (mul_le_mul (le_abs_self _) bill pn (abs_nonneg _)) chart.property
     _ = C*h^(-par.η) := by
-      change (chart:ℝ)*(|M₀|*(h^(-par.η)*total)) = (chart:ℝ)*|M₀|*total*h^(-par.η)
+      change (chart:ℝ)*(|M₀| * (h^(-par.η)*total)) = (chart:ℝ) * |M₀| * total*h^(-par.η)
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_abs_self _) (Real.rpow_nonneg hp.le _)
 
@@ -168,23 +168,23 @@ theorem history_normal_gate (par : PhysicalFeedbackParameters n stage)
     (angle : par.η < blockExponent stage/400000)
     (rooms : ℕ) (C : ℝ) {fee : ℝ} (paid : 0 < fee) :
     ∃ limit : Pos, ∀ h : ℝ, 0 < h → h ≤ (limit:ℝ) →
-      let H := |C|*h^(-par.η)
+      let H := |C| * h^(-par.η)
       h ≤ 1 ∧ 0 ≤ H ∧ (rooms:ℝ)*H ≤ fee * (h^(blockExponent stage+2*par.β))^(-1:ℝ) := by
   let gain := blockExponent stage+2*par.β-par.η
   have pos : 0 < gain := by
     unfold gain
     linarith only [blockExponent_pos stage,angle,par.beta_pos]
-  have nn : 0 ≤ (rooms:ℝ)*|C| := by positivity
+  have nn : 0 ≤ (rooms:ℝ) * |C| := by positivity
   obtain ⟨lp,unit,cut⟩ := fixedSourceThreshold_spec nn pos paid
   refine ⟨⟨_,lp⟩,?_⟩
   intro h hp small H
-  have cap : h^gain*((rooms:ℝ)*|C|) ≤ fee := by
+  have cap : h^gain*((rooms:ℝ) * |C|) ≤ fee := by
     simpa only [one_mul,pow_one] using cut h 1 hp small one_pos le_rfl 1 le_rfl _ nn le_rfl
   refine ⟨small.trans unit.le,mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hp.le _),?_⟩
-  rw [Real.rpow_neg_one,← div_eq_mul_inv,le_div_iff₀ (Real.rpow_pos_of_pos hp _)]
+  rw [Real.rpow_neg (Real.rpow_nonneg hp.le _),Real.rpow_one,← div_eq_mul_inv,le_div_iff₀ (Real.rpow_pos_of_pos hp _)]
   calc
-    _ = h^(-par.η) * h^(blockExponent stage+2*par.β) * ((rooms:ℝ)*|C|) := by unfold H; ring
-    _ = h^gain * ((rooms:ℝ)*|C|) := by
+    _ = h^(-par.η) * h^(blockExponent stage+2*par.β) * ((rooms:ℝ) * |C|) := by unfold H; ring
+    _ = h^gain * ((rooms:ℝ) * |C|) := by
       rw [← Real.rpow_add hp,show -par.η+(blockExponent stage+2*par.β) = gain by unfold gain; ring]
     _ ≤ _ := cap
 
