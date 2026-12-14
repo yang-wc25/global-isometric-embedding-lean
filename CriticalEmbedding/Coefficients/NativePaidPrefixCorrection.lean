@@ -214,6 +214,11 @@ local notation "receipt" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := paidRawDecode (n:=n) q)
     (atlas := atlas) i grade U (fun _ => charge) hist c₀ c₁ held
+local notation "orderReceipt" order₀:arg i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:arg =>
+  ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+    (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
+    (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := paidRawDecode (n:=n) q)
+    (atlas := atlas) i order₀ U (fun _ => charge) hist c₀ c₁ held
 
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
@@ -249,6 +254,26 @@ theorem terminal_ratio_for_paid_prefix (m : ℕ) (goal budget : ℝ) (hg : 0<goa
 their inclusion in the previously purchased history prices remain at
 this entrance. The old error and the relative width are taken from the
 realized prefix. Each window uses the current source and its last map. -/
+def RegisteredFinalEntranceAtOrder (order₀ : ℕ) (U : «ι» → Set Model) (τ cap charge : ℝ) (hist : «ι» → HistoryPrices) : Prop :=
+  ∀ (centers : «ι» → Model) (start : «ι» → Local)
+    (fund : ∀ i,(chartBill i).Entry → ℝ) (rad : ∀ i,(chartBill i).Entry → Installation.FiniteInstallationFamily.Scale),
+    let equipped := fun i => {start i with t := τ,eOld := cap}
+    let base := fun i => alignNativeWindow (equipped i) (centers i) terminalWidth αt strength
+      (U i) (tsupport (atlas.cutoff i))
+    let w := fun i => workAt i (base i) (fund i) (rad i)
+    (∀ i,(w i).Valid order₀ (tsupport (atlas.cutoff i)) (U i) (fun _ => charge)) →
+    (∀ i,(hist i).Covers (w i)) →
+    ∃ narrow : (terminalWidth:ℝ)≤1,
+      (∀ i y,y∈atlas.observationSet centers terminalWidth i → ∀ j≤order₀,
+        ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) Fout
+          (atlas.nativeCharts centers terminalWidth i)) y‖≤entry) ∧
+      BlockEntrance (PhysicalIterationStandard atlas centers terminalWidth narrow blocks.block g Fout ((terminalWidth:ℝ)*αt))
+        PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
+        (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
+      CurrentPhysicalEllipticity g Fout ∧ (start₀).low atlas centers terminalWidth=0 ∧
+        ‖(start₀).low atlas centers terminalWidth‖<guard
+
+
 def RegisteredFinalEntrance (U : «ι» → Set Model) (τ cap charge : ℝ) (hist : «ι» → HistoryPrices) : Prop :=
   ∀ (centers : «ι» → Model) (start : «ι» → Local)
     (fund : ∀ i,(chartBill i).Entry → ℝ) (rad : ∀ i,(chartBill i).Entry → Installation.FiniteInstallationFamily.Scale),
@@ -270,6 +295,45 @@ def RegisteredFinalEntrance (U : «ι» → Set Model) (τ cap charge : ℝ) (hi
 
 /-- Consume the Gram account of this prefix in the original correction
 entry without another tolerance choice or another horizontal map. -/
+theorem paid_prefix_registered_entrance_at_order
+    (order₀ : ℕ) (coversFirst : grade ≤ order₀)
+    (t : Fin (bCount+1) → ℝ) (τ cap budget charge c₀ c₁ : ℝ)
+    (base : Installation.FiniteInstallationFamily.Scale) (hbase : (base:ℝ)≤1) (hist : «ι» → HistoryPrices)
+    (payment : NativePrefixPayment U innerData paid physical order₀ t τ (entry/4) A base width pulseWidth terminalWidth)
+    (rat : ratios=ord t) (pr : rp=pulseR t) (tr : rt=termR τ t)
+    (tables : RawHorizontalNativeTables atlas g₀ ((H₁).family A) u αt entry order₀ base)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hs : 0<strength)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (metricCap : ℝ) (geom : WeightMetricAllowance g atlas metricCap) (first : analytic 0≤metricCap)
+    (slopePos : 0<αt) (unit : αt≤1)
+    (reserved : ∀ i,orderReceipt order₀ i (U.patch i) charge (hist i) c₀ c₁ strength)
+    (allowance : ∀ e≤budget,c₀/strength^2+c₁*e≤entry/4)
+    (smallError : cap+τ+αt≤budget) :
+    RegisteredFinalEntranceAtOrder (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
+      (width := width) (pulseWidth := pulseWidth) (terminalWidth := terminalWidth) (doors := doors)
+      (rawSmooth := rawSmooth) (core := core) (copies := copies)
+      (blocks := blocks) (analytic := analytic) (hα := hα) (guard := guard) (hg := hg)
+      order₀ U.patch τ cap charge hist := by
+  subst ratios
+  subst rp
+  subst rt
+  intro centers start fund rad equipped baseWindow work validWindow covered
+  have narrow := payment.terminal_below_base.trans hbase
+  refine ⟨narrow,?_⟩
+  exact registered_original_correction_entry_at_order (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
+    (width := width) (pulseWidth := pulseWidth) (terminalWidth := terminalWidth) (doors := doors)
+    (rawSmooth := rawSmooth) (core := core) (copies := copies) (atlas := atlas)
+    (blocks := blocks) (analytic := analytic) (hα := hα) (guard := guard) (hg := hg)
+    (centers := centers) (U := U.patch) (base := equipped) (fund := fund) (rad := rad)
+    order₀ coversFirst refSmooth refImm regular ranged hsf hds hd hs hn hz solved metricCap geom first slopePos unit
+    payment.terminal_below_pulse narrow base payment.terminal_below_base tables
+    U.patch_open U.observes U.patch_target (entry/4) le_rfl payment.prefix_gram
+    hist charge budget c₀ c₁ reserved allowance validWindow covered (fun _ => smallError)
+
 theorem paid_prefix_registered_entrance (t : Fin (bCount+1) → ℝ) (τ cap budget charge c₀ c₁ : ℝ)
     (base : Installation.FiniteInstallationFamily.Scale) (hbase : (base:ℝ)≤1) (hist : «ι» → HistoryPrices)
     (payment : NativePrefixPayment U innerData paid physical grade t τ (entry/4) A base width pulseWidth terminalWidth)
@@ -291,21 +355,14 @@ theorem paid_prefix_registered_entrance (t : Fin (bCount+1) → ℝ) (τ cap bud
       (rawSmooth := rawSmooth) (core := core) (copies := copies)
       (blocks := blocks) (analytic := analytic) (hα := hα) (guard := guard) (hg := hg)
       U.patch τ cap charge hist := by
-  subst ratios
-  subst rp
-  subst rt
-  intro centers start fund rad equipped baseWindow work validWindow covered
-  have narrow := payment.terminal_below_base.trans hbase
-  refine ⟨narrow,?_⟩
-  exact registered_original_correction_entry (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
-    (width := width) (pulseWidth := pulseWidth) (terminalWidth := terminalWidth) (doors := doors)
-    (rawSmooth := rawSmooth) (core := core) (copies := copies) (atlas := atlas)
-    (blocks := blocks) (analytic := analytic) (hα := hα) (guard := guard) (hg := hg)
-    (centers := centers) (U := U.patch) (base := equipped) (fund := fund) (rad := rad)
+  exact paid_prefix_registered_entrance_at_order
+    (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
+    (U:=U) grade le_rfl t τ cap budget charge c₀ c₁ base hbase hist payment rat pr tr tables
     refSmooth refImm regular ranged hsf hds hd hs hn hz solved metricCap geom first slopePos unit
-    payment.terminal_below_pulse narrow base payment.terminal_below_base tables
-    U.patch_open U.observes U.patch_target (entry/4) le_rfl payment.prefix_gram
-    hist charge budget c₀ c₁ reserved allowance validWindow covered (fun _ => smallError)
+    reserved allowance smallError
 
 local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
 local notation "recipe" held:arg => paidWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
