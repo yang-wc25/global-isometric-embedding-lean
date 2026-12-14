@@ -120,6 +120,25 @@ theorem nominalPacket_smooth
 attribute [local instance 2100] ContinuousLinearMap.toSeminormedAddCommGroup
   ContinuousLinearMap.toNormedAddCommGroup
 
+-- Both operators have the same product output. Keep the two curried
+-- seminorms at these exact types when forming their iterated derivatives.
+private abbrev packetValueSeminorm (S : Type*) [NormedAddCommGroup S]
+    [InnerProductSpace ℝ S] (k t : ℕ) :
+    SeminormedAddCommGroup (S →L[ℝ] EuclideanSpace ℝ (Fin k) × ReferenceAmbient t) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := S) (F := EuclideanSpace ℝ (Fin k) × ReferenceAmbient t)
+
+attribute [local instance 2300] packetValueSeminorm
+
+private abbrev packetDerivativeSeminorm (S : Type*) [NormedAddCommGroup S]
+    [InnerProductSpace ℝ S] (k t : ℕ) :
+    SeminormedAddCommGroup
+      (CriticalEmbedding.E t →L[ℝ] S →L[ℝ] EuclideanSpace ℝ (Fin k) × ReferenceAmbient t) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := CriticalEmbedding.E t) (F := S →L[ℝ] EuclideanSpace ℝ (Fin k) × ReferenceAmbient t)
+
+attribute [local instance 2400] packetDerivativeSeminorm
+
 /-- The whole ambient full shape and the unscaled angular derivative have one
 finite-order price on a compact material chart and both closed phase intervals.
 The price is chosen before any output frame or transfer history. -/

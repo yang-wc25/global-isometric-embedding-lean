@@ -102,7 +102,9 @@ private theorem finite_window_from_lifts {T X Y J : Type*}
   have ok : (raw y,mark y)∈safe := tube () ⟨hp,mem_univ _⟩
   obtain ⟨i,hi⟩ := mem_iUnion.mp ok.1
   have belongs : y∈cores := mem_iUnion.mpr ⟨i,contains i.val y hy hi⟩
-  suffices h : y∈rooms from mem_iUnion₂.mp h
+  suffices h : y∈rooms by
+    obtain ⟨j,hj,hit⟩ := mem_iUnion₂.mp h
+    exact ⟨j,hj,hit⟩
   by_contra miss
   exact ok.2 ⟨y,⟨belongs,miss⟩,rfl⟩
 
