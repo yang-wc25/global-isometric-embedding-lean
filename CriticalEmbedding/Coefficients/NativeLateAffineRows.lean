@@ -20,6 +20,8 @@ open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation
 open Installation.NativeAccelerationJets Installation.TerminalMetricBudget Installation.FirstJetClass
 open Installation.PolarGap GlobalEmbedding.NormalPolar
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   {qFrame : ℕ} {«ι» : Type*} [Fintype «ι»]
@@ -207,7 +209,8 @@ theorem late_elected_affine_row_frame_prices
     have p:=weighted_affine_slope_from_measured_jet (M₀:=firstCost) (K:=K) (R:=r₁) metric normRow N.row y change opened smoothNorm
       one 1 hy sub ball₁ bounds₁ (N0 ▸ inverse) (by simpa only [one,one_mul] using firstAt) jets
     simpa only [one,one_mul,Λ] using p
-  have slopeJ:(scale:ℝ)*‖change‖≤Λ:=(mul_le_of_le_one_left (norm_nonneg _) bu).trans calibrated
+  have slopeJ:(scale:ℝ)*‖change‖≤Λ:=
+    (mul_le_of_le_one_left (norm_nonneg change) bu).trans calibrated
   have slope₁:(one:ℝ)*‖change‖≤Λ:=by simpa only [one,one_mul] using calibrated
   have lower (z:Model) (hz:z∈B₁) (v:Model):a₀*‖v‖≤‖fderiv ℝ fn z v‖:=(clsB z hz).2 v
   have fr₁:=frame₁ one Ω B₁ opened sub fn normReg inj lower slopes₁ (actual y) U₀ column y ball₁ change Λ slope₁
