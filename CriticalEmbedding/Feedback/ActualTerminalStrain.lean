@@ -19,6 +19,59 @@ The factor two undoes the normalization of the projected source. -/
 def registeredTerminalStrainPrice (J : ℕ) (phase test : ℝ) : ℝ :=
   2*((2:ℝ)^J*phase*((2:ℝ)^J*test))
 
+private theorem terminal_restrict_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {m J : ℕ} {d δ : Pos} {U : Set X} {f : X → V} {E₀ : ℝ}
+    (grade : J ≤ m) (fits : (δ:ℝ) ≤ d)
+    (paid : ForcingJet m d univ univ f E₀) : ForcingJet J δ U U f E₀ := by
+  simpa only [max_eq_left ((div_le_one d.property).mpr fits),one_pow,one_mul] using
+    paid.change_width (v:=δ) grade (subset_univ U) (subset_univ U)
+
+private theorem terminal_evaluation_jet
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {J : ℕ} {δ : Pos} {U : Set X} (op : IsOpen U)
+    {F : X → V →L[ℝ] W} {q : X → V} {C D : ℝ}
+    (field : ForcingJet J δ U U F C) (test : ForcingJet J δ U U q D) :
+    ForcingJet J δ U U (fun x => F x (q x)) ((2:ℝ)^J*C*D) :=
+  ForcingJet.bilinear (V:=V →L[ℝ] W) (P:=V) (Q:=W) op (Subset.refl U)
+    (ContinuousLinearMap.id ℝ (V →L[ℝ] W))
+    (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=V →L[ℝ] W)) field test
+
+private theorem terminal_product_jet {J : ℕ} {δ : Pos} {U : Set X} (op : IsOpen U)
+    {phase value : X → ℂ} {C D : ℝ}
+    (osc : ForcingJet J δ U U phase C) (eval : ForcingJet J δ U U value D) :
+    ForcingJet J δ U U (fun x => phase x * value x) ((2:ℝ)^J*C*D) :=
+  ForcingJet.bilinear (V:=ℂ) (P:=ℂ) (Q:=ℂ) op (Subset.refl U)
+    (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) osc eval
+
+private theorem terminal_double_jet {J : ℕ} {δ : Pos} {U : Set X} (op : IsOpen U)
+    {f : X → ℂ} {C : ℝ} (paid : ForcingJet J δ U U f C) :
+    ForcingJet J δ U U (fun x => -(2*f x)) (2*C) := by
+  rw [two_mul C]
+  have bound := ForcingJet.neg op (Subset.refl U) (ForcingJet.add op (Subset.refl U) paid paid)
+  refine ForcingJet.congr op (Subset.refl U) bound ?_
+  intro x _
+  simp only [Pi.neg_apply,Pi.add_apply,two_mul]
+
+private theorem terminal_phase_at
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (c : X) (d : Pos) {dst : X → V →L[ℝ] ℂ} {actual phase : X → ℂ} {gate : X → ℝ}
+    (kept : ∀ y, gate (c+(d:ℝ) • y) • dst y = dst y)
+    (same : EqOn actual phase (tsupport gate)) (x : X) (q : V) :
+    actual x * dst ((d:ℝ)⁻¹ • (x-c)) q = phase x * dst ((d:ℝ)⁻¹ • (x-c)) q := by
+  by_cases hit : x ∈ tsupport gate
+  · rw [same hit]
+  have back : c+(d:ℝ) • ((d:ℝ)⁻¹ • (x-c)) = x := by
+    rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
+  have zero := kept ((d:ℝ)⁻¹ • (x-c))
+  rw [back,image_eq_zero_of_notMem_tsupport hit,zero_smul] at zero
+  rw [← zero,ContinuousLinearMap.zero_apply,mul_zero,mul_zero]
+
+private theorem terminal_strain_cost (J : ℕ) (D₀ E₀ T r : ℝ) :
+    2*((2:ℝ)^J*D₀*((2:ℝ)^J*E₀*(T*r))) = registeredTerminalStrainPrice J D₀ T*E₀*r := by
+  unfold registeredTerminalStrainPrice
+  ring
+
 /-- The identity is read on the entire open set before differentiating.
 The terminal operator and the moving test both contribute derivatives.
 The phase of the actual placement need only match the priced phase on
@@ -39,40 +92,18 @@ theorem registered_terminal_strain_jet {J m : ℕ} (grade : J ≤ m)
     ForcingJet J δ U U defect (registeredTerminalStrainPrice J D₀ T*E₀*‖v‖) := by
   intro δ osc test
   obtain ⟨q,jet,matchTest⟩ := test
-  let y := fun x : X => (d:ℝ)⁻¹ • (x-c)
   have fits : (δ:ℝ) ≤ d := by
     change (d:ℝ)^2 ≤ d
     rw [pow_two]
     exact mul_le_of_le_one_right d.property.le small
-  have moved : ForcingJet J δ U U (fun x => dst (y x)) E₀ := by
-    simpa only [max_eq_left ((div_le_one d.property).mpr fits),one_pow,one_mul] using
-      last.change_width (v:=δ) grade (subset_univ U) (subset_univ U)
-  have eval : ForcingJet J δ U U (fun x => dst (y x) (q x)) ((2:ℝ)^J*E₀*(T*‖v‖)) :=
-    ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.id ℝ (K →L[ℝ] ℂ))
-      ContinuousLinearMap.norm_id_le moved jet
-  have product : ForcingJet J δ U U (fun x => phase x * dst (y x) (q x))
-      ((2:ℝ)^J*D₀*((2:ℝ)^J*E₀*(T*‖v‖))) :=
-    ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
-      (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) osc eval
-  have paid := ForcingJet.neg op Subset.rfl (ForcingJet.add op Subset.rfl product product)
-  refine ForcingJet.congr op Subset.rfl (paid.increase ?_) ?_
-  · apply le_of_eq
-    unfold registeredTerminalStrainPrice
-    ring
+  have moved := terminal_restrict_jet (U:=U) (d:=d) (δ:=δ) grade fits last
+  have eval := terminal_evaluation_jet (V:=K) (W:=ℂ) op moved jet
+  have paid := terminal_double_jet op (terminal_product_jet op osc eval)
+  rw [← terminal_strain_cost J D₀ E₀ T ‖v‖]
+  refine ForcingJet.congr op (Subset.refl U) paid ?_
   intro x hx
-  have equal : actual x * dst (y x) (q x) = phase x * dst (y x) (q x) := by
-    by_cases hit : x ∈ tsupport gate
-    · rw [same hit]
-    · have back : c+(d:ℝ) • y x = x := by
-        unfold y
-        rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
-      have zero := kept (y x)
-      rw [back,image_eq_zero_of_notMem_tsupport hit,zero_smul] at zero
-      have vanish : dst (y x) (q x) = 0 :=
-        congrArg (fun L : K →L[ℝ] ℂ => L (q x)) zero.symm
-      rw [vanish,mul_zero,mul_zero]
-  change defect x = -(phase x * dst (y x) (q x) + phase x * dst (y x) (q x))
-  rw [read x hx (q x) (matchTest x hx),two_mul,← equal]
+  rw [read x hx (q x) (matchTest x hx),
+    terminal_phase_at (V:=K) (dst:=dst) (gate:=gate) c d kept same x (q x)]
 
 #print axioms registeredTerminalStrainPrice
 #print axioms registered_terminal_strain_jet

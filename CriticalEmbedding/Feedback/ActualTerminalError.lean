@@ -1,5 +1,4 @@
 import CriticalEmbedding.Feedback.ActualTerminalStrain
-import CriticalEmbedding.Feedback.OrdinarySlotError
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -7,7 +6,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function Manifold IsManifold GlobalEmbedding.Paper GlobalEmbedding.Offline
 open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport
 open Installation Correction.Phase1 Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
-open NewBatch01 NewBatch06 Correction.IntegerCarriers GlobalEmbedding.Paper.SymmetricSquareNorms
+open Correction.IntegerCarriers GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical ContDiff Topology BigOperators TensorProduct
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -22,23 +21,49 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Pos" => {t : ℝ // 0 < t}
 
+private theorem terminal_chart_smooth {O : Set X} (err : X → ChartForm X)
+    (slots : ∀ u v : X, ContDiffOn ℝ ∞ (fun z => err z u v) O) : ContDiffOn ℝ ∞ err O := by
+  let b := nativeSlotBasis n
+  let read : ChartForm X →ₗ[ℝ] (Fin n × Fin n → ℝ) :=
+    { toFun := fun t i => t (b i.1) (b i.2)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have injective : Injective read := by
+    intro F G equal
+    have lines (i : Fin n) : F (b i) = G (b i) := by
+      have h : (F (b i)).toLinearMap = (G (b i)).toLinearMap :=
+        b.ext (fun j => congrFun equal (i,j))
+      exact ContinuousLinearMap.ext fun v => DFunLike.congr_fun h v
+    have h : F.toLinearMap = G.toLinearMap := b.ext lines
+    exact ContinuousLinearMap.ext fun v => DFunLike.congr_fun h v
+  have coords : ContDiffOn ℝ ∞ (read ∘ err) O :=
+    contDiffOn_pi.mpr (fun i => slots (b i.1) (b i.2))
+  apply (read.leftInverse.toContinuousLinearMap.contDiff.comp_contDiffOn coords).congr
+  intro z _
+  exact (LinearMap.leftInverse_apply_of_inj (f:=read)
+    (LinearMap.ker_eq_bot.mpr injective) (err z)).symm
+
 private theorem terminal_chart_jet {J : ℕ} {width : Pos} {O : Set X} (op : IsOpen O)
     (err : X → ChartForm X) {total : ℝ} (nn : 0 ≤ total)
     (slots : ∀ u v : X, ForcingJet J width O O (fun z => err z u v) (total*‖u‖*‖v‖)) :
     ForcingJet J width O O err total := by
-  have smooth : ContDiffOn ℝ ∞ err O := by
-    let b := nativeSlotBasis n
-    let f := fun z (i : Fin n × Fin n) => err z (b i.1) (b i.2)
-    apply (registeredHarmonicSlot_smooth f (fun i j => (slots (b i) (b j)).smooth)).congr
-    intro z _
-    apply registeredHarmonicSlots_ext
-    intro i j
-    rw [registeredHarmonicSlot_read] <;> rfl
+  have smooth : ContDiffOn ℝ ∞ err O :=
+    terminal_chart_smooth err (fun u v => (slots u v).smooth)
   refine ⟨smooth,smooth.of_le (by simp),nn,?_⟩
   intro k hk z hz
   have atPoint : ContDiffAt ℝ k err z := (smooth.contDiffAt (op.mem_nhds hz)).of_le (by simp)
   exact weighted_bilinear_jet_norm_le atPoint width.property nn
     (fun u v => (slots u v).budget.2.2 k hk z hz)
+
+private theorem terminal_product_norm (j : S ≃ₗ[ℝ] SymmetricSquare X) (u v : X) :
+    ‖j.symm (symmetricSquareProduct X u v)‖ ≤ ‖normalMeanStressReader j‖*‖u‖*‖v‖ := by
+  let t := j.symm (symmetricSquareProduct X u v)
+  let R := normalMeanStressReader j
+  obtain ⟨f,hf,eval⟩ := exists_dual_vector'' ℝ t
+  have value : R f u v = ‖t‖ := eval
+  calc
+    ‖t‖ = ‖R f u v‖ := by rw [value,norm_norm]
+    _ ≤ ‖R‖*‖u‖*‖v‖ := (R f).le_of_opNorm₂_le_of_le (R.unit_le_opNorm f hf) le_rfl le_rfl
 
 /-- The reader and the real projection are fixed before selecting a
 slot, a path or a terminal source. -/
@@ -85,7 +110,7 @@ theorem registered_terminal_real_strain
     let s := j.symm (symmetricSquareProduct X u v)
     have le : ‖Complex.reCLM‖*(price*E*‖s‖) ≤ total*‖u‖*‖v‖ := by
       apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-        (Endpoint.charged_pivot_slot_bound j u v) (mul_nonneg pn en)) (norm_nonneg Complex.reCLM)).trans_eq
+        (terminal_product_norm j u v) (mul_nonneg pn en)) (norm_nonneg Complex.reCLM)).trans_eq
       unfold total registeredTerminalReaderPrice
       ring
     have realPart := ForcingJet.linear op Subset.rfl Complex.reCLM (receipt u v)
