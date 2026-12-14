@@ -55,7 +55,7 @@ def ownerPairForceFee (J : ℕ) (C A : ℝ) : ℝ :=
   (2:ℝ)^J*(‖Complex.reCLM‖*C)*A + (2:ℝ)^J*(‖Complex.imCLM‖*C)*A
 
 def ownerPairNormalFee (dim J : ℕ) (B I H : ℝ) : ℝ :=
-  (2:ℝ)^J*2*(‖registeredRiesz dim‖*((2:ℝ)^J*(|-(1/2:ℝ)|*H)*registeredCompFee J (max 1 B) I))
+  (2:ℝ)^J*2*(‖registeredRiesz dim‖*((2:ℝ)^J*(|-(1/2:ℝ)| * H)*registeredCompFee J (max 1 B) I))
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -312,7 +312,7 @@ theorem registered_owner_profile_positions
       funext z
       exact (smul_inv_smul₀ site.scale.property.ne' (ref z)).symm
     rw [restore]
-    exact (registered_slot_geometry geo inside sample order (u.2.trans_le narrow) u).smooth.const_smul _
+    exact (registered_slot_geometry geo inside sample order (u.2.trans_le narrow) u).smooth.const_smul (site.scale:ℝ)
   exact registered_owner_forced_positions chart met op dom room inside bounded
     ((Nat.le_succ J).trans order) rows positive regular (χ i.val) (cov actual) actual R T
     U V U₀ V₀ fast realJet imagJet off full reps pureJets.1 pureJets.2
@@ -353,7 +353,7 @@ private theorem owner_edge_fee (dim J : ℕ) (B I C lift u x h y K : ℝ) (first
   rw [base]
   split
   · rfl
-  · simp only [ownerPairForceFee,ownerPairNormalFee,mul_zero,add_zero]
+  · simp only [ownerPairForceFee,ownerPairNormalFee,mul_zero,zero_mul,add_zero]
 
 /-- Sum the actual representatives of the terminal placement. The
 first forcing is retained once even for a vanishing homogeneous drive.
@@ -440,7 +440,7 @@ theorem registered_owner_terminal_positions
       · subst i
         simpa only [first,if_true,Fin.val_zero] using And.intro realJet (And.intro imagJet off)
       · simp only [first,if_neg initial,Pi.zero_apply]
-        exact ⟨ForcingJet.zero,ForcingJet.zero,fun _ _ _ ↦ ⟨rfl,rfl⟩⟩
+        exact ⟨ForcingJet.zero,ForcingJet.zero,fun _ _ _ ↦ ⟨by trivial,by trivial⟩⟩
     have rep : RegisteredSlotRepresentatives chart.stress met site.σ ref chart.frame str ob Ω
         (χ i.val) (cov i) actual (first R i) (first T i) (U i) (V i) := by
       rw [← metric]
