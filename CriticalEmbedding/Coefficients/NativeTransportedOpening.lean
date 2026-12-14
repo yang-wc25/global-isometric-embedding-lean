@@ -17,6 +17,18 @@ open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedd
   CriticalEmbedding.SignedPencils.P04 SignedPencilScratch
 open scoped Classical ContDiff BigOperators Topology
 
+private theorem transportedOpening_axis {J V Y K : Type*}
+    [AddCommMonoid V] [Module ℝ V] [AddCommMonoid Y] [Module ℝ Y]
+    (S : Submodule ℝ V) (e : (J → ℝ) ≃ₗ[ℝ] S) (R : V ≃ₗ[ℝ] Y)
+    (read : V → K) (a c d : J → ℝ) (l : ℝ × ℝ → Fin 2 → Y)
+    (axis : ∀ t, l (0,t) = ![R (e a).val, R (e c + t • e d).val]) :
+    ∀ t, (fun i => read (R.symm (l (0,t) i))) =
+      ![read (e a).val, read (e (c+t • d)).val] := by
+  intro t
+  rw [axis, map_add e, map_smul e]
+  funext i
+  fin_cases i <;> exact congrArg read (R.symm_apply_apply _)
+
 section Transport
 
 variable {X E V K : Type*}
@@ -139,15 +151,7 @@ theorem transported_original_pencil_opening
     refine ⟨?_, (start t).2⟩
     change u + (ψ (0,t) : X) = u
     simp only [(start t).1, Submodule.coe_zero, add_zero]
-  · intro t
-    funext i
-    change nat (riesz.symm (l (0,t) i)) = _
-    rw [startL]
-    fin_cases i
-    · exact congrArg nat (riesz.symm_apply_apply _)
-    · change nat (riesz.symm (riesz (rep c₀ + t • rep c₁).val)) =
-        nat (rep (c₀ + t • c₁)).val
-      rw [riesz.symm_apply_apply, rep.map_add, rep.map_smul]
+  · exact transportedOpening_axis (leftAt W C u) rep riesz nat a₀ c₀ c₁ l startL
   · filter_upwards [opened] with y hy
     obtain ⟨smooth, sr, sl, ysign, rs, ls, ontoH, rank⟩ := hy
     have iv := (ψ y).property
