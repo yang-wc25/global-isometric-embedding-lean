@@ -28,11 +28,11 @@ theorem raw_stratum_product_measure {I:Type*} [Fintype I]
   intro fiber law read
   have total (i:I):fiber i univ=μ i (U i) := by
     rw [show fiber i univ=μ i (Subtype.val '' (univ:Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
+      comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:I):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   letI (i:I):IsProbabilityMeasure (law i):=samplingProbability_univ (fiber i) ((total i).trans_ne (positive i).ne')
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=Measurable.of_eval (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
   rw [Measure.restrict_pi_pi]
   symm
   apply Measure.pi_eq
@@ -62,7 +62,7 @@ theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) [∀i,Me
   have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
   have hp (i:I):0<μ i (U i):=hr.trans_le (floor i)
   have eqn:=raw_stratum_product_measure X μ U meas hp
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=Measurable.of_eval (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
   have price:(reserve:ℝ≥0∞)^Fintype.card I*(Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted:(reserve:ℝ≥0∞)^Fintype.card I ≤∏i,μ i (U i) := by
       simpa only [Finset.prod_const,Finset.card_univ] using
@@ -93,8 +93,8 @@ theorem joint_sampled_section_bound {Key:Type*} [Fintype Key]
   let outer:=Measure.pi (fun i:{j:Key//j∉S}=>law i.val)
   let event:=e.symm ⁻¹' bad
   have eventMeas:MeasurableSet event:=e.symm.measurable meas
-  have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=
-    measurePreserving_piEquivPiSubtypeProd law (·∈S)
+  have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=by
+    simpa only [e,inner,outer] using measurePreserving_piEquivPiSubtypeProd law (·∈S)
   have pair:(Measure.pi law) bad=(inner.prod outer) event:=by
     rw [←map.map_eq,Measure.map_apply e.measurable eventMeas]
     congr 1
@@ -126,7 +126,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
   let fiber (i:Key):=(μ i).comap ((↑):U i→X i)
   have total (i:Key):fiber i univ=μ i (U i) := by
     rw [show fiber i univ=μ i (Subtype.val '' (univ:Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
+      comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:Key):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
@@ -135,7 +135,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
   let e:=MeasurableEquiv.piEquivPiSubtypeProd X (·∈S)
   let eU:=MeasurableEquiv.piEquivPiSubtypeProd (fun i=>↥(U i)) (·∈S)
   let read:((i:Key)→↥(U i))→((i:Key)→X i):=fun x i=>(x i).val
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=Measurable.of_eval (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
   have bound := joint_sampled_section_bound (fun i=>↥(U i)) law S (read ⁻¹' B)
     (hread badMeas) (price/reserve^S.card)
   apply bound

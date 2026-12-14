@@ -391,12 +391,12 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
           (fun i=>(x i).val)).mp hit).2
       have finite (i:Key):IsFiniteMeasure ((μ i).comap ((↑):U i→Θ i)):=by
         constructor
-        rw [Measure.comap_subtype_coe_apply (opened i) _ univ]
+        rw [comap_subtype_coe_apply (opened i) _ univ]
         exact measure_lt_top _ _
       letI (i:Key):IsProbabilityMeasure (law i):=by
         letI:=finite i
         apply samplingProbability_univ
-        rw [Measure.comap_subtype_coe_apply (opened i) _ univ]
+        rw [comap_subtype_coe_apply (opened i) _ univ]
         simpa using ((show (0:ℝ≥0∞)<reserve by exact_mod_cast rp).trans_le (floor i)).ne'
       exact (measureReal_mono subset).trans (charged.trans
         (le_add_of_nonneg_left (div_nonneg single.property reserve.property)))

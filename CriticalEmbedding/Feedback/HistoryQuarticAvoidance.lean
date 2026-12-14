@@ -38,7 +38,9 @@ private theorem incident_quartic_stratum_tests {Key : Type*} [Fintype Key]
   have inj : Function.Injective encode := by
     intro e f eqn
     apply Subtype.ext
-    refine Prod.ext (congrArg Prod.fst eqn) ?_
+    have first := congrArg
+      (fun v : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) => v.1) eqn
+    refine Prod.ext first ?_
     funext k
     exact congrArg (fun v : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) => (v.2 k).val) eqn
   simpa only [Fintype.card_coe, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin] using
@@ -67,7 +69,7 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
   let leaves := @quarticStratumLeaves Key
   let hits (a : Key) := tests.filter (fun e => a ∈ leaves e)
   let A (e : QuarticStratumTest Key) : Set Ω := {ω | (fun j => ω (e.2 j)) ∈ bad e}
-  have sourceMeas (a : Key) : source a ≤ inferInstance :=
+  have sourceMeas (a : Key) : source a ≤ (inferInstance : MeasurableSpace Ω) :=
     (measurable_iff_comap_le.mp (measurable_pi_apply a))
   have independent : ProbabilityTheory.iIndep source mu :=
     (ProbabilityTheory.iIndepFun_iff_iIndep _ _ _).mp
