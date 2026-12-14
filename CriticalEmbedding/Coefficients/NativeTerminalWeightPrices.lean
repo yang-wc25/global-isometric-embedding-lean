@@ -169,8 +169,9 @@ theorem nativeMaterialCharges_eq (r : ℕ) (T : TerminalMaterialBlockPrices)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {B : PhysicalTransferBlocks A} {c : «ι» → X} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
-  {g : Reference.Draft.Metric n M} {F : M → Y} {μ : ℝ} {p : State}
+variable {B : PhysicalTransferBlocks A} {c : «ι» → CriticalEmbedding.E n} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
+  {g : Reference.Draft.Metric n M} {F : M → CriticalEmbedding.E (criticalDim n)} {μ : ℝ}
+  {p : PhysicalIterationState (n:=n) (M:=M)}
 
 /-- The original primary and the actual three priced stages give
 individual prices for their four weights on the installed smoothed pair. -/

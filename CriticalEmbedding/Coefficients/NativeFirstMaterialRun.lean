@@ -51,7 +51,8 @@ theorem native_first_paid_allowance
   refine ⟨funext (fun k ↦ min_eq_left (fit k)), ?_⟩
   exact fun k ↦ ⟨(bounded k).1, (bounded k).2.1.trans (min_le_left _ _), fit k, (bounded k).2.2⟩
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+  (β : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
   (u : Module.Basis J ℝ V) (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
 
 private theorem early_error_covers_mean (R : MixedInverseRates) (rates : MixedStageRates)
@@ -80,8 +81,9 @@ theorem native_weight_error_covers_mean (r : ℕ) (T : TerminalMaterialBlockPric
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {B : PhysicalTransferBlocks A} {c : «ι» → X} {s : {a : ℝ // 0 < a}} {hs : (s : ℝ) ≤ 1}
-  {g : Draft.Metric n M} {F : M → Y} {μ : ℝ} {p : State}
+variable {B : PhysicalTransferBlocks A} {c : «ι» → CriticalEmbedding.E n} {s : {a : ℝ // 0 < a}} {hs : (s : ℝ) ≤ 1}
+  {g : Draft.Metric n M} {F : M → CriticalEmbedding.E (criticalDim n)} {μ : ℝ}
+  {p : PhysicalIterationState (n:=n) (M:=M)}
 
 /-- Materials read on the terminal geometry, on the factory's actual
 mesh, or on the purchased radial mesh with its own finite stencil. -/
