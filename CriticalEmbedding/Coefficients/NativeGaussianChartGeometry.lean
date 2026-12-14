@@ -122,6 +122,38 @@ local notation:max "Register" patchData:arg s:arg =>
 local notation:max "Forms" patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b:=b) (P:=patchData) s)
 
+/-- Pay a family of fixed prices with one number. The spare unit also
+handles an empty set of chart centers or rooms. -/
+private theorem finite_geometry_budget {ChartIndex₀ : Type*} [Fintype ChartIndex₀]
+    (G : ChartIndex₀ → ℝ) (positive : ∀ i,0<G i) :
+    ∃ threshold>(0:ℝ),∀ geometry≥threshold,∀ i,G i≤geometry := by
+  have nonneg : 0≤∑ i,G i := Finset.sum_nonneg fun i _ => (positive i).le
+  refine ⟨1+(∑ i,G i),add_pos_of_pos_of_nonneg zero_lt_one nonneg,?_⟩
+  intro geometry ample i
+  have le : G i≤∑ k,G k :=
+    Finset.single_le_sum (f:=G) (fun k _ => (positive k).le) (Finset.mem_univ i)
+  exact le.trans ((le_add_of_nonneg_left zero_le_one).trans ample)
+
+private theorem extend_geometry_cover {RoomIndex Y : Type*} [Fintype RoomIndex] [TopologicalSpace Y]
+    (O : RoomIndex → Set Y) (κ price bound : ℝ)
+    (old : RoomIndex → ℝ → ℝ → ℝ → Prop) (newRoom : RoomIndex → ℝ → ℝ → ℝ → ℝ → Prop)
+    (funded : ∀ i,IsOpen (O i) ∧ ∃ low high cost : ℝ,κ≤low ∧ high≤price ∧ cost≤bound ∧
+      old i low high cost)
+    (purchase : ∀ i low high cost,old i low high cost → ∃ threshold>0,∀ geometry≥threshold,
+      newRoom i low high cost geometry) :
+    ∃ threshold>0,∀ geometry≥threshold,∀ i,IsOpen (O i) ∧
+      ∃ low high cost : ℝ,κ≤low ∧ high≤price ∧ cost≤bound ∧ newRoom i low high cost geometry := by
+  classical
+  have selected (i : RoomIndex) : ∃ low high cost G : ℝ,κ≤low ∧ high≤price ∧ cost≤bound ∧
+      0<G ∧ ∀ geometry≥G,newRoom i low high cost geometry := by
+    obtain ⟨_,low,high,cost,hl,hh,hc,room⟩ := funded i
+    obtain ⟨G,hG,pay⟩ := purchase i low high cost room
+    exact ⟨low,high,cost,G,hl,hh,hc,hG,pay⟩
+  choose low high cost G hl hh hc posG pay using selected
+  obtain ⟨threshold,ht,large⟩ := finite_geometry_budget G posG
+  exact ⟨threshold,ht,fun geometry ample i =>
+    ⟨(funded i).1,low i,high i,cost i,hl i,hh i,hc i,pay i geometry (large geometry ample i)⟩⟩
+
 section BufferedCore
 
 -- The signed program and the cubic compression recur in the types of all
@@ -224,36 +256,33 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
   exact paid ⟨w,hw⟩ base Y
     (fun i => P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
 
+/-- Fix the geometry of the actual core over every preferred chart
+before attaching a price to the room and its reader. -/
+private theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_charts
+    (L : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ)
+      (sign:=sign) (plane:=plane) (pivot:=originalMaterialPivot (X:=Cov) pivot) F) (j : Groups)
+    (K : Set Z) (compact : IsCompact K) (sub : K⊆L.region)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model)
+    (center : J → M) (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt IM (center i)).source)
+    (closedCore : ∀ i,IsCompact (core₀ i)) :
+    ∃ threshold>0,∀ geometry≥threshold,∀ i,
+      L.chartGeometryOn j K tensor (center i) (core₀ i) (inChart i) geometry := by
+  have fees (i : J) :=
+    MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
+      (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+      (lo:=lo) (hi:=hi) (f:=f) (ord:=ord) (radius:=radius) (B:=B) (μ:=μ) (P:=P)
+      (q:=q) (a:=a) (ha:=ha) (imm:=imm) (onto:=onto) (τ:=τ)
+      (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
+      L j K compact sub tensor (center i) (core₀ i) (closedCore i) (inChart i)
+  let G (i : J) := (fees i).choose
+  have chosen := finite_geometry_budget G (fun i => (fees i).choose_spec.1)
+  refine ⟨chosen.choose,chosen.choose_spec.1,?_⟩
+  intro geometry ample i w hw base hp
+  exact ((fees i).choose_spec.2 w hw base hp).trans (chosen.choose_spec.2 geometry ample i)
+
 end BufferedCore
-
-/-- Pay a family of fixed prices with one number. The spare unit also
-handles an empty set of chart centers or rooms. -/
-private theorem finite_geometry_budget {ChartIndex₀ : Type*} [Fintype ChartIndex₀]
-    (G : ChartIndex₀ → ℝ) (positive : ∀ i,0<G i) :
-    ∃ threshold>(0:ℝ),∀ geometry≥threshold,∀ i,G i≤geometry := by
-  have nonneg : 0≤∑ i,G i := Finset.sum_nonneg fun i _ => (positive i).le
-  refine ⟨1+(∑ i,G i),add_pos_of_pos_of_nonneg zero_lt_one nonneg,?_⟩
-  intro geometry ample i
-  have le : G i≤∑ k,G k :=
-    Finset.single_le_sum (f:=G) (fun k _ => (positive k).le) (Finset.mem_univ i)
-  exact le.trans ((le_add_of_nonneg_left zero_le_one).trans ample)
-
-/-- Keep one and the same existing witness when adding a charge. In
-particular the witness is fixed before the eventual budget is specified. -/
-private theorem price_existing_witness {A : Sort*} {Initial : A → Prop} {Priced : ℝ → A → Prop}
-    (paid : ∃ a,Initial a)
-    (extend : ∀ a,Initial a → ∃ threshold>(0:ℝ),∀ fee≥threshold,Priced fee a) :
-    ∃ threshold>(0:ℝ),∀ fee≥threshold,∃ a,Priced fee a := by
-  obtain ⟨a,ha⟩ := paid
-  obtain ⟨threshold,pos,nextPrice⟩ := extend a ha
-  exact ⟨threshold,pos,fun fee large => ⟨a,nextPrice fee large⟩⟩
-
-private theorem price_with_fixed_fact {A Initial : Prop} {Priced : ℝ → Prop}
-    (paid : A ∧ Initial)
-    (extend : Initial → ∃ threshold>(0:ℝ),∀ fee≥threshold,Priced fee) :
-    ∃ threshold>(0:ℝ),∀ fee≥threshold,A ∧ Priced fee := by
-  obtain ⟨threshold,pos,nextPrice⟩ := extend paid.2
-  exact ⟨threshold,pos,fun fee large => ⟨paid.1,nextPrice fee large⟩⟩
 
 section JointFiniteRooms
 set_option linter.unusedSectionVars false
@@ -328,66 +357,54 @@ theorem PaidGaussianReaderRoom.with_chart_geometry
     (room : OldRoom sign O low high cap) :
     ∃ threshold>0,∀ geometry≥threshold,ChartRoom sign O low high cap geometry := by
   classical
-  refine price_existing_witness room (fun μ r₀ => ?_)
-  refine price_existing_witness r₀ (fun P r₁ => ?_)
-  refine price_existing_witness r₁ (fun a r₂ => ?_)
-  refine price_existing_witness r₂ (fun ha r₃ => ?_)
-  refine price_existing_witness r₃ (fun onto r₄ => ?_)
-  refine price_existing_witness r₄ (fun τ r₅ => ?_)
-  refine price_existing_witness r₅ (fun plane r₆ => ?_)
-  refine price_existing_witness r₆ (fun pivot r₇ => ?_)
-  refine price_with_fixed_fact r₇ (fun signed => ?_)
-  refine price_existing_witness signed (fun F r₈ => ?_)
-  refine price_existing_witness r₈ (fun L r₉ => ?_)
-  refine price_existing_witness r₉ (fun j r₁₀ => ?_)
-  refine price_existing_witness r₁₀ (fun v r₁₁ => ?_)
-  refine price_existing_witness r₁₁ (fun K fields => ?_)
+  refine Exists.elim room (fun μ r₀ => ?_)
+  refine Exists.elim r₀ (fun P r₁ => ?_)
+  refine Exists.elim r₁ (fun a r₂ => ?_)
+  refine Exists.elim r₂ (fun ha r₃ => ?_)
+  refine Exists.elim r₃ (fun onto r₄ => ?_)
+  refine Exists.elim r₄ (fun τ r₅ => ?_)
+  refine Exists.elim r₅ (fun plane r₆ => ?_)
+  refine Exists.elim r₆ (fun pivot r₇ => ?_)
+  have dim := r₇.1
+  refine Exists.elim r₇.2 (fun F r₈ => ?_)
+  refine Exists.elim r₈ (fun L r₉ => ?_)
+  refine Exists.elim r₉ (fun j r₁₀ => ?_)
+  refine Exists.elim r₁₀ (fun v r₁₁ => ?_)
+  refine Exists.elim r₁₁ (fun K fields => ?_)
   have compact := fields.1
   have sub := fields.2.1
   have core := fields.2.2.1
   have jets := fields.2.2.2.1
   have reader := fields.2.2.2.2.1
   have hit := fields.2.2.2.2.2
-  let geometryAt (i : J) : ℝ → Prop :=
-    MaterialKernelPatch.RawSignedProgram.chartGeometryOn
-      (b:=b) (P:=P) (q:=q) (a:=a) (ha:=ha) (imm:=imm) (onto:=onto) (τ:=τ)
-      (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
-      L j K tensor (center i) (core₀ i) (inChart i)
-  have localFee (i : J) : ∃ G>(0:ℝ),geometryAt i G :=
-    MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
-      (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-      (lo:=lo) (hi:=hi) (f:=f) (ord:=ord) (radius:=radius) (B:=B) (μ:=μ) (P:=P)
-      (q:=q) (a:=a) (ha:=ha) (imm:=imm) (onto:=onto) (τ:=τ)
-      (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
-      L j K compact sub tensor (center i) (core₀ i) (closedCore i) (inChart i)
-  choose G positive pay using localFee
-  obtain ⟨threshold,ht,large⟩ := finite_geometry_budget G positive
-  refine ⟨threshold,ht,?_⟩
+  have purchase := MaterialKernelPatch.RawSignedProgram.compact_terminal_charts
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (lo:=lo) (hi:=hi) (f:=f) (ord:=ord) (radius:=radius) (B:=B) (μ:=μ) (P:=P)
+    (q:=q) (a:=a) (ha:=ha) (imm:=imm) (onto:=onto) (τ:=τ)
+    (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
+    L j K compact sub tensor center core₀ inChart closedCore
+  refine ⟨purchase.choose,purchase.choose_spec.1,?_⟩
   intro geometry ample
-  refine ⟨compact,sub,core,jets,reader,?_,hit⟩
-  intro i w hw base hp
-  exact (pay i w hw base hp).trans (large geometry ample i)
+  exact ⟨μ,P,a,ha,onto,τ,plane,pivot,dim,F,L,j,v,K,compact,sub,core,jets,reader,
+    purchase.choose_spec.2 geometry ample,hit⟩
 
 /-- The geometry menu has the same rooms, nominations, floors, raw center,
 and preselected reader price. The sum also covers an empty site family. -/
 theorem FiniteGaussianReaderRooms.with_chart_geometry
     (closedCore : ∀ i,IsCompact (core₀ i)) (menu : OldAtlas sign) :
     ∃ threshold>0,∀ geometry≥threshold,ChartMenus sign geometry := by
-  classical
-  obtain ⟨count,O,funded,cover⟩ := menu
-  have selected (i : Fin count) : ∃ low high cost G : ℝ,κ≤low ∧ high≤price ∧ cost≤bound ∧
-      0<G ∧ ∀ geometry≥G,ChartRoom sign (O i) low high cost geometry := by
-    obtain ⟨_,low,high,cost,hl,hh,hc,room⟩ := funded i
-    obtain ⟨G,hG,pay⟩ := room.with_chart_geometry tensor center core₀ inChart closedCore
-    exact ⟨low,high,cost,G,hl,hh,hc,hG,pay⟩
-  choose low high cost G hl hh hc posG pay using selected
-  obtain ⟨threshold,ht,large⟩ := finite_geometry_budget G posG
-  refine ⟨threshold,ht,?_⟩
-  intro geometry ample
-  refine ⟨count,O,?_,cover⟩
-  intro i
-  exact ⟨(funded i).1,low i,high i,cost i,hl i,hh i,hc i,pay i geometry (large geometry ample i)⟩
+  let count := menu.choose
+  let O : Fin count → Set (Moving radius B) := menu.choose_spec.choose
+  have funded := menu.choose_spec.choose_spec.1
+  have cover := menu.choose_spec.choose_spec.2
+  have buy := extend_geometry_cover O κ price bound
+    (fun i low high fee => OldRoom sign (O i) low high fee)
+    (fun i low high fee G => ChartRoom sign (O i) low high fee G) funded
+    (fun i low high fee room =>
+      PaidGaussianReaderRoom.with_chart_geometry tensor center core₀ inChart closedCore room)
+  exact ⟨buy.choose,buy.choose_spec.1,fun geometry ample =>
+    ⟨count,O,buy.choose_spec.2 geometry ample,cover⟩⟩
 
 /-- Both signs share this geometry budget before choosing either physical
 scale or the subsequent polar frame. -/
