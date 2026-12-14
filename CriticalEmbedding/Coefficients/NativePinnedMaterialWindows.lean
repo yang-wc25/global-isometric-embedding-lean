@@ -45,7 +45,7 @@ private theorem central_material_speed {x y t P : ℝ} (hp : 0 < P)
     calc
       P < 2*P := by linarith only [hp]
       _ ≤ 2*((|t|+1)*|y|) := mul_le_mul_of_nonneg_left debit zero_le_two
-      _ = |y|*(2*(|t|+1)) := by ring
+      _ = |y| * (2*(|t|+1)) := by ring
   rw [abs_of_neg negative] at room
   linarith only [room]
 

@@ -26,15 +26,20 @@ def spatialMeanReaderFee {X A S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ
   ∑ i∈Finset.range (k+1),(k.choose i:ℝ)*
     ((i.factorial:ℝ)*price*(spatialRowJetScale row x order)^i)*‖iteratedFDeriv ℝ (k-i) demand x‖
 
-private theorem spatial_reader_apply_price {X A S B : Type*}
+/-- The operator and the varying stress covector enter a contractive
+bilinear map. Flip the arguments so the spatial row derivative keeps index
+`i`, leaving order `k-i` for the demand in the same Leibniz sum. -/
+private theorem spatial_bilinear_demand_price {X A S Op Target : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup B] [NormedSpace ℝ B]
-    (row : X→A) (reader : A→StrongDual ℝ S→L[ℝ] B) (demand : X→StrongDual ℝ S)
+    [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup Op] [NormedSpace ℝ Op] [NormedAddCommGroup Target] [NormedSpace ℝ Target]
+    (pair : StrongDual ℝ S →L[ℝ] Op →L[ℝ] Target) (contractive : ‖pair‖≤1)
+    (row : X→A) (reader : A→Op) (demand : X→StrongDual ℝ S)
     {Ω : Set X} {U : Set A} (oΩ : IsOpen Ω) (oU : IsOpen U)
     (sr : ContDiffOn ℝ ∞ row Ω) (so : ContDiffOn ℝ ∞ reader U) (sd : ContDiffOn ℝ ∞ demand Ω)
     (x : X) (hx : x∈Ω) (hr : row x∈U) (order k : ℕ) (hk : k≤order)
     (price : ℝ) (fees : ∀ i≤k,‖iteratedFDeriv ℝ i reader (row x)‖≤price) :
-    ‖iteratedFDeriv ℝ k (fun z => reader (row z) (demand z)) x‖≤
+    ‖iteratedFDeriv ℝ k (fun z => pair (demand z) (reader (row z))) x‖≤
       spatialMeanReaderFee row demand x order k price := by
   let V := Ω∩row ⁻¹' U
   have ov : IsOpen V := isOpen_spatial_operator_domain row oΩ oU sr.continuousOn
@@ -42,8 +47,11 @@ private theorem spatial_reader_apply_price {X A S B : Type*}
   have sub : V⊆Ω := fun _ h => h.1
   have map : MapsTo row V U := fun _ h => h.2
   have comp := so.comp (sr.mono sub) map
-  have product := norm_iteratedFDerivWithin_clm_apply comp (sd.mono sub) ov.uniqueDiffOn hv
-    (by simp : (k:ℕ∞ω)≤∞)
+  have small : ‖pair.flip‖≤1 := by
+    rw [ContinuousLinearMap.opNorm_flip]
+    exact contractive
+  have product := pair.flip.norm_iteratedFDerivWithin_le_of_bilinear_of_le_one
+    comp (sd.mono sub) ov.uniqueDiffOn hv (by simp : (k:ℕ∞ω)≤∞) small
   rw [iteratedFDerivWithin_of_isOpen k ov hv] at product
   apply product.trans
   apply Finset.sum_le_sum
@@ -55,7 +63,7 @@ private theorem spatial_reader_apply_price {X A S B : Type*}
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left bound (by positivity)) (norm_nonneg _)
 
 /-- An operator and its full stress covector can both move with the spatial
-coordinate. The operator-lifting map has norm at most one. -/
+coordinate. Bilinear composition has norm at most one. -/
 private theorem spatial_variable_demand_price {X A S B : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -66,19 +74,9 @@ private theorem spatial_variable_demand_price {X A S B : Type*}
     (price : ℝ) (fees : ∀ i≤k,‖iteratedFDeriv ℝ i op (row x)‖≤price) :
     ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (op (row z))) x‖≤
       spatialMeanReaderFee row demand x order k price := by
-  let lift := (ContinuousLinearMap.compL ℝ B S ℝ).flip
-  have nl : ‖lift‖≤1 := by
-    rw [show ‖lift‖=‖ContinuousLinearMap.compL ℝ B S ℝ‖ from ContinuousLinearMap.opNorm_flip _]
-    exact ContinuousLinearMap.norm_compL_le ℝ B S ℝ
-  have lifted : ContDiffOn ℝ ∞ (lift ∘ op) U := lift.contDiff.comp_contDiffOn so
-  have sc := so.contDiffAt (oU.mem_nhds hr)
-  apply spatial_reader_apply_price row (lift ∘ op) demand oΩ oU sr lifted sd x hx hr order k hk price
-  intro i hi
-  have b₁ := lift.norm_iteratedFDeriv_comp_left sc (by simp : (i:ℕ∞ω)≤∞)
-  calc
-    _ ≤ ‖lift‖*‖iteratedFDeriv ℝ i op (row x)‖ := b₁
-    _ ≤ 1*‖iteratedFDeriv ℝ i op (row x)‖ := mul_le_mul_of_nonneg_right nl (norm_nonneg _)
-    _ ≤ price := by simpa only [one_mul] using fees i hi
+  exact spatial_bilinear_demand_price (S:=S) (Op:=B→L[ℝ] S) (Target:=StrongDual ℝ B)
+    (ContinuousLinearMap.compL ℝ B S ℝ) (ContinuousLinearMap.norm_compL_le ℝ B S ℝ)
+    row op demand oΩ oU sr so sd x hx hr order k hk price fees
 
 /-- After a spatial chart and its forcing have been chosen, the earlier
 operator price gives all spatial derivatives. The row needs to be onto

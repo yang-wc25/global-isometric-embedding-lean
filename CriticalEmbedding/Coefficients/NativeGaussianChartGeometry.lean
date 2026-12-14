@@ -128,16 +128,16 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
     (M × Icc (0:ℝ) 1) × Torus (n/20)}
 variable {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
-variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-variable {imm : ∀ x : M,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+variable {imm : ∀ x : M,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)}
 
 attribute [local instance] geometryFormAddGroup
-variable {onto : Surjective (Cmp P q a ha imm)}
-variable {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov}
-variable {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-variable {F : RegularSignedGroupFamily (X:=Cov) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
-      (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot (X:=Cov) pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+variable {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n:=n) q,a) ha) imm)}
+variable {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n:=n) q,a) ha) imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)}
+variable {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
+variable {F : RegularSignedGroupFamily (X:=(CriticalEmbedding.E n →L[ℝ] ℝ)) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
+      (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n:=n) q,a) ha) imm) onto τ sign plane (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2))))
+    (originalMaterialPivot (X:=(CriticalEmbedding.E n →L[ℝ] ℝ)) pivot) (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (LinearMap.ker (Cmp P q a ha imm)))
 local notation "Groups" => Fin (n/(17*96))
 local notation:max "At" w:arg => S P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
@@ -262,7 +262,7 @@ section JointFiniteRooms
 open CriticalEmbedding.ThirdBatch06
 attribute [local instance] geometryFormAddGroup
 
-variable (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation:max "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
@@ -273,8 +273,8 @@ local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := 
 local notation:max "TC" μ:arg => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-  {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (center : J → M)
-  (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt IM (center i)).source)
+  {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (center : J → M)
+  (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) (center i)).source)
 
 def PaidGaussianChartRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x : M,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
@@ -307,8 +307,8 @@ def FiniteGaussianChartRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → 
     ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code g}
-  {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {imm : ∀ x : M,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {q p : Parameter} {order : ℕ}
+  {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {imm : ∀ x : M,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {q p : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {order : ℕ}
   {r κ price bound sign : ℝ}
 
 local notation:max "OldAtlas" sg:arg => FiniteGaussianReaderRooms
