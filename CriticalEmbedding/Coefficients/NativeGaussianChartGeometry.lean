@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePreferredChartOverlap
+import CriticalEmbedding.Coefficients.NativeMaterialPolarGeometry
 import CriticalEmbedding.Coefficients.NativeGaussianReaderProgram
 import CriticalEmbedding.Coefficients.NativeShapeStressCoordinates
 
@@ -200,42 +201,13 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
   let R (ν : Fin 2) (w : K) := L.right j w.val ν
   have cr (ν : Fin 2) : Continuous (R ν) :=
     ((L.smooth j).2.1 ν).continuousOn.comp_continuous continuous_subtype_val (fun w => sub w.property)
-  let tv (ν : Fin 2) (i : Fin 96) (w : K) := ∑ h : Fin n,
-    materialPencilRead b (U i w.val) (b.coord h).toContinuousLinearMap (R ν w) • b h
-  have ctv (ν : Fin 2) (i : Fin 96) : Continuous (tv ν i) := by
-    apply continuous_finsetSum
-    intro h _
-    exact ((((materialPencilRead b).continuous.comp (cu i)).clm_apply continuous_const).clm_apply (cr ν)).smul continuous_const
-  obtain ⟨G,hG,paid⟩ := compact_chart_overlap b P.anchor c foot cf
-    (fun w => P.material_source _ (supp w)) D₀ compactD inChart tensor tv ctv
-      (fun i (w : K) => U i w.val) cu
+  obtain ⟨G,hG,paid⟩ := compact_material_polar_geometry b P.anchor c foot cf
+    (fun w => P.material_source _ (supp w)) D₀ compactD inChart tensor
+    (fun i (w : K) => U i w.val) cu R cr
   refine ⟨G,hG,?_⟩
   intro w hw base hp hs cot mark source Y
-  let t : K := ⟨w,hw⟩
-  let dv := (TrV P.anchor).coordChangeL ℝ (TrV c) (foot t)
-  let dt := (TrS P.anchor).coordChangeL ℝ (TrS c) (foot t)
-  let stress (i : Fin 96) := spectralRecipientMap b tensor c (dt (spectralAnchorMap b P.anchor (U i w)))
-  let h₀ := P.material_source w.1.2 hs
-  let co := originalStressCoordinates (I := IM) b h₀
-  have primitive (i : Fin 96) : co.symm (U i w)=Y i := by
-    have id₀ := P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i)
-    change U i w=co (Y i) at id₀
-    rw [id₀,co.symm_apply_apply]
-  have tangent (ν : Fin 2) (i : Fin 96) : (chart_tangent_equiv source).choose
-      (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))=dv (tv ν i t) := by
-    rw [spectral_tangent_change h₀ source]
-    apply congrArg dv
-    have id₀ := MaterialKernelPatch.gaussian_anchor_tangent (P:=P) (b:=b)
-      w.1 hs (U i w) (L.right j w ν)
-    change (chart_tangent_equiv h₀).choose
-      (originalStressTangent mark.1.1 (co.symm (U i w)) (cot (L.right j w ν))) = tv ν i t at id₀
-    rw [primitive i] at id₀
-    exact id₀
-  have chartStress (i : Fin 96) : originalChartTensorEquiv tensor source (Y i)=stress i := by
-    exact spectral_stress_change b tensor h₀ source (Y i)
-      (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
-  simp only [tangent,chartStress]
-  exact paid t base
+  exact paid ⟨w,hw⟩ base Y
+    (fun i => P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
 
 /-- The geometry cost for this particular group in an actual preferred chart
 of the material atlas. Empty overlaps require no lower bound on a point. -/
@@ -256,6 +228,18 @@ def MaterialKernelPatch.RawSignedProgram.chartGeometryOn
       (∑ k : Fin 96,‖originalChartTensorEquiv tensor source (Y k)‖) ≤ price
 
 end BufferedCore
+
+/-- Pay a family of fixed prices with one number. The spare unit also
+handles an empty set of chart centers or rooms. -/
+private theorem finite_geometry_budget {ι : Type*} [Fintype ι]
+    (G : ι → ℝ) (positive : ∀ i,0<G i) :
+    ∃ threshold>(0:ℝ),∀ geometry≥threshold,∀ i,G i≤geometry := by
+  have nonneg : 0≤∑ i,G i := Finset.sum_nonneg fun i _ => (positive i).le
+  refine ⟨1+(∑ i,G i),add_pos_of_pos_of_nonneg zero_lt_one nonneg,?_⟩
+  intro geometry ample i
+  have le : G i≤∑ k,G k :=
+    Finset.single_le_sum (f:=G) (fun k _ => (positive k).le) (Finset.mem_univ i)
+  exact le.trans ((le_add_of_nonneg_left zero_le_one).trans ample)
 
 section JointFiniteRooms
 
@@ -349,19 +333,26 @@ theorem PaidGaussianReaderRoom.with_chart_geometry
   have jets := fields.2.2.2.1
   have reader := fields.2.2.2.2.1
   have hit := fields.2.2.2.2.2
-  have localFee (i : J) : ∃ G>0,L.chartGeometryOn j K tensor (center i) (core₀ i) (inChart i) G :=
-    L.compact_terminal_geometry j K compact sub tensor (center i) (core₀ i) (closedCore i) (inChart i)
+  let geometryAt (i : J) : ℝ → Prop :=
+    MaterialKernelPatch.RawSignedProgram.chartGeometryOn
+      (b:=b) (P:=P) (q:=q) (a:=a) (ha:=ha) (imm:=imm) (onto:=onto) (τ:=τ)
+      (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
+      L j K tensor (center i) (core₀ i) (inChart i)
+  have localFee (i : J) : ∃ G>(0:ℝ),geometryAt i G :=
+    MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
+      (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+      (lo:=lo) (hi:=hi) (f:=f) (ord:=ord) (radius:=radius) (B:=B) (μ:=μ) (P:=P)
+      (q:=q) (a:=a) (ha:=ha) (imm:=imm) (onto:=onto) (τ:=τ)
+      (plane:=plane) (pivot:=pivot) (sign:=sign) (F:=F)
+      L j K compact sub tensor (center i) (core₀ i) (closedCore i) (inChart i)
   choose G positive pay using localFee
-  let total := 1+∑ i,G i
-  have nonneg : 0≤∑ i,G i := Finset.sum_nonneg fun i _ => (positive i).le
-  refine ⟨total,add_pos_of_pos_of_nonneg zero_lt_one nonneg,?_⟩
+  obtain ⟨threshold,ht,large⟩ := finite_geometry_budget G positive
+  refine ⟨threshold,ht,?_⟩
   intro geometry ample
   refine ⟨μ,P,a,ha,onto,τ,plane,pivot,dim,F,L,j,v,K,compact,sub,core,jets,reader,?_,hit⟩
   intro i w hw base hp
-  have le : G i≤∑ k,G k :=
-    Finset.single_le_sum (f:=G) (fun k _ => (positive k).le) (Finset.mem_univ i)
-  have reserve : G i≤total := le.trans (le_add_of_nonneg_left zero_le_one)
-  exact (pay i w hw base hp).trans (reserve.trans ample)
+  exact (pay i w hw base hp).trans (large geometry ample i)
 
 /-- The geometry menu has the same rooms, nominations, floors, raw center,
 and preselected reader price. The sum also covers an empty site family. -/
@@ -376,16 +367,12 @@ theorem FiniteGaussianReaderRooms.with_chart_geometry
     obtain ⟨G,hG,pay⟩ := room.with_chart_geometry tensor center core₀ inChart closedCore
     exact ⟨low,high,cost,G,hl,hh,hc,hG,pay⟩
   choose low high cost G hl hh hc posG pay using selected
-  let total := 1+∑ i,G i
-  have nonneg : 0≤∑ i,G i := Finset.sum_nonneg fun i _ => (posG i).le
-  refine ⟨total,add_pos_of_pos_of_nonneg zero_lt_one nonneg,?_⟩
+  obtain ⟨threshold,ht,large⟩ := finite_geometry_budget G posG
+  refine ⟨threshold,ht,?_⟩
   intro geometry ample
   refine ⟨count,O,?_,cover⟩
   intro i
-  have le : G i≤∑ k,G k :=
-    Finset.single_le_sum (f:=G) (fun k _ => (posG k).le) (Finset.mem_univ i)
-  have reserve : G i≤total := le.trans (le_add_of_nonneg_left zero_le_one)
-  exact ⟨(funded i).1,low i,high i,cost i,hl i,hh i,hc i,pay i geometry (reserve.trans ample)⟩
+  exact ⟨(funded i).1,low i,high i,cost i,hl i,hh i,hc i,pay i geometry (large geometry ample i)⟩
 
 /-- Both signs share this geometry budget before choosing either physical
 scale or the subsequent polar frame. -/
