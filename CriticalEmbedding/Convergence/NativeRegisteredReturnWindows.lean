@@ -331,7 +331,9 @@ private theorem registered_velocity_slots
   refine ⟨O,_,opened,hit,inside,readings,?_⟩
   have sum : (∑ a, if a ∈ active then fee a else 0) = ∑ a ∈ active,fee a := by
     rw [← Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter]
-  simpa only [Fintype.sum_option,Option.elim',sum,add_comm] using cost
+  have paid : (meanRate.plus modeRate).Pays (live).amplitude (live).δ τ degree
+      (meanFee + ∑ a ∈ active,fee a) := cost
+  simpa only [Fintype.sum_option,Option.elim',sum,add_comm] using paid
 
 private theorem registered_same_slot {N : ℕ} (freq alt : Fin N → ℝ)
     (Q : QuarticMeanField n M) (p w : Fin N → QuarticModeField n M)
@@ -388,8 +390,11 @@ private theorem registered_harmonic_margin {h δ β η : ℝ} {count k : ℕ}
     rw [if_neg empty]
     simp only [ForcingSeedRate.value,loss,NNReal.coe_zero,neg_zero,zero_mul,Real.rpow_zero,mul_one]
     dsimp only [factor]
-    linarith only [bound]
-  linarith only [left,right,amount]
+    rw [mul_one] at bound
+    exact bound.trans_eq (by ring)
+  have total : full = (A.coefficient:ℝ)*factor + (B.coefficient:ℝ)*factor :=
+    amount.trans (add_mul _ _ _)
+  linarith only [left,right,total]
 
 local notation "total₀" => (((pricesₛ).mean i).plus modes₀)
 
