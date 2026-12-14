@@ -20,19 +20,19 @@ open Convergence Convergence.Smoothing Installation Correction.Phase1 Correction
 with the fewest steps. A return with larger amplitude has strictly fewer
 steps, without requiring that the physical operation be deterministic. -/
 theorem LocalCorrectionSystem.Reached.first_gap
-    {S Z : Type*} [PseudoMetricSpace Z] {D : LocalCorrectionSystem S Z}
+    {S Z : Type*} [PseudoMetricSpace Z] {localSys : LocalCorrectionSystem S Z}
     {record : ℕ → S → S → Prop} {start : S}
-    (pos : 0 < D.amplitude start) (small : D.amplitude start < 1)
-    (power : ∀ r p q, D.raw r p q → D.amplitude q = D.amplitude p ^ (65 / 32 : ℝ))
+    (pos : 0 < localSys.amplitude start) (small : localSys.amplitude start < 1)
+    (power : ∀ r p q, localSys.raw r p q → localSys.amplitude q = localSys.amplitude p ^ (65 / 32 : ℝ))
     (eligible supplied : ℕ → S → Prop)
-    (gap : ∃ r p, D.Reached record start r p ∧ eligible r p ∧ ¬ supplied r p) :
-    ∃ r p, D.Reached record start r p ∧ eligible r p ∧ ¬ supplied r p ∧
-      ∀ i q, (i < r ∨ i = r ∧ D.amplitude p < D.amplitude q) →
-        D.Reached record start i q → eligible i q → supplied i q := by
+    (gap : ∃ r p, localSys.Reached record start r p ∧ eligible r p ∧ ¬ supplied r p) :
+    ∃ r p, localSys.Reached record start r p ∧ eligible r p ∧ ¬ supplied r p ∧
+      ∀ i q, (i < r ∨ i = r ∧ localSys.amplitude p < localSys.amplitude q) →
+        localSys.Reached record start i q → eligible i q → supplied i q := by
   classical
   let r := Nat.find gap
-  let atStep := fun (k : ℕ) ↦ ∃ p, D.Reached record start r p ∧ eligible r p ∧
-    ¬ supplied r p ∧ D.amplitude p = D.amplitude start ^ ((65 / 32 : ℝ) ^ k)
+  let atStep := fun (k : ℕ) ↦ ∃ p, localSys.Reached record start r p ∧ eligible r p ∧
+    ¬ supplied r p ∧ localSys.amplitude p = localSys.amplitude start ^ ((65 / 32 : ℝ) ^ k)
   have occurs : ∃ k, atStep k := by
     obtain ⟨p,reached,ready,missing⟩ := Nat.find_spec gap
     obtain ⟨k,_,eq⟩ := LocalCorrectionSystem.Reached.amplitude_power pos.le power reached
@@ -127,7 +127,7 @@ theorem first_missing_feedback_components
       sys.amplitude q = sys.amplitude p ^ (65 / 32 : ℝ) :=
     (show PhysicalFiniteStep A c s hs B.block g Fstar σ β cap ρ r p q from raw).amplitude
   obtain ⟨r,p,reached,⟨std,entry,low⟩,missing,earlier⟩ :=
-    LocalCorrectionSystem.Reached.first_gap (D:=sys) (record:=record) (start:=start)
+    LocalCorrectionSystem.Reached.first_gap (localSys:=sys) (record:=record) (start:=start)
       hp hsmall power eligible supplied gap
   have bound : p.amplitude ≤ h := reached_weight_amplitude_le_initial (A:=A) (B:=B)
     (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=ρ) (hρ:=hρ)
