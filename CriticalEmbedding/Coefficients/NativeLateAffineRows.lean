@@ -31,7 +31,7 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "State" => PhysicalIterationState (n:=n) (M:=M)
-variable (tensor : Fibre≃ₗ[ℝ]SymmetricSquare Model)
+variable (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
 theorem late_elected_affine_row_frame_prices
     (a₀ L₀ bill low U₀ valueCost firstCost K:ℝ) (hα₀:0<a₀)

@@ -37,7 +37,7 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "State" => PhysicalIterationState (n:=n) (M:=M)
-variable (tensor : Fibre≃ₗ[ℝ]SymmetricSquare Model)
+variable (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
 theorem prepaid_normal_projector_smooth (F : Model→Target) {O : Set Model}
     (opened : IsOpen O) (hF : ContDiffOn ℝ ∞ F O)
@@ -469,5 +469,11 @@ theorem AffineMeasuredShapeChart.frame_smooth_of_immersion
     read.contDiff.comp_contDiffOn smoothT
   rw [frame]
   exact base.clm_comp adj
+
+#print axioms prepaid_physical_shape_row_smooth
+#print axioms prepaid_scaled_terminal_shape_reading
+#print axioms initial_elected_affine_row_frame_prices
+#print axioms AffineMeasuredShapeChart.row_smooth_of_immersion
+#print axioms AffineMeasuredShapeChart.frame_smooth_of_immersion
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
