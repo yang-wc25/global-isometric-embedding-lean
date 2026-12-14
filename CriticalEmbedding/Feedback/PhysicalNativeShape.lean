@@ -73,8 +73,8 @@ variable {n k : ℕ} {M S Z P : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
 local notation "X" => CriticalEmbedding.E n
 variable {e : OpenPartialHomeomorph M (E n)} {F : M → E (criticalDim n)} {σ : ℝ}
-  {«D» : NormalMeanChart S k F e σ} {basis : Module.Basis (Fin n) ℝ X}
-  {dC : X → X →L[ℝ] S →L[ℝ] E k} {ξ : X × Z → StrongDual ℝ X} {o : X × Z}
+  {«D» : NormalMeanChart S k F e σ} {basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+  {dC : (CriticalEmbedding.E n) → (CriticalEmbedding.E n) →L[ℝ] S →L[ℝ] E k} {ξ : (CriticalEmbedding.E n) × Z → StrongDual ℝ (CriticalEmbedding.E n)} {o : (CriticalEmbedding.E n) × Z}
   (field : NativeAngularField «D» basis dC ξ o)
 
 /-- The actual frequency, the two parts of the native Hessian and the
@@ -130,6 +130,7 @@ theorem physical_shift_window (offset : X → Z) (W : Set X)
     obtain ⟨p,eq⟩ := point_of_ray K convex zero L ρ θ t ht
     exact ⟨hx,by rw [← eq]; exact inside x hx p⟩
 
+#print axioms physicalShape
 #print axioms physical_shift_window
 end NativeAngularField
 end CriticalEmbedding.Endpoint
