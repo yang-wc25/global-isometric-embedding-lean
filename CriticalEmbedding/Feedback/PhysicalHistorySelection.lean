@@ -65,9 +65,9 @@ variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : 
 namespace SpatialGaussianFamily
 variable (G : SpatialGaussianFamily A I)
 
+include G in
 /-- An upper bound on the original finite label set suffices. The
 floor does not use the eventually elected size or a chosen multiplier. -/
-include G in
 theorem prepaid_menu_weights (count : ℕ) {column gap : ℝ}
     (nc : 0 ≤ column) (pg : 0 < gap) (size : Fintype.card I ≤ count)
     (visible : ∀ (z : «D».domain) b, ∀ u : E ((A z).menu b).dim, ‖u‖ = 1 →
