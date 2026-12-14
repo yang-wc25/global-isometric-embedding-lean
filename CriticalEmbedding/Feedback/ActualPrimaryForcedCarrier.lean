@@ -124,7 +124,7 @@ theorem MaterialHaarRoom.registered_actual_carried_seed_solve
   obtain ⟨dst,A,B,a,b,step⟩ := solve
   refine ⟨dst,A,B,a,b,step,?_⟩
   obtain ⟨_,_,_,data⟩ := step
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,support,_,link⟩ := data
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,support,_,link,_⟩ := data
   exact registered_actual_forced_carrier N₁.stress (F₁ ∘ (chart.symm : X → M))
     (fun w (q : (N₁.row c).ker) => metricKernelProjection (N₁.metric w) (N₁.row w) q.val)
     χ c d (field.angular.right addr) actual solver A B a b seed dst same (Subset.refl _)

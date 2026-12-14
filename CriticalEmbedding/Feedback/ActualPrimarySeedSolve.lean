@@ -34,9 +34,25 @@ variable {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
   {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
   {yc : X}
 
+/-- The two test evaluations and the real and imaginary sections use
+one rectangle and the same bound before taking operator norms. -/
+abbrev RegisteredActualKernelReading {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (rect : Finset (ℕ × ℕ)) (tests : Fin 2 → V)
+    (F : SchwartzMap X (V →L[ℝ] ℂ)) (value : ℝ) : Prop :=
+    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+    let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
+    0 ≤ value ∧
+    (∀ j, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (SchwartzMap.postcompCLM (evaluate j) F) ≤
+      ‖evaluate j‖ * value) ∧
+    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
+      (SchwartzMap.postcompCLM re F) ≤ ‖re‖ * value ∧
+    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
+      (SchwartzMap.postcompCLM im F) ≤ ‖im‖ * value
+
 /-- A forced step at the selected sheet. The two inverse estimates and
-the outgoing kernel source refer to the given seed. The cutoff remains
-in the carrier identity until its plateau is known on that seed. -/
+the outgoing kernel source refer to the given seed. Every admissible
+rectangle reads that same outgoing source at the basis jet prices. -/
 abbrev MaterialHaarRoom.RegisteredActualSeedStep
     (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
@@ -87,7 +103,7 @@ abbrev MaterialHaarRoom.RegisteredActualSeedStep
       (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (basisFee i)) ∧
       tsupport (dst : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ x ⁻¹' tsupport χ ∧
       (∀ y q, dst y q = -rem y q) ∧
-      ∀ y (q : (N₁.row c).ker),
+      (∀ y (q : (N₁.row c).ker),
         let G := F₁ ∘ (chart.symm : X → M)
         let k := proj (x y) q.val
         let φ := fun _ : Unit => fun z => ξ (z-c)
@@ -96,7 +112,13 @@ abbrev MaterialHaarRoom.RegisteredActualSeedStep
         let cov := ordinaryReturnCovectors c d β carrier A B a b
         (homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).1) (x y) k : ℂ) +
           Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).2) (x y) k : ℂ) =
-          carrier (x y)*((χ (x y) : ℂ)*seed y q-dst y q)
+          carrier (x y)*((χ (x y) : ℂ)*seed y q-dst y q)) ∧
+      (∀ k l, 0 ≤ fee k l) ∧
+      let R := max 1 ((r+dist y₀ c)/(d:ℝ))
+      let attach := fun i =>
+        ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
+      ∀ rect : Finset (ℕ × ℕ), rect.sup Prod.snd ≤ J →
+        RegisteredActualKernelReading rect tests dst (∑ i, ‖attach i‖ * (R^(rect.sup Prod.fst) * basisFee i))
 
 /-- One set of profiles and its outgoing source realize the full step. -/
 abbrev MaterialHaarRoom.RegisteredActualSeedSolve
@@ -164,14 +186,19 @@ theorem MaterialHaarRoom.registered_actual_seed_solve
     positivity
   have jets := buy A B a b ids fee priced.choose_spec.1 input _ _ pricing hu
     (sq_nonneg (1+ordinaryPhysicalRowPrice 2 W)) gapPos cost
-  obtain ⟨dst,support,nextEq,_⟩ := P.registered_kernel_step_input std j c center t d A B a b
+  obtain ⟨dst,support,nextEq,_,_,readings⟩ := P.registered_kernel_next_source std j c center t d A B a b
     χ reg compact held basis tests (J:=J) jets
   refine ⟨dst,A,B,a,b,?_⟩
   refine ⟨_,_,_,projection,variation,gapPos,solved,cost,af,bf,back,pricing,jets,
-    support,nextEq,?_⟩
-  intro y q
-  exact P.registered_primary_link std j c y center t q d d.property A B a b χ reg
-    seed dst (solved y q) (nextEq y q)
+    support,nextEq,?_,priced.choose_spec.1,?_⟩
+  · intro y q
+    exact P.registered_primary_link std j c y center t q d d.property A B a b χ reg
+      seed dst (solved y q) (nextEq y q)
+  · intro R attach rect low
+    have nr : 0 ≤ R := le_max_of_le_left zero_le_one
+    refine ⟨?_,readings rect low⟩
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _)
+      (mul_nonneg (pow_nonneg nr _) (jets i).budget.2.1)
 
 #print axioms MaterialHaarRoom.registered_actual_seed_solve
 
