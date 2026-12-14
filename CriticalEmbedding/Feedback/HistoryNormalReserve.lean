@@ -64,7 +64,7 @@ theorem history_band_ratios (par : PhysicalFeedbackParameters n stage)
 #print axioms history_band_ratios
 
 variable {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+  (stress : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
 /-- All entries except the forcing price remain fixed. In particular the
 inverse matrix budget never contains the derivative price of the input. -/
