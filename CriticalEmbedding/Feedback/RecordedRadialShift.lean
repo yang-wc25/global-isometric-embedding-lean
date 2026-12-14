@@ -100,7 +100,8 @@ theorem material_divided_increment (f fbar : Model → Target) (z : Model)
   intro old current v positive fit
   have identity : iteratedFDeriv ℝ (k+2) (μ⁻¹ • (fbar-f)) z = current-old := by
     dsimp only [current,old]
-    rw [iteratedFDeriv_const_smul_apply ((sb.sub sf).of_le (by simp)),
+    have regular : ContDiffAt ℝ (k+2 : ℕ) (fbar-f) z := (sb.sub sf).of_le (by simp)
+    rw [iteratedFDeriv_const_smul_apply regular,
       iteratedFDeriv_sub_apply (sb.of_le (by simp)) (sf.of_le (by simp)),smul_sub]
   change d^(k-1)*‖iteratedFDeriv ℝ k
     (fderiv ℝ (fderiv ℝ (μ⁻¹ • (fbar-f)))) z‖ ≤ V at paid
@@ -122,7 +123,7 @@ theorem material_divided_increment (f fbar : Model → Target) (z : Model)
     exact mul_le_mul_of_nonneg_left close positive.le
   have tri : ‖current‖ ≤ ‖old‖ + ‖current-old‖ := by
     have bound := norm_add_le (current-old) old
-    rw [sub_add_cancel,add_comm] at bound
+    rw [sub_add_cancel,add_comm ‖current-old‖ ‖old‖] at bound
     exact bound
   apply (mul_le_mul_of_nonneg_left tri (pow_nonneg positive.le k)).trans
   rw [mul_add]
