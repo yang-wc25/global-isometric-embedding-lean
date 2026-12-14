@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.PhysicalPlacedHermite
 import CriticalEmbedding.Feedback.PhysicalJointHaarMark
+import CriticalEmbedding.Feedback.PhysicalOriginalAngles
 
 /-! At a retained node, identify both quadratic forms and the ground
 vectors before applying the actual profile estimates. The degree and
@@ -12,7 +13,8 @@ open scoped BigOperators ContDiff Topology NNReal Classical
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Phase1 Convergence Endpoint Installation Correction.Phase1 Convergence.Smoothing
 open CriticalEmbedding.Feedback CriticalEmbedding.Feedback.PhysicalBand
-open Endpoint.PhysicalAngles Endpoint.SpatialGaussianFamily Endpoint.GaussianPrimary SignedPencils.P04
+open CriticalEmbedding.SignedPencils.P04
+open Endpoint.PhysicalAngles Endpoint.SpatialGaussianFamily Endpoint.GaussianPrimary
 open Metric Correction.IntegerCarriers CriticalEmbedding.NewBatch09
 open PrimaryGaussianTransport GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08 GlobalEmbedding.Upgrade
 set_option backward.isDefEq.respectTransparency false
@@ -41,7 +43,7 @@ variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M} {i : idx}
   {Host : Type*} {laws : Host → ∀ j, Measure (NativeMarkSource 96 j)}
   {bodies : Host → ∀ j, Set (NativeMarkSource 96 j)}
   {N₁ : NormalMeanChart S k site.reference (site.chart i) site.σ}
-  {center : X} (P : MaterialHaarRoom laws bodies N₁ center)
+  {center₀ : X} (P : MaterialHaarRoom laws bodies N₁ center₀)
 local notation "Θ" => (∀ j : Fin P.count, NativeMarkSource 96 (P.arity j))
 local notation "Kθ" => (Set.univ.pi (fun j : Fin P.count => bodies (P.sheet j) (P.arity j)))
 variable {D₀ : NormalMeanChart S k site.reference (site.chart i) site.σ}
@@ -82,7 +84,7 @@ theorem MaterialHaarRoom.registered_haar_placements (q L : ℕ)
     let t := 33*h^(blockExponent stage/2-blockExponent stage/640)
     let u := t/128
     let ρ := h^par.β
-    let O := ball center (8*u)
+    let O := ball center₀ (8*u)
     let d₀ := registeredPrimaryWidth d
     let Cχ := (history_fine_masks n ℓ need).choose
     let B := historyVisitBound width α row inverse value right Cχ
@@ -90,7 +92,7 @@ theorem MaterialHaarRoom.registered_haar_placements (q L : ℕ)
       c (1/4) moments 1 pd
     let vals := registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
     let sites := physicalLatticeSites (tsupport χ) compact r
-    (∀ z ∈ tsupport χ, W z ≠ 0 → z ∈ closedBall center (4*u)) → (d:ℝ)*(2/ρ) ≤ u →
+    (∀ z ∈ tsupport χ, W z ≠ 0 → z ∈ closedBall center₀ (4*u)) → (d:ℝ)*(2/ρ) ≤ u →
     O ⊆ Z → O ⊆ site.obs i → PurchasedNormalRowBounds N₁ met order Z t row inverse →
     ∀ {cG G₀ R₀ R_B F₀ E₀ : ℝ},
     PhysicalSourceRowGeometry N₁.stress site.σ (site.reference ∘ ((site.chart i).symm : X → M))
@@ -128,7 +130,7 @@ theorem MaterialHaarRoom.registered_haar_placements (q L : ℕ)
       let raw := field.angular.hessian p
       let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
       let chirp := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
-      z ∈ closedBall center (4*u) →
+      z ∈ closedBall center₀ (4*u) →
       SpectralSeparated (field.ratioAtShift z (P.samplingRadius • θ.val j)) (h^par.η) →
       ∃ (A₁ D₁ : ℕ → SchwartzMap X ℂ) (a₁ b₁ : ℕ → SchwartzMap X (StrongDual ℝ X)),
         receipt j a b A₁ D₁ a₁ b₁ ∧ D₁ 0 = 0 ∧
@@ -175,7 +177,7 @@ theorem MaterialHaarRoom.registered_haar_placements (q L : ℕ)
   refine G.registered_room_placements pol T C degree r d W q L (coords Kθ) χ compact R node same
     cap active single low constant chop par J order 2 (solution 0*initial) width α price le_rfl
     radius need moments stress row inverse value right c pd fee solution initial fnn snn zero
-    grade hi limit many N₁ met tensor Z inside metric center unit trace le_rfl le_rfl interior narrow
+    grade hi limit many N₁ met tensor Z inside metric center₀ unit trace le_rfl le_rfl interior narrow
     contained seen purchase geo ?_
   intro j a b z θ mark support hit _
   obtain ⟨tuple,frequency,nz,damping,chirp,positive,_,beta,left,rightEq,_,equal,separated,_⟩ := marks j a b
