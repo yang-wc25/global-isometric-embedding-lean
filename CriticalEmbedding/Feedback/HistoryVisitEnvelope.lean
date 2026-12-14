@@ -38,7 +38,9 @@ set_option synthInstance.maxSize 4096
   inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 variable {M ι₀ κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι₀] [DecidableEq ι₀] [DecidableEq κ]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,E n) M] [T2Space M] [CompactSpace M]
+  [Fintype ι₀] [DecidableEq ι₀] [DecidableEq κ]
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   {k ℓ : ℕ}
 
