@@ -212,20 +212,13 @@ private theorem bufferedChartElim {I H F : Type*}
   let f := fun i => (book i).choose_spec.choose
   exact ⟨h, f, step h f (fun i => (book i).choose_spec.choose_spec)⟩
 
-/-- For the actual closed copy program the whole atlas has a common
-early charge. All four kinds of estimates used to prove window
-validity are produced on the same responding graph and pulse. -/
-theorem elected_buffered_component_book (h₇ : 7≤n) (U : collar) (J : ℕ)
-    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
-    (inner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i)⊆Icc 0 1)
-    (layer : ∀ i,tsupport (d i)⊆interior {x | σ i x=1} ∧ tsupport (σ i)⊆interior {x | ds i x=1})
-    (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
-    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight core copies) ε Φ)
-    (smoothΦ : ∀ i : Ax,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i)) :
-    ∃ initial> (0:ℝ),∀ held≥(1:ℝ),∀ (upper lower stages price : ℝ),0<lower → 0≤stages → 0≤price →
+/-- The complete component invoice at one collar and finite order, for a
+specified initial copy charge. The graph, history and physical windows below
+are the same objects used by the original installation consumer. -/
+def BufferedComponentInvoice (h₇ : 7≤n) (core : Site → Set M)
+    (copies : ClosedCopyPrograms «D».name core d ds) (U : collar) (J : ℕ)
+    (initial : ℝ) : Prop :=
+    ∀ held≥(1:ℝ),∀ (upper lower stages price : ℝ),0<lower → 0≤stages → 0≤price →
     ∃ fund> (0:ℝ),∃ hist : «ι» → HistoryPrices, ∃ fees : «ι» → FundedShapeCaps,
     ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
@@ -253,15 +246,33 @@ theorem elected_buffered_component_book (h₇ : 7≤n) (U : collar) (J : ℕ)
               (chart:=atlas.chart l) (K:=K₀ l) (U:=U.patch l) (J:=J) (fund:=fund) (e:=e) (cap:=cap)
               (held:=held) (h₇:=h₇) (hu:=hu) (hv:=hv) (hi:=hi) (door:=door)
               (width:=width) (p:=p) (s:=s) (slope:=slope) (σ:=σ)
-              (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) (fees l) o pr tr initial (hist l) center := by
+              (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) (fees l) o pr tr initial (hist l) center
+
+/-- One actual copy charge works for every collar and finite order. All
+order-dependent prices are then purchased from that same charge. -/
+theorem elected_uniform_buffered_component_book (h₇ : 7≤n)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (inner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i)⊆Icc 0 1)
+    (layer : ∀ i,tsupport (d i)⊆interior {x | σ i x=1} ∧ tsupport (σ i)⊆interior {x | ds i x=1})
+    (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight core copies) ε Φ)
+    (smoothΦ : ∀ i : Ax,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i)) :
+    ∃ initial> (0:ℝ), ∀ (U : collar) (J : ℕ),
+      BufferedComponentInvoice («D»:=«D») (atlas:=atlas) (seed:=seed)
+        (spray:=spray) (q:=q) (σ:=σ) (weight:=weight) (weak:=weak)
+        (fields:=fields) h₇ core copies U J initial := by
   classical
-  let regularK (i : «ι») : IsCompact (K₀ i) := (U.pulse_compact i).of_isClosed_subset
-    (isClosed_tsupport _) ((U.observes i).trans (U.patch_pulse i))
   have initialOffer := elected_initial_copy_charge («D»:=«D») (σ:=σ) (seed:=seed) (B:=B) (spray:=spray) (q:=q)
     (weight:=weight) (weak:=weak) (fields:=fields) core copies hsf hds hd (fun i => (layer i).1)
   let initial := initialOffer.choose
   have heights := initialOffer.choose_spec.2
   refine ⟨initial,initialOffer.choose_spec.1,?_⟩
+  intro U J
+  let regularK (i : «ι») : IsCompact (K₀ i) := (U.pulse_compact i).of_isClosed_subset
+    (isClosed_tsupport _) ((U.observes i).trans (U.patch_pulse i))
   intro held hheld upper lower stages price low nonnegP nonnegC
   let funded₀ := windowRecipe held
   have po (i : Fin «D».beforePulse) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((funded₀).phase i) := smoothΦ i.castSucc
@@ -350,6 +361,54 @@ theorem elected_buffered_component_book (h₇ : 7≤n) (U : collar) (J : ℕ)
   exact indexed_jet_budget room unc
 
 
+/-- Recover the original public component book by specializing the one
+charge that is already fixed before the collar and finite order. -/
+theorem elected_buffered_component_book (h₇ : 7≤n) (U : collar) (J : ℕ)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (inner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i)⊆Icc 0 1)
+    (layer : ∀ i,tsupport (d i)⊆interior {x | σ i x=1} ∧ tsupport (σ i)⊆interior {x | ds i x=1})
+    (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight core copies) ε Φ)
+    (smoothΦ : ∀ i : Ax,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i)) :
+    ∃ initial> (0:ℝ),∀ held≥(1:ℝ),∀ (upper lower stages price : ℝ),0<lower → 0≤stages → 0≤price →
+    ∃ fund> (0:ℝ),∃ hist : «ι» → HistoryPrices, ∃ fees : «ι» → FundedShapeCaps,
+    ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+      (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+      (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u),
+      let recipe₀ := windowRecipe held
+      let v₀ := inventoryHeight «D» height
+      let cols₀ := actualGraphColumns recipe₀ f u v₀ s hi door weak memWeak
+      let F₀ := referenceGraph u v₀ s
+      let physical₀ := (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+      let paid₀ := criticalHistoryColumns «D» h₇ cols₀
+      ContMDiff IM 𝓘(ℝ,Target) ∞ physical₀ → ∃ limit>(0:ℝ),∀ (base : Installation.FiniteInstallationFamily.Scale),(base:ℝ)≤limit →
+      ∀ (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (t : Fin («D».beforePulse+1) → ℝ)
+        (τ target A err : ℝ), NativePrefixPayment U recipe₀ paid₀ physical₀ J t τ target A base width p e →
+        FixedPrefixChartPrices U recipe₀ paid₀ physical₀ J t τ target A base width p upper lower stages price err →
+        let slope := A/(base:ℝ)
+        let α₀ := fun j : Fin «D».beforePulse => slope*(width j:ℝ)
+        let up₀ := slope*(p:ℝ)
+        let run₀ := realize (n:=n) recipe₀ cols₀ F₀ width α₀ p up₀
+        ∀ doors : ∀ j≤«D».beforePulse,ProjectionDoor (n:=n) (run₀ j).F (run₀ (j+1)).F,
+        ∀ cap : ℝ,(∀ l,PrefixChartReadings recipe₀ paid₀ physical₀ (atlas.chart l) (U.patch l) J width p α₀ up₀
+          slope upper lower price cap) →
+          (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ → slope*(e:ℝ)≤1 → 0<slope →
+          ∀ (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ) (l : «ι») (center : Model),
+            ElectedShapeChartInstallation («D»:=«D») (seed:=seed) (spray:=spray) (q:=q) (core:=core) (copies:=copies)
+              (chart:=atlas.chart l) (K:=K₀ l) (U:=U.patch l) (J:=J) (fund:=fund) (e:=e) (cap:=cap)
+              (held:=held) (h₇:=h₇) (hu:=hu) (hv:=hv) (hi:=hi) (door:=door)
+              (width:=width) (p:=p) (s:=s) (slope:=slope) (σ:=σ)
+              (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) (fees l) o pr tr initial (hist l) center := by
+  have offer := elected_uniform_buffered_component_book («D»:=«D») (atlas:=atlas)
+    (seed:=seed) (B:=B) (spray:=spray) (q:=q) (σ:=σ)
+    (weight:=weight) (weak:=weak) (fields:=fields)
+    h₇ refSmooth inj hr hsf hds hd outer inner layer core copies (@firsts) smoothΦ
+  exact ⟨offer.choose,offer.choose_spec.1,offer.choose_spec.2 U J⟩
+
+
 /-- Recover the earlier metric budget by forgetting the seven component
 bounds on each of the very same physical₀ windows. -/
 theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
@@ -417,5 +476,6 @@ theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
 #print axioms bufferedPrefixTransfer
 #print axioms elected_buffered_window_book
 #print axioms elected_buffered_component_book
+#print axioms elected_uniform_buffered_component_book
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
