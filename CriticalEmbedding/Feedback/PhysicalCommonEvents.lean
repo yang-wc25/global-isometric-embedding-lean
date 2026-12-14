@@ -49,7 +49,7 @@ theorem ordinary_layout_budget (count arityCap : ℕ) (fee r : ℝ) :
   intro s hs a ha compact B law j β η h hp Φ paid
   let l : Layout := ⟨⟨s,Nat.lt_succ_of_le hs⟩,fun i => ⟨a i,Nat.lt_succ_of_le (ha i)⟩⟩
   have first : |rate l j| ≤ total l :=
-    Finset.single_le_sum (fun _ _ => abs_nonneg _) (Finset.mem_univ j)
+    Finset.single_le_sum (f:=fun k => |rate l k|) (fun k _ => abs_nonneg (rate l k)) (Finset.mem_univ j)
   have cap : total l ≤ ∑ z, total z :=
     Finset.single_le_sum (fun z _ => nn z) (Finset.mem_univ l)
   have bound := ordinary_sheet_charge (fun i => μ (a i)) (fun i => K (a i))
