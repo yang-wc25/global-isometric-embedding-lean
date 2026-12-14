@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeSignedGroupWindow
 import CriticalEmbedding.Coefficients.NativeRegularGroupGeometry
 import CriticalEmbedding.Coefficients.NativeOriginalFourDirectionSelection
 
@@ -204,28 +205,17 @@ theorem elect_original_signed_regular_directions
   have hc04 : nativeComplexDirectionThreshold ≤ n := (le_max_left _ _).trans hn
   have hSchur : physicalSchurThreshold ≤ n := (le_max_right _ _).trans hn
   have tail := (physicalSchurThreshold_spec hSchur).1
-  have basic := NativeMainlineWindow.basic (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code full
-  have exactHeld := NativeBasicRankWindow.exact_held (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code basic
-  obtain ⟨t₀,κ₀,ht₀,hκ₀,optional⟩ :=
-    NativeExactHeldWindow.original_optional_floor (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
-  obtain ⟨t₁,_,ht₁,_,signed⟩ :=
-    original_material_signature_window b «D» raw z m ρ sf θ d ds δ C code g full
-  obtain ⟨_,_,pay⟩ := full
-  obtain ⟨_,_,t₂,_,ht₂,_,_,_,_,_,solve,works⟩ := pay
-  let limit := min upper (min t₀ (min t₁ t₂))
-  have hlim : 0 < limit := lt_min hu (lt_min ht₀ (lt_min ht₁ ht₂))
+  obtain ⟨t,κ₀,ht,hκ₀,window⟩ :=
+    NativeMainlineWindow.original_signed_group_window b «D» raw z m ρ sf θ d ds δ C code g hf full
+  let limit := min upper t
+  have hlim : 0 < limit := lt_min hu ht
   obtain ⟨slack,e,he,κ,E,hκ,geom,fields⟩ :=
     elect_original_regular_cubic_sheets («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
       (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (b := b) (g := g) (seed := seed) hc04 ord href imm hf
       hflag hsite hinner full numeric sw K O η installed limit hlim
-  obtain ⟨inside,h₀,h₁,habs,h₂⟩ := elected_common_bounds (u := upper) (a := t₀) (b := t₁) (c := t₂) he
-  have floor := optional e h₀
-  have solSmooth := (solve e habs).1
-  have signs := (signed e h₁).2
-  have paid := works e h₂
-  have heldOnto (k : Marks) : Surjective (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-          (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C e k) :=
-    ((paid.1.1.1.2.2.2 k).1).1
+  have inside : e ∈ Ioo 0 upper := ⟨he.1,he.2.trans_le (min_le_left _ _)⟩
+  have heWindow : e ∈ Ioc 0 t := ⟨he.1,he.2.le.trans (min_le_right _ _)⟩
+  obtain ⟨floor,signs,solSmooth,heldOnto,directions⟩ := window e heWindow
   refine ⟨slack,e,inside,κ,E,hκ,geom,solSmooth,heldOnto,?_⟩
   intro radius rad hr
   obtain ⟨V,B,op,slab,sm,norm,compare,spray,draw⟩ := fields radius rad hr
@@ -241,11 +231,8 @@ theorem elect_original_signed_regular_directions
     href imm hf hflag hsite hinner solSmooth hκ₀ geom floor signs numeric sw K O η installed
     keep selector extra good R hR zero
   refine ⟨q,hq,pass,rotation,groups,?_⟩
-  refine OriginalRegularSignedGroupRotation.complex_charts_at_rotation b «D» raw z m ρ sf θ d ds
-    e δ C code g ord radius B imm q ((by decide : 17*96 ≤ 1000000000000).trans tail) geom ?_ groups
-  intro k
-  exact NativeStress.original_complex_direction_bounds «D» b _ _
-    (NativeStress.native_original_products «D» raw hf z m ρ θ d ds δ C code e k) (paid.1.1.2 k)
+  exact OriginalRegularSignedGroupRotation.complex_charts_at_rotation b «D» raw z m ρ sf θ d ds
+    e δ C code g ord radius B imm q ((by decide : 17*96 ≤ 1000000000000).trans tail) geom directions groups
 
 end Elected
 
