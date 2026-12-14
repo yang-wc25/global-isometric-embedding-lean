@@ -113,7 +113,7 @@ def registeredFineSlowLiftPrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (dim J : �
 Gaussian width. The original metric inverse comes from the purchased
 row, and the tangent inverse uses the divided chart. -/
 private theorem registered_fine_slow_lift
-    {dim J ord : ℕ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {o : L}
+    {dim J ord : ℕ} {κ : Type*} [DecidableEq κ] {site : MixedPhysicalSite κ L n M} {o : L}
     (N₁ : NormalMeanChart S dim site.reference (site.chart o) site.σ)
     (met : S ≃L[ℝ] StrongDual ℝ S) (c : X) (hc : c ∈ N₁.domain)
     (metric : N₁.metric c = met)
@@ -214,7 +214,7 @@ private theorem registered_fine_slow_lift
 the occupied cell at the full profile width. Its price has two powers
 of the profile width, independent of the derivative order. -/
 theorem registered_fine_slow_fields
-    {dim J ord L₀ : ℕ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {o : L}
+    {dim J ord L₀ : ℕ} {κ : Type*} [DecidableEq κ] {site : MixedPhysicalSite κ L n M} {o : L}
     (N₁ : NormalMeanChart S dim site.reference (site.chart o) site.σ)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
     (c : X) (hc : c ∈ N₁.domain) (tensor : N₁.stress = j) (metric : N₁.metric c = met)

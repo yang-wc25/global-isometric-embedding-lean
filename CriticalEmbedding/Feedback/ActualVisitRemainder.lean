@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.ReachedGramColumn
+import CriticalEmbedding.Feedback.ReachedProfileColumn
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
