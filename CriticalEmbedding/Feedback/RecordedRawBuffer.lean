@@ -116,7 +116,7 @@ theorem recorded_raw_buffer
       (r = t ∨ (r = t+1 ∧ sys.residual t p ≤ 1 ∧ sys.placement t p ≤ 1)) := by
     cases trace with
     | initial => exact (Nat.lt_irrefl _ positive).elim
-    | @step t q _ _ edge _ => exact ⟨t,q,edge,Or.inl rfl⟩
+    | @step _ q _ _ edge _ => exact ⟨_,q,edge,Or.inl rfl⟩
     | @exit t q _ _ edge _ tensor placement =>
       exact ⟨t,q,edge,Or.inr ⟨rfl,tensor,placement⟩⟩
   obtain ⟨t,q,edge,index⟩ := parent
