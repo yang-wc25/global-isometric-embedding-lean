@@ -275,7 +275,8 @@ theorem history_solved_column
   · rw [tensor]
   · intro p
     refine ⟨hi p.val,?_,fun _ => (jet p.val O).increase cut,fun _ => profiles p,?_⟩
-    · exact (Finset.card_filter_le _ _).trans (by simp)
+    · intro x _
+      exact (Finset.card_le_univ _).trans (show Fintype.card Unit ≤ 1 by simp)
     · intro i₀
       exact (reps i₀ p).2.2.2.2
 
