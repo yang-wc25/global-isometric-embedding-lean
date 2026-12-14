@@ -75,7 +75,17 @@ theorem owner_total_cross (stage : ℕ) :
   have double : 2*(2*bound)^2 ≤ bound := by
     nlinarith only [mul_le_mul_of_nonneg_right enough gn]
   have one : (2*bound)^2 ≤ bound := by linarith only [double,gn]
-  exact ⟨both.1.trans one,both.2.1.trans one,both.2.2.trans double⟩
+  have full : |∑ i, ∑ j, loss i j| ≤ (2*bound)^2 := both.1
+  have diag : (∑ i, |loss i i|) ≤ (2*bound)^2 := both.2.1
+  refine ⟨full.trans one,diag.trans one,le_trans ?_ double⟩
+  have split : (∑ i, ∑ j ∈ Finset.univ.erase i, loss i j) =
+      (∑ i, ∑ j, loss i j) - ∑ i, loss i i := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    exact eq_sub_of_add_eq (Finset.sum_erase_add Finset.univ (loss i) (Finset.mem_univ i))
+  rw [split,two_mul]
+  exact (abs_sub ..).trans (add_le_add full ((Finset.abs_sum_le_sum_abs ..).trans diag))
 
 #print axioms owner_total_cross
 end CriticalEmbedding.Feedback.PhysicalBand
