@@ -90,8 +90,11 @@ private theorem owner_forced_slot
     normalChart_physical_shape N z (dom hz) (regular.contDiffAt (op.mem_nhds hz))
   have split : metricRowCoefficient met row (slow - (1/2:ℝ) • T z) =
       metricRowCoefficient met row slow + metricRowCoefficient met row ((-(1/2:ℝ)) • T z) := by
-    rw [neg_smul,sub_eq_add_neg]
-    exact ContinuousLinearMap.ext fun _ ↦ rfl
+    apply ContinuousLinearMap.ext
+    intro v
+    let w := metricRowRightInverse met row v
+    change slow w - (1/2:ℝ)*T z w = slow w + (-(1/2:ℝ))*T z w
+    ring
   change registeredSlotVector N.stress met σ ref N.frame str cut T z =
     registeredSlotVector N.stress met σ ref N.frame str cut 0 z +
     N.frame z (registeredRiesz dim (metricRowCoefficient met (N.row z) ((-(1/2:ℝ)) • T z)))
