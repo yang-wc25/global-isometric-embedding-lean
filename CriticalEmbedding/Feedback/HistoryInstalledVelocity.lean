@@ -50,6 +50,54 @@ open Installation.PolarGap Installation.NativeAccelerationJets
 
 local notation "Reg" => (ℕ⊕ℕ)
 
+/-- Keep the actual two weighted fields, the selected row and every
+profile estimate together at the instantiated site. -/
+def HistoryInstalledProfile (par : PhysicalFeedbackParameters n r)
+    (order : ℕ) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (met : S ≃L[ℝ] StrongDual ℝ S) (row inverse freq right : ℝ)
+    (grade : Fin levels → ℕ → ℕ)
+    (fee solution : Fin levels → Fin (ℓ+1) → ℝ) (initial atom : Fin levels → ℝ)
+    (site : MixedPhysicalSite Reg ι₀ n M) (family : Fin levels → PhysicalBand n M)
+    (s : Fin levels → ℝ) (width : Fin levels → Pos)
+    (cover : MixedPrimaryCover site (total family s))
+    (owner : Fin (Fintype.card (Label family)) → ι₀)
+    (center point : Fin (Fintype.card (Label family)) → X)
+    (ξ : Fin (Fintype.card (Label family)) → StrongDual ℝ X) : Prop :=
+  let h := site.amplitude
+  let rad := blockExponent r
+  let R := 33*h^(rad/2-rad/640)
+  let w := R/128
+  let U := total family s
+  ∀ j : Fin (Fintype.card (Label family)),
+      let t := (read family j).1
+      let d := width t
+      let d₀ := registeredPrimaryWidth d
+      let ob := site.chart (owner j)
+      let O := ball (center j) (8*w)
+      let Z := ball (center j) R
+      let vals := registeredFineValues (fee t) h par.η (7*(rad/5120)) (initial t)
+      point j ∈ closedBall (center j) (4*w) ∧
+      (∀ x ∈ ob.symm '' cover.body j, x ∈ site.window (owner j) ∧
+        ‖ob x-point j‖ ≤ (d:ℝ)*(2/h^par.β)) ∧
+      ball (center j) (R/4) ⊆ site.obs (owner j) ∧
+      ∃ N : NormalMeanChart S k site.reference ob site.σ,
+        N.stress = stress ∧ N.metric (point j) = met ∧ Z ⊆ N.domain ∧
+        PurchasedNormalRowBounds N met order Z R row inverse ∧
+      ∃ (weight : ℝ) (f g₁ : M → Y) (mark : PolynomialMark (Fin 1) n (criticalDim n))
+        (trace : (Fin 2 → StrongDual ℝ X) → (ℕ → SchwartzMap X ℂ) → (ℕ → SchwartzMap X ℂ) →
+          (ℕ → SchwartzMap X (StrongDual ℝ X)) → (ℕ → SchwartzMap X (StrongDual ℝ X)) → Prop),
+        weight ≤ (((d:ℝ)*h^par.β)/(d:ℝ))^n*atom t ∧
+        U.weight.realField j = Real.sqrt (s t) • Real.sqrt weight • f ∧
+        U.weight.imagField j = Real.sqrt (s t) • Real.sqrt weight • g₁ ∧
+        mark.frequency = ξ j ∧ ‖broadEntries 0 mark‖ ≤ freq ∧
+        PlacedReturn (site:=site) (i:=owner j) N ℓ (h^par.β) O (point j) d mark trace f g₁ ∧
+        ∀ β A D₁ a b, trace β A D₁ a b → ‖β‖ ≤ right ∧
+          ∀ l : Fin (ℓ+1), ∀ q ≤ grade t l.val, RegisteredProfileCosts (grade t l.val) q
+            (A l.val) (D₁ l.val) (a l.val) (b l.val)
+            (solution t l*h^(-par.η)*((d₀:ℝ)^3*vals l.val))
+
+#print axioms HistoryInstalledProfile
+
 theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos : 0 < levels)
     (angle : par.η < blockExponent r/400000) (m order : ℕ)
     (stress : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
@@ -77,8 +125,6 @@ theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos :
     let site := physicalMixedSite atlas win centers scale hs (blocks r) g F₀ sm μ mp unit r
       par.β par.beta_pos.le par.fine_width p phase tune₀
     let h := site.amplitude
-    let R := 33*h^(rad/2-rad/640)
-    let w := R/128
     let s := fun t : Fin levels => (h^(rad/4096))^t.val
     let width := fun t : Fin levels => (⟨bandWidth par levels h t.succ.val,
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
@@ -97,33 +143,8 @@ theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos :
     ∀ (count : ForcingSeedRate) (mass intensity shape frequency : ℝ≥0),
     1 ≤ mass → 1 ≤ intensity → 1 ≤ shape →
     cover.countRate ≤ count.coefficient → (cover.loss:ℝ) ≤ (count.loss:ℝ)*τ →
-    (∀ j : Fin (Fintype.card (Label family)),
-      let t := (read family j).1
-      let d := width t
-      let d₀ := registeredPrimaryWidth d
-      let ob := site.chart (owner j)
-      let O := ball (center j) (8*w)
-      let Z := ball (center j) R
-      let vals := registeredFineValues (fee t) h par.η (7*(rad/5120)) (initial t)
-      point j ∈ closedBall (center j) (4*w) ∧
-      (∀ x ∈ ob.symm '' cover.body j, x ∈ site.window (owner j) ∧
-        ‖ob x-point j‖ ≤ (d:ℝ)*(2/h^par.β)) ∧
-      ball (center j) (R/4) ⊆ site.obs (owner j) ∧
-      ∃ N : NormalMeanChart S k site.reference ob site.σ,
-        N.stress = stress ∧ N.metric (point j) = met ∧ Z ⊆ N.domain ∧
-        PurchasedNormalRowBounds N met order Z R row inverse ∧
-      ∃ (weight : ℝ) (f g₁ : M → Y) (mark : PolynomialMark (Fin 1) n (criticalDim n))
-        (trace : (Fin 2 → StrongDual ℝ X) → (ℕ → SchwartzMap X ℂ) → (ℕ → SchwartzMap X ℂ) →
-          (ℕ → SchwartzMap X (StrongDual ℝ X)) → (ℕ → SchwartzMap X (StrongDual ℝ X)) → Prop),
-        weight ≤ (((d:ℝ)*h^par.β)/(d:ℝ))^n*atom t ∧
-        U.weight.realField j = Real.sqrt (s t) • Real.sqrt weight • f ∧
-        U.weight.imagField j = Real.sqrt (s t) • Real.sqrt weight • g₁ ∧
-        mark.frequency = ξ j ∧ ‖broadEntries 0 mark‖ ≤ freq ∧
-        PlacedReturn (site:=site) (i:=owner j) N ℓ (h^par.β) O (point j) d mark trace f g₁ ∧
-        ∀ β A D₁ a b, trace β A D₁ a b → ‖β‖ ≤ right ∧
-          ∀ l : Fin (ℓ+1), ∀ q ≤ grade t l.val, RegisteredProfileCosts (grade t l.val) q
-            (A l.val) (D₁ l.val) (a l.val) (b l.val)
-            (solution t l*h^(-par.η)*((d₀:ℝ)^3*vals l.val))) →
+    HistoryInstalledProfile (k:=k) par order stress met row inverse freq right grade fee solution
+      initial atom site family s width cover owner center point ξ →
     let v : Pos := ⟨Real.sqrt (h^(rad+2*par.β)),Real.sqrt_pos.mpr
       (Real.rpow_pos_of_pos site.positive _)⟩
     let chart := returnedVelocityAtlasBudget atlas win.window win.closed win.inside m depth
@@ -143,10 +164,11 @@ theorem history_installed_velocity (par : PhysicalFeedbackParameters n r) (pos :
   obtain ⟨limit,observe⟩ := history_observed_primary (M:=M) (L:=ι₀) par pos m freq base atom an
   refine ⟨⟨min (gate first:ℝ) (limit:ℝ),lt_min (gate first).property limit.property⟩,?_⟩
   intro atlas win centers scale hs blocks g F₀ sm μ ρ mp unit p phase tune₀ Q source large
-    std exp small site h R w s width collar family U scheduled cover owner same
+    std exp small site h s width collar family U scheduled cover owner same
   rw [← same]
   intro center point ξ offset φ tune live count mass intensity shape frequency high thick
     strong amount loss retained v chart price
+  let R := 33*h^(rad/2-rad/640)
   have bounds : h ≤ (gate first:ℝ) ∧ h ≤ (limit:ℝ) := le_min_iff.mp small
   refine observe site bounds.2 collar family scheduled cover center point ξ
     count mass intensity shape frequency high thick strong amount loss ?_
