@@ -32,7 +32,7 @@ theorem history_chart_contraction (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
   rw [ContinuousLinearMap.comp_apply,history_stress_slot]
   simp only [mixedStressCovector_apply,LinearEquiv.apply_symm_apply,
     contractionKernelCovectorEval_apply,contractionKernelQuotientMap_product,
-    ContinuousLinearMap.comp_apply,map_smul,map_add,smul_eq_mul]
+    ContinuousLinearMap.comp_apply,map_smul,map_add,smul_eq_mul] <;> rfl
 
 theorem history_center_matrix (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Basis J ℝ Cov) (basis : Basis J ℝ F) (row : S →L[ℝ] Q)
