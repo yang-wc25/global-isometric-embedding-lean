@@ -155,6 +155,55 @@ theorem RegisteredGridSpectrum.history_owner_principal
   simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,zero_mul,sub_zero]
   ring
 
+/-- The actual symbols give every observation, including outside the
+solving domain. The original partition support supplies that domain;
+the exterior conclusion is proved by its zero value. -/
+theorem RegisteredGridSpectrum.history_owner_symbols
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (owner : idx) (a : Fin G.count)
+    (Ω : Set X) (target : Ω ⊆ (site.chart owner).target)
+    (carried : tsupport (G.partition (mixedGridCell G.labels a) : M → ℝ) ⊆
+      (site.chart owner).symm '' Ω) :
+    let e := site.chart owner
+    let carrier := materialIntegerPhase (mixedGridLabel G.labels a)
+      ((live).phase owner) ((live).wavelength owner)
+    let row := integerReturnPrincipal tensor (G.historyOwnerRows tensor owner a)
+    (∀ b z, ‖observedIntegerCarrier e (site.chart b) Ω carrier z‖ = 1) ∧
+    ∀ b z, z ∈ (site.chart b).target → ∀ u v : X,
+      (observedIntegerCarrier e (site.chart b) Ω carrier z *
+        observedIntegerPrincipal e (site.chart b) Ω row u v z).re =
+      (G.entry a b z u v+G.entry a b z v u)/2 := by
+  intro e carrier row
+  constructor
+  · intro b z
+    by_cases hit : z ∈ integerModeSolveOverlap e (site.chart b) Ω
+    · simp only [observedIntegerCarrier,if_pos hit]
+      exact materialIntegerPhase_unit _ _ _ _
+    · simp only [observedIntegerCarrier,if_neg hit,norm_one]
+  intro b z seen u v
+  let ob := site.chart b
+  let R := (e : M → X) ∘ (ob.symm : X → M)
+  let J := fderiv ℝ R z
+  by_cases hit : z ∈ integerModeSolveOverlap e ob Ω
+  · simp only [observedIntegerCarrier,observedIntegerPrincipal,if_pos hit]
+    rw [RegisteredGridSpectrum.history_entry_owner site phase wave G a owner b z u v seen hit.1.2,
+      RegisteredGridSpectrum.history_entry_owner site phase wave G a owner b z v u seen hit.1.2]
+    exact RegisteredGridSpectrum.history_owner_principal site phase wave G tensor owner a
+      (R z) (J u) (J v) (e.map_source hit.1.2)
+  have off : G.partition (mixedGridCell G.labels a) (ob.symm z) = 0 := by
+    by_contra nz
+    obtain ⟨x,hx,back⟩ := carried (subset_tsupport
+      (G.partition (mixedGridCell G.labels a) : M → ℝ) nz)
+    have active : ob.symm z ∈ e.source := by
+      rw [← back]
+      exact e.map_target (target hx)
+    have inside : R z ∈ Ω := by
+      change e (ob.symm z) ∈ Ω
+      rwa [← back,e.right_inv (target hx)]
+    exact hit ⟨⟨seen,active⟩,inside⟩
+  simp only [observedIntegerCarrier,observedIntegerPrincipal,if_neg hit,
+    RegisteredGridSpectrum.entry,off,mul_zero,zero_mul,Complex.zero_re,zero_add,zero_div]
+
 private theorem history_metric_deriv_strain (F W : M → Y)
     (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (sW : ContMDiff IM 𝓘(ℝ,Y) ∞ W)
     (σ : ℝ) (ob : OpenPartialHomeomorph M X) (u v z : X) :
@@ -265,6 +314,7 @@ theorem RegisteredGridSpectrum.history_owner_cost (owner : idx)
 #print axioms RegisteredGridSpectrum.history_entry_on_chart
 #print axioms RegisteredGridSpectrum.history_entry_owner
 #print axioms RegisteredGridSpectrum.history_owner_principal
+#print axioms RegisteredGridSpectrum.history_owner_symbols
 #print axioms RegisteredGridSpectrum.history_owner_cost
 end Material
 end CriticalEmbedding.Convergence
