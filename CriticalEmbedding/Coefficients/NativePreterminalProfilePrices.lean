@@ -122,7 +122,7 @@ theorem exists_preterminal_pulse_increment_price_of_profiles {n₁ N k:ℕ} (J:�
     rw [PulsePhysicalStage.dual_coefficient_matches,exactPair]
     change nativePosition F x r u+pulseSlope₀ • npos u+pulseSlope₀^2 • tpos u=
       nativePosition F x r u+pulseSlope₀ • (npos u+pulseSlope₀ • tpos u)
-    rw [smul_add,smul_smul,pow_two,add_assoc]
+    rw [smul_add,smul_smul pulseSlope₀ pulseSlope₀ (tpos u),pow_two,add_assoc]
   let loc := PulsePhysicalStage.localMap F (2*Real.pi) κ amp ψ x r pulseSlope₀
   have atOwn : nativePosition next x r =ᶠ[𝓝 0]
       fun t => nativePosition F x r t + pulseSlope₀ • profile t - loc 0 := by
@@ -308,7 +308,7 @@ theorem exists_original_preterminal_history_price_at_payment_grade {m₀ k:ℕ} 
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
     (upper lower R P:ℝ) (lowerPos:0<lower) (initialMoney:0≤R) (stageMoney:0≤P) :
-    ∃ fee>0,∀ G:ℕ,J≤G → ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
+    ∃ fee>0,∀ G:ℕ,J≤G → ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ k) (F:M→E (criticalDim n))
         (base:TerminalMetricBudget.Scale) (r:Fin m₀→TerminalMetricBudget.Scale)
         (p s:TerminalMetricBudget.Scale),(base:ℝ)≤1 →
@@ -470,7 +470,7 @@ theorem exists_original_preterminal_history_price {m₀ k:ℕ} {I₀:Type*} [Fin
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
     (upper lower R P:ℝ) (lowerPos:0<lower) (initialMoney:0≤R) (stageMoney:0≤P) :
-    ∃ fee>0,∀ G:ℕ,J≤G → ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
+    ∃ fee>0,∀ G:ℕ,J≤G → ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ k) (F:M→E (criticalDim n))
         (base:TerminalMetricBudget.Scale) (r:Fin m₀→TerminalMetricBudget.Scale)
         (p s:TerminalMetricBudget.Scale),(base:ℝ)≤1 →
@@ -530,9 +530,9 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
-    ∃ H>0,∃ ratioCap>0,∀ (A τ:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
-      τ≤ratioCap → (∀ i,t i∈Ioc 0 1) →
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0 ≤ initPrice) (stageNN:0≤stagePrice) :
+    ∃ H>0,∃ ratioCap>0,∀ (A τ:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
+      τ≤ratioCap → (∀ i,t i∈Ioc (0:ℝ) 1) →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ degrees) (F:M→E (criticalDim n)),
       ContMDiff IM 𝓘(ℝ,E (criticalDim n)) ∞ F → ∃ baseCap>0,
       ∀ (G:ℕ),J+1≤G → ∀ (target err column:ℝ),∀ (base:TerminalMetricBudget.Scale) (width:Fin m₀→TerminalMetricBudget.Scale) (p s:TerminalMetricBudget.Scale), (base:ℝ)≤baseCap → (base:ℝ)≤1 →
@@ -611,10 +611,10 @@ theorem original_prefix_window_curvature {m₀ degrees:ℕ} {Idx:Type*} [Fintype
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0 ≤ initPrice) (stageNN:0≤stagePrice) :
     ∃ H>0,∃ ratioCap>0,∀ G:ℕ,J+1≤G →
-      ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
-      τ≤ratioCap → (∀ i,t i∈Ioc 0 1) →
+      ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
+      τ≤ratioCap → (∀ i,t i∈Ioc (0:ℝ) 1) →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ degrees) (F:M→E (criticalDim n)),
       ContMDiff IM 𝓘(ℝ,E (criticalDim n)) ∞ F → ∃ baseCap>0,
       ∀ (base:TerminalMetricBudget.Scale) (width:Fin m₀→TerminalMetricBudget.Scale) (p s:TerminalMetricBudget.Scale), (base:ℝ)≤baseCap → (base:ℝ)≤1 →
