@@ -40,7 +40,7 @@ theorem history_mixed_mesh (par : PhysicalFeedbackParameters n stage)
       (mul_nonneg (by positivity) par.beta_pos.le)) one
   have size : materialGridRadius n b ≤ f*δ := by
     unfold materialGridRadius
-    rw [width,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,show e*(1/2) = e/2 by ring]
+    rw [width,Real.sqrt_eq_rpow (h^e),← Real.rpow_mul hp.le,show e*(1/2) = e/2 by ring]
     exact paid h hp small _ gain
   refine ⟨?_,?_,?_,?_⟩
   · rw [width]
