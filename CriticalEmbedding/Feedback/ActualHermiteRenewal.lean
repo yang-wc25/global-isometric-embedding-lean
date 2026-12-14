@@ -13,6 +13,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryCover
 import CriticalEmbedding.Feedback.ActualPrimaryPalette
 import CriticalEmbedding.Feedback.ActualPrimaryWindow
 import CriticalEmbedding.Feedback.ActualPrimaryOwnerPrice
+import CriticalEmbedding.Feedback.ActualPrimaryProjection
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -911,14 +912,19 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                         o baseWidth (origin c) (idx c)), θ c =ᶠ[𝓝 x] fun _ => 1) ∧
                                   ∀ a : Fin Gnew.count,
                                     let c := mixedGridCell Gnew.labels a
+                                    let W₀ := (site.chart (origin c)).symm '' Metric.ball
+                                      (nativeGridCenter (o (origin c)) baseWidth (idx c))
+                                      (materialGridRadius n baseWidth)
+                                    let mask₀ := physicalGridMask site.atlas site.center site.scale
+                                      o baseWidth (origin c) (idx c)
                                     ∀ slot : Fin U.weight.count,
                                       Sum.inl slot.val ∈ (mixedGridLabel Gnew.labels a).support →
-                                      RegisteredActualOwnerPrice site N baseWidth
-                                        ((site.chart (origin c)).symm '' Metric.ball
-                                          (nativeGridCenter (o (origin c)) baseWidth (idx c))
-                                          (materialGridRadius n baseWidth))
-                                        (physicalGridMask site.atlas site.center site.scale
-                                          o baseWidth (origin c) (idx c)) (θ c) (own (groups slot).val))) ∧
+                                      RegisteredActualOwnerPrice site N baseWidth W₀ mask₀ (θ c)
+                                        (own (groups slot).val) ∧
+                                      ∃ anchor ∈ tsupport mask₀,
+                                        RegisteredActualProjectionWindow site par w (own (groups slot).val)
+                                          (R (groups slot).val).center (E₀.width (groups slot).val)
+                                          (R (groups slot).val).packet.window W₀ mask₀ anchor)) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -1147,6 +1153,11 @@ theorem RegisteredRadialData.renewed_hermite_grid
   refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
   intro v
   have mass := motion.1
+  let liveCore (o : ↥data.indices) : Type _ :=
+    ↥(nominalUnitChartCore (f:=data.P) data.b data.inventory data.raw'
+      data.z data.m data.ρ data.sf data.θ data.d data.ds data.ε 1 data.C data.code
+      data.weight (fun _ _=>1) data.B' data.p (fun i x=>(data.fields.2.1 i x).2)
+      (chart o) (registeredMaterialTensor n) metric (originalCutoffBody atlas chart o))
   have renew :
       ∀order:ℕ,
         let picked := table stage (rowCost stage) (inverseCost stage) (integralPrice stage)
@@ -1258,11 +1269,6 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
           geometry stage grade (early stage) (registeredReservedSeed (det stage) (spatialLoss stage)) d power).β := by
       rw [← calibrated stage] <;> rfl
-    let liveCore (o : ↥data.indices) : Type _ :=
-      ↥(nominalUnitChartCore (f:=data.P) data.b data.inventory data.raw'
-        data.z data.m data.ρ data.sf data.θ data.d data.ds data.ε 1 data.C data.code
-        data.weight (fun _ _=>1) data.B' data.p (fun i x=>(data.fields.2.1 i x).2)
-        (chart o) (registeredMaterialTensor n) metric (originalCutoffBody atlas chart o))
     have arityPrice (i : ↥E₀.labels) :
         ‖(nativeMomentEuclidean (fun j => arity i j+1)).toContinuousLinearMap‖ ≤ bigCoord ∧
         ‖(nativeMomentEuclidean (fun j => arity i j+1)).symm.toContinuousLinearMap‖ ≤ bigCoord := by
@@ -1790,16 +1796,43 @@ theorem RegisteredRadialData.renewed_hermite_grid
         oneBase funded.2.2.2.1 origins (origin c) (idx c)
       choose θ smoothθ flatθ pricesθ using buy
       refine ⟨θ,fun c => ⟨smoothθ c,flatθ c⟩,?_⟩
-      intro a c slot hs
+      intro a c W₀ mask₀ slot hs
       have selected : mixedGridLabel Gnew.labels a ∈ selectedReturnWordSet (Gnew.palette c)
           (i.val+2) (Gnew.body c) (observed.forcing elected V Z i (Gnew.origin c)) :=
         (mixedGridIndex Gnew.labels a).2.property
       obtain ⟨z,hz,_⟩ := (selectedReturnWordSet_spec selected).2.2.2
       rw [newBody c] at hz
-      obtain ⟨p,hp,_⟩ := hz
-      refine pricesθ c (own (groups slot).val) ⟨p,hp⟩ ?_
-      rintro _ ⟨z,hz,rfl⟩
-      exact (((labelData a).2.2.2 slot hs).2 z (Metric.ball_subset_closedBall hz)).ownerWindow
+      have live : (tsupport mask₀).Nonempty := by
+        obtain ⟨p,hp,_⟩ := hz
+        exact ⟨p,hp⟩
+      have win : W₀ ⊆ site.window (own (groups slot).val) := by
+        rintro _ ⟨z,hz,rfl⟩
+        exact (((labelData a).2.2.2 slot hs).2 z (Metric.ball_subset_closedBall hz)).ownerWindow
+      have ownerPrice := pricesθ c (own (groups slot).val) live win
+      refine ⟨ownerPrice,?_⟩
+      let anchor := (site.chart (origin c)).symm z
+      have atCell : anchor ∈ tsupport mask₀ := by
+        change anchor ∈ tsupport (physicalGridMask site.atlas site.center site.scale
+          origins baseWidth (origin c) (idx c))
+        rw [← physicalGridSourceBody_inverse_image site origins baseWidth (origin c) (idx c)]
+        exact ⟨z,hz,rfl⟩
+      have footprint := ((labelData a).2.2.2 slot hs).2 z (Metric.ball_subset_closedBall
+        (physicalGridSourceBody_ball site origins baseWidth (origin c) (idx c) hz))
+      have nearAnchor : _root_.Dist.dist (site.chart (own (groups slot).val) anchor)
+          (R (groups slot).val).center ≤ E₀.width (groups slot).val/2 := by
+        refine footprint.toRoom.trans ?_
+        rw [widths (groups slot).val]
+        linarith only [mesh]
+      have carry (o : ↥data.indices) : tsupport (site.atlas.part o) ⊆ site.window o :=
+        (registered_part_carried atlas chart data.charted o).trans ((covering o).trans interior_subset)
+      refine ⟨anchor,atCell,?_⟩
+      exact registered_actual_projection_window (site:=site) (owner:=own)
+        (Host:=liveCore) (h:=criticalDim n-n) (tensor:=registeredMaterialTensor n)
+        (met:=registeredStressCoordinateMetric n) (rad:=r*state.amplitude^par.β)
+        (law:=fun _ => nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
+        (body:=fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+        R E₀ (groups slot) par funded v scale (widths (groups slot).val).ge carry
+        origins (origin c) (idx c) N (θ c) anchor atCell nearAnchor win ownerPrice
 
 #print axioms RegisteredRadialData.renewed_hermite_grid
 
