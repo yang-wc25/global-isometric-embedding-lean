@@ -69,7 +69,7 @@ theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) [∀i,Me
         (Finset.prod_le_prod' (s:=Finset.univ) (fun i _=>floor i))
     calc
       _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) :=
-        mul_le_mul_of_nonneg_right counted (zero_le _)
+        mul_le_mul_of_nonneg_right counted zero_le
       _ = ((∏i,μ i (U i)) • (Measure.pi law).map read) A := by
         rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply hread ha]
       _ = ((Measure.pi μ).restrict (Set.univ.pi U)) A := congrArg (fun ν:Measure ((i:I)→X i)=>ν A) eqn
@@ -97,8 +97,11 @@ theorem joint_sampled_section_bound {Key:Type*} [Fintype Key]
   have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=by
     have sameFintype : (Subtype.fintype fun x : Key => x ∈ S) =
         (Finset.Subtype.fintype S) := Subsingleton.elim _ _
-    simpa only [e,inner,outer,sameFintype] using
-      measurePreserving_piEquivPiSubtypeProd law (·∈S)
+    have transport := congrArg (fun ft : Fintype ↥S =>
+      MeasurePreserving e (Measure.pi law)
+        ((@Measure.pi ↥S (fun i => X i.val) ft
+          (fun i => inferInstance) (fun i => law i.val)).prod outer)) sameFintype
+    exact transport.mp (measurePreserving_piEquivPiSubtypeProd law (·∈S))
   have pair:(Measure.pi law) bad=(inner.prod outer) event:=by
     rw [←map.map_eq,Measure.map_apply e.measurable eventMeas]
     congr 1
@@ -155,7 +158,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
     by_cases hj:j∈S <;> simp [read,eU,e,MeasurableEquiv.piEquivPiSubtypeProd,Equiv.piEquivPiSubtypeProd,hj]
   change (Measure.pi (fun i:↥S=>law i.val)).real ((fun x=>read (eU.symm (x,y))) ⁻¹' B)≤_
   rw [rule]
-  simpa only [NNReal.coe_div,NNReal.coe_pow,Fintype.card_coe] using
+  simpa only [law,test,Set.preimage_setOf_eq,NNReal.coe_div,NNReal.coe_pow,Fintype.card_coe] using
     fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
 
 #print axioms raw_stratum_product_measure

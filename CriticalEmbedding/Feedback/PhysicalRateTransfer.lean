@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.Smoothing.FixedMomentParameterOrder
 import CriticalEmbedding.Feedback.PhysicalMaterialGrades
+import CriticalEmbedding.Feedback.StencilOrder
 
 /-! # The original orders under the actual late physical prices
 
@@ -135,6 +136,7 @@ theorem physical_rate_orders (atlas : BufferedScalarAtlas Idx n M) (win : MixedP
     par = original ∧ (stencil_order par positive).choose = moment ∧
     selectedMaterialGrade request par N moment degree = grade ∧
     selectedMaterialOrder request par N moment degree old = material ∧
+    selectedMaterialOrder request par N moment degree old + 1 = material + 1 ∧
     0 < moment ∧ blockExponent stage/640 ≤ stepExponent par levels * (moment:ℝ) ∧
     ∃ limit : Pos,
       (limit:ℝ) = pricedGridAmplitudeCap (κ:=κ) (q:=q) tensor dual basis
@@ -160,7 +162,7 @@ theorem physical_rate_orders (atlas : BufferedScalarAtlas Idx n M) (win : MixedP
     exact chosen.2
   have gate := pricedGridAmplitudeCap_spec (κ:=κ) (q:=q) tensor dual basis
     atlas win stage m rates cost fraction
-  exact ⟨same,choice,grades,orders,chosen.1,paid,
+  exact ⟨same,choice,grades,orders,congrArg (fun j : ℕ => j+1) orders,chosen.1,paid,
     ⟨_,gate.1⟩,rfl,gate.2.1,gate.2.2.1,gate.2.2.2⟩
 
 #print axioms physical_paid_book
