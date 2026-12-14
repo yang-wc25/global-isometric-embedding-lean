@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
+import CriticalEmbedding.Coefficients.NativePhysicalRowRank
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
 import CriticalEmbedding.Endpoint.FixedMomentPrimary
 import CriticalEmbedding.Endpoint.MeanModeAssembly
@@ -14348,6 +14349,60 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_scale (hr:0<r)
   obtain ⟨γ,hγ,lower⟩:=paid strength₁ hs
   exact ⟨δ₁,hδ,cap,M₀,hM,γ,hγ,lower,jets⟩
 
+include book in
+/-- The original paid physical cells force every row in their closed tube
+onto. All later finite derivative prices are bought on that same tube,
+including every orthogonal output action and every later row order. -/
+theorem OriginalTerminalTemplates.full_mean_reader_prices_on_paid_tube
+    (hr:0<r) (positive:∀ w:Vg,w≠0→0<met w w)
+    (cp:∀ i,ContinuousOn (value₁ i) (pencilShellAt i)) :
+    ∀ J:ℕ,∃ price>0,∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody atlas chart i) qFrame met J r price := by
+  classical
+  let I := Σ i:«ι»,book.rooms i true
+  let orbit (a:I) : Set (Vg→L[ℝ]ObsOut) :=
+    outputOrbitShape (a.2.val.shape (value₁ a.1)) ''
+      (a.2.val.core ×ˢ orthogonalOutputActions ObsOut)
+  let K := ⋃ a:I,orbit a
+  have compactOrbit (a:I) : IsCompact (orbit a) := by
+    have co : ContinuousOn (a.2.val.shape (value₁ a.1)) a.2.val.core :=
+      a.2.val.continuousCarrier.clm_comp ((cp a.1).mono a.2.val.subset)
+    have coc : ContinuousOn (outputOrbitShape (a.2.val.shape (value₁ a.1)))
+        (a.2.val.core ×ˢ orthogonalOutputActions ObsOut) :=
+      continuous_snd.continuousOn.clm_comp
+        (co.comp continuous_fst.continuousOn (fun p hp=>hp.1))
+    exact (a.2.val.compact.prod (isCompact_orthogonalOutputActions (N:=ObsOut))).image_of_continuousOn coc
+  have compactRows : IsCompact K := isCompact_iUnion compactOrbit
+  have fullNear : ∀ C∈K,∀ F:Vg→L[ℝ]ObsOut,‖F-C‖≤r → Surjective F := by
+    intro C hC F close
+    obtain ⟨a,ha⟩ := mem_iUnion.mp hC
+    rcases ha with ⟨⟨w,Q⟩,⟨hw,hQ⟩,rfl⟩
+    let T := book.template a.1 true a.2
+    let z : a.2.val.core ×ˢ orthogonalOutputActions ObsOut := ⟨(w,Q),hw,hQ⟩
+    obtain ⟨k,hk⟩ := T.cover z
+    have works := (T.haar_box k z hk z.val (by simpa only [dist_self] using hr.le)
+      F close (outputOrbitJet (a.2.val.jet (jet₁ a.1)) z.val)
+      (by simpa only [sub_self,norm_zero] using hr.le) w.2
+      (by change ‖w.2-w.2‖≤r; simpa only [sub_self,norm_zero] using hr.le) 1
+      (by change |(1:ℝ)-1|≤r; simpa only [sub_self,abs_zero] using hr.le)).1
+    obtain ⟨guard,_,_,_,_,_,_,_,_,_,_,onGuard,_,_⟩ := works
+    exact ((onGuard _ guard).1).surjective
+  intro J
+  obtain ⟨price,hprice,paid⟩ :=
+    compact_full_metric_and_mean_jets_on_paid_tube K compactRows r hr fullNear met positive J
+  refine ⟨price,hprice,?_⟩
+  intro i w hw x late frame nominal F close
+  obtain ⟨room,member,hit⟩ := book.cover i true w hw
+  obtain ⟨Q,hQ,same,_⟩ := room.late_pair (value₁ i) (jet₁ i) w hit late frame
+  have registered : nominal∈K := by
+    apply mem_iUnion.mpr
+    refine ⟨⟨i,⟨room,member⟩⟩,⟨(w,Q),⟨hit,hQ⟩,?_⟩⟩
+    exact same
+  exact paid nominal registered F close
+
+#print axioms OriginalTerminalTemplates.full_mean_reader_prices_on_paid_tube
+
 end IndexedHaarPrices
 
 section TraceHaarRoom
@@ -20149,48 +20204,51 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
       ∃ M₀>0,(∀ strength₁:ℝ,0<strength₁ → ∃ physical>0,∃ γ>0,
         A.CoordinateMargin physical γ ∧ book.AngularHaarBounds δ₁ strength₁ framePrice M₀ physical) ∧
         (∀ J:ℕ,∃ M₁>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J M₁) ∧
-        ∃ λ>0,∃ gaussianValue>0,book.GaussianBounds δ₁ framePrice λ gaussianValue ∧
+        ∃ «λ»>0,∃ gaussianValue>0,book.GaussianBounds δ₁ framePrice «λ» gaussianValue ∧
           ∀ J,∃ cost>0,book.GaussianJets δ₁ framePrice J cost := by
   classical
   have cut (i:«ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
     simpa only [←charts i] using atlas.supportCutoff i
-  have data (i:«ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old regular order rawRadius κ jets total geometry
-    rawPos hk chart (originalCutoffBody atlas chart)
-    (fun l=>originalCutoffBody_compact atlas chart l (cut l))
-    (fun l=>originalCutoffBody_source atlas chart l (cut l)) menus i geom smooth hf hd hsf hds solved
-    names met positive eb
+  let shape (i:«ι») := fun w:HeldChartMark Model (n/20) × Vg =>
+    nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1) B spray q
+      (fun h x=>(fields.2.1 h x).2) (chart i) j₀ w.1
+  let jet (i:«ι») := fun w:HeldChartMark Model (n/20) × Vg =>
+    nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1) B spray q
+      (fun h x=>(fields.2.1 h x).2) (chart i) j₀ w.1
+  have continuousFields (i:«ι») : ContinuousOn (shape i) (pencilShellAt i) ∧
+      ContinuousOn (jet i) (pencilShellAt i) := by
+    have hit := nominalUnitChartCore_in_target basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody_source atlas chart i (cut i))
+    have dif := nominalPacket_smooth basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀
+      smooth hf hd hsf hds solved
+    exact ⟨dif.1.continuousOn.comp continuous_fst.continuousOn (fun w hw=>⟨hit w hw,mem_univ _⟩),
+      dif.2.continuousOn.comp continuous_fst.continuousOn (fun w hw=>⟨hit w hw,mem_univ _⟩)⟩
   obtain ⟨δ₀,hδ₀,small,M₀,hM₀,floorAt,jetsPaid⟩ :=
-    book.whole_haar_bounds_before_strength hr positive (fun i=>(data i).2.2.1)
-      (fun i=>(data i).2.2.2.1) haar compact mass framePrice
-  obtain ⟨δG,hG,_,λ,hλ,gaussianValue,hValue,gaussianBounds,gaussianJets⟩:=
-    book.whole_gaussian_prices_before_scale hr positive (fun i=>(data i).2.2.1)
-      (fun i=>(data i).2.2.2.1) compact framePrice
-  obtain ⟨δu,hu,_,uniform⟩:=book.whole_uniform_angular_haar_jets hr positive (fun i=>(data i).2.2.1)
-    (fun i=>(data i).2.2.2.1) haar compact framePrice
+    book.whole_haar_bounds_before_strength hr positive (fun i=>(continuousFields i).1)
+      (fun i=>(continuousFields i).2) haar compact mass framePrice
+  obtain ⟨δG,hG,_,«λ»,«hλ»,gaussianValue,hValue,gaussianBounds,gaussianJets⟩:=
+    book.whole_gaussian_prices_before_scale hr positive (fun i=>(continuousFields i).1)
+      (fun i=>(continuousFields i).2) compact framePrice
+  obtain ⟨δu,hu,_,uniform⟩:=book.whole_uniform_angular_haar_jets hr positive (fun i=>(continuousFields i).1)
+    (fun i=>(continuousFields i).2) haar compact framePrice
   let target:=min δ₀ (min δu δG)
-  obtain ⟨d₁,hd₁,«near»,reader⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old href regular order rawRadius κ jets total geometry
-    rawPos hk chart (originalCutoffBody atlas chart) (fun i=>originalCutoffBody_compact atlas chart i (cut i))
-    (fun i=>originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
-    names met positive eb target (lt_min hδ₀ (lt_min hu hG))
-  have haarNear:d₁≤δ₀:=«near».trans (min_le_left _ _)
-  have spaceNear:d₁≤δu:=«near».trans ((min_le_right _ _).trans (min_le_left _ _))
-  have gaussianNear:d₁≤δG:=«near».trans ((min_le_right _ _).trans (min_le_right _ _))
+  let d₁:=target
+  have hd₁:0<d₁:=lt_min hδ₀ (lt_min hu hG)
+  have haarNear:d₁≤δ₀:=min_le_left _ _
+  have spaceNear:d₁≤δu:=(min_le_right _ _).trans (min_le_left _ _)
+  have gaussianNear:d₁≤δG:=(min_le_right _ _).trans (min_le_right _ _)
+  have reader := book.full_mean_reader_prices_on_paid_tube hr positive
+    (fun i=>(continuousFields i).1)
   obtain ⟨A⟩ := book.has_anchors d₁ hd₁ (haarNear.trans small)
-  refine ⟨d₁,hd₁,haarNear.trans small,A,?_,M₀,hM₀,?_,?_,λ,hλ,gaussianValue,hValue,
+  refine ⟨d₁,hd₁,haarNear.trans small,A,?_,M₀,hM₀,?_,?_,«λ»,«hλ»,gaussianValue,hValue,
     book.whole_column_restrict gaussianNear gaussianBounds,?_⟩
   · intro order₁
     obtain ⟨K,hK,paidReader⟩ := reader order₁
     refine ⟨K,hK,?_⟩
     intro δread limit i w hw x labels frame nominal F close
-    exact paidReader i w hw labels frame F (close.trans limit)
+    exact paidReader i w hw labels frame F (close.trans (limit.trans (haarNear.trans small)))
   · intro strength₁ hs
     obtain ⟨physical,hphysical,paid⟩:=floorAt strength₁ hs
     obtain ⟨γ,hγ,coordinate⟩:=A.coordinate_margin charts physical hphysical
