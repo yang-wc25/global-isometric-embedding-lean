@@ -111,8 +111,8 @@ theorem ChargedSamplingPrice.owner_terminal_window {Test : Type*} [Fintype Test]
   intro x hx
   have flight := owner_flight_bound P charge hp entry x hx
   refine ⟨flight,?_⟩
-  intro z c p near reach
-  have atCenter := Metric.mem_closedBall.mp near
+  intro z c p atLattice reach
+  have atCenter := Metric.mem_closedBall.mp atLattice
   have movement : dist p c ≤ w := by rw [dist_eq_norm]; exact reach.trans flight
   have cover : ball p radius ⊆ closedBall z (7*w) := by
     intro y hy
