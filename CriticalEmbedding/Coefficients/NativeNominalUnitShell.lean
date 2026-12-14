@@ -167,12 +167,12 @@ private theorem compact_phase_incidence {Y A M₀ V Φ₀ P U W : Type*}
     IsCompact {z₁ : (U × V × ℝ) × W | ∃ y : Y, y∈units ∧ parameterAt y=p ∧ foot y∈core ∧
       ∃ (a : V) (t : ℝ),a∈box ∧ t∈Icc (-Real.pi) Real.pi ∧
         angles a=angle y ∧ pulse (foot y,t)=phase y ∧ ((coord (foot y),a,t),stress y)=z₁} := by
-  let D := (units ∩ parameterAt ⁻¹' {p}) ×ˢ (box ×ˢ Icc (-Real.pi) Real.pi)
+  let phaseBox := (units ∩ parameterAt ⁻¹' {p}) ×ˢ (box ×ˢ Icc (-Real.pi) Real.pi)
   let F : Y×V×ℝ → M₀ := fun w => foot w.1
-  let H := ((D ∩ F ⁻¹' core) ∩ {w | angles w.2.1 = angle w.1}) ∩
+  let H := ((phaseBox ∩ F ⁻¹' core) ∩ {w | angles w.2.1 = angle w.1}) ∩
     {w : Y×V×ℝ | pulse (F w,w.2.2)=phase w.1}
   have cF : Continuous F := cf.comp continuous_fst
-  have cD : IsCompact D := paid.prod (cb.prod isCompact_Icc)
+  have cD : IsCompact phaseBox := paid.prod (cb.prod isCompact_Icc)
   have cH : IsCompact H :=
     ((cD.inter_right (kc.isClosed.preimage cF)).inter_right
       (isClosed_eq (cangles.comp continuous_snd.fst) (ca.comp continuous_fst))).inter_right
