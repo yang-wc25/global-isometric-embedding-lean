@@ -52,7 +52,8 @@ theorem receiverGate_germ (j : ℕ) {z : CriticalEmbedding.E n}
     receiverGate e u c b j =ᶠ[𝓝 z]
       fun y ↦ receiverBump n j (GaussianPrimary.offset c b (e (u.symm y))) := by
   filter_upwards [(u.isOpen_inter_preimage_symm e.open_source).mem_nhds hz] with y hy
-  exact Set.indicator_of_mem hy _
+  exact Set.indicator_of_mem hy
+    (fun v ↦ receiverBump n j (GaussianPrimary.offset c b (e (u.symm v))))
 
 private theorem receiverGate_norm {z : CriticalEmbedding.E n} {r : ℝ} :
     ‖GaussianPrimary.offset c b z‖ ≤ r ↔ z ∈ closedBall c (r*(b:ℝ)) := by
@@ -90,7 +91,7 @@ theorem receiverGate_geometry
     change receiverGate e u c b j z ≠ 0 at hz
     have live : z ∈ O := by
       by_contra out
-      exact hz (Set.indicator_of_notMem out _)
+      exact hz (Set.indicator_of_notMem out (fun v ↦ receiverBump n j (row v)))
     have active : receiverBump n j (row z) ≠ 0 :=
       fun gone ↦ hz ((receiverGate_germ e u c b j live).eq_of_nhds.trans gone)
     have raw := subset_tsupport (receiverBump n j : CriticalEmbedding.E n → ℝ) active
