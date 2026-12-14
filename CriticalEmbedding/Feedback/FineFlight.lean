@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.GaussianDraw
 import CriticalEmbedding.Feedback.FineSlowJets
 
 noncomputable section
@@ -219,71 +220,6 @@ open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
 open CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 open Metric Filter
 set_option maxHeartbeats 32000000
-
-/-- Read the leading coefficient at the width of the actual draw.
-The two complementary covectors retain their relative signs. -/
-def RegisteredFineDraw (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (ξ : StrongDual ℝ X) (c : X) (w : Pos) (χ : X → ℝ)
-    (β : Fin 2 → StrongDual ℝ X) (A : SchwartzMap X ℂ)
-    (a b : SchwartzMap X (StrongDual ℝ X)) : Prop :=
-  let d₀ := registeredPrimaryWidth w
-  let φ := fun _ : Unit => fun u => ξ (u-c)
-  let wave := fun _ : Unit => (d₀:ℝ)^2
-  let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
-  let cov := ordinaryReturnCovectors c d₀ β carrier A 0 a b
-  let sharp := (InnerProductSpace.toDual ℝ X).symm
-  m.frequency = ξ ∧ ∀ ρ : ℝ,
-    let re := registeredGroundCarrier m χ ρ w c false
-    let im := registeredGroundCarrier m χ ρ w c true
-    re c = (w:ℝ)^2 ∧ im c = 0 ∧ fderiv ℝ re c = 0 ∧ fderiv ℝ im c = ξ ∧
-    ∀ x : X,
-      let y := GaussianPrimary.offset c d₀ x
-      let g := χ (ρ • GaussianPrimary.offset c w x)
-      let r := (carrier x).re • a y - (carrier x).im • b y
-      let s := (carrier x).re • b y + (carrier x).im • a y
-      (g:ℂ)*(Complex.I*(2/((d₀:ℝ):ℂ)) * (carrier x * A y)) =
-        (re x:ℂ) + Complex.I*(im x:ℂ) ∧
-      g • (cov x).1 = (w:ℝ)^2 • (im x • sharp (β 0) + re x • sharp (β 1)) +
-        (d₀:ℝ)^2 • (g • sharp r) ∧
-      g • (cov x).2 = (w:ℝ)^2 • (-(re x • sharp (β 0)) + im x • sharp (β 1)) +
-        (d₀:ℝ)^2 • (g • sharp s)
-
-#print axioms RegisteredFineDraw
-
-theorem registered_fine_draw (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (ξ : StrongDual ℝ X) (c : X) (w : Pos) (χ : X → ℝ)
-    (smooth : ContDiff ℝ ∞ χ) (unit : ∀ x : X, ‖x‖ < 1 → χ x = 1)
-    (β : Fin 2 → StrongDual ℝ X) (A : SchwartzMap X ℂ)
-    (a b : SchwartzMap X (StrongDual ℝ X))
-    (freq : m.frequency = ξ)
-    (lead : ∀ y, A y = registeredPrimaryScale (registeredPrimaryWidth w) *
-      (physicalSchwartzChirp 2 0 m.chirp y * (Real.exp (-m.damping y y) : ℂ))) :
-    RegisteredFineDraw m ξ c w χ β A a b := by
-  subst ξ
-  unfold RegisteredFineDraw
-  intro d₀ φ wave carrier cov sharp
-  refine ⟨rfl,?_⟩
-  intro ρ re im
-  obtain ⟨_,_,rc,ic,dr,di⟩ := registered_ground_carrier m χ smooth unit ρ w c
-  refine ⟨rc,ic,dr,di,?_⟩
-  intro x y g r s
-  let R := registeredGroundCarrier m (fun _ => 1) 1 w c false x
-  let T := registeredGroundCarrier m (fun _ => 1) 1 w c true x
-  have real : re x = g*R := by simp only [re,g,R,registeredGroundCarrier,mul_one]; ring
-  have imag : im x = g*T := by simp only [im,g,T,registeredGroundCarrier,mul_one]; ring
-  have ph := (registered_primary_frequency m w c x A (lead y)).2
-  obtain ⟨first,second⟩ := registered_primary_covectors m w c x β A a b (lead y)
-  rw [real,imag]
-  refine ⟨?_,?_,?_⟩
-  · rw [ph,Complex.ofReal_mul,Complex.ofReal_mul]
-    change (g:ℂ)*((R:ℂ)+Complex.I*(T:ℂ)) = _
-    ring
-  · rw [first,smul_add,smul_comm g ((w:ℝ)^2),smul_comm g ((d₀:ℝ)^2),smul_add g,
-      smul_smul g,smul_smul g]
-  · rw [second,smul_add,smul_comm g ((w:ℝ)^2),smul_comm g ((d₀:ℝ)^2),smul_add g,
-      smul_neg,smul_smul g,smul_smul g]
-
-#print axioms registered_fine_draw
 
 /-- Both signs use the same old grid cell. The open ball is essential
 for a compact cutoff supported strictly inside it. -/

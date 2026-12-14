@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
 import CriticalEmbedding.Feedback.ActualHermiteSymbols
@@ -214,51 +215,6 @@ theorem registered_center_drift (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (o 
     rw [slow.2,sub_eq_add_neg]
 
 #print axioms registered_center_drift
-
-/-- Operator size of the actual Christoffel term at the centre. -/
-def registeredCenterConnectionPrice (G : X → Y) (c : X) : ℝ :=
-  let A := fderiv ℝ G c
-  ‖(A.adjoint.comp A).inverse.comp A.adjoint‖ * ‖fderiv ℝ (fderiv ℝ G) c‖
-
-theorem registered_center_stress_norm
-    (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y) (V : X → X) (c : X) :
-    ‖homogeneousStress j G V c‖ ≤ ‖integerFeedbackStressRead j‖ *
-      (‖fderiv ℝ V c‖ + registeredCenterConnectionPrice G c * ‖V c‖) := by
-  let A := fderiv ℝ G c
-  let P := (A.adjoint.comp A).inverse.comp A.adjoint
-  let H := fderiv ℝ (fderiv ℝ G) c
-  let D₁ := fderiv ℝ V c
-  let C := ‖D₁‖ + (‖P‖*‖H‖)*‖V c‖
-  have form : ‖packetLeviCivitaForm G V c‖ ≤ 2*C := by
-    have nn : 0 ≤ C := by unfold C; positivity
-    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-    intro u
-    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-    intro v
-    have first (p q : X) : ‖inner ℝ (D₁ p) q‖ ≤ ‖D₁‖*‖p‖*‖q‖ :=
-      (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right (D₁.le_opNorm p) (norm_nonneg _))
-    have hess : ‖P (H u v)‖ ≤ ‖P‖ * (‖H‖*‖u‖*‖v‖) :=
-      (P.le_opNorm _).trans (mul_le_mul_of_nonneg_left
-        (((H u).le_opNorm _).trans
-          (mul_le_mul_of_nonneg_right (H.le_opNorm u) (norm_nonneg _))) (norm_nonneg _))
-    change ‖inner ℝ (D₁ u) v + inner ℝ (D₁ v) u - 2 * inner ℝ (P (H u v)) (V c)‖ ≤ _
-    refine (norm_sub_le _ _).trans ?_
-    refine (add_le_add ((norm_add_le _ _).trans (add_le_add (first u v) (first v u)))
-      (le_refl _)).trans ?_
-    rw [norm_mul,Real.norm_of_nonneg (show (0:ℝ) ≤ 2 by norm_num)]
-    refine (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left
-      ((norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right hess (norm_nonneg _)))
-        (show (0:ℝ) ≤ 2 by norm_num))).trans_eq ?_
-    unfold C
-    ring
-  unfold homogeneousStress
-  rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
-  refine (mul_le_mul_of_nonneg_left (((integerFeedbackStressRead j).le_opNorm _).trans
-    (mul_le_mul_of_nonneg_left form (norm_nonneg _))) (by norm_num : (0:ℝ) ≤ 1/2)).trans_eq ?_
-  change 1/2 * (‖integerFeedbackStressRead j‖ * (2*C)) = ‖integerFeedbackStressRead j‖ * C
-  ring
-
-#print axioms registered_center_stress_norm
 
 private theorem registered_center_tail_deriv
     (c : X) (d : Pos) (ξ : StrongDual ℝ X)

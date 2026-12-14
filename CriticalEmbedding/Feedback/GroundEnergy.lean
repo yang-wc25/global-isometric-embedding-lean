@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.GroundCarrier
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Endpoint.NativeOriginalCubature
 
@@ -387,76 +388,6 @@ theorem OriginalSpatialSiteRoom.registered_ground_motion
     (mul_le_mul_of_nonneg_left measured (mul_nonneg (abs_nonneg _) (norm_nonneg _)))
 
 #print axioms OriginalSpatialSiteRoom.registered_ground_motion
-
-/-- Native phase and damping are kept together.  Only the coefficient
-multiplying the sine will be transported. -/
-def registeredGroundCarrier (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (χ : X → ℝ) (ρ : ℝ) (d : {s : ℝ // 0<s}) (z : X) (sine : Bool) (x : X) : ℝ :=
-  let y := GaussianPrimary.offset z d x
-  let t := m.frequency (x-z)/(d:ℝ)^2 + m.chirp y y/2
-  ((d:ℝ)^2 * χ (ρ • y) * Real.exp (-(m.damping y y)/2)) *
-    (if sine then Real.sin t else Real.cos t)
-
-set_option maxHeartbeats 2500000 in
-theorem registered_ground_carrier (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (χ : X → ℝ) (smooth : ContDiff ℝ ∞ χ) (unit : ∀ x : X, ‖x‖ < 1 → χ x = 1)
-    (ρ : ℝ) (d : {s : ℝ // 0<s}) (z : X) :
-    let c := registeredGroundCarrier m χ ρ d z false
-    let s := registeredGroundCarrier m χ ρ d z true
-    ContDiff ℝ ∞ c ∧ ContDiff ℝ ∞ s ∧ c z = (d:ℝ)^2 ∧ s z = 0 ∧
-      fderiv ℝ c z = 0 ∧ fderiv ℝ s z = m.frequency := by
-  intro c s
-  let y := GaussianPrimary.offset z d
-  let g := fun x => χ (ρ • y x)
-  let q := fun (B : X →L[ℝ] StrongDual ℝ X) (x : X) => B (y x) (y x)
-  let a := fun x => (d:ℝ)^2 * g x * Real.exp (-(q m.damping x)/2)
-  let t := fun x => m.frequency (x-z)/(d:ℝ)^2 + q m.chirp x/2
-  have sy : ContDiff ℝ ∞ y := (contDiff_id.sub contDiff_const).const_smul _
-  have sg : ContDiff ℝ ∞ g := smooth.comp (sy.const_smul ρ)
-  have sq (B : X →L[ℝ] StrongDual ℝ X) : ContDiff ℝ ∞ (q B) :=
-    (B.contDiff.comp sy).clm_apply sy
-  have sa : ContDiff ℝ ∞ a :=
-    (contDiff_const.mul sg).mul (((sq m.damping).neg.div_const 2).exp)
-  have st : ContDiff ℝ ∞ t :=
-    ((m.frequency.contDiff.comp (contDiff_id.sub contDiff_const)).div_const _).add
-      ((sq m.chirp).div_const 2)
-  have yz : y z = 0 := by simp [y,GaussianPrimary.offset]
-  have eq : g =ᶠ[𝓝 z] (fun _ => 1) := by
-    have small : ∀ᶠ x in 𝓝 z, ‖ρ • y x‖ < 1 :=
-      (sy.continuous.const_smul ρ).norm.continuousAt.eventually
-        (gt_mem_nhds (by simp [yz] : ‖ρ • y z‖ < 1))
-    filter_upwards [small] with x hx using unit _ hx
-  have dg : HasFDerivAt g (0 : StrongDual ℝ X) z :=
-    (hasFDerivAt_const (1:ℝ) z).congr_of_eventuallyEq eq
-  have dq (B : X →L[ℝ] StrongDual ℝ X) : HasFDerivAt (q B) (0 : StrongDual ℝ X) z := by
-    have deriv := (sq B).differentiable (by simp) z
-    suffices h : fderiv ℝ (q B) z = 0 by exact h ▸ deriv.hasFDerivAt
-    ext u
-    unfold q
-    rw [fderiv_clm_apply ((B.contDiff.comp sy).differentiable (by simp) z)
-      (sy.differentiable (by simp) z)]
-    simp [yz]
-  have da : HasFDerivAt a (0 : StrongDual ℝ X) z := by
-    unfold a
-    simp only [div_eq_inv_mul]
-    simpa using (dg.const_mul ((d:ℝ)^2)).mul ((dq m.damping).neg.const_mul (2:ℝ)⁻¹).exp
-  have dt : HasFDerivAt t (((d:ℝ)^2)⁻¹ • m.frequency) z := by
-    unfold t
-    simp only [div_eq_inv_mul]
-    simpa [Function.comp_def] using
-      ((m.frequency.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_mul
-        ((d:ℝ)^2)⁻¹).add ((dq m.chirp).const_mul (2:ℝ)⁻¹)
-  have az : a z = (d:ℝ)^2 := by simp [a,eq.eq_of_nhds,q,yz]
-  have tz : t z = 0 := by simp [t,q,yz]
-  change ContDiff ℝ ∞ (fun x => a x * Real.cos (t x)) ∧
-    ContDiff ℝ ∞ (fun x => a x * Real.sin (t x)) ∧ a z * Real.cos (t z) = _ ∧
-    a z * Real.sin (t z) = _ ∧ fderiv ℝ (fun x => a x * Real.cos (t x)) z = _ ∧
-      fderiv ℝ (fun x => a x * Real.sin (t x)) z = _
-  refine ⟨sa.mul st.cos,sa.mul st.sin,by simp [az,tz],by simp [tz],?_,?_⟩
-  · rw [(da.mul dt.cos).fderiv]
-    simp [tz]
-  · rw [(da.mul dt.sin).fderiv]
-    simp [tz,az,smul_smul,pow_ne_zero 2 d.property.ne']
 
 /-- Moving the sine column at half its tangent speed preserves *both*
 central velocities. -/
