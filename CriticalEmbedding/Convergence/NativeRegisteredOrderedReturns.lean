@@ -431,6 +431,8 @@ theorem registered_room_palettes_from_wide
     intro a
     obtain ⟨c,letters,placed⟩ := carried a
     refine ⟨c,letters,placed.trans ?_⟩
+    change nativeHarmonicWindow site o mesh (chart c) (index c) ⊆
+      registeredWideWindow site o mesh (chart c) (index c)
     unfold nativeHarmonicWindow
     split
     · unfold nativeHarmonicBall registeredWideWindow
@@ -438,6 +440,14 @@ theorem registered_room_palettes_from_wide
     · exact Set.empty_subset _
   intro W₂ W₃ t two three second third
   exact large W₂ W₃ t two three (fun h ↦ extend W₂ _ (second h)) (fun h ↦ extend W₃ _ (third h))
+
+private theorem registered_carry_eq
+    {W : MixedPhysicalWeight κ n M} {window : Cut → Set M} {P Q : Cut → Finset κ}
+    (held : W.carriedByRooms window P) (same : ∀ c, P c = Q c) :
+    W.carriedByRooms window Q := by
+  intro a
+  obtain ⟨c,letters,placed⟩ := held a
+  exact ⟨c,letters.trans (same c).le,placed⟩
 
 private theorem registered_room_return (material : Bool)
     (maskOn : ∀ c, (part c : M → ℝ) =
@@ -499,14 +509,50 @@ private theorem registered_room_return (material : Bool)
       (by rw [exactGap]; exact gap.property) (by rw [exactGap]; exact tiny)
       placed nonzero packet owner prepaid ownerJets
   refine ⟨data,fields,order,?_,native,solve,windows⟩
-  intro a
-  obtain ⟨c,labels,support⟩ := carried a
-  refine ⟨c,?_,support⟩
-  rw [← palette c]
-  exact labels
+  exact registered_carry_eq carried palette
 
 local notation:max "meanAt" V₂:arg V₃:arg k:arg =>
   MaterialGridMeanData (q:=q) j β basis site phase wave r m chosenRaw cost U V₂ V₃ k
+
+-- Give the fourth return its own context. Its grid and mean still use
+-- the two weights built by the previous returns.
+private abbrev registered_last_return (material : Bool)
+    (bound : Fin 3 → ℝ≥0) (gap : Fin 3 → {t : ℝ // 0 < t})
+    (W₂ W₃ : MixedPhysicalWeight κ n M)
+    (h₂ : W₂.hasLetterOrder 2) (h₃ : W₃.hasLetterOrder 3) : Prop :=
+    let G₄ := fourthPriceGrid (live) U W₂ W₃ cover h₂ h₃ chart part inside
+    ∀ last : meanAt W₂ W₃ 2,
+    measuredAt material G₄ last (bound 2) 0 (gap 2) →
+    ∃ (data₄ : QuarticComponentData n «ι» G₄.count) (modes₄ : Fin G₄.count → QuarticModeField n M),
+    let W₄ : MixedPhysicalWeight κ n M := outAt G₄ last data₄ modes₄
+    W₄.hasLetterOrder 4 ∧ Nonempty (W₄.Native site.chart site.obs (grade₀ 2+2) site.δ) ∧
+    solution₀ 2 U W₂ W₃ W₄
+
+private abbrev registered_return_chain (material : Bool)
+    (bound : Fin 3 → ℝ≥0) (owner : Fin 2 → ℝ≥0) (gap : Fin 3 → {t : ℝ // 0 < t})
+    (first : meanAt U U 0) : Prop :=
+    let G₂ := secondPriceGrid (live) U cover chart part inside
+    measuredAt material G₂ first (bound 0) (owner 0) (gap 0) →
+    ∃ (data₂ : QuarticComponentData n «ι» G₂.count) (modes₂ : Fin G₂.count → QuarticModeField n M),
+    let W₂ : MixedPhysicalWeight κ n M := outAt G₂ first data₂ modes₂
+    ∃ h₂ : W₂.hasLetterOrder 2,
+    W₂.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t)) ∧
+    Nonempty (W₂.Native site.chart site.obs (grade₀ 0+2) site.δ) ∧
+    solution₀ 0 U U U W₂ ∧
+    (∀ k : Fin 3, 0 < k → windowAt W₂ 1 k) ∧
+    ∃ next : meanAt W₂ U 1,
+      next.count = 0 ∧ (∀ b z, next.value b z = 0) ∧ (∀ b z k, next.error b z k = 0) ∧
+    let G₃ := thirdPriceGrid (live) U W₂ cover h₂ chart part inside
+    measuredAt material G₃ next (bound 1) (owner 1) (gap 1) →
+    ∃ (data₃ : QuarticComponentData n «ι» G₃.count) (modes₃ : Fin G₃.count → QuarticModeField n M),
+    let W₃ : MixedPhysicalWeight κ n M := outAt G₃ next data₃ modes₃
+    ∃ h₃ : W₃.hasLetterOrder 3,
+    W₃.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t) ∪ W₂.occupiedLetters (masks t)) ∧
+    Nonempty (W₃.Native site.chart site.obs (grade₀ 1+2) site.δ) ∧
+    solution₀ 1 U W₂ U W₃ ∧
+    windowAt W₃ 2 2 ∧
+    registered_last_return (q:=q) j β basis site phase wave r m cost inverse kernel
+      o mesh index cover chart part inside material bound gap W₂ W₃ h₂ h₃
 
 /-- The primary and first two observations are not reselected. Each new
 local measurement obligation is made only on the actual predecessor.
@@ -537,33 +583,9 @@ theorem registered_ordered_chain_by_rooms (material : Bool)
       site.amplitude ≤ registeredHarmonicCap «ι» n cost.primaryCount ((ownerPrice material)*owner l) (par₀).η)
     (zero : U.weight.mean = 0)
     (first : meanAt U U 0) :
-    let G₂ := secondPriceGrid (live) U cover chart part inside
-    measuredAt material G₂ first (bound 0) (owner 0) (gap 0) →
-    ∃ (data₂ : QuarticComponentData n «ι» G₂.count) (modes₂ : Fin G₂.count → QuarticModeField n M),
-    let W₂ := outAt G₂ first data₂ modes₂
-    ∃ h₂ : W₂.hasLetterOrder 2,
-    W₂.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t)) ∧
-    Nonempty (W₂.Native site.chart site.obs (grade₀ 0+2) site.δ) ∧
-    solution₀ 0 U U U W₂ ∧
-    (∀ k : Fin 3, 0 < k → windowAt W₂ 1 k) ∧
-    ∃ next : meanAt W₂ U 1,
-      next.count = 0 ∧ (∀ b z, next.value b z = 0) ∧ (∀ b z k, next.error b z k = 0) ∧
-    let G₃ := thirdPriceGrid (live) U W₂ cover h₂ chart part inside
-    measuredAt material G₃ next (bound 1) (owner 1) (gap 1) →
-    ∃ (data₃ : QuarticComponentData n «ι» G₃.count) (modes₃ : Fin G₃.count → QuarticModeField n M),
-    let W₃ := outAt G₃ next data₃ modes₃
-    ∃ h₃ : W₃.hasLetterOrder 3,
-    W₃.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t) ∪ W₂.occupiedLetters (masks t)) ∧
-    Nonempty (W₃.Native site.chart site.obs (grade₀ 1+2) site.δ) ∧
-    solution₀ 1 U W₂ U W₃ ∧
-    windowAt W₃ 2 2 ∧
-    let G₄ := fourthPriceGrid (live) U W₂ W₃ cover h₂ h₃ chart part inside
-    ∀ last : meanAt W₂ W₃ 2,
-    measuredAt material G₄ last (bound 2) 0 (gap 2) →
-    ∃ (data₄ : QuarticComponentData n «ι» G₄.count) (modes₄ : Fin G₄.count → QuarticModeField n M),
-    let W₄ := outAt G₄ last data₄ modes₄
-    W₄.hasLetterOrder 4 ∧ Nonempty (W₄.Native site.chart site.obs (grade₀ 2+2) site.δ) ∧
-    solution₀ 2 U W₂ W₃ W₄ := by
+    registered_return_chain (q:=q) j β basis site phase wave r m cost inverse kernel
+      o mesh index cover chart part inside material bound owner gap first := by
+  unfold registered_return_chain
   intro G₂ measured₂
   have paid₂ (l : Fin 2) (eq : l.castSucc = 0) :
       (first.count = 0 ∨ (cost.mean l).loss = 0) ∧ 1 ≤ (cost.mean l).coefficient ∧
@@ -579,7 +601,7 @@ theorem registered_ordered_chain_by_rooms (material : Bool)
       first (bound 0) (owner 0) (gap 0) (tiny 0) paid₂ measured₂
   let W₂ := outAt G₂ first data₂ modes₂
   have carries₂ : W₂.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t)) := by
-    simpa [occupiedFeedbackPalette] using support₂
+    exact registered_carry_eq support₂ (fun c ↦ by simp [occupiedFeedbackPalette])
   have later₂ : ∀ k : Fin 3, 0 < k → windowAt W₂ 1 k := windows₂ 0 rfl
   obtain ⟨next,noMean,amounts,errors⟩ := registered_cubic_mean (q:=q) j β basis site phase wave
     r m cost inverse G₂ first data₂ modes₂ cover zero
@@ -599,9 +621,10 @@ theorem registered_ordered_chain_by_rooms (material : Bool)
       next (bound 1) (owner 1) (gap 1) (tiny 1) paid₃ measured₃
   let W₃ := outAt G₃ next data₃ modes₃
   have carries₃ : W₃.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t) ∪ W₂.occupiedLetters (masks t)) := by
-    simpa [occupiedFeedbackPalette] using support₃
+    exact registered_carry_eq support₃ (fun c ↦ by simp [occupiedFeedbackPalette])
   have later₃ : windowAt W₃ 2 2 := windows₃ 1 rfl 2 (by decide)
   refine ⟨data₃,modes₃,h₃,carries₃,native₃,solve₃,later₃,?_⟩
+  unfold registered_last_return
   intro G₄ last measured₄
   obtain ⟨data₄,modes₄,h₄,_,native₄,solve₄,_⟩ :=
     registered_room_return (q:=q) (i:=2) (V:=W₂) (Z:=W₃) j β basis site phase wave r m cost inverse kernel
@@ -639,33 +662,8 @@ theorem registered_ordered_chain_on (material : Bool)
       site.amplitude ≤ registeredHarmonicCap «ι» n cost.primaryCount ((ownerPrice material)*owner l) (par₀).η)
     (zero : U.weight.mean = 0)
     (first : meanAt U U 0) :
-    let G₂ := secondPriceGrid (live) U cover chart part inside
-    measuredAt material G₂ first (bound 0) (owner 0) (gap 0) →
-    ∃ (data₂ : QuarticComponentData n «ι» G₂.count) (modes₂ : Fin G₂.count → QuarticModeField n M),
-    let W₂ := outAt G₂ first data₂ modes₂
-    ∃ h₂ : W₂.hasLetterOrder 2,
-    W₂.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t)) ∧
-    Nonempty (W₂.Native site.chart site.obs (grade₀ 0+2) site.δ) ∧
-    solution₀ 0 U U U W₂ ∧
-    (∀ k : Fin 3, 0 < k → windowAt W₂ 1 k) ∧
-    ∃ next : meanAt W₂ U 1,
-      next.count = 0 ∧ (∀ b z, next.value b z = 0) ∧ (∀ b z k, next.error b z k = 0) ∧
-    let G₃ := thirdPriceGrid (live) U W₂ cover h₂ chart part inside
-    measuredAt material G₃ next (bound 1) (owner 1) (gap 1) →
-    ∃ (data₃ : QuarticComponentData n «ι» G₃.count) (modes₃ : Fin G₃.count → QuarticModeField n M),
-    let W₃ := outAt G₃ next data₃ modes₃
-    ∃ h₃ : W₃.hasLetterOrder 3,
-    W₃.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t) ∪ W₂.occupiedLetters (masks t)) ∧
-    Nonempty (W₃.Native site.chart site.obs (grade₀ 1+2) site.δ) ∧
-    solution₀ 1 U W₂ U W₃ ∧
-    windowAt W₃ 2 2 ∧
-    let G₄ := fourthPriceGrid (live) U W₂ W₃ cover h₂ h₃ chart part inside
-    ∀ last : meanAt W₂ W₃ 2,
-    measuredAt material G₄ last (bound 2) 0 (gap 2) →
-    ∃ (data₄ : QuarticComponentData n «ι» G₄.count) (modes₄ : Fin G₄.count → QuarticModeField n M),
-    let W₄ := outAt G₄ last data₄ modes₄
-    W₄.hasLetterOrder 4 ∧ Nonempty (W₄.Native site.chart site.obs (grade₀ 2+2) site.δ) ∧
-    solution₀ 2 U W₂ W₃ W₄ := by
+    registered_return_chain (q:=q) j β basis site phase wave r m cost inverse kernel
+      o mesh index cover chart part inside material bound owner gap first := by
   exact registered_ordered_chain_by_rooms (q:=q) j β basis site phase wave r m cost inverse kernel
     o mesh index cover chart part inside material maskOn unique overlap carry small collar fits size
     (registered_room_palettes_from_count site phase wave o mesh index cover chart part inside occupied)
@@ -699,33 +697,8 @@ theorem registered_ordered_chain
       site.amplitude ≤ registeredHarmonicCap «ι» n cost.primaryCount (paidₕ*owner l) (par₀).η)
     (zero : U.weight.mean = 0)
     (first : meanAt U U 0) :
-    let G₂ := secondPriceGrid (live) U cover chart part inside
-    atStage G₂ first (bound 0) (owner 0) (gap 0) →
-    ∃ (data₂ : QuarticComponentData n «ι» G₂.count) (modes₂ : Fin G₂.count → QuarticModeField n M),
-    let W₂ := outAt G₂ first data₂ modes₂
-    ∃ h₂ : W₂.hasLetterOrder 2,
-    W₂.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t)) ∧
-    Nonempty (W₂.Native site.chart site.obs (grade₀ 0+2) site.δ) ∧
-    solution₀ 0 U U U W₂ ∧
-    (∀ k : Fin 3, 0 < k → windowAt W₂ 1 k) ∧
-    ∃ next : meanAt W₂ U 1,
-      next.count = 0 ∧ (∀ b z, next.value b z = 0) ∧ (∀ b z k, next.error b z k = 0) ∧
-    let G₃ := thirdPriceGrid (live) U W₂ cover h₂ chart part inside
-    atStage G₃ next (bound 1) (owner 1) (gap 1) →
-    ∃ (data₃ : QuarticComponentData n «ι» G₃.count) (modes₃ : Fin G₃.count → QuarticModeField n M),
-    let W₃ := outAt G₃ next data₃ modes₃
-    ∃ h₃ : W₃.hasLetterOrder 3,
-    W₃.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t) ∪ W₂.occupiedLetters (masks t)) ∧
-    Nonempty (W₃.Native site.chart site.obs (grade₀ 1+2) site.δ) ∧
-    solution₀ 1 U W₂ U W₃ ∧
-    windowAt W₃ 2 2 ∧
-    let G₄ := fourthPriceGrid (live) U W₂ W₃ cover h₂ h₃ chart part inside
-    ∀ last : meanAt W₂ W₃ 2,
-    atStage G₄ last (bound 2) 0 (gap 2) →
-    ∃ (data₄ : QuarticComponentData n «ι» G₄.count) (modes₄ : Fin G₄.count → QuarticModeField n M),
-    let W₄ := outAt G₄ last data₄ modes₄
-    W₄.hasLetterOrder 4 ∧ Nonempty (W₄.Native site.chart site.obs (grade₀ 2+2) site.δ) ∧
-    solution₀ 2 U W₂ W₃ W₄ := by
+    registered_return_chain (q:=q) j β basis site phase wave r m cost inverse kernel
+      o mesh index cover chart part inside false bound owner gap first := by
   exact registered_ordered_chain_on (q:=q) j β basis site phase wave r m cost inverse kernel
     o mesh index cover chart part inside false maskOn unique overlap carry small collar fits size occupied
     many loss price cap width half primary bound owner gap tiny meanFree prepaid zero first
