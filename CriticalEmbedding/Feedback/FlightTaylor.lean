@@ -188,9 +188,10 @@ theorem flight_taylor_gaussian {n : ℕ} {Z : Type} [NormedAddCommGroup Z] [Norm
     (le_add_of_nonneg_right (norm_nonneg y)) hw (mul_nonneg na (Real.exp_pos _).le)
     (mul_nonneg (pow_nonneg nr N) (mul_nonneg nb (Real.exp_pos _).le)) track base
   have scale : A*δ^(q+1)+((q:ℝ)+1)*T*ρ^N ≤ (A+((q:ℝ)+1)*T)*(δ^(q+1)+ρ^N) := by
-    rw [add_mul]
+    rw [add_mul A (((q:ℝ)+1)*T)]
     exact add_le_add (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pow_nonneg nr N)) na)
-      (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (pow_nonneg nd _)) (by positivity))
+      (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (pow_nonneg nd (q+1)))
+        (by positivity : 0 ≤ ((q:ℝ)+1)*T))
   calc
     _ ≤ _ := main
     _ = (A*δ^(q+1)+((q:ℝ)+1)*T*ρ^N)*((1+‖y‖)^(q+1)*Real.exp (-c*‖y‖^2)) := by ring
