@@ -357,6 +357,74 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_contraction_apply
   exact contract_terminal_columns coords jet e V (fun l => T (Y l)) (table ν).1 (table σ).2 i k
     (readings ν).2.2.1 (readings σ).2.2.2
 
+/-- Extract precisely the two right-kernel equations and the metric readings.
+Surjectivity comes directly from the packet onto theorem. No identification
+of the two whole kernel subtypes is needed in this step. -/
+private theorem terminal_program_transpose_rows
+    (L : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ) (sign:=sign)
+      (plane:=plane) (pivot:=originalMaterialPivot (X:=CriticalEmbedding.E n →L[ℝ] ℝ) pivot) F) (w : Z) (within : w∈L.region)
+    (hp : w.1∈P.rawSource) (group : Groups)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
+    (gonto : Surjective (Hold (Mark w))) {h r : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (j : H≃ₗ[ℝ] SymmetricSquare Model) (metric : H≃L[ℝ] StrongDual ℝ H)
+    (positive : ∀ Q : H,Q≠0 → 0<metric Q Q) (coords : Basis (Fin n) ℝ Model)
+    {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source)
+    (jet : Model→L[ℝ] H→L[ℝ] CriticalEmbedding.E h) :
+    let p := w.1.1
+    let x := w.1.2
+    let mark := μ x
+    let cot := P.cotangentReindex (At w) (P.within_support (materialRawDecode (n:=n) p,x) hp)
+    let change := cot.trans (originalChartCotangentEquiv chart)
+    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B mark names frame p
+    let shape := chartNamedShape j chart packet.toLinearMap
+    let Q := fun i => P.gaussianLeftTensor b q a ha imm p x hp (L.left group w i)
+    let angle := L.u group w
+    let rights := L.right group w
+    let e := fun k => P.gaussianNormalRead p x hp names frame angle (rights k)
+    Surjective shape ∧ ∀ k, mixedStressPencil j shape (change angle) (change (rights k)) = 0 ∧
+      metricRowCoefficient metric shape (mixedStressCovector j (change angle) (change (rights k))) =
+        chartOutputCovector (e k) := by
+  intro p x mark cot change packet shape Q angle rights e
+  have core := terminal_program_compression L w within hp group
+  refine ⟨chartNamedShape_onto j chart packet.toLinearMap
+    (P.gaussianValuePacket_onto b width spray p x hp imm core.1 gonto names frame),?_⟩
+  intro k
+  have row := P.gaussian_full_shape_tables b width spray p x hp imm core.1 gonto names frame
+    j metric positive chart angle (rights k) (core.2 k) Q coords jet
+  exact ⟨row.1,row.2.1⟩
+
+attribute [local irreducible] physicalCubicTarget columnsOfRealImag fullShapeJetTableFor
+
+/-- The stored target uses the real and imaginary columns of these same
+two tables. Unfold only their packaging here. -/
+private theorem terminal_program_target
+    (L : P.RawSignedProgram b q a ha imm (onto:=onto) (τ:=τ) (sign:=sign)
+      (plane:=plane) (pivot:=originalMaterialPivot (X:=CriticalEmbedding.E n →L[ℝ] ℝ) pivot) F) (w : Z)
+    (hp : w.1∈P.rawSource) (group : Groups)
+    {h r : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (j : H≃ₗ[ℝ] SymmetricSquare Model) (metric : H≃L[ℝ] StrongDual ℝ H)
+    (coords : Basis (Fin n) ℝ Model)
+    {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source)
+    (jet : Model→L[ℝ] H→L[ℝ] CriticalEmbedding.E h) :
+    let p := w.1.1
+    let x := w.1.2
+    let mark := μ x
+    let cot := P.cotangentReindex (At w) (P.within_support (materialRawDecode (n:=n) p,x) hp)
+    let change := cot.trans (originalChartCotangentEquiv chart)
+    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B mark names frame p
+    let shape := chartNamedShape j chart packet.toLinearMap
+    let Q := fun i => P.gaussianLeftTensor b q a ha imm p x hp (L.left group w i)
+    let angle := L.u group w
+    let rights := L.right group w
+    let left := fun i => originalChartTensorEquiv j chart (Q i)
+    let tab := fun k => fullShapeJetTableFor j metric coords (shape,jet) (change angle) (change (rights k)) left
+    L.terminalGroupTarget w hp group names frame j metric coords chart jet =
+      pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) := rfl
+
 /-- For an actual elected room, the coordinates obtained by solving the full
 transpose agree, row by row, with the original Gaussian reader. The four
 contractions of the terminal target use these two named readers on all 96
@@ -392,14 +460,12 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
     L.terminalGroupTarget w hp group names frame j metric coords chart jet=
       cubicStructuredReading (fun ν σ => (t ν).1.transpose*(t σ).2) := by
   intro p x mark cot change packet shape Q angle rights e t
-  have core := terminal_program_compression L w within hp group
-  have reads (k : Fin 2) :=
-    P.gaussian_full_shape_tables b width spray p x hp imm core.1 gonto names frame j metric positive chart
-      angle (rights k) (core.2 k) Q coords jet
-  have ontoShape : Surjective shape :=
-    (P.gaussian_full_shape_pencil b width spray p x hp imm core.1 gonto names frame j chart).1
-  exact terminal_packet_transpose chart j metric positive coords jet packet cot Q angle rights e
-    ontoShape (fun k => ⟨(reads k).1,(reads k).2.1⟩)
+  have rows := terminal_program_transpose_rows L w within hp group width spray gonto names frame
+    j metric positive coords chart jet
+  have solved := terminal_packet_transpose chart j metric positive coords jet packet cot Q angle rights e
+    rows.1 rows.2
+  exact ⟨solved.1,solved.2.1,(terminal_program_target L w hp group names frame j metric coords chart jet).trans
+    solved.2.2⟩
 
 end TerminalReadings
 
