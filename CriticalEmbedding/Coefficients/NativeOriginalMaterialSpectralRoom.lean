@@ -113,6 +113,47 @@ section MaterialPatch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
+
+include b in
+/-- The existing center and kernel-graph dimensions force the original held
+rows to be onto throughout the same patch support. -/
+private theorem MaterialKernelPatch.held_onto_from_dimensions
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (u : ChartSpace) (hu : u∈P.support) : Surjective (Hold (sprayMark ord (μ u))) := by
+  let T := P.compression P.center
+  have normal : finrank ℝ (Nrm (μ P.center.2).1.1)=n-1 :=
+    referenceHorizontalNormal_finrank (I:=IM) (n:=n) f (by simp [CriticalEmbedding.E]) _ (imm _)
+  have rank : n-1+finrank ℝ T.ker=finrank ℝ P.domain := by
+    have onto : Surjective T.toLinearMap := P.center_onto
+    have hr := T.toLinearMap.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr onto,finrank_top,normal] at hr
+    exact hr
+  have split := T.ker.finrank_add_finrank_orthogonal
+  have perp : finrank ℝ T.kerᗮ=n-1 := by omega
+  let toCL : (T.ker →ₗ[ℝ] T.kerᗮ) ≃ₗ[ℝ] (T.ker →L[ℝ] T.kerᗮ) :=
+    LinearMap.toContinuousLinearMap
+  have graph : finrank ℝ (T.ker →L[ℝ] T.kerᗮ)=n*(n-1) := P.dim
+  rw [←toCL.finrank_eq,Module.finrank_linearMap,perp] at graph
+  have count := «D».heldCount
+  have nz : n-1≠0 := by
+    intro bad
+    rw [bad] at count
+    simp at count
+  have center : finrank ℝ T.ker=n := mul_right_cancel₀ nz graph
+  have dom : finrank ℝ P.domain=n+(n-1) := by omega
+  let G := (Hold (sprayMark ord (μ u))).toLinearMap
+  have ker : finrank ℝ G.ker=n+(n-1) :=
+    (P.heldCoord u hu).symm.finrank_eq.trans dom
+  have oldDim : finrank ℝ (Old (μ u).1.1)=(n+1).choose 2 :=
+    (originalStressCoordinates b (mem_extChartAt_source (I:=IM) (μ u).1.1)).finrank_eq.trans (by simp)
+  have total := stressHeldCount pos
+  have row : finrank ℝ G.range+finrank ℝ G.ker=finrank ℝ (Old (μ u).1.1) :=
+    G.finrank_range_add_finrank_ker
+  change Surjective G
+  apply LinearMap.range_eq_top.mp
+  apply Submodule.eq_top_of_finrank_eq
+  rw [Module.finrank_fin_fun]
+  omega
 local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -2430,9 +2471,11 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   have sameTensor : σᵢ=σ₀ :=
     (P.nativeStressAtMark_eq_tensor b parameter u hp imm lift).trans
       (P.heldTensor_eq_native_at_mark b (parameter,u) hp imm lift)
+  have hG := MaterialKernelPatch.held_onto_from_dimensions (b:=b) (P:=P) imm u
+    (P.within_support (materialRawDecode (n:=n) parameter,u) hp)
   have ans := MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
     b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j L
-    g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
+    g group v K low core (hk.trans hlow) sub u ξ within hp hG hx a t ae pt smooth hf hd hsf hds solved
     labels (frame x) metric positive coords
   let z₀ : Host₀ := ((extChartAt IM c) x,a,t)
   change let x' := (extChartAt IM c).symm ((extChartAt IM c) x)
@@ -5424,9 +5467,62 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
   · intro h₀
     rw [h₀,map_zero]
 
-/-- The original regular physical rotation and geometry already make the
-whole nominal row onto, in every actual normal frame and row ordering.
+/-- The regular physical rotation and its patch dimensions make the whole
+nominal row onto, in every actual normal frame and row ordering.
 No Gaussian sampling menu or auxiliary stress metric is used. -/
+theorem nominalPacketShape_surjective_of_regular
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
+      materialRad baseField imm parameter)
+    (x : M) (hx : x∈(chart₀).source) (a : Vel) (t : ℝ)
+    (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
+    (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x) :
+    Surjective ((completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t))) := by
+  have both (k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)) :
+      Surjective (Hold k) ∧ Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code
+        (f:=f) materialRad baseField (materialRawDecode (n:=n) parameter) k) := by
+    obtain ⟨centers,U,μ,L,_,patch,_,represented,fibers⟩ := regular
+    obtain ⟨i,v,_,l,hm,src⟩ := represented k
+    let P := patch i l
+    let s := (v,(P.rawRead (parameter,v)).2)
+    let hs := P.within_support (materialRawDecode (n:=n) parameter,v) src
+    obtain ⟨onto,_⟩ := fibers i l v src
+    rw [←hm]
+    refine ⟨MaterialKernelPatch.held_onto_from_dimensions (b:=b) (P:=P) imm v hs,?_⟩
+    intro y
+    obtain ⟨Q,hQ⟩ := onto (P.normalCoord s imm y)
+    refine ⟨P.heldCoord v hs ((P.formEquiv b s hs).symm Q),?_⟩
+    exact (P.normalCoord s imm).injective hQ
+  let φ : Angles := fun i => (a i:Real.Angle)
+  let mark := (x,φ,pulseMark x t)
+  let G := (Hold mark).toLinearMap
+  let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
+  have hG : Surjective G := (both mark).1
+  have agree : R.domRestrict G.ker =
+      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+        materialRad baseField (materialRawDecode (n:=n) parameter) mark).toLinearMap :=
+    electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code
+      (materialPulseInterval 4).2.1 materialRad baseField spray (materialRawDecode (n:=n) parameter)
+      (fun u => pulseMark u t) x φ
+  have hR : Surjective (R.domRestrict G.ker) := by
+    rw [agree]
+    exact (both mark).2
+  let named := packetStratumRows labels frame G R
+  have full : Surjective named := packetStratumRows_onto labels frame G R hG hR
+  have same : (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) =
+      chartNamedShape j hx named := by
+    apply ContinuousLinearMap.ext
+    intro v
+    change completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v) = _
+    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+      spray parameter bounded c j x hx hf solved a t v,completeObservationMap_on_packet] <;> rfl
+  rw [same]
+  exact chartNamedShape_onto j hx named full
+
+/-- The earlier geometric interface uses the same regular physical patch
+certificates for the full nominal row. -/
 theorem nominalPacketShape_surjective
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -5439,39 +5535,11 @@ theorem nominalPacketShape_surjective
     {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
     (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x) :
     Surjective ((completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t))) := by
-  have mc (k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)) :
-      Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-        materialRad baseField (materialRawDecode (n:=n) parameter) k) := by
-    obtain ⟨centers,U,μ,L,_,P,_,represented,_⟩ := regular
-    obtain ⟨i,v,_,l,hm,src⟩ := represented k
-    rw [←hm]
-    exact (P i l).compression_onto_on_rawSource b g imm geom.choose_spec.2.1 parameter
-      (v,((P i l).rawRead (parameter,v)).2) src
-  let φ : Angles := fun i => (a i:Real.Angle)
-  let mark := (x,φ,pulseMark x t)
-  let G := (Hold mark).toLinearMap
-  let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
-  have hG : Surjective G := ((geom.choose_spec.2.2.1 mark).1).1.1
-  have agree : R.domRestrict G.ker =
-      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-        materialRad baseField (materialRawDecode (n:=n) parameter) mark).toLinearMap :=
-    electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code
-      (materialPulseInterval 4).2.1 materialRad baseField spray (materialRawDecode (n:=n) parameter)
-      (fun u => pulseMark u t) x φ
-  have hR : Surjective (R.domRestrict G.ker) := by
-    rw [agree]
-    exact mc mark
-  let named := packetStratumRows labels frame G R
-  have full : Surjective named := packetStratumRows_onto labels frame G R hG hR
-  have same : (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) =
-      chartNamedShape j hx named := by
-    apply ContinuousLinearMap.ext
-    intro v
-    change completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v) = _
-    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-      spray parameter bounded c j x hx hf solved a t v,completeObservationMap_on_packet] <;> rfl
-  rw [same]
-  exact chartNamedShape_onto j hx named full
+  exact nominalPacketShape_surjective_of_regular
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    imm regular x hx a t hf solved labels frame
 
 /-- Replace the reference stress at a core point by *any* unit vector
 of the same nominal kernel. The chart, rotation, angle and pulse
@@ -5571,11 +5639,11 @@ theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
           room.same w hw w (by simpa only [dist_self] using room.positive.le)
         rw [atBase]
         have hit := insideChart w (room.subset hw)
-        have hh := nominalPacketShape_surjective
+        have hh := nominalPacketShape_surjective_of_regular
           (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-          (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii)
+          (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii)
           (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-          g imm regular geom (mat w) ((extChartAt IM c).map_target hit) w.1.2.1 w.1.2.2
+          imm regular (mat w) ((extChartAt IM c).map_target hit) w.1.2.1 w.1.2.2
           hf solved labels (room.frame (mat w))
         have back : (extChartAt IM c) (mat w) = w.1.1 := (extChartAt IM c).right_inv hit
         simpa only [back] using hh
@@ -7691,6 +7759,7 @@ end ElectedNamedTranspose
 #print axioms original_terminal_mean_reader_jets_at_of_bought
 #print axioms original_terminal_mean_reader_jets_at
 #print axioms original_terminal_spatial_position_at
+#print axioms nominalPacketShape_surjective_of_regular
 #print axioms nominalPacketShape_surjective
 #print axioms FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
 #print axioms FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery_of_regular
