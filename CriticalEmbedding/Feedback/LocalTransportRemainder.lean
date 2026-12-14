@@ -23,7 +23,7 @@ private theorem transport_positive_cost {v : Model} {t d m K : ℝ}
     (ht : 0 < t) (unit : t ≤ 1) (hd : 0 < d) (hK : 0 ≤ K) :
     let fee := (d/t)*(1+|m|)*K
     0 ≤ fee ∧
-    |m|*(K*(d/t)*(max 1 ‖v‖)^2) ≤ fee*(1+‖v‖)^2 ∧
+    |m| * (K*(d/t)*(max 1 ‖v‖)^2) ≤ fee*(1+‖v‖)^2 ∧
     d*(K*max 1 ‖v‖) ≤ fee*(1+‖v‖)^2 ∧
     d*(K/t) ≤ fee*(1+‖v‖)^2 := by
   intro fee
@@ -38,7 +38,7 @@ private theorem transport_positive_cost {v : Model} {t d m K : ℝ}
   have nn := mul_nonneg pos hK
   refine ⟨nn.trans gain,?_,?_,?_⟩
   · calc
-      _ = ((d/t)*|m|*K)*(max 1 ‖v‖)^2 := by ring
+      _ = ((d/t) * |m| * K)*(max 1 ‖v‖)^2 := by ring
       _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) pos) hK)
         (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) top 2)
@@ -75,7 +75,7 @@ private theorem transport_offset_jet {O : Set Model} (op : IsOpen O)
 private theorem transport_scalar_cancel {d : ℝ} (hd : 0 < d) (a b c : ℂ) :
     (d:ℂ)*(a*((d⁻¹)^2 • b)*c) = (a • (d⁻¹ • b))*c := by
   rw [Complex.real_smul,Complex.real_smul,smul_eq_mul,Complex.ofReal_pow,Complex.ofReal_inv]
-  field_simp [Complex.ofReal_ne_zero.mpr hd.ne'] <;> ring
+  field_simp [Complex.ofReal_ne_zero.mpr hd.ne']
 
 private theorem transport_symbol_one (A : Model → ℂ) (z w : Model) (d : ℝ) :
     frechetTaylor A 1 z (d • w) = A z + d • fderiv ℝ A z w := by
