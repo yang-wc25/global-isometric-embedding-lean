@@ -120,7 +120,7 @@ theorem elected_late_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
       (mul_le_mul_of_nonneg_left reached hC.le)
   have zero (x:E n) (inK:x∈K) : μ⁻¹*‖iteratedFDeriv ℝ 2 fn x‖≤hess := by
     have fromShift := pay 0 (Nat.zero_le _) x inK
-    simp only [Nat.zero_sub,pow_zero,one_mul,Nat.zero_add] at fromShift
+    simp only [Nat.zero_sub,pow_zero] at fromShift
     have fromBase : (1:ℝ)*‖μ⁻¹ • iteratedFDeriv ℝ 2 prior x‖≤bill+1+H := by
       simpa only [one_mul] using sourceZero x inK
     simpa only [one_mul,hess,Nat.zero_add] using

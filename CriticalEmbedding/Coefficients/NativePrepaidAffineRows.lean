@@ -61,7 +61,9 @@ theorem prepaid_normal_projector_smooth (F : Model→Target) {O : Set Model}
     contDiffOn_const hB (fun _ _ => positive) onto
   exact h.congr fun z hz => by
     change (A z).rangeᗮ.starProjection=metricKernelProjection met (B z)
-    rw [(A z).orthogonal_range,metricKernelProjection_eq_starProjection met read _ (onto z hz)]
+    exact (congrArg (fun S : Submodule ℝ Target => S.starProjection)
+      (A z).orthogonal_range).trans
+      (metricKernelProjection_eq_starProjection met read _ (onto z hz)).symm
 
 theorem prepaid_physical_shape_row_smooth (σ : ℝ) (F : Model→Target) {O : Set Model}
     (opened : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) (frame : Model→ObsOut→L[ℝ] Target)
