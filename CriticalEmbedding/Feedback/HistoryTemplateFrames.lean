@@ -54,11 +54,11 @@ theorem ReferenceOutputRoom.SamplingTemplate.history_template_frames
   obtain ⟨_,_,_,_,_,raw,rad,contains,_⟩ := (windows cell).1
   have bounded : ∀ b ∈ orbit, ‖b‖ ≤ rad + ‖raw.2.1‖ := by
     rintro _ ⟨z,hz,rfl⟩
-    have sameJet : ‖J z.val - J z.val‖ ≤ r := by
-      rw [← dist_eq_norm,dist_self]
+    have sameJet {V : Type*} [NormedAddCommGroup V] (x : V) : ‖x - x‖ ≤ r := by
+      rw [sub_self,norm_zero]
       exact T.positive.le
     have hit : (z.val,(C z.val,J z.val)) ∈ closedBall raw rad :=
-      contains ⟨z,hz,by simp [T.positive.le],by simp [C,T.positive.le],sameJet⟩
+      contains ⟨z,hz,by simp [T.positive.le],by simp [C,T.positive.le],sameJet (J z.val)⟩
     have close := mem_closedBall.mp hit
     change max (dist z.val raw.1)
       (max (dist (C z.val) raw.2.1) (dist (J z.val) raw.2.2)) ≤ rad at close
