@@ -1,0 +1,85 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49298061437",
+  "timestamp_utc": "2026-12-14T13:43:36Z",
+  "commit_sha": "a836aa4bd020195032a3909c3ca8859830499b39",
+  "worker_session": "gh-actions-49298061437",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 461,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.CentredSheetPrice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.site_factor_positive",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.site_mass_bound",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.PacketPresentation.packet_atom",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.PacketPresentation.packet_sample",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.PacketPresentation.packet_physical_transfer",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.physical_sheet_price",
+    "CriticalEmbedding.Feedback.first_gaussian_moment_pay",
+    "CriticalEmbedding.Feedback.spatial_weight_difference",
+    "CriticalEmbedding.Feedback.offset_profile_bound",
+    "CriticalEmbedding.Feedback.physical_column_jet",
+    "CriticalEmbedding.Feedback.physical_column_total",
+    "CriticalEmbedding.Feedback.physical_signed_row",
+    "CriticalEmbedding.Feedback.packetOffset_norm",
+    "CriticalEmbedding.Feedback.column_sum_jet",
+    "CriticalEmbedding.Feedback.centre_average_smooth",
+    "CriticalEmbedding.Feedback.centre_average_jet",
+    "CriticalEmbedding.Feedback.column_defect_identity",
+    "CriticalEmbedding.Feedback.column_defect_price",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.site_mass_mask",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.PacketPresentation.packet_centres",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.PacketPresentation.packet_move_mask",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.centred_sheet_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/CentredSheetPrice.lean": {
+      "bytes": 9203,
+      "git_blob_sha": "3683a2dcab784851a7e491bdb980a3cee4a67c6d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 537.17,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.CentredSheetPrice",
+      "exit_code": 0,
+      "duration_sec": 530.99,
+      "output_bytes": 2824659
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.16,
+      "output_bytes": 32800
+    }
+  ]
+}
