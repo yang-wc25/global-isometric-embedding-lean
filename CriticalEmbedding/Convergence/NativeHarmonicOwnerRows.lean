@@ -123,15 +123,15 @@ theorem native_harmonic_owner_clocks
     let bill := foldedPhysicalSeedRate j N rate (ForcingSeedRate.fixed C) primary second third i
     let price := bill.positiveRate.value site.amplitude site.δ τ i.val
     let φ := actual.phase owner
-    let ω := actual.wavelength owner
-    let rows := fun m ↦ quarticFoldedSourceRows j (U.carriers φ ω) (V.carriers φ ω) (W.carriers φ ω)
+    let periods := actual.wavelength owner
+    let rows := fun m ↦ quarticFoldedSourceRows j (U.carriers φ periods) (V.carriers φ periods) (W.carriers φ periods)
       (site.chart owner) (site.chart owner) m i F
     tsupport mask ⊆ site.window owner → ForcingJet N mesh univ univ F C →
     (∀ z ∈ site.obs origin, actual.observedVelocityWindow U origin N mesh primary τ 0 z) →
     (1 ≤ i.val → ∀ z ∈ site.obs origin, actual.observedVelocityWindow V origin N mesh second τ 1 z) →
     (2 ≤ i.val → ∀ z ∈ site.obs origin, actual.observedVelocityWindow W origin N mesh third τ 2 z) →
     0 < price ∧ ∀ m, IntegerReturnInput univ univ (tsupport F) (mesh:ℝ) N price (rows m) := by
-  intro actual mask F rate bill price φ ω rows placed cutoff first two three
+  intro actual mask F rate bill price φ periods rows placed cutoff first two three
   obtain ⟨positive,paid⟩ := native_harmonic_owner_input j actual origin owner U V W i N mesh
     primary second third τ small hτ o index C placed cutoff first two three
   refine ⟨positive,?_⟩
