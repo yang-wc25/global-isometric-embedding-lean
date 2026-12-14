@@ -28,9 +28,10 @@ theorem observer_velocity_budget_one (m d : ℕ) :
     1 ≤ returnedVelocityAtlasBudget ag geometry.window geometry.closed geometry.inside m d := by
   let T := ag.returnedVelocityTransition geometry.window geometry.closed geometry.inside
   let N := quarticFeedbackSourceOrder m d 0
-  have large : 1 ≤ T N :=
-    NNReal.coe_le_coe.mp (by simpa only [NNReal.coe_one] using
-      (ag.integerPacketTransitionCost_spec geometry.window geometry.closed geometry.inside N).1)
+  have large : 1 ≤ T N := by
+    apply NNReal.coe_le_coe.mp
+    rw [NNReal.coe_one]
+    exact (ag.integerPacketTransitionCost_spec geometry.window geometry.closed geometry.inside N).1
   have term : (1:ℝ≥0) ≤ ∑ k ∈ Finset.range (N+1), (k.factorial:ℝ≥0)*(T N)^k := by
     have one := Finset.single_le_sum
       (f:=fun k : ℕ ↦ (k.factorial:ℝ≥0)*(T N)^k)
@@ -82,7 +83,9 @@ theorem observerFactors_one (r : ℕ) :
     (nativeGridFeedbackDepth n r)).trans (le_max_left _ _),?_⟩
   have big := (observer_projection_budget_one ag collar.observerGeometry (samplingGrade r)).trans
     (Real.le_coe_toNNReal _)
-  exact NNReal.coe_le_coe.mp (by simpa only [NNReal.coe_one] using big)
+  apply NNReal.coe_le_coe.mp
+  rw [NNReal.coe_one]
+  exact big
 
 #print axioms observer_velocity_budget_one
 #print axioms observer_transition_budget_one
