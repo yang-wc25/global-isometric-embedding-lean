@@ -97,10 +97,8 @@ variable {I : Type*} [Fintype I]
 open CriticalEmbedding.Feedback.PhysicalBand
 variable {ℓ : ℕ}
 
-theorem reached_profile_column (par : PhysicalFeedbackParameters n r)
-    (angle : par.η < blockExponent r/400000)
-    (radius C : ℝ) (cn : 0 ≤ C) :
-    ∃ limit : Pos,
+abbrev ProfileColumnAt (par : PhysicalFeedbackParameters n r) (radius C : ℝ)
+    (limit : Pos) (k ℓ : ℕ) (I : Type*) [Fintype I] : Prop :=
     ∀ (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
       (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
       (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
@@ -199,12 +197,18 @@ theorem reached_profile_column (par : PhysicalFeedbackParameters n r)
           carrier 0 0 (U l p.val) (V l p.val))) →
     ForcingJet J d₀ ob.target (ob '' D₀)
       (chartTensorField ob (gramChange (W:=W) (U:=T) j l))
-      (visitOrderMass J bill * h^incomingExponent par) := by
-  obtain ⟨c₀,reach⟩ := reached_gram_column (M:=M) (S:=S) (I:=I) (k:=k) (ι₀:=ι₀)
-    (κ:=κ) (ℓ:=ℓ) par angle radius C cn
+      (visitOrderMass J bill * h^incomingExponent par)
+
+theorem uniform_reached_profile_column (par : PhysicalFeedbackParameters n r)
+    (angle : par.η < blockExponent r/400000)
+    (radius C : ℝ) (cn : 0 ≤ C) :
+    ∃ limit : Pos, ∀ (k ℓ : ℕ) (I : Type*) [Fintype I],
+      ProfileColumnAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius C limit k ℓ I := by
+  obtain ⟨c₀,reach⟩ := uniform_reached_gram_column (M:=M) (S:=S) (ι₀:=ι₀)
+    (κ:=κ) par angle radius C cn
   obtain ⟨c₁,room⟩ := draw_room_entry par radius
   refine ⟨⟨min (c₀:ℝ) (c₁:ℝ),lt_min c₀.property c₁.property⟩,?_⟩
-  intro atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
+  intro k ℓ I instI atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
     small site h t γ i z w width ob N Z inside convex hz order grade rowCost inverseCost purchase
     B one lift curvature reserve m β freq norms damp form κ₁ ρ₁ moments count ap rp rs high decays
     magnitude left right coord weight cut mask unitCut flat seller χ U V Ω χ₀ smooth plateau center
@@ -222,7 +226,7 @@ theorem reached_profile_column (par : PhysicalFeedbackParameters n r)
   have dual : ‖β‖ ≤ B := (pi_norm_le_iff_of_nonneg (zero_le_one.trans one)).mpr norms
   obtain ⟨bn,_,_,_⟩ := registered_fine_tail_sharp par angle fee solution nf ns
     h initial hp unitH start
-  refine reach atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune
+  refine reach k ℓ I atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune
     analytic a₀ i z w width N Z inside convex hz order grade rowCost inverseCost
     purchase B one lift curvature reserve m β freq norms damp form κ₁ ρ₁ moments count ap rp rs
     high decays magnitude left right coord weight cut mask unitCut flat seller χ₀
@@ -278,6 +282,16 @@ theorem reached_profile_column (par : PhysicalFeedbackParameters n r)
       · have pair := actual u
         simp only [Fin.val_zero,noImag] at pair
         exact pair
+
+#print axioms uniform_reached_profile_column
+
+theorem reached_profile_column (par : PhysicalFeedbackParameters n r)
+    (angle : par.η < blockExponent r/400000)
+    (radius C : ℝ) (cn : 0 ≤ C) :
+    ∃ limit : Pos,
+      ProfileColumnAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius C limit k ℓ I := by
+  obtain ⟨limit,ready⟩ := uniform_reached_profile_column (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par angle radius C cn
+  exact ⟨limit,ready k ℓ I⟩
 
 #print axioms reached_profile_column
 

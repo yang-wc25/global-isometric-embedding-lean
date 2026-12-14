@@ -96,10 +96,8 @@ variable {I : Type*} [Fintype I]
 open CriticalEmbedding.Feedback.PhysicalBand
 variable {ℓ : ℕ}
 
-theorem reached_gram_column (par : PhysicalFeedbackParameters n r)
-    (angle : par.η < blockExponent r/400000)
-    (radius C : ℝ) (cn : 0 ≤ C) :
-    ∃ limit : Pos,
+abbrev GramColumnAt (par : PhysicalFeedbackParameters n r) (radius C : ℝ)
+    (limit : Pos) (k ℓ : ℕ) (I : Type*) [Fintype I] : Prop :=
     ∀ (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
       (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
       (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
@@ -187,12 +185,18 @@ theorem reached_gram_column (par : PhysicalFeedbackParameters n r)
             (ordinaryReturnCovectors z d₀ β carrier A 0 a b) carrier 0 0 (U j) (V j)) →
     ForcingJet J d₀ ob.target (ob '' D₀)
       (chartTensorField ob (gramChange (W:=W) (U:=T) j l))
-      (visitOrderMass J bill * h^incomingExponent par) := by
-  obtain ⟨c₀,reach⟩ := reached_initial_match (M:=M) (S:=S) (I:=I) (k:=k) (ι₀:=ι₀) (κ:=κ) par radius
+      (visitOrderMass J bill * h^incomingExponent par)
+
+theorem uniform_reached_gram_column (par : PhysicalFeedbackParameters n r)
+    (angle : par.η < blockExponent r/400000)
+    (radius C : ℝ) (cn : 0 ≤ C) :
+    ∃ limit : Pos, ∀ (k ℓ : ℕ) (I : Type*) [Fintype I],
+      GramColumnAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius C limit k ℓ I := by
+  obtain ⟨c₀,reach⟩ := uniform_reached_initial_match (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius
   obtain ⟨c₁,room⟩ := draw_room_entry par radius
   obtain ⟨c₂,entered⟩ := first_profile_entry par angle C cn
   refine ⟨⟨min (c₀:ℝ) (min (c₁:ℝ) (c₂:ℝ)),lt_min c₀.property (lt_min c₁.property c₂.property)⟩,?_⟩
-  intro atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
+  intro k ℓ I instI atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
     small site h t γ i z w width ob N Z inside convex hz order grade rowCost inverseCost purchase
     B one lift curvature reserve m β freq norms damp form κ₁ ρ₁ moments count ap rp rs high decays
     magnitude left right coord weight cut mask unitCut flat seller χ U V Ω smooth plateau center
@@ -225,7 +229,7 @@ theorem reached_gram_column (par : PhysicalFeedbackParameters n r)
   have rr : W.realField j (ob.symm x) = re x := oldReal (incl hx)
   have ii : W.imagField j (ob.symm x) = im x := oldImag (incl hx)
   rw [real,imag,rr,ii]
-  refine reach atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune
+  refine reach k I atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune
     analytic a₀ i z x w active width close N Z inside convex hz hit order grade rowCost inverseCost
     purchase B one lift curvature reserve m β freq norms damp form κ₁ ρ₁ moments count ap rp rs
     high decays magnitude left right coord weight cut mask unitCut flat seller χ U V Ω
@@ -242,6 +246,16 @@ theorem reached_gram_column (par : PhysicalFeedbackParameters n r)
   change (d₀:ℝ)*q + (∑ a : Fin (0+1) with 0 < a.val, q) ≤ (d₀:ℝ)^3*γ
   rw [zero,add_zero]
   exact fit
+
+#print axioms uniform_reached_gram_column
+
+theorem reached_gram_column (par : PhysicalFeedbackParameters n r)
+    (angle : par.η < blockExponent r/400000)
+    (radius C : ℝ) (cn : 0 ≤ C) :
+    ∃ limit : Pos,
+      GramColumnAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius C limit k ℓ I := by
+  obtain ⟨limit,ready⟩ := uniform_reached_gram_column (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par angle radius C cn
+  exact ⟨limit,ready k ℓ I⟩
 
 #print axioms reached_gram_column
 

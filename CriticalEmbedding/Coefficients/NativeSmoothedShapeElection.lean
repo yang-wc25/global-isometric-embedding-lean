@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.GroundParameterMenu
 import CriticalEmbedding.Endpoint.RegisteredReturnCovectors
 import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
 import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
@@ -7398,59 +7399,6 @@ end MixedCutoffDerivativeBounds
 section FixedGaussianPrice
 
 open Endpoint GaussianPrimary CriticalEmbedding.Convergence Metric
-
-/-- Width, scalar weight, frequency, the two Hessian forms, and the
-two original ground positions on one physical sheet. -/
-abbrev GroundParameterSpace (n:ℕ) :=
-  (ℝ×ℝ) × (StrongDual ℝ (CriticalEmbedding.E n) ×
-    (ChartForm (CriticalEmbedding.E n) × (ChartForm (CriticalEmbedding.E n) ×
-      (CriticalEmbedding.E (criticalDim n) × CriticalEmbedding.E (criticalDim n)))))
-
-private def parameterMark (p:GroundParameterSpace n) : PolynomialMark (Fin 1) n (criticalDim n) :=
-  ⟨p.1.1,p.1.2,p.2.1,p.2.2.1,p.2.2.2.1,fun _=>p.2.2.2.2.1,fun _=>p.2.2.2.2.2⟩
-
-def groundParameterBody (n:ℕ) (rate cap:ℝ) : Set (GroundParameterSpace n) :=
-  closedBall 0 (max 1 cap) ∩ ⋂ y:CriticalEmbedding.E n,
-    {p | rate*‖y‖^2≤(parameterMark p).damping y y}
-
-private theorem groundParameterBody_compact (rate cap:ℝ) :
-    IsCompact (groundParameterBody n rate cap) := by
-  apply (isCompact_closedBall _ _).inter_right
-  apply isClosed_iInter
-  intro y
-  apply isClosed_le continuous_const
-  change Continuous (fun p:GroundParameterSpace n=>p.2.2.1 y y)
-  fun_prop
-
-/-- This fixed menu can be bought before selecting the material
-parameters. Its subset is defined by the same least quadratic damping
-and the same size bound for the two Hessians and ground vectors. -/
-def physicalGroundCutoff (n:ℕ) : CriticalEmbedding.E n→ℝ :=
-  (⟨1,2,one_pos,by norm_num⟩:ContDiffBump (0:CriticalEmbedding.E n))
-
-def groundParameterMenu (n:ℕ) (rate cap:ℝ) (positive:0<rate) :
-    GrowingPrimaryMenu (Fin 1) (GroundParameterSpace n) n where
-  mark := parameterMark
-  smoothMark := by
-    refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;> dsimp only [parameterMark] <;> first | fun_prop | intro j; fun_prop
-  cutoff := physicalGroundCutoff n
-  compactCutoff := (⟨1,2,one_pos,by norm_num⟩ : ContDiffBump (0:CriticalEmbedding.E n)).hasCompactSupport
-  smoothCutoff := (⟨1,2,one_pos,by norm_num⟩ : ContDiffBump (0:CriticalEmbedding.E n)).contDiff
-  coordinate k := (ContinuousLinearMap.proj k).comp (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap
-  grade := fun _=>0
-  powers := fun _ _=>0
-  parameters := groundParameterBody n rate cap
-  compactParameters := groundParameterBody_compact rate cap
-  dampingFloor := rate
-  positive := positive
-  coercive := fun p hp y=>(Set.mem_iInter.mp hp.2 y)
-
-private theorem groundParameterMenu_plateau (rate cap:ℝ) (positive:0<rate) :
-    ∀ y:Model,‖y‖<1→(groundParameterMenu n rate cap positive).cutoff y=1 := by
-  let cut:ContDiffBump (0:Model):=⟨1,2,one_pos,by norm_num⟩
-  intro y hy
-  apply cut.one_of_mem_closedBall
-  simpa only [Metric.mem_closedBall,dist_zero_right] using hy.le
 
 /-- All marks in the compact physical parameter set share one
 prefactor for the uncut spatial reader and the full growing-cut error.

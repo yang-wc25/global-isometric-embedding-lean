@@ -89,9 +89,8 @@ set_option maxHeartbeats 3900000
 variable {ι₀ κ : Type*} [Fintype ι₀] [DecidableEq ι₀] [DecidableEq κ]
 variable {r : ℕ}
 
-theorem reached_first_visit (par : PhysicalFeedbackParameters n r)
-    (radius : ℝ) :
-    ∃ limit : Pos,
+abbrev FirstVisitAt (par : PhysicalFeedbackParameters n r) (radius : ℝ)
+    (limit : Pos) (k : ℕ) : Prop :=
     ∀ (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
       (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
       (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
@@ -141,10 +140,15 @@ theorem reached_first_visit (par : PhysicalFeedbackParameters n r)
     let E₀ := symbolErrorCost ‖integerFeedbackStressRead N.stress‖ (max B (complementaryPrice B))
     (d₀:ℝ)*bill 0 + (∑ i : Fin (ℓ+1) with 0 < i.val, bill i) ≤ (d₀:ℝ)^3*γ →
       ‖U (ob.symm x) - χ x • P c s x‖ ≤ E₀*δ*γ ∧
-      ‖V (ob.symm x) - χ x • P s (-c) x‖ ≤ E₀*δ*γ := by
+      ‖V (ob.symm x) - χ x • P s (-c) x‖ ≤ E₀*δ*γ
+
+theorem uniform_reached_first_visit (par : PhysicalFeedbackParameters n r)
+    (radius : ℝ) :
+    ∃ limit : Pos, ∀ (k : ℕ),
+      FirstVisitAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius limit k := by
   obtain ⟨limit,entered⟩ := draw_room_entry par radius
   refine ⟨limit,?_⟩
-  intro atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
+  intro k atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
     small site h t γ i z x w active width dist ob N Z inside convex hz hit order grade
     rowCost inverseCost purchase B one lift curvature reserve m β freq norms damp form χ Ω hx dχ mask
     A a b U V degree ℓ bill nn profile lead d₀ φ wave carrier cov c s G str δ P fields E₀ paid
@@ -179,6 +183,15 @@ theorem reached_first_visit (par : PhysicalFeedbackParameters n r)
     purchase v fit hz hit distance bill nn profile reserve one shrink gs freq norms damp
     (mul_le_mul form close (norm_nonneg _) bn) dχ mag slope hx lead fields cost
     (tangent.trans lift) short paid
+
+#print axioms uniform_reached_first_visit
+
+theorem reached_first_visit (par : PhysicalFeedbackParameters n r)
+    (radius : ℝ) :
+    ∃ limit : Pos,
+      FirstVisitAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius limit k := by
+  obtain ⟨limit,ready⟩ := uniform_reached_first_visit (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius
+  exact ⟨limit,ready k⟩
 
 #print axioms reached_first_visit
 

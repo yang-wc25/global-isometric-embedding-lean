@@ -92,9 +92,8 @@ variable {r : ℕ}
 open CriticalEmbedding.Feedback
 variable {I : Type*} [Fintype I]
 
-theorem reached_initial_match (par : PhysicalFeedbackParameters n r)
-    (radius : ℝ) :
-    ∃ limit : Pos,
+abbrev InitialMatchAt (par : PhysicalFeedbackParameters n r) (radius : ℝ)
+    (limit : Pos) (k : ℕ) (I : Type*) [Fintype I] : Prop :=
     ∀ (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
       (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
       (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
@@ -159,17 +158,22 @@ theorem reached_initial_match (par : PhysicalFeedbackParameters n r)
     let im := GaussianPrimary.imagPosition m.frequency (amp false) (amp true) z w
     let gain := visitGain χ z (weight z)
     ‖(gain • ∑ i, U i) (ob.symm x) - re x‖ ≤ price*(w:ℝ)^2*γ ∧
-      ‖(gain • ∑ i, V i) (ob.symm x) - im x‖ ≤ price*(w:ℝ)^2*γ := by
-  obtain ⟨limit₀,run⟩ := reached_first_visit (M:=M) (S:=S) (k:=k) (ι₀:=ι₀) (κ:=κ) par radius
+      ‖(gain • ∑ i, V i) (ob.symm x) - im x‖ ≤ price*(w:ℝ)^2*γ
+
+theorem uniform_reached_initial_match (par : PhysicalFeedbackParameters n r)
+    (radius : ℝ) :
+    ∃ limit : Pos, ∀ (k : ℕ) (I : Type*) [Fintype I],
+      InitialMatchAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius limit k I := by
+  obtain ⟨limit₀,run⟩ := uniform_reached_first_visit (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius
   obtain ⟨limit₁,room⟩ := draw_room_entry par radius
   refine ⟨⟨min (limit₀:ℝ) (limit₁:ℝ),lt_min limit₀.property limit₁.property⟩,?_⟩
-  intro atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
+  intro k I instI atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune analytic
     small site h t γ i z x w active width dist ob N Z inside convex hz hit order grade
     rowCost inverseCost purchase B one lift curvature reserve m β freq norms damp form
     c₁ ρ₁ moments count ap rp rs high decays magnitude left right coord weight cut mask unitCut flat
     seller χ U V Ω live hx card smooth plateau center off d₀ φ wave carrier G str bills
     E₀ price shape amp re im gain
-  have placed := run atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune
+  have placed := run k atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune
     analytic (small.trans (min_le_left ..)) i z x w active width dist N Z inside convex hz hit order grade
     rowCost inverseCost purchase B one lift curvature reserve m β freq norms damp form
   obtain ⟨small₀,vp,_,_,_,prices⟩ := room h p.positive (small.trans (min_le_right ..))
@@ -200,6 +204,15 @@ theorem reached_initial_match (par : PhysicalFeedbackParameters n r)
   · intro j activeJ
     obtain ⟨dj,bj,A,a,b,q,ℓ,bill,pos,profile,lead,fields,tail⟩ := bills j activeJ
     exact placed (χ j) Ω hx dj bj A a b (U j) (V j) q ℓ bill pos profile lead fields tail
+
+#print axioms uniform_reached_initial_match
+
+theorem reached_initial_match (par : PhysicalFeedbackParameters n r)
+    (radius : ℝ) :
+    ∃ limit : Pos,
+      InitialMatchAt (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius limit k I := by
+  obtain ⟨limit,ready⟩ := uniform_reached_initial_match (M:=M) (S:=S) (ι₀:=ι₀) (κ:=κ) par radius
+  exact ⟨limit,ready k I⟩
 
 #print axioms reached_initial_match
 
