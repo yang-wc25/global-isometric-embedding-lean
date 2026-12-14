@@ -134,9 +134,11 @@ theorem owner_gaussian_velocity (n : ℕ) (c L : ℝ) (hc : 0 < c) :
   have eq (side : Bool) : (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade
       A.powers true side ρ = amp side := by
     funext y
-    simp only [A,p,amp,cut,groundParameterMenu,parameterMark,PolynomialMark.chartAmplitude,
+    change (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade A.powers true side ρ y =
+      cut y • m.chartAmplitude cut coord (fun _ => 0) (fun _ _ => 0) false side 0 y
+    simp only [A,p,cut,groundParameterMenu,parameterMark,PolynomialMark.chartAmplitude,
       PolynomialMark.chirped,PolynomialMark.polynomial,Bool.false_eq_true,if_false,if_true,
-      Pi.smul_apply,pow_zero,Finset.prod_const_one,Fin.sum_univ_one]
+      pow_zero,Finset.prod_const_one,Fin.sum_univ_one]
     rw [smul_comm]
   let y := siteOffset w x z
   let F := expandingForm A ρ (p,y)
