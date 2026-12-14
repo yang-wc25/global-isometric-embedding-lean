@@ -151,7 +151,7 @@ theorem comparison_native_immersion_window {Idx : Type*} [Fintype Idx]
   have smooth : ContDiffOn ℝ ∞ fn e.target := by
     change ContDiffOn ℝ ∞ ((s:ℝ)⁻¹ • ((installed ∘ (e.symm : E n → M)) -
       fun _ => installed ((A.chart i).symm (c i)))) e.target
-    exact (chart.sub contDiffOn_const).const_smul _
+    exact (chart.sub contDiffOn_const).const_smul ((s:ℝ)⁻¹)
   let V := e.target ∩ (fderiv ℝ fn) ⁻¹' {d | Injective d}
   have openV : IsOpen V :=
     (smooth.fderiv_of_isOpen (m := 0) e.open_target (by simp)).continuousOn.isOpen_inter_preimage
@@ -179,6 +179,17 @@ private theorem comparison_weighted_sum {V : Type*} [NormedAddCommGroup V] [Norm
   rw [mul_add]
   exact add_le_add ((mul_le_of_le_one_left (norm_nonneg _) unit).trans before)
     ((mul_le_mul_of_nonneg_right fit (norm_nonneg _)).trans increment)
+
+/-- Price each actual insertion at its operator norm. Keeping the domain
+and range as normed spaces here isolates both levels of the Hessian. -/
+private theorem comparison_column_price {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {q : ℕ}
+    (insert : Fin q → U →L[ℝ] V) (fee : ℝ) (nn : 0 ≤ fee) :
+    ∃ price : ℝ, 0 < price ∧ (∑ i, ‖insert i‖ * fee) ≤ price := by
+  have nnSum : 0 ≤ ∑ i, ‖insert i‖ * fee :=
+    Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) nn
+  exact ⟨1 + ∑ i, ‖insert i‖ * fee, add_pos_of_pos_of_nonneg zero_lt_one nnSum,
+    le_add_of_nonneg_left zero_le_one⟩
 
 /-- The early terminal bill and the low-position allowance fix one price for
 the positive jets of the actual projected material row. The unrestricted
@@ -215,9 +226,10 @@ theorem elected_original_frozen_positive_jet_prices_of_first_jets {Idx S:Type*} 
   obtain ⟨P,hP,projection⟩:=exists_scaled_normal_projection_jets n (criticalDim n) J a L positive
   let high:=bill+2+C*low
   have hiNN:0≤high:=by dsimp only [high];positivity
-  let money:=∑ i:Fin q₀,‖materialRowInsertion tensor i‖*((2:ℝ)^J*(columns*P)*max high 1)
-  have moneyNN:0≤money:=Finset.sum_nonneg (fun i _=>by positivity)
-  refine ⟨1+money,add_pos_of_pos_of_nonneg zero_lt_one moneyNN,?_⟩
+  obtain ⟨price,hprice,charged⟩ := comparison_column_price
+    (materialRowInsertion (n₁ := n) (q₁ := q₀) (S := S) tensor)
+    ((2:ℝ)^J*(columns*P)*max high 1) (by positivity)
+  refine ⟨price,hprice,?_⟩
   intro H hH
   let hess:=bill+1+H+C*low
   have hzNN:0≤hess:=by dsimp only [hess];positivity
@@ -246,7 +258,8 @@ theorem elected_original_frozen_positive_jet_prices_of_first_jets {Idx S:Type*} 
   have zero (x:E n) (inK:x∈K) : μ⁻¹*‖iteratedFDeriv ℝ 2 fn x‖≤hess := by
     have fromBase := source x inK 0 (Nat.zero_le _)
     have fromShift := pay 0 (Nat.zero_le _) x inK
-    simp only [Nat.zero_sub,pow_zero,Nat.zero_add,if_pos rfl] at fromBase fromShift
+    rw [if_pos (rfl : (0:ℕ) = 0)] at fromBase
+    simp only [Nat.zero_sub,pow_zero] at fromShift
     simpa only [one_mul,hess] using
       comparison_weighted_sum (t := 1) (r := 1) pos zero_le_one le_rfl le_rfl fromBase fromShift
   have above (l:ℕ) (lp:0<l) (ord:l≤J) (x:E n) (inK:x∈K) :
@@ -269,8 +282,7 @@ theorem elected_original_frozen_positive_jet_prices_of_first_jets {Idx S:Type*} 
   have covered:=projection v Ω K op inside fn smooth immersion classAt μ hess high pos hzNN hiNN scaled zero above
   have paid:=frozen_material_positive_jets tensor v op inside fn smooth μ hess high P pos hzNN hiNN
     covered zero above U columns bound k hk kJ z hz
-  change (v:ℝ)^k*‖iteratedFDeriv ℝ k row z‖≤1+money
-  exact paid.trans (show money ≤ 1+money from le_add_of_nonneg_left zero_le_one)
+  exact paid.trans charged
 
 /-- The previous open-domain interface uses the same preselected price
 and cap. Its extra evidence on the ambient open set is unnecessary. -/
