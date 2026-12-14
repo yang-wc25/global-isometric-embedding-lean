@@ -65,7 +65,7 @@ theorem RegisteredGridSpectrum.second_cell_gram (c : Cut) (y v : X) (hy : y ∈ 
 
 /-- At the owner of the cell the transported vector is exactly the
 input vector. No compatibility across different charts is needed. -/
-private theorem selected_owner_entry (c : Cut) (y v : X)
+theorem RegisteredGridSpectrum.selected_owner_entry (c : Cut) (y v : X)
     (target : y ∈ (site.chart (G.origin c)).target) (m : Row) (member : m ∈ G.labels c) :
     let j := G.origin c
     let row := site.forcing U V Z 0 j v v y
@@ -141,7 +141,7 @@ theorem RegisteredGridSpectrum.second_return_of_gram (c : Cut) (y v : X)
     by_contra live
     exact none ⟨m,hm,live⟩
   obtain ⟨m,member,live⟩ := find
-  obtain ⟨a,cell,label,read⟩ := selected_owner_entry G c y v target m member
+  obtain ⟨a,cell,label,read⟩ := G.selected_owner_entry c y v target m member
   have active : foldedIntegerSource row m ≠ 0 := by
     intro gone
     exact live (by simp only [term,gone,mul_zero,Complex.zero_re])
@@ -224,6 +224,7 @@ end History
 #print axioms RegisteredGridSpectrum.second_return_of_gram
 #print axioms RegisteredGridSpectrum.second_return_of_direction
 #print axioms GridSecondForcingAt.history_second_return
+#print axioms RegisteredGridSpectrum.selected_owner_entry
 
 end CriticalEmbedding.Convergence
 end
