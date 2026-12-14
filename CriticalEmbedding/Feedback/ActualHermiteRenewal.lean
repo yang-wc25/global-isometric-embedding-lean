@@ -21,6 +21,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryRowPrice
 import CriticalEmbedding.Feedback.ActualPrimaryOffset
 import CriticalEmbedding.Feedback.ActualPrimaryKernelSource
 import CriticalEmbedding.Feedback.ActualPrimaryProjectionPrice
+import CriticalEmbedding.Feedback.ActualPrimaryKernelPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -957,7 +958,13 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                         RegisteredActualProjectionPrices site par (R (groups slot).val).packet
                                           (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
                                           (registeredMaterialInversePrice n (material stage)
-                                            (rowCost stage) (inverseCost stage)) anchor)) ∧
+                                            (rowCost stage) (inverseCost stage)) anchor ∧
+                                        RegisteredActualPricedKernelSource site par (own (groups slot).val)
+                                          (R (groups slot).val).packet elected src other wave slot mask₀ anchor cost.primary
+                                          (quarticFeedbackSourceOrder grade depth 0) N
+                                          (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+                                          (registeredMaterialInversePrice n (material stage)
+                                            (rowCost stage) (inverseCost stage)) (src slot).center d₀ 1)) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -1929,6 +1936,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
         have projectionPrices : RegisteredActualProjectionPrices site par (R (groups slot).val).packet
             (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
             (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)) anchor := by
+          unfold RegisteredActualProjectionPrices
           intro mesh₀ cmp r₀ O₀ m hm width₀ fits₀
           obtain ⟨_,_,_,_,_,_,_,_,_,window₀,_⟩ := projection
           have boughtWidth : (width₀:ℝ) ≤ 2*(128*(v:ℝ)) := fits₀.trans (by
@@ -1957,6 +1965,21 @@ theorem RegisteredRadialData.renewed_hermite_grid
               (R (groups slot).val).packet elected src other wave₁ rfl (fun a => (weights a).1)
               slot mask₀ (src slot).center d₀ (contDiffOn_univ.mp cut.smooth) compact
               (held.trans (under.trans window))
+          have firstUnit := registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
+            (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+            mask₀ anchor cost.primary (src slot).center d₀ 1 rowPrices le_rfl (by simpa only [one_mul] using dLe)
+          have secondUnit := registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
+            (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+            mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 rowPrices
+            (by norm_num) secondWidth
+          have pricedKernel := registered_actual_priced_kernel_source site par (own (groups slot).val)
+            (R (groups slot).val).packet elected src other wave₁ slot mask₀ anchor cost.primary
+            (quarticFeedbackSourceOrder grade depth 0) N (quarticFeedbackSourceOrder grade depth 0)
+            (rowCost stage+1) (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+            (src slot).center d₀ 1 kernelSource firstUnit projectionPrices
+            (dLe.trans (le_mul_of_one_le_left baseWidth.property.le (by norm_num : (1:ℝ) ≤ 2))) (by
+              obtain ⟨_,_,_,_,_,_,held,under,_⟩ := projection
+              exact held.trans under)
           exact ⟨rowPrices,
             registered_actual_primary_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
@@ -1964,13 +1987,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
             registered_actual_primary_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
               mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) rowPrices secondSquare,
-            registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
-              (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
-              mask₀ anchor cost.primary (src slot).center d₀ 1 rowPrices le_rfl (by simpa only [one_mul] using dLe),
-            registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
-              (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
-              mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 rowPrices
-              (by norm_num) secondWidth,kernelSource,projectionPrices⟩
+            firstUnit,secondUnit,kernelSource,projectionPrices,pricedKernel⟩
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale
           origins baseWidth (Gzero.origin t) (idx t) := body t
