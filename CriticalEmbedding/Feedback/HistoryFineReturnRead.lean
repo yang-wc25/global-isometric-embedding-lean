@@ -149,7 +149,8 @@ theorem history_fine_return_read
       (Set.image_mono inter_subset_left).trans window⟩,supported⟩,⟨first,second⟩,?_,?_⟩
   · intro touched
     obtain ⟨x,hx,eq⟩ := touched
-    have present : p ∈ held := eq ▸ (show e.symm x ∈ held from hx.2)
+    have targetEq : e.symm x = p := eq
+    have present : p ∈ held := by rw [← targetEq]; exact hx.2
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,active,ball p present⟩
   · rw [delta]
     exact spent
