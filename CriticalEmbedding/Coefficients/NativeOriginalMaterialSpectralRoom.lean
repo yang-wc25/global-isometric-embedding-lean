@@ -1100,8 +1100,12 @@ theorem BufferedGaussianProgram.with_preferred_chart_prices
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
     BufferedGaussianChartProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
       tensor center core₀ inChart imm := by
-  have original := program.with_original_reader_bound imm href hf hflag sites solved geom
-  exact original.with_chart_geometry tensor center core₀ inChart closedCore imm
+  have original := BufferedGaussianProgram.with_original_reader_bound
+    b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
+    imm href hf hflag sites solved geom program
+  exact BufferedGaussianReaderProgram.with_chart_geometry
+    b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
+    tensor center core₀ inChart closedCore imm original
 
 end EarlySignedHistory
 
