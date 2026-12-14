@@ -68,7 +68,8 @@ open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
-open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open Incidence.ActualCopies DirectedMasterFunding
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives
 open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
