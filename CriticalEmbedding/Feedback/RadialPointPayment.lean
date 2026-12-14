@@ -132,10 +132,10 @@ variable {S F : Type*} {q : ℕ}
     occupiedFeedbackPalette U V Z 2 (tsupport (grid.partition c)))
   (second : V.hasLetterOrder 2) (third : Z.hasLetterOrder 3)
 
+include rooms source second third in
 /-- Sum the actual seed of each active nonzero source at most once per
 chart and label. There is no bound on the number of labels present
 somewhere in a chart. The fourth power counts both appended fields. -/
-include rooms source second third in
 theorem radial_observed_seed_sum
     (live : MixedPhysicalSite κ L n M) (same : site.amplitude = live.amplitude)
     (fresh : MixedPrimaryCover live W) (uses : live.uses C (live.forcing U W U 1))
@@ -183,10 +183,10 @@ theorem radial_observed_seed_sum
 
 variable {J : Type*} [Fintype J] [DecidableEq J]
 
+include rooms source second third in
 /-- Pay exactly the nonsingleton part of the installed spectrum. The
 only room price used is the previously bought one for the old fields.
 The new cover is used solely at the current observation. -/
-include rooms source second third in
 theorem radialFourthGrid_mixed_bill_at_point
     (base : MixedPhysicalSite κ L n M) (same : site.amplitude = base.amplitude)
     (fresh : MixedPrimaryCover (base.withMaterialPhases phase wave) W)
