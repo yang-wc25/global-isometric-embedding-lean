@@ -104,24 +104,17 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Endpoint Convergence Convergence.Smoothing Installation
 open Correction.Phase1
 universe u
-variable {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
-  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-local notation "X" => CriticalEmbedding.E n
-local notation "IM" => 𝓘(ℝ,X)
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
-local notation "Key" => (ℕ ⊕ ℕ)
-
-variable {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
-  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
-  (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
-  (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
-  (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
 
 /-- A unit determinant and zero centre error give an upper bound on
 the chosen kernel radius, even for a noncanonical choice. -/
-private theorem funded_spectral_le (C : MaterialGridKernelCosts) (R : MixedInverseRates)
+private theorem funded_spectral_le
+    {n : ℕ} {S F J : Type*}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F)
+    (C : MaterialGridKernelCosts) (R : MixedInverseRates)
     {t : ℝ} (ht : 0 < t) (paid : t⁻¹ ≤ (C.hessian:ℝ)) :
     (C.spectralFraction j dual basis R : ℝ) ≤ t := by
   let w := C.spectralFraction j dual basis R
@@ -134,7 +127,17 @@ private theorem funded_spectral_le (C : MaterialGridKernelCosts) (R : MixedInver
     (show 4*((C.hessian:ℝ)+1)*(w:ℝ) ≤ 1 by simpa only [zero_add] using unit)
   exact ((inv_mul_le_iff₀ ht).mp hmul).trans_eq (mul_one _)
 
-def SpatialGridPriceBook.fundedFraction (plan : SpatialGridPriceBook) (r : ℕ) :
+def SpatialGridPriceBook.fundedFraction
+    {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (plan : SpatialGridPriceBook) (r : ℕ) :
     {v : ℝ // 0 < v} :=
   let common := commonMaterialSpectralFraction
     (fun i ↦ (plan.kernel r i).spectralFraction j dual basis (plan.inverse r i))
@@ -144,17 +147,35 @@ def SpatialGridPriceBook.fundedFraction (plan : SpatialGridPriceBook) (r : ℕ) 
   materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared
     (commonMaterialDeterminantPrice (plan.seed r).determinant)
 
-def SpatialGridPriceBook.fundedCap (plan : SpatialGridPriceBook) (r : ℕ) : ℝ :=
-  pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r
+def SpatialGridPriceBook.fundedCap
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (plan : SpatialGridPriceBook) (r : ℕ) : ℝ :=
+  pricedGridAmplitudeCap (κ:=ℕ ⊕ ℕ) (q:=q) j dual basis ag geometry r
     (Convergence.Checks.outputGrade (blockExponent (r+1)))
     (fun i ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)) (plan.seed r)
     (SpatialGridPriceBook.fundedFraction j dual basis ag geometry collar plan r)
 
-local notation "capAt" => SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar
-
-theorem SpatialGridPriceBook.fundedCap_pos (plan : SpatialGridPriceBook) (r : ℕ) :
-    0 < capAt plan r :=
-  (pricedGridAmplitudeCap_spec (κ:=Key) (q:=q) j dual basis ag geometry r
+theorem SpatialGridPriceBook.fundedCap_pos
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (plan : SpatialGridPriceBook) (r : ℕ) :
+    0 < SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan r :=
+  (pricedGridAmplitudeCap_spec (κ:=ℕ ⊕ ℕ) (q:=q) j dual basis ag geometry r
     (Convergence.Checks.outputGrade (blockExponent (r+1)))
     (fun i ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)) (plan.seed r)
     (SpatialGridPriceBook.fundedFraction j dual basis ag geometry collar plan r)).1
@@ -173,14 +194,24 @@ private theorem funded_entry_le (r : ℕ) {a t : ℝ} (ha : 0 < a) (ht : 0 < t)
 Hessian allowance changes. The block prices, sampling parameters,
 executed weights and history types stay definitionally unchanged.
 The chosen spectral radii need not be monotone. -/
-theorem SpatialGridPriceBook.exists_funded_kernel (plan : SpatialGridPriceBook)
+theorem SpatialGridPriceBook.exists_funded_kernel
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (plan : SpatialGridPriceBook)
     (limit : ℕ → ℝ) (pos : ∀ r, 0 < limit r) :
     ∃ kernel : ℕ → Fin 3 → MaterialGridKernelCosts,
       (∀ r i, (kernel r i).angles = (plan.kernel r i).angles ∧
         (kernel r i).rowSlope = (plan.kernel r i).rowSlope ∧
         (plan.kernel r i).hessian ≤ (kernel r i).hessian) ∧
-      ∀ r, capAt {plan with kernel := kernel} r ≤ min (capAt plan r) (limit r) := by
-  let target := fun r ↦ min (capAt plan r) (limit r)
+      ∀ r, SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar {plan with kernel := kernel} r ≤ min (SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan r) (limit r) := by
+  let target := fun r ↦ min (SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan r) (limit r)
   have hp (r : ℕ) : 0 < target r := lt_min
     (SpatialGridPriceBook.fundedCap_pos (q:=q) j dual basis ag geometry collar plan r) (pos r)
   let den := fun r ↦ (Real.sqrt (n:ℝ)+1) *
@@ -215,73 +246,126 @@ theorem SpatialGridPriceBook.exists_funded_kernel (plan : SpatialGridPriceBook)
 
 namespace SpatialGridPriceBook
 
-local notation "Pos" => {v : ℝ // 0 < v}
-
 /-- The parameters used by the executed weights at this grade. -/
-def samplingAt (plan : SpatialGridPriceBook) (r : ℕ) : PhysicalFeedbackParameters n r :=
-  pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r
+def samplingAt
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag)
+    (plan : SpatialGridPriceBook) (r : ℕ) : PhysicalFeedbackParameters n r :=
+  pricedGridParameters (κ:=ℕ ⊕ ℕ) (q:=q) j dual basis ag geometry r
     (Convergence.Checks.outputGrade (blockExponent (r+1)))
     (fun i ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)) (plan.seed r)
 
-def fourthAt (plan : SpatialGridPriceBook) (r : ℕ) : ForcingSeedRate :=
+def fourthAt
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag)
+    (plan : SpatialGridPriceBook) (r : ℕ) : ForcingSeedRate :=
   installedSpatialGramRate (q:=q) j dual basis ag geometry r
     (Convergence.Checks.outputGrade (blockExponent (r+1))) (plan.inverse r) (plan.seed r)
-
-local notation "parameters" => samplingAt (q:=q) j dual basis ag geometry
-local notation "fourth" => fourthAt (q:=q) j dual basis ag geometry
 
 /-- The external allowance may already incorporate estimates from earlier
 stages. A smaller kernel radius does not alter the elected losses or the
 velocity tables. -/
-def stageLimit (plan : SpatialGridPriceBook) (r : ℕ) (target allowance : Pos) : Pos :=
-  let gram := installedSpatialGramLimit r (fourth plan r) target target.2
-  let fit := installedSpatialCollarLimit (parameters plan r) (plan.seed r)
+def stageLimit
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag)
+    (plan : SpatialGridPriceBook) (r : ℕ) (target allowance : {v : ℝ // 0 < v}) : {v : ℝ // 0 < v} :=
+  let gram := installedSpatialGramLimit r (fourthAt (q:=q) j dual basis ag geometry plan r) target target.2
+  let fit := installedSpatialCollarLimit (samplingAt (q:=q) j dual basis ag geometry plan r) (plan.seed r)
   let band := fundedBandLimit r (plan.seed r).buffered target
   ⟨min (allowance:ℝ) (min (gram:ℝ) (min (fit:ℝ) (band:ℝ))),
     lt_min allowance.2 (lt_min gram.2 (lt_min fit.2 band.2))⟩
 
-local notation "stage" => stageLimit (q:=q) j dual basis ag geometry
-
-theorem exists_funded_stage_limits (plan : SpatialGridPriceBook)
-    (target allowance : ℕ → Pos) :
+theorem exists_funded_stage_limits
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (plan : SpatialGridPriceBook)
+    (target allowance : ℕ → {v : ℝ // 0 < v}) :
     ∃ kernel : ℕ → Fin 3 → MaterialGridKernelCosts,
       (∀ r i, (kernel r i).angles = (plan.kernel r i).angles ∧
         (kernel r i).rowSlope = (plan.kernel r i).rowSlope ∧
         (plan.kernel r i).hessian ≤ (kernel r i).hessian) ∧
       ∀ r,
         let nextPlan := {plan with kernel := kernel}
-        capAt nextPlan r ≤ capAt plan r ∧
-        capAt nextPlan r ≤ (stage nextPlan r (target r) (allowance r):ℝ) := by
+        SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar nextPlan r ≤ SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan r ∧
+        SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar nextPlan r ≤ (stageLimit (q:=q) j dual basis ag geometry nextPlan r (target r) (allowance r):ℝ) := by
   obtain ⟨kernel,fees,paid⟩ := exists_funded_kernel (q:=q) j dual basis ag geometry collar plan
-    (fun r ↦ (stage plan r (target r) (allowance r):ℝ))
-    (fun r ↦ (stage plan r (target r) (allowance r)).2)
+    (fun r ↦ (stageLimit (q:=q) j dual basis ag geometry plan r (target r) (allowance r):ℝ))
+    (fun r ↦ (stageLimit (q:=q) j dual basis ag geometry plan r (target r) (allowance r)).2)
   exact ⟨kernel,fees,fun r ↦ le_min_iff.mp (paid r)⟩
 
-theorem stageLimit_spec (plan : SpatialGridPriceBook) (r : ℕ) (target allowance : Pos)
-    {h : ℝ} (hp : 0 < h) (small : h ≤ (stage plan r target allowance:ℝ)) :
-    h ≤ allowance ∧ ((fourth plan r).coefficient:ℝ)*h^(blockExponent r/64) ≤ min (target:ℝ) 1 ∧
-    h ≤ (installedSpatialCollarLimit (parameters plan r) (plan.seed r):ℝ) ∧
+theorem stageLimit_spec
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag)
+    (plan : SpatialGridPriceBook) (r : ℕ) (target allowance : {v : ℝ // 0 < v})
+    {h : ℝ} (hp : 0 < h) (small : h ≤ (stageLimit (q:=q) j dual basis ag geometry plan r target allowance:ℝ)) :
+    h ≤ allowance ∧ ((fourthAt (q:=q) j dual basis ag geometry plan r).coefficient:ℝ)*h^(blockExponent r/64) ≤ min (target:ℝ) 1 ∧
+    h ≤ (installedSpatialCollarLimit (samplingAt (q:=q) j dual basis ag geometry plan r) (plan.seed r):ℝ) ∧
     h ≤ (fundedBandLimit r (plan.seed r).buffered target:ℝ) ∧
     (commonMaterialDeterminantPrice (plan.seed r).buffered.determinant:ℝ)*
       h^physicalFeedbackGain r ≤ (target:ℝ) := by
   have paid := le_min_iff.mp small
   have gram := le_min_iff.mp paid.2
   have fit := le_min_iff.mp gram.2
-  exact ⟨paid.1,installedSpatialGramLimit_spec r (fourth plan r) target target.2 hp gram.1,
+  exact ⟨paid.1,installedSpatialGramLimit_spec r (fourthAt (q:=q) j dual basis ag geometry plan r) target target.2 hp gram.1,
     fit.1,fit.2,fundedBandLimit_spec r (plan.seed r).buffered target hp fit.2⟩
 
 /-- The center family can depend on the selected map and scale. The
 lattice origin can even depend on the mesh. The proof uses no failed
 source or special value of the prescribed metric. -/
-theorem exists_funded_mesh (plan : SpatialGridPriceBook) {blocks : ℕ → TransferBlock}
-    {c : idx → X} {s : Pos} {hs : (s:ℝ) ≤ 1}
-    {g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
-    {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
+theorem exists_funded_mesh
+    {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
+    (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (plan : SpatialGridPriceBook) {blocks : ℕ → TransferBlock}
+    {c : idx → CriticalEmbedding.E n} {s : {v : ℝ // 0 < v}} {hs : (s:ℝ) ≤ 1}
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+    {Fstar : M → CriticalEmbedding.E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
     (std : PhysicalIterationStandard ag c s hs blocks g Fstar σ r p)
     (exp : (blocks r).ε = blockExponent r/2048)
-    (eligible : p.amplitude ≤ capAt plan r)
-    (small : p.amplitude ≤ (installedSpatialCollarLimit (parameters plan r) (plan.seed r):ℝ)) :
-    let P := parameters plan r
+    (eligible : p.amplitude ≤ SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan r)
+    (small : p.amplitude ≤ (installedSpatialCollarLimit (samplingAt (q:=q) j dual basis ag geometry plan r) (plan.seed r):ℝ)) :
+    let P := samplingAt (q:=q) j dual basis ag geometry plan r
     let fraction := fundedFraction j dual basis ag geometry collar plan r
     ∃ b : {t : ℝ // 0 < t},
       (b:ℝ) = physicalGridSpacing p.amplitude p.width (blocks r).ε P.detLoss fraction ∧
@@ -293,7 +377,7 @@ theorem exists_funded_mesh (plan : SpatialGridPriceBook) {blocks : ℕ → Trans
       (∀ (i : Fin 3) (Δ : ℝ), p.amplitude^P.detLoss ≤ ((plan.seed r).determinant i:ℝ)*Δ →
         (b:ℝ) ≤ Δ ∧ materialGridRadius n b ≤
           ((plan.kernel r i).spectralFraction j dual basis (plan.inverse r i):ℝ)*Δ) ∧
-      ∀ o : idx → X, ∃ box : Finset (Fin n → ℤ),
+      ∀ o : idx → CriticalEmbedding.E n, ∃ box : Finset (Fin n → ℤ),
         ∃ stencil : ∀ a z, z ∈ tsupport (ag.part a) →
           gridCardinalStencil (nativeChart (ag.nativeCharts c s a) (o a) b z) ⊆ box,
         (∀ z, ((physicalGridPartition ag c s o b box stencil).fintsupport z).card ≤
