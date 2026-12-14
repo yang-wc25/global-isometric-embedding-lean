@@ -179,6 +179,71 @@ local notation:max "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ
 local notation:max "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
 
+/-- Before requesting any width, fix the complete prefix ratios, the
+graph placement and its actual material parameter. The terminal
+history contains the next grade on the same installed map. -/
+def InstalledFirstTableHistories : Prop :=
+  ∀ cap>(0:ℝ),WeightMetricAllowance g atlas cap →
+    ∀ request : ℕ → ℝ,(∀ j,0<request j) → ∀ room : ℝ,∀ positive : 0<room,
+      let allow := weightInitialAllowance request cap
+      ∃ hp : ∀ j,0<allow j,∃ (collar : PrefixChartCollars atlas bCount) (held τ : ℝ)
+        (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb),
+        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
+          ((debit held τ t).family A) A fee η u,
+        1≤held ∧ τ∈Ioc (0:ℝ) 1 ∧ (∀ i,t i∈Ioc (0:ℝ) 1) ∧
+        0<A ∧ 0<fee ∧ η∈Ioc (0:ℝ) (1/4) ∧ 0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧
+        OriginalCorrectionFirstTableHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+          (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive) collar held τ t A fee η u pl
+
+include hh seed spray q rawSmooth in
+theorem elect_first_table_histories
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    InstalledFirstTableHistories (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields) := by
+  classical
+  intro mc hm geom request req room positive allow
+  have hp := weightInitialAllowance_pos req hm
+  obtain ⟨collar,C,one,stages⟩ := elect_original_installed_first_table
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive)
+    href imm (fun i => (inner i).1) (fun i => (inner i).2) hsf hds hd outer layer
+    (finiteInstallationPaymentFirsts «D» (@firsts)) hn hz solved prices mc geom (min_le_right _ _)
+  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,buy⟩ := stages C le_rfl
+  obtain ⟨A,hA,μpos,μunit⟩ := reference_slope_for_installed_ratios hτ ht hmax
+  obtain ⟨η,hη,u,pl,history⟩ := buy A hA
+  exact ⟨hp,collar,C,τ,t,A,fee,η,u,pl,one,hτ,ht,hA.1,hfee,hη,μpos,μunit,history⟩
+
+theorem InstalledFirstTableHistories.starts
+    (prepared : InstalledFirstTableHistories (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields))
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+      dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
+    FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
+  classical
+  intro mc hm geom request req room positive allow
+  obtain ⟨hp,collar,held,τ,t,A,fee,η,u,pl,_,_,_,_,_,_,μpos,μunit,history⟩ :=
+    prepared mc hm geom request req room positive
+  refine ⟨hp,?_⟩
+  intro bound hb
+  obtain ⟨F,r,inBound,installed,refs⟩ :=
+    OriginalCorrectionFirstTableHistory.embedded_first_table (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive)
+      (U:=collar) history bound hb hdist
+  exact ⟨F,r,A*(termR τ t),inBound,μpos,μunit,installed,refs⟩
+
 include hh seed spray q rawSmooth in
 theorem elect_first_table_block_starts
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -193,24 +258,49 @@ theorem elect_first_table_block_starts
     (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
       dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
     FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
-  classical
-  intro mc hm geom request req room positive allow
-  have hp := weightInitialAllowance_pos req hm
-  obtain ⟨collar,C,one,stages⟩ := elect_original_installed_first_table
-    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
-    (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive)
-    href imm (fun i => (inner i).1) (fun i => (inner i).2) hsf hds hd outer layer
-    (finiteInstallationPaymentFirsts «D» (@firsts)) hn hz solved prices mc geom (min_le_right _ _)
-  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,buy⟩ := stages C le_rfl
-  obtain ⟨A,hA,μpos,μunit⟩ := reference_slope_for_installed_ratios hτ ht hmax
-  obtain ⟨η,hη,u,pl,history⟩ := buy A hA
-  refine ⟨hp,?_⟩
-  intro bound hb
-  obtain ⟨F,r,inBound,installed,refs⟩ :=
-    OriginalCorrectionFirstTableHistory.embedded_first_table (rawSmooth:=rawSmooth) (core:=core)
-      (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive)
-      (U:=collar) history bound hb hdist
-  exact ⟨F,r,A*(termR τ t),inBound,μpos,μunit,installed,refs⟩
+  have prepared := elect_first_table_histories (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices
+  exact InstalledFirstTableHistories.starts (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (blocks:=blocks) prepared hdist
+
+include hh rawSmooth in
+/-- A single pair of Gaussian parameters is chosen before the physical
+atlas, the block family and the subsequent cap requests. The actual
+Fourier readings and every terminal history use the same second parameter. -/
+theorem GaussianMaterialProgram.to_uniform_first_table_histories (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (rotation : GaussianMaterialProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
+    ∃ (B' : M×ℝ → Arr) (live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B'),
+    ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ W : Set Parameter,IsOpen W → 0∈W →
+      ∃ q∈W,∃ p∈W,extra p ∧ Regular B' p imm ∧ Rotation B' p imm ∧
+        OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+          (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (χ:=χ)
+          (weight:=weight) (weak:=weak) (fields:=fields) live p ∧
+        MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
+        (∀ y∈Units B',y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Gaussian B' imm q sign y) ∧
+        ∀ {α : Type*} [Fintype α] {A : BufferedScalarAtlas α n M} (blocks₀ : PhysicalTransferBlocks A),
+          InstalledFirstTableHistories (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₀)
+            (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+            (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields) := by
+  obtain ⟨_,_,B',_,_,_,_,_,live,pick⟩ := rotation
+  refine ⟨B',live,?_⟩
+  intro extra ae W op zero
+  obtain ⟨q,hq,p,hit,test,groups,rot,unit,read,pair,gauss⟩ := pick extra ae W op zero
+  refine ⟨q,hq,p,hit,test,groups,rot,read,pair,gauss,?_⟩
+  intro α inst A blocks₀
+  exact elect_first_table_histories (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₀)
+    href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices
 
 include hh rawSmooth in
 theorem GaussianMaterialProgram.to_first_table_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -232,14 +322,55 @@ theorem GaussianMaterialProgram.to_first_table_starts (href : ContMDiff IM 𝓘(
         MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
         (∀ y∈Units B',y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Gaussian B' imm q sign y) ∧
         FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
-  obtain ⟨_,_,B',_,_,_,_,_,live,pick⟩ := rotation
+  obtain ⟨B',live,choose⟩ := GaussianMaterialProgram.to_uniform_first_table_histories
+    (b:=b) (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices rotation
   refine ⟨B',live,?_⟩
   intro extra ae W op zero
-  obtain ⟨q,hq,p,hit,test,groups,rot,unit,read,pair,gauss⟩ := pick extra ae W op zero
+  obtain ⟨q,hq,p,hit,test,groups,rot,_,pair,gauss,prepared⟩ := choose extra ae W op zero
   refine ⟨q,hq,p,hit,test,groups,rot,pair,gauss,?_⟩
-  exact elect_first_table_block_starts (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
-    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
-    href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices hdist
+  exact InstalledFirstTableHistories.starts (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (blocks:=blocks) (prepared (A:=atlas) blocks) hdist
+
+include hh in
+/-- Elect the code, integer, cutoff and pair of rotations on the
+original graph before the physical atlas and its transfer grades. -/
+theorem NamedGaussianGraphFiber.uniform_first_table_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
+    (f₀ : «D».Inputs → M → ℝ) (hf₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ)) (library : BankCutoffLibrary (I:=IM) bank)
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ))
+    (fiber : NamedGaussianGraphFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+      dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
+    ∀ {α : Type*} [Fintype α] {A : BufferedScalarAtlas α n M} (blocks₀ : PhysicalTransferBlocks A),
+      FirstTableBlockStarts blocks₀ g h₇ (fun x => s • height x) cb db := by
+  classical
+  let raw' : «D».Inputs → M → ℝ := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+  let base' : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
+    code,inCode,detect,pick⟩ := fiber
+  have rawSmooth (j : «D».Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw' j) :=
+    (hf₀ j).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
+  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,rest⟩ :=
+    pick 1 zero_lt_one univ isOpen_univ (mem_univ _)
+  obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
+  have pay := original_copy_firsts_and_election.{_,0,0} «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ 1
+    sites tubes (library.1 θ hθ) code C candidate copies coupled
+  obtain ⟨ε,interval,⟨solved,geom,rotation,prices⟩,firsts⟩ := pay 1 zero_lt_one
+  obtain ⟨B',live,acquire⟩ := GaussianMaterialProgram.to_uniform_first_table_histories
+    (b:=b) (hh:=hh) (seed:=seed)
+    (rawSmooth:=rawSmooth) (core:=K) (copies:=copies) href imm inner prog.switch_smooth
+    sites.layout.selector_smooth sites.layout.donor_smooth sites.layout.selector_plateau layer
+    (@firsts) hn hz solved prices rotation
+  obtain ⟨q₀,_,p,_,_,groups,hrot,read,pair,both,prepared⟩ :=
+    acquire (fun _ => True) (Filter.Eventually.of_forall fun _ => trivial) univ isOpen_univ (mem_univ _)
+  intro α inst A blocks₀
+  exact InstalledFirstTableHistories.starts (rawSmooth:=rawSmooth) (core:=K)
+    (copies:=copies) (blocks:=blocks₀) (prepared (A:=A) blocks₀) hdist
 
 include hh in
 theorem NamedGaussianGraphFiber.first_table_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -254,26 +385,31 @@ theorem NamedGaussianGraphFiber.first_table_starts (href : ContMDiff IM 𝓘(ℝ
     (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
       dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
     FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
+  exact NamedGaussianGraphFiber.uniform_first_table_starts (b:=b) («D»:=«D») (seed:=seed)
+    (C:=C) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+    (cb:=cb) (db:=db) (lim:=lim) (weight:=weight) (weak:=weak) (fields:=fields) (hh:=hh)
+    href imm r Nmin f₀ hf₀ t old bank library w region fiber hdist (A:=atlas) blocks
+
+include hh in
+/-- Select the inventory and one code region before passing the
+resulting named fiber to every physical atlas. -/
+theorem GaussianGraphMaterialData.uniform_first_table_starts {F : M → Amb}
+    {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) F x)} (sm : ContMDiff IM 𝓘(ℝ,Amb) ∞ F)
+    {regions : M → Set M} {Nmin : Fin 2 → ℕ}
+    (material : GaussianGraphMaterialData F imm g regions Nmin g₀ h₇ height s dist cb db lim)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+      dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
+    ∀ {α : Type*} [Fintype α] {A : BufferedScalarAtlas α n M} (blocks₀ : PhysicalTransferBlocks A),
+      FirstTableBlockStarts blocks₀ g h₇ (fun x => s • height x) cb db := by
   classical
-  let raw' : «D».Inputs → M → ℝ := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
-  let base' : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
-  obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
-    code,inCode,detect,pick⟩ := fiber
-  have rawSmooth (j : «D».Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw' j) :=
-    (hf₀ j).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
-  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ :=
-    pick 1 zero_lt_one univ isOpen_univ (mem_univ _)
-  obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
-  have pay := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ 1
-    sites tubes (library.1 θ hθ) code C candidate copies coupled
-  obtain ⟨ε,interval,⟨solved,geom,rotation,prices⟩,firsts⟩ := pay 1 zero_lt_one
-  obtain ⟨B',live,acquire⟩ := GaussianMaterialProgram.to_first_table_starts (b:=b) (hh:=hh) (seed:=seed)
-    (rawSmooth:=rawSmooth) (core:=K) (copies:=copies) (blocks:=blocks) href imm inner prog.switch_smooth
-    sites.layout.selector_smooth sites.layout.donor_smooth sites.layout.selector_plateau layer
-    (@firsts) hn hz solved prices rotation hdist
-  obtain ⟨q₀,_,p,_,_,groups,hrot,pair,both,starts⟩ :=
-    acquire (fun _ => True) (Filter.Eventually.of_forall fun _ => trivial) univ isOpen_univ (mem_univ _)
-  exact starts
+  obtain ⟨seed,w,weak,fields,r,hr,pos,«D»,hD,C,minor,distance,old,ho,bank,hb,lib,num,t,original,basic,choose⟩ := material
+  have room : 0<volume (univ : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) :=
+    isOpen_univ.measure_pos volume Set.univ_nonempty
+  have fiber := choose univ room
+  exact NamedGaussianGraphFiber.uniform_first_table_starts («D»:=«D») (seed:=seed) (C:=C) (b:=_) (g:=g)
+    (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
+    (weight:=w) (weak:=weak) (fields:=fields) (hh:=hh)
+    sm imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank lib num univ fiber hdist
 
 include hh in
 theorem GaussianGraphMaterialData.first_table_starts {F : M → Amb}
@@ -283,20 +419,21 @@ theorem GaussianGraphMaterialData.first_table_starts {F : M → Amb}
     (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
       dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
     FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
-  classical
-  obtain ⟨seed,w,weak,fields,r,hr,pos,«D»,hD,C,minor,distance,old,ho,bank,hb,lib,num,t,original,basic,choose⟩ := material
-  have room : 0<volume (univ : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) :=
-    isOpen_univ.measure_pos volume Set.univ_nonempty
-  exact NamedGaussianGraphFiber.first_table_starts («D»:=«D») (seed:=seed) (C:=C) (b:=_) (g:=g)
-    (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
-    (weight:=w) (weak:=weak) (fields:=fields) (hh:=hh) (blocks:=blocks)
-    sm imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank lib num univ (choose univ room) hdist
+  exact GaussianGraphMaterialData.uniform_first_table_starts (g:=g) (g₀:=g₀) (h₇:=h₇)
+    (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
+    (hh:=hh) (F:=F) (imm:=imm) (regions:=regions) (Nmin:=Nmin) sm material hdist (A:=atlas) blocks
 
 #print axioms OriginalCorrectionFirstTableHistory.embedded_first_table
 #print axioms FirstTableBlockStarts
+#print axioms InstalledFirstTableHistories
+#print axioms elect_first_table_histories
+#print axioms InstalledFirstTableHistories.starts
+#print axioms GaussianMaterialProgram.to_uniform_first_table_histories
 #print axioms elect_first_table_block_starts
 #print axioms GaussianMaterialProgram.to_first_table_starts
+#print axioms NamedGaussianGraphFiber.uniform_first_table_starts
 #print axioms NamedGaussianGraphFiber.first_table_starts
+#print axioms GaussianGraphMaterialData.uniform_first_table_starts
 #print axioms GaussianGraphMaterialData.first_table_starts
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

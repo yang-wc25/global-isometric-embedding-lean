@@ -66,6 +66,24 @@ theorem BufferedGaussianMaterialData.original_point_data
   exact OriginalGaussianNeighborhoodAt.to_point
     ((Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)) (stable y hy hit sign hs)
 
+/-- Price the first two grades of any given physical family directly
+from the supplied buffered program. No new material election is used. -/
+theorem BufferedGaussianMaterialData.first_table_starts
+    {P : M → Amb} {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) P x)}
+    {g g₀ : Draft.Metric n M} {U : M → Set M} {Nmin : Fin 2 → ℕ}
+    {h₇ : 7≤n} {height : M → CriticalEmbedding.E Q} {s : ℝ}
+    {dist : M → M → ℝ} {cb db : ℝ} {f : M → Amb}
+    (buffered : BufferedGaussianMaterialData P imm g U Nmin g₀ h₇ height s dist cb db f)
+    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) (smooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ P)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+      dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
+    ∀ {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas),
+      FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
+  have material := BufferedGaussianMaterialData.original_point_data buffered
+  exact GaussianGraphMaterialData.uniform_first_table_starts (g:=g) (g₀:=g₀) (h₇:=h₇)
+    (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=f)
+    (hh:=hh) (F:=P) (imm:=imm) (regions:=U) (Nmin:=Nmin) smooth material hdist
+
 /-- The reference and both approximation estimates are fixed before
 the neighbourhood or integer bounds are specified. For each choice of
 those bounds the buffered program comes from its responding material. -/
@@ -143,18 +161,14 @@ theorem original_metric_first_tables
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,hb,embed,_,hh,_,_,s,hs,g₀,cb,db,reserve,half,margin,_,_,choose⟩ :=
     original_metric_uniform_buffered_reference_starts hn g
-  let H := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
   intro f exactGram contract
   obtain ⟨P,a,ha,small,smooth,inj,close,diff,serve⟩ := choose f exactGram contract
   have buffered := (serve U hU Nmin).2
-  have material := BufferedGaussianMaterialData.original_point_data buffered
   intro «ι» inst atlas blocks
-  exact GaussianGraphMaterialData.first_table_starts (g:=g) (g₀:=g₀) (h₇:=h₇)
-    (height:=H) (s:=s) (dist:=fun x y : M => (riemannianEDist IM x y).toReal)
-    (cb:=cb) (db:=db) (lim:=f) (hh:=hh) (blocks:=blocks) (F:=P) (imm:=inj)
-    (regions:=U) (Nmin:=Nmin) smooth material rfl
+  exact BufferedGaussianMaterialData.first_table_starts buffered hh smooth rfl blocks
 
+#print axioms BufferedGaussianMaterialData.first_table_starts
 #print axioms BufferedGaussianMaterialData.original_point_data
 #print axioms original_metric_uniform_buffered_reference_starts
 #print axioms original_metric_first_tables
