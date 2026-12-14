@@ -35,11 +35,11 @@ theorem MixedIntegerWord.body_subset_folded_source
   rintro _ ⟨y,hy,rfl⟩
   let active := {x | x ∈ e.source ∧ ∃ u v, foldedIntegerSource (source u v (e x)) word.label ≠ 0}
   by_contra outside
-  have near : ∀ᶠ z in 𝓝 y, e.symm z ∉ closure active :=
-    (e.continuousAt_symm (inside hy)) (isClosed_closure.isOpen_compl.mem_nhds outside)
+  have nearbySource : ∀ᶠ z in 𝓝 y, e.symm z ∉ closure active :=
+    (e.continuousAt_symm (inside hy)) ((show IsClosed (closure active) from isClosed_closure).isOpen_compl.mem_nhds outside)
   have dense : ∃ᶠ z in 𝓝 y, z ∈ word.domain ∧ (word.forcing.1 z ≠ 0 ∨ word.forcing.2 z ≠ 0) :=
     mem_closure_iff_frequently.mp hy
-  obtain ⟨z,⟨hz,nz⟩,missing⟩ := (dense.and_eventually near).exists
+  obtain ⟨z,⟨hz,nz⟩,missing⟩ := (dense.and_eventually nearbySource).exists
   have hit := e.map_target (domain hz)
   have zero (u v : CriticalEmbedding.E n) :
       foldedIntegerSource (source u v (e (e.symm z))) word.label = 0 := by
