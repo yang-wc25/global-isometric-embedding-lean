@@ -1,0 +1,152 @@
+$ lake build CriticalEmbedding.Coefficients.NativeRadialGaussianParameters
+[exit=1 duration=33.36s]
+⚠ [2564/2684] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2684] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2885/2888] Replayed CriticalEmbedding.Convergence.Smoothing.ChartSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2886/2888] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.tangentChartChange_eq_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_fromOtherChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:207:0: 'CriticalEmbedding.Convergence.Smoothing.formFromChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:208:0: 'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:209:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2887/2888] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:163:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:164:0: 'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:165:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:166:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:167:0: 'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:168:0: 'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:169:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:170:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2888/2888] Building CriticalEmbedding.Coefficients.NativeRadialGaussianParameters (17s)
+warning: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.setup.json --json
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:37:88: Invalid field `ne'`: The environment does not contain `Real.lt.ne'`, so it is not possible to project the field `ne'` from an expression
+  hx
+of type `Real.lt✝ 0 (id x✝)`
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:73:6: failed to synthesize instance of type class
+  IsBoundedSMul ℝ (ChartForm (E n))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:74:8: failed to synthesize instance of type class
+  IsBoundedSMul ℝ (ChartForm (E n))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:67:25: unsolved goals
+n : ℕ
+smooth : ContDiffOn ℝ ∞ (fun p => radialGroundGain n p.1) (Ioi 0 ×ˢ univ)
+⊢ ContDiffOn ℝ ∞ (fun p => radialGaussianParameters n p.1 p.2) (Ioi 0 ×ˢ univ)
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:82:6: failed to synthesize instance of type class
+  Norm (ℝ × RadialGaussianTuple n [×l]→L[ℝ] RadialGaussianTuple n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:89:32: failed to synthesize instance of type class
+  ProperSpace (RadialGaussianTuple n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:91:66: Type mismatch: After simplification, term
+  hq
+ has type
+  ‖q‖ ≤ value
+but is expected to have type
+  dist q 0 ≤ value
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:132:43: Application type mismatch: The argument
+  upper₁ unit second ?m.583
+has type
+  ‖α‖ * ‖v.2.1‖ ≤ (a + a ^ n) * value
+but is expected to have type
+  ‖α • v.2.1‖ ≤ (1 + r + (1 + r) ^ n) * value
+in the application
+  And.intro (upper₁ unit second ?m.583)
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:133:4: Application type mismatch: The argument
+  upper₁ unit third ?m.591
+has type
+  ‖α‖ * ‖v.2.2.1‖ ≤ (a + a ^ n) * value
+but is expected to have type
+  ‖α • v.2.2.1‖ ≤ (1 + r + (1 + r) ^ n) * value
+in the application
+  And.intro (upper₁ unit third ?m.591)
+error: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:133:22: Application type mismatch: The argument
+  norm_nonneg ?m.590
+has type
+  0 ≤ @norm ?m.588 SeminormedAddGroup.toNorm ?m.590
+but is expected to have type
+  0 ≤ @norm (ChartForm (E n)) ContinuousLinearMap.hasOpNorm v.2.2.1
+in the application
+  upper₁ unit third (norm_nonneg ?m.590)
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:136:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialGroundGain_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:137:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialGroundGain_smooth' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:138:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialGroundGain_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:139:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radial_sampled_factor_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:140:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialGaussianParameters_smooth' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:141:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialGaussianParameters_compact_price' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeRadialGaussianParameters.lean:142:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialGaussianParameters_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.NativeRadialGaussianParameters
+error: build failed
