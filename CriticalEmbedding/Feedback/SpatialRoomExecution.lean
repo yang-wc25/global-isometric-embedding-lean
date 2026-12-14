@@ -90,7 +90,7 @@ theorem ModeEntry.quadratic_rooms_component
     let input := fun (a : Fin G.count) ↦
       (R 0).buffered.words j dual basis (base a).blank (L.chart (base a).source)
           L.G L.slope L.amplitude (grade+3+depth) ∧
-      MixedWordNativeSource j (base a) L U U U 0 (grade+3+depth) (mask a) ∧
+      Nonempty (MixedWordNativeSource j (base a) L U U U 0 (grade+3+depth) (mask a)) ∧
       G.body (mixedGridCell G.labels a) ⊆ (base a).domain ∧
       (L.chart (base a).source).symm '' (base a).outerBody ⊆ L.window (base a).source ∧
       (blockExponent r ≤ (base a).exponent ∧ (base a).exponent ≤ L.exponent) ∧
@@ -139,10 +139,10 @@ theorem ModeEntry.quadratic_rooms_component
     · intro a s tag _ other
       have missing : (0:Fin 3) = 2 := tag.symm.trans other
       exact ((by decide : (0:Fin 3) ≠ 2) missing).elim
-    · intro a s t tag _ _ _ other
+    · intro a s t tag _ _ _ _ other
       have missing : (1:Fin 3) = 2 := tag.symm.trans other
       exact ((by decide : (1:Fin 3) ≠ 2) missing).elim
-    · intro a s t tag ne support distinct _
+    · intro a s t tag ne support _ distinct _
       exact independent a s t tag ne support distinct
   have letters (b : idx) (z : CriticalEmbedding.E n) (hz : z ∈ site.obs b) :
       ((occupiedFeedbackPalette U U U 0 {(site.chart b).symm z}).card:ℝ) ≤
@@ -154,7 +154,7 @@ theorem ModeEntry.quadratic_rooms_component
   obtain ⟨placed,bill⟩ := ModeEntry.selected_modes (q:=q) j dual basis site.atlas geometry rim
     site phase wave entry rfl rfl tiny G overlap shape keep cover.hasLetterOrder
     (fun h ↦ by omega) (fun h ↦ by omega) letters
-    (fun a ha ↦ (rows a ha).1) (fun a ha ↦ (rows a ha).2.1)
+    (fun a ha ↦ (rows a ha).1) (fun a ha ↦ Classical.choice (rows a ha).2.1)
     (fun a ha ↦ (rows a ha).2.2.1) (fun a ha ↦ (rows a ha).2.2.2.1)
     (fun a ha ↦ (rows a ha).2.2.2.2.1) (fun a ha ↦ (rows a ha).2.2.2.2.2.1)
     (fun a ha ↦ (rows a ha).2.2.2.2.2.2)
@@ -177,14 +177,14 @@ theorem ModeEntry.quadratic_rooms_component
       have ne : (0:Fin 3) ≠ 1 := by decide
       exact ⟨doubleFields t,field,fun _ ↦ rfl,fun bad ↦ (ne bad).elim,fun _ ↦ bound,
         fun bad ↦ (ne bad).elim⟩
-    · intro t s v tag ne support ray
+    · intro t s v tag ne support _ ray
       obtain ⟨field,bound⟩ := collinear t s v tag ne support ray
       unfold want
       rw [tag]
       have diff : (1:Fin 3) ≠ 0 := by decide
       exact ⟨rayFields t,field,fun bad ↦ (diff bad).elim,fun _ ↦ rfl,fun bad ↦ (diff bad).elim,
         fun _ ↦ bound⟩
-    · intro t s v tag _ _ _
+    · intro t s v tag _ _ _ _
       obtain ⟨read,field,ready,imag,support,_⟩ := placed t tag
       unfold want
       rw [tag]
