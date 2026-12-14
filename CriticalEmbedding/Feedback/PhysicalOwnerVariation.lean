@@ -24,19 +24,21 @@ private theorem owner_sign_probe (S : Finset G) (x y : G →₀ ℝ) :
     map_add' := fun a b => by simp only [Finsupp.add_apply,mul_add,Finset.sum_add_distrib] }
   refine ⟨T,fun m => if m ∈ S then sign m else 0,?_,?_,?_⟩
   · intro m
+    change |(if m ∈ S then sign m else (0 : ℝ))| ≤ 1
     unfold sign
     split_ifs <;> norm_num
   · intro m r
-    change (∑ a ∈ S, sign a * (Finsupp.single m r) a) = _
+    change (∑ a ∈ S, sign a * (Finsupp.single m r) a) =
+      (if m ∈ S then sign m else (0 : ℝ))*r
     by_cases hm : m ∈ S
-    · rw [Finset.sum_eq_single_of_mem m hm,Finsupp.single_apply,if_pos rfl,if_pos hm]
+    · rw [Finset.sum_eq_single_of_mem m hm,Finsupp.single_apply,ite_eq_left rfl,ite_eq_left hm]
       intro a _ ne
-      rw [Finsupp.single_apply,if_neg ne.symm,mul_zero]
-    · rw [if_neg hm,zero_mul]
+      rw [Finsupp.single_apply,ite_eq_right ne.symm,mul_zero]
+    · rw [ite_eq_right hm,zero_mul]
       refine Finset.sum_eq_zero ?_
       intro a ha
       have ne : m ≠ a := fun eq => hm (eq.symm ▸ ha)
-      rw [Finsupp.single_apply,if_neg ne,mul_zero]
+      rw [Finsupp.single_apply,ite_eq_right ne,mul_zero]
   · change (∑ m ∈ S, sign m*x m) - (∑ m ∈ S, sign m*y m) = _
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl ?_
