@@ -20,6 +20,17 @@ open CriticalEmbedding.Feedback CriticalEmbedding.Coefficients.FlagStarRows.Smal
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 namespace SpatialGaussianFamily
+
+private theorem response_eval_jet {n m : ℕ} {v : {r : ℝ // 0 < r}}
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {reader : CriticalEmbedding.E n → Y →L[ℝ] ℝ} {H : CriticalEmbedding.E n → Y}
+    {A B : ℝ} {O : Set (CriticalEmbedding.E n)} (op : IsOpen O)
+    (ha : ForcingJet m v O O reader A) (hb : ForcingJet m v O O H B) :
+    ForcingJet m v O O (fun x => reader x (H x)) ((2:ℝ)^m*A*B) :=
+  ForcingJet.bilinear (V := Y →L[ℝ] ℝ) (P := Y) (Q := ℝ) op Subset.rfl
+    (ContinuousLinearMap.id ℝ (Y →L[ℝ] ℝ))
+    (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := Y →L[ℝ] ℝ)) ha hb
+
 variable {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -49,8 +60,7 @@ theorem price_selected_jet {m : ℕ} {v : Pos} {R U B : ℝ}
       (|C| * R + (2:ℝ)^m*U*B) := by
   let b := if q = 0 then C else 0
   have base := ForcingJet.scale «D».openDomain Subset.rfl b offsetFee
-  have linear := ForcingJet.bilinear «D».openDomain Subset.rfl
-    (ContinuousLinearMap.id ℝ (Cov →L[ℝ] ℝ)) ContinuousLinearMap.norm_id_le readerFee forcing
+  have linear := response_eval_jet (Y := Cov) «D».openDomain readerFee forcing
   have bound : |b| ≤ |C| := by
     unfold b
     split
@@ -99,6 +109,28 @@ theorem signed_part_response (C : ℝ) (q : ℕ) {m : ℕ} {v : Pos} {U B : ℝ}
   exact paid
 
 #print axioms signed_part_response
+
+private abbrev selectorFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev selectorFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] selectorFormNorm selectorFormSeminorm
+
+private abbrev selectorFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] selectorFormSpace
+
+private abbrev selectorStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2400] selectorStressReaderNorm
 
 theorem signed_head_response {m : ℕ} {v : Pos} {U B : ℝ}
     (geo : ∀ a, G.SelectedLabelGeometry a)
