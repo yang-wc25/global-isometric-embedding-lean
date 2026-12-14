@@ -31,6 +31,70 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
+section PhysicalReadings
+
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04
+
+variable {X E₀ V K : Type*}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup E₀] [Module ℝ E₀] [FiniteDimensional ℝ E₀]
+  [AddCommGroup V] [Module ℝ V]
+  (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+
+private local instance physicalOpeningFormsGroup : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+variable (C : W →ₗ[ℝ] E₀) (cot : X ≃ₗ[ℝ] V) (nat : C.ker → K)
+  (polar : V → V → K → ℝ)
+  (squareRead : V → K → ℝ) (plane : Submodule ℝ X) (p : X →ₗ[ℝ] ℝ)
+  (u : X) (τ : C.ker) (sign : ℝ) (r₀ : Fin 2 → X) (selected : Fin 96 → C.ker)
+
+/-- Retain the prescribed ordered basis and every axial combination of the
+actual left stresses in the two-dimensional opening. -/
+def physicalOpeningReadings : Prop :=
+  ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W C u),
+    (∀ i,(basis i:C.ker) = selected i) ∧
+    ∀ a₀ c₀ c₁ : Fin 96 → ℝ, LinearIndependent ℝ ![a₀, c₀] →
+      ∃ (ψ : ℝ × ℝ → ↥(plane ⊓ p.ker))
+        (r : ℝ × ℝ → Fin 2 → X)
+        (l : ℝ × ℝ → Fin 2 → CubicKernelCoordinates (Module.Dual ℝ C.ker)),
+        let ξ (y : ℝ × ℝ) := u + (ψ y : X)
+        let left (y : ℝ × ℝ) (i : Fin 2) :=
+          nat ((originalOpeningRiesz W C).symm (l y i))
+        let right (y : ℝ × ℝ) := (rightAt W C (ξ y)).map cot.toLinearMap
+        (∀ t, ξ (0,t) = u ∧ r (0,t) = r₀) ∧
+        (∀ t, (fun i => left (0,t) i) =
+          ![nat ((basis.equivFun.symm a₀ : leftAt W C u).val),
+            nat ((basis.equivFun.symm (c₀ + t • c₁) : leftAt W C u).val)]) ∧
+        ∀ᶠ y in 𝓝 ((0,0) : ℝ × ℝ), ContDiffAt ℝ ∞ ψ y ∧
+          (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+          (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+          ξ y ∈ plane ∧ p (ξ y) = 1 ∧
+          0 < sign * squareRead (cot (ξ y)) (nat τ) ∧
+          (∀ i, cot (r y i) ∈ right y) ∧
+          (∀ η, η ∈ right y ↔ ∀ t : K, polar (cot (ξ y)) η t = 0) ∧
+          (∀ i η, polar (cot (ξ y)) η (left y i) = 0) ∧
+          Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C (ξ y)) ∧
+          (y.1 ≠ 0 → finrank ℝ (right y) = 2)
+
+private theorem physicalOpeningReadings_of_schur
+    (pair : ∀ Q v v', pencilAt W C v v' Q = polar (cot v) (cot v') (nat Q))
+    (surNat : Surjective nat)
+    (diagonal : ∀ t v, polar v v t = squareRead v t)
+    (square : finrank ℝ C.ker = finrank ℝ X)
+    (normal : Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C u))
+    (indR : LinearIndependent ℝ r₀)
+    (elected : u ∈ plane ∧ p u = 1 ∧ 0 < sign * squareRead (cot u) (nat τ) ∧
+      finrank ℝ (rightAt W C u) = 96 ∧ (∀ i, r₀ i ∈ rightAt W C u) ∧
+      ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W C u), ∀ i, (basis i : C.ker) = selected i) :
+    physicalOpeningReadings W C cot nat polar squareRead plane p u τ sign r₀ selected := by
+  obtain ⟨inPlane,gauge,positive,_,inRight,basis,atBasis⟩ := elected
+  exact ⟨basis,atBasis,transported_original_pencil_opening W C cot nat polar pair
+    surNat squareRead diagonal square plane p u τ sign inPlane gauge positive
+    normal r₀ inRight indR basis⟩
+
+end PhysicalReadings
+
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -63,7 +127,7 @@ end
 attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -97,9 +161,11 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
-variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+variable (P : MaterialKernelPatch (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
@@ -134,6 +200,11 @@ theorem MaterialKernelPatch.ordinary_pencil_read
     (congrArg (fun t => HeldPencil.bilinear σ t (cot u) (cot v))
       (P.nativeStressAtMark_eq_tensor b p x hx imm Q).symm)
 
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.markTensorEquiv intrinsicTerminalSchur
+
 section Program
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
@@ -151,11 +222,9 @@ local notation:max "W_at" w:arg => Forms b P (mark₀ w)
 local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 
-local notation:max "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 local notation:max "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (w).1.1 (w).1.2 hx imm
 local notation:max "Native" w:arg hx:arg => P.intrinsicStressAtMark b (w).1.1 (w).1.2 hx imm
-local notation:max "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
 local notation:max "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) (w).1.1,(w).1.2) hx)
 
 /-- The full physical meaning of an ordinary opening of one specified
@@ -171,30 +240,14 @@ def MaterialKernelPatch.RawSignedProgram.ordinaryOpeningAt (L : P.RawSignedProgr
   let u := L.u j w
   let τ' := e ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
   let K := NativeKer radius B (materialRawDecode (n := n) w.1.1) k
-  ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W' C' u),
-    (∀ i,(basis i:C'.ker)=e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i))) ∧
-    ∀ a₀ c₀ c₁ : Fin 96 → ℝ,LinearIndependent ℝ ![a₀,c₀] →
-      ∃ (ψ : ℝ×ℝ → ↥Tang) (r : ℝ×ℝ → Fin 2 → Cov) (l : ℝ×ℝ → Fin 2 → Y_at w hx),
-        let ξ (y : ℝ×ℝ) := u+(ψ y:Cov)
-        let left (y : ℝ×ℝ) (i : Fin 2) := nat ((RieszAt w hx).symm (l y i))
-        let right (y : ℝ×ℝ) := (rightAt W' C' (ξ y)).map cot.toLinearMap
-        (∀ t,ξ (0,t)=u ∧ r (0,t)=L.right j w) ∧
-        (∀ t,(fun i => left (0,t) i)=![nat ((basis.equivFun.symm a₀ : leftAt W' C' u).val),
-          nat ((basis.equivFun.symm (c₀+t • c₁) : leftAt W' C' u).val)]) ∧
-        ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),ContDiffAt ℝ ∞ ψ y ∧
-          (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) y) ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
-          ξ y∈plane ∧ pivot.read (ξ y)=1 ∧ 0<sign*originalSquare (I := IM) k.1 (cot (ξ y)) (nat τ').val ∧
-          (∀ i,cot (r y i)∈right y) ∧
-          (∀ η,η∈right y ↔ ∀ t : K,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η t.val=0) ∧
-          (∀ i η,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η (left y i).val=0) ∧
-          Surjective (intrinsicTerminalSchur W' Tang C' (ξ y)) ∧
-          (y.1≠0 → finrank ℝ (right y)=2)
+  let polar (v v' : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
+    packetPolarRow (n := n) (M := M) k.1 v v' t.val
+  let sq (v : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
+    originalSquare (I := IM) k.1 v t.val
+  physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
+    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) W' C' cot nat polar sq plane pivot.read u τ' sign
+    (L.right j w) (fun i => e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
 
-attribute [local irreducible] MaterialKernelPatch.cubicCompression
-  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
-  MaterialKernelPatch.cotangentReindex
-
-set_option backward.isDefEq.respectTransparency true in
 /-- Reuse the actual high-node group, including both nominated right
 directions and the entire identified basis of original left stresses. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
@@ -223,14 +276,11 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
     HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v
   have square₀ := RegularSignedGroupFamily.square_at_group (W := Forms b P (MarkAt q a)) (C := C₀) F j
   have square : finrank ℝ C'.ker=finrank ℝ Cov := e.finrank_eq.symm.trans square₀
-  have root := material.2.2 j
-  obtain ⟨basis,atBasis⟩ := root.2.2.2.2.2
-  refine ⟨basis,atBasis,?_⟩
-  exact transported_original_pencil_opening
+  exact physicalOpeningReadings_of_schur (X := Cov) (E₀ := Fin (n-1) → ℝ)
     (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
-    W' C' cot nat polar pair nat.surjective sq diagonal
-    square plane pivot.read u τ' sign root.1 root.2.1 root.2.2.1 normal
-    (L.right j w) root.2.2.2.2.1 (L.rightPair_independent w hw j) basis
+    W' C' cot nat polar sq plane pivot.read u τ' sign
+    (L.right j w) (fun i => e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
+    pair nat.surjective diagonal square normal (L.rightPair_independent w hw j) (material.2.2 j)
 
 /-- In particular all groups have their prescribed ordinary opening at
 every mark in one open neighborhood of the elected high group. -/
