@@ -58,6 +58,34 @@ private theorem completeMeanReaders_smooth (metric : S₁≃L[ℝ] StrongDual �
   exact (((ContinuousLinearMap.compL ℝ N₁ S₁ ℝ).flip.contDiff.comp_contDiffOn first).prodMk
     ((ContinuousLinearMap.compL ℝ S₁ S₁ ℝ).flip.contDiff.comp_contDiffOn second))
 
+/-- In every order the complete readers retain the larger of the two
+operator jet norms, since each dual pullback is an isometry. -/
+theorem norm_iteratedFDeriv_completeMeanReaders
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q : S₁, Q ≠ 0 → 0 < metric Q Q)
+    (F : S₁ →L[ℝ] N₁) (onto : Surjective F) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k (completeMeanReaders metric) F‖ =
+      max ‖iteratedFDeriv ℝ k (metricRowRightInverse metric) F‖
+        ‖iteratedFDeriv ℝ k (metricKernelProjection metric) F‖ := by
+  let A := S₁ →L[ℝ] N₁
+  let U : Set A := {T | Surjective T}
+  have opened : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
+  let R : A → N₁ →L[ℝ] S₁ := metricRowRightInverse metric
+  let proj : A → S₁ →L[ℝ] S₁ := metricKernelProjection metric
+  have dr : ContDiffAt ℝ ∞ R F := metricRowRightInverse_smooth metric positive F onto
+  have sp : ContDiffOn ℝ ∞ proj U :=
+    contDiffOn_metricKernelProjection (fun _ : A => metric) id contDiffOn_const contDiff_id.contDiffOn
+      (fun _ _ => positive) (fun _ h => h)
+  have dp : ContDiffAt ℝ ∞ proj F := sp.contDiffAt (opened.mem_nhds onto)
+  let pullRow := fullDemandPullbackIsometry N₁ S₁
+  let pullKernel := fullDemandPullbackIsometry S₁ S₁
+  have drow : ContDiffAt ℝ ∞ (pullRow ∘ R) F := pullRow.contDiff.contDiffAt.comp F dr
+  have dkernel : ContDiffAt ℝ ∞ (pullKernel ∘ proj) F := pullKernel.contDiff.contDiffAt.comp F dp
+  have hk : (k : ℕ∞ω) ≤ ∞ := by simp
+  change ‖iteratedFDeriv ℝ k (fun T : A => ((pullRow ∘ R) T, (pullKernel ∘ proj) T)) F‖ =
+    max ‖iteratedFDeriv ℝ k R F‖ ‖iteratedFDeriv ℝ k proj F‖
+  rw [iteratedFDeriv_prodMk drow dkernel hk, ContinuousMultilinearMap.opNorm_prod,
+    pullRow.norm_iteratedFDeriv_comp_left dr hk, pullKernel.norm_iteratedFDeriv_comp_left dp hk]
+
 /-- A uniform operator price for the two readers automatically applies to
 every later demand by multiplication by its norm. -/
 def FullMeanReaderJetPrice (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (order : ℕ) (price : ℝ)
@@ -85,64 +113,40 @@ theorem compact_full_row_reader_bounds
   let U : Set A := {F | Surjective F}
   have opened : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
   have sub : tube ⊆ U := fun F hF => ontoTube F hF
-  let R : A→N₁→L[ℝ] S₁ := metricRowRightInverse metric
-  have smooth : ContDiffOn ℝ ∞ R U := fun F hF =>
-    (metricRowRightInverse_smooth metric positive F hF).contDiffWithinAt
-  let proj : A→S₁→L[ℝ] S₁ := metricKernelProjection metric
-  have sp : ContDiffOn ℝ ∞ proj U :=
-    contDiffOn_metricKernelProjection (fun _ : A => metric) id contDiffOn_const contDiff_id.contDiffOn
-      (fun _ _ => positive) (fun _ h => h)
   let readers := completeMeanReaders (N₁:=N₁) metric
   have sm : ContDiffOn ℝ ∞ readers U := completeMeanReaders_smooth (N₁:=N₁) metric positive
-  let pullRow := fullDemandPullbackIsometry N₁ S₁
-  let pullKernel := fullDemandPullbackIsometry S₁ S₁
   obtain ⟨price,hprice,jets⟩ := compactChartFiniteOrders (I := Unit) (E := A) order (fun _ => readers)
     (fun _ => tube) (fun _ => U) (fun _ => kt) (fun _ => opened) (fun _ => sub)
     (fun _ => sm.of_le (by simp))
   refine ⟨price,hprice,?_⟩
   intro F member
-  have nh := opened.mem_nhds (sub member)
-  have dr := smooth.contDiffAt nh
-  have dp := sp.contDiffAt nh
-  have drow : ContDiffAt ℝ ∞ (pullRow ∘ R) F :=
-    (pullRow.contDiff.comp_contDiffOn smooth).contDiffAt nh
-  have dkernel : ContDiffAt ℝ ∞ (pullKernel ∘ proj) F :=
-    (pullKernel.contDiff.comp_contDiffOn sp).contDiffAt nh
+  have priced (k : ℕ) (hk : k ≤ order) :
+      ‖iteratedFDeriv ℝ k (completeMeanReaders metric) F‖ ≤ price := jets () k hk F member
   have parts (k : ℕ) (hk : k ≤ order) :
-      ‖iteratedFDeriv ℝ k R F‖ ≤ price ∧
-        ‖iteratedFDeriv ℝ k proj F‖ ≤ price ∧
-        ‖iteratedFDeriv ℝ k readers F‖ ≤ price := by
-    have bound : ‖iteratedFDeriv ℝ k
-        (fun T : A => ((pullRow ∘ R) T,(pullKernel ∘ proj) T)) F‖ ≤ price :=
-      jets () k hk F member
-    rw [iteratedFDeriv_prodMk drow dkernel (by simp : (k:ℕ∞ω)≤∞),
-      ContinuousMultilinearMap.opNorm_prod,
-      pullRow.norm_iteratedFDeriv_comp_left dr (by simp : (k:ℕ∞ω)≤∞),
-      pullKernel.norm_iteratedFDeriv_comp_left dp (by simp : (k:ℕ∞ω)≤∞),
+      ‖iteratedFDeriv ℝ k (metricRowRightInverse metric) F‖ ≤ price ∧
+      ‖iteratedFDeriv ℝ k (metricKernelProjection metric) F‖ ≤ price := by
+    have bound := priced k hk
+    rwa [norm_iteratedFDeriv_completeMeanReaders metric positive F (ontoTube F member) k,
       max_le_iff] at bound
-    exact ⟨bound.1,bound.2,jets () k hk F member⟩
-  constructor
-  · exact fun k hk => (parts k hk).1
-  · have pn : ‖proj F‖≤price := by
-      simpa only [norm_iteratedFDeriv_zero] using (parts 0 (Nat.zero_le _)).2.1
-    refine ⟨pn,fun k hk => (parts k hk).2.1,?_,?_⟩
-    · have b₀ : ‖completeMeanReaders metric F‖≤price := by
-        simpa only [norm_iteratedFDeriv_zero] using (parts 0 (Nat.zero_le _)).2.2
-      intro demand
-      obtain ⟨coef,res⟩ := completeMeanReaders_apply metric F demand
-      rw [←coef,←res]
-      change max ‖(completeMeanReaders metric F).1‖ ‖(completeMeanReaders metric F).2‖≤price at b₀
-      have first : ‖(completeMeanReaders metric F).1‖≤price := (le_max_left _ _).trans b₀
-      have second : ‖(completeMeanReaders metric F).2‖≤price := (le_max_right _ _).trans b₀
-      exact ⟨((completeMeanReaders metric F).1.le_opNorm demand).trans
-        (mul_le_mul_of_nonneg_right first (norm_nonneg _)),
-        ((completeMeanReaders metric F).2.le_opNorm demand).trans
-        (mul_le_mul_of_nonneg_right second (norm_nonneg _))⟩
-    · intro k hk
-      exact (parts k hk).2.2
+  refine ⟨fun k hk => (parts k hk).1, ?_⟩
+  refine ⟨?_, fun k hk => (parts k hk).2, ?_, priced⟩
+  · simpa only [norm_iteratedFDeriv_zero] using (parts 0 (Nat.zero_le _)).2
+  · have b₀ : ‖completeMeanReaders metric F‖≤price := by
+      simpa only [norm_iteratedFDeriv_zero] using priced 0 (Nat.zero_le _)
+    intro demand
+    obtain ⟨coef,res⟩ := completeMeanReaders_apply metric F demand
+    rw [←coef,←res]
+    change max ‖(completeMeanReaders metric F).1‖ ‖(completeMeanReaders metric F).2‖≤price at b₀
+    have first : ‖(completeMeanReaders metric F).1‖≤price := (le_max_left _ _).trans b₀
+    have second : ‖(completeMeanReaders metric F).2‖≤price := (le_max_right _ _).trans b₀
+    exact ⟨((completeMeanReaders metric F).1.le_opNorm demand).trans
+      (mul_le_mul_of_nonneg_right first (norm_nonneg _)),
+      ((completeMeanReaders metric F).2.le_opNorm demand).trans
+      (mul_le_mul_of_nonneg_right second (norm_nonneg _))⟩
 
 #print axioms completeMeanReaders
 #print axioms completeMeanReaders_apply
+#print axioms norm_iteratedFDeriv_completeMeanReaders
 #print axioms FullMeanReaderJetPrice
 #print axioms compact_full_row_reader_bounds
 

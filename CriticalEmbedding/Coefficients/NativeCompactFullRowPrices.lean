@@ -15,6 +15,24 @@ open scoped Classical ContDiff Topology
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
 
+/-- A price for the complete readers already pays the entire metric right
+inverse at the same row and through the same order. Surjectivity supplies
+the algebraic right-inverse property; no new operator fee is chosen. -/
+theorem FullMeanReaderJetPrice.metric_row_price
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
+    (positive : ∀ Q : S₁, Q ≠ 0 → 0 < metric Q Q)
+    (order : ℕ) (price : ℝ) (F : S₁ →L[ℝ] N₁) (onto : Surjective F)
+    (readerPrice : FullMeanReaderJetPrice metric order price F) :
+    FullMetricRowJetPrice metric order price F := by
+  have jets (k : ℕ) (hk : k ≤ order) :
+      ‖iteratedFDeriv ℝ k (metricRowRightInverse metric :
+        (S₁ →L[ℝ] N₁) → N₁ →L[ℝ] S₁) F‖ ≤ price := by
+    have bound := readerPrice.2.2.2 k hk
+    rw [norm_iteratedFDeriv_completeMeanReaders metric positive F onto k, max_le_iff] at bound
+    exact bound.1
+  refine ⟨onto, metricRowRightInverse_rightInverse metric positive F onto, ?_, jets⟩
+  simpa only [norm_iteratedFDeriv_zero] using jets 0 (Nat.zero_le order)
+
 /-- The entire previously purchased closed row tube keeps all subsequent finite-order prices. -/
 theorem compact_full_metric_and_mean_jets_on_paid_tube
     (K : Set (S₁ →L[ℝ] N₁)) (compact : IsCompact K) (δ : ℝ) (_hδ : 0 < δ)
@@ -85,6 +103,7 @@ theorem compact_full_metric_row_jets (K : Set (S₁→L[ℝ] N₁)) (compact : I
   exact ⟨δ₁,hδ,cap,price,hprice,fun C hC F hF => (pays C hC F hF).1⟩
 
 #print axioms compact_full_metric_and_mean_jets_on_paid_tube
+#print axioms FullMeanReaderJetPrice.metric_row_price
 #print axioms compact_full_metric_and_mean_jets_all
 #print axioms compact_full_metric_and_mean_jets
 #print axioms compact_full_metric_row_jets

@@ -3374,12 +3374,12 @@ private theorem spatial_variable_demand_price {X A S B : Type*}
 operator price gives all spatial derivatives. The row needs to be onto
 at the center alone. Its jets and those of the actual forcing enter the
 displayed factorial and Leibniz costs. -/
-theorem FullMeanReaderJetPrice.spatial {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem FullMeanReaderJetPrice.spatial_of_surjective {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
     (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X}
     (opened : IsOpen Ω) (smoothRow : ContDiffOn ℝ ∞ row Ω) (smoothDemand : ContDiffOn ℝ ∞ demand Ω)
     (x : X) (hx : x∈Ω) (order : ℕ) (price : ℝ)
-    (inversePrice : FullMetricRowJetPrice metric order price (row x))
+    (onto : Surjective (row x))
     (readerPrice : FullMeanReaderJetPrice metric order price (row x)) (k : ℕ) (hk : k≤order) :
     let scale := spatialRowJetScale row x order
     let fee := spatialMeanReaderFee row demand x order k price
@@ -3390,6 +3390,8 @@ theorem FullMeanReaderJetPrice.spatial {X : Type*} [NormedAddCommGroup X] [Norme
     ‖iteratedFDeriv ℝ k (fun z => metricRowCoefficient metric (row z) (demand z)) x‖≤fee ∧
     ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (metricKernelProjection metric (row z))) x‖≤fee := by
   intro scale fee
+  have inversePrice := FullMeanReaderJetPrice.metric_row_price
+    metric positive order price (row x) onto readerPrice
   let A := S₁→L[ℝ] N₁
   let U := {F : A | Surjective F}
   have oU : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
@@ -3407,6 +3409,26 @@ theorem FullMeanReaderJetPrice.spatial {X : Type*} [NormedAddCommGroup X] [Norme
     spatial_operator_comp_price row P opened oU smoothRow ps x hx hr order k hk price pb,
     spatial_variable_demand_price row R demand opened oU smoothRow rs smoothDemand x hx hr order k hk price rb,
     spatial_variable_demand_price row P demand opened oU smoothRow ps smoothDemand x hx hr order k hk price pb⟩
+
+/-- The original full-row interface uses only its surjectivity field here.
+The inverse jets are recovered from the already priced complete readers. -/
+theorem FullMeanReaderJetPrice.spatial {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
+    (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X}
+    (opened : IsOpen Ω) (smoothRow : ContDiffOn ℝ ∞ row Ω) (smoothDemand : ContDiffOn ℝ ∞ demand Ω)
+    (x : X) (hx : x∈Ω) (order : ℕ) (price : ℝ)
+    (inversePrice : FullMetricRowJetPrice metric order price (row x))
+    (readerPrice : FullMeanReaderJetPrice metric order price (row x)) (k : ℕ) (hk : k≤order) :
+    let scale := spatialRowJetScale row x order
+    let fee := spatialMeanReaderFee row demand x order k price
+    ‖iteratedFDeriv ℝ k (fun z => metricRowRightInverse metric (row z)) x‖≤
+        (k.factorial:ℝ)*price*scale^k ∧
+    ‖iteratedFDeriv ℝ k (fun z => metricKernelProjection metric (row z)) x‖≤
+        (k.factorial:ℝ)*price*scale^k ∧
+    ‖iteratedFDeriv ℝ k (fun z => metricRowCoefficient metric (row z) (demand z)) x‖≤fee ∧
+    ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (metricKernelProjection metric (row z))) x‖≤fee := by
+  exact FullMeanReaderJetPrice.spatial_of_surjective metric positive row demand opened
+    smoothRow smoothDemand x hx order price inversePrice.1 readerPrice k hk
 
 /-- The actual normal mean coefficient carries the factor `-1/2`. -/
 theorem FullMeanReaderJetPrice.spatial_normal_mean {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -7059,6 +7081,7 @@ end ElectedNamedTranspose
 #print axioms FullMeanReaderJetPrice.spatial_demand_parts
 #print axioms FullMeanReaderJetPrice.weighted_spatial_demand_parts
 #print axioms FullMeanReaderJetPrice.fixed_demand
+#print axioms FullMeanReaderJetPrice.spatial_of_surjective
 #print axioms FullMeanReaderJetPrice.spatial
 #print axioms FullMeanReaderJetPrice.spatial_normal_mean
 #print axioms FullMeanReaderJetPrice.spatial_normal_position
