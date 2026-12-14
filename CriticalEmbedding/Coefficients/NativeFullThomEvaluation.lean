@@ -147,7 +147,25 @@ variable (S : FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
 
-local notation "fullEntry" => fullRoomOperator (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+attribute [local irreducible] normalEnergyProduct
+
+include S in
+/-- The given full-room operator, indexed by the two projections of
+its flag carrier. This is the presentation used by the edge maps. -/
+abbrev fullThomEntry (i : Idx) :=
+  normalCarrierOperator (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull trueGood (carrier i) cDim
+    (fullRoomNumeric (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ i)
+    (fullRoomSheet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S i)
+    (normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S i)
+
+local notation "fullEntry" => fullThomEntry (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "fullEdges" => fullRoom_edges (M := M) (n := n) (pos := pos) (Nmin := Nmin)
@@ -157,21 +175,32 @@ local notation "fullOff" => fullRoom_off (M := M) (n := n) (pos := pos) (Nmin :=
   (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
+-- Identify the original rectangle at one index before entering the total.
+theorem fullThomEntry_chain_isIso (i : Idx) (k : ℕ) :
+    IsIso (homologyMap (NormalCycleTruncation.chainMap (fullEntry i)) k) :=
+  fullRoomOperator_chain_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S i k
+
 /-- The actual full-room evaluation is an isomorphism in every degree,
 with the orientation already chosen for the comparison square. -/
 theorem large_total_isIso (k : ℕ) :
-    IsIso (homologyMap (NestedThomEvaluation.chainMap deckFull trueGood carrier
+    IsIso (homologyMap (NestedThomEvaluation.chainMap
+      (X := TopCat.of Lift) (M := TopCat.of remaining) (I := Idx) (c := cDim)
+      deckFull trueGood carrier
       (fullFlip_squared full μ) (fullFlip_free full μ) fullEntry fullEdges fullOff) k) :=
   evaluation_of_cut (X := TopCat.of Lift) (M := TopCat.of remaining) (I := Idx) (c := cDim)
     deckFull trueGood carrier (fullFlip_squared full μ) (fullFlip_free full μ) fullEntry fullEdges fullOff
-    (fun i j => fullRoomOperator_chain_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (fullThomEntry_chain_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S i j) k
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) k
     (fullEnergy_cut_augmentation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k)
 
 #print axioms evaluation_of_cut
+#print axioms fullThomEntry
+#print axioms fullThomEntry_chain_isIso
 #print axioms large_total_isIso
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom
