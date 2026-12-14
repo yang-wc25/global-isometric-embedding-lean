@@ -80,9 +80,10 @@ theorem BufferedGaussianMaterialData.first_table_starts
     ∀ {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas),
       FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
   have material := BufferedGaussianMaterialData.original_point_data buffered
+  intro «ι» inst atlas blocks
   exact GaussianGraphMaterialData.uniform_first_table_starts (g:=g) (g₀:=g₀) (h₇:=h₇)
     (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=f)
-    (hh:=hh) (F:=P) (imm:=imm) (regions:=U) (Nmin:=Nmin) smooth material hdist
+    (hh:=hh) (F:=P) (imm:=imm) (regions:=U) (Nmin:=Nmin) smooth material hdist (A:=atlas) blocks
 
 /-- The reference and both approximation estimates are fixed before
 the neighbourhood or integer bounds are specified. For each choice of

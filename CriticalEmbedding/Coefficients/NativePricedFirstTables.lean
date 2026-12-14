@@ -406,10 +406,11 @@ theorem GaussianGraphMaterialData.uniform_first_table_starts {F : M → Amb}
   have room : 0<volume (univ : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) :=
     isOpen_univ.measure_pos volume Set.univ_nonempty
   have fiber := choose univ room
+  intro α inst A blocks₀
   exact NamedGaussianGraphFiber.uniform_first_table_starts («D»:=«D») (seed:=seed) (C:=C) (b:=_) (g:=g)
     (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
     (weight:=w) (weak:=weak) (fields:=fields) (hh:=hh)
-    sm imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank lib num univ fiber hdist
+    sm imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank lib num univ fiber hdist (A:=A) blocks₀
 
 include hh in
 theorem GaussianGraphMaterialData.first_table_starts {F : M → Amb}
