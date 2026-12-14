@@ -1,0 +1,78 @@
+$ lake build CriticalEmbedding.Coefficients.NativeRadialGaussianOperators
+[exit=0 duration=27.92s]
+⚠ [2564/2730] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2730] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2885/2887] Replayed CriticalEmbedding.Convergence.Smoothing.ChartSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2886/2887] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.tangentChartChange_eq_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_fromOtherChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:207:0: 'CriticalEmbedding.Convergence.Smoothing.formFromChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:208:0: 'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:209:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2887/2887] Built CriticalEmbedding.Coefficients.NativeRadialGaussianOperators (13s)
+Build completed successfully (2887 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=3.29s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.dualNorm : {d : ℕ} →
+  NormedAddCommGroup (StrongDual ℝ (CriticalEmbedding.E d))
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.dualNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.dualSeminorm : {d : ℕ} →
+  SeminormedAddCommGroup (StrongDual ℝ (CriticalEmbedding.E d))
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.dualSeminorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.dualSpace : {d : ℕ} →
+  NormedSpace ℝ (StrongDual ℝ (CriticalEmbedding.E d))
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.dualSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.formNorm : {d : ℕ} →
+  NormedAddCommGroup (CriticalEmbedding.Convergence.Smoothing.ChartForm (CriticalEmbedding.E d))
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.formNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.formSeminorm : {d : ℕ} →
+  SeminormedAddCommGroup (CriticalEmbedding.Convergence.Smoothing.ChartForm (CriticalEmbedding.E d))
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.formSeminorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.formSpace : {d : ℕ} →
+  NormedSpace ℝ (CriticalEmbedding.Convergence.Smoothing.ChartForm (CriticalEmbedding.E d))
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators.formSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
