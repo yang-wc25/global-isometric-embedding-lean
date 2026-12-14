@@ -25,9 +25,9 @@ local instance (priority := 2100) recordedRawFormSeminorm {U : Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U] : SeminormedAddCommGroup (ChartForm U) :=
   inferInstanceAs (SeminormedAddCommGroup (U →L[ℝ] (U →L[ℝ] ℝ)))
 
-local instance (priority := 2300) (d : ℕ) : NormedAddCommGroup (ChartForm (E d)) :=
+local instance (priority := 2300) recordedRawFormGroup (d : ℕ) : NormedAddCommGroup (ChartForm (E d)) :=
   inferInstanceAs (NormedAddCommGroup (E d →L[ℝ] E d →L[ℝ] ℝ))
-local instance (priority := 2300) (d : ℕ) : NormedSpace ℝ (ChartForm (E d)) :=
+local instance (priority := 2300) recordedRawFormSpace (d : ℕ) : NormedSpace ℝ (ChartForm (E d)) :=
   inferInstanceAs (NormedSpace ℝ (E d →L[ℝ] E d →L[ℝ] ℝ))
 
 variable {n : ℕ} {M idx : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]

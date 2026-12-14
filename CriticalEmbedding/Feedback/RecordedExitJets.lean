@@ -24,9 +24,9 @@ local instance (priority := 2100) exitJetFormSeminorm {U : Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U] : SeminormedAddCommGroup (ChartForm U) :=
   inferInstanceAs (SeminormedAddCommGroup (U →L[ℝ] (U →L[ℝ] ℝ)))
 
-local instance (priority := 2300) (d : ℕ) : NormedAddCommGroup (ChartForm (E d)) :=
+local instance (priority := 2300) exitJetFormGroup (d : ℕ) : NormedAddCommGroup (ChartForm (E d)) :=
   inferInstanceAs (NormedAddCommGroup (E d →L[ℝ] E d →L[ℝ] ℝ))
-local instance (priority := 2300) (d : ℕ) : NormedSpace ℝ (ChartForm (E d)) :=
+local instance (priority := 2300) exitJetFormSpace (d : ℕ) : NormedSpace ℝ (ChartForm (E d)) :=
   inferInstanceAs (NormedSpace ℝ (E d →L[ℝ] E d →L[ℝ] ℝ))
 
 private theorem exitJet_norm_smul {U Z : Type*}
@@ -63,6 +63,96 @@ def OriginalExitRows (ag : BufferedScalarAtlas idx n M) (s : {v : ℝ // 0 < v})
       (s:ℝ)^3 * ((s:ℝ)*p.width)^i *
         ‖iteratedFDeriv ℝ (3+i) ((H-Fstar) ∘ (ag.chart a).symm) y‖ ≤ (s:ℝ)*μ
 
+/-- Pull both measured jet bounds back to the actual physical cutoffs.
+The width and the prices may be smaller than their unfiltered exit
+values. In particular the physical slope pays both tensor slots. -/
+theorem original_rows_of_native_bounds
+    {p : PhysicalIterationState (n:=n) (M:=M)}
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n)
+      𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fstar) (hμ : 0 < μ)
+    (scale : (s:ℝ) ≤ 1) (width tensorPrice movePrice : ℝ) (lower : ℕ)
+    (residual : ∀ a, ∀ z ∈ ag.observationSet c s a, ∀ k ≤ m,
+      width^k * ‖iteratedFDeriv ℝ k (chartTensorField (ag.nativeCharts c s a)
+        (originalTransferDemand g (installedPosition Fstar p.position ((s:ℝ)*μ))
+          ((s:ℝ)*μ) p.amplitude).val) z‖ ≤ tensorPrice)
+    (placement : ∀ a, ∀ z ∈ ag.observationSet c s a, ∀ i, lower ≤ i → i ≤ m →
+      width^i * ‖iteratedFDeriv ℝ (3+i) (p.position ∘ (ag.nativeCharts c s a).symm) z‖ ≤
+        movePrice) :
+  let H := installedPosition Fstar p.position ((s:ℝ)*μ)
+  ∀ a, ∀ y ∈ tsupport (ag.cutoff a),
+    (∀ k ≤ m, ((s:ℝ)*width)^k *
+      ‖iteratedFDeriv ℝ k (chartTensorField (ag.chart a) (originalResidual g H)) y‖ ≤
+        μ^2 * (tensorPrice * p.amplitude)) ∧
+    ∀ i, lower ≤ i → i ≤ m →
+      (s:ℝ)^3 * ((s:ℝ)*width)^i *
+        ‖iteratedFDeriv ℝ (3+i) (p.position ∘ (ag.chart a).symm) y‖ ≤ movePrice ∧
+      (s:ℝ)^3 * ((s:ℝ)*width)^i *
+        ‖iteratedFDeriv ℝ (3+i) ((H-Fstar) ∘ (ag.chart a).symm) y‖ ≤
+          ((s:ℝ)*μ)*movePrice := by
+  let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s scale
+  intro H a y hy
+  have regular : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n)
+      𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ H :=
+    smooth.add (contMDiff_const_rescale p.position p.smooth ((s:ℝ)*μ))
+  let z := nativeCoordinateHomeomorph (c a) s y
+  have point : c a + (s:ℝ) • z = y := (nativeCoordinateHomeomorph (c a) s).symm_apply_apply y
+  have seen : z ∈ ag.observationSet c s a := by
+    change z ∈ tsupport (nativeOuterCutoff (ag.cutoff a) (c a) s)
+    rw [nativeOuterCutoff_tsupport]
+    change c a + (s:ℝ) • z ∈ tsupport (ag.cutoff a)
+    rwa [point]
+  have target : z ∈ (nativeChart (ag.chart a) (c a) s).target := (atlas.regular a).2.2 seen
+  constructor
+  · intro k hk
+    have row := residual a z seen k hk
+    change width^k * ‖iteratedFDeriv ℝ k (chartTensorField (atlas.chart a)
+      (originalTransferDemand g H ((s:ℝ)*μ) p.amplitude).val) z‖ ≤ tensorPrice at row
+    rw [normalizedTransferDemand_jet_eq g H ((s:ℝ)*μ) regular (atlas.chart a)
+      (atlas.maximal a) z target k width p.positive] at row
+    have paid : width^k * ‖iteratedFDeriv ℝ k (chartHistoryTensor g ((s:ℝ)*μ) H
+        (nativeChart (ag.chart a) (c a) s)) z‖ ≤ tensorPrice * p.amplitude :=
+      (div_le_iff₀ p.positive).mp row
+    rw [physicalMultiplier_nativeHistory_gain g H μ (ag.chart a) (ag.smoothChart a)
+      (c a) s target k,point,exitJet_norm_smul,
+      abs_of_nonneg (pow_nonneg s.property.le k)] at paid
+    rw [originalResidual_jet_norm_eq g H regular hμ.ne' (ag.chart a)
+      (ag.smoothChart a) y (ag.supportCutoff a hy) k,mul_pow]
+    calc
+      _ = μ^2 * (width^k * ((s:ℝ)^k *
+          ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ H (ag.chart a)) y‖)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left paid (sq_nonneg μ)
+  · intro i hi hm
+    let f := p.position ∘ (ag.chart a).symm
+    have factor : iteratedFDeriv ℝ (3+i) (p.position ∘ (atlas.chart a).symm) z =
+        (s:ℝ)^(3+i) • iteratedFDeriv ℝ (3+i) f (c a + (s:ℝ) • z) := by
+      change iteratedFDeriv ℝ (3+i) (fun x ↦ f (c a + (s:ℝ) • x)) z = _
+      simpa only [inv_inv] using GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+        f (c a) (inv_ne_zero s.property.ne') (3+i) z
+    have row := placement a z seen i hi hm
+    change width^i * ‖iteratedFDeriv ℝ (3+i) (p.position ∘ (atlas.chart a).symm) z‖ ≤ movePrice at row
+    rw [factor,point,exitJet_norm_smul,abs_of_nonneg (pow_nonneg s.property.le _)] at row
+    have paid : (s:ℝ)^3 * ((s:ℝ)*width)^i * ‖iteratedFDeriv ℝ (3+i) f y‖ ≤ movePrice := by
+      calc
+        _ = width^i * ((s:ℝ)^(3+i) * ‖iteratedFDeriv ℝ (3+i) f y‖) := by
+          rw [mul_pow,pow_add]
+          ring
+        _ ≤ _ := row
+    refine ⟨paid,?_⟩
+    have reg : ContDiffAt ℝ (3+i : ℕ) f y :=
+      (p.smooth.contMDiffAt.comp y (contMDiffAt_symm_of_mem_maximalAtlas
+        (ag.smoothChart a) (ag.supportCutoff a hy))).contDiffAt.of_le (by simp)
+    have diff : (H-Fstar) ∘ (ag.chart a).symm = ((s:ℝ)*μ) • f := by
+      have same : H-Fstar = ((s:ℝ)*μ) • p.position :=
+        add_sub_cancel_left Fstar (((s:ℝ)*μ) • p.position)
+      rw [same]
+      rfl
+    have slope := mul_pos s.property hμ
+    rw [diff,iteratedFDeriv_const_smul_apply reg,exitJet_norm_smul,abs_of_pos slope]
+    calc
+      _ = ((s:ℝ)*μ) * ((s:ℝ)^3 * ((s:ℝ)*width)^i *
+          ‖iteratedFDeriv ℝ (3+i) f y‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left paid slope.le
+
 /-- Undo the normalization at the points used by the actual exit tests.
 The preceding charged step and the reached-chain proof can be chosen
 independently, provided their successor and advancing block agree. -/
@@ -87,66 +177,9 @@ theorem PhysicalFiniteStep.original_exit_rows
       (fun a ↦ (atlas.regular a).2.1) (fun a ↦ (atlas.regular a).2.2)
       (blocks (t+1)).grade g Fstar p.position smooth p.smooth ((s:ℝ)*μ)
       p.amplitude p.width p.positive).mp tests
-  unfold OriginalExitRows
-  intro H a y hy
-  have regular : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n)
-      𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ H :=
-    smooth.add (contMDiff_const_rescale p.position p.smooth ((s:ℝ)*μ))
-  let z := nativeCoordinateHomeomorph (c a) s y
-  have point : c a + (s:ℝ) • z = y := (nativeCoordinateHomeomorph (c a) s).symm_apply_apply y
-  have seen : z ∈ ag.observationSet c s a := by
-    change z ∈ tsupport (nativeOuterCutoff (ag.cutoff a) (c a) s)
-    rw [nativeOuterCutoff_tsupport]
-    change c a + (s:ℝ) • z ∈ tsupport (ag.cutoff a)
-    rwa [point]
-  have target : z ∈ (nativeChart (ag.chart a) (c a) s).target := (atlas.regular a).2.2 seen
-  constructor
-  · intro k hk
-    have row := residual a z seen k hk
-    rw [normalizedTransferDemand_jet_eq g H ((s:ℝ)*μ) regular (atlas.chart a)
-      (atlas.maximal a) z target k p.width p.positive] at row
-    have paid : p.width^k * ‖iteratedFDeriv ℝ k (chartHistoryTensor g ((s:ℝ)*μ) H
-        (nativeChart (ag.chart a) (c a) s)) z‖ ≤ p.amplitude :=
-      ((div_le_iff₀ p.positive).mp row).trans_eq (one_mul _)
-    rw [physicalMultiplier_nativeHistory_gain g H μ (ag.chart a) (ag.smoothChart a)
-      (c a) s target k,point,exitJet_norm_smul,
-      abs_of_nonneg (pow_nonneg s.property.le k)] at paid
-    rw [originalResidual_jet_norm_eq g H regular hμ.ne' (ag.chart a)
-      (ag.smoothChart a) y (ag.supportCutoff a hy) k,mul_pow]
-    calc
-      _ = μ^2 * (p.width^k * ((s:ℝ)^k *
-          ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ H (ag.chart a)) y‖)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left paid (sq_nonneg μ)
-  · intro i hi hm
-    let f := p.position ∘ (ag.chart a).symm
-    have factor : iteratedFDeriv ℝ (3+i) (p.position ∘ (atlas.chart a).symm) z =
-        (s:ℝ)^(3+i) • iteratedFDeriv ℝ (3+i) f (c a + (s:ℝ) • z) := by
-      change iteratedFDeriv ℝ (3+i) (fun x ↦ f (c a + (s:ℝ) • x)) z = _
-      simpa only [inv_inv] using GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
-        f (c a) (inv_ne_zero s.property.ne') (3+i) z
-    have row := placement a z seen i hi hm
-    rw [factor,point,exitJet_norm_smul,abs_of_nonneg (pow_nonneg s.property.le _)] at row
-    have paid : (s:ℝ)^3 * ((s:ℝ)*p.width)^i * ‖iteratedFDeriv ℝ (3+i) f y‖ ≤ 1 := by
-      calc
-        _ = p.width^i * ((s:ℝ)^(3+i) * ‖iteratedFDeriv ℝ (3+i) f y‖) := by
-          rw [mul_pow,pow_add]
-          ring
-        _ ≤ _ := row
-    refine ⟨paid,?_⟩
-    have reg : ContDiffAt ℝ (3+i : ℕ) f y :=
-      (p.smooth.contMDiffAt.comp y (contMDiffAt_symm_of_mem_maximalAtlas
-        (ag.smoothChart a) (ag.supportCutoff a hy))).contDiffAt.of_le (by simp)
-    have diff : (H-Fstar) ∘ (ag.chart a).symm = ((s:ℝ)*μ) • f := by
-      have same : H-Fstar = ((s:ℝ)*μ) • p.position :=
-        add_sub_cancel_left Fstar (((s:ℝ)*μ) • p.position)
-      rw [same]
-      rfl
-    have slope := mul_pos s.property hμ
-    rw [diff,iteratedFDeriv_const_smul_apply reg,exitJet_norm_smul,abs_of_pos slope]
-    calc
-      _ = ((s:ℝ)*μ) * ((s:ℝ)^3 * ((s:ℝ)*p.width)^i *
-          ‖iteratedFDeriv ℝ (3+i) f y‖) := by ring
-      _ ≤ _ := (mul_le_mul_of_nonneg_left paid slope.le).trans_eq (mul_one _)
+  have converted := original_rows_of_native_bounds (ag:=ag) (c:=c) (g:=g) (p:=p)
+    (s:=s) (m:=(blocks (t+1)).grade) smooth hμ hs p.width 1 1 1 residual placement
+  simpa only [OriginalExitRows,one_mul,mul_one] using converted
 
 /-- Order zero bounds the actual tangent pair in the selected chart.
 There is no inverse width or inverse installation scale in this price. -/
@@ -200,6 +233,7 @@ theorem OriginalExitRows.signed_charge_lt {p : PhysicalIterationState (n:=n) (M:
       ring
 
 #print axioms OriginalExitRows
+#print axioms original_rows_of_native_bounds
 #print axioms PhysicalFiniteStep.original_exit_rows
 #print axioms OriginalExitRows.tangent_pair
 #print axioms OriginalExitRows.signed_charge_lt
