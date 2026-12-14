@@ -15,10 +15,10 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Endpoint Endpoint.PhysicalAngles Installation Convergence CriticalEmbedding.SignedPencils.P04
 set_option backward.isDefEq.respectTransparency false
 
-local notation "laws" H =>
-  nativeRadialLaws (H:=H) (fun _ k => (volume : Measure (NativeMarkSource 96 k)))
-local notation "bodies" H =>
-  nativeRadialBodies (H:=H) (fun _ k => nativeSamplingUnitBall k)
+local notation "laws" Host =>
+  nativeRadialLaws (H:=Host) (fun _ k => (volume : Measure (NativeMarkSource 96 k)))
+local notation "bodies" Host =>
+  nativeRadialBodies (H:=Host) (fun _ k => nativeSamplingUnitBall k)
 
 theorem history_ordinary_event {s : ℕ} {H : Type*} (label : Fin s → H)
     (actual old : Fin s → ℕ) (shape : actual = fun i => old i+1) (j : Fin s)
