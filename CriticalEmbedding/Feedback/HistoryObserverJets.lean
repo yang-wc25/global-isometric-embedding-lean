@@ -75,7 +75,11 @@ theorem history_observer_columns (F : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y
         (physicalShapeColumns (N.frame ∘ back) idn l) z a b =
       normalizedNormalShapeRow σ (F ∘ (own.symm : X → M))
         (physicalShapeColumns N.frame idn l) (back z) (fderiv ℝ back z a) (fderiv ℝ back z b)
-    simp only [normalizedNormalShapeRow_frame_apply,second a b,Function.comp_apply]
+    let v := N.frame (back z) (idn z (EuclideanSpace.single l 1))
+    change σ⁻¹ * inner ℝ v (nativeSecondFormArray (F ∘ (ob.symm : X → M)) z a b) =
+      σ⁻¹ * inner ℝ v (nativeSecondFormArray (F ∘ (own.symm : X → M))
+        (back z) (fderiv ℝ back z a) (fderiv ℝ back z b))
+    exact congrArg (fun w => σ⁻¹ * inner ℝ v w) (second a b)
   have pull : ContDiffOn ℝ ∞ pulled O := by
     have jac := reg.fderiv_of_isOpen opened (m:=∞) (by simp)
     let flip := ContinuousLinearMap.flipₗᵢ ℝ X X ℝ
