@@ -41,19 +41,17 @@ variable {n : ℕ} {M : Type u} {idx : Type v}
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [Fintype idx]
 
-local notation "State" => PhysicalIterationState (n:=n) (M:=M)
-
 variable {ag : BufferedScalarAtlas idx n M} {c : idx → CriticalEmbedding.E n}
   {s : {v : ℝ // 0 < v}} {hs : (s:ℝ) ≤ 1} {blocks : ℕ → TransferBlock}
   {g : Reference.Draft.Metric n M} {Fstar : M → CriticalEmbedding.E (criticalDim n)}
-  {μ guard : ℝ} {cap : ℕ → ℝ} {t m : ℕ} {prev p : State}
+  {μ guard : ℝ} {cap : ℕ → ℝ} {t m : ℕ}
 
 /-- Spatial derivatives cost one power of the physical width each.
 The two tensor slots cancel both factors of the installation scale.
 Placement is tested starting at derivative four. -/
 def OriginalExitRows (ag : BufferedScalarAtlas idx n M) (s : {v : ℝ // 0 < v})
     (g : Reference.Draft.Metric n M) (Fstar : M → CriticalEmbedding.E (criticalDim n))
-    (μ : ℝ) (m : ℕ) (p : State) : Prop :=
+    (μ : ℝ) (m : ℕ) (p : PhysicalIterationState (n:=n) (M:=M)) : Prop :=
   let H := installedPosition Fstar p.position ((s:ℝ)*μ)
   ∀ a, ∀ y ∈ tsupport (ag.cutoff a),
     (∀ k ≤ m, ((s:ℝ)*p.width)^k *
@@ -69,12 +67,15 @@ def OriginalExitRows (ag : BufferedScalarAtlas idx n M) (s : {v : ℝ // 0 < v})
 The preceding charged step and the reached-chain proof can be chosen
 independently, provided their successor and advancing block agree. -/
 theorem PhysicalFiniteStep.original_exit_rows
+    {prev p : PhysicalIterationState (n:=n) (M:=M)}
     (sampling : (i : ℕ) → PhysicalFeedbackParameters n i)
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n)
       𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fstar) (hμ : 0 < μ)
     (step : PhysicalFiniteStep ag c s hs blocks g Fstar ((s:ℝ)*μ)
       (fun i ↦ (sampling i).β) cap guard t prev p)
-    {record : ℕ → State → State → Prop} {start : State}
+    {record : ℕ → PhysicalIterationState (n:=n) (M:=M) →
+      PhysicalIterationState (n:=n) (M:=M) → Prop}
+    {start : PhysicalIterationState (n:=n) (M:=M)}
     (reached : (finiteExitSystem ag c s hs blocks g Fstar ((s:ℝ)*μ)
       (fun i ↦ (sampling i).β) cap guard).Reached record start (t+1) p) :
     OriginalExitRows ag s g Fstar μ (blocks (t+1)).grade p := by
@@ -149,7 +150,8 @@ theorem PhysicalFiniteStep.original_exit_rows
 
 /-- Order zero bounds the actual tangent pair in the selected chart.
 There is no inverse width or inverse installation scale in this price. -/
-theorem OriginalExitRows.tangent_pair (rows : OriginalExitRows ag s g Fstar μ m p)
+theorem OriginalExitRows.tangent_pair {p : PhysicalIterationState (n:=n) (M:=M)}
+    (rows : OriginalExitRows ag s g Fstar μ m p)
     (a : idx) (y : CriticalEmbedding.E n) (hy : y ∈ tsupport (ag.cutoff a))
     (u v : CriticalEmbedding.E n) :
     let H := installedPosition Fstar p.position ((s:ℝ)*μ)
@@ -169,7 +171,8 @@ theorem OriginalExitRows.tangent_pair (rows : OriginalExitRows ag s g Fstar μ m
 /-- Any strictly violated signed test on a unit pair at an advancing
 successor forces an upper bound on the product of its tariff and a
 positive power of the current amplitude. -/
-theorem OriginalExitRows.signed_charge_lt (rows : OriginalExitRows ag s g Fstar μ m p)
+theorem OriginalExitRows.signed_charge_lt {p : PhysicalIterationState (n:=n) (M:=M)}
+    (rows : OriginalExitRows ag s g Fstar μ m p)
     (a : idx) (y : CriticalEmbedding.E n) (hy : y ∈ tsupport (ag.cutoff a))
     (u v : CriticalEmbedding.E n) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     (sign : Bool) (price : ℝ) :
