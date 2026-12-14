@@ -157,7 +157,8 @@ theorem quadratic_solution
       (fun _ ha ↦ placed a (Or.inl ha)) (wavelength a) (carrier a) (read a) (active a)
   have pay (i : Fin 3) : quarticModeBill live (0 : Fin 3).succ grade table (fun a ↦ G.quadraticFamily a = i) := by
     fin_cases i
-    · have same : (Finset.univ.filter fun a ↦ G.quadraticFamily a = 0) =
+    · change quarticModeBill live (0 : Fin 3).succ grade table (fun a ↦ G.quadraticFamily a = 0)
+      have same : (Finset.univ.filter fun a ↦ G.quadraticFamily a = 0) =
           (Finset.univ.filter fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) := by
         ext a
         simp only [Finset.mem_filter,quadraticFamily_zero]
@@ -171,7 +172,8 @@ theorem quadratic_solution
   have solve : QuarticComponentSolve live.chart live.obs (0 : Fin 3).succ H live.reference m
       (Real.sqrt live.amplitude) live.σ live.amplitude live.δ movement comparison
       {QuarticWeight.fromComponents data.wavelength normal modes} := by
-    simpa only [Fintype.card_fin,Nat.cast_ofNat] using full
+    simp only [Fintype.card_fin,Nat.cast_ofNat] at full
+    exact full
   obtain ⟨w,eq,observed⟩ := solve.exists_weight
   have same : w = QuarticWeight.fromComponents data.wavelength normal modes := eq
   subst w
