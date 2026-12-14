@@ -55,8 +55,12 @@ private theorem completeMeanReaders_smooth (metric : S₁≃L[ℝ] StrongDual �
   have second : ContDiffOn ℝ ∞ (metricKernelProjection metric : (S₁→L[ℝ] N₁)→S₁→L[ℝ] S₁) U :=
     contDiffOn_metricKernelProjection (fun _ : S₁→L[ℝ] N₁ => metric) id
       contDiffOn_const contDiff_id.contDiffOn (fun _ _ => positive) (fun _ h => h)
-  exact (((ContinuousLinearMap.compL ℝ N₁ S₁ ℝ).flip.contDiff.comp_contDiffOn first).prodMk
-    ((ContinuousLinearMap.compL ℝ S₁ S₁ ℝ).flip.contDiff.comp_contDiffOn second))
+  let pullRow := fullDemandPullbackIsometry N₁ S₁
+  let pullKernel := fullDemandPullbackIsometry S₁ S₁
+  change ContDiffOn ℝ ∞ (fun F : S₁ →L[ℝ] N₁ =>
+    (pullRow (metricRowRightInverse metric F), pullKernel (metricKernelProjection metric F))) U
+  exact (pullRow.contDiff.comp_contDiffOn first).prodMk
+    (pullKernel.contDiff.comp_contDiffOn second)
 
 /-- In every order the complete readers retain the larger of the two
 operator jet norms, since each dual pullback is an isometry. -/
@@ -83,8 +87,10 @@ theorem norm_iteratedFDeriv_completeMeanReaders
   have hk : (k : ℕ∞ω) ≤ ∞ := by simp
   change ‖iteratedFDeriv ℝ k (fun T : A => ((pullRow ∘ R) T, (pullKernel ∘ proj) T)) F‖ =
     max ‖iteratedFDeriv ℝ k R F‖ ‖iteratedFDeriv ℝ k proj F‖
-  rw [iteratedFDeriv_prodMk drow dkernel hk, ContinuousMultilinearMap.opNorm_prod,
-    pullRow.norm_iteratedFDeriv_comp_left dr hk, pullKernel.norm_iteratedFDeriv_comp_left dp hk]
+  exact (congrArg norm (iteratedFDeriv_prodMk drow dkernel hk)).trans
+    ((ContinuousMultilinearMap.opNorm_prod _ _).trans
+      (congrArg₂ max (pullRow.norm_iteratedFDeriv_comp_left dr hk)
+        (pullKernel.norm_iteratedFDeriv_comp_left dp hk)))
 
 /-- A uniform operator price for the two readers automatically applies to
 every later demand by multiplication by its norm. -/
