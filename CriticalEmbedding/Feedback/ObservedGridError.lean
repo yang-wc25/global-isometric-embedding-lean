@@ -44,7 +44,8 @@ theorem continuum_regular_of_component_jets
     intro v z hz
     obtain ⟨jet⟩ := components z hz u v
     exact (jet.reg.contDiffAt (jet.isOpen.mem_nhds jet.mem)).contDiffWithinAt
-  simpa only [sub_sub_cancel] using regular.sub gap
+  have recovered : ContDiffOn ℝ k (leading-(leading-physical)) O := regular.sub gap
+  rwa [sub_sub_cancel] at recovered
 
 /-- Use one grid, one continuum and the same sample. No lower bound on
 a density enters the composition of these jet estimates. -/
@@ -72,9 +73,10 @@ theorem observed_grid_component_jet
   refine quadrature_bilinear_jet opened inside (f:=physical-sampled)
     (physReg.sub sampleReg).contDiffWithinAt nonneg ?_ u v
   rw [(read.iteratedFDeriv ℝ k).eq_of_nhds] at spatial
+  have gridError : ContDiffAt ℝ k (grid-physical) z := gridReg.sub physReg
+  have angleError : ContDiffAt ℝ k (sampled-grid) z := sampleReg.sub gridReg
   have split : physical-sampled = -((grid-physical)+(sampled-grid)) := by abel
-  rw [split,iteratedFDeriv_neg_apply,
-    iteratedFDeriv_add_apply (gridReg.sub physReg) (sampleReg.sub gridReg),norm_neg]
+  rw [split,iteratedFDeriv_neg_apply,iteratedFDeriv_add_apply gridError angleError,norm_neg]
   calc
     _ ≤ δ^k * (‖iteratedFDeriv ℝ k (grid-physical) z‖ +
         ‖iteratedFDeriv ℝ k (sampled-grid) z‖) :=
