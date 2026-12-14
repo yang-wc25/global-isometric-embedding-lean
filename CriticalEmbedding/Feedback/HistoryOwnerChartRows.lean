@@ -50,13 +50,12 @@ section Material
 variable {κ idx Cut : Type*} [DecidableEq κ] [Fintype Cut]
   {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
   (site : MixedPhysicalSite κ idx n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
-local notation "live" => site.withMaterialPhases phase wave
-variable (G : RegisteredGridSpectrum live U V Z i Cut)
+variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
 
 private theorem history_material_phase_transport (l : κ →₀ ℤ) (a b : idx) (z : X)
     (hit : (site.chart a).symm z ∈ (site.chart b).source) :
-    materialIntegerPhase l ((live).phase a) ((live).wavelength a) z =
-      materialIntegerPhase l ((live).phase b) ((live).wavelength b)
+    materialIntegerPhase l ((site.withMaterialPhases phase wave).phase a) ((site.withMaterialPhases phase wave).wavelength a) z =
+      materialIntegerPhase l ((site.withMaterialPhases phase wave).phase b) ((site.withMaterialPhases phase wave).wavelength b)
         ((site.chart b) ((site.chart a).symm z)) := by
   unfold materialIntegerPhase
   apply Finset.prod_congr rfl
@@ -70,9 +69,9 @@ private theorem history_forcing_transport (a b : idx) (z u v : X)
     (seen : z ∈ (site.chart a).target)
     (hit : (site.chart a).symm z ∈ (site.chart b).source) :
     let R := (site.chart b : M → X) ∘ ((site.chart a).symm : X → M)
-    (live).forcing U V Z i a u v z =
-      (live).forcing U V Z i b (fderiv ℝ R z u) (fderiv ℝ R z v) (R z) := by
-  exact (live).forcing_chart_transition U V Z i a b z u v seen hit
+    (site.withMaterialPhases phase wave).forcing U V Z i a u v z =
+      (site.withMaterialPhases phase wave).forcing U V Z i b (fderiv ℝ R z u) (fderiv ℝ R z v) (R z) := by
+  exact (site.withMaterialPhases phase wave).forcing_chart_transition U V Z i a b z u v seen hit
     (U.materialAgreement_of_pullback site phase wave seen hit)
     (fun _ => V.materialAgreement_of_pullback site phase wave seen hit)
     (fun _ => Z.materialAgreement_of_pullback site phase wave seen hit)
@@ -88,11 +87,11 @@ theorem RegisteredGridSpectrum.history_entry_on_chart (a : Fin G.count)
   let R := (site.chart r : M → X) ∘ ((site.chart b).symm : X → M)
   let J := fderiv ℝ R z
   change G.partition c ((site.chart b).symm z) *
-      (materialIntegerPhase l ((live).phase r) ((live).wavelength r) (R z) *
-        foldedIntegerSource ((live).forcing U V Z i r (J u) (J v) (R z)) l).re =
+      (materialIntegerPhase l ((site.withMaterialPhases phase wave).phase r) ((site.withMaterialPhases phase wave).wavelength r) (R z) *
+        foldedIntegerSource ((site.withMaterialPhases phase wave).forcing U V Z i r (J u) (J v) (R z)) l).re =
     G.partition c ((site.chart b).symm z) *
-      (materialIntegerPhase l ((live).phase b) ((live).wavelength b) z *
-        foldedIntegerSource ((live).forcing U V Z i b u v z) l).re
+      (materialIntegerPhase l ((site.withMaterialPhases phase wave).phase b) ((site.withMaterialPhases phase wave).wavelength b) z *
+        foldedIntegerSource ((site.withMaterialPhases phase wave).forcing U V Z i b u v z) l).re
   by_cases off : G.partition c ((site.chart b).symm z) = 0
   · simp only [off,zero_mul]
   have hit : (site.chart b).symm z ∈ (site.chart r).source := (G.carries c _ off).1
@@ -119,8 +118,8 @@ theorem RegisteredGridSpectrum.history_owner_principal
     {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (owner : idx) (a : Fin G.count)
     (z u v : X) (seen : z ∈ (site.chart owner).target) :
-    let p := materialIntegerPhase (mixedGridLabel G.labels a) ((live).phase owner)
-      ((live).wavelength owner) z
+    let p := materialIntegerPhase (mixedGridLabel G.labels a) ((site.withMaterialPhases phase wave).phase owner)
+      ((site.withMaterialPhases phase wave).wavelength owner) z
     (p * integerReturnPrincipal tensor (G.historyOwnerRows tensor owner a) u v z).re =
       (G.historyOwnerEntry owner a z u v + G.historyOwnerEntry owner a z v u)/2 := by
   intro p
@@ -132,14 +131,14 @@ theorem RegisteredGridSpectrum.history_owner_principal
   let R := (ob : M → X) ∘ (e.symm : X → M)
   let J := fderiv ℝ R z
   let mask := fun y : X => G.partition c (e.symm y)
-  let f := fun s t => foldedIntegerSource ((live).forcing U V Z i owner s t z) l
+  let f := fun s t => foldedIntegerSource ((site.withMaterialPhases phase wave).forcing U V Z i owner s t z) l
   have raw := quarticFoldedSourceRows_principal tensor
-    (U.carriers ((live).phase r) ((live).wavelength r))
-    (V.carriers ((live).phase r) ((live).wavelength r))
-    (Z.carriers ((live).phase r) ((live).wavelength r)) e ob l i mask z u v
+    (U.carriers ((site.withMaterialPhases phase wave).phase r) ((site.withMaterialPhases phase wave).wavelength r))
+    (V.carriers ((site.withMaterialPhases phase wave).phase r) ((site.withMaterialPhases phase wave).wavelength r))
+    (Z.carriers ((site.withMaterialPhases phase wave).phase r) ((site.withMaterialPhases phase wave).wavelength r)) e ob l i mask z u v
   change integerReturnPrincipal tensor (G.historyOwnerRows tensor owner a) u v z =
-    (mask z : ℂ) * (foldedIntegerSource ((live).forcing U V Z i r (J u) (J v) (R z)) l +
-      foldedIntegerSource ((live).forcing U V Z i r (J v) (J u) (R z)) l)/2 at raw
+    (mask z : ℂ) * (foldedIntegerSource ((site.withMaterialPhases phase wave).forcing U V Z i r (J u) (J v) (R z)) l +
+      foldedIntegerSource ((site.withMaterialPhases phase wave).forcing U V Z i r (J v) (J u) (R z)) l)/2 at raw
   have actual : integerReturnPrincipal tensor (G.historyOwnerRows tensor owner a) u v z =
       (mask z : ℂ)*(f u v+f v u)/2 := by
     by_cases off : mask z = 0
@@ -166,7 +165,7 @@ theorem RegisteredGridSpectrum.history_owner_symbols
       (site.chart owner).symm '' Ω) :
     let e := site.chart owner
     let carrier := materialIntegerPhase (mixedGridLabel G.labels a)
-      ((live).phase owner) ((live).wavelength owner)
+      ((site.withMaterialPhases phase wave).phase owner) ((site.withMaterialPhases phase wave).wavelength owner)
     let row := integerReturnPrincipal tensor (G.historyOwnerRows tensor owner a)
     (∀ b z, ‖observedIntegerCarrier e (site.chart b) Ω carrier z‖ = 1) ∧
     ∀ b z, z ∈ (site.chart b).target → ∀ u v : X,
@@ -184,13 +183,13 @@ theorem RegisteredGridSpectrum.history_owner_symbols
   let ob := site.chart b
   let R := (e : M → X) ∘ (ob.symm : X → M)
   let J := fderiv ℝ R z
-  by_cases hit : z ∈ integerModeSolveOverlap e ob Ω
+  by_cases hit : z ∈ integerModeSolveOverlap e (site.chart b) Ω
   · simp only [observedIntegerCarrier,observedIntegerPrincipal,if_pos hit]
     rw [RegisteredGridSpectrum.history_entry_owner site phase wave G a owner b z u v seen hit.1.2,
       RegisteredGridSpectrum.history_entry_owner site phase wave G a owner b z v u seen hit.1.2]
     exact RegisteredGridSpectrum.history_owner_principal site phase wave G tensor owner a
       (R z) (J u) (J v) (e.map_source hit.1.2)
-  have off : G.partition (mixedGridCell G.labels a) (ob.symm z) = 0 := by
+  have off : G.partition (mixedGridCell G.labels a) ((site.chart b).symm z) = 0 := by
     by_contra nz
     obtain ⟨x,hx,back⟩ := carried (subset_tsupport
       (G.partition (mixedGridCell G.labels a) : M → ℝ) nz)
@@ -201,8 +200,11 @@ theorem RegisteredGridSpectrum.history_owner_symbols
       change e (ob.symm z) ∈ Ω
       rwa [← back,e.right_inv (target hx)]
     exact hit ⟨⟨seen,active⟩,inside⟩
+  have zeroEntry (s t : X) : G.entry a b z s t = 0 := by
+    change G.partition (mixedGridCell G.labels a) ((site.chart b).symm z) * _ = 0
+    rw [off,zero_mul]
   simp only [observedIntegerCarrier,observedIntegerPrincipal,if_neg hit,
-    RegisteredGridSpectrum.entry,off,mul_zero,zero_mul,Complex.zero_re,zero_add,zero_div]
+    zeroEntry u v,zeroEntry v u,mul_zero,Complex.zero_re,zero_add,zero_div]
 
 private theorem history_metric_deriv_strain (F W : M → Y)
     (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (sW : ContMDiff IM 𝓘(ℝ,Y) ∞ W)
