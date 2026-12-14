@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.PolynomialNormal
+import CriticalEmbedding.Feedback.LayerFromRooms
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
