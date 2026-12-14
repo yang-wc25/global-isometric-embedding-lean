@@ -29,10 +29,6 @@ variable {κ «ι» J S V M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι�
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M]
 
-local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
-local notation "State" => PhysicalIterationState (n:=n) (M:=M)
-
 variable (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
   (β : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
   (u : Module.Basis J ℝ V) (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
@@ -68,8 +64,8 @@ pay for independent amplitude and width tests. The two existing tables
 are restricted using the actual construction caps at their respective
 indices. -/
 private theorem refineProtectedTail
-    (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : {a : ℝ // 0 < a}) (hs : (s:ℝ) ≤ 1)
-    (g : Draft.Metric n M) (F : M → Y) (μ L α h guard : ℝ) (hg : 0 < guard)
+    (B : PhysicalTransferBlocks A) (c : «ι» → CriticalEmbedding.E n) (s : {a : ℝ // 0 < a}) (hs : (s:ℝ) ≤ 1)
+    (g : Draft.Metric n M) (F : M → CriticalEmbedding.E (criticalDim n)) (μ L α h guard : ℝ) (hg : 0 < guard)
     (paid base : ℕ → ℝ) (below : ∀ r, 0 < base r ∧ base r ≤ paid r)
     (z : base 0 = paid 0) (o : base 1 = paid 1) (head : h ≤ base 0) (succ : h ≤ base 1)
     (ref : EndpointReferenceTable A B c s F base guard hg)
@@ -108,6 +104,42 @@ private theorem refineProtectedTail
       exact min_le_right _ _
     exact ⟨saved.trans (min_le_left _ _),saved.trans (min_le_right _ _)⟩
 
+/-- The common part of a failure has only the smooth map and the actual
+exponent as inputs from the installation and the book. In particular its
+type does not carry the fine request, its transport or the initial proof. -/
+private abbrev protectedRunFailureRows
+    (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
+    (plan : ℕ → TerminalMaterialBlockPrices) (B : PhysicalTransferBlocks A)
+    (g : Draft.Metric n M) (F : M → CriticalEmbedding.E (criticalDim n))
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
+    (c : «ι» → CriticalEmbedding.E n) (s : {a : ℝ // 0 < a}) (hs : (s:ℝ) ≤ 1)
+    (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1) (L α guard : ℝ) (hg : 0 < guard)
+    (h metric price : ℝ) (accepted tail cap : ℕ → ℝ) (r : ℕ)
+    (p : PhysicalIterationState (n:=n) (M:=M))
+    (exp : (B.block r).ε = blockExponent r / 2048)
+    (std : PhysicalIterationStandard A c s hs B.block g F ((s:ℝ)*μ) r p)
+    (small : p.amplitude ≤ nativeCommonCap (κ:=κ) (q:=q) j β u A windows r (plan r)) : Prop :=
+  let par := fun k ↦ nativeSampling (κ:=κ) (q:=q) j β u A windows k (plan k)
+  let K := fun k ↦ nativeWeightMove (κ:=κ) (q:=q) j β u A windows k (plan k)
+  let fee := fun k ↦ nativeWeightError (κ:=κ) (q:=q) j β u A windows k (plan k)
+  let σ := (s:ℝ)*μ
+  let width := fun k ↦ (par k).β
+  p.amplitude ≤ h^(65/32 : ℝ) ∧ p.amplitude ≤ h ∧ p.amplitude ≤ cap r ∧
+  p.amplitude ≤ finiteExitCap A B tail guard hg r ∧ p.amplitude ≤ accepted r ∧
+  p.amplitude ≤ metric ∧ ‖p.low A c s‖ < guard ∧
+  PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r
+    (allQuarticOrders B (nativeGridFeedbackDepth n) r) p ∧
+  QuarticFeedbackPassRows A B (nativeGridFeedbackDepth n) c s hs g F μ guard r p ∧
+  IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p ∧
+  FirstBlockFeedbackHessianAt A B (allQuarticOrders B (nativeGridFeedbackDepth n)) c s F r p ∧
+  (¬ ∃ W, PricedQuarticWeights A c s hs B.block g F σ r (width r) p (K r) (fee r) W) ∧
+  (¬ ∃ actual : FeedbackMaterialWindows A κ, Nonempty (FeedbackComponentWeights
+    (reachedMixedPhysicalSite A B c s hs g F smooth μ hμ unit r (par r) p actual)
+    (B.block (r+1)).grade (K r) (fee r))) ∧
+  ¬ FirstRunMaterialReadings (κ:=κ) (q:=q) j β u A windows (B:=B)
+    (c:=c) (s:=s) (hs:=hs) (g:=g) (F:=F) (μ:=μ) (p:=p)
+    carry r (plan r) exp smooth hμ unit std small
+
 /-- Elect the allowance and width for each later block on this same
 installed graph, before choosing the tail or any failing state.
 The initial step and both tables are retained. Every failure is reached
@@ -135,7 +167,7 @@ theorem exists_native_protected_first_run_with_width
         (ticket : ObservedQuarticBlockPrices B (nativeMaterialComparison total) (nativeMaterialVelocity total))
         (observe : ∀ r, CorrectionSourceObservation A (B.block r)
           (allQuarticOrders B (nativeGridFeedbackDepth n) r)),
-      let G := max (order+1) (max 2 (max (B.block 0).grade (B.block 1).grade))
+      let G : ℕ := max (order+1) (max 2 (max (B.block 0).grade (B.block 1).grade))
       (1 ≤ ((plan 0).bills.meanError 0 : ℝ) →
         (4:ℝ)*1 ≤ (quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent 1))
           (K 0) (fee 0):ℝ) ∧
@@ -144,11 +176,11 @@ theorem exists_native_protected_first_run_with_width
       ∃ (limit : ℝ) (hlim : 0 < limit), limit ≤ 1 ∧
       ∀ (metric : ℝ) (mpos : 0 < metric) (request : ℕ → ℝ) (req : ∀ k, 0 < request k),
       let accepted := weightInitialAllowance request limit
-      let acceptPos := weightInitialAllowance_pos req hlim
+      let acceptPos : ∀ k, 0 < accepted k := weightInitialAllowance_pos req hlim
       let ask := weightInitialAllowance accepted metric
-      let positive := weightInitialAllowance_pos acceptPos mpos
+      let positive : ∀ k, 0 < ask k := weightInitialAllowance_pos acceptPos mpos
       let paid := nativeFirstGridBudget A B ask common guard hg
-      let paidPos := fun k ↦ (nativeFirstGridBudget_bounds A B ask common positive pos guard hg k).1
+      let paidPos : ∀ k, 0 < paid k := fun k ↦ (nativeFirstGridBudget_bounds A B ask common positive pos guard hg k).1
       let h := installedQuarticAmplitude A B paid guard hg
       let spec := nativeFirstGridBudget_entrance A B ask common positive pos guard hg
       let start := PhysicalIterationState.first (n:=n) (M:=M) h spec.1 spec.2.1
@@ -157,19 +189,19 @@ theorem exists_native_protected_first_run_with_width
       let t := installedQuarticAmplitude A B fine guard hg
       (∀ k, fine k ≤ paid k) ∧ (∀ k, 0 < k → fine k = paid k) ∧
       weightInitialAllowance fine metric = fine ∧ t ≤ h ∧ t/h ≤ (δ:ℝ) ∧
-      ∀ (F : M → Y) (s : {a : ℝ // 0 < a}) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+      ∀ (F : M → CriticalEmbedding.E (criticalDim n)) (s : {a : ℝ // 0 < a}) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
         (installed : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B)
           (analytic:=weightInitialAllowance fine metric) (hα:=weightInitialAllowance_pos finePos mpos)
           (guard:=guard) (hg:=hg) height cb db F s μ),
       EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=paid)
         (hα:=paidPos) (guard:=guard) (hg:=hg) height cb db F s μ ∧
-      ∀ (c : «ι» → X) (hs : (s:ℝ) ≤ 1),
+      ∀ (c : «ι» → CriticalEmbedding.E n) (hs : (s:ℝ) ≤ 1),
       (∀ i y, y ∈ A.observationSet c s i → ∀ k ≤ (B.block 0).grade,
         ‖iteratedFDeriv ℝ k (chartTensorField (A.nativeCharts c s i)
           (originalTransferDemand g F ((s:ℝ)*μ) h).val) y‖ ≤ (δ:ℝ)) ∧
-      ∀ (_ : ∀ i, ∀ y ∈ A.observationSet c s i, ∀ k : ℕ, 1 ≤ k → k ≤ G →
-          ‖iteratedFDeriv ℝ (k+1) (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) y‖ ≤ 1/2),
-      ∀ (lateCap lateWidth : ℕ → ℝ) (_ : ∀ r, 2 ≤ r → 0 < lateCap r ∧ 0 < lateWidth r),
+      ∀ (rows : ∀ i, ∀ y ∈ A.observationSet c s i, ∀ k : ℕ, 1 ≤ k → k ≤ G →
+          ‖iteratedFDeriv ℝ (k+1) (nativePosition (F ∘ ((A.chart i).symm : CriticalEmbedding.E n → M)) (c i) s) y‖ ≤ 1/2),
+      ∀ (lateCap lateWidth : ℕ → ℝ), (∀ r, 2 ≤ r → 0 < lateCap r ∧ 0 < lateWidth r) →
       FeedbackReferenceTables A c s F h (B.block 0).ε (allQuarticOrders B (nativeGridFeedbackDepth n) 0) ∧
       ∃ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ paid r) ∧
         tail 0 = paid 0 ∧ tail 1 = paid 1 ∧ h ≤ tail 0 ∧ h ≤ tail 1 ∧
@@ -188,13 +220,13 @@ theorem exists_native_protected_first_run_with_width
       installedQuarticAmplitude A B clipped guard hg = h ∧ cap 0 = h ∧ cap 1 = h ∧
       (∀ k, finiteExitCap A B tail guard hg k ≤ accepted k ∧
         finiteExitCap A B tail guard hg k ≤ common k) ∧
-      ∀ (previous : ℕ → ℝ) (first : State),
+      ∀ (previous : ℕ → ℝ) (first : PhysicalIterationState (n:=n) (M:=M)),
         PhysicalFiniteStep A c s hs B.block g F σ width previous guard 0 start first →
         record 0 start first → «D».residual 0 first ≤ 1 → «D».placement 0 first ≤ 1 →
         (∃ H : AttainedLocalRun «D» cap guard start, H.entry 1 = 1 ∧ H.state 1 = first ∧
           (∀ k, record (stageIndex H.entry k) (H.state k) (H.state (k+1))) ∧
           PrescribedMetricWitness g (installedQuarticSeries F H.state s μ)) ∨
-        ∃ (r : ℕ) (p : State) (std : «D».standard r p) (small : p.amplitude ≤ common r),
+        ∃ (r : ℕ) (p : PhysicalIterationState (n:=n) (M:=M)) (std : «D».standard r p) (small : p.amplitude ≤ common r),
           0 < r ∧ «D».Reached (prescribedFirstEdge record start first) start r p ∧
           «D».Reached record start r p ∧
           (finiteExitSystem A c s hs B.block g F σ width (finiteExitCap A B tail guard hg) guard).Reached
@@ -202,21 +234,9 @@ theorem exists_native_protected_first_run_with_width
           p.width ≤ p.amplitude ^ (blockExponent r / (65/32:ℝ)) ∧
           (2 ≤ r → p.amplitude ≤ lateCap r ∧ p.width ≤ lateWidth r ∧
             p.width * p.amplitude ^ (B.block r).ε ≤ lateWidth r) ∧
-          p.amplitude ≤ h^(65/32 : ℝ) ∧ p.amplitude ≤ h ∧ p.amplitude ≤ cap r ∧
-          p.amplitude ≤ finiteExitCap A B tail guard hg r ∧ p.amplitude ≤ accepted r ∧
-          p.amplitude ≤ metric ∧ ‖p.low A c s‖ < guard ∧
-          PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r
-            (allQuarticOrders B (nativeGridFeedbackDepth n) r) p ∧
-          QuarticFeedbackPassRows A B (nativeGridFeedbackDepth n) c s hs g F μ guard r p ∧
-          IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p ∧
-          FirstBlockFeedbackHessianAt A B (allQuarticOrders B (nativeGridFeedbackDepth n)) c s F r p ∧
-          (¬ ∃ W, PricedQuarticWeights A c s hs B.block g F σ r (width r) p (K r) (fee r) W) ∧
-          (¬ ∃ actual : FeedbackMaterialWindows A κ, Nonempty (FeedbackComponentWeights
-            (reachedMixedPhysicalSite A B c s hs g F installed.1 μ hμ unit r (par r) p actual)
-            (B.block (r+1)).grade (K r) (fee r))) ∧
-          ¬ FirstRunMaterialReadings (κ:=κ) (q:=q) j β u A windows (B:=B)
-            (c:=c) (s:=s) (hs:=hs) (g:=g) (F:=F) (μ:=μ) (p:=p)
-            carry r (plan r) (ticket.prices r).2.1 installed.1 hμ unit std small := by
+          protectedRunFailureRows (κ:=κ) (q:=q) j β u A windows carry plan B g F
+            installed.1 c s hs μ hμ unit L α guard hg h metric price accepted tail cap
+            r p (ticket.prices r).2.1 std small := by
   intro order price
   obtain ⟨L,α,room,hL,hα,hroom,_,tables⟩ :=
     exists_native_protected_material_tables A cut g requested
@@ -306,7 +326,7 @@ theorem exists_native_protected_first_run
         (ticket : ObservedQuarticBlockPrices B (nativeMaterialComparison total) (nativeMaterialVelocity total))
         (observe : ∀ r, CorrectionSourceObservation A (B.block r)
           (allQuarticOrders B (nativeGridFeedbackDepth n) r)),
-      let G := max (order+1) (max 2 (max (B.block 0).grade (B.block 1).grade))
+      let G : ℕ := max (order+1) (max 2 (max (B.block 0).grade (B.block 1).grade))
       (1 ≤ ((plan 0).bills.meanError 0 : ℝ) →
         (4:ℝ)*1 ≤ (quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent 1))
           (K 0) (fee 0):ℝ) ∧
@@ -315,11 +335,11 @@ theorem exists_native_protected_first_run
       ∃ (limit : ℝ) (hlim : 0 < limit), limit ≤ 1 ∧
       ∀ (metric : ℝ) (mpos : 0 < metric) (request : ℕ → ℝ) (req : ∀ k, 0 < request k),
       let accepted := weightInitialAllowance request limit
-      let acceptPos := weightInitialAllowance_pos req hlim
+      let acceptPos : ∀ k, 0 < accepted k := weightInitialAllowance_pos req hlim
       let ask := weightInitialAllowance accepted metric
-      let positive := weightInitialAllowance_pos acceptPos mpos
+      let positive : ∀ k, 0 < ask k := weightInitialAllowance_pos acceptPos mpos
       let paid := nativeFirstGridBudget A B ask common guard hg
-      let paidPos := fun k ↦ (nativeFirstGridBudget_bounds A B ask common positive pos guard hg k).1
+      let paidPos : ∀ k, 0 < paid k := fun k ↦ (nativeFirstGridBudget_bounds A B ask common positive pos guard hg k).1
       let h := installedQuarticAmplitude A B paid guard hg
       let spec := nativeFirstGridBudget_entrance A B ask common positive pos guard hg
       let start := PhysicalIterationState.first (n:=n) (M:=M) h spec.1 spec.2.1
@@ -328,18 +348,18 @@ theorem exists_native_protected_first_run
       let t := installedQuarticAmplitude A B fine guard hg
       (∀ k, fine k ≤ paid k) ∧ (∀ k, 0 < k → fine k = paid k) ∧
       weightInitialAllowance fine metric = fine ∧ t ≤ h ∧ t/h ≤ (δ:ℝ) ∧
-      ∀ (F : M → Y) (s : {a : ℝ // 0 < a}) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+      ∀ (F : M → CriticalEmbedding.E (criticalDim n)) (s : {a : ℝ // 0 < a}) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
         (installed : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B)
           (analytic:=weightInitialAllowance fine metric) (hα:=weightInitialAllowance_pos finePos mpos)
           (guard:=guard) (hg:=hg) height cb db F s μ),
       EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=paid)
         (hα:=paidPos) (guard:=guard) (hg:=hg) height cb db F s μ ∧
-      ∀ (c : «ι» → X) (hs : (s:ℝ) ≤ 1),
+      ∀ (c : «ι» → CriticalEmbedding.E n) (hs : (s:ℝ) ≤ 1),
       (∀ i y, y ∈ A.observationSet c s i → ∀ k ≤ (B.block 0).grade,
         ‖iteratedFDeriv ℝ k (chartTensorField (A.nativeCharts c s i)
           (originalTransferDemand g F ((s:ℝ)*μ) h).val) y‖ ≤ (δ:ℝ)) ∧
-      ∀ (_ : ∀ i, ∀ y ∈ A.observationSet c s i, ∀ k : ℕ, 1 ≤ k → k ≤ G →
-          ‖iteratedFDeriv ℝ (k+1) (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) y‖ ≤ 1/2),
+      ∀ (rows : ∀ i, ∀ y ∈ A.observationSet c s i, ∀ k : ℕ, 1 ≤ k → k ≤ G →
+          ‖iteratedFDeriv ℝ (k+1) (nativePosition (F ∘ ((A.chart i).symm : CriticalEmbedding.E n → M)) (c i) s) y‖ ≤ 1/2),
       FeedbackReferenceTables A c s F h (B.block 0).ε (allQuarticOrders B (nativeGridFeedbackDepth n) 0) ∧
       ∃ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ paid r) ∧
         tail 0 = paid 0 ∧ tail 1 = paid 1 ∧ h ≤ tail 0 ∧ h ≤ tail 1 ∧
@@ -356,32 +376,20 @@ theorem exists_native_protected_first_run
       installedQuarticAmplitude A B clipped guard hg = h ∧ cap 0 = h ∧ cap 1 = h ∧
       (∀ k, finiteExitCap A B tail guard hg k ≤ accepted k ∧
         finiteExitCap A B tail guard hg k ≤ common k) ∧
-      ∀ (previous : ℕ → ℝ) (first : State),
+      ∀ (previous : ℕ → ℝ) (first : PhysicalIterationState (n:=n) (M:=M)),
         PhysicalFiniteStep A c s hs B.block g F σ width previous guard 0 start first →
         record 0 start first → «D».residual 0 first ≤ 1 → «D».placement 0 first ≤ 1 →
         (∃ H : AttainedLocalRun «D» cap guard start, H.entry 1 = 1 ∧ H.state 1 = first ∧
           (∀ k, record (stageIndex H.entry k) (H.state k) (H.state (k+1))) ∧
           PrescribedMetricWitness g (installedQuarticSeries F H.state s μ)) ∨
-        ∃ (r : ℕ) (p : State) (std : «D».standard r p) (small : p.amplitude ≤ common r),
+        ∃ (r : ℕ) (p : PhysicalIterationState (n:=n) (M:=M)) (std : «D».standard r p) (small : p.amplitude ≤ common r),
           0 < r ∧ «D».Reached (prescribedFirstEdge record start first) start r p ∧
           «D».Reached record start r p ∧
           (finiteExitSystem A c s hs B.block g F σ width (finiteExitCap A B tail guard hg) guard).Reached
             record start r p ∧
-          p.amplitude ≤ h^(65/32 : ℝ) ∧ p.amplitude ≤ h ∧ p.amplitude ≤ cap r ∧
-          p.amplitude ≤ finiteExitCap A B tail guard hg r ∧ p.amplitude ≤ accepted r ∧
-          p.amplitude ≤ metric ∧ ‖p.low A c s‖ < guard ∧
-          PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r
-            (allQuarticOrders B (nativeGridFeedbackDepth n) r) p ∧
-          QuarticFeedbackPassRows A B (nativeGridFeedbackDepth n) c s hs g F μ guard r p ∧
-          IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p ∧
-          FirstBlockFeedbackHessianAt A B (allQuarticOrders B (nativeGridFeedbackDepth n)) c s F r p ∧
-          (¬ ∃ W, PricedQuarticWeights A c s hs B.block g F σ r (width r) p (K r) (fee r) W) ∧
-          (¬ ∃ actual : FeedbackMaterialWindows A κ, Nonempty (FeedbackComponentWeights
-            (reachedMixedPhysicalSite A B c s hs g F installed.1 μ hμ unit r (par r) p actual)
-            (B.block (r+1)).grade (K r) (fee r))) ∧
-          ¬ FirstRunMaterialReadings (κ:=κ) (q:=q) j β u A windows (B:=B)
-            (c:=c) (s:=s) (hs:=hs) (g:=g) (F:=F) (μ:=μ) (p:=p)
-            carry r (plan r) (ticket.prices r).2.1 installed.1 hμ unit std small := by
+          protectedRunFailureRows (κ:=κ) (q:=q) j β u A windows carry plan B g F
+            installed.1 c s hs μ hμ unit L α guard hg h metric price accepted tail cap
+            r p (ticket.prices r).2.1 std small := by
   intro order price
   obtain ⟨L,α,guard,hg,hL,hα,outer,original,execute⟩ :=
     exists_native_protected_first_run_with_width (κ:=κ) (q:=q) j β u A windows
