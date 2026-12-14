@@ -104,7 +104,7 @@ theorem MaterialHaarRoom.RadialGaussianReadings.registered_right
   let p := (z,old.offset z + P.samplingRadius • t.val)
   have equal : fresh.gaussianParameters z (P'.samplingRadius • θ.val) =
       radialGaussianParameters n a (old.gaussianParameters z (P.samplingRadius • t.val)) := by
-    rw [radius]
+    refine (congrArg (fun x : ℝ => fresh.gaussianParameters z (x • θ.val)) radius).trans ?_
     have gate : 0 < 1 + P.samplingRadius/2 +
         (nativeRadialSourceSplit (P.arity l) (change.symm (P.samplingRadius • θ.val))).2 := by
       simpa only [a,split,map_smul,Prod.smul_snd,smul_eq_mul] using pos
