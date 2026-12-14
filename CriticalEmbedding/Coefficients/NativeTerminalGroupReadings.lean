@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredMaterialNodes
+import CriticalEmbedding.Coefficients.NativeGaussianFrameJets
 
 /-! # Physical readings for an elected terminal group
 
@@ -103,7 +104,18 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
+/-- At a point in the chosen domain, taking the reading commutes with
+the zero extension. No regularity of the extension is needed. -/
+private theorem read_on_selected_domain {T U : Type*} [Zero T] [Zero U]
+    {active : Prop} [Decidable active] (hp : active) (data : active → T) (read : T → U) :
+    read (if h : active then data h else 0) =
+      (if h : active then read (data h) else 0) := by
+  rw [dif_pos hp,dif_pos hp]
+
 section TerminalReadings
+
+-- All physical rows carry the same dependent signed program.
+set_option linter.unusedSectionVars false
 
 open CriticalEmbedding.ThirdBatch06
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
@@ -201,35 +213,34 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
         (materialMarkColumn (f := f) ord radius B mark p) later normal e
         (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) := by
   intro pair p x mark cot Y e
-  have core := terminal_program_compression L w hw hp j
-  let hs := P.within_support (materialRawDecode (n:=n) p,x) hp
-  let co := originalStressCoordinates b (P.material_source x hs)
-  let A := fun l => P.gaussianLeftPrimitive b q a ha imm w.1 (L.left j w l)
-  let speed := P.gaussianSpeedPacket b w.1 (A i) (A k) (L.right j w ν)
-  obtain ⟨Q,hQ⟩ := (P.gaussianJointPacket_image b width spray w.1 hp imm core.1 gonto speed).mpr
-    (P.gaussianSpeedPacket_normal b w.1 (A i) (A k) (L.right j w ν))
-  have tensor (l : Fin 96) : co.symm (A l)=Y l := by
-    have line : A l=co (Y l) :=
-      P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w l)
-    exact (congrArg co.symm line).trans (co.symm_apply_apply _)
-  have sameRead {t' r' : ℕ} (names : Fin t' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
-      (frame : CriticalEmbedding.E r' ≃ₗᵢ[ℝ] Nrm mark.1.1) :
-      let read := P.gaussianNormalRead p x hp names frame (L.u j w) (L.right j w σ)
-      physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y k) mark.2
-        (materialMarkColumn (f := f) ord radius B mark p) names frame read
-        (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) =
-        materialPencilRead b Q (L.u j w) (L.right j w σ) := by
-    intro read
-    have actual := P.gaussianSpeedPacket_lift_reads b width spray hf w.1 hp imm core.1 gonto
-      names frame (L.u j w) (L.right j w σ) (L.right j w ν) (core.2 σ) (A i) (A k) Q hQ
-    have align := congrArg₂ (fun X Y : Old mark.1.1 =>
-      physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 Y mark.2
-        (materialMarkColumn (f:=f) ord radius B mark p) names frame read
-        (originalStressTangent mark.1.1 X (cot (L.right j w ν)))) (tensor i) (tensor k)
-    exact align.symm.trans actual
-  simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dif_pos hp,
-    MaterialKernelPatch.movingGaussianMatrices,position_covector_matrix]
-  exact (sameRead Names (originalGaussianBasis (f := f) imm mark.1.1)).trans (sameRead later normal).symm
+  -- Extend this single appointed isometry by a constant change of its
+  -- source coordinates. The common lift is valid on the whole open program.
+  let bridge := normal.trans (originalGaussianBasis (f:=f) imm mark.1.1).symm
+  let appointed (u : ChartSpace) : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ u).1.1 :=
+    bridge.trans (originalGaussianBasis (f:=f) imm (μ u).1.1)
+  have appointedAt : appointed x=normal := by
+    apply DFunLike.ext
+    intro v
+    exact (originalGaussianBasis (f:=f) imm mark.1.1).apply_symm_apply (normal v)
+  let initial (hs : w.1∈P.rawSource) :=
+    P.movingGaussianMatrices b q a ha imm Names (NB imm μ) (TC μ) p x hs
+      (L.u j w) (L.right j w) (L.left j w)
+  have elected : (((pair.1 ν).transpose*(pair.2 σ)) i k) =
+      L.gaussianProduct Names (NB imm μ) (TC μ) (j,ν,σ,i,k) w :=
+    read_on_selected_domain hp initial (fun T => ((T.1 ν).transpose * T.2 σ) i k)
+  have reframe := L.gaussianProduct_eqOn_frames Names (NB imm μ) (TC μ)
+    later appointed (TC μ) width spray hf (j,ν,σ,i,k) hw
+  refine elected.trans (reframe.trans ?_)
+  unfold MaterialKernelPatch.RawSignedProgram.gaussianProduct
+  refine Eq.trans (dif_pos hp) ?_
+  let vector (l : Fin 96) := originalStressTangent mark.1.1 (Y l) (cot (L.right j w ν))
+  let covector (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm mark.1.1) (l : Fin 96) :=
+    physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y l) mark.2
+      (materialMarkColumn (f:=f) ord radius B mark p) later frame
+      (P.gaussianNormalRead p x hp later frame (L.u j w) (L.right j w σ))
+  exact (position_covector_matrix (originalGaussianTangent b mark.1.1)
+    vector (covector (appointed x)) i k).trans
+      (congrArg (fun frame => covector frame k (vector i)) appointedAt)
 
 /-- The four real matrix contractions for the complete shape jet in a reached
 chart. Both matrix bases cancel from each entry, leaving the original named
