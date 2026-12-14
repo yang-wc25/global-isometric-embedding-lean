@@ -109,7 +109,7 @@ theorem radial_amplitude_entry (K : ℝ) (kn : 0 ≤ K) :
         (mul_nonneg (by norm_num) kn) le_rfl
   calc
     _ ≤ 2*K*h^(-(1:ℝ)/320) := mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow_of_exponent_ge hp small (neg_le_neg fit))
+      (Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [fit]))
       (mul_nonneg (by norm_num) kn)
     _ = ((2*K)*h^((1:ℝ)/320))*h^(-(1:ℝ)/160) := by
       rw [mul_assoc (2*K) _ (h^(-(1:ℝ)/160)),← Real.rpow_add hp,

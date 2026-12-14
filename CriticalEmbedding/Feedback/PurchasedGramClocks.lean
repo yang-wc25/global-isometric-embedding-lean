@@ -107,13 +107,13 @@ private def purchasedGramReader {n : ℕ} :
 
 private theorem purchased_gram_norm :
     @Norm.norm _ (purchasedMapOpNorm Op (Op →L[ℝ] Form)) (purchasedGramReader (n:=n)) ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader (n:=n)) zero_le_one ?_
   intro A
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader A) (by positivity) ?_
   intro B
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader A B) (by positivity) ?_
   intro u
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader A B u) (by positivity) ?_
   intro v
   change ‖inner ℝ (A u) (B v)‖ ≤ 1*‖A‖*‖B‖*‖u‖*‖v‖
   exact (norm_inner_le_norm _ _).trans ((mul_le_mul (A.le_opNorm _) (B.le_opNorm _)
