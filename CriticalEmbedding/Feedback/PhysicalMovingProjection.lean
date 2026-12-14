@@ -54,8 +54,10 @@ local notation "Pos" => {t : ℝ // 0 < t}
 /-- Cancel the width in the purchase before restricting to a smaller
 measurement scale. No reciprocal enters the numerical price. -/
 private theorem material_cancel_width {t b R H : ℝ} {k : ℕ}
-    (pos : 0 < t) (fit : t ≤ b) (nn : 0 ≤ H)
+    (pos : 0 < t) (fit : t ≤ b)
     (paid : b^(k+1)*H ≤ R*b) : t^k*H ≤ max 0 R := by
+  rcases le_total H 0 with small | nn
+  · exact (mul_nonpos_of_nonneg_of_nonpos (pow_nonneg pos.le k) small).trans (le_max_left _ _)
   have left : b*(b^k*H) ≤ b*R := by
     rw [← mul_assoc,mul_comm b (b^k),← pow_succ,mul_comm b R]
     exact paid
@@ -118,11 +120,10 @@ theorem exists_physical_material_slope_price (j : S ≃ₗ[ℝ] SymmetricSquare 
   have paid : b^(k+1)*(∑ i, size i x) ≤ R₀*b := by
     rw [Finset.mul_sum]
     exact geo.rows (k+1) (Nat.succ_pos k) ((Nat.succ_le_succ hk).trans high) x (samples hx)
-  have positive : 0 ≤ ∑ i, size i x := Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _)
   calc
     _ ≤ (t:ℝ)^k*(C*∑ i, size i x) := mul_le_mul_of_nonneg_left point (pow_nonneg t.property.le k)
     _ = C*((t:ℝ)^k*∑ i, size i x) := mul_left_comm _ _ _
-    _ ≤ _ := mul_le_mul_of_nonneg_left (material_cancel_width t.property fit positive paid) hC.le
+    _ ≤ _ := mul_le_mul_of_nonneg_left (material_cancel_width t.property fit paid) hC.le
 
 /-- The metric used for projection can be the held room metric. The
 sampled inverse of the row is the original Riesz section from geometry.

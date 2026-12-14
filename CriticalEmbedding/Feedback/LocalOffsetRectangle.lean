@@ -117,7 +117,9 @@ theorem local_offset_rectangle {O : Set Model} (op : IsOpen O) {y : Model} (hy :
   have total := ForcingJet.sum op inside Finset.univ term (fun _ ↦ cost) (fun a _ ↦ paid a)
   have bound := total.budget.2.2 j le_rfl y (mem_singleton _)
   have price : (∑ _ : Index, cost) = ((n+2:ℕ):ℝ)*cost := by
-    simp [Index,Fintype.card_sum] <;> ring
+    have count : Fintype.card Index = n+2 := by
+      simp [Index,Fintype.card_sum] <;> omega
+    rw [Finset.sum_const,Finset.card_univ,count,nsmul_eq_mul]
   have same : (fun u ↦ ∑ a, term a u) = fun u ↦ phase u*f u +
       (∑ i, direction i u*fderiv ℝ (f : Model → ℂ) u (Axis i)) + connection u*f u := by
     funext u
