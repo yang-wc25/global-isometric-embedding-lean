@@ -5778,6 +5778,50 @@ include spray in
 /-- Rank-nullity supplies the first marked unit stress at a free physical
 base. It is needed only to enter the compact source. The stress used in
 a subsequent recovery is selected from the actual perturbed kernel. -/
+theorem nominalUnitChartCore_has_fiber_at_source
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (core : Set M) (x : M) (hx : x∈core) (hxsrc : x∈(chart₀).source) (a : Vel) (t : ℝ)
+    (ha : a∈Metric.closedBall 0 Real.pi) (ht : t∈Icc (-Real.pi) Real.pi)
+    {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
+    (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x)
+    (dim : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre) :
+    ∃ v : Fibre,((chart₀ x,a,t),v)∈chartShell g core := by
+  let φ : Angles := fun i => (a i:Real.Angle)
+  let mark := (x,φ,pulseMark x t)
+  let G := (Hold mark).toLinearMap
+  let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
+  let old := completePacketOperator labels frame G R
+  have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
+      (materialRawDecode parameter) mark := by
+    rw [completePacketOperator_ker]
+    exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+      (materialPulseInterval 4).2.1 spray (materialRawDecode parameter) (fun z₀ => pulseMark z₀ t) x φ
+  let A := chartNamedShape j hxsrc old
+  have nonzero : A.ker≠⊥ := by
+    intro zero
+    have injective : Injective A := LinearMap.ker_eq_bot.mp zero
+    exact dim.not_ge (LinearMap.finrank_le_finrank_of_injective (f:=A.toLinearMap) injective)
+  obtain ⟨v,hv,nz⟩ := A.ker.ne_bot_iff.mp nonzero
+  let energy (q : Model×Fibre) := nominalChartEnergy b c j g q
+  let u := energyUnitRadial energy (chart₀ x) v
+  have quadratic := nominalChartEnergy_quadratic b c j g ((chart₀).map_source hxsrc) v
+  have unit := energyUnitRadial_one energy (chart₀ x) v (quadratic.1 nz) quadratic.2
+  have ku : u∈A.ker := A.ker.smul_mem _ hv
+  let Q := (originalChartTensorEquiv j hxsrc).symm u
+  have qk : Q∈old.ker := ((chartNamedKernelEquiv j hxsrc old).symm ⟨u,ku⟩).property
+  have phys : Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      materialRad baseField (materialRawDecode parameter) mark := by
+    rw [←kg]
+    exact qk
+  let s : TS₀ := TotalSpace.mk' (SymmetricSquare Model) x Q
+  let y : MovingMark := ⟨(parameter,s,(fun i => (a i : Real.Angle)),pulseMark x t),phys⟩
+  have yu : y∈Unit₀ g := (nominalChartEnergy_original b c j g x hxsrc u).symm.trans unit
+  refine ⟨u,y,yu,rfl,hx,a,t,ha,ht,rfl,rfl,?_⟩
+  exact Prod.ext rfl ((nominalStressCoordinate_at b c j hxsrc Q).trans
+    ((originalChartTensorEquiv j hxsrc).apply_symm_apply u))
+
+include spray in
+/-- The earlier smooth interface uses the same physical-kernel anchor. -/
 theorem nominalUnitChartCore_has_fiber
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (core : Set M) (inside : core⊆(chart₀).source) (x : M) (hx : x∈core) (a : Vel) (t : ℝ)
@@ -5788,27 +5832,8 @@ theorem nominalUnitChartCore_has_fiber
     (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x)
     (dim : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre) :
     ∃ v : Fibre,((chart₀ x,a,t),v)∈chartShell g core := by
-  let p : Host₀ := (chart₀ x,a,t)
-  let A := (completeObservationMap labels (Nrm x) frame).comp (C₀ p)
-  have nonzero : A.ker≠⊥ := by
-    intro zero
-    have injective : Injective A := LinearMap.ker_eq_bot.mp zero
-    exact dim.not_ge (LinearMap.finrank_le_finrank_of_injective (f:=A.toLinearMap) injective)
-  obtain ⟨v,hv,nz⟩ := A.ker.ne_bot_iff.mp nonzero
-  let energy (q : Model×Fibre) := nominalChartEnergy b c j g q
-  let u := energyUnitRadial energy (chart₀ x) v
-  have quadratic := nominalChartEnergy_quadratic b c j g ((chart₀).map_source (inside hx)) v
-  have unit := energyUnitRadial_one energy (chart₀ x) v (quadratic.1 nz) quadratic.2
-  have ku : u∈A.ker := A.ker.smul_mem _ hv
-  let Q := (originalChartTensorEquiv j (inside hx)).symm u
-  have phys := (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
-    baseField spray parameter bounded c j x (inside hx) a t hf solved labels frame u).mp ku
-  let s : TS₀ := TotalSpace.mk' (SymmetricSquare Model) x Q
-  let y : MovingMark := ⟨(parameter,s,(fun i => (a i : Real.Angle)),pulseMark x t),phys⟩
-  have yu : y∈Unit₀ g := (nominalChartEnergy_original b c j g x (inside hx) u).symm.trans unit
-  refine ⟨u,y,yu,rfl,hx,a,t,ha,ht,rfl,rfl,?_⟩
-  exact Prod.ext rfl ((nominalStressCoordinate_at b c j (inside hx) Q).trans
-    ((originalChartTensorEquiv j (inside hx)).apply_symm_apply u))
+  exact nominalUnitChartCore_has_fiber_at_source b «D» raw z m ρ sf θ d ds ε δ C code
+    weight Radii baseField spray parameter bounded c j g core x hx (inside hx) a t ha ht labels frame dim
 
 
 /-- The paid radius on one numerical material chart, before a terminal
@@ -6106,9 +6131,7 @@ theorem nominalNativeOutputDimension (x : M) {h : ℕ}
 point, closed pulse representative, and complete named output frame. -/
 private theorem original_terminal_property_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
-    (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
-    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    (materialCore : Set M)
     {h : ℕ} (δ₁ : ℝ)
     (property : (Fibre→L[ℝ] CriticalEmbedding.E h)→Prop)
     (pays : ∀ w∈chartShell g materialCore,let x := (chart₀).symm w.1.1
@@ -6132,9 +6155,9 @@ private theorem original_terminal_property_at
   have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
   have ha : angle∈Metric.closedBall 0 Real.pi := by
     simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ (s:ℝ) x
-  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber b «D» raw z m ρ sf θ d ds ε δ C code
-    weight Radii baseField spray parameter bounded c j g materialCore inside x hc angle
-    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) hf solved late frame fewer
+  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber_at_source b «D» raw z m ρ sf θ d ds ε δ C code
+    weight Radii baseField spray parameter bounded c j g materialCore x hc hx angle
+    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) late frame fewer
   have same : C₀ pt=C₀ canonical := congrArg Prod.fst
     (nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
       spray parameter bounded c j (chart₀ x) angle t)
@@ -6149,6 +6172,29 @@ private theorem original_terminal_property_at
   rwa [same]
 
 /-- The earlier full rank reserve holds at the actual terminal material point. -/
+theorem original_terminal_full_rank_at_of_bought
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (materialCore : Set M)
+    {h : ℕ} (δ₁ : ℝ)
+    (rank : NominalFullRowRankAt b «D» raw z m ρ sf θ d ds ε δ C code
+      weight Radii baseField spray parameter bounded c j g materialCore h δ₁) :
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : TerminalMetricBudget.Scale,
+      let angle := centeredMaterialAngle Φ (s:ℝ) x
+      let t := (rp:ℝ)⁻¹*(data₁).pulsePhase x
+      let pt := (chart₀ x,angle,nominalPulseRepresentative t)
+      let canonical := (chart₀ x,angle,t)
+      ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
+      ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
+      ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
+        ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
+        Surjective F := by
+  exact original_terminal_property_at (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
+    (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
+    (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    g materialCore δ₁ (fun F => Surjective F) rank
+
+/-- The original interface consumes the same already purchased certificate. -/
 theorem original_terminal_full_rank_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
@@ -6167,11 +6213,11 @@ theorem original_terminal_full_rank_at
       ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
         ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
         Surjective F := by
-  exact original_terminal_property_at (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
+  exact original_terminal_full_rank_at_of_bought (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
     (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
     (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-    g materialCore inside hf solved δ₁ (fun F => Surjective F) rank
+    g materialCore δ₁ rank
 
 /-- Apply the earlier right-inverse price at the actual terminal material
 point, for the original unwrapped pulse and any later frame. -/
@@ -6198,10 +6244,34 @@ theorem original_terminal_metric_row_jets_at
     (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
     (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-    g materialCore inside hf solved δ₁ (FullMetricRowJetPrice metric order price) bought
+    g materialCore δ₁ (FullMetricRowJetPrice metric order price) bought
 
 /-- The two actual complete readers at the original material point satisfy the
 same early bound, for any subsequent full stress demand. -/
+theorem original_terminal_mean_reader_jets_at_of_bought
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (materialCore : Set M)
+    {h : ℕ} (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (order : ℕ) (δ₁ price : ℝ)
+    (bought : NominalMeanReaderJetsAt b «D» raw z m ρ sf θ d ds ε δ C code
+      weight Radii baseField spray parameter bounded c j g materialCore h metric order δ₁ price) :
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : TerminalMetricBudget.Scale,
+      let angle := centeredMaterialAngle Φ (s:ℝ) x
+      let t := (rp:ℝ)⁻¹*(data₁).pulsePhase x
+      let pt := (chart₀ x,angle,nominalPulseRepresentative t)
+      let canonical := (chart₀ x,angle,t)
+      ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
+      ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
+      ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
+        ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
+        FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F := by
+  exact original_terminal_property_at (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
+    (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
+    (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    g materialCore δ₁ (fun F => FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F) bought
+
+/-- The original interface consumes the same already purchased certificate. -/
 theorem original_terminal_mean_reader_jets_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
@@ -6221,11 +6291,11 @@ theorem original_terminal_mean_reader_jets_at
       ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
         ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
         FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F := by
-  exact original_terminal_property_at (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
+  exact original_terminal_mean_reader_jets_at_of_bought (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
     (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
     (strength:=strength) (weight:=weight) (rp:=rp) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
-    g materialCore inside hf solved δ₁ (fun F => FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F) bought
+    g materialCore metric order δ₁ price bought
 
 /-- Consume the earlier compact full-row price in the actual spatial chart:
 the point is the inverse chart image of the exact coordinate, and the
@@ -6404,9 +6474,9 @@ theorem original_terminal_kernel_recovery_at
   have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
   have ha : angle∈Metric.closedBall 0 Real.pi := by
     simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ (s:ℝ) x
-  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber b «D» raw z m ρ sf θ d ds ε δ C code
-    weight Radii baseField spray parameter bounded c j g materialCore inside x hc angle
-    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) hf solved late frame fewer
+  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber_at_source b «D» raw z m ρ sf θ d ds ε δ C code
+    weight Radii baseField spray parameter bounded c j g materialCore x hc hx angle
+    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) late frame fewer
   have same : C₀ pt=C₀ canonical := congrArg Prod.fst
     (nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
       spray parameter bounded c j (chart₀ x) angle t)
@@ -7570,6 +7640,9 @@ end ElectedNamedTranspose
 #print axioms FullMeanReaderJetPrice.weighted_normal_position
 #print axioms FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
 #print axioms FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
+#print axioms nominalUnitChartCore_has_fiber_at_source
+#print axioms original_terminal_full_rank_at_of_bought
+#print axioms original_terminal_mean_reader_jets_at_of_bought
 #print axioms original_terminal_mean_reader_jets_at
 #print axioms original_terminal_spatial_position_at
 #print axioms nominalPacketShape_surjective
