@@ -211,7 +211,7 @@ theorem history_solved_column
     EqOn (W.imagField j ∘ (ob.symm : X → M))
       (GaussianPrimary.imagPosition m.frequency (amp false) (amp true) z w) ob.target →
     T.realField l = u₀ → T.imagField l = v₀ →
-    SolvedColumn (W:=W) (T:=T) S par J order 2 (solution 0*initial) L α price site w i j l body := by
+    SolvedColumn.{_,_,_,0} (W:=W) (T:=T) S par J order 2 (solution 0*initial) L α price site w i j l body := by
   intro ob h t u ρ O d₀ χ Cχ B price shape K body amp carrier G str vals
     up nearby flight contained seen purchase cG G₀ R₀ R_B F₀ E₀ geo A D₁ a b base lead profiles
   have hp : 0 < h := site.positive
@@ -273,7 +273,6 @@ theorem history_solved_column
     rw [oldEq]
     exact im.mono target
   · rw [tensor]
-    exact le_rfl
   · intro p
     refine ⟨hi p.val,?_,fun _ => (jet p.val O).increase cut,fun _ => profiles p,?_⟩
     · exact (Finset.card_filter_le _ _).trans (by simp)
