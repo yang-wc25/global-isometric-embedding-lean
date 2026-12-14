@@ -1,4 +1,5 @@
-import CriticalEmbedding.Feedback.PhysicalHistoryMean
+import CriticalEmbedding.Feedback.HistorySheet
+import CriticalEmbedding.Feedback.PresentHistory
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
