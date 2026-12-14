@@ -2592,7 +2592,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields
         C₁ w.2=0 ∧ InstalledCubicSuccess j metric coords C₁ D₂ w.2 sign := by
   have strong := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order r κ jets total geometry hr hk
     chart cores compactCores inside menus i geom smooth hf hd hsf hds solved labels metric positive coords
   intro c B A D₁
@@ -5417,6 +5417,55 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
   · intro h₀
     rw [h₀,map_zero]
 
+/-- The original regular physical rotation and geometry already make the
+whole nominal row onto, in every actual normal frame and row ordering.
+No Gaussian sampling menu or auxiliary stress metric is used. -/
+theorem nominalPacketShape_surjective
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
+      materialRad baseField imm parameter)
+    {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (x : M) (hx : x∈(chart₀).source) (a : Vel) (t : ℝ)
+    (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
+    (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm x) :
+    Surjective ((completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t))) := by
+  have mc (k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)) :
+      Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+        materialRad baseField (materialRawDecode (n:=n) parameter) k) := by
+    obtain ⟨centers,U,μ,L,_,P,_,represented,_⟩ := regular
+    obtain ⟨i,v,_,l,hm,src⟩ := represented k
+    rw [←hm]
+    exact (P i l).compression_onto_on_rawSource b g imm geom.choose_spec.2.1 parameter
+      (v,((P i l).rawRead (parameter,v)).2) src
+  let φ : Angles := fun i => (a i:Real.Angle)
+  let mark := (x,φ,pulseMark x t)
+  let G := (Hold mark).toLinearMap
+  let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
+  have hG : Surjective G := ((geom.choose_spec.2.2.1 mark).1).1.1
+  have agree : R.domRestrict G.ker =
+      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+        materialRad baseField (materialRawDecode (n:=n) parameter) mark).toLinearMap :=
+    electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code
+      (materialPulseInterval 4).2.1 materialRad baseField spray (materialRawDecode (n:=n) parameter)
+      (fun u => pulseMark u t) x φ
+  have hR : Surjective (R.domRestrict G.ker) := by
+    rw [agree]
+    exact mc mark
+  let named := packetStratumRows labels frame G R
+  have full : Surjective named := packetStratumRows_onto labels frame G R hG hR
+  have same : (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) =
+      chartNamedShape j hx named := by
+    apply ContinuousLinearMap.ext
+    intro v
+    change completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v) = _
+    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+      spray parameter bounded c j x hx hf solved a t v,completeObservationMap_on_packet] <;> rfl
+  rw [same]
+  exact chartNamedShape_onto j hx named full
+
 /-- Replace the reference stress at a core point by *any* unit vector
 of the same nominal kernel. The chart, rotation, angle and pulse
 coordinates stay fixed under this operation. -/
@@ -5452,6 +5501,96 @@ theorem nominalUnitChartCore_replace_stress
 /-- The full nominal shapes on this material core, including all output
 isometries and all admissible row names, lie in one compact family of
 surjections chosen from the finite original reference rooms. -/
+theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
+      materialRad baseField imm parameter)
+    {J : Type*} [Fintype J] (chart : J→M) (cores : J→Set M)
+    (compactCores : ∀ i,IsCompact (cores i))
+    (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
+    (i : J) {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+    :
+    let c := chart i
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+    ∃ K : Set (Fibre→L[ℝ] CriticalEmbedding.E h),IsCompact K ∧ (∀ C∈K,Surjective C) ∧
+      ∀ w∈B,let x := (extChartAt IM c).symm w.1.1
+        ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
+        ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
+          (completeObservationMap late (Nrm x) frame).comp (A w.1)∈K := by
+  intro c B A
+  let X := Host₀×Fibre
+  let Y := CriticalEmbedding.E h
+  let A₀ (w : X) := A w.1
+  let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
+    parameter bounded c j
+  let D₂ (w : X) := D₁ w.1
+  let point (w : X) := w.1.1
+  let mat := (extChartAt IM c).symm ∘ point
+  have compact : IsCompact B := nominalUnitChartCore_compact (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
+    weight Radii baseField parameter bounded c j g imm regular smooth (cores i) (compactCores i) (inside i)
+  have insideChart : ∀ w∈B,w.1.1∈(extChartAt IM c).target :=
+    nominalUnitChartCore_in_target (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
+      weight Radii baseField parameter bounded c j g (inside i)
+  have into : MapsTo (Prod.fst : X→Host₀) B
+      ((extChartAt IM c).target ×ˢ (univ : Set (Vel×ℝ))) := fun w hw => ⟨insideChart w hw,mem_univ _⟩
+  have dif := nominalPacket_smooth b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+    spray parameter bounded c j smooth hf hd hsf hds solved
+  have cA : ContinuousOn A₀ B := dif.1.continuousOn.comp continuous_fst.continuousOn into
+  have cp : ContDiff ℝ ∞ point := contDiff_fst.comp contDiff_fst
+  let Room := ReferenceOutputRoom f B mat labels
+  let orbit (room : Room) : Set (Fibre→L[ℝ] Y) :=
+    outputOrbitShape (room.shape A₀) '' (room.core ×ˢ orthogonalOutputActions Y)
+  have each (room : Room) : IsCompact (orbit room) ∧ ∀ C∈orbit room,Surjective C := by
+    let O := room.core ×ˢ orthogonalOutputActions Y
+    let op := outputOrbitShape (room.shape A₀)
+    have co : ContinuousOn (room.shape A₀) room.core :=
+      room.continuousCarrier.clm_comp (cA.mono room.subset)
+    have coc : ContinuousOn op O := continuous_snd.continuousOn.clm_comp
+      (co.comp continuous_fst.continuousOn (fun p hp => hp.1))
+    have kc : IsCompact (op '' O) := (room.compact.prod (isCompact_orthogonalOutputActions (N:=Y))).image_of_continuousOn coc
+    have ko : ∀ T∈op '' O,Surjective T := by
+      rintro _ ⟨⟨w,T⟩,⟨hw,hT⟩,rfl⟩
+      have onto : Surjective (room.shape A₀ w) := by
+        change Surjective ((completeObservationMap labels (Nrm (room.base w))
+          (room.frame (room.base w))).comp (A w.1))
+        have atBase : room.base w = mat w :=
+          room.same w hw w (by simpa only [dist_self] using room.positive.le)
+        rw [atBase]
+        have hit := insideChart w (room.subset hw)
+        have hh := nominalPacketShape_surjective
+          (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+          (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii)
+          (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+          g imm regular geom (mat w) ((extChartAt IM c).map_target hit) w.1.2.1 w.1.2.2
+          hf solved labels (room.frame (mat w))
+        have back : (extChartAt IM c) (mat w) = w.1.1 := (extChartAt IM c).right_inv hit
+        simpa only [back] using hh
+      let iso : Y→ₗᵢ[ℝ] Y := ⟨T.toLinearMap,hT⟩
+      exact ((LinearMap.injective_iff_surjective (f:=T.toLinearMap)).mp iso.injective).comp onto
+    exact ⟨kc,ko⟩
+  obtain ⟨I,cover⟩ := finite_actual_reference_rooms (f:=f) href imm c point cp B compact insideChart labels
+  let family := ⋃ s : I,orbit s.val
+  have kc : IsCompact family := isCompact_iUnion (fun s : I => (each s.val).1)
+  refine ⟨family,kc,?_,?_⟩
+  · intro F hF
+    obtain ⟨s,inside⟩ := mem_iUnion.mp hF
+    exact (each s.val).2 F inside
+  · intro w hw x late frame
+    obtain ⟨room,member,hit⟩ := cover w hw
+    obtain ⟨T,hT,same,_⟩ := room.late_pair A₀ D₂ w hit late frame
+    apply mem_iUnion.mpr
+    refine ⟨⟨room,member⟩,⟨(w,T),⟨hit,hT⟩,?_⟩⟩
+    exact same
+
+/-- The previous menu-based interface uses the family already supplied
+by the same regular physical rotation and geometry. -/
 theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Par)
@@ -5480,64 +5619,11 @@ theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family
         ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
         ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
           (completeObservationMap late (Nrm x) frame).comp (A w.1)∈K := by
-  intro c B A
-  let X := Host₀×Fibre
-  let Y := CriticalEmbedding.E h
-  let A₀ (w : X) := A w.1
-  let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
-    parameter bounded c j
-  let D₂ (w : X) := D₁ w.1
-  let point (w : X) := w.1.1
-  let mat := (extChartAt IM c).symm ∘ point
-  obtain ⟨compact,insideChart,cA,cD,all⟩ :=
-    FiniteGaussianChartRooms.nominal_unit_sampling_fields
-      (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-      (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-      (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order
-      r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
-      labels metric positive coords
-  have cp : ContDiff ℝ ∞ point := contDiff_fst.comp contDiff_fst
-  let Room := ReferenceOutputRoom f B mat labels
-  have win (w : X) (hw : w∈B) :
-      ∃ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm (mat w),
-        let T := completeObservationMap labels (Nrm (mat w)) frame
-        T (A₀ w w.2)=0 ∧ InstalledCubicSuccess j metric coords (T.comp (A₀ w))
-          (((ContinuousLinearMap.compL ℝ Fibre Obs₀ Y) T).comp (D₂ w)) w.2 (1:ℝ) := by
-    let fr := originalGaussianBasis (f:=f) imm (mat w)
-    have ar : n-1=(2*n-1)-n := by omega
-    let b₁ : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm (mat w) := ar ▸ fr
-    exact ⟨b₁,all 1 (Or.inl rfl) w hw b₁⟩
-  let orbit (room : Room) : Set (Fibre→L[ℝ] Y) :=
-    outputOrbitShape (room.shape A₀) '' (room.core ×ˢ orthogonalOutputActions Y)
-  have each (room : Room) : IsCompact (orbit room) ∧ ∀ C∈orbit room,Surjective C := by
-    let O := room.core ×ˢ orthogonalOutputActions Y
-    let op := outputOrbitShape (room.shape A₀)
-    have co : ContinuousOn (room.shape A₀) room.core :=
-      room.continuousCarrier.clm_comp (cA.mono room.subset)
-    have coc : ContinuousOn op O := continuous_snd.continuousOn.clm_comp
-      (co.comp continuous_fst.continuousOn (fun p hp => hp.1))
-    have kc : IsCompact (op '' O) := (room.compact.prod (isCompact_orthogonalOutputActions (N:=Y))).image_of_continuousOn coc
-    have ko : ∀ T∈op '' O,Surjective T := by
-      rintro _ ⟨⟨w,T⟩,⟨hw,hT⟩,rfl⟩
-      have elected := (ReferenceOutputRoom.nominal_data j metric positive coords A₀ D₂ Prod.snd
-        (fun _ => 1) win room w hw).2
-      obtain ⟨_,_,_,onto,rest⟩ := elected
-      let iso : Y→ₗᵢ[ℝ] Y := ⟨T.toLinearMap,hT⟩
-      exact ((LinearMap.injective_iff_surjective (f:=T.toLinearMap)).mp iso.injective).comp onto
-    exact ⟨kc,ko⟩
-  obtain ⟨I,cover⟩ := finite_actual_reference_rooms (f:=f) href imm c point cp B compact insideChart labels
-  let family := ⋃ s : I,orbit s.val
-  have kc : IsCompact family := isCompact_iUnion (fun s : I => (each s.val).1)
-  refine ⟨family,kc,?_,?_⟩
-  · intro F hF
-    obtain ⟨s,inside⟩ := mem_iUnion.mp hF
-    exact (each s.val).2 F inside
-  · intro w hw x late frame
-    obtain ⟨room,member,hit⟩ := cover w hw
-    obtain ⟨T,hT,same,_⟩ := room.late_pair A₀ D₂ w hit late frame
-    apply mem_iUnion.mpr
-    refine ⟨⟨room,member⟩,⟨(w,T),⟨hit,hT⟩,?_⟩⟩
-    exact same
+  exact FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm href regular
+    chart cores compactCores inside i geom smooth hf hd hsf hds solved labels
 
 /-- A single earlier radius controls *every* prescribed-unit stress of a nearby
 full shape in any later orthonormal output frame. The returned original unit
@@ -5579,25 +5665,22 @@ theorem FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
   let X := Host₀×Fibre
   let point (w : X) := w.1.1
   let energy (p : X×Fibre) := nominalChartEnergy b c j g (point p.1,p.2)
-  obtain ⟨compact,insideChart,_,_,_⟩ :=
-    FiniteGaussianChartRooms.nominal_unit_sampling_fields
-      (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-      (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-      (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order
-      r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
-      labels metric positive coords
+  have compact : IsCompact B := nominalUnitChartCore_compact (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
+    weight Radii baseField parameter bounded c j g imm regular smooth (cores i) (compactCores i) (inside i)
+  have insideChart : ∀ w∈B,w.1.1∈(extChartAt IM c).target :=
+    nominalUnitChartCore_in_target (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
+      weight Radii baseField parameter bounded c j g (inside i)
   have cp : ContDiff ℝ ∞ point := contDiff_fst.comp contDiff_fst
   have energyC : ContinuousOn energy (B ×ˢ univ) :=
     (nominalChartEnergy_continuousOn b c j g).comp
       (((cp.continuous.comp continuous_fst).prodMk continuous_snd).continuousOn)
       (fun p h => ⟨insideChart p.1 h.1,mem_univ _⟩)
   have en (w : X) (hw : w∈B) (v : Fibre) := nominalChartEnergy_quadratic b c j g (insideChart w hw) v
-  obtain ⟨family,kFamily,full,contains⟩ := FiniteGaussianChartRooms.compact_nominal_complete_row_family
+  obtain ⟨family,kFamily,full,contains⟩ := FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
-    r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
-    labels metric positive coords
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm href regular
+    chart cores compactCores inside i geom smooth hf hd hsf hds solved labels
   obtain ⟨δ₁,hδ,paid⟩ := compact_full_rank_and_energy_kernel_approximation
     B compact family kFamily full energy energyC
     (fun w hw v => (en w hw v).1) (fun w hw v => (en w hw v).2) tolerance htol
@@ -5647,7 +5730,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_kernel_recovery
             (w.1,u)∈B ∧ ‖v-u‖<tolerance := by
   obtain ⟨θ₀,pos₀,all⟩ := FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
@@ -5770,12 +5853,11 @@ theorem FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
       NominalMeanReaderJetsAt b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
         spray parameter bounded (chart i) j g (cores i) h metric jetOrder δ₁ price := by
   classical
-  have each (i : J) := FiniteGaussianChartRooms.compact_nominal_complete_row_family
+  have each (i : J) := FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
-    r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
-    labels metric positive coords
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm href regular
+    chart cores compactCores inside i geom smooth hf hd hsf hds solved labels
   choose family compact full contains using each
   let K := ⋃ i : J,family i
   have kc : IsCompact K := isCompact_iUnion compact
@@ -5816,7 +5898,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
         spray parameter bounded (chart i) j g (cores i) h metric jetOrder δ₁ price := by
   obtain ⟨δ₁,hδ,cap,all⟩:=FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus geom smooth hf hd hsf hds solved
     labels metric positive coords early earlyPos
@@ -5847,7 +5929,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_metric_row_jet_window
         spray parameter bounded (chart i) j g (cores i) h metric jetOrder δ₁ price := by
   obtain ⟨δ₁,hδ,cap,price,hp,pays⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus geom smooth hf hd hsf hds solved
     labels metric positive coords jetOrder early earlyPos
@@ -5882,7 +5964,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
   classical
   have each (i : J) := FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
@@ -5920,7 +6002,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_unit_kernel_recovery
       weight Radii baseField spray parameter bounded (chart i) j g (cores i) h δ₁ tolerance := by
   obtain ⟨δ₁,hδ,all⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
@@ -6344,7 +6426,7 @@ theorem FiniteGaussianChartRooms.original_terminal_kernel_recovery
   intro c A
   obtain ⟨δ₁,hδ,all⟩ := FiniteGaussianChartRooms.nominal_unit_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
@@ -7426,6 +7508,8 @@ end ElectedNamedTranspose
 #print axioms FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
 #print axioms original_terminal_mean_reader_jets_at
 #print axioms original_terminal_spatial_position_at
+#print axioms nominalPacketShape_surjective
+#print axioms FiniteGaussianChartRooms.compact_nominal_complete_row_family_of_regular
 #print axioms FiniteGaussianChartRooms.compact_nominal_complete_row_family
 #print axioms FiniteGaussianChartRooms.finite_nominal_metric_row_jet_window
 #print axioms original_terminal_metric_row_jets_at
