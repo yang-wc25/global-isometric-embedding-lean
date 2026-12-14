@@ -35,7 +35,7 @@ theorem compact_full_rank_and_kernel_sphere_approximation
       exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
     have piv := ((rankQBlockA_contDiff i.val).continuous.continuousAt (x:=i.val)).tendsto.eventually
       (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)
-    have sur : ∀ᶠ A in 𝓝 i.val, Surjective A :=
+    have sur : ∀ᶠ A in 𝓝 i.val, Surjective (A : S₁ →L[ℝ] N₁) :=
       CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds (onto i.val i.property)
     exact sur.and (piv.and (normalizedStressGraph_uniform_near_self i.val (half_pos pos)))
   have cover : K⊆⋃ i : K,interior (V i) := by
