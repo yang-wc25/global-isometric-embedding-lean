@@ -43,6 +43,21 @@ private abbrev materialHessianMapTopology (A B : Type*) [NormedAddCommGroup A] [
 
 attribute [local instance 2300] materialHessianMapOpNorm materialHessianMapTopology
 
+private abbrev materialHessianLinearSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂:=RingHom.id ℝ)
+    (E:=CriticalEmbedding.E d) (F:=CriticalEmbedding.E q)
+
+attribute [local instance 2450] materialHessianLinearSeminorm
+
+private abbrev materialHessianSecondSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup
+      (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂:=RingHom.id ℝ)
+    (E:=CriticalEmbedding.E d) (F:=CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q)
+
+attribute [local instance 2450] materialHessianSecondSeminorm
+
 private theorem material_jet_norm_smul {U V : Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
     {k : ℕ} (a : ℝ) (L : U [×k]→L[ℝ] V) : ‖a • L‖ = |a| * ‖L‖ := by
@@ -111,10 +126,10 @@ theorem MixedPhysicalSite.material_hessian_jets (site : MixedPhysicalSite κ idx
     have member := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
     have raw : ContDiffAt ℝ ∞ (site.reference ∘ ((site.chart i).symm : Model → M)) z :=
       (site.smooth.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas member hz)).contDiffAt
-    have base : ContDiffAt ℝ ∞ G z := raw.const_smul _
+    have base : ContDiffAt ℝ ∞ G z := raw.const_smul (site.scale:ℝ)⁻¹
     have second : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) z :=
       (base.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
-    exact (second.const_smul _).contDiffWithinAt
+    exact (second.const_smul site.slope⁻¹).contDiffWithinAt
   have price : 0 ≤ early+2+ε := by linarith only [pos,paid]
   have high (k : ℕ) (positive : 0 < k) (limit : k ≤ J) (z : Model) (hz : z ∈ site.obs i) :
       (ell:ℝ)^(k-1)*‖iteratedFDeriv ℝ k A z‖ ≤ early+2+ε := by
