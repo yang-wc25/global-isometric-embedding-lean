@@ -18,6 +18,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryMoment
 import CriticalEmbedding.Feedback.ActualPrimaryNested
 import CriticalEmbedding.Feedback.ActualPrimaryQuadratic
 import CriticalEmbedding.Feedback.ActualPrimaryRowPrice
+import CriticalEmbedding.Feedback.ActualPrimaryOffset
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -935,7 +936,19 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                           mask₀ (θ c) anchor ∧
                                         RegisteredActualDoubleRowPrices site phase wave elected par
                                           (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
-                                          mask₀ anchor cost.primary)) ∧
+                                          mask₀ anchor cost.primary ∧
+                                        RegisteredActualDoubleOffsetPrices site phase wave elected par
+                                          (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+                                          mask₀ anchor cost.primary (src slot).center d₀ ∧
+                                        RegisteredActualDoubleOffsetPrices site phase wave elected par
+                                          (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+                                          mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) ∧
+                                        RegisteredActualDoubleUnitOffsetPrices site phase wave elected par
+                                          (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+                                          mask₀ anchor cost.primary (src slot).center d₀ 1 ∧
+                                        RegisteredActualDoubleUnitOffsetPrices site phase wave elected par
+                                          (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+                                          mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2)) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -1512,6 +1525,30 @@ theorem RegisteredRadialData.renewed_hermite_grid
       (Nat.le_add_left (p stage) (observer stage)).trans ((Nat.le_add_right _ 5).trans orderBound.1)
     have scale : (v:ℝ) = 33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 := by
       simpa only [show (1+32:ℝ)=33 by norm_num] using charged.2.2.1.registered_width.1
+    have halfMesh : 2*(baseWidth:ℝ) ≤ 1 := by
+      have hp := Real.rpow_le_one site.positive.le site.small
+        (show 0 ≤ blockExponent stage/2-blockExponent stage/640 by
+          linarith only [blockExponent_pos stage])
+      apply (mul_le_mul_of_nonneg_left narrow (by norm_num : (0:ℝ) ≤ 2)).trans
+      rw [scale]
+      linarith only [hp]
+    have dLe : (d₀:ℝ) ≤ baseWidth := roots x band
+    have doubleSquare : 2*(d₀:ℝ)^2 ≤ (baseWidth:ℝ) := by
+      rw [sq,← mul_assoc]
+      have short : 2*(d₀:ℝ) ≤ 1 :=
+        (mul_le_mul_of_nonneg_left dLe (by norm_num : (0:ℝ) ≤ 2)).trans halfMesh
+      exact ((mul_le_mul_of_nonneg_right short d₀.property.le).trans_eq (one_mul _)).trans dLe
+    have firstSquare : (d₀:ℝ)^2 ≤ (baseWidth:ℝ) := by
+      linarith only [doubleSquare,sq_nonneg (d₀:ℝ)]
+    have secondSquare : (registeredPrimaryWidth d₀:ℝ)^2 ≤ (baseWidth:ℝ) :=
+      (registeredPrimaryWidth_sq d₀).trans_le doubleSquare
+    have secondWidth : (registeredPrimaryWidth d₀:ℝ) ≤ 2*(baseWidth:ℝ) := by
+      have double : (registeredPrimaryWidth d₀:ℝ) ≤ 2*(d₀:ℝ) := by
+        apply (sq_le_sq₀ (registeredPrimaryWidth d₀).property.le
+          (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) d₀.property.le)).mp
+        rw [registeredPrimaryWidth_sq,mul_pow]
+        exact mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ) ≤ 2^2) (sq_nonneg _)
+      exact double.trans (mul_le_mul_of_nonneg_left dLe (by norm_num))
     have widths (y : M) : E₀.width y = 16*(v:ℝ) := by
       rw [eq]
       change (R y).radius/2 = 16*(v:ℝ)
@@ -1880,10 +1917,24 @@ theorem RegisteredRadialData.renewed_hermite_grid
         · exact registered_actual_nested_gates site par N (own (groups slot).val)
             mask₀ (θ c) anchor ownerPrice projection
         · obtain ⟨_,_,_,_,_,_,_,_,_,speeds₁⟩ := fullTable gain upper
-          exact registered_actual_primary_row_prices site phase₁ wave₁ elected par
+          have rowPrices := registered_actual_primary_row_prices site phase₁ wave₁ elected par
             (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
             mask₀ anchor cost.primary rfl carry oneBase ownerPrice projection
             (fun o z hz => (speeds₁ 0 (blockExponent stage) (Or.inl rfl) o z hz).2)
+          exact ⟨rowPrices,
+            registered_actual_primary_offset_prices site phase₁ wave₁ elected par
+              (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+              mask₀ anchor cost.primary (src slot).center d₀ rowPrices firstSquare,
+            registered_actual_primary_offset_prices site phase₁ wave₁ elected par
+              (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+              mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) rowPrices secondSquare,
+            registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
+              (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+              mask₀ anchor cost.primary (src slot).center d₀ 1 rowPrices le_rfl (by simpa only [one_mul] using dLe),
+            registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
+              (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
+              mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 rowPrices
+              (by norm_num) secondWidth⟩
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale
           origins baseWidth (Gzero.origin t) (idx t) := body t
