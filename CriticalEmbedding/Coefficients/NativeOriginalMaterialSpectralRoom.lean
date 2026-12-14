@@ -3600,9 +3600,9 @@ def spatialWeightedDemandFee {X A S : Type*} [NormedAddCommGroup X] [NormedSpace
   ∑ i∈Finset.range (k+1),(k.choose i:ℝ)*‖iteratedFDeriv ℝ i weight x‖*
     (‖iteratedFDeriv ℝ (k-i) demand x‖+spatialMeanReaderFee row demand x J (k-i) K)
 
-theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts
+theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts_of_prices
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
     (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) (weight : X→ℝ)
     {Ω : Set X} (opened : IsOpen Ω) (sr : ContDiffOn ℝ ∞ row Ω) (sd : ContDiffOn ℝ ∞ demand Ω)
     (sw : ContDiffOn ℝ ∞ weight Ω) (x : X) (hx : x∈Ω) (J : ℕ) (K : ℝ)
@@ -3614,15 +3614,25 @@ theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts
     ‖iteratedFDeriv ℝ k (fun z => weight z • a z) x‖≤fee ∧
       ‖iteratedFDeriv ℝ k (fun z => weight z • b z) x‖≤fee := by
   intro a b fee
-  let U := {F : S₁→L[ℝ] N₁ | Surjective F}
+  let U := {F : S₁→L[ℝ] N₁ | (metricRowGram metric F).IsInvertible}
   let V := Ω∩row ⁻¹' U
-  have ov : IsOpen V := isOpen_spatial_operator_domain row opened
-    CriticalEmbedding.Stress.isOpen_surjective_finite_target sr.continuousOn
-  have hv : x∈V := ⟨hx,hR.1⟩
+  have gs : ContDiff ℝ ∞ (metricRowGram metric (W := N₁)) :=
+    contDiff_id.clm_comp ((contDiff_const (c := metric.symm.toContinuousLinearMap)).clm_comp
+      (contDiff_metricRowTranspose (k := ∞)))
+  have oU : IsOpen U := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage gs.continuous
+  have ov : IsOpen V := isOpen_spatial_operator_domain row opened oU sr.continuousOn
+  have hv : x∈V := ⟨hx,hR.gram_isInvertible⟩
   have sub : V⊆Ω := fun _ h => h.1
-  have smooth := fullDemandParts_smoothOn metric positive row demand (sr.mono sub) (sd.mono sub) (fun _ h => h.2)
-  have both (l : ℕ) (hl : l≤k) := FullMeanReaderJetPrice.spatial_demand_parts
-    metric positive row demand opened sr sd x hx J K hR hP l (hl.trans hk)
+  have rs : ContDiffOn ℝ ∞ (fun z => metricRowRightInverse metric (row z)) V := by
+    intro z hz
+    exact (contDiffAt_metricRowRightInverse_of_gram
+      (fun _ : X => metric) row contDiffAt_const
+      (sr.contDiffAt (opened.mem_nhds hz.1)) hz.2).contDiffWithinAt
+  have ps := (contDiffOn_const (c := ContinuousLinearMap.id ℝ S₁)).sub (rs.clm_comp (sr.mono sub))
+  have smooth : ContDiffOn ℝ ∞ a V ∧ ContDiffOn ℝ ∞ b V :=
+    ⟨((sd.mono sub).clm_comp rs).clm_comp (sr.mono sub), (sd.mono sub).clm_comp ps⟩
+  have both (l : ℕ) (hl : l≤k) := FullMeanReaderJetPrice.spatial_demand_parts_of_prices
+    metric row demand opened sr sd x hx J K hR hP l (hl.trans hk)
   have buy (part : X→StrongDual ℝ S₁) (sp : ContDiffOn ℝ ∞ part V)
       (prior : ∀ l≤k,‖iteratedFDeriv ℝ l part x‖≤
         ‖iteratedFDeriv ℝ l demand x‖+spatialMeanReaderFee row demand x J l K) :
@@ -3637,6 +3647,23 @@ theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts
     exact mul_le_mul_of_nonneg_left (prior (k-i) (Nat.sub_le _ _)) (mul_nonneg (by positivity) (norm_nonneg _))
   exact ⟨buy a smooth.1 (fun l hl => (both l hl).2.1),
     buy b smooth.2 (fun l hl => (both l hl).2.2.trans (le_add_of_nonneg_left (norm_nonneg _)))⟩
+
+/-- The original weighted interface retains its complete forcing and weight costs. -/
+theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
+    (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) (weight : X→ℝ)
+    {Ω : Set X} (opened : IsOpen Ω) (sr : ContDiffOn ℝ ∞ row Ω) (sd : ContDiffOn ℝ ∞ demand Ω)
+    (sw : ContDiffOn ℝ ∞ weight Ω) (x : X) (hx : x∈Ω) (J : ℕ) (K : ℝ)
+    (hR : FullMetricRowJetPrice metric J K (row x)) (hP : FullMeanReaderJetPrice metric J K (row x))
+    (k : ℕ) (hk : k≤J) :
+    let a := fun z => fullRowDemand metric (row z) (demand z)
+    let b := fun z => fullKernelDemand metric (row z) (demand z)
+    let fee := spatialWeightedDemandFee row demand weight x J k K
+    ‖iteratedFDeriv ℝ k (fun z => weight z • a z) x‖≤fee ∧
+      ‖iteratedFDeriv ℝ k (fun z => weight z • b z) x‖≤fee := by
+  exact FullMeanReaderJetPrice.weighted_spatial_demand_parts_of_prices metric row demand weight
+    opened sr sd sw x hx J K hR hP k hk
 
 private theorem demand_binomial_sum (a b : ℝ) (k : ℕ) :
     (∑ i ∈ Finset.range (k+1), (k.choose i : ℝ) * a^i * b^(k-i)) = (a+b)^k := by
@@ -3725,9 +3752,9 @@ private theorem bounded_spatial_demand_fee {X A S : Type*}
 /-- The two complete demands satisfy a common bound at every original observation
 point. The input weight is multiplied into each demand exactly once. Dilation
 preserves the row at the center and hence the previously purchased operator price. -/
-theorem FullMeanReaderJetPrice.dilated_weighted_demand_parts
+theorem FullMeanReaderJetPrice.dilated_weighted_demand_parts_of_prices
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁, Q≠0 → 0<metric Q Q)
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
     (row : X → S₁ →L[ℝ] N₁) (demand : X → StrongDual ℝ S₁) (weight : X → ℝ)
     {Ω B : Set X} (opened : IsOpen Ω) (sr : ContDiffOn ℝ ∞ row Ω)
     (sd : ContDiffOn ℝ ∞ demand Ω) (sw : ContDiffOn ℝ ∞ weight Ω)
@@ -3749,7 +3776,7 @@ theorem FullMeanReaderJetPrice.dilated_weighted_demand_parts
     rwa [mid]
   have r0 : FullMetricRowJetPrice metric J K ((row ∘ φ) 0) := by simpa only [comp_apply, mid] using hR
   have p0 : FullMeanReaderJetPrice metric J K ((row ∘ φ) 0) := by simpa only [comp_apply, mid] using hP
-  have old := FullMeanReaderJetPrice.weighted_spatial_demand_parts metric positive
+  have old := FullMeanReaderJetPrice.weighted_spatial_demand_parts_of_prices metric
     (row ∘ φ) (demand ∘ φ) (weight ∘ φ) (opened.preimage φsmooth.continuous)
     (sr.comp φsmooth.contDiffOn (fun _ h => h)) (sd.comp φsmooth.contDiffOn (fun _ h => h))
     (sw.comp φsmooth.contDiffOn (fun _ h => h)) 0 mem J K r0 p0 k hk
@@ -3761,6 +3788,25 @@ theorem FullMeanReaderJetPrice.dilated_weighted_demand_parts
   have pKernel := norm_material_dilated_jet
     (fun z => weight z • fullKernelDemand metric (row z) (demand z)) x v k
   exact ⟨pRow.symm.trans_le (old.1.trans estimated), pKernel.symm.trans_le (old.2.trans estimated)⟩
+
+/-- The original dilation interface uses the same center, scale and purchased price. -/
+theorem FullMeanReaderJetPrice.dilated_weighted_demand_parts
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁, Q≠0 → 0<metric Q Q)
+    (row : X → S₁ →L[ℝ] N₁) (demand : X → StrongDual ℝ S₁) (weight : X → ℝ)
+    {Ω B : Set X} (opened : IsOpen Ω) (sr : ContDiffOn ℝ ∞ row Ω)
+    (sd : ContDiffOn ℝ ∞ demand Ω) (sw : ContDiffOn ℝ ∞ weight Ω)
+    (v : {s : ℝ // 0<s}) (J : ℕ) {R «D» W : ℝ}
+    (rj : WeightedJetBound J v B row R) (dj : WeightedJetBound J v B demand «D»)
+    (wj : WeightedJetBound J v B weight W) (x : X) (hx : x∈Ω) (obs : x∈B) (K : ℝ)
+    (hR : FullMetricRowJetPrice metric J K (row x)) (hP : FullMeanReaderJetPrice metric J K (row x))
+    (k : ℕ) (hk : k ≤ J) :
+    let H := 1 + ((J:ℝ)+1)*R
+    let fee := W*«D»*(2^J + K*(J.factorial:ℝ)*(2+H)^J)
+    (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z => weight z • fullRowDemand metric (row z) (demand z)) x‖ ≤ fee ∧
+    (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z => weight z • fullKernelDemand metric (row z) (demand z)) x‖ ≤ fee := by
+  exact FullMeanReaderJetPrice.dilated_weighted_demand_parts_of_prices metric row demand weight
+    opened sr sd sw v J rj dj wj x hx obs K hR hP k hk
 
 section TerminalRadiusCancellation
 
@@ -7247,11 +7293,13 @@ end ElectedNamedTranspose
 #print axioms exists_weighted_frozen_projection_price
 #print axioms weighted_affine_output_row
 #print axioms weighted_calibrated_row_of_measured_jet
+#print axioms FullMeanReaderJetPrice.dilated_weighted_demand_parts_of_prices
 #print axioms FullMeanReaderJetPrice.dilated_weighted_demand_parts
 #print axioms original_terminal_dilated_demand_at
 #print axioms original_terminal_weighted_demand_at
 #print axioms FullMeanReaderJetPrice.spatial_demand_parts_of_prices
 #print axioms FullMeanReaderJetPrice.spatial_demand_parts
+#print axioms FullMeanReaderJetPrice.weighted_spatial_demand_parts_of_prices
 #print axioms FullMeanReaderJetPrice.weighted_spatial_demand_parts
 #print axioms FullMeanReaderJetPrice.fixed_demand
 #print axioms FullMeanReaderJetPrice.spatial_of_prices
