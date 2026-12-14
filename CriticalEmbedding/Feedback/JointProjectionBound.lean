@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.JetInterpolation
 import CriticalEmbedding.Feedback.JointHessian
 import CriticalEmbedding.Feedback.RollProfiles
 
@@ -110,207 +111,22 @@ theorem registered_joint_test {site : Site} (A : FixedGaussianMaterial site)
 
 #print axioms registered_joint_test
 
-/-- A finite difference in one direction. The radius is measured in
-units of the oscillation length. This estimate is global so a segment
-may cross the boundary of the support. -/
-private theorem registered_projection_first {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : X → V) (sm : ContDiff ℝ ∞ f) (δ : Pos) {t : ℝ} (tp : 0 < t)
-    {L U : ℝ} (low : ∀ x, ‖f x‖ ≤ L)
-    (high : ∀ x, (δ:ℝ)^2 * ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ U) (x : X) :
-    (δ:ℝ) * ‖fderiv ℝ f x‖ ≤ 2*L/t + t*U := by
-  have dp := δ.property
-  have ln := (norm_nonneg _).trans (low x)
-  have un := (mul_nonneg (sq_nonneg _) (norm_nonneg _)).trans (high x)
-  let r := (δ:ℝ)*t
-  let K := U/(δ:ℝ)^2
-  have rp : 0 < r := mul_pos dp tp
-  have kp : 0 ≤ K := div_nonneg un (sq_nonneg _)
-  let A := fderiv ℝ f x
-  let g := fun y => f y - A (y-x)
-  have gd (y : X) : HasFDerivAt g (fderiv ℝ f y - A) y := by
-    have linear : HasFDerivAt (fun z => A (z-x)) A y := by
-      simpa only [Function.comp_def,ContinuousLinearMap.comp_id] using
-        A.hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const x)
-    exact ((sm.differentiable (by simp) y).hasFDerivAt).sub linear
-  have one (y : X) (_ : y ∈ Metric.closedBall x r) :
-      ‖fderiv ℝ (fderiv ℝ f) y‖ ≤ K :=
-    (le_div_iff₀ (sq_pos_of_pos dp)).mpr ((mul_comm _ _).trans_le (high y))
-  have center : x ∈ Metric.closedBall x r := Metric.mem_closedBall_self rp.le
-  have two (y : X) (hy : y ∈ Metric.closedBall x r) : ‖fderiv ℝ g y‖ ≤ K*r := by
-    rw [(gd y).fderiv]
-    have h := (convex_closedBall x r).norm_image_sub_le_of_norm_fderiv_le
-      (fun z _ => (sm.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z) one center hy
-    have len := Metric.mem_closedBall.mp hy
-    rw [dist_eq_norm] at len
-    exact h.trans (mul_le_mul_of_nonneg_left len kp)
-  have val (y : X) (hy : y ∈ Metric.closedBall x r) : ‖A (y-x)‖ ≤ 2*L+K*r*r := by
-    have h := (convex_closedBall x r).norm_image_sub_le_of_norm_fderiv_le
-      (fun z _ => (gd z).differentiableAt) two center hy
-    have len := Metric.mem_closedBall.mp hy
-    rw [dist_eq_norm] at len
-    have b := h.trans (mul_le_mul_of_nonneg_left len (mul_nonneg kp rp.le))
-    have eq : A (y-x) = (f y-f x) - (g y-g x) := by
-      simp only [g,sub_self,map_zero,sub_zero]
-      abel
-    rw [eq,two_mul]
-    exact (norm_sub_le _ _).trans (add_le_add ((norm_sub_le _ _).trans (add_le_add (low y) (low x))) b)
-  have bound : ‖A‖ ≤ (2*L+K*r*r)/r := by
-    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-    intro u
-    by_cases hu : u = 0
-    · simp [hu]
-    have up := norm_pos_iff.mpr hu
-    let a := r/‖u‖
-    have ap : 0 < a := div_pos rp up
-    have hit : x + a • u ∈ Metric.closedBall x r := by
-      rw [Metric.mem_closedBall,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg ap.le]
-      exact (div_mul_cancel₀ _ up.ne').le
-    have h := val _ hit
-    rw [add_sub_cancel_left,map_smul,norm_smul,Real.norm_of_nonneg ap.le] at h
-    apply le_of_mul_le_mul_left _ ap
-    exact h.trans_eq (by dsimp only [a]; field_simp [up.ne',rp.ne'] <;> ring)
-  refine (mul_le_mul_of_nonneg_left bound dp.le).trans_eq ?_
-  dsimp only [K,r]
-  field_simp [dp.ne',tp.ne'] <;> ring
-
-private theorem registered_projection_middle {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : X → V) (sm : ContDiff ℝ ∞ f) (δ : Pos) {t : ℝ} (tp : 0 < t)
-    (k : ℕ) {L U : ℝ}
-    (low : ∀ x, (δ:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ ≤ L)
-    (high : ∀ x, (δ:ℝ)^(k+2) * ‖iteratedFDeriv ℝ (k+2) f x‖ ≤ U)
-    (x : X) :
-    (δ:ℝ)^(k+1) * ‖iteratedFDeriv ℝ (k+1) f x‖ ≤ 2*L/t+t*U := by
-  have dp := δ.property
-  induction k generalizing V L U with
-  | zero =>
-    rw [zero_add,pow_one,norm_iteratedFDeriv_one]
-    refine registered_projection_first f sm δ tp ?_ ?_ x
-    · simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using low
-    intro y
-    rw [← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
-    exact high y
-  | succ k ih =>
-    have lo (y : X) : (δ:ℝ)^k * ‖iteratedFDeriv ℝ k (fderiv ℝ f) y‖ ≤ L/(δ:ℝ) := by
-      rw [norm_iteratedFDeriv_fderiv,le_div_iff₀ dp,mul_right_comm,← pow_succ]
-      exact low y
-    have hi (y : X) : (δ:ℝ)^(k+2) * ‖iteratedFDeriv ℝ (k+2) (fderiv ℝ f) y‖ ≤ U/(δ:ℝ) := by
-      rw [norm_iteratedFDeriv_fderiv,le_div_iff₀ dp,mul_right_comm,← pow_succ]
-      exact high y
-    have h := ih (fderiv ℝ f) (sm.fderiv_right (m:=∞) (by simp)) lo hi
-    rw [norm_iteratedFDeriv_fderiv] at h
-    rw [pow_succ,mul_right_comm]
-    exact (mul_le_mul_of_nonneg_right h dp.le).trans_eq
-      (by field_simp [dp.ne',tp.ne'] <;> ring)
-
-/-- Separate thresholds for the actual derivative orders. A bound at
-orders zero and J suffices, with only finiteness of the intermediate
-width-weighted derivatives used in the iteration. -/
-theorem registered_projection_interpolation {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : X → V) (sm : ContDiff ℝ ∞ f) (δ : Pos) (J : ℕ)
-    (b : ℕ → ℝ) (positive : 0 < b 0) (mono : Monotone b)
-    (ratio : ∀ k, k+2 ≤ J → ∃ t > (0:ℝ), 2*b k/t + t*b (k+2) ≤ b (k+1)/2)
-    (low : ∀ x, ‖f x‖ ≤ b 0)
-    (high : ∀ j ≤ J, ∀ x, (δ:ℝ)^j * ‖iteratedFDeriv ℝ j f x‖ ≤ b J) :
-    ∀ j ≤ J, ∀ x, (δ:ℝ)^j * ‖iteratedFDeriv ℝ j f x‖ ≤ b j := by
-  let P := b J/b 0
-  have bp (k : ℕ) : 0 < b k := positive.trans_le (mono (Nat.zero_le _))
-  have pn : 0 ≤ P := (div_pos (bp _) positive).le
-  have iter (l : ℕ) : ∀ j ≤ J, ∀ x,
-      (δ:ℝ)^j * ‖iteratedFDeriv ℝ j f x‖ ≤ (1+(1/2:ℝ)^l*P)*b j := by
-    induction l with
-    | zero =>
-      intro j hj x
-      refine (high j hj x).trans ?_
-      rw [pow_zero,one_mul]
-      exact (show b J = P*b 0 from (div_mul_cancel₀ _ positive.ne').symm).trans_le
-        (mul_le_mul (le_add_of_nonneg_left zero_le_one) (mono (Nat.zero_le j))
-          positive.le (add_nonneg zero_le_one pn))
-    | succ l ih =>
-      intro j hj x
-      have keep : 1 ≤ 1+(1/2:ℝ)^(l+1)*P := le_add_of_nonneg_right (by positivity)
-      by_cases last : j = J
-      · subst j
-        exact (high J le_rfl x).trans (le_mul_of_one_le_left (bp J).le keep)
-      cases j with
-      | zero =>
-        rw [pow_zero,one_mul,norm_iteratedFDeriv_zero]
-        exact (low x).trans (le_mul_of_one_le_left positive.le keep)
-      | succ k =>
-        have fit : k+2 ≤ J := by omega
-        obtain ⟨t,tp,cut⟩ := ratio k fit
-        have step := registered_projection_middle f sm δ tp k (ih k (by omega)) (ih (k+2) fit) x
-        let Q := 1+(1/2:ℝ)^l*P
-        have qp : 0 ≤ Q := by unfold Q; positivity
-        refine step.trans ?_
-        calc
-          _ = Q*(2*b k/t + t*b (k+2)) := by dsimp only [Q]; ring
-          _ ≤ Q*(b (k+1)/2) := mul_le_mul_of_nonneg_left cut qp
-          _ ≤ _ := by
-            have h := bp (k+1)
-            dsimp only [Q]
-            rw [pow_succ]
-            linarith only [h]
-  intro j hj x
-  have tends : Tendsto (fun l : ℕ => (1+(1/2:ℝ)^l*P)*b j) atTop (𝓝 (b j)) := by
-    have h := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
-      (by norm_num : (1/2:ℝ) < 1)
-    have c : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
-    simpa only [zero_mul,add_zero,one_mul] using (c.add (h.mul_const P)).mul_const (b j)
-  exact ge_of_tendsto tends (.of_forall (fun l => iter l j hj x))
-
-#print axioms registered_projection_interpolation
-
-/-- Increase every order by a factor at least λ. Adjacent factors
-differ by 32, independently of the physical width. -/
-def registeredProjectionBudget (J : ℕ) (λ₀ b₀ : ℝ) : ℕ → ℝ
-  | 0 => b₀
-  | k+1 => registeredProjectionBudget J λ₀ b₀ k * (λ₀*32^(J-(k+1)))
-
-theorem registered_projection_budget (J : ℕ) {λ₀ b₀ : ℝ} (large : 1 ≤ λ₀) (pos : 0 < b₀) :
-    let b := registeredProjectionBudget J λ₀ b₀
-    Monotone b ∧
-    ∀ k, k+2 ≤ J → ∃ t > (0:ℝ), 2*b k/t + t*b (k+2) ≤ b (k+1)/2 := by
-  intro b
-  have lp := zero_lt_one.trans_le large
-  have step (k : ℕ) : b (k+1) = b k * (λ₀*32^(J-(k+1))) := rfl
-  have bp (k : ℕ) : 0 < b k := by
-    induction k with
-    | zero => exact pos
-    | succ k ih => rw [step]; positivity
-  constructor
-  · apply monotone_nat_of_le_succ
-    intro k
-    rw [step]
-    exact le_mul_of_one_le_right (bp k).le
-      (large.trans (le_mul_of_one_le_right lp.le (one_le_pow₀ (by norm_num))))
-  intro k hk
-  let r := λ₀*32^(J-(k+2))
-  have rp : 0 < r := by unfold r; positivity
-  have scale : b (k+1) = b k * (r*32) := by
-    rw [step,show J-(k+1) = J-(k+2)+1 by omega,pow_succ]
-    dsimp only [r]
-    ring
-  refine ⟨1/(4*r),by positivity,?_⟩
-  rw [step (k+1),scale]
-  change 2*b k/(1/(4*r)) + 1/(4*r)*(b k*(r*32)*r) ≤ b k*(r*32)/2
-  exact le_of_eq (by field_simp [rp.ne'] <;> ring)
-
 set_option maxHeartbeats 10000000 in
 /-- A higher-order excess forces an actual value excess somewhere on the
 same body, in the same two directions. No extension of the comparison
 map beyond the chart is used. -/
 theorem registered_joint_excess_value {site : Site} (T : FixedGaussianMaterial site)
-    {m J : ℕ} (grade : m ≤ J) (δ : Pos) {C ε P λ₀ b₀ : ℝ}
-    (large : 1 ≤ λ₀) (pos : 0 < b₀)
+    {m J : ℕ} (grade : m ≤ J) (δ : Pos) {C ε P «λ₀» b₀ : ℝ}
+    (large : 1 ≤ «λ₀») (pos : 0 < b₀)
     (direct : ForcingJet J δ T.chart.target T.body (registeredJointForm T) P)
-    (top : P ≤ registeredProjectionBudget J λ₀ b₀ J)
-    (cost : registeredProjectionBudget J λ₀ b₀ m ≤ ε)
+    (top : P ≤ registeredProjectionBudget J «λ₀» b₀ J)
+    (cost : registeredProjectionBudget J «λ₀» b₀ m ≤ ε)
     (bad : RegisteredJointExcess T m δ C ε) :
     ∃ x ∈ interior T.body, ∃ u v : X, u ≠ 0 ∧ v ≠ 0 ∧
       b₀ * (‖u‖*‖v‖) < |registeredJointForm T x u v| := by
   obtain ⟨y,hy,_,u,v,hu,hv,k,hk,_,excess⟩ := bad
   let W := ‖u‖*‖v‖
-  let b := registeredProjectionBudget J λ₀ b₀
+  let b := registeredProjectionBudget J «λ₀» b₀
   let f := fun x => registeredJointForm T x u v
   have wp : 0 < W := mul_pos (norm_pos_iff.mpr hu) (norm_pos_iff.mpr hv)
   obtain ⟨mono,cut⟩ := registered_projection_budget J large pos
@@ -357,24 +173,7 @@ theorem registered_joint_excess_value {site : Site} (T : FixedGaussianMaterial s
     exact nz (((read u v) (T.target live)).symm.trans zero)
   exact ⟨x,inside,u,v,hu,hv,by simpa only [Real.norm_eq_abs] using strict⟩
 
-#print axioms registered_projection_budget
 #print axioms registered_joint_excess_value
-
-theorem registered_projection_budget_bounds (J : ℕ) {λ₀ b₀ : ℝ}
-    (lp : 0 < λ₀) (bp : 0 < b₀) (j : ℕ) :
-    let b := registeredProjectionBudget J λ₀ b₀
-    b₀*λ₀^j ≤ b j ∧ b j ≤ b₀*(λ₀*32^J)^j := by
-  intro b
-  induction j with
-  | zero => simp [b,registeredProjectionBudget]
-  | succ k ih =>
-    have step : b (k+1) = b k * (λ₀*32^(J-(k+1))) := rfl
-    have nonneg : 0 ≤ b k := (mul_nonneg bp.le (pow_nonneg lp.le _)).trans ih.1
-    rw [step,pow_succ,pow_succ,← mul_assoc,← mul_assoc b₀]
-    exact ⟨mul_le_mul ih.1 (le_mul_of_one_le_right lp.le (one_le_pow₀ (by norm_num))) lp.le nonneg,
-      mul_le_mul ih.2 (mul_le_mul_of_nonneg_left
-        (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 32) (Nat.sub_le _ _)) lp.le)
-        (by positivity) (by positivity)⟩
 
 /-- Fourteen powers of s/w per derivative suffice for the retained
 fourth depth. The high-order receipt is on the original projection at
@@ -385,19 +184,19 @@ theorem registered_projection_fourth_scale (n stage m : ℕ)
     let q := nativeGridFeedbackDepth n stage - 520 + 1
     let J := m+q
     let d := (s/w)^14
-    let λ₀ := d⁻¹
-    let b₀ := (a^(2:ℝ)*err)/(λ₀*32^J)^m
+    let «λ₀» := d⁻¹
+    let b₀ := (a^(2:ℝ)*err)/(«λ₀»*32^J)^m
     P*(32^J)^m*a^(1/10:ℝ) ≤ err →
-    1 ≤ λ₀ ∧ 0 < b₀ ∧ P ≤ registeredProjectionBudget J λ₀ b₀ J ∧
-      registeredProjectionBudget J λ₀ b₀ m ≤ a^(2:ℝ)*err := by
-  intro q J d λ₀ b₀ cheap
+    1 ≤ «λ₀» ∧ 0 < b₀ ∧ P ≤ registeredProjectionBudget J «λ₀» b₀ J ∧
+      registeredProjectionBudget J «λ₀» b₀ m ≤ a^(2:ℝ)*err := by
+  intro q J d «λ₀» b₀ cheap
   have dp : 0 < d := by dsimp only [d]; rw [scale]; exact pow_pos (Real.rpow_pos_of_pos ha _) _
   have short : d ≤ 1 := by
     dsimp only [d]
     rw [scale]
     exact pow_le_one₀ (Real.rpow_nonneg ha.le _)
       (Real.rpow_le_one ha.le small (fourthExitSlope_spec stage).1.le)
-  have lp : 0 < λ₀ := inv_pos.mpr dp
+  have lp : 0 < «λ₀» := inv_pos.mpr dp
   have bp : 0 < b₀ := div_pos (mul_pos (Real.rpow_pos_of_pos ha _) ep)
     (pow_pos (mul_pos lp (by positivity)) _)
   have depth : (2:ℝ)+1/10 ≤ fourthExitSlope stage*14*(q:ℝ) := by
@@ -416,20 +215,19 @@ theorem registered_projection_fourth_scale (n stage m : ℕ)
     exact mul_le_mul_of_nonneg_left cheap (Real.rpow_nonneg ha.le _)
   refine ⟨(one_le_inv₀ dp).mpr short,bp,?_,?_⟩
   · refine le_trans ?_ (registered_projection_budget_bounds J lp bp J).1
-    have cap : P*(32^J)^m ≤ (a^(2:ℝ)*err)*λ₀^q := by
-      rw [show λ₀ = d⁻¹ from rfl,inv_pow,← div_eq_mul_inv]
+    have cap : P*(32^J)^m ≤ (a^(2:ℝ)*err)*«λ₀»^q := by
+      rw [show «λ₀» = d⁻¹ from rfl,inv_pow,← div_eq_mul_inv]
       exact (le_div_iff₀ (pow_pos dp q)).mpr main
     dsimp only [b₀]
-    rw [div_mul_eq_mul_div,le_div_iff₀ (by positivity : 0 < (λ₀*32^J)^m),mul_pow,
-      show λ₀^J = λ₀^m*λ₀^q from pow_add _ _ _]
+    rw [div_mul_eq_mul_div,le_div_iff₀ (by positivity : 0 < («λ₀»*32^J)^m),mul_pow,
+      show «λ₀»^J = «λ₀»^m*«λ₀»^q from pow_add _ _ _]
     calc
-      _ = P*(32^J)^m*λ₀^m := by ring
-      _ ≤ (a^(2:ℝ)*err)*λ₀^q*λ₀^m := mul_le_mul_of_nonneg_right cap (pow_nonneg lp.le _)
+      _ = P*(32^J)^m*«λ₀»^m := by ring
+      _ ≤ (a^(2:ℝ)*err)*«λ₀»^q*«λ₀»^m := mul_le_mul_of_nonneg_right cap (pow_nonneg lp.le _)
       _ = _ := by ring
   · exact (registered_projection_budget_bounds J lp bp m).2.trans_eq
-      (div_mul_cancel₀ _ (by positivity : (λ₀*32^J)^m ≠ 0))
+      (div_mul_cancel₀ _ (by positivity : («λ₀»*32^J)^m ≠ 0))
 
-#print axioms registered_projection_budget_bounds
 #print axioms registered_projection_fourth_scale
 
 /-- The numerical entry bound is chosen independently of the actual
@@ -439,10 +237,10 @@ theorem exists_registered_projection_fourth_scale (n stage m : ℕ)
     let J := m+(nativeGridFeedbackDepth n stage-520+1)
     ∃ threshold > (0:ℝ), ∀ a > (0:ℝ), a ≤ threshold → a ≤ 1 →
     ∀ s w : ℝ, s/w = a^fourthExitSlope stage →
-    let λ₀ := ((s/w)^14)⁻¹
-    let b₀ := (a^(2:ℝ)*err)/(λ₀*32^J)^m
-    1 ≤ λ₀ ∧ 0 < b₀ ∧ P ≤ registeredProjectionBudget J λ₀ b₀ J ∧
-      registeredProjectionBudget J λ₀ b₀ m ≤ a^(2:ℝ)*err := by
+    let «λ₀» := ((s/w)^14)⁻¹
+    let b₀ := (a^(2:ℝ)*err)/(«λ₀»*32^J)^m
+    1 ≤ «λ₀» ∧ 0 < b₀ ∧ P ≤ registeredProjectionBudget J «λ₀» b₀ J ∧
+      registeredProjectionBudget J «λ₀» b₀ m ≤ a^(2:ℝ)*err := by
   intro J
   let C := P*(32^J)^m
   have cn : 0 ≤ C := by unfold C; positivity
@@ -455,52 +253,19 @@ theorem exists_registered_projection_fourth_scale (n stage m : ℕ)
 
 #print axioms exists_registered_projection_fourth_scale
 
-/-- A fallback for any positive quote, even outside the uniform
-small-amplitude interval. It uses the original high-order price once. -/
-theorem registered_projection_any_scale {m J : ℕ} (higher : m < J)
-    {P ε : ℝ} (ep : 0 < ε) :
-    let λ₀ := (max 1 (P*(32^J)^m/ε))^(((J-m:ℕ):ℝ)⁻¹)
-    let b₀ := ε/(λ₀*32^J)^m
-    1 ≤ λ₀ ∧ 0 < b₀ ∧ P ≤ registeredProjectionBudget J λ₀ b₀ J ∧
-      registeredProjectionBudget J λ₀ b₀ m ≤ ε := by
-  intro λ₀ b₀
-  let cap := max 1 (P*(32^J)^m/ε)
-  have large : 1 ≤ cap := le_max_left _ _
-  have one : 1 ≤ λ₀ := Real.one_le_rpow large (by positivity)
-  have lp := zero_lt_one.trans_le one
-  have bp : 0 < b₀ := div_pos ep (pow_pos (mul_pos lp (by positivity)) _)
-  refine ⟨one,bp,?_,?_⟩
-  · have power : λ₀^(J-m) = cap := Real.rpow_inv_natCast_pow
-      (zero_le_one.trans large) (by omega)
-    have paid : P*(32^J)^m ≤ ε*λ₀^(J-m) := by
-      rw [power,mul_comm ε]
-      exact (div_le_iff₀ ep).mp (le_max_right _ _)
-    refine le_trans ?_ (registered_projection_budget_bounds J lp bp J).1
-    have split : λ₀^J = λ₀^m*λ₀^(J-m) := by rw [← pow_add,Nat.add_sub_of_le higher.le]
-    dsimp only [b₀]
-    rw [div_mul_eq_mul_div,le_div_iff₀ (by positivity : 0 < (λ₀*32^J)^m),mul_pow,split]
-    calc
-      _ = P*(32^J)^m*λ₀^m := by ring
-      _ ≤ ε*λ₀^(J-m)*λ₀^m := mul_le_mul_of_nonneg_right paid (pow_nonneg lp.le _)
-      _ = _ := by ring
-  · exact (registered_projection_budget_bounds J lp bp m).2.trans_eq
-      (div_mul_cancel₀ _ (by positivity : (λ₀*32^J)^m ≠ 0))
-
-#print axioms registered_projection_any_scale
-
 /-- The zero quote is included. The required strict excess is at order
 zero and on the actual interior, with no extra smallness condition. -/
 theorem registered_joint_excess_order_zero {site : Site} (T : FixedGaussianMaterial site)
     {m J : ℕ} (higher : m < J) (δ : Pos) {C ε P : ℝ} (nn : 0 ≤ ε)
     (direct : ForcingJet J δ T.chart.target T.body (registeredJointForm T) P)
     (bad : RegisteredJointExcess T m δ C ε) :
-    let λ₀ := (max 1 (P*(32^J)^m/ε))^(((J-m:ℕ):ℝ)⁻¹)
-    let b₀ := ε/(λ₀*32^J)^m
+    let «λ₀» := (max 1 (P*(32^J)^m/ε))^(((J-m:ℕ):ℝ)⁻¹)
+    let b₀ := ε/(«λ₀»*32^J)^m
     ∃ x ∈ interior T.body, ∃ u v : X, u ≠ 0 ∧ v ≠ 0 ∧
       b₀ * (‖u‖*‖v‖) < |registeredJointForm T x u v| := by
   rcases nn.eq_or_lt with eq|pos
   · subst ε
-    intro λ₀ b₀
+    intro «λ₀» b₀
     obtain ⟨x,hx,_,u,v,hu,hv,k,hk,_,bad⟩ := bad
     by_contra no
     have null : T.spatialSite.sourceProjection site.reference site.σ u v =ᶠ[𝓝 x]
@@ -573,8 +338,8 @@ theorem registered_projection_diagonal (A : ChartForm X)
 /-- The effective finite-difference threshold for the original J-jet.
 The root is taken only over the surplus orders. -/
 def registeredProjectionLevel (m J : ℕ) (P ε : ℝ) : ℝ :=
-  let λ₀ := (max 1 (P*(32^J)^m/ε))^(((J-m:ℕ):ℝ)⁻¹)
-  ε/(λ₀*32^J)^m
+  let «λ₀» := (max 1 (P*(32^J)^m/ε))^(((J-m:ℕ):ℝ)⁻¹)
+  ε/(«λ₀»*32^J)^m
 
 def RegisteredProjectionWitness {site : Site} (A : FixedGaussianMaterial site)
     (b : ℝ) : Prop :=
@@ -778,11 +543,11 @@ correction term uses the unweighted slow Gram of the same two packets. -/
 theorem registered_joint_excess_gain {site : Site} (B T : FixedGaussianMaterial site)
     (center : T.center = B.center) (width : T.width = B.width) (freq : T.frequency = B.frequency)
     (im : registeredCoreProfile T true = registeredCoreProfile B true)
-    {m J : ℕ} (grade : m ≤ J) (δ : Pos) {C ε P λ₀ b₀ : ℝ}
-    (large : 1 ≤ λ₀) (pos : 0 < b₀)
+    {m J : ℕ} (grade : m ≤ J) (δ : Pos) {C ε P «λ₀» b₀ : ℝ}
+    (large : 1 ≤ «λ₀») (pos : 0 < b₀)
     (direct : ForcingJet J δ T.chart.target T.body (registeredJointForm T) P)
-    (top : P ≤ registeredProjectionBudget J λ₀ b₀ J)
-    (cost : registeredProjectionBudget J λ₀ b₀ m ≤ ε)
+    (top : P ≤ registeredProjectionBudget J «λ₀» b₀ J)
+    (cost : registeredProjectionBudget J «λ₀» b₀ m ≤ ε)
     (bad : RegisteredJointExcess T m δ C ε) :
     let F := site.reference ∘ (T.chart.symm : X → M)
     let L₀ := fderiv ℝ F B.center
