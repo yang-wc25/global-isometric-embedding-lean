@@ -239,6 +239,36 @@ private theorem registered_terminal_slope {k : ℕ} {τ A : ℝ} {t : Fin k → 
 
 variable {rawSmooth core copies blocks analytic hα guard hg U}
 
+/-- The same projected height and the same entrance give the embedded
+start at these particular terminal widths. No second history is chosen. -/
+private theorem registered_embedded_at_width
+    (geometry : OriginalInstalledHeight (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies))
+    (entrance : OriginalInstalledCorrectionAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
+    EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
+      (guard:=guard) (hg:=hg) (fun x => s • height x) cb db
+      (registeredInstalledTerminal (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+        (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+        (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)) terminalWidth (A*rt) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hd
+  obtain ⟨smooth,⟨installed,len,_,_⟩,heightAt⟩ := geometry
+  obtain ⟨margin,closed⟩ := heightAt hd
+  have exactHeight : criticalHeightReadout n h₇ ∘ (criticalF u)=(fun x => s • height x) :=
+    funext (criticalHeightReadout_graph h₇ u height s)
+  refine ⟨smooth,closed,margin,?_,entrance⟩
+  rw [← exactHeight]
+  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+
 /-- Keep all remaining charges at their actual widths. The embedded
 entrance and the two tables below refer to the very same map that occurs
 in every funded reference window. -/
@@ -280,7 +310,7 @@ theorem OriginalTightSeedHistoryWithAllRowsAtOrder.embedded_start
           (guard:=guard) (hg:=hg) (fun x => s • height x) cb db last e (A*(termR τ t)) ∧
         (∀ (centers : «ι» → Model) (i : «ι») (y : Model), y∈atlas.observationSet centers e i →
           ∀ j≤G, ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((e:ℝ)*(A*(termR τ t))) last
-            (atlas.nativeCharts centers e i)) y‖≤installedQuarticAmplitude atlas blocks fine guard hg) ∧
+            (atlas.nativeCharts centers e i)) y‖ ≤ installedQuarticAmplitude atlas blocks fine guard hg) ∧
         (∀ (centers : «ι» → Model) (i : «ι») (y : Model), y∈atlas.observationSet centers e i →
           ∀ j : ℕ, 1≤j → j≤G → ‖iteratedFDeriv ℝ (j+1)
             (nativePosition (last ∘ ((atlas.chart i).symm : Model → M)) (centers i) e) y‖≤1/2) ∧
@@ -324,13 +354,11 @@ theorem OriginalTightSeedHistoryWithAllRowsAtOrder.embedded_start
   refine ⟨posSlope,unitSlope,base,within,small,rawTable,width,p,e,prefixPaid,doors,
     prefixPaid.terminal_below_base.trans within,prefixPaid.terminal_below_base.trans small,
     ?_,?_,rows,entrance,geometry,rest⟩
-  · obtain ⟨smooth,⟨installed,len,_,_⟩,heightAt⟩ := geometry
-    obtain ⟨margin,closed⟩ := heightAt hd
-    have exactHeight : criticalHeightReadout n h₇ ∘ (criticalF u)=(fun x => s • height x) :=
-      funext (criticalHeightReadout_graph h₇ u height s)
-    refine ⟨smooth,closed,margin,?_,entrance⟩
-    rw [← exactHeight]
-    exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+  · exact registered_embedded_at_width (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+      (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+      (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) geometry entrance hd
   · intro centers i y hy j hj
     obtain ⟨_,jets,_⟩ := measured centers
     exact (jets i y hy j hj).trans amount.le
@@ -392,7 +420,7 @@ theorem elect_registered_metric_starts (shapeOrder : ℕ)
             (guard:=guard) (hg:=hg) (fun x => s • height x) cb db last e μ ∧
           (∀ (centers : «ι» → Model) (i : «ι») (y : Model), y∈atlas.observationSet centers e i →
             ∀ j≤G, ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((e:ℝ)*μ) last
-              (atlas.nativeCharts centers e i)) y‖≤installedQuarticAmplitude atlas blocks fine guard hg) ∧
+              (atlas.nativeCharts centers e i)) y‖ ≤ installedQuarticAmplitude atlas blocks fine guard hg) ∧
           (∀ (centers : «ι» → Model) (i : «ι») (y : Model), y∈atlas.observationSet centers e i →
             ∀ j : ℕ, 1≤j → j≤G → ‖iteratedFDeriv ℝ (j+1)
               (nativePosition (last ∘ ((atlas.chart i).symm : Model → M)) (centers i) e) y‖≤1/2) ∧
