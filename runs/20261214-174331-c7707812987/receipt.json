@@ -1,0 +1,67 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49347628637",
+  "timestamp_utc": "2026-12-14T17:44:36Z",
+  "commit_sha": "86252a95e6b2f1ab2f07aa16979f0112be9e309c",
+  "worker_session": "gh-actions-49347628637",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 27,
+    "removed": 166
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGaussianChartGeometry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spectral_stress_base",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spectral_tangent_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spectralAnchorMap_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spectralRecipientMap_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spectral_stress_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_chart_overlap",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PaidGaussianReaderRoom.with_chart_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.FiniteGaussianReaderRooms.with_chart_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.finite_signed_chart_geometry"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGaussianChartGeometry.lean": {
+      "bytes": 23894,
+      "git_blob_sha": "14c9aea322bfc1fc5befdffe6e3b184abf606471"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 64.73,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGaussianChartGeometry",
+      "exit_code": 1,
+      "duration_sec": 61.15,
+      "output_bytes": 3942918
+    }
+  ]
+}
