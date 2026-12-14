@@ -21,22 +21,21 @@ open SpatialGaussianFamily
 namespace CenteredGaussianMenu
 variable {n : ℕ} {«ι» M Ω : Type*} [Fintype «ι»]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
-local notation "X" => CriticalEmbedding.E n
 local notation "Pos" => {s : ℝ // 0 < s}
 variable (T : CenteredGaussianMenu Ω n) (cut : T.cutoff = physicalGroundCutoff n)
   {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»}
-  (c : X) (u : Pos) (V : Set X) (sub : V ⊆ ball c (32*(u:ℝ)))
+  (c : CriticalEmbedding.E n) (u : Pos) (V : Set (CriticalEmbedding.E n)) (sub : V ⊆ ball c (32*(u:ℝ)))
   (collar : closedBall c (64*(u:ℝ)) ⊆ sourceInterior site i)
 
 /-- The collar holds the whole centre window and every cutoff offset.
 Its width is independent of the label, all marks and the quadrature. -/
 def physicalNativeTube :
-    GaussianSourceTube (closure V) (tsupport T.cutoff ∪ closedBall (0:X) 1)
+    GaussianSourceTube (closure V) (tsupport T.cutoff ∪ closedBall (0:CriticalEmbedding.E n) 1)
       (sourceInterior site i) := by
   have pos : 0 < (u:ℝ) := u.property
-  have support : tsupport T.cutoff = closedBall (0:X) 2 := by
+  have support : tsupport T.cutoff = closedBall (0:CriticalEmbedding.E n) 2 := by
     rw [cut]
-    let bump : ContDiffBump (0:X) := ⟨1,2,one_pos,by norm_num⟩
+    let bump : ContDiffBump (0:CriticalEmbedding.E n) := ⟨1,2,one_pos,by norm_num⟩
     exact bump.tsupport_eq
   refine {
     cap := 4*(u:ℝ)
@@ -68,7 +67,7 @@ variable (d : Pos) (R : ℝ) (hr : R ∈ Ioc (0:ℝ) 1) (short : (d:ℝ)/R ≤ u
 /-- The same width d is admissible for the cutoff and observation
 parts of the plan. At smaller widths the physical shift only decreases. -/
 def physicalNativePlan :
-    GaussianSourcePlan T site i (closure V) (closedBall (0:X) 1) (scheduledRadius d R) := by
+    GaussianSourcePlan T site i (closure V) (closedBall (0:CriticalEmbedding.E n) 1) (scheduledRadius d R) := by
   let U := T.physicalNativeTube cut c u V sub collar
   have small : (d:ℝ)/R ≤ U.cap := by
     change (d:ℝ)/R ≤ 4*(u:ℝ)
@@ -85,7 +84,7 @@ theorem physical_native_plan_data :
     let B := T.physicalNativePlan cut c u V sub collar d R hr short
     B.cap = (d:ℝ) ∧ B.tube.cap = 4*(u:ℝ) ∧
       B.tube.centerWindow = ball c (48*(u:ℝ)) ∧ scheduledRadius d R d = R ∧
-      ∀ x ∈ V, ∀ y ∈ closedBall (0:X) 1, x + (d:ℝ) • y ∈ (site.chart i).target := by
+      ∀ x ∈ V, ∀ y ∈ closedBall (0:CriticalEmbedding.E n) 1, x + (d:ℝ) • y ∈ (site.chart i).target := by
   intro B
   refine ⟨rfl,rfl,rfl,scheduled_radius_at d R,?_⟩
   intro x hx y hy
