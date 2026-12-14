@@ -43,7 +43,7 @@ private theorem gram_scalar_bound {a b x t δ : ℝ} (hd : 0 < δ)
       _ ≤ b^2 := pow_le_pow_left₀ (mul_nonneg hd.le ht) hit 2
       _ ≤ x*t := right
   apply (le_div_iff₀ hd).mpr
-  have sq : (|a|*δ)^2 ≤ x^2 := by
+  have sq : (|a| * δ)^2 ≤ x^2 := by
     calc
       _ = a^2*δ^2 := by rw [mul_pow,sq_abs]
       _ ≤ (x*t)*δ^2 := mul_le_mul_of_nonneg_right left (sq_nonneg _)

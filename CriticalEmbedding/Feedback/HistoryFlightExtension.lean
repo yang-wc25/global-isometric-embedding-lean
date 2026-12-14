@@ -71,7 +71,8 @@ theorem flight_moment_extension (a : I) (t : MeanIntensityField A)
     obtain ⟨b,hb,paid⟩ := gaussianTensorRead_price T A₀ (G.menu a).plateau (m+r+j)
     let b₀ := ‖widthCoefficientMap (P:=P) (n:=n) (B:=StrongDual ℝ S) j‖*b
     let b₁ := b₀*G.law₀.real univ
-    have hn : 0≤b₁ := mul_nonneg (mul_nonneg (norm_nonneg _) hb) measureReal_nonneg
+    have opPrice := norm_nonneg (widthCoefficientMap (P:=P) (n:=n) (B:=StrongDual ℝ S) j)
+    have hn : 0≤b₁ := mul_nonneg (mul_nonneg opPrice hb) measureReal_nonneg
     apply Nonempty.intro
     apply signedSpatialMoment_rows (G.transport a).toContinuousLinearMap m r H sh
       (show IsOpen W from isOpen_interior) (half_pos hc) hn _ ⟨1,one_pos⟩ le_rfl native (fun _ _ _=>rfl)
@@ -79,7 +80,7 @@ theorem flight_moment_extension (a : I) (t : MeanIntensityField A)
     have each (θ : Kθ) : ‖iteratedFDeriv ℝ k J ((θ.val,x),y)‖≤b₀*Real.exp (-(c/2)*‖y‖^2) := by
       apply (materialWidthCoefficient_price j k U su _).trans
       have bd := paid (θ.val,((0:ℝ),x)) ⟨θ.property,by simp,interior_subset hx⟩ y (k+j) (by omega)
-      exact (mul_le_mul_of_nonneg_left bd (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+      exact (mul_le_mul_of_nonneg_left bd opPrice).trans_eq (mul_assoc _ _ _).symm
     have bd := angularIntegral_jet_price G.law₀ ((↑) : Kθ→P) continuous_subtype_val J sj
       (x,y) k (ae_of_all _ each)
     simpa only [b₁,mul_right_comm] using bd
@@ -96,8 +97,9 @@ theorem flight_moment_extension (a : I) (t : MeanIntensityField A)
   have center (x : X) (hx : x∈«D».domain) : src.toTaylor.centerAmplitude t j y x=H (x,y) :=
     GaussianSourcePlan.material_centerAmplitude_eq E₀.smooth E₀.smoothDensity K ck c hc lower E₀.openBuffer
       (E₀.realization (pol:=pol)) j x y (E₀.centers x hx) (Or.inl MeasurableEmbedding.id)
-  have «near» : src.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x=>H (x,y) :=
-    («D».openDomain.mem_nhds hz).mono fun x hx=>center x hx
+  have «near» : src.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x=>H (x,y) := by
+    filter_upwards [«D».openDomain.mem_nhds hz] with x hx
+    exact center x hx
   symm
   change (G.transport a) (((r.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ r (src.toTaylor.centerAmplitude t j y) z
       (fun _=>-y)) = _

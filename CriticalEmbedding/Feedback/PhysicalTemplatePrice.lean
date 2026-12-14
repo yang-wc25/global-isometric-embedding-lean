@@ -16,7 +16,7 @@ set_option synthInstance.maxHeartbeats 240000
 set_option maxHeartbeats 1500000
 
 namespace CriticalEmbedding.Endpoint
-open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1
+open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 /-- Same order as the material configuration of the original room.
