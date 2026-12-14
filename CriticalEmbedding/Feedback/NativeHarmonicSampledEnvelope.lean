@@ -55,8 +55,11 @@ private theorem sampled_vector_split
   let H := homogeneousStress j G original z
   have split : metricRowCoefficient met shape (H - (1/2:ℝ) • T z) =
       metricRowCoefficient met shape H + metricRowCoefficient met shape ((-(1/2:ℝ)) • T z) := by
-    rw [neg_smul,sub_eq_add_neg]
-    exact ContinuousLinearMap.ext (fun _ => rfl)
+    apply ContinuousLinearMap.ext
+    intro u
+    let y := metricRowRightInverse met shape u
+    change H y - (1/2:ℝ) * T z y = H y + (-(1/2:ℝ)) * T z y
+    ring
   have lift := congrArg (fun p : StrongDual ℝ Q => frame z (registeredRiesz dim p)) split
   change frame z (registeredRiesz dim (metricRowCoefficient met shape (H - (1/2:ℝ) • T z))) =
     frame z (registeredRiesz dim (metricRowCoefficient met shape H +
@@ -187,10 +190,10 @@ theorem native_sampled_slot_envelope
     constructor
     · intro z hz
       simp only [first,read,C,Function.comp_apply,e.right_inv (target hz),Pi.zero_apply,
-        smul_zero,sub_zero]
+        smul_zero,sub_zero] <;> rfl
     · intro z hz
       simp only [second,read,Dᵢ,Function.comp_apply,e.right_inv (target hz),Pi.zero_apply,
-        smul_zero,add_zero]
+        smul_zero,add_zero] <;> rfl
   have scaled (k : ℕ) (hk : k ≤ grade) :
       RegisteredProfileCosts grade k A B a b (solution*h^(-η)*((d:ℝ)^3*(value/(d:ℝ)^3))) := by
     rw [mul_div_cancel₀ _ (pow_ne_zero 3 d.property.ne')]
@@ -213,7 +216,8 @@ theorem native_sampled_slot_envelope
       read Dᵢ z = (carrier z).im • F z + (carrier z).re • H z := by
     have got := rotate z hz
     change first (e.symm z) = _ ∧ second (e.symm z) = _ at got
-    simpa only [first,second,Function.comp_apply,e.right_inv (target (inside hz))] using got
+    simpa only [first,second,carrier,doubleVisitPhase,Function.comp_apply,
+      e.right_inv (target (inside hz))] using got
   let extra := fun z => sampledNormal (N.metric c) (N.row z) (N.frame z)
   have atRow (T : X → StrongDual ℝ S) (paid : ForcingJet (J+1) d O O T rowCost) :
       ForcingJet (J+1) d O O (fun z => extra z (T z)) normal := by
