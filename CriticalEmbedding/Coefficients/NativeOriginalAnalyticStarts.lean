@@ -2,6 +2,7 @@ import CriticalEmbedding.Coefficients.NativeReferenceHeightReserve
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
 import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 import CriticalEmbedding.Coefficients.NativeInstalledAnalyticTail
+import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Reference.C1Realization
 
@@ -10,13 +11,18 @@ blocks and fully priced first two grades of the selected original
 embedded graph. -/
 
 noncomputable section
+set_option maxRecDepth 8192
+set_option synthInstance.maxSize 4096
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
-open scoped Classical BigOperators ContDiff Topology
+open scoped Classical BigOperators ContDiff Topology NNReal Bundle Manifold
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline
+open CriticalEmbedding.Reference _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing
+  Installation Correction.Phase1 GlobalEmbedding.Offline
+
+attribute [local instance 2100] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -27,8 +33,6 @@ local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Amb" => ReferenceAmbient n
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
-local notation "X" => CriticalEmbedding.E n
-local notation "State" => PhysicalIterationState (n:=n) (M:=M)
 local notation "Rad" => {r : ℝ // 0 < r}
 
 /-- The original metric chooses the finite cutoffs and the uniform
@@ -62,7 +66,7 @@ theorem original_metric_analytic_starts
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
-                  ∀ c : indices → X,∃ small : (e:ℝ)≤1,
+                  ∀ c : indices → CriticalEmbedding.E n,∃ small : (e:ℝ)≤1,
                     OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -80,7 +84,10 @@ theorem original_metric_analytic_starts
   obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
   refine ⟨B,priced,cap,pay,metric,?_⟩
   intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have starts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract (atlas:=atlas) B
+  exact install h₇ (fun x => s • height x) cb db starts
 
 /-- The installed analytic atlas is selected from the same preferred
 charts used by the original cutoff price menu. The chart identity is
@@ -113,7 +120,7 @@ theorem original_metric_analytic_starts_preferred
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
-                  ∀ c : indices → X,∃ small : (e:ℝ)≤1,
+                  ∀ c : indices → CriticalEmbedding.E n,∃ small : (e:ℝ)≤1,
                     OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -131,7 +138,10 @@ theorem original_metric_analytic_starts_preferred
   obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
   refine ⟨B,priced,cap,pay,metric,?_⟩
   intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have starts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract (atlas:=atlas) B
+  exact install h₇ (fun x => s • height x) cb db starts
 
 /-- The compact manifold supplies a single C¹ realization of the reserved
 metric and its approximation contract. All block families and initial requests use
@@ -164,7 +174,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
-                  ∀ c : indices → X,∃ small : (e:ℝ)≤1,
+                  ∀ c : indices → CriticalEmbedding.E n,∃ small : (e:ℝ)≤1,
                     OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -179,6 +189,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
     menus room positive inside comparison velocity
   exact ⟨blocks,prices,cap,cap_pos,allowance,serve f gram approximation⟩
 
+#print axioms original_metric_analytic_starts
 #print axioms original_metric_analytic_starts_preferred
 #print axioms original_metric_analytic_starts_of_horizontalStart
 
@@ -228,10 +239,10 @@ theorem original_metric_buffered_reference_starts
   have response := original_metric_graph_response g₀ g h₇ height s hh hs inject reserved half
     dist cb db margins f refF buy
   have material := FourDirectionPulseData.responding_material
-    (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+    (P:=refF) (imm:=immRef) (U:=U) (Nmin:=Nmin) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
     (cb:=cb) (db:=db) (lim:=f) smoothRef four response
   have buffered := RespondingMaterialData.buffered_gaussian_material
-    (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+    (f:=refF) (imm:=immRef) (U:=U) (Nmin:=Nmin) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
     (cb:=cb) (db:=db) (lim:=f) ((le_max_right _ _).trans hn) smoothRef material
   exact ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,material,buffered⟩
 
