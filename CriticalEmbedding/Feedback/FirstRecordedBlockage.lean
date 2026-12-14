@@ -100,8 +100,6 @@ theorem not_reachable_prices_iff_recorded_blockage
       prices smooth hμ sampling std entry low paid
     exact blocked ⟨q,raw,executed⟩
 
-variable {smooth : ContMDiff IM IY ∞ Fstar} {hμ : 0 < μ} {hμ₁ : μ ≤ 1}
-
 /-- Every earlier eligible state admits a real continuation. Its payment
 can be read on the same material windows fixed before the failed state
 was selected. The continuation returns to the very same block. -/
@@ -131,6 +129,8 @@ def EarlierRecordedExtensions
 /-- Buy an earlier extension from one set of components and read those
 very weights on the caller's windows. No determinism of the edge is used. -/
 theorem EarlierFeedbackComponents.recorded
+    {smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fstar}
+    {hμ : 0 < μ} {hμ₁ : μ ≤ 1}
     (prices : QuarticBlockPrices B
       (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
       (fun r ↦ quarticBlockVelocityPrice (K r))) (fixed : FeedbackMaterialWindows A κ) {r : ℕ} {p : State}
@@ -207,6 +207,8 @@ def CheckedComponentEdge
 /-- Re-read a reached chain using the original tables and the incoming
 amplitude at each step. Its original record is retained in the check. -/
 theorem checked_component_path
+    {smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fstar}
+    {hμ : 0 < μ} {hμ₁ : μ ≤ 1}
     {L α rowPrice : ℝ} (fixed : FeedbackMaterialWindows A κ)
     (table : EndpointReferenceTable A B c s Fstar analytic ρ hρ)
     (measured : InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice))
@@ -252,6 +254,8 @@ four tests are paid on its original metric, exact installed reference,
 and actual incoming scale. The absence of a record follows already
 from the prices and does not require comparing two outgoing maps. -/
 theorem first_recorded_blockage
+    {smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fstar}
+    {hμ : 0 < μ} {hμ₁ : μ ≤ 1}
     {L α rowPrice : ℝ} (prices : QuarticBlockPrices B
       (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
       (fun r ↦ quarticBlockVelocityPrice (K r))) (fixed : FeedbackMaterialWindows A κ)
