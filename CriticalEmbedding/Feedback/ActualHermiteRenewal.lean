@@ -30,6 +30,8 @@ import CriticalEmbedding.Feedback.ActualPrimaryInitialPrice
 import CriticalEmbedding.Feedback.ActualPrimaryInitial
 import CriticalEmbedding.Feedback.ActualPrimaryFlight
 import CriticalEmbedding.Feedback.ActualPrimaryBilled
+import CriticalEmbedding.Feedback.ActualPrimaryRetainedPrice
+import CriticalEmbedding.Feedback.ActualPrimaryVisitFiber
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -222,6 +224,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
           (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose 7
         (quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) (nativeGridFeedbackDepth n k) 0+3)
         (2*nativeGridFeedbackDepth n k+1) (parAt k) d power (q k) (material k) (degrees k)
+    ∃ Ksupport : ℝ, 0 < Ksupport ∧
     ∀ K : ℝ, 0 ≤ K →
     ∀ (charges : RegisteredRadialCharges)
       (requests : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote),
@@ -756,6 +759,12 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                 (fun _ : Unit => fun x => ξ (x-c)) (fun _ : Unit => (clock:ℝ)^2)
                               ∃ (guard : D → Set X) (U V : D → M → (CriticalEmbedding.E (criticalDim n))),
                                 F = ∑ q, U q ∧ H = ∑ q, V q ∧
+                                (R i.val).RegisteredActualVisitFiber a θ c d₀ L₀ visitOrder visitBill
+                                  positionPrice (flightGate stage) (registeredFineNeed (M:=M) par+1)
+                                  (α^2) (max weightL 1) value Ksupport (rowCost stage+1)
+                                  (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+                                  (min (registeredClosedMultiplicity n (Fintype.card (↥data.indices))) count)
+                                  guard U V F H ∧
                                 (∀ j, (atoms i l).point j = θ →
                                   let sources := fun q : D =>
                                     let b := G.origin q.val
@@ -778,6 +787,11 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                     visitOrder visitBill order₁ positionPrice ∧
                                   (R i.val).RetainedBilledVisits a θ c d₀ L₀ source (guard q) (U q) (V q)
                                     visitOrder visitBill order₁ positionPrice stage (flightGate stage) ∧
+                                  (R i.val).RegisteredActualRetainedPrices a θ c d₀ L₀ source (guard q)
+                                    (U q) (V q) visitOrder visitBill order₁ positionPrice stage (flightGate stage)
+                                    (registeredFineNeed (M:=M) par+1) (α^2) (max weightL 1) value Ksupport
+                                    (rowCost stage+1)
+                                    (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)) ∧
                                   (∀ j, (atoms i l).point j = θ →
                                     E₀.RegisteredTangentialComparison R order (p stage) scalar step atoms par band prim
                                       i l j source (U q) (V q) ∧
@@ -1263,7 +1277,10 @@ theorem RegisteredRadialData.renewed_hermite_grid
   intro table bills cutoff normalFee tags massCap intensity signal tariffAt firstFee pre
   obtain ⟨inverse,kernel,gain,gainNN,purchase⟩ := ask
   refine ⟨inverse,kernel,gain,gainNN,?_⟩
-  intro profileBook profileCap flightGate K hK charges requests count quoteAt budgetAt fourthCap
+  intro profileBook profileCap flightGate
+  obtain ⟨Ksupport,kpSupport,readSupport⟩ := actualFields
+  refine ⟨Ksupport,kpSupport,?_⟩
+  intro K hK charges requests count quoteAt budgetAt fourthCap
   have dimensionPos : 0 < n := (by decide : 0 < 7).trans_le data.h7
   let liveCap (k : ℕ) : Pos :=
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
@@ -1673,7 +1690,6 @@ theorem RegisteredRadialData.renewed_hermite_grid
       elected other later
     refine ⟨src,?_⟩
     intro phase₁ observed grade depth reply cost rates geo groups
-    obtain ⟨Ksupport,_,readSupport⟩ := actualFields
     have rightSupport := (readSupport bank R E₀ (fun y => (trace y).1)).1
     have floorSupport := RegisteredFailedStage.radial_slow_floor failed smooth slopePos slopeOne par
       geometry phase wave sourceHere
@@ -1839,6 +1855,12 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (∑ p : Fin (L₀+1) with 0 < p.val, visitBill p) ≤
         (registeredPrimaryWidth d₀:ℝ)^3*site.amplitude^(blockExponent stage/1024) :=
       orderedCharge
+    have billNN : ∀ i, 0 ≤ visitBill i :=
+      registered_actual_visit_bill_nonneg (L₀:=L₀) par visitIds order₁ quote.«λ» value
+        (fineFee stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+        (fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+        (nonneg stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+        site.amplitude site.positive site.small d₀
     obtain ⟨raw,paidRaw,support,withCount⟩ :=
       OriginalTerminalTemplates.registered_fine_angular_live_retained (Gate:=flightGate stage)
         (parameter:=data.p) (cbk:=book) (dim:=d) (degree:=degrees stage) (pow₀:=power)
@@ -1857,10 +1879,43 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (fun i z hz => floorSupport (own i.val) z ((receipts i.val).2.2.1 hz))
         funded scale (fun i => (widths i.val).ge) data.charted covering alphabet enteredUnion
     let fullTable := fun gain upper => (withCount gain upper).1
-    refine ⟨visitCharge,raw,?_,?_⟩
-    · intro i l θ hθ
+    have pricedRaw : ∀ i l, ∀ θ ∈ range (atoms i l).point, receipt i l θ (raw i l) := by
+      intro i l θ hθ
+      let location := index i l
+      let center₀ := physicalLatticeSite (step:ℝ) location.2.val
+      let packet₀ := (R i.val).packet
+      have centerIn : center₀ ∈ Metric.closedBall (R i.val).center (E₀.width i.val) := by
+        simpa only [Endpoint.mem_physicalLatticeSites] using location.2.property
+      have room₀ : center₀ ∈ packet₀.window :=
+        (R i.val).subset ((E₀.buffer i.val).2 centerIn).1
+      have symbols := packet₀.registered_visit_symbols (mass i.val).2.1 (R i.val).sample_eq.le
+        (rightSupport i.val) location.1 center₀ room₀ (packet₀.key location.1 θ)
+      have smallFit : (v:ℝ) ≤ 2*t := by
+        change t/128 ≤ 2*t
+        linarith only [show 0 < t/128 from v.2]
       obtain ⟨guard,U₁,V₁,eu,ev,cells⟩ := paidRaw i l θ hθ
-      refine ⟨guard,U₁,V₁,eu,ev,?_,?_⟩
+      refine ⟨guard,U₁,V₁,eu,ev,?_,?_,?_⟩
+      · let sources₀ := fun q : {q : ↥cuts // live i l θ q} =>
+          let b := G.origin q.val
+          let mask := physicalGridMask site.atlas site.center site.scale origins baseWidth b (idx q.val)
+          (site.chart (own i.val)).target.indicator
+            (mask ∘ ((site.chart (own i.val)).symm : X → M))
+        refine (R i.val).actual_visit_fiber (phase:=phase₁) (wave:=wave₁)
+          G cover roomsPaid (C₀:=C₀) (β:=par.β) (η:=par.η) amount loss motion.2.1
+          origins baseWidth idx distinct (live i l θ) (J:=order₁) (stage:=stage)
+          (err:=(⟨1,one_pos⟩:Pos)) (count:=count)
+          (ξ:=(packet₀.original location.1).frequency
+            (center₀,(packet₀.original location.1).offset center₀+
+              packet₀.samplingRadius • (packet₀.key location.1 θ).val))
+          sources₀ guard U₁ V₁ eu ev vNN billNN ?_
+        intro cell
+        obtain ⟨occupied,contrib,visits,home,_⟩ := cells cell
+        obtain ⟨_,_,used,where₀,_⟩ := cell.property
+        refine ⟨occupied,contrib,⟨used,where₀⟩,?_⟩
+        exact visits.weighted (highOwnerGeometry i.val).2.1 (highOwnerGeometry i.val).1
+          scale smallFit (pow_pos hα _) (zero_le_one.trans (le_max_right _ _))
+          (packet₀.inDomain room₀) symbols.2 symbols.1
+          (fun _ hz => ((E₀.buffer i.val).2 (home hz)).1)
       · intro j same sources
         subst θ
         refine E₀.registered_visit_fiber R order (p stage) scalar step atoms par band prim
@@ -1877,7 +1932,11 @@ theorem RegisteredRadialData.renewed_hermite_grid
           (immersion i.val) visitCharge visits.forget
       intro t b mask source
       obtain ⟨active,contrib,visits,home,clock⟩ := cells t
-      refine ⟨active,contrib,visits.forget.forget,visits.forget,visits,?_,home,clock⟩
+      have weighted := visits.weighted (highOwnerGeometry i.val).2.1 (highOwnerGeometry i.val).1
+        scale smallFit (pow_pos hα _) (zero_le_one.trans (le_max_right _ _))
+        (packet₀.inDomain room₀) symbols.2 symbols.1
+        (fun _ hz => ((E₀.buffer i.val).2 (home hz)).1)
+      refine ⟨active,contrib,visits.forget.forget,visits.forget,visits,weighted,?_,home,clock⟩
       intro j same
       subst θ
       exact ⟨E₀.registered_tangential_comparison R order (p stage) scalar step atoms par band prim
@@ -1886,6 +1945,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
           i l j L₀ order₁ positionPrice source (U₁ t) (V₁ t) visitOrder visitBill (guard t)
           (positionNN stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
           (immersion i.val) visitCharge visits.forget⟩
+    refine ⟨visitCharge,raw,pricedRaw,?_⟩
     intro nextGrid frozen₁ A₁ D seen Live
     have trial := E₀.registered_trial_purchase (codim:=criticalDim n-n) R dual basis
       order step atoms (p stage) (q stage) scalar par nextGrid (N stage) picked.total
