@@ -83,10 +83,23 @@ variable (offset : X → Z) (W : Set X) (op : IsOpen W) (reg : ContDiffOn ℝ �
   (inside : ∀ x ∈ W, ∀ θ : K, (x,offset x + ρ • read θ.val) ∈ field.guard)
   (gate : X → ℝ) (sg : ContDiff ℝ ∞ gate) (gs : tsupport gate ⊆ W)
 
+include op reg inside sg gs in
+private theorem native_gate_shape (θ : K) :
+    ContDiff ℝ ∞ (fun x : X => gate x • field.physicalShape offset x (ρ • read θ.val)) := by
+  let phase : X → X × Z := fun x => (x,offset x + ρ • read θ.val)
+  let std := EuclideanSpace.equiv (Fin n) ℝ
+  have smooth : ContDiffOn ℝ ∞ phase W := contDiffOn_id.prodMk (reg.add contDiffOn_const)
+  have maps : Set.MapsTo phase W field.guard := fun x hx => inside x hx θ
+  refine ground_cut_extension W op (fun x => field.physicalShape offset x (ρ • read θ.val)) ?_ gate sg gs
+  exact (field.face.comp smooth maps).prodMk
+    (((field.hessianForm_smooth std Complex.imCLM).comp smooth maps).prodMk
+      (((field.hessianForm_smooth std Complex.reCLM).comp smooth maps).prodMk
+        (((field.realGround_smooth 0).comp smooth maps).prodMk
+          ((field.realGround_smooth 1).comp smooth maps))))
+
 /-- The fixed translated sample, before introducing a material width.
 Use the centre gate only for the smooth global extension. -/
 def physicalNativeMenu : CenteredGaussianMenu K n := by
-  let point := fun (x : X) (θ : K) => (x,offset x + ρ • read θ.val)
   let raw := fun (θ : K) (p : ℝ × X) =>
     let v := gate p.2 • field.physicalShape offset p.2 (ρ • read θ.val)
     (⟨p.1,1,v.1,v.2.1,v.2.2.1,fun _ => v.2.2.2.1,fun _ => v.2.2.2.2⟩ :
@@ -108,18 +121,9 @@ def physicalNativeMenu : CenteredGaussianMenu K n := by
     apply cut.one_of_mem_closedBall
     simpa only [Metric.mem_closedBall,dist_zero_right] using hy.le
   · intro θ
-    have phase : ContDiffOn ℝ ∞ (fun x => point x θ) W :=
-      contDiffOn_id.prodMk (reg.add contDiffOn_const)
-    have reached : Set.MapsTo (fun x => point x θ) W field.guard := fun _ hx => inside _ hx θ
-    have tuple : ContDiffOn ℝ ∞ (fun x => field.physicalShape offset x (ρ • read θ.val)) W :=
-      (field.face.comp phase reached).prodMk
-        (((field.hessianForm_smooth std Complex.imCLM).comp phase reached).prodMk
-          (((field.hessianForm_smooth std Complex.reCLM).comp phase reached).prodMk
-            (((field.realGround_smooth 0).comp phase reached).prodMk
-              ((field.realGround_smooth 1).comp phase reached))))
     have sm : ContDiff ℝ ∞ (fun p : ℝ × X =>
         gate p.2 • field.physicalShape offset p.2 (ρ • read θ.val)) :=
-      (ground_cut_extension W op _ tuple gate sg gs).comp contDiff_snd
+      (native_gate_shape field offset W op reg K read ρ inside gate sg gs θ).comp contDiff_snd
     exact ⟨contDiff_fst,contDiff_const,sm.fst,sm.snd.fst,sm.snd.snd.fst,
       fun _ => sm.snd.snd.snd.fst,fun _ => sm.snd.snd.snd.snd⟩
 
@@ -140,8 +144,10 @@ theorem physical_native_damping [FiniteDimensional ℝ P] [MeasurableSpace P] [B
     have ch : Continuous hess := continuous_iff_continuousAt.mpr fun θ =>
       ((field.hessianForm_smooth std Complex.imCLM).continuousOn.continuousAt
         (field.isOpen_guard.mem_nhds (inside z hz θ))).comp cp.continuousAt
-    exact ((((continuous_const.smul ch).comp continuous_snd).clm_apply continuous_fst).clm_apply
-      continuous_fst).measurable
+    have scalar : Continuous (fun θ : K => gate z • hess θ) := continuous_const.smul ch
+    have pair : Continuous (fun p : X × K => (gate z • hess p.2) p.1 p.1) :=
+      ((scalar.comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst
+    exact pair.measurable
   · have zero : gate z = 0 := by
       by_contra ne
       exact hz (gs (subset_tsupport gate ne))
@@ -153,7 +159,7 @@ theorem physical_native_damping [FiniteDimensional ℝ P] [MeasurableSpace P] [B
 width. Neither ground coefficient depends on that width. -/
 theorem physical_native_entry (z : X) (hz : z ∈ W) (one : gate z = 1) (θ : K) (r : ℝ) :
     let p := (z,offset z + ρ • read θ.val)
-    let m := (T₀).mark θ (r,z)
+    let m : PolynomialMark (Fin 1) n (criticalDim n) := (T₀).mark θ (r,z)
     m.width = r ∧ m.weight = 1 ∧ m.frequency = ξ p ∧
       m.damping = markHessianForm (field.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
       m.chirp = markHessianForm (field.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM ∧
