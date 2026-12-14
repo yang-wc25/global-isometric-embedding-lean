@@ -14,6 +14,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryPalette
 import CriticalEmbedding.Feedback.ActualPrimaryWindow
 import CriticalEmbedding.Feedback.ActualPrimaryOwnerPrice
 import CriticalEmbedding.Feedback.ActualPrimaryProjection
+import CriticalEmbedding.Feedback.ActualPrimaryMoment
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -751,12 +752,12 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                 receipt i l θ (raw i l)) ∧
                               let nextGrid := fun i l => (raw i l).reweight (fun _ => jac*strength i l)
                               let frozen := fun i => E₀.chargedGridPrimary R order (p stage) scalar par band i d₀ step
-                              let A := fun j : E₀.registeredSheetIndex R step =>
+                              let placedGrid := fun j : E₀.registeredSheetIndex R step =>
                                 (atoms j.1 j.2).positions (nextGrid j.1 j.2)
                               let D := fun (j : E₀.registeredSheetIndex R step) (o : (↥data.indices)) =>
                                 (atoms j.1 j.2).diagonal (frozen j.1 j.2) (site.chart o) -
                                   (atoms j.1 j.2).diagonal (nextGrid j.1 j.2) (site.chart o)
-                              let seen := fun j => ⋃ a, (tsupport ((A j).realPosition a) ∪ tsupport ((A j).imagPosition a))
+                              let seen := fun j => ⋃ a, (tsupport ((placedGrid j).realPosition a) ∪ tsupport ((placedGrid j).imagPosition a))
                               let Live := fun j => {b | E₀.registeredFeedbackLive R step d₀ par.β b j} ∪ seen j
                               ((∀ j, IsClosed (Live j)) ∧
                                (∀ j o z, z ∈ (site.chart o).target → (site.chart o).symm z ∉ Live j → D j o z = 0) ∧
@@ -924,7 +925,9 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                       ∃ anchor ∈ tsupport mask₀,
                                         RegisteredActualProjectionWindow site par w (own (groups slot).val)
                                           (R (groups slot).val).center (E₀.width (groups slot).val)
-                                          (R (groups slot).val).packet.window W₀ mask₀ anchor)) ∧
+                                          (R (groups slot).val).packet.window W₀ mask₀ anchor ∧
+                                        RegisteredActualSlotMomentBound site par A x (src slot).center
+                                          (site.chart (own (groups slot).val) anchor))) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -1825,14 +1828,16 @@ theorem RegisteredRadialData.renewed_hermite_grid
         linarith only [mesh]
       have carry (o : ↥data.indices) : tsupport (site.atlas.part o) ⊆ site.window o :=
         (registered_part_carried atlas chart data.charted o).trans ((covering o).trans interior_subset)
-      refine ⟨anchor,atCell,?_⟩
-      exact registered_actual_projection_window (site:=site) (owner:=own)
-        (Host:=liveCore) (h:=criticalDim n-n) (tensor:=registeredMaterialTensor n)
-        (met:=registeredStressCoordinateMetric n) (rad:=r*state.amplitude^par.β)
-        (law:=fun _ => nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-        (body:=fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-        R E₀ (groups slot) par funded v scale (widths (groups slot).val).ge carry
-        origins (origin c) (idx c) N (θ c) anchor atCell nearAnchor win ownerPrice
+      refine ⟨anchor,atCell,?_,?_⟩
+      · exact registered_actual_projection_window (site:=site) (owner:=own)
+          (Host:=liveCore) (h:=criticalDim n-n) (tensor:=registeredMaterialTensor n)
+          (met:=registeredStressCoordinateMetric n) (rad:=r*state.amplitude^par.β)
+          (law:=fun _ => nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
+          (body:=fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+          R E₀ (groups slot) par funded v scale (widths (groups slot).val).ge carry
+          origins (origin c) (idx c) N (θ c) anchor atCell nearAnchor win ownerPrice
+      · exact registered_actual_slot_moment_bound site par band A hA b bigEq (src slot).center
+          (site.chart (own (groups slot).val) anchor) footprint.toLattice
 
 #print axioms RegisteredRadialData.renewed_hermite_grid
 
