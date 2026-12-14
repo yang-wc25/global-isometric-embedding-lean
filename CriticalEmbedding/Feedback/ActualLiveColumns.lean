@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.HistoryFreezing
 import CriticalEmbedding.Feedback.AngularFreezing
 import CriticalEmbedding.Feedback.CombinedReturn
 
@@ -1074,6 +1075,60 @@ theorem ReachedGaussianTarget.registered_owner_freezing
   exact (paid i a h₁ hpos hle step d v spacing fd fv).increase lower
 
 #print axioms ReachedGaussianTarget.registered_owner_freezing
+
+/-- Uniform over every occupied owner of the actual Taylor history.
+The order-zero density and all later signed densities are the shared
+targets of the same installed object. -/
+theorem ReachedGaussianPartition.registered_history_freezing
+    (order p : ℕ) (C : ℝ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (J q : ℕ) (high : (9/8:ℝ) < par.β*((q:ℝ)+1)) :
+    ∃ fee ≥ (0:ℝ), ∀ i : ↥E₀.labels,
+      let center := (R i.val).center
+      let window := E₀.width i.val
+      let χ := SpatialGaussianFamily.ownerPacketWindow center window (E₀.buffer i.val).1
+      let W := fun z => (materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i) z)^2
+      let T := Σ j : Fin (p+1), Fin (p-j.val+1) × Fin (R i.val).packet.count
+      let hist := fun j : Fin (p+1) =>
+        (E₀.sharedTargets R order C j.val).intensities R E₀ j.val C i
+      let H := fun (f : X → ℝ) (u : T) => (E₀.gaussian R order i).windowedOriginalTensor
+        (E₀.energy R order i) u.2.2 (hist u.1) u.2.1.val f
+      ∀ h₁ : ℝ, 0 < h₁ → h₁ ≤ 1 →
+        ∀ (step d v : Pos), (step:ℝ) = (d:ℝ)*h₁^par.β →
+        (d:ℝ) = Real.sqrt (h₁^(blockExponent stage + 2*par.β)) →
+        (v:ℝ) = Real.sqrt (h₁^(blockExponent stage)) →
+          let S₀ := physicalLatticeSites (closedBall center window) (isCompact_closedBall _ _) step
+          let table := fun (f : X → ℝ) z => ∑ u : T,
+            (d:ℝ)^(u.1.val+u.2.1.val) • packetLattice S₀ step d (H f u) z
+          ForcingJet J v univ univ (((d:ℝ)^2)⁻¹ • (fun z => W z • table χ z - table W z)) fee := by
+  classical
+  let weight := fun i : ↥E₀.labels =>
+    materialChartPart (site.chart (owner i.val)) (E₀.part i)
+  have supported (i : ↥E₀.labels) : tsupport (weight i) ⊆
+      closedBall (R i.val).center (E₀.width i.val/2) := by
+    have src : tsupport (E₀.part i : M → ℝ) ⊆ (site.chart (owner i.val)).source :=
+      (E₀.subordinate i).trans inter_subset_left
+    unfold weight
+    rw [materialChartPart_tsupport _ _ src]
+    rintro _ ⟨x,hx,rfl⟩
+    exact mem_closedBall.mpr (mem_ball.mp (E₀.subordinate i hx).2).le
+  have price (i : ↥E₀.labels) :=
+    (E₀.gaussian R order i).history_freezing_owner (E₀.energy R order i) p
+      (fun j => (E₀.sharedTargets R order C j.val).intensities R E₀ j.val C i)
+      (fun j a => (E₀.sharedTargets R order C j.val).coefficient R E₀ order j.val C i a)
+      (R i.val).center (E₀.width i.val) (E₀.buffer i.val).1
+      ((E₀.buffer i.val).2.trans inter_subset_left) (weight i) (E₀.charts i).1
+      (supported i) par J q high
+  choose fee nonneg paid using price
+  refine ⟨∑ i, fee i,Finset.sum_nonneg (fun i _ => nonneg i),?_⟩
+  intro i center window χ W T hist H h₁ hp hs step d v spacing fd fv S₀ table
+  have same : weight i = W := ((E₀.amplitude_data R).2.2.1 i).2.2.2
+  rw [← same]
+  exact (paid i h₁ hp hs step d v spacing fd fv).increase
+    (Finset.single_le_sum (f:=fee) (fun a _ => nonneg a) (Finset.mem_univ i))
+
+#print axioms ReachedGaussianPartition.registered_history_freezing
+
 end OwnerFreezing
 
 /-- The actual owner amplitude and the original growing cutoff, in
