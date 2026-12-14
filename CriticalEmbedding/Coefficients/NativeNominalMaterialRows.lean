@@ -100,6 +100,56 @@ local notation:max "cols₀" t:arg x:arg => (fun l => SliceCoordinates.electedSl
 local notation "held₀" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
 local notation "res₀" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε δ C code ord₄ materialRad baseField spray decode₀
 
+/-- Take the derivative in the angular slot with both the chart
+coordinate and pulse held fixed. Only the speed is changed from chart
+to intrinsic coordinates. -/
+private theorem free_angular_read {U A V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (packet : U × A × ℝ → V)
+    (read : V →L[ℝ] ℝ) (u : U) (a : A) (t : ℝ) {chartSpeed actualSpeed : A}
+    (atPoint : DifferentiableAt ℝ packet (u,a,t)) (same : chartSpeed=actualSpeed) :
+    HasDerivAt (fun s : ℝ => read (packet (u,a+s • actualSpeed,t)))
+      (read (fderiv ℝ packet (u,a,t) (0,chartSpeed,0))) 0 := by
+  subst actualSpeed
+  let path := fun s : ℝ => (u,a+s • chartSpeed,t)
+  have tangent : HasDerivAt (fun s : ℝ => a+s • chartSpeed) chartSpeed 0 := by
+    have line := ((hasDerivAt_id (0:ℝ)).smul_const chartSpeed).const_add a
+    rw [one_smul] at line
+    exact line
+  have through : HasDerivAt path (0,chartSpeed,0) 0 :=
+    (hasDerivAt_const (0:ℝ) u).prodMk (tangent.prodMk (hasDerivAt_const (0:ℝ) t))
+  have ds : HasFDerivAt packet (fderiv ℝ packet (u,a,t)) (path 0) := by
+    rw [show path 0=(u,a,t) by simp [path]]
+    exact atPoint.hasFDerivAt
+  exact read.hasFDerivAt.comp_hasDerivAt 0 (ds.comp_hasDerivAt 0 through)
+
+private theorem named_rows_onto_of_eq {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {row named : U →L[ℝ] V} (same : row = named)
+    (full : Surjective named) : Surjective row := by
+  subst row
+  exact full
+
+/-- In the free packet only the held scalar slot needs the chart inverse.
+The Fourier rows do not depend on the auxiliary last chart coordinate. -/
+private theorem free_packet_at_mark (x : M) (hx : x∈(chart₀).source) (a : Vel) (t : ℝ) :
+    free₀ (chart₀ x,a,t) =
+      (held₀ (chart₀ x,a,(pulseMark x t).val),res₀ (time₀ t) b c (chart₀ x,a,0)) := by
+  apply Prod.ext
+  · exact congrArg (fun u : M => held₀ (chart₀ x,a,(pulseMark u t).val)) ((chart₀).left_inv hx)
+  · rfl
+
+private theorem held_nominal_value (x : M) (hx : x∈(chart₀).source)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    (a : Vel) (t : ℝ) (y : RowCoord) :
+    held₀ (chart₀ x,a,(pulseMark x t).val) y =
+      (EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ).symm
+        (Hold (x,(fun i => (a i : Real.Angle)),pulseMark x t)
+          (originalStressFrame (I:=IM) b c x hx y)) := by
+  ext i
+  exact nativeIntegerHeldChart_original (I:=IM) b c «D» raw z m ρ θ d ds δ C code ε
+    hf solved x hx a (pulseMark x t) y i
+
 /-- The nominal value evaluates the elected held and Fourier operators
 on the same original tensor at a free angle and pulse phase. -/
 theorem nominalPacketShape_original (x : M) (hx : x∈(chart₀).source)
@@ -114,74 +164,16 @@ theorem nominalPacketShape_original (x : M) (hx : x∈(chart₀).source)
   intro T φ G R
   let y := (chartMaterialStressFrame j b c).symm Q
   have co : T=originalStressFrame (I:=IM) b c x hx y := chartMaterialStressFrame_inverse j b hx Q
-  have original : free₀ (chart₀ x,a,t) =
-      (held₀ (chart₀ x,a,(pulseMark x t).val),res₀ (time₀ t) b c (chart₀ x,a,0)) := by
-    apply Prod.ext
-    · change held₀ (chart₀ x,a,(pulseMark ((chart₀).symm (chart₀ x)) t).val)=_
-      rw [(chart₀).left_inv hx]
-    · simp only [freeMaterialPacket,rotatedChartResidual]
-      apply Finset.sum_congr rfl
-      intro l _
-      rfl
-  change join₀ (free₀ (chart₀ x,a,t)) Q=_
-  rw [original,co]
-  apply Prod.ext
-  · ext i
-    exact nativeIntegerHeldChart_original (I:=IM) b c «D» raw z m ρ θ d ds δ C code ε hf solved x hx a (pulseMark x t) y i
-  · exact rotatedChartResidual_original «D» raw z m ρ sf θ d ds ε δ C code ord₄ materialRad baseField spray decode₀
-      (time₀ t) b c hf x hx a 0 y
-
-/-- The full nominal derivative reads the exact angular speed covector
-at every free mark. Its equality holds for every physical output row. -/
-theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
-    (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
-    (a : Vel) (t : ℝ) {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h→ℝ) (Q : Fibre) (v : Model) :
-    let at₀ := (chart₀ x,a,t)
-    let φ := fun i => (a i : Real.Angle)
-    let T := (originalChartTensorEquiv j hx).symm Q
-    let tangent := (chart_tangent_equiv hx).choose.symm v
-    chartOutputCovector e (completeObservationMap names (Nrm x) frame (packetDerivative₀ at₀ v Q)) =
-      physicalFastCovector «D» raw z sf d ds δ C code x T φ (cols₀ t x) names frame e tangent := by
-  intro at₀ φ T tangent
-  let ω := fderiv ℝ (Φ ∘ (chart₀).symm) (chart₀ x) v
-  let arc := fun h : ℝ => a+h • ω
-  let ins := fun a' : Vel => (chart₀ x,a',t)
-  let reader := (chartOutputCovector e).comp (completeObservationMap names (Nrm x) frame)
-  let evaluate : Val₀ →L[ℝ] ℝ := reader.comp ((ContinuousLinearMap.apply ℝ Obs₀ Q).comp join₀)
-  have ss := freeMaterialPacket_smooth b «D» raw z m ρ sf θ d ds ε δ C code weight bounded materialRad
-    baseField spray parameter c smooth hf hd hsf hds solved
-  have inΩ : at₀∈Ω₀ := ⟨(chart₀).map_source hx,mem_univ _⟩
-  have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
-  have base := (ss.contDiffAt (oo.mem_nhds inΩ)).differentiableAt (by simp)
-  have vins := (hasFDerivAt_const (𝕜:=ℝ) a (chart₀ x)).prodMk
-    ((hasFDerivAt_id (𝕜:=ℝ) a).prodMk (hasFDerivAt_const (𝕜:=ℝ) a t))
-  have derivative := evaluate.hasFDerivAt.comp a (base.hasFDerivAt.comp a vins)
-  have ds₀ : HasDerivAt arc ω 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add a
-  have zero : arc 0=a := by simp [arc]
-  have derAt : HasDerivAt (fun h : ℝ => evaluate (free₀ (ins (arc h))))
-      (chartOutputCovector e (completeObservationMap names (Nrm x) frame (packetDerivative₀ at₀ v Q))) 0 := by
-    let J := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-    have vd : HasFDerivAt (fun y : Vel => evaluate (free₀ (ins y)))
-        (evaluate.comp ((fderiv ℝ free₀ at₀).comp J)) (arc 0) := by
-      rw [zero]
-      exact derivative
-    exact vd.comp_hasDerivAt 0 ds₀
-  apply derAt.unique
-  have true₀ := physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code hf ord₄
-    x (pulseMark x t) tangent φ T (cols₀ t x) names frame e
-  apply true₀.congr_of_eventuallyEq
-  filter_upwards with h
-  have angle : (fun i => (((arc h) i:ℝ):Real.Angle))=torusLine φ ω h :=
-    funext fun i => Real.Angle.coe_add _ _
-  have read := nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
-    baseField spray parameter bounded c j x hx hf solved (arc h) t Q
-  change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q))=_
-  rw [read,angle,completeObservationMap_on_packet,chartOutputCovector_apply,
-    show ω=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v] <;> rfl
+  let read : Old x → Obs₀ :=
+    fun U => ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ).symm (G U),(R U).val)
+  have packet := free_packet_at_mark b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
+    baseField spray parameter bounded c x hx a t
+  have held := held_nominal_value b «D» raw z m ρ θ d ds ε δ C code weight bounded c
+    x hx hf solved a t y
+  have residual := rotatedChartResidual_original «D» raw z m ρ sf θ d ds ε δ C code ord₄
+    materialRad baseField spray decode₀ (time₀ t) b c hf x hx a 0 y
+  exact (congrArg (fun rows : Val₀ => join₀ rows Q) packet).trans
+    ((congrArg₂ Prod.mk held residual).trans (congrArg read co.symm))
 
 /-- The complete nominal row in the chosen frame agrees on *all* stresses
 with the chart transport of the physical paid and Fourier rows at this mark.
@@ -205,6 +197,46 @@ theorem nominalPacketShape_named_rows (x : M) (hx : x∈(chart₀).source) (a : 
     baseField spray parameter bounded c j x hx hf solved a t v
   exact (congrArg (completeObservationMap labels (Nrm x) frame) value).trans
     (completeObservationMap_on_packet labels (Nrm x) frame G R Q)
+
+/-- The full nominal derivative reads the exact angular speed covector
+at every free mark. Its equality holds for every physical output row. -/
+theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
+    (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    (a : Vel) (t : ℝ) {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h→ℝ) (Q : Fibre) (v : Model) :
+    let at₀ := (chart₀ x,a,t)
+    let φ := fun i => (a i : Real.Angle)
+    let T := (originalChartTensorEquiv j hx).symm Q
+    let tangent := (chart_tangent_equiv hx).choose.symm v
+    chartOutputCovector e (completeObservationMap names (Nrm x) frame (packetDerivative₀ at₀ v Q)) =
+      physicalFastCovector «D» raw z sf d ds δ C code x T φ (cols₀ t x) names frame e tangent := by
+  intro at₀ φ T tangent
+  let speed := mvfderiv IM Φ x tangent
+  let reader := (chartOutputCovector e).comp (completeObservationMap names (Nrm x) frame)
+  let evaluate : Val₀ →L[ℝ] ℝ := reader.comp ((ContinuousLinearMap.apply ℝ Obs₀ Q).comp join₀)
+  have ss := freeMaterialPacket_smooth b «D» raw z m ρ sf θ d ds ε δ C code weight bounded materialRad
+    baseField spray parameter c smooth hf hd hsf hds solved
+  have inΩ : at₀∈Ω₀ := ⟨(chart₀).map_source hx,mem_univ _⟩
+  have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
+  have base := (ss.contDiffAt (oo.mem_nhds inΩ)).differentiableAt (by simp)
+  have derAt := free_angular_read free₀ evaluate (chart₀ x) a t base
+    (masterSpeed_in_chart «D» raw hf c x hx v)
+  have realLine := physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code hf ord₄
+    x (pulseMark x t) tangent φ T (cols₀ t x) names frame e
+  refine derAt.unique (realLine.congr_of_eventuallyEq ?_)
+  filter_upwards with s
+  let u := a+s • speed
+  let rows (angle : Angles) := packetStratumRows names frame (Hold (x,angle,pulseMark x t)).toLinearMap
+    (originalFourierResidual (I:=IM) «D» raw z sf ds x (fun i => ((cols₀ t x) i).toLinearMap) angle)
+  have angle : (fun i => ((u i:ℝ):Real.Angle))=torusLine (n:=n) φ speed s :=
+    funext fun i => Real.Angle.coe_add _ _
+  have atRows := nominalPacketShape_named_rows b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
+    baseField spray parameter bounded c j x hx u t hf solved names frame
+  have exactRows := atRows.trans (congrArg (fun θ₀ => chartNamedShape j hx (rows θ₀)) angle)
+  exact (congrArg (fun F : Fibre →L[ℝ] CriticalEmbedding.E h => chartOutputCovector e (F Q)) exactRows).trans
+    (chartOutputCovector_apply e (chartNamedShape j hx (rows (torusLine (n:=n) φ speed s)) Q))
 
 /-- The full output in arbitrary orthonormal normal coordinates vanishes
 exactly on the original physical stress kernel. This also identifies
@@ -256,14 +288,15 @@ theorem nominalPacketShape_surjective_of_regular
   let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
   let named := packetStratumRows labels frame G R
   have full : Surjective named :=
-    OriginalRegularSignedGroupRotation.packet_rows_onto (materialPulseInterval 4).2.1 spray
+    OriginalRegularSignedGroupRotation.packet_rows_onto (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
+      (b:=b) (f:=f) (imm:=imm) (q:=parameter) (radius:=materialRad) (B:=baseField)
+      (materialPulseInterval 4).2.1 spray
       regular (fun u => pulseMark u t) x φ labels frame
   have same : (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) =
       chartNamedShape j hx named :=
     nominalPacketShape_named_rows b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
       baseField spray parameter bounded c j x hx a t hf solved labels frame
-  rw [same]
-  exact chartNamedShape_onto j hx named full
+  exact named_rows_onto_of_eq same (chartNamedShape_onto j hx named full)
 
 #print axioms nominalPacketShape_original
 #print axioms nominalPacketDerivative_original
