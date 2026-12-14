@@ -63,30 +63,32 @@ local notation "B" => largeNodes τ υ φ f rooms
 local notation "leftMap" => enterSmall τ υ φ f rooms G H pres
 local notation "rightMap" => enterLarge τ υ φ f rooms
 
-variable (nearA : ∀ (i : MatchedNormalCarriers.Index τ υ φ f rooms) (w : (A i).val.1), (A i).val.2 ∈ 𝓝 (p w.val))
-  (nearB : ∀ (i : MatchedNormalCarriers.Index τ υ φ f rooms) (w : (B i).val.1), (B i).val.2 ∈ 𝓝 (q w.val))
+variable
+  (nearA : ∀ (i : MatchedNormalCarriers.Index τ υ φ f rooms)
+    (w : (smallNodes τ υ φ f rooms i).val.1), (smallNodes τ υ φ f rooms i).val.2 ∈ 𝓝 (p w.val))
+  (nearB : ∀ (i : MatchedNormalCarriers.Index τ υ φ f rooms)
+    (w : (largeNodes τ υ φ f rooms i).val.1), (largeNodes τ υ φ f rooms i).val.2 ∈ 𝓝 (q w.val))
 
 local notation "sourceValue" => roomValue τ G p k u A nearA
 local notation "targetValue" => roomValue υ H q k v B nearB
 
-variable (square : ∀ (i : K) (w : (A i).val.1),
-  (integral k).map (leftMap i) (sourceValue i w) = targetValue i (rightMap i w))
-
-include square in
-theorem inheritConstancy (iso : ∀ i : K, IsIso ((integral k).map (leftMap i)))
+theorem inheritConstancy
+    (square : ∀ (i : K) (w : (A i).val.1),
+      (integral k).map (leftMap i) (sourceValue i w) = targetValue i (rightMap i w))
+    (iso : ∀ i : K, IsIso ((integral k).map (leftMap i)))
     (fixed : ∀ (i : K) (w : (B i).val.1), ∀ᶠ z in 𝓝 w, targetValue i z = targetValue i w)
     (i : K) (w : (A i).val.1) : ∀ᶠ z in 𝓝 w, sourceValue i z = sourceValue i w :=
   locallyFromRoomSquare (X := TopCat.of (A i).val.1) (Y := TopCat.of (B i).val.1)
     (P := region τ G (A i)) (Q := region υ H (B i)) k (leftMap i) (rightMap i)
     (sourceValue i) (targetValue i) (square i) (iso i) (fixed i) w
 
-variable (equiv : τ ≫ φ = φ ≫ υ)
-local notation "commute" => enter_commutes τ υ φ f rooms equiv
 local notation:max "dA" i:arg => deck τ (A i).val.1 (A i).property
 local notation:max "dB" i:arg => deck υ (B i).val.1 (B i).property
 
-include square in
 def compareAtRoom
+    (square : ∀ (i : K) (w : (A i).val.1),
+      (integral k).map (leftMap i) (sourceValue i w) = targetValue i (rightMap i w))
+    (equiv : τ ≫ φ = φ ≫ υ)
     (small : (i : K) → Operator (dA i) k (region τ G (A i)))
     (large : (i : K) → Operator (dB i) k (region υ H (B i)))
     (smallRead : Calibrated τ G p k u A nearA small)
@@ -94,10 +96,10 @@ def compareAtRoom
     (round : ∀ x, τ (τ x) = x) (free : ∀ x, τ x ≠ x)
     (off : ∀ (i : K) (j : ℕ), k < j → IsZero (NormalChains.Group (region υ H (B i)) j))
     (i : K) : Comparison (move (leftMap i) (small i))
-      (NormalThomCoverCone.pull (rightMap i) (commute i) (large i)) :=
+      (NormalThomCoverCone.pull (rightMap i) (enter_commutes τ υ φ f rooms equiv i) (large i)) :=
   compareRoomEntries (X := TopCat.of (A i).val.1) (Y := TopCat.of (B i).val.1)
     (P := region τ G (A i)) (Q := region υ H (B i))
-    («τ» := dA i) («υ» := dB i) (k := k) (leftMap i) (rightMap i) (commute i)
+    («τ» := dA i) («υ» := dB i) (k := k) (leftMap i) (rightMap i) (enter_commutes τ υ φ f rooms equiv i)
     (small i) (large i) (sourceValue i) (targetValue i)
     (smallRead i) (largeRead i) (square i)
     (fun w => Subtype.ext (round w.val))

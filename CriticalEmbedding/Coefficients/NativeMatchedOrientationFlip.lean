@@ -27,6 +27,30 @@ open scoped AtlasParameterInstances
 
 open MatchedRoomComparisons
 
+open IntegralOrientationCover
+
+-- Read the two generator records at the same target chart. Its coefficient
+-- is additive and injective, so its signed integer value determines the class.
+private theorem targetCoefficientFlip {B U : Type} [TopologicalSpace B] [TopologicalSpace U]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (T : Atlas (ι := B) N) (a : B) (first second : N a)
+    (e : U ≃ₜ T.Total) (z y : U) (neg : e z = T.deck (e y))
+    (hz : (⟨T.proj (e z),(T.primitive (e z)).val⟩ : Σ t : B, N t) = ⟨a,first⟩)
+    (hy : (⟨T.proj (e y),(T.primitive (e y)).val⟩ : Σ t : B, N t) = ⟨a,second⟩) :
+    first = -second := by
+  let generator : T.Total → (Σ t : B, N t) := fun u => ⟨T.proj u,(T.primitive u).val⟩
+  have firstRecord : generator (T.deck (e y)) = ⟨a,first⟩ :=
+    (congrArg generator neg).symm.trans hz
+  let j := T.atPoint a
+  let read : (Σ t : B, N t) → ℤ := fun u => T.read j u.1 u.2
+  have deckRead : T.read j (T.proj (T.deck (e y))) (T.primitive (T.deck (e y))).val =
+      -T.read j (T.proj (e y)) (T.primitive (e y)).val :=
+    (congrArg (T.read j (T.proj (e y))) (T.deck_primitive (e y))).trans
+      (map_neg (T.read j (T.proj (e y))) (T.primitive (e y)).val)
+  apply (T.read j a).injective
+  exact (congrArg read firstRecord).symm.trans
+    (deckRead.trans ((congrArg Neg.neg (congrArg read hy)).trans (map_neg (T.read j a) second).symm))
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -65,9 +89,6 @@ variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
-  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -76,7 +97,6 @@ open MovingEquationChange MarkedDerivativeNaturality MarkedNormalFrameReading
 open IncidenceOrientation hiding pull
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
@@ -86,8 +106,6 @@ local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' a
 open IntegralOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
 local notation "cDim" => (n+1-n/20)
-local notation "mDim" => (n/20+(n-1-1))
-local notation "Orientation" => markOrientation (E := Nrm x) (V := Old x) (SparseIntegerCharacters.oldRows z) K (Fin mDim) (Fin cDim)
 
 variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
@@ -130,21 +148,30 @@ variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin
 local notation "prim₂" => calibrationLargeClass (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
--- Use the very atlas and mark over which S.coefficient is defined.
-local notation "sourceAtlas" => normalRoomAtlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+-- Evaluate the actual generator in its native fibers before comparing the
+-- two continuous-map presentations of the same discriminant mark.
+local notation "nativeLift" => normalRoomLift (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s b hf hs metric hn inj η frames
-local notation "sourceMark" => normalRoomChosenMark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+local notation "nativeDeck" => normalRoomDeck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+local notation "nativeRead" => fullEnergyPrimitive (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
-theorem fullPrimitive_flip (w : X₂) : prim₂ (υ w)= -prim₂ w := by
-  exact calibrationSign (B := ↥Disc) (X := Mk) (I := Mk)
-    (L := fun v : Mk => ↥(Orientation v))
-    (gL := fun v => AddSubgroup.toAddCommGroup (Orientation v))
+private theorem nativeCoefficientSign (w : nativeLift) :
+    nativeRead (nativeDeck w) = -nativeRead w :=
+  targetCoefficientFlip (B := ↥Disc) (U := nativeLift)
     (N := fun t : ↥Disc => ↥(costalk trueGood t.val cDim))
     (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    sourceAtlas sourceMark S.coefficient w
+    S.atlas w.val.1 (nativeRead (nativeDeck w)) (nativeRead w)
+    S.cover (nativeDeck w) w (S.minus w) (S.primitive (nativeDeck w)) (S.primitive w)
+
+theorem fullPrimitive_flip (w : X₂) : prim₂ (υ w)= -prim₂ w :=
+  nativeCoefficientSign (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S w
 
 end MatchedEnergyRoom
 
