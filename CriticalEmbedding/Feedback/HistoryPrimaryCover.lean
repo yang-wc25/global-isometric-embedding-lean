@@ -16,7 +16,7 @@ namespace CriticalEmbedding.Feedback.PhysicalBand
 open Convergence Endpoint Installation CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 variable {n stage levels : ℕ} {M L Room Test : Type*}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-  [Fintype L] [DecidableEq L] [T2Space M] [CompactSpace M]
+  [Fintype L] [T2Space M] [CompactSpace M]
   [Fintype Room] [Fintype Test]
 local notation "X" => CriticalEmbedding.E n
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -100,9 +100,9 @@ theorem history_primary_cover
     source := src
     body := chartBody
     primary := fun i => Sum.inl i.val
-    closed := fun i => by rw [same]; exact closed i
-    realBody := fun i => by rw [same]; exact (fields i).1
-    imagBody := fun i => by rw [same]; exact (fields i).2
+    closed := fun i => by rw [same i]; exact closed i
+    realBody := fun i => by rw [same i]; exact (fields i).1
+    imagBody := fun i => by rw [same i]; exact (fields i).2
     label := fun _ => Or.inl rfl
     countRate := count.coefficient
     loss := loss
