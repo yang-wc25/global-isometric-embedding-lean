@@ -72,10 +72,12 @@ theorem PhysicalFiniteStep.preserve_observed_position
   intro i z hz k h₁ hk
   let e := ag.nativeCharts c s i
   have ht : z ∈ e.target := (atlas.regular i).2.2 hz
-  have left := (ag.native_coordinate_smooth c s p.position p.smooth i).contDiffAt
+  have chart := contMDiffOn_symm_of_mem_maximalAtlas
+    (nativeChart_mem_maximalAtlas (ag.smoothChart i) (c i) s)
+  have left := (p.smooth.comp_contMDiffOn chart).contDiffOn.contDiffAt
     (e.open_target.mem_nhds ht)
-  have right := (ag.native_coordinate_smooth c s (PhysicalIterationState.move p q)
-    (p.move_smooth q) i).contDiffAt (e.open_target.mem_nhds ht)
+  have right := ((p.move_smooth q).comp_contMDiffOn chart).contDiffOn.contDiffAt
+    (e.open_target.mem_nhds ht)
   have velocity (j : ℕ) (hj : j ≤ (blocks.block r).grade+2) :
       (p.amplitude^a)^j * ‖iteratedFDeriv ℝ (j+1)
         (PhysicalIterationState.move p q ∘ e.symm) z‖ ≤
@@ -98,7 +100,7 @@ theorem PhysicalFiniteStep.preserve_observed_position
     (mul_le_mul_of_nonneg_left powers.2.1 (blocks.block r).velocityPrice.property)).trans spent
 
 variable {comparison velocity : ℕ → ℝ≥0}
-  {record : ℕ → State → State → Prop} {h : ℝ} {hp : 0 < h} {small : h < 1}
+  {h : ℝ} {hp : 0 < h} {small : h < 1}
 
 /-- Read the whole observed placement table. A repeat uses the immediately
 preceding physical correction, while an advance uses the actual exit test. -/
@@ -107,6 +109,8 @@ theorem recorded_observed_position
     (prices : QuarticBlockPrices blocks comparison velocity)
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fstar)
     (nonneg : ∀ t, 0 ≤ β t) (fine : ∀ t, 2*β t ≤ blockExponent t/4096)
+    {record : ℕ → PhysicalIterationState (n:=n) (M:=M) →
+      PhysicalIterationState (n:=n) (M:=M) → Prop}
     (trace : (finiteExitSystem ag c s hs blocks.block g Fstar σ β
       (finiteExitCap ag blocks analytic ρ hρ) ρ).Reached record
         (PhysicalIterationState.first h hp small) r p) :
@@ -155,6 +159,8 @@ theorem PhysicalFiniteStep.tests_iff_new_rows
     (observe : ∀ i z, z ∈ ag.observationSet c s i →
       ExitObservation (TransferAtlas.ofBufferedScalarAtlas ag c s hs) (blocks.block r)
         (blocks.block (r+1)).grade (ag.nativeCharts c s i) z)
+    {record : ℕ → PhysicalIterationState (n:=n) (M:=M) →
+      PhysicalIterationState (n:=n) (M:=M) → Prop}
     (trace : (finiteExitSystem ag c s hs blocks.block g Fstar σ β
       (finiteExitCap ag blocks analytic ρ hρ) ρ).Reached record
         (PhysicalIterationState.first h hp small) r p)
