@@ -1,0 +1,63 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49338658539",
+  "timestamp_utc": "2026-12-14T17:02:12Z",
+  "commit_sha": "f804d7f54bf4a4a6e024283080c9a50847731109",
+  "worker_session": "gh-actions-49338658539",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 23,
+    "removed": 12
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeTerminalComparisonJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.added_profile_positive_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.normalized_comparison_displacement_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.exists_normalized_comparison_displacement_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.comparison_native_immersion_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_original_frozen_positive_jet_prices_of_first_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_original_frozen_positive_jet_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeTerminalComparisonJets.lean": {
+      "bytes": 20724,
+      "git_blob_sha": "b7e00e012f6028fecc5d916b9e021d955eb2100a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 25.3,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeTerminalComparisonJets",
+      "exit_code": 1,
+      "duration_sec": 23.27,
+      "output_bytes": 2677997
+    }
+  ]
+}
