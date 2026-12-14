@@ -1,0 +1,103 @@
+$ lake build CriticalEmbedding.Feedback.PhysicalOwnerVariation
+[exit=1 duration=25.32s]
+⚠ [2214/2215] Replayed CriticalEmbedding.Installation.FourierMeanDebit
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Algebra.Ring.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.LinearAlgebra.Finsupp.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:292:0: 'CriticalEmbedding.Installation.trigWave_eq_coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:293:0: 'CriticalEmbedding.Installation.trigRealize_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:294:0: 'CriticalEmbedding.Installation.formalTrigMean_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:295:0: 'CriticalEmbedding.Installation.formalTrigMean_gram_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:296:0: 'CriticalEmbedding.Installation.formalTrigMean_gram_injective_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:297:0: 'CriticalEmbedding.Installation.formalTrigMean_gram_integer_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:298:0: 'CriticalEmbedding.Installation.formalTrigMean_coefficients_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:299:0: 'CriticalEmbedding.Installation.harmonicWave_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:300:0: 'CriticalEmbedding.Installation.harmonicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:301:0: 'CriticalEmbedding.Installation.harmonicPrimitiveVelocity_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:302:0: 'CriticalEmbedding.Installation.harmonicWave_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:303:0: 'CriticalEmbedding.Installation.harmonicPrimitive_velocity_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:304:0: 'CriticalEmbedding.Installation.fourModePrimitive_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:305:0: 'CriticalEmbedding.Installation.sharedAxis_site_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:306:0: 'CriticalEmbedding.Installation.sharedAxis_zeroCharacter_debit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2215/2215] Building CriticalEmbedding.Feedback.PhysicalOwnerVariation (12s)
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/PhysicalOwnerVariation.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/PhysicalOwnerVariation.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/PhysicalOwnerVariation.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/PhysicalOwnerVariation.setup.json --json
+error: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:28:4: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case refine_1
+G : Type u_1
+inst✝ : DecidableEq G
+S : Finset G
+x y : G →₀ ℝ
+sign : G → ℝ := fun m => if 0 ≤ x m - y m then 1 else -1
+T : (G →₀ ℝ) →+ ℝ := { toFun := fun v => ∑ m ∈ S, sign m * v m, map_zero' := ⋯, map_add' := ⋯ }
+m : G
+⊢ |(fun m => if m ∈ S then if 0 ≤ x m - y m then 1 else -1 else 0) m| ≤ 1
+warning: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:32:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:32:75: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:32:75: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if m ∈ S then ?m.179 else ?m.180
+in the target expression
+  sign m * r = (fun m => if m ∈ S then sign m else 0) m * r
+
+case pos
+G : Type u_1
+inst✝ : DecidableEq G
+S : Finset G
+x y : G →₀ ℝ
+sign : G → ℝ := fun m => if 0 ≤ x m - y m then 1 else -1
+T : (G →₀ ℝ) →+ ℝ := { toFun := fun v => ∑ m ∈ S, sign m * v m, map_zero' := ⋯, map_add' := ⋯ }
+m : G
+r : ℝ
+hm : m ∈ S
+⊢ sign m * r = (fun m => if m ∈ S then sign m else 0) m * r
+warning: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:35:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+error: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:35:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if m ∈ S then ?m.184 else ?m.185
+in the target expression
+  ∑ a ∈ S, sign a * (Finsupp.single m r) a = (fun m => if m ∈ S then sign m else 0) m * r
+
+case neg
+G : Type u_1
+inst✝ : DecidableEq G
+S : Finset G
+x y : G →₀ ℝ
+sign : G → ℝ := fun m => if 0 ≤ x m - y m then 1 else -1
+T : (G →₀ ℝ) →+ ℝ := { toFun := fun v => ∑ m ∈ S, sign m * v m, map_zero' := ⋯, map_add' := ⋯ }
+m : G
+r : ℝ
+hm : m ∉ S
+⊢ ∑ a ∈ S, sign a * (Finsupp.single m r) a = (fun m => if m ∈ S then sign m else 0) m * r
+info: CriticalEmbedding/Feedback/PhysicalOwnerVariation.lean:115:0: 'CriticalEmbedding.Feedback.PhysicalBand.owner_gram_variation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Feedback.PhysicalOwnerVariation
+error: build failed
