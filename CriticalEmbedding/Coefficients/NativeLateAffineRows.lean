@@ -192,7 +192,10 @@ theorem late_elected_affine_row_frame_prices
     (actual y) column
   have highJet:=largeJet centers s₀ small β bp bu buffer
     F state.position baseSmooth state.smooth reached demand i B₁ scale obsB narrow le_rfl
-    clsB (fun z hz=>by simpa only [Nat.zero_add,if_pos rfl] using frozen z hz 0 (Nat.zero_le _))
+    clsB (fun z hz=>by
+      have atZero := frozen z hz 0 (Nat.zero_le 1)
+      rw [if_pos (rfl : (0:ℕ)=0)] at atZero
+      exact atZero)
     weighted (actual y) column
   have firstRef:∀ z∈B₁,‖fderiv ℝ normRow z‖≤p₁:=by
     intro z hz
