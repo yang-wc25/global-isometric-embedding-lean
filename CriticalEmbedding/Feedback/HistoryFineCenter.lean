@@ -136,7 +136,7 @@ def history_fine_source (par : PhysicalFeedbackParameters n stage)
     exact readings.2.2.trans_eq (by ring)
   have gap : 2*delta ≤ |(Matrix.det
       (fun k l => normedMixedStressPencil j row nominal (basis l) (e.symm (u k))))| := by
-    apply (mul_le_mul_left (zero_lt_one.trans_le paidFee)).mp
+    apply le_of_mul_le_mul_left _ (zero_lt_one.trans_le paidFee)
     calc
       fee*(2*delta) = site.amplitude^par.detLoss := by rw [reserve.2.2.1]; ring
       _ ≤ _ := spectrum
@@ -236,7 +236,7 @@ theorem history_fine_collared_source
     (Real.sqrt_nonneg _) width fits rowCap
   have gap : 2*delta ≤ |(Matrix.det
       (fun k l => normedMixedStressPencil j row nominal (basis l) (e.symm (u k))))| := by
-    apply (mul_le_mul_left (zero_lt_one.trans_le paidFee)).mp
+    apply le_of_mul_le_mul_left _ (zero_lt_one.trans_le paidFee)
     calc
       fee*(2*delta) = site.amplitude^par.detLoss := by rw [reserve.2.2.1]; ring
       _ ≤ _ := spectrum
@@ -256,7 +256,115 @@ theorem history_fine_collared_source
     exact ((phases y hy a ha).2.2.2 k hk kN).trans
       (mul_le_mul_of_nonneg_right higher reserve.1.le)
 
+/-- Consume the actual purchased observer geometry at the fine width.
+The normal-row supplier works at its original local width and pays
+`ell / v ≤ delta / 2`; no coarse geometry with equal width and
+row margin is requested. All other data and the early phase tariff
+are the same as in the collared constructor above. -/
+theorem history_fine_collared_material_source
+    (atlas : BufferedScalarAtlas idx n M) (window : idx → Set M)
+    (collar : MaterialPhaseCollar atlas window) (N : ℕ) (order : 1 ≤ N) :
+    ∃ T : ℝ, 1 ≤ T ∧
+    ∀ (base : MixedPhysicalSite Key idx n M), base.atlas = atlas → base.window = window →
+    ∀ (src : Key → idx) (letter : Key → StrongDual ℝ (CriticalEmbedding.E n))
+      (offset wave : Key → ℝ),
+    let site := base.withMaterialPhases (fun a =>
+      (collar.affine base.center base.scale (src a) (letter a) (offset a)).phase) wave
+    ∀ (par : PhysicalFeedbackParameters n stage) (positive : 0 < levels)
+      (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+      (basis : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+      (u : Module.Basis (Fin n) ℝ F) (rates : MixedInverseRates) (kernel : MaterialGridKernelCosts),
+    ∀ (i : idx) (word : Key →₀ ℤ), (∑ a ∈ word.support, |(word a:ℝ)|) ≤ 4 →
+    ∀ level : Key → ℕ, (∀ a ∈ word.support, level a ≤ levels) →
+      (∀ a ∈ word.support, wave a = (bandWidth par levels base.amplitude (level a))^2) →
+    ∀ (z : CriticalEmbedding.E n) (radius fee : ℝ) (price : ℝ≥0),
+      0 ≤ radius → 2*radius ≤ collar.radius → 1 ≤ fee →
+      (∀ a ∈ word.support, ‖letter a‖ ≤ price) →
+      (price:ℝ)*T ≤ rates.phase → (price:ℝ)*T^2 ≤ kernel.hessian →
+      (price:ℝ)*T^(N+1) ≤ rates.phaseJet →
+    let reference := site.amplitude^(blockExponent stage+2*par.β)
+    let delta := materialCenterReserve site.amplitude par.detLoss fee
+    let fraction := (kernel.spectralFraction j basis u rates:ℝ)
+    let Z := closedBall z radius
+    Real.sqrt reference ≤ delta → Z ⊆ site.obs i →
+      (∀ a ∈ word.support, ∃ y ∈ Z, (site.chart i).symm y ∈ window (src a)) →
+    ∀ domain : Set (CriticalEmbedding.E n), IsOpen domain → Z ⊆ domain →
+      domain ⊆ (site.chart i).target →
+    ∀ (frame : CriticalEmbedding.E n → E q →L[ℝ] E (criticalDim n))
+      (strength : CriticalEmbedding.E n → E q →L[ℝ] E q)
+      (frozen : Key → StrongDual ℝ (CriticalEmbedding.E n)) (K : ℝ),
+      0 ≤ K → (∀ a ∈ word.support, ‖frozen a‖ ≤ K) → 4*K+1 ≤ kernel.angles →
+    let nominal := materialSignedReading word reference wave frozen
+    let row := physicalMaterialShapeRow j site.slope
+      (site.G ∘ ((site.chart i).symm : CriticalEmbedding.E n → M)) frame strength z
+    (∀ a ∈ word.support, dist (fderiv ℝ (site.phase i a) z) (frozen a) ≤ fraction*delta/4) →
+    ∀ e : row.ker ≃ₗᵢ[ℝ] F,
+      site.amplitude^par.detLoss ≤ fee *
+        |(Matrix.det (fun k l => normedMixedStressPencil j row nominal (basis l) (e.symm (u k))))| →
+    (∀ y ∈ Z, (∑ a : Fin q, ‖iteratedFDeriv ℝ 1
+      (normalizedNormalShapeRow site.slope
+        (site.G ∘ ((site.chart i).symm : CriticalEmbedding.E n → M))
+        (physicalShapeColumns frame strength a)) y‖) ≤ kernel.rowSlope) →
+    PhysicalSourceRowGeometry j site.slope
+      (site.G ∘ ((site.chart i).symm : CriticalEmbedding.E n → M)) frame strength domain Z
+      (Real.sqrt reference) (delta/2)
+      N rates.immersion rates.position (2*(rates.shapeJet:ℝ))
+      rates.rightInverse rates.frame rates.strength →
+    Nonempty (MaterialGridCarrierSource (q:=q) site j basis u rates kernel N i word z radius
+      (blockExponent stage+2*par.β) delta) := by
+  obtain ⟨T,one,table⟩ := collar.exists_word_phase_tables (κ:=Key) N order
+  refine ⟨T,one,?_⟩
+  intro base atlasEq windowEq
+  subst atlas
+  subst window
+  intro src letter offset wave site par positive j basis u rates kernel
+    i word mass level high same z radius fee price rad diameter paidFee letterPaid first hessian higher
+    reference delta fraction Z fits seen witnesses domain op inside inChart frame strength frozen K
+    kn bound angles nominal row accuracy e spectrum rowSlope geometry
+  have loss : 0 ≤ par.detLoss :=
+    add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le)
+  have reserve := materialCenterReserve_spec site.positive site.small loss paidFee
+  have small : Real.sqrt reference ≤ 1 := fits.trans reserve.2.1
+  have atCenter : z ∈ Z := mem_closedBall_self rad
+  have phases := table base.center base.scale base.smallScale i word z radius diameter seen
+    src letter offset price letterPaid (fun a ha => by
+      obtain ⟨y,hy,hit⟩ := witnesses a ha
+      exact ⟨y,hy,seen hy,hit⟩)
+    (Real.sqrt reference) delta (Real.sqrt_nonneg _) small fits
+  have smooth (a : Key) : ContDiffOn ℝ ∞ (site.phase i a) domain :=
+    ((collar.affine base.center base.scale (src a) (letter a) (offset a)).smooth.comp_contMDiffOn
+      (contMDiffOn_symm_of_mem_maximalAtlas
+        (nativeChart_mem_maximalAtlas (base.atlas.smoothChart i) _ _))).contDiffOn.mono inChart
+  have fp : 0 < fraction := (kernel.spectralFraction j basis u rates).property
+  have en : 0 ≤ fraction*delta/4 := div_nonneg (mul_nonneg fp.le reserve.1.le) (by norm_num)
+  have readings := history_fine_center par positive site i word mass level high same z
+    frozen kn en bound accuracy
+  have carrier := materialGridCenterCarrier_eq site i word (blockExponent stage+2*par.β) z
+    readings.1 (fun a _ => ((smooth a).contDiffAt (op.mem_nhds (inside atCenter))).of_le (by simp))
+  have gap : 2*delta ≤ |(Matrix.det
+      (fun k l => normedMixedStressPencil j row nominal (basis l) (e.symm (u k))))| := by
+    apply le_of_mul_le_mul_left _ (zero_lt_one.trans_le paidFee)
+    calc
+      fee*(2*delta) = site.amplitude^par.detLoss := by rw [reserve.2.2.1]; ring
+      _ ≤ _ := spectrum
+  refine ⟨⟨domain,op,inside,frame,strength,e,nominal,
+    (add_le_add_right readings.2.1 1).trans angles,?_,?_,readings.1,
+    fun a _ => smooth a,
+    fun y hy a ha => (phases y hy a ha).2.1.trans first,
+    fun y hy a ha => (phases y hy a ha).2.2.1.trans hessian,?_,
+    rowSlope,geometry⟩⟩
+  · rw [carrier]
+    change dist (Complex.ofRealCLM.comp (materialSignedReading word reference wave
+      (fun a => fderiv ℝ (site.phase i a) z))) (Complex.ofRealCLM.comp nominal) ≤ fraction*delta
+    exact (fine_complex_dist _ _).trans (readings.2.2.trans_eq (by ring))
+  · rw [materialGridCenterMatrix_eq_intrinsic]
+    exact gap
+  · intro k hk kN y hy a ha
+    exact ((phases y hy a ha).2.2.2 k hk kN).trans
+      (mul_le_mul_of_nonneg_right higher reserve.1.le)
+
 #print axioms history_fine_center
 #print axioms history_fine_source
 #print axioms history_fine_collared_source
+#print axioms history_fine_collared_material_source
 end CriticalEmbedding.Feedback.PhysicalBand
