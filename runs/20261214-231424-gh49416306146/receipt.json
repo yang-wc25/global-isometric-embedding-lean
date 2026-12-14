@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49416306146",
+  "timestamp_utc": "2026-12-14T23:17:14Z",
+  "commit_sha": "c6f12b6fb87669f3f1a9fe9256a84040e0d53fb5",
+  "worker_session": "gh-actions-49416306146",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 43,
+    "removed": 472
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeNominalUnitShell"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominal_actual_kernel_has_unit",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalStressCoordinate",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalStressCoordinate_at",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalStressCoordinate_continuousOn",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominal_fixed_unit_shell_compact",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_compact_of_fixed_shell",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_compact",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_in_target",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalChartEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalChartEnergy_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalChartEnergy_continuousOn",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalChartEnergy_quadratic",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_compact_of_packet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_at_iff",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_unwrapped_rows",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_replace_stress",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore_has_fiber",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalNativeOutputDimension"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeNominalUnitShell.lean": {
+      "bytes": 40022,
+      "git_blob_sha": "9057749aed116198551f60e7a4bcfd3072ef3980"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 170.42,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeNominalUnitShell",
+      "exit_code": 0,
+      "duration_sec": 164.53,
+      "output_bytes": 3378610
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.96,
+      "output_bytes": 49900
+    }
+  ]
+}
