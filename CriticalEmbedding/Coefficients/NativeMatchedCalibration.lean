@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMatchedTransfer
 import CriticalEmbedding.Coefficients.NativeMatchedSlicePush
 /-! The zero-polynomial slice carries the unique original costalk class
 whose image is the full parameter orientation of the same sheet. These
@@ -372,11 +373,6 @@ local notation:max "v₂" i:max => (fun w : ↥((largeN (i : Idx)).val.1 : Set X
 local notation "inc" => enterSmall τ υ φ inclP F smallGood trueGood pres
 local notation "lifted" => enterLarge τ υ φ inclP F
 local notation "commutes" => enter_commutes τ υ φ inclP F (TopCat.ext fun _ => rfl)
-
-private theorem calibrationPush (w : X₁) :
-    (CostalkFlagProducts.physicalGerm smallGood π₁ trueGood π₂ φ inclP (fun _ => rfl) pres w).push
-      cDim (prim₁ w) = prim₂ (φ w) :=
-  pushesAt w
 
 local notation "calibrationPushAt" => calibrationPush (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
