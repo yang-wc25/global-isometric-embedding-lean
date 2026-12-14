@@ -28,7 +28,6 @@ variable {n stage m : ℕ} {idx : Type uIdx} {M : Type*} [Fintype idx] [Decidabl
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
   [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,E n) M]
 local notation "X" => E n
-local notation "Y" => E (criticalDim n)
 local notation "Key" => (ℕ ⊕ ℕ)
 local notation "Weight" => MixedPhysicalWeight Key n M
 local notation "IM" => 𝓘(ℝ,X)
@@ -39,6 +38,10 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Endpoint.PhysicalAngles Endpoint.SpatialGaussianFamily Endpoint.PhysicalSampleRoom
 open CriticalEmbedding.SignedPencils.P04
+private theorem radialMeanBorel (k : ℕ) :
+    BorelSpace (NativeMarkSource 96 k) := by infer_instance
+
+attribute [local instance 2100] radialMeanBorel
 attribute [local instance] layoutRadialHaar
 
 local notation "laws₀" => (fun k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 k)))
