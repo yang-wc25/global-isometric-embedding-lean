@@ -17,7 +17,7 @@ open scoped Classical ContDiff Topology NNReal ENNReal Matrix.Norms.Elementwise
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open CriticalEmbedding.Phase1 SignedPencils.P04 Convergence.Smoothing
+open CriticalEmbedding.Phase1 SignedPencils.P04 Convergence Convergence.Smoothing
 open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -145,7 +145,7 @@ theorem MaterialHaarRoom.physical_spectral_marks {right : ℝ} (paid : P.registe
     let K : Set Θ := Set.univ.pi (fun j => body (P.sheet j) (P.arity j))
     let read : ∀ j, Θ →L[ℝ] NativeMarkSource 96 (P.arity j) := fun j => ContinuousLinearMap.proj j
     ∀ {A : (z : D₀.domain) → PhysicalMeanCover D₀ z.1 z.2 K}
-      (G : SpatialGaussianFamily A (Fin P.count)) (j : Fin P.count)
+      (G : SpatialGaussianFamily (site:=site) (i:=i) A (Fin P.count)) (j : Fin P.count)
       (unit : G.Coefficients j unitIntensity),
     let field := P.original j
     let shape := field.angular.physicalShape field.offset
