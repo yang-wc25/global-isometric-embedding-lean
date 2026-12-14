@@ -30,9 +30,12 @@ def RegisteredFineReading (rect : Finset (ℕ × ℕ)) (tests : Fin 2 → V)
 theorem RegisteredFineReading.increase {rect : Finset (ℕ × ℕ)} {tests : Fin 2 → V}
     {F : SchwartzMap X (V →L[ℝ] ℂ)} {a b : ℝ} (read : RegisteredFineReading rect tests F a)
     (le : a ≤ b) : RegisteredFineReading rect tests F b :=
-  ⟨read.1.trans le,fun j => (read.2.1 j).trans (mul_le_mul_of_nonneg_left le (norm_nonneg _)),
-    read.2.2.1.trans (mul_le_mul_of_nonneg_left le (norm_nonneg _)),
-    read.2.2.2.trans (mul_le_mul_of_nonneg_left le (norm_nonneg _))⟩
+  ⟨read.1.trans le,fun j => (read.2.1 j).trans (mul_le_mul_of_nonneg_left le
+      (ContinuousLinearMap.opNorm_nonneg (ContinuousLinearMap.apply ℝ ℂ (tests j)))),
+    read.2.2.1.trans (mul_le_mul_of_nonneg_left le
+      (ContinuousLinearMap.opNorm_nonneg ((ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM))),
+    read.2.2.2.trans (mul_le_mul_of_nonneg_left le
+      (ContinuousLinearMap.opNorm_nonneg ((ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM)))⟩
 #print axioms RegisteredFineReading.increase
 
 set_option maxHeartbeats 12000000 in

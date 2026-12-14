@@ -23,15 +23,15 @@ variable {n N : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-- The unspent source consists of the actual residual and the portion of
 the original source that has not entered the finite iteration. -/
 def registeredDelayedRemainder (seed : SchwartzMap (CriticalEmbedding.E n) V)
-    (balance prefix : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
+    (balance «prefix» : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
     (i : Fin (N+1)) : SchwartzMap (CriticalEmbedding.E n) V :=
-  balance i + (seed-prefix i)
+  balance i + (seed-«prefix» i)
 
 theorem registered_delayed_remainder_initial
     (seed : SchwartzMap (CriticalEmbedding.E n) V)
-    (balance prefix : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
-    (start : balance 0 = prefix 0) :
-    registeredDelayedRemainder seed balance prefix 0 = seed := by
+    (balance «prefix» : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
+    (start : balance 0 = «prefix» 0) :
+    registeredDelayedRemainder seed balance «prefix» 0 = seed := by
   unfold registeredDelayedRemainder
   rw [start]
   abel
@@ -40,11 +40,11 @@ theorem registered_delayed_remainder_initial
 remaining increment is exactly the newly injected prefix difference. -/
 theorem registered_delayed_remainder_difference
     (seed : SchwartzMap (CriticalEmbedding.E n) V)
-    (balance prefix : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
+    (balance «prefix» : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
     (i : Fin N) :
-    registeredDelayedRemainder seed balance prefix i.castSucc -
-      registeredDelayedRemainder seed balance prefix i.succ =
-        balance i.castSucc + (prefix i.succ-prefix i.castSucc)-balance i.succ := by
+    registeredDelayedRemainder seed balance «prefix» i.castSucc -
+      registeredDelayedRemainder seed balance «prefix» i.succ =
+        balance i.castSucc + («prefix» i.succ-«prefix» i.castSucc)-balance i.succ := by
   unfold registeredDelayedRemainder
   abel
 
@@ -52,14 +52,14 @@ theorem registered_delayed_remainder_difference
 In particular the not-yet-injected tail is retained, rather than set to zero. -/
 theorem registered_delayed_remainder_kept
     (seed : SchwartzMap (CriticalEmbedding.E n) V)
-    (balance prefix : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
+    (balance «prefix» : Fin (N+1) → SchwartzMap (CriticalEmbedding.E n) V)
     (i : Fin (N+1)) (y : CriticalEmbedding.E n) (a : ℝ)
     (residual : a • balance i y = balance i y)
     (original : a • seed y = seed y)
-    (entered : a • prefix i y = prefix i y) :
-    a • registeredDelayedRemainder seed balance prefix i y =
-      registeredDelayedRemainder seed balance prefix i y := by
-  change a • (balance i y+(seed y-prefix i y)) = balance i y+(seed y-prefix i y)
+    (entered : a • «prefix» i y = «prefix» i y) :
+    a • registeredDelayedRemainder seed balance «prefix» i y =
+      registeredDelayedRemainder seed balance «prefix» i y := by
+  change a • (balance i y+(seed y-«prefix» i y)) = balance i y+(seed y-«prefix» i y)
   rw [smul_add,smul_sub,residual,original,entered]
 
 #print axioms registeredDelayedRemainder
@@ -162,8 +162,8 @@ theorem MaterialHaarRoom.registered_actual_delayed_terminal_placement
     (held : ∀ i, tsupport (gate i) ⊆ P.window ∩ chart.target)
     (nested : ∀ i < depth+1, ∀ z ∈ tsupport (gate i), gate (i+1) z = 1)
     (seed : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
-    (balance prefix : Fin (depth+1+1) → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
-    (start : balance 0 = prefix 0)
+    (balance «prefix» : Fin (depth+1+1) → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (start : balance 0 = «prefix» 0)
     (A B : Fin (depth+1) → SchwartzMap X ℂ)
     (a b : Fin (depth+1) → SchwartzMap X (StrongDual ℝ X))
     (actual : X → ℂ) (R I : X → StrongDual ℝ S)
@@ -186,7 +186,7 @@ theorem MaterialHaarRoom.registered_actual_delayed_terminal_placement
     (∀ y (q : (N₁.row c).ker), seed y q = row (x y) (proj (x y) q.val)/2) →
     (∀ i y (q : (N₁.row c).ker), hom i (x y) (proj (x y) q.val) =
       actual (x y)*(balance i.castSucc y q+
-        (prefix i.succ y q-prefix i.castSucc y q)-balance i.succ y q)) →
+        («prefix» i.succ y q-«prefix» i.castSucc y q)-balance i.succ y q)) →
     ∃ U V : Fin (depth+1) → M → Y,
       (∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (U i)) ∧ (∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (V i)) ∧
       (∀ i, tsupport (U i) ⊆ chart.symm '' tsupport (gate i.val)) ∧
@@ -203,19 +203,19 @@ theorem MaterialHaarRoom.registered_actual_delayed_terminal_placement
           let y := (d:ℝ)⁻¹ • (z-c)
           (strain (∑ i, U i) : ℂ)+Complex.I*(strain (∑ i, V i) : ℂ)-actual z*row z v =
             -(2*(actual z*(balance (Fin.last (depth+1)) y q+
-              (seed y q-prefix (Fin.last (depth+1)) y q)))) := by
+              (seed y q-«prefix» (Fin.last (depth+1)) y q)))) := by
   intro Ω G str cov first row x proj hom metric geo phase realPart imagPart off initial link
-  let src := registeredDelayedRemainder seed balance prefix
+  let src := registeredDelayedRemainder seed balance «prefix»
   have init (y : X) (q : (N₁.row c).ker) :
       src 0 y q = row (x y) (proj (x y) q.val)/2 := by
-    rw [show src 0 = seed from registered_delayed_remainder_initial seed balance prefix start]
+    rw [show src 0 = seed from registered_delayed_remainder_initial seed balance «prefix» start]
     exact initial y q
   have links (i : Fin (depth+1)) (y : X) (q : (N₁.row c).ker) :
       hom i (x y) (proj (x y) q.val) = actual (x y)*(src i.castSucc y q-src i.succ y q) := by
     have step := congrArg (fun f : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ) => f y q)
-      (registered_delayed_remainder_difference seed balance prefix i)
+      (registered_delayed_remainder_difference seed balance «prefix» i)
     change src i.castSucc y q-src i.succ y q =
-      balance i.castSucc y q+(prefix i.succ y q-prefix i.castSucc y q)-balance i.succ y q at step
+      balance i.castSucc y q+(«prefix» i.succ y q-«prefix» i.castSucc y q)-balance i.succ y q at step
     rw [step]
     exact link i y q
   obtain ⟨U,V,su,sv,ku,kv,rep,heldU,heldV,smoothU,smoothV,read⟩ :=
