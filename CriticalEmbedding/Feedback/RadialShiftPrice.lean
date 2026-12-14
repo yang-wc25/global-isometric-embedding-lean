@@ -18,6 +18,23 @@ open scoped ContDiff Topology
 namespace CriticalEmbedding.Convergence
 open Installation Correction.Phase1 Smoothing
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+abbrev radialShiftLinearSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂:=RingHom.id ℝ)
+    (E:=CriticalEmbedding.E d) (F:=CriticalEmbedding.E q)
+
+attribute [local instance 2300] radialShiftLinearSeminorm
+
+abbrev radialShiftSecondSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup
+      (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂:=RingHom.id ℝ)
+    (E:=CriticalEmbedding.E d) (F:=CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q)
+
+attribute [local instance 2300] radialShiftSecondSeminorm
+
 variable {n : ℕ} {M idx : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [Fintype idx]
 
@@ -36,7 +53,7 @@ private theorem smaller_shift_price {b d gain C K R V : ℝ} {j : ℕ}
   calc
     _ ≤ (gain*b)^j * V := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hd fit j) hv
     _ = gain^j * (b^j*V) := by rw [mul_pow,mul_assoc]
-    _ ≤ gain*(K*R) := mul_le_mul (pow_le_of_le_one hg one high) estimate
+    _ ≤ gain*(K*R) := mul_le_mul (pow_le_of_le_one hg one (show j ≠ 0 by omega)) estimate
       (mul_nonneg positive hv) hg
     _ ≤ _ := by
       rw [← mul_assoc]
@@ -141,7 +158,7 @@ theorem exists_radial_shift_price (ag : BufferedScalarAtlas idx n M) :
     rw [Nat.succ_sub_one]
     by_cases early : j = 0
     · subst j
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_one] using third
+      simpa only [Nat.zero_add,pow_zero,one_mul,norm_iteratedFDeriv_one] using third
     rw [same]
     have real := high c s hs b hb hb₁ room W hW (j+2) (by omega) (by omega) i z hz
     rw [Nat.add_sub_cancel] at real
