@@ -18,6 +18,7 @@ open scoped BigOperators ContDiff Topology NNReal Classical
 namespace CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Phase1 Convergence Endpoint Installation Correction.Phase1 Convergence.Smoothing
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Installation.PolarGap
 
 variable {n stage levels : ℕ} {idx M : Type*} [Fintype idx] [DecidableEq idx]
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -92,9 +93,9 @@ theorem physical_owner_same_point
     phase tune site h e t gain u width i y seen O normal x active hit K
   have bought := physical_owner_source atlas win centers scale hs blocks aux g F sm μ L α ρ mp unit
     floor par request N grid budget paid p std eps source phase tune u width
-  obtain ⟨_,_,gram,_,motion,_⟩ := bought.2.2 i y seen
+  have owner := bought.2.2 i y seen
   have moving := owner_polar_transport stage L α floor h site.positive small
-    (site.G ∘ ((site.chart i).symm : X → M)) y u gram motion
+    (site.G ∘ ((site.chart i).symm : X → M)) y u owner.2.2.1 owner.2.2.2.2.1
   have same : normal ((site.chart i) x) = K := installed_owner_normal site i x active
   refine ⟨same,?_⟩
   intro z hz
