@@ -49,6 +49,28 @@ theorem weighted_jet_linear_image {X₀ Y₀ Z₀ : Type*}
     _ = K*((v:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (price.2 k hk x hx) hK
 
+/-- The Hilbert adjoint preserves the weighted bound in both directions.
+As a linear isometric equivalence it preserves every iterated derivative
+norm, even without a smoothness assumption on the field. -/
+theorem weighted_jet_adjoint_iff {X₀ Y₀ Z₀ : Type*}
+    [NormedAddCommGroup X₀] [NormedSpace ℝ X₀]
+    [NormedAddCommGroup Y₀] [InnerProductSpace ℝ Y₀] [CompleteSpace Y₀]
+    [NormedAddCommGroup Z₀] [InnerProductSpace ℝ Z₀] [CompleteSpace Z₀]
+    (field : X₀ → Y₀ →L[ℝ] Z₀) {B : Set X₀}
+    (v : {s : ℝ // 0<s}) (J : ℕ) {R : ℝ} :
+    WeightedJetBound J v B (fun z => (field z).adjoint) R ↔
+      WeightedJetBound J v B field R := by
+  let adj : (Y₀→L[ℝ]Z₀)≃ₗᵢ[ℝ](Z₀→L[ℝ]Y₀) := ContinuousLinearMap.adjoint
+  have same (k : ℕ) (x : X₀) :
+      ‖iteratedFDeriv ℝ k (fun z => (field z).adjoint) x‖ =
+        ‖iteratedFDeriv ℝ k field x‖ :=
+    adj.norm_iteratedFDeriv_comp_left field x k
+  constructor <;> intro paid <;> refine ⟨paid.1, ?_⟩ <;> intro k hk x hx
+  · rw [← same k x]
+    exact paid.2 k hk x hx
+  · rw [same k x]
+    exact paid.2 k hk x hx
+
 /-- Taking the actual Hilbert adjoint costs no additional spatial fee,
 including in zero-dimensional source or target spaces. -/
 theorem weighted_jet_adjoint {X₀ Y₀ Z₀ : Type*}
@@ -60,16 +82,8 @@ theorem weighted_jet_adjoint {X₀ Y₀ Z₀ : Type*}
     (v : {s : ℝ // 0<s}) (J : ℕ) {R : ℝ}
     (price : WeightedJetBound J v B field R) :
     WeightedJetBound J v B (fun z => (field z).adjoint) R := by
-  let adj : (Y₀→L[ℝ]Z₀)≃ₗᵢ[ℝ](Z₀→L[ℝ]Y₀) := ContinuousLinearMap.adjoint
-  let read := adj.toContinuousLinearEquiv.toContinuousLinearMap
-  have normRead : ‖read‖≤1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro T
-    change ‖adj T‖≤1*‖T‖
-    simp only [LinearIsometryEquiv.norm_map,one_mul,le_refl]
-  have paid := weighted_jet_linear_image read field opened smooth inside v J normRead price
-  change WeightedJetBound J v B (read ∘ field) R
-  simpa only [one_mul] using paid
+  clear opened smooth inside
+  exact (weighted_jet_adjoint_iff (B := B) (R := R) field v J).2 price
 
 /-- The adjoint of a first-order output calibration acts on the right of
 the actual reference frame. Its spatial price is the same affine price
@@ -87,19 +101,15 @@ theorem weighted_right_adjoint_affine_frame {X₀ Y₀ Z₀ : Type*}
       (fun z => (ref z).comp (ContinuousLinearMap.id ℝ Y₀+L₀ (z-y)).adjoint)
       ((1+((J:ℝ)+1)*Λ)*R) := by
   let adj : (Y₀→L[ℝ]Z₀)≃ₗᵢ[ℝ](Z₀→L[ℝ]Y₀) := ContinuousLinearMap.adjoint
-  let read := adj.toContinuousLinearEquiv.toContinuousLinearMap
   let adjRef := fun z => (ref z).adjoint
-  have smoothAdj : ContDiffOn ℝ ∞ adjRef Ω := read.contDiff.comp_contDiffOn smooth
-  have paidAdj := weighted_jet_adjoint ref opened smooth inside v J price
+  have smoothAdj : ContDiffOn ℝ ∞ adjRef Ω := adj.contDiff.comp_contDiffOn smooth
+  have paidAdj := (weighted_jet_adjoint_iff (B := B) (R := R) ref v J).2 price
   let affine := fun z : X₀ => ContinuousLinearMap.id ℝ Y₀+L₀ (z-y)
   let output := fun z => (affine z).comp (adjRef z)
-  have smoothAffine : ContDiff ℝ ∞ affine :=
-    contDiff_const.add (L₀.contDiff.comp (contDiff_id.sub contDiff_const))
-  have smoothOutput : ContDiffOn ℝ ∞ output Ω :=
-    smoothAffine.contDiffOn.clm_comp smoothAdj
   have outputPrice := weighted_affine_output_row adjRef y L₀ opened smoothAdj v J
     inside ball paidAdj slope
-  have final := weighted_jet_adjoint output opened smoothOutput inside v J outputPrice
+  have final := (weighted_jet_adjoint_iff (B := B) (R := (1+((J:ℝ)+1)*Λ)*R)
+    output v J).2 outputPrice
   simpa only [output,affine,adjRef,ContinuousLinearMap.adjoint_comp,
     ContinuousLinearMap.adjoint_adjoint] using final
 
@@ -207,6 +217,7 @@ theorem weighted_affine_slope_from_measured_jet {X₀ S₀ Y₀ : Type*}
 end FrozenAffineFramePrice
 
 #print axioms weighted_jet_linear_image
+#print axioms weighted_jet_adjoint_iff
 #print axioms weighted_jet_adjoint
 #print axioms weighted_right_adjoint_affine_frame
 #print axioms weighted_frozen_affine_normal_frame

@@ -2113,17 +2113,12 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       labels basis j metric coords hx des (by rw [eqTarget,dist_self]; exact hlow)
     have weak := L.high_named_weak_independent w (sub hw) hp group width₄ spray gonto labels basis j metric positive hx
     exact ⟨move (L.u group w),fun i => move (L.right group w i),fun i => T (Y i),stored,weak⟩
-  · let X := P.cubicCompression b parameter (site₀ parameter u) hs imm
-    let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ)
+  · let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ)
     let N := P.nativeStressAtMark b parameter u hp imm
     obtain ⟨_,_,_,_,_,_,onto,_,_⟩ := core w hw
     obtain ⟨_,lift,carried,_⟩ := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
-    have mat := (L.physical w (sub hw)).choose_spec.1
-    have rep : (N moved).val=P.heldTensor b (site₀ parameter u) hs moved.val := by
-      apply original_polar_ext j hx
-      intro l
-      obtain ⟨k,rfl⟩ := cot.surjective l
-      exact (mat.2.1 moved k k).symm.trans (P.heldTensor_read b (site₀ parameter u) hs moved.val k k)
+    have rep : (N moved).val=P.heldTensor b (site₀ parameter u) hs moved.val :=
+      (P.heldTensor_eq_native_at_mark b (parameter,u) hp imm moved).symm
     have eqv : (lift moved).val=originalChartTensorEquiv j hx σ₀ :=
       (carried moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
     rw [named,←eqv]
@@ -2389,16 +2384,20 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   have pt : sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ (μ u).1.2=pulseMark x t := pulse.symm
   let lift := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv _).symm ξ)
   let σ₀ := (P.nativeStressAtMark b parameter u hp imm lift).val
+  let σᵢ := (P.intrinsicStressAtMark b parameter u hp imm lift).val
+  have sameTensor : σᵢ=σ₀ :=
+    (P.nativeStressAtMark_eq_tensor b parameter u hp imm lift).trans
+      (P.heldTensor_eq_native_at_mark b (parameter,u) hp imm lift)
   have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
     g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
     labels (frame x) metric positive coords
   let z₀ : Host₀ := ((extChartAt IM c) x,a,t)
   change let x' := (extChartAt IM c).symm ((extChartAt IM c) x)
          let fr := completeObservationMap labels (Nrm x') (frame x')
-         let Q := nominalStressCoordinate b c j (TotalSpace.mk' (SymmetricSquare Model) x σ₀)
+         let Q := nominalStressCoordinate b c j (TotalSpace.mk' (SymmetricSquare Model) x σᵢ)
          (fr.comp (A z₀)) Q=0 ∧ InstalledWeakCubicSuccess labels j metric coords (fr.comp (A z₀))
            ((ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₁ z₀)) Q sign
-  rw [(extChartAt IM c).left_inv hx,nominalStressCoordinate_at b c j hx σ₀]
+  rw [sameTensor,(extChartAt IM c).left_inv hx,nominalStressCoordinate_at b c j hx σ₀]
   exact ⟨ans.2.2,ans.2.1⟩
 
 theorem FiniteGaussianChartRooms.nominal_success_on_unit_core
@@ -7107,6 +7106,8 @@ end ElectedNamedTranspose
 #print axioms nominalPacket_historical_jets
 #print axioms nominalPacketDerivative_original
 #print axioms MaterialKernelPatch.RawSignedProgram.nominal_core_installed
+#print axioms MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+#print axioms FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
 #print axioms nominalUnitChartCore_compact
 #print axioms FiniteGaussianChartRooms.nominal_unit_sampling_fields
 #print axioms nominalPacket_on_closed_representative
@@ -7144,6 +7145,7 @@ end ElectedNamedTranspose
 #print axioms compact_full_metric_and_mean_jets_on_paid_tube
 #print axioms compact_full_metric_and_mean_jets_all
 #print axioms FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
+#print axioms FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
 #print axioms original_terminal_mean_reader_jets_at
 #print axioms original_terminal_spatial_position_at
 #print axioms compact_full_metric_row_jets

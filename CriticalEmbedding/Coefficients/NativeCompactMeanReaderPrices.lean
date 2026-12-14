@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+import Mathlib.Analysis.Normed.Module.DoubleDual
 
 /-! Finite-order estimates for the weighted right inverse and both linear
 readers on a fixed compact family of surjective rows. -/
@@ -11,6 +12,22 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function CriticalEmbedding.Phase1 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Coefficients.Continuation
 open scoped Classical ContDiff Topology
+
+/-- Reading an operator against every continuous linear demand preserves
+its operator norm, also when either of its spaces is zero. -/
+private def fullDemandPullbackIsometry (X S : Type*)
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    (X →L[ℝ] S) →ₗᵢ[ℝ] (StrongDual ℝ S →L[ℝ] StrongDual ℝ X) := by
+  let e := NormedSpace.inclusionInDoubleDualLi (E := S) ℝ
+  refine { (ContinuousLinearMap.compL ℝ X S ℝ).flip.toLinearMap with norm_map' := ?_ }
+  intro T
+  change ‖(ContinuousLinearMap.compL ℝ X S ℝ).flip T‖ = ‖T‖
+  have same : (ContinuousLinearMap.compL ℝ X S ℝ).flip T =
+      (e.toContinuousLinearMap.comp T).flip := by
+    ext demand x
+    rfl
+  rw [same, ContinuousLinearMap.opNorm_flip, e.norm_toContinuousLinearMap_comp]
 
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
@@ -51,8 +68,9 @@ def FullMeanReaderJetPrice (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (order :
     ‖demand.comp (metricKernelProjection metric F)‖≤price*‖demand‖) ∧
   ∀ k≤order,‖iteratedFDeriv ℝ k (completeMeanReaders metric : (S₁→L[ℝ] N₁)→_) F‖≤price
 
-/-- Price the entire compact set of rows at the requested order. The open
-surjective locus supplies the derivatives even at the boundary of the set. -/
+/-- Price the complete readers on the fixed compact set at the requested
+order. Their dual pullbacks recover the inverse and projection jets at the
+same price. The open surjective locus supplies the boundary derivatives. -/
 theorem compact_full_row_reader_bounds
     (tube : Set (S₁ →L[ℝ] N₁)) (kt : IsCompact tube)
     (ontoTube : ∀ F ∈ tube, Surjective F)
@@ -76,26 +94,33 @@ theorem compact_full_row_reader_bounds
       (fun _ _ => positive) (fun _ h => h)
   let readers := completeMeanReaders (N₁:=N₁) metric
   have sm : ContDiffOn ℝ ∞ readers U := completeMeanReaders_smooth (N₁:=N₁) metric positive
-  let joint := fun F : A => (R F,(proj F,readers F))
-  have sj : ContDiffOn ℝ ∞ joint U := smooth.prodMk (sp.prodMk sm)
-  obtain ⟨price,hprice,jets⟩ := compactChartFiniteOrders (I := Unit) (E := A) order (fun _ => joint)
+  let pullRow := fullDemandPullbackIsometry N₁ S₁
+  let pullKernel := fullDemandPullbackIsometry S₁ S₁
+  obtain ⟨price,hprice,jets⟩ := compactChartFiniteOrders (I := Unit) (E := A) order (fun _ => readers)
     (fun _ => tube) (fun _ => U) (fun _ => kt) (fun _ => opened) (fun _ => sub)
-    (fun _ => sj.of_le (by simp))
+    (fun _ => sm.of_le (by simp))
   refine ⟨price,hprice,?_⟩
   intro F member
   have nh := opened.mem_nhds (sub member)
   have dr := smooth.contDiffAt nh
   have dp := sp.contDiffAt nh
-  have dm := sm.contDiffAt nh
+  have drow : ContDiffAt ℝ ∞ (pullRow ∘ R) F :=
+    (pullRow.contDiff.comp_contDiffOn smooth).contDiffAt nh
+  have dkernel : ContDiffAt ℝ ∞ (pullKernel ∘ proj) F :=
+    (pullKernel.contDiff.comp_contDiffOn sp).contDiffAt nh
   have parts (k : ℕ) (hk : k ≤ order) :
       ‖iteratedFDeriv ℝ k R F‖ ≤ price ∧
         ‖iteratedFDeriv ℝ k proj F‖ ≤ price ∧
         ‖iteratedFDeriv ℝ k readers F‖ ≤ price := by
-    have bound : ‖iteratedFDeriv ℝ k (fun T : A => (R T,(proj T,readers T))) F‖ ≤ price :=
+    have bound : ‖iteratedFDeriv ℝ k
+        (fun T : A => ((pullRow ∘ R) T,(pullKernel ∘ proj) T)) F‖ ≤ price :=
       jets () k hk F member
-    rw [iteratedFDeriv_prodMk dr (dp.prodMk dm) (by simp : (k:ℕ∞ω)≤∞),
-      iteratedFDeriv_prodMk dp dm (by simp : (k:ℕ∞ω)≤∞)] at bound
-    simpa only [ContinuousMultilinearMap.opNorm_prod,max_le_iff] using bound
+    rw [iteratedFDeriv_prodMk drow dkernel (by simp : (k:ℕ∞ω)≤∞),
+      ContinuousMultilinearMap.opNorm_prod,
+      pullRow.norm_iteratedFDeriv_comp_left dr (by simp : (k:ℕ∞ω)≤∞),
+      pullKernel.norm_iteratedFDeriv_comp_left dp (by simp : (k:ℕ∞ω)≤∞),
+      max_le_iff] at bound
+    exact ⟨bound.1,bound.2,jets () k hk F member⟩
   constructor
   · exact fun k hk => (parts k hk).1
   · have pn : ‖proj F‖≤price := by
