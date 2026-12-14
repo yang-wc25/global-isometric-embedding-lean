@@ -52,7 +52,7 @@ theorem history_retained_pencil {J : Type*} [Fintype J] [DecidableEq J]
     have cost := bounds (idx j) (by rw [support]; exact Finset.mem_map.mpr ⟨j,hj,rfl⟩)
     unfold coeff
     rw [aligned fast,aligned j]
-    rw [signed] at cost
+    rw [← signed j]
     exact cost
   · have equality := history_retained_frequency family slot scale same m
       (wave family fast) (frozen (idx i))
