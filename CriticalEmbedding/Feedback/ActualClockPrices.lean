@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.BandClock
 import CriticalEmbedding.Feedback.ActualDensityTests
 
 noncomputable section
@@ -54,7 +55,6 @@ local notation "X" => CriticalEmbedding.E n
 local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
 
-
 local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
 local notation "Letter" => (ℕ⊕ℕ)
 
@@ -77,51 +77,6 @@ variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
     (R : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
       (laws (owner x)) (body (owner x)) r x)
     (E₀ : ReachedGaussianPartition R)
-
-section RegisteredClockBase
-set_option maxHeartbeats 22000000
-abbrev RegisteredClockPair (r : ℕ) :=
-  (CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E (criticalDim r)) ×
-  (CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E (criticalDim r))
-
-/-- Ordered, before the symmetric stress read. -/
-def registeredClockForm (a b : RegisteredClockPair n) : ChartForm X :=
-  (1/2 : ℝ) • (CriticalEmbedding.NewBatch09.orderedGram a.1 b.1 +
-    CriticalEmbedding.NewBatch09.orderedGram a.2 b.2)
-
-/-- Demodulation acts on the full velocity. This identity does not
-differentiate a clock, even if the chosen clock depends on position. -/
-theorem registered_clock_real_gram {W : QuarticWeight n M} (T : WeightCarrierTable W)
-    (ob : OpenPartialHomeomorph M X) (z : X) (l : Fin W.count) :
-    let a := fullIntegerVelocityOperators T ob z (some l)
-    chartTensorField ob (physicalHermitianMeanTensor (W.realField l) (W.imagField l)).val z =
-      registeredClockForm a a := by
-  intro a
-  let c := (T.phase l z)⁻¹
-  have unit : c.re*c.re + c.im*c.im = 1 := by
-    have norm : ‖c‖ = 1 := by
-      dsimp only [c]
-      rw [norm_inv,T.unit,inv_one]
-    rw [← Complex.normSq_apply,Complex.normSq_eq_norm_sq,norm,one_pow]
-  have rotate (x y s t : Y) :
-      (1/2 : ℝ)*(inner ℝ x s + inner ℝ y t) =
-        (1/2 : ℝ)*(inner ℝ (c.re • x - c.im • y) (c.re • s - c.im • t) +
-          inner ℝ ((-c.im) • x - c.re • y) ((-c.im) • s - c.re • t)) := by
-    simp only [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right]
-    linear_combination -((inner ℝ x s + inner ℝ y t)/2) * unit
-  apply ContinuousLinearMap.ext
-  intro u
-  apply ContinuousLinearMap.ext
-  intro v
-  exact rotate (weightChartVelocity ob (W.realField l) z u)
-    (weightChartVelocity ob (W.imagField l) z u)
-    (weightChartVelocity ob (W.realField l) z v)
-    (weightChartVelocity ob (W.imagField l) z v)
-
-#print axioms registered_clock_real_gram
-
-
-end RegisteredClockBase
 
 section RegisteredShiftClocks
 
@@ -196,26 +151,6 @@ theorem registered_clock_energy_iff {I : Type*} [Fintype I]
   constructor <;> intro h <;> linarith
 
 #print axioms registered_clock_energy_iff
-
-/-- Both real operators are measured on the receiving window. -/
-abbrev RegisteredClockJet (m : ℕ) (δ : Pos) (O : Set X) (A : X → RegisteredClockPair n)
-    (K : ℝ) : Prop :=
-  ForcingJet m δ O O (fun y => (A y).1) K ∧ ForcingJet m δ O O (fun y => (A y).2) K
-
-theorem registered_clock_form_jet (m : ℕ) (δ : Pos) (O : Set X) (op : IsOpen O)
-    (A B : X → RegisteredClockPair n) (K J : ℝ)
-    (a : RegisteredClockJet m δ O A K) (b : RegisteredClockJet m δ O B J) :
-    ForcingJet m δ O O (fun y => registeredClockForm (A y) (B y)) (2^m*K*J) := by
-  let gram := CriticalEmbedding.NewBatch09.orderedGram («X»:=X) («H»:=Y)
-  have one : ‖gram‖ ≤ 1 := CriticalEmbedding.NewBatch09.norm_orderedGram_le_one
-  have h := ForcingJet.scale op Subset.rfl (1/2 : ℝ) (ForcingJet.add op Subset.rfl
-    (ForcingJet.bilinear op Subset.rfl gram one a.1 b.1)
-    (ForcingJet.bilinear op Subset.rfl gram one a.2 b.2))
-  rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2),
-    show (1/2:ℝ)*(2^m*K*J+2^m*K*J) = 2^m*K*J by ring] at h
-  exact h
-
-#print axioms registered_clock_form_jet
 
 /-- The read is priced once after summation. The second factor is
 a signed velocity difference and need not be bounded by a triangle

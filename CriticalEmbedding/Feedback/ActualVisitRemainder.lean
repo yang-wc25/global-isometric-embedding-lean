@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
 import CriticalEmbedding.Feedback.ActualHermiteSymbols
 noncomputable section
@@ -498,66 +499,6 @@ theorem registered_pack_fiber {D : Type*} [Fintype D]
   exact ⟨same,fun x hx => (same.eventuallyEq_of_mem hx).fderiv_eq⟩
 
 #print axioms registered_pack_fiber
-
-def registeredPackSize (P : RegisteredClockPair n) : ℝ := max ‖P.1‖ ‖P.2‖
-
-private theorem registered_pack_product {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    (a b : X →L[ℝ] V) :
-    ‖CriticalEmbedding.NewBatch09.orderedGram a b‖ ≤ ‖a‖*‖b‖ :=
-  ((CriticalEmbedding.NewBatch09.orderedGram (X:=X) (H:=V)).le_opNorm₂ a b).trans
-    (mul_le_mul_of_nonneg_right (mul_le_of_le_one_left (norm_nonneg a)
-      CriticalEmbedding.NewBatch09.norm_orderedGram_le_one) (norm_nonneg b))
-
-private theorem registered_pack_clock (P Q : RegisteredClockPair n) :
-    ‖registeredClockForm P Q‖ ≤ registeredPackSize P * registeredPackSize Q := by
-  have pp := mul_le_mul (le_max_left ‖P.1‖ ‖P.2‖) (le_max_left ‖Q.1‖ ‖Q.2‖)
-    (norm_nonneg Q.1) ((norm_nonneg P.1).trans (le_max_left _ _))
-  have qq := mul_le_mul (le_max_right ‖P.1‖ ‖P.2‖) (le_max_right ‖Q.1‖ ‖Q.2‖)
-    (norm_nonneg Q.2) ((norm_nonneg P.2).trans (le_max_right _ _))
-  unfold registeredClockForm registeredPackSize
-  rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ) < 1/2)]
-  exact (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add
-    ((registered_pack_product P.1 Q.1).trans pp) ((registered_pack_product P.2 Q.2).trans qq)))
-    (by norm_num : (0:ℝ) ≤ 1/2)).trans_eq (by ring)
-
-/-- Both mixed products and the quadratic remainder of one actual field. -/
-def registeredPackDrift (P T : RegisteredClockPair n) : ChartForm X :=
-  registeredClockForm P T + registeredClockForm T P + registeredClockForm T T
-
-private theorem registered_pack_square (P T : RegisteredClockPair n) :
-    registeredClockForm (P+T) (P+T) = registeredClockForm P P + registeredPackDrift P T := by
-  simp only [registeredPackDrift,registeredClockForm,show (P+T).1 = P.1 + T.1 by rfl,
-    show (P+T).2 = P.2 + T.2 by rfl,map_add,ContinuousLinearMap.add_apply]
-  module
-
-/-- A common tail is charged against the difference of the principal
-velocities. A common principal pair is charged against the tail difference. -/
-def registeredPackDriftPrice (P Q T S : RegisteredClockPair n) : ℝ :=
-  2*registeredPackSize (P-Q)*registeredPackSize T +
-    (2*registeredPackSize Q + registeredPackSize T + registeredPackSize S)*registeredPackSize (T-S)
-
-theorem registered_pack_drift_price (P Q T S : RegisteredClockPair n) :
-    ‖registeredPackDrift P T - registeredPackDrift Q S‖ ≤ registeredPackDriftPrice P Q T S := by
-  have split : registeredPackDrift P T - registeredPackDrift Q S =
-      (registeredClockForm (P-Q) T + registeredClockForm Q (T-S)) +
-      (registeredClockForm T (P-Q) + registeredClockForm (T-S) Q) +
-      (registeredClockForm (T-S) T + registeredClockForm S (T-S)) := by
-    simp only [registeredPackDrift,registeredClockForm,
-      show (P-Q).1 = P.1 - Q.1 by rfl,show (P-Q).2 = P.2 - Q.2 by rfl,
-      show (T-S).1 = T.1 - S.1 by rfl,show (T-S).2 = T.2 - S.2 by rfl,
-      map_sub,ContinuousLinearMap.sub_apply]
-    module
-  rw [split]
-  have pair (a b c d : RegisteredClockPair n) :=
-    (norm_add_le (registeredClockForm a b) (registeredClockForm c d)).trans
-      (add_le_add (registered_pack_clock a b) (registered_pack_clock c d))
-  refine ((norm_add_le _ _).trans (add_le_add
-    ((norm_add_le _ _).trans (add_le_add (pair (P-Q) T Q (T-S)) (pair T (P-Q) (T-S) Q)))
-    (pair (T-S) T S (T-S)))).trans_eq ?_
-  unfold registeredPackDriftPrice
-  ring
-
-#print axioms registered_pack_drift_price
 
 /-- The scalar part of the Gram difference after rotation. -/
 def registeredPackMain (a b ω : StrongDual ℝ X) (d mass lag : ℝ) : ChartForm X :=
@@ -1231,7 +1172,6 @@ def ReachedGaussianPartition.RegisteredVisitData [DecidableEq L]
       V 0 si (-cr) x = α • (fast t (-r) x - slope t (-r) x) ∧
       realOld - amp • u = amp • (α • realGap + (α-1) • U (ob.symm x)) - R₁ x ∧
       imagOld - amp • v = amp • (α • imagGap + (α-1) • H (ob.symm x)) - R₂ x
-
 
 def ReachedGaussianPartition.RegisteredVisitSymbol [DecidableEq L]
     (order p : ℕ) (scalar : ℝ) (step : Pos)
