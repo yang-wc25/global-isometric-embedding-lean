@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeAmbientGaussianPrices
 import CriticalEmbedding.Coefficients.NativeAmbientReaderRooms
 import CriticalEmbedding.Coefficients.NativePolarReaderPrice
 import CriticalEmbedding.Coefficients.NativeAmbientPullbackJets
@@ -142,69 +143,6 @@ open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch
 
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-
-section GaussianPatchProofs
-variable {«D» raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
-  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
-variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-
-local notation "Paid" => Fin («D».beforePulse+1) → ℝ
-local notation "Obs" => (Paid × Amb)
-local notation "MarkAt" p:arg x:arg => (x,Prod.snd (P.rawRead (p,x)))
-local notation "AtCompression" p:arg x:arg hx:arg imm:arg =>
-  P.cubicCompression b p (MarkAt p x) (P.within_support (materialRawDecode (n := n) p,x) hx) imm
-local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
-local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
-
-section Program
-variable {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
-  {a : CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))} {ha : (q,a) ∈ P.rawSource}
-  {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
-  {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)}
-  {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker}
-  {sign : ℝ} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)}
-  {pivot : CubicWitnessPivot (CriticalEmbedding.E n →L[ℝ] ℝ) ℝ}
-  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2)))
-    (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm) onto τ sign plane
-    (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot
-    (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
-  (prog : P.RawSignedProgram b q a ha imm F)
-  {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-  (basis : (x : CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f (μ x).1.1)
-
-local notation "Gamma" => Fin (n/(17*96))
-local notation "Z" => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker (AtCompression q a ha imm)))
-local notation "Index" => Gamma×Fin 2
-variable {b P}
-
-/-- One core supplies the original four lower bounds, the complete
-Gaussian tensor jets, and the full physical coefficient jets together. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
-    (coords : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (order : ℕ) (K : Set Z) (compact : IsCompact K) (sub : K⊆prog.region) :
-    ∃ κ price : ℝ,0<κ ∧ 0<price ∧
-      (∀ w∈K,∃ hx : w.1∈P.rawSource,prog.floorAt w hx κ) ∧
-      prog.gaussianJetBounds names basis coords order K price ∧
-      ∀ i : Index,∀ j≤order,∀ w∈K,
-        ‖iteratedFDeriv ℝ j (fun z => prog.ambientReaders names basis z i) w‖≤price := by
-  obtain ⟨κ,A,hκ,hA,low,products⟩ := prog.compact_gaussian_prices_and_floors names basis coords
-    width spray hf hflag hsite hinner hsol gonto order K compact sub
-  obtain ⟨B,hB,coefficients⟩ := prog.compact_ambient_coefficient_jets names basis href width spray
-    hf hflag hsite hinner hsol gonto order K compact sub
-  refine ⟨κ,max A B,hκ,hA.trans_le (le_max_left _ _),low,?_,?_⟩
-  · exact ⟨fun i j hj w hw => (products.1 i j hj w hw).trans (le_max_left _ _),
-      fun j hj w hw => (products.2 j hj w hw).trans (le_max_left _ _)⟩
-  · exact fun i j hj w hw => (coefficients i j hj w hw).trans (le_max_right _ _)
-
-end Program
-end GaussianPatchProofs
-
 
 section BufferedPrice
 
@@ -380,6 +318,5 @@ end OriginalHistory
 #print axioms PaidGaussianRoom.with_original_reader_bound
 #print axioms FiniteGaussianRooms.with_original_reader_bound
 #print axioms BufferedGaussianProgram.with_original_reader_bound
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
