@@ -3,6 +3,7 @@ import CriticalEmbedding.Coefficients.NativeFrozenMaterialRows
 import CriticalEmbedding.Coefficients.NativeComparisonPrices
 import CriticalEmbedding.Coefficients.NativeSpatialOperatorPrice
 import CriticalEmbedding.Coefficients.NativeCompactKernelRecovery
+import CriticalEmbedding.Coefficients.NativeCompactMeanReaderPrices
 import CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice
 import CriticalEmbedding.Coefficients.NativeReachedPacketObservation
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
@@ -2838,20 +2839,6 @@ section UnitKernelTransport
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
 
-/-- The two linear operators that act on an arbitrary full stress demand.
-The first gives the actual row coefficient. The second restricts the same
-demand to the weighted kernel projection. -/
-def completeMeanReaders (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (F : S₁→L[ℝ] N₁) :
-    (StrongDual ℝ S₁→L[ℝ] StrongDual ℝ N₁) × (StrongDual ℝ S₁→L[ℝ] StrongDual ℝ S₁) :=
-  ((ContinuousLinearMap.compL ℝ N₁ S₁ ℝ).flip (metricRowRightInverse metric F),
-   (ContinuousLinearMap.compL ℝ S₁ S₁ ℝ).flip (metricKernelProjection metric F))
-
-theorem completeMeanReaders_apply (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
-    (F : S₁→L[ℝ] N₁) (demand : StrongDual ℝ S₁) :
-    (completeMeanReaders metric F).1 demand=metricRowCoefficient metric F demand ∧
-    (completeMeanReaders metric F).2 demand=demand.comp (metricKernelProjection metric F) :=
-  ⟨rfl,rfl⟩
-
 /-- The unscaled coefficient and the residual demand on the kernel add to
 the original full demand on each stress, including those outside the kernel. -/
 theorem completeMeanReaders_decompose (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
@@ -3289,105 +3276,6 @@ theorem fullDemandParts_smoothOn {X : Type*} [NormedAddCommGroup X] [NormedSpace
     contDiffOn_metricKernelProjection (fun _ : X => metric) row contDiffOn_const sr (fun _ _ => positive) onto
   exact ⟨(sd.clm_comp inv).clm_comp sr,sd.clm_comp proj⟩
 
-private theorem completeMeanReaders_smooth (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
-    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) :
-    ContDiffOn ℝ ∞ (completeMeanReaders metric) {F : S₁→L[ℝ] N₁ | Surjective F} := by
-  let U : Set (S₁→L[ℝ] N₁) := {F | Surjective F}
-  have first : ContDiffOn ℝ ∞ (metricRowRightInverse metric : (S₁→L[ℝ] N₁)→N₁→L[ℝ] S₁) U :=
-    fun F h => (metricRowRightInverse_smooth metric positive F h).contDiffWithinAt
-  have second : ContDiffOn ℝ ∞ (metricKernelProjection metric : (S₁→L[ℝ] N₁)→S₁→L[ℝ] S₁) U :=
-    contDiffOn_metricKernelProjection (fun _ : S₁→L[ℝ] N₁ => metric) id
-      contDiffOn_const contDiff_id.contDiffOn (fun _ _ => positive) (fun _ h => h)
-  exact (((ContinuousLinearMap.compL ℝ N₁ S₁ ℝ).flip.contDiff.comp_contDiffOn first).prodMk
-    ((ContinuousLinearMap.compL ℝ S₁ S₁ ℝ).flip.contDiff.comp_contDiffOn second))
-
-/-- A uniform operator price for the two readers automatically applies to
-every later demand by multiplication by its norm. -/
-def FullMeanReaderJetPrice (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (order : ℕ) (price : ℝ)
-    (F : S₁→L[ℝ] N₁) : Prop :=
-  ‖metricKernelProjection metric F‖≤price ∧
-  (∀ k≤order,‖iteratedFDeriv ℝ k (metricKernelProjection metric : (S₁→L[ℝ] N₁)→S₁→L[ℝ] S₁) F‖≤price) ∧
-  (∀ demand : StrongDual ℝ S₁,‖metricRowCoefficient metric F demand‖≤price*‖demand‖ ∧
-    ‖demand.comp (metricKernelProjection metric F)‖≤price*‖demand‖) ∧
-  ∀ k≤order,‖iteratedFDeriv ℝ k (completeMeanReaders metric : (S₁→L[ℝ] N₁)→_) F‖≤price
-
-/-- A closed tube about a compact family of full rows lies entirely in the
-surjective locus. On the entire tube the weighted right inverse has one price
-through any fixed order, including in directions transverse to the family. -/
-theorem compact_full_metric_and_mean_jets (K : Set (S₁→L[ℝ] N₁)) (compact : IsCompact K)
-    (onto : ∀ C∈K,Surjective C) (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
-    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (order : ℕ) (early : ℝ) (hearly : 0<early) :
-    ∃ δ₁>0,δ₁≤early ∧ ∃ price>0,∀ C∈K,∀ F : S₁→L[ℝ] N₁,‖F-C‖≤δ₁ →
-      FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F := by
-  classical
-  let A := S₁→L[ℝ] N₁
-  let U : Set A := {F | Surjective F}
-  have opened : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
-  obtain ⟨d,hd,«near»⟩ := compact_full_row_rank_radius K compact onto
-  let δ₁ := min d early
-  have hδ : 0<δ₁ := lt_min hd hearly
-  let tube : Set A := (fun z : A×A => z.1+z.2) '' (K ×ˢ Metric.closedBall (0:A) δ₁)
-  have kt : IsCompact tube :=
-    (compact.prod (isCompact_closedBall (0:A) δ₁)).image (continuous_fst.add continuous_snd)
-  have sub : tube⊆U := by
-    rintro F ⟨⟨C,P⟩,⟨hC,hP⟩,rfl⟩
-    apply «near» C hC (C+P)
-    rw [show C+P-C=P by abel]
-    exact (show ‖P‖≤δ₁ by simpa only [Metric.mem_closedBall,dist_zero_right] using hP).trans (min_le_left _ _)
-  let R : A→N₁→L[ℝ] S₁ := metricRowRightInverse metric
-  have smooth : ContDiffOn ℝ ∞ R U := fun F hF =>
-    (metricRowRightInverse_smooth metric positive F hF).contDiffWithinAt
-  obtain ⟨price,hprice,bnd⟩ := compactChartFiniteOrders order (fun _ : Unit => R)
-    (fun _ => tube) (fun _ => U) (fun _ => kt) (fun _ => opened) (fun _ => sub)
-    (fun _ => smooth.of_le (by simp))
-  obtain ⟨mean,hmean,mb⟩ := compactChartFiniteOrders order (fun _ : Unit => completeMeanReaders (N₁:=N₁) metric) (fun _ => tube) (fun _ => U) (fun _ => kt) (fun _ => opened) (fun _ => sub)
-    (fun _ => (completeMeanReaders_smooth (N₁:=N₁) metric positive).of_le (by simp))
-  let proj : A→S₁→L[ℝ] S₁ := metricKernelProjection metric
-  have sp : ContDiffOn ℝ ∞ proj U :=
-    contDiffOn_metricKernelProjection (fun _ : A => metric) id contDiffOn_const contDiff_id.contDiffOn
-      (fun _ _ => positive) (fun _ h => h)
-  obtain ⟨p,hp,pb⟩ := compactChartFiniteOrders order (fun _ : Unit => proj)
-    (fun _ => tube) (fun _ => U) (fun _ => kt) (fun _ => opened) (fun _ => sub)
-    (fun _ => sp.of_le (by simp))
-  let total := max price (max mean p)
-  have br : price≤total := le_max_left _ _
-  have bm : mean≤total := (le_max_left _ _).trans (le_max_right _ _)
-  have bp : p≤total := (le_max_right _ _).trans (le_max_right _ _)
-  refine ⟨δ₁,hδ,min_le_right _ _,total,hprice.trans_le br,?_⟩
-  intro C hC F close
-  have member : F∈tube := by
-    refine ⟨(C,F-C),⟨hC,?_⟩,?_⟩
-    · simpa only [Metric.mem_closedBall,dist_zero_right] using close
-    · change C+(F-C)=F
-      abel
-  have surj : Surjective F := sub member
-  constructor
-  · refine ⟨surj,metricRowRightInverse_rightInverse metric positive F surj,?_,?_⟩
-    · have b₀ : ‖R F‖≤price := by
-        simpa only [norm_iteratedFDeriv_zero] using bnd () 0 (Nat.zero_le _) F member
-      exact b₀.trans br
-    · intro k hk
-      exact (bnd () k hk F member).trans br
-  · have pn : ‖proj F‖≤p := by
-      simpa only [norm_iteratedFDeriv_zero] using pb () 0 (Nat.zero_le _) F member
-    refine ⟨pn.trans bp,fun k hk => (pb () k hk F member).trans bp,?_,?_⟩
-    · have b₀ : ‖completeMeanReaders metric F‖≤mean := by
-        simpa only [norm_iteratedFDeriv_zero] using mb () 0 (Nat.zero_le _) F member
-      intro demand
-      obtain ⟨coef,res⟩ := completeMeanReaders_apply metric F demand
-      rw [←coef,←res]
-      change max ‖(completeMeanReaders metric F).1‖ ‖(completeMeanReaders metric F).2‖≤mean at b₀
-      have first : ‖(completeMeanReaders metric F).1‖≤total :=
-        (le_max_left _ _).trans (b₀.trans bm)
-      have second : ‖(completeMeanReaders metric F).2‖≤total :=
-        (le_max_right _ _).trans (b₀.trans bm)
-      exact ⟨((completeMeanReaders metric F).1.le_opNorm demand).trans
-        (mul_le_mul_of_nonneg_right first (norm_nonneg _)),
-        ((completeMeanReaders metric F).2.le_opNorm demand).trans
-        (mul_le_mul_of_nonneg_right second (norm_nonneg _))⟩
-    · intro k hk
-      exact (mb () k hk F member).trans bm
-
 /-- The entire previously purchased closed row tube keeps all subsequent finite-order prices. -/
 theorem compact_full_metric_and_mean_jets_on_paid_tube
     (K : Set (S₁ →L[ℝ] N₁)) (compact : IsCompact K) (δ : ℝ) (_hδ : 0 < δ)
@@ -3405,8 +3293,7 @@ theorem compact_full_metric_and_mean_jets_on_paid_tube
     rw [show C+P-C=P by abel]
     simpa only [Metric.mem_closedBall, dist_zero_right] using hP
   intro m
-  obtain ⟨η,hη,_,price,hprice,pays⟩ :=
-    compact_full_metric_and_mean_jets tube kt ontoTube metric positive m 1 zero_lt_one
+  obtain ⟨price,hprice,pays⟩ := compact_full_row_reader_bounds tube kt ontoTube metric positive m
   refine ⟨price,hprice,?_⟩
   intro C hC F close
   have member : F ∈ tube := by
@@ -3414,7 +3301,40 @@ theorem compact_full_metric_and_mean_jets_on_paid_tube
     · simpa only [Metric.mem_closedBall,dist_zero_right] using close
     · change C+(F-C)=F
       abel
-  exact pays F member F (by simpa only [sub_self,norm_zero] using hη.le)
+  obtain ⟨jets,readers⟩ := pays F member
+  have full := ontoTube F member
+  refine ⟨⟨full,metricRowRightInverse_rightInverse metric positive F full,?_,jets⟩,readers⟩
+  simpa only [norm_iteratedFDeriv_zero] using jets 0 (Nat.zero_le _)
+
+/-- Fix the closed full-row tube before the positive metric and every later
+finite derivative order. All prices apply to that same tube. -/
+theorem compact_full_metric_and_mean_jets_all
+    (K : Set (S₁→L[ℝ] N₁)) (compact : IsCompact K) (onto : ∀ C∈K,Surjective C)
+    (early : ℝ) (hearly : 0<early) :
+    ∃ δ₁>0,δ₁≤early ∧ ∀ (metric : S₁≃L[ℝ] StrongDual ℝ S₁),
+      (∀ Q:S₁,Q≠0→0<metric Q Q) → ∀ order : ℕ,∃ price>0,
+        ∀ C∈K,∀ F : S₁→L[ℝ] N₁,‖F-C‖≤δ₁ →
+          FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F := by
+  obtain ⟨d,hd,fullNear⟩ := compact_full_row_rank_radius K compact onto
+  let δ₁ := min d early
+  have hδ : 0<δ₁ := lt_min hd hearly
+  have common : ∀ C∈K,∀ F : S₁→L[ℝ] N₁,‖F-C‖≤δ₁ → Surjective F := by
+    intro C hC F close
+    exact fullNear C hC F (close.trans (min_le_left _ _))
+  refine ⟨δ₁,hδ,min_le_right _ _,?_⟩
+  intro metric positive
+  exact compact_full_metric_and_mean_jets_on_paid_tube K compact δ₁ hδ common metric positive
+
+/-- A closed tube about a compact family of full rows lies entirely in the
+surjective locus. On the entire tube the weighted right inverse has one price
+through any fixed order, including in directions transverse to the family. -/
+theorem compact_full_metric_and_mean_jets (K : Set (S₁→L[ℝ] N₁)) (compact : IsCompact K)
+    (onto : ∀ C∈K,Surjective C) (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (order : ℕ) (early : ℝ) (hearly : 0<early) :
+    ∃ δ₁>0,δ₁≤early ∧ ∃ price>0,∀ C∈K,∀ F : S₁→L[ℝ] N₁,‖F-C‖≤δ₁ →
+      FullMetricRowJetPrice metric order price F ∧ FullMeanReaderJetPrice metric order price F := by
+  obtain ⟨δ₁,hδ,cap,all⟩ := compact_full_metric_and_mean_jets_all K compact onto early hearly
+  exact ⟨δ₁,hδ,cap,all metric positive order⟩
 
 theorem compact_full_metric_row_jets (K : Set (S₁→L[ℝ] N₁)) (compact : IsCompact K)
     (onto : ∀ C∈K,Surjective C) (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
@@ -5730,16 +5650,10 @@ theorem FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
     intro A hA
     obtain ⟨i,hi⟩ := mem_iUnion.mp hA
     exact full i A hi
-  obtain ⟨radius,hradius,surj⟩:=compact_full_row_rank_radius K kc ko
-  let δ₁:=min radius early
-  have posδ:0<δ₁:=lt_min hradius earlyPos
-  have common:∀ C∈K,∀ F:Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C‖≤δ₁ → Surjective F:=by
-    intro C hC F close
-    exact surj C hC F (close.trans (min_le_left _ _))
-  refine ⟨δ₁,posδ,min_le_right _ _,?_⟩
+  obtain ⟨δ₁,posδ,cap,all⟩ := compact_full_metric_and_mean_jets_all K kc ko early earlyPos
+  refine ⟨δ₁,posδ,cap,?_⟩
   intro jetOrder
-  obtain ⟨price,hprice,paid⟩:=compact_full_metric_and_mean_jets_on_paid_tube K kc δ₁ posδ common
-    metric positive jetOrder
+  obtain ⟨price,hprice,paid⟩ := all metric positive jetOrder
   refine ⟨price,hprice,?_⟩
   intro i w hw x late frame nominal F close
   exact paid nominal (mem_iUnion.mpr ⟨i,contains i w hw late frame⟩) F close
@@ -7227,6 +7141,8 @@ end ElectedNamedTranspose
 #print axioms FullMeanReaderJetPrice.spatial_normal_position
 #print axioms FullMeanReaderJetPrice.weighted_normal_position
 #print axioms compact_full_metric_and_mean_jets
+#print axioms compact_full_metric_and_mean_jets_on_paid_tube
+#print axioms compact_full_metric_and_mean_jets_all
 #print axioms FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
 #print axioms original_terminal_mean_reader_jets_at
 #print axioms original_terminal_spatial_position_at
