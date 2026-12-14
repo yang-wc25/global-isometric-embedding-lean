@@ -242,6 +242,80 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
     vector (covector (appointed x)) i k).trans
       (congrArg (fun frame => covector frame k (vector i)) appointedAt)
 
+/-- A covector column acts on its position column before any chart
+or signed program is specified. -/
+private theorem contract_terminal_columns {h : ℕ} {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (coords : Basis (Fin n) ℝ Model) (jet : Model →L[ℝ] H →L[ℝ] CriticalEmbedding.E h)
+    (e : Fin h → ℝ) (V : Fin 96 → Model) (U : Fin 96 → H)
+    (X Y : Matrix (Fin n) (Fin 96) ℝ) (i k : Fin 96)
+    (pos : ∀ a l,X a l=coords.coord a (V l))
+    (dual : ∀ a l,Y a l=∑ b,e b*(jet (coords a) (U l)) b) :
+    (X.transpose * Y) i k=chartOutputCovector e (jet (V i) (U k)) := by
+  let row : Fin 96 → Module.Dual ℝ Model := fun l =>
+    (chartOutputCovector e).toLinearMap.comp (jet.flip (U l)).toLinearMap
+  have Xeq : X=positionColumns coords V := Matrix.ext pos
+  have Yeq : Y=covectorColumns coords row := by
+    apply Matrix.ext
+    intro a l
+    exact (dual a l).trans (chartOutputCovector_apply e (jet (coords a) (U l))).symm
+  exact (congrArg₂ (fun A B : Matrix (Fin n) (Fin 96) ℝ => (A.transpose*B) i k) Xeq Yeq).trans
+    (position_covector_matrix coords V row i k)
+
+private theorem terminal_cotangent_pull {x c : M} (chart : x∈(extChartAt IM c).source)
+    (u : StrongDual ℝ (TangentSpace IM x)) :
+    ((originalChartCotangentEquiv chart) u).comp
+      (chart_tangent_equiv chart).choose.toContinuousLinearMap=u :=
+  ContinuousLinearMap.ext fun v => congrArg u ((chart_tangent_equiv chart).choose.symm_apply_apply v)
+
+/-- The transpose and the high table use the same arbitrary physical
+packet. Only the two actual right-kernel equations and their coefficients
+are used here. -/
+private theorem terminal_packet_transpose {x c : M} (chart : x∈(extChartAt IM c).source)
+    {h : ℕ} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (j : H≃ₗ[ℝ] SymmetricSquare Model) (metric : H≃L[ℝ] StrongDual ℝ H)
+    (positive : ∀ Q : H,Q≠0 → 0<metric Q Q) (coords : Basis (Fin n) ℝ Model)
+    (jet : Model→L[ℝ] H→L[ℝ] CriticalEmbedding.E h)
+    (packet : Old x →L[ℝ] (Fin h → ℝ)) (cot : Cov ≃ₗ[ℝ] StrongDual ℝ (TangentSpace IM x))
+    (Q : Fin 96 → Old x) (angle : Cov) (rights : Fin 2 → Cov) (e : Fin 2 → Fin h → ℝ)
+    (ontoShape : Surjective (chartNamedShape j chart packet.toLinearMap)) :
+    let change := cot.trans (originalChartCotangentEquiv chart)
+    let shape := chartNamedShape j chart packet.toLinearMap
+    let t := fun k => namedOriginalJetTable j chart coords jet (change (rights k)) Q (e k)
+    let left := fun i => originalChartTensorEquiv j chart (Q i)
+    let tab := fun k => fullShapeJetTableFor j metric coords (shape,jet) (change angle) (change (rights k)) left
+    (∀ k, mixedStressPencil j shape (change angle) (change (rights k)) = 0 ∧
+      metricRowCoefficient metric shape (mixedStressCovector j (change angle) (change (rights k))) =
+        chartOutputCovector (e k)) →
+    (∀ k,namedMixedStressRow j metric shape (change angle) (change (rights k))=e k) ∧
+    (∀ k (f₁ : Fin h→ℝ),
+      (∀ A : Old x,∑ l,f₁ l*(packet A) l=originalPolarRow x (cot angle) (cot (rights k)) A) ↔
+        f₁=e k) ∧
+    pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) =
+      cubicStructuredReading (fun ν σ => (t ν).1.transpose*(t σ).2) := by
+  intro change shape t left tab reads
+  have names_eq (k : Fin 2) :
+      namedMixedStressRow j metric shape (change angle) (change (rights k))=e k := by
+    funext l
+    exact (congrArg (fun row : StrongDual ℝ (CriticalEmbedding.E h) =>
+      row ((EuclideanSpace.basisFun (Fin h) ℝ) l)) (reads k).2).trans
+        (chartOutputCovector_coordinates (e k) l)
+  have back (u : Cov) : (change u).comp (chart_tangent_equiv chart).choose.toContinuousLinearMap=cot u :=
+    terminal_cotangent_pull chart (cot u)
+  have on_original (A : Old x) (i : Fin h) :
+      shape (originalChartTensorEquiv j chart A) i=packet A i :=
+    chartNamedShape_apply j chart packet.toLinearMap A i
+  have table (k : Fin 2) : tab k=t k := by
+    have same := fullShapeJetTableFor_named j chart metric coords shape jet (change angle) (change (rights k)) Q
+    exact same.trans (congrArg (namedOriginalJetTable j chart coords jet (change (rights k)) Q) (names_eq k))
+  refine ⟨names_eq,?_,?_⟩
+  · intro k f₁
+    have whole := named_full_transpose_iff j chart metric positive shape ontoShape (change angle)
+      (change (rights k)) (reads k).1 f₁
+    simpa only [back,on_original,names_eq] using whole
+  · rw [pairStructuredReading_prod]
+    simp only [table]
+
 /-- The four real matrix contractions for the complete shape jet in a reached
 chart. Both matrix bases cancel from each entry, leaving the original named
 row applied to the actual chart tensor and the actual tangent. -/
@@ -280,20 +354,8 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_contraction_apply
       (L.u group w) (L.right group w row) (core.2 row) Y coords jet
   let V := fun l : Fin 96 => (chart_tangent_equiv source).choose
     (originalStressTangent mark.1.1 (Y l) (cot (L.right group w ν)))
-  let row : Fin 96 → Module.Dual ℝ Model := fun l =>
-    (chartOutputCovector e).toLinearMap.comp (jet.flip (T (Y l))).toLinearMap
-  have pos : (table ν).1=positionColumns coords V := by
-    apply Matrix.ext
-    intro h l
-    exact (readings ν).2.2.1 h l
-  have dual : (table σ).2=covectorColumns coords row := by
-    apply Matrix.ext
-    intro h l
-    change (table σ).2 h l=chartOutputCovector e (jet (coords h) (T (Y l)))
-    rw [chartOutputCovector_apply]
-    exact (readings σ).2.2.2 h l
-  exact (congrArg₂ (fun X Y : Matrix (Fin n) (Fin 96) ℝ =>
-    (X.transpose*Y) i k) pos dual).trans (position_covector_matrix coords V row i k)
+  exact contract_terminal_columns coords jet e V (fun l => T (Y l)) (table ν).1 (table σ).2 i k
+    (readings ν).2.2.1 (readings σ).2.2.2
 
 /-- For an actual elected room, the coordinates obtained by solving the full
 transpose agree, row by row, with the original Gaussian reader. The four
@@ -334,39 +396,10 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
   have reads (k : Fin 2) :=
     P.gaussian_full_shape_tables b width spray p x hp imm core.1 gonto names frame j metric positive chart
       angle (rights k) (core.2 k) Q coords jet
-  have names_eq (k : Fin 2) :
-      namedMixedStressRow j metric shape (change angle) (change (rights k))=e k := by
-    funext l
-    have same : metricRowCoefficient metric shape
-        (mixedStressCovector j (change angle) (change (rights k)))=chartOutputCovector (e k) :=
-      (reads k).2.1
-    exact (congrArg (fun row : StrongDual ℝ (CriticalEmbedding.E h) =>
-      row ((EuclideanSpace.basisFun (Fin h) ℝ) l)) same).trans (chartOutputCovector_coordinates _ _)
   have ontoShape : Surjective shape :=
     (P.gaussian_full_shape_pencil b width spray p x hp imm core.1 gonto names frame j chart).1
-  let E := (chart_tangent_equiv chart).choose
-  have back (u : Cov) : (change u).comp E.toContinuousLinearMap=cot u := by
-    apply ContinuousLinearMap.ext
-    intro v
-    change cot u (E.symm (E v))=cot u v
-    rw [E.symm_apply_apply]
-  have on_original (A : Old mark.1.1) (i : Fin h) :
-      shape (originalChartTensorEquiv j chart A) i=packet A i :=
-    chartNamedShape_apply j chart packet.toLinearMap A i
-  let left := fun i => originalChartTensorEquiv j chart (Q i)
-  let tab := fun k => fullShapeJetTableFor j metric coords (shape,jet) (change angle) (change (rights k)) left
-  have table (k : Fin 2) : tab k=t k := by
-    have same := fullShapeJetTableFor_named j chart metric coords shape jet (change angle) (change (rights k)) Q
-    rw [names_eq k] at same
-    exact same
-  refine ⟨names_eq,?_,?_⟩
-  · intro k f₁
-    have whole := named_full_transpose_iff j chart metric positive shape ontoShape (change angle)
-      (change (rights k)) (reads k).1 f₁
-    simpa only [back,on_original,names_eq] using whole
-  · change pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2)=_
-    rw [pairStructuredReading_prod]
-    simp only [table]
+  exact terminal_packet_transpose chart j metric positive coords jet packet cot Q angle rights e
+    ontoShape (fun k => ⟨(reads k).1,(reads k).2.1⟩)
 
 end TerminalReadings
 

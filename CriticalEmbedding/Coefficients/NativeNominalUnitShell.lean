@@ -107,6 +107,19 @@ theorem nominalStressCoordinate_continuousOn :
   (chartMaterialStressFrame j b c).toContinuousLinearEquiv.continuous.comp_continuousOn
     ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn (Tr₀).continuousOn.snd)
 
+private theorem compact_fixed_parameter {Y A : Type*} [TopologicalSpace Y] [MetricSpace A]
+    {marks : Set Y} (parameterAt : Y → A) (cont : Continuous parameterAt)
+    (p : A) {r : ℝ} (hr : 0 ≤ r)
+    (paid : IsCompact (marks ∩ parameterAt ⁻¹' Metric.closedBall p r)) :
+    IsCompact (marks ∩ parameterAt ⁻¹' {p}) := by
+  have cl : IsClosed (parameterAt ⁻¹' {p}) := isClosed_singleton.preimage cont
+  have cap : ({p} : Set A) ⊆ Metric.closedBall p r :=
+    singleton_subset_iff.mpr (Metric.mem_closedBall_self hr)
+  have eq : (marks ∩ parameterAt ⁻¹' Metric.closedBall p r) ∩ parameterAt ⁻¹' {p} =
+      marks ∩ parameterAt ⁻¹' {p} := by
+    exact Set.ext fun _ => ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,cap h.2⟩,h.2⟩⟩
+  exact (congrArg (fun S : Set Y => IsCompact S) eq).mp (paid.inter_right cl)
+
 /-- All marked unit tensors at the purchased rotation are compact. Both
 signs use this identical shell. -/
 theorem nominal_fixed_unit_shell_compact
@@ -117,33 +130,15 @@ theorem nominal_fixed_unit_shell_compact
     IsCompact (Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' {parameter}) := by
   obtain ⟨r,hr,compact⟩ := movingUnitStressMarks_compact_near b «D» raw z m ρ sf θ d ds ε δ C code
     g ord₄ materialRad baseField imm parameter regular
-  have cl : IsClosed ((fun y : MovingMark => y.val.1) ⁻¹' {parameter}) :=
-    isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
-  have eq : (Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' Metric.closedBall parameter r) ∩
-      (fun y : MovingMark => y.val.1) ⁻¹' {parameter} =
-      Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' {parameter} := by
-    ext y
-    constructor
-    · exact fun h => ⟨h.1.1,h.2⟩
-    · rintro ⟨h,k⟩
-      have kp : y.val.1=parameter := k
-      exact ⟨⟨h,by rw [kp]; exact Metric.mem_closedBall_self hr.le⟩,k⟩
-  rw [←eq]
-  exact compact.inter_right cl
+  exact compact_fixed_parameter (marks:=Unit₀ g) (fun y : MovingMark => y.val.1)
+    (continuous_fst.comp continuous_subtype_val) parameter hr.le compact
 
 private theorem nominal_pulse_continuous (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) :
     Continuous (fun y : M×ℝ => pulseMark y.1 y.2) := by
-  let lo := materialPulseLower 4
-  let hi := materialPulseUpper 4
-  let norm := freePacketTime weight bounded
-  have cn : Continuous norm := (freePacketTime_smooth weight bounded smooth).continuous
+  have inputs : Continuous (fun z : M×ℝ => ((fun i => weight i z.1),z.2)) :=
+    (continuous_pi fun i => (smooth i).continuous.comp continuous_fst).prodMk continuous_snd
   apply Continuous.subtype_mk
-  have eq (z : M×ℝ) : ((pulseMark z.1 z.2):ℝ)=lo+(hi-lo)*(norm z:ℝ) := by
-    change _=lo+(hi-lo)*((((pulseMark z.1 z.2):ℝ)-lo)/(hi-lo))
-    field_simp [sub_ne_zero.mpr (materialPulseInterval 4).2.1.ne'] <;> ring
-  have same : (fun z : M×ℝ => ((pulseMark z.1 z.2):ℝ)) = fun z => lo+(hi-lo)*(norm z:ℝ) := funext eq
-  rw [same]
-  exact continuous_const.add (continuous_const.mul (continuous_subtype_val.comp cn))
+  exact Real.continuous_sqrt.comp ((pulseWeightSquare_smooth 4).continuous.comp inputs)
 
 /-- A point records the actual chart coordinate, bounded representatives
 of its original torus and pulse phases, and the original unit tensor. -/
@@ -158,6 +153,45 @@ def nominalUnitChartCore
 local notation:max "chartShell" g:arg core:arg => nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
+private theorem compact_phase_incidence {Y A M₀ V Φ₀ P U W : Type*}
+    [TopologicalSpace Y] [TopologicalSpace M₀] [T2Space M₀]
+    [TopologicalSpace V] [TopologicalSpace Φ₀] [T2Space Φ₀] [TopologicalSpace P] [T2Space P]
+    [TopologicalSpace U] [TopologicalSpace W]
+    (units : Set Y) (parameterAt : Y → A) (p : A)
+    (paid : IsCompact (units ∩ parameterAt ⁻¹' {p}))
+    (core : Set M₀) (kc : IsCompact core) (foot : Y → M₀) (cf : Continuous foot)
+    (angle : Y → Φ₀) (ca : Continuous angle) (phase : Y → P) (cp : Continuous phase)
+    (box : Set V) (cb : IsCompact box) (angles : V → Φ₀) (cangles : Continuous angles)
+    (pulse : M₀ × ℝ → P) (cpulse : Continuous pulse) (coord : M₀ → U) (cc : ContinuousOn coord core)
+    (stress : Y → W) (cs : ContinuousOn stress (foot ⁻¹' core)) :
+    IsCompact {z₁ : (U × V × ℝ) × W | ∃ y : Y, y∈units ∧ parameterAt y=p ∧ foot y∈core ∧
+      ∃ (a : V) (t : ℝ),a∈box ∧ t∈Icc (-Real.pi) Real.pi ∧
+        angles a=angle y ∧ pulse (foot y,t)=phase y ∧ ((coord (foot y),a,t),stress y)=z₁} := by
+  let D := (units ∩ parameterAt ⁻¹' {p}) ×ˢ (box ×ˢ Icc (-Real.pi) Real.pi)
+  let F : Y×V×ℝ → M₀ := fun w => foot w.1
+  let H := ((D ∩ F ⁻¹' core) ∩ {w | angles w.2.1 = angle w.1}) ∩
+    {w : Y×V×ℝ | pulse (F w,w.2.2)=phase w.1}
+  have cF : Continuous F := cf.comp continuous_fst
+  have cD : IsCompact D := paid.prod (cb.prod isCompact_Icc)
+  have cH : IsCompact H :=
+    ((cD.inter_right (kc.isClosed.preimage cF)).inter_right
+      (isClosed_eq (cangles.comp continuous_snd.fst) (ca.comp continuous_fst))).inter_right
+      (isClosed_eq (cpulse.comp (cF.prodMk continuous_snd.snd)) (cp.comp continuous_fst))
+  have chart : ContinuousOn (fun w : Y×V×ℝ => coord (F w)) H :=
+    cc.comp cF.continuousOn (fun _ h => h.1.1.2)
+  have read : ContinuousOn (fun w : Y×V×ℝ => stress w.1) H :=
+    cs.comp continuous_fst.continuousOn (fun _ h => h.1.1.2)
+  let output (w : Y×V×ℝ) := ((coord (F w),w.2),stress w.1)
+  have image : IsCompact (output '' H) :=
+    cH.image_of_continuousOn ((chart.prodMk continuous_snd.continuousOn).prodMk read)
+  refine Eq.mp (congrArg (fun S : Set ((U×V×ℝ)×W) => IsCompact S) ?_) image
+  ext z₁
+  constructor
+  · rintro ⟨⟨y,a,t⟩,⟨⟨⟨⟨hy,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
+    exact ⟨y,hy.1,hy.2,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
+  · rintro ⟨y,hy,hp,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
+    exact ⟨(y,a,t),⟨⟨⟨⟨⟨hy,hp⟩,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
+
 /-- The charted shell is the continuous image of the closed incidence
 conditions on the compact physical unit shell and the two closed phase
 domains, also at the endpoints of the pulse. -/
@@ -167,46 +201,24 @@ theorem nominalUnitChartCore_compact_of_fixed_shell
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (materialCore : Set M)
     (compactCore : IsCompact materialCore) (inside : materialCore⊆(chart₀).source) :
     IsCompact (chartShell g materialCore) := by
-  classical
-  let S := Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' {parameter}
-  have cs : IsCompact S := shell
-  let X := MovingMark×(Vel×ℝ)
-  let tensor (w : X) : TS₀ := w.1.val.2.1
-  let foot (w : X) : M := (tensor w).proj
-  let angle (w : X) := w.1.val.2.2.1
-  let pulse (w : X) := w.1.val.2.2.2
-  let torus (w : X) : Angles := fun i => (w.2.1 i : Real.Angle)
-  have cv : Continuous (fun w : X => w.1.val) := continuous_subtype_val.comp continuous_fst
+  let tensor (y : MovingMark) := y.val.2.1
+  let foot (y : MovingMark) := (tensor y).proj
+  have cv : Continuous (fun y : MovingMark => y.val) := continuous_subtype_val
   have ct : Continuous tensor := cv.snd.fst
-  have cf : Continuous foot := (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp ct
-  have ca : Continuous torus := continuous_pi fun i => by
-    change Continuous (fun w : X => ((w.2.1 i : ℝ) : Real.Angle))
-    fun_prop
-  have cp : Continuous (fun w : X => pulseMark (foot w) w.2.2) :=
-    (nominal_pulse_continuous weight bounded smooth).comp (cf.prodMk continuous_snd.snd)
-  let box : Set X := S ×ˢ (Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi)
-  let H := ((box ∩ foot ⁻¹' materialCore) ∩ {w | torus w=angle w}) ∩
-    {w : X | pulseMark (foot w) w.2.2=pulse w}
-  have cb : IsCompact box := cs.prod ((isCompact_closedBall _ _).prod isCompact_Icc)
-  have ch : IsCompact H := ((cb.inter_right (compactCore.isClosed.preimage cf)).inter_right
-      (isClosed_eq ca cv.snd.snd.fst)).inter_right (isClosed_eq cp cv.snd.snd.snd)
-  let output (w : X) : Host₀×Fibre :=
-    ((chart₀ (foot w),w.2.1,w.2.2),nominalStressCoordinate b c j (tensor w))
-  have image : output '' H=chartShell g materialCore := by
-    ext point
-    constructor
-    · rintro ⟨⟨y,a,t⟩,⟨⟨⟨⟨hy,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
-      exact ⟨y,hy.1,hy.2,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
-    · rintro ⟨y,hy,hp,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
-      exact ⟨(y,a,t),⟨⟨⟨⟨⟨hy,hp⟩,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
-  have domain (w : X) (h : w∈H) : foot w∈(chart₀).source := inside h.1.1.2
-  have csp : ContinuousOn (fun w => chart₀ (foot w)) H :=
-    (continuousOn_extChartAt (I:=IM) c).comp cf.continuousOn domain
-  have sc : ContinuousOn (fun w => nominalStressCoordinate b c j (tensor w)) H :=
+  have cf : Continuous foot :=
+    (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp ct
+  have cs : ContinuousOn (fun y => nominalStressCoordinate b c j (tensor y)) (foot ⁻¹' materialCore) :=
     (nominalStressCoordinate_continuousOn b c j).comp ct.continuousOn
-      (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
-  rw [←image]
-  exact ch.image_of_continuousOn ((csp.prodMk continuous_snd.continuousOn).prodMk sc)
+      (fun _ hw => (Tr₀).mem_source.mpr (spectral_stress_base (inside hw)))
+  have ca : Continuous (fun a : Vel => (fun i => (a i : Real.Angle))) :=
+    continuous_pi fun i => by fun_prop
+  exact compact_phase_incidence (Unit₀ g) (fun y : MovingMark => y.val.1) parameter shell
+    materialCore compactCore foot cf (fun y => y.val.2.2.1) cv.snd.snd.fst
+    (fun y => y.val.2.2.2) cv.snd.snd.snd
+    (Metric.closedBall (0:Vel) Real.pi) (isCompact_closedBall _ _)
+    (fun a : Vel => fun i => (a i:Real.Angle)) ca (fun y => pulseMark y.1 y.2)
+    (nominal_pulse_continuous weight bounded smooth) (chart₀) ((continuousOn_extChartAt (I:=IM) c).mono inside)
+    (fun y => nominalStressCoordinate b c j (tensor y)) cs
 
 /-- Use the original rotation's compact stress window when a chart
 cover has not yet been selected. -/
