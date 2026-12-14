@@ -165,12 +165,12 @@ private theorem native_first_recorded_schedule
       (_ : 0 < W.amplitude p) (_ : W.amplitude p < 1) (fits : W.amplitude p ≤ cap r)
       (lowNorm : dist W.reference (W.position p) < ρ) : ∃ q, paid r p q := by
     change dist 0 (p.low A c s) < ρ at lowNorm
-    rw [dist_zero_left] at lowNorm
+    have low : ‖p.low A c s‖ < ρ := (dist_zero_left (p.low A c s)) ▸ lowNorm
     have bound : p.amplitude ≤ first.amplitude :=
       LocalCorrectionSystem.Reached.le_first_successor («D»:=«D») (record:=record) (start:=start)
         (first:=first) (r:=r) (p:=p) std.2 decreases pos
     rw [firstOp.amplitude] at bound
-    obtain ⟨q, raw, log⟩ := later r pos p std.2 std.1 bound fits lowNorm
+    obtain ⟨q, raw, log⟩ := later r pos p std.2 std.1 bound fits low
     exact ⟨q, pay r p q std raw ⟨fun _ ↦ log, fun eq ↦ (Nat.ne_of_gt pos eq).elim⟩⟩
   let test := fun r ↦ passesNextGrade (W.residual r) (W.placement r) W.amplitude (cap (r+1))
   have high (r : ℕ) (_ : 0 < r) (p : State)
@@ -395,10 +395,10 @@ theorem exists_native_attained_series_price (g auxiliary : MetricData)
     blockExponent blockExponent_zero blockExponent_succ ht (hasSum_movementQuota ρ).summable
     (scheduled_block_cover H.entry H.strict H.zero) blocks jets μ hμ amp (hpos 0) (H.state 0).small H.next
     (original_basis_bounds_of_fixed_chart g F μ hμ amp hpos residual)
-    project _ _ fees.valueNonneg fees.derivativeSummable fees.valueSummable
+    project (cb:=cb) (db:=db) _ _ fees.valueNonneg fees.derivativeSummable fees.valueSummable
     (mul_le_mul_of_nonneg_left fees.derivativeBudget (norm_nonneg project))
     (mul_le_mul_of_nonneg_left fees.valueBudget (norm_nonneg project)) fees.valueStep
-    (by simpa only [zero, Function.comp_def] using height) (used.trans_lt hchord)
+    (by rw [zero]; exact height) (used.trans_lt hchord)
     ((mul_le_mul_of_nonneg_left used (by norm_num : (0 : ℝ) ≤ 2)).trans_lt hvalue)
     fees.derivativeStep
   change PrescribedMetricWitness g (fun x ↦ F 0 x + ∑' j, U j x) at limit
