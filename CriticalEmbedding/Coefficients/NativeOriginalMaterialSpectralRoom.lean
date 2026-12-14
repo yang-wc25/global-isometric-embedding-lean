@@ -7,6 +7,7 @@ import CriticalEmbedding.Coefficients.NativeCompactMeanReaderPrices
 import CriticalEmbedding.Coefficients.NativeCompactFullRowPrices
 import CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice
 import CriticalEmbedding.Coefficients.NativeReachedPacketObservation
+import CriticalEmbedding.Coefficients.NativePaidCubicMinors
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.Coefficients.NativeMaterialSpectralTime
@@ -1178,7 +1179,7 @@ local notation "fullFrame" inv point => recipeTerminalFrame names data₁ fracti
   (fun y => carried (inv (point y))) pulseVector
 
 local notation "time₁" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse₁ x))
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray (materialRawDecode parameter) time₁
 local notation "chartFourier" π => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
   ord₄ materialRad baseField spray (materialRawDecode parameter) time₁ π
@@ -1235,10 +1236,7 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
   have cols : (fun i => electedField i x)=materialMarkColumn (f := f) ord₄ materialRad baseField ((x,t),a) parameter := by
     funext i
     rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code (materialPulseInterval 4).2.1 materialRad baseField spray]
-    apply ContinuousLinearMap.ext
-    intro h
-    apply Subtype.ext
-    simp only [electedSliceColumn_value,te]
+    rw [te] <;> rfl
   let X := (chart_tangent_equiv source).choose v
   let A := originalChartTensorEquiv j source Q
   have amount := (read A X).2
@@ -1903,7 +1901,7 @@ theorem nominalPacket_frozen_output_jets (order : ℕ)
 local notation "pulseMark" x t => weightPulseMark (fun i => weight i (x)) (fun i => bounded i (x)) (t)
 local notation "time₀" t => (fun x : M => freePacketTime weight bounded (x,t))
 local notation "decode₀" => materialRawDecode (n:=n) parameter
-local notation "cols₀" t x => (fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "cols₀" t x => (fun l => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray decode₀ (time₀ t) l x)
 local notation "held₀" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
 local notation "res₀" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε δ C code ord₄ materialRad baseField spray decode₀
@@ -2058,19 +2056,10 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     (move (L.right group w row)) (fun i => T (Y i))
   let original := L.gaussianMatrices b P (completeOutputOrder «D».beforePulse (n-1))
     (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1) w group
-  have timeEq : freePacketTime weight bounded (x,t)=mark.1.2 := by
-    change physicalPulseCoordinate width₄ (pulseMark x t)=mark.1.2
-    rw [←pulse]
-    apply Subtype.ext
-    change (lo₄+(hi₄-lo₄)*(mark.1.2:ℝ)-lo₄)/(hi₄-lo₄)=(mark.1.2:ℝ)
-    field_simp [width₄.ne'] <;> ring
   have cols : cols₀ t x=materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter := by
     funext l
     rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width₄ materialRad baseField spray]
-    apply ContinuousLinearMap.ext
-    intro h
-    apply Subtype.ext
-    simp only [electedSliceColumn_value,timeEq]
+    rw [pulse] <;> rfl
   have named : fr.comp (C₀ z₀)=shape := by
     apply ContinuousLinearMap.ext
     intro Q
@@ -4259,7 +4248,7 @@ theorem elected_terminal_packet_value_bound
       (axis : Fin («D».beforePulse+1)→Model→E (criticalDim n)) (x:Model),
       let H:=electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
         (fun _ _=>1) rat pRat tRat held
-      let T:=electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+      let T:=SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
         (fun _ _=>1) B fixedSpray (materialRawDecode q₁) pulse
       let cH:=terminalDebitChartData H inv
       let packet:=InstalledPacket.packet (terminalFourierChartData T inv) cH Q₁ axis
@@ -4298,7 +4287,7 @@ theorem elected_terminal_packet_value_bound
       exact (mul_le_mul p p (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
     have ene:(1/2:ℝ)*∑ k:Fin 2,(‖T.cosAccel a (inv x) k‖^2+‖T.sinAccel a (inv x) k‖^2)/
           (TerminalFourierData.harmonicOrder k:ℝ)^2=1:=by
-      simpa only [one_pow] using electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
+      simpa only [one_pow] using SliceCoordinates.electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
         ord₄ (fun _ _=>1) B fixedSpray (materialRawDecode q₁) pulse a (inv x)
     have four:=unit_energy_fourier_values (T.cosAccel a (inv x)) (T.sinAccel a (inv x)) ene
     refine ⟨(mask a (inv x)).trans (by dsimp [V];linarith),pr.trans one,?_⟩
@@ -4339,7 +4328,7 @@ variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
 
 local notation "WindowDebit₁" o p r h => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
   σ weight weak fields (fun _ _=>1) o p r h
-local notation "WindowTable₁" t => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+local notation "WindowTable₁" t => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
   (fun _ _=>1) B₁ spr₁ (materialRawDecode q₁) t
 local notation "pSource₁" a => ((atlas₁.chart a).symm:Model→M)
 local notation "chartTable₁" a t => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
