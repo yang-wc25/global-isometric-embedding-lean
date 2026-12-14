@@ -1,0 +1,291 @@
+import CriticalEmbedding.Coefficients.NativeRawSchurGroupContinuation
+import CriticalEmbedding.Coefficients.NativePencilOpening
+import CriticalEmbedding.Coefficients.NativeTransportedOpening
+
+/-! Transfer the full opening of a compressed group to its physical
+cotangent frame and stress space. This calculation uses the pointwise
+Schur data at the two marks and keeps every member of the chosen basis. -/
+
+noncomputable section
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8192
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
+open scoped AtlasParameterInstances
+
+section PhysicalReadings
+
+open CriticalEmbedding.SignedPencils.P04
+
+variable {X E₀ V K : Type*}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup E₀] [Module ℝ E₀] [FiniteDimensional ℝ E₀]
+  [AddCommGroup V] [Module ℝ V]
+  (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+
+private local instance physicalOpeningFormsGroup : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+variable (C : W →ₗ[ℝ] E₀) (cot : X ≃ₗ[ℝ] V) (nat : C.ker → K)
+  (polar : V → V → K → ℝ)
+  (squareRead : V → K → ℝ) (plane : Submodule ℝ X) (p : X →ₗ[ℝ] ℝ)
+  (u : X) (τ : C.ker) (sign : ℝ) (r₀ : Fin 2 → X) (selected : Fin 96 → C.ker)
+
+/-- Retain the prescribed ordered basis and every axial combination of the
+actual left stresses in the two-dimensional opening. -/
+def physicalOpeningReadings : Prop :=
+  ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W C u),
+    (∀ i,(basis i:C.ker) = selected i) ∧
+    ∀ a₀ c₀ c₁ : Fin 96 → ℝ, LinearIndependent ℝ ![a₀, c₀] →
+      ∃ (ψ : ℝ × ℝ → ↥(plane ⊓ p.ker))
+        (r : ℝ × ℝ → Fin 2 → X)
+        (l : ℝ × ℝ → Fin 2 → CubicKernelCoordinates (Module.Dual ℝ C.ker)),
+        let ξ (y : ℝ × ℝ) := u + (ψ y : X)
+        let left (y : ℝ × ℝ) (i : Fin 2) :=
+          nat ((originalOpeningRiesz W C).symm (l y i))
+        let right (y : ℝ × ℝ) := (rightAt W C (ξ y)).map cot.toLinearMap
+        (∀ t, ξ (0,t) = u ∧ r (0,t) = r₀) ∧
+        (∀ t, (fun i => left (0,t) i) =
+          ![nat ((basis.equivFun.symm a₀ : leftAt W C u).val),
+            nat ((basis.equivFun.symm (c₀ + t • c₁) : leftAt W C u).val)]) ∧
+        ∀ᶠ y in 𝓝 ((0,0) : ℝ × ℝ), ContDiffAt ℝ ∞ ψ y ∧
+          (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+          (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+          ξ y ∈ plane ∧ p (ξ y) = 1 ∧
+          0 < sign * squareRead (cot (ξ y)) (nat τ) ∧
+          (∀ i, cot (r y i) ∈ right y) ∧
+          (∀ η, η ∈ right y ↔ ∀ t : K, polar (cot (ξ y)) η t = 0) ∧
+          (∀ i η, polar (cot (ξ y)) η (left y i) = 0) ∧
+          Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C (ξ y)) ∧
+          (y.1 ≠ 0 → finrank ℝ (right y) = 2)
+
+theorem physicalOpeningReadings_of_schur
+    (pair : ∀ Q v v', pencilAt W C v v' Q = polar (cot v) (cot v') (nat Q))
+    (surNat : Surjective nat)
+    (diagonal : ∀ t v, polar v v t = squareRead v t)
+    (square : finrank ℝ C.ker = finrank ℝ X)
+    (normal : Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C u))
+    (indR : LinearIndependent ℝ r₀)
+    (elected : u ∈ plane ∧ p u = 1 ∧ 0 < sign * squareRead (cot u) (nat τ) ∧
+      finrank ℝ (rightAt W C u) = 96 ∧ (∀ i, r₀ i ∈ rightAt W C u) ∧
+      ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W C u), ∀ i, (basis i : C.ker) = selected i) :
+    physicalOpeningReadings W C cot nat polar squareRead plane p u τ sign r₀ selected := by
+  obtain ⟨inPlane,gauge,positive,_,inRight,basis,atBasis⟩ := elected
+  exact ⟨basis,atBasis,transported_original_pencil_opening W C cot nat polar pair
+    surNat squareRead diagonal square plane p u τ sign inPlane gauge positive
+    normal r₀ inRight indR basis⟩
+
+/-- Select one node of the entire raw group before specializing the
+ambient spaces. The rank equality is transported by the given frame,
+and every coordinate of the ordered left basis is retained. -/
+private theorem physicalOpeningReadings_of_group
+    {I H : Type*} [AddCommGroup H] [Module ℝ H]
+    (frame : H ≃ₗ[ℝ] C.ker)
+    (values : I → X) (right : I → Fin 2 → X) (left : I → Fin 96 → C.ker)
+    (rows : (∀ Q v v', pencilAt W C v v' Q = polar (cot v) (cot v') (nat Q)) ∧
+      ∀ j, values j ∈ plane ∧ p (values j) = 1 ∧
+        0 < sign * squareRead (cot (values j)) (nat τ) ∧
+        finrank ℝ (rightAt W C (values j)) = 96 ∧
+        (∀ i, right j i ∈ rightAt W C (values j)) ∧
+        ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W C (values j)),
+          ∀ i, (basis i : C.ker) = left j i)
+    (surNat : Surjective nat)
+    (diagonal : ∀ t v, polar v v t = squareRead v t)
+    (j : I) (square₀ : finrank ℝ H = finrank ℝ X)
+    (indR : LinearIndependent ℝ (right j))
+    (normal : Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C (values j))) :
+    physicalOpeningReadings W C cot nat polar squareRead plane p (values j) τ sign (right j) (left j) :=
+  physicalOpeningReadings_of_schur W C cot nat polar squareRead plane p (values j) τ sign
+    (right j) (left j) rows.1 surNat diagonal (frame.finrank_eq.symm.trans square₀)
+    normal indR (rows.2 j)
+
+end PhysicalReadings
+
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+section
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+end
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
+
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "Cov" => (Model →L[ℝ] ℝ)
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+section MaterialPatchProofs
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
+variable (P : MaterialKernelPatch (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
+
+private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
+  P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
+local notation "G" => Fin (n/(17*96))
+local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+
+open CriticalEmbedding.SignedPencils.P04
+
+/-- At every admissible mark, the compressed pencil reads the original
+polar row of the intrinsic tensor at that mark. -/
+theorem MaterialKernelPatch.ordinary_pencil_read
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
+    (Q : (AtCompression p x hx imm).ker) (u v : Cov) :
+    let s := MarkAt p x
+    let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) p,x) hx)
+    pencilAt (Forms b P s) (AtCompression p x hx imm) u v Q =
+      packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v)
+        (P.intrinsicStressAtMark b p x hx imm Q).val := by
+  intro s cot
+  let σ := Stress.referenceNormalSprayStressQuadratic IM M (μ x).1.1
+  exact (P.toOriginalForm_apply b s
+    (P.within_support (materialRawDecode (n := n) p,x) hx) Q.val u v).trans
+    (congrArg (fun t => HeldPencil.bilinear σ t (cot u) (cot v))
+      (P.nativeStressAtMark_eq_tensor b p x hx imm Q).symm)
+
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex
+  intrinsicTerminalSchur
+
+section Program
+
+/-- The transverse opening on one physical mark, read in the actual
+chart frame. The independent arguments keep the stress coordinate out
+of the type of the marked parameter. -/
+def MaterialKernelPatch.groupOpeningAt
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
+    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
+    (u : Cov) (right : Fin 2 → Cov)
+    (left : Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker) : Prop :=
+  let s := MarkAt p x
+  let k := sprayMark ord (μ x)
+  let C' := AtCompression p x hx imm
+  let W' := Forms b P s
+  let e := P.varyingStressEquiv b q a ha p x hx imm
+  let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+  let native := P.intrinsicStressAtMark b p x hx imm
+  let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) p,x) hx)
+  let K := NativeKer radius B (materialRawDecode (n := n) p) k
+  let polar (v v' : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
+    HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v v'
+  let sq (v : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) :=
+    originalSquare (I := IM) k.1 v t.val
+  physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
+    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) W' C' cot native polar sq
+    plane pivot.read u (e (enc.symm v)) sign right (fun i => e (enc.symm (left i)))
+
+/-- Evaluate the physical chart once, at the real high-node group. -/
+theorem MaterialKernelPatch.groupOpeningAt_of_schur
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) :
+    let C₀ := AtCompression q a ha imm
+    let C' := AtCompression p x hx imm
+    let W' := Forms b P (MarkAt p x)
+    ∀ (v : CubicKernelCoordinates C₀.ker) (sign : ℝ) (plane : Submodule ℝ Cov)
+      (pivot : CubicWitnessPivot Cov ℝ) (values : G → Cov)
+      (right : G → Fin 2 → Cov) (left : G → Fin 96 → CubicKernelCoordinates C₀.ker),
+      P.rawSchurGroupAt b q a ha p x hx imm v sign plane pivot values right left →
+      ∀ j : G, finrank ℝ C₀.ker = finrank ℝ Cov → LinearIndependent ℝ (right j) →
+      Surjective (intrinsicTerminalSchur W' (plane ⊓ pivot.read.ker) C' (values j)) →
+      P.groupOpeningAt b q a ha p x hx imm v sign plane pivot (values j) (right j) (left j) := by
+  intro C₀ C' W' v sign plane pivot values right left material j square₀ indR normal
+  unfold MaterialKernelPatch.groupOpeningAt
+  intro s k _ _ e enc native cot K polar sq
+  exact physicalOpeningReadings_of_group
+    (X:=Cov) (E₀:=Fin (n-1) → ℝ) (V:=TangentSpace IM k.1 →L[ℝ] ℝ)
+    (K:=↥K) (H:=↥C₀.ker) (I:=G)
+    W' C' cot native polar sq plane pivot.read (e (enc.symm v)) sign e values right
+    (fun g i => e (enc.symm (left g i))) material.2 native.surjective
+    (fun t v => HeldPencil.bilinear_diagonal
+      (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v)
+    j square₀ indR normal
+
+end Program
+end MaterialPatchProofs
+
+#print axioms physicalOpeningReadings_of_schur
+#print axioms MaterialKernelPatch.ordinary_pencil_read
+#print axioms MaterialKernelPatch.groupOpeningAt_of_schur
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
