@@ -124,8 +124,11 @@ theorem pulse_increment_of_bought_profiles {n₁ N m k₀:ℕ} {X:Type*} [Topolo
   have reg : ContDiffAt ℝ (k+2:ℕ) prior x :=
     (((hF (e.symm x)).comp x (contMDiffAt_symm_of_mem_maximalAtlas he hx)).contDiffAt).of_le (by simp)
   have p0 : point 0 = x := by simp only [point,smul_zero,add_zero]
-  have pSmooth : ContDiffAt ℝ (k+2:ℕ) point 0 :=
-    contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
+  have pSmooth : ContDiffAt ℝ (k+2:ℕ) point 0 := by
+    have base : ContDiffAt ℝ (k+2:ℕ) (fun _ : CriticalEmbedding.E n₁ => x) 0 := contDiffAt_const
+    have lin : ContDiffAt ℝ (k+2:ℕ) (id : CriticalEmbedding.E n₁ → CriticalEmbedding.E n₁) 0 :=
+      contDiffAt_id
+    exact base.add (lin.const_smul (r:ℝ))
   let loc := PulsePhysicalStage.localMap prior (2*Real.pi) (fun z=>pulseK data cols h (e.symm z.1,z.2))
     (data.pulseAmplitude ∘ (e.symm:CriticalEmbedding.E n₁→X))
     (data.pulsePhase ∘ (e.symm:CriticalEmbedding.E n₁→X)) x r a
