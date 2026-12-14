@@ -26,7 +26,8 @@ open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
-open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open Incidence.ActualCopies DirectedMasterFunding
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives
 open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
@@ -99,9 +100,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (installedRawDecode (n := n) q) pulse
 
 
@@ -115,7 +116,7 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t:arg => Tread B spray q t
+local notation:max "Th" t:arg => Tread B spray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -158,8 +159,6 @@ variable (doors : ∀ j≤«D».beforePulse,
 local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
 local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
-local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
-local notation "table" => Th time
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
@@ -173,21 +172,38 @@ variable (rawSmooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,�
 
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
-local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
-local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
-  table lastLift paidPhase paidStrength
-
 open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
-  Installation.NativeAccelerationJets Installation.DonorGramJets
-local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
-local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
-  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
-
+  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.PolarGap
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
+
+/-- The mark used both as the Fourier clock and as the last donor strength. -/
+private abbrev registeredTerminalPulse : M → Icc lowerₚ upperₚ := speed
+
+/-- The terminal split of this very sequence of maps and doors. -/
+private abbrev registeredTerminalLift :
+    ∀ x : M, WithLp 2 (CriticalEmbedding.E (bCount+1) × Nrm x) →ₗᵢ[ℝ] Target :=
+  lastLift
+
+/-- The critical-dimensional map on the chosen graph, widths and doors. -/
+abbrev registeredInstalledTerminal : M → Target :=
+  let clock₀ := registeredTerminalPulse (hh:=hh) (place:=place)
+    (width:=width) (pulseWidth:=pulseWidth) (doors:=doors)
+  let lift₀ := registeredTerminalLift (hh:=hh) (place:=place)
+    (width:=width) (pulseWidth:=pulseWidth) (doors:=doors)
+  let data₀ := Th (fun x : M => physicalPulseCoordinate
+    (And.left (And.right (materialPulseInterval 4))) (clock₀ x))
+  let debit₀ := H₁
+  let rates₀ := fundedHistoryStrength «D» χ strength (fun x => Subtype.val (clock₀ x))
+  let invoice₀ := nativeFundedMaterials (N:=criticalDim n) (W:=fun x => Nrm x)
+    «D» debit₀ z m raw rawSmooth ε ψ data₀ lift₀ paidPhase rates₀
+  let pre₀ := historyMap (n:=n) innerData paid physical width α pulseWidth αp (bCount+1)
+  terminalInstalledMap (n:=n) (N:=criticalDim n) (W:=fun x => Nrm x)
+    (Donor:=Fin bCount) (Copy:=Fin 2) data₀ debit₀
+    (fun x => fundedTerminalWeakReader (lift₀ x))
+    (fun i x => fundedTerminalNamedAxis (lift₀ x) i) invoice₀ pre₀ terminalWidth αt strength
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 local notation "Cells" => physicalTerminalLabels H₁
-open Installation.PolarGap Installation.FiniteStageMetricBudget GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
 open scoped NNReal
 variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j)
   (guard : ℝ) (hg : 0<guard)
@@ -196,15 +212,15 @@ private abbrev installedFirstOrder (b₀ : PhysicalTransferBlocks atlas) : ℕ :
 local notation "grade" => installedFirstOrder atlas blocks
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-local notation "ord" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
-local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
-local notation "termR" τ:arg t:arg => totalRatio τ t
+local notation:max "ord" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
+local notation:max "pulseR" t:arg => prefixRatio t (Fin.last bCount)
+local notation:max "termR" τ:arg t:arg => totalRatio τ t
 
-local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
-local notation "recipe" held:arg => installedWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+local notation:max "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
+local notation:max "recipe" held:arg => installedWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
   (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := held) (weight := weight) (χ := χ)
-local notation "col" held:arg v:arg pl:arg => actualGraphColumns (recipe held) f v physicalHeight s (OriginalGraphAt.immersive pl) (OriginalGraphAt.door pl) weak member₄
-local notation "criticalF" v:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph v height s)
+local notation:max "col" held:arg v:arg pl:arg => actualGraphColumns (recipe held) f v physicalHeight s (OriginalGraphAt.immersive pl) (OriginalGraphAt.door pl) weak member₄
+local notation:max "criticalF" v:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph v height s)
 
 /-- Use the fiber norm of the prescribed metric, just as in OriginalInstalledHeight. -/
 private local instance (priority := 2100) embeddedRiemannianTangentNorm
@@ -212,9 +228,6 @@ private local instance (priority := 2100) embeddedRiemannianTangentNorm
     [h : Bundle.RiemannianBundle (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) : M → Type _)] (x : M) :
     NormedAddCommGroup (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) :=
   (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
-
-/-- The critical-dimensional map on the chosen graph, widths and doors. -/
-abbrev registeredInstalledTerminal : M → Target := Fout
 
 private theorem registered_terminal_slope {k : ℕ} {τ A : ℝ} {t : Fin k → ℝ}
     (hτ : τ ∈ Ioc (0:ℝ) 1) (ht : ∀ j, t j ∈ Ioc (0:ℝ) 1) (hA : A ∈ Ioc (0:ℝ) 1) :
