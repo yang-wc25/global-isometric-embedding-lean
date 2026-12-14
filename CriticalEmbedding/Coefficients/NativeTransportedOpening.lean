@@ -116,6 +116,7 @@ theorem transported_original_pencil_opening
           Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C (ξ y)) ∧
           (y.1 ≠ 0 → finrank ℝ (right y) = 2) := by
   classical
+  letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
   intro a₀ c₀ c₁ irows
   let rep := basis.equivFun.symm
   let r' (i : Fin 2) : rightAt W C u := ⟨r₀ i, inRight i⟩
