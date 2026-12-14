@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.ActualPrimaryKernelPrice
 import CriticalEmbedding.Feedback.ActualPrimarySeedSolve
+import CriticalEmbedding.Feedback.ActualPrimaryForcedCarrier
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -76,8 +77,8 @@ abbrev RegisteredActualForcedKernelSource (site : Site) {stage : ℕ}
         let rowFee := (2:ℝ)^m*C*(‖integerFeedbackStressRead N₁.stress‖*((2:ℝ)^m*velocity*velocity))
         let rawFee := ‖rawRe‖*(A^m*rowFee)+‖rawIm‖*(A^m*rowFee)
         RegisteredActualKernelMoments seed m R rawFee (registeredActualProjectionPrice n m B I) ∧
-        (m+1 ≤ N → MaterialHaarRoom.RegisteredActualSeedSolve P j c center t basis ε ids fee
-          χ z (2*r) m d seed)
+        (m+1 ≤ N → MaterialHaarRoom.RegisteredActualCarriedSeedSolve P j c center t basis ε ids fee
+          χ z (2*r) m d seed (materialIntegerPhase label (actual.phase o) (actual.wavelength o)))
 
 /-- Feed the actual source to the chosen inverse whenever the one extra
 cutoff derivative is available. All grades use the original two fields. -/
@@ -97,6 +98,14 @@ theorem registered_actual_forced_kernel_source (site : Site) {stage : ℕ}
       rate J N J₀ B I c d A)
     (flat : ∀ w ∈ tsupport ((site.chart o).target.indicator (mask ∘ ((site.chart o).symm : X → M))),
       χ w = 1)
+    (same :
+      let actual := site.withMaterialPhases (chargedPhaseRegister src other) wave
+      let field := P.original j
+      let ξ := field.frequency (c,field.offset c+P.samplingRadius • t.val)
+      EqOn (materialIntegerPhase (Finsupp.single (Sum.inl slot.val : Letter) (2:ℤ))
+          (actual.phase o) (actual.wavelength o))
+        (materialIntegerPhase (Finsupp.single () (2:ℤ))
+          (fun _ : Unit => fun z => ξ (z-c)) (fun _ : Unit => (d:ℝ)^2)) (tsupport χ))
     (solve : ∀ m : ℕ, m+1 ≤ N → m ≤ J → ∀ seed : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ),
       let mesh : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage)),
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -119,7 +128,11 @@ theorem registered_actual_forced_kernel_source (site : Site) {stage : ℕ}
   let seed := SchwartzMap.postcompCLM re u + SchwartzMap.postcompCLM im v
   refine ⟨seed,read,support,plateau χ flat,?_⟩
   intro m mN mJ mJ₀ velocity rowFee rawFee
-  exact ⟨moments m mN mJ mJ₀,fun extra => solve m extra mJ seed⟩
+  refine ⟨moments m mN mJ mJ₀,?_⟩
+  intro extra
+  exact P.registered_actual_carried_seed_solve j c center t basis ε ids fee χ z (2*r) m d seed
+    (materialIntegerPhase label (actual.phase o) (actual.wavelength o))
+    (solve m extra mJ seed) same (plateau χ flat)
 
 #print axioms registered_actual_forced_kernel_source
 

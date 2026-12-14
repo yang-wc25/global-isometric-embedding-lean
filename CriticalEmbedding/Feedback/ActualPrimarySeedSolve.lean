@@ -37,13 +37,14 @@ variable {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
 /-- A forced step at the selected sheet. The two inverse estimates and
 the outgoing kernel source refer to the given seed. The cutoff remains
 in the carrier identity until its plateau is known on that seed. -/
-abbrev MaterialHaarRoom.RegisteredActualSeedSolve
+abbrev MaterialHaarRoom.RegisteredActualSeedStep
     (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
     (ε : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ)
     (χ : X → ℝ) (y₀ : X) (r : ℝ) (J : ℕ) (d : Pos)
-    (seed : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : Prop :=
+    (seed dst : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) : Prop :=
     let field := P.original j
     let addr := (c,field.offset c + P.samplingRadius • t.val)
     let ξ := field.frequency addr
@@ -64,8 +65,7 @@ abbrev MaterialHaarRoom.RegisteredActualSeedSolve
     let proj := fun w => metricKernelProjection (N₁.metric w) (N₁.row w)
     let x := fun y : X => c+(d:ℝ) • y
     let O := x ⁻¹' ball y₀ r
-    ∃ (dst : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) (A B : SchwartzMap X ℂ)
-      (a b : SchwartzMap X (StrongDual ℝ X)) (total drift : ℝ) (basisFee : I → ℝ),
+    ∃ (total drift : ℝ) (basisFee : I → ℝ),
       ForcingJet J d O O (proj ∘ x) total ∧
       ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
       0 < gap ∧
@@ -98,6 +98,18 @@ abbrev MaterialHaarRoom.RegisteredActualSeedSolve
           Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ w • (cov w).2) (x y) k : ℂ) =
           carrier (x y)*((χ (x y) : ℂ)*seed y q-dst y q)
 
+/-- One set of profiles and its outgoing source realize the full step. -/
+abbrev MaterialHaarRoom.RegisteredActualSeedSolve
+    (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (ε : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ)
+    (χ : X → ℝ) (y₀ : X) (r : ℝ) (J : ℕ) (d : Pos)
+    (seed : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : Prop :=
+    ∃ (dst : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) (A B : SchwartzMap X ℂ)
+      (a b : SchwartzMap X (StrongDual ℝ X)),
+      P.RegisteredActualSeedStep j c center t basis ε ids fee χ y₀ r J d seed dst A B a b
+
 /-- Use the same uniform two-column inverse at the first forced step
 and on subsequent remainders. The input rectangle is evaluated on the
 two actual kernel tests of the supplied source. -/
@@ -129,8 +141,15 @@ theorem MaterialHaarRoom.registered_actual_seed_solve
     MaterialHaarRoom.RegisteredActualSeedSolve P j c center t basis ε ids fee χ y₀ r J d seed := by
   classical
   intro ids fee
-  unfold MaterialHaarRoom.RegisteredActualSeedSolve
-  intro field addr ξ β sym physical tests pair W gap input re im T price proj x O
+  let field := P.original j
+  let addr := (c,field.offset c + P.samplingRadius • t.val)
+  let physical := field.angular.physical addr (field.inside c center t)
+  let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+  let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+    (field.frequency addr) (field.angular.right addr) (field.angular.left addr)
+  let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+  let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * ε)
+  let input := fun i => SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) seed
   let priced := exists_priced_registered_feedback_profiles_uniform
     (n:=n) (M:=M) (Vg:=S) (qFrame:=h) floor cap lower upper
   obtain ⟨A,B,a,b,cost,solved,af,bf,back,pricing⟩ :=
@@ -147,7 +166,8 @@ theorem MaterialHaarRoom.registered_actual_seed_solve
     (sq_nonneg (1+ordinaryPhysicalRowPrice 2 W)) gapPos cost
   obtain ⟨dst,support,nextEq,_⟩ := P.registered_kernel_step_input std j c center t d A B a b
     χ reg compact held basis tests (J:=J) jets
-  refine ⟨dst,A,B,a,b,_,_,_,projection,variation,gapPos,solved,cost,af,bf,back,pricing,jets,
+  refine ⟨dst,A,B,a,b,?_⟩
+  refine ⟨_,_,_,projection,variation,gapPos,solved,cost,af,bf,back,pricing,jets,
     support,nextEq,?_⟩
   intro y q
   exact P.registered_primary_link std j c y center t q d d.property A B a b χ reg

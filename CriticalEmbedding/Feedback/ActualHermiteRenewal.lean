@@ -2094,16 +2094,17 @@ theorem RegisteredRadialData.renewed_hermite_grid
             intro z _
             rw [(R (groups slot).val).metric_eq]
           obtain ⟨_,_,gramPositive,paidGeometry⟩ := ownerGeometry (groups slot).val
-          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,?_,?_⟩
-          · exact registered_actual_primary_carrier src other later d₀ slot
-              (own (groups slot).val) (src slot).center ξ (src slot).body
-              (held.2 slot).1 rfl frequency (Subset.refl _)
+          have carrierSame := registered_actual_primary_carrier src other later d₀ slot
+            (own (groups slot).val) (src slot).center ξ (src slot).body
+            (held.2 slot).1 rfl frequency (Subset.refl _)
+          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,?_⟩
           apply registered_actual_forced_kernel_source site par (own (groups slot).val) packet elected
             src other wave₁ slot mask₀ anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
             (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
             (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
             (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled χ
             pricedKernel (fun z hz => (gateFlat z (maskSupport hz)).eq_of_nhds)
+            (fun z hz => carrierSame (by rw [(held.2 slot).2.1]; exact home (gateHeld hz)))
           intro m mN mJ seed mesh₀ cmp r₀ basis₀ ids₀ fee₀
           have lowCut : ForcingJet (m+1) baseWidth univ univ χ
               (registeredOldCellJetPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N) := by
