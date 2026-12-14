@@ -50,7 +50,7 @@ namespace ForcingJet
 
 variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
-    {N : ℕ} {ell : Pos} {Ω Z : Set Model} {f : Model → V} {C : ℝ}
+    {N : ℕ} {ell : {t : ℝ // 0 < t}} {Ω Z : Set (CriticalEmbedding.E n)} {f : CriticalEmbedding.E n → V} {C : ℝ}
 
 /-- The same positive derivative budget applies at every point of
 each sampled segment. Its endpoints need not be interior to Z. -/
