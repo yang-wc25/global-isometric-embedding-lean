@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients
 import CriticalEmbedding.Coefficients.NativeFrozenMaterialRows
 import CriticalEmbedding.Coefficients.NativeComparisonPrices
 import CriticalEmbedding.Coefficients.NativeSpatialOperatorPrice
