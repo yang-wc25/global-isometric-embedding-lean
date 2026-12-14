@@ -127,7 +127,7 @@ private theorem delayed_price_chain {L : ℕ}
 private theorem delayed_scalar {h η gain loss β x : ℝ} {L : ℕ}
     (hp : 0 < h) (small : h ≤ 1) (power : β+17/5 ≤ x+(-η+gain)*(L:ℝ)-loss)
     (k : ℕ) (T : ℝ) :
-    (4^k*(T*h^x))*((h^(-η)*h^gain)^L*h^(-loss)) ≤ |4^k*T|*h^(β+17/5) := by
+    (4^k*(T*h^x))*((h^(-η)*h^gain)^L*h^(-loss)) ≤ |4^k*T| * h^(β+17/5) := by
   have tail : (h^(-η)*h^gain)^L*h^(-loss) = h^((-η+gain)*(L:ℝ)+(-loss)) := by
     rw [← Real.rpow_add hp,← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp]
   calc

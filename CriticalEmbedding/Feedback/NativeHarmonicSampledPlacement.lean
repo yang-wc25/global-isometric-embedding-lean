@@ -33,10 +33,10 @@ private theorem sampled_edge_sum (first : κ) (p full projected : ℂ)
   simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true]
   ring
 
-private theorem sampled_sum_support {D E : Type*} [TopologicalSpace D] [T2Space D]
-    [TopologicalSpace E] {V : Type*} [AddCommMonoid V] (f : E → D) {K : Set E}
+private theorem sampled_sum_support {TargetSpace DomainSpace : Type*} [TopologicalSpace TargetSpace] [T2Space TargetSpace]
+    [TopologicalSpace DomainSpace] {V : Type*} [AddCommMonoid V] (f : DomainSpace → TargetSpace) {K : Set DomainSpace}
     (compact : IsCompact K) (smooth : ContinuousOn f K)
-    (U : κ → D → V) (covered : ∀ i, tsupport (U i) ⊆ f '' K) :
+    (U : κ → TargetSpace → V) (covered : ∀ i, tsupport (U i) ⊆ f '' K) :
     tsupport (∑ i, U i) ⊆ f '' K := by
   apply closure_minimal _ (compact.image_of_continuousOn smooth).isClosed
   intro x hx
@@ -140,7 +140,7 @@ theorem native_sampled_real_strain
       once rows.1 i z = 0 ∧ once rows.2 i z = 0 := by
     by_cases eq : i = first
     · subst i
-      exact off z hz ho
+      simpa only [once,if_pos rfl] using off z hz ho
     · simp [once,eq]
   choose U V su sv ku kv rep read using fun (i : κ) =>
     registeredSlotCovectors_placed F smooth e chart j met positive nonzero c d β actual
