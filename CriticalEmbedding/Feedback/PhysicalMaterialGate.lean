@@ -36,10 +36,10 @@ theorem material_radius_entry (stage : ℕ) :
     refine ⟨?_,hp⟩
     rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos hp]
     exact (bound.trans (min_le_right ..)).trans_lt (half_lt_self hc)
-  have near : h^(e/2-e/640) ≤ 1/66 := ready hit
+  have narrow : h^(e/2-e/640) ≤ 1/66 := ready hit
   have cap : t ≤ 1/2 := by
     change 33*h^(e/2-e/640) ≤ 1/2
-    linarith only [near]
+    linarith only [narrow]
   exact ⟨bound.trans (min_le_left ..),cap,min_eq_left cap,by ring,by ring,by ring⟩
 
 variable {n k : ℕ} {M : Type*} {S : Type}
