@@ -274,7 +274,7 @@ theorem NamedGaussianGraphFiber.referenced_starts (gradePaid : 2≤grade) (href 
   obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ :=
     pick 1 zero_lt_one univ isOpen_univ (mem_univ _)
   obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
-  have pay := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ 1
+  have pay := original_copy_firsts_and_election.{_,0,0} «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ 1
     sites tubes (library.1 θ hθ) code C candidate copies coupled
   obtain ⟨ε,interval,⟨solved,geom,rotation,prices⟩,firsts⟩ := pay 1 zero_lt_one
   obtain ⟨B',live,acquire⟩ := GaussianMaterialProgram.to_referenced_starts (b:=b) (hh:=hh) (seed:=seed)
