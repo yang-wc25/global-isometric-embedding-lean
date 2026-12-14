@@ -1,12 +1,22 @@
-import CriticalEmbedding.Feedback.FineWholeTable
+import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
+import CriticalEmbedding.Feedback.BandAssembly
+
+/-! Read the support of the replacement itself and pay its finite
+multiplicity before the gain or the spectral directions are selected. -/
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
 open Set Manifold Convergence Endpoint
 open scoped Classical ContDiff Manifold NNReal Topology
 
 variable {n : ℕ}
+
+def registeredClosedMultiplicity (n : ℕ) (charts : ℕ) : ℝ :=
+  (charts:ℝ) * (2*(Real.sqrt (n:ℝ)+1)+5)^n
+
+def registeredFineReplaceActive {M : Type*} [TopologicalSpace M] {d : ℕ}
+    (A : Finset (Fin d)) (U V : Fin d → M → CriticalEmbedding.E (criticalDim n)) (x : M) :=
+  A.filter fun i => x ∈ tsupport (U i) ∪ tsupport (V i)
 
 section Supports
 
@@ -97,8 +107,11 @@ variable {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
 private theorem actual_primary_count_gap (hn : 0 < n) :
     0 < (((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => dim) (fun _ => power) : ℝ≥0) : ℝ) *
       (par.β+par.η) - (n:ℝ)*2*par.β := by
-  have lower := samplingGridCountRate_spatial n 0 2 (fun _ : Unit => dim) (fun _ => power)
-  rw [samplingGridCountRate_loss] at lower
+  have lower : (n:ℝ)*2 ≤ (((n:ℝ≥0)*2 +
+      finiteSpectralCalibration n (fun _ : Unit => dim) (fun _ => power) : ℝ≥0) : ℝ) := by
+    have h : (n:ℝ≥0)*2 ≤ (n:ℝ≥0)*2 +
+        finiteSpectralCalibration n (fun _ : Unit => dim) (fun _ => power) := le_add_of_nonneg_right (by positivity)
+    exact_mod_cast h
   have np : 0 < (n:ℝ) := by exact_mod_cast hn
   linarith only [mul_le_mul_of_nonneg_right lower (add_pos par.beta_pos par.eta_pos).le,
     mul_pos np par.eta_pos]

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ActualPrimaryPalettePrice
 import CriticalEmbedding.Feedback.ElectionCosts
 import CriticalEmbedding.Feedback.TrimmedPrimary
 
@@ -308,21 +309,6 @@ theorem registered_flight_grid_gain {r : ℕ} (P : PhysicalFeedbackParameters n 
 
 #print axioms registered_flight_grid_gain
 
-private theorem registered_wide_probe_exists (d C : ℕ) :
-    ∃ Q : Finset (CriticalEmbedding.E d), ∀ y, dist y 0 ≤ (C:ℝ)+4 → ∃ q ∈ Q, dist y q < 1 := by
-  let O := fun y : CriticalEmbedding.E d => Metric.ball y 1
-  obtain ⟨Q,hQ⟩ := (isCompact_closedBall (0 : CriticalEmbedding.E d) ((C:ℝ)+4)).elim_finite_subcover
-    O (fun _ => Metric.isOpen_ball)
-    (fun y _ => mem_iUnion.mpr ⟨y,Metric.mem_ball_self zero_lt_one⟩)
-  refine ⟨Q,?_⟩
-  intro y hy
-  obtain ⟨q,hq⟩ := mem_iUnion.mp (hQ (Metric.mem_closedBall.mpr hy))
-  obtain ⟨mem,seen⟩ := mem_iUnion.mp hq
-  exact ⟨q,mem,Metric.mem_ball.mp seen⟩
-
-noncomputable def registeredWideProbeCount (d C : ℕ) : ℕ :=
-  (registered_wide_probe_exists d C).choose.card
-
 theorem ReachedGaussianPartition.registered_wide_room_bound (C : ℕ)
     (w : Pos) (bumps : E₀.PhysicalBumps R w)
     (B : Set M) (center : L → X)
@@ -405,6 +391,32 @@ def registeredCoarseCount (n C : ℕ) (M L : Type*) [TopologicalSpace M]
   registeredReturnCount n M L sheets +
     (C+1)^n * (Fintype.card L * registeredWideProbeCount n C *
       physicalMaterialOverlap (n:=n) M L) * sheets
+
+/-- Both box counts contain the same original return count. This comparison
+works for all sheet counts, including zero, without comparing probe sets. -/
+theorem registered_actual_coarse_dominate (n : ℕ) (M L : Type*) [TopologicalSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+    [Fintype L] (small large sheets : ℕ) :
+    registeredCoarseCount n large M L sheets ≤
+      registeredActualPaletteFactor n (Fintype.card L) large * registeredCoarseCount n small M L sheets := by
+  let m := physicalMaterialOverlap (n:=n) M L * sheets
+  let a := registeredReturnCount n M L sheets
+  let f := (large+1)^n * (Fintype.card L * registeredWideProbeCount n large)
+  have one : 1 ≤ (2:ℕ)^n := Nat.succ_le_of_lt (by positivity)
+  have hm : m ≤ a :=
+    (show m ≤ 2^n*m by simpa only [one_mul] using Nat.mul_le_mul_right m one).trans
+      (registeredReturnCount_bounds n M L sheets).1
+  have hs : a ≤ registeredCoarseCount n small M L sheets := by
+    unfold registeredCoarseCount
+    exact Nat.le_add_right _ _
+  have eq : registeredCoarseCount n large M L sheets = a + f*m := by
+    simp only [registeredCoarseCount,a,f,m,Nat.mul_assoc]
+  rw [eq]
+  exact palette_box_bound n (Fintype.card L) large m a _ hm hs
+
+#print axioms registered_actual_coarse_dominate
+
 
 #print axioms registeredCoarseCount
 
@@ -523,7 +535,6 @@ theorem ReachedGaussianPartition.registered_coarse_exact_tags [DecidableEq L] (C
     rw [chartEq] at seen
     exact seen
 
-
 theorem ReachedGaussianPartition.registered_coarse_receipt [DecidableEq L] (C : ℕ)
     {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
     (sheets angles order : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
@@ -581,7 +592,6 @@ theorem ReachedGaussianPartition.registered_coarse_receipt [DecidableEq L] (C : 
   refine ⟨?_,paid,letters.trans paid⟩
   exact (Nat.floor_le (by positivity : 0 ≤ (num:ℝ)*(9*T)^n)).trans_eq
     (registered_primary_count_price (n:=n) site.positive P.beta_pos.le num)
-
 
 /-- Use the same trimmed positions for the primary solve, the observed
 velocity and subsequent room counts. The coefficient of the grid count
@@ -1023,7 +1033,6 @@ theorem registered_fourth_count_on_physical_grid (site : Site)
     room window window sub price cap v P p placed₂ w Q q placed₃ slots cells used
 
 #print axioms registered_fourth_count_on_physical_grid
-
 
 end RegisteredNativeWindows
 

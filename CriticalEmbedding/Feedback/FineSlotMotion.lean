@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ActualPrimaryOccupancy
 import CriticalEmbedding.Feedback.ReadPaid
 
 noncomputable section
@@ -425,7 +426,6 @@ theorem registered_fine_slow_actual [DecidableEq L]
 
 end RegisteredFineActualSlot
 
-
 end RegisteredReadPaid
 end RegisteredFineShell
 
@@ -442,13 +442,6 @@ variable {L Cut : Type*} [Fintype L] [DecidableEq L] [Fintype Cut]
   {phase : (ℕ⊕ℕ) → M → ℝ} {wave : (ℕ⊕ℕ) → ℝ}
   {U : MixedPhysicalWeight (ℕ⊕ℕ) n M}
   (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U U U 0 Cut)
-
-/-- One index per occupied cell and unsigned primary slot. Both signs
-give witnesses of the same proposition on that pair. -/
-abbrev registeredFineSlotsUsed :=
-  {p : Cut × Fin U.weight.count // ∃ a, mixedGridCell G.labels a = p.1 ∧
-    (mixedGridLabel G.labels a = Finsupp.single (Sum.inl p.2.val) (2:ℤ) ∨
-      mixedGridLabel G.labels a = -Finsupp.single (Sum.inl p.2.val) (2:ℤ))}
 
 def registeredFineSlotEntry (p : registeredFineSlotsUsed G) : Fin G.count :=
   p.property.choose
@@ -786,7 +779,6 @@ local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw 
 variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
   (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
   (fun _ _ k ↦ nativeSamplingUnitBall k) r}
-
 
 section RegisteredFineContributions
 open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08

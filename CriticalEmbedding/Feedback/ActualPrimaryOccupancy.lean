@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.FineSlotMotion
+import CriticalEmbedding.Feedback.ActualPrimaryCover
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -13,6 +13,13 @@ variable {n : ℕ} {L M Cut : Type*} [Fintype L] [DecidableEq L] [Fintype Cut]
   {phase : (ℕ⊕ℕ) → M → ℝ} {wave : (ℕ⊕ℕ) → ℝ}
   {W : MixedPhysicalWeight (ℕ⊕ℕ) n M}
   (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) W W W 0 Cut)
+
+/-- One index per occupied cell and unsigned primary slot. Both signs
+give witnesses of the same proposition on that pair. -/
+abbrev registeredFineSlotsUsed :=
+  {p : Cut × Fin W.weight.count // ∃ a, mixedGridCell G.labels a = p.1 ∧
+    (mixedGridLabel G.labels a = Finsupp.single (Sum.inl p.2.val) (2:ℤ) ∨
+      mixedGridLabel G.labels a = -Finsupp.single (Sum.inl p.2.val) (2:ℤ))}
 
 /-- The unsigned used slot is an actually occupied old mode in its cell.
 Both signs of the selected word recover the same sampled primary label. -/

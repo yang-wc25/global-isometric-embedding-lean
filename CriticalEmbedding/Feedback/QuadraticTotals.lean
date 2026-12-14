@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ActualPrimaryCover
 import CriticalEmbedding.Feedback.CrossChartRows
 import CriticalEmbedding.Feedback.HarmonicModeBill
 
@@ -349,11 +350,6 @@ private theorem registered_pair_collect (cover : MixedPrimaryCover site W)
     exact (used a).image _
   · rw [← eq,(e (cellAt a)).right_inv (target _ (used a) hy)]
     exact hy
-
-/-- Uniform overlap of the enlarged *closed* native balls. This number
-is independent of the amplitude, the grid origins and the total box. -/
-def registeredClosedMultiplicity (n : ℕ) (charts : ℕ) : ℝ :=
-  (charts:ℝ) * (2*(Real.sqrt (n:ℝ)+1)+5)^n
 
 theorem registered_quadratic_closed_count
     (o : L → X) (mesh : Pos) (index : Cut → Fin n → ℤ)
