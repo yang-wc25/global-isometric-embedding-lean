@@ -378,7 +378,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       (Measure.pi law).real {draw|(fun i=>draw (e.2 i))∈bad e} ≤ (single:ℝ)/reserve+(pair:ℝ)/(reserve:ℝ)^2 := by
   classical
   intro law bad
-  have smooth(e:QuarticStratumTest Key):_root_.ContDiff ℝ (⊤:ℕ∞ω) (fun ξ=>(nativeRegisteredPencilMatrix
+  have smooth(e:QuarticStratumTest Key):_root_.ContDiff ℝ ∞ (fun ξ=>(nativeRegisteredPencilMatrix
       tensor (basis e) (rows e) ξ).det):=registered_pencil_smooth tensor (basis e) (rows e)
   constructor
   · rintro ⟨tag,letters⟩
