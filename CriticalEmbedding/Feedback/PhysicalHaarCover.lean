@@ -164,12 +164,13 @@ local notation "Ac" => P.assignedCover D₀ stress frame row metric sub compact 
 
 def assignedLabels (z : D₀.domain) :
     Fin P.count ≃ ((b : Fin (Ac z).count) × Fin ((Ac z).menu b).count) where
-  toFun j := ⟨0,j⟩
+  toFun j := ⟨(0 : Fin 1),j⟩
   invFun x := x.2
   left_inv _ := rfl
   right_inv x := by
     rcases x with ⟨b,j⟩
-    have single : b = (0 : Fin 1) := Subsingleton.elim _ _
+    have uniq : ∀ t : Fin 1, t = 0 := fun _ => Subsingleton.elim _ _
+    have single : b = (0 : Fin 1) := uniq b
     subst b
     rfl
 
