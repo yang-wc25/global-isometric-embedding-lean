@@ -109,6 +109,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_right_price
       rw [← dist_eq_norm]
       exact ((le_max_left _ _).trans (le_max_right _ _)).trans nearby
     have jet : ‖w.2.2 - outputOrbitJet (room.jet angular) z‖ ≤ r₀ := by
+      letI : NormedAddCommGroup (Fibre →L[ℝ] Out₁) := retainedMapNorm Fibre Out₁
+      letI : NormedSpace ℝ (Fibre →L[ℝ] Out₁) := retainedMapSpace Fibre Out₁
+      letI : SeminormedAddCommGroup (Model →L[ℝ] Fibre →L[ℝ] Out₁) :=
+        retainedMapSeminorm Model (Fibre →L[ℝ] Out₁)
       rw [← dist_eq_norm]
       exact ((le_max_right _ _).trans (le_max_right _ _)).trans nearby
     exact (T.haar_box k z hz w.1 stem w.2.1 row w.2.2 jet (stress z.val.1)
