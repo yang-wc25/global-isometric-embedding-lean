@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49362069544",
+  "timestamp_utc": "2026-12-14T18:55:26Z",
+  "commit_sha": "b2424819581305e2a75849730f2747c05a25823b",
+  "worker_session": "gh-actions-49362069544",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 36,
+    "removed": 252
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMeasuredMaterialNodes"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalStressChartChange",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalStressChartChange_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalStressChartForm",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalStressChartForm_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalPrescribedStressMetric",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalPrescribedStressMetric_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalPrescribedStressMetric_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalPrescribedStressMetric_eq_iff",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalStressChartDemand",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalStressChartDemand_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.existsUnique_originalStressChartDemand",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalPrescribedRow_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalMixedChartDemand",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalMixedChartDemand_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalMixedChartDemand_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.movingOriginalMixedRead_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.prescribedStressDirection",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.prescribedStressDirection_kernel_unit",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.on_full_original_kernel_of_unit",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalSampleJetAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalSampleTables",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.full_table_original_sample",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.source_sample_original_signed_rows",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_sample_metric_row_eq",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalOpenedPair",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.measured_signed_node_on_original_cone",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.namedMixedStressRow",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartOutputCovector_coordinates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.namedMixedStressRow_covector",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.named_full_transpose_iff",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.namedOriginalJetTable",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fullShapeJetTableFor_named",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.actual_sample_named_transpose",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.installed_high_named_transpose",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.named_output_from_basis",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.namedMeanRow",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_named_mean_decomposition",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_named_projection_differential",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_normal_mean_sample_readings"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMeasuredMaterialNodes.lean": {
+      "bytes": 49169,
+      "git_blob_sha": "46ff64e9517f3caa44417fbaf85f0b2fa2927e41"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 87.52,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMeasuredMaterialNodes",
+      "exit_code": 1,
+      "duration_sec": 78.04,
+      "output_bytes": 3483366
+    }
+  ]
+}
