@@ -3353,10 +3353,49 @@ private theorem spatial_variable_demand_price {X A S B : Type*}
     price (fun t ht => fees t (ht.trans ik))
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left bound (by positivity)) (norm_nonneg _)
 
-/-- After a spatial chart and its forcing have been chosen, the earlier
-operator price gives all spatial derivatives. The row needs to be onto
-at the center alone. Its jets and those of the actual forcing enter the
-displayed factorial and Leibniz costs. -/
+/-- The already purchased canonical right inverse and complete readers
+price all spatial derivatives on the actual Gram-invertible locus.
+The original factorial and Leibniz costs are unchanged. -/
+theorem FullMeanReaderJetPrice.spatial_of_prices {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X}
+    (opened : IsOpen Ω) (smoothRow : ContDiffOn ℝ ∞ row Ω) (smoothDemand : ContDiffOn ℝ ∞ demand Ω)
+    (x : X) (hx : x∈Ω) (order : ℕ) (price : ℝ)
+    (inversePrice : FullMetricRowJetPrice metric order price (row x))
+    (readerPrice : FullMeanReaderJetPrice metric order price (row x)) (k : ℕ) (hk : k≤order) :
+    let scale := spatialRowJetScale row x order
+    let fee := spatialMeanReaderFee row demand x order k price
+    ‖iteratedFDeriv ℝ k (fun z => metricRowRightInverse metric (row z)) x‖≤
+        (k.factorial:ℝ)*price*scale^k ∧
+    ‖iteratedFDeriv ℝ k (fun z => metricKernelProjection metric (row z)) x‖≤
+        (k.factorial:ℝ)*price*scale^k ∧
+    ‖iteratedFDeriv ℝ k (fun z => metricRowCoefficient metric (row z) (demand z)) x‖≤fee ∧
+    ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (metricKernelProjection metric (row z))) x‖≤fee := by
+  intro scale fee
+  let A := S₁→L[ℝ] N₁
+  let U := {F : A | (metricRowGram metric F).IsInvertible}
+  have gs : ContDiff ℝ ∞ (metricRowGram metric (W := N₁)) :=
+    contDiff_id.clm_comp ((contDiff_const (c := metric.symm.toContinuousLinearMap)).clm_comp
+      (contDiff_metricRowTranspose (k := ∞)))
+  have oU : IsOpen U := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage gs.continuous
+  have hr : row x∈U := inversePrice.gram_isInvertible
+  let R : A→N₁→L[ℝ] S₁ := metricRowRightInverse metric
+  let P : A→S₁→L[ℝ] S₁ := metricKernelProjection metric
+  have rs : ContDiffOn ℝ ∞ R U := fun F hF =>
+    (contDiffAt_metricRowRightInverse_of_gram (k := ∞) (x := F)
+      (fun _ : A => metric) id contDiffAt_const contDiffAt_id hF).contDiffWithinAt
+  have ps : ContDiffOn ℝ ∞ P U :=
+    (contDiffOn_const (c := ContinuousLinearMap.id ℝ S₁)).sub
+      (rs.clm_comp contDiff_id.contDiffOn)
+  have rb (i : ℕ) (hi : i≤k) := inversePrice.2.2.2 i (hi.trans hk)
+  have pb (i : ℕ) (hi : i≤k) := readerPrice.2.1 i (hi.trans hk)
+  exact ⟨spatial_operator_comp_price row R opened oU smoothRow rs x hx hr order k hk price rb,
+    spatial_operator_comp_price row P opened oU smoothRow ps x hx hr order k hk price pb,
+    spatial_variable_demand_price row R demand opened oU smoothRow rs smoothDemand x hx hr order k hk price rb,
+    spatial_variable_demand_price row P demand opened oU smoothRow ps smoothDemand x hx hr order k hk price pb⟩
+
+/-- A positive metric and an onto row recover the inverse price from the
+already priced complete readers before applying the spatial estimates. -/
 theorem FullMeanReaderJetPrice.spatial_of_surjective {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
     (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X}
@@ -3372,29 +3411,13 @@ theorem FullMeanReaderJetPrice.spatial_of_surjective {X : Type*} [NormedAddCommG
         (k.factorial:ℝ)*price*scale^k ∧
     ‖iteratedFDeriv ℝ k (fun z => metricRowCoefficient metric (row z) (demand z)) x‖≤fee ∧
     ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (metricKernelProjection metric (row z))) x‖≤fee := by
-  intro scale fee
   have inversePrice := FullMeanReaderJetPrice.metric_row_price
     metric positive order price (row x) onto readerPrice
-  let A := S₁→L[ℝ] N₁
-  let U := {F : A | Surjective F}
-  have oU : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
-  have hr : row x∈U := inversePrice.1
-  let R : A→N₁→L[ℝ] S₁ := metricRowRightInverse metric
-  let P : A→S₁→L[ℝ] S₁ := metricKernelProjection metric
-  have rs : ContDiffOn ℝ ∞ R U := fun F hF =>
-    (metricRowRightInverse_smooth metric positive F hF).contDiffWithinAt
-  have ps : ContDiffOn ℝ ∞ P U :=
-    contDiffOn_metricKernelProjection (fun _ : A => metric) id contDiffOn_const contDiff_id.contDiffOn
-      (fun _ _ => positive) (fun _ h => h)
-  have rb (i : ℕ) (hi : i≤k) := inversePrice.2.2.2 i (hi.trans hk)
-  have pb (i : ℕ) (hi : i≤k) := readerPrice.2.1 i (hi.trans hk)
-  exact ⟨spatial_operator_comp_price row R opened oU smoothRow rs x hx hr order k hk price rb,
-    spatial_operator_comp_price row P opened oU smoothRow ps x hx hr order k hk price pb,
-    spatial_variable_demand_price row R demand opened oU smoothRow rs smoothDemand x hx hr order k hk price rb,
-    spatial_variable_demand_price row P demand opened oU smoothRow ps smoothDemand x hx hr order k hk price pb⟩
+  exact FullMeanReaderJetPrice.spatial_of_prices metric row demand opened
+    smoothRow smoothDemand x hx order price inversePrice readerPrice k hk
 
-/-- The original full-row interface uses only its surjectivity field here.
-The inverse jets are recovered from the already priced complete readers. -/
+/-- The original interface consumes the previously purchased inverse
+and reader jets at their original common price. -/
 theorem FullMeanReaderJetPrice.spatial {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
     (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X}
@@ -3410,10 +3433,32 @@ theorem FullMeanReaderJetPrice.spatial {X : Type*} [NormedAddCommGroup X] [Norme
         (k.factorial:ℝ)*price*scale^k ∧
     ‖iteratedFDeriv ℝ k (fun z => metricRowCoefficient metric (row z) (demand z)) x‖≤fee ∧
     ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (metricKernelProjection metric (row z))) x‖≤fee := by
-  exact FullMeanReaderJetPrice.spatial_of_surjective metric positive row demand opened
-    smoothRow smoothDemand x hx order price inversePrice.1 readerPrice k hk
+  exact FullMeanReaderJetPrice.spatial_of_prices metric row demand opened
+    smoothRow smoothDemand x hx order price inversePrice readerPrice k hk
 
 /-- The actual normal mean coefficient carries the factor `-1/2`. -/
+theorem FullMeanReaderJetPrice.spatial_normal_mean_of_prices {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X} (opened : IsOpen Ω)
+    (sr : ContDiffOn ℝ ∞ row Ω) (sd : ContDiffOn ℝ ∞ demand Ω) (x : X) (hx : x∈Ω)
+    (J : ℕ) (K : ℝ) (hR : FullMetricRowJetPrice metric J K (row x))
+    (hP : FullMeanReaderJetPrice metric J K (row x)) (k : ℕ) (hk : k≤J) :
+    ‖iteratedFDeriv ℝ k (fun z => (-1/2:ℝ) • metricRowCoefficient metric (row z) (demand z)) x‖≤
+      (1/2:ℝ)*spatialMeanReaderFee row demand x J k K := by
+  let coef := fun z => metricRowCoefficient metric (row z) (demand z)
+  have bound := (FullMeanReaderJetPrice.spatial_of_prices metric row demand opened sr sd x hx J K hR hP k hk).2.2.1
+  have rs := contDiffAt_metricRowRightInverse_of_gram
+    (fun _ : X => metric) row contDiffAt_const
+    (sr.contDiffAt (opened.mem_nhds hx)) hR.gram_isInvertible
+  have sc : ContDiffAt ℝ ∞ coef x := (sd.contDiffAt (opened.mem_nhds hx)).clm_comp rs
+  have d : ContDiffAt ℝ k coef x := sc.of_le (by simp)
+  change ‖iteratedFDeriv ℝ k (fun z => (-1/2:ℝ) • coef z) x‖≤_
+  rw [iteratedFDeriv_const_smul_apply' (a:=(-1/2:ℝ)) d,norm_smul]
+  have half : ‖(-1/2:ℝ)‖=1/2 := by norm_num
+  rw [half]
+  exact mul_le_mul_of_nonneg_left bound (by norm_num)
+
+/-- The original normal-mean interface reuses the purchased prices. -/
 theorem FullMeanReaderJetPrice.spatial_normal_mean {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
     (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X} (opened : IsOpen Ω)
@@ -3422,17 +3467,8 @@ theorem FullMeanReaderJetPrice.spatial_normal_mean {X : Type*} [NormedAddCommGro
     (hP : FullMeanReaderJetPrice metric J K (row x)) (k : ℕ) (hk : k≤J) :
     ‖iteratedFDeriv ℝ k (fun z => (-1/2:ℝ) • metricRowCoefficient metric (row z) (demand z)) x‖≤
       (1/2:ℝ)*spatialMeanReaderFee row demand x J k K := by
-  let coef := fun z => metricRowCoefficient metric (row z) (demand z)
-  have bound := (FullMeanReaderJetPrice.spatial metric positive row demand opened sr sd x hx J K hR hP k hk).2.2.1
-  have rs := (metricRowRightInverse_smooth metric positive (row x) hR.1).comp x
-    (sr.contDiffAt (opened.mem_nhds hx))
-  have sc : ContDiffAt ℝ ∞ coef x := (sd.contDiffAt (opened.mem_nhds hx)).clm_comp rs
-  have d : ContDiffAt ℝ k coef x := sc.of_le (by simp)
-  change ‖iteratedFDeriv ℝ k (fun z => (-1/2:ℝ) • coef z) x‖≤_
-  rw [iteratedFDeriv_const_smul_apply' (a:=(-1/2:ℝ)) d,norm_smul]
-  have half : ‖(-1/2:ℝ)‖=1/2 := by norm_num
-  rw [half]
-  exact mul_le_mul_of_nonneg_left bound (by norm_num)
+  exact FullMeanReaderJetPrice.spatial_normal_mean_of_prices metric row demand opened
+    sr sd x hx J K hR hP k hk
 
 /-- The complete position price includes all derivatives of the normal
 frame and all derivatives of the true coefficient. Riesz conversion is
@@ -3510,6 +3546,35 @@ theorem FullMeanReaderJetPrice.weighted_normal_position {X Y : Type*}
 /-- Row and kernel parts of the original varying forcing in the spatial
 coordinate. Their sum is the original forcing on every stress, so the
 row part has a direct bound by its kernel complement and the full input. -/
+theorem FullMeanReaderJetPrice.spatial_demand_parts_of_prices {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X} (opened : IsOpen Ω)
+    (sr : ContDiffOn ℝ ∞ row Ω) (sd : ContDiffOn ℝ ∞ demand Ω) (x : X) (hx : x∈Ω)
+    (J : ℕ) (K : ℝ) (hR : FullMetricRowJetPrice metric J K (row x))
+    (hP : FullMeanReaderJetPrice metric J K (row x)) (k : ℕ) (hk : k≤J) :
+    let a := fun z => fullRowDemand metric (row z) (demand z)
+    let b := fun z => fullKernelDemand metric (row z) (demand z)
+    let fee := spatialMeanReaderFee row demand x J k K
+    iteratedFDeriv ℝ k a x+iteratedFDeriv ℝ k b x=iteratedFDeriv ℝ k demand x ∧
+    ‖iteratedFDeriv ℝ k a x‖≤‖iteratedFDeriv ℝ k demand x‖+fee ∧
+      ‖iteratedFDeriv ℝ k b x‖≤fee := by
+  intro a b fee
+  have dr := sr.contDiffAt (opened.mem_nhds hx)
+  have rs := contDiffAt_metricRowRightInverse_of_gram
+    (fun _ : X => metric) row contDiffAt_const dr hR.gram_isInvertible
+  have ps := (contDiffAt_const (c := ContinuousLinearMap.id ℝ S₁)).sub (rs.clm_comp dr)
+  have eq : a=demand-b := funext fun z => eq_sub_iff_add_eq.mpr (fullDemandParts_sum metric (row z) (demand z))
+  have dz : ContDiffAt ℝ k demand x := (sd.contDiffAt (opened.mem_nhds hx)).of_le (by simp)
+  have bz : ContDiffAt ℝ k b x :=
+    ((sd.contDiffAt (opened.mem_nhds hx)).clm_comp ps).of_le (by simp)
+  have identity : iteratedFDeriv ℝ k a x=iteratedFDeriv ℝ k demand x-iteratedFDeriv ℝ k b x := by
+    rw [eq,iteratedFDeriv_sub_apply dz bz]
+  have bound := (FullMeanReaderJetPrice.spatial_of_prices metric row demand opened sr sd x hx J K hR hP k hk).2.2.2
+  refine ⟨eq_sub_iff_add_eq.mp identity,?_,bound⟩
+  rw [identity]
+  exact (norm_sub_le _ _).trans (add_le_add le_rfl bound)
+
+/-- The original demand-part interface uses the same purchased prices. -/
 theorem FullMeanReaderJetPrice.spatial_demand_parts {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (positive : ∀ Q:S₁,Q≠0→0<metric Q Q)
     (row : X→S₁→L[ℝ] N₁) (demand : X→StrongDual ℝ S₁) {Ω : Set X} (opened : IsOpen Ω)
@@ -3522,24 +3587,8 @@ theorem FullMeanReaderJetPrice.spatial_demand_parts {X : Type*} [NormedAddCommGr
     iteratedFDeriv ℝ k a x+iteratedFDeriv ℝ k b x=iteratedFDeriv ℝ k demand x ∧
     ‖iteratedFDeriv ℝ k a x‖≤‖iteratedFDeriv ℝ k demand x‖+fee ∧
       ‖iteratedFDeriv ℝ k b x‖≤fee := by
-  intro a b fee
-  let U := {F : S₁→L[ℝ] N₁ | Surjective F}
-  let V := Ω∩row ⁻¹' U
-  have openedV : IsOpen V := isOpen_spatial_operator_domain row opened
-    CriticalEmbedding.Stress.isOpen_surjective_finite_target sr.continuousOn
-  have hv : x∈V := ⟨hx,hR.1⟩
-  have sub : V⊆Ω := fun _ h => h.1
-  have smooth := fullDemandParts_smoothOn metric positive row demand (sr.mono sub)
-    (sd.mono sub) (fun _ h => h.2)
-  have eq : a=demand-b := funext fun z => eq_sub_iff_add_eq.mpr (fullDemandParts_sum metric (row z) (demand z))
-  have dz : ContDiffAt ℝ k demand x := (sd.contDiffAt (opened.mem_nhds hx)).of_le (by simp)
-  have bz : ContDiffAt ℝ k b x := (smooth.2.contDiffAt (openedV.mem_nhds hv)).of_le (by simp)
-  have identity : iteratedFDeriv ℝ k a x=iteratedFDeriv ℝ k demand x-iteratedFDeriv ℝ k b x := by
-    rw [eq,iteratedFDeriv_sub_apply dz bz]
-  have bound := (FullMeanReaderJetPrice.spatial metric positive row demand opened sr sd x hx J K hR hP k hk).2.2.2
-  refine ⟨eq_sub_iff_add_eq.mp identity,?_,bound⟩
-  rw [identity]
-  exact (norm_sub_le _ _).trans (add_le_add le_rfl bound)
+  exact FullMeanReaderJetPrice.spatial_demand_parts_of_prices metric row demand opened
+    sr sd x hx J K hR hP k hk
 
 /-- The two full demands of a spatially weighted chart are priced with
 the same previously bought K. All derivatives of its actual local weight
@@ -7201,11 +7250,14 @@ end ElectedNamedTranspose
 #print axioms FullMeanReaderJetPrice.dilated_weighted_demand_parts
 #print axioms original_terminal_dilated_demand_at
 #print axioms original_terminal_weighted_demand_at
+#print axioms FullMeanReaderJetPrice.spatial_demand_parts_of_prices
 #print axioms FullMeanReaderJetPrice.spatial_demand_parts
 #print axioms FullMeanReaderJetPrice.weighted_spatial_demand_parts
 #print axioms FullMeanReaderJetPrice.fixed_demand
+#print axioms FullMeanReaderJetPrice.spatial_of_prices
 #print axioms FullMeanReaderJetPrice.spatial_of_surjective
 #print axioms FullMeanReaderJetPrice.spatial
+#print axioms FullMeanReaderJetPrice.spatial_normal_mean_of_prices
 #print axioms FullMeanReaderJetPrice.spatial_normal_mean
 #print axioms FullMeanReaderJetPrice.spatial_normal_position
 #print axioms FullMeanReaderJetPrice.weighted_normal_position
