@@ -2858,17 +2858,24 @@ theorem fullDemandParts_sum (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
   ext Q
   exact completeMeanReaders_decompose metric F demand Q
 
-/-- The two pieces are exact on the full row and on its kernel. The row
-piece gives the identical coefficient of the normal position. -/
-theorem fullDemandParts_exact (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
-    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (F : S₁→L[ℝ] N₁)
-    (onto : Surjective F) (demand : StrongDual ℝ S₁) :
+/-- The full-demand decomposition and its coefficient identities hold for
+the canonical operators at every row. In the singular case their total
+inverse is zero; no surjectivity or positivity is needed for these identities. -/
+theorem fullDemandParts_exact_canonical (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (F : S₁→L[ℝ] N₁) (demand : StrongDual ℝ S₁) :
     fullRowDemand metric F demand+fullKernelDemand metric F demand=demand ∧
     (∀ Q∈F.ker,fullRowDemand metric F demand Q=0 ∧ fullKernelDemand metric F demand Q=demand Q) ∧
     metricRowCoefficient metric F (fullRowDemand metric F demand)=metricRowCoefficient metric F demand ∧
     metricRowCoefficient metric F (fullKernelDemand metric F demand)=0 := by
   let R := metricRowRightInverse metric F
-  have right : Function.RightInverse R F := metricRowRightInverse_rightInverse metric positive F onto
+  have absorb (w : N₁) : R (F (R w)) = R w := by
+    by_cases inv : (metricRowGram metric F).IsInvertible
+    · have right : Function.RightInverse R F := fun y => inv.self_apply_inverse y
+      exact congrArg R (right w)
+    · have zeroR : metricRowRightInverse metric F = 0 := by
+        rw [metricRowRightInverse, ContinuousLinearMap.inverse_of_not_isInvertible inv,
+          ContinuousLinearMap.comp_zero, ContinuousLinearMap.comp_zero]
+      simp only [R, zeroR, _root_.zero_apply]
   refine ⟨fullDemandParts_sum metric F demand,?_,?_,?_⟩
   · intro Q hQ
     have zero : F Q=0 := hQ
@@ -2879,23 +2886,32 @@ theorem fullDemandParts_exact (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
       rw [metricKernelProjection_of_mem metric F Q hQ]
   · ext w
     change demand (R (F (R w)))=demand (R w)
-    rw [right w]
+    rw [absorb w]
   · ext w
     change demand (R w-R (F (R w)))=0
-    rw [right w,sub_self,map_zero]
+    rw [absorb w,sub_self,map_zero]
+
+/-- The original full-row interface specializes the canonical identities. -/
+theorem fullDemandParts_exact (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (F : S₁→L[ℝ] N₁)
+    (onto : Surjective F) (demand : StrongDual ℝ S₁) :
+    fullRowDemand metric F demand+fullKernelDemand metric F demand=demand ∧
+    (∀ Q∈F.ker,fullRowDemand metric F demand Q=0 ∧ fullKernelDemand metric F demand Q=demand Q) ∧
+    metricRowCoefficient metric F (fullRowDemand metric F demand)=metricRowCoefficient metric F demand ∧
+    metricRowCoefficient metric F (fullKernelDemand metric F demand)=0 := by
+  exact fullDemandParts_exact_canonical metric F demand
 
 /-- The same scalar weight is applied to both full demands. Only the
 row part contributes to the true normal coefficient. -/
-theorem fullDemandParts_weighted (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
-    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (F : S₁→L[ℝ] N₁)
-    (onto : Surjective F) (demand : StrongDual ℝ S₁) (weight : ℝ) :
+theorem fullDemandParts_weighted_canonical (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (F : S₁→L[ℝ] N₁) (demand : StrongDual ℝ S₁) (weight : ℝ) :
     let a := weight • fullRowDemand metric F demand
     let b := weight • fullKernelDemand metric F demand
     a+b=weight • demand ∧ (∀ Q∈F.ker,a Q=0 ∧ b Q=weight*demand Q) ∧
       metricRowCoefficient metric F a=weight • metricRowCoefficient metric F demand ∧
       metricRowCoefficient metric F b=0 := by
   intro a b
-  obtain ⟨sum,split,same,zero⟩ := fullDemandParts_exact metric positive F onto demand
+  obtain ⟨sum,split,same,zero⟩ := fullDemandParts_exact_canonical metric F demand
   have scale (T : StrongDual ℝ S₁) :
       metricRowCoefficient metric F (weight • T)=weight • metricRowCoefficient metric F T := by
     ext w
@@ -2909,6 +2925,17 @@ theorem fullDemandParts_weighted (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
       congrArg (fun v : ℝ => weight*v) (split Q h).2⟩
   · change metricRowCoefficient metric F (weight • fullKernelDemand metric F demand)=0
     rw [scale,zero,smul_zero]
+
+/-- The original weighted full-row interface retains the identical decomposition. -/
+theorem fullDemandParts_weighted (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (F : S₁→L[ℝ] N₁)
+    (onto : Surjective F) (demand : StrongDual ℝ S₁) (weight : ℝ) :
+    let a := weight • fullRowDemand metric F demand
+    let b := weight • fullKernelDemand metric F demand
+    a+b=weight • demand ∧ (∀ Q∈F.ker,a Q=0 ∧ b Q=weight*demand Q) ∧
+      metricRowCoefficient metric F a=weight • metricRowCoefficient metric F demand ∧
+      metricRowCoefficient metric F b=0 := by
+  exact fullDemandParts_weighted_canonical metric F demand weight
 
 /-- Naturality of the entire weighted right inverse and kernel projection
 under actual equivalences of both stress and output. The two domain
@@ -6055,10 +6082,10 @@ theorem original_terminal_weighted_demand_at
     (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded)
     (c:=c) (j:=j) g materialCore inside hf solved metric order δ₁ price bought
     (e.symm y) material (inside material) s late output (row y) close
-  obtain ⟨sum,ker,same,zero⟩ := fullDemandParts_weighted metric positive F hR.1 T (patchWeight y)
+  obtain ⟨sum,ker,same,zero⟩ := fullDemandParts_weighted_canonical metric F T (patchWeight y)
   refine ⟨e.right_inv hy,sum,ker,same,zero,?_⟩
   intro k hk
-  exact FullMeanReaderJetPrice.weighted_spatial_demand_parts metric positive row demand patchWeight
+  exact FullMeanReaderJetPrice.weighted_spatial_demand_parts_of_prices metric row demand patchWeight
     opened sr sd sw y atPoint order price hR hP k hk
 
 /-- The original material window pays the full row and kernel reader prices at this
@@ -6105,10 +6132,10 @@ theorem original_terminal_dilated_demand_at
     (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded)
     (c:=c) (j:=j) g materialCore inside hf solved metric order δ₁ price bought
     (e.symm y) material (inside material) s late output (row y) close
-  obtain ⟨sum,ker,same,zero⟩ := fullDemandParts_weighted metric positive F hR.1 T (patchWeight y)
+  obtain ⟨sum,ker,same,zero⟩ := fullDemandParts_weighted_canonical metric F T (patchWeight y)
   refine ⟨e.right_inv hy,sum,ker,same,zero,?_⟩
   intro k hk
-  exact FullMeanReaderJetPrice.dilated_weighted_demand_parts metric positive row demand patchWeight
+  exact FullMeanReaderJetPrice.dilated_weighted_demand_parts_of_prices metric row demand patchWeight
     opened sr sd sw v order rj dj wj y atPoint obs price hR hP k hk
 
 /-- Use one *already purchased* operator radius on the actual terminal
@@ -7282,6 +7309,7 @@ end ElectedNamedTranspose
 #print axioms MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
 #print axioms nominalUnitChartCore_contains_terminal
 #print axioms completeMeanReaders_decompose
+#print axioms fullDemandParts_exact_canonical
 #print axioms fullDemandParts_exact
 #print axioms fullMetricRow_transport
 #print axioms fullMetricRow_output_change
@@ -7289,6 +7317,7 @@ end ElectedNamedTranspose
 #print axioms fullDemandParts_transport
 #print axioms fullDemandParts_transport_jets
 #print axioms completeObservation_demand_transport
+#print axioms fullDemandParts_weighted_canonical
 #print axioms fullDemandParts_weighted
 #print axioms exists_weighted_frozen_projection_price
 #print axioms weighted_affine_output_row
