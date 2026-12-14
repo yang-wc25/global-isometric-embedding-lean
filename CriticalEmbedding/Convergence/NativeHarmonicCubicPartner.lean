@@ -82,7 +82,7 @@ private theorem native_cubic_partner_mass
       (fun _ _ ↦ abs_nonneg _) (Finsupp.mem_support_iff.mpr nonzero)).trans mass)⟩
   have off : m j = 0 := by
     by_contra hj
-    exact diff (Finset.card_le_one.mp single (Finsupp.mem_support_iff.mpr hj)
+    exact diff (Finset.card_le_one.mp single j (Finsupp.mem_support_iff.mpr hj) l
       (Finsupp.mem_support_iff.mpr live))
   have zero : w j = 0 := by
     rcases sign with rfl | rfl
