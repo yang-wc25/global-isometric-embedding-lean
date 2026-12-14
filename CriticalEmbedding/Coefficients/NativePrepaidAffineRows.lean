@@ -142,7 +142,7 @@ theorem prepaid_scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O
     (s*μ)⁻¹ • ((combined z).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
       ((firstJetNormal (fderiv ℝ F z)).starProjection (fderiv ℝ (fderiv ℝ F) z v w))
   rw [sameProjection,two]
-  simp only [ContinuousLinearMap.comp_id,ContinuousLinearMap.smul_apply,map_smul,smul_smul,mul_inv_rev]
+  simp only [ContinuousLinearMap.comp_id,ContinuousLinearMap.smul_apply,map_smul,smul_smul,_root_.mul_inv_rev]
 
 theorem prepaid_physical_chart_immersion (F : M→Target) (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) F x)) (e : OpenPartialHomeomorph M Model)
