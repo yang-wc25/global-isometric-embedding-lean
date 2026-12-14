@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.ObservedSlot
+import CriticalEmbedding.Feedback.RadialPaymentInputs
 import CriticalEmbedding.Feedback.CalibratedGridSeeds
 
 noncomputable section
@@ -17,25 +18,6 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Row" => κ →₀ ℤ
 local notation "Weight" => MixedPhysicalWeight κ n M
-
-/-- Retain the original mean and concatenate both quadratures of the
-oscillatory lists. No multiplier is applied to the installed fields. -/
-def MixedPhysicalWeight.appendModes (A B : Weight) : Weight :=
-  let J := Fin A.weight.count ⊕ Fin B.weight.count
-  let pick := (Fintype.equivFin J).symm
-  { weight := {
-      count := Fintype.card J
-      mean := A.weight.mean
-      meanSmooth := A.weight.meanSmooth
-      realField := fun j => Sum.elim A.weight.realField B.weight.realField (pick j)
-      imagField := fun j => Sum.elim A.weight.imagField B.weight.imagField (pick j)
-      wavelength := fun j => Sum.elim A.weight.wavelength B.weight.wavelength (pick j)
-      realSmooth := by
-        intro j
-        cases pick j with
-        | inl i => exact A.weight.realSmooth i
-        | inr i => exact B.weight.realSmooth i }
-    label := fun j => Sum.elim A.label B.label (pick j) }
 
 theorem MixedPhysicalWeight.appendModes_field (A B : Weight) (zero : B.weight.mean = 0) :
     (A.appendModes B).weight.field = A.weight.field + B.weight.field := by
@@ -435,33 +417,6 @@ theorem registered_grid_loss (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : 
   exact (add_le_add (add_le_add (le_refl (0:ℝ))
     (mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((i.val+2:ℕ):ℝ))))
     (le_refl (((book.1 i).loss:ℝ)*(P.β+P.η)))).trans cap
-
-/-- Spend the unused part of the loss allowance directly in the active
-source sum. Neither the source nor either returned mode is changed. -/
-theorem registered_mode_sums {h A g B K E₀ S₀ velocity error loss : ℝ} {L r : ℕ}
-    (hh : 0 < h) (h1 : h ≤ 1) (hA : 0 ≤ A) (smallA : A ≤ 1/100)
-    (hr : r ≤ 2) (hB : 0 ≤ B) (hK : 0 ≤ K) (hE : 0 ≤ E₀)
-    (reserve : loss ≤ 1/160) (depth : 3 ≤ g*((L+1 : ℕ) : ℝ))
-    (move : K*B*h^(3/160:ℝ) ≤ 1) (last : E₀*B*h^(3/160:ℝ) ≤ 1) :
-    let v := h^A
-    let i := r+1
-    S₀ ≤ B*h^(-loss)*v^(-3*(r : ℝ)/2) →
-    velocity ≤ K*v^(-3/2 : ℝ)*S₀ →
-    error ≤ E₀*h^(g*((L+1 : ℕ) : ℝ))*S₀ →
-    (Real.sqrt h)^(i+1)*velocity ≤ 1 * (h^(((i : ℝ)+1)/2-1/40)*v^(-3*(i : ℝ)/2)) ∧
-    (Real.sqrt h)^(i+1)*error ≤ 1*h^(2+1/8 : ℝ) := by
-  intro v i active movement residual
-  have charged : S₀ ≤ (B*h^(3/160:ℝ))*h^(-(loss+3/160))*v^(-3*(r : ℝ)/2) := by
-    rw [mul_assoc B,←Real.rpow_add hh,show (3:ℝ)/160 + -(loss+3/160) = -loss by ring]
-    exact active
-  have entered : loss+3/160 ≤ 1/40 := by linarith only [reserve]
-  have paid := integerReturn_quartic_purchase (r:=r) (L:=L) hh h1 hA smallA hr
-    (mul_nonneg hB (Real.rpow_nonneg hh.le _)) hK hE entered depth charged movement residual
-  rw [mul_assoc] at move last
-  have vv : 0 < v := Real.rpow_pos_of_pos hh _
-  exact ⟨paid.1.trans (mul_le_mul_of_nonneg_right move
-      (mul_nonneg (Real.rpow_nonneg hh.le _) (Real.rpow_nonneg vv.le _))),
-    paid.2.trans (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg hh.le _))⟩
 
 /-- A common amplitude allowance for the returned seeds. The number of
 primary carriers is charged at its preselected coefficient. -/

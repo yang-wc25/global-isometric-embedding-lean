@@ -7,48 +7,12 @@ open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
 
-theorem marked_union_count {κ : Type*} [DecidableEq κ] (s t : Finset κ)
-    {h a b u v : ℝ} (pos : 0 < h) (small : h ≤ 1) (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hs : (s.card:ℝ) ≤ a*h^(-u)) (ht : (t.card:ℝ) ≤ b*h^(-v)) :
-    ((s ∪ t).card:ℝ) ≤ (a+b)*h^(-max u v) := by
-  rw [add_mul]
-  have card : ((s ∪ t).card:ℝ) ≤ (s.card:ℝ) + (t.card:ℝ) := by
-    exact_mod_cast Finset.card_union_le s t
-  exact card.trans (add_le_add
-    (hs.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge pos small
-      (neg_le_neg (le_max_left u v))) ha))
-    (ht.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge pos small
-      (neg_le_neg (le_max_right u v))) hb)))
-
 variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
 local notation "X" => E n
 local notation "Weight" => MixedPhysicalWeight κ n M
 local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Row" => κ →₀ ℤ
-
-theorem appended_label_at (V W : Weight) (x : M) (f : Row → Prop)
-    (left : ∀ i, x ∈ tsupport (V.weight.realField i) ∪ tsupport (V.weight.imagField i) → f (V.label i))
-    (right : ∀ i, x ∈ tsupport (W.weight.realField i) ∪ tsupport (W.weight.imagField i) → f (W.label i)) :
-    ∀ i, x ∈ tsupport ((V.appendModes W).weight.realField i) ∪
-      tsupport ((V.appendModes W).weight.imagField i) → f ((V.appendModes W).label i) := by
-  intro i
-  simp only [MixedPhysicalWeight.appendModes]
-  cases (Fintype.equivFin (Fin V.weight.count ⊕ Fin W.weight.count)).symm i with
-  | inl a => exact left a
-  | inr a => exact right a
-
-theorem palette_letter_at (L : Site) (U : Weight) (P : MixedPrimaryCover L U)
-    (b : «ι») (O : Set X) (p : Finset κ) (sub : fourierCellPrimaryPalette L U P b O ⊆ p)
-    (y : X) (hy : y ∈ O) (i : Fin U.weight.count)
-    (active : (L.chart b).symm y ∈ tsupport (U.weight.realField i) ∪ tsupport (U.weight.imagField i)) :
-    U.label i ∈ integerPrimaryWords p 1 := by
-  classical
-  have body := active.elim (fun h ↦ P.realBody i h) (fun h ↦ P.imagBody i h)
-  have mem : P.primary i ∈ fourierCellPrimaryPalette L U P b O :=
-    Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,y,hy,body⟩,rfl⟩
-  exact integerPrimaryWords_of_letter ((mem_integerPrimaryLetters p _).2
-    (Or.inr ⟨P.primary i,sub mem,P.label i⟩))
 
 /-- A fresh mode belongs to the second weight by padding its single
 letter with zero. Only the old part of that weight uses a quadratic
