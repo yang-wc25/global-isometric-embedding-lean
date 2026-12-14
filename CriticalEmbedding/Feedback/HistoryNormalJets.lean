@@ -59,8 +59,8 @@ theorem normal_integrated_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace �
     (((integrable_floor_gaussian n hc).const_mul B).const_mul factor⁻¹)
     (ae_of_all _ upper)
   apply (mul_le_mul_of_nonneg_left bound pos.le).trans
-  rw [integral_const_mul,integral_const_mul,← mul_assoc,mul_inv_cancel₀ pos.ne',one_mul] <;>
-    exact le_rfl
+  rw [integral_const_mul,integral_const_mul,← mul_assoc,mul_inv_cancel₀ pos.ne',one_mul]
+  exact le_rfl
 
 #print axioms normal_integrated_jet
 
@@ -132,7 +132,7 @@ theorem native_diagonal_jet (j N : ℕ) (w : Pos)
   refine ForcingJet.congr «D».openDomain Subset.rfl sum ?_
   intro z hz
   have same (y : X) : (G.table pol).diagonalIntegrand T C j y z = ∑ p : Term, f p y z := by
-    simp only [MaterialPrimaryTable.diagonalIntegrand,dif_pos hz,Term,Fintype.sum_sigma,
+    simp only [MaterialPrimaryTable.diagonalIntegrand,dite_eq_left hz,Term,Fintype.sum_sigma,
       Fintype.sum_prod_type]
     apply Finset.sum_congr rfl
     intro q _
@@ -141,9 +141,14 @@ theorem native_diagonal_jet (j N : ℕ) (w : Pos)
     (rows p 0).some.value_integrable hz
   change (w:ℝ)^j • (∫ y, (G.table pol).diagonalIntegrand T C j y z) = ∑ p, piece p z
   simp_rw [same]
-  rw [integral_finsetSum _ (fun p _ => integrable p),Finset.smul_sum] <;> rfl
+  rw [integral_finsetSum _ (fun p _ => integrable p),Finset.smul_sum]
 
 #print axioms native_diagonal_jet
+
+private theorem history_rescale {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (w d : Pos) (j : ℕ) (a b : V) :
+    (d:ℝ)^j • (a - b) = ((d:ℝ)/w)^j • ((w:ℝ)^j • a - (w:ℝ)^j • b) := by
+  rw [← smul_sub,smul_smul,← mul_pow,div_mul_cancel₀ _ w.property.ne']
 
 /-- The degree-zero term pays the original tensor once. The higher
 grades gain the exact ratio of the new width to the previous width. -/
@@ -163,11 +168,11 @@ theorem normal_difference_jet (j N : ℕ) (w d v : Pos)
       (fun x => (w:ℝ)^j • «D».gradeTarget T j x) amount := by
     cases j with
     | zero =>
-      simpa only [amount,pow_zero,one_smul,if_true] using
+      simpa only [amount,pow_zero,one_smul,ite_true] using
         «D».zeroGrade_forcingJet_of_chartTensor T N w targetFee target.smooth
           ⟨target.budget.2.1,target.budget.2.2⟩
     | succ b =>
-      simpa only [amount,NormalMeanChart.gradeTarget,Nat.succ_ne_zero,if_false,smul_zero,
+      simpa only [amount,NormalMeanChart.gradeTarget,Nat.succ_ne_zero,ite_false,smul_zero,
         Pi.zero_def] using (ForcingJet.zero (V:=StrongDual ℝ S) (N:=N) (ell:=w)
           (U:=«D».domain) (Z:=«D».domain))
   have measured := G.native_diagonal_jet pol T C j N w data hb hc raw
@@ -179,8 +184,9 @@ theorem normal_difference_jet (j N : ℕ) (w d v : Pos)
     (scaled.change_width (v:=v) (k:=N) le_rfl Subset.rfl Subset.rfl) ?_
   intro x hx
   simp only [Pi.smul_apply,Pi.sub_apply,
-    (G.table pol).difference_eq_nativeIntegral volume T C j (G.table_native pol) integrable x hx,
-    ← smul_sub,smul_smul,← mul_pow,div_mul_cancel₀ _ w.property.ne']
+    (G.table pol).difference_eq_nativeIntegral volume T C j (G.table_native pol) integrable x hx]
+  exact history_rescale w d j
+    (∫ y, (G.table pol).diagonalIntegrand T C j y x ∂volume) («D».gradeTarget T j x)
 
 #print axioms normal_difference_jet
 
