@@ -590,7 +590,7 @@ theorem registered_ordered_chain_by_rooms (material : Bool)
   have paid₂ (l : Fin 2) (eq : l.castSucc = 0) :
       (first.count = 0 ∨ (cost.mean l).loss = 0) ∧ 1 ≤ (cost.mean l).coefficient ∧
       site.amplitude ≤ registeredHarmonicCap «ι» n cost.primaryCount ((ownerPrice material)*owner 0) (par₀).η := by
-    have same : l = 0 := Fin.ext (congrArg Fin.val eq)
+    have same : l = 0 := Fin.ext (congrArg (fun t : Fin 3 ↦ t.val) eq)
     subst l
     exact ⟨Or.inr meanFree,prepaid 0⟩
   obtain ⟨data₂,modes₂,h₂,support₂,native₂,solve₂,windows₂⟩ :=
@@ -610,7 +610,7 @@ theorem registered_ordered_chain_by_rooms (material : Bool)
   have paid₃ (l : Fin 2) (eq : l.castSucc = 1) :
       (next.count = 0 ∨ (cost.mean l).loss = 0) ∧ 1 ≤ (cost.mean l).coefficient ∧
       site.amplitude ≤ registeredHarmonicCap «ι» n cost.primaryCount ((ownerPrice material)*owner 1) (par₀).η := by
-    have same : l = 1 := Fin.ext (congrArg Fin.val eq)
+    have same : l = 1 := Fin.ext (congrArg (fun t : Fin 3 ↦ t.val) eq)
     subst l
     exact ⟨Or.inl noMean,prepaid 1⟩
   obtain ⟨data₃,modes₃,h₃,support₃,native₃,solve₃,windows₃⟩ :=
@@ -631,7 +631,10 @@ theorem registered_ordered_chain_by_rooms (material : Bool)
       o mesh index cover chart part inside material maskOn unique overlap carry small collar fits size palettes
       many loss price cap width half primary (fun _ ↦ h₂) (fun _ ↦ h₃)
       (fun _ ↦ carries₂) (fun _ ↦ carries₃) (fun _ ↦ later₂ 2 (by decide)) (fun _ ↦ later₃)
-      last (bound 2) 0 (gap 2) (tiny 2) (by intro l eq; omega) measured₄
+      last (bound 2) 0 (gap 2) (tiny 2) (by
+        intro l eq
+        have impossible : l.val = 2 := congrArg (fun t : Fin 3 ↦ t.val) eq
+        exact (l.isLt.ne impossible).elim) measured₄
   exact ⟨data₄,modes₄,h₄,native₄,solve₄⟩
 
 theorem registered_ordered_chain_on (material : Bool)
