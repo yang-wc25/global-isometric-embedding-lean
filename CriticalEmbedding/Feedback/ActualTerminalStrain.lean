@@ -68,7 +68,9 @@ theorem registered_terminal_strain_jet {J m : ℕ} (grade : J ≤ m)
         rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
       have zero := kept (y x)
       rw [back,image_eq_zero_of_notMem_tsupport hit,zero_smul] at zero
-      simp only [← zero,zero_apply,mul_zero]
+      have vanish : dst (y x) (q x) = 0 :=
+        congrArg (fun L : K →L[ℝ] ℂ => L (q x)) zero.symm
+      rw [vanish,mul_zero,mul_zero]
   change defect x = -(phase x * dst (y x) (q x) + phase x * dst (y x) (q x))
   rw [read x hx (q x) (matchTest x hx),two_mul,← equal]
 
