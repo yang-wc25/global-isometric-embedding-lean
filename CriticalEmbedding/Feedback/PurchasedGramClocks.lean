@@ -105,7 +105,8 @@ private def purchasedGramReader {n : ℕ} :
     (by intro A B «D»; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_right])
     (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_right])).toContinuousBilinearMap
 
-private theorem purchased_gram_norm : ‖purchasedGramReader (n:=n)‖ ≤ 1 := by
+private theorem purchased_gram_norm :
+    @Norm.norm _ (purchasedMapOpNorm Op (Op →L[ℝ] Form)) (purchasedGramReader (n:=n)) ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro A
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -173,8 +174,8 @@ private theorem purchased_gram_atom_jet {N : ℕ} {ell : Pos} {U Z : Set X}
 
 variable {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
   {pc : WeightCarrierTable C}
-  (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
-  (kc : LiftedWeightCarriers pc Label)
+  (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+  (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
 
 /-- Keep the actual slot multiplicities and resonances for two
 independent ordered lists of clock pairs. -/
@@ -251,9 +252,9 @@ theorem purchased_clock_gram_jet {N : ℕ} {ell : Pos} {U Z : Set X}
     | inl _ => exact ⟨ForcingJet.zero,ForcingJet.zero⟩
     | inr t => exact hg t
   let atom := fun i j x => purchasedGramAtom (label i) (label j) m (L i x) (R j x)
-  let price := fun i j =>
-    let cost := (2:ℝ)^N*l i*r j
-    (if label i-label j = m then cost else 0)+(if label i+label j = m then cost else 0)
+  let cost (i j : I) := (2:ℝ)^N*l i*r j
+  let price (i j : I) :=
+    (if label i-label j = m then cost i j else 0)+(if label i+label j = m then cost i j else 0)
   have pair (i j : I) := purchased_gram_atom_jet ho hz (label i) (label j) m (L i) (R j)
     (l i) (r j) (left i) (right j)
   have all (f : I → I → X → Form) (paid : ∀ i j, ForcingJet N ell U Z (f i j) (price i j)) :
@@ -421,7 +422,7 @@ theorem purchased_ordered_rows_split (j : S ≃ₗ[ℝ] SymmetricSquare X)
 def purchasedFoldedPrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ)
     (a a' : Option (Fin A.count) → ℝ) (b b' : Option (Fin B.count) → ℝ)
     (c c' : Option (Fin C.count) → ℝ) (m : Label) (i : Fin 3) (T P : ℝ) : ℝ :=
-  let Q := purchasedOrderedPrice ka kb kc N a a' b b' c c'
+  let Q : (κ →₀ ℤ) → Fin 3 → ℝ := purchasedOrderedPrice ka kb kc N a a' b b' c c'
   (2:ℝ)^N*P*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice T N*(Q m i+Q (-m) i)))
 
 theorem purchased_ordered_rows_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)

@@ -142,9 +142,9 @@ variable {M L : Type*} [Fintype L] [TopologicalSpace M]
   {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
   {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ} {x : M}
   {R : OriginalSpatialSiteRoom (h:=h) site o tensor metric law body rad x}
-  {c : X} {w : Pos} {grade : ℕ → ℕ} {ord : ℕ}
+  {c : CriticalEmbedding.E n} {w : Pos} {grade : ℕ → ℕ} {ord : ℕ}
   {positionPrice cG G₀ freq Bβ B₁ invoice overlap mag : ℝ} {Gate : Prop}
-  {full : X → RegisteredClockPair n}
+  {full : CriticalEmbedding.E n → RegisteredClockPair n}
 
 /-- Read the actual installed slot once. All cuts and both sets of
 grades are chosen after the common layer has been extracted. -/

@@ -96,8 +96,8 @@ theorem purchased_letter_resonance {I : Type*} [Fintype I] (N : ℕ)
 
 variable {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
   {pc : WeightCarrierTable C}
-  (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
-  (kc : LiftedWeightCarriers pc Label)
+  (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+  (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
 
 def purchasedLetterFee (a : Option (Fin A.count) → ℝ) (l : κ) (r : ℝ) (p : ℕ)
     (s : Option (Fin A.count)) : ℝ :=

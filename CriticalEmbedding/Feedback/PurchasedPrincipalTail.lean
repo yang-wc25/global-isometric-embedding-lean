@@ -190,8 +190,8 @@ theorem purchased_full_strain_tensor (j : S ≃ₗ[ℝ] SymmetricSquare X)
 section Ordered
 variable {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
   {pc : WeightCarrierTable C}
-  (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
-  (kc : LiftedWeightCarriers pc Label)
+  (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+  (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
 
 /-- The genuine folded source on the left is fixed by all three
 previous weights. Neither a pure word nor a collision is dropped:

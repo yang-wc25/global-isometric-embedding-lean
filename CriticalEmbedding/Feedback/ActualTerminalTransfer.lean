@@ -22,6 +22,11 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Pos" => {t : ℝ // 0 < t}
 local notation "Site" => MixedPhysicalSite (ℕ⊕ℕ) L n M
 
+private theorem terminal_chart_zero {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {q : X → V} {x : X} (vanish : q =ᶠ[𝓝 x] fun _ => 0) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k q x‖ = 0 := by
+  rw [(vanish.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+
 /-- The closed sample set need not lie in the solving chart. Only
 points in the actual support use a chart change. The complementary
 points have zero germs, including at the grid boundary. -/
@@ -96,8 +101,7 @@ private theorem terminal_chart_transfer (site : Site) (o b : L) {O Z : Set X}
       small T tn tr bound
     rw [((germ x hit).iteratedFDeriv ℝ k).eq_of_nhds]
     exact paid.budget.2.2 k hk x (mem_singleton _)
-  rw [((dead x hz live).iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,
-    Pi.zero_apply,norm_zero,mul_zero]
+  rw [terminal_chart_zero (dead x hz live) k,mul_zero]
   exact amount
 
 private theorem terminal_grid_slots {J : ℕ} {w : Pos} {O Z : Set X}
