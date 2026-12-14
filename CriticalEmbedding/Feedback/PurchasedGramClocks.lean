@@ -105,15 +105,31 @@ private def purchasedGramReader {n : ℕ} :
     (by intro A B «D»; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_right])
     (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_right])).toContinuousBilinearMap
 
+/-- Fix both normed spaces before opening the bound on an operator.
+In particular the target of the outer map is itself an operator space. -/
+private theorem purchased_map_bound (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (f : A →L[ℝ] B) {c : ℝ} (nonneg : 0 ≤ c)
+    (bound : ∀ x : A, ‖f x‖ ≤ c*‖x‖) :
+    @Norm.norm _ (purchasedMapOpNorm A B) f ≤ c :=
+  ContinuousLinearMap.opNorm_le_bound f nonneg bound
+
 private theorem purchased_gram_norm :
     @Norm.norm _ (purchasedMapOpNorm Op (Op →L[ℝ] Form)) (purchasedGramReader (n:=n)) ≤ 1 := by
-  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader (n:=n)) zero_le_one ?_
+  refine @purchased_map_bound Op (Op →L[ℝ] Form)
+    (purchasedMapNorm X Y) (purchasedMapSpace X Y)
+    (purchasedMapNorm Op Form) (purchasedMapSpace Op Form)
+    (purchasedGramReader (n:=n)) 1 zero_le_one ?_
   intro A
-  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader A) (by positivity) ?_
+  refine @purchased_map_bound Op Form
+    (purchasedMapNorm X Y) (purchasedMapSpace X Y)
+    (purchasedFormNorm X) (purchasedFormSpace X)
+    (purchasedGramReader A) (1*‖A‖) (by positivity) ?_
   intro B
-  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader A B) (by positivity) ?_
+  refine purchased_map_bound X (StrongDual ℝ X) (purchasedGramReader A B)
+    (c:=1*‖A‖*‖B‖) (by positivity) ?_
   intro u
-  refine ContinuousLinearMap.opNorm_le_bound (purchasedGramReader A B u) (by positivity) ?_
+  refine purchased_map_bound X ℝ (purchasedGramReader A B u)
+    (c:=1*‖A‖*‖B‖*‖u‖) (by positivity) ?_
   intro v
   change ‖inner ℝ (A u) (B v)‖ ≤ 1*‖A‖*‖B‖*‖u‖*‖v‖
   exact (norm_inner_le_norm _ _).trans ((mul_le_mul (A.le_opNorm _) (B.le_opNorm _)
