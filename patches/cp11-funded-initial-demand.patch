@@ -1,0 +1,54 @@
+--- a/CriticalEmbedding/Feedback/DemandTests.lean
++++ b/CriticalEmbedding/Feedback/DemandTests.lean
+@@ -1,6 +1,7 @@
+ import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+ import CriticalEmbedding.Feedback.EmptyPrimaryPalette
+ import CriticalEmbedding.Feedback.FundedInstallation
++import CriticalEmbedding.Feedback.FundedInitialReserve
+ 
+ noncomputable section
+ namespace CriticalEmbedding.Convergence
+@@ -630,6 +631,43 @@
+   · rw [seed]
+     exact price.2
+ 
++
++/-- The first executed book already pays its zeroth second component.
++The quote and its original-metric reserve are chosen before the book,
++and failure is required only for books with this genuine initial payment. -/
++theorem funded_initial_blocked_metric (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
++    {bad : SpatialGridPriceBook → ℕ → Prop}
++    (every : ∀ plan : SpatialGridPriceBook, plan.InitialMeanPaid → ∃ r, bad plan r) :
++    ∃ r : ℕ, ∃ past : SpatialGridPriceBook, past.InitialMeanPaid ∧
++    ∀ offer : SpatialGridPriceBook, ∀ R : ℝ,
++      let m := Checks.outputGrade (blockExponent (r+1))
++      ∃ plan : SpatialGridPriceBook, plan.InitialMeanPaid ∧
++        (∀ k < r, plan.AgreesAt past k) ∧
++        plan.primaryK r = offer.primaryK r ∧ plan.primaryFee r = offer.primaryFee r ∧
++        plan.inverse r = offer.inverse r ∧ plan.kernel r = offer.kernel r ∧
++        plan.seed r = fundedMetricReserve ag g r m R (offer.seed r) ∧
++        1 ≤ ((plan.seed r).meanError 0:ℝ) ∧
++        R ≤ ((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / (fundedOriginalMetricPrice ag g)^2 ∧
++        bad plan r := by
++  obtain ⟨r,past,paidPast,offers⟩ := funded_initial_blocked_prefix bad every
++  refine ⟨r,past,paidPast,?_⟩
++  intro offer R m
++  let quote : SpatialGridPriceBook :=
++    {offer with seed := fun k ↦ fundedMetricReserve ag g k
++      (Checks.outputGrade (blockExponent (k+1))) R (offer.seed k)}
++  have paidQuote : quote.InitialMeanPaid :=
++    (fundedMetricReserve_spec ag g 0 (Checks.outputGrade (blockExponent (0+1))) R (offer.seed 0)).2.1
++  obtain ⟨plan,paidPlan,prior,agree,adverse⟩ := offers quote (fun _ => paidQuote)
++  have seed : plan.seed r = fundedMetricReserve ag g r m R (offer.seed r) := agree.2.2.2.2
++  have price := (fundedMetricReserve_spec ag g r m R (offer.seed r)).2
++  refine ⟨plan,paidPlan,prior,agree.1,agree.2.1,agree.2.2.1,agree.2.2.2.1,seed,?_,?_,adverse⟩
++  · rw [seed]
++    exact price.1
++  · rw [seed]
++    exact price.2
++
++#print axioms funded_initial_blocked_metric
++
+ #print axioms fundedMetricReserve_spec
+ #print axioms fundedMetricReserve_geometry
+ #print axioms funded_blocked_metric
