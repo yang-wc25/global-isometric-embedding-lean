@@ -20,11 +20,12 @@ variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
 local notation "X" => CriticalEmbedding.E n
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ⊕ℕ)
-variable (site : MixedPhysicalSite Reg L n M) (origin : L → X) (mesh : Pos)
+variable (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (origin : L → CriticalEmbedding.E n)
+    (mesh : {s : ℝ // 0 < s})
     (box : Finset (Fin n → ℤ))
     (enough : ∀ i x, x ∈ tsupport (site.atlas.part i) →
       gridCardinalStencil (nativeChart (site.chart i) (origin i) mesh x) ⊆ box)
-    (U V Z : MixedPhysicalWeight Reg n M) (i : Fin 3) (cover : MixedPrimaryCover site U)
+    (U V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3) (cover : MixedPrimaryCover site U)
     (priorB : 1 ≤ i.val → site.uses V (site.forcing U U U 0))
     (priorC : 2 ≤ i.val → site.uses Z (site.forcing U V U 1))
 
@@ -51,7 +52,8 @@ def historyMixedSpectrum : RegisteredGridSpectrum site U V Z i Cuts where
       (physicalGridMask_tsupport site.atlas site.center site.scale origin mesh _ _ live),x,live,rfl⟩
 
 theorem history_mixed_spectrum :
-    let G := historyMixedSpectrum site origin mesh box enough U V Z i cover priorB priorC
+    let G : RegisteredGridSpectrum site U V Z i Cuts :=
+      historyMixedSpectrum site origin mesh box enough U V Z i cover priorB priorC
     Injective (fun c : Cuts => (G.origin c,c.val.2)) ∧
     (∀ x, (G.partition.fintsupport x).card ≤ Fintype.card L*2^n) ∧
     ∀ c, G.body c = site.chart (G.origin c) '' tsupport (G.partition c) ∧
