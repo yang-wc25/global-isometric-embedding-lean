@@ -1,5 +1,8 @@
-import CriticalEmbedding.Coefficients.NativeLinkedRoomPrimitives
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
+import CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
+import CriticalEmbedding.Coefficients.CalibratedRectangleHomology
+import CriticalEmbedding.Coefficients.NativeLinkedRoomPrimitives
 import CriticalEmbedding.Coefficients.PrimitiveRectangleHomology
 
 /-! The calibrated operator uses the independently constructed primitive and
