@@ -1582,14 +1582,18 @@ theorem RegisteredGridSpectrum.purchased_sequential_windows
       (L).observedVelocityWindow U o (order 1) v (more.2 0) τ 0 z := by
     rw [retained]
     exact primaryAt 1 y hy o z hz
+  have sameParams :
+      nativeGridFeedbackParameters (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis r m R
+        (updated.physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n) = P := eq
   obtain ⟨B,same₃,hmean₃,three,carried₃,eq₃,prior,_,_,readZ⟩ :=
     RegisteredGridSpectrum.purchased_cubic_windows (q:=q) j β basis site phase wave r m rawRates
-      updated H mean₃ move₃ last₃ harm₃ p₃ single₃ one₃ fixed (by rw [eq]; exact width)
-      cover rooms₃ overlap charged (by rw [eq]; exact loss) origin mesh idx unique body mask
-      W domain samples covers geometry (by rw [eq]; exact home₃) inverse kernel calibrated₃
-      carry collar (by rw [eq]; exact spacing) (by rw [eq]; exact source₃)
-      size (by rw [eq]; exact fits) (by rw [eq]; exact primary₃)
-      (by rw [eq]; exact fun y hy o z hz => readV 1 (by decide) y hy o z hz)
+      updated H mean₃ move₃ last₃ harm₃ p₃ single₃ one₃ fixed (by rw [sameParams]; exact width)
+      cover rooms₃ overlap charged (by rw [sameParams]; exact loss) origin mesh idx unique body mask
+      W domain samples covers geometry (by rw [sameParams]; exact home₃) inverse kernel calibrated₃
+      carry collar (by rw [sameParams]; exact spacing) (by rw [sameParams]; exact source₃)
+      size (by rw [sameParams]; exact fits) (by rw [sameParams]; exact primary₃)
+      (by rw [sameParams]; exact fun y hy o z hz => readV 1 (by decide) y hy o z hz)
       le_rfl discount le_rfl fraction allowed
   have noCubic : B.output.weight.mean = 0 := by
     have empty : B.mean.count = 0 := by rw [hmean₃] <;> rfl
@@ -1604,7 +1608,7 @@ theorem RegisteredGridSpectrum.purchased_sequential_windows
   intro y hy v o z hz
   refine ⟨primaryAt 2 y hy o z hz,readV 2 (by decide) y hy o z hz,?_⟩
   have third := readZ 2 (by decide)
-  rw [eq] at third
+  rw [sameParams] at third
   exact third y hy o z hz
 
 #print axioms RegisteredGridSpectrum.purchased_sequential_windows

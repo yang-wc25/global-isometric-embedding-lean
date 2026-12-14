@@ -40,7 +40,7 @@ private theorem terminal_discount {h debit y target : ℝ} (hp : 0 < h) (dn : 0 
     debit*h^y ≤ h^target := by
   have fund := fixedSourceThreshold_spec dn (sub_pos.mpr margin) one_pos
   have paid : debit*h^(y-target) ≤ 1 := by
-    simpa only [one_mul,pow_one,mul_comm] using
+    simpa only [one_mul,mul_one,pow_one,mul_comm] using
       fund.2.2 h 1 hp entered one_pos le_rfl 1 le_rfl debit dn le_rfl
   calc
     _ = debit*h^(y-target)*h^target := by rw [mul_assoc,← Real.rpow_add hp,sub_add_cancel]
