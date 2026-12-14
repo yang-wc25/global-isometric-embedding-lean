@@ -47,11 +47,9 @@ private theorem spatial_bilinear_demand_price {X A S Op Target : Type*}
   have sub : V⊆Ω := fun _ h => h.1
   have map : MapsTo row V U := fun _ h => h.2
   have comp := so.comp (sr.mono sub) map
-  have small : ‖pair.flip‖≤1 := by
-    rw [ContinuousLinearMap.opNorm_flip]
-    exact contractive
   have product := pair.flip.norm_iteratedFDerivWithin_le_of_bilinear_of_le_one
-    comp (sd.mono sub) ov.uniqueDiffOn hv (by simp : (k:ℕ∞ω)≤∞) small
+    comp (sd.mono sub) ov.uniqueDiffOn hv (by simp : (k:ℕ∞ω)≤∞)
+    ((ContinuousLinearMap.opNorm_flip pair).le.trans contractive)
   rw [iteratedFDerivWithin_of_isOpen k ov hv] at product
   apply product.trans
   apply Finset.sum_le_sum
