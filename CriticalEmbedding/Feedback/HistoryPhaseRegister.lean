@@ -28,6 +28,10 @@ theorem history_pad_read {V : Type*} (v : Fin N → V) (unused : V) (j : Fin N) 
     historyPad v unused (Sum.inl j.val) = v j := by
   simp [historyPad,j.isLt]
 
+theorem history_pad_unused {V : Type*} (v : Fin N → V) (fallback : V) {i : ℕ} (hi : ¬ i < N) :
+      historyPad v fallback (Sum.inl i) = fallback := by
+    simp [historyPad,hi]
+
 theorem history_register_support (m : Fin N →₀ ℤ) (l : (ℕ⊕ℕ) →₀ ℤ)
     (same : m.embDomain (historyRegister N) = l) :
     (∀ a, a ∈ l.support ↔ ∃ i ∈ m.support, Sum.inl i.val = a) ∧
@@ -70,18 +74,28 @@ theorem history_phase_register (base : MixedPhysicalSite (ℕ⊕ℕ) L n M)
     exact add_zero _
   refine ⟨?_,?_,?_⟩
   · rintro (a|a)
-    · unfold wave historyPad
-      split
-      · exact sq_pos_of_pos (d _).property
-      · exact one_pos
+    · by_cases ha : a < N
+      · have read : wave (Sum.inl a) = (d ⟨a,ha⟩:ℝ)^2 :=
+          history_pad_read (fun j => (d j:ℝ)^2) 1 ⟨a,ha⟩
+        rw [read]
+        exact sq_pos_of_pos (d ⟨a,ha⟩).property
+      · rw [show wave (Sum.inl a) = 1 from history_pad_unused (fun j => (d j:ℝ)^2) 1 ha]
+        exact one_pos
     · exact one_pos
   · intro o
     funext a
     cases a with
     | inl i =>
       by_cases hi : i < N
-      · simp only [phase,historyPad,dif_pos hi]
-      · simp only [phase,historyPad,dif_neg hi,zero]
+      · have read (j : Fin N) : phase (Sum.inl j.val) =
+            (collar.affine base.center base.scale (historyPad owner o (Sum.inl j.val))
+              (historyPad ξ 0 (Sum.inl j.val)) (historyPad offset 0 (Sum.inl j.val))).phase := by
+          unfold phase
+          rw [history_pad_read,history_pad_read,history_pad_read,history_pad_read]
+        exact read ⟨i,hi⟩
+      · unfold phase
+        rw [history_pad_unused _ _ hi,history_pad_unused owner o hi,history_pad_unused ξ 0 hi,
+          history_pad_unused offset 0 hi,zero]
     | inr i => exact (zero o).symm
   · intro i j
     have tune : site.wavelength i (Sum.inl j.val) = (d j:ℝ)^2 :=
@@ -106,6 +120,7 @@ theorem history_phase_register (base : MixedPhysicalSite (ℕ⊕ℕ) L n M)
 
 #print axioms historyPad
 #print axioms history_pad_read
+#print axioms history_pad_unused
 #print axioms history_register_support
 #print axioms history_phase_register
 
