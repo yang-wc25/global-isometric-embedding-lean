@@ -48,8 +48,8 @@ private theorem diagonal_all_lengths
     (unit : ∀ v, ‖v‖ = 1 → |A v v| ≤ b) (u : CriticalEmbedding.E n) :
     |A u u| ≤ b * ‖u‖^2 := by
   by_cases zero : u = 0
-  · simp only [zero,map_zero,ContinuousLinearMap.zero_apply,abs_zero,norm_zero,zero_pow (by decide : 2 ≠ 0),
-      mul_zero]
+  · simp only [zero,map_zero,abs_zero,norm_zero,zero_pow (by decide : 2 ≠ 0),
+      mul_zero,le_refl]
   have pos := norm_pos_iff.mpr zero
   let v := ‖u‖⁻¹ • u
   have length : ‖v‖ = 1 := by
@@ -91,7 +91,8 @@ theorem ProjectionDirections.norm_bound {test : Finset (CriticalEmbedding.E n)}
     (symm : ∀ u v, A u v = A v u) {b : ℝ} (nn : 0 ≤ b)
     (samples : ∀ w ∈ test, |A w w| ≤ b/2) : ‖A‖ ≤ b := by
   have paid := norm_symmetric_bilinear_le_of_diagonal A symm
-    (add_nonneg (half_nonneg nn) (half_nonneg (norm_nonneg A)))
+    (add_nonneg (div_nonneg nn (by norm_num : (0:ℝ) ≤ 2))
+      (div_nonneg (norm_nonneg A) (by norm_num : (0:ℝ) ≤ 2)))
     (diagonal_all_lengths A (diagonal_from_net net A samples))
   linarith only [paid]
 
@@ -110,8 +111,12 @@ private theorem visible_projection_global
     ∀ x, ‖A x‖ ≤ b := by
   intro x
   by_cases dead : A x = 0
-  · rw [dead,norm_zero]
-    exact nn
+  · apply net.norm_bound (A x) (symm x) nn
+    intro w _
+    rw [dead]
+    change |(0:ℝ)| ≤ b/2
+    rw [abs_zero]
+    exact div_nonneg nn (by norm_num)
   have inside : x ∈ interior body := by
     apply mem_interior_iff_mem_nhds.mpr
     have live := smooth.continuous.continuousAt.eventually_ne dead
@@ -134,11 +139,21 @@ theorem ProjectionDirections.visible_jet
   · subst ε
     have low := visible_projection_global net A smooth off symm (b:=0) le_rfl
       (by simpa only [visibleProjectionLevel,zero_div] using samples)
-    have nil : A = 0 := funext (fun x => norm_le_zero_iff.mp (low x))
+    have nil : A = 0 := by
+      funext x
+      apply ContinuousLinearMap.ext
+      intro u
+      apply ContinuousLinearMap.ext
+      intro v
+      change A x u v = (0:ℝ)
+      apply norm_le_zero_iff.mp
+      refine ((A x).le_opNorm₂ u v).trans ?_
+      exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (low x)
+        (norm_nonneg u)) (norm_nonneg v)).trans_eq (by rw [zero_mul,zero_mul])
     rw [nil]
     exact ForcingJet.zero
   obtain ⟨one,pos,top,fee⟩ := registered_projection_any_scale (P:=P) higher positive
-  have low := visible_projection_global net A smooth off symm pos samples
+  have low := visible_projection_global net A smooth off symm pos.le samples
   obtain ⟨mono,step⟩ := registered_projection_budget J one pos
   have high : ∀ j ≤ J, ∀ x, (δ:ℝ)^j * ‖iteratedFDeriv ℝ j A x‖ ≤ P := by
     intro j hj x
