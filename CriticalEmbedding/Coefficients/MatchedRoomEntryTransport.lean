@@ -39,12 +39,12 @@ variable {X P : TopCat.{0}} (τ : X ⟶ X) (G : Set P) (p : X ⟶ P) (k : ℕ)
 abbrev roomValue (i : I) (w : (N i).val.1) : localGroup G (N i).val.2 k :=
   CostalkFlagProducts.value G p k u w.val (N i).val.2 (inside i w)
 
-theorem deckValue (over : ∀ x, p (τ x) = p x)
-    (anti : ∀ x, Eq.ndrec (motive := fun t => ↥(costalk G t k)) (u (τ x)) (over x) = -u x)
+theorem deckValue (sameFoot : ∀ x, p (τ x) = p x)
+    (anti : ∀ x, Eq.ndrec (motive := fun t => ↥(costalk G t k)) (u (τ x)) (sameFoot x) = -u x)
     (i : I) (w : (N i).val.1) :
     roomValue τ G p k u N inside i (deck τ (N i).val.1 (N i).property w) =
       -roomValue τ G p k u N inside i w :=
-  evaluateNegative G k (u (τ w.val)) (u w.val) (over w.val) (anti w.val) (N i).val.2
+  evaluateNegative G k (u (τ w.val)) (u w.val) (sameFoot w.val) (anti w.val) (N i).val.2
     (inside i (deck τ (N i).val.1 (N i).property w)) (inside i w)
 
 end Read
@@ -63,8 +63,8 @@ local notation "B" => largeNodes τ υ φ f rooms
 local notation "leftMap" => enterSmall τ υ φ f rooms G H pres
 local notation "rightMap" => enterLarge τ υ φ f rooms
 
-variable (nearA : ∀ i (w : (A i).val.1), (A i).val.2 ∈ 𝓝 (p w.val))
-  (nearB : ∀ i (w : (B i).val.1), (B i).val.2 ∈ 𝓝 (q w.val))
+variable (nearA : ∀ (i : MatchedNormalCarriers.Index τ υ φ f rooms) (w : (A i).val.1), (A i).val.2 ∈ 𝓝 (p w.val))
+  (nearB : ∀ (i : MatchedNormalCarriers.Index τ υ φ f rooms) (w : (B i).val.1), (B i).val.2 ∈ 𝓝 (q w.val))
 
 local notation "sourceValue" => roomValue τ G p k u A nearA
 local notation "targetValue" => roomValue υ H q k v B nearB
