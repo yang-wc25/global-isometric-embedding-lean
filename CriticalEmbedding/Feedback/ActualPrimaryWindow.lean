@@ -230,5 +230,32 @@ theorem registered_actual_selected_word_window {Cut : Type*}
 
 #print axioms registered_actual_selected_word_window
 
+/-- A letter in the old large-window ticket names its exact original slot.
+This also covers a selected word with only one distinct letter. -/
+theorem registered_actual_primary_letter_hit
+    {site : Site} {U : Weight} (cover : MixedPrimaryCover site U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (o : L) (O : Set Model) (degree : ℕ) (word : (ℕ⊕ℕ) →₀ ℤ)
+    (admitted : word ∈ integerPrimaryWords (fourierCellPrimaryPalette site U cover o O) degree)
+    (a : Fin U.weight.count) (letter : Sum.inl a.val ∈ word.support) :
+    ∃ z ∈ O, (site.chart o).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a := by
+  have inPalette := (integerPrimaryWords_support_mass admitted).1 letter
+  change Sum.inl a.val ∈ ((Finset.univ : Finset (Fin U.weight.count)).filter (fun s =>
+    ∃ z ∈ O, (site.chart o).symm z ∈ (site.chart (cover.source s)).symm '' cover.body s)).image cover.primary at inPalette
+  obtain ⟨s,hs,key⟩ := Finset.mem_image.mp inPalette
+  have sameKey : cover.primary s = Sum.inl s.val := by
+    by_contra ne
+    have read : U.label s (Sum.inl s.val) = 1 := by rw [named,Finsupp.single_eq_same]
+    rcases cover.label s with pos | neg
+    · rw [pos,Finsupp.single_eq_of_ne (Ne.symm ne)] at read
+      norm_num at read
+    · rw [neg,Finsupp.single_eq_of_ne (Ne.symm ne)] at read
+      norm_num at read
+  have same : s = a := Fin.ext (Sum.inl.inj (sameKey.symm.trans key))
+  subst s
+  exact (Finset.mem_filter.mp hs).2
+
+#print axioms registered_actual_primary_letter_hit
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end

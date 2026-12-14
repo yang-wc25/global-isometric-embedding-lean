@@ -892,7 +892,18 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                     largeOrigins b (origin c) zero).Nonempty ∧
                                   m ∈ integerPrimaryWords
                                     (fourierCellPrimaryPalette observed U cover (origin c)
-                                      (nativeGridPaletteWindow observed largeOrigins b (origin c) zero)) (i.val+2))) ∧
+                                      (nativeGridPaletteWindow observed largeOrigins b (origin c) zero)) (i.val+2) ∧
+                                  ∀ slot : Fin U.weight.count, Sum.inl slot.val ∈ m.support →
+                                    (∃ z ∈ nativeGridPaletteWindow observed largeOrigins b (origin c) zero,
+                                      (observed.chart (origin c)).symm z ∈
+                                        (observed.chart (cover.source slot)).symm '' cover.body slot) ∧
+                                    ∀ z ∈ Metric.closedBall
+                                        (nativeGridCenter (o (origin c)) baseWidth (idx c)) (materialGridRadius n baseWidth),
+                                      ChargedLatticeLetterAt site (own (groups slot).val)
+                                        (R (groups slot).val).center (src slot).center (w:ℝ)
+                                        (A*((2*(n+1:ℝ))*(b:ℝ)))
+                                        (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β)))
+                                        ((site.chart (origin c)).symm z))) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -1689,10 +1700,51 @@ theorem RegisteredRadialData.renewed_hermite_grid
           (Gnew.body c) (observed.forcing elected V Z i (Gnew.origin c)) :=
         (mixedGridIndex Gnew.labels a).2.property
       rw [sourceEq c,newBody c] at selected
-      exact registered_actual_selected_word_window observed U elected V Z cover coverR
+      obtain ⟨eqLarge,largeLive,admitted⟩ :=
+        registered_actual_selected_word_window observed U elected V Z cover coverR
         (fun _ => rfl) carry origins baseWidth origin idx funded.2.2.2.1 δ₀ A hA atlasCompare
         chart data.charted covering b fits i c path roomFit (withCount gain upper).2.2.2.2
         second third m selected
+      refine ⟨eqLarge,largeLive,admitted,?_⟩
+      intro slot hs
+      have hit := registered_actual_primary_letter_hit cover (fun _ => rfl) (origin c)
+        (nativeGridPaletteWindow observed largeOrigins b (origin c) zero) (i.val+2) m admitted slot hs
+      refine ⟨hit,?_⟩
+      intro z hz
+      have ann : 0 ≤ A := zero_le_one.trans hA
+      have radiusNN : 0 ≤ baseRadius := by
+        change 0 ≤ ((n:ℝ)+1)*(baseWidth:ℝ)
+        exact mul_nonneg (by positivity) baseWidth.property.le
+      have twiceNN : 0 ≤ 2*baseRadius := mul_nonneg (by norm_num) radiusNN
+      have spreadNN : 0 ≤ A*(A*(2*baseRadius)+2*baseRadius) :=
+        mul_nonneg ann (add_nonneg (mul_nonneg ann twiceNN) twiceNN)
+      have smallRadius : (baseWidth:ℝ) ≤ baseRadius := by
+        change (baseWidth:ℝ) ≤ ((n:ℝ)+1)*(baseWidth:ℝ)
+        nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)) baseWidth.property.le]
+      have smallLarge : (baseWidth:ℝ) ≤ (b:ℝ) := smallRadius.trans
+        ((show baseRadius ≤ 4*baseRadius by linarith only [radiusNN]).trans
+          ((mul_le_mul_of_nonneg_left (le_add_of_nonneg_right spreadNN)
+            (by norm_num : (0:ℝ) ≤ 4)).trans roomFit))
+      have radiusBound : materialGridRadius n baseWidth ≤ materialGridRadius n b :=
+        mul_le_mul_of_nonneg_left smallLarge (add_nonneg (Real.sqrt_nonneg _) zero_le_one)
+      have largeBall : z ∈ Metric.closedBall (nativeGridCenter (largeOrigins (origin c)) b zero)
+          (materialGridRadius n b) := by
+        rw [eqLarge]
+        exact Metric.mem_closedBall.mpr ((Metric.mem_closedBall.mp hz).trans radiusBound)
+      have smallBody : cover.body slot ⊆ Metric.closedBall (src slot).center
+          (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β))) := by
+        rw [(held.1 slot).2.2.1]
+        exact reach slot
+      have node := nodes.1 (number.symm slot)
+      rw [number.apply_symm_apply] at node
+      have atCenter : (src slot).center ∈ Metric.closedBall (R (groups slot).val).center
+          (E₀.width (groups slot).val) := by
+        rw [node.1,node.2.1]
+        exact node.2.2.2.1
+      exact E₀.charged_lattice_letter_at R phase₁ wave₁ cover src geo groups held v bumps
+        (fun i => by rw [widths i.val]; linarith only [v.property])
+        δ₀ A hA atlasCompare carry largeOrigins b (origin c) zero collar₁ mesh
+        slot hit largeLive fits z largeBall _ smallBody atCenter
 
 #print axioms RegisteredRadialData.renewed_hermite_grid
 
