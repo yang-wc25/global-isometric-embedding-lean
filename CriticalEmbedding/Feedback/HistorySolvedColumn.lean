@@ -81,14 +81,14 @@ variable {M ι₀ κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
 
 theorem history_column_region (ob : OpenPartialHomeomorph M X)
     (z center : X) (w : Pos) {ρ u : ℝ} (pos : 0 < ρ) (up : 0 < u)
-    (near : z ∈ closedBall center (4*u)) (flight : (w:ℝ)*(2/ρ) ≤ u)
+    (nearby : z ∈ closedBall center (4*u)) (flight : (w:ℝ)*(2/ρ) ≤ u)
     (inside : ball center (8*u) ⊆ ob.target) :
     let K := primaryCutoffBody (fun y => physicalGroundCutoff n (ρ • y)) z w
     z ∈ ball center (8*u) ∧ K ⊆ ball center (8*u) ∧
     ob '' (ob.symm '' K) ⊆ ball center (8*u) ∧
     ∀ y ∈ ob '' (ob.symm '' K), ‖y-z‖ ≤ (w:ℝ)*(2/ρ) := by
   intro K
-  have c : dist z center ≤ 4*u := mem_closedBall.mp near
+  have c : dist z center ≤ 4*u := mem_closedBall.mp nearby
   have size : ∀ y ∈ K, ‖y-z‖ ≤ (w:ℝ)*(2/ρ) := (history_column_body z w pos).2
   have contained : K ⊆ ball center (8*u) := by
     intro y hy
@@ -203,7 +203,7 @@ theorem history_solved_column
     (∀ p : Fin (ℓ+1), ∀ j ≤ grade p.val, RegisteredProfileCosts (grade p.val) j
       (A p.val) (D₁ p.val) (a p.val) (b p.val)
       (solution p*h^(-par.η)*((d₀:ℝ)^3*vals p.val))) →
-    �� u₀ v₀ : M → Y, ContMDiff IM IY ∞ u₀ ∧ ContMDiff IM IY ∞ v₀ ∧
+    ∃ u₀ v₀ : M → Y, ContMDiff IM IY ∞ u₀ ∧ ContMDiff IM IY ∞ v₀ ∧
     tsupport u₀ ⊆ body ∧ tsupport v₀ ⊆ body ∧
     ∀ (W T : QuarticWeight n M) (j : Fin W.count) (l : Fin T.count),
     EqOn (W.realField j ∘ (ob.symm : X → M))
@@ -213,12 +213,12 @@ theorem history_solved_column
     T.realField l = u₀ → T.imagField l = v₀ →
     SolvedColumn (W:=W) (T:=T) S par J order 2 (solution 0*initial) L α price site w i j l body := by
   intro ob h t u ρ O d₀ χ Cχ B price shape K body amp carrier G str vals
-    up near flight contained seen purchase cG G₀ R₀ R_B F₀ E₀ geo A D₁ a b base lead profiles
+    up nearby flight contained seen purchase cG G₀ R₀ R_B F₀ E₀ geo A D₁ a b base lead profiles
   have hp : 0 < h := site.positive
   have pos : 0 < ρ := Real.rpow_pos_of_pos hp _
   have narrow : ρ ≤ 1 := Real.rpow_le_one hp.le unit par.beta_pos.le
   have target : O ⊆ ob.target := contained.trans (inside.trans N.inside)
-  obtain ⟨here,buffer,domain,close⟩ := history_column_region ob z center w pos up near flight target
+  obtain ⟨here,buffer,domain,close⟩ := history_column_region ob z center w pos up nearby flight target
   have paid : PurchasedNormalRowBounds N (N.metric z) order O t row inverse := by
     rw [metric z (contained here)]
     exact ⟨fun x hx => purchase.1 x (contained hx),fun v hv A₀ incl =>
