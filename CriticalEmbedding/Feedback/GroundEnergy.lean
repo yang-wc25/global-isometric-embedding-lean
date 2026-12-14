@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FrozenPair
 import CriticalEmbedding.Feedback.GroundCarrier
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Endpoint.NativeOriginalCubature
@@ -389,12 +390,6 @@ theorem OriginalSpatialSiteRoom.registered_ground_motion
 
 #print axioms OriginalSpatialSiteRoom.registered_ground_motion
 
-/-- Moving the sine column at half its tangent speed preserves *both*
-central velocities. -/
-def registeredMovingPosition (a b : X → ℝ) (z : X) (A B : Y)
-    («D» : X →L[ℝ] Y) (x : X) : Y :=
-  a x • A + b x • (B + (1/2:ℝ) • «D» (x-z))
-
 theorem registered_moving_velocity (a b : X → ℝ) (z : X) (A B : Y)
     («D» : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) :
     let W := registeredMovingPosition a b z A B «D»
@@ -589,60 +584,6 @@ theorem registered_moving_diagonal (a b : X → ℝ) (z : X) (A B : Y)
     (abs_real_inner_le_norm _ _))
 
 #print axioms registered_moving_diagonal
-
-set_option maxHeartbeats 1800000 in
-/-- Zero transport recovers the old Fin 1 packet on the entire chart,
-including the original cutoff outside the carrier. -/
-theorem registered_moving_frozen (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (χ : X → ℝ) (coord : Fin n → StrongDual ℝ X)
-    (ρ : ℝ) (d : {s:ℝ // 0<s}) (z : X) :
-    let c := registeredGroundCarrier m χ ρ d z false
-    let s := registeredGroundCarrier m χ ρ d z true
-    let amp := fun side => (fun y : X => χ (ρ • y)) •
-      m.chartAmplitude χ coord (fun _ => 0) (fun _ _ => 0) false side 0
-    GaussianPrimary.realPosition m.frequency (amp false) (amp true) z d =
-      registeredMovingPosition c (-s) z (m.realCoeff 0) (m.imagCoeff 0) 0 ∧
-    GaussianPrimary.imagPosition m.frequency (amp false) (amp true) z d =
-      registeredMovingPosition c s z (m.imagCoeff 0) (m.realCoeff 0) 0 := by
-  intro c s amp
-  have value (x : X) (side : Bool) :
-      let y := GaussianPrimary.offset z d x
-      GaussianPrimary.positionAmplitude (amp side) z d x =
-        ((d:ℝ)^2 * χ (ρ • y) * Real.exp (-(m.damping y y)/2)) •
-          m.chirped coord (fun _ => 0) (fun _ _ => 0) side y := by
-    intro y
-    have fac : GaussianPrimary.envelope y * relativeFactor (fun t => m.damping t t) y =
-        Real.exp (-(m.damping y y)/2) := by
-      unfold GaussianPrimary.envelope relativeFactor
-      rw [← Real.exp_add]
-      congr 1
-      ring
-    change (d:ℝ)^2 • (GaussianPrimary.envelope y • (χ (ρ • y) •
-      m.chartAmplitude χ coord (fun _ => 0) (fun _ _ => 0) false side 0 y)) = _
-    rw [← fac]
-    simp only [PolynomialMark.chartAmplitude,Bool.false_eq_true,if_false,smul_smul]
-    congr 1
-    ring
-  have poly (w : Fin 1 → Y) (y : X) :
-      m.polynomial coord (fun _ => 0) (fun _ _ => 0) w y = w 0 := by
-    simp [PolynomialMark.polynomial,Fin.sum_univ_one]
-  constructor
-  · funext x
-    rw [(GaussianPrimary.position_rotation m.frequency (amp false) (amp true) z d x).1,
-      value x false,value x true]
-    simp only [c,s,registeredMovingPosition,registeredGroundCarrier,GaussianPrimary.phase,
-      PolynomialMark.chirped,poly,Bool.false_eq_true,if_true,if_false,Pi.neg_apply,
-      ContinuousLinearMap.zero_apply,smul_zero,add_zero,Real.sin_add,Real.cos_add]
-    module
-  · funext x
-    rw [(GaussianPrimary.position_rotation m.frequency (amp false) (amp true) z d x).2,
-      value x false,value x true]
-    simp only [c,s,registeredMovingPosition,registeredGroundCarrier,GaussianPrimary.phase,
-      PolynomialMark.chirped,poly,Bool.false_eq_true,if_true,if_false,
-      ContinuousLinearMap.zero_apply,smul_zero,add_zero,Real.sin_add,Real.cos_add]
-    module
-
-#print axioms registered_moving_frozen
 
 section RegisteredSlow
 
