@@ -36,7 +36,9 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Angles" => Torus (n/20)
 
-section StressFiberNorms
+-- Keep the quotient topology, module and norm in the same local context
+-- as the stress fiber throughout the residual chart calculation. This is
+-- the instance chain used by NativeMatchedRoomIso on this very rectangle.
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
@@ -47,14 +49,6 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
-private abbrev calibrationModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
-  squareNorm (U := E₀)
-private abbrev calibrationModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
-private abbrev calibrationModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
-end StressFiberNorms
-
-attribute [local instance] calibrationModelNorm calibrationModelSpace calibrationModelFinite
-attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -124,9 +118,6 @@ local notation "τ" => fullFlip full ν
 local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
-set_option backward.isDefEq.respectTransparency true
-attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
-attribute [local instance 2300] operatorColumnInner
 -- Skip the expensive unused-section diagnostic on these dependent physical types.
 set_option linter.unusedSectionVars false
 
