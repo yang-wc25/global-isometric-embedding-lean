@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativePreferredChartOverlap
 import CriticalEmbedding.Coefficients.NativeGaussianReaderProgram
 import CriticalEmbedding.Coefficients.NativeShapeStressCoordinates
 
@@ -6,12 +7,12 @@ The finite sums use the actual nonempty overlaps of the selected rooms,
 with one joint bound for both signs on the original closed rotation ball. -/
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter GlobalEmbedding.Paper
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
-open scoped Classical ContDiff BigOperators InnerProductSpace Topology Matrix.Norms.Elementwise
+open scoped Classical ContDiff BigOperators InnerProductSpace Topology
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -60,12 +61,13 @@ private local instance stressFiberFinite (k : ℕ) :
 end
 attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb}
+  {lo hi : ℝ} {f : M → ReferenceAmbient n}
 
 open CategoryTheory
 open scoped Manifold
@@ -84,8 +86,7 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi)
-  «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -103,117 +104,6 @@ local notation "SF₁" => SymmetricSquare Model
 local notation:max "TrS" c:arg => trivializationAt SF₁ (fun x : M => Old x) c
 local notation:max "TrV" c:arg => trivializationAt Model (TangentSpace IM) c
 
-section CoordinateChanges
-
-theorem spectral_stress_base {c x : M} (hx : x∈(extChartAt IM c).source) : x∈(TrS c).baseSet := by
-  change x∈(chartAt Model c).source
-  simpa only [extChartAt_source] using hx
-
-private theorem spectral_tangent_base {c x : M} (hx : x∈(extChartAt IM c).source) : x∈(TrV c).baseSet := by
-  simpa only [TangentBundle.trivializationAt_baseSet,extChartAt_source] using hx
-
-private theorem spectral_tangent_trivialization {c x : M} (hx : x∈(extChartAt IM c).source) (v : TangentSpace IM x) :
-    (chart_tangent_equiv hx).choose v=(TrV c).continuousLinearEquivAt ℝ x (spectral_tangent_base hx) v := by
-  let t := TrV c
-  have ordinary : x∈(chartAt Model c).source := by simpa only [extChartAt_source] using hx
-  have eq : t.continuousLinearMapAt ℝ x=mvfderiv IM (extChartAt IM c) x :=
-    (TangentBundle.continuousLinearMapAt_trivializationAt (I:=IM) ordinary).trans
-      (ContinuousLinearMap.ext fun _ => rfl)
-  calc
-    _ = mvfderiv IM (extChartAt IM c) x v := DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec v
-    _ = t.continuousLinearMapAt ℝ x v := DFunLike.congr_fun eq.symm v
-    _ = _ := DFunLike.congr_fun
-      (t.coe_continuousLinearEquivAt_eq' (R:=ℝ) (spectral_tangent_base hx)).symm v
-
-private theorem spectral_tangent_change {a c x : M} (ha : x∈(extChartAt IM a).source) (hc : x∈(extChartAt IM c).source)
-    (v : TangentSpace IM x) :
-    (chart_tangent_equiv hc).choose v=(TrV a).coordChangeL ℝ (TrV c) x ((chart_tangent_equiv ha).choose v) := by
-  let ta := (TrV a).continuousLinearEquivAt ℝ x (spectral_tangent_base ha)
-  let tc := (TrV c).continuousLinearEquivAt ℝ x (spectral_tangent_base hc)
-  have eq : (TrV a).coordChangeL ℝ (TrV c) x (ta v) = tc (ta.symm (ta v)) :=
-    DFunLike.congr_fun (Trivialization.comp_continuousLinearEquivAt_eq_coord_change (R:=ℝ) (TrV a) (TrV c)
-      ⟨spectral_tangent_base ha,spectral_tangent_base hc⟩).symm (ta v)
-  rw [spectral_tangent_trivialization ha,spectral_tangent_trivialization hc]
-  change tc v = (TrV a).coordChangeL ℝ (TrV c) x (ta v)
-  rw [eq,ta.symm_apply_apply]
-
-private theorem spectral_stress_change {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [FiniteDimensional ℝ H] (j : H ≃ₗ[ℝ] SF₁) {a c x : M} (ha : x∈(extChartAt IM a).source) (hc : x∈(extChartAt IM c).source)
-    (v : StressCoordinateModel n) :
-    originalChartTensorEquiv j hc (originalStressFrame b a x ha v)=
-      chartMaterialStressFrame j b c ((NativeStress.coordinateEquiv b)
-        ((TrS a).coordChangeL ℝ (TrS c) x ((NativeStress.coordinateEquiv b).symm v))) := by
-  let ta := (TrS a).continuousLinearEquivAt ℝ x (spectral_stress_base ha)
-  let tc := (TrS c).continuousLinearEquivAt ℝ x (spectral_stress_base hc)
-  let e := NativeStress.coordinateEquiv b
-  have eq : (TrS a).coordChangeL ℝ (TrS c) x ((NativeStress.coordinateEquiv b).symm v)=
-      tc (ta.symm (e.symm v)) :=
-    DFunLike.congr_fun (Trivialization.comp_continuousLinearEquivAt_eq_coord_change (R:=ℝ) (TrS a) (TrS c)
-      ⟨spectral_stress_base ha,spectral_stress_base hc⟩).symm (e.symm v)
-  rw [eq,←chartMaterialStressFrame_original j b hc]
-  apply congrArg (originalChartTensorEquiv j hc)
-  change ta.symm (e.symm v)=tc.symm (e.symm (e (tc (ta.symm (e.symm v)))))
-  rw [e.symm_apply_apply,tc.symm_apply_apply]
-
-/-- The first sum includes both right slots. The second uses all left
-slots. An empty overlap admits the same positive price convention. -/
-private theorem compact_chart_cost {X V H : Type*} [TopologicalSpace X]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H]
-    {m r : ℕ} {A : Set X} (ca : IsCompact A)
-    (dv : X → V →L[ℝ] V) (cv : ContinuousOn dv A)
-    (tv : Fin r → Fin m → X → V) (ctv : ∀ ν i, Continuous (tv ν i))
-    (stress : Fin m → X → H) (cs : ∀ i, ContinuousOn (stress i) A) :
-    ∃ G > 0, ∀ w ∈ A,
-      (∑ ν, ∑ i, ‖dv w (tv ν i w)‖) * (∑ i, ‖stress i w‖) ≤ G := by
-  let cost (w : X) := (∑ ν, ∑ i, ‖dv w (tv ν i w)‖) * (∑ i, ‖stress i w‖)
-  have cont : ContinuousOn cost A :=
-    (continuousOn_finsetSum _ (fun ν _ => continuousOn_finsetSum _ (fun i _ =>
-      (cv.clm_apply (ctv ν i).continuousOn).norm))).mul
-      (continuousOn_finsetSum _ (fun i _ => (cs i).norm))
-  obtain ⟨G, paid⟩ := ca.bddAbove_image cont
-  refine ⟨max G 1, zero_lt_one.trans_le (le_max_right _ _), ?_⟩
-  intro w hw
-  exact (paid ⟨w, hw, rfl⟩).trans (le_max_left _ _)
-
-/-- On a compact parameter space only the transition operators and their
-evaluations on the two continuous arrays enter the common overlap price. -/
-private theorem compact_chart_overlap {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-    {m r : ℕ} (anchor c : M) (foot : X → M) (cf : Continuous foot)
-    (inside : ∀ w,(foot w)∈(extChartAt IM anchor).source)
-    (D₀ : Set M) (compactD : IsCompact D₀) (inChart : D₀⊆(extChartAt IM c).source)
-    (tensor : H ≃ₗ[ℝ] SymmetricSquare Model)
-    (tv : Fin r → Fin m → X → Model) (ctv : ∀ ν i, Continuous (tv ν i))
-    (u : Fin m → X → StressCoordinateModel n) (cu : ∀ i, Continuous (u i)) :
-    ∃ G > 0, ∀ w,foot w∈D₀ →
-      (∑ ν, ∑ i, ‖(TrV anchor).coordChangeL ℝ (TrV c) (foot w) (tv ν i w)‖) *
-        (∑ i, ‖chartMaterialStressFrame tensor b c ((NativeStress.coordinateEquiv b)
-          ((TrS anchor).coordChangeL ℝ (TrS c) (foot w) ((NativeStress.coordinateEquiv b).symm (u i w))))‖) ≤ G := by
-  let A₀ := foot ⁻¹' D₀
-  have compA : IsCompact A₀ := (compactD.isClosed.preimage cf).isCompact
-  let t₀ := trivializationAt Model (TangentSpace IM) anchor
-  let t₁ := trivializationAt Model (TangentSpace IM) c
-  let s₀ := trivializationAt (SymmetricSquare Model) (fun x : M => Old x) anchor
-  let s₁ := trivializationAt (SymmetricSquare Model) (fun x : M => Old x) c
-  let dv (w : X) : Model →L[ℝ] Model := t₀.coordChangeL ℝ t₁ (foot w)
-  let dt (w : X) : SymmetricSquare Model →L[ℝ] SymmetricSquare Model := s₀.coordChangeL ℝ s₁ (foot w)
-  have cv : ContinuousOn dv A₀ :=
-    (continuousOn_coordChange (R:=ℝ) t₀ t₁).comp cf.continuousOn
-      (fun w hw => ⟨spectral_tangent_base (inside w),spectral_tangent_base (inChart hw)⟩)
-  have cs : ContinuousOn dt A₀ :=
-    (continuousOn_coordChange (R:=ℝ) s₀ s₁).comp cf.continuousOn
-      (fun w hw => ⟨spectral_stress_base (inside w),spectral_stress_base (inChart hw)⟩)
-  let e := NativeStress.coordinateEquiv b
-  let castStress := (chartMaterialStressFrame tensor b c).toContinuousLinearEquiv
-  let stress (i : Fin m) (w : X) := castStress (e (dt w (e.symm (u i w))))
-  have cstress (i : Fin m) : ContinuousOn (stress i) A₀ :=
-    castStress.continuous.comp_continuousOn (e.continuous.comp_continuousOn (cs.clm_apply
-      ((e.symm.continuous.comp (cu i)).continuousOn)))
-  obtain ⟨G,hG,paid⟩ := compact_chart_cost compA dv cv tv ctv stress cstress
-  exact ⟨G,hG,paid⟩
-
-end CoordinateChanges
-
 section GaussianPatches
 
 open CriticalEmbedding.ThirdBatch06
@@ -221,7 +111,6 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv materialPencilRead
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation:max "S" patchData:arg p:arg a:arg =>
   (a,Prod.snd (MaterialKernelPatch.rawRead (P:=patchData) (p,a)))
 local notation:max "Cmp" patchData:arg p:arg a:arg ha:arg imm:arg =>
@@ -233,13 +122,20 @@ local notation:max "Forms" patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b:=b) (P:=patchData) s)
 
 section BufferedCore
-attribute [local instance] geometryFormAddGroup
 
-variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ x : M,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
-  {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (X:=Cov) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+variable {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
+variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
+variable {imm : ∀ x : M,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+
+attribute [local instance] geometryFormAddGroup
+variable {onto : Surjective (Cmp P q a ha imm)}
+variable {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov}
+variable {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
+variable {F : RegularSignedGroupFamily (X:=Cov) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
       (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
     (originalMaterialPivot (X:=Cov) pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (LinearMap.ker (Cmp P q a ha imm)))
@@ -253,7 +149,7 @@ private theorem MaterialKernelPatch.gaussian_anchor_tangent
     let x := (μ point.2).1.1
     let h := P.material_source point.2 hs
     let e := (chart_tangent_equiv h).choose
-    let Q := (originalStressCoordinates b h).symm A
+    let Q := (originalStressCoordinates (I := IM) b h).symm A
     e (originalStressTangent x Q (η.comp e.toContinuousLinearMap))=
       ∑ i,materialPencilRead b A (b.coord i).toContinuousLinearMap η • b i := by
   intro x h e Q
@@ -310,20 +206,17 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
     apply continuous_finsetSum
     intro h _
     exact ((((materialPencilRead b).continuous.comp (cu i)).clm_apply continuous_const).clm_apply (cr ν)).smul continuous_const
-  let model := modelPrimitiveCoordinates (I:=IM) b P.anchor
-  let u (i : Fin 96) (w : K) := model.symm (U i w.val)
-  have cU (i : Fin 96) : Continuous (u i) := model.symm.continuous.comp (cu i)
   obtain ⟨G,hG,paid⟩ := compact_chart_overlap b P.anchor c foot cf
-    (fun w => P.material_source _ (supp w)) D₀ compactD inChart tensor tv ctv u cU
+    (fun w => P.material_source _ (supp w)) D₀ compactD inChart tensor tv ctv
+      (fun i (w : K) => U i w.val) cu
   refine ⟨G,hG,?_⟩
   intro w hw base hp hs cot mark source Y
   let t : K := ⟨w,hw⟩
   let dv := (TrV P.anchor).coordChangeL ℝ (TrV c) (foot t)
   let dt := (TrS P.anchor).coordChangeL ℝ (TrS c) (foot t)
-  let e := NativeStress.coordinateEquiv b
-  let stress (i : Fin 96) := chartMaterialStressFrame tensor b c (e (dt (e.symm (u i t))))
+  let stress (i : Fin 96) := spectralRecipientMap b tensor c (dt (spectralAnchorMap b P.anchor (U i w)))
   let h₀ := P.material_source w.1.2 hs
-  let co := originalStressCoordinates b h₀
+  let co := originalStressCoordinates (I := IM) b h₀
   have primitive (i : Fin 96) : co.symm (U i w)=Y i := by
     have id₀ := P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i)
     change U i w=co (Y i) at id₀
@@ -339,14 +232,8 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
     rw [primitive i] at id₀
     exact id₀
   have chartStress (i : Fin 96) : originalChartTensorEquiv tensor source (Y i)=stress i := by
-    let v := model.symm (U i w)
-    have frame : originalStressFrame b P.anchor mark.1.1 h₀ v=Y i := by
-      apply co.injective
-      rw [←modelPrimitiveCoordinates_original b h₀ v]
-      exact (model.apply_symm_apply (U i w)).trans
-        (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
-    rw [←frame]
-    exact spectral_stress_change b tensor h₀ source v
+    exact spectral_stress_change b tensor h₀ source (Y i)
+      (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
   simp only [tangent,chartStress]
   exact paid t base
 
@@ -377,11 +264,9 @@ attribute [local instance] geometryFormAddGroup
 
 variable (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
-local notation:max "Moving" radius:arg B:arg => MovingOriginalStressMarks (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
-  «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation:max "UnitAt" radius:arg B:arg => movingUnitStressMarks (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
-  «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
@@ -417,7 +302,7 @@ def FiniteGaussianChartRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → 
   ∃ count : ℕ,∃ O : Fin count → Set (Moving radius B),
     (∀ i,IsOpen (O i) ∧ ∃ low high cost : ℝ,κ≤low ∧ high≤price ∧ cost≤bound ∧
       PaidGaussianChartRoom
-        (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi) (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code g tensor center core₀ inChart
+        b «D» raw z m ρ sf θ d ds ε δ C code g tensor center core₀ inChart
         ord radius B imm q sign order (O i) low high cost geometry) ∧
     ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
 
@@ -427,16 +312,16 @@ variable {b «D» raw z m ρ sf θ d ds ε δ C code g}
   {r κ price bound sign : ℝ}
 
 local notation:max "OldAtlas" sg:arg => FiniteGaussianReaderRooms
-  (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi) (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code g
+  b «D» raw z m ρ sf θ d ds ε δ C code g
   ord radius B imm q p sg order r κ price bound
 local notation:max "OldRoom" sg:arg O:arg low:arg high:arg cap:arg => PaidGaussianReaderRoom
-  (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi) (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code g
+  b «D» raw z m ρ sf θ d ds ε δ C code g
   ord radius B imm q sg order O low high cap
 local notation:max "ChartRoom" sg:arg O:arg low:arg high:arg cap:arg geom:arg => PaidGaussianChartRoom
-  (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi) (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code g
+  b «D» raw z m ρ sf θ d ds ε δ C code g
   tensor center core₀ inChart ord radius B imm q sg order O low high cap geom
 local notation:max "ChartMenus" sg:arg geom:arg => FiniteGaussianChartRooms
-  (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi) (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code g
+  b «D» raw z m ρ sf θ d ds ε δ C code g
   tensor center core₀ inChart ord radius B imm q p sg order r κ price bound geom
 
 theorem PaidGaussianReaderRoom.with_chart_geometry
@@ -444,7 +329,26 @@ theorem PaidGaussianReaderRoom.with_chart_geometry
     (room : OldRoom sign O low high cap) :
     ∃ threshold>0,∀ geometry≥threshold,ChartRoom sign O low high cap geometry := by
   classical
-  obtain ⟨μ,P,a,ha,onto,τ,plane,pivot,dim,F,L,j,v,K,compact,sub,core,jets,reader,hit⟩ := room
+  refine Exists.elim room (fun μ r₀ => ?_)
+  refine Exists.elim r₀ (fun P r₁ => ?_)
+  refine Exists.elim r₁ (fun a r₂ => ?_)
+  refine Exists.elim r₂ (fun ha r₃ => ?_)
+  refine Exists.elim r₃ (fun onto r₄ => ?_)
+  refine Exists.elim r₄ (fun τ r₅ => ?_)
+  refine Exists.elim r₅ (fun plane r₆ => ?_)
+  refine Exists.elim r₆ (fun pivot r₇ => ?_)
+  have dim := r₇.1
+  refine Exists.elim r₇.2 (fun F r₈ => ?_)
+  refine Exists.elim r₈ (fun L r₉ => ?_)
+  refine Exists.elim r₉ (fun j r₁₀ => ?_)
+  refine Exists.elim r₁₀ (fun v r₁₁ => ?_)
+  refine Exists.elim r₁₁ (fun K fields => ?_)
+  have compact := fields.1
+  have sub := fields.2.1
+  have core := fields.2.2.1
+  have jets := fields.2.2.2.1
+  have reader := fields.2.2.2.2.1
+  have hit := fields.2.2.2.2.2
   have localFee (i : J) : ∃ G>0,L.chartGeometryOn j K tensor (center i) (core₀ i) (inChart i) G :=
     L.compact_terminal_geometry j K compact sub tensor (center i) (core₀ i) (closedCore i) (inChart i)
   choose G positive pay using localFee
