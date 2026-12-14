@@ -103,58 +103,6 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse+1) → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-theorem NamedRegularSchurGraphFiber.with_buffered_gaussian_program (hn : 16320≤n)
-    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
-    (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ) (hf₀ : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
-    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
-    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
-    (num : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
-    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ))
-    (fiber : NamedRegularSchurGraphFiber «D» seed r Nmin f₀ t b g old bank num region C weight weak fields
-      g₀ h₇ height s dist cb db lim imm) :
-    NamedBufferedGaussianGraphFiber «D» seed r Nmin f₀ t b g old bank num region C weight weak fields
-      g₀ h₇ height s dist cb db lim imm := by
-  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,margin,sites,copies,χ,reg,inside,nerve,
-    code,inCode,detect,choose⟩ := fiber
-  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,margin,sites,copies,χ,reg,inside,nerve,
-    code,inCode,detect,?_⟩
-  intro δ hδ J opened mem
-  obtain ⟨z,m,atJ,cand,main,mixed,four,select,rest⟩ := choose δ hδ J opened mem
-  refine ⟨z,m,atJ,cand,main,mixed,four,?_,rest⟩
-  intro upper positive
-  obtain ⟨ε,hε,sol,geometry,rot,prices⟩ := select upper positive
-  let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
-  have smooth (i) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i) :=
-    (hf₀ i).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) i)
-  exact ⟨ε,hε,sol,geometry,RotatedRegularOriginalMean.buffered_gaussian_program b «D» raw z m ρ sf θ d ds ε δ C code
-    seed g χ weight weak fields hn imm smooth prog.switch_smooth _ sw K O margin sites sol geometry rot,prices⟩
-
-theorem RegularSchurGraphMaterialData.buffered_gaussian_material (hn : 16320≤n)
-    {f : M → (ReferenceAmbient n)} {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)} {U : M → Set M} {Nmin : Fin 2 → ℕ}
-    (material : RegularSchurGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim) :
-    BufferedGaussianMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim := by
-  unfold BufferedGaussianMaterialData
-  intro hd
-  obtain ⟨seed,w,weak,fields,r,hr,pos,«D»,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,choose⟩ := material
-  refine ⟨seed,w,weak,fields,r,hr,pos,«D»,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,?_⟩
-  intro region hreg
-  exact NamedRegularSchurGraphFiber.with_buffered_gaussian_program
-    (b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)) («D» := «D») (seed := seed) (C := C) (g := g)
-    (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim)
-    (weight := w) (weak := weak) (fields := fields) hn imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const)
-    t old bank num region (choose region hreg)
-
-theorem RespondingMaterialData.buffered_gaussian_material (large : physicalSchurThreshold≤n)
-    {f : M → (ReferenceAmbient n)} (smooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
-    {U : M → Set M} {Nmin : Fin 2 → ℕ}
-    (material : RespondingMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim) :
-    BufferedGaussianMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim := by
-  have regular := RespondingMaterialData.with_regular_groups (g := g) (g₀ := g₀) (h₇ := h₇) (height := height)
-    (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim) large smooth material
-  exact RegularSchurGraphMaterialData.buffered_gaussian_material (g := g) (g₀ := g₀) (h₇ := h₇) (height := height) (s := s)
-    (dist := dist) (cb := cb) (db := db) (lim := lim) ((show 16320≤1000000000000 by decide).trans
-      (physicalSchurThreshold_spec large).1) regular
-
 open CriticalEmbedding.Reference Topology
 attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
@@ -187,9 +135,6 @@ theorem elected_buffered_gaussian_graphs_for_original_metric (hn : max originalF
   exact ⟨P,a,positive,small,sP,imm,close,diff,RespondingMaterialData.buffered_gaussian_material (g := g) (g₀ := g₀)
     (h₇ := h₇) (height := _) (s := s) (dist := _) (cb := cb) (db := db) (lim := lim) schur sP program⟩
 
-#print axioms NamedRegularSchurGraphFiber.with_buffered_gaussian_program
-#print axioms RegularSchurGraphMaterialData.buffered_gaussian_material
-#print axioms RespondingMaterialData.buffered_gaussian_material
 #print axioms elected_buffered_gaussian_graphs_for_original_metric
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
