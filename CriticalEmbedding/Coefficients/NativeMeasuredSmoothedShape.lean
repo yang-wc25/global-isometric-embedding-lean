@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredRowCalibration
+import CriticalEmbedding.Coefficients.NativeRadialAngularField
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
@@ -3380,90 +3382,6 @@ theorem OriginalMeasuredSignedNode.differentiableAt
   rw [eq] at gram
   exact (lt_irrefl (0 : ℂ)) (gram.diag_pos (i:=(0 : Fin 2)))
 
-private theorem mean_first_order_extension {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : X→Y) (y : X) (reg : DifferentiableAt ℝ f y) :
-    let jet := fun z : X => f y + fderiv ℝ f y (z-y)
-    ContDiff ℝ ∞ jet ∧ jet y = f y ∧ HasFDerivAt jet (fderiv ℝ f y) y := by
-  intro jet
-  have diff : HasFDerivAt (fun z : X => z-y) (ContinuousLinearMap.id ℝ X) y := (hasFDerivAt_id y).sub_const y
-  have derivative := (fderiv ℝ f y).hasFDerivAt.comp y diff
-  refine ⟨contDiff_const.add ((fderiv ℝ f y).contDiff.comp (contDiff_id.sub contDiff_const)),?_,?_⟩
-  · simp only [jet,sub_self,map_zero,add_zero]
-  · simpa only [jet,Function.comp_def,ContinuousLinearMap.comp_id] using derivative.const_add (f y)
-
-/-- Choose a smooth output change with the value and full first derivative of
-the measured rows. All factors are computed from the given physical row at
-the same point, including its variation transverse to the kernel. -/
-theorem smooth_measured_row_calibration_affine {X E₀ Y : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup E₀] [InnerProductSpace ℝ E₀] [FiniteDimensional ℝ E₀]
-    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    (metric : E₀≃L[ℝ] StrongDual ℝ E₀) (positive : ∀ q:E₀,q≠0→0<metric q q)
-    (ref measured : X→E₀→L[ℝ] Y) (y : X)
-    (smooth : ContDiffAt ℝ ∞ ref y) (onto : Surjective (ref y))
-    (reg : DifferentiableAt ℝ measured y) (base : ref y=measured y)
-    (kernel : ∀ᶠ z in 𝓝 y,(ref z).ker≤(measured z).ker) :
-    ∃ change : X→Y→L[ℝ] Y,ContDiff ℝ ∞ change ∧ change y=ContinuousLinearMap.id ℝ Y ∧
-      (change y).comp (ref y)=measured y ∧
-      fderiv ℝ (fun z => (change z).comp (ref z)) y=fderiv ℝ measured y ∧
-      ∃ L : X→L[ℝ](Y→L[ℝ]Y),change=fun z=>ContinuousLinearMap.id ℝ Y+L (z-y) := by
-  let R (z : X) := metricRowRightInverse metric (ref z)
-  let T (z : X) := (measured z).comp (R z)
-  have hs := (metricRowRightInverse_smooth metric positive (ref y) onto).comp y smooth
-  have hR : DifferentiableAt ℝ R y := hs.differentiableAt (by simp)
-  have hT : DifferentiableAt ℝ T y := reg.clm_comp hR
-  have surj : ∀ᶠ z in 𝓝 y,Surjective (ref z) :=
-    smooth.continuousAt.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds onto)
-  have eq : (fun z => (T z).comp (ref z)) =ᶠ[𝓝 y] measured := by
-    filter_upwards [surj,kernel] with z h k
-    have right := metricRowRightInverse_rightInverse metric positive (ref z) h
-    apply ContinuousLinearMap.ext
-    intro q
-    have mem : q-R z (ref z q)∈(ref z).ker := by
-      change ref z (q-R z (ref z q))=0
-      rw [map_sub,right,sub_self]
-    have zero := k mem
-    change measured z (q-R z (ref z q))=0 at zero
-    exact (sub_eq_zero.mp ((map_sub (measured z) q _).symm.trans zero)).symm
-  let change (z : X) := T y+fderiv ℝ T y (z-y)
-  obtain ⟨hc,hval,hd⟩ := mean_first_order_extension T y hT
-  have same : T y=ContinuousLinearMap.id ℝ Y := by
-    apply ContinuousLinearMap.ext
-    intro w
-    change measured y (R y w)=w
-    rw [←base]
-    exact metricRowRightInverse_rightInverse metric positive (ref y) onto w
-  have href := (smooth.differentiableAt (by simp)).hasFDerivAt
-  have hd₁ := hd.clm_comp href
-  have hd₂ := hT.hasFDerivAt.clm_comp href
-  refine ⟨change,hc,hval.trans same,?_,?_,fderiv ℝ T y,?_⟩
-  · exact (congrArg (fun h : Y→L[ℝ] Y => h.comp (ref y)) hval).trans eq.eq_of_nhds
-  · calc
-      fderiv ℝ (fun z => (change z).comp (ref z)) y
-          = fderiv ℝ (fun z => (T z).comp (ref z)) y := by
-            rw [hd₁.fderiv,hd₂.fderiv,hval]
-      _ = fderiv ℝ measured y := eq.fderiv_eq
-
-  · funext z
-    change T y+fderiv ℝ T y (z-y)=_
-    rw [same]
-
-theorem smooth_measured_row_calibration {X E₀ Y : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup E₀] [InnerProductSpace ℝ E₀] [FiniteDimensional ℝ E₀]
-    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    (metric : E₀≃L[ℝ] StrongDual ℝ E₀) (positive : ∀ q:E₀,q≠0→0<metric q q)
-    (ref measured : X→E₀→L[ℝ] Y) (y : X)
-    (smooth : ContDiffAt ℝ ∞ ref y) (onto : Surjective (ref y))
-    (reg : DifferentiableAt ℝ measured y) (base : ref y=measured y)
-    (kernel : ∀ᶠ z in 𝓝 y,(ref z).ker≤(measured z).ker) :
-    ∃ change : X→Y→L[ℝ] Y,ContDiff ℝ ∞ change ∧ change y=ContinuousLinearMap.id ℝ Y ∧
-      (change y).comp (ref y)=measured y ∧
-      fderiv ℝ (fun z => (change z).comp (ref z)) y=fderiv ℝ measured y := by
-  obtain ⟨change,sm,self,base',jets,_⟩ := smooth_measured_row_calibration_affine metric positive
-    ref measured y smooth onto reg base kernel
-  exact ⟨change,sm,self,base',jets⟩
-
 private theorem products_determine_row {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (A B : Fibre→L[ℝ] W) (equal : ∀ s t : Model,
       A (tensor.symm (symmetricSquareProduct Model s t))=B (tensor.symm (symmetricSquareProduct Model s t))) : A=B := by
@@ -3577,38 +3495,6 @@ def AffineMeasuredShapeChart (component : Fibre≃ₗ[ℝ]SymmetricSquare Model)
     D₁.row=(fun z=>(ContinuousLinearMap.id ℝ ObsOut+L (z-y)).comp (row z)) ∧
     D₁.frame=(fun z=>(ref z).comp (ContinuousLinearMap.id ℝ ObsOut+L (z-y)).adjoint)
 
-
-/-- Compare the projection on the material frame's own image and the
-affine output change separately. The spatial smallness does not involve
-the smallest singular value of the initial frame. -/
-theorem projected_frame_relative_floor {X Y:Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    [CompleteSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (U:X→L[ℝ]Y) (P₀ P₁:Y→L[ℝ]Y) (L:X→L[ℝ]X) (gain:ℝ) (positive:0≤gain)
-    (atCenter:∀ u,P₀ (U u)=U u) (floor:∀ u,gain*‖u‖≤‖U u‖)
-    (projector:‖P₁-P₀‖≤(1:ℝ)/2) (slope:‖L‖≤(1:ℝ)/2) :
-    ∀ u:X,(gain/4)*‖u‖≤‖P₁ (U ((ContinuousLinearMap.id ℝ X+L).adjoint u))‖ := by
-  intro u
-  let T:=(ContinuousLinearMap.id ℝ X+L).adjoint
-  have change:T u=u+L.adjoint u:=by
-    simp only [T,map_add,ContinuousLinearMap.adjoint_id,
-      ContinuousLinearMap.add_apply,ContinuousLinearMap.id_apply]
-  have adj:‖L.adjoint‖=‖L‖:=ContinuousLinearMap.adjoint.norm_map L
-  have move:‖L.adjoint u‖≤(1/2:ℝ)*‖u‖:=
-    (L.adjoint.le_opNorm u).trans (mul_le_mul_of_nonneg_right (adj.le.trans slope) (norm_nonneg _))
-  have ineq:‖u‖≤‖T u‖+‖L.adjoint u‖:=by
-    calc ‖u‖=‖T u-L.adjoint u‖:=by rw [change];simp
-         _≤_:=norm_sub_le _ _
-  let w:=U (T u)
-  have compare:‖(P₁-P₀) w‖≤(1/2:ℝ)*‖w‖:=
-    ((P₁-P₀).le_opNorm w).trans (mul_le_mul_of_nonneg_right projector (norm_nonneg _))
-  have original:P₀ w=w:=atCenter (T u)
-  have image:‖w‖≤‖P₁ w‖+‖(P₁-P₀) w‖:=by
-    calc ‖w‖=‖P₁ w-(P₁-P₀) w‖:=by rw [ContinuousLinearMap.sub_apply,original];simp
-         _≤_:=norm_sub_le _ _
-  have lower:gain*(‖u‖/2)≤‖w‖:=
-    (mul_le_mul_of_nonneg_left (by linarith only [ineq,move] : ‖u‖/2≤‖T u‖) positive).trans (floor (T u))
-  change (gain/4)*‖u‖≤‖P₁ w‖
-  linarith only [lower,compare,image]
 
 /-- Read the relative floor in the elected normal chart using its actual
 projection and the same affine coefficient that calibrates its row. -/
@@ -10877,190 +10763,6 @@ variable (law : pencilShell → ∀ k,Measure (NativeMarkSource 96 k))
   {Fₙ : M → Target} {eₙ : OpenPartialHomeomorph M Model} {scaleₙ : ℝ}
   (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
 
-section RadialField
-
-variable {Z₀ : Type*} [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀] [FiniteDimensional ℝ Z₀]
-  [MeasurableSpace Z₀] [BorelSpace Z₀]
-  {eb₀ : Basis (Fin n) ℝ Model} {dRow : Model → Model →L[ℝ] Vg →L[ℝ] ObsOut}
-  {ξ₀ : Model × Z₀ → StrongDual ℝ Model} {o₀ : Model × Z₀}
-
-private abbrev radialBasePoint (p : Model × (Z₀ × ℝ)) : Model × Z₀ := (p.1,p.2.1)
-
-private abbrev radialFactor (p : Model × (Z₀ × ℝ)) : ℝ := 1+p.2.2
-
-/-- The native physical pencil on the product of its angular chart and
-one independent positive radial coordinate. The Hessian dilates with
-the phase. A reciprocal change of the two real kernel frames keeps the
-position matrix fixed. -/
-def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
-    (coeff : Model × (Z₀ × ℝ) → ℝ)
-    (reg : ContDiffOn ℝ ∞ coeff (radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p}))
-    (nz : ∀ p ∈ radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p},coeff p ≠ 0) :
-    NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
-      (o₀.1,(o₀.2,0)) := by
-  let base := fun p : Model × (Z₀ × ℝ) => radialBasePoint p
-  let a := fun p : Model × (Z₀ × ℝ) => radialFactor p
-  let O := base ⁻¹' G.guard ∩ {p | 0 < a p}
-  have bs : ContDiff ℝ ∞ base := by dsimp [base,radialBasePoint]; fun_prop
-  have asmo : ContDiff ℝ ∞ a := by dsimp [a,radialFactor]; fun_prop
-  have maps : MapsTo base O G.guard := fun _ hp => hp.1
-  refine
-    { guard := O
-      isOpen_guard := (G.isOpen_guard.preimage bs.continuous).inter (isOpen_lt continuous_const asmo.continuous)
-      anchor := ⟨G.anchor,by simp [a,radialFactor]⟩
-      inDomain := fun _ hp => G.inDomain _ hp.1
-      right := fun p l => coeff p • G.right (base p) l
-      left := fun p l => (coeff p)⁻¹ • G.left (base p) l
-      hessian := fun p => a p • G.hessian (base p)
-      face := asmo.contDiffOn.smul (G.face.comp bs.contDiffOn maps)
-      smoothRight := fun l => reg.smul ((G.smoothRight l).comp bs.contDiffOn maps)
-      smoothLeft := fun l => (reg.inv nz).smul ((G.smoothLeft l).comp bs.contDiffOn maps)
-      smoothHessian := asmo.contDiffOn.smul (G.smoothHessian.comp bs.contDiffOn maps)
-      physical := fun p hp => (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1)
-        (dRow p.1) _ _ _ _ (G.physical _ hp.1) (a p) (coeff p) hp.2 (nz p hp)).1 }
-
-/-- Common real and imaginary ground-amplitude change under a positive
-radial dilation. The fourth root comes from the determinant of the
-actual imaginary Hessian in the Gaussian mass. -/
-def radialGroundGain (n:ℕ) (α:ℝ) : ℝ := Real.sqrt (Real.sqrt (α^n))/α
-
-theorem radialGroundGain_pos (n:ℕ) {α:ℝ} (pos:0<α) : 0<radialGroundGain n α :=
-  div_pos (Real.sqrt_pos.mpr (Real.sqrt_pos.mpr (pow_pos pos n))) pos
-
-theorem radialGroundGain_smooth (n:ℕ) : ContDiffOn ℝ ∞ (radialGroundGain n) (Ioi 0) := by
-  exact (((contDiffOn_id.pow n).sqrt (fun x hx=>(pow_pos hx n).ne')).sqrt
-    (fun x hx=>(Real.sqrt_pos.mpr (pow_pos hx n)).ne')).div contDiffOn_id (fun _ hx=>hx.ne')
-
-/-- Joint angular-radial source with the original full covector as its
-pointwise unit mean. The rescaling uses the two actual Gaussian masses,
-so the radial law may be any fixed probability on the admitted interval. -/
-theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
-    ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
-        (o₀.1,(o₀.2,0)),
-      (∀ p,let gain:=radialGroundGain n (radialFactor p)/(radialFactor p)
-        R.right p=(fun i=>gain • G.right (radialBasePoint p) i) ∧
-        R.left p=(fun i=>gain⁻¹ • G.left (radialBasePoint p) i)) ∧
-      R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
-      (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
-      (∀ p,0<radialFactor p → ∀l:Fin 2,R.realGround l p =
-        radialGroundGain n (radialFactor p) • G.realGround l (radialBasePoint p)) ∧
-      ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
-        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-          (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
-        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-          (ξ₀ (radialBasePoint p)) (G.right (radialBasePoint p))
-          (G.left (radialBasePoint p)) (G.hessian (radialBasePoint p)) := by
-  classical
-  let base := fun p : Model × (Z₀ × ℝ) => radialBasePoint p
-  let a := fun p : Model × (Z₀ × ℝ) => radialFactor p
-  let O := base ⁻¹' G.guard ∩ {p | 0 < a p}
-  have bs : ContDiff ℝ ∞ base := by dsimp [base,radialBasePoint]; fun_prop
-  have asmo : ContDiff ℝ ∞ a := by dsimp [a,radialFactor]; fun_prop
-  have maps : MapsTo base O G.guard := fun _ hp => hp.1
-  let plain := radialAngularField N G (fun _ => 1) contDiffOn_const (fun _ _ => one_ne_zero)
-  have op : plain.guard = O := rfl
-  let m := fun p => G.gaussianMass (base p)
-  let m' := plain.gaussianMass
-  have hmass (p) (hp : p ∈ O) : 0 < m p :=
-    nativeGaussianMass_pos _ (G.damping_definite _ hp.1)
-  have hmass' (p) (hp : p ∈ O) : 0 < m' p :=
-    nativeGaussianMass_pos _ (plain.damping_definite _ (op.symm ▸ hp))
-  let c := fun p => radialGroundGain n (a p)/(a p)
-  have cpos (p) (hp:p∈O) : 0<c p := div_pos (radialGroundGain_pos n hp.2) hp.2
-  have reg : ContDiffOn ℝ ∞ c O :=
-    ((radialGroundGain_smooth n).comp asmo.contDiffOn (fun p hp=>hp.2)).div
-      asmo.contDiffOn (fun p hp=>hp.2.ne')
-  let R := radialAngularField N G c reg (fun p hp => (cpos p hp).ne')
-  refine ⟨R,fun _=>⟨rfl,rfl⟩,rfl,fun _ => rfl,?_,?_⟩
-  · intro p pos l
-    change N.groundVector p.1 (a p • ξ₀ (base p)) (c p • G.right (base p) l)=_
-    have gain : a p*c p=radialGroundGain n (a p) := by dsimp only [c]; field_simp [pos.ne']
-    rw [←gain]
-    simp [NativeAngularField.realGround,NormalMeanChart.groundVector,NormalMeanChart.primaryVector,
-      metricRowCoefficient,mixedStressCovector,ContinuousLinearMap.smul_comp,smul_smul,mul_comm]
-  intro p hp
-  have hpO : p ∈ O := hp
-  have ht := hpO.2
-  have hc := cpos p hpO
-  let orig := ξ₀ (base p)
-  let b := G.right (base p)
-  have mixed (t s : ℝ) (ξ β : StrongDual ℝ Model) :
-      mixedStressCovector N.stress (t • ξ) (s • β) = (t*s) • mixedStressCovector N.stress ξ β := by
-    ext q
-    simp [mixedStressCovector,ContinuousLinearMap.comp_apply,mul_assoc]
-  have ground (l : Fin 2) : N.groundVector p.1 (a p • orig) (c p • b l) =
-      (a p*c p) • N.groundVector p.1 orig (b l) := by
-    simp only [NormalMeanChart.groundVector,NormalMeanChart.primaryVector,mixed,metricRowCoefficient,
-      ContinuousLinearMap.smul_comp,map_smul]
-  have energy : N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1) =
-      (a p*c p)^2 * N.groundEnergy p.1 orig (b 0) (b 1) := by
-    simp only [NormalMeanChart.groundEnergy,ground,norm_smul,Real.norm_eq_abs,
-      abs_of_pos (mul_pos ht hc)]
-    ring
-  have balance : m' p * ((a p)^2 * c p)^2 = m p := by
-    let H₀:=G.hessian (base p)
-    have mass := nativeHessian_standard_mass H₀ (G.physical _ hpO.1).2.2.1
-      (G.physical _ hpO.1).2.2.2.2.1
-    have mass' := nativeHessian_standard_mass (plain.hessian p) (plain.physical p hp).2.2.1
-      (plain.physical p hp).2.2.2.2.1
-    change m p = _ at mass
-    change m' p = _ at mass'
-    have matrix : realDampingMatrix (plain.hessian p) = a p • realDampingMatrix H₀ := by
-      ext i j
-      change ((a p) • H₀ i j).im=a p*(H₀ i j).im
-      simp [Complex.real_smul]
-    have scaled : m' p * Real.sqrt ((a p)^n)=m p := by
-      rw [mass,mass',matrix,Matrix.det_smul,Fintype.card_fin,Real.sqrt_mul (pow_nonneg ht.le n)]
-      have hdet := (realDampingMatrix_pos H₀ (G.physical _ hpO.1).2.2.1
-        (G.physical _ hpO.1).2.2.2.2.1).det_pos
-      field_simp [(Real.sqrt_pos.mpr (pow_pos ht n)).ne',(Real.sqrt_pos.mpr hdet).ne']
-    have gain : (a p)^2*c p=Real.sqrt (Real.sqrt ((a p)^n)) := by
-      dsimp [c,radialGroundGain]
-      field_simp [ht.ne']
-    rw [gain,Real.sq_sqrt (Real.sqrt_nonneg _),scaled]
-  constructor
-  · change (m' p*(1/2:ℝ)*N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1)) •
-        mixedStressCovector N.stress (a p • orig) (a p • orig) =
-      (m p*(1/2:ℝ)*N.groundEnergy p.1 orig (b 0) (b 1)) • mixedStressCovector N.stress orig orig
-    rw [energy,mixed,smul_smul,← balance]
-    congr 1
-    ring
-  · exact (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-      _ _ _ _ (G.physical _ hpO.1) (a p) (c p) ht hc.ne').2
-
-theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
-    ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
-        (o₀.1,(o₀.2,0)),
-      R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
-      (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
-      (∀ p,0<radialFactor p → ∀l:Fin 2,R.realGround l p =
-        radialGroundGain n (radialFactor p) • G.realGround l (radialBasePoint p)) ∧
-      ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
-        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-          (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
-        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-          (ξ₀ (radialBasePoint p)) (G.right (radialBasePoint p))
-          (G.left (radialBasePoint p)) (G.hessian (radialBasePoint p)) := by
-  obtain ⟨R,_,ground⟩:=exists_balanced_radial_field_with_frames N G
-  exact ⟨R,ground⟩
-
-/-- Forget only the explicit formula for the two ground polarizations. -/
-theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
-    ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
-        (o₀.1,(o₀.2,0)),
-      R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
-      (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
-      ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
-        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-          (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
-        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-          (ξ₀ (radialBasePoint p)) (G.right (radialBasePoint p))
-          (G.left (radialBasePoint p)) (G.hessian (radialBasePoint p)) := by
-  obtain ⟨R,guard,hessian,_,law⟩:=exists_balanced_radial_field_with_ground N G
-  exact ⟨R,guard,hessian,law⟩
-
-end RadialField
-
 /-- Retain the original phase chart, complex Hessian, both ground polarizations
 and the translated angular support which produced one physical Haar column. -/
 structure MaterialHaarField (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
@@ -11103,25 +10805,6 @@ def MaterialHaarField.physicalPairAtShift {eb:Basis (Fin n) ℝ Model} {k:ℕ}
   let p:=(z,field.offset z+shift)
   (nativePhysicalPair N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
     (field.frequency p) (field.angular.right p) (field.angular.left p),field.angular.hessian p)
-
-abbrev RadialGaussianTuple (m:ℕ) :=
-  StrongDual ℝ (CriticalEmbedding.E m) ×
-    (ChartForm (CriticalEmbedding.E m) × (ChartForm (CriticalEmbedding.E m) ×
-      (CriticalEmbedding.E (criticalDim m) × CriticalEmbedding.E (criticalDim m))))
-
-def radialGaussianParameters (n:ℕ) (α:ℝ) (v:RadialGaussianTuple n) : RadialGaussianTuple n :=
-  (α • v.1,(α • v.2.1,(α • v.2.2.1,
-    (radialGroundGain n α • v.2.2.2.1,radialGroundGain n α • v.2.2.2.2))))
-
-theorem radialGaussianParameters_smooth (n:ℕ) :
-    ContDiffOn ℝ ∞ (fun p:ℝ×RadialGaussianTuple n=>radialGaussianParameters n p.1 p.2)
-      ((Ioi 0)×ˢuniv) := by
-  have smooth := (radialGroundGain_smooth n).comp contDiff_fst.contDiffOn (fun _ h=>h.1)
-  exact (contDiffOn_fst.smul (contDiff_fst.comp contDiff_snd).contDiffOn).prodMk
-    ((contDiffOn_fst.smul (contDiff_fst.comp (contDiff_snd.comp contDiff_snd)).contDiffOn).prodMk
-      ((contDiffOn_fst.smul (contDiff_fst.comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd))).contDiffOn).prodMk
-        ((smooth.smul (contDiff_fst.comp (contDiff_snd.comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)))).contDiffOn).prodMk
-          (smooth.smul (contDiff_snd.comp (contDiff_snd.comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)))).contDiffOn))))
 
 private theorem radialHessianForm_smul (α:ℝ) (H:Matrix (Fin n) (Fin n) ℂ)
     (part:ℂ→L[ℝ]ℝ) :
@@ -11209,21 +10892,6 @@ theorem nativeRadialLaw_angular {k : ℕ} (μ : Measure (NativeMarkSource 96 k))
   rw [←Measure.map_map measurable_fst ((nativeRadialSourceSplit k).continuous.measurable.comp measurable_subtype_coe),
     nativeRadialLaw_joint μ K hK,Measure.map_fst_prod,Measure.restrict_apply_univ,
     nativeRadialInterval_mass,one_smul]
-
-/-- Early bounds for the dilation map itself. Its argument contains all
-five Gaussian coefficients and the positive radial factor. -/
-theorem radialGaussianParameters_compact_price (n J:ℕ) (r value:ℝ) :
-    ∃price>0,∀α∈Icc 1 (1+r),∀q:RadialGaussianTuple n,‖q‖≤value→∀l≤J,
-      ‖iteratedFDeriv ℝ l (fun p:ℝ×RadialGaussianTuple n=>radialGaussianParameters n p.1 p.2)
-        (α,q)‖≤price := by
-  let K:=Icc 1 (1+r) ×ˢ Metric.closedBall (0:RadialGaussianTuple n) value
-  let Ω:=(Ioi 0: Set ℝ) ×ˢ (univ:Set (RadialGaussianTuple n))
-  have inside : K⊆Ω := fun _ h=>⟨zero_lt_one.trans_le h.1.1,mem_univ _⟩
-  obtain ⟨price,pos,bound⟩:=compactChartFiniteOrders J
-    (fun _:Unit=>(fun p:ℝ×RadialGaussianTuple n=>radialGaussianParameters n p.1 p.2)) (fun _=>K) (fun _=>Ω)
-    (fun _=>isCompact_Icc.prod (isCompact_closedBall _ _)) (fun _=>isOpen_Ioi.prod isOpen_univ)
-    (fun _=>inside) (fun _=>(radialGaussianParameters_smooth n).of_le (by simp))
-  exact ⟨price,pos,fun α ha q hq l hl=>bound () l hl (α,q) ⟨ha,by simpa using hq⟩⟩
 
 theorem nativeRadialSourceSplit_contracts (k:ℕ) (t:NativeMarkSource 96 (k+1)) :
     ‖nativeRadialSourceSplit k t‖≤‖t‖ := by
@@ -12686,47 +12354,6 @@ def MaterialHaarRoom.PolynomialGaussianBounds (radius λ value:ℝ) : Prop :=
     let mark:=P.sheetPolynomial j 1 (z,(P.original j).offset z+scale • θ.val) d
     (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧
       ‖(mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))‖≤value
-
-/-- A single bound applies to the Gaussian tuple at every actual
-positive label radius through the original book radius. -/
-theorem radialGaussianParameters_norm_le {r α value:ℝ} (rpos:0≤r)
-    (scale:α∈Icc 1 (1+r)) (v:RadialGaussianTuple n) (upper:‖v‖≤value) :
-    ‖radialGaussianParameters n α v‖≤((1+r)+(1+r)^n)*value := by
-  let a:=1+r
-  have ha : 1≤a := by dsimp [a]; linarith
-  have hα : 0<α := zero_lt_one.trans_le scale.1
-  have one : 1≤α^n := one_le_pow₀ scale.1 n
-  have sqrtOne : 1≤Real.sqrt (α^n) := by simpa using Real.sqrt_le_sqrt one
-  have sqle {c:ℝ} (hc:1≤c) : Real.sqrt c≤c := by
-    have sq:=Real.sq_sqrt (zero_le_one.trans hc)
-    have root:=Real.sqrt_nonneg c
-    nlinarith only [sq,root,hc,sq_nonneg (Real.sqrt c-1)]
-  have valueNonneg := (norm_nonneg v).trans upper
-  have maxGround : radialGroundGain n α≤a^n := by
-    unfold radialGroundGain
-    apply (div_le_iff₀ hα).mpr
-    calc
-      _ ≤ α^n := (sqle sqrtOne).trans (sqle one)
-      _ ≤ a^n := pow_le_pow_left₀ hα.le scale.2 _
-      _ ≤ a^n*α := le_mul_of_one_le_right (pow_nonneg (zero_le_one.trans ha) _) scale.1
-  have gain : ‖radialGroundGain n α‖≤a+a^n := by
-    rw [Real.norm_eq_abs,abs_of_pos (radialGroundGain_pos n hα)]
-    exact maxGround.trans (le_add_of_nonneg_left (zero_le_one.trans ha))
-  have unit : ‖α‖≤a+a^n := by
-    rw [Real.norm_eq_abs,abs_of_pos hα]
-    exact scale.2.trans (le_add_of_nonneg_right (pow_nonneg (zero_le_one.trans ha) _))
-  have first : ‖v.1‖≤value := (le_max_left _ _).trans upper
-  have rest : ‖v.2‖≤value := (le_max_right _ _).trans upper
-  have second : ‖v.2.1‖≤value := (le_max_left _ _).trans rest
-  have tail : ‖v.2.2‖≤value := (le_max_right _ _).trans rest
-  have third : ‖v.2.2.1‖≤value := (le_max_left _ _).trans tail
-  have ground : ‖v.2.2.2‖≤value := (le_max_right _ _).trans tail
-  have upper₁ {s b:ℝ} (xs:s≤a+a^n) (ys:b≤value) (pos:0≤b) :=
-    mul_le_mul xs ys pos (add_nonneg (zero_le_one.trans ha) (pow_nonneg (zero_le_one.trans ha) _))
-  simp only [radialGaussianParameters,Prod.norm_def,norm_smul,max_le_iff]
-  exact ⟨upper₁ unit first (norm_nonneg _),upper₁ unit second (norm_nonneg _),
-    upper₁ unit third (norm_nonneg _),upper₁ gain ((le_max_left _ _).trans ground) (norm_nonneg _),
-    upper₁ gain ((le_max_right _ _).trans ground) (norm_nonneg _)⟩
 
 /-- The selected radial Gaussian room retains the old positive damping
 at every sampled offset. The zeroth parameter bound is paid before any
