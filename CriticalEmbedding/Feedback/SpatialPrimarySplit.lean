@@ -201,10 +201,16 @@ theorem selected_quadratic_independent (cover : MixedPrimaryCover L U)
   constructor
   · by_contra ha
     refine no q (a⁻¹*(-b)) 1 ?_ (one_smul ℝ q).symm
-    rw [mul_smul,neg_smul,← eq_neg_of_add_eq_zero_left relation,inv_smul_smul₀ ha]
+    have scale : a • p = (-b) • q :=
+      (eq_neg_of_add_eq_zero_left relation).trans (neg_smul b q).symm
+    exact (inv_smul_smul₀ ha p).symm.trans
+      ((congrArg (fun v ↦ a⁻¹ • v) scale).trans (mul_smul a⁻¹ (-b) q).symm)
   · by_contra hb
     refine no p 1 (b⁻¹*(-a)) (one_smul ℝ p).symm ?_
-    rw [mul_smul,neg_smul,← eq_neg_of_add_eq_zero_right relation,inv_smul_smul₀ hb]
+    have scale : b • q = (-a) • p :=
+      (eq_neg_of_add_eq_zero_right relation).trans (neg_smul a p).symm
+    exact (inv_smul_smul₀ hb q).symm.trans
+      ((congrArg (fun v ↦ b⁻¹ • v) scale).trans (mul_smul b⁻¹ (-a) p).symm)
 
 /-- Reorient the selected single support for the ordinary solver.
 This leaves the complete real term unchanged at every observer,
