@@ -71,14 +71,14 @@ theorem native_movement_remainder_step {C x : ℝ}
 
 /-- Prove the norm inequality once in a general space, before specializing
 to the physical jet space and its dependent installation parameters. -/
-private theorem movement_norm_step {X : Type*} [SeminormedAddCommGroup X]
-    {p q : X} {C x y : ℝ} (nonnegative : 0 ≤ C) (positive : 0 < x) (small : x < 1)
+private theorem movement_norm_step {V₀ : Type*} [SeminormedAddCommGroup V₀]
+    {p q : V₀} {C x y : ℝ} (nonnegative : 0 ≤ C) (positive : 0 < x) (small : x < 1)
     (amplitude : y = x^(65/32 : ℝ))
     (cost : dist p q ≤ C*x^(1/3 : ℝ)) :
     ‖q‖ + nativeMovementRemainder C y ≤ ‖p‖ + nativeMovementRemainder C x := by
   have traveled : ‖q‖ ≤ ‖p‖ + C*x^(1/3 : ℝ) := by
     calc
-      _ = dist (0 : X) q := (dist_zero_left q).symm
+      _ = dist (0 : V₀) q := (dist_zero_left q).symm
       _ ≤ dist 0 p + dist p q := dist_triangle _ _ _
       _ = ‖p‖ + dist p q := by rw [dist_zero_left]
       _ ≤ ‖p‖ + C*x^(1/3 : ℝ) := add_le_add le_rfl cost
@@ -186,7 +186,7 @@ theorem native_reached_movement_reserve
       (edge.priced smooth nonzero grades (exponents r) (betaNonneg r)
       (betaSmall r) (finiteExitCap_spec A B c s hs analytic positive ρ hρ r).2.2.1
       (observe r)).2.2.2.2
-    exact movement_norm_step (X:=A.JetSpace c s 0 3 Y)
+    exact movement_norm_step (V₀:=A.JetSpace c s 0 3 Y)
       (B.block r).velocityPrice.property p.positive p.small edge.amplitude cost
   exact recorded_movement_reserve D record start (fun p ↦ ‖p.low A c s‖)
     (fun r p ↦ nativeMovementRemainder (B.block r).velocityPrice p.amplitude)
