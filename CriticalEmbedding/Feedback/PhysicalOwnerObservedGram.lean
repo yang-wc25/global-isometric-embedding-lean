@@ -98,7 +98,17 @@ theorem owner_observed_gram (site : MixedPhysicalSite (ℕ⊕ℕ) idx n M)
     rw [← owner_rooms_power (stage:=stage) L hp]
     ring
   rw [cost] at pair
-  exact pair
+  have full : |∑ i, ∑ j, loss i j| ≤ bill := pair.1
+  have diag : (∑ i, |loss i i|) ≤ bill := pair.2.1
+  refine ⟨full,diag,?_⟩
+  have split : (∑ i, ∑ j ∈ Finset.univ.erase i, loss i j) =
+      (∑ i, ∑ j, loss i j) - ∑ i, loss i i := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    exact eq_sub_of_add_eq (Finset.sum_erase_add Finset.univ (loss i) (Finset.mem_univ i))
+  rw [split,two_mul]
+  exact (abs_sub ..).trans (add_le_add full ((Finset.abs_sum_le_sum_abs ..).trans diag))
 
 #print axioms owner_observed_gram
 end CriticalEmbedding.Feedback.PhysicalBand
