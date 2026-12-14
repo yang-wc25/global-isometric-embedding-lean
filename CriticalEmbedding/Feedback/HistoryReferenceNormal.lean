@@ -24,7 +24,8 @@ set_option synthInstance.maxHeartbeats 220000
 set_option synthInstance.maxSize 4096
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {n k stage depth N : ℕ} {idx M I P : Type*} {S : Type} [Fintype idx] [DecidableEq idx]
+universe uAngle
+variable {n k stage depth N : ℕ} {idx M I : Type*} {P : Type uAngle} {S : Type} [Fintype idx] [DecidableEq idx]
   [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [T2Space M] [CompactSpace M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -130,7 +131,7 @@ theorem history_reference_normal (par : PhysicalFeedbackParameters n stage)
       rowFee inverseFee cutFee price (c/2) target
     (v:ℝ) ≤ u → Priced site T grade w targetFee →
     (∀ j ≤ degree, G.NativeHistoryBound pol T C j input w price (c/2)) →
-    ∃ plan : NormalPlan S site T (N+2) v d,
+    ∃ plan : NormalPlan.{_,_,uAngle} S site T (N+2) v d,
       plan.owner = i ∧ plan.mask = mask ∧ plan.chart.domain = R.domain ∧
       plan.chart.support = R.support ∧ plan.region = (site.chart i).symm '' R.support ∧
       plan.nominal = (fun z => mask ((site.chart i).symm z) • normalMeanStressReader R.stress
