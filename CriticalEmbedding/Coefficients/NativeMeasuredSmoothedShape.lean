@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.RadialSamplingPrice
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
@@ -11464,41 +11465,6 @@ private theorem radialHessianForm_smul (α:ℝ) (H:Matrix (Fin n) (Fin n) ℂ)
   simp [markHessianForm,materialPhaseBilinear,Matrix.smul_apply,map_smul,Finset.mul_sum,
     smul_eq_mul,mul_left_comm,mul_assoc,mul_comm]
 
-/-- Reserve the last ordinary free coordinate for an independent radial
-draw. The rectangular pivot coordinates stay in the original sheet. -/
-def nativeRadialSourceSplit (k : ℕ) :
-    NativeMarkSource 96 (k+1) ≃L[ℝ] NativeMarkSource 96 k × ℝ :=
-  LinearEquiv.toContinuousLinearEquiv
-    { toFun := fun p => ((p.1,fun i => p.2 i.succ),p.2 0)
-      invFun := fun p => (p.1.1,Fin.cons p.2 p.1.2)
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      left_inv := fun p => by
-        apply Prod.ext rfl
-        funext i
-        refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-      right_inv := fun p => by
-        rcases p with ⟨⟨w,t⟩,s⟩
-        rfl }
-
-def nativeRadialInterval : Set ℝ := Icc (-(1/2:ℝ)) (1/2:ℝ)
-
-theorem nativeRadialInterval_mass : (volume : Measure ℝ) nativeRadialInterval = 1 := by
-  norm_num [nativeRadialInterval,Real.volume_Icc]
-
-def nativeRadialBody {k : ℕ} (K : Set (NativeMarkSource 96 k)) : Set (NativeMarkSource 96 (k+1)) :=
-  nativeRadialSourceSplit k ⁻¹' (K ×ˢ nativeRadialInterval)
-
-def nativeRadialLaw {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) : Measure (NativeMarkSource 96 (k+1)) :=
-  (μ.prod (volume : Measure ℝ)).map (nativeRadialSourceSplit k).symm
-
-theorem nativeRadialLaw_haar {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) [μ.IsAddHaarMeasure] :
-    (nativeRadialLaw μ).IsAddHaarMeasure := by unfold nativeRadialLaw; infer_instance
-
-theorem nativeRadialBody_compact {k : ℕ} {K : Set (NativeMarkSource 96 k)} (hK : IsCompact K) :
-    IsCompact (nativeRadialBody K) := by
-  exact (nativeRadialSourceSplit k).toHomeomorph.isCompact_preimage.mpr (hK.prod isCompact_Icc)
-
 def nativeRadialAngularKey {k : ℕ} (K : Set (NativeMarkSource 96 k)) (t : nativeRadialBody K) : K :=
   ⟨(nativeRadialSourceSplit k t.val).1,t.property.1⟩
 
@@ -15554,65 +15520,6 @@ private theorem native_moment_strata_at_large_count {k : ℕ} (arity : Fin k →
 
 section RadialMomentLayouts
 
-/-- This is the actual angular-radial support of the first purchased
-sheets, in their augmented native coordinates. -/
-abbrev radialMomentBody {k : ℕ} (arity : Fin k → ℕ) :=
-  Set.univ.pi (fun j => nativeRadialBody (nativeSamplingUnitBall (arity j)))
-
-abbrev radialMomentAmbient {k : ℕ} (arity : Fin k → ℕ) :=
-  (j : Fin k) → NativeMarkSource 96 (arity j+1)
-
-def radialMomentHaar {k : ℕ} (arity : Fin k → ℕ) : Measure (radialMomentBody arity) :=
-  compactMaterialHaar (radialMomentBody arity)
-    (Measure.pi (fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))))
-
-abbrev radialMomentCoordinate {k : ℕ} (arity : Fin k → ℕ) (t : radialMomentBody arity) :=
-  (Module.finBasis ℝ (radialMomentAmbient arity)).equivFun t.val
-
-abbrev radialMomentRows {k : ℕ} (arity : Fin k → ℕ) (degree : ℕ) :=
-  polynomialMoments (polynomialMomentExponent (σ:=Fin (finrank ℝ (radialMomentAmbient arity))) degree)
-    (radialMomentCoordinate arity)
-
-private theorem radial_moment_body_geometry {k : ℕ} (arity : Fin k → ℕ) :
-    IsCompact (radialMomentBody arity) ∧ Convex ℝ (radialMomentBody arity) ∧
-    (0 : radialMomentAmbient arity)∈interior (radialMomentBody arity) := by
-  refine ⟨isCompact_univ_pi (fun j => nativeRadialBody_compact (nativeSamplingUnitBall_compact _)),
-    convex_pi (fun j _ => ((convex_closedBall (0 : NativeMarkSource 96 (arity j)) 1).prod
-      (convex_Icc (-(1/2:ℝ)) (1/2:ℝ))).linear_preimage (nativeRadialSourceSplit (arity j)).toLinearMap),?_⟩
-  apply mem_interior_iff_mem_nhds.mpr
-  have sheet (j : Fin k) : ∀ᶠ t : radialMomentAmbient arity in 𝓝 0,
-      t j∈nativeRadialBody (nativeSamplingUnitBall (arity j)) := by
-    let f := fun t : radialMomentAmbient arity => nativeRadialSourceSplit (arity j) (t j)
-    have cont : Continuous f := (nativeRadialSourceSplit _).continuous.comp (continuous_apply j)
-    have op := (isOpen_ball (x:=(0:NativeMarkSource 96 (arity j))) (ε:=1)).prod
-      (isOpen_Ioo (a:=(-(1/2:ℝ))) (b:=(1/2:ℝ)))
-    have zero : f 0∈ball (0:NativeMarkSource 96 (arity j)) 1 ×ˢ Ioo (-(1/2:ℝ)) (1/2:ℝ) := by
-      simp [f]; norm_num
-    filter_upwards [cont.continuousAt.eventually (op.mem_nhds zero)] with t h
-    exact ⟨ball_subset_closedBall h.1,le_of_lt h.2.1,le_of_lt h.2.2⟩
-  exact (Filter.eventually_all.mpr sheet).mono fun t h j _ => h j
-
-private theorem radial_moment_open_pos {k : ℕ} (arity : Fin k → ℕ) :
-    (radialMomentHaar arity).IsOpenPosMeasure := by
-  let K := radialMomentBody arity
-  let V := radialMomentAmbient arity
-  let law := fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
-  obtain ⟨compact,convex,atZero⟩ := radial_moment_body_geometry arity
-  have dense : closure (interior K)=K :=
-    (convex.closure_interior_eq_closure_of_nonempty_interior ⟨0,atZero⟩).trans compact.isClosed.closure_eq
-  refine ⟨?_⟩
-  intro U opened occupied
-  obtain ⟨W,op,rfl⟩ := isOpen_induced_iff.mp opened
-  obtain ⟨x,hx⟩ := occupied
-  have limit : x.val∈closure (interior K) := dense.symm ▸ x.property
-  have intersects := (_root_.mem_closure_iff.mp limit) W op hx
-  have mass := (op.inter isOpen_interior).measure_pos (Measure.pi law) intersects
-  have push := congrArg (fun ν : Measure V => ν W) (compactMaterialHaar_spec K (Measure.pi law) compact).2
-  rw [Measure.map_apply measurable_subtype_coe op.measurableSet,Measure.restrict_apply op.measurableSet] at push
-  rw [push]
-  exact (mass.trans_le (measure_mono (fun _ h => ⟨h.1,interior_subset h.2⟩))).ne'
-
 private theorem radial_moment_coordinate_box {k : ℕ} (arity : Fin k → ℕ) :
     ∃ ε>0,Set.univ.pi (fun _ => Ioo (-ε) ε)⊆Set.range (radialMomentCoordinate arity) := by
   let V := radialMomentAmbient arity
@@ -15629,16 +15536,6 @@ private theorem radial_moment_coordinate_box {k : ℕ} (arity : Fin k → ℕ) :
     exact ⟨(hx i (mem_univ _)).1.le,(hx i (mem_univ _)).2.le⟩
   have mem : L.symm x∈K := fit (Metric.mem_ball.mpr (by simpa using norm.trans_lt (half_lt_self hε)))
   exact ⟨⟨L.symm x,mem⟩,L.apply_symm_apply _⟩
-
-/-- A fixed exact rule for the true enlarged measure. Each selected point
-is the joint direction and radial coordinate that entered its own plan. -/
-structure RadialFixedMomentPacket {k : ℕ} (arity : Fin k→ℕ) (degree slots : ℕ) where
-  rule : PositiveMomentRule (samplingProbability (radialMomentHaar arity)) (radialMomentRows arity degree) slots
-  full : Surjective (fun a : Fin slots→ℝ => (∑i,a i,∑i,a i • radialMomentRows arity degree (rule.node i)))
-  exact_polynomial : ∀p : MvPolynomial (Fin (finrank ℝ (radialMomentAmbient arity))) ℝ,p.totalDegree≤degree →
-    (∑i,((radialMomentHaar arity).real univ*rule.weight i)*MvPolynomial.eval (radialMomentCoordinate arity (rule.node i)) p)=
-      ∫ θ,MvPolynomial.eval (radialMomentCoordinate arity θ) p ∂(radialMomentHaar arity)
-  positive : 0<(radialMomentHaar arity).real univ
 
 def RadialFixedMomentPacket.atoms {k degree slots : ℕ} {arity : Fin k→ℕ}
     (packet : RadialFixedMomentPacket arity degree slots) : OriginalAngularAtoms (radialMomentHaar arity) where
@@ -15661,7 +15558,8 @@ private theorem radial_moment_strata_eventually {k : ℕ} (arity : Fin k→ℕ) 
   let μ := radialMomentHaar arity
   let ν := samplingProbability μ
   let laws := fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  letI (j : Fin k) : (laws j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  letI (j : Fin k) := nativeMark_volume_haar (arity j)
+  letI (j : Fin k) : (laws j).IsAddHaarMeasure := nativeRadialLaw_haar (k:=arity j) (volume : Measure (NativeMarkSource 96 (arity j)))
   obtain ⟨compact,_,zero⟩ := radial_moment_body_geometry arity
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   letI : Nonempty K := ⟨⟨0,interior_subset zero⟩⟩

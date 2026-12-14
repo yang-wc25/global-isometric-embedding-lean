@@ -106,6 +106,65 @@ theorem first_packet_deviation (N : ℕ) :
   · exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ rv.le small)).trans
       (centre_integral_first H sm J g hg moment (fun z y i hi => bound z y i (by omega)) d x hk)
 
+/-- A first-order charge for independent physical lengths. -/
+theorem first_width_price (J N : ℕ) :
+    let m := J+N+n+2
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (g : X → ℝ), Integrable g → Integrable (fun y => g y * ‖y‖) →
+      ∀ P : ℝ,
+      let fee := (2:ℝ)^J * P * firstPacketPrice n N C g +
+        firstPacketPrice n N C (fun y => (2:ℝ)^m * P * g y)
+      ∀ (r d v : Pos), (r:ℝ) ≤ d → (d:ℝ) ≤ 1 → (v:ℝ) ≤ 1 →
+        (max 1 ((v:ℝ)/d))^J * ((r:ℝ)/d)^N ≤ (d:ℝ) →
+      ∀ (K : Set X) (compact : IsCompact K),
+      let S := physicalLatticeSites K compact r
+      ∀ (B : Type uFirst) [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
+        (H : X × X → B), ContDiff ℝ ∞ H → (∀ z ∉ K, ∀ y, H (z,y) = 0) →
+        (∀ z y, ∀ k ≤ m, ‖iteratedFDeriv ℝ k H (z,y)‖ ≤ g y) →
+      ∀ A : X → ℝ, ContDiff ℝ ∞ A → WeightedJetBound m ⟨1,one_pos⟩ univ A P →
+        ForcingJet J v univ univ (freezeDifference S r d A H) ((d:ℝ)*fee) := by
+  intro m
+  obtain ⟨C,hC,uniform⟩ := first_packet_deviation.{uFirst} (n:=n) N
+  refine ⟨C,hC,?_⟩
+  intro g hg hmoment P fee r d v rd unit vs gate K compact S V instN instS instC H sm off
+    bound A sa paid
+  have priced : JetBudget J v univ univ A P := by
+    refine ⟨sa.contDiffOn.of_le (by simp), paid.1, ?_⟩
+    intro k hk x hx
+    apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le vs)).trans
+    simpa only [one_pow,one_mul] using paid.2 k (by unfold m; omega) x hx
+  have part := uniform K compact r V H sm off J g hg hmoment bound d rd unit v vs gate
+  have base := JetBudget.smul isOpen_univ (subset_univ _) priced part
+  let H' := centreWeighted A H
+  let g' := fun y => (2:ℝ)^m * P * g y
+  have sh : ContDiff ℝ ∞ H' := (sa.comp contDiff_fst).smul sm
+  have away : ∀ z ∉ K, ∀ y, H' (z,y) = 0 := by
+    intro z hz y
+    simp only [H', centreWeighted, off z hz y, smul_zero]
+  have moment' : Integrable (fun y => g' y * ‖y‖) := by
+    simpa only [g', mul_assoc] using hmoment.const_mul ((2:ℝ)^m * P)
+  have pull := uniform K compact r V H' sh away J g' (hg.const_mul _) moment'
+    (centreWeighted_bound A sa paid H sm g bound) d rd unit v vs gate
+  have minus := JetBudget.const_smul isOpen_univ (subset_univ _) (-1) pull
+  rw [abs_neg, abs_one, one_mul, neg_one_smul] at minus
+  have both := JetBudget.add isOpen_univ (subset_univ _) base minus
+  have cancel : freezeDifference S r d A H =
+      (fun x => A x • (packetLattice S r d H - packetMoment H) x) +
+        -(packetLattice S r d H' - packetMoment H') := by
+    funext x
+    simp only [freezeDifference, Pi.add_apply, Pi.neg_apply, Pi.sub_apply, smul_sub, H',
+      centreWeighted_moment]
+    abel
+  have left := sa.smul (packetLattice_smooth S (r:ℝ) (d:ℝ) sm)
+  have right := packetLattice_smooth S (r:ℝ) (d:ℝ) sh
+  refine ⟨(left.sub right).contDiffOn, ?_⟩
+  rw [cancel]
+  apply both.le
+  unfold fee
+  exact le_of_eq (by ring)
+
+#print axioms first_width_price
+
 /-- A single lost power is sufficient when the source is already
 multiplied by one or more powers of the width. No parity is required. -/
 theorem normalized_first_packet {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -130,7 +189,7 @@ theorem normalized_first_packet {stage : ℕ} (par : PhysicalFeedbackParameters 
       ∀ A : X → ℝ, ContDiff ℝ ∞ A → WeightedJetBound m ⟨1,one_pos⟩ univ A P →
         ForcingJet J v univ univ (((d:ℝ)⁻¹) • freezeDifference S r d A H) fee := by
   intro N m
-  obtain ⟨C,hC,uniform⟩ := first_packet_deviation.{uFirst} (n:=n) N
+  obtain ⟨C,hC,uniform⟩ := first_width_price.{uFirst} (n:=n) J N
   refine ⟨C,hC,?_⟩
   intro g hg hmoment P fee a ha small r d v mesh fd fv K compact S V instN instS instC H sm off
     bound A sa paid
@@ -143,41 +202,8 @@ theorem normalized_first_packet {stage : ℕ} (par : PhysicalFeedbackParameters 
     apply room.trans
     rw [sq]
     exact mul_le_of_le_one_right d.property.le (dv.trans vs)
-  have priced : JetBudget J v univ univ A P := by
-    refine ⟨sa.contDiffOn.of_le (by simp), paid.1, ?_⟩
-    intro k hk x hx
-    apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le vs)).trans
-    simpa only [one_pow,one_mul] using paid.2 k (by unfold m; omega) x hx
-  have part := uniform K compact r V H sm off J g hg hmoment bound d rd (dv.trans vs) v vs gate
-  have base := JetBudget.smul isOpen_univ (subset_univ _) priced part
-  let H' := centreWeighted A H
-  let g' := fun y => (2:ℝ)^m * P * g y
-  have sh : ContDiff ℝ ∞ H' := (sa.comp contDiff_fst).smul sm
-  have away : ∀ z ∉ K, ∀ y, H' (z,y) = 0 := by
-    intro z hz y
-    simp only [H', centreWeighted, off z hz y, smul_zero]
-  have moment' : Integrable (fun y => g' y * ‖y‖) := by
-    simpa only [g', mul_assoc] using hmoment.const_mul ((2:ℝ)^m * P)
-  have pull := uniform K compact r V H' sh away J g' (hg.const_mul _) moment'
-    (centreWeighted_bound A sa paid H sm g bound) d rd (dv.trans vs) v vs gate
-  have minus := JetBudget.const_smul isOpen_univ (subset_univ _) (-1) pull
-  rw [abs_neg, abs_one, one_mul, neg_one_smul] at minus
-  have both := JetBudget.add isOpen_univ (subset_univ _) base minus
-  have cancel : freezeDifference S r d A H =
-      (fun x => A x • (packetLattice S r d H - packetMoment H) x) +
-        -(packetLattice S r d H' - packetMoment H') := by
-    funext x
-    simp only [freezeDifference, Pi.add_apply, Pi.neg_apply, Pi.sub_apply, smul_sub, H',
-      centreWeighted_moment]
-    abel
-  have left := sa.smul (packetLattice_smooth S (r:ℝ) (d:ℝ) sm)
-  have right := packetLattice_smooth S (r:ℝ) (d:ℝ) sh
-  have unscaled : ForcingJet J v univ univ (freezeDifference S r d A H) ((d:ℝ)*fee) := by
-    refine ⟨(left.sub right).contDiffOn, ?_⟩
-    rw [cancel]
-    apply both.le
-    unfold fee
-    exact le_of_eq (by ring)
+  have unscaled := uniform g hg hmoment P r d v rd (dv.trans vs) vs gate K compact
+    V H sm off bound A sa paid
   have scaled := ForcingJet.scale isOpen_univ (subset_univ _) ((d:ℝ)⁻¹) unscaled
   rwa [abs_of_pos (inv_pos.mpr d.property), ← mul_assoc,
     inv_mul_cancel₀ d.property.ne', one_mul] at scaled

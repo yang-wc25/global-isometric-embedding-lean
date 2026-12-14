@@ -1,3 +1,4 @@
+import CriticalEmbedding.Convergence.Smoothing.PhysicalLatticeMass
 import CriticalEmbedding.Feedback.AngularDegree
 import CriticalEmbedding.Feedback.GaussianFreezing
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
@@ -64,12 +65,13 @@ private theorem angularSampleRegular {V : Type*} [NormedAddCommGroup V] [InnerPr
 
 /-- Uniform finite angular replacement, on any subset of the same
 spatial stencil. The window weight is only evaluated at the nodes. -/
-theorem actual_angular_error (μ : Measure Θ) [IsProbabilityMeasure μ]
+theorem uniform_angular_error (μ : Measure Θ) [IsProbabilityMeasure μ]
     (coords : Θ → σ → ℝ) (cc : Continuous coords) (a : Ang) (cap : ℝ)
-    (K : Set X) (compact : IsCompact K) (c : ℝ) (hc : 0 < c) (P J : ℕ) :
-    ∃ decay₀ ≥ (0:ℝ), ∀ (F : Wide → B), ContDiff ℝ ∞ F →
+    (c : ℝ) (hc : 0 < c) (P J : ℕ) :
+    ∃ decay₀ ≥ (0:ℝ), ∀ (K : Set X) (F : Wide → B), ContDiff ℝ ∞ F →
     ∀ M ≥ (0:ℝ), (∀ p ∈ contractedAngularBody coords a cap, ∀ z ∈ K,
-      ∀ y, ∀ k ≤ P+1+J, ‖iteratedFDeriv ℝ k F ((p,z),y)‖ ≤ M * Real.exp (-c * ‖y‖^2)) →
+      ∀ y, ∀ k ≤ J, ‖iteratedFDeriv ℝ (P+1)
+        (fun u => angularSiteJet F k ((u,z),y)) p‖ ≤ M * Real.exp (-c * ‖y‖^2)) →
     ∀ (r d : Pos), (r:ℝ) ≤ d → (d:ℝ) ≤ 1 → ∀ S : Finset Ix,
       (∀ i ∈ S, physicalLatticeSite (r:ℝ) i ∈ K) →
     ∀ L : ℕ, ∀ R : ∀ i : ↥S,
@@ -79,7 +81,7 @@ theorem actual_angular_error (μ : Measure Θ) [IsProbabilityMeasure μ]
     ForcingJet J d univ univ
       (angularSiteSample S r d R key χ F - angularSiteMean μ key χ F S r d)
       (T * decay₀ * M * ρ^(P+1)) := by
-  obtain ⟨C,hC,gauss⟩ := exists_compact_physical_gaussian_mass K compact c hc
+  obtain ⟨C,hC,gauss⟩ := CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.exists_original_gaussian_grid_mass n c hc
   obtain ⟨b,hb⟩ := isCompact_univ.exists_bound_of_continuousOn
     (angularVector_continuous coords cc).continuousOn
   let size := max 1 b
@@ -89,7 +91,7 @@ theorem actual_angular_error (μ : Measure Θ) [IsProbabilityMeasure μ]
   let decay₀ := (2*size^(P+1)/(P.factorial:ℝ))*C
   have nn : 0 ≤ decay₀ := by unfold decay₀; positivity
   refine ⟨decay₀,nn,?_⟩
-  intro F sf M hM raw r d rd unit S hit L R ρ hr key χ T nt cut
+  intro K F sf M hM raw r d rd unit S hit L R ρ hr key χ T nt cut
   have hρ := hr.1
   have ck : Continuous key :=
     continuous_const.add ((angularVector_continuous coords cc).const_smul ρ)
@@ -113,18 +115,46 @@ theorem actual_angular_error (μ : Measure Θ) [IsProbabilityMeasure μ]
   let f := fun i : ↥S => ∑ l, (R i).weight l • angularSiteJet F k ((key ((R i).node l),z i.val),y i.val)
   let g := fun i => angularIntegral μ key (angularSiteJet F k) (z i, y i)
   have each (i : ↥S) : ‖f i - g i.val‖ ≤ cost * Real.exp (-c * ‖y i.val‖^2) := by
-    apply fixedSite_rule_error coords cc (R i) F sf k (z i.val) (y i.val)
-      a ρ size M c hρ hM sizeBound
-    intro θ t ht
-    apply raw _ _ _ (hit _ i.property) _ _ (Nat.add_le_add_left hk (P+1))
-    exact ⟨(t*ρ,θ),⟨⟨mul_nonneg ht.1 hρ,(mul_le_of_le_one_left hρ ht.2).trans hr.2⟩,mem_univ _⟩,
-      by dsimp; rw [smul_smul]⟩
+    let packet := fun p => angularSiteJet F k ((p,z i.val),y i.val)
+    have reg : ContDiff ℝ ∞ packet := (angularSiteJet_smooth F sf k).comp
+      ((contDiff_id.prodMk contDiff_const).prodMk contDiff_const)
+    have estimate := (R i).angular_taylor_error cc packet (reg.of_le (by simp)) a ρ size
+      (M * Real.exp (-c * ‖y i.val‖^2)) hρ (mul_nonneg hM (Real.exp_pos _).le) sizeBound
+      (fun θ t ht => by
+        apply raw _ _ _ (hit _ i.property) _ k hk
+        exact ⟨(t*ρ,θ),⟨⟨mul_nonneg ht.1 hρ,(mul_le_of_le_one_left hρ ht.2).trans hr.2⟩,
+          mem_univ _⟩, by dsimp; rw [smul_smul]⟩)
+    exact estimate.trans_eq (by unfold cost; rw [mul_pow]; ring)
   have hcost : 0 ≤ cost := by unfold cost; positivity
   have result := physical_defect_sum S (((r:ℝ)/(d:ℝ))^n)
     (pow_nonneg (div_nonneg r.property.le d.property.le) _) f g
     (fun i => χ (z i)) (fun i => Real.exp (-c * ‖y i‖^2)) nt hcost
-    (fun i hi => cut _ (hit i hi)) (gauss r d rd unit x S hit) each
+    (fun i hi => cut _ (hit i hi)) ((gauss r d x d.property rd).2.2 S) each
   exact result.trans_eq (by unfold decay₀ cost; ring)
+
+theorem actual_angular_error (μ : Measure Θ) [IsProbabilityMeasure μ]
+    (coords : Θ → σ → ℝ) (cc : Continuous coords) (a : Ang) (cap : ℝ)
+    (K : Set X) (compact : IsCompact K) (c : ℝ) (hc : 0 < c) (P J : ℕ) :
+    ∃ decay₀ ≥ (0:ℝ), ∀ (F : Wide → B), ContDiff ℝ ∞ F →
+    ∀ M ≥ (0:ℝ), (∀ p ∈ contractedAngularBody coords a cap, ∀ z ∈ K,
+      ∀ y, ∀ k ≤ P+1+J, ‖iteratedFDeriv ℝ k F ((p,z),y)‖ ≤ M * Real.exp (-c * ‖y‖^2)) →
+    ∀ (r d : Pos), (r:ℝ) ≤ d → (d:ℝ) ≤ 1 → ∀ S : Finset Ix,
+      (∀ i ∈ S, physicalLatticeSite (r:ℝ) i ∈ K) →
+    ∀ L : ℕ, ∀ R : ∀ i : ↥S,
+      PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ:=σ) P) coords) L,
+    ∀ ρ ∈ Icc (0:ℝ) cap, let key := fun θ => a + ρ • angularVector coords θ
+    ∀ (χ : X → ℝ) (T : ℝ), 0 ≤ T → (∀ z ∈ K, |χ z| ≤ T) →
+    ForcingJet J d univ univ
+      (angularSiteSample S r d R key χ F - angularSiteMean μ key χ F S r d)
+      (T * decay₀ * M * ρ^(P+1)) := by
+  obtain ⟨D₀,nn,all⟩ := uniform_angular_error (n:=n) (B:=B) μ coords cc a cap c hc P J
+  refine ⟨D₀,nn,?_⟩
+  intro F sf M hM raw
+  exact all K F sf M hM (fun p hp z hz y k hk =>
+    (angularSiteJet_broad_bound F sf k (P+1) z y p).trans
+      (raw p hp z hz y _ (Nat.add_le_add_left hk (P+1))))
+
+#print axioms uniform_angular_error
 
 section StableRadius
 variable {stage : ℕ}
