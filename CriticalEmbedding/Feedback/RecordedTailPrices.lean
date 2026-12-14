@@ -18,9 +18,7 @@ variable {n r : ℕ} {M idx : Type*} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [Fintype idx]
 local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
-local notation "State" => PhysicalIterationState (n:=n) (M:=M)
 local notation "Tensor" => TensorSection (I:=IM) (M:=M)
 
 private theorem cancel_weight_degree {h β price K : ℝ} (i : Fin 4)
@@ -38,13 +36,15 @@ private theorem cancel_weight_degree {h β price K : ℝ} (i : Fin 4)
   rw [abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_eq_rpow,← Real.rpow_mul_natCast hp.le,
     mul_left_comm,← Real.rpow_add hp,power]
 
-variable {ag : BufferedScalarAtlas idx n M} {c : idx → X} {s : {v : ℝ // 0 < v}} {hs : (s:ℝ) ≤ 1}
-  {b : ℕ → TransferBlock} {g : Reference.Draft.Metric n M} {Fstar : M → Y} {σ β : ℝ}
-  {p : State} {K fee : Fin 4 → ℝ≥0} {W : Fin 4 → QuarticWeight n M}
-
 /-- Cancel the actual weight factor against the derivative bound on
 the native chart. No projection to a replacement field is taken. -/
 theorem recorded_velocity_price
+    {ag : BufferedScalarAtlas idx n M} {c : idx → CriticalEmbedding.E n}
+    {s : {v : ℝ // 0 < v}} {hs : (s:ℝ) ≤ 1}
+    {b : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {Fstar : M → CriticalEmbedding.E (criticalDim n)} {σ β : ℝ}
+    {p : PhysicalIterationState (n:=n) (M:=M)}
+    {K fee : Fin 4 → ℝ≥0} {W : Fin 4 → QuarticWeight n M}
     (paid : PricedQuarticWeights ag c s hs b g Fstar σ r β p K fee W)
     (width : 2*β ≤ blockExponent r/4096)
     (a : idx) (z : X) (hz : z ∈ ag.observationSet c s a) (i : Fin 4) :
@@ -123,6 +123,12 @@ private theorem observedTail_bound (Q : QuarticPacketFamily n M) (K : Fin 4 → 
 /-- The two paired velocities cost at most a tenth of a power of the
 incoming amplitude, with each price still at its original degree. -/
 theorem recorded_tail_price
+    {ag : BufferedScalarAtlas idx n M} {c : idx → CriticalEmbedding.E n}
+    {s : {v : ℝ // 0 < v}} {hs : (s:ℝ) ≤ 1}
+    {b : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {Fstar : M → CriticalEmbedding.E (criticalDim n)} {σ β : ℝ}
+    {p : PhysicalIterationState (n:=n) (M:=M)}
+    {K fee : Fin 4 → ℝ≥0} {W : Fin 4 → QuarticWeight n M}
     (paid : PricedQuarticWeights ag c s hs b g Fstar σ r β p K fee W)
     (width : 2*β ≤ blockExponent r/4096)
     (a : idx) (z : X) (hz : z ∈ ag.observationSet c s a)
