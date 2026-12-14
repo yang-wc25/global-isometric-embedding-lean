@@ -49,8 +49,11 @@ theorem MixedPhysicalSite.observer_interior (site : MixedPhysicalSite Key idx n 
   let O := e.target ∩ e.symm ⁻¹' interior (collar.body a)
   have opened : IsOpen O := e.symm.continuousOn.isOpen_inter_preimage e.open_target isOpen_interior
   have mem : z ∈ O := ⟨target,collar.protects a (atBody a physical)⟩
-  exact mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (opened.mem_nhds mem)
-    (fun _ p ↦ ⟨p.1,interior_subset p.2⟩))
+  refine mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (opened.mem_nhds mem) ?_)
+  intro y hy
+  have openBody : e.symm y ∈ interior (collar.body a) := hy.2
+  have inBody : e.symm y ∈ collar.body a := interior_subset openBody
+  exact ⟨hy.1,inBody⟩
 
 #print axioms MaterialPhaseCollar.observerGeometry
 #print axioms MixedPhysicalSite.onObserverWindow
