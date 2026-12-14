@@ -56,17 +56,20 @@ theorem measured_collared_mode (site : Site)
   obtain ⟨ready,second⟩ := measured_owner_mode padded a m o body w small nn carrier principal
     nz V imag closed placed window err opened regular sample off realJet imagJet defect source
   have paid := site.observer_factor_covers rim m w realJet.budget.2.1 nn
-  have charts : padded.chart = site.chart := rfl
   have movement (b z) : prior.packetValue b z a ≤ data.packetValue b z a := by
     by_cases hit : (site.chart b).symm z ∈ body
-    · simp only [data,prior,measuredOwnerData,charts,if_pos hit]
+    · have localHit : (padded.chart b).symm z ∈ body := hit
+      simp only [data,prior,measuredOwnerData,ite_eq_left localHit,ite_eq_left hit]
       exact paid.2.1
-    · simp only [data,prior,measuredOwnerData,charts,if_neg hit,le_refl]
+    · have localMiss : (padded.chart b).symm z ∉ body := hit
+      simp only [data,prior,measuredOwnerData,ite_eq_right localMiss,ite_eq_right hit,le_refl]
   have residual (b z k) (hk : k ≤ m) : prior.packetError b z k a ≤ data.packetError b z k a := by
     by_cases hit : (site.chart b).symm z ∈ body
-    · simp only [data,prior,measuredOwnerData,charts,if_pos hit]
+    · have localHit : (padded.chart b).symm z ∈ body := hit
+      simp only [data,prior,measuredOwnerData,ite_eq_left localHit,ite_eq_left hit]
       exact paid.2.2 k hk
-    · simp only [data,prior,measuredOwnerData,charts,if_neg hit,le_refl]
+    · have localMiss : (padded.chart b).symm z ∉ body := hit
+      simp only [data,prior,measuredOwnerData,ite_eq_right localMiss,ite_eq_right hit,le_refl]
   have same (b z) (V₀ : M → Y)
       (bound : NativePacketBound (site.chart b) z (m+2) site.δ V₀ (prior.packetValue b z a)) :
       NativePacketBound (site.chart b) z (m+2) site.δ V₀ (data.packetValue b z a) :=
