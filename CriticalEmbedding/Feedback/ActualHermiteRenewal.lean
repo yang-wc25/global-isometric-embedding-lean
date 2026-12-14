@@ -19,6 +19,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryNested
 import CriticalEmbedding.Feedback.ActualPrimaryQuadratic
 import CriticalEmbedding.Feedback.ActualPrimaryRowPrice
 import CriticalEmbedding.Feedback.ActualPrimaryOffset
+import CriticalEmbedding.Feedback.ActualPrimaryKernelSource
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -948,7 +949,10 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                           mask₀ anchor cost.primary (src slot).center d₀ 1 ∧
                                         RegisteredActualDoubleUnitOffsetPrices site phase wave elected par
                                           (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
-                                          mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2)) ∧
+                                          mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 ∧
+                                        RegisteredActualDoubleKernelSource site (own (groups slot).val)
+                                          (R (groups slot).val).packet elected src other wave slot mask₀
+                                          (src slot).center d₀)) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -1921,6 +1925,15 @@ theorem RegisteredRadialData.renewed_hermite_grid
             (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
             mask₀ anchor cost.primary rfl carry oneBase ownerPrice projection
             (fun o z hz => (speeds₁ 0 (blockExponent stage) (Or.inl rfl) o z hz).2)
+          have kernelSource : RegisteredActualDoubleKernelSource site (own (groups slot).val)
+              (R (groups slot).val).packet elected src other wave₁ slot mask₀ (src slot).center d₀ := by
+            obtain ⟨_,weights,_⟩ := fullTable gain upper
+            obtain ⟨_,_,_,_,_,_,_,compact,_,_,_,_,cut,_⟩ := ownerPrice
+            obtain ⟨_,_,_,_,_,_,held,under,_,window,_⟩ := projection
+            exact registered_actual_primary_kernel_source site (own (groups slot).val)
+              (R (groups slot).val).packet elected src other wave₁ rfl (fun a => (weights a).1)
+              slot mask₀ (src slot).center d₀ (contDiffOn_univ.mp cut.smooth) compact
+              (held.trans (under.trans window))
           exact ⟨rowPrices,
             registered_actual_primary_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
@@ -1934,7 +1947,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
             registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
               mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 rowPrices
-              (by norm_num) secondWidth⟩
+              (by norm_num) secondWidth,kernelSource⟩
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale
           origins baseWidth (Gzero.origin t) (idx t) := body t
