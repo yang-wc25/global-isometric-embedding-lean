@@ -12,6 +12,7 @@ open Set Function Metric Manifold IsManifold GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff
 namespace CriticalEmbedding.Feedback.PhysicalBand
 open Convergence Convergence.Smoothing
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype L] [CompactSpace M] [T2Space M]
 local notation "X" => CriticalEmbedding.E n
