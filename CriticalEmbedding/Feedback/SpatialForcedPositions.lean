@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.SlowSynthesis
 import CriticalEmbedding.Endpoint.RegisteredReturnCovectors
+import CriticalEmbedding.Feedback.SpatialOwnerHarmonic
 
 /-! Restore the nonzero first row to the actual pair of physical fields.
 Only the closed support of the original gate is charged for the phase.
@@ -317,5 +318,147 @@ theorem registered_owner_profile_positions
     U V U₀ V₀ fast realJet imagJet off full reps pureJets.1 pureJets.2
 
 #print axioms registered_owner_profile_positions
+
+/-- The only contribution outside the scaled profile sum belongs
+to the original first forced edge. No positivity of that sum is used. -/
+private theorem owner_sum_positions {L₀ : ℕ}
+    {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+    (op : IsOpen O) (fields : Fin (L₀+1) → M → CriticalEmbedding.E (criticalDim n))
+    (unit extra : ℝ) (weight : Fin (L₀+1) → ℝ)
+    (jets : ∀ i, ForcingJet J width O O
+      (fields i ∘ (chart.symm : CriticalEmbedding.E n → M))
+      (unit * weight i + if i = 0 then extra else 0)) :
+    ForcingJet J width O O
+      ((∑ i, fields i) ∘ (chart.symm : CriticalEmbedding.E n → M))
+      (unit * (∑ i, weight i) + extra) := by
+  have all := ForcingJet.sum op Subset.rfl Finset.univ
+    (fun i ↦ fields i ∘ (chart.symm : CriticalEmbedding.E n → M))
+    (fun i ↦ unit * weight i + if i = 0 then extra else 0) (fun i _ ↦ jets i)
+  rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_ite_eq',
+    if_pos (Finset.mem_univ (0:Fin (L₀+1)))] at all
+  apply ForcingJet.congr op Subset.rfl all
+  intro z _
+  simp only [Function.comp_apply,Finset.sum_apply]
+
+private theorem owner_edge_fee (dim J : ℕ) (B I C lift u x h y K : ℝ) (first : Prop)
+    [Decidable first] :
+    ownerPairForceFee J C ((2:ℝ)^J*(lift*u^2*(x*h*y))) +
+      ownerPairNormalFee dim J B I (ownerPairForceFee J C (if first then K else 0)) =
+    ownerPairForceFee J C ((2:ℝ)^J*lift)*u^2 * (x*(h*y)) +
+      if first then ownerPairNormalFee dim J B I (ownerPairForceFee J C K) else 0 := by
+  have base : ownerPairForceFee J C ((2:ℝ)^J*(lift*u^2*(x*h*y))) =
+      ownerPairForceFee J C ((2:ℝ)^J*lift)*u^2 * (x*(h*y)) := by
+    unfold ownerPairForceFee
+    ring
+  rw [base]
+  split
+  · rfl
+  · simp only [ownerPairForceFee,ownerPairNormalFee,mul_zero,add_zero]
+
+/-- Sum the actual representatives of the terminal placement. The
+first forcing is retained once even for a vanishing homogeneous drive.
+The phase is obtained on each cutoff from the original affine register.
+This works with either the direct balance or the delayed balance. -/
+theorem registered_owner_terminal_positions
+    {L : Type*} [DecidableEq L] [Fintype L] [T2Space M] [CompactSpace M]
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (o : L)
+    (rim : MaterialPhaseCollar site.atlas site.window)
+    (chart : NormalMeanChart S dim site.reference (site.chart o) site.σ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (c : CriticalEmbedding.E n) (hc : c ∈ chart.domain) (tensor : chart.stress = j)
+    (metric : chart.metric c = met)
+    {Z : Set (CriticalEmbedding.E n)} {u mesh d : Pos} {L₀ : ℕ}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ Cχ freq Bβ h₀ η K : ℝ}
+    (geo : PhysicalSourceRowGeometry chart.stress site.slope
+      (site.G ∘ ((site.chart o).symm : CriticalEmbedding.E n → M))
+      chart.frame (fun _ : CriticalEmbedding.E n ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (target : Ω ⊆ (site.chart o).target)
+    (op : IsOpen O) (inside : O ⊆ Ω) (sample : O ⊆ Z)
+    (dom : O ⊆ chart.domain) (room : O ⊆ window) (order : J+1 ≤ ord)
+    (fits : (u:ℝ) ≤ mesh) (narrow : (u:ℝ) ≤ ℓ) (small : (u:ℝ) ≤ 1) (fit : ℓ ≤ 2*τ)
+    (bounded : (d:ℝ)^2 ≤ 2*τ)
+    (cg : 0 < cG) (hg : 0 ≤ G₀)
+    (rows : PurchasedNormalRowBounds chart met ord window τ B I)
+    (β : Fin 2 → StrongDual ℝ (CriticalEmbedding.E n)) (ξ : StrongDual ℝ (CriticalEmbedding.E n))
+    (right : ‖β‖ ≤ Bβ) (hf : ‖ξ‖ ≤ freq)
+    (φ : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (key : ℕ ⊕ ℕ)
+    (registered : φ key = (rim.affine site.center site.scale o ξ (-(ξ c))).phase)
+    (period : wave key = (d:ℝ)^2) (k : ℤ) (hp : 0 < k) (hi : k ≤ 4)
+    (pulse : (k:ℝ)*(u:ℝ)^2 = 2*(d:ℝ)^2)
+    (A B₀ : Fin (L₀+1) → SchwartzMap (CriticalEmbedding.E n) ℂ)
+    (a b : Fin (L₀+1) → SchwartzMap (CriticalEmbedding.E n) (StrongDual ℝ (CriticalEmbedding.E n)))
+    (χ : ℕ → CriticalEmbedding.E n → ℝ) (grade : ℕ → ℕ)
+    (solution vals : Fin (L₀+1) → ℝ)
+    (high : ∀ i : Fin (L₀+1), J ≤ grade i.val)
+    (held : ∀ i : Fin (L₀+1), tsupport (χ i.val) ⊆ Ω)
+    (covered : ∀ i : Fin (L₀+1), (site.chart o).symm '' tsupport (χ i.val) ⊆ rim.body o)
+    (cut : ∀ i : Fin (L₀+1), ForcingJet (grade i.val+1) mesh O O (χ i.val) Cχ)
+    (profiles : ∀ i : Fin (L₀+1), ∀ l ≤ grade i.val, RegisteredProfileCosts (grade i.val) l
+      (A i) (B₀ i) (a i) (b i) (solution i*h₀^(-η)*((u:ℝ)^3*vals i)))
+    (R T : CriticalEmbedding.E n → StrongDual ℝ S)
+    (U V : Fin (L₀+1) → M → CriticalEmbedding.E (criticalDim n))
+    (off : ∀ z ∈ Ω, z ∉ tsupport (χ 0) → R z = 0 ∧ T z = 0) :
+    let ob := site.chart o
+    let active := site.withMaterialPhases φ wave
+    let actual := materialIntegerPhase (Finsupp.single key k) (active.phase o) (active.wavelength o)
+    let δ : Pos := ⟨(d:ℝ)^2,sq_pos_of_pos d.2⟩
+    let ref := site.reference ∘ (ob.symm : CriticalEmbedding.E n → M)
+    let str := fun _ : CriticalEmbedding.E n ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim)
+    let cov := fun i ↦ ordinaryReturnCovectors c u β actual (A i) (B₀ i) (a i) (b i)
+    let first := fun (f : CriticalEmbedding.E n → StrongDual ℝ S) (i : Fin (L₀+1)) ↦
+      if i = 0 then f else 0
+    let power := (max 1 (2*freq))^J
+    let factor := (2:ℝ)^J*(‖Complex.ofRealCLM‖*power + (2:ℝ)^J*power*‖Complex.I‖)
+    let lift := registeredFineSlowLiftPrice j dim J cG G₀ Cχ freq Bβ B I
+    let unit := ownerPairForceFee J factor ((2:ℝ)^J*lift)
+    let extra := ownerPairNormalFee dim J B I (ownerPairForceFee J factor K)
+    let price := unit*(u:ℝ)^2 * (∑ i, solution i*(h₀^(-η)*vals i)) + extra
+    ForcingJet J δ O O R K → ForcingJet J δ O O T K →
+    (∀ i : Fin (L₀+1), RegisteredSlotRepresentatives chart.stress (chart.metric c) site.σ
+      ref chart.frame str ob Ω (χ i.val) (cov i) actual (first R i) (first T i) (U i) (V i)) →
+    ForcingJet J δ O O ((∑ i, U i) ∘ (ob.symm : CriticalEmbedding.E n → M)) price ∧
+    ForcingJet J δ O O ((∑ i, V i) ∘ (ob.symm : CriticalEmbedding.E n → M)) price := by
+  intro ob active actual δ ref str cov first power factor lift unit extra price realJet imagJet reps
+  obtain ⟨_,modelJet,phases⟩ := owner_harmonic_on_gates site rim φ wave o key ξ c d registered
+    period k hp u pulse J hf
+  have clock : (δ:ℝ) ≤ 2*(u:ℝ)^2 := by
+    have edge := mul_le_mul_of_nonneg_right (show (k:ℝ) ≤ 4 by exact_mod_cast hi)
+      (sq_nonneg (u:ℝ))
+    change (d:ℝ)^2 ≤ _
+    linarith only [pulse,edge]
+  let weight := fun i ↦ solution i*(h₀^(-η)*vals i)
+  let fee := fun i ↦ unit*(u:ℝ)^2*weight i + if i = 0 then extra else 0
+  have all (i : Fin (L₀+1)) :
+      ForcingJet J δ O O (U i ∘ (ob.symm : CriticalEmbedding.E n → M)) (fee i) ∧
+      ForcingJet J δ O O (V i ∘ (ob.symm : CriticalEmbedding.E n → M)) (fee i) := by
+    obtain ⟨same,phase⟩ := phases (χ i.val) ((held i).trans target) (covered i)
+    have charges : ForcingJet J δ O O (first R i) (if i = 0 then K else 0) ∧
+        ForcingJet J δ O O (first T i) (if i = 0 then K else 0) ∧
+        ∀ z ∈ Ω, z ∉ tsupport (χ i.val) → first R i z = 0 ∧ first T i z = 0 := by
+      by_cases initial : i = 0
+      · subst i
+        simpa only [first,if_true,Fin.val_zero] using And.intro realJet (And.intro imagJet off)
+      · simp only [first,if_neg initial,Pi.zero_apply]
+        exact ⟨ForcingJet.zero,ForcingJet.zero,fun _ _ _ ↦ ⟨rfl,rfl⟩⟩
+    have rep : RegisteredSlotRepresentatives chart.stress met site.σ ref chart.frame str ob Ω
+        (χ i.val) (cov i) actual (first R i) (first T i) (U i) (V i) := by
+      rw [← metric]
+      exact reps i
+    have paid := registered_owner_profile_positions (site:=site) (o:=o) (J:=J)
+      (h₀:=h₀) (η:=η) (u:=u) (mesh:=mesh) (width:=δ) met chart j c hc tensor metric
+      geo target op inside sample dom room order fits narrow small fit bounded clock cg hg rows
+      β ξ right hf (fun _ ↦ A i) (fun _ ↦ B₀ i) (fun _ ↦ a i) (fun _ ↦ b i) χ grade
+      solution (fun _ ↦ vals i) i (high i) (cut i) (profiles i) actual (first R i) (first T i)
+      (U i) (V i) charges.1 charges.2.1 charges.2.2 same (modelJet O) phase rep
+    have cost : ownerPairForceFee J factor ((2:ℝ)^J*(lift*(u:ℝ)^2*(solution i*h₀^(-η)*vals i))) +
+        ownerPairNormalFee dim J B I (ownerPairForceFee J factor (if i = 0 then K else 0)) = fee i :=
+      owner_edge_fee dim J B I factor lift u (solution i) (h₀^(-η)) (vals i) K (i = 0)
+    rw [← cost]
+    exact paid
+  exact ⟨owner_sum_positions op U (unit*(u:ℝ)^2) extra weight (fun i ↦ (all i).1),
+    owner_sum_positions op V (unit*(u:ℝ)^2) extra weight (fun i ↦ (all i).2)⟩
+
+#print axioms registered_owner_terminal_positions
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
