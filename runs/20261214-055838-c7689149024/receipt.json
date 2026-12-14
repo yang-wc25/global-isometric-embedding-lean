@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49223089139",
+  "timestamp_utc": "2026-12-14T05:59:33Z",
+  "commit_sha": "3197fed840b85469dce458499bf90a6ebc464716",
+  "worker_session": "gh-actions-49223089139",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 346,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.BandAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.PhysicalBand.read_gram",
+    "CriticalEmbedding.Feedback.PhysicalBand.update",
+    "CriticalEmbedding.Feedback.PhysicalBand.reduce_price",
+    "CriticalEmbedding.Feedback.PhysicalBand.final_price",
+    "CriticalEmbedding.Feedback.PhysicalBand.realize_bands",
+    "CriticalEmbedding.Feedback.PhysicalBand.scale_position",
+    "CriticalEmbedding.Feedback.PhysicalBand.scale_forcing",
+    "CriticalEmbedding.Feedback.PhysicalBand.scale_position_price",
+    "CriticalEmbedding.Feedback.PhysicalBand.local_price_total",
+    "CriticalEmbedding.Feedback.PhysicalBand.geometric_charge",
+    "CriticalEmbedding.Feedback.PhysicalBand.first_mean_by_refinement"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/BandAssembly.lean": {
+      "bytes": 6900,
+      "git_blob_sha": "ba2a1d27a12201ba29cba2445d2fd28c7565b9a6"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 54.86,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.BandAssembly",
+      "exit_code": 0,
+      "duration_sec": 48.76,
+      "output_bytes": 2449114
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.96,
+      "output_bytes": 13723
+    }
+  ]
+}
