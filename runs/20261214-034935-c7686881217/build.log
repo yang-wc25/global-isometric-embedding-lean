@@ -1,0 +1,125 @@
+$ lake build CriticalEmbedding.Feedback.SignedBalance
+[exit=0 duration=25.83s]
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2608] Replayed CriticalEmbedding.Installation.Bridges
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2608] Built CriticalEmbedding.Feedback.SignedBalance (12s)
+warning: CriticalEmbedding/Feedback/SignedBalance.lean: imports `Mathlib.Analysis.Convex.Combination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/SignedBalance.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/SignedBalance.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Feedback/SignedBalance.lean:63:0: 'CriticalEmbedding.Feedback.fixed_of_bounded_signed_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Feedback/SignedBalance.lean:172:0: 'CriticalEmbedding.Feedback.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Feedback/SignedBalance.lean:209:0: 'CriticalEmbedding.Feedback.signedColumnJet_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Feedback/SignedBalance.lean:260:0: 'CriticalEmbedding.Feedback.signed_jet_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Feedback/SignedBalance.lean:345:0: 'CriticalEmbedding.Feedback.finite_signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Feedback/SignedBalance.lean:383:0: 'CriticalEmbedding.Feedback.finite_signed_jet_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2608 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=2.81s]
+@CriticalEmbedding.Feedback.fixed_of_bounded_signed_orbit : ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (K : Set Y),
+  IsCompact K →
+    Convex ℝ K →
+      ∀ (L : Y →L[ℝ] Y) (b : Y) (v : ℕ → Y),
+        (∀ (j : ℕ), v (j + 1) = b + L (v j)) → (∀ (j : ℕ), v j ∈ K) → ∃ u ∈ K, u = b + L u
+'CriticalEmbedding.Feedback.fixed_of_bounded_signed_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Feedback.signed_balance : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] {Y : T → Type u_3}
+  [inst_1 : (t : T) → NormedAddCommGroup (Y t)] [inst_2 : (t : T) → NormedSpace ℝ (Y t)] (B : I → ℝ) (R : I → I → ℝ),
+  (∀ (i : I), 0 < B i) →
+    ∀ (read : (t : T) → (I → ℝ) →L[ℝ] Y t) (limit : T → ℝ) (eps : ℝ),
+      0 ≤ eps →
+        (∀ (t : T), ‖(read t) 1‖ ≤ limit t) →
+          (∀ (k : ℕ),
+              have u := CriticalEmbedding.Feedback.signedIterate B R k;
+              (∀ (i : I), |u i - 1| ≤ eps) →
+                (∀ (t : T), ‖(read t) u‖ ≤ limit t) →
+                  (∀ (i : I), |∑ j, u j * R i j| ≤ eps * B i) ∧
+                    ∀ (t : T), ‖(read t) 1 - (read t) ((CriticalEmbedding.Feedback.signedResponse B R) u)‖ ≤ limit t) →
+            ∃ u,
+              (∀ (i : I), |u i - 1| ≤ eps) ∧
+                (∀ (i : I), u i * B i = B i - ∑ j, u j * R i j) ∧ ∀ (t : T), ‖(read t) u‖ ≤ limit t
+'CriticalEmbedding.Feedback.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Feedback.signedColumnJet_norm : ∀ {I : Type u_1} {X : Type u_2} {V : Type u_3} [inst : Fintype I]
+  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V]
+  (A : I → X → V) (width : { r // 0 < r }) (k : ℕ) (x : X),
+  (∀ (j : I), ContDiffAt ℝ (↑⊤) (A j) x) →
+    ∀ (u : I → ℝ),
+      ‖(CriticalEmbedding.Feedback.signedColumnJet A (↑width) k x) u‖ =
+        ↑width ^ k * ‖iteratedFDeriv ℝ k (fun z => ∑ j, u j • A j z) x‖
+'CriticalEmbedding.Feedback.signedColumnJet_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Feedback.signed_jet_balance : ∀ {I : Type u_1} {K : Type u_2} {X : Type u_3} {V : Type u_4}
+  [inst : Fintype I] [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] [inst_3 : NormedAddCommGroup V]
+  [inst_4 : NormedSpace ℝ V] (B : I → ℝ) (R : I → I → ℝ),
+  (∀ (i : I), 0 < B i) →
+    ∀ (A : K → I → X → V) (O : K → Set X),
+      (∀ (a : K) (j : I), ∀ x ∈ O a, ContDiffAt ℝ (↑⊤) (A a j) x) →
+        ∀ (w : { v // 0 < v }) (J : ℕ) {base extra eps : ℝ},
+          0 ≤ extra →
+            0 ≤ eps →
+              (∀ (a : K), CriticalEmbedding.Installation.WeightedJetBound J w (O a) (fun z => ∑ j, A a j z) base) →
+                (∀ (k : ℕ),
+                    have u := CriticalEmbedding.Feedback.signedIterate B R k;
+                    (∀ (i : I), |u i - 1| ≤ eps) →
+                      (∀ (a : K),
+                          CriticalEmbedding.Installation.WeightedJetBound J w (O a) (fun z => ∑ j, u j • A a j z)
+                            (base + extra)) →
+                        (∀ (i : I), |∑ j, u j * R i j| ≤ eps * B i) ∧
+                          ∀ (a : K),
+                            CriticalEmbedding.Installation.WeightedJetBound J w (O a)
+                              (fun z => ∑ i, ((∑ j, u j * R i j) / B i) • A a i z) extra) →
+                  ∃ u,
+                    (∀ (i : I), |u i - 1| ≤ eps) ∧
+                      (∀ (i : I), u i * B i = B i - ∑ j, u j * R i j) ∧
+                        ∀ (a : K),
+                          CriticalEmbedding.Installation.WeightedJetBound J w (O a) (fun z => ∑ j, u j • A a j z)
+                            (base + extra)
+'CriticalEmbedding.Feedback.signed_jet_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Feedback.finite_signed_balance : ∀ {I : Type u_1} [inst : Fintype I] (B : I → ℝ) (R : I → I → ℝ),
+  (∀ (i : I), 0 < B i) →
+    ∀ (depth : ℕ) {eps : ℝ},
+      eps ≤ 1 / 2 →
+        have L := -CriticalEmbedding.Feedback.signedResponse B R;
+        have update := fun u => 1 + L u;
+        have head := update^[depth] 0;
+        have block := L ^ depth;
+        ‖head - 1‖ + 2 * ‖block‖ ≤ eps →
+          ∃ u,
+            ‖u - 1‖ ≤ eps ∧
+              (∀ (i : I), u i * B i = B i - ∑ j, u j * R i j) ∧
+                ∀ {V : Type u_2} [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] (T : (I → ℝ) →L[ℝ] V),
+                  ‖T u‖ ≤ ‖T head‖ + 2 * ‖T ∘SL block‖
+'CriticalEmbedding.Feedback.finite_signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Feedback.finite_signed_jet_balance : ∀ {I : Type u_1} {K : Type u_2} {X : Type u_3} {V : Type u_4}
+  [inst : Fintype I] [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] [inst_3 : NormedAddCommGroup V]
+  [inst_4 : NormedSpace ℝ V] (B : I → ℝ) (R : I → I → ℝ),
+  (∀ (i : I), 0 < B i) →
+    ∀ (A : K → I → X → V) (O : K → Set X),
+      (∀ (a : K) (j : I), ∀ x ∈ O a, ContDiffAt ℝ (↑⊤) (A a j) x) →
+        ∀ (w : { v // 0 < v }) (J depth : ℕ) (total : ℝ),
+          (∀ (x : K), 0 ≤ total) →
+            have L := -CriticalEmbedding.Feedback.signedResponse B R;
+            have update := fun u => 1 + L u;
+            have head := update^[depth] 0;
+            have block := L ^ depth;
+            ‖head - 1‖ + 2 * ‖block‖ ≤ 1 / 2 →
+              (∀ (a : K),
+                  ∀ k ≤ J,
+                    ∀ z ∈ O a,
+                      have T := CriticalEmbedding.Feedback.signedColumnJet (A a) (↑w) k z;
+                      ‖T head‖ + 2 * ‖T ∘SL block‖ ≤ total) →
+                ∃ u,
+                  (∀ (i : I), 1 / 2 ≤ u i ∧ u i ≤ 3 / 2) ∧
+                    (∀ (i : I), u i * B i = B i - ∑ j, u j * R i j) ∧
+                      ∀ (a : K),
+                        CriticalEmbedding.Installation.WeightedJetBound J w (O a) (fun z => ∑ j, u j • A a j z) total
+'CriticalEmbedding.Feedback.finite_signed_jet_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
