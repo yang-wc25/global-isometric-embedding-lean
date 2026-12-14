@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49352238359",
+  "timestamp_utc": "2026-12-14T18:05:06Z",
+  "commit_sha": "d527b4ab8aeeff99fca8ef3d8f556e7a1fa361a4",
+  "worker_session": "gh-actions-49352238359",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 12,
+    "removed": 51
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.HistoryRawStrata"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.raw_stratum_product_measure",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.raw_stratum_rectangle_bound",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.joint_sampled_section_bound",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.actual_raw_strata_sections"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/HistoryRawStrata.lean": {
+      "bytes": 9456,
+      "git_blob_sha": "1aa291607c13721542f747dcd8a4a09acfd280d1"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 50.31,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.HistoryRawStrata",
+      "exit_code": 1,
+      "duration_sec": 48.02,
+      "output_bytes": 1953857
+    }
+  ]
+}
