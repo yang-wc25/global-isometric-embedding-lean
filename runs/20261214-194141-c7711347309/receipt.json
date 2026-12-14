@@ -1,0 +1,66 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49373695829",
+  "timestamp_utc": "2026-12-14T19:42:29Z",
+  "commit_sha": "d98e469492e4b70ce434e02472e1f9d2a0049449",
+  "worker_session": "gh-actions-49373695829",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 50,
+    "removed": 288
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.PurchasedTransportJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_purchased_transport_projection",
+    "CriticalEmbedding.Convergence.transportStressRead_apply",
+    "CriticalEmbedding.Convergence.transport_connection_jet"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/PurchasedTransportJets.lean": {
+      "bytes": 8974,
+      "git_blob_sha": "82abb244aac128033e5bfd041413241610a77473"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 48.26,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.PurchasedTransportJets",
+      "exit_code": 0,
+      "duration_sec": 42.06,
+      "output_bytes": 2665538
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.14,
+      "output_bytes": 4221
+    }
+  ]
+}
