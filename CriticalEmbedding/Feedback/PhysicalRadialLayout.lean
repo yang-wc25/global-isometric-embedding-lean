@@ -13,6 +13,12 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Endpoint Endpoint.PhysicalAngles Installation Convergence CriticalEmbedding.Feedback
 open Endpoint.SpatialGaussianFamily CriticalEmbedding.SignedPencils.P04
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxSize 4096
+
+private theorem layout_coordinate_borel (k : ℕ) :
+    BorelSpace (NativeMarkSource 96 k) := by infer_instance
+
+attribute [local instance 2100] layout_coordinate_borel
 
 universe uIdx
 variable {n stage : ℕ} {M : Type*} {S : Type}

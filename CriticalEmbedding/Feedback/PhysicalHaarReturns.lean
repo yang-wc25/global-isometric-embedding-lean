@@ -43,14 +43,16 @@ variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M} {i : idx}
   {Host : Type*} {laws : Host → ∀ j, Measure (NativeMarkSource 96 j)}
   {bodies : Host → ∀ j, Set (NativeMarkSource 96 j)}
   {N₁ : NormalMeanChart S k site.reference (site.chart i) site.σ}
-  {center₀ : X} (P : MaterialHaarRoom laws bodies N₁ center₀)
+  {center₀ : CriticalEmbedding.E n} (P : MaterialHaarRoom laws bodies N₁ center₀)
 local notation "Θ" => (∀ j : Fin P.count, NativeMarkSource 96 (P.arity j))
 local notation "Kθ" => (Set.univ.pi (fun j : Fin P.count => bodies (P.sheet j) (P.arity j)))
 variable {D₀ : NormalMeanChart S k site.reference (site.chart i) site.σ}
-  {A : (z : D₀.domain) → PhysicalMeanCover D₀ z.1 z.2 Kθ}
+  {A : (z : D₀.domain) → PhysicalMeanCover D₀ z.1 z.2
+    (Set.univ.pi (fun j : Fin P.count => bodies (P.sheet j) (P.arity j)))}
   (G : SpatialGaussianFamily (site:=site) (i:=i) A (Fin P.count))
   (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
-  (T : Tensor) (C : ℝ) (degree : ℕ) (r d : Pos) (W : X → ℝ)
+  (T : SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n)) (M:=M)) (C : ℝ) (degree : ℕ)
+  (r d : {s : ℝ // 0 < s}) (W : CriticalEmbedding.E n → ℝ)
 
 theorem MaterialHaarRoom.registered_haar_placements (q L : ℕ)
     (χ : X → ℝ) (compact : HasCompactSupport χ)

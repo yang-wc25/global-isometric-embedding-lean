@@ -39,6 +39,17 @@ variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M} {i : idx
 @[reducible] private local instance appliedChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
   inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
+private abbrev appliedShapeAdd (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] :
+    AddCommMonoid (StrongDual ℝ V × ChartForm V × ChartForm V × W × W) := by
+  letI : AddCommMonoid (StrongDual ℝ V) :=
+    inferInstanceAs (AddCommMonoid (V →L[ℝ] ℝ))
+  letI : AddCommMonoid (ChartForm V) :=
+    inferInstanceAs (AddCommMonoid (V →L[ℝ] StrongDual ℝ V))
+  infer_instance
+
+attribute [local instance 2500] appliedShapeAdd
+
 theorem realize_joint_room (par : PhysicalFeedbackParameters n stage)
     (enough : ((N+3:ℕ):ℝ)*par.β ≤ par.η) (positive : 0 < depth)
     (small : site.amplitude ≤ 1) (l : Fin depth)
@@ -205,7 +216,7 @@ theorem realize_joint_room (par : PhysicalFeedbackParameters n stage)
   refine ⟨same,moments,fun p => (rows p).1,?_⟩
   exact joint_normal_rows R A G pol par enough positive small l tensor stress atlas win sameAtlas
     sameWindow T J q degree grade order count cap L u readOrder high size slots seen source metric fixed
-    rowFee inverseFee cutFee targetFee c spatial R₀ mass initial floor hc hl (paid i).budget.2.1 ft geometry
+    rowFee inverseFee cutFee targetFee ni c spatial R₀ mass initial floor hc hl (paid i).budget.2.1 ft geometry
     mask reg center subordinate outer.ge collar cut agree smooth jet _ atom error upper width narrow
     paid coeff native family (fun _ => rfl) names rows (approx total priceLe long)
 
