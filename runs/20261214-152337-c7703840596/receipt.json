@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49319636115",
+  "timestamp_utc": "2026-12-14T15:26:12Z",
+  "commit_sha": "fe17bd2a8b2a6b8106e373cd237c813c32d33696",
+  "worker_session": "gh-actions-49319636115",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 479,
+    "removed": 99
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.HarmonicSourceJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.registered_slot_across_bands",
+    "CriticalEmbedding.Convergence.registered_harmonic_leading_table",
+    "CriticalEmbedding.Convergence.registered_harmonic_section_table",
+    "CriticalEmbedding.Convergence.registered_slow_profile_bound",
+    "CriticalEmbedding.Convergence.registered_paid_harmonic_operators",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_slow_residuals",
+    "CriticalEmbedding.Convergence.registeredPaidLower",
+    "CriticalEmbedding.Convergence.registered_harmonic_joint_bound"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/HarmonicSourceJets.lean": {
+      "bytes": 29413,
+      "git_blob_sha": "ee68de31fb4bc4464ab0dba5c4451529bd654c9d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 154.67,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.HarmonicSourceJets",
+      "exit_code": 0,
+      "duration_sec": 148.3,
+      "output_bytes": 2725142
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.02,
+      "output_bytes": 13175
+    }
+  ]
+}
