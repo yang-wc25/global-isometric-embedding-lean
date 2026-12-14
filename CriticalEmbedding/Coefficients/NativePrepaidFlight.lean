@@ -153,7 +153,7 @@ private theorem first_flight_field_slice {X Y:Type*} [NormedAddCommGroup X] [Nor
     WeightedJetBound J t (Metric.closedBall y (t:ℝ)) field (A+η) := by
   have into:Metric.closedBall y (u:ℝ)⊆Metric.ball y (4*(u:ℝ)):=by
     intro z hz
-    exact lt_of_le_of_lt (show _root_.dist z y≤(u:ℝ) from hz) (by linarith only [u.property])
+    exact lt_of_le_of_lt (show _root_.Dist.dist z y≤(u:ℝ) from hz) (by linarith only [u.property])
   have fine:WeightedJetBound (max 1 J) w (Metric.closedBall y (u:ℝ)) field C:=
     ⟨high.1,fun k hk z hz=>high.2 k hk z (into hz)⟩
   have denom:0<1+C:=by linarith only [high.1]
