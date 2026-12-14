@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.SignedBalance
+import CriticalEmbedding.Feedback.ResponseReserve
 import CriticalEmbedding.Feedback.ActualDensityTests
 
 noncomputable section
@@ -646,6 +646,112 @@ theorem ReachedGaussianPartition.registered_trial_of_signed_block
   exact ⟨u,g,price,liveBound,linked,bal,booked,lattice g (fun i => (liveBound i).2),first⟩
 
 #print axioms ReachedGaussianPartition.registered_trial_of_signed_block
+
+set_option maxHeartbeats 110000000 in
+/-- Retained finite iterates suffice for the same sampled trial. No norm
+of the unknown output gain is presupposed. -/
+theorem ReachedGaussianPartition.registered_trial_of_finite_prices
+    [DecidableEq L] {codim : ℕ}
+    {Idx F₀ : Type*} [Fintype Idx] [DecidableEq Idx] [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
+    (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ F₀)
+    (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (p q : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (nextGrid : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (N : ℕ) (total : ℝ) (grade : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (phase : JointLetter → M → ℝ) (wave : JointLetter → ℝ) :
+    let x := blockExponent stage+2*par.β
+    let band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β := Or.inr rfl
+    let width : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := (width:ℝ)
+    let a := d^2
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d step
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let Family := ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M
+    let seed := fun (U V : Family) => fun j : I₀ => E₀.registeredNormalizedColumn R width (atoms j.1 j.2)
+      (U j.1 j.2) (V j.1 j.2)
+    let Hⱼ := fun U V j => (seed U V j).registeredSignedStage R E₀ order
+    let density := fun U V j m (i : I₀) => (Hⱼ U V j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
+    let response := fun U V i j => a * registeredSignedResponse q d (density U V) i j
+    let P := fun r : I₀ → ℝ => fun i l => (nextGrid i l).reweight (fun _ => r ⟨i,l⟩)
+    let K := fun r j => seed frozen (P r) j
+    let «D» := fun r i j => response frozen (P r) i j
+
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d (c i)
+    let v : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let last := N+q+5
+    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
+    let A := fun b i j => (K b j).chartRead i
+    let installed := site.withMaterialPhases phase wave
+    let selected := fun gain : I₀ → ℝ =>
+      (⟨originalSiteLatticeWeight atoms (P gain) (fun _ => a),sampledPrimaryLabel⟩ : JointWeight)
+    let data := fun W : JointWeight =>
+      (∃ P : PrimaryFeedbackComponents installed grade 1 1, P.selected = W ∧
+        ∀ o, P.data.carrier o = (registeredPrimaryCarrierTable installed P.selected o).phase) ∧
+      ∀ j : Fin 3,
+        let k := quarticFeedbackSourceOrder grade (nativeGridFeedbackDepth n stage) j
+        ∀ y : ℝ, y = blockExponent stage ∨ y = blockExponent stage+2*par.β →
+        let edge : Pos := ⟨Real.sqrt (site.amplitude^y),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        ∀ o : L, ∀ z ∈ site.obs o,
+          installed.observedVelocityWindow W o k edge cost.primary (par.β+par.η) 0 z
+    (∀ i, 0 < B i) →
+    (∀ _ : ↥E₀.labels, 0 ≤ total) →
+    E₀.RegisteredRenewedFirst (codim:=codim) R dual basis order step atoms p q N C par total grade rates cost →
+    (∀ g : I₀ → ℝ, (∀ i, g i ≤ 2) → data (selected g)) →
+    ∀ ρ : I₀ → ℝ, (∀ i, ρ i ∈ Icc (0:ℝ) 1) →
+    ∀ depth : ℕ, 0 < depth → ∀ η : ℝ, 0 ≤ η → η ≤ 1/4 →
+      (∀ i, ∑ j, |«D» ρ i j| ≤ η*B i) →
+      let drift := -CriticalEmbedding.Feedback.signedResponse B («D» ρ)
+      ∀ (bill : ℕ → ℝ) (tail : ℝ), (∑ j ∈ Finset.range depth, bill j) + tail ≤ total →
+      (∀ j < depth, ∀ i, WeightedJetBound last v (O i)
+        (fun z => ∑ l, (drift^j) (1 : I₀ → ℝ) l • A ρ i l z) (bill j)) →
+      (∀ i k, k ≤ last → ∀ z ∈ O i,
+        2*((∑ l, (v:ℝ)^k * ‖iteratedFDeriv ℝ k (A ρ i l) z‖) * η^depth) ≤ tail) →
+      ∃ u g : I₀ → ℝ,
+        (∀ j, 1/2 ≤ u j ∧ u j ≤ 3/2) ∧
+        (∀ j, 0 ≤ g j ∧ g j ≤ 2) ∧
+        (∀ j, ρ j * u j = g j) ∧
+        (∀ i, u i * B i = B i - ∑ j, u j * «D» ρ i j) ∧
+        (∀ i, WeightedJetBound last v (O i)
+          ((E₀.registeredAggregateTarget R (K ρ) u).chartRead i) total) ∧
+        let W := selected g
+        data W ∧
+        ∀ (φ : JointLetter → M → ℝ) (ω : JointLetter → ℝ),
+          Nonempty (MaterialGridMeanData (q:=codim) tensor dual basis site φ ω stage grade rates
+            (registeredFirstMeanShare cost 2) W W W (0:Fin 2).castSucc) ∧
+          ∀ V Z : JointWeight, Nonempty (MaterialGridMeanData (q:=codim) tensor dual basis site φ ω
+            stage grade rates cost W V Z (0:Fin 2).castSucc) := by
+  classical
+  intro x band width d a frozen I₀ loc c Family seed Hⱼ density response P K «D»
+    B v last O A installed selected data floor nn renew lattice ρ stageGain depth positive η
+    nonneg small rows drift bill tail budget head final
+  have regular (i : ↥E₀.labels) (j : I₀) (z : X) (_ : z ∈ O i) :
+      ContDiffAt ℝ ∞ (A ρ i j) z := ((K ρ j).smooth i).contDiffAt
+  have legal := CriticalEmbedding.Feedback.signed_response_norm B («D» ρ) floor nonneg rows
+  apply E₀.registered_trial_of_signed_block R dual basis order step atoms p q C par nextGrid
+    N total grade rates cost phase wave floor nn renew lattice ρ stageGain depth
+    (CriticalEmbedding.Feedback.signed_head_guard _ (legal.trans small) depth positive)
+  intro i k hk z hz
+  apply le_trans _ budget
+  apply CriticalEmbedding.Feedback.signed_block_price _ depth _ bill legal
+  · intro j hj
+    rw [CriticalEmbedding.Feedback.signedColumnJet_norm (A ρ i) v k z
+      (fun t => regular i t z hz)]
+    exact (head j hj i).2 k hk z hz
+  · apply le_trans _ (final i k hk z hz)
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+      (CriticalEmbedding.Feedback.signedColumnJet_price (A ρ i) v k z)
+      (pow_nonneg nonneg depth)) (by norm_num)
+
+#print axioms ReachedGaussianPartition.registered_trial_of_finite_prices
 
 end RegisteredTrialRecovery
 
