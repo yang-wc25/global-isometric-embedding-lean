@@ -192,7 +192,11 @@ theorem IntegerReturnInput.native_harmonic_kernel
   intro θ flat y
   by_cases inside : x y ∈ body
   · rw [flat _ inside,one_smul]
-  · rw [zero y inside,smul_zero]
+  · rw [zero y inside]
+    apply ContinuousLinearMap.ext
+    intro q
+    change θ (x y) • (0 : ℂ) = 0
+    exact smul_zero _
 
 #print axioms IntegerReturnInput.native_harmonic_raw
 #print axioms IntegerReturnInput.native_harmonic_kernel
