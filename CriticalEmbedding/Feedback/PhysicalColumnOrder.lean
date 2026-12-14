@@ -47,6 +47,12 @@ variable {ℓ : ℕ}
 
 open CriticalEmbedding.ThirdBatch07.TerminalMixedGram Installation.PolarGap Installation.NativeAccelerationJets
 
+@[reducible] private local instance orderChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance orderChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+
 theorem reached_owner_geometry_at
     (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
     (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
@@ -107,7 +113,7 @@ theorem installed_column_at (par : PhysicalFeedbackParameters n r)
       (phase : ι₀ → κ → X → ℝ) (tune : ι₀ → κ → ℝ),
     ∀ Q : ℕ, PhysicalCorrectionOrderAt atlas centers scale blocks g F₀ μ L α ρ r Q p →
     ∀ order : ℕ, order ≤ Q →
-    PhysicalIterationStandard atlas centers scale hs blocks g F₀ μ r p →
+    ∀ {μStd : ℝ}, PhysicalIterationStandard atlas centers scale hs blocks g F₀ μStd r p →
     (blocks r).ε = blockExponent r/2048 →
     p.amplitude ≤ (limit:ℝ) →
     let site := physicalMixedSite atlas win centers scale hs (blocks r) g F₀ sm μ positive unit r
@@ -129,7 +135,7 @@ theorem installed_column_at (par : PhysicalFeedbackParameters n r)
   obtain ⟨c₁,window⟩ := installed_draw_width (M:=M) par
   refine ⟨⟨min (c₀:ℝ) (c₁:ℝ),lt_min c₀.property c₁.property⟩,?_⟩
   intro atlas win centers scale hs blocks g F₀ sm μ L α ρ positive unit floor p phase tune Q
-    source order le std exp small site h J ord price w width i W T j l sw su D₀ closed owned old live plan e
+    source order le μStd std exp small site h J ord price w width i W T j l sw su D₀ closed owned old live plan e
   obtain ⟨wp,ws⟩ := window p _ std.2 exp (small.trans (min_le_right ..)) w width
   rcases plan with ⟨k,ℓ,I,ft,rest⟩
   letI : Fintype I := ft
