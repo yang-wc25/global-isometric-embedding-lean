@@ -53,6 +53,20 @@ theorem single_history_mark {s : ℕ} (m : PolynomialMark (Fin s) n (criticalDim
 #print axioms singleHistoryMark
 #print axioms single_history_mark
 
+private theorem history_dilated_support {ρ : ℝ} (pos : 0 < ρ) :
+    tsupport (fun y : X => physicalGroundCutoff n (ρ • y)) ⊆ closedBall (0:X) (2/ρ) := by
+  let bump : ContDiffBump (0:X) := ⟨1,2,one_pos,by norm_num⟩
+  let f : X → X := fun y => ρ • y
+  have cont : Continuous f := continuous_id.const_smul ρ
+  intro y hy
+  have mem : f y ∈ tsupport (bump : X → ℝ) :=
+    tsupport_comp_subset_preimage (bump : X → ℝ) cont hy
+  rw [bump.tsupport_eq,mem_closedBall,dist_zero_right] at mem
+  change ‖ρ • y‖ ≤ 2 at mem
+  rw [norm_smul,Real.norm_of_nonneg pos.le] at mem
+  rw [mem_closedBall,dist_zero_right,le_div_iff₀ pos,mul_comm]
+  exact mem
+
 /-- The compact support body remains at the exact stencil centre.
 The radius 2 is fixed before choosing the physical width. -/
 theorem history_column_body (z : X) (w : Pos) {ρ : ℝ} (pos : 0 < ρ) :
@@ -60,15 +74,14 @@ theorem history_column_body (z : X) (w : Pos) {ρ : ℝ} (pos : 0 < ρ) :
     let K := primaryCutoffBody shape z w
     IsCompact K ∧ ∀ x ∈ K, ‖x-z‖ ≤ (w:ℝ)*(2/ρ) := by
   intro shape K
-  let bump : ContDiffBump (0:X) := ⟨1,2,one_pos,by norm_num⟩
-  have compact : HasCompactSupport shape := bump.hasCompactSupport.comp_smul pos.ne'
+  have sub : tsupport shape ⊆ closedBall (0:X) (2/ρ) := history_dilated_support pos
+  have compact : HasCompactSupport shape :=
+    (isCompact_closedBall (0:X) (2/ρ)).of_isClosed_subset (isClosed_tsupport shape) sub
   refine ⟨primaryCutoffBody_compact shape compact z w,?_⟩
   rintro _ ⟨y,hy,rfl⟩
-  have mem : ρ • y ∈ tsupport (bump : X → ℝ) :=
-    tsupport_comp_subset_preimage (bump : X → ℝ) (continuous_const.smul continuous_id) hy
-  rw [bump.tsupport_eq,mem_closedBall,dist_zero_right,norm_smul,Real.norm_of_nonneg pos.le] at mem
+  have bound : ‖y‖ ≤ 2/ρ := by simpa only [mem_closedBall,dist_zero_right] using sub hy
   rw [add_sub_cancel_left,norm_smul,Real.norm_of_nonneg w.property.le]
-  exact mul_le_mul_of_nonneg_left ((le_div_iff₀ pos).mpr (by rw [mul_comm]; exact mem)) w.property.le
+  exact mul_le_mul_of_nonneg_left bound w.property.le
 
 #print axioms history_column_body
 
@@ -82,6 +95,7 @@ variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : 
 
 namespace SpatialGaussianFamily
 
+omit [NormedSpace ℝ P] [FiniteDimensional ℝ P] [BorelSpace P] in
 /-- Read the real and imaginary fields on the whole chart, including
 the portion outside the cutoff. In particular the chart may be
 restricted to any of the material windows of the same owner. -/
