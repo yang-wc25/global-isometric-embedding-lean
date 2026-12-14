@@ -122,7 +122,7 @@ theorem history_layer_neighbors {levels : ℕ}
     · intro b hb
       apply primaryGrid_coordinate_bound (0:X) (origin a (owner b.1)) (step t) (idx b)
       intro k
-      rw [← show point ⟨t,b⟩ = nativeGridCenter (0:X) (step t) (idx b) from physicalLatticeSite_original _ _]
+      rw [← show point ⟨t,b⟩ = CriticalEmbedding.Convergence.Smoothing.nativeGridCenter (0:X) (step t) (idx b) from physicalLatticeSite_original _ _]
       have close : dist (point ⟨t,b⟩) (origin a (owner b.1)) ≤ halo := (Finset.mem_filter.mp hb).2
       have norm : ‖origin a (owner b.1)-point ⟨t,b⟩‖ ≤ halo := by
         rw [← dist_eq_norm,dist_comm]; exact close
