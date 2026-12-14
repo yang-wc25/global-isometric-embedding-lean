@@ -45,7 +45,7 @@ theorem angular_width_jet (μ : Measure Θ) [IsFiniteMeasure μ] (key : Θ → P
     ((j.factorial:ℝ)⁻¹) • iteratedDeriv j (obs.mean μ) 0
   rw [iteratedDeriv_eq_iteratedFDeriv]
   change _ = ev (iteratedFDeriv ℝ j (obs.mean μ) 0)
-  rw [obs.mean_jet μ j (by omega) hz,ev.integral_comp_comm (obs.jet_integrable μ j (by omega) hz)]
+  rw [obs.mean_jet μ j (by omega) hz,← ev.integral_comp_comm (obs.jet_integrable μ j (by omega) hz)]
   apply integral_congr_ae
   apply ae_of_all
   intro θ
@@ -67,6 +67,7 @@ theorem flight_ray_series {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   change iteratedFDeriv ℝ j f x (fun _ => d • u) = _ at scale
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at scale
   rw [scale,smul_comm]
+  rfl
 
 #print axioms flight_ray_series
 end Angular
