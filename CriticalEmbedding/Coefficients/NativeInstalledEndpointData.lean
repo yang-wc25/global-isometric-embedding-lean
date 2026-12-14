@@ -48,6 +48,18 @@ theorem native_feedback_hessian_of_position {n : ℕ} {M : Type u} [TopologicalS
 
 #print axioms native_feedback_hessian_of_position
 
+/-- Reindex the raw height without unfolding the terminal map. The
+installation and every increment are retained under the equality. -/
+private theorem native_installation_at_height
+    {n a k : ℕ} {M : Type u} [TopologicalSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    {g : Reference.Draft.Metric n M} {F : M → E (criticalDim n)}
+    {P : E (criticalDim n) →L[ℝ] E a} {raw wanted : M → E a} {L δ : ℝ}
+    (same : raw = wanted) (I : FiniteInstallationTo g raw P F L δ) (length : I.K = k+2) :
+    ∃ J : FiniteInstallationTo g wanted P F L δ, 2 ≤ J.K := by
+  cases same
+  exact ⟨I,(Nat.le_add_left 2 k).trans length.symm.le⟩
+
 end CriticalEmbedding.Endpoint
 
 set_option quotPrecheck false
@@ -298,15 +310,15 @@ theorem NativeInstalledEndpointData.embedded_start
     dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
       EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
         (guard:=guard) (hg:=hg) (fun x => s • height x) cb db Fout terminalWidth αt := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro hd
-  obtain ⟨smooth,⟨installed,len,_,_⟩,heightAt⟩ := data.installedHeight
-  obtain ⟨margin,closed⟩ := heightAt hd
+  have geometry := data.installedHeight
+  have atDistance := geometry.2.2 hd
   have exactHeight : criticalHeightReadout n h₇ ∘ physicalGraphₜ = (fun x => s • height x) :=
     funext (criticalHeightReadout_graph h₇ u height s)
-  refine ⟨smooth,closed,margin,?_,data.entrance⟩
-  rw [← exactHeight]
-  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+  exact ⟨geometry.1,atDistance.2,atDistance.1,
+    native_installation_at_height (k:=bCount) exactHeight
+      geometry.2.1.choose geometry.2.1.choose_spec.1,
+    data.entrance⟩
 
 #print axioms NativeInstalledEndpointData.embedded_start
 
