@@ -50,7 +50,7 @@ private theorem radial_slot_derivative {site : Site} (B : FixedGaussianMaterial 
       obtain ⟨x,hx,atPoint⟩ := hit
       rw [← atPoint]
       exact B.chart.map_target (B.target hx)
-    have near : f =ᶠ[𝓝 z] radialSlotRead B o u v := by
+    have localRead : f =ᶠ[𝓝 z] radialSlotRead B o u v := by
       filter_upwards [(e.isOpen_inter_preimage_symm B.chart.open_source).mem_nhds
         (show z ∈ e.target ∩ (e.symm : X → M) ⁻¹' B.chart.source from ⟨hz,home⟩)] with y hy
       let back := (B.chart : M → X) ∘ (e.symm : X → M)
@@ -64,21 +64,21 @@ private theorem radial_slot_derivative {site : Site} (B : FixedGaussianMaterial 
       rw [move site.reference u,move Q v,move Q u,move site.reference v]
       exact B.spatialSite.sourceProjection_eqOn site.reference site.σ
         (fderiv ℝ back y u) (fderiv ℝ back y v) (B.chart.map_source hy.2)
-    exact (near.iteratedFDeriv ℝ k).eq_of_nhds
+    exact (localRead.iteratedFDeriv ℝ k).eq_of_nhds
   rw [if_neg hit]
   have away : e.symm z ∉ tsupport Q := fun mem => hit (B.real_spec.2.1 mem)
   have zero : f =ᶠ[𝓝 z] fun _ => (0:ℝ) := by
-    have outside : ∀ᶠ y in 𝓝 z, e.symm y ∉ tsupport Q :=
-      (e.symm.continuousOn.continuousAt (e.open_target.mem_nhds hz)).preimage_mem_nhds
-        ((isClosed_tsupport Q).isOpen_compl.mem_nhds away)
-    filter_upwards [outside] with y hy
-    have gone := quarticMetricPath_off_support site.reference Q (e.symm y) hy
+    have outside : IsOpen (e.target ∩ (e.symm : X → M) ⁻¹' (tsupport Q)ᶜ) :=
+      e.isOpen_inter_preimage_symm (isClosed_tsupport Q).isOpen_compl
+    filter_upwards [outside.mem_nhds (show z ∈ e.target ∩
+      (e.symm : X → M) ⁻¹' (tsupport Q)ᶜ from ⟨hz,away⟩)] with y hy
+    have gone := quarticMetricPath_off_support site.reference Q (e.symm y) hy.2
       (inverseChartTangent e y u) (inverseChartTangent e y v)
     rw [deriv_actual_metric_path site.reference Q site.smooth B.real_spec.1] at gone
     change site.σ⁻¹ * metricCrossTerm (I:=IM) site.reference Q (e.symm y)
       (inverseChartTangent e y u) (inverseChartTangent e y v) = 0
     rw [gone,mul_zero]
-  rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply]
+  simpa only [iteratedFDeriv_fun_zero,Pi.zero_apply] using (zero.iteratedFDeriv ℝ k).eq_of_nhds
 
 private theorem radial_real_read_smooth (site : Site) (o : L) (Q : M → Y)
     (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Q) (u v : X) :
@@ -93,7 +93,7 @@ private theorem radial_real_read_smooth (site : Site) (o : L) (Q : M → Y)
     change ContDiffOn ℝ ∞ (chartTensorField e
       (site.σ⁻¹ • metricCrossTerm (I:=IM) site.reference Q)) e.target
     rw [chartTensorField_smul]
-    exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ site.smooth smooth).const_smul _
+    exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ site.smooth smooth).const_smul site.σ⁻¹
   exact (reg.clm_apply (contDiffOn_const (c:=u))).clm_apply (contDiffOn_const (c:=v))
 
 /-- At an observer, take the norm only after adding the signed derivatives
@@ -127,7 +127,7 @@ theorem radial_active_projection_jet (site : Site) (W : Weight)
   let P : Fin W.weight.count → QuarticMeanField n M :=
     fun i => ⟨W.weight.realField i,W.weight.realSmooth i⟩
   have field : W.weight.field = ∑ i, (P i).field := by
-    rw [QuarticWeight.field,zero,zero_add] <;> rfl
+    rw [QuarticWeight.field,zero,zero_add]
   have eq : f = fun y => ∑ i, part i y := by
     funext y
     dsimp only [f]
