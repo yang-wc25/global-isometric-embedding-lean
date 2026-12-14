@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49354912010",
+  "timestamp_utc": "2026-12-14T18:19:31Z",
+  "commit_sha": "7dee2407f452a32e1d384172c401eb399f34f4cb",
+  "worker_session": "gh-actions-49354912010",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 394,
+    "removed": 208
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.ActualTerminalBandPrice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_terminal_band_prices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_terminal_band_fee"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/ActualTerminalBandPrice.lean": {
+      "bytes": 5888,
+      "git_blob_sha": "7b2a3d24d95d91dfc904b1bc4163a2b7afd7d938"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 58.98,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.ActualTerminalBandPrice",
+      "exit_code": 0,
+      "duration_sec": 52.72,
+      "output_bytes": 2710914
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.58,
+      "output_bytes": 4170
+    }
+  ]
+}
