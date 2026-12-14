@@ -20208,7 +20208,7 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
       (fun h x=>(fields.2.1 h x).2) (chart i) j₀ w.1
   have continuousFields (i:«ι») : ContinuousOn (shape i) (pencilShellAt i) ∧
       ContinuousOn (jet i) (pencilShellAt i) := by
-    have hit := nominalUnitChartCore_in_target basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+    have hit := nominalUnitChartCore_in_target (f:=f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody_source atlas chart i (cut i))
     have dif := nominalPacket_smooth basis₀ «D» raw z m ρ sf θ d ds ε δ C code
@@ -20230,7 +20230,7 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
   have haarNear:d₁≤δ₀:=min_le_left _ _
   have spaceNear:d₁≤δu:=(min_le_right _ _).trans (min_le_left _ _)
   have gaussianNear:d₁≤δG:=(min_le_right _ _).trans (min_le_right _ _)
-  have reader := book.full_mean_reader_prices_on_paid_tube hr positive
+  have reader := book.full_mean_reader_prices_on_paid_tube (names:=names) hr positive
     (fun i=>(continuousFields i).1)
   obtain ⟨A⟩ := book.has_anchors d₁ hd₁ (haarNear.trans small)
   refine ⟨d₁,hd₁,haarNear.trans small,A,?_,M₀,hM₀,?_,?_,«λ»,«hλ»,gaussianValue,hValue,
