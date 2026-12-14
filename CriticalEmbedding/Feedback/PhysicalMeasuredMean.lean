@@ -225,30 +225,36 @@ theorem measured_stencil_mean
     (min_le_right _ _).trans prior,(min_le_right _ _).trans adjusted,?_⟩
   intro centers scale hs g F₀ sm μ mp unit floor p phase tune source std exp small site h r s v
     band d step Room finite k owner center u inside mask partition many sheets slots cut interior
-    Θ _ _ _ _ _ Kθ R support cover law density labels χ K compact sites φ Grid Energy Single actual
+    Θ addΘ normΘ dimΘ measΘ borelΘ Kθ R support cover law density labels χ K compact sites φ Grid Energy Single actual
     Rule original node trace retained record paid supply
   have bounds : h ≤ (limit:ℝ) ∧ h ≤ (cutoff:ℝ) := le_min_iff.mp small
   obtain ⟨_,_,each⟩ := entry site rfl rfl rfl bounds.1
   obtain ⟨_,orders⟩ := history_grade depth N₀ need
   have fitted (t : Fin depth) := (orders t).2.2.2.trans start
-  have prior (t : Fin depth) := supply t (orders t).1 (orders t).2.1
+  have fundedRooms (t : Fin depth) (i : Room) := supply t (orders t).1 (orders t).2.1
     ((orders t).2.2.1.trans (fitted t)) (fitted t) (each t).1 (each t).2.1
-    (each t).2.2.2.1.1 (each t).2.2.2.1.2.1 (each t).2.2.2.1.2.2.1
-  choose G pol single data using prior
-  choose rules ready using fun t i => (data t i).2
+    (each t).2.2.2.1.1 (each t).2.2.2.1.2.1 (each t).2.2.2.1.2.2.1 i
+  let G : Fin depth → ∀ i, Grid i := fun t i => (fundedRooms t i).choose
+  let pol : ∀ t i, Energy i (G t i) := fun t i => (fundedRooms t i).choose_spec.choose
+  let single : ∀ t i, Single i (G t i) :=
+    fun t i => (fundedRooms t i).choose_spec.choose_spec.choose
+  have data (t : Fin depth) (i : Room) := (fundedRooms t i).choose_spec.choose_spec.choose_spec
+  let rules : ∀ t i, Rule t i (G t i) := fun t i => (data t i).2.choose
+  have ready (t : Fin depth) (i : Room) := (data t i).2.choose_spec
   refine ⟨G,pol,single,rules,fun t i => ⟨(data t i).1,(ready t i).1⟩,?_⟩
   let keep := fun t T layer => paid t T layer (G t) (pol t) (single t) (rules t)
   refine run centers scale hs blocks g F₀ sm μ L α ρ mp unit floor p phase tune Q source
     order le std exp bounds.2 start keep ?_
-  intro t rawGrade _ _ _ T priced
-  obtain ⟨layer,originals,live,normals,solved⟩ :=
+  intro t rawGrade fittedNeed ample bounded T priced
+  have installed :=
     measured_stencils atlas win par N₀ count cap overlap output bill atom error normal
       (fun _ => ((cost.mean 0).coefficient:ℝ)/2) ratio old limit entry site rfl rfl rfl
       bounds.1 t (nn t) owner center u inside mask partition many T (grade t.castSucc) order
       (if t.val = 0 then initial else 1) (credit t) C L α (funded t) moment (degree t) (base t)
       sheets slots cut interior Θ Kθ R support cover (G t) (pol t) (node t)
       (fun i => retained t i (G t i) (single t i)) (rules t) priced (fun i => (ready t i).2 T priced)
-  exact ⟨layer,⟨originals,live⟩,normals,solved⟩
+  exact ⟨installed.choose,⟨installed.choose_spec.1,installed.choose_spec.2.1⟩,
+    installed.choose_spec.2.2⟩
 
 #print axioms measured_stencil_mean
 end CriticalEmbedding.Feedback.PhysicalBand
