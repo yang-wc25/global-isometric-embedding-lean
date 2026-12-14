@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.FirstDrawBound
+import CriticalEmbedding.Feedback.ReachedFirstVisit
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram
