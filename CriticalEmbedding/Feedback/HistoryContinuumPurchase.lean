@@ -325,7 +325,7 @@ theorem band_continuum_history {stage levels : ℕ} (par : PhysicalFeedbackParam
       continuum_history_fee_nonneg tensor rate joint R mass C hc hm price degree m N j))
   let K := (2:ℝ)^m*maskFee*(‖read‖*((count:ℝ)*∑ j,fee j))
   have nk : 0 ≤ K := mul_nonneg (mul_nonneg (by positivity) mask.budget.2.1)
-    (mul_nonneg (norm_nonneg _) nf)
+    (mul_nonneg (ContinuousLinearMap.opNorm_nonneg read) nf)
   apply jet.increase
   apply le_trans _ ((mul_le_mul_of_nonneg_left gain.2 nk).trans_eq
     (show K*(2*h^(blockExponent stage/640)) =
