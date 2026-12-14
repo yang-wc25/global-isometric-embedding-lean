@@ -151,6 +151,7 @@ theorem sampled_primary_fourfold (plan : SpatialGridPriceBook) (r : ℕ) :
   have paid := physicalSamplingParameters_fee n r Finset.univ inventory (Finset.mem_univ (2:Fin 3))
   change (4*((plan.seed r).primaryCount.loss:ℝ)+((book.1 2).loss:ℝ))*(P.β+P.η) ≤ 1/160 at paid
   have extra := mul_nonneg (book.1 2).loss.property (add_nonneg P.beta_pos.le P.eta_pos.le)
+  rw [add_mul,mul_assoc] at paid
   linarith only [paid,extra]
 
 #print axioms sampled_primary_fourfold
