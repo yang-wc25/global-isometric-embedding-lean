@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PurchasedDraw
 import CriticalEmbedding.Feedback.ActualKeptPalette
 
 noncomputable section
@@ -197,26 +198,6 @@ set_option maxHeartbeats 180000000
 set_option maxRecDepth 36000
 set_option synthInstance.maxSize 4096
 
-
-/-- The four solved profiles at a single spatial weight. The total
-includes all derivatives from zero through the last extra derivative. -/
-def RegisteredProfileCosts (J w : ℕ) (A B : SchwartzMap X ℂ)
-    (a b : SchwartzMap X (StrongDual ℝ X)) (bill : ℝ) : Prop :=
-  let amount := fun l => (SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B) +
-    (SchwartzMap.seminorm ℝ w l a + SchwartzMap.seminorm ℝ w l b)
-  (∑ l ∈ Finset.range (J+2), amount l) ≤ bill ∧
-    ∀ l ≤ J+1, amount l ≤ bill ∧
-      SchwartzMap.seminorm ℂ w l A ≤ bill ∧ SchwartzMap.seminorm ℂ w l B ≤ bill ∧
-      SchwartzMap.seminorm ℝ w l a ≤ bill ∧ SchwartzMap.seminorm ℝ w l b ≤ bill
-
-theorem RegisteredProfileCosts.mono {J w : ℕ} {A B : SchwartzMap X ℂ}
-    {a b : SchwartzMap X (StrongDual ℝ X)} {bill cap : ℝ}
-    (paid : RegisteredProfileCosts J w A B a b bill) (le : bill ≤ cap) :
-    RegisteredProfileCosts J w A B a b cap := by
-  refine ⟨paid.1.trans le,?_⟩
-  intro l hl
-  obtain ⟨row,hA,hB,ha,hb⟩ := paid.2 l hl
-  exact ⟨row.trans le,hA.trans le,hB.trans le,ha.trans le,hb.trans le⟩
 
 private theorem registered_profiles_tally (J w : ℕ) (A B : SchwartzMap X ℂ)
     (a b : SchwartzMap X (StrongDual ℝ X)) (direct extra bill : ℝ)

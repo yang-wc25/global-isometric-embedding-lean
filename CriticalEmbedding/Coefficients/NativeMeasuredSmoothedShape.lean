@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.NormalPriceRows
 import CriticalEmbedding.Feedback.RadialSamplingPrice
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
@@ -24182,16 +24183,6 @@ theorem MaterialEstimateWithRows.of_pair {estimate rows : Prop} (keepRows : Bool
   cases keepRows
   · exact h
   · exact ⟨h, price⟩
-
-/-- The weighted inverse and the three spatial fields refer to this same normal chart on
-the whole purchased window. The observation length is free up to twice its radius. -/
-def PurchasedNormalRowBounds {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
-    (N : NormalMeanChart Vg qFrame F e σ) (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
-    (J : ℕ) (room : Set Model) (t rowCost inverseCost : ℝ) : Prop :=
-  (∀ z ∈ room, FullMetricRowJetPrice metric (J+513) inverseCost (N.row z)) ∧
-    ∀ (v : {s : ℝ // 0 < s}), (v : ℝ) ≤ 2*t → ∀ Z ⊆ room,
-      WeightedJetBound J v Z N.row rowCost ∧
-      WeightedJetBound J v Z (fderiv ℝ N.row) rowCost ∧ WeightedJetBound J v Z N.frame 2
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 /-- A separate order for the actual first normal row, its derivative and the
