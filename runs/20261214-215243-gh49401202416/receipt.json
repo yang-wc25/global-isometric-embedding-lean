@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49401202416",
+  "timestamp_utc": "2026-12-14T21:53:41Z",
+  "commit_sha": "7308d46119c8e5a531269dea18f02bfc4c631e70",
+  "worker_session": "gh-actions-49401202416",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 3,
+    "removed": 1
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.NativeRegisteredPaidReturns"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registeredSplitOutputAt",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registered_merge_with_rows",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registeredReturnedRows",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registered_prepaid_return",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registeredPaidCells",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registered_selected_return"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/NativeRegisteredPaidReturns.lean": {
+      "bytes": 28860,
+      "git_blob_sha": "ed9b13a5c2ce31e763b6ecb264145f792090eed6"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 58.93,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.NativeRegisteredPaidReturns",
+      "exit_code": 0,
+      "duration_sec": 52.81,
+      "output_bytes": 2210308
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.24,
+      "output_bytes": 26671
+    }
+  ]
+}
