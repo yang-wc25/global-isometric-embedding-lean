@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.CarrierDifference
 import CriticalEmbedding.Feedback.FineVelocity
 import CriticalEmbedding.Feedback.FineCellPositions
 
@@ -111,37 +112,6 @@ attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS sq
 set_option maxHeartbeats 36000000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
-
-/-- Differentiate the exact double carrier, keeping the clock separate
-from the Gaussian width. -/
-theorem registered_fine_slow_clock (c : X) (d₀ : Pos) (ξ : StrongDual ℝ X) (x : X) :
-    let φ := fun _ : Unit => fun y => ξ (y-c)
-    let wave := fun _ : Unit => (d₀:ℝ)^2
-    let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
-    let α := (2/(d₀:ℝ)^2) • ξ
-    let r := fun y => (carrier y).re
-    let s := fun y => (carrier y).im
-    HasFDerivAt r ((-s x) • α) x ∧ HasFDerivAt s (r x • α) x := by
-  intro φ wave carrier α r s
-  have clock (y : X) : carrier y = Complex.exp (((α y-α c:ℝ):ℂ)*Complex.I) := by
-    have value := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
-      (Finsupp.single () (2:ℤ)) φ wave) y
-    have eq : carrier y = Complex.exp (Complex.I*(((2:ℝ)*ξ (y-c)/(d₀:ℝ)^2:ℝ):ℂ)) := by
-      simpa [carrier,materialIntegerPhase,Finsupp.prod,φ,wave] using value
-    have angle : α y-α c = (2:ℝ)*ξ (y-c)/(d₀:ℝ)^2 := by
-      simp only [α,ContinuousLinearMap.smul_apply,smul_eq_mul,map_sub]
-      ring
-    rw [eq,angle,mul_comm Complex.I]
-  have re : r = fun y => Real.cos (α y-α c) := by
-    funext y
-    exact (congrArg Complex.re (clock y)).trans (Complex.exp_ofReal_mul_I_re _)
-  have im : s = fun y => Real.sin (α y-α c) := by
-    funext y
-    exact (congrArg Complex.im (clock y)).trans (Complex.exp_ofReal_mul_I_im _)
-  rw [re,im]
-  exact ⟨(α.hasFDerivAt.sub_const (α c)).cos,(α.hasFDerivAt.sub_const (α c)).sin⟩
-
-#print axioms registered_fine_slow_clock
 
 /-- Remove the measured carrier from both representatives without
 selecting any new fields. The phase term acts on the opposite column. -/
