@@ -46,6 +46,54 @@ theorem metricRowCoefficient_comp_iff_of_gram {Z : Type*}
     rw [map_sub] at zero
     exact (sub_eq_zero.mp zero).symm
 
+/-- The actual Gram inverse and residual commute with simultaneous changes
+of stress and output coordinates. The total inverse formula also covers
+singular rows, so only the full metric and row identities are required. -/
+theorem metricRowOperators_transport {V₂ W₂ : Type*}
+    [NormedAddCommGroup V₂] [NormedSpace ℝ V₂] [NormedAddCommGroup W₂] [NormedSpace ℝ W₂]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (A₂ : V₂ ≃L[ℝ] StrongDual ℝ V₂)
+    (B : V →L[ℝ] W) (B₂ : V₂ →L[ℝ] W₂)
+    (source : V ≃L[ℝ] V₂) (output : W ≃L[ℝ] W₂)
+    (energy : ∀ v w, A₂ (source v) (source w) = A v w)
+    (rows : ∀ v, B₂ (source v) = output (B v)) :
+    (metricRowRightInverse A₂ B₂).comp output.toContinuousLinearMap =
+        source.toContinuousLinearMap.comp (metricRowRightInverse A B) ∧
+      (metricKernelProjection A₂ B₂).comp source.toContinuousLinearMap =
+        source.toContinuousLinearMap.comp (metricKernelProjection A B) := by
+  let D : StrongDual ℝ W₂ ≃L[ℝ] StrongDual ℝ W :=
+    output.symm.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+  have lift (d : StrongDual ℝ W₂) :
+      A₂.symm (metricRowTranspose B₂ d) = source (A.symm (metricRowTranspose B (D d))) := by
+    apply A₂.injective
+    rw [A₂.apply_symm_apply]
+    ext q
+    obtain ⟨v, rfl⟩ := source.surjective q
+    rw [energy, A.apply_symm_apply]
+    change d (B₂ (source v)) = d (output (B v))
+    rw [rows]
+  have gram : metricRowGram A₂ B₂ =
+      output.toContinuousLinearMap.comp ((metricRowGram A B).comp D.toContinuousLinearMap) := by
+    ext d
+    change B₂ (A₂.symm (metricRowTranspose B₂ d)) =
+      output (B (A.symm (metricRowTranspose B (D d))))
+    rw [lift, rows]
+  have inv (w : W) : (metricRowGram A₂ B₂).inverse (output w) =
+      D.symm ((metricRowGram A B).inverse w) := by
+    rw [gram, ContinuousLinearMap.inverse_equiv_comp, ContinuousLinearMap.inverse_comp_equiv]
+    change D.symm ((metricRowGram A B).inverse (output.symm (output w))) = _
+    rw [output.symm_apply_apply]
+  have ri (w : W) : metricRowRightInverse A₂ B₂ (output w) =
+      source (metricRowRightInverse A B w) := by
+    change A₂.symm (metricRowTranspose B₂ ((metricRowGram A₂ B₂).inverse (output w))) =
+      source (A.symm (metricRowTranspose B ((metricRowGram A B).inverse w)))
+    rw [inv, lift, D.apply_symm_apply]
+  constructor
+  · exact ContinuousLinearMap.ext ri
+  · ext v
+    change source v - metricRowRightInverse A₂ B₂ (B₂ (source v)) =
+      source (v - metricRowRightInverse A B (B v))
+    rw [rows, ri, map_sub]
+
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [CompleteSpace V] [FiniteDimensional ℝ W]
 
@@ -82,6 +130,7 @@ theorem fderiv_metricKernelProjection_apply_of_mem_of_gram {x : X}
   exact congrArg (fun v : V => -v)
     (fderiv_row_change_apply_of_mem B R hB.differentiableAt_one hdR k q hq)
 
+#print axioms metricRowOperators_transport
 #print axioms metricKernelProjection_mem_of_gram
 #print axioms metricRowCoefficient_comp_iff_of_gram
 #print axioms contDiffAt_metricRowRightInverse_of_gram

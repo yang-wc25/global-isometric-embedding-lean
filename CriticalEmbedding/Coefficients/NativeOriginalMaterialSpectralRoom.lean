@@ -2952,37 +2952,15 @@ theorem fullMetricRow_transport {S₂ N₂ : Type*} [NormedAddCommGroup S₂] [I
         source.toContinuousLinearMap.comp (metricRowRightInverse metric F) ∧
       (metricKernelProjection metric₂ G).comp source.toContinuousLinearMap=
         source.toContinuousLinearMap.comp (metricKernelProjection metric F) := by
-  have full : Surjective G := by
-    intro w
-    obtain ⟨z,rfl⟩ := output.surjective w
-    obtain ⟨v,rfl⟩ := onto z
-    exact ⟨source v,rows v⟩
-  have kernel (v : S₁) := metricKernelProjection_change metric metric₂ positive pos₂
-    F G onto full source output energy rows v
-  constructor
-  · ext w
-    obtain ⟨v,rfl⟩ := onto w
-    let R := metricRowRightInverse metric F
-    let S := metricRowRightInverse metric₂ G
-    change S (output (F v))=source (R (F v))
-    calc
-      S (output (F v)) = source v-metricKernelProjection metric₂ G (source v) := by
-        rw [←rows v]
-        change S (G (source v))=source v-(source v-S (G (source v)))
-        abel
-      _ = source (v-metricKernelProjection metric F v) := by rw [map_sub,kernel v]
-      _ = source (R (F v)) := congrArg source (show v-(v-R (F v))=R (F v) by abel)
-  · ext Q
-    exact (kernel Q).symm
+  exact metricRowOperators_transport metric metric₂ F G source output energy rows
 
 /-- All three complete stress readings transport under the same row,
 stress identification and transported original forcing. -/
-theorem fullDemandParts_transport {S₂ N₂ : Type*}
+theorem fullDemandParts_transport_canonical {S₂ N₂ : Type*}
     [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
     [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂] [FiniteDimensional ℝ N₂]
     (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (metric₂ : S₂≃L[ℝ] StrongDual ℝ S₂)
-    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (pos₂ : ∀ Q:S₂,Q≠0→0<metric₂ Q Q)
-    (F : S₁→L[ℝ] N₁) (G : S₂→L[ℝ] N₂) (onto : Surjective F)
+    (F : S₁→L[ℝ] N₁) (G : S₂→L[ℝ] N₂)
     (source : S₁≃L[ℝ] S₂) (output : N₁≃L[ℝ] N₂)
     (energy : ∀ v w,metric₂ (source v) (source w)=metric v w)
     (rows : ∀ v,G (source v)=output (F v))
@@ -2990,7 +2968,7 @@ theorem fullDemandParts_transport {S₂ N₂ : Type*}
     (metricRowCoefficient metric₂ G T₂).comp output.toContinuousLinearMap=metricRowCoefficient metric F T ∧
       (fullRowDemand metric₂ G T₂).comp source.toContinuousLinearMap=fullRowDemand metric F T ∧
       (fullKernelDemand metric₂ G T₂).comp source.toContinuousLinearMap=fullKernelDemand metric F T := by
-  obtain ⟨inv,proj⟩ := fullMetricRow_transport metric metric₂ positive pos₂ F G onto source output energy rows
+  obtain ⟨inv,proj⟩ := metricRowOperators_transport metric metric₂ F G source output energy rows
   have ir (w : N₁) : metricRowRightInverse metric₂ G (output w)=source (metricRowRightInverse metric F w) :=
     DFunLike.congr_fun inv w
   have pr (v : S₁) : metricKernelProjection metric₂ G (source v)=source (metricKernelProjection metric F v) :=
@@ -3006,6 +2984,22 @@ theorem fullDemandParts_transport {S₂ N₂ : Type*}
     change T₂ (metricKernelProjection metric₂ G (source Q))=T (metricKernelProjection metric F Q)
     rw [pr,same]
 
+/-- The original full-row transport interface uses the same canonical identities. -/
+theorem fullDemandParts_transport {S₂ N₂ : Type*}
+    [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
+    [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂] [FiniteDimensional ℝ N₂]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (metric₂ : S₂≃L[ℝ] StrongDual ℝ S₂)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (pos₂ : ∀ Q:S₂,Q≠0→0<metric₂ Q Q)
+    (F : S₁→L[ℝ] N₁) (G : S₂→L[ℝ] N₂) (onto : Surjective F)
+    (source : S₁≃L[ℝ] S₂) (output : N₁≃L[ℝ] N₂)
+    (energy : ∀ v w,metric₂ (source v) (source w)=metric v w)
+    (rows : ∀ v,G (source v)=output (F v))
+    (T : StrongDual ℝ S₁) (T₂ : StrongDual ℝ S₂) (same : ∀ v,T₂ (source v)=T v) :
+    (metricRowCoefficient metric₂ G T₂).comp output.toContinuousLinearMap=metricRowCoefficient metric F T ∧
+      (fullRowDemand metric₂ G T₂).comp source.toContinuousLinearMap=fullRowDemand metric F T ∧
+      (fullKernelDemand metric₂ G T₂).comp source.toContinuousLinearMap=fullKernelDemand metric F T := by
+  exact fullDemandParts_transport_canonical metric metric₂ F G source output energy rows T T₂ same
+
 /-- An invertible change of output alone leaves the kernel projection
 unchanged and composes out of the right inverse. -/
 theorem fullMetricRow_output_change {N₂ : Type*} [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂]
@@ -3016,7 +3010,7 @@ theorem fullMetricRow_output_change {N₂ : Type*} [NormedAddCommGroup N₂] [In
     (metricRowRightInverse metric G).comp output.toContinuousLinearMap=metricRowRightInverse metric F ∧
       metricKernelProjection metric G=metricKernelProjection metric F := by
   intro G
-  obtain ⟨inv,proj⟩ := fullMetricRow_transport metric metric positive positive F G onto
+  obtain ⟨inv,proj⟩ := metricRowOperators_transport metric metric F G
     (ContinuousLinearEquiv.refl ℝ S₁) output (fun _ _ => rfl) (fun _ => rfl)
   exact ⟨ContinuousLinearMap.ext (fun w => DFunLike.congr_fun inv w),
     ContinuousLinearMap.ext (fun Q => DFunLike.congr_fun proj Q)⟩
@@ -3095,11 +3089,8 @@ theorem fullDemandParts_transport_jets {X S₂ N₂ : Type*} [NormedAddCommGroup
         (source z).toContinuousLinearMap) x=iteratedFDeriv ℝ k (fun z => fullRowDemand (metric z) (F z) (T z)) x ∧
       iteratedFDeriv ℝ k (fun z => (fullKernelDemand (metric₂ z) (G z) (T₂ z)).comp
         (source z).toContinuousLinearMap) x=iteratedFDeriv ℝ k (fun z => fullKernelDemand (metric z) (F z) (T z)) x := by
-  have epi : ∀ᶠ z in 𝓝 x,Surjective (F z) :=
-    continuous.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds onto)
-  have all := (charts.and epi).mono (fun z h => fullDemandParts_transport (metric z) (metric₂ z)
-    h.1.1 h.1.2.1 (F z) (G z) h.2 (source z) (output z) h.1.2.2.1 h.1.2.2.2.1
-    (T z) (T₂ z) h.1.2.2.2.2)
+  have all := charts.mono (fun z h => fullDemandParts_transport_canonical (metric z) (metric₂ z)
+    (F z) (G z) (source z) (output z) h.2.2.1 h.2.2.2.1 (T z) (T₂ z) h.2.2.2.2)
   intro k
   constructor
   · apply Filter.EventuallyEq.eq_of_nhds
@@ -3270,7 +3261,7 @@ theorem completeObservation_demand_transport {B : Type*} [NormedAddCommGroup B] 
   have rows (Q : S₁) : G Q=L (F Q) := DFunLike.congr_fun rowEq Q
   obtain ⟨inverse,project⟩ := fullMetricRow_output_change metric positive F onto L
   rw [←rowEq] at inverse project
-  obtain ⟨coef,mean,ker⟩ := fullDemandParts_transport metric metric positive positive F G onto
+  obtain ⟨coef,mean,ker⟩ := fullDemandParts_transport_canonical metric metric F G
     (ContinuousLinearEquiv.refl ℝ S₁) L (fun _ _ => rfl) rows demand demand (fun _ => rfl)
   refine ⟨sur,inverse,project,ContinuousLinearMap.ext (fun Q => DFunLike.congr_fun mean Q),
     ContinuousLinearMap.ext (fun Q => DFunLike.congr_fun ker Q),?_⟩
@@ -6449,8 +6440,6 @@ theorem originalPrescribedRow_change {S₂ Y₂ : Type*} [NormedAddCommGroup S�
       (fullRowDemand m₂ G T₂).comp source.toContinuousLinearMap=fullRowDemand m₁ F T₁ ∧
       (fullKernelDemand m₂ G T₂).comp source.toContinuousLinearMap=fullKernelDemand m₁ F T₁ := by
   intro source m₁ m₂ T₁ T₂
-  have pos₁ (v:S) (nz:v≠0) : 0<m₁ v v := originalStressChartForm_positive j hx g v nz
-  have pos₂ (v:S₂) (nz:v≠0) : 0<m₂ v v := originalStressChartForm_positive j₂ hx₂ g v nz
   have eqRow (v:S) : G (source v)=output (F v) := by
     obtain ⟨Q,rfl⟩ := (tenAt).surjective v
     rw [show source (tenAt Q)=_ from originalStressChartChange_original j hx j₂ hx₂ Q]
@@ -6460,8 +6449,8 @@ theorem originalPrescribedRow_change {S₂ Y₂ : Type*} [NormedAddCommGroup S�
     rw [show source (tenAt Q)=_ from originalStressChartChange_original j hx j₂ hx₂ Q]
     exact (originalStressChartDemand_original j₂ hx₂ T Q).trans (originalStressChartDemand_original j hx T Q).symm
   have energy := originalPrescribedStressMetric_change j hx j₂ hx₂ g
-  obtain ⟨inv,proj⟩ := fullMetricRow_transport m₁ m₂ pos₁ pos₂ F G onto source output energy eqRow
-  exact ⟨inv,proj,fullDemandParts_transport m₁ m₂ pos₁ pos₂ F G onto source output energy eqRow T₁ T₂ eqT⟩
+  obtain ⟨inv,proj⟩ := metricRowOperators_transport m₁ m₂ F G source output energy eqRow
+  exact ⟨inv,proj,fullDemandParts_transport_canonical m₁ m₂ F G source output energy eqRow T₁ T₂ eqT⟩
 
 
 /-- The physical polar read in the chosen independent stress and tangent
@@ -7314,6 +7303,7 @@ end ElectedNamedTranspose
 #print axioms fullMetricRow_transport
 #print axioms fullMetricRow_output_change
 #print axioms fullMetricRow_output_change_derivative
+#print axioms fullDemandParts_transport_canonical
 #print axioms fullDemandParts_transport
 #print axioms fullDemandParts_transport_jets
 #print axioms completeObservation_demand_transport
