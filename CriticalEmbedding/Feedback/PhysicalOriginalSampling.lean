@@ -159,7 +159,7 @@ theorem sample_original_haar {stage levels : ℕ}
       (∀ a, ContDiffOn ℝ ∞ (shift a) window) →
       (∀ a, ∀ x ∈ window, ∀ θ : Kθ,
         (x,shift a x + ρ • read a θ.val) ∈ (field a).guard) →
-    let shape := fun a => (field a).physicalShape (shift a)
+    let shape := fun a => (field a).physicalShape (shift a);
       (∀ a, ∀ x ∈ (unit a).compactCenters, ∀ θ : Kθ, (unit a).raw (θ.val,(d.val,x)) =
         broadMark (G.menu a).size d (shape a x (ρ • read a θ.val))) →
       (∀ a, ∀ x ∈ (unit a).compactCenters, ∀ θ : Kθ, ∀ t ∈ Icc 0 ρ, ∀ j ≤ m,
