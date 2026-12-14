@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
-import CriticalEmbedding.Coefficients.NativePhysicalRowRank
+import CriticalEmbedding.Coefficients.NativeTemplateRowRank
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
 import CriticalEmbedding.Endpoint.FixedMomentPrimary
 import CriticalEmbedding.Endpoint.MeanModeAssembly
@@ -14378,16 +14378,7 @@ theorem OriginalTerminalTemplates.full_mean_reader_prices_on_paid_tube
     intro C hC F close
     obtain ⟨a,ha⟩ := mem_iUnion.mp hC
     rcases ha with ⟨⟨w,Q⟩,⟨hw,hQ⟩,rfl⟩
-    let T := book.template a.1 true a.2
-    let z : a.2.val.core ×ˢ orthogonalOutputActions ObsOut := ⟨(w,Q),hw,hQ⟩
-    obtain ⟨k,hk⟩ := T.cover z
-    have works := (T.haar_box k z hk z.val (by simpa only [dist_self] using hr.le)
-      F close (outputOrbitJet (a.2.val.jet (jet₁ a.1)) z.val)
-      (by simpa only [sub_self,norm_zero] using hr.le) w.2
-      (by change ‖w.2-w.2‖≤r; simpa only [sub_self,norm_zero] using hr.le) 1
-      (by change |(1:ℝ)-1|≤r; simpa only [sub_self,abs_zero] using hr.le)).1
-    obtain ⟨guard,_,_,_,_,_,_,_,_,_,_,onGuard,_,_⟩ := works
-    exact ((onGuard _ guard).1).surjective
+    exact (book.template a.1 true a.2).surjective_row ⟨(w,Q),hw,hQ⟩ F close
   intro J
   obtain ⟨price,hprice,paid⟩ :=
     compact_full_metric_and_mean_jets_on_paid_tube K compactRows r hr fullNear met positive J
