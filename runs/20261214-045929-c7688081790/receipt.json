@@ -1,0 +1,80 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49215809920",
+  "timestamp_utc": "2026-12-14T05:00:26Z",
+  "commit_sha": "3419e24677f5d37e47cc2c4f4f5580e87da79de4",
+  "worker_session": "gh-actions-49215809920",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 332,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.ResponseReserve"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.signed_response_norm",
+    "CriticalEmbedding.Feedback.signed_head_guard",
+    "CriticalEmbedding.Feedback.signed_head_sum",
+    "CriticalEmbedding.Feedback.signed_block_price",
+    "CriticalEmbedding.Feedback.signedColumnJet_price",
+    "CriticalEmbedding.Feedback.signed_gain_of_iterate_prices",
+    "CriticalEmbedding.Feedback.signed_depth_entry",
+    "CriticalEmbedding.Feedback.signed_balance_entry",
+    "CriticalEmbedding.Feedback.first_gaussian_moment_pay",
+    "CriticalEmbedding.Feedback.spatial_weight_difference",
+    "CriticalEmbedding.Feedback.offset_profile_bound",
+    "CriticalEmbedding.Feedback.physical_column_jet",
+    "CriticalEmbedding.Feedback.physical_column_total",
+    "CriticalEmbedding.Feedback.physical_signed_row",
+    "CriticalEmbedding.Feedback.native_width_identities",
+    "CriticalEmbedding.Feedback.normalized_column_price",
+    "CriticalEmbedding.Feedback.physical_gain_from_finite_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/ResponseReserve.lean": {
+      "bytes": 9711,
+      "git_blob_sha": "d027bb8f27aa14be8c2fdfa5cab340fa04b62abb"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 56.71,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.ResponseReserve",
+      "exit_code": 0,
+      "duration_sec": 50.25,
+      "output_bytes": 1953309
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.11,
+      "output_bytes": 20458
+    }
+  ]
+}
