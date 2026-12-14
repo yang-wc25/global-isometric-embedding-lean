@@ -1,9 +1,8 @@
+import CriticalEmbedding.Coefficients.NativeRetainedResolutionComparison
 import CriticalEmbedding.Coefficients.NativeLinkedEvaluation
 import CriticalEmbedding.Coefficients.NativeLinkedRoomHomology
 import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
 import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
-import CriticalEmbedding.Coefficients.RetainedMarkArrow
-import CriticalEmbedding.Coefficients.NativeDeletedMarkComparison
 import CriticalEmbedding.Coefficients.RetainedThomHomology
 
 /-! The original Thom comparison uses the saturated small rectangles and
@@ -253,66 +252,22 @@ def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushP) (tL ≫ 
       «D» raw z m ρ sf θ d ds δ C ε x s c R) ident
 
 theorem mixed_resolution_augmentation (k : ℕ) : IsIso (HomologicalComplex.homologyMap (augmentation τ N) k) := by
-  letI : T2Space Sphere := inferInstance
-  letI : T2Space ↥retainedZeroSet := inferInstance
-  letI : T2Space ↥smallDisc := inferInstance
-  exact AmbientBasis.ambient_augmentation_of_lower
-    (X := TopCat.of X₁) (B := TopCat.of ↥smallDisc) (M := TopCat.of remaining) (I := L)
-    τ πD (fun _ => rfl) (fun w : L => feet (getM w)) N
-    (fun _ => rfl) (linked_finite_lower (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames P₀) k
+  exact RetainedResolution.mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
 
 theorem small_resolution_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap tS k) := by
-  have srcIso := mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-  have dstIso := link_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-  have eq := NestedResolutionMaps.augmentation_square τ τ N ls idL id₁ send₁ comm₁
-  exact resolutionIsoOfSquare k eq srcIso dstIso
-    (resolutionIsoAtIdentity k (SignedChainComplex.mapComplex_id τ comm₁))
+  exact RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
 
 theorem marked_inclusion_isIso (k : ℕ) (bound : k≤n/20+1) :
     IsIso (HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ φ comm₂) k) := by
-  let T₀ := full
-  let «π» : C(T₀.Total,Mk) := ⟨T₀.proj,T₀.isCoveringMap.continuous⟩
-  let flip₀ : C(T₀.Total,T₀.Total) := ⟨T₀.deck,T₀.continuous_deck⟩
-  let overBase : ∀ o,«π» (flip₀ o)=«π» o := fun _ => rfl
-  let d₀ := smallPullbackDeck (E := Nrm x) (V := Old x)
-    (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip₀ overBase
-  let e₀ := pullbackDeck (E := Nrm x) (V := Old x)
-    (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip₀ overBase
-  let inclusion := TopCat.ofHom (pullbackSmallEquiv (E := Nrm x) (V := Old x)
-    (SparseIntegerCharacters.oldRows z) K Rows c R «π»).toFun
-  let dom := MarkedPullback (E := Nrm x) (V := Old x)
-    (SparseIntegerCharacters.oldRows z) K Rows c R «π»
-  let little₀ := {t : dom // PullbackSmall (E := Nrm x) (V := Old x)
-    (SparseIntegerCharacters.oldRows z) K Rows c R «π» t}
-  let A : Set little₀ := {t | (t.val.val.1.val.2.1,t.val.val.1.val.2.2)∉except}
-  let B : Set dom := {t | (t.val.1.val.2.1,t.val.1.val.2.2)∉except}
-  let iA : SignedExcision.Invariant d₀ A := fun _ => Iff.rfl
-  let iB : SignedExcision.Invariant e₀ B := fun _ => Iff.rfl
-  let keep : MapsTo inclusion A B := fun _ h => h
-  let inclEquiv := pullbackDeck_forward (E := Nrm x) (V := Old x)
-    (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip₀ overBase
-  have fee : k+1 < n+6-cDim := marked_degree_room (n := n) bound
-  exact transferOnRetained (R := T₀.Total) d₀ e₀ inclusion inclEquiv A B iA iB keep τ υ φ comm₂
-    (fun t : A => t.val.val.val.2) (fun t : B => t.val.val.2)
-    (fun u : X₁ => u.val.2) (fun v : X₂ => v.val.2) k
-    (original_retained_orientation_homology
-      (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames hR hf hs k fee)
-    (retained_mark_arrow_square
-      (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric η frames T₀ canonical)
+  exact RetainedResolution.marked_inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames k bound
 
 theorem large_resolution_isIso (k : ℕ) (bound : k≤n/20+1) :
     IsIso (HomologicalComplex.homologyMap tL k) := by
-  have srcIso := mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-  have dstIso : IsIso (HomologicalComplex.homologyMap (augmentation υ fullN) k) :=
-    fullEnergyRoom_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-  have mapIso₀ := marked_inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames k bound
-  have eq := NestedResolutionMaps.augmentation_square τ υ N fullN getF φ send₂ comm₂
-  exact resolutionIsoOfSquare k eq srcIso dstIso mapIso₀
+  exact RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
 
 /-- Only the two total evaluations of the elected geometric normal products
 remain in this original comparison. All transport maps and their degree
