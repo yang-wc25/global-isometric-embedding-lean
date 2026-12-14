@@ -27,7 +27,9 @@ def QuarticComponentJet.paid_sub {f g : X → ℝ} {z : X} {k : ℕ} {δ c d : �
   have hf := F₀.reg.contDiffAt (F₀.isOpen.mem_nhds F₀.mem)
   have hg := G₀.reg.contDiffAt (G₀.isOpen.mem_nhds G₀.mem)
   refine ⟨O,op,hz,(hf.sub hg).contDiffWithinAt,?_⟩
-  rw [iteratedFDerivWithin_of_isOpen k op hz,iteratedFDeriv_sub_apply hf hg]
+  rw [iteratedFDerivWithin_of_isOpen k op hz]
+  change δ^k * ‖iteratedFDeriv ℝ k (f-g) z‖ ≤ c+d
+  rw [iteratedFDeriv_sub_apply hf hg]
   have a := F₀.bound
   have b := G₀.bound
   rw [iteratedFDerivWithin_of_isOpen k F₀.isOpen F₀.mem] at a

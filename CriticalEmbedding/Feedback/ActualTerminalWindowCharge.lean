@@ -24,7 +24,7 @@ private theorem terminal_off_transport (σ w : ℝ) (ζ P T : ℂ) (hs : σ ≠ 
   have cancelled := (mul_eq_zero.mp dem.symm).resolve_left (Complex.ofReal_ne_zero.mpr hs)
   calc
     _ = ((w:ℂ)*(ζ*T)).re := by
-      rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+      simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
     _ = (ζ*(P+(w:ℂ)*T)).re := by
       rw [mul_add,Complex.add_re,zero,zero_add,mul_left_comm ζ]
     _ = 0 := by rw [cancelled,mul_zero,Complex.zero_re]
