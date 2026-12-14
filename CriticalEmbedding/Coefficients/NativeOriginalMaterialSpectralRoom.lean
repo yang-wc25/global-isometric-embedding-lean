@@ -7,6 +7,7 @@ import CriticalEmbedding.Coefficients.NativeCompactMeanReaderPrices
 import CriticalEmbedding.Coefficients.NativeCompactFullRowPrices
 import CriticalEmbedding.Coefficients.NativePhysicalRowRank
 import CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice
+import CriticalEmbedding.Convergence.Smoothing.MetricRowGramOperators
 import CriticalEmbedding.Coefficients.NativeReachedPacketObservation
 import CriticalEmbedding.Coefficients.NativePaidCubicMinors
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
@@ -6560,17 +6561,18 @@ theorem source_sample_original_signed_rows
       full_table_original_sample j hx metric e rowOp rowJet a (right k) left
     simp only [each]
 
-/-- On a surjective full row, P04's metric coefficient is the unique
+/-- At an invertible row Gram, P04's metric coefficient is the unique
 transpose solution for the indicated pair of original material covectors. -/
-theorem original_sample_metric_row_eq
-    (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S,v≠0→0<metric v v)
-    (rowOp : S→L[ℝ] Y) (onto : Surjective rowOp) (a v : StrongDual ℝ Model)
+theorem original_sample_metric_row_eq_of_gram
+    (metric : S≃L[ℝ] StrongDual ℝ S)
+    (rowOp : S→L[ℝ] Y) (inv : (metricRowGram metric rowOp).IsInvertible) (a v : StrongDual ℝ Model)
     (null : mixedStressPencil j rowOp a v=0) (reader : StrongDual ℝ Y) :
     (∀ Q : Old x,reader (rowOp (tenAt Q))=originalPolarRow x (pullAt a) (pullAt v) Q) ↔
     reader=metricRowCoefficient metric rowOp (mixedStressCovector j a v) := by
   have compare : (reader.comp rowOp=mixedStressCovector j a v) ↔
       reader=metricRowCoefficient metric rowOp (mixedStressCovector j a v) :=
-    mixedStressCovector_coefficient_iff j rowOp onto metric positive a v null reader
+    metricRowCoefficient_comp_iff_of_gram metric rowOp inv (mixedStressCovector j a v)
+      ((mem_normedMixedStressPencil_ker_iff j rowOp a v).mp null) reader
   rw [← compare]
   constructor
   · intro h
@@ -6579,6 +6581,17 @@ theorem original_sample_metric_row_eq
     exact (h Q).trans (originalChartTensorEquiv_mixed j hx Q a v).symm
   · intro h Q
     exact (DFunLike.congr_fun h (tenAt Q)).trans (originalChartTensorEquiv_mixed j hx Q a v)
+
+
+/-- The positive-metric interface supplies the same invertible Gram. -/
+theorem original_sample_metric_row_eq
+    (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S,v≠0→0<metric v v)
+    (rowOp : S→L[ℝ] Y) (onto : Surjective rowOp) (a v : StrongDual ℝ Model)
+    (null : mixedStressPencil j rowOp a v=0) (reader : StrongDual ℝ Y) :
+    (∀ Q : Old x,reader (rowOp (tenAt Q))=originalPolarRow x (pullAt a) (pullAt v) Q) ↔
+    reader=metricRowCoefficient metric rowOp (mixedStressCovector j a v) := by
+  exact original_sample_metric_row_eq_of_gram j hx metric rowOp
+    (metricRowGram_isInvertible metric positive rowOp onto) a v null reader
 
 
 /-- Both real matrices of an ordinary node expressed on original material
@@ -6657,15 +6670,15 @@ theorem namedMixedStressRow_covector (metric : S≃L[ℝ] StrongDual ℝ S) (C�
   exact DFunLike.congr_fun lin y
 
 /-- The all-tensor equation characterizes the entire tuple of named rows.
-It is obtained from the two kernel tests and the actual onto shape, without
+It is obtained from the two kernel tests and the actual invertible Gram, without
 supplying a separate physical transpose solution. -/
-theorem named_full_transpose_iff
-    (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ s : S,s≠0 → 0<metric s s)
-    (C₁ : S→L[ℝ] OutAt) (onto : Surjective C₁) (a v : StrongDual ℝ Model)
+theorem named_full_transpose_iff_of_gram
+    (metric : S≃L[ℝ] StrongDual ℝ S)
+    (C₁ : S→L[ℝ] OutAt) (inv : (metricRowGram metric C₁).IsInvertible) (a v : StrongDual ℝ Model)
     (null : mixedStressPencil j C₁ a v=0) (e : Fin h→ℝ) :
     (∀ Q : Old x,∑ i,e i*(C₁ (tenAt Q)) i=originalPolarRow x (pullAt a) (pullAt v) Q) ↔
       e=namedMixedStressRow j metric C₁ a v := by
-  have row := original_sample_metric_row_eq j hx metric positive C₁ onto a v null (chartOutputCovector e)
+  have row := original_sample_metric_row_eq_of_gram j hx metric C₁ inv a v null (chartOutputCovector e)
   simp only [chartOutputCovector_apply] at row
   rw [row]
   constructor
@@ -6675,6 +6688,16 @@ theorem named_full_transpose_iff
     simpa only [chartOutputCovector_coordinates,namedMixedStressRow] using same
   · rintro rfl
     exact namedMixedStressRow_covector j metric C₁ a v
+
+/-- The original full-row interface uses the Gram furnished by positivity. -/
+theorem named_full_transpose_iff
+    (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ s : S,s≠0 → 0<metric s s)
+    (C₁ : S→L[ℝ] OutAt) (onto : Surjective C₁) (a v : StrongDual ℝ Model)
+    (null : mixedStressPencil j C₁ a v=0) (e : Fin h→ℝ) :
+    (∀ Q : Old x,∑ i,e i*(C₁ (tenAt Q)) i=originalPolarRow x (pullAt a) (pullAt v) Q) ↔
+      e=namedMixedStressRow j metric C₁ a v := by
+  exact named_full_transpose_iff_of_gram j hx metric C₁
+    (metricRowGram_isInvertible metric positive C₁ onto) a v null e
 
 /-- Real position and named velocity coefficients for every left tensor,
 before either high-group or two-column complex assembly. -/
@@ -6701,6 +6724,37 @@ theorem fullShapeJetTableFor_named {J : Type*} (metric : S≃L[ℝ] StrongDual �
 /-- Both ordinary rows are bought from the current full shape, on every
 original stress. The interpolation equation and the derivative table use the
 same sampled node and the same full output, including off-kernel readings. -/
+theorem actual_sample_named_transpose_of_physical
+    (metric : S≃L[ℝ] StrongDual ℝ S)
+    (coords : Basis (Fin n) ℝ Model) (C₁ : S→L[ℝ] OutAt)
+    (D₁ : Model→L[ℝ] S→L[ℝ] OutAt) (a : StrongDual ℝ Model)
+    (right : Fin 2→StrongDual ℝ Model) (left : Fin 2→S) (H : Matrix (Fin n) (Fin n) ℂ)
+    (sample : NativePhysicalSampleAt j metric coords C₁ D₁ a right left H) :
+    let actual := fun k => (tenAt).symm (left k)
+    let e := fun k => namedMixedStressRow j metric C₁ a (right k)
+    let t := fun k => namedOriginalJetTable j hx coords D₁ (right k) actual (e k)
+    let pair := (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))
+    (∀ k (P : Old x),∑ i,e k i*(C₁ (tenAt P)) i=
+        originalPolarRow x (pullAt a) (pullAt (right k)) P) ∧
+    (∀ k (f : Fin h→ℝ),(∀ P : Old x,∑ i,f i*(C₁ (tenAt P)) i=
+        originalPolarRow x (pullAt a) (pullAt (right k)) P) → f=e k) ∧
+    nativePhysicalPair j metric coords C₁ D₁ a right left=pair ∧
+    H*pair.1=pair.2 := by
+  intro actual e t pair
+  have iffRow (k : Fin 2) := named_full_transpose_iff_of_gram j hx metric C₁ sample.gram_isInvertible a (right k) (sample.1 k)
+  have sameLeft : (fun k => tenAt (actual k))=left := funext (fun k => (tenAt).apply_symm_apply (left k))
+  have table (k : Fin 2) : fullShapeJetTable j metric coords (C₁,D₁) a (right k) left=t k := by
+    have eq := fullShapeJetTableFor_named j hx metric coords C₁ D₁ a (right k) actual
+    rw [sameLeft] at eq
+    exact eq
+  have pairEq : nativePhysicalPair j metric coords C₁ D₁ a right left=pair := by
+    change (openedRightTable _,openedRightTable _)=_
+    simp only [table,pair]
+  refine ⟨fun k => (iffRow k (e k)).mpr rfl,fun k f => (iffRow k f).mp,pairEq,?_⟩
+  rw [←pairEq]
+  exact sample.2.2.2.1
+
+/-- The earlier sample interface follows from its actual invertible Gram. -/
 theorem actual_sample_named_transpose_of_sample
     (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ s : S,s≠0 → 0<metric s s)
     (coords : Basis (Fin n) ℝ Model) (C₁ : S→L[ℝ] OutAt)
@@ -6717,19 +6771,7 @@ theorem actual_sample_named_transpose_of_sample
         originalPolarRow x (pullAt a) (pullAt (right k)) P) → f=e k) ∧
     nativePhysicalPair j metric coords C₁ D₁ a right left=pair ∧
     H*pair.1=pair.2 := by
-  intro actual e t pair
-  have iffRow (k : Fin 2) := named_full_transpose_iff j hx metric positive C₁ sample.surjective a (right k) (sample.1 k)
-  have sameLeft : (fun k => tenAt (actual k))=left := funext (fun k => (tenAt).apply_symm_apply (left k))
-  have table (k : Fin 2) : fullShapeJetTable j metric coords (C₁,D₁) a (right k) left=t k := by
-    have eq := fullShapeJetTableFor_named j hx metric coords C₁ D₁ a (right k) actual
-    rw [sameLeft] at eq
-    exact eq
-  have pairEq : nativePhysicalPair j metric coords C₁ D₁ a right left=pair := by
-    change (openedRightTable _,openedRightTable _)=_
-    simp only [table,pair]
-  refine ⟨fun k => (iffRow k (e k)).mpr rfl,fun k f => (iffRow k f).mp,pairEq,?_⟩
-  rw [←pairEq]
-  exact sample.2.2.2.1
+  exact actual_sample_named_transpose_of_physical j hx metric coords C₁ D₁ a right left H sample
 
 /-- Compatibility entry: the actual physical sample already supplies the row rank. -/
 theorem actual_sample_named_transpose
@@ -6841,19 +6883,20 @@ theorem original_named_mean_decomposition
 /-- The full spatial jet of a calibrated kernel frame can be tested without
 choosing a continuation of any of its vectors. Differentiating the weighted
 kernel projection of the given chart supplies that continuation. -/
-theorem original_named_projection_differential
+theorem original_named_projection_differential_of_gram
     (Ω : Set Model) (opened : IsOpen Ω) (met : Model→S≃L[ℝ] StrongDual ℝ S)
     (row : Model→S→L[ℝ] OutAt) (smoothMet : ContDiffOn ℝ 1 (fun z => (met z).toContinuousLinearMap) Ω)
-    (smoothRow : ContDiffOn ℝ 1 row Ω) (positive : ∀ z∈Ω,∀ Q:S,Q≠0 → 0<met z Q Q)
-    (onto : ∀ z∈Ω,Surjective (row z)) {y : Model} (inside : y∈Ω)
+    (smoothRow : ContDiffOn ℝ 1 row Ω)
+    {y : Model} (inside : y∈Ω) (inv : (metricRowGram (met y) (row y)).IsInvertible)
     (a v : StrongDual ℝ Model) (u : Model) (Q : S) (null : Q∈(row y).ker) :
     let proj := fun z => metricKernelProjection (met z) (row z)
     let read := namedMixedStressRow j (met y) (row y) a v
     (-originalPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q)))=
       ∑ l,read l*(fderiv ℝ row y u Q) l := by
   intro proj read
-  have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
-    positive onto inside u Q null
+  have derivative := fderiv_metricKernelProjection_apply_of_mem_of_gram met row
+    (smoothMet.contDiffAt (opened.mem_nhds inside)) (smoothRow.contDiffAt (opened.mem_nhds inside))
+    inv u Q null
   have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
   rw [(tenAt).apply_symm_apply] at polar
   calc
@@ -6865,10 +6908,71 @@ theorem original_named_projection_differential
     _ = _ := by
       rw [←namedMixedStressRow_covector j (met y) (row y) a v,chartOutputCovector_apply]
 
+/-- The full-domain interface implies the required pointwise Gram condition. -/
+theorem original_named_projection_differential
+    (Ω : Set Model) (opened : IsOpen Ω) (met : Model→S≃L[ℝ] StrongDual ℝ S)
+    (row : Model→S→L[ℝ] OutAt) (smoothMet : ContDiffOn ℝ 1 (fun z => (met z).toContinuousLinearMap) Ω)
+    (smoothRow : ContDiffOn ℝ 1 row Ω) (positive : ∀ z∈Ω,∀ Q:S,Q≠0 → 0<met z Q Q)
+    (onto : ∀ z∈Ω,Surjective (row z)) {y : Model} (inside : y∈Ω)
+    (a v : StrongDual ℝ Model) (u : Model) (Q : S) (null : Q∈(row y).ker) :
+    let proj := fun z => metricKernelProjection (met z) (row z)
+    let read := namedMixedStressRow j (met y) (row y) a v
+    (-originalPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q)))=
+      ∑ l,read l*(fderiv ℝ row y u Q) l := by
+  exact original_named_projection_differential_of_gram j hx Ω opened met row smoothMet smoothRow
+    inside (metricRowGram_isInvertible (met y) (positive y inside) (row y) (onto y inside)) a v u Q null
+
 /-- Read the same sampled node in a smooth normal mean chart. Its forcing
 keeps its kernel component on every stress. Both mixed readers annihilate
 that component, and the derivative of the true weighted kernel projection
 gives every entry of the opened velocity table at this material point. -/
+theorem original_normal_mean_sample_readings_from_physical
+    (Ω : Set Model) (opened : IsOpen Ω) (met : Model→S≃L[ℝ] StrongDual ℝ S)
+    (row : Model→S→L[ℝ] OutAt) (smoothMet : ContDiffOn ℝ 1 (fun z => (met z).toContinuousLinearMap) Ω)
+    (smoothRow : ContDiffOn ℝ 1 row Ω)
+    {y : Model} (inside : y∈Ω) (forcing : StrongDual ℝ S)
+    (coords : Basis (Fin n) ℝ Model) (a : StrongDual ℝ Model)
+    (right : Fin 2→StrongDual ℝ Model) (left : Fin 2→S) (H : Matrix (Fin n) (Fin n) ℂ)
+    (physical : NativePhysicalSampleAt j (met y) coords (row y) (fderiv ℝ row y) a right left H) :
+    let proj := fun z => metricKernelProjection (met z) (row z)
+    let means := namedMeanRow (met y) (row y) forcing
+    let actual := fun k => (tenAt).symm (left k)
+    let e := fun k => namedMixedStressRow j (met y) (row y) a (right k)
+    let t := fun k => namedOriginalJetTable j hx coords (fderiv ℝ row y) (right k) actual (e k)
+    let pair := (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))
+    (∀ A : Old x,let Q := tenAt A
+      forcing Q= -2*(∑ i,means i*(row y Q) i)+forcing (proj y Q)) ∧
+    (∀ k (A : Old x),originalPolarRow x (pullAt a) (pullAt (right k)) ((tenAt).symm (proj y (tenAt A)))=0) ∧
+    (∀ k (f₁ : Fin h→ℝ),
+      (∀ A : Old x,∑ i,f₁ i*(row y (tenAt A)) i=originalPolarRow x (pullAt a) (pullAt (right k)) A) ↔
+        f₁=e k) ∧
+    (∀ k i l,(t k).2 i l= -originalPolarRow x (pullAt a) (pullAt (right k))
+      ((tenAt).symm (fderiv ℝ proj y (coords i) (left l)))) ∧
+    nativePhysicalPair j (met y) coords (row y) (fderiv ℝ row y) a right left=pair ∧ H*pair.1=pair.2 := by
+  intro proj means actual e t pair
+  have inv : (metricRowGram (met y) (row y)).IsInvertible := physical.gram_isInvertible
+  obtain ⟨_,_,pairEq,hess⟩ := actual_sample_named_transpose_of_physical j hx (met y)
+    coords (row y) (fderiv ℝ row y) a right left H physical
+  refine ⟨original_named_mean_decomposition j hx (met y) (row y) forcing,?_,?_,?_,pairEq,hess⟩
+  · intro k A
+    let Q := proj y (tenAt A)
+    have null : Q∈(row y).ker :=
+      metricKernelProjection_mem_of_gram (met y) (row y) inv (tenAt A)
+    have killed := (mem_normedMixedStressPencil_ker_iff j (row y) a (right k)).mp (physical.1 k) Q null
+    have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm Q) a (right k)
+    rw [(tenAt).apply_symm_apply] at polar
+    exact polar.symm.trans killed
+  · intro k f₁
+    exact named_full_transpose_iff_of_gram j hx (met y) (row y) inv
+      a (right k) (physical.1 k) f₁
+  · intro k i l
+    change (∑ z,(e k z)*(fderiv ℝ row y (tangAt ((tangAt).symm (coords i))) (tenAt ((tenAt).symm (left l)))) z)=_
+    rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
+    exact (original_named_projection_differential_of_gram j hx Ω opened met row smoothMet smoothRow
+      inside inv a (right k) (coords i) (left l) (physical.2.1 l).1).symm
+
+
+/-- The earlier physical interface needs no independent positivity proof. -/
 theorem original_normal_mean_sample_readings_of_physical
     (Ω : Set Model) (opened : IsOpen Ω) (met : Model→S≃L[ℝ] StrongDual ℝ S)
     (row : Model→S→L[ℝ] OutAt) (smoothMet : ContDiffOn ℝ 1 (fun z => (met z).toContinuousLinearMap) Ω)
@@ -6892,34 +6996,8 @@ theorem original_normal_mean_sample_readings_of_physical
     (∀ k i l,(t k).2 i l= -originalPolarRow x (pullAt a) (pullAt (right k))
       ((tenAt).symm (fderiv ℝ proj y (coords i) (left l)))) ∧
     nativePhysicalPair j (met y) coords (row y) (fderiv ℝ row y) a right left=pair ∧ H*pair.1=pair.2 := by
-  intro proj means actual e t pair
-  have full : Surjective (row y) := physical.surjective
-  obtain ⟨_,_,pairEq,hess⟩ := actual_sample_named_transpose_of_sample j hx (met y) (positive y inside)
-    coords (row y) (fderiv ℝ row y) a right left H physical
-  refine ⟨original_named_mean_decomposition j hx (met y) (row y) forcing,?_,?_,?_,pairEq,hess⟩
-  · intro k A
-    let Q := proj y (tenAt A)
-    have null : Q∈(row y).ker :=
-      metricKernelProjection_mem (met y) (positive y inside) (row y) full (tenAt A)
-    have killed := (mem_normedMixedStressPencil_ker_iff j (row y) a (right k)).mp (physical.1 k) Q null
-    have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm Q) a (right k)
-    rw [(tenAt).apply_symm_apply] at polar
-    exact polar.symm.trans killed
-  · intro k f₁
-    exact named_full_transpose_iff j hx (met y) (positive y inside) (row y) full
-      a (right k) (physical.1 k) f₁
-  · intro k i l
-    change (∑ z,(e k z)*(fderiv ℝ row y (tangAt ((tangAt).symm (coords i))) (tenAt ((tenAt).symm (left l)))) z)=_
-    rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
-    let U := {F : S→L[ℝ] OutAt | Surjective F}
-    let V := Ω∩row ⁻¹' U
-    have oU : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
-    have ov : IsOpen V := isOpen_spatial_operator_domain row opened oU smoothRow.continuousOn
-    have hv : y∈V := ⟨inside,full⟩
-    have sub : V⊆Ω := fun _ hz => hz.1
-    exact (original_named_projection_differential j hx V ov met row (smoothMet.mono sub)
-      (smoothRow.mono sub) (fun z hz => positive z hz.1) (fun _ hz => hz.2) hv
-      a (right k) (coords i) (left l) (physical.2.1 l).1).symm
+  exact original_normal_mean_sample_readings_from_physical j hx Ω opened met row smoothMet smoothRow
+    inside forcing coords a right left H physical
 
 
 /-- Compatibility entry for charts carrying a full-domain row-rank certificate. -/
@@ -7062,6 +7140,7 @@ end ElectedNamedTranspose
 #print axioms on_full_original_kernel_of_unit
 #print axioms source_sample_original_signed_rows
 #print axioms measured_signed_node_on_original_cone
+#print axioms original_sample_metric_row_eq_of_gram
 #print axioms original_sample_metric_row_eq
 #print axioms MaterialKernelPatch.original_moving_ordinary_center_values
 #print axioms MaterialKernelPatch.signed_material_time_of_reserve
@@ -7093,11 +7172,15 @@ end ElectedNamedTranspose
 #print axioms nominalUnitChartCore_compact
 #print axioms FiniteGaussianChartRooms.nominal_unit_sampling_fields
 #print axioms nominalPacket_on_closed_representative
+#print axioms named_full_transpose_iff_of_gram
 #print axioms named_full_transpose_iff
 #print axioms original_named_mean_decomposition
+#print axioms original_named_projection_differential_of_gram
 #print axioms original_named_projection_differential
+#print axioms original_normal_mean_sample_readings_from_physical
 #print axioms original_normal_mean_sample_readings_of_physical
 #print axioms original_normal_mean_sample_readings
+#print axioms actual_sample_named_transpose_of_physical
 #print axioms actual_sample_named_transpose_of_sample
 #print axioms actual_sample_named_transpose
 #print axioms installed_high_named_transpose

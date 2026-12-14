@@ -11,7 +11,7 @@ open scoped ComplexOrder MatrixOrder
 
 /-- At a physical sample a singular row Gram operator would annihilate
 both covector columns, contradicting positivity of the phase Gram matrix. -/
-theorem NativePhysicalSampleAt.surjective
+theorem NativePhysicalSampleAt.gram_isInvertible
     {V S N ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
@@ -20,10 +20,8 @@ theorem NativePhysicalSampleAt.surjective
     {e : Basis ι ℝ V} {C : S →L[ℝ] N} {D : V →L[ℝ] S →L[ℝ] N} {u : StrongDual ℝ V}
     {b : Fin 2 → StrongDual ℝ V} {Q : Fin 2 → S} {H : Matrix ι ι ℂ}
     (sample : NativePhysicalSampleAt j metric e C D u b Q H) :
-    Function.Surjective C := by
-  by_cases inv : (metricRowGram metric C).IsInvertible
-  · exact fun y => ⟨metricRowRightInverse metric C y, inv.self_apply_inverse y⟩
-  exfalso
+    (metricRowGram metric C).IsInvertible := by
+  by_contra inv
   have inverse_zero : metricRowRightInverse metric C = 0 := by
     rw [metricRowRightInverse, ContinuousLinearMap.inverse_of_not_isInvertible inv,
       ContinuousLinearMap.comp_zero, ContinuousLinearMap.comp_zero]
@@ -42,6 +40,20 @@ theorem NativePhysicalSampleAt.surjective
   rw [eq] at gram
   exact (lt_irrefl (0 : ℂ)) (gram.diag_pos (i := (0 : Fin 2)))
 
+/-- The physical phase Gram supplies full row rank for the original row. -/
+theorem NativePhysicalSampleAt.surjective
+    {V S N ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    [Fintype ι] [DecidableEq ι]
+    {j : S ≃ₗ[ℝ] SymmetricSquare V} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {e : Basis ι ℝ V} {C : S →L[ℝ] N} {D : V →L[ℝ] S →L[ℝ] N} {u : StrongDual ℝ V}
+    {b : Fin 2 → StrongDual ℝ V} {Q : Fin 2 → S} {H : Matrix ι ι ℂ}
+    (sample : NativePhysicalSampleAt j metric e C D u b Q H) :
+    Function.Surjective C :=
+  fun y => ⟨metricRowRightInverse metric C y, sample.gram_isInvertible.self_apply_inverse y⟩
+
+#print axioms NativePhysicalSampleAt.gram_isInvertible
 #print axioms NativePhysicalSampleAt.surjective
 
 end CriticalEmbedding.SignedPencils.P04
