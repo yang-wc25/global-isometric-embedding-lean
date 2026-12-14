@@ -160,19 +160,16 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_group_norms
         ∃ (onto' : Surjective (C_at w hx)) (right : ∀ j i,L.right j w i∈rightAt (W_at w) (C_at w hx) (L.u j w)),
           let weak := fun i : G×Fin 2 => P.physicalWeakReading b w.1.1 (mark₀ w) hs imm onto' (L.u i.1 w) ⟨_,right i.1 i.2⟩
           ∀ t : G×Fin 2 → ℝ,‖t‖=1 → κ≤‖(∑ i,t i • weak i).toContinuousLinearMap‖ := by
-  have energy := L.compact_original_left_energy g K compact sub
-  have dual := L.compact_weak_with_floors width spray hf hflag hsite hinner hsol K compact sub
-  have le₁ : min energy.choose dual.choose ≤ energy.choose := min_le_left _ _
-  have le₂ : min energy.choose dual.choose ≤ dual.choose := min_le_right _ _
-  refine ⟨min energy.choose dual.choose,lt_min energy.choose_spec.1 dual.choose_spec.1,?_⟩
+  obtain ⟨a₁,ha₁,energy⟩ := L.compact_original_left_energy (g := g) K compact sub
+  obtain ⟨a₂,ha₂,dual⟩ := L.compact_weak_with_floors width spray hf hflag hsite hinner hsol K compact sub
+  have le₁ : min a₁ a₂ ≤ a₁ := min_le_left _ _
+  have le₂ : min a₁ a₂ ≤ a₂ := min_le_right _ _
+  refine ⟨min a₁ a₂,lt_min ha₁ ha₂,?_⟩
   intro w hw
-  have low₁ := (energy.choose_spec.2 w hw).choose_spec
-  have d₂ := dual.choose_spec.2 w hw
-  have lower := d₂.choose_spec.2
-  refine ⟨d₂.choose,L.floorAt_mono le₂ d₂.choose_spec.1,fun t ht => le₁.trans (low₁ t ht),
-    lower.choose,lower.choose_spec.choose,?_⟩
-  intro weak t ht
-  exact le₂.trans (lower.choose_spec.choose_spec t ht)
+  obtain ⟨_,energyAt⟩ := energy w hw
+  obtain ⟨hx,floor,sur,right,weakAt⟩ := dual w hw
+  exact ⟨hx,L.floorAt_mono le₂ floor,fun t ht => le₁.trans (energyAt t ht),
+    sur,right,fun t ht => le₂.trans (weakAt t ht)⟩
 
 end Program
 end MaterialPatchProofs
