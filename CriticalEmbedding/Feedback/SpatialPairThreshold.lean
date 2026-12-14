@@ -63,7 +63,7 @@ theorem pairModeLimit_fields {h δ loss : ℝ} (hp : 0 < h) (hd : 0 < δ)
     rw [← Real.rpow_add hp,show (1/40:ℝ)+(1-1/40) = 1 by norm_num,Real.rpow_one]
   have second : h * h^(9/8+1/40:ℝ) = h^(1/40:ℝ)*h^(2+1/8:ℝ) := by
     rw [← Real.rpow_add hp,show (1/40:ℝ)+(2+1/8) = 1+(9/8+1/40) by norm_num,
-      Real.rpow_add hp,Real.rpow_one]
+      Real.rpow_add hp (1:ℝ) (9/8+1/40),Real.rpow_one]
   constructor
   · calc
       _ = ((count:ℝ)*((unitCost:ℝ)*h^(1/40:ℝ)))*(h^(1-1/40:ℝ)*δ^(-3/2:ℝ)) := by
