@@ -103,9 +103,10 @@ theorem native_harmonic_owner_transition (L : Site) (N : ℕ)
 #print axioms native_harmonic_owner_transition
 
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (origin owner : idx)
-  (U V W : Weight) (stage : Fin 3) (N : ℕ)
-  (mesh : Pos) (primary second third : ForcingSeedRate) (τ : ℝ)
+  (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+  (L : MixedPhysicalSite κ idx n M) (origin owner : idx)
+  (U V W : MixedPhysicalWeight κ n M) (stage : Fin 3) (N : ℕ)
+  (mesh : {t : ℝ // 0 < t}) (primary second third : ForcingSeedRate) (τ : ℝ)
 
 set_option quotPrecheck false
 local notation "e" => (L.chart owner)
@@ -123,9 +124,9 @@ local notation:max "billₕ" C:arg =>
 private theorem native_harmonic_chart_change :
     ContDiffOn ℝ ∞ R ((e).symm.trans ob).source := by
   have he : e ∈ maximalAtlas IM ∞ M :=
-    nativeChart_mem_maximalAtlas (L.atlas.smoothChart owner) _ _
+    nativeChart_mem_maximalAtlas (L.atlas.smoothChart owner) (L.center owner) L.scale
   have hd : ob ∈ maximalAtlas IM ∞ M :=
-    nativeChart_mem_maximalAtlas (L.atlas.smoothChart origin) _ _
+    nativeChart_mem_maximalAtlas (L.atlas.smoothChart origin) (L.center origin) L.scale
   have regular := (𝓘(ℝ,X)).contDiffOn_extendCoordChange he hd
   rw [(𝓘(ℝ,X)).extendCoordChange_source,modelWithCornersSelf_coe,Set.image_id] at regular
   exact regular

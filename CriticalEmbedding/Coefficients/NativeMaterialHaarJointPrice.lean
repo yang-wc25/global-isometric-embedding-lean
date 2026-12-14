@@ -159,7 +159,8 @@ theorem MaterialHaarRoom.RadialGaussianReadings.joint_price
     apply (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr
     intro l
     have bound := nativeRadialSourceSplit_contracts (P.arity l) ((eqv l).symm (θ (labels l)))
-    have less : ‖split l θ‖ ≤ ‖θ (labels l)‖ := by simpa [split] using bound
+    have less : ‖split l θ‖ ≤ ‖θ (labels l)‖ :=
+      bound.trans ((eqv l).symm.norm_map (θ (labels l))).le
     exact (le_max_left _ _).trans (less.trans (norm_le_pi_norm θ (labels l)))
   have normSpatial : ‖spatial‖≤1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
@@ -187,7 +188,8 @@ theorem MaterialHaarRoom.RadialGaussianReadings.joint_price
     intro x
     rw [one_mul]
     have h:=nativeRadialSourceSplit_contracts (P.arity j) ((eqv j).symm (x.1 (labels j)))
-    have h':‖split j x.1‖≤‖x.1 (labels j)‖ := by simpa [split] using h
+    have h':‖split j x.1‖≤‖x.1 (labels j)‖ :=
+      h.trans ((eqv j).symm.norm_map (x.1 (labels j))).le
     exact (le_max_right _ _).trans (h'.trans ((norm_le_pi_norm x.1 _).trans (le_max_left _ _)))
   have slope : ‖a • last‖≤1+radius := by
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos ar]
@@ -215,7 +217,9 @@ theorem MaterialHaarRoom.RadialGaussianReadings.joint_price
     rw [ht]
     refine (P'.sheetPolynomial_parameters (labels j) t.2.2
       (P'.samplingRadius • t.1 (labels j)) t.2.1).trans ?_
-    rw [radii]
+    have shift : P'.samplingRadius • t.1 (labels j) = a • t.1 (labels j) :=
+      congrArg (fun r : ℝ ↦ r • t.1 (labels j)) radii
+    rw [shift]
     have rule := formula j t.2.2 (a • t.1 (labels j))
     simp only [map_smul, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at rule
     exact rule hα
