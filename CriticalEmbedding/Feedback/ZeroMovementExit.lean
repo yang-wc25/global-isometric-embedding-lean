@@ -16,6 +16,9 @@ namespace CriticalEmbedding.Endpoint
 open Convergence Convergence.Smoothing Installation Correction.Phase1
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2100) zeroExitFormNorm {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
+  inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
 
 variable {n r : ℕ} {M idx : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [Fintype idx]
