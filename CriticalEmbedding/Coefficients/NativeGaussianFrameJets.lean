@@ -143,10 +143,10 @@ private theorem ambient_jet_price_of_eqOn {X Y : Type*}
   exact paid
 
 /-- Use the open neighborhood for every order, and only then restrict to K. -/
-private theorem product_and_target_jet_prices {X Y ι : Type*}
+private theorem product_and_target_jet_prices {X Y RowIndex₀ : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {U K : Set X} (opened : IsOpen U) (within : K⊆U)
-    {products replacements : ι → X → ℝ} {target other : X → Y}
+    {products replacements : RowIndex₀ → X → ℝ} {target other : X → Y}
     (entries : ∀ i,EqOn (products i) (replacements i) U)
     (same : EqOn target other U) {order : ℕ} {price : ℝ}
     (paid : (∀ i k,k≤order → ∀ w∈K,‖iteratedFDeriv ℝ k (products i) w‖≤price) ∧
@@ -264,12 +264,11 @@ theorem MaterialKernelPatch.RawSignedProgram.gaussianProduct_common_lift
   refine Eq.trans (dif_pos hp) ?_
   exact aligned_column_product (tangent w.1.2) Y vector covector i l (actual i) (actual l) trueRead
 
-variable {h' r' : ℕ} (labels : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
-  (normal : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (μ x).1.1)
-  (tangent : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-
 /-- The scalar products agree on the open program, before restriction to a core. -/
 theorem MaterialKernelPatch.RawSignedProgram.gaussianProduct_eqOn_frames
+    {h' r' : ℕ} (labels : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (μ x).1.1)
+    (tangent : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (width : lo<hi)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (entry : Entry) :
@@ -283,6 +282,9 @@ theorem MaterialKernelPatch.RawSignedProgram.gaussianProduct_eqOn_frames
 
 /-- Reassembly uses all four products with the same two physical columns. -/
 theorem MaterialKernelPatch.RawSignedProgram.continuedGaussianTarget_eqOn_frames
+    {h' r' : ℕ} (labels : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (μ x).1.1)
+    (tangent : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (width : lo<hi)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) :
@@ -301,6 +303,9 @@ theorem MaterialKernelPatch.RawSignedProgram.continuedGaussianTarget_eqOn_frames
 /-- The identical price buys every later frame on the original core.
 This assertion is about the contracted products and the structured target. -/
 theorem MaterialKernelPatch.RawSignedProgram.gaussianJetBounds_in_frames
+    {h' r' : ℕ} (labels : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (μ x).1.1)
+    (tangent : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (width : lo<hi)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))

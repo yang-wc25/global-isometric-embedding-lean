@@ -228,8 +228,8 @@ end BufferedCore
 
 /-- Pay a family of fixed prices with one number. The spare unit also
 handles an empty set of chart centers or rooms. -/
-private theorem finite_geometry_budget {ι : Type*} [Fintype ι]
-    (G : ι → ℝ) (positive : ∀ i,0<G i) :
+private theorem finite_geometry_budget {ChartIndex₀ : Type*} [Fintype ChartIndex₀]
+    (G : ChartIndex₀ → ℝ) (positive : ∀ i,0<G i) :
     ∃ threshold>(0:ℝ),∀ geometry≥threshold,∀ i,G i≤geometry := by
   have nonneg : 0≤∑ i,G i := Finset.sum_nonneg fun i _ => (positive i).le
   refine ⟨1+(∑ i,G i),add_pos_of_pos_of_nonneg zero_lt_one nonneg,?_⟩
