@@ -257,7 +257,9 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
       valid.regularTangent.masks,?_,valid.regularTangent.accelerations⟩
     intro i
     change JetBudget _ _ Ω _ (w.μ • w.lift) (w.μ*w.tangentPrices.transport i)
-    simpa only [sign] using JetBudget.const_smul opened materialSubset w.μ (valid.regularTangent.transports i)
+    have moved:=JetBudget.const_smul opened materialSubset w.μ (valid.regularTangent.transports i)
+    rw [sign] at moved
+    exact moved
   have tangentSum:tang.total=w.μ*w.tangentPrices.total:=by
     dsimp only [tang,PacketPrices.total]
     rw [Finset.mul_sum]
@@ -300,7 +302,7 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
     have strong : w.μ⁻¹*(w.μ/(2*w.C))=(2*w.C)⁻¹ := by
       rw [div_eq_mul_inv,←mul_assoc,inv_mul_cancel₀ valid.μ_pos.ne',one_mul]
     have tangentSlope : w.μ⁻¹*w.μ^2=w.μ := by field_simp [valid.μ_pos.ne']
-    simp only [inv_one,one_pow,one_smul,one_div,smul_add,smul_smul,
+    simp only [inv_one,one_pow,one_smul,one_div,one_mul,smul_add,smul_smul,
       inv_mul_cancel₀ valid.μ_pos.ne',strong,tangentSlope]
   have done:=paid aux ph pe inputs cover
   rwa [split] at done
@@ -323,10 +325,12 @@ private theorem unit_energy_fourier_values {Y : Type*} [NormedAddCommGroup Y]
     ∀ k,‖U k‖≤3 ∧ ‖W k‖≤3 := by
   have amounts:=energy
   norm_num [Fin.sum_univ_two,TerminalFourierData.harmonicOrder] at amounts
+  have bound (x:ℝ) (small:x^2≤8) : x≤3 := by
+    nlinarith only [small,sq_nonneg (x-3)]
   intro k
-  fin_cases k <;> constructor <;>
-    nlinarith [sq_nonneg ‖U 0‖,sq_nonneg ‖U 1‖,sq_nonneg ‖W 0‖,sq_nonneg ‖W 1‖,
-      norm_nonneg (U 0),norm_nonneg (U 1),norm_nonneg (W 0),norm_nonneg (W 1)]
+  have hk:k=0 ∨ k=1:=by omega
+  rcases hk with rfl|rfl <;> constructor <;> apply bound <;>
+    linarith only [amounts,sq_nonneg ‖U 0‖,sq_nonneg ‖U 1‖,sq_nonneg ‖W 0‖,sq_nonneg ‖W 1‖]
 
 /-- The pointwise material inputs to the complete position estimate are
 paid by the original integer masks, master code and unit residual
@@ -379,7 +383,7 @@ theorem elected_terminal_packet_value_bound
       change ‖(Q₁ x).toContinuousLinearMap.comp (Q₁ x).toContinuousLinearMap.adjoint‖≤1
       apply ((Q₁ x).toContinuousLinearMap.opNorm_comp_le _).trans
       rw [LinearIsometryEquiv.norm_map]
-      exact (mul_le_mul p p (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
+      exact (mul_le_mul p p (Q₁ x).toContinuousLinearMap.opNorm_nonneg zero_le_one).trans_eq (one_mul 1)
     have ene:(1/2:ℝ)*∑ k:Fin 2,(‖T.cosAccel a (inv x) k‖^2+‖T.sinAccel a (inv x) k‖^2)/
           (TerminalFourierData.harmonicOrder k:ℝ)^2=1:=by
       simpa only [one_pow] using SliceCoordinates.electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
@@ -414,7 +418,7 @@ theorem elected_terminal_packet_value_bound
 
 section OriginalChartPrices
 
-open Endpoint Installation.TerminalMetricBudget.InstalledPacket
+open _root_.CriticalEmbedding.Endpoint Installation.TerminalMetricBudget.InstalledPacket
 
 variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
     (B₁:M×ℝ→FourColumnFamily n (ReferenceAmbient n))
@@ -450,6 +454,45 @@ private theorem common_terminal_cap {I:Type*} [Fintype I] (p:I→ℝ) (pos:∀ i
   obtain ⟨u,hu,small⟩:=finite Finset.univ
   exact ⟨u,hu,fun i=>small i (Finset.mem_univ i)⟩
 
+private theorem chart_terminal_prices {I Reg Donor Copy : Type*} [Fintype I]
+    [Fintype Donor] [Fintype Copy] {Lab : I → Type*} [∀ i,Fintype (Lab i)]
+    {n₁ d : ℕ} (J : ℕ) (φ : (a:I) → Lab a → E n₁ → ℝ)
+    (ψ : (a:I) → MainPacket.Event (Lab a) d → E n₁ → ℝ)
+    (K Ω : I → Set (E n₁)) (compact : ∀ a,IsCompact (K a))
+    (opened : ∀ a,IsOpen (Ω a)) (inside : ∀ a,K a ⊆ Ω a)
+    (smooth : ∀ a i,ContDiffOn ℝ ∞ (φ a i) (Ω a))
+    (events : ∀ a i,ContDiffOn ℝ ∞ (ψ a i) (Ω a))
+    (charge V : ℝ) (chargeNN : 0 ≤ charge) (hV : 0 ≤ V) :
+    ∃ bill>0,∀ hist:I→HistoryPrices,∃ ratioCap>0,∃ amplitudeCap>0,
+      ∀ (a:I) (w:Window Reg (Lab a) Donor Copy n₁ d (criticalDim n₁)),
+        w.main.phase=φ a → w.main.eventPhase=ψ a →
+        w.Valid J (K a) (Ω a) (fun _=>charge) → (hist a).Covers w →
+        w.t≤ratioCap → w.μ≤amplitudeCap →
+        (∀ i y,y∈w.observations → let x:=w.point y
+          ‖w.main.mask i x‖≤V ∧ ‖w.main.transport i x‖≤V ∧ ‖w.main.accel i x‖≤V) →
+        JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill := by
+  classical
+  have buy (a:I):=exists_original_divided_terminal_price (Reg:=Reg)
+    (Donor:=Donor) (Copy:=Copy) J (φ a) (ψ a) (fun _=>charge) (K a)
+    (Ω a) (compact a) (opened a) (inside a) (smooth a) (events a)
+    (fun _=>chargeNN) V hV
+  choose B hB before using buy
+  let bill:=1+∑ a,B a
+  have nn:0≤∑ a,B a:=Finset.sum_nonneg (fun i _=>(hB i).le)
+  refine ⟨bill,by dsimp only [bill];linarith,?_⟩
+  intro hist
+  choose ratio hr amp ha accepted using fun a=>before a (hist a)
+  obtain ⟨r,hr₀,rmin⟩:=common_terminal_cap ratio hr
+  obtain ⟨s,hs,smin⟩:=common_terminal_cap amp ha
+  refine ⟨r,hr₀,s,hs,?_⟩
+  intro a w phase event valid covered ratioSmall ampSmall values
+  have paid:=accepted a w phase event valid covered (ratioSmall.trans (rmin a))
+    (ampSmall.trans (smin a)) values
+  have limit:B a≤bill:=by
+    have h:=Finset.single_le_sum (fun i _=>(hB i).le) (Finset.mem_univ a)
+    dsimp only [bill];linarith
+  exact ⟨paid.1,paid.2.1.trans limit,fun j hj y hy=>(paid.2.2 j hj y hy).trans limit⟩
+
 /-- A single full terminal-position price on the purchased chart collars is fixed
 before any held history. The history then determines two positive ceilings.
 The phases, amplitudes, axes and terminal splitting in every accepted window
@@ -463,8 +506,8 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
       ∀ (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ) (t:M→Pulse)
         (L:currentSplit₁) (w:currentWindow₁ a),
         w.main=InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
-          (fun y=>terminalWeakReader (L ((pSource₁ a) y)))
-          (fun i y=>terminalNamedAxis (L ((pSource₁ a) y)) i) →
+          (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
+          (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) →
         w.Valid J (tsupport (atlas₁.cutoff a)) (U.patch a) (fun _=>charge) → (hist a).Covers w →
         w.t≤ratioCap → w.μ≤amplitudeCap →
         JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill := by
@@ -473,37 +516,36 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
     (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
     (code:=code) (seed:=seed) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) sfReg dsReg dReg
   have phase (a:I₁) (i):ContDiffOn ℝ ∞ (materialPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=
-    chart_reading_smooth (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a
+    chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a
       (baseRow (originTable₁ a) (originDebit₁ a) i) (U.patch a) (U.patch_target a)
   have event (a:I₁) (i):ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=by
     unfold materialEventPhase
-    exact chart_reading_smooth (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a _ _ (U.patch_target a)
-  have buy (a:I₁):=exists_original_divided_terminal_price (Reg:=Register n)
-    (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) J (materialPhase (originTable₁ a) (originDebit₁ a))
-    (materialEventPhase (originTable₁ a) (originDebit₁ a)) (fun _=>charge) (tsupport (atlas₁.cutoff a))
-    (U.patch a) (atlas₁.compactCutoff a) (U.patch_open a) (U.observes a) (phase a) (event a)
-    (fun _=>chargeNN) V positive.le
-  choose B hB before using buy
-  let bill:=1+∑ a,B a
-  refine ⟨bill,by dsimp [bill]; linarith [Finset.sum_nonneg (s:=Finset.univ) (fun i _=>(hB i).le)],?_⟩
+    exact chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a _ _ (U.patch_target a)
+  obtain ⟨bill,hbill,before⟩:=chart_terminal_prices (Reg:=Register n)
+    (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) (n₁:=n) (d:=criticalDim n)
+    (Lab:=fun a:I₁=>InstalledPacket.Label (originDebit₁ a)) J
+    (fun a=>materialPhase (originTable₁ a) (originDebit₁ a))
+    (fun a=>materialEventPhase (originTable₁ a) (originDebit₁ a))
+    (fun a=>tsupport (atlas₁.cutoff a)) U.patch atlas₁.compactCutoff U.patch_open U.observes
+    phase event charge V chargeNN positive.le
+  refine ⟨bill,hbill,?_⟩
   intro hist
-  choose ratio hr amp ha accepted using fun a=>before a (hist a)
-  obtain ⟨r,hr₀,rmin⟩:=common_terminal_cap ratio hr
-  obtain ⟨s,hs,smin⟩:=common_terminal_cap amp ha
+  obtain ⟨r,hr₀,s,hs,accepted⟩:=before hist
   refine ⟨r,hr₀,s,hs,?_⟩
   intro a o up rt held t L w main valid covered ratioSmall ampSmall
   have labels:=elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁)
     (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas₁) a t o up rt held L
-  have price:=accepted a w (by rw [main];exact labels.1) (by rw [main];exact labels.2) valid covered
-    (ratioSmall.trans (rmin a)) (ampSmall.trans (smin a)) (by
-      intro i y hy
-      rw [main]
-      exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a) (fun v=>terminalWeakReader (L ((pSource₁ a) v)))
-        (fun i v=>terminalNamedAxis (L ((pSource₁ a) v)) i) (w.point y) (fun i=>terminalNamedAxis_norm _ _) i)
-  have limit:B a≤bill:=by
-    have h:=Finset.single_le_sum (fun i _=>(hB i).le) (Finset.mem_univ a)
-    dsimp only [bill];linarith
-  exact ⟨price.1,price.2.1.trans limit,fun j hj y hy=>(price.2.2 j hj y hy).trans limit⟩
+  refine accepted a w ?_ ?_ valid covered ratioSmall ampSmall ?_
+  · rw [main]
+    exact labels.1
+  · rw [main]
+    exact labels.2
+  · intro i y hy
+    rw [main]
+    exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a)
+      (fun v=>fundedTerminalWeakReader (L ((pSource₁ a) v)))
+      (fun i v=>fundedTerminalNamedAxis (L ((pSource₁ a) v)) i) (w.point y)
+      (fun i=>fundedTerminalNamedAxis_norm (L ((pSource₁ a) (w.point y))) i) i
 
 end OriginalChartPrices
 

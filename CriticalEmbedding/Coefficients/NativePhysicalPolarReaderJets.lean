@@ -56,12 +56,12 @@ theorem compact_precomposed_reader_jets {I X U V : Type*} [Finite I]
     rw [eq]
     exact bound
   intro R hR
-  have near : R =ᶠ[𝓝 w] fixed i := by
+  have sameGerm : R =ᶠ[𝓝 w] fixed i := by
     filter_upwards [opened.mem_nhds (sub hw), hR] with y hy hread
     exact identity i y hy (R y) hread
-  refine ⟨((regular i).contDiffAt (opened.mem_nhds (sub hw))).congr_of_eventuallyEq near, ?_⟩
+  refine ⟨((regular i).contDiffAt (opened.mem_nhds (sub hw))).congr_of_eventuallyEq sameGerm, ?_⟩
   intro k j hj
-  rw [(near.iteratedFDeriv ℝ j).eq_of_nhds]
+  rw [(sameGerm.iteratedFDeriv ℝ j).eq_of_nhds]
   exact (paid k i j hj w hw).trans (le k)
 
 
