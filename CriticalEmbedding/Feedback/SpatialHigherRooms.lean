@@ -110,7 +110,9 @@ theorem ModeEntry.higher_room_modes
   have palette (c : cuts) : G.palette c = occupiedFeedbackPalette U V Z i (room c) := (spec.2.2 c).2
   have transfer := SamplingEntry.propagated_room_bound (q:=q)
     j dual basis site rim phase wave G cover owner index unique o tags partition.2.2.1 funded
-    entry.1 fit small many size slots second third (fun c ↦ by rw [palette c])
+    entry.1 fit small many size slots second third (fun c ↦ by
+      rw [palette c]
+      exact fun _ hz ↦ hz)
   have available := transfer.2 (fun c ↦ Set.Subset.rfl)
   refine ⟨G,rfl,rfl,palette,fun _ ↦ rfl,partition.2.2.1,transfer.1,?_⟩
   intro shape keep decision
