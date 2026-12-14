@@ -128,7 +128,8 @@ theorem owner_double_exterior
   have eq : integerReturnPrincipal j rows a b y =
       (source y:ℂ) * (foldedIntegerSource (L.forcing U U U 0 owner (deriv a) (deriv b) y) row +
         foldedIntegerSource (L.forcing U U U 0 owner (deriv b) (deriv a) y) row) / 2 := by
-    simpa only [rows,MixedPhysicalSite.forcing,Function.comp_apply,e.right_inv target,k,deriv] using read
+    simp only [Function.comp_apply,e.right_inv target] at read
+    exact read
   rw [eq,vanish,vanish,add_zero,mul_zero,zero_div]
 
 #print axioms owner_double_exterior
