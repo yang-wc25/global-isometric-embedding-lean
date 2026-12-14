@@ -1,9 +1,10 @@
 import CriticalEmbedding.Coefficients.NativeMatchedTransfer
 import CriticalEmbedding.Coefficients.NativeMatchedSlicePush
 import CriticalEmbedding.Coefficients.MatchedRoomComparisons
+import CriticalEmbedding.Coefficients.NativeMatchedOrientationFlip
+import CriticalEmbedding.Coefficients.NativeMatchedSheetNeighborhoods
 
-/-! The sign of the full primitive and its unique inverse along the slice.
-Each parameter neighborhood is checked on its actual marked lift. -/
+/-! Pull the calibrated sign back through the inverse of the same germ on both sheets. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -28,6 +29,45 @@ open scoped AtlasParameterInstances
 
 open MatchedRoomComparisons
 
+section InverseOnMarkedCover
+
+open IntegralOrientationCover MarkedRectangleRestrictions NormalHomologyCostalk
+
+private theorem readAtSameFoot {Y Q : Type} [TopologicalSpace Q] (foot : Y → Q)
+    (H : Set Q) (k : ℕ) (u : ∀ y : Y, costalk H (foot y) k)
+    {x y : Y} {b : Q} (same : x = y) (hx : foot x = b) (hy : foot y = b) :
+    Eq.ndrec (motive := fun t => ↥(costalk H t k)) (u x) hx =
+      Eq.ndrec (motive := fun t => ↥(costalk H t k)) (u y) hy := by
+  cases same
+  rfl
+
+-- Keep the actual germ over each base point. The involution changes its
+-- lifted generator but leaves the base and both ends of the germ fixed.
+private theorem equivariantGermInverse {B I A₁ A₂ P Q : Type}
+    [TopologicalSpace B] [TopologicalSpace A₁] [TopologicalSpace A₂]
+    [TopologicalSpace P] [TopologicalSpace Q]
+    {L : B → Type} [gL : ∀ b, AddCommGroup (L b)] (T : Atlas (ι := I) L)
+    (m : C(A₁,B)) (n : C(A₂,B)) (j : C(A₁,A₂)) (over : ∀ d, m d = n (j d))
+    (G : Set P) (H : Set Q) (p : A₁ → P) (q : A₂ → Q) (k : ℕ)
+    (g : ∀ d, CostalkMapGerms.Germ G H (p d) (q (j d)))
+    (bij : ∀ z : Atlas.PullbackTotal T m, Bijective ((g z.val.1).push k))
+    (u : ∀ z : Atlas.PullbackTotal T n, costalk H (q z.val.1) k)
+    (anti : ∀ z, u (fullFlip T n z) = -u z) (w : Atlas.PullbackTotal T m) :
+    let pull := fun z : Atlas.PullbackTotal T m =>
+      MatchedEnergyRoom.germPrimitive (g z.val.1) k (bij z) (u (globalLift T m n j over z))
+    pull (fullFlip T m w) = -pull w := by
+  let lift := globalLift T m n j over
+  have square : lift (fullFlip T m w) = fullFlip T n (lift w) :=
+    globalLift_deck T m n j over w
+  have foot : (fullFlip T m w).val.1 = w.val.1 := rfl
+  have read : u (lift (fullFlip T m w)) = u (fullFlip T n (lift w)) :=
+    readAtSameFoot (fun z : Atlas.PullbackTotal T n => q z.val.1) H k u
+      (b := q (j w.val.1)) square (congrArg (fun d => q (j d)) foot) rfl
+  exact MatchedEnergyRoom.germNegative (g w.val.1) k (bij w)
+    (u (lift (fullFlip T m w))) (u (lift w)) (read.trans (anti (lift w)))
+
+end InverseOnMarkedCover
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -35,8 +75,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
-local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
 
 section StressFiberNorms
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -81,14 +119,10 @@ variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
-local notation:max "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => rectangleAmbientGood (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation:max "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 
 open IntegralOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
@@ -122,15 +156,12 @@ local notation "smallGood" => ((Subtype.val : ↥retainedZeroSet → Sphere) ⁻
 local notation "smallDisc" => ((smallGood)ᶜ : Set ↥retainedZeroSet)
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-local notation "inclP" => rectangleZeroInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
 local notation "ν" => ContinuousMap.comp μ inclD
-local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
 local notation "τ" => fullFlip full ν
-local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 set_option backward.isDefEq.respectTransparency true
@@ -139,29 +170,8 @@ attribute [local instance 2300] operatorColumnInner
 -- Skip the expensive unused-section diagnostic on these dependent physical types.
 set_option linter.unusedSectionVars false
 
-variable (T : MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
-local notation "H" => T.physical
-local notation "a" => T.center.val.val
-local notation "eL" => hemi a
-local notation "j₀" => T.boxes.target
-
-local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
-local notation "Idx" => MatchedNormalCarriers.Index τ υ φ inclP F
-
-open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
-  SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
-
-local notation "smallN" => smallNodes τ υ φ inclP F
-local notation "largeN" => largeNodes τ υ φ inclP F
 local notation "X₁" => (Atlas.PullbackTotal full ν)
-local notation "X₂" => (Atlas.PullbackTotal full μ)
 
-local notation "π₁" => calibrationSmallFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation "π₂" => calibrationLargeFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
   (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
@@ -174,29 +184,17 @@ local notation "sliceB" => sliceBijective (f := f) (lo := lo) (hi := hi) (code :
 local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
-theorem fullPrimitive_flip (w : X₂) : prim₂ (υ w)= -prim₂ w := by
-  exact calibrationSign (B := ↥Disc) (X := Mk) (I := Mk)
-    (L := fun v : Mk => ↥(Orientation v))
-    (gL := fun v => AddSubgroup.toAddCommGroup (Orientation v))
-    (N := fun t : ↥Disc => ↥(costalk trueGood t.val cDim))
-    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    full μ S.coefficient w
-
 local notation "negativeLarge" => fullPrimitive_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
 theorem smallPrimitive_flip (w : X₁) : prim₁ (τ w)= -prim₁ w := by
-  exact germNegative (sliceAt (π₁ w)) cDim (sliceB w) (prim₂ (φ (τ w))) (prim₂ (φ w)) (negativeLarge (φ w))
-
-theorem small_sheet_near (w : (smallN T).val.1) : (smallN T).val.2∈𝓝 (π₁ w.val) :=
-  (regions_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T
-    w.val.val.1 w.property).1
-
-theorem large_sheet_near (w : (largeN T).val.1) : (largeN T).val.2∈𝓝 (π₂ w.val) := by
-  exact calibrationNear (H).big (good a) (H).target_good j₀ eL remaining ambientGood T.boxes.keepLarge
-    (fun y hy => ⟨fun h => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c R ((eL) y).1 ((eL) y).2 (T.boxes.keepLarge hy)).1,h⟩,And.right⟩)
-    w.val.val.1.val w.val.val.1.property w.property.1
+  exact equivariantGermInverse
+    (B := Mk) (I := Mk) (A₁ := ↥smallDisc) (A₂ := ↥Disc)
+    (P := ↥retainedZeroSet) (Q := ↥remaining)
+    (L := fun v : Mk => ↥(Orientation v))
+    (gL := fun v => AddSubgroup.toAddCommGroup (Orientation v))
+    full ν μ inclD (fun _ => rfl) smallGood trueGood Subtype.val Subtype.val cDim
+    (fun t => sliceAt t.val) sliceB prim₂ negativeLarge w
 
 end MatchedEnergyRoom
 
