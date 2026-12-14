@@ -37,9 +37,37 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+/- The two witnesses of membership in the same raw source agree by proof
+irrelevance. Keep the two right-hand certificates with their reading and
+fix the common constant before choosing a point of the compact set. -/
+private theorem common_group_lower_bound {Y U V : Type*} [Norm U] [Norm V]
+    (K : Set Y) (valid : Y → Prop)
+    (bounds : ∀ y, valid y → ℝ → Prop)
+    (sur rows : ∀ y, valid y → Prop)
+    (energy : ∀ y, valid y → U → ℝ)
+    (reading : ∀ y (h : valid y), sur y h → rows y h → V → ℝ)
+    (mono : ∀ y (h : valid y) (a b : ℝ), a ≤ b → bounds y h b → bounds y h a)
+    (left : ∃ a : ℝ, 0 < a ∧ ∀ y ∈ K, ∃ h : valid y,
+      ∀ t : U, ‖t‖ = 1 → a ≤ energy y h t)
+    (right : ∃ b : ℝ, 0 < b ∧ ∀ y ∈ K, ∃ h : valid y,
+      bounds y h b ∧ ∃ (s : sur y h) (r : rows y h),
+        ∀ t : V, ‖t‖ = 1 → b ≤ reading y h s r t) :
+    ∃ c : ℝ, 0 < c ∧ ∀ y ∈ K, ∃ h : valid y,
+      bounds y h c ∧ (∀ t : U, ‖t‖ = 1 → c ≤ energy y h t) ∧
+      ∃ (s : sur y h) (r : rows y h), ∀ t : V, ‖t‖ = 1 → c ≤ reading y h s r t := by
+  obtain ⟨a, ha, low⟩ := left
+  obtain ⟨b, hb, dual⟩ := right
+  have le₁ : min a b ≤ a := min_le_left _ _
+  have le₂ : min a b ≤ b := min_le_right _ _
+  refine ⟨min a b, lt_min ha hb, ?_⟩
+  intro y hy
+  obtain ⟨_, atLeft⟩ := low y hy
+  obtain ⟨h, floors, s, r, atRight⟩ := dual y hy
+  exact ⟨h, mono y h _ _ le₂ floors, fun t ht => le₁.trans (atLeft t ht),
+    s, r, fun t ht => le₂.trans (atRight t ht)⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -139,6 +167,10 @@ local notation:max "W_at" w:arg => Forms b P (mark₀ w)
 local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 
+attribute [local irreducible] MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.nativeStressAtMark MaterialKernelPatch.physicalWeakReading
+  MaterialKernelPatch.RawSignedProgram.floorAt
+
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 120000 in
 set_option maxHeartbeats 1600000 in
@@ -160,19 +192,23 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_group_norms
         ∃ (onto' : Surjective (C_at w hx)) (right : ∀ j i,L.right j w i∈rightAt (W_at w) (C_at w hx) (L.u j w)),
           let weak := fun i : G×Fin 2 => P.physicalWeakReading b w.1.1 (mark₀ w) hs imm onto' (L.u i.1 w) ⟨_,right i.1 i.2⟩
           ∀ t : G×Fin 2 → ℝ,‖t‖=1 → κ≤‖(∑ i,t i • weak i).toContinuousLinearMap‖ := by
-  have energy := L.compact_original_left_energy g K compact sub
-  have dual := L.compact_weak_with_floors width spray hf hflag hsite hinner hsol K compact sub
-  have le₁ : min energy.choose dual.choose ≤ energy.choose := min_le_left _ _
-  have le₂ : min energy.choose dual.choose ≤ dual.choose := min_le_right _ _
-  refine ⟨min energy.choose dual.choose,lt_min energy.choose_spec.1 dual.choose_spec.1,?_⟩
-  intro w hw
-  have low₁ := (energy.choose_spec.2 w hw).choose_spec
-  have d₂ := dual.choose_spec.2 w hw
-  have lower := d₂.choose_spec.2
-  refine ⟨d₂.choose,L.floorAt_mono le₂ d₂.choose_spec.1,fun t ht => le₁.trans (low₁ t ht),
-    lower.choose,lower.choose_spec.choose,?_⟩
-  intro weak t ht
-  exact le₂.trans (lower.choose_spec.choose_spec t ht)
+  let sur (w : Z) (hx : w.1∈P.rawSource) : Prop := Surjective (C_at w hx)
+  let rows (w : Z) (hx : w.1∈P.rawSource) : Prop :=
+    ∀ j i,L.right j w i∈rightAt (W_at w) (C_at w hx) (L.u j w)
+  let energy (w : Z) (hx : w.1∈P.rawSource) (t : G×Fin 96 → ℝ) :=
+    let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+    let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+    let frame := fun i : G×Fin 96 => (nat (e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left i.1 w i.2)))).val
+    stressMetricForm g (μ w.1.2).1.1 (∑ i,t i • frame i) (∑ i,t i • frame i)
+  let reading (w : Z) (hx : w.1∈P.rawSource) (s : sur w hx) (r : rows w hx) (t : G×Fin 2 → ℝ) :=
+    let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx
+    let weak := fun i : G×Fin 2 => P.physicalWeakReading b w.1.1 (mark₀ w) hs imm s (L.u i.1 w) ⟨_,r i.1 i.2⟩
+    ‖(∑ i,t i • weak i).toContinuousLinearMap‖
+  exact common_group_lower_bound (U := G×Fin 96 → ℝ) (V := G×Fin 2 → ℝ)
+    K (fun w => w.1∈P.rawSource) L.floorAt sur rows energy reading
+    (fun w hx c k => L.floorAt_mono (w := w) (hx := hx) (κ := k) (η := c))
+    (L.compact_original_left_energy (g := g) K compact sub)
+    (L.compact_weak_with_floors width spray hf hflag hsite hinner hsol K compact sub)
 
 end Program
 end MaterialPatchProofs
