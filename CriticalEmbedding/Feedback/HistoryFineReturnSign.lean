@@ -95,10 +95,14 @@ theorem history_fine_return_signed (label s : Letter)
     have eq := history_fine_return_imaginary site phase wave o s p smooth
     have re : (fun z => (historyModeVelocity site phase wave o (-s) p.registered_neg_imag z).1) =
         (fun z => (historyModeVelocity site phase wave o s p z).1) :=
-      funext fun z => congrArg Prod.fst (eq z)
+      funext fun z => by
+        have first := congrArg Prod.fst (eq z)
+        exact first
     have im : (fun z => (historyModeVelocity site phase wave o (-s) p.registered_neg_imag z).2) =
         -(fun z => (historyModeVelocity site phase wave o s p z).2) :=
-      funext fun z => congrArg Prod.snd (eq z)
+      funext fun z => by
+        have second := congrArg Prod.snd (eq z)
+        exact second
     rw [re,im]
     exact ⟨left,ForcingJet.neg op sub right⟩
 
