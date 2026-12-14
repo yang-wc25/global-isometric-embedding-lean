@@ -5150,7 +5150,7 @@ def frozen_purchased_angular_field (positive : ∀ w : Fibre,w≠0 → 0<metric 
     positive (N.positive p.1 hp.1) basis _ _ _ _ _ (samples (inc p) hp.2).1
 
 /-- The compact restriction retains the original positive Haar mass. -/
-private theorem original_body_mass {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+theorem original_body_mass {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z] (ν : Measure Z)
     [ν.IsAddHaarMeasure] (L : Set Z) (hc : IsCompact L) (pos : 0 < ν L) :
     0 < compactMaterialHaar L ν univ := by
