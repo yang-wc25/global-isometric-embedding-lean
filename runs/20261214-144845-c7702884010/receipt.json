@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49312909196",
+  "timestamp_utc": "2026-12-14T14:56:51Z",
+  "commit_sha": "79257176353ed6a76094810612915c3af54ffb5c",
+  "worker_session": "gh-actions-49312909196",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 122,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.PhysicalHistorySupport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_range",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_support",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_compact",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_price",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_one",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_window_plateau",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.band_window_flight",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.present_selected_flight",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flightCoefficients",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.flight_coefficients_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.grade_buffer",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.present_flight_history"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/PhysicalHistorySupport.lean": {
+      "bytes": 12961,
+      "git_blob_sha": "8cdf1421b0bfa139fc6c3fa435877db779d3591b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 486.33,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.PhysicalHistorySupport",
+      "exit_code": 1,
+      "duration_sec": 484.26,
+      "output_bytes": 2818528
+    }
+  ]
+}
