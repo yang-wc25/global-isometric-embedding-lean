@@ -110,8 +110,10 @@ theorem first_execution_of_installed_demand
     rw [(prices 0).1,(prices 1).1]
     exact physicalOutputGrade_mono 0
   have low : ‖start.low ag c s‖ < guard := by
-    rw [show start.low ag c s = 0 from PhysicalIterationState.first_low ag c s _ _ _,norm_zero]
-    exact hg
+    rw [show start.low ag c s = 0 from PhysicalIterationState.first_low ag c s _ _ _]
+    have vanish : ‖(0 : ag.JetSpace c s 0 3 (CriticalEmbedding.E (criticalDim n)))‖ = 0 :=
+      (dist_zero_left (0 : ag.JetSpace c s 0 3 (CriticalEmbedding.E (criticalDim n)))).symm.trans (dist_self _)
+    exact vanish.trans_lt hg
   obtain ⟨q,step,move,zero,ratio,residual,placement,after,_⟩ :=
     exists_zero_movement_exit (β:=β) (cap:=cap) smooth (mul_pos s.2 hμ).ne'
       0 start rfl positive fine grow fee charge initial entry low (W:=parts.weights) priced
@@ -134,11 +136,14 @@ theorem first_execution_of_installed_demand
       exact second
     · rw [show fee i = 0 from if_neg eq,NNReal.coe_zero]
       exact (L 0 i).2
+  have zeroPrice (i : Fin 4) : (empty i:ℝ) ≤ (K 0 i:ℝ) := by
+    rw [show empty i = 0 from rfl,NNReal.coe_zero]
+    exact (K 0 i).2
   have separate : PricedQuarticWeights ag c s hs blocks.block g Fstar ((s:ℝ)*μ)
       0 (β 0) start (K 0) (L 0) parts.weights := by
     intro i a z hz
     exact ⟨(priced i a z hz).some.enlarge h.2.le (Real.rpow_nonneg h.2.le _)
-      (by simpa only [empty,NNReal.coe_zero] using (K 0 i).2) (extra i)⟩
+      (zeroPrice i) (extra i)⟩
   have packet : packets 0 start q := ⟨_,aggregate,move⟩
   have record : records 0 start q := ⟨_,separate,move⟩
   have passed := first_advance_passes (A:=ag) (B:=blocks) (hρ:=hg)
