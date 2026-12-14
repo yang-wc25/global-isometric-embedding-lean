@@ -36,11 +36,11 @@ local notation "IY" => 𝓘(ℝ,CriticalEmbedding.E (criticalDim n))
 local notation "Pos" => {x : ℝ // 0 < x}
 local notation "SymTensor" => SymmetricTensorSection (I := IM) (M := M)
 
-private theorem weighted_half_split {w G D B : ℝ} (pos : 0 < w) (gram : 0 ≤ G)
-    (heavy : B < |w*D|) :
-    B/2 < |w*(D-G)| ∨ B/2 < w*G := by
-  have tri := abs_add_le (w*(D-G)) (w*G)
-  rw [show w*(D-G)+w*G = w*D by ring,abs_of_nonneg (mul_nonneg pos.le gram)] at tri
+private theorem weighted_half_split {w G demand B : ℝ} (pos : 0 < w) (gram : 0 ≤ G)
+    (heavy : B < |w*demand|) :
+    B/2 < |w*(demand-G)| ∨ B/2 < w*G := by
+  have tri := abs_add_le (w*(demand-G)) (w*G)
+  rw [show w*(demand-G)+w*G = w*demand by ring,abs_of_nonneg (mul_nonneg pos.le gram)] at tri
   by_cases large : B/2 < w*G
   · exact Or.inr large
   exact Or.inl (by linarith only [heavy,tri,le_of_not_gt large])
@@ -128,7 +128,7 @@ theorem grid_second_forcing_of_taylor_value (ag : BufferedScalarAtlas idx n M)
     second_forcing_split_of_weighted_direction T e y v pos loud⟩
 
 variable [T2Space M] {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
-  {c : idx → X} {s : Pos} {hs : (s:ℝ) ≤ 1}
+  {c : idx → CriticalEmbedding.E n} {s : Pos} {hs : (s:ℝ) ≤ 1}
   {g : Reference.Draft.Metric n M} {Fstar : M → CriticalEmbedding.E (criticalDim n)}
   {μ guard : ℝ} {hg : 0 < guard} {budget : ℕ → ℝ}
   {comparison velocity : ℕ → ℝ≥0}

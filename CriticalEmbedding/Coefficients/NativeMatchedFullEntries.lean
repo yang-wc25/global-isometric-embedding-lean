@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMatchedSheets
 import CriticalEmbedding.Coefficients.MatchedRoomEntryTransport
+import CriticalEmbedding.Coefficients.NativeMatchedFullRead
 
 /-! Calibrate the large entries using the stable full reading and its deck sign. -/
 
@@ -128,6 +129,15 @@ local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» 
 
 local notation "Idx" => MatchedNormalCarriers.Index τ υ φ inclP F
 
+-- Build the ordinary matched preorder while all four spaces and the
+-- room family are abstract. Its relation is still inclusion on both sides.
+private abbrev pairedRoomOrder {U₀ V₀ A₀ B₀ : TopCat.{0}} {L₀ : Type*}
+    (t : U₀ ⟶ U₀) (u : V₀ ⟶ V₀) (j : U₀ ⟶ V₀) (q : A₀ ⟶ B₀)
+    (N₀ : L₀ → MatchedNormalCarriers.Rooms t u j q) :
+    Preorder (MatchedNormalCarriers.Index t u j q N₀) := inferInstance
+
+local notation "pairedOrder" => pairedRoomOrder τ υ φ inclP F
+
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
 
@@ -147,29 +157,10 @@ variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin
 local notation "prim₂" => calibrationLargeClass (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
-private theorem calibrationLargeStable :
-    CostalkFlagProducts.StableRead (X := TopCat.of X₂) (P := TopCat.of remaining)
-    trueGood π₂ cDim prim₂ :=
-  fullEnergyPrimitive_stable (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
-local notation "stable₂" => calibrationLargeStable (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
 local notation "negativeLarge" => fullPrimitive_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
 local notation "ne₂" => large_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
-local notation:max "v₂" i:max => MatchedRoomEntryTransport.roomValue
-    (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
-    υ trueGood π₂ cDim prim₂ largeN ne₂ (i : Idx)
-
-theorem large_read_near (i : Idx) (w : (largeN i).val.1) : ∀ᶠ u in 𝓝 w,v₂ i u=v₂ i w :=
-  CostalkFlagProducts.locally_in_room (X := TopCat.of X₂) (P := TopCat.of remaining)
-    trueGood π₂ cDim prim₂ stable₂
-    (⟨Subtype.val,continuous_subtype_val⟩ : C((largeN i).val.1,X₂))
-    (largeN i).val.2 (ne₂ i) w
 
 local notation "fixedLarge" => large_read_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
@@ -178,22 +169,22 @@ local notation "e₂" => largeNumber (f := f) (lo := lo) (hi := hi) (code := cod
 
 local notation:max "d₂" i:max => SignedSubspaceChains.deck υ (Prod.fst (Subtype.val (largeN (i : Idx)))) (Subtype.property (largeN (i : Idx)))
 
-local notation "oddLarge" => MatchedRoomEntryTransport.deckValue
-  (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
-  υ trueGood π₂ cDim prim₂ largeN ne₂ (fun _ => rfl) negativeLarge
+local notation "oddLarge" => @MatchedRoomEntryTransport.deckValue
+  (TopCat.of X₂) (TopCat.of remaining)
+  υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ (fun _ => rfl) negativeLarge
 
 include S in
 def calibratedLarge (i : Idx) : Operator (d₂ i) cDim (region υ trueGood (largeN i)) :=
-  roomEntry (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
-    υ trueGood π₂ cDim prim₂ largeN ne₂ e₂ fixedLarge oddLarge i
+  @roomEntry (TopCat.of X₂) (TopCat.of remaining)
+    υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ e₂ fixedLarge oddLarge i
 
 local notation "ent₂" => calibratedLarge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
-theorem large_reads : Calibrated (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
-    υ trueGood π₂ cDim prim₂ largeN ne₂ ent₂ := by
-  exact roomEntriesRead (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
-    υ trueGood π₂ cDim prim₂ largeN ne₂ e₂ fixedLarge oddLarge
+theorem large_reads : @Calibrated (TopCat.of X₂) (TopCat.of remaining)
+    υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ ent₂ := by
+  exact @roomEntriesRead (TopCat.of X₂) (TopCat.of remaining)
+    υ trueGood π₂ cDim prim₂ Idx pairedOrder largeN ne₂ e₂ fixedLarge oddLarge
 
 end MatchedEnergyRoom
 

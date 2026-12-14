@@ -45,10 +45,10 @@ theorem physicalTaylorMetricBounds_spec (ag : BufferedScalarAtlas idx n M)
     (fun a ↦ tsupport (ag.cutoff a)) ag.compactCutoff ag.supportCutoff
   exact quote.choose_spec.2.choose_spec.2 i y hy v
 
-private theorem relative_metric_lower {μ A B G R D : ℝ}
+private theorem relative_metric_lower {μ A B G R errValue : ℝ}
     (slope : 0 < μ) (nonneg : 0 ≤ A) (price : 0 < B)
-    (positive : 0 < G) (upper : G ≤ B^2*R) (heavy : A*R < |D/μ^2|) :
-    μ^2*(A/B^2) < |D|/G := by
+    (positive : 0 < G) (upper : G ≤ B^2*R) (heavy : A*R < |errValue/μ^2|) :
+    μ^2*(A/B^2) < |errValue|/G := by
   have paid : A/B^2*G ≤ A*R := calc
     _ ≤ A/B^2*(B^2*R) :=
       mul_le_mul_of_nonneg_left upper (div_nonneg nonneg (sq_nonneg B))

@@ -42,7 +42,7 @@ def activeTaylorPrice : ℝ :=
 theorem one_le_activeTaylorPrice : 1 ≤ ag.activeTaylorPrice :=
   (ag.exists_native_observation_prices 1).choose_spec.choose_spec.2.1
 
-variable [IsManifold IM ∞ M]
+variable [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 
 /-- Both slots of an arbitrary section are pulled back by the same
 derivative. This holds for every active index at the observed point. -/

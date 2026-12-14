@@ -43,21 +43,21 @@ theorem demandValueEntry_controls (ag : BufferedScalarAtlas idx n M) (r : ℕ) (
   let N := Checks.outputGrade (blockExponent (r+1))
   let top := exists_physicalMixedSite_demand_forcingJet_bound (κ:=ℕ ⊕ ℕ)
     ag (Checks.outputGrade (blockExponent r)) N
-  let D := demandValueAllowance ag r ε
+  let allowance := demandValueAllowance ag r ε
   have nonneg : 0 ≤ top.choose := top.choose_spec.1
   have den : 0 < top.choose+1 := by linarith
-  change h ≤ fixedSourceThreshold top.choose (1/8) (D:ℝ) at small
+  change h ≤ fixedSourceThreshold top.choose (1/8) (allowance:ℝ) at small
   refine ⟨small.trans (min_le_left _ _),?_⟩
   have gain := Real.rpow_le_rpow positive.le (small.trans (min_le_right _ _))
     (by norm_num : (0:ℝ) ≤ 1/8)
-  rw [Real.rpow_inv_rpow (div_nonneg D.property.le den.le)
+  rw [Real.rpow_inv_rpow (div_nonneg allowance.property.le den.le)
     (by norm_num : (1/8:ℝ) ≠ 0)] at gain
-  exact gain.trans (div_le_self D.property.le (by linarith))
+  exact gain.trans (div_le_self allowance.property.le (by linarith))
 
-private theorem same_point_moment_paid {h C D q : ℝ}
+private theorem same_point_moment_paid {h C allowance q : ℝ}
     (positive : 0 < h) (half : h ≤ 1/2) (nonneg : 0 ≤ C)
-    (paid : C*h^(1/64:ℝ) ≤ 1) (gain : h^(1/8:ℝ) ≤ D) (grade : 4.88 ≤ q) :
-    C*h^q ≤ (D/2)*h^(9/8:ℝ) := by
+    (paid : C*h^(1/64:ℝ) ≤ 1) (gain : h^(1/8:ℝ) ≤ allowance) (grade : 4.88 ≤ q) :
+    C*h^q ≤ (allowance/2)*h^(9/8:ℝ) := by
   have unit : h ≤ 1 := half.trans (by norm_num)
   have power : h^q ≤ h^(1/64+1+1/8+9/8:ℝ) :=
     Real.rpow_le_rpow_of_exponent_ge positive unit (by linarith only [grade])
@@ -68,7 +68,7 @@ private theorem same_point_moment_paid {h C D q : ℝ}
     _ = ((C*h^(1/64:ℝ))*h)*h^(1/8:ℝ)*h^(9/8:ℝ) := by
       simp only [Real.rpow_add positive,Real.rpow_one]
       ring
-    _ ≤ ((1/2)*D)*h^(9/8:ℝ) := mul_le_mul_of_nonneg_right
+    _ ≤ ((1/2)*allowance)*h^(9/8:ℝ) := mul_le_mul_of_nonneg_right
       (mul_le_mul first gain (Real.rpow_nonneg positive.le _) (by norm_num))
       (Real.rpow_nonneg positive.le _)
     _ = _ := by ring
@@ -129,8 +129,10 @@ theorem PhysicalIterationStandard.same_point_taylor_difference
   have error : ‖chartTensorField (ag.nativeCharts c s i) Din.val z -
       chartTensorField (ag.nativeCharts c s i) pair.2.val z‖ ≤
       transferMomentPrice atlas b * p.amplitude^(b.ε*(b.grade:ℝ)) := by
-    simpa only [pow_zero,mul_one,one_mul,Nat.sub_zero,norm_iteratedFDeriv_zero,
-      chartTensorField_sub,Pi.sub_apply] using (moments 0 (Nat.zero_le _)).1
+    have raw := (moments 0 (Nat.zero_le _)).1
+    simp only [pow_zero,mul_one,one_mul,Nat.sub_zero,norm_iteratedFDeriv_zero,
+      chartTensorField_sub,Pi.sub_apply] at raw
+    exact raw
   have price : transferMomentPrice atlas b ≤ unsmoothedTransferPrice atlas b := by
     have C := (transferMomentPrice_pos atlas b).le
     have R := b.comparisonPrice.property

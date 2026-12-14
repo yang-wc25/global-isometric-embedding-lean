@@ -33,8 +33,8 @@ local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Pos" => {x : ℝ // 0 < x}
 
-variable (ag : BufferedScalarAtlas idx n M) (c : idx → X) (s : Pos)
-  (o : idx → X) (mesh : Pos) (box : Finset (Fin n → ℤ))
+variable (ag : BufferedScalarAtlas idx n M) (c : idx → CriticalEmbedding.E n) (s : Pos)
+  (o : idx → CriticalEmbedding.E n) (mesh : Pos) (box : Finset (Fin n → ℤ))
   (stencil : ∀ j x, x ∈ tsupport (ag.part j) →
     gridCardinalStencil (nativeChart (ag.nativeCharts c s j) (o j) mesh x) ⊆ box)
 
