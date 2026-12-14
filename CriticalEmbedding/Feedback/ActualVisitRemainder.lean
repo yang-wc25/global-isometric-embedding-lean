@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.InstalledGridMean
+import CriticalEmbedding.Feedback.PolynomialNormal
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
 import CriticalEmbedding.Feedback.ActualVisitGram

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.MeanStressExt
 import CriticalEmbedding.Feedback.NormalPriceRows
 import CriticalEmbedding.Feedback.RadialSamplingPrice
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
@@ -9663,25 +9664,6 @@ theorem mean_observer_stress_product (j₀ j₁ : Fibre≃ₗ[ℝ] SymmetricSqua
       j₁.symm (symmetricSquareProduct Model (J u) (J v)) := by
   change j₁.symm (symmetricSquareMapL J (j₀ (j₀.symm _)))=_
   rw [j₀.apply_symm_apply,symmetricSquareMapL_product]
-
-theorem mean_stress_read_ext (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (A B : StrongDual ℝ Fibre)
-    (slots : ∀ u v : Model,A (j.symm (symmetricSquareProduct Model u v)) =
-      B (j.symm (symmetricSquareProduct Model u v))) : A=B := by
-  let a := A.toLinearMap.comp j.symm.toLinearMap
-  let b := B.toLinearMap.comp j.symm.toLinearMap
-  have onTensor : a.comp (symmetricSquareQuotient Model) = b.comp (symmetricSquareQuotient Model) := by
-    apply TensorProduct.ext'
-    intro u v
-    exact slots u v
-  have onSquare : a=b := by
-    apply LinearMap.ext
-    intro z
-    induction z using Submodule.Quotient.induction_on with
-    | _ t => exact congrArg (fun L : (Model ⊗[ℝ] Model) →ₗ[ℝ] ℝ => L t) onTensor
-  ext Q
-  have h := DFunLike.congr_fun onSquare (j Q)
-  change A (j.symm (j Q))=B (j.symm (j Q)) at h
-  simpa only [j.symm_apply_apply] using h
 
 /-- Transporting the full dual demand between the observer and the owner
 commutes with the prescribed material tensor at every point in their
