@@ -144,8 +144,12 @@ theorem recorded_native_reference_drift
   have reg : ContDiffAt ℝ k (p.position ∘ e.symm) z :=
     ((p.smooth.comp_contMDiffOn chart).contDiffOn.contDiffAt (e.open_target.mem_nhds seen)).of_le
       (by simp)
-  rw [same,iteratedFDeriv_add_apply (left.of_le (by simp)) (reg.const_smul μ),add_sub_cancel_left,
-    iteratedFDeriv_const_smul_apply reg,norm_smul,Real.norm_eq_abs,abs_of_pos positive,mul_left_comm _ μ]
+  have sectionReg : ContDiffAt ℝ k (μ • (p.position ∘ e.symm)) z := reg.const_smul μ
+  have scale : ‖μ • iteratedFDeriv ℝ k (p.position ∘ e.symm) z‖ =
+      μ * ‖iteratedFDeriv ℝ k (p.position ∘ e.symm) z‖ := by
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos positive]
+  rw [same,iteratedFDeriv_add_apply (left.of_le (by simp)) sectionReg,add_sub_cancel_left,
+    iteratedFDeriv_const_smul_apply reg,scale,mul_left_comm _ μ]
   exact mul_le_mul_of_nonneg_left
     (recorded_position_chart trace prices smooth nonneg fine i z hz k order) positive.le
 
