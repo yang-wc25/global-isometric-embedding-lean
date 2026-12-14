@@ -207,9 +207,6 @@ private theorem evaluationFullNear (j : JJ) (w : (fullN j).val.1) :
 local notation "ne₂" => evaluationFullNear (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
-local notation "pushAt" => calibrationPush (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "read₁" => small_reads (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
@@ -227,12 +224,12 @@ theorem linked_vertex_read (l : L) (σ : Simplex (TopCat.of (N l).val.1) 0) :
     (read₁ (getM l))
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getF l))
-    (fun u => CostalkFlagProducts.image_value
-      (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet)
-      (Y := TopCat.of X₂) (M := TopCat.of remaining)
-      smallGood π₁ cDim prim₁ trueGood π₂ prim₂
-      φ inclP (fun _ => rfl) pres pushAt (smallN (getM l)).val.2 (N l).val.2 (land₁ l)
-      (Subtype.val u) (ne₁ (getM l) (v₁ l u)) (ne₂ (getF l) (v₂ l u))) σ
+    -- This link lands in its full room, which may exceed the matched target.
+    -- Read the same primitive at the same lifted point in that actual room.
+    (fun u => value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+      (getM l) (N l).val.2 (land₁ l) (v₁ l u) (ne₂ (getF l) (v₂ l u))) σ
 
 def linkedVertex (l : L) : Comparison (entry₁ l) (entry₂ l) := by
   exact SignedNormalChainComparison.of_classes (entry₁ l) (entry₂ l)

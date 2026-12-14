@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMatchedSheets
+import CriticalEmbedding.Coefficients.MatchedRoomEntryTransport
 
 /-! Read a fixed costalk class in every admissible target neighborhood.
 Pull local constancy back through the same isomorphism of rooms to obtain
@@ -168,12 +169,12 @@ local notation "negativeSmall" => smallPrimitive_flip (f := f) (lo := lo) (hi :=
 
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "ne₂" => large_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation:max "v₁" i:max => (fun w : ↥((smallN (i : Idx)).val.1 : Set X₁) => CostalkFlagProducts.value (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet)
-    smallGood π₁ cDim prim₁ (Subtype.val w)
-    (Prod.snd (Subtype.val (smallN (i : Idx)))) (ne₁ i w))
-local notation:max "v₂" i:max => (fun w : ↥((largeN (i : Idx)).val.1 : Set X₂) => CostalkFlagProducts.value (X := TopCat.of X₂) (P := TopCat.of remaining)
-    trueGood π₂ cDim prim₂ (Subtype.val w)
-    (Prod.snd (Subtype.val (largeN (i : Idx)))) (ne₂ i w))
+local notation:max "v₁" i:max => MatchedRoomEntryTransport.roomValue
+    (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
+    τ smallGood π₁ cDim prim₁ smallN ne₁ (i : Idx)
+local notation:max "v₂" i:max => MatchedRoomEntryTransport.roomValue
+    (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
+    υ trueGood π₂ cDim prim₂ largeN ne₂ (i : Idx)
 local notation "inc" => enterSmall τ υ φ inclP F smallGood trueGood pres
 local notation "lifted" => enterLarge τ υ φ inclP F
 local notation "commutes" => enter_commutes τ υ φ inclP F (TopCat.ext fun _ => rfl)
@@ -214,11 +215,13 @@ local notation "fixedLarge" => large_read_near (f := f) (lo := lo) (hi := hi) (c
   hR hf hs metric hn inj η frames P₀ S
 
 theorem small_read_near (i : Idx) (w : (smallN i).val.1) : ∀ᶠ u in 𝓝 w,v₁ i u=v₁ i w :=
-  locallyFromRoomSquare (X := TopCat.of (smallN i).val.1) (Y := TopCat.of (largeN i).val.1)
-    (P := region τ smallGood (smallN i)) (Q := region υ trueGood (largeN i))
-    cDim (inc i) (lifted i) (v₁ i) (v₂ i) (valueAt i)
-    (inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames i cDim) (fixedLarge i) w
+  MatchedRoomEntryTransport.inheritConstancy
+    (X := TopCat.of X₁) (Y := TopCat.of X₂)
+    (P := TopCat.of ↥retainedZeroSet) (Q := TopCat.of remaining)
+    τ υ φ inclP F smallGood trueGood pres π₁ π₂ cDim prim₁ prim₂ ne₁ ne₂ valueAt
+    (fun j => inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames j cDim)
+    fixedLarge i w
 
 local notation "e₁" => smallNumber (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "e₂" => largeNumber (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
@@ -227,12 +230,12 @@ local notation:max "d₂" i:max => SignedSubspaceChains.deck υ (Prod.fst (Subty
 
 local notation "fixedSmall" => small_read_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
-local notation "oddSmall" => (fun (i : Idx) (w : ↥((smallN i).val.1 : Set X₁)) =>
-  negativeAtRoom (G := smallGood) («p» := π₁ (Subtype.val w)) (k := cDim)
-    (negativeSmall (Subtype.val w)) ⟨Prod.snd (Subtype.val (smallN i)),ne₁ i w⟩)
-local notation "oddLarge" => (fun (i : Idx) (w : ↥((largeN i).val.1 : Set X₂)) =>
-  negativeAtRoom (G := trueGood) («p» := π₂ (Subtype.val w)) (k := cDim)
-    (negativeLarge (Subtype.val w)) ⟨Prod.snd (Subtype.val (largeN i)),ne₂ i w⟩)
+local notation "oddSmall" => MatchedRoomEntryTransport.deckValue
+  (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
+  τ smallGood π₁ cDim prim₁ smallN ne₁ (fun _ => rfl) negativeSmall
+local notation "oddLarge" => MatchedRoomEntryTransport.deckValue
+  (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
+  υ trueGood π₂ cDim prim₂ largeN ne₂ (fun _ => rfl) negativeLarge
 
 include S in
 def calibratedSmall (i : Idx) : Operator (d₁ i) cDim (region τ smallGood (smallN i)) :=
@@ -270,12 +273,11 @@ local notation "free₂" => fullFlip_free full μ
 
 def vertex_homotopy (i : Idx) : Comparison (move (c := cDim) (inc i) (ent₁ i))
     (NormalThomCoverCone.pull (c := cDim) (lifted i) (commutes i) (ent₂ i)) := by
-  exact compareRoomEntries (X := TopCat.of (smallN i).val.1) (Y := TopCat.of (largeN i).val.1)
-    (P := region τ smallGood (smallN i)) (Q := region υ trueGood (largeN i))
-    («τ» := d₁ i) («υ» := d₂ i) (k := cDim) (inc i) (lifted i) (commutes i) (ent₁ i) (ent₂ i) (v₁ i) (v₂ i)
-    (vs i) (vl i) (valueAt i)
-    (fun w => Subtype.ext (round₁ w.val))
-    (fun w eq => free₁ w.val (congrArg Subtype.val eq)) (above₂ i)
+  exact MatchedRoomEntryTransport.compareAtRoom
+    (X := TopCat.of X₁) (Y := TopCat.of X₂)
+    (P := TopCat.of ↥retainedZeroSet) (Q := TopCat.of remaining)
+    τ υ φ inclP F smallGood trueGood pres π₁ π₂ cDim prim₁ prim₂ ne₁ ne₂ valueAt
+    (TopCat.ext fun _ => rfl) ent₁ ent₂ vs vl round₁ free₁ above₂ i
 
 end MatchedEnergyRoom
 
