@@ -103,7 +103,17 @@ theorem AgreesAt.parameters (agree : a.AgreesAt b r) :
 theorem AgreesAt.fraction (agree : a.AgreesAt b r) :
     fundedFraction j dual basis ag geometry collar a r =
       fundedFraction j dual basis ag geometry collar b r := by
-  unfold fundedFraction
+  -- Project away the dependent positivity proofs before changing the row.
+  let value (kernel : Fin 3 → MaterialGridKernelCosts) (inverse : Fin 3 → MixedInverseRates)
+      (seed : NativeGridSeedCosts) : ℝ :=
+    let common := commonMaterialSpectralFraction
+      (fun i ↦ (kernel i).spectralFraction j dual basis (inverse i))
+    let radius := min (min 1 (common:ℝ)) ((collar.radius:ℝ)/2)
+    let price := commonMaterialDeterminantPrice seed.determinant
+    min 1 (min (ag.radius/(2*(Real.sqrt (n:ℝ)+1))) (radius/((Real.sqrt (n:ℝ)+1)*(price:ℝ))))
+  apply Subtype.ext
+  change value (a.kernel r) (a.inverse r) (a.seed r) =
+    value (b.kernel r) (b.inverse r) (b.seed r)
   rw [agree.2.2.2.1,agree.2.2.1,agree.2.2.2.2]
 
 theorem AgreesAt.cap (agree : a.AgreesAt b r) :
