@@ -48,7 +48,7 @@ theorem exists_menu_history_plan (loss : ℕ → SamplingLosses Test)
       ∀ i (other : SpatialGridPriceBook), (∀ t ≤ i, other.AgreesAt plan t) →
         receipt i (index i) other := by
   classical
-  obtain ⟨orders,prefix⟩ := exists_history_mode_prefix (q:=q) j dual basis ag geometry collar
+  obtain ⟨orders,choosePrefix⟩ := exists_history_mode_prefix (q:=q) j dual basis ag geometry collar
     loss minimum raw metric
   refine ⟨orders,?_⟩
   intro Tag finite menu required allowed paid receipt
@@ -57,7 +57,7 @@ theorem exists_menu_history_plan (loss : ℕ → SamplingLosses Test)
     have impossible (plan : SpatialGridPriceBook) (all : ∀ i, allowed i plan)
         (funded : ∀ i, paid i plan) : ∃ _i : ℕ, False :=
       False.elim (missing ⟨plan,all,funded⟩)
-    obtain ⟨r,past,_,_,_,forced⟩ := prefix (HistoryMenu.tariff menu) required
+    obtain ⟨r,past,_,_,_,forced⟩ := choosePrefix (HistoryMenu.tariff menu) required
       (fun _ _ ↦ False) impossible
     obtain ⟨k,above⟩ := exists_nat_gt (max (minimum r) (required r (past.quoteHistory r)))
     obtain ⟨_,_,_,_,_,_,_,_,hit⟩ := forced k ((le_max_left _ _).trans above.le)
