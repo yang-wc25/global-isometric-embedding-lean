@@ -2262,7 +2262,7 @@ def nominalUnitChartCore
       (fun i => (a i:Real.Angle))=y.val.2.2.1 ∧ pulseMark y.val.2.1.proj t=y.val.2.2.2 ∧
       ((chart₀ y.val.2.1.proj,a,t),nominalStressCoordinate b c j y.val.2.1)=z₁}
 
-local notation:max "chartShell" g:arg core:arg => nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "chartShell" g:arg core:arg => nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
 /-- The charted shell is the continuous image of the closed incidence
@@ -2348,7 +2348,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
     let c := chart i
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
-    ∀ w∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
+    ∀ w∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
       let x := (extChartAt IM c).symm w.1.1
       let fr := completeObservationMap labels (Nrm x) (frame x)
       let shape := fr.comp (A w.1)
@@ -2409,7 +2409,7 @@ theorem FiniteGaussianChartRooms.nominal_success_on_unit_core
     let c := chart i
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
-    ∀ w∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
+    ∀ w∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
       let x := (extChartAt IM c).symm w.1.1
       let fr := completeObservationMap labels (Nrm x) (frame x)
       let shape := fr.comp (A w.1)
@@ -2464,7 +2464,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     IsCompact B ∧ (∀ w∈B,w.1.1∈(extChartAt IM c).target) ∧
@@ -2531,7 +2531,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     IsCompact B ∧ (∀ w∈B,w.1.1∈(extChartAt IM c).target) ∧
@@ -5205,14 +5205,14 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
     let φ : Angles := fun i => (a i:Real.Angle)
     let mark := (x,φ,pulseMark x t)
     (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) v=0 ↔
-      (originalChartTensorEquiv j hx).symm v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code
+      (originalChartTensorEquiv j hx).symm v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
         materialRad baseField (materialRawDecode parameter) mark := by
   intro φ mark
   let Q := (originalChartTensorEquiv j hx).symm v
   let G := (Hold mark).toLinearMap
   let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
   let old := completePacketOperator labels frame G R
-  have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+  have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
       (materialRawDecode parameter) mark := by
     rw [completePacketOperator_ker]
     exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
@@ -5248,7 +5248,7 @@ theorem nominalUnitChartCore_replace_stress
   let T := (originalChartTensorEquiv j hx).symm
   have frameAt (u : M) (eq : u=x) (fr : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm u)
       (hn : (completeObservationMap labels _ fr).comp (C₀ (chart₀ x,a,t)) v=0) :
-      T v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+      T v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
         (materialRawDecode parameter) (x,fun i => (a i:Real.Angle),pulseMark x t) := by
     subst u
     exact (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
@@ -5284,7 +5284,7 @@ theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ K : Set (Fibre→L[ℝ] CriticalEmbedding.E h),IsCompact K ∧ (∀ C∈K,Surjective C) ∧
       ∀ w∈B,let x := (extChartAt IM c).symm w.1.1
@@ -5375,7 +5375,7 @@ theorem FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) (tolerance : ℝ) (htol : 0<tolerance) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ θ₀>0,∀ w∈B,
       let x := (extChartAt IM c).symm w.1.1
@@ -5445,7 +5445,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_kernel_recovery
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) (tolerance : ℝ) (htol : 0<tolerance) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ θ₀>0,∀ w∈B,
       let x := (extChartAt IM c).symm w.1.1
@@ -6060,7 +6060,7 @@ theorem original_terminal_kernel_recovery_at
           ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
             Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
               (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
-            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
               weight Radii baseField parameter bounded c j g materialCore ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro x hc hx s angle t pt canonical late frame F close v null V unit
@@ -6085,7 +6085,7 @@ theorem original_terminal_kernel_recovery_at
          ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ →
            ∀ v∈F.ker,nominalChartEnergy b c j g (chart₀ x,v)=1 →
            ∃ u∈C₁.ker,nominalChartEnergy b c j g (chart₀ x,u)=1 ∧
-             (pt,u)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+             (pt,u)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
                parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
   rw [(chart₀).left_inv hx] at step
   have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
@@ -6101,7 +6101,7 @@ theorem original_terminal_kernel_recovery_at
     exact (congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ priorStageₜ graphValid
       (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
         (graphValid).weight_abs) x).symm
-  change Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+  change Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
     (materialRawDecode parameter) (x,(fun i => (angle i : Real.Angle)),pulseMark x (nominalPulseRepresentative t)) at ket
   rw [phase,pulse] at ket
   have back : originalChartTensorEquiv j hx Q=u := (originalChartTensorEquiv j hx).apply_symm_apply u
@@ -6149,7 +6149,7 @@ theorem FiniteGaussianChartRooms.original_terminal_kernel_recovery
           ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
             Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
               (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
-            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
               weight Radii baseField parameter bounded c j g (cores i) ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro c A
