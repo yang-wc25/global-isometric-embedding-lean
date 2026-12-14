@@ -444,6 +444,64 @@ theorem nominal_material_property_at
   apply step late frame F
   rwa [same]
 
+/-- First apply the paid recovery estimate in the numerical chart.
+Its base, angle and closed pulse representative are held fixed. -/
+private theorem nominal_recover_closed_row
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
+    (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h : ℕ} (δ₁ tolerance : ℝ)
+    (recovery : NominalUnitKernelRecoveryAt b «D» raw z m ρ sf θ d ds ε δ C code
+      weight Radii baseField spray parameter bounded c j g materialCore h δ₁ tolerance) :
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ (angle : Vel) (t : ℝ),angle∈Metric.closedBall (0:Vel) Real.pi →
+      let pt := (chart₀ x,angle,nominalPulseRepresentative t)
+      let canonical := (chart₀ x,angle,t)
+      ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
+      ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
+      ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
+        ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
+        ∀ v∈F.ker,
+        nominalChartEnergy b c j g (chart₀ x,v)=1 →
+        ∃ u : Fibre,(pt,u)∈chartShell g materialCore ∧ ‖v-u‖<tolerance := by
+  intro x hc hx angle t ha pt canonical late frame F close v null gain
+  have dim := nominalNativeOutputDimension b «D» j x late
+  have dn : finrank ℝ Model=n := by simpa using b.equivFun.finrank_eq
+  have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
+  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber b «D» raw z m ρ sf θ d ds ε δ C code
+    weight Radii baseField spray parameter bounded c j g materialCore inside x hc angle
+    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) hf solved late frame fewer
+  have same : C₀ pt=C₀ canonical := congrArg Prod.fst
+    (nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+      spray parameter bounded c j (chart₀ x) angle t)
+  have step := recovery (pt,anchor) mem
+  change let x' := (chart₀).symm (chart₀ x)
+         ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
+         ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x',
+         let C₁ := (completeObservationMap late (Nrm x') frame).comp (C₀ pt)
+         ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ →
+           ∀ v∈F.ker,nominalChartEnergy b c j g (chart₀ x,v)=1 →
+           ∃ u∈C₁.ker,nominalChartEnergy b c j g (chart₀ x,u)=1 ∧
+             (pt,u)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+               parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
+  rw [(chart₀).left_inv hx] at step
+  have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
+  have found := step late frame F close' v null gain
+  exact Exists.elim found (fun u row => ⟨u,row.2.2⟩)
+
+/-- A single recovered coordinate gives a single original tensor.
+Transfer membership and distance along the same right inverse. -/
+private theorem recover_original_tensor {U W : Type*}
+    (forward : U → W) (back : W → U) (same : ∀ w,forward (back w)=w)
+    (energy kernel : U → Prop) (shell nearRow : W → Prop)
+    (found : ∃ u,shell u ∧ nearRow u)
+    (read : ∀ u,shell u → energy (back u) ∧ kernel (back u)) :
+    ∃ Q,energy Q ∧ kernel Q ∧ shell (forward Q) ∧ nearRow (forward Q) := by
+  obtain ⟨u,hu,nearby⟩ := found
+  have exactRow := read u hu
+  exact ⟨back u,exactRow.1,exactRow.2,(congrArg shell (same u)).mpr hu,
+    (congrArg nearRow (same u)).mpr nearby⟩
+
 /-- Transfer the recovery radius to the original material fiber at the same
 point and pulse. The recovered tensor belongs to the full physical kernel. -/
 theorem nominal_material_kernel_recovery_at
@@ -471,41 +529,23 @@ theorem nominal_material_kernel_recovery_at
               weight Radii baseField parameter bounded c j g materialCore ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro x hc hx angle t ha pt canonical late frame F close v null V unit
-  have dim := nominalNativeOutputDimension b «D» j x late
-  have dn : finrank ℝ Model=n := by simpa using b.equivFun.finrank_eq
-  have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
-  obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber b «D» raw z m ρ sf θ d ds ε δ C code
-    weight Radii baseField spray parameter bounded c j g materialCore inside x hc angle
-    (nominalPulseRepresentative t) ha (nominalPulseRepresentative_mem t) hf solved late frame fewer
-  have same : C₀ pt=C₀ canonical := congrArg Prod.fst
-    (nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-      spray parameter bounded c j (chart₀ x) angle t)
   have gain : nominalChartEnergy b c j g (chart₀ x,v)=1 :=
     (nominalChartEnergy_original b c j g x hx v).trans unit
-  have step := recovery (pt,anchor) mem
-  change let x' := (chart₀).symm (chart₀ x)
-         ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
-         ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x',
-         let C₁ := (completeObservationMap late (Nrm x') frame).comp (C₀ pt)
-         ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ →
-           ∀ v∈F.ker,nominalChartEnergy b c j g (chart₀ x,v)=1 →
-           ∃ u∈C₁.ker,nominalChartEnergy b c j g (chart₀ x,u)=1 ∧
-             (pt,u)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-               parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
-  rw [(chart₀).left_inv hx] at step
-  have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
-  obtain ⟨u,_,_,um,uv⟩ := step late frame F close' v null gain
-  have read {h' l' : ℕ} (order : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l'))
-      (output : CriticalEmbedding.E l' ≃ₗᵢ[ℝ] Nrm x) :=
-    nominalUnitChartCore_unwrapped_rows b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
-      baseField spray parameter bounded c j g materialCore inside x hc angle t ha hf solved u um order output
-  obtain ⟨eu,ku⟩ := read late frame
-  let Q := (originalChartTensorEquiv j hx).symm u
-  have unitQ : stressMetricForm g x Q Q=1 := (nominalChartEnergy_original b c j g x hx u).symm.trans eu
-  have ket := (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
-    baseField spray parameter bounded c j x hx angle t hf solved late frame u).mp ku
-  have back : originalChartTensorEquiv j hx Q=u := (originalChartTensorEquiv j hx).apply_symm_apply u
-  exact ⟨Q,unitQ,ket,back.symm ▸ um,back.symm ▸ uv⟩
+  have found := nominal_recover_closed_row b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
+    baseField spray parameter bounded c j g materialCore inside hf solved δ₁ tolerance recovery
+    x hc hx angle t ha late frame F close v null gain
+  let T := originalChartTensorEquiv j hx
+  refine recover_original_tensor (fun Q : Old x => T Q) (fun u : Fibre => T.symm u)
+    (fun u => T.apply_symm_apply u) (fun Q => stressMetricForm g x Q Q=1)
+    (fun Q => Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
+      (materialRawDecode parameter) (x,(fun i => (angle i : Real.Angle)),pulseMark x t))
+    (fun u => (pt,u)∈chartShell g materialCore) (fun u => ‖v-u‖<tolerance) found ?_
+  intro u um
+  have read := nominalUnitChartCore_unwrapped_rows b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
+    baseField spray parameter bounded c j g materialCore inside x hc angle t ha hf solved u um late frame
+  exact ⟨(nominalChartEnergy_original b c j g x hx u).symm.trans read.1,
+    (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
+      baseField spray parameter bounded c j x hx angle t hf solved late frame u).mp read.2⟩
 
 /-- Recover one physical stress at the actual torus phase without choosing
 a new radius at this material point or width. The same tensor kills the
