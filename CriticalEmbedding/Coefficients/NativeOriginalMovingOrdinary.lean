@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeOriginalQuadraticSpectrum
+import CriticalEmbedding.Coefficients.NativeOrdinarySchurNormal
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurTransport
 import CriticalEmbedding.Coefficients.NativeHeldTensorAgreement
 
@@ -159,14 +160,13 @@ def MaterialKernelPatch.originalMovingOrdinaryAt
 /-- Use the actual material zero-order pencil and its actual angular
 normal. The full angular coordinates, the raw sphere parameter and the
 material point all vary on the resulting neighborhood. -/
-theorem MaterialKernelPatch.original_moving_ordinary_at
+theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (piv : CubicWitnessPivot Cov ℝ) (ξ : Cov) (σ : (MarkCompression c hc imm).ker) (sign : ℝ)
     (gauge : piv.read ξ=1) (R : Submodule ℝ Cov) (inside : R≤piv.read.ker)
-    (square : finrank ℝ (MarkCompression c hc imm).ker=finrank ℝ Cov)
     (onto : Surjective (intrinsicTerminalSchur (CmpForms c) R (MarkCompression c hc imm) ξ))
     (positive : 0<sign*originalSquare (I := IM) (sprayMark ord (μ c.2)).1
       ((MarkCotangent c hc) ξ) ((MarkTensor c hc imm) σ).val) :
@@ -178,7 +178,7 @@ theorem MaterialKernelPatch.original_moving_ordinary_at
   obtain ⟨A,smooth,center,restore,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
   have narrow : Surjective ((rankQNormalBlock (A c ξ)).comp ((A c).comp R.subtypeL)) := by
     rw [center]
-    exact (original_schur_normal_onto_iff (CmpForms c) C₀ square R ξ).mpr onto
+    exact (original_schur_normal_onto_iff_rectangular (CmpForms c) C₀ R ξ).mpr onto
   have exactSign (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (s : S₀) :
       (0<sign*coefficientPair C₀.ker (A p v v) s) ↔
       0<sign*originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)
@@ -212,6 +212,22 @@ theorem MaterialKernelPatch.original_moving_ordinary_at
       finrank ℝ (rightAt (CmpForms c) (MarkCompression c hc imm) w)
     rw [←(restore t.1.1.1 t.1.1.2 hp v).1,←(restore c.1 c.2 hc w).1]
     exact hDim
+
+/-- The original interface for callers with a square pencil. -/
+theorem MaterialKernelPatch.original_moving_ordinary_at
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (piv : CubicWitnessPivot Cov ℝ) (ξ : Cov) (σ : (MarkCompression c hc imm).ker) (sign : ℝ)
+    (gauge : piv.read ξ=1) (R : Submodule ℝ Cov) (inside : R≤piv.read.ker)
+    (square : finrank ℝ (MarkCompression c hc imm).ker=finrank ℝ Cov)
+    (onto : Surjective (intrinsicTerminalSchur (CmpForms c) R (MarkCompression c hc imm) ξ))
+    (positive : 0<sign*originalSquare (I := IM) (sprayMark ord (μ c.2)).1
+      ((MarkCotangent c hc) ξ) ((MarkTensor c hc imm) σ).val) :
+    P.originalMovingOrdinaryAt b c hc imm piv ξ σ sign := by
+  exact P.original_moving_ordinary_at_of_schur b width spray c hc imm hf hflag hsite
+    piv ξ σ sign gauge R inside onto positive
 
 local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 
@@ -300,14 +316,12 @@ theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning
     exact id
   refine ⟨gauge,U,opened,origin,acc,dim,(fun x hx' => native_pos _ (signs x hx')),single,mixed,
     ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,?_⟩
-  have square := (AtStress w hx).finrank_eq.symm.trans
-    (RegularSignedGroupFamily.square_at_group (W := Forms b P (MarkAt q a)) (C := C₀) F j)
   intro α hα
   apply (bought α hα).map
   intro y paid
   obtain ⟨planeMem,normalized,positive,rank,right,polar,left,regular⟩ := paid.2
-  exact ⟨paid,P.original_moving_ordinary_at b width spray w.1 hx imm hf hflag hsite pivot
-    (L.u j w+(ψ y:Cov)) σ sign normalized Tang inf_le_right square regular (native_pos _ positive)⟩
+  exact ⟨paid,P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
+    (L.u j w+(ψ y:Cov)) σ sign normalized Tang inf_le_right regular (native_pos _ positive)⟩
 
 end Program
 end MaterialPatchProofs
@@ -350,6 +364,7 @@ theorem OriginalGaussianUnitAt.moving_ordinary_quadratic_reserve (y : At)
 end PhysicalMarks
 
 #print axioms MaterialKernelPatch.ordinary_native_stress_eq_intrinsic
+#print axioms MaterialKernelPatch.original_moving_ordinary_at_of_schur
 #print axioms MaterialKernelPatch.original_moving_ordinary_at
 #print axioms MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning_group
 #print axioms OriginalGaussianUnitAt.moving_ordinary_quadratic_reserve

@@ -148,13 +148,12 @@ def MaterialKernelPatch.originalMovingRows
 /-- Both original null equations and all three functions are preserved
 along the reference angular curve. The nearby material operator is
 supplied by the physical spray. -/
-theorem MaterialKernelPatch.original_moving_rows_of_reference
+theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (K : Submodule ℝ Cov) (u : Cov)
     (time : T) (ψ : T → K) (r : T → Fin 2 → Cov) (l : T → Fin 2 → LeftSpace c hc imm)
-    (square : finrank ℝ (MarkCmp c hc imm).ker=finrank ℝ Cov)
     (onto : Surjective (intrinsicTerminalSchur (MarkForms c) K (MarkCmp c hc imm) (u+(ψ time:Cov))))
     (ref : ∀ᶠ t in 𝓝 time,
       let ξ := u+(ψ t:Cov)
@@ -170,7 +169,7 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference
   obtain ⟨A,sA,center,read,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
   have normal : Surjective ((rankQNormalBlock (A c (ξ time))).comp ((A c).comp K.subtypeL)) := by
     rw [center]
-    exact (original_schur_normal_onto_iff (MarkForms c) C₀ square K (ξ time)).mpr onto
+    exact (original_schur_normal_onto_iff_rectangular (MarkForms c) C₀ K (ξ time)).mpr onto
   have eval (p : ChartParam) (h : p∈P.rawSource) (χ v : Cov) (z : LeftSpace c hc imm) :
       ⟪z,A p χ v⟫_ℝ = packetPolarRow (n := n) (M := M) (sprayMark ord (μ p.2)).1
         ((MarkCot p h) χ) ((MarkCot p h) v)
@@ -189,6 +188,26 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference
       ((MarkTensor p h imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 h imm (riesz.symm z))).val)
     (fun p h χ => (read p.1 p.2 h χ).1) eval ?_
   simpa only [P.varyingStressEquiv_self] using ref
+
+/-- The original interface for callers with a square pencil. -/
+theorem MaterialKernelPatch.original_moving_rows_of_reference
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (K : Submodule ℝ Cov) (u : Cov)
+    (time : T) (ψ : T → K) (r : T → Fin 2 → Cov) (l : T → Fin 2 → LeftSpace c hc imm)
+    (square : finrank ℝ (MarkCmp c hc imm).ker=finrank ℝ Cov)
+    (onto : Surjective (intrinsicTerminalSchur (MarkForms c) K (MarkCmp c hc imm) (u+(ψ time:Cov))))
+    (ref : ∀ᶠ t in 𝓝 time,
+      let ξ := u+(ψ t:Cov)
+      let right := (rightAt (MarkForms c) (MarkCmp c hc imm) ξ).map (MarkCot c hc).toLinearMap
+      let Q := fun i => (MarkTensor c hc imm) ((MarkRiesz c hc imm).symm (l t i))
+      ContDiffAt ℝ ∞ ψ t ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) t) ∧
+        (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) t) ∧ (∀ i,(MarkCot c hc) (r t i)∈right) ∧
+        ∀ i η,packetPolarRow (n := n) (M := M) (sprayMark ord (μ c.2)).1 ((MarkCot c hc) ξ) η (Q i).val=0) :
+    P.originalMovingRows b c hc imm time (fun t => u+(ψ t:Cov)) r l := by
+  exact P.original_moving_rows_of_reference_of_schur b width spray c hc imm hf hflag hsite
+    K u time ψ r l onto ref
 
 local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 
@@ -260,12 +279,10 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
   intro y small field
   have loc : Metric.ball ((0,0):ℝ×ℝ) rad∈𝓝 y :=
     Metric.isOpen_ball.mem_nhds (Metric.ball_subset_ball (min_le_right α rad) small)
-  have square := (AtStress w hx).finrank_eq.symm.trans
-    (RegularSignedGroupFamily.square_at_group (W := Forms b P (MarkAt q a)) (C := C₀) F j)
   obtain ⟨angular,physical⟩ := field.1
   obtain ⟨_,_,_,_,_,_,_,regular⟩ := physical
   refine ⟨angular.1,angular.2,field.2,
-    P.original_moving_rows_of_reference b width spray w.1 hx imm hf hflag hsite Tang u y ψ r l square regular ?_⟩
+    P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y ψ r l regular ?_⟩
   filter_upwards [show ∀ᶠ t in 𝓝 y,t∈Metric.ball ((0,0):ℝ×ℝ) rad from loc] with t ht
   obtain ⟨sψ,sr,sl,hr,hl⟩ := rows.2 t ht
   refine ⟨sψ,sr,sl,hr,?_⟩
@@ -279,6 +296,7 @@ end Program
 
 end MaterialPatchProofs
 
+#print axioms MaterialKernelPatch.original_moving_rows_of_reference_of_schur
 #print axioms MaterialKernelPatch.original_moving_rows_of_reference
 #print axioms MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_group
 
