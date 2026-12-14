@@ -69,6 +69,40 @@ local notation:max "pricesₛ" K:arg => (NativeGridSeedCosts.physicalAtlasPrices
 local notation:max "bookₛ" K:arg => (prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=«ι») (q:=q) (M:=M) j β basis m depthₛ ratesₛ (pricesₛ K) cutsₛ)
 local notation:max "parₛ" K:arg => (pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) j β basis atlas win r m raw K)
 
+/-- Perform the finite index calculation before instantiating any atlas
+coefficient or inverse. In particular the unused future columns never
+need to be unfolded. -/
+private theorem history_prior_rates
+    (N : Fin 3 → ℕ) (T : Fin 3 → ℝ≥0) (mask : Fin 3 → ForcingSeedRate)
+    (start count : ForcingSeedRate) (cuts word mean : Fin 2 → ForcingSeedRate)
+    (chart : Fin 2 → ℝ≥0) (t : Fin 2) (extra : ℝ≥0) :
+    let after := fun i => if i = t then
+      (⟨(mean i).coefficient+extra,(mean i).loss⟩ : ForcingSeedRate) else mean i
+    let book := quarticSuccessiveSeedRates j N T mask start count cuts word
+    (∀ a, a < t.succ → (book after chart).2 a = (book mean chart).2 a) ∧
+      (book after chart).1 t.castSucc = (book mean chart).1 t.castSucc := by
+  intro after book
+  constructor
+  · intro a ha
+    fin_cases t <;> fin_cases a <;> first | (exfalso; revert ha; decide) | rfl
+  · fin_cases t <;> rfl
+
+theorem history_fine_return_prior (t : Fin 2) (extra : ℝ≥0) :
+    let raised := historyFineReturnBook cost t extra
+    (∀ a, a < t.succ → (bookₛ raised).2 a = (bookₛ cost).2 a) ∧
+      (bookₛ raised).1 t.castSucc = (bookₛ cost).1 t.castSucc := by
+  intro raised
+  let quote := pricesₛ cost
+  let word := fun i : Fin 2 =>
+    (prepaidGridReturn (κ:=ℕ⊕ℕ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis (ratesₛ i.castSucc) (quarticFeedbackBase m depthₛ i.castSucc)
+      depthₛ (quote.det i.castSucc)).2
+  exact history_prior_rates j (quarticFeedbackSourceOrder m depthₛ) (fun _ => 1)
+    quote.mask quote.primary quote.primaryCount (fun _ => ForcingSeedRate.fixed cutsₛ)
+    word cost.mean quote.chart t extra
+
+#print axioms history_fine_return_prior
+
 theorem history_fine_return_book (t : Fin 2) (count rate : ForcingSeedRate) :
     let quote := pricesₛ cost
     let word := (prepaidGridReturn (κ:=ℕ⊕ℕ) («ι»:=«ι») (q:=q) (M:=M)
@@ -84,10 +118,8 @@ theorem history_fine_return_book (t : Fin 2) (count rate : ForcingSeedRate) :
     ((count.times rate).loss ≤ max (cost.mean t).loss many.loss →
       (bookₛ raised).2 t.succ = fee) := by
   intro quote word pair many combined fee raised
-  have past (a : Fin 3) (ha : a < t.succ) : (bookₛ raised).2 a = (bookₛ cost).2 a := by
-    fin_cases t <;> fin_cases a <;> first | rfl | (exfalso; revert ha; decide)
-  have current : (bookₛ raised).1 t.castSucc = (bookₛ cost).1 t.castSucc := by
-    fin_cases t <;> rfl
+  obtain ⟨past,current⟩ := history_fine_return_prior (q:=q) j β basis atlas win r m raw cost
+    t (quote.chart t * (count.times rate).coefficient)
   refine ⟨?_,past,current,?_⟩
   · apply Coefficients.FlagStarRows.SmallPaths.original_native_grid_parameters_of_losses
       (Key₁:=ℕ⊕ℕ) (Atlas₁:=«ι») (codim₁:=q) (Manifold₁:=M) j β basis r m
