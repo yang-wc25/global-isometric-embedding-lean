@@ -41,6 +41,33 @@ private abbrev liveTransportMapTopology (A B : Type*) [NormedAddCommGroup A] [No
 
 attribute [local instance 2300] liveTransportMapOpNorm liveTransportMapTopology
 
+private abbrev liveTransportDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2450] liveTransportDualSeminorm
+
+private abbrev liveTransportFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev liveTransportFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2450] liveTransportFormNorm liveTransportFormSeminorm
+
+private abbrev liveTransportFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2450] liveTransportFormSpace
+
+private abbrev liveTransportReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2450] liveTransportReaderNorm
 
 variable {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S]
@@ -85,9 +112,10 @@ theorem exists_physical_transport_projection (j : S ≃ₗ[ℝ] SymmetricSquare 
   let R := (2:ℝ)^J*G₀*slowInverseMajorant cG⁻¹ ((2:ℝ)^J*G₀^2) J
   have hr : 0 ≤ R := mul_nonneg (mul_nonneg (by positivity) hg)
     (slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
+  have stressNonneg : 0 ≤ ‖integerFeedbackStressRead j‖ := norm_nonneg _
   let cost := ‖integerFeedbackStressRead j‖*((2:ℝ)^J*R*G₀)
   have front : 0 ≤ (2:ℝ)^J*R := mul_nonneg (by positivity) hr
-  refine ⟨cost,mul_nonneg (norm_nonneg _) (mul_nonneg front hg),max v p,
+  refine ⟨cost,mul_nonneg stressNonneg (mul_nonneg front hg),max v p,
     hv.trans (le_max_left _ _),?_⟩
   intro b t fit unit Ω Z op inside μ F₀ E₀ G frame strength geo row P
   have paid : ForcingJet J t Ω Z P v := by
@@ -126,7 +154,7 @@ theorem exists_physical_transport_projection (j : S ≃ₗ[ℝ] SymmetricSquare 
   · intro a
     exact (geo.harmonic_connection (b:=b) (w:=t) op inside hc hg fit a).increase
       (mul_le_mul_of_nonneg_right
-        (transport_divided_connection (norm_nonneg (integerFeedbackStressRead j))
+        (transport_divided_connection stressNonneg
           front hg t.property fit) (norm_nonneg _))
 
 #print axioms exists_physical_transport_projection
