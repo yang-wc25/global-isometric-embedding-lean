@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.GaussianFreezing
+import CriticalEmbedding.Feedback.AngularFreezing
 import CriticalEmbedding.Feedback.CombinedReturn
 
 noncomputable section
@@ -1014,25 +1014,6 @@ theorem ReachedGaussianPartition.registered_union_count
 end RegisteredMeasuredColumns
 
 section RegisteredLiveColumns
-
-/-- The order used in the lattice estimate at a truncation of positive
-length is already included in the purchased mixed derivative rows. -/
-theorem registered_freezing_order (n q J trunc material : ℕ) (positive : 0 < trunc)
-    (paid : registeredIntegralDepth n q J trunc + 1 ≤ material) :
-    J+(J+q+1)+n+2 ≤ material := by
-  have base : ∀ k, J+1 ≤ registeredIntegralDepth n q J k := by
-    intro k
-    induction k with
-    | zero => simp only [registeredIntegralDepth]; omega
-    | succ k ih => simp only [registeredIntegralDepth]; omega
-  cases trunc with
-  | zero => omega
-  | succ t =>
-    have h := base t
-    simp only [registeredIntegralDepth] at paid
-    omega
-
-#print axioms registered_freezing_order
 
 section OwnerFreezing
 open CriticalEmbedding.Feedback Metric
