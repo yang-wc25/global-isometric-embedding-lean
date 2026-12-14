@@ -1,4 +1,4 @@
-import CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 /-! Composition with the spatial scale computed from actual pointwise derivatives. -/
 
