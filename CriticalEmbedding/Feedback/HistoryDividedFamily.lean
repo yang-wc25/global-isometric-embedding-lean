@@ -145,9 +145,6 @@ theorem history_divided_series (target : N.domain → StrongDual ℝ S) (C : ℝ
         funext z
         rw [constructedMeanGrade_higher A₀,constructedMeanGrade_higher A]
         congr 1
-        refine Finset.sum_congr rfl ?_
-        intro j _
-        rw [ih (p+1-(j.val+1)) (by omega)]
     refine Prod.ext first ?_
     rw [constructedMeanGrade_intensity A₀,constructedMeanGrade_intensity A,first] <;> rfl
 
@@ -194,14 +191,14 @@ theorem history_divided_source (a : I) (x : X) :
     ((G₀).mother pol₀ a).centerJacobian x = (G.mother pol a).centerJacobian x ∧
     ((G₀).mother pol₀ a).realPosition = (G.mother pol a).realPosition ∧
     ((G₀).mother pol₀ a).imagPosition = (G.mother pol a).imagPosition := by
-  rw [history_divided_mother]
+  rw [history_divided_mother N A G pol]
   exact ⟨congrFun (history_divided_law N A (G.mother pol a)).1 x,rfl,rfl,rfl⟩
 
 theorem history_divided_table : ((G₀).table pol₀).operator = (G.table pol).operator := by
   apply history_divided_operator N A
   intro z b j
   change ((G₀).mother pol₀ ((G.labels z).symm ⟨b,j⟩)).atNativeCenter z.val = _
-  rw [history_divided_mother] <;> rfl
+  rw [history_divided_mother N A G pol] <;> rfl
 
 #print axioms historyDividedFamily
 #print axioms history_divided_energy
@@ -242,7 +239,7 @@ theorem history_divided_weight (d : Pos) :
   refine ⟨intensity,?_⟩
   intro a
   funext x θ
-  simp only [SpatialGaussianFamily.historyWeight,history_divided_mother,intensity,
+  simp only [SpatialGaussianFamily.historyWeight,history_divided_mother N A G pol a,intensity,
     (history_divided_law N A (G.mother pol a)).2] <;> rfl
 
 theorem history_divided_mean (d : Pos) :
@@ -253,7 +250,7 @@ theorem history_divided_mean (d : Pos) :
   intro a _
   have law := (history_divided_law N A (G.mother pol a)).1
   have weight := (history_divided_weight N A G pol T C degree d).2 a
-  simp only [weight,history_divided_mother,law] <;> rfl
+  simp only [weight,history_divided_mother N A G pol a,law] <;> rfl
 
 #print axioms history_divided_grade
 #print axioms history_divided_difference
