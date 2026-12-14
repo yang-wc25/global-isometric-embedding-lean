@@ -38,7 +38,7 @@ variable (ag : BufferedScalarAtlas idx n M) (c : idx → CriticalEmbedding.E n) 
   (stencil : ∀ j x, x ∈ tsupport (ag.part j) →
     gridCardinalStencil (nativeChart (ag.nativeCharts c s j) (o j) mesh x) ⊆ box)
 
-local notation "Cells" => (Finset.univ ×ˢ box : Finset (idx × (Fin n → ℤ)))
+local notation "Cells" => (Finset.product (Finset.univ : Finset idx) box)
 local notation "gridCount" => (Fintype.card idx * 2^n : ℕ)
 
 /-- A positive maximum among all cells, with a bound using only the
