@@ -1,11 +1,13 @@
 import CriticalEmbedding.Coefficients.NativePolarOperatorPrice
-import CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients
+import CriticalEmbedding.Coefficients.NativeAmbientReaderRooms
 
 /-! The reached-row specialization is the first use of the buffered Gaussian readers. -/
 
 noncomputable section
-set_option maxHeartbeats 3600000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 4200000
+set_option backward.isDefEq.respectTransparency true
+set_option synthInstance.maxHeartbeats 360000
+set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 
@@ -286,12 +288,12 @@ theorem FiniteGaussianReaderRooms.reached_pair
       (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄ materialRad baseField μ)
       (a₀ : ChartSpace) (ha₀ : (old,a₀)∈P.rawSource),
     let m₀ := (a₀,(P.rawRead (old,a₀)).2)
-    let cmp := P.cubicCompression b old m₀ (P.within_support (materialRawDecode old,a₀) ha₀) imm
+    let cmp := P.cubicCompression b old m₀ (P.within_support (materialRawDecode (n := n) old,a₀) ha₀) imm
     ∃ (onto : Surjective cmp) (τ₀ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
       finrank ℝ plane=n/9 ∧
-      ∃ (F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b m₀)) cmp onto τ₀ sign plane
-          (Submodule.span ℝ (Set.range (P.cubicBeta m₀))) (originalMaterialPivot pivot) (P.cubicBeta m₀) (P.cubicMask m₀) n)
-        (L : P.RawSignedProgram b old a₀ ha₀ imm F) (i : Fin (n/(17*96))) (v : Fin 96 → ℝ)
+      ∃ (F : RegularSignedGroupFamily (X := CriticalEmbedding.E n →L[ℝ] ℝ) (E := Fin (n-1) → ℝ) (J := Fin (4*n)) (materialCubicHeld (P.cubicOperator b m₀)) cmp onto τ₀ sign plane
+          (Submodule.span ℝ (Set.range (P.cubicBeta m₀))) (originalMaterialPivot (X := Cov) pivot) (P.cubicBeta m₀) (P.cubicMask m₀) n)
+        (L : P.RawSignedProgram b old a₀ ha₀ imm (onto := onto) (τ := τ₀) (sign := sign) (plane := plane) (pivot := originalMaterialPivot (X := Cov) pivot) F) (i : Fin (n/(17*96))) (v : Fin 96 → ℝ)
         (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp.ker))
         (low high : ℝ) (w : P.rawSource × CubicKernelCoordinates cmp.ker),
         κ≤low ∧ high≤jets ∧ IsCompact K ∧ K⊆L.region ∧ L.gaussianCoreReadings g i v K low ∧
@@ -304,21 +306,55 @@ theorem FiniteGaussianReaderRooms.reached_pair
             (L.u i z₁) (L.right i z₁ l)
           paidAt j b c center s y hy e (total*(price*((s:ℝ)+(s:ℝ)/(rp:ℝ))+(s:ℝ)*framePrice*valPrice)) := by
   classical
-  obtain ⟨count,O,paid,cover⟩ := menu
+  let count := menu.choose
+  let O := menu.choose_spec.choose
+  have paid := menu.choose_spec.choose_spec.1
+  have cover := menu.choose_spec.choose_spec.2
   have «near» : Y₀.val.1∈Metric.closedBall parameter r := by
     rw [rawEq,Metric.mem_closedBall,dist_self]
     exact hr
-  obtain ⟨k,hk⟩ := cover Y₀ unit «near»
-  obtain ⟨_,low,high,cost,hlow,hhigh,hcost,room⟩ := paid k
-  obtain ⟨μ,P,a₀,ha₀,onto,τ₀,plane,pivot,dim,F,L,i,v,K,compact,sub,core,jet,bound,hit⟩ := room
-  obtain ⟨w,hw,eq⟩ := hit Y₀ hk
-  refine ⟨μ,P,a₀,ha₀,onto,τ₀,plane,pivot,dim,F,L,i,v,K,low,high,w,
-    hlow,hhigh,compact,sub,core,jet,hw,eq,?_⟩
+  let k := (cover Y₀ unit «near»).choose
+  have hk := (cover Y₀ unit «near»).choose_spec
+  let low := (paid k).2.choose
+  let high := (paid k).2.choose_spec.choose
+  let cost := (paid k).2.choose_spec.choose_spec.choose
+  have hlow := (paid k).2.choose_spec.choose_spec.choose_spec.1
+  have hhigh := (paid k).2.choose_spec.choose_spec.choose_spec.2.1
+  have hcost := (paid k).2.choose_spec.choose_spec.choose_spec.2.2.1
+  have room := (paid k).2.choose_spec.choose_spec.choose_spec.2.2.2
+  refine Exists.elim room (fun μ remaining0 => ?_)
+  refine Exists.elim remaining0 (fun P remaining1 => ?_)
+  refine Exists.elim remaining1 (fun a₀ remaining2 => ?_)
+  refine Exists.elim remaining2 (fun ha₀ remaining3 => ?_)
+  refine Exists.elim remaining3 (fun onto remaining4 => ?_)
+  refine Exists.elim remaining4 (fun τ₀ remaining5 => ?_)
+  refine Exists.elim remaining5 (fun plane remaining6 => ?_)
+  refine Exists.elim remaining6 (fun pivot remaining7 => ?_)
+  have dim := remaining7.1
+  refine Exists.elim remaining7.2 (fun F remaining9 => ?_)
+  refine Exists.elim remaining9 (fun L remaining10 => ?_)
+  refine Exists.elim remaining10 (fun i remaining11 => ?_)
+  refine Exists.elim remaining11 (fun v remaining12 => ?_)
+  refine Exists.elim remaining12 (fun K remaining13 => ?_)
+  have compact := remaining13.1
+  have sub := remaining13.2.1
+  have core := remaining13.2.2.1
+  have jet := remaining13.2.2.2.1
+  have bound := remaining13.2.2.2.2.1
+  have hit := remaining13.2.2.2.2.2
+  refine Exists.elim (hit Y₀ hk) (fun w witness => ?_)
+  have hw := witness.1
+  have eq := witness.2
+  refine ⟨μ,P,a₀,ha₀,?_⟩
+  refine ⟨onto,τ₀,plane,pivot,dim,?_⟩
+  refine ⟨F,L,i,v,K,?_⟩
+  refine ⟨low,high,w,hlow,hhigh,compact,sub,core,jet,hw,eq,?_⟩
   have indexEq : w.1.val.1=parameter := (congrArg (fun z : MovingMark => z.val.1) eq).trans rawEq
   have place : sprayMark ord₄ (μ w.1.val.2)=(Y₀.val.2.1.proj,Y₀.val.2.2) :=
     congrArg (fun z : MovingMark => (z.val.2.1.proj,z.val.2.2)) eq
   have inCore : ((parameter,w.1.val.2),w.2)∈K := by rw [←indexEq]; exact hw
-  obtain ⟨hp,estimate⟩ := bound _ inCore
+  let hp := (bound _ inCore).choose
+  have estimate := (bound _ inCore).choose_spec
   have common : L.originalReaderBoundAt ((parameter,w.1.val.2),w.2) i total := by
     refine ⟨hp,?_⟩
     intro l t j names frame e J actual
