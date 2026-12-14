@@ -1847,6 +1847,51 @@ theorem nominalPacket_compact_jets (order : ℕ)
   have mem : w∈B i := ⟨⟨x,hx,rfl⟩,ha,ht⟩
   exact ⟨(hA i k hk w mem).trans (le_max_left _ _),(hP i k hk w mem).trans (le_max_right _ _)⟩
 
+/-- The complete observation is a Euclidean concatenation of the paid
+coordinates and the projected weak coordinates. The input product uses
+the maximum norm, so the bound is independent of the ordering and dimensions. -/
+theorem completeObservationMap_norm_le_sqrt_two {N m h r : ℕ}
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    ‖completeObservationMap names W b‖ ≤ Real.sqrt 2 := by
+  classical
+  refine (completeObservationMap names W b).opNorm_le_bound (Real.sqrt_nonneg 2) ?_
+  intro z
+  let y := completeObservationMap names W b z
+  let u := b.symm (W.orthogonalProjectionOnto z.2)
+  let paid := (EuclideanSpace.equiv (Fin (m+1)) ℝ).toLinearEquiv.toLinearMap.comp
+    (LinearMap.fst ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N))
+  let weak₀ := W.orthogonalProjectionOnto.toLinearMap.comp
+    (LinearMap.snd ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N))
+  have read (i : Fin h) : y i = packetStratumRows names b paid weak₀ z i := rfl
+  have pay (i : Fin m) : y (names.symm (.inl i)) = z.1 i.castSucc := by
+    simp only [read,packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply,
+      LinearMap.comp_apply,LinearMap.proj_apply] <;> rfl
+  have last (j : Unit) : y (names.symm (.inr (.inl j))) = z.1 (Fin.last m) := by
+    simp only [read,packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply,
+      LinearMap.comp_apply,LinearMap.proj_apply] <;> rfl
+  have weak (i : Fin r) : y (names.symm (.inr (.inr i))) = u i := by
+    simp only [read,packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply]
+    have H := b.inner_map_map ((EuclideanSpace.basisFun (Fin r) ℝ) i) (b.symm (weak₀ z))
+    rw [b.apply_symm_apply,EuclideanSpace.basisFun_inner] at H
+    exact H
+  have split : ‖y‖^2 = ‖z.1‖^2 + ‖u‖^2 := by
+    rw [EuclideanSpace.real_norm_sq_eq y, ← names.symm.sum_comp (fun i => (y i)^2),
+      Fintype.sum_sum_type,Fintype.sum_sum_type,
+      EuclideanSpace.real_norm_sq_eq z.1,Fin.sum_univ_castSucc (fun i : Fin (m+1) => (z.1 i)^2),
+      EuclideanSpace.real_norm_sq_eq u]
+    simp only [Fintype.sum_unique,pay,last,weak,add_assoc]
+  have hu : ‖u‖ ≤ ‖z‖ := by
+    calc
+      _ = ‖W.orthogonalProjectionOnto z.2‖ := b.symm.norm_map _
+      _ ≤ ‖z.2‖ := W.norm_orthogonalProjectionOnto_apply_le _
+      _ ≤ ‖z‖ := norm_snd_le z
+  change ‖y‖ ≤ Real.sqrt 2 * ‖z‖
+  apply (sq_le_sq₀ (norm_nonneg y) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg z))).mp
+  rw [split,mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),two_mul]
+  exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) (norm_fst_le z) 2)
+    (pow_le_pow_left₀ (norm_nonneg _) hu 2)
+
 /-- The same jets read in any orthonormal normal coordinates and in any actual
 row ordering. The output map is frozen at the tested point. -/
 theorem nominalPacket_frozen_output_jets (order : ℕ)
@@ -1872,15 +1917,14 @@ theorem nominalPacket_frozen_output_jets (order : ℕ)
   intro A P
   obtain ⟨p,hp,all⟩ := nominalPacket_compact_jets b «D» raw z m ρ sf θ d ds ε δ C code weight
     Radii baseField spray parameter bounded j order chart K compact inside smooth hf hd hsf hds solved
-  let cap := completePacketOutputBound «D».beforePulse ((2*n-1)-n)
-  have pos : 0<cap := completePacketOutputBound_pos _ _
+  let cap := Real.sqrt 2
+  have pos : 0<cap := Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2)
   refine ⟨cap*p,mul_pos pos hp,?_⟩
   intro i x hx a ha t ht k hk w h names frame dirs u Q carrier cost
   have price := all i x hx a ha t ht k hk
   let factor := ∏ l,‖dirs l‖
   have nn : 0≤factor := Finset.prod_nonneg (fun _ _ => norm_nonneg _)
-  have row : ‖carrier‖≤cap := (completeObservationMap_norm_le names (Nrm x) frame).trans_eq
-    (completeObservationBound_eq_output names)
+  have row : ‖carrier‖≤cap := completeObservationMap_norm_le_sqrt_two names (Nrm x) frame
   let Aval := (iteratedFDeriv ℝ k (A i) w) dirs
   let Pval := (iteratedFDeriv ℝ k (P i) w) dirs
   have hA : ‖Aval‖≤p*factor := ((iteratedFDeriv ℝ k (A i) w).le_opNorm dirs).trans
@@ -2727,8 +2771,8 @@ theorem nominalPacket_complete_first_price
   intro A P
   obtain ⟨price,pos₁,all⟩ := nominalPacket_compact_jets b «D» raw z m ρ sf θ d ds ε δ C code weight
     Radii baseField spray parameter bounded j 0 chart K compact inside smooth hf hd hsf hds solved
-  let cap := completePacketOutputBound «D».beforePulse ((2*n-1)-n)
-  have pos₂ : 0<cap := completePacketOutputBound_pos _ _
+  let cap := Real.sqrt 2
+  have pos₂ : 0<cap := Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2)
   refine ⟨cap*price,mul_pos pos₂ pos₁,?_⟩
   intro s i x hx t w h names frame carrier
   let a := centeredMaterialAngle Φ (s:ℝ) x
@@ -2746,8 +2790,7 @@ theorem nominalPacket_complete_first_price
   change A i w₀=A i w at val
   change P i w₀=P i w at jet
   rw [val,jet] at base
-  have fc : ‖carrier‖≤cap := (completeObservationMap_norm_le names (Nrm x) frame).trans_eq
-    (completeObservationBound_eq_output names)
+  have fc : ‖carrier‖≤cap := completeObservationMap_norm_le_sqrt_two names (Nrm x) frame
   let post := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h)) carrier
   have pc : ‖post‖≤‖carrier‖ := post.opNorm_le_bound (norm_nonneg _) (fun T => carrier.opNorm_comp_le T)
   exact ⟨(carrier.opNorm_comp_le _).trans (mul_le_mul fc base.1 (norm_nonneg _) pos₂.le),
@@ -7321,6 +7364,7 @@ end ElectedNamedTranspose
 #print axioms OriginalPolarSeeds.installed_signed_targets
 #print axioms nominalPacket_smooth
 #print axioms nominalPacket_compact_jets
+#print axioms completeObservationMap_norm_le_sqrt_two
 #print axioms nominalPacket_frozen_output_jets
 #print axioms nominalPacket_pulse_jet_eq
 #print axioms nominalPacket_unrestricted_pulse_jets
