@@ -1,0 +1,375 @@
+import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
+import CriticalEmbedding.Coefficients.NativeSignedGroupFloors
+import CriticalEmbedding.Coefficients.NativeGaussianJointPacket
+
+/-! Quantitative frame bounds in the prescribed stress metric and the original reference-normal space. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper
+open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
+open scoped AtlasParameterInstances
+
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+/- The frame used by the moving mark and the elected frame may have
+different codomains. Compare them in the original tensor space. -/
+private theorem normPolarExt {H V X : Type*}
+    [AddCommGroup H] [Module ℝ H] [AddCommGroup V] [Module ℝ V]
+    (read : H →ₗ[ℝ] LinearMap.BilinForm ℝ V) (inj : Injective read)
+    (cot : X → V) (onto : Surjective cot) (a b : H)
+    (eq : ∀ u v, read a (cot u) (cot v) = read b (cot u) (cot v)) : a=b := by
+  apply inj
+  apply LinearMap.ext
+  intro u
+  apply LinearMap.ext
+  intro v
+  obtain ⟨x,rfl⟩ := onto u
+  obtain ⟨y,rfl⟩ := onto v
+  exact eq x y
+
+-- Work on a single marked fiber. Transport the one measured sum before
+-- invoking linear independence, without identifying any distinct fibers.
+private theorem normFrameRow {V A B H I Y : Type*} [Fintype I]
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup A] [Module ℝ A]
+    [AddCommGroup B] [Module ℝ B] [AddCommGroup H] [Module ℝ H]
+    (S : Submodule ℝ H) (enc : A ≃ₗ[ℝ] V) (move : A ≃ₗ[ℝ] B)
+    (native : B ≃ₗ[ℝ] S) (elected : B → H)
+    (agree : ∀ Q, (native Q).val = elected Q)
+    (energy : H → ℝ) (pos : ∀ h, h ≠ 0 → 0 < energy h)
+    (display : V → Y) (pack : H → Y) (observe : Y → ℝ)
+    (pair : ∀ h, observe (pack h) = energy h)
+    (mark : V ≃ ↥S) (unpack : ∀ v, display v = pack (mark v).val)
+    (read : ∀ v, mark v = native (move (enc.symm v)))
+    (l : I → V) (ind : LinearIndependent ℝ (fun i => native (move (enc.symm (l i))))) :
+    ∀ t : I → ℝ, ‖t‖ = 1 →
+      let y := observe (display (∑ i,t i • l i))
+      0 < y ∧ y = energy (∑ i,t i • elected (move (enc.symm (l i)))) := by
+  intro t ht y
+  let e : V ≃ₗ[ℝ] ↥S := enc.symm.trans (move.trans native)
+  have transfer (v : V) : observe (display v) = energy (e v).val :=
+    (congrArg observe (unpack v)).trans
+      ((pair (mark v).val).trans (congrArg (fun s : S => energy s.val) (read v)))
+  have measured : y = energy (e (∑ i,t i • l i)).val := transfer (∑ i,t i • l i)
+  have eq : e (∑ i,t i • l i) = ∑ i,t i • e (l i) := by
+    rw [map_sum]
+    exact Finset.sum_congr rfl fun i _ => map_smul e (t i) (l i)
+  have nz : (e (∑ i,t i • l i)).val ≠ 0 := by
+    intro zero
+    have h : (∑ i,t i • e (l i)) = 0 := eq.symm.trans (Subtype.ext zero)
+    have vanish : t=0 := funext ((Fintype.linearIndependent_iff.mp ind) t h)
+    rw [vanish,norm_zero] at ht
+    exact zero_ne_one ht
+  refine ⟨lt_of_lt_of_eq (pos _ nz) measured.symm,measured.trans (congrArg energy ?_)⟩
+  change S.subtype (e (∑ i,t i • l i)) = _
+  rw [eq,map_sum]
+  exact Finset.sum_congr rfl fun i _ =>
+    (map_smul S.subtype (t i) (e (l i))).trans
+      (congrArg (fun z : H => t i • z) (agree (move (enc.symm (l i)))))
+
+private theorem compactFrameFloor {Z I V : Type*} [TopologicalSpace Z] [Fintype I]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (K : Set Z) (compact : IsCompact K)
+    (row : Z → I → V) (cr : ∀ i,ContinuousOn (fun z => row z i) K)
+    (energy : K × V → ℝ) (ce : Continuous energy)
+    (domain : Z → Prop) (inside : ∀ z : K, domain z.val)
+    (target : ∀ z, domain z → (I → ℝ) → ℝ)
+    (read : ∀ z : K, ∀ t : I → ℝ, ‖t‖ = 1 →
+      let y := energy (z,∑ i,t i • row z.val i)
+      0 < y ∧ y = target z.val (inside z) t) :
+    ∃ κ : ℝ, 0 < κ ∧ ∀ z∈K,∃ hz : domain z, ∀ t : I → ℝ, ‖t‖ = 1 → κ ≤ target z hz t := by
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
+  let S := Metric.sphere (0:I → ℝ) 1
+  let value (p : K × (I → ℝ)) := energy (p.1,∑ i,p.2 i • row p.1.val i)
+  have term (i : I) : Continuous (fun p : K × (I → ℝ) => p.2 i • row p.1.val i) := by
+    have coord : Continuous (fun p : K × (I → ℝ) => p.2 i) := (continuous_apply i).comp continuous_snd
+    have base : Continuous (fun p : K × (I → ℝ) => p.1.val) := continuous_subtype_val.comp continuous_fst
+    exact coord.smul ((cr i).comp_continuous base (fun p => p.1.property))
+  have co : Continuous value :=
+    ce.comp (continuous_fst.prodMk (continuous_finsetSum _ fun i _ => term i))
+  have pos (p : K × (I → ℝ)) (hp : p ∈ univ ×ˢ S) : 0 < value p :=
+    (read p.1 p.2 (by simpa only [S,Metric.mem_sphere,dist_zero_right] using hp.2)).1
+  have compactSphere : IsCompact (univ ×ˢ S : Set (K × (I → ℝ))) :=
+    isCompact_univ.prod (isCompact_sphere _ _)
+  obtain ⟨c,hc,low⟩ := compact_positive_reading _ compactSphere
+    value co.continuousOn pos
+  refine ⟨c,hc,?_⟩
+  intro w hw
+  let z : K := ⟨w,hw⟩
+  refine ⟨inside z,?_⟩
+  intro t ht
+  exact (low (z,t) ⟨mem_univ _,by
+    simpa only [S,Metric.mem_sphere,dist_zero_right] using ht⟩).trans_eq (read z t ht).2
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+
+section
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+end
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Label" => Fin (4*n)
+
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+section MaterialPatchProofs
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+
+local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b:=basisArg) (P:=patchData) s)
+
+private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+
+local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
+  P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
+local notation "G" => Fin (n/(17*96))
+local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+
+local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
+
+local notation "Pos" => Fin (finrank ℝ P.domain)
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 3600000 in
+private theorem MaterialKernelPatch.normAgreement
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
+    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (sign : ℝ) (plane : Submodule ℝ (Model →L[ℝ] ℝ)) (pivot : CubicWitnessPivot (Model →L[ℝ] ℝ) ℝ)
+    (u : G → (Model →L[ℝ] ℝ)) (r : G → Fin 2 → (Model →L[ℝ] ℝ))
+    (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (actual : P.rawSchurGroupAt b q a ha p x hx imm v sign plane pivot u r l)
+    (Q : (AtCompression p x hx imm).ker) :
+    (P.intrinsicStressAtMark b p x hx imm Q).val = (P.nativeStressAtMark b p x hx imm Q).val := by
+  let s := MarkAt p x
+  let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n:=n) p,x) hx)
+  let form := Stress.referenceNormalSprayStressQuadratic IM M (μ x).1.1
+  have mono := HeldPencil.bilinear_injective form
+    (Stress.referenceNormalSprayStressQuadratic_spec (I:=IM) (M:=M) (μ x).1.1).1
+  exact normPolarExt (HeldPencil.bilinear form) mono cot cot.surjective
+    (P.intrinsicStressAtMark b p x hx imm Q).val (P.nativeStressAtMark b p x hx imm Q).val
+    (fun i j => (actual.2.1 Q i j).symm.trans
+      ((P.compression_pencil_reads b p s hx imm).choose_spec.1 Q i j))
+
+section LeftReadings
+
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 900000
+set_option backward.isDefEq.respectTransparency true
+
+local notation "LeftTensor" => TotalSpace (SymmetricSquare Model) (fun u : M => Old u)
+local notation:max "LeftCoords" q:arg a:arg ha:arg imm:arg =>
+  CubicKernelCoordinates (AtCompression q a ha imm).ker
+
+private def leftTensorEnergy (y : LeftTensor) : ℝ :=
+  stressMetricForm g y.proj y.snd y.snd
+
+private theorem leftTensorEnergy_mk (x : M) (v : Old x) :
+    leftTensorEnergy g (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) x v) =
+      stressMetricForm g x v v := rfl
+
+-- Split the moving mark into its tensor and chart readings. The chart
+-- reading uses exactly the graph equivalence of the continued program.
+private theorem MaterialKernelPatch.leftTensor_chart
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (v : LeftCoords q a ha imm) :
+    P.markTensorEquiv b q a ha p x hx imm v =
+      P.intrinsicStressAtMark b p x hx imm
+        (P.varyingStressEquiv b q a ha p x hx imm
+          ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm v)) := by
+  rfl
+
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+
+private theorem MaterialKernelPatch.leftTensor_at
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) (v : LeftCoords q a ha imm) :
+    (P.movingStressMarkMap b q a ha imm (t,v)).val.2.1 =
+      TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (sprayMark ord (μ t.val.2)).1
+        (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v).val := by
+  rfl
+
+attribute [local irreducible] MaterialKernelPatch.movingStressMarkMap
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cubicCompression
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 2600000 in
+private def MaterialKernelPatch.leftFrameValues
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
+    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (sign : ℝ) (plane : Submodule ℝ (Model →L[ℝ] ℝ)) (pivot : CubicWitnessPivot (Model →L[ℝ] ℝ) ℝ)
+    (u : G → (Model →L[ℝ] ℝ)) (r : G → Fin 2 → (Model →L[ℝ] ℝ))
+    (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (actual : P.rawSchurGroupAt b q a ha p x hx imm v sign plane pivot u r l) :=
+    let start := normFrameRow (I := G×Fin 96)
+      (Y := TotalSpace (SymmetricSquare Model) (fun u : M => Old u))
+      (NativeKer radius B (materialRawDecode (n:=n) p) (sprayMark ord (μ x)))
+      (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker) (P.varyingStressEquiv b q a ha p x hx imm)
+    let nat := start (P.intrinsicStressAtMark b p x hx imm)
+      (fun Q => (P.nativeStressAtMark b p x hx imm Q).val)
+    let agree := P.normAgreement b q a ha p x hx imm v sign plane pivot
+      u r l actual
+    let together := nat agree
+    let metric := together (fun y => stressMetricForm g (μ x).1.1 y y) (stressMetricForm_pos g (μ x).1.1)
+    let display := metric (fun v => (P.movingStressMarkMap b q a ha imm (⟨(p,x),hx⟩,v)).val.2.1)
+      (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (sprayMark ord (μ x)).1)
+    let observed := display (leftTensorEnergy g) (leftTensorEnergy_mk g (sprayMark ord (μ x)).1)
+    let mark := observed (P.markTensorEquiv b q a ha p x hx imm) (P.leftTensor_at b q a ha imm (⟨(p,x),hx⟩))
+    let chart := mark (P.leftTensor_chart b q a ha p x hx imm)
+    let model := chart (fun i : G×Fin 96 => l i.1 i.2)
+    model actual.1
+
+end LeftReadings
+
+section Program
+
+variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
+  {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)} {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker}
+  {sign : ℝ} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : CubicWitnessPivot (CriticalEmbedding.E n →L[ℝ] ℝ) ℝ}
+  {F : RegularSignedGroupFamily (X:=CriticalEmbedding.E n →L[ℝ] ℝ) (E:=Fin (n-1) → ℝ) (J:=Fin (4*n))
+      (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm) onto τ sign plane
+    (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
+
+local notation "C₀" => AtCompression q a ha imm
+local notation "Z" => ((Parameter×ChartSpace)×CubicKernelCoordinates (AtCompression q a ha imm).ker)
+local notation:max "mark₀" w:arg => MarkAt (w).1.1 (w).1.2
+local notation:max "k₀" w:arg => sprayMark ord (μ (w).1.2)
+local notation:max "W_at" w:arg => Forms b P (mark₀ w)
+local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
+variable {b P}
+
+section LeftEnergy
+
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv MaterialKernelPatch.movingStressMarkMap
+set_option backward.isDefEq.respectTransparency true
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 3600000 in
+/-- The norm is the one induced by the prescribed metric on genuine
+stress tensors, even as their base point and kernel change. -/
+theorem MaterialKernelPatch.RawSignedProgram.compact_original_left_energy
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (K : Set Z) (compact : IsCompact K) (sub : K⊆L.region) :
+    ∃ κ : ℝ,0<κ ∧ ∀ w∈K,∃ hx : w.1∈P.rawSource,
+      let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+      let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+      let frame := fun i : G×Fin 96 => (nat (e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left i.1 w i.2)))).val
+      ∀ t : G×Fin 96 → ℝ,‖t‖=1 → κ≤stressMetricForm g (μ w.1.2).1.1 (∑ i,t i • frame i) (∑ i,t i • frame i) := by
+  classical
+  let row (w : Z) (i : G×Fin 96) := L.left i.1 w i.2
+  let point (w : K) : P.rawSource := ⟨w.val.1,(L.physical w.val (sub w.property)).choose⟩
+  let energy (p : K × CubicKernelCoordinates (C₀).ker) :=
+    leftTensorEnergy g (P.movingStressMarkMap b q a ha imm (point p.1,p.2)).val.2.1
+  have cp : Continuous point := (continuous_fst.comp
+    (continuous_subtype_val : Continuous (Subtype.val : ↥K → Z))).subtype_mk
+      (fun w => (L.physical w.val (sub w.property)).choose)
+  have ce₀ : Continuous (leftTensorEnergy g) := originalStressEnergy_continuous g
+  have ce : Continuous energy := ce₀.comp (continuous_fst.comp
+    (continuous_snd.comp (continuous_subtype_val.comp ((P.movingStressMarkMap_continuous b q a ha imm).comp
+      ((cp.comp continuous_fst).prodMk continuous_snd)))))
+  let target (w : Z) (hx : w.1∈P.rawSource) (t : G×Fin 96 → ℝ) :=
+    let move := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+    let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+    let frame := fun i : G×Fin 96 => (nat (move ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left i.1 w i.2)))).val
+    stressMetricForm g (μ w.1.2).1.1 (∑ i,t i • frame i) (∑ i,t i • frame i)
+  let read := fun w : K => P.leftFrameValues (g := g) b q a ha w.val.1.1 w.val.1.2
+    (point w).property imm w.val.2 sign plane pivot
+    (fun j => L.u j w.val) (fun j => L.right j w.val) (fun j => L.left j w.val)
+    (L.physical w.val (sub w.property)).choose_spec.1
+  have uniform := compactFrameFloor K compact row
+    (fun i => ((L.smooth i.1).2.2 i.2).continuousOn.mono sub) energy ce
+    (fun w => w.1∈P.rawSource) (fun w => (point w).property) target
+  have paid := uniform read
+  exact paid
+
+end LeftEnergy
+
+end Program
+end MaterialPatchProofs
+
+#print axioms MaterialKernelPatch.RawSignedProgram.compact_original_left_energy
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
