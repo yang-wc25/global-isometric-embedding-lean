@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49215131557",
+  "timestamp_utc": "2026-12-14T04:57:15Z",
+  "commit_sha": "8f2999dd74ef0ac31c91cb975d28dbd04ad42343",
+  "worker_session": "gh-actions-49215131557",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 329,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.RadialSamplingPrice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.first_width_price",
+    "CriticalEmbedding.Feedback.normalized_first_packet",
+    "CriticalEmbedding.Feedback.centre_integral_first",
+    "CriticalEmbedding.Feedback.first_packet_deviation",
+    "CriticalEmbedding.Feedback.weightedJetBound_dilate",
+    "CriticalEmbedding.Feedback.scaled_even_packet",
+    "CriticalEmbedding.Feedback.scaled_first_packet",
+    "CriticalEmbedding.Feedback.physical_stencil_rescale",
+    "CriticalEmbedding.Feedback.forcingJet_rescale",
+    "CriticalEmbedding.Feedback.freezeDifference_rescale",
+    "CriticalEmbedding.Feedback.fine_scale_entry",
+    "CriticalEmbedding.Feedback.prepaid_freezing_entry",
+    "CriticalEmbedding.Feedback.uniform_angular_error",
+    "CriticalEmbedding.Feedback.angular_defect_with_radius",
+    "CriticalEmbedding.Feedback.angular_defect_to_observer",
+    "CriticalEmbedding.Feedback.angular_freezing_transport",
+    "CriticalEmbedding.Feedback.actual_angular_freezing",
+    "CriticalEmbedding.Feedback.paid_angular_freezing",
+    "CriticalEmbedding.Feedback.physical_defect_sum",
+    "CriticalEmbedding.Feedback.actual_angular_error",
+    "CriticalEmbedding.Feedback.angular_slice_price",
+    "CriticalEmbedding.Feedback.weighted_angular_envelope",
+    "CriticalEmbedding.Feedback.restore_angular_charge",
+    "CriticalEmbedding.Feedback.uniform_sampled_freezing",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeMark_volume_haar",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialInterval_mass",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialLaw_haar",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialBody_compact",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radial_moment_body_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radial_moment_open_pos",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radial_sampling_probability",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radial_moment_coordinates_continuous",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radial_sampled_freezing"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/RadialSamplingPrice.lean": {
+      "bytes": 12898,
+      "git_blob_sha": "b76d5d14359155b03012df2dc030ea214f6a6414"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 100.25,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.RadialSamplingPrice",
+      "exit_code": 0,
+      "duration_sec": 92.73,
+      "output_bytes": 3408289
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.24,
+      "output_bytes": 49202
+    }
+  ]
+}
