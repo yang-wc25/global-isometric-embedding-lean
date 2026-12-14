@@ -6442,11 +6442,9 @@ theorem original_terminal_dilated_demand_at
 history. Only the universal conclusion on the compact nominal shell is
 passed from the earlier stage. Neither the radius nor the metric
 normalization is chosen again at this width or at this output basis. -/
-theorem original_terminal_kernel_recovery_at
+theorem original_terminal_kernel_recovery_at_of_bought
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
-    (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
-    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (δ₁ tolerance : ℝ)
     (recovery : NominalUnitKernelRecoveryAt b «D» raw z m ρ sf θ d ds ε δ C code
       weight Radii baseField spray parameter bounded c j g materialCore h δ₁ tolerance) :
@@ -6494,11 +6492,29 @@ theorem original_terminal_kernel_recovery_at
                parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
   rw [(chart₀).left_inv hx] at step
   have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
-  obtain ⟨u,ku,eu,um,uv⟩ := step late frame F close' v null gain
+  obtain ⟨u,_,eu,um,uv⟩ := step late frame F close' v null gain
   let Q := (originalChartTensorEquiv j hx).symm u
   have unitQ : stressMetricForm g x Q Q=1 := (nominalChartEnergy_original b c j g x hx u).symm.trans eu
-  have ket := (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
-    baseField spray parameter bounded c j x hx angle (nominalPulseRepresentative t) hf solved late frame u).mp ku
+  have ket : Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
+      (materialRawDecode parameter) (x,(fun i => (angle i : Real.Angle)),pulseMark x (nominalPulseRepresentative t)) := by
+    obtain ⟨y,_,hp,hy,a',t',_,_,ang,pul,eq⟩ := um
+    let Z : TS₀ := y.val.2.1
+    have src : Z.proj∈(chart₀).source := inside hy
+    have co : nominalStressCoordinate b c j Z = originalChartTensorEquiv j src Z.snd :=
+      nominalStressCoordinate_at b c j src Z.snd
+    let live (W : TS₀) (at₀ : Vel×ℝ) : Prop :=
+      W.snd∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
+        (materialRawDecode parameter) (W.proj,(fun i => (at₀.1 i : Real.Angle)),pulseMark W.proj at₀.2)
+    have transport : live (nominalChartTensor b c j (chart₀ Z.proj,nominalStressCoordinate b c j Z)) (a',t') =
+        live (nominalChartTensor b c j (chart₀ x,u)) (angle,nominalPulseRepresentative t) :=
+      congrArg (fun w : Host₀×Fibre => live (nominalChartTensor b c j (w.1.1,w.2)) w.1.2) eq
+    rw [co,nominalChartTensor_original b c j Z.proj src,
+      (originalChartTensorEquiv j src).symm_apply_apply,nominalChartTensor_original b c j x hx u] at transport
+    have paid : live Z (a',t') := by
+      dsimp only [live,Z]
+      rw [←hp,ang,pul]
+      exact y.property
+    exact transport.mp paid
   have phase : (fun i => (angle i : Real.Angle))=angles₀ s x := by
     simpa only [sub_self,smul_zero,add_zero] using centeredMaterialAngle_reduces Φ (s:ℝ) x x
   have pulse : pulseMark x (nominalPulseRepresentative t)=pulse₁ x := by
@@ -6511,6 +6527,42 @@ theorem original_terminal_kernel_recovery_at
   rw [phase,pulse] at ket
   have back : originalChartTensorEquiv j hx Q=u := (originalChartTensorEquiv j hx).apply_symm_apply u
   exact ⟨Q,unitQ,ket,back.symm ▸ um,back.symm ▸ uv⟩
+
+/-- The previous smooth-history interface uses the physical kernel certificate
+already carried by the recovered point of the same nominal unit shell. -/
+theorem original_terminal_kernel_recovery_at
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
+    (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h : ℕ} (δ₁ tolerance : ℝ)
+    (recovery : NominalUnitKernelRecoveryAt b «D» raw z m ρ sf θ d ds ε δ C code
+      weight Radii baseField spray parameter bounded c j g materialCore h δ₁ tolerance) :
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : TerminalMetricBudget.Scale,
+      let angle := centeredMaterialAngle Φ (s:ℝ) x
+      let t := (rp:ℝ)⁻¹*(data₁).pulsePhase x
+      let pt := (chart₀ x,angle,nominalPulseRepresentative t)
+      let canonical := (chart₀ x,angle,t)
+      ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
+      ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
+      ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,
+        ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ canonical)‖≤δ₁ →
+        ∀ v∈F.ker,
+        let V := (originalChartTensorEquiv j hx).symm v
+        stressMetricForm g x V V=1 →
+          ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
+            Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
+              (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
+              weight Radii baseField parameter bounded c j g materialCore ∧
+            ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
+  exact original_terminal_kernel_recovery_at_of_bought
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    (σ:=σ) (strength:=strength) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi)
+    (door:=door) (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp)
+    (up:=up) (gap:=gap) g materialCore inside δ₁ tolerance recovery
 
 
 /-- Every prescribed-unit stress of the complete perturbed terminal shape
@@ -7655,6 +7707,7 @@ end ElectedNamedTranspose
 #print axioms nominalUnitChartCore_replace_stress
 #print axioms nominalNativeOutputDimension
 #print axioms FiniteGaussianChartRooms.finite_nominal_unit_kernel_recovery
+#print axioms original_terminal_kernel_recovery_at_of_bought
 #print axioms original_terminal_kernel_recovery_at
 #print axioms FiniteGaussianChartRooms.original_terminal_kernel_recovery
 
