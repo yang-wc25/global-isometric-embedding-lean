@@ -37,7 +37,7 @@ local notation "live" => site.withMaterialPhases phase wave
 variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
   (geometry : Cut → ((ℕ⊕ℕ) →₀ ℤ) → MixedIntegerWord (ℕ⊕ℕ) «ι» S (E n) n q)
   (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
-local notation "grade₀" => (spatialSplitGrade n r m₀ i)
+local notation "grade₀" => (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) i)
 local notation "cell" => mixedGridCell G.labels
 local notation "baseWord" => mixedGridWord live G.labels G.origin geometry
 local notation "maskAt" => (fun (a : Fin G.count) (y : X) ↦ G.partition (cell a) (((live).chart (G.origin (cell a))).symm y))
