@@ -76,7 +76,7 @@ theorem installed_material_observation
     (request : ℕ → Finset (ℕ × ℕ)) (par : PhysicalFeedbackParameters n stage)
     (N grid budget next : ℕ)
     (paid : selectedMaterialGrade request par N grid (fun _ : Fin levels => grid) 0 + 1 ≤ budget)
-    {atlas : BufferedScalarAtlas idx n M} {block : TransferBlock}
+    {atlas : CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas idx n M} {block : TransferBlock}
     (source : CorrectionSourceObservation atlas block (max next (max 1 budget+514))) :
     let grade := selectedMaterialGrade request par N grid (fun _ : Fin levels => grid)
     let moments := historyProfileMoments par
