@@ -63,7 +63,9 @@ theorem history_frame_price (β : Module.Basis J ℝ V) (u : Module.Basis J ℝ 
       (e.symm_apply_apply ⟨rows i,inside i⟩)
     have rep := congrArg lift (u.sum_repr (v i)).symm
     rw [same,map_sum] at rep
-    simpa only [R,map_smul] using rep
+    simp only [map_smul] at rep
+    change rows i = ∑ k, (u.repr (v i)) k • lift (u k)
+    exact rep
   · have r : |R.det| ≤ p := by
       have t := paid v bound
       change |R.transpose.det| ≤ p at t
