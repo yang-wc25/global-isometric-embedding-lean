@@ -767,9 +767,13 @@ def OriginalTightSeedHistoryWithAllRows (initialPrice : ℝ) (shapeOrder G : ℕ
 
 
 set_option maxHeartbeats 12000000 in
-/-- Select the chart collars and component charge before the analytic table and guard.
-Both terminal receipts use that same charge throughout the subsequent purchase. -/
-theorem elect_original_components_with_raw_rows
+/-- Consume one actual component invoice throughout the original graph,
+terminal receipts and physical windows. No new collar or charge is elected. -/
+theorem elect_original_components_with_component_quote
+    (U : PrefixChartCollars atlas bCount) (charge : ℝ) (hcharge : 0<charge)
+    (invoices : ∀ G : ℕ, BufferedComponentInvoice («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (spray:=spray) (q:=installedRawDecode (n:=n) q) (σ:=χ)
+      (weight:=weight) (weak:=weak) (fields:=fields) h₇ core copies U G charge)
     (rawOrder : ℕ → ℕ) (cover : ∀ G, G ≤ rawOrder G) (shapeOrder order₀ : ℕ)
     (coversFirst : grade ≤ order₀)
     (ordered : order₀ ≤ max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
@@ -783,7 +787,6 @@ theorem elect_original_components_with_raw_rows
     (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
     let G := rawOrder (max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
-    ∃ U : PrefixChartCollars atlas bCount,∃ charge>(0:ℝ),
       ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
         (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
       ∃ minimum≥(1:ℝ),∀ held≥minimum,
@@ -805,19 +808,11 @@ theorem elect_original_components_with_raw_rows
   have firstOrder : grade≤G := (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans lower
   have nextOrder : (blocks.block 1).grade≤G := (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans lower
   have two : 2≤G := ((le_max_left _ _).trans (le_max_right _ _)).trans lower
-  let U := Classical.choice (exists_prefix_chart_collars atlas bCount)
-  have charges := elected_buffered_component_book («D»:=«D») (σ:=χ) (atlas:=atlas) (seed:=seed) (spray:=spray) (q:=installedRawDecode (n:=n) q)
-    (weight:=weight) (weak:=weak) (fields:=fields) h₇ U G refSmooth refImm rawSmooth hsf hds hd outer
-    (fun j => ⟨regular j,ranged j⟩) layer core copies (@firsts) (contMDiff_pi_module_iff.mp solved.2.1)
-  let charge := charges.choose
-  have hcharge := charges.choose_spec.1
-  have invoices := charges.choose_spec.2
   have receiptAt (order₀ : ℕ) := elected_terminal_atlas_receipt («D»:=«D») (σ:=χ) (atlas:=atlas) (seed:=seed) (spray:=spray)
     (q:=installedRawDecode (n:=n) q) (weight:=weight) (weak:=weak) (fields:=fields) rawSmooth hn hz order₀ U.patch
     U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le)
   let lead := (receiptAt order₀).choose
   let highLead := (receiptAt G).choose
-  refine ⟨U,charge,hcharge,?_⟩
   intro requested positiveReq size sizePos metricCap geom first
   let startPrice := installedQuarticAmplitude atlas blocks requested size sizePos
   have spec₀ := installedQuarticAmplitude_spec atlas blocks requested positiveReq size sizePos
@@ -829,7 +824,7 @@ theorem elect_original_components_with_raw_rows
   refine installedPaidPrices (H:=«ι» → HistoryPrices) (F:=«ι» → FundedShapeCaps)
     (original_preterminal_seed_height
       (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) U G refSmooth refImm regular ranged posHeld solved prices hn hz)
-    (invoices held ge)
+    (invoices G held ge)
     (elected_atlas_displacement_price («D»:=«D») (atlas:=atlas) (seed:=seed)
       (spray:=spray) (q:=installedRawDecode (n:=n) q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
       rawSmooth U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge))
@@ -985,6 +980,97 @@ theorem elect_original_components_with_raw_rows
         i center (heldStart i center) shapeOrder shapePaid (hist i) (fees i) Bjet highLead highTail
         (positionJets i) (highReceipts i) refSmooth refImm regular ranged posHeld solved
         (heldRows i center).1 (heldRows i center).2.1 (heldRows i center).2.2
+
+/-- The collar, copy charge and complete component invoices are fixed
+before the block table and analytic requests. Every later installation
+consumes these same witnesses. -/
+theorem elect_original_components_before_blocks
+    (rawOrder : ℕ → ℕ) (cover : ∀ G, G ≤ rawOrder G) (shapeOrder : ℕ)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    ∃ U : PrefixChartCollars atlas bCount,∃ charge>(0:ℝ),
+      (∀ G : ℕ, BufferedComponentInvoice («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (spray:=spray) (q:=installedRawDecode (n:=n) q) (σ:=χ)
+      (weight:=weight) (weak:=weak) (fields:=fields) h₇ core copies U G charge) ∧
+      ∀ (blocks : PhysicalTransferBlocks atlas) (order₀ : ℕ),
+        (blocks.block 0).grade ≤ order₀ →
+        order₀ ≤ max (shapeOrder+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade)) →
+        let G := rawOrder (max (shapeOrder+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade)))
+          ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
+            (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
+          ∃ minimum≥(1:ℝ),∀ held≥minimum,
+          ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+          ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+          ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+          ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
+            ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+              OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+                (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
+                (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
+  classical
+  let U := Classical.choice (exists_prefix_chart_collars atlas bCount)
+  have charges := elected_uniform_buffered_component_book («D»:=«D») (σ:=χ)
+    (atlas:=atlas) (seed:=seed) (spray:=spray) (q:=installedRawDecode (n:=n) q)
+    (weight:=weight) (weak:=weak) (fields:=fields)
+    h₇ refSmooth refImm rawSmooth hsf hds hd outer (fun j => ⟨regular j,ranged j⟩)
+    layer core copies (@firsts) (contMDiff_pi_module_iff.mp solved.2.1)
+  let charge := charges.choose
+  have hcharge : 0<charge := charges.choose_spec.1
+  have invoices := charges.choose_spec.2 U
+  refine ⟨U,charge,hcharge,invoices,?_⟩
+  intro blocks order₀ coversFirst ordered
+  exact elect_original_components_with_component_quote
+    (atlas:=atlas) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    U charge hcharge invoices rawOrder cover shapeOrder order₀ coversFirst ordered
+    refSmooth refImm regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices
+
+/-- Preserve the original public interface by specializing the actual
+quote that was elected before the block table. -/
+theorem elect_original_components_with_raw_rows
+    (rawOrder : ℕ → ℕ) (cover : ∀ G, G ≤ rawOrder G) (shapeOrder order₀ : ℕ)
+    (coversFirst : grade ≤ order₀)
+    (ordered : order₀ ≤ max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    let G := rawOrder (max (shapeOrder+1) (max 2 (max grade (blocks.block 1).grade)))
+    ∃ U : PrefixChartCollars atlas bCount,∃ charge>(0:ℝ),
+      ∀ (requested : ℕ → ℝ) (positive : ∀ j,0<requested j) (size : ℝ) (positiveSize : 0<size)
+        (metricCap : ℝ), WeightMetricAllowance g atlas metricCap → requested 0≤metricCap →
+      ∃ minimum≥(1:ℝ),∀ held≥minimum,
+      ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+      ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+      ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+      ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
+        ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          OriginalTightSeedHistoryWithAllRowsAtOrder (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+            (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=requested) (hα:=positive)
+            (guard:=size) (hg:=positiveSize) U order₀ initialPrice shapeOrder G charge fund upper lower stages column bill hist fees held τ t A fee η u pl := by
+  intro G
+  obtain ⟨U,charge,hcharge,invoices,install⟩ := elect_original_components_before_blocks
+    (atlas:=atlas) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    rawOrder cover shapeOrder refSmooth refImm regular ranged hsf hds hd outer layer
+    (@firsts) hn hz solved prices
+  exact ⟨U,charge,hcharge,install blocks order₀ coversFirst ordered⟩
 
 theorem elect_original_components_at_order (shapeOrder order₀ : ℕ)
     (coversFirst : grade ≤ order₀)
