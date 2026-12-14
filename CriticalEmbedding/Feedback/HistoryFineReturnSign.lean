@@ -91,11 +91,13 @@ theorem history_fine_return_signed (label s : Letter)
   · change tsupport (-p.imagField) = tsupport p.imagField
     exact congrArg closure (show Function.support (-p.imagField) = Function.support p.imagField by
       ext x; simp [Function.mem_support])
-  · intro o m v Ω sample fee row paid op sub left right
+  · intro o m v Ω sample fee op sub left right
     have eq := history_fine_return_imaginary site phase wave o s p smooth
-    have re : (fun z => (paid z).1) = (fun z => (row z).1) :=
+    have re : (fun z => (historyModeVelocity site phase wave o (-s) p.registered_neg_imag z).1) =
+        (fun z => (historyModeVelocity site phase wave o s p z).1) :=
       funext fun z => congrArg Prod.fst (eq z)
-    have im : (fun z => (paid z).2) = -(fun z => (row z).2) :=
+    have im : (fun z => (historyModeVelocity site phase wave o (-s) p.registered_neg_imag z).2) =
+        -(fun z => (historyModeVelocity site phase wave o s p z).2) :=
       funext fun z => congrArg Prod.snd (eq z)
     rw [re,im]
     exact ⟨left,ForcingJet.neg op sub right⟩
