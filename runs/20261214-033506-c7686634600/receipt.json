@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49205921558",
+  "timestamp_utc": "2026-12-14T03:35:59Z",
+  "commit_sha": "3314d9d6e8c9a6e584bfd14278ca9a3a3f93b2e7",
+  "worker_session": "gh-actions-49205921558",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 322,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.AngularFreezing"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.angular_degree_forced",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_freezing_order",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_fine_lattice_ratio",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_angular_degree",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_fine_room_degree",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_iterate_degree_dominates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_freezing_orders",
+    "CriticalEmbedding.Feedback.angular_defect_with_radius",
+    "CriticalEmbedding.Feedback.angular_defect_to_observer",
+    "CriticalEmbedding.Feedback.angular_freezing_transport",
+    "CriticalEmbedding.Feedback.actual_angular_freezing",
+    "CriticalEmbedding.Feedback.paid_angular_freezing",
+    "CriticalEmbedding.Feedback.physical_defect_sum",
+    "CriticalEmbedding.Feedback.actual_angular_error"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/AngularFreezing.lean": {
+      "bytes": 20823,
+      "git_blob_sha": "630f9716d688aaed60883abbdda437d31540abac"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 53.57,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.AngularFreezing",
+      "exit_code": 0,
+      "duration_sec": 44.43,
+      "output_bytes": 1965909
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.37,
+      "output_bytes": 18176
+    }
+  ]
+}
