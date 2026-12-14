@@ -126,7 +126,6 @@ theorem exists_protected_advance_tables
     cases r with
     | zero => exact zero.le
     | succ k =>
-      rw [firstAdvanceBudget_succ A B base ρ hρ k,firstAdvanceBudget_succ A B initial ρ hρ k]
       exact (bounds (k+1)).2
   have same : installedQuarticAmplitude A B tail ρ hρ = h :=
     installedQuarticAmplitude_initial_congr A B tail paid ρ hρ zero
