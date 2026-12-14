@@ -226,7 +226,13 @@ theorem elected_original_frozen_positive_jet_prices_of_first_jets {Idx S:Type*} 
   obtain ⟨P,hP,projection⟩:=exists_scaled_normal_projection_jets n (criticalDim n) J a L positive
   let high:=bill+2+C*low
   have hiNN:0≤high:=by dsimp only [high];positivity
+  -- Resolve the two Hessian levels separately, then fix both CLM endpoints.
+  letI : NormedAddCommGroup (E n →L[ℝ] ℝ) := inferInstance
+  letI : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+  letI : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) := inferInstance
+  letI : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] ℝ) := inferInstance
   obtain ⟨price,hprice,charged⟩ := comparison_column_price
+    (U := E n →L[ℝ] E n →L[ℝ] ℝ) (V := S →L[ℝ] E q₀) (q := q₀)
     (materialRowInsertion (n₁ := n) (q₁ := q₀) (S := S) tensor)
     ((2:ℝ)^J*(columns*P)*max high 1) (by positivity)
   refine ⟨price,hprice,?_⟩
