@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49228002460",
+  "timestamp_utc": "2026-12-14T06:40:01Z",
+  "commit_sha": "5357c84e882b6d2b141cdbadce852c845d8a3a31",
+  "worker_session": "gh-actions-49228002460",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 357,
+    "removed": 98
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.VisitColumn"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_visit_gram_of_positions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_visit_position_derivative",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_visit_clock_difference",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_visit_chart_form",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_velocity_at_slot",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.visit_zero_value",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_velocity_pair_prices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.visit_difference_range",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.charge_position_visits",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.column_visit_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/VisitColumn.lean": {
+      "bytes": 9091,
+      "git_blob_sha": "e89ad64a2229e1eec2dceee34d40c4d32a34b903"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 89.33,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.VisitColumn",
+      "exit_code": 0,
+      "duration_sec": 73.21,
+      "output_bytes": 2206968
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.23,
+      "output_bytes": 14321
+    }
+  ]
+}
