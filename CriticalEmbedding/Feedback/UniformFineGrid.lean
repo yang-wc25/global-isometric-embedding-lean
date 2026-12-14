@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.CenteredVisit
 import CriticalEmbedding.Feedback.GainTables
 import CriticalEmbedding.Feedback.GramGrade
 
@@ -307,6 +308,85 @@ theorem registered_fine_grid_prepaid_open
     exact cost y (mono j depth hj le_rfl hy)
 
 #print axioms registered_fine_grid_prepaid_open
+
+/-- Choose a physical cell by its nonzero centre, independently of the
+second-harmonic Fourier test. All returns in this cell have the same
+unit principal mask throughout the scaled ball. The order and the
+exterior seminorm bound are fixed by the original grid purchase. -/
+theorem registered_fine_grid_paid_center
+    (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (grade depth N : ℕ) (order : 1 ≤ grade)
+    (buy : 7*(blockExponent stage/5120) ≤ (N:ℝ)*par.β) :
+    let e := blockExponent stage
+    let gain := 7*(e/5120)
+    ∃ ρ C B : ℝ, ∃ entry : Pos,
+    0 < ρ ∧ ρ ≤ 1 ∧ 0 ≤ C ∧ 0 < B ∧ 4*(ρ^N)⁻¹ ≤ B ∧ (ρ^N)⁻¹ ≤ B ∧
+    ∀ {site : Site} {owner : M → L}
+      {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+      {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+      {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
+      (part : ReachedGaussianPartition rooms) {spectral detPrice : Pos},
+    site.atlas = atlas → site.window = geometry.window → site.amplitude ≤ entry →
+    OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
+      par spectral detPrice site.amplitude site.positive →
+    (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
+    ∀ origins : L → X,
+    let a := site.amplitude
+    let mesh : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let fineWidth : Pos := ⟨Real.sqrt (a^(e+2*par.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := registeredPrimaryWidth fineWidth
+    let w := 33*a^(e/2-e/640)/128
+    let R := ρ*a^(-par.β)
+    ∀ i : ↥part.labels, 16*w ≤ part.width i.val →
+    let chart := site.chart (owner i.val)
+    ∀ c ∈ chart.target, part.amplitude rooms i (chart.symm c) ≠ 0 →
+    ∃ (gridChart : L) (idx : Fin n → ℤ),
+      let mask := physicalGridMask site.atlas site.center site.scale origins mesh gridChart idx
+      let source := chart.target.indicator (mask ∘ (chart.symm : X → M))
+      chart.symm c ∈ tsupport mask ∩ tsupport (part.amplitude rooms i) ∧
+      (d:ℝ) ≤ mesh ∧
+      ∃ θ : ℕ → X → ℝ,
+        (∀ j, HasCompactSupport (θ j)) ∧
+        (∀ j, tsupport (θ j) ⊆ (rooms i.val).packet.window ∩ chart.target) ∧
+        (∀ j, ContDiff ℝ ∞ (θ j)) ∧
+        (∀ j, ∀ z ∈ tsupport source, θ j =ᶠ[𝓝 z] fun _ => 1) ∧
+        (∀ j < depth, ∀ z ∈ tsupport (θ j), θ (j+1) z = 1) ∧
+        (∀ j, ∀ x ∈ ball c ((d:ℝ)*R), θ j =ᶠ[𝓝 x] fun _ => 1) ∧
+        ∀ (j J : ℕ), J+1 ≤ grade →
+          ForcingJet (J+1) mesh univ univ (θ j) C ∧
+          ∀ {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : SchwartzMap X V),
+            ForcingJet (J+1) d univ univ (fun x => (θ j x - 1) • f ((d:ℝ)⁻¹ • (x-c)))
+              ((2:ℝ)^(J+1) * (C+1) * ((∑ k ∈ Finset.range (J+1+1),
+                SchwartzMap.seminorm ℝ N k f) / ρ^N) * a^gain) := by
+  classical
+  intro e gain
+  obtain ⟨ρ,C,B,entry,hρ,uρ,hC,hB,hp,hq,grid⟩ :=
+    registered_fine_grid_prepaid_open (h:=h) (S:=S) atlas geometry par grade depth N order buy
+  refine ⟨ρ,C,B,entry,hρ,uρ,hC,hB,hp,hq,?_⟩
+  intro site owner tensor met Host law body rad rooms part spectral detPrice same windows
+    entered funded carry origins a mesh fineWidth d w R i wide chart c hc active
+  obtain ⟨box,enough⟩ :=
+    exists_gridStencil_truncation site.atlas site.center site.scale origins mesh
+  obtain ⟨o,m,_,atCell,pay⟩ :=
+    CriticalEmbedding.Feedback.physicalGrid_centered_profiles site.atlas site.center site.scale
+      origins mesh chart c hc (part.amplitude rooms i) active box enough d (β:=par.β)
+      site.positive site.small hρ N buy
+  obtain ⟨ψ,_,_,offer⟩ :=
+    grid (owner:=owner) (tensor:=tensor) (met:=met) (Host:=Host) (law:=law) (body:=body)
+      (rad:=rad) rooms part same windows entered funded carry origins o m
+  obtain ⟨_,_,_,thin,_,_,_,_,_,_,window,_,_,_,_,_,_,_,
+      θ,compact,_,held,smooth,jets,flat,_,nested,plateau,_⟩ :=
+    offer i wide (chart.symm c) atCell c
+  refine ⟨o,m,atCell,thin,θ,compact,fun j => (held j).trans window,smooth,flat,nested,?_,?_⟩
+  · intro j
+    exact (pay thin (θ j) 1 C (jets j 0 order).1 (flat j) (plateau j)).1
+  · intro j J hj
+    exact ⟨(jets j J hj).1, (pay thin (θ j) (J+1) C (jets j J hj).1 (flat j) (plateau j)).2⟩
+
+#print axioms registered_fine_grid_paid_center
 
 theorem registered_fine_grid_prepaid_with_support
     (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
