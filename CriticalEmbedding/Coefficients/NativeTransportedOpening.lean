@@ -92,8 +92,8 @@ theorem transported_original_pencil_opening
     (normal : Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker) C u))
     (r₀ : Fin 2 → X) (inRight : ∀ i, r₀ i ∈ rightAt W C u)
     (indR : LinearIndependent ℝ r₀)
-    {ι : Type*} [Fintype ι] (basis : Module.Basis ι ℝ (leftAt W C u)) :
-    ∀ a₀ c₀ c₁ : ι → ℝ, LinearIndependent ℝ ![a₀, c₀] →
+    {«ι» : Type*} [Fintype «ι»] (basis : Module.Basis «ι» ℝ (leftAt W C u)) :
+    ∀ a₀ c₀ c₁ : «ι» → ℝ, LinearIndependent ℝ ![a₀, c₀] →
       ∃ (ψ : ℝ × ℝ → ↥(plane ⊓ p.ker))
         (r : ℝ × ℝ → Fin 2 → X)
         (l : ℝ × ℝ → Fin 2 → CubicKernelCoordinates (Module.Dual ℝ C.ker)),
