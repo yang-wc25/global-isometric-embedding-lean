@@ -16,7 +16,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function Filter Bundle Manifold IsManifold Matrix
 open GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
+open CriticalEmbedding.Phase1 CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation
 open Installation.NativeAccelerationJets Installation.TerminalMetricBudget
 open Installation.PolarGap Installation.FirstJetClass GlobalEmbedding.NormalPolar
