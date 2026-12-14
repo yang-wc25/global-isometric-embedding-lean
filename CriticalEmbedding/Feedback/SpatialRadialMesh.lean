@@ -55,7 +55,9 @@ theorem radialMeshLimit_spec {n r : ℕ} (P : PhysicalFeedbackParameters n r)
       rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le]
     _ ≤ C*h^(blockExponent r/1280 + (y/2-y/640)) :=
       mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp one gain) cp
-    _ = C*h^(blockExponent r/1280)*h^(y/2-y/640) := by rw [Real.rpow_add hp,mul_assoc]
+    _ = C*h^(blockExponent r/1280)*h^(y/2-y/640) := by
+      rw [Real.rpow_add hp]
+      exact (mul_assoc C _ _).symm
     _ ≤ (4*33/128)*h^(y/2-y/640) :=
       mul_le_mul_of_nonneg_right (((le_add_of_nonneg_left power).trans paid).trans
         (by norm_num : (1:ℝ)/2 ≤ 4*33/128)) (Real.rpow_nonneg hp.le _)
