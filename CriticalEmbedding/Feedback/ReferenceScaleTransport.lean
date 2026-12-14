@@ -47,10 +47,10 @@ theorem registered_stress_connection_at
         inner ℝ (fderiv ℝ (fun _ : X => C x) x v) u - 2*connectionF u v) -
       (inner ℝ (fderiv ℝ (fun _ : X => C x) x u) v +
         inner ℝ (fderiv ℝ (fun _ : X => C x) x v) u - 2*connectionG u v)
-    simp only [fderiv_const,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add]
     ring
-  have read := congrArg (fun T : ChartForm X => (1/2:ℝ) • integerFeedbackStressRead j T) forms
-  simp only [map_sub,smul_sub] at read
+  let R : ChartForm X →L[ℝ] StrongDual ℝ S := (1/2:ℝ) • integerFeedbackStressRead j
+  have read := congrArg R forms
+  rw [map_sub R,map_sub R] at read
   change homogeneousStress j F C x - homogeneousStress j G C x =
     homogeneousStress j F (fun _ => C x) x - homogeneousStress j G (fun _ => C x) x at read
   rw [same (C x),sub_self] at read
@@ -105,6 +105,8 @@ theorem registered_offset_scaled_covector
     EqOn (fun x => freeGramRightInverse (fderiv ℝ F x) ((a*μ) • C x))
       (fun x => freeGramRightInverse (fderiv ℝ G x) (μ • C x)) O := by
   intro x hx
+  change freeGramRightInverse (fderiv ℝ F x) ((a*μ) • C x) =
+    freeGramRightInverse (fderiv ℝ G x) (μ • C x)
   have derivative : fderiv ℝ F x = a • fderiv ℝ G x := by
     rw [same]
     exact (((smooth.contDiffAt (op.mem_nhds hx)).differentiableAt

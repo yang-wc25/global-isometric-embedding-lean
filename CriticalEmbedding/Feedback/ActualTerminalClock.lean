@@ -107,14 +107,14 @@ theorem registered_terminal_prefix_charge (par : PhysicalFeedbackParameters n k)
     ∀ overlap : ℝ, 0 ≤ overlap → overlap ≤ overlapCap → ∀ d₂ : Pos,
     let vals := registeredFineValues fee h par.η gain initial
     let bill := fun i => solution i*h^(-par.η)*((d₂:ℝ)^3*vals i.val)
-    let charge := fun i => |mag|*(overlap*(velocity*(bill i/(d₂:ℝ)^3)))
+    let charge := fun i => |mag| *(overlap*(velocity*(bill i/(d₂:ℝ)^3)))
     (∀ i, 0 ≤ charge i) ∧ ∀ i : Fin (L+1), tail-1 ≤ i.val →
       (∑ j, charge j)*charge i ≤ cap*h^(registeredTerminalLateExponent par tail) := by
   intro gain unit base radius cap
   refine ⟨mul_nonneg (sq_nonneg _) (sq_nonneg _),?_⟩
   intro h hp small mag mn bounded overlap on₀ active d₂ vals bill charge
   let term := fun i => solution i*h^(-par.η)*vals i.val
-  let A := |mag|*overlap*velocity
+  let A := |mag| *overlap*velocity
   have an : 0 ≤ A := mul_nonneg (mul_nonneg (abs_nonneg _) on₀) vn
   have price : A ≤ radius*overlapCap*velocity := by
     unfold A

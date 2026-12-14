@@ -15,7 +15,7 @@ local notation "Pos" => {t : ℝ // 0 < t}
 This positive entry is defined even if the margin fails. Spending the
 entry below requires a strictly positive margin. -/
 def registeredTerminalEntry (J : ℕ) (T reader N loss A B α β target : ℝ) : Pos :=
-  let debit := |N|*(|forcingTransitionPrice T J|*(|reader|*(|A|+|B|)))
+  let debit := |N| *(|forcingTransitionPrice T J| *(|reader| *(|A|+|B|)))
   ⟨fixedSourceThreshold debit (min α β-loss-target) 1,by
     unfold fixedSourceThreshold debit
     exact lt_min (by norm_num) (Real.rpow_pos_of_pos (by positivity) _)⟩
@@ -25,11 +25,11 @@ def registeredTerminalEntry (J : ℕ) (T reader N loss A B α β target : ℝ) :
 private theorem terminal_invoice {h A B α β E reader : ℝ}
     (hp : 0 < h) (small : h ≤ 1) (nn : 0 ≤ reader)
     (source : E ≤ A*h^α + B*h^β) :
-    reader*E ≤ |reader|*(|A|+|B|)*h^(min α β) := by
-  have left : A*h^α ≤ |A|*h^(min α β) :=
+    reader*E ≤ |reader| *(|A|+|B|)*h^(min α β) := by
+  have left : A*h^α ≤ |A| *h^(min α β) :=
     mul_le_mul (le_abs_self _) (Real.rpow_le_rpow_of_exponent_ge hp small (min_le_left _ _))
       (Real.rpow_nonneg hp.le _) (abs_nonneg _)
-  have right : B*h^β ≤ |B|*h^(min α β) :=
+  have right : B*h^β ≤ |B| *h^(min α β) :=
     mul_le_mul (le_abs_self _) (Real.rpow_le_rpow_of_exponent_ge hp small (min_le_right _ _))
       (Real.rpow_nonneg hp.le _) (abs_nonneg _)
   rw [abs_of_nonneg nn,mul_assoc reader,add_mul]
@@ -53,8 +53,8 @@ theorem registered_terminal_packet_entry (J : ℕ) (T reader N loss A B α β ta
     (tn : 0 ≤ T) (rn : 0 ≤ reader) (room : target+loss < min α β) :
     let γ := min α β
     let cap := registeredTerminalEntry J T reader N loss A B α β target
-    let K := |reader|*(|A|+|B|)
-    let debit := |N|*(|forcingTransitionPrice T J|*K)
+    let K := |reader| *(|A|+|B|)
+    let debit := |N| *(|forcingTransitionPrice T J| *K)
     0 < γ-loss-target ∧
     ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ (cap:ℝ) →
     ∀ (δ : ℝ) (d : Pos), 0 < δ → δ ≤ (d:ℝ)^2 →
@@ -62,7 +62,7 @@ theorem registered_terminal_packet_entry (J : ℕ) (T reader N loss A B α β ta
     let total := reader*E
     let fee := fun k : ℕ => packetTransportPrice T k * (max 1 ((δ/(d:ℝ)^2)^k) * total)
     0 ≤ total ∧ total ≤ K*h^γ ∧
-    ∀ k ≤ J, 0 ≤ fee k ∧ fee k ≤ |forcingTransitionPrice T J|*K*h^γ ∧
+    ∀ k ≤ J, 0 ≤ fee k ∧ fee k ≤ |forcingTransitionPrice T J| *K*h^γ ∧
     ∀ count : ℕ, (count:ℝ) ≤ N*h^(-loss) →
       (count:ℝ)*fee k ≤ debit*h^(γ-loss) ∧ (count:ℝ)*fee k ≤ h^target := by
   intro γ cap K debit
@@ -82,12 +82,12 @@ theorem registered_terminal_packet_entry (J : ℕ) (T reader N loss A B α β ta
       ((div_le_one (pow_pos d.property 2)).mpr width))
   have eq : fee k = packetTransportPrice T k * total := by unfold fee; rw [ratio,one_mul]
   have fn : 0 ≤ fee k := by rw [eq]; exact mul_nonneg (nonneg k) nn
-  have paid : fee k ≤ |forcingTransitionPrice T J|*K*h^γ := by
+  have paid : fee k ≤ |forcingTransitionPrice T J| *K*h^γ := by
     rw [eq,mul_assoc]
     exact mul_le_mul transfer raw nn (abs_nonneg _)
   refine ⟨fn,paid,?_⟩
   intro count bound
-  have quantity : (count:ℝ) ≤ |N|*h^(-loss) :=
+  have quantity : (count:ℝ) ≤ |N| *h^(-loss) :=
     bound.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (Real.rpow_nonneg hp.le _))
   have net : (count:ℝ)*fee k ≤ debit*h^(γ-loss) := by
     apply (mul_le_mul quantity paid fn (mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hp.le _))).trans_eq

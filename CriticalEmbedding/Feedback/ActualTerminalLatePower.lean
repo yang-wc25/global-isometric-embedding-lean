@@ -81,7 +81,7 @@ theorem registered_terminal_late_charge (par : PhysicalFeedbackParameters n k)
     ∀ overlap : ℝ, 0 ≤ overlap → overlap ≤ overlapCap → ∀ d₂ : Pos,
     let vals := registeredFineValues fee h par.η gain initial
     let bill := fun i => solution i*h^(-par.η)*((d₂:ℝ)^3*vals i.val)
-    let charge := fun i => |mag|*(overlap*(velocity*(bill i/(d₂:ℝ)^3)))
+    let charge := fun i => |mag| *(overlap*(velocity*(bill i/(d₂:ℝ)^3)))
     (∀ i, 0 ≤ charge i) ∧ ∀ i : Fin (L+1), L-1 ≤ i.val →
       (∑ j, charge j)*charge i ≤ cap*h^(registeredTerminalLateExponent par L) :=
   registered_terminal_prefix_charge par L positive fee solution nf ns initial start mass intensity overlapCap vn
