@@ -497,6 +497,11 @@ local notation "receipt" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := entryRawDecode (n:=n) q)
     (atlas := atlas) i grade U (fun _ => charge) hist c₀ c₁ held
+local notation "orderReceipt" order₀:arg i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:arg =>
+  ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+    (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
+    (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := entryRawDecode (n:=n) q)
+    (atlas := atlas) i order₀ U (fun _ => charge) hist c₀ c₁ held
 
 include hα rawSmooth core copies in
 /-- The bound on all copy charges and the lower threshold on the held
@@ -560,6 +565,99 @@ local notation "work" src:arg rates:arg radii:arg i:arg => workAt i (aligned src
 identification of local maps, scaled mean, center offset, residual
 jet bound and observation coverage now follow from the registered
 window on this very inventory graph. -/
+theorem registered_original_correction_entry_at_order
+    (order₀ : ℕ) (coversFirst : grade ≤ order₀)
+    (base : «ι» → Local) (fund : ∀ i,(chartBill i).Entry → ℝ)
+    (rad : ∀ i,(chartBill i).Entry → Installation.FiniteInstallationFamily.Scale)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hs : 0<strength)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (metricCap : ℝ) (geom : WeightMetricAllowance g atlas metricCap) (first : analytic 0≤metricCap)
+    (slopePos : 0<αt) (unit : αt≤1) (down : (terminalWidth:ℝ)≤pulseWidth) (small : (terminalWidth:ℝ)≤1)
+    (slowRadius : ℝ) (within : (terminalWidth:ℝ)≤slowRadius)
+    (tables : RawHorizontalNativeTables atlas g₀ ((H₁).family A) u αt entry order₀ slowRadius)
+    (opened : ∀ a,IsOpen (U a)) (seen : ∀ a,tsupport (atlas.cutoff a)⊆U a) (target : ∀ a,U a⊆(atlas.chart a).target)
+    (cost : ℝ) (low : cost≤entry/4) (early : ∀ a,JetBudget order₀ pulseWidth (U a) (U a) (Prefix a) (cost*αt^2))
+    (hist : «ι» → HistoryPrices) (charge budget c₀ c₁ : ℝ)
+    (reserved : ∀ a,orderReceipt order₀ a (U a) charge (hist a) c₀ c₁ strength)
+    (allowance : ∀ e≤budget,c₀/strength^2+c₁*e≤entry/4)
+    (validWindow : ∀ a,(work base fund rad a).Valid order₀ (tsupport (atlas.cutoff a)) (U a) (fun _ => charge))
+    (covered : ∀ a,(hist a).Covers (work base fund rad a)) (lastError : ∀ a,(work base fund rad a).eOld+(work base fund rad a).t+(work base fund rad a).μ≤budget) :
+    (∀ a y,y∈atlas.observationSet centers terminalWidth a → ∀ j≤order₀,
+      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) Fout (atlas.nativeCharts centers terminalWidth a)) y‖≤entry) ∧
+    BlockEntrance (PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt))
+      PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
+      (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
+    CurrentPhysicalEllipticity g Fout ∧ (start₀).low atlas centers terminalWidth=0 ∧ ‖(start₀).low atlas centers terminalWidth‖<guard := by
+  have finalReg : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout := (original_funded_terminal_map_smooth.{_, _, 0} (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
+    (rawSmooth := rawSmooth) (core := core) (copies := copies) (width := width) (pulseWidth := pulseWidth)
+    (doors := doors) (terminalWidth := terminalWidth) (atlas := atlas)
+    refSmooth refImm regular ranged hsf hds hd hs solved slopePos.le unit U opened seen target (fun _ _ => charge)
+    (fun a => (base a).mainPrices) (fun a => (base a).tangentPrices) (fun a => (hist a).columnPositive)).2.2.2.1
+  have prefixReg := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
+    refSmooth refImm regular ranged hs solved (bCount+1) le_rfl
+  have sep : (table).RowSeparation H₁ :=
+    (HistoryCoordinates.innerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
+      (fun _ _ => 1) ratios rp rt strength orderₚ B spray (entryRawDecode (n:=n) q) time hn hz).1
+  have timed : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
+  have phases := contMDiff_pi_module_iff.mp solved.2.1
+  have book := registeredMeanBook (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    width pulseWidth doors hn hz
+  have samples (a : «ι») (y : Model) (hy : y∈atlas.observationSet centers terminalWidth a)
+      (j : ℕ) (hj : j≤order₀) :
+      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) Fout
+        (atlas.nativeCharts centers terminalWidth a)) y‖≤entry := by
+    have mem : centers a+(terminalWidth:ℝ) • y ∈ tsupport (atlas.cutoff a) := by
+      change y∈tsupport (nativeOuterCutoff (atlas.cutoff a) (centers a) terminalWidth) at hy
+      rwa [nativeOuterCutoff_tsupport] at hy
+    let w := work base fund rad a
+    have good : w.Valid order₀ (tsupport (atlas.cutoff a)) (U a) (fun _ => charge) := validWindow a
+    have read := original_working_window_readings (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (place:=place)
+      (width:=width) (pulseWidth:=pulseWidth) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (terminalWidth:=terminalWidth) (atlas:=atlas) (a:=a)
+      (window:=aligned base a) (fund:=fund a) (paint:=rad a) refSmooth refImm regular ranged hs solved
+      order₀ (U a) (opened a) (target a) (fun _ => charge) (hist a) c₀ c₁ (reserved a) rfl rfl rfl good (covered a)
+    obtain ⟨_,_,old,_,offset,jets,mean⟩ := read
+    let shift := (w.scale:ℝ)⁻¹ • (Fout-pre) ((pull a) w.center)
+    have balance := RegisteredChart.windowBalance table H₁ sep timed innerData paid physical
+      width α pulseWidth αp A (fun i => phases i.castSucc) (phases (Fin.last bCount)) book
+      g g₀ u place.graph_smooth place.tensor (atlas.chart a) (atlas.smoothChart a) w Fout shift
+      finalReg good.openDomain (fun _ hz => target a (good.material hz)) slopePos mean
+      prefixReg.1 (fun z _ => congrFun old.symm z) offset
+    let S := fun z => (αt^2)⁻¹ • initialSlowDefectCoordinates g₀ ((H₁).family A) u (atlas.chart a) z
+    let tail := c₀/strength^2+c₁*(w.eOld+w.t+w.μ)
+    have paidTail : tail≤entry/4 := allowance _ (lastError a)
+    have priceAt := RegisteredChart.priceAtCenter g Fout finalReg (atlas.chart a) (atlas.smoothChart a)
+      αt slopePos (centers a) y terminalWidth pulseWidth down (U a) w.domain w.observations
+      (opened a) good.openDomain mem good.observed (seen a mem) (target a (seen a mem)) S
+      (Prefix a) w.residual order₀ j hj cost tail (entry/2)
+      (tables.tensor a (centers a) terminalWidth within y mem j hj) (early a) jets balance
+    exact priceAt.trans (by linarith only [low,paidTail])
+  let h := entry
+  have seedBound := entrySpec
+  let start := start₀
+  have std : PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+      ((terminalWidth:ℝ)*αt) 0 start := by
+    apply physicalIterationStandard_first atlas centers terminalWidth small blocks.block g Fout
+      ((terminalWidth:ℝ)*αt) finalReg h seedBound.1 seedBound.2.1
+    intro a y hy j hj
+    exact samples a y (atlas.native_window_subset_cutoff centers terminalWidth small a (subset_closure hy)) j (hj.trans coversFirst)
+  have zero : start.low atlas centers terminalWidth=0 :=
+    PhysicalIterationState.first_low atlas centers terminalWidth h seedBound.1 seedBound.2.1
+  have metricBound : start.amplitude≤metricCap := seedBound.2.2.trans
+    ((finiteExitCap_le_uniform atlas blocks analytic guard hg 0).trans ((min_le_left _ _).trans first))
+  have elliptic := geom centers terminalWidth small blocks.block Fout αt slopePos unit 0 start std metricBound
+  have sameMap : installedPosition Fout start.position ((terminalWidth:ℝ)*αt)=Fout := by
+    funext x
+    simp only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero]
+  rw [sameMap] at elliptic
+  refine ⟨samples,⟨std,seedBound.1,seedBound.2.1,seedBound.2.2,?_⟩,elliptic,zero,?_⟩
+  · rw [zero]; simp
+  · exact registeredStrictZero hg (start.low atlas centers terminalWidth) zero
+
 theorem registered_original_correction_entry
     (base : «ι» → Local) (fund : ∀ i,(chartBill i).Entry → ℝ)
     (rad : ∀ i,(chartBill i).Entry → Installation.FiniteInstallationFamily.Scale)
@@ -586,71 +684,15 @@ theorem registered_original_correction_entry
       PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
       (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
     CurrentPhysicalEllipticity g Fout ∧ (start₀).low atlas centers terminalWidth=0 ∧ ‖(start₀).low atlas centers terminalWidth‖<guard := by
-  have finalReg : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout := (original_funded_terminal_map_smooth.{_, _, 0} (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
-    (rawSmooth := rawSmooth) (core := core) (copies := copies) (width := width) (pulseWidth := pulseWidth)
-    (doors := doors) (terminalWidth := terminalWidth) (atlas := atlas)
-    refSmooth refImm regular ranged hsf hds hd hs solved slopePos.le unit U opened seen target (fun _ _ => charge)
-    (fun a => (base a).mainPrices) (fun a => (base a).tangentPrices) (fun a => (hist a).columnPositive)).2.2.2.1
-  have prefixReg := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
-    refSmooth refImm regular ranged hs solved (bCount+1) le_rfl
-  have sep : (table).RowSeparation H₁ :=
-    (HistoryCoordinates.innerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
-      (fun _ _ => 1) ratios rp rt strength orderₚ B spray (entryRawDecode (n:=n) q) time hn hz).1
-  have timed : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
-  have phases := contMDiff_pi_module_iff.mp solved.2.1
-  have book := registeredMeanBook (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
-    width pulseWidth doors hn hz
-  have samples (a : «ι») (y : Model) (hy : y∈atlas.observationSet centers terminalWidth a)
-      (j : ℕ) (hj : j≤grade) :
-      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) Fout
-        (atlas.nativeCharts centers terminalWidth a)) y‖≤entry := by
-    have mem : centers a+(terminalWidth:ℝ) • y ∈ tsupport (atlas.cutoff a) := by
-      change y∈tsupport (nativeOuterCutoff (atlas.cutoff a) (centers a) terminalWidth) at hy
-      rwa [nativeOuterCutoff_tsupport] at hy
-    let w := work base fund rad a
-    have good : w.Valid grade (tsupport (atlas.cutoff a)) (U a) (fun _ => charge) := validWindow a
-    have read := original_working_window_readings (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (place:=place)
-      (width:=width) (pulseWidth:=pulseWidth) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core)
-      (copies:=copies) (terminalWidth:=terminalWidth) (atlas:=atlas) (a:=a)
-      (window:=aligned base a) (fund:=fund a) (paint:=rad a) refSmooth refImm regular ranged hs solved
-      grade (U a) (opened a) (target a) (fun _ => charge) (hist a) c₀ c₁ (reserved a) rfl rfl rfl good (covered a)
-    obtain ⟨_,_,old,_,offset,jets,mean⟩ := read
-    let shift := (w.scale:ℝ)⁻¹ • (Fout-pre) ((pull a) w.center)
-    have balance := RegisteredChart.windowBalance table H₁ sep timed innerData paid physical
-      width α pulseWidth αp A (fun i => phases i.castSucc) (phases (Fin.last bCount)) book
-      g g₀ u place.graph_smooth place.tensor (atlas.chart a) (atlas.smoothChart a) w Fout shift
-      finalReg good.openDomain (fun _ hz => target a (good.material hz)) slopePos mean
-      prefixReg.1 (fun z _ => congrFun old.symm z) offset
-    let S := fun z => (αt^2)⁻¹ • initialSlowDefectCoordinates g₀ ((H₁).family A) u (atlas.chart a) z
-    let tail := c₀/strength^2+c₁*(w.eOld+w.t+w.μ)
-    have paidTail : tail≤entry/4 := allowance _ (lastError a)
-    have priceAt := RegisteredChart.priceAtCenter g Fout finalReg (atlas.chart a) (atlas.smoothChart a)
-      αt slopePos (centers a) y terminalWidth pulseWidth down (U a) w.domain w.observations
-      (opened a) good.openDomain mem good.observed (seen a mem) (target a (seen a mem)) S
-      (Prefix a) w.residual grade j hj cost tail (entry/2)
-      (tables.tensor a (centers a) terminalWidth within y mem j hj) (early a) jets balance
-    exact priceAt.trans (by linarith only [low,paidTail])
-  let h := entry
-  have seedBound := entrySpec
-  let start := start₀
-  have std : PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
-      ((terminalWidth:ℝ)*αt) 0 start := by
-    apply physicalIterationStandard_first atlas centers terminalWidth small blocks.block g Fout
-      ((terminalWidth:ℝ)*αt) finalReg h seedBound.1 seedBound.2.1
-    intro a y hy j hj
-    exact samples a y (atlas.native_window_subset_cutoff centers terminalWidth small a (subset_closure hy)) j hj
-  have zero : start.low atlas centers terminalWidth=0 :=
-    PhysicalIterationState.first_low atlas centers terminalWidth h seedBound.1 seedBound.2.1
-  have metricBound : start.amplitude≤metricCap := seedBound.2.2.trans
-    ((finiteExitCap_le_uniform atlas blocks analytic guard hg 0).trans ((min_le_left _ _).trans first))
-  have elliptic := geom centers terminalWidth small blocks.block Fout αt slopePos unit 0 start std metricBound
-  have sameMap : installedPosition Fout start.position ((terminalWidth:ℝ)*αt)=Fout := by
-    funext x
-    simp only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero]
-  rw [sameMap] at elliptic
-  refine ⟨samples,⟨std,seedBound.1,seedBound.2.1,seedBound.2.2,?_⟩,elliptic,zero,?_⟩
-  · rw [zero]; simp
-  · exact registeredStrictZero hg (start.low atlas centers terminalWidth) zero
+  exact registered_original_correction_entry_at_order
+    (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
+    (atlas:=atlas) (centers:=centers) (U:=U) grade le_rfl base fund rad refSmooth refImm regular ranged
+    hsf hds hd hs hn hz solved metricCap geom first slopePos unit down small slowRadius within
+    tables opened seen target cost low early hist charge budget c₀ c₁ reserved allowance
+    validWindow covered lastError
 
 #print axioms original_funded_entry_allowance
 #print axioms registered_original_correction_entry
