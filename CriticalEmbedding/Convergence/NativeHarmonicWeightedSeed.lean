@@ -120,14 +120,12 @@ theorem native_harmonic_projected_seed_jet
   have cont : Continuous x := continuous_const.add (continuous_id.const_smul (v:ℝ))
   have op : IsOpen O := opened.preimage cont
   let compose := ContinuousLinearMap.compL ℝ S S ℂ
-  have unit : ‖compose‖ ≤ 1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro a
-    rw [one_mul]
-    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-    exact fun b ↦ a.opNorm_comp_le b
+  have unit := ContinuousLinearMap.norm_compL_le ℝ S S ℂ
   let restrict : (S →L[ℝ] ℂ) →L[ℝ] (K →L[ℝ] ℂ) :=
     (ContinuousLinearMap.compL ℝ K S ℂ).flip K.subtypeL
+  letI : Norm ((S →L[ℝ] ℂ) →L[ℝ] (K →L[ℝ] ℂ)) :=
+    ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ)
+      (E := S →L[ℝ] ℂ) (F := K →L[ℝ] ℂ)
   have norm : ‖restrict‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro a
@@ -139,7 +137,7 @@ theorem native_harmonic_projected_seed_jet
   have lifted := (ForcingJet.linear op Subset.rfl restrict joined).increase
     (mul_le_of_le_one_left joined.budget.2.1 norm)
   have half := ForcingJet.scale op Subset.rfl (1/2:ℝ) lifted
-  have cost : |(1/2:ℝ)|*((2:ℝ)^m*price*fee) ≤ (2:ℝ)^m*price*fee/2 := by
+  have cost : |(1/2:ℝ)| * ((2:ℝ)^m*price*fee) ≤ (2:ℝ)^m*price*fee/2 := by
     apply le_of_eq
     rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2),one_div,inv_mul_eq_div]
   apply ForcingJet.congr op Subset.rfl (half.increase cost)
