@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49336602890",
+  "timestamp_utc": "2026-12-14T16:51:37Z",
+  "commit_sha": "74075ccc36160129359588d1e47e08af7f997c82",
+  "worker_session": "gh-actions-49336602890",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 493,
+    "removed": 119
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.ActualTerminalSmooth"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.terminal_row_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.terminal_carrier_smooth"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/ActualTerminalSmooth.lean": {
+      "bytes": 3479,
+      "git_blob_sha": "e9b9b7b936eaff5bcc01be1d3d06f6af44501a93"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 27.27,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.ActualTerminalSmooth",
+      "exit_code": 0,
+      "duration_sec": 21.53,
+      "output_bytes": 2192719
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.67,
+      "output_bytes": 1870
+    }
+  ]
+}
