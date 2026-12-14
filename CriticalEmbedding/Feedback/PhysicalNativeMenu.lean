@@ -78,10 +78,10 @@ variable {e : OpenPartialHomeomorph M (E n)} {F : M → E (criticalDim n)} {σ :
   (field : NativeAngularField «D» basis dC ξ o)
 
 
-variable (offset : X → Z) (W : Set X) (op : IsOpen W) (reg : ContDiffOn ℝ ∞ offset W)
+variable (offset : CriticalEmbedding.E n → Z) (W : Set (CriticalEmbedding.E n)) (op : IsOpen W) (reg : ContDiffOn ℝ ∞ offset W)
   (K : Set P) (read : P →L[ℝ] Z) (ρ : ℝ)
   (inside : ∀ x ∈ W, ∀ θ : K, (x,offset x + ρ • read θ.val) ∈ field.guard)
-  (gate : X → ℝ) (sg : ContDiff ℝ ∞ gate) (gs : tsupport gate ⊆ W)
+  (gate : CriticalEmbedding.E n → ℝ) (sg : ContDiff ℝ ∞ gate) (gs : tsupport gate ⊆ W)
 
 include op reg inside sg gs in
 private theorem native_gate_shape (θ : K) :
@@ -89,7 +89,9 @@ private theorem native_gate_shape (θ : K) :
   let phase : X → X × Z := fun x => (x,offset x + ρ • read θ.val)
   let std := EuclideanSpace.equiv (Fin n) ℝ
   have smooth : ContDiffOn ℝ ∞ phase W := contDiffOn_id.prodMk (reg.add contDiffOn_const)
-  have maps : Set.MapsTo phase W field.guard := fun x hx => inside x hx θ
+  have maps : Set.MapsTo phase W field.guard := by
+    intro x hx
+    exact inside x hx θ
   refine ground_cut_extension W op (fun x => field.physicalShape offset x (ρ • read θ.val)) ?_ gate sg gs
   exact (field.face.comp smooth maps).prodMk
     (((field.hessianForm_smooth std Complex.imCLM).comp smooth maps).prodMk
@@ -127,15 +129,14 @@ def physicalNativeMenu : CenteredGaussianMenu K n := by
     exact ⟨contDiff_fst,contDiff_const,sm.fst,sm.snd.fst,sm.snd.snd.fst,
       fun _ => sm.snd.snd.snd.fst,fun _ => sm.snd.snd.snd.snd⟩
 
-local notation "T₀" => field.physicalNativeMenu offset W op reg K read ρ inside gate sg gs
 
 /-- The angular integrability check holds even for centres where the
 underlying uncut sheet is only a set-theoretic extension. -/
 theorem physical_native_damping [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (z : X) :
-    Measurable (fun p : X × K => ((T₀).mark p.2 (0,z)).damping p.1 p.1) := by
+    Measurable (fun p : X × K => ((field.physicalNativeMenu offset W op reg K read ρ inside gate sg gs).mark p.2 (0,z)).damping p.1 p.1) := by
   let point := fun θ : K => (z,offset z + ρ • read θ.val)
   let std := EuclideanSpace.equiv (Fin n) ℝ
-  let hess := fun θ : K => markHessianForm (field.hessian (point θ)) std Complex.imCLM
+  let hess : K → ChartForm X := fun θ : K => markHessianForm (field.hessian (point θ)) std Complex.imCLM
   change Measurable (fun p : X × K => (gate z • hess p.2) p.1 p.1)
   by_cases hz : z ∈ W
   · have cp : Continuous point :=
@@ -159,7 +160,7 @@ theorem physical_native_damping [FiniteDimensional ℝ P] [MeasurableSpace P] [B
 width. Neither ground coefficient depends on that width. -/
 theorem physical_native_entry (z : X) (hz : z ∈ W) (one : gate z = 1) (θ : K) (r : ℝ) :
     let p := (z,offset z + ρ • read θ.val)
-    let m : PolynomialMark (Fin 1) n (criticalDim n) := (T₀).mark θ (r,z)
+    let m : PolynomialMark (Fin 1) n (criticalDim n) := (field.physicalNativeMenu offset W op reg K read ρ inside gate sg gs).mark θ (r,z)
     m.width = r ∧ m.weight = 1 ∧ m.frequency = ξ p ∧
       m.damping = markHessianForm (field.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
       m.chirp = markHessianForm (field.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM ∧
@@ -175,8 +176,12 @@ theorem physical_native_entry (z : X) (hz : z ∈ W) (one : gate z = 1) (θ : K)
         PolynomialMark (Fin 1) n (criticalDim n)) = _
     rw [one,one_smul]
   rw [eq]
-  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,field.damping_definite
-    (EuclideanSpace.equiv (Fin n) ℝ) (inside z hz θ)⟩
+  refine ⟨rfl,rfl,rfl,rfl,rfl,?_,?_,?_⟩
+  · exact (rfl : field.realGround (0 : Fin 2) p =
+      «D».groundVector z (ξ p) (field.right p (0 : Fin 2)))
+  · exact (rfl : field.realGround (1 : Fin 2) p =
+      «D».groundVector z (ξ p) (field.right p (1 : Fin 2)))
+  · exact field.damping_definite (EuclideanSpace.equiv (Fin n) ℝ) (p:=p) (inside z hz θ)
 
 #print axioms physicalNativeMenu
 #print axioms physical_native_damping
