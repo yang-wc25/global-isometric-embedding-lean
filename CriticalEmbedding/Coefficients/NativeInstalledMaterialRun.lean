@@ -1,0 +1,152 @@
+import CriticalEmbedding.Coefficients.NativeInstalledMaterialTables
+import CriticalEmbedding.Coefficients.NativeTerminalGrid
+
+/-!
+# Continuing the measured installation by the terminal material grid
+
+The order, windows and material costs determine the block prices and
+the common cap.  Every admissible state for the evaluator lies below
+three bounds, including the installed amplitude at every index.
+-/
+
+noncomputable section
+
+open Set Manifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped ContDiff NNReal
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open CriticalEmbedding.Reference _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing
+  Installation Correction.Phase1 Convergence.TerminalMaterialBlockPrices
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {κ «ι» J S V M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype J] [DecidableEq J]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M]
+
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+
+/-- The two possible material suppliers operate on the actual purchased
+site and sampling parameters. The fourth-source branch sees the same
+cap, epsilon and width used to form its grid. -/
+def NativeTerminalMaterialAt
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ V)
+    {A : BufferedScalarAtlas «ι» n M} (windows : MixedPriceGeometry A)
+    (carry : ∀ i, tsupport (A.part i) ⊆ windows.window i)
+    (r : ℕ) (T : TerminalMaterialBlockPrices) {B : PhysicalTransferBlocks A}
+    (exp : (B.block r).ε = blockExponent r/2048)
+    {g : Draft.Metric n M} {F : M → Y} (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F)
+    {μ : ℝ} (hμ : 0 < μ) (unit : μ ≤ 1)
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {p : PhysicalIterationState (n:=n) (M:=M)}
+    (std : PhysicalIterationStandard A c s hs B.block g F ((s : ℝ)*μ) r p)
+    (small : p.amplitude ≤ nativeCommonCap (κ:=κ) (q:=q) j β u A windows r T) : Prop :=
+  let par := nativeSampling (κ:=κ) (q:=q) j β u A windows r T
+  let base := physicalMixedSite A windows c s hs (B.block r) g F smooth μ hμ unit
+    r par.β par.beta_pos.le par.fine_width p
+    (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+  PhysicalIterationStandard.TerminalFourthSourceSupply (κ:=κ) (q:=q) (j:=j) (β:=β) (u:=u)
+    (inverse:=T.inverse) (kernel:=T.kernel) (cost:=T.bills) (terminalRow:=T.row)
+    (base:=base) (m:=T.nativeOrder r) std rfl exp small rfl carry
+    (Convergence.Checks.outputGrade (blockExponent (r+1))) T.primaryMove T.primaryError ∨
+  PhysicalIterationStandard.MaterialFactorySupply (κ:=κ) (q:=q) (j:=j) (β:=β) (u:=u)
+    (inverse:=T.inverse) (kernel:=T.kernel) (cost:=T.bills) (terminalRow:=T.row)
+    (base:=base) (m:=T.nativeOrder r) std
+    (Convergence.Checks.outputGrade (blockExponent (r+1))) T.primaryMove T.primaryError
+
+/-- Continue on the blocks priced before installation. No recorded
+four-weight provider is inferred from a material return. The actual
+position series is obtained directly from the prescribed-block run. -/
+theorem native_installed_material_run
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ V)
+    (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
+    (carry : ∀ i, tsupport (A.part i) ⊆ windows.window i)
+    (plan : ℕ → TerminalMaterialBlockPrices)
+    (order : ∀ r, (plan r).demand ≤ Convergence.Checks.outputGrade (blockExponent (r+1)))
+    (g : Draft.Metric n M) (cut : ∀ i z, |A.cutoff i z| ≤ 1)
+    (h₇ : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    {cb db radius : ℝ} (hcb : 0 < cb) (hdb : 0 < db) (hr : 0 < radius)
+    (requestedJ : ℕ) (L α : ℝ) :
+    let par := fun r ↦ nativeSampling (κ:=κ) (q:=q) j β u A windows r (plan r)
+    let common := fun r ↦ nativeCommonCap (κ:=κ) (q:=q) j β u A windows r (plan r)
+    let commonPos := fun r ↦ nativeCommonCap_pos (κ:=κ) (q:=q) j β u A windows r (plan r)
+    let total := fun r ↦ nativeTotals (κ:=κ) (q:=q) j β u A windows r (plan r)
+    let guard := nativeCommonHeightGuard g A cut h₇ hcb hdb radius
+    let hg := (nativeCommonHeightGuard_spec g A cut h₇ hcb hdb hr).1
+    let price := nativeInstalledReferencePrice g A
+    let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+    let asked := max 1 (max requestedJ (need+1))
+    ∀ (B : PhysicalTransferBlocks A)
+      (observed : ObservedQuarticBlockPrices B (nativeMaterialComparison total) (nativeMaterialVelocity total)),
+      (∀ r, CorrectionSourceObservation A (B.block r)
+        (quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r))) →
+    ∀ (metric : ℝ) (mpos : 0 < metric) (request : ℕ → ℝ) (req : ∀ r, 0 < request r),
+    let initial := weightInitialAllowance (nativeGridRequest request (common 0)) metric
+    let positive := weightInitialAllowance_pos (nativeGridRequest_pos req (commonPos 0)) mpos
+    let h := installedQuarticAmplitude A B initial guard hg
+    let spec := installedQuarticAmplitude_spec A B initial positive guard hg
+    let G := max (asked+1) (max 2 (max (B.block 0).grade (B.block 1).grade))
+    let orders := allQuarticOrders B (nativeGridFeedbackDepth n)
+    ∀ (F : M → Y) (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+      (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+      (installed : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial)
+        (hα:=positive) (guard:=guard) (hg:=hg) height cb db F s μ),
+      OriginalFeedbackRefinement A B g F c s hs μ L α guard hg initial G →
+      (∀ i, ∀ y ∈ A.observationSet c s i, ∀ k : ℕ, 1 ≤ k → k ≤ G →
+        ‖iteratedFDeriv ℝ (k+1) (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) y‖ ≤ 1/2) →
+    ∃ budget : ℕ → ℝ, (∀ r, 0 < budget r ∧ budget r ≤ initial r) ∧ budget 0 = initial 0 ∧
+      installedQuarticAmplitude A B budget guard hg = h ∧
+      ∀ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ budget r) → h ≤ tail 0 →
+      let clipped := fun r ↦ min (min (tail r) (common r)) h
+      installedQuarticAmplitude A B clipped guard hg = h ∧
+      EndpointReferenceTable A B c s F clipped guard hg ∧
+      ((∀ r (p : PhysicalIterationState (n:=n) (M:=M))
+          (std : PhysicalIterationStandard A c s hs B.block g F ((s : ℝ)*μ) r p),
+          p.amplitude ≤ h → p.amplitude ≤ finiteExitCap A B tail guard hg r →
+          ∀ small : p.amplitude ≤ common r, ‖p.low A c s‖ < guard →
+          PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r (orders r) p →
+          QuarticFeedbackPassRows A B (nativeGridFeedbackDepth n) c s hs g F μ guard r p →
+          IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p →
+          FirstBlockFeedbackHessianAt A B orders c s F r p →
+          NativeTerminalMaterialAt (κ:=κ) (q:=q) (B:=B) j β u windows carry r (plan r)
+            (observed.prices r).2.1 installed.1 hμ unit std small) →
+        FixedScaleQuarticResult A B.block g F c s hs μ (fun r ↦ (par r).β)
+          (finiteExitCap A B clipped guard hg) guard h spec.1 spec.2.1) := by
+  intro par common commonPos total guard hg price need asked B observed higher metric mpos request req
+    initial positive h spec G orders F c s hs μ hμ unit installed refinement rows
+  obtain ⟨shape,source,move,comparison⟩ := nativeMaterialSourcePrices total plan order observed higher
+  have first : h ≤ common 0 := installedAmplitude_le_preordered_grid A B guard hg request (common 0) metric
+  obtain ⟨budget,paid,zero,same,read⟩ :=
+    refinement.installed_material_tables (h₇:=h₇) (height:=height) positive installed
+      (observed.preordered_feedback_grade requestedJ) rows
+  refine ⟨budget,paid,zero,same,?_⟩
+  intro tail smaller head clipped
+  obtain ⟨amount,entered,table,readings⟩ := read tail smaller head
+  have tight := table.restrict_common_grid common (fun r ↦ (smaller r).1) commonPos
+    (amount.le.trans first)
+  rw [amount] at tight
+  obtain ⟨_,_,installedAmount,_,installedTable,_⟩ := tight
+  refine ⟨installedAmount,installedTable,?_⟩
+  intro factory
+  have supply := quarticReturnAvailable_of_terminal_material_on_blocks (κ:=κ) (q:=q)
+    j β u A windows carry B plan shape source c s hs g F installed.1 μ hμ unit tail
+    (fun r ↦ (smaller r).1) guard hg h spec.1 entered
+  obtain ⟨valid,entry,returns,_⟩ := supply move comparison first (by
+    intro r p std initialBound cap small low
+    obtain ⟨correction,incoming,hessian⟩ := readings r p std initialBound cap low
+    have passes := quarticFeedbackPassRows_of_source (B:=B) (depth:=nativeGridFeedbackDepth n)
+      hs correction
+    exact factory r p std initialBound cap small low correction passes incoming hessian)
+  exact installed.prescribed_block_result (h₇:=h₇) (positive:=positive) (height:=height)
+    cut hcb hdb (nativeCommonHeightGuard_spec g A cut h₇ hcb hdb hr).2.2.2
+    observed c hs hμ unit clipped (fun r ↦ (par r).β) valid
+    (fun r ↦ (par r).beta_pos.le) (fun r ↦ (par r).fine_width) entry returns
+
+#print axioms native_installed_material_run
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
