@@ -1,0 +1,22 @@
+$ lake build CriticalEmbedding.Feedback.HistoryQuarticAvoidance
+[exit=1 duration=22.48s]
+✖ [1980/1980] Building CriticalEmbedding.Feedback.HistoryQuarticAvoidance (10s)
+warning: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean: imports `Mathlib.Probability.Independence.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.setup.json --json
+error: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean:41:39: Application type mismatch: The argument
+  eqn
+has type
+  encode e = encode f
+but is expected to have type
+  ↑e = ↑f
+in the application
+  congrArg Prod.fst eqn
+error: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean:70:41: type class instance expected
+  ?m.151
+info: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean:105:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quartic_stratum_joint_avoidance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Feedback.HistoryQuarticAvoidance
+error: build failed
