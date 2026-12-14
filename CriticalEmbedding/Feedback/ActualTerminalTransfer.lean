@@ -56,10 +56,10 @@ private theorem terminal_chart_transfer (site : Site) (o b : L) {O Z : Set X}
     (show EqOn q moved overlap from fun z hz => same z hz).eventuallyEq_of_mem (opened.mem_nhds hx)
   have dead (x : X) (hx : x ∈ ob.target) (inactive : ob.symm x ∉ H) :
       q =ᶠ[𝓝 x] fun _ => 0 := by
-    have near : ∀ᶠ y in 𝓝 x, ob.symm y ∉ H :=
+    have outside : ∀ᶠ y in 𝓝 x, ob.symm y ∉ H :=
       (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hx)).preimage_mem_nhds
         (closed.isOpen_compl.mem_nhds inactive)
-    filter_upwards [ob.open_target.mem_nhds hx,near] with y hy out
+    filter_upwards [ob.open_target.mem_nhds hx,outside] with y hy out
     exact away y hy out
   have globalSmooth : ContDiffOn ℝ ∞ q ob.target := by
     intro x hx
