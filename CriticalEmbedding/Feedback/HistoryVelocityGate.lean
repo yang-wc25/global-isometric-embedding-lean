@@ -51,7 +51,7 @@ theorem history_velocity_gate (par : PhysicalFeedbackParameters n stage) (m dept
     rw [abs_of_nonneg bn,abs_of_nonneg fn]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right weightBound bn) (by positivity)
   have enough : tariff t*h^par.η ≤ 1 := by
-    simpa only [one_mul,pow_one,mul_comm] using paid h 1 hp small one_pos le_rfl 1 le_rfl
+    simpa only [one_mul,mul_one,pow_one,mul_comm] using paid h 1 hp small one_pos le_rfl 1 le_rfl
       (tariff t) (tn t) (Finset.single_le_sum (f:=tariff) (fun i _ => tn i) (Finset.mem_univ t))
   have full : (2:ℝ) ≤ J := by
     exact_mod_cast (show 2 ≤ J by unfold J quarticFeedbackOrder; omega)
@@ -65,7 +65,7 @@ theorem history_velocity_gate (par : PhysicalFeedbackParameters n stage) (m dept
     _ = ((1+(2:ℝ)^J*(2*freq))*((Real.sqrt s*Real.sqrt mass)*base t))*h^(-par.η) := by ring
     _ ≤ tariff t*h^(-par.η) := mul_le_mul_of_nonneg_right fee (Real.rpow_nonneg hp.le _)
     _ = tariff t*h^par.η*h^(-(2*par.η)) := by
-      rw [mul_assoc,← Real.rpow_add hp,show par.η + -(2*par.η) = -par.η by ring]
+      rw [mul_assoc (tariff t) (h^par.η),← Real.rpow_add hp,show par.η + -(2*par.η) = -par.η by ring]
     _ ≤ h^(-(2*par.η)) := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) enough
     _ ≤ h^(-((J:ℝ≥0):ℝ)*τ) := Real.rpow_le_rpow_of_exponent_ge hp h1 slack
     _ ≤ _ := le_mul_of_one_le_right (Real.rpow_nonneg hp.le _) (by exact_mod_cast one)
