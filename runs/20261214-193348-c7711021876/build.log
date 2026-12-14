@@ -1,0 +1,48 @@
+$ lake build CriticalEmbedding.Feedback.PrepaidMaterialCeilings
+[exit=0 duration=16.07s]
+⚠ [812/812] Built CriticalEmbedding.Feedback.PrepaidMaterialCeilings (4.4s)
+warning: CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (812 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=1.86s]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registeredMaterialCeiling_spec : ∀ (cap : { v // 0 < v })
+  (cost : ℝ),
+  have amount := CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registeredMaterialCeiling cap cost;
+  0 < amount ∧ amount ≤ 1 ∧ amount ≤ ↑cap ∧ |cost| * amount ≤ 1 ∧ max 1 |cost| * amount ≤ 1
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registeredMaterialCeiling_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_material_ceilings_with_first_exit : ∀
+  (cap : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → { v // 0 < v }) (weight : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ)
+  (A₀ B₀ u₀ v₀ w₀ A₁ B₁ u₁ v₁ w₁ : ℝ),
+  ∃ t₀ t₁,
+    0 < t₀ ∧
+      0 < t₁ ∧
+        t₀ ≤ ↑(cap 0 A₀ B₀ u₀ v₀ w₀) ∧
+          t₁ ≤ ↑(cap 1 A₁ B₁ u₁ v₁ w₁) ∧
+            ∀ (A B u v w : ℕ → ℝ),
+              A 0 = A₀ →
+                B 0 = B₀ →
+                  u 0 = u₀ →
+                    v 0 = v₀ →
+                      w 0 = w₀ →
+                        A 1 = A₁ →
+                          B 1 = B₁ →
+                            u 1 = u₁ →
+                              v 1 = v₁ →
+                                w 1 = w₁ →
+                                  ∃ ceiling,
+                                    (∀ (k : ℕ), 0 < ceiling k) ∧
+                                      ceiling 0 = t₀ ∧
+                                        ceiling 1 = t₁ ∧
+                                          ∀ (k : ℕ),
+                                            ceiling k ≤ 1 ∧
+                                              ceiling k ≤ ↑(cap k (A k) (B k) (u k) (v k) (w k)) ∧
+                                                |weight k (A k) (B k) (u k) (v k) (w k)| * ceiling k ≤ 1 ∧
+                                                  max 1 |weight k (A k) (B k) (u k) (v k) (w k)| * ceiling k ≤ 1
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_material_ceilings_with_first_exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
