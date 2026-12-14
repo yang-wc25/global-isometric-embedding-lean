@@ -29,14 +29,6 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
-
 namespace MatchedEnergyRoom
 
 private theorem linkedPositiveDegree (m : ℕ) : 0 < m+1-m/20 := by omega
@@ -91,9 +83,27 @@ local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Angles" => Torus (n/20)
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+private abbrev linkedModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev linkedModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
+private abbrev linkedModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] linkedModelNorm linkedModelSpace linkedModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -109,7 +119,7 @@ local notation "Nrm" => normalSpace (I := I₀) f
 local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
   (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
@@ -167,6 +177,9 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
+-- Do not traverse the entire physical chart again for a section-variable warning.
+set_option linter.unusedSectionVars false
+
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 
@@ -181,32 +194,44 @@ open NestedCarrierResolution
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
   (l : FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-local notation "T" => getM l
+include l in
+private abbrev homologyRoomOfLink : MatchedEnergyRoom (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames :=
+  getM l
+
+local notation "T" => homologyRoomOfLink (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 local notation "p₀" => MatchedEnergyRoom.center T
 local notation "H₀" => MatchedEnergyRoom.physical T
 local notation "a" => Subtype.val (Subtype.val p₀)
 local notation "j₀" => EnergySliceProductCharts.Realization.target (MatchedEnergyRoom.boxes T)
 local notation "N₀" => EnergySliceProductCharts.Realization.sourceBound (MatchedEnergyRoom.boxes T)
 local notation "f₀" => EnergySliceProductCharts.inclusionGerm (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p₀
-local notation "src" => carrier (EnergySliceProductCharts.small H₀) (EnergySliceProductCharts.big H₀) f₀ j₀ N₀
+
+private abbrev homologyRadius : RadiusPair (EnergySliceProductCharts.small H₀) :=
+  carrier (EnergySliceProductCharts.small H₀) (EnergySliceProductCharts.big H₀) f₀ j₀ N₀
+
+local notation "src" => homologyRadius (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 local notation "g₀" => ({v : EnergyTangentProduct (Subtype.val a) |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val a) v) 0 α)} :
   Set (EnergyTangentProduct (Subtype.val a)))
-local notation "Xloc" => TopCat.of (Prod.fst (Subtype.val (smallN T)))
-local notation "d₁" => SignedSubspaceChains.deck τ (Prod.fst (Subtype.val (smallN T))) (Subtype.property (smallN T))
+local notation "Xloc" => TopCat.of (Prod.fst (Subtype.val (smallN (getM l))))
+local notation "d₁" => SignedSubspaceChains.deck τ (Prod.fst (Subtype.val (smallN (getM l)))) (Subtype.property (smallN (getM l)))
 local notation "chart" => smallTangentSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
-local notation "entry" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S T
+local notation "entry" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l)
 local notation "actualIso" => linkedSmallRectangleIso (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 
 theorem linked_small_room_homology (k : ℕ) : IsIso (NormalProductHomology.induced entry k) := by
   let σ₀ := LowNormalHomology.point (X := Xloc) (PrimitiveRectangleHomology.basepoint (X := Xloc) src chart)
   have ev := small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S T σ₀
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l) σ₀
   have primitive := small_class_primitive (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l
     (CostalkFlagProducts.vertexPoint σ₀)
-  exact linkedRoomIso (P := region τ smallGood (smallN T)) (X := Xloc)
+  exact linkedRoomIso (P := region τ smallGood (smallN (getM l))) (X := Xloc)
     (H₀).small g₀ (H₀).source_good src actualIso d₁
     cDim (linkedPositiveDegree n) (H₀).dimension chart
     (smallTangentSheet_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l)
