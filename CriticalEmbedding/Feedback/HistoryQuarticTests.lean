@@ -244,6 +244,7 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
   have card:S.card=2:=by simp [S,ne]
   rw [card] at res
   apply res
+  dsimp only
   intro y
   let tail:= (m.support.erase a).erase b
   have irrelevant(i:Key)(hi:i∈tail):i∉S:=by
@@ -308,6 +309,7 @@ private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [Decidab
   have card:S.card=1:=Finset.card_singleton _
   rw [card,pow_one] at bound
   apply bound
+  dsimp only
   intro y
   let read:=MeasurableEquiv.piUnique (fun i:↥S=>Θ i.val)
   have pres:=measurePreserving_piUnique (fun i:↥S=>μ i.val)

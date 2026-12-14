@@ -121,7 +121,10 @@ theorem registered_ball_projection_interpolation_from {V : Type*}
           ih k (by omega)
         have upper : ∀ y ∈ ball c R,
             (δ:ℝ)^(L+k+2) * ‖iteratedFDeriv ℝ (L+k+2) f y‖ ≤ (1+(1/2:ℝ)^l*P)*b (k+2) := by
-          simpa only [Nat.add_assoc] using ih (k+2) fit
+          intro y hy
+          have same := congrArg (fun j : ℕ => (δ:ℝ)^j * ‖iteratedFDeriv ℝ j f y‖)
+            (show L+k+2 = L+(k+2) by omega)
+          exact same.trans_le (ih (k+2) fit y hy)
         have step := registered_ball_projection_middle f c R δ sm tp inside (L+k) lower upper x hx
         let Q := 1+(1/2:ℝ)^l*P
         have qp : 0 ≤ Q := by unfold Q; positivity
@@ -134,7 +137,9 @@ theorem registered_ball_projection_interpolation_from {V : Type*}
               dsimp only [Q]
               rw [pow_succ]
               linarith only [h]
-        simpa only [Nat.add_assoc] using step.trans reduced
+        have same := congrArg (fun j : ℕ => (δ:ℝ)^j * ‖iteratedFDeriv ℝ j f x‖)
+          (show L+(k+1) = L+k+1 by omega)
+        exact same.trans_le (step.trans reduced)
   intro j hj x hx
   have tends : Tendsto (fun l : ℕ => (1+(1/2:ℝ)^l*P)*b j) atTop (𝓝 (b j)) := by
     have h := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
@@ -208,7 +213,8 @@ theorem sampled_ball_jet_interpolation_from {V : Type*}
   · exact (low.2 k small x hx).trans paid.1
   · have eqn : k = L+(k-L) := by omega
     have count : k-L ≤ m := by omega
-    simpa only [←eqn] using paid.2 (k-L) count x hx
+    exact (congrArg (fun j : ℕ => (d:ℝ)^j * ‖iteratedFDeriv ℝ j f x‖) eqn).trans_le
+      (paid.2 (k-L) count x hx)
 
 #print axioms registered_ball_projection_budget
 #print axioms registered_ball_projection_budget_bounds
