@@ -144,6 +144,24 @@ theorem SamplingEntry.material_payments
 
 #print axioms SamplingEntry.material_payments
 
+private theorem primary_of_same_fields (r : ℕ) (loss : SamplingLosses Test)
+    (a b : SamplingPrices Test) (mult : a.multiplicity = b.multiplicity)
+    (nodes : a.nodes = b.nodes) (mass : a.mass = b.mass)
+    (intensity : a.intensity = b.intensity) (shape : a.shape = b.shape)
+    (frequency : a.frequency = b.frequency) :
+    (sampledSeed ag win r loss a).primary = (sampledSeed ag win r loss b).primary ∧
+    (sampledSeed ag win r loss a).primaryCount = (sampledSeed ag win r loss b).primaryCount := by
+  let count := fun t ↦ samplingGridCountRate n t 2 loss.dimension loss.exponent
+  let m := samplingGrade r
+  let d := nativeGridFeedbackDepth n r
+  let chart := returnedVelocityAtlasBudget ag win.window win.closed win.inside m d
+  let rate := fun t x y z ↦ sampledPrimarySeedRate (count t) x y z chart (quarticFeedbackOrder m d)
+  change rate (a.multiplicity*a.nodes) (a.mass*a.intensity) a.shape a.frequency =
+        rate (b.multiplicity*b.nodes) (b.mass*b.intensity) b.shape b.frequency ∧
+      count (a.multiplicity*a.nodes) = count (b.multiplicity*b.nodes)
+  rw [mult,nodes,mass,intensity,shape,frequency]
+  exact ⟨rfl,rfl⟩
+
 /-- The final reserve index appearing in an admitted row can differ
 from the earlier requested index. Its extra purchases cannot change
 the physical velocity budget, the letter growth, or the inverse. -/
@@ -157,9 +175,15 @@ theorem SamplingEntry.material_primary
     (plan.seed r).primaryCount = raised.primaryCount ∧
     plan.inverse r = p.inverse := by
   intro base raised chosen
-  obtain ⟨_,_,_,_,_,seed,inverse,_⟩ := entry
-  rw [seed,inverse,chosen]
-  exact ⟨rfl,rfl,rfl⟩
+  obtain ⟨l,_,_,_,_,seed,inverse,_⟩ := entry
+  have same := primary_of_same_fields ag win r (loss r)
+    ((price r).reserve n r l (raw r) metric) (p.observerPrimary ag win collar r)
+    (congrArg SamplingPrices.multiplicity chosen) (congrArg SamplingPrices.nodes chosen)
+    (congrArg SamplingPrices.mass chosen) (congrArg SamplingPrices.intensity chosen)
+    (congrArg SamplingPrices.shape chosen) (congrArg SamplingPrices.frequency chosen)
+  exact ⟨(congrArg NativeGridSeedCosts.primary seed).trans same.1,
+    (congrArg NativeGridSeedCosts.primaryCount seed).trans same.2,
+    inverse.trans (congrArg SamplingPrices.inverse chosen)⟩
 
 #print axioms SamplingEntry.material_primary
 
