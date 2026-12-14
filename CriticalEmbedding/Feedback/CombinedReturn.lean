@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.RegisteredRollResponse
+import CriticalEmbedding.Feedback.RadialSignedTrial
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -70,79 +71,6 @@ variable (Rᵣ:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (o
     (Eᵣ:ReachedGaussianPartition Rᵣ)
 variable (Hᵣ : ReachedGaussianTarget Rᵣ Eᵣ)
 open scoped NNReal
-
-/-- One simultaneous correction using the signed response matrix, with
-the sign convention of registered_slot_feedback. -/
-def registeredSignedStep {I : Type*} [Fintype I]
-    (B : I → ℝ) (R₀ : I → I → ℝ) (t : I → ℝ) (i : I) : ℝ :=
-  1 - (∑ j, t j * R₀ i j) / B i
-
-/-- Finite trials computed before choosing any solution. -/
-def registeredSignedTrial {I : Type*} [Fintype I]
-    (B : I → ℝ) (R₀ : I → I → ℝ) : ℕ → I → ℝ
-  | 0 => fun _ => 1
-  | k+1 => registeredSignedStep B R₀ (registeredSignedTrial B R₀ k)
-
-theorem registered_signed_step_bound {I : Type*} [Fintype I]
-    (B : I → ℝ) (R₀ : I → I → ℝ) (floor : ∀ i, 0 < B i)
-    {η : ℝ} (rows : ∀ i, ∑ j, |R₀ i j| ≤ η * B i)
-    (x y : I → ℝ) {gap : ℝ} (nn : 0 ≤ gap) (bound : ∀ i, |x i - y i| ≤ gap)
-    (i : I) :
-    |registeredSignedStep B R₀ x i - registeredSignedStep B R₀ y i| ≤ η * gap := by
-  have eq : registeredSignedStep B R₀ x i - registeredSignedStep B R₀ y i =
-      (∑ j, (y j-x j)*R₀ i j) / B i := by
-    simp only [registeredSignedStep,sub_mul,Finset.sum_sub_distrib,sub_div]
-    ring
-  rw [eq,abs_div,abs_of_pos (floor i)]
-  apply (div_le_iff₀ (floor i)).mpr
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  rw [mul_comm η gap,mul_assoc]
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (rows i) nn)
-  rw [Finset.mul_sum]
-  refine Finset.sum_le_sum ?_
-  intro j _
-  rw [abs_mul,abs_sub_comm]
-  exact mul_le_mul_of_nonneg_right (bound j) (abs_nonneg _)
-
-theorem registered_signed_trial_box {I : Type*} [Fintype I]
-    (B : I → ℝ) (R₀ : I → I → ℝ) (floor : ∀ i, 0 < B i)
-    {η : ℝ} (small : η < 1/2) (rows : ∀ i, ∑ j, |R₀ i j| ≤ η * B i)
-    (k : ℕ) : ∀ i, |registeredSignedTrial B R₀ k i| ≤ 2 := by
-  induction k with
-  | zero => intro i; norm_num [registeredSignedTrial]
-  | succ k ih =>
-    intro i
-    have h := registered_signed_step_bound B R₀ floor rows (registeredSignedTrial B R₀ k)
-      (fun _ => 0) (by norm_num : (0:ℝ) ≤ 2) (fun j => by simpa only [sub_zero] using ih j) i
-    have zero : registeredSignedStep B R₀ (fun _ => 0) i = 1 := by simp [registeredSignedStep]
-    rw [zero] at h
-    rw [registeredSignedTrial]
-    apply abs_le.mpr
-    constructor <;> linarith only [(abs_le.mp h).1,(abs_le.mp h).2,small]
-
-theorem registered_signed_trial_gap {I : Type*} [Fintype I]
-    (B : I → ℝ) (R₀ : I → I → ℝ) (floor : ∀ i, 0 < B i)
-    {η : ℝ} (nn : 0 ≤ η) (small : η < 1/2) (rows : ∀ i, ∑ j, |R₀ i j| ≤ η * B i)
-    (u : I → ℝ) (close : ∀ i, |u i-1| ≤ η/(1-η))
-    (solve : ∀ i, u i * B i = B i - ∑ j, u j * R₀ i j)
-    (k : ℕ) : ∀ i, |u i-registeredSignedTrial B R₀ k i| ≤ η^k := by
-  induction k with
-  | zero =>
-    intro i
-    rw [registeredSignedTrial,pow_zero]
-    exact (close i).trans ((div_le_one (by linarith only [small] : 0 < 1-η)).mpr
-      (by linarith only [small]))
-  | succ k ih =>
-    intro i
-    have fixed : registeredSignedStep B R₀ u i = u i := by
-      apply (mul_right_cancel₀ (floor i).ne')
-      rw [registeredSignedStep,sub_mul,one_mul,div_mul_cancel₀ _ (floor i).ne',solve i]
-    have step := registered_signed_step_bound B R₀ floor rows u (registeredSignedTrial B R₀ k)
-      (pow_nonneg nn _) ih i
-    rw [fixed,← pow_succ'] at step
-    exact step
-
-#print axioms registered_signed_trial_gap
 
 set_option maxHeartbeats 6000000 in
 /-- All fourth thresholds at the six-coordinate entry of the integral

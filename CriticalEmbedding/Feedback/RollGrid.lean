@@ -237,7 +237,7 @@ set_option maxHeartbeats 88000000 in
 /-- The physical reading and the signed source use one set of rotated fields.
 Both polarizations may move. The wide Gram bill retains the square of the
 packet width, including in the signed sum over all active lattice cells. -/
-theorem RegisteredFailedStage.radial_roll_grid_quote
+theorem RegisteredFailedStage.radial_roll_grid_quote_intensity
     {weightL α : ℝ} (ha : 0 < α)
     (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
     (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
@@ -333,7 +333,9 @@ theorem RegisteredFailedStage.radial_roll_grid_quote
         (E₀.sharedTargets F order scalar k).densityRead F E₀ order k scalar i j z) (fees k).2) →
     Real.sqrt mass * Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees) ≤ (radius:ℝ) →
     shape ≤ (quoted:ℝ) → value ≤ (freq:ℝ) →
-    ((W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+    (∀ a, t a ≤ (Real.sqrt mass *
+      Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees))^2) ∧
+    (((W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
         ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
           site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude
             (site.fourthExit stage).δ 11 11)) ∧
@@ -358,7 +360,7 @@ theorem RegisteredFailedStage.radial_roll_grid_quote
       (site.amplitude^(2:ℝ)*(err:ℝ)) ∧
       RegisteredProjectionWitness (src a) (registeredProjectionLevel m (m+(depth-520+1))
         (registeredKPrice (m+(depth-520+1)) shape value (max 1 weightL) μ)
-        (site.amplitude^(2:ℝ)*(err:ℝ))) := by
+        (site.amplitude^(2:ℝ)*(err:ℝ)))) := by
   intro stage m depth site R counts observed collars rate value positive rooms T reg w fit F exit
     E₀ kept bumps s step order deg scalar arity layout packets atoms d H₀ δ tariff V₁ repair shape cap₀
   classical
@@ -665,11 +667,14 @@ theorem RegisteredFailedStage.radial_roll_grid_quote
     obtain ⟨j,hj⟩ := active l hl
     exact (reach i l j y hj k).trans_eq (mul_comm s 4)
   intro radius freq quoted err A₀ move₀ last₀ J fees mass sheet lawBound sheetsBound prices bound profile frequency
-  have intensity (a : Fin W.weight.count) : t a ≤ (radius:ℝ)^2 := by
-    have cap := E₀.charged_grid_atomic_intensity_le F order (depth-520) J scalar (roomAt a)
+  have atomic (a : Fin W.weight.count) : t a ≤ (Real.sqrt mass *
+      Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees))^2 :=
+    E₀.charged_grid_atomic_intensity_le F order (depth-520) J scalar (roomAt a)
       (pick a).1 ⟨s,sp⟩ w within (center a) (hc a) fees (prices _ _) mass sheet
       (lawBound _) (sheetsBound _ _) (atom a) (angle a)
-    exact cap.trans (pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) bound 2)
+  refine ⟨atomic,?_⟩
+  have intensity (a : Fin W.weight.count) : t a ≤ (radius:ℝ)^2 :=
+    (atomic a).trans (pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) bound 2)
   let ε := site.amplitude^(2:ℝ)*(err:ℝ)
   by_cases failure : ∃ a, RegisteredJointExcess (src a) m δ cap₀ ε
   · obtain ⟨a,bad⟩ := failure
@@ -757,11 +762,146 @@ theorem RegisteredFailedStage.radial_roll_grid_quote
   rcases charge with exactCaps | ⟨upper,paid₂⟩
   · exact exactCaps
   intro a
-  have cap := E₀.charged_grid_atomic_intensity_le F order (depth-520) J scalar (roomAt a)
-    (pick a).1 ⟨s,sp⟩ w within (center a) (hc a) fees (prices _ _) mass sheet
-    (lawBound _) (sheetsBound _ _) (atom a) (angle a)
   exact registered_joint_weight_intensity (nn (key a)) (upper (key a))
-    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) cap paid₂
+    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) (atomic a) paid₂
+
+#print axioms RegisteredFailedStage.radial_roll_grid_quote_intensity
+
+/-- Preserve both original alternatives on the very same selected columns. -/
+theorem RegisteredFailedStage.radial_roll_grid_quote
+    {weightL α : ℝ} (ha : 0 < α)
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (sheets slots : ℕ)
+    {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ} :
+    let stage := failed.stage
+    let m := (chosen.block (stage+1)).grade
+    let depth := nativeGridFeedbackDepth n stage
+    let site := roomSite
+    ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
+      (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x,
+    (∀ x, (R x).packet.count ≤ sheets) →
+    (∀ x, (R x).active ⊆ site.obs (owner x)) →
+    (∀ x, Metric.closedBall (R x).center (2*(R x).radius) ⊆
+      CenteredGaussianMenu.sourceInterior site (owner x)) →
+    ∀ rate value : ℝ, ∀ positive : 0 < rate,
+    (∀ x, (R x).ground.cut = physicalGroundCutoff n ∧ (R x).packet.PolynomialGaussianBounds r rate value) →
+    ∀ (T : SymmetricTensorSection (I:=IM) (M:=M))
+      (reg : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target),
+    let w : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ fit : ∀ x : M, 32*(w:ℝ) ≤ (R x).radius,
+    let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+    let exit : Site := {(site.fourthExit stage) with demand := T}
+    ∀ E₀ : ReachedGaussianPartition F, E₀.width = (fun x ↦ (F x).radius/2) → E₀.PhysicalBumps F w →
+    let s := Real.sqrt (secondaryAmplitude site.amplitude ^ blockExponent stage)
+    let step : Pos := ⟨s*site.amplitude^P.β,mul_pos (Real.sqrt_pos.mpr
+      (Real.rpow_pos_of_pos (Real.rpow_pos_of_pos site.positive (4097/4096:ℝ)) _)) (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ (order deg : ℕ) (scalar : ℝ) (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+      (layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1)
+      (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+        RadialFixedMomentPacket (arity i) deg slots),
+    let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+    let d : Pos := ⟨Real.sqrt exit.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos exit.positive _)⟩
+    let H₀ := quarticFeedbackOrder m depth
+    let δ : Pos := ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩
+    let tariff := fun N : ℕ => (2:ℝ)^(N+1)*materialNativeAmplitudePrice exit.atlas
+      ⟨exit.window,exit.closed,exit.inside⟩ (N+1)*((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let V₁ := max 1 (max value (max (weightL/α) (max (tariff H₀) (tariff (H₀+1)))))
+    let repair := registeredRollReceiptPrice n H₀ V₁
+    let shape := tariff H₀ + repair*((1+value)*tariff (H₀+1)*weightL/α)
+    let cap₀ := registeredKPrice (max m 2) shape value (max 1 weightL) μ
+    ∃ prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+      GlobalSamplingPrimary ((F i.val).packet.commonBody) n M,
+    (let band : blockExponent stage = blockExponent stage ∨
+         blockExponent stage = blockExponent stage+2*P.secondary.β := Or.inl rfl
+     let frozen := fun i : ↥E₀.labels =>
+       E₀.chargedGridPrimary F order (depth-520) scalar P.secondary band i s step
+     let budget := s^2 * registeredRollGramCost H₀ V₁ (registeredRollProfilePrice n H₀ V₁)
+     ∀ (radius : ℝ) (J : ℕ) (fees : ℕ → ℝ × ℝ) (mass sheet : ℝ≥0),
+     (∀ i : ↥E₀.labels, (E₀.gaussian F order i).law₀.real univ ≤ (mass:ℝ)) →
+     (∀ (i : ↥E₀.labels) j, ((F i.val).packet.density j:ℝ) ≤ (sheet:ℝ)) →
+     (∀ (i : ↥E₀.labels) j k, k ≤ depth-520 →
+       WeightedJetBound (J-k) w (E₀.equation F i).domain (fun z => (w:ℝ)^k •
+         (E₀.sharedTargets F order scalar k).densityRead F E₀ order k scalar i j z) (fees k).2) →
+     Real.sqrt mass * Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees) ≤ (radius:ℝ) →
+     E₀.RegisteredJointStart F order step atoms frozen prim H₀
+       ⟨s,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos (site.secondary stage).positive _)⟩
+       ((sheets:ℝ) * 11^n * radius^2 * budget)) ∧
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => exit.δ)
+    let roomAt := E₀.chargedGridRoom F order step atoms
+    let address := E₀.chargedGridPhaseData F order step d atoms
+    ∃ (src : Fin W.weight.count → FixedGaussianMaterial exit) (t : Fin W.weight.count → ℝ),
+    (∀ a, (src a).width = d) ∧
+    (∀ a, (src a).source = (address a).1 ∧
+      (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+      ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β)) ∧
+    (∀ a, (src a).center = (address a).2.1 ∧ (src a).frequency = (address a).2.2) ∧
+    (∀ a, 0 ≤ t a) ∧
+    let ρ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*P.β))*Real.sqrt (t a)
+    (∀ a, W.weight.realField a = ρ a • (src a).onManifold (src a).nativeReal) ∧
+    (∀ a, W.weight.imagField a = ρ a • (src a).onManifold (src a).nativeImag) ∧
+    ∃ raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+        ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+        ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (((src a).width:ℝ)^2) H₀,
+    (∀ a, ((raw a).profile:ℝ) ≤ shape ∧ ‖(raw a).frequency‖ ≤ value) ∧
+    ∀ (radius freq quoted err : ℝ≥0),
+    let A₀ := spatialPrimaryTotalPrice n (registeredReturnCount n M L sheets*slots) 1 2 radius
+    A₀*(packetTransitionPrice (site.transition H₀) H₀*spatialPrimaryNativePrice H₀ freq quoted)*
+      site.amplitude^(3/160:ℝ) ≤ 11 →
+    A₀*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*err)*
+      site.amplitude^(3/160:ℝ) ≤ 11 →
+    ∀ (J : ℕ) (fees : ℕ → ℝ × ℝ) (mass sheet : ℝ≥0),
+    (∀ i : ↥E₀.labels, (E₀.gaussian F order i).law₀.real univ ≤ (mass:ℝ)) →
+    (∀ (i : ↥E₀.labels) j, ((F i.val).packet.density j:ℝ) ≤ (sheet:ℝ)) →
+    (∀ (i : ↥E₀.labels) j k, k ≤ depth-520 →
+      WeightedJetBound (J-k) w (E₀.equation F i).domain (fun z => (w:ℝ)^k •
+        (E₀.sharedTargets F order scalar k).densityRead F E₀ order k scalar i j z) (fees k).2) →
+    Real.sqrt mass * Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees) ≤ (radius:ℝ) →
+    shape ≤ (quoted:ℝ) → value ≤ (freq:ℝ) →
+    ((W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+        ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+          site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude
+            (site.fourthExit stage).δ 11 11)) ∧
+      let grid := Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step))
+      let index := Σ j : grid, Fin 1 × Fin (atoms j.1 j.2).count
+      let key := fun a : Fin W.weight.count => ((Fintype.equivFin index).symm a).1
+      ∀ (gain : grid → ℝ), (∀ j, 0 ≤ gain j) →
+      let fresh := fun i l => (prim i l).reweight (fun _ => gain ⟨i,l⟩)
+      let W₁ := secondarySiteLatticeWeight atoms fresh (fun _ => exit.δ)
+      let t₁ := fun a => gain (key a) * t a
+      let ρ₁ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*P.β)) * Real.sqrt (t₁ a)
+      (∀ a, W₁.weight.realField a = ρ₁ a • (src a).onManifold (src a).nativeReal) ∧
+      (∀ a, W₁.weight.imagField a = ρ₁ a • (src a).onManifold (src a).nativeImag) ∧
+      (((∀ a, t₁ a ≤ (radius:ℝ)^2) ∨
+          ((∀ j, gain j ≤ 2) ∧ Real.sqrt 2 * (Real.sqrt mass *
+            Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees)) ≤ (radius:ℝ))) →
+        W₁.weight.mean = 0 ∧ W₁.label = secondaryRegisterLabel ∧
+        ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W₁.weight
+          site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude
+            (site.fourthExit stage).δ 11 11))) ∨
+    ∃ a, RegisteredJointExcess (src a) m δ cap₀
+      (site.amplitude^(2:ℝ)*(err:ℝ)) ∧
+      RegisteredProjectionWitness (src a) (registeredProjectionLevel m (m+(depth-520+1))
+        (registeredKPrice (m+(depth-520+1)) shape value (max 1 weightL) μ)
+        (site.amplitude^(2:ℝ)*(err:ℝ))) := by
+  intro stage m depth site R counts observed collars rate value positive rooms T reg w fit F exit
+    E₀ kept bumps s step order deg scalar arity layout packets atoms d H₀ δ tariff V₁ repair shape cap₀
+  obtain ⟨prim,start,src,t,widths,located,idents,tnn,re,im,data,fee,buy⟩ :=
+    RegisteredFailedStage.radial_roll_grid_quote_intensity
+      (h:=h) (owner:=owner) (metric:=metric) (H:=H) (r:=r)
+      failed smooth hμ hμ₁ P geometry phase₀ wave₀ ha exp source tensor sheets slots
+      R counts observed collars rate value positive rooms T reg fit E₀ kept bumps
+      order deg scalar arity layout packets
+  refine ⟨prim,start,src,t,widths,located,idents,tnn,re,im,data,fee,?_⟩
+  intro radius freq quoted err A₀ move₀ last₀ J fees mass sheet lawBound sheetsBound prices bound profile frequency
+  exact (buy radius freq quoted err move₀ last₀ J fees mass sheet lawBound sheetsBound prices
+    bound profile frequency).2
 
 #print axioms RegisteredFailedStage.radial_roll_grid_quote
 
