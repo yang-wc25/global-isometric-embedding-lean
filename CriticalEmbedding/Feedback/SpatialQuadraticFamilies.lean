@@ -149,7 +149,7 @@ theorem quadratic_solution
   intro live grade localMode ordinary collinear independent linear rays mixed normal H movement comparison
   have actual := G.quadratic_family_cases cover zero named localMode ordinary collinear independent
   have read : ∀ a, G.reads data a := fun a ↦ (actual a).1
-  choose modes placed near active using fun a ↦ (actual a).2
+  choose modes placed nearbySource active using fun a ↦ (actual a).2
   let table := G.windowPrices data W
   have ready (a : Fin G.count) :
       table.ModeReady live.chart live.obs live.reference live.σ live.δ grade a (modes a) :=
@@ -175,7 +175,7 @@ theorem quadratic_solution
   obtain ⟨w,eq,observed⟩ := solve.exists_weight
   have same : w = QuarticWeight.fromComponents data.wavelength normal modes := eq
   subst w
-  exact ⟨modes,placed,uses_of_local_source site phase wave G data.wavelength normal modes near,
+  exact ⟨modes,placed,uses_of_local_source site phase wave G data.wavelength normal modes nearbySource,
     solve,observed⟩
 
 #print axioms quadraticFamily
