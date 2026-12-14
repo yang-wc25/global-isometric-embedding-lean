@@ -62,7 +62,10 @@ theorem exists_bump_cluster_bound (n : ℕ) (idx : Type*) [Fintype idx] (ratio :
       unfold observe
       rw [← same,(chart (owner j)).right_inv target,dist_comm]
       exact close.trans (le_mul_of_one_le_left w.2.le (by norm_num))
-    have one : bump a (observe j) = 1 := materialPhysicalBump_one _ _ _ source nearby
+    have one : bump a (observe j) = 1 := by
+      unfold bump materialPhysicalBump
+      rw [indicator_of_mem source]
+      exact materialScaledBump_one (point a) w nearby
     apply Finset.mem_biUnion.mpr
     refine ⟨j,hj,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩⟩
     exact subset_tsupport _ (show bump a (observe j) ≠ 0 by rw [one]; exact one_ne_zero)
