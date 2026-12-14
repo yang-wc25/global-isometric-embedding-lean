@@ -4,7 +4,7 @@ import CriticalEmbedding.Coefficients.MatchedRoomComparisons
 import CriticalEmbedding.Coefficients.NativeMatchedOrientationFlip
 import CriticalEmbedding.Coefficients.NativeMatchedSheetNeighborhoods
 
-/-! Pull the calibrated sign back through the inverse of the same germ on both sheets. -/
+/-! The two calibrated readings push through the same injective germ to opposite classes. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -28,6 +28,11 @@ open Installation Installation.ElectedHarmonics Installation.MasterSeparationWin
 open scoped AtlasParameterInstances
 
 open MatchedRoomComparisons
+
+private theorem oppositeOfPush {U V : Type} [AddCommGroup U] [AddCommGroup V]
+    (g : U →+ V) (inj : Injective g) (x y : U) (a b : V)
+    (hx : g x = a) (hy : g y = b) (neg : a = -b) : x = -y :=
+  inj (hx.trans (neg.trans ((congrArg (fun z : V => -z) hy.symm).trans (map_neg g y).symm)))
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -152,11 +157,16 @@ local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) 
 local notation "negativeLarge" => fullPrimitive_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
--- Both lifts have the same small foot. Apply the sign law of this
--- single inverse germ before specializing its additive-map calculation.
+local notation "pushes" => slice_pushes (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+-- The deck action fixes the small foot. Both push identities therefore
+-- use the very same additive map at that point.
 theorem smallPrimitive_flip (w : X₁) : prim₁ (τ w)= -prim₁ w :=
-  germNegative (P₀ := ↥retainedZeroSet) (Q₀ := ↥remaining) (G₀ := smallGood) (H₀ := trueGood)
-    (sliceAt (π₁ w)) cDim (sliceB w) (prim₂ (φ (τ w))) (prim₂ (φ w)) (negativeLarge (φ w))
+  oppositeOfPush ((sliceAt (π₁ w)).push cDim) (sliceB w).1
+    (prim₁ (τ w)) (prim₁ w) (prim₂ (φ (τ w))) (prim₂ (φ w))
+    (pushes (τ w)) (pushes w) (negativeLarge (φ w))
 
 end MatchedEnergyRoom
 
