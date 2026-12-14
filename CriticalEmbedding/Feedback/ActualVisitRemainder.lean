@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.HistorySheet
+import CriticalEmbedding.Feedback.CentredSheetPrice
 import CriticalEmbedding.Feedback.PresentHistory
 import CriticalEmbedding.Feedback.PointwiseStress
 import CriticalEmbedding.Feedback.ClockVisits
