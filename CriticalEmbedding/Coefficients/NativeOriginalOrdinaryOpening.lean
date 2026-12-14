@@ -165,8 +165,8 @@ local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 group and the two elected rows of left coefficients. -/
 def MaterialKernelPatch.RawSignedProgram.ordinaryOpeningAt (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G) : Prop :=
-  MaterialKernelPatch.groupOpeningAt (b:=b) (P:=P) (q:=q) (a:=a) (ha:=ha) (imm:=imm)
-    (sign:=sign) (plane:=plane) (pivot:=pivot) w hx (L.u j w) (L.right j w) (L.left j w)
+  P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    (L.u j w) (L.right j w) (L.left j w)
 
 /-- Reuse the actual high-node group, including both nominated right
 directions and the entire identified basis of original left stresses. -/
@@ -174,9 +174,8 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
     (normal : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w))) :
     L.ordinaryOpeningAt w hx j := by
-  exact MaterialKernelPatch.groupOpeningAt_of_schur
-    (b:=b) (P:=P) (q:=q) (a:=a) (ha:=ha) (imm:=imm)
-    (sign:=sign) (plane:=plane) (pivot:=pivot) w hx (fun i => L.u i w)
+  exact P.groupOpeningAt_of_schur b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    (fun i => L.u i w)
     (fun i => L.right i w) (fun i => L.left i w) (L.physical w hw).choose_spec.1 j
     (RegularSignedGroupFamily.square_at_group (W := Forms b P (MarkAt q a)) (C := C₀) F j)
     (L.rightPair_independent w hw j) normal
