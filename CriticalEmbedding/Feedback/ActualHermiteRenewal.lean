@@ -20,6 +20,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryQuadratic
 import CriticalEmbedding.Feedback.ActualPrimaryRowPrice
 import CriticalEmbedding.Feedback.ActualPrimaryOffset
 import CriticalEmbedding.Feedback.ActualPrimaryKernelSource
+import CriticalEmbedding.Feedback.ActualPrimaryProjectionPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -952,7 +953,11 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                           mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 ∧
                                         RegisteredActualDoubleKernelSource site (own (groups slot).val)
                                           (R (groups slot).val).packet elected src other wave slot mask₀
-                                          (src slot).center d₀)) ∧
+                                          (src slot).center d₀ ∧
+                                        RegisteredActualProjectionPrices site par (R (groups slot).val).packet
+                                          (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+                                          (registeredMaterialInversePrice n (material stage)
+                                            (rowCost stage) (inverseCost stage)) anchor)) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -1503,6 +1508,12 @@ theorem RegisteredRadialData.renewed_hermite_grid
       exact h
     have gradeEq : grade = Checks.outputGrade (blockExponent (stage+1)) :=
       (prices.prices (stage+1)).1
+    have projectionRows (xm : M) := RegisteredMaterialWindow.feedback_rows
+      (w:=v) (N:=N stage) (q:=q stage) (trunc:=trunc stage)
+      (trace xm).2.2.1 (budget stage).2.2.2 rfl
+    have projectionOrder : quarticFeedbackSourceOrder grade depth 0 ≤ N stage+1 := by
+      rw [(registered_fine_sharp_order_eq grade depth).1,gradeEq]
+      exact Nat.le_succ _
     have budget₁ : RegisteredHermiteBudget ids 7 order₁ L₀ par d power (q stage)
         (material stage) (degrees stage) := by
       dsimp only [order₁]
@@ -1915,6 +1926,18 @@ theorem RegisteredRadialData.renewed_hermite_grid
           (body:=fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
           R E₀ (groups slot) par funded v scale (widths (groups slot).val).ge carry
           origins (origin c) (idx c) N (θ c) anchor atCell nearAnchor win ownerPrice
+        have projectionPrices : RegisteredActualProjectionPrices site par (R (groups slot).val).packet
+            (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+            (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)) anchor := by
+          intro mesh₀ cmp r₀ O₀ m hm width₀ fits₀
+          obtain ⟨_,_,_,_,_,_,_,_,_,window₀,_⟩ := projection
+          have boughtWidth : (width₀:ℝ) ≤ 2*(128*(v:ℝ)) := fits₀.trans (by
+            change 2*(baseWidth:ℝ) ≤ 2*(128*(v:ℝ))
+            linarith only [narrow,v.property])
+          exact registered_actual_projection_price site (own (groups slot).val)
+            (R (groups slot).val).packet (R (groups slot).val).metric_eq
+            (projectionRows (groups slot).val) m (hm.trans projectionOrder) width₀ boughtWidth
+            O₀ Metric.isOpen_ball (window₀.trans inter_subset_left)
         refine ⟨anchor,atCell,projection,?_,?_,?_⟩
         · exact registered_actual_slot_moment_bound site par band A hA b bigEq (src slot).center
             (site.chart (own (groups slot).val) anchor) footprint.toLattice
@@ -1947,7 +1970,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
             registered_actual_primary_unit_offset_prices site phase₁ wave₁ elected par
               (quarticFeedbackSourceOrder grade depth 0) N slot (own (groups slot).val)
               mask₀ anchor cost.primary (src slot).center (registeredPrimaryWidth d₀) 2 rowPrices
-              (by norm_num) secondWidth,kernelSource⟩
+              (by norm_num) secondWidth,kernelSource,projectionPrices⟩
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale
           origins baseWidth (Gzero.origin t) (idx t) := body t
