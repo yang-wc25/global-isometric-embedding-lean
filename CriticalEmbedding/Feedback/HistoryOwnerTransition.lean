@@ -33,7 +33,7 @@ theorem history_owner_transition (atlas : BufferedScalarAtlas L n M) (window : L
     (atlas.compact_observationBody i).union (closed i).isCompact
   have valid (i) : cores i ⊆ (atlas.chart i).source :=
     union_subset (atlas.observationBody_subset_source i) (inside i)
-  obtain ⟨A,one,paid⟩ := compact_material_native_transition_price atlas.chart atlas.smoothChart
+  obtain ⟨A,one,paid⟩ := CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_material_native_transition_price atlas.chart atlas.smoothChart
     cores compact valid (max 2 (J+1))
   refine ⟨A,one,?_⟩
   intro site same aligned
