@@ -454,7 +454,11 @@ private theorem common_terminal_cap {I:Type*} [Fintype I] (p:I→ℝ) (pos:∀ i
   obtain ⟨u,hu,small⟩:=finite Finset.univ
   exact ⟨u,hu,fun i=>small i (Finset.mem_univ i)⟩
 
-private theorem chart_terminal_prices {I Reg Donor Copy : Type*} [Fintype I]
+/-- The uniform price is calculated before choosing any history.  The
+actual packet may subsequently depend on the full ordinary ratios, both
+pulse parameters, the held value, the pulse time and the normal splitting.
+The label type is fixed by the chart, not by these six choices. -/
+private theorem chart_terminal_prices {I Reg Donor Copy O T L : Type*} [Fintype I]
     [Fintype Donor] [Fintype Copy] {Lab : I → Type*} [∀ i,Fintype (Lab i)]
     {n₁ d : ℕ} (J : ℕ) (φ : (a:I) → Lab a → E n₁ → ℝ)
     (ψ : (a:I) → MainPacket.Event (Lab a) d → E n₁ → ℝ)
@@ -462,14 +466,20 @@ private theorem chart_terminal_prices {I Reg Donor Copy : Type*} [Fintype I]
     (opened : ∀ a,IsOpen (Ω a)) (inside : ∀ a,K a ⊆ Ω a)
     (smooth : ∀ a i,ContDiffOn ℝ ∞ (φ a i) (Ω a))
     (events : ∀ a i,ContDiffOn ℝ ∞ (ψ a i) (Ω a))
-    (charge V : ℝ) (chargeNN : 0 ≤ charge) (hV : 0 ≤ V) :
+    (charge V : ℝ) (chargeNN : 0 ≤ charge) (hV : 0 ≤ V)
+    (actual : (a:I) → O → ℝ → ℝ → ℝ → T → L → MainPacket Reg (Lab a) n₁ d (criticalDim n₁))
+    (fixed : ∀ a o up rt held t splitMap,
+      let P:=actual a o up rt held t splitMap
+      P.phase=φ a ∧ P.eventPhase=ψ a)
+    (bound : ∀ a o up rt held t splitMap (x:E n₁) (i:Lab a),
+      let P:=actual a o up rt held t splitMap
+      ‖P.mask i x‖≤V ∧ ‖P.transport i x‖≤V ∧ ‖P.accel i x‖≤V) :
     ∃ bill>0,∀ hist:I→HistoryPrices,∃ ratioCap>0,∃ amplitudeCap>0,
-      ∀ (a:I) (w:Window Reg (Lab a) Donor Copy n₁ d (criticalDim n₁)),
-        w.main.phase=φ a → w.main.eventPhase=ψ a →
+      ∀ (a:I) (o:O) (up rt held:ℝ) (t:T) (splitMap:L)
+        (w:Window Reg (Lab a) Donor Copy n₁ d (criticalDim n₁)),
+        w.main=actual a o up rt held t splitMap →
         w.Valid J (K a) (Ω a) (fun _=>charge) → (hist a).Covers w →
         w.t≤ratioCap → w.μ≤amplitudeCap →
-        (∀ i y,y∈w.observations → let x:=w.point y
-          ‖w.main.mask i x‖≤V ∧ ‖w.main.transport i x‖≤V ∧ ‖w.main.accel i x‖≤V) →
         JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill := by
   classical
   have buy (a:I):=exists_original_divided_terminal_price (Reg:=Reg)
@@ -485,9 +495,14 @@ private theorem chart_terminal_prices {I Reg Donor Copy : Type*} [Fintype I]
   obtain ⟨r,hr₀,rmin⟩:=common_terminal_cap ratio hr
   obtain ⟨s,hs,smin⟩:=common_terminal_cap amp ha
   refine ⟨r,hr₀,s,hs,?_⟩
-  intro a w phase event valid covered ratioSmall ampSmall values
-  have paid:=accepted a w phase event valid covered (ratioSmall.trans (rmin a))
-    (ampSmall.trans (smin a)) values
+  intro a o up rt held t splitMap w main valid covered ratioSmall ampSmall
+  have labels:=fixed a o up rt held t splitMap
+  have paid:=accepted a w ((congrArg MainPacket.phase main).trans labels.1)
+    ((congrArg MainPacket.eventPhase main).trans labels.2)
+    valid covered (ratioSmall.trans (rmin a)) (ampSmall.trans (smin a)) (by
+      intro i y _
+      rw [main]
+      exact bound a o up rt held t splitMap (w.point y) i)
   have limit:B a≤bill:=by
     have h:=Finset.single_le_sum (fun i _=>(hB i).le) (Finset.mem_univ a)
     dsimp only [bill];linarith
@@ -521,31 +536,24 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
   have event (a:I₁) (i):ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=by
     unfold materialEventPhase
     exact chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a _ _ (U.patch_target a)
-  obtain ⟨bill,hbill,before⟩:=chart_terminal_prices (Reg:=Register n)
-    (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) (n₁:=n) (d:=criticalDim n)
+  refine chart_terminal_prices (Reg:=Register n) (Donor:=Fin «D».beforePulse) (Copy:=Fin 2)
+    (n₁:=n) (d:=criticalDim n) (O:=Fin «D».beforePulse→ℝ) (T:=M→Pulse) (L:=currentSplit₁)
     (Lab:=fun a:I₁=>InstalledPacket.Label (originDebit₁ a)) J
     (fun a=>materialPhase (originTable₁ a) (originDebit₁ a))
     (fun a=>materialEventPhase (originTable₁ a) (originDebit₁ a))
     (fun a=>tsupport (atlas₁.cutoff a)) U.patch atlas₁.compactCutoff U.patch_open U.observes
     phase event charge V chargeNN positive.le
-  refine ⟨bill,hbill,?_⟩
-  intro hist
-  obtain ⟨r,hr₀,s,hs,accepted⟩:=before hist
-  refine ⟨r,hr₀,s,hs,?_⟩
-  intro a o up rt held t L w main valid covered ratioSmall ampSmall
-  have labels:=elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁)
-    (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas₁) a t o up rt held L
-  refine accepted a w ?_ ?_ valid covered ratioSmall ampSmall ?_
-  · rw [main]
-    exact labels.1
-  · rw [main]
-    exact labels.2
-  · intro i y hy
-    rw [main]
+    (fun a o up rt held t L=>InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
+      (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
+      (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i)) ?_ ?_
+  · intro a o up rt held t L
+    exact elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁)
+      (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas₁) a t o up rt held L
+  · intro a o up rt held t L x i
     exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a)
-      (fun v=>fundedTerminalWeakReader (L ((pSource₁ a) v)))
-      (fun i v=>fundedTerminalNamedAxis (L ((pSource₁ a) v)) i) (w.point y)
-      (fun i=>fundedTerminalNamedAxis_norm (L ((pSource₁ a) (w.point y))) i) i
+      (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
+      (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) x
+      (fun i=>fundedTerminalNamedAxis_norm (L ((pSource₁ a) x)) i) i
 
 end OriginalChartPrices
 

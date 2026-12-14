@@ -142,7 +142,9 @@ theorem exists_registered_comparison_rows
     p.positive allowed p.width_pos p.width_le_one
   have nativeSource := source.native_source hs
   have radii := registered_radial_comparison_widths std exp P
-  intro w₀ σ demand native pair Fbar i U bound fn ref row z seen
+  intro i U bound fn ref row z seen
+  let σ := (s:ℝ)*μ
+  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   let K := atlas.observationSet c s i
   have jets : ∀ x ∈ K, fderiv ℝ fn x ∈ FirstJetClass.firstJets L a :=
     fun x hx ↦ (nativeSource.2.2 i x hx).1
