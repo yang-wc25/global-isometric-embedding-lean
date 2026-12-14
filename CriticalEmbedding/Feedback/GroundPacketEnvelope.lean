@@ -8,7 +8,7 @@ widths and the observer stress map are absent from the price. -/
 
 noncomputable section
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped ContDiff Topology BigOperators Classical NNReal ENNReal
+open scoped ContDiff Topology BigOperators Classical NNReal
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2150000
@@ -113,8 +113,11 @@ theorem expanding_slot_tail (flat : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1)
     filter_upwards [actual.comp_tendsto moved] with x hx
     simp only [Function.comp_apply] at hx
     rw [← hx,shift]
-    simp [H,PolynomialMark.windowDifference,expandingSlot,GrowingPrimaryMenu.fullSlot,
-      PolynomialMark.cutSlot,PolynomialMark.chartAmplitude,flat 0 (by simp),mul_sub]
+    change (A.mark x.1).cutSlot A.cutoff A.coordinate A.grade A.powers ρ x.2 u v -
+      A.fullSlot u v (x.1,x.2) =
+        (A.mark x.1).windowDifference A.cutoff A.coordinate A.grade A.powers u v ρ x.2
+    unfold GrowingPrimaryMenu.fullSlot PolynomialMark.cutSlot PolynomialMark.chartAmplitude
+    simp [PolynomialMark.windowDifference,flat 0 (by simp),mul_sub]
   rw [(cut.iteratedFDeriv ℝ k).eq_of_nhds]
   apply (material_affine_slice_bound f sf b L normL (p,y) k).trans
   rw [shift,← (actual.iteratedFDeriv ℝ k).eq_of_nhds]
@@ -158,8 +161,18 @@ def flightReader (n : ℕ) :
 
 theorem flight_reader_entry (f : Fin n × Fin n → ℝ) (i j : Fin n) :
     flightReader n f (nativeSlotBasis n i) (nativeSlotBasis n j) = f (i,j) := by
-  simp [flightReader,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.smul_apply,Module.Basis.coord_apply]
+  simp [flightReader,ContinuousLinearMap.smulRight_apply,Module.Basis.coord_apply]
+  rw [Finset.sum_eq_single i]
+  · rw [Finset.sum_eq_single j]
+    · simp
+    · intro b _ hb
+      simp [Finsupp.single_apply,hb,Ne.symm hb]
+    · simp
+  · intro a _ ha
+    apply Finset.sum_eq_zero
+    intro b _
+    simp [Finsupp.single_apply,ha,Ne.symm ha]
+  · simp
 
 theorem flight_reader_ext (A B : ChartForm X)
     (same : ∀ i j, A (nativeSlotBasis n i) (nativeSlotBasis n j) =
@@ -208,9 +221,9 @@ theorem expanding_form_price (flat : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1) 
   apply Finset.sum_le_sum
   intro i _
   rw [(col i).iteratedFDeriv_comp_left (regular i).contDiffAt (by simp)]
-  exact ((col i).norm_compContinuousMultilinearMap_le _).trans
-    (by simpa only [mul_assoc,F] using mul_le_mul_of_nonneg_left
-      (pay i ρ hr p hp y k hk) (norm_nonneg (col i)))
+  have charged := mul_le_mul_of_nonneg_left (pay i ρ hr p hp y k hk) (norm_nonneg (col i))
+  apply ((col i).norm_compContinuousMultilinearMap_le _).trans
+  simpa only [mul_assoc,F] using charged
 
 end FixedPrice
 
@@ -250,7 +263,7 @@ theorem append_offset_price {Z V : Type*} [NormedAddCommGroup Z] [NormedSpace �
       | zero => rw [norm_iteratedFDeriv_one,snd.fderiv]; exact ns
       | succ j =>
         have eqn : fderiv ℝ (snd : Z × X → X) = fun _ => snd := funext fun _ => snd.fderiv
-        rw [← norm_iteratedFDeriv_fderiv,eqn,iteratedFDeriv_succ_const,norm_zero]
+        rw [← norm_iteratedFDeriv_fderiv,eqn,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]
         exact zero_le_one
   change ‖iteratedFDeriv ℝ j (fun p => ((g ∘ fst) p,snd p)) (x,y)‖ ≤ _
   rw [iteratedFDeriv_prodMk (sg.comp fst.contDiff).contDiffAt snd.contDiff.contDiffAt
