@@ -15,6 +15,7 @@ open scoped Classical BigOperators Topology ENNReal NNReal
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Endpoint Endpoint.PhysicalAngles Installation Convergence CriticalEmbedding.SignedPencils.P04
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxSize 4096
 
 local notation "law" k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))
 local notation "body" k => nativeRadialBody (nativeSamplingUnitBall k)
