@@ -121,6 +121,7 @@ namespace MatchedEnergyRoom
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
+attribute [local irreducible] normalEnergyProduct
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
@@ -151,11 +152,24 @@ local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) 
 local notation "prim₂" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "ent₂" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+-- The full operator is indexed by the very same projected carrier
+-- as the full flag system and its calibrated vertex readings.
+local notation "ent₂" => (fun j : JJ =>
+  normalCarrierOperator (X := TopCat.of X₂) (P := TopCat.of remaining)
+    υ trueGood (fullN j) cDim
+    (fullRoomNumeric (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ j)
+    (fullRoomSheet (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S j)
+    (normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S j))
+
 local notation "sys₁" => calibratedSmallSystem (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "sys₂" => NestedFlagTransport.elected υ trueGood fullN
+local notation "sys₂" => NestedFlagTransport.elected
+  (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim) υ trueGood fullN
   (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂
 
 local notation "N" => comparisonNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
@@ -179,8 +193,8 @@ local notation "commv₁" => onCover_deck τ N τ smallN getM id₁ comm₁ send
 local notation "commv₂" => onCover_deck τ N υ fullN getF φ comm₂ send₂
 local notation "p₁" => parameterArrow τ trueGood N τ smallGood smallN getM inclP pres land₁
 local notation "p₂" => parameterArrow τ trueGood N υ trueGood fullN getF id₂ pres₂ land₂
-local notation "entry₁" => (fun (l : L) => NormalThomCoverCone.pull (v₁ l) (commv₁ l) (move (p₁ l) (ent₁ (getM l))))
-local notation "entry₂" => (fun (l : L) => NormalThomCoverCone.pull (v₂ l) (commv₂ l) (move (p₂ l) (ent₂ (getF l))))
+local notation "entry₁" => (fun (l : L) => NormalThomCoverCone.pull (c := cDim) (v₁ l) (commv₁ l) (move (c := cDim) (p₁ l) (ent₁ (getM l))))
+local notation "entry₂" => (fun (l : L) => NormalThomCoverCone.pull (c := cDim) (v₂ l) (commv₂ l) (move (c := cDim) (p₂ l) (ent₂ (getF l))))
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 private theorem evaluationFullNear (j : JJ) (w : (fullN j).val.1) :
@@ -228,8 +242,8 @@ def linkedVertex (l : L) : Comparison (entry₁ l) (entry₂ l) := by
     (fun k => off₂ (getF l) (cDim + k + 1) (Nat.lt_succ_of_le (Nat.le_add_right cDim k)))
 
 local notation "vert" => linkedVertex (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "smSys" => along τ trueGood N τ smallGood smallN getM id₁ comm₁ inclP pres send₁ land₁ sys₁
-local notation "lgSys" => along τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
+local notation "smSys" => along (c := cDim) τ trueGood N τ smallGood smallN getM id₁ comm₁ inclP pres send₁ land₁ sys₁
+local notation "lgSys" => along (c := cDim) τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
 local notation "tSmall" => NestedResolutionMaps.totalMap τ τ N smallN getM id₁ send₁ comm₁
 local notation "tLarge" => NestedResolutionMaps.totalMap τ υ N fullN getF φ send₂ comm₂
 local notation "smMap" => SignedNormalTotals.systemMap τ smallGood smallN sys₁
@@ -248,15 +262,17 @@ def linked_chain_homotopy : _root_.Homotopy (tSmall ≫ smMap ≫ pushP) (tLarge
   let H₀ := homotopy_from_vertices (X := TopCat.of X₁) (M := TopCat.of remaining)
     (I := L) (c := cDim) τ trueGood N smSys lgSys (fullFlip_squared full ν) (fullFlip_free full ν)
     (fun l k high => off₂ (getF l) k high) entry₁ entry₂
-    (evaluationAlongZero τ trueGood N τ smallGood smallN getM id₁ comm₁ inclP pres send₁ land₁
-      sys₁ ent₁ (NestedFlagTransport.elected_vertex τ smallGood smallN (fullFlip_squared full ν)
+    (evaluationAlongZero (c := cDim) τ trueGood N τ smallGood smallN getM id₁ comm₁ inclP pres send₁ land₁
+      sys₁ ent₁ (NestedFlagTransport.elected_vertex (c := cDim) τ smallGood smallN (fullFlip_squared full ν)
         (fullFlip_free full ν) ent₁ rs₁ off₁))
-    (evaluationAlongZero τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂
-      sys₂ ent₂ (NestedFlagTransport.elected_vertex υ trueGood fullN (fullFlip_squared full μ)
+    (evaluationAlongZero (c := cDim) τ trueGood N υ trueGood fullN getF φ comm₂ id₂ pres₂ send₂ land₂
+      sys₂ ent₂ (NestedFlagTransport.elected_vertex
+        (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim)
+        υ trueGood fullN (fullFlip_squared full μ)
         (fullFlip_free full μ) ent₂ rs₂ off₂)) vert
-  have smallEq := NestedEvaluationNaturality.chain_square τ trueGood τ smallGood N smallN getM id₁ comm₁
+  have smallEq := NestedEvaluationNaturality.chain_square (c := cDim) τ trueGood τ smallGood N smallN getM id₁ comm₁
     inclP pres send₁ land₁ sys₁
-  have largeEq := NestedEvaluationNaturality.chain_square τ trueGood υ trueGood N fullN getF φ comm₂
+  have largeEq := NestedEvaluationNaturality.chain_square (c := cDim) τ trueGood υ trueGood N fullN getF φ comm₂
     id₂ pres₂ send₂ land₂ sys₂
   have ident : idPair=𝟙 (TopPair.ofSubset (X := TopCat.of remaining) trueGood) := by
     refine evaluationPairEq _ _ ?_
