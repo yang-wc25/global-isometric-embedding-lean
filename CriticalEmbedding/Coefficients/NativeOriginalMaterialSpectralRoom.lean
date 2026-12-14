@@ -1474,7 +1474,9 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
       (P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
         L.u L.right L.left w group) ≤ ‖cubicStructuredReading‖*(cap*cost) := by
-  obtain ⟨source,entry⟩ := L.reached_contraction_error (seed:=seed) (σ:=σ) (strength:=strength)
+  obtain ⟨source,entry⟩ := MaterialKernelPatch.RawSignedProgram.reached_contraction_error (L:=L)
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
@@ -1644,7 +1646,9 @@ theorem FiniteGaussianChartRooms.installed_reached_target
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
     tensor (chart i) center s y hy price valPrice framePrice total hprice hval hframe full a ξ group
     priceAt (place.trans physical)
-  obtain ⟨src,distance⟩ := L.reached_structured_distance (seed:=seed) (σ:=σ) (strength:=strength)
+  obtain ⟨src,distance⟩ := MaterialKernelPatch.RawSignedProgram.reached_structured_distance (L:=L)
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
