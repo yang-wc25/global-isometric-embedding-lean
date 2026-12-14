@@ -31,8 +31,8 @@ theorem owner_projection_remainder (K : Submodule ℝ V) (v w : V) :
 
 #print axioms owner_projection_remainder
 
-theorem owner_projection_sum (K : Submodule ℝ V) {ι : Type*} [Fintype ι]
-    (A : ι → Submodule ℝ V) (v : ι → V) (B : ι → ℝ)
+theorem owner_projection_sum (K : Submodule ℝ V) {«ι» : Type*} [Fintype «ι»]
+    (A : «ι» → Submodule ℝ V) (v : «ι» → V) (B : «ι» → ℝ)
     {ε : ℝ} (nn : 0 ≤ ε) (gap : ∀ i, ‖(A i).starProjection-K.starProjection‖ ≤ ε)
     (normal : ∀ i, v i ∈ A i) (size : ∀ i, ‖v i‖ ≤ 2*B i) :
     ‖(∑ i, v i) - K.starProjection (∑ i, v i)‖ ≤ (2*ε)*(∑ i, B i) := by
@@ -62,14 +62,14 @@ theorem paid_owner_gram {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
     (K : Submodule ℝ Y) (ε : ℝ) (nn : 0 ≤ ε)
     (gap : ∀ z ∈ O,
       ‖(firstJetNormal (fderiv ℝ (F ∘ (e.symm : X → M)) z)).starProjection-K.starProjection‖ ≤ ε) :
-    ∀ {ι κ : Type*} [Fintype ι] [Fintype κ] (x : ι → X) (y : κ → X)
-      (b : ι → CriticalEmbedding.E k) (c : κ → CriticalEmbedding.E k),
+    ∀ {«ι» κ : Type*} [Fintype «ι»] [Fintype κ] (x : «ι» → X) (y : κ → X)
+      (b : «ι» → CriticalEmbedding.E k) (c : κ → CriticalEmbedding.E k),
       (∀ i, x i ∈ O) → (∀ j, y j ∈ O) →
       let v := ∑ i, N.frame (x i) (b i)
       let w := ∑ j, N.frame (y j) (c j)
       |inner ℝ v w - inner ℝ (K.starProjection v) (K.starProjection w)| ≤
         4*ε^2*(∑ i, ‖b i‖)*(∑ j, ‖c j‖) := by
-  intro ι κ _ _ x y b c hx hy v w
+  intro «ι» κ _ _ x y b c hx hy v w
   let A := fun z => firstJetNormal (fderiv ℝ (F ∘ (e.symm : X → M)) z)
   have size (z : X) (hz : z ∈ O) (a : CriticalEmbedding.E k) : ‖N.frame z a‖ ≤ 2*‖a‖ :=
     ((N.frame z).le_opNorm a).trans (mul_le_mul_of_nonneg_right
