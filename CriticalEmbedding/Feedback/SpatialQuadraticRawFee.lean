@@ -152,7 +152,8 @@ theorem sampled_primary_fourfold (plan : SpatialGridPriceBook) (r : ℕ) :
   change (4*((plan.seed r).primaryCount.loss:ℝ)+((book.1 2).loss:ℝ))*(P.β+P.η) ≤ 1/160 at paid
   have extra := mul_nonneg (book.1 2).loss.property (add_nonneg P.beta_pos.le P.eta_pos.le)
   rw [add_mul,mul_assoc] at paid
-  linarith only [paid,extra]
+  apply (mul_le_mul_iff_right₀ (by norm_num : (0:ℝ) < 4)).mp
+  exact ((le_add_of_nonneg_right extra).trans paid).trans (by norm_num)
 
 #print axioms sampled_primary_fourfold
 
