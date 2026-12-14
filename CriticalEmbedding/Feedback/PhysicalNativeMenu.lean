@@ -137,22 +137,21 @@ theorem physical_native_damping [FiniteDimensional ℝ P] [MeasurableSpace P] [B
   let point := fun θ : K => (z,offset z + ρ • read θ.val)
   let std := EuclideanSpace.equiv (Fin n) ℝ
   let hess : K → ChartForm X := fun θ : K => markHessianForm (field.hessian (point θ)) std Complex.imCLM
-  change Measurable (fun p : X × K => (gate z • hess p.2) p.1 p.1)
+  change Measurable (fun p : X × K => gate z * hess p.2 p.1 p.1)
   by_cases hz : z ∈ W
   · have cp : Continuous point :=
       continuous_const.prodMk (continuous_const.add
         ((read.continuous.comp continuous_subtype_val).const_smul ρ))
+    have inGuard (θ : K) : point θ ∈ field.guard := inside z hz θ
     have ch : Continuous hess := continuous_iff_continuousAt.mpr fun θ =>
       ((field.hessianForm_smooth std Complex.imCLM).continuousOn.continuousAt
-        (field.isOpen_guard.mem_nhds (inside z hz θ))).comp cp.continuousAt
-    have scalar : Continuous (fun θ : K => gate z • hess θ) := continuous_const.smul ch
-    have pair : Continuous (fun p : X × K => (gate z • hess p.2) p.1 p.1) :=
-      ((scalar.comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst
-    exact pair.measurable
+        (field.isOpen_guard.mem_nhds (inGuard θ))).comp cp.continuousAt
+    have pair : Continuous (fun p : X × K => hess p.2 p.1 p.1) :=
+      ((ch.comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst
+    exact ((continuous_const (c:=gate z)).mul pair).measurable
   · have zero : gate z = 0 := by
       by_contra ne
       exact hz (gs (subset_tsupport gate ne))
-    change Measurable (fun p : X × K => gate z * hess p.2 p.1 p.1)
     simp only [zero,zero_mul]
     exact measurable_const
 
