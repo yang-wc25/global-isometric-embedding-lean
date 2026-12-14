@@ -159,7 +159,10 @@ local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) 
 open NestedFlagTransport SignedNormalTotalHomotopy
 
 local notation "edges" => linkedSmallEdges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "smMap" => NestedThomEvaluation.chainMap τ smallGood ls roundS freeS entryS edges offS
+local notation "smMap" => NestedThomEvaluation.chainMap
+  (X := TopCat.of (IntegralOrientationCover.Atlas.PullbackTotal full ν))
+  (M := TopCat.of ↥retainedZeroSet) (I := L) (c := cDim)
+  τ smallGood ls roundS freeS entryS edges offS
 
 /-- The small total map uses the same calibrated entries on every linked
 rectangle and the original open good subset of the retained sphere. -/
