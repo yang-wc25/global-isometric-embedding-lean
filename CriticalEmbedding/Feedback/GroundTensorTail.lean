@@ -22,22 +22,25 @@ namespace SpatialGaussianFamily
 variable {n : ℕ} {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
 local notation "X" => CriticalEmbedding.E n
 local notation "Pos" => {s : ℝ // 0 < s}
-local notation "Slots" => (Fin n × Fin n → ℝ)
 
 section Read
 variable {J P : Type*} [Fintype J] [NormedAddCommGroup P] [NormedSpace ℝ P]
-  [FiniteDimensional ℝ P] (T : Slots →L[ℝ] B) (A : GrowingPrimaryMenu J P n)
+  [FiniteDimensional ℝ P]
 
 /-- Read the full Gram matrix at inverse radius ρ. At zero inverse
 radius this is definitionally the uncut Gaussian tensor. -/
-def growingTensorRead (ρ : ℝ) (p : P × X) : B :=
-  T (fun i => expandingSlot A (nativeSlotBasis n i.1) (nativeSlotBasis n i.2) ρ p)
+def growingTensorRead (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (A : GrowingPrimaryMenu J P n)
+    (ρ : ℝ) (p : P × X) : B :=
+  T (fun i : Fin n × Fin n => expandingSlot A (nativeSlotBasis n i.1) (nativeSlotBasis n i.2) ρ p)
 
-theorem growing_tensor_smooth (ρ : ℝ) :
+theorem growing_tensor_smooth (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (A : GrowingPrimaryMenu J P n)
+    (ρ : ℝ) :
     ContDiff ℝ ∞ (growingTensorRead T A ρ) :=
-  T.contDiff.comp (contDiff_pi.mpr (fun i => expanding_slot_smooth A _ _ ρ))
+  T.contDiff.comp (contDiff_pi.mpr
+    (fun i : Fin n × Fin n => expanding_slot_smooth A (nativeSlotBasis n i.1) (nativeSlotBasis n i.2) ρ))
 
-theorem growing_tensor_tail (flat : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1) (m N : ℕ) :
+theorem growing_tensor_tail (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (A : GrowingPrimaryMenu J P n)
+    (flat : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1) (m N : ℕ) :
     ∃ Q ≥ (0:ℝ), ∀ ρ ∈ Ioc (0:ℝ) 1, ∀ p ∈ A.parameters, ∀ y : X, ∀ k ≤ m,
       ‖iteratedFDeriv ℝ k (growingTensorRead T A ρ - gaussianTensorRead T A) (p,y)‖ ≤
         Q * (ρ^N * Real.exp (-(A.dampingFloor/2)*‖y‖^2)) := by
@@ -77,17 +80,17 @@ end Read
 
 /-- Price on the fixed parameter menu. No realized width, coefficient
 map, degree of a signed history, or angular law occurs in this number. -/
-def groundTailFee (T : Slots →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate) (m N : ℕ) : ℝ :=
+def groundTailFee (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate) (m N : ℕ) : ℝ :=
   let A := groundParameterMenu n rate L hc
   (m.factorial:ℝ) * (growing_tensor_tail T A (groundParameterMenu_plateau rate L hc) m N).choose * L^m
 
-theorem ground_tail_fee_nonneg (T : Slots →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate)
+theorem ground_tail_fee_nonneg (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate)
     (m N : ℕ) (nn : 0 ≤ L) : 0 ≤ groundTailFee T rate L hc m N :=
   mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (growing_tensor_tail T (groundParameterMenu n rate L hc)
     (groundParameterMenu_plateau rate L hc) m N).choose_spec.1) (pow_nonneg nn _)
 
 theorem ground_tensor_tail {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (T : Slots →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate) (one : 1 ≤ L)
+    (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate) (one : 1 ≤ L)
     (m N : ℕ) (v : Pos) (small : (v:ℝ) ≤ 1)
     (g : Z → GroundParameterSpace n) (sg : ContDiff ℝ ∞ g) (x : Z)
     (paid : ∀ j ≤ m, (v:ℝ)^j*‖iteratedFDeriv ℝ j g x‖ ≤ L)
@@ -156,7 +159,7 @@ theorem weighted_angular_difference (μ : Measure Θ) [IsFiniteMeasure μ]
 /-- Joint spatial and width derivatives of the actual angular averages.
 Only the upper bound on the mass enters the coefficient. In particular
 the exponent N does not charge any extra angular derivatives. -/
-theorem ground_angular_tail (T : Slots →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate) (one : 1 ≤ L)
+theorem ground_angular_tail (T : (Fin n × Fin n → ℝ) →L[ℝ] B) (rate L : ℝ) (hc : 0 < rate) (one : 1 ≤ L)
     (m N : ℕ) (v : Pos) (small : (v:ℝ) ≤ 1)
     (μ : Measure Θ) [IsFiniteMeasure μ] (key : Θ → P) (ck : Continuous key)
     {mass : ℝ} (budget : μ.real univ ≤ mass)
@@ -165,7 +168,7 @@ theorem ground_angular_tail (T : Slots →L[ℝ] B) (rate L : ℝ) (hc : 0 < rat
     (floor : ∀ θ, ∀ y : X, rate*‖y‖^2 ≤ (parameterMark (g (key θ,z))).damping y y)
     (ρ : ℝ) (hr : ρ ∈ Ioc (0:ℝ) 1) (y : X) (k : ℕ) (hk : k ≤ m) :
     let A := groundParameterMenu n rate L hc
-    let F := fun r => angularIntegral μ key
+    let F : ℝ → Z × X → B := fun r => angularIntegral μ key
       (fun p : Wide => growingTensorRead T A r (g p.1,p.2))
     (v:ℝ)^k * ‖iteratedFDeriv ℝ k (F ρ - F 0) (z,y)‖ ≤
       (groundTailFee T rate L hc m N*mass) * (ρ^N * Real.exp (-(rate/2)*‖y‖^2)) := by
