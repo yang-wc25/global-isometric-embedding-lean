@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianParameterJets
 import CriticalEmbedding.Coefficients.NativeGaussianPriceFloors
 import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
@@ -136,79 +137,6 @@ local notation:max "Pair" w:arg hx:arg j:arg => P.movingGaussianMatrices b q a h
 variable {b P}
 local notation "Entry" => Gamma × Fin 2 × Fin 2 × Fin 96 × Fin 96
 
-/-- Reparameterizing a real program before pricing gives bounds for the
-actual pullbacks. This applies to the chart and pulse changes in a later
-installation without replacing the Gaussian product by a chosen frame. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_jets
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (order : ℕ) (ψ : X→Z) (K V : Set X) (compact : IsCompact K) (opened : IsOpen V) (within : K⊆V)
-    (smooth : ContDiffOn ℝ ∞ ψ V) (maps : MapsTo ψ V prog.region) :
-    ∃ price : ℝ,0<price ∧
-      (∀ i k,k≤order → ∀ x∈K,
-        ‖iteratedFDeriv ℝ k (prog.gaussianProduct names basis coords i ∘ ψ) x‖≤price) ∧
-      (∀ k,k≤order → ∀ x∈K,‖iteratedFDeriv ℝ k
-        (P.continuedGaussianTarget b q a ha imm names basis coords prog.u prog.right prog.left ∘ ψ) x‖≤price) := by
-  obtain ⟨p,pp,hp⟩ := Continuation.compactChartPullbackFiniteOrders order
-    (prog.gaussianProduct names basis coords) (fun _ => ψ) (fun _ => K) (fun _ => V) (fun _ => prog.region)
-    (fun _ => compact) (fun _ => opened) (fun _ => within) (fun _ => smooth.of_le (by simp))
-    (fun _ => maps)
-    (fun i => (prog.gaussianProduct_smooth names basis coords width spray hf hflag hsite hinner hsol gonto i).of_le (by simp))
-  obtain ⟨t,tp,ht⟩ := Continuation.compactChartPullbackFiniteOrders (I := Unit) order
-    (fun _ => P.continuedGaussianTarget b q a ha imm names basis coords prog.u prog.right prog.left)
-    (fun _ => ψ) (fun _ => K) (fun _ => V) (fun _ => prog.region)
-    (fun _ => compact) (fun _ => opened) (fun _ => within) (fun _ => smooth.of_le (by simp)) (fun _ => maps)
-    (fun _ => (prog.structured_smooth b P names basis coords width spray hf hflag hsite hinner hsol gonto).of_le (by simp))
-  refine ⟨max p t,pp.trans_le (le_max_left _ _),?_,?_⟩
-  · exact fun i k hk x hx => (hp i k hk x hx).trans (le_max_left _ _)
-  · exact fun k hk x hx => (ht () k hk x hx).trans (le_max_right _ _)
-
-local notation "Spatial" => (ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
-
-/-- Fixed-parameter derivatives are genuine derivatives in the marked
-material and stress variables. Joint smoothness is used to obtain one
-constant for every parameter in the original compact parameter family. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_jets
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    (order : ℕ) (A : Set Parameter) (K : Set Spatial) (compactA : IsCompact A) (compactK : IsCompact K)
-    (within : ∀ p∈A,∀ x∈K,((p,x.1),x.2)∈prog.region) :
-    ∃ price : ℝ,0<price ∧
-      (∀ i k,k≤order → ∀ p∈A,∀ x∈K,
-        ‖iteratedFDeriv ℝ k (fun y : Spatial => prog.gaussianProduct names basis coords i ((p,y.1),y.2)) x‖≤price) ∧
-      (∀ k,k≤order → ∀ p∈A,∀ x∈K,‖iteratedFDeriv ℝ k
-        (fun y : Spatial => P.continuedGaussianTarget b q a ha imm names basis coords
-          prog.u prog.right prog.left ((p,y.1),y.2)) x‖≤price) := by
-  let repack (v : Parameter×Spatial) : Z := ((v.1,v.2.1),v.2.2)
-  let U : Set (Parameter×Spatial) := repack ⁻¹' prog.region
-  have sr : ContDiff ℝ ∞ repack := (contDiff_fst.prodMk contDiff_snd.fst).prodMk contDiff_snd.snd
-  have opened : IsOpen U := prog.opened.preimage sr.continuous
-  have contained : A×ˢK⊆U := fun v hv => within v.1 hv.1 v.2 hv.2
-  have entrySmooth (i : Entry) : ContDiffOn ℝ order
-      (fun v : Parameter×Spatial => prog.gaussianProduct names basis coords i (repack v)) U :=
-    ((prog.gaussianProduct_smooth names basis coords width spray hf hflag hsite hinner hsol gonto i).comp
-      sr.contDiffOn (fun _ h => h)).of_le (by simp)
-  have targetSmooth : ContDiffOn ℝ order
-      (fun v : Parameter×Spatial => P.continuedGaussianTarget b q a ha imm names basis coords
-        prog.u prog.right prog.left (repack v)) U :=
-    ((prog.structured_smooth b P names basis coords width spray hf hflag hsite hinner hsol gonto).comp
-      sr.contDiffOn (fun _ h => h)).of_le (by simp)
-  obtain ⟨p,pp,hp⟩ := Continuation.compactSmoothParameterFiniteOrdersOn (I := Entry) order
-    (fun (i : Entry) (v : Parameter×Spatial) => prog.gaussianProduct names basis coords i (repack v))
-    (fun _ => U) (fun _ => opened) entrySmooth A K compactA compactK (fun _ => contained)
-  obtain ⟨t,tp,ht⟩ := Continuation.compactSmoothParameterFiniteOrdersOn (I := Unit) order
-    (fun _ (v : Parameter×Spatial) => P.continuedGaussianTarget b q a ha imm names basis coords
-      prog.u prog.right prog.left (repack v))
-    (fun _ => U) (fun _ => opened) (fun _ => targetSmooth) A K compactA compactK (fun _ => contained)
-  refine ⟨max p t,pp.trans_le (le_max_left _ _),?_,?_⟩
-  · exact fun i k hk p hpA x hx => (hp i k hk p hpA x hx).trans (le_max_left _ _)
-  · exact fun k hk p hpA x hx => (ht () k hk p hpA x hx).trans (le_max_right _ _)
-
 /-- The original signed and span floors survive a genuine chart pullback,
 with the derivative price for that very pullback, on its full compact core. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
@@ -294,8 +222,6 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
   exact ⟨κ,price,hκ,hp,high,low⟩
 
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_jets
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_prices_and_floors
 
