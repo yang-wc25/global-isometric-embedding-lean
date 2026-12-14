@@ -13,6 +13,54 @@ open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
+set_option synthInstance.maxSize 4096
+private abbrev markedMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev markedMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev markedMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] markedMapNorm markedMapSeminorm markedMapSpace
+
+private abbrev markedMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev markedMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := markedMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] markedMapOpNorm markedMapTopology
+
+private abbrev markedDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] markedDualSeminorm
+
+private abbrev markedFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev markedFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] markedFormNorm markedFormSeminorm
+
+private abbrev markedFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] markedFormSpace
+
 namespace SpatialGaussianFamily
 variable {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
@@ -25,6 +73,20 @@ variable {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "X" => CriticalEmbedding.E n
 open CriticalEmbedding.SignedPencils.P04
+
+private abbrev jointShapeNorm (n : ℕ) : NormedAddCommGroup (BroadShape n) := by
+  let Y := CriticalEmbedding.E (criticalDim n)
+  let H := ChartForm (CriticalEmbedding.E n)
+  letI : NormedAddCommGroup H := markedFormNorm (CriticalEmbedding.E n)
+  letI : NormedAddCommGroup (Y × Y) := @Prod.normedAddCommGroup Y Y _ _
+  letI : NormedAddCommGroup (H × Y × Y) := @Prod.normedAddCommGroup H (Y × Y) _ _
+  letI : NormedAddCommGroup (H × H × Y × Y) := @Prod.normedAddCommGroup H (H × Y × Y) _ _
+  exact @Prod.normedAddCommGroup (StrongDual ℝ (CriticalEmbedding.E n)) (H × H × Y × Y) _ _
+
+private abbrev jointShapeSemi (n : ℕ) : SeminormedAddCommGroup (BroadShape n) :=
+  (jointShapeNorm n).toSeminormedAddCommGroup
+
+attribute [local instance 2500] jointShapeNorm jointShapeSemi
 
 private theorem reduce_single_shape (s : ℕ) (d : Pos) (v : BroadShape n) (h : s = 1) :
     singleHistoryMark (broadMark s d v) h = broadMark 1 d v := by
