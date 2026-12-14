@@ -310,7 +310,13 @@ theorem paid_history_window (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (stress :
         filter_upwards [«D».openDomain.mem_nhds hz,«D».compact.isClosed.isOpen_compl.mem_nhds active]
           with y hy away
         change cut y • (read (f y) : ChartForm X) - cut y • G.historyMean pol T C degree d y = 0
-        rw [off y hy away,zero_smul,zero_smul,sub_zero]
+        rw [off y hy away]
+        apply ContinuousLinearMap.ext
+        intro u
+        apply ContinuousLinearMap.ext
+        intro v₁
+        change (0:ℝ) * read (f y) u v₁ - (0:ℝ) * G.historyMean pol T C degree d y u v₁ = 0
+        rw [zero_mul,zero_mul,sub_zero]
       exact (contDiffAt_const.congr_of_eventuallyEq dead).contDiffWithinAt
   exact ⟨reg,reg.of_le (by simp),measured.budget.2.1,measured.budget.2.2⟩
 
