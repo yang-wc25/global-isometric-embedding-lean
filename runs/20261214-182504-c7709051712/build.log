@@ -1,0 +1,32 @@
+$ lake build CriticalEmbedding.Feedback.HistoryQuarticAvoidance
+[exit=0 duration=32.31s]
+⚠ [1980/1980] Built CriticalEmbedding.Feedback.HistoryQuarticAvoidance (14s)
+warning: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean: imports `Mathlib.Probability.Independence.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean:108:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quartic_stratum_joint_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1980 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=2.15s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quartic_stratum_joint_avoidance : ∀ {Key : Type u_1}
+  [inst : Fintype Key] (Θ : Key → Type u_2) [inst_1 : (a : Key) → MeasurableSpace (Θ a)]
+  (law : (a : Key) → MeasureTheory.Measure (Θ a)) [∀ (a : Key), MeasureTheory.IsProbabilityMeasure (law a)]
+  (tests : Finset (CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.QuarticStratumTest Key))
+  (zone : Key → Finset Key),
+  (∀ e ∈ tests, ∀ (j k : Fin 4), e.2 k ∈ zone (e.2 j)) →
+    ∀ (m : ℕ),
+      (∀ (a : Key), (zone a).card ≤ m) →
+        ∀
+          (bad :
+            (e : CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.QuarticStratumTest Key) →
+              Set ((j : Fin 4) → Θ (e.2 j))),
+          (∀ e ∈ tests, MeasurableSet (bad e)) →
+            ∀ (p : ℝ),
+              (∀ e ∈ tests, (MeasureTheory.Measure.pi law).real {ω | (fun j => ω (e.2 j)) ∈ bad e} ≤ p) →
+                Real.exp 1 * p * (↑(4 * (Fintype.card (Option (Fin 4 → Fin 3)) * m ^ 4)) + 1) < 1 →
+                  ∃ ω, ∀ e ∈ tests, (fun j => ω (e.2 j)) ∉ bad e
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quartic_stratum_joint_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
