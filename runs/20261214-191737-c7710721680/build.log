@@ -1,0 +1,95 @@
+$ lake build CriticalEmbedding.Feedback.PrepaidMaterialCeilings
+[exit=1 duration=11.9s]
+✖ [812/812] Building CriticalEmbedding.Feedback.PrepaidMaterialCeilings (3.0s)
+warning: CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/PrepaidMaterialCeilings.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/PrepaidMaterialCeilings.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/PrepaidMaterialCeilings.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/PrepaidMaterialCeilings.setup.json --json
+error: CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean:65:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A 0
+in the target expression
+  (fun k => entry k (A k) (B k) (u k) (v k) (w k)) 0 = entry 0 A₀ B₀ u₀ v₀ w₀
+
+case refine_1
+cap : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → { v // 0 < v }
+weight : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+A₀ B₀ u₀ v₀ w₀ A₁ B₁ u₁ v₁ w₁ : ℝ
+entry : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun k a b p q d => registeredMaterialCeiling (cap k a b p q d) (weight k a b p q d)
+zero :
+  have amount := registeredMaterialCeiling (cap 0 A₀ B₀ u₀ v₀ w₀) (weight 0 A₀ B₀ u₀ v₀ w₀);
+  0 < amount ∧
+    amount ≤ 1 ∧
+      amount ≤ ↑(cap 0 A₀ B₀ u₀ v₀ w₀) ∧
+        |weight 0 A₀ B₀ u₀ v₀ w₀| * amount ≤ 1 ∧ max 1 |weight 0 A₀ B₀ u₀ v₀ w₀| * amount ≤ 1
+one :
+  have amount := registeredMaterialCeiling (cap 1 A₁ B₁ u₁ v₁ w₁) (weight 1 A₁ B₁ u₁ v₁ w₁);
+  0 < amount ∧
+    amount ≤ 1 ∧
+      amount ≤ ↑(cap 1 A₁ B₁ u₁ v₁ w₁) ∧
+        |weight 1 A₁ B₁ u₁ v₁ w₁| * amount ≤ 1 ∧ max 1 |weight 1 A₁ B₁ u₁ v₁ w₁| * amount ≤ 1
+A B u v w : ℕ → ℝ
+hA : A 0 = A₀
+hB : B 0 = B₀
+hu : u 0 = u₀
+hv : v 0 = v₀
+hw : w 0 = w₀
+hA₁ : A 1 = A₁
+hB₁ : B 1 = B₁
+hu₁ : u 1 = u₁
+hv₁ : v 1 = v₁
+hw₁ : w 1 = w₁
+all :
+  ∀ (k : ℕ),
+    have amount :=
+      registeredMaterialCeiling (cap k (A k) (B k) (u k) (v k) (w k)) (weight k (A k) (B k) (u k) (v k) (w k));
+    0 < amount ∧
+      amount ≤ 1 ∧
+        amount ≤ ↑(cap k (A k) (B k) (u k) (v k) (w k)) ∧
+          |weight k (A k) (B k) (u k) (v k) (w k)| * amount ≤ 1 ∧
+            max 1 |weight k (A k) (B k) (u k) (v k) (w k)| * amount ≤ 1
+⊢ (fun k => entry k (A k) (B k) (u k) (v k) (w k)) 0 = entry 0 A₀ B₀ u₀ v₀ w₀
+error: CriticalEmbedding/Feedback/PrepaidMaterialCeilings.lean:66:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A 1
+in the target expression
+  (fun k => entry k (A k) (B k) (u k) (v k) (w k)) 1 = entry 1 A₁ B₁ u₁ v₁ w₁
+
+case refine_2
+cap : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → { v // 0 < v }
+weight : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+A₀ B₀ u₀ v₀ w₀ A₁ B₁ u₁ v₁ w₁ : ℝ
+entry : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun k a b p q d => registeredMaterialCeiling (cap k a b p q d) (weight k a b p q d)
+zero :
+  have amount := registeredMaterialCeiling (cap 0 A₀ B₀ u₀ v₀ w₀) (weight 0 A₀ B₀ u₀ v₀ w₀);
+  0 < amount ∧
+    amount ≤ 1 ∧
+      amount ≤ ↑(cap 0 A₀ B₀ u₀ v₀ w₀) ∧
+        |weight 0 A₀ B₀ u₀ v₀ w₀| * amount ≤ 1 ∧ max 1 |weight 0 A₀ B₀ u₀ v₀ w₀| * amount ≤ 1
+one :
+  have amount := registeredMaterialCeiling (cap 1 A₁ B₁ u₁ v₁ w₁) (weight 1 A₁ B₁ u₁ v₁ w₁);
+  0 < amount ∧
+    amount ≤ 1 ∧
+      amount ≤ ↑(cap 1 A₁ B₁ u₁ v₁ w₁) ∧
+        |weight 1 A₁ B₁ u₁ v₁ w₁| * amount ≤ 1 ∧ max 1 |weight 1 A₁ B₁ u₁ v₁ w₁| * amount ≤ 1
+A B u v w : ℕ → ℝ
+hA : A 0 = A₀
+hB : B 0 = B₀
+hu : u 0 = u₀
+hv : v 0 = v₀
+hw : w 0 = w₀
+hA₁ : A 1 = A₁
+hB₁ : B 1 = B₁
+hu₁ : u 1 = u₁
+hv₁ : v 1 = v₁
+hw₁ : w 1 = w₁
+all :
+  ∀ (k : ℕ),
+    have amount :=
+      registeredMaterialCeiling (cap k (A k) (B k) (u k) (v k) (w k)) (weight k (A k) (B k) (u k) (v k) (w k));
+    0 < amount ∧
+      amount ≤ 1 ∧
+        amount ≤ ↑(cap k (A k) (B k) (u k) (v k) (w k)) ∧
+          |weight k (A k) (B k) (u k) (v k) (w k)| * amount ≤ 1 ∧
+            max 1 |weight k (A k) (B k) (u k) (v k) (w k)| * amount ≤ 1
+⊢ (fun k => entry k (A k) (B k) (u k) (v k) (w k)) 1 = entry 1 A₁ B₁ u₁ v₁ w₁
+Some required targets logged failures:
+- CriticalEmbedding.Feedback.PrepaidMaterialCeilings
+error: build failed
