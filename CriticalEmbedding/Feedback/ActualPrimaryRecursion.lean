@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.ActualPrimaryForcedCarrier
+import CriticalEmbedding.Feedback.ActualPrimaryPathPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -65,7 +66,8 @@ abbrev MaterialHaarRoom.RegisteredActualSeedRecursion
         P.RegisteredActualSeedStep j c center t basis ε ids fee (gate i.val) y₀ r (order i) d
           (src i.castSucc) (src i.succ) (A i) (B i) (a i) (b i) ∧
         ∀ y q, hom i y q = actual (x y)*(src i.castSucc y q-src i.succ y q)) ∧
-      ∀ y q, (∑ i : Fin depth, hom i y q) = actual (x y)*(seed y q-src (Fin.last depth) y q)
+      (∀ y q, (∑ i : Fin depth, hom i y q) = actual (x y)*(seed y q-src (Fin.last depth) y q)) ∧
+      P.RegisteredActualSeedPathPrice j c center t basis ε ids fee gate y₀ r order d src A B a b
 
 /-- Advance the actual source only through the requested gates. The next
 gate is one on the support of the preceding remainder, so every outgoing
@@ -117,16 +119,21 @@ theorem MaterialHaarRoom.registered_actual_seed_recursion
       hom i y q = actual (x y)*(src i.castSucc y q-src i.succ y q) := by
     rw [advance i]
     exact (record i (seq i.castSucc)).2 y q
-  refine ⟨rfl,fun i => (seq i).property,?_,?_⟩
-  · intro i
-    refine ⟨?_,link i⟩
+  have steps (i : Fin depth) :
+      P.RegisteredActualSeedStep j c center t basis ε ids fee (gate i.val) y₀ r (order i) d
+        (src i.castSucc) (src i.succ) (A i (seq i.castSucc)) (B i (seq i.castSucc))
+        (a i (seq i.castSucc)) (b i (seq i.castSucc)) := by
     rw [advance i]
     exact (record i (seq i.castSucc)).1
+  refine ⟨rfl,fun i => (seq i).property,fun i => ⟨steps i,link i⟩,?_,?_⟩
   · intro y q
     calc
       _ = ∑ i : Fin depth, actual (x y)*(src i.castSucc y q-src i.succ y q) :=
         Finset.sum_congr rfl fun i _ => link i y q
       _ = _ := actual_seed_telescope (actual (x y)) (fun i => src i y q)
+  · exact P.registered_actual_seed_path_price j c center t basis ε ids fee gate y₀ r order d src
+      (fun i => A i (seq i.castSucc)) (fun i => B i (seq i.castSucc))
+      (fun i => a i (seq i.castSucc)) (fun i => b i (seq i.castSucc)) steps
 
 #print axioms MaterialHaarRoom.registered_actual_seed_recursion
 
