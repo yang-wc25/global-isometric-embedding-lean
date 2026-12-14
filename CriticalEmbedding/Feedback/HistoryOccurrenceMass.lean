@@ -21,13 +21,12 @@ theorem history_occurrence_mass (s : Fin 4 → Fin 3) (letter : Fin 4 → Key) :
     simp only [m,part,Finsupp.finsetSum_apply,Int.cast_sum]
   have price (i : Fin 4) : (∑ a ∈ m.support, |(part i a:ℝ)|) ≤ 1 := by
     have off (a : Key) (ne : a ≠ letter i) : |(part i a:ℝ)| = 0 := by
-      simp [part,Finsupp.single_apply,Ne.symm ne]
+      simp [part,Ne.symm ne]
     by_cases active : letter i ∈ m.support
     · rw [Finset.sum_eq_single_of_mem (letter i) active (fun a _ ne => off a ne)]
-      have bound : |((((s i).val:ℤ)-1):ℝ)| ≤ 1 := by
-        generalize s i = t
-        fin_cases t <;> norm_num
-      simpa only [part,Finsupp.single_eq_same] using bound
+      simp only [part,Finsupp.single_eq_same]
+      generalize s i = t
+      fin_cases t <;> norm_num
     · have none (a : Key) (ha : a ∈ m.support) : a ≠ letter i := by
         rintro rfl
         exact active ha
