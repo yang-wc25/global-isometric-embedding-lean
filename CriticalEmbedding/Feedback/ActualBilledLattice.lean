@@ -477,7 +477,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       let full := J+registeredFineMoments par
       let price := |positionPrice|*h₀^(-par.η)
       let B := registeredClosedMultiplicity n (Fintype.card L)
-      (∀ s,
+      ((∀ s,
         let i := (enum s).1.1
         let l := (enum s).1.2
         let θ := (atoms i l).point (enum s).2.2
@@ -504,7 +504,9 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       let active := registeredFineReplaceActive Finset.univ F H ((site.chart o).symm z)
       let charge := (active.card:ℝ)*registeredFineObserverFee site k v width₁ bill
       cost.primary.Pays h₀ site.δ (par.β+par.η) 0 charge ∧
-        actual.observedVelocityWindow R o k width₁ cost.primary (par.β+par.η) 0 z := by
+        actual.observedVelocityWindow R o k width₁ cost.primary (par.β+par.η) 0 z) ∧
+      ∀ x : M, ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+        (slots:ℝ)*(B*8*((unionTags:ℝ)*9^n)*h₀^(-((n:ℝ)*2*par.β))) := by
   classical
   intro depth J L₀ floor freq fee solution radius site owner rooms part positionPrice same
     windows width bought order step arity selected slots packets halo haloNN
@@ -600,15 +602,15 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
     rooms part order degree₀ scalar step v arity selected (packets 0) receipt buy
   refine ⟨raw,paid,?_⟩
   intro nextGrid frozen A D seen Live
+  have singleCell : ∀ c, (tsupport (G.partition c)).Nonempty →
+      ((G.palette c).card:ℝ) ≤ (unionTags:ℝ)*9^n*h₀^(-((n:ℝ)*2*par.β)) :=
+    part.registered_actual_cell_palette rooms order degree₀ sheets slots scalar par band
+      site.small step spacing w within bumps site.smallScale sheetBound cut floor freq lower
+      early admitted atoms old F₀ masked u (weight:=weightL) (K:=Ksupport) hα right floorBound
+      (fun _ _ => le_rfl) pos width.symm funded hw wide width chart charted covering
+      (Cut:=Cut) (phase:=phase) (wave:=wave) G origins idx masks alphabet
   refine ⟨?_,?_⟩
-  · have singleCell : ∀ c, (tsupport (G.partition c)).Nonempty →
-        ((G.palette c).card:ℝ) ≤ (unionTags:ℝ)*9^n*h₀^(-((n:ℝ)*2*par.β)) :=
-      part.registered_actual_cell_palette rooms order degree₀ sheets slots scalar par band
-        site.small step spacing w within bumps site.smallScale sheetBound cut floor freq lower
-        early admitted atoms old F₀ masked u (weight:=weightL) (K:=Ksupport) hα right floorBound
-        (fun _ _ => le_rfl) pos width.symm funded hw wide width chart charted covering
-        (Cut:=Cut) (phase:=phase) (wave:=wave) G origins idx masks alphabet
-    let book := fun k : Fin W.weight.count =>
+  · let book := fun k : Fin W.weight.count =>
       let y := number.symm k
       (⟨y.1,Fintype.equivFin (part.chargedGridIndex rooms y.1 step) y.2.1⟩ :
         part.registeredSheetIndex rooms step)
@@ -730,6 +732,37 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       exact ⟨occupied,placed⟩
     · rw [atSlot,number.symm_apply_apply]
       exact (congrArg number node.symm).trans (number.apply_symm_apply s)
+  have spatialCount (x : M) :
+      ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+        (slots:ℝ)*(B*8*((unionTags:ℝ)*9^n)*h₀^(-((n:ℝ)*2*par.β))) := by
+    let liveAt : Fin W.weight.count → Prop := fun s =>
+      ∃ p : Used, p.val.2 = s ∧ (tsupport (G.partition p.val.1)).Nonempty ∧
+        site.chart (G.origin p.val.1) x ∈ closedBall
+          (nativeGridCenter (origins (G.origin p.val.1)) mesh (idx p.val.1))
+          (materialGridRadius n mesh)
+    have cellBound := registered_column_cell_count
+      (site:=site) (phase:=phase) (wave:=wave) (id : Fin W.weight.count → Fin W.weight.count)
+      G unionTags ((n:ℝ)*2*par.β) singleCell origins mesh idx distinct x liveAt
+      (fun _ hj => hj)
+    let occupied : Finset (Fin W.weight.count) := Finset.univ.filter liveAt
+    let expand := fun a : Fin W.weight.count × Fin slots =>
+      number ⟨(number.symm a.1).1,(number.symm a.1).2.1,a.2⟩
+    have incl : registeredFineReplaceActive Finset.univ F H x ⊆
+        (occupied ×ˢ (Finset.univ : Finset (Fin slots))).image expand := by
+      intro s hs
+      have active : x ∈ tsupport (F s) ∪ tsupport (H s) := (Finset.mem_filter.mp hs).2
+      obtain ⟨p,placed,t,eq⟩ := (one s).2.2.2.2.1 x active
+      exact Finset.mem_image.mpr
+        ⟨(p.val.2,t),Finset.mem_product.mpr
+          ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,p,rfl,placed⟩,Finset.mem_univ _⟩,eq⟩
+    have size := (Finset.card_le_card incl).trans Finset.card_image_le
+    rw [Finset.card_product,Finset.card_univ,Fintype.card_fin] at size
+    calc
+      ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+          (occupied.card:ℝ)*(slots:ℝ) := by exact_mod_cast size
+      _ ≤ (B*8*((unionTags:ℝ)*9^n)*h₀^(-((n:ℝ)*2*par.β)))*(slots:ℝ) :=
+        mul_le_mul_of_nonneg_right cellBound (Nat.cast_nonneg _)
+      _ = _ := mul_comm _ _
   have slotFields (s : Fin W.weight.count) := And.intro (one s).1 (one s).2.1
   have perSlot (s : Fin W.weight.count) := (one s).2.2.1
   have hit : ∀ s, ∀ x ∈ tsupport (F s) ∪ tsupport (H s), Nonempty Used := by
@@ -826,6 +859,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       (by norm_num)) rate.property) (Real.rpow_nonneg site.positive.le _)
   have budgets := (registered_fine_weighted_gain (M₀:=magCap)
     (spatial:=h₀^((n:ℝ)*par.β/2)) mag bn cn entryQuote.2 slotGain).2
+  refine ⟨?_,spatialCount⟩
   refine ⟨fun s => ⟨slotGain s,slotFields s⟩,perSlot,budgets,hit,?_⟩
   intro bill
   refine ⟨tableEq,rows,counted,joint entryQuote.2,?_,readyWindow⟩

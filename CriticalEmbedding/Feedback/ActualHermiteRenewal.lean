@@ -9,6 +9,7 @@ import CriticalEmbedding.Feedback.ActualSplitDeterminants
 import CriticalEmbedding.Feedback.ActualMirror
 import CriticalEmbedding.Feedback.ActualDensityTests
 import CriticalEmbedding.Feedback.ActualUnionPalette
+import CriticalEmbedding.Feedback.ActualPrimaryCover
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -812,7 +813,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                               let full := order₁+registeredFineMoments par
                               let price := |positionPrice|*h₀^(-par.η)
                               let B := registeredClosedMultiplicity n (Fintype.card (↥data.indices))
-                              (∀ s,
+                              ((∀ s,
                                 let i := (enum s).1.1
                                 let l := (enum s).1.2
                                 let θ := (atoms i l).point (enum s).2.2
@@ -840,6 +841,11 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                               let charge := (active.card:ℝ)*registeredFineObserverFee site k d₀ width₁ bill
                               cost.primary.Pays h₀ site.δ (par.β+par.η) 0 charge ∧
                                 observed.observedVelocityWindow elected chartIdx k width₁ cost.primary (par.β+par.η) 0 z) ∧
+                              ∃ coverR : MixedPrimaryCover observed elected,
+                                coverR.source = source ∧ coverR.countRate = cover.countRate ∧
+                                coverR.loss = cover.loss ∧
+                                ∀ s, (observed.chart (source s)).symm '' coverR.body s =
+                                  tsupport (F s) ∪ tsupport (H s)) ∧
                           ∀ (V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (i : Fin 3)
                             (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
                             let G := RegisteredGridSpectrum.on_rooms observed U V Z i cover.hasLetterOrder two three origin part inside
@@ -981,11 +987,16 @@ theorem RegisteredRadialData.renewed_hermite_grid
   obtain ⟨inverse,kernel,gain,gainNN,purchase⟩ := ask
   refine ⟨inverse,kernel,gain,gainNN,?_⟩
   intro K hK charges requests count quoteAt budgetAt fourthCap
+  have dimensionPos : 0 < n := (by decide : 0 < 7).trans_le data.h7
   let liveCap (k : ℕ) : Pos :=
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
+  let primaryCap (k : ℕ) : Pos :=
+    registeredActualPrimaryCap (parAt k) (Fintype.card (↥data.indices)) (slots k) d power dimensionPos
+  let pairedCap (k : ℕ) : Pos :=
+    ⟨min (liveCap k:ℝ) (primaryCap k:ℝ),lt_min (liveCap k).property (primaryCap k).property⟩
   let earlyCap (k : ℕ) (B I s j z : ℝ) : Pos :=
-    ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (liveCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
-      lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (liveCap k).property) (registeredTrialThreshold k).property)⟩
+    ⟨min (fourthCap k B I s j z:ℝ) (min (min (1/4) (pairedCap k:ℝ)) (registeredTrialThreshold k:ℝ)),
+      lt_min (fourthCap k B I s j z).property (lt_min (lt_min (by norm_num) (pairedCap k).property) (registeredTrialThreshold k).property)⟩
   intro fineErr
   obtain ⟨fineFee,fineProfile,nonneg,positions⟩ :=
     purchase K hK charges requests budgetAt earlyCap fineErr
@@ -1024,14 +1035,16 @@ theorem RegisteredRadialData.renewed_hermite_grid
   refine ⟨caps,capBounds,atZero,same,successor,reference,failed,?_⟩
   intro stage state k h
   obtain ⟨both,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩ := actual
-  have jointCap : ceiling k ≤ min (min (1/4) (liveCap k:ℝ)) (registeredTrialThreshold k:ℝ) :=
+  have jointCap : ceiling k ≤ min (min (1/4) (pairedCap k:ℝ)) (registeredTrialThreshold k:ℝ) :=
     ((bound k).2.2.1.trans
       (limited k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))).trans
         (min_le_right _ _)
   have bought := jointCap.trans (min_le_left _ _)
   have cheap : h ≤ (registeredTrialThreshold k:ℝ) := entered.trans (jointCap.trans (min_le_right _ _))
   have quarter : ceiling stage ≤ 1/4 := bought.trans (min_le_left _ _)
-  have enteredUnion : h ≤ (liveCap k:ℝ) := entered.trans (bought.trans (min_le_right _ _))
+  have prepaid : h ≤ min (liveCap k:ℝ) (primaryCap k:ℝ) :=
+    entered.trans (bought.trans (min_le_right _ _))
+  obtain ⟨enteredUnion,enteredPrimary⟩ := le_min_iff.mp prepaid
   have spec₁ := quoteProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have purchased := revisitProof k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)
   have revisitPaid := purchased.2 h state.positive both.2
@@ -1042,6 +1055,9 @@ theorem RegisteredRadialData.renewed_hermite_grid
   have movement := price.2.2.2.2.2.2.1
   obtain ⟨_,densityPaid,_,_⟩ := paidHere
   intro phase wave par J fee site t own baseWidth
+  have enteredHere : site.amplitude ≤
+      (registeredActualPrimaryCap par (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos:ℝ) :=
+    enteredPrimary
   obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
     ⟨vMean,uMean,receipts⟩,motion,actualGrids,targets⟩ := fields phase wave
   refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
@@ -1383,7 +1399,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (∑ p : Fin (L₀+1) with 0 < p.val, visitBill p) ≤
         (registeredPrimaryWidth d₀:ℝ)^3*site.amplitude^(blockExponent stage/1024) :=
       orderedCharge
-    obtain ⟨raw,paidRaw,support,fullTable⟩ :=
+    obtain ⟨raw,paidRaw,support,withCount⟩ :=
       OriginalTerminalTemplates.registered_fine_angular_live_billed
         (parameter:=data.p) (cbk:=book) (dim:=d) (degree:=degrees stage) (pow₀:=power)
         (site:=site) (owner:=own) (radius:=r*state.amplitude^par.β)
@@ -1400,6 +1416,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
         (fun i => rightSupport i.val)
         (fun i z hz => floorSupport (own i.val) z ((receipts i.val).2.2.1 hz))
         funded scale (fun i => (widths i.val).ge) data.charted covering alphabet enteredUnion
+    let fullTable := fun gain upper => (withCount gain upper).1
     refine ⟨visitCharge,raw,?_,?_⟩
     · intro i l θ hθ
       obtain ⟨guard,U₁,V₁,eu,ev,cells⟩ := paidRaw i l θ hθ
@@ -1510,7 +1527,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
       grade rates cost phase₁ wave₁
       (fun j => registered_trial_margin stage state.positive cheap (u j) (close j))
       solve means.2.2.1 shaped
-    refine ⟨support,?_,trial,compare,shaped,commonChoice,?_,fullTable⟩
+    refine ⟨support,?_,trial,compare,shaped,commonChoice,?_,?_⟩
     · intro a transit y hy room chartFee tariff rawCost w i
       have upper := registered_fine_primary_gain_solved es close
       refine E₀.registered_raw_shift_purchase R order step d₀ atoms prim nextGrid u
@@ -1528,6 +1545,31 @@ theorem RegisteredRadialData.renewed_hermite_grid
     intro newGain boundedGain
     obtain ⟨_,_,_,_,_,_,_,_,primary₁,speeds₁⟩ := fullTable newGain boundedGain
     exact ⟨primary₁,fun j y hy o z hz => (speeds₁ j y hy o z hz).2⟩
+    intro gain upper base revised elected F H layout₁ enum source mag full price B
+    refine ⟨fullTable gain upper,?_⟩
+    obtain ⟨_,_,_,_,_,rows₁,_,_,_,_⟩ := fullTable gain upper
+    have rateEq : (cost.primaryCount.coefficient:ℝ) = ((tags*slots stage:ℕ):ℝ)*9^n := by
+      change ((samplingGridCountRate n (tags*slots stage) 2
+        (fun _ : Unit => d) (fun _ => power)).coefficient:ℝ) = _
+      rw [samplingGridCountRate_coefficient]
+      norm_num
+    have counted (x : M) :
+        ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+          (cover.countRate:ℝ)*observed.amplitude^(-(cover.loss:ℝ)) := by
+      rw [amount,loss]
+      have measured : ((registeredFineReplaceActive Finset.univ F H x).card:ℝ) ≤
+          ((slots stage):ℝ)*(B*8*(cost.primaryCount.coefficient:ℝ)*site.amplitude^(-((n:ℝ)*2*par.β))) := by
+        rw [rateEq]
+        exact (withCount gain upper).2 x
+      exact measured.trans (registered_actual_primary_absorb par
+        (Fintype.card (↥data.indices)) (slots stage) d power dimensionPos
+        cost.primaryCount.coefficient site.positive enteredHere)
+    let coverR := registeredActualPrimaryCover observed elected source
+      (fun s => CenteredGaussianMenu.sourceInterior site (source s)) rfl
+      (fun s => (rows₁ s).1) cover.countRate cover.loss counted
+    refine ⟨coverR,rfl,rfl,rfl,?_⟩
+    exact registered_actual_primary_body_image observed elected source
+      (fun s => CenteredGaussianMenu.sourceInterior site (source s)) (fun s => (rows₁ s).1)
 
 #print axioms RegisteredRadialData.renewed_hermite_grid
 
