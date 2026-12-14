@@ -152,8 +152,8 @@ def SamplingLosses.forHermite (original : SamplingLosses Test)
     (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (n r : ℕ) : SamplingLosses Test :=
   let g := quarticFeedbackBase (samplingGrade r) (nativeGridFeedbackDepth n r) 0+3
   let visits := 2*nativeGridFeedbackDepth n r+1
-  { original with secondLoss := max original.secondLoss
-    (registeredPrimaryReserve ids 7 g (visits+1) : ℝ≥0) }
+  { original with
+    secondLoss := max original.secondLoss (registeredPrimaryReserve ids 7 g (visits+1) : ℝ≥0) }
 
 private theorem hermite_of_inventory
     (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (g visits : ℕ)
