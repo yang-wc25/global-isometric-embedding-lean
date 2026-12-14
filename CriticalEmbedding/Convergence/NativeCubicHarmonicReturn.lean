@@ -36,7 +36,7 @@ local notation "live" => site.withMaterialPhases phase wave
 variable {Cells : Type*} [Fintype Cells]
   (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
   (second : RegisteredSplitStage (q:=q) j β basis site phase wave r m₀ rawRates cost U U U 0 Cells)
-  (G : RegisteredGridSpectrum (live) U second.output U 1 Cut)
+  (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U second.output U 1 Cut)
 local notation "cell" => mixedGridCell G.labels
 local notation "maskAt" => (fun (a : Fin G.count) (y : X) ↦ G.partition (cell a) (((live).chart (G.origin (cell a))).symm y))
 local notation "grade₀" => quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) 1
