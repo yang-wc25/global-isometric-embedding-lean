@@ -112,7 +112,8 @@ theorem assigned_integrand (z : Model) (m : MeanAngularMark n) :
 
 #print axioms assigned_integrand
 
-variable [haar : ∀ j, (laws j).IsAddHaarMeasure] (compact : ∀ j, IsCompact (bodies j))
+variable [haar : ∀ j : Fin P.count, (μ (P.sheet j) (P.arity j)).IsAddHaarMeasure]
+  (compact : ∀ j : Fin P.count, IsCompact (body (P.sheet j) (P.arity j)))
 
 def assignedMenu (z : D₀.domain) : PhysicalMeanMenu D₀ z.val z.property (univ.pi bodies) :=
   productColumnMenu (N:=D₀) laws bodies compact P.mass z.val z.property P.positiveCount
@@ -138,14 +139,13 @@ theorem assigned_column (z : D₀.domain) (j : Fin P.count) :
 theorem assigned_vector (z : D₀.domain) (j : Fin P.count) :
     (Q z).vector j = P.originalVectors z.val j := by
   unfold PhysicalMeanMenu.vector originalVectors
-  rw [assigned_column,P.assigned_coordinates_read D₀ row metric sub]
-  rfl
+  rw [assigned_column,P.assigned_coordinates_read D₀ row metric sub] <;> rfl
 
 #print axioms assignedMenu
 #print axioms assigned_column
 #print axioms assigned_vector
 
-variable (sign : ∀ z ∈ D₀.domain, ∀ u : Model, u ≠ 0 → ∃ j, 0 < inner ℝ (P.originalVectors z j) u)
+variable (sign : ∀ z ∈ D₀.domain, ∀ u : CriticalEmbedding.E n, u ≠ 0 → ∃ j, 0 < inner ℝ (P.originalVectors z j) u)
 
 def assignedCover (z : D₀.domain) : PhysicalMeanCover D₀ z.val z.property (univ.pi bodies) where
   count := 1
