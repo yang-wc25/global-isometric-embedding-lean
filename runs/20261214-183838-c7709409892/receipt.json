@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49359230428",
+  "timestamp_utc": "2026-12-14T18:40:04Z",
+  "commit_sha": "77f44bf93570b740d5c03a40502058e4e9264eab",
+  "worker_session": "gh-actions-49359230428",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 379,
+    "removed": 208
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.PurchasedGramClocks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.purchased_clock_gram_full",
+    "CriticalEmbedding.Convergence.purchased_clock_gram_split",
+    "CriticalEmbedding.Convergence.purchased_clock_gram_jet",
+    "CriticalEmbedding.Convergence.purchased_ordered_clocks_split",
+    "CriticalEmbedding.Convergence.purchased_ordered_clocks_jet",
+    "CriticalEmbedding.Convergence.purchased_ordered_rows_split",
+    "CriticalEmbedding.Convergence.purchased_ordered_rows_jet",
+    "CriticalEmbedding.Convergence.purchased_split_inputs"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/PurchasedGramClocks.lean": {
+      "bytes": 29734,
+      "git_blob_sha": "b5ab57c231633cc0634a638a255afe0b26860d09"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 85.91,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.PurchasedGramClocks",
+      "exit_code": 0,
+      "duration_sec": 78.91,
+      "output_bytes": 1031231
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.18,
+      "output_bytes": 15886
+    }
+  ]
+}
