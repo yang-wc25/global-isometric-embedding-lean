@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49333847120",
+  "timestamp_utc": "2026-12-14T16:40:28Z",
+  "commit_sha": "8da54c489b9eb5abfd7c3cde9cea3269eb6e0c9f",
+  "worker_session": "gh-actions-49333847120",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 494,
+    "removed": 118
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.MixedHarmonicBook"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.registered_gaussian_growth_reserve",
+    "CriticalEmbedding.Convergence.registered_gaussian_split_reserve",
+    "CriticalEmbedding.Convergence.registered_coarse_split_loss",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage.coarse_gaussian_observation",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage.mixed_gaussian_book",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage.mixed_harmonic_book",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage.restore_cubic",
+    "CriticalEmbedding.Convergence.registered_sequential_split_loss",
+    "CriticalEmbedding.Convergence.registered_split_exit_prices",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.purchased_quadratic_rows",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.purchased_cubic_rows",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.purchased_quadratic_windows",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.purchased_cubic_windows",
+    "CriticalEmbedding.Convergence.exists_registered_split_amplitude",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.purchased_sequential_windows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/MixedHarmonicBook.lean": {
+      "bytes": 103610,
+      "git_blob_sha": "0443068bfc5c900c7c9fdd3c98a35050c23e06af"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 675,
+      "git_blob_sha": "d3ede9294a0854f8835c7e00a459e055952ba71b"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 406.18,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.MixedHarmonicBook",
+      "exit_code": 0,
+      "duration_sec": 399.14,
+      "output_bytes": 2753452
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.91,
+      "output_bytes": 64040
+    }
+  ]
+}
