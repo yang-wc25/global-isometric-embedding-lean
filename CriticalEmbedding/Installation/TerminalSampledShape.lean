@@ -2853,7 +2853,7 @@ private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (st
         (packetAcceleration w.main w.center w.scale y)))=originalModel i a center
   rw [frame_eq]
   simp only [cost_eq,center_eq,scale_eq,point_eq,main_eq]
-  have exact_tensor := native_room_recipe_index (inventory_target_size «D» h₇)
+  have exact_tensor := native_room_recipe_index (inventory_target_size «D»)
     names innerData fraction (pull i) (fun y : Model => center+(terminalWidth:ℝ) • y)
     (fun y => recipeCarriedAxes initial (seeds.original a) (st (bCount+1)) originalCarry
       ((pull i) (center+(terminalWidth:ℝ) • y)))
