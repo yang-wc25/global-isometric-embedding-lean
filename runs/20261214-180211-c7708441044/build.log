@@ -1,0 +1,18 @@
+$ lake build CriticalEmbedding.Feedback.HistoryQuarticAvoidance
+[exit=1 duration=16.5s]
+✖ [1980/1980] Building CriticalEmbedding.Feedback.HistoryQuarticAvoidance (7.2s)
+warning: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean: imports `Mathlib.Probability.Independence.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/HistoryQuarticAvoidance.setup.json --json
+error: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean:89:4: Type mismatch: After simplification, term
+  Finset.card_image_le
+ has type
+  @LE.le ℕ instLENat (Finset.image e.2 Finset.univ).card 4
+but is expected to have type
+  @LE.le ℕ instLENat (leaves e).card 4
+info: CriticalEmbedding/Feedback/HistoryQuarticAvoidance.lean:107:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.quartic_stratum_joint_avoidance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Feedback.HistoryQuarticAvoidance
+error: build failed
