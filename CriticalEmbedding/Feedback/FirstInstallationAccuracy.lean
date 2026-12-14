@@ -20,6 +20,12 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Installation Installation.NativeAccelerationJets Installation.FiniteInstallationFamily
   Installation.FiniteStageMetricBudget Convergence Convergence.Smoothing Endpoint
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2100) firstAccuracyFormNorm {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
+  inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
+
 variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {idx : Type*} [Fintype idx]
