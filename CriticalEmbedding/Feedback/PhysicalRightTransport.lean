@@ -110,7 +110,7 @@ theorem prepaid_radial_right (N : NormalMeanChart S k F e σ) (T : NormalMeanCha
   intro l
   have root {t : ℝ} (ht : 1 ≤ t) : Real.sqrt t ≤ t := by
     nlinarith only [Real.sq_sqrt (zero_le_one.trans ht),ht,sq_nonneg (Real.sqrt t-1)]
-  have step : 1 ≤ a^n := one_le_pow₀ span.1 n
+  have step : 1 ≤ a^n := one_le_pow₀ span.1
   have one : 1 ≤ Real.sqrt (a^n) := by simpa using Real.sqrt_le_sqrt step
   have factor : Real.sqrt (Real.sqrt (a^n))/a/a ≤ (1+r)^n :=
     (div_le_self (div_nonneg (Real.sqrt_nonneg _) pos.le) span.1).trans
