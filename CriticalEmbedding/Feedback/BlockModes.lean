@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ObservedSlot
 import CriticalEmbedding.Feedback.CalibratedGridSeeds
 
 noncomputable section
@@ -271,10 +272,6 @@ private theorem registeredDemodulation_const (a : ℂ) (r s : Y) (b : ℝ)
       (b : ℂ) * demodulatedVelocity a r s j := by
   simp only [demodulatedVelocity,PiLp.smul_apply,smul_eq_mul,Complex.ofReal_mul]
   ring
-
-def MixedPhysicalWeight.observedSlot (A : Weight) (φ : κ → X → ℝ) (wave : κ → ℝ)
-    (e : OpenPartialHomeomorph M X) (z u : X) (i : Fin A.weight.count) : Y × Y :=
-  realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z u (some i)
 
 theorem MixedPhysicalWeight.rescaledModes_slot (A : Weight) (b : Fin A.weight.count → ℝ)
     (smooth : ∀ i, ContMDiff IM IY ∞ (A.weight.imagField i))
