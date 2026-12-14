@@ -76,7 +76,14 @@ theorem firstAdvanceBudget_next
       h^(65/32:ℝ) ≤ finiteExitCap A B paid ρ hρ 1 := by
   intro paid h
   have valid := firstAdvanceBudget_positive A B initial positive ρ hρ
-  have seed := installedQuarticAmplitude_spec A B paid valid ρ hρ
+  have capPositive (r : ℕ) : 0 < finiteExitCap A B paid ρ hρ r :=
+    (finiteExitCap_spec A B (fun _ => 0) ⟨1, zero_lt_one⟩ le_rfl
+      paid valid ρ hρ r).1
+  have amplitude := physicalInitialAmplitude_spec A B.block
+    (finiteExitCap A B paid ρ hρ) ρ hρ capPositive
+  have seed : 0 < h ∧ h < 1 ∧ h ≤ finiteExitCap A B paid ρ hρ 0 :=
+    ⟨amplitude.1, amplitude.2.1.trans_lt (by norm_num),
+      amplitude.2.2.trans (min_le_left _ _)⟩
   have below : h ≤ paid 0 := seed.2.2.trans
     (finiteExitCap_spec A B (fun _ => 0) ⟨1, zero_lt_one⟩ le_rfl
       paid valid ρ hρ 0).2.1
