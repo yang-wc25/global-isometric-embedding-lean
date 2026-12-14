@@ -121,19 +121,23 @@ def executedDemandEntry (ag : BufferedScalarAtlas idx n M) (r N : ℕ) (ε : Pos
   ⟨fixedSourceThreshold price.choose (3/416) (ε:ℝ),
     (fixedSourceThreshold_spec price.choose_spec.1.le (by norm_num : (0:ℝ)<3/416) ε.2).1⟩
 
+-- Keep the atlas-dependent choice out of the scalar rearrangement.
+private theorem executed_demand_power {C h ε : ℝ} (cost : 0 ≤ C)
+    (tol : 0 < ε) (hp : 0 < h)
+    (small : h ≤ fixedSourceThreshold C (3/416) ε) :
+    C*h^(1/26:ℝ) ≤ ε*h^(1/32:ℝ) := by
+  have gate := fixedSourceThreshold_spec cost (by norm_num : (0:ℝ) < 3/416) tol
+  have saved := gate.2.2 h 1 hp small zero_lt_one le_rfl 1 le_rfl C cost le_rfl
+  rw [one_mul,pow_one,mul_comm _ C] at saved
+  rw [show (1/26:ℝ) = 3/416 + 1/32 by norm_num,Real.rpow_add hp,← mul_assoc]
+  exact mul_le_mul_of_nonneg_right saved (Real.rpow_nonneg hp.le _)
+
 theorem executedDemandEntry_spec (ag : BufferedScalarAtlas idx n M) (r N : ℕ)
     (ε : Pos) {h : ℝ} (hp : 0 < h) (small : h ≤ (executedDemandEntry ag r N ε:ℝ)) :
     (ag.exists_pair_demand_price (Checks.outputGrade (blockExponent r)) N).choose *
       h^(1/26:ℝ) ≤ (ε:ℝ)*h^(1/32:ℝ) := by
   let price := ag.exists_pair_demand_price (Checks.outputGrade (blockExponent r)) N
-  have gate := fixedSourceThreshold_spec price.choose_spec.1.le
-    (by norm_num : (0:ℝ) < 3/416) ε.2
-  have saved : price.choose * h^(3/416:ℝ) ≤ (ε:ℝ) := by
-    simpa only [one_mul,pow_one,mul_comm] using
-      gate.2.2 h 1 hp small zero_lt_one le_rfl 1 le_rfl
-        price.choose price.choose_spec.1.le le_rfl
-  rw [show (1/26:ℝ) = 3/416 + 1/32 by norm_num,Real.rpow_add hp,← mul_assoc]
-  exact mul_le_mul_of_nonneg_right saved (Real.rpow_nonneg hp.le _)
+  exact executed_demand_power (C:=price.choose) (ε:=(ε:ℝ)) price.choose_spec.1.le ε.2 hp small
 
 variable [T2Space M] {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
   {c : idx → CriticalEmbedding.E n} {s : Pos} {hs : (s:ℝ) ≤ 1}
