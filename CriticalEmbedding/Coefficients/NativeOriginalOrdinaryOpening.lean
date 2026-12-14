@@ -32,6 +32,16 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
+private theorem openingOnSameWindow {Z : Type*} [TopologicalSpace Z]
+    {center : Z} {region : Set Z} {normal opening : Z → Prop}
+    (atMark : ∀ w ∈ region, normal w → opening w)
+    (window : ∃ O : Set Z, IsOpen O ∧ center ∈ O ∧ O ⊆ region ∧
+      ∀ w ∈ O, normal w) :
+    ∃ O : Set Z, IsOpen O ∧ center ∈ O ∧ O ⊆ region ∧
+      ∀ w ∈ O, opening w := by
+  obtain ⟨O, opened, atCenter, inside, paid⟩ := window
+  exact ⟨O, opened, atCenter, inside, fun w hw => atMark w (inside hw) (paid w hw)⟩
+
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -98,6 +108,9 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
+-- Use the same continuous-linear-map group as regular_schur_window.
+-- Otherwise its kernel coordinates are compared through two instance paths.
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch (n := n) (M := M) (pos := pos) (Nmin := Nmin)
@@ -188,18 +201,17 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) :
     ∃ O : Set Z,IsOpen O ∧ ((q,a),cubicKernelCoordinatesEquiv (C₀).ker τ)∈O ∧ O⊆L.region ∧
       ∀ w∈O,∃ hx : w.1∈P.rawSource,∀ j,programOpening L w hx j := by
-  obtain ⟨O,opened,center,sub,epi⟩ :=
+  refine openingOnSameWindow (window :=
     MaterialKernelPatch.RawSignedProgram.regular_schur_window
       (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
       (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
-      L width spray hf hflag hsite
-  refine ⟨O,opened,center,sub,?_⟩
-  intro w hw
-  obtain ⟨hx,normals⟩ := epi w hw
+      L width spray hf hflag hsite) ?_
+  intro w hw paid
+  obtain ⟨hx,normals⟩ := paid
   exact ⟨hx,fun j => MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
       (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
       (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
-      L w (sub hw) hx j (normals j).1⟩
+      L w hw hx j (normals j).1⟩
 
 end Program
 end MaterialPatchProofs
