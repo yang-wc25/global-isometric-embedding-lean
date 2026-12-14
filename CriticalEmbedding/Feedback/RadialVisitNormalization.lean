@@ -29,7 +29,8 @@ theorem visitGain_bound (χ : I → X → ℝ) (hd : 0 < d) (hr : 0 < r)
   by_cases hk : k = 0
   · simpa only [hk,Nat.cast_zero,div_zero,abs_zero] using abs_nonneg target
   have one : (1:ℝ) ≤ (k:ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hk
-  rw [abs_div,abs_of_nonneg (Nat.cast_nonneg k)]
+  have count_nonnegative : (0:ℝ) ≤ (k:ℝ) := Nat.cast_nonneg k
+  rw [abs_div,abs_of_nonneg count_nonnegative]
   exact div_le_self (abs_nonneg target) one
 
 /-- Scaling a complete paid read by this fixed multiplier does not
@@ -141,20 +142,17 @@ theorem radial_strain_rescale (F H : M → Y)
   simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
   ring
 
-variable (G : GlobalSamplingPrimary Θ n M)
-  {Visit : Θ → Type*} [∀ θ, Fintype (Visit θ)]
-  (χ : ∀ θ, Visit θ → X → ℝ) (center : Θ → X) (target : Θ → ℝ)
-  (θ : Θ) {d r : ℝ}
-  (hd : 0 < d) (hr : 0 < r) (smooth : ∀ i, Continuous (χ θ i))
-  (plateau : ∀ i y, center θ+d • y ∈ tsupport (χ θ i) → ‖y‖ < r →
-    χ θ i =ᶠ[𝓝 (center θ+d • y)] fun _ => 1)
-  (unit : |target θ| ≤ 1)
-  {N : ℕ} {δ : {s:ℝ // 0<s}} {Ω Z : Set X} {fee : ℝ}
-
-include hd hr smooth plateau unit
-
 /-- Read the very same real field on its original observer and scale. -/
 theorem GlobalSamplingPrimary.normalizeVisits_real_jet
+    (G : GlobalSamplingPrimary Θ n M)
+    {Visit : Θ → Type*} [∀ θ, Fintype (Visit θ)]
+    (χ : ∀ θ, Visit θ → X → ℝ) (center : Θ → X) (target : Θ → ℝ)
+    (θ : Θ) {d r : ℝ}
+    (hd : 0 < d) (hr : 0 < r) (smooth : ∀ i, Continuous (χ θ i))
+    (plateau : ∀ i y, center θ+d • y ∈ tsupport (χ θ i) → ‖y‖ < r →
+      χ θ i =ᶠ[𝓝 (center θ+d • y)] fun _ => 1)
+    (unit : |target θ| ≤ 1)
+    {N : ℕ} {δ : {s:ℝ // 0<s}} {Ω Z : Set X} {fee : ℝ}
     (e : OpenPartialHomeomorph M X) (op : IsOpen Ω) (inside : Z ⊆ Ω)
     (paid : ForcingJet N δ Ω Z (G.realPosition θ ∘ (e.symm : X → M)) fee) :
     ForcingJet N δ Ω Z ((G.normalizeVisits χ center target).realPosition θ ∘
@@ -162,6 +160,15 @@ theorem GlobalSamplingPrimary.normalizeVisits_real_jet
   visitGain_jet (χ θ) hd hr smooth plateau (target θ) unit op inside paid
 
 theorem GlobalSamplingPrimary.normalizeVisits_imag_jet
+    (G : GlobalSamplingPrimary Θ n M)
+    {Visit : Θ → Type*} [∀ θ, Fintype (Visit θ)]
+    (χ : ∀ θ, Visit θ → X → ℝ) (center : Θ → X) (target : Θ → ℝ)
+    (θ : Θ) {d r : ℝ}
+    (hd : 0 < d) (hr : 0 < r) (smooth : ∀ i, Continuous (χ θ i))
+    (plateau : ∀ i y, center θ+d • y ∈ tsupport (χ θ i) → ‖y‖ < r →
+      χ θ i =ᶠ[𝓝 (center θ+d • y)] fun _ => 1)
+    (unit : |target θ| ≤ 1)
+    {N : ℕ} {δ : {s:ℝ // 0<s}} {Ω Z : Set X} {fee : ℝ}
     (e : OpenPartialHomeomorph M X) (op : IsOpen Ω) (inside : Z ⊆ Ω)
     (paid : ForcingJet N δ Ω Z (G.imagPosition θ ∘ (e.symm : X → M)) fee) :
     ForcingJet N δ Ω Z ((G.normalizeVisits χ center target).imagPosition θ ∘
@@ -171,6 +178,15 @@ theorem GlobalSamplingPrimary.normalizeVisits_imag_jet
 /-- The complete real strain keeps its already purchased price. The
 same source and observer occur on both sides of the equality. -/
 theorem GlobalSamplingPrimary.normalizeVisits_real_strain
+    (G : GlobalSamplingPrimary Θ n M)
+    {Visit : Θ → Type*} [∀ θ, Fintype (Visit θ)]
+    (χ : ∀ θ, Visit θ → X → ℝ) (center : Θ → X) (target : Θ → ℝ)
+    (θ : Θ) {d r : ℝ}
+    (hd : 0 < d) (hr : 0 < r) (smooth : ∀ i, Continuous (χ θ i))
+    (plateau : ∀ i y, center θ+d • y ∈ tsupport (χ θ i) → ‖y‖ < r →
+      χ θ i =ᶠ[𝓝 (center θ+d • y)] fun _ => 1)
+    (unit : |target θ| ≤ 1)
+    {N : ℕ} {δ : {s:ℝ // 0<s}} {Ω Z : Set X} {fee : ℝ}
     (F : M → Y) (σ : ℝ) (e : OpenPartialHomeomorph M X)
     (op : IsOpen Ω) (inside : Z ⊆ Ω)
     (paid : ForcingJet N δ Ω Z
@@ -183,6 +199,15 @@ theorem GlobalSamplingPrimary.normalizeVisits_real_strain
   exact visitGain_jet (χ θ) hd hr smooth plateau (target θ) unit op inside paid
 
 theorem GlobalSamplingPrimary.normalizeVisits_imag_strain
+    (G : GlobalSamplingPrimary Θ n M)
+    {Visit : Θ → Type*} [∀ θ, Fintype (Visit θ)]
+    (χ : ∀ θ, Visit θ → X → ℝ) (center : Θ → X) (target : Θ → ℝ)
+    (θ : Θ) {d r : ℝ}
+    (hd : 0 < d) (hr : 0 < r) (smooth : ∀ i, Continuous (χ θ i))
+    (plateau : ∀ i y, center θ+d • y ∈ tsupport (χ θ i) → ‖y‖ < r →
+      χ θ i =ᶠ[𝓝 (center θ+d • y)] fun _ => 1)
+    (unit : |target θ| ≤ 1)
+    {N : ℕ} {δ : {s:ℝ // 0<s}} {Ω Z : Set X} {fee : ℝ}
     (F : M → Y) (σ : ℝ) (e : OpenPartialHomeomorph M X)
     (op : IsOpen Ω) (inside : Z ⊆ Ω)
     (paid : ForcingJet N δ Ω Z
@@ -198,9 +223,9 @@ theorem GlobalSamplingPrimary.normalizeVisits_imag_strain
 #print axioms radial_cross_rescale
 #print axioms GlobalSamplingPrimary.chartMean_normalizeVisits
 #print axioms radial_strain_rescale
-#print axioms GlobalSamplingPrimary.normalizeVisits_real_jet
-#print axioms GlobalSamplingPrimary.normalizeVisits_imag_jet
-#print axioms GlobalSamplingPrimary.normalizeVisits_real_strain
-#print axioms GlobalSamplingPrimary.normalizeVisits_imag_strain
+#print axioms CriticalEmbedding.Endpoint.GlobalSamplingPrimary.normalizeVisits_real_jet
+#print axioms CriticalEmbedding.Endpoint.GlobalSamplingPrimary.normalizeVisits_imag_jet
+#print axioms CriticalEmbedding.Endpoint.GlobalSamplingPrimary.normalizeVisits_real_strain
+#print axioms CriticalEmbedding.Endpoint.GlobalSamplingPrimary.normalizeVisits_imag_strain
 
 end CriticalEmbedding.Endpoint

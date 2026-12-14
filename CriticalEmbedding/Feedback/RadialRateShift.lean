@@ -27,7 +27,7 @@ theorem radial_rate_not_flat {μ : Measure Z} [μ.IsAddHaarMeasure]
   let m := (μ K).toReal
   have hn : 0 < μ K :=
     (Metric.measure_ball_pos μ 0 zero_lt_one).trans_le (measure_mono Metric.ball_subset_closedBall)
-  have hf : μ K ≠ ∞ := (isCompact_closedBall (0 : Z) 1).measure_lt_top.ne
+  have hf : μ K ≠ (⊤ : ℝ≥0∞) := (isCompact_closedBall (0 : Z) 1).measure_lt_top.ne
   have mp : 0 < m := ENNReal.toReal_pos hn.ne' hf
   let ε := m/(4*C)
   have ep : 0 < ε := div_pos mp (by positivity)
