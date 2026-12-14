@@ -80,6 +80,41 @@ theorem native_harmonic_ordered_price
     have mixed := (add_le_add ac ca).trans_eq (add_div _ _ _).symm
     exact (add_le_add mixed bb).trans_eq (add_div _ _ _).symm
 
+private theorem native_harmonic_reader_nonneg
+    (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] (reader : V →L[ℝ] W) :
+    0 ≤ ‖reader‖ := norm_nonneg reader
+
+/-- The two signed ordered estimates use the same mask, transition and
+stress map. Their sum pays that common factor once. -/
+theorem native_harmonic_fold_of_ordered
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ)
+    {a a' u u' : Option (Fin A.count) → ℝ} {b b' v v' : Option (Fin B.count) → ℝ}
+    {c c' w w' : Option (Fin C.count) → ℝ} {m : κ →₀ ℤ} {i : Fin 3}
+    {R T P : ℝ} (ht : 0 ≤ T) (hp : 0 ≤ P)
+    (plus : purchasedOrderedPrice ka kb kc N u u' v v' w w' m i ≤
+      purchasedOrderedPrice ka kb kc N a a' b b' c c' m i/R)
+    (minus : purchasedOrderedPrice ka kb kc N u u' v v' w w' (-m) i ≤
+      purchasedOrderedPrice ka kb kc N a a' b b' c c' (-m) i/R) :
+    purchasedFoldedPrice ka kb kc j N u u' v v' w w' m i T P ≤
+      purchasedFoldedPrice ka kb kc j N a a' b b' c c' m i T P/R := by
+  have transition : 0 ≤ forcingTransitionPrice T N := by
+    unfold forcingTransitionPrice
+    refine Finset.sum_nonneg ?_
+    intro k _
+    unfold packetTransportPrice
+    positivity
+  have stress := @native_harmonic_reader_nonneg (ChartForm X) (StrongDual ℝ S)
+    (ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := StrongDual ℝ X))
+    (ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := X) (F := StrongDual ℝ X))
+    (ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := S) (F := ℝ))
+    (ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := S) (F := ℝ))
+    (integerFeedbackStressRead j)
+  simp only [purchasedFoldedPrice,mul_div_assoc,add_div]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left (add_le_add plus minus) transition) stress)
+    (mul_nonneg (by positivity) hp)
+
 /-- The signed pair retains its original mask, Jacobian and stress
 reader. Both signs use the very same list of charged slots. -/
 theorem native_harmonic_folded_price
@@ -98,22 +133,14 @@ theorem native_harmonic_folded_price
       (nativeHarmonicOperandTable false kc.slotLabel l (m l) c R)
       (nativeHarmonicOperandTable false kc.slotLabel l (m l) c' R) m i T P ≤
         purchasedFoldedPrice ka kb kc j N a a' b b' c c' m i T P/R := by
-  have transition : 0 ≤ forcingTransitionPrice T N := by
-    unfold forcingTransitionPrice
-    refine Finset.sum_nonneg ?_
-    intro k _
-    unfold packetTransportPrice
-    positivity
   have active : (-m) l ≠ 0 := by rw [Finsupp.neg_apply]; exact neg_ne_zero.mpr live
   have plus := native_harmonic_ordered_price ka kb kc N i l (m l) pos live (Or.inl rfl)
     ha ha' hb hb' hc hc'
   have minus := native_harmonic_ordered_price ka kb kc N i l (m l) pos active (Or.inr (by rw [Finsupp.neg_apply]))
     ha ha' hb hb' hc hc'
-  simp only [purchasedFoldedPrice,mul_div_assoc,add_div]
-  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left (add_le_add plus minus) transition) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead j)))
-    (mul_nonneg (by positivity) hp)
+  exact native_harmonic_fold_of_ordered ka kb kc j N ht hp plus minus
 
+#print axioms native_harmonic_fold_of_ordered
 #print axioms native_harmonic_occupied_clocks
 #print axioms native_harmonic_ordered_price
 #print axioms native_harmonic_folded_price
