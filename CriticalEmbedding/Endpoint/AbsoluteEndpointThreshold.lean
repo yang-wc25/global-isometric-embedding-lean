@@ -7,6 +7,7 @@ import CriticalEmbedding.Installation.TerminalSampledShape
 import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Coefficients.NativeInstalledEndpointData
+import CriticalEmbedding.Endpoint.NativeInstalledReferencePrice
 import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Reference.H2Approximation
@@ -543,6 +544,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continu
   let h := installedQuarticAmplitude atlas blocks analytic guard hg
   let spec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
   let depth := nativeGridFeedbackDepth n
+  have rowBound := Endpoint.nativeInstalledReferencePrice_spec g atlas
   let F := Fout
   obtain ⟨smooth,_,margin,⟨install,length⟩,entrances⟩ := data.embedded_start hd
   refine ⟨install,length,?_⟩
@@ -564,11 +566,16 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continu
       refinement.at_quartic_order ((Nat.le_succ _).trans extra)
     have reader : EndpointCorrectionOrderReader atlas blocks (allQuarticOrders blocks depth)
         c terminalWidth narrow g F αt L₀ α₀ h budget guard hg := order
-    obtain ⟨rowPrice,nonneg,measured⟩ := exists_measured_installed_reference_rows atlas blocks.block
-      c terminalWidth F smooth spec.1.le spec.2.1.le
-    refine ⟨budget,rowPrice,under,atZero,same,nonneg,reference,measured,reader,?_⟩
+    obtain ⟨_,_,entered,elliptic,_⟩ := entrances c
+    have covers : max 1 (blocks.block 1).grade ≤ G :=
+      max_le ((Nat.succ_le_succ (Nat.zero_le j)).trans (le_max_left _ _))
+        ((le_max_right (blocks.block 0).grade _).trans
+          ((le_max_right 2 _).trans (le_max_right (j+1) _)))
+    have measured := rowBound.2 F smooth elliptic.relative blocks.block c terminalWidth G covers
+      (data.feedback.1 c) h spec.1.le spec.2.1.le
+    refine ⟨budget,Endpoint.nativeInstalledReferencePrice g atlas,under,atZero,same,
+      zero_le_one.trans rowBound.1,reference,measured,reader,?_⟩
     intro weights
-    obtain ⟨_,_,entered,_⟩ := entrances c
     have entered' : BlockEntrance (PhysicalIterationStandard atlas c terminalWidth narrow blocks.block g F
         ((terminalWidth : ℝ)*αt)) PhysicalIterationState.amplitude (PhysicalIterationState.low atlas c terminalWidth)
         0 (finiteExitCap atlas blocks budget guard hg) guard 0 (PhysicalIterationState.first h spec.1 spec.2.1) := by
