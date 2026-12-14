@@ -309,7 +309,8 @@ theorem paid_history_window (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (stress :
     · have dead : approx - actual =ᶠ[𝓝 z] fun _ => 0 := by
         filter_upwards [«D».openDomain.mem_nhds hz,«D».compact.isClosed.isOpen_compl.mem_nhds active]
           with y hy away
-        simp only [Pi.sub_apply,approx,actual,off y hy away,zero_smul,sub_zero]
+        change cut y • (read (f y) : ChartForm X) - cut y • G.historyMean pol T C degree d y = 0
+        rw [off y hy away,zero_smul,zero_smul,sub_zero]
       exact (contDiffAt_const.congr_of_eventuallyEq dead).contDiffWithinAt
   exact ⟨reg,reg.of_le (by simp),measured.budget.2.1,measured.budget.2.2⟩
 
