@@ -1023,7 +1023,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                             quote.«λ» value (site.amplitude^par.η) rp upper j centerIn
                                             ((R (groups slot).val).packet.key j mark) ∧
                                           ∀ sh : book.originalOuterShell,
-                                            MaterialHaarRoom.RegisteredActualProfilePrice
+                                            MaterialHaarRoom.RegisteredActualProfilePrices
                                               (R (groups slot).val).packet j (src slot).center centerIn
                                               ((R (groups slot).val).packet.key j mark)
                                               ((R (groups slot).val).packet.registered_visit_basis
@@ -2179,6 +2179,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
               smooth₀ jets₀ rank d₀ (dLe.trans oneBase) (site.chart (own (groups slot).val) anchor)
               (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
           · intro sh
+            apply MaterialHaarRoom.RegisteredActualProfilePrice.with_adjacent
             unfold MaterialHaarRoom.RegisteredActualProfilePrice
             intro m cutoff point radius fine seed dst U₁ V₁ a₁ b₁ total drift basisFee stepData
               field addr physical tests slotBook request amount reading w hw

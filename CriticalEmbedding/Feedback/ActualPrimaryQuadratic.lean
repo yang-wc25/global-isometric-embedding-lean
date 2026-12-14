@@ -32,9 +32,9 @@ def registeredActualDoubleSin {Y : Type*} [NormedAddCommGroup Y] [InnerProductSp
 /-- Even with a nonzero mean, only the indicated ordered pair can
 produce the positive double. Neither sign is a difference of two slots. -/
 theorem registered_actual_double_unique (W : Weight) (named : W.label = sampledPrimaryLabel)
-    (i : Fin W.weight.count) (φ : Letter → X → ℝ) (ω : Letter → ℝ) :
+    (i : Fin W.weight.count) (φ : Letter → X → ℝ) («ω» : Letter → ℝ) :
     let m := Finsupp.single (Sum.inl i.val : Letter) (2:ℤ)
-    let k := (W.carriers φ ω).slotLabel
+    let k := (W.carriers φ «ω»).slotLabel
     ∀ s t, k s-k t ≠ m ∧ (k s+k t = m ↔ s = some i ∧ t = some i) ∧
       k s-k t ≠ -m ∧ k s+k t ≠ -m := by
   intro m k

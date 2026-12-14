@@ -21,7 +21,6 @@ variable {n h : ℕ} {M : Type*} [TopologicalSpace M]
   [FiniteDimensional ℝ S]
 
 local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "Pos" => {t : ℝ // 0 < t}
 
 set_option backward.isDefEq.respectTransparency false
@@ -31,9 +30,9 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 24000
 
 variable {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
-  {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
-  {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
-  {yc : X}
+  {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → CriticalEmbedding.E (criticalDim n)}
+  {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ₁ : ℝ}
+  {N₁ : NormalMeanChart S h F₁ chart σ₁} {yc : CriticalEmbedding.E n}
 
 /-- The two test evaluations and the real and imaginary sections use
 one rectangle and the same bound before taking operator norms. -/

@@ -49,8 +49,8 @@ variable {h : ℕ} {M : Type*} [TopologicalSpace M]
   [FiniteDimensional ℝ S]
   {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
   {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → CriticalEmbedding.E (criticalDim n)}
-  {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
-  {yc : X}
+  {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ₁ : ℝ}
+  {N₁ : NormalMeanChart S h F₁ chart σ₁} {yc : CriticalEmbedding.E n}
 
 /-- The actual outgoing source keeps its basis price through order `J`.
 The cutoff support gives the global unit jet, and the inverse affine map

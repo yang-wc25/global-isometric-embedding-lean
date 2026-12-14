@@ -89,8 +89,9 @@ theorem registered_actual_double_rows {S : Type*} [NormedAddCommGroup S]
   intro ka kb kc tab pair m rows
   let H := fun t z => quarticIntegerBinary ka kb kc (T.chart o) z t 0
   let path := (T.chart o : M → X) ∘ ((T.chart o).symm : X → M)
-  have eq : path =ᶠ[𝓝 z] id :=
-    ((T.chart o).open_target.mem_nhds hz).mono fun y hy => (T.chart o).right_inv hy
+  have eq : path =ᶠ[𝓝 z] id := by
+    filter_upwards [(T.chart o).open_target.mem_nhds hz] with y hy
+    exact (T.chart o).right_inv hy
   have df : fderiv ℝ path z = ContinuousLinearMap.id ℝ X := eq.fderiv_eq.trans fderiv_id
   have same : rows.1 z = mask z • integerFeedbackStressRead j ((H m z).1+(H (-m) z).1) ∧
       rows.2 z = mask z • integerFeedbackStressRead j ((H (-m) z).2-(H m z).2) := by

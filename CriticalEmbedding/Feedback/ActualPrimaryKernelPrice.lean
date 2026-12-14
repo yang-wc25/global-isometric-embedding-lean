@@ -130,7 +130,7 @@ variable {M L : Type*} [Fintype L] [DecidableEq L] [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
   {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
-  {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {yc : X}
+  {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {yc : CriticalEmbedding.E n}
 
 local notation "Letter" => (ℕ⊕ℕ)
 local notation "Weight" => MixedPhysicalWeight Letter n M

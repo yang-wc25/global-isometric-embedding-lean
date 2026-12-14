@@ -69,9 +69,9 @@ variable {h : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
   {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
-  {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
-  {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
-  {yc : X}
+  {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → CriticalEmbedding.E (criticalDim n)}
+  {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ₁ : ℝ}
+  {N₁ : NormalMeanChart S h F₁ chart σ₁} {yc : CriticalEmbedding.E n}
 
 set_option maxHeartbeats 28000000
 set_option synthInstance.maxHeartbeats 300000
