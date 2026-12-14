@@ -7,7 +7,7 @@ a lower bound on an individual angular weight or a bound on the atom count. -/
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open scoped BigOperators
+open scoped BigOperators NNReal
 
 variable {I : Type*}
 
@@ -47,7 +47,7 @@ private theorem radial_square_sum [Fintype I] (f : I → ℝ) (positive : ∀ i,
     _ = ∑ i, f i * f i := by simp only [pow_two]
     _ ≤ ∑ i, f i * (∑ j, f j) :=
       Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (each i) (positive i))
-    _ = _ := by rw [Finset.sum_mul, pow_two]
+    _ = _ := by rw [pow_two, Finset.sum_mul]
 
 /-- Apply the scaled frozen test to every original angle at one spatial
 center. Summation uses the actual charges and keeps the Jacobian, strength,
