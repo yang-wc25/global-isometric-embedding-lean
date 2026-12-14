@@ -6,6 +6,7 @@ import CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint
 import CriticalEmbedding.Installation.TerminalSampledShape
 import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
+import CriticalEmbedding.Coefficients.NativeInstalledEndpointData
 import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Reference.H2Approximation
@@ -305,35 +306,6 @@ theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
     μ hμ hμ₁ h seed.1 seed.2.1 entrance height weights⟩
 
 
-/-- On the same normalized map the feedback Hessian of order k is a position
-derivative of order k+2. The original second and third rows handle k=0,1. -/
-private theorem native_feedback_hessian_of_position {n : ℕ} {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
-    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (e : {r : ℝ // 0 < r})
-    (F : M → E (criticalDim n)) (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
-    {h ε : ℝ} (hunit : h ≤ 1) (hε : 0 ≤ ε) {N G : ℕ} (enough : N+1 ≤ G)
-    (low : NativeReferenceSecondThird A c e (1/2) F)
-    (positiveRows : ∀ i, ∀ y ∈ A.observationSet c e i, ∀ j : ℕ, 1 ≤ j → j ≤ G →
-      ‖iteratedFDeriv ℝ (j+1) (nativePosition (F ∘ ((A.chart i).symm : E n → M)) (c i) e) y‖ ≤ 1/2) :
-    FeedbackReferenceTables A c e F h ε N := by
-  intro a w ha small hw hw1 i y hy j hj
-  have unit : w*a^ε ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg ha.le _) hw1).trans
-    (Real.rpow_le_one ha.le (small.trans hunit) hε)
-  have factor : (w*a^ε)^(j-1) ≤ 1 := pow_le_one₀ (mul_nonneg hw.le (Real.rpow_nonneg ha.le _)) unit
-  constructor
-  · intro htwo
-    rw [norm_iteratedFDeriv_fderiv,nativeReferenceMap_eq_centered_jet A c e F smooth i y hy (j+1) (by omega)]
-    exact (mul_le_of_le_one_left (norm_nonneg _) factor).trans (positiveRows i y hy j (by omega) (by omega))
-  · change (w*a^ε)^(j-1)*‖iteratedFDeriv ℝ j (fderiv ℝ (fderiv ℝ
-        (nativePosition (F ∘ ((A.chart i).symm : E n → M)) (c i) e))) y‖ ≤ _
-    rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
-    apply (mul_le_of_le_one_left (norm_nonneg _) factor).trans
-    rcases lt_or_ge j 2 with smaller | _
-    · rcases (show j = 0 ∨ j = 1 by omega) with rfl | rfl
-      · exact (low i y hy).1
-      · exact (low i y hy).2
-    · exact positiveRows i y hy (j+1) (by omega) (by omega)
-
 end FiniteEntrance
 
 /-- Choose the dimension before the manifold, metric, finite atlas and
@@ -459,9 +431,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
@@ -473,7 +445,7 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
+local notation:max "Th" t:arg => Tread B spray q t
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η B spray q u}
@@ -580,16 +552,12 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continu
   let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
   let j := max 1 (max requestedJ (need+1))
   let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
-  have extra : allQuarticOrders blocks depth 0+1 ≤ G := by
-    change quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0)+1 ≤ G
-    rw [(ticket.1.prices 1).1]
-    change need+1 ≤ G
-    have hj : need+1 ≤ j := (le_max_right requestedJ (need+1)).trans (le_max_right 1 _)
-    exact (hj.trans (Nat.le_succ j)).trans (le_max_left _ _)
+  have extra : allQuarticOrders blocks depth 0+1 ≤ G :=
+    ticket.1.preordered_feedback_grade requestedJ
   have hessian : FeedbackReferenceTables atlas c terminalWidth F h (blocks.block 0).ε
       (allQuarticOrders blocks depth 0) :=
     Endpoint.native_feedback_hessian_of_position atlas c terminalWidth F smooth spec.2.1.le
-      (blocks.block 0).ε_pos.le extra (data.firstTable c).1 (data.feedback.1 c)
+      (blocks.block 0).ε_pos.le extra (data.feedback.1 c)
   have prepared : FeedbackPricedSourcePreparation atlas blocks (allQuarticOrders blocks depth) g F αt
       c terminalWidth narrow K fee analytic (fun r ↦ (sampling r).β) hα guard hg L₀ α₀ := by
     obtain ⟨budget,under,atZero,same,reference,order⟩ :=

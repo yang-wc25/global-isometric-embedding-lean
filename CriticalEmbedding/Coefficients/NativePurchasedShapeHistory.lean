@@ -3147,7 +3147,7 @@ theorem original_metric_canonical_measured_starts
     readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,buffered⟩ :=
     original_metric_preferred_buffered_starts_of_horizontalStart
-      (originalMeasuredThreshold_spec large).1 g U hU Nmin horizontal
+      (originalMeasuredThreshold_spec large).1 g U hU Nmin
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,?_⟩

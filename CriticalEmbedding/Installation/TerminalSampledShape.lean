@@ -10,6 +10,7 @@ import CriticalEmbedding.Installation.TerminalShapeSamplingEstimates
 import CriticalEmbedding.Installation.TerminalSampleGauge
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianData
 import CriticalEmbedding.Coefficients.NativeEmbeddedInitialMetric
+import CriticalEmbedding.Coefficients.NativeInstalledEndpointData
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
 import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
@@ -5049,118 +5050,6 @@ private theorem native_funded_grouped_paid_jet
 
 #print axioms native_funded_grouped_paid_jet
 
-
-section InstalledCutoff
-
-variable {place width pulseWidth terminalWidth doors rawSmooth core copies}
-
-/-- The installed correction on the chosen last map pays the physical cutoff at its actual slope. -/
-theorem OriginalInstalledCorrectionAt.chartHistoryTensor_le
-    {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ → ℝ} {hα : ∀ j, 0 < analytic j}
-    {guard : ℝ} {hg : 0 < guard}
-    (receipt : OriginalInstalledCorrectionAt (atlas:=atlas) (hh:=hh) (place:=place)
-      (seed:=seed) (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
-      (hα:=hα) (guard:=guard) (hg:=hg)) :
-    ∀ i, ∀ z ∈ tsupport (atlas.cutoff i), ‖chartHistoryTensor g αt Fout (atlas.chart i) z‖ ≤
-      installedQuarticAmplitude atlas blocks analytic guard hg := by
-  obtain ⟨_,jets,_⟩ := receipt (fun _ => 0)
-  apply chartHistoryTensor_le_of_native_cutoff atlas g Fout αt _ (fun _ => 0) terminalWidth
-  intro i y hy
-  simpa only [norm_iteratedFDeriv_zero] using jets i y hy 0 (Nat.zero_le _)
-
-#print axioms OriginalInstalledCorrectionAt.chartHistoryTensor_le
-
-/-- Endpoint data on the map, widths and blocks elected by one installation. -/
-structure NativeInstalledEndpointData (blocks : PhysicalTransferBlocks atlas)
-    (analytic : ℕ→ℝ) (hα : ∀ j, 0<analytic j) (guard : ℝ) (hg : 0<guard)
-    (grade : ℕ) (L₀ α₀ : ℝ) : Prop where
-  entrance : OriginalInstalledCorrectionAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
-    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
-    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
-  installedHeight : OriginalInstalledHeight (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
-    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-  firstTable : OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
-    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-    (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks analytic guard hg)
-  feedback : OriginalMeasuredFeedbackAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
-    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
-    (analytic:=analytic) (guard:=guard) (hg:=hg) grade L₀ α₀
-
-/-- The saved installation gives the embedded metric start on its literal terminal map. -/
-theorem NativeInstalledEndpointData.embedded_start
-    {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ→ℝ} {hα : ∀ j,0<analytic j}
-    {guard : ℝ} {hg : 0<guard} {G : ℕ} {L₀ α₀ : ℝ}
-    (data : NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
-      (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀) :
-    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
-      EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
-        (guard:=guard) (hg:=hg) (fun x => s • height x) cb db Fout terminalWidth αt := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro hd
-  obtain ⟨smooth,⟨installed,len,_,_⟩,heightAt⟩ := data.installedHeight
-  obtain ⟨margin,closed⟩ := heightAt hd
-  have exactHeight : criticalHeightReadout n h₇ ∘ physical = (fun x => s • height x) :=
-    funext (criticalHeightReadout_graph h₇ u height s)
-  refine ⟨smooth,closed,margin,?_,data.entrance⟩
-  rw [← exactHeight]
-  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
-
-#print axioms NativeInstalledEndpointData.embedded_start
-
-/-- Request the full first feedback order before electing the installed history. Its block
-prices then pay the correction at the original state for any later chart centers. -/
-theorem NativeInstalledEndpointData.first_quartic_at_preordered
-    {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ→ℝ} {hα : ∀ k,0<analytic k}
-    {guard : ℝ} {hg : 0<guard} {L₀ α₀ : ℝ} {comparison velocity : ℕ→ℝ≥0}
-    (requestedJ : ℕ)
-    (data : let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
-            let j := max 1 (max requestedJ (need+1))
-            let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
-            NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
-              (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-              (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀)
-    (book : ObservedQuarticBlockPrices blocks comparison velocity) (centers : «ι»→Model) :
-    let entry := installedQuarticAmplitude atlas blocks analytic guard hg
-    let spec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
-    let start := PhysicalIterationState.first (n:=n) (M:=M) entry spec.1 spec.2.1
-    ∃ small:(terminalWidth:ℝ)≤1,∃ budget:ℕ→ℝ,
-      (∀ k,0<budget k ∧ budget k≤analytic k) ∧ budget 0=analytic 0 ∧
-      installedQuarticAmplitude atlas blocks budget guard hg=entry ∧
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout budget guard hg ∧
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
-        ((terminalWidth:ℝ)*αt) 0 start ∧
-      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L₀ α₀ guard 0
-        (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0)) start := by
-  let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
-  let j := max 1 (max requestedJ (need+1))
-  let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
-  have full : firstMeasuredFeedbackOrder blocks G 0 =
-      quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0) := by
-    apply firstMeasuredFeedbackOrder_full blocks
-    rw [(book.prices 1).1]
-    change need ≤ G
-    have enough : need ≤ j := ((Nat.le_succ need).trans (le_max_right requestedJ (need+1))).trans
-      (le_max_right 1 (max requestedJ (need+1)))
-    exact (enough.trans (Nat.le_succ j)).trans (le_max_left _ _)
-  exact (data.feedback.installed_first_quartic data.entrance full).2 centers
-
-#print axioms NativeInstalledEndpointData.first_quartic_at_preordered
-
-end InstalledCutoff
 
 /-- The final width, slope, smooth map and physical metric estimate of the same installation. -/
 abbrev native_installed_stage_data (entry : ℝ) : Prop :=
