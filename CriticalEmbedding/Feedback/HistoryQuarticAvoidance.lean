@@ -86,6 +86,7 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
       measurable_pi_iff.mpr (fun j => single _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
     exact tuple (meas e he)
   have bounded (e : QuarticStratumTest Key) : (leaves e).card ≤ 4 := by
+    change (Finset.univ.image e.2).card ≤ 4
     simpa only [Finset.card_univ, Fintype.card_fin] using
       (Finset.card_image_le (s := (Finset.univ : Finset (Fin 4))) (f := e.2))
   let c := Fintype.card (Option (Fin 4 → Fin 3)) * m^4
