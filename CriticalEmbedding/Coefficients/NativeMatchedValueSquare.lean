@@ -153,12 +153,13 @@ local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) 
 
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "ne₂" => large_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation:max "v₁" i:max => MatchedRoomEntryTransport.roomValue
-    (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet) (I := Idx)
-    τ smallGood π₁ cDim prim₁ smallN ne₁ (i : Idx)
-local notation:max "v₂" i:max => MatchedRoomEntryTransport.roomValue
-    (X := TopCat.of X₂) (P := TopCat.of remaining) (I := Idx)
-    υ trueGood π₂ cDim prim₂ largeN ne₂ (i : Idx)
+-- At one index the reading uses just its neighborhood and its foot.
+local notation:max "v₁" i:arg w:arg => CostalkFlagProducts.value
+    (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet)
+    smallGood π₁ cDim prim₁ (Subtype.val w) (smallN (i : Idx)).val.2 (ne₁ i w)
+local notation:max "v₂" i:arg w:arg => CostalkFlagProducts.value
+    (X := TopCat.of X₂) (P := TopCat.of remaining)
+    trueGood π₂ cDim prim₂ (Subtype.val w) (largeN (i : Idx)).val.2 (ne₂ i w)
 local notation "inc" => enterSmall τ υ φ inclP F smallGood trueGood pres
 local notation "lifted" => enterLarge τ υ φ inclP F
 
@@ -170,7 +171,9 @@ local notation "calibrationPushAt" => calibrationPush (n := n) (M := M) (pos := 
 theorem value_square_into (i : Idx) (W : Set remaining)
     (land : MapsTo inclP (smallN i).val.2 W)
     (w : (smallN i).val.1) (nW : W ∈ 𝓝 (π₂ (φ w.val))) :
-    (integral cDim).map (NormalSlicePatches.onPatch (inclP).hom pres land) (v₁ i w) =
+    (integral cDim).map (NormalSlicePatches.onPatch
+      (X := ↥retainedZeroSet) (Y := ↥remaining) (G := smallGood) (H := trueGood)
+      (U := (smallN i).val.2) (V := W) (inclP).hom pres land) (v₁ i w) =
       CostalkFlagProducts.value (X := TopCat.of X₂) (P := TopCat.of remaining)
         trueGood π₂ cDim prim₂ (φ w.val) W nW := by
   exact CostalkFlagProducts.image_value
