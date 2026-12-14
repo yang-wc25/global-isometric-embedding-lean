@@ -145,7 +145,7 @@ def history_fine_source (par : PhysicalFeedbackParameters n stage)
     (le_add_of_nonneg_right (mul_nonneg (by norm_num) par.beta_pos.le)) domain op inside seen
     frame strength block book src letter offset price letterPaid active germs smooth
     first higher hessian fits readings.1 e nominal
-    ((add_le_add_right readings.2.1 1).trans angles) center gap coarse
+    ((add_le_add readings.2.1 (le_refl (1:ℝ))).trans angles) center gap coarse
 
 /-- The source used by actual collared packets only needs one original
 support witness per letter. The transition price is chosen on the fixed
@@ -241,7 +241,7 @@ theorem history_fine_collared_source
       fee*(2*delta) = site.amplitude^par.detLoss := by rw [reserve.2.2.1]; ring
       _ ≤ _ := spectrum
   refine ⟨⟨domain,op,inside,frame,strength,e,nominal,
-    (add_le_add_right readings.2.1 1).trans angles,?_,?_,readings.1,
+    (add_le_add readings.2.1 (le_refl (1:ℝ))).trans angles,?_,?_,readings.1,
     fun a _ => smooth a,
     fun y hy a ha => (phases y hy a ha).2.1.trans first,
     fun y hy a ha => (phases y hy a ha).2.2.1.trans hessian,?_,
@@ -302,7 +302,7 @@ theorem history_fine_collared_material_source
       site.amplitude^par.detLoss ≤ fee *
         |(Matrix.det (fun k l => normedMixedStressPencil j row nominal (basis l) (e.symm (u k))))| →
     (∀ y ∈ Z, (∑ a : Fin q, ‖iteratedFDeriv ℝ 1
-      (normalizedNormalShapeRow site.slope
+      (CriticalEmbedding.NewBatch09.normalizedNormalShapeRow site.slope
         (site.G ∘ ((site.chart i).symm : CriticalEmbedding.E n → M))
         (physicalShapeColumns frame strength a)) y‖) ≤ kernel.rowSlope) →
     PhysicalSourceRowGeometry j site.slope
@@ -348,7 +348,7 @@ theorem history_fine_collared_material_source
       fee*(2*delta) = site.amplitude^par.detLoss := by rw [reserve.2.2.1]; ring
       _ ≤ _ := spectrum
   refine ⟨⟨domain,op,inside,frame,strength,e,nominal,
-    (add_le_add_right readings.2.1 1).trans angles,?_,?_,readings.1,
+    (add_le_add readings.2.1 (le_refl (1:ℝ))).trans angles,?_,?_,readings.1,
     fun a _ => smooth a,
     fun y hy a ha => (phases y hy a ha).2.1.trans first,
     fun y hy a ha => (phases y hy a ha).2.2.1.trans hessian,?_,
