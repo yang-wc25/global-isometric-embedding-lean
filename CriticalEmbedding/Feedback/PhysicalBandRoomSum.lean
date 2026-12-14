@@ -75,7 +75,8 @@ theorem active_room_indices {L : ℕ} (count : ∀ a, (family a).count = L) :
     have same : x.val.1 = y.val.1 := (Fintype.equivFin I).injective (Fin.ext (congrArg Prod.fst e))
     apply Subtype.ext
     apply PhysicalStencil.index_injective family
-    exact Prod.ext same (congrArg Prod.snd e)
+    have tail := congrArg Prod.snd e
+    exact Prod.ext same tail
   · intro p
     exact ⟨(Fintype.equivFin I p.val.1).isLt,p.val.2.2.isLt.trans_eq (count _)⟩
 
