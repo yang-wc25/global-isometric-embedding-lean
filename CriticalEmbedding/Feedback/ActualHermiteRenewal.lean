@@ -25,6 +25,7 @@ import CriticalEmbedding.Feedback.ActualPrimaryKernelPrice
 import CriticalEmbedding.Feedback.ActualPrimaryForced
 import CriticalEmbedding.Feedback.ActualPrimaryCarrier
 import CriticalEmbedding.Feedback.ActualPrimaryIterated
+import CriticalEmbedding.Feedback.ActualPrimaryProfile
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -202,6 +203,15 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
     ∃ inverse : ℕ → ℝ → ℝ → Fin 3 → MixedInverseRates,
     ∃ kernel : ℕ → ℝ → ℝ → Fin 3 → MaterialGridKernelCosts,
     ∃ gain : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 0 ≤ gain k B I) ∧
+    let profileBook := fun (sh : book.originalOuterShell) (upper : 0 ≤ value) (m : ℕ) (inv : ℝ) =>
+      OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
+        (parameter:=data.p) (cbk:=book) sh m
+        (exists_physical_double_rows_uniform_rectangle
+          (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+        (exists_priced_registered_feedback_profiles_uniform
+          (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)
+          quote.«λ» value rp upper).choose value inv
+    let profileCap := fun sh upper m inv => (profileBook sh upper m inv).choose
     ∀ K : ℝ, 0 ≤ K →
     ∀ (charges : RegisteredRadialCharges)
       (requests : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote),
@@ -1011,7 +1021,23 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                             (registeredMaterialInversePrice n (material stage)
                                               (rowCost stage) (inverseCost stage)) (src slot).center d₀ 1
                                             quote.«λ» value (site.amplitude^par.η) rp upper j centerIn
-                                            ((R (groups slot).val).packet.key j mark))) ∧
+                                            ((R (groups slot).val).packet.key j mark) ∧
+                                          ∀ sh : book.originalOuterShell,
+                                            MaterialHaarRoom.RegisteredActualProfilePrice
+                                              (R (groups slot).val).packet j (src slot).center centerIn
+                                              ((R (groups slot).val).packet.key j mark)
+                                              ((R (groups slot).val).packet.registered_visit_basis
+                                                (src slot).center centerIn).toBasis
+                                              (site.amplitude^par.η)
+                                              (exists_physical_double_rows_uniform_rectangle
+                                                (n:=n) (M:=M) (Vg:=StressCoordinateModel n)
+                                                (qFrame:=criticalDim n-n)).choose
+                                              (exists_priced_registered_feedback_profiles_uniform
+                                                (n:=n) (M:=M) (Vg:=StressCoordinateModel n)
+                                                (qFrame:=criticalDim n-n) quote.«λ» value rp upper).choose
+                                              site.amplitude par.η (fun m => profileCap sh upper m
+                                                (registeredMaterialInversePrice n (material stage)
+                                                  (rowCost stage) (inverseCost stage))))) ∧
                                 let Gzero := RegisteredGridSpectrum.on_rooms observed elected elected elected
                                   (0 : Fin 3) coverR.hasLetterOrder (by simp) (by simp) origin part inside
                                 ∀ a : Fin Gzero.count,
@@ -1184,7 +1210,7 @@ theorem RegisteredRadialData.renewed_hermite_grid
   intro table bills cutoff normalFee tags massCap intensity signal tariffAt firstFee pre
   obtain ⟨inverse,kernel,gain,gainNN,purchase⟩ := ask
   refine ⟨inverse,kernel,gain,gainNN,?_⟩
-  intro K hK charges requests count quoteAt budgetAt fourthCap
+  intro profileBook profileCap K hK charges requests count quoteAt budgetAt fourthCap
   have dimensionPos : 0 < n := (by decide : 0 < 7).trans_le data.h7
   let liveCap (k : ℕ) : Pos :=
     registeredUnionThreshold (parAt k) (Fintype.card (↥data.indices)) (tags*slots k)
@@ -2076,6 +2102,10 @@ theorem RegisteredRadialData.renewed_hermite_grid
           have centerIn : (src slot).center ∈ packet.window := by
             rw [node.2.1]
             exact (samples keyNode).2.1
+          have roomCenter : (src slot).center ∈ Metric.closedBall (R (groups slot).val).center
+              (E₀.width (groups slot).val) := by
+            rw [node.2.1]
+            exact (samples keyNode).1
           have separated : Endpoint.SpectralSeparated
               (packet.fieldRatio jSlot (src slot).center sampled) (site.amplitude^par.η) := by
             rw [node.2.1]
@@ -2131,23 +2161,33 @@ theorem RegisteredRadialData.renewed_hermite_grid
               (contDiffOn_univ.mp gateJet.smooth) lowCut rank d₀ (dLe.trans oneBase)
               (site.chart (own (groups slot).val) anchor)
               (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
-          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,forced,?_⟩
-          apply registered_actual_iterated_kernel_source site par (own (groups slot).val) packet elected
-            src other wave₁ slot mask₀ (θ c) anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
-            (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
-            (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
-            (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled forced
-            (registered_actual_nested_gates site par N (own (groups slot).val) mask₀ (θ c) anchor
-              ownerPrice projection)
-            (fun z hz => carrierSame (by rw [(held.2 slot).2.1]; exact home (gateHeld hz)))
-          intro m mN mJ mesh₀ cmp r₀ basis₀ ids₀ fee₀ cutoff cutPrice compact₀ inside₀ smooth₀ jets₀ seed
-          exact packet.registered_actual_seed_solve (J:=m) std jSlot (src slot).center centerIn sampled basis₀
-            rp vNN (Real.rpow_pos_of_pos site.positive _) separated gaussian cutoff compact₀
-            (window.trans inter_subset_left)
-            (fun _ hz => ((E₀.buffer (groups slot).val).2 (home hz)).1) inside₀ fixedMetric paidGeometry
-            (Nat.succ_le_succ (mJ.trans_eq actualSourceOrder)) v.property gramPositive
-            smooth₀ jets₀ rank d₀ (dLe.trans oneBase) (site.chart (own (groups slot).val) anchor)
-            (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
+          refine ⟨vNN,jSlot,mark,centerIn,rfl,rfl,frequency,carrierSame,forced,?_,?_⟩
+          · apply registered_actual_iterated_kernel_source site par (own (groups slot).val) packet elected
+              src other wave₁ slot mask₀ (θ c) anchor cost.primary (quarticFeedbackSourceOrder grade depth 0) N
+              (quarticFeedbackSourceOrder grade depth 0) (rowCost stage+1)
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))
+              (src slot).center d₀ 1 quote.«λ» value (site.amplitude^par.η) rp vNN jSlot centerIn sampled forced
+              (registered_actual_nested_gates site par N (own (groups slot).val) mask₀ (θ c) anchor
+                ownerPrice projection)
+              (fun z hz => carrierSame (by rw [(held.2 slot).2.1]; exact home (gateHeld hz)))
+            intro m mN mJ mesh₀ cmp r₀ basis₀ ids₀ fee₀ cutoff cutPrice compact₀ inside₀ smooth₀ jets₀ seed
+            exact packet.registered_actual_seed_solve (J:=m) std jSlot (src slot).center centerIn sampled basis₀
+              rp vNN (Real.rpow_pos_of_pos site.positive _) separated gaussian cutoff compact₀
+              (window.trans inter_subset_left)
+              (fun _ hz => ((E₀.buffer (groups slot).val).2 (home hz)).1) inside₀ fixedMetric paidGeometry
+              (Nat.succ_le_succ (mJ.trans_eq actualSourceOrder)) v.property gramPositive
+              smooth₀ jets₀ rank d₀ (dLe.trans oneBase) (site.chart (own (groups slot).val) anchor)
+              (Metric.mem_ball_self (by linarith only [radiusPositive])) seed
+          · intro sh
+            unfold MaterialHaarRoom.RegisteredActualProfilePrice
+            intro m cutoff point radius fine seed dst U₁ V₁ a₁ b₁ total drift basisFee stepData
+              field addr physical tests slotBook request amount reading w hw
+            exact (profileBook sh vNN m
+              (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage))).choose_spec.2
+              bank R E₀ traces quote.«λ» (fun i => (mass i.val).2.1)
+              (groups slot) jSlot (src slot).center roomCenter sampled (projectionRows (groups slot).val)
+              par site.amplitude site.positive site.small 1 seed U₁ V₁ a₁ b₁ stepData reading
+              (fun bad => (Nat.succ_ne_zero 0 bad).elim) w hw
     · intro Gzero a small c m
       have zeroBody (t) : Gzero.body t = physicalGridSourceBody site.atlas site.center site.scale
           origins baseWidth (Gzero.origin t) (idx t) := body t
