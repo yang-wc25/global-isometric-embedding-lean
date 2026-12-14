@@ -425,15 +425,16 @@ variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
     (spr₁:NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) (materialPulseInterval 4).2.1.le
       (fun _ _=>1) B₁) (q₁:(Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ))
 
-local notation:max "WindowDebit₁" o:arg p:arg r:arg h:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "WindowDebit₁" o:arg p:arg r:arg h:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
   σ weight weak fields (fun _ _=>1) o p r h
-local notation "WindowTable₁" t => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+local notation:max "WindowTable₁" t:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
   (fun _ _=>1) B₁ spr₁ (materialRawDecode q₁) t
-local notation "pSource₁" a => ((atlas₁.chart a).symm:Model→M)
+private abbrev priceChartPull (a:I₁) : CriticalEmbedding.E n → M := (atlas₁.chart a).symm
+local notation:max "pSource₁" a:arg => priceChartPull atlas₁ a
 local notation:max "chartTable₁" a:arg t:arg => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
 local notation:max "chartDebit₁" a:arg o:arg p:arg r:arg h:arg => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
-local notation "originDebit₁" a => chartDebit₁ a (fun _=>1) 1 1 1
-local notation "originTable₁" a => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
+local notation:max "originDebit₁" a:arg => chartDebit₁ a (fun _=>1) 1 1 1
+local notation:max "originTable₁" a:arg => chartTable₁ a (fun _ : M=>(⟨0,le_rfl,zero_le_one⟩:Pulse))
 local notation "currentWindow₁" a => Window (Register n)
   (InstalledPacket.Label (originDebit₁ a)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "currentSplit₁" => (∀ x:M,WithLp 2 (E («D».beforePulse+1)×Nrm x) →ₗᵢ[ℝ] E (criticalDim n))
@@ -508,6 +509,56 @@ private theorem chart_terminal_prices {I Reg Donor Copy O T L : Type*} [Fintype 
     dsimp only [bill];linarith
   exact ⟨paid.1,paid.2.1.trans limit,fun j hj y hy=>(paid.2.2 j hj y hy).trans limit⟩
 
+/-- The range of the family is the *fixed* label space of the original
+chart. Each packet uses the prescribed time and both parts of the split. -/
+private abbrev pricedTerminalPacket (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ)
+    (t:M→Pulse) (L:currentSplit₁) :
+    MainPacket (Register n) (InstalledPacket.Label (originDebit₁ a)) n (criticalDim n) (criticalDim n) :=
+  InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
+    (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
+    (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i)
+
+local notation "pricedPacket₁" => pricedTerminalPacket «D» raw z m ρ sf θ d ds ε δ C code seed
+  σ weight weak fields atlas₁ B₁ spr₁ q₁
+
+private theorem pricedTerminalPhases (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ)
+    (t:M→Pulse) (L:currentSplit₁) :
+    let P := pricedPacket₁ a o up rt held t L
+    P.phase = materialPhase (originTable₁ a) (originDebit₁ a) ∧
+      P.eventPhase = materialEventPhase (originTable₁ a) (originDebit₁ a) :=
+  elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁)
+    (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas₁) a t o up rt held L
+
+private theorem pricedTerminalValues
+    (sfReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (dReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (dsReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) :
+    ∃ V>0,∀ (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ) (t:M→Pulse) (L:currentSplit₁)
+        (x:CriticalEmbedding.E n) (i:InstalledPacket.Label (originDebit₁ a)),
+      let P := pricedPacket₁ a o up rt held t L
+      ‖P.mask i x‖≤V ∧ ‖P.transport i x‖≤V ∧ ‖P.accel i x‖≤V := by
+  classical
+  obtain ⟨V,positive,values⟩:=elected_terminal_packet_value_bound («D»:=«D»)
+    (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
+    (code:=code) (seed:=seed) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) sfReg dsReg dReg
+  refine ⟨V,positive,?_⟩
+  intro a o up rt held t L x i
+  exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a)
+    (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
+    (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) x
+    (fun i=>fundedTerminalNamedAxis_norm (L ((pSource₁ a) x)) i) i
+
+private theorem pricedTerminalSmooth (U:PrefixChartCollars atlas₁ «D».beforePulse)
+    (rawReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) :
+    (∀ a i,ContDiffOn ℝ ∞ (materialPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a)) ∧
+    (∀ a i,ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a)) := by
+  have phase (a:I₁) (i):ContDiffOn ℝ ∞ (materialPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=
+    chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a
+      (baseRow (originTable₁ a) (originDebit₁ a) i) (U.patch a) (U.patch_target a)
+  have event (a:I₁) (i):ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=by
+    unfold materialEventPhase
+    exact chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a _ _ (U.patch_target a)
+  exact ⟨phase,event⟩
+
 /-- A single full terminal-position price on the purchased chart collars is fixed
 before any held history. The history then determines two positive ceilings.
 The phases, amplitudes, axes and terminal splitting in every accepted window
@@ -520,40 +571,23 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
     ∃ bill>0,∀ hist:I₁→HistoryPrices,∃ ratioCap>0,∃ amplitudeCap>0,
       ∀ (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ) (t:M→Pulse)
         (L:currentSplit₁) (w:currentWindow₁ a),
-        w.main=InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
-          (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
-          (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) →
+        w.main=pricedPacket₁ a o up rt held t L →
         w.Valid J (tsupport (atlas₁.cutoff a)) (U.patch a) (fun _=>charge) → (hist a).Covers w →
         w.t≤ratioCap → w.μ≤amplitudeCap →
         JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill := by
-  classical
-  obtain ⟨V,positive,values⟩:=elected_terminal_packet_value_bound («D»:=«D»)
-    (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
-    (code:=code) (seed:=seed) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) sfReg dsReg dReg
-  have phase (a:I₁) (i):ContDiffOn ℝ ∞ (materialPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=
-    chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a
-      (baseRow (originTable₁ a) (originDebit₁ a) i) (U.patch a) (U.patch_target a)
-  have event (a:I₁) (i):ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=by
-    unfold materialEventPhase
-    exact chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁) rawReg a _ _ (U.patch_target a)
-  refine chart_terminal_prices (Reg:=Register n) (Donor:=Fin «D».beforePulse) (Copy:=Fin 2)
+  obtain ⟨V,positive,values⟩ := pricedTerminalValues «D» raw z m ρ sf θ d ds ε δ C code seed
+    σ weight weak fields atlas₁ B₁ spr₁ q₁ sfReg dReg dsReg
+  have smooth := pricedTerminalSmooth «D» raw z m ρ sf θ d ds ε δ C code seed
+    σ weight weak fields atlas₁ B₁ spr₁ q₁ U rawReg
+  exact chart_terminal_prices (Reg:=Register n) (Donor:=Fin «D».beforePulse) (Copy:=Fin 2)
     (n₁:=n) (d:=criticalDim n) (O:=Fin «D».beforePulse→ℝ) (T:=M→Pulse) (L:=currentSplit₁)
     (Lab:=fun a:I₁=>InstalledPacket.Label (originDebit₁ a)) J
     (fun a=>materialPhase (originTable₁ a) (originDebit₁ a))
     (fun a=>materialEventPhase (originTable₁ a) (originDebit₁ a))
     (fun a=>tsupport (atlas₁.cutoff a)) U.patch atlas₁.compactCutoff U.patch_open U.observes
-    phase event charge V chargeNN positive.le
-    (fun a o up rt held t L=>InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
-      (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
-      (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i)) ?_ ?_
-  · intro a o up rt held t L
-    exact elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spr₁) (q:=materialRawDecode q₁)
-      (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas₁) a t o up rt held L
-  · intro a o up rt held t L x i
-    exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a)
-      (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
-      (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) x
-      (fun i=>fundedTerminalNamedAxis_norm (L ((pSource₁ a) x)) i) i
+    smooth.1 smooth.2 charge V chargeNN positive.le pricedPacket₁
+    (pricedTerminalPhases «D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields atlas₁ B₁ spr₁ q₁)
+    values
 
 end OriginalChartPrices
 
