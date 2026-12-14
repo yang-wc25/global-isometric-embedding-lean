@@ -1,0 +1,103 @@
+$ lake build CriticalEmbedding.Coefficients.NativeGaussianMarkClosures
+[exit=0 duration=13.48s]
+⚠ [2616/2617] Replayed CriticalEmbedding.Coefficients.NativeMaterialMarkSections
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean: imports `Mathlib.Geometry.Manifold.Instances.Icc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:158:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:162:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:224:42: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:228:40: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:224:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:228:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:250:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inverse_charts_pulse_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:251:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_pulse_mark_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2617/2617] Built CriticalEmbedding.Coefficients.NativeGaussianMarkClosures (5.9s)
+warning: CriticalEmbedding/Coefficients/NativeGaussianMarkClosures.lean: imports `Mathlib.Topology.FiberBundle.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeGaussianMarkClosures.lean:59:6: Unused tactic linter: `change q.proj ∈ e.baseSet` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianMarkClosures.lean:84:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/NativeGaussianMarkClosures.lean:124:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussian_bundle_totalSpace_t2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeGaussianMarkClosures.lean:125:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_mark_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeGaussianMarkClosures.lean:126:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussian_room_closed_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2617 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=1.84s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussian_bundle_totalSpace_t2 : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {V : X → Type u_3}
+  [inst_2 : (x : X) → TopologicalSpace (V x)] [inst_3 : TopologicalSpace (Bundle.TotalSpace Y V)] [FiberBundle Y V]
+  [T2Space X] [T2Space Y], T2Space (Bundle.TotalSpace Y V)
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussian_bundle_totalSpace_t2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_mark_closure : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] [T2Space Z]
+  {S : Set X} (mark : ↑S × Y → Z),
+  Continuous mark →
+    ∀ (K : Set (X × Y)),
+      IsCompact K →
+        (∀ t ∈ K, t.1 ∈ S) →
+          ∀ (O : Set Z),
+            (∀ z ∈ O, ∃ w, (↑w.1, w.2) ∈ K ∧ mark w = z) →
+              IsCompact (closure O) ∧ ∀ z ∈ closure O, ∃ w, (↑w.1, w.2) ∈ K ∧ mark w = z
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_mark_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussian_room_closed_core : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} {W : Type u_4} [inst : MetricSpace X] [inst_1 : MetricSpace Y] [ProperSpace (X × Y)]
+  [inst_3 : TopologicalSpace Z] [T2Space Z] [inst_5 : MetricSpace W] {S : Set X} (mark : ↑S × Y → Z),
+  Continuous mark →
+    ∀ (x : ↑S × Y),
+      CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt mark x →
+        ∀ (y : Z),
+          mark x = y →
+            ∀ V ∈ nhds (↑x.1, x.2),
+              (∀ w ∈ V, w.1 ∈ S) →
+                ∀ (R : X × Y → W),
+                  ContinuousAt R (↑x.1, x.2) →
+                    ∀ (r : ℝ),
+                      0 < r →
+                        ∃ O K,
+                          IsOpen O ∧
+                            y ∈ O ∧
+                              IsCompact (closure O) ∧
+                                IsCompact K ∧
+                                  K ⊆ V ∧
+                                    (∀ w ∈ K, Metric.closedBall (R w) (r / 2) ⊆ Metric.closedBall (R (↑x.1, x.2)) r) ∧
+                                      ∀ t ∈ closure O, ∃ z, (↑z.1, z.2) ∈ K ∧ mark z = t
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussian_room_closed_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
