@@ -190,13 +190,13 @@ theorem EmbeddedMetricStart.replay_first_grid
   constructor
   · refine ⟨installed.1,installed.2.1,installed.2.2.1,installed.2.2.2.1,?_⟩
     intro c
-    obtain ⟨hs,jets,_,elliptic,_⟩ := installed.2.2.2.2 c
+    obtain ⟨hs,jets,_,elliptic,_,low⟩ := installed.2.2.2.2 c
     have start := (first_entrance_at_outer_accuracy (atlas:=A) (blocks:=B) (c:=c)
       (g:=g) (μ:=μ) (initial:=paid) hs installed.1 paidPos hg closer jets).1
     refine ⟨hs,fun i y hy k hk ↦ (jets i y hy k hk).trans closer,start,elliptic,
       PhysicalIterationState.first_low A c s h spec.1 spec.2.1,?_⟩
-    rw [PhysicalIterationState.first_low, norm_zero]
-    exact hg
+    -- Both initial positions are the zero map, independent of amplitude.
+    exact low
   · intro t hOuter c
     obtain ⟨hs,jets,_⟩ := installed.2.2.2.2 c
     exact (first_entrance_at_outer_accuracy (atlas:=A) (blocks:=B) (c:=c)
@@ -258,7 +258,7 @@ theorem exists_native_first_material_run
       let cap := finiteExitCap A B clipped guard hg
       let σ := (s:ℝ)*μ
       let width := fun r ↦ (par r).β
-      let D := finiteExitSystem A c s hs B.block g F σ width cap guard
+      let «D» := finiteExitSystem A c s hs B.block g F σ width cap guard
       let record := ExecutedQuarticWeights A c s hs B.block g F σ K fee width
       installedQuarticAmplitude A B tail guard hg = h ∧
       installedQuarticAmplitude A B clipped guard hg = h ∧ cap 0 = h ∧ cap 1 = h ∧
@@ -266,13 +266,13 @@ theorem exists_native_first_material_run
         finiteExitCap A B tail guard hg k ≤ common k) ∧
       ∀ (previous : ℕ → ℝ) (first : State),
         PhysicalFiniteStep A c s hs B.block g F σ width previous guard 0 start first →
-        record 0 start first → D.residual 0 first ≤ 1 → D.placement 0 first ≤ 1 →
-        (∃ H : AttainedLocalRun D cap guard start, H.entry 1 = 1 ∧ H.state 1 = first ∧
+        record 0 start first → «D».residual 0 first ≤ 1 → «D».placement 0 first ≤ 1 →
+        (∃ H : AttainedLocalRun «D» cap guard start, H.entry 1 = 1 ∧ H.state 1 = first ∧
           (∀ k, record (stageIndex H.entry k) (H.state k) (H.state (k+1))) ∧
           PrescribedMetricWitness g (installedQuarticSeries F H.state s μ)) ∨
-        ∃ (r : ℕ) (p : State) (std : D.standard r p) (small : p.amplitude ≤ common r),
-          0 < r ∧ D.Reached (prescribedFirstEdge record start first) start r p ∧
-          D.Reached record start r p ∧
+        ∃ (r : ℕ) (p : State) (std : «D».standard r p) (small : p.amplitude ≤ common r),
+          0 < r ∧ «D».Reached (prescribedFirstEdge record start first) start r p ∧
+          «D».Reached record start r p ∧
           (finiteExitSystem A c s hs B.block g F σ width (finiteExitCap A B tail guard hg) guard).Reached
             record start r p ∧
           p.amplitude ≤ h^(65/32 : ℝ) ∧ p.amplitude ≤ h ∧ p.amplitude ≤ cap r ∧
@@ -315,7 +315,7 @@ theorem exists_native_first_material_run
   refine ⟨replay,?_⟩
   intro c hs
   refine ⟨fun i y hy k hk ↦ (normalized c i y hy k hk).trans ratio,?_⟩
-  intro G cover rows L α tail under firstSlot nextSlot reference reader clipped cap σ width D record
+  intro G cover rows L α tail under firstSlot nextSlot reference reader clipped cap σ width «D» record
   have sameTail : installedQuarticAmplitude A B tail guard hg = h :=
     (installedQuarticAmplitude_tighter_iff A B tail paid guard hg (under 0).2).mpr firstSlot
   obtain ⟨_,_,_,sameClip,zero,one,_⟩ :=
