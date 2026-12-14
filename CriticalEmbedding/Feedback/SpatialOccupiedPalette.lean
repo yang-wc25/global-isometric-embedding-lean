@@ -125,16 +125,16 @@ theorem MixedPrimaryCover.radial_occupied
       |coord (code a) k - (lattice a k:ℝ)| ≤ (2+A)*X₀ := by
     obtain ⟨_,x,hx,live⟩ := Finset.mem_filter.mp a.property
     obtain ⟨z,hz,eq⟩ := inside hx
-    have on : x ∈ (L.chart (cover.source a)).symm '' cover.body a :=
+    have registeredPoint : x ∈ (L.chart (cover.source a)).symm '' cover.body a :=
       union_subset (cover.realBody a) (cover.imagBody a) live
-    have atSource : (L.chart i).symm z ∈ L.window (cover.source a) := eq.symm ▸ carried a on
+    have atSource : (L.chart i).symm z ∈ L.window (cover.source a) := eq.symm ▸ carried a registeredPoint
     have drift := travel (cover.source a) i center (materialGridRadius n b)
       (materialGridRadius_pos n b).le fit observe ⟨z,hz,atSource⟩ z hz
     have bound : T*materialGridRadius n b ≤ (mesh (tag a):ℝ)*(A*X₀) :=
       radial_cell_motion P L.positive L.small positive (band a) b (mesh (tag a)) radial
         (by rw [grid,widthAt])
     let p := L.chart (cover.source a) ((L.chart i).symm center)
-    obtain ⟨v,hv,back⟩ := on
+    obtain ⟨v,hv,back⟩ := registeredPoint
     have chartEq : L.chart (cover.source a) ((L.chart i).symm z) = v := by
       rw [eq,← back]
       exact (L.chart (cover.source a)).right_inv (target a hv)
@@ -159,7 +159,7 @@ theorem MixedPrimaryCover.radial_occupied
   rw [Finset.card_attach,Fintype.card_prod,Fintype.card_fin,Fintype.card_coe] at localBound
   apply localBound.trans
   refine le_trans ?_ (rim.roomFactor_price L.positive P.β tags nodes)
-  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.mul_le_mul_right nodes size)) (by positivity)
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.mul_le_mul_right nodes size)) (show 0 ≤ (2*(2*X₀)+5)^n by positivity)
 
 #print axioms MixedPrimaryCover.radial_occupied
 end CriticalEmbedding.Convergence
