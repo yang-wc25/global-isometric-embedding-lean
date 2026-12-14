@@ -194,34 +194,13 @@ theorem weighted_affine_slope_from_measured_jet {X₀ S₀ Y₀ : Type*}
     (jets:fderiv ℝ (fun z=>(ContinuousLinearMap.id ℝ Y₀+L₀ (z-y)).comp (ref z)) y=
       fderiv ℝ measured y) :
     (v:ℝ)*‖L₀‖≤(M₀+R)*K := by
-  let inv:=metricRowRightInverse metric (ref y)
-  let difference:=fderiv ℝ measured y-fderiv ℝ ref y
-  have exactSlope:∀ ξ,L₀ ξ=(difference ξ).comp inv :=
-    (weighted_calibrated_row_of_measured_jet metric ref measured y L₀ opened smooth
-      v J hy inside ball price early first jets).1
-  have normSlope:‖L₀‖≤‖difference‖*‖inv‖:=by
-    apply L₀.opNorm_le_bound (by positivity)
-    intro ξ
-    calc
-      ‖L₀ ξ‖=‖(difference ξ).comp inv‖:=congrArg norm (exactSlope ξ)
-      _≤‖difference ξ‖*‖inv‖:=ContinuousLinearMap.opNorm_comp_le _ _
-      _≤(‖difference‖*‖ξ‖)*‖inv‖:=
-        mul_le_mul_of_nonneg_right (difference.le_opNorm ξ) (norm_nonneg _)
-      _=(‖difference‖*‖inv‖)*‖ξ‖:=by ring
-  have refFirst:(v:ℝ)*‖fderiv ℝ ref y‖≤R:=by
-    simpa only [pow_one,norm_iteratedFDeriv_one] using
-      price.2 1 (le_max_left 1 J) y hy
-  have diffPrice:(v:ℝ)*‖difference‖≤M₀+R:=by
-    calc
-      _≤(v:ℝ)*(‖fderiv ℝ measured y‖+‖fderiv ℝ ref y‖):=
-        mul_le_mul_of_nonneg_left (norm_sub_le (fderiv ℝ measured y) (fderiv ℝ ref y)) v.property.le
-      _≤M₀+R:=by rw [mul_add]; exact add_le_add first refFirst
-  calc
-    (v:ℝ)*‖L₀‖≤(v:ℝ)*(‖difference‖*‖inv‖):=
-      mul_le_mul_of_nonneg_left normSlope v.property.le
-    _=((v:ℝ)*‖difference‖)*‖inv‖:=(mul_assoc _ _ _).symm
-    _≤(M₀+R)*K:=mul_le_mul diffPrice early.2.2.1 (norm_nonneg _)
-      ((mul_nonneg v.property.le (norm_nonneg difference)).trans diffPrice)
+  let inv := metricRowRightInverse metric (ref y)
+  have refJet := (smooth.contDiffAt (opened.mem_nhds (inside hy))).differentiableAt (by simp)
+  have refFirst : (v:ℝ)*‖fderiv ℝ ref y‖ ≤ R := by
+    simpa only [pow_one,norm_iteratedFDeriv_one] using price.2 1 (le_max_left 1 J) y hy
+  have nonneg : 0 ≤ (v:ℝ) := dist_nonneg.trans (Metric.mem_closedBall.mp (ball hy))
+  exact (affine_row_slope_of_right_inverse ref measured y L₀ inv
+    early.2.1 early.2.2.1 refJet (v:ℝ) nonneg refFirst first jets).2
 
 #print axioms weighted_affine_slope_from_measured_jet
 
