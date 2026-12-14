@@ -28,13 +28,13 @@ theorem history_room_net (n : ℕ) :
       intro x _
       exact mem_iUnion.mpr ⟨x,mem_ball_self zero_lt_one⟩)
   refine ⟨net,?_⟩
-  intro x z w wp near
+  intro x z w wp nearby
   let u := w⁻¹ • (z-x)
   have hu : u ∈ closedBall (0:CriticalEmbedding.E n) 17 := by
     rw [mem_closedBall,dist_zero_right]
     unfold u
     rw [norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos wp,← dist_eq_norm]
-    exact (mul_le_mul_of_nonneg_left near (inv_nonneg.mpr wp.le)).trans_eq
+    exact (mul_le_mul_of_nonneg_left nearby (inv_nonneg.mpr wp.le)).trans_eq
       (by field_simp [wp.ne'])
   obtain ⟨y,hy,close⟩ := mem_iUnion₂.mp (cover hu)
   have recover : w • u = z-x := by simp [u,smul_smul,wp.ne']
@@ -63,8 +63,8 @@ theorem history_room_cover (owner : Room → L) (center : Room → X)
       intro a _
       exact bound _ _
     simpa only [net,Finset.card_univ,Fintype.card_prod,Fintype.card_coe] using card
-  · intro i near
-    obtain ⟨y,hy,fit⟩ := (history_room_net n).choose_spec _ _ _ w.property near
+  · intro i nearby
+    obtain ⟨y,hy,fit⟩ := (history_room_net n).choose_spec _ _ _ w.property nearby
     exact Finset.mem_biUnion.mpr ⟨(owner i,⟨y,hy⟩),Finset.mem_univ _,
       Finset.mem_filter.mpr ⟨Finset.mem_univ _,rfl,fit⟩⟩
 
@@ -108,12 +108,12 @@ theorem history_layer_neighbors {levels : ℕ}
       subst sh'; subst k'; subst j'; rfl
     have active (b : Bank t) (hb : b ∈ row t) : b.1 ∈ kept := by
       have site := (mem_physicalLatticeSites (K b.1) (compact b.1) (step t) b.2.2.1.val).mp b.2.2.1.property
-      have near : dist (point ⟨t,b⟩) (center b.1) ≤ 16*(w:ℝ) := mem_closedBall.mp (inner b.1 site)
+      have nearby : dist (point ⟨t,b⟩) (center b.1) ≤ 16*(w:ℝ) := mem_closedBall.mp (inner b.1 site)
       have close : dist (point ⟨t,b⟩) (origin a (owner b.1)) ≤ halo := (Finset.mem_filter.mp hb).2
       apply present
       apply (dist_triangle _ (point ⟨t,b⟩) _).trans
       rw [dist_comm (center b.1)]
-      linarith only [near,close,small]
+      linarith only [nearby,close,small]
     let coordinate := fun i : Room => fun k : Fin n => ((step t:ℝ)⁻¹ • (origin a (owner i)-(0:X))) k
     have rad := div_nonneg nn (step t).property.le
     refine (registered_site_count (row t) kept Sigma.fst (fun b => b.2.1.val) (fun b => b.2.2.2.val)
@@ -133,9 +133,9 @@ theorem history_layer_neighbors {levels : ℕ}
     · exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (by linarith) n)
         (Nat.cast_nonneg _)
   apply (Finset.card_le_card container).trans
-  apply Nat.cast_le.mp (α:=ℝ)
-  rw [Finset.card_sigma,Nat.cast_sum]
-  exact (Finset.sum_le_sum (fun t _ => count t)).trans (Nat.le_ceil _)
+  rw [Finset.card_sigma]
+  have sum := (Finset.sum_le_sum (s:=Finset.univ) (fun t _ => count t)).trans (Nat.le_ceil _)
+  exact_mod_cast sum
 
 #print axioms history_layer_neighbors
 
