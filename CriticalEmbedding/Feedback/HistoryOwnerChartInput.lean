@@ -59,7 +59,7 @@ theorem ForcingJet.history_comp
       ((k.factorial : ℝ)*T^k)*P := by
     rw [← iteratedFDerivWithin_of_isOpen k openΩ (inside hz)]
     have bd := norm_iteratedFDerivWithin_comp_le source.smooth reg (n := k) (by simp)
-      openU.uniqueDiffOn openΩ.uniqueDiffOn maps (inside hz) (C := P) (D := T)
+      openU.uniqueDiffOn openΩ.uniqueDiffOn maps (inside hz) (C := P) («D» := T)
       (fun q hq => outer q hq) (fun q hq hqk => by
         rw [iteratedFDerivWithin_of_isOpen q openΩ (inside hz)]
         exact transition z hz q hq (hqk.trans hk))
@@ -73,7 +73,7 @@ theorem ForcingJet.history_comp
     (ell : ℝ)^k * ‖iteratedFDeriv ℝ k (f ∘ R) z‖ ≤
         (ell : ℝ)^k * (((k.factorial : ℝ)*T^k)*P) :=
       mul_le_mul_of_nonneg_left compose pos.le
-    _ = ((k.factorial : ℝ)*T^k)*C := by dsimp only [P]; field_simp
+    _ = ((k.factorial : ℝ)*T^k)*C := by dsimp only [P]; field_simp [pos.ne'] <;> ring
     _ ≤ historyCompositionPrice N T*C :=
       mul_le_mul_of_nonneg_right term source.budget.2.1
 
@@ -147,6 +147,66 @@ private local instance ownerInputFormSpace : NormedSpace ℝ (ChartForm X) := in
 /-- Build the actual two source rows in the independent solving chart.
 The original physical mask supplies its own jets and zero set. The remaining
 velocity tables and transition bounds are those of the same original data. -/
+theorem RegisteredGridSpectrum.history_owner_word_input
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (owner : idx) (a : Fin G.count)
+    (word : κ →₀ ℤ)
+    (origins : idx → X) (mesh : Pos) (lattice : Fin n → ℤ)
+    (physical : (G.partition (mixedGridCell G.labels a) : M → ℝ) =
+      physicalGridMask site.atlas site.center site.scale origins mesh
+        (G.origin (mixedGridCell G.labels a)) lattice)
+    (N : ℕ) (ell : Pos) (small : (mesh : ℝ) ≤ 1) (fit : (ell : ℝ) ≤ mesh)
+    (Ω Z : Set X) (openΩ : IsOpen Ω) (inside : Z ⊆ Ω)
+    (overlap : Ω ⊆ (site.chart owner).target ∩
+      ((site.chart owner).symm : X → M) ⁻¹' (site.chart (G.origin (mixedGridCell G.labels a))).source)
+    (p : Option (Fin U.weight.count) → ℝ) (q : Option (Fin V.weight.count) → ℝ)
+    (r : Option (Fin W.weight.count) → ℝ) (T : ℝ) (positive : 0 ≤ T) :
+    let original := G.origin (mixedGridCell G.labels a)
+    let ob := site.chart original
+    let own := site.chart owner
+    let R := (ob : M → X) ∘ (own.symm : X → M)
+    let body := R ⁻¹' physicalGridSourceBody site.atlas site.center site.scale
+      origins mesh original lattice
+    let ka := U.carriers (site.phase original) (site.wavelength original)
+    let kb := V.carriers (site.phase original) (site.wavelength original)
+    let kc := W.carriers (site.phase original) (site.wavelength original)
+    let Q := quarticSourcePrice ka kb kc N p q r
+    let P := historyCompositionPrice N T*(carrierObservationCutoffPrice site.atlas N : ℝ)
+    let seed := (2 : ℝ)^N*P*(‖integerFeedbackStressRead tensor‖*
+      (forcingTransitionPrice T N*(Q word stage+Q (-word) stage)))
+    (∀ z ∈ Z, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ T^k) →
+    FullVelocityJetTable
+      (WeightCarrierTable.integer U.weight U.label (site.phase original) (site.wavelength original))
+      ob N ell ob.target (R '' Z) p →
+    (1 ≤ stage.val → FullVelocityJetTable
+      (WeightCarrierTable.integer V.weight V.label (site.phase original) (site.wavelength original))
+      ob N ell ob.target (R '' Z) q) →
+    (2 ≤ stage.val → FullVelocityJetTable
+      (WeightCarrierTable.integer W.weight W.label (site.phase original) (site.wavelength original))
+      ob N ell ob.target (R '' Z) r) →
+    IntegerReturnInput Ω Z body ell N seed
+      (quarticFoldedSourceRows tensor ka kb kc own ob word stage
+        (fun x => G.partition (mixedGridCell G.labels a) (own.symm x))) := by
+  intro original ob own R body ka kb kc Q P seed transition first second third
+  have cut := history_physical_owner_mask site origins mesh original owner lattice
+    N ell small fit Ω Z openΩ inside overlap T positive
+    (fun z hz k hk hN => transition z hz k hk (Nat.le_succ_of_le hN))
+  let mask : X → ℝ := fun x => G.partition (mixedGridCell G.labels a) (own.symm x)
+  have same : mask = physicalGridMask site.atlas site.center site.scale
+      origins mesh original lattice ∘ (own.symm : X → M) := by
+    funext x
+    exact congrFun physical (own.symm x)
+  have cutoff : ForcingJet N ell Ω Z mask P := by rw [same]; exact cut.1
+  have off : ∀ y ∈ Ω, y ∉ body → mask y = 0 := by rw [same]; exact cut.2
+  have reg : ContDiffOn ℝ ∞ R Ω :=
+    (maximalTransition_contDiffOn
+      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart original) _ _)
+      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart owner) _ _)).mono overlap
+  have maps : MapsTo R Ω ob.target := fun _ hy => ob.map_source (overlap hy).2
+  exact quarticFoldedSourceRows_input tensor ka kb kc own ob word stage mask
+    N ell (fit.trans small) ob.target Ω Z body ob.open_target openΩ inside p q r T P
+    positive cutoff off reg maps transition first second third
+
+/-- The original signed grid label is the corresponding unchanged input. -/
 theorem RegisteredGridSpectrum.history_owner_input
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (owner : idx) (a : Fin G.count)
     (origins : idx → X) (mesh : Pos) (lattice : Fin n → ℤ)
@@ -184,25 +244,9 @@ theorem RegisteredGridSpectrum.history_owner_input
       (WeightCarrierTable.integer W.weight W.label (site.phase original) (site.wavelength original))
       ob N ell ob.target (R '' Z) r) →
     IntegerReturnInput Ω Z body ell N seed (G.historyOwnerRows tensor owner a) := by
-  intro original ob own R body ka kb kc Q word P seed transition first second third
-  have cut := history_physical_owner_mask site origins mesh original owner lattice
-    N ell small fit Ω Z openΩ inside overlap T positive
-    (fun z hz k hk hN => transition z hz k hk (Nat.le_succ_of_le hN))
-  let mask : X → ℝ := fun x => G.partition (mixedGridCell G.labels a) (own.symm x)
-  have same : mask = physicalGridMask site.atlas site.center site.scale
-      origins mesh original lattice ∘ (own.symm : X → M) := by
-    funext x
-    exact congrFun physical (own.symm x)
-  have cutoff : ForcingJet N ell Ω Z mask P := by rw [same]; exact cut.1
-  have off : ∀ y ∈ Ω, y ∉ body → mask y = 0 := by rw [same]; exact cut.2
-  have reg : ContDiffOn ℝ ∞ R Ω :=
-    (maximalTransition_contDiffOn
-      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart original) _ _)
-      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart owner) _ _)).mono overlap
-  have maps : MapsTo R Ω ob.target := fun _ hy => ob.map_source (overlap hy).2
-  exact quarticFoldedSourceRows_input tensor ka kb kc own ob word stage mask
-    N ell (fit.trans small) ob.target Ω Z body ob.open_target openΩ inside p q r T P
-    positive cutoff off reg maps transition first second third
+  exact RegisteredGridSpectrum.history_owner_word_input site G tensor owner a
+    (mixedGridLabel G.labels a) origins mesh lattice physical N ell small fit Ω Z
+    openΩ inside overlap p q r T positive
 
 end Input
 
