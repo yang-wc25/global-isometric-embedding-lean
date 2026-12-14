@@ -221,7 +221,8 @@ theorem MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds
       radialGaussianParameters n α tuple := (readings z).1
   have oldPaid:=paid z (window ▸ hz) l s hs old d
   have tupleEq:=P.sheetPolynomial_parameters l z (s • old.val) d
-  have paid₀ : ‖tuple‖≤value := tupleEq ▸ oldPaid.2
+  have paid₀ : ‖tuple‖≤value :=
+    (congrArg (fun v : RadialGaussianTuple n ↦ ‖v‖) tupleEq).symm.trans_le oldPaid.2
   have freshEq:=(P'.sheetPolynomial_parameters (labels l) z (s • θ.val) d).trans eq
   constructor
   · intro u
