@@ -27,7 +27,7 @@ theorem history_pencil_change (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
       (nativeRegisteredPencilMatrix tensor β (fun i => B (basis i)) ξ).det| ≤
       cost*‖A-B‖ := by
   let Z := (F →L[ℝ] S) × Cov
-  let det := fun p : Z => (nativeRegisteredPencilMatrix tensor β (fun i => p.1 (basis i)) p.2).det
+  let det := fun p : (F →L[ℝ] S) × Cov => (nativeRegisteredPencilMatrix tensor β (fun i => p.1 (basis i)) p.2).det
   have smooth : ContDiff ℝ ∞ det := by
     simp only [det,nativeRegisteredPencilMatrix,Matrix.det_apply',coordinatePencilOperator_apply,
       mixedStressCovector,ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply]
