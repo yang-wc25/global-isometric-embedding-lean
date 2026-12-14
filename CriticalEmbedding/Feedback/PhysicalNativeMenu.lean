@@ -148,7 +148,7 @@ theorem physical_native_damping [FiniteDimensional ℝ P] [MeasurableSpace P] [B
         (field.isOpen_guard.mem_nhds (inGuard θ))).comp cp.continuousAt
     have pair : Continuous (fun p : X × K => hess p.2 p.1 p.1) :=
       ((ch.comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst
-    exact ((continuous_const (c:=gate z)).mul pair).measurable
+    exact ((continuous_const (y:=gate z)).mul pair).measurable
   · have zero : gate z = 0 := by
       by_contra ne
       exact hz (gs (subset_tsupport gate ne))
