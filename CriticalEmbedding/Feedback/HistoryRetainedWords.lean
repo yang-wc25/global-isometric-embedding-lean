@@ -42,7 +42,7 @@ theorem history_retained_word
     (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) ∧
     (∀ a ∈ full.support, ∃ i ∈ m.support, idx i = a) ∧
     (∀ i, full (idx i) = m i) := by
-  intro idx full near
+  intro idx full nearby
   have support : full.support = m.support.map idx := rfl
   have same (i) : full (idx i) = m i := by simp [full]
   have pre (a) (ha : a ∈ full.support) : ∃ i ∈ m.support, idx i = a :=
@@ -53,7 +53,7 @@ theorem history_retained_word
   · intro a ha b hb
     obtain ⟨i,hi,rfl⟩ := pre a ha
     obtain ⟨j,hj,rfl⟩ := pre b hb
-    exact near _ hi _ hj
+    exact nearby _ hi _ hj
 
 #print axioms history_retained_word
 
