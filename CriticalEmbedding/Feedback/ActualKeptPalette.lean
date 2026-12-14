@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.CovectorJets
 import CriticalEmbedding.Feedback.FineValues
 import CriticalEmbedding.Feedback.PaidPalette
 
@@ -514,29 +515,6 @@ theorem registered_fine_terminal_unit
 
 #print axioms registered_fine_terminal_unit
 
-/-- Pull the full jet back by the inverse physical translation and
-dilation. The width in the jet cancels each inverse derivative power. -/
-theorem registered_fine_terminal_shift {J : ℕ} {value : ℝ} {g : X → V}
-    (jet : ForcingJet J ⟨1,one_pos⟩ univ univ g value) (c : X) (d : Pos) :
-    ForcingJet J d univ univ (fun x => g ((d:ℝ)⁻¹ • (x-c))) value := by
-  let f := fun x : X => g ((d:ℝ)⁻¹ • (x-c))
-  have sm : ContDiff ℝ ∞ f :=
-    (contDiffOn_univ.mp jet.smooth).comp ((contDiff_id.sub contDiff_const).const_smul _)
-  have same : (fun y : X => f (c+(d:ℝ) • y)) = g := by
-    funext y
-    simp only [f,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
-  refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),jet.budget.2.1,?_⟩
-  intro i hi x _
-  let y := (d:ℝ)⁻¹ • (x-c)
-  have back : c+(d:ℝ) • y = x := by
-    unfold y
-    rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
-  have b : (1:ℝ)^i * ‖iteratedFDeriv ℝ i g y‖ ≤ value := jet.budget.2.2 i hi y (mem_univ _)
-  rw [one_pow,one_mul,← same,registered_affine_jet_norm,back] at b
-  exact b
-
-#print axioms registered_fine_terminal_shift
-
 /-- Apply this to the final source in the series. All centers and
 positive physical widths have the same terminal charge. -/
 theorem RegisteredFineRaw.terminal
@@ -804,35 +782,6 @@ theorem registered_fine_far_drift_sum
   first | rfl | simp only [Finset.sum_apply]
 
 #print axioms registered_fine_far_drift_sum
-
-/-- Read one of the purchased profiles on any set of exterior samples.
-The physical derivative weight is cancelled exactly at every order. -/
-theorem registered_fine_far_profile {D₁ : Type*} [NormedAddCommGroup D₁] [NormedSpace ℝ D₁]
-    {J p : ℕ} {U Z : Set X} (c : X) (d : Pos) {R value : ℝ} (rp : 0 < R)
-    (far : ∀ x ∈ Z, R ≤ ‖(d:ℝ)⁻¹ • (x-c)‖)
-    (h : SchwartzMap X D₁) (bound : ∀ l ≤ J, SchwartzMap.seminorm ℝ p l h ≤ value) :
-    ForcingJet J d U Z (fun x => h ((d:ℝ)⁻¹ • (x-c))) (value/R^p) := by
-  let f := fun x : X => h ((d:ℝ)⁻¹ • (x-c))
-  have sm : ContDiff ℝ ∞ f := h.smooth'.comp ((contDiff_id.sub contDiff_const).const_smul _)
-  have same : (fun y => f (c+(d:ℝ) • y)) = (h : X → D₁) := by
-    funext y
-    simp only [f,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
-  have nn : 0 ≤ value := (apply_nonneg _ _).trans (bound 0 (Nat.zero_le _))
-  refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),div_nonneg nn (pow_nonneg rp.le p),?_⟩
-  intro k hk x hx
-  let y := (d:ℝ)⁻¹ • (x-c)
-  have back : c+(d:ℝ) • y = x := by
-    unfold y
-    rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
-  have cost : (d:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ = ‖iteratedFDeriv ℝ k (h : X → D₁) y‖ := by
-    rw [← same,registered_affine_jet_norm,back]
-  apply (le_div_iff₀ (pow_pos rp p)).mpr
-  change (d:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ * R^p ≤ value
-  rw [cost,mul_comm]
-  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ rp.le (far x hx) p)
-    (norm_nonneg _)).trans ((SchwartzMap.le_seminorm ℝ p k h y).trans (bound k hk))
-
-#print axioms registered_fine_far_profile
 
 end RegisteredTerminalProjection
 

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.CovectorJets
 import CriticalEmbedding.Feedback.PurchasedDraw
 import CriticalEmbedding.Feedback.ActualKeptPalette
 
@@ -184,7 +185,6 @@ variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (
   (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
   (fun _ _ k ↦ nativeSamplingUnitBall k) r}
 
-
 section RegisteredProfilesCost
 open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
 open Installation.PolarGap Installation.NativeAccelerationJets
@@ -197,7 +197,6 @@ attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS sq
 set_option maxHeartbeats 180000000
 set_option maxRecDepth 36000
 set_option synthInstance.maxSize 4096
-
 
 private theorem registered_profiles_tally (J w : ℕ) (A B : SchwartzMap X ℂ)
     (a b : SchwartzMap X (StrongDual ℝ X)) (direct extra bill : ℝ)
@@ -408,7 +407,6 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
 #print axioms OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
 end RegisteredProfilesCost
 
-
 section RegisteredFineConnection
 open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
 open Installation.PolarGap Installation.NativeAccelerationJets
@@ -612,147 +610,13 @@ set_option synthInstance.maxSize 4096
 
 variable {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- A common scalar for the two physical covectors before inserting the
-physical width, the spatial moment and the actual four-profile bill. -/
-def registeredFineCovectorPrice (J : ℕ) (G B₀ : ℝ) : ℝ :=
-  let Q := (2:ℝ)^(J+1)
-  let H := max ‖Complex.reCLM‖ ‖Complex.imCLM‖
-  (Q*B₀*(H*(Q*G*(1+1))) + Q*B₀*(H*(Q*(Q*G*‖Complex.I‖)*(1+1)))) +
-    (Q*(H*G)+Q*(H*G))
-
 theorem registered_fine_covector_price_nonneg (J : ℕ) {G B₀ : ℝ}
     (ng : 0 ≤ G) (nb : 0 ≤ B₀) : 0 ≤ registeredFineCovectorPrice J G B₀ := by
   have hh : 0 ≤ max ‖Complex.reCLM‖ ‖Complex.imCLM‖ := (norm_nonneg _).trans (le_max_left _ _)
   dsimp only [registeredFineCovectorPrice]
   positivity
 
-#print axioms registeredFineCovectorPrice
 #print axioms registered_fine_covector_price_nonneg
-
-private theorem registered_fine_profile_samples {D₁ : Type*} [NormedAddCommGroup D₁] [NormedSpace ℝ D₁]
-    {J p : ℕ} {U Z : Set X} (c : X) {d δ : Pos} (fit : (δ:ℝ) ≤ d)
-    {R value : ℝ} (rp : 0 < R)
-    (far : p = 0 ∨ ∀ x ∈ Z, R ≤ ‖(d:ℝ)⁻¹ • (x-c)‖)
-    (h : SchwartzMap X D₁) (bound : ∀ l ≤ J, SchwartzMap.seminorm ℝ p l h ≤ value) :
-    ForcingJet J δ U Z (fun x => h ((d:ℝ)⁻¹ • (x-c))) (value/R^p) := by
-  apply registeredSlotNarrow fit
-  rcases far with eq | outside
-  · subst p
-    rw [pow_zero,div_one]
-    have sm : ContDiff ℝ ∞ (h : X → D₁) := h.smooth'
-    have unit : ForcingJet J ⟨1,one_pos⟩ univ univ (h : X → D₁) value := by
-      refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),
-        (apply_nonneg _ _).trans (bound 0 (Nat.zero_le _)),?_⟩
-      intro k hk y _
-      change (1:ℝ)^k * ‖iteratedFDeriv ℝ k (h : X → D₁) y‖ ≤ value
-      rw [one_pow,one_mul]
-      apply le_trans _ (bound k hk)
-      simpa only [pow_zero,one_mul] using SchwartzMap.le_seminorm ℝ 0 k h y
-    simpa only [div_self d.property.ne',max_self,one_pow,one_mul] using
-      (registered_fine_terminal_shift unit c d).change_width (v:=d) (le_refl J)
-        (subset_univ U) (subset_univ Z)
-  exact registered_fine_far_profile c d rp outside h bound
-
-private theorem registered_fine_smul_dual {J : ℕ} {δ : Pos} {U Z : Set X}
-    (op : IsOpen U) (sub : Z ⊆ U) {f : X → ℝ} {g : X → StrongDual ℝ X} {C T : ℝ}
-    (left : ForcingJet J δ U Z f C) (right : ForcingJet J δ U Z g T) :
-    ForcingJet J δ U Z (fun x => f x • g x) ((2:ℝ)^J*T*C) := by
-  let L := ContinuousLinearMap.smulRightL ℝ ℝ (StrongDual ℝ X) (ContinuousLinearMap.id ℝ ℝ)
-  have cap : ‖L‖ ≤ 1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro v
-    rw [one_mul]
-    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-    intro t
-    change ‖t • v‖ ≤ ‖v‖*‖t‖
-    rw [norm_smul,mul_comm]
-  exact ForcingJet.bilinear (V:=StrongDual ℝ X) (P:=ℝ) (Q:=StrongDual ℝ X)
-    op sub L cap right left
-
-/-- Form the two actual dual fields, with the physical factors d and d².
-The same bound works at zero moment and at every exterior moment. -/
-theorem registered_fine_covector_jets
-    (c : X) (d : Pos) (β : Fin 2 → StrongDual ℝ X) (carrier : X → ℂ)
-    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
-    {J grade p : ℕ} {δ : Pos} {U Z : Set X} {G B₀ bill R : ℝ}
-    (op : IsOpen U) (sub : Z ⊆ U) (order : J ≤ grade)
-    (fit : (δ:ℝ) ≤ d) (small : (d:ℝ) ≤ 1) (right : ‖β‖ ≤ B₀)
-    (phase : ForcingJet (J+1) δ U Z carrier G)
-    (cost : RegisteredProfileCosts grade p A B a b bill)
-    (rp : 0 < R) (far : p = 0 ∨ ∀ x ∈ Z, R ≤ ‖(d:ℝ)⁻¹ • (x-c)‖) :
-    let cov := ordinaryReturnCovectors c d β carrier A B a b
-    let dual := InnerProductSpace.toDual ℝ X
-    let price := (d:ℝ)*registeredFineCovectorPrice J G B₀*(bill/R^p)
-    ForcingJet (J+1) δ U Z (fun x => dual (cov x).1) price ∧
-    ForcingJet (J+1) δ U Z (fun x => dual (cov x).2) price := by
-  intro cov dual price
-  let Q := (2:ℝ)^(J+1)
-  let H := max ‖Complex.reCLM‖ ‖Complex.imCLM‖
-  let S₀ := bill/R^p
-  let y := fun x : X => (d:ℝ)⁻¹ • (x-c)
-  have bound (l : ℕ) (hl : l ≤ J+1) := cost.2 l (hl.trans (Nat.succ_le_succ order))
-  have aj := registered_fine_profile_samples (U:=U) (J:=J+1) c fit rp far A
-    (fun l hl => (bound l hl).2.1)
-  have bj := registered_fine_profile_samples (U:=U) (J:=J+1) c fit rp far B
-    (fun l hl => (bound l hl).2.2.1)
-  have ar := registered_fine_profile_samples (U:=U) (J:=J+1) c fit rp far a
-    (fun l hl => (bound l hl).2.2.2.1)
-  have br := registered_fine_profile_samples (U:=U) (J:=J+1) c fit rp far b
-    (fun l hl => (bound l hl).2.2.2.2)
-  have mul {f g : X → ℂ} {s t : ℝ}
-      (hf : ForcingJet (J+1) δ U Z f s) (hg : ForcingJet (J+1) δ U Z g t) :
-      ForcingJet (J+1) δ U Z (fun x => f x*g x) (Q*s*t) :=
-    ForcingJet.bilinear op sub (ContinuousLinearMap.mul ℝ ℂ)
-      (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) hf hg
-  have part (L : ℂ →L[ℝ] ℝ) (le : ‖L‖ ≤ H) {f : X → ℂ} {s : ℝ}
-      (h : ForcingJet (J+1) δ U Z f s) :
-      ForcingJet (J+1) δ U Z (fun x => L (f x)) (H*s) :=
-    (ForcingJet.linear op sub L h).increase (mul_le_mul_of_nonneg_right le h.budget.2.1)
-  have beta (i : Fin 2) : ForcingJet (J+1) δ U Z (fun _ => β i) B₀ :=
-    (ForcingJet.const _).increase ((norm_le_pi_norm β i).trans right)
-  let z := fun x => carrier x*(A (y x)+B (y x))
-  let w := fun x => carrier x*Complex.I*(A (y x)-B (y x))
-  let lead := Q*B₀*(H*(Q*G*(S₀+S₀))) + Q*B₀*(H*(Q*(Q*G*‖Complex.I‖)*(S₀+S₀)))
-  let tail := Q*S₀*(H*G)+Q*S₀*(H*G)
-  have primary (L : ℂ →L[ℝ] ℝ) (le : ‖L‖ ≤ H) :
-      ForcingJet (J+1) δ U Z (fun x => L (z x) • β 0 + L (w x) • β 1) lead :=
-    ForcingJet.add op sub
-      (registered_fine_smul_dual op sub (part L le (mul phase (ForcingJet.add op sub aj bj))) (beta 0))
-      (registered_fine_smul_dual op sub (part L le
-        (mul (mul phase (ForcingJet.const Complex.I)) (ForcingJet.sub op sub aj bj))) (beta 1))
-  have re := part Complex.reCLM (le_max_left _ _) phase
-  have im := part Complex.imCLM (le_max_right _ _) phase
-  have realPart := ForcingJet.sub op sub
-    (registered_fine_smul_dual op sub re ar) (registered_fine_smul_dual op sub im br)
-  have imagPart := ForcingJet.add op sub
-    (registered_fine_smul_dual op sub re br) (registered_fine_smul_dual op sub im ar)
-  have joint {f g : X → StrongDual ℝ X}
-      (main : ForcingJet (J+1) δ U Z f lead) (other : ForcingJet (J+1) δ U Z g tail) :
-      ForcingJet (J+1) δ U Z (fun x => (d:ℝ) • f x + (d:ℝ)^2 • g x) price := by
-    apply (ForcingJet.add op sub (ForcingJet.scale op sub (d:ℝ) main)
-      (ForcingJet.scale op sub ((d:ℝ)^2) other)).increase
-    rw [abs_of_pos d.property,abs_of_nonneg (sq_nonneg _)]
-    have sq : (d:ℝ)^2 ≤ d := by
-      rw [pow_two]
-      exact mul_le_of_le_one_right d.property.le small
-    refine (add_le_add le_rfl (mul_le_mul_of_nonneg_right sq other.budget.2.1)).trans_eq ?_
-    unfold price registeredFineCovectorPrice lead tail S₀ Q H
-    ring
-  constructor
-  · apply ForcingJet.congr op sub (joint (primary Complex.reCLM (le_max_left _ _)) realPart)
-    intro x _
-    change dual ((d:ℝ) • ((z x).re • dual.symm (β 0) + (w x).re • dual.symm (β 1)) +
-      (d:ℝ)^2 • dual.symm ((carrier x).re • a (y x) - (carrier x).im • b (y x))) = _
-    simp only [map_add,map_smul,LinearIsometryEquiv.apply_symm_apply] <;> rfl
-  · apply ForcingJet.congr op sub (joint (primary Complex.imCLM (le_max_right _ _)) imagPart)
-    intro x _
-    change dual ((d:ℝ) • ((z x).im • dual.symm (β 0) + (w x).im • dual.symm (β 1)) +
-      (d:ℝ)^2 • dual.symm ((carrier x).re • b (y x) + (carrier x).im • a (y x))) = _
-    simp only [map_add,map_smul,LinearIsometryEquiv.apply_symm_apply] <;> rfl
-
-#print axioms registered_fine_profile_samples
-#print axioms registered_fine_smul_dual
-#print axioms registered_fine_covector_jets
 
 /-- Apply the gate to the dual coordinates before differentiating the
 field, so the derivative of the gate is included in the same charge. -/

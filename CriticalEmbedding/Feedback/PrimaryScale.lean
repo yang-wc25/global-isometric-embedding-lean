@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.NormalReaderJets
 import CriticalEmbedding.Feedback.GaussianDraw
 import CriticalEmbedding.Feedback.GroundEnergy
 import CriticalEmbedding.Feedback.KernelProjection
@@ -259,80 +260,7 @@ section RegisteredOffsetDilation
 open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
 set_option maxRecDepth 12000
 
-private theorem registered_offset_scaled_injective (T : X →L[ℝ] Y) (inj : Injective T)
-    (a : ℝ) (ha : a ≠ 0) : Injective (a • T : X →L[ℝ] Y) := by
-  intro u v eq
-  apply inj
-  change a • T u = a • T v at eq
-  simpa only [inv_smul_smul₀ ha] using congrArg (fun y : Y => a⁻¹ • y) eq
-
-/-- The tangent lift compensates exactly for the scaling of the
-reference map. The adjoint equation determines it on the tangent range. -/
-theorem registered_offset_lift_scale (T : X →L[ℝ] Y) (inj : Injective T)
-    (a : ℝ) (ha : a ≠ 0) (v : X) :
-    a • freeGramRightInverse (a • T) v = freeGramRightInverse T v := by
-  have span (L : X →L[ℝ] Y) : ∃ u : X, L u = freeGramRightInverse L v := by
-    obtain ⟨u,eq⟩ := Installation.dualTangentLift_mem_range L ((InnerProductSpace.toDual ℝ X) v)
-    change L u = freeGramRightInverse L
-      ((InnerProductSpace.toDual ℝ X).symm ((InnerProductSpace.toDual ℝ X) v)) at eq
-    rw [LinearIsometryEquiv.symm_apply_apply] at eq
-    exact ⟨u,eq⟩
-  have pair (L : X →L[ℝ] Y) (good : Injective L) (x : X) :
-      inner ℝ (freeGramRightInverse L v) (L x) = inner ℝ v x := by
-    have fixed : L.adjoint (freeGramRightInverse L v) = v :=
-      DFunLike.congr_fun (freeGramRightInverse_spec L good) v
-    rw [← L.adjoint_inner_left,fixed]
-  let δ := a • freeGramRightInverse (a • T) v - freeGramRightInverse T v
-  have orth (x : X) : inner ℝ δ (T x) = 0 := by
-    unfold δ
-    rw [inner_sub_left,real_inner_smul_left,← real_inner_smul_right,pair T inj]
-    exact sub_eq_zero.mpr (pair (a • T) (registered_offset_scaled_injective T inj a ha) x)
-  obtain ⟨u,hu⟩ := span (a • T)
-  obtain ⟨w,hw⟩ := span T
-  have range : T ((a*a) • u - w) = δ := by
-    unfold δ
-    rw [map_sub,map_smul,← smul_smul,← hu,← hw] <;> rfl
-  have zero := orth ((a*a) • u - w)
-  rw [range] at zero
-  exact sub_eq_zero.mp ((inner_self_eq_zero (𝕜:=ℝ)).mp zero)
-
 set_option maxHeartbeats 7000000 in
-/-- The source prices are for the divided chart. The ordinary offset
-uses the original chart. Their constant-direction connections coincide. -/
-theorem registered_offset_connection_scale (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (F G : X → Y) (a : ℝ) (ha : a ≠ 0) (same : F = a • G)
-    {O : Set X} (op : IsOpen O) (smooth : ContDiffOn ℝ ∞ G O)
-    (imm : ∀ x ∈ O, Injective (fderiv ℝ G x)) (v : X) :
-    EqOn (homogeneousStress j F (fun _ => v)) (homogeneousStress j G (fun _ => v)) O := by
-  have dr : EqOn (fderiv ℝ F) (a • fderiv ℝ G) O := by
-    intro x hx
-    rw [same]
-    exact (((smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt.const_smul a).fderiv
-  have reg : ContDiffOn ℝ ∞ (fderiv ℝ G) O := smooth.fderiv_of_isOpen op (by simp)
-  intro x hx
-  have first : fderiv ℝ F x = a • fderiv ℝ G x := dr hx
-  have second : ShapeResponse.rawHessian F x = a • ShapeResponse.rawHessian G x :=
-    (dr.eventuallyEq_of_mem (op.mem_nhds hx)).fderiv_eq.trans
-      (((reg.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt.const_smul a).fderiv
-  have inj : Injective (fderiv ℝ F x) := by
-    rw [first]
-    exact registered_offset_scaled_injective _ (imm x hx) a ha
-  have form : (registeredGramReader v (freeGramRightInverse (fderiv ℝ F x))).comp
-        (ShapeResponse.rawHessian F x) =
-      (registeredGramReader v (freeGramRightInverse (fderiv ℝ G x))).comp
-        (ShapeResponse.rawHessian G x) := by
-    rw [first,second]
-    apply ContinuousLinearMap.ext
-    intro u
-    apply ContinuousLinearMap.ext
-    intro w
-    change inner ℝ (freeGramRightInverse (a • fderiv ℝ G x) v)
-      (a • ShapeResponse.rawHessian G x u w) =
-        inner ℝ (freeGramRightInverse (fderiv ℝ G x) v) (ShapeResponse.rawHessian G x u w)
-    rw [real_inner_smul_right,← real_inner_smul_left,registered_offset_lift_scale _ (imm x hx) a ha]
-  rw [registered_connection_read j F x v inj,registered_connection_read j G x v (imm x hx),form]
-
-#print axioms registered_offset_connection_scale
 
 end RegisteredOffsetDilation
 
@@ -666,7 +594,6 @@ private theorem registered_primary_extension_price
   intro k hk x
   let i : Fin (J+1) := ⟨k,Nat.lt_succ_of_le hk⟩
   exact (prices i p hp x).trans (Finset.single_le_sum (fun j _ => (nn j).le) (Finset.mem_univ i))
-
 
 private theorem registered_primary_extension_table
     {D₁ : Type*} [NormedAddCommGroup D₁] [NormedSpace ℝ D₁]

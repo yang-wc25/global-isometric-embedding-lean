@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.NormalReaderJets
 import CriticalEmbedding.Convergence.PhysicalOwnerVelocity
 import CriticalEmbedding.Feedback.MaskedFourthMean
 import CriticalEmbedding.Feedback.SecondaryAmplitudes
@@ -32,92 +33,6 @@ local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Pos" => {s : ℝ // 0 < s}
-
-def registeredCompFee (N : ℕ) (A B : ℝ) : ℝ :=
-  ∑ i ∈ Finset.range (N+1), (i.factorial:ℝ)*|B| * |A| ^ i
-
-theorem registered_comp_nn (N : ℕ) (A B : ℝ) : 0 ≤ registeredCompFee N A B :=
-  Finset.sum_nonneg fun _ _ => by positivity
-
-private theorem registered_composition
-    {«D» V W : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
-    {N : ℕ} {v w : Pos} {O : Set «D»} {U : Set V} {z : «D»} {f : «D» → V} {g : V → W}
-    {A B : ℝ} (opened : IsOpen O) (inside : z ∈ O) (op : IsOpen U) (point : f z ∈ U)
-    (left : ContDiffOn ℝ ∞ f O) (right : ContDiffOn ℝ ∞ g U) (one : (w:ℝ) ≤ 1)
-    (inner : ∀ j, 1 ≤ j → j ≤ N → ‖iteratedFDeriv ℝ j f z‖ ≤ (|A| * (w:ℝ)/(v:ℝ))^j)
-    (outer : WeightedJetBound N w {f z} g B) :
-    WeightedJetBound N v {z} (g ∘ f) (registeredCompFee N A B) := by
-  have nearU : O ∩ f ⁻¹' U ∈ 𝓝 z := inter_mem (opened.mem_nhds inside)
-    ((left.continuousOn.continuousAt (opened.mem_nhds inside)).preimage_mem_nhds (op.mem_nhds point))
-  obtain ⟨P,sub,good,hit⟩ := _root_.mem_nhds_iff.mp nearU
-  have maps : MapsTo f P U := fun _ hy => (sub hy).2
-  refine ⟨registered_comp_nn _ _ _,?_⟩
-  intro k hk y hy
-  rw [mem_singleton_iff.mp hy]
-  have reg : ContDiffOn ℝ (k : ℕ∞ω) f P :=
-    (left.mono (fun _ h => (sub h).1)).of_le (by simp)
-  have chain := norm_iteratedFDerivWithin_comp_le
-    (right.of_le (by simp : (k : ℕ∞ω) ≤ ∞)) reg (n:=k) le_rfl
-    op.uniqueDiffOn good.uniqueDiffOn maps hit
-    (C:=|B| / (w:ℝ)^k) («D»:=|A| * (w:ℝ)/(v:ℝ))
-    (fun i hi => by
-      rw [iteratedFDerivWithin_of_isOpen i op point]
-      apply (le_div_iff₀ (pow_pos w.property k)).mpr
-      rw [mul_comm]
-      exact (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one w.property.le one hi) (norm_nonneg _)).trans
-        ((outer.2 i (hi.trans hk) _ (mem_singleton _)).trans (le_abs_self _)))
-    (fun i hi hik => by
-      rw [iteratedFDerivWithin_of_isOpen i good hit]
-      exact inner i hi (hik.trans hk))
-  rw [iteratedFDerivWithin_of_isOpen k good hit] at chain
-  calc
-    _ ≤ (v:ℝ)^k*((k.factorial:ℝ)*(|B| / (w:ℝ)^k)*(|A| * (w:ℝ)/(v:ℝ))^k) :=
-      mul_le_mul_of_nonneg_left chain (pow_nonneg v.property.le _)
-    _ = (k.factorial:ℝ)*|B| * |A| ^ k := by
-      rw [div_pow,mul_pow]
-      field_simp [v.property.ne',w.property.ne'] <;> ring
-    _ ≤ _ := Finset.single_le_sum
-      (f:=fun i : ℕ => (i.factorial:ℝ)*|B| * |A| ^ i)
-      (fun _ _ => by positivity) (Finset.mem_range.mpr (by omega : k < N+1))
-
-theorem registered_right_inverse
-    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ p : S, p ≠ 0 → 0 < met p p)
-    (row : X → S →L[ℝ] CriticalEmbedding.E h)
-    {O : Set X} {z : X} (op : IsOpen O) (mem : z ∈ O)
-    (regular : ContDiffOn ℝ ∞ row O) (onto : ∀ y ∈ O, Surjective (row y))
-    {N J : ℕ} (grade : N ≤ J) {v : Pos} {B K : ℝ}
-    (rows : WeightedJetBound N v {z} row B)
-    (full : FullMetricRowJetPrice met J K (row z)) :
-    ForcingJet N v O {z} (fun y => metricRowRightInverse met (row y))
-      (registeredCompFee N (max 1 B) K) := by
-  let U := {R : S →L[ℝ] CriticalEmbedding.E h | Surjective R}
-  let g : (S →L[ℝ] CriticalEmbedding.E h) → CriticalEmbedding.E h →L[ℝ] S := metricRowRightInverse met
-  have opened : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
-  have right : ContDiffOn ℝ ∞ g U := fun R hr =>
-    (metricRowRightInverse_smooth met positive R hr).contDiffWithinAt
-  have composed := right.comp regular (show MapsTo row O U from fun x hx => onto x hx)
-  have cap : 1 ≤ max 1 B := le_max_left _ _
-  refine ⟨composed,composed.of_le (by simp),
-    registered_composition (N:=N) (v:=v) (f:=row) (g:=g) (A:=max 1 B) (B:=K)
-      (w:=⟨1,one_pos⟩) op mem opened full.1
-      regular right le_rfl ?_ ?_⟩
-  · intro i hi hik
-    change ‖iteratedFDeriv ℝ i row z‖ ≤ (|max 1 B| * 1/(v:ℝ))^i
-    rw [abs_of_nonneg (zero_le_one.trans cap),mul_one,div_pow]
-    apply (le_div_iff₀ (pow_pos v.property i)).mpr
-    rw [mul_comm]
-    have power : max 1 B ≤ (max 1 B)^i := by simpa only [pow_one] using pow_le_pow_right₀ cap hi
-    exact (rows.2 i hik z (mem_singleton _)).trans ((le_max_right _ _).trans power)
-  · refine ⟨(norm_nonneg _).trans full.2.2.1,?_⟩
-    intro i hi x hx
-    rw [mem_singleton_iff.mp hx]
-    change (1:ℝ)^i*‖iteratedFDeriv ℝ i g (row z)‖ ≤ K
-    rw [one_pow,one_mul]
-    exact full.2.2.2 i (hi.trans grade)
-
-def registeredRiesz (h : ℕ) : StrongDual ℝ (CriticalEmbedding.E h) →L[ℝ] CriticalEmbedding.E h :=
-  (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 private def registeredNormalFieldFee (h N : ℕ) (B K C : ℝ) : ℝ :=
   2^N*2*(‖registeredRiesz h‖*(|(-1/2:ℝ)| * (2^N*C*registeredCompFee N (max 1 B) K)))

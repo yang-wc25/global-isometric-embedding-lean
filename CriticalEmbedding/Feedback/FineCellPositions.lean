@@ -1,3 +1,5 @@
+import CriticalEmbedding.Feedback.CovectorJets
+import CriticalEmbedding.Feedback.NormalReaderJets
 import CriticalEmbedding.Feedback.FineAssembly
 
 noncomputable section
@@ -330,35 +332,6 @@ attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS sq
 set_option maxHeartbeats 36000000
 set_option synthInstance.maxSize 4096
 
-/-- The cutoff and the two carrier projections are charged before the
-choice of scale and profiles. -/
-def registeredFineGatedPrice (J : ℕ) (Cχ D₀ Bβ : ℝ) : ℝ :=
-  (2:ℝ)^(J+1)*Cχ*registeredFineCovectorPrice J D₀ Bβ
-
-#print axioms registeredFineGatedPrice
-
-/-- The actual representatives use vectors, while the coordinate
-estimate prices their Riesz images. The inverse is a contraction even
-in dimension zero. -/
-theorem registered_fine_covector_vector
-    {J : ℕ} {δₚ : Pos} {U : Set X} (op : IsOpen U) (v : X → X) {B : ℝ}
-    (jet : ForcingJet J δₚ U U (fun x => InnerProductSpace.toDual ℝ X (v x)) B) :
-    ForcingJet J δₚ U U v B := by
-  let dual := InnerProductSpace.toDual ℝ X
-  let sharp := dual.symm.toContinuousLinearEquiv.toContinuousLinearMap
-  have bound : ‖sharp‖ ≤ 1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro x
-    rw [one_mul]
-    exact (dual.symm.norm_map x).le
-  refine ForcingJet.congr op Subset.rfl
-    ((ForcingJet.linear op Subset.rfl sharp jet).increase
-      (mul_le_of_le_one_left jet.budget.2.1 bound)) ?_
-  intro x _
-  exact (dual.symm_apply_apply (v x)).symm
-
-#print axioms registered_fine_covector_vector
-
 /-- Read the zero moment from the same four solved profiles at visit i.
 Both vector components retain the fourth power of d after gating. -/
 theorem registered_fine_cov
@@ -484,9 +457,6 @@ attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS sq
 set_option maxHeartbeats 48000000
 set_option synthInstance.maxSize 4096
 
-def registeredFineTangentPrice (J : ℕ) (cG G₀ : ℝ) : ℝ :=
-  (2:ℝ)^J*G₀*slowInverseMajorant cG⁻¹ ((2:ℝ)^J*G₀^2) J
-
 /-- A single position price determined before the scale and the visit.
 The purchased derivatives of the metric right inverse include order zero. -/
 def registeredFinePositionPrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (dim J : ℕ)
@@ -501,49 +471,8 @@ theorem registered_fine_position_nonneg (j : S ≃ₗ[ℝ] SymmetricSquare X) (d
     (cG G₀ Cχ D₀ Bβ B₁ invoice : ℝ) :
     0 ≤ registeredFinePositionPrice j dim J cG G₀ Cχ D₀ Bβ B₁ invoice := abs_nonneg _
 
-#print axioms registeredFineTangentPrice
 #print axioms registeredFinePositionPrice
 #print axioms registered_fine_position_nonneg
-
-/-- The row and frame receipts apply on the same open cell. Read the
-outer derivatives at the moving row, before composing with the row jets. -/
-theorem registered_fine_position_normal
-    {dim J ord : ℕ} {F : M → Y} {ob : OpenPartialHomeomorph M X} {σ : ℝ}
-    (N₁ : NormalMeanChart S dim F ob σ) (met : S ≃L[ℝ] StrongDual ℝ S)
-    {U₀ window : Set X} {δₚ : Pos} {τ B₁ invoice H : ℝ}
-    (op : IsOpen U₀) (dom : U₀ ⊆ N₁.domain) (inside : U₀ ⊆ window)
-    (fit : (δₚ:ℝ) ≤ 2*τ) (order : J ≤ ord)
-    (rows : PurchasedNormalRowBounds N₁ met ord window τ B₁ invoice)
-    (positive : ∀ p : S, p ≠ 0 → 0 < met p p)
-    (force : X → StrongDual ℝ S) (jet : ForcingJet J δₚ U₀ U₀ force H) :
-    ForcingJet J δₚ U₀ U₀
-      (fun x => N₁.frame x (registeredRiesz dim (metricRowCoefficient met (N₁.row x) (force x))))
-      ((2:ℝ)^J*2*(‖registeredRiesz dim‖*((2:ℝ)^J*H*registeredCompFee J (max 1 B₁) invoice))) := by
-  have data := rows.2 δₚ fit U₀ inside
-  let R := fun x => metricRowRightInverse met (N₁.row x)
-  have atPoint (z : X) (hz : z ∈ U₀) : ForcingJet J δₚ U₀ {z} R
-      (registeredCompFee J (max 1 B₁) invoice) := by
-    have row : WeightedJetBound J δₚ {z} N₁.row B₁ := by
-      refine ⟨data.1.1,?_⟩
-      intro k hk x hx
-      rw [mem_singleton_iff.mp hx]
-      exact data.1.2 k (hk.trans order) z hz
-    exact registered_right_inverse met positive N₁.row op hz (N₁.rowSmooth.mono dom)
-      (fun y hy => N₁.onto y (dom hy)) (order.trans (Nat.le_add_right _ 513))
-      row (rows.1 z (inside hz))
-  have sm : ContDiffOn ℝ ∞ R U₀ := fun z hz => (atPoint z hz).smooth z hz
-  have inverse : ForcingJet J δₚ U₀ U₀ R (registeredCompFee J (max 1 B₁) invoice) :=
-    ⟨sm,sm.of_le (by simp),registered_comp_nn _ _ _,
-      fun k hk z hz => (atPoint z hz).budget.2.2 k hk z (mem_singleton _)⟩
-  have frame : ForcingJet J δₚ U₀ U₀ N₁.frame 2 :=
-    ⟨N₁.frameSmooth.mono dom,(N₁.frameSmooth.mono dom).of_le (by simp),data.2.2.1,
-      fun k hk => data.2.2.2 k (hk.trans order)⟩
-  have coeff := ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.compL ℝ (CriticalEmbedding.E dim) S ℝ)
-    (ContinuousLinearMap.norm_compL_le ℝ (CriticalEmbedding.E dim) S ℝ) jet inverse
-  exact ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim →L[ℝ] Y))
-    ContinuousLinearMap.norm_id_le frame (ForcingJet.linear op Subset.rfl (registeredRiesz dim) coeff)
-
-#print axioms registered_fine_position_normal
 
 /-- Pay one of the two actual representatives. The tangent lift absorbs
 the scale of the reference map, and the normal part uses the original

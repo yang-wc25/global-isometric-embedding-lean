@@ -1,3 +1,5 @@
+import CriticalEmbedding.Feedback.CovectorJets
+import CriticalEmbedding.Feedback.NormalReaderJets
 import CriticalEmbedding.Feedback.OrdinarySlotSolver
 import CriticalEmbedding.Feedback.OwnerChartRows
 import CriticalEmbedding.Feedback.ReturnedFields
@@ -248,13 +250,6 @@ def RegisteredSlotTariff (q : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
       let cost := A * (|μ| * L) + D₀ * R
       ForcingJet N w Ω Z (registeredSlotVector j met μ G frame strength cut T) cost
 
-theorem registeredSlotNarrow {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {f : X → V} {N : ℕ} {b w : Pos} {Ω Z : Set X} {C : ℝ}
-    (le : (w : ℝ) ≤ b) (jet : ForcingJet N b Ω Z f C) :
-    ForcingJet N w Ω Z f C := by
-  simpa only [max_eq_left ((div_le_one b.property).2 le),one_pow,one_mul] using
-    jet.change_width (v := w) (le_refl N) (Subset.refl Ω) (Subset.refl Z)
-
 theorem exists_registered_slot_tariff (q : ℕ)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
     (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
@@ -309,62 +304,6 @@ theorem exists_registered_slot_tariff (q : ℕ)
     frame x (strength x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm
       ((H x - (1/2 : ℝ) • T x).comp (metricRowRightInverse met (B x))))) = _
   rw [(transfer (B x) (sectionR x) (right x hx)).2.1] <;> rfl
-
-/-- Restrict to a covered source ball. A positive row derivative recovers
-one full ratio w/ell even when the geometry was bought at a larger scale. -/
-theorem registered_slot_geometry {q N J : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare X}
-    {G : X → Y} {μ : ℝ} {frame : X → CriticalEmbedding.E q →L[ℝ] Y}
-    {strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q}
-    {Ω Z O : Set X} {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ}
-    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
-    (op : O ⊆ Ω) (sample : O ⊆ Z) (order : J ≤ N) (pos : 0 < ell) (w : Pos) :
-    let p := (max 1 ((w:ℝ)/ell))^J
-    PhysicalSourceRowGeometry j μ G frame strength O O w w J cG (p*|G₀|)
-      (p*|R₀*Δ| / ell) |R_B| (p*|F₀|) (p*|E₀|) := by
-  intro p
-  have hn : 0 ≤ p := pow_nonneg (zero_le_one.trans (le_max_left _ _)) _
-  have scale (k : ℕ) (hk : k ≤ J) : (w:ℝ)^k ≤ p * ell^k := by
-    have bound : ((w:ℝ)/ell)^k ≤ p :=
-      (pow_le_pow_left₀ (div_nonneg w.2.le pos.le) (le_max_right _ _) k).trans
-        (pow_le_pow_right₀ (le_max_left _ _) hk)
-    rw [div_pow] at bound
-    exact (div_le_iff₀ (pow_pos pos _)).mp bound
-  have pay (k : ℕ) (hk : k ≤ J) {r B : ℝ} (hr : 0 ≤ r) (bill : ell^k*r ≤ B) :
-      (w:ℝ)^k*r ≤ p*|B| := by
-    calc
-      _ ≤ p*ell^k*r := mul_le_mul_of_nonneg_right (scale k hk) hr
-      _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (bill.trans (le_abs_self _)) hn
-  refine ⟨geo.smooth.mono op,fun x hx => geo.immersion x (op hx),fun x hx => geo.gram x (sample hx),
-    fun k hk x hx => pay k hk (norm_nonneg _) (geo.position k (hk.trans order) x (sample hx)),
-    geo.rowSmooth.mono op,fun x hx => geo.onto x (op hx),fun x hx => geo.reading x (op hx),
-    fun x hx => geo.normal x (op hx),fun i => (geo.components i).mono op,?_,
-    geo.frameSmooth.mono op,geo.strengthSmooth.mono op,
-    fun x hx => (geo.inverse x (sample hx)).trans (le_abs_self _),?_⟩
-  · intro k hk le x hx
-    obtain ⟨l,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
-    have old := geo.rows (l+1) hk (le.trans order) x (sample hx)
-    rw [← Finset.mul_sum,pow_succ] at old ⊢
-    have first := mul_le_mul_of_nonneg_right (scale l (by omega)) w.2.le
-    refine (mul_le_mul_of_nonneg_right first (Finset.sum_nonneg (fun _ _ => norm_nonneg _))).trans ?_
-    have paid := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (old.trans (le_abs_self _)) hn) w.2.le
-    apply le_of_mul_le_mul_right _ pos
-    rw [mul_right_comm (p*|R₀*Δ| / ell) (w:ℝ) ell,div_mul_cancel₀ _ pos.ne']
-    exact le_trans (le_of_eq (by ring)) paid
-  · intro k hk x hx
-    have old := geo.frameJets k (hk.trans order) x (sample hx)
-    exact ⟨pay k hk (norm_nonneg _) old.1,pay k hk (norm_nonneg _) old.2⟩
-
-def registeredSlotStressFee (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ)
-    (w : Pos) (cG G₀ L : ℝ) : ℝ :=
-  let axis := EuclideanSpace.basisFun (Fin n) ℝ
-  let dual := fun i ↦ InnerProductSpace.toDual ℝ X (axis i)
-  let read := fun i ↦ (ContinuousLinearMap.apply ℝ ℝ (axis i) : StrongDual ℝ X →L[ℝ] ℝ)
-  let slot := fun i ↦ ‖(EuclideanSpace.proj i : X →L[ℝ] ℝ)‖ * L
-  let R := (2:ℝ)^N*G₀*slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
-  let D₀ := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*(G₀/(w:ℝ)))
-  ∑ i, ((2:ℝ)^N*slot i*(D₀*‖axis i‖) + ∑ l, (2:ℝ)^N*(‖read l‖*(slot i/(w:ℝ)))*
-    ‖mixedStressCovector j (dual l) (dual i)‖)
 
 /-- The same two fields carry the price at the natural width and at the
 profile width. The explicit change of scale is made only at the end. -/
@@ -445,7 +384,7 @@ theorem RegisteredSlotRepresentatives.paid
   exact ⟨r,i,r.change_width (v:=d) (le_refl _) sub sub,i.change_width (v:=d) (le_refl _) sub sub⟩
 
 #print axioms exists_registered_slot_tariff
-#print axioms registered_slot_geometry
+
 #print axioms RegisteredSlotRepresentatives.paid
 end RegisteredSlotVelocity
 

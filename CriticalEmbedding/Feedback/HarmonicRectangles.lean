@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.HarmonicRotation
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.ProjectionSeries
 
@@ -507,16 +508,6 @@ open GlobalEmbedding.Paper GlobalEmbedding.Offline CriticalEmbedding.Phase1
 open Endpoint.PrimaryGaussianTransport
 open scoped ContDiff Classical
 
-theorem registered_affine_jet_norm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : X → V) (c : X) (d : Pos) (l : ℕ) (y : X) :
-    ‖iteratedFDeriv ℝ l (fun z ↦ f (c+(d:ℝ) • z)) y‖ =
-      (d:ℝ)^l * ‖iteratedFDeriv ℝ l f (c+(d:ℝ) • y)‖ := by
-  let shift := fun z : X ↦ f (c+z)
-  change ‖iteratedFDeriv ℝ l (shift ∘ GlobalEmbedding.Continuation.slowDilation (d:ℝ) d.property.ne') y‖ = _
-  have step : iteratedFDeriv ℝ l shift ((d:ℝ) • y) = iteratedFDeriv ℝ l f (c+(d:ℝ) • y) :=
-    iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := f) l c ((d:ℝ) • y)
-  rw [GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation shift (d:ℝ) d.property l y,step]
-
 theorem registered_at_point {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {J : ℕ} {d : Pos} {U Z : Set X} {x : X} {f : X → V} {C : ℝ}
     (jet : ForcingJet J d U Z f C) (here : x ∈ Z) :
@@ -525,12 +516,6 @@ theorem registered_at_point {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ 
   intro l hl y hy
   rw [Set.mem_singleton_iff.mp hy]
   exact jet.budget.2.2 l hl x here
-
-theorem registered_lower_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {J : ℕ} {d : Pos} {U Z : Set X} {f : X → V} {C : ℝ}
-    (jet : ForcingJet (J+1) d U Z f C) : ForcingJet J d U Z f C :=
-  ⟨jet.smooth,jet.smooth.of_le (by simp),jet.budget.2.1,
-    fun l hl ↦ jet.budget.2.2 l (hl.trans (Nat.le_succ _))⟩
 
 private theorem registered_scaled_derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {J : ℕ} {d : Pos} {U Z : Set X} {f : X → V} {C : ℝ}
@@ -726,9 +711,8 @@ theorem registered_complement_displacement_rectangle
     _ = (d:ℝ)*cost*(‖y‖^p*A) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left bound (mul_nonneg d.property.le nn)
 
-#print axioms registered_affine_jet_norm
 #print axioms registered_at_point
-#print axioms registered_lower_jet
+
 #print axioms registered_scaled_derivative
 #print axioms registered_profile_at
 #print axioms registeredDisplacementCost
@@ -742,7 +726,6 @@ set_option synthInstance.maxSize 640
 set_option backward.isDefEq.respectTransparency false
 
 open Installation Correction.Phase1 Smoothing
-
 
 private def registeredAxisCost {A B H P : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -765,37 +748,6 @@ private theorem registered_connection_pair {A B H P V : Type*}
       (ForcingJet.linear op sub read jet) hess))
 
 -- Pair the raw Hessian with the tangent lift of a fixed vector.
-def registeredGramReader (a : X) :
-    (X →L[ℝ] Target₁) →L[ℝ] (X →L[ℝ] Target₁) →L[ℝ] (X →L[ℝ] ℝ) :=
-  let read : (X →L[ℝ] Target₁) →L[ℝ] Target₁ := ContinuousLinearMap.apply ℝ Target₁ a
-  let dual : Target₁ →L[ℝ] StrongDual ℝ Target₁ := innerSL ℝ
-  (ContinuousLinearMap.compL ℝ X Target₁ ℝ).comp (dual.comp read)
-
-theorem registered_connection_read (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (G : X → Target₁)
-    (x a : X) (imm : Injective (fderiv ℝ G x)) :
-    homogeneousStress j G (fun _ ↦ a) x = -integerFeedbackStressRead j
-      ((registeredGramReader a (freeGramRightInverse (fderiv ℝ G x))).comp (ShapeResponse.rawHessian G x)) := by
-  let T := freeGramRightInverse (fderiv ℝ G x)
-  have form : packetLeviCivitaForm G (fun _ ↦ a) x =
-      (-2:ℝ) • ((registeredGramReader a T).comp (ShapeResponse.rawHessian G x)) := by
-    ext u w
-    have read := increments_hessian_pairing_gram_normal G x u w a (0:Target₁) imm (by simp)
-    change inner ℝ (ShapeResponse.rawHessian G x u w) (T a+0) =
-      inner ℝ (primaryChristoffel G x u w) a+inner ℝ (primaryNormalHessian G x u w) 0 at read
-    simp only [add_zero,inner_zero_right] at read
-    change inner ℝ (fderiv ℝ (fun _ : X ↦ a) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ a) x w) u -
-      2*inner ℝ (primaryChristoffel G x u w) a = (-2)*inner ℝ (T a) (ShapeResponse.rawHessian G x u w)
-    have dc : fderiv ℝ (fun _ : X ↦ a) x = 0 := (hasFDerivAt_const (𝕜:=ℝ) a x).fderiv
-    simp only [dc,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,← read]
-    rw [real_inner_comm (T a)]
-    ring
-  unfold homogeneousStress
-  rw [form,map_smul,smul_smul]
-  apply ContinuousLinearMap.ext
-  intro v
-  simp only [smul_apply,neg_apply,smul_eq_mul]
-  ring
-
 
 private def registeredAxisPrice (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (a : X) (J : ℕ) (R H : ℝ) : ℝ :=
   registeredAxisCost (A := X →L[ℝ] Target₁)
@@ -869,8 +821,7 @@ theorem registered_connection_from_geometry (j : Vg ≃ₗ[ℝ] SymmetricSquare 
 
 #print axioms registered_connection_pair
 #print axioms registeredAxisPrice
-#print axioms registeredGramReader
-#print axioms registered_connection_read
+
 #print axioms registered_scaled_connection
 #print axioms registeredTangentCost
 #print axioms registeredConnectionCost

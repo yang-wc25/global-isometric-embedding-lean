@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.HarmonicRotation
 import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Endpoint.NativeOriginalCubature
 import CriticalEmbedding.Endpoint.RegisteredReturnCovectors
@@ -36,15 +37,6 @@ private abbrev registeredShapeAssemblyNorm (j : S ≃ₗ[ℝ] SymmetricSquare X)
   @Norm.norm _ (ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ)
     (E := Fin q → X →L[ℝ] X →L[ℝ] ℝ) (F := S →L[ℝ] E q))
     (Coefficients.ReachedShape.assembleShapeRows q j)
-
-def registeredHarmonicSynthesis (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (met : S ≃L[ℝ] StrongDual ℝ S) (μ : ℝ) (G : X → Y)
-    (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
-    (C : X → X) (R : X → StrongDual ℝ S) (x : X) : Y :=
-  let B := physicalMaterialShapeRow j μ G frame strength
-  freeGramRightInverse (fderiv ℝ G x) (μ • C x) +
-    frame x (strength x ((InnerProductSpace.toDual ℝ (E q)).symm
-      ((R x).comp (metricRowRightInverse met (B x)))))
 
 private theorem registeredEnvelopeNarrow {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {f : X → V} {N : ℕ} {b w : Pos} {Ω Z : Set X} {C : ℝ}
@@ -213,49 +205,6 @@ private theorem registeredEnvelopeParts (m : Row) (φ : κ → X → ℝ) (wave 
       simp [ContinuousLinearMap.comp_apply,read,a,Complex.mul_re,Complex.mul_im] <;> ring
     rw [← eq]
     exact Complex.imCLM.hasFDerivAt.comp x du.hasFDerivAt
-
-def registeredPhaseStress (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (ξ : X → StrongDual ℝ X) (C : X → X) (x : X) : StrongDual ℝ S :=
-  mixedStressCovector j (ξ x) (InnerProductSpace.toDual ℝ X (C x))
-
-/-- One quadrature, before any triangle inequality on the normal residual. -/
-theorem registered_rotating_quadrature
-    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
-    (μ : ℝ) (G : X → Y) (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
-    (C «D» : X → X) (T₁ T₂ : X → StrongDual ℝ S)
-    (r s : X → ℝ) (ξ : X → StrongDual ℝ X) (x : X)
-    (hr : HasFDerivAt r (s x • ξ x) x) (hs : HasFDerivAt s ((-r x) • ξ x) x)
-    (hc : DifferentiableAt ℝ C x) (hd : DifferentiableAt ℝ «D» x) :
-    let lift := registeredHarmonicSynthesis j met μ G frame strength
-    let cut := fun z ↦ r z • C z + s z • «D» z
-    let err := fun z ↦ homogeneousStress j G cut z - (1/2:ℝ) • (r z • T₁ z + s z • T₂ z)
-    let R := fun z ↦ homogeneousStress j G C z - registeredPhaseStress j ξ «D» z - (1/2:ℝ) • T₁ z
-    let I := fun z ↦ homogeneousStress j G «D» z + registeredPhaseStress j ξ C z - (1/2:ℝ) • T₂ z
-    lift cut err x = r x • lift C R x + s x • lift «D» I x := by
-  intro lift cut err R I
-  have identity : err x = r x • R x + s x • I x := by
-    dsimp only [err,cut,R,I]
-    rw [homogeneousStress_add j G (fun y ↦ r y • C y) (fun y ↦ s y • «D» y) (hr.differentiableAt.smul hc) (hs.differentiableAt.smul hd),
-      homogeneousStress_cutoff j G r C hr.differentiableAt hc,
-      homogeneousStress_cutoff j G s «D» hs.differentiableAt hd,
-      cutoffStress_eq_mixed,cutoffStress_eq_mixed,hr.fderiv,hs.fderiv]
-    simp only [registeredPhaseStress,mixedStressCovector,ContinuousLinearMap.smul_comp]
-    module
-  dsimp only [lift,registeredHarmonicSynthesis]
-  rw [identity]
-  simp only [cut,ContinuousLinearMap.add_comp,ContinuousLinearMap.smul_comp,map_add,map_smul,smul_add]
-  module
-
-theorem registeredPhaseStress_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    {N : ℕ} {Ω Z : Set X} {v : Pos} (op : IsOpen Ω) (sub : Z ⊆ Ω)
-    {C : X → X} {ξ : X → StrongDual ℝ X} {L P : ℝ}
-    (phase : ForcingJet N v Ω Z ξ P) (cut : ForcingJet N v Ω Z C L) :
-    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
-      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
-    ForcingJet N v Ω Z (registeredPhaseStress j ξ C) ((2:ℝ)^N * P * (‖read‖ * L)) := by
-  intro read
-  exact ForcingJet.bilinear op sub (ContinuousLinearMap.compL ℝ S X ℝ)
-    (ContinuousLinearMap.norm_compL_le ℝ S X ℝ) phase (ForcingJet.linear op sub read cut)
 
 theorem registered_rotating_residual_price (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (G : X → Y) (C «D» : X → X) (T₁ T₂ : X → StrongDual ℝ S)
@@ -510,24 +459,6 @@ theorem FixedGaussianMaterial.registered_envelope_phase
   change (v:ℝ)^i * ‖iteratedFDeriv ℝ i (fderiv ℝ f) z‖ ≤ _
   rw [(«near».iteratedFDeriv ℝ i).eq_of_nhds]
   exact paid.budget.2.2 i hi z hz
-
-/-- The exact profile used in harmonic_cut_profiles commutes with
-rotation, including the term of degree two in the Gaussian width. -/
-theorem registered_harmonic_profile_rotation (d : ℝ) (z A B : ℂ)
-    (β : Fin 2 → StrongDual ℝ X) (a b : StrongDual ℝ X) :
-    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
-    let profile := fun u : ℂ ↦
-      (d • ((u*(A+B)).re • sharp (β 0) + (u*Complex.I*(A-B)).re • sharp (β 1)) +
-          d^2 • sharp (u.re • a - u.im • b),
-       d • ((u*(A+B)).im • sharp (β 0) + (u*Complex.I*(A-B)).im • sharp (β 1)) +
-          d^2 • sharp (u.re • b + u.im • a))
-    profile z = (z.re • (profile 1).1 + (-z.im) • (profile 1).2,
-                 z.im • (profile 1).1 + z.re • (profile 1).2) := by
-  intro sharp profile
-  apply Prod.ext <;>
-    simp only [profile,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
-      Complex.sub_re,Complex.sub_im,Complex.I_re,Complex.I_im,Complex.one_re,Complex.one_im,
-      map_add,map_sub,map_smul] <;> module
 
 open Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.NewBatch08
 
