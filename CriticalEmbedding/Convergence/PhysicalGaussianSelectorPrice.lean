@@ -88,7 +88,8 @@ theorem bounded_singleton_profiles
       ∀ im : Bool, ForcingJet (N+1) UnitWidth univ {y}
         (growingPrimaryProfile G χ coordinate grade power true im gate) feePoint := by
   letI : ProperSpace (StrongDual ℝ X) := FiniteDimensional.proper ℝ _
-  letI : ProperSpace (X →L[ℝ] StrongDual ℝ X) := FiniteDimensional.proper ℝ _
+  letI : ProperSpace (X →L[ℝ] StrongDual ℝ X) :=
+    FiniteDimensional.proper ℝ (X →L[ℝ] StrongDual ℝ X)
   let P := packedGaussian (n:=n)
   let S := {x : PackedGaussian n | ∀ u : X, damp*‖u‖^2 ≤ (P x).damping u u}
   have closed : IsClosed S := by
