@@ -33,7 +33,7 @@ local notation "Demand" => TensorSection (I := 𝓘(ℝ,X)) (M := M)
 
 set_option Elab.async false
 set_option maxRecDepth 4400
-open Endpoint.GaussianPrimary
+open Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
 
 private theorem measured_smaller {m : ℕ} {d δ : Pos} {O : Set X} {x : X}
     {g : X → ℝ} {fee : ℝ} (scale : (δ:ℝ) ≤ d)
@@ -112,7 +112,7 @@ variable [BoundarylessManifold 𝓘(ℝ,E n) M] [CompactSpace M] [DecidableEq L]
 /-- Keep the full m+3 movement of the *powered* selected diagonal.  The
 same incidence, atomic weights and guard are used by selected_appended_receiver.
 Only the uncut receiver needs a d-scale price; no division by its gate is used. -/
-theorem selected_appended_motion (A : BufferedScalarAtlas L n M) (body : L → Set M)
+theorem selected_appended_motion_sheets (A : BufferedScalarAtlas L n M) (body : L → Set M)
     (closed : ∀ i, IsClosed (body i)) (inside : ∀ i, body i ⊆ (A.chart i).source)
     (m stage r cap : ℕ) (budget rate rawCost maskCost cloud : ℝ)
     (hr : 0 < rate) (rp : 0 ≤ rawCost) (mp : 0 ≤ maskCost) (cp : 0 ≤ cloud) :
@@ -137,7 +137,8 @@ theorem selected_appended_motion (A : BufferedScalarAtlas L n M) (body : L → S
       {count : I → ℕ} (atoms : ∀ i, Fin (count i) → OriginalAngularAtoms (law i))
       (Z : ∀ i, Fin (count i) → angle i → FixedGaussianMaterial base)
       (window : I → Set X) (cw : ∀ i, IsCompact (window i))
-      (idx : ∀ i, Fin (count i) ≃ Fin r × ↥(physicalLatticeSites (window i) (cw i) step))
+      (sheets : I → ℕ) (bound : ∀ i, sheets i ≤ r)
+      (idx : ∀ i, Fin (count i) ≃ Fin (sheets i) × ↥(physicalLatticeSites (window i) (cw i) step))
       (rad : ℝ) (intensity : ∀ i, Fin (count i) → angle i → ℝ)
       (raw : ∀ i t, Fin (atoms i t).count → Fin n → Fin n → X → ℝ),
     let jac := ((step:ℝ)/(d:ℝ))^n
@@ -172,7 +173,7 @@ theorem selected_appended_motion (A : BufferedScalarAtlas L n M) (body : L → S
   intro base eqA
   subst A
   intro step d w fine small hw I _ owner center mask O loss δ e b K h height gain tail
-    ds lp₀ ls overlap same bodyK op angle _ law count atoms Z window cw idx rad intensity raw
+    ds lp₀ ls overlap same bodyK op angle _ law count atoms Z window cw sheets bound idx rad intensity raw
     jac z₀ part α total mass V bill prim sample hi names safe pre joint charge a z hz u v
   have ap : 0 < h := base.positive
   have a₁ : h ≤ 1 := base.small
@@ -226,10 +227,14 @@ theorem selected_appended_motion (A : BufferedScalarAtlas L n M) (body : L → S
           (pre i).budget.2.2 0 (Nat.zero_le _) (z₀ i t) (mem_univ _)
       rw [← sq_abs]
       exact pow_le_pow_left₀ (abs_nonneg _) bound _
-    have paid := totalPrice (window i) (cw i) step d δ fine ds r (idx i)
+    have paid := totalPrice (window i) (cw i) step d δ fine ds (sheets i) (idx i)
       (fun t => (atoms i t).count) (fun t k => raw i t k f l) (total i) (part i)
       (e i p) (op i) hx gn rp (mul_nonneg ln cp) cut (joint i) (energy f l).2
-    apply ForcingJet.congr (op i) (singleton_subset_iff.mpr hx) paid
+    have add : (sheets i:ℝ)*(h^(-loss)*cloud)*((gain*(budget^2*rawCost))*lattice) ≤ low :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (bound i)) (mul_nonneg ln cp))
+        (mul_nonneg (mul_nonneg gn (mul_nonneg (sq_nonneg budget) rp)) lp.le)
+    apply ForcingJet.congr (op i) (singleton_subset_iff.mpr hx) (paid.increase add)
     intro y _
     simp only [H,measured_blank,ContinuousLinearMap.zero_apply,sub_zero]
     apply congrArg (gain * ·)
@@ -255,6 +260,70 @@ theorem selected_appended_motion (A : BufferedScalarAtlas L n M) (body : L → S
   intro y _
   simp only [H,measured_blank,ContinuousLinearMap.zero_apply,Finset.sum_const_zero,mul_zero,zero_sub,Pi.neg_apply,neg_neg] <;> rfl
 
+#print axioms selected_appended_motion_sheets
+
+/-- Uniform sheet count specialization with exactly the same points. -/
+theorem selected_appended_motion (A : BufferedScalarAtlas L n M) (body : L → Set M)
+    (closed : ∀ i, IsClosed (body i)) (inside : ∀ i, body i ⊆ (A.chart i).source)
+    (m stage r cap : ℕ) (budget rate rawCost maskCost cloud : ℝ)
+    (hr : 0 < rate) (rp : 0 ≤ rawCost) (mp : 0 ≤ maskCost) (cp : 0 ≤ cloud) :
+    ∃ price ≥ (0:ℝ), ∀ (base : MixedPhysicalSite Key L n M), base.atlas = A →
+    ∀ (step d w : Pos), (step:ℝ) ≤ d → (d:ℝ) ≤ w → (w:ℝ) ≤ 1 →
+    ∀ {I : Type*} [Fintype I] (owner : I → L) (center : I → X)
+      (mask : I → M → ℝ) (O : I → Set X) (loss : ℝ),
+    let δ : Pos := ⟨base.δ, Real.rpow_pos_of_pos base.positive _⟩
+    let e := fun i => base.chart (owner i)
+    let b := EuclideanSpace.basisFun (Fin n) ℝ
+    let K := fun i => tsupport (mask i)
+    let h := base.amplitude
+    let height := blockExponent stage
+    let gain := (h^height)^(-3:ℝ) * h^(-(height/32))
+    let tail := (r:ℝ)*cloud*maskCost*h^(1/8:ℝ)
+    (δ:ℝ) ≤ d → 0 ≤ loss → loss ≤ 1/40 →
+    (∀ p : M, (Finset.univ.filter (fun i : I =>
+      p ∈ tsupport (materialPhysicalBump (e i) (center i) w))).card ≤ cap) →
+    (∀ i, K i = tsupport (materialPhysicalBump (e i) (center i) w)) →
+    (∀ i, K i ⊆ body (owner i)) → (∀ i, IsOpen (O i)) →
+    ∀ {angle : I → Type*} [∀ i, MeasurableSpace (angle i)] {law : ∀ i, Measure (angle i)}
+      {count : I → ℕ} (atoms : ∀ i, Fin (count i) → OriginalAngularAtoms (law i))
+      (Z : ∀ i, Fin (count i) → angle i → FixedGaussianMaterial base)
+      (window : I → Set X) (cw : ∀ i, IsCompact (window i))
+      (idx : ∀ i, Fin (count i) ≃ Fin r × ↥(physicalLatticeSites (window i) (cw i) step))
+      (rad : ℝ) (intensity : ∀ i, Fin (count i) → angle i → ℝ)
+      (raw : ∀ i t, Fin (atoms i t).count → Fin n → Fin n → X → ℝ),
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let z₀ := fun i t => physicalLatticeSite (step:ℝ) (idx i t).2.val
+    let part := fun i => materialChartPart (e i) (mask i)
+    let α := fun i t => freshRadialCenter (part i) (z₀ i t) rad
+    let total := fun i t k => (atoms i t).weight k * (jac * intensity i t ((atoms i t).point k))
+    let mass := fun i t k => (atoms i t).weight k *
+      (jac * ((part i (z₀ i t))^2 * intensity i t ((atoms i t).point k)))
+    let V := fun i t => (atoms i t).positions
+      (selectedSitePrimary Z (fun _ _ => jac) α intensity i t)
+    let bill := fun i t θ => gain * intensity i t θ
+    let prim := fun i t => selectedSitePrimary Z (fun _ _ => jac) α bill i t
+    let sample := fun a y u v => ∑ i, ∑ t, (atoms i t).diagonal (prim i t) (base.chart a) y u v
+    (∀ i t θ, 0 ≤ intensity i t θ) →
+    (∀ i t θ, (Z i t θ).chart = e i) →
+    (∀ i t θ, (Z i t θ).body ⊆ Metric.closedBall (z₀ i t) rad) →
+    (∀ i, ForcingJet (guardDepth n stage (m+3)) w univ univ (part i) budget) →
+    (∀ i t, (∑ k, |total i t k|) ≤ jac*(h^(-loss)*cloud)) →
+    (∀ i p, p ∈ K i → e i p ∈ O i ∧ ∀ a l,
+      ForcingJet (m+3) w (O i) {e i p} (fun y => ∑ t, ∑ k, gain*
+        ((V i t).chartMean (e i) k y (b a) (b l)-mass i t k*raw i t k a l y)) tail ∧
+      ∀ t k, ForcingJet (m+3) d (O i) {e i p} (raw i t k a l)
+        (rawCost*Real.exp (-rate*‖primaryOffset (z₀ i t) d (e i p)‖^2))) →
+    ∀ a z, z ∈ base.obs a → ∀ u v,
+      ForcingJet (m+3) δ (base.chart a).target {z} (fun y => sample a y u v)
+        (price*gain*h^(-loss)*‖u‖*‖v‖) := by
+  obtain ⟨price,pos,applyPrice⟩ := selected_appended_motion_sheets A body closed inside
+    m stage r cap budget rate rawCost maskCost cloud hr rp mp cp
+  refine ⟨price,pos,?_⟩
+  intro base eqA step d w fine small hw I _ owner center mask O loss δ e b K h height gain tail
+    ds lp₀ ls overlap same bodyK op angle _ law count atoms Z window cw idx
+  exact applyPrice base eqA step d w fine small hw owner center mask O loss ds lp₀ ls
+    overlap same bodyK op atoms Z window cw (fun _ => r) (fun _ => le_rfl) idx
+
 #print axioms selected_appended_motion
 
 /-- The guard theorem chooses its coefficient before S₀ is supplied.
@@ -267,7 +336,7 @@ theorem selected_unweighted_cloud {T : Type*} [Fintype T] (weight : T → ℝ)
   intro S₀
   refine ⟨mul_nonneg (Real.rpow_nonneg ap.le _) cp,?_⟩
   dsimp only [S₀]
-  rw [←mul_assoc,←Real.rpow_add ap,neg_add_cancel,Real.rpow_zero,one_mul]
+  rw [←mul_assoc (h^(-(1/40:ℝ))) (h^(1/40:ℝ)) I,←Real.rpow_add ap,neg_add_cancel,Real.rpow_zero,one_mul]
   exact total
 
 /-- Pay the requested share before the site and its sample are chosen.
