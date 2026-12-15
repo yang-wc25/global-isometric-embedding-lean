@@ -77,12 +77,12 @@ private theorem joint_strata_eventually
     rw [equal]
     exact h.le
   have margin := (stable (fun i => v (node (first i))) «near»).1
-  have sign (u:V) (hu:u≠0) : ∃ i,0<inner ℝ (v (node i)) u := by
+  have sign (u:V) (hu:u≠0) : ∃ i,0 < inner ℝ (v (node i)) u := by
     have hn := norm_pos_iff.mpr hu
     have unit : ‖(‖u‖⁻¹:ℝ) • u‖=1 := by
       simp [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hn),hn.ne']
     obtain ⟨i,hi⟩ := margin _ unit
-    have pos : 0<inner ℝ ((‖u‖⁻¹:ℝ) • u) (v (node (first i))) := hr.trans_le hi
+    have pos : 0 < inner ℝ ((‖u‖⁻¹:ℝ) • u) (v (node (first i))) := hr.trans_le hi
     rw [real_inner_smul_left,real_inner_comm] at pos
     exact ⟨first i,(mul_pos_iff_of_pos_left (inv_pos.mpr hn)).mp pos⟩
   refine ⟨positiveMomentRule μ φ (hn.trans_le enough) node sign,rfl,?_⟩
@@ -143,6 +143,7 @@ private theorem joint_open_pos {k : ℕ} (arity : Fin k → ℕ) :
   have mass := (op.inter isOpen_interior).measure_pos (Measure.pi law) intersects
   have push := congrArg (fun ν : Measure V => ν W) (compactMaterialHaar_spec K (Measure.pi law) compact).2
   rw [Measure.map_apply measurable_subtype_coe op.measurableSet,Measure.restrict_apply op.measurableSet] at push
+  change compactMaterialHaar K (Measure.pi law) (Subtype.val ⁻¹' W) ≠ 0
   rw [push]
   exact (mass.trans_le (measure_mono (fun _ h => ⟨h.1,interior_subset h.2⟩))).ne'
 
@@ -217,7 +218,7 @@ private theorem joint_eventually {k : ℕ} (arity : Fin k→ℕ) (degree : ℕ) 
   · exact (ENNReal.ofReal_le_ofReal (small j (Finset.mem_univ _))).trans_eq (ENNReal.ofReal_toReal (measure_ne_top _ _))
   · intro node member
     obtain ⟨R,eqn,rank⟩ := read node member
-    refine ⟨⟨R,rank,?_,ENNReal.toReal_pos nz (measure_ne_top μ _)⟩,eqn⟩
+    refine ⟨⟨R,by rw [eqn]; exact rank,?_,ENNReal.toReal_pos nz (measure_ne_top μ _)⟩,eqn⟩
     intro p deg
     calc
       (∑i,(μ.real univ*R.weight i)*MvPolynomial.eval (coords (R.node i)) p) =
@@ -345,7 +346,9 @@ theorem mixed_moment_windows (countCap arityCap degree : ℕ) :
   let r : ℝ≥0 := ⟨R/2,(half_pos pos).le⟩
   have rr : (r:ℝ≥0∞)+(r:ℝ≥0∞) = ENNReal.ofReal R := by
     rw [← ENNReal.coe_add, ← ENNReal.ofReal_coe_nnreal]
-    simp only [NNReal.coe_add, r, NNReal.coe_mk, add_halves]
+    rw [NNReal.coe_add]
+    change ENNReal.ofReal (R/2+R/2) = ENNReal.ofReal R
+    rw [add_halves]
   refine ⟨slots,hslots,r,show (0:ℝ) < R/2 from half_pos pos,v,vp,?_⟩
   intro k hk arity ha
   obtain ⟨⟨U,good,take⟩,price⟩ := work k hk arity ha
