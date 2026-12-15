@@ -120,10 +120,126 @@ theorem registered_feedback_on_book
   · exact quarticComponentSolve_retain_field three le_rfl base.positive.le width (km 1) (ke 1) rfl
   · exact quarticComponentSolve_retain_field four le_rfl base.positive.le width (km 2) (ke 2) rfl
 
+variable {Test : Type*} [Fintype Test]
+
+/-- Enlarging the menu increases the count and velocity coefficients.
+Neither exponent depends on the tag or the cofinal reserve. -/
+theorem registered_tag_coefficients
+    (ag:BufferedScalarAtlas L n M) (geo:MixedPriceGeometry ag) (r:ℕ)
+    (loss:SamplingLosses Test) {tag price:SamplingPrices Test} (pays:tag.CoveredBy price) :
+    let a := sampledSeed ag geo r loss tag
+    let b := sampledSeed ag geo r loss price
+    a.primaryCount.coefficient ≤ b.primaryCount.coefficient ∧
+    a.primaryCount.loss = b.primaryCount.loss ∧
+    a.primary.coefficient ≤ b.primary.coefficient ∧ a.primary.loss = b.primary.loss := by
+  intro a b
+  let g := quarticFeedbackOrder (samplingGrade r) (nativeGridFeedbackDepth n r)
+  let chart := returnedVelocityAtlasBudget ag geo.window geo.closed geo.inside
+    (samplingGrade r) (nativeGridFeedbackDepth n r)
+  have tags := Nat.mul_le_mul pays.multiplicity pays.nodes
+  have count : a.primaryCount.coefficient ≤ b.primaryCount.coefficient := by
+    change ((tag.multiplicity*tag.nodes:ℕ):ℝ≥0)*(2*2+5)^n ≤
+      ((price.multiplicity*price.nodes:ℕ):ℝ≥0)*(2*2+5)^n
+    exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr tags) bot_le
+  refine ⟨count,rfl,?_,rfl⟩
+  let atom := fun p:SamplingPrices Test ↦
+    p.mass*p.intensity*p.shape*(1+(2:ℝ≥0)^g*p.frequency)
+  have mass := mul_le_mul pays.mass pays.intensity bot_le bot_le
+  have profile := mul_le_mul mass pays.shape bot_le bot_le
+  have phase : 1+(2:ℝ≥0)^g*tag.frequency ≤ 1+(2:ℝ≥0)^g*price.frequency :=
+    add_le_add le_rfl (mul_le_mul_of_nonneg_left pays.frequency bot_le)
+  have coefficient : atom tag ≤ atom price := mul_le_mul profile phase bot_le bot_le
+  change a.primaryCount.coefficient*(chart*atom tag) ≤ b.primaryCount.coefficient*(chart*atom price)
+  exact mul_le_mul count (mul_le_mul_of_nonneg_left coefficient bot_le) bot_le bot_le
+
+/-- Keep the original carrier table and fees, changing only their upper bound. -/
+theorem registered_window_on_book
+    (site:MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (W:Weight) (i:L) (N:ℕ) (width:Pos)
+    {a b:ForcingSeedRate} (coeff:a.coefficient ≤ b.coefficient) (same:a.loss=b.loss)
+    (τ:ℝ) (z:X) (seen:site.observedVelocityWindow W i N width a τ 0 z) :
+    site.observedVelocityWindow W i N width b τ 0 z := by
+  obtain ⟨O,fees,openO,hit,target,table,paid⟩ := seen
+  refine ⟨O,fees,openO,hit,target,table,paid.nonneg,paid.bound.trans ?_⟩
+  unfold ForcingSeedRate.value
+  rw [same]
+  have amount : (a.coefficient:ℝ) ≤ b.coefficient := coeff
+  exact mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right amount (Real.rpow_nonneg site.positive.le _))
+    (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
+
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+  (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+  (basis : Module.Basis J ℝ V)
+
+section Prepaid
+
+variable (ag:BufferedScalarAtlas L n M) (geo:MixedPriceGeometry ag)
+  (collar:MaterialPhaseCollar ag geo.window) (book:SpatialGridPriceBook) (r:ℕ)
+  (packet:Fin 3 → ℝ≥0) (owner:Fin 2 → ℝ≥0) (gap:Fin 3 → {t:ℝ // 0<t})
+
+local notation "samplingₘ" => samplingAt (q:=q) j dual basis ag geo book r
+local notation "fundedₘ" => fundedCap (q:=q) j dual basis ag geo collar book r
+local notation "commonₘ" => commonMaterialGridCap (κ:=ℕ ⊕ ℕ) (q:=q) j dual basis
+  (book.inverse r) (book.kernel r) (book.seed r) ag geo r (samplingGrade r)
+local notation "chartₘ" => returnedVelocityAtlasBudget ag geo.window geo.closed geo.inside
+  (samplingGrade r) (nativeGridFeedbackDepth n r)
+local notation:max "packetₘ" i:arg => registeredPacketCap L n (book.seed r).primaryCount (packet i) (gap i)
+local notation:max "ownerₘ" i:arg => registeredHarmonicCap L n (book.seed r).primaryCount
+  ((chartₘ)*owner i) (samplingₘ).η
+
+/-- The common cap, physical reserve, half allowance, three velocity
+limits and two owner gates are intersected before any reached state. -/
+def registeredReceiverCap : ℝ :=
+  min (fundedₘ) (min (commonₘ) (min (fixedSourceThreshold 1 (samplingₘ).η (1/2))
+    (min (min (packetₘ 0) (min (packetₘ 1) (packetₘ 2))) (min (ownerₘ 0) (ownerₘ 1)))))
+
+theorem registered_receiver_cap_spec :
+    let cap := registeredReceiverCap (q:=q) j dual basis ag geo collar book r packet owner gap
+    0 < cap ∧ ∀ h:ℝ, 0<h → h≤cap →
+      h ≤ fundedₘ ∧ h ≤ commonₘ ∧ h^(samplingₘ).η ≤ 1/2 ∧
+      (∀ k:Fin 3,h ≤ packetₘ k) ∧ ∀ i:Fin 2,h ≤ ownerₘ i := by
+  intro cap
+  have fixed := fixedSourceThreshold_spec (zero_le_one : (0:ℝ) ≤ 1)
+    (samplingₘ).eta_pos (show (0:ℝ)<1/2 by norm_num)
+  have packetPos (k:Fin 3) : 0<packetₘ k := registered_packet_cap_pos L n _ _ _
+  have ownerPos (k:Fin 2) : 0<ownerₘ k := registered_harmonic_cap_pos L n _ _ (samplingₘ).eta_pos
+  constructor
+  · exact lt_min (fundedCap_pos (q:=q) j dual basis ag geo collar book r)
+      (lt_min (commonMaterialGridCap_spec (κ:=ℕ ⊕ ℕ) (q:=q) j dual basis
+        (book.inverse r) (book.kernel r) (book.seed r) ag geo r (samplingGrade r)).1
+        (lt_min fixed.1 (lt_min (lt_min (packetPos 0) (lt_min (packetPos 1) (packetPos 2)))
+          (lt_min (ownerPos 0) (ownerPos 1)))))
+  intro h positive bound
+  dsimp only [cap,registeredReceiverCap] at bound
+  obtain ⟨funded,common,small,pack,own⟩ :
+      h ≤ fundedₘ ∧ h ≤ commonₘ ∧ h ≤ fixedSourceThreshold 1 (samplingₘ).η (1/2) ∧
+      h ≤ min (packetₘ 0) (min (packetₘ 1) (packetₘ 2)) ∧ h ≤ min (ownerₘ 0) (ownerₘ 1) :=
+    ⟨(le_min_iff.mp bound).1,(le_min_iff.mp (le_min_iff.mp bound).2).1,
+      (le_min_iff.mp (le_min_iff.mp (le_min_iff.mp bound).2).2).1,
+      le_min_iff.mp (le_min_iff.mp (le_min_iff.mp (le_min_iff.mp bound).2).2).2⟩
+  refine ⟨funded,common,?_,?_,?_⟩
+  · simpa only [one_mul,pow_one,mul_one] using
+      fixed.2.2 h 1 positive small zero_lt_one le_rfl 1 le_rfl 1 zero_le_one le_rfl
+  · intro k
+    fin_cases k
+    · exact (le_min_iff.mp pack).1
+    · exact (le_min_iff.mp (le_min_iff.mp pack).2).1
+    · exact (le_min_iff.mp (le_min_iff.mp pack).2).2
+  · intro k
+    fin_cases k
+    · exact (le_min_iff.mp own).1
+    · exact (le_min_iff.mp own).2
+
+end Prepaid
+
 #print axioms registeredMenuMove
 #print axioms registeredMenuError
 #print axioms registeredTaggedReceiver
 #print axioms registered_feedback_on_book
+#print axioms registered_tag_coefficients
+#print axioms registered_window_on_book
+#print axioms registeredReceiverCap
+#print axioms registered_receiver_cap_spec
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
