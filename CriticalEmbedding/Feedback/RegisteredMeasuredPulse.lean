@@ -265,7 +265,7 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
   let K (anchor:Idx):=Metric.closedBall ((ec anchor) anchor.1) (rooms.radius anchor.1/8)
   let Ω (anchor:Idx):=Metric.ball ((ec anchor) anchor.1) (rooms.radius anchor.1/4)
   have nested (anchor:Idx):K anchor⊆Ω anchor:=
-    Metric.closedBall_subset_ball (by dsimp only [K,Ω]; linarith only [rooms.positive anchor.1])
+    Metric.closedBall_subset_ball (by linarith only [rooms.positive anchor.1])
   have target (anchor:Idx):Ω anchor⊆(ec anchor).target:=by
     intro x hx
     have inside:=rooms.supported anchor.1 x (Metric.ball_subset_closedBall
@@ -296,7 +296,8 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
     (upperSiteLabel (p:=bCount+1) (d:=siteColorBound (oldDegree n))) j.castSucc
   have boundCut (j : Fin bCount) (x : M) : |fraction j x|≤1 := by
     have h := donorFraction_range χ ranged upperSiteLabel j.castSucc x
-    simpa only [abs_of_nonneg h.1] using h.2
+    rw [abs_of_nonneg (show 0 ≤ fraction j x from h.1)]
+    exact h.2
   refine ⟨metric,mpos,half,allowance,L,α,roomCap,hL,hα,hRoom,room₁,early,earlyPos,?_⟩
   intro bl G radius positive within
   have current : (bl.block 0).grade ≤ G :=
@@ -319,12 +320,12 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
   obtain ⟨cutMax,hcutMax,_,cutPaid⟩ := rooms.cutoff_price G fraction
     (fun j => donorFraction_smooth χ regular upperSiteLabel j.castSucc) boundCut
   let costs:=fun k:↥rooms.centers=>fundedShapePrices (fees (rooms.chart k.1)) (hist (rooms.chart k.1))
-    shapeOrder bCount qFrame upper lower hl ⟨column,hcol.le⟩ ⟨bill,hbill⟩ ⟨axisPrice,haxis⟩ 2
+    shapeOrder bCount qFrame upper lower hl ⟨column,hcol.le⟩ ⟨bill,hbill⟩ ⟨axisPrice,haxis.le⟩ 2
   obtain ⟨tiny,htiny,modelFee,hmodelFee,shape⟩:=summer held (le_max_left _ _) costs
   obtain ⟨reader,threshold,readerPos,thresholdPos,columnFit,t₀,posT,aMax,posA,_,_,spend⟩:=
     finite_two_column_schedule (n:=n) (d:=criticalDim n) (p:=criticalDim n) (q:=qFrame)
       (Reg:=Register n) (Lab:=regLabel) (Donor:=Fin bCount) (Copy:=Fin 2)
-      costs axisPrice tiny modelFee haxis htiny hmodelFee
+      costs axisPrice tiny modelFee haxis.le htiny hmodelFee
   obtain ⟨late,latePos,r₁,hr₁,prefixPaid⟩ := original_prefix_window_before_chart_grade U (recipe held)
     (fun i => ph i.castSucc) (ph (Fin.last bCount)) shapeOrder upper lower initialPrice stages
     hl ((by norm_num : (0:ℝ) ≤ 2).trans hi) hs.le
@@ -361,7 +362,12 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
   let beginMap := criticalF u
   obtain ⟨seeds⟩ := exists_original_polar_seeds «D» raw z m ρ θ ds χ ε held weight weak fields
     u height s h₇ pl.smooth hh pl.immersive pl.door rooms names refSmooth refImm
-  obtain ⟨_,last,lastPos,allCenters⟩ := seeds.original_terminal_width
+  obtain ⟨_,last,lastPos,allCenters⟩ := OriginalPolarSeeds.original_terminal_width
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=χ) (strength:=held) (weight:=weight)
+    (u:=u) (materialHeight:=height) (h₀:=s) (h₇:=h₇) (hu:=pl.smooth) (heightSmooth:=hh)
+    (hi:=pl.immersive) (door:=pl.door) (weak:=weak) (fields:=fields)
+    (names:=names) (rooms:=rooms) (seeds:=seeds)
     (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
     tensor basis₀ refSmooth refImm rawSmooth hd hsf hds solved.2.1 smoothWeight chart charts
     outputPrice ((tol/2)/4) (completePacketOutputBound_pos _ _).le (by positivity)
@@ -491,7 +497,7 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
       (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
       tensor anchor center (starts i center) shapeOrder shapePositive (le_max_left _ _)
-      slope upper lower (div_pos inside.1 base.property) hl ⟨column,hcol.le⟩ ⟨bill,hbill⟩ ⟨axisPrice,haxis⟩
+      slope upper lower (div_pos inside.1 base.property) hl ⟨column,hcol.le⟩ ⟨bill,hbill⟩ ⟨axisPrice,haxis.le⟩
       (hist i) (fees i) (tol/2) tiny modelFee (threshold k) (reader k)
       regular ranged outer layer solved installed.1 preg.1 preg.2 ordinaryRates pulseRate
       physicalRates.2.2.1 physicalRates.2.2.2 (pulse.trans unitBase) actualFees.1
