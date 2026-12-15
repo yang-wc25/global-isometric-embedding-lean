@@ -25,6 +25,7 @@ local notation "Site" => MixedPhysicalSite Key L n M
 local notation "Weight" => MixedPhysicalWeight Key n M
 local notation "Pos" => {s : ℝ // 0 < s}
 
+set_option quotPrecheck false
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 180000
 set_option backward.isDefEq.respectTransparency false
@@ -106,10 +107,10 @@ theorem square_charge {N : ℕ} {ell : Pos} {Ω Z : Set X} {a b : ℝ} {P Q : X 
   constructor
   · refine ForcingJet.congr op inside re ?_
     intro y _
-    simp [squareRead,g,Complex.mul_re,Complex.mul_im] <;> ring
+    simp [squareRead,g,innerSL_apply_apply,Complex.mul_re,Complex.mul_im] <;> ring
   · refine ForcingJet.congr op inside im ?_
     intro y _
-    simp [squareRead,g,Complex.mul_re,Complex.mul_im] <;> ring
+    simp [squareRead,g,innerSL_apply_apply,Complex.mul_re,Complex.mul_im] <;> ring
 
 /-- Native, full fourth input against two moving rows. Both signs are
 covered. No mixed or zero slot and no alias is discarded. -/
@@ -146,9 +147,9 @@ local notation "UnitWidth" => (⟨1,one_pos⟩ : Pos)
 /-- Differentiate the native d² envelope: exactly one power of the
 spatial scale d is lost, not the whole wavelength. -/
 private theorem slow_derivative {N : ℕ} {d : Pos} {Ω Z : Set X} {a C : ℝ} {P : X → Y}
-    (op : IsOpen Ω) (p : ForcingJet (N+1) d Ω Z P (|a|*((d:ℝ)^2*C))) :
-    ForcingJet N d Ω Z (fderiv ℝ P) ((d:ℝ)*(|a|*C)) := by
-  have nonneg : 0 ≤ (d:ℝ)*(|a|*C) := by
+    (op : IsOpen Ω) (p : ForcingJet (N+1) d Ω Z P (|a| *((d:ℝ)^2*C))) :
+    ForcingJet N d Ω Z (fderiv ℝ P) ((d:ℝ)*(|a| *C)) := by
+  have nonneg : 0 ≤ (d:ℝ)*(|a| *C) := by
     apply le_of_mul_le_mul_left _ d.property
     rw [mul_zero]
     exact p.budget.2.1.trans_eq (by ring)
@@ -179,7 +180,7 @@ theorem gaussian_transverse_price {W : QuarticWeight n M} (i : Fin W.count)
       (fun y ↦ GaussianPrimary.envelope y • b y) C)
     (V : X → X) {c : ℝ} (tangent : ∀ x ∈ U, ξ (V x) = 0) (price : ForcingJet N d U Z V c) :
     pairPaid N d U Z (fun y ↦ realVelocityCoefficients tab e y (V y) (some i))
-      ((2:ℝ)^N*((d:ℝ)*(|ρ|*C))*c) := by
+      ((2:ℝ)^N*((d:ℝ)*(|ρ| *C))*c) := by
   let m : FRow := Finsupp.single key 1
   let P := GaussianPrimary.positionAmplitude a center d
   let S := GaussianPrimary.positionAmplitude b center d
@@ -253,7 +254,7 @@ theorem primary_transverse_price {S F : Type*} {q : ℕ}
     let k : Key := .inl slot.val
     let W := «D».withFoldedSource j site U U U 0 mask
     let pair := fun y ↦ j.symm (symmetricSquareProduct X (V y) (V' y))
-    let fee := (2:ℝ)^N*((d:ℝ)*(|ρ|*C))
+    let fee := (2:ℝ)^N*((d:ℝ)*(|ρ| *C))
     let price := (2:ℝ)^N*μ*((2:ℝ)^N*(fee*c)*(fee*c'))/2
     e ∈ maximalAtlas IM ∞ M → Ω ⊆ e.target →
     site.wavelength o k = (d:ℝ)^2 →
@@ -274,7 +275,7 @@ theorem primary_transverse_price {S F : Type*} {q : ℕ}
   have h := square_charge op inside (g V vt vp) (g V' vt' vp')
   have realJet := ForcingJet.scale op inside (1/2:ℝ) (ForcingJet.product op inside mprice h.1)
   have imagJet := ForcingJet.scale op inside (1/2:ℝ) (ForcingJet.product op inside mprice h.2)
-  have cost : |(1/2:ℝ)|*((2:ℝ)^N*μ*((2:ℝ)^N*(fee*c)*(fee*c'))) = price := by
+  have cost : |(1/2:ℝ)| *((2:ℝ)^N*μ*((2:ℝ)^N*(fee*c)*(fee*c'))) = price := by
     rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2)]
     dsimp [price]; ring
   have exactHalf (y) (hy : y ∈ Ω) :
