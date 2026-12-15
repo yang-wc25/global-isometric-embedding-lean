@@ -37,12 +37,13 @@ and coincident spatial points may not identify two different letters. -/
 abbrev selectedSiteLayout :=
   Σ p : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms p.1 p.2).count
 
-variable {base : Site} (Z : ∀ i, Fin (points i) → angle i → FixedGaussianMaterial base)
+variable {base : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
+variable (Z : ∀ i : I₁, Fin (points i) → angle i → FixedGaussianMaterial (show MixedPhysicalSite (ℕ ⊕ ℕ) L n M from base))
     (jac α : ∀ i, Fin (points i) → ℝ) (intensity : ∀ i, Fin (points i) → angle i → ℝ)
 
 /-- The true field before the positive atomic rule is applied. -/
-abbrev selectedSitePrimary (i : I₁) (p : Fin (points i)) :=
-  (FixedGaussianMaterial.family (freshRadialPhysical (Z i p) (α i p))).reweight
+abbrev selectedSitePrimary (i : I₁) (p : Fin (points i)) : GlobalSamplingPrimary (angle i) n M :=
+  (FixedGaussianMaterial.family (freshRadialPhysical (site := base) (Θ := angle i) (Z i p) (α i p))).reweight
     (fun θ ↦ jac i p * ((α i p)^2 * intensity i p θ))
 
 /-- The seven fields of the original single-register constructor in its
@@ -57,11 +58,11 @@ def selectedSiteRegister (d : ℝ) : Weight :=
     fun a ↦ (row (σ a)).realSmooth (σ a).2.2,fun _ ↦ d^2⟩,sampledPrimaryLabel⟩
 
 def selectedSiteMaterial (a : Fin (Fintype.card (selectedSiteLayout atoms))) :
-    FixedGaussianMaterial base :=
+    FixedGaussianMaterial (show MixedPhysicalSite (ℕ ⊕ ℕ) L n M from base) :=
   let j := (Fintype.equivFin (selectedSiteLayout atoms)).symm a
   let i := j.1.1
   let p := j.1.2
-  freshRadialPhysical (Z i p) (α i p) ((atoms i p).point j.2.2)
+  freshRadialPhysical (site := base) (Θ := angle i) (Z i p) (α i p) ((atoms i p).point j.2.2)
 
 def selectedSitePhases (other : Key → M → ℝ) : Key → M → ℝ
   | .inl a => if ha : a < Fintype.card (selectedSiteLayout atoms)
@@ -82,9 +83,9 @@ theorem selected_slot_positions (slot : Fin (U₀).weight.count) :
     let i := j.1.1
     let p := j.1.2
     let Q := atoms i p
-    let V := freshRadialSelected (freshRadialPhysical (Z i p) (α i p))
+    let V := freshRadialSelected (freshRadialPhysical (site := base) (Θ := angle i) (Z i p) (α i p))
       (jac i p) (α i p) (intensity i p) Q.point Q.weight
-    (U₀).label slot = Finsupp.single (.inl slot.val) 1 ∧
+    (U₀).label slot = Finsupp.single (.inl slot.val : Key) 1 ∧
     (U₀).weight.realField slot = V.realPosition j.2.2 ∧
     (U₀).weight.imagField slot = V.imagPosition j.2.2 := by
   exact ⟨rfl,rfl,rfl⟩
@@ -135,7 +136,7 @@ theorem selected_slot_joint (hj : ∀ i p, 0 ≤ jac i p) (hi : ∀ i p θ, 0 �
     [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (slot : Fin (U₀).weight.count) («D» : MixedIntegerWord Key L S F n q)
-    (dbl : «D».label = Finsupp.single (.inl slot.val) 2)
+    (dbl : «D».label = Finsupp.single (.inl slot.val : Key) 2)
     (owner : «D».source = (selectedSiteMaterial atoms Z α slot).source)
     (mask : X → ℝ) (inside : tsupport mask ⊆ ((L₀).chart «D».source).target)
     (z : X) (s : S) :
@@ -146,7 +147,7 @@ theorem selected_slot_joint (hj : ∀ i p, 0 ≤ jac i p) (hi : ∀ i p θ, 0 �
     let a := node.2.2
     let θ := Q.point a
     let T := Z i p θ
-    let V := freshRadialSelected (freshRadialPhysical (Z i p) (α i p))
+    let V := freshRadialSelected (freshRadialPhysical (site := base) (Θ := angle i) (Z i p) (α i p))
       (jac i p) (α i p) (intensity i p) Q.point Q.weight
     let mass := Q.weight a * (jac i p * ((α i p)^2 * intensity i p θ))
     let e := (L₀).chart «D».source
@@ -166,5 +167,39 @@ theorem selected_slot_joint (hj : ∀ i p, 0 ≤ jac i p) (hi : ∀ i p θ, 0 �
     (hj i p) (hi i p) (fun a ↦ (Q.positive a).le) j L₀ U₀ (fun _ ↦ rfl) slot «D» dbl mask
     inside z s pos.2.1 pos.2.2 chart
 #print axioms selected_slot_joint
+/-- Supply the exact four inputs of selected_history_rectangles for the
+corresponding slot; the row's own installed width is the charged width.
+In particular no comparison between χ(x) and α(c) takes place here. -/
+theorem selected_slot_interface (slot : Fin (U₀).weight.count) (o : L)
+    (owner : o = (selectedSiteMaterial atoms Z α slot).source)
+    (shared : d = ((selectedSiteMaterial atoms Z α slot).width:ℝ)) :
+    let node := (Fintype.equivFin (selectedSiteLayout atoms)).symm slot
+    let i := node.1.1
+    let p := node.1.2
+    let Q := atoms i p
+    let a := node.2.2
+    let T := Z i p (Q.point a)
+    let key : Key := .inl slot.val
+    let V := freshRadialSelected (freshRadialPhysical (site := base) (Θ := angle i) (Z i p) (α i p))
+      (jac i p) (α i p) (intensity i p) Q.point Q.weight
+    let mass := Q.weight a * (jac i p * ((α i p)^2 * intensity i p (Q.point a)))
+    (L₀).chart o = T.chart ∧
+    (U₀).weight.realField slot = V.realPosition a ∧
+    (U₀).weight.imagField slot = V.imagPosition a ∧
+    (mass ≠ 0 → (L₀).wavelength o key = (T.width:ℝ)^2 ∧
+      EqOn ((L₀).phase o key) (GaussianPrimary.phase T.frequency T.center) T.body) := by
+  intro node i p Q a T key V mass
+  have pos := selected_slot_positions atoms Z jac α intensity d slot
+  have addr := selected_slot_owner atoms Z jac α intensity d other later slot
+  have same : o = T.source := owner.trans addr.1
+  have width : d = (T.width:ℝ) := shared.trans (congrArg Subtype.val addr.2.2.1)
+  refine ⟨?_,pos.2.1,pos.2.2,?_⟩
+  · change base.chart o = base.chart T.source
+    rw [same]
+  · intro paid
+    rw [owner]
+    exact ⟨addr.2.2.2.2.1.trans (congrArg (fun u : ℝ ↦ u^2) width),addr.2.2.2.2.2 paid⟩
+#print axioms selected_slot_interface
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
