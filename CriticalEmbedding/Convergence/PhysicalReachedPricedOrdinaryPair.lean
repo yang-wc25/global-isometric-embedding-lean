@@ -61,6 +61,34 @@ def preclosedPrice (N : ℕ) (d : Pos) (β : Fin 2 → StrongDual ℝ X)
 
 variable {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 
+private abbrev ordinaryPaidDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] ordinaryPaidDualSeminorm
+
+private abbrev ordinaryPaidFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev ordinaryPaidFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] ordinaryPaidFormNorm ordinaryPaidFormSeminorm
+
+private abbrev ordinaryPaidFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] ordinaryPaidFormSpace
+
+private abbrev ordinaryPaidReadNorm (W V : Type*) [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] : Norm (ChartForm W →L[ℝ] StrongDual ℝ V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm W) (F := StrongDual ℝ V)
+
+attribute [local instance 2450] ordinaryPaidReadNorm
+
 def preclosedStressPrice (N : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X) (cG G₀ : ℝ)
     (b w : Pos) (L : ℝ) : ℝ :=
     let R := (2:ℝ)^N*G₀*slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
