@@ -1,4 +1,4 @@
-name: Lean 4.35 Native Build Worker (queue 592, acceptance 217)
+name: Lean 4.35 Native Build Worker (queue 778, acceptance 217)
 
 on:
   issues:
@@ -39,7 +39,7 @@ jobs:
       (github.event_name == 'issues' && github.event.issue.number == 217 &&
        github.event.sender.id == github.event.repository.owner.id &&
        contains(github.event.issue.body, '/lean-final ')) ||
-      (github.event_name == 'issue_comment' && github.event.issue.number == 592 &&
+      (github.event_name == 'issue_comment' && github.event.issue.number == 778 &&
        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
        !contains(github.event.comment.body, 'Native Build Receipt') &&
        (contains(github.event.comment.body, '/gh-build') ||
