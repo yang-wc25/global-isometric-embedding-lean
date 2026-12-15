@@ -104,7 +104,7 @@ private theorem radialGram_price {m : ℕ} {ell : Pos} {O : Set X} {x : X}
     (op : IsOpen O) (hit : x ∈ O) {C : ℝ} {R : Bool → X → Y} {u v : X}
     (jets : ∀ im : Bool, ∀ w : X,
       ForcingJet m ell O {x} (fun z ↦ fderiv ℝ (R im) z w) (C*‖w‖)) :
-    ForcingJet m ell O {x} (radialGram R u v) (2^m*C^2*‖u‖*‖v‖) := by
+    ForcingJet m ell O {x} (radialGram R u v) (2^m*C^2*‖u‖ * ‖v‖) := by
   have inside : {x} ⊆ O := singleton_subset_iff.mpr hit
   let dot : Y →L[ℝ] Y →L[ℝ] ℝ := innerSL ℝ
   have short : ‖dot‖ ≤ 1 := by
@@ -134,7 +134,7 @@ private theorem selected_gate_transfer {stage : ℕ} (par : PhysicalFeedbackPara
       ForcingJet m ell O {x} (fun z ↦ fderiv ℝ (B im) z h) (C*Real.exp (-γ*‖y‖^2)*‖h‖)) →
     ((3*ρ)*‖y‖ < 1 → radialGram R u v =ᶠ[𝓝 x] radialGram B u v) →
     ForcingJet m w O {x} (fun z ↦ gain*(mass*radialGram R u v z-mass*radialGram B u v z))
-      (|mass|*K*C^2*‖u‖*‖v‖*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2)) := by
+      (|mass| *K*C^2*‖u‖ * ‖v‖*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2)) := by
   obtain ⟨K,kp,absorb⟩ := selected_thermal_tail par m pos
   refine ⟨2^(m+1)*K,by positivity,?_⟩
   intro a ap small e d ρ gain w ell h₁ he O op x hx y u v C mass R B left right germ
@@ -144,7 +144,7 @@ private theorem selected_gate_transfer {stage : ℕ} (par : PhysicalFeedbackPara
   have delta := ForcingJet.sub op inside rg bg
   have raw := ForcingJet.scale op inside gain (ForcingJet.scale op inside mass delta)
   let f := fun z ↦ gain*(mass*radialGram R u v z-mass*radialGram B u v z)
-  let price := |mass|*(2^(m+1)*K)*C^2*‖u‖*‖v‖*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2)
+  let price := |mass| *(2^(m+1)*K)*C^2*‖u‖ * ‖v‖*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2)
   have trueJet := ForcingJet.congr (g:=f) op inside raw (by
     intro z _
     change gain*(mass*radialGram R u v z-mass*radialGram B u v z) =
@@ -176,10 +176,10 @@ private theorem selected_gate_transfer {stage : ℕ} (par : PhysicalFeedbackPara
         (pow_le_one₀ w.property.le h₁)).trans
         (pow_le_pow_of_le_one ell.property.le upper hi)) (norm_nonneg _)
     _ ≤ _ := trueJet.budget.2.2 i hi x rfl
-    _ = (|mass|*2^(m+1)*C^2*‖u‖*‖v‖) * (gain*(Real.exp (-γ*‖y‖^2))^2) := by
+    _ = (|mass| *2^(m+1)*C^2*‖u‖ * ‖v‖) * (gain*(Real.exp (-γ*‖y‖^2))^2) := by
       rw [abs_of_pos gp,pow_succ (2:ℝ) m]
       ring
-    _ ≤ (|mass|*2^(m+1)*C^2*‖u‖*‖v‖) *
+    _ ≤ (|mass| *2^(m+1)*C^2*‖u‖ * ‖v‖) *
         ((d^2)^m * (K*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2))) :=
       mul_le_mul_of_nonneg_left (absorb ap small y (not_lt.mp core)) (by positivity)
     _ = _ := by rw [he]; dsimp only [price]; ring
@@ -241,14 +241,16 @@ theorem selected_native_gram (Z : Θ → FixedGaussianMaterial base)
     nativeChart_mem_maximalAtlas (base.atlas.smoothChart T.source) (base.center _) base.scale
   have r (w : X) : weightChartVelocity T.chart (A.realPosition (pick i)) z w =
       fderiv ℝ (R false) z w := by
-    rw [←fderiv_chart_repr_apply (A.realPosition (pick i)) T.chart he hz
-      ((A.realSmooth (pick i)).contMDiffAt.mdifferentiableAt (by simp)),←re]
-    exact congrArg (fun b : X →L[ℝ] Y ↦ b w) ((T.real_spec.2.2 z hz).fderiv_eq (𝕜:=ℝ))
+    rw [←re]
+    exact (fderiv_chart_repr_apply (A.realPosition (pick i)) T.chart he hz
+      ((A.realSmooth (pick i)).contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+      (congrArg (fun b : X →L[ℝ] Y ↦ b w) ((T.real_spec.2.2 z hz).fderiv_eq (𝕜:=ℝ)))
   have b (w : X) : weightChartVelocity T.chart (A.imagPosition (pick i)) z w =
       fderiv ℝ (R true) z w := by
-    rw [←fderiv_chart_repr_apply (A.imagPosition (pick i)) T.chart he hz
-      ((A.imagSmooth (pick i)).contMDiffAt.mdifferentiableAt (by simp)),←im]
-    exact congrArg (fun B : X →L[ℝ] Y ↦ B w) ((T.imag_spec.2.2 z hz).fderiv_eq (𝕜:=ℝ))
+    rw [←im]
+    exact (fderiv_chart_repr_apply (A.imagPosition (pick i)) T.chart he hz
+      ((A.imagSmooth (pick i)).contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+      (congrArg (fun b : X →L[ℝ] Y ↦ b w) ((T.imag_spec.2.2 z hz).fderiv_eq (𝕜:=ℝ)))
   rw [show V.chartMean T.chart i z = mass • A.chartMean T.chart (pick i) z from
     freshRadialPhysical_chart Z α intensity pick weight hj hi hw T.chart i z]
   change mass * ((1/2:ℝ) *
@@ -295,7 +297,7 @@ theorem selected_history_tail {stage : ℕ} (par : PhysicalFeedbackParameters n 
     (∀ t ∈ ({3*ρ,0} : Set ℝ), ∀ im : Bool, ∀ h : X,
       ForcingJet m ell O {x} (fun z ↦ fderiv ℝ (R t im) z h) (C*Real.exp (-γ*‖y‖^2)*‖h‖)) →
     ForcingJet m w O {x} (fun z ↦ gain * (V.chartMean T.chart i z u v - mass*radialGram (R 0) u v z))
-      (|mass|*K*C^2*‖u‖*‖v‖*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2)) := by
+      (|mass| *K*C^2*‖u‖ * ‖v‖*a^(1/8+1/40:ℝ)*Real.exp (-γ*‖y‖^2)) := by
   obtain ⟨K,kp,raw⟩ := selected_gate_transfer par m pos
   refine ⟨K,kp,?_⟩
   intro k S M L Θ J _ _ _ _ _ _ _ _ site Z jac α intensity pick weight hj hi hw
