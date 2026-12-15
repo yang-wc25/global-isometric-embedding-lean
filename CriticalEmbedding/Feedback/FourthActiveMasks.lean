@@ -99,8 +99,9 @@ private theorem sum_on_active_labels (a : «ι») (z : X) (hz : z ∈ (L).obs a)
     have c : (charged.card:ℝ) ≤ ((integerPrimaryWords palette 4).card:ℝ) := by
       exact_mod_cast Finset.card_le_card paid
     apply c.trans
-    simpa only [Nat.cast_ofNat] using
-      integerWords_count_of_overlap palette 4 site.positive site.small pos cover.loss.2 bound
+    have full := integerWords_count_of_overlap palette 4 site.positive site.small pos cover.loss.2 bound
+    simp only [Nat.cast_ofNat] at full
+    exact full
   obtain ⟨paidLoss,beta⟩ := paid_quartic_active_count (q:=q) j β basis site phase wave r m rawRates rawCost U cover loss
   have seed : 0 ≤ (rates 2).seedLoss := mul_nonneg ((book).1 2).loss.2 (add_nonneg (P).beta_pos.le (P).eta_pos.le)
   have exp : coarse/64 ≤ -(4*(cover.loss:ℝ)) + (coarse/40-6*(P).β) := by
@@ -198,8 +199,12 @@ theorem MaterialGridReturn.active_at_full_order
       (∑ _ ∈ charged, price*A₀) ≤
         (1+2*(rawCost.primaryCount.coefficient:ℝ))^4 * B₀ * site.amplitude^(coarse/64)*A₀ := by
   intro B C w A₀ rate ob K₀ k χ rows cell live B₀ price
-  have f : 0 ≤ foldedOperator j L (order 2) :=
-    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice site.atlas (order 2)).2)
+  have f : 0 ≤ foldedOperator j L (order 2) := by
+    letI : NormedAddCommGroup (E n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+    letI : NormedAddCommGroup (ChartForm (E n)) := ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedSpace ℝ (ChartForm (E n)) := inferInstance
+    exact mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice site.atlas (order 2)).2)
       (norm_nonneg (integerFeedbackStressRead j))
   have pos : 0 < B₀ := add_pos_of_pos_of_nonneg one_pos (mul_nonneg f rate.coefficient.2)
   have paid : 0 < price := mul_pos pos (Real.rpow_pos_of_pos site.positive _)
