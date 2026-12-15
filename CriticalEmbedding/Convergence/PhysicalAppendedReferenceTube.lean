@@ -144,7 +144,9 @@ theorem mixed_reference_threshold (n stage : ℕ) (K : ℝ) (hk : 0 ≤ K)
       _ = d/Real.sqrt (h^par.β) := by
         have rz : 0 < Real.sqrt (h^par.β) := Real.sqrt_pos.mpr bot
         field_simp
-      _ ≤ Real.sqrt (h^e)/h^par.β := div_le_div₀ lower (Real.sqrt_nonneg _) bot square
+      _ ≤ Real.sqrt (h^e)/h^par.β := 
+        (div_le_div_of_nonneg_right lower (Real.sqrt_nonneg _)).trans
+          (div_le_div_of_nonneg_left (Real.sqrt_nonneg _) bot square)
       _ = t := diff
       _ ≤ _ := le_mul_of_one_le_left tp.le (le_add_of_nonneg_left (by positivity))
   have total : lip*d+cut ≤ span*t := by
@@ -245,7 +247,7 @@ theorem mixed_registered_contact (atlas : BufferedScalarAtlas L n M)
     calc
       _ = ((piv*row)*wb)*(offset/wb) := by
         unfold motion
-        field_simp
+        rw [mul_assoc (piv*row) wb, mul_div_cancel₀ _ (show wb ≠ 0 from wp.ne'), mul_assoc]
       _ ≤ _ := mul_le_mul_of_nonneg_right rate (div_nonneg value wp.le)
   have total : motion+‖ξ-ζ‖ ≤ ρ^2*h^par.η := by
     refine (add_le_add mfee shift).trans ?_
