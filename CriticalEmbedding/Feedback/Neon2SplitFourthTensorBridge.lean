@@ -56,6 +56,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option synthInstance.maxHeartbeats 220000
 set_option synthInstance.maxSize 4096
+set_option linter.unusedSectionVars false
 
 open Set Function Metric Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
 open scoped BigOperators Classical ContDiff Topology NNReal
@@ -131,7 +132,9 @@ private theorem chartTensorField_neg {n : ℕ} {M : Type*} [TopologicalSpace M]
     (e : OpenPartialHomeomorph M (CriticalEmbedding.E n))
     (T : TensorSection (I := 𝓘(ℝ, CriticalEmbedding.E n)) (M := M)) :
     chartTensorField e (-T) = -chartTensorField e T := by
-  rw [← neg_one_smul ℝ T, chartTensorField_smul, neg_one_smul]
+  funext z
+  ext v w
+  rfl
 
 end PureHelpers
 
@@ -341,7 +344,11 @@ private theorem splitHarmonic_book_upgrade
     rfl
   have hle : (cnt.times rate).loss ≤ max (cost.mean t).loss many.loss := by
     rw [hprod]
-    exact (add_le_add_left (add_le_add_left hgrowth src.loss) _).trans hloss
+    calc
+      (pricesₛ cost).primaryCount.loss + (src.loss + growth)
+        ≤ (pricesₛ cost).primaryCount.loss + (src.loss + ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0)) := by
+          gcongr
+      _ ≤ max (cost.mean t).loss many.loss := hloss
   refine ⟨hbook.1, hbook.2.1, hbook.2.2.2 hle, ?_, initial, ?_⟩
   · fin_cases t <;>
       simpa only [raised, historyFineReturnBook, Fin.isValue, ↓reduceIte, Fin.zero_eta,
@@ -389,7 +396,7 @@ and ANY book `K` (in particular `last`), with zero legacy `MixedStageInput` depe
 private theorem fourth_zero_tensor_raw_fine_jet_of_windows
     (K : NativeGridSeedCosts) (U V Z : MixedPhysicalWeight Reg n M)
     (width : site.exponent = blockExponent r + 2 * (parₛ K).β)
-    (a : «ι») (z : X) (hz : z ∈ site.obs a)
+    (a : «ι») (z : X) (_hz : z ∈ site.obs a)
     (velU : (live).observedVelocityWindow U a order₂
       ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * (parₛ K).β)),
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -754,34 +761,38 @@ private theorem split_stages_velocity_windows_on_last
       (cost.mean 0).plus ((ForcingSeedRate.fixed ((pricesₛ cost).chart 0)).times
         (((splitHarmonicCount site.atlas winₛ r m₀ cost).times
           (splitHarmonicRate (q := q) j β basis site.atlas winₛ r m₀ rawRates cost 0 fixed₀ growth₀)).plus
-          (mixedActiveSeedRate 2 (pricesₛ cost).primaryCount (ForcingSeedRate.fixed cutsₛ)
-            (((bookₛ cost).1 0).positiveRate.times
+          (mixedActiveSeedRate ((0 : Fin 2).val + 2) (pricesₛ cost).primaryCount (ForcingSeedRate.fixed cutsₛ)
+            (((bookₛ cost).1 (0 : Fin 2).castSucc).positiveRate.times
               (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M)
-                j β basis (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ
-                ((pricesₛ cost).det 0)).2)))) :=
+                j β basis (ratesₛ (0 : Fin 2).castSucc) (quarticFeedbackBase m₀ depthₛ (0 : Fin 2).castSucc) depthₛ
+                ((pricesₛ cost).det (0 : Fin 2).castSucc)).2)))) :=
     (hup₁.2.1 1 (by decide)).trans hup₀.2.2.1
   have hbook2 : (bookₛ last).2 2 =
       (middle.mean 1).plus ((ForcingSeedRate.fixed ((pricesₛ middle).chart 1)).times
         (((splitHarmonicCount site.atlas winₛ r m₀ middle).times
           (splitHarmonicRate (q := q) j β basis site.atlas winₛ r m₀ rawRates middle 1 fixed₁ growth₁)).plus
-          (mixedActiveSeedRate 3 (pricesₛ middle).primaryCount (ForcingSeedRate.fixed cutsₛ)
-            (((bookₛ middle).1 1).positiveRate.times
+          (mixedActiveSeedRate ((1 : Fin 2).val + 2) (pricesₛ middle).primaryCount (ForcingSeedRate.fixed cutsₛ)
+            (((bookₛ middle).1 (1 : Fin 2).castSucc).positiveRate.times
               (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M)
-                j β basis (ratesₛ 1) (quarticFeedbackBase m₀ depthₛ 1) depthₛ
-                ((pricesₛ middle).det 1)).2)))) :=
+                j β basis (ratesₛ (1 : Fin 2).castSucc) (quarticFeedbackBase m₀ depthₛ (1 : Fin 2).castSucc) depthₛ
+                ((pricesₛ middle).det (1 : Fin 2).castSucc)).2)))) :=
     hup₁.2.2.1
+  have hmeshCost : meshFine = ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * (parₛ cost).β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ :=
+    Subtype.ext (by rw [hparLast])
+  have hmeshMid : meshFine = ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * (parₛ middle).β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ :=
+    Subtype.ext (by rw [hparLastMid])
   refine ⟨hparLast, hwidthLast, ?_, ?_, ?_⟩
   · intro a z hz
-    rw [hbook0]
-    simpa only [meshFine, hparLast] using velU a z hz
+    rw [hbook0, hmeshCost, hparLast]
+    exact velU a z hz
   · intro a z hz
-    rw [hbook1]
-    dsimp only [splitHarmonicCount, splitHarmonicRate]
-    simpa only [meshFine, hparLast] using hread₀ 2 (by decide) a z hz
+    rw [hbook1, hmeshCost, hparLast]
+    exact hread₀ 2 (by decide) a z hz
   · intro a z hz
-    rw [hbook2]
-    dsimp only [splitHarmonicCount, splitHarmonicRate]
-    simpa only [meshFine, hparLastMid] using hread₁ 2 (by decide) a z hz
+    rw [hbook2, hmeshMid, hparLastMid]
+    exact hread₁ 2 (by decide) a z hz
 
 /-- **Split-stage normalized fourth-order zero-frequency tensor at `meshFine` with unit jet cost `≤ 1`**,
 directly from real `RegisteredSplitStage` outputs `A₀` (on `cost`) and `A₁` (on `middle`)
@@ -848,13 +859,19 @@ theorem split_fourth_zero_tensor_forcingJet_at_fine
   obtain ⟨O, op, hit, target, jet⟩ :=
     fourth_zero_tensor_forcingJet_at_fine_of_windows (q := q) j β basis site phase wave r m₀ rawRates
       last U A₀.output A₁.output hwidthLast a z hz (hU a z hz) (hV a z hz) (hZ a z hz)
-  have hunit : ((splitHarmonicFourthGramRate (q := q) j β basis site.atlas winₛ r m₀ rawRates
-      cost fixed₀ growth₀ fixed₁ growth₁).coefficient : ℝ) * site.amplitude ^ (e / 64) ≤ 1 := by
+  have hrate : quarticGramSeedRate order₂ ((bookₛ last).2 0) ((bookₛ last).2 1) ((bookₛ last).2 2) 2 =
+      splitHarmonicFourthGramRate (q := q) j β basis site.atlas winₛ r m₀ rawRates
+        cost fixed₀ growth₀ fixed₁ growth₁ := rfl
+  have hunit : ((quarticGramSeedRate order₂ ((bookₛ last).2 0) ((bookₛ last).2 1) ((bookₛ last).2 2) 2).coefficient : ℝ) *
+      site.amplitude ^ (e / 64) ≤ 1 := by
+    rw [hrate]
     have hs := installedSpatialGramLimit_spec r _ 1 one_pos site.positive hcap
     simpa only [min_self] using hs
-  refine ⟨O, op, hit, target, ?_⟩
-  have jet' := jet.increase hunit
-  simpa only [meshFine, hpar] using jet'
+  have hmesh : meshFine = ⟨Real.sqrt (site.amplitude ^ (e + 2 * (parₛ last).β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ :=
+    Subtype.ext (by rw [hpar])
+  rw [hmesh]
+  exact ⟨O, op, hit, target, jet.increase hunit⟩
 
 /-- **Split-stage normalized fourth-order zero-frequency tensor at `coarse = √(h ^ blockExponent r)`
 with unit jet cost `≤ 1`**, directly from real `RegisteredSplitStage` outputs `A₀` and `A₁`
@@ -921,8 +938,12 @@ theorem split_fourth_zero_tensor_forcingJet_at_coarse
   obtain ⟨O, op, hit, target, jet⟩ :=
     fourth_zero_tensor_forcingJet_at_coarse_of_windows (q := q) j β basis site phase wave r m₀ rawRates
       last U A₀.output A₁.output hwidthLast a z hz (hU a z hz) (hV a z hz) (hZ a z hz)
-  have hunit : ((splitHarmonicFourthGramRate (q := q) j β basis site.atlas winₛ r m₀ rawRates
-      cost fixed₀ growth₀ fixed₁ growth₁).coefficient : ℝ) * site.amplitude ^ (e / 64) ≤ 1 := by
+  have hrate : quarticGramSeedRate order₂ ((bookₛ last).2 0) ((bookₛ last).2 1) ((bookₛ last).2 2) 2 =
+      splitHarmonicFourthGramRate (q := q) j β basis site.atlas winₛ r m₀ rawRates
+        cost fixed₀ growth₀ fixed₁ growth₁ := rfl
+  have hunit : ((quarticGramSeedRate order₂ ((bookₛ last).2 0) ((bookₛ last).2 1) ((bookₛ last).2 2) 2).coefficient : ℝ) *
+      site.amplitude ^ (e / 64) ≤ 1 := by
+    rw [hrate]
     have hs := installedSpatialGramLimit_spec r _ 1 one_pos site.positive hcap
     simpa only [min_self] using hs
   exact ⟨O, op, hit, target, jet.increase hunit⟩
@@ -1092,7 +1113,7 @@ theorem AgreesAt.splitFourthAt {a b : SpatialGridPriceBook} {r : ℕ}
     (agree : a.AgreesAt b r) (fixed₀ growth₀ fixed₁ growth₁ : ℝ≥0) :
     splitFourthAt (q := q) j β basis ag geometry a r fixed₀ growth₀ fixed₁ growth₁ =
       splitFourthAt (q := q) j β basis ag geometry b r fixed₀ growth₀ fixed₁ growth₁ := by
-  unfold splitFourthAt
+  unfold Neon2SplitFourthTensor.splitFourthAt
   rw [agree.2.2.1, agree.2.2.2.2]
 
 /-- Strengthened `SamplingEntry` that simultaneously guarantees all original `SpatialSamplingTariff`
@@ -1172,10 +1193,18 @@ theorem exists_prepaid_split_sampling_prefix
     · intro h hp hle
       exact hbounds₀ h hp (hle.trans (hcap₁.trans (min_le_left _ _)))
     · intro h hp hle
+      have hsame : splitFourthAt (q := q) j β basis ag geometry plan₁ r
+            (fixed₀ r) (growth₀ r) (fixed₁ r) (growth₁ r) =
+          splitFourthAt (q := q) j β basis ag geometry plan₀ r
+            (fixed₀ r) (growth₀ r) (fixed₁ r) (growth₁ r) := rfl
       have hspec := installedSpatialGramLimit_spec r
         (splitFourthAt (q := q) j β basis ag geometry plan₀ r
           (fixed₀ r) (growth₀ r) (fixed₁ r) (growth₁ r)) 1 one_pos hp
         (hle.trans (hcap₁.trans (min_le_right _ _)))
+      change ((splitFourthAt (q := q) j β basis ag geometry plan₁ r
+        (fixed₀ r) (growth₀ r) (fixed₁ r) (growth₁ r)).coefficient : ℝ) *
+        h ^ (blockExponent r / 64) ≤ 1
+      rw [hsame]
       simpa only [min_self] using hspec
   refine ⟨supply, ?_⟩
   intro bad every
