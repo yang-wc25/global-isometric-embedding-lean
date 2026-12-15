@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49510203582",
+  "timestamp_utc": "2026-12-15T09:47:12Z",
+  "commit_sha": "9c04ed938e8b0ec11b84ee962fac4bea8156cee2",
+  "worker_session": "gh-actions-49510203582",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonDisplacedQuadraticTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_prepaid_quadratic_physical_grid",
+    "CriticalEmbedding.Convergence.quadratic_solve_of_standard_grid_sources",
+    "CriticalEmbedding.Convergence.quadratic_solve_of_standard_grid_history",
+    "CriticalEmbedding.Convergence.observedVelocityWindow_shiftMean",
+    "CriticalEmbedding.Convergence.observedVelocityWindow_shiftMean_of_point_jets",
+    "CriticalEmbedding.Convergence.observedVelocityWindow_shiftMean_of_native",
+    "CriticalEmbedding.Convergence.observedVelocityWindow_displaced",
+    "CriticalEmbedding.Convergence.observedVelocityWindow_displaced_of_point_jets",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.shiftMean",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.displaced",
+    "CriticalEmbedding.Convergence.forcing_shiftMean_eq_of_mixed",
+    "CriticalEmbedding.Convergence.foldedIntegerSource_shiftMean_eq_of_mixed",
+    "CriticalEmbedding.Convergence.selectedReturnWordSet_shiftMean_mixed_orbit",
+    "CriticalEmbedding.Convergence.selectedReturnWordSet_shiftMean_all_pure_iff",
+    "CriticalEmbedding.Convergence.MixedPrimaryCover.label_ne_zero",
+    "CriticalEmbedding.Convergence.formalMean_shiftMean_eq",
+    "CriticalEmbedding.Convergence.formalMean_shiftMean_eq_of_cover",
+    "CriticalEmbedding.Convergence.formalMean_displaced_eq",
+    "CriticalEmbedding.Convergence.MeanShiftTensorData.of_zero_summands",
+    "CriticalEmbedding.Convergence.MeanShiftTensorData.add",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.shiftMean",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.shiftMean_of_split_budget",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.displaced"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonDisplacedQuadraticTransport.lean": {
+      "bytes": 111138,
+      "git_blob_sha": "462be5a23c2d322e050e80ad5fe9815b51291ec2"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 83.15,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonDisplacedQuadraticTransport",
+      "exit_code": 0,
+      "duration_sec": 74.13,
+      "output_bytes": 2196099
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.45,
+      "output_bytes": 70942
+    }
+  ]
+}
