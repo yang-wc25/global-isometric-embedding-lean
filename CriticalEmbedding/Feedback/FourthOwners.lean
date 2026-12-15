@@ -112,7 +112,7 @@ theorem full_mesh (n : ℕ) (e : ℝ) (positive : 0 < e) (τ : Pos) :
   calc
     _ = K*(b:ℝ) := by unfold K materialGridRadius; ring
     _ ≤ K*Real.sqrt (h^e) := mul_le_mul_of_nonneg_left fit kp.le
-    _ = K*h^gap*Real.sqrt (h^(e-e/256)) := by rw [split,mul_assoc]
+    _ = K*h^gap*Real.sqrt (h^(e-e/256)) := by rw [split]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right buy (Real.sqrt_nonneg _)
 
 /-- The chart transition is Lipschitz on the entire compact overlap,
@@ -195,10 +195,11 @@ theorem native_diameter (a : BufferedScalarAtlas «ι» n M) :
     (mul_le_mul_of_nonneg_right le dist_nonneg)) (inv_nonneg.mpr s.2.le)
 
 section Live
-variable (L : Site) {collar : PrefixChartCollars L.atlas m} {opens : A → Set M}
+variable (L : MixedPhysicalSite κ «ι» n M)
+variable {collar : PrefixChartCollars L.atlas m} {opens : A → Set M}
   {rooms : FundedPolarChartCover L.atlas collar opens} (p : FourthOwners rooms)
 
-def site : Site := {
+def site : MixedPhysicalSite κ «ι» n M := {
   L with
     atlas := p.atlas
     window := fun i ↦ tsupport (p.part i)
