@@ -57,6 +57,10 @@ local notation "Pnt" => CriticalEmbedding.E n
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Output" => CriticalEmbedding.E qFrame
 
+private theorem registered_speed_norm {V : Type*} [NormedAddCommGroup V]
+    (f : V) (d : ℝ) (speed : dist 0 f < d) : ‖f‖ < d := by
+  rwa [dist_zero_left] at speed
+
 /-- The guard controlling the movement of the physical operator is
 purchased before the block book or the installed graph.  The only
 closeness estimate here is on the unsmoothed, actual installed sheet.
@@ -163,8 +167,10 @@ theorem registered_affine_chart_from_installed_jet
     have estimate := move c s small w.μ hμ unit F state.position installed.1 state.smooth
       elliptic.relative (check.trans within) (blocks.block stage).grade β width.1 width.2.2 demand
       i room openRoom seen baseJets (terminalCarrierFrame w frame) strength paidColumns y marked reg
-    dsimp only [field,moved,f₁,Fbar,pair,native]
-    rw [nativeEq]
+    have pairEq : pair = smoothedCorrectionPair (blocks.block stage).grade ((s:ℝ)*β)
+        ag.part ag.chart ag.cutoff state.position demand := nativeEq
+    dsimp only [field,moved,f₁,Fbar]
+    rw [pairEq]
     exact estimate
   have reached : dist (field y,fderiv ℝ field y) (old,fast) < δ/2 := by
     refine (dist_triangle (physicalShapeJetAt field y) (physicalShapeJetAt baseline y)
@@ -175,8 +181,8 @@ theorem registered_affine_chart_from_installed_jet
     · intro zero
       have speed := (max_lt_iff.mp (show
         max (dist (field y) old) (dist (fderiv ℝ field y) fast) < δ/2 from reached)).2
-      rw [zero,dist_zero_left] at speed
-      exact (not_lt_of_ge reserve) speed
+      rw [zero] at speed
+      exact (not_lt_of_ge reserve) (registered_speed_norm fast _ speed)
     · exact already
   exact entrance observer b η w frame blocks.block c s small g F stage order state low α guard source
     balls a member y marked visible dim one image cut middle old fast bound₀ bound₁ rank reached.le
