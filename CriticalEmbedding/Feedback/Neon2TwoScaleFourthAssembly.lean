@@ -49,6 +49,7 @@ this module proves and connects all five algebraic, Fourier, exponent, and assem
 
 noncomputable section
 set_option quotPrecheck false
+set_option linter.unusedSectionVars false
 
 open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology NNReal RealInnerProductSpace
@@ -105,7 +106,7 @@ theorem quarticPacketComponent_smul (e : OpenPartialHomeomorph M X) (a d : X)
 def smulSymTensor (c : ℝ) (T : SymTensor) : SymTensor :=
   ⟨c • T.val, fun x ↦ ⟨fun u v ↦ by
     change c * T.val x u v = c * T.val x v u
-    rw [(T.symm x).symm u v]⟩⟩
+    rw [(T.property x).eq u v]⟩⟩
 
 /-- Add means and concatenate oscillatory modes of two `QuarticWeight`s using `finSumFinEquiv`. -/
 def appendQuarticWeight (W₁ W₂ : QuarticWeight n M) : QuarticWeight n M where
@@ -153,6 +154,7 @@ theorem scaleQuarticWeight_field (W : QuarticWeight n M) (c : ℝ) :
   funext x
   simp only [QuarticWeight.field, scaleQuarticWeight, Pi.add_apply, Pi.smul_apply,
     Finset.sum_apply, Finset.smul_sum, smul_add]
+  rfl
 
 /-- Scale a smooth `QuarticMeanField` by a real scalar `c`. -/
 def scaleMeanField (P : QuarticMeanField n M) (c : ℝ) : QuarticMeanField n M where
@@ -208,7 +210,7 @@ private theorem linearStrain_add_apply (σ : ℝ) (F P Q : M → Y)
       inner ℝ (actualVelocity (I := IM) Q (e.symm y) (inverseChartTangent e y a))
         (actualVelocity (I := IM) F (e.symm y) (inverseChartTangent e y d)))
   rw [hvel]
-  simp only [ContinuousLinearMap.add_apply, inner_add_left, inner_add_right]
+  simp only [add_apply, inner_add_left, inner_add_right]
   ring
 
 private theorem linearStrain_smul_apply (σ c : ℝ) (F P : M → Y)
@@ -228,7 +230,7 @@ private theorem linearStrain_smul_apply (σ c : ℝ) (F P : M → Y)
       inner ℝ (actualVelocity (I := IM) P (e.symm y) (inverseChartTangent e y a))
         (actualVelocity (I := IM) F (e.symm y) (inverseChartTangent e y d))))
   rw [hvel]
-  simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
+  simp only [smul_apply, real_inner_smul_left, real_inner_smul_right]
   ring
 
 private theorem quartic_path_deriv_const_smul (F P : M → Y) (hF : ContMDiff IM IY ∞ F)
@@ -260,7 +262,7 @@ private theorem quartic_path_deriv_const_smul (F P : M → Y) (hF : ContMDiff IM
       inner ℝ (actualVelocity (I := IM) P (e.symm y) (inverseChartTangent e y a))
         (actualVelocity (I := IM) F (e.symm y) (inverseChartTangent e y d)))
   rw [hvel]
-  simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
+  simp only [smul_apply, real_inner_smul_left, real_inner_smul_right]
   ring
 
 private theorem nativePacketBound_add_local
@@ -541,7 +543,8 @@ def quarticWeightSlot_scale
       δ ^ k * (|c| * ‖iteratedFDerivWithin ℝ k _ s.window z‖)
           = |c| * (δ ^ k * ‖iteratedFDerivWithin ℝ k _ s.window z‖) := by ring
       _ ≤ |c| * s.transportFee j := mul_le_mul_of_nonneg_left (s.transportBound j) (abs_nonneg c)
-  · rw [← Finset.mul_sum, ← mul_add]
+  · dsimp only [scaleQuarticWeight]
+    rw [← Finset.mul_sum, ← mul_add]
     calc
       |c| * (s.meanFee + ∑ j, s.transportFee j)
           ≤ |c| * (P * (‖a‖ * ‖d‖)) := mul_le_mul_of_nonneg_left s.total (abs_nonneg c)
@@ -579,7 +582,7 @@ theorem metricCrossTerm_add_right (A B C : M → Y)
     (inner ℝ (actualVelocity (I := IM) A x u) (actualVelocity (I := IM) C x v) +
       inner ℝ (actualVelocity (I := IM) C x u) (actualVelocity (I := IM) A x v))
   rw [hvel]
-  simp only [ContinuousLinearMap.add_apply, inner_add_left, inner_add_right]
+  simp only [add_apply, inner_add_left, inner_add_right]
   ring
 
 theorem inducedMetric_add_eq (A B : M → Y)
@@ -598,7 +601,7 @@ theorem inducedMetric_add_eq (A B : M → Y)
         inner ℝ (actualVelocity (I := IM) B x u) (actualVelocity (I := IM) A x v)) +
       inner ℝ (actualVelocity (I := IM) B x u) (actualVelocity (I := IM) B x v)
   rw [hvel]
-  simp only [ContinuousLinearMap.add_apply, inner_add_left, inner_add_right]
+  simp only [add_apply, inner_add_left, inner_add_right]
   ring
 
 /-- Exact Stage-2 (`quarticThirdForcing`) decomposition for `W₁ = Y + P`. -/
@@ -608,7 +611,8 @@ theorem quarticThirdForcing_append_right (A B P : QuarticWeight n M) :
   unfold quarticThirdForcing
   rw [appendQuarticWeight_field B P,
     metricCrossTerm_add_right A.field B.field P.field
-      (weight_field_smooth B) (weight_field_smooth P), neg_add]
+      (weight_field_smooth B) (weight_field_smooth P)]
+  abel
 
 /-- Combine Stage-2 solves `Z` (for `-2 G(dX, dY)`) and `R` (for `-2 G(dX, dP)`)
 into `appendQuarticWeight Z R` solving `quarticThirdForcing X (appendQuarticWeight Y P)`. -/
@@ -708,20 +712,20 @@ private theorem physicalGramCoefficients_eq_slot_sum {G : Type*} [AddCommGroup G
   simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
     Sum.elim_inl, Sum.elim_inr]
   have h1 : ∀ i : Option (Fin A.count), ∀ j : Option (Fin A.count),
-      gramSlotTerm (ka.slotLabel i) (ka.slotLabel j) (realVelocityCoefficients pa e z u i) 0 = 0 :=
-    fun i j ↦ gramSlotTerm_zero_right _ _ _
+      gramSlotTerm (n := n) (ka.slotLabel i) (ka.slotLabel j) (realVelocityCoefficients pa e z u i) (0 : Y × Y) = 0 :=
+    fun i j ↦ gramSlotTerm_zero_right (n := n) _ _ _
   have h2 : ∀ i : Option (Fin B.count), ∀ j : Option (Fin A.count),
-      gramSlotTerm (kb.slotLabel i) (ka.slotLabel j) 0 0 = 0 :=
-    fun i j ↦ gramSlotTerm_zero_left _ _ _
+      gramSlotTerm (n := n) (kb.slotLabel i) (ka.slotLabel j) (0 : Y × Y) (0 : Y × Y) = 0 :=
+    fun i j ↦ gramSlotTerm_zero_left (n := n) _ _ _
   have h3 : ∀ i : Option (Fin B.count), ∀ j : Option (Fin B.count),
-      gramSlotTerm (kb.slotLabel i) (kb.slotLabel j) 0 (realVelocityCoefficients pb e z v j) = 0 :=
-    fun i j ↦ gramSlotTerm_zero_left _ _ _
-  change (∑ i, ((∑ j, gramSlotTerm (ka.slotLabel i) (ka.slotLabel j)
-          (realVelocityCoefficients pa e z u i) 0) +
-        (∑ j, gramSlotTerm (ka.slotLabel i) (kb.slotLabel j)
+      gramSlotTerm (n := n) (kb.slotLabel i) (kb.slotLabel j) (0 : Y × Y) (realVelocityCoefficients pb e z v j) = 0 :=
+    fun i j ↦ gramSlotTerm_zero_left (n := n) _ _ _
+  change (∑ i, ((∑ j, gramSlotTerm (n := n) (ka.slotLabel i) (ka.slotLabel j)
+          (realVelocityCoefficients pa e z u i) (0 : Y × Y)) +
+        (∑ j, gramSlotTerm (n := n) (ka.slotLabel i) (kb.slotLabel j)
           (realVelocityCoefficients pa e z u i) (realVelocityCoefficients pb e z v j)))) +
-      (∑ i, ((∑ j, gramSlotTerm (kb.slotLabel i) (ka.slotLabel j) 0 0) +
-        (∑ j, gramSlotTerm (kb.slotLabel i) (kb.slotLabel j) 0
+      (∑ i, ((∑ j, gramSlotTerm (n := n) (kb.slotLabel i) (ka.slotLabel j) (0 : Y × Y) (0 : Y × Y)) +
+        (∑ j, gramSlotTerm (n := n) (kb.slotLabel i) (kb.slotLabel j) (0 : Y × Y)
           (realVelocityCoefficients pb e z v j)))) = _
   simp only [h1, h2, h3, Finset.sum_const_zero, zero_add, add_zero]
 
@@ -827,9 +831,17 @@ private theorem realVelocityCoefficients_scale
     simp only [PiLp.smul_apply, smul_eq_mul, Complex.ofReal_mul]
     ring
   apply Prod.ext <;> ext k
-  · change (weightFourierVelocity _ _ e i z u k).re = c * (weightFourierVelocity _ _ e i z u k).re
+  · change (weightFourierVelocity (scaleMixedWeight W c).weight
+        (WeightCarrierTable.integer (scaleMixedWeight W c).weight (scaleMixedWeight W c).label φ wave).phase
+        e i z u k).re =
+      c * (weightFourierVelocity W.weight
+        (WeightCarrierTable.integer W.weight W.label φ wave).phase e i z u k).re
     rw [hfourier k, Complex.re_ofReal_mul]
-  · change -(weightFourierVelocity _ _ e i z u k).im = c * -(weightFourierVelocity _ _ e i z u k).im
+  · change -(weightFourierVelocity (scaleMixedWeight W c).weight
+        (WeightCarrierTable.integer (scaleMixedWeight W c).weight (scaleMixedWeight W c).label φ wave).phase
+        e i z u k).im =
+      c * -(weightFourierVelocity W.weight
+        (WeightCarrierTable.integer W.weight W.label φ wave).phase e i z u k).im
     rw [hfourier k, Complex.im_ofReal_mul]
     ring
 
@@ -887,7 +899,14 @@ theorem physicalGramCoefficients_append_right
       change gramSlotTerm _ (Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inr c)))) _ _ = _
       simp only [Equiv.symm_apply_apply, Sum.elim_inr]
       rfl
-  rw [hnone, hmodes, add_assoc]
+  rw [hnone]
+  change _ + (∑ j : Fin (B.weight.count + C.weight.count),
+      gramSlotTerm ((A.carriers φ wave).slotLabel i)
+        (((appendMixedWeight B C).carriers φ wave).slotLabel (some j))
+        (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z u i)
+        (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
+          (appendMixedWeight B C).label φ wave) e z v (some j))) = _
+  rw [hmodes, add_assoc]
 
 /-- **Full Fourier-table left additivity under `appendMixedWeight`** whenever `C.weight.mean = 0`. -/
 theorem physicalGramCoefficients_append_left
@@ -898,7 +917,7 @@ theorem physicalGramCoefficients_append_left
       physicalGramCoefficients (C.carriers φ wave) (A.carriers φ wave) e z u v := by
   rw [physicalGramCoefficients_eq_slot_sum, physicalGramCoefficients_eq_slot_sum,
     physicalGramCoefficients_eq_slot_sum]
-  simp only [Fintype.sum_option]
+  rw [Fintype.sum_option, Fintype.sum_option, Fintype.sum_option]
   have hC0 : realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u none = 0 :=
     realVelocityCoefficients_none_of_mean_zero _ hCmean e z u
   have hC0sum : (∑ j : Option (Fin A.weight.count),
@@ -954,7 +973,15 @@ theorem physicalGramCoefficients_append_left
       change gramSlotTerm (Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inr c)))) _ _ _ = _
       simp only [Equiv.symm_apply_apply, Sum.elim_inr]
       rfl
-  rw [hnone, hmodes, add_assoc]
+  rw [hnone]
+  change _ + (∑ i : Fin (B.weight.count + C.weight.count),
+      ∑ j : Option (Fin A.weight.count),
+        gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel (some i))
+          ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
+            (appendMixedWeight B C).label φ wave) e z u (some i))
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) = _
+  rw [hmodes, add_assoc]
 
 /-- Quadratic scaling of the DC self-Gram `formalTrigMean (physicalGramCoefficients P P)` under `scaleMixedWeight P c`. -/
 theorem formalTrigMean_scale_self
@@ -978,6 +1005,9 @@ theorem formalTrigMean_scale_self
     simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
       Sum.elim_inl, Sum.elim_inr, Prod.fst_zero, Prod.snd_zero, inner_zero_left, inner_zero_right,
       add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
+    apply Finset.sum_congr rfl; intro i _
+    apply Finset.sum_congr rfl; intro j _
+    congr 1 <;> (split_ifs <;> rfl)
   rw [hEq (scaleMixedWeight P c), hEq P, Finset.mul_sum]
   apply Finset.sum_congr rfl; intro i _
   rw [Finset.mul_sum]
@@ -1029,6 +1059,9 @@ theorem physicalGram_zero_dc_of_disjoint_registers
     simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
       Sum.elim_inl, Sum.elim_inr, Prod.fst_zero, Prod.snd_zero, inner_zero_left, inner_zero_right,
       add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
+    apply Finset.sum_congr rfl; intro i _
+    apply Finset.sum_congr rfl; intro j _
+    congr 1 <;> (split_ifs <;> rfl)
     apply Finset.sum_eq_zero; intro p _
     apply Finset.sum_eq_zero; intro q _
     cases q with
@@ -1169,9 +1202,7 @@ theorem cross_twoScale_gram_support_of_nonzero
         | some j =>
           have hne₁ : A.label i - B.label j ≠ m := fun h ↦ hbad (hgood i j m (Or.inl h.symm))
           have hne₂ : A.label i + B.label j ≠ m := fun h ↦ hbad (hgood i j m (Or.inr h.symm))
-          change (Finsupp.single (A.label i - B.label j) _ + Finsupp.single (A.label i + B.label j) _) m = 0 ∧
-            (Finsupp.single (A.label i - B.label j) _ + Finsupp.single (A.label i + B.label j) _) m = 0
-          simp [Finsupp.single_apply, hne₁, hne₂]
+          simp [gramSlotTerm, LiftedWeightCarriers.slotLabel, hne₁, hne₂]
     constructor
     · simp only [Prod.fst_sum, Finsupp.finsetSum_apply]
       exact Finset.sum_eq_zero fun p _ ↦ Finset.sum_eq_zero fun q _ ↦ (hterm p q).1
@@ -1245,9 +1276,7 @@ theorem cross_twoScale_gram_rev_support_of_nonzero
         | some i =>
           have hne₁ : B.label j - A.label i ≠ m := fun h ↦ hbad (hgood j i m (Or.inl h.symm))
           have hne₂ : B.label j + A.label i ≠ m := fun h ↦ hbad (hgood j i m (Or.inr h.symm))
-          change (Finsupp.single (B.label j - A.label i) _ + Finsupp.single (B.label j + A.label i) _) m = 0 ∧
-            (Finsupp.single (B.label j - A.label i) _ + Finsupp.single (B.label j + A.label i) _) m = 0
-          simp [Finsupp.single_apply, hne₁, hne₂]
+          simp [gramSlotTerm, LiftedWeightCarriers.slotLabel, hne₁, hne₂]
     constructor
     · simp only [Prod.fst_sum, Finsupp.finsetSum_apply]
       exact Finset.sum_eq_zero fun q _ ↦ Finset.sum_eq_zero fun p _ ↦ (hterm q p).1
@@ -1302,7 +1331,7 @@ theorem cross_twoScale_forcing_active_support
       (g₁.1 m ≠ 0 ∨ g₁.2 m ≠ 0) ∨ (g₂.1 m ≠ 0 ∨ g₂.2 m ≠ 0) ∨
       (g₁.1 (-m) ≠ 0 ∨ g₁.2 (-m) ≠ 0) ∨ (g₂.1 (-m) ≠ 0 ∨ g₂.2 (-m) ≠ 0) := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, ⟨d1, d2⟩⟩ := hall
     simp only [Prod.fst_neg, Prod.snd_neg, Prod.fst_add, Prod.snd_add,
       Finsupp.neg_apply, Finsupp.add_apply, a1, a2, b1, b2, c1, c2, d1, d2,
@@ -1353,7 +1382,9 @@ theorem cross_response_hasSomeRightLabel
     (hActive : ∀ j : Fin R.weight.count,
       ∃ b y u v, foldedIntegerSource (site.forcing A P Z 1 b u v y) (R.label j) ≠ 0) :
     HasSomeLeftLabel R ∧ HasSomeRightLabel R ∧ ∀ j, 2 ≤ (R.label j).support.card := by
-  have hall (j : Fin R.weight.count) := by
+  have hall (j : Fin R.weight.count) :
+      (∃ k₁, R.label j (Sum.inl k₁) ≠ 0) ∧ (∃ k₂, R.label j (Sum.inr k₂) ≠ 0) ∧
+        2 ≤ (R.label j).support.card := by
     obtain ⟨b, y, u, v, hne⟩ := hActive j
     exact cross_twoScale_forcing_active_support site A P Z hAl hAs hAm hPr hPs hPm b u v y (R.label j) hne
   exact ⟨fun j ↦ (hall j).1, fun j ↦ (hall j).2.1, fun j ↦ (hall j).2.2⟩
@@ -1398,9 +1429,7 @@ theorem left_gram_preserves_left_labels
         have := DFunLike.congr_fun heq (Sum.inr k)
         simp only [Finsupp.add_apply, hslotA p k, hslotB q k, add_zero] at this
         exact hk this.symm
-      change (Finsupp.single _ _ + Finsupp.single _ _) m = 0 ∧
-        (Finsupp.single _ _ + Finsupp.single _ _) m = 0
-      simp [Finsupp.single_apply, hne₁, hne₂]
+      simp [gramSlotTerm, hne₁, hne₂]
     constructor
     · simp only [Prod.fst_sum, Finsupp.finsetSum_apply]
       exact Finset.sum_eq_zero fun p _ ↦ Finset.sum_eq_zero fun q _ ↦ (hterm p q).1
@@ -1456,11 +1485,11 @@ theorem sqrt_twoScaleFineAmplitude_le_delta_pow (r : ℕ) {h β : ℝ}
 theorem mul_twoScaleFineAmplitude_le_one (r : ℕ) {h : ℝ} (hh : 0 < h) (h1 : h ≤ 1) :
     h * twoScaleFineAmplitude r h ≤ 1 := by
   rw [twoScaleFineAmplitude_eq_rpow r hh]
-  conv_lhs => rw [← Real.rpow_one h]
-  rw [← Real.rpow_add hh]
-  apply Real.rpow_le_one hh.le h1
-  have hle := blockExponent_le r
-  linarith
+  calc
+    h * h ^ (-(3 * blockExponent r + blockExponent r / 32))
+        = h ^ (1 : ℝ) * h ^ (-(3 * blockExponent r + blockExponent r / 32)) := by rw [Real.rpow_one]
+    _ = h ^ (1 + -(3 * blockExponent r + blockExponent r / 32)) := (Real.rpow_add hh _ _).symm
+    _ ≤ 1 := Real.rpow_le_one hh.le h1 (by have hle := blockExponent_le r; linarith)
 
 theorem sqrt_mul_sqrt_twoScaleFineAmplitude_le_one (r : ℕ) {h : ℝ} (hh : 0 < h) (h1 : h ≤ 1) :
     Real.sqrt h * Real.sqrt (twoScaleFineAmplitude r h) ≤ 1 := by
@@ -1528,9 +1557,7 @@ def quarticWeightPrices_stage1_of_stage0_scale
     nativePacketBound_const_smul_local e he hz (m + 2) c P₀.meanSmooth p₀.mean,
     fun j ↦ nativePacketBound_const_smul_local e he hz (m + 2) c (P₀.realSmooth j) (p₀.packet j),
     ?_, ?_, ?_⟩
-  · change |Real.sqrt h| ^ 2 * (|c| * p₀.meanPrice + ∑ j, |c| * p₀.packetPrice j) ≤
-      (B_vel * K₀) * (h ^ (((1 : ℝ) + 1) / 2 - 1 / 40) * v ^ (-3 * (1 : ℝ) / 2))
-    rw [hsqrt, hsq, ← Finset.mul_sum, ← mul_add]
+  · simp only [Fin.val_one, Nat.cast_one, hsqrt, hsq, ← Finset.mul_sum, ← mul_add]
     have hsplit : h * (|c| * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) =
         (Real.sqrt h * |c|) * (Real.sqrt h * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) := by
       calc
@@ -1561,8 +1588,7 @@ def quarticWeightPrices_stage1_of_stage0_scale
               (mul_le_mul_of_nonneg_right hexp2 (Real.rpow_nonneg hv.le _))
               (mul_nonneg hBvel hK₀)
   · intro k hk
-    change |Real.sqrt h| ^ 2 * (|c| * p₀.errorPrice k) ≤ (B_err * L₀) * h ^ (2 + 1 / 8 : ℝ)
-    rw [hsqrt, hsq]
+    simp only [Fin.val_one, hsqrt, hsq]
     have hsplit : h * (|c| * p₀.errorPrice k) = (Real.sqrt h * |c|) * (Real.sqrt h * p₀.errorPrice k) := by
       calc
         h * (|c| * p₀.errorPrice k)
@@ -1615,33 +1641,33 @@ def quarticWeightPrices_stage1_of_twoScaleFineAmplitude
 /-- Scale a `NormalMeanChart`'s forcing by `c : ℝ`. Its solved position scales by `c`. -/
 def scaleNormalMeanChart {S₀ : Type*} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀]
     [FiniteDimensional ℝ S₀] {d : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-    (D : NormalMeanChart (n := n) S₀ d F e σ) (c : ℝ) :
+    (M₀ : NormalMeanChart (n := n) S₀ d F e σ) (c : ℝ) :
     NormalMeanChart (n := n) S₀ d F e σ where
-  domain := D.domain
-  openDomain := D.openDomain
-  inside := D.inside
-  support := D.support
-  compact := D.compact
-  buffered := D.buffered
-  stress := D.stress
-  metric := D.metric
-  row := D.row
-  frame := D.frame
-  forcing := fun z ↦ c • D.forcing z
-  metricSmooth := D.metricSmooth
-  rowSmooth := D.rowSmooth
-  frameSmooth := D.frameSmooth
-  forcingSmooth := D.forcingSmooth.const_smul c
-  positive := D.positive
-  onto := D.onto
-  vanishes := fun z hz out ↦ by rw [D.vanishes z hz out, smul_zero]
-  normal := D.normal
-  shape := D.shape
+  domain := M₀.domain
+  openDomain := M₀.openDomain
+  inside := M₀.inside
+  support := M₀.support
+  compact := M₀.compact
+  buffered := M₀.buffered
+  stress := M₀.stress
+  metric := M₀.metric
+  row := M₀.row
+  frame := M₀.frame
+  forcing := fun z ↦ c • M₀.forcing z
+  metricSmooth := M₀.metricSmooth
+  rowSmooth := M₀.rowSmooth
+  frameSmooth := M₀.frameSmooth
+  forcingSmooth := M₀.forcingSmooth.const_smul c
+  positive := M₀.positive
+  onto := M₀.onto
+  vanishes := fun z hz out ↦ by rw [M₀.vanishes z hz out, smul_zero]
+  normal := M₀.normal
+  shape := M₀.shape
 
 theorem scaleNormalMeanChart_position {S₀ : Type*} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀]
     [FiniteDimensional ℝ S₀] {d : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-    (D : NormalMeanChart (n := n) S₀ d F e σ) (c : ℝ) (z : X) :
-    (scaleNormalMeanChart D c).position z = c • D.position z := by
+    (M₀ : NormalMeanChart (n := n) S₀ d F e σ) (c : ℝ) (z : X) :
+    (scaleNormalMeanChart M₀ c).position z = c • M₀.position z := by
   simp only [NormalMeanChart.position, NormalMeanChart.coefficient, scaleNormalMeanChart,
     metricRowCoefficient, ContinuousLinearMap.smul_comp, smul_comm (-1 / 2 : ℝ) c, map_smul]
 
@@ -1651,18 +1677,18 @@ theorem normalMeanReading_scale {F : M → Y} {e : OpenPartialHomeomorph M X} {�
     (h : NormalMeanReading F e σ P O read) (c : ℝ) :
     NormalMeanReading F e σ (scaleMeanField P c) O (fun u v y ↦ c * read u v y) := by
   cases h with
-  | active D inside same ann =>
-    have hread : (fun u v y ↦ c * D.forcing y (D.stress.symm (symmetricSquareProduct X u v))) =
-        (fun u v y ↦ (scaleNormalMeanChart D c).forcing y
-          ((scaleNormalMeanChart D c).stress.symm (symmetricSquareProduct X u v))) := rfl
+  | active M₀ inside same ann =>
+    have hread : (fun u v y ↦ c * M₀.forcing y (M₀.stress.symm (symmetricSquareProduct X u v))) =
+        (fun u v y ↦ (scaleNormalMeanChart M₀ c).forcing y
+          ((scaleNormalMeanChart M₀ c).stress.symm (symmetricSquareProduct X u v))) := rfl
     rw [hread]
-    refine NormalMeanReading.active (scaleNormalMeanChart D c) inside ?_ ?_
+    refine NormalMeanReading.active (scaleNormalMeanChart M₀ c) inside ?_ ?_
     · intro y hy
-      change c • P.field (e.symm y) = (scaleNormalMeanChart D c).position y
+      change c • P.field (e.symm y) = (scaleNormalMeanChart M₀ c).position y
       rw [scaleNormalMeanChart_position, ← same hy]
       rfl
     · intro y hy q hq
-      change c * D.forcing y q = 0
+      change c * M₀.forcing y q = 0
       rw [ann y hy q hq, mul_zero]
   | inactive outside =>
     have hread : (fun u v y : X ↦ c * (0 : ℝ)) = (fun _ _ _ ↦ 0) := by
@@ -1688,6 +1714,7 @@ theorem meanObservationPrice_mono {f : X → Y} {z : X} {m₁ m₂ : ℕ} {δ : 
   unfold meanObservationPrice
   apply max_le_max le_rfl
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
+  clear hm
   induction d with
   | zero => exact le_rfl
   | succ d ih =>
@@ -1989,9 +2016,14 @@ def materialGridMeanData_stage2_of_rescaled_stage0_mean
       congr 1; norm_num
     have hhexp : site.amplitude * (site.amplitude ^ (-loss_A) * site.amplitude ^ (1 - ε_m)) =
         site.amplitude ^ (2 - (ε_m + loss_A)) := by
-      conv_lhs => rw [← Real.rpow_one site.amplitude]
-      rw [← Real.rpow_add site.positive, ← Real.rpow_add site.positive]
-      congr 1; ring
+      calc
+        site.amplitude * (site.amplitude ^ (-loss_A) * site.amplitude ^ (1 - ε_m))
+            = site.amplitude ^ (1 : ℝ) * (site.amplitude ^ (-loss_A) * site.amplitude ^ (1 - ε_m)) := by
+              rw [Real.rpow_one]
+        _ = site.amplitude ^ (1 : ℝ) * site.amplitude ^ (-loss_A + (1 - ε_m)) := by
+              rw [← Real.rpow_add site.positive]
+        _ = site.amplitude ^ (1 + (-loss_A + (1 - ε_m))) := (Real.rpow_add site.positive _ _).symm
+        _ = site.amplitude ^ (2 - (ε_m + loss_A)) := by congr 1; ring
     have hhle : site.amplitude ^ (2 - (ε_m + loss_A)) ≤ site.amplitude ^ (((3 : ℝ) + 1) / 2 - 1 / 40) :=
       Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith)
     calc
@@ -2073,7 +2105,9 @@ def materialGridMeanData_stage2_of_aux_stage0_data
   · intro a z hz k hk u v
     exact mean₀.remaining a z hz k (hk.trans hgrade) u v
   · intro a z hz k hk
-    simpa only [Fin.val_zero, zero_add, hsq] using mean₀.paidError a z hz k (hk.trans hgrade)
+    have hpow : (Real.sqrt site.amplitude) ^ ((0 : Fin 3).succ.val + 1) = site.amplitude := by
+      simpa only [Fin.val_succ, Fin.val_zero] using hsq
+    simpa only [hpow] using mean₀.paidError a z hz k (hk.trans hgrade)
 
 end Stage2MeanClosure
 
@@ -2106,14 +2140,14 @@ private theorem fullIntegerVelocityOperators_scale
     | none =>
       change actualVelocity (I := IM) (0 : M → Y) (e.symm z) =
         c • actualVelocity (I := IM) (0 : M → Y) (e.symm z)
-      rw [actualVelocity_zero, smul_zero]
+      simp only [actualVelocity_zero, smul_zero]
     | some j =>
       exact ambientDerivative_const_rescale (W.weight.imagField j) (hImag j) c (e.symm z)
   unfold fullIntegerVelocityOperators
   dsimp only [scaleMixedWeight]
   rw [hvelR, hvelI]
   constructor <;>
-    (ext u; simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+    (ext u; simp only [WeightCarrierTable.integer, sub_apply, smul_apply,
       ContinuousLinearMap.comp_apply, smul_sub, smul_comm _ c])
 
 /-- **Promote `observedVelocityWindow` from `prior = 0` to `prior = 1` under `scaleMixedWeight P₀ c`.**
@@ -2136,7 +2170,9 @@ theorem observedVelocityWindow_scale_promote
         (L.phase i) (L.wavelength i) (L.chart i) y p).1),
       ForcingJet.congr opO hsubz h2 (fun y _ ↦ (fullIntegerVelocityOperators_scale P₀ hImag c
         (L.phase i) (L.wavelength i) (L.chart i) y p).2)⟩
-  · rw [← Finset.mul_sum, mul_comm |c|]
+  · change (rate₀.times rate_c).Pays L.amplitude L.δ τ 1
+      (∑ p : Option (Fin P₀.weight.count), |c| * fees p)
+    rw [← Finset.mul_sum, mul_comm |c|]
     have hcpays : rate_c.Pays L.amplitude L.δ τ 1 |c| := ⟨abs_nonneg c, hc⟩
     simpa only [zero_add] using hpays.mul L.positive (Real.rpow_pos_of_pos L.positive _) hcpays
 
@@ -2160,9 +2196,8 @@ theorem observedVelocityWindow_append
   let fees : Option (Fin (A.weight.count + B.weight.count)) → ℝ
     | none => feesA none
     | some j => Sum.elim (fun a ↦ feesA (some a)) (fun b ↦ feesB (some b)) (finSumFinEquiv.symm j)
-  have hrestrict {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      {U : Set X} {f : X → V} {C : ℝ} (sub : O ⊆ U) (h : ForcingJet N ell U {z} f C) :
-      ForcingJet N ell O {z} f C :=
+  have hrestrict {U : Set X} {f : X → (X →L[ℝ] Y)} {C : ℝ} (sub : O ⊆ U)
+      (h : ForcingJet N ell U {z} f C) : ForcingJet N ell O {z} f C :=
     ⟨h.smooth.mono sub, h.budget.1.mono sub, h.budget.2.1, h.budget.2.2⟩
   have htab : FullVelocityJetTable
       (WeightCarrierTable.integer (appendMixedWeight A B).weight (appendMixedWeight A B).label
@@ -2318,7 +2353,8 @@ theorem physicalQuarticPacketSolve_of_twoScaleWeights
     (site.chart a) z (B.block r) m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ
     K_tot E_tot hKtot0 hBlockBudget.1 hBlockBudget.2 ?_⟩
   intro i
-  fin_cases i
+  apply Classical.choice
+  fin_cases i <;> refine ⟨?_⟩
   · exact (hX a z hz).some.enlarge site.positive.le hδpos.le hKcaps.1 hEcaps.1
   · have pP : QuarticWeightPrices 1 (0 : TensorSection (I := IM) (M := M)) P_fine
         site.reference (site.chart a) z m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ
