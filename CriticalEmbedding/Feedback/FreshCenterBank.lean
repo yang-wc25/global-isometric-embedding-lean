@@ -12,7 +12,7 @@ open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open GlobalEmbedding.Paper GlobalEmbedding.Offline CriticalEmbedding.NewBatch06
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 3500000
 set_option synthInstance.maxSize 4096
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n m : ℕ}
@@ -22,7 +22,7 @@ local notation "I₀" => Fin n
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 
 section Shifted
-variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
 
 theorem fresh_bank_iterate {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (f : A → E₁) {x : A}
@@ -35,15 +35,17 @@ theorem fresh_bank_iterate {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A
     have eq : fderiv ℝ (iteratedFDeriv ℝ q f) =
         L.toContinuousLinearEquiv.toContinuousLinearMap ∘ iteratedFDeriv ℝ (q+1) f :=
       fderiv_iteratedFDeriv
-    let A := L.toContinuousLinearEquiv.toContinuousLinearMap
-    have dim : ‖A‖ ≤ 1 := by
-      apply A.opNorm_le_bound zero_le_one
+    let A₀ : (A [×(q+1)]→L[ℝ] E₁) →L[ℝ] A →L[ℝ] A [×q]→L[ℝ] E₁ :=
+      L.toContinuousLinearEquiv.toContinuousLinearMap
+    have dim : ‖A₀‖ ≤ 1 := by
+      apply A₀.opNorm_le_bound zero_le_one
       intro t
       change ‖L t‖ ≤ _
       rw [L.norm_map,one_mul]
     rw [←norm_iteratedFDeriv_fderiv,eq]
-    rw [A.iteratedFDeriv_comp_left (h.iteratedFDeriv_right (i:=q+1) (m:=∞) (by simp)) (by simp)]
-    apply (A.norm_compContinuousMultilinearMap_le _).trans
+    change ‖iteratedFDeriv ℝ i (A₀ ∘ iteratedFDeriv ℝ (q+1) f) x‖ ≤ _
+    rw [A₀.iteratedFDeriv_comp_left (h.iteratedFDeriv_right (i:=q+1) (m:=∞) (by simp)) (by simp)]
+    apply (A₀.norm_compContinuousMultilinearMap_le _).trans
     apply (mul_le_of_le_one_left (norm_nonneg _) dim).trans
     rw [show q+i.succ=q+1+i by omega]
     exact ih _
@@ -307,13 +309,25 @@ theorem fresh_bank_symbols (G : X₀ → Y₀) (w : Pos₀) (w₁ : (w:ℝ) ≤ 
   have fee : JetBudget m w O K L ((2:ℝ)^m*R*B) := by
     have gc : JetBudget m w O K (fun z => (ContinuousLinearMap.apply ℝ S (γ z) :
         (S →L[ℝ] S) →L[ℝ] S)) B := by
-      refine fresh_bank_linear op live (ContinuousLinearMap.apply ℝ S) ?_ input
+      refine fresh_bank_linear (V:=((S →L[ℝ] S) →L[ℝ] S)) op live (ContinuousLinearMap.apply ℝ S) ?_ input
       intro v
       apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
       exact fun L => (L.le_opNorm _).trans_eq (mul_comm _ _)
     exact JetBudget.bilinear op live (ContinuousLinearMap.compL ℝ (Pi₀) S ℂ)
       (ContinuousLinearMap.norm_compL_le _ _ _ _) head gc
-  simp_rw [fresh_bank_original N c basis]
+  have identity : (fun z => ((w:ℝ):ℂ)^(j.val+1) *
+      iteratedFDeriv ℝ r (fun y => nativeGraphRawMatrix N c basis G ((center z,ξ z),A z)
+        (freshBankSlot angle) ((W z).symm y) a i) (W z (center z)) (fun l => e₀ (word l))) =
+        fun z => ((w:ℝ):ℂ)^(j.val+1) * iteratedFDeriv ℝ r
+          (fun y => L z (proj ((W z).symm y))) (W z (center z)) (fun l => e₀ (word l)) := by
+    funext z
+    have fix : (fun y => nativeGraphRawMatrix N c basis G ((center z,ξ z),A z)
+        (freshBankSlot angle) ((W z).symm y) a i) =
+          (fun y => L z (proj ((W z).symm y))) := by
+      funext y
+      exact fresh_bank_original N c basis G (center z) ((W z).symm y) (ξ z) (A z) a i angle
+    rw [fix]
+  rw [identity]
   exact fresh_bank_read proj _ N.openDomain reg op live center nc domain L W j.val r
     word C fee frame charged
 
@@ -342,7 +356,7 @@ theorem fresh_bank_connection (G : X₀ → Y₀) (w : Pos₀) (w₁ : (w:ℝ) �
     (ContinuousLinearMap.compL ℝ (StrongDual ℝ S) ℝ ℂ Complex.ofRealCLM).comp
       (ContinuousLinearMap.apply ℝ ℝ)
   have fee : JetBudget m w O K (L ∘ γ) B := by
-    refine fresh_bank_linear op live L ?_ input
+    refine fresh_bank_linear (V:=(StrongDual ℝ S →L[ℝ] ℂ)) op live L ?_ input
     intro v
     apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
     intro q
