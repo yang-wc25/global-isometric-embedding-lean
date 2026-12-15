@@ -123,6 +123,7 @@ private theorem active_of_bill
     let T := site.atlas.returnedVelocityTransition site.window site.closed site.inside N
     active_angles base₁ W o N (4*(Q*T^(N+1))) z := by
 
+  classical
   intro T
   let e := site.chart o
   have he : e ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) _ _
@@ -160,7 +161,10 @@ private theorem active_of_bill
       obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp (body.1 hl)
       have located : e.symm z ∈ (src a).chart.symm '' (src a).body := by
         obtain ⟨p,hp,eq⟩ := (Finset.mem_filter.mp ha).2
-        exact ⟨p,(layout a).2 hp,by simpa only [FixedGaussianMaterial.chart,(layout a).1] using eq⟩
+        refine ⟨p,(layout a).2 hp,?_⟩
+        change (site.chart (src a).source).symm p = e.symm z
+        rw [(layout a).1]
+        exact eq
       have jets := measured_letter site (src a) N o z hz Q (band a) located
       have q₀ : (base₁).phase o (cover.primary a) = (src a).extension.phase ∘ (e.symm : X → M) :=
         congrArg (fun f : M → ℝ ↦ f ∘ (e.symm : X → M)) (mark a).1
@@ -194,6 +198,7 @@ theorem paid_physical_letters
     let T := site.atlas.returnedVelocityTransition site.window site.closed site.inside N
     let P := 4*(Q*T^(N+1))
     active_angles base₁ U b N P z ∧ active_angles base₁ V b N P z ∧ active_angles base₁ Z b N P z := by
+  classical
   intro T P
   have hit := local_return_letters base₁ U V Z cover second third b z hz
   let P₀ := bill b z
@@ -353,7 +358,7 @@ theorem actual_fourth_early :
     (fun z hz ↦ readZ z (measured hz)) (fun z hz ↦ (active z hz).1)
     (fun z hz ↦ (active z hz).2.1) (fun z hz ↦ (active z hz).2.2)
   apply got.increase
-  exact early r h P.β _ small.1 s.positive s.small cheap (by rw [direct]; exact le_rfl)
+  exact early r h P.β _ small.1 s.positive s.small cheap (by rw [direct])
 
 end Early
 #print axioms local_return_letters
