@@ -48,9 +48,10 @@ theorem registered_measured_sheet_cover
     (law : Fin s → Measure Ω) (mark : R.domain → Fin s → Ω → MeanAngularMark n)
     (paid : ∀ z : R.domain, ∀ j, Integrable (fun θ => R.primaryIntegrand z.val (mark z j θ)) (law j)) :
     let P := fun z => registeredMaterialMenu R positive z (coordinates z) law (mark z) (paid z)
-    (∀ i, ‖(P center).vector i‖ ≤ K) →
-    (∀ u : E d, ‖u‖ = 1 → ∃ i, γ ≤ inner ℝ ((P center).vector i) u) →
-    (∀ z i, ‖(P z).vector i - (P center).vector i‖ ≤ γ/2) →
+    let vector : R.domain → Fin s → E d := fun z => (P z).vector
+    (∀ i, ‖(vector center) i‖ ≤ K) →
+    (∀ u : E d, ‖u‖ = 1 → ∃ i, γ ≤ inner ℝ ((vector center) i) u) →
+    (∀ z i, ‖(vector z) i - (vector center) i‖ ≤ γ/2) →
     0 < registeredMaterialFloor K γ count ∧
     ∃ (A : (z : R.domain) → PhysicalMeanCover R z.val z.property Ω)
       (labels : ∀ z : R.domain, Fin s ≃ ((b : Fin (A z).count) × Fin ((A z).menu b).count)),
@@ -66,16 +67,16 @@ theorem registered_measured_sheet_cover
         Icc (registeredMaterialFloor K γ count) (count:ℝ)) ∧
       ∀ (z : R.domain) (grade : ℕ) (C : ℝ) (H : StrongDual ℝ S) (v : (R.row z.val).ker),
         (A z).leading ((A z).selected grade C H) v = H v := by
-  intro P normed test close
+  intro P vector normed test close
   letI : Nonempty (Fin s) := ⟨⟨0,positive⟩⟩
-  have fixed : FourthBroad.Margin (N:=s) (V:=E d) (P center).vector γ :=
+  have fixed : FourthBroad.Margin (N:=s) (V:=E d) (vector center) γ :=
     FourthBroad.Margin.of_unit positive test
-  have live (z : R.domain) : FourthBroad.Margin (N:=s) (V:=E d) (P z).vector (γ/2) := by
-    have h := FourthBroad.Margin.stable (w:=(P z).vector) (ε:=γ/2) fixed (close z)
+  have live (z : R.domain) : FourthBroad.Margin (N:=s) (V:=E d) (vector z) (γ/2) := by
+    have h := FourthBroad.Margin.stable (w:=(vector z)) (ε:=γ/2) fixed (close z)
     rw [show γ-γ/2=γ/2 by ring] at h
     exact h
-  have size (z : R.domain) (i : Fin s) : ‖(P z).vector i‖ ≤ K + γ/2 := by
-    have h := norm_le_norm_sub_add ((P z).vector i) ((P center).vector i)
+  have size (z : R.domain) (i : Fin s) : ‖(vector z) i‖ ≤ K + γ/2 := by
+    have h := norm_le_norm_sub_add ((vector z) i) ((vector center) i)
     exact h.trans ((add_le_add (close z i) (normed i)).trans_eq (add_comm ..))
   let A : (z : R.domain) → PhysicalMeanCover R z.val z.property Ω := fun z =>
     { count := 1, menu := fun _ => P z, signed := fun _ => (live z).signed (half_pos margin),
