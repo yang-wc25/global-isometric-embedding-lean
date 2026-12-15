@@ -14,7 +14,7 @@ open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
 open NativeStress GlobalEmbedding.Paper.SymmetricSquareNorms
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 open scoped Classical ContDiff InnerProductSpace Matrix.Norms.Elementwise
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 5400000
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 140000
 set_option backward.isDefEq.respectTransparency false
@@ -163,9 +163,11 @@ private theorem uniform_loss_on_cell
   have continGram : ContinuousOn gram (tube '' pool) := by
     intro y hy
     have live:=og.mem_nhds (inside hy)
-    have freq : ContDiffAt ℝ ∞ ξ y :=
-      src.chart.contDiff.contDiffAt.comp y
-        (contDiffAt_const.prodMk (rg.2.2.2.contDiffAt live))
+    have freq : ContDiffAt ℝ ∞ ξ y := by
+      let vec := fun p:Y ↦ ((1:ℝ), c.angle p)
+      have hv : ContDiffAt ℝ ∞ vec y := contDiffAt_const.prodMk (rg.2.2.2.contDiffAt live)
+      have he : ContDiffAt ℝ ∞ (fun t ↦ src.chart t) (vec y) := src.chart.contDiff.contDiffAt
+      exact he.comp y hv
     let tab := fun (p:Y) i ↦ fullShapeJetTable tensor metric basis (p.1.2.1,p.1.2.2)
       (ξ p) (c.right p i) (c.left p)
     have columns (i:Fin 2) : ContDiffAt ℝ ∞ (fun p ↦ (tab p i).1) y ∧
@@ -180,9 +182,11 @@ private theorem uniform_loss_on_cell
     have p₂ : ContinuousAt (fun p ↦ (pair p).2) y :=
       complex_columns_continuous_at (fun p i ↦ (tab p i).2) y (fun i ↦ (columns i).2.continuousAt)
     have contGram : Continuous (fun z:Matrix (Fin n) (Fin 2) ℂ × Matrix (Fin n) (Fin 2) ℂ ↦
-        phaseRowGram z.1 z.2) := continuous_const.smul
-      ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
-        (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
+        phaseRowGram z.1 z.2) := by
+      unfold phaseRowGram
+      exact (continuous_const (y:=(2 * Complex.I)⁻¹)).smul
+        ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
+          (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
     exact (contGram.continuousAt.comp (p₁.prodMk p₂)).continuousWithinAt
   let scaled := fun z:ℝ × Y ↦ z.1 • gram z.2
   let all := Icc (1:ℝ) (1+r₀) ×ˢ (tube '' pool)
@@ -197,9 +201,11 @@ private theorem uniform_loss_on_cell
   have continuousCost : ContinuousOn cost (tube '' pool) := by
     intro y hy
     have live := og.mem_nhds (inside hy)
-    have freq : ContDiffAt ℝ ∞ ξ y :=
-      src.chart.contDiff.contDiffAt.comp y
-        (contDiffAt_const.prodMk (rg.2.2.2.contDiffAt live))
+    have freq : ContDiffAt ℝ ∞ ξ y := by
+      let vec := fun p:Y ↦ ((1:ℝ), c.angle p)
+      have hv : ContDiffAt ℝ ∞ vec y := contDiffAt_const.prodMk (rg.2.2.2.contDiffAt live)
+      have he : ContDiffAt ℝ ∞ (fun t ↦ src.chart t) (vec y) := src.chart.contDiff.contDiffAt
+      exact he.comp y hv
     have right : ContinuousAt c.right y :=
       continuousAt_pi.mpr (fun i ↦ ((rg.1 i).contDiffAt live).continuousAt)
     have left : ContinuousAt c.left y :=
@@ -208,9 +214,13 @@ private theorem uniform_loss_on_cell
       (contDiff_fst.comp contDiff_snd).comp contDiff_fst
     have inv := (metricRowRightInverse_smooth metric positive y.1.2.1
       (row y hy)).comp y rr.contDiffAt
-    have dr : Continuous (fun p:Y ↦ p.1.2.2) := (continuous_snd.comp continuous_snd).comp continuous_fst
-    exact ((((freq.continuousAt.norm.add right.norm).add left.norm).add inv.continuousAt.norm).add
-      dr.continuousAt.norm).continuousWithinAt
+    have dr : ContDiff ℝ ∞ (fun p:Y ↦ p.1.2.2) := (contDiff_snd.comp contDiff_snd).comp contDiff_fst
+    have dn : ContinuousAt (fun p:Y ↦ ‖p.1.2.2‖) y := by
+      with_unfolding_all exact (dr.contDiffAt (x:=y)).continuousAt.norm
+    have iC : ContinuousAt (fun p:Y ↦ ‖metricRowRightInverse metric p.1.2.1‖) y :=
+      inv.continuousAt.norm
+    with_unfolding_all exact ((((freq.continuousAt.norm.add right.norm).add left.norm).add iC).add
+      dn).continuousWithinAt
   obtain ⟨B,hB⟩ := (compact.image_of_continuousOn cont).exists_bound_of_continuousOn continuousCost
   refine ⟨max B C,hC.trans (le_max_right _ _),?_⟩
   intro w hw a ha t ht α hα b hb y u actual U
@@ -220,6 +230,29 @@ private theorem uniform_loss_on_cell
   refine (paid U ?_ ε hε).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
   exact ⟨(α,y),⟨hα,hy⟩,(radial_shape_gram tensor metric basis w.2.1 w.2.2 u
     (c.right y) (c.left y) (c.hessian y) (original _ hy) α b (zero_lt_one.trans_le hα.1) hb).symm⟩
+
+private theorem cell_closed_tube {Z:Type*} [MetricSpace Z] [ProperSpace Z]
+    (S B O:Set Z) (r:ℝ) (pos:0<r) (comp:IsCompact B) (sub:S⊆B) (inside:B⊆O) (op:IsOpen O) :
+    ∃ δ>0,∃ H:Set Z, IsCompact H ∧ H⊆O ∧
+      (∀ w∈H, ∃ z∈S,dist w z ≤ r) ∧ ∀ v∈S,∀w:Z,dist w v≤δ → w∈H := by
+  let G:=O ∩ ⋃v:S, Metric.ball (v:Z) r
+  have opened:IsOpen G:=op.inter (isOpen_iUnion fun _ ↦ Metric.isOpen_ball)
+  have shell:closure S ⊆ B:=closure_minimal sub comp.isClosed
+  have covered:closure S ⊆ G:=by
+    intro v hv
+    obtain ⟨q,hq,small⟩:=Metric.mem_closure_iff.mp hv r pos
+    exact ⟨inside (shell hv),mem_iUnion.mpr ⟨⟨q,hq⟩,Metric.mem_ball.mpr small⟩⟩
+  have kc:IsCompact (closure S):=comp.of_isClosed_subset isClosed_closure shell
+  obtain ⟨δ,hδ,extend⟩:=kc.exists_cthickening_subset_open opened covered
+  refine ⟨δ,hδ,Metric.cthickening δ (closure S),kc.cthickening,fun w hw ↦ (extend hw).1,?_,?_⟩
+  · intro w hw
+    obtain ⟨v,nearW⟩:=mem_iUnion.mp (extend hw).2
+    exact ⟨v.val,v.property,(Metric.mem_ball.mp nearW).le⟩
+  · intro v hv w hw
+    exact Metric.mem_cthickening_of_dist_le _ _ _ _ (subset_closure hv) hw
+
+private theorem jet_dist_as_norm {X:Type*} [NormedAddCommGroup X] (x y:X) :
+    dist x y = ‖x-y‖ := dist_eq_norm _ _
 
 /-- Simultaneous section for the whole radial family, at the actual row.
 The closure of a window need not lie in the window; take a closed
@@ -295,43 +328,37 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_radial_pencil_section
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    let O := { w:Raw₁ | Surjective w.2.1 } ∩ ⋃ v:family k, Metric.ball (v:Raw₁) r₀
+    let O := { w:Raw₁ | Surjective w.2.1 }
     have opened : IsOpen O :=
-      (CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage
-        (continuous_fst.comp continuous_snd)).inter (isOpen_iUnion fun _ ↦ Metric.isOpen_ball)
-    have shell : closure (family k) ⊆ nominal '' anchors := closure_minimal incl kb.isClosed
-    have kc : IsCompact (closure (family k)) := kb.of_isClosed_subset isClosed_closure shell
-    have covered : closure (family k) ⊆ O := by
-      intro v hv
-      obtain ⟨q,hq,small⟩ := Metric.mem_closure_iff.mp hv r₀ T.positive
-      exact ⟨onto _ (shell hv),mem_iUnion.mpr ⟨⟨q,hq⟩,Metric.mem_ball.mpr small⟩⟩
-    obtain ⟨δ,hδ,extend⟩ := kc.exists_cthickening_subset_open opened covered
-    let H := Metric.cthickening δ (closure (family k))
+      CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage
+        (continuous_fst.comp continuous_snd)
+    have inO : nominal '' anchors ⊆ O := fun w hw ↦ onto _ hw
+    obtain ⟨δ,hδ,H,hH,extend,close,covered⟩ := cell_closed_tube (family k) (nominal '' anchors)
+      O r₀ T.positive kb incl inO opened
     have paid (w:Raw₁) (hw:w∈H) : cell.works tensor metric basis src μ L w := by
-      obtain ⟨v,nearW⟩ := mem_iUnion.mp (extend hw).2
-      obtain ⟨z,hz,eq⟩ := v.property
-      have hw : dist w (nominal z.val)≤r₀ := by rw [eq]; exact (Metric.mem_ball.mp nearW).le
+      obtain ⟨_,⟨z,hz,rfl⟩,hw⟩ := close w hw
       have dp : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
       have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
         simpa only [dist_eq_norm] using
           (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
             (le_max_left _ _).trans ((le_max_right _ _).trans hw))
       have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-            (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+        have hdist := jet_dist_as_norm w.2.2 (outputOrbitJet (room.jet angular) z.val)
+        have h : dist w.2.2 (outputOrbitJet (room.jet angular) z.val) ≤ r₀ :=
+          (le_max_right _ _).trans ((le_max_right _ _).trans hw)
+        with_unfolding_all exact le_trans hdist.symm.le h
       exact (test z hz w.1 dp w.2.1 dc w.2.2 dj
         (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) z : Fibre)
         (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
         (by simpa only [sub_self,abs_zero] using T.positive.le)).1
     obtain ⟨C,hC,price⟩ := cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
-      tensor metric basis src (H:=H) kc.cthickening (compact x cell.d) paid rg
-        (fun _ hw ↦ (extend hw).1) (ρ:=r₀) ⟨T.positive.le,scale⟩
-    obtain ⟨Y,hY,loss⟩ := uniform_loss_on_cell T positive k H kc.cthickening
-      (fun _ hw ↦ (extend hw).1) (compact x cell.d) paid
+      tensor metric basis src (μ:=μ) (L:=L) (H:=H) hH (compact x cell.d) paid rg
+        (fun _ hw ↦ extend hw) (ρ:=r₀) ⟨T.positive.le,scale⟩
+    obtain ⟨Y,hY,loss⟩ := uniform_loss_on_cell T positive k H hH
+      (fun _ hw ↦ extend hw) (compact x cell.d) paid
     refine ⟨δ,hδ,max C Y,hC.le.trans (le_max_left _ _),?_⟩
     intro v hv w hw a ha t ht α hα
-    have inH : w∈H := Metric.mem_cthickening_of_dist_le _ _ _ _ (subset_closure hv) hw
+    have inH : w∈H := covered v hv w hw
     refine ⟨(price w inH a ha t ht α hα).trans (mul_le_mul_of_nonneg_left (le_max_left _ _)
       (inv_nonneg.mpr (zero_le_one.trans hα))),?_⟩
     intro small b hb y pair U
@@ -347,7 +374,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_radial_pencil_section
     change max (dist w.1 z.val) (max
       (dist w.2.1 (outputOrbitShape (room.shape packet) z.val))
       (dist w.2.2 (outputOrbitJet (room.jet angular) z.val))) ≤ τ
-    exact max_le ds (max_le (by rwa [dist_eq_norm]) (by rwa [dist_eq_norm]))
+    refine max_le ds (max_le (by rwa [dist_eq_norm]) ?_)
+    with_unfolding_all exact (jet_dist_as_norm w.2.2 _).le.trans dj
   have price := localPrice k (nominal z.val) ⟨z,hz,rfl⟩ w
     (hw.trans (fit.trans ((min_le_right _ _).trans (small k (Finset.mem_univ k))))) a
     ha t ht α hα
