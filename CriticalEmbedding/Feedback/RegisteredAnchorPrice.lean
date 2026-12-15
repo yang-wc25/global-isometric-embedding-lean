@@ -146,18 +146,20 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_anchor_price
     rw [stress,met]
     exact (bought.2.2.2.2.2.2.2.2.2.2.2.1 (addr p) hp.2).1
   have hy : y.val ∈ N.domain := inside (mem_closedBall_self t.2.le)
+  have angle : ContDiffOn ℝ ∞ (fun p => src.chart (1,cell.angle (addr p))) guard :=
+    src.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (smooth.2.2.2.comp track maps))
   let G : NativeAngularField (Z:=NativeMarkSource 96 cell.d) N basis (fderiv ℝ N.row)
       face (y.val,shift y.val) :=
     ⟨guard,og,⟨hy,bought.1⟩,fun _ h' => h'.1,fun p => cell.right (addr p),
       fun p => cell.left (addr p),fun p => cell.hessian (addr p),
-      src.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (smooth.2.2.2.comp track maps)),
+      angle,
       fun i => (smooth.1 i).comp track maps,fun i => (smooth.2.1 i).comp track maps,
       smooth.2.2.1.comp track maps,trueSample⟩
   refine ⟨G,fun _ => rfl,fun _ => rfl,fun _ => rfl,fun _ => Iff.rfl,?_⟩
-  intro window cover sub
+  intro window cover sub Z _ _ _ _ _ body read mapping a ha
   have cheap := fits.trans (min_le_right _ _)
   refine all c live covered R N stem y G (fun _ => rfl) (fun _ => rfl) (fun _ a b => ⟨a,b⟩)
-    window cover (sub.trans inside) row nearStem narrow ?_ ?_ ?_
+    window cover (sub.trans inside) row nearStem narrow ?_ ?_ ?_ body read mapping a ha
   · intro z hz
     obtain ⟨lo,hi,_⟩ := moved z (sub hz)
     change max (dist (N.row z) (N.row y.val)) (dist (fderiv ℝ N.row z) (fderiv ℝ N.row y.val)) ≤ δ
