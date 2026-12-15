@@ -123,7 +123,7 @@ private theorem pair_and_raw_continuous {Z : Type*}
     ContinuousAt (fun p ↦ frozenRawCost metric (C p) (jet p) (ξ p) (β p) (Q p)) y := by
   intro pair
   constructor
-  · let tab := fun (p:Z) i ↦ fullShapeJetTable tensor metric basis (C p) (jet p)
+  · let tab := fun (p:Z) i ↦ fullShapeJetTable tensor metric basis (C p, jet p)
       (ξ p) (β p i) (Q p)
     have columns (i:Fin 2) : ContDiffAt ℝ ∞ (fun p ↦ (tab p i).1) y ∧
         ContDiffAt ℝ ∞ (fun p ↦ (tab p i).2) y :=
