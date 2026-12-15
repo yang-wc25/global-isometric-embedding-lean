@@ -92,7 +92,7 @@ theorem inner_graph_price (C₀ : S →L[ℝ] Yout)
       ((add_le_add close₀.le small).trans_eq (add_halves ρ))
   have regular : ContinuousOn (rankQKernelGraph C₀) (closure pool) :=
     fun C' hw => (schur_graphs_smooth_at_pivot C₀ C' (secure C' hw)).1.continuousAt.continuousWithinAt
-  obtain ⟨A₀,fee⟩ := poolCompact.exists_bound_of_continuousOn regular
+  obtain ⟨A₀,fee⟩ := poolCompact.exists_bound_of_continuousOn (f:=rankQKernelGraph C₀) regular
   refine ⟨max A₀ 0,le_max_right _ _,?_⟩
   intro C hc C' near₀ q
   have hx : C' ∈ closure pool := subset_closure ⟨C,hc,near₀⟩
