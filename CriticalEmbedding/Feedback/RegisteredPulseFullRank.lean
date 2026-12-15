@@ -146,7 +146,7 @@ private theorem registered_rank_orbit {A : Type*} [NormedAddCommGroup A]
     have included : (completeObservationMap late (normalSpace (I:=IM) F₀ (mat w)) frame).comp (A₀ w) ∈ family := by
       apply mem_iUnion.mpr
       exact ⟨⟨room,member⟩,⟨(w,L),⟨hit,hL⟩,same⟩⟩
-    exact keep (Metric.mem_cthickening_of_dist_le T _ _ _ included (by simpa only [dist_eq_norm] using close))
+    exact keep (Metric.mem_cthickening_of_dist_le T _ _ _ included (by rw [dist_eq_norm]; exact close))
   · refine ⟨1,zero_lt_one,?_⟩
     intro w hw x hx late
     exact (available ⟨late⟩).elim
@@ -199,9 +199,7 @@ theorem registered_packet_full_rank
     apply Prod.ext
     · change H₁ (e x,a,(pulse (e.symm (e x))).val)=_
       rw [e.left_inv hx]
-    · apply Finset.sum_congr rfl
-      intro l _
-      rfl
+    · rfl
   have pair (Q : Fibre) :
       let T := (originalChartTensorEquiv tensor hx).symm Q
       join (packet (e x,a,t)) Q = ((EuclideanSpace.equiv (Fin (bCount+1)) ℝ).symm (G T),(R T).val) := by
