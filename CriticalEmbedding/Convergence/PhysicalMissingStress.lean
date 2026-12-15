@@ -73,9 +73,15 @@ theorem shear_identity (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual �
   intro P
   apply stress_products_ext j
   intro u v
+  have cross (β : StrongDual ℝ X) :
+      mixedStressCovector j ξ β (j.symm (symmetricSquareProduct X u v)) =
+        (ξ u * β v + ξ v * β u)/2 := by
+    rw [mixedStressCovector_apply,j.apply_symm_apply,
+      contractionKernelCovectorEval_apply,contractionKernelQuotientMap_product]
+    simp only [map_add,map_smul,smul_eq_mul]
+    ring
   rw [ContinuousLinearMap.add_apply,integerFeedbackStressRead_product,
-    integerFeedbackStressRead_product,mixedStressCovector_apply,j.apply_symm_apply,
-    contractionKernelCovectorEval_apply,contractionKernelQuotientMap_product]
+    integerFeedbackStressRead_product,cross]
   simp only [P,shear,ContinuousLinearMap.bilinearComp_apply,ContinuousLinearMap.sub_apply,
     ContinuousLinearMap.add_apply,ContinuousLinearMap.id_apply,ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.smul_apply,ContinuousLinearMap.flip_apply,map_sub,map_smul,map_add,smul_eq_mul]
@@ -220,6 +226,7 @@ private theorem paid_basis (j : S ≃ₗ[ℝ] SymmetricSquare X) (s : S) :
     rw [show ‖u‖*‖v‖*cap = cap*‖u‖*‖v‖ by ring]
     refine ForcingJet.congr op inside (costs u v) ?_
     intro y _
+    dsimp only
     rw [integerFeedbackStressRead_product,integerFeedbackStressRead_product] <;> rfl
   have tensors (x : X ⊗[ℝ] X) : tag (j.symm (symmetricSquareQuotient X x)) := by
     induction x using TensorProduct.induction_on with
