@@ -239,7 +239,7 @@ theorem native_sampled_template_window_at_scale
       hU hV hp hd unitPrice z hz (reader z hz) (selected z hz) movement
   refine ⟨{domain:=P.window,opened:=P.openWindow,center:=P.atCenter,subset:=Subset.rfl,
     row_near:=«near»,frame_bound:=frame,regular:=P.templateRaw_smooth slots,cost:=rawBound,
-    margin:=?_,hull:=?_,accept:=fun _ hz _ _ _ _=>hz},rfl⟩
+    margin:=?_,«hull»:=?_,accept:=fun _ hz _ _ _ _=>hz},rfl⟩
   · intro z hz a u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
     refine ⟨slots.symm j,?_⟩
