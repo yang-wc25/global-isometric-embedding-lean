@@ -35,10 +35,13 @@ theorem room_lattice_reduction (step : Pos) (k : ℕ) (u v : Ix)
   by_contra miss
   have nonzero : v j - u j ≠ 0 := sub_ne_zero.mpr (Ne.symm miss)
   have lower : k+1 ≤ (v j-u j).natAbs := by
-    simpa using Int.natAbs_le_of_dvd_ne_zero divs nonzero
+    exact Int.natAbs_le_of_dvd_ne_zero divs nonzero
   have bound : ((k+1:ℕ):ℝ) ≤ |(v j:ℝ)-(u j:ℝ)| := by
     have cast : ((k+1:ℕ):ℝ) ≤ ((v j-u j).natAbs:ℝ) := by exact_mod_cast lower
-    simpa only [Int.cast_natAbs,Int.cast_sub] using cast
+    have out : ((v j-u j).natAbs:ℝ) = |((v j-u j:ℤ):ℝ)| := by
+      exact_mod_cast Int.natCast_natAbs (v j-u j)
+    rw [out, Int.cast_sub] at cast
+    exact cast
   have upper := (PiLp.norm_apply_le (physicalLatticeSite (step:ℝ) v -
     physicalLatticeSite (step:ℝ) u) j).trans_lt
     (show ‖physicalLatticeSite (step:ℝ) v - physicalLatticeSite (step:ℝ) u‖ <
