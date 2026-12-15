@@ -12,7 +12,7 @@ open CriticalEmbedding.NewBatch08 CriticalEmbedding.Phase1 Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients.Continuation
-open NativeStress GlobalEmbedding.Paper.SymmetricSquareNorms
+open GlobalEmbedding.Paper.SymmetricSquareNorms
 open Endpoint Endpoint.PrimaryGaussianTransport Smoothing Installation
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 abbrev triplePriceNorm (U : Type*) (W : Type*)
@@ -83,8 +83,10 @@ theorem linear_derivative_jet {V:Type*} [NormedAddCommGroup V] [NormedSpace ℝ 
     (L:V→L[ℝ]ℂ) :
     ForcingJet N b Ω K (fderiv ℝ (L ∘ F)) (‖L‖*A) := by
   let compose:=ContinuousLinearMap.compL ℝ X V ℂ
-  have small:‖compose L‖≤‖L‖:=(compose.le_opNorm _).trans
-    (mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_compL_le _ _ _ _))
+  have small:‖compose L‖≤‖L‖:=by
+    refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg L) ?_
+    intro T
+    exact ContinuousLinearMap.opNorm_comp_le L T
   apply ForcingJet.congr op sub ((ForcingJet.linear op sub (compose L) jet).increase
     (mul_le_mul_of_nonneg_right small jet.budget.2.1))
   intro x hx
@@ -111,9 +113,10 @@ theorem signed_offset_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
   let L:=2*‖Complex.ofRealCLM‖*(‖bill‖*range*V)
   let B:=L*A+signsCost N*((2:ℝ)^N*H*A)
   have big : V≤range := le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)
+  have billNN : 0≤‖bill‖:=norm_nonneg bill
   have nonnegL : 0≤L:=by
     have hn:=hv.trans big
-    dsimp only [L]; positivity
+    exact mul_nonneg (by positivity) (mul_nonneg (mul_nonneg billNN hn) hv)
   have nn : 0≤signsCost N:=by unfold signsCost;positivity
   have nb : 0≤B:=by unfold B;positivity
   refine ⟨offsetLocalPrice n N 2*B,mul_nonneg (by unfold offsetLocalPrice;positivity) nb,?_⟩
@@ -129,8 +132,8 @@ theorem signed_offset_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
       refine signedRead_price sign _ ?_
       intro i
       exact ((bill ζ).le_opNorm _).trans (mul_le_mul
-        ((bill.le_opNorm _).trans (mul_le_mul_of_nonneg_left cap (norm_nonneg _)))
-        ((norm_le_pi_norm β i).trans right) (norm_nonneg _) (mul_nonneg (norm_nonneg _) (hv.trans big)))
+        ((bill.le_opNorm _).trans (mul_le_mul_of_nonneg_left cap billNN))
+        ((norm_le_pi_norm β i).trans right) (norm_nonneg _) (mul_nonneg billNN (hv.trans big)))
     have ev : ‖(ContinuousLinearMap.apply ℝ S q : (S→L[ℝ]S)→L[ℝ]S)‖ ≤ ‖q‖ :=
       ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg q) fun T ↦ (T.le_opNorm _).trans_eq (mul_comm _ _)
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul fprice ev (norm_nonneg _) nonnegL)
