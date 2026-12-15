@@ -250,6 +250,83 @@ end Price
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 local notation "T₀" => ((ℝ × V) × X₀) × X₀
 
+
+private theorem fresh_graph_price_bundle {I E₀ V₀ : Type*} [Fintype I]
+    [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+    [NormedAddCommGroup V₀] [NormedSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    {K₀ O₀ : Set E₀} (compact : IsCompact K₀)
+    (inside : K₀ ⊆ O₀) (opened : IsOpen O₀)
+    (read : I → E₀ → ℂ) (regular : ∀ i, ContDiffOn ℝ ∞ (read i) O₀)
+    (m : ℕ) (L₀ : ℝ) (hn : 0 ≤ L₀) :
+    ∃ fee ≥ (0:ℝ), ∀ (raw : V₀ → E₀) (U : Set V₀) (q : V₀),
+      IsOpen U → q ∈ U → MapsTo raw U O₀ → raw q ∈ K₀ →
+      ContDiffOn ℝ ∞ raw U → WeightedJetBound m w₁ {q} raw L₀ →
+      ∀ i, JetBudget m w₁ U {q} (read i ∘ raw) fee := by
+  classical
+  obtain ⟨C,cn,prices⟩ := exists_compact_coefficient_jet_price
+    (fun _ : I => K₀) (fun _ => compact) read
+    (fun i z hz => (regular i).contDiffAt (opened.mem_nhds (inside hz))) 0 m
+  refine ⟨(m.factorial:ℝ)*C*(1+((m:ℝ)+1)*L₀)^m,by positivity,?_⟩
+  intro raw U q opU hq maps hit rt charged i
+  refine ⟨((regular i).comp rt maps).of_le (by simp),by positivity,?_⟩
+  intro k hk z hz
+  have zz : z = q := hz
+  subst z
+  exact weighted_spatial_operator_comp_price raw (read i) opU opened rt (regular i) q hq
+    (mem_singleton q) (inside hit) w₁ m L₀ C charged
+    (fun l hl => by simpa only [Nat.add_zero,zero_add] using prices i l hl (raw q) hit) k hk
+
+private theorem fresh_graph_raw_price {A B R : ℝ} (bn : 0 ≤ B)
+    (w : Pos₀) (w₀ : (w:ℝ) ≤ 1) (x : X₀) (O L : Set X₀)
+    (op : IsOpen O) (subsetOL : L ⊆ O)
+    (ρ : X₀ → S) (Q : I₀ → X₀ → ℝ)
+    (row : ForcingJet m w O L ρ A) (quad : ∀ i, ForcingJet m w O L (Q i) B)
+    (U : Set T₀) (q : T₀) (addr : T₀ → Z) (opU : IsOpen U) (hq : q ∈ U)
+    (sa : ContDiffOn ℝ ∞ addr U) (pa : WeightedJetBound m w₁ {q} addr R)
+    (site : MapsTo (fun z : T₀ => x+(w:ℝ) • z.1.2) U O)
+    (live : x+(w:ℝ) • q.1.2 ∈ L) :
+    let obs := fun z : T₀ => x+(w:ℝ) • z.1.2
+    let raw := fun z => (addr z,(w:ℝ),ρ (obs z),fun i => Q i (obs z))
+    ContDiffOn ℝ ∞ raw U ∧ WeightedJetBound m w₁ {q} raw (max R (max 1 (max A B))) ∧
+    (raw q).2 ∈ Metric.closedBall 0 (max 1 (max A B)) := by
+  intro obs raw
+  let T := max 1 (max A B)
+  let P : T₀ →L[ℝ] X₀ := (ContinuousLinearMap.snd ℝ (ℝ × V) X₀).comp
+    (ContinuousLinearMap.fst ℝ ((ℝ × V) × X₀) X₀)
+  have np : ‖P‖ ≤ 1 := by
+    apply P.opNorm_le_bound zero_le_one
+    intro z
+    rw [one_mul]
+    exact (norm_snd_le z.1).trans (norm_fst_le z)
+  have ob : ContDiffOn ℝ ∞ obs U := by unfold obs; fun_prop
+  let r := fun z => ρ (obs z)
+  let conn := fun z i => Q i (obs z)
+  let part := fun z => ((w:ℝ),r z,conn z)
+  have sr : ContDiffOn ℝ ∞ r U := row.smooth.comp ob site
+  have sc : ContDiffOn ℝ ∞ conn U :=
+    contDiffOn_pi.mpr (fun i => (quad i).smooth.comp ob site)
+  have sw : ContDiffOn ℝ ∞ (fun _ : T₀ => (w:ℝ)) U := contDiffOn_const
+  have sp : ContDiffOn ℝ ∞ part U := sw.prodMk (sr.prodMk sc)
+  have rt : ContDiffOn ℝ ∞ raw U := sa.prodMk sp
+  have pr : WeightedJetBound m w₁ {q} r A :=
+    fresh_graph_pull P np x w op subsetOL live row
+  have pc : WeightedJetBound m w₁ {q} conn B :=
+    fresh_graph_vector opU hq sc bn (fun i => fresh_graph_pull P np x w op subsetOL live (quad i))
+  have pw : WeightedJetBound m w₁ {q} (fun _ : T₀ => (w:ℝ)) 1 := by
+    refine ⟨zero_le_one,?_⟩
+    intro l _ z _
+    cases l with
+    | zero => simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,abs_of_pos w.property] using w₀
+    | succ l => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (w:ℝ)]
+  have pp : WeightedJetBound m w₁ {q} part T :=
+    fresh_graph_pair opU hq sw (sr.prodMk sc) pw (fresh_graph_pair opU hq sr sc pr pc)
+  have charged := fresh_graph_pair opU hq sa sp pa pp
+
+  refine ⟨rt,charged,?_⟩
+  change part q ∈ Metric.closedBall 0 T
+  rw [Metric.mem_closedBall,dist_zero_right]
+  simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using pp.2 0 (Nat.zero_le _) q (mem_singleton q)
+  
 /-- Price the *actual* three coefficient lists before all later charts
 and scales.  The remaining material input is the zoomed raw parameter
 map ψ into one prepaid compact smooth table, not a price on the Gram,
@@ -290,59 +367,20 @@ theorem fresh_center_graph_price (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sym
   let read (i:I) (z:M₀) := (freshRawGraph j H ξ f «D» i.1 z).coeff (boundedMomentExponent cap i.2)
   have regular (i:I) : ContDiffOn ℝ ∞ (read i) O₀ :=
     fresh_center_graph_smooth j H ξ f Ω hH symm positive hξ sf «D» i.1 _
-  obtain ⟨C,cn,prices⟩ := exists_compact_coefficient_jet_price
-    (fun _ : I => K₀) (fun _ => compact) read
-    (fun i z hz => (regular i).contDiffAt (opened.mem_nhds (inside hz))) 0 m
-  have tn : 0 ≤ T := zero_le_one.trans (le_max_left _ _)
-  refine ⟨(m.factorial:ℝ)*C*(1+((m:ℝ)+1)*max R T)^m,by positivity,?_⟩
+  obtain ⟨fee,fn,charge⟩ := fresh_graph_price_bundle (V₀:=T₀) compact inside opened
+    read regular m (max R T) (rn.trans (le_max_left _ _))
+  refine ⟨fee,fn,?_⟩
   intro w w₀ μ G frame strength a O L op subsetOL row quad ψ p x U q addr obs opU hq
     site live points point sa pa σ b
-  let P : T₀ →L[ℝ] X₀ := (ContinuousLinearMap.snd ℝ (ℝ × V) X₀).comp
-    (ContinuousLinearMap.fst ℝ ((ℝ × V) × X₀) X₀)
-  have np : ‖P‖ ≤ 1 := by
-    apply P.opNorm_le_bound zero_le_one
-    intro z
-    rw [one_mul]
-    exact (norm_snd_le z.1).trans (norm_fst_le z)
-  have ob : ContDiffOn ℝ ∞ obs U := by unfold obs; fun_prop
-  let r := fun z => nativeAmbientRows basis j μ G frame strength (obs z) a
-  let conn := fun z i => (w:ℝ)^2*freshQuadraticRow basis j μ G frame strength a i (obs z)
-  let part := fun z => ((w:ℝ),r z,conn z)
-  let raw := fun z => (addr z,part z)
-  have sr : ContDiffOn ℝ ∞ r U := row.smooth.comp ob site
-  have sc : ContDiffOn ℝ ∞ conn U :=
-    contDiffOn_pi.mpr (fun i => (quad i).smooth.comp ob site)
-  have sw : ContDiffOn ℝ ∞ (fun _ : T₀ => (w:ℝ)) U := contDiffOn_const
-  have sp : ContDiffOn ℝ ∞ part U := sw.prodMk (sr.prodMk sc)
-  have rt : ContDiffOn ℝ ∞ raw U := sa.prodMk sp
-  have pr : WeightedJetBound m w₁ {q} r A :=
-    fresh_graph_pull P np x w op subsetOL live row
-  have pc : WeightedJetBound m w₁ {q} conn B :=
-    fresh_graph_vector opU hq sc bn (fun i => fresh_graph_pull P np x w op subsetOL live (quad i))
-  have pw : WeightedJetBound m w₁ {q} (fun _ : T₀ => (w:ℝ)) 1 := by
-    refine ⟨zero_le_one,?_⟩
-    intro l _ z _
-    cases l with
-    | zero => simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,abs_of_pos w.property] using w₀
-    | succ l => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (w:ℝ)]
-  have pp : WeightedJetBound m w₁ {q} part T :=
-    fresh_graph_pair opU hq sw (sr.prodMk sc) pw (fresh_graph_pair opU hq sr sc pr pc)
-  have charged := fresh_graph_pair opU hq sa sp pa pp
-  have hit : raw q ∈ K₀ := by
-    refine ⟨point,?_⟩
-    rw [Metric.mem_closedBall,dist_zero_right]
-    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using pp.2 0 (Nat.zero_le _) q (mem_singleton q)
+  let ρ := fun y => nativeAmbientRows basis j μ G frame strength y a
+  let Q := fun i => (w:ℝ)^2 • freshQuadraticRow basis j μ G frame strength a i
+  let raw := fun z => (addr z,(w:ℝ),ρ (obs z),fun i => Q i (obs z))
+  have data := fresh_graph_raw_price (m:=m) bn w w₀ x O L op subsetOL ρ Q row quad
+    U q addr opU hq sa pa site live
+  have hit : raw q ∈ K₀ := ⟨point,data.2.2⟩
   have maps : MapsTo raw U O₀ := fun _ h => ⟨points h,mem_univ _⟩
   let i : I := (σ,b)
-  have paid : JetBudget m w₁ U {q} (read i ∘ raw)
-      ((m.factorial:ℝ)*C*(1+((m:ℝ)+1)*max R T)^m) := by
-    refine ⟨((regular i).comp rt maps).of_le (by simp),by positivity,?_⟩
-    intro k hk z hz
-    have zz : z = q := hz
-    subst z
-    exact weighted_spatial_operator_comp_price raw (read i) opU opened rt (regular i) q hq
-      (mem_singleton q) (inside hit) w₁ m _ C charged
-      (fun l hl => by simpa only [Nat.add_zero] using prices i l hl (raw q) hit) k hk
+  have paid := charge raw U q opU hq maps hit data.1 data.2.1 i
   have equality : (fun z : T₀ => ((w:ℝ):ℂ)^σ.val *
         (markedReceiverRow basis j μ G frame strength (H ∘ ψ) (ξ ∘ ψ) (f ∘ ψ) «D»
           a σ (p+(w:ℝ) • z.1.1.2, obs z)).coeff (boundedMomentExponent cap b)) =
@@ -350,8 +388,7 @@ theorem fresh_center_graph_price (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sym
     funext z
     exact fresh_center_graph basis j μ G frame strength H ξ f «D» a σ (obs z) (addr z)
       (w:ℝ) (boundedMomentExponent cap b)
-  rw [equality]
-  exact paid
+  exact (congrArg (fun H => JetBudget m w₁ U {q} H fee) equality).mpr paid
 
 end Native
 #print axioms fresh_center_graph
