@@ -156,6 +156,68 @@ theorem slowPair_finset_sum {n J : ℕ} {Idx : Type*} [DecidableEq Idx]
     exact slowPair_add op (hK a (Finset.mem_insert_self a s))
       (ih fun m hm ↦ hK m (Finset.mem_insert_of_mem hm))
 
+private theorem movement_bill_from_width
+    {h δ ampl factor τ L_cnt L_src g C_cnt C_mov C_src : ℝ} {i : Fin 3}
+    (hh : 0 < h) (h1 : h ≤ 1) (hδ : 0 < δ)
+    (hfactor : 0 ≤ factor)
+    (hδpow : δ ^ (-3 * (i.val : ℝ) / 2) * ampl ≤ factor * δ ^ (-3 * (i.succ.val : ℝ) / 2))
+    (hcnt0 : 0 ≤ C_cnt) (hmov0 : 0 ≤ C_mov) (hsrc0 : 0 ≤ C_src)
+    (hmargin : (1 / 80 : ℝ) ≤ 1 / 40 - (L_cnt + L_src + g) * τ)
+    (hcap : (factor * C_cnt * C_mov * C_src) * h ^ (1 / 80 : ℝ) ≤ 1) :
+    (Real.sqrt h) ^ (i.succ.val + 1) *
+      ((C_cnt * h ^ (-L_cnt * τ)) *
+        (C_mov * (h ^ (-g * τ) * (C_src * h ^ (-L_src * τ) * δ ^ (-3 * (i.val : ℝ) / 2)) * ampl))) ≤
+      h ^ (((i.succ.val : ℝ) + 1) / 2 - 1 / 40) * δ ^ (-3 * (i.succ.val : ℝ) / 2) := by
+  have hsqrt : (Real.sqrt h) ^ (i.succ.val + 1) = h ^ (((i.succ.val : ℝ) + 1) / 2) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast hh.le]
+    congr 1
+    push_cast
+    ring
+  have hpow : h ^ (-(L_cnt + L_src + g) * τ) ≤ h ^ ((1 / 80 : ℝ) - 1 / 40) :=
+    Real.rpow_le_rpow_of_exponent_ge hh h1 (by linarith only [hmargin])
+  have hC0 : 0 ≤ factor * C_cnt * C_mov * C_src := by positivity
+  have hcore : (factor * C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ) ≤ h ^ (-1 / 40 : ℝ) := by
+    calc
+      (factor * C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)
+          ≤ (factor * C_cnt * C_mov * C_src) * h ^ ((1 / 80 : ℝ) - 1 / 40) :=
+            mul_le_mul_of_nonneg_left hpow hC0
+      _ = ((factor * C_cnt * C_mov * C_src) * h ^ (1 / 80 : ℝ)) * h ^ (-1 / 40 : ℝ) := by
+            rw [sub_eq_add_neg, Real.rpow_add hh, mul_assoc]
+            ring_nf
+      _ ≤ 1 * h ^ (-1 / 40 : ℝ) := mul_le_mul_of_nonneg_right hcap (Real.rpow_nonneg hh.le _)
+      _ = h ^ (-1 / 40 : ℝ) := one_mul _
+  have hrhs_split : h ^ (((i.succ.val : ℝ) + 1) / 2 - 1 / 40) =
+      h ^ (((i.succ.val : ℝ) + 1) / 2) * h ^ (-1 / 40 : ℝ) := by
+    rw [sub_eq_add_neg, Real.rpow_add hh]
+    congr 2
+    ring
+  have hadd : h ^ (-L_cnt * τ) * (h ^ (-g * τ) * h ^ (-L_src * τ)) =
+      h ^ (-(L_cnt + L_src + g) * τ) := by
+    rw [← Real.rpow_add hh, ← Real.rpow_add hh]
+    congr 1
+    ring
+  have hlhs_eq :
+      (C_cnt * h ^ (-L_cnt * τ)) *
+        (C_mov * (h ^ (-g * τ) * (C_src * h ^ (-L_src * τ) * δ ^ (-3 * (i.val : ℝ) / 2)) * ampl)) =
+      ((C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
+        (δ ^ (-3 * (i.val : ℝ) / 2) * ampl) := by
+    rw [← hadd]
+    ring
+  have hC1 : 0 ≤ (C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ) := by
+    exact mul_nonneg (by positivity) (Real.rpow_nonneg hh.le _)
+  rw [hsqrt, hrhs_split, hlhs_eq, mul_assoc (h ^ (((i.succ.val : ℝ) + 1) / 2)) (h ^ (-1 / 40 : ℝ))]
+  refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg hh.le _)
+  calc
+    ((C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
+        (δ ^ (-3 * (i.val : ℝ) / 2) * ampl)
+        ≤ ((C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
+            (factor * δ ^ (-3 * (i.succ.val : ℝ) / 2)) :=
+          mul_le_mul_of_nonneg_left hδpow hC1
+    _ = ((factor * C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
+          δ ^ (-3 * (i.succ.val : ℝ) / 2) := by ring
+    _ ≤ h ^ (-1 / 40 : ℝ) * δ ^ (-3 * (i.succ.val : ℝ) / 2) :=
+          mul_le_mul_of_nonneg_right hcore (Real.rpow_nonneg hδ.le _)
+
 /-- **Unscaled Movement-Bill Algebra (Regime B)**:
 Even when the slow-envelope cost carries an explicit `(u : ℝ)^(-2)` factor (as happens for a raw
 unscaled folded source `quarticFoldedSourceRows` with NO `u^2` factor!), the clock bound
@@ -190,55 +252,8 @@ theorem unscaled_movement_bill_of_margin
             refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hδ hδ1 ?_) (by norm_num)
             simp only [Fin.val_succ, Nat.cast_add, Nat.cast_one]
             linarith
-  have hsqrt : (Real.sqrt h) ^ (i.succ.val + 1) = h ^ (((i.succ.val : ℝ) + 1) / 2) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast hh.le]
-    congr 1
-    push_cast
-    ring
-  have hpow : h ^ (-(L_cnt + L_src + g) * τ) ≤ h ^ ((1 / 80 : ℝ) - 1 / 40) :=
-    Real.rpow_le_rpow_of_exponent_ge hh h1 (by linarith only [hmargin])
-  have hC0 : 0 ≤ 2 * C_cnt * C_mov * C_src := by positivity
-  have hcore : (2 * C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ) ≤ h ^ (-1 / 40 : ℝ) := by
-    calc
-      (2 * C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)
-          ≤ (2 * C_cnt * C_mov * C_src) * h ^ ((1 / 80 : ℝ) - 1 / 40) :=
-            mul_le_mul_of_nonneg_left hpow hC0
-      _ = ((2 * C_cnt * C_mov * C_src) * h ^ (1 / 80 : ℝ)) * h ^ (-1 / 40 : ℝ) := by
-            rw [sub_eq_add_neg, Real.rpow_add hh, mul_assoc]
-            ring_nf
-      _ ≤ 1 * h ^ (-1 / 40 : ℝ) := mul_le_mul_of_nonneg_right hcap (Real.rpow_nonneg hh.le _)
-      _ = h ^ (-1 / 40 : ℝ) := one_mul _
-  have hrhs_split : h ^ (((i.succ.val : ℝ) + 1) / 2 - 1 / 40) =
-      h ^ (((i.succ.val : ℝ) + 1) / 2) * h ^ (-1 / 40 : ℝ) := by
-    rw [sub_eq_add_neg, Real.rpow_add hh]
-    congr 2
-    ring
-  have hadd : h ^ (-L_cnt * τ) * (h ^ (-g * τ) * h ^ (-L_src * τ)) =
-      h ^ (-(L_cnt + L_src + g) * τ) := by
-    rw [← Real.rpow_add hh, ← Real.rpow_add hh]
-    congr 1
-    ring
-  have hlhs_eq :
-      (C_cnt * h ^ (-L_cnt * τ)) *
-        (C_mov * (h ^ (-g * τ) * (C_src * h ^ (-L_src * τ) * δ ^ (-3 * (i.val : ℝ) / 2)) / u ^ 2)) =
-      ((C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
-        (δ ^ (-3 * (i.val : ℝ) / 2) * (u ^ 2)⁻¹) := by
-    rw [div_eq_mul_inv, ← hadd]
-    ring
-  have hC1 : 0 ≤ (C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ) := by
-    exact mul_nonneg (by positivity) (Real.rpow_nonneg hh.le _)
-  rw [hsqrt, hrhs_split, hlhs_eq, mul_assoc (h ^ (((i.succ.val : ℝ) + 1) / 2)) (h ^ (-1 / 40 : ℝ))]
-  refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg hh.le _)
-  calc
-    ((C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
-        (δ ^ (-3 * (i.val : ℝ) / 2) * (u ^ 2)⁻¹)
-        ≤ ((C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
-            (2 * δ ^ (-3 * (i.succ.val : ℝ) / 2)) :=
-          mul_le_mul_of_nonneg_left hδpow hC1
-    _ = ((2 * C_cnt * C_mov * C_src) * h ^ (-(L_cnt + L_src + g) * τ)) *
-          δ ^ (-3 * (i.succ.val : ℝ) / 2) := by ring
-    _ ≤ h ^ (-1 / 40 : ℝ) * δ ^ (-3 * (i.succ.val : ℝ) / 2) :=
-          mul_le_mul_of_nonneg_right hcore (Real.rpow_nonneg hδ.le _)
+  rw [div_eq_mul_inv _ (u ^ 2)]
+  exact movement_bill_from_width (i := i) (factor := 2) hh h1 hδ (by norm_num) hδpow hcnt0 hmov0 hsrc0 hmargin hcap
 
 /-- **Automatic Discharge of `hγ` in `exists_unified_single_letter_fourth_budget_cap`**:
 On any purchased Hermite schedule with `depth = 2 * nativeGridFeedbackDepth n stage + 1`,
@@ -843,6 +858,102 @@ theorem driven_terminal_sum_slowPair_unscaled
   refine hmain.increase (le_of_eq ?_)
   dsimp only [K_tot, lift, driveSum]
   ring
+
+omit [DecidableEq idx] in
+/-- The same terminal positions with a full, not width-weighted, profile invoice.
+Only the scalar upper bounds supplied to the preceding theorem are changed. -/
+theorem driven_terminal_sum_slowPair_cubic
+    {dim J ord depth stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage)
+    {site : MixedPhysicalSite Key idx n M} {o : idx}
+    (N₁ : NormalMeanChart S dim site.reference (site.chart o) site.σ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (c : X) (hc : c ∈ N₁.domain) (tensor : N₁.stress = j) (metric : N₁.metric c = met)
+    {Ω Z U₀ window : Set X} {u mesh : Pos}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ τ B₁ invoice Cχ freq Bβ C_row src_val : ℝ}
+    {ℓ_ref Δ_ref cG_ref G₀_ref R₀_ref R_B_ref F₀_ref E₀_ref : ℝ} {ord_ref : ℕ}
+    (geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
+      N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (geoRef : PhysicalSourceRowGeometry N₁.stress site.σ (site.reference ∘ ((site.chart o).symm : X → M))
+      N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      Ω Z ℓ_ref Δ_ref ord_ref cG_ref G₀_ref R₀_ref R_B_ref F₀_ref E₀_ref)
+    (opΩ : IsOpen Ω) (insideTarget : Ω ⊆ (site.chart o).target)
+    (op : IsOpen U₀) (inside : U₀ ⊆ Ω) (sample : U₀ ⊆ Z)
+    (dom : U₀ ⊆ N₁.domain) (room : U₀ ⊆ window) (order : J + 2 ≤ ord)
+    (fits : (u : ℝ) ≤ mesh) (narrow : (u : ℝ) ≤ ℓ) (small : (u : ℝ) ≤ 1) (fit : ℓ ≤ 2 * τ)
+    (cg : 0 < cG) (hg : 0 ≤ G₀)
+    (rows : PurchasedNormalRowBounds N₁ met ord window τ B₁ invoice)
+    (β : Fin 2 → StrongDual ℝ X) (ξ : StrongDual ℝ X)
+    (right : ‖β‖ ≤ Bβ) (hf : ‖ξ‖ ≤ freq)
+    (actual : X → ℂ) (hphaseSm : ContDiffOn ℝ ∞ actual Ω)
+    (hphaseEq : EqOn actual (doubleVisitPhase u c ξ) U₀)
+    (R I : X → StrongDual ℝ S) (hRsm : ContDiffOn ℝ ∞ R Ω) (hIsm : ContDiffOn ℝ ∞ I Ω)
+    (gate : ℕ → X → ℝ) (hgateComp : HasCompactSupport (gate 0))
+    (hgateHeld : tsupport (gate 0) ⊆ Ω) (hgateSm : ContDiffOn ℝ ∞ (gate 0) Ω)
+    (hoff : ∀ x ∈ Ω, x ∉ tsupport (gate 0) → R x = 0 ∧ I x = 0)
+    (grade : ℕ → ℕ) (hgrade : ∀ m : Fin (depth + 1), J + 1 ≤ grade m.val)
+    (hcut : ∀ m : Fin (depth + 1), ForcingJet (grade m.val + 1) mesh U₀ U₀ (gate m.val) Cχ)
+    (A B : Fin (depth + 1) → SchwartzMap X ℂ)
+    (a b : Fin (depth + 1) → SchwartzMap X (StrongDual ℝ X))
+    (cost feed : Fin (depth + 1) → ℝ) (nc : ∀ m, 0 ≤ cost m) (nf : ∀ m, 0 ≤ feed m)
+    (hsrc0 : 0 ≤ src_val) (hCrow0 : 0 ≤ C_row)
+    (hRjet : ForcingJet (J + 1) u U₀ U₀ R (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * src_val)))
+    (hIjet : ForcingJet (J + 1) u U₀ U₀ I (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * src_val)))
+    (edgeBill : Fin (depth + 1) → ℝ)
+    (hedgeLe : ∀ m : Fin (depth + 1),
+      edgeBill m ≤ (registeredTerminalDrive cost feed m.val + feed m) *
+        site.amplitude ^ (-(3 : ℝ) * par.η) * src_val)
+    (hprof : ∀ m : Fin (depth + 1), ∀ k ≤ grade m.val,
+      RegisteredProfileCosts (grade m.val) k (A m) (B m) (a m) (b m) (edgeBill m))
+    (U_edge V_edge : Fin (depth + 1) → M → Y)
+    (hUsm : ∀ m, ContMDiff IM IY ∞ (U_edge m))
+    (hVsm : ∀ m, ContMDiff IM IY ∞ (V_edge m))
+    (hUsupp : tsupport (U_edge 0) ⊆ (site.chart o).symm '' tsupport (gate 0))
+    (hVsupp : tsupport (V_edge 0) ⊆ (site.chart o).symm '' tsupport (gate 0))
+    (hreps : ∀ m : Fin (depth + 1),
+      let first := fun (T : X → StrongDual ℝ S) (i : Fin (depth + 1)) ↦ if i = 0 then T else 0
+      RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ
+        (site.reference ∘ ((site.chart o).symm : X → M)) N₁.frame
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+        (site.chart o) Ω (gate m.val)
+        (ordinaryReturnCovectors c u β actual (A m) (B m) (a m) (b m))
+        actual (first R m) (first I m) (U_edge m) (V_edge m)) :
+    let lift := registeredFineSlowLiftPrice j dim (J + 1) cG G₀ Cχ freq Bβ B₁ invoice
+    let driveSum := ∑ m : Fin (depth + 1), (registeredTerminalDrive cost feed m.val + feed m)
+    let K_tot := lift * driveSum + forcedNormalLiftPrice dim (J + 1) B₁ invoice * C_row
+    SlowPair J u c ξ U₀
+      ((∑ m : Fin (depth + 1), U_edge m) ∘ ((site.chart o).symm : X → M))
+      ((∑ m : Fin (depth + 1), V_edge m) ∘ ((site.chart o).symm : X → M))
+      (K_tot * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) / (u : ℝ) ^ 3) := by
+  intro lift driveSum K_tot
+  have widen : src_val ≤ src_val / (u : ℝ) :=
+    (le_div_iff₀ u.property).mpr ((mul_le_mul_of_nonneg_left small hsrc0).trans (mul_one _).le)
+  have hsource := mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left widen
+      (Real.rpow_nonneg site.positive.le (-(3 : ℝ) * par.η))) hCrow0
+  have hcharge (m : Fin (depth + 1)) : edgeBill m / (u : ℝ) ≤
+      (registeredTerminalDrive cost feed m.val + feed m) *
+        site.amplitude ^ (-(3 : ℝ) * par.η) * (src_val / (u : ℝ)) := by
+    rw [← mul_div_assoc]
+    exact div_le_div_of_nonneg_right (hedgeLe m) u.property.le
+  have hprofiles (m : Fin (depth + 1)) (k : ℕ) (hk : k ≤ grade m.val) :
+      RegisteredProfileCosts (grade m.val) k (A m) (B m) (a m) (b m)
+        ((u : ℝ) * (edgeBill m / (u : ℝ))) := by
+    have heq : (u : ℝ) * (edgeBill m / (u : ℝ)) = edgeBill m := by
+      field_simp [u.property.ne']
+    rw [heq]
+    exact hprof m k hk
+  have live := driven_terminal_sum_slowPair_unscaled (J := J) par N₁ j met c hc tensor metric
+    geo geoRef opΩ insideTarget op inside sample dom room order fits narrow small fit cg hg
+    rows β ξ right hf actual hphaseSm hphaseEq R I hRsm hIsm gate hgateComp hgateHeld hgateSm
+    hoff grade hgrade hcut A B a b cost feed nc nf (div_nonneg hsrc0 u.property.le) hCrow0
+    (hRjet.increase hsource) (hIjet.increase hsource)
+    (fun m ↦ edgeBill m / (u : ℝ)) hcharge hprofiles
+    U_edge V_edge hUsm hVsm hUsupp hVsupp hreps
+  refine live.increase (le_of_eq ?_)
+  dsimp only [K_tot, lift, driveSum]
+  field_simp [u.property.ne'] <;> ring
 
 end Leaf1ForcedSlowPair
 
@@ -1960,12 +2071,111 @@ theorem unscaled_driven_slot_to_ownerSolve
     ownerStrainError := ⟨err, hdef, herrJet.increase herr_le⟩
   }⟩
 
+/-! ### Cubic slow envelopes
+
+No change to the clock or to the quadratic-envelope construction.  Here a
+profile need not have a small prefactor; charge the full inverse cube and
+use the factor three bought in the common entrance limit.
+-/
+theorem cubic_clock_strict {δ u : ℝ} (hd : 0 < δ) (hu : 0 < u) (hw : δ ≤ 2 * u ^ 2) :
+    (u ^ 3)⁻¹ ≤ (2 * Real.sqrt 2) * δ ^ (-(3 / 2) : ℝ) ∧ 2 * Real.sqrt 2 < 3 := by
+  have sq := Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
+  have small : 2 * Real.sqrt 2 < 3 := by nlinarith [sq_nonneg (2 * Real.sqrt 2 - 3)]
+  have halve : Real.sqrt δ ≤ Real.sqrt 2 * u := by
+    calc
+      Real.sqrt δ ≤ Real.sqrt (2 * u ^ 2) := Real.sqrt_le_sqrt hw
+      _ = _ := by rw [Real.sqrt_mul (by norm_num), Real.sqrt_sq hu.le]
+  have upper : δ ^ ((3 : ℝ) / 2) ≤ 2 * Real.sqrt 2 * u ^ 3 := by
+    calc
+      δ ^ ((3 : ℝ) / 2) = (Real.sqrt δ)^3 := by
+        rw [Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast hd.le]
+        congr 1
+        norm_num
+      _ ≤ (Real.sqrt 2 * u)^3 := pow_le_pow_left₀ (Real.sqrt_nonneg _) halve 3
+      _ = _ := by rw [mul_pow, pow_succ (Real.sqrt 2) 2, sq]
+  refine ⟨?_, small⟩
+  rw [Real.rpow_neg hd.le, ← div_eq_mul_inv]
+  apply (le_div_iff₀ (Real.rpow_pos_of_pos hd _)).mpr
+  rw [mul_comm, ← div_eq_mul_inv]
+  exact (div_le_iff₀ (pow_pos hu 3)).mpr upper
+
+theorem cubic_clock_fee {δ u f : ℝ} (hd : 0 < δ) (hu : 0 < u) (hw : δ ≤ 2 * u ^ 2)
+    (hf : 0 ≤ f) : f / u ^ 3 ≤ 3 * f * δ ^ (-(3 / 2) : ℝ) := by
+  obtain ⟨clock, strict⟩ := cubic_clock_strict hd hu hw
+  calc
+    f / u ^ 3 = f * (u ^ 3)⁻¹ := div_eq_mul_inv _ _
+    _ ≤ f * (3 * δ ^ (-(3 / 2) : ℝ)) :=
+      mul_le_mul_of_nonneg_left
+        (clock.trans (mul_le_mul_of_nonneg_right strict.le (Real.rpow_nonneg hd.le _))) hf
+    _ = _ := by ring
+
+private theorem quadratic_clock_fee {δ u f : ℝ} (hd : 0 < δ) (h1 : δ ≤ 1)
+    (hu : 0 < u) (hw : δ ≤ 2 * u ^ 2) (hf : 0 ≤ f) :
+    f / u ^ 2 ≤ 2 * f * δ ^ (-(3 / 2) : ℝ) := by
+  have inv : (u ^ 2)⁻¹ ≤ 2 * δ ^ (-1 : ℝ) := by
+    rw [Real.rpow_neg_one, ← div_eq_mul_inv]
+    apply (le_div_iff₀ hd).mpr
+    rw [mul_comm, ← div_eq_mul_inv]
+    exact (div_le_iff₀ (sq_pos_of_pos hu)).mpr hw
+  calc
+    f / u ^ 2 = f * (u ^ 2)⁻¹ := div_eq_mul_inv _ _
+    _ ≤ f * (2 * δ ^ (-(3 / 2) : ℝ)) := by
+      apply mul_le_mul_of_nonneg_left _ hf
+      exact inv.trans (mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_exponent_ge hd h1 (by norm_num)) (by norm_num))
+    _ = _ := by ring
+
+private theorem cubic_quoted_velocity {δ u K price : ℝ}
+    (hd : 0 < δ) (hu : 0 < u) (hw : δ ≤ 2 * u ^ 2) (hK : 0 ≤ K)
+    (paid : price * u = K) :
+    price / u ^ 2 ≤ 3 * K * δ ^ (-(3 / 2) : ℝ) := by
+  refine le_trans (le_of_eq ?_) (cubic_clock_fee hd hu hw hK)
+  rw [← paid]
+  field_simp [hu.ne'] <;> ring
+
+private theorem charged_history_invoice {u K price gain coeff : ℝ} (hu : 0 < u)
+    (hp : price * u ≤ K) (hg : 0 ≤ gain) (hc : 0 ≤ coeff) :
+    u ^ 3 * (coeff * (price * gain / u ^ 2)) ≤ K * gain * coeff := by
+  calc
+    _ = price * u * gain * coeff := by field_simp [hu.ne'] <;> ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hp hg) hc
+
+
+def cubicBid (K : ℝ≥0) (u : Pos) : ℝ≥0 :=
+  ⟨(K : ℝ) / (u : ℝ), div_nonneg K.property u.property.le⟩
+
+theorem cubicBid_paid (K : ℝ≥0) (u : Pos) :
+    (cubicBid K u : ℝ) * (u : ℝ) = (K : ℝ) :=
+  div_mul_cancel₀ _ u.property.ne'
+
+theorem cubicBid_speed (K : ℝ≥0) (u : Pos) {L f : ℝ} (hL : L ≤ (K : ℝ)) (hf : 0 ≤ f) :
+    L * f / (u : ℝ) ^ 3 ≤ (cubicBid K u : ℝ) * f / (u : ℝ) ^ 2 := by
+  refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hL hf)
+    (pow_nonneg u.property.le 3)).trans (le_of_eq ?_)
+  change (K : ℝ) * f / (u : ℝ) ^ 3 = ((K : ℝ) / (u : ℝ)) * f / (u : ℝ) ^ 2
+  field_simp [u.property.ne'] <;> ring
+
+/-- The original owner, at a local price whose product with the actual
+pulse width is the fixed quote.  No field, clock or strain is changed. -/
+structure CubicDrivenOwnerSolve
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : MixedPhysicalSite Key idx n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    {U V Z : MixedPhysicalWeight Key n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (a : Fin G.count) where
+  slotPrice : ℝ≥0
+  base : UnscaledDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
+    origin mesh cellIdx freq slotPrice C_err γ_err a
+  paid : (slotPrice : ℝ) * (base.u : ℝ) = (K_slow : ℝ)
+
 omit [BoundarylessManifold IM M] in
-/-- **REGIME B MAIN CONSUMER 1: Unscaled Complete Single-Letter Package for `history_complete_split` (`i : Fin 3`)**.
-Even when `slowEnvelope` has the raw unscaled `1 / (u : ℝ)^2` factor (`UnscaledDrivenOwnerSolve`),
-`(u : ℝ)^(-2) ≤ 2 * site.δ⁻¹ ≤ 2 * site.δ^(-3/2)` still satisfies `quarticModeBill` at ALL stages
-`i = 0, 1, 2` with ZERO extra loss in `h` or `δ`! -/
-theorem unscaled_driven_harmonic_complete_split_package
+private theorem priced_owner_package
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
@@ -1988,6 +2198,7 @@ theorem unscaled_driven_harmonic_complete_split_package
         ((cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀).primaryCount.loss : ℝ) *
           (par.β + par.η))
     (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (factor : ℝ) (hfactor : 0 ≤ factor)
     (hmovGate :
       let depth := nativeGridFeedbackDepth n r
       let grade₀ := quarticFeedbackBase m₀ depth i
@@ -1998,7 +2209,7 @@ theorem unscaled_driven_harmonic_complete_split_package
       let src := (book.1 i).positiveRate
       let cntRate := historyFineCellRate idx n prices.primaryCount
       let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
-      (2 * (cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+      (factor * (cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
     (herrGate :
       let depth := nativeGridFeedbackDepth n r
       let grade₀ := quarticFeedbackBase m₀ depth i
@@ -2009,9 +2220,13 @@ theorem unscaled_driven_harmonic_complete_split_package
       let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
       ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
         site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (par.β + par.η)) ≤ 1)
-    (solves : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 →
+    (bids : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 → ℝ≥0)
+    (solves : ∀ (a : Fin G.count) (ha : (mixedGridLabel G.labels a).support.card ≤ 1),
       UnscaledDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
-        origin mesh cellIdx freq K_slow C_err γ_err a) :
+        origin mesh cellIdx freq (bids a ha) C_err γ_err a)
+    (hpay : ∀ (a : Fin G.count) (ha : (mixedGridLabel G.labels a).support.card ≤ 1),
+      (bids a ha : ℝ) / ((solves a ha).u : ℝ) ^ 2 ≤
+        factor * (K_slow : ℝ) * site.δ ^ (-(3 / 2) : ℝ)) :
     let live := site.withMaterialPhases phase wave
     let depth := nativeGridFeedbackDepth n r
     let grade₀ := quarticFeedbackBase m₀ depth i
@@ -2041,9 +2256,8 @@ theorem unscaled_driven_harmonic_complete_split_package
   let cntRate := historyFineCellRate idx n prices.primaryCount
   let speedRaw : ℝ := (K_slow : ℝ) * (site.amplitude ^ (-(3 : ℝ) * tau) *
     src.value site.amplitude site.δ tau i.val)
-  -- Uniform slot-independent upper bound `2 * speedRaw / site.δ` (using `site.δ ≤ 2 * u^2`!)
   let priceMov : ℝ := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq *
-    (2 * speedRaw / site.δ)
+    (factor * speedRaw * site.δ ^ (-(3 / 2) : ℝ))
   let priceErr : ℝ := forcingTransitionPrice (site.transition grade₀) grade₀ *
     ((C_err : ℝ) * site.amplitude ^ γ_err)
   have hT_ge : 1 ≤ site.transition grade₀ :=
@@ -2054,14 +2268,13 @@ theorem unscaled_driven_harmonic_complete_split_package
   have hCtr0 : 0 ≤ forcingTransitionPrice (site.transition grade₀) grade₀ :=
     transport_price_nn site grade₀
   have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
-  have hδ1 : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
   have hτ0 : 0 ≤ tau := add_nonneg par.beta_pos.le par.eta_pos.le
   have hspeedRaw0 : 0 ≤ speedRaw :=
     mul_nonneg (NNReal.coe_nonneg K_slow) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
       (src.value_nonneg site.positive.le hδpos.le tau i.val))
   have hpm0 : 0 ≤ priceMov :=
     mul_nonneg (harmonicObservedMovementFactor_nonneg grade₀ hT0 freq)
-      (div_nonneg (mul_nonneg (by norm_num) hspeedRaw0) hδpos.le)
+      (mul_nonneg (mul_nonneg hfactor hspeedRaw0) (Real.rpow_nonneg hδpos.le _))
   have hpe0 : 0 ≤ priceErr :=
     mul_nonneg hCtr0 (mul_nonneg (NNReal.coe_nonneg C_err) (Real.rpow_nonneg site.positive.le _))
   -- Build `(p, harm)` using the uniform movement price `priceMov`
@@ -2155,20 +2368,20 @@ theorem unscaled_driven_harmonic_complete_split_package
         rw [← mul_assoc, mul_inv_cancel₀ (hc_nz b z), one_mul]
       rw [hmul]
       exact hsr
-    have hspeed_le : speedRaw / (S₀.u : ℝ) ^ 2 ≤ 2 * speedRaw / site.δ := by
-      have hdiv : ((S₀.u : ℝ) ^ 2)⁻¹ ≤ 2 / site.δ := by
-        have h1 : site.δ * ((S₀.u : ℝ) ^ 2)⁻¹ ≤ 2 := by
-          rw [← div_eq_mul_inv]
-          exact (div_le_iff₀ (sq_pos_of_pos S₀.u.property)).mpr S₀.hclock
-        exact (le_div_iff₀ hδpos).mpr (by simpa only [mul_comm _ site.δ] using h1)
+    let gain := site.amplitude ^ (-(3 : ℝ) * tau) * src.value site.amplitude site.δ tau i.val
+    have hgain : 0 ≤ gain := mul_nonneg (Real.rpow_nonneg site.positive.le _)
+      (src.value_nonneg site.positive.le hδpos.le tau i.val)
+    have hspeed_le : (bids a ha : ℝ) * gain / (S₀.u : ℝ) ^ 2 ≤
+        factor * speedRaw * site.δ ^ (-(3 / 2) : ℝ) := by
       calc
-        speedRaw / (S₀.u : ℝ) ^ 2 = speedRaw * ((S₀.u : ℝ) ^ 2)⁻¹ := div_eq_mul_inv _ _
-        _ ≤ speedRaw * (2 / site.δ) := mul_le_mul_of_nonneg_left hdiv hspeedRaw0
-        _ = 2 * speedRaw / site.δ := by ring
+        _ = (bids a ha : ℝ) / (S₀.u : ℝ) ^ 2 * gain := by ring
+        _ ≤ factor * (K_slow : ℝ) * site.δ ^ (-(3 / 2) : ℝ) * gain :=
+          mul_le_mul_of_nonneg_right (hpay a ha) hgain
+        _ = _ := by dsimp only [speedRaw, gain]; ring
     have hslow_up := S₀.slowEnvelope.increase hspeed_le
     have hnat_pos := slowPair_to_observed_native site S₀.owner S₀.posMode S₀.imagSmooth
       S₀.hu1 S₀.hclock S₀.hfreq S₀.openDomain S₀.modeSupp hwin hdom
-      (div_nonneg (mul_nonneg (by norm_num) hspeedRaw0) hδpos.le) hslow_up
+      (mul_nonneg (mul_nonneg hfactor hspeedRaw0) (Real.rpow_nonneg hδpos.le _)) hslow_up
     have hnat : ∀ b z, z ∈ site.obs b →
         NativePacketBound (site.chart b) z (grade₀ + 2) site.δ (p a).realField (harm.packetValue b z a) ∧
         NativePacketBound (site.chart b) z (grade₀ + 2) site.δ (p a).imagField (harm.packetValue b z a) := by
@@ -2267,7 +2480,7 @@ theorem unscaled_driven_harmonic_complete_split_package
         rw [hzero.iteratedFDerivWithin (𝕜 := ℝ) deg hzO, iteratedFDerivWithin_zero]
         simp
     exact ⟨hread, hready, fun b z hz ↦ (hnat b z hz).2⟩
-  -- 2. `one`: quarticModeBill using `unscaled_movement_bill_of_margin` with `u_eff := √(site.δ / 2)`!
+  -- All active slots use one bound from the same movement gate.
   have hbill : quarticModeBill live i.succ grade₀ harm single := by
     intro b z hz
     let x := (site.chart b).symm z
@@ -2360,7 +2573,7 @@ theorem unscaled_driven_harmonic_complete_split_package
       (mul_le_mul_of_nonneg_right hLsum_le hτ0).trans
         (physicalSamplingParameters_stage_total_fee n r Ktot hK0)
     have hmargin := harmonic_movement_exponent_margin par hLfee (le_rfl : (3 : ℝ) ≤ 3)
-    have hmovGate' : (2 * (cntRate.coefficient : ℝ) *
+    have hmovGate' : (factor * (cntRate.coefficient : ℝ) *
         (harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)) *
         (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1 := hmovGate
     have herrGate' : ((cntRate.coefficient : ℝ) *
@@ -2370,18 +2583,22 @@ theorem unscaled_driven_harmonic_complete_split_package
     · rw [hsum_mov]
       refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hpm0)
         (pow_nonneg (Real.sqrt_nonneg _) _)).trans ?_
-      let u_eff : ℝ := Real.sqrt (site.δ / 2)
-      have hu_eff_pos : 0 < u_eff := Real.sqrt_pos.mpr (by positivity)
-      have hu_eff_sq : u_eff ^ 2 = site.δ / 2 := Real.sq_sqrt (by positivity)
-      have hclock_eff : site.δ ≤ 2 * u_eff ^ 2 := by rw [hu_eff_sq]; linarith
-      have hstep := unscaled_movement_bill_of_margin (i := i)
-        site.positive site.small hδpos hδ1 hu_eff_pos hclock_eff
+      have hδpow : site.δ ^ (-3 * (i.val : ℝ) / 2) *
+          (factor * site.δ ^ (-(3 / 2) : ℝ)) ≤ factor * site.δ ^ (-3 * (i.succ.val : ℝ) / 2) := by
+        calc
+          _ = factor * (site.δ ^ (-3 * (i.val : ℝ) / 2) * site.δ ^ (-(3 / 2) : ℝ)) := by ring
+          _ = _ := by
+            rw [← Real.rpow_add hδpos]
+            simp only [Fin.val_succ, Nat.cast_add, Nat.cast_one]
+            congr 2
+            ring
+      have hstep := movement_bill_from_width (i := i)
+        site.positive site.small hδpos hfactor hδpow
         (NNReal.coe_nonneg cntRate.coefficient) hCmov0
         (NNReal.coe_nonneg src.coefficient) hmargin hmovGate'
       refine le_trans (le_of_eq ?_) hstep
-      rw [hu_eff_sq]
       dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speedRaw, ForcingSeedRate.value, tau]
-      field_simp [hδpos.ne']
+      ring
     · intro deg _
       rw [hsum_err deg]
       refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hpe0)
@@ -2409,15 +2626,160 @@ theorem unscaled_driven_harmonic_complete_split_package
     fun a ha ↦ ⟨(hsingle_and_imag a ha).1, (hsingle_and_imag a ha).2.1⟩,
     hbill, hrooms, fun a ha ↦ (hsingle_and_imag a ha).2.2, hloc⟩
 
+omit [BoundarylessManifold IM M] in
+/-- **REGIME B MAIN CONSUMER 1: Unscaled Complete Single-Letter Package for `history_complete_split` (`i : Fin 3`)**.
+Even when `slowEnvelope` has the raw unscaled `1 / (u : ℝ)^2` factor (`UnscaledDrivenOwnerSolve`),
+`(u : ℝ)^(-2) ≤ 2 * site.δ⁻¹ ≤ 2 * site.δ^(-3/2)` still satisfies `quarticModeBill` at ALL stages
+`i = 0, 1, 2` with ZERO extra loss in `h` or `δ`! -/
+theorem unscaled_driven_harmonic_complete_split_package
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : MixedPhysicalSite Key idx n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    {U V Z : MixedPhysicalWeight Key n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (rooms : roomPaletteBound site phase wave G cover)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (uniqueCell : Injective (fun c ↦ (G.origin c, cellIdx c)))
+    (sourceBody : ∀ c, G.body c = site.chart (G.origin c) '' tsupport (G.partition c))
+    (charged : cover.countRate ≤
+      (cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀).primaryCount.coefficient)
+    (lossBound :
+      let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+      let par := pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas win r m₀ rawRates cost
+      (cover.loss : ℝ) ≤
+        ((cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀).primaryCount.loss : ℝ) *
+          (par.β + par.η))
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (hmovGate :
+      let depth := nativeGridFeedbackDepth n r
+      let grade₀ := quarticFeedbackBase m₀ depth i
+      let rates := fun t : Fin 3 ↦ (rawRates t).buffered
+      let prices := cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀
+      let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
+        j dual basis m₀ depth rates prices (nativeGridCountRate idx n)
+      let src := (book.1 i).positiveRate
+      let cntRate := historyFineCellRate idx n prices.primaryCount
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      (2 * (cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+    (herrGate :
+      let depth := nativeGridFeedbackDepth n r
+      let grade₀ := quarticFeedbackBase m₀ depth i
+      let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+      let prices := cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀
+      let par := pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas win r m₀ rawRates cost
+      let cntRate := historyFineCellRate idx n prices.primaryCount
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (par.β + par.η)) ≤ 1)
+    (solves : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      UnscaledDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
+        origin mesh cellIdx freq K_slow C_err γ_err a) :
+    let live := site.withMaterialPhases phase wave
+    let depth := nativeGridFeedbackDepth n r
+    let grade₀ := quarticFeedbackBase m₀ depth i
+    let single := fun a : Fin G.count ↦ (mixedGridLabel G.labels a).support.card ≤ 1
+    ∃ (harm : QuarticComponentData n idx G.count) (p : Fin G.count → QuarticModeField n M),
+      (∀ a (ha : single a), p a = (solves a ha).orientedMode) ∧
+      (∀ a, single a →
+        G.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (p a)) ∧
+      quarticModeBill live i.succ grade₀ harm single ∧
+      (∃ W : Cut → Set M, (∀ c, IsClosed (W c)) ∧ (∀ c, tsupport (G.partition c) ⊆ W c) ∧
+        ∀ a, single a → tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ W (mixedGridCell G.labels a)) ∧
+      (∀ a, single a → ∀ b z, z ∈ site.obs b →
+        NativePacketBound (site.chart b) z (grade₀ + 2) site.δ (p a).imagField (harm.packetValue b z a)) ∧
+      ((∀ a (ha : single a), (solves a ha).room ⊆ closure (localSourceSet site phase wave G a)) →
+        ∀ a, single a →
+          tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
+            closure (localSourceSet site phase wave G a)) := by
+  refine priced_owner_package (q := q) j dual basis site phase wave G r m₀ rawRates cost
+    cover rooms origin mesh cellIdx uniqueCell sourceBody charged lossBound freq K_slow C_err γ_err
+    2 (by norm_num) hmovGate herrGate (fun _ _ ↦ K_slow) solves ?_
+  intro a ha
+  have hd : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have hs : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+  exact quadratic_clock_fee hd hs (solves a ha).u.property (solves a ha).hclock
+    (NNReal.coe_nonneg K_slow)
+
+omit [BoundarylessManifold IM M] in
+theorem cubic_driven_harmonic_complete_split_package
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : MixedPhysicalSite Key idx n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    {U V Z : MixedPhysicalWeight Key n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (rooms : roomPaletteBound site phase wave G cover)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (uniqueCell : Injective (fun c ↦ (G.origin c, cellIdx c)))
+    (sourceBody : ∀ c, G.body c = site.chart (G.origin c) '' tsupport (G.partition c))
+    (charged : cover.countRate ≤
+      (cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀).primaryCount.coefficient)
+    (lossBound :
+      let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+      let par := pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas win r m₀ rawRates cost
+      (cover.loss : ℝ) ≤
+        ((cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀).primaryCount.loss : ℝ) *
+          (par.β + par.η))
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (hmovGate :
+      let depth := nativeGridFeedbackDepth n r
+      let grade₀ := quarticFeedbackBase m₀ depth i
+      let rates := fun t : Fin 3 ↦ (rawRates t).buffered
+      let prices := cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀
+      let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
+        j dual basis m₀ depth rates prices (nativeGridCountRate idx n)
+      let src := (book.1 i).positiveRate
+      let cntRate := historyFineCellRate idx n prices.primaryCount
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      (3 * (cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+    (herrGate :
+      let depth := nativeGridFeedbackDepth n r
+      let grade₀ := quarticFeedbackBase m₀ depth i
+      let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+      let prices := cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀
+      let par := pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas win r m₀ rawRates cost
+      let cntRate := historyFineCellRate idx n prices.primaryCount
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (par.β + par.η)) ≤ 1)
+    (solves : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      CubicDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
+        origin mesh cellIdx freq K_slow C_err γ_err a) :
+    let live := site.withMaterialPhases phase wave
+    let depth := nativeGridFeedbackDepth n r
+    let grade₀ := quarticFeedbackBase m₀ depth i
+    let single := fun a : Fin G.count ↦ (mixedGridLabel G.labels a).support.card ≤ 1
+    ∃ (harm : QuarticComponentData n idx G.count) (p : Fin G.count → QuarticModeField n M),
+      (∀ a (ha : single a), p a = (solves a ha).base.orientedMode) ∧
+      (∀ a, single a →
+        G.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (p a)) ∧
+      quarticModeBill live i.succ grade₀ harm single ∧
+      (∃ W : Cut → Set M, (∀ c, IsClosed (W c)) ∧ (∀ c, tsupport (G.partition c) ⊆ W c) ∧
+        ∀ a, single a → tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ W (mixedGridCell G.labels a)) ∧
+      (∀ a, single a → ∀ b z, z ∈ site.obs b →
+        NativePacketBound (site.chart b) z (grade₀ + 2) site.δ (p a).imagField (harm.packetValue b z a)) ∧
+      ((∀ a (ha : single a), (solves a ha).base.room ⊆ closure (localSourceSet site phase wave G a)) →
+        ∀ a, single a →
+          tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
+            closure (localSourceSet site phase wave G a)) := by
+  refine priced_owner_package (q := q) j dual basis site phase wave G r m₀ rawRates cost
+    cover rooms origin mesh cellIdx uniqueCell sourceBody charged lossBound freq K_slow C_err γ_err
+    3 (by norm_num) hmovGate herrGate (fun a ha ↦ (solves a ha).slotPrice)
+    (fun a ha ↦ (solves a ha).base) ?_
+  intro a ha
+  have hd : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  exact cubic_quoted_velocity hd (solves a ha).base.u.property (solves a ha).base.hclock
+    (NNReal.coe_nonneg K_slow) (solves a ha).paid
+
 omit [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq Cut] in
-/-- **REGIME B MAIN CONSUMER 2: Unscaled `HistoryHarmonicReceipts` Producer (`t : Fin 2`)**.
-Uses the exact cancellation `(u : ℝ)^3 * (fee / (u : ℝ)^2) = (u : ℝ) * fee ≤ 1 * fee`!
-Therefore, EVEN for raw unscaled folded sources (`UnscaledDrivenOwnerSolve`), it produces
-`HistoryHarmonicReceipts ... (prestateHarmonicFixed n r m₀ t freq K_slow) prestateDrivenGrowth`
-with the **EXACT SAME** concrete `(fixed_t, 3)` — plugging directly into BOTH
-`Neon2UnifiedBudget.exists_unified_fourth_budget_cap` AND
-`Neon2TwoTierUnifiedBudget.twoTier_zeroMean_stage1_unpadded_velocity`! -/
-theorem unscaled_driven_harmonic_receipts
+private theorem priced_history_receipts
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
@@ -2435,9 +2797,12 @@ theorem unscaled_driven_harmonic_receipts
         A.modes a = p b ∧ A.data.wavelength a = harm.wavelength b)
     (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
     (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
-    (solves : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 →
+    (bids : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 → ℝ≥0)
+    (solves : ∀ (b : Fin G.count) (hb : (mixedGridLabel G.labels b).support.card ≤ 1),
       UnscaledDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
-        origin mesh cellIdx freq K_slow C_err γ_err b)
+        origin mesh cellIdx freq (bids b hb) C_err γ_err b)
+    (hpay : ∀ (b : Fin G.count) (hb : (mixedGridLabel G.labels b).support.card ≤ 1),
+      (bids b hb : ℝ) * ((solves b hb).u : ℝ) ≤ (K_slow : ℝ))
     (hp : ∀ b (hb : (mixedGridLabel G.labels b).support.card ≤ 1), p b = (solves b hb).orientedMode) :
     HistoryHarmonicReceipts j dual basis site phase wave r m₀ rawRates cost A
       origin mesh cellIdx (prestateHarmonicFixed n r m₀ t freq K_slow) prestateDrivenGrowth := by
@@ -2459,13 +2824,13 @@ theorem unscaled_driven_harmonic_receipts
   let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
     j dual basis m₀ depth rates prices (nativeGridCountRate idx n)
   let src := (book.1 t.castSucc).positiveRate
-  let speedRaw : ℝ := (K_slow : ℝ) * (site.amplitude ^ (-(3 : ℝ) * tau) *
+  let speedRaw : ℝ := (bids b hb : ℝ) * (site.amplitude ^ (-(3 : ℝ) * tau) *
     src.value site.amplitude site.δ tau t.val)
   let speed : ℝ := speedRaw / (S₀.u : ℝ) ^ 2
   let fee : ℝ := (harmonicVelocityFactor grade₀ freq : ℝ) * speed
   have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
   have hspeedRaw0 : 0 ≤ speedRaw :=
-    mul_nonneg (NNReal.coe_nonneg K_slow) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
+    mul_nonneg (NNReal.coe_nonneg (bids b hb)) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
       (src.value_nonneg site.positive.le hδpos.le tau t.val))
   have hspeed0 : 0 ≤ speed := div_nonneg hspeedRaw0 (sq_nonneg _)
   have hre_eq : A.output.weight.realField a = S₀.posMode.realField := by
@@ -2502,30 +2867,21 @@ theorem unscaled_driven_harmonic_receipts
   have hsuppA : tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ S₀.room := by
     rw [hmode, hp b hb]
     exact S₀.orientedMode_fields.2.2.2
-  have hfeeRaw0 : 0 ≤ (harmonicVelocityFactor grade₀ freq : ℝ) * speedRaw :=
-    mul_nonneg (NNReal.coe_nonneg _) hspeedRaw0
-  -- Exact `(u : ℝ)^3 / (u : ℝ)^2 = (u : ℝ) ≤ 1` cancellation!
   have hcube : (S₀.u : ℝ) ^ 3 * fee ≤
       src.value site.amplitude site.δ tau t.val *
         site.amplitude ^ (-(prestateDrivenGrowth : ℝ) * tau) *
         (prestateHarmonicFixed n r m₀ t freq K_slow : ℝ) := by
-    have hcancel : (S₀.u : ℝ) ^ 3 * fee = (S₀.u : ℝ) * ((harmonicVelocityFactor grade₀ freq : ℝ) * speedRaw) := by
-      unfold fee speed
-      have hu0 : (S₀.u : ℝ) ≠ 0 := S₀.u.property.ne'
-      field_simp [hu0]
-    rw [hcancel]
-    calc
-      (S₀.u : ℝ) * ((harmonicVelocityFactor grade₀ freq : ℝ) * speedRaw)
-          ≤ 1 * ((harmonicVelocityFactor grade₀ freq : ℝ) * speedRaw) :=
-            mul_le_mul_of_nonneg_right S₀.hu1 hfeeRaw0
-      _ = src.value site.amplitude site.δ tau t.val *
-            site.amplitude ^ (-(prestateDrivenGrowth : ℝ) * tau) *
-            (prestateHarmonicFixed n r m₀ t freq K_slow : ℝ) := by
-          have h3 : (prestateDrivenGrowth : ℝ) = 3 := rfl
-          rw [h3]
-          dsimp only [speedRaw, prestateHarmonicFixed, grade₀, depth]
-          push_cast
-          ring
+    have h3 : (prestateDrivenGrowth : ℝ) = 3 := rfl
+    rw [h3]
+    have hgain : 0 ≤ site.amplitude ^ (-(3 : ℝ) * tau) *
+        src.value site.amplitude site.δ tau t.val :=
+      mul_nonneg (Real.rpow_nonneg site.positive.le _)
+        (src.value_nonneg site.positive.le hδpos.le tau t.val)
+    refine le_trans (charged_history_invoice S₀.u.property (hpay b hb) hgain
+      (NNReal.coe_nonneg (harmonicVelocityFactor grade₀ freq))) (le_of_eq ?_)
+    dsimp only [prestateHarmonicFixed, grade₀, depth]
+    push_cast
+    ring
   refine ⟨S₀.owner, S₀.domain, S₀.sample, S₀.u, fee,
     S₀.openDomain, S₀.sampleSub, S₀.targetSub,
     (Set.image_mono S₀.sampleSub).trans S₀.domainInWindow, ?_, hsuppA.trans S₀.roomInSample,
@@ -2533,6 +2889,75 @@ theorem unscaled_driven_harmonic_receipts
   intro y hy
   rw [horig, hcell]
   exact S₀.roomInBall y (hsuppA hy)
+
+omit [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq Cut] in
+/-- **REGIME B MAIN CONSUMER 2: Unscaled `HistoryHarmonicReceipts` Producer (`t : Fin 2`)**.
+Uses the exact cancellation `(u : ℝ)^3 * (fee / (u : ℝ)^2) = (u : ℝ) * fee ≤ 1 * fee`!
+Therefore, EVEN for raw unscaled folded sources (`UnscaledDrivenOwnerSolve`), it produces
+`HistoryHarmonicReceipts ... (prestateHarmonicFixed n r m₀ t freq K_slow) prestateDrivenGrowth`
+with the **EXACT SAME** concrete `(fixed_t, 3)` — plugging directly into BOTH
+`Neon2UnifiedBudget.exists_unified_fourth_budget_cap` AND
+`Neon2TwoTierUnifiedBudget.twoTier_zeroMean_stage1_unpadded_velocity`! -/
+theorem unscaled_driven_harmonic_receipts
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : MixedPhysicalSite Key idx n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    {U V Z : MixedPhysicalWeight Key n M} {t : Fin 2}
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (A : RegisteredSplitStage (q := q) j dual basis site phase wave r m₀ rawRates cost U V Z t.castSucc Cut)
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z t.castSucc Cut)
+    (harm : QuarticComponentData n idx G.count) (p : Fin G.count → QuarticModeField n M)
+    (same : A.spectrum = G)
+    (retained : ∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1 →
+      ∃ b : Fin G.count, mixedGridCell A.spectrum.labels a = mixedGridCell G.labels b ∧
+        mixedGridLabel A.spectrum.labels a = mixedGridLabel G.labels b ∧
+        A.modes a = p b ∧ A.data.wavelength a = harm.wavelength b)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (solves : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 →
+      UnscaledDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
+        origin mesh cellIdx freq K_slow C_err γ_err b)
+    (hp : ∀ b (hb : (mixedGridLabel G.labels b).support.card ≤ 1), p b = (solves b hb).orientedMode) :
+    HistoryHarmonicReceipts j dual basis site phase wave r m₀ rawRates cost A
+      origin mesh cellIdx (prestateHarmonicFixed n r m₀ t freq K_slow) prestateDrivenGrowth := by
+  refine priced_history_receipts (q := q) j dual basis site phase wave r m₀ rawRates cost A G
+    harm p same retained origin mesh cellIdx freq K_slow C_err γ_err
+    (fun _ _ ↦ K_slow) solves ?_ hp
+  intro b hb
+  exact (mul_le_mul_of_nonneg_left (solves b hb).hu1 (NNReal.coe_nonneg K_slow)).trans
+    (mul_one (K_slow : ℝ)).le
+
+omit [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq Cut] in
+theorem cubic_driven_harmonic_receipts
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : MixedPhysicalSite Key idx n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    {U V Z : MixedPhysicalWeight Key n M} {t : Fin 2}
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (A : RegisteredSplitStage (q := q) j dual basis site phase wave r m₀ rawRates cost U V Z t.castSucc Cut)
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z t.castSucc Cut)
+    (harm : QuarticComponentData n idx G.count) (p : Fin G.count → QuarticModeField n M)
+    (same : A.spectrum = G)
+    (retained : ∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1 →
+      ∃ b : Fin G.count, mixedGridCell A.spectrum.labels a = mixedGridCell G.labels b ∧
+        mixedGridLabel A.spectrum.labels a = mixedGridLabel G.labels b ∧
+        A.modes a = p b ∧ A.data.wavelength a = harm.wavelength b)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (solves : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 →
+      CubicDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
+        origin mesh cellIdx freq K_slow C_err γ_err b)
+    (hp : ∀ b (hb : (mixedGridLabel G.labels b).support.card ≤ 1), p b = (solves b hb).base.orientedMode) :
+    HistoryHarmonicReceipts j dual basis site phase wave r m₀ rawRates cost A
+      origin mesh cellIdx (prestateHarmonicFixed n r m₀ t freq K_slow) prestateDrivenGrowth := by
+  refine priced_history_receipts (q := q) j dual basis site phase wave r m₀ rawRates cost A G
+    harm p same retained origin mesh cellIdx freq K_slow C_err γ_err
+    (fun b hb ↦ (solves b hb).slotPrice) (fun b hb ↦ (solves b hb).base)
+    (fun b hb ↦ (solves b hb).paid.le) hp
 
 end DownstreamConsumers
 
