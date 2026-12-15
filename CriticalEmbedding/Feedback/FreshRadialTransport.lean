@@ -109,7 +109,7 @@ private theorem freshRadial_indexed
       mul_le_mul_of_nonneg_left (L₀.norm_compContinuousMultilinearMap_le _)
         (pow_nonneg b.property.le _)
     _ = ‖L₀‖*((b:ℝ)^h * ‖iteratedFDeriv ℝ (h+1) (graphMaterialProjection N) y‖) := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left hjet (norm_nonneg _)
+    _ ≤ _ := mul_le_mul_of_nonneg_left hjet (norm_nonneg L₀)
 
 private theorem freshRadial_weighted_actions
     (N : NormalMeanChart S k F e σ) (G : X → Y) (J : ℕ) (b : Pos) (U : Set X)
@@ -163,7 +163,7 @@ private theorem freshRadial_weighted_actions
     have seen := cost.budget.2.2 h hl y hy
     have raw : ContDiffOn ℝ ∞ f N.domain := by
       have g := cost.smooth.const_smul ((b:ℝ)⁻¹)
-      simpa only [inv_smul_smul₀ b.property.ne'] using g
+      simpa only [Pi.smul_apply,inv_smul_smul₀ b.property.ne'] using g
     have smoothF : ContDiffAt ℝ h f y := (raw.contDiffAt (N.openDomain.mem_nhds (sub hy))).of_le (by simp)
     rw [iteratedFDeriv_const_smul_apply smoothF,norm_smul,Real.norm_eq_abs,abs_of_pos b.property,
       ←mul_assoc,←pow_succ] at seen
