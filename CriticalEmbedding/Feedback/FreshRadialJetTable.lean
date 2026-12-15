@@ -236,7 +236,8 @@ theorem table_price (K : Set Z) (ck : IsCompact K)
     refine ⟨hp,?_,hb⟩
     simpa only [mem_closedBall,dist_zero_right] using pay_norm T z Y d b C₀ hb.1 cp seg
   have degree := normalizeHistory_member_degree (b:ℂ) vs s
-    (transportCoefficients_length ..) graded f hf
+    (transportCoefficients_length (T.operators 1 (H p) z) matrix (L p) (B p) 1 (U p) s (R p))
+    graded f hf
   have same : fs.map (fun g => g q) = normalizeHistory (b:ℂ) vs := by
     unfold fs
     rw [materialCoefficients_eval]
@@ -252,8 +253,9 @@ theorem table_price (K : Set Z) (ck : IsCompact K)
 
 section Prepay
 open Manifold IsManifold Bundle
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace V M]
-    [IsManifold 𝓘(ℝ,V) ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [T2Space M]
 variable {k : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
     [FiniteDimensional ℝ S] {Z₀ : Type*} [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀]
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
