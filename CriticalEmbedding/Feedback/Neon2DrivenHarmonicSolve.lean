@@ -3165,3 +3165,316 @@ end InstalledOccupiedLabels
 
 end CriticalEmbedding.Feedback.Neon2OccupiedNonzero
 end
+
+noncomputable section
+open Set Function Metric Filter Manifold IsManifold Bundle
+open scoped BigOperators ContDiff Topology NNReal Classical
+namespace CriticalEmbedding.Convergence.RegisteredGridSpectrum
+open Endpoint Installation Correction.Phase1 Smoothing
+open GlobalEmbedding.Paper GlobalEmbedding.Offline CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic CriticalEmbedding.Phase1
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+variable {idx M : Type*} {n : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S] [Fintype idx] [DecidableEq idx]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,E n) M]
+local notation "X" => E n
+local notation "Pos" => {r : ℝ // 0 < r}
+local notation "Key" => ℕ ⊕ ℕ
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
+local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+
+/-- Scalar version of the transition estimate: the field is the mask itself,
+not a tangent operator, so there is no extra Jacobian or inverse grid loss. -/
+private theorem signed_gate_transition {N : ℕ} {v : Pos} (hv : (v:ℝ) ≤ 1)
+    {U O : Set X} {z : X} (openU : IsOpen U) (openO : IsOpen O)
+    (center : z ∈ U) (R : X → X) (reg : ContDiffOn ℝ ∞ R U) (maps : MapsTo R U O)
+    (T : ℝ≥0) (tr : ∀ k, 1 ≤ k → k ≤ N → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k)
+    {f : X → ℝ} {C : ℝ} (src : ForcingJet N v O {R z} f C) :
+    ForcingJet N v U {z} (f ∘ R) ((∑ p ∈ Finset.range (N+1), (p.factorial:ℝ)*(T:ℝ)^p)*C) := by
+  let A := ∑ p ∈ Finset.range (N+1), (p.factorial:ℝ)*(T:ℝ)^p
+  have a0 : 0 ≤ A := Finset.sum_nonneg fun p _ ↦ mul_nonneg (Nat.cast_nonneg _) (pow_nonneg T.2 _)
+  have smooth := src.smooth.comp reg maps
+  refine ⟨smooth,smooth.of_le (by simp),mul_nonneg a0 src.budget.2.1,?_⟩
+  intro k hk y hy
+  have yz : y = z := Set.mem_singleton_iff.mp hy
+  subst y
+  let B := C/(v:ℝ)^k
+  have pos := pow_pos v.property k
+  have outer (p : ℕ) (hp : p ≤ k) : ‖iteratedFDerivWithin ℝ p f O (R z)‖ ≤ B := by
+    rw [iteratedFDerivWithin_of_isOpen p openO (maps center)]
+    apply (le_div_iff₀ pos).2
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one v.property.le hv hp) (norm_nonneg _)).trans
+      (src.budget.2.2 p (hp.trans hk) _ (by rfl))
+  have bound := norm_iteratedFDerivWithin_comp_le src.smooth reg (n := k) (by simp) openO.uniqueDiffOn
+    openU.uniqueDiffOn maps center (C := B) («D» := (T:ℝ)) outer (fun p h1 hp ↦ by
+      rw [iteratedFDerivWithin_of_isOpen p openU center]; exact tr p h1 (hp.trans hk))
+  have price : (k.factorial:ℝ)*(T:ℝ)^k ≤ A := Finset.single_le_sum
+    (f := fun p : ℕ ↦ (p.factorial:ℝ)*(T:ℝ)^p) (fun p _ ↦ by positivity) (Finset.mem_range.mpr (by omega))
+  calc
+    _ = (v:ℝ)^k*‖iteratedFDerivWithin ℝ k (f ∘ R) U z‖ := by rw [iteratedFDerivWithin_of_isOpen k openU center]
+    _ ≤ (v:ℝ)^k*((k.factorial:ℝ)*B*(T:ℝ)^k) := mul_le_mul_of_nonneg_left bound pos.le
+    _ = ((k.factorial:ℝ)*(T:ℝ)^k)*C := by dsimp only [B]; field_simp [pos.ne'] <;> ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right price src.budget.2.1
+
+/-- Prepay the actual mask on any occupied owner's observation window. -/
+theorem signed_gate_bill (atlas : BufferedScalarAtlas idx n M) (geo : MixedPriceGeometry atlas)
+    (carry : ∀ b, tsupport (atlas.part b) ⊆ geo.window b) (N : ℕ) :
+    ∃ cut : ℝ≥0, ∀ (L : Site), L.atlas = atlas →
+    ∀ (o : idx → X) (mesh : Pos), (mesh:ℝ) ≤ 1 →
+    ∀ (b : idx) (k : Fin n → ℤ) (i : idx) (d : Pos), (d:ℝ) ≤ mesh →
+    ∀ Ω : Set X, Ω ⊆ L.obs i →
+    ForcingJet N d Ω Ω (physicalGridMask L.atlas L.center L.scale o mesh b k ∘
+      ((L.chart i).symm : X → M)) (cut:ℝ) := by
+  let T := atlas.returnedVelocityTransition geo.window geo.closed geo.inside N
+  let cut := (∑ p ∈ Finset.range (N+1), (p.factorial:ℝ≥0)*T^p)*carrierObservationCutoffPrice atlas N
+  refine ⟨cut,?_⟩
+  intro L same o mesh small b k i d fit Ω inside
+  subst atlas
+  let e := L.chart b
+  let ob := L.chart i
+  let a := physicalGridMask L.atlas L.center L.scale o mesh b k
+  let mask := a ∘ (ob.symm : X → M)
+  have chart : Ω ⊆ ob.target :=
+    fun _ hz => nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff i) _ _ (inside hz)
+  have smooth : ContDiffOn ℝ ∞ mask Ω := by
+    intro z hz
+    exact (((physicalGridMask_smooth L.atlas L.center L.scale o mesh b k).contMDiffAt.comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) _ _)
+        (chart hz))).contDiffAt).contDiffWithinAt
+  refine ⟨smooth,smooth.of_le (by simp),cut.property,?_⟩
+  intro r hr z hz
+  by_cases live : ob.symm z ∈ tsupport a
+  · have present := physicalGridMask_tsupport L.atlas L.center L.scale o mesh b k live
+    have into : ob.symm z ∈ e.source := L.atlas.subordinate b present
+    let R := (e : M → X) ∘ (ob.symm : X → M)
+    let U := ob.target ∩ (ob.symm : X → M) ⁻¹' e.source
+    have op : IsOpen U := ob.isOpen_inter_preimage_symm e.open_source
+    have reg : ContDiffOn ℝ ∞ R U := maximalTransition_contDiffOn
+      (nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) _ _)
+      (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) _ _)
+    have maps : MapsTo R U e.target := fun _ h => e.map_source h.2
+    have hit : z ∈ U := ⟨chart hz,into⟩
+    have src := (carrierObservationCutoffPrice_spec L N o mesh small b k d fit e.target
+      e.open_target Subset.rfl (R z) (maps hit) ⟨_,live,rfl⟩ 0).1
+    have estimate := L.atlas.integerPacketTransitionCost_spec geo.window geo.closed geo.inside N
+    have trans (r : ℕ) (lo : 1 ≤ r) (hi : r ≤ N) : ‖iteratedFDeriv ℝ r R z‖ ≤ (T:ℝ)^r :=
+      estimate.2 L.center L.scale L.smallScale _ _ z (inside hz) (carry b present) r lo (by omega)
+    have cost := signed_gate_transition (fit.trans small) op e.open_target hit R reg maps T trans src
+    have same : EqOn mask ((a ∘ (e.symm : X → M)) ∘ R) U := by
+      intro y hy
+      change a (ob.symm y) = a (e.symm (e (ob.symm y)))
+      rw [e.left_inv hy.2]
+    have bound := (ForcingJet.congr op (Set.singleton_subset_iff.2 hit) cost same).budget.2.2 r hr z (by rfl)
+    change (d:ℝ)^r*‖iteratedFDeriv ℝ r mask z‖ ≤ (cut:ℝ)
+    dsimp only [cut]
+    push_cast
+    exact bound
+  · have zero : mask =ᶠ[𝓝 z] (fun _ : X => (0:ℝ)) :=
+      (notMem_tsupport_iff_eventuallyEq.mp live).comp_tendsto (ob.continuousAt_symm (chart hz))
+    change (d:ℝ)^r*‖iteratedFDeriv ℝ r mask z‖ ≤ (cut:ℝ)
+    rw [(zero.iteratedFDeriv ℝ r).eq_of_nhds]
+    cases r with
+    | zero => simpa using cut.property
+    | succ r =>
+      simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero r) (0:ℝ),Pi.zero_apply,
+        norm_zero,mul_zero] using cut.property
+
+/-- All three old positions retain their actual fields and coefficient
+budget at a single observation. The optional slots are not charged
+before they enter the recurrence. -/
+private theorem signed_owner_raw
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (U V Z : Weight) (o : idx)
+    (label : (Key) →₀ ℤ) (i : Fin 3) (mask : X → ℝ)
+    (N : ℕ) (v : Pos) (one : (v:ℝ) ≤ 1)
+    (Ω : Set X) (op : IsOpen Ω) (inside : Ω ⊆ L.obs o)
+    (P : ℝ≥0) (cut : ForcingJet N v Ω Ω mask (P:ℝ))
+    (a b c : ForcingSeedRate) (τ : ℝ) (tp : 0 ≤ τ)
+    (vu : ∀ x∈Ω,L.observedVelocityWindow U o N v a τ 0 x)
+    (vv : 1 ≤ i.val → ∀ x∈Ω,L.observedVelocityWindow V o N v b τ 1 x)
+    (vz : 2 ≤ i.val → ∀ x∈Ω,L.observedVelocityWindow Z o N v c τ 2 x) :
+    let e := L.chart o
+    let car := fun W : Weight => W.carriers (L.phase o) (L.wavelength o)
+    let rows := quarticFoldedSourceRows j (car U) (car V) (car Z) e e label i mask
+    let bill := foldedPhysicalSeedRate j N 1 (.fixed P) a b c i
+    let amount := bill.value L.amplitude L.δ τ i.val
+    ForcingJet N v Ω Ω rows.1 amount ∧ ForcingJet N v Ω Ω rows.2 amount := by
+  intro e car rows bill amount
+  have dp : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have nn : 0 ≤ amount := bill.value_nonneg L.positive.le dp.le τ _
+  have localRows (x : X) (hx : x ∈ Ω) :
+      ∃ D : Set X, IsOpen D ∧ x ∈ D ∧ IntegerReturnInput D {x} univ v N amount rows := by
+    let tab := fun W : Weight => WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
+    have read (W : Weight) (prior : ℕ) (rate : ForcingSeedRate) (live : Prop)
+        (field : live → L.observedVelocityWindow W o N v rate τ prior x) :
+        ∃ D : Set X, ∃ fees : Option (Fin W.weight.count) → ℝ, IsOpen D ∧ x ∈ D ∧
+          (live → FullVelocityJetTable (tab W) e N v D {x} fees ∧
+            rate.Pays L.amplitude L.δ τ prior (∑ l,fees l)) := by
+      by_cases enabled : live
+      · obtain ⟨D,fees,opened,hit,_,bounds⟩ := field enabled
+        exact ⟨D,fees,opened,hit,fun _ => bounds⟩
+      · exact ⟨univ,fun _ => 0,isOpen_univ,mem_univ _,fun h => (enabled h).elim⟩
+    obtain ⟨D₁,p,h₁,at₁,paid₁⟩ := read U 0 a True (fun _ => vu x hx)
+    obtain ⟨D₂,q,h₂,at₂,paid₂⟩ := read V 1 b (1 ≤ i.val) (fun h => vv h x hx)
+    obtain ⟨D₃,t,h₃,at₃,paid₃⟩ := read Z 2 c (2 ≤ i.val) (fun h => vz h x hx)
+    let D := Ω ∩ (D₁ ∩ (D₂ ∩ D₃))
+    have opened : IsOpen D := op.inter (h₁.inter (h₂.inter h₃))
+    have hit : x ∈ D := ⟨hx,at₁,at₂,at₃⟩
+    have sub : D ⊆ Ω := fun _ h => h.1
+    have g₁ : D ⊆ D₁ := fun _ h => h.2.1
+    have g₂ : D ⊆ D₂ := fun _ h => h.2.2.1
+    have g₃ : D ⊆ D₃ := fun _ h => h.2.2.2
+    have obs : D ⊆ e.target := fun _ h =>
+      nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff o) _ _ (inside (sub h))
+    let R := (e : M → X) ∘ (e.symm : X → M)
+    have self := sameChart_seed_transition e D obs
+    have sing : ({x}:Set X) ⊆ D := Set.singleton_subset_iff.2 hit
+    have moved : R '' ({x}:Set X) = {x} := by
+      rw [Set.image_singleton]; exact congrArg (fun z : X => ({z}:Set X)) (self.2.2 x hit).1
+    have gate : ForcingJet N v D {x} mask (P:ℝ) :=
+      ⟨cut.smooth.mono sub,cut.budget.1.mono sub,cut.budget.2.1,
+        fun k hk y hy => cut.budget.2.2 k hk y (sub (sing hy))⟩
+    have charge : (ForcingSeedRate.fixed P).Pays L.amplitude L.δ τ 0 (P:ℝ) :=
+      ForcingSeedRate.fixed_pays P.property le_rfl
+    have paid := quarticFoldedSourceRows_prepaid_seed j (car U) (car V) (car Z)
+      e e label i mask N v one D D {x} univ opened opened sing p q t 1 P gate
+      (fun y _ off => (off (mem_univ _)).elim) (.fixed P) a b c L.positive L.small dp tp charge
+      self.1 self.2.1 (fun y hy k lo _ => (self.2.2 y (sing hy)).2 k lo)
+      (by change FullVelocityJetTable _ e N v D (R '' {x}) _; rw [moved]; exact fullVelocityJetTable_restrict_domain (paid₁ trivial).1 g₁)
+      (paid₁ trivial).2
+      (fun h => ⟨by change FullVelocityJetTable _ e N v D (R '' {x}) _; rw [moved]; exact fullVelocityJetTable_restrict_domain (paid₂ h).1 g₂,(paid₂ h).2⟩)
+      (fun h => ⟨by change FullVelocityJetTable _ e N v D (R '' {x}) _; rw [moved]; exact fullVelocityJetTable_restrict_domain (paid₃ h).1 g₃,(paid₃ h).2⟩)
+    exact ⟨D,opened,hit,paid.1.1,paid.1.2.1,paid.1.2.2.1,fun k hk y hy =>
+      ⟨(paid.1.2.2.2 k hk y hy).1.trans paid.2.bound,(paid.1.2.2.2 k hk y hy).2.trans paid.2.bound⟩⟩
+  have smooth (x : X) (hx : x∈Ω) : ContDiffAt ℝ ∞ rows.1 x ∧ ContDiffAt ℝ ∞ rows.2 x := by
+    obtain ⟨D,opened,hit,both⟩ := localRows x hx
+    exact ⟨both.1.contDiffAt (opened.mem_nhds hit),both.2.1.contDiffAt (opened.mem_nhds hit)⟩
+  have sr : ContDiffOn ℝ ∞ rows.1 Ω := fun x hx => (smooth x hx).1.contDiffWithinAt
+  have si : ContDiffOn ℝ ∞ rows.2 Ω := fun x hx => (smooth x hx).2.contDiffWithinAt
+  refine ⟨⟨sr,sr.of_le (by simp),nn,?_⟩,⟨si,si.of_le (by simp),nn,?_⟩⟩
+  · intro k hk x hx
+    obtain ⟨_,_,_,both⟩ := localRows x hx
+    exact (both.2.2.2 k hk x (by rfl)).1
+  · intro k hk x hx
+    obtain ⟨_,_,_,both⟩ := localRows x hx
+    exact (both.2.2.2 k hk x (by rfl)).2
+
+def signedPulseRate (β τ : ℝ) (N : ℕ) (bill : ForcingSeedRate) : ForcingSeedRate :=
+  ⟨2^N*bill.coefficient,bill.loss+((N:ℝ)*β/τ).toNNReal⟩
+
+theorem signedPulseRate_value {β τ : ℝ} (N : ℕ) (bill : ForcingSeedRate)
+    (bn : 0 ≤ β) (tp : 0 < τ) {h δ : ℝ} (hp : 0 < h) (i : ℕ) :
+    (signedPulseRate β τ N bill).value h δ τ i =
+      ((2:ℝ)^N*h^(-((N:ℝ)*β))) * bill.value h δ τ i := by
+  unfold signedPulseRate ForcingSeedRate.value
+  simp only [NNReal.coe_add,NNReal.coe_mul,NNReal.coe_pow,NNReal.coe_ofNat,
+    Real.coe_toNNReal _ (div_nonneg (mul_nonneg (Nat.cast_nonneg N) bn) tp.le)]
+  rw [show -((bill.loss:ℝ)+(N:ℝ)*β/τ)*τ = -((N:ℝ)*β) + -(bill.loss:ℝ)*τ by
+      field_simp [tp.ne'] <;> ring,Real.rpow_add hp]
+  ring
+
+/-- The unit reserve in the positive low slot absorbs both the
+coefficient and the displacement cost. No low-to-high jet lift occurs. -/
+theorem signed_station_paid_rows
+    (N : ℕ) (raw old : ForcingSeedRate)
+    {h δ τ η : ℝ} (hp : 0 < h) (hu : h ≤ 1) (dp : 0 < δ) (tp : 0 < τ)
+    (en : η ≤ τ) (stage : ℕ) (loss : raw.loss + 2 ≤ old.loss)
+    (entered : (2:ℝ)^N * (raw.coefficient:ℝ) * h^τ ≤ 1) :
+    (2:ℝ)^N * h^(-η) * raw.value h δ τ stage ≤ old.positiveRate.value h δ τ stage := by
+  have l : (raw.loss:ℝ)+2 ≤ (old.loss:ℝ) := by exact_mod_cast loss
+  have atOne : (1:ℝ) ≤ (old.positiveRate.coefficient:ℝ) := by simp [ForcingSeedRate.positiveRate]
+  have h₀ : h^(-η + -(raw.loss:ℝ)*τ - τ) ≤ h^(-(old.loss:ℝ)*τ) :=
+    Real.rpow_le_rpow_of_exponent_ge hp hu (by linarith only [en,mul_le_mul_of_nonneg_right l tp.le])
+  have scale : 0 ≤ δ^(-3*(stage:ℝ)/2) := Real.rpow_nonneg dp.le _
+  calc
+    _ = ((2:ℝ)^N*(raw.coefficient:ℝ)*h^τ) *
+          h^(-η + -(raw.loss:ℝ)*τ - τ) * δ^(-3*(stage:ℝ)/2) := by
+      unfold ForcingSeedRate.value
+      rw [mul_assoc ((2:ℝ)^N*(raw.coefficient:ℝ)) (h^τ),← Real.rpow_add hp,
+        show τ+(-η + -(raw.loss:ℝ)*τ - τ) = -η + -(raw.loss:ℝ)*τ by ring,Real.rpow_add hp]
+      ring
+    _ ≤ (old.positiveRate.coefficient:ℝ)*h^(-(old.loss:ℝ)*τ)*δ^(-3*(stage:ℝ)/2) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul (entered.trans atOne) h₀
+        (Real.rpow_nonneg hp.le _) old.positiveRate.coefficient.property) scale
+    _ = _ := rfl
+
+/-- Read both signed rows of the actual owner mask, on the original
+occupied chart.  The three observations use the same point, order and
+width; the lower tariff is purchased by its loss gap and entry gate,
+not an estimate for higher derivatives inferred from that tariff. -/
+theorem signed_owner_cell_windows
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (atlas : BufferedScalarAtlas idx n M) (geo : MixedPriceGeometry atlas)
+    (carry : ∀ b, tsupport (atlas.part b) ⊆ geo.window b) (N : ℕ)
+    (L : Site) (same : L.atlas = atlas)
+    {Cut : Type*} [Fintype Cut] [DecidableEq Cut] {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (maskEq : ∀ t, (G.partition t : M → ℝ) =
+      physicalGridMask L.atlas L.center L.scale origin mesh (G.origin t) (cellIdx t))
+    (small : (mesh:ℝ) ≤ 1) (a₀ : Fin G.count) (o : idx) (key : Key) (k : ℤ)
+    (source : tsupport (G.partition (mixedGridCell G.labels a₀)) ⊆ (L.chart o).source)
+    (v : Pos) (fit : (v:ℝ) ≤ mesh)
+    (Ω : Set X) (op : IsOpen Ω) (inside : Ω ⊆ L.obs o)
+    (a b c : ForcingSeedRate) (β τ : ℝ) (bn : 0 ≤ β) (tp : 0 < τ)
+    (u : Pos) (linked : (u:ℝ) ≤ 2 * L.amplitude^(-β) * (v:ℝ))
+    (vu : ∀ x∈Ω,L.observedVelocityWindow U o N v a τ 0 x)
+    (vv : 1 ≤ i.val → ∀ x∈Ω,L.observedVelocityWindow V o N v b τ 1 x)
+    (vz : 2 ≤ i.val → ∀ x∈Ω,L.observedVelocityWindow Z o N v c τ 2 x) :
+    let cell := mixedGridCell G.labels a₀
+    let e := L.chart o
+    let car := fun W : Weight => W.carriers (L.phase o) (L.wavelength o)
+    let rows := quarticFoldedSourceRows j (car U) (car V) (car Z) e e (Finsupp.single key k)
+      i (G.ownerMask cell o)
+    let P := (signed_gate_bill atlas geo carry N).choose
+    let bill := foldedPhysicalSeedRate j N 1 (.fixed P) a b c i
+    let pair := fun C : ℝ => ForcingJet N u Ω Ω rows.1 C ∧ ForcingJet N u Ω Ω rows.2 C
+    pair ((signedPulseRate β τ N bill).value L.amplitude L.δ τ i.val) ∧
+    ∀ η : ℝ, (N:ℝ)*β ≤ η → η ≤ τ →
+    ∀ old : ForcingSeedRate, bill.loss + 2 ≤ old.loss →
+      (2:ℝ)^N * (bill.coefficient:ℝ) * L.amplitude^τ ≤ 1 →
+      pair (old.positiveRate.value L.amplitude L.δ τ i.val) := by
+  intro cell e car rows P bill pair
+  have cut : ForcingJet N v Ω Ω (G.ownerMask cell o) (P:ℝ) := by
+    have actual := (signed_gate_bill atlas geo carry N).choose_spec L same origin mesh small
+      (G.origin cell) (cellIdx cell) o v fit Ω inside
+    apply ForcingJet.congr op Subset.rfl actual
+    intro x hx
+    have target : x ∈ e.target :=
+      nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff o) _ _ (inside hx)
+    exact ((G.ownerMask_geometry cell o source).2.2.2 x target).eq_of_nhds.trans
+      (congrFun (maskEq cell) (e.symm x))
+  obtain ⟨re,im⟩ := signed_owner_raw j L U V Z o (Finsupp.single key k) i (G.ownerMask cell o)
+    N v (fit.trans small) Ω op inside P cut a b c τ tp.le vu vv vz
+  have pos : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have fee := bill.value_nonneg L.positive.le pos.le τ i.val
+  have pay {C : ℝ} (cap : (max 1 ((u:ℝ)/v))^N * bill.value L.amplitude L.δ τ i.val ≤ C) :
+      pair C :=
+    ⟨(re.change_width (v:=u) le_rfl Subset.rfl Subset.rfl).increase cap,
+     (im.change_width (v:=u) le_rfl Subset.rfl Subset.rfl).increase cap⟩
+  have unit : 1 ≤ L.amplitude^(-β) := by
+    simpa only [Real.rpow_zero] using
+      Real.rpow_le_rpow_of_exponent_ge L.positive L.small (neg_nonpos.mpr bn)
+  have step : max 1 ((u:ℝ)/v) ≤ 2 * L.amplitude^(-β) :=
+    max_le (by linarith only [unit]) ((div_le_iff₀ v.property).2 linked)
+  have price : (max 1 ((u:ℝ)/v))^N ≤ (2:ℝ)^N * L.amplitude^(-((N:ℝ)*β)) := by
+    have power := pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) step N
+    rw [mul_pow,← Real.rpow_mul_natCast L.positive.le,
+      show -β*(N:ℝ) = -((N:ℝ)*β) by ring] at power
+    exact power
+  refine ⟨pay ?_,?_⟩
+  · rw [signedPulseRate_value N bill bn tp L.positive]
+    exact mul_le_mul_of_nonneg_right price fee
+  · intro η hη en old loss entered
+    apply pay
+    apply le_trans _ (signed_station_paid_rows N bill old L.positive L.small pos tp en i.val loss entered)
+    exact mul_le_mul_of_nonneg_right (price.trans (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge L.positive L.small (neg_le_neg hη)) (by positivity))) fee
+
+#print axioms signed_owner_cell_windows
+
+end CriticalEmbedding.Convergence.RegisteredGridSpectrum
+end
