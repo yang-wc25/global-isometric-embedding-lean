@@ -129,9 +129,10 @@ theorem fresh_surd_anchor
   let pair := fun q : JRaw × Back => (q.1.2.1,ξ q.1 0)
   have atPoint (w : JRaw) (hw : w ∈ W) : ContinuousAt (fun v => ξ v 0) w := by
     have gr := good w hw
-    have point : ContinuousAt (fun q:JRaw => (q,cell.sectionPoint q + 0)) w :=
+    let point₀ := fun q:JRaw => (q,cell.sectionPoint q + 0)
+    have point : ContinuousAt point₀ w :=
       continuousAt_id.prodMk (gr.2.1.continuousAt.add continuousAt_const)
-    have hit : (w,cell.sectionPoint w + 0) ∈ cell.guard := by simpa only [add_zero] using gr.1
+    have hit : point₀ w ∈ cell.guard := by simpa only [point₀,add_zero] using gr.1
     have angle := (rg.2.2.2.continuousOn.continuousAt (og.mem_nhds hit)).comp point
     exact src.chart.continuous.continuousAt.comp (continuousAt_const.prodMk angle)
   have cpairs : ContinuousOn pair S₁ := by
@@ -143,7 +144,11 @@ theorem fresh_surd_anchor
     have rank := (good w hpair.1.1).2.2.2.1
     refine ⟨fresh_anchor_rank dim w.2.1 R hpair.2,?_⟩
     change finrank ℝ (mixedStressPencil tensor w.2.1 (ξ w 0)).ker=2
-    simpa only [ξ,freshCellFrequency,add_zero] using rank
+    have zero : ξ w 0 = src.chart (1,cell.angle (w,cell.sectionPoint w)) := by
+      change src.chart (1,cell.angle (w,cell.sectionPoint w + 0)) = _
+      rw [add_zero]
+    rw [zero]
+    exact rank
 
   let tube := W ×ˢ (Icc (0:ℝ) cap ×ˢ L₀)
   let f : JRaw × (ℝ × NativeMarkSource r cell.d) → StrongDual ℝ Model :=
