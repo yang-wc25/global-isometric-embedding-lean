@@ -22,6 +22,11 @@ open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+private theorem registered_price_norm_sum {E₀ A₀ B₀ : Type*} [TopologicalSpace E₀]
+    [NormedAddCommGroup A₀] [NormedAddCommGroup B₀] {S : Set E₀}
+    (v : E₀ → A₀) (j : E₀ → B₀) (hv : ContinuousOn v S) (hj : ContinuousOn j S) :
+    ContinuousOn (fun p => ‖v p‖ + ‖j p‖) S := hv.norm.add hj.norm
+
 /-- The simultaneous price of a material value and its angular first
 row is paid before the future pulse and frame are known.  Periodicity
 is used *on the full host*: differentiation of a discontinuous angle
@@ -60,7 +65,7 @@ private theorem registered_periodic_pair_budget
   have hj : ContDiffOn ℝ ∞ jet Ω :=
     contDiffOn_const.clm_comp (hs.clm_comp (contDiffOn_const.clm_comp ht))
   obtain ⟨B,bound⟩ := hc.bddAbove_image
-    ((hv.continuousOn.norm.add hj.continuousOn.norm).mono cut)
+    ((registered_price_norm_sum val jet hv.continuousOn hj.continuousOn).mono cut)
   refine ⟨max 1 B,lt_of_lt_of_le zero_lt_one (le_max_left _ _),?_⟩
   intro x hx v hv₀ t inc₁ mark
   let s := (t:Real.Angle).toReal
@@ -106,6 +111,9 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
 open Installation.FiniteInstallationFamily
 open scoped Manifold
 open Installation.PolarGap GlobalEmbedding.NormalPolar SignedPencils.P04
@@ -155,7 +163,7 @@ theorem registered_early_material_price (ag : BufferedScalarAtlas «ι» n M)
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) :
-    ∃ A>0,∀ i x,x∈originalCutoffBody ag chart i → ∀ (e₀:Scale) (pulse : ℝ)
+    ∃ A>0,∀ i x,x∈originalCutoffBody ag chart i → ∀ (e₀:FiniteInstallationFamily.Scale) (pulse : ℝ)
       (names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Fin axisWidth))
       (unit : CriticalEmbedding.E axisWidth ≃ₗᵢ[ℝ] Nrm x),
       let e := extChartAt IM (chart i)
@@ -181,7 +189,7 @@ theorem registered_early_material_price (ag : BufferedScalarAtlas «ι» n M)
         (ContinuousLinearMap.inl ℝ (Fin (n/20)→ℝ) ℝ)
   have valid (i:«ι») : tsupport (ag.cutoff i) ⊆ (extChartAt IM (chart i)).target := by
     simpa only [←charts i] using ag.supportCutoff i
-  have price (i:«ι») : ∃ B₀>0, ∀ x∈originalCutoffBody ag chart i,∀ (e₀:Scale) (pulse:ℝ),
+  have price (i:«ι») : ∃ B₀>0, ∀ x∈originalCutoffBody ag chart i,∀ (e₀:FiniteInstallationFamily.Scale) (pulse:ℝ),
       let e := extChartAt IM (chart i)
       let mark := (e x,centeredMaterialAngle slowΦ (e₀:ℝ) x,pulse)
       let speed := fderiv ℝ (slowΦ ∘ e.symm) (e x)
