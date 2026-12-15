@@ -54,9 +54,9 @@ local notation "ProbeRaw" => (A × (Yout →L[ℝ] Yout)) ×
 
 variable {i' : ReferenceOutputRoom f B mat names}
     {metric' : S ≃L[ℝ] StrongDual ℝ S}
-    {e' : Basis (Fin n) ℝ Model}
-    {packet' : A → S →L[ℝ] RawOut}
-    {angular' : A → Model →L[ℝ] S →L[ℝ] RawOut}
+    {e' : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {packet' : A → S →L[ℝ] (CriticalEmbedding.E (m+1) × CriticalEmbedding.E N)}
+    {angular' : A → (CriticalEmbedding.E n) →L[ℝ] S →L[ℝ] (CriticalEmbedding.E (m+1) × CriticalEmbedding.E N)}
     {σ' : A → S} {sg' : A → ℝ} {μ' : B → ∀ d,Measure (NativeMarkSource 96 d)}
     {L' : B → ∀ d,Set (NativeMarkSource 96 d)} {ρ' : ℝ}
     (U : ReferenceOutputRoom.SamplingTemplate i' j metric' e' packet' angular' σ' sg' μ' L' ρ')
