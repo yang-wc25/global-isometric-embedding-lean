@@ -129,7 +129,9 @@ theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.live_phase_je
   let ξ := mat.frequency
   let F := ((ξ : X → ℝ) ∘ g) - (fun _ : X ↦ ξ mat.center)
   have germ : φ =ᶠ[𝓝 x] F := by
-    simpa only [F,ξ,g,Function.comp_apply,Pi.sub_apply,map_sub] using localPhase
+    filter_upwards [localPhase] with y hy
+    change φ y = mat.frequency (mat.chart (ob.symm y)) - mat.frequency mat.center
+    rw [hy, map_sub]
   refine ⟨localPhase,?_⟩
   intro k one enough
   have linear : ContDiffAt ℝ ∞ ((ξ : X → ℝ) ∘ g) x := ξ.contDiff.contDiffAt.comp x smooth
