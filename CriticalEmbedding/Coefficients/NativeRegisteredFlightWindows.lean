@@ -106,20 +106,20 @@ theorem FundedPolarChartCover.registered_double_flight (r J : ℕ) (order : 1 �
         ∀ y : Model, point y ∈ Metric.ball (atlas.chart i a) (rooms.radius a/8) →
           Metric.closedBall y (4*u) ⊆ point ⁻¹' Metric.ball (atlas.chart i a) (rooms.radius a/4) ∧
           Metric.closedBall y (4*u) ⊆ atlas.observationSet centers s i ∩ (native.chart i).target ∧
-          ∀ (N : NormalMeanChart S q Fbar (native.chart i) σ) (A D : ℝ),
+          ∀ (N : NormalMeanChart S q Fbar (native.chart i) σ) (A firstCost : ℝ),
             let O := Metric.ball y (4*u)
             ContDiffOn ℝ ∞ N.row O → ContDiffOn ℝ ∞ N.frame O →
             WeightedJetBound 1 ⟨1,zero_lt_one⟩ O N.row rowLow →
             WeightedJetBound (J+513) ⟨w,wp⟩ O N.row rowHigh →
             WeightedJetBound (max 1 J) ⟨w,wp⟩ O N.frame frameHigh →
-            ‖N.row y‖ ≤ A → ‖fderiv ℝ N.row y‖ ≤ D → ‖N.frame y‖ ≤ 1 →
+            ‖N.row y‖ ≤ A → ‖fderiv ℝ N.row y‖ ≤ firstCost → ‖N.frame y‖ ≤ 1 →
             let E := Metric.closedBall y (2*t)
             (∀ x ∈ E, ‖N.row x-N.row y‖ ≤ motion) ∧
             (∀ x ∈ E, ‖fderiv ℝ N.row x-fderiv ℝ N.row y‖ ≤ motion) ∧
             (∀ x ∈ E, ‖N.frame x-N.frame y‖ ≤ min 1 η) ∧
             ∀ (v : Scale), (v:ℝ) ≤ 2*t → ∀ Z ⊆ E,
               WeightedJetBound J v Z N.row (A+motion) ∧
-              WeightedJetBound J v Z (fderiv ℝ N.row) (D+motion) ∧
+              WeightedJetBound J v Z (fderiv ℝ N.row) (firstCost+motion) ∧
               WeightedJetBound J v Z N.frame (1+min 1 η) := by
   intro motion
   obtain ⟨entry,ep,eu,applyAt⟩ := rooms.integral_gaussian_flight_threshold g r J
@@ -162,10 +162,10 @@ theorem FundedPolarChartCover.registered_double_flight (r J : ℕ) (order : 1 �
   intro a ha i point native σ demand pair Fbar y hy
   obtain ⟨room,observed⟩ := charts a ha y hy
   refine ⟨room,observed,?_⟩
-  intro N A D O smooth regular low high frameHighAt value firstAt frameAt E
+  intro N A firstCost O smooth regular low high frameHighAt value firstAt frameAt E
   obtain ⟨drift,shift,move,rowCost,jetCost,frameCost⟩ :=
     first_flight_spatial_fields N.row N.frame y J order ⟨w,wp⟩ ⟨u,up⟩ ⟨2*t,twice⟩
-      tu uw moments rowLow rowHigh frameHigh A D motion (min 1 η) positiveMotion
+      tu uw moments rowLow rowHigh frameHigh A firstCost motion (min 1 η) positiveMotion
       (lt_min zero_lt_one hη) smooth regular low high frameHighAt value firstAt frameAt paid frame
   refine ⟨drift,shift,move,?_⟩
   intro v narrow Z inside
