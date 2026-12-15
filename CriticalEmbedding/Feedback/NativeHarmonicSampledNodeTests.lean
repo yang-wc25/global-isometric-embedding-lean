@@ -163,7 +163,7 @@ theorem NativeSampledQuadraticReadings.on_chosen_nodes
     let materialAt := nativeSampledMaterialOrder n orders trunc₀ reserve
     let enough : ∀ k, full k ≤ materialAt k := fun k =>
       (le_max_right (extra k) (full k)).trans (le_max_left (reserve k) _)
-    let offer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
+    let offer := fun k => native_sampled_mixed_source
       atlas geometry covectors basis
       k (materialAt k) (detPrice k) α weightL rowCost inverseCost freq high (enough k)
     let menu : HistoryMenu Unit Unit := fun k past index label =>
@@ -645,7 +645,7 @@ theorem NativeSampledQuadraticReadings.on_early_haar
     let jointFee := fun k => fee (materialAt k) (rowTable k)
     let enough : ∀ k, full k ≤ materialAt k := fun k =>
       (le_max_right (extra k) (full k)).trans (le_max_left (reserve k) _)
-    let offer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
+    let offer := fun k => native_sampled_mixed_source
       atlas geometry covectors basis
       k (materialAt k) (detPrice k) α weightL (rowTable k) (inverseTable k) freq high (enough k)
     let menu : HistoryMenu Unit Unit := fun k past index label =>
@@ -998,7 +998,7 @@ theorem NativeSampledQuadraticReadings.on_early_haar
     B₁ invoice depth r J J₀ ids fees cap tensor met N slots grade need initial visit C₀ core budget
     bill guard originalEntry
   -- Only this section of the tariff is used by the receipt at stage.
-  let fixedOffer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
+  let fixedOffer := fun k => native_sampled_mixed_source
     atlas geometry covectors basis k (materialAt k) (detPrice k) α weightL
       rowCost inverseCost freq high (enough k)
   let fixedMenu : HistoryMenu Unit Unit := fun k past index label =>
@@ -1179,7 +1179,7 @@ theorem NativeSampledQuadraticReadings.on_prepaid_haar
     let jointFee := fun k => fee (materialAt k) (rowTable k)
     let enough : ∀ k, full k ≤ materialAt k := fun k =>
       (le_max_right (extra k) (full k)).trans (le_max_left (reserve k) _)
-    let offer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
+    let offer := fun k => native_sampled_mixed_source
       atlas geometry covectors basis
       k (materialAt k) (detPrice k) α weightL (rowTable k) (inverseTable k) freq high (enough k)
     let menu : HistoryMenu Unit Unit := fun k past index label =>
