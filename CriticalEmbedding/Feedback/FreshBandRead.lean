@@ -61,45 +61,61 @@ theorem total_primary_selected
       (primaryAtomicLaw (mass family scales)) id (raw family) (wave family)).selected =
       total family scales := rfl
 
-/-- The same mean serves all complete reads of this spectrum; the carrier,
-principal, wavelength and mode prices of the read have not been chosen
-by the mean. Only the two mean-price fields are installed. -/
-theorem fresh_band_mean
-    {q : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+section Measured
+variable {q : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (stress : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis J ℝ F)
-    (site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M) (family : Fin depth → PhysicalBand n M) (scales : Fin depth → ℝ)
-    (stage m : ℕ) (rates : Fin 3 → MixedInverseRates) (seed : NativeGridSeedCosts) :
-    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) ((0:Fin 2).castSucc)
-    let book := compactPhysicalBook (historyFirstBook N (broadFirstTariff seed))
-    let U := total family scales
-    (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ) (V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M),
-      Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase tune
-        stage m rates book U V Z ((0:Fin 2).castSucc))) →
-    ∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ),
-    let L := site.withMaterialPhases phase tune
-    ∃ μ : MaterialGridMeanData (q:=q) stress dual basis site phase tune
-        stage m rates book U U U ((0:Fin 2).castSucc),
-      (book.meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧ (book.meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
-      ∀ {Cut : Type*} [Fintype Cut] (G : RegisteredGridSpectrum L U U U ((0:Fin 2).castSucc) Cut)
-        (data : QuarticComponentData n idx G.count), (∀ a,G.reads data a) →
-        let paid : QuarticComponentData n idx G.count :=
-          ⟨data.wavelength, data.carrier, data.principal, μ.value, data.packetValue, μ.error, data.packetError⟩
-        (∀ a,G.reads paid a) ∧
-        paid.MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight U.weight U.weight ((0:Fin 2).castSucc))
-          L.reference L.σ L.δ N (finiteNormalMean Finset.univ μ.summands) := by
-  intro N book U supplied phase tune L
-  obtain ⟨μ⟩ := supplied phase tune U U
-  obtain ⟨move,err,_⟩ := broad_first_split seed N
-  have unit_le : (1:ℝ) ≤ 3 := by norm_num
-  refine ⟨μ,move.le,err.le.trans unit_le,?_⟩
-  intro Cut inst G data reads paid
-  have same : ∀ a,G.reads paid a := reads
-  exact ⟨same, RegisteredGridSpectrum.physical_mean (q:=q) site phase tune G stress dual basis
-    stage m rates book μ paid same rfl rfl⟩
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M)
+    (family : Fin depth → PhysicalBand n M) (scales : Fin depth → ℝ)
+    (stage m : ℕ) (rates : Fin 3 → MixedInverseRates) (seed : NativeGridSeedCosts)
 
+local notation "U₁" => (total family scales)
+local notation "N₁" => (quarticFeedbackBase m (nativeGridFeedbackDepth n stage) ((0:Fin 2).castSucc))
+local notation "book₁" => (compactPhysicalBook (historyFirstBook N₁ (broadFirstTariff seed)))
+
+/-- Specialize the original all-phase supply at the actual family itself.
+This choice is made without any spectrum, cut, or set of packet reads. -/
+def broad_measured_read
+    (supply : ∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ)
+      (V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M),
+      Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase tune
+        stage m rates book₁ U₁ V Z ((0:Fin 2).castSucc)))
+    (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ) :
+    MaterialGridMeanData (q:=q) stress dual basis site phase tune
+      stage m rates book₁ U₁ U₁ U₁ ((0:Fin 2).castSucc) :=
+  Classical.choice (supply phase tune U₁ U₁)
+
+variable (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ)
+    (μ : MaterialGridMeanData (q:=q) stress dual basis site phase tune
+      stage m rates book₁ U₁ U₁ U₁ ((0:Fin 2).castSucc))
+    {Cut : Type*} [Fintype Cut]
+local notation "L₁" => (site.withMaterialPhases phase tune)
+variable (G : RegisteredGridSpectrum L₁ U₁ U₁ U₁ ((0:Fin 2).castSucc) Cut)
+    (data : QuarticComponentData n idx G.count)
+
+/-- Use the same mean for every complete read. No field except the two
+mean prices is modified. -/
+theorem fresh_band_mean (reads : ∀ a, G.reads data a) :
+    let paid : QuarticComponentData n idx G.count :=
+      {data with meanValue := μ.value, meanError := μ.error}
+    (book₁.meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
+    (book₁.meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
+    (∀ a, G.reads paid a) ∧
+    paid.MeanReady L₁.chart L₁.obs
+      (mixedLowerForcing L₁.demand U₁.weight U₁.weight U₁.weight ((0:Fin 2).castSucc))
+      L₁.reference L₁.σ L₁.δ N₁ (finiteNormalMean Finset.univ μ.summands) := by
+  intro paid
+  have same : ∀ a, G.reads paid a := reads
+  have prices := broad_first_split seed N₁
+  have unit_le : (1:ℝ) ≤ 3 := by norm_num
+  refine ⟨prices.1.le,prices.2.1.le.trans unit_le,same,?_⟩
+  exact RegisteredGridSpectrum.physical_mean (q:=q) site phase tune G stress dual basis
+    stage m rates book₁ μ paid same rfl rfl
+end Measured
+
+#print axioms broad_measured_read
 #print axioms broad_first_split
 #print axioms total_primary_selected
 #print axioms fresh_band_mean
