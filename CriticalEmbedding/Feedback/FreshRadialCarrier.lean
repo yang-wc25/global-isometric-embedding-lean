@@ -166,7 +166,13 @@ theorem freshRadial_symbol_prices (j : S ≃ₗ[ℝ] SymmetricSquare X)
     have entry : Continuous (fun ξ : StrongDual ℝ X => freshRadial_entry j ξ i) := by
       unfold freshRadial_entry mixedStressCovector
       exact continuous_const.clm_comp (continuous_id.clm_comp continuous_const)
-    exact (continuous_const.smul entry).norm
+    have isometric : (fun ξ : StrongDual ℝ X => ‖Complex.I • freshRadial_entry j ξ i‖) =
+        (fun ξ : StrongDual ℝ X => ‖freshRadial_entry j ξ i‖) := by
+      funext ξ
+      rw [norm_smul, Complex.norm_I, one_mul]
+    change Continuous (fun ξ : StrongDual ℝ X => ‖Complex.I • freshRadial_entry j ξ i‖)
+    rw [isometric]
+    exact entry.norm
   have mat : Continuous F₂ := by
     unfold F₂
     fun_prop
