@@ -1,0 +1,430 @@
+import CriticalEmbedding.Convergence.PhysicalMixedGridWords
+import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
+
+/-! Pointwise single-register analysis of the actual fourth physical Gram.
+No global bound on the old words, and no support hypothesis on a
+hypothetical right inverse, are used. -/
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators InnerProductSpace ContDiff Topology Classical
+
+namespace CriticalEmbedding.Convergence.FreshRegister
+open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
+
+variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+local notation "Key" => (ℕ ⊕ ℕ)
+local notation "FRow" => (Key →₀ ℤ)
+local notation "Site" => MixedPhysicalSite Key L n M
+local notation "Weight" => MixedPhysicalWeight Key n M
+local notation "Pos" => {s : ℝ // 0 < s}
+
+set_option maxHeartbeats 3500000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The support of the actual two quadratures, before taking velocities. -/
+def body (A : Weight) (i : Fin A.weight.count) : Set M :=
+  tsupport (A.weight.realField i) ∪ tsupport (A.weight.imagField i)
+
+/-- A joined list may have arbitrary old letters and any number of
+copies of each new slot, but each live copy must come from a live slot
+at the very same material point. -/
+def Joined (A W : Weight) : Prop :=
+  ∀ (i : Fin A.weight.count) (x : M), x ∈ body A i →
+    (∀ j : ℕ, A.label i (.inr j) = 0) ∨
+      ∃ k : Fin W.weight.count, A.label i = W.label k ∧ x ∈ body W k
+
+/-- The sum calculation occurs privately in PhysicalIntegerActiveCounts.
+Here it is needed with a coordinate exclusion instead of a word budget. -/
+private theorem sum_miss {J G V : Type*} [AddCommGroup G] [DecidableEq G]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] (S : Finset J) (label : J → G)
+    (L R : J → V × V) (x : G) (miss : ∀ i ∈ S, ∀ j ∈ S, L i ≠ 0 → R j ≠ 0 →
+      x ≠ label i-label j ∧ x ≠ label i+label j) :
+    let table := trigGramCoefficients S label (fun i ↦ (L i).1) (fun i ↦ (L i).2) (fun i ↦ (R i).1) (fun i ↦ (R i).2)
+    table.1 x = 0 ∧ table.2 x = 0 := by
+  classical
+  intro table
+  let eval : ((G →₀ ℝ) × (G →₀ ℝ)) →+ ℝ × ℝ :=
+    { toFun := fun p ↦ (p.1 x,p.2 x), map_zero' := rfl, map_add' := fun _ _ ↦ rfl }
+  have zero : eval table = 0 := by
+    simp only [table,trigGramCoefficients,map_sum]
+    apply Finset.sum_eq_zero
+    intro i hi
+    apply Finset.sum_eq_zero
+    intro j hj
+    have read (p : (G →₀ ℝ) × (G →₀ ℝ)) : eval p = (p.1 x,p.2 x) := rfl
+    rw [read]
+    by_cases hl : L i = 0
+    · simp [hl]
+    by_cases hr : R j = 0
+    · simp [hr]
+    obtain ⟨hd,hs⟩ := miss i hi j hj hl hr
+    simp [Finsupp.single_apply,Ne.symm hd,Ne.symm hs]
+  exact ⟨congrArg Prod.fst zero,congrArg Prod.snd zero⟩
+
+
+private theorem gram_miss {A B : QuarticWeight n M}
+    {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
+    (ka : LiftedWeightCarriers pa FRow) (kb : LiftedWeightCarriers pb FRow)
+    (e : OpenPartialHomeomorph M X) (z u v : X) (m : FRow)
+    (miss : ∀ i j, realVelocityCoefficients pa e z u i ≠ 0 →
+      realVelocityCoefficients pb e z v j ≠ 0 →
+      m ≠ ka.slotLabel i - kb.slotLabel j ∧ m ≠ ka.slotLabel i + kb.slotLabel j) :
+    let g := physicalGramCoefficients ka kb e z u v
+    g.1 m = 0 ∧ g.2 m = 0 := by
+  intro g
+  apply sum_miss Finset.univ (jointVelocityLabels ka kb)
+    (jointLeftVelocity (B := B) pa e z u) (jointRightVelocity (A := A) pb e z v) m
+  intro i _ j _ li rj
+  cases i with
+  | inr i => exact (li rfl).elim
+  | inl i =>
+    cases j with
+    | inl j => exact (rj rfl).elim
+    | inr j => exact miss i j li rj
+
+private theorem zero_off_body {W : QuarticWeight n M} (table : WeightCarrierTable W)
+    (e : OpenPartialHomeomorph M X) (z u : X) (j : Fin W.count)
+    (realOff : e.symm z ∉ tsupport (W.realField j)) (imagOff : e.symm z ∉ tsupport (W.imagField j)) :
+    realVelocityCoefficients table e z u (some j) = 0 := by
+  have killed (f : M → Y) (h : e.symm z ∉ tsupport f) : weightChartVelocity e f z u = 0 := by
+    have germ : f =ᶠ[nhds (e.symm z)] (fun _ ↦ (0:Y)) := notMem_tsupport_iff_eventuallyEq.mp h
+    have eq := germ.mfderiv_eq (I := IM) (I' := IY)
+    change (mfderiv IM IY f (e.symm z)) (inverseChartTangent e z u) = 0
+    rw [eq]
+    simp
+  have re := killed _ realOff
+  have im := killed _ imagOff
+  apply Prod.ext <;> ext c <;>
+    simp [realVelocityCoefficients,weightFourierVelocity,weightRealSlot,weightImagSlot,demodulatedVelocity,re,im]
+
+
+private theorem slot {A : Weight} (site : Site)
+    (o : L) (z u : X) (P : FRow → Prop)
+    (mean : P 0) (active : ∀ i, (site.chart o).symm z ∈ body A i → P (A.label i)) :
+    let k := A.carriers (site.phase o) (site.wavelength o)
+    let t := WeightCarrierTable.integer A.weight A.label (site.phase o) (site.wavelength o)
+    ∀ i, realVelocityCoefficients t (site.chart o) z u i ≠ 0 → P (k.slotLabel i) := by
+  intro k t i nz
+  cases i with
+  | none => exact mean
+  | some i =>
+    apply active i
+    by_contra h
+    exact nz (zero_off_body t (site.chart o) z u i
+      (fun r ↦ h (Or.inl r)) (fun r ↦ h (Or.inr r)))
+
+private def BoundedAt (A : Weight) (j : ℕ) (x : M) (p : ℤ) : Prop :=
+  ∀ i, x ∈ body A i → |A.label i (.inr j)| ≤ p
+
+private theorem coord (site : Site) (A E₀ : Weight) (j : ℕ)
+    (o : L) (z u v : X) {a d : ℤ} (ha : 0 ≤ a) (hd : 0 ≤ d)
+    (left : BoundedAt A j ((site.chart o).symm z) a)
+    (right : BoundedAt E₀ j ((site.chart o).symm z) d)
+    (m : FRow) (miss : a + d < |m (.inr j)|) :
+    let k := fun T : Weight ↦ T.carriers (site.phase o) (site.wavelength o)
+    let g := physicalGramCoefficients (k A) (k E₀) (site.chart o) z u v
+    g.1 m = 0 ∧ g.2 m = 0 := by
+  intro k g
+  have low := slot (A:=A) site o z u (fun r ↦ |r (.inr j)| ≤ a)
+    (by simpa using ha) left
+  have high := slot (A:=E₀) site o z v (fun r ↦ |r (.inr j)| ≤ d)
+    (by simpa using hd) right
+  refine gram_miss (k A) (k E₀) (site.chart o) z u v m ?_
+  intro i t hi ht
+  have cap := add_le_add (low i hi) (high t ht)
+  constructor
+  · intro he
+    rw [he,Finsupp.sub_apply,sub_eq_add_neg] at miss
+    exact miss.not_ge ((abs_add_le _ _).trans (by rw [abs_neg]; exact cap))
+  · intro he
+    rw [he,Finsupp.add_apply] at miss
+    exact miss.not_ge ((abs_add_le _ _).trans cap)
+
+private theorem shrink (W : Weight) (j : ℕ) (x : M) {p : ℤ}
+    (bound : BoundedAt W j x p) :
+    ∃ N : Set M, IsOpen N ∧ x ∈ N ∧ ∀ y ∈ N, BoundedAt W j y p := by
+  let ok := fun i ↦ {y : M | y ∈ body W i → |W.label i (.inr j)| ≤ p}
+  have opened (i) : IsOpen (ok i) := by
+    by_cases h : |W.label i (.inr j)| ≤ p
+    · have eq : ok i = univ := Set.eq_univ_of_forall (fun _ _ ↦ h)
+      rw [eq]; exact isOpen_univ
+    · have eq : ok i = (body W i)ᶜ := by
+        ext y
+        exact ⟨fun a b ↦ h (a b), fun a b ↦ (a b).elim⟩
+      rw [eq]
+      exact ((isClosed_tsupport _).union (isClosed_tsupport _)).isOpen_compl
+  exact ⟨⋂ i, ok i, isOpen_iInter_of_finite opened,
+    Set.mem_iInter.mpr bound, fun _ hy i ↦ Set.mem_iInter.mp hy i⟩
+
+/-- The mixed cubic uses an actual source in *every* neighbourhood.
+Shrink before invoking it: a boundary zero of that source is harmless. -/
+private theorem cubic [Fintype L] (site : Site) (U W C : Weight)
+    (uses : site.uses C (site.forcing U W U 1))
+    (x : M) (j : ℕ) {p : ℤ} (hp : 0 ≤ p)
+    (old : ∀ i, U.label i (.inr j) = 0)
+    (bound : BoundedAt W j x p) : BoundedAt C j x p := by
+  obtain ⟨N,isop,here,nearby⟩ := shrink W j x bound
+  obtain ⟨o,pos⟩ := site.atlas.part.exists_pos_of_mem (mem_univ x)
+  let e := site.chart o
+  have hit : x ∈ e.source := site.atlas.subordinate o (subset_tsupport (site.atlas.part o) pos.ne')
+  let O := e.target ∩ (e.symm : X → M) ⁻¹' N
+  have op : IsOpen O := e.isOpen_inter_preimage_symm isop
+  have inside : e x ∈ O := ⟨e.map_source hit,by
+    change e.symm (e x) ∈ N
+    rw [e.left_inv hit]
+    exact here⟩
+  intro i live
+  have active : e.symm (e x) ∈ body C i := by rw [e.left_inv hit]; exact live
+  rcases uses o O op inter_subset_left (e x) inside i active with zero | ⟨z,hz,u,v,amp⟩
+  · change C.label i = 0 at zero
+    rw [zero]; simpa using hp
+  by_contra! large
+  let k := fun T : Weight ↦ T.carriers (site.phase o) (site.wavelength o)
+  let g := fun A B ↦ physicalGramCoefficients (k A) (k B) e z u v
+  have first : BoundedAt U j (e.symm z) 0 := by intro t _; simp [old]
+  have last := nearby (e.symm z) hz.2
+  have off (m : FRow) (outside : p < |m (.inr j)|) :
+      (g U W).1 m = 0 ∧ (g U W).2 m = 0 ∧ (g W U).1 m = 0 ∧ (g W U).2 m = 0 := by
+    have a := coord site U W j o z u v le_rfl hp first last m
+      (by simpa only [zero_add] using outside)
+    exact ⟨a.1,a.2,coord site W U j o z u v hp le_rfl last first m
+      (by simpa only [add_zero] using outside)⟩
+  obtain ⟨a,b,c,d⟩ := off (C.label i) large
+  obtain ⟨a',b',c',d'⟩ := off (-(C.label i)) (by simpa using large)
+  let table := -(g U W + g W U)
+  change table.1 (C.label i) + table.1 (-(C.label i)) ≠ 0 ∨
+    table.2 (C.label i) - table.2 (-(C.label i)) ≠ 0 at amp
+  simp [table,a,b,c,d,a',b',c',d'] at amp
+
+private theorem joined_bound (A W : Weight) (joined : Joined A W)
+    (x : M) (j : ℕ) {p : ℤ} (hp : 0 ≤ p) (bound : BoundedAt W j x p) :
+    BoundedAt A j x p := by
+  intro i hi
+  rcases joined i x hi with old | ⟨k,eq,hit⟩
+  · rw [old,abs_zero]; exact hp
+  · rw [eq]; exact bound k hit
+
+private theorem missing (site : Site) (U T R : Weight) (o : L)
+    (z u v : X) (j : ℕ) (m : FRow)
+    (a : BoundedAt U j ((site.chart o).symm z) 0)
+    (b : BoundedAt T j ((site.chart o).symm z) 0)
+    (c : BoundedAt R j ((site.chart o).symm z) 0)
+    (used : foldedIntegerSource (site.forcing U T R 2 o u v z) m ≠ 0) :
+    m (.inr j) = 0 := by
+  by_contra bad
+  let k := fun A : Weight ↦ A.carriers (site.phase o) (site.wavelength o)
+  let g := fun A B ↦ physicalGramCoefficients (k A) (k B) (site.chart o) z u v
+  have off (l : FRow) (nz : l (.inr j) ≠ 0) :
+      (g U R).1 l = 0 ∧ (g U R).2 l = 0 ∧ (g R U).1 l = 0 ∧
+        (g R U).2 l = 0 ∧ (g T T).1 l = 0 ∧ (g T T).2 l = 0 := by
+    have h : (0:ℤ) + 0 < |l (.inr j)| := by rw [add_zero]; exact abs_pos.mpr nz
+    have one := coord site U R j o z u v le_rfl le_rfl a c l h
+    have two := coord site R U j o z u v le_rfl le_rfl c a l h
+    exact ⟨one.1,one.2,two.1,two.2,coord site T T j o z u v le_rfl le_rfl b b l h⟩
+  obtain ⟨s,t,h,d,p,q⟩ := off m bad
+  obtain ⟨s',t',h',d',p',q'⟩ := off (-m) (by simpa using bad)
+  change foldedIntegerSource (-(g U R + g R U + g T T)) m ≠ 0 at used
+  have present := (foldedIntegerSource_ne_zero_iff _ _).1 used
+  simp [s,t,h,d,p,q,s',t',h',d',p',q'] at present
+
+private theorem radial_fresh_pair (x y m : FRow) (j : ℕ)
+    (hx : x (.inr j) = 0 ∨ x = Finsupp.single (.inr j) 1)
+    (hy : y (.inr j) = 0 ∨ y = Finsupp.single (.inr j) 1)
+    (large : 1 < |m (.inr j)|) (other : m ≠ Finsupp.single (.inr j) 2) :
+    m ≠ x - y ∧ m ≠ x + y := by
+  constructor
+  · intro eq
+    rw [eq,Finsupp.sub_apply] at large
+    rcases hx with hx|hx <;> rcases hy with hy|hy <;> norm_num [hx,hy] at large
+  · intro eq
+    rcases hx with hx|hx <;> rcases hy with hy|hy
+    · rw [eq,Finsupp.add_apply] at large
+      norm_num [hx,hy] at large
+    · rw [eq,Finsupp.add_apply] at large
+      norm_num [hx,hy] at large
+    · rw [eq,Finsupp.add_apply] at large
+      norm_num [hx,hy] at large
+    · apply other
+      rw [eq,hx,hy]
+      ext t
+      simp only [Finsupp.add_apply,Finsupp.single_apply]
+      split <;> norm_num
+
+/-- Only two copies of the very same fresh slot can give its second
+harmonic: in that case the entire row is pure. All phases and wavelengths
+are those of the original two summed Gram blocks. -/
+private theorem fourth (live : Site) (U T R : Weight) (j : ℕ)
+    (b : L) (z u v : X) (l : FRow)
+    (one : BoundedAt U j ((live.chart b).symm z) 0)
+    (second : ∀ i, (live.chart b).symm z ∈ body T i →
+      T.label i (.inr j) = 0 ∨ T.label i = Finsupp.single (.inr j) 1)
+    (third : BoundedAt R j ((live.chart b).symm z) 1)
+    (active : foldedIntegerSource (live.forcing U T R 2 b u v z) l ≠ 0) :
+    |l (.inr j)| ≤ 1 ∨ l = Finsupp.single (.inr j) 2 ∨ l = -Finsupp.single (.inr j) 2 := by
+  by_cases small : |l (.inr j)| ≤ 1
+  · exact Or.inl small
+  right
+  by_contra absent
+  have bad : 1 < |l (.inr j)| := lt_of_not_ge small
+  let k := fun A : Weight ↦ A.carriers (live.phase b) (live.wavelength b)
+  let g := fun A «D» ↦ physicalGramCoefficients (k A) (k «D») (live.chart b) z u v
+  let valid := fun a : FRow ↦ a (.inr j) = 0 ∨ a = Finsupp.single (.inr j) 1
+  have lu := slot (A:=T) live b z u valid (Or.inl rfl) second
+  have lv := slot (A:=T) live b z v valid (Or.inl rfl) second
+  have gone (m : FRow) (hm : 1 < |m (.inr j)|) (other : m ≠ Finsupp.single (.inr j) 2) :
+      (g U R).1 m = 0 ∧ (g U R).2 m = 0 ∧ (g R U).1 m = 0 ∧
+        (g R U).2 m = 0 ∧ (g T T).1 m = 0 ∧ (g T T).2 m = 0 := by
+    have a := coord live U R j b z u v le_rfl zero_le_one one third m
+      (by simpa only [zero_add] using hm)
+    have d := coord live R U j b z u v zero_le_one le_rfl third one m
+      (by simpa only [add_zero] using hm)
+    refine ⟨a.1,a.2,d.1,d.2,gram_miss (k T) (k T) (live.chart b) z u v m ?_⟩
+    intro i s hi hs
+    exact radial_fresh_pair _ _ m j (lu i hi) (lv s hs) hm other
+  obtain ⟨a,c,d,f,p,q⟩ := gone l bad (fun eq ↦ absent (Or.inl eq))
+  obtain ⟨a',c',d',f',p',q'⟩ := gone (-l)
+    (by simpa only [Finsupp.neg_apply,abs_neg] using bad)
+    (fun eq ↦ absent (Or.inr (by simpa only [neg_neg] using congrArg Neg.neg eq)))
+  change foldedIntegerSource (-(g U R + g R U + g T T)) l ≠ 0 at active
+  have present := (foldedIntegerSource_ne_zero_iff _ _).1 active
+  simp [a,c,d,f,p,q,a',c',d',f',p',q'] at present
+
+/-- A fourth row with any fresh coordinate is seen by the unique
+matching fresh slot at that material point. The only multiplicity
+greater than one is the pure double, including its negative orientation.
+There is no assumption of a third-word order, a whole-cell lower bound,
+or a choice of the original (rather than a compressed) grid. -/
+theorem live_slot [Fintype L] (site : Site) (U T R W C : Weight)
+    (old : ∀ i j, U.label i (.inr j) = 0)
+    (fresh : ∀ i, W.label i = Finsupp.single (.inr i.val) 1)
+    (second : Joined T W) (third : Joined R C)
+    (uses : site.uses C (site.forcing U W U 1))
+    (o : L) (z u v : X) (l : FRow)
+    (active : foldedIntegerSource (site.forcing U T R 2 o u v z) l ≠ 0) :
+    ∀ j : ℕ, l (.inr j) ≠ 0 →
+      (l (.inr j) = -1 ∨ l (.inr j) = 1 ∨ l = Finsupp.single (.inr j) 2 ∨
+        l = -Finsupp.single (.inr j) 2) ∧
+      ∃ i : Fin W.weight.count, i.val = j ∧ (site.chart o).symm z ∈ body W i := by
+  intro j nz
+  let x := (site.chart o).symm z
+  have first : BoundedAt U j x 0 := by intro i _; simp [old]
+  have range₀ : BoundedAt W j x 1 := by
+    intro i _
+    rw [fresh,Finsupp.single_apply]
+    split <;> norm_num
+  have unit := joined_bound R C third x j zero_le_one
+    (cubic site U W C uses x j zero_le_one (fun i ↦ old i j) range₀)
+  have special (i) (h : x ∈ body T i) :
+      T.label i (.inr j) = 0 ∨ T.label i = Finsupp.single (.inr j) 1 := by
+    rcases second i x h with onlyOld|⟨a,eq,_⟩
+    · exact Or.inl (onlyOld j)
+    rw [eq,fresh]
+    by_cases same : a.val = j
+    · exact Or.inr (by rw [same])
+    · exact Or.inl (by simp [Finsupp.single_apply,same,Ne.symm same])
+  constructor
+  · rcases fourth site U T R j o z u v l first special unit active with low|large
+    · obtain ⟨lo,hi⟩ := abs_le.mp low
+      have one : l (.inr j) = -1 ∨ l (.inr j) = 1 := by omega
+      exact one.elim Or.inl (fun h ↦ Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr large)
+  by_contra absent
+  have noneHere : BoundedAt W j x 0 := by
+    intro a ha
+    have ne : a.val ≠ j := fun eq ↦ absent ⟨a,eq,ha⟩
+    simp [fresh,Finsupp.single_apply,ne,Ne.symm ne]
+  exact nz (missing site U T R o z u v j l first
+    (joined_bound T W second x j le_rfl noneHere)
+    (joined_bound R C third x j le_rfl
+      (cubic site U W C uses x j le_rfl (fun i ↦ old i j) noneHere)) active)
+
+variable {B : ℕ}
+
+def residue (pos : 0 < B) (a : Fin n → ℤ) : Fin n → Fin B :=
+  fun k ↦ ⟨(a k % (B:ℤ)).toNat, by
+    have lower := Int.emod_nonneg (a k) (show (B:ℤ) ≠ 0 by omega)
+    have upper := Int.emod_lt_of_pos (a k) (show 0 < (B:ℤ) by omega)
+    omega⟩
+
+private theorem same_residue {x y : ℤ} (pos : 0 < B)
+    (same : (x % (B:ℤ)).toNat = (y % (B:ℤ)).toNat)
+    (close : |(x:ℝ) - (y:ℝ)| < (B:ℝ)) : x = y := by
+  have hp : (0:ℤ) < B := by omega
+  have nonnegX := Int.emod_nonneg x hp.ne'
+  have nonnegY := Int.emod_nonneg y hp.ne'
+  have eq : x % (B:ℤ) = y % (B:ℤ) := by omega
+  have div : (B:ℤ) ∣ x-y := by
+    refine ⟨x / (B:ℤ) - y / (B:ℤ), ?_⟩
+    rw [mul_sub]
+    linear_combination eq - Int.emod_add_mul_ediv x (B:ℤ) + Int.emod_add_mul_ediv y (B:ℤ)
+  have small : |x-y| < (B:ℤ) := by exact_mod_cast close
+  obtain ⟨k,hk⟩ := div
+  by_cases zero : k = 0
+  · rw [zero,mul_zero] at hk
+    exact sub_eq_zero.mp hk
+  · have one : (1:ℤ) ≤ |k| := by
+      rcases lt_or_gt_of_ne zero with h|h
+      · rw [abs_of_neg h]; omega
+      · rw [abs_of_pos h]; omega
+    rw [hk,abs_mul,abs_of_pos hp] at small
+    exact (small.not_ge (le_mul_of_one_le_right hp.le one)).elim
+
+
+
+/-- One reading supplies a common physical point for all its fresh
+letters. Thus the full signed index may be replaced, on this row, by
+a bounded periodic key. Origins and widths may differ across tags. -/
+theorem selected_injective [Fintype L] (site : Site) (U T R W C : Weight)
+    (old : ∀ i j, U.label i (.inr j) = 0)
+    (fresh : ∀ i, W.label i = Finsupp.single (.inr i.val) 1)
+    (second : Joined T W) (third : Joined R C)
+    (uses : site.uses C (site.forcing U W U 1))
+    {Tag : Type*} (tag : Fin W.weight.count → Tag)
+    (view : Tag → M → X) (origin : Tag → X) (step : Tag → Pos)
+    (idx : Fin W.weight.count → Fin n → ℤ)
+    (address : Injective (fun i ↦ (tag i,idx i)))
+    (pos : 0 < B) (radius : Tag → ℝ)
+    (gap : ∀ t, 2*radius t < (B:ℝ))
+    (located : ∀ i x, x ∈ body W i → ∀ k,
+      |(view (tag i) x - nativeGridCenter (origin (tag i)) (step (tag i)) (idx i)) k| ≤
+        (step (tag i) : ℝ) * radius (tag i))
+    (o : L) (P : Finset Key) (O : Set X) (l : FRow)
+    (selected : l ∈ selectedReturnWordSet P 4 O (site.forcing U T R 2 o)) :
+    Set.InjOn (fun i ↦ (tag i,residue pos (idx i)))
+      {i : Fin W.weight.count | l (.inr i.val) ≠ 0} := by
+  obtain ⟨_,_,_,z,_,u,v,active⟩ := selectedReturnWordSet_spec selected
+  have trace := live_slot site U T R W C old fresh second third uses o z u v l active
+  let x := (site.chart o).symm z
+  have atPoint (i : Fin W.weight.count) (hi : l (.inr i.val) ≠ 0) :
+      x ∈ body W i := by
+    obtain ⟨a,eq,hit⟩ := (trace i.val hi).2
+    exact (Fin.ext eq : a = i) ▸ hit
+  have close (i : Fin W.weight.count) (hi : l (.inr i.val) ≠ 0) :=
+    primaryGrid_coordinate_bound (origin (tag i)) (view (tag i) x) (step (tag i)) (idx i)
+      (R:=radius (tag i)) (located i x (atPoint i hi))
+  intro i hi j hj eq
+  obtain ⟨same,key⟩ := Prod.mk.inj eq
+  apply address
+  refine Prod.ext same ?_
+  funext k
+  apply same_residue pos (congrArg Fin.val (congrFun key k))
+  have large := gap (tag i)
+  have left := close i hi k
+  have right := close j hj k
+  rw [←same] at right
+  obtain ⟨x₁,x₂⟩ := abs_le.mp left
+  obtain ⟨y₁,y₂⟩ := abs_le.mp right
+  exact abs_lt.mpr ⟨by linarith,by linarith⟩
+
+#print axioms live_slot
+#print axioms selected_injective
+end CriticalEmbedding.Convergence.FreshRegister
+end
