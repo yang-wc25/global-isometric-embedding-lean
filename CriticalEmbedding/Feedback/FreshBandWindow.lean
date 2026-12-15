@@ -139,7 +139,7 @@ theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
     ((L₀).wavelength (cover.source i)) rfl e (nativeChart_mem_maximalAtlas ((L₀).atlas.smoothChart _) _ _)
     ((cells.positions law id (raw family)).imagSmooth i) order d tiny wave
     O (cover.body i) op inz target center ξ P S (r*ρ) (C*h^(-η)) letter readSlot re im
-  let srcFee:=|r*ρ|*(2*(C*h^(-η)))*(1+(2:ℝ)^order*‖ξ‖)
+  let srcFee:=|r*ρ| * (2*(C*h^(-η)))*(1+(2:ℝ)^order*‖ξ‖)
   let ratio:=(max 1 ((v:ℝ)/(d:ℝ)))^N
   let unitCost:=(sample:ℝ)*shape*(1+(2:ℝ)^order*freq)
   have rr : ForcingJet N v O (cover.body i)
@@ -151,14 +151,14 @@ theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
   have rsample : |r*ρ|≤sample := by
     rw [abs_mul,abs_of_nonneg rn]
     exact (mul_le_of_le_one_left (abs_nonneg _) rs).trans sampled
-  have cap : |r*ρ|*(2*C)*(1+(2:ℝ)^order*‖ξ‖)≤unitCost :=
+  have cap : |r*ρ| * (2*C)*(1+(2:ℝ)^order*‖ξ‖)≤unitCost :=
     mul_le_mul (mul_le_mul rsample price (by positivity) sample.property)
       (add_le_add le_rfl (mul_le_mul_of_nonneg_left frequency (by positivity)))
       (by positivity) (by positivity)
   have transfer : ratio*h^(-η)≤h^(-(order:ℝ)*(β+η)) :=
     broad_velocity_ratio site.positive site.small hb he d floor receiver N order grade one
   have bound : ratio*srcFee ≤ h^(-(order:ℝ)*(β+η))*unitCost := by
-    rw [show ratio*srcFee=ratio*h^(-η)*(|r*ρ|*(2*C)*(1+(2:ℝ)^order*‖ξ‖)) by
+    rw [show ratio*srcFee=ratio*h^(-η)*(|r*ρ| * (2*C)*(1+(2:ℝ)^order*‖ξ‖)) by
       dsimp only [srcFee]; ring]
     exact mul_le_mul transfer cap (by positivity) (Real.rpow_nonneg site.positive.le _)
   have agree : ((sample*shape*(1+(2:ℝ≥0)^order*freq):ℝ≥0):ℝ)=unitCost := by
