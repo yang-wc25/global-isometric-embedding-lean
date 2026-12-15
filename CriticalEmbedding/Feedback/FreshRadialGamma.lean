@@ -104,7 +104,8 @@ theorem freshRadial_connection_identity (j : S ≃ₗ[ℝ] SymmetricSquare X) (i
 private theorem freshRadial_post (U V : Type*)
     [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V] :
     ContDiff ℝ ∞ (ContinuousLinearMap.compL ℝ U V ℝ) :=
-  (ContinuousLinearMap.compL ℝ U V ℝ).contDiff
+  ContinuousLinearMap.contDiff (𝕜:=ℝ) (n:=∞) (E:=V →L[ℝ] ℝ)
+    (F:=(U →L[ℝ] V) →L[ℝ] (U →L[ℝ] ℝ)) (ContinuousLinearMap.compL ℝ U V ℝ)
 
 /-- Smoothness is checked at every full-rank first derivative. No bound on
 the unscaled second derivative is required. -/
