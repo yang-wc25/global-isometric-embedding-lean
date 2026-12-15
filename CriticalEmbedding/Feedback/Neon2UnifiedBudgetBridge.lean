@@ -54,7 +54,7 @@ local notation "Key" => (ℕ ⊕ ℕ)
 
 section PureHelpers
 
-private theorem pow_gate_le {C B ε : ℝ} (hC : 0 ≤ C) (hB : 0 < B) (hε : 0 < ε) :
+private theorem pow_gate_le {C B ε : ℝ} (hB : 0 < B) (hε : 0 < ε) :
     ∃ cap : Pos, (cap : ℝ) < 1 ∧ ∀ h : ℝ, 0 < h → h ≤ (cap : ℝ) → C * h ^ ε ≤ B := by
   let M : ℝ := max 1 C
   have hM : 0 < M := zero_lt_one.trans_le (le_max_left _ _)
@@ -196,7 +196,8 @@ theorem historyFirstBook_compactLaterBook_eq (N : ℕ) (cost : NativeGridSeedCos
       exact max_eq_left hmove
     have herr0 : max (1 : ℝ≥0) ⟨3, by norm_num⟩ = (⟨3, by norm_num⟩ : ℝ≥0) := by
       apply max_eq_right
-      exact_mod_cast (by norm_num : (1 : ℝ) ≤ 3)
+      change (1 : ℝ) ≤ 3
+      norm_num
     cases cost
     dsimp only [historyFirstBook, compactLaterBook] at hmean0 hmov0 ⊢
     congr 1
@@ -226,10 +227,8 @@ theorem compactSplitBook_gate (cost : NativeGridSeedCosts) (ε_pos ε_err : Pos)
           (cost.meanError i : ℝ) * h ^ (ε_err : ℝ) ≤ 3 := by
   let M_pos : ℝ := max (cost.meanMovement 0 : ℝ) (max (cost.meanMovement 1 : ℝ) (cost.meanMovement 2 : ℝ))
   let M_err : ℝ := max (cost.meanError 0 : ℝ) (max (cost.meanError 1 : ℝ) (cost.meanError 2 : ℝ))
-  have hMp : 0 ≤ M_pos := (cost.meanMovement 0).property.trans (le_max_left _ _)
-  have hMe : 0 ≤ M_err := (cost.meanError 0).property.trans (le_max_left _ _)
-  obtain ⟨c₁, hc₁, hpaid₁⟩ := pow_gate_le hMp (by norm_num : (0 : ℝ) < 3) ε_pos.property
-  obtain ⟨c₂, hc₂, hpaid₂⟩ := pow_gate_le hMe (by norm_num : (0 : ℝ) < 3) ε_err.property
+  obtain ⟨c₁, hc₁, hpaid₁⟩ := pow_gate_le (C := M_pos) (by norm_num : (0 : ℝ) < 3) ε_pos.property
+  obtain ⟨c₂, hc₂, hpaid₂⟩ := pow_gate_le (C := M_err) (by norm_num : (0 : ℝ) < 3) ε_err.property
   refine ⟨⟨min (c₁ : ℝ) (c₂ : ℝ), lt_min c₁.property c₂.property⟩,
     (min_le_left _ _).trans_lt hc₁, ?_⟩
   intro h hp hle i
@@ -263,6 +262,7 @@ variable {n q : ℕ} {M idx κ J S F : Type*} [Fintype idx] [DecidableEq idx]
 /-- `compactSplitBook` preserves `pricedGridParameters`, `prepaidGridBook`,
 `pricedGridAmplitudeCap`, `installedSpatialGramRate`, `installedSpatialCollarLimit`,
 `fundedBandLimit`, and the `≤ 3` bounds across all `historyFineReturnBook` upgrades. -/
+omit [CompactSpace M] in
 theorem compactSplitBook_invariants
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
     (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
@@ -484,6 +484,31 @@ theorem solve_of_split_modes_general
     · exact pureModes a small
     · exact mixedModes a (by omega)
 
+private theorem unit_mode_sums_of_discount {h A g B K E₀ S₀ velocity error loss : ℝ} {L r : ℕ}
+    (hh : 0 < h) (h1 : h ≤ 1) (hA : 0 ≤ A) (smallA : A ≤ 1 / 100)
+    (hr : r ≤ 2) (hB : 0 ≤ B) (hK : 0 ≤ K) (hE : 0 ≤ E₀)
+    (reserve : loss ≤ 1 / 160) (depth : 3 ≤ g * ((L + 1 : ℕ) : ℝ))
+    (move : K * B * h ^ (3 / 160 : ℝ) ≤ 1) (last : E₀ * B * h ^ (3 / 160 : ℝ) ≤ 1) :
+    let v := h ^ A
+    let i := r + 1
+    S₀ ≤ B * h ^ (-loss) * v ^ (-3 * (r : ℝ) / 2) →
+    velocity ≤ K * v ^ (-3 / 2 : ℝ) * S₀ →
+    error ≤ E₀ * h ^ (g * ((L + 1 : ℕ) : ℝ)) * S₀ →
+    (Real.sqrt h) ^ (i + 1) * velocity ≤ 1 * (h ^ (((i : ℝ) + 1) / 2 - 1 / 40) * v ^ (-3 * (i : ℝ) / 2)) ∧
+    (Real.sqrt h) ^ (i + 1) * error ≤ 1 * h ^ (2 + 1 / 8 : ℝ) := by
+  intro v i active movement residual
+  have charged : S₀ ≤ (B * h ^ (3 / 160 : ℝ)) * h ^ (-(loss + 3 / 160)) * v ^ (-3 * (r : ℝ) / 2) := by
+    rw [mul_assoc B, ← Real.rpow_add hh, show (3 : ℝ) / 160 + -(loss + 3 / 160) = -loss by ring]
+    exact active
+  have entered : loss + 3 / 160 ≤ 1 / 40 := by linarith only [reserve]
+  have paid := integerReturn_quartic_purchase (r := r) (L := L) hh h1 hA smallA hr
+    (mul_nonneg hB (Real.rpow_nonneg hh.le _)) hK hE entered depth charged movement residual
+  rw [mul_assoc] at move last
+  have vv : 0 < v := Real.rpow_pos_of_pos hh _
+  exact ⟨paid.1.trans (mul_le_mul_of_nonneg_right move
+      (mul_nonneg (Real.rpow_nonneg hh.le _) (Real.rpow_nonneg vv.le _))),
+    paid.2.trans (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg hh.le _))⟩
+
 /-- General-price discounted-return solve directly from `mixedModeFitsFour` (without requiring
 `(c.meanMovement : ℝ) ≤ 3` or `(c.meanError : ℝ) ≤ 3`!), returning
 `QuarticComponentSolve ... ((c.meanMovement : ℝ) + 1) ((c.meanError : ℝ) + 1)`. -/
@@ -526,7 +551,7 @@ theorem componentSolve_of_mixedModeFitsFour
         x * L.amplitude ^ (3 / 160 : ℝ) ≤ 1 :=
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left ha)
         (Real.rpow_nonneg L.positive.le _)).trans hf
-    exact spatial_mode_sums_at_unit_price (r := i.val) (L := depth) L.positive L.small
+    exact unit_mode_sums_of_discount (r := i.val) (L := depth) L.positive L.small
       L.exponent_nonneg L.exponent_small (by omega)
       (show 0 ≤ B by dsimp only [B]; positivity)
       nonnegM nonnegE tight S₀.depthGain
@@ -564,14 +589,20 @@ theorem paidModes_to_compactSplitBook
   let d := nativeGridFeedbackDepth n r
   let R := fun t ↦ (MaterialGridKernelCosts.rates basis (inverse t)).buffered
   let raw := fun t ↦ MaterialGridKernelCosts.rates basis (inverse t)
+  have hcomp := compactSplitBook_invariants (κ := Key) (q := q) j dual basis ag geometry r m raw seed
+    ⟨1, zero_lt_one⟩
   have hP : nativeGridFeedbackParameters (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis r m R
       ((compactSplitBook seed).physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
       (nativeGridCountRate idx n) =
       nativeGridFeedbackParameters (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis r m R
       (seed.physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
-      (nativeGridCountRate idx n) :=
-    (compactSplitBook_invariants (κ := Key) (q := q) j dual basis ag geometry r m raw seed
-      ⟨1, zero_lt_one⟩).1
+      (nativeGridCountRate idx n) := hcomp.1
+  have hB : prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis m d R
+      ((compactSplitBook seed).physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
+      (nativeGridCountRate idx n) =
+      prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis m d R
+      (seed.physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
+      (nativeGridCountRate idx n) := hcomp.2.1
   have hlow' : (loss : ℝ) ≤ (seed.primaryCount.loss : ℝ) *
       ((nativeGridFeedbackParameters (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis r m R
         (seed.physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
@@ -585,15 +616,24 @@ theorem paidModes_to_compactSplitBook
   have hm3 : ((3 : ℝ≥0) : ℝ) ≤ (seed.meanMovement i : ℝ) := by exact_mod_cast hmove i
   have he3 : ((3 : ℝ≥0) : ℝ) ≤ (seed.meanError i : ℝ) := by exact_mod_cast herr i
   refine ⟨⟨?_, ?_, ?_⟩, hinv⟩
-  · simpa only [prepaidGridRates, prepaidGridBase, ForcingSeedRate.stageRates, hP] using hres
+  · change 0 + ((i.val + 2 : ℕ) : ℝ) * (loss : ℝ) +
+      (((prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis m d R
+        ((compactSplitBook seed).physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
+        (nativeGridCountRate idx n)).1 i).loss : ℝ) *
+      ((nativeGridFeedbackParameters (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis r m R
+        ((compactSplitBook seed).physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
+        (nativeGridCountRate idx n)).β +
+       (nativeGridFeedbackParameters (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis r m R
+        ((compactSplitBook seed).physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m)
+        (nativeGridCountRate idx n)).η) ≤ 1 / 160
+    rw [hP, hB]
+    exact hres
   · refine (mul_le_mul_of_nonneg_right ?_ hgain).trans hbill1
     change (3 : ℝ) + _ ≤ (seed.meanMovement i : ℝ) + _
-    have hsame : ∀ a b c : ℝ, a ≤ b → a + c ≤ b + c := fun _ _ _ h ↦ add_le_add_right h _
-    exact hsame _ _ _ (by simpa only [NNReal.coe_ofNat] using hm3)
+    exact add_le_add (by simpa only [NNReal.coe_ofNat] using hm3) le_rfl
   · refine (mul_le_mul_of_nonneg_right ?_ hgain).trans hbill2
     change (3 : ℝ) + _ ≤ (seed.meanError i : ℝ) + _
-    have hsame : ∀ a b c : ℝ, a ≤ b → a + c ≤ b + c := fun _ _ _ h ↦ add_le_add_right h _
-    exact hsame _ _ _ (by simpa only [NNReal.coe_ofNat] using he3)
+    exact add_le_add (by simpa only [NNReal.coe_ofNat] using he3) le_rfl
 
 end Invariants
 
@@ -616,6 +656,7 @@ variable {Test : Type*} [Fintype Test] {n q : ℕ}
 
 /-- `MaterialGridKernelCosts.rates basis` is definitionally idempotent, discharging the
 `stable` hypothesis of `history_mixed_blanks` automatically for `plan.inverse r`. -/
+omit [DecidableEq J] in
 theorem materialGridKernelCosts_rates_idempotent (R : MixedInverseRates) :
     MaterialGridKernelCosts.rates basis (MaterialGridKernelCosts.rates basis R) =
       MaterialGridKernelCosts.rates basis R := rfl
@@ -645,8 +686,8 @@ theorem sampledSeed_history_return_invariants
   have hnorm := normalPurchase_paid n r loss price
   have hm0 : (cost.mean 0).loss = 0 := (hcal.2.2 0).trans hnorm.1
   have hm1 : (cost.mean 1).loss = loss.secondLoss := (hcal.2.2 1).trans hnorm.2.1
-  have hprim : cost.primary.loss = cost.primaryCount.loss + ((quarticFeedbackOrder m depth : ℕ) : ℝ≥0) := by
-    rw [hcal.1, hcal.2.1]
+  have hprim : cost.primary.loss = cost.primaryCount.loss + ((quarticFeedbackOrder m depth : ℕ) : ℝ≥0) :=
+    hcal.2.1.trans (congrArg (· + _) hcal.1.symm)
   have hres : ((8 * (quarticFeedbackBase m depth 0 + 3) : ℕ) : ℝ≥0) ≤ (cost.mean 1).loss := by
     rw [hm1]
     exact hsec
@@ -693,7 +734,8 @@ theorem menuReceipt_compactSplitBook_invariants
     rw [hseed]
     exact hinv.2.2.2.1
   have hprim : base.primary.loss = base.primaryCount.loss + ((quarticFeedbackOrder m depth : ℕ) : ℝ≥0) := by
-    change (compactSplitBook (plan.seed r)).primary.loss = _
+    change (compactSplitBook (plan.seed r)).primary.loss =
+      (compactSplitBook (plan.seed r)).primaryCount.loss + _
     rw [hseed]
     exact hinv.2.2.2.2.1
   have hres : ((8 * (quarticFeedbackBase m depth 0 + 3) : ℕ) : ℝ≥0) ≤ (base.mean 1).loss := by
@@ -819,7 +861,7 @@ private theorem harmonic_return_loss_bound
     rw [hcnt]
     rfl
   rw [hprod]
-  exact (add_le_add_left (add_le_add_left hgrowth src.loss) prices.primaryCount.loss).trans hloss
+  exact (add_le_add le_rfl (add_le_add le_rfl hgrowth)).trans hloss
 
 /-- **Conflict C — Unified Single Pre-State Amplitude Cap.**
 Given a `MenuReceipt` at `(plan, r, k)` with stage-0 cubic reserve in `(loss r).secondLoss`,
@@ -941,8 +983,6 @@ theorem exists_unified_fourth_budget_cap
       last.primary.loss = last.primaryCount.loss + ((quarticFeedbackOrder m depth : ℕ) : ℝ≥0) ∧
       ((8 * (quarticFeedbackBase m depth 0 + 3) : ℕ) : ℝ≥0) ≤ (last.mean 1).loss :=
     ⟨hmidInvar.1, hmidInvar.2.1, hmidInvar.2.2⟩
-  have hcompInv := compactSplitBook_invariants (κ := Key) (q := q) j dual basis ag geometry r m rawRates
-    (plan.seed r) fraction
   have hallInvar : ∀ K, K = base ∨ K = middle ∨ K = last →
       (K.mean 0).loss = 0 ∧
       K.primary.loss = K.primaryCount.loss + ((quarticFeedbackOrder m depth : ℕ) : ℝ≥0) ∧
@@ -951,10 +991,8 @@ theorem exists_unified_fourth_budget_cap
     intro K hK
     rcases hK with rfl | rfl | rfl
     · exact ⟨hm0, hprim, hres, h3base⟩
-    · exact ⟨hmidInvar.1, hmidInvar.2.1, hmidInvar.2.2,
-        fun i ↦ ⟨(hcompInv.2.2.2.2.2.2 _ _ i).1, (hcompInv.2.2.2.2.2.2 _ _ i).2.1⟩⟩
-    · exact ⟨hlastInvar.1, hlastInvar.2.1, hlastInvar.2.2,
-        fun i ↦ ⟨(hcompInv.2.2.2.2.2.2 _ _ i).2.2.1, (hcompInv.2.2.2.2.2.2 _ _ i).2.2.2⟩⟩
+    · exact ⟨hmidInvar.1, hmidInvar.2.1, hmidInvar.2.2, fun _ ↦ ⟨le_rfl, le_rfl⟩⟩
+    · exact ⟨hlastInvar.1, hlastInvar.2.1, hlastInvar.2.2, fun _ ↦ ⟨le_rfl, le_rfl⟩⟩
   have hmidOut :
       let prices₀ := base.physicalAtlasPrices ag geometry.window geometry.closed geometry.inside r m
       let word₀ := (prepaidGridReturn (κ := Key) («ι» := idx) (q := q) (M := M)
@@ -1034,7 +1072,7 @@ theorem quarticFeedbackSourceOrder_le_primary_loss (r m : ℕ) (K : NativeGridSe
   have hle : ((quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n r) 2 : ℕ) : ℝ≥0) ≤
       ((quarticFeedbackOrder m (nativeGridFeedbackDepth n r) : ℕ) : ℝ≥0) := by
     exact_mod_cast quarticFeedbackSourceOrder_le m (nativeGridFeedbackDepth n r) 2
-  exact hle.trans (le_add_of_nonneg_left (zero_le _))
+  exact hle.trans (le_add_of_nonneg_left zero_le)
 
 /-- **Direct Same-State Fourth-Order Tensor Estimate from the Unified `last` Book.**
 At ANY site `site` (in particular `reachedMixedPhysicalSite` at the failed state `(r, p)`)
@@ -1117,7 +1155,7 @@ theorem unified_last_book_normalized_fourth_tensor_jet
         max (max (0 + (book.2 0).loss + (book.2 2).loss) (0 + (book.2 2).loss + (book.2 0).loss))
           (0 + (book.2 1).loss + (book.2 1).loss)
       rw [zero_add]
-      exact (le_add_of_nonneg_right (zero_le _)).trans
+      exact (le_add_of_nonneg_right zero_le).trans
         ((le_max_left _ _).trans (le_max_left _ _))
     exact_mod_cast (hprimLoss.trans (h0.trans h1))
   have hexpCoarse : e / 64 ≤ e / 32 - (rate.loss : ℝ) * τ - 3 * (2 * P.β) - (N : ℝ) * P.β :=
@@ -1146,20 +1184,49 @@ theorem unified_last_book_normalized_fourth_tensor_jet
     have hδ : live.δ = site.amplitude ^ (e + 2 * P.β) := congrArg (fun x : ℝ ↦ site.amplitude ^ x) hwidth
     rw [hδ] at p₁ p₂ p₃
     let k := fun W : MixedPhysicalWeight Key n M ↦ W.carriers (live.phase a) (live.wavelength a)
-    have hraw := normalized_fourth_seed_fee (e := e) (x := e + 2 * P.β)
-      (k U) (k V) (k Z) (live.chart a) N fineMesh O {z} opO (Set.singleton_subset_iff.mpr inO)
-      f₁ f₂ f₃ (book.2 0) (book.2 1) (book.2 2) site.positive site.small hτ
+    have hraw := mixed_fourth_zero_tensor_chart_jet site phase wave U V Z a N fineMesh O {z}
+      opO (Set.singleton_subset_iff.mpr inO) tgtO f₁ f₂ f₃
       (fullVelocityJetTable_restrict_domain j₁ sub₁)
       (fullVelocityJetTable_restrict_domain j₂ sub₂)
-      (fullVelocityJetTable_restrict_domain j₃ sub₃) p₁ p₂ p₃
+      (fullVelocityJetTable_restrict_domain j₃ sub₃)
+    have hpaid : rate.Pays site.amplitude (site.amplitude ^ (e + 2 * P.β)) τ 2
+        (quarticSourcePrice (k U) (k V) (k Z) N f₁ f₂ f₃ 0 2) :=
+      quarticSourcePrice_pays (k U) (k V) (k Z) N 2 0 f₁ f₂ f₃
+        site.positive site.small (Real.rpow_pos_of_pos site.positive _) hτ
+        ⟨fun l ↦ (j₁ l).1.budget.2.1, p₁⟩
+        (fun _ ↦ ⟨fun l ↦ (j₂ l).1.budget.2.1, p₂⟩)
+        (fun _ ↦ ⟨fun l ↦ (j₃ l).1.budget.2.1, p₃⟩)
     have htensor : ForcingJet N fineMesh O {z}
         (A₀⁻¹ • chartTensorField (live.chart a) (mixedFourthZeroTensor live U V Z).val)
         ((rate.coefficient : ℝ) * site.amplitude ^ (e / 32 - (rate.loss : ℝ) * τ - 3 * (2 * P.β))) := by
-      have hcongr := ForcingJet.congr opO (Set.singleton_subset_iff.mpr inO) hraw fun y hy ↦ by
-        change A₀⁻¹ • chartTensorField (live.chart a) (mixedFourthZeroTensor live U V Z).val y =
-          A₀⁻¹ • mixedFourthZeroForm live U V Z a y
-        exact congrArg (A₀⁻¹ • ·) (mixed_fourth_zero_tensor_chart site phase wave U V Z a y (tgtO hy))
-      simpa only [show (e + 2 * P.β) - e = 2 * P.β by ring] using hcongr
+      have hamp : A₀ = site.amplitude ^ (e * (-3 : ℝ) + -(e / 32)) := by
+        change (site.amplitude ^ e) ^ (-3 : ℝ) * site.amplitude ^ (-(e / 32)) = _
+        rw [← Real.rpow_mul site.positive.le, ← Real.rpow_add site.positive]
+      have hampPos : 0 < A₀ := by
+        rw [hamp]
+        exact Real.rpow_pos_of_pos site.positive _
+      have hinvA : A₀⁻¹ = site.amplitude ^ (-(e * (-3 : ℝ) + -(e / 32))) :=
+        (congrArg Inv.inv hamp).trans (Real.rpow_neg site.positive.le _).symm
+      have hwpow : (site.amplitude ^ (e + 2 * P.β)) ^ (-3 * (2 : ℝ) / 2) =
+          site.amplitude ^ ((e + 2 * P.β) * (-3 : ℝ)) := by
+        rw [show (-3 * (2 : ℝ) / 2) = -3 by norm_num, ← Real.rpow_mul site.positive.le]
+      refine (ForcingJet.scale opO (Set.singleton_subset_iff.mpr inO) A₀⁻¹ hraw).increase ?_
+      rw [abs_of_pos (inv_pos.mpr hampPos)]
+      refine (mul_le_mul_of_nonneg_left hpaid (inv_nonneg.mpr hampPos.le)).trans_eq ?_
+      change A₀⁻¹ * ((rate.coefficient : ℝ) * site.amplitude ^ (-(rate.loss : ℝ) * τ) *
+        (site.amplitude ^ (e + 2 * P.β)) ^ (-3 * (2 : ℝ) / 2)) = _
+      calc
+        _ = (rate.coefficient : ℝ) *
+              ((site.amplitude ^ (-(e * (-3 : ℝ) + -(e / 32))) *
+                site.amplitude ^ (-(rate.loss : ℝ) * τ)) *
+                site.amplitude ^ ((e + 2 * P.β) * (-3 : ℝ))) := by
+              rw [hinvA, hwpow]
+              ring
+        _ = (rate.coefficient : ℝ) *
+              site.amplitude ^ (e / 32 - (rate.loss : ℝ) * τ - 3 * (2 * P.β)) := by
+              rw [← Real.rpow_add site.positive, ← Real.rpow_add site.positive]
+              congr 2
+              ring
     have hfineOne : ForcingJet N fineMesh O {z}
         (A₀⁻¹ • chartTensorField (live.chart a) (mixedFourthZeroTensor live U V Z).val) 1 := by
       refine htensor.increase ?_
@@ -1259,14 +1326,14 @@ theorem physicalQuarticPacketSolve_of_unified_totals
           (blocks.block (r + 1)).grade (Real.sqrt p.amplitude) ((s : ℝ) * μ) p.amplitude v
           (K_slot i) (E_slot i))) :
     PhysicalQuarticPacketSolve ag c s hs blocks.block g Fstar ((s : ℝ) * μ) r β p := by
-  have hb := quarticBlockPrices_of_unified_totals prices
-    (fun j ↦ if hj : j = r then hj ▸ hK else bot_le)
-    (fun j ↦ if hj : j = r then hj ▸ hE else bot_le) r
-  have hvel : 4 * (K_tot r : ℝ) ≤ (blocks.block r).velocityPrice := by
-    simpa only [dif_pos rfl] using hb.1
+  have hb : 4 * (K_tot r : ℝ) ≤ (blocks.block r).velocityPrice ∧
+      4 * (E_tot r : ℝ) + (2 : ℝ) ^ (blocks.block (r + 1)).grade * (10 * (K_tot r : ℝ) ^ 2) ≤
+        (blocks.block r).comparisonPrice := by
+    rw [(prices (r + 1)).1, (prices r).2.2.2, (prices r).2.2.1]
+    exact quartic_block_bounds_of_total hK hE
+  have hvel : 4 * (K_tot r : ℝ) ≤ (blocks.block r).velocityPrice := hb.1
   have hcmp : 4 * (E_tot r : ℝ) + (2 : ℝ) ^ (blocks.block (r + 1)).grade * (10 * (K_tot r : ℝ) ^ 2) ≤
-      (blocks.block r).comparisonPrice := by
-    simpa only [dif_pos rfl] using hb.2
+      (blocks.block r).comparisonPrice := hb.2
   refine ⟨QuarticPacketFamily.ofWeights W, ?_⟩
   intro a z hz
   let ta := TransferAtlas.ofBufferedScalarAtlas ag c s hs
@@ -1325,19 +1392,19 @@ theorem physicalQuarticPacketSolve_of_twoScale_superposition
   · intro i
     fin_cases i <;> dsimp only [K_slot, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val]
-    · exact (show (1 : ℝ≥0) ≤ 5 by exact_mod_cast (by norm_num : (1 : ℝ) ≤ 5)).trans
-        ((le_add_of_nonneg_right (zero_le K_P)).trans (le_add_of_nonneg_right (zero_le K_R)))
-    · exact le_add_of_nonneg_right (zero_le K_R)
-    · exact add_le_add_right (le_add_of_nonneg_right (zero_le K_P)) K_R
-    · exact (le_add_of_nonneg_right (zero_le K_P)).trans (le_add_of_nonneg_right (zero_le K_R))
+    · exact (show (1 : ℝ≥0) ≤ 5 by change (1 : ℝ) ≤ 5; norm_num).trans
+        ((le_add_of_nonneg_right zero_le).trans (le_add_of_nonneg_right zero_le))
+    · exact le_add_of_nonneg_right zero_le
+    · exact add_le_add (le_add_of_nonneg_right zero_le) le_rfl
+    · exact (le_add_of_nonneg_right zero_le).trans (le_add_of_nonneg_right zero_le)
   · intro i
     fin_cases i <;> dsimp only [E_slot, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val]
-    · exact (show (1 : ℝ≥0) ≤ 5 by exact_mod_cast (by norm_num : (1 : ℝ) ≤ 5)).trans
-        ((le_add_of_nonneg_right (zero_le L_P)).trans (le_add_of_nonneg_right (zero_le L_R)))
-    · exact le_add_of_nonneg_right (zero_le L_R)
-    · exact add_le_add_right (le_add_of_nonneg_right (zero_le L_P)) L_R
-    · exact (le_add_of_nonneg_right (zero_le L_P)).trans (le_add_of_nonneg_right (zero_le L_R))
+    · exact (show (1 : ℝ≥0) ≤ 5 by change (1 : ℝ) ≤ 5; norm_num).trans
+        ((le_add_of_nonneg_right zero_le).trans (le_add_of_nonneg_right zero_le))
+    · exact le_add_of_nonneg_right zero_le
+    · exact add_le_add (le_add_of_nonneg_right zero_le) le_rfl
+    · exact (le_add_of_nonneg_right zero_le).trans (le_add_of_nonneg_right zero_le)
 
 end RootBlockCompatibility
 
