@@ -58,7 +58,8 @@ theorem fresh_mode_damping (H : Mat₀) (z : X₀) :
   exact eq.2.scalar _
 
 theorem fresh_mode_polynomial (cap : ℕ) (p : Pol₀) (bound : p.totalDegree ≤ cap)
-    (z : X₀) : FreshComplex (n*cap) (fun Y => MvPolynomial.eval (fun i => ((Y+z) i:ℂ)) p) := by
+    (z : X₀) : FreshComplex (n*cap)
+      (fun Y : X₀ => MvPolynomial.eval (fun i : I₀ => ((Y+z) i:ℂ)) p) := by
   simp_rw [eval_physical_box cap p bound]
   apply FreshComplex.sum
   intro b _
