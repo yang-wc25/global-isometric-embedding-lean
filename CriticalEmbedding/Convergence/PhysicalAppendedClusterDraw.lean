@@ -65,11 +65,11 @@ private theorem raw_stratum_product_measure {I:Type*} [Fintype I]
   intro fiber law read
   have total (i:I):fiber i univ=μ i (U i) := by
     rw [show fiber i univ=μ i (Subtype.val '' (univ:Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
+      comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:I):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   letI (i:I):IsProbabilityMeasure (law i):=samplingProbability_univ (fiber i) ((total i).trans_ne (positive i).ne')
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=measurable_pi_iff.mpr (fun i => measurable_subtype_coe.comp (measurable_pi_apply (X:=fun j => ↥(U j)) i))
   rw [Measure.restrict_pi_pi]
   symm
   apply Measure.pi_eq
@@ -99,7 +99,7 @@ private theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) 
   have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
   have hp (i:I):0<μ i (U i):=hr.trans_le (floor i)
   have eqn:=raw_stratum_product_measure X μ U meas hp
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=measurable_pi_iff.mpr (fun i => measurable_subtype_coe.comp (measurable_pi_apply (X:=fun j => ↥(U j)) i))
   have price:(reserve:ℝ≥0∞)^Fintype.card I*(Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted:(reserve:ℝ≥0∞)^Fintype.card I ≤∏i,μ i (U i) := by
       simpa only [Finset.prod_const,Finset.card_univ] using
@@ -130,8 +130,8 @@ private theorem joint_sampled_section_bound {Key:Type*} [Fintype Key]
   let outer:=Measure.pi (fun i:{j:Key//j∉S}=>law i.val)
   let event:=e.symm ⁻¹' bad
   have eventMeas:MeasurableSet event:=e.symm.measurable meas
-  have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=
-    measurePreserving_piEquivPiSubtypeProd law (·∈S)
+  have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=by
+    convert measurePreserving_piEquivPiSubtypeProd law (·∈S) using 1 <;> congr! <;> apply Subsingleton.elim
   have pair:(Measure.pi law) bad=(inner.prod outer) event:=by
     rw [←map.map_eq,Measure.map_apply e.measurable eventMeas]
     congr 1
@@ -163,7 +163,7 @@ private theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Ty
   let fiber (i:Key):=(μ i).comap ((↑):U i→X i)
   have total (i:Key):fiber i univ=μ i (U i) := by
     rw [show fiber i univ=μ i (Subtype.val '' (univ:Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
+      comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:Key):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
@@ -172,11 +172,11 @@ private theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Ty
   let e:=MeasurableEquiv.piEquivPiSubtypeProd X (·∈S)
   let eU:=MeasurableEquiv.piEquivPiSubtypeProd (fun i=>↥(U i)) (·∈S)
   let read:((i:Key)→↥(U i))→((i:Key)→X i):=fun x i=>(x i).val
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=measurable_pi_iff.mpr (fun i => measurable_subtype_coe.comp (measurable_pi_apply (X:=fun j => ↥(U j)) i))
   have bound := joint_sampled_section_bound (fun i=>↥(U i)) law S (read ⁻¹' B)
     (hread badMeas) (price/reserve^S.card)
   apply bound
-  intro y
+  intro _ y
   let test:Set ((i:↥S)→X i.val):={x | e.symm (x,fun i=>(y i).val)∈B}
   have testMeas:MeasurableSet test:=(e.symm.measurable.comp (measurable_id.prodMk measurable_const)) badMeas
   have fromRaw:=raw_stratum_rectangle_bound (fun i:↥S=>X i.val) (fun i=>μ i.val)
@@ -259,7 +259,7 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
   have card:S.card=2:=by simp [S,ne]
   rw [card] at res
   apply res
-  intro y
+  intro _ y
   let tail:= (m.support.erase a).erase b
   have irrelevant(i:Key)(hi:i∈tail):i∉S:=by
     have del:=Finset.mem_erase.mp hi
@@ -336,18 +336,18 @@ private theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:K
   have length:card≤4:=by
     have val:(card:ℝ)=∑a∈m.support,|(m a:ℝ)|:=by
       simp only [card,Occ,Fintype.card_sigma,Fintype.card_fin,Nat.cast_sum]
-      rw [Finset.sum_coe_sort]
+      rw [Finset.sum_coe_sort (fun i : Key => ((m i).natAbs:ℝ)) m.support]
       apply Finset.sum_congr rfl
       intro i _
       exact_mod_cast Int.natCast_natAbs (m i)
     exact_mod_cast (val.trans_le mass)
-  let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>Fin.ext (congrArg Fin.val h)⟩
+  let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>Fin.ext (congrArg (fun v : Fin 4 => v.val) h)⟩
   let key (i:Fin 4):Key:=if h:i.val<card then (number.symm ⟨i.val,h⟩).1.val else base
   let signOf(a:Key):Fin 3:=if 0≤m a then 2 else 0
   let s (i:Fin 4):Fin 3:=if i.val<card then signOf (key i) else 1
   let term (x:Occ):Key→₀ℤ:=Finsupp.single x.1.val (quarticOccurrenceSign (signOf x.1.val))
   have encoded:quarticOccurrenceWord s key=∑b:Occ,term b:=by
-    have on (b:Fin card):Finsupp.single (key (embed b)) (quarticOccurrenceSign (s (embed b)))=
+    have activeSlot (b:Fin card):Finsupp.single (key (embed b)) (quarticOccurrenceSign (s (embed b)))=
         term (number.symm b):=by simp [s,key,embed,term,b.isLt]
     have off (b:Fin 4) (_:b∈Finset.univ) (absent:b∉Finset.univ.map embed):
         Finsupp.single (key b) (quarticOccurrenceSign (s b))=0:=by
@@ -356,7 +356,7 @@ private theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:K
       simp [s,h,quarticOccurrenceSign]
     unfold quarticOccurrenceWord
     rw [←Finset.sum_subset (Finset.subset_univ (Finset.univ.map embed)) off,Finset.sum_map]
-    simp only [on]
+    simp only [activeSlot]
     exact number.symm.sum_comp term
   refine ⟨s,key,encoded.trans ?_,?_⟩
   · ext a
@@ -480,7 +480,7 @@ theorem mixed_draw {Key V I S : Type*} [Fintype Key] [DecidableEq Key]
   let law := fun a => samplingProbability (raw a)
   have total (a : Key) : raw a univ = μ a (U a) := by
     rw [show raw a univ = μ a (Subtype.val '' (univ:Set (U a))) from
-      Measure.comap_subtype_coe_apply (measurableU a) (μ a) univ]
+      comap_subtype_coe_apply (measurableU a) (μ a) univ]
     simp
   letI (a : Key) : IsFiniteMeasure (raw a) :=
     ⟨(total a).trans_lt (measure_lt_top (μ a) (U a))⟩
@@ -491,8 +491,8 @@ theorem mixed_draw {Key V I S : Type*} [Fintype Key] [DecidableEq Key]
   let source (a : Key) : MeasurableSpace Ω :=
     MeasurableSpace.comap (fun x : Ω => x a) inferInstance
   let distribution := Measure.pi law
-  have sourceMeas (a : Key) : source a ≤ inferInstance :=
-    measurable_iff_comap_le.mp (measurable_pi_apply a)
+  have sourceMeas (a : Key) : source a ≤ (inferInstance : MeasurableSpace Ω) :=
+    measurable_iff_comap_le.mp (measurable_pi_apply (X:=fun j => ↥(U j)) a)
   have independent : ProbabilityTheory.iIndep source distribution :=
     (ProbabilityTheory.iIndepFun_iff_iIndep _ _ _).mp
       (ProbabilityTheory.iIndepFun_pi (μ:=law) (X:=fun a => (id : ↥(U a) → ↥(U a)))
