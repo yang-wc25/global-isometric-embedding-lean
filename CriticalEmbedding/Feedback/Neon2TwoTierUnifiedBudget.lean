@@ -149,13 +149,17 @@ private lemma book_losses_exact (K : NativeGridSeedCosts) :
     (bk.1 2).loss = max (p + (bk.2 2).loss) ((bk.2 1).loss + (bk.2 1).loss) := by
   intro bk p C g₀ g₁
   have hw0 : (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M)
-      j β basis (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesₛ K).det 0)).2.loss = g₀ :=
+      j β basis (rawRates (Fin.castSucc 0)).buffered (quarticFeedbackBase m₀ depthₛ (Fin.castSucc 0)) depthₛ
+      ((pricesₛ K).det (Fin.castSucc 0))).2.loss = g₀ :=
     (prepaidGridReturn_spec (κ := Reg) («ι» := «ι») (q := q) (M := M)
-      j β basis (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesₛ K).det 0)).2
+      j β basis (rawRates (Fin.castSucc 0)).buffered (quarticFeedbackBase m₀ depthₛ (Fin.castSucc 0)) depthₛ
+      ((pricesₛ K).det (Fin.castSucc 0))).2
   have hw1 : (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M)
-      j β basis (ratesₛ 1) (quarticFeedbackBase m₀ depthₛ 1) depthₛ ((pricesₛ K).det 1)).2.loss = g₁ :=
+      j β basis (rawRates (Fin.castSucc 1)).buffered (quarticFeedbackBase m₀ depthₛ (Fin.castSucc 1)) depthₛ
+      ((pricesₛ K).det (Fin.castSucc 1))).2.loss = g₁ :=
     (prepaidGridReturn_spec (κ := Reg) («ι» := «ι») (q := q) (M := M)
-      j β basis (ratesₛ 1) (quarticFeedbackBase m₀ depthₛ 1) depthₛ ((pricesₛ K).det 1)).2
+      j β basis (rawRates (Fin.castSucc 1)).buffered (quarticFeedbackBase m₀ depthₛ (Fin.castSucc 1)) depthₛ
+      ((pricesₛ K).det (Fin.castSucc 1))).2
   have h20 : (bk.2 0).loss = p := rfl
   have h10 : (bk.1 0).loss = p + p := by
     change (0 + 0) + max (0 + p + p) (0 + p + p) = p + p
@@ -503,6 +507,7 @@ theorem twoTier_padded_preserves_early_stages (cost₁ : NativeGridSeedCosts) (e
     unfold prepaidGridBook quarticSuccessiveSeedRates
     dsimp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     rw [hpm0]
+    rfl
   have h11 : (bookₛ K₁p).1 1 = (bookₛ cost₁).1 1 := by
     have hst1 := prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis m₀ depthₛ ratesₛ (pricesₛ K₁p) cutsₛ 1
@@ -518,6 +523,7 @@ theorem twoTier_padded_preserves_early_stages (cost₁ : NativeGridSeedCosts) (e
     unfold prepaidGridBook quarticSuccessiveSeedRates
     dsimp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     rw [hmidpm0]
+    rfl
   have hm11 : (bookₛ mid₁p).1 1 = (bookₛ middle₁).1 1 := by
     have hst1 := prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis m₀ depthₛ ratesₛ (pricesₛ mid₁p) cutsₛ 1
@@ -593,7 +599,8 @@ theorem twoTier_tightAmplitude_reserves (cost₁ : NativeGridSeedCosts) (extra�
     linarith
   have hcoarse : (S₂ : ℝ) * τ + 6 * samp.β + ((ord₂ : ℕ) : ℝ) * samp.β < blockExponent r / 64 := by
     have he : 0 < blockExponent r := blockExponent_pos r
-    linarith [hS2_E, hres.1, hordβ, hβltη, he]
+    have hη : samp.η < blockExponent r / 400000 := hres.1
+    linarith [hS2_E, hη, hordβ, hβltη, he]
   have hcancel : (S₂ : ℝ) * τ + ((ord₂ : ℕ) : ℝ) * samp.β ≤ ((2 * L_A : ℝ≥0) : ℝ) * τ - τ := by
     rw [h2LA_eq]
     have h2 : ((S₂ : ℝ) + 2) * τ - τ = (S₂ : ℝ) * τ + τ := by ring
@@ -765,7 +772,7 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
         Injective (fun c => (A.spectrum.origin c, idx c)) →
         (∀ c, A.spectrum.body c = site.chart (A.spectrum.origin c) '' tsupport (A.spectrum.partition c)) →
         site.exponent = blockExponent r + 2 * samp.β →
-        HistoryHarmonicReceipts (q := q) j β basis site phase wave r m₀ rawRates
+        HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
           mid₁p A origin mesh idx fixed₁ growth₁ →
         ∀ b z, z ∈ site.obs b →
           (live).observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ 2)
