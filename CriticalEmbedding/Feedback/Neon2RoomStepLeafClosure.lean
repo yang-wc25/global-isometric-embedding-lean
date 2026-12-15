@@ -1334,10 +1334,83 @@ private theorem single_room_realize_of_family
   rw [hD₀_supp] at hPlanReg
   exact ⟨hPosχ, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hRoomCode, hRoomPts, hRoomJet⟩
 
-set_option maxHeartbeats 2150000 in
-/-- **Per-room assembly helper (Sub-obligations 1 + 2 + 3 on one room `i`)**:
-isolated with concrete parameters so Lean elaboration stays fast and modular. -/
-private theorem single_room_step_data
+/-- Helper (Part 3a of per-room assembly): isolates `SpatialGaussianFamily.physical_native_family`
+on `D₀ := restrictNormalChartBall N center u h24_sub_dom` and `A_cov := P.assignedCover D₀ ...`
+so `P.assignedCover` and `restrictNormalChartBall` are NEVER unfolded inside downstream assembly. -/
+private theorem single_room_build_family
+    {stage kFrame : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (par : PhysicalFeedbackParameters n stage)
+    (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) [∀ k, (μ₀ k).IsAddHaarMeasure]
+    (K₀ : ∀ k, Set (NativeMarkSource 96 k))
+    (compactK : ∀ k, IsCompact (K₀ k))
+    (site : Site) (u : Pos) (i : idx) (center : X)
+    (N : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
+    {Host : Type}
+    (P : MaterialHaarRoom (fun (_ : Host) ↦ μ₀) (fun (_ : Host) ↦ K₀) N center)
+    (hCollar : closedBall center (64 * (u : ℝ)) ⊆ CenteredGaussianMenu.sourceInterior site i)
+    (hSign : ∀ z ∈ ball center (24 * (u : ℝ)), ∀ v : X, v ≠ 0 → ∃ a, 0 < inner ℝ (P.originalVectors z a) v)
+    (h24_sub_win : ball center (24 * (u : ℝ)) ⊆ P.window)
+    (gate : X → ℝ) (hGateSm : ContDiff ℝ ∞ gate) (hGateSupp : tsupport gate ⊆ P.window)
+    (hGateOne : ∀ z ∈ closure (restrictNormalChartBall N center u (h24_sub_win.trans P.inDomain)).domain,
+      gate z = 1)
+    (d : Pos)
+    (hBetaIoc : site.amplitude ^ par.β ∈ Ioc (0 : ℝ) 1)
+    (hShort : (d : ℝ) / site.amplitude ^ par.β ≤ (u : ℝ)) :
+    let D₀ := restrictNormalChartBall N center u (h24_sub_win.trans P.inDomain)
+    let A_cov := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win (fun a ↦ compactK (P.arity a)) hSign
+    let lab := P.assignedLabels D₀ rfl rfl rfl rfl h24_sub_win (fun a ↦ compactK (P.arity a)) hSign
+    let Θ := (a : Fin P.count) → NativeMarkSource 96 (P.arity a)
+    let Kθ : Set Θ := univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)
+    let μ_pi : Measure Θ := Measure.pi fun a : Fin P.count ↦ μ₀ (P.arity a)
+    let read : ∀ a : Fin P.count, Θ →L[ℝ] NativeMarkSource 96 (P.arity a) :=
+      fun a ↦ ContinuousLinearMap.proj (R := ℝ) a
+    ∃ G : SpatialGaussianFamily (site := site) (i := i) A_cov (Fin P.count),
+      (∀ a, (G.plan a).EnergyAgreement (G.measureData a)) ∧
+      (∀ a : Fin P.count,
+        G.menu a = ((P.original a).angular).physicalNativeMenu ((P.original a).offset) P.window
+          P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius
+          (fun x hx θ ↦ (P.original a).inside x hx ⟨θ.val a, θ.property a (mem_univ a)⟩)
+          gate hGateSm hGateSupp) ∧
+      G.labels = lab ∧
+      G.law₀ = compactMaterialHaar Kθ μ_pi ∧
+      ∀ a : Fin P.count,
+        (G.plan a).cap = (d : ℝ) ∧ (G.plan a).tube.cap = 4 * (u : ℝ) ∧
+        G.radius a (d : ℝ) = site.amplitude ^ par.β ∧ G.centers a = closure D₀.domain ∧
+        G.offsets a = closedBall 0 1 ∧ G.transport a = ContinuousLinearEquiv.refl ℝ (StrongDual ℝ S) ∧
+        G.jacobian a = (fun _ ↦ 1) ∧ G.weights a = fun _ _ ↦ productDensity μ₀ K₀ P.arity a := by
+  intro D₀ A_cov lab Θ Kθ μ_pi read
+  have hInsideGuard : ∀ a : Fin P.count, ∀ x ∈ P.window, ∀ θ : Kθ,
+      (x, (P.original a).offset x + P.samplingRadius • read a θ.val) ∈ (P.original a).angular.guard :=
+    fun a x hx θ ↦ (P.original a).inside x hx ⟨θ.val a, θ.property a (mem_univ a)⟩
+  have hD₀_sub_32 : D₀.domain ⊆ ball center (32 * (u : ℝ)) :=
+    ball_subset_ball (by linarith only [u.property])
+  have hLawEq : ∀ (z : D₀.domain) (a : Fin P.count),
+      ((A_cov z).menu (lab z a).1).law (lab z a).2 =
+        (compactMaterialHaar Kθ μ_pi).withDensity (fun _ ↦ (productDensity μ₀ K₀ P.arity a : ℝ≥0∞)) :=
+    fun _ _ ↦ rfl
+  have hColEq : ∀ (z : D₀.domain) (a : Fin P.count) (θ : Kθ),
+      let pt := (z.1, (P.original a).offset z.1 + P.samplingRadius • read a θ.val)
+      let β := (P.original a).angular.right pt
+      ((A_cov z).menu (lab z a).1).mark (lab z a).2 θ =
+        D₀.complexColumnMark z.1 ((P.original a).frequency pt) (β 0) (β 1)
+          (nativeGaussianMass (markHessianForm ((P.original a).angular.hessian pt)
+            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)) := by
+    intro z a θ
+    exact (P.original a).realizes z.1 (h24_sub_win z.2) ⟨θ.val a, θ.property a (mem_univ a)⟩
+  obtain ⟨G, hPol, hGmenu, hGlabels, hGlaw₀, _, hGspecs⟩ :=
+    SpatialGaussianFamily.physical_native_family (site := site) (i := i) (A := A_cov)
+      lab μ_pi inferInstance (isCompact_univ_pi fun a ↦ compactK (P.arity a))
+      (productDensity μ₀ K₀ P.arity) hLawEq (fun a ↦ (P.original a).angular)
+      (fun a ↦ (P.original a).offset) read P.window P.openWindow (fun a ↦ (P.original a).offsetSmooth)
+      P.samplingRadius hInsideGuard gate hGateSm hGateSupp (fun z hz ↦ hGateOne z (subset_closure hz))
+      (fun _ _ ↦ rfl) hColEq center u hD₀_sub_32 hCollar d (site.amplitude ^ par.β) hBetaIoc hShort 0
+  exact ⟨G, hPol, fun a ↦ congrFun hGmenu a, hGlabels, hGlaw₀, hGspecs⟩
+
+/-- Helper (Part 3b of per-room assembly): combines `single_room_unit_coefficients`,
+`single_room_realize_of_family`, and `single_room_placements_of_realized` on abstract
+`(D₀, A_cov, G, gate, geo)` — NEVER unfolding `restrictNormalChartBall` or `P.assignedCover`. -/
+private theorem single_room_step_of_family
     {stage depth N₀ kFrame count arityCap q cap L_slots order material angularOrder J_vel moments : ℕ}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
@@ -1371,7 +1444,6 @@ private theorem single_room_step_data
     (P : MaterialHaarRoom (fun (_ : Host) ↦ μ₀) (fun (_ : Host) ↦ K₀) N center)
     (hWin : P.window = ball center (128 * (u : ℝ)))
     (hSeen : ball center (32 * (u : ℝ)) ⊆ site.obs i)
-    (hCollar : closedBall center (64 * (u : ℝ)) ⊆ CenteredGaussianMenu.sourceInterior site i)
     (hCnt : P.count ≤ count) (hArity : ∀ a, P.arity a ≤ arityCap)
     (hSamp : P.samplingRadius ≤ Rad * site.amplitude ^ par.β)
     (hRows : PurchasedNormalRowBounds N met order P.window (128 * (u : ℝ)) rowFee inverseFee)
@@ -1396,26 +1468,7 @@ private theorem single_room_step_data
     (hMaskSub : tsupport mask ⊆ (site.chart i).source ∩ (site.chart i) ⁻¹' closedBall center (4 * (u : ℝ)))
     (hJetN : WeightedJetBound (N₀ + 3) u univ cut cutFeeN)
     (hJetJ : WeightedJetBound (grade t + 1) u univ cut cutFeeJ)
-    (hTarget : ball center (32 * (u : ℝ)) ⊆ (site.chart i).target)
-    (hSign : ∀ z ∈ ball center (24 * (u : ℝ)), ∀ v : X, v ≠ 0 → ∃ a, 0 < inner ℝ (P.originalVectors z a) v)
     (h24_sub_win : ball center (24 * (u : ℝ)) ⊆ P.window)
-    (hPosWt : ∀ (z : ball center (24 * (u : ℝ))) (b : Fin 1) (a : Fin P.count),
-      let D₀ := restrictNormalChartBall N center u (h24_sub_win.trans P.inDomain)
-      let A := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win
-        (fun j ↦ compactK (P.arity j)) hSign
-      ((A z).menu b).positiveWeight a ∈ Icc floor (count : ℝ))
-    (hGeoAssign :
-      let D₀ := restrictNormalChartBall N center u (h24_sub_win.trans P.inDomain)
-      let A := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win
-        (fun j ↦ compactK (P.arity j)) hSign
-      ∀ (G : SpatialGaussianFamily (site := site) (i := i) A (Fin P.count)),
-        G.labels = P.assignedLabels D₀ rfl rfl rfl rfl h24_sub_win
-          (fun j ↦ compactK (P.arity j)) hSign →
-      let w : Pos := ⟨bandWidth par depth site.amplitude t.val,
-        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-      ∃ geo : ∀ a, G.SelectedLabelGeometry a,
-        ∀ a, ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).offset R₀ ∧
-          ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).response R₀)
     (hPrepared : PreparedLayout.{uIdx, 0} (M := M) (S := S) μ₀ K₀ par depth count arityCap q mass
       c hc (grade t) N₀ q stress initialT floor R₀ angular (max 1 spatial₀) Rad cutFeeJ total atom)
     (hLle : L_slots ≤ cap)
@@ -1487,7 +1540,49 @@ private theorem single_room_step_data
         (v_fn ∘ ((site.chart i).symm : X → M)) (slowBase * site.amplitude ^ (-par.η)))
     (T : Tensor)
     (hPriced : Priced site T before ⟨bandWidth par depth site.amplitude t.val,
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ targetFee) :
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ targetFee)
+    (D₀ : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
+    (hD₀_stress : D₀.stress = stress) (hD₀_met : ∀ z ∈ D₀.domain, D₀.metric z = met)
+    (hD₀_dom : D₀.domain = ball center (24 * (u : ℝ)))
+    (hD₀_supp : D₀.support = closedBall center (8 * (u : ℝ)))
+    (hClosD₀ : closure D₀.domain = closedBall center (24 * (u : ℝ)))
+    (hD₀_seen : D₀.domain ⊆ site.obs i)
+    (hD₀_source : D₀.domain ⊆ CenteredGaussianMenu.sourceInterior site i)
+    (hD₀_compact : IsCompact (closure D₀.domain))
+    (hD₀_inside : closure D₀.domain ⊆ (site.chart i).target)
+    (hClosD₀_sub_win : closure D₀.domain ⊆ P.window)
+    (hD₀_rows : PurchasedNormalRowBounds D₀ met order D₀.domain (128 * (u : ℝ)) rowFee inverseFee)
+    (A_cov : (z : D₀.domain) → PhysicalMeanCover D₀ z.1 z.2 (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)))
+    (hPlateau : ∀ (z : D₀.domain) b, (A_cov z).mask b ≠ 0 → (A_cov z).guard b = 1)
+    (hGuard : ∀ (z : D₀.domain) b, ((A_cov z).guard b) ^ 2 ≤ 1)
+    (hPosWt : ∀ (z : D₀.domain) b j, ((A_cov z).menu b).positiveWeight j ∈ Icc floor (count : ℝ))
+    (G : SpatialGaussianFamily (site := site) (i := i) A_cov (Fin P.count))
+    (hPol : ∀ a, (G.plan a).EnergyAgreement (G.measureData a))
+    (hGlaw₀ : G.law₀ = compactMaterialHaar (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a))
+      (Measure.pi fun a : Fin P.count ↦ μ₀ (P.arity a)))
+    (gate : X → ℝ) (hGateSm : ContDiff ℝ ∞ gate) (hGateSupp : tsupport gate ⊆ P.window)
+    (hGateOne : ∀ z ∈ closure D₀.domain, gate z = 1)
+    (hInsideGuard : ∀ a : Fin P.count, ∀ x ∈ P.window, ∀ θ : (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j)),
+      (x, (P.original a).offset x + P.samplingRadius • (ContinuousLinearMap.proj (R := ℝ) a) θ.val) ∈
+        (P.original a).angular.guard)
+    (hGmenuAt : ∀ a : Fin P.count,
+      G.menu a = ((P.original a).angular).physicalNativeMenu ((P.original a).offset) P.window
+        P.openWindow ((P.original a).offsetSmooth) (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j))
+        (ContinuousLinearMap.proj (R := ℝ) a) P.samplingRadius (hInsideGuard a)
+        gate hGateSm hGateSupp)
+    (hGspecs : ∀ a : Fin P.count,
+      let d : Pos := ⟨bandWidth par depth site.amplitude t.succ.val,
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      (G.plan a).cap = (d : ℝ) ∧ (G.plan a).tube.cap = 4 * (u : ℝ) ∧
+      G.radius a (d : ℝ) = site.amplitude ^ par.β ∧ G.centers a = closure D₀.domain ∧
+      G.offsets a = closedBall 0 1 ∧ G.transport a = ContinuousLinearEquiv.refl ℝ (StrongDual ℝ S) ∧
+      G.jacobian a = (fun _ ↦ 1) ∧ G.weights a = fun _ _ ↦ productDensity μ₀ K₀ P.arity a)
+    (geo : ∀ a : Fin P.count, G.SelectedLabelGeometry a)
+    (hGeoJets : ∀ a : Fin P.count,
+      let w : Pos := ⟨bandWidth par depth site.amplitude t.val,
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).offset R₀ ∧
+        ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).response R₀) :
     let h := site.amplitude
     let v : Pos := ⟨Real.sqrt (h ^ blockExponent stage),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -1537,72 +1632,12 @@ private theorem single_room_step_data
           SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par (grade t) order 2 initialProf L α billT
             site d P_plan.owner j l (A.body pt) := by
   intro h v d step m C_hist fees_hist errorT normalT Cχ B_vis billT
-  have hu : 0 < (u : ℝ) := u.property
-  have h24_sub_dom : ball center (24 * (u : ℝ)) ⊆ N.domain := h24_sub_win.trans P.inDomain
-  let D₀ : NormalMeanChart S kFrame site.reference (site.chart i) site.σ :=
-    restrictNormalChartBall N center u h24_sub_dom
-  have hClosD₀ : closure D₀.domain = closedBall center (24 * (u : ℝ)) :=
-    closure_ball center (mul_pos (by norm_num : (0 : ℝ) < 24) hu).ne'
-  have hClosD₀_sub_32 : closure D₀.domain ⊆ ball center (32 * (u : ℝ)) := by
-    rw [hClosD₀]
-    exact closedBall_subset_ball (by linarith only [hu])
-  have hClosD₀_sub_win : closure D₀.domain ⊆ P.window :=
-    hClosD₀_sub_32.trans (by rw [hWin]; exact ball_subset_ball (by linarith only [hu]))
-  have hD₀_sub_32 : D₀.domain ⊆ ball center (32 * (u : ℝ)) := subset_closure.trans hClosD₀_sub_32
-  have hD₀_compact : IsCompact (closure D₀.domain) := by rw [hClosD₀]; exact isCompact_closedBall _ _
-  have hD₀_inside : closure D₀.domain ⊆ (site.chart i).target := hClosD₀_sub_32.trans hTarget
-  have hD₀_seen : D₀.domain ⊆ site.obs i := hD₀_sub_32.trans hSeen
-  have hD₀_source : D₀.domain ⊆ CenteredGaussianMenu.sourceInterior site i :=
-    hD₀_sub_32.trans ((ball_subset_closedBall.trans
-      (closedBall_subset_closedBall (by linarith only [hu]))).trans hCollar)
-  have hD₀_rows : PurchasedNormalRowBounds D₀ met order D₀.domain (128 * (u : ℝ)) rowFee inverseFee :=
-    purchasedNormalRowBounds_restrict center u h24_sub_dom h24_sub_win hRows
-  let A_cov := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win
-    (fun a ↦ compactK (P.arity a)) hSign
-  let lab := P.assignedLabels D₀ rfl rfl rfl rfl h24_sub_win
-    (fun a ↦ compactK (P.arity a)) hSign
   let Θ := (a : Fin P.count) → NativeMarkSource 96 (P.arity a)
   let Kθ : Set Θ := univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)
-  let μ_pi : Measure Θ := Measure.pi fun a : Fin P.count ↦ μ₀ (P.arity a)
-  let dens : Fin P.count → ℝ≥0 := productDensity μ₀ K₀ P.arity
-  let read : ∀ a : Fin P.count, Θ →L[ℝ] NativeMarkSource 96 (P.arity a) :=
-    fun a ↦ ContinuousLinearMap.proj (R := ℝ) a
-  obtain ⟨gate, hGateSm, hGateSupp, hGateOne⟩ :=
-    exists_room_domain_gate hD₀_compact P.openWindow hClosD₀_sub_win
-  have hLawEq : ∀ (z : D₀.domain) (a : Fin P.count),
-      ((A_cov z).menu (lab z a).1).law (lab z a).2 =
-        (compactMaterialHaar Kθ μ_pi).withDensity (fun _ ↦ (dens a : ℝ≥0∞)) :=
-    fun _ _ ↦ rfl
-  have hInsideGuard : ∀ a : Fin P.count, ∀ x ∈ P.window, ∀ θ : Kθ,
-      (x, (P.original a).offset x + P.samplingRadius • read a θ.val) ∈ (P.original a).angular.guard :=
-    fun a x hx θ ↦ (P.original a).inside x hx ⟨θ.val a, θ.property a (mem_univ a)⟩
-  have hColEq : ∀ (z : D₀.domain) (a : Fin P.count) (θ : Kθ),
-      let pt := (z.1, (P.original a).offset z.1 + P.samplingRadius • read a θ.val)
-      let β := (P.original a).angular.right pt
-      ((A_cov z).menu (lab z a).1).mark (lab z a).2 θ =
-        D₀.complexColumnMark z.1 ((P.original a).frequency pt) (β 0) (β 1)
-          (nativeGaussianMass (markHessianForm ((P.original a).angular.hessian pt)
-            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)) := by
-    intro z a θ
-    exact (P.original a).realizes z.1 (h24_sub_win z.2) ⟨θ.val a, θ.property a (mem_univ a)⟩
-  obtain ⟨G, hPol, hGmenu, hGlabels, hGlaw₀, _, hGspecs⟩ :=
-    SpatialGaussianFamily.physical_native_family (site := site) (i := i) (A := A_cov)
-      lab μ_pi inferInstance (isCompact_univ_pi fun a ↦ compactK (P.arity a))
-      dens hLawEq (fun a ↦ (P.original a).angular) (fun a ↦ (P.original a).offset)
-      read P.window P.openWindow (fun a ↦ (P.original a).offsetSmooth) P.samplingRadius
-      hInsideGuard gate hGateSm hGateSupp (fun z hz ↦ hGateOne z (subset_closure hz))
-      (fun _ _ ↦ rfl) hColEq center u hD₀_sub_32 hCollar d (h ^ par.β) hScales.1
-      hScales.2.2.2.2.2.2.2.1 0
-  have hGmenuAt (a : Fin P.count) :
-      G.menu a = ((P.original a).angular).physicalNativeMenu ((P.original a).offset) P.window
-        P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
-        gate hGateSm hGateSupp :=
-    congrFun hGmenu a
   obtain ⟨unit, hUnitThick, hUnitBuf, hUnitDens, hUnitSubW, hUnitGerm⟩ :=
     single_room_unit_coefficients par μ₀ K₀ compactK convexK zeroK c freq hc site u i center N P
       hPoly D₀ hD₀_compact hClosD₀_sub_win A_cov G gate hGateSm hGateSupp hGateOne
       hInsideGuard hGmenuAt d hGspecs
-  obtain ⟨geo, hGeoJets⟩ := hGeoAssign G hGlabels
   let χ := flightWindow center u
   let compactχ := flight_window_compact center u
   let sites := physicalLatticeSites (tsupport χ) compactχ step
@@ -1620,14 +1655,13 @@ private theorem single_room_step_data
       hSuff hHigh hMat hAngOrd rowFee inverseFee cutFeeN cutFeeJ targetFee initialT floor R₀ mass total atom
       c freq angular spatial₀ Rad hinvNN hc hft site hSameAtlas hSameWin h1 u huEq i center N hStress hMet P
       hCnt hArity hSamp hPoly hFroz hJoint mask cut hMaskSm hCutEq hCutSm hCutRng hMaskSub hJetN hJetJ
-      hLle hPrepared hScales T hPriced D₀ hStress (fun z _ ↦ congrFun hMet z) rfl rfl hD₀_seen hD₀_source
-      hD₀_compact hD₀_inside hD₀_rows A_cov (fun _ _ _ ↦ rfl)
-      (fun _ _ ↦ by change (1 : ℝ) ^ 2 ≤ 1; norm_num) hPosWt G hPol hGlaw₀ gate hGateSm hGateSupp
+      hLle hPrepared hScales T hPriced D₀ hD₀_stress hD₀_met hD₀_dom hD₀_supp hD₀_seen hD₀_source
+      hD₀_compact hD₀_inside hD₀_rows A_cov hPlateau hGuard hPosWt G hPol hGlaw₀ gate hGateSm hGateSupp
       hInsideGuard hGmenuAt hGspecs unit hUnitThick hUnitBuf hUnitDens hUnitSubW hUnitGerm geo hGeoJets
       rule node hRuleSame
   have hPl := single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
     rowFee inverseFee c freq right L α initialProf slowBase C_hist hc hinitProfNN scale site h1 u huEq
-    i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ rfl hClosD₀ A_cov G hPol
+    i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ hD₀_dom hClosD₀ A_cov G hPol
     gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt T cut hGspecs hScales.2.2.2.2.2.2.1
     hGeoSrc hInitProf hSlowEnv rule node hRuleSame hPosχ hCutActive
   refine ⟨G.activeRoom hPol T C_hist q step d cut
@@ -1901,52 +1935,34 @@ theorem paid_rooms_step_data
       exact closedBall_subset_ball (by linarith only [u.property]))
     (fun a ↦ compactK (P.arity a)) P.count (cover.count_le i) (Equiv.refl _)
     (cover.templateBound i) (cover.templateVis i) (cover.templateJet i)
-  have hPosWt : ∀ (z : ball (cover.center i) (24 * (u : ℝ))) (b : Fin 1) (a : Fin P.count),
-      let D₀ := restrictNormalChartBall N (cover.center i) u h24_sub_dom
-      let A := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win (fun j ↦ compactK (P.arity j)) hSign
-      ((A z).menu b).positiveWeight a ∈ Icc floor (count : ℝ) := by
-    intro z b a
-    let D₀ := restrictNormalChartBall N (cover.center i) u h24_sub_dom
-    let A_cov := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win (fun j ↦ compactK (P.arity j)) hSign
-    let lab := P.assignedLabels D₀ rfl rfl rfl rfl h24_sub_win (fun j ↦ compactK (P.arity j)) hSign
-    let Θ := (j : Fin P.count) → NativeMarkSource 96 (P.arity j)
-    let Kθ : Set Θ := univ.pi fun j : Fin P.count ↦ K₀ (P.arity j)
-    let μ_pi : Measure Θ := Measure.pi fun j : Fin P.count ↦ μ₀ (P.arity j)
-    let dens : Fin P.count → ℝ≥0 := productDensity μ₀ K₀ P.arity
-    let read : ∀ j : Fin P.count, Θ →L[ℝ] NativeMarkSource 96 (P.arity j) :=
-      fun j ↦ ContinuousLinearMap.proj (R := ℝ) j
-    have hClosD₀ : closure D₀.domain = closedBall (cover.center i) (24 * (u : ℝ)) :=
-      closure_ball _ (mul_pos (by norm_num : (0 : ℝ) < 24) u.property).ne'
-    have hClosSubWin : closure D₀.domain ⊆ P.window := by
-      rw [hClosD₀, cover.window_eq i]; exact closedBall_subset_ball (by linarith only [u.property])
-    obtain ⟨gate, hGateSm, hGateSupp, hGateOne⟩ :=
-      exists_room_domain_gate (by rw [hClosD₀]; exact isCompact_closedBall _ _) P.openWindow hClosSubWin
-    obtain ⟨G_tmp, _, _, hGlab_tmp, _, _, _⟩ :=
-      SpatialGaussianFamily.physical_native_family (site := site) (i := cover.owner i) (A := A_cov)
-        lab μ_pi inferInstance (isCompact_univ_pi fun j ↦ compactK (P.arity j))
-        dens (fun _ _ ↦ rfl) (fun j ↦ (P.original j).angular) (fun j ↦ (P.original j).offset)
-        read P.window P.openWindow (fun j ↦ (P.original j).offsetSmooth) P.samplingRadius
-        (fun j x hx θ ↦ (P.original j).inside x hx ⟨θ.val j, θ.property j (mem_univ j)⟩)
-        gate hGateSm hGateSupp (fun y hy ↦ hGateOne y (subset_closure hy)) (fun _ _ ↦ rfl)
-        (fun y j θ ↦ (P.original j).realizes y.1 (h24_sub_win y.2) ⟨θ.val j, θ.property j (mem_univ j)⟩)
-        (cover.center i) u (ball_subset_ball (by linarith only [u.property])) (cover.collar i)
-        ⟨bandWidth par depth site.amplitude t.succ.val, Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-        (site.amplitude ^ par.β) hScales.1 hScales.2.2.2.2.2.2.2.1 0
-    obtain ⟨_, _, hwt⟩ := hAssignAt G_tmp hGlab_tmp
-    exact hwt z b a
-  have hGeoAssign :
-      let D₀ := restrictNormalChartBall N (cover.center i) u (h24_sub_win.trans P.inDomain)
-      let A := P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win (fun j ↦ compactK (P.arity j)) hSign
-      ∀ (G : SpatialGaussianFamily (site := site) (i := cover.owner i) A (Fin P.count)),
-        G.labels = P.assignedLabels D₀ rfl rfl rfl rfl h24_sub_win (fun j ↦ compactK (P.arity j)) hSign →
-      let w : Pos := ⟨bandWidth par depth site.amplitude t.val,
-        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-      ∃ geo : ∀ a, G.SelectedLabelGeometry a,
-        ∀ a, ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).offset (R₀ t) ∧
-          ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).response (R₀ t) := by
-    intro D₀ A G hLab
-    obtain ⟨geo, hgeo, _⟩ := hAssignAt G hLab
-    exact ⟨geo, hgeo⟩
+  let D₀ : NormalMeanChart S kFrame site.reference (site.chart (cover.owner i)) site.σ :=
+    restrictNormalChartBall N (cover.center i) u h24_sub_dom
+  have hu : 0 < (u : ℝ) := u.property
+  have hClosD₀ : closure D₀.domain = closedBall (cover.center i) (24 * (u : ℝ)) :=
+    closure_ball (cover.center i) (mul_pos (by norm_num : (0 : ℝ) < 24) hu).ne'
+  have hClosD₀_sub_32 : closure D₀.domain ⊆ ball (cover.center i) (32 * (u : ℝ)) := by
+    rw [hClosD₀]; exact closedBall_subset_ball (by linarith only [hu])
+  have hClosD₀_sub_win : closure D₀.domain ⊆ P.window :=
+    hClosD₀_sub_32.trans (by rw [cover.window_eq i]; exact ball_subset_ball (by linarith only [hu]))
+  have hD₀_sub_32 : D₀.domain ⊆ ball (cover.center i) (32 * (u : ℝ)) := subset_closure.trans hClosD₀_sub_32
+  have hD₀_compact : IsCompact (closure D₀.domain) := by rw [hClosD₀]; exact isCompact_closedBall _ _
+  have hD₀_inside : closure D₀.domain ⊆ (site.chart (cover.owner i)).target :=
+    hClosD₀_sub_32.trans (hTarget32 i)
+  have hD₀_seen : D₀.domain ⊆ site.obs (cover.owner i) := hD₀_sub_32.trans (cover.seen i)
+  have hD₀_source : D₀.domain ⊆ CenteredGaussianMenu.sourceInterior site (cover.owner i) :=
+    hD₀_sub_32.trans ((ball_subset_closedBall.trans
+      (closedBall_subset_closedBall (by linarith only [hu]))).trans (cover.collar i))
+  have hD₀_rows : PurchasedNormalRowBounds D₀ met order D₀.domain (128 * (u : ℝ)) rowFee inverseFee :=
+    purchasedNormalRowBounds_restrict (cover.center i) u h24_sub_dom h24_sub_win hRows128
+  obtain ⟨gate, hGateSm, hGateSupp, hGateOne⟩ :=
+    exists_room_domain_gate hD₀_compact P.openWindow hClosD₀_sub_win
+  let d_band : Pos := ⟨bandWidth par depth site.amplitude t.succ.val,
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+  obtain ⟨G, hPol, hGmenuAt, hGlabels, hGlaw₀, hGspecs⟩ :=
+    single_room_build_family par μ₀ K₀ compactK site u (cover.owner i) (cover.center i) N P
+      (cover.collar i) hSign h24_sub_win gate hGateSm hGateSupp hGateOne d_band
+      hScales.1 hScales.2.2.2.2.2.2.2.1
+  obtain ⟨geo, hGeoJets, hPosWt⟩ := hAssignAt G hGlabels
   obtain ⟨L_slots, _, hLle, cells, hCellsSpec, hCells⟩ :=
     hCellsAll P.count (cover.count_le i) P.arity (cover.arity_le i)
   have hPartI := hPartEach i
@@ -1993,25 +2009,32 @@ theorem paid_rooms_step_data
       (cover.stress_eq i) (congrFun (cover.metric_eq i) z) hz4 hOsubWin P.inDomain hOsubObs
       hGeoRoom.1 hRowsVel mark trace u_fn v_fn hbr hPR htr
     exact ⟨hres.1, hres.2.1, hres.2.2.1, hres.2.2.2.1⟩
-  exact single_room_step_data atlas win par hdepth hEnough stress met μ₀ K₀ compactK convexK
+  exact single_room_step_of_family atlas win par hdepth hEnough stress met μ₀ K₀ compactK convexK
     (fun k ↦ interior_subset (insideK k)) t grade before
     hSuff hHigh ((history_material_depth q N₀ material grade (fun _ ↦ q)).mp hMatDepth t).1
     (hAngOrd t) hManyMom rowFee inverseFee (partFee (N₀ + 3)) (partFee (grade t + 1)) targetFee targetCap
     floor (R₀ t) mass (total t) (atom t) c freq right angular spatial₀ Rad L α initialProf (slowBase t)
     hinvNN hc hinitProfNN hft scale site rfl rfl h1 u rfl (cover.owner i) (cover.center i) N
-    (cover.stress_eq i) (cover.metric_eq i) P (cover.window_eq i) (cover.seen i) (cover.collar i)
+    (cover.stress_eq i) (cover.metric_eq i) P (cover.window_eq i) (cover.seen i)
     (cover.count_le i) (cover.arity_le i) (cover.sampling_le i) hRows128 (cover.polyBounds i)
     (cover.frozenAngular i) (cover.jointCoeff i) (cover.rightBound i)
     (materialSquarePartition cover.amplitudeBase i : M → ℝ)
     (materialChartPart (site.chart (cover.owner i)) (materialSquarePartition cover.amplitudeBase i : M → ℝ))
     hPartI.1 hPartI.2.1 hPartI.2.2.1
     hPartI.2.2.2.1 hPartI.2.2.2.2.1 (hPartI.2.2.2.2.2.2.2 N₀ (grade t)).1
-    (hPartI.2.2.2.2.2.2.2 N₀ (grade t)).2 (hTarget32 i) hSign h24_sub_win hPosWt hGeoAssign (hPrep t)
+    (hPartI.2.2.2.2.2.2.2 N₀ (grade t)).2 h24_sub_win (hPrep t)
     hLle cells (fun l ↦ lt_of_lt_of_le hresPos (hCellsSpec l).2) hCells hGeoRoom.2.2.2
     hScales needProf (hNeed8 t)
     (fun H hsymm him hlo hhiIm hhiRe d₀ ↦ hInitProf H hsymm him hlo hhiIm hhiRe d₀
       site.amplitude par.η (7 * (blockExponent stage / 5120)) site.positive h1 par.eta_pos.le)
     hEnvAt T hPriced
+    D₀ (cover.stress_eq i) (fun z _ ↦ congrFun (cover.metric_eq i) z) rfl rfl hClosD₀
+    hD₀_seen hD₀_source hD₀_compact hD₀_inside hClosD₀_sub_win hD₀_rows
+    (P.assignedCover D₀ rfl rfl rfl rfl h24_sub_win (fun j ↦ compactK (P.arity j)) hSign)
+    (fun _ _ _ ↦ rfl) (fun _ _ ↦ by change (1 : ℝ) ^ 2 ≤ 1; norm_num) hPosWt
+    G hPol hGlaw₀ gate hGateSm hGateSupp hGateOne
+    (fun a x hx θ ↦ (P.original a).inside x hx ⟨θ.val a, θ.property a (mem_univ a)⟩)
+    hGmenuAt hGspecs geo hGeoJets
 
 /-- **Direct `PrepaidRoomStepLeaf` Corollary**: packages `paid_rooms_step_data` directly into
 `Neon2RoomToPrimary.PrepaidRoomStepLeaf` (carrying `SlowPairDrawKeep`) with zero remaining leaves! -/
@@ -2116,6 +2139,11 @@ local notation "Pos" => {s : ℝ // 0 < s}
 private def bandWidthPos {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (levels : ℕ)
     (site : Site) (i : ℕ) : Pos :=
   ⟨bandWidth par levels site.amplitude i,
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+
+/-- Helper packaging coarse width `√(h ^ blockExponent stage)` as a `Pos` at top level. -/
+private def coarseWidthPos (stage : ℕ) (site : Site) : Pos :=
+  ⟨Real.sqrt (site.amplitude ^ blockExponent stage),
     Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
 
 /-- Top-level `keep` predicate carrying the `measured_layer` address + `SlowPairDrawKeep` witness
@@ -2263,24 +2291,9 @@ private theorem draw_from_measured_bands
           div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)⟩)).card ≤ overlap)
     (family : Fin levels → PhysicalBand n M)
     (hKeep : ∀ t : Fin levels,
-      let h := site.amplitude
-      let d : Pos := ⟨bandWidth par levels h t.succ.val,
-        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-      let step : Pos := ⟨(d : ℝ) * h ^ par.β,
-        mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-      ∃ address : Fin (family t).count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
-        ∀ pt, let a := address pt
-        (family t).wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap ∧
-        ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
-          wt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom t) ∧
-          (family t).primary.realPosition pt = Real.sqrt wt • f ∧
-          (family t).primary.imagPosition pt = Real.sqrt wt • g ∧
-          IsClosed body ∧ body ⊆ site.window (owner a.1) ∧
-          tsupport f ⊆ body ∧ tsupport g ⊆ body ∧
-          (∀ x ∈ body, ‖site.chart (owner a.1) x - physicalLatticeSite (step : ℝ) a.2.2.2‖ ≤
-            (d : ℝ) * (2 / h ^ par.β)) ∧
-          SlowPairDrawKeep par site t (quarticFeedbackOrder m (nativeGridFeedbackDepth n stage))
-            freq (slowBase t) owner center a.1 a.2 wt body f g)
+      MeasuredBandKeep (count := count) (cap := cap)
+        (J_vel := quarticFeedbackOrder m (nativeGridFeedbackDepth n stage))
+        par site atom slowBase freq owner center t (family t))
     (massB intensityB shapeB frequencyB : ℝ≥0)
     (hM : 1 ≤ massB) (hI : 1 ≤ intensityB) (hS : 1 ≤ shapeB)
     (limDraw : Pos) (hleDraw : site.amplitude ≤ (limDraw : ℝ))
@@ -2531,7 +2544,7 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
         (if t.val = 0 then max 0 (exitGainPrice (n := n) (blocks stage) Q ρ_sc) else 1) →
       ∃ layer : PhysicalBand n M, keepBand t Q_cur layer ∧
         Nonempty (LocalNormals S site layer (N + 2)
-          ⟨Real.sqrt (h ^ blockExponent stage), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          (coarseWidthPos stage site)
           (((cost.mean 0).coefficient : ℝ) / 2)) ∧
         SolvedGrid.{0, _, _, 0} S par (grade t.succ) order 2 credit L α (quote t) site Q_cur
           (bandWidthPos par depth site t.succ.val) layer := by
