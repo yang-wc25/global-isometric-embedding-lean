@@ -65,6 +65,46 @@ open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private abbrev atomicMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev atomicMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev atomicMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] atomicMapNorm atomicMapSeminorm atomicMapSpace
+
+private abbrev atomicMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev atomicMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := atomicMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] atomicMapOpNorm atomicMapTopology
+
+private abbrev atomicLinearSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := CriticalEmbedding.E d) (F := CriticalEmbedding.E q)
+
+attribute [local instance 2450] atomicLinearSeminorm
+
+private abbrev atomicSecondSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup
+      (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := CriticalEmbedding.E d) (F := CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q)
+
+attribute [local instance 2450] atomicSecondSeminorm
+
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -251,18 +291,18 @@ private theorem single_letter_package_of_par_eq
   exact ⟨harm, p, hp, hsingle, hbill, hloc⟩
 
 set_option linter.constructorNameAsVariable false in
-/-- Helper building mixed-blank geometry on `historyMixedSpectrum` at any stage `i : Fin 3`
-from a pointwise `MaterialGridCarrierSource` oracle (free `par` so zero unfolding). -/
-private lemma historyStage_blanks_of_carrier
+/-- Opaque-spectrum helper building mixed-blank geometry at any stage `i : Fin 3`
+from a pointwise `MaterialGridCarrierSource` oracle (free `G, par` so zero unfolding). -/
+private lemma gridStage_blanks_of_carrier_opaque
+    {Cut : Type*} [Fintype Cut]
     (kernels : Fin 3 → MaterialGridKernelCosts)
     {i : Fin 3} (hstable : MaterialGridKernelCosts.rates basis (rawRates i) = rawRates i)
     (cost : NativeGridSeedCosts) (par : PhysicalFeedbackParameters n r) (N : ℕ)
-    (origin : «ι» → X) (mesh : Pos) (box : Finset (Fin n → ℤ))
-    (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
-      gridCardinalStencil (nativeChart (site.chart a) (origin a) mesh x) ⊆ box)
-    (U V Z : Weight) (coverU : MixedPrimaryCover (live) U)
-    (priorB : 1 ≤ i.val → (live).uses V ((live).forcing U U U 0))
-    (priorC : 2 ≤ i.val → (live).uses Z ((live).forcing U V U 1))
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    {U V Z : Weight}
+    (G : RegisteredGridSpectrum (live) U V Z i Cut)
+    (hcells : ∀ c, G.body c = physicalGridSourceBody site.atlas site.center site.scale origin mesh (G.origin c) (idx c))
+    (hmasks : ∀ c, (G.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin mesh (G.origin c) (idx c))
     (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (hcollar : 2 * materialGridRadius n mesh ≤ site.atlas.radius)
     (hdetRadius : ∀ Δ : ℝ,
@@ -272,22 +312,16 @@ private lemma historyStage_blanks_of_carrier
           (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
     {fee : ℝ} (hfee : 1 ≤ fee) (hdetCharge : 2 * fee ≤ (cost.det i : ℝ))
     {high : ℕ} (hOrder : N ≤ high)
-    (hcarrier : ∀ (o : «ι») (idx : Fin n → ℤ),
-      let z := nativeGridCenter (origin o) mesh idx
-      let mask := physicalGridSourceBody site.atlas site.center site.scale origin mesh o idx
-      let sec := nativeGridPaletteWindow (live) origin mesh o idx
-      let pal := fourierCellPrimaryPalette (live) U coverU o sec
-      closedBall z (materialGridRadius n mesh) ⊆ site.obs o →
-      ∀ l ∈ selectedReturnWordSet pal (i.val + 2) mask ((live).forcing U V Z i o),
-      2 ≤ l.support.card →
+    (hcarrier : ∀ c : Cut,
+      let z := nativeGridCenter (origin (G.origin c)) mesh (idx c)
+      closedBall z (materialGridRadius n mesh) ⊆ site.obs (G.origin c) →
+      ∀ l ∈ G.labels c, 2 ≤ l.support.card →
       Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates i) (kernels i) high
-        o l z (materialGridRadius n mesh) (blockExponent r + 2 * par.β)
+        (G.origin c) l z (materialGridRadius n mesh) (blockExponent r + 2 * par.β)
         (materialCenterReserve site.amplitude par.detLoss fee))) :
-    let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
-    let G := historyMixedSpectrum (live) origin mesh box enough U V Z i coverU priorB priorC
     let keep := fun a : Fin G.count => 2 ≤ (mixedGridLabel G.labels a).support.card
     (∀ a, (mixedGridLabel G.labels a).support.card ≤ 1) ∨
-    ∃ geometry : Cuts → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+    ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
       let W := mixedGridWord (live) G.labels G.origin geometry a
       let maskAt := fun y : X => G.partition (mixedGridCell G.labels a)
         (((live).chart (G.origin (mixedGridCell G.labels a))).symm y)
@@ -299,12 +333,9 @@ private lemma historyStage_blanks_of_carrier
       W.exponent = blockExponent r + 2 * par.β ∧
       site.amplitude ^ par.detLoss ≤ (cost.buffered.det i : ℝ) * W.determinant ∧
       W.samples = G.body (mixedGridCell G.labels a) := by
-  intro Cuts G keep
-  have hspec := history_mixed_spectrum (live) origin mesh box enough U V Z i coverU priorB priorC
+  intro keep
   have hwords := history_fine_words (q := q) G j β basis rawRates kernels cost par
-    origin mesh (fun c => c.val.2)
-    (fun c => (hspec.2.2 c).2.1) (fun c => (hspec.2.2 c).2.2.1)
-    hcarry hcollar hdetRadius hOrder
+    origin mesh idx hcells hmasks hcarry hcollar hdetRadius hOrder
   have hres := materialCenterReserve_spec site.positive site.small
     (show 0 ≤ par.detLoss from add_nonneg par.eta_pos.le
       (mul_nonneg (by positivity) par.beta_pos.le)) hfee
@@ -316,8 +347,7 @@ private lemma historyStage_blanks_of_carrier
     have hsel : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
       (mixedGridIndex G.labels a).2.property
     refine ⟨materialCenterReserve site.amplitude par.detLoss fee, hres.2.1, hfloor, ?_⟩
-    exact hcarrier (G.origin (mixedGridCell G.labels a)) (mixedGridCell G.labels a).val.2
-      hseen (mixedGridLabel G.labels a) hsel ha)
+    exact hcarrier (mixedGridCell G.labels a) hseen (mixedGridLabel G.labels a) hsel ha)
   rcases hraw with hpure | ⟨shape, hshape⟩
   · exact Or.inl hpure
   · refine Or.inr ⟨shape, fun a ha => ?_⟩
@@ -412,7 +442,7 @@ private theorem stage0_velocity_of_book_match_at
     (hparEq : parₛ K_actual = samp)
     (hsrc0Eq : (bookₛ K_actual).1 0 = (bookₛ K_unpad).1 0)
     (hpcEq : K_actual.primaryCount = K_unpad.primaryCount)
-    (hchEq : K_actual.chart 0 = K_unpad.chart 0)
+    (hchP : (pricesₛ K_actual).chart 0 = (pricesₛ K_unpad).chart 0)
     (hzeroA : (K_actual.mean 0).loss = 0)
     (hinitA : K_actual.primary.loss = K_actual.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0))
     (hresA : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (K_actual.mean 1).loss)
@@ -454,8 +484,6 @@ private theorem stage0_velocity_of_book_match_at
   intro singleCount₀ src₀ rate₀ extra₀ middle₁ meshFine a z hz
   have hpcP : (pricesₛ K_actual).primaryCount = (pricesₛ K_unpad).primaryCount := by
     change K_actual.primaryCount = K_unpad.primaryCount; exact hpcEq
-  have hchP : (pricesₛ K_actual).chart 0 = (pricesₛ K_unpad).chart 0 := by
-    change K_actual.chart 0 = K_unpad.chart 0; exact hchEq
   have hread₀ := history_fine_return_read (q := q) (t := (0 : Fin 2)) j β basis site phase wave
     r m₀ rawRates K_actual A₀ hfine₀ cover hrooms₀ hov₀
     (by change cover.countRate ≤ K_actual.primaryCount.coefficient; rw [hpcEq]; exact hmany)
@@ -1051,10 +1079,11 @@ theorem physicalQuarticPacketSolve_of_twoTier_atomic_inputs
     single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq.1
       G₀ coverXP hrooms₀ origin coarse (fun c : Cuts => c.val.2) hG₀spec.1
       (fun c => (hG₀spec.2.2 c).1) hmany hloss freq K_slow C_err γ_err hmov0 herr0 solves₀
-  have hblanks₀ := historyStage_blanks_of_carrier (q := q) j β basis site phase wave r rawRates
-    kernels (hstable 0) K₁p samp order₀ origin coarse box enough U U U coverU
-    (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
-    hcarry hcollar hdetAll hfee (hinv.2.2.2.2.2 0) le_rfl hcarrier0
+  have hblanks₀ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
+    kernels (hstable 0) K₁p samp order₀ origin coarse (fun c : Cuts => c.val.2) G₀
+    (fun c => (hG₀spec.2.2 c).2.1) (fun c => (hG₀spec.2.2 c).2.2.1)
+    hcarry hcollar hdetAll hfee (hinv.2.2.2.2.2 0) le_rfl
+    (fun c hseen l hl ha => hcarrier0 c.val.1 c.val.2 hseen l ((hG₀spec.2.2 c).2.2.2 ▸ hl) ha)
   have hvelU₀_K1p : ∀ a z, z ∈ site.obs a →
       live.observedVelocityWindow U a order₀ meshFine ((bookOf K₁p).2 0) τ 0 z := by
     rw [hearly.1]; exact hvelU₀
@@ -1110,10 +1139,11 @@ theorem physicalQuarticPacketSolve_of_twoTier_atomic_inputs
     single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates mid₁p samp hparEq.2.1
       G₁ coverXP hrooms₁ origin coarse (fun c : Cuts => c.val.2) hG₁spec.1
       (fun c => (hG₁spec.2.2 c).1) hmany hloss freq K_slow C_err γ_err hmov1 herr1 solves₁
-  have hblanks₁ := historyStage_blanks_of_carrier (q := q) j β basis site phase wave r rawRates
-    kernels (hstable 1) mid₁p samp order₁ origin coarse box enough U A₀.output U coverU
-    (fun _ => husesY) (fun h => absurd h (by decide))
-    hcarry hcollar hdetAll hfee (hinv.2.2.2.2.2 1) le_rfl hcarrier1
+  have hblanks₁ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
+    kernels (hstable 1) mid₁p samp order₁ origin coarse (fun c : Cuts => c.val.2) G₁
+    (fun c => (hG₁spec.2.2 c).2.1) (fun c => (hG₁spec.2.2 c).2.2.1)
+    hcarry hcollar hdetAll hfee (hinv.2.2.2.2.2 1) le_rfl
+    (fun c hseen l hl ha => hcarrier1 c.val.1 c.val.2 hseen l ((hG₁spec.2.2 c).2.2.2 ▸ hl) ha)
   obtain ⟨A₁, hA₁spec, hA₁cnt, husesZ, hfine₁, hret₁⟩ :=
     stage1_complete_split_zeroMean_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates
       K₁p mid₁p samp hparEq.2.1 hzeroU A₀ G₁
