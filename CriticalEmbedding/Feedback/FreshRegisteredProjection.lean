@@ -28,7 +28,7 @@ theorem fresh_registered_projection_price {n k : ℕ}
         (fast : E n →L[ℝ] (S →L[ℝ] E k)), ‖fast‖ ≤ Kfast →
       (∀ B : S →L[ℝ] E k, ‖B-old‖ ≤ δ → ‖metricRowRightInverse met B‖ ≤ K) →
       closedBall y radius ⊆ N.domain →
-      (∀ z ∈ closedBall y radius, _root_.dist (N.row z, fderiv ℝ N.row z) (old,fast) < δ) →
+      (∀ z ∈ closedBall y radius, dist (N.row z, fderiv ℝ N.row z) (old,fast) < δ) →
       ∀ z ∈ closedBall y radius, ∀ x ∈ closedBall y radius, ∀ t ∈ Icc (0:ℝ) 1,
         ‖graphMaterialProjection N (z+t • (x-z))‖ ≤ P ∧
         ‖fderiv ℝ (graphMaterialProjection N) (z+t • (x-z))‖ ≤ P := by
@@ -39,14 +39,14 @@ theorem fresh_registered_projection_price {n k : ℕ}
   let U := closedBall y radius
   have right (w) (hw : w ∈ U) :
       ∃ R : E k →L[ℝ] S, (N.row w).comp R = ContinuousLinearMap.id ℝ (E k) ∧ ‖R‖ ≤ K := by
-    have row : _root_.dist (N.row w) old ≤ δ :=
-      (le_max_left _ (_root_.dist (fderiv ℝ N.row w) fast)).trans (close w hw).le
+    have row : dist (N.row w) old ≤ δ :=
+      (le_max_left _ (dist (fderiv ℝ N.row w) fast)).trans (close w hw).le
     refine ⟨metricRowRightInverse met (N.row w),?_,book _ (by simpa only [dist_eq_norm] using row)⟩
     apply ContinuousLinearMap.ext
     exact metricRowRightInverse_rightInverse met positive (N.row w) (N.onto w (inside hw))
   have derivative (w) (hw : w ∈ U) : ‖fderiv ℝ N.row w‖ ≤ δ+Kfast := by
-    have bound : _root_.dist (fderiv ℝ N.row w) fast ≤ δ :=
-      (le_max_right (_root_.dist (N.row w) old) _).trans (close w hw).le
+    have bound : dist (fderiv ℝ N.row w) fast ≤ δ :=
+      (le_max_right (dist (N.row w) old) _).trans (close w hw).le
     rw [dist_eq_norm] at bound
     calc
       _ = ‖(fderiv ℝ N.row w - fast) + fast‖ := by rw [sub_add_cancel]
