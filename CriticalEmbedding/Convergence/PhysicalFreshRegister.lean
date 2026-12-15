@@ -424,6 +424,189 @@ theorem selected_injective [Fintype L] (site : Site) (U T R W C : Weight)
   obtain ⟨y₁,y₂⟩ := abs_le.mp right
   exact abs_lt.mpr ⟨by linarith,by linarith⟩
 
+open scoped ComplexConjugate
+
+/-- A *multiset* of copies of a particular register letter is allowed:
+sum all its observed physical velocities before forming the square. -/
+def along (site : Site) (T : Weight) (o : L) (z u : X) (j : ℕ) : Y × Y :=
+  let table := WeightCarrierTable.integer T.weight T.label (site.phase o) (site.wavelength o)
+  ∑ i : Fin T.weight.count, if T.label i = Finsupp.single (.inr j) 1 then
+    realVelocityCoefficients table (site.chart o) z u (some i) else 0
+
+def squareRead (a b : Y × Y) : ℂ :=
+  -(((inner ℝ a.1 b.1 - inner ℝ a.2 b.2)/2 : ℝ) : ℂ)
+  + Complex.I * (((inner ℝ a.2 b.1 + inner ℝ a.1 b.2)/2 : ℝ) : ℂ)
+
+private theorem square_add (x y z : Y × Y) :
+    squareRead (x+y) z = squareRead x z + squareRead y z ∧
+    squareRead z (x+y) = squareRead z x + squareRead z y := by
+  constructor <;> simp [squareRead,inner_add_left,inner_add_right] <;> ring
+
+private theorem sum_square {J : Type*} [Fintype J] (a b : J → Y × Y) :
+    (∑ i, ∑ j, squareRead (a i) (b j)) = squareRead (∑ i, a i) (∑ j, b j) := by
+  let L₀ (x : Y × Y) : Y × Y →+ ℂ :=
+    { toFun := fun z ↦ squareRead x z
+      map_zero' := by simp [squareRead]
+      map_add' := fun y z ↦ (square_add y z x).2 }
+  let R₀ (y : Y × Y) : Y × Y →+ ℂ :=
+    { toFun := fun z ↦ squareRead z y
+      map_zero' := by simp [squareRead]
+      map_add' := fun x z ↦ (square_add x z y).1 }
+  have small (x) : (∑ j, squareRead x (b j)) = squareRead x (∑ j, b j) :=
+    (map_sum (L₀ x) b Finset.univ).symm
+  simp only [small]
+  exact (map_sum (R₀ (∑ j, b j)) a Finset.univ).symm
+
+local notation "Full" => ((FRow →₀ ℝ) × (FRow →₀ ℝ))
+
+private def readNeg (m : FRow) : Full →+ ℂ where
+  toFun t := foldedIntegerSource (-t) m
+  map_zero' := by simp [foldedIntegerSource]
+  map_add' x y := by simp [foldedIntegerSource] <;> ring
+
+private def raw (l : FRow) (x : Y × Y) (r : FRow) (y : Y × Y) : Full :=
+  (Finsupp.single (l-r) ((inner ℝ x.1 y.1 + inner ℝ x.2 y.2)/2) +
+    Finsupp.single (l+r) ((inner ℝ x.1 y.1 - inner ℝ x.2 y.2)/2),
+   Finsupp.single (l-r) ((inner ℝ x.2 y.1 - inner ℝ x.1 y.2)/2) +
+    Finsupp.single (l+r) ((inner ℝ x.2 y.1 + inner ℝ x.1 y.2)/2))
+
+private theorem raw_square (j : ℕ) (l r : FRow) (x y : Y × Y)
+    (hl : x ≠ 0 → l (.inr j) = 0 ∨ l = Finsupp.single (.inr j) 1)
+    (hr : y ≠ 0 → r (.inr j) = 0 ∨ r = Finsupp.single (.inr j) 1) :
+    let e : FRow := Finsupp.single (.inr j) 1
+    let m : FRow := Finsupp.single (.inr j) 2
+    readNeg m (raw l x r y) = squareRead (if l = e then x else 0) (if r = e then y else 0) := by
+  intro e m
+  change foldedIntegerSource (-(raw l x r y)) m = _
+  by_cases a : x = 0
+  · simp [a,raw,foldedIntegerSource,squareRead]
+  by_cases b : y = 0
+  · simp [b,raw,foldedIntegerSource,squareRead]
+  have forbid (p : FRow) (h : -1 ≤ p (.inr j) ∧ p (.inr j) ≤ 1) :
+      p ≠ m ∧ p ≠ -m := by
+    constructor <;> intro eq <;> rw [eq] at h <;> norm_num [m] at h
+  have doub : e+e = m := by
+    ext k; simp only [e,m,Finsupp.add_apply,Finsupp.single_apply]; split <;> norm_num
+  have ne : m ≠ -m := by
+    intro h
+    have val := congrArg (fun a : FRow ↦ a (.inr j)) h
+    norm_num [m] at val
+  have entry : e (.inr j) = 1 := by simp [e]
+  have u := hl a
+  have v := hr b
+  change l (.inr j) = 0 ∨ l = e at u
+  change r (.inr j) = 0 ∨ r = e at v
+  obtain ⟨diff,diff'⟩ := forbid (l-r) (by
+    rw [Finsupp.sub_apply]
+    rcases u with u|u <;> rcases v with v|v <;> norm_num [u,v,entry])
+  by_cases same : l = e ∧ r = e
+  · rw [same.1,same.2] at diff diff' ⊢
+    simp only [foldedIntegerSource,raw,Prod.fst_neg,Prod.snd_neg,Finsupp.neg_apply,
+      Finsupp.add_apply,doub,Finsupp.single_apply,diff,diff',ne,if_true,if_false]
+    simp [squareRead] <;> ring
+  obtain ⟨sum₀,sum₁⟩ := forbid (l+r) (by
+    rw [Finsupp.add_apply]
+    rcases u with u|u <;> rcases v with v|v
+    · norm_num [u,v]
+    · norm_num [u,v,entry]
+    · norm_num [u,v,entry]
+    · exact (same ⟨u,v⟩).elim)
+  simp only [foldedIntegerSource,raw]
+  by_cases eq : l = e
+  · have other : r ≠ e := fun h ↦ same ⟨eq,h⟩
+    simp [Finsupp.single_apply,diff,diff',sum₀,sum₁,other,squareRead]
+  · simp [Finsupp.single_apply,diff,diff',sum₀,sum₁,eq,squareRead]
+
+
+private theorem slot_square (site : Site) (T : Weight) (o : L) (z u v : X) (j : ℕ)
+    (clean : ∀ i, (site.chart o).symm z ∈ body T i →
+      T.label i (.inr j) = 0 ∨ T.label i = Finsupp.single (.inr j) 1) :
+    let k := T.carriers (site.phase o) (site.wavelength o)
+    let m : FRow := Finsupp.single (.inr j) 2
+    readNeg m (physicalGramCoefficients k k (site.chart o) z u v) =
+      squareRead (along site T o z u j) (along site T o z v j) := by
+  intro k m
+  let e : FRow := Finsupp.single (.inr j) 1
+  let tab := WeightCarrierTable.integer T.weight T.label (site.phase o) (site.wavelength o)
+  let read := fun y i ↦ realVelocityCoefficients tab (site.chart o) z y i
+  let B := fun y i ↦ if k.slotLabel i = e then read y i else 0
+  have total (y) : (∑ i, B y i) = along site T o z y j := by
+    have nz : (0 : FRow) ≠ e := by
+      intro eq
+      have unit := congrArg (fun t : FRow ↦ t (.inr j)) eq
+      norm_num [e] at unit
+    rw [Fintype.sum_option]
+    have off : B y none = 0 := by
+      change (if (0:FRow) = e then read y none else 0) = 0
+      exact if_neg nz
+    rw [off,zero_add]
+    rfl
+  let g := physicalGramCoefficients k k (site.chart o) z u v
+  have expand : g = ∑ i, ∑ t, raw (k.slotLabel i) (read u i) (k.slotLabel t) (read v t) := by
+    apply Prod.ext <;> ext a
+    all_goals
+      simp only [g,physicalGramCoefficients,trigGramCoefficients,
+        Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,
+        Sum.elim_inl,Sum.elim_inr,raw,Prod.fst_zero,Prod.snd_zero,inner_zero_left,inner_zero_right,
+        add_zero,zero_add,sub_zero,zero_div,Prod.fst_sum,Prod.snd_sum,Prod.fst_add,Prod.snd_add,
+        Finsupp.finsetSum_apply,Finsupp.add_apply,Finsupp.single_apply,Finsupp.zero_apply,
+        ite_self,Finset.sum_const_zero] <;> rfl
+  have valid := fun y ↦ slot (A:=T) site o z y (fun l ↦ l (.inr j) = 0 ∨ l = e) (Or.inl rfl) clean
+  change readNeg m g = _
+  rw [expand,map_sum,←total u,←total v,←sum_square]
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  rw [map_sum]
+  refine Finset.sum_congr rfl ?_
+  intro t _
+  exact raw_square j _ _ (read u i) (read v t) (valid u i) (valid v t)
+
+/-- Complete physical ±2 read, without throwing away any colliding
+copies of the same fresh letter and without a disjointness assumption. -/
+theorem doubled_reading [Fintype L] (site : Site) (U T R W C : Weight)
+    (old : ∀ i j, U.label i (.inr j) = 0)
+    (fresh : ∀ i, W.label i = Finsupp.single (.inr i.val) 1)
+    (second : Joined T W) (third : Joined R C)
+    (uses : site.uses C (site.forcing U W U 1))
+    (o : L) (z u v : X) (j : ℕ) :
+    let m : FRow := Finsupp.single (.inr j) 2
+    let f := site.forcing U T R 2 o u v z
+    let h := squareRead (along site T o z u j) (along site T o z v j)
+    foldedIntegerSource f m = h ∧ foldedIntegerSource f (-m) = conj h := by
+  intro m f h
+  let x := (site.chart o).symm z
+  have first : BoundedAt U j x 0 := by intro i _; simp [old]
+  have range₀ : BoundedAt W j x 1 := by
+    intro i _
+    rw [fresh,Finsupp.single_apply]
+    split <;> norm_num
+  have unit := joined_bound R C third x j zero_le_one
+    (cubic site U W C uses x j zero_le_one (fun i ↦ old i j) range₀)
+  have special (i) (hi : x ∈ body T i) :
+      T.label i (.inr j) = 0 ∨ T.label i = Finsupp.single (.inr j) 1 := by
+    rcases second i x hi with onlyOld|⟨a,eq,_⟩
+    · exact Or.inl (onlyOld j)
+    rw [eq,fresh]
+    by_cases same : a.val = j
+    · exact Or.inr (by rw [same])
+    · exact Or.inl (by simp [Finsupp.single_apply,same,Ne.symm same])
+  let k := fun A : Weight ↦ A.carriers (site.phase o) (site.wavelength o)
+  let g := fun A B ↦ physicalGramCoefficients (k A) (k B) (site.chart o) z u v
+  have gone (l : FRow) (two : |l (.inr j)| = 2) :
+      (g U R).1 l = 0 ∧ (g U R).2 l = 0 ∧ (g R U).1 l = 0 ∧ (g R U).2 l = 0 := by
+    have a := coord site U R j o z u v le_rfl zero_le_one first unit l (by rw [two]; norm_num)
+    exact ⟨a.1,a.2,coord site R U j o z u v zero_le_one le_rfl unit first l
+      (by rw [two]; norm_num)⟩
+  obtain ⟨a,b,c,d⟩ := gone m (by norm_num [m])
+  obtain ⟨a',b',c',d'⟩ := gone (-m) (by norm_num [m])
+  have pos : foldedIntegerSource f m = h := by
+    refine Eq.trans ?_ (slot_square site T o z u v j special)
+    change foldedIntegerSource (-(g U R + g R U + g T T)) m = foldedIntegerSource (-(g T T)) m
+    simp [foldedIntegerSource,a,b,c,d,a',b',c',d']
+  exact ⟨pos,(foldedIntegerSource_neg _ _).trans (congrArg conj pos)⟩
+
+#print axioms doubled_reading
+
 #print axioms live_slot
 #print axioms selected_injective
 end CriticalEmbedding.Convergence.FreshRegister
