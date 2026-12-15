@@ -48,8 +48,8 @@ theorem twoColour.spec {m : Row} (h : twoColour m) :
     have le : (Finsupp.single (Sum.inl i : Key) a +
         Finsupp.single (Sum.inr j) b).support.card ≤ 1 := by omega
     have bad : (Sum.inl i : Key) = .inr j :=
-      Finset.card_le_one.mp le
-        (Finsupp.mem_support_iff.mpr (by simp [ha']))
+      Finset.card_le_one.mp le (.inl i)
+        (Finsupp.mem_support_iff.mpr (by simp [ha'])) (.inr j)
         (Finsupp.mem_support_iff.mpr (by simp [hb']))
     cases bad
   · rw [map_add]
@@ -192,22 +192,16 @@ def crossEmptyMean (U A : Weight)
       exact Fin.elim0 t
 
 
-variable {Cut : Type*} [DecidableEq Cut] [Fintype Cut] (U A : Weight)
-  (G : RegisteredGridSpectrum (L) U (secondary A) U 1 Cut)
-  (geometry : Cut → Row → MixedIntegerWord Key «ι» S F n q)
-  (R : MixedInverseRates) (c : MixedStageRates) (depth : ℕ)
-local notation "cell" => mixedGridCell G.labels
-local notation "word" => mixedGridWord L G.labels G.origin geometry
-local notation "maskAt" => (fun (a : Fin G.count) (y : X) ↦
-  G.partition (cell a) (((L).chart (G.origin (cell a))).symm y))
-local notation "fees" => mixedUnitFees (κ := Key) («ι» := «ι») (q := q) (M := M)
-  j β basis R (grade 1) depth
+variable {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
 
 /-- Actual third output of the mixed-row solver. The only incoming
 ancestry bound is on the palette of the joint rooms. The unit row, seed
 and determinant estimates are explicitly required only for mixed words. -/
-theorem selected_split_cubic
-    (old : ∀ i, U.label i = Finsupp.single (.inl i.val) 1)
+theorem selected_split_cubic (U A : MixedPhysicalWeight Key n M)
+    (G : RegisteredGridSpectrum (L) U (secondary A) U 1 Cut)
+    (geometry : Cut → Row → MixedIntegerWord Key «ι» S F n q)
+    (R : MixedInverseRates) (c : MixedStageRates) (depth : ℕ)
+    (old : ∀ i : Fin U.weight.count, U.label i = Finsupp.single (Sum.inl i.val : Key) 1)
     (zu : U.weight.mean = 0) (zw : A.weight.mean = 0)
     (move : (rawCost.meanMovement 1:ℝ) ≤ 3) (last : (rawCost.meanError 1:ℝ) ≤ 3)
     (cover : MixedPrimaryCover (L) U)
@@ -215,20 +209,21 @@ theorem selected_split_cubic
     (price : mixedReturnFitsFour (q:=q) j β basis (L) R c (grade 1) depth 1
       cover.countRate cover.loss)
     (depthGain : 3 ≤ c.gap*((depth+1:ℕ):ℝ))
-    (smallGain : (fees).1*((c.determinant:ℝ)*site.amplitude^c.gap) ≤ 1)
+    (smallGain : (mixedUnitFees (κ := Key) («ι» := «ι») (q := q) (M := M) j β basis R (grade 1) depth).1*((c.determinant:ℝ)*site.amplitude^c.gap) ≤ 1)
     (cuts : ∀ x, ((G.partition.fintsupport x).card:ℝ) ≤ (c.cut:ℝ)*site.amplitude^(-c.cutLoss))
-    (raw : ∀ a, R.words j β basis (word a).blank ((L).chart (word a).source)
+    (raw : ∀ a, R.words j β basis (mixedGridWord (L) G.labels G.origin geometry a).blank ((L).chart (mixedGridWord (L) G.labels G.origin geometry a).source)
       (L).G (L).slope site.amplitude (grade 1+3+depth))
-    (slow : ∀ a, MixedWordNativeSource j (word a) (L) U (secondary A) U 1
-      (grade 1+3+depth) (maskAt a))
-    (inside : ∀ a, G.body (cell a) ⊆ (word a).domain)
-    (inWindow : ∀ a, ((L).chart (word a).source).symm '' (word a).outerBody ⊆
-      (L).window (word a).source)
-    (band : ∀ a, let w := site.amplitude^(word a).exponent
-      site.δ ≤ w ∧ w ≤ 1 ∧ 0 < (word a).determinant ∧
-      site.δ^(1/2:ℝ) ≤ c.determinant*(word a).determinant ∧
-      w/(Real.sqrt w*(word a).determinant) ≤ c.determinant*site.amplitude^c.gap)
-    (seed : ∀ a, (word a).seed ≤ (c.seed:ℝ)*site.amplitude^(-c.seedLoss)*
+    (slow : ∀ a, MixedWordNativeSource j (mixedGridWord (L) G.labels G.origin geometry a) (L) U (secondary A) U 1
+      (grade 1+3+depth) (fun y => G.partition (mixedGridCell G.labels a)
+        (((L).chart (G.origin (mixedGridCell G.labels a))).symm y)))
+    (inside : ∀ a, G.body (mixedGridCell G.labels a) ⊆ (mixedGridWord (L) G.labels G.origin geometry a).domain)
+    (inWindow : ∀ a, ((L).chart (mixedGridWord (L) G.labels G.origin geometry a).source).symm '' (mixedGridWord (L) G.labels G.origin geometry a).outerBody ⊆
+      (L).window (mixedGridWord (L) G.labels G.origin geometry a).source)
+    (band : ∀ a, let w := site.amplitude^(mixedGridWord (L) G.labels G.origin geometry a).exponent
+      site.δ ≤ w ∧ w ≤ 1 ∧ 0 < (mixedGridWord (L) G.labels G.origin geometry a).determinant ∧
+      site.δ^(1/2:ℝ) ≤ c.determinant*(mixedGridWord (L) G.labels G.origin geometry a).determinant ∧
+      w/(Real.sqrt w*(mixedGridWord (L) G.labels G.origin geometry a).determinant) ≤ c.determinant*site.amplitude^c.gap)
+    (seed : ∀ a, (mixedGridWord (L) G.labels G.origin geometry a).seed ≤ (c.seed:ℝ)*site.amplitude^(-c.seedLoss)*
       site.δ^(-3*((1:Fin 3).val:ℝ)/2)) :
     ∃ B : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost
       U (secondary A) U 1 Cut,
@@ -248,7 +243,7 @@ theorem selected_split_cubic
   let idle : Fin G.count → QuarticModeField n M :=
     fun _ ↦ ⟨fun _ ↦ 0,fun _ ↦ 0,contMDiff_const⟩
   have noOne (a : Fin G.count) (h : (mixedGridLabel G.labels a).support.card ≤ 1) : False := by
-    let t := cell a
+    let t := mixedGridCell G.labels a
     have big := (selected_two_colour (L) U A old zu zw (G.origin t)
       (G.palette t) (G.body t) (mixedGridLabel G.labels a)
       (mixedGridIndex G.labels a).2.property).spec.1
