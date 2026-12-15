@@ -3531,38 +3531,13 @@ private theorem smooth_normal_projector (F : Model→Target) {O : Set Model}
     (opened : IsOpen O) (hF : ContDiffOn ℝ ∞ F O)
     (imm : ∀ z∈O,Injective (fderiv ℝ F z)) :
     ContDiffOn ℝ ∞ (fun z => (firstJetNormal (fderiv ℝ F z)).starProjection) O := by
-  let A (z : Model) := fderiv ℝ F z
-  let B (z : Model) := (A z).adjoint
-  let met := (InnerProductSpace.toDual ℝ Target).toContinuousLinearEquiv
-  have read (v w : Target) : met v w=inner ℝ v w := rfl
-  have positive (v : Target) (nz : v≠0) : 0<met v v := real_inner_self_pos.mpr nz
-  have onto (z : Model) (hz : z∈O) : Surjective (B z) := by
-    apply LinearMap.range_eq_top.mp
-    have ker : (A z).toLinearMap.ker=⊥ := LinearMap.ker_eq_bot.mpr (imm z hz)
-    have eq := (A z).toLinearMap.orthogonal_ker
-    rw [ker,Submodule.bot_orthogonal_eq_top] at eq
-    exact eq.symm
-  let adj : (Model→L[ℝ] Target)≃ₗᵢ[ℝ](Target→L[ℝ] Model) := ContinuousLinearMap.adjoint
-  have hB : ContDiffOn ℝ ∞ B O := adj.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.comp_contDiffOn
-    (hF.fderiv_of_isOpen opened (m:=∞) (by simp))
-  have h := contDiffOn_metricKernelProjection (fun _ : Model => met) B
-    contDiffOn_const hB (fun _ _ => positive) onto
-  exact h.congr fun z hz => by
-    change (A z).rangeᗮ.starProjection=metricKernelProjection met (B z)
-    rw [(A z).orthogonal_range,metricKernelProjection_eq_starProjection met read _ (onto z hz)]
+  exact prepaid_normal_projector_smooth F opened hF imm
 
 private theorem smooth_physical_shape_row (σ : ℝ) (F : Model→Target) {O : Set Model}
     (opened : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) (frame : Model→ObsOut→L[ℝ] Target)
     (hframe : ContDiffOn ℝ ∞ frame O) (normal : ∀ z∈O,∀ v,frame z v∈firstJetNormal (fderiv ℝ F z)) :
     ContDiffOn ℝ ∞ (physicalMaterialShapeRow tensor σ F frame (fun _=>ContinuousLinearMap.id ℝ ObsOut)) O := by
-  apply physicalMaterialShapeRow_smooth
-  intro i
-  apply contDiffOn_infty.mpr
-  intro m
-  let U := fun z => frame z (EuclideanSpace.single i (1:ℝ))
-  have hU : ContDiffOn ℝ ∞ U O := hframe.clm_apply contDiffOn_const
-  exact contDiffOn_normalizedNormalShapeRow σ F U opened m (hF.of_le (by simp))
-    (hU.of_le (by simp)) (fun z hz => normal z hz _)
+  exact prepaid_physical_shape_row_smooth tensor σ F opened hF frame hframe normal
 
 
 
@@ -3911,43 +3886,7 @@ private theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O
     let row := physicalMaterialShapeRow tensor μ f₁ frame strength
     ∀ z∈O,firstJetNormal (fderiv ℝ f₁ z)=firstJetNormal (fderiv ℝ F z) ∧
       PhysicalRowReading tensor (s*μ) F combined (fun _=>ContinuousLinearMap.id ℝ ObsOut) row z := by
-  intro combined row
-  have all : f₁=fun z=>s⁻¹ • F z-offset := funext centered
-  have smooth : ContDiffOn ℝ ∞ f₁ O := by
-    rw [all]
-    exact (hF.const_smul s⁻¹).sub contDiffOn_const
-  have first : EqOn (fderiv ℝ f₁) (fun z=>s⁻¹ • fderiv ℝ F z) O := by
-    intro z hz
-    have hd := ((hF.contDiffAt (opened.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
-    rw [all]
-    exact ((hd.const_smul s⁻¹).sub_const offset).fderiv
-  have secondReg : ContDiffOn ℝ ∞ (fderiv ℝ F) O := hF.fderiv_of_isOpen opened (m:=∞) (by simp)
-  intro z hz
-  have second := (first.eventuallyEq_of_mem (opened.mem_nhds hz)).fderiv_eq
-  have hd := ((secondReg.contDiffAt (opened.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
-  have two : fderiv ℝ (fderiv ℝ f₁) z=s⁻¹ • fderiv ℝ (fderiv ℝ F) z :=
-    second.trans (hd.const_smul s⁻¹).fderiv
-  have same : firstJetNormal (fderiv ℝ f₁ z)=firstJetNormal (fderiv ℝ F z) := by
-    unfold firstJetNormal
-    congr 1
-    rw [first hz]
-    ext w
-    constructor
-    · rintro ⟨v,rfl⟩
-      exact ⟨s⁻¹ • v,map_smul _ _ _⟩
-    · rintro ⟨v,rfl⟩
-      refine ⟨s • v,?_⟩
-      change s⁻¹ • (fderiv ℝ F z) (s • v)=_
-      rw [map_smul,smul_smul,inv_mul_cancel₀ hs.ne',one_smul]
-  refine ⟨same,?_⟩
-  intro v w
-  rw [physicalMaterialShapeRow_read tensor μ f₁ frame strength (smooth.contDiffAt (opened.mem_nhds hz)) v w]
-  change μ⁻¹ • (combined z).adjoint ((firstJetNormal (fderiv ℝ f₁ z)).starProjection
-      (fderiv ℝ (fderiv ℝ f₁) z v w)) =
-    (s*μ)⁻¹ • ((combined z).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
-      ((firstJetNormal (fderiv ℝ F z)).starProjection (fderiv ℝ (fderiv ℝ F) z v w))
-  rw [same,two]
-  simp only [ContinuousLinearMap.comp_id,ContinuousLinearMap.smul_apply,map_smul,smul_smul,mul_inv_rev]
+  exact prepaid_scaled_terminal_shape_reading tensor opened F f₁ hF s hs μ offset centered frame strength
 
 /-- On the actual selected affine chart the early first-jet floor is imposed
 on the centered normalized map. This keeps the terminal width out of the
@@ -4070,17 +4009,7 @@ private theorem physical_chart_immersion (F : M→Target) (smooth : ContMDiff IM
     (he : e∈IsManifold.maximalAtlas IM ∞ M) :
     ContDiffOn ℝ ∞ (F ∘ (e.symm : Model→M)) e.target ∧
     ∀ z∈e.target,Injective (fderiv ℝ (F ∘ (e.symm : Model→M)) z) := by
-  refine ⟨fun z hz => (((smooth (e.symm z)).comp z
-    (contMDiffAt_symm_of_mem_maximalAtlas he hz)).contDiffAt).contDiffWithinAt,?_⟩
-  intro z hz
-  have chart : e.MDifferentiable IM IM := ⟨(contMDiffOn_of_mem_maximalAtlas he).mdifferentiableOn (by simp),
-    (contMDiffOn_symm_of_mem_maximalAtlas he).mdifferentiableOn (by simp)⟩
-  have inv : Injective (inverseChartTangent e z) :=
-    (chart.symm.mfderiv_injective hz).comp (tangentSpaceCastModel IM z).symm.injective
-  intro v w eq
-  rw [fderiv_chart_repr_apply F e he hz ((smooth _).mdifferentiableAt (by simp)) v,
-    fderiv_chart_repr_apply F e he hz ((smooth _).mdifferentiableAt (by simp)) w] at eq
-  exact inv ((imm (e.symm z)) ((tangentSpaceCastModel 𝓘(ℝ,Target) (F (e.symm z))).injective eq))
+  exact prepaid_physical_chart_immersion F smooth imm e he
 
 
 
@@ -4095,25 +4024,7 @@ private theorem positive_row_jets_with_center
     (first:∀z∈B,‖fderiv ℝ f z‖≤firstBound) (J:ℕ) (v:Scale)
     (positiveJets:∀k,0<k → k≤J → ∀z∈B,(v:ℝ)^k*‖iteratedFDeriv ℝ k f z‖≤highBound) :
     WeightedJetBound J v B f (max (baseBound+firstBound) highBound) := by
-  have hbase:0≤baseBound:=(norm_nonneg _).trans atCenter
-  have hfirst:0≤firstBound:=(norm_nonneg _).trans (first y center)
-  have upper:baseBound+firstBound≤max (baseBound+firstBound) highBound:=le_max_left _ _
-  refine ⟨(add_nonneg hbase hfirst).trans upper,?_⟩
-  intro k hk z hz
-  cases k with
-  | zero =>
-    have along:=conv.norm_image_sub_le_of_norm_fderiv_le
-      (fun x hx=>(reg.contDiffAt (opened.mem_nhds (sub hx))).differentiableAt (by simp))
-      first center hz
-    have short:‖z-y‖≤1:=by simpa only [Metric.mem_closedBall,dist_eq_norm] using unit hz
-    have delta:‖f z-f y‖≤firstBound:=
-      along.trans (mul_le_of_le_one_right hfirst short)
-    rw [pow_zero,one_mul,norm_iteratedFDeriv_zero]
-    exact (calc
-      ‖f z‖ = ‖f z-f y+f y‖ := by rw [sub_add_cancel]
-      _ ≤ ‖f z-f y‖+‖f y‖ := norm_add_le _ _
-      _ ≤ baseBound+firstBound := by linarith only [delta,atCenter]).trans upper
-  | succ k => exact (positiveJets _ (by omega) hk z hz).trans (le_max_right _ _)
+  exact prepaid_positive_row_jets_with_center f opened sub conv reg center unit atCenter first J v positiveJets
 
 private theorem initial_affine_jet_bound_of_eqOn {Y:Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -4121,11 +4032,7 @@ private theorem initial_affine_jet_bound_of_eqOn {Y:Type*}
     (opened:IsOpen Ω) (inside:Z⊆Ω) (agree:EqOn f₁ f₂ Ω)
     (bound:WeightedJetBound order v Z f₂ price) :
     WeightedJetBound order v Z f₁ (1+price) := by
-  have larger : price≤1+price := by linarith
-  refine ⟨bound.1.trans larger,?_⟩
-  intro k hk z hz
-  rw [((agree.eventuallyEq_of_mem (opened.mem_nhds (inside hz))).iteratedFDeriv ℝ k).eq_of_nhds]
-  exact (bound.2 k hk z hz).trans larger
+  exact prepaid_affine_jet_bound_of_eqOn opened inside agree bound
 
 include hh in
 /-- The charged original columns give an upper bound for the frame of
