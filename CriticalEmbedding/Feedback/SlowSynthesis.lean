@@ -295,4 +295,160 @@ theorem registered_fine_slow_fields
 
 #print axioms registered_fine_slow_fields
 
+/-- The price is uniform in the centre and all geometric input.  The fourth
+power base allows an open far collar around an observed point. -/
+def registeredWeightedCost (_n _J p : ℕ) : ℝ := 4^p
+
+theorem registeredWeightedCost_nonneg (n J p : ℕ) :
+    0 ≤ registeredWeightedCost n J p := by
+  unfold registeredWeightedCost
+  positivity
+
+/-- Preserve the complete registered position pair.  We first choose the
+two slow fields, then read their derivatives near an arbitrary point.
+Only the domain of the estimates changes; the profiles, output fields,
+coordinates, carrier and pulse width are fixed throughout. -/
+theorem registered_fine_weighted_fields
+    {dim J ord L₀ : ℕ} {κ : Type*} [DecidableEq κ] {site : MixedPhysicalSite κ L n M} {o : L}
+    (N₁ : NormalMeanChart S dim site.reference (site.chart o) site.σ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (c : X) (hc : c ∈ N₁.domain) (tensor : N₁.stress = j) (metric : N₁.metric c = met)
+    {Ω Z U₀ window : Set X} {d₀ mesh : Pos}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ τ B₁ invoice Cχ freq Bβ h₀ η : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
+      N₁.frame (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U₀) (inside : U₀ ⊆ Ω) (sample : U₀ ⊆ Z)
+    (dom : U₀ ⊆ N₁.domain) (room : U₀ ⊆ window) (order : J+1 ≤ ord)
+    (fits : (d₀:ℝ) ≤ mesh) (narrow : (d₀:ℝ) ≤ ℓ) (small : (d₀:ℝ) ≤ 1) (fit : ℓ ≤ 2*τ)
+    (cg : 0 < cG) (hg : 0 ≤ G₀)
+    (rows : PurchasedNormalRowBounds N₁ met ord window τ B₁ invoice)
+    (β : Fin 2 → StrongDual ℝ X) (ξ : StrongDual ℝ X)
+    (right : ‖β‖ ≤ Bβ) (hf : ‖ξ‖ ≤ freq)
+    (A B : ℕ → SchwartzMap X ℂ) (a b : ℕ → SchwartzMap X (StrongDual ℝ X))
+    (χ : ℕ → X → ℝ) (grade : ℕ → ℕ) (solution : Fin (L₀+1) → ℝ)
+    (vals : ℕ → ℝ) (i : Fin (L₀+1)) (p : ℕ) (hi : J+p ≤ grade i.val)
+    (cut : ForcingJet (grade i.val+1) mesh U₀ U₀ (χ i.val) Cχ)
+    (profiles : ∀ k ≤ grade i.val, RegisteredProfileCosts (grade i.val) k
+      (A i.val) (B i.val) (a i.val) (b i.val) (solution i*h₀^(-η)*((d₀:ℝ)^3*vals i.val)))
+    (U V : M → Y) :
+    let ob := site.chart o
+    let φ := fun _ : Unit => fun x => ξ (x-c)
+    let wave := fun _ : Unit => (d₀:ℝ)^2
+    let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
+    let G := site.reference ∘ (ob.symm : X → M)
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim)
+    let bill := solution i*h₀^(-η)*vals i.val
+    let price := registeredFineSlowLiftPrice j dim J cG G₀ Cχ freq Bβ B₁ invoice
+    let fee := price*(d₀:ℝ)^2*bill
+    RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ G N₁.frame str ob Ω (χ i.val)
+      (ordinaryReturnCovectors c d₀ β carrier (A i.val) (B i.val) (a i.val) (b i.val))
+      carrier 0 0 U V →
+    ∃ re im : X → Y,
+      (∀ x ∈ U₀, let y := (d₀:ℝ)⁻¹ • (x-c);
+        ForcingJet J d₀ U₀ {x} re (registeredWeightedCost n J p * fee / (1+‖y‖)^p) ∧
+        ForcingJet J d₀ U₀ {x} im (registeredWeightedCost n J p * fee / (1+‖y‖)^p)) ∧
+      ∀ x ∈ U₀,
+        U (ob.symm x) = (carrier x).re • re x + (-(carrier x).im) • im x ∧
+        V (ob.symm x) = (carrier x).im • re x + (carrier x).re • im x := by
+  intro ob φ wave carrier G str bill price fee reps
+  let cov := ordinaryReturnCovectors c d₀ β (fun _ => 1) (A i.val) (B i.val) (a i.val) (b i.val)
+  let C := fun x => χ i.val x • (cov x).1
+  let Dᵢ := fun x => χ i.val x • (cov x).2
+  let α := fun _ : X => (2/(d₀:ℝ)^2) • ξ
+  let R := fun y => homogeneousStress N₁.stress G C y - registeredPhaseStress N₁.stress α Dᵢ y
+  let I := fun y => homogeneousStress N₁.stress G Dᵢ y + registeredPhaseStress N₁.stress α C y
+  let lift := registeredHarmonicSynthesis N₁.stress met site.σ G N₁.frame str
+  have cost : RegisteredProfileCosts (grade i.val) 0
+      (A i.val) (B i.val) (a i.val) (b i.val) ((d₀:ℝ)^3*bill) := by
+    rw [show (d₀:ℝ)^3*bill = solution i*h₀^(-η)*((d₀:ℝ)^3*vals i.val) by unfold bill; ring]
+    exact profiles 0 (Nat.zero_le _)
+  have hj : J ≤ grade i.val := by omega
+  obtain ⟨nn,cr,di⟩ := registered_fine_slow_cov c d₀ β (χ i.val)
+    (A i.val) (B i.val) (a i.val) (b i.val) op hj fits small right cut cost
+  let divided := site.G ∘ (ob.symm : X → M)
+  have same : G = (site.scale:ℝ) • divided := by
+    funext x
+    exact (smul_inv_smul₀ site.scale.property.ne' (G x)).symm
+  have eq : registeredFineSlowLiftPrice N₁.stress dim J cG G₀ Cχ freq Bβ B₁ invoice = price := by
+    rw [tensor] <;> rfl
+  let L₁ := registeredFineGatedPrice J Cχ ‖(1:ℂ)‖ Bβ
+  have read (W : Set X) (ow : IsOpen W) (sub : W ⊆ U₀) (am : ℝ) (na : 0 ≤ am)
+      (left : ForcingJet (J+1) d₀ W W C (L₁*(d₀:ℝ)^4*am))
+      (right' : ForcingJet (J+1) d₀ W W Dᵢ (L₁*(d₀:ℝ)^4*am)) :
+      ForcingJet J d₀ W W (lift C R) (price*(d₀:ℝ)^2*am) ∧
+      ForcingJet J d₀ W W (lift Dᵢ I) (price*(d₀:ℝ)^2*am) := by
+    have inΩ := sub.trans inside
+    have inZ := sub.trans sample
+    obtain ⟨hR,hI⟩ := registered_fine_slow_residual N₁.stress G divided
+      (site.scale:ℝ) site.scale.property.ne' same geo ow inΩ inZ order narrow small cg hg ξ hf
+      C Dᵢ left right'
+    rw [← eq]
+    exact ⟨registered_fine_slow_lift (site:=site) (o:=o) (J:=J) (Cχ:=Cχ) (Bβ:=Bβ) (freq:=freq)
+        N₁ met c hc metric geo ow inΩ inZ (sub.trans dom) (sub.trans room) order narrow small fit
+        cg hg rows na C left R hR,
+      registered_fine_slow_lift (site:=site) (o:=o) (J:=J) (Cχ:=Cχ) (Bβ:=Bβ) (freq:=freq)
+        N₁ met c hc metric geo ow inΩ inZ (sub.trans dom) (sub.trans room) order narrow small fit
+        cg hg rows na Dᵢ right' I hI⟩
+  obtain ⟨base,orth⟩ := read U₀ op Subset.rfl bill nn cr di
+  refine ⟨lift C R,lift Dᵢ I,?_,?_⟩
+  · intro x hx y
+    have pos : 0 < 1 + ‖y‖ := by positivity
+    have point {W : Set X} (hw : x ∈ W) {f : X → Y} {B : ℝ}
+        (full : ForcingJet J d₀ U₀ U₀ f fee) (paid : ForcingJet J d₀ W W f B)
+        (le : B ≤ registeredWeightedCost n J p * fee / (1+‖y‖)^p) :
+        ForcingJet J d₀ U₀ {x} f (registeredWeightedCost n J p * fee / (1+‖y‖)^p) := by
+      refine ⟨full.smooth, full.smooth.of_le (by simp), paid.budget.2.1.trans le, ?_⟩
+      intro l hl z hz
+      rw [mem_singleton_iff.mp hz]
+      exact (paid.budget.2.2 l hl x hw).trans le
+    by_cases near : ‖y‖ ≤ 1
+    · have h : fee ≤ registeredWeightedCost n J p * fee / (1+‖y‖)^p := by
+        rw [le_div_iff₀ (pow_pos pos p),mul_comm fee]
+        exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ pos.le (by linarith : 1+‖y‖ ≤ 4) p)
+          base.budget.2.1
+      exact ⟨point hx base base h,point hx orth orth h⟩
+    let t := (1+‖y‖)/4
+    have tp : 0 < t := by unfold t; positivity
+    let W := U₀ ∩ {z : X | t < ‖(d₀:ℝ)⁻¹ • (z-c)‖}
+    have ow : IsOpen W := by
+      have continuousRadius : Continuous (fun z:X => ‖(d₀:ℝ)⁻¹ • (z-c)‖) :=
+        (continuous_const.smul (continuous_id.sub continuous_const)).norm
+      exact op.inter (isOpen_lt continuous_const continuousRadius)
+    have hw : x ∈ W := ⟨hx, show t < ‖y‖ by unfold t; linarith⟩
+    have sub : W ⊆ U₀ := inter_subset_left
+    have atRadius : RegisteredProfileCosts (grade i.val) p
+        (A i.val) (B i.val) (a i.val) (b i.val) ((d₀:ℝ)^3*bill) := by
+      rw [show (d₀:ℝ)^3*bill = solution i*h₀^(-η)*((d₀:ℝ)^3*vals i.val) by unfold bill; ring]
+      exact profiles p (by omega)
+    have mask : ForcingJet (J+1) d₀ W W (χ i.val) Cχ := by
+      simpa only [max_eq_left ((div_le_one mesh.property).mpr fits),one_pow,one_mul] using
+        cut.change_width (v:=d₀) (Nat.succ_le_succ hj) sub sub
+    have phase : ForcingJet (J+1) d₀ W W (fun _ => (1:ℂ)) ‖(1:ℂ)‖ := ForcingJet.const _
+    obtain ⟨re,im⟩ := registered_fine_covector_jets c d₀ β (fun _ => 1)
+      (A i.val) (B i.val) (a i.val) (b i.val) ow Subset.rfl hj le_rfl small right phase
+      atRadius tp (Or.inr (fun z hz => le_of_lt hz.2))
+    have gate : (2:ℝ)^(J+1)*Cχ*((d₀:ℝ)*registeredFineCovectorPrice J ‖(1:ℂ)‖ Bβ*
+        ((d₀:ℝ)^3*bill/t^p)) ≤ L₁*(d₀:ℝ)^4*(bill/t^p) := by
+      dsimp only [L₁,registeredFineGatedPrice]
+      exact le_of_eq (by ring)
+    obtain ⟨local₁,local₂⟩ := read W ow sub (bill/t^p) (div_nonneg nn (pow_pos tp p).le)
+      ((ForcingJet.product ow Subset.rfl mask
+        (registered_fine_covector_vector ow (fun z => (cov z).1) re)).increase gate)
+      ((ForcingJet.product ow Subset.rfl mask
+        (registered_fine_covector_vector ow (fun z => (cov z).2) im)).increase gate)
+    have h : price*(d₀:ℝ)^2*(bill/t^p) ≤ registeredWeightedCost n J p * fee / (1+‖y‖)^p := by
+      dsimp only [t,registeredWeightedCost,fee]
+      rw [div_pow]
+      exact le_of_eq (by simp only [div_eq_mul_inv,mul_inv_rev,inv_inv]; ring)
+    exact ⟨point hw base local₁ h,point hw orth local₂ h⟩
+  intro x hx
+  have pair := registered_fine_slow_rotate N₁.stress (N₁.metric c) site.σ G N₁.frame str ob Ω
+    c d₀ ξ β (χ i.val) (A i.val) (B i.val) (a i.val) (b i.val) U V reps x (inside hx)
+    ((cr.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
+    ((di.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
+  rw [metric] at pair
+  exact pair
+#print axioms registered_fine_weighted_fields
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
