@@ -451,6 +451,93 @@ theorem finite_signed_chart_prices_of_unit_success
 end JointFiniteRooms
 end GaussianPatches
 
+section ElectedHistory
+
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
+open NativeStress
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode (n:=n) q) y i
+
+open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+variable (χ : RetainedSite n («D».beforePulse+1) → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
+  (fields : ReferencePulseFields (f := f) weight weak)
+local notation:max "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
+  ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
+local notation:max "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
+  ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
+local notation:max "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+  (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
+local notation:max "Reads" spray:arg q:arg => OriginalGaussianReads («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+  (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (χ := χ)
+  (weight := weight) (weak := weak) (fields := fields) spray q
+
+local notation:max "Stable" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+  orderₚ radius₁ B imm q sign y
+local notation:max "Signed" B:arg imm:arg q:arg sign:arg y:arg => SignedGaussianDirection (b := b) (imm := imm) (radius := radius₁)
+  (B := B) (q := q) (sign := sign) (ord := orderₚ) y
+local notation:max "Rooms" B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg κ:arg cap:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
+  g orderₚ radius₁ B imm q p sign order r κ cap
+
+/-- Preserve the original two parameters and all rotation data of one
+draw. Every subsequently specified finite family of compact chart cores
+has a common spectral floor and reader bound for both signs and every
+derivative order. -/
+theorem BufferedGaussianProgram.with_closed_chart_prices
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
+  ∃ E : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε,
+    ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
+      ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
+      (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+        (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+      ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
+        ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
+          ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
+            (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B p y i)=1) ∧ Reads spray p ∧
+            MaterialPairRegular z (f := f) orderₚ radius₁ B p ∧
+            (∀ y∈Units B,y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Stable B imm q sign y) ∧
+            (∀ y : MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+              (lo := lowerₚ) (hi := upperₚ) radius₁ B,y.val.1=p → y.val.2.1.snd≠0 →
+              ∀ sign : ℝ,sign=1 ∨ sign= -1 → Signed B imm q sign y) ∧
+            (∀ order : ℕ,∃ r κ cap : ℝ,0<r ∧ 0<κ ∧ 0<cap ∧
+              ∀ sign : ℝ,sign=1 ∨ sign= -1 → Rooms B imm q p sign order r κ cap) ∧
+            ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+              {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (center : J → M)
+              (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt IM (center i)).source),
+              (∀ i,IsCompact (core₀ i)) →
+              ∃ (r κ reader geometry : ℝ) (price : ℕ → ℝ),
+                0<r ∧ 0<κ ∧ 0<reader ∧ 0<geometry ∧ Monotone price ∧ (∀ k,0<price k) ∧
+                ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+                  ClosedGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g
+                    tensor center core₀ inChart orderₚ radius₁ B imm q p sg r κ price reader geometry := by
+  obtain ⟨E,V,B,opened,slab,smooth,norm,compare,spray,pick⟩ := program
+  refine ⟨E,V,B,opened,slab,smooth,norm,compare,spray,?_⟩
+  intro extra ae U openU origin
+  obtain ⟨q,hq,p,hp,test,regular,rotation,energy,reads,pair,stable,signs,menus⟩ :=
+    pick extra ae U openU origin
+  refine ⟨q,hq,p,hp,test,regular,rotation,energy,reads,pair,stable,signs,menus,?_⟩
+  intro H normH ipH finiteH J fintypeJ tensor center core₀ inChart closedCore
+  exact finite_signed_chart_prices_of_unit_success (b:=b) (g:=g) (q:=q) (p:=p)
+    tensor center core₀ inChart
+    closedCore href (materialPulseInterval 4).2.1 spray hf hflag hsite hinner hsol stable
+
+end ElectedHistory
+
 #print axioms ClosedGaussianChartRoom
 #print axioms ClosedGaussianChartRooms
 #print axioms PaidGaussianChartRoom.compact_and_full_at_closure
@@ -462,5 +549,6 @@ end GaussianPatches
 #print axioms ClosedGaussianChartRooms.at_order
 #print axioms finite_signed_chart_prices_all_orders
 #print axioms finite_signed_chart_prices_of_unit_success
+#print axioms BufferedGaussianProgram.with_closed_chart_prices
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
