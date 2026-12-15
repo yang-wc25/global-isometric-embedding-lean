@@ -9,6 +9,8 @@ open CriticalEmbedding.NewBatch08
 open scoped Classical ContDiff
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 160000
 set_option backward.isDefEq.respectTransparency false
 variable {n : ℕ}
 local notation "Pos" => {t : ℝ // 0 < t}
@@ -74,6 +76,29 @@ theorem packet_price_mono
   exact mul_le_mul (pow_le_pow_right₀ (by norm_num : (1:ℝ)≤2) hk) (le f)
     (apply_nonneg _ _) (by positivity)
 
+private theorem measured_strict_movement (n J:ℕ) (a₀ b₀ R K W : ℝ)
+    (ha:0≤a₀) (hb:0≤b₀) (hr:0≤R) (hk:0≤K) (hw:0≤W) :
+    ∃ C:ℝ,0≤C ∧ ∀ (d:Pos) (β:Fin 2 → StrongDual ℝ (CriticalEmbedding.E n))
+      (A B:SchwartzMap (CriticalEmbedding.E n) ℂ)
+      (a b:SchwartzMap (CriticalEmbedding.E n) (StrongDual ℝ (CriticalEmbedding.E n)))
+      (m:ℝ), 0≤m → ‖β‖≤R →
+      schwartzPacketPrice (J+2) (J+2) A + schwartzPacketPrice (J+2) (J+2) B ≤ a₀*m*(d:ℝ) →
+      schwartzPacketPrice (J+2) (J+2) a ≤ b₀*m → schwartzPacketPrice (J+2) (J+2) b ≤ b₀*m →
+      schwartzPacketPrice (J+2) (J+1) A + schwartzPacketPrice (J+2) (J+1) B ≤ a₀*m*(d:ℝ) ∧
+      preclosedPrice (J+2) d β A B a b K W ≤ C*m*(d:ℝ)^2 := by
+  obtain ⟨C,p,move⟩:=price_measured_movement n (J+2) a₀ b₀ R K W ha hb hr hk hw
+  refine ⟨C,p,?_⟩
+  intro d β A B a b m hm hβ AB aa bb
+  have monoA:=packet_price_mono (Nat.zero_le (J+2)) (le_refl (J+2)) A
+  have monoB:=packet_price_mono (Nat.zero_le (J+2)) (le_refl (J+2)) B
+  have monoa:=packet_price_mono (Nat.zero_le (J+2)) (le_refl (J+2)) a
+  have monob:=packet_price_mono (Nat.zero_le (J+2)) (le_refl (J+2)) b
+  have smaller (f:SchwartzMap (CriticalEmbedding.E n) ℂ) :=
+    packet_price_mono (le_refl (J+2)) (Nat.le_succ (J+1)) f
+  exact ⟨(add_le_add (smaller A) (smaller B)).trans AB,move d β A B a b m hm hβ
+    ((add_le_add monoA monoB).trans AB) (monoa.trans aa) (monob.trans bb)⟩
+
+set_option maxHeartbeats 5400000 in
 /-- One fixed rectangle feeds the offset error at order J and the
 physical motion at order J+2. Neither payment uses a different solution. -/
 theorem price_offset_and_movement (n J:ℕ) (req:Finset (ℕ × ℕ))
@@ -110,18 +135,15 @@ theorem price_offset_and_movement (n J:ℕ) (req:Finset (ℕ × ℕ))
   intro p N
   obtain ⟨a₀,b₀,ha,hb',pair⟩:=price_measured_four_rectangle n (J+2) (J+2) req
     c₁ c₂ C B gain full h₁ h₂ hc hb hg hf
-  obtain ⟨move,nm,motion⟩:=price_measured_movement n (J+2) a₀ b₀ R K W ha hb' hr hk hw
+  obtain ⟨move,nm,motion⟩:=measured_strict_movement n J a₀ b₀ R K W ha hb' hr hk hw
   refine ⟨a₀,b₀,move,ha,hb',nm,?_⟩
   intro V _ _ g r s A B' a b β mass d ε L loss coeff hβ hm hd ep hL cap hl gap hco hB
     weighted total G₀ rate re im first second third M₀
   obtain ⟨AB,aa,bb,image⟩:=pair g r s A B' a b mass d ε L loss coeff hm d.property hd ep
     hL cap hl gap hco hB weighted first second third
-  have mono {X:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (f:SchwartzMap (CriticalEmbedding.E n) X) :=
-    packet_price_mono (Nat.zero_le (J+2)) (le_refl (J+2)) f
-  have smaller (f:SchwartzMap (CriticalEmbedding.E n) ℂ) := packet_price_mono (le_refl (J+2)) (Nat.le_succ (J+1)) f
-  exact ⟨(add_le_add (smaller A) (smaller B')).trans AB,aa,bb,motion d β A B' a b M₀
-    (by unfold M₀; positivity) hβ ((add_le_add (mono A) (mono B')).trans AB)
-    ((mono a).trans aa) ((mono b).trans bb),image⟩
+  have eh:0≤1+ε⁻¹:=add_nonneg zero_le_one (inv_nonneg.mpr ep.le)
+  have motionPrice:=motion d β A B' a b M₀ (mul_nonneg hm eh) hβ AB aa bb
+  exact ⟨motionPrice.1,aa,bb,motionPrice.2,image⟩
 
 #print axioms price_measured_movement
 #print axioms price_offset_and_movement
@@ -167,7 +189,9 @@ theorem preclosedStressPrice_le_unit (N:ℕ) (j:S ≃ₗ[ℝ] SymmetricSquare (C
   intro i _
   rw [add_mul,Finset.sum_mul]
   exact add_le_add (first _ _ _ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _))
-    (Finset.sum_le_sum (fun _ _ ↦ second _ _ _ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)))
+    (Finset.sum_le_sum (fun l _ ↦ second _ _ _ (norm_nonneg _)
+      (norm_nonneg (ContinuousLinearMap.apply ℝ ℝ ((EuclideanSpace.basisFun (Fin n) ℝ) l) :
+        StrongDual ℝ (CriticalEmbedding.E n) →L[ℝ] ℝ)) (norm_nonneg _)))
 
 /-- At a genuinely observed point the same price is usable both for real
 motion and for the conjugate mode.  The sole inverse scale left here is
