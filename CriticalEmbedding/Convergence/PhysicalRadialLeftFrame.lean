@@ -41,12 +41,13 @@ private theorem simultaneous_left_coordinates
     (ContinuousLinearMap.proj i).comp extract.toContinuousLinearMap
   let extend (v : Fin 2 → ℝ) : StrongDual ℝ K := ∑ i, v i • dual i
   have exactPair (v : Fin 2 → ℝ) (i : Fin 2) : extend v (q i) = v i := by
-    simp [extend,dual,ContinuousLinearMap.sum_apply,recover,Pi.single_apply]
+    fin_cases i <;> simp [extend,dual,ContinuousLinearMap.sum_apply,recover,Pi.single_apply]
   have onto : Function.Surjective atPair := fun v ↦ ⟨extend v,funext (exactPair v)⟩
   have included : symbol.range ≤ atPair.ker := by
     rintro _ ⟨v,rfl⟩
     exact LinearMap.mem_ker.mpr (funext fun i ↦ miss v i)
-  have dim : finrank ℝ atPair.range = 2 := by simp [LinearMap.range_eq_top.mpr onto]
+  have dim : finrank ℝ atPair.range = 2 := by
+    rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_pi,Fintype.card_fin]
   have dualDim : finrank ℝ K = finrank ℝ (StrongDual ℝ K) :=
     (InnerProductSpace.toDual ℝ K).toContinuousLinearEquiv.toLinearEquiv.finrank_eq
   have eq : symbol.range = atPair.ker := by
@@ -75,6 +76,66 @@ variable {S V W : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [Finit
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   {ι₀ : Type*} [Fintype ι₀] [DecidableEq ι₀]
 
+private theorem measured_row_separates
+    (H : Matrix ι₀ ι₀ ℂ) (U T : Matrix ι₀ (Fin 2) ℂ)
+    (sym : H.transpose = H) (prod : H * U = T) (gram : (phaseRowGram U T).PosDef)
+    (x : Fin 2 → ι₀ → Fin 2 → ℝ)
+    (read : ∀ k i, U k i = Complex.mk (x 0 k i) (x 1 k i))
+    (a : Fin 2 → ℝ) (hz : ∀ u k, ∑ i, a i * x u k i = 0) : ∀ i, a i = 0 := by
+  let v : Fin 2 → ℂ := fun i ↦ (a i : ℂ)
+  have xv : U *ᵥ v = 0 := by
+    funext k
+    apply Complex.ext
+    · simpa [Matrix.mulVec,dotProduct,v,read,Complex.re_sum,mul_comm] using hz 0 k
+    · simpa [Matrix.mulVec,dotProduct,v,read,Complex.im_sum,mul_comm] using hz 1 k
+  have cancel : (phaseRowGram U T) *ᵥ v = 0 := by
+    rw [phaseRowGram_eq_weighted H U T sym prod,←Matrix.mulVec_mulVec,xv,Matrix.mulVec_zero]
+  have eq : v = 0 := gram.mulVec_injective (cancel.trans (Matrix.mulVec_zero _).symm)
+  exact fun i ↦ Complex.ofReal_eq_zero.mp (congrFun eq i)
+
+private theorem measured_kernel_unique
+    {K P : Type*} [NormedAddCommGroup K] [InnerProductSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    (symbol : P →ₗ[ℝ] StrongDual ℝ K) (q : Fin 2 → K)
+    (miss : ∀ v i, symbol v (q i) = 0)
+    (square : finrank ℝ P = finrank ℝ K) (corank : finrank ℝ symbol.ker = 2)
+    (x : Fin 2 → ι₀ → StrongDual ℝ K)
+    (sep : ∀ a : Fin 2 → ℝ, (∀ u k, ∑ i, a i * x u k (q i) = 0) → ∀ i, a i = 0)
+    (b : Fin 2 → K) (vanish : ∀ v i, symbol v (b i) = 0)
+    (same : ∀ u k i, x u k (b i) = x u k (q i)) : b = q := by
+  have independent : LinearIndependent ℝ q := by
+    apply Fintype.linearIndependent_iff.mpr
+    intro a rel
+    exact sep a fun u k ↦ by
+      simpa only [map_sum,map_smul,smul_eq_mul,map_zero] using congrArg (x u k) rel
+  funext i
+  let d := b i - q i
+  have kill (v : P) : symbol v d = 0 := by rw [show d = b i-q i from rfl,map_sub,vanish,miss,sub_zero]
+  obtain ⟨a,coords⟩ := simultaneous_left_coordinates symbol q independent miss square corank d kill
+  have zero : ∀ i, a i = 0 := by
+    apply sep a
+    intro u k
+    rw [←coords (x u k),show d = b i-q i from rfl,map_sub,same,sub_self]
+  have dd := coords (InnerProductSpace.toDual ℝ K d)
+  apply sub_eq_zero.mp
+  apply (inner_self_eq_zero (𝕜:=ℝ)).mp
+  change (InnerProductSpace.toDual ℝ K d) d = 0
+  rw [dd]
+  simp only [zero,zero_mul,Finset.sum_const_zero]
+
+private theorem measured_table_read
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (basis : Basis ι₀ ℝ V) (row : S →L[ℝ] W) (jet : V →L[ℝ] S →L[ℝ] W)
+    (ξ : StrongDual ℝ V) (right : Fin 2 → StrongDual ℝ V)
+    (f : Fin 2 → S) (k : ι₀) (i : Fin 2) :
+    let x := fun u ↦ (basis.coord k).comp (contractionKernelCovectorOperator j.toLinearMap (right u)).toLinearMap
+    (nativePhysicalPair j met basis row jet ξ right f).1 k i =
+      Complex.mk (x 0 (f i)) (x 1 (f i)) := by
+  intro x
+  simp only [nativePhysicalPair,openedRightTable,physicalRightColumns,
+    Fintype.linearCombination_apply_single,one_smul,fullShapeJetTable,fullShapeJetTableFor]
+  rfl
+
 /-- Equality of the first complex table suffices.  We do not infer equality
 of arbitrary stresses outside the two-dimensional ordinary annihilator. -/
 theorem measured_left_unique
@@ -89,65 +150,26 @@ theorem measured_left_unique
     (same : (nativePhysicalPair j met basis row jet ξ right candidate).1 =
       (nativePhysicalPair j met basis row jet ξ right left).1) :
     candidate = left := by
-  let col := nativePhysicalPair j met basis row jet ξ right left
-  let x (u : Fin 2) (k : ι₀) : S →ₗ[ℝ] ℝ :=
-    (basis.coord k).comp (contractionKernelCovectorOperator j.toLinearMap (right u)).toLinearMap
-  have read (f : Fin 2 → S) (k : ι₀) (i : Fin 2) :
-      (nativePhysicalPair j met basis row jet ξ right f).1 k i =
-        Complex.mk (x 0 k (f i)) (x 1 k (f i)) := by
-    simp only [nativePhysicalPair,openedRightTable,physicalRightColumns,
-      Fintype.linearCombination_apply_single,one_smul,fullShapeJetTable,fullShapeJetTableFor]
-    rfl
-  have sep (a : Fin 2 → ℝ) (hz : ∀ u k, ∑ i, a i * x u k (left i) = 0) :
-      ∀ i, a i = 0 := by
-    let v : Fin 2 → ℂ := fun i ↦ (a i : ℂ)
-    have xv : col.1 *ᵥ v = 0 := by
-      funext k
-      apply Complex.ext
-      · simpa [Matrix.mulVec,dotProduct,v,col,read,Complex.re_sum,mul_comm] using hz 0 k
-      · simpa [Matrix.mulVec,dotProduct,v,col,read,Complex.im_sum,mul_comm] using hz 1 k
-    have gram : (phaseRowGram col.1 col.2).PosDef := physical.2.2.2.2.2.2.1
-    have cancel : (phaseRowGram col.1 col.2) *ᵥ v = 0 := by
-      rw [phaseRowGram_eq_weighted H col.1 col.2 physical.2.2.1 physical.2.2.2.1,
-        ←Matrix.mulVec_mulVec,xv,Matrix.mulVec_zero]
-    have eq : v = 0 := gram.mulVec_injective (cancel.trans (Matrix.mulVec_zero _).symm)
-    exact fun i ↦ Complex.ofReal_eq_zero.mp (congrFun eq i)
   let q : Fin 2 → row.ker := fun i ↦ ⟨left i,(physical.2.1 i).1⟩
-  have independent : LinearIndependent ℝ left := by
-    apply Fintype.linearIndependent_iff.mpr
-    intro a rel
-    exact sep a fun u k ↦ by
-      simpa only [map_sum,map_smul,smul_eq_mul,map_zero] using congrArg (x u k) rel
-  have ind : LinearIndependent ℝ q := LinearIndependent.of_comp row.ker.subtype independent
-  let symbol := mixedStressPencil j row ξ
-  have vanish (β : StrongDual ℝ V) (i : Fin 2) : symbol β (q i) = 0 := (physical.2.1 i).2 β
-  funext i
-  let d : row.ker := (⟨candidate i,(miss i).1⟩ : row.ker) - q i
-  have kill (β : StrongDual ℝ V) : symbol β d = 0 := by
-    change symbol β ((⟨candidate i,(miss i).1⟩ : row.ker) - q i) = 0
-    rw [map_sub,vanish,sub_zero]
-    exact (miss i).2 β
-  obtain ⟨a,coords⟩ := simultaneous_left_coordinates symbol q ind vanish square corank d kill
-  have zero : ∀ i, a i = 0 := by
-    apply sep a
-    intro u k
-    let f : StrongDual ℝ row.ker := ((x u k).comp row.ker.subtype).toContinuousLinearMap
-    have e := congrFun (congrFun same k) i
-    rw [read,read] at e
-    change (∑ t, a t * f (q t)) = 0
-    rw [←coords]
-    change x u k (candidate i - left i) = 0
-    rw [map_sub]
+  let b : Fin 2 → row.ker := fun i ↦ ⟨candidate i,(miss i).1⟩
+  let x : Fin 2 → ι₀ → StrongDual ℝ row.ker := fun u k ↦
+    (((basis.coord k).comp (contractionKernelCovectorOperator j.toLinearMap (right u)).toLinearMap).comp
+      row.ker.subtype).toContinuousLinearMap
+  let col := nativePhysicalPair j met basis row jet ξ right left
+  have read (k : ι₀) (i : Fin 2) : col.1 k i = Complex.mk (x 0 k (q i)) (x 1 k (q i)) :=
+    measured_table_read j met basis row jet ξ right left k i
+  have sep := measured_row_separates H col.1 col.2 physical.2.2.1 physical.2.2.2.1
+    physical.2.2.2.2.2.2.1 (fun u k i ↦ x u k (q i)) read
+  have compare (u : Fin 2) (k : ι₀) (i : Fin 2) : x u k (b i) = x u k (q i) := by
+    have e : Complex.mk (x 0 k (b i)) (x 1 k (b i)) = Complex.mk (x 0 k (q i)) (x 1 k (q i)) :=
+      (measured_table_read j met basis row jet ξ right candidate k i).symm.trans
+        ((congrArg (fun m : Matrix ι₀ (Fin 2) ℂ ↦ m k i) same).trans (read k i))
     fin_cases u
-    · exact sub_eq_zero.mpr (congrArg Complex.re e)
-    · exact sub_eq_zero.mpr (congrArg Complex.im e)
-  have dd := coords (InnerProductSpace.toDual ℝ row.ker d)
-  have dz : d = 0 := by
-    apply (inner_self_eq_zero (𝕜:=ℝ)).mp
-    change (InnerProductSpace.toDual ℝ row.ker d) d = 0
-    rw [dd]
-    simp only [zero,zero_mul,Finset.sum_const_zero]
-  exact sub_eq_zero.mp (show candidate i - left i = 0 from congrArg Subtype.val dz)
+    · exact congrArg Complex.re e
+    · exact congrArg Complex.im e
+  have eq := measured_kernel_unique (mixedStressPencil j row ξ) q
+    (fun v i ↦ (physical.2.1 i).2 v) square corank x sep b (fun v i ↦ (miss i).2 v) compare
+  exact funext fun i ↦ congrArg (fun z : row.ker ↦ z.val) (congrFun eq i)
 #print axioms measured_left_unique
 
 /-- Apply the uniqueness to radial scaling.  Even when the angular menu
