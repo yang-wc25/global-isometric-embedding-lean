@@ -439,7 +439,7 @@ theorem secondary_grid_motion
   have total x : ∑ a,occ a x ≤
       (((Fintype.card «ι»*2^n:ℕ):ℝ)*C)*L.amplitude^(-f)*
         ((v:ℝ)/Real.sqrt (L.amplitude^L.exponent))*G := by
-    have whole := (mul_nonneg (mul_nonneg kn (Real.rpow_nonneg hp (-τ))) gp.le).trans full
+    have whole := (mul_nonneg (mul_nonneg kn (Real.rpow_nonneg hp.le (-τ))) gp.le).trans full
     exact (received_zero_occupied L o b box enough slot rank R (fun a ↦ fee a*g)
       whole (fun a ↦ (mul_le_mul_of_nonneg_right (localFee a) gp.le).trans full) x).trans_eq (by ring)
   refine ⟨finiteNormalMean Finset.univ means,?_,?_,
