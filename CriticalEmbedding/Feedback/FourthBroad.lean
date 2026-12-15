@@ -12,7 +12,8 @@ namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Correction.Phase1 Convergence Convergence.Smoothing
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1700000
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 160000
 
 namespace FourthBroad
 section FiniteFrame
@@ -263,6 +264,20 @@ theorem response_prices (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 end Sheet
 
+
+/-- Keep the evaluation over the generic fibre until both jet estimates
+have been combined, so Lean need not unfold a triple operator norm. -/
+private theorem evaluate_sheet {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {n J : ℕ} {v : {r:ℝ // 0<r}} {U Z : Set (E n)} {A B : ℝ}
+    {R : E n → V →L[ℝ] ℝ} {H : E n → V} {D₀ : E n → ℝ}
+    (op : IsOpen U) (inside : Z ⊆ U) (paid : ForcingJet J v U Z R A)
+    (cost : ForcingJet J v U Z H B)
+    (same : ∀ z ∈ U, D₀ z = R z (H z)) :
+    ForcingJet J v U Z D₀ (2^J*A*B) := by
+  have useR := ForcingJet.bilinear op inside
+    (ContinuousLinearMap.id ℝ (V →L[ℝ] ℝ)) ContinuousLinearMap.norm_id_le paid cost
+  exact ForcingJet.congr op inside useR (fun z hz ↦ same z hz)
+
 open MeasureTheory
 open scoped Classical
 section NamedGeometry
@@ -323,7 +338,7 @@ theorem selected_interval {G : SpatialGaussianFamily A L}
     change (if (0:ℕ) = 0 then C else 0) * ((E₀.guard z.1)^2*w) + (E₀.mask z.1)^2*u = _
     have h₁ : E₀.guard z.1 = 1 := (one l z).1
     have h₂ : E₀.mask z.1 = 1 := (one l z).2
-    simp only [if_pos rfl,h₁,h₂,one_pow,one_mul]
+    simp only [ite_true,h₁,h₂,one_pow,one_mul]
   rw [id]
   exact ⟨by linarith only [low,(abs_le.mp paid).1],
     add_le_add (mul_le_mul_of_nonneg_left amp.2 cp) (abs_le.mp paid).2⟩
@@ -356,7 +371,7 @@ theorem selected_scaled {G : SpatialGaussianFamily A L}
       b * (A z).selected 0 C H₀ (G.labels z l).1 (G.labels z l).2 := by
     have exactH : H = b • H₀ := (smul_inv_smul₀ bp.ne' H).symm
     rw [(g l).selected_same,(g l).selected_same,exactH,map_smul]
-    simp only [if_pos rfl,smul_eq_mul]
+    simp only [ite_true,smul_eq_mul]
     ring
   rw [eq]
   exact ⟨by simpa only [mul_one] using mul_le_mul_of_nonneg_left prev.1 bp.le,
@@ -379,10 +394,13 @@ theorem ledger_response {G : SpatialGaussianFamily A L} {l : L}
       ((matrixExponentialHessian (fun t ↦ g.columns z (e t)) 0).inverse (g.read z H)) =
       inner ℝ (g.columns z (e j))
       ((matrixExponentialHessian (g.columns z) 0).inverse (g.read z H)) at eq
-  rw [same] at eq
   change p.2.2.1^2 * inner ℝ (columns p j)
     ((matrixExponentialHessian (columns p) 0).inverse (p.2.1 H)) = _
-  rw [mask,read,funext col,same,eq] <;> rfl
+  rw [mask,read,funext col]
+  refine (congrArg (fun t : ℝ ↦ g.mask z ^ 2 * t) eq).trans ?_
+  change g.mask z ^ 2 * inner ℝ (g.columns z (e j))
+    ((matrixExponentialHessian (g.columns z) 0).inverse (g.read z H)) = _
+  rw [same] <;> rfl
 
 /-- The actual selected histories can be different everywhere.
 Use precisely the same pre-bought broad intensity on both.
@@ -409,9 +427,7 @@ theorem same_sheet_difference {G : SpatialGaussianFamily A L} {l : L}
   intro D₀
   have p := (response_prices Cov g.dim N J K ν slow hp hs).choose_spec.2
     q cap j n «D».domain Z «D».openDomain inside v raw smooth bodyPrice jets
-  have result := ForcingJet.bilinear «D».openDomain inside
-    (ContinuousLinearMap.id ℝ (Cov →L[ℝ] ℝ)) ContinuousLinearMap.norm_id_le p cost
-  apply result.congr «D».openDomain inside
+  refine evaluate_sheet «D».openDomain inside p cost ?_
   intro z hz
   change g.extendedSelected a C H₁ z - g.extendedSelected a C H₂ z =
     reader j (raw z) (H₁ z - H₂ z)
@@ -421,6 +437,40 @@ theorem same_sheet_difference {G : SpatialGaussianFamily A L} {l : L}
     one_smul,map_sub] <;> ring
 
 end NamedGeometry
+/-- Pay the density where the actual chart mask lives. No smoothness
+of the density is needed off the open sheet; at points in the
+support boundary the *inside* smooth germ is used. -/
+theorem gated_price {n J : ℕ} {v : {r:ℝ // 0<r}} {U : Set (E n)}
+    (op : IsOpen U) (α f : E n → ℝ) (H B : ℝ)
+    (enclosed : tsupport α ⊆ U)
+    (ap : ForcingJet J v univ univ α H)
+    (fp : ForcingJet J v U (tsupport α) f B) :
+    ForcingJet J v univ univ (fun x ↦ α x ^ 2 * f x) (2^J*(2^J*H*H)*B) := by
+  have aj : ForcingJet J v U (tsupport α) α H :=
+    ⟨ap.smooth.mono (subset_univ _),ap.budget.1.mono (subset_univ _),
+      ap.budget.2.1,fun k hk z _ ↦ ap.budget.2.2 k hk z (mem_univ z)⟩
+  have cut : ForcingJet J v U (tsupport α) (fun x ↦ α x ^ 2 * f x) (2^J*(2^J*H*H)*B) := by
+    simpa only [pow_two,smul_eq_mul] using
+      ForcingJet.product op enclosed (ForcingJet.product op enclosed aj aj) fp
+  have off (z : E n) (hz : z ∉ tsupport α) :
+      (fun x ↦ α x ^ 2 * f x) =ᶠ[𝓝 z] (0 : E n → ℝ) := by
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hz] with x hx
+    change α x = 0 at hx
+    simp [hx]
+  have smooth : ContDiffOn ℝ ∞ (fun x ↦ α x ^ 2 * f x) univ := by
+    intro z _
+    by_cases hz : z ∈ tsupport α
+    · exact (cut.smooth.contDiffAt (op.mem_nhds (enclosed hz))).contDiffWithinAt
+    · have zero : ContDiffAt ℝ ∞ (0 : E n → ℝ) z := contDiffAt_const
+      exact (zero.congr_of_eventuallyEq (off z hz)).contDiffWithinAt
+  refine ⟨smooth,smooth.of_le (by simp),cut.budget.2.1,?_⟩
+  intro k hk z _
+  by_cases hz : z ∈ tsupport α
+  · exact cut.budget.2.2 k hk z hz
+  · rw [((off z hz).iteratedFDeriv ℝ k).eq_of_nhds]
+    exact ((ForcingJet.zero (N:=J) (ell:=v) (V:=ℝ) (U:=univ) (Z:=univ)).budget.2.2 k hk z
+      (mem_univ z)).trans cut.budget.2.1
+
 end FourthBroad
 end CriticalEmbedding.Endpoint
 
