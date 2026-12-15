@@ -8,7 +8,9 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.PrimaryGaussianTransp
 open MvPolynomial CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation
 open GlobalEmbedding.Offline GlobalEmbedding.Paper
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxSize 1800
+set_option synthInstance.maxHeartbeats 220000
 set_option backward.isDefEq.respectTransparency false
 variable {n : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "V" => CriticalEmbedding.E n
@@ -55,13 +57,14 @@ def restore {s q : ℕ} (a : Samples n κ s q) (j : ℕ) : Matrix κ Idx Poly :=
 theorem restore_buy {s q : ℕ} (f : V → Matrix κ Idx ℂ) (z : V) (b : ℝ)
     (j : ℕ) (hj : j<s) :
     restore (buy s q f z b) j = (b:ℂ)^(j+1) • matrixTaylor 1 f z (j+q) := by
-  ext i l : 2
+  apply Matrix.ext
+  intro i l
   rw [restore,dif_pos hj,Matrix.smul_apply,smul_eq_C_mul]
   unfold matrixTaylor entryTaylor
-  let v := C ((b:ℂ)^(j+1)) : Poly
-  let t := fun w : Fin (j+q) → Idx =>
+  let v : Poly := C ((b:ℂ)^(j+1))
+  let t : (Fin (j+q) → Idx) → Poly := fun w =>
     C (iteratedFDeriv ℝ (j+q) (fun y => f y i l) z (fun k => en (w k))) * ∏ k, X (w k)
-  change _ * (_ * ∑ w, C (buy s q f z b ⟨j,hj⟩ i l w) * ∏ k, X (w k)) =
+  change _ * (_ * ∑ w : Fin (j+q) → Idx, C (buy s q f z b ⟨j,hj⟩ i l w) * ∏ k, X (w k)) =
     v * (_ * (_ * ∑ w, t w))
   have eq (w : Fin (j+q) → Idx) :
       C (buy s q f z b ⟨j,hj⟩ i l w) * ∏ k, X (w k) = v * t w := by
@@ -229,8 +232,9 @@ theorem table_price (K : Set Z) (ck : IsCompact K)
   refine ⟨M,mn,?_⟩
   intro p hp T z Y d b hb seg principal tangent matrix vs graded y f hf i
   let q : E := (p,pay s T z b,b)
-  have hq : q ∈ W := ⟨hp,by simpa only [mem_closedBall,dist_zero_right]
-    using pay_norm T z Y d b C₀ hb.1 cp seg,hb⟩
+  have hq : q ∈ W := by
+    refine ⟨hp,?_,hb⟩
+    simpa only [mem_closedBall,dist_zero_right] using pay_norm T z Y d b C₀ hb.1 cp seg
   have degree := normalizeHistory_member_degree (b:ℂ) vs s
     (transportCoefficients_length ..) graded f hf
   have same : fs.map (fun g => g q) = normalizeHistory (b:ℂ) vs := by
@@ -320,7 +324,7 @@ theorem chart_history_price
       material.Segment J s 1 (W z) obs d b C₀ ∧
       PrimaryColumnJets J 1 (whitenedHessian (T.hessian p)) obs b vs
         (A₁*(1+‖obs‖)^(3*s+1)) := by
-  obtain ⟨C₀,cp,segment⟩ := freshRadial_transport_of_derivative (M:=M) (k:=k) (κ:=κ)
+  obtain ⟨C₀,cp,segment⟩ := freshRadial_transport_of_derivative (n:=n) (S:=S) (M:=M) (k:=k) (κ:=κ)
     j freq mat cf cm back P A₀ L₁ ρ pn an rp J s
   obtain ⟨A₁,ap,price⟩ := table_price K ck s J C₀ cp H A V₀ R L B U hH hA hV hR hL hB hU pos reserve
   refine ⟨C₀,cp,A₁,ap,?_⟩
