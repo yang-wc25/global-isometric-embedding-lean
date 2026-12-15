@@ -282,16 +282,17 @@ section Selected
 private local instance fourthFinMetric (N : ℕ) : MetricSpace (Fin N) :=
   (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
     (by ext s; simp [isOpen_discrete])
-variable (site : Site) (G : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
-  (other : Key → M → ℝ) (wOther : Key → ℝ)
-local notation "L₀" => site.withMaterialPhases (fixedGaussianMaterial_phases site G R other)
-  (fixedGaussianMaterial_waves site G R wOther)
-local notation "w₀" => (fun i : Fin N ↦ ((G (R.node i)).width : ℝ)^2)
-local notation "G₀" => ((FixedGaussianMaterial.family G).select R.node)
-
 /-- The actual primary of the fixed moment history after phase registration. -/
-theorem selected_fourth_velocity {m l : ℕ} {K fee : ℝ}
-    (cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id G₀ w₀ L₀ m l K fee)
+theorem selected_fourth_velocity
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (G : Θ → FixedGaussianMaterial site)
+    (R : PositiveMomentRule μ φ N)
+    (other : Key → M → ℝ) (wOther : Key → ℝ)
+    {m l : ℕ} {K fee : ℝ}
+    (cost : SampledPrimaryCosts (n:=n) (fixedLabelCells N) R.indexMass id
+      ((FixedGaussianMaterial.family (n:=n) (site:=site) G).select R.node)
+      (fun i : Fin N ↦ ((G (R.node i)).width:ℝ)^2)
+      (site.withMaterialPhases (fixedGaussianMaterial_phases site G R other)
+        (fixedGaussianMaterial_waves site G R wOther)) m l K fee)
     (q cut shape : ℝ≥0)
     (waveband : ∀ i, let B := G (R.node i)
       site.δ ≤ (B.width:ℝ)^2 ∧ (B.width:ℝ) ≤ 1 ∧ ‖B.frequency‖ ≤ q)
@@ -301,17 +302,23 @@ theorem selected_fourth_velocity {m l : ℕ} {K fee : ℝ}
       ForcingJet (m+4) oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) shape ∧
       ForcingJet (m+4) oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape)
     {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    {k : ℕ} (o : «ι») (T : NormalMeanChart S k (L₀).G ((L₀).chart o) (L₀).slope)
-    (see : T.support ⊆ (L₀).obs o) :
-    let A := (cost.components (fixedLabelCells N) R.indexMass id G₀ w₀).selected.weight
+    {k : ℕ} (o : «ι») :
+    let current := site.withMaterialPhases (fixedGaussianMaterial_phases site G R other)
+      (fixedGaussianMaterial_waves site G R wOther)
+    ∀ T : NormalMeanChart S k current.G (current.chart o) current.slope,
+    T.support ⊆ current.obs o →
+    let A := (cost.components (fixedLabelCells N) R.indexMass id
+      ((FixedGaussianMaterial.family (n:=n) (site:=site) G).select R.node)
+      (fun i : Fin N ↦ ((G (R.node i)).width:ℝ)^2)).selected.weight
     let rate := affineFee (m+3) q ((2:ℝ≥0)^(m+4)*cut*shape)
-    ForcingJet (m+3) (observedWidth L₀) T.domain T.support
-      (fderiv ℝ (A.field ∘ (((L₀).chart o).symm : X → M)))
-      (Real.sqrt (N:ℝ)*((normalMeanChartPrice L₀ (m+3):ℝ)*rate)) := by
+    ForcingJet (m+3) (observedWidth current) T.domain T.support
+      (fderiv ℝ (A.field ∘ ((current.chart o).symm : X → M)))
+      (Real.sqrt (N:ℝ)*((normalMeanChartPrice current (m+3):ℝ)*rate)) := by
+  intro current T see
   have one (P : GlobalSamplingPrimary Θ n M) : P.reweight (fun _ ↦ 1) = P := by
     cases P
     simp [GlobalSamplingPrimary.reweight,Real.sqrt_one,one_smul]
-  have raw := affine_primary_velocity site G R w₀ (fun _ ↦ 1) 1 q cut shape (m+3)
+  have raw := affine_primary_velocity site G R (fun i : Fin N ↦ ((G (R.node i)).width:ℝ)^2) (fun _ ↦ 1) 1 q cut shape (m+3)
     (fun _ ↦ by simp) waveband profile o T.domain T.support T.openDomain T.inside see
   simp only [one,NNReal.coe_one,one_mul] at raw
   exact raw
