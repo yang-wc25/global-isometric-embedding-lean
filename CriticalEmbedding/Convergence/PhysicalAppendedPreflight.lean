@@ -191,7 +191,7 @@ theorem preflight_registered_draw {S : Type*}
     exact fst _ (visible₁ i hi)
   have size : (∑ a ∈ m.support, |(m a:ℝ)|) ≤ 4 :=
     (selectedReturnWordSet_spec selected).2.2.1.trans (by exact_mod_cast order)
-  have drift := compressed_frequency_drift slots m trueWave addr pin wave same fp realClock size
+  have drift := compressed_frequency_drift (n := n) slots m trueWave addr pin wave same fp realClock size
   refine ⟨hQ.2.2 r hr,?_,?_⟩
   · exact (drift (ref ∘ addr) ref 0 le_rfl (fun a _ => by simp)).1
   · intro actual err nonneg nearby
