@@ -1,0 +1,67 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49547940720",
+  "timestamp_utc": "2026-12-15T13:18:10Z",
+  "commit_sha": "a11fa6b6576da9e7bdf6f1e15a5201ec9fde10e6",
+  "worker_session": "gh-actions-49547940720",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 20,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalAppendedExitPrices"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.MixedPhysicalSite.fourthExit",
+    "CriticalEmbedding.Convergence.QuarticWeightPrices.atNarrowerWidth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_exit_width",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_exit_receiver",
+    "CriticalEmbedding.Convergence.QuarticWeightSlot.appendModes",
+    "CriticalEmbedding.Convergence.QuarticWeightPrices.appendModes",
+    "CriticalEmbedding.Convergence.QuarticWeightPrices.primaryToSecond",
+    "CriticalEmbedding.Convergence.fourth_third_forcing",
+    "CriticalEmbedding.Convergence.quarticPacketPrices_of_splitStages",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_exit_packet"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalAppendedExitPrices.lean": {
+      "bytes": 23429,
+      "git_blob_sha": "90e364d3dd37ff3c779fb818fe9fb833827966dc"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 181.27,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalAppendedExitPrices",
+      "exit_code": 1,
+      "duration_sec": 179.15,
+      "output_bytes": 2254900
+    }
+  ]
+}
