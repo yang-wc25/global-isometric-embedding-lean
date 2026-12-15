@@ -55,7 +55,7 @@ def firstComplement (j:S≃ₗ[ℝ]SymmetricSquare X) (G:X→Y)
 
 def complementCutCost (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) (A C:ℝ) :=
   let t:=(2:ℝ)^N
-  ‖Complex.ofRealCLM‖*(t*(t*(‖chargeTensor j‖*C))*A)
+  ‖Complex.ofRealCLM‖*(t*(t*(chargeTensorFee j*C))*A)
 
 def complementStressCost (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) (A C cG G₀:ℝ) :=
   let t:=(2:ℝ)^N
@@ -149,7 +149,7 @@ theorem paid_complement {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
   let raw:=complementStressCost j N A C cG G₀
   let extra:=complementCutCost j N A C
   have pos:0≤amount:=mul_nonneg (by positivity) (apply_nonneg _ _)
-  have tensorNN:0≤‖chargeTensor j‖:=(chargeTensor j).opNorm_nonneg
+  have tensorNN:0≤chargeTensorFee j:=chargeTensorFee_nonneg j
   have nonneg:0≤extra:=by dsimp only [extra,complementCutCost];positivity
   have cap:raw*‖u‖*amount ≤ |raw|*‖u‖*amount :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) (norm_nonneg _)) pos
