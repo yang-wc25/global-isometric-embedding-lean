@@ -58,6 +58,8 @@ private theorem gram_pairs {A : QuarticWeight n M} {pa : WeightCarrierTable A}
         (realVelocityCoefficients pa e z u i) (realVelocityCoefficients pa e z v l) := by
   simp [physicalGramCoefficients, trigGramCoefficients, Fintype.sum_sum_type,
     jointVelocityLabels, jointLeftVelocity, jointRightVelocity, sourcePair]
+  have pairZero : ((0,0) : (Row →₀ ℝ) × (Row →₀ ℝ)) = 0 := rfl
+  simp only [pairZero,zero_add,add_zero]
 
 set_option maxHeartbeats 1200000 in
 private theorem gram_split {A : QuarticWeight n M} {pa : WeightCarrierTable A}
@@ -93,7 +95,7 @@ private theorem gram_split {A : QuarticWeight n M} {pa : WeightCarrierTable A}
       simp [foldAt,sourcePair,foldedIntegerSource] <;> ring
     · simp [foldAt,sourcePair,foldedIntegerSource,Finsupp.single_apply,hk,Ne.symm hk]
   rw [gram_pairs]
-  simp only [map_sum,Fintype.sum_option,LiftedWeightCarriers.slotLabel,first,second,
+  simp only [map_add,map_sum,Fintype.sum_option,LiftedWeightCarriers.slotLabel,first,second,
     center,zero,Finset.sum_const_zero,zero_add,add_zero]
 
 theorem displaced_forcing {L : Site} (U : Weight) (B C : QuarticWeight n M) (x y : ℝ)
@@ -152,8 +154,11 @@ def smoothPart (A : QuarticWeight n M) : QuarticWeight n M :=
   QuarticWeight.fromComponents (fun _ : Fin 0 ↦ 0) ⟨A.mean,A.meanSmooth⟩ (fun a ↦ Fin.elim0 a)
 
 private theorem smoothPart_field (A : QuarticWeight n M) : (smoothPart A).field = A.mean := by
-  change A.mean + ∑ a : Fin 0, (smoothPart A).realField a = A.mean
-  rw [Finset.univ_eq_empty,Finset.sum_empty,add_zero]
+  have emp : (Finset.univ : Finset (Fin (smoothPart A).count)) = ∅ := by
+    change (Finset.univ : Finset (Fin 0)) = ∅
+    exact Finset.univ_eq_empty
+  change A.mean + ∑ a : Fin (smoothPart A).count, (smoothPart A).realField a = A.mean
+  rw [emp,Finset.sum_empty,add_zero]
 
 /-- Project before taking absolute values. Even if B,C have arbitrarily
 many resonant slots, no C-square or B–C product remains in the signed
@@ -264,16 +269,17 @@ variable {q : ℕ} {J S F Cut : Type*} [DecidableEq Cut] [Fintype J] [DecidableE
   [NormedAddCommGroup F] [NormedSpace ℝ F] [T2Space M]
   (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
   (basis : Module.Basis J ℝ F)
-  {L : Site} {U : Weight} {cover : MixedPrimaryCover L U}
-  {R : MixedInverseRates} {rate : MixedStageRates} {m d : ℕ}
-  (s₀ : MixedStageInput (Cut:=Cut) (q:=q) j dual basis L R rate m d U U U 0 cover)
-  (outside : ∀ a, (s₀.words a).label ≠ 0 ∧
-    ∀ l, (s₀.words a).label ≠ U.label l ∧ (s₀.words a).label ≠ -U.label l)
 
-include outside in
+
 /-- Both Jacobian orderings of every inherited principal remain
 correct, in every observer, on the full charged domain. -/
-theorem displaced_reads (B C : QuarticWeight n M) (x y : ℝ) (b : idx) (a : Fin s₀.count) :
+theorem displaced_reads
+    {L : MixedPhysicalSite κ idx n M} {U : MixedPhysicalWeight κ n M} {cover : MixedPrimaryCover L U}
+    {R : MixedInverseRates} {rate : MixedStageRates} {m d : ℕ}
+    (s₀ : MixedStageInput (Cut:=Cut) (q:=q) j dual basis L R rate m d U U U 0 cover)
+    (outside : ∀ a, (s₀.words a).label ≠ 0 ∧
+      ∀ l, (s₀.words a).label ≠ U.label l ∧ (s₀.words a).label ≠ -U.label l)
+    (B C : QuarticWeight n M) (x y : ℝ) (b : idx) (a : Fin s₀.count) :
     let V := displaced U B C x y
     (s₀.words a).reads j (L.chart (s₀.words a).source) (L.chart b) (s₀.mask a)
       (L.forcing V V V 0 b) := by
@@ -281,21 +287,25 @@ theorem displaced_reads (B C : QuarticWeight n M) (x y : ℝ) (b : idx) (a : Fin
   have same (s t p : X) :
       foldedIntegerSource (L.forcing V V V 0 b s t p) (s₀.words a).label =
       foldedIntegerSource (L.forcing U U U 0 b s t p) (s₀.words a).label := by
-    have step := displaced_forcing (L:=L) U B C x y b p s t _ (outside a).2
-    rw [if_neg (outside a).1,add_zero] at step
-    exact step
+    simpa only [if_neg (outside a).1,add_zero] using
+      displaced_forcing (L:=L) U B C x y b p s t _ (outside a).2
   dsimp only
   rw [same,same]
   exact s₀.reads b a z hz hobs u v
 
-include outside in
 set_option maxHeartbeats 1200000 in
 /-- No new inverse geometry, seed, band, count, word, cutoff,
 or depth assumption at any of the three displacements. The price
 of leaving the inherited active list unchanged is that the genuine
 new singletons must now be dealt with by the unabsorbed remainder
 in 'delta'. It is not enough to pay just the zero character. -/
-theorem displaced_stage (B C : QuarticWeight n M) (x y : ℝ)
+theorem displaced_stage
+    {L : MixedPhysicalSite κ idx n M} {U : MixedPhysicalWeight κ n M} {cover : MixedPrimaryCover L U}
+    {R : MixedInverseRates} {rate : MixedStageRates} {m d : ℕ}
+    (s₀ : MixedStageInput (Cut:=Cut) (q:=q) j dual basis L R rate m d U U U 0 cover)
+    (outside : ∀ a, (s₀.words a).label ≠ 0 ∧
+      ∀ l, (s₀.words a).label ≠ U.label l ∧ (s₀.words a).label ≠ -U.label l)
+    (B C : QuarticWeight n M) (x y : ℝ)
     (N₀ : QuarticMeanField n M)
     (value : idx → X → ℝ) (err : idx → X → ℕ → ℝ)
     (pos : ∀ b z, z ∈ L.obs b →
