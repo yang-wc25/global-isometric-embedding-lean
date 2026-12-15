@@ -57,6 +57,7 @@ private theorem registered_history_fixed (N : ℕ) (cost : NativeGridSeedCosts)
     meanError := fun i ↦ if i = 0 then max 1 ((registeredHistoryRaw cost).meanError 0)
       else (registeredHistoryRaw cost).meanError i } = _
   rw [error,means,movements]
+  rfl
 
 variable {Tag Test : Type*} [Fintype Tag] [Fintype Test] {n q : ℕ}
   {M idx S F J : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
