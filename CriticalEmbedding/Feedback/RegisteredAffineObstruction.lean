@@ -62,7 +62,9 @@ local notation "Pnt" => CriticalEmbedding.E n
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Output" => CriticalEmbedding.E qFrame
 
-def ConnectionRegisteredFailureWithBalls {Test : Type*} [Fintype Test] (observer : ℕ → ℕ)
+
+def ConnectionRegisteredFailureWithBallsUsing {Test : Type*} [Fintype Test] (schedule : Option (∀ i, QuotedWidth i))
+    (observer : ℕ → ℕ)
     (ground : (M → Y) → Pos → ℝ → Prop)
     (collar : MaterialPhaseCollar ag geo.window)
     (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
@@ -90,7 +92,7 @@ def ConnectionRegisteredFailureWithBalls {Test : Type*} [Fintype Test] (observer
         earlySampling (q:=q) j dual basis ag geo r (loss r)) ∧
     let K := registeredMenuMove plan
     let fee := registeredMenuError plan
-    let pars := samplingAt (q:=q) j dual basis ag geo plan
+    let pars := schedule.getD (fun i => quotationWidth (samplingAt (q:=q) j dual basis ag geo plan i))
     let β := fun r ↦ (pars r).β
     let correction := jointConnectionOrder n observer
     ∃ blocks : PhysicalTransferBlocks ag,
@@ -179,27 +181,37 @@ def ConnectionRegisteredFailureWithBalls {Test : Type*} [Fintype Test] (observer
       (¬ ∃ U, PricedQuarticWeights ag c s hs blocks.block g Fstar σ r (β r) p (K r) (fee r) U) ∧
       registeredSpatialReading (q:=q) j dual basis ag geo plan blocks c s hs g Fstar
         installed.1 μ hμ unit r p collar loss menu (index r) (packetFee r) (owner r) (gap r) ∧
-      (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
+      QuotedFlightGuard schedule (samplingAt (q:=q) j dual basis ag geo plan) r
+        (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
         registeredTaggedReceiver (q:=q) j dual basis plan r
           (registeredBookSite (q:=q) j dual basis ag geo plan blocks c s hs g Fstar
             installed.1 μ hμ unit r p) phase wave (packetFee r) (owner r) (gap r)
           (loss r) (menu r (plan.quoteHistory r) (index r) tag)))
 
+def ConnectionRegisteredFailureWithBalls {Test : Type*} [Fintype Test] (observer : ℕ → ℕ)
+    (ground : (M → Y) → Pos → ℝ → Prop)
+    (collar : MaterialPhaseCollar ag geo.window)
+    (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
+    (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ) : Prop :=
+  ConnectionRegisteredFailureWithBallsUsing.{uReg} (q:=q) («qFrame»:=qFrame) (Test:=Test)
+    j dual basis ag geo rooms none observer ground collar g seven mark cb db shapeOrder
+
 /-- An actual obstruction pays the two different slots. None of the
 centre estimates is inserted as an assumption of the main theorem.
 They remain inputs of the ballot on each particular chart. -/
-theorem ConnectionRegisteredFailureAt.with_affine_balls {Test : Type*} [Fintype Test]
+theorem ConnectionRegisteredFailureAtUsing.with_affine_balls {Test : Type*} [Fintype Test]
+    (schedule : Option (∀ i, QuotedWidth i))
     (observer : ℕ → ℕ) (one : ∀ r, 1 ≤ observer r) (ground : (M → Y) → Pos → ℝ → Prop)
     (collar : MaterialPhaseCollar ag geo.window)
     (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
     (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
     (depth : jointConnectionOrder n observer 1 ≤ shapeOrder)
-    (base : ConnectionRegisteredFailureAt.{uReg} (q:=q) (Test:=Test) j dual basis ag geo
+    (base : ConnectionRegisteredFailureAtUsing.{uReg} (q:=q) (Test:=Test) j dual basis ag geo schedule
       (jointConnectionOrder n observer) collar g seven mark cb db shapeOrder
       (fun early fixed Fstar s μ => ConnectionSplitRows ag shapeOrder early fixed Fstar s μ ∧ ground Fstar s μ)) :
-    ConnectionRegisteredFailureWithBalls.{uReg} (q:=q) (qFrame:=qFrame) (Test:=Test)
-      j dual basis ag geo rooms observer ground collar g seven mark cb db shapeOrder := by
-  unfold ConnectionRegisteredFailureWithBalls
+    ConnectionRegisteredFailureWithBallsUsing.{uReg} (q:=q) (qFrame:=qFrame) (Test:=Test)
+      j dual basis ag geo rooms schedule observer ground collar g seven mark cb db shapeOrder := by
+  unfold ConnectionRegisteredFailureWithBallsUsing
   obtain ⟨limit,alive,half,allowance,L₀,α,hL,hα,reserve,gain,early,earlyPay,purchase⟩ := base
   refine ⟨limit,alive,half,allowance,L₀,α,hL,hα,reserve,gain,early,earlyPay,?_⟩
   intro guard hg inside loss floor raw metric minimum
@@ -278,6 +290,20 @@ theorem ConnectionRegisteredFailureAt.with_affine_balls {Test : Type*} [Fintype 
     stamp r liveSlot (correction r) highAt p guard charged valid.2.2.2.2.le valid.2.1
     (ticket.1 r).2.1 (fun _ => pre) lateBound
   exact ⟨r,p,liveSlot,valid,reached,full,smallRequest,under,atMost,smallLate,charged,widthAt,paidHere,rest⟩
+
+theorem ConnectionRegisteredFailureAt.with_affine_balls {Test : Type*} [Fintype Test]
+    (observer : ℕ → ℕ) (one : ∀ r, 1 ≤ observer r) (ground : (M → Y) → Pos → ℝ → Prop)
+    (collar : MaterialPhaseCollar ag geo.window)
+    (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
+    (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
+    (depth : jointConnectionOrder n observer 1 ≤ shapeOrder)
+    (base : ConnectionRegisteredFailureAt.{uReg} (q:=q) (Test:=Test) j dual basis ag geo
+      (jointConnectionOrder n observer) collar g seven mark cb db shapeOrder
+      (fun early fixed Fstar s μ => ConnectionSplitRows ag shapeOrder early fixed Fstar s μ ∧ ground Fstar s μ)) :
+    ConnectionRegisteredFailureWithBalls.{uReg} (q:=q) (qFrame:=qFrame) (Test:=Test)
+      j dual basis ag geo rooms observer ground collar g seven mark cb db shapeOrder := by
+  exact ConnectionRegisteredFailureAtUsing.with_affine_balls (q:=q) (Test:=Test) («qFrame»:=qFrame)
+    j dual basis ag geo rooms none observer one ground collar g seven mark cb db shapeOrder depth base
 
 #print axioms ConnectionRegisteredFailureAt.with_affine_balls
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

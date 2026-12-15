@@ -147,7 +147,42 @@ theorem ConnectionSplitRows.low {A₀ : BufferedScalarAtlas L n M} {N : ℕ}
   intro i y hy
   exact ⟨(rows.2.2 c i y hy 0 (Nat.zero_le _)).2.2,(rows.2.2 c i y hy 1 order).2.2⟩
 
-def ConnectionRegisteredFailureAt {Test : Type*} [Fintype Test] (orderAt : ℕ → ℕ)
+
+/- The sampler is fixed before the first installation; a negative test at a
+different width need not imply the old tagged test. The default specialization
+retains every previously exported declaration definitionally. -/
+structure QuotedWidth (r : ℕ) where
+  β : ℝ
+  nonnegative : 0 ≤ β
+  fine_width : 2 * β ≤ blockExponent r / 4096
+
+def quotationWidth {n r : ℕ} (a : PhysicalFeedbackParameters n r) : QuotedWidth r where
+  β := a.β
+  nonnegative := a.beta_pos.le
+  fine_width := a.fine_width
+
+def atomicTerminalWidth (r : ℕ) : QuotedWidth r where
+  β := blockExponent r / 8192
+  nonnegative := div_nonneg (blockExponent_pos r).le (by norm_num)
+  fine_width := by linarith only [blockExponent_pos r]
+
+def QuotedFlightGuard {n : ℕ} (schedule : Option (∀ i, QuotedWidth i))
+    (old : ∀ r, PhysicalFeedbackParameters n r) (r : ℕ) (P : Prop) : Prop :=
+  match schedule with
+  | none => P
+  | some pack => (pack r).β = (old r).β → P
+
+private theorem quotedFlightGuard_of_width {n : ℕ} (schedule : Option (∀ i, QuotedWidth i))
+    (old : ∀ r, PhysicalFeedbackParameters n r) (r : ℕ) {P : Prop}
+    (claim : ((schedule.getD (fun i => quotationWidth (old i))) r).β = (old r).β → P) :
+    QuotedFlightGuard schedule old r P := by
+  cases schedule with
+  | none => exact claim rfl
+  | some pack => exact claim
+
+
+def ConnectionRegisteredFailureAtUsing {Test : Type*} [Fintype Test] (schedule : Option (∀ i, QuotedWidth i))
+    (orderAt : ℕ → ℕ)
     (collar : MaterialPhaseCollar ag geo.window)
     (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
     (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
@@ -175,7 +210,7 @@ def ConnectionRegisteredFailureAt {Test : Type*} [Fintype Test] (orderAt : ℕ �
         earlySampling (q:=q) j dual basis ag geo r (loss r)) ∧
     let K := registeredMenuMove plan
     let fee := registeredMenuError plan
-    let pars := samplingAt (q:=q) j dual basis ag geo plan
+    let pars := schedule.getD (fun i => quotationWidth (samplingAt (q:=q) j dual basis ag geo plan i))
     let β := fun r ↦ (pars r).β
     let correction := orderAt
     ∃ blocks : PhysicalTransferBlocks ag,
@@ -256,11 +291,20 @@ def ConnectionRegisteredFailureAt {Test : Type*} [Fintype Test] (orderAt : ℕ �
       (¬ ∃ U, PricedQuarticWeights ag c s hs blocks.block g Fstar σ r (β r) p (K r) (fee r) U) ∧
       registeredSpatialReading (q:=q) j dual basis ag geo plan blocks c s hs g Fstar
         installed.1 μ hμ unit r p collar loss menu (index r) (packetFee r) (owner r) (gap r) ∧
-      (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
+      QuotedFlightGuard schedule (samplingAt (q:=q) j dual basis ag geo plan) r
+        (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
         registeredTaggedReceiver (q:=q) j dual basis plan r
           (registeredBookSite (q:=q) j dual basis ag geo plan blocks c s hs g Fstar
             installed.1 μ hμ unit r p) phase wave (packetFee r) (owner r) (gap r)
           (loss r) (menu r (plan.quoteHistory r) (index r) tag)))
+
+def ConnectionRegisteredFailureAt {Test : Type*} [Fintype Test] (orderAt : ℕ → ℕ)
+    (collar : MaterialPhaseCollar ag geo.window)
+    (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
+    (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
+    (markAt : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop) : Prop :=
+  ConnectionRegisteredFailureAtUsing.{uReg} (q:=q) (Test:=Test) j dual basis ag geo none
+    orderAt collar g seven mark cb db shapeOrder markAt
 
 abbrev ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
     (collar : MaterialPhaseCollar ag geo.window)
@@ -270,7 +314,9 @@ abbrev ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
     ConnectionRegisteredFailureAt.{uReg} (q:=q) (Test:=Test) j dual basis ag geo (connectionPriceOrder n)
       collar g seven mark cb db shapeOrder markAt
 
-theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Type*} [Fintype Test]
+
+theorem ConnectionInstallationUnder.registered_connection_obstruction_using {Test : Type*} [Fintype Test]
+    (schedule : Option (∀ i, QuotedWidth i))
     (orderAt : ℕ → ℕ)
     (collar : MaterialPhaseCollar ag geo.window)
     (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
@@ -281,9 +327,9 @@ theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Ty
     (production : ConnectionInstallationUnder orderAt ag g seven mark cb db shapeOrder stored)
     (transfer : ∀ (A B : ℝ) (F : M → Y) (s : Pos) (μ : ℝ), 0 < A → 0 < μ → μ ≤ ((A+1+max B 1)^2)⁻¹ →
       stored A B F s μ → resulting A B F s μ) :
-    ConnectionRegisteredFailureAt (q:=q) (Test:=Test) j dual basis ag geo orderAt collar g seven mark cb db
+    ConnectionRegisteredFailureAtUsing (q:=q) (Test:=Test) j dual basis ag geo schedule orderAt collar g seven mark cb db
       shapeOrder resulting := by
-  unfold ConnectionRegisteredFailureAt
+  unfold ConnectionRegisteredFailureAtUsing
   obtain ⟨limit,alive,half,allowance,lowPrice,α,roomCap,hL,hα,capacity,_,earlyCost,earlyPay,purchase⟩ := production
   obtain ⟨_,_,chooseHeight⟩ := exists_measured_grid_execution g ag cut
   obtain ⟨reserve,gain,_,_,budget⟩ :=
@@ -359,7 +405,7 @@ theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Ty
     accurate G g₀ g Fstar installed.1 c s hs μ (jets c)
   refine ⟨jets,transfer earlyCost fixedCost Fstar s μ earlyPay hμ tiny stamp,?_⟩
   have reached := run request common β req pos (min_le_right _ _)
-    (fun i ↦ (pars i).beta_pos.le) (fun i ↦ (pars i).fine_width) G g₁ ε fund
+    (fun i ↦ (pars i).nonnegative) (fun i ↦ (pars i).fine_width) G g₁ ε fund
     Fstar installed.1 s μ hμ unit
     (fun c ↦ ⟨short,(reads c short).2.1⟩)
     (fun c ↦ (reads c short).2.2.1) installed.2.2.1
@@ -427,10 +473,32 @@ theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Ty
       exact (prices r).2.2.1.ge
     exact missing ⟨QuarticPacketFamily.ofWeights U,
       PricedQuarticWeights.packet ag c s hs blocks.block g Fstar σ paidU speed cmp⟩
-  exact ⟨r,p,positive,valid,reached₁,full,smallRequest,under,atMost,smallLate,charged,missing,least,noWeight,read,
-    registered_reading_at_negative_test (q:=q) j dual basis ag geo plan blocks c s hs
-      g Fstar installed.1 μ hμ unit r p collar loss menu (index r) (packetFee r) (owner r)
-      (gap r) read noWeight⟩
+  refine ⟨r,p,positive,valid,reached₁,full,smallRequest,under,atMost,smallLate,charged,missing,least,noWeight,read,?_⟩
+  refine quotedFlightGuard_of_width schedule (samplingAt (q:=q) j dual basis ag geo plan) r ?_
+  intro sameWidth
+  refine registered_reading_at_negative_test (q:=q) j dual basis ag geo plan blocks c s hs
+    g Fstar installed.1 μ hμ unit r p collar loss menu (index r) (packetFee r) (owner r)
+    (gap r) read ?_
+  rw [← sameWidth]
+  exact noWeight
+
+
+theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Type*} [Fintype Test]
+    (orderAt : ℕ → ℕ)
+    (collar : MaterialPhaseCollar ag geo.window)
+    (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
+    (g : Reference.Draft.Metric n M) (cut : ∀ i z, |ag.cutoff i z| ≤ 1)
+    (seven : 7 ≤ n) (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    {cb db : ℝ} (hcb : 0 < cb) (hdb : 0 < db) (shapeOrder : ℕ)
+    {stored resulting : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop}
+    (production : ConnectionInstallationUnder orderAt ag g seven mark cb db shapeOrder stored)
+    (transfer : ∀ (A B : ℝ) (F : M → Y) (s : Pos) (μ : ℝ), 0 < A → 0 < μ → μ ≤ ((A+1+max B 1)^2)⁻¹ →
+      stored A B F s μ → resulting A B F s μ) :
+    ConnectionRegisteredFailureAt (q:=q) (Test:=Test) j dual basis ag geo orderAt collar g seven mark cb db
+      shapeOrder resulting := by
+  exact ConnectionInstallationUnder.registered_connection_obstruction_using
+    (q:=q) (Test:=Test) j dual basis ag geo none orderAt collar carry g cut seven mark
+    hcb hdb shapeOrder production transfer
 
 theorem ConnectionInstallationWith.registered_connection_obstruction {Test : Type*} [Fintype Test]
     (collar : MaterialPhaseCollar ag geo.window)

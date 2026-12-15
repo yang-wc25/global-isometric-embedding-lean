@@ -238,6 +238,121 @@ def RegisteredAllChargedVisits (Reg Lab : Type*) [Fintype Lab]
       WeightedJetBound (observer stage) ⟨t,ht⟩ V (fderiv ℝ N.row) (tol/2+A+η) ∧
       WeightedJetBound (observer stage) ⟨t,ht⟩ V N.frame (1+η)
 
+
+include hh seed q spray rawSmooth core copies in
+/-- Set the tolerance before the observer, payment order and transfer
+blocks. Both the split curvature and all owner visits are associated
+with the same failed state. The pulse width and held strength are late
+and the comparison applies to their entire range. -/
+theorem registered_installed_owner_visits_using
+    (schedule : Option (∀ i, QuotedWidth i))
+    [DecidableEq «ι»] {J V Test : Type*} [Fintype J] [DecidableEq J] [Fintype Test]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (qIndex : ℕ)
+    (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ q:Fibre, q≠0 → 0<metric q q)
+    (dual : Module.Basis J ℝ (StrongDual ℝ Model)) (basis : Module.Basis J ℝ V)
+    (geo : MixedPriceGeometry atlas)
+    (collar : MaterialPhaseCollar atlas geo.window)
+    (carry : ∀ i, tsupport (atlas.part i) ⊆ geo.window i)
+    (hcb : 0 < cb) (hdb : 0 < db)
+    (cut : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : ElectedFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B refImm q)
+    (smoothWeight : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
+    ∃ tol₀ > (0:ℝ), ∀ tol > (0:ℝ), tol ≤ tol₀ →
+    ∀ (observer : ℕ → ℕ), (∀ r, 1 ≤ observer r) →
+      ∀ shapeOrder : ℕ, jointConnectionOrder n observer 1 ≤ shapeOrder →
+    ∃ nominal > (0:ℝ), ∃ U : PrefixChartCollars atlas bCount, ∃ charge > (0:ℝ),
+    (∀ G : ℕ, BufferedComponentInvoice («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (spray:=spray) (q:=installationRawColumn (n:=n) q) (σ:=χ)
+      (weight:=weight) (weak:=weak) (fields:=fields) h₇ core copies U G charge) ∧
+    ∀ rooms : FundedPolarChartCover atlas U (referencePolarPatch f),
+    ∃ K > (0:ℝ), ∃ cap > (0:ℝ), cap ≤ 1 ∧
+      ConnectionRegisteredFailureWithBallsUsing.{uReg} (q:=qIndex) («qFrame»:=criticalDim n-n)
+        (Test:=Test) tensor dual basis atlas geo rooms schedule observer
+        (fun F e μ => RegisteredPulseFor («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+          (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+          (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+          true (Register n) regLabel rooms tensor basis₀ chart tol nominal F e μ ∧
+        RegisteredAllChargedVisits («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+          (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+          (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+          (Register n) regLabel rooms tensor basis₀ chart metric nominal tol K cap observer g h₇
+          (fun x => s • height x) cb db shapeOrder F e μ)
+        collar g h₇ (fun x => s • height x) cb db shapeOrder := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro distance
+  obtain ⟨tol₀,pos₀,nominalRank⟩ := registered_pulse_full_rank
+    (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (fields:=fields)
+    atlas tensor basis₀ chart charts g refSmooth refImm rad geom rot smoothWeight hd hsf hds solved
+  refine ⟨tol₀,pos₀,?_⟩
+  intro tol htol smallTol observer one shapeOrder depth
+  obtain ⟨nominal,hA,U,charge,hCharge,billed,production⟩ := elect_curvature_with_registered_pulse_for
+    (hh:=hh) (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (atlas:=atlas) true observer shapeOrder tensor basis₀ chart charts tol htol depth cut refSmooth refImm
+    rad geom rot smoothWeight regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices distance
+  refine ⟨nominal,hA,U,charge,hCharge,billed,?_⟩
+  intro rooms
+  obtain ⟨K,hK,cap,positiveCap,smallCap,pay⟩ := RegisteredPulseFor.paid_chart
+      («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+      (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+      rooms tensor basis₀ chart metric positive nominal tol htol g
+  have enough : 1 ≤ shapeOrder :=
+    (one 1).trans ((Nat.le_add_right (observer 1) 514).trans ((le_max_right _ _).trans depth))
+  refine ⟨K,hK,cap,positiveCap,smallCap,?_⟩
+  apply ConnectionRegisteredFailureAtUsing.with_affine_balls (q:=qIndex) («qFrame»:=criticalDim n-n)
+    (Test:=Test) tensor dual basis atlas geo rooms schedule observer one _ collar g h₇ (fun x => s • height x) cb db shapeOrder depth
+  refine ConnectionInstallationUnder.registered_connection_obstruction_using
+    (q:=qIndex) (Test:=Test) tensor dual basis atlas geo schedule (jointConnectionOrder n observer)
+    collar carry g cut h₇ (fun x => s • height x) hcb hdb shapeOrder (production rooms) ?_
+  intro initial late F e μ initialPos hμ tiny original
+  obtain ⟨curvature,pulse⟩ := original
+  refine ⟨ConnectionCurvatureRows.split_at_entrance curvature initialPos hμ tiny,pulse,?_⟩
+  intro b η blocks c small stage state low α guard hg within budget paid₀ paidPos
+    early fixed hp unit installed rows entered check source balls widthAt
+  have rank :
+    (∀ i x,x∈originalCutoffBody atlas chart i → ∀ (e₀ p:FiniteInstallationFamily.Scale) (held:ℝ),1≤held → ∀
+      (names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Fin axisWidth))
+      (unit : CriticalEmbedding.E axisWidth ≃ₗᵢ[ℝ] Nrm x),
+      let e := extChartAt IM (chart i)
+      let u₀ := e x
+      let mark := (u₀,centeredMaterialAngle slowΦ (e₀:ℝ) x,(p:ℝ)⁻¹*(recipe held).pulsePhase x)
+      let packet := freeMaterialPacket basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun h x => (fields.2.1 h x).2) radius₁ B spray q (chart i)
+      let join := joinPacketOperators (P₀:=ObsSize) (W₀:=Amb)
+        (chartMaterialStressFrame tensor basis₀ (chart i)).symm.toContinuousLinearMap
+      let carrier := completeObservationMap names (Nrm x) unit
+      let row := carrier.comp (join (packet mark))
+      ∀ T : Fibre→L[ℝ] ObsOut,‖T-row‖≤tol → Surjective T) := by
+    intro i x hx e₀ p held _ names unit₀
+    intro e₀' u₀ mark packet join carrier row T close
+    exact nominalRank i x hx e₀ ((p:ℝ)⁻¹*(recipe held).pulsePhase x) names unit₀ T (close.trans smallTol)
+  obtain ⟨names,p,held,unitHeld,serve⟩ := pay observer b η (Reg:=Register n) (Lab:=regLabel)
+    blocks c e small F stage (jointConnectionOrder n observer stage) state low α guard hg within budget paid₀ paidPos
+    h₇ (fun x => s • height x) cb db shapeOrder early fixed μ hp unit installed rows enough entered check
+    source balls pulse rank
+  refine ⟨names,p,held,unitHeld,?_⟩
+  intro x₀ a mem hx localBall
+  obtain ⟨y,value,hit,centered,w,frame,unit₀,attach⟩ := serve x₀ a mem hx localBall
+  refine ⟨y,value,hit,centered,w,frame,unit₀,?_⟩
+  refine fun par x valid force hforce => ?_
+  obtain ⟨N,ht,bound,remaining⟩ := attach par x valid force hforce
+  exact ⟨N,ht,bound,widthAt par x valid,remaining⟩
+
 include hh seed q spray rawSmooth core copies in
 /-- Set the tolerance before the observer, payment order and transfer
 blocks. Both the split curvature and all owner visits are associated
@@ -291,65 +406,12 @@ theorem registered_installed_owner_visits
           (Register n) regLabel rooms tensor basis₀ chart metric nominal tol K cap observer g h₇
           (fun x => s • height x) cb db shapeOrder F e μ)
         collar g h₇ (fun x => s • height x) cb db shapeOrder := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro distance
-  obtain ⟨tol₀,pos₀,nominalRank⟩ := registered_pulse_full_rank
-    (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (fields:=fields)
-    atlas tensor basis₀ chart charts g refSmooth refImm rad geom rot smoothWeight hd hsf hds solved
-  refine ⟨tol₀,pos₀,?_⟩
-  intro tol htol smallTol observer one shapeOrder depth
-  obtain ⟨nominal,hA,U,charge,hCharge,billed,production⟩ := elect_curvature_with_registered_pulse_for
-    (hh:=hh) (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-    (atlas:=atlas) true observer shapeOrder tensor basis₀ chart charts tol htol depth cut refSmooth refImm
-    rad geom rot smoothWeight regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices distance
-  refine ⟨nominal,hA,U,charge,hCharge,billed,?_⟩
-  intro rooms
-  obtain ⟨K,hK,cap,positiveCap,smallCap,pay⟩ := RegisteredPulseFor.paid_chart
-      («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-      (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
-      rooms tensor basis₀ chart metric positive nominal tol htol g
-  have enough : 1 ≤ shapeOrder :=
-    (one 1).trans ((Nat.le_add_right (observer 1) 514).trans ((le_max_right _ _).trans depth))
-  refine ⟨K,hK,cap,positiveCap,smallCap,?_⟩
-  apply ConnectionRegisteredFailureAt.with_affine_balls (q:=qIndex) («qFrame»:=criticalDim n-n)
-    (Test:=Test) tensor dual basis atlas geo rooms observer one _ collar g h₇ (fun x => s • height x) cb db shapeOrder depth
-  refine ConnectionInstallationUnder.registered_connection_obstruction
-    (q:=qIndex) (Test:=Test) tensor dual basis atlas geo (jointConnectionOrder n observer)
-    collar carry g cut h₇ (fun x => s • height x) hcb hdb shapeOrder (production rooms) ?_
-  intro initial late F e μ initialPos hμ tiny original
-  obtain ⟨curvature,pulse⟩ := original
-  refine ⟨ConnectionCurvatureRows.split_at_entrance curvature initialPos hμ tiny,pulse,?_⟩
-  intro b η blocks c small stage state low α guard hg within budget paid₀ paidPos
-    early fixed hp unit installed rows entered check source balls widthAt
-  have rank :
-    (∀ i x,x∈originalCutoffBody atlas chart i → ∀ (e₀ p:FiniteInstallationFamily.Scale) (held:ℝ),1≤held → ∀
-      (names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Fin axisWidth))
-      (unit : CriticalEmbedding.E axisWidth ≃ₗᵢ[ℝ] Nrm x),
-      let e := extChartAt IM (chart i)
-      let u₀ := e x
-      let mark := (u₀,centeredMaterialAngle slowΦ (e₀:ℝ) x,(p:ℝ)⁻¹*(recipe held).pulsePhase x)
-      let packet := freeMaterialPacket basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-        weight (fun h x => (fields.2.1 h x).2) radius₁ B spray q (chart i)
-      let join := joinPacketOperators (P₀:=ObsSize) (W₀:=Amb)
-        (chartMaterialStressFrame tensor basis₀ (chart i)).symm.toContinuousLinearMap
-      let carrier := completeObservationMap names (Nrm x) unit
-      let row := carrier.comp (join (packet mark))
-      ∀ T : Fibre→L[ℝ] ObsOut,‖T-row‖≤tol → Surjective T) := by
-    intro i x hx e₀ p held _ names unit₀
-    intro e₀' u₀ mark packet join carrier row T close
-    exact nominalRank i x hx e₀ ((p:ℝ)⁻¹*(recipe held).pulsePhase x) names unit₀ T (close.trans smallTol)
-  obtain ⟨names,p,held,unitHeld,serve⟩ := pay observer b η (Reg:=Register n) (Lab:=regLabel)
-    blocks c e small F stage (jointConnectionOrder n observer stage) state low α guard hg within budget paid₀ paidPos
-    h₇ (fun x => s • height x) cb db shapeOrder early fixed μ hp unit installed rows enough entered check
-    source balls pulse rank
-  refine ⟨names,p,held,unitHeld,?_⟩
-  intro x₀ a mem hx localBall
-  obtain ⟨y,value,hit,centered,w,frame,unit₀,attach⟩ := serve x₀ a mem hx localBall
-  refine ⟨y,value,hit,centered,w,frame,unit₀,?_⟩
-  refine fun par x valid force hforce => ?_
-  obtain ⟨N,ht,bound,remaining⟩ := attach par x valid force hforce
-  exact ⟨N,ht,bound,widthAt par x valid,remaining⟩
+  exact registered_installed_owner_visits_using (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fields:=fields) (Test:=Test) none
+    qIndex tensor basis₀ chart charts metric positive dual basis geo collar carry hcb hdb cut
+    refSmooth refImm rad geom rot smoothWeight regular ranged hsf hds hd outer layer firsts hn hz solved prices
+
+#print axioms registered_installed_owner_visits_using
 
 #print axioms registered_installed_owner_visits
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
