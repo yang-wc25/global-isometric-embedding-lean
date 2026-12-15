@@ -2,7 +2,7 @@ import CriticalEmbedding.Feedback.FreshCenterMaterial
 
 noncomputable section
 open Set Filter MeasureTheory
-open scoped BigOperators ContDiff Topology
+open scoped BigOperators ContDiff Topology ComplexOrder MatrixOrder
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.GaussianPrimary
@@ -59,6 +59,44 @@ def freshRawGraph (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (H : Z → Mat₀)
   rebasePolynomial («D»+1) (normalizedPhysicalMatrix (H z.1))
     (freshReadColumn j (H z.1) (ξ z.1) (f z.1) z.2.1 z.2.2.1 z.2.2.2 σ)
 
+
+/-- Separate the diagonal scaling calculation from the definition of the
+moving normal frame. No changed field, axis or order in this step. -/
+private theorem fresh_scaled_read (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
+    (G : X₀ → Y₀) (rows : X₀ → A₀ → S) (ξ : StrongDual ℝ X₀) (x : X₀)
+    (H : Mat₀) (tan : X₀ → A₀ → I₀ → ℝ) (a : A₀) (f : Col₀)
+    (w : ℝ) (σ : Fin 3) :
+    let K := fun i => w^2*(homogeneousStress j G (fun _ => e₀ i) x (rows x a) + tan x a i)
+    ((w:ℂ)^σ.val) • (receiverPolynomial (physicalStressArrays j G rows ξ)
+      H tan x a f σ) = freshReadColumn j H ξ f w (rows x a) K σ := by
+  intro K
+  let T := physicalStressArrays j G rows ξ
+  let U := physicalStressArrays j (fun _ : X₀ => (0:Y₀)) (fun _ (_:Unit) => rows x a) ξ
+  fin_cases σ
+  · change (w:ℂ)^0 • (C Complex.I * ∑ i,C (T.carrier x a i)*f i) =
+      C Complex.I * ∑ i,C (U.carrier 0 () i)*f i
+    rw [pow_zero,one_smul]
+    refine congrArg (C Complex.I * ·) (Finset.sum_congr rfl fun i _ => ?_)
+    have h : T.carrier x a i = U.carrier 0 () i := rfl
+    rw [h]
+  · change (w:ℂ)^1 • (∑ l, ∑ i, C (directionChange (nativeRoot H)
+      (fun t => T.direction t x) l a i) * envelopeRow 1 (whitenedHessian H) l (f i)) =
+      C (w:ℂ)*(∑ l, ∑ i, C (directionChange (nativeRoot H)
+      (fun t => U.direction t 0) l () i) * envelopeRow 1 (whitenedHessian H) l (f i))
+    rw [pow_one,smul_eq_C_mul]
+    refine congrArg (C (w:ℂ) * ·) (Finset.sum_congr rfl fun l _ =>
+      Finset.sum_congr rfl fun i _ => ?_)
+    have h : directionChange (nativeRoot H) (fun t => T.direction t x) l a i =
+        directionChange (nativeRoot H) (fun t => U.direction t 0) l () i := rfl
+    rw [h]
+  · change (w:ℂ)^2 • (∑ i,C (T.connection x a i + (tan x a i:ℂ)) * f i) =
+      ∑ i,C (K i:ℂ)*f i
+    rw [smul_eq_C_mul,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    have h : T.connection x a i = (homogeneousStress j G (fun _ => e₀ i) x (rows x a):ℂ) := rfl
+    simp only [h,K,Complex.ofReal_mul,Complex.ofReal_pow,Complex.ofReal_add,map_mul,mul_assoc]
+
 theorem fresh_center_graph (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (f : Z → Col₀) («D» : ℕ)
@@ -70,23 +108,9 @@ theorem fresh_center_graph (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetric
   intro r K
   have read : ((w:ℂ)^σ.val) •
       (nativeReceiverPolynomial basis j μ G frame strength (H p) (ξ p) x a (f p) σ) =
-      freshReadColumn j (H p) (ξ p) (f p) w r K σ := by
-    fin_cases σ
-    · change (w:ℂ)^0 • _ = _
-      rw [pow_zero,one_smul]
-      rfl
-    · change (w:ℂ)^1 • _ = _
-      rw [pow_one,smul_eq_C_mul]
-      rfl
-    · let T := physicalStressArrays j G (nativeAmbientRows basis j μ G frame strength) (ξ p)
-      change (w:ℂ)^2 • (∑ i,C (T.connection x a i + (tangentialReceiver μ G x a i:ℂ)) * f p i) =
-        ∑ i,C (K i:ℂ)*f p i
-      rw [smul_eq_C_mul,Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      simp only [K,freshQuadraticRow,Complex.ofReal_mul,Complex.ofReal_pow,Complex.ofReal_add,
-        map_mul,mul_assoc]
-      rfl
+      freshReadColumn j (H p) (ξ p) (f p) w r K σ :=
+    fresh_scaled_read j G (nativeAmbientRows basis j μ G frame strength) (ξ p) x (H p)
+      (tangentialReceiver μ G) a (f p) w σ
   unfold markedReceiverRow freshRawGraph
   change _ = (rebasePolynomial («D»+1) (normalizedPhysicalMatrix (H p))
     (freshReadColumn j (H p) (ξ p) (f p) w r K σ)).coeff b
@@ -108,11 +132,11 @@ theorem fresh_center_graph_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     SmoothCoefficientsOn (Ω ×ˢ (univ : Set (ℝ × S × (I₀ → ℝ))))
       (freshRawGraph j H ξ f «D» σ) := by
   let U : Set M₀ := Ω ×ˢ univ
-  have fst {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : Z → V}
+  have fst {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : Z → V}
       (h : ContDiffOn ℝ ∞ g Ω) : ContDiffOn ℝ ∞ (fun t : M₀ => g t.1) U :=
     h.comp contDiffOn_fst (fun _ h => h.1)
   have moved (a : Z → Pol₀) (h : SmoothCoefficientsOn Ω a) :
-      SmoothCoefficientsOn U (fun t : M₀ => a t.1) := fun e => fst (h e)
+      SmoothCoefficientsOn U (fun t : M₀ => a t.1) := fun e => (h e).comp contDiffOn_fst (fun _ h => h.1)
   have cp (i:I₀) := moved _ (sf i)
   let rows := fun (q : M₀) (_ : X₀) (_ : Unit) => q.2.2.1
   have row : ContDiffOn ℝ ∞ (fun z : M₀ => z.2.2.1) U := by fun_prop
@@ -217,6 +241,7 @@ private theorem fresh_graph_vector {f : U → I₀ → ℝ} (op : IsOpen O) (ht 
     rw [pr.iteratedFDeriv_comp_left (sf.contDiffAt (op.mem_nhds ht)) (by simp)]
   rw [read]
   have bound : ‖iteratedFDeriv ℝ k (pr ∘ f) t‖ ≤ a := by
+    rw [show (pr ∘ f) = (fun z => f z i) from rfl]
     simpa only [one_pow,one_mul] using (pf i).2 k hk t (mem_singleton t)
   exact ((iteratedFDeriv ℝ k (pr ∘ f) t).le_opNorm v).trans
     (mul_le_mul_of_nonneg_right bound (by positivity))
@@ -266,7 +291,7 @@ theorem fresh_center_graph_price (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sym
   have regular (i:I) : ContDiffOn ℝ ∞ (read i) O₀ :=
     fresh_center_graph_smooth j H ξ f Ω hH symm positive hξ sf «D» i.1 _
   obtain ⟨C,cn,prices⟩ := exists_compact_coefficient_jet_price
-    (fun _:I => K₀) (fun _ => compact) read
+    (fun _ : I => K₀) (fun _ => compact) read
     (fun i z hz => (regular i).contDiffAt (opened.mem_nhds (inside hz))) 0 m
   have tn : 0 ≤ T := zero_le_one.trans (le_max_left _ _)
   refine ⟨(m.factorial:ℝ)*C*(1+((m:ℝ)+1)*max R T)^m,by positivity,?_⟩
@@ -318,10 +343,15 @@ theorem fresh_center_graph_price (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sym
     exact weighted_spatial_operator_comp_price raw (read i) opU opened rt (regular i) q hq
       (mem_singleton q) (inside hit) w₁ m _ C charged
       (fun l hl => by simpa only [Nat.add_zero] using prices i l hl (raw q) hit) k hk
-  convert paid using 1
-  funext z
-  exact fresh_center_graph basis j μ G frame strength H ξ f «D» a σ (obs z) (addr z)
-    (w:ℝ) (boundedMomentExponent cap b)
+  have equality : (fun z : T₀ => ((w:ℝ):ℂ)^σ.val *
+        (markedReceiverRow basis j μ G frame strength (H ∘ ψ) (ξ ∘ ψ) (f ∘ ψ) «D»
+          a σ (p+(w:ℝ) • z.1.1.2, obs z)).coeff (boundedMomentExponent cap b)) =
+      read i ∘ raw := by
+    funext z
+    exact fresh_center_graph basis j μ G frame strength H ξ f «D» a σ (obs z) (addr z)
+      (w:ℝ) (boundedMomentExponent cap b)
+  rw [equality]
+  exact paid
 
 end Native
 #print axioms fresh_center_graph
