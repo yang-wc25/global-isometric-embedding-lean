@@ -78,19 +78,28 @@ theorem pairedSlot_mono (n k l : ℕ) :
   refine (Finset.mem_Iic.mp (x ha)).trans ?_
   constructor <;> dsimp only [j] <;> omega
 
+private theorem entered_union (s : Finset (ℕ × ℕ))
+    (q : ℕ → ℕ → Finset (ℕ × ℕ)) (a : ℕ × ℕ)
+    (h : a ∈ s.biUnion fun i ↦ q i.1 i.2) : ∃ i ∈ s, a ∈ q i.1 i.2 :=
+  Finset.mem_biUnion.mp h
+
+set_option maxRecDepth 4096 in
 theorem paidRowRectangle_bounds (n K J : ℕ) :
     let u := registeredDoubleOrder n K J
     paidRowRectangle K J (restoredSlot n) ⊆ Finset.Iic (registeredL2Weight n+2*u,u) := by
   intro u a ha
-  obtain ⟨v,hv,ha⟩ := Finset.mem_biUnion.mp ha
+  obtain ⟨v,hv,hs⟩ := entered_union (Finset.Iic (K,J) ∪ Finset.Iic (K+1,J+1))
+    (restoredSlot n) a ha
   have bound : v ≤ (K+1,J+1) := by
     rcases Finset.mem_union.mp hv with small | big
     · exact (Finset.mem_Iic.mp small).trans ⟨Nat.le_succ _,Nat.le_succ _⟩
     · exact Finset.mem_Iic.mp big
   have w : v.1 ≤ K+1 := bound.1
   have l : v.2 ≤ J+1 := bound.2
-  obtain ⟨b,hb,hz⟩ := Finset.mem_biUnion.mp ha
-  obtain ⟨c,hc,inside⟩ := Finset.mem_biUnion.mp hb
+  obtain ⟨b,hb,hz⟩ := entered_union
+    ((Finset.Iic (v.2+v.1,v.2)).biUnion fun i ↦ pairedSlot n i.1 i.2)
+    (fun k l ↦ Finset.Iic (l+k,l)) a hs
+  obtain ⟨c,hc,inside⟩ := entered_union (Finset.Iic (v.2+v.1,v.2)) (pairedSlot n) b hb
   have k : c.1 ≤ v.2+v.1 := (Finset.mem_Iic.mp hc).1
   have j : c.2 ≤ v.2 := (Finset.mem_Iic.mp hc).2
   have both := Finset.mem_Iic.mp (pairedSlot_mono n c.1 c.2 inside)
