@@ -117,8 +117,8 @@ theorem broad_placed_velocity (par : PhysicalFeedbackParameters n stage)
   obtain ⟨_,_,total⟩ := registered_fine_values_sharp par fee solution nf ns h initial
     site.positive site.small start
   have pay (F:X₀→Y₀) (jet:ForcingJet (g+1) d₀ O O F ((d₀:ℝ)^2*(P*∑p,bill p))) :
-      ForcingJet (g+1) d₀ O Z F ((d₀:ℝ)^2*(|P*base|*h^(-par.η))) := by
-    have charge : P*∑p,bill p ≤ |P*base|*h^(-par.η) := by
+      ForcingJet (g+1) d₀ O Z F ((d₀:ℝ)^2*(|P*base| * h^(-par.η))) := by
+    have charge : P*∑p,bill p ≤ |P*base| * h^(-par.η) := by
       have np:0≤P:=abs_nonneg _
       apply (mul_le_mul_of_nonneg_left total np).trans
       change P*(base*h^(-par.η))≤_
