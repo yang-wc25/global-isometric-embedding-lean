@@ -498,7 +498,8 @@ private theorem selected_appended_primary_prices_scaled (share : ℝ) (saving : 
       intro obs x hx
       refine (volumeFee obs x hx).trans_eq ?_
       change A*h^(-((cover.loss:ℝ)-e)) = A*h^share*h^(-((cover.loss:ℝ)-e+share))
-      rw [mul_assoc, ← Real.rpow_add hp,show share + -((cover.loss:ℝ)-e+share) =
+      rw [mul_assoc A (h^share) (h^(-((cover.loss:ℝ)-e+share))),
+        ← Real.rpow_add hp,show share + -((cover.loss:ℝ)-e+share) =
         -((cover.loss:ℝ)-e) by ring]) active b z hz
   obtain ⟨q⟩ := cost
   have wide := q.enlarge entered.positive.le (Real.rpow_pos_of_pos entered.positive _).le speed residual
