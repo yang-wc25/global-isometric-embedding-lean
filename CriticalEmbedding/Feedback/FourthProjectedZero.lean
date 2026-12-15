@@ -39,7 +39,7 @@ local notation "Pos" => {t : ℝ // 0 < t}
 
 local notation "Field" => QuarticMeanField n M
 section Cell
-variable {k : ℕ} (L : Site) (o : «ι» → X) (b : Pos) (i : «ι») (index : Fin n → ℤ)
+variable {k : ℕ} (L : MixedPhysicalSite κ «ι» n M) (o : «ι» → E n) (b : {u : ℝ // 0 < u}) (i : «ι») (index : Fin n → ℤ)
 local notation "e₀" => (L.chart i)
 local notation "K₀" => (physicalGridSourceBody L.atlas L.center L.scale o b i index)
 local notation "χ₀" => (physicalGridMask L.atlas L.center L.scale o b i index)
@@ -178,16 +178,16 @@ theorem purchased_movement {count : ℕ} (means : Fin count → Field)
       meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ ((L.chart a).symm : X → M))
         z m L.δ ≤ (((m+3:ℕ):ℝ)*C)*L.amplitude^(-(1/40:ℝ))*L.δ^(-9/2:ℝ) := by
   intro a z hz
-  let λ₀ : ℝ := v
+  let nu₀ : ℝ := v
   let x := (L.chart a).symm z
-  let D₀ := (∑ l,fees l x) / λ₀
+  let D₀ := (∑ l,fees l x) / nu₀
   let F := (finiteNormalMean Finset.univ means).field ∘ ((L.chart a).symm : X → M)
   have hp := L.positive
   have hd : 0 < L.δ := Real.rpow_pos_of_pos hp _
-  have hw : 0 < λ₀ := v.property
-  have hw' : λ₀ ≤ 1 := narrow.trans ((Real.sqrt_le_sqrt
+  have hw : 0 < nu₀ := v.property
+  have hw' : nu₀ ≤ 1 := narrow.trans ((Real.sqrt_le_sqrt
     (Real.rpow_le_one hp.le L.small nonneg)).trans_eq Real.sqrt_one)
-  have le : L.δ ≤ λ₀ := floor
+  have le : L.δ ≤ nu₀ := floor
   have pos : 0 ≤ ∑ l,fees l x := Finset.sum_nonneg fun l _ ↦ (norm_nonneg ((means l).field x)).trans (value l x)
   have dp : 0 ≤ D₀ := div_nonneg pos hw.le
   have initial : ‖F z‖ ≤ D₀ := by
@@ -201,8 +201,8 @@ theorem purchased_movement {count : ℕ} (means : Fin count → Field)
       L.δ^t.val*‖iteratedFDeriv ℝ t.val (fderiv ℝ F) z‖ ≤ D₀ := by
     have lt := t.isLt
     rw [norm_iteratedFDeriv_fderiv]
-    refine (finiteNormalMean_observed_jet L means a z hz t.val L.δ λ₀ hd.le le
-      (fun l ↦ fees l x / λ₀) (fun l ↦ velocity l a z hz t.val (by omega))).trans_eq ?_
+    refine (finiteNormalMean_observed_jet L means a z hz t.val L.δ nu₀ hd.le le
+      (fun l ↦ fees l x / nu₀) (fun l ↦ velocity l a z hz t.val (by omega))).trans_eq ?_
     unfold D₀
     rw [Finset.sum_div]
   have all : meanObservationPrice F z m L.δ ≤ ((m+3:ℕ):ℝ)*D₀ := by
@@ -217,12 +217,12 @@ theorem purchased_movement {count : ℕ} (means : Fin count → Field)
   apply all.trans
   calc
     _ ≤ ((m+3:ℕ):ℝ)*(C * L.amplitude^(-f) * ((v:ℝ)/Real.sqrt (L.amplitude^ε)) *
-      ((L.amplitude^ε)^(-3:ℝ)*L.amplitude^(-(ε/32))) / λ₀) :=
+      ((L.amplitude^ε)^(-3:ℝ)*L.amplitude^(-(ε/32))) / nu₀) :=
         mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (amount x) hw.le) (Nat.cast_nonneg _)
     _ = (((m+3:ℕ):ℝ)*C)*((L.amplitude^(-f) *
       ((L.amplitude^ε)^(-3:ℝ)*L.amplitude^(-(ε/32)))) / Real.sqrt (L.amplitude^ε)) :=
         by
-            dsimp only [λ₀]
+            dsimp only [nu₀]
             simp only [div_eq_mul_inv]
             rw [show ∀ a b c : ℝ, a * ((v:ℝ)*b) * c * (v:ℝ)⁻¹ = a*b*c by
               intro a b c
@@ -290,7 +290,7 @@ theorem zero_positive_width (r : ℕ) (ρ : Pos) :
     show -(f+β₀)+β₀ = -f by ring]
 
 section Family
-variable (L : Site) (o : «ι» → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (L : MixedPhysicalSite κ «ι» n M) (o : «ι» → E n) (b : {u : ℝ // 0 < u}) (box : Finset (Fin n → ℤ))
 local notation "Ix" => ↥((Finset.univ : Finset «ι») ×ˢ box)
 variable (enough : ∀ i z, z ∈ tsupport (L.atlas.part i) →
   gridCardinalStencil (nativeChart (L.chart i) (o i) b z) ⊆ box)
@@ -528,7 +528,7 @@ variable (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGri
 local notation "kernelRates₀" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates basis (inverse i))
 local notation "pay₃" => (fun i : Fin 3 ↦ (kernelRates₀ i).buffered)
 variable (site : (MixedPhysicalSite κ «ι» n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
-  (o : «ι» → (E n)) (b : Pos) (box : Finset (Fin n → ℤ))
+  (o : «ι» → (E n)) (b : {u : ℝ // 0 < u}) (box : Finset (Fin n → ℤ))
 local notation "L₃" => site.withMaterialPhases phase wave
 local notation "w₃" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
 local notation "P₃" => pricedGridParameters (κ := κ) (q := q) j β basis site.atlas w₃ r m kernelRates₀ cost
@@ -541,10 +541,10 @@ local notation "stage₃" => (fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput
   j β basis L₃ (pay₃ i) (c₃ i) (quarticFeedbackBase m d₃ i) d₃ U V Z i cover)
 local notation "receipt₃" => MaterialGridReturn j β basis site phase wave r m kernelRates₀ cost box U cover
 local notation "Ix" => ↥((Finset.univ : Finset «ι») ×ˢ box)
-variable (enough : ∀ i z, z ∈ tsupport ((L₃).atlas.part i) →
-  gridCardinalStencil (nativeChart ((L₃).chart i) (o i) b z) ⊆ box)
+variable (enough : ∀ i z, z ∈ tsupport ((site.withMaterialPhases phase wave).atlas.part i) →
+  gridCardinalStencil (nativeChart ((site.withMaterialPhases phase wave).chart i) (o i) b z) ⊆ box)
   {count : ℕ} (slot : Fin count ↪ ↥((Finset.univ : Finset «ι») ×ˢ box))
-  (rank : Fin count → ℕ) (R : ∀ a, NormalMeanChart S (rank a) (L₃).G ((L₃).chart (slot a).val.1) (L₃).slope)
+  (rank : Fin count → ℕ) (R : ∀ a, NormalMeanChart S (rank a) (site.withMaterialPhases phase wave).G ((site.withMaterialPhases phase wave).chart (slot a).val.1) (site.withMaterialPhases phase wave).slope)
 local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
 local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
 local notation "cell" => (fun a ↦ physicalGridSourceBody (L₃).atlas (L₃).center (L₃).scale o b (own a) (idx a))
