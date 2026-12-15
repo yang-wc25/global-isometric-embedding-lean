@@ -74,7 +74,9 @@ theorem registered_radial_reader (L : W ≃L[ℝ] V × ℝ)
     rw [Measure.map_map incl.measurable mp,(compactMaterialHaar_spec K μ compact).2]
     change Measure.map (Prod.fst ∘ (fun t : body => L t.val)) _ = _
     have one : (volume : Measure ℝ) I = 1 := by norm_num [I,Real.volume_Icc]
-    rw [←Measure.map_map measurable_fst (L.continuous.measurable.comp measurable_subtype_coe),
+    have mL : Measurable (fun t : body => L t.val) :=
+      L.continuous.measurable.comp measurable_subtype_coe
+    rw [←Measure.map_map measurable_fst mL,
       full,Measure.map_fst_prod,Measure.restrict_apply_univ,one,one_smul]
   refine ⟨haar,closed,interiorBody,keep,?_⟩
   intro palette weights key read paid le same read₀
