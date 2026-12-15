@@ -109,8 +109,8 @@ theorem read_rescaled_normal (z : X) :
       rw [map_smul,smul_smul,inv_mul_cancel₀ pos.ne',one_smul]
   · intro u v
     rw [first]
-    change fderiv ℝ (s⁻¹ • fderiv ℝ ref) z u v = _
-    rw [fderiv_const_smul_field] <;> rfl
+    exact congrArg (fun T : X → X →L[ℝ] X →L[ℝ] Y ↦ T z u v)
+      (fderiv_const_smul_field (𝕜 := ℝ) (f := fderiv ℝ ref) s⁻¹)
 
 /-- Restrict the *same* measured chart to the real physical mask and
 the chosen positive metric. Its row, stress identification, frame,
@@ -144,7 +144,6 @@ def rescaled_cell (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ q : S, q 
     have eq := read_rescaled_normal L i z
     dsimp only
     rw [N.shape z hz u w]
-    dsimp only
     rw [eq.1,eq.2,map_smul,map_smul,smul_smul]
     change ((L.scale:ℝ)*L.slope)⁻¹ • _ = _
     rw [mul_inv_rev]
@@ -156,7 +155,7 @@ def zero_synthesis_floor {S : Type} [NormedAddCommGroup S] [InnerProductSpace �
     [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare X) (R_B : ℝ) : Pos :=
   ⟨(1+‖integerFeedbackStressRead j‖*max 0 R_B)⁻¹,
     inv_pos.mpr (add_pos_of_pos_of_nonneg zero_lt_one
-      (mul_nonneg (norm_nonneg _) (le_max_left _ _)))⟩
+      (mul_nonneg (integerFeedbackStressRead j).opNorm_nonneg (le_max_left _ _)))⟩
 
 
 theorem graph_pays_floor {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)}
@@ -201,7 +200,7 @@ theorem graph_pays_floor {F : M → E (criticalDim n)} {e : OpenPartialHomeomorp
     rw [ri,real_inner_self_eq_norm_sq]
   let M₀ := 1+‖(integerFeedbackStressRead N.stress)‖*max 0 R_B
   have z0 : 0 ≤ max 0 R_B := le_max_left _ _
-  have pos : 0 < M₀ := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (norm_nonneg _) z0)
+  have pos : 0 < M₀ := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (integerFeedbackStressRead N.stress).opNorm_nonneg z0)
   change M₀⁻¹ * ‖t‖ ≤ ‖H‖
   rw [inv_mul_le_iff₀ pos]
   by_cases zero : t = 0
@@ -213,7 +212,7 @@ theorem graph_pays_floor {F : M → E (criticalDim n)} {e : OpenPartialHomeomorp
     _ ≤ ‖(integerFeedbackStressRead N.stress) H‖ * ‖Z t‖ := ((integerFeedbackStressRead N.stress) H).le_opNorm _
     _ ≤ (‖(integerFeedbackStressRead N.stress)‖*‖H‖) * (max 0 R_B * ‖t‖) := mul_le_mul (((integerFeedbackStressRead N.stress)).le_opNorm _)
       ((Z.le_opNorm _).trans (mul_le_mul_of_nonneg_right (cap.trans (le_max_right _ _)) (norm_nonneg _)))
-      (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+      (norm_nonneg _) (mul_nonneg (integerFeedbackStressRead N.stress).opNorm_nonneg (norm_nonneg H))
     _ = (‖(integerFeedbackStressRead N.stress)‖*max 0 R_B) * ‖H‖ * ‖t‖ := by ring
     _ ≤ M₀ * ‖H‖ * ‖t‖ := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (norm_nonneg _)) (norm_nonneg _)
