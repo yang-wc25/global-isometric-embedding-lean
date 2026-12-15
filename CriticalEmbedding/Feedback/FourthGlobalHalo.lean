@@ -51,6 +51,16 @@ theorem haloForm_symmetric (v : Fin n → Fin n → ℝ) (same : ∀ a l, v a l 
   rw [same l a]
   ring
 
+private theorem halo_scalar_on {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {s : Set X} {a : X → ℝ} {f : X → V}
+    (ha : ContDiffOn ℝ ∞ a s) (hf : ContDiffOn ℝ ∞ f s) :
+    ContDiffOn ℝ ∞ (fun x ↦ a x • f x) s := ha.smul hf
+
+private theorem halo_scalar_at {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {z : X} {a : X → ℝ} {f : X → V}
+    (ha : ContDiffAt ℝ ∞ a z) (hf : ContDiffAt ℝ ∞ f z) :
+    ContDiffAt ℝ ∞ (fun x ↦ a x • f x) z := ha.smul hf
+
 /-- No regularity of the angular slots outside the closed 12w buffer is used.
 In particular the analytic extension is not a new choice of intensity. -/
 theorem actual_halo_tensor (e : OpenPartialHomeomorph M X)
@@ -125,7 +135,7 @@ theorem actual_halo_tensor (e : OpenPartialHomeomorph M X)
     intro a _
     apply ContDiffOn.sum (s:=Finset.univ)
     intro l _
-    exact (regular a l).smul contDiffOn_const
+    exact halo_scalar_on (V:=ChartForm X) (regular a l) contDiffOn_const
   intro y hy
   by_cases hit : ob.symm y ∈ tsupport χ
   · let U := ob.target ∩ (ob.symm : X → M) ⁻¹' e.source
@@ -146,7 +156,7 @@ theorem actual_halo_tensor (e : OpenPartialHomeomorph M X)
         smooth.comp (backSmooth.mono inter_subset_left) (fun _ h ↦ h.2)
       exact (chartForm_pullback_contDiffOn bs (pair.mono inter_subset_left)).contDiffAt
         (ow.mem_nhds ⟨seen,insideB⟩)
-    refine ((mask.smul pull).congr_of_eventuallyEq ?_).contDiffWithinAt
+    refine ((halo_scalar_at (V:=ChartForm X) mask pull).congr_of_eventuallyEq ?_).contDiffWithinAt
     filter_upwards [op.mem_nhds seen] with z hz
     exact view ob ho z hz.1 hz.2
   · have off : ∀ᶠ z in 𝓝 y, ob.symm z ∉ tsupport χ :=
