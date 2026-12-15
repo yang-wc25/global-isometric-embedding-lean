@@ -1,0 +1,240 @@
+import CriticalEmbedding.Feedback.RadialPaidObstruction
+
+/-!
+# A fixed signed family at a reached window
+
+Coordinates and sampling labels come from one family of anchors. The live
+stress may depend on the reached chart. The comparison on the entire open
+ball uses the same chart and the original unreduced pulse.
+-/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing Convergence.RegisteredGridSpectrum CriticalEmbedding.NewBatch09
+open Endpoint.PrimaryGaussianTransport NewBatch01 NewBatch06 Correction.IntegerCarriers
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open Incidence Incidence.OldRows Incidence.OldClassification NativeStress Stress
+open scoped Classical ContDiff Topology BigOperators NNReal MeasureTheory
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+universe uM uL
+
+variable {n : ℕ} {M : Type uM} {L : Type uL} [Fintype L] [DecidableEq L]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
+
+local notation "Model" => CriticalEmbedding.E n
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "Pos" => {t : ℝ // 0 < t}
+section Reports
+open Metric
+
+local notation "X" => CriticalEmbedding.E n
+open Set Function Module MeasureTheory Manifold Bundle
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint
+  GlobalPolynomialEndpoint.UniformEndpoint AngularPolynomial HeldHomotopy KernelTransport
+  FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline
+  Incidence.DetectorElection Incidence.ActualCopies DenseFundedCharacters
+  DenseRewrittenFunding FundedInertia Continuation DirectedMasterFunding
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+  Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.TerminalMetricBudget.InstalledPacket Installation.PulseStageMetricBudget
+  Installation.TerminalShapeBudget Installation.PolarGap Installation.NativeAccelerationJets
+open Endpoint Endpoint.InvoicePrimitives Endpoint.GaussianPrimary Reference Convergence Convergence.Smoothing Correction.Phase1
+  Correction.IntegerCarriers NewBatch01 NewBatch06 NewBatch09 SignedPencils
+  SignedPencils.P03 SignedPencils.P04 SliceCoordinates
+open scoped AtlasParameterInstances Classical ContDiff Topology BigOperators NNReal MeasureTheory Manifold
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+open Endpoint.PrimaryGaussianTransport IsManifold
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram Installation.FirstJetClass
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+variable {pos : 0<n} {inv : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos} {Nmin : Fin 2 → ℕ}
+  {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
+  {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+  {d ds : RetainedSite n (inv.beforePulse+1) → M → ℝ} {ε δ : ℝ}
+  {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((inv.beforePulse+1)*colors n) → ℝ}
+  {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
+  {fields : ReferencePulseFields (f:=f) weight weak}
+  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+  {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f:=f)
+    (materialPulseInterval 4).2.1.le (fun (_:OldLine n) (_:M×ℝ) ↦ (1:ℝ)) B}
+  {parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+  {atlas : BufferedScalarAtlas L n M} {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+  {chart : L → M} {shellRadius : ℝ}
+open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
+open Installation.PolarGap Installation.NativeAccelerationJets
+open Endpoint.InvoicePrimitives SliceCoordinates DirectedMasterFunding
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open scoped TensorProduct InnerProductSpace Matrix ComplexOrder Matrix.Norms.Elementwise ComplexConjugate LineDeriv
+open Filter GlobalEmbedding.Paper.SymmetricSquareNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+
+variable {labels : Fin (criticalDim n-n) ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))}
+  {ledger : OriginalTerminalTemplates (names:=labels) (atlas:=atlas) (g:=g) (spray:=spray)
+    (q:=parameter) (fields:=fields) (registeredMaterialTensor n) basis₀ chart
+    (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+    (fun _ _ k ↦ nativeSamplingUnitBall k) shellRadius}
+
+open Convergence.RegisteredGridSpectrum
+
+
+local notation "Vg" => StressCoordinateModel n
+local notation "RawSpace" => (CriticalEmbedding.E (inv.beforePulse+1) × ReferenceAmbient n)
+local notation "Output" => CriticalEmbedding.E (criticalDim n-n)
+local notation "Host" => (HeldChartMark Model (n/20) × Vg)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,Model) M)
+local notation "Nrm" => normalSpace (I:=𝓘(ℝ,Model)) f
+
+variable {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ shellRadius}
+  (bank : ledger.Anchors δ₀ positive tiny)
+
+/-- Keep a live label for every central unit stress. Its complete nominal pair
+is evaluated at the original pulse. The ball compares it to the frozen stem. -/
+theorem native_sampled_haar_room
+    (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+    (angle : Fin (n/20) → ℝ) (time : ℝ) (kernel : Set (Old x))
+    (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+    {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Vg (criticalDim n-n) F e σ)
+    (y : Model) (atN : y ∈ N.domain)
+    (stress : N.stress = registeredMaterialTensor n)
+    (metric : N.metric = fun _ => registeredStressCoordinateMetric n)
+    (demand : Model → StrongDual ℝ Vg) (t : Pos) (fits : 2*(t:ℝ) ≤ δ₀)
+    (force : EqOn N.forcing demand (Metric.closedBall y t))
+    (graph : KernelAtlasChart N.row (N.row y).ker y)
+    (into : graph.domain ⊆ N.domain)
+    (coordinates : graph.coordinates = (N.row y).ker.orthogonalProjectionOnto)
+    (inclusion : ∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2)
+    (domain : Metric.closedBall y (2*(t:ℝ)) ⊆ graph.domain)
+    (angular : Pos) (below : (angular:ℝ) ≤ shellRadius) :
+    let tensor := registeredMaterialTensor n
+    let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+    let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let frame := completeObservationMap labels (Nrm x) (frames x)
+    let nominal := (frame.comp (shape mark),
+      ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))
+    let E := Metric.closedBall y (2*(t:ℝ))
+    (∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < δ₀) →
+    (∀ v ∈ (N.row y).ker,
+      let lifted := (originalChartTensorEquiv tensor hx).symm v
+      stressMetricForm g x lifted lifted = 1 →
+      ∃ Q : Old x, stressMetricForm g x Q Q = 1 ∧ Q ∈ kernel ∧
+        (stamp,originalChartTensorEquiv tensor hx Q) ∈ core ∧
+        ‖v-originalChartTensorEquiv tensor hx Q‖ < δ₀) →
+    let laws := fun (_ : core) k ↦ (volume : Measure (NativeMarkSource 96 k))
+    let bodies := fun (_ : core) k ↦ nativeSamplingUnitBall k
+    ∃ P : MaterialHaarRoom laws bodies N y,
+      P.graph = graph ∧ P.window = Metric.ball y t ∧ EqOn N.forcing demand P.window ∧
+      (P.menu y P.atCenter).Signed ∧
+      ∃ menu : bank.HaarMenu hx stamp kernel frames P angular,
+        Nonempty (menu.WindowReceipt bank hx stamp kernel frames demand) ∧
+        menu.CommonPair bank hx stamp kernel frames nominal ∧
+        menu.RegisteredRawWindow bank hx stamp kernel frames ∧
+        ∀ j : Fin P.count,
+          let l := (menu.index j).val
+          ∃ v ∈ (N.row y).ker, ∃ live : l.1.val.core ×ˢ orthogonalOutputActions Output,
+          ∃ member : live ∈ (bank.family i true l.1).window l.2,
+            let addr := bank.matched l live member
+            addr.physicalAt ledger x hx stamp kernel frames v ∧ addr.nominalJetPair ledger = nominal := by
+  intro tensor mark stamp core shape fast frame nominal E nearAt recovered laws bodies
+  let observe := fun (u : M) (pair : (Vg →L[ℝ] RawSpace) × (Model →L[ℝ] Vg →L[ℝ] RawSpace)) =>
+    let T := completeObservationMap labels (Nrm u) (frames u)
+    (T.comp pair.1, ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) T).comp pair.2)
+  have period : (shape stamp,fast stamp) = (shape mark,fast mark) :=
+    nominalPacket_on_closed_representative basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2)
+      (chart i) tensor ((extChartAt 𝓘(ℝ,Model) (chart i)) x) angle time
+  have reached : observe ((extChartAt 𝓘(ℝ,Model) (chart i)).symm stamp.1)
+      (shape stamp,fast stamp) = nominal :=
+    congrArg₂ observe ((extChartAt 𝓘(ℝ,Model) (chart i)).left_inv hx) period
+  let physical := fun w : Host =>
+    observe ((extChartAt 𝓘(ℝ,Model) (chart i)).symm w.1.1) (shape w.1,fast w.1)
+  have read (a : ledger.Address i true) (v : Vg)
+      (seen : a.physicalAt ledger x hx stamp kernel frames v) :
+      a.nominalJetPair ledger = nominal := by
+    obtain ⟨carried,Q,_,_,atQ,_⟩ := seen
+    have pair : a.nominalJetPair ledger = physical a.mark := Prod.ext carried.1 carried.2
+    exact pair.trans ((congrArg physical atQ).trans reached)
+  have short : (t:ℝ) ≤ δ₀ := by linarith only [t.property,fits]
+  have active : Metric.ball y t ⊆ E :=
+    Metric.ball_subset_closedBall.trans
+      (Metric.closedBall_subset_closedBall (by linarith only [t.property]))
+  have atCenter := (nearAt y (active (Metric.mem_ball_self t.property))).trans_le tiny
+  have select : ∀ v ∈ (N.row y).ker,
+      stressMetricForm g x ((originalChartTensorEquiv tensor hx).symm v)
+        ((originalChartTensorEquiv tensor hx).symm v) = 1 →
+      ∃ l : bank.Label i true, bank.Hit l N y x hx stamp kernel frames v := by
+    intro v hv hunit
+    obtain ⟨Q,unitQ,memQ,valid,close⟩ := recovered v hv hunit
+    let w : Host := (stamp,originalChartTensorEquiv tensor hx Q)
+    obtain ⟨l,z₀,mem,atOld,carried⟩ := bank.select i true w valid frames
+    let adr := bank.matched l z₀ mem
+    have here : adr.physicalAt ledger x hx stamp kernel frames v :=
+      ⟨carried,Q,unitQ,memQ,atOld,close.trans_le tiny⟩
+    have closeStem : ‖v-z₀.val.1.2‖ < shellRadius := by
+      change ‖v-adr.mark.2‖ < shellRadius
+      rw [atOld]
+      exact close.trans_le tiny
+    have nearStem : _root_.dist (N.row y,fderiv ℝ N.row y) (adr.nominalJetPair ledger)
+        < shellRadius := by
+      rw [read adr v here]
+      exact atCenter
+    exact ⟨l,z₀,mem,here,bank.frozen_open_box l z₀ mem N y atN v closeStem nearStem⟩
+  have registered : ∀ (l : bank.Label i true) (v : Vg),
+      bank.Hit l N y x hx stamp kernel frames v →
+      ∃ live : l.1.val.core ×ˢ orthogonalOutputActions Output,
+      ∃ member : live ∈ (bank.family i true l.1).window l.2,
+        (bank.matched l live member).nominalJetPair ledger = nominal := by
+    intro l v hit
+    obtain ⟨live,mem,seen,_⟩ := hit
+    exact ⟨live,mem,read _ _ seen⟩
+  obtain ⟨P,ident,win,forced,signed,menu,witness⟩ :=
+    bank.material_haar_room_on_ball_at_scale (N:=N) hx stamp kernel frames
+      (registeredStressCoordinateMetric_positive n) stress (fun _ _ => by infer_instance)
+      (fun _ k => nativeSamplingUnitBall_compact k) (fun _ k => nativeSamplingUnitBall_pos k volume)
+      angular angular.property below atN demand t t.property (short.trans tiny)
+      (force.mono Metric.ball_subset_closedBall) graph into coordinates inclusion
+      (active.trans domain) nominal (fun z hz => (nearAt z (active hz)).le.trans tiny)
+      select registered
+  have common : menu.CommonPair bank hx stamp kernel frames nominal := by
+    intro j l
+    obtain ⟨v,_,_,hit⟩ := (menu.selected (menu.index j).val).mp (menu.index j).property
+    exact registered l v hit
+  refine ⟨P,ident,win,forced,signed,menu,witness,common,?_,?_⟩
+  · intro j l frozen
+    obtain ⟨observer,member,pair⟩ := common j
+    refine ⟨observer,member,?_⟩
+    intro live z hz
+    have move : _root_.dist (frozen.mark,frozen.action) (live.mark,live.action) < δ₀ :=
+      ((bank.family i true l.1).stem_near l.2 observer member).trans_le
+        (by linarith only [positive])
+    rw [win] at hz
+    have price := nearAt z (active hz)
+    rw [← pair] at price
+    exact (max_lt_iff.mpr ⟨move,price⟩).trans_le tiny
+  · intro j l
+    obtain ⟨v,hv,_,live,member,seen,_⟩ :=
+      (menu.selected (menu.index j).val).mp (menu.index j).property
+    exact ⟨v,hv,live,member,seen,read _ _ seen⟩
+
+end Reports
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
