@@ -64,8 +64,9 @@ private theorem slots_to_true_field (n : ℕ) :
       rw [Fintype.sum_prod_type]
       simp only [map_sum,map_smul,ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
         smul_eq_mul,Finset.mul_sum]
+      conv_lhs => rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      change b.repr u i * (b.repr v j * G z (b i) (b j)) =
+      change b.repr v j * (b.repr u i * G z (b i) (b j)) =
         G z (b i) (b j) * (b.repr u i * b.repr v j)
       ring
 
