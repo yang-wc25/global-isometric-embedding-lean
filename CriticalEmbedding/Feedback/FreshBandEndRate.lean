@@ -114,7 +114,7 @@ theorem broad_measured_strain (par : PhysicalFeedbackParameters n stage)
   refine Finset.sum_le_sum (fun i _ => ?_)
   by_cases hi : live i
   · simp only [if_pos hi,mul_assoc]
-    exact mul_le_mul_of_nonneg_left (data i hi) (Real.sqrt_nonneg _)
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (data i hi) (Real.sqrt_nonneg (mass i))
   · simp only [if_neg hi,zero_mul,le_refl]
 
 #print axioms broad_placed_tail
