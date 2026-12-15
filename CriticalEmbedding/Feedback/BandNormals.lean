@@ -191,5 +191,85 @@ theorem local_price_total
 
 #print axioms local_price_total
 
+open IsManifold
+
+/-- The mean is exactly the one made by `means family s`. Here the receipts
+are bought at `H` on those same bands, not lifted from the packet grade.
+A narrower observer only reduces the derivative multipliers. -/
+theorem signed_band_high_mean {depth : ℕ}
+    (site : Site) (family : Fin depth → PhysicalBand n M) (s fee : Fin depth → ℝ)
+    (v₀ v : Pos) (hv : (v₀:ℝ) ≤ 1) (fits : (v:ℝ) ≤ v₀) (c : ℝ≥0)
+    (sale : ∑ i, |s i| * fee i ≤ (c:ℝ))
+    (H : ℕ) (piece : ∀ i, LocalNormals S site (family i) H v₀ (fee i)) (b : idx) :
+    ForcingJet H v (site.chart b).target (site.obs b)
+      (fderiv ℝ ((finiteNormalMean Finset.univ (means family s)).field ∘
+        ((site.chart b).symm : X → M))) ((c:ℝ) * site.δ^(-1:ℝ) / (v:ℝ)) := by
+  let ob := site.chart b
+  let W := finiteNormalMean Finset.univ (means family s)
+  let f := fun a : NormalIndex family =>
+    ((family a.1).field a.2).field ∘ (ob.symm : X → M)
+  let g := fun a : NormalIndex family => s a.1 • f a
+  have orig : W.field ∘ (ob.symm : X → M) = ∑ a, g a := by
+    rw [← (normalIndex family).sum_comp g]
+    funext y
+    simp only [W,finiteNormalMean,Function.comp_apply,Finset.sum_apply] <;> rfl
+  have chart : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
+  have smooth : ContDiffOn ℝ ∞ (W.field ∘ (ob.symm : X → M)) ob.target := fun z hz =>
+    ((W.smooth.contMDiffAt.comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas chart hz)).contDiffAt).contDiffWithinAt
+  have jet := ((contDiffOn_infty_iff_fderiv_of_isOpen ob.open_target).mp smooth).2
+  have dn : 0 ≤ site.δ^(-1:ℝ) :=
+    Real.rpow_nonneg (Real.rpow_nonneg site.positive.le site.exponent) _
+  refine ⟨jet,jet.of_le (by simp),div_nonneg (mul_nonneg c.2 dn) v.property.le,?_⟩
+  intro k hk z hz
+  have target : z ∈ ob.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz
+  let body := fun a : NormalIndex family =>
+    (site.chart ((piece a.1).owner a.2)).symm '' ((piece a.1).chart a.2).support
+  let value := fun a : NormalIndex family => normalMeanOccupiedPrice (body a) (ob.symm z)
+    ((normalMeanChartPrice site H:ℝ)*((piece a.1).source a.2).positionPrice ((piece a.1).chart a.2))
+  have regular (a : NormalIndex family) : ContDiffAt ℝ (k+1:ℕ) (f a) z :=
+    ((((family a.1).field a.2).smooth.contMDiffAt.comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas chart target)).contDiffAt).of_le (by simp)
+  have row (a : NormalIndex family) :
+      (v₀:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (f a) z‖ ≤ value a / (v₀:ℝ) := by
+    let D := piece a.1
+    let P := (family a.1).field a.2
+    by_cases hit : ob.symm z ∈ body a
+    · have table := RealizedNormalMean.placed_native_velocity (D.chart a.2) (D.source a.2) P
+        (D.kernel a.2) (D.germ a.2)
+      have charge := placedNormalMean_observed site (D.owner a.2) (D.chart a.2) P hv
+        (D.body a.2) (D.support a.2) table b z hz k hk
+      simpa only [f,value,normalMeanOccupiedPrice,if_pos hit,mul_div_assoc] using charge
+    · have off : ob.symm z ∉ tsupport P.field := fun h => hit (D.support a.2 h)
+      change (v₀:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (P.field ∘ (ob.symm : X → M)) z‖ ≤ _
+      rw [placedNormalMean_zero_off site P b z hz off k,norm_zero,mul_zero]
+      simp only [value,normalMeanOccupiedPrice,if_neg hit,zero_div,le_rfl]
+  have sum : ∑ a : NormalIndex family, |s a.1| * value a ≤ (c:ℝ) * site.δ^(-1:ℝ) := by
+    unfold NormalIndex
+    rw [Fintype.sum_sigma]
+    refine le_trans (b:=∑ i, |s i| * (fee i * site.δ^(-1:ℝ))) ?_ ?_
+    · refine Finset.sum_le_sum fun i _ => ?_
+      simp only [← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left ((piece i).price b z hz) (abs_nonneg _)
+    · simpa only [← mul_assoc,← Finset.sum_mul] using mul_le_mul_of_nonneg_right sale dn
+  have reg (a : NormalIndex family) (_ : a ∈ Finset.univ) :
+      ContDiffAt ℝ (k+1:ℕ) (g a) z := (regular a).const_smul (s a.1)
+  change (v:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ (W.field ∘ (ob.symm : X → M))) z‖ ≤ _
+  rw [norm_iteratedFDeriv_fderiv,orig,iteratedFDeriv_sum_apply reg]
+  refine (mul_le_mul (pow_le_pow_left₀ v.property.le fits k) (norm_sum_le _ _)
+    (norm_nonneg _) (pow_nonneg v₀.property.le _)).trans ?_
+  refine le_trans ?_ ((div_le_div_of_nonneg_right sum v₀.property.le).trans
+    (div_le_div_of_nonneg_left (mul_nonneg c.2 dn) v.property fits))
+  rw [Finset.mul_sum,Finset.sum_div]
+  refine Finset.sum_le_sum fun a _ => ?_
+  dsimp only [g]
+  rw [iteratedFDeriv_const_smul_apply (regular a),norm_smul,Real.norm_eq_abs,
+    mul_left_comm,mul_div_assoc]
+  exact mul_le_mul_of_nonneg_left (row a) (abs_nonneg _)
+
+#print axioms signed_band_high_mean
+
 end PhysicalBand
 end CriticalEmbedding.Feedback
