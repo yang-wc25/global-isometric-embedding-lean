@@ -59,7 +59,7 @@ private theorem unit_index {q : ℕ} (V : GlobalSamplingPrimary (Fin q) n M) :
   cases V with
   | mk re im sre sim =>
     simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,GlobalSamplingPrimary.reweight,
-      unit,id_eq,Real.sqrt_one,one_smul]
+      unit,Function.comp_apply,id_eq,Real.sqrt_one,one_smul] <;> rfl
 
 /-- Coincident spatial centers and repeated angular atoms stay distinct.
 The unit index is only an identity on already-weighted *positions*. -/
@@ -81,16 +81,20 @@ theorem selected_register_zero (phase : Key → X → ℝ) (clock : Key → ℝ)
   let cells := fixedLabelCells N
   let law := primaryAtomicLaw (fun _ : Fin N => (1:ℝ))
   have identity : cells.positions law id flat = flat := unit_index flat
-  have primary : cells.weightField law id flat (fun _ => d^2) = (U₀).weight := by
-    unfold MeanSamplingCells.weightField
-    rw [identity] <;> rfl
+  let mean := fun R : GlobalSamplingPrimary (Fin N) n M =>
+    let W : QuarticWeight n M :=
+      ⟨N,0,R.realPosition,R.imagPosition,contMDiff_const,R.realSmooth,fun _ => d^2⟩
+    let C := LiftedWeightCarriers.integer W sampledPrimaryLabel phase clock
+    formalTrigMean (physicalGramCoefficients C C e y u v)
+  let diag := fun R : GlobalSamplingPrimary (Fin N) n M =>
+    ∑ j, R.chartMean e j y u v
   have checked := sampled_registered_zero_coefficient cells law id flat
     (fun _ => d^2) phase clock e y u v
-  dsimp only at checked
-  rw [primary,identity] at checked
+  have result : mean flat = diag flat :=
+    (congrArg mean identity.symm).trans (checked.trans (congrArg diag identity))
   let read := fun j : J => (V j.1.1 j.1.2).chartMean e j.2.2 y u v
   calc
-    _ = ∑ a : Fin N, read (σ a) := checked
+    _ = ∑ a : Fin N, read (σ a) := result
     _ = ∑ j : J, read j := σ.sum_comp read
     _ = _ := by
       change (∑ j : (Σ p : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms p.1 p.2).count),
@@ -190,6 +194,7 @@ theorem measured_register_residual (H : I₁ → Demand) (gain : ℝ) (o : L)
   change (mixedChartLift site U₀ U₀ U₀ (0 : Fin 2).castSucc).formalMean o e u v y =
     quarticPacketComponent e u v site.demand.val y -
       ∑ i, ∑ p, ∑ a, (V i p).chartMean e a y u v at mean
+  dsimp only [Pi.neg_apply]
   rw [mean]
   simp only [target,Pi.neg_apply,measuredCompactError,ContinuousLinearMap.smul_apply,smul_eq_mul,
     ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply,← Finset.mul_sum,Finset.sum_sub_distrib]
@@ -279,6 +284,7 @@ theorem selected_secondary_component (H : I₁ → Demand) (gain : ℝ) (o : L)
     change (mixedChartLift site U₀ U₀ U₀ (0 : Fin 2).castSucc).formalMean o e u v y =
       quarticPacketComponent e u v site.demand.val y -
         ∑ i, ∑ p, ∑ j, ((atoms i p).positions (V i p)).chartMean e j y u v at read
+    dsimp only
     rw [read,formula]
     ring
 #print axioms selected_secondary_component
@@ -342,6 +348,7 @@ theorem selected_secondary_powered (H : I₁ → Demand) (gain : ℝ) (o : L)
       change (mixedChartLift site U₀ U₀ U₀ (0 : Fin 2).castSucc).formalMean o e u v y =
         quarticPacketComponent e u v site.demand.val y -
           ∑ i, ∑ p, ∑ a, (V i p).chartMean e a y u v at read
+      dsimp only
       rw [same,read]
       ring
     have smooth : ContDiffOn ℝ k (fun y => gain * physical y - sample y) e.target :=
