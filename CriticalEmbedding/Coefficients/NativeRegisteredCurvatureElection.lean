@@ -391,6 +391,71 @@ theorem BufferedGaussianProgram.to_registered_executed_program (href : ContMDiff
 
 /-- The actual affine field and incoming collars of the selected graph.
 The switch derivative survives the election for use in the chart readers. -/
+theorem NamedBufferedGaussianGraphFiber.elect_registered_executed_program_with_masks (large : physicalSchurThreshold≤n)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
+    (f₀ : «D».Inputs → M → ℝ) (hf₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ)) (library : BankCutoffLibrary (I:=IM) bank)
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ))
+    (fiber : NamedBufferedGaussianGraphFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm)
+    (inside : ∀ i, tsupport (atlas.part i) ⊆ windows.window i)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+      dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
+    let raw' := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+    let smoothRaw : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw' j) :=
+      fun j => (hf₀ j).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
+    let base' : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+    ∃ ρ∈old, ∃ sf∈old, ∃ θ∈bank, ∃ sw∈bank,
+      ∃ (K O : Site → Set M) (d ds : Site → M → ℝ) (η : ℝ),
+      InstalledRewrittenSites (I:=IM) pos «D».name raw' base' ρ sf θ sw K O d ds η ∧
+      (∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) ∧
+      ∃ (copies : ClosedCopyPrograms «D».name K d ds) (χ : Site → M → ℝ),
+        (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1) ∧
+        (∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1}) ∧
+        (∀ J : Finset (RetainedSite n («D».beforePulse+1)),(⋂ i∈J,tsupport (χ i))=∅ ↔ (⋂ i∈J,tsupport (d i))=∅) ∧
+        ∃ code∈region,
+        ∀ δ : ℝ,0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)),
+        IsOpen J → base'∈J → ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m)∈J ∧
+          NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds lowerₚ upperₚ C code z m ∧
+          ∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
+            SignedSolvedAt «D» raw' z m ρ θ d ds δ C code ε ∧
+            ElectedPulseGeometry «D» raw' z seed m ρ sf θ d ds ε δ C code b g weight r ∧
+            WholePaymentFirsts.{_,0,0} «D» z m raw' sf d ds C code (originalPaidCopyWeight K copies) ε
+              (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+                restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw' i x) ε) ∧
+            GraphDebitPrices «D» raw' z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+            RegisteredExecutedProgram (qFrame:=qFrame) (b:=b) («D»:=«D») (raw:=raw') (z:=z) (m:=m)
+              (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+              (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+              (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+              (hh:=hh) (rawSmooth:=smoothRaw)
+              (core:=K) (copies:=copies)
+              identify dual axis windows support cut hcb hdb imm := by
+  classical
+  intro raw' smoothRaw base'
+  obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
+    code,inCode,detect,pick⟩ := fiber
+  refine ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,prog.switch_smooth,copies,χ,inner,layer,nerve,code,inCode,?_⟩
+  intro δ posδ J opened «near»
+  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened «near»
+  obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
+  have buy := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ δ
+    sites tubes (library.1 θ hθ) code C candidate copies coupled
+  refine ⟨z,m,member,candidate,?_⟩
+  intro upper positive
+  obtain ⟨ε,interval,⟨solved,geom,buffer,prices⟩,firsts⟩ := buy upper positive
+  refine ⟨ε,interval,solved,geom,(@firsts),prices,?_⟩
+  exact BufferedGaussianProgram.to_registered_executed_program (b:=b) (hh:=hh) (seed:=seed)
+    (rawSmooth:=smoothRaw) (core:=K) (copies:=copies) (qFrame:=qFrame)
+    identify dual axis windows support cut hcb hdb
+    href imm inner prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth
+    sites.layout.selector_plateau layer (@firsts) hn hz solved prices large geom buffer inside hdist
+
+/-- Forget the additional mask readings while keeping the original election. -/
 theorem NamedBufferedGaussianGraphFiber.elect_registered_executed_program (large : physicalSchurThreshold≤n)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
@@ -431,29 +496,19 @@ theorem NamedBufferedGaussianGraphFiber.elect_registered_executed_program (large
               (hh:=hh) (rawSmooth:=smoothRaw)
               (core:=K) (copies:=copies)
               identify dual axis windows support cut hcb hdb imm := by
-  classical
-  intro raw' smoothRaw base'
-  obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
-    code,inCode,detect,pick⟩ := fiber
-  refine ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,prog.switch_smooth,copies,χ,code,inCode,?_⟩
-  intro δ posδ J opened «near»
-  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened «near»
-  obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
-  have buy := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ δ
-    sites tubes (library.1 θ hθ) code C candidate copies coupled
-  refine ⟨z,m,member,candidate,?_⟩
-  intro upper positive
-  obtain ⟨ε,interval,⟨solved,geom,buffer,prices⟩,firsts⟩ := buy upper positive
-  refine ⟨ε,interval,solved,geom,(@firsts),prices,?_⟩
-  exact BufferedGaussianProgram.to_registered_executed_program (b:=b) (hh:=hh) (seed:=seed)
-    (rawSmooth:=smoothRaw) (core:=K) (copies:=copies) (qFrame:=qFrame)
-    identify dual axis windows support cut hcb hdb
-    href imm inner prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth
-    sites.layout.selector_plateau layer (@firsts) hn hz solved prices large geom buffer inside hdist
+  obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,hflag,copies,χ,_,_,_,code,inCode,pick⟩ :=
+    NamedBufferedGaussianGraphFiber.elect_registered_executed_program_with_masks
+      (qFrame:=qFrame) (hh:=hh) (seed:=seed) (weight:=weight) (weak:=weak) (fields:=fields)
+      («D»:=«D») (b:=b) (g:=g) (C:=C) (g₀:=g₀) (h₇:=h₇)
+      (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
+      identify dual axis windows support cut hcb hdb large href imm r Nmin f₀ hf₀ t
+      old bank library w region fiber inside hdist
+  exact ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,hflag,copies,χ,code,inCode,pick⟩
 
 #print axioms RegisteredCurvatureOffer
 #print axioms RegisteredExecutedProgram
 #print axioms BufferedGaussianProgram.to_registered_executed_program
+#print axioms NamedBufferedGaussianGraphFiber.elect_registered_executed_program_with_masks
 #print axioms NamedBufferedGaussianGraphFiber.elect_registered_executed_program
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
