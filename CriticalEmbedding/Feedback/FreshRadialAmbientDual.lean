@@ -55,7 +55,7 @@ theorem freshRadial_close_unit {E₀ : Type*} [NormedAddCommGroup E₀]
     change ‖U v - v‖ ≤ 1/2 * ‖v‖ at h
     rw [hv, zero_sub, norm_neg] at h
     exact norm_eq_zero.mp (le_antisymm (by linarith) (norm_nonneg v))
-  have sur : Surjective U := (LinearMap.injective_iff_surjective (U.toLinearMap)).mp inj
+  have sur : Surjective U := (LinearMap.injective_iff_surjective (f:=U.toLinearMap)).mp inj
   exact ⟨(LinearEquiv.ofBijective U.toLinearMap ⟨inj,sur⟩).toContinuousLinearEquiv,rfl⟩
 
 theorem freshRadial_inverse_early (J : ℕ) (P : ℝ) :
