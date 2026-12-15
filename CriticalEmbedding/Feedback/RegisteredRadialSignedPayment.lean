@@ -90,8 +90,10 @@ theorem registered_radial_signed_payment (R N : NormalMeanChart S k F e σ)
     rw [N.complexColumnMark_value]
     exact mul_le_mul fee stress.le hr.le
       ((show 0 ≤ minMass * (1/2:ℝ) * r^2 by positivity).trans fee)
-  have integral := integral_mono (integrable_const amount)
-    ((ContinuousLinearMap.apply ℝ ℝ q).integrable_comp original) compare
+  have integral : (∫ _ : K, amount ∂law) ≤ (∫ θ, N.primaryIntegrand z (mark θ) q ∂law) := by
+    have test : Integrable (fun θ => N.primaryIntegrand z (mark θ) q) law :=
+      (ContinuousLinearMap.apply ℝ ℝ q).integrable_comp original
+    exact integral_mono (integrable_const amount) test compare
   refine (mul_le_mul_of_nonneg_left low nonneg).trans ?_
   change amount * law.real univ ≤ (∫ θ,N.primaryIntegrand z (mark θ) ∂law) q
   rw [ContinuousLinearMap.integral_apply original]
