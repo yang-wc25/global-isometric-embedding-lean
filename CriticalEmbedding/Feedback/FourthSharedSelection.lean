@@ -44,10 +44,6 @@ private theorem fourth_named_slot {C : Type*} [Fintype C]
   exact (congrArg (fun q : Key →₀ ℤ ↦ q (.inr j)) same).symm.trans (old a j)
 
 section OldSlots
-variable (base : Site) (old newF : Key → M → ℝ) (freq nextF : Key → ℝ)
-  (eq : ∀ j, newF (.inl j) = old (.inl j))
-  (eq' : ∀ j, nextF (.inl j) = freq (.inl j))
-
 private theorem phase_ext {P : QuarticWeight n M} (p q : WeightCarrierTable P)
     (h : p.phase = q.phase) : p = q := by
   rcases p with ⟨f,u⟩
@@ -56,8 +52,10 @@ private theorem phase_ext {P : QuarticWeight n M} (p q : WeightCarrierTable P)
   subst g
   rfl
 
-include eq eq' in
-private theorem same_carrier_table (T : Weight) (first : ∀ i j, T.label i (.inr j) = 0)
+private theorem same_carrier_table (base : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (old newF : Key → M → ℝ) (freq nextF : Key → ℝ)
+  (eq : ∀ j, newF (.inl j) = old (.inl j))
+  (eq' : ∀ j, nextF (.inl j) = freq (.inl j))
+    (T : Weight) (first : ∀ i j, T.label i (.inr j) = 0)
     (a : L) :
     WeightCarrierTable.integer T.weight T.label ((base.withMaterialPhases newF nextF).phase a) ((base.withMaterialPhases newF nextF).wavelength a) =
     WeightCarrierTable.integer T.weight T.label ((base.withMaterialPhases old freq).phase a) ((base.withMaterialPhases old freq).wavelength a) := by
@@ -73,8 +71,10 @@ private theorem same_carrier_table (T : Weight) (first : ∀ i j, T.label i (.in
   | inl j => rw [eq j,eq' j]
   | inr j => exact (Finsupp.mem_support_iff.mp hl (first i j)).elim
 
-include eq eq' in
-private theorem same_ordered_gram (P Q : Weight)
+private theorem same_ordered_gram (base : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (old newF : Key → M → ℝ) (freq nextF : Key → ℝ)
+  (eq : ∀ j, newF (.inl j) = old (.inl j))
+  (eq' : ∀ j, nextF (.inl j) = freq (.inl j))
+    (P Q : Weight)
     (p : ∀ i j, P.label i (.inr j) = 0) (q : ∀ i j, Q.label i (.inr j) = 0)
     (a : L) (u v z : X) :
     let after := fun T : Weight ↦ T.carriers ((base.withMaterialPhases newF nextF).phase a) ((base.withMaterialPhases newF nextF).wavelength a)
@@ -90,11 +90,13 @@ private theorem same_ordered_gram (P Q : Weight)
   exact congrArg₂ read (same_carrier_table base old newF freq nextF eq eq' P p a)
     (same_carrier_table base old newF freq nextF eq eq' Q q a)
 
-include eq eq' in
 /-- Freeze all three registered orders *before* buying any of the
 new letters. The zero tensor is an equality on the original manifold,
 not only an identity in a fixed observer or after projection. -/
-theorem fourth_previous_seed (U V Z : Weight)
+theorem fourth_previous_seed (base : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (old newF : Key → M → ℝ) (freq nextF : Key → ℝ)
+  (eq : ∀ j, newF (.inl j) = old (.inl j))
+  (eq' : ∀ j, nextF (.inl j) = freq (.inl j))
+    (U V Z : Weight)
     (hu : ∀ i j, U.label i (.inr j) = 0) (hv : ∀ i j, V.label i (.inr j) = 0)
     (hz : ∀ i j, Z.label i (.inr j) = 0) :
     mixedFourthZeroTensor (base.withMaterialPhases newF nextF) U V Z = mixedFourthZeroTensor (base.withMaterialPhases old freq) U V Z ∧
