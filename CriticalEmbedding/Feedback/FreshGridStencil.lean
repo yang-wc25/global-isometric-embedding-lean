@@ -103,7 +103,8 @@ theorem fresh_spatial_cut (E : T₀ → ℝ) (w : Pos₀) {h : ℝ} (hh : h ∈ 
     (ContinuousLinearMap.lsmul ℝ ℝ) ContinuousLinearMap.opNorm_lsmul_le fj (bounds y)
   have out := full.2.2 N le_rfl y (mem_singleton y)
   rw [mul_assoc ((2:ℝ)^N*F) C]
-  simpa only [one_pow,one_mul,ContinuousLinearMap.lsmul_apply] using out
+  simp only [one_pow,one_mul,ContinuousLinearMap.lsmul_apply] at out
+  exact out
 
 
 def freshSpatialInterpolant (E : T₀ → ℝ) (w : Pos₀) (h : ℝ) (x : X₀) (z : Z)
