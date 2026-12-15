@@ -171,7 +171,8 @@ theorem outer_price (sub : c.domain ⊆ N.domain)
   let Xr := ContinuousLinearMap.smulRightL ℝ X X
   have freq : ContinuousOn (fun q => Xr (T.frequency q)) K :=
     Xr.continuous.comp_continuousOn (T.frequency_smooth.continuousOn.mono (ki.trans W.inside))
-  obtain ⟨price,reserve⟩ := ck.exists_bound_of_continuousOn freq
+  have priceReg : ContinuousOn (fun q => ‖Xr (T.frequency q)‖) K := freq.norm
+  obtain ⟨price,reserve⟩ := ck.exists_bound_of_continuousOn priceReg
   let fee := (2:ℝ)^J * P * ((2+|price|)*C₀)
   have hfee : 0 ≤ fee := by dsimp [fee]; positivity
   refine ⟨rate,hr,⟨fee,hfee⟩,?_⟩
@@ -204,7 +205,8 @@ theorem outer_price (sub : c.domain ⊆ N.domain)
     have same := profile_injective (T.frequency q) (T.center q) d B.realShape B.imagShape
       (fun u => (V u).1) (fun u => (V u).2) (realPart.trans recov.1.symm) (imagPart.trans recov.2.symm)
     have hd : (d:ℝ) ∈ Icc (0:ℝ) 1 := ⟨d.property.le,d1⟩
-    have hz : ‖Xr (T.frequency q)‖ ≤ |price| := (reserve q hq).trans (le_abs_self _)
+    have hz : ‖Xr (T.frequency q)‖ ≤ |price| :=
+      ((Real.le_norm_self _).trans (reserve q hq)).trans (le_abs_self _)
     have read₀ := signed_read N.stress σ G N.frame str (T.frequency q) (T.center q) d
       A.1 A.2 ab.1 ab.2
     let O := (fun u : X => T.center q + (d:ℝ) • u) ⁻¹' N.domain
@@ -385,8 +387,8 @@ theorem freshRadial_schwartz_history [FiniteDimensional ℝ P] [MeasurableSpace 
   obtain ⟨_,cutPrice⟩ := freshRadial_cut_pressure par
   have rho := cutPrice site.positive site.small thin
   have center : T.center p = z := family.center p
-  have applyPrice := cost p (maps z home t ht θ hθ) d slow (3*ρ) rho.1
-  dsimp only at applyPrice
+  have applyPrice := cost p (maps z home t ht θ hθ) d slow (3*ρ) rho.1 (site:=site)
+  try dsimp only at applyPrice
   rw [center] at applyPrice
   exact applyPrice Z ctr width same re im body
 
