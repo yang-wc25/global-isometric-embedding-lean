@@ -52,7 +52,7 @@ private theorem scalar_transition (e f : OpenPartialHomeomorph M X)
       (norm_nonneg _)).trans (paid.budget.2.2 a (ha.trans hk) _ (mem_singleton _))
   have compose := norm_iteratedFDerivWithin_comp_le (n := k) (s := U) (t := e.target)
     paid.smooth (maximalTransition_contDiffOn he hf) (by simp) e.open_target.uniqueDiffOn
-    op.uniqueDiffOn maps here (C := C/(d:ℝ)^k) (D := T) outer (fun p hp hp' ↦ by
+    op.uniqueDiffOn maps here (C := C/(d:ℝ)^k) («D» := T) outer (fun p hp hp' ↦ by
       rw [iteratedFDerivWithin_of_isOpen p op here]
       exact pr p hp (by omega))
   have fac : (k.factorial:ℝ) ≤ (N.factorial:ℝ) := by exact_mod_cast Nat.factorial_le hk
