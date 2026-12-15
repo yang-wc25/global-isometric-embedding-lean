@@ -43,7 +43,8 @@ private theorem paid_derivative_composition {n : ℕ} {V W : Type*}
       have raw := paid.2 i (by omega) x hx
       rw [norm_iteratedFDeriv_fderiv] at raw
       rw [pow_succ',mul_assoc]
-      exact (mul_le_of_le_one_left (by positivity) unit).trans raw
+      exact (mul_le_of_le_one_left (mul_nonneg (pow_nonneg b.property.le i)
+        (norm_nonneg (iteratedFDeriv ℝ (i+1) row x))) unit).trans raw
   have lift : ForcingJet (J+1) b Ω U (P ∘ row) p :=
     cost b Ω U row opened inside smooth (reg.comp smooth maps) jet
       (fun x hx ↦ ⟨reg.contDiffAt (op.mem_nhds (maps (inside hx))),outer x hx⟩)
@@ -99,7 +100,7 @@ theorem exists_material_projection_prices {n k : ℕ}
     have around : Continuous (fun T : S →L[ℝ] E k ↦ T.comp R) := continuous_id.clm_comp_const R
     have many : ∀ᶠ T : S →L[ℝ] E k in 𝓝 B, (T.comp R).IsInvertible :=
       around.continuousAt.preimage_mem_nhds inv.eventually_nhds
-    change ∀ᶠ T in 𝓝 B, Surjective T
+    change ∀ᶠ T : S →L[ℝ] E k in 𝓝 B, Surjective T
     filter_upwards [many] with T hT
     exact fun w ↦ ⟨R ((T.comp R).inverse w),hT.self_apply_inverse w⟩
   have reg : ContDiffOn ℝ ∞ P O :=
@@ -134,7 +135,7 @@ theorem exists_graph_projection_price {n k : ℕ}
   have eqn : graphMaterialProjection N = (fun z ↦ metricKernelProjection met (N.row z)) := by
     funext z
     unfold graphMaterialProjection
-    rw [fixed] <;> rfl
+    rw [fixed]; rfl
   rw [eqn]
   exact buy b unit N.domain U N.openDomain inside N.row (fun x hx ↦ N.onto x hx)
     N.rowSmooth paid right
