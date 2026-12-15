@@ -130,10 +130,11 @@ theorem freshCellRate_stage
     rintro ⟨u,w,θ⟩ ⟨hu,hw,hθ⟩
     have c := freshCellRate_smooth tensor metric basis src cell L₀ μ
       (paid w hw) _ (gate w hw u hu θ hθ)
-    exact (c.continuousAt.comp (show ContinuousAt sh (u,w,θ) from
-      (show Continuous sh by unfold sh; fun_prop).continuousAt)).continuousWithinAt
-  obtain ⟨η,hη,move⟩ := Metric.uniformContinuousOn_iff.mp
-    (cu.uniformContinuousOn_of_continuous cont) ε ep
+    have reg : ContinuousAt f (sh (u,w,θ)) := c.continuousAt
+    have sm : Continuous sh := by unfold sh; fun_prop
+    exact (reg.comp sm.continuousAt).continuousWithinAt
+  have uc : UniformContinuousOn (f ∘ sh) U := cu.uniformContinuousOn_of_continuous cont
+  obtain ⟨η,hη,move⟩ := (Metric.uniformContinuousOn_iff (s:=U) (f:=f ∘ sh)).mp uc ε ep
   let b := min cap (η / 2)
   have bp : 0 < b := lt_min cp (half_pos hη)
   let a₀ := (b/R)^(σ⁻¹)
@@ -155,7 +156,7 @@ theorem freshCellRate_stage
     simpa [Prod.dist_eq,Real.dist_eq,abs_of_nonneg hu.1,max_eq_left hu.1] using du
   have z : ((0:ℝ),w,θ) ∈ U := ⟨⟨le_rfl,cp.le⟩,hw,hθ⟩
   have y : (u,w,θ) ∈ U := ⟨⟨hu.1,bound⟩,hw,hθ⟩
-  have close : dist (f (u • θ,w)) (f ((0:ℝ) • θ,w)) < ε := move y z diff
+  have close : dist (f (u • θ,w)) (f ((0:ℝ) • θ,w)) < ε := move _ y _ z diff
   have same : f (0,w) = quadraticSurd cell.surd :=
     freshCellRate_eq tensor metric basis src cell L₀ μ (paid w hw)
   rw [zero_smul,same,Real.dist_eq] at close
