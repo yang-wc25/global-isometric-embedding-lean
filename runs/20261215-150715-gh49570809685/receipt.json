@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49570809685",
+  "timestamp_utc": "2026-12-15T15:14:18Z",
+  "commit_sha": "0b55f59abc1d1a70317a416a329f32d8486ad8ea",
+  "worker_session": "gh-actions-49570809685",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 27,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalAppendedRadialPair"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixedSheetLaw_joint",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_radial_pair_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_sheet_haar_bound",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_registered_radial_raw",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_cluster_marginal",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_cluster_pair_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_registered_radial_pair"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalAppendedRadialPair.lean": {
+      "bytes": 31365,
+      "git_blob_sha": "bc59fd7f24f44fb6c79ed9347e7447ac0e014885"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 422.93,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalAppendedRadialPair",
+      "exit_code": 1,
+      "duration_sec": 420.74,
+      "output_bytes": 3934234
+    }
+  ]
+}
