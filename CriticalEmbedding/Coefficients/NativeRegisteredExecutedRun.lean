@@ -7,6 +7,9 @@ import CriticalEmbedding.Coefficients.NativeProtectedMaterialTables
 import CriticalEmbedding.Endpoint.NativeFirstMetricExecution
 import CriticalEmbedding.Endpoint.NativeReachedWidth
 import CriticalEmbedding.Endpoint.NativeReachedMovement
+import CriticalEmbedding.Endpoint.NativeLateNormalizedJets
+import CriticalEmbedding.Coefficients.NativeRegisteredComparisonJets
+import CriticalEmbedding.Coefficients.NativeRegisteredAffineSlopes
 
 /-!
 # Execute the first step at the actual menu prices
@@ -445,6 +448,331 @@ def RegisteredInstalledOutcome {Tag Test : Type*} [Fintype Tag] [Fintype Test]
         registeredTaggedReceiver (q:=q) j β u plan r base phase wave
           (packet r) (owner r) (gap r) (loss r) (menu r (plan.quoteHistory r) (index r) tag))
 
+
+/-- The three rows used at one obstruction, at the smoothing width of
+that obstruction. The unweighted slope bound is also retained for
+transport on the normal plane. -/
+def RegisteredFrozenStage (qFrame : ℕ) (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+    (g : Draft.Metric n M) (F : M → Y) (μ : ℝ) (b : TransferBlock)
+    (r depth : ℕ) (p : State) (par : PhysicalFeedbackParameters n r)
+    (α chartPrice slopeCost lowCost highCost : ℝ) : Prop :=
+  let w := p.width*p.amplitude^b.ε
+  let σ := (s:ℝ)*μ
+  let native := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let pair := smoothedCorrectionPair b.grade w native.part native.chart native.cutoff p.position demand
+  let Fbar := installedPosition F pair.1 σ
+  ∃ wp : 0 < w, w ≤ 1 ∧ 2*w ≤ A.radius ∧
+  (∀ i, let K := A.observationSet c s i
+    let prior := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
+    let fn := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
+    (∀ k, 0 < k → k ≤ depth → ∀ z ∈ K,
+      w^k*‖μ⁻¹ • iteratedFDeriv ℝ (k+2) prior z‖ ≤ chartPrice+2) ∧
+    (∀ z ∈ K, ∀ v : X, α*‖v‖ ≤ ‖fderiv ℝ fn z v‖) ∧
+    WeightedJetBound 1 ⟨1,zero_lt_one⟩ K (fderiv ℝ fn) slopeCost ∧
+    WeightedJetBound depth ⟨w,wp⟩ K (fderiv ℝ fn) slopeCost) ∧
+  RegisteredComparisonRows j A qFrame 1 lowCost highCost c s hs g F μ b r depth p par
+
+/-- Pay the slope, all projected rows and the common first derivative
+before selecting a Hessian. The resulting single amplitude gate is
+chosen before the actual multiplier. Higher width limits can depend
+on that multiplier and the installed map, before any later test. -/
+theorem registered_frozen_stage_prices (qFrame shape : ℕ) (shapePos : 1 ≤ shape)
+    (L α guard chartPrice : ℝ) (ha : 0 < α) (hg : 0 < guard) (hc : 0 < chartPrice) :
+    ∃ lowCost > (0:ℝ), ∃ slopeCost highCost : ℕ → ℕ → ℝ,
+    (∀ r d, 1 ≤ slopeCost r d ∧ 0 < highCost r d) ∧
+    ∀ H : ℝ, 0 < H → ∃ slopeLimit > (0:ℝ),
+    ∀ (μ : ℝ), 0 < μ → μ ≤ 1 → μ ≤ slopeLimit →
+    ∀ (F : M → Y), ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F →
+    ∃ reserve : ℕ → ℕ → ℝ, (∀ r d, 0 < reserve r d) ∧
+    ∀ (B : PhysicalTransferBlocks A) (plan : SpatialGridPriceBook),
+      ObservedQuarticBlockPrices B (registeredBlockComparison plan) (registeredBlockVelocity plan) →
+    ∀ (g : Draft.Metric n M) (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1),
+      (∀ i z, z ∈ A.observationSet c s i → ∀ k ≤ shape,
+        ‖μ⁻¹ • iteratedFDeriv ℝ (k+2)
+          (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) z‖ ≤
+            chartPrice+1+(if k=0 then H else 1)) →
+    ∀ (r depth : ℕ) (p : State) (par : PhysicalFeedbackParameters n r)
+      (tail : ℕ → ℝ) (order : ℕ), 0 < r → (r = 1 → depth ≤ shape) →
+      PhysicalIterationStandard A c s hs B.block g F ((s:ℝ)*μ) r p →
+      p.amplitude ≤ finiteExitCap A B tail guard hg r →
+      ‖p.low A c s‖ < guard →
+      PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r order p →
+      (2 ≤ r → p.width*p.amplitude^(B.block r).ε ≤ reserve r depth) →
+        RegisteredFrozenStage j A qFrame c s hs g F μ (B.block r) r depth p par α
+          chartPrice (slopeCost r depth) lowCost (highCost r depth) := by
+  obtain ⟨lowCost,lowPos,highCost,highPos,first⟩ := exists_registered_comparison_rows
+    j A qFrame shape shapePos α L chartPrice guard 1 ha hc.le hg zero_le_one
+  choose slopeCost posSlope floor slopes using fun r depth : ℕ ↦
+    registered_native_slope_price A (Checks.outputGrade (blockExponent r)) depth L chartPrice guard
+  refine ⟨lowCost,lowPos,slopeCost,highCost,
+    fun r d ↦ ⟨(le_max_right _ _).trans (floor r d),highPos r d⟩,?_⟩
+  intro H hH
+  obtain ⟨slopeLimit,posLimit,atSlope⟩ := first H hH.le
+  refine ⟨slopeLimit,posLimit,?_⟩
+  intro μ hp unit small F smooth
+  obtain ⟨room,positive,frozen⟩ := atSlope μ hp small
+  choose limit posLimit₁ unitLimit native using fun d ↦ native_late_normalized_jets A F smooth μ hp d
+  let reserve := fun r d ↦ min (room r d) (limit d)
+  refine ⟨reserve,fun r d ↦ lt_min (positive r d) (posLimit₁ d),?_⟩
+  intro B plan book g c s hs original r depth p par tail order strict initial std cap low source late
+  have price := book.prices r
+  have allowed := cap.trans (finiteExitCap_le_uniform A B tail guard hg r)
+  obtain ⟨wp,wu,buffer⟩ := physicalUniformThreshold_buffer A B.block tail guard hg r
+    p.positive allowed p.width_pos p.width_le_one
+  let w := p.width*p.amplitude^(B.block r).ε
+  have prior (i : «ι») (k : ℕ) (pk : 0 < k) (hk : k ≤ depth)
+      (z : X) (hz : z ∈ A.observationSet c s i) :
+      w^k*‖μ⁻¹ • iteratedFDeriv ℝ (k+2)
+        (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) z‖ ≤ chartPrice+2 := by
+    by_cases eq : r = 1
+    · have used := original i z hz k (hk.trans (initial eq))
+      rw [if_neg pk.ne'] at used
+      exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ wp.le wu)).trans
+        (used.trans_eq (by ring))
+    have bound : w ≤ limit depth := (late (by omega)).trans (min_le_right _ _)
+    exact (native depth c s hs w wp.le bound i k pk hk z hz).trans (by linarith only [hc])
+  have compare := frozen c s hs B.block g F smooth original r depth p par order tail strict
+    price.1 price.2.1 std allowed low source
+    (fun later ↦ (late later).trans (min_le_left _ _)) (fun _ ↦ prior)
+  refine ⟨wp,wu,buffer,?_,?_⟩
+  · intro i K prior₀ fn
+    have lower (z : X) (hz : z ∈ K) (v : X) :=
+      ((source.native_source hs).2.2 i z hz).1.2 v
+    exact ⟨prior i,lower,slopes r depth c s hs B.block g F μ α smooth hp unit r order p
+      price.1 low.le source wp wu buffer i (prior i)⟩
+  unfold RegisteredComparisonRows
+  intro w₀ σ demand atlas pair Fbar i col bound fn ref row z hz
+  have full : depth ≤ if r=1 then shape else depth := by
+    split
+    · exact initial (by assumption)
+    · exact le_rfl
+  have read := compare i col bound z hz
+  exact ⟨read.1,fun k pk hk ↦ read.2 k pk (hk.trans full)⟩
+
+#print axioms RegisteredFrozenStage
+#print axioms registered_frozen_stage_prices
+
+section
+variable {j A}
+open Installation.PolarGap
+
+/-- Restrict the actual tables to a subwindow after a column has been
+chosen. The column enters the same smoothed normal row. -/
+theorem RegisteredFrozenStage.on_observation_window {qFrame : ℕ} {c : «ι» → X} {s : Pos} {hs : (s:ℝ) ≤ 1}
+    {g : Draft.Metric n M} {F : M → Y} {μ : ℝ} {b : TransferBlock}
+    {r depth : ℕ} {p : State} {par : PhysicalFeedbackParameters n r}
+    {α chartPrice slopeCost lowCost highCost : ℝ}
+    (fields : RegisteredFrozenStage j A qFrame c s hs g F μ b r depth p par α
+      chartPrice slopeCost lowCost highCost) :
+  let w := p.width*p.amplitude^b.ε
+  let σ := (s:ℝ)*μ
+  let native := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let pair := smoothedCorrectionPair b.grade w native.part native.chart native.cutoff p.position demand
+  let Fbar := installedPosition F pair.1 σ
+  ∀ (wp : 0 < w) i, let K := A.observationSet c s i
+    let fn := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
+    ∀ U : CriticalEmbedding.E qFrame →L[ℝ] Y, ‖U‖ ≤ 1 →
+    let ref := fun z ↦ (firstJetNormal (fderiv ℝ fn z)).starProjection.comp U
+    let row := physicalMaterialShapeRow j μ fn ref
+      (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame))
+    ∀ O ⊆ K,
+      (∀ z ∈ O, ∀ v : X, α*‖v‖ ≤ ‖fderiv ℝ fn z v‖) ∧
+      WeightedJetBound depth ⟨w,wp⟩ O (fderiv ℝ fn) slopeCost ∧
+      (∀ z ∈ O, ‖iteratedFDeriv ℝ 1 row z‖ ≤ lowCost ∧
+        ∀ k, 0 < k → k ≤ depth → w^k*‖iteratedFDeriv ℝ k row z‖ ≤ highCost) := by
+  intro w σ native demand pair Fbar wp i K fn U unit ref row O sub
+  obtain ⟨_,_,_,slope,comparison⟩ := fields
+  have cost := (slope i).2.2.2
+  refine ⟨fun z hz ↦ (slope i).2.1 z (sub hz),
+    ⟨cost.1,fun k hk z hz ↦ cost.2 k hk z (sub hz)⟩,?_⟩
+  intro z hz
+  have actual := comparison i U unit z (sub hz)
+  exact ⟨actual.1,fun k pk hk ↦ (actual.2 k pk hk).1⟩
+
+#print axioms RegisteredFrozenStage.on_observation_window
+end
+
+/-- Every further depth is chosen after the first edge and before
+the obstruction. At stage one it is limited by the purchased shape. -/
+def RegisteredMovingOutcome {Tag Test : Type*} [Fintype Tag] [Fintype Test]
+    (collar : MaterialPhaseCollar A windows.window) (g : Draft.Metric n M)
+    (plan : SpatialGridPriceBook) (B : PhysicalTransferBlocks A)
+    (loss : ℕ → SamplingLosses Test) (menu : HistoryMenu Tag Test) (index : ℕ → ℕ)
+    (packet : ℕ → Fin 3 → ℝ≥0) (owner : ℕ → Fin 2 → ℝ≥0) (gap : ℕ → Fin 3 → Pos)
+    (L α guard : ℝ) (hg : 0 < guard) (metric : ℝ)
+    (accepted paid common : ℕ → ℝ) (h : ℝ) (start : State)
+    (F : M → Y) (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F)
+    (s : Pos) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+    (c : «ι» → X) (hs : (s:ℝ) ≤ 1)
+    (shape : ℕ) (chartPrice lowCost : ℝ) (slopeCost highCost : ℕ → ℕ → ℝ) : Prop :=
+  let price := nativeInstalledReferencePrice g A
+  let par := samplingAt (q:=q) j β u A windows plan
+  let K := registeredMenuMove plan
+  let fee := registeredMenuError plan
+  let σ := (s:ℝ)*μ
+  let width := fun r ↦ (par r).β
+  let record := ExecutedQuarticWeights A c s hs B.block g F σ K fee width
+  ∃ first : State, first.position = 0 ∧ first.amplitude = h^(65/32:ℝ) ∧
+    PhysicalFiniteStep A c s hs B.block g F σ width
+      (finiteExitCap A B paid guard hg) guard 0 start first ∧
+    record 0 start first ∧
+  ∃ W : Fin 4 → QuarticWeight n M,
+    PricedQuarticWeights A c s hs B.block g F σ 0 (width 0) start (K 0) (fee 0) W ∧
+    start.move first = (QuarticPacketFamily.ofWeights W).displacement (Real.sqrt start.amplitude) ∧
+  ∀ (depth : ℕ → ℕ), depth 1 ≤ shape →
+  ∀ (lateCap lateWidth : ℕ → ℝ) (_ : ∀ r, 2 ≤ r → 0 < lateCap r ∧ 0 < lateWidth r),
+  FeedbackReferenceTables A c s F h (B.block 0).ε (allQuarticOrders B (nativeGridFeedbackDepth n) 0) ∧
+  ∃ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ paid r) ∧
+    tail 0 = paid 0 ∧ tail 1 = paid 1 ∧ h ≤ tail 0 ∧ h ≤ tail 1 ∧
+    EndpointReferenceTable A B c s F tail guard hg ∧
+    EndpointCorrectionOrderReader A B (allQuarticOrders B (nativeGridFeedbackDepth n)) c s hs
+      g F μ L α h tail guard hg ∧
+    (∀ r, 2 ≤ r → tail r ≤ lateCap r ∧
+      tail r ≤ lateWidth r ^ ((blockExponent r / (65/32:ℝ))⁻¹)) ∧
+  let clipped := fun r ↦ min (min (tail r) (common r)) h
+  let cap := finiteExitCap A B clipped guard hg
+  let «D» := finiteExitSystem A c s hs B.block g F σ width cap guard
+  installedQuarticAmplitude A B tail guard hg = h ∧
+  installedQuarticAmplitude A B clipped guard hg = h ∧ cap 0 = h ∧ cap 1 = h ∧
+  (∀ k, finiteExitCap A B tail guard hg k ≤ accepted k ∧
+    finiteExitCap A B tail guard hg k ≤ common k) ∧
+  (∀ r p, «D».Reached record start r p → ‖p.low A c s‖ < guard/4) ∧
+  ((∃ H : AttainedLocalRun «D» cap guard start, H.entry 1 = 1 ∧ H.state 1 = first ∧
+      (∀ k, record (stageIndex H.entry k) (H.state k) (H.state (k+1))) ∧
+      PrescribedMetricWitness g (installedQuarticSeries F H.state s μ)) ∨
+    ∃ (r : ℕ) (p : State) (std : «D».standard r p) (small : p.amplitude ≤ common r),
+      0 < r ∧ «D».Reached (prescribedFirstEdge record start first) start r p ∧
+      «D».Reached record start r p ∧
+      (finiteExitSystem A c s hs B.block g F σ width (finiteExitCap A B tail guard hg) guard).Reached
+        record start r p ∧
+      p.width ≤ p.amplitude ^ (blockExponent r / (65/32:ℝ)) ∧
+      (2 ≤ r → p.amplitude ≤ lateCap r ∧ p.width ≤ lateWidth r ∧
+        p.width * p.amplitude ^ (B.block r).ε ≤ lateWidth r) ∧
+      p.amplitude ≤ h^(65/32 : ℝ) ∧ p.amplitude ≤ h ∧ p.amplitude ≤ cap r ∧
+      p.amplitude ≤ finiteExitCap A B tail guard hg r ∧ p.amplitude ≤ accepted r ∧
+      p.amplitude ≤ metric ∧ ‖p.low A c s‖ < guard ∧
+      PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r
+        (allQuarticOrders B (nativeGridFeedbackDepth n) r) p ∧
+      RegisteredFrozenStage j A q c s hs g F μ (B.block r) r (depth r) p (par r) α
+        chartPrice (slopeCost r (depth r)) lowCost (highCost r (depth r)) ∧
+      QuarticFeedbackPassRows A B (nativeGridFeedbackDepth n) c s hs g F μ guard r p ∧
+      IncomingReferenceRows A B.block c s F (fun _ _ ↦ price) (fun _ _ ↦ price) r p ∧
+      FirstBlockFeedbackHessianAt A B (allQuarticOrders B (nativeGridFeedbackDepth n)) c s F r p ∧
+      (¬ ∃ W, PricedQuarticWeights A c s hs B.block g F σ r (width r) p (K r) (fee r) W) ∧
+      (¬ ∃ actual : FeedbackMaterialWindows A (ℕ ⊕ ℕ), Nonempty (FeedbackComponentWeights
+        (reachedMixedPhysicalSite A B c s hs g F smooth μ hμ unit r (par r) p actual)
+        (B.block (r+1)).grade (K r) (fee r))) ∧
+      registeredSpatialReading (q:=q) j β u A windows plan B c s hs g F smooth μ hμ unit
+        r p collar loss menu (index r) (packet r) (owner r) (gap r) ∧
+      ∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
+        let base := registeredBookSite (q:=q) j β u A windows plan B c s hs g F
+          smooth μ hμ unit r p
+        registeredTaggedReceiver (q:=q) j β u plan r base phase wave
+          (packet r) (owner r) (gap r) (loss r) (menu r (plan.quoteHistory r) (index r) tag))
+
+/-- The width used to fund a later derivative is intersected with
+the caller's width only after the first packet and its fields are
+fixed. The same schedule returns the actually paid failure state. -/
+theorem RegisteredInstalledOutcome.with_frozen_rows {Tag Test : Type*} [Fintype Tag] [Fintype Test]
+    (collar : MaterialPhaseCollar A windows.window) (g : Draft.Metric n M)
+    (plan : SpatialGridPriceBook) (B : PhysicalTransferBlocks A)
+    (loss : ℕ → SamplingLosses Test) (menu : HistoryMenu Tag Test) (index : ℕ → ℕ)
+    (packet : ℕ → Fin 3 → ℝ≥0) (owner : ℕ → Fin 2 → ℝ≥0) (gap : ℕ → Fin 3 → Pos)
+    (L α guard : ℝ) (hg : 0 < guard) (metric : ℝ)
+    (accepted paid common : ℕ → ℝ) (h : ℝ) (start : State)
+    (F : M → Y) (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F)
+    (s : Pos) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+    (c : «ι» → X) (hs : (s:ℝ) ≤ 1)
+    (shape : ℕ) (chartPrice lowCost : ℝ) (slopeCost highCost : ℕ → ℕ → ℝ)
+    (outcome : RegisteredInstalledOutcome (q:=q) j β u A windows collar g plan B loss menu index packet owner
+      gap L α guard hg metric accepted paid common h start F smooth s μ hμ unit c hs)
+    (reserve : ℕ → ℕ → ℝ) (positive : ∀ r d, 0 < reserve r d)
+    (rows : ∀ (r depth : ℕ) (p : State) (par : PhysicalFeedbackParameters n r)
+      (tail : ℕ → ℝ) (order : ℕ), 0 < r → (r = 1 → depth ≤ shape) →
+      PhysicalIterationStandard A c s hs B.block g F ((s:ℝ)*μ) r p →
+      p.amplitude ≤ finiteExitCap A B tail guard hg r →
+      ‖p.low A c s‖ < guard →
+      PhysicalCorrectionOrderAt A c s B.block g F μ L α guard r order p →
+      (2 ≤ r → p.width*p.amplitude^(B.block r).ε ≤ reserve r depth) →
+        RegisteredFrozenStage j A q c s hs g F μ (B.block r) r depth p par α
+          chartPrice (slopeCost r depth) lowCost (highCost r depth)) :
+    RegisteredMovingOutcome (q:=q) j β u A windows collar g plan B loss menu index packet owner
+      gap L α guard hg metric accepted paid common h start F smooth s μ hμ unit c hs
+      shape chartPrice lowCost slopeCost highCost := by
+  obtain ⟨first,zero,amp,edge,recorded,W,priced,move,afterFirst⟩ := outcome
+  refine ⟨first,zero,amp,edge,recorded,W,priced,move,?_⟩
+  intro depth initial lateCap lateWidth quota
+  let limit := fun r ↦ min (lateWidth r) (reserve r (depth r))
+  have funded (r : ℕ) (later : 2 ≤ r) : 0 < lateCap r ∧ 0 < limit r :=
+    ⟨(quota r later).1,lt_min (quota r later).2 (positive r _)⟩
+  obtain ⟨tables,tail,bounded,zeroAt,oneAt,head,next,reference,reader,limits,
+    installed,same,cap₀,cap₁,allPaid,allLow,execution⟩ := afterFirst lateCap limit funded
+  have controls (r : ℕ) (later : 2 ≤ r) :
+      tail r ≤ lateCap r ∧ tail r ≤ lateWidth r ^ ((blockExponent r / (65/32:ℝ))⁻¹) := by
+    have pos : 0 < blockExponent r := blockExponent_pos r
+    exact ⟨(limits r later).1,(limits r later).2.trans
+      (Real.rpow_le_rpow (funded r later).2.le (min_le_left _ _) (by positivity))⟩
+  refine ⟨tables,tail,bounded,zeroAt,oneAt,head,next,reference,reader,controls,
+    installed,same,cap₀,cap₁,allPaid,allLow,?_⟩
+  rcases execution with attained | failed
+  · exact Or.inl attained
+  obtain ⟨r,p,std,small,strict,path,seen,originalPath,width,narrow,advanced,initialAmp,
+    atCap,entered,accepted₁,metric₁,low,source,rest⟩ := failed
+  have late (hr : 2 ≤ r) : p.width*p.amplitude^(B.block r).ε ≤ reserve r (depth r) :=
+    (narrow hr).2.2.trans (min_le_right _ _)
+  have money := rows r (depth r) p (samplingAt (q:=q) j β u A windows plan r) tail
+    (allQuarticOrders B (nativeGridFeedbackDepth n) r) strict
+    (fun eq ↦ by simpa only [eq] using initial) std entered low source late
+  refine Or.inr ⟨r,p,std,small,strict,path,seen,originalPath,width,?_,advanced,initialAmp,
+    atCap,entered,accepted₁,metric₁,low,source,money,rest⟩
+  intro hr
+  exact ⟨(narrow hr).1,(narrow hr).2.1.trans (min_le_left _ _),
+    (narrow hr).2.2.trans (min_le_left _ _)⟩
+
+#print axioms RegisteredMovingOutcome
+#print axioms RegisteredInstalledOutcome.with_frozen_rows
+
+section
+variable {j β u A windows}
+
+/-- Forget the width payment without changing the first edge,
+the tail, or any of the recorded fields. -/
+theorem RegisteredMovingOutcome.drop_rows {Tag Test : Type*} [Fintype Tag] [Fintype Test]
+    {collar : MaterialPhaseCollar A windows.window} {g : Draft.Metric n M}
+    {plan : SpatialGridPriceBook} {B : PhysicalTransferBlocks A}
+    {loss : ℕ → SamplingLosses Test} {menu : HistoryMenu Tag Test} {index : ℕ → ℕ}
+    {packet : ℕ → Fin 3 → ℝ≥0} {owner : ℕ → Fin 2 → ℝ≥0} {gap : ℕ → Fin 3 → Pos}
+    {L α guard : ℝ} {hg : 0 < guard} {metric : ℝ}
+    {accepted paid common : ℕ → ℝ} {h : ℝ} {start : State}
+    {F : M → Y} {smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F}
+    {s : Pos} {μ : ℝ} {hμ : 0 < μ} {unit : μ ≤ 1}
+    {c : «ι» → X} {hs : (s:ℝ) ≤ 1}
+    {shape : ℕ} {chartPrice lowCost : ℝ} {slopeCost highCost : ℕ → ℕ → ℝ}
+    (result : RegisteredMovingOutcome (q:=q) j β u A windows collar g plan B loss menu index packet owner
+      gap L α guard hg metric accepted paid common h start F smooth s μ hμ unit c hs
+      shape chartPrice lowCost slopeCost highCost) :
+    RegisteredInstalledOutcome (q:=q) j β u A windows collar g plan B loss menu index packet owner
+      gap L α guard hg metric accepted paid common h start F smooth s μ hμ unit c hs := by
+  obtain ⟨first,zero,amp,edge,recorded,W,priced,move,afterFirst⟩ := result
+  refine ⟨first,zero,amp,edge,recorded,W,priced,move,?_⟩
+  intro lateCap lateWidth quota
+  obtain ⟨tables,tail,bounded,zeroAt,oneAt,head,next,reference,reader,limits,
+    installed,same,cap₀,cap₁,allPaid,allLow,execution⟩ :=
+    afterFirst (fun _ ↦ 0) (Nat.zero_le _) lateCap lateWidth quota
+  refine ⟨tables,tail,bounded,zeroAt,oneAt,head,next,reference,reader,limits,
+    installed,same,cap₀,cap₁,allPaid,allLow,?_⟩
+  rcases execution with attained | failed
+  · exact Or.inl attained
+  obtain ⟨r,p,std,small,strict,path,seen,originalPath,width,narrow,advanced,initialAmp,
+    atCap,entered,accepted₁,metric₁,low,source,_,rest⟩ := failed
+  exact Or.inr ⟨r,p,std,small,strict,path,seen,originalPath,width,narrow,advanced,initialAmp,
+    atCap,entered,accepted₁,metric₁,low,source,rest⟩
+
+#print axioms RegisteredMovingOutcome.drop_rows
+end
+
 #print axioms RegisteredInstalledOutcome
 #print axioms registered_first_comparison
 #print axioms registered_restrict_after_first
@@ -620,6 +948,8 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
     ∃ chartPrice > (0:ℝ),
     ∃ (L α guard : ℝ) (hg : 0 < guard), 0 < L ∧ 0 < α ∧ guard ≤ radius ∧
       guard ≤ nativeCommonHeightGuard g atlas cut h₇ hcb hdb radius ∧
+    ∃ lowCost > (0:ℝ), ∃ slopeCost highCost : ℕ → ℕ → ℝ,
+    (∀ r d, 1 ≤ slopeCost r d ∧ 0 < highCost r d) ∧
     ∃ (metric : ℝ) (mpos : 0 < metric), metric ≤ 1/2 ∧ WeightMetricAllowance g atlas metric ∧
     ∀ {Tag : Type uMenu} [Fintype Tag] (menu : HistoryMenu Tag Test) (required : HistoryFloor),
     let allowed := QuotedModeEntry (q:=qFrame) identify dual axis atlas windows support orders loss minimum rawRate conversion
@@ -709,9 +1039,9 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
             (∀ i y, y ∈ atlas.observationSet centers e i → ∀ k ≤ (blocks.block 0).grade,
               ‖iteratedFDeriv ℝ k (chartTensorField (atlas.nativeCharts centers e i)
                 (originalTransferDemand g last ((e:ℝ)*μ) h).val) y‖ ≤ (firstTolerance:ℝ)) ∧
-            RegisteredInstalledOutcome (q:=qFrame) identify dual axis atlas windows support g plan
+            RegisteredMovingOutcome (q:=qFrame) identify dual axis atlas windows support g plan
               blocks loss menu index packet owner gap L α guard hg metric accepted paid common h start
-              last installed.1 e μ slopePos unit centers he) ∧
+              last installed.1 e μ slopePos unit centers he order chartPrice lowCost slopeCost highCost) ∧
           OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
             (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
@@ -753,8 +1083,13 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
     (order+1) collar charge chargePos.le rawSmooth hsf hd hds
   refine ⟨collar,charge,chargePos,chartPrice,pricePos,?_⟩
   obtain ⟨L,α,guard,hg,hL,hα,small,original,atMenu⟩ := atOrder requested
+  have firstOrder : 1 ≤ order := le_max_left _ _
+  obtain ⟨lowCost,hLow,slopeCost,highCost,positiveCosts,slopeAt⟩ :=
+    registered_frozen_stage_prices identify atlas qFrame order firstOrder L α guard chartPrice
+      hα hg pricePos
   obtain ⟨metric,mpos,half,geometry,_⟩ := exists_prepaid_weight_geometry g atlas
-  refine ⟨L,α,guard,hg,hL,hα,small,original,metric,mpos,half,geometry,?_⟩
+  refine ⟨L,α,guard,hg,hL,hα,small,original,lowCost,hLow,slopeCost,highCost,positiveCosts,
+    metric,mpos,half,geometry,?_⟩
   intro Tag finite menu required allowed billed receipt
   obtain ⟨plan,initial,possible,marked,index,receipts,stable,early,blocks,ticket,observe,
     firstFee,comparison,enough,limit,hlim,limitOne,atPacket⟩ := atMenu menu required
@@ -786,14 +1121,17 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
     (recipe held) (fun i => ph i.castSucc) (ph (Fin.last bCount)) order upper lower
     initialPrice stages hl ((by norm_num : (0:ℝ) ≤ 2).trans hi) hs.le
   obtain ⟨r₂,hr₂,s₂,hs₂,terminal⟩ := chartPrices hist
+  obtain ⟨slopeLimit,slopePositive,atSlope⟩ := slopeAt H hH
   refine ⟨initialPrice,hi,upper,lower,hl,stages,hs,column,hc,fund,hf,hist,fees,bill,hb,H,hH,?_⟩
   intro ratioCap ratioPos amplitudeCap ampPos
   obtain ⟨τ,hτ,within,t,ht,maxA,hmax,under,fee,hfee,atAmplitude⟩ :=
     atRatio (min ratioCap (min r₁ r₂)) (lt_min ratioPos (lt_min hr₁ hr₂))
-      (min amplitudeCap (min s₂ 1)) (lt_min ampPos (lt_min hs₂ zero_lt_one))
+      (min amplitudeCap (min s₂ (min slopeLimit 1)))
+      (lt_min ampPos (lt_min hs₂ (lt_min slopePositive zero_lt_one)))
   have rates := within.trans (min_le_right _ _)
   have amounts := under.trans (min_le_right _ _)
-  have narrow : maxA ≤ 1 := amounts.trans (min_le_right _ _)
+  have limited := amounts.trans (min_le_right _ _)
+  have narrow : maxA ≤ 1 := limited.trans (min_le_right _ _)
   refine ⟨τ,hτ,within.trans (min_le_left _ _),t,ht,maxA,hmax,under.trans (min_le_left _ _),
     narrow,fee,hfee,?_⟩
   intro A hA
@@ -808,6 +1146,7 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
     exact mul_le_of_le_one_right hA.1.le ((mul_le_of_le_one_right hτ.1.le ratios).trans hτ.2)
   have unit := short.trans unitA.2
   have amp : μ ≤ s₂ := short.trans (hA.2.le.trans (amounts.trans (min_le_left _ _)))
+  have reserved : μ ≤ slopeLimit := short.trans (hA.2.le.trans (limited.trans (min_le_left _ _)))
   let bank := criticalHistoryColumns «D» h₇ (col held u pl)
   obtain ⟨baseCap,basePos,graph⟩ := prefixWindow A τ t unitA hτ (rates.trans (min_le_left _ _))
     ht bank (criticalF u) pl.graph_smooth
@@ -825,9 +1164,13 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
   refine ⟨prefix,doors,?_⟩
   intro last
   obtain ⟨replay,atCenters⟩ := execute last e μ slopePos unit installed
-  refine ⟨controlled.trans (min_le_left _ _),bounded,installed,measured,positiveRows,replay,?_,?_,
-    correction,originalHeight,priced⟩
-  · intro centers i y seen k hk
+  obtain ⟨reserve,positiveReserve,serve⟩ :=
+    atSlope μ slopePos unit reserved last installed.1
+  have divided (centers : «ι» → Model) (i : «ι») (y : Model)
+      (seen : y ∈ atlas.observationSet centers e i) (k : ℕ) (hk : k ≤ order) :
+      ‖μ⁻¹ • iteratedFDeriv ℝ (k+2)
+        (nativePosition (last ∘ ((atlas.chart i).symm : Model → M)) (centers i) e) y‖ ≤
+        chartPrice+1+(if k=0 then H else 1) := by
     obtain ⟨err,ini,stagesAt,cap,_,_,starts,atWindow⟩ := priced
     obtain ⟨good,covered,_,_,old,_,whole,_⟩ := atWindow i (centers i)
     have visible : centers i+(e:ℝ) • y ∈ tsupport (atlas.cutoff i) := by
@@ -839,9 +1182,16 @@ theorem elect_registered_curvature_runs {Test : Type*} [Fintype Test]
       (baseSmall.trans (min_le_right _ _)) baseOne ini stagesAt prefix i (centers i)
       (Register n) _ (Fin bCount) (Fin 2) _ _ _ _ good rfl old _ _ whole chartPrice jets
       y visible (collar.observes i visible) k hk
+  refine ⟨controlled.trans (min_le_left _ _),bounded,installed,measured,positiveRows,replay,divided,
+    ?_,correction,originalHeight,priced⟩
   intro centers he
   obtain ⟨normalized,realizeRun⟩ := atCenters centers he
-  exact ⟨normalized,realizeRun (measured centers) (positiveRows centers)⟩
+  have executed := realizeRun (measured centers) (positiveRows centers)
+  exact ⟨normalized,RegisteredInstalledOutcome.with_frozen_rows (q:=qFrame) identify dual axis
+    atlas windows support g plan blocks loss menu index packet owner gap L α guard hg metric
+    accepted paid common h start last installed.1 e μ slopePos unit centers he order chartPrice
+    lowCost slopeCost highCost executed reserve positiveReserve
+    (serve blocks plan ticket g centers e he (divided centers))⟩
 
 #print axioms elect_registered_curvature_runs
 
@@ -991,7 +1341,7 @@ theorem elect_registered_installed_runs {Test : Type*} [Fintype Test]
   refine ⟨orders,?_⟩
   intro requested order
   obtain ⟨collar,charge,hcharge,_,_,L,α,guard,hg,hL,hα,small,original,
-    metric,mpos,half,geometry,atMenu⟩ := select requested
+    _,_,_,_,_,metric,mpos,half,geometry,atMenu⟩ := select requested
   refine ⟨L,α,guard,hg,hL,hα,small,original,metric,mpos,half,geometry,?_⟩
   intro Tag finite menu required allowed billed receipt
   obtain ⟨plan,initial,possible,marked,index,receipts,stable,early,blocks,ticket,observe,
@@ -1019,7 +1369,9 @@ theorem elect_registered_installed_runs {Test : Type*} [Fintype Test]
   obtain ⟨base,baseSmall,baseOne,rawRows,width,p,e,prefix,doors,controlled,bounded,
     installed,measured,positiveRows,replay,_,executed,rest⟩ := atWidth bound widthPos
   exact ⟨base,baseSmall,baseOne,rawRows,width,p,e,prefix,doors,controlled,bounded,
-    installed,measured,positiveRows,replay,executed,rest⟩
+    installed,measured,positiveRows,replay,
+    (fun centers he ↦ ⟨(executed centers he).1,
+      RegisteredMovingOutcome.drop_rows (executed centers he).2⟩),rest⟩
 
 #print axioms elect_registered_installed_runs
 
