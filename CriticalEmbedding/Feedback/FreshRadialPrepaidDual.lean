@@ -87,7 +87,7 @@ theorem freshRadial_dual_diagonal (sub : c.domain ⊆ N.domain)
   have eq : (kernelGraphTransfer N c o o).inverse (c.coordinates (y:S)) = e₀.symm y := by
     have one := kernelGraphTransfer_diagonal N c o c.center_mem
     have inv : (kernelGraphTransfer N c o o).IsInvertible :=
-      ⟨ContinuousLinearEquiv.refl ℝ (N.row o).ker,one⟩
+      ⟨ContinuousLinearEquiv.refl ℝ (N.row o).ker,one.symm⟩
     calc
       _ = (kernelGraphTransfer N c o o) ((kernelGraphTransfer N c o o).inverse
           (c.coordinates (y:S))) := by rw [one] <;> rfl
