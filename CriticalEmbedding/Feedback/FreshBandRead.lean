@@ -19,7 +19,7 @@ set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 220000
 set_option synthInstance.maxSize 4096
 
-variable {n stage depth m : ℕ} {idx : Type*} [Fintype idx] [DecidableEq idx]
+variable {n depth : ℕ} {idx : Type*} [Fintype idx] [DecidableEq idx]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
 local notation "Key₀" => (ℕ ⊕ ℕ)
@@ -68,31 +68,33 @@ theorem fresh_band_mean
     {q : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (stress : S ≃ₗ[ℝ] SymmetricSquare X₀)
-    (dual : Module.Basis J ℝ (StrongDual ℝ X₀)) (basis : Module.Basis J ℝ F)
-    (site : Site₀) (family : Fin depth → PhysicalBand n M) (scales : Fin depth → ℝ)
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis J ℝ F)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M) (family : Fin depth → PhysicalBand n M) (scales : Fin depth → ℝ)
     (stage m : ℕ) (rates : Fin 3 → MixedInverseRates) (seed : NativeGridSeedCosts) :
-    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) first₀
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) ((0:Fin 2).castSucc)
     let book := compactPhysicalBook (historyFirstBook N (broadFirstTariff seed))
     let U := total family scales
-    (∀ (phase : Key₀ → M → ℝ) (tune : Key₀ → ℝ) (V Z : Weight₀),
+    (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ) (V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M),
       Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase tune
-        stage m rates book U V Z first₀)) →
-    ∀ (phase : Key₀ → M → ℝ) (tune : Key₀ → ℝ),
+        stage m rates book U V Z ((0:Fin 2).castSucc))) →
+    ∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ),
     let L := site.withMaterialPhases phase tune
     ∃ μ : MaterialGridMeanData (q:=q) stress dual basis site phase tune
-        stage m rates book U U U first₀,
-      (book.meanMovement first₀ : ℝ) ≤ 3 ∧ (book.meanError first₀ : ℝ) ≤ 3 ∧
-      ∀ {Cut : Type*} [Fintype Cut] (G : RegisteredGridSpectrum L U U U first₀ Cut)
+        stage m rates book U U U ((0:Fin 2).castSucc),
+      (book.meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧ (book.meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
+      ∀ {Cut : Type*} [Fintype Cut] (G : RegisteredGridSpectrum L U U U ((0:Fin 2).castSucc) Cut)
         (data : QuarticComponentData n idx G.count), (∀ a,G.reads data a) →
-        let paid := { data with meanValue := μ.value, meanError := μ.error }
+        let paid : QuarticComponentData n idx G.count :=
+          ⟨data.wavelength, data.carrier, data.principal, μ.value, data.packetValue, μ.error, data.packetError⟩
         (∀ a,G.reads paid a) ∧
-        paid.MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight U.weight U.weight first₀)
+        paid.MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight U.weight U.weight ((0:Fin 2).castSucc))
           L.reference L.σ L.δ N (finiteNormalMean Finset.univ μ.summands) := by
   intro N book U supplied phase tune L
   obtain ⟨μ⟩ := supplied phase tune U U
   obtain ⟨move,err,_⟩ := broad_first_split seed N
-  refine ⟨μ,move.le,err.le.trans (by norm_num),?_⟩
+  have unit_le : (1:ℝ) ≤ 3 := by norm_num
+  refine ⟨μ,move.le,err.le.trans unit_le,?_⟩
   intro Cut inst G data reads paid
   have same : ∀ a,G.reads paid a := reads
   exact ⟨same, RegisteredGridSpectrum.physical_mean (q:=q) site phase tune G stress dual basis
