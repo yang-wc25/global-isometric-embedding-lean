@@ -54,7 +54,7 @@ theorem room_lattice_reduction (step : Pos) (k : ℕ) (u v : Ix)
 variable {I : Type*} [Fintype I] {angle : I → Type*} [∀ i, MeasurableSpace (angle i)]
     {law : ∀ i, Measure (angle i)} {count : I → ℕ}
     (atoms : ∀ i, Fin (count i) → OriginalAngularAtoms (law i))
-    (window : I → Set X) (cw : ∀ i, IsCompact (window i))
+    (window : I → Set (CriticalEmbedding.E n)) (cw : ∀ i, IsCompact (window i))
     (step : Pos) (r : ℕ)
     (sheets : I → ℕ) (idx : ∀ i, Fin (count i) ≃ Fin (sheets i) × ↥(physicalLatticeSites (window i) (cw i) step))
 
