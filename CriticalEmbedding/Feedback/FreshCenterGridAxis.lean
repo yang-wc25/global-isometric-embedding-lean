@@ -82,8 +82,9 @@ theorem fresh_grid_fiber (E : T₀ → ℝ) (w : Pos₀) (h : ℝ) (x : X₀) (z
     refine (matchE y).trans (Filter.Eventually.of_forall ?_)
     intro v
     have center : x+(w:ℝ) • (offset+h • v) = c+((w:ℝ)*h) • v := by
-      simp only [offset,c,smul_add,smul_smul,mul_neg,neg_smul,sub_eq_add_neg,add_assoc]
+      simp only [offset,c,smul_add,smul_smul,smul_neg,neg_smul,sub_eq_add_neg,add_assoc]
     simp only [Pi.smul_apply,smul_eq_mul,u,U,freshCenterZoom,track,center]
+    rfl
   have su : ContDiffAt ℝ k u y :=
     (reg.comp (f:=fun v:X₀ => (((h,p),offset+h • v),v)) y (by fun_prop)).of_le (by simp)
   have same : (((h,0),0),0) + A y = (((h,p),offset+h • y),y) := by
@@ -198,7 +199,9 @@ theorem fresh_grid_on_law (F : Z × U → B) (sf : ContDiff ℝ ∞ F)
         (by simp)).continuous.comp c)).continuousOn.congr
       intro p hp
       have act (u : U) : (key p.2,(0:U)) + L u = (key p.2,u) := by simp [L]
-      simpa only [act] using material_affine_slice_jet F sf (key p.2,0) L p.1 k }
+      have sl := material_affine_slice_jet F sf (key p.2,0) L p.1 k
+      simp only [act] at sl
+      exact sl }
   refine ⟨contDiff_infty.mpr (fun k => contDiffOn_univ.mp ((obs k).mean_regular ν)),?_⟩
   intro k x
   exact (obs k).mean_jet ν k (by omega) (mem_univ x)
@@ -228,7 +231,9 @@ theorem fresh_grid_mixed_average (F : Z × (X₀ × X₀) → ℝ) (sf : ContDif
       funext p
       let b := (p.1,(x-d • p.2,(0:X₀)))
       have act (u : X₀) : b+L u = (p.1,(x-d • p.2,u)) := by simp [L,b]
-      simpa only [act] using material_affine_slice_jet F sf b L p.2 k
+      have sl := material_affine_slice_jet F sf b L p.2 k
+      simp only [act] at sl
+      exact sl
     rw [same]
     exact pull.contDiff.comp ((sf.iteratedFDeriv_right (m:=∞) (i:=k)
       (by simp)).comp sh)
@@ -340,6 +345,8 @@ theorem fresh_grid_spatial (N : ℕ) :
       apply ae_of_all
       intro y
       have mean := fresh_grid_mixed_average (ν:=ν) H sh ks d x k j y
+      change ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor
+        (fun p => ∫ θ, H (key θ,p) ∂ν) k) d x) y‖ ≤ g y
       rw [mean]
       have mass : ν.real univ = 1 := by simp
       conv_rhs => rw [← mul_one (g y),← mass]
