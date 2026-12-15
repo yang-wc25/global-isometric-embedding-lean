@@ -12,7 +12,8 @@ open Module MeasureTheory MeasureTheory.Measure
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence GlobalEmbedding.Offline
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch07.Sublevel
-open scoped MeasureTheory
+open scoped MeasureTheory Matrix.Norms.Elementwise
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 160000
 set_option maxRecDepth 6000
@@ -83,10 +84,9 @@ theorem mixed_radial_pair_read {k l:ℕ}
       let y:=drawing l z.2.val
       ((x.1,y.1),(x.2,y.2))) input ((oldX.prod oldY).prod (radial.prod radial)) := by
   intro oldX oldY radial input
-  letI hx : IsFiniteMeasure oldX:=⟨by change μ.restrict K univ<∞;rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
-  letI hy : IsFiniteMeasure oldY:=⟨by change ν.restrict L₁ univ<∞;rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
-  letI hr : IsProbabilityMeasure radial:=⟨by change volume.restrict mixedRadialInterval univ=1
-                                            rw [Measure.restrict_apply_univ,mixedRadialInterval_mass]⟩
+  letI hx : IsFiniteMeasure oldX:=⟨by change μ.restrict K univ < ⊤;rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
+  letI hy : IsFiniteMeasure oldY:=⟨by change ν.restrict L₁ univ < ⊤;rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
+  letI hr : IsProbabilityMeasure radial:=⟨by change volume.restrict mixedRadialInterval univ=1; rw [Measure.restrict_apply_univ,mixedRadialInterval_mass]⟩
   letI:=mixedSheetLaw_haar drawing μ
   letI:=mixedSheetLaw_haar drawing ν
   letI:= (compactMaterialHaar_spec _ (mixedSheetLaw drawing μ) (mixedSheetBody_compact drawing kc)).1
@@ -144,7 +144,7 @@ theorem mixed_sheet_haar_bound {V W S I:Type*}
         ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 l))⁻¹)*ENNReal.ofReal (C*t^((order:ℝ)⁻¹))) :
     let p:=fun ξ=>(nativeRegisteredPencilMatrix j basis rows ξ).det
     (∀x∈K,2*κ≤homogeneousCoefficientNorm
-      (((fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap).comp chart.toLinearMap)) →
+      ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂).comp chart.toLinearMap)) →
     let α:=fun t:ℝ=>1+a*(t+1/2)
     let law₁:=compactMaterialHaar (mixedSheetBody drawing K) (mixedSheetLaw drawing μ)
     let law₂:=compactMaterialHaar (mixedSheetBody drawing L₁) (mixedSheetLaw drawing ν)
@@ -166,29 +166,37 @@ theorem mixed_sheet_haar_bound {V W S I:Type*}
   let event:Set ((X×Y)×(ℝ×ℝ)):={z | |p (shift+(α z.2.1*c₁) • u z.1.1+
       (α z.2.2*c₂) • v z.1.2)| ≤ gain*ρ^2*h^η}
   let angularFee:=ENNReal.ofReal ((a^finrank ℝ Y)⁻¹)*ENNReal.ofReal (C*(h^(η/2))^((order:ℝ)⁻¹))
+  have entry (i l:I) : ContDiff ℝ ∞ (fun z => nativeRegisteredPencilMatrix j basis rows z i l) := by
+    let col : S →L[ℝ] V := contractionKernelCovectorOperator j.toLinearMap (basis l)
+    change ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ (col (rows i)))
+    have cov : ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ) := contDiff_id
+    exact cov.clm_apply contDiff_const
   have sm:ContDiff ℝ ∞ p:=by
-    dsimp [p,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
-  have hes:Continuous (fderiv ℝ (fderiv ℝ p)):=
-    ((sm.fderiv_right (m:=∞) (by simp)).fderiv_right (m:=∞) (by simp)).continuous
+    have smoothProd (σ : Equiv.Perm I) (s : Finset I) :
+        ContDiff ℝ ∞ (fun z => ∏ i ∈ s, nativeRegisteredPencilMatrix j basis rows z (σ i) i) := by
+      induction s using Finset.induction_on with
+      | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : StrongDual ℝ V => (1 : ℝ)))
+      | insert i s hi ih => simpa only [Finset.prod_insert hi] using (entry (σ i) i).mul ih
+    dsimp only [p]
+    simp_rw [Matrix.det_apply']
+    exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
+  have hes:=((sm.fderiv_right (m:=∞) (by simp)).fderiv_right (m:=∞) (by simp)).continuous
   have weakMeas:MeasurableSet weak:=by
     apply measurableSet_lt _ measurable_const
-    let Cov₁:=StrongDual ℝ V
-    have read:Continuous (fun z:((Cov₁→L[ℝ]Cov₁→L[ℝ]ℝ)×Cov₁)=>(z.1 z.2) z.2):=
-      (continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd
-    exact (read.measurable.comp ((hes.measurable.comp (hu.comp measurable_fst)).prodMk
-      (hv.comp measurable_snd))).abs
+    have read:Continuous (fun z:StrongDual ℝ V × StrongDual ℝ V =>
+        (fderiv ℝ (fderiv ℝ p) z.1 z.2) z.2):=
+      ((hes.comp continuous_fst).clm_apply continuous_snd).clm_apply continuous_snd
+    exact continuous_abs.measurable.comp (read.measurable.comp
+      ((hu.comp measurable_fst).prodMk (hv.comp measurable_snd)))
   have eventMeas:MeasurableSet event:=by
     apply measurableSet_le _ measurable_const
-    apply Measurable.abs
+    apply continuous_abs.measurable.comp
     apply sm.continuous.measurable.comp
     dsimp [α]
     fun_prop
   have conditioned:∀ᵐ x ∂μ.restrict K,ν.restrict L₁ (Prod.mk x ⁻¹' weak)≤angularFee:=by
     filter_upwards [ae_restrict_mem kc.measurableSet] with x hx
-    let Q:QuadraticForm ℝ (StrongDual ℝ V):=(fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap
+    let Q:QuadraticForm ℝ (StrongDual ℝ V):=LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂
     let normQ:=homogeneousCoefficientNorm (Q.comp chart.toLinearMap)
     have above:2*κ≤normQ:=normed x hx
     have normPos:0<normQ:=(mul_pos (by norm_num) floor).trans_le above
@@ -255,7 +263,7 @@ theorem mixed_registered_radial_raw {V W S I:Type*}
       ∀t:ℝ, 0<t → t<ε → ν {y∈L₁ | |Q (v y)| ≤ t} ≤
         ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 l))⁻¹)*ENNReal.ofReal (C*t^((order:ℝ)⁻¹))) →
     (∀x∈K, 2*κ ≤ homogeneousCoefficientNorm
-      (((fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap).comp chart.toLinearMap)) →
+      ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂).comp chart.toLinearMap)) →
     μ K * (ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 l))⁻¹) *
           ENNReal.ofReal (C*(h^(par.η/2))^((order:ℝ)⁻¹))) +
       (μ K*ν L₁) * ENNReal.ofReal
@@ -358,7 +366,7 @@ theorem mixed_cluster_marginal {k : ℕ} (arity : Fin k → ℕ) (i : Fin k) :
   let K := mixedClusterBody drawing arity
   let σ := compactMaterialHaar K (Measure.pi law)
   let pr := mixedClusterSheet drawing arity i
-  have emb := MeasurableEmbedding.subtypeVal (compact i).measurableSet
+  have emb := MeasurableEmbedding.subtype_coe (compact i).measurableSet
   have whole := (compactMaterialHaar_spec K (Measure.pi law) (isCompact_univ_pi compact)).2
   have one := (compactMaterialHaar_spec (body i) (law i) (compact i)).2
   let c := mixedClusterRest drawing arity i
@@ -415,11 +423,11 @@ theorem mixed_cluster_pair_price {k l:ℕ} (arity:Fin k→ℕ) (other:Fin l→�
   intro μ ν
   letI := mixedClusterHaar_finite drawing arity
   letI := mixedClusterHaar_finite drawing other
-  let hull:=toMeasurable (μ.prod ν) E
+  let outerTest:=toMeasurable (μ.prod ν) E
   apply (measureReal_mono (Set.preimage_mono (f:=Prod.map (mixedClusterSheet drawing arity i) (mixedClusterSheet drawing other j))
     (subset_toMeasurable (μ.prod ν) E))).trans_eq
-  simp only [measureReal_def,mixed_cluster_pair_law drawing arity other i j hull (measurableSet_toMeasurable _ _),
-    ENNReal.toReal_mul,hull,measure_toMeasurable]
+  simp only [measureReal_def,mixed_cluster_pair_law drawing arity other i j outerTest (measurableSet_toMeasurable _ _),
+    ENNReal.toReal_mul,outerTest,measure_toMeasurable]
 
 
 /-- Go from the two projected sheets to the actual two full unreduced
@@ -458,7 +466,7 @@ theorem mixed_registered_radial_pair {V W S I:Type*}
       ∀t:ℝ, 0<t → t<ε → ν {y∈L₁ | |Q (v y)| ≤ t} ≤
         ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 (other i₂)))⁻¹)*ENNReal.ofReal (C*t^((order:ℝ)⁻¹))) →
     (∀x∈K, 2*κ ≤ homogeneousCoefficientNorm
-      (((fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap).comp chart.toLinearMap)) →
+      ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂).comp chart.toLinearMap)) →
     μ K * (ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 (other i₂)))⁻¹) *
           ENNReal.ofReal (C*(h^(par.η/2))^((order:ℝ)⁻¹))) +
       (μ K*ν L₁) * ENNReal.ofReal
