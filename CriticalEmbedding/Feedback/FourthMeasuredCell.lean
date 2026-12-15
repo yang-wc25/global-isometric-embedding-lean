@@ -176,7 +176,7 @@ theorem booked_observer_release
         ∀ a, zero_transfer_fee L box slot rank R m (fun _ ↦ bill) (fun _ ↦ B) a ≤ K := by
   let fee := ‖integerFeedbackStressRead j‖
   let volume := ((m+3:ℕ):ℝ) * ((Fintype.card «ι»*2^n:ℕ):ℝ)
-  have fn : 0 ≤ fee := norm_nonneg _
+  have fn : 0 ≤ fee := norm_nonneg (integerFeedbackStressRead j)
   have vp : 0 ≤ volume := by unfold volume; positivity
   obtain ⟨tol,old,buy⟩ := zero_observer_release (κ:=κ) atlas windows j m r B
     fee fn (⟨1,one_pos⟩ : Pos)
