@@ -259,10 +259,10 @@ variable {n q : ℕ} {M idx κ J S F : Type*} [Fintype idx] [DecidableEq idx]
   (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
   (basis : Module.Basis J ℝ F)
 
+omit [CompactSpace M] in
 /-- `compactSplitBook` preserves `pricedGridParameters`, `prepaidGridBook`,
 `pricedGridAmplitudeCap`, `installedSpatialGramRate`, `installedSpatialCollarLimit`,
 `fundedBandLimit`, and the `≤ 3` bounds across all `historyFineReturnBook` upgrades. -/
-omit [CompactSpace M] in
 theorem compactSplitBook_invariants
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
     (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
@@ -567,7 +567,7 @@ theorem componentSolve_of_mixedModeFitsFour
   · intro b z hz
     rw [abs_of_nonneg (Real.sqrt_nonneg _), mul_add]
     exact (add_le_add (S₀.meanMovement b z hz) (sums b z hz 0 (Nat.zero_le m)).1).trans_eq
-      (by ring)
+      (by simp only [Fin.val_succ]; ring)
   · intro b z hz k hk
     rw [abs_of_nonneg (Real.sqrt_nonneg _), mul_add]
     exact (add_le_add (S₀.meanLast b z hz k hk) (sums b z hz k hk).2).trans_eq
@@ -575,6 +575,7 @@ theorem componentSolve_of_mixedModeFitsFour
   · intro _ _ _ a
     exact ⟨modes a, rfl, (S₀.paidModes j dual basis a).1⟩
 
+omit [CompactSpace M] in
 /-- `PaidModes` on a book with `3 ≤ meanMovement i` and `3 ≤ meanError i` (automatic for
 `MenuReceipt` whenever `3 ≤ k`) automatically transfers to `compactSplitBook`, where it upgrades
 directly to `mixedReturnFitsFour` at the exact same amplitude ceiling. -/
@@ -654,13 +655,14 @@ variable {Test : Type*} [Fintype Test] {n q : ℕ}
   (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
   (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
 
+omit [DecidableEq J] in
 /-- `MaterialGridKernelCosts.rates basis` is definitionally idempotent, discharging the
 `stable` hypothesis of `history_mixed_blanks` automatically for `plan.inverse r`. -/
-omit [DecidableEq J] in
 theorem materialGridKernelCosts_rates_idempotent (R : MixedInverseRates) :
     MaterialGridKernelCosts.rates basis (MaterialGridKernelCosts.rates basis R) =
       MaterialGridKernelCosts.rates basis R := rfl
 
+omit [CompactSpace M] [DecidableEq idx] in
 /-- Any `sampledSeed` (and its `compactSplitBook`) automatically satisfies all three
 `history_fine_return_loss` preconditions whenever `loss.secondLoss` covers the stage-0
 cubic reserve `8 * (quarticFeedbackBase m depth 0 + 3)`. -/
@@ -1212,7 +1214,7 @@ theorem unified_last_book_normalized_fourth_tensor_jet
         rw [show (-3 * (2 : ℝ) / 2) = -3 by norm_num, ← Real.rpow_mul site.positive.le]
       refine (ForcingJet.scale opO (Set.singleton_subset_iff.mpr inO) A₀⁻¹ hraw).increase ?_
       rw [abs_of_pos (inv_pos.mpr hampPos)]
-      refine (mul_le_mul_of_nonneg_left hpaid (inv_nonneg.mpr hampPos.le)).trans_eq ?_
+      refine (mul_le_mul_of_nonneg_left hpaid.bound (inv_nonneg.mpr hampPos.le)).trans_eq ?_
       change A₀⁻¹ * ((rate.coefficient : ℝ) * site.amplitude ^ (-(rate.loss : ℝ) * τ) *
         (site.amplitude ^ (e + 2 * P.β)) ^ (-3 * (2 : ℝ) / 2)) = _
       calc
