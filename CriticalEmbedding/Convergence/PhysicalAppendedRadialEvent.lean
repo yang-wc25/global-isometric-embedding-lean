@@ -45,7 +45,7 @@ theorem mixed_pair_remez {k n i j:ℕ} (Q:MvPolynomial (Fin (k+2)) ℝ)
   intro α ν C t
   let R:=1+r
   let u:=(((2*n:ℕ):ℝ)⁻¹)
-  let mass:=volume.prod (volume:Measure ℝ)
+  let mass:Measure (ℝ × ℝ):=(volume : Measure ℝ).prod (volume:Measure ℝ)
   let box:=mixedRadialInterval ×ˢ mixedRadialInterval
   let F:=fun z:ℝ×ℝ=>MvPolynomial.eval (Fin.cons z.2 (Fin.cons z.1 tail)) Q
   let event: Set (ℝ×ℝ):={z|z∈Icc (-R) R ×ˢ Icc (-R) R ∧ |F z|≤t}
@@ -166,9 +166,11 @@ theorem mixed_two_radius_cost {I V S:Type*} [Fintype I] [DecidableEq I]
     (by rw [rootPow]; exact coeff) (fun _:Fin 1=>1)
   have eval (x y:ℝ):MvPolynomial.eval (Fin.cons y (Fin.cons x (fun _:Fin 1=>1))) Q=
       p (shift+(x*c₁) • u+(y*c₂) • v):=by
-    convert read x y using 2
-    funext a
-    fin_cases a <;> rfl
+    have cmp : Fin.cons y (Fin.cons x (fun _ : Fin 1 => (1:ℝ))) = (![y,x,1] : Fin 3 → ℝ) := by
+      funext a
+      fin_cases a <;> rfl
+    rw [cmp]
+    exact read x y
   simpa only [eval,rootPow] using test
 
 theorem mixed_two_angular_cost {X Y I V S:Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -221,7 +223,9 @@ theorem mixed_two_angular_cost {X Y I V S:Type*} [MeasurableSpace X] [Measurable
         · have none:Prod.mk z ⁻¹' secondEvent=∅:=by
             apply Set.eq_empty_iff_forall_notMem.mpr
             exact fun _ hz=>hz.2 thin
-          simp only [none,measure_empty,zero_le]
+          change (radial.prod radial) (Prod.mk z ⁻¹' secondEvent) ≤ spectral
+          rw [none,measure_empty]
+          exact bot_le
         · have hessian:2*κ*h^(η/2)≤|(fderiv ℝ (fderiv ℝ p) (u z.1) (v z.2)) (v z.2)|:=le_of_not_gt thin
           have sub:Prod.mk z ⁻¹' secondEvent⊆Prod.mk z ⁻¹' event:=fun _ hz=>hz.1
           exact (measure_mono sub).trans
@@ -309,7 +313,7 @@ theorem mixed_center_pair {X Y J S F : Type*} [MeasurableSpace X] [MeasurableSpa
       (R*h^par.β)⁻¹^2*(C*gain/κ)^(((2*m:ℕ):ℝ)⁻¹)*h^(par.η/(4*(m:ℝ))) := by
     rw [Real.rpow_sub pos,show 2*par.β = par.β*(2:ℕ) by push_cast; ring,
       Real.rpow_mul_natCast pos.le]
-    simp only [mul_inv_rev, mul_pow, ← inv_pow, div_eq_mul_inv]
+    simp only [_root_.mul_inv_rev, mul_pow, ← inv_pow, div_eq_mul_inv]
     ring
   rw [bad] at hEvent ⊢
   dsimp only [weak] at hweak paid
