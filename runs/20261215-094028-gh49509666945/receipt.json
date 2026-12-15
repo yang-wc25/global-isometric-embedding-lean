@@ -1,0 +1,80 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49509666945",
+  "timestamp_utc": "2026-12-15T09:41:36Z",
+  "commit_sha": "95ee9b3438d19f87f8a75b07bb09d6de8e83af96",
+  "worker_session": "gh-actions-49509666945",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonTightFivePointCollapse"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.NeonTightCollapse.TightComponentSolve.exists_weight",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.TightComponentSolve.weakenLoss",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.TightComponentSolve.enlarge",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.TightComponentSolve.toStandard",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tightShift_pos",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.sqrt_tightShift",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_shift_const_fee",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_cubic_charges",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_quartic_five_charges",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_discounted_mode_sums",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_five_point_of_two_tier_responses",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.site_amplitude_le_tightShift",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_shift_native_bounds",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.exists_tight_quadratic_discount_entry",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tightComponentSolve_of_discounted_mixed_stage",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_five_point_feedback_components_of_discounted_oracle",
+    "CriticalEmbedding.Convergence.NeonTightCollapse.tight_five_point_physical_packet_of_discounted_oracle"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonTightFivePointCollapse.lean": {
+      "bytes": 87901,
+      "git_blob_sha": "b4d01d7838094654b72d879bf804056f7f1739b8"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 68.05,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonTightFivePointCollapse",
+      "exit_code": 0,
+      "duration_sec": 61.83,
+      "output_bytes": 2194572
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.03,
+      "output_bytes": 26155
+    }
+  ]
+}
