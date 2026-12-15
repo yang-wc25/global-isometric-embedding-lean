@@ -290,23 +290,50 @@ theorem freshRadial_projection_paid (B : FixedGaussianMaterial site)
   rw [freshRadial_forward_projection B site.reference reg site.σ u w y hy.2 (diff y hy.1),
     Pi.smul_apply,Pi.smul_apply,smul_eq_mul,smul_eq_mul,←mul_assoc,div_mul_cancel₀ _ gp'.ne']
 
-variable {F : M → CriticalEmbedding.E (criticalDim n)}
-  {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
-  {N : NormalMeanChart S k F chart σ} {o : CriticalEmbedding.E n}
-  {c : KernelAtlasChart N.row (N.row o).ker o}
-  {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-  {T : OrdinaryRecursionMaterial N c Z}
-  {κ : Type*} [Fintype κ] [DecidableEq κ]
-  {basis : Module.Basis κ ℝ (N.row o).ker}
-  {τ : Type*} [Fintype τ] [DecidableEq τ]
-  {probe : Matrix τ κ ℂ} {cols : Matrix (Fin n) τ ℂ}
-  (W : T.ImageWindow basis probe cols)
+/-- The full support, two native prices, and physical projection charge
+for one actual packet. All slot indices remain explicit. -/
+def freshRadial_forward_readings
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (F : M → Y) (chart : OpenPartialHomeomorph M X)
+    (G : X → Y) (B packet : FixedGaussianMaterial site)
+    (z o : X) (r a ρ w gain rate price decay : ℝ) (bound : ℝ≥0) (d : Pos)
+    (J profileOrder : ℕ) : Prop :=
+  packet.body ⊆ B.body ∩ closedBall z ((d:ℝ)*(2/ρ)) ∧ (d:ℝ)*(2/ρ) ≤ w ∧
+  (∀ y : X,
+    ForcingJet profileOrder ⟨1,one_pos⟩ univ {y} (fun u => GaussianPrimary.envelope u • packet.realShape u)
+      ((bound:ℝ)*Real.exp (-decay*‖y‖^2)) ∧
+    ForcingJet profileOrder ⟨1,one_pos⟩ univ {y} (fun u => GaussianPrimary.envelope u • packet.imagShape u)
+      ((bound:ℝ)*Real.exp (-decay*‖y‖^2))) ∧
+  (∀ x : X, x ∈ closedBall o (r/2) → ∀ v : Pos, (v:ℝ) ≤ (d:ℝ)^2 →
+  ∀ (im : Bool) (u f : X),
+    let V := if im then packet.nativeImag else packet.nativeReal
+    ForcingJet J v (ball o r) {x} (gain • primaryMetricVariation G V u f)
+      (price * ‖j.symm (symmetricSquareProduct X u f)‖ * (d:ℝ)^3 *
+        a^(21/10:ℝ) * Real.exp (-rate*‖siteOffset d x z‖^2))) ∧
+  (site.reference = F → B.chart = chart → site.δ ≤ (d:ℝ)^2 →
+    ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ site.reference →
+    ∀ error : ℝ, |site.σ⁻¹| * price*‖freshRadial_pair j‖*a^(1/10:ℝ) ≤ error →
+    ∀ x : X, x ∈ packet.body → ∀ u f : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+      ForcingJet J ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+        (packet.spatialSite.sourceProjection site.reference site.σ u f)
+        (a^(2:ℝ)*(error*‖u‖*‖f‖)))
 
 /-- A fixed finite order of actual transport, on the entire compact
 nonresonant parameter tube. All choices here precede the positive width
 and the draw. The constants are still local to the fixed material;
 no uniform pre-installation claim is made. -/
-theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
+theorem freshRadial_forward_live
+    {F : M → CriticalEmbedding.E (criticalDim n)}
+    {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
+    {N : NormalMeanChart S k F chart σ} {o : CriticalEmbedding.E n}
+    {c : KernelAtlasChart N.row (N.row o).ker o}
+    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {T : OrdinaryRecursionMaterial N c Z}
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    {basis : Module.Basis κ ℝ (N.row o).ker}
+    {τ : Type*} [Fintype τ] [DecidableEq τ]
+    {probe : Matrix τ κ ℂ} {cols : Matrix (Fin n) τ ℂ}
+    (W : T.ImageWindow basis probe cols)
+    (sub : c.domain ⊆ N.domain)
     (balance : Module.finrank ℝ S = Module.finrank ℝ M₀ + n)
     (α : ℝ) (nz : σ ≠ 0)
     (phys : PhysicalShapeRowSource σ α (F ∘ (chart.symm : X → M)) N.frame
@@ -315,20 +342,20 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
     (χ : X → ℝ) (cχ : HasCompactSupport χ) (sχ : ContDiff ℝ ∞ χ)
     (oneχ : ∀ y, ‖y‖ < 1 → χ y = 1) (supp : tsupport χ ⊆ closedBall (0:X) 2)
     (K : Set Z) (ck : IsCompact K) (ki : K ⊆ W.parameters) :
-    let G := F ∘ (chart.symm : X → M)
-    let str := fun _ : X => ContinuousLinearMap.id ℝ M₀
+    let G : X → Y := F ∘ (chart.symm : X → M)
+    let str : X → M₀ →L[ℝ] M₀ := fun _ : X => ContinuousLinearMap.id ℝ M₀
     ∃ r > (0:ℝ), ball o r ⊆ c.domain ∧
     ∀ stage : ℕ, ∀ (par : PhysicalFeedbackParameters n stage) (J order profileOrder : ℕ),
       let b := blockExponent stage
-      let s := 14*(nativeGridFeedbackDepth n stage - 520 + 1)
+      let s : ℕ := 14*(nativeGridFeedbackDepth n stage - 520 + 1)
       ∀ (U : Set Z), U ⊆ K → IsCompact U →
       (∀ p ∈ U, T.Divisors basis s p) →
       ∃ fee ≥ (0:ℝ), T.BufferCoefficientPrice basis probe cols s order U fee ∧
       ∃ rate > (0:ℝ), ∃ price > (0:ℝ), ∃ decay > (0:ℝ), ∃ bound : ℝ≥0,
-      ∀ q, ∀ hq : q ∈ U, ∀ hd : q ∈ T.domain,
+      ∀ q : Z, ∀ hq : q ∈ U, ∀ hd : q ∈ T.domain,
       let vs := T.history basis probe cols s q hd
-      ∀ {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (B : FixedGaussianMaterial site),
-      let a := site.amplitude
+      ∀ {cell : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (B : FixedGaussianMaterial cell),
+      let a := cell.amplitude
       let z := B.center
       let rad := a^par.β
       let ρ := 2*Real.sqrt rad
@@ -337,29 +364,11 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
       let w := Real.sqrt (a^b)
       T.center q = z → z ∈ closedBall o (r/4) → rad ≤ 1/36 → w ≤ r/4 →
       B.cutoff = (fun y => χ (rad • y)) → (d:ℝ) = Real.sqrt (a^(b+2*fourthExitSlope stage)) →
-      ∃ R : PositiveForwardMaterial site B.source N.stress σ G N.frame str
+      ∃ R : PositiveForwardMaterial cell B.source N.stress σ G N.frame str
           (T.hessian q) (T.sample q hd).2.2.1 (T.sample q hd).2.2.2.2.1 (T.frequency q) vs
           χ (freshRadial_outer χ) (3*ρ) z d,
-        let field := R.placed
-        field.body ⊆ B.body ∩ closedBall z ((d:ℝ)*(2/ρ)) ∧ (d:ℝ)*(2/ρ) ≤ w ∧
-        (∀ y : X,
-          ForcingJet profileOrder ⟨1,one_pos⟩ univ {y} (fun u => GaussianPrimary.envelope u • field.realShape u)
-            ((bound:ℝ)*Real.exp (-decay*‖y‖^2)) ∧
-          ForcingJet profileOrder ⟨1,one_pos⟩ univ {y} (fun u => GaussianPrimary.envelope u • field.imagShape u)
-            ((bound:ℝ)*Real.exp (-decay*‖y‖^2))) ∧
-        (∀ x ∈ closedBall o (r/2), ∀ v : Pos, (v:ℝ) ≤ (d:ℝ)^2 →
-        ∀ (im : Bool) (u f : X),
-          let V := if im then field.nativeImag else field.nativeReal
-          ForcingJet J v (ball o r) {x} (gain • primaryMetricVariation G V u f)
-            (price * ‖N.stress.symm (symmetricSquareProduct X u f)‖ * (d:ℝ)^3 *
-              a^(21/10:ℝ) * Real.exp (-rate*‖siteOffset d x z‖^2))) ∧
-        (site.reference = F → B.chart = chart → site.δ ≤ (d:ℝ)^2 →
-          ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ site.reference →
-          ∀ error : ℝ, |site.σ⁻¹| * price*‖freshRadial_pair N.stress‖*a^(1/10:ℝ) ≤ error →
-          ∀ x ∈ field.body, ∀ u f : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
-            ForcingJet J ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
-              (field.spatialSite.sourceProjection site.reference site.σ u f)
-              (a^(2:ℝ)*(error*‖u‖*‖f‖))) := by
+        freshRadial_forward_readings N.stress F chart G B R.placed z o r a ρ w gain rate price
+          decay bound d J profileOrder := by
   intro G str
   have dp := ki.trans W.inside
   obtain ⟨r,hr,win,book⟩ := exists_uniform_graph_metric_price N c sub basis α nz phys imm
@@ -379,9 +388,9 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
   obtain ⟨decay,hdc,bound,cost⟩ := FreshRadialWindow.outer_price (L:=L) W sub balance
     phys imm χ cχ sχ U cu (uk.trans ki) avoid disk compact safe profileOrder
   refine ⟨fee,hFee,coeff,rate,hrate,price*bill,mul_pos hprice hb,decay,hdc,bound,?_⟩
-  intro q hq hd vs site B a z rad ρ gain d w center hz thin space cut dim
-  have ap : 0 < a := site.positive
-  have small : a ≤ 1 := site.small
+  intro q hq hd vs cell B a z rad ρ gain d w center hz thin space cut dim
+  have ap : 0 < a := cell.positive
+  have small : a ≤ 1 := cell.small
   have wp : 0 < w := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos ap _)
   have rp : 0 < rad := Real.rpow_pos_of_pos ap _
   have tight := freshRadialCenter_fourth_scale par ap small (thin.trans (by norm_num))
@@ -407,7 +416,9 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
     χ sχ oneχ supp rp gap cut (T.hessian q) (T.sample q hd).2.2.1
     (T.sample q hd).2.2.2.2.1 (T.frequency q) vs (inter_subset_right.trans (diskPart.trans safe))
   obtain ⟨cutBound,scaled⟩ := tariff ap small thin
-  refine ⟨R,subR,narrow,?_,?_⟩
+  refine ⟨R,?_⟩
+  unfold freshRadial_forward_readings
+  refine ⟨subR,narrow,?_,?_⟩
   · let carry := fun (im : Bool) (x : X) => reconstructedPosition N.stress σ G
       (physicalCutChannel χ (T.hessian q) (T.sample q hd).2.2.1 (T.sample q hd).2.2.2.2.1
         (T.frequency q) x d (3*ρ) vs im) N.frame str
@@ -454,7 +465,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
   refine ⟨direct,?_⟩
   intro ref same spacing reg error cap x hx u f
   have x₀ := diskPart (subR hx).2
-  have chartEq : R.placed.chart = chart := (congrArg site.chart R.source).trans same
+  have chartEq : R.placed.chart = chart := (congrArg cell.chart R.source).trans same
   have step : 1 ≤ gain := by
     have big : 0 < a^b := Real.rpow_pos_of_pos ap _
     have le : a^b ≤ 1 := Real.rpow_le_one ap.le small (blockExponent_pos stage).le
@@ -463,7 +474,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
       ((Real.rpow_zero _).symm.trans_le (Real.rpow_le_rpow_of_exponent_ge ap small
         (neg_nonpos.mpr (div_nonneg (blockExponent_pos stage).le (by norm_num)))))
   refine freshRadial_projection_paid R.placed reg N.stress hx J
-    ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ u f (ball o r) isOpen_ball (inside x₀)
+    ⟨cell.δ,Real.rpow_pos_of_pos cell.positive _⟩ u f (ball o r) isOpen_ball (inside x₀)
     ?_ step (mul_pos hprice hb).le hrate.le cap ?_ ?_
   · intro y hy
     rw [ref,chartEq]
