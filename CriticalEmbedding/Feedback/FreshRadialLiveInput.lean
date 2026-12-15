@@ -181,7 +181,10 @@ theorem input_price (sub : c.domain ⊆ N.domain)
   have mask : ForcingJet J unitJet univ {y} (fun x => χ (ρ • x)) cut := by
     have g : ForcingJet J unitJet univ {y} (observationCut χ 0 1 ρ) cut :=
       (gate 0 y unitJet unitJet le_rfl ρ hρ).1
-    simpa only [observationCut,primaryOffset,inv_one,sub_zero,one_smul] using g
+    have eq : observationCut χ 0 1 ρ = fun x : X => χ (ρ • x) := by
+      funext x
+      simp only [observationCut,primaryOffset,inv_one,sub_zero,one_smul]
+    rwa [eq] at g
   have buy (i : Bool) (a : X → X)
       (eq : (fun x => GaussianPrimary.envelope x • a x) = (fun x => χ (ρ • x) • covectorChannel i f x))
       (m : channelBasisPrice n i ≤ F₀) :
