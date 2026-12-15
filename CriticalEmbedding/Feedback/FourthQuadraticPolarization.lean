@@ -98,8 +98,8 @@ private theorem charges {h δ : ℝ} (hp : 0 < h) (dp : 0 < δ) (fit : h ≤ δ^
 
 /-- Raw second source. The seed is a smooth displacement, not an
 additional first component of the selected packet. -/
-def source (D : Demand) (V : M → Y) : Tensor :=
-  D.val - inducedMetric (I:=IM) V
+def source («D» : Demand) (V : M → Y) : Tensor :=
+  «D».val - inducedMetric (I:=IM) V
 
 def plus (t : ℝ) (A B C : QuarticWeight n M) : M → Y :=
   A.field + (2*t) • C.field + (2*Real.sqrt t) • B.field
@@ -146,15 +146,15 @@ private theorem gram_line (A : M → Y) (hA : ContMDiff IM IY ∞ A) (C : Quarti
   ring
 
 /-- Tensor identity before taking derivatives, norms or maxima. -/
-theorem projection {t : ℝ} (pt : 0 < t) (D : Demand) (A B C : QuarticWeight n M)
+theorem projection {t : ℝ} (pt : 0 < t) («D» : Demand) (A B C : QuarticWeight n M)
     (x : M) (u v : TangentSpace IM x) :
     quarticFourthForcing A B C x u v =
-      project t (source D (plus t A B C) x u v) (source D (reflected t A B C) x u v)
-        (source D (axis t A C) x u v) := by
+      project t (source «D» (plus t A B C) x u v) (source «D» (reflected t A B C) x u v)
+        (source «D» (axis t A C) x u v) := by
   let G := fun (F : M → Y) ↦ inducedMetric (I:=IM) F x u v
   change -(metricCrossTerm (I:=IM) A.field C.field x u v + G B.field) =
-    (8*t)⁻¹ * ((D.val x u v - G (plus t A B C)) + 1 * (D.val x u v - G (reflected t A B C)) +
-      (-2) * (D.val x u v - G (axis t A C)))
+    (8*t)⁻¹ * ((«D».val x u v - G (plus t A B C)) + 1 * («D».val x u v - G (reflected t A B C)) +
+      (-2) * («D».val x u v - G (axis t A C)))
   have mh : ContMDiff IM IY ∞ (A.field + (2*t) • C.field) :=
     (regular A).add (contMDiff_const_rescale _ (regular C) _)
   unfold G plus reflected axis
@@ -193,22 +193,22 @@ def error (e : OpenPartialHomeomorph M X) (u v : X) (H : Tensor) (F P : M → Y)
     X → ℝ := fun y ↦ quarticPacketComponent e u v H y -
       quarticPacketComponent e u v (linearStrain (I:=IM) σ F P) y
 
-private theorem error_project {t : ℝ} (pt : 0 < t) (D : Demand)
+private theorem error_project {t : ℝ} (pt : 0 < t) («D» : Demand)
     (A B C U V W : QuarticWeight n M) (e : OpenPartialHomeomorph M X) (u v : X) (F : M → Y) (σ : ℝ) :
     error e u v (quarticFourthForcing A B C) F (answer t U V W).field σ =
-      project t (error e u v (source D (plus t A B C)) F U.field σ)
-        (error e u v (source D (reflected t A B C)) F V.field σ)
-        (error e u v (source D (axis t A C)) F W.field σ) := by
+      project t (error e u v (source «D» (plus t A B C)) F U.field σ)
+        (error e u v (source «D» (reflected t A B C)) F V.field σ)
+        (error e u v (source «D» (axis t A C)) F W.field σ) := by
   funext y
   let x := e.symm y
   let a := inverseChartTangent e y u
   let d := inverseChartTangent e y v
   change quarticFourthForcing A B C x a d -
       linearStrain (I:=IM) σ F (answer t U V W).field x a d =
-    project t (source D (plus t A B C) x a d - linearStrain (I:=IM) σ F U.field x a d)
-      (source D (reflected t A B C) x a d - linearStrain (I:=IM) σ F V.field x a d)
-      (source D (axis t A C) x a d - linearStrain (I:=IM) σ F W.field x a d)
-  rw [projection pt D,linear]
+    project t (source «D» (plus t A B C) x a d - linearStrain (I:=IM) σ F U.field x a d)
+      (source «D» (reflected t A B C) x a d - linearStrain (I:=IM) σ F V.field x a d)
+      (source «D» (axis t A C) x a d - linearStrain (I:=IM) σ F W.field x a d)
+  rw [projection pt «D»,linear]
   simp only [project,smul_eq_mul]
   ring
 
@@ -277,9 +277,9 @@ private theorem extract {e : OpenPartialHomeomorph M X} {z : X} {m : ℕ}
     apply (le_div_iff₀ hp).mpr
     rw [mul_comm]
     have deg := q.degree
-    change |Real.sqrt h|^2 * _ ≤
-      5 * (h^(((1:ℝ)+1)/2-1/40) * δ^(-3*(1:ℝ)/2)) at deg
-    rw [abs_of_nonneg (Real.sqrt_nonneg _),Real.sq_sqrt hp.le,
+    change |Real.sqrt h|^2 * (q.meanPrice + ∑ j, q.packetPrice j) ≤
+      5 * (h^((((1:ℕ):ℝ)+1)/2-1/40) * δ^(-3*((1:ℕ):ℝ)/2)) at deg
+    rw [Nat.cast_one,abs_of_nonneg (Real.sqrt_nonneg _),Real.sq_sqrt hp.le,
       show ((1:ℝ)+1)/2 = 1 by norm_num,mul_one] at deg
     exact deg
   refine ⟨⟨bound.1.trans fee,?_⟩,?_⟩
