@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.RadialPaidObstruction
+import CriticalEmbedding.Feedback.NativeHarmonicAngularWindow
 
 /-!
 # A fixed signed family at a reached window
@@ -428,6 +429,135 @@ theorem native_sampled_haar_reader
   change ‖row-T.comp (shape a.mark.1)‖ ≤ radius
   rw [reads]
   exact close
+
+/-- One physical pair at each reached mark pays for the full template
+on the measured ball. The reader tolerance is fixed before the held
+frame determines its positive physical margin. -/
+theorem native_sampled_haar_template
+    (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+    (angle : Fin (n/20) → ℝ) (time : ℝ) (kernel : Set (Old x))
+    (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+    {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Vg (criticalDim n-n) F e σ)
+    (y : Model) (angular : Pos)
+    (stress : N.stress = registeredMaterialTensor n)
+    (metric : N.metric = fun _ => registeredStressCoordinateMetric n)
+    (held physical M₀ U V K₀ K₁ osc : ℝ)
+    (hp : 0 < physical) (hu : 0 < U) (hV : 0 ≤ V) (hK : 0 ≤ K₁) (ho : 0 < osc)
+    (meter : ledger.AngularHaarBounds δ₀ held 3 M₀ physical)
+    (relative : ∃ damping amplitude, ledger.GaussianBounds δ₀ 3 damping amplitude ∧
+      V = bareAngularStressPrice (registeredMaterialTensor n) amplitude / shellRadius)
+    (unitPrice : ∀ v : Vg, let q := (originalChartTensorEquiv (registeredMaterialTensor n) hx).symm v
+      stressMetricForm g x q q = 1 → ‖v‖ ≤ U)
+    (bought₀ : NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 0 δ₀ K₀)
+    (bought₁ : NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 1 δ₀ K₁)
+    (movement : ((‖(registeredStressCoordinateMetric n).symm.toContinuousLinearMap‖*K₁)*osc)*V ≤
+      (2*((max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U))⁻¹) :
+    let tensor := registeredMaterialTensor n
+    let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+    let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let frame := completeObservationMap labels (Nrm x) (frames x)
+    let nominal := (frame.comp (shape mark),
+      ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))
+    let laws := fun (_ : core) k ↦ (volume : Measure (NativeMarkSource 96 k))
+    let bodies := fun (_ : core) k ↦ nativeSamplingUnitBall k
+    ∀ (P : MaterialHaarRoom laws bodies N y) (menu : bank.HaarMenu hx stamp kernel frames P angular),
+    menu.CommonPair bank hx stamp kernel frames nominal →
+    (∀ z ∈ P.window, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < min δ₀ (osc/2)) →
+    (∀ z ∈ P.window, ‖N.frame z‖ ≤ 3) →
+    (∀ z ∈ P.window, ∀ u : Output, held⁻¹*‖u‖ ≤ ‖N.frame z u‖) →
+    let met := registeredStressCoordinateMetric n
+    ∃ W : menu.TemplateWindow bank hx stamp kernel frames nominal 3
+      (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1))
+      (physical/(2*((max 1 ‖met.toContinuousLinearMap‖)*2*U))),
+      W.domain = P.window := by
+  intro tensor mark stamp core shape fast frame nominal laws bodies P menu
+    common nearAt upper lower met
+  obtain ⟨damping,amplitude,gaussian,fee⟩ := relative
+  have small := show (angular:ℝ) ∈ Ioc 0 shellRadius from ⟨angular.property,menu.scale_le⟩
+  have close (q : Model) (hq : q ∈ P.window) :
+      _root_.dist (N.row q,fderiv ℝ N.row q) nominal < δ₀ := (lt_min_iff.mp (nearAt q hq)).1
+  have rowNear (q : Model) (hq : q ∈ P.window) :
+      _root_.dist (N.row q) nominal.1 < min δ₀ (osc/2) :=
+    lt_of_le_of_lt (le_max_left _ (_root_.dist (fderiv ℝ N.row q) nominal.2)) (nearAt q hq)
+  have variation (q : Model) (hq : q ∈ P.window) : ‖N.row q-N.row y‖ ≤ osc := by
+    rw [← dist_eq_norm]
+    have hq' := (lt_min_iff.mp (rowNear q hq)).2
+    have hy' := (lt_min_iff.mp (rowNear y P.atCenter)).2
+    refine (dist_triangle (N.row q) nominal.1 (N.row y)).trans ?_
+    rw [dist_comm nominal.1 (N.row y)]
+    linarith only [hq',hy']
+  have price₀ : ledger.WholeHaarPrice δ₀ 3 0 M₀ angular := by
+    intro o side a stem move row jet ok T bounded
+    have cap := (meter o side a stem move row jet ok T bounded).1 angular
+      ⟨angular.property.le,small.2⟩
+    refine ⟨cap,?_⟩
+    intro k hk
+    simpa only [Nat.eq_zero_of_le_zero hk,norm_iteratedFDeriv_zero] using cap
+  have zero := native_sampled_haar_reader bank i x hx angle time kernel frames N y angular
+    0 δ₀ K₀ bought₀ P menu
+  have first := native_sampled_haar_reader bank i x hx angle time kernel frames N y angular
+    1 δ₀ K₁ bought₁ P menu
+  let O := Metric.ball nominal.1 δ₀
+  have atRow (q : Model) (hq : q ∈ P.window) : N.row q ∈ O :=
+    (lt_min_iff.mp (rowNear q hq)).1
+  have valid (T : Vg →L[ℝ] Output) (hT : T ∈ O) := first T
+    (by have h : _root_.dist T nominal.1 < δ₀ := hT
+        simpa only [dist_eq_norm] using h.le)
+  apply native_sampled_template_window_at_scale bank hx stamp kernel frames menu nominal 3 _
+    U V physical ((‖met.symm.toContinuousLinearMap‖*K₁)*osc) hu hV hp
+    (mul_nonneg (mul_nonneg (norm_nonneg _) hK) ho.le) unitPrice (congrFun metric y) close upper
+  · intro q hq
+    have rowCap : ‖N.row q - nominal.1‖ ≤ δ₀ := by
+      rw [← dist_eq_norm]
+      exact (lt_min_iff.mp (rowNear q hq)).1.le
+    exact menu.raw_bound_at bank hx stamp kernel frames nominal common 3 M₀ K₀ price₀ q hq
+      stress (congrFun metric q) (close q hq).le (upper q hq) (zero _ rowCap).2.1
+  · intro q hq
+    exact normalizedMeanGraphRead_oscillation N y q P.graph P.coordinates menu.center_projection
+      menu.coordinates_norm met (registeredStressCoordinateMetric_positive n)
+      (congrFun metric y) (congrFun metric q) O Metric.isOpen_ball (convex_ball _ _)
+      (fun T hT => (valid T hT).1.1) (atRow y P.atCenter) (atRow q hq) hK ho.le
+      (fun T hT => (valid T hT).2) (variation q hq)
+  · intro q hq v hv unit
+    obtain ⟨j,observer,member,seen,_⟩ := menu.hits v hv unit
+    let l := (menu.index j).val
+    let live := bank.matched l observer member
+    let frozen := bank.frozen l
+    let stem := (frozen.mark,frozen.action)
+    have move : _root_.dist stem (live.mark,live.action) ≤ δ₀ :=
+      ((bank.family i true l.1).stem_near l.2 observer member).le.trans (by linarith only [positive])
+    have same : live.nominalJetPair ledger = nominal :=
+      sampled_physical_pair (ledger:=ledger) i x hx angle time kernel frames live v seen
+    have fit : _root_.dist (N.row q,fderiv ℝ N.row q) (live.nominalJetPair ledger) ≤ δ₀ := by
+      rw [same]
+      exact (close q hq).le
+    have stressFit : ‖v-live.mark.2‖ ≤ shellRadius := by
+      obtain ⟨_,old,_,_,stampEq,diff⟩ := seen
+      simpa only [live,stampEq] using diff.le
+    have margin := (meter i true live stem move (N.row q) (fderiv ℝ N.row q) fit
+      (N.frame q) (upper q hq)).2 (lower q hq) angular small v stressFit
+    refine ⟨j,?_⟩
+    rw [menu.joint_column_at_scale bank hx stamp kernel frames j q hq stress (congrFun metric q)]
+    refine ⟨by simpa using margin,?_⟩
+    rw [fee]
+    exact native_sampled_positive_column_ratio tiny gaussian i live stem move
+      (N.row q) (fderiv ℝ N.row q) fit (N.onto q (P.inDomain hq)) (N.frame q) (upper q hq)
+      v stressFit angular small
+  · exact movement
 
 end Reports
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
