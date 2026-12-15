@@ -131,7 +131,7 @@ theorem freshRadial_joint_charge {Θ J : Type*} [Fintype J]
     (∀ side i, ForcingJet m v O {x} (gain • primaryMetricVariation G (carrier side i) u w) (fee i)) →
     (∀ side, ForcingJet m v O {x}
       (gain • primaryMetricVariation G (fun y => ∑ i, position side i (chart.symm y)) u w)
-      (Real.sqrt (∑ i, (cap i)^2)*|α|*Real.sqrt I₀*site.amplitude^(1/8+1/80:ℝ))) ∧
+      (Real.sqrt (∑ i, (cap i)^2)*|α| * Real.sqrt I₀*site.amplitude^(1/8+1/80:ℝ))) ∧
     (∀ i y s, readout i y s = mass i • gram i y s) ∧
     (∀ y s, ∑ i, readout i y s = ∑ i, mass i • gram i y s) ∧
     (∀ y s (B : ℝ), 0 ≤ B → (∀ i, ‖gram i y s‖ ≤ B) →
