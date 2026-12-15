@@ -550,12 +550,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
       weightedJetBound_le_order (hJmSub j.val hjLeP) hOrig
     exact weightedJetBound_pow_downscale (E₀.equation R i).openDomain
       ((E₀.sharedTargets R order scalar j.val).smooth i).contDiffOn hvLeW hCut
-  have hPrimaries : ∀ (j : Fin (p + 1)) (i : ↥E₀.labels),
-      WeightedJetBound (Jₘ + 1) v (E₀.equation R i).domain
-        (fun z => (v : ℝ) ^ j.val •
-          (E₀.sharedTargets R order scalar j.val).localPrimary R E₀ order j.val 0 scalar i z)
-        (primaryFee j) := by
-    intro j i
+  have hPrimaries := fun (j : Fin (p + 1)) (i : ↥E₀.labels) => by
     have hjLeP : j.val ≤ p := Nat.lt_succ_iff.mp j.isLt
     have hDens : ∀ a, WeightedJetBound (Jₘ + 1 + 0) v (E₀.equation R i).domain
         ((E₀.sharedTargets R order scalar j.val).densityRead R E₀ order j.val scalar i a)
@@ -574,11 +569,10 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
         (R i.val).packet.JointCoefficientPrice (Jₘ + 1 + 0) v Z jointFee := fun Z hZ =>
       jointCoefficientPrice_mono_order_scale (R i.val).packet hJmLeJ hvLeW
         ((hRoomsAt i.val).2.2.2 Z hZ)
-    simpa only [Nat.add_zero] using
-      (E₀.sharedTargets R order scalar j.val).normalized_native_tensor R E₀ order j.val 0 scalar i
-        sheets (hCount i.val) (hRoomsAt i.val).1 quote.λ valueFee hλPos (hRoomsAt i.val).2.1
-        (Jₘ + 1) w v hvLeW hvOne hBumps site.smallScale bank.productMassFee |(fees j.val).2| jointFee
-        hMassOne (abs_nonneg _) (hRoomsAt i.val).2.2.1.1 (hRoomsAt i.val).2.2.1.2 hDens hJointV
+    exact (E₀.sharedTargets R order scalar j.val).normalized_native_tensor R E₀ order j.val 0 scalar i
+      sheets (hCount i.val) (hRoomsAt i.val).1 quote.λ valueFee hλPos (hRoomsAt i.val).2.1
+      (Jₘ + 1) w v hvLeW hvOne hBumps site.smallScale bank.productMassFee |(fees j.val).2| jointFee
+      hMassOne (abs_nonneg _) (hRoomsAt i.val).2.2.1.1 (hRoomsAt i.val).2.2.1.2 hDens hJointV
   have hCharge :
       ∀ (j : Fin (p + 1)) (i : ↥E₀.labels),
         originalMeanGeometryFee (h := criticalDim n - n) (E₀.equation R i).stress Jₘ rowCost 2 invFee *
