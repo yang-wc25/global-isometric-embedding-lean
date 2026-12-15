@@ -120,7 +120,7 @@ theorem broad_terminal_lift {J : ℕ} (K : Submodule ℝ S) {O : Set X₀} (op :
   apply ForcingJet.congr op Subset.rfl fee₀
   intro x hx
   have live : evalK (L x) = (⟨L x t,inj x hx⟩ : K) :=
-    K.orthogonalProjectionOnto_mem_subspace_eq_self _
+    K.orthogonalProjectionOnto_mem_subspace_eq_self (⟨L x t,inj x hx⟩ : K)
   rw [value x hx,←live]
   rfl
 
