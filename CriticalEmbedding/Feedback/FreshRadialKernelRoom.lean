@@ -80,7 +80,8 @@ theorem freshRadial_kernel_room
         ∀ v : (N.row z).ker, φ.symm v = Q (v:S) := by
     let f := (X₁ z).codRestrict _ (proper z hz)
     have i : Injective f := fun x y eq =>
-      (right z hz x).symm.trans ((congrArg (fun a => Q (a:S)) eq).trans (right z hz y))
+      (right z hz x).symm.trans ((congrArg (fun a : (N.row z).ker => Q (a:S)) eq).trans
+        (right z hz y))
     have dim : Module.finrank ℝ V = Module.finrank ℝ (N.row z).ker :=
       (kernelAtlasModel_finrank _ (N.onto o (inside ho))).symm.trans
         (kernelAtlasModel_finrank _ (N.onto z (sub hz)))
