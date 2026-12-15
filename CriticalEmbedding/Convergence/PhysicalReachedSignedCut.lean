@@ -119,7 +119,7 @@ theorem signed_primary_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
       ForcingJet N d Ω K (signedPrimary j s β ξ P q χ conn c d f)
         (((d:ℝ)/b)*R*‖q‖*schwartzPacketPrice (N+2) (N+1) f) := by
   obtain ⟨R,hR,run⟩:=signed_offset_price j N V A H hv ha hh
-  have tensorNN:0≤‖chargeTensor j‖:=norm_nonneg (chargeTensor j)
+  have tensorNN:0≤‖chargeTensor j‖:=(chargeTensor j).opNorm_nonneg
   refine ⟨(2:ℝ)^N*C*R + cutPrice j N V A C,by dsimp only [cutPrice,signsCost];positivity,?_⟩
   intro b d Ω K c P q ξ β s conn χ f op sub cvx center width freq right sign opP opDP gate link
   have offset:=run b d Ω K c P q ξ β s conn f op sub cvx center width freq right sign opP opDP link
