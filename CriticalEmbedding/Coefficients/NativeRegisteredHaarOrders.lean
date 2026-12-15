@@ -531,7 +531,15 @@ theorem registered_haar_orders
       required k < ((degree+1:ℕ):ℝ)*par.β) ∧
     ∀ (packet : ℕ → Fin 3 → ℝ≥0) (owner : ℕ → Fin 2 → ℝ≥0)
       (gap : ℕ → Fin 3 → Pos) (request₀ : ℕ → Pos),
-    let request := registeredHaarRequest request₀ entry
+    let mixedGate := fun k ↦ native_sampled_chosen_second atlas windows dualₚ axesₚ k
+      (material k) (detPrice k) α L rowCost (inversePaid (material k)) freq freqPos.le
+      ((registered_haar_depth_spec n orders trunc₀ extra).2 k).2.1
+      (record.1 k) A δₐ oneA δpos compare carry chart charts covered
+      (packet k) (owner k) (gap k) rfl rfl rfl
+    let request₁ : ℕ → Pos := fun k ↦
+      ⟨min (request₀ k:ℝ) (mixedGate k).choose,
+        lt_min (request₀ k).property (mixedGate k).choose_spec.1⟩
+    let request := registeredHaarRequest request₁ entry
     let run := reserve.choose_spec.choose_spec.2 packet owner gap request
     let common := fun r ↦ registeredReceiverCap (q:=criticalDim n-n) (registeredMaterialTensor n) dualₚ axesₚ atlas windows support
       plan r (packet r) (owner r) (gap r)
@@ -553,7 +561,8 @@ theorem registered_haar_orders
     let fineData := accuracy.choose_spec.choose_spec
     let fineAmp := installedQuarticAmplitude atlas blocks fine guard hg
     let firstTolerance := nativeFirstMetricPrice atlas (blocks.block 1).grade ⟨1,zero_lt_one⟩ ⟨h,spec.1⟩
-    (∀ k, accepted k ≤ (request₀ k:ℝ) ∧ accepted k ≤ (entry k:ℝ)) ∧
+    (∀ k, accepted k ≤ (request₀ k:ℝ) ∧ accepted k ≤ (entry k:ℝ) ∧
+      accepted k ≤ (mixedGate k).choose) ∧
     weightInitialAllowance paidRun metric = paidRun ∧
     (∀ k, fine k ≤ paidRun k) ∧ (∀ k, 0 < k → fine k = paidRun k) ∧
     weightInitialAllowance fine metric = fine ∧ fineAmp ≤ h ∧ fineAmp/h ≤ (firstTolerance:ℝ) ∧
@@ -572,6 +581,10 @@ theorem registered_haar_orders
     2 ≤ forFrame.choose ∧ 0 < paidLower.choose ∧ 0 < paidStages.choose ∧
       0 < paidColumn.choose ∧ 0 < paidFund.choose ∧ 0 ≤ paidBill.choose ∧
       0 < weighted.choose ∧
+    (let strength := 2*held*(valueCost+lowCost)*K
+      0 < strength ∧ ∃ physical > 0, ∃ γ > 0, bank.CoordinateMargin physical γ ∧
+        ledger.WholeHaarFloor δ₁ strength 3 physical ∧
+        ledger.AngularHaarBounds δ₁ strength 3 whole.choose physical) ∧
     ∀ (ratioCap : ℝ) (hRatio : 0 < ratioCap) (amplitudeCap : ℝ) (hAmp : 0 < amplitudeCap),
     let ratios := weighted.choose_spec.2 ratioCap hRatio amplitudeCap hAmp
     let pulses := ratios.choose_spec.2.2
@@ -603,7 +616,7 @@ theorem registered_haar_orders
     let observed := performed c installation.2.1
     let executed := registered_run_at_haar_depth (q:=criticalDim n-n)
       (registeredMaterialTensor n) dualₚ axesₚ atlas windows support g plan blocks loss menu
-      index packet owner gap L exponent guard hg metric request₀ entry limit paidRun common h start
+      index packet owner gap L exponent guard hg metric request₁ entry limit paidRun common h start
       _ starts.choose.1 ends.choose _ installed.choose installed.choose_spec.choose
       c installation.2.1 orders trunc₀ extra chartPrice lowCost slopeCost highCost observed.2
     let first := executed.choose
@@ -620,7 +633,8 @@ theorem registered_haar_orders
       installedQuarticAmplitude atlas blocks clipped guard hg = h ∧
       finiteExitCap atlas blocks clipped guard hg 0 = h ∧
       finiteExitCap atlas blocks clipped guard hg 1 = h ∧
-      ∀ k, finiteExitCap atlas blocks tail guard hg k ≤ (entry k:ℝ) := by
+      ∀ k, finiteExitCap atlas blocks tail guard hg k ≤ (entry k:ℝ) ∧
+        finiteExitCap atlas blocks tail guard hg k ≤ (mixedGate k).choose := by
   intro R hR large original ledger shell signed δ₁ anchored bank bankSpec angular floorPrice
     angular₁ freq freqPos angular₂ fee invTable inversePaid dims dim power relative readers₀
     readers₁ K readerPos bought unitSize motionPrice osc oscPos whole kernelPrice δkernel
@@ -653,11 +667,14 @@ theorem registered_haar_orders
     have upper : material k ≤ depth k :=
       (le_max_right _ _).trans ((Nat.le_add_right _ 513).trans (shape.2 k).2.2)
     exact ⟨actual.2.1,actual.2.2.1.1,need,covers,need.trans (covers.trans upper),actual.2.2.2⟩
-  intro packet owner gap request₀ request run common commonPos submit req accepted acceptPos
+  intro packet owner gap request₀ mixedGate request₁ request run common commonPos submit req accepted acceptPos
     ask positive paidRun paidPos h spec start accuracy fine fineData fineAmp firstTolerance
-  have inRange (k : ℕ) : accepted k ≤ min (request₀ k:ℝ) (entry k:ℝ) :=
+  have inRange (k : ℕ) : accepted k ≤ min (request₁ k:ℝ) (entry k:ℝ) :=
     (min_le_left _ _).trans (min_le_left _ _)
-  refine ⟨fun k ↦ ⟨(inRange k).trans (min_le_left _ _),(inRange k).trans (min_le_right _ _)⟩,
+  have firstBound (k : ℕ) : accepted k ≤ min (request₀ k:ℝ) (mixedGate k).choose :=
+    (inRange k).trans (min_le_left _ _)
+  refine ⟨fun k ↦ ⟨(firstBound k).trans (min_le_left _ _),(inRange k).trans (min_le_right _ _),
+    (firstBound k).trans (min_le_right _ _)⟩,
     run.1,fineData.1,fineData.2.1,fineData.2.2.1,fineData.2.2.2.1,fineData.2.2.2.2.1,?_⟩
   intro heldQuote
   refine ⟨heldQuote.choose_spec.1,?_⟩
@@ -665,7 +682,11 @@ theorem registered_haar_orders
     paidBill weighted
   refine ⟨forFrame.choose_spec.1,paidLower.choose_spec.1,paidStages.choose_spec.1,
     paidColumn.choose_spec.1,paidFund.choose_spec.1,paidBill.choose_spec.1,
-    weighted.choose_spec.1,?_⟩
+    weighted.choose_spec.1,?_,?_⟩
+  · intro strength
+    have heldPos : 0 < held := zero_lt_one.trans_le (heldQuote.choose_spec.1.trans largeHeld)
+    have positiveFrame : 0 < strength := ((gate 0).2.2.choose_spec.2.2 held heldPos).1
+    exact ⟨positiveFrame,kernelPrice.choose_spec.2.2.2.2 strength positiveFrame⟩
   intro ratioCap hRatio amplitudeCap hAmp ratios pulses amplitudes feeBound
   refine ⟨ratios.choose_spec.1,ratios.choose_spec.2.1,pulses.choose_spec.1,
     amplitudes.choose_spec.1,amplitudes.choose_spec.2.1,amplitudes.choose_spec.2.2.1,
@@ -680,7 +701,8 @@ theorem registered_haar_orders
   obtain ⟨bounds,atZero,atOne,_,_,_,_,_,_,amount,zero,one,limits,_⟩ :=
     continuation.2.choose_spec
   exact ⟨bounds,atZero,atOne,amount,zero,one,fun k ↦
-    (limits k).1.trans ((inRange k).trans (min_le_right _ _))⟩
+    ⟨(limits k).1.trans ((inRange k).trans (min_le_right _ _)),
+      (limits k).1.trans ((firstBound k).trans (min_le_right _ _))⟩⟩
 
 #print axioms registered_haar_room_cover
 #print axioms registered_haar_orders
