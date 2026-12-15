@@ -363,8 +363,14 @@ theorem native_sampled_positive_column_ratio
   let src := T.source a.center.val
   let live : a.room.val.core ×ˢ orthogonalOutputActions Output :=
     ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-  obtain ⟨hC,hD⟩ := (measuredPairDistance (row,jet) (a.nominalJetPair ledger)).mp
-    (close.trans tolerance)
+  have hC : ‖row-(a.nominalJetPair ledger).1‖ ≤ shellRadius := by
+    rw [←dist_eq_norm]
+    exact (le_max_left (_root_.dist row (a.nominalJetPair ledger).1)
+      (_root_.dist jet (a.nominalJetPair ledger).2)).trans (close.trans tolerance)
+  have hD : ‖jet-(a.nominalJetPair ledger).2‖ ≤ shellRadius := by
+    rw [←dist_eq_norm]
+    exact (le_max_right (_root_.dist row (a.nominalJetPair ledger).1)
+      (_root_.dist jet (a.nominalJetPair ledger).2)).trans (close.trans tolerance)
   have node := T.haar_box a.center live a.selected stem (move.trans tolerance)
     row hC jet hD v fits 1 (by simpa only [sub_self,abs_zero] using T.positive.le)
   obtain ⟨_,_,large,_,opened,regular,_⟩ := T.paid a.center
