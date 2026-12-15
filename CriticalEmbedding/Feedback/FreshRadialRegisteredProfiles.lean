@@ -216,7 +216,7 @@ theorem registered_profiles {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
           (nativeAmbientRows basis j μ G frame strength x a) +
          tangentialReceiver μ G x a i)) M₁) →
       ∀ (ξ : StrongDual ℝ X), ‖ContinuousLinearMap.smulRightL ℝ X X ξ‖ ≤ D₁ →
-      ∀ {cell : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (i : ℕ ⊕ ℕ) (z : X)
+      ∀ {cell : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (i : L) (z : X)
         (R : PositiveForwardMaterial cell i j μ G frame strength (H q) (hs q hq) (hp q hq)
           ξ vs χ η ρ z d), R.placed.body ⊆ U →
       let V := physicalCoframe (H q) (hs q hq) (hp q hq)
@@ -257,7 +257,7 @@ theorem registered_profiles {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
     have m : ContDiff ℝ ∞ (fun x : X => χ (ρ • x)) := reg.comp (contDiff_id.const_smul ρ)
     have head := signed_read j μ G frame str ξ z d a b (m.smul ab.1) (m.smul ab.2)
     let O := (fun x : X => z + (d:ℝ) • x) ⁻¹' Ω
-    have oo : IsOpen O := op.preimage (continuous_const.add (continuous_id.const_smul _))
+    have oo : IsOpen O := op.preimage (show Continuous (fun x : X => z + (d:ℝ) • x) by fun_prop)
     have cover : ({y} : Set X) ⊆ O := singleton_subset_iff.mpr (sub (live active))
     have gate : ForcingJet J unitJet O {y} R.placed.cutoff Q := by
       have h : ForcingJet J unitJet univ {y} (observationCut η 0 1 ρ) Q :=

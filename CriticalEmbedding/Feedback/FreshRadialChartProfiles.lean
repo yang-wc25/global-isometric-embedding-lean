@@ -108,7 +108,7 @@ theorem freshRadial_chart_profiles {ι₀ : Type*} [Fintype ι₀]
       (∀ a i, ForcingJet J b O Ω (fun x => (b:ℝ)^2 *
         (homogeneousStress N.stress G (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) x
           (nativeAmbientRows basis₀ N.stress σ G N.frame str x a) + tangentialReceiver σ G x a i)) ambient) →
-      ∀ gate ∈ Icc (0:ℝ) 1, ∀ {cell : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (i : ℕ ⊕ ℕ)
+      ∀ gate ∈ Icc (0:ℝ) 1, ∀ {cell : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (i : L)
         (P : PositiveForwardMaterial cell i N.stress σ G N.frame str (T.hessian p) (T.sample p hd).2.2.1
           (T.sample p hd).2.2.2.2.1 (T.frequency p) vs χ η gate z d), P.placed.body ⊆ Ω →
       ∀ y : X,
