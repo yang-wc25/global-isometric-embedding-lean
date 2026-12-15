@@ -54,7 +54,7 @@ theorem integral_ledger (gain : ℝ) (live grid continuum ground : X → ℝ)
       ring
     have regular : ContDiffOn ℝ ∞ err O := by
       have recover : gain⁻¹ • gain • err = err := by rw [smul_smul,inv_mul_cancel₀ off,one_smul]
-      have scaled : ContDiffOn ℝ ∞ (gain⁻¹ • gain • err) O := smooth.const_smul _
+      have scaled : ContDiffOn ℝ ∞ (gain⁻¹ • gain • err) O := smooth.const_smul (gain⁻¹)
       rwa [recover] at scaled
     refine ⟨smooth,smooth.of_le (by simp),spare,?_⟩
     intro k hk z hz
@@ -95,8 +95,14 @@ theorem measured_integral_ledger {I : Type*} [Fintype I] {J : I → Type*}
     intro t _
     apply ContDiffOn.sum (s := Finset.univ)
     intro i _
-    exact ((((V t).chartMean_smooth e atlas i).mono target).clm_apply
-      contDiffOn_const).clm_apply contDiffOn_const
+    have chartSmooth : ContDiffOn ℝ ∞ ((V t).chartMean e i) e.target := by
+      change ContDiffOn ℝ ∞ (chartTensorField e ((1/2 : ℝ) •
+        (inducedMetric (I := Model₁) ((V t).realPosition i) +
+          inducedMetric (I := Model₁) ((V t).imagPosition i)))) e.target
+      rw [chartTensorField_smul,chartTensorField_add]
+      exact ((chartTensorField_inducedMetric_contDiffOn e atlas _ ((V t).realSmooth i)).add
+        (chartTensorField_inducedMetric_contDiffOn e atlas _ ((V t).imagSmooth i))).const_smul (1/2 : ℝ)
+    exact ((chartSmooth.mono target).clm_apply contDiffOn_const).clm_apply contDiffOn_const
   refine integral_ledger gain live (fun y => ∑ t, ∑ i, mass t i*raw t i y)
     continuum (fun y => chartTensorField e H y u v) (hot:=hot) op hx spare smooth
     ((regular.clm_apply contDiffOn_const).clm_apply contDiffOn_const) ?_ integral discrete
