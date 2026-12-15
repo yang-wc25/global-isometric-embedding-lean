@@ -149,7 +149,7 @@ private theorem selected_gate_transfer {stage : ℕ} (par : PhysicalFeedbackPara
     intro z _
     change gain*(mass*radialGram R u v z-mass*radialGram B u v z) =
       gain*(mass*(radialGram R u v z-radialGram B u v z))
-    rw [mul_sub])
+    exact congrArg (fun t : ℝ ↦ gain*t) (mul_sub mass _ _).symm)
   have hp : 0 ≤ price := by dsimp only [price]; positivity
   refine ⟨trueJet.smooth,trueJet.budget.1,hp,?_⟩
   intro i hi z hz
@@ -172,7 +172,7 @@ private theorem selected_gate_transfer {stage : ℕ} (par : PhysicalFeedbackPara
   calc
     _ ≤ (ell:ℝ)^i * ‖iteratedFDeriv ℝ i f x‖ := by
       rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_right ((mul_le_of_le_one_right (by positivity)
+      exact mul_le_mul_of_nonneg_right ((mul_le_of_le_one_right (pow_nonneg ell.property.le m)
         (pow_le_one₀ w.property.le h₁)).trans
         (pow_le_pow_of_le_one ell.property.le upper hi)) (norm_nonneg _)
     _ ≤ _ := trueJet.budget.2.2 i hi x rfl
@@ -309,7 +309,8 @@ theorem selected_history_tail {stage : ℕ} (par : PhysicalFeedbackParameters n 
     (selected_gate_germ j σ G frame str χ unit H hs hp T.frequency T.center d (3*ρ) radius vs x u v)
   apply ForcingJet.congr op (singleton_subset_iff.mpr hit) paid
   intro z hz
-  rw [selected_native_gram Z α intensity pick weight hj hi hw i u v (R (3*ρ)) re im z (target hz)]
+  exact congrArg (fun t : ℝ ↦ gain * (t - mass*radialGram (R 0) u v z))
+    (selected_native_gram Z α intensity pick weight hj hi hw i u v (R (3*ρ)) re im z (target hz))
 
 #print axioms selected_gate_germ
 #print axioms selected_native_gram
