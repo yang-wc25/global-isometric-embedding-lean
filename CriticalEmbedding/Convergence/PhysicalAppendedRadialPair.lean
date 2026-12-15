@@ -353,6 +353,16 @@ def mixedClusterRest {k : ℕ} (arity : Fin k → ℕ) (i : Fin k) : ℝ≥0∞ 
   ∏ j ∈ Finset.univ.erase i, mixedSheetLaw drawing (volume : Measure (NativeMarkSource 96 (arity j)))
     (mixedSheetBody drawing (nativeSamplingUnitBall (arity j)))
 
+/-- The exact unnormalised volume on all three original pivot blocks
+and on the original free column. -/
+theorem mixedMarkHaar (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure := by
+  change (volume : Measure (((Fin (96-2) → Fin (96-2) → ℝ) ×
+    (Fin (96-2) → Fin 2 → ℝ) × (Fin 2 → Fin (96-2) → ℝ)) × (Fin k → ℝ))).IsAddHaarMeasure
+  rw [Measure.volume_eq_prod, Measure.volume_eq_prod, Measure.volume_eq_prod]
+  infer_instance
+
+attribute [local instance] mixedMarkHaar
+
 theorem mixedClusterHaar_finite {k : ℕ} (arity : Fin k → ℕ) :
     IsFiniteMeasure (mixedClusterHaar drawing arity) := by
   let law := fun i : Fin k => mixedSheetLaw drawing (volume : Measure (NativeMarkSource 96 (arity i)))
@@ -434,15 +444,15 @@ theorem mixed_cluster_pair_price {k l:ℕ} (arity:Fin k→ℕ) (other:Fin l→�
   intro μ ν
   letI := mixedClusterHaar_finite drawing arity
   letI := mixedClusterHaar_finite drawing other
-  let outerTest:=toMeasurable (μ.prod ν) E
   apply (measureReal_mono (Set.preimage_mono (f:=Prod.map (mixedClusterSheet drawing arity i) (mixedClusterSheet drawing other j))
     (subset_toMeasurable (μ.prod ν) E))).trans_eq
-  simp only [measureReal_def,mixed_cluster_pair_law drawing arity other i j outerTest (measurableSet_toMeasurable _ _),
-    ENNReal.toReal_mul]
-  exact congrArg (fun z : ℝ≥0∞ => (mixedClusterRest drawing arity i).toReal *
-    (mixedClusterRest drawing other j).toReal * z.toReal)
-    (measure_toMeasurable (μ.prod ν) E)
-
+  have mass : (μ.prod ν) (toMeasurable (μ.prod ν) E)=(μ.prod ν) E := by
+    rw [measure_toMeasurable]
+  have exactMass := mixed_cluster_pair_law drawing arity other i j
+    (toMeasurable (μ.prod ν) E) (measurableSet_toMeasurable _ _)
+  change _ = _ * ((μ.prod ν) (toMeasurable (μ.prod ν) E)) at exactMass
+  rw [mass] at exactMass
+  simpa only [measureReal_def,ENNReal.toReal_mul] using congrArg ENNReal.toReal exactMass
 
 /-- Go from the two projected sheets to the actual two full unreduced
 nodes. The unused coordinates are integrated with their original masses,
