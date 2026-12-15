@@ -461,7 +461,8 @@ theorem ordinaryOffsetOperator_cut_column {Vg : Type*} [NormedAddCommGroup Vg] [
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, Complex.ofRealCLM_apply,
     id_eq, Pi.smul_apply, Pi.mul_apply, Function.comp_apply, atx, map_smul, Complex.real_smul,
     Complex.ofReal_inv]
-  rw [speed v, physical_coordinate_expand (fderiv ℝ (f : Model → ℂ) y) v]
+  have htoFun : f.toFun = (f : Model → ℂ) := rfl
+  rw [htoFun, speed v, physical_coordinate_expand (fderiv ℝ (f : Model → ℂ) y) v]
   change _ = carrier x * ((χ x : ℂ) * (Complex.I * (m : ℂ) / (d : ℂ) * (ξ v : ℂ) * f y +
     (∑ i, dir i x * fderiv ℝ (f : Model → ℂ) y (axisₛ i)) +
     (d : ℂ) * Γ x * f y) + (d : ℂ) * f y * (fderiv ℝ χ x v : ℂ))
@@ -686,6 +687,7 @@ def MaterialHaarRoom.slotOrdinaryOffsetSymbols (P : MaterialHaarRoom law body N�
   (read (field.frequency p), fun i ↦ read (EuclideanSpace.proj i),
     fun x ↦ (metricStress 0 x : ℂ) + Complex.I * (sign : ℂ) * (metricStress 1 x : ℂ))
 
+omit [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [T2Space M] in
 /-- On every kernel test the first-order part of the real projected operator equals the two-row
 construction. -/
 theorem MaterialHaarRoom.slotOrdinaryKernelAction_first (P : MaterialHaarRoom law body N₁ yc)
@@ -777,6 +779,7 @@ theorem MaterialHaarRoom.slotOrdinaryKernelAction_first (P : MaterialHaarRoom la
   simp only [physicalOrdinaryStressRow, ordinaryOffsetFirst, plus, minus, x1, x2]
   ring
 
+omit [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [T2Space M] in
 /-- Exact residual of the two actual kernel columns before pricing any Taylor remainder. -/
 theorem MaterialHaarRoom.slot_two_column_offset_residual (P : MaterialHaarRoom law body N₁ yc)
     (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
