@@ -908,6 +908,20 @@ theorem physicalGramCoefficients_append_right
           (appendMixedWeight B C).label φ wave) e z v (some j))) = _
   rw [hmodes, add_assoc]
 
+private lemma slotLabel_append_inl
+    (B C : MixedPhysicalWeight κ n M) (φ : κ → X → ℝ) (wave : κ → ℝ) (b : Fin B.weight.count) :
+    ((appendMixedWeight B C).carriers φ wave).slotLabel (some (finSumFinEquiv (Sum.inl b))) =
+      (B.carriers φ wave).slotLabel (some b) := by
+  change Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inl b))) = B.label b
+  simp only [Equiv.symm_apply_apply, Sum.elim_inl]
+
+private lemma slotLabel_append_inr
+    (B C : MixedPhysicalWeight κ n M) (φ : κ → X → ℝ) (wave : κ → ℝ) (c : Fin C.weight.count) :
+    ((appendMixedWeight B C).carriers φ wave).slotLabel (some (finSumFinEquiv (Sum.inr c))) =
+      (C.carriers φ wave).slotLabel (some c) := by
+  change Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inr c))) = C.label c
+  simp only [Equiv.symm_apply_apply, Sum.elim_inr]
+
 /-- **Full Fourier-table left additivity under `appendMixedWeight`** whenever `C.weight.mean = 0`. -/
 theorem physicalGramCoefficients_append_left
     (A B C : MixedPhysicalWeight κ n M) (hCmean : C.weight.mean = 0)
@@ -955,7 +969,7 @@ theorem physicalGramCoefficients_append_left
     rw [realVelocityCoefficients_append_none B C hCmean]
     rfl
   have hmodes :
-      (∑ i : Fin (B.weight.count + C.weight.count),
+      (∑ i : Fin (appendMixedWeight B C).weight.count,
         ∑ j : Option (Fin A.weight.count),
           gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel (some i))
             ((A.carriers φ wave).slotLabel j)
@@ -972,30 +986,19 @@ theorem physicalGramCoefficients_append_left
           gramSlotTerm ((C.carriers φ wave).slotLabel (some c)) ((A.carriers φ wave).slotLabel j)
             (realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u (some c))
             (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) := by
-    rw [← finSumFinEquiv.sum_comp]
-    simp only [Fintype.sum_sum_type]
-    congr 1
+    let eFin : Fin B.weight.count ⊕ Fin C.weight.count ≃ Fin (appendMixedWeight B C).weight.count :=
+      finSumFinEquiv
+    rw [← eFin.sum_comp, Fintype.sum_sum_type]
+    refine congrArg₂ (· + ·) ?_ ?_
     · apply Finset.sum_congr rfl; intro b _
       apply Finset.sum_congr rfl; intro j _
-      rw [realVelocityCoefficients_append_inl]
-      change gramSlotTerm (Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inl b)))) _ _ _ = _
-      simp only [Equiv.symm_apply_apply, Sum.elim_inl]
-      rfl
+      dsimp only [eFin]
+      rw [realVelocityCoefficients_append_inl, slotLabel_append_inl]
     · apply Finset.sum_congr rfl; intro c _
       apply Finset.sum_congr rfl; intro j _
-      rw [realVelocityCoefficients_append_inr]
-      change gramSlotTerm (Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inr c)))) _ _ _ = _
-      simp only [Equiv.symm_apply_apply, Sum.elim_inr]
-      rfl
-  rw [hnone]
-  change _ + (∑ i : Fin (B.weight.count + C.weight.count),
-      ∑ j : Option (Fin A.weight.count),
-        gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel (some i))
-          ((A.carriers φ wave).slotLabel j)
-          (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
-            (appendMixedWeight B C).label φ wave) e z u (some i))
-          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) = _
-  rw [hmodes, add_assoc]
+      dsimp only [eFin]
+      rw [realVelocityCoefficients_append_inr, slotLabel_append_inr]
+  rw [hnone, hmodes, add_assoc]
 
 /-- Quadratic scaling of the DC self-Gram `formalTrigMean (physicalGramCoefficients P P)` under `scaleMixedWeight P c`. -/
 theorem formalTrigMean_scale_self
@@ -1573,14 +1576,6 @@ def quarticWeightPrices_stage1_of_stage0_scale
   · dsimp only [scaleQuarticWeight]
     simp only [Fin.val_one, Nat.cast_one, hsqrt, hsq]
     rw [← Finset.mul_sum, ← mul_add]
-    have hsplit : h * (|c| * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) =
-        (Real.sqrt h * |c|) * (Real.sqrt h * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) := by
-      calc
-        h * (|c| * (p₀.meanPrice + ∑ j, p₀.packetPrice j))
-            = (Real.sqrt h * Real.sqrt h) * (|c| * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) := by
-              rw [Real.mul_self_sqrt hh.le]
-        _ = _ := by ring
-    rw [hsplit]
     have hexp1 : Real.sqrt h * (h ^ (-loss_c) * h ^ ((1 : ℝ) / 2 - ε₀)) = h ^ (1 - (ε₀ + loss_c)) := by
       rw [Real.sqrt_eq_rpow, ← Real.rpow_add hh, ← Real.rpow_add hh]
       congr 1
@@ -1589,8 +1584,11 @@ def quarticWeightPrices_stage1_of_stage0_scale
       Real.rpow_le_rpow_of_exponent_ge hh h1 (by linarith)
     have hvexp : v ^ (-3 / 2 : ℝ) = v ^ (-3 * (1 : ℝ) / 2) := by norm_num
     calc
-      (Real.sqrt h * |c|) * (Real.sqrt h * (p₀.meanPrice + ∑ j, p₀.packetPrice j))
-          ≤ (Real.sqrt h * |c|) * (K₀ * h ^ ((1 : ℝ) / 2 - ε₀)) :=
+      h * (|c| * (p₀.meanPrice + ∑ j : Fin P₀.count, p₀.packetPrice j))
+          = (Real.sqrt h * Real.sqrt h) * (|c| * (p₀.meanPrice + ∑ j : Fin P₀.count, p₀.packetPrice j)) := by
+            rw [Real.mul_self_sqrt hh.le]
+      _ = (Real.sqrt h * |c|) * (Real.sqrt h * (p₀.meanPrice + ∑ j : Fin P₀.count, p₀.packetPrice j)) := by ring
+      _ ≤ (Real.sqrt h * |c|) * (K₀ * h ^ ((1 : ℝ) / 2 - ε₀)) :=
             mul_le_mul_of_nonneg_left p₀.degree (mul_nonneg (Real.sqrt_nonneg h) (abs_nonneg c))
       _ ≤ (Real.sqrt h * (B_vel * h ^ (-loss_c) * v ^ (-3 / 2 : ℝ))) * (K₀ * h ^ ((1 : ℝ) / 2 - ε₀)) :=
             mul_le_mul_of_nonneg_right
@@ -1737,7 +1735,8 @@ theorem meanObservationPrice_mono {f : X → Y} {z : X} {m₁ m₂ : ℕ} {δ : 
     change (∑ j : Fin (m₁ + d + 3), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) ≤
       ∑ j : Fin ((m₁ + d + 3) + 1), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖
     rw [Fin.sum_univ_castSucc]
-    exact le_add_of_nonneg_right (mul_nonneg (pow_nonneg hδ _) (norm_nonneg _))
+    exact le_add_of_nonneg_right (mul_nonneg (pow_nonneg hδ _)
+      (norm_nonneg (iteratedFDeriv ℝ (Fin.last (m₁ + d + 3)).val (fderiv ℝ f) z)))
 
 theorem meanObservationPrice_scale_le (P : QuarticMeanField n M)
     (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
