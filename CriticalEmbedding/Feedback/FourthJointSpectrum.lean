@@ -181,6 +181,8 @@ private theorem shrink_table
     ⟨(jet i).2.smooth.mono sub,(jet i).2.budget.1.mono sub,(jet i).2.budget.2⟩⟩
 
 
+variable [DecidableEq «ι»]
+
 def foldedOperator (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (N : ℕ) : ℝ :=
   (2:ℝ)^N*(carrierObservationCutoffPrice L.atlas N:ℝ)*‖integerFeedbackStressRead j‖
 
@@ -226,7 +228,8 @@ theorem observed_joint_spectrum
   have source := joint_fourth_pays (k U) (k V) (k Z) N (labels ∪ labels.image (fun m ↦ -m))
     a b c L.positive L.small (Real.rpow_pos_of_pos L.positive L.exponent) ht
     ⟨fun l ↦ (ja l).1.budget.2.1,ma⟩ ⟨fun l ↦ (jb l).1.budget.2.1,mb⟩ ⟨fun l ↦ (jc l).1.budget.2.1,mc⟩
-  have nn : 0 ≤ foldedOperator j L N := by unfold foldedOperator; positivity
+  have nn : 0 ≤ foldedOperator j L N :=
+    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice L.atlas N).2) (norm_nonneg _)
   calc
     _ = foldedOperator j L N * (∑ m ∈ labels, (Q m + Q (-m))) := by
       rw [Finset.mul_sum]
@@ -299,9 +302,10 @@ theorem observed_joint_at_gain
     have : 0 < L.amplitude := L.positive
     unfold g signedGain
     positivity
-  have nn : 0 ≤ foldedOperator j L N := by unfold foldedOperator; positivity
+  have nn : 0 ≤ foldedOperator j L N :=
+    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice L.atlas N).2) (norm_nonneg _)
   have hz : ({z} : Set X) ⊆ O := Set.singleton_subset_iff.mpr hit
-  refine ⟨O,fun m ↦ |g⁻¹|*p m,op,hit,aim,?_,?_⟩
+  refine ⟨O,fun m ↦ |g⁻¹| * p m,op,hit,aim,?_,?_⟩
   · intro m
     exact ⟨ForcingJet.scale op hz g⁻¹ (prices m).1,ForcingJet.scale op hz g⁻¹ (prices m).2⟩
   intro labels one
