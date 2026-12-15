@@ -215,7 +215,9 @@ theorem appended_principal (U V Z A C : Weight)
       rw [compare u v, compare v u]
       have read := quarticFoldedSourceRows_principal j tab tab tab e e t 0 source y (J u) (J v)
       change integerReturnPrincipal j rows (J u) (J v) y = _ at read
-      simpa only [MixedPhysicalSite.forcing, idJ, Function.comp_apply, e.right_inv target, tab] using read
+      have sameChart : (relayed (live)).chart o = e := rfl
+      simpa only [MixedPhysicalSite.forcing, sameChart, idJ, Function.comp_apply,
+        e.right_inv target, tab] using read
     have back : e.symm y = x := e.left_inv hit
     have price (u v : X) : source y * (p*f u v).re = G.partition c x * (p*f u v).re := by
       by_cases off : f u v = 0
