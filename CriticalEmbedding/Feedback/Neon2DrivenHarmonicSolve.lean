@@ -845,6 +845,98 @@ theorem driven_terminal_sum_slowPair_unscaled
   dsimp only [K_tot, lift, driveSum]
   ring
 
+/-- Read any observer order on one fixed set of representatives. The
+normal part appears once, independently of the number of homogeneous visits. -/
+theorem occupied_representative_price
+    {dim g ord rounds : ℕ} {site : MixedPhysicalSite Key idx n M} {o : idx}
+    (N₁ : NormalMeanChart S dim site.reference (site.chart o) site.σ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (c : X) (hc : c ∈ N₁.domain) (tensor : N₁.stress = j) (metric : N₁.metric c = met)
+    {Ω Z U₀ window : Set X} {u mesh : Pos}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ τ B₁ invoice Cχ freq Bβ rowMass profilePrice : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
+      N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U₀) (inside : U₀ ⊆ Ω) (sample : U₀ ⊆ Z)
+    (dom : U₀ ⊆ N₁.domain) (room : U₀ ⊆ window) (order : g + 4 ≤ ord)
+    (fits : (u : ℝ) ≤ mesh) (narrow : (u : ℝ) ≤ ℓ) (small : (u : ℝ) ≤ 1) (fit : ℓ ≤ 2 * τ)
+    (cg : 0 < cG) (hg : 0 ≤ G₀)
+    (rows : PurchasedNormalRowBounds N₁ met ord window τ B₁ invoice)
+    (β : Fin 2 → StrongDual ℝ X) (ξ : StrongDual ℝ X)
+    (right : ‖β‖ ≤ Bβ) (hf : ‖ξ‖ ≤ freq)
+    (hsm : ContDiffOn ℝ ∞ (site.reference ∘ ((site.chart o).symm : X → M)) U₀)
+    (R I : X → StrongDual ℝ S) (hR : ForcingJet (g+3) u U₀ U₀ R rowMass)
+    (hI : ForcingJet (g+3) u U₀ U₀ I rowMass) (w₀ z₀ : M → Y) (bare : X → ℝ)
+    (force : RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ
+      (site.reference ∘ ((site.chart o).symm : X → M)) N₁.frame
+      (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      (site.chart o) Ω bare
+      (ordinaryReturnCovectors c u β (doubleVisitPhase u c ξ) 0 0 0 0)
+      (doubleVisitPhase u c ξ) R I w₀ z₀)
+    (A B : Fin rounds → SchwartzMap X ℂ) (a b : Fin rounds → SchwartzMap X (StrongDual ℝ X))
+    (χ : Fin rounds → X → ℝ) (cut : ∀ t, ForcingJet (g+4) mesh U₀ U₀ (χ t) Cχ)
+    (edge : Fin rounds → ℝ)
+    (profile : ∀ t, ∀ k ≤ g+3, RegisteredProfileCosts (g+3) k (A t) (B t) (a t) (b t) (edge t))
+    (total : ∑ t, edge t ≤ ((g:ℝ)+5)*profilePrice*rowMass)
+    (U V : Fin rounds → M → Y)
+    (placed : ∀ t, RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ
+      (site.reference ∘ ((site.chart o).symm : X → M)) N₁.frame
+      (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
+      (site.chart o) Ω (χ t)
+      (ordinaryReturnCovectors c u β (doubleVisitPhase u c ξ) (A t) (B t) (a t) (b t))
+      (doubleVisitPhase u c ξ) 0 0 (U t) (V t))
+    (sm : ContMDiff IM IY ∞ (w₀ + ∑ t, U t)) :
+    let posMode : QuarticModeField n M := ⟨w₀ + (∑ t, U t), z₀ + (∑ t, V t), sm⟩
+    let F := forcedNormalLiftPrice dim (g+3) B₁ invoice
+    let H := registeredFineSlowLiftPrice j dim (g+3) cG G₀ Cχ freq Bβ B₁ invoice
+    let liftPrice := F + H * (((g:ℝ)+5)*profilePrice)
+    SlowPair (g+2) u c ξ U₀
+      (posMode.realField ∘ ((site.chart o).symm : X → M))
+      (posMode.imagField ∘ ((site.chart o).symm : X → M))
+      (liftPrice * rowMass / (u:ℝ)^3) := by
+  intro posMode F H liftPrice
+  have hu : 0 < (u:ℝ) := u.property
+  have hn : 0 ≤ H := abs_nonneg _
+  have fn : 0 ≤ F := forcedNormalLiftPrice_nonneg dim (g+3) B₁ invoice
+  have normal := forced_normal_zero_covector_slowPair (J:=g+2) (ord:=ord) (site:=site) (o:=o) N₁ met c hc metric
+    op inside dom room (narrow.trans fit) (by omega) rows hsm β ξ bare R I w₀ z₀ hR hI force
+  have one (t : Fin rounds) :
+      SlowPair (g+2) u c ξ U₀
+        (U t ∘ ((site.chart o).symm : X → M)) (V t ∘ ((site.chart o).symm : X → M))
+        (H * (edge t / (u:ℝ)^3)) := by
+    have prof : ∀ k ≤ g+3, RegisteredProfileCosts (g+3) k (A t) (B t) (a t) (b t)
+        ((u:ℝ)^3*(edge t/(u:ℝ)^3)) := by
+      rw [show (u:ℝ)^3*(edge t/(u:ℝ)^3) = edge t by field_simp <;> ring]
+      exact profile t
+    exact homogeneous_edge_slowPair_of_arbitrary_bill (J:=g+2) (grade:=g+3) (site:=site) (o:=o)
+      N₁ j met c hc tensor metric geo op inside sample dom room order fits narrow small fit cg hg rows
+      β ξ right hf (A t) (B t) (a t) (b t) (χ t) le_rfl (cut t) prof (U t) (V t) (placed t)
+  have combined := slowPair_add op normal (slowPair_finset_sum op Finset.univ
+    (fun t => U t ∘ ((site.chart o).symm : X → M))
+    (fun t => V t ∘ ((site.chart o).symm : X → M))
+    (fun t => H * (edge t/(u:ℝ)^3)) (fun t _ => one t))
+  have same (w : M → Y) (P : Fin rounds → M → Y) :
+      (w + ∑ t, P t) ∘ ((site.chart o).symm : X → M) =
+      w ∘ ((site.chart o).symm : X → M) + ∑ t, P t ∘ ((site.chart o).symm : X → M) := by
+    funext x
+    simp only [Function.comp_apply, Pi.add_apply, Finset.sum_apply]
+  change SlowPair (g+2) u c ξ U₀
+      ((w₀ + ∑ t, U t) ∘ ((site.chart o).symm : X → M))
+      ((z₀ + ∑ t, V t) ∘ ((site.chart o).symm : X → M))
+      (liftPrice * rowMass / (u:ℝ)^3)
+  rw [same w₀ U, same z₀ V]
+  refine combined.increase ?_
+  change F * rowMass / (u:ℝ)^2 + ∑ t, H * (edge t/(u:ℝ)^3) ≤ _
+  rw [← Finset.mul_sum, ← Finset.sum_div]
+  calc
+    _ = (F*rowMass*(u:ℝ) + H*(∑ t,edge t))/(u:ℝ)^3 := by field_simp <;> ring
+    _ ≤ (F*rowMass + H*(((g:ℝ)+5)*profilePrice*rowMass))/(u:ℝ)^3 :=
+      div_le_div_of_nonneg_right (add_le_add (mul_le_of_le_one_right
+        (mul_nonneg fn hR.budget.2.1) small) (mul_le_mul_of_nonneg_left total hn)) (by positivity)
+    _ = _ := by unfold liftPrice; ring
+
+#print axioms occupied_representative_price
+
 end Leaf1ForcedSlowPair
 
 /-! ## Section 3: Leaf 2 — Stage-agnostic `owner_retuned_strain_stage` (`i : Fin 3`) & delayed balance → `ownerStrainError` -/
@@ -3160,6 +3252,94 @@ theorem signed_owner_room
 #print axioms occupied_owner_far
 #print axioms signed_owner_touch
 #print axioms signed_owner_room
+
+/-- Keep the installed owner room and also supply the observer ball
+required by the single-letter receipts. The observer transfer uses
+half the unused grid mesh, including on the closed pad. -/
+theorem charged_cell_room
+    (L : Site) (origin : «ι» → X) (mesh : Pos) (i b : «ι») (k : Fin n → ℤ)
+    {δ A : ℝ} (large : 1 ≤ A)
+    (move : ∀ (centers : «ι» → X) (s : Pos) (o j : «ι») (p x y : M),
+      let ob := L.atlas.nativeCharts centers s o
+      let own := L.atlas.nativeCharts centers s j
+      p ∈ L.window j → x ∈ L.window o → y ∈ ob.source → p ∈ ob.source →
+      (s:ℝ)*dist (ob x) (ob p) ≤ δ →
+      (s:ℝ)*dist (ob y) (ob p) ≤ δ →
+      y ∈ own.source ∧ dist (own y) (own p) ≤ A*dist (ob y) (ob p))
+    (carry : ∀ j, tsupport (L.atlas.part j) ⊆ L.window j)
+    (buy : ∀ j, L.atlas.observationBody j ⊆ interior (L.window j))
+    (center c : X) (u : Pos) (paid : ball center (8*(u:ℝ)) ⊆ L.obs i)
+    (hit : c ∈ closedBall center (4*(u:ℝ)))
+    (small : (L.scale:ℝ)*(2*materialGridRadius n mesh) ≤ δ)
+    (cost : (2*A*(Real.sqrt n+1)+1)*(mesh:ℝ) ≤ (u:ℝ))
+    (touch : ∃ p ∈ tsupport (physicalGridMask L.atlas L.center L.scale origin mesh b k),
+      p ∈ L.window i ∧ dist (L.chart i p) c ≤ (mesh:ℝ)/(8*A)) :
+    let e := L.chart i
+    let B := tsupport (physicalGridMask L.atlas L.center L.scale origin mesh b k)
+    let E₀ := closedBall c ((mesh:ℝ)/(4*A))
+    let extra := e.symm '' E₀
+    IsCompact (B ∪ extra) ∧
+    B ∪ extra ⊆ e.symm '' closedBall center (6*(u:ℝ)) ∧
+    closedBall center (6*(u:ℝ)) ⊆ ball center (8*(u:ℝ)) ∧
+    e.symm '' ball center (8*(u:ℝ)) ⊆ L.window i ∧
+    E₀ ⊆ e.target ∧ extra ⊆ L.window i ∧
+    let z := nativeGridCenter (origin b) mesh k
+    ∀ y ∈ B ∪ extra, y ∈ (L.chart b).source ∧
+      L.chart b y ∈ closedBall z (materialGridRadius n mesh) := by
+  intro e B E₀ extra
+  obtain ⟨compact,within,inner,seen,pad,held,anchored⟩ :=
+    signed_owner_room L origin mesh i b k large move carry buy center c u paid hit small cost touch
+  refine ⟨compact,within,inner,seen,pad,held,?_⟩
+  intro z
+  have raw (p : M) (hp : p ∈ B) : dist (L.chart b p) z ≤ Real.sqrt n * (mesh:ℝ) := by
+    have hz : L.chart b p ∈ physicalGridSourceBody L.atlas L.center L.scale origin mesh b k :=
+      ⟨p,hp,rfl⟩
+    let v := L.chart b p - z
+    have each (l : Fin n) : (v l)^2 ≤ (mesh:ℝ)^2 := by
+      have bound := physicalGridSourceBody_coordinate L origin mesh b k hz l
+      exact sq_le_sq.mpr (by rw [abs_of_pos mesh.2]; exact bound.trans (by linarith only [mesh.2.le]))
+    have sum : ‖v‖^2 ≤ (n:ℝ)*(mesh:ℝ)^2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+        Finset.sum_le_sum (fun l (_ : l ∈ Finset.univ) ↦ each l)
+    rw [dist_eq_norm]
+    apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) mesh.2.le)).mp
+    simpa only [mul_pow,Real.sq_sqrt (Nat.cast_nonneg n)] using sum
+  intro y hy
+  rcases hy with onmask | onpad
+  · have hs := physicalGridMask_tsupport L.atlas L.center L.scale origin mesh b k onmask
+    refine ⟨L.atlas.subordinate b hs,mem_closedBall.mpr ?_⟩
+    unfold materialGridRadius
+    linarith only [raw y onmask,mesh.2]
+  obtain ⟨p,hp,ps,pd⟩ := anchored
+  have pw := carry b (physicalGridMask_tsupport L.atlas L.center L.scale origin mesh b k hp)
+  have yw := held onpad
+  obtain ⟨q,hq,rfl⟩ := onpad
+  let x := (L.chart i).symm q
+  have xs : x ∈ (L.chart i).source := (L.chart i).map_target (pad hq)
+  have xd : dist (L.chart i x) c ≤ (mesh:ℝ)/(4*A) := by
+    rw [show L.chart i x = q from (L.chart i).right_inv (pad hq)]
+    exact mem_closedBall.mp hq
+  have ap : 0 < A := zero_lt_one.trans_le large
+  have delta : A*dist (L.chart i x) (L.chart i p) ≤ (mesh:ℝ)/2 := by
+    have near : dist (L.chart i x) (L.chart i p) ≤ (mesh:ℝ)/(4*A) + (mesh:ℝ)/(4*A) :=
+      (dist_triangle_right _ _ c).trans (add_le_add xd pd)
+    exact (mul_le_mul_of_nonneg_left near ap.le).trans_eq (by field_simp <;> ring)
+  have fit : (L.scale:ℝ)*dist (L.chart i x) (L.chart i p) ≤ δ := by
+    refine le_trans (mul_le_mul_of_nonneg_left ?_ L.scale.property.le) small
+    have short : dist (L.chart i x) (L.chart i p) ≤ (mesh:ℝ)/2 :=
+      (le_mul_of_one_le_left dist_nonneg large).trans delta
+    have nn := mul_nonneg (Real.sqrt_nonneg (n:ℝ)) mesh.2.le
+    unfold materialGridRadius
+    linarith only [mesh.2,short,nn]
+  obtain ⟨src,travel⟩ := move L.center L.scale i b p x x pw yw xs ps fit fit
+  refine ⟨src,mem_closedBall.mpr ?_⟩
+  have jump : dist (L.chart b x) (L.chart b p) ≤ (mesh:ℝ)/2 := travel.trans delta
+  change dist (L.chart b x) z ≤ _
+  unfold materialGridRadius
+  linarith only [dist_triangle (L.chart b x) (L.chart b p) z,raw p hp,jump,mesh.2]
+
+#print axioms charged_cell_room
 
 end InstalledOccupiedLabels
 
