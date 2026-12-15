@@ -110,7 +110,18 @@ theorem actual_left_range
     apply Submodule.eq_of_le_of_finrank_eq included
     have h₁:=symbol.finrank_range_add_finrank_ker
     have h₂:=read.finrank_range_add_finrank_ker
-    omega
+    have both : finrank ℝ symbol.range + 2 = finrank ℝ read.ker + 2 := by
+      calc
+        _ = finrank ℝ symbol.range + finrank ℝ symbol.ker :=
+          congrArg (fun x : ℕ ↦ finrank ℝ symbol.range + x) ranks.symm
+        _ = finrank ℝ (StrongDual ℝ Model) := h₁
+        _ = finrank ℝ K := core
+        _ = finrank ℝ (StrongDual ℝ K) := dualDim
+        _ = finrank ℝ read.range + finrank ℝ read.ker := h₂.symm
+        _ = 2 + finrank ℝ read.ker :=
+          congrArg (fun x : ℕ ↦ x + finrank ℝ read.ker) rangeRead
+        _ = _ := Nat.add_comm _ _
+    exact Nat.add_right_cancel both
   intro f ann
   change f ∈ symbol.range
   rw [eq]
@@ -140,31 +151,35 @@ theorem signed_rows_at_measured_sample (floor cap : ℝ) (lower : 0 < floor) (up
   let R := 2+cap+Real.sqrt (2*2*cap)+(Real.sqrt (2*2*floor))⁻¹
   have nonnegR := inv_nonneg.mpr (Real.sqrt_nonneg (2*2*floor))
   have sqR := Real.sqrt_nonneg (2*2*cap)
-  have big : 2 ≤ R := by dsimp only [R]; linarith
-  have one : 1 ≤ R := by linarith
+  have hp : 0 ≤ (2:ℝ)+cap := add_nonneg (by norm_num) upper
+  have top : 2+cap+Real.sqrt (2*2*cap) ≤ R := le_add_of_nonneg_right nonnegR
+  have below : 2+cap ≤ R := (le_add_of_nonneg_right sqR).trans top
+  have big : 2 ≤ R := (le_add_of_nonneg_right upper).trans below
+  have one : 1 ≤ R := le_trans (by norm_num : (1:ℝ) ≤ 2) big
+  have positive : 0 ≤ R := zero_le_one.trans one
   obtain ⟨fee,hC,priced⟩ := registered_transport_pair (n:=n) R one
   refine ⟨fee,hC,?_⟩
   intro V W _ _ _ _ _ _ j met basis C dC ξ β Q H data ε hε selected damp realH lo capQ capB pair U g
   let S := CFC.sqrt (H.map Complex.im)
   obtain ⟨e,read,energy,columns,_⟩ := physical_packet_whitening H data.2.2.1 data.2.2.2.2.1 2 (by norm_num)
   obtain ⟨he,hei⟩ := physical_whitening_norms damp e 2 floor cap (by norm_num) lower upper energy lo capQ
-  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := he.trans (by dsimp only [R]; linarith)
-  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := hei.trans (by dsimp only [R]; linarith)
+  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := he.trans ((le_add_of_nonneg_left hp).trans top)
+  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := hei.trans (le_add_of_nonneg_left (add_nonneg hp sqR))
   have parameters : ‖((2:ℝ),(0:StrongDual ℝ Model),realH,(0:Model))‖ ≤ R := by
-    have bound : ‖realH‖ ≤ R := capB.trans (by dsimp only [R]; linarith)
+    have bound : ‖realH‖ ≤ R := capB.trans ((le_add_of_nonneg_left (by norm_num : (0:ℝ)≤2)).trans below)
     simp only [Prod.norm_def,norm_zero,Real.norm_eq_abs,abs_of_nonneg (show (0:ℝ)≤2 by norm_num),max_le_iff]
-    exact ⟨big,by exact ⟨by linarith,⟨bound,by linarith⟩⟩⟩
+    exact ⟨big,positive,bound,positive⟩
   let tr := physicalSchwartzTransport 2 0 realH e (0:Model)
   let inv := physicalSchwartzUntransport 2 0 realH e (0:Model)
   have gram : twoColumnGram U = phaseRowGram pair.1 pair.2 :=
     sqrtWeightedColumns_gram_eq_phaseRowGram H pair.1 pair.2
       data.2.2.1 data.2.2.2.1 data.2.2.2.2.1.posSemidef
   have definite : (twoColumnGram U).PosDef := gram.symm ▸ data.2.2.2.2.2.2.1
-  have neg := spectralMinus_neg (gramDet_pos_of_posDef U definite)
+  have negative : spectralMinus (gramCross U) (gramDet U) < 0 := spectralMinus_neg (gramDet_pos_of_posDef U definite)
   have rate : nativePhysicalRatio j met basis C dC ξ β Q H =
       spectralPlus (gramCross U) (gramDet U) / |spectralMinus (gramCross U) (gramDet U)| := rfl
-  have sep := (shiftedCurlFloor_of_diophantine hε neg rate selected).1
-  obtain ⟨X,Y,eqn,cost⟩ := priced U definite ε hε neg sep realH e parameters fwd bwd g
+  have sep := (shiftedCurlFloor_of_diophantine hε negative rate selected).1
+  obtain ⟨X,Y,eqn,cost⟩ := priced U definite ε hε negative sep realH e parameters fwd bwd g
   refine ⟨tr X,tr Y,?_,?_⟩
   · intro i y
     have first (f : SchwartzMap Model ℂ) :=
