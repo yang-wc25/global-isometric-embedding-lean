@@ -106,6 +106,63 @@ theorem registered_cell_angle_compact
       (fun p : U => form p.val) (continuousOn_iff_continuous_restrict.mp cont) positive)
   exact face.prodMk (both.prodMk mass)
 
+private theorem registered_cell_half_tube (B V : Set A) (cb : IsCompact B)
+    (inside : V ⊆ B) {cap : ℝ} (cp : 0 < cap) :
+    ∃ I : Set A, IsCompact I ∧ (∀ w ∈ I, ∃ v ∈ V, dist w v ≤ cap) ∧
+      ∀ v ∈ V, ∀ w : A, dist w v ≤ cap/2 → w ∈ I := by
+  letI : ProperSpace A := FiniteDimensional.proper ℝ A
+  let I := (fun p : A × A => p.1 + p.2) ''
+    ((closure V) ×ˢ Metric.closedBall (0 : A) (cap/2))
+  have cv : IsCompact (closure V) :=
+    cb.of_isClosed_subset isClosed_closure (closure_minimal inside cb.isClosed)
+  refine ⟨I,(cv.prod (isCompact_closedBall _ _)).image
+    (show Continuous (fun p : A × A => p.1 + p.2) from continuous_fst.add continuous_snd),?_,?_⟩
+  · rintro _ ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩
+    have hu : ‖u‖ ≤ cap/2 := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
+    have dx : dist (x+u) x ≤ cap/2 := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
+    obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (cap/2) (half_pos cp)
+    change dist x v < cap/2 at almost
+    exact ⟨v,hv,(dist_triangle (x+u) x v).trans (by linarith)⟩
+  · intro v hv w hw
+    refine ⟨(v,w-v),⟨subset_closure hv,?_⟩,?_⟩
+    · change dist (w-v) 0 ≤ cap/2
+      rw [dist_zero_right,← dist_eq_norm]
+      exact hw
+    · change v + (w-v) = w
+      abel
+
+private theorem registered_cell_read_price
+    {S T Y : Type*} [PseudoMetricSpace S] [PseudoMetricSpace T] [NormedAddCommGroup Y]
+    (I V : Set S) (L₀ : Set T) (ci : IsCompact I) (cl : IsCompact L₀)
+    (cap : ℝ) (sub : ∀ v ∈ V, ∀ w : S, dist w v ≤ cap/2 → w ∈ I)
+    (f : S → ℝ → T → Y)
+    (cont : ContinuousOn (fun p : S × ℝ × T => f p.1 p.2.1 p.2.2)
+      (I ×ˢ (Icc (0:ℝ) cap ×ˢ L₀))) :
+    ∃ K > (0:ℝ), ∀ ε > (0:ℝ), ∃ δ > (0:ℝ),
+      ∀ v ∈ V, ∀ w : S, dist w v ≤ cap/2 →
+      ∀ a ∈ Icc (0:ℝ) cap, ∀ θ ∈ L₀,
+        ‖f w a θ‖ ≤ K ∧ ∀ z : S, dist z v ≤ cap/2 → dist z w ≤ δ →
+          ‖f z a θ - f w a θ‖ ≤ ε := by
+  let U := I ×ˢ (Icc (0:ℝ) cap ×ˢ L₀)
+  have cu : IsCompact U := ci.prod (isCompact_Icc.prod cl)
+  obtain ⟨K,bound⟩ := cu.exists_bound_of_continuousOn cont
+  refine ⟨max 1 K,zero_lt_one.trans_le (le_max_left _ _),?_⟩
+  intro ε hε
+  obtain ⟨δ,hδ,move⟩ := Metric.uniformContinuousOn_iff.mp
+    (cu.uniformContinuousOn_of_continuous cont) ε hε
+  refine ⟨δ/2,half_pos hδ,?_⟩
+  intro v hv w hw a ha θ hθ
+  have ok : (w,a,θ) ∈ U := ⟨sub v hv w hw,ha,hθ⟩
+  refine ⟨(bound _ ok).trans (le_max_right _ _),?_⟩
+  intro z hz tiny
+  have good : (z,a,θ) ∈ U := ⟨sub v hv z hz,ha,hθ⟩
+  have nearby : dist (z,a,θ) (w,a,θ) < δ := by
+    rw [Prod.dist_eq]
+    change max (dist z w) (dist (a,θ) (a,θ)) < δ
+    rw [dist_self, max_eq_left dist_nonneg]
+    exact tiny.trans_lt (half_lt_self hδ)
+  simpa only [dist_eq_norm] using (move _ good _ ok nearby).le
+
 /-- No closedness of the active label set is required. We pay on the
 closure of its half tube; every such point is still covered by a genuine
 open-label witness in the original full tube. -/
@@ -123,39 +180,14 @@ theorem registered_cell_angle_price
         ‖f w a θ‖ ≤ K ∧ ∀ z : JRaw, dist z v ≤ cap/2 → dist z w ≤ δ →
           ‖f z a θ - f w a θ‖ ≤ ε := by
   intro f
-  letI : ProperSpace JRaw := FiniteDimensional.proper ℝ _
-  let H : Set JRaw := {w | ∃ v ∈ V, dist w v ≤ cap/2}
-  have sub : H ⊆ Metric.cthickening (cap/2) B := by
-    rintro w ⟨v,hv,small⟩
-    exact Metric.mem_cthickening_of_dist_le _ _ _ _ (inside hv) small
-  have big : IsCompact (Metric.cthickening (cap/2) B) := cb.cthickening
-  have compact : IsCompact (closure H) :=
-    big.of_isClosed_subset isClosed_closure (closure_minimal sub big.isClosed)
-  have works (w : JRaw) (hw : w ∈ closure H) : cell.works tensor metric basis src μ L₀ w := by
-    obtain ⟨u,⟨v,hv,short⟩,almost⟩ := Metric.mem_closure_iff.mp hw (cap/2) (half_pos cp)
-    apply paid v hv w
-    exact (dist_triangle w u v).trans (by linarith only [short,almost])
-  let U := closure H ×ˢ (Icc (0:ℝ) cap ×ˢ L₀)
-  let read := fun p : Index => f p.1 p.2.1 p.2.2
-  have cu : IsCompact U := compact.prod (isCompact_Icc.prod cl)
-  have cont : ContinuousOn read U :=
-    registered_cell_angle_compact tensor metric basis src cell L₀ μ og smooth cp scale
-      (closure H) compact cl works
-  obtain ⟨K,bound⟩ := cu.exists_bound_of_continuousOn cont
-  refine ⟨max 1 K,zero_lt_one.trans_le (le_max_left _ _),?_⟩
-  intro ε hε
-  obtain ⟨δ,hδ,move⟩ := Metric.uniformContinuousOn_iff.mp
-    (cu.uniformContinuousOn_of_continuous cont) ε hε
-  refine ⟨δ/2,half_pos hδ,?_⟩
-  intro v hv w hw a ha θ hθ
-  have ok : (w,a,θ) ∈ U := ⟨subset_closure (show w ∈ H from ⟨v,hv,hw⟩),ha,hθ⟩
-  refine ⟨(bound _ ok).trans (le_max_right _ _),?_⟩
-  intro z hz tiny
-  have good : (z,a,θ) ∈ U := ⟨subset_closure (show z ∈ H from ⟨v,hv,hz⟩),ha,hθ⟩
-  have nearby : dist (z,a,θ) (w,a,θ) < δ := by
-    simpa only [Prod.dist_eq,dist_self,max_eq_left (dist_nonneg : 0 ≤ dist z w)] using
-      tiny.trans_lt (half_lt_self hδ)
-  simpa only [dist_eq_norm] using (move _ good _ ok nearby).le
+  obtain ⟨I,ci,left,right⟩ := registered_cell_half_tube B V cb inside cp
+  have works : ∀ w ∈ I, cell.works tensor metric basis src μ L₀ w := by
+    intro w hw
+    obtain ⟨v,hv,hwv⟩ := left w hw
+    exact paid v hv w hwv
+  exact registered_cell_read_price I V L₀ ci cl cap right f
+    (registered_cell_angle_compact tensor metric basis src cell L₀ μ og smooth cp scale
+      I ci cl works)
 
 #print axioms registered_cell_angle_compact
 #print axioms registered_cell_angle_price
