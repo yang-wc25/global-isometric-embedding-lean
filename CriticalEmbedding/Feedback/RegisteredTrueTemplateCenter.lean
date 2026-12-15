@@ -70,7 +70,7 @@ theorem registered_physical_signed_floor
     frame.toContinuousLinearEquiv.toContinuousLinearMap
   obtain ⟨v,hv⟩ := onto φ
   have read (w : W) : met w.val v.val = inner ℝ (frame w) u :=
-    (congrArg (fun ψ : StrongDual ℝ W => ψ w) hv).trans (real_inner_comm u (frame w))
+    (congrArg (fun ψ : StrongDual ℝ W => ψ w) hv).trans (real_inner_comm (frame w) u)
   let w := frame.symm u
   have hit : met w.val v.val = 1 := by
     rw [read,show frame w = u from frame.apply_symm_apply u,real_inner_self_eq_norm_sq,unit,one_pow]
@@ -106,7 +106,7 @@ theorem registered_true_template_center
     (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ q:S, q ≠ 0 → 0 < met q q)
     (fee bound U M₀ physical : ℝ) (hu : 0 < U) (hp : 0 < physical) :
     let γ := physical / ((1 + ‖met.toContinuousLinearMap‖)*U)
-    0 < γ ∧ ∃ B > (0:ℝ), ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    0 < γ ∧ ∃ B > (0:ℝ), ∀ {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M]
       [IsManifold 𝓘(ℝ,E n) ∞ M] {F : M → E (criticalDim n)}
       {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} (N : NormalMeanChart S k F e σ) (y : N.domain),
       N.metric y.val = met → ‖N.row y.val‖ ≤ fee →
@@ -128,7 +128,7 @@ theorem registered_true_template_center
   let B := max 1 (max M₀ K)
   have hb : 1 ≤ B := le_max_left _ _
   refine ⟨div_pos hp (mul_pos (by positivity) hu),B,zero_lt_one.trans_le hb,?_⟩
-  intro M _ _ _ F e σ N y fixed row right s m slots H boundH test
+  intro M _ _ _ _ F e σ N y fixed row right s m slots H boundH test
   have single : ({y.val} : Set (E n)) ⊆ N.domain := singleton_subset_iff.mpr y.property
   have center : y.val ∈ ({y.val} : Set (E n)) := mem_singleton _
   obtain ⟨old,_,projected,_,inside⟩ :=
