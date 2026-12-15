@@ -236,5 +236,64 @@ theorem registered_nominal_visits
 #print axioms RegisteredNominalVisits
 #print axioms registered_nominal_visits
 
+open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+
+/-- Build both signed reader bounds and the common geometry directly
+from the finite rooms of the election. In particular no Gaussian
+parameter is chosen again to obtain the quadratics. -/
+theorem registered_nominal_visits_of_rooms
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (rooms:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Fibre,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k)) :
+    ∃ total>0,∃ geometry>0,
+      (∀ sg:ℝ,sg=1 ∨ sg= -1 →
+        FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g tensor chart
+          (originalCutoffBody atlas chart)
+          (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+          orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry) ∧
+    RegisteredNominalVisits (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (q:=q) (fields:=fields) (tensor:=tensor) (basis₀:=basis₀) (chart:=chart) (met:=met)
+      (eb:=eb) (laws:=laws) (bodies:=bodies) := by
+  have onto (k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)) :
+      Surjective (originalIntegerHeld (I:=IM) (M:=M) (n:=n) (pos:=pos) (Nmin:=Nmin)
+        (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) (code:=code)
+        «D» raw z m ρ θ d ds δ C ε k) :=
+    ((geom.choose_spec.2.2.1 k).1).1.1
+  have paid (sg:ℝ) (hs:sg=1 ∨ sg= -1) :=
+    (rooms sg hs).with_original_reader_bound href (materialPulseInterval 4).2.1 spray hf hsf
+      hds hd solved onto
+  obtain ⟨plus,hp,payPlus⟩ := paid 1 (Or.inl rfl)
+  obtain ⟨minus,hm,payMinus⟩ := paid (-1) (Or.inr rfl)
+  let total := max plus minus
+  have both (sg:ℝ) (hs:sg=1 ∨ sg= -1) :
+      FiniteGaussianReaderRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total := by
+    rcases hs with rfl | rfl
+    · exact payPlus total (le_max_left _ _)
+    · exact payMinus total (le_max_right _ _)
+  have cut (i : «ι») : tsupport (atlas.cutoff i) ⊆ (extChartAt IM (chart i)).target := by
+    simpa only [←charts i] using atlas.supportCutoff i
+  obtain ⟨geometry,hG,menus⟩ := finite_signed_chart_geometry tensor chart
+    (originalCutoffBody atlas chart) (fun i => originalCutoffBody_source atlas chart i (cut i))
+    (fun i => originalCutoffBody_compact atlas chart i (cut i)) both
+  refine ⟨total,hp.trans_le (le_max_left _ _),geometry,hG,menus,?_⟩
+  exact registered_nominal_visits (names:=names) (fields:=fields) (seed:=seed)
+    (spray:=spray) (q:=q) (eb:=eb) charts href imm old regular order rawRadius κ jets
+    total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass
+
+#print axioms registered_nominal_visits_of_rooms
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
