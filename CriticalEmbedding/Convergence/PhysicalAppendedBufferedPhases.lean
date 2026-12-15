@@ -52,7 +52,10 @@ private theorem buffered_compact_chart
   have contained:overlap⊆Ω:=by
     rintro _ ⟨p,hp,rfl⟩
     have good:=fi hp.2
-    exact ⟨ob.map_source good,by simpa only [ob.left_inv good] using isrc hp.1⟩
+    refine ⟨ob.map_source good, ?_⟩
+    change ob.symm (ob p) ∈ own.source
+    rw [ob.left_inv good]
+    exact isrc hp.1
   obtain ⟨t,tp,tIn⟩:=k.exists_cthickening_subset_open opened contained
   let tube:=Metric.cthickening t overlap
   have tc:IsCompact tube:=k.cthickening
