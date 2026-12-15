@@ -195,7 +195,6 @@ theorem freshRadial_same_chart
       segment,column, fun t => ⟨fun a => freshRadial_at_slot hx ((fee t).1 a),
         freshRadial_at_slot hx (fee t).2⟩⟩) im u w
   apply paid.increase
-  dsimp only
   exact le_of_eq (by ring)
 
 #print axioms freshRadial_same_chart
