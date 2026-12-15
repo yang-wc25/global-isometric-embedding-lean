@@ -61,8 +61,10 @@ theorem centered_paid_direction (f:SchwartzMap X ℂ) (d:Pos) (Ω:Set X) (c z v:
       one_smul,abs_one,one_pow,one_mul] using scaled
   change (d:ℝ)^j*‖iteratedFDeriv ℝ j (fun x ↦ h ((d:ℝ)⁻¹ • (x-c))) z‖*W^2 ≤ _
   rw [cost,mul_comm]
+  have slope : ContDiff ℝ ∞ (fderiv ℝ (f:X→ℂ)) :=
+    f.smooth'.fderiv_right (by simp)
   have pay := norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=v) (n:=j)
-    (x:=((d:ℝ)⁻¹ • (z-c))) ((f.smooth'.fderiv_right (by simp)).contDiffAt) (by simp)
+    (x:=((d:ℝ)⁻¹ • (z-c))) slope.contDiffAt (by simp)
   rw [norm_iteratedFDeriv_fderiv] at pay
   exact (mul_le_mul_of_nonneg_left (pay.trans (mul_le_of_le_one_left (norm_nonneg _) unit))
     (sq_nonneg W)).trans (SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℝ) (m:=(N+2,N+1))
@@ -145,7 +147,7 @@ theorem local_offset_jet {Ω K:Set X} {b d:Pos} {R:ℝ} {c:X}
        fderiv ℝ (f:X→ℂ) ((d:ℝ)⁻¹ • (x-c)) (EuclideanSpace.single i (1:ℝ))
     have directions := ForcingJet.sum op sub' Finset.univ term (fun _ ↦ t*C*(P/W^2))
       (N:=N) (ell:=d) (fun i _ ↦ charged_complex_product op sub' (first i)
-        (centered_paid_direction f d Ω c z _ N (by simp [EuclideanSpace.norm_single])))
+        (centered_paid_direction f d Ω c z _ N (by simp)))
     have bottom:=charged_complex_product op sub' lower scalar
     have all := ForcingJet.scale op sub' (d:ℝ)
       (ForcingJet.add op sub' (ForcingJet.add op sub' principal directions) bottom)
