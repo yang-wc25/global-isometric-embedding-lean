@@ -10,6 +10,7 @@ namespace CriticalEmbedding.Convergence.FreshRegister
 open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing CriticalEmbedding.Phase1
 
 variable {n N : ℕ}
+set_option quotPrecheck false
 local notation "X" => E n
 local notation "Pos" => {s : ℝ // 0 < s}
 
@@ -87,7 +88,9 @@ theorem first_contact {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
       HasFDerivAt H (fderiv ℝ P z - fderiv ℝ P c) z := by
     have p := ((sm.contDiffAt (op.mem_nhds hz')).differentiableAt (by simp)).hasFDerivAt
     have lin : HasFDerivAt (fun y ↦ fderiv ℝ P c (y-c)) (fderiv ℝ P c) z := by
-      have t := (fderiv ℝ P c).hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const c)
+      have t : HasFDerivAt (fun y ↦ fderiv ℝ P c (y-c))
+          ((fderiv ℝ P c).comp (ContinuousLinearMap.id ℝ X)) z :=
+        (fderiv ℝ P c).hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const c)
       simpa only [ContinuousLinearMap.comp_id] using t
     exact (p.sub_const (P c)).sub lin
   let T := K ∩ Metric.closedBall c (r*(d:ℝ))
@@ -138,7 +141,7 @@ theorem projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X → S �
     (center : c ∈ K) (width : (d:ℝ) ≤ b) («near» : ∀ z ∈ Z, ‖z-c‖ ≤ R*(d:ℝ))
     (H : X → StrongDual ℝ S) (ambient : ForcingJet N d Ω Z H L)
     (s : S) (live : s ∈ (row c).ker) :
-    let P := fun x ↦ metricKernelProjection met (row x)
+    let P : X → S →L[ℝ] S := fun x ↦ metricKernelProjection met (row x)
     let f := fun y ↦ H y (P y s) - H y s - H y (fderiv ℝ P c (y-c) s)
     let amount := (max 1 R)^2*((d:ℝ)^2/(b:ℝ))*A
     ContDiffOn ℝ ∞ P Ω → ForcingJet (N+1) b Ω K (fderiv ℝ P) A →
@@ -168,7 +171,7 @@ theorem half_projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X �
     (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S))
     {body : Set X} (ambient : IntegerReturnInput Ω Z body d N L T) (nonneg : 0 ≤ L)
     (s : S) (live : s ∈ (row c).ker) :
-    let P := fun x ↦ metricKernelProjection met (row x)
+    let P : X → S →L[ℝ] S := fun x ↦ metricKernelProjection met (row x)
     let remainder := fun (H : X → StrongDual ℝ S) (y : X) ↦
       H y (P y s)/2 - H y s/2 - H y (fderiv ℝ P c (y-c) s)/2
     let price := (2:ℝ)^N*L*(‖s‖*((max 1 R)^2*((d:ℝ)^2/(b:ℝ))*A))/2
