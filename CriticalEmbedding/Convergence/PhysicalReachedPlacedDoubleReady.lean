@@ -41,7 +41,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
     (U:MixedPhysicalWeight Key n M) (named:∀i,U.label i=Finsupp.single (.inl i.val) 1)
     (a:Fin U.weight.count) («D»:MixedIntegerWord Key idx S F n q)
     (dbl:«D».label=Finsupp.single (.inl a.val) 2)
-    (μ:X→ℝ) (Z:Set X) (out:QuarticModeField n M) (λ₀:ℝ) (clock:λ₀≠0)
+    (μ:X→ℝ) (Z:Set X) (out:QuarticModeField n M) (lambda₀:ℝ) (clock:lambda₀≠0)
     (m:ℕ) (cost value:ℝ) :
     let L:=site.withMaterialPhases phase wave
     let g:=m+2
@@ -54,7 +54,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
     tsupport out.realField ⊆ e.symm '' Z →
     let T:=site.transition g
     let δ:=site.δ
-    let fee:=fun k:ℕ ↦ packetTransportPrice T k*((max 1 (δ/λ₀))^k*cost)
+    let fee:=fun k:ℕ ↦ packetTransportPrice T k*((max 1 (δ/lambda₀))^k*cost)
     (∀(ob:OpenPartialHomeomorph M X) (z:X), ob∈maximalAtlas IM ∞ M →
       z∈ob.target → ob.symm z∈e.source → e (ob.symm z)∈Z →
       ∀k:ℕ,k≤g → ∀u v:X, ∀ ω principal:X→ℂ, (∀y,ω y≠0) →
@@ -62,7 +62,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
         (∀l,1≤l→l≤k+1→‖iteratedFDeriv ℝ l back z‖≤T^l) →
         (∀ᶠ y in 𝓝 z, let p:=tensor.symm (symmetricSquareProduct X (fderiv ℝ back y u) (fderiv ℝ back y v))
           ω y=carrier (back y) ∧ principal y=(rows.1 (back y) p:ℂ)+Complex.I*(rows.2 (back y) p:ℂ)) →
-        Nonempty (QuarticModeGerm out site.reference ob u v z k site.σ δ λ₀
+        Nonempty (QuarticModeGerm out site.reference ob u v z k site.σ δ lambda₀
           (fee k*(‖u‖*‖v‖)) ω principal)) →
     (∀ b z,z∈site.obs b →
       NativePacketBound (site.chart b) z g δ out.realField
@@ -74,7 +74,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
       let active:=tsupport out.realField ∪ e.symm '' cover.body a
       ∃ data:QuarticComponentData n idx G.count,
         G.reads data t ∧ data.ModeReady site.chart site.obs site.reference site.σ δ m t out ∧
-        data.meanValue=old.meanValue ∧ data.meanError=old.meanError ∧ data.wavelength t=λ₀ ∧
+        data.meanValue=old.meanValue ∧ data.meanError=old.meanError ∧ data.wavelength t=lambda₀ ∧
         (∀ b,data.carrier b t=materialIntegerPhase s (L.phase b) (L.wavelength b) ∧
           data.principal b t=observedIntegerPrincipal e (site.chart b) e.target (integerReturnPrincipal tensor rows)) ∧
         (∀ b z,data.packetValue b z t=if (site.chart b).symm z∈tsupport out.realField then value else 0) ∧
@@ -94,7 +94,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
   let ω:=fun b ↦ materialIntegerPhase s (L.phase b) (L.wavelength b)
   let data:QuarticComponentData n idx G.count :=
     {old with
-      wavelength:=fun l ↦ if l=t then λ₀ else old.wavelength l
+      wavelength:=fun l ↦ if l=t then lambda₀ else old.wavelength l
       carrier:=fun b l ↦ if l=t then ω b else old.carrier b l
       principal:=fun b l ↦ if l=t then principal b else old.principal b l
       packetValue:=fun b z l ↦ if l=t then
@@ -151,7 +151,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
       exact move b z hz
     · intro k hk u v
       simp only [data,if_pos rfl]
-      exact placed_double_observer tensor site phase wave U named a «D» dbl μ Z out λ₀ clock g cost
+      exact placed_double_observer tensor site phase wave U named a «D» dbl μ Z out lambda₀ clock g cost
         cover owner body within₀ window supported read b z hz k (hk.trans (Nat.le_add_right _ _)) u v
   · intro l ne
     simp [data,ne,QuarticComponentData.ModeReady,RegisteredGridSpectrum.reads]
