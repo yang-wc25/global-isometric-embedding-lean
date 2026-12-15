@@ -81,19 +81,14 @@ def remodulationPrice (N : ℕ) (P : ℝ≥0) : ℝ :=
   2 * 2^N * trigCost N P
 
 section Table
-variable (L : Site) (W : Weight) (o : «ι»)
-local notation "tab" => WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
-local notation "lift₀" => W.carriers (L.phase o) (L.wavelength o)
-local notation "ob" => L.chart o
-local notation "vv" => observedWidth L
-local notation "Idx" => Option (Fin W.weight.count)
+variable (L : MixedPhysicalSite κ «ι» n M) (W : MixedPhysicalWeight κ n M) (o : «ι»)
 
 /-- Only the active germs pay carrier derivatives; no phase outside
 an owner chart, and no unscaled phase value, is required. -/
 def active_angles (N : ℕ) (P : ℝ≥0) (z : X) : Prop :=
-  ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ ∀ i : Idx,
-    let a := fun y ↦ (lift₀).angle y ((lift₀).slotLabel i)
-    (∀ y ∈ O, ∀ u, weightChartVelocity ob (weightRealSlot W.weight i) y u = 0) ∨
+  ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ ∀ i : (Option (Fin W.weight.count)),
+    let a : X → ℝ := fun y : X ↦ (W.carriers (L.phase o) (L.wavelength o)).angle y ((W.carriers (L.phase o) (L.wavelength o)).slotLabel i)
+    (∀ y ∈ O, ∀ u, weightChartVelocity (L.chart o) (weightRealSlot W.weight i) y u = 0) ∨
     (ContDiffOn ℝ ∞ a O ∧
     ∀ k : ℕ, 1 ≤ k → k ≤ N → L.δ^k * ‖iteratedFDeriv ℝ k a z‖ ≤ P)
 
@@ -102,27 +97,27 @@ words. In particular, an occurrence of a letter on the other sign does
 not require a second choice of phase-extension germ. -/
 theorem active_angles_of_letters (N : ℕ) (P : ℝ≥0) (z : X)
     (O : Set X) (op : IsOpen O) (mem : z ∈ O)
-    (words : ∀ i : Idx,
-      let m := (lift₀).slotLabel i
-      (∀ y ∈ O, ∀ u, weightChartVelocity ob (weightRealSlot W.weight i) y u = 0) ∨
+    (words : ∀ i : (Option (Fin W.weight.count)),
+      let m : κ →₀ ℤ := (W.carriers (L.phase o) (L.wavelength o)).slotLabel i
+      (∀ y ∈ O, ∀ u, weightChartVelocity (L.chart o) (weightRealSlot W.weight i) y u = 0) ∨
       ((∑ l ∈ m.support, |(m l:ℝ)|) ≤ 4 ∧
        ∀ l ∈ m.support, L.δ ≤ L.wavelength o l ∧
          ContDiffOn ℝ ∞ (L.phase o l) O ∧
-         ForcingJet N vv O {z} (fderiv ℝ (L.phase o l)) P)) :
+         ForcingJet N (observedWidth L) O {z} (fderiv ℝ (L.phase o l)) P)) :
     active_angles L W o N (4*P) z := by
   refine ⟨O,op,mem,?_⟩
   intro i
-  let m := (lift₀).slotLabel i
+  let m : κ →₀ ℤ := (W.carriers (L.phase o) (L.wavelength o)).slotLabel i
   let φ := L.phase o
-  let λ₁ := L.wavelength o
-  let w := fun l ↦ (m l:ℝ)/λ₁ l
+  let wav := L.wavelength o
+  let w := fun l ↦ (m l:ℝ)/wav l
   rcases words i with off | ⟨mass,paid⟩
   · exact Or.inl off
   right
-  have eqn : (fun y ↦ (lift₀).angle y ((lift₀).slotLabel i)) =
+  have eqn : (fun y : X ↦ (W.carriers (L.phase o) (L.wavelength o)).angle y ((W.carriers (L.phase o) (L.wavelength o)).slotLabel i)) =
       fun y ↦ ∑ l ∈ m.support, w l • φ l y := by
     funext y
-    change ∑ l ∈ m.support, (m l:ℝ)*φ l y/λ₁ l = _
+    change ∑ l ∈ m.support, (m l:ℝ)*φ l y/wav l = _
     refine Finset.sum_congr rfl (fun l _ ↦ ?_)
     simp only [smul_eq_mul,w]
     ring
@@ -135,16 +130,17 @@ theorem active_angles_of_letters (N : ℕ) (P : ℝ≥0) (z : X)
   | succ k =>
     have smooth (l) (hl : l ∈ m.support) : ContDiffAt ℝ (k+1:ℕ) (φ l) z :=
       ((reg l hl).contDiffAt (op.mem_nhds mem)).of_le (by simp)
-    have hp : 0 < L.δ := (vv).property
+    have hp : 0 < L.δ := ((observedWidth L)).property
     rw [iteratedFDeriv_fun_sum_apply (fun l hl ↦ (smooth l hl).const_smul (w l))]
     refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg hp.le _)).trans ?_
     rw [Finset.mul_sum]
-    refine le_trans (b:=∑ l ∈ m.support, |(m l:ℝ)*(L.δ/λ₁ l)| * (P:ℝ))
-      (Finset.sum_le_sum (fun l hl ↦ ?_)) (forcingSeed_phase_sum m λ₁ hp P.2 (fun l hl ↦ (paid l hl).1) mass)
+    push_cast
+    refine le_trans (b:=∑ l ∈ m.support, |(m l:ℝ)*(L.δ/wav l)| * (P:ℝ))
+      (Finset.sum_le_sum (fun l hl ↦ ?_)) (forcingSeed_phase_sum m wav hp P.2 (fun l hl ↦ (paid l hl).1) mass)
     have small := (paid l hl).2.2.budget.2.2 k (by omega) z rfl
     rw [norm_iteratedFDeriv_fderiv] at small
-    have split : |(m l:ℝ)*(L.δ/λ₁ l)| = L.δ*|w l| := by
-      rw [show (m l:ℝ)*(L.δ/λ₁ l) = L.δ*w l from by unfold w; ring,abs_mul,abs_of_pos hp]
+    have split : |(m l:ℝ)*(L.δ/wav l)| = L.δ*|w l| := by
+      rw [show (m l:ℝ)*(L.δ/wav l) = L.δ*w l from by unfold w; ring,abs_mul,abs_of_pos hp]
     rw [iteratedFDeriv_const_smul_apply' (smooth l hl),norm_smul,Real.norm_eq_abs,split]
     refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left small (mul_nonneg hp.le (abs_nonneg (w l))))
     change _ = L.δ*|w l|*(L.δ^k*‖iteratedFDeriv ℝ (k+1) (φ l) z‖)
@@ -154,7 +150,7 @@ theorem paid_remodulation {N J : ℕ} {z : X} {w : Pos} {rate : ForcingSeedRate}
     {i : ℕ} (grade : N ≤ J) (shrink : L.δ ≤ (w:ℝ)) (P : ℝ≥0)
     (data : L.observedVelocityWindow W o J w rate τ i z)
     (angles : active_angles L W o N P z) :
-    ∀ t ≤ N, L.δ^t * ‖iteratedFDeriv ℝ t (fderiv ℝ (W.weight.field ∘ ((ob).symm : X → M))) z‖ ≤
+    ∀ t ≤ N, L.δ^t * ‖iteratedFDeriv ℝ t (fderiv ℝ (W.weight.field ∘ ((L.chart o).symm : X → M) : X → Y)) z‖ ≤
       remodulationPrice N P * rate.value L.amplitude L.δ τ i := by
   classical
   obtain ⟨U,fees,uo,uz,ut,paid,charge⟩ := data
@@ -165,22 +161,22 @@ theorem paid_remodulation {N J : ℕ} {z : X} {w : Pos} {rate : ForcingSeedRate}
   have ge : 0 ≤ remodulationPrice N P := by
     unfold remodulationPrice trigCost
     exact mul_nonneg (by positivity) (Finset.sum_nonneg (fun _ _ ↦ by positivity))
-  let W₀ := fun (a : Idx) (x : X) ↦
-    (actualVelocity (I:=IM) (weightRealSlot W.weight a) ((ob).symm x)).comp (inverseChartTangent ob x)
-  have pay (a : Idx) : ForcingJet N vv V₀ {z} (W₀ a) (remodulationPrice N P * fees a) := by
+  let W₀ := fun (a : (Option (Fin W.weight.count))) (x : X) ↦
+    (actualVelocity (I:=IM) (weightRealSlot W.weight a) (((L.chart o)).symm x)).comp (inverseChartTangent (L.chart o) x)
+  have pay (a : (Option (Fin W.weight.count))) : ForcingJet N (observedWidth L) V₀ {z} (W₀ a) (remodulationPrice N P * fees a) := by
     have good := (paid a).1.budget.2.1
     rcases ha a with dead | ⟨smooth,bound⟩
     · apply ForcingJet.congr ov on
         ((ForcingJet.zero (V:=X →L[ℝ] Y)).increase (mul_nonneg ge good))
       intro y hy
       exact ContinuousLinearMap.ext (fun u ↦ dead y hy.2 u)
-    let angle := fun y ↦ (lift₀).angle y ((lift₀).slotLabel a)
-    have shrink' : max 1 ((vv : ℝ)/(w:ℝ)) = 1 :=
+    let angle : X → ℝ := fun y ↦ (W.carriers (L.phase o) (L.wavelength o)).angle y ((W.carriers (L.phase o) (L.wavelength o)).slotLabel a)
+    have shrink' : max 1 (((observedWidth L) : ℝ)/(w:ℝ)) = 1 :=
       max_eq_left ((div_le_one w.property).mpr shrink)
-    have low := (paid a).1.change_width (v:=vv) grade (show V₀ ⊆ U from inter_subset_left) Subset.rfl
-    have high := (paid a).2.change_width (v:=vv) grade (show V₀ ⊆ U from inter_subset_left) Subset.rfl
+    have low := (paid a).1.change_width (v:=(observedWidth L)) grade (show V₀ ⊆ U from inter_subset_left) Subset.rfl
+    have high := (paid a).2.change_width (v:=(observedWidth L)) grade (show V₀ ⊆ U from inter_subset_left) Subset.rfl
     simp only [shrink', one_pow, one_mul] at low high
-    have jets := angle_jet N vv ov (z:=z) ⟨uz,mem⟩ P (smooth.mono inter_subset_right) bound
+    have jets := angle_jet N (observedWidth L) ov (z:=z) ⟨uz,mem⟩ P (smooth.mono inter_subset_right) bound
     have a₁ := ForcingJet.product ov on (jets Real.cos Real.contDiff_cos Real.abs_iteratedDeriv_cos_le_one) low
     have a₂ := ForcingJet.product ov on (jets Real.sin Real.contDiff_sin Real.abs_iteratedDeriv_sin_le_one) high
     apply ForcingJet.congr ov on ((ForcingJet.add ov on a₁ a₂).increase
@@ -188,20 +184,20 @@ theorem paid_remodulation {N J : ℕ} {z : X} {w : Pos} {rate : ForcingSeedRate}
     intro y hy
     apply ContinuousLinearMap.ext
     intro u
-    have eqn := (lift₀).realizes_slot ob y u a
-    rw [← fullIntegerVelocityOperators_apply tab] at eqn
+    have eqn := (W.carriers (L.phase o) (L.wavelength o)).realizes_slot (L.chart o) y u a
+    rw [← fullIntegerVelocityOperators_apply (WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o))] at eqn
     exact eqn.symm
   have sum := ForcingJet.sum ov on Finset.univ W₀
     (fun a ↦ remodulationPrice N P * fees a) (fun a _ ↦ pay a)
-  have he : ob ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) _ _
+  have he : (L.chart o) ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) _ _
   have reg : ContMDiff IM IY ∞ W.weight.field :=
     (QuarticPacketFamily.ofWeights (fun _ ↦ W.weight)).field_smooth 0
-  have eqv : EqOn (fderiv ℝ (W.weight.field ∘ ((ob).symm : X → M)))
+  have eqv : EqOn (fderiv ℝ (W.weight.field ∘ ((L.chart o).symm : X → M) : X → Y))
       (fun y ↦ ∑ a, W₀ a y) V₀ := by
     intro y hy
     apply ContinuousLinearMap.ext
     intro u
-    rw [fderiv_chart_repr_apply W.weight.field ob he (ut hy.1)
+    rw [fderiv_chart_repr_apply W.weight.field (L.chart o) he (ut hy.1)
       (reg.contMDiffAt.mdifferentiableAt (by simp)) u, weightChartVelocity_slot_sum,
       ContinuousLinearMap.sum_apply]
     all_goals rfl
@@ -214,12 +210,12 @@ exact same physical weight. The extension uses only the smoothness of
 the assembled position, not a global smooth phase chart. -/
 theorem velocity_of_receipt {N J : ℕ} {w : Pos} {rate : ForcingSeedRate} {τ : ℝ}
     {i : ℕ} (grade : N ≤ J) (shrink : L.δ ≤ (w:ℝ)) (P : ℝ≥0)
-    {Ω Z : Set X} (opened : IsOpen Ω) (target : Ω ⊆ (ob).target)
+    {Ω Z : Set X} (opened : IsOpen Ω) (target : Ω ⊆ ((L.chart o)).target)
     (data : ∀ z ∈ Z, L.observedVelocityWindow W o J w rate τ i z)
     (angles : ∀ z ∈ Z, active_angles L W o N P z) :
-    ForcingJet N vv Ω Z (fderiv ℝ (W.weight.field ∘ ((ob).symm : X → M)))
+    ForcingJet N (observedWidth L) Ω Z (fderiv ℝ (W.weight.field ∘ ((L.chart o).symm : X → M) : X → Y))
       (remodulationPrice N P * rate.value L.amplitude L.δ τ i) := by
-  have he : ob ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) _ _
+  have he : (L.chart o) ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) _ _
   have reg : ContMDiff IM IY ∞ W.weight.field :=
     (QuarticPacketFamily.ofWeights (fun _ ↦ W.weight)).field_smooth 0
   have smooth := ((contDiffOn_infty_iff_fderiv_of_isOpen opened).mp
