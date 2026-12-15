@@ -87,36 +87,32 @@ def broad_measured_read
       stage m rates book₁ U₁ U₁ U₁ ((0:Fin 2).castSucc) :=
   Classical.choice (supply phase tune U₁ U₁)
 
+
 variable (phase : (ℕ ⊕ ℕ) → M → ℝ) (tune : (ℕ ⊕ ℕ) → ℝ)
-    (μ : MaterialGridMeanData (q:=q) stress dual basis site phase tune
-      stage m rates book₁ U₁ U₁ U₁ ((0:Fin 2).castSucc))
     {Cut : Type*} [Fintype Cut]
 local notation "L₁" => (site.withMaterialPhases phase tune)
 
-/-- Use the same mean for every complete read. No field except the two
-mean prices is modified. -/
+/-- Specializing U to total family scales and μ to broad_measured_read
+uses no new labels.  The receiver never reads the two mean price slots. -/
 theorem fresh_band_mean
-    (G : RegisteredGridSpectrum (M:=M) (n:=n) (site.withMaterialPhases phase tune)
-      (total family scales) (total family scales) (total family scales) ((0:Fin 2).castSucc) Cut)
+    {U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M}
+    {i : Fin 3} (book : NativeGridSeedCosts)
+    (μ : MaterialGridMeanData (q:=q) stress dual basis site phase tune
+      stage m rates book U U U i)
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase tune) U U U i Cut)
     (data : QuarticComponentData n idx (RegisteredGridSpectrum.count (M:=M) (n:=n) G))
     (reads : ∀ a, RegisteredGridSpectrum.reads (M:=M) (n:=n) G data a) :
-    let paid :=
-      {data with meanValue := μ.value, meanError := μ.error}
-    ((book₁).meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
-    ((book₁).meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
+    let paid := {data with meanValue := μ.value, meanError := μ.error}
     (∀ a, RegisteredGridSpectrum.reads (M:=M) (n:=n) G paid a) ∧
     QuarticComponentData.MeanReady (M:=M) paid (L₁).chart (L₁).obs
-      (mixedLowerForcing (L₁).demand (U₁).weight (U₁).weight (U₁).weight ((0:Fin 2).castSucc))
-      (L₁).reference (L₁).σ (L₁).δ N₁ (finiteNormalMean Finset.univ μ.summands) := by
+      (mixedLowerForcing (L₁).demand U.weight U.weight U.weight i)
+      (L₁).reference (L₁).σ (L₁).δ
+      (quarticFeedbackBase m (nativeGridFeedbackDepth n stage) i)
+      (finiteNormalMean Finset.univ μ.summands) := by
   intro paid
-  have same : ∀ a, RegisteredGridSpectrum.reads (M:=M) (n:=n) G paid a := by
-    intro a b z hz u v
-    exact reads a b z hz u v
-  have prices := broad_first_split seed N₁
-  have unit_le : (1:ℝ) ≤ 3 := by norm_num
-  refine ⟨prices.1.le,prices.2.1.le.trans unit_le,same,?_⟩
-  exact RegisteredGridSpectrum.physical_mean (M:=M) (q:=q) site phase tune G stress dual basis
-    stage m rates book₁ μ paid same rfl rfl
+  have same : ∀ a, RegisteredGridSpectrum.reads (M:=M) (n:=n) G paid a := fun a b z hz u v ↦ reads a b z hz u v
+  exact ⟨same, RegisteredGridSpectrum.physical_mean (M:=M) (q:=q) site phase tune G stress dual basis
+    stage m rates book μ paid same rfl rfl⟩
 end Measured
 
 #print axioms broad_measured_read
