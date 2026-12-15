@@ -84,8 +84,8 @@ open CriticalEmbedding.Phase1 CriticalEmbedding.Convergence CriticalEmbedding.Co
 
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 220000
+set_option maxHeartbeats 600000
+set_option synthInstance.maxHeartbeats 160000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
@@ -969,7 +969,7 @@ private theorem single_room_step_data
     (hGlaw₀.symm ▸ hLawMass) hft hD₀_rows mask hMaskSm center hMaskSub rfl
     (closedBall_subset_ball (by linarith only [hu])) cut hCutEq hCutSm hJetN μ_pi hGlaw₀
     angular Rad cutFeeJ total atom priceJ hPriceMem.2 hDraw huEq hD₀_compact hD₀_inside
-    (fun _ _ _ ↦ rfl) (fun _ _ ↦ by change |(1 : ℝ)| ≤ 1; norm_num) hPosWt hJetJ hCutRng
+    (fun _ _ _ ↦ rfl) (fun _ _ ↦ by change (1 : ℝ) ^ 2 ≤ 1; norm_num) hPosWt hJetJ hCutRng
     (hGlaw₀.symm ▸ hLawAtom) hScales.2.1 hScales.2.2.1 hScales.2.2.2.1 hScales.2.2.2.2.1
     hScales.2.2.2.2.2.2.1 hScales.2.2.2.2.2.2.2.2 hPriced
     (fun a ↦ le_of_eq (hGspecs a).1.symm) P.samplingRadius P.radius_pos.le hSamp
@@ -1105,18 +1105,26 @@ private theorem single_room_step_data
       (by simp only [one_mul]; exact le_rfl) le_rfl
       (by
         intro z hzχ hcutz
-        have h1 := hPosχ z hzχ hcutz
-        rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
+        dsimp only
+        rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
+        exact hPosχ z hzχ hcutz)
       (by
-        have h1 := hScales.2.2.2.2.2.2.1
-        rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
+        dsimp only
+        rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
+        exact hScales.2.2.2.2.2.2.1)
       (by
-        rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
+        dsimp only
+        rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
+        exact hO_sub_win)
       (by
-        rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
-      hRows
+        dsimp only
+        rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
+        exact hO_sub_seen)
+      hRows128
       (by
-        rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
+        dsimp only
+        rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
+        exact hGeoSrc)
       (fun a j l hzχ hcutz _ ↦ (hBroadAt a j l hzχ hcutz).2)
   refine ⟨G.activeRoom hPol T C_hist q step d cut
       (fun a ↦ PhysicalStencil.fromPolynomialRule q (coords Kθ) step χ compactχ (rule a)),
@@ -1138,7 +1146,8 @@ private theorem single_room_step_data
       (singleHistoryMark ((G.menu a).mark (node a j l) ((d : ℝ), physicalLatticeSite (step : ℝ) j.val))
         (by rw [hGmenuAt a]; rfl))
       (trace a j l) f g := by
-    simpa only [← huEq] using hRet
+    dsimp only at hRet
+    rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm] at hRet
   obtain ⟨hsbNN, hξle, hOsub, hSlow⟩ :=
     hSlowEnv (physicalLatticeSite (step : ℝ) j.val) _ (trace a j l) f g hB.1 hB.2.2.1 hRet'
       (fun β A₁ D₁ a₁ b₁ ht ↦ ht)
