@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeRegisteredFlightWindows
 import CriticalEmbedding.Coefficients.NativeRegisteredAffineSlopes
 import CriticalEmbedding.Coefficients.NativeRegisteredCalibration
+import CriticalEmbedding.Coefficients.NativeRegisteredRelativeFrame
 
 /-!
 # Calibrated charts on the actual interpolated flight
@@ -24,8 +25,30 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Correction.Phase1 CriticalEmbe
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation
 open Installation.TerminalMetricBudget Installation.NativeAccelerationJets
 open CriticalEmbedding.NewBatch09 CriticalEmbedding.SignedPencils.P04
+open Installation.FirstJetClass Installation.PolarGap GlobalEmbedding.NormalPolar
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
+open CriticalEmbedding.Coefficients.Continuation GlobalEmbedding.Upgrade
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2100) interpolatedFormSeminorm {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
+  inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
+
+private local instance (priority := 2300) interpolatedDualNorm {d : ℕ} :
+    NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2300) interpolatedDualSpace {d : ℕ} :
+    NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] ℝ) := inferInstance
+
+private local instance (priority := 2300) interpolatedChartFormNorm {d : ℕ} :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E d)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2300) interpolatedChartFormSpace {d : ℕ} :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E d)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] ℝ))
 
 private theorem interpolated_pair_near {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedAddCommGroup Z]
@@ -64,10 +87,10 @@ local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "State" => PhysicalIterationState (n:=n) (M:=M)
 
+open scoped ComplexOrder MatrixOrder in
 /-- The chart is constructed from the measured physical row. Its full-rank
 domain, forcing, and all three spatial prices use the same measurement and
 the same smoothing pair. No radius obtained after choosing that chart is used. -/
-open scoped ComplexOrder MatrixOrder in
 theorem FundedPolarChartCover.registered_interpolated_chart
     (rooms : FundedPolarChartCover atlas U patch)
     (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (g : Reference.Draft.Metric n M)
@@ -75,7 +98,8 @@ theorem FundedPolarChartCover.registered_interpolated_chart
     (a P valueCost firstCost K low high limit δread : ℝ)
     (ha : 0 < a) (hP : 0 ≤ P) (hfirst : 0 ≤ firstCost) (hK : 0 ≤ K)
     (hlow : 0 ≤ low) (hhigh : 0 ≤ high) (hlimit : 0 < limit) (hδ : 0 < δread) :
-    ∃ rowCost > (0:ℝ), ∃ entry > (0:ℝ), entry ≤ 1 ∧
+    ∃ rowCost > (0:ℝ), rowCost = max (valueCost+δread/2) (firstCost+δread/2) ∧
+    ∃ entry > (0:ℝ), entry ≤ 1 ∧
     ∀ (B : PhysicalTransferBlocks atlas) (c : idx → Model) (s : Scale) (unit : (s:ℝ) ≤ 1)
       (F : M → Target) (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
       (μ L guard : ℝ) (physicalOrder : ℕ) (state : State),
@@ -101,6 +125,8 @@ theorem FundedPolarChartCover.registered_interpolated_chart
         let prior := nativePosition (F ∘ ((atlas.chart i).symm : Model → M)) (c i) s
         let fn := nativePosition (Fbar ∘ ((atlas.chart i).symm : Model → M)) (c i) s
         ∀ y : Model, point y ∈ Metric.ball (atlas.chart i point₀) (rooms.radius point₀/8) →
+        Metric.closedBall y (4*u) ⊆ point ⁻¹' Metric.ball (atlas.chart i point₀) (rooms.radius point₀/4) ∧
+        Metric.closedBall y (4*u) ⊆ atlas.observationSet c s i ∩ e.target ∧
         ∀ (original : Model → ObsOut →L[ℝ] Target)
           (strength : Model → ObsOut →L[ℝ] ObsOut),
         let moved := carrierTransportedFrame prior fn original
@@ -133,6 +159,7 @@ theorem FundedPolarChartCover.registered_interpolated_chart
           N.stress = tensor ∧ N.metric = (fun _ ↦ metric) ∧
           N.row y = measured y ∧ fderiv ℝ N.row y = fderiv ℝ measured y ∧
           N.frame y = column ∧
+          Metric.closedBall y (2*t) ⊆ atlas.observationSet c s i ∧
           Metric.closedBall y (2*t) ⊆ N.domain ∧
           EqOn N.forcing forcing (Metric.closedBall y t) ∧
           ContDiffOn ℝ ∞ forcing e.target ∧
@@ -145,7 +172,7 @@ theorem FundedPolarChartCover.registered_interpolated_chart
             WeightedJetBound J v Z (fderiv ℝ N.row) rowCost ∧
             WeightedJetBound J v Z N.frame 2 := by
   obtain ⟨rowLow,positiveLow,rowHigh,positiveHigh,frameHigh,positiveFrame,buy⟩ :=
-    registered_affine_table_prices tensor (J+513) a P valueCost firstCost K low high
+    registered_affine_table_prices (M:=M) (qFrame:=qFrame) tensor (J+513) a P valueCost firstCost K low high
       ha hP hfirst hK hlow hhigh
   let η := min 1 (δread/2)
   have positiveη : 0 < η := lt_min zero_lt_one (half_pos hδ)
@@ -153,17 +180,18 @@ theorem FundedPolarChartCover.registered_interpolated_chart
   have positiveCost : 0 < rowCost :=
     (add_pos_of_nonneg_of_pos hfirst (half_pos hδ)).trans_le (le_max_right _ _)
   obtain ⟨entry,positiveEntry,unitEntry,flight⟩ :=
-    rooms.registered_double_flight g r J order rowLow rowHigh 0 frameHigh 0 limit η
+    rooms.registered_double_flight (S:=Fibre) (q:=qFrame) g r J order rowLow rowHigh 0 frameHigh 0 limit η
       (by norm_num) positiveFrame.le hlimit positiveη
-  refine ⟨rowCost,positiveCost,entry,positiveEntry,unitEntry,?_⟩
+  refine ⟨rowCost,positiveCost,rfl,entry,positiveEntry,unitEntry,?_⟩
   intro B c s unit F smooth μ L guard physicalOrder state standard source exponent entered par t w u
   obtain ⟨_,wp,wu,up,four,_,tp,twice,cap,_,charts⟩ :=
     flight B c s unit F μ state standard exponent entered par
   refine ⟨wp,wu,up,four,tp,twice,cap,?_⟩
-  intro point₀ member i point native e σ current demand pair Fbar prior fn y near
-    original strength moved column measured forcing metric normRef normRow O
+  intro point₀ member i point native e σ current demand pair Fbar prior fn y «near»
+  obtain ⟨room,observed,fields⟩ := charts point₀ member y «near»
+  refine ⟨room,observed,?_⟩
+  intro original strength moved column measured forcing metric normRef normRow O
     lower slopes paid columnUnit value first nominal central reader dim coords angle right left phase gram
-  obtain ⟨_,observed,fields⟩ := charts point₀ member y near
   have target : O ⊆ e.target := fun z hz ↦ (observed (Metric.ball_subset_closedBall hz)).2
   have yO : y ∈ O := Metric.mem_ball_self (by positivity)
   have hy : y ∈ e.target := target yO
@@ -232,18 +260,100 @@ theorem FundedPolarChartCover.registered_interpolated_chart
       simpa only [sub_add_cancel] using norm_add_le (N.frame z-N.frame y) (N.frame y)
     have smallFrame : min 1 η ≤ (1:ℝ) := min_le_left _ _
     linarith only [triangle,frameMotion z hz,frameUnit,smallFrame]
-  refine ⟨N,affine,domain,stress,metricEq,atRow,atFirst,atFrame,full,
+  have observation : Metric.closedBall y (2*t) ⊆ atlas.observationSet c s i :=
+    fun z hz ↦ (observed (Metric.ball_subset_closedBall (into hz))).1
+  refine ⟨N,affine,domain,stress,metricEq,atRow,atFirst,atFrame,observation,full,
     (fun z hz ↦ (licensed full z hz).eq_of_nhds),forcingSmooth,close,inverse,frameBound,?_⟩
   intro v short Z sub
   obtain ⟨rowPrice,jetPrice,framePrice⟩ := prices v short Z sub
   have rowCostBound : valueCost+motion ≤ rowCost :=
-    (add_le_add_left smallMotion _).trans (le_max_left _ _)
+    (add_le_add le_rfl smallMotion).trans (le_max_left _ _)
   have jetCostBound : firstCost+motion ≤ rowCost :=
-    (add_le_add_left smallMotion _).trans (le_max_right _ _)
+    (add_le_add le_rfl smallMotion).trans (le_max_right _ _)
   exact ⟨interpolated_cost_mono rowPrice rowCostBound,
     interpolated_cost_mono jetPrice jetCostBound,
     interpolated_cost_mono framePrice (by linarith only [min_le_left (1:ℝ) η])⟩
 
+/-- A constant rescaling of the physical coordinates preserves the frozen
+row at the calibration center. The comparison uses the very same column. -/
+theorem registered_normalized_affine_center
+    (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
+    (s : Scale) (μ : ℝ) (Fbar : M → Target) (e : OpenPartialHomeomorph M Model)
+    (fn : Model → Target) (offset : Target) (y : Model) (hy : y ∈ e.target)
+    (smooth : ContDiffOn ℝ ∞ (Fbar ∘ (e.symm : Model → M)) e.target)
+    (centered : ∀ z, fn z = (s:ℝ)⁻¹ • (Fbar ∘ (e.symm : Model → M)) z-offset)
+    (column : ObsOut →L[ℝ] Target)
+    (N : NormalMeanChart Fibre qFrame Fbar e ((s:ℝ)*μ))
+    (affine : AffineMeasuredShapeChart tensor Fbar e ((s:ℝ)*μ) y (fun _ ↦ column) N) :
+    let normRef := fun z ↦ (firstJetNormal (fderiv ℝ fn z)).starProjection.comp column
+    let normRow := physicalMaterialShapeRow tensor μ fn normRef
+      (fun _ ↦ ContinuousLinearMap.id ℝ ObsOut)
+    normRow y = N.row y := by
+  intro normRef normRow
+  let G := Fbar ∘ (e.symm : Model → M)
+  let ref := fun z ↦ (firstJetNormal (fderiv ℝ G z)).starProjection.comp column
+  let id₀ := fun _ : Model ↦ ContinuousLinearMap.id ℝ ObsOut
+  let rawRow := physicalMaterialShapeRow tensor ((s:ℝ)*μ) G ref id₀
+  have aligned := prepaid_scaled_terminal_shape_reading tensor e.open_target G fn smooth
+    s s.property μ offset centered normRef id₀
+  have here : PhysicalRowReading tensor ((s:ℝ)*μ) G ref id₀ normRow y := by
+    intro v w
+    have h := (aligned y hy).2 v w
+    have plane := (aligned y hy).1
+    change normRow y (tensor.symm (symmetricSquareProduct Model v w)) =
+      ((s:ℝ)*μ)⁻¹ • (((normRef y).comp (id₀ y)).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
+        (nativeSecondFormArray G y v w) at h
+    change normRow y (tensor.symm (symmetricSquareProduct Model v w)) =
+      ((s:ℝ)*μ)⁻¹ • ((ref y).comp (id₀ y)).adjoint (nativeSecondFormArray G y v w)
+    simpa only [normRef,ref,id₀,ContinuousLinearMap.comp_id,plane] using h
+  have same : normRow y = rawRow y :=
+    here.eq_material (smooth.contDiffAt (e.open_target.mem_nhds hy))
+  obtain ⟨change,field,_⟩ := affine
+  have atY : N.row y = rawRow y := by
+    have h := congrFun field y
+    simpa only [sub_self,map_zero,add_zero,ContinuousLinearMap.id_comp] using h
+  exact same.trans atY.symm
+
+/-- The closed-flight lower bound follows from the already calibrated row.
+Its fixed center price and the nominal right inverse determine the loss;
+the later points use the same affine change and the same projected column. -/
+theorem registered_interpolated_frame_lower
+    (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
+    (s : Scale) (μ : ℝ) (Fbar : M → Target) (e : OpenPartialHomeomorph M Model)
+    (fn : Model → Target) (offset : Target) (y : Model) {O : Set Model}
+    (opened : IsOpen O) (inside : O ⊆ e.target)
+    {a P d value low held K : ℝ} (ha : 0 < a) (hP : 0 < P) (hd : 0 ≤ d)
+    (unit : d ≤ 1) (short : d ≤ a/(4*P)) (sub : Metric.closedBall y d ⊆ O)
+    (positiveValue : 0 < value) (hlow : 0 ≤ low) (hheld : 0 < held) (hK : 0 < K) :
+    let G := Fbar ∘ (e.symm : Model → M)
+    ContDiffOn ℝ ∞ G e.target → (∀ z, fn z = (s:ℝ)⁻¹ • G z-offset) →
+    (∀ z ∈ O, ∀ v : Model, a*‖v‖ ≤ ‖fderiv ℝ fn z v‖) →
+    WeightedJetBound 1 ⟨1,zero_lt_one⟩ O (fderiv ℝ fn) P →
+    ∀ column : ObsOut →L[ℝ] Target, (∀ v, held⁻¹*‖v‖ ≤ ‖column v‖) →
+    let normRef := fun z ↦ (firstJetNormal (fderiv ℝ fn z)).starProjection.comp column
+    let normRow := physicalMaterialShapeRow tensor μ fn normRef
+      (fun _ ↦ ContinuousLinearMap.id ℝ ObsOut)
+    (∀ z ∈ Metric.closedBall y d, ‖fderiv ℝ normRow z‖ ≤ low) →
+    ∀ N : NormalMeanChart Fibre qFrame Fbar e ((s:ℝ)*μ),
+      AffineMeasuredShapeChart tensor Fbar e ((s:ℝ)*μ) y (fun _ ↦ column) N →
+      N.frame y = column → ‖N.row y‖ ≤ value →
+    ∀ metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre,
+      (∀ z ∈ Metric.closedBall y d, FullMetricRowJetPrice metric 1 K (N.row z)) →
+      ∀ z ∈ Metric.closedBall y d,
+        ∀ v, (2*held*(value+low)*K)⁻¹*‖v‖ ≤ ‖N.frame z v‖ := by
+  intro G smooth centered lower slopes column floor normRef normRow first N affine atFrame atRow
+    metric inverse
+  have hy : y ∈ e.target := inside (sub (Metric.mem_closedBall_self hd))
+  have same : normRow y = N.row y :=
+    registered_normalized_affine_center tensor s μ Fbar e fn offset y hy smooth centered column N affine
+  have centerPrice : ‖normRow y‖ ≤ value := by rw [same]; exact atRow
+  have all := registered_affine_frame_window tensor s μ Fbar e fn offset y opened inside
+    ha hP hd unit short sub positiveValue hlow hheld hK smooth centered lower slopes
+    column floor centerPrice first N affine atFrame metric inverse
+  exact fun z hz ↦ (all z hz).2
+
 #print axioms FundedPolarChartCover.registered_interpolated_chart
+#print axioms registered_normalized_affine_center
+#print axioms registered_interpolated_frame_lower
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
