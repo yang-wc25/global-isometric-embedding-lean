@@ -172,7 +172,6 @@ theorem broad_observed_pair (site : Site₀) (i : idx)
     have one : site.δ/(δ₀:ℝ) ≤ 1 := (div_le_one δ₀.property).mpr thin
     have eq : (max 1 (site.δ/(δ₀:ℝ)))^g * ((δ₀:ℝ)*amt/(δ₀:ℝ)) = amt := by
       rw [max_eq_left one,one_pow,one_mul,mul_div_cancel_left₀ _ δ₀.property.ne']
-    dsimp only at bound
     rw [eq] at bound
     change NativePacketBound _ _ _ _ _ (if (site.chart b).symm z ∈ tsupport f then cost else 0) at bound
     have nonneg : 0 ≤ cost := by
