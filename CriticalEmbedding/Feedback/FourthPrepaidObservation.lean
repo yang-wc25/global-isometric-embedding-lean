@@ -35,7 +35,7 @@ local notation "Pos" => {t : ℝ // 0 < t}
 
 
 section LocalReturn
-variable (base : Site) (U V Z : Weight) (cover : MixedPrimaryCover base U)
+variable (base : MixedPhysicalSite κ «ι» n M) (U V Z : MixedPhysicalWeight κ n M) (cover : MixedPrimaryCover base U)
 local notation "Row₁" => (κ →₀ ℤ)
 
 /-- A physical return is observed on *every* open patch, not merely on
@@ -106,14 +106,14 @@ local notation "Key" => (ℕ ⊕ ℕ)
 local notation "Wave" => MixedPhysicalWeight Key n M
 variable (site : MixedPhysicalSite Key «ι» n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
 local notation "base₁" => site.withMaterialPhases phase wave
-variable (U : Wave) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+variable (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
     (src : Fin U.weight.count → FixedGaussianMaterial site)
 local notation "bill" => (fun o z ↦
   integerObservedPrimaries (base₁).chart cover.source cover.body cover.primary o z)
 
 private theorem active_of_bill
     (W : Wave) (N : ℕ) (Q : ℝ≥0)
-    (layout : ∀ a, (src a).source = cover.source a ∧ cover.body a ⊆ (src a).body)
+    (layout : ∀ a : Fin U.weight.count, (src a).source = cover.source a ∧ cover.body a ⊆ (src a).body)
     (mark : ∀ a, phase (cover.primary a) = (src a).extension.phase ∧ site.δ ≤ wave (cover.primary a))
     (band : ∀ a, ‖(src a).frequency‖ ≤ Q)
     (o : «ι») (z : X) (hz : z ∈ site.obs o)
@@ -187,7 +187,7 @@ theorem paid_physical_letters
     (second : (base₁).uses V ((base₁).forcing U U U 0))
     (third : (base₁).uses Z ((base₁).forcing U V U 1))
     (N : ℕ) (Q : ℝ≥0)
-    (layout : ∀ a, (src a).source = cover.source a ∧ cover.body a ⊆ (src a).body)
+    (layout : ∀ a : Fin U.weight.count, (src a).source = cover.source a ∧ cover.body a ⊆ (src a).body)
     (mark : ∀ a, phase (cover.primary a) = (src a).extension.phase ∧ site.δ ≤ wave (cover.primary a))
     (band : ∀ a, ‖(src a).frequency‖ ≤ Q)
     (b : «ι») (z : X) (hz : z ∈ site.obs b) :
@@ -218,24 +218,24 @@ section Selection
 local notation "Key" => (ℕ ⊕ ℕ)
 local notation "Site₀" => MixedPhysicalSite Key «ι» n M
 local notation "Weight₀" => MixedPhysicalWeight Key n M
-variable (s : Site₀) (phase : Key → M → ℝ) (wave : Key → ℝ)
+variable (s : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
 local notation "live" => s.withMaterialPhases phase wave
-variable (U V Z : Weight₀) (cover : MixedPrimaryCover (s.withMaterialPhases phase wave) U)
+variable (U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (cover : MixedPrimaryCover (s.withMaterialPhases phase wave) U)
     (src : Fin U.weight.count → FixedGaussianMaterial s)
 
 theorem charged_register_letters
     (second : (live).uses V ((live).forcing U U U 0))
     (third : (live).uses Z ((live).forcing U V U 1))
     (N : ℕ) (Q : ℝ≥0)
-    (named : ∀ a, U.label a = Finsupp.single (.inl a.val) 1)
-    (layout : ∀ a, (src a).source = cover.source a ∧ cover.body a ⊆ (src a).body)
-    (atLetter : ∀ a, phase (.inl a.val) = (src a).extension.phase ∧ wave (.inl a.val) = ((src a).width:ℝ)^2)
-    (bound : ∀ a, ‖(src a).frequency‖ ≤ Q ∧ s.δ ≤ ((src a).width:ℝ)^2)
+    (named : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val : ℕ⊕ℕ) 1)
+    (layout : ∀ a : Fin U.weight.count, (src a).source = cover.source a ∧ cover.body a ⊆ (src a).body)
+    (atLetter : ∀ a : Fin U.weight.count, phase (Sum.inl a.val) = (src a).extension.phase ∧ wave (Sum.inl a.val) = ((src a).width:ℝ)^2)
+    (bound : ∀ a : Fin U.weight.count, ‖(src a).frequency‖ ≤ Q ∧ s.δ ≤ ((src a).width:ℝ)^2)
     (b : «ι») (z : X) (hz : z ∈ s.obs b) :
     let T := s.atlas.returnedVelocityTransition s.window s.closed s.inside N
     let P := 4*(Q*T^(N+1))
     active_angles live U b N P z ∧ active_angles live V b N P z ∧ active_angles live Z b N P z := by
-  have alphabet : ∀ a, cover.primary a = Sum.inl a.val := by
+  have alphabet : ∀ a : Fin U.weight.count, cover.primary a = Sum.inl a.val := by
     intro a
     by_contra different
     rcases cover.label a with pos | neg
@@ -255,7 +255,7 @@ section Early
 open scoped Classical
 variable [CompactSpace M] [DecidableEq «ι»]
 variable {T : Type} [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
-    (j : T ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
+    (j : T ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
     (basis : Module.Basis J ℝ F) (q₀ : ℕ)
     (atlas : BufferedScalarAtlas «ι» n M) (geometry : MixedPriceGeometry atlas)
     (m : ℕ → ℕ) (N : ℕ → ℕ)
@@ -284,13 +284,13 @@ fixed bills; only their *loss* must be no larger than the prepaid loss.
 The read is the full physical fourth forcing, not merely its zero mode. -/
 theorem actual_fourth_early :
     ∃ old : ℕ → Pos, ∀ (r : ℕ) (s : Site₂) (phase : (ℕ⊕ℕ) → M → ℝ) (wave : (ℕ⊕ℕ) → ℝ),
-    let P := par₀ r
+    let P : PhysicalFeedbackParameters n r := par₀ r
     let L := s.withMaterialPhases phase wave
     let h := s.amplitude
     let e := blockExponent r
     let H := quarticFeedbackSourceOrder (m r) (nativeGridFeedbackDepth n r) 2
     let w : Pos := ⟨Real.sqrt (h^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos s.positive _)⟩
-    let A := (baseline r).2 0
+    let A : ForcingSeedRate := (baseline r).2 0
     let τ := P.β + P.η
     s.atlas = atlas → s.window = geometry.window → s.δ = h^(e+2*P.β) →
     h ≤ (old r:ℝ) → N r ≤ H → (∀ i, (fee r i).loss ≤ ((baseline r).2 i.succ).loss) →
