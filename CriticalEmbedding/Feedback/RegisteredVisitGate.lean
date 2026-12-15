@@ -50,7 +50,7 @@ theorem registered_visit_payment {n N r L : ℕ} (par : PhysicalFeedbackParamete
     have := hs i
     dsimp only [item]
     positivity
-  have per (j : Fin n) : attach j * basisFee j ≤ item := by
+  have per (j : Fin N) : attach j * basisFee j ≤ item := by
     apply (mul_le_mul_of_nonneg_left (charged j) (na j)).trans
     apply le_trans _ (mul_le_of_le_one_left itemPos (small j))
     apply mul_le_mul_of_nonneg_left _ (na j)
@@ -67,10 +67,10 @@ theorem registered_visit_payment {n N r L : ℕ} (par : PhysicalFeedbackParamete
     _ = (N:ℝ)*item := by rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
     _ = (2*(N:ℝ)*C*(1+P+2*F)*solution i)*h^(-par.η)*h^gain*vals i.val := by
       dsimp only [item]; ring
-    _ ≤ _ := by
-      apply mul_le_mul_of_nonneg_right _ val
-      apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg pos.le _)
-      apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg pos.le _)
+    _ ≤ fee i*h^(-par.η)*h^gain*vals i.val := by
+      refine mul_le_mul_of_nonneg_right ?_ val
+      refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg pos.le gain)
+      refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg pos.le (-par.η))
       exact le_add_of_nonneg_left zero_le_one
 
 /-- The gate and the visit count are independent of the physical iterate.
