@@ -143,7 +143,7 @@ theorem active_angles_of_letters (N : ℕ) (P : ℝ≥0) (z : X)
       rw [show (m l:ℝ)*(L.δ/wav l) = L.δ*w l from by unfold w; ring,abs_mul,abs_of_pos hp]
     rw [iteratedFDeriv_const_smul_apply' (smooth l hl),norm_smul,Real.norm_eq_abs,split]
     refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left small (mul_nonneg hp.le (abs_nonneg (w l))))
-    change _ = L.δ*|w l|*(L.δ^k*‖iteratedFDeriv ℝ (k+1) (φ l) z‖)
+    change _ = L.δ * |w l| * (L.δ^k*‖iteratedFDeriv ℝ (k+1) (φ l) z‖)
     ring
 
 theorem paid_remodulation {N J : ℕ} {z : X} {w : Pos} {rate : ForcingSeedRate} {τ : ℝ}
@@ -198,8 +198,9 @@ theorem paid_remodulation {N J : ℕ} {z : X} {w : Pos} {rate : ForcingSeedRate}
     apply ContinuousLinearMap.ext
     intro u
     rw [fderiv_chart_repr_apply W.weight.field (L.chart o) he (ut hy.1)
-      (reg.contMDiffAt.mdifferentiableAt (by simp)) u, weightChartVelocity_slot_sum,
-      ContinuousLinearMap.sum_apply]
+      (reg.contMDiffAt.mdifferentiableAt (by simp)) u]
+    change weightChartVelocity (L.chart o) W.weight.field y u = (∑ a, W₀ a y) u
+    rw [weightChartVelocity_slot_sum, ContinuousLinearMap.sum_apply]
     all_goals rfl
   simp only [← Finset.mul_sum] at sum
   exact fun t ht ↦ ((ForcingJet.congr ov on sum eqv).increase
@@ -401,8 +402,9 @@ theorem observed_material_angles (W : Lw) (N : ℕ) (Q : ℝ≥0)
         filter_upwards [op.mem_nhds hy] with w hw
         exact (incl hw).2 i hit
       change weightChartVelocity e (position i) y u = _
-      rw [← fderiv_chart_repr_apply (position i) e he (inside hy)
-        ((W.weight.realSmooth i).contMDiffAt.mdifferentiableAt (by simp)) u,germ.fderiv_eq]
+      refine Eq.trans (fderiv_chart_repr_apply (position i) e he (inside hy)
+        ((W.weight.realSmooth i).contMDiffAt.mdifferentiableAt (by simp)) u).symm ?_
+      rw [germ.fderiv_eq]
       simp
 
 end PaidMarks
