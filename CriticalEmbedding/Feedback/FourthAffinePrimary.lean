@@ -49,7 +49,8 @@ private theorem affine_pair (ξ : StrongDual ℝ X) (c : X) (v : Pos) (N : ℕ)
     exact h.const_smul (v:ℝ)⁻¹
   have dC : fderiv ℝ C = (-T) ∘ S := by
     funext x
-    rw [show fderiv ℝ C x = -S x • «D» from (diff x).cos.fderiv] <;> simp [T]
+    rw [show fderiv ℝ C x = -S x • «D» from (diff x).cos.fderiv]
+    exact neg_smul (S x) «D»
   have dS : fderiv ℝ S = T ∘ C := by
     funext x
     rw [show fderiv ℝ S x = C x • «D» from (diff x).sin.fderiv] <;> rfl
@@ -85,7 +86,7 @@ private theorem affine_pair (ξ : StrongDual ℝ X) (c : X) (v : Pos) (N : ℕ)
       simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
       exact ⟨Real.abs_cos_le_one _, Real.abs_sin_le_one _⟩
     | succ k ih =>
-      exact ⟨step C S (-T) (by simpa only [norm_neg] using cost) hs dC k z ih.2,
+      exact ⟨step C S (-T) ((mul_le_mul_of_nonneg_left (norm_neg T).le v.property.le).trans cost) hs dC k z ih.2,
         step S C T cost hc dS k z ih.1⟩
   have one : 1 ≤ 1+‖ξ‖ := le_add_of_nonneg_right (norm_nonneg _)
   exact ⟨⟨hc.contDiffOn,(hc.of_le (by simp)).contDiffOn,by positivity,
@@ -190,7 +191,11 @@ theorem observed_primary_velocity (L : Site) (B : FixedGaussianMaterial L)
   · let P : QuarticMeanField n M := ⟨B.onManifold B.nativeReal,B.real_spec.1⟩
     have off : ob.symm z ∉ tsupport P.field := fun h ↦ hit (B.real_spec.2.1 h)
     change (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) (P.field ∘ (ob.symm : X → M)) z‖ ≤ _
-    rw [placedNormalMean_zero_off L P b z hz off t,norm_zero,mul_zero]
+    have zero : P.field ∘ (ob.symm : X → M) =ᶠ[𝓝 z] fun _ : X ↦ (0:Y) :=
+      (notMem_tsupport_iff_eventuallyEq.mp off).comp_tendsto
+        (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds target))
+    rw [(zero.iteratedFDeriv ℝ (t+1)).eq_of_nhds,
+      iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t) (0:Y),Pi.zero_apply,norm_zero,mul_zero]
     exact mul_nonneg (normalMeanChartPrice L J).2 native.budget.2.1
 
 variable {V : Type*} [MeasurableSpace Θ] [NormedAddCommGroup V]
@@ -231,6 +236,7 @@ theorem affine_primary_velocity (site : Site) (G : Θ → FixedGaussianMaterial 
     ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn.mono target)).2
   have whole : A.field ∘ (e.symm : X → M) = fun y ↦ ∑ i : Fin N, a i • f i y := by
     funext y
+    simp only [Function.comp_apply,QuarticWeight.field,Pi.add_apply,Finset.sum_apply]
     change (0:Y) + ∑ i : Fin N, (R.weightField
       ((FixedGaussianMaterial.family G).reweight intensity) wave).realField i (e.symm y) = _
     rw [zero_add]
@@ -273,6 +279,9 @@ already selected primary. The home chart may be different at each
 atom. Neither the old relaxed movement cap K nor its 1/40 loss occurs
 in the answer. -/
 section Selected
+private local instance fourthFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 variable (site : Site) (G : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
   (other : Key → M → ℝ) (wOther : Key → ℝ)
 local notation "L₀" => site.withMaterialPhases (fixedGaussianMaterial_phases site G R other)
