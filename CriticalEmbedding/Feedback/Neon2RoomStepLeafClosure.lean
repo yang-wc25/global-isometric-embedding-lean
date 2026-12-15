@@ -568,7 +568,6 @@ private theorem single_room_unit_coefficients
     (N : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
     {Host : Type}
     (P : MaterialHaarRoom (fun (_ : Host) ↦ μ₀) (fun (_ : Host) ↦ K₀) N center)
-    (h24_sub_win : ball center (24 * (u : ℝ)) ⊆ P.window)
     (hPoly : ∀ z ∈ P.window, ∀ a : Fin P.count, ∀ t₀ ∈ Icc (0 : ℝ) P.samplingRadius, ∀ θ : K₀ (P.arity a),
       let sh := (P.original a).angular.physicalShape (P.original a).offset z (t₀ • θ.val)
       (∀ y : X, c * ‖y‖ ^ 2 ≤ sh.2.1 y y) ∧ ‖sh‖ ≤ freq)
@@ -1302,7 +1301,7 @@ private theorem single_room_realize_of_family
       rw [hp]
       rfl
     rw [(hgerm.iteratedFDeriv ℝ j).eq_of_nhds]
-    exact hJ0.2 j hj w' ⟨hw'.1, by rwa [← hD₀_dom]⟩
+    exact hJ0.2 j hj w' ⟨hw'.1, by rw [← hD₀_dom]; exact hw'.2⟩
   have hCollar16 : closedBall center (16 * (u : ℝ)) ⊆ D₀.domain := by
     rw [hD₀_dom]; exact closedBall_subset_ball (by linarith only [hu])
   have hRealize := realize_joint_room D₀ A_cov G hPol par hEnough hdepth h1 t stress hD₀_stress
@@ -1335,6 +1334,7 @@ private theorem single_room_realize_of_family
   rw [hD₀_supp] at hPlanReg
   exact ⟨hPosχ, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hRoomCode, hRoomPts, hRoomJet⟩
 
+set_option maxHeartbeats 2150000 in
 /-- **Per-room assembly helper (Sub-obligations 1 + 2 + 3 on one room `i`)**:
 isolated with concrete parameters so Lean elaboration stays fast and modular. -/
 private theorem single_room_step_data
@@ -1600,7 +1600,7 @@ private theorem single_room_step_data
     congrFun hGmenu a
   obtain ⟨unit, hUnitThick, hUnitBuf, hUnitDens, hUnitSubW, hUnitGerm⟩ :=
     single_room_unit_coefficients par μ₀ K₀ compactK convexK zeroK c freq hc site u i center N P
-      h24_sub_win hPoly D₀ hD₀_compact hClosD₀_sub_win A_cov G gate hGateSm hGateSupp hGateOne
+      hPoly D₀ hD₀_compact hClosD₀_sub_win A_cov G gate hGateSm hGateSupp hGateOne
       hInsideGuard hGmenuAt d hGspecs
   obtain ⟨geo, hGeoJets⟩ := hGeoAssign G hGlabels
   let χ := flightWindow center u
@@ -2112,6 +2112,36 @@ local notation "Site" => MixedPhysicalSite Key idx n M
 local notation "Tensor" => SymmetricTensorSection (I := IM) (M := M)
 local notation "Pos" => {s : ℝ // 0 < s}
 
+/-- Helper packaging `bandWidth` as a `Pos` at top level (avoids nested tactic-mode `Subtype` proofs). -/
+private def bandWidthPos {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (levels : ℕ)
+    (site : Site) (i : ℕ) : Pos :=
+  ⟨bandWidth par levels site.amplitude i,
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+
+/-- Top-level `keep` predicate carrying the `measured_layer` address + `SlowPairDrawKeep` witness
+for one refinement band `t`, shared by Stage 0 and Stage 2. -/
+private def MeasuredBandKeep {stage levels count cap J_vel : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (site : Site)
+    (atom slowBase : Fin levels → ℝ) (freq : ℝ)
+    {Room : Type} (owner : Room → idx) (center : Room → X)
+    (t : Fin levels) (layer : PhysicalBand n M) : Prop :=
+  let h := site.amplitude
+  let d : Pos := bandWidthPos par levels site t.succ.val
+  let step : Pos := ⟨(d : ℝ) * h ^ par.β,
+    mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
+  ∃ address : Fin layer.count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
+    ∀ pt, let a := address pt
+    layer.wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap ∧
+    ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
+      wt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom t) ∧
+      layer.primary.realPosition pt = Real.sqrt wt • f ∧
+      layer.primary.imagPosition pt = Real.sqrt wt • g ∧
+      IsClosed body ∧ body ⊆ site.window (owner a.1) ∧
+      tsupport f ⊆ body ∧ tsupport g ⊆ body ∧
+      (∀ x ∈ body, ‖site.chart (owner a.1) x - physicalLatticeSite (step : ℝ) a.2.2.2‖ ≤
+        (d : ℝ) * (2 / h ^ par.β)) ∧
+      SlowPairDrawKeep par site t J_vel freq (slowBase t) owner center a.1 a.2 wt body f g
+
 /-- Helper converting a `measured_layer` address witness with `SlowPairDrawKeep` into the exact
 `HistoryLayerLabels` retained witness expected by `stage0_primary_draw_cover_and_velocity`
 and `stage2_right_primary_draw_cover_and_velocity`. -/
@@ -2340,7 +2370,10 @@ private theorem draw_from_measured_bands
     div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)⟩
   have hClosed4 : ∀ i : Room, closedBall (center i) (4 * (u : ℝ)) ⊆ (site.chart (owner i)).target := by
     intro i
-    exact (closedBall_subset_ball (by linarith only [u.property])).trans (hInside32 i)
+    have huPos : 0 < (u : ℝ) := u.property
+    exact (closedBall_subset_ball (by
+      change 4 * (u : ℝ) < 32 * (u : ℝ)
+      linarith only [huPos])).trans (hInside32 i)
   have hRetained := fun t ↦ retained_of_measured_address par site t (atom t) freq (slowBase t)
     owner center (family t) (hKeep t)
   exact hDraw site hleDraw collar (Fintype.equivFin Room).symm owner center
@@ -2488,34 +2521,20 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
   obtain ⟨hInside32, hStepData⟩ :=
     hDataOf centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
       hCorr hleQ hStd hEps hleLeaf hOrdVel cover
-  let keepBand : Fin depth → Tensor → PhysicalBand n M → Prop := fun t _ layer ↦
-    let d : Pos := ⟨bandWidth par depth h t.succ.val,
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let step : Pos := ⟨(d : ℝ) * h ^ par.β,
-      mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-    ∃ address : Fin layer.count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
-      ∀ pt, let a := address pt
-      layer.wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap_st ∧
-      ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
-        wt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom t) ∧
-        layer.primary.realPosition pt = Real.sqrt wt • f ∧
-        layer.primary.imagPosition pt = Real.sqrt wt • g ∧
-        IsClosed body ∧ body ⊆ site.window (cover.owner a.1) ∧
-        tsupport f ⊆ body ∧ tsupport g ⊆ body ∧
-        (∀ x ∈ body, ‖site.chart (cover.owner a.1) x - physicalLatticeSite (step : ℝ) a.2.2.2‖ ≤
-          (d : ℝ) * (2 / h ^ par.β)) ∧
-        SlowPairDrawKeep par site t J_vel freq (slowBase t) cover.owner cover.center a.1 a.2 wt body f g
+  let keepBand : Fin depth → Tensor → PhysicalBand n M → Prop :=
+    fun t _ layer ↦ MeasuredBandKeep (count := count) (cap := cap_st) (J_vel := J_vel)
+      par site atom slowBase freq cover.owner cover.center t layer
   have hStepLayer : ∀ t : Fin depth, N + 3 ≤ grade t.castSucc → need (grade t.succ) ≤ grade t.castSucc →
       8 * (grade t.succ + 1) + 1 + 1 ≤ order → grade t.castSucc ≤ order →
       ∀ Q_cur : Tensor, Priced site Q_cur (grade t.castSucc)
-        ⟨bandWidth par depth h t.val, Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        (bandWidthPos par depth site t.val)
         (if t.val = 0 then max 0 (exitGainPrice (n := n) (blocks stage) Q ρ_sc) else 1) →
       ∃ layer : PhysicalBand n M, keepBand t Q_cur layer ∧
         Nonempty (LocalNormals S site layer (N + 2)
           ⟨Real.sqrt (h ^ blockExponent stage), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
           (((cost.mean 0).coefficient : ℝ) / 2)) ∧
         SolvedGrid.{0, _, _, 0} S par (grade t.succ) order 2 credit L α (quote t) site Q_cur
-          ⟨bandWidth par depth h t.succ.val, Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ layer := by
+          (bandWidthPos par depth site t.succ.val) layer := by
     intro t hN3 hNeedStep hOrd8 hCarry Q_cur hQ
     have hft : (if t.val = 0 then max 0 (exitGainPrice (n := n) (blocks stage) Q ρ_sc) else 1) ≤ targetCap := by
       split_ifs
@@ -3126,28 +3145,15 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
   have hleDraw₂ : p.amplitude ≤ (limDraw₂ : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_right _ _))
   obtain ⟨hunitH, hrHalf, hslots⟩ := hRef₂ h p.positive hleRef₂
   have hrpos : 0 < r := Real.rpow_pos_of_pos site.positive _
-  let d₂ := fun i : Fin (depth₂ + 1) ↦ (⟨bandWidth par depth₂ h i.val,
-    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+  let d₂ : Fin (depth₂ + 1) → Pos := fun i ↦ bandWidthPos par depth₂ site i.val
   have hhead₂ : d₂ 0 = v := Subtype.ext (band_endpoints (h := h) par hdepth₂).1
   obtain ⟨hInside32, hStepData₂⟩ :=
     hDataOf₂ centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
       hCorr hleQ hStd hEps hleLeaf₂ hOrdVel cover
   let keepBand₂ : Fin depth₂ → Tensor → PhysicalBand n M → Prop := fun t _ layer ↦
     Nonempty (LocalNormals S site layer (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)) ∧
-    let d := d₂ t.succ
-    let step : Pos := ⟨(d : ℝ) * h ^ par.β, mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-    ∃ address : Fin layer.count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
-      ∀ pt, let a := address pt
-      layer.wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap₂ ∧
-      ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
-        wt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom t) ∧
-        layer.primary.realPosition pt = Real.sqrt wt • f ∧
-        layer.primary.imagPosition pt = Real.sqrt wt • g ∧
-        IsClosed body ∧ body ⊆ site.window (cover.owner a.1) ∧
-        tsupport f ⊆ body ∧ tsupport g ⊆ body ∧
-        (∀ x ∈ body, ‖site.chart (cover.owner a.1) x - physicalLatticeSite (step : ℝ) a.2.2.2‖ ≤
-          (d : ℝ) * (2 / h ^ par.β)) ∧
-        SlowPairDrawKeep par site t J_vel freq (slowBase t) cover.owner cover.center a.1 a.2 wt body f g
+    MeasuredBandKeep (count := count) (cap := cap₂) (J_vel := J_vel)
+      par site atom slowBase freq cover.owner cover.center t layer
   have hStepLayer₂ : ∀ t : Fin depth₂, ∀ Q_cur : Tensor,
       Priced site Q_cur (grade₂ t.castSucc) (d₂ t.castSucc) (if t.val = 0 then 1 else 1) →
       ∃ layer : PhysicalBand n M, keepBand₂ t Q_cur layer ∧
