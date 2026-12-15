@@ -28,7 +28,8 @@ theorem fresh_bank_iterate {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A
     (f : A → E₁) {x : A}
     (h : ContDiffAt ℝ ∞ f x) (i q : ℕ) :
     ‖iteratedFDeriv ℝ i (iteratedFDeriv ℝ q f) x‖ ≤ ‖iteratedFDeriv ℝ (q+i) f x‖ := by
-  rw [material_jet_tower_norm] <;> simp only [Nat.add_comm,le_refl]
+  rw [Nat.add_comm q i]
+  exact (material_jet_tower_norm f x q i).le
 
 /-- An array of q+2 physical derivatives costs only q+1 buffer
 powers because the first derivative of the graph projection is already
