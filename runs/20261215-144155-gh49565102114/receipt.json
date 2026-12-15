@@ -1,0 +1,63 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49565102114",
+  "timestamp_utc": "2026-12-15T14:44:03Z",
+  "commit_sha": "692ec1f387ea4a919c2a29d16da3bdb15c93d20f",
+  "worker_session": "gh-actions-49565102114",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 26,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalAppendedCompressedWords"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compressed_joined",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compressed_sum",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_periodic_key",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_period_gap",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_compressed_word",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_periodic_halo"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalAppendedCompressedWords.lean": {
+      "bytes": 27180,
+      "git_blob_sha": "b6b958cf7a8475fddea355affb942ab712939009"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 128.55,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalAppendedCompressedWords",
+      "exit_code": 1,
+      "duration_sec": 124.89,
+      "output_bytes": 2751680
+    }
+  ]
+}
