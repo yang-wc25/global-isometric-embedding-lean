@@ -44,7 +44,9 @@ theorem freshRadial_early_cap {price error : ℝ} (pn : 0 ≤ price) (ep : 0 < e
   calc
     _ ≤ (1+price)*x := mul_le_mul (le_add_of_nonneg_left zero_le_one) upper
       (Real.rpow_nonneg ha.le _) (by positivity)
-    _ = _ := by dsimp only [x]; have hp : 1+price ≠ 0 := by positivity; field_simp
+    _ = _ := by
+      rw [mul_comm,show x = error/(1+price) from rfl]
+      exact div_mul_cancel₀ _ (show 1+price ≠ 0 by positivity)
 
 /-- Totalized zero slope is a separate zero identity. In the actual
 installation below we exclusively use the nonzero-slope branch. -/
