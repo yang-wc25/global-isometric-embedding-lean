@@ -105,7 +105,7 @@ private theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) 
       simpa only [Finset.prod_const,Finset.card_univ] using
         (Finset.prod_le_prod' (s:=Finset.univ) (fun i _=>floor i))
     calc
-      _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) := mul_le_mul_right' counted _
+      _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) := by gcongr <;> exact counted
       _ = ((∏i,μ i (U i)) • (Measure.pi law).map read) A := by
         rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply hread ha]
       _ = ((Measure.pi μ).restrict (Set.univ.pi U)) A := congrArg (fun ν:Measure ((i:I)→X i)=>ν A) eqn
@@ -187,8 +187,10 @@ private theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Ty
     by_cases hj:j∈S <;> simp [read,eU,e,MeasurableEquiv.piEquivPiSubtypeProd,Equiv.piEquivPiSubtypeProd,hj]
   change (Measure.pi (fun i:↥S=>law i.val)).real ((fun x=>read (eU.symm (x,y))) ⁻¹' B)≤_
   rw [rule]
-  simpa only [NNReal.coe_div,NNReal.coe_pow,Fintype.card_coe] using
-    fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
+  have clipped := fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
+  simp only [NNReal.coe_div,NNReal.coe_pow,Fintype.card_coe] at clipped ⊢
+  dsimp only [test,Set.preimage] at clipped ⊢
+  convert clipped using 1 <;> congr! <;> apply Subsingleton.elim
 
 
 private def twoRawLabels {Key:Type*} [DecidableEq Key] (a b:Key) (ne:a≠b):
@@ -336,10 +338,11 @@ private theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:K
   have length:card≤4:=by
     have val:(card:ℝ)=∑a∈m.support,|(m a:ℝ)|:=by
       simp only [card,Occ,Fintype.card_sigma,Fintype.card_fin,Nat.cast_sum]
-      rw [Finset.sum_coe_sort (fun i : Key => ((m i).natAbs:ℝ)) m.support]
+      rw [Finset.sum_coe_sort m.support (fun i : Key => ((m i).natAbs:ℝ))]
       apply Finset.sum_congr rfl
       intro i _
-      exact_mod_cast Int.natCast_natAbs (m i)
+      simpa only [Int.cast_natCast,Int.cast_abs] using
+        congrArg (fun t : ℤ => (t : ℝ)) (Int.natCast_natAbs (m i))
     exact_mod_cast (val.trans_le mass)
   let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>Fin.ext (congrArg (fun v : Fin 4 => v.val) h)⟩
   let key (i:Fin 4):Key:=if h:i.val<card then (number.symm ⟨i.val,h⟩).1.val else base
@@ -361,7 +364,9 @@ private theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:K
   refine ⟨s,key,encoded.trans ?_,?_⟩
   · ext a
     rw [Finsupp.finsetSum_apply]
-    simp only [Fintype.sum_sigma,term,Finsupp.single_apply]
+    dsimp only [Occ]
+    rw [Fintype.sum_sigma]
+    simp only [term,Finsupp.single_apply]
     by_cases ha:a∈m.support
     · let x:↥m.support:=⟨a,ha⟩
       rw [Finset.sum_eq_single x]
