@@ -53,11 +53,11 @@ private theorem bounded_contraction {V:Type*} {U:Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U]
     (F : V →L[ℝ] V →L[ℝ] U) (r:ℝ) (hr:0≤r) :
     ∃ price:ℝ, 0≤price ∧ ∀ x y:V, ‖x‖≤r → ‖y‖≤r → ‖F x y‖≤price := by
-  refine ⟨‖F‖*r*r,mul_nonneg (mul_nonneg (norm_nonneg _) hr) hr,?_⟩
+  refine ⟨‖F‖*r*r,mul_nonneg (mul_nonneg F.opNorm_nonneg hr) hr,?_⟩
   intro x y hx hy
   exact ((F x).le_opNorm y).trans (mul_le_mul
-    ((F.le_opNorm x).trans (mul_le_mul_of_nonneg_left hx (norm_nonneg _)))
-    hy (norm_nonneg _) (mul_nonneg (norm_nonneg _) hr))
+    ((F.le_opNorm x).trans (mul_le_mul_of_nonneg_left hx F.opNorm_nonneg))
+    hy (norm_nonneg _) (mul_nonneg F.opNorm_nonneg hr))
 
 /-- Ambient coefficient prices do not use a varying choice of orthonormal
 basis in the actual kernel. The section's true complement need not be fixed. -/
