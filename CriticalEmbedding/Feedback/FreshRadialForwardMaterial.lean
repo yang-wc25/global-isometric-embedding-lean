@@ -274,7 +274,7 @@ theorem freshRadial_projection_paid (B : FixedGaussianMaterial site)
     calc
       _ ≤ |site.σ⁻¹| * (price*(‖freshRadial_pair j‖*‖u‖*‖w‖)*1*
           site.amplitude^(21/10:ℝ)*1) := by
-            have third := pow_le_one₀ dp.le width 3
+            have third : (B.width:ℝ)^3 ≤ 1 := pow_le_one₀ dp.le width
             gcongr
       _ = (site.amplitude^(2:ℝ))*((|site.σ⁻¹| * price*‖freshRadial_pair j‖*
           site.amplitude^(1/10:ℝ))*‖u‖*‖w‖) := by rw [pwr]; ring
@@ -397,7 +397,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
     apply (div_le_one wp).mp
     have hi := h.trans ((div_le_one wp).mpr dw)
     nlinarith only [hi]
-  have near : closedBall z ((d:ℝ)*(2/ρ)) ⊆ disk := by
+  have diskPart : closedBall z ((d:ℝ)*(2/ρ)) ⊆ disk := by
     intro x hx
     exact mem_closedBall.mpr ((dist_triangle x z o).trans
       (by linarith only [mem_closedBall.mp hx,mem_closedBall.mp hz,narrow,space]))
@@ -405,7 +405,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
   obtain ⟨R,subR⟩ := freshRadial_forward_material B N.stress σ α nz G N.frame str N.domain
     N.openDomain phys imm N.frameSmooth contDiffOn_const (fun y hy v => N.normal y hy v)
     χ sχ oneχ supp rp gap cut (T.hessian q) (T.sample q hd).2.2.1
-    (T.sample q hd).2.2.2.2.1 (T.frequency q) vs (inter_subset_right.trans (near.trans safe))
+    (T.sample q hd).2.2.2.2.1 (T.frequency q) vs (inter_subset_right.trans (diskPart.trans safe))
   obtain ⟨cutBound,scaled⟩ := tariff ap small thin
   refine ⟨R,subR,narrow,?_,?_⟩
   · let carry := fun (im : Bool) (x : X) => reconstructedPosition N.stress σ G
@@ -413,7 +413,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
         (T.frequency q) x d (3*ρ) vs im) N.frame str
     exact cost q hq d (dw.trans w1) (3*ρ) cutBound R.placed (R.center.trans center.symm)
       R.width R.frequency (R.realField.trans (congrArg (carry false) center.symm))
-      (R.imagField.trans (congrArg (carry true) center.symm)) (subR.trans (inter_subset_right.trans near))
+      (R.imagField.trans (congrArg (carry true) center.symm)) (subR.trans (inter_subset_right.trans diskPart))
   have direct : ∀ x ∈ disk, ∀ v : Pos, (v:ℝ) ≤ (d:ℝ)^2 →
       ∀ (im : Bool) (u f : X),
         let V := if im then R.placed.nativeImag else R.placed.nativeReal
@@ -453,7 +453,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
     convert test using 1 <;> ring
   refine ⟨direct,?_⟩
   intro ref same spacing reg error cap x hx u f
-  have x₀ := near (subR hx).2
+  have x₀ := diskPart (subR hx).2
   have chartEq : R.placed.chart = chart := (congrArg site.chart R.source).trans same
   have step : 1 ≤ gain := by
     have big : 0 < a^b := Real.rpow_pos_of_pos ap _
