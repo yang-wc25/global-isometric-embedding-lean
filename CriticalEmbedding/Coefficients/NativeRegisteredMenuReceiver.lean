@@ -311,6 +311,7 @@ theorem registered_tagged_receiver_of_failure
   obtain ⟨funded,common,half,tiny,short⟩ :=
     (registered_receiver_cap_spec (q:=q) j dual basis base.atlas geo collar book r
       packet owner gap).2 base.amplitude base.positive entered
+  unfold registeredTaggedReceiver
   intro site geometry anchor early mesh origins box stencil cuts part sub P cover _ count lossPaid velocity palettes
   have parsEq : pars = early := atEarly
   have many : cover.countRate ≤ (book.seed r).primaryCount.coefficient := count.trans countPaid
