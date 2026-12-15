@@ -32,6 +32,37 @@ variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S�
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁]
   [FiniteDimensional ℝ N₁]
 
+/-- A single perturbation radius stays in the open set of surjective shapes
+on the whole compact family. It also applies when that family is empty. -/
+theorem compact_full_row_rank_radius (K : Set (S₁→L[ℝ] N₁)) (compact : IsCompact K)
+    (onto : ∀ C∈K,Surjective C) :
+    ∃ δ₁>0,∀ C∈K,∀ F : S₁→L[ℝ] N₁,‖F-C‖≤δ₁ → Surjective F := by
+  classical
+  let U : Set (S₁→L[ℝ] N₁) := {F | Surjective F}
+  have opened : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
+  have patch (i : K) : ∃ r>0,Metric.ball i.val r⊆U := Metric.mem_nhds_iff.mp
+    (opened.mem_nhds (show i.val∈U from onto _ i.property))
+  choose radius positive within using patch
+  let balls (i : K) := Metric.ball i.val (radius i/2)
+  have cover : K⊆⋃ i : K,balls i := by
+    intro C hC
+    exact mem_iUnion.mpr ⟨⟨C,hC⟩,Metric.mem_ball_self (half_pos (positive _))⟩
+  obtain ⟨I,sub⟩ := compact.elim_finite_subcover balls (fun _ => Metric.isOpen_ball) cover
+  obtain ⟨δ₁,hδ,small⟩ := finite_kernel_radius (fun i => radius i/2)
+    (fun i => half_pos (positive i)) I
+  refine ⟨δ₁,hδ,?_⟩
+  intro C hC F close
+  obtain ⟨i,hi,mem⟩ := mem_iUnion₂.mp (sub hC)
+  apply within i
+  apply Metric.mem_ball.mpr
+  calc
+    dist F i.val ≤ dist F C+dist C i.val := dist_triangle _ _ _
+    _ < radius i/2+radius i/2 :=
+      add_lt_add_of_le_of_lt ((show dist F C≤δ₁ by simpa only [dist_eq_norm] using close).trans
+        (small i hi)) (Metric.mem_ball.mp mem)
+    _ = radius i := add_halves _
+
+
 /-- Uniform comparison of two kernels around a compact family of surjections.
 The pivot is fixed for each neighborhood. Pulling the perturbed direction back
 to that pivot covers the entire perturbed unit sphere. The return graph lands
@@ -163,6 +194,7 @@ theorem compact_energy_kernel_approximation
   rw [energyUnitRadial_recover energy x v nz unit (scale x hx v),dist_eq_norm] at final
   exact final
 
+#print axioms compact_full_row_rank_radius
 #print axioms compact_kernel_sphere_approximation
 #print axioms energyUnitRadial_one
 #print axioms compact_energy_kernel_approximation
