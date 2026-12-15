@@ -49,10 +49,11 @@ theorem fresh_center_active {o : X₀} {t₀ t : ℝ} (small : 0 < t₀) (tp : 0
   · right
     have live : z ∈ ball o (3*(3*t₀/16)/4) :=
       closedBall_subset_ball (by linarith only [small]) (support hit)
-    refine ⟨live,plateau _ (ball_subset_closedBall live) ?_ h x p.1⟩
-    change t⁻¹ • (t • point p.2) ∈ P
-    rw [inv_smul_smul₀ tp.ne']
-    exact marked p.2
+    have addr : t⁻¹ • (t • point p.2) ∈ P := by
+      rw [inv_smul_smul₀ tp.ne']
+      exact marked p.2
+    have inside : z ∈ closedBall o (3*(3*t₀/16)/4) := ball_subset_closedBall live
+    exact ⟨live,plateau (z,t • point p.2) inside addr h x p.1⟩
   · left
     filter_upwards [(isClosed_tsupport a).isOpen_compl.mem_nhds hit] with y hy
     exact image_eq_zero_of_notMem_tsupport hy
@@ -101,7 +102,9 @@ theorem fresh_center_masked_integrable {o : X₀} {t₀ t : ℝ} (small : 0 < t�
   have bound (y : X₀) : ‖g y‖ ≤ B := by
     by_cases hy : y ∈ tsupport a
     · exact (hK y (support hy)).trans (le_max_right _ _)
-    simpa [g,image_eq_zero_of_notMem_tsupport hy] using (le_max_left (0:ℝ) K)
+    have vanish : g y = 0 := by simp [g,image_eq_zero_of_notMem_tsupport hy]
+    rw [vanish,norm_zero]
+    exact le_max_left _ _
   let loc := fun p : X₀ × Θ => (0,t • point p.2) + (ContinuousLinearMap.inl ℝ X₀ Z) x -
     (ContinuousLinearMap.inl ℝ X₀ Z) ((h*b) • p.1)
   have cl : Continuous loc := by unfold loc; fun_prop
