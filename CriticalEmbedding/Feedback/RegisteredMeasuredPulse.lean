@@ -180,6 +180,15 @@ theorem RegisteredOwnerRange.of_all {slots : ℕ} {U : PrefixChartCollars atlas 
     exact ⟨a,ha,paid x a ha src core⟩
   · exact paid
 
+private abbrev registered_spare_retained (full : Bool) (spare old : Prop) : Prop :=
+  if full then spare ∧ old else old
+
+private theorem registered_retain_spare (full : Bool) {spare old : Prop}
+    (evidence : spare) (earlier : old) : registered_spare_retained full spare old := by
+  cases full
+  · exact earlier
+  · exact ⟨evidence,earlier⟩
+
 /-- The actual initial material point before any failed iterate is chosen.
 The only preassigned objects in the comparison row are the original free packet,
 the selected radius and the material charts. The late phase, point, frame and
@@ -224,6 +233,8 @@ def RegisteredPulseFor (full : Bool) (Reg Lab : Type*) [Fintype Lab]
     let row := carrier.comp (join (packet mark))
     let fast := (ContinuousLinearMap.compL ℝ Fibre (ObsSize×Amb) ObsOut carrier).comp
       (join.comp ((fderiv ℝ packet mark).comp (includeAngle.comp speed)))
+    registered_spare_retained full
+      (∀ l, frame.kind (names.symm (.inr (.inr l))) = .spare) <|
     ‖row‖ ≤ nominal ∧ ‖fast‖ ≤ nominal ∧
     w.μ=μ₀ ∧ w.scale=e₀ ∧ w.center=center ∧ w.C=held ∧
     (∀ v∈V,
@@ -614,6 +625,11 @@ theorem elect_curvature_with_registered_pulse_for (full : Bool) (observer : ℕ 
       subset_tsupport _ ((rooms.supported anchor _ whole).2.1.trans_ne one_ne_zero)
     have priceBoth := priceAt i (inv.symm point) ⟨point,atCut,rfl⟩ e pulse₁ names
       (seeds.basis anchor (inv.symm point))
+    have spare : ∀ l, frame.kind (names.symm (.inr (.inr l))) = .spare :=
+      measured_polar_weak_kind «D» raw z m ρ θ ds χ ε held weight weak fields u height s h₇
+        pl.smooth hh pl.immersive pl.door rooms names seeds width amplitude₀ p pulse₀ doors anchor
+        ((atlas.chart i).symm:Model→M) w.point
+    refine registered_retain_spare full spare ?_
     refine ⟨priceBoth.1,priceBoth.2,rfl,rfl,rfl,rfl,acquired.1.2.2,acquired.2.1,native.1,?_⟩
     have price:=native.2
     rw [frozen.1,frozen.2] at price
