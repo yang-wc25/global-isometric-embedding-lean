@@ -160,13 +160,15 @@ theorem fresh_grid_site
     exact (fresh_grid_on_law F smooth ν key ckey).2 k y
   have dilation : d^k • iteratedFDeriv ℝ k err x =
       (∑ i, Q.weight i • obs (Q.node i)) - ∫ θ,obs θ ∂ν := by
-    change d^k • iteratedFDeriv ℝ k ((fun u => ∑ i,Q.weight i • Z i (path u)) - (fun u => G (path u))) x = _
+    change d^k • iteratedFDeriv ℝ k ((fun u => ∑ i,Q.weight i • Z i (path u)) - (G ∘ path)) x = _
     rw [iteratedFDeriv_sub_apply (ssum.contDiffAt.of_le (by simp))
       ((sg.comp sp).contDiffAt.of_le (by simp)),
-      iteratedFDeriv_fun_sum_apply (fun i _ => ((sz i).const_smul (Q.weight i)).contDiffAt.of_le (by simp)),
+      iteratedFDeriv_fun_sum_apply (f:=fun (i : Fin N) u => Q.weight i • Z i (path u))
+        (fun i _ => ((sz i).const_smul (Q.weight i)).contDiffAt.of_le (by simp)),
       smul_sub,Finset.smul_sum]
     refine congrArg₂ (·-·) (Finset.sum_congr rfl fun i _ => ?_) ?_
-    · rw [iteratedFDeriv_const_smul_apply' ((sz i).contDiffAt.of_le (by simp)),smul_comm]
+    · change d^k • iteratedFDeriv ℝ k (Q.weight i • (fun u=>Z i (path u))) x = _
+      rw [iteratedFDeriv_const_smul_apply' ((sz i).contDiffAt.of_le (by simp)),smul_comm]
       exact congrArg (Q.weight i • ·) (frozenSiteTensor_physical (Z i) ⟨d,hd⟩ k t x)
     · exact (frozenSiteTensor_physical G ⟨d,hd⟩ k t x).trans avg
   have bill : ‖d^k • iteratedFDeriv ℝ k err x‖ ≤
@@ -258,8 +260,8 @@ def freshMixedGrid (a f : X₀ → ℝ) (E₀ : T₀ → ℝ) (h w r s : ℝ)
     ∫ z, freshCenterFlight E₀ w w (fun θ => r • angularVector coord θ)
       a f h z x ∂((volume : Measure X₀).prod ν)
 
-theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
-    {a f : X₀ → ℝ} (sa : ContDiff ℝ ∞ a) (sf : ContDiff ℝ ∞ f)
+theorem fresh_grid_masked_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
+    {a f : X₀ → ℝ} (smoothDensity : Continuous (fun t => a t^2 * f t))
     (support : tsupport a ⊆ closedBall o (t₀/8))
     {E E₀ : T₀ → ℝ} {w : Pos₀}
     (plateau : ∀ z : X₀ × V, z.1 ∈ closedBall o (3*(3*t₀/16)/4) → (w:ℝ)⁻¹ • z.2 ∈ P →
@@ -290,7 +292,7 @@ theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
     unfold H freshGridSheet
     simp only [he,unit,one_mul]
     by_cases yes : t ∈ tsupport a
-    · have live := closedBall_mono (show t₀/8 ≤ 3*(3*t₀/16)/4 by linarith only [small])
+    · have live := closedBall_subset_closedBall (show t₀/8 ≤ 3*(3*t₀/16)/4 by linarith only [small])
         (support yes)
       have marked : (w:ℝ)⁻¹ • key θ ∈ P := by
         unfold key
@@ -300,7 +302,7 @@ theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
     · simp [image_eq_zero_of_notMem_tsupport yes]
   have integralHit : (d^n)⁻¹ • (∫ z : X₀,G (z,siteOffset d x z)) =
       ∫ z, freshCenterFlight E₀ w w point a f h z x ∂((volume : Measure X₀).prod ν) := by
-    have ok := fresh_center_flight_integrable small w.property pt mark ν sa sf support plateau
+    have ok := fresh_center_masked_integrable (a:=a) (f:=f) small w.property pt mark ν smoothDensity support plateau
       (b:=(w:ℝ)) an cp regular cost
     rw [←shiftedBanachSource_original_volume G hd x,integral_prod _ ok]
     apply integral_congr_ae
@@ -327,6 +329,32 @@ theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
   rw [sub_add_sub_cancel]
   rfl
 
+
+theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
+    {a f : X₀ → ℝ} (sa : ContDiff ℝ ∞ a) (sf : ContDiff ℝ ∞ f)
+    (support : tsupport a ⊆ closedBall o (t₀/8))
+    {E E₀ : T₀ → ℝ} {w : Pos₀}
+    (plateau : ∀ z : X₀ × V, z.1 ∈ closedBall o (3*(3*t₀/16)/4) → (w:ℝ)⁻¹ • z.2 ∈ P →
+      ∀ (h:ℝ) (x Y:X₀), E =ᶠ[𝓝 (((h,z),x),Y)] E₀)
+    (r s h c A : ℝ) (hp : 0 < h) (an : 0 ≤ A) (cp : 0 < c)
+    (S : Finset Idx) (count : S → ℕ)
+    (Q : ∀ u, PositiveMomentRule ν (polynomialMoments (polynomialMomentExponent p) coord) (count u))
+    (hc : Continuous coord) (mark : ∀ θ, r • angularVector coord θ ∈ P)
+    (x : X₀) (χ : X₀ → ℝ) (unit : χ x = 1)
+    (regular : ∀ b Y,ContDiffAt ℝ ∞ E (((h,b),x),Y))
+    (cost : ∀ b Y, ‖E (((h,b),x),Y)‖ ≤ A*Real.exp (-c*‖Y‖^2)) :
+    let d := (w:ℝ)*h
+    let H := freshGridSheet E (fun t => a t^2*f t) χ h d
+    let key := fun θ => (w:ℝ) • (r • angularVector coord θ)
+    let G := fun q => ∫ θ, H (key θ,q) ∂ν
+    let pos := fun u : S => physicalLatticeSite s u.val
+    let err := fun u t =>
+      (∑ i, (Q u).weight i • H (key ((Q u).node i),(pos u,siteOffset d t (pos u)))) -
+        G (pos u,siteOffset d t (pos u))
+    freshMixedGrid a f E₀ h w r s S count Q x =
+      (s/d)^n • (∑ u ∈ S.attach,err u x) + physicalLatticeError S s d G x := by
+  exact fresh_grid_masked_unclip (a:=a) (f:=f) small ((sa.continuous.pow 2).mul sf.continuous)
+    support plateau r s h c A hp an cp S count Q hc mark x χ unit regular cost
 
 /-- Simultaneous spatial and angular estimate, with the full loss of
 each observing derivative retained. The only prices are the mask times
@@ -452,6 +480,7 @@ theorem fresh_grid_exponents {n stage : ℕ} (par : PhysicalFeedbackParameters n
 #print axioms fresh_grid_exponents
 #print axioms fresh_grid_angular
 #print axioms fresh_grid_angles
+#print axioms fresh_grid_masked_unclip
 #print axioms fresh_grid_unclip
 #print axioms fresh_grid_joint
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
