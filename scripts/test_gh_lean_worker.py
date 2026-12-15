@@ -54,7 +54,7 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(req["axioms"], ["CriticalEmbedding.finalProof"])
         worker.event_request(self.event, req, "issues")
         for key, value in [("sender", dict(id=42)), ("action", "opened"),
-                           ("issue", dict(number=592, body=self.command)),
+                           ("issue", dict(number=778, body=self.command)),
                            ("changes", {}), ("changes", {"body": {"from": self.command}}),
                            ("issue", dict(number=217, body=self.command + "\n" + self.command))]:
             self.assertIsNone(worker.final_request(dict(self.event, **{key: value})))
