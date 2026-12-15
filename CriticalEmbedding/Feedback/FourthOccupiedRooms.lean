@@ -343,7 +343,7 @@ theorem measured_from_same_rooms
         unfold g₀
         positivity
       have base : ContDiffOn ℝ ∞ (chartTensorField (L.chart a) seed.val) O := by
-        simpa only [smul_smul,mul_inv_cancel₀ gp.ne',one_smul] using before.smooth.const_smul g₀
+        simpa only [Pi.smul_apply,smul_smul,mul_inv_cancel₀ gp.ne',one_smul] using before.smooth.const_smul g₀
       refine ⟨O,op,hit,?_⟩
       rw [one_smul]
       apply contDiffOn_clm_apply.mpr
