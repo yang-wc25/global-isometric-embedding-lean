@@ -185,7 +185,7 @@ private theorem transfer_guard_one {m : ℕ} {w ell : Pos} (small : (w:ℝ) ≤ 
     (prepaid : gain*(plain^2-clipped^2) ≤ (ell:ℝ)^m*factor)
     (priced : ForcingJet m ell O {x} G fee) :
     ForcingJet m w O {x} (fun y => gain * (mass*plain^2*G y - mass*clipped^2*G y))
-      (|mass|*factor*fee) := by
+      (|mass| * factor*fee) := by
   let coeff := mass * (gain*(plain^2-clipped^2))
   let f := fun y => gain * (mass*plain^2*G y - mass*clipped^2*G y)
   have sub := singleton_subset_iff.mpr hx
@@ -252,7 +252,7 @@ theorem actual_zero_price (sub : c.domain ⊆ N.domain)
   intro G str
   obtain ⟨rate,hr,C,hC,valid⟩ := actual_velocity_price W sub balance source imm χ supp reg
     K ck ki avoid U cu inside m
-  refine ⟨2*rate,by positivity,2^m*C^2,by positivity,?_⟩
+  refine ⟨2*rate,by positivity,2^m*(C)^2,by positivity,?_⟩
   intro q hq d w ell amb a₁ a₂ fs E₁ small tick x hx
   let p := T.sample q (W.inside (ki hq))
   let vs := T.history basis probe cols s q (W.inside (ki hq))
@@ -398,7 +398,7 @@ theorem actual_grid_release (sub : c.domain ⊆ N.domain)
     exact ⟨bound,mul_nonneg gp nonneg,win⟩
   have summed (t : I) : (∑ i, |old t i|) ≤ jac*(a^(-loss)*(S₀*budget^2)) := by
     calc
-      _ ≤ ∑ i, |total t i|*budget^2 := Finset.sum_le_sum (fun i _ => by
+      _ ≤ ∑ i, |total t i| * budget^2 := Finset.sum_le_sum (fun i _ => by
         rw [(ids t i).1,abs_mul,abs_of_nonneg (sq_nonneg _)]
         exact mul_le_mul_of_nonneg_left (edge t).1 (abs_nonneg _))
       _ = (∑ i, |total t i|)*budget^2 := (Finset.sum_mul _ _ _).symm
