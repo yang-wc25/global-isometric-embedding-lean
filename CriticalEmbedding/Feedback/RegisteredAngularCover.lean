@@ -82,8 +82,8 @@ theorem registered_angular_column
     have route : Continuous (fun θ : body => (θ.val,z)) :=
       continuous_subtype_val.prodMk continuous_const
     have live : Continuous (fun θ : body => G.unitColumn (point (θ.val,z))) :=
-      continuous_iff_continuousAt.mpr fun θ =>
-        (jet.continuousOn.continuousAt (op.mem_nhds (through z hz θ))).comp route.continuousAt
+      continuousOn_univ.mp (jet.continuousOn.comp (route.continuousOn (s:=univ))
+        (fun θ _ => through z hz θ))
     have real : Continuous (fun θ : body => R.primaryIntegrand z (mark z θ)) := by
       simp_rw [sameColumn z hz]
       exact live
