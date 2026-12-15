@@ -6335,6 +6335,125 @@ theorem exists_prepaid_split_stage
   intro a ha base₀ mask D₀ T
   exact ⟨(rows a ha).1,(rows a ha).2 gains.2 A.output.weight T a rfl rfl rfl⟩
 
+/-- Only the nonconstant harmonics. In particular no coarse mean or
+normal mean solve is consumed; the two price guards are retained. -/
+theorem exists_prepaid_nonzero
+    (move : (cost.meanMovement i:ℝ) ≤ 3) (last : (cost.meanError i:ℝ) ≤ 3)
+    (harm : QuarticComponentData n «ι» G.count) (p : Fin G.count → QuarticModeField n M)
+    (single : ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      G.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (p a))
+    (one : quarticModeBill (live) i.succ grade₀ harm (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (cover : MixedPrimaryCover (live) U)
+    (ancestry : ((1 ≤ i.val → (live).uses V ((live).forcing U U U 0)) ∧
+      (2 ≤ i.val → (live).uses Z ((live).forcing U V U 1))) ∨ roomPaletteBound site phase wave G cover)
+    (many : cover.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*tauₛ)
+    {cap u : ℝ} (hu : u ≤ 1)
+    (paid : ∀ coeff gain : ℝ, coeff ≤ cap → 1/40 ≤ gain → coeff*site.amplitude^gain ≤ u)
+    (fits : (∑ a, ((earlyₛ a).1^2 + (earlyₛ a).2^2)) ≤ cap)
+    (width : site.exponent = blockExponent r+2*(parsₛ).β)
+    (fraction : {t : ℝ // 0 < t})
+    (small : site.amplitude ≤ pricedGridAmplitudeCap (κ:=κ) (q:=q) j β basis site.atlas windowsₛ
+      r m₀ rawRates cost fraction)
+    (overlap : ∀ x, (G.partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n) :
+    let keep := fun a : Fin G.count ↦ 2 ≤ (mixedGridLabel G.labels a).support.card
+    (∀ a, keep a → (ratesₛ i).words j β basis ({(baseWord a).blank with seed := 1} : MixedIntegerWord κ «ι» S F n q)
+      (site.chart (baseWord a).source) site.G site.slope site.amplitude orderₛ) →
+    (∀ a, keep a → (baseWord a).domain ∩ tsupport (maskAt a) ⊆ (baseWord a).outerBody) →
+    (∀ a, keep a → ∀ z ∈ (baseWord a).samples ∩ tsupport (maskAt a),
+      Nonempty (MixedCellPointTables (baseWord a) (live) U V Z i orderₛ (maskAt a) ((pricesₛ).mask i)
+        ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ z)) →
+    (∀ a, keep a → G.body (cell a) ⊆ (baseWord a).domain) →
+    (∀ a, keep a → (site.chart (baseWord a).source).symm '' (baseWord a).outerBody ⊆ site.window (baseWord a).source) →
+    (∀ a, keep a → (baseWord a).exponent = blockExponent r ∨ (baseWord a).exponent = blockExponent r+2*(parsₛ).β) →
+    (∀ a, keep a → site.amplitude^(parsₛ).detLoss ≤ ((pricesₛ).det i:ℝ)*(baseWord a).determinant) →
+    ∃ (data : QuarticComponentData n «ι» G.count) (modes : Fin G.count → QuarticModeField n M),
+      (∀ a, G.reads data a) ∧
+      (∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (modes a)) ∧
+      quarticModeBill (live) i.succ grade₀ data (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) ∧
+      quarticModeBill (live) i.succ grade₀ data (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) := by
+  classical
+  intro keep shape support points inside inWindow kind floor
+  let L := live
+  let charge := (foldedPhysicalSeedRate j orderₛ 1 ((pricesₛ).mask i) ((bookₛ).2 0) ((bookₛ).2 1)
+    ((bookₛ).2 2) i).positiveRate.value site.amplitude site.δ tauₛ i.val
+  let priced := fun (t : Cut) (l : κ →₀ ℤ) ↦ {geometry t l with seed := charge}
+  let base := mixedGridWord L G.labels G.origin priced
+  let tariff := ratesAtₛ i
+  have delta : site.δ = site.amplitude^(blockExponent r+2*(parsₛ).β) :=
+    congrArg (fun x : ℝ ↦ site.amplitude^x) width
+  have band (a : Fin G.count) (ha : keep a) :=
+    prepaid_nativeGrid_band parsₛ site.positive site.small ((pricesₛ).determinant i).property (floor a ha) (kind a ha)
+  have gains := (prepaidGridCap_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m₀ depthₛ ratesₛ pricesₛ).2.2 i site.amplitude site.positive
+    (small.trans (pricedGridAmplitudeCap_spec (κ:=κ) (q:=q)
+      j β basis site.atlas windowsₛ r m₀ rawRates cost fraction).2.2.2)
+  have geom (a : Fin G.count) (ha : keep a) :
+      (ratesₛ i).words j β basis ((base a).withFoldedSource j L U V Z i (maskAt a))
+        (site.chart (base a).source) site.G site.slope site.amplitude orderₛ := by
+    have off (y : X) (hy : y ∈ (baseWord a).domain) (miss : y ∉ (baseWord a).outerBody) : maskAt a y = 0 :=
+      (notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ miss (support a ha ⟨hy,h⟩))).eq_of_nhds
+    exact (baseWord a).prepaid_geometry_of_mask_samples j β basis L (ratesₛ i) U V Z i orderₛ (maskAt a)
+      ((pricesₛ).mask i) ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ (add_nonneg (parsₛ).beta_pos.le (parsₛ).eta_pos.le)
+      (shape a ha) off (band a ha).2.1 (fun z hz ↦ (points a ha z hz).some)
+  have seed (a : Fin G.count) (_ : keep a) :
+      (base a).seed ≤ (tariff.seed:ℝ)*site.amplitude^(-tariff.seedLoss)*site.δ^(-3*(i.val:ℝ)/2) := by
+    have receipt := ((baseWord a).prepaidMaterialCell_seed_value j L U V Z i orderₛ (maskAt a)
+      ((pricesₛ).mask i) ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ (prepaidGridBase r pricesₛ countₛ i)).le
+    change charge ≤ ((((bookₛ).1 i).stageRates (prepaidGridBase r pricesₛ countₛ i) tauₛ).seed:ℝ)*
+      site.amplitude^(-(((bookₛ).1 i).stageRates (prepaidGridBase r pricesₛ countₛ i) tauₛ).seedLoss)*site.δ^(-3*(i.val:ℝ)/2)
+    rw [prepaidGridBook_stage (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m₀ depthₛ ratesₛ pricesₛ countₛ i]
+    exact receipt
+  have cuts (x) : ((G.partition.fintsupport x).card:ℝ) ≤ (tariff.cut:ℝ)*site.amplitude^(-tariff.cutLoss) := by
+    change _ ≤ (countₛ:ℝ)*site.amplitude^(-(0:ℝ))
+    rw [neg_zero,Real.rpow_zero,mul_one]
+    have h : ((G.partition.fintsupport x).card:ℝ) ≤ (Fintype.card «ι»:ℝ)*2^n := by exact_mod_cast (overlap x)
+    simpa only [nativeGridCountRate,NNReal.coe_mul,NNReal.coe_natCast,NNReal.coe_pow,NNReal.coe_ofNat] using h
+  have price := mixed_bill_of_installed_schedule (q:=q) (i:=i) j β basis site phase wave r m₀ rawRates cost
+    cover move last many loss hu paid fits
+  -- The two metadata fields are copied from the given harmonic table.
+  -- No mean estimate occurs in either of the filtered bills below.
+  obtain ⟨entries,bill⟩ := buy_with_native_rows (q:=q) j β basis site phase wave G priced (ratesₛ i)
+      tariff grade₀ depthₛ cover ancestry harm.meanValue harm.meanError price (nativeGridFeedbackDepth_spec n r).2
+      gains.1 cuts geom inside inWindow (fun a ha ↦ ⟨delta.trans_le (band a ha).1,(band a ha).2.1,
+        (band a ha).2.2.1,by change site.δ^(1/2:ℝ) ≤ _; rw [delta]; exact (band a ha).2.2.2.1,(band a ha).2.2.2.2⟩) seed
+  let W := fun a ↦ (base a).withFoldedSource j L U V Z i (maskAt a)
+  let fees₀ := mixedUnitFees (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis (ratesₛ i) grade₀ depthₛ
+  let mixed := mixedComponentData W j L.chart depthₛ grade₀ site.slope site.amplitude fees₀.1 fees₀.2
+    (site.transition grade₀) site.δ harm.meanValue harm.meanError
+  let data : QuarticComponentData n «ι» G.count := {
+    wavelength := fun a ↦ if keep a then mixed.wavelength a else harm.wavelength a
+    carrier := fun b a ↦ if keep a then mixed.carrier b a else harm.carrier b a
+    principal := fun b a ↦ if keep a then mixed.principal b a else harm.principal b a
+    meanValue := harm.meanValue
+    meanError := harm.meanError
+    packetValue := fun b z a ↦ if keep a then mixed.packetValue b z a else harm.packetValue b z a
+    packetError := fun b z k a ↦ if keep a then mixed.packetError b z k a else harm.packetError b z k a }
+  let modes := fun a : Fin G.count ↦ if h : keep a then (entries a h).2.choose else p a
+  have small {a : Fin G.count} (h : ¬keep a) : (mixedGridLabel G.labels a).support.card ≤ 1 := by
+    change ¬ 2 ≤ (mixedGridLabel G.labels a).support.card at h
+    omega
+  have large {a : Fin G.count} (h : (mixedGridLabel G.labels a).support.card ≤ 1) : ¬keep a :=
+    Nat.not_le.mpr (Nat.lt_succ_of_le h)
+  have read (a : Fin G.count) : G.reads data a := by
+    by_cases h : keep a
+    · simpa only [reads,data,if_pos h] using (show G.reads mixed a from (entries a h).1)
+    · simpa only [reads,data,if_neg h] using (single a (small h)).1
+  have ready (a : Fin G.count) :
+      data.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (modes a) := by
+    by_cases h : keep a
+    · have bought : mixed.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a
+          (entries a h).2.choose := (entries a h).2.choose_spec.1
+      simpa only [QuarticComponentData.ModeReady,data,modes,if_pos h,dif_pos h] using bought
+    · simpa only [QuarticComponentData.ModeReady,data,modes,if_neg h,dif_neg h] using (single a (small h)).2
+  have p₁ : quarticModeBill (live) i.succ grade₀ data (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) :=
+    transfer_bill one (fun _ _ _ h ↦ if_neg (large h)) (fun _ _ _ _ h ↦ if_neg (large h))
+  have p₂ : quarticModeBill (live) i.succ grade₀ data keep :=
+    transfer_bill bill (fun _ _ _ h ↦ if_pos h) (fun _ _ _ _ h ↦ if_pos h)
+  exact ⟨data,modes,read,ready,p₁,p₂⟩
+
+#print axioms exists_prepaid_nonzero
+
 #print axioms mixed_bill_of_installed_schedule
 #print axioms exists_prepaid_split_stage
 #print axioms roomPaletteBound_of_supports
