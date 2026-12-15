@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49545431668",
+  "timestamp_utc": "2026-12-15T13:05:30Z",
+  "commit_sha": "85eec1e71247dcf2d2d19cd7ae5140b46e8427b9",
+  "worker_session": "gh-actions-49545431668",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.forcingSeedRate_pays_mono",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.observedVelocityWindow_mono_rate",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.pricedGridParameters_eq_of_bookTotalLossNN_eq",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.twoTier_same_sampling_eq",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.twoTier_padded_preserves_early_stages",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.twoTier_tightAmplitude_reserves",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.twoTier_slot1_and_slot2_dominance",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.twoTier_zeroMean_stage1_unpadded_velocity",
+    "CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget.exists_twoTier_unified_cap"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2TwoTierUnifiedBudget.lean": {
+      "bytes": 72487,
+      "git_blob_sha": "b61a5cadde7b5c7ae117c2dd8220c61e3249831f"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 166.65,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget",
+      "exit_code": 0,
+      "duration_sec": 154.02,
+      "output_bytes": 2220262
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.91,
+      "output_bytes": 35226
+    }
+  ]
+}
