@@ -415,7 +415,8 @@ end RoomChartRestriction
 
 section PaidRoomsToPrepaidLeaf
 
-variable {n : ℕ} {M idx : Type*} [Fintype idx] [DecidableEq idx]
+universe uIdx
+variable {n : ℕ} {M : Type*} {idx : Type uIdx} [Fintype idx] [DecidableEq idx]
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -441,9 +442,8 @@ structure PaidMaterialRoomCover {stage : ℕ} {S : Type}
     (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) [∀ k, (μ₀ k).IsAddHaarMeasure]
     (K₀ : ∀ k, Set (NativeMarkSource 96 k))
     (kFrame count arityCap overlap order material angularOrder : ℕ)
-    (rowFee inverseFee templateCap visGap highSlow c freq right angular spatial₀ Rad : ℝ) where
-  Room : Type
-  finiteRoom : Fintype Room
+    (rowFee inverseFee templateCap visGap highSlow c freq right angular spatial₀ Rad : ℝ)
+    (Room : Type) [Fintype Room] where
   owner : Room → idx
   center : Room → X
   roomChart : ∀ i : Room, NormalMeanChart S kFrame site.reference (site.chart (owner i)) site.σ
@@ -546,11 +546,13 @@ private theorem nonempty_of_measureReal_pos {α : Type*} [MeasurableSpace α]
   simp [Measure.real] at h
 
 /-- Helper: casting `PositiveMomentRule` across an equality of measures preserves `.node`. -/
-private theorem positiveMomentRule_cast_node {Θ M : Type*} [MeasurableSpace Θ] {ν₁ ν₂ : Measure Θ}
-    {f : Θ → M} {L : ℕ} (h : ν₁ = ν₂) (r : PositiveMomentRule ν₁ f L) :
+private theorem positiveMomentRule_cast_node {Θ V : Type*} [MeasurableSpace Θ]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {ν₁ ν₂ : Measure Θ}
+    {f : Θ → V} {L : ℕ} (h : ν₁ = ν₂) (r : PositiveMomentRule ν₁ f L) :
     (h ▸ r).node = r.node := by
   subst h; rfl
 
+set_option maxHeartbeats 1200000 in
 /-- **Per-room assembly helper (Sub-obligations 1 + 2 + 3 on one room `i`)**:
 isolated with concrete parameters so Lean elaboration stays fast and modular. -/
 private theorem single_room_step_data
@@ -632,7 +634,7 @@ private theorem single_room_step_data
       ∃ geo : ∀ a, G.SelectedLabelGeometry a,
         ∀ a, ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).offset R₀ ∧
           ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).response R₀)
-    (hPrepared : PreparedLayout.{0, 0} (M := M) (S := S) μ₀ K₀ par depth count arityCap q mass
+    (hPrepared : PreparedLayout.{uIdx, 0} (M := M) (S := S) μ₀ K₀ par depth count arityCap q mass
       c hc (grade t) N₀ q stress initialT floor R₀ angular (max 1 spatial₀) Rad cutFeeJ total atom)
     (hLle : L_slots ≤ cap)
     (cells : Fin L_slots → Set (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)))
@@ -887,7 +889,11 @@ private theorem single_room_step_data
         ⟨p a, hp a (mem_univ a)⟩).1 y
       have hpos : 0 < c * ‖y‖ ^ 2 := mul_pos hc (sq_pos_of_pos (norm_pos_iff.mpr hy))
       change 0 < (rawShape (p, (0, x))).2.1 y y
-      simpa only [rawShape, hbuf1, one_smul, read, ContinuousLinearMap.proj_apply] using hpos.trans_le hdamp
+      have hrawEq : rawShape (p, (0, x)) =
+          (P.original a).angular.physicalShape (P.original a).offset x (P.samplingRadius • p a) := by
+        simp only [rawShape, hbuf1, one_smul]; rfl
+      rw [hrawEq]
+      exact hpos.trans_le hdamp
     have hRawGerm : ∀ θ ∈ Kθ, ∀ x ∈ large, ∀ d₁ : ℝ,
         raw =ᶠ[𝓝 (θ, (d₁, x))] fun w' ↦ nativeSheetEntry (G.menu a).size w'.2.1
           ((P.original a).angular.physicalShape (P.original a).offset w'.2.2 (P.samplingRadius • read a w'.1)) := by
@@ -959,8 +965,9 @@ private theorem single_room_step_data
           (P.original a).angular.physicalShape (P.original a).offset p.2.2 (P.samplingRadius • p.1 a) := by
       have hxC : w'.2.2 ∈ (unit a).compactCenters := interior_subset (hUnitThick a (subset_closure hw'.2))
       filter_upwards [hUnitGerm a w'.1 hw'.1 w'.2.2 hxC w'.2.1] with p hp
-      simp only [flightRawShape, hp, nativeSheetEntry, read, ContinuousLinearMap.proj_apply]
-    rw [hgerm.iteratedFDeriv_eq]
+      simp only [flightRawShape, hp, nativeSheetEntry, read]
+      rfl
+    rw [(hgerm.iteratedFDeriv ℝ j).eq_of_nhds]
     exact hJ0.2 j hj w' hw'
   have hRealize := realize_joint_room D₀ A_cov G hPol par hEnough hdepth h1 t stress hStress
     atlas win hSameAtlas hSameWin T (grade t) q q before order count cap L_slots u
@@ -1105,24 +1112,19 @@ private theorem single_room_step_data
       (by simp only [one_mul]; exact le_rfl) le_rfl
       (by
         intro z hzχ hcutz
-        dsimp only
         rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
         exact hPosχ z hzχ hcutz)
       (by
-        dsimp only
         rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
         exact hScales.2.2.2.2.2.2.1)
       (by
-        dsimp only
         rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
         exact hO_sub_win)
       (by
-        dsimp only
         rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
         exact hO_sub_seen)
       hRows128
       (by
-        dsimp only
         rw [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm]
         exact hGeoSrc)
       (fun a j l hzχ hcutz _ ↦ (hBroadAt a j l hzχ hcutz).2)
@@ -1146,7 +1148,6 @@ private theorem single_room_step_data
       (singleHistoryMark ((G.menu a).mark (node a j l) ((d : ℝ), physicalLatticeSite (step : ℝ) j.val))
         (by rw [hGmenuAt a]; rfl))
       (trace a j l) f g := by
-    dsimp only at hRet
     rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm] at hRet
   obtain ⟨hsbNN, hξle, hOsub, hSlow⟩ :=
     hSlowEnv (physicalLatticeSite (step : ℝ) j.val) _ (trace a j l) f g hB.1 hB.2.2.1 hRet'
@@ -1205,9 +1206,10 @@ theorem paid_rooms_step_data
               par.β par.beta_pos.le par.fine_width p phase tune
             let u : Pos := ⟨33 * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128,
               div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)⟩
-            ∀ (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+            ∀ {Room : Type} [Fintype Room]
+              (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
                 order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
-                angular spatial₀ Rad),
+                angular spatial₀ Rad Room),
             (∀ i, ball (cover.center i) (32 * (u : ℝ)) ⊆ (site.chart (cover.owner i)).target) ∧
             ∀ (t : Fin depth) (before : ℕ) (T : Tensor) (targetFee : ℝ),
               max (grade t + q + n + 1) (N₀ + 3) + q ≤ before →
@@ -1222,9 +1224,9 @@ theorem paid_rooms_step_data
                 Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
               let step : Pos := ⟨(d : ℝ) * h ^ par.β,
                 mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-              let mask := fun i : cover.Room ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ)
-              (∀ x, @Finset.sum cover.Room ℝ _ (@Finset.univ cover.Room cover.finiteRoom) (fun i ↦ mask i x) = 1) ∧
-              ∀ i : cover.Room,
+              let mask := fun i : Room ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ)
+              (∀ x, ∑ i : Room, mask i x = 1) ∧
+              ∀ i : Room,
                 ∃ A : PhysicalSampleRoom.{_, 0} n M, ∃ P_plan : NormalPlan.{_, _, 0} S site T (N₀ + 2) v d,
                   P_plan.owner = cover.owner i ∧ P_plan.mask = mask i ∧
                   P_plan.region = (site.chart (cover.owner i)).symm '' closedBall (cover.center i) (8 * (u : ℝ)) ∧
@@ -1296,7 +1298,7 @@ theorem paid_rooms_step_data
       (fun _ : Fin 1 ↦ (1 : ℝ)) initialProf L α B_vis rowFee inverseFee c (1 / 4) moments 1 hc
   let slowBase : Fin depth → ℝ := fun _ ↦
     historyOwnerPrice par J_vel needProf kFrame stress L α rowFee inverseFee freq right
-      (fun _ : Fin 1 ↦ (0 : ℝ)) (fun _ : Fin 1 ↦ (1 : ℝ))
+      (fun _ : Fin 1 ↦ (0 : ℝ)) (fun _ : Fin 1 ↦ (1 : ℝ)) initialProf
   let old : Fin depth → Pos := fun _ ↦ ⟨1, one_pos⟩
   obtain ⟨limEntry, hEntry, _⟩ :=
     hEntryWith atlas win (fun _ ↦ normalRegionCount n (Fintype.card idx) overlap) bill normal fee hfeePos old
@@ -1322,8 +1324,7 @@ theorem paid_rooms_step_data
   refine ⟨bill, atom, error, normal, ratio, slowBase, initialProf, old, limit,
     hatomNN, fun t ↦ (hRatioGood t).1, hinitProfNN, hEntryLim, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune Q order
-    hCorr hleQ hStd hEps hleLim hOrdVel site u cover
-  let _instRoom : Fintype cover.Room := cover.finiteRoom
+    hCorr hleQ hStd hEps hleLim hOrdVel site u Room _ cover
   have hleAssign : p.amplitude ≤ (limAssign : ℝ) :=
     hleLim.trans ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hleGeo : p.amplitude ≤ (limGeo : ℝ) :=
@@ -1464,7 +1465,7 @@ theorem paid_rooms_step_data
       ∃ geo : ∀ a, G.SelectedLabelGeometry a,
         ∀ a, ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).offset (R₀ t) ∧
           ForcingJet (max (grade t + q + n + 1) (N₀ + 3) + q) w D₀.domain D₀.domain (geo a).response (R₀ t) := by
-    intro G hLab
+    intro D₀ A G hLab
     obtain ⟨geo, hgeo, _⟩ := hAssignAt G hLab
     exact ⟨geo, hgeo⟩
   obtain ⟨L_slots, _, hLle, cells, hCellsSpec, hCells⟩ :=
@@ -1579,9 +1580,10 @@ theorem prepaidRoomStepLeaf_of_paid_rooms
               par.β par.beta_pos.le par.fine_width p phase tune
             let u : Pos := ⟨33 * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128,
               div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)⟩
-            PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
-              order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
-              angular spatial₀ Rad →
+            ∀ {Room : Type} [Fintype Room],
+              PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+                order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
+                angular spatial₀ Rad Room →
             ∀ (t : Fin depth) (before : ℕ) (T : Tensor) (targetFee : ℝ),
               max (grade t + q + n + 1) (N₀ + 3) + q ≤ before →
               N₀ + 3 ≤ order → 8 * (grade t + 1) + 1 + 1 ≤ order →
@@ -1602,12 +1604,12 @@ theorem prepaidRoomStepLeaf_of_paid_rooms
   refine ⟨bill, atom, error, normal, ratio, slowBase, credit, old, limit,
     hatomNN, hratioPos, hcreditNN, hEntry, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune Q order
-    hCorr hleQ hStd hEps hleLim hOrdVel site u cover t before T targetFee
+    hCorr hleQ hStd hEps hleLim hOrdVel site u Room _ cover t before T targetFee
     hSuff hHigh hOrd8 hft hPriced
   obtain ⟨hInside, hStep⟩ := hData centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune
     Q order hCorr hleQ hStd hEps hleLim hOrdVel cover
   obtain ⟨hSumMask, hRoomData⟩ := hStep t before T targetFee hSuff hHigh hOrd8 hft hPriced
-  exact ⟨⟨cover.Room, cover.finiteRoom, cover.owner, cover.center, u, rfl, hInside,
+  exact ⟨⟨Room, inferInstance, cover.owner, cover.center, u, rfl, hInside,
     fun i ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ), hSumMask, cover.bumpOverlap, hRoomData⟩⟩
 
 end PaidRoomsToPrepaidLeaf
@@ -1799,9 +1801,10 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
         let vFine : Pos := ⟨Real.sqrt (h ^ (blockExponent stage + 2 * par.β)),
           Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
         let chartBud := returnedVelocityAtlasBudget site.atlas site.window site.closed site.inside m depthₛ
-        ∀ (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+        ∀ {Room : Type} [Fintype Room]
+          (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
             order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
-            angular spatial₀ Rad),
+            angular spatial₀ Rad Room),
         MaterialPhaseCollar site.atlas site.window →
         ∀ (massB intensityB shapeB frequencyB : ℝ≥0),
           1 ≤ massB → 1 ≤ intensityB → 1 ≤ shapeB →
@@ -1811,7 +1814,7 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
             T 0 = site.demand ∧
             (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
             (∀ t : Fin depth,
-              ∃ address : Fin (family t).count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)),
+              ∃ address : Fin (family t).count → Room × (ℕ × ℕ × (Fin n → ℤ)),
                 Injective address ∧
                 ∀ pt, (family t).wavelength pt = (bandWidth par depth h t.succ.val) ^ 2 ∧
                   (address pt).2.1 < count ∧ (address pt).2.2.1 < cap_st) ∧
@@ -1866,11 +1869,10 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
     (min_le_left _ _).trans hCap1, (min_le_left _ _).trans hCap2, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
     hCorr hleQ hStd hEps hleLim hStart hOrdVel hExitCap site h u r scales vFine chartBud
-    cover collar massB intensityB shapeB frequencyB hM hI hS price
+    Room _ cover collar massB intensityB shapeB frequencyB hM hI hS price
   have hleMean : p.amplitude ≤ (limMean : ℝ) := hleLim.trans (min_le_left _ _)
   have hleLeaf : p.amplitude ≤ (limLeaf : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hleDraw : p.amplitude ≤ (limDraw : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_right _ _))
-  let _instRoom : Fintype cover.Room := cover.finiteRoom
   obtain ⟨hInside32, hStepData⟩ :=
     hDataOf centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
       hCorr hleQ hStd hEps hleLeaf hOrdVel cover
@@ -1879,7 +1881,7 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let step : Pos := ⟨(d : ℝ) * h ^ par.β,
       mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-    ∃ address : Fin layer.count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
+    ∃ address : Fin layer.count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
       ∀ pt, let a := address pt
       layer.wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap_st ∧
       ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
@@ -1911,7 +1913,7 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
           credit credit L α le_rfl (SlowPairDrawKeep par site t J_vel freq (slowBase t) cover.owner cover.center)
           hQ hRoomData)
   obtain ⟨φ, tune, hUmean, hUleft, coverU, hUprim, hUrate, hUloss, hUvel⟩ :=
-    hDraw site hleDraw collar (Fintype.equivFin cover.Room).symm cover.owner cover.center
+    hDraw site hleDraw collar (Fintype.equivFin Room).symm cover.owner cover.center
       (fun i ↦ (closedBall_subset_ball (by linarith only [u.property])).trans (hInside32 i))
       cover.bumpOverlap (fun i ↦ closedBall (cover.center i) (16 * (u : ℝ)))
       (fun i ↦ isCompact_closedBall _ _) (fun _ ↦ count) (fun _ ↦ cap_st)
@@ -1989,17 +1991,17 @@ private theorem placedNormalMean_value_le_occupied_here
       exact (L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside J).1
     have sumOne : (1 : ℝ≥0) ≤ ∑ p ∈ Finset.range (J + 1), (p.factorial : ℝ≥0) * T ^ p := by
       have h := Finset.single_le_sum (s := Finset.range (J + 1))
-        (f := fun p : ℕ ↦ (p.factorial : ℝ≥0) * T ^ p) (fun _ _ ↦ zero_le _)
+        (f := fun p : ℕ ↦ (p.factorial : ℝ≥0) * T ^ p) (fun _ _ ↦ zero_le)
         (Finset.mem_range.mpr (Nat.zero_lt_succ J))
       simpa only [Nat.factorial_zero, Nat.cast_one, pow_zero, one_mul] using h
     have twoOne : (1 : ℝ≥0) ≤ 2 ^ J := by
-      simpa only [one_pow] using pow_le_pow_left₀ (zero_le _) (show (1 : ℝ≥0) ≤ 2 by norm_num) J
+      simpa only [one_pow] using pow_le_pow_left₀ zero_le (show (1 : ℝ≥0) ≤ 2 by norm_num) J
     have powOne : (1 : ℝ≥0) ≤ T ^ (J + 1) := by
-      simpa only [one_pow] using pow_le_pow_left₀ (zero_le _) transOne (J + 1)
+      simpa only [one_pow] using pow_le_pow_left₀ zero_le transOne (J + 1)
     have chartOne : (1 : ℝ≥0) ≤ normalMeanChartPrice L J := by
       change 1 ≤ (2 : ℝ≥0) ^ J * (∑ p ∈ Finset.range (J + 1), (p.factorial : ℝ≥0) * T ^ p) * T ^ (J + 1)
       simpa only [one_mul] using
-        mul_le_mul (mul_le_mul twoOne sumOne (zero_le _) (zero_le _)) powOne (zero_le _) (zero_le _)
+        mul_le_mul (mul_le_mul twoOne sumOne zero_le zero_le) powOne zero_le zero_le
     have chartOneReal : (1 : ℝ) ≤ (normalMeanChartPrice L J : ℝ) := by exact_mod_cast chartOne
     rw [same]
     exact atZero.trans ((one_mul (cost.positionPrice D_ch)).symm.le.trans
@@ -2424,9 +2426,10 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
           ∀ (X₀ Y₀ Z₀ : Weight),
             HasOnlyLeftLabels X₀ → HasOnlyLeftLabels Y₀ →
             Priced site (renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight) (grade₂ 0) v 1 →
-            ∀ (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+            ∀ {Room : Type} [Fintype Room]
+              (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
                 order material₂ angularOrder₂ rowFee inverseFee templateCap visGap highSlow c freq right
-                angular spatial₀ Rad),
+                angular spatial₀ Rad Room),
             MaterialPhaseCollar site.atlas site.window →
             ∀ (massB intensityB shapeB frequencyB : ℝ≥0),
               1 ≤ massB → 1 ≤ intensityB → 1 ≤ shapeB →
@@ -2436,7 +2439,7 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
                 T 0 = renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight ∧
                 (∀ i : Fin depth₂, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
                 (∀ t : Fin depth₂,
-                  ∃ address : Fin (family t).count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)),
+                  ∃ address : Fin (family t).count → Room × (ℕ × ℕ × (Fin n → ℤ)),
                     Injective address ∧
                     ∀ pt, (family t).wavelength pt = (bandWidth par depth₂ h t.succ.val) ^ 2 ∧
                       (address pt).2.1 < count ∧ (address pt).2.2.1 < cap₂) ∧
@@ -2494,7 +2497,7 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
   refine ⟨q₂, cap₂, need₂, material₂, angularOrder₂, limit, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
     hCorr hleQ hStd hEps hleLim hStart hOrdVel site h τ u v meshFine A_tight
-    r s chartBud phase wave live X₀ Y₀ Z₀ hXleft hYleft hpriced_init cover collar
+    r s chartBud phase wave live X₀ Y₀ Z₀ hXleft hYleft hpriced_init Room _ cover collar
     massB intensityB shapeB frequencyB hM hI hS priceP
   have hleLeaf₂ : p.amplitude ≤ (limLeaf₂ : ℝ) := hleLim.trans ((min_le_left _ _).trans (min_le_left _ _))
   have hleRef₂ : p.amplitude ≤ (limRef₂ : ℝ) := hleLim.trans ((min_le_left _ _).trans (min_le_right _ _))
@@ -2505,7 +2508,6 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
   let d₂ := fun i : Fin (depth₂ + 1) ↦ (⟨bandWidth par depth₂ h i.val,
     Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
   have hhead₂ : d₂ 0 = v := Subtype.ext (band_endpoints (h := h) par hdepth₂).1
-  let _instRoom : Fintype cover.Room := cover.finiteRoom
   obtain ⟨hInside32, hStepData₂⟩ :=
     hDataOf₂ centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
       hCorr hleQ hStd hEps hleLeaf₂ hOrdVel cover
@@ -2513,7 +2515,7 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
     Nonempty (LocalNormals S site layer (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)) ∧
     let d := d₂ t.succ
     let step : Pos := ⟨(d : ℝ) * h ^ par.β, mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-    ∃ address : Fin layer.count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
+    ∃ address : Fin layer.count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
       ∀ pt, let a := address pt
       layer.wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap₂ ∧
       ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
@@ -2553,7 +2555,7 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
     dsimp only [grade₂] at hTerm₂
     rwa [hLast₂] at hTerm₂
   obtain ⟨φ_R, tune_R, _, _, cover₀, _, hrate₀, hloss₀, hvel₀⟩ :=
-    hDraw₂ site hleDraw₂ collar (Fintype.equivFin cover.Room).symm cover.owner cover.center
+    hDraw₂ site hleDraw₂ collar (Fintype.equivFin Room).symm cover.owner cover.center
       (fun i ↦ (closedBall_subset_ball (by linarith only [u.property])).trans (hInside32 i))
       cover.bumpOverlap (fun i ↦ closedBall (cover.center i) (16 * (u : ℝ)))
       (fun i ↦ isCompact_closedBall _ _) (fun _ ↦ count) (fun _ ↦ cap₂)
