@@ -236,5 +236,84 @@ theorem native_sampled_haar_room
       (menu.selected (menu.index j).val).mp (menu.index j).property
     exact ⟨v,hv,live,member,seen,read _ _ seen⟩
 
+/-- Fix a damping floor, a Gaussian bound and all derivative tariffs on
+the original bank. Both packet parameters and their mixed jets are
+transported along the supplied radial reading, for any angular scale. -/
+theorem native_sampled_haar_prices (cash : bank.PrepaidGaussianBounds 3) :
+    ∃ floor > (0:ℝ), ∃ freq > (0:ℝ), ∃ fee : ℕ → ℝ → ℝ → ℝ → ℝ≥0,
+    ∀ (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+      (stamp : HeldChartMark Model (n/20)) (kernel : Set (Old x))
+      (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+      {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+      (N : NormalMeanChart Vg (criticalDim n-n) F e σ) (y : Model),
+    let tensor := registeredMaterialTensor n
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let laws := fun (_ : core) k ↦ (volume : Measure (NativeMarkSource 96 k))
+    let bodies := fun (_ : core) k ↦ nativeSamplingUnitBall k
+    ∀ (P : MaterialHaarRoom laws bodies N y) (angular : ℝ)
+      (menu : bank.HaarMenu hx stamp kernel frames P angular)
+      (nominal : (Vg →L[ℝ] Output) × (Model →L[ℝ] Vg →L[ℝ] Output)),
+    menu.CommonPair bank hx stamp kernel frames nominal →
+    N.metric = (fun _ => registeredStressCoordinateMetric n) →
+    (∀ z ∈ P.window, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < δ₀) →
+    (∀ z ∈ P.window, ‖N.frame z‖ ≤ 3) →
+    ∀ {N' : NormalMeanChart Vg (criticalDim n-n) F e σ} {y' : Model}
+      (Q : MaterialHaarRoom (nativeRadialLaws laws) (nativeRadialBodies bodies) N' y')
+      (perm : Fin P.count ≃ Fin Q.count),
+    P.RadialGaussianReadings Q perm → Q.window = P.window → Q.samplingRadius = angular →
+      Q.PolynomialGaussianBounds angular floor freq ∧
+      ∀ (J : ℕ) (w : Pos), (w:ℝ) ≤ 1 → ∀ Z ⊆ Q.window,
+      ∀ R R₁ S : ℝ, WeightedJetBound J w Z N.row R →
+        WeightedJetBound J w Z (fderiv ℝ N.row) R₁ →
+        WeightedJetBound J w Z N.frame S →
+        Q.JointCoefficientPrice J w Z (fee J R R₁ S) := by
+  obtain ⟨_,_,_,_,_,_,floor,hfloor,value,hvalue,gauss,orders⟩ := cash
+  choose prices posPrice paid using orders
+  have hr := positive.trans_le tiny
+  let base := fun (J : ℕ) (R R₁ S : ℝ) =>
+    (J.factorial:ℝ)*prices J*(1+((J:ℝ)+1)*
+      max (shellRadius*max 1 1) (max (max bank.stemBudget (max R R₁)) S))^J
+  have nonneg (J : ℕ) (R R₁ S : ℝ) :
+      0 ≤ radialMaterialJointFee n J shellRadius value (base J R R₁ S) := by
+    have hi : 0 ≤ max (1+shellRadius) (base J R R₁ S) :=
+      (add_nonneg zero_le_one hr.le).trans (le_max_left _ _)
+    exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _)
+      (radial_gaussian_joint_price_before_rooms n J shellRadius value).choose_spec.1.le)
+      (pow_nonneg (add_nonneg zero_le_one
+        (mul_nonneg (add_nonneg (Nat.cast_nonneg _) zero_le_one) hi)) J)
+  let fee := fun J R R₁ S =>
+    (⟨radialMaterialJointFee n J shellRadius value (base J R R₁ S), nonneg J R R₁ S⟩ : ℝ≥0)
+  have costPos : 0 < radialMaterialValueFee n shellRadius value := by
+    unfold radialMaterialValueFee
+    positivity
+  refine ⟨floor,hfloor,_,costPos,fee,?_⟩
+  intro i x hx stamp kernel frames F e σ N y tensor core laws bodies P angular menu nominal
+    common metric close bounded N' y' Q perm same window sample
+  have cap := menu.radius.le.trans menu.scale_le
+  have ordinary : P.PolynomialGaussianBounds P.samplingRadius floor value := by
+    intro z hz j a ha point val
+    exact menu.sheet_gaussian_bounds bank hx stamp kernel frames nominal common
+      3 floor value gauss z (congrFun metric z) (close z hz).le (bounded z hz)
+      j a ⟨ha.1,ha.2.trans cap⟩ point val
+  refine ⟨?_,?_⟩
+  · simpa only [menu.radius,radialMaterialValueFee] using
+      same.polynomial_bounds window P.radius_pos cap hfloor.le ordinary
+  intro J w small Z inside R R₁ S row derivative basis
+  have sub : Z ⊆ P.window := by rwa [← window]
+  have joint : P.JointCoefficientPrice J w Z (base J R R₁ S) := by
+    refine menu.common_coefficient_price bank hx stamp kernel frames nominal common
+      (registeredStressCoordinateMetric_positive n) metric (sub.trans P.inDomain)
+      (fun z hz => close z (sub hz)) 3 (fun z hz => bounded z (sub hz)) w small
+      J R R₁ S (prices J) (posPrice J).le (paid J) row derivative basis 1 zero_le_one ?_
+    intro l a point hp
+    change point ∈ nativeSamplingUnitBall _ at hp
+    simpa only [nativeSamplingUnitBall,Metric.mem_closedBall,dist_zero_right] using hp
+  exact same.joint_price (sample.trans menu.radius.symm) J w small Z sub shellRadius floor value
+    (base J R R₁ S) _ cap ordinary joint
+    (radial_gaussian_joint_price_before_rooms n J shellRadius value).choose_spec.1
+    (radial_gaussian_joint_price_before_rooms n J shellRadius value).choose_spec.2
+
 end Reports
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
