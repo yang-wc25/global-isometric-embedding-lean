@@ -393,9 +393,9 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
       (physicalGramCoefficients kb ka (L.chart o) y u v).2)) m = 0
   simp [h1.1, h1.2, h2.1, h2.2]
 
+omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 /-- Every selected word of the disjoint-register cross forcing has at least two supporting
 letters, including at least one left-register letter and at least one right-register letter. -/
-omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 theorem twoScaleCross_selected_labels
     (L : Site) (U P : Weight)
     (coverU : MixedPrimaryCover L U) (coverP : MixedPrimaryCover L P)
@@ -425,8 +425,8 @@ theorem twoScaleCross_selected_labels
   · by_contra hnoR
     exact hkill (Or.inr (Or.inr fun j' => not_not.mp fun hj => hnoR ⟨j', hj⟩))
 
-/-- Exact zero formal mean of the two-scale cross forcing `L.forcing U P U 1`. -/
 omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
+/-- Exact zero formal mean of the two-scale cross forcing `L.forcing U P U 1`. -/
 theorem twoScaleCross_formalMean_zero
     (L : Site) (U P : Weight)
     (coverU : MixedPrimaryCover L U) (coverP : MixedPrimaryCover L P)
@@ -517,6 +517,7 @@ def twoScaleCross_zero_mean_data
     · intro t
       exact Fin.elim0 t
 
+omit [CompactSpace M] in
 @[simp] theorem twoScaleCross_zero_mean_data_count
     (site : Site) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
@@ -652,6 +653,7 @@ local notation "parₛ" =>
 local notation "fineₛ" => (blockExponent r + 2 * (parₛ).β)
 local notation "tauₛ" => ((parₛ).β + (parₛ).η)
 
+set_option linter.constructorNameAsVariable false in
 private lemma twoScaleCross_blanks_of_carrier
     (raw1 : MixedInverseRates) (kernel : MaterialGridKernelCosts)
     (stable : MaterialGridKernelCosts.rates basis raw1 = raw1)
@@ -726,6 +728,7 @@ private lemma twoScaleCross_blanks_of_carrier
     rw [stable] at h1
     exact h1
 
+set_option linter.constructorNameAsVariable false in
 /-- **Same-state producer for the two-scale cross response `R` solving `-2 G(dX, dP)`.**
 Given `X` on `Sum.inl` and `P` on `Sum.inr` (both zero-mean with primary covers and room
 palette bounds fitting `cost.primaryCount`), velocity windows `velocity X 0` and
