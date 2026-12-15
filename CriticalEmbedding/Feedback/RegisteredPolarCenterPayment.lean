@@ -73,6 +73,11 @@ theorem registered_full_rank_price
     exact value.trans (le_add_of_nonneg_right zero_le_one)
   · exact fun k hk => (budget () k hk B member).trans (le_add_of_nonneg_right zero_le_one)
 
+private theorem registered_near_norm {X : Type*} [NormedAddCommGroup X]
+    {x y : X} {δ A : ℝ} (h : dist x y ≤ δ) (cap : ‖y‖ ≤ A) : ‖x‖ ≤ δ+A := by
+  simpa only [dist_zero_right] using (dist_triangle x y 0).trans
+    (add_le_add h (show dist y 0 ≤ A by simpa only [dist_zero_right] using cap))
+
 /-- On a funded last-pulse frame the two inequalities that pay for the
 actual affine calibration use the same nominal pair and the same old row.
 The floor is obtained from the unspent half of the original rank reserve;
@@ -152,10 +157,8 @@ theorem registered_polar_center_payment {n k : ℕ}
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       ((mul_le_mul_of_nonneg_right H.starProjection_norm_le (norm_nonneg _)).trans
         (by rw [one_mul]; exact unit))
-  · simpa only [dist_zero_right] using (dist_triangle (N.row y) old 0).trans
-      (add_le_add value (show dist old 0 ≤ A by simpa only [dist_zero_right] using cap₀))
-  · simpa only [dist_zero_right] using (dist_triangle (fderiv ℝ N.row y) fast 0).trans
-      (add_le_add derivative (show dist fast 0 ≤ A by simpa only [dist_zero_right] using cap₁))
+  · exact registered_near_norm value cap₀
+  · exact registered_near_norm derivative cap₁
 
 #print axioms registered_full_rank_price
 #print axioms registered_polar_center_payment
