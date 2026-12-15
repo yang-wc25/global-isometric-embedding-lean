@@ -324,7 +324,7 @@ theorem registeredSlotRepresentatives_congr_carrier
     dsimp only [registeredSlotVector]
     rw [hhom, hev.eq_of_nhds, heq hx]
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq idx] in
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
 /-- **Forced Normal Edge-0 `SlowPair` (General Unscaled Form)**:
 For the zero-covector forced normal fields `(w₀, z₀)` split off edge `0` by
 `ActualTerminalFirstSplit.registered_terminal_first_split`, produces an explicit `SlowPair`
@@ -427,7 +427,7 @@ theorem forced_normal_zero_covector_slowPair
     rw [hrow, metric, homogeneousStress_zero, smul_zero, map_zero, zero_add]
     exact hlin (carrier x).im (carrier x).re (R x) (I x)
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq idx] in
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
 /-- **Forced Normal Edge-0 `SlowPair` (Scaled Form)**:
 When `R, I` already carry `(u : ℝ)^2 * S_row`, `(u : ℝ)^2` cancels cleanly with zero `u`-loss! -/
 theorem forced_normal_zero_covector_slowPair_scaled
