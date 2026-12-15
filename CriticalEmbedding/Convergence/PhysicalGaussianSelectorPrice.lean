@@ -61,28 +61,6 @@ private abbrev PackedGaussian (n : ℕ) :=
   (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)) ×
   CriticalEmbedding.E (criticalDim n) × CriticalEmbedding.E (criticalDim n)
 
-private theorem packed_product_finite {U V : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
-    FiniteDimensional ℝ (U × V) := by infer_instance
-
-private theorem packed_operator_finite {U V : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
-    FiniteDimensional ℝ (U →L[ℝ] V) := by infer_instance
-
-private theorem packed_finite : FiniteDimensional ℝ (PackedGaussian n) := by
-  letI : FiniteDimensional ℝ (StrongDual ℝ X) := packed_operator_finite (U:=X) (V:=ℝ)
-  letI : FiniteDimensional ℝ (X →L[ℝ] StrongDual ℝ X) := packed_operator_finite
-  letI : FiniteDimensional ℝ (Y × Y) := packed_product_finite
-  letI : FiniteDimensional ℝ ((X →L[ℝ] StrongDual ℝ X) × (Y × Y)) := packed_product_finite
-  letI : FiniteDimensional ℝ ((X →L[ℝ] StrongDual ℝ X) ×
-    (X →L[ℝ] StrongDual ℝ X) × Y × Y) := packed_product_finite
-  letI : FiniteDimensional ℝ (StrongDual ℝ X ×
-    (X →L[ℝ] StrongDual ℝ X) × (X →L[ℝ] StrongDual ℝ X) × Y × Y) := packed_product_finite
-  exact packed_product_finite (U:=ℝ)
-    (V:=StrongDual ℝ X × (X →L[ℝ] StrongDual ℝ X) × (X →L[ℝ] StrongDual ℝ X) × Y × Y)
-
 private def packedGaussian (p : PackedGaussian n) : PolynomialMark (Fin 1) n (criticalDim n) :=
   ⟨p.1,1,p.2.1,p.2.2.1,p.2.2.2.1,fun _ ↦ p.2.2.2.2.1,fun _ ↦ p.2.2.2.2.2⟩
 
@@ -109,8 +87,8 @@ theorem bounded_singleton_profiles
     ∀ (gate : ℝ), gate ∈ Icc (0:ℝ) 1 → ∀ y : X, ∃ feePoint : ℝ, (1+‖y‖)^p*feePoint^2 ≤ Cstar ∧
       ∀ im : Bool, ForcingJet (N+1) UnitWidth univ {y}
         (growingPrimaryProfile G χ coordinate grade power true im gate) feePoint := by
-  letI : FiniteDimensional ℝ (PackedGaussian n) := packed_finite (n:=n)
-  letI : ProperSpace (PackedGaussian n) := FiniteDimensional.proper ℝ _
+  letI : ProperSpace (StrongDual ℝ X) := FiniteDimensional.proper ℝ _
+  letI : ProperSpace (X →L[ℝ] StrongDual ℝ X) := FiniteDimensional.proper ℝ _
   let P := packedGaussian (n:=n)
   let S := {x : PackedGaussian n | ∀ u : X, damp*‖u‖^2 ≤ (P x).damping u u}
   have closed : IsClosed S := by
@@ -124,8 +102,16 @@ theorem bounded_singleton_profiles
       (smooth_packedGaussian (n:=n)).damping.continuous
     exact isClosed_le continuous_const
       ((basic.clm_apply (show Continuous (fun _ : PackedGaussian n ↦ u) from continuous_const)).clm_apply (show Continuous (fun _ : PackedGaussian n ↦ u) from continuous_const))
-  let K := Metric.closedBall (0:PackedGaussian n) (max 1 value) ∩ S
-  have compact : IsCompact K := (isCompact_closedBall _ _).inter_right closed
+  let D₀ := Metric.closedBall (0:StrongDual ℝ X) value
+  let D₁ := Metric.closedBall (0:X →L[ℝ] StrongDual ℝ X) value
+  let D₂ := Metric.closedBall (0:Y) value
+  let K₀ : Set (PackedGaussian n) := Icc (0:ℝ) 1 ×ˢ D₀ ×ˢ D₁ ×ˢ D₁ ×ˢ D₂ ×ˢ D₂
+  have c₀ : IsCompact D₀ := isCompact_closedBall _ _
+  have c₁ : IsCompact D₁ := isCompact_closedBall _ _
+  have c₂ : IsCompact D₂ := isCompact_closedBall _ _
+  have compact₀ : IsCompact K₀ := isCompact_Icc.prod (c₀.prod (c₁.prod (c₁.prod (c₂.prod c₂))))
+  let K := K₀ ∩ S
+  have compact : IsCompact K := compact₀.inter_right closed
   obtain ⟨B,hB,moment⟩ := growingPrimary_position_moments P smooth_packedGaussian χ support smooth
     coordinate grade power K compact damp pos (fun _ hx ↦ hx.2) (N+1) 0
   let C₀ := B^2 * ((p.factorial:ℝ)*Real.exp (1+1/(2*(damp/4))))
@@ -140,10 +126,8 @@ theorem bounded_singleton_profiles
     rw [hr,hi,←normed]
   have mem : v ∈ K := by
     constructor
-    · rw [Metric.mem_closedBall,dist_zero_right]
-      change ‖(G.width,(G.frequency,(G.damping,(G.chirp,(G.realCoeff 0,G.imagCoeff 0)))))‖ ≤ _
-      rw [Prod.norm_def,Real.norm_eq_abs,abs_of_nonneg width.1]
-      exact max_le_max width.2 bounded
+    · simp only [Prod.norm_def,max_le_iff] at bounded
+      simpa only [v,K₀,D₀,D₁,D₂,Set.mem_prod,Metric.mem_closedBall,dist_zero_right] using And.intro width bounded
     · change ∀ u : X, damp*‖u‖^2 ≤ (P v).damping u u
       rw [representation]
       exact floor
