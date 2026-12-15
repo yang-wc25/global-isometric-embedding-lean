@@ -486,6 +486,37 @@ theorem twoScale_common_primary_point_stage01 [T2Space M] [CompactSpace M]
     exact bound.trans (by exact_mod_cast (show i.val + 2 ≤ 4 by omega))
   exact ⟨z, hz, mass, fun j hj => Or.inl (touch j hj)⟩
 
+/-- Specialized Stage-0 wrapper (literal degree `2`, zero unfolding of `selectedReturnWordSet`). -/
+theorem twoScale_common_primary_point_stage0 [T2Space M] [CompactSpace M]
+    (site : MixedPhysicalSite κ L n M) (U P₀ : MixedPhysicalWeight κ n M)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀)
+    (b : L) (alphabet : Finset κ) (K : Set X) (inside : K ⊆ (site.chart b).target)
+    (l : κ →₀ ℤ) (selected : l ∈ selectedReturnWordSet alphabet 2 K (site.forcing U U U 0 b)) :
+    ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
+      ∀ j ∈ l.support,
+        (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
+  have hdeg : (0 : Fin 3).val + 2 = 2 := by decide
+  rw [← hdeg] at selected
+  exact twoScale_common_primary_point_stage01 site U U U 0 coverU P₀ coverP
+    b alphabet K inside (fun bad => by omega) (fun bad => by omega) l selected
+
+/-- Specialized Stage-1 wrapper (literal degree `3`, zero unfolding of `selectedReturnWordSet`). -/
+theorem twoScale_common_primary_point_stage1 [T2Space M] [CompactSpace M]
+    (site : MixedPhysicalSite κ L n M) (U Y P₀ : MixedPhysicalWeight κ n M)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀)
+    (hY : site.uses Y (site.forcing U U U 0))
+    (b : L) (alphabet : Finset κ) (K : Set X) (inside : K ⊆ (site.chart b).target)
+    (l : κ →₀ ℤ) (selected : l ∈ selectedReturnWordSet alphabet 3 K (site.forcing U Y U 1 b)) :
+    ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
+      ∀ j ∈ l.support,
+        (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
+  have hdeg : (1 : Fin 3).val + 2 = 3 := by decide
+  rw [← hdeg] at selected
+  exact twoScale_common_primary_point_stage01 site U Y U 1 coverU P₀ coverP
+    b alphabet K inside (fun _ => hY) (fun bad => by omega) l selected
+
 /-- **Two-Register Common Primary Point for Cross-Stage `R`** (`(U, scaleMixedWeight P₀ c, U, 1)`):
 Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
 in `coverU` and every active right primary body in `coverP`! -/
@@ -545,6 +576,7 @@ theorem twoScale_common_primary_point_crossR [T2Space M] [CompactSpace M]
   · exact Or.inl (readU j (hPalU hjL))
   · exact Or.inr (readP j (hPalP hjR))
 
+set_option maxHeartbeats 600000 in
 /-- **Two-Register Common Primary Point for Stage `2` (`U₄`)**
 (`(U, appendMixedWeight Y (scaleMixedWeight P₀ c), appendMixedWeight Z R, 2)`):
 Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
@@ -1288,7 +1320,9 @@ theorem twoScale_visible_carrier_paid_of_word
     have hv := hAnchorRead.1 x hx
     dsimp only at hv
     rw [hOwnerAnchor, hCenterAnchor, hPointAnchor] at hv
-    exact ⟨hv.2.1, by simpa only [← hscale] using hv.2.2.1, hv.2.2.2⟩
+    have hv1 := hv.2.2.1
+    rw [← hscale] at hv1
+    exact ⟨hv.2.1, hv1, hv.2.2.2⟩
   let frozenPad : Reg → Cov :=
     twoScalePad (fun j => frozen aKey (idx (Sum.inl j))) (fun j => frozen aKey (idx (Sum.inr j))) 0
   have hMeasured : ∀ b ∈ l.support,
@@ -1325,14 +1359,14 @@ theorem twoScale_visible_carrier_paid_of_word
           (offsetPad (twoScaleRegister _ _ j))).phase ∘ ((base.chart o).symm : X → M) := by
       change (φ (twoScaleRegister _ _ j)) ∘ ((base.chart o).symm : X → M) = _
       rw [hAffine]
-    rw [hFrozenEq, hOwnerAnchor] at hstep
+    rw [hFrozenEq, hOwnerAnchor, ← hscale] at hstep
     rw [hPhaseEq]
-    simpa only [← hscale, drift] using hstep
+    exact hstep
   obtain ⟨old, charge⟩ := frames aKey
   have hDetAt : h ^ par.detLoss < |(pencil aKey (materialSignedReading l ref tune frozenPad)).det| := by
     refine hDet frozenPad ?_
     intro j _
-    cases j <;> simp [frozenPad, aKey]
+    cases j <;> simp only [frozenPad, twoScalePad_register, Sum.elim_inl, Sum.elim_inr] <;> rfl
   have rad : 0 ≤ materialGridRadius n mesh := by
     unfold materialGridRadius
     have := mesh.property
@@ -1399,13 +1433,13 @@ private theorem twoScale_four_stages_of_word_oracle
       (nativeGridPaletteWindow_spec site origins mesh o cell).2.1
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro l hsel hmany
-    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage01 site U U U 0 coverU P₀ coverP
-      o palU mask hMaskIn (fun bad => by omega) (fun bad => by omega) l hsel
+    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage0 site U P₀ coverU coverP
+      o palU mask hMaskIn l hsel
     obtain ⟨src⟩ := mkWord l hmany hmass ⟨y, hy, htouch⟩
     exact ⟨materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0) src⟩
   · intro l hsel hmany
-    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage01 site U Y U 1 coverU P₀ coverP
-      o palU mask hMaskIn (fun _ => hY) (fun bad => by omega) l hsel
+    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage1 site U Y P₀ coverU coverP
+      hY o palU mask hMaskIn l hsel
     obtain ⟨src⟩ := mkWord l hmany hmass ⟨y, hy, htouch⟩
     exact ⟨materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1) src⟩
   · intro l hsel hmany
