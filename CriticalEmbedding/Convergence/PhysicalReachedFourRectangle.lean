@@ -131,9 +131,9 @@ theorem price_measured_four_rectangle (n K J:ℕ) (req:Finset (ℕ × ℕ))
     unfold b₀
     ring
   refine ⟨first.trans ((mul_le_mul_of_nonneg_left straight ht).trans_eq (by ring)),second.trans
-    (paid s ‖im‖ (norm_nonneg _) ((two_row_read_norm (V:=V) Complex.imCLM).trans
+    (paid s ‖im‖ (norm_nonneg im) ((two_row_read_norm (V:=V) Complex.imCLM).trans
       (le_add_of_nonneg_left (norm_nonneg _))) ss),third.trans
-    (paid r ‖re‖ (norm_nonneg _) ((two_row_read_norm (V:=V) Complex.reCLM).trans
+    (paid r ‖re‖ (norm_nonneg re) ((two_row_read_norm (V:=V) Complex.reCLM).trans
       (le_add_of_nonneg_right (norm_nonneg _))) rr),exactImage⟩
 
 #print axioms price_measured_four_rectangle
