@@ -1,0 +1,280 @@
+import CriticalEmbedding.Feedback.NativeHarmonicSampledMixed
+import CriticalEmbedding.Feedback.NativeHarmonicSampledSecond
+import CriticalEmbedding.Feedback.RadialPaidObstruction
+import CriticalEmbedding.Feedback.JoinedReference
+import CriticalEmbedding.Feedback.RegisteredTickets
+import CriticalEmbedding.Feedback.ActualPrimaryWindow
+
+/-!
+# Mixed sources at the purchased physical centers
+
+Each return has its own order and polynomial degree. The three inverse
+rates and the sum of their determinant gains are fixed before choosing
+the mesh, the smoothed map or the samples. A selected letter reads the
+actual frozen column on its active owner and uses that same column on
+the smaller grid.
+-/
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open scoped Classical ContDiff Topology BigOperators NNReal
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+
+universe uM uL
+variable {n : ℕ} {M : Type uM} {L : Type uL} [Fintype L] [DecidableEq L]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M]
+
+open NewBatch01 NewBatch06 Correction.IntegerCarriers
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open Convergence.RegisteredGridSpectrum SpatialGridPriceBook GaussianPrimary Metric
+open scoped MeasureTheory
+local notation "Model" => CriticalEmbedding.E n
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Pos" => {x : ℝ // 0 < x}
+local notation "Letter" => (ℕ ⊕ ℕ)
+local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+
+/-- A primary letter keeps the exact square of the registered speed.
+Secondary letters retain the later packet's own wavelength. -/
+private theorem sampled_squared_register {k : ℕ} (a : ℝ) (ha : 0 ≤ a) (later : Letter → ℝ) :
+    chargedWavelengthRegister (k:=k) (fun _ => a) later =
+      chargedWaveRegister k (Real.sqrt a) later := by
+  funext l
+  rcases l with j | j
+  · by_cases hj : j < k <;>
+      simp [chargedWavelengthRegister, chargedWaveRegister, hj, Real.sq_sqrt ha]
+  · rfl
+
+/-- The order and degree of each return are charged at its own slot.
+All three slots use one mesh entry and one center test. The material
+columns below are read from the original buffered cover. -/
+theorem native_sampled_mixed_source
+    (atlas : BufferedScalarAtlas L n M) (windows : MixedPriceGeometry atlas)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (stage material : ℕ) (C α₀ : Pos) (L₀ rowCost inverseCost value : ℝ) (nonneg : 0 ≤ value)
+    (enough : quarticFeedbackOrder (samplingGrade stage) (nativeGridFeedbackDepth n stage) ≤ material) :
+    ∃ inverse : Fin 3 → MixedInverseRates, ∃ kernel : Fin 3 → MaterialGridKernelCosts,
+    ∃ charge : ℝ, 0 ≤ charge ∧
+    let tensor := registeredMaterialTensor n
+    let metric := registeredStressCoordinateMetric n
+    let grade := samplingGrade stage
+    let depth := nativeGridFeedbackDepth n stage
+    let order := quarticFeedbackSourceOrder grade depth
+    let full := quarticFeedbackOrder grade depth
+    ∀ (par : PhysicalFeedbackParameters n stage) (B δ : ℝ), 1 ≤ B → 0 < δ →
+    ChargedAtlasComparisonNear atlas windows δ B →
+    (∀ o : L, tsupport (atlas.part o) ⊆ windows.window o) →
+    ∃ entry : ℝ, 0 < entry ∧
+    ∀ (c:L→Model) (s:{u:ℝ//0<u}) (small:(s:ℝ)≤1) (blocks:ℕ→TransferBlock)
+      (g₁:Reference.Draft.Metric n M) (F:M→Target) (regular:ContMDiff IM 𝓘(ℝ,Target) ∞ F)
+      (μ low:ℝ) (hμ:0<μ) (one:μ≤1) (state:PhysicalIterationState (n:=n) (M:=M)),
+      state.amplitude ≤ entry →
+      PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage full state →
+      PhysicalIterationStandard atlas c s small blocks g₁ F ((s:ℝ)*μ) stage state →
+      (blocks stage).ε=blockExponent stage/2048 →
+    ∀(ph:L→(ℕ⊕ℕ)→Model→ℝ) (wv:L→(ℕ⊕ℕ)→ℝ),
+      let site:=physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
+        stage par.β par.beta_pos.le par.fine_width state ph wv
+      ∀ (owner:M→L) (H:L→Type) (laws:∀i,H i→∀k,Measure (NativeMarkSource 96 k))
+        (bodies:∀i,H i→∀k,Set (NativeMarkSource 96 k)) (r:ℝ)
+        (R:∀x:M,OriginalSpatialSiteRoom (h:=criticalDim n-n) site (owner x) tensor metric (laws (owner x)) (bodies (owner x)) r x)
+        (E₀:ReachedGaussianPartition R) (U:MixedPhysicalWeight (ℕ⊕ℕ) n M)
+        (src:Fin U.weight.count→FixedGaussianMaterial site) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ),
+        let exp₀:=blockExponent stage
+        let d₀ := Real.sqrt (state.amplitude^(exp₀+2*par.β))
+        let waves := chargedWaveRegister U.weight.count d₀ later
+        let phase:=chargedPhaseRegister src other
+        let installed:=site.withMaterialPhases phase waves
+        ∀ (cover:MixedPrimaryCover installed U) (geometry:Fin U.weight.count→L×Model×StrongDual ℝ Model)
+          (room:Fin U.weight.count→↥E₀.labels),E₀.ChargedBufferedLayout R cover src geometry room →
+          (∀a,U.label a=Finsupp.single (Sum.inl a.val) 1) →
+        ∀(w:{u:ℝ//0<u}), (w:ℝ)=33*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 →
+          E₀.PhysicalBumps R w → (∀i:↥E₀.labels,16*(w:ℝ)≤E₀.width i.val) →
+          (∀ j : ↥E₀.labels, RegisteredMaterialWindow true (R j.val).normal
+            (R j.val).packet.window (R j.val).center (128*(w:ℝ)) (128*(w:ℝ))
+            material rowCost inverseCost) →
+        ∀ {Node : Type uM} [Fintype Node] [DecidableEq Node]
+          (number : Node ≃ Fin U.weight.count) (zone : Node → Finset Node)
+          (center : Node → Model) (tag : Node → ↥E₀.labels)
+          (field : Node → Node → StrongDual ℝ Model),
+        let own := fun a => owner (tag a).val
+        (∀ a, room (number a) = tag a ∧ (src (number a)).center = center a ∧
+          cover.body (number a) ⊆ Metric.closedBall (center a)
+            (Real.sqrt (n:ℝ)*(d₀*(2/state.amplitude^par.β))) ∧
+          center a ∈ Metric.closedBall (R (tag a).val).center (E₀.width (tag a).val) ∧
+          (geometry (number a)).1 = own a ∧ ‖(geometry (number a)).2.2‖ ≤ value) →
+        let ref := fun a k => site.chart (own k) ((site.chart (own a)).symm (center a))
+        let clock := fun t : Bool => if t then state.amplitude^(exp₀+2*par.β) else state.amplitude^exp₀
+        (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+          (some sg,letters) ∈ registeredClusterTests zone →
+          let u := quarticOccurrenceWord sg letters
+          let fast := decide (∃ _k ∈ u.support, true = true)
+          ∃ a ∈ u.support, ∃ visible : ref a a ∈ (R (tag a).val).packet.window,
+            let frame := (R (tag a).val).packet.actualKernelCoordinates (ref a a) visible
+            charge*state.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+              ((R (tag a).val).normal.row (ref a a)) frame
+              (∑ k ∈ u.support, ((u k:ℝ)*(clock fast/clock true)) • field a k)).det|) →
+        let b : Pos := ⟨Real.sqrt (state.amplitude^exp₀),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
+        ∀ large : Pos, (large:ℝ) = 4*((n:ℝ)+1)*(1+B*(B*2+2))*(b:ℝ) →
+        ∀ (i : Fin 3) (origins : L → Model) (o : L) (idx : Fin n → ℤ) (word : Letter →₀ ℤ),
+        let z := nativeGridCenter (origins o) b idx
+        let shifted := fun _ : L => z
+        let zero := fun _ : Fin n => (0:ℤ)
+        let O := nativeGridPaletteWindow installed shifted large o zero
+        nativeGridCenter (shifted o) large zero = z →
+        (physicalGridSourceBody atlas c s shifted large o zero).Nonempty →
+        word ∈ integerPrimaryWords (fourierCellPrimaryPalette installed U cover o O) (i.val+2) →
+        2 ≤ word.support.card →
+        let hit := fun a : Node => ∃ y ∈ O, (site.chart o).symm y ∈
+          (site.chart (cover.source (number a))).symm '' cover.body (number a)
+        let changeChart := fun a => fderiv ℝ
+          (((site.chart (own a)):M→Model) ∘ ((site.chart o).symm:Model→M)) z
+        (∀ a k, hit a → hit k → k ∈ zone a ∧ ref a a = center a ∧
+          ‖(geometry (number k)).2.2.comp (changeChart k) - (field a k).comp (changeChart a)‖ ≤
+            state.amplitude^par.detLoss/4) →
+        ∃ x Δ : ℝ, (x = exp₀ ∨ x = exp₀+2*par.β) ∧
+          0 < Δ ∧ Δ ≤ 1 ∧ state.amplitude^par.detLoss ≤ (C:ℝ)*Δ ∧
+          ∃ data : MaterialGridCarrierSource (q:=criticalDim n-n) installed tensor dual basis
+            (inverse i) (kernel i) (order i) o word z (materialGridRadius n b) x Δ,
+            materialGridCenterCarrier installed o word x z = Complex.ofRealCLM.comp data.nominal := by
+  let j₀ := registeredMaterialTensor n
+  let m₀ := registeredStressCoordinateMetric n
+  let g := samplingGrade stage
+  let d := nativeGridFeedbackDepth n stage
+  let J := quarticFeedbackSourceOrder g d
+  have orderPos (i : Fin 3) : 1 ≤ J i := by unfold J quarticFeedbackSourceOrder; omega
+  have limit (i : Fin 3) : i.val+2 ≤ 4 := by omega
+  let K := registeredMaterialInversePrice n material rowCost inverseCost
+  let R₀ := rowCost+1
+  let raw := fun i : Fin 3 => registered_joined_mixed_inverse_higher j₀ m₀ dual basis
+    atlas windows (J i) (i.val+2) (criticalDim n-n) (orderPos i) (limit i)
+      C α₀ L₀ R₀ K value nonneg
+  let transition := fun i => atlas.integerPacketTransitionCost windows.window
+    windows.closed windows.inside (J i)
+  let A := fun i => (raw i).choose
+  let P := fun i => (raw i).choose_spec.2.choose
+  let cost := fun i (k : ℕ) => ∑ l : Fin (criticalDim n-n),
+    materialTensorPullbackPrice k (A i)*(‖physicalNormalColumnRead j₀ l‖*R₀)
+  let inverse := fun i => measuredGridInverseRates α₀ L₀ (cost i (J i))
+    (1+P i*K) (((J i).factorial:ℝ)*(A i)^(J i)*2) value (transition i) (J i)
+  let kernel := fun i => measuredGridKernelCosts (cost i 1) value (transition i) (i.val+2)
+  have debit := fun i => (raw i).choose_spec.2.choose_spec.2
+  let gain := fun i => (debit i).choose
+  have gainNN (i : Fin 3) : 0 ≤ gain i := (debit i).choose_spec.1
+  let total := ∑ i, gain i
+  have bought (i : Fin 3) : gain i ≤ total :=
+    Finset.single_le_sum (f:=gain) (fun i _ => gainNN i) (Finset.mem_univ i)
+  refine ⟨inverse,kernel,total,Finset.sum_nonneg (fun i _ => gainNN i),?_⟩
+  intro tensor metric grade depth order full par B δ hB hd compare carried
+  let fractions := fun i => (kernel i).spectralFraction tensor dual basis (inverse i)
+  let spectral := commonMaterialSpectralFraction fractions
+  obtain ⟨meshCap,positive,_,fund⟩ :=
+    exists_original_charged_radial_mesh_entry atlas windows par spectral C
+  let anchor := registered_anchor_entry par B δ atlas.radius K R₀ hB hd atlas.radius_pos
+  have loss : 0 < par.detLoss := by
+    unfold PhysicalFeedbackParameters.detLoss
+    exact add_pos_of_pos_of_nonneg par.eta_pos
+      (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n)) par.beta_pos.le)
+  let floorCap := (C:ℝ)^par.detLoss⁻¹
+  let entry := min meshCap (min anchor.choose (min (originalChargedGridRowCap par C) floorCap))
+  refine ⟨entry,lt_min positive (lt_min anchor.choose_spec.1
+    (lt_min (originalChargedGridRowCap_spec par C).1 (Real.rpow_pos_of_pos C.property _))),?_⟩
+  intro c s small blocks g₁ F regular μ low hμ one state entered source std exp ph wv
+    site owner H laws bodies r R E₀ U src other later exp₀ d₀ waves phase installed cover
+    geometry room layout named w width bumps wide materialWindow Node finite dec number
+    zone center tag field own matched ref clock passed b large big i origins o idx word
+    z shifted zero O eqZ occupied admitted mixed hit changeChart comparison
+  obtain ⟨mesh,rest⟩ := le_min_iff.mp entered
+  obtain ⟨early,last⟩ := le_min_iff.mp rest
+  obtain ⟨row,floorPaid⟩ := le_min_iff.mp last
+  have floorBound : state.amplitude^par.detLoss ≤ (C:ℝ) := by
+    have paid := Real.rpow_le_rpow state.positive.le floorPaid loss.le
+    unfold floorCap at paid
+    rwa [Real.rpow_inv_rpow C.property.le loss.ne'] at paid
+  have charged (a : Fin U.weight.count) : ‖(geometry a).2.2‖ ≤ value := by
+    simpa only [Equiv.apply_symm_apply] using (matched (number.symm a)).2.2.2.2.2
+  have normal (j : ↥E₀.labels) : PurchasedNormalRowBounds (R j.val).normal metric
+      (order i) (R j.val).packet.window (128*(w:ℝ)) R₀ K :=
+    (materialWindow j).2.2.2 _ ((quarticFeedbackSourceOrder_le grade depth i).trans enough)
+  let fine := fun _ : Fin U.weight.count => true
+  let band := fun _ : Node => exp₀+2*par.β
+  have go := (debit i).choose_spec.2 stage par c s small blocks g₁ F regular μ low
+    hμ one state full (quarticFeedbackSourceOrder_le grade depth i) source std exp row
+    floorBound ph wv owner H laws bodies r R E₀ U src other fine later
+  have sameWave : chargedWavelengthRegister (k:=U.weight.count)
+      (fun _ => state.amplitude^(exp₀+2*par.β)) later = waves :=
+    sampled_squared_register _ (Real.rpow_nonneg state.positive.le _) later
+  dsimp only [fine, if_true] at go
+  rw [sameWave] at go
+  have paid := go cover geometry room layout named charged w width bumps wide δ B hB hd
+    compare carried early spectral C total (commonMaterialSpectralFraction_le fractions i)
+    le_rfl (bought i) (fund _ state.positive mesh) normal number zone center tag band field
+    (fun _ => Or.inr rfl) (fun a => ⟨(matched a).1,(matched a).2.1,(matched a).2.2.1,
+      (matched a).2.2.2.1,(matched a).2.2.2.2.1⟩)
+    large big origins o idx word eqZ occupied admitted mixed
+  let valid := fun (a : Node) (frequency : StrongDual ℝ Model) =>
+    ∃ visible : ref a a ∈ (R (tag a).val).packet.window,
+      let frame := (R (tag a).val).packet.actualKernelCoordinates (ref a a) visible
+      total*state.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+        ((R (tag a).val).normal.row (ref a a)) frame frequency).det|
+  obtain ⟨sg,letters,test,readings⟩ := registered_chosen_frequency_receipt
+    cover named number zone o O (i.val+2) (limit i) word mixed admitted fine later
+    exp₀ par.β par.detLoss par.beta_pos.le geometry other z own field
+    (fun k => (matched k).2.2.2.2.1) valid passed
+    (fun a k ha hk => ⟨(comparison a k ha hk).1,(comparison a k ha hk).2.2⟩)
+  have received := paid (fun _ => by
+    refine ⟨sg,letters,test,?_⟩
+    intro u fast
+    obtain ⟨same,active,exactWave,k,hk,separation,error,_⟩ := readings
+    refine ⟨same,active,exactWave,k,hk,?_⟩
+    intro reference actual
+    refine ⟨?_,?_⟩
+    · -- The clock register agrees on all letters, including the tail.
+      have registered : chargedWavelengthRegister (fun a => clock (fine a)) later = waves :=
+        sameWave
+      change ‖reference.comp (changeChart k) -
+        ∑ l ∈ word.support, ((word l:ℝ)*(state.amplitude^
+          (if ∃ l ∈ word.support, chargedBandAt fine l = true then exp₀+2*par.β else exp₀) /
+          chargedWavelengthRegister (fun a => clock (fine a)) later l)) •
+            chargedObservedFrequency site.chart geometry other (site.chart o) z l‖ ≤
+              state.amplitude^par.detLoss at error
+      rw [registered] at error
+      exact error
+    · have self : ref k k = center k := (comparison k k (active k hk) (active k hk)).2.1
+      change valid k reference at separation
+      dsimp only [valid] at separation
+      rw [self] at separation
+      exact separation)
+  obtain ⟨positiveΔ,smallΔ,realForm,data,nominal,_⟩ := received
+  let x := if ∃ l ∈ word.support, chargedBandAt fine l = true then exp₀+2*par.β else exp₀
+  have bandPaid : x = exp₀ ∨ x = exp₀+2*par.β := by unfold x; split <;> simp
+  refine ⟨x,_,bandPaid,positiveΔ,smallΔ,?_,data,?_⟩
+  · rw [mul_comm (C:ℝ), div_mul_cancel₀ _ C.property.ne']
+  · rw [nominal]
+    exact realForm
+
+#print axioms native_sampled_mixed_source
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
