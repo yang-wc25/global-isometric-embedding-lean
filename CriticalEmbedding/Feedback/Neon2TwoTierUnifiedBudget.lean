@@ -66,7 +66,6 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
-open CriticalEmbedding.Feedback.PhysicalBand
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -163,6 +162,7 @@ private lemma book_losses_exact (K : NativeGridSeedCosts) :
     simp
   have h21 : (bk.2 1).loss = max (K.mean 0).loss (2 * C + ((p + p) + g₀)) := by
     change max (K.mean 0).loss ((0 + ((2 : ℕ) : ℝ≥0) * C) + (0 + ((bk.1 0).loss + _))) = _
+    dsimp only
     rw [h10, hw0]
     simp [show ((2 : ℕ) : ℝ≥0) = 2 by norm_num]
   have h11 : (bk.1 1).loss = p + (bk.2 1).loss := by
@@ -171,6 +171,7 @@ private lemma book_losses_exact (K : NativeGridSeedCosts) :
     simp [add_comm ((bk.2 1).loss) p]
   have h22 : (bk.2 2).loss = max (K.mean 1).loss (3 * C + ((bk.1 1).loss + g₁)) := by
     change max (K.mean 1).loss ((0 + ((3 : ℕ) : ℝ≥0) * C) + (0 + ((bk.1 1).loss + _))) = _
+    dsimp only
     rw [hw1]
     simp [show ((3 : ℕ) : ℝ≥0) = 3 by norm_num]
   have h12 : (bk.1 2).loss = max (p + (bk.2 2).loss) ((bk.2 1).loss + (bk.2 1).loss) := by
@@ -218,7 +219,11 @@ theorem pricedGridParameters_eq_of_bookTotalLossNN_eq {K₁ K₂ : NativeGridSee
         j β basis r m₀ ratesₛ (pricesₛ K₂) cutsₛ) := by
     rw [feedbackLossTotal_eq_coe_bookTotalLossNN, feedbackLossTotal_eq_coe_bookTotalLossNN, heq]
   unfold pricedGridParameters nativeGridFeedbackParameters
-  congr 1
+  have hfun : ∀ (L₁ L₂ : ℝ) (h₁ : 0 ≤ L₁) (h₂ : 0 ≤ L₂), L₁ = L₂ →
+      physicalSamplingParameters n r L₁ h₁ = physicalSamplingParameters n r L₂ h₂ := by
+    rintro L _ h₁ h₂ rfl
+    rfl
+  exact hfun _ _ _ _ hR
 
 /-! ### Two-tier pre-state book definitions -/
 
@@ -329,8 +334,10 @@ private lemma twoTier_loss_order_facts (cost₁ : NativeGridSeedCosts) (extra₀
   have hLP_le_L1' : L_P ≤ (bk₂.2 1).loss := by
     rw [hb2.2.2.1]
     have hmean0 : (K₂.mean 0).loss = max ((bookₛ (historyFineReturnBook cost₁ 0 extra₀)).2 1).loss L_P := by
-      simp [K₂, twoTierCost₂]
-    exact (le_max_right _ _).trans (hmean0.symm ▸ le_max_left _ _)
+      dsimp only [K₂, twoTierCost₂, L_P]
+      rw [if_pos rfl]
+    rw [hmean0]
+    exact (le_max_right _ _).trans (le_max_left _ _)
   have hL1_le_L1' : (bk₁.2 1).loss ≤ (bk₂.2 1).loss := hL1_le_LP.trans hLP_le_L1'
   have h2LP_le_S2' : 2 * L_P ≤ (bk₂.1 2).loss := by
     rw [hb2.2.2.2.2.2]
@@ -349,38 +356,47 @@ private lemma twoTier_loss_order_facts (cost₁ : NativeGridSeedCosts) (extra₀
     rw [hb2.2.1, hb1.2.1, hK2prim]
   have hbk11_le : (bk₁.1 1).loss ≤ (bk₂.1 1).loss := by
     rw [hb1.2.2.2.1, hb2.2.2.2.1, hK2prim]
-    exact add_le_add_left hL1_le_L1' _
+    exact add_le_add le_rfl hL1_le_L1'
   have hp_add_S2_le_S2' : cost₁.primary.loss + (bk₁.1 2).loss ≤ (bk₂.1 2).loss := by
     have h1 : cost₁.primary.loss + (bk₁.1 2).loss ≤ 2 * L_P := by
       apply NNReal.coe_le_coe.mp
       have h2 : 2 * (L_A : ℝ) = ((bk₁.1 2).loss : ℝ) + 2 := by exact_mod_cast h2LA
-      have h3 : (L_P : ℝ) = (cost₁.primary.loss : ℝ) + (L_A : ℝ) := rfl
-      linarith [cost₁.primary.loss.property]
+      have h3 : (L_P : ℝ) = (cost₁.primary.loss : ℝ) + (L_A : ℝ) := by
+        dsimp only [L_P, twoTierAuxPrimaryLoss]
+        push_cast
+        rfl
+      have hp0 : (0 : ℝ) ≤ (cost₁.primary.loss : ℝ) := cost₁.primary.loss.2
+      push_cast
+      linarith
     exact h1.trans h2LP_le_S2'
   have hbase_le_tot2 : baseNN + cost₁.primary.loss ≤
       bookTotalLossNN (q := q) j β basis atlas win r m₀ rawRates K₂ := by
     unfold bookTotalLossNN
-    rw [hK2cnt, hbk10_eq]
+    dsimp only
+    change baseNN + cost₁.primary.loss ≤ (2 * C + (bk₂.1 0).loss) + (3 * C + (bk₂.1 1).loss) + (4 * C + (bk₂.1 2).loss)
+    rw [hbk10_eq]
     dsimp only [baseNN]
     have hstep : ((2 * C + (bk₁.1 0).loss) + (3 * C + (bk₁.1 1).loss) + 4 * C) + cost₁.primary.loss =
         (2 * C + (bk₁.1 0).loss) + (3 * C + (bk₁.1 1).loss) + (4 * C + cost₁.primary.loss) := by ring
     rw [hstep]
-    have h1 : (3 * C + (bk₁.1 1).loss) ≤ (3 * C + (bk₂.1 1).loss) := add_le_add_left hbk11_le _
+    have h1 : (3 * C + (bk₁.1 1).loss) ≤ (3 * C + (bk₂.1 1).loss) := add_le_add le_rfl hbk11_le
     have h2 : (4 * C + cost₁.primary.loss) ≤ (4 * C + (bk₂.1 2).loss) :=
-      add_le_add_left (le_trans le_self_add hp_add_S2_le_S2') _
-    exact add_le_add (add_le_add_left h1 _) h2
+      add_le_add le_rfl (le_trans le_self_add hp_add_S2_le_S2')
+    exact add_le_add (add_le_add le_rfl h1) h2
   have hS2_le_M1 : (bk₁.1 2).loss ≤ M₁ := by
     dsimp only [M₁, twoTierPadLoss]
     refine le_tsub_of_add_le_left ?_
     unfold bookTotalLossNN
-    rw [hK2cnt, hbk10_eq]
-    dsimp only [baseNN]
+    dsimp only
+    change (baseNN + cost₁.primary.loss) + (bk₁.1 2).loss ≤
+      (2 * C + (bk₂.1 0).loss) + (3 * C + (bk₂.1 1).loss) + (4 * C + (bk₂.1 2).loss)
+    rw [hbk10_eq]
     have hstep : (baseNN + cost₁.primary.loss) + (bk₁.1 2).loss =
         (2 * C + (bk₁.1 0).loss) + (3 * C + (bk₁.1 1).loss) + (4 * C + (cost₁.primary.loss + (bk₁.1 2).loss)) := by
       dsimp only [baseNN]; ring
     rw [hstep]
-    exact add_le_add (add_le_add_left (add_le_add_left hbk11_le _) _)
-      (add_le_add_left hp_add_S2_le_S2' _)
+    exact add_le_add (add_le_add le_rfl (add_le_add le_rfl hbk11_le))
+      (add_le_add le_rfl hp_add_S2_le_S2')
   have hL2_le_S2 : (bk₁.2 2).loss ≤ (bk₁.1 2).loss := by
     rw [hb1.2.2.2.2.2]
     exact (le_add_of_nonneg_left bot_le).trans (le_max_left _ _)
@@ -477,14 +493,16 @@ theorem twoTier_padded_preserves_early_stages (cost₁ : NativeGridSeedCosts) (e
   intro middle₁ K₁p mid₁p
   have hm0 : K₁p.mean 0 = cost₁.mean 0 := by simp [K₁p, twoTierCost₁Padded]
   have hmidm0 : mid₁p.mean 0 = middle₁.mean 0 := by
-    simp [mid₁p, twoTierMiddle₁Padded, middle₁, historyFineReturnBook, hm0]
+    dsimp only [mid₁p, twoTierMiddle₁Padded, middle₁, historyFineReturnBook]
+    rw [if_pos rfl, if_pos rfl, hm0]
   have hfacts := twoTier_loss_order_facts (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have h20 : (bookₛ K₁p).2 0 = (bookₛ cost₁).2 0 := rfl
   have h10 : (bookₛ K₁p).1 0 = (bookₛ cost₁).1 0 := rfl
   have h21 : (bookₛ K₁p).2 1 = (bookₛ cost₁).2 1 := by
+    have hpm0 : (pricesₛ K₁p).mean 0 = (pricesₛ cost₁).mean 0 := hm0
     unfold prepaidGridBook quarticSuccessiveSeedRates
     dsimp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-    rw [hm0]
+    rw [hpm0]
   have h11 : (bookₛ K₁p).1 1 = (bookₛ cost₁).1 1 := by
     have hst1 := prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis m₀ depthₛ ratesₛ (pricesₛ K₁p) cutsₛ 1
@@ -496,9 +514,10 @@ theorem twoTier_padded_preserves_early_stages (cost₁ : NativeGridSeedCosts) (e
     rfl
   have hm20 : (bookₛ mid₁p).2 0 = (bookₛ middle₁).2 0 := rfl
   have hm21 : (bookₛ mid₁p).2 1 = (bookₛ middle₁).2 1 := by
+    have hmidpm0 : (pricesₛ mid₁p).mean 0 = (pricesₛ middle₁).mean 0 := hmidm0
     unfold prepaidGridBook quarticSuccessiveSeedRates
     dsimp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-    rw [hmidm0]
+    rw [hmidpm0]
   have hm11 : (bookₛ mid₁p).1 1 = (bookₛ middle₁).1 1 := by
     have hst1 := prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis m₀ depthₛ ratesₛ (pricesₛ mid₁p) cutsₛ 1
@@ -574,7 +593,7 @@ theorem twoTier_tightAmplitude_reserves (cost₁ : NativeGridSeedCosts) (extra�
     linarith
   have hcoarse : (S₂ : ℝ) * τ + 6 * samp.β + ((ord₂ : ℕ) : ℝ) * samp.β < blockExponent r / 64 := by
     have he : 0 < blockExponent r := blockExponent_pos r
-    linarith [hS2_E, hres.1, hordβ, hβltη]
+    linarith [hS2_E, hres.1, hordβ, hβltη, he]
   have hcancel : (S₂ : ℝ) * τ + ((ord₂ : ℕ) : ℝ) * samp.β ≤ ((2 * L_A : ℝ≥0) : ℝ) * τ - τ := by
     rw [h2LA_eq]
     have h2 : ((S₂ : ℝ) + 2) * τ - τ = (S₂ : ℝ) * τ + τ := by ring
@@ -644,32 +663,35 @@ theorem twoTier_slot1_and_slot2_dominance (cost₁ : NativeGridSeedCosts) (extra
   have hZR_coeff : (zRate.plus rRate).coefficient ≤ ((bookₛ K₂f).2 2).coefficient := by
     have hK2f_c : ((bookₛ K₂f).2 2).coefficient = rRate.coefficient + rRate.coefficient := by
       have hsrc1 : (bookₛ K₂f).1 1 = (bookₛ K₂).1 1 := hprior.2
-      unfold K₂f twoTierCost₂Final rRate
-      change ((K₂.mean 1).coefficient + ((bookₛ K₂).2 2).coefficient) + _ =
-        ((K₂.mean 1).coefficient + _) + ((bookₛ K₂).2 2).coefficient
-      -- The mixed active term of slot 2 depends only on `K₂.primaryCount`, `cuts`, `chart 1`, `book.1 1`, and `word 1`,
-      -- all of which are identical for `K₂f` and `K₂`!
-      have hsameMixed :
-          (mixedActiveSeedRate 3 (pricesₛ (historyFineReturnBook K₂ 1 ((bookₛ K₂).2 2).coefficient)).primaryCount
-            (ForcingSeedRate.fixed cutsₛ)
-            ((ForcingSeedRate.fixed ((pricesₛ (historyFineReturnBook K₂ 1 ((bookₛ K₂).2 2).coefficient)).chart 1)).times
-              (((bookₛ (historyFineReturnBook K₂ 1 ((bookₛ K₂).2 2).coefficient)).1 1).positiveRate.times
-                (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 1)
-                  (quarticFeedbackBase m₀ depthₛ 1) depthₛ
-                  ((pricesₛ (historyFineReturnBook K₂ 1 ((bookₛ K₂).2 2).coefficient)).det 1)).2))).coefficient =
-          (mixedActiveSeedRate 3 (pricesₛ K₂).primaryCount
-            (ForcingSeedRate.fixed cutsₛ)
-            ((ForcingSeedRate.fixed ((pricesₛ K₂).chart 1)).times
-              (((bookₛ K₂).1 1).positiveRate.times
-                (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 1)
-                  (quarticFeedbackBase m₀ depthₛ 1) depthₛ ((pricesₛ K₂).det 1)).2))).coefficient := by
-        rw [show ((bookₛ (historyFineReturnBook K₂ 1 ((bookₛ K₂).2 2).coefficient)).1 1) = ((bookₛ K₂).1 1) from hsrc1]
-        rfl
-      rw [hsameMixed]
+      have hmean1 : (pricesₛ K₂f).mean 1 = ⟨(K₂.mean 1).coefficient + rRate.coefficient, (K₂.mean 1).loss⟩ := by
+        change (historyFineReturnBook K₂ 1 rRate.coefficient).mean 1 = _
+        simp [historyFineReturnBook]
+      have hpc : (pricesₛ K₂f).primaryCount = (pricesₛ K₂).primaryCount := rfl
+      have hch : (pricesₛ K₂f).chart 1 = (pricesₛ K₂).chart 1 := rfl
+      have hdt : (pricesₛ K₂f).det 1 = (pricesₛ K₂).det 1 := rfl
+      have h22_f : ((bookₛ K₂f).2 2).coefficient =
+          ((pricesₛ K₂f).mean 1).coefficient +
+            (mixedActiveSeedRate 3 (pricesₛ K₂f).primaryCount (ForcingSeedRate.fixed cutsₛ)
+              ((ForcingSeedRate.fixed ((pricesₛ K₂f).chart 1)).times
+                (((bookₛ K₂f).1 1).positiveRate.times
+                  (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 1)
+                    (quarticFeedbackBase m₀ depthₛ 1) depthₛ ((pricesₛ K₂f).det 1)).2))).coefficient := rfl
+      have h22_2 : rRate.coefficient =
+          ((pricesₛ K₂).mean 1).coefficient +
+            (mixedActiveSeedRate 3 (pricesₛ K₂).primaryCount (ForcingSeedRate.fixed cutsₛ)
+              ((ForcingSeedRate.fixed ((pricesₛ K₂).chart 1)).times
+                (((bookₛ K₂).1 1).positiveRate.times
+                  (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 1)
+                    (quarticFeedbackBase m₀ depthₛ 1) depthₛ ((pricesₛ K₂).det 1)).2))).coefficient := rfl
+      rw [h22_f, hmean1, hpc, hch, hdt, hsrc1]
+      change ((K₂.mean 1).coefficient + rRate.coefficient) + _ = rRate.coefficient + rRate.coefficient
+      have hK2m : ((pricesₛ K₂).mean 1).coefficient = (K₂.mean 1).coefficient := rfl
+      rw [h22_2, hK2m]
       ring
     rw [hK2f_c]
-    exact add_le_add_right hz_coeff _
+    exact add_le_add hz_coeff le_rfl
   have hZR_loss : (zRate.plus rRate).loss ≤ ((bookₛ K₂f).2 2).loss := by
+    change max zRate.loss rRate.loss ≤ ((bookₛ (historyFineReturnBook K₂ 1 rRate.coefficient)).2 2).loss
     rw [(hK2f_loss 2).2]
     exact max_le hz_loss le_rfl
   exact ⟨rfl, hK2f_0, hK2f_1, hYP_coeff, hYP_loss,
@@ -718,30 +740,23 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
     (hreserve : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (cost₁.mean 1).loss)
     (extra₀ fixed₁ growth₁ C_P : ℝ≥0)
     (hgrowth₁ : growth₁ ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
-    {U V Z : MixedPhysicalWeight Reg n M}
-    (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates
-      (twoTierMiddle₁Padded (q := q) j β basis site.atlas winₛ
-        r m₀ rawRates cost₁ extra₀
-        ((pricesₛ (historyFineReturnBook cost₁ 0 extra₀)).chart 1 *
-          ((historyFineCellRate «ι» n (pricesₛ (historyFineReturnBook cost₁ 0 extra₀)).primaryCount).times
-            (historyFineSingleRate (((bookₛ (historyFineReturnBook cost₁ 0 extra₀)).1 1).positiveRate)
-              (quarticFeedbackBase m₀ depthₛ 1) fixed₁ growth₁)).coefficient) C_P)
-      U V Z 1 Cut) :
+    {U V Z : MixedPhysicalWeight Reg n M} :
     let middle₁ := historyFineReturnBook cost₁ 0 extra₀
     let singleCount := historyFineCellRate «ι» n (pricesₛ middle₁).primaryCount
     let src₁ := ((bookₛ middle₁).1 1).positiveRate
     let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ growth₁
     let extra₁ := (pricesₛ middle₁).chart 1 * (singleCount.times rate₁).coefficient
     let last₁ := historyFineReturnBook middle₁ 1 extra₁
+    let mid₁p := twoTierMiddle₁Padded (q := q) j β basis site.atlas winₛ
+      r m₀ rawRates cost₁ extra₀ extra₁ C_P
     let samp := twoTierSampling (q := q) j β basis site.atlas winₛ
       r m₀ rawRates cost₁ extra₀ extra₁ C_P
     let meshFine : Pos := ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates mid₁p U V Z 1 Cut),
     A.mean.count = 0 →
-    HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates
-      (twoTierMiddle₁Padded (q := q) j β basis site.atlas winₛ
-        r m₀ rawRates cost₁ extra₀ extra₁ C_P) A →
-    ∀ (cover : MixedPrimaryCover live U),
+    HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates mid₁p A →
+    ∀ (cover : MixedPrimaryCover (live) U),
       roomPaletteBound site phase wave A.spectrum cover →
       (∀ x, (A.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) →
       cover.countRate ≤ cost₁.primaryCount.coefficient →
@@ -751,15 +766,12 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
         (∀ c, A.spectrum.body c = site.chart (A.spectrum.origin c) '' tsupport (A.spectrum.partition c)) →
         site.exponent = blockExponent r + 2 * samp.β →
         HistoryHarmonicReceipts (q := q) j β basis site phase wave r m₀ rawRates
-          (twoTierMiddle₁Padded (q := q) j β basis site.atlas winₛ
-            r m₀ rawRates cost₁ extra₀ extra₁ C_P) A origin mesh idx fixed₁ growth₁ →
+          mid₁p A origin mesh idx fixed₁ growth₁ →
         ∀ b z, z ∈ site.obs b →
-          live.observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ 2)
+          (live).observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ 2)
             meshFine ((bookₛ last₁).2 2) (samp.β + samp.η) 2 z := by
-  intro middle₁ singleCount src₁ rate₁ extra₁ last₁ samp meshFine
+  intro middle₁ singleCount src₁ rate₁ extra₁ last₁ mid₁p samp meshFine A
     hcount hfine cover hrooms hoverlap hmany hloss origin mesh idx hunique hbody hwidth hharm b z hz
-  let mid₁p := twoTierMiddle₁Padded (q := q) j β basis site.atlas winₛ
-    r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hparEq : parₛ mid₁p = samp :=
     (twoTier_same_sampling_eq (q := q) j β basis site.atlas winₛ
       r m₀ rawRates cost₁ extra₀ extra₁ C_P).2.1
@@ -781,12 +793,12 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
   have hbill := history_fine_return_cells site phase wave A.spectrum cover hrooms τ
     (pricesₛ mid₁p).primaryCount hmany hloss origin mesh idx hunique p
   let offer₁ := prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
-    (ratesₛ 1) grade₁ depthₛ ((pricesₛ mid₁p).det 1)
+    (ratesₛ 1) grade₁ depthₛ ((pricesₛ middle₁).det 1)
   let pairs := src₁.times offer₁.2
   have hper : ∀ a : Fin A.spectrum.count,
       ∃ (o : «ι») (domain sample body : Set X) (f : ℝ),
         let e := site.chart o
-        let T := WeightCarrierTable.integer A.output.weight A.output.label (live.phase o) (live.wavelength o)
+        let T := WeightCarrierTable.integer A.output.weight A.output.label ((live).phase o) ((live).wavelength o)
         ((IsOpen domain ∧ body ⊆ sample ∧ sample ⊆ domain ∧
           domain ⊆ e.target ∧ e.symm '' body ⊆ site.window o) ∧
           tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' body) ∧
@@ -863,7 +875,7 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
       owner domain samples body (fun a => (hrows a).1.1) (fun a => (hrows a).1.2)
       fee (fun a => (hrows a).2.1) ((pricesₛ middle₁).chart 1) htrans combined τ 2 b z hz hspent
   have hmeanZeroField : (finiteNormalMean Finset.univ A.mean.summands).field = 0 := by
-    ext x
+    funext x
     change (∑ u : Fin A.mean.count, (A.mean.summands u).field x) = 0
     refine Finset.sum_eq_zero fun u _ => False.elim ?_
     exact (Nat.not_lt_zero u.val) (hcount ▸ u.isLt)
@@ -899,7 +911,7 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
     have hprod : (singleCount.times rate₁).loss = (pricesₛ middle₁).primaryCount.loss + (src₁.loss + growth₁) := by
       change singleCount.loss + rate₁.loss = _; rw [hcnt, hrt]
     rw [hprod]
-    exact (add_le_add_left (add_le_add_left hgrowth₁ _) _).trans hraw
+    exact (add_le_add le_rfl (add_le_add le_rfl hgrowth₁)).trans hraw
   have hbookEq : (bookₛ last₁).2 2 =
       (middle₁.mean 1).plus ((ForcingSeedRate.fixed ((pricesₛ middle₁).chart 1)).times combined) :=
     hbookUp.2.2.2 hlossUp
