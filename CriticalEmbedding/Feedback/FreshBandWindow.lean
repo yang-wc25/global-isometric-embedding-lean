@@ -78,16 +78,15 @@ def BroadVelocityInput (e:OpenPartialHomeomorph M X₀) (Z:Set X₀) (f g:M→Y�
   ForcingJet (order+1) d₀ O Z P ((d₀:ℝ)^2*(C*h^(-η))) ∧
   ForcingJet (order+1) d₀ O Z S ((d₀:ℝ)^2*(C*h^(-η)))
 
-variable (site:Site₀) (φ:Key₀→M→ℝ) (tune:Key₀→ℝ)
-local notation "L₀" => site.withMaterialPhases φ tune
 
 /-- The two endpoint observation windows of the measured total. Each
 owner reads its true chart and primary on the actual occupied set. -/
-theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
+theorem broad_observed_velocity (site:Site₀) (φ:Key₀→M→ℝ) (tune:Key₀→ℝ)
+    (family:Fin depth→PhysicalBand n M)
     (scales:Fin depth→ℝ) (positive:∀i,0≤scales i)
     (units:∀i,scales i≤1)
-    (cover:MixedPrimaryCover (L₀) (total family scales))
-    (inWindow:∀ i,((L₀).chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
+    (cover:MixedPrimaryCover (site.withMaterialPhases φ tune) (total family scales))
+    (inWindow:∀ i,((site.withMaterialPhases φ tune).chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
     (order N:ℕ) (grade:N≤order) (one:1≤order)
     (a β η:ℝ) (ha:0≤a) (hb:0≤β) (he:0≤η)
     (y:ℝ) (receiver:y=a ∨ y=a+2*β)
@@ -98,12 +97,12 @@ theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
       (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N≤chart)
     (source:∀ i:Fin (Fintype.card (Label family)),
       let b:=cover.source i
-      BroadVelocityInput ((L₀).chart b) (cover.body i) ((raw family).realPosition i)
-        ((raw family).imagPosition i) ((L₀).phase b (.inl i.val)) ((L₀).wavelength b (.inl i.val))
+      BroadVelocityInput ((site.withMaterialPhases φ tune).chart b) (cover.body i) ((raw family).realPosition i)
+        ((raw family).imagPosition i) ((site.withMaterialPhases φ tune).phase b (.inl i.val)) ((site.withMaterialPhases φ tune).wavelength b (.inl i.val))
         site.amplitude a β η order sample shape freq)
-    (b:idx) (z:X₀) (hz:z∈(L₀).obs b) :
+    (b:idx) (z:X₀) (hz:z ∈ site.obs b) :
     let v : Pos₀ := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
-    (L₀).observedVelocityWindow (total family scales) b N v
+    (site.withMaterialPhases φ tune).observedVelocityWindow (total family scales) b N v
       (sampledPrimarySeedRate count sample shape freq chart order) (β+η) 0 z := by
   classical
   intro v
@@ -111,7 +110,7 @@ theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
   let h:=site.amplitude
   let cells:=fixedLabelCells (Fintype.card (Label family))
   let law:=primaryAtomicLaw (mass family scales)
-  let tab:=fun b=>WeightCarrierTable.integer W.weight W.label ((L₀).phase b) ((L₀).wavelength b)
+  let tab:=fun b=>WeightCarrierTable.integer W.weight W.label ((site.withMaterialPhases φ tune).phase b) ((site.withMaterialPhases φ tune).wavelength b)
   have hy : 0≤y := by rcases receiver with rfl|rfl <;> linarith
   have vSmall:(v:ℝ)≤1 :=
     (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small hy)).trans_eq Real.sqrt_one
@@ -120,7 +119,7 @@ theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
   intro i
   obtain ⟨d,O,center,ξ,P,S,ρ,C,tiny,floor,wave,op,inz,target,letter,sampled,nc,price,
     frequency,placed,re,im⟩:=source i
-  let e:=(L₀).chart (cover.source i)
+  let e:=(site.withMaterialPhases φ tune).chart (cover.source i)
   let d₀:=registeredPrimaryWidth d
   let T:=materialIntegerPhase (Finsupp.single () (2:ℤ)) (fun _:Unit=>fun x=>ξ (x-center))
     (fun _:Unit=>(d₀:ℝ)^2)
@@ -135,8 +134,8 @@ theorem broad_observed_velocity (family:Fin depth→PhysicalBand n M)
     rw [positions family scales positive]
     change r • (raw family).realPosition i (e.symm x)=_ ∧ r • (raw family).imagPosition i (e.symm x)=_
     rw [(placed x hx).1,(placed x hx).2,smul_smul,smul_smul]
-  have jets:=broad_native_velocity i (.inl i.val) (tab (cover.source i)) ((L₀).phase (cover.source i))
-    ((L₀).wavelength (cover.source i)) rfl e (nativeChart_mem_maximalAtlas ((L₀).atlas.smoothChart _) _ _)
+  have jets:=broad_native_velocity i (.inl i.val) (tab (cover.source i)) ((site.withMaterialPhases φ tune).phase (cover.source i))
+    ((site.withMaterialPhases φ tune).wavelength (cover.source i)) rfl e (nativeChart_mem_maximalAtlas ((site.withMaterialPhases φ tune).atlas.smoothChart _) _ _)
     ((cells.positions law id (raw family)).imagSmooth i) order d tiny wave
     O (cover.body i) op inz target center ξ P S (r*ρ) (C*h^(-η)) letter readSlot re im
   let srcFee:=|r*ρ| * (2*(C*h^(-η)))*(1+(2:ℝ)^order*‖ξ‖)
