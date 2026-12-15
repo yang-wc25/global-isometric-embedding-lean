@@ -162,7 +162,7 @@ theorem projected_residual
   intro y _
   change H y (P y s) - H y s - H y (fderiv ℝ P c (y-c) s) =
     H y (P y s - P c s - fderiv ℝ P c (y-c) s)
-  rw [plane,map_sub,map_sub]
+  rw [plane, map_sub (H y), map_sub (H y)]
 
 /-- The two physical quadratures use exactly the same frame, centre and
 prepaid projection jet. No positivity of the source price is needed. -/
