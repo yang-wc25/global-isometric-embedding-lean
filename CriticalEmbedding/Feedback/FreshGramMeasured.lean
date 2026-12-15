@@ -69,7 +69,9 @@ theorem fresh_measured_angular_bound (p : ℕ) (lo hi : σ → ℝ) (width : ∀
   intro degree slots room Q H unit lost small
   have gram := fresh_table_gram_exact x μ cx Q room
   have target : (∑ j, Q.weight j • m (Q.node j)) = ∫ θ, m θ ∂μ := by
-    simpa only [m,freshMomentFeatures,ContinuousLinearMap.fst_apply,one_smul] using
+    have massOne (z : Θ) : (ContinuousLinearMap.fst ℝ ℝ (FreshBasisRows σ p))
+        (freshMomentFeatures x p z) = 1 := rfl
+    simpa only [massOne,one_smul] using
       gram (ContinuousLinearMap.fst ℝ ℝ (FreshBasisRows σ p))
   obtain ⟨l,fee,limit,paid⟩ := buy Q.node Q.weight H (fun j => (Q.positive j).le) unit gram small
   refine ⟨l,fee,limit,?_⟩
@@ -82,7 +84,7 @@ theorem fresh_measured_angular_bound (p : ℕ) (lo hi : σ → ℝ) (width : ∀
     constructor <;> linarith
   refine ⟨cost,?_⟩
   intro P Y inst₁ inst₂ read linear q
-  have nn (θ) : 0 ≤ bill θ := (half_nonneg (hi θ)).trans (cost θ).1
+  have nn (θ) : 0 ≤ bill θ := (div_nonneg (hi θ) (by norm_num : (0:ℝ) ≤ 2)).trans (cost θ).1
   have join :
       read (∑ i, fun o => P.chartMean (site.chart o) i) =
         (mass*jac*α^2) • ∑ i, (Q.weight i * (1 + l (m (Q.node i)))) • q (Q.node i) := by
