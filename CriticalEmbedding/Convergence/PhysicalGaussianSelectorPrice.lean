@@ -138,7 +138,12 @@ theorem bounded_singleton_profiles
   have mem : v ∈ K := by
     constructor
     · simp only [Prod.norm_def,max_le_iff] at bounded
-      simpa only [v,K₀,D₀,D₁,D₂,Set.mem_prod,Metric.mem_closedBall,dist_zero_right] using And.intro width bounded
+      have ball {A : Type} [NormedAddCommGroup A] (z : A) (hz : ‖z‖ ≤ value) :
+          z ∈ Metric.closedBall (0:A) value := Metric.mem_closedBall.mpr ((dist_zero_right z).le.trans hz)
+      exact ⟨width,ball (A:=StrongDual ℝ X) _ bounded.1,
+        ball (A:=X →L[ℝ] StrongDual ℝ X) _ bounded.2.1,
+        ball (A:=X →L[ℝ] StrongDual ℝ X) _ bounded.2.2.1,
+        ball (A:=Y) _ bounded.2.2.2.1,ball (A:=Y) _ bounded.2.2.2.2⟩
     · change ∀ u : X, damp*‖u‖^2 ≤ (P v).damping u u
       rw [representation]
       exact floor
