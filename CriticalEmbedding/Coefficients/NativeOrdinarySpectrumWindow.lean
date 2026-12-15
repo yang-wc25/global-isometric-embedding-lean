@@ -30,16 +30,18 @@ theorem table_basis (B : I → A →L[ℝ] Y →L[ℝ] ℝ)
     (entries : ∀ i k,B i (r ν) (l k)=M i k) :
     openingReadTable B r l (Pi.single ν 1)=M := by
   let w : Fin 2 → Matrix I K ℝ := fun j => Matrix.of (fun i k => B i (r j) (l k))
-  have hw : openingReadTable B r l (Pi.single ν 1) = w ν := physicalPairMap_single w ν
+  have hw : openingReadTable B r l (Pi.single ν 1) = w ν := by
+    change (Pi.basisFun ℝ (Fin 2)).constr ℝ w (Pi.single ν 1) = w ν
+    simpa only [Pi.basisFun_apply] using (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ w ν
   exact hw.trans (Matrix.ext entries)
 
 theorem table_eq (B : I → A →L[ℝ] Y →L[ℝ] ℝ)
     (r : Fin 2 → A) (l : K → Y) (M : Fin 2 → Matrix I K ℝ)
     (entries : ∀ ν i k,B i (r ν) (l k)=M ν i k) :
-    openingReadTable B r l=physicalPairMap M := by
+    openingReadTable B r l=(Pi.basisFun ℝ (Fin 2)).constr ℝ M := by
   let w : Fin 2 → Matrix I K ℝ := fun j => Matrix.of (fun i k => B i (r j) (l k))
   have eq : w=M := funext fun ν => Matrix.ext (entries ν)
-  exact congrArg physicalPairMap eq
+  exact congrArg (fun u : Fin 2 → Matrix I K ℝ => (Pi.basisFun ℝ (Fin 2)).constr ℝ u) eq
 
 theorem reserve_of_opened_frames
     (X : I → A →L[ℝ] Y →L[ℝ] ℝ) (F : I → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ)
