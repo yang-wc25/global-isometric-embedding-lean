@@ -406,4 +406,161 @@ theorem native_sampled_packet_failure {Cut : Type*} [Fintype Cut] [DecidableEq C
 #print axioms nativeSampledPacketFailure
 #print axioms native_sampled_packet_failure
 
+/-- The one tag used by the physical lattice has exactly the count and
+velocity price of its installed primary, even after the metric reserve.
+No equality of the inverse rates or of the mean prices is asserted. -/
+theorem native_sampled_single_tag {Test : Type*} [Fintype Test]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (atlas : BufferedScalarAtlas L n M) (geo : MixedPriceGeometry atlas)
+    {r index₀ : ℕ} {book : SpatialGridPriceBook}
+    {collar : MaterialPhaseCollar atlas geo.window}
+    {orders : ℕ → SamplingOrders} {loss : ℕ → SamplingLosses Test}
+    {minimum : ℕ → ℝ} {rawPrice : ℕ → Pos} {metric : Pos}
+    {menu : HistoryMenu Unit Test} {required : HistoryFloor}
+    (quoted : MenuReceipt (q:=q) j dual basis atlas geo collar orders loss minimum rawPrice
+      metric menu required r index₀ book) :
+    let request := menu r (book.quoteHistory r) index₀ ()
+    let tag := sampledSeed atlas geo r (loss r) request
+    samplingAt (q:=q) j dual basis atlas geo book r =
+      earlySampling (q:=q) j dual basis atlas geo r (loss r) ∧
+    (book.seed r).primaryCount = tag.primaryCount ∧ (book.seed r).primary = tag.primary := by
+  intro request tag
+  let common := HistoryMenu.tariff menu r (book.quoteHistory r) index₀
+  let reserved := common.reserve n r index₀ (rawPrice r) metric
+  have totals := HistoryMenu.tariff_totals menu r (book.quoteHistory r) index₀
+  have mulEq : common.multiplicity = request.multiplicity := by
+    simpa only [Fintype.sum_unique] using totals.multiplicity
+  have nodeEq : common.nodes = request.nodes := by
+    simpa only [Fintype.sum_unique] using totals.nodes
+  have massEq : common.mass = request.mass := by
+    simpa only [Fintype.sum_unique] using totals.mass
+  have intensityEq : common.intensity = request.intensity := by
+    simpa only [Fintype.sum_unique] using totals.intensity
+  have shapeEq : common.shape = request.shape := by
+    simpa only [Fintype.sum_unique] using totals.shape
+  have freqEq : common.frequency = request.frequency := by
+    simpa only [Fintype.sum_unique] using totals.frequency
+  have seed : book.seed r = sampledSeed atlas geo r (loss r) reserved := quoted.2.2.2.1
+  constructor
+  · unfold samplingAt
+    rw [seed]
+    exact earlySampling_eq (q:=q) j dual basis atlas geo r (loss r)
+      {reserved with inverse := book.inverse r}
+  rw [seed]
+  let summarize := fun p : SamplingPrices Test => sampledSeed atlas geo r (loss r) p
+  let live := summarize reserved
+  have count : live.primaryCount.coefficient = tag.primaryCount.coefficient := by
+    change ((common.multiplicity*common.nodes:ℕ):ℝ≥0)*(2*2+5)^n =
+      ((request.multiplicity*request.nodes:ℕ):ℝ≥0)*(2*2+5)^n
+    rw [mulEq,nodeEq]
+  have speed : live.primary.coefficient = tag.primary.coefficient := by
+    let g := quarticFeedbackOrder (samplingGrade r) (nativeGridFeedbackDepth n r)
+    let chart := returnedVelocityAtlasBudget atlas geo.window geo.closed geo.inside
+      (samplingGrade r) (nativeGridFeedbackDepth n r)
+    change live.primaryCount.coefficient*(chart*(common.mass*common.intensity*common.shape*
+      (1+(2:ℝ≥0)^g*common.frequency))) =
+      tag.primaryCount.coefficient*(chart*(request.mass*request.intensity*request.shape*
+        (1+(2:ℝ≥0)^g*request.frequency)))
+    rw [count,massEq,intensityEq,shapeEq,freqEq]
+  have sameRate (a b : ForcingSeedRate) (fee : a.coefficient = b.coefficient)
+      (exponent : a.loss = b.loss) : a = b := by
+    cases a
+    cases b
+    cases fee
+    cases exponent
+    rfl
+  exact ⟨sameRate live.primaryCount tag.primaryCount count rfl,
+    sameRate live.primary tag.primary speed rfl⟩
+
+/-- Deliver the actual second solve and retain the obstruction on
+the resulting third or fourth spectrum. The sole tag keeps its own
+velocity and count, while the mixed slots use the common inverse prices. -/
+theorem native_sampled_second_paid {Test : Type*} [Fintype Test]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (book : SpatialGridPriceBook) (r : ℕ) (base : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ)
+    (packet : Fin 3 → ℝ≥0) (owner : Fin 2 → ℝ≥0) (gap : Fin 3 → Pos)
+    {index₀ : ℕ} {collar : MaterialPhaseCollar base.atlas base.window}
+    {orders : ℕ → SamplingOrders} {loss : ℕ → SamplingLosses Test}
+    {minimum : ℕ → ℝ} {rawPrice : ℕ → Pos} {metric : Pos}
+    {menu : HistoryMenu Unit Test} {required : HistoryFloor}
+    (quoted : MenuReceipt (q:=q) j dual basis base.atlas
+      ⟨base.window,base.closed,base.inside⟩ collar orders loss minimum rawPrice
+      metric menu required r index₀ book)
+    (tagged : registeredTaggedReceiver (q:=q) j dual basis book r base phase wave
+      packet owner gap (loss r) (menu r (book.quoteHistory r) index₀ ())) :
+    let site := base.withMaterialPhases phase wave
+    let geo : MixedPriceGeometry base.atlas := ⟨base.window,base.closed,base.inside⟩
+    let par := samplingAt (q:=q) j dual basis base.atlas geo book r
+    let mesh : Pos := ⟨Real.sqrt (base.amplitude^blockExponent r),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos base.positive _)⟩
+    ∀ (origins : L → X) (box : Finset (Fin n → ℤ))
+      (stencil : ∀ a z, z ∈ tsupport (base.atlas.part a) →
+        gridCardinalStencil (nativeChart (base.chart a) (origins a) mesh z) ⊆ box),
+    let cuts := (Finset.univ ×ˢ box : Finset (L × (Fin n → ℤ)))
+    let part := physicalGridPartition base.atlas base.center base.scale origins mesh box stencil
+    let sub : ∀ t, tsupport (part t) ⊆ (base.chart t.val.1).source :=
+      fun t ↦ ((physicalGridPartition_spec base.atlas base.center base.scale origins
+        mesh box stencil).2.2.2 t).trans (base.atlas.subordinate t.val.1)
+    ∀ (U : Weight) (cover : MixedPrimaryCover site U),
+      (∃ P : PrimaryFeedbackComponents site (samplingGrade r) 1 1, P.selected = U) →
+      U.weight.mean = 0 →
+      cover.countRate ≤ (book.seed r).primaryCount.coefficient →
+      (cover.loss:ℝ) ≤ ((book.seed r).primaryCount.loss:ℝ)*(par.β+par.η) →
+      (∀ k : Fin 3, ∀ y : ℝ, y = blockExponent r ∨ y = blockExponent r+2*par.β →
+        let width : Pos := ⟨Real.sqrt (base.amplitude^y),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos base.positive _)⟩
+        ∀ a, ∀ z ∈ base.obs a, site.observedVelocityWindow U a
+          (quarticFeedbackSourceOrder (samplingGrade r) (nativeGridFeedbackDepth n r) k)
+          width (book.seed r).primary (par.β+par.η) 0 z) →
+      registeredRoomPalettes base phase wave cover (fun t : ↥cuts ↦ t.val.1) part sub
+        (fun t ↦ registeredWideWindow base origins mesh t.val.1 t.val.2) →
+      ∀ first : MaterialGridMeanData (q:=q) j dual basis base phase wave r (samplingGrade r)
+        (fun t ↦ MaterialGridKernelCosts.rates basis (book.inverse r t)) (book.seed r) U U U 0,
+      let G₂ := secondPriceGrid site U cover (fun t : ↥cuts ↦ t.val.1) part sub
+      let idx := fun t : ↥cuts => t.val.2
+      let origin := fun t : ↥cuts => t.val.1
+      let masks := fun t ↦ tsupport (part t)
+      let balls := fun t ↦ nativeHarmonicWindow base origins mesh (origin t) (idx t)
+      (∀ (W Z : Weight) (i : Fin 3) (two : 1 ≤ i.val → W.hasLetterOrder 2)
+            (three : 2 ≤ i.val → Z.hasLetterOrder 3),
+            (1 ≤ i.val → W.carriedByRooms balls (fun t ↦ U.occupiedLetters (masks t))) →
+            (2 ≤ i.val → Z.carriedByRooms balls
+              (fun t ↦ U.occupiedLetters (masks t) ∪ W.occupiedLetters (masks t))) →
+            let G := on_rooms site U W Z i cover.hasLetterOrder two three origin part sub
+            registeredMixedReadings (q:=q) j dual basis base phase wave r (samplingGrade r)
+              (book.seed r) (book.inverse r) (book.kernel r) origins mesh idx G) →
+      (∀ a, (mixedGridLabel G₂.labels a).support.card ≤ 1 →
+        nativeSampledSlot (q:=q) j dual basis base phase wave r book origins mesh idx G₂ a
+          (packet 0) (owner 0) (gap 0)) →
+      nativeSampledSecondResult (q:=q) j dual basis base phase wave r book origins mesh
+        idx cover origin part sub packet owner gap first ∧
+      nativeSampledPacketFailure (q:=q) j dual basis base phase wave r book origins mesh
+        idx cover origin part sub packet owner gap first := by
+  intro site geo par mesh origins box stencil cuts part sub U cover selected zero count lossPaid
+    velocity rooms first G₂ idx origin masks balls mixed pure
+  have bought := native_sampled_second (q:=q) j dual basis book r base phase wave
+    packet owner gap (loss r) (menu r (book.quoteHistory r) index₀ ()) tagged
+      origins box stencil U cover selected zero
+  obtain ⟨same,countEq,velocityEq⟩ := native_sampled_single_tag
+    (q:=q) j dual basis base.atlas geo quoted
+  have firstMixed := mixed U U 0 (by intro h; omega) (by intro h; omega)
+    (by intro h; omega) (by intro h; omega)
+  have readings := (native_sampled_slots_iff (q:=q) j dual basis base phase wave r book
+    origins mesh idx G₂ first (packet 0) (owner 0) (gap 0)).mpr ⟨firstMixed,pure⟩
+  have next : nativeSampledSecondResult (q:=q) j dual basis base phase wave r book origins mesh
+      idx cover origin part sub packet owner gap first := by
+    unfold par at lossPaid velocity
+    rw [countEq] at count
+    rw [countEq,same] at lossPaid
+    rw [velocityEq,same] at velocity
+    exact bought count lossPaid velocity rooms first readings
+  exact ⟨next,native_sampled_packet_failure (q:=q) j dual basis base phase wave r book
+    origins mesh idx cover origin part sub packet owner gap first next mixed⟩
+
+#print axioms native_sampled_single_tag
+#print axioms native_sampled_second_paid
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
