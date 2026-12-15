@@ -990,7 +990,7 @@ def materialGridMeanData_stage2_of_tight_right_bands
     { site with
         demand := smulSymTensor A_tight⁻¹
           (mixedFourthZeroTensor (site.withMaterialPhases phase wave) A B C) }
-  have meanRight : MaterialGridMeanData (q := q) j βb basis auxSite phase wave r m rawRates rawCost₀
+  let meanRight : MaterialGridMeanData (q := q) j βb basis auxSite phase wave r m rawRates rawCost₀
       P₀ V₀ Z₀ 0 :=
     materialGridMeanData_stage0_relabelToRight j βb basis auxSite phase wave r m rawRates rawCost₀
       family s hs V₀ Z₀ mean₀
@@ -1241,8 +1241,8 @@ theorem quarticComponentSolve_append
   have hW : QuarticWeight.fromComponents «D».wavelength P V = appendQuarticWeight W₁ W₂ := by
     subst hW₁ hW₂
     refine quarticWeight_ext_sameCount rfl ?_ ?_ rfl
-    · funext a; cases finSumFinEquiv.symm a <;> rfl
-    · funext a; cases finSumFinEquiv.symm a <;> rfl
+    · funext a; dsimp only [V]; cases finSumFinEquiv.symm a <;> rfl
+    · funext a; dsimp only [V]; cases finSumFinEquiv.symm a <;> rfl
   refine ⟨N₁ + N₂, «D», {P}, fun _ a ↦ {V a}, ?_, ?_, ?_, ⟨P, rfl, ?_⟩, ?_⟩
   · rintro W ⟨P', hP', V', hV', rfl⟩
     have eP : P' = P := hP'
