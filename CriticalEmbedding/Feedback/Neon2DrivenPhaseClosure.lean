@@ -10,7 +10,7 @@ Upgrades `Neon2PhaseDecoupledClosure` on four concrete fronts without duplicatin
 any existing interface:
 
 1. **Factor-3 Pre-State Entry Limit (`exists_driven_twoTier_entry_limit`)**:
-   Scales `exists_twoTier_atomic_entry_limit` by `(1 / 3 : ℝ) ^ (80 : ℝ)` so that ALL three stages
+   Uses the pre-state occupied entry limit so that ALL three stages
    (`0, 1, 2`) satisfy `3 * M_i * h ^ (1 / 80) ≤ 1` (and hence `2 * M_i * h ^ (1 / 80) ≤ 1`) with
    **ZERO change** to `twoTierSampling`, `K₁p`, `mid₁p`, or `K₂f`. This single pre-state limit
    simultaneously funds W3 Round 3 (`UnscaledDrivenOwnerSolve`, factor `2`) AND W3 Round 4
@@ -200,7 +200,7 @@ def emptyRightBandCover {n levelsR : ℕ} {«ι» M : Type*} [Fintype «ι»]
   simp [hempty]
 
 /-- **Factor-3 Pre-State Driven Entry Limit**:
-Multiplies `exists_twoTier_atomic_entry_limit` by `(1 / 3 : ℝ) ^ (80 : ℝ)` with ZERO change to
+Uses the occupied-entry proof with ZERO change to
 `twoTierSampling`, `K₁p`, `mid₁p`, or `K₂f`. Funds BOTH:
 - W3 Round 3 Regime B (`2 * M_i * h ^ (1 / 80) ≤ 1`), AND
 - W3 Round 4 Raw Regime (`3 * M_i * h ^ (1 / 80) ≤ 1`),
@@ -271,43 +271,9 @@ theorem exists_driven_twoTier_entry_limit
         ((cntRate.coefficient : ℝ) *
           forcingTransitionPrice (transAt 2) (quarticFeedbackBase m₀ depthₛ 2) * (C_err : ℝ)) *
           h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1) := by
-  intro depthₛ ratesₛ cutsₛ pricesOf bookOf fixed₀ fixed₁ singleCount₀ src₀ rate₀ extra₀
-    middle₁ singleCount₁ src₁ rate₁ extra₁ K₁p mid₁p K₂f samp fullLim transAt cntRate
-  obtain ⟨lim0, hleFull0, hle10, hGates0⟩ :=
-    exists_twoTier_atomic_entry_limit (q := q) j β basis atlas win r m₀ rawRates
-      kernels cost₁ C_P C_M E₀ freq K_slow C_err γ_err hγ fraction
-  let scale3 : ℝ := (1 / 3 : ℝ) ^ (80 : ℝ)
-  have hscale3Pos : 0 < scale3 := by positivity
-  have hscale3Le1 : scale3 ≤ 1 :=
-    Real.rpow_le_one (by positivity) (by norm_num) (by norm_num)
-  let lim : Pos := ⟨scale3 * (lim0 : ℝ), mul_pos hscale3Pos lim0.property⟩
-  have hlimLe0 : (lim : ℝ) ≤ (lim0 : ℝ) :=
-    mul_le_of_le_one_left lim0.property.le hscale3Le1
-  refine ⟨lim, hlimLe0.trans hleFull0, hlimLe0.trans hle10, ?_⟩
-  intro h hp hle
-  have hle0 : h ≤ (lim0 : ℝ) := hle.trans hlimLe0
-  let h' : ℝ := (3 : ℝ) ^ (80 : ℝ) * h
-  have hh'pos : 0 < h' := mul_pos (by positivity) hp
-  have h3mul : (3 : ℝ) ^ (80 : ℝ) * scale3 = 1 := by
-    dsimp only [scale3]
-    rw [← Real.mul_rpow (by positivity) (by positivity)]
-    norm_num
-  have hh'le : h' ≤ (lim0 : ℝ) := by
-    calc
-      h' = (3 : ℝ) ^ (80 : ℝ) * h := rfl
-      _ ≤ (3 : ℝ) ^ (80 : ℝ) * (scale3 * (lim0 : ℝ)) := mul_le_mul_of_nonneg_left hle (by positivity)
-      _ = ((3 : ℝ) ^ (80 : ℝ) * scale3) * (lim0 : ℝ) := by ring
-      _ = (lim0 : ℝ) := by rw [h3mul, one_mul]
-  have hrpow : h' ^ (1 / 80 : ℝ) = 3 * h ^ (1 / 80 : ℝ) := by
-    dsimp only [h']
-    rw [Real.mul_rpow (by positivity) hp.le, ← Real.rpow_mul (by positivity)]
-    norm_num
-  obtain ⟨hmov0', _, hmov1', _, hmov2', _⟩ := hGates0 h' hh'pos hh'le
-  obtain ⟨_, herr0, _, herr1, _, herr2⟩ := hGates0 h hp hle0
-  refine ⟨?_, herr0, ?_, herr1, ?_, herr2⟩
-  · rw [hrpow] at hmov0'; linarith only [hmov0']
-  · rw [hrpow] at hmov1'; linarith only [hmov1']
-  · rw [hrpow] at hmov2'; linarith only [hmov2']
+  exact CriticalEmbedding.Feedback.Neon2OccupiedNonzero.exists_driven_twoTier_entry_limit
+    (q := q) j β basis atlas win r m₀ rawRates kernels cost₁ C_P C_M E₀ freq K_slow
+    C_err γ_err hγ fraction
 
 end AlignmentAndEntryLimit
 
