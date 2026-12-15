@@ -95,7 +95,7 @@ theorem charged_profile_stress {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
       (preclosedStressPrice N j cG G₀ b d (‖lift‖*(P/W^2))) :=
     ForcingJet.harmonic_covector_stress (H:=conn) j G op sub value pay
   exact full.increase (preclosedStressPrice_le_unit N j hc hg b d narrow
-    (m:=P/W^2/(d:ℝ)) (move:=‖lift‖) (by positivity) (norm_nonneg _)
+    (m:=P/W^2/(d:ℝ)) (move:=‖lift‖) (by positivity) lift.opNorm_nonneg
       (le_of_eq (by rw [mul_assoc,div_mul_cancel₀ _ hd.ne'])))
 
 theorem charged_profile_terms {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
@@ -138,8 +138,10 @@ theorem charged_profile_terms {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
         _ ≤ (2:ℝ)^N*(H*(amount/W^2/(d:ℝ)))*(‖u‖*A)*(W^2) :=
           le_mul_of_one_le_right p₁.budget.2.1 (one_le_pow₀ one)
         _ = _ := by unfold cost;field_simp <;> ring
-    · exact p₂.increase (le_of_eq (by unfold cost; change (2:ℝ)^N*(H*(amount/W^2/(d:ℝ)))*
-        (‖u‖*(W^2*((d:ℝ)*A))) = _; field_simp <;> ring))
+    · refine p₂.increase (le_of_eq ?_)
+      change (2:ℝ)^N*(H*(amount/W^2/(d:ℝ)))*(‖u‖*(W^2*((d:ℝ)*A))) = cost
+      unfold cost
+      field_simp <;> ring
   have all:=both c center
   exact ⟨⟨all.1.smooth,all.1.budget.1,all.1.budget.2.1,fun k hk z hz ↦
     (both z hz).1.budget.2.2 k hk z (mem_singleton z)⟩,
