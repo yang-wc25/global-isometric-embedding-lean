@@ -381,8 +381,8 @@ theorem retained_immersion {B : ℕ → TransferBlock} {g : Reference.Draft.Metr
   apply inj
   let R := L.reference ∘ ((L.chart i).symm : X → M)
   change fderiv ℝ R z u = fderiv ℝ R z v at eq
-  change fderiv ℝ (fun y ↦ (L.scale:ℝ)⁻¹ • R y) z u =
-    fderiv ℝ (fun y ↦ (L.scale:ℝ)⁻¹ • R y) z v
+  change fderiv ℝ ((L.scale:ℝ)⁻¹ • R) z u =
+    fderiv ℝ ((L.scale:ℝ)⁻¹ • R) z v
   rw [fderiv_const_smul_field]
   exact congrArg (fun a ↦ (L.scale:ℝ)⁻¹ • a) eq
 
