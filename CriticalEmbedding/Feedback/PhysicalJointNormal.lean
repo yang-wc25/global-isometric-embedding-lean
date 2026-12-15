@@ -271,4 +271,42 @@ theorem joint_normal_rows_with_fine_source (par : PhysicalFeedbackParameters n s
 
 #print axioms joint_normal_rows_with_fine_source
 
+/-- Reserve the terminal bill before the chart centres or fields are
+known. The additional source is precisely the last-width receipt from
+`joint_normal_rows_with_fine_source`, not a second choice of normals. -/
+theorem joint_fine_assembly_entry
+    (par : PhysicalFeedbackParameters n stage) (angle : par.η < blockExponent stage/400000)
+    (rooms H : ℕ) (bill fineFee : ℝ) (fp : 0 < fineFee) :
+    ∃ limit : Pos, ∀ site : MixedPhysicalSite (ℕ ⊕ ℕ) idx n M,
+      site.exponent = blockExponent stage+2*par.β → site.amplitude ≤ (limit:ℝ) →
+      let fine : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage+2*par.β)),
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      ∀ {cnt : ℕ} {T : Tensor} {v d : Pos}
+        (plans : Fin cnt → NormalPlan.{_,_,0} S site T (N+2) v d)
+        (K fee : ℝ), 0 ≤ K →
+        (∀ a, (normalMeanChartPrice site (N+2):ℝ)*(plans a).price ≤ K) →
+        (∀ x : M, (Finset.univ.filter fun a => x ∈ (plans a).region).card ≤ rooms) →
+        (rooms:ℝ)*K ≤ fee*site.δ^(-1:ℝ) →
+        (∀ a, ∃ src : SourcePrices (plans a).fitted (H+2) fine,
+          (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice (plans a).fitted ≤ |bill|) →
+        ∃ W : Fin cnt → QuarticMeanField n M, (∀ a, RoomRead (plans a) (W a)) ∧
+          ∀ U : PhysicalBand n M,
+            Nonempty (LocalNormals S site (U.withNormals W) (N+2) v fee) ∧
+            Nonempty (LocalNormals S site (U.withNormals W) (H+2) fine fineFee) := by
+  obtain ⟨limit,gate⟩ := history_normal_gate par angle rooms bill fp
+  refine ⟨limit,?_⟩
+  intro site clock enter fine cnt T v d plans K fee nn cap overlap reserve high
+  obtain ⟨unit,_,paid⟩ := gate site.amplitude site.positive enter
+  have up : 1 ≤ site.amplitude^(-par.η) := by
+    rw [Real.rpow_neg site.positive.le]
+    exact (one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)).mpr
+      (Real.rpow_le_one site.positive.le unit par.eta_pos.le)
+  refine assemble_normal_plans_paired plans rooms K fee nn cap overlap reserve
+    H fine bill fineFee high ?_
+  refine (mul_le_mul_of_nonneg_left
+    (le_mul_of_one_le_right (abs_nonneg bill) up) (Nat.cast_nonneg rooms)).trans ?_
+  simpa only [MixedPhysicalSite.δ,clock] using paid
+
+#print axioms joint_fine_assembly_entry
+
 end CriticalEmbedding.Feedback.PhysicalBand
