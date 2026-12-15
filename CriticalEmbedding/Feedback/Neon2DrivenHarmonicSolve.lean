@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
 import CriticalEmbedding.Feedback.Neon2SingleLetterHarmonicBridge
 import CriticalEmbedding.Feedback.SlowSynthesis
 import CriticalEmbedding.Feedback.ActualTerminalFirstSplit
@@ -2557,4 +2558,227 @@ end DownstreamConsumers
 #print axioms unscaled_driven_harmonic_receipts
 
 end CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+end
+
+
+noncomputable section
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 2100000
+set_option synthInstance.maxHeartbeats 220000
+set_option synthInstance.maxSize 4096
+
+open Set Function Metric Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators Classical ContDiff Topology NNReal
+
+namespace CriticalEmbedding.Feedback.Neon2OccupiedNonzero
+
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.RegisteredGridSpectrum
+open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Feedback.PhysicalBand
+open CriticalEmbedding.Feedback.Neon2SplitFourthTensor
+open CriticalEmbedding.Feedback.Neon2TwoScale
+open CriticalEmbedding.Feedback.Neon2UnifiedBudget
+open CriticalEmbedding.Feedback.Neon2TwoScaleCrossResponse
+open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+local notation "Pos" => {s : ℝ // 0 < s}
+local notation "Reg" => (ℕ ⊕ ℕ)
+
+open CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
+open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
+
+private lemma retained_count_bound
+    {«ι» M : Type*} {S : Type} {n q : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) :
+    let depthₛ := nativeGridFeedbackDepth n r
+    let ratesₛ := fun t : Fin 3 => (rawRates t).buffered
+    let prices := K.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+    let par := pricedGridParameters (κ := Reg) (q := q) j β basis atlas win r m₀ rawRates K
+    let cntRate := historyFineCellRate «ι» n prices.primaryCount
+    (cntRate.loss : ℝ) * (par.β + par.η) ≤ blockExponent r / 160 := by
+  intro depthₛ ratesₛ prices par cntRate
+  let inv := nativeGridParameterLoss (κ := Reg) («ι» := «ι») (q := q) (M := M)
+    j β basis r m₀ ratesₛ prices (nativeGridCountRate «ι» n)
+  let Ktot := feedbackLossTotal Finset.univ inv
+  have hK0 : 0 ≤ Ktot := feedbackLossTotal_nonneg _ _
+  have hτ0 : 0 ≤ par.β + par.η := add_nonneg par.beta_pos.le par.eta_pos.le
+  have hle : (cntRate.loss : ℝ) ≤ Ktot := by
+    apply le_trans _ (feedbackLossTotal_term Finset.univ inv (Finset.mem_univ (0 : Fin 3)))
+    dsimp only [inv, nativeGridParameterLoss]
+    have hcl : (cntRate.loss : ℝ) = (prices.primaryCount.loss : ℝ) := by
+      change ((0 + prices.primaryCount.loss : ℝ≥0) : ℝ) = _
+      rw [zero_add]
+    rw [hcl]
+    have hpc0 : (0 : ℝ) ≤ (prices.primaryCount.loss : ℝ) := prices.primaryCount.loss.property
+    have hsrc0 : (0 : ℝ) ≤ (((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M)
+        j β basis m₀ depthₛ ratesₛ prices (nativeGridCountRate «ι» n)).1 0).loss : ℝ) :=
+      ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M)
+        j β basis m₀ depthₛ ratesₛ prices (nativeGridCountRate «ι» n)).1 0).loss.property
+    have one : (1 : ℝ) ≤ (((0 : Fin 3).val + 2 : ℕ) : ℝ) := by norm_num
+    exact (le_mul_of_one_le_left hpc0 one).trans (le_add_of_nonneg_right hsrc0)
+  exact (mul_le_mul_of_nonneg_right hle hτ0).trans
+    (physicalSamplingParameters_stage_total_fee n r Ktot hK0)
+
+/-- All three movement gates are paid directly, at the unchanged sampling. -/
+theorem exists_driven_twoTier_entry_limit
+    {«ι» M : Type*} {S : Type} {n q : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates)
+    (kernels : Fin 3 → MaterialGridKernelCosts)
+    (cost₁ : NativeGridSeedCosts) (C_P C_M E₀ freq K_slow C_err : ℝ≥0)
+    (γ_err : ℝ) (hγ : 2 ≤ γ_err) (fraction : Pos) :
+    let depthₛ := nativeGridFeedbackDepth n r
+    let ratesₛ := fun t : Fin 3 => (rawRates t).buffered
+    let cutsₛ := nativeGridCountRate «ι» n
+    let pricesOf := fun K : NativeGridSeedCosts =>
+      K.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+    let bookOf := fun K : NativeGridSeedCosts =>
+      prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ (pricesOf K) cutsₛ
+    let fixed₀ := prestateHarmonicFixed n r m₀ 0 freq K_slow
+    let fixed₁ := prestateHarmonicFixed n r m₀ 1 freq K_slow
+    let singleCount₀ := historyFineCellRate «ι» n (pricesOf cost₁).primaryCount
+    let src₀ := ((bookOf cost₁).1 0).positiveRate
+    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ prestateDrivenGrowth
+    let extra₀ := (pricesOf cost₁).chart 0 * (singleCount₀.times rate₀).coefficient
+    let middle₁ := historyFineReturnBook cost₁ 0 extra₀
+    let singleCount₁ := historyFineCellRate «ι» n (pricesOf middle₁).primaryCount
+    let src₁ := ((bookOf middle₁).1 1).positiveRate
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ prestateDrivenGrowth
+    let extra₁ := (pricesOf middle₁).chart 1 * (singleCount₁.times rate₁).coefficient
+    let K₁p := twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let mid₁p := twoTierMiddle₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let K₂f := twoTierCost₂Final (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let samp := twoTierSampling (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let fullLim : Pos := (exists_twoTier_full_entry_limit (q := q) j β basis atlas win r m₀ rawRates
+      kernels cost₁ extra₀ extra₁ C_P fraction C_M E₀).choose
+    let transAt := fun i : Fin 3 =>
+      atlas.integerPacketTransitionCost win.window win.closed win.inside (quarticFeedbackBase m₀ depthₛ i)
+    let cntRate := historyFineCellRate «ι» n (pricesOf cost₁).primaryCount
+    ∃ limit : Pos,
+      (limit : ℝ) ≤ (fullLim : ℝ) ∧
+      (limit : ℝ) ≤ 1 ∧
+      (∀ h : ℝ, 0 < h → h ≤ (limit : ℝ) →
+        -- Stage 0 (`K₁p`) factor-3 movement & error gates
+        (3 * (cntRate.coefficient : ℝ) *
+          (harmonicObservedMovementFactor (quarticFeedbackBase m₀ depthₛ 0) (transAt 0) freq * (K_slow : ℝ)) *
+          (((bookOf K₁p).1 0).positiveRate.coefficient : ℝ)) * h ^ (1 / 80 : ℝ) ≤ 1 ∧
+        ((cntRate.coefficient : ℝ) *
+          forcingTransitionPrice (transAt 0) (quarticFeedbackBase m₀ depthₛ 0) * (C_err : ℝ)) *
+          h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1 ∧
+        -- Stage 1 (`mid₁p`) factor-3 movement & error gates
+        (3 * (cntRate.coefficient : ℝ) *
+          (harmonicObservedMovementFactor (quarticFeedbackBase m₀ depthₛ 1) (transAt 1) freq * (K_slow : ℝ)) *
+          (((bookOf mid₁p).1 1).positiveRate.coefficient : ℝ)) * h ^ (1 / 80 : ℝ) ≤ 1 ∧
+        ((cntRate.coefficient : ℝ) *
+          forcingTransitionPrice (transAt 1) (quarticFeedbackBase m₀ depthₛ 1) * (C_err : ℝ)) *
+          h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1 ∧
+        -- Stage 2 (`K₂f`) factor-3 movement & error gates
+        (3 * (cntRate.coefficient : ℝ) *
+          (harmonicObservedMovementFactor (quarticFeedbackBase m₀ depthₛ 2) (transAt 2) freq * (K_slow : ℝ)) *
+          (((bookOf K₂f).1 2).positiveRate.coefficient : ℝ)) * h ^ (1 / 80 : ℝ) ≤ 1 ∧
+        ((cntRate.coefficient : ℝ) *
+          forcingTransitionPrice (transAt 2) (quarticFeedbackBase m₀ depthₛ 2) * (C_err : ℝ)) *
+          h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1) := by
+  intro depthₛ ratesₛ cutsₛ pricesOf bookOf fixed₀ fixed₁ singleCount₀ src₀ rate₀ extra₀
+    middle₁ singleCount₁ src₁ rate₁ extra₁ K₁p mid₁p K₂f samp fullLim transAt cntRate
+  let M₀ : ℝ := 3 * (cntRate.coefficient : ℝ) *
+    (harmonicObservedMovementFactor (quarticFeedbackBase m₀ depthₛ 0) (transAt 0) freq * (K_slow : ℝ)) *
+    (((bookOf K₁p).1 0).positiveRate.coefficient : ℝ)
+  let M₁ : ℝ := 3 * (cntRate.coefficient : ℝ) *
+    (harmonicObservedMovementFactor (quarticFeedbackBase m₀ depthₛ 1) (transAt 1) freq * (K_slow : ℝ)) *
+    (((bookOf mid₁p).1 1).positiveRate.coefficient : ℝ)
+  let M₂ : ℝ := 3 * (cntRate.coefficient : ℝ) *
+    (harmonicObservedMovementFactor (quarticFeedbackBase m₀ depthₛ 2) (transAt 2) freq * (K_slow : ℝ)) *
+    (((bookOf K₂f).1 2).positiveRate.coefficient : ℝ)
+  let E₀' : ℝ := (cntRate.coefficient : ℝ) *
+    forcingTransitionPrice (transAt 0) (quarticFeedbackBase m₀ depthₛ 0) * (C_err : ℝ)
+  let E₁' : ℝ := (cntRate.coefficient : ℝ) *
+    forcingTransitionPrice (transAt 1) (quarticFeedbackBase m₀ depthₛ 1) * (C_err : ℝ)
+  let E₂' : ℝ := (cntRate.coefficient : ℝ) *
+    forcingTransitionPrice (transAt 2) (quarticFeedbackBase m₀ depthₛ 2) * (C_err : ℝ)
+  let B_mov : ℝ := max 1 (max M₀ (max M₁ M₂))
+  let B_err : ℝ := max 1 (max E₀' (max E₁' E₂'))
+  have hBmov : 0 < B_mov := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have hBerr : 0 < B_err := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  let capMov : ℝ := (1 / B_mov) ^ (80 : ℝ)
+  let capErr : ℝ := (1 / B_err) ^ (2 : ℝ)
+  have hcapMov : 0 < capMov := Real.rpow_pos_of_pos (div_pos one_pos hBmov) _
+  have hcapErr : 0 < capErr := Real.rpow_pos_of_pos (div_pos one_pos hBerr) _
+  let lim : Pos := ⟨min (min (fullLim : ℝ) 1) (min capMov capErr),
+    lt_min (lt_min fullLim.property one_pos) (lt_min hcapMov hcapErr)⟩
+  have hleFull : (lim : ℝ) ≤ (fullLim : ℝ) := (min_le_left _ _).trans (min_le_left _ _)
+  have hle1 : (lim : ℝ) ≤ 1 := (min_le_left _ _).trans (min_le_right _ _)
+  have hleMov : (lim : ℝ) ≤ capMov := (min_le_right _ _).trans (min_le_left _ _)
+  have hleErr : (lim : ℝ) ≤ capErr := (min_le_right _ _).trans (min_le_right _ _)
+  have hcntτ : (cntRate.loss : ℝ) * (samp.β + samp.η) ≤ blockExponent r / 160 :=
+    retained_count_bound (q := q) j β basis atlas win r m₀ rawRates
+      (twoTierCost₂ (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P)
+  have hhalf_le : (1 / 2 : ℝ) ≤ γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η) := by
+    have he := blockExponent_le r
+    linarith only [he,hγ,hcntτ]
+  refine ⟨lim, hleFull, hle1, fun h hp hle => ?_⟩
+  have hh1 : h ≤ 1 := hle.trans hle1
+  have hpowMov : h ^ (1 / 80 : ℝ) ≤ 1 / B_mov := by
+    have hb := Real.rpow_le_rpow hp.le (hle.trans hleMov) (by norm_num : (0 : ℝ) ≤ 1 / 80)
+    dsimp only [capMov] at hb
+    rw [← Real.rpow_mul (div_pos one_pos hBmov).le,
+      show (80 : ℝ) * (1 / 80 : ℝ) = 1 by norm_num, Real.rpow_one] at hb
+    exact hb
+  have hpowErr : h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1 / B_err := by
+    have h1 : h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ h ^ (1 / 2 : ℝ) :=
+      Real.rpow_le_rpow_of_exponent_ge hp hh1 hhalf_le
+    have hb := Real.rpow_le_rpow hp.le (hle.trans hleErr) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    dsimp only [capErr] at hb
+    rw [← Real.rpow_mul (div_pos one_pos hBerr).le,
+      show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, Real.rpow_one] at hb
+    exact h1.trans hb
+  have mkMov (M_val : ℝ) (hMle : M_val ≤ B_mov) : M_val * h ^ (1 / 80 : ℝ) ≤ 1 := by
+    calc
+      M_val * h ^ (1 / 80 : ℝ) ≤ B_mov * h ^ (1 / 80 : ℝ) :=
+        mul_le_mul_of_nonneg_right hMle (Real.rpow_nonneg hp.le _)
+      _ ≤ B_mov * (1 / B_mov) := mul_le_mul_of_nonneg_left hpowMov hBmov.le
+      _ = 1 := by field_simp [hBmov.ne']
+  have mkErr (E_val : ℝ) (hEle : E_val ≤ B_err) :
+      E_val * h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1 := by
+    calc
+      E_val * h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η))
+          ≤ B_err * h ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) :=
+        mul_le_mul_of_nonneg_right hEle (Real.rpow_nonneg hp.le _)
+      _ ≤ B_err * (1 / B_err) := mul_le_mul_of_nonneg_left hpowErr hBerr.le
+      _ = 1 := by field_simp [hBerr.ne']
+  exact ⟨mkMov M₀ ((le_max_left _ _).trans (le_max_right _ _)),
+    mkErr E₀' ((le_max_left _ _).trans (le_max_right _ _)),
+    mkMov M₁ (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)),
+    mkErr E₁' (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)),
+    mkMov M₂ (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)),
+    mkErr E₂' (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _))⟩
+
+#print axioms exists_driven_twoTier_entry_limit
+
+end CriticalEmbedding.Feedback.Neon2OccupiedNonzero
 end
