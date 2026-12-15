@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.FourthMeasuredCell
+import CriticalEmbedding.Feedback.FourthOwners
 
 /-! Actual per-cell room witnesses. The fourth-only subpartition fixes
 the owner before quantization; there is no assumption that every chart
