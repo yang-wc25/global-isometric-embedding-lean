@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49542284673",
+  "timestamp_utc": "2026-12-15T12:50:04Z",
+  "commit_sha": "e4bb44ffbe04b32fb6a3eeea618b48ac73c593f3",
+  "worker_session": "gh-actions-49542284673",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonJointLayerAndPrepaidBridge"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.prepaidColumnBill",
+    "CriticalEmbedding.Endpoint.product_signed_cover_weight_bounds",
+    "CriticalEmbedding.Endpoint.RoomJointAndPlacedSpec",
+    "CriticalEmbedding.Endpoint.joint_room_and_placed_columns_of_prepared_layout",
+    "CriticalEmbedding.Endpoint.PreparedBandRoomsAt",
+    "CriticalEmbedding.Endpoint.RetainedMeasuredBandAt",
+    "CriticalEmbedding.Endpoint.prepaid_joint_layer_band_mean_and_owner_gate",
+    "CriticalEmbedding.Endpoint.original_metric_joint_layer_dichotomy"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonJointLayerAndPrepaidBridge.lean": {
+      "bytes": 112415,
+      "git_blob_sha": "e3a74f0e1f4d3c31d998647311b595cf5016ecdc"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 347.21,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonJointLayerAndPrepaidBridge",
+      "exit_code": 0,
+      "duration_sec": 340.61,
+      "output_bytes": 3060125
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.64,
+      "output_bytes": 33438
+    }
+  ]
+}
