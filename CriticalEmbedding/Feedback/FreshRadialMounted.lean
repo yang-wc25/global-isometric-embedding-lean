@@ -245,6 +245,7 @@ theorem freshRadial_aperture_support {site : Site} (B : FixedGaussianMaterial si
   have co : Continuous off := (continuous_id.sub continuous_const).const_smul d⁻¹
   have limit (z) (hz : z ∈ tsupport narrow) : ‖off z‖ ≤ 2/ρ := by
     have hit := supp (tsupport_comp_subset_preimage χ (co.const_smul ρ) hz)
+    change ρ • off z ∈ Metric.closedBall (0:X) 2 at hit
     have large : ‖ρ • off z‖ ≤ 2 := by simpa only [Metric.mem_closedBall,dist_zero_right] using hit
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos hp] at large
     exact (le_div_iff₀ hp).mpr ((mul_comm _ _).trans_le large)
@@ -322,9 +323,13 @@ theorem freshRadial_mounted {site : Site} (B : FixedGaussianMaterial site)
       exact empty_subset _
     · exact (nesting.trans inter_subset_right).trans (good zero)
   · funext z
-    rw [re,Pi.smul_apply,smul_smul,absorb]
+    rw [re]
+    change gate z • (B.cutoff (off z) • U z) = gate z • U z
+    rw [smul_smul,absorb]
   · funext z
-    rw [im,Pi.smul_apply,smul_smul,absorb]
+    rw [im]
+    change gate z • (B.cutoff (off z) • V z) = gate z • V z
+    rw [smul_smul,absorb]
   · intro y z t a
     have back : off z = y := GaussianPrimary.offset_centered B.width.property.ne' B.center y
     have keep : gate z * B.cutoff y = gate z := by simpa only [back] using absorb z
