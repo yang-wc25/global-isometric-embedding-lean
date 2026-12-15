@@ -102,7 +102,7 @@ theorem placed_double_observer (tensor:S ≃ₗ[ℝ] SymmetricSquare X)
     ((materialIntegerPhase_unit s (L.phase b) (L.wavelength b) y).trans_ne one_ne_zero)
   by_cases live:ob.symm z∈active
   · rw [if_pos live]
-    have here:ob.symm z∈e.symm '' Z:=live.elim supported (image_mono body)
+    have here:ob.symm z∈e.symm '' Z:=live.elim (fun h ↦ supported h) (fun h ↦ image_mono body h)
     have visible:=window here
     have hc:ob.symm z∈e.source:=site.inside «D».source visible
     have inside:e (ob.symm z)∈Z:=by
