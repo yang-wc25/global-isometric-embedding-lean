@@ -130,6 +130,7 @@ private theorem fresh_site_jets :
       refine ⟨(site.scale:ℝ) • v,?_⟩
       change (site.scale:ℝ)⁻¹ • (fderiv ℝ F z) ((site.scale:ℝ) • v)=_
       rw [map_smul,smul_smul,inv_mul_cancel₀ site.scale.property.ne',one_smul]
+      rfl
   rw [range]
 
 
@@ -170,7 +171,8 @@ theorem fresh_site_material (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     have f : normalizedNormalShapeRow site.σ Fₓ col x =
         ((site.scale:ℝ)*site.slope)⁻¹ • Q (col x) (ShapeResponse.rawHessian Fₓ x) :=
       normalizedNormalShapeRow_eqOn_hessian site.σ Fₓ col hF hx
-    exact b.trans (by rw [hess,map_smul,smul_smul,mul_inv_rev]; exact f.symm)
+    refine b.trans (Eq.trans ?_ f.symm)
+    rw [hess,map_smul,smul_smul,mul_inv_rev]
   apply ContinuousLinearMap.ext
   intro t
   ext i
@@ -270,7 +272,9 @@ theorem fresh_site_marked (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricS
   dsimp only at r s
   simp only [Complex.ofReal_one,one_pow,one_mul] at r s
   have same := funext (fun i => B i hx)
-  exact r.trans (by rw [A hx,same]; exact s.symm)
+  have ae := A hx
+  dsimp only at ae
+  exact r.trans (by rw [ae,same]; exact s.symm)
 
 /-- Scale transfer on the genuine density, retaining both derivatives in
 each velocity. Hence the same integrals enter the measured and the
@@ -296,6 +300,7 @@ theorem fresh_site_energy (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricS
     unfold amp mixedAmplitude
     apply Finset.sum_congr rfl
     intro u _
+    dsimp only
     rw [fresh_site_marked (site:=site) (idx:=idx) basis j frame strength inside normal inj
       H ξ (fs.get u.1) «D» a u.2 t.1.1.2 t.1.2 ht]
   let read := fun (F : A₀ → J₀ → ℂ) =>
