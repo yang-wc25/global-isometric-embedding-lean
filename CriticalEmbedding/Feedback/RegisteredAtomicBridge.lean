@@ -119,7 +119,7 @@ private theorem SameSeedLoss.add_receipt {U V : NativeGridSeedCosts} (h : SameSe
   intro i
   by_cases e : i=a
   · subst i
-    simpa only [historyFineReturnBook,if_pos rfl] using h.2.2 a
+    simpa only [historyFineReturnBook,if_pos rfl,ite_true] using h.2.2 a
   · simpa only [historyFineReturnBook,if_neg e] using h.2.2 i
 
 local notation "d₀" => nativeGridFeedbackDepth n r
