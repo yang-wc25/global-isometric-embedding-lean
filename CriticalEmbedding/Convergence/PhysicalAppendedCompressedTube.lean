@@ -58,7 +58,8 @@ private theorem compressed_span (hn : 1 ≤ n)
       _ = d/Real.sqrt t := by
         have rp : 0 < Real.sqrt t := Real.sqrt_pos.mpr tp
         field_simp
-      _ ≤ w/t := div_le_div₀ lower dp.le tp gt
+      _ ≤ w/t := (div_le_div_of_nonneg_left dp.le tp gt).trans
+        (div_le_div_of_nonneg_right lower tp.le)
       _ ≤ _ := le_mul_of_one_le_left (by positivity) nt
   have two : w ≤ w/t := (le_div_iff₀ tp).2 (mul_le_of_le_one_right wp.le small)
   exact (add_le_add one (mul_le_mul_of_nonneg_left two (Real.sqrt_nonneg _))).trans_eq (by ring)
@@ -147,7 +148,7 @@ theorem compressed_frequency_drift {I : Type*} [Fintype I] [DecidableEq I] (slot
   refine ⟨read,?_⟩
   rw [read,dist_eq_norm,← Finset.sum_sub_distrib]
   refine (norm_sum_le _ _).trans ?_
-  have cap : (∑ a ∈ m.support, |(m a:ℝ)|*err) ≤ 4*err := by
+  have cap : (∑ a ∈ m.support, |(m a:ℝ)| * err) ≤ 4*err := by
     rw [← Finset.sum_mul]
     exact mul_le_mul_of_nonneg_right mass nonneg
   refine (Finset.sum_le_sum ?_).trans cap
