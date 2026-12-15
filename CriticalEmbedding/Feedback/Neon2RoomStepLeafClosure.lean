@@ -1488,6 +1488,37 @@ private theorem zip_room_certificates
   rw [owner]
   exact col W U j l hr hi hu hv
 
+/-- Choose the original unit family and one actual node in each positive cell.
+The room calculation receives variables, never an expression containing a
+measure transport under every occurrence of the active stencil. -/
+private theorem with_room_inputs
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    {K : Set V} {ν μ : Measure K} {q L : ℕ} {cells : Fin L → Set K}
+    {Units : Type*} {enough : Units → Prop} {Goal : Prop}
+    (Sheet SiteIndex : Type*) (law : ν = μ)
+    (pos : ∀ l, 0 < μ.real (cells l)) (exactCell : JointMomentCells K μ q L cells)
+    (units : ∃ unit, enough unit)
+    (applyRoom : ∀ unit, enough unit →
+      ∀ (rule : Sheet → SiteIndex → PositiveMomentRule (samplingProbability ν)
+          (polynomialMoments (polynomialMomentExponent (σ := Axes V) q) (coords K)) L)
+        (node : Sheet → SiteIndex → Fin L → K),
+      (∀ a j, (rule a j).node = node a j) → Goal) : Goal := by
+  obtain ⟨unit, cost⟩ := units
+  have pick (l : Fin L) : ∃ θ : K, θ ∈ cells l := nonempty_of_measureReal_pos (pos l)
+  choose point hit using pick
+  obtain ⟨R, read, _⟩ := exactCell point hit
+  exact applyRoom unit cost (fun _ _ ↦ (congrArg samplingProbability law.symm) ▸ R)
+    (fun _ _ ↦ point)
+    (fun _ _ ↦ (positiveMomentRule_cast_node (congrArg samplingProbability law.symm) R).trans read)
+
+/-- Only the two support facts are needed to place the already realized room.
+Keep these projections out of the dependent room proof. -/
+private theorem compose_room_step {Zone Active Plan Placement Goal : Prop}
+    (actual : Zone ∧ Active ∧ Plan) (assemble : Plan → Placement → Goal)
+    (place : Zone → Active → Placement) : Goal :=
+  assemble actual.2.2 (place actual.1 actual.2.1)
+
 set_option maxHeartbeats 1200000 in
 /-- Helper (Part 3b of per-room assembly): combines `single_room_unit_coefficients`,
 `single_room_realize_of_family`, and `single_room_placements_of_realized` on abstract
@@ -1714,49 +1745,38 @@ private theorem single_room_step_of_family
           SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par (grade t) order 2 initialProf L α billT
             site d P_plan.owner j l (A.body pt) := by
   intro h v d step m C_hist fees_hist errorT normalT Cχ B_vis billT
-  let Θ := (a : Fin P.count) → NativeMarkSource 96 (P.arity a)
-  let Kθ : Set Θ := univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)
-  have units :=
-    single_room_unit_coefficients par μ₀ K₀ compactK convexK zeroK c freq hc site u i center N P
+  refine with_room_inputs (V := (a : Fin P.count) → NativeMarkSource 96 (P.arity a))
+    (Fin P.count)
+    (↥(physicalLatticeSites (tsupport (flightWindow center u)) (flight_window_compact center u) step))
+    hGlaw₀ hCellsPos hCells
+    (single_room_unit_coefficients par μ₀ K₀ compactK convexK zeroK c freq hc site u i center N P
       hPoly D₀ hD₀_compact hClosD₀_sub_win A_cov G gate hGateSm hGateSupp hGateOne
-      hInsideGuard hGmenuAt d hGspecs
-  let unit := Classical.choose units
-  have enough := Classical.choose_spec units
-  let χ := flightWindow center u
-  let compactχ := flight_window_compact center u
-  let sites := physicalLatticeSites (tsupport χ) compactχ step
-  have hPickCell (l : Fin L_slots) : ∃ θ : Kθ, θ ∈ cells l := nonempty_of_measureReal_pos (hCellsPos l)
-  choose cellNode hCellNode using hPickCell
-  let node : Fin P.count → ↥sites → Fin L_slots → Kθ := fun _ _ l ↦ cellNode l
-  have exactCell := hCells cellNode hCellNode
-  let rule₀ := Classical.choose exactCell
-  have hRuleNode := (Classical.choose_spec exactCell).1
-  let rule : Fin P.count → ↥sites → PositiveMomentRule (samplingProbability G.law₀)
-      (polynomialMoments (polynomialMomentExponent (σ := Axes Θ) q) (coords Kθ)) L_slots :=
-    fun _ _ ↦ (congrArg samplingProbability hGlaw₀.symm) ▸ rule₀
-  have hRuleSame (a : Fin P.count) (j : ↥sites) : (rule a j).node = node a j :=
-    (positiveMomentRule_cast_node (congrArg samplingProbability hGlaw₀.symm) rule₀).trans hRuleNode
-  have realized :=
-    single_room_realize_of_family atlas win par hdepth hEnough stress met μ₀ K₀ t grade before
-      hSuff hHigh hMat hAngOrd rowFee inverseFee cutFeeN cutFeeJ targetFee initialT floor R₀ mass total atom
-      c freq angular spatial₀ Rad hinvNN hc hft site hSameAtlas hSameWin h1 u huEq i center N hStress hMet P
-      hCnt hArity hSamp hPoly hFroz hJoint mask cut hMaskSm hCutEq hCutSm hCutRng hMaskSub hJetN hJetJ
-      hLle hPrepared hScales T hPriced D₀ hD₀_stress hD₀_met hD₀_dom hD₀_supp hD₀_seen hD₀_source
-      hD₀_compact hD₀_inside hD₀_rows A_cov hPlateau hGuard hPosWt G hPol hGlaw₀ gate hGateSm hGateSupp
-      hInsideGuard hGmenuAt hGspecs unit enough.1 enough.2.1 enough.2.2.1 enough.2.2.2.1
-      enough.2.2.2.2 geo hGeoJets
-      rule node hRuleSame
-  have hPl := single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
-    rowFee inverseFee c freq right L α initialProf slowBase C_hist hc hinitProfNN scale site h1 u huEq
-    i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ hD₀_dom hClosD₀ A_cov G hPol
-    gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt T cut hGspecs hScales.2.2.2.2.2.2.1
-    hGeoSrc hInitProf hSlowEnv rule node hRuleSame realized.1 realized.2.1
-  exact zip_room_certificates (S := S) (N₀ := N₀) (count := count) (cap := cap)
-    (order := order) (J_vel := J_vel) atlas win par site T (grade t) i center mask
-    u v d step h normalT atom errorT initialProf L α billT freq slowBase
-    (G.activeRoom hPol T C_hist q step d cut
-      (fun a ↦ PhysicalStencil.fromPolynomialRule q (coords Kθ) step χ compactχ (rule a)))
-    realized.2.2 hPl
+      hInsideGuard hGmenuAt d hGspecs) ?_
+  intro unit enough rule node hRuleSame
+  as_aux_lemma =>
+    refine compose_room_step
+      (single_room_realize_of_family atlas win par hdepth hEnough stress met μ₀ K₀ t grade before
+          hSuff hHigh hMat hAngOrd rowFee inverseFee cutFeeN cutFeeJ targetFee initialT floor R₀ mass total atom
+          c freq angular spatial₀ Rad hinvNN hc hft site hSameAtlas hSameWin h1 u huEq i center N hStress hMet P
+          hCnt hArity hSamp hPoly hFroz hJoint mask cut hMaskSm hCutEq hCutSm hCutRng hMaskSub hJetN hJetJ
+          hLle hPrepared hScales T hPriced D₀ hD₀_stress hD₀_met hD₀_dom hD₀_supp hD₀_seen hD₀_source
+          hD₀_compact hD₀_inside hD₀_rows A_cov hPlateau hGuard hPosWt G hPol hGlaw₀ gate hGateSm hGateSupp
+          hInsideGuard hGmenuAt hGspecs unit enough.1 enough.2.1 enough.2.2.1 enough.2.2.2.1
+          enough.2.2.2.2 geo hGeoJets
+          rule node hRuleSame)
+      (zip_room_certificates (S := S) (N₀ := N₀) (count := count) (cap := cap)
+        (order := order) (J_vel := J_vel) atlas win par site T (grade t) i center mask
+        u v d step h normalT atom errorT initialProf L α billT freq slowBase
+        (G.activeRoom hPol T C_hist q step d cut
+          (fun a ↦ PhysicalStencil.fromPolynomialRule q
+            (coords (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j))) step (flightWindow center u)
+            (flight_window_compact center u) (rule a)))) ?_
+    as_aux_lemma =>
+      exact single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
+        rowFee inverseFee c freq right L α initialProf slowBase C_hist hc hinitProfNN scale site h1 u huEq
+        i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ hD₀_dom hClosD₀ A_cov G hPol
+        gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt T cut hGspecs hScales.2.2.2.2.2.2.1
+        hGeoSrc hInitProf hSlowEnv rule node hRuleSame
 
 set_option maxHeartbeats 1400000 in
 /-- **Concrete Room-Level Step Data (preserving `cover.Room, cover.owner, cover.center` definitionally)**:
