@@ -238,31 +238,31 @@ private abbrev pulseMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpac
 
 attribute [local instance 2300] pulseMapOpNorm pulseMapTopology
 
-private abbrev pulseDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    SeminormedAddCommGroup (StrongDual ℝ V) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+private abbrev pulseDualSeminorm (SpaceV : Type*) [NormedAddCommGroup SpaceV] [NormedSpace ℝ SpaceV] :
+    SeminormedAddCommGroup (StrongDual ℝ SpaceV) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := SpaceV) (F := ℝ)
 
 attribute [local instance 2400] pulseDualSeminorm
 
-private abbrev pulseFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+private abbrev pulseFormNorm (SpaceV : Type*) [NormedAddCommGroup SpaceV] [NormedSpace ℝ SpaceV] :
+    NormedAddCommGroup (ChartForm SpaceV) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := SpaceV) (F := StrongDual ℝ SpaceV)
 
-private abbrev pulseFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    SeminormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+private abbrev pulseFormSeminorm (SpaceV : Type*) [NormedAddCommGroup SpaceV] [NormedSpace ℝ SpaceV] :
+    SeminormedAddCommGroup (ChartForm SpaceV) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := SpaceV) (F := StrongDual ℝ SpaceV)
 
 attribute [local instance 2400] pulseFormNorm pulseFormSeminorm
 
-private abbrev pulseFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (ChartForm V) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+private abbrev pulseFormSpace (SpaceV : Type*) [NormedAddCommGroup SpaceV] [NormedSpace ℝ SpaceV] :
+    NormedSpace ℝ (ChartForm SpaceV) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := SpaceV) (F := StrongDual ℝ SpaceV)
 
 attribute [local instance 2400] pulseFormSpace
 
-private abbrev pulseStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+private abbrev pulseStressReaderNorm (SpaceV S : Type*) [NormedAddCommGroup SpaceV] [NormedSpace ℝ SpaceV]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm SpaceV →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm SpaceV) (F := StrongDual ℝ S)
 
 attribute [local instance 2400] pulseStressReaderNorm
 
