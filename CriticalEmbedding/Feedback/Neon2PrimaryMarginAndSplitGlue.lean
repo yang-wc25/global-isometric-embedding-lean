@@ -93,6 +93,11 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
+private local instance glueFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N ↦ (i.val : ℝ))
+    (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 /-! ## Section 1: Right-Register (`Sum.inr`) Primary Packaging & Smooth `imagField` -/
 
 section RightRegisterPrimaries
@@ -147,11 +152,6 @@ theorem sampledPrimary_mean_zero {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ]
     (pick : Fin cells.count → Θ) (G : GlobalSamplingPrimary Θ n M) (wave : Fin cells.count → ℝ) :
     (cells.weightField law pick G wave).mean = 0 := rfl
 
-private local instance glueFinMetric (N : ℕ) : MetricSpace (Fin N) :=
-  (MetricSpace.induced (fun i : Fin N ↦ (i.val : ℝ))
-    (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
-    (by ext s; simp [isOpen_discrete])
-
 /-- Every `PhysicalBand.total family s` unconditionally has smooth `imagField` and zero mean. -/
 theorem physicalBand_total_imagSmooth {I : Type*} [Fintype I]
     (family : I → PhysicalBand n M) (s : I → ℝ)
@@ -182,7 +182,7 @@ private theorem primary_zero_jet_glue (z : X) (k : ℕ) (δ : ℝ) :
     Nonempty (QuarticComponentJet (fun _ : X ↦ (0 : ℝ)) z k δ 0) := by
   refine ⟨⟨univ, isOpen_univ, mem_univ _, contDiffWithinAt_const, ?_⟩⟩
   cases k with
-  | zero => simp [norm_iteratedFDerivWithin_zero]
+  | zero => simp
   | succ j => simp [iteratedFDerivWithin_const_of_ne (Nat.succ_ne_zero j)]
 
 /-- Right-register (`Sum.inr`) counterpart of `SampledPrimaryCosts.components`.
@@ -218,7 +218,7 @@ def sampledPrimaryCosts_componentsRight {Θ : Type*} [MetricSpace Θ] [CompactSp
         ∑ a, («D».carrier b a y * «D».principal b a u v y).re) = fun _ : X ↦ (0 : ℝ) := by
       funext y
       simp [zeroMean, «D», primary_zero_strain_glue site.reference site.smooth site.σ,
-        quarticPacketComponent, chartBilinCoefficient]
+        quarticPacketComponent]
     rw [eq]
     simpa only [«D», zero_mul] using primary_zero_jet_glue z k site.δ
   · intro a b z hz
@@ -258,7 +258,7 @@ theorem sampledPrimaryCosts_componentsRight_hasSomeRightLabel {Θ : Type*} [Metr
     {site : Site} {m d : ℕ} {K fee : ℝ}
     (cost : SampledPrimaryCosts cells law pick G wave site m d K fee) :
     HasSomeRightLabel (sampledPrimaryCosts_componentsRight cells law pick G wave cost).selected :=
-  relabelToRight_hasSomeRightLabel _
+  relabelToRight_hasSomeRightLabel (cost.components cells law pick G wave).selected
 
 theorem sampledPrimaryCosts_componentsRight_imagSmooth {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ]
     [MeasurableSpace Θ] {rad : ℝ}
@@ -272,12 +272,15 @@ theorem sampledPrimaryCosts_componentsRight_imagSmooth {Θ : Type*} [MetricSpace
 
 /-- Embedding of `Fin N ⊕ Fin Q` placing primary slots in the right register `Sum.inr`. -/
 def sampleRightRegister (N Q : ℕ) : (Fin N ⊕ Fin Q) ↪ Reg :=
-  (Equiv.sumComm ℕ ℕ).toEmbedding.comp (sampleRegister N Q)
+  ⟨fun | .inl i => .inr i.val | .inr j => .inl j.val, by
+    rintro (i₁ | j₁) (i₂ | j₂) h <;> simp only [Sum.inr.injEq, Sum.inl.injEq, reduceCtorEq] at h
+    · exact congrArg Sum.inl (Fin.ext h)
+    · exact congrArg Sum.inr (Fin.ext h)⟩
 
 /-- Exact right-register Hermitian diagonal identity: relabeling a sampled primary onto
 `Sum.inr` produces the exact same zero-frequency (DC) self-Gram `∑ j, chartMean e j y u v`. -/
 theorem sampled_registered_zero_coefficient_right {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ]
-    [MeasurableSpace Θ] {rad : ℝ}
+    [MeasurableSpace Θ] [BorelSpace Θ] {rad : ℝ}
     (cells : MeanSamplingCells Θ rad) (law : Measure Θ) [IsFiniteMeasure law]
     (pick : Fin cells.count → Θ) (G : GlobalSamplingPrimary Θ n M) (wave : Fin cells.count → ℝ)
     (φ : Reg → X → ℝ) («λ₀» : Reg → ℝ)
@@ -301,7 +304,7 @@ theorem sampled_registered_zero_coefficient_right {Θ : Type*} [MetricSpace Θ] 
     rw [← old]
     change sampledPrimaryRightLabel i = (phaseExponentEquiv.symm (phaseExponentEquiv raw)).embDomain _
     rw [AddEquiv.symm_apply_apply]
-    simp [raw, sampledPrimaryRightLabel, sampleRightRegister, sampleRegister]
+    simp [raw, sampledPrimaryRightLabel, sampleRightRegister]
   let a : LiftedWeightCarriers (WeightCarrierTable.integer W sampledPrimaryRightLabel φ «λ₀»)
       (PhaseExponent (Fin cells.count) (Fin 0)) := {
     label := P.label
@@ -377,14 +380,10 @@ def materialGridMeanData_stage0_relabelToRight
     intro a z hz k hk u v
     let live := site.withMaterialPhases phase wave
     have hmeanEq :
-        (fun y ↦ (mixedChartLift live (relabelToRight (PhysicalBand.total family s)) V₀ Z₀ 0).formalMean
-            a (live.chart a) u v y -
-          quarticPacketComponent (live.chart a) u v
-            (linearStrain (I := IM) live.slope live.G (finiteNormalMean Finset.univ mean₀.summands).field) y) =
-        (fun y ↦ (mixedChartLift live (PhysicalBand.total family s) V₀ Z₀ 0).formalMean
-            a (live.chart a) u v y -
-          quarticPacketComponent (live.chart a) u v
-            (linearStrain (I := IM) live.slope live.G (finiteNormalMean Finset.univ mean₀.summands).field) y) := by
+        (mixedChartLift live (relabelToRight (PhysicalBand.total family s)) V₀ Z₀ 0).formalMean
+            a (live.chart a) u v =
+        (mixedChartLift live (PhysicalBand.total family s) V₀ Z₀ 0).formalMean
+            a (live.chart a) u v := by
       funext y
       have hdiagR := physicalBand_diagonal_right family s positive
         (live.phase a) (live.wavelength a) (live.chart a) y u v
@@ -400,19 +399,25 @@ def materialGridMeanData_stage0_relabelToRight
             ((PhysicalBand.total family s).carriers (live.phase a) (live.wavelength a))
             (live.chart a) y u v) :=
         hdiagR.trans hdiagL.symm
-      change (chartBilinCoefficient (live.chart a) live.demand.val u v y -
+      change chartBilinCoefficient (live.chart a) live.demand.val u v y -
           formalTrigMean (physicalGramCoefficients
             ((relabelToRight (PhysicalBand.total family s)).carriers (live.phase a) (live.wavelength a))
             ((relabelToRight (PhysicalBand.total family s)).carriers (live.phase a) (live.wavelength a))
-            (live.chart a) y u v)) - _ =
-        (chartBilinCoefficient (live.chart a) live.demand.val u v y -
+            (live.chart a) y u v) =
+        chartBilinCoefficient (live.chart a) live.demand.val u v y -
           formalTrigMean (physicalGramCoefficients
             ((PhysicalBand.total family s).carriers (live.phase a) (live.wavelength a))
             ((PhysicalBand.total family s).carriers (live.phase a) (live.wavelength a))
-            (live.chart a) y u v)) - _
+            (live.chart a) y u v)
       rw [hgram]
+    obtain ⟨O, read, continuum, left, right, hO, hzO, hread, hle, hjetL, hjetR⟩ :=
+      mean₀.remaining a z hz k hk u v
+    refine ⟨O, read, continuum, left, right, hO, hzO, hread, hle, ?_, hjetR⟩
+    change Nonempty (QuarticComponentJet (fun x ↦
+      (mixedChartLift live (relabelToRight (PhysicalBand.total family s)) V₀ Z₀ 0).formalMean
+        a (live.chart a) u v x - continuum x) z k live.δ left)
     rw [hmeanEq]
-    exact mean₀.remaining a z hz k hk u v
+    exact hjetL
   paidPosition := mean₀.paidPosition
   paidError := mean₀.paidError
   jets := mean₀.jets
@@ -468,20 +473,30 @@ def stage0MarginPrices_of_discounted_primaryFeedbackComponents
     (P : PrimaryFeedbackComponents site m (K₀ * site.amplitude ^ ((1 : ℝ) / 40 - ε₀)) L₀)
     (b : «ι») (z : X) (hz : z ∈ site.obs b) :
     Stage0MarginPrices P.selected.weight site.reference (site.chart b) z m
-      site.σ site.amplitude site.δ K₀ L₀ ε₀ := by
-  refine stage0MarginPrices_of_primaryFeedbackComponents P ?_ b z hz
-  intro b' z' hz'
-  have hm := P.movement b' z' hz'
-  rw [zero_add, pow_one, abs_of_nonneg (Real.sqrt_nonneg _)] at hm
-  have hrhs :
-      K₀ * site.amplitude ^ ((1 : ℝ) / 40 - ε₀) *
-        (site.amplitude ^ (((0 : ℝ) + 1) / 2 - 1 / 40) * site.δ ^ (-3 * (0 : ℝ) / 2)) =
-      K₀ * site.amplitude ^ ((1 : ℝ) / 2 - ε₀) := by
-    have hδ0 : site.δ ^ (-3 * (0 : ℝ) / 2) = 1 := by simp
-    rw [hδ0, mul_one, mul_assoc, ← Real.rpow_add site.positive]
-    congr 2
-    ring
-  rwa [hrhs] at hm
+      site.σ site.amplitude site.δ K₀ L₀ ε₀ where
+  meanPrice := P.data.meanValue b z
+  packetPrice := P.data.packetValue b z
+  errorPrice := fun k ↦ P.data.meanError b z k + ∑ a, P.data.packetError b z k a
+  mean := (P.meanReady b z hz).1
+  packet := fun a ↦ (P.modeReady a b z hz).1
+  degree := by
+    have hm := P.movement b z hz
+    rw [zero_add, pow_one, abs_of_nonneg (Real.sqrt_nonneg _)] at hm
+    have hrhs :
+        K₀ * site.amplitude ^ ((1 : ℝ) / 40 - ε₀) *
+          (site.amplitude ^ (((0 : ℝ) + 1) / 2 - 1 / 40) * site.δ ^ (-3 * (0 : ℝ) / 2)) =
+        K₀ * site.amplitude ^ ((1 : ℝ) / 2 - ε₀) := by
+      have hδ0 : site.δ ^ (-3 * (0 : ℝ) / 2) = 1 := by simp
+      rw [hδ0, mul_one, mul_assoc, ← Real.rpow_add site.positive]
+      congr 2
+      ring
+    rwa [hrhs] at hm
+  error := fun k hk ↦ by
+    have h := P.comparison b z hz k hk
+    rwa [zero_add, pow_one, abs_of_nonneg (Real.sqrt_nonneg _)] at h
+  slot := fun k hk u v ↦ ⟨quarticWeightSlot_of_componentGerms P.data b (0 : Tensor) site.reference
+    (site.chart b) site.σ site.δ u v z k P.mean P.modes
+    ((P.meanReady b z hz).2 k hk u v).some (fun a ↦ ((P.modeReady a b z hz).2 k hk u v).some)⟩
 
 /-- **Gap A (General `SampledPrimaryCosts` → `Stage0MarginPrices`)**:
 Upgrades ANY `SampledPrimaryCosts` whose value sum satisfies `∑ a, cost.value b z a ≤ K₀ * h^(-ε₀)`
@@ -742,8 +757,8 @@ def physicalBand_total_primaryCosts_and_margin
         Real.sqrt site.amplitude * (P.data.meanValue b z + ∑ a, P.data.packetValue b z a) ≤
           K₀ * site.amplitude ^ ((1 : ℝ) / 2 - ε₀)) ∧
       (∀ b z, z ∈ site.obs b →
-        Stage0MarginPrices P.selected.weight site.reference (site.chart b) z m
-          site.σ site.amplitude site.δ K₀ L₀ ε₀) := by
+        Nonempty (Stage0MarginPrices P.selected.weight site.reference (site.chart b) z m
+          site.σ site.amplitude site.δ K₀ L₀ ε₀)) := by
   let cells := fixedLabelCells (Fintype.card (PhysicalBand.Label family))
   let law := primaryAtomicLaw (PhysicalBand.mass family s)
   let raw := PhysicalBand.raw family
@@ -792,7 +807,7 @@ def physicalBand_total_primaryCosts_and_margin
     rw [zero_add]
     exact hmoveMargin b z hz
   · intro b z hz
-    exact stage0MarginPrices_of_sampledPrimaryCosts cells law id raw wv cost hVal b z hz
+    exact ⟨stage0MarginPrices_of_sampledPrimaryCosts cells law id raw wv cost hVal b z hz⟩
 
 end PrimaryMarginGapA
 
@@ -840,7 +855,8 @@ theorem sqrt_tightTwoScaleAmplitude_pays_rate {C_A : ℝ≥0} {L_A : ℝ≥0} {h
     let rate_c : ForcingSeedRate := ⟨⟨Real.sqrt (C_A : ℝ), Real.sqrt_nonneg _⟩, L_A⟩
     |Real.sqrt (tightTwoScaleAmplitude C_A h δ τ L_A)| ≤ rate_c.value h δ τ 1 := by
   intro rate_c
-  rw [abs_of_nonneg (Real.sqrt_nonneg _), sqrt_tightTwoScaleAmplitude C_A.property hh hδ]
+  rw [abs_of_nonneg (Real.sqrt_nonneg _),
+    sqrt_tightTwoScaleAmplitude (NNReal.coe_nonneg C_A) hh hδ]
   unfold ForcingSeedRate.value
   simp only [rate_c, Nat.cast_one, mul_one]
   exact le_of_eq (by rw [neg_mul])
@@ -958,9 +974,9 @@ def materialGridMeanData_stage2_of_tight_right_bands
     (hMoveCap : C_A * C₀ ≤ (rawCost.meanMovement 2 : ℝ))
     (hErrCap : C_A * (rawCost₀.meanError 0 : ℝ) ≤ (rawCost.meanError 2 : ℝ))
     (mean₀ : MaterialGridMeanData (q := q) j βb basis
-      { site with demand := smulSymTensor
+      ({ site with demand := smulSymTensor
           (tightTwoScaleAmplitude C_A site.amplitude site.δ τ L_A)⁻¹
-          (mixedFourthZeroTensor (site.withMaterialPhases phase wave) A B C) }
+          (mixedFourthZeroTensor (site.withMaterialPhases phase wave) A B C) } : Site)
       phase wave r m rawRates rawCost₀ (PhysicalBand.total family s) V₀ Z₀ 0)
     (hval₀ : ∀ a z, z ∈ (site.withMaterialPhases phase wave).obs a →
       site.amplitude * mean₀.value a z ≤ C₀ * (site.amplitude ^ (1 - ε_m) * site.δ ^ (-3 / 2 : ℝ))) :
@@ -1047,9 +1063,7 @@ private theorem linearStrain_add_glue (σ : ℝ) (F P Q : M → Y)
   have hadd : actualVelocity (I := IM) (P + Q) x =
       actualVelocity (I := IM) P x + actualVelocity (I := IM) Q x := by
     unfold actualVelocity
-    have h1 := (hP.mdifferentiable (by simp) x).mfderiv_add (hQ.mdifferentiable (by simp) x)
-    exact congrArg (fun L : TangentSpace IM x →L[ℝ] TangentSpace IY (P x + Q x) ↦
-      (tangentSpaceModelEquiv (I := IY) (P x + Q x)).toContinuousLinearMap.comp L) h1
+    exact ambientDerivative_add P Q hP hQ x
   change σ⁻¹ * (inner ℝ (actualVelocity (I := IM) F x u) (actualVelocity (I := IM) (P + Q) x v) +
       inner ℝ (actualVelocity (I := IM) (P + Q) x u) (actualVelocity (I := IM) F x v)) =
     σ⁻¹ * (inner ℝ (actualVelocity (I := IM) F x u) (actualVelocity (I := IM) P x v) +
@@ -1112,9 +1126,9 @@ private theorem nativePacketBound_add_glue
   refine ⟨(norm_add_le (f₁ (e.symm z)) (f₂ (e.symm z))).trans (add_le_add b₁.1 b₂.1), ?_⟩
   intro k hk
   have reg₁ := ((hf₁.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn z hz).of_le
-    (show ((k + 1 : ℕ) : ℕ∞ω) ≤ ∞ by simp)
+    (show ((k + 1 : ℕ) : ℕ∞ω) ≤ (∞ : ℕ∞ω) by simp)
   have reg₂ := ((hf₂.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn z hz).of_le
-    (show ((k + 1 : ℕ) : ℕ∞ω) ≤ ∞ by simp)
+    (show ((k + 1 : ℕ) : ℕ∞ω) ≤ (∞ : ℕ∞ω) by simp)
   change δ ^ k * ‖iteratedFDerivWithin ℝ (k + 1)
     ((f₁ ∘ (e.symm : X → M)) + (f₂ ∘ (e.symm : X → M))) e.target z‖ ≤ C₁ + C₂
   rw [iteratedFDerivWithin_add_apply reg₁ reg₂ e.open_target.uniqueDiffOn hz]
@@ -1133,7 +1147,7 @@ private theorem nativePacketBound_smul_glue
     exact mul_le_mul_of_nonneg_left b.1 (abs_nonneg c)
   · intro k hk
     have reg := ((hf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn z hz).of_le
-      (show ((k + 1 : ℕ) : ℕ∞ω) ≤ ∞ by simp)
+      (show ((k + 1 : ℕ) : ℕ∞ω) ≤ (∞ : ℕ∞ω) by simp)
     change δ ^ k * ‖iteratedFDerivWithin ℝ (k + 1) (c • (f ∘ (e.symm : X → M))) e.target z‖ ≤ |c| * C
     rw [iteratedFDerivWithin_const_smul_apply reg e.open_target.uniqueDiffOn hz,
       norm_smul, Real.norm_eq_abs]
@@ -1170,9 +1184,12 @@ private def quarticComponentJet_scale_glue {f : X → ℝ} {z : X} {k : ℕ} {δ
 
 private def quarticComponentJet_congr_eq {f g : X → ℝ} {z : X} {k : ℕ} {δ fee : ℝ}
     (h : ∀ y, f y = g y) (j : QuarticComponentJet f z k δ fee) :
-    QuarticComponentJet g z k δ fee := by
-  have heq : f = g := funext h
-  rwa [← heq]
+    QuarticComponentJet g z k δ fee where
+  window := j.window
+  isOpen := j.isOpen
+  mem := j.mem
+  reg := (funext h : f = g) ▸ j.reg
+  bound := (funext h : f = g) ▸ j.bound
 
 /-- **Component-data additive superposition** of `D₁` and `D₂` across `Fin (N₁ + N₂)`. -/
 def appendQuarticComponentData {N₁ N₂ : ℕ}
@@ -1213,23 +1230,23 @@ theorem quarticComponentSolve_append
   let P : QuarticMeanField n M := ⟨P₁.field + P₂.field, P₁.smooth.add P₂.smooth⟩
   let V : Fin (N₁ + N₂) → QuarticModeField n M :=
     fun a ↦ Sum.elim V₁ V₂ (finSumFinEquiv.symm a)
-  let D : QuarticComponentData n «ι» (N₁ + N₂) := appendQuarticComponentData D₁ D₂
-  have hW : QuarticWeight.fromComponents D.wavelength P V = appendQuarticWeight W₁ W₂ := by
+  let «D» : QuarticComponentData n «ι» (N₁ + N₂) := appendQuarticComponentData D₁ D₂
+  have hW : QuarticWeight.fromComponents «D».wavelength P V = appendQuarticWeight W₁ W₂ := by
     subst hW₁ hW₂
     cases D₁; cases D₂; rfl
-  refine ⟨N₁ + N₂, D, {P}, fun _ a ↦ {V a}, ?_, ?_, ?_, ⟨P, rfl, ?_⟩, ?_⟩
+  refine ⟨N₁ + N₂, «D», {P}, fun _ a ↦ {V a}, ?_, ?_, ?_, ⟨P, rfl, ?_⟩, ?_⟩
   · rintro W ⟨P', hP', V', hV', rfl⟩
     have eP : P' = P := hP'
     have eV : V' = V := funext fun a ↦ hV' a
     subst eP eV
     exact hW
   · intro b z hz
-    have hsum : (∑ a : Fin (N₁ + N₂), D.packetValue b z a) =
+    have hsum : (∑ a : Fin (N₁ + N₂), «D».packetValue b z a) =
         (∑ a : Fin N₁, D₁.packetValue b z a) + ∑ a : Fin N₂, D₂.packetValue b z a := by
-      dsimp only [D, appendQuarticComponentData]
+      dsimp only [«D», appendQuarticComponentData]
       rw [finSumFinEquiv.symm.sum_comp (Sum.elim (D₁.packetValue b z) (D₂.packetValue b z)),
         Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
-    change |t| ^ (i.val + 1) * ((D₁.meanValue b z + D₂.meanValue b z) + ∑ a, D.packetValue b z a) ≤ _
+    change |t| ^ (i.val + 1) * ((D₁.meanValue b z + D₂.meanValue b z) + ∑ a, «D».packetValue b z a) ≤ _
     rw [hsum]
     calc
       |t| ^ (i.val + 1) * ((D₁.meanValue b z + D₂.meanValue b z) +
@@ -1241,12 +1258,12 @@ theorem quarticComponentSolve_append
             add_le_add (hdeg₁ b z hz) (hdeg₂ b z hz)
       _ = (K₁ + K₂) * (h ^ (((i.val : ℝ) + 1) / 2 - 1 / 40) * v ^ (-3 * (i.val : ℝ) / 2)) := by ring
   · intro b z hz k hk
-    have hsum : (∑ a : Fin (N₁ + N₂), D.packetError b z k a) =
+    have hsum : (∑ a : Fin (N₁ + N₂), «D».packetError b z k a) =
         (∑ a : Fin N₁, D₁.packetError b z k a) + ∑ a : Fin N₂, D₂.packetError b z k a := by
-      dsimp only [D, appendQuarticComponentData]
+      dsimp only [«D», appendQuarticComponentData]
       rw [finSumFinEquiv.symm.sum_comp (Sum.elim (D₁.packetError b z k) (D₂.packetError b z k)),
         Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
-    change |t| ^ (i.val + 1) * ((D₁.meanError b z k + D₂.meanError b z k) + ∑ a, D.packetError b z k a) ≤ _
+    change |t| ^ (i.val + 1) * ((D₁.meanError b z k + D₂.meanError b z k) + ∑ a, «D».packetError b z k a) ≤ _
     rw [hsum]
     calc
       |t| ^ (i.val + 1) * ((D₁.meanError b z k + D₂.meanError b z k) +
@@ -1272,7 +1289,7 @@ theorem quarticComponentSolve_append
           ∑ j, (D₂.carrier b j y * D₂.principal b j a d y).re) =
         quarticPacketComponent (chart b) a d (H₁ + H₂) y -
           quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F P.field) y -
-          ∑ j, (D.carrier b j y * D.principal b j a d y).re := by
+          ∑ j, («D».carrier b j y * «D».principal b j a d y).re := by
       have hH : quarticPacketComponent (chart b) a d (H₁ + H₂) y =
           quarticPacketComponent (chart b) a d H₁ y + quarticPacketComponent (chart b) a d H₂ y :=
         quarticPacketComponent_add (chart b) a d H₁ H₂ y
@@ -1281,10 +1298,10 @@ theorem quarticComponentSolve_append
           quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F P₂.field) y :=
         linearStrain_add_glue σ F P₁.field P₂.field P₁.smooth P₂.smooth
           ((chart b).symm y) (inverseChartTangent (chart b) y a) (inverseChartTangent (chart b) y d)
-      have hP : (∑ j : Fin (N₁ + N₂), (D.carrier b j y * D.principal b j a d y).re) =
+      have hP : (∑ j : Fin (N₁ + N₂), («D».carrier b j y * «D».principal b j a d y).re) =
           (∑ j : Fin N₁, (D₁.carrier b j y * D₁.principal b j a d y).re) +
           (∑ j : Fin N₂, (D₂.carrier b j y * D₂.principal b j a d y).re) := by
-        dsimp only [D, appendQuarticComponentData]
+        dsimp only [«D», appendQuarticComponentData]
         rw [finSumFinEquiv.symm.sum_comp (fun x : Fin N₁ ⊕ Fin N₂ ↦
           (Sum.elim (D₁.carrier b) (D₂.carrier b) x y *
             Sum.elim (D₁.principal b) (D₂.principal b) x a d y).re),
@@ -1293,7 +1310,7 @@ theorem quarticComponentSolve_append
       rw [hH, hS, hP]
       ring
     have hfee : D₁.meanError b z k * (‖a‖ * ‖d‖) + D₂.meanError b z k * (‖a‖ * ‖d‖) =
-        D.meanError b z k * (‖a‖ * ‖d‖) := by
+        «D».meanError b z k * (‖a‖ * ‖d‖) := by
       change D₁.meanError b z k * (‖a‖ * ‖d‖) + D₂.meanError b z k * (‖a‖ * ‖d‖) =
         (D₁.meanError b z k + D₂.meanError b z k) * (‖a‖ * ‖d‖)
       ring
@@ -1301,7 +1318,7 @@ theorem quarticComponentSolve_append
   · intro _ _ _ a
     refine ⟨V a, rfl, ?_⟩
     intro b z hz
-    dsimp only [V, D, appendQuarticComponentData]
+    dsimp only [V, «D», appendQuarticComponentData]
     cases ha : finSumFinEquiv.symm a with
     | inl a₁ =>
       simp only [Sum.elim_inl]
@@ -1311,15 +1328,15 @@ theorem quarticComponentSolve_append
       exact hmode₂ a₂ b z hz
 
 /-- **Component-data constant rescaling** by `c : ℝ` (for homogeneous Stage-0 → Stage-1 promotion). -/
-def scaleQuarticComponentData {N : ℕ} (D : QuarticComponentData n «ι» N) (c : ℝ) :
+def scaleQuarticComponentData {N : ℕ} («D» : QuarticComponentData n «ι» N) (c : ℝ) :
     QuarticComponentData n «ι» N where
-  wavelength := D.wavelength
-  carrier := D.carrier
-  principal b j u v y := (c : ℂ) * D.principal b j u v y
-  meanValue b z := |c| * D.meanValue b z
-  packetValue b z j := |c| * D.packetValue b z j
-  meanError b z k := |c| * D.meanError b z k
-  packetError b z k j := |c| * D.packetError b z k j
+  wavelength := «D».wavelength
+  carrier := «D».carrier
+  principal b j u v y := (c : ℂ) * «D».principal b j u v y
+  meanValue b z := |c| * «D».meanValue b z
+  packetValue b z j := |c| * «D».packetValue b z j
+  meanError b z k := |c| * «D».meanError b z k
+  packetError b z k j := |c| * «D».packetError b z k j
 
 /-- Scale a `QuarticModeField` by `c : ℝ`. -/
 def scaleModeField (V : QuarticModeField n M) (c : ℝ) : QuarticModeField n M where
@@ -1350,7 +1367,7 @@ private def quarticModeGerm_scale {V : QuarticModeField n M} (hImag : ContMDiff 
   have hdem := g.demodulated y hy
   dsimp only [scaleModeField, transport'] at hdR hdI ⊢
   rw [hdR, hdI]
-  push_cast
+  simp only [Complex.ofReal_mul]
   calc
     (carrier y)⁻¹ * ((c : ℂ) * (deriv (fun t : ℝ ↦ quarticPacketComponent e a d
           (inducedMetric (I := IM) (fun x ↦ F x + t • V.realField x)) y) 0 : ℂ) +
@@ -1390,17 +1407,17 @@ theorem quarticComponentSolve_stage1_of_primary_margin
   have hsq : (Real.sqrt h) ^ 2 = h := Real.sq_sqrt hh.le
   let P_mean : QuarticMeanField n M := scaleMeanField P₀.mean c
   let P_modes : Fin P₀.count → QuarticModeField n M := fun a ↦ scaleModeField (P₀.modes a) c
-  let D : QuarticComponentData n «ι» P₀.count := scaleQuarticComponentData P₀.data c
-  have hW : QuarticWeight.fromComponents D.wavelength P_mean P_modes =
+  let «D» : QuarticComponentData n «ι» P₀.count := scaleQuarticComponentData P₀.data c
+  have hW : QuarticWeight.fromComponents «D».wavelength P_mean P_modes =
       scaleQuarticWeight P₀.selected.weight c := rfl
-  refine ⟨P₀.count, D, {P_mean}, fun _ a ↦ {P_modes a}, ?_, ?_, ?_, ⟨P_mean, rfl, ?_⟩, ?_⟩
+  refine ⟨P₀.count, «D», {P_mean}, fun _ a ↦ {P_modes a}, ?_, ?_, ?_, ⟨P_mean, rfl, ?_⟩, ?_⟩
   · rintro W ⟨P', hP', V', hV', rfl⟩
     have eP : P' = P_mean := hP'
     have eV : V' = P_modes := funext fun a ↦ hV' a
     subst eP eV
     exact hW
   · intro b z hz
-    dsimp only [D, scaleQuarticComponentData]
+    dsimp only [«D», scaleQuarticComponentData]
     simp only [Fin.val_one, Nat.cast_one, hsqrt, hsq]
     rw [← Finset.mul_sum, ← mul_add]
     have hexp1 : Real.sqrt h * (h ^ (-loss_c) * h ^ ((1 : ℝ) / 2 - ε₀)) = h ^ (1 - (ε₀ + loss_c)) := by
@@ -1427,7 +1444,7 @@ theorem quarticComponentSolve_stage1_of_primary_margin
               (mul_le_mul_of_nonneg_right hexp2 (Real.rpow_nonneg hv.le _))
               (mul_nonneg hBvel hK₀)
   · intro b z hz k hk
-    dsimp only [D, scaleQuarticComponentData]
+    dsimp only [«D», scaleQuarticComponentData]
     simp only [Fin.val_one, hsqrt, hsq]
     rw [← Finset.mul_sum, ← mul_add]
     have hcomp := P₀.comparison b z hz k hk
@@ -1456,16 +1473,16 @@ theorem quarticComponentSolve_stage1_of_primary_margin
           ∑ j, (P₀.data.carrier b j y * P₀.data.principal b j a d y).re) =
         quarticPacketComponent (site.chart b) a d (0 : Tensor) y -
           quarticPacketComponent (site.chart b) a d (linearStrain (I := IM) site.σ site.reference P_mean.field) y -
-          ∑ j, (D.carrier b j y * D.principal b j a d y).re := by
+          ∑ j, («D».carrier b j y * «D».principal b j a d y).re := by
       have h0 : quarticPacketComponent (site.chart b) a d (0 : Tensor) y = 0 :=
         quarticPacketComponent_zero (site.chart b) a d y
       have hS : quarticPacketComponent (site.chart b) a d (linearStrain (I := IM) site.σ site.reference P_mean.field) y =
           c * quarticPacketComponent (site.chart b) a d (linearStrain (I := IM) site.σ site.reference P₀.mean.field) y :=
         linearStrain_smul_glue site.σ c site.reference P₀.mean.field P₀.mean.smooth
           ((site.chart b).symm y) (inverseChartTangent (site.chart b) y a) (inverseChartTangent (site.chart b) y d)
-      have hP : (∑ j, (D.carrier b j y * D.principal b j a d y).re) =
+      have hP : (∑ j, («D».carrier b j y * «D».principal b j a d y).re) =
           c * ∑ j, (P₀.data.carrier b j y * P₀.data.principal b j a d y).re := by
-        dsimp only [D, scaleQuarticComponentData]
+        dsimp only [«D», scaleQuarticComponentData]
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl; intro j _
         have hm : P₀.data.carrier b j y * ((c : ℂ) * P₀.data.principal b j a d y) =
@@ -1474,8 +1491,8 @@ theorem quarticComponentSolve_stage1_of_primary_margin
       rw [h0, hS, hP]
       ring
     have hfee : |c| * (P₀.data.meanError b z k * (‖a‖ * ‖d‖)) =
-        D.meanError b z k * (‖a‖ * ‖d‖) := by
-      dsimp only [D, scaleQuarticComponentData]; ring
+        «D».meanError b z k * (‖a‖ * ‖d‖) := by
+      dsimp only [«D», scaleQuarticComponentData]; ring
     exact ⟨hfee ▸ quarticComponentJet_congr_eq hfun hsc⟩
   · intro _ _ _ a
     refine ⟨P_modes a, rfl, ?_⟩
@@ -1487,8 +1504,8 @@ theorem quarticComponentSolve_stage1_of_primary_margin
     intro k hk u w
     obtain ⟨g⟩ := (P₀.modeReady a b z hz).2 k hk u w
     have hfee : |c| * (P₀.data.packetError b z k a * (‖u‖ * ‖w‖)) =
-        D.packetError b z k a * (‖u‖ * ‖w‖) := by
-      dsimp only [D, scaleQuarticComponentData]; ring
+        «D».packetError b z k a * (‖u‖ * ‖w‖) := by
+      dsimp only [«D», scaleQuarticComponentData]; ring
     exact ⟨hfee ▸ quarticModeGerm_scale (hImag a) site.smooth c g⟩
 
 /-- **Choice-B specialization of `quarticComponentSolve_stage1_of_primary_margin`** for
@@ -1866,8 +1883,8 @@ theorem physicalQuarticPacketSolve_of_twoScale_splitStages_tight_16book
   physicalQuarticPacketSolve_of_twoScale_splitStages_tight j dual basis A B centers s hs g Fstar
     smooth μ hμ hμ₁ r sampling p windows phase wave raw cost_Y cost_Z cost_R cost_U
     (K_tot := 16) (E_tot := 16) hC hKP0 hLP0 hMargin hExp
-    ⟨by norm_num, by linarith only [hP0K], by norm_num⟩
-    ⟨by norm_num, by linarith only [hP0L], by norm_num⟩ hBlockBudget
+    ⟨by norm_num, by push_cast; linarith only [hP0K], by norm_num⟩
+    ⟨by norm_num, by push_cast; linarith only [hP0L], by norm_num⟩ hBlockBudget
 
 private def quarticWeightPrices_narrow_width
     {i : Fin 4} {H : Tensor} {W : QuarticWeight n M} {F : M → Y}
