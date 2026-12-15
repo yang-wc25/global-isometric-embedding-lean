@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49566733835",
+  "timestamp_utc": "2026-12-15T14:54:31Z",
+  "commit_sha": "abc8650b8d89e34531539f982a829b21242d3543",
+  "worker_session": "gh-actions-49566733835",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 28,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalAppendedReferenceTube"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_reference_threshold",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_registered_contact"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalAppendedReferenceTube.lean": {
+      "bytes": 13840,
+      "git_blob_sha": "710e1e2bddcac87f77e1f45fab6e472d0a7538e3"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 219.57,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalAppendedReferenceTube",
+      "exit_code": 0,
+      "duration_sec": 213.11,
+      "output_bytes": 3332807
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.76,
+      "output_bytes": 4617
+    }
+  ]
+}
