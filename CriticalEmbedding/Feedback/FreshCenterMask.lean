@@ -38,9 +38,13 @@ theorem fresh_center_mask {w : Pos₀} {A d : ℝ} (dn : 0 ≤ d) (f : X₀ → 
       ‖fderiv ℝ (iteratedFDeriv ℝ k f) z‖ ≤ A / (w:ℝ)^(k+1) := by
     rw [norm_fderiv_iteratedFDeriv, le_div_iff₀ (pow_pos wp _), mul_comm]
     exact price.budget.2.2 (k+1) (Nat.succ_le_succ hk) z (mem_univ _)
+  have differentiable (z : X₀) (_ : z ∈ (univ : Set X₀)) :
+      DifferentiableAt ℝ (iteratedFDeriv ℝ k f) z := by
+    have H : ContDiffAt ℝ ∞ f z := smooth.contDiffAt
+    apply H.differentiableAt_iteratedFDeriv
+    simp
   have inc := convex_univ.norm_image_sub_le_of_norm_fderiv_le
-    (fun z _ => (smooth.contDiffAt (x:=z)).differentiableAt_iteratedFDeriv (m:=k) (by simp))
-    aux (mem_univ x) (mem_univ (u+x))
+    differentiable aux (mem_univ x) (mem_univ (u+x))
   have eq : (fun x => f (x-d • Y) - f x) = (fun x => f (u+x)) - f := by
     funext z
     simp only [u,Pi.sub_apply,sub_eq_add_neg,add_comm]
