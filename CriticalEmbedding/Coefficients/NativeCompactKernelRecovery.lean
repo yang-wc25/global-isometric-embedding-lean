@@ -1,3 +1,4 @@
+import CriticalEmbedding.Stress.KernelSurjectivityPersistence
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 
 /-! Uniform recovery of the unit stress sphere for a compact family of
