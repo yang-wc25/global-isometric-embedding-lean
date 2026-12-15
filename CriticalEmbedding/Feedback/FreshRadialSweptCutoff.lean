@@ -63,12 +63,12 @@ theorem freshRadial_swept_cutoff (K O : Set U) (ck : IsCompact K) (op : IsOpen O
       ∀ J : ℕ, ∃ C ≥ (0:ℝ), ∀ (w r t : ℝ), 0 < w → w ≤ r → w ≤ t →
       ∀ o : V,
       let L := fun p : V × U => (r⁻¹ • (p.1-o),t⁻¹ • p.2)
-      let λ₀ := χ ∘ L
-      ContDiff ℝ ∞ λ₀ ∧
-      (∀ z ∈ tsupport λ₀, z.1 ∈ ball o r ∧ t⁻¹ • z.2 ∈ O) ∧
+      let fall := χ ∘ L
+      ContDiff ℝ ∞ fall ∧
+      (∀ z ∈ tsupport fall, z.1 ∈ ball o r ∧ t⁻¹ • z.2 ∈ O) ∧
       (∀ z : V × U, z.1 ∈ closedBall o (3*r/4) → t⁻¹ • z.2 ∈ K →
-        λ₀ =ᶠ[𝓝 z] fun _ => 1) ∧
-      ∀ i ≤ J, ∀ z, w^i*‖iteratedFDeriv ℝ i λ₀ z‖ ≤ C := by
+        fall =ᶠ[𝓝 z] fun _ => 1) ∧
+      ∀ i ≤ J, ∀ z, w^i*‖iteratedFDeriv ℝ i fall z‖ ≤ C := by
   obtain ⟨χ,sm,supp,unit,flat,buy⟩ := freshRadial_plateau
     (closedBall (0:V) (3/4) ×ˢ K) (ball (0:V) 1 ×ˢ O)
     ((isCompact_closedBall _ _).prod ck) (isOpen_ball.prod op)
@@ -77,20 +77,25 @@ theorem freshRadial_swept_cutoff (K O : Set U) (ck : IsCompact K) (op : IsOpen O
   intro J
   obtain ⟨C,cn,price⟩ := buy J
   refine ⟨C,cn,?_⟩
-  intro w r t wp wr wt o L λ₀
+  intro w r t wp wr wt o L fall
   have rp := wp.trans_le wr
   have tp := wp.trans_le wt
   have sl : ContDiff ℝ ∞ L :=
     ((contDiff_fst.sub contDiff_const).const_smul _).prodMk (contDiff_snd.const_smul _)
-  have reg : ContDiff ℝ ∞ λ₀ := sm.comp sl
+  have reg : ContDiff ℝ ∞ fall := sm.comp sl
   have scale (x : V) : ‖r⁻¹ • (x-o)‖ = dist x o / r := by
     rw [dist_eq_norm,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr rp),div_eq_inv_mul]
   refine ⟨reg,?_,?_,?_⟩
   · intro z hz
-    have pair := supp (tsupport_comp_subset_preimage χ sl.continuous hz)
+    have onward : tsupport fall ⊆ L ⁻¹' tsupport χ := by
+      apply closure_minimal _ ((isClosed_tsupport χ).preimage sl.continuous)
+      intro y hy
+      change L y ∈ closure (Function.support χ)
+      exact subset_closure (show L y ∈ Function.support χ from hy)
+    have pair := supp (show L z ∈ tsupport χ from onward hz)
     refine ⟨?_,pair.2⟩
     have seen : ‖r⁻¹ • (z.1-o)‖ < 1 := by
-      simpa only [mem_ball,dist_zero_right] using pair.1
+      simpa only [mem_ball,dist_zero_right,L] using pair.1
     rw [scale,div_lt_iff₀ rp,one_mul] at seen
     exact mem_ball.mpr seen
   · intro z hz angle
@@ -116,7 +121,7 @@ theorem freshRadial_swept_cutoff (K O : Set U) (ck : IsCompact K) (op : IsOpen O
       ((div_le_one rp).mpr wr)).trans (norm_fst_le x))
       ((mul_le_of_le_one_left (norm_nonneg x.2) ((div_le_one tp).mpr wt)).trans (norm_snd_le x))
   let F := fun z => χ (shift+z)
-  have eq : λ₀ = F ∘ A := by
+  have eq : fall = F ∘ A := by
     funext y
     change χ (r⁻¹ • (y.1-o),t⁻¹ • y.2) = χ (-(r⁻¹ • o)+r⁻¹ • y.1,0+t⁻¹ • y.2)
     rw [smul_sub,sub_eq_neg_add,zero_add]
