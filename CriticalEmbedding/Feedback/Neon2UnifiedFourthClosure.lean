@@ -1469,6 +1469,177 @@ private lemma stage2_blanks_of_carrier_opaque
     rw [stable2] at h1
     exact h1
 
+/-- A bound on h bought before installation, not at a realized cell. -/
+private theorem retained_aperture_power_le {h a p : ℝ}
+    (hh : 0 < h) (ha : 0 < a) (hp : 0 < p) (small : h ≤ a ^ p⁻¹) :
+    h ^ p ≤ a := by
+  have power := Real.rpow_le_rpow hh.le small hp.le
+  rwa [← Real.rpow_mul ha.le, inv_mul_cancel₀ hp.ne', Real.rpow_one] at power
+
+/-- The actual old mesh can be widened while retaining the original spectral
+reference and determinant floor. Both coefficient margins use the same
+physical sampling denominator and the bought pre-state K. -/
+theorem retained_aperture_mesh_of_calibrated_sampling (n r B : ℕ)
+    (K : ℝ) (hK : 0 ≤ K) (paidB : (B:ℝ) + 1 ≤ K)
+    (paidWords : 12*(n:ℝ)+1+4*(n:ℝ)*(B:ℝ) ≤ K)
+    (radius rate share : Pos) :
+    let par := physicalSamplingParameters n r K hK
+    let γ := ((B:ℝ)+1)*par.β
+    128*γ ≤ par.η ∧
+    128*(12*(n:ℝ)+1+4*(n:ℝ)*(B:ℝ))*par.β ≤ par.η ∧
+    ∃ gate : Pos, (gate:ℝ) ≤ 1 ∧
+      ∀ h : ℝ, 0 < h → h ≤ (gate:ℝ) →
+      ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ γ →
+      ∀ b : Pos, (b:ℝ) = Real.sqrt (h^blockExponent r) / h^ρ →
+      (b:ℝ) ≤ 1 ∧ 2*materialGridRadius n b ≤ (radius:ℝ) ∧
+      Real.sqrt (h^(blockExponent r+2*par.β)) ≤ (b:ℝ) ∧
+      ∀ Δ : ℝ, h^par.detLoss ≤ (rate:ℝ)*Δ →
+        materialGridRadius n b ≤ (share:ℝ)*Δ := by
+  intro par γ
+  have buy (x : ℝ) (xx : 0 ≤ x) (xK : x ≤ K) : 128*x*par.β ≤ par.η := by
+    rw [show par.η = feedbackSamplingDenominator n K*par.β from
+      physicalSamplingParameters_balance n r K hK]
+    apply mul_le_mul_of_nonneg_right _ par.beta_pos.le
+    unfold feedbackSamplingDenominator
+    have xOne : x ≤ 1+K := xK.trans (le_add_of_nonneg_left zero_le_one)
+    exact mul_le_mul (by linarith only [Nat.cast_nonneg (α:=ℝ) n]) xOne xx (by positivity)
+  have pitch : 128*γ ≤ par.η := by
+    dsimp only [γ]
+    rw [← mul_assoc]
+    exact buy _ (by positivity) paidB
+  have full := buy (12*(n:ℝ)+1+4*(n:ℝ)*(B:ℝ)) (by positivity) paidWords
+  have etaCap : par.η ≤ blockExponent r/8192 := (feedbackSamplingEta_spec n r hK).2.1
+  have gammaCap : γ ≤ blockExponent r/8192 := by
+    have nn : 0 ≤ γ := mul_nonneg (by positivity) par.beta_pos.le
+    linarith only [pitch,etaCap,nn]
+  have lossCap : par.detLoss ≤ ((32 / 10000:ℝ) * blockExponent r)/4 :=
+    par.determinant_loss
+  have lossNN : 0 ≤ par.detLoss := add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le)
+  let p := blockExponent r/2-γ
+  let gap := p-par.detLoss
+  have gapPos : 0 < gap := by
+    dsimp only [gap,p]
+    linarith only [gammaCap,lossCap,blockExponent_pos r]
+  have pPos : 0 < p := by dsimp only [gap] at gapPos; linarith only [gapPos,lossNN]
+  let D := Real.sqrt (n:ℝ)+1
+  have Dpos : 0 < D := by dsimp only [D]; positivity
+  let collar := (radius:ℝ)/(2*D)
+  let release := (share:ℝ)/(D*(rate:ℝ))
+  have dp : 0 < 2*D := mul_pos (by norm_num) Dpos
+  have rp : 0 < D*(rate:ℝ) := mul_pos Dpos rate.property
+  have cp : 0 < collar := div_pos radius.property dp
+  have fp : 0 < release := div_pos share.property rp
+  let t : Pos := ⟨min 1 (min (collar^p⁻¹) (release^gap⁻¹)),
+    lt_min one_pos (lt_min (Real.rpow_pos_of_pos cp _) (Real.rpow_pos_of_pos fp _))⟩
+  refine ⟨pitch,full,t,min_le_left _ _,?_⟩
+  intro h hp entry ρ nnρ leρ b same
+  have small : h ≤ 1 := entry.trans (min_le_left _ _)
+  have paidCollar := retained_aperture_power_le hp cp pPos
+    (entry.trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have paidRelease := retained_aperture_power_le hp fp gapPos
+    (entry.trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have beq : (b:ℝ) = h^(blockExponent r/2-ρ) := by
+    rw [same,Real.sqrt_eq_rpow,←Real.rpow_mul hp.le,←Real.rpow_sub hp]
+    congr 1 <;> ring
+  have upper : (b:ℝ) ≤ h^p := by
+    rw [beq]
+    exact Real.rpow_le_rpow_of_exponent_ge hp small (sub_le_sub_left leρ _)
+  have upRadius : materialGridRadius n b ≤ D*h^p := mul_le_mul_of_nonneg_left upper Dpos.le
+  have inCollar : 2*materialGridRadius n b ≤ (radius:ℝ) := by
+    change 2*(D*(b:ℝ)) ≤ _
+    rw [← mul_assoc]
+    exact (mul_le_mul_of_nonneg_left (upper.trans paidCollar) dp.le).trans_eq
+      (by dsimp only [collar]; field_simp [Dpos.ne'] <;> ring)
+  have fine : Real.sqrt (h^(blockExponent r+2*par.β)) ≤ (b:ℝ) := by
+    rw [beq,Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    exact Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [nnρ,par.beta_pos])
+  refine ⟨upper.trans (Real.rpow_le_one hp.le small pPos.le),inCollar,fine,?_⟩
+  intro Δ hΔ
+  have split : h^p = h^gap*h^par.detLoss := by
+    rw [← Real.rpow_add hp]
+    congr 1
+    dsimp only [gap]
+    ring
+  have noLoss : D*(rate:ℝ)*h^gap ≤ (share:ℝ) :=
+    (mul_le_mul_of_nonneg_left paidRelease rp.le).trans_eq (by dsimp only [release]; field_simp [rp.ne'] <;> ring)
+  apply (mul_le_mul_right₀ rate.property).mp
+  calc
+    materialGridRadius n b*(rate:ℝ) ≤ (D*h^p)*(rate:ℝ) :=
+      mul_le_mul_of_nonneg_right upRadius rate.property.le
+    _ = (D*(rate:ℝ)*h^gap)*h^par.detLoss := by rw [split]; ring
+    _ ≤ (share:ℝ)*h^par.detLoss := mul_le_mul_of_nonneg_right noLoss (Real.rpow_nonneg hp.le _)
+    _ ≤ (share:ℝ)*((rate:ℝ)*Δ) := mul_le_mul_of_nonneg_left hΔ share.property.le
+    _ = ((share:ℝ)*Δ)*(rate:ℝ) := by ring
+
+/-- Use the same installed inverse rates and exact selected word on the actual
+wide old mesh. Geometry is bought before the physical state; no carrier or pair
+test is inferred from the amplitude threshold. -/
+set_option maxHeartbeats 2200000 in
+theorem retained_stage2_blanks_on_calibrated_mesh
+    {Cut : Type*} [Fintype Cut]
+    (atlas : BufferedScalarAtlas «ι» n M) (r B : ℕ)
+    (K : ℝ) (hK : 0 ≤ K) (paidB : (B:ℝ)+1 ≤ K)
+    (paidWords : 12*(n:ℝ)+1+4*(n:ℝ)*(B:ℝ) ≤ K)
+    (rawRates : Fin 3 → MixedInverseRates) (kernels : Fin 3 → MaterialGridKernelCosts)
+    (stable2 : MaterialGridKernelCosts.rates basis (rawRates 2) = rawRates 2)
+    (cost : NativeGridSeedCosts) (N : ℕ) :
+    let par := physicalSamplingParameters n r K hK
+    ∃ gate : Pos, (gate:ℝ) ≤ 1 ∧
+    ∀ (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ),
+      site.atlas = atlas → site.amplitude ≤ (gate:ℝ) →
+    ∀ (ρ : ℝ), 0 ≤ ρ → ρ ≤ ((B:ℝ)+1)*par.β →
+    ∀ (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ),
+      (mesh:ℝ) = Real.sqrt (site.amplitude^blockExponent r) / site.amplitude^ρ →
+    ∀ {U V Z : Weight}
+        (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z 2 Cut)
+        (hcells : ∀ c, G.body c = physicalGridSourceBody site.atlas site.center site.scale origin mesh (G.origin c) (idx c))
+        (hmasks : ∀ c, (G.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin mesh (G.origin c) (idx c))
+        (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+        {fee : ℝ} (hfee : 1 ≤ fee) (hdetCharge : 2 * fee ≤ (cost.det 2 : ℝ))
+        {high : ℕ} (hOrder : N ≤ high)
+        (hcarrier : ∀ c : Cut,
+          let z := nativeGridCenter (origin (G.origin c)) mesh (idx c)
+          closedBall z (materialGridRadius n mesh) ⊆ site.obs (G.origin c) →
+          ∀ l ∈ G.labels c, 2 ≤ l.support.card →
+          Nonempty (MaterialGridCarrierSource (q := q) (site.withMaterialPhases phase wave)
+            j β basis (rawRates 2) (kernels 2) high (G.origin c) l z
+            (materialGridRadius n mesh) (blockExponent r + 2 * par.β)
+            (materialCenterReserve site.amplitude par.detLoss fee))),
+    (mesh:ℝ) ≤ 1 ∧ Real.sqrt (site.amplitude^(blockExponent r+2*par.β)) ≤ (mesh:ℝ) ∧
+    (let live := site.withMaterialPhases phase wave
+    let keep := fun a : Fin G.count => 2 ≤ (mixedGridLabel G.labels a).support.card
+    (∀ a, (mixedGridLabel G.labels a).support.card ≤ 1) ∨
+    ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+      let W := mixedGridWord live G.labels G.origin geometry a
+      let maskAt := fun y : X => G.partition (mixedGridCell G.labels a)
+        ((live.chart (G.origin (mixedGridCell G.labels a))).symm y)
+      (rawRates 2).buffered.words j β basis ({W.blank with seed := 1})
+        (site.chart W.source) site.G site.slope site.amplitude N ∧
+      W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
+      G.body (mixedGridCell G.labels a) ⊆ W.domain ∧
+      (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+      W.exponent = blockExponent r + 2 * par.β ∧
+      site.amplitude ^ par.detLoss ≤ (cost.buffered.det 2 : ℝ) * W.determinant ∧
+      W.samples = G.body (mixedGridCell G.labels a)) := by
+  intro par
+  obtain ⟨_,_,gate,unit,bought⟩ :=
+    retained_aperture_mesh_of_calibrated_sampling n r B K hK paidB paidWords
+      ⟨atlas.radius,atlas.radius_pos⟩ (commonMaterialDeterminantPrice cost.determinant)
+      (commonMaterialSpectralFraction
+        (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)))
+  refine ⟨gate,unit,?_⟩
+  intro site phase wave same early ρ nn wide origin mesh idx meshEq U V Z G
+    cells masks carry fee one charges high order carrier
+  obtain ⟨size,collar,fits,spectral⟩ := bought site.amplitude site.positive early ρ nn wide mesh meshEq
+  have inCollar : 2 * materialGridRadius n mesh ≤ site.atlas.radius := by
+    rw [same]
+    exact collar
+  exact ⟨size,fits,stage2_blanks_of_carrier_opaque (q:=q) j β basis site phase wave r rawRates
+    kernels stable2 cost par N origin mesh idx G cells masks carry inCollar spectral one charges order carrier⟩
+
+#print axioms retained_aperture_mesh_of_calibrated_sampling
+#print axioms retained_stage2_blanks_on_calibrated_mesh
+
 set_option linter.constructorNameAsVariable false in
 /-- Opaque-book wrapper around `history_complete_split` at `i = 2`, eliminating `samp` via
 `subst hparEq` so `isDefEq` never unfolds `twoTierCost₂Final` / `twoTierSampling`. -/
