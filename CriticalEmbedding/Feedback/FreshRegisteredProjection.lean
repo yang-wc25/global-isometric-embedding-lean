@@ -47,10 +47,11 @@ theorem fresh_registered_projection_price {n k : ℕ}
   have derivative (w) (hw : w ∈ U) : ‖fderiv ℝ N.row w‖ ≤ δ+Kfast := by
     have bound : dist (fderiv ℝ N.row w) fast ≤ δ :=
       (le_max_right (dist (N.row w) old) _).trans (close w hw).le
-    rw [dist_eq_norm] at bound
+    have paid : ‖fderiv ℝ N.row w - fast‖ ≤ δ :=
+      (dist_eq_norm (fderiv ℝ N.row w) fast).ge.trans bound
     calc
       _ = ‖(fderiv ℝ N.row w - fast) + fast‖ := by rw [sub_add_cancel]
-      _ ≤ _ := (norm_add_le _ _).trans (add_le_add bound hfast)
+      _ ≤ _ := (norm_add_le _ _).trans (add_le_add paid hfast)
   let one : {r:ℝ // 0 < r} := ⟨1,one_pos⟩
   have jet := buy one N.domain U N.row N.openDomain inside N.onto N.rowSmooth
     (fun l hl h₁ w hw ↦ by
