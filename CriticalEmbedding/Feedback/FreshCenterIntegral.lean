@@ -57,7 +57,7 @@ theorem fresh_center_row (E : Jₜ → ℝ) (U : X₀ →L[ℝ] Z) (point : Θ �
         fun u => f w (x+u) := by
       funext u
       unfold f freshCenterRow
-      rw [map_add,sub_add_eq_add_sub]
+      rw [map_add,sub_add_eq_add_sub,add_assoc]
     rw [eq,iteratedFDeriv_comp_add_left,add_zero]
   refine ⟨fun w => ?_,?_,shape⟩
   · exact (reg w).comp x (show ContDiffAt ℝ ∞ (fun z => (((h,point w.2+U z-U (d • w.1)),z),w.1)) x by fun_prop)
@@ -158,11 +158,13 @@ theorem fresh_center_integral (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmet
   rw [eq]
   apply (norm_integral_le_of_norm_le envelope (ae_of_all _ (paid x hx k hk).2.2)).trans_eq
   change (∫ w:X₀ × Θ, (fun Y => (C*h)*decay Y) w.1 ∂(volume : Measure X₀).prod ν) = _
-  rw [integral_fun_fst,smul_eq_mul,integral_const_mul]
+  rw [integral_fun_fst (μ := volume) (ν := ν) (fun Y : X₀ => (C*h)*decay Y),
+    smul_eq_mul,integral_const_mul]
   unfold B
   ring
 
 end Centered
+end Scan
 #print axioms fresh_center_integral
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
