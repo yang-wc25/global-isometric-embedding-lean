@@ -57,9 +57,16 @@ theorem fresh_surd_template_family
     ((closure V) ×ˢ Metric.closedBall (0 : JRaw) (cap/2))
   have cv : IsCompact (closure V) :=
     cb.of_isClosed_subset isClosed_closure (closure_minimal inside cb.isClosed)
+  have ball : IsCompact (Metric.closedBall (0:JRaw) (cap/2)) := by
+    letI : ProperSpace A := FiniteDimensional.proper ℝ A
+    letI : ProperSpace (Fibre →L[ℝ] JOut) := FiniteDimensional.proper ℝ _
+    letI : ProperSpace (Model →L[ℝ] Fibre →L[ℝ] JOut) := FiniteDimensional.proper ℝ _
+    letI : ProperSpace ((Fibre →L[ℝ] JOut) × (Model →L[ℝ] Fibre →L[ℝ] JOut)) := prod_properSpace
+    letI : ProperSpace JRaw := prod_properSpace
+    exact isCompact_closedBall _ _
   have ci : IsCompact I :=
-    (cv.prod (isCompact_closedBall (0:JRaw) (cap/2))).image
-      (continuous_fst.add continuous_snd)
+    (cv.prod ball).image
+      (show Continuous (fun p : JRaw × JRaw => p.1 + p.2) by fun_prop)
   have works : ∀ w ∈ I, cell.works tensor metric basis src μ L₀ w := by
     rintro _ ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩
     have hu : ‖u‖ ≤ cap/2 := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
