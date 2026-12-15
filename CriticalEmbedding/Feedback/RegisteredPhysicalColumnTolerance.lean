@@ -89,7 +89,7 @@ theorem registered_projected_column_tolerance
   refine ⟨max K 1,zero_lt_one.trans_le (le_max_right _ _),η,pos,unit,?_⟩
   intro B C hB hC invB invC movement
   constructor
-  · have closeRow : _root_.dist C B < ζ := by
+  · have closeRow : Dist.dist C B < ζ := by
       rw [dist_eq_norm]
       exact movement.trans_lt (lt_of_le_of_lt
         ((min_le_left _ _).trans (min_le_right _ _)) (half_lt_self hζ))
@@ -103,8 +103,8 @@ theorem registered_projected_column_tolerance
     rw [dist_zero_right]
     have upper := mul_le_of_le_one_right hp unit
     exact (norm_le_norm_sub_add G H).trans ((add_le_add (shift.trans upper) base).trans_eq (add_comm ..))
-  have close : _root_.dist (C,G) (B,H) < δ := by
-    change max (_root_.dist C B) (_root_.dist G H) < δ
+  have close : Dist.dist (C,G) (B,H) < δ := by
+    change max (Dist.dist C B) (Dist.dist G H) < δ
     rw [dist_eq_norm,dist_eq_norm]
     exact max_lt (movement.trans_lt (lt_of_le_of_lt
       (le_add_of_nonneg_right (mul_nonneg hp pos.le)) touch))
