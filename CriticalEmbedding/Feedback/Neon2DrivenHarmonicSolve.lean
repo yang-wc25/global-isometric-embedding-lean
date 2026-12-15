@@ -377,7 +377,6 @@ theorem forced_normal_zero_covector_slowPair
       (u : ℝ) ^ 2 * (forcedNormalLiftPrice dim (J + 1) B₁ invoice * M_row / (u : ℝ) ^ 2) := by
     unfold forcedNormalLiftPrice
     field_simp [u.property.ne']
-    ring
   have hzero_cov : ∀ y : X, ordinaryReturnCovectors c u β carrier 0 0 0 0 y = (0, 0) := fun y ↦ by
     have hs0 : ∀ z : X, (0 : SchwartzMap X ℂ) z = 0 := fun _ ↦ rfl
     have hd0 : ∀ z : X, (0 : SchwartzMap X (StrongDual ℝ X)) z = 0 := fun _ ↦ rfl
@@ -416,7 +415,7 @@ theorem forced_normal_zero_covector_slowPair
     rw [hrow, metric, homogeneousStress_zero, smul_zero, map_zero, zero_add]
     have hsub : (carrier x).re • R x - (carrier x).im • I x =
         (carrier x).re • R x + (-(carrier x).im) • I x := by
-      rw [sub_eq_add_neg, neg_smul]
+      rw [sub_eq_add_neg, ← neg_smul]
     rw [hsub]
     exact hlin (carrier x).re (-(carrier x).im) (R x) (I x)
   · have h2 := reps.2 (inside hx)
@@ -458,7 +457,6 @@ theorem forced_normal_zero_covector_slowPair_scaled
       forcedNormalLiftPrice dim (J + 1) B₁ invoice * ((u : ℝ) ^ 2 * S_row) / (u : ℝ) ^ 2 =
       forcedNormalLiftPrice dim (J + 1) B₁ invoice * S_row := by
     field_simp [u.property.ne']
-    ring
   rwa [hcancel] at hraw
 
 omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq idx] in
@@ -540,6 +538,7 @@ private theorem physicalSourceRowGeometry_mono_domain
   inverse := geo.inverse
   frameJets := geo.frameJets
 
+omit [DecidableEq idx] in
 /-- **LEAF 1 MAIN THEOREM A (Scaled Driven Forced-Edge-0 `SlowPair`)**:
 Splits edge `0` via `ActualTerminalFirstSplit.registered_terminal_first_split` into homogeneous
 `(u₀, v₀)` + forced normal `(w₀, z₀)`, applies `forced_normal_zero_covector_slowPair_scaled` to
@@ -738,6 +737,7 @@ theorem driven_terminal_sum_slowPair_scaled
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hpow_le hsrc0) hKtot_nn
   exact htot.increase hbound
 
+omit [DecidableEq idx] in
 /-- **LEAF 1 MAIN THEOREM B (Unscaled Raw-Source Driven Forced-Edge-0 `SlowPair`)**:
 Handles the **REAL unscaled folded source** `quarticFoldedSourceRows` (with NO `(u : ℝ)^2` factor in
 `R, I` and ONLY `(u : ℝ)` in `RegisteredProfileCosts` — NO `(u : ℝ)^3` factor!):
@@ -811,12 +811,10 @@ theorem driven_terminal_sum_slowPair_unscaled
       ((u : ℝ) ^ 2 * (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * (src_val / (u : ℝ) ^ 2)))) := by
     refine hRjet.increase (le_of_eq ?_)
     field_simp [u.property.ne']
-    ring
   have hI_scaled : ForcingJet (J + 1) u U₀ U₀ I
       ((u : ℝ) ^ 2 * (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * (src_val / (u : ℝ) ^ 2)))) := by
     refine hIjet.increase (le_of_eq ?_)
     field_simp [u.property.ne']
-    ring
   have hedge_scaled : ∀ m : Fin (depth + 1),
       edgeBill m / (u : ℝ) ^ 2 ≤
         (registeredTerminalDrive cost feed m.val + feed m) *
@@ -1211,7 +1209,9 @@ theorem delayed_placement_to_ownerStrainError_stage
     ext q
     rw [hseedEq y q]
     obtain ⟨h1, h2⟩ := hmaskZero (c + (u : ℝ) • y) hy
-    dsimp only [extRow, extended, pair]
+    change extended.1 (c + (u : ℝ) • y) = 0 at h1
+    change extended.2 (c + (u : ℝ) • y) = 0 at h2
+    dsimp only [extRow]
     rw [h1, h2]
     simp
   obtain ⟨hedges, hkept, hlastJet⟩ :=
@@ -1270,6 +1270,7 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ, CriticalEmbedding.E (criticalDim n))
 
+omit [DecidableEq Cut] in
 /-- **Regime A Consumer**: Directly instantiates Round 2's `SingleLetterOwnerSolve` from Leaves 1 + 2
 (ZERO external `slowEnvelope` or `ownerStrainError` hypotheses!) for ANY stage `i : Fin 3`. -/
 theorem driven_slot_to_singleLetterOwnerSolve
@@ -1679,6 +1680,7 @@ theorem UnscaledDrivenOwnerSolve.orientedMode_fields
   · refine ⟨rfl, rfl, S₀.imagSmooth.neg, ?_⟩
     simpa only [tsupport_neg] using S₀.modeSupp
 
+omit [DecidableEq Cut] in
 /-- **Regime B Instantiation**: Directly builds `UnscaledDrivenOwnerSolve` from Leaves 1 + 2 with
 RAW UNSCALED folded sources `extended.1, extended.2` (NO `(u : ℝ)^2` factor!) and RAW UNSCALED
 profiles `(u : ℝ) * edgeBill m` (NO `(u : ℝ)^3` factor!). -/
