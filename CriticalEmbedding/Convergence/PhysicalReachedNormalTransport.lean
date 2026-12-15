@@ -221,13 +221,12 @@ private def readPair (j : S ≃ₗ[ℝ] SymmetricSquare X) :
 
 section Fields
 
-variable {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ cG G₀ R₀ R_B F₀ E₀ : ℝ}
-  {N : ℕ} {b : Pos} {«G» : X → Y} {frame : X → Nm →L[ℝ] Y}
-  {strength : X → Nm →L[ℝ] Nm} {O Z : Set X}
-
 /-- Full rank of the paid material row implies injectivity of the very
 same strengthened frame on the open domain, not only at samples. -/
 private theorem held_injective
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ cG G₀ R₀ R_B F₀ E₀ : ℝ}
+    {N : ℕ} {b : Pos} {«G» : X → Y} {frame : X → (E k) →L[ℝ] Y}
+    {strength : X → (E k) →L[ℝ] (E k)} {O Z : Set X}
     (geo : PhysicalSourceRowGeometry j μ «G» frame strength O Z b b N cG G₀ R₀ R_B F₀ E₀)
     (y : X) (hy : y ∈ O) : Injective ((frame y).comp (strength y)) := by
   let K := (frame y).comp (strength y)
@@ -260,6 +259,9 @@ private theorem held_injective
 second form.  This identity uses the actual measured row on the open
 domain and does not follow from frame agreement at one sample. -/
 private theorem same_frame_recovery
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ cG G₀ R₀ R_B F₀ E₀ : ℝ}
+    {N : ℕ} {b : Pos} {«G» : X → Y} {frame : X → (E k) →L[ℝ] Y}
+    {strength : X → (E k) →L[ℝ] (E k)} {O Z : Set X}
     (geo : PhysicalSourceRowGeometry j μ «G» frame strength O Z b b N cG G₀ R₀ R_B F₀ E₀)
     (dim : finrank ℝ Y ≤ finrank ℝ X + finrank ℝ Nm)
     (y : X) (hy : y ∈ O) :
