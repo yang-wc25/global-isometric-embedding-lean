@@ -59,7 +59,7 @@ theorem _root_.CriticalEmbedding.Convergence.MixedWordNativeSource.folded_input
     ext x
     constructor
     · rintro ⟨y,hy,rfl⟩
-      rw [(identityJet y (sample hy)).1]
+      rw [show T y = y from (identityJet y (sample hy)).1]
       exact hy
     · intro hx
       exact ⟨x,hx,(identityJet x (sample hx)).1⟩
