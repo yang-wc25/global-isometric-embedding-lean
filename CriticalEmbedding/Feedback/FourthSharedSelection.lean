@@ -47,8 +47,6 @@ section OldSlots
 variable (base : Site) (old newF : Key → M → ℝ) (freq nextF : Key → ℝ)
   (eq : ∀ j, newF (.inl j) = old (.inl j))
   (eq' : ∀ j, nextF (.inl j) = freq (.inl j))
-local notation "earlier" => base.withMaterialPhases old freq
-local notation "later₀" => base.withMaterialPhases newF nextF
 
 private theorem phase_ext {P : QuarticWeight n M} (p q : WeightCarrierTable P)
     (h : p.phase = q.phase) : p = q := by
@@ -61,8 +59,8 @@ private theorem phase_ext {P : QuarticWeight n M} (p q : WeightCarrierTable P)
 include eq eq' in
 private theorem same_carrier_table (T : Weight) (first : ∀ i j, T.label i (.inr j) = 0)
     (a : L) :
-    WeightCarrierTable.integer T.weight T.label ((later₀).phase a) ((later₀).wavelength a) =
-    WeightCarrierTable.integer T.weight T.label ((earlier).phase a) ((earlier).wavelength a) := by
+    WeightCarrierTable.integer T.weight T.label ((base.withMaterialPhases newF nextF).phase a) ((base.withMaterialPhases newF nextF).wavelength a) =
+    WeightCarrierTable.integer T.weight T.label ((base.withMaterialPhases old freq).phase a) ((base.withMaterialPhases old freq).wavelength a) := by
   apply phase_ext
   funext i z
   change (∏ l ∈ (T.label i).support, Complex.exp (Complex.I *
@@ -79,8 +77,8 @@ include eq eq' in
 private theorem same_ordered_gram (P Q : Weight)
     (p : ∀ i j, P.label i (.inr j) = 0) (q : ∀ i j, Q.label i (.inr j) = 0)
     (a : L) (u v z : X) :
-    let after := fun T : Weight ↦ T.carriers ((later₀).phase a) ((later₀).wavelength a)
-    let before := fun T : Weight ↦ T.carriers ((earlier).phase a) ((earlier).wavelength a)
+    let after := fun T : Weight ↦ T.carriers ((base.withMaterialPhases newF nextF).phase a) ((base.withMaterialPhases newF nextF).wavelength a)
+    let before := fun T : Weight ↦ T.carriers ((base.withMaterialPhases old freq).phase a) ((base.withMaterialPhases old freq).wavelength a)
     physicalGramCoefficients (after P) (after Q) (base.chart a) z u v =
       physicalGramCoefficients (before P) (before Q) (base.chart a) z u v := by
   intro after before
@@ -99,24 +97,24 @@ not only an identity in a fixed observer or after projection. -/
 theorem fourth_previous_seed (U V Z : Weight)
     (hu : ∀ i j, U.label i (.inr j) = 0) (hv : ∀ i j, V.label i (.inr j) = 0)
     (hz : ∀ i j, Z.label i (.inr j) = 0) :
-    mixedFourthZeroTensor (later₀) U V Z = mixedFourthZeroTensor (earlier) U V Z ∧
-    ((later₀).uses V ((later₀).forcing U U U 0) ↔ (earlier).uses V ((earlier).forcing U U U 0)) ∧
-    ((later₀).uses Z ((later₀).forcing U V U 1) ↔ (earlier).uses Z ((earlier).forcing U V U 1)) := by
+    mixedFourthZeroTensor (base.withMaterialPhases newF nextF) U V Z = mixedFourthZeroTensor (base.withMaterialPhases old freq) U V Z ∧
+    ((base.withMaterialPhases newF nextF).uses V ((base.withMaterialPhases newF nextF).forcing U U U 0) ↔ (base.withMaterialPhases old freq).uses V ((base.withMaterialPhases old freq).forcing U U U 0)) ∧
+    ((base.withMaterialPhases newF nextF).uses Z ((base.withMaterialPhases newF nextF).forcing U V U 1) ↔ (base.withMaterialPhases old freq).uses Z ((base.withMaterialPhases old freq).forcing U V U 1)) := by
   have matchG := same_ordered_gram base old newF freq nextF eq eq'
-  have two : (later₀).forcing U U U 0 = (earlier).forcing U U U 0 := by
+  have two : (base.withMaterialPhases newF nextF).forcing U U U 0 = (base.withMaterialPhases old freq).forcing U U U 0 := by
     funext a u v z
     exact congrArg Neg.neg (matchG U U hu hu a u v z)
-  have three : (later₀).forcing U V U 1 = (earlier).forcing U V U 1 := by
+  have three : (base.withMaterialPhases newF nextF).forcing U V U 1 = (base.withMaterialPhases old freq).forcing U V U 1 := by
     funext a u v z
     exact congrArg Neg.neg (congrArg₂ (· + ·) (matchG U V hu hv a u v z)
       (matchG V U hv hu a u v z))
-  have four : (later₀).forcing U V Z 2 = (earlier).forcing U V Z 2 := by
+  have four : (base.withMaterialPhases newF nextF).forcing U V Z 2 = (base.withMaterialPhases old freq).forcing U V Z 2 := by
     funext a u v z
     exact congrArg Neg.neg (congrArg₂ (· + ·) (congrArg₂ (· + ·)
       (matchG U Z hu hz a u v z) (matchG Z U hz hu a u v z))
       (matchG V V hv hv a u v z))
   refine ⟨?_,?_,?_⟩
-  · have same : mixedFourthZeroForm (later₀) U V Z = mixedFourthZeroForm (earlier) U V Z := by
+  · have same : mixedFourthZeroForm (base.withMaterialPhases newF nextF) U V Z = mixedFourthZeroForm (base.withMaterialPhases old freq) U V Z := by
       funext a z
       apply ContinuousLinearMap.ext
       intro u
@@ -126,7 +124,7 @@ theorem fourth_previous_seed (U V Z : Weight)
           (L'.forcing U V Z 2 a u v z).1 0 := by
         let k := fun T : Weight ↦ T.carriers (L'.phase a) (L'.wavelength a)
         exact (quarticIntegerBinary_apply (k U) (k V) (k Z) (L'.chart a) z u v 0 2).1
-      rw [read (later₀),read (earlier),four]
+      rw [read (base.withMaterialPhases newF nextF),read (base.withMaterialPhases old freq),four]
     apply Subtype.ext
     funext x
     have witness : ∃ a, x ∈ (base.chart a).source := by
@@ -135,9 +133,9 @@ theorem fourth_previous_seed (U V Z : Weight)
     let a := witness.choose
     exact congrArg (fun Q : L → X → ChartForm X ↦
       (maximalTensorReconstruct (base.chart a) (Q a) x).toLinearMap₁₂) same
-  · have h := congrArg ((later₀).uses V) two
+  · have h := congrArg ((base.withMaterialPhases newF nextF).uses V) two
     exact ⟨Eq.mp h,Eq.mpr h⟩
-  · have h := congrArg ((later₀).uses Z) three
+  · have h := congrArg ((base.withMaterialPhases newF nextF).uses Z) three
     exact ⟨Eq.mp h,Eq.mpr h⟩
 #print axioms fourth_previous_seed
 end OldSlots
@@ -190,6 +188,8 @@ theorem fourth_point_charge {T : Type*} [MeasurableSpace T] {μ : Measure T}
     _ = jac*(μ.real univ*(F*(3/2))) := by rw [←Finset.sum_mul,atoms.mass]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right mass (by positivity)) jp
+
+open Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
 
 /-- The cost of movement is fixed before the required tolerance is
 known. Shrinking the threshold once, *without changing the table*,
