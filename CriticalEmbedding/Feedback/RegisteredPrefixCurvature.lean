@@ -88,7 +88,8 @@ private theorem added_profile_positive_jet {X Y : Type*} [NormedAddCommGroup X] 
   have sm : ContDiffAt ℝ (k+2:ℕ) (F+a • Z) atX := f.add (z.const_smul a)
   have «near» : G=ᶠ[𝓝 atX] (F+a • Z)-fun _=>v :=eqn
   rw [(«near».iteratedFDeriv ℝ (k+2)).eq_of_nhds,iteratedFDeriv_sub_apply sm contDiffAt_const,
-    iteratedFDeriv_const_of_ne (Nat.succ_ne_zero (k+1)),sub_zero,
+    iteratedFDeriv_const_of_ne (Nat.succ_ne_zero (k+1)),Pi.zero_apply,sub_zero,
+    show a • Z=(fun t => a • Z t) from rfl,
     iteratedFDeriv_add_apply f (z.const_smul a),iteratedFDeriv_const_smul_apply' z]
   abel
 
@@ -111,7 +112,7 @@ theorem original_ordinary_increment_normalized {n₁ N m k₀:ℕ} {X:Type*} [To
   intro x prior stepMap Z hold hnext hz
   apply normalized_native_increment_at_terminal prior stepMap c y s r L μ pos slope k _ hold hnext
   have aff : ContDiffAt ℝ (k+2:ℕ) (fun t:CriticalEmbedding.E n₁=>x+(r:ℝ) • t) 0 :=
-    contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
+    contDiffAt_const.add (contDiffAt_id.const_smul (r:ℝ))
   have scaled:ContDiffAt ℝ (k+2:ℕ) (nativePosition prior x r) 0 := by
     change ContDiffAt ℝ (k+2:ℕ) (fun t => (r:ℝ)⁻¹ • (prior (x+(r:ℝ) • t)-prior x)) 0
     have oldAt:ContDiffAt ℝ (k+2:ℕ) prior (x+(r:ℝ) • (0:CriticalEmbedding.E n₁)) := by
@@ -271,19 +272,20 @@ theorem exists_preterminal_pulse_increment_price {n₁ N k:ℕ} (J:ℕ) (ψ:E n�
     rw [PulsePhysicalStage.dual_coefficient_matches,exactPair]
     change nativePosition F x r u+pulseSlope₀ • npos u+pulseSlope₀^2 • tpos u=
       nativePosition F x r u+pulseSlope₀ • (npos u+pulseSlope₀ • tpos u)
-    rw [smul_add,smul_smul,pow_two,add_assoc]
+    simp only [smul_add,smul_smul,pow_two,add_assoc]
   have atOwn:iteratedFDeriv ℝ (j+2) (nativePosition stepMap x r) 0-
       iteratedFDeriv ℝ (j+2) (nativePosition F x r) 0=
       pulseSlope₀ • iteratedFDeriv ℝ (j+2) profile 0:=by
     rw [PulsePhysicalStage.native_positive_jets F (2*Real.pi) κ amp ψ x r pulseSlope₀ (j+1) 0,
-      actual,iteratedFDeriv_add_apply scaled (profReg.const_smul pulseSlope₀),iteratedFDeriv_const_smul_apply' profReg]
+      actual,show pulseSlope₀ • profile=(fun t=>pulseSlope₀ • profile t) from rfl,
+      iteratedFDeriv_add_apply scaled (profReg.const_smul pulseSlope₀),iteratedFDeriv_const_smul_apply' profReg]
     abel
   have same:=normalized_native_increment_at_terminal F stepMap c y s r L μ hL slope j _
     oldReg (nextReg.of_le order) atOwn
   rw [same,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (div_nonneg s.property.le r.property.le) _)]
   by_cases first:j=0
-  · simp only [if_pos first,first,pow_zero,one_mul] at profBound ⊢
-    exact profBound
+  · rw [if_pos first]
+    simpa only [first,pow_zero,one_mul] using profBound
   · rw [if_neg first]
     exact (mul_le_mul_of_nonneg_left profBound (pow_nonneg (div_nonneg s.property.le r.property.le) _)).trans
       (ratio_power_fee hτ τ₁ (by positivity) j (Nat.pos_of_ne_zero first))
@@ -317,7 +319,8 @@ theorem exists_preterminal_circle_increment_price {n₁ N m k:ℕ} (J:ℕ) (φ:E
     hr hL slope ratio τ₁ ampFee firstFee spareFee stepMap c y x hx hnext j hj
   let a:=fun u:E n₁=>x+(r:ℝ) • u
   let O:=a⁻¹' P
-  have op:IsOpen O:=hP.preimage (continuous_const.add (continuous_id.const_smul _))
+  have ca : Continuous a := by dsimp only [a]; fun_prop
+  have op:IsOpen O:=hP.preimage ca
   have zero:0∈O:=by simpa [O,a] using hx
   have inside:a '' O⊆P:=by rintro _ ⟨u,hu,rfl⟩;exact hu
   let e:=OpenPartialHomeomorph.refl (E n₁)
@@ -381,7 +384,7 @@ theorem exists_original_preterminal_history_price_at_payment_grade {m₀ k:ℕ} 
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
     (upper lower R P:ℝ) (lowerPos:0<lower) (initialMoney:0≤R) (stageMoney:0≤P) :
-    ∃ fee>0,∀ G:ℕ,J≤G → ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
+    ∃ fee>0,∀ G:ℕ,J≤G → ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ k) (F:M→E (criticalDim n))
         (base:TerminalMetricBudget.Scale) (r:Fin m₀→TerminalMetricBudget.Scale)
         (p s:TerminalMetricBudget.Scale),(base:ℝ)≤1 →
@@ -543,8 +546,9 @@ theorem exists_original_preterminal_history_price_at_payment_grade {m₀ k:ℕ} 
     | succ d ih=>
       let i:Fin m₀:=⟨d,by omega⟩
       calc ‖qjet (old (d+1)).F-qjet init‖≤‖qjet (old (d+1)).F-qjet (old d).F‖+
-                ‖qjet (old d).F-qjet init‖:=by simpa only [dist_eq_norm] using
-                    dist_triangle (qjet (old (d+1)).F) (qjet (old d).F) (qjet init)
+                ‖qjet (old d).F-qjet init‖:=by
+                   simpa only [dist_eq_norm] using
+                     dist_triangle (qjet (old (d+1)).F) (qjet (old d).F) (qjet init)
            _≤factor*fee+(d:ℝ)*(factor*fee):=add_le_add (circleStep i) (ih (by omega))
            _=_:=by push_cast;ring
   have «near»:actual ∘ (e₀.symm:E n→M) =ᶠ[𝓝 x] last:=by
@@ -597,12 +601,12 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
-    ∃ H>0,∃ ratioCap>0,∀ (A τ:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
-      τ≤ratioCap → (∀ i,t i∈Ioc 0 1) →
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0 ≤ initPrice) (stageNN:0≤stagePrice) :
+    ∃ H>0,∃ ratioCap>0,∀ (A τ:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
+      τ≤ratioCap → (∀ i,t i∈Ioc (0:ℝ) 1) →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ degrees) (F:M→E (criticalDim n)),
       ContMDiff IM 𝓘(ℝ,E (criticalDim n)) ∞ F → ∃ baseCap>0,
-      ∀ (G:ℕ),J+1≤G → ∀ (target err column:ℝ),∀ (base:Scale) (width:Fin m₀→Scale) (p s:Scale), (base:ℝ)≤baseCap → (base:ℝ)≤1 →
+      ∀ (G:ℕ),J+1≤G → ∀ (target err column:ℝ),∀ (base:TerminalMetricBudget.Scale) (width:Fin m₀→TerminalMetricBudget.Scale) (p s:TerminalMetricBudget.Scale), (base:ℝ)≤baseCap → (base:ℝ)≤1 →
       PrefixInitialData U data bank F G A base upper lower initPrice err →
       FixedPrefixChartPrices U data bank F G t τ target A base width p upper lower stagePrice column err →
       ∀ {payGrade:ℕ},NativePrefixPayment U data bank F payGrade t τ target A base width p s →
@@ -627,7 +631,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
   refine ⟨cap,hcap,?_⟩
   intro G gJ target err column base width p s limited small ini fixed payGrade win μ pre i center Reg Lab Donor Copy _ _ _
     w K Ω invoice valid which old out offset same B bill z hz material k hk
-  let coords:=(atlas.chart i).symm:E n→M
+  let coords : E n → M := (atlas.chart i).symm
   let native:=fun g:M→E (criticalDim n)=>nativePosition (g ∘ coords) center s
   let jet:=fun g:E n→E (criticalDim n)=>μ⁻¹ • iteratedFDeriv ℝ (k+2) g z
   have μpos:0<μ:=which ▸ valid.μ_pos
