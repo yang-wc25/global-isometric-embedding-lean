@@ -142,6 +142,7 @@ theorem zero_observer_read (m : ℕ) (T : SymmetricTensorSection (I:=IM) (M:=M))
   · have alive : x ∈ tsupport (mass a) := identity ▸ hit
     have inside := carry (own a) (physicalGridMask_tsupport L.atlas L.center L.scale o b (own a) (idx a) alive)
     obtain ⟨p,hp,eq⟩ := hit
+    change e.symm p = d.symm z at eq
     have dom := (R a).buffered hp.1
     have te := (R a).inside dom
     have hs : d.symm z ∈ e.source := eq ▸ e.map_target te
