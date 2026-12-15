@@ -93,7 +93,10 @@ theorem measured_double_completion (n K J:ℕ)
           (r y v : ℂ) + Complex.I * (s y v : ℂ)) ∧
         schwartzPacketPrice K J A + schwartzPacketPrice K J B ≤ (2:ℝ)^K * total ∧
         schwartzPacketPrice K J a ≤ rate s ‖im‖ ∧
-        schwartzPacketPrice K J b ≤ rate r ‖re‖ := by
+        schwartzPacketPrice K J b ≤ rate r ‖re‖ ∧
+        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T (s - SchwartzMap.postcompCLM im G) ∧
+        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T (r - SchwartzMap.postcompCLM re G) ∧
+        rowRect (n:=n) K J (E₀ →L[ℝ] ℂ) G ≤ G₀ := by
   classical
   obtain ⟨c₂,h₂,full⟩ := full_row_rectangle n K J
   let needed := Finset.Iic (K+1,J+1)
@@ -166,7 +169,7 @@ theorem measured_double_completion (n K J:ℕ)
       (mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left image (by positivity)) (norm_nonneg _))) (by positivity))
       nL) (norm_nonneg _)) (by positivity)
-  refine ⟨a,b,?_,rect,debit _ rfl im s,debit _ (norm_neg _) re r⟩
+  refine ⟨a,b,?_,rect,debit _ rfl im s,debit _ (norm_neg _) re r,rfl,rfl,image⟩
   intro y v
   have solveR : (-2:ℝ) • M₀ (b y) = er y := by
     change (-2:ℝ) • M₀ ((-(2:ℝ)⁻¹) • T (er y)) = _
