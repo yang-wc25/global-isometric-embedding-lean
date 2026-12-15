@@ -38,7 +38,7 @@ theorem integral_ledger (gain : ℝ) (live grid continuum ground : X → ℝ)
     (integral : ForcingJet m w O {x} (fun y => gain*(continuum y - ground y)) cold)
     (discrete : ∀ k ≤ m, ∃ fee : ℝ,
       (w:ℝ)^k*‖iteratedFDeriv ℝ k (fun y => grid y - continuum y) x‖ ≤ fee ∧
-        |gain|*fee ≤ reserve) :
+        |gain| * fee ≤ reserve) :
     ForcingJet m w O {x} (fun y => gain*(grid y-ground y)) (reserve+cold) := by
   let err := fun y => grid y - continuum y
   have sub := singleton_subset_iff.mpr hx
@@ -85,7 +85,7 @@ theorem measured_integral_ledger {I : Type*} [Fintype I] {J : I → Type*}
         gain*(continuum y-chartTensorField e H y u v)) cold)
     (discrete : ∀ k ≤ m, ∃ fee : ℝ, (w:ℝ)^k *
       ‖iteratedFDeriv ℝ k (fun y => (∑ t, ∑ i, mass t i*raw t i y)-continuum y) x‖ ≤ fee ∧
-        |gain|*fee ≤ reserve) :
+        |gain| * fee ≤ reserve) :
     ForcingJet m w O {x} (fun y =>
         gain*((∑ t, ∑ i, mass t i*raw t i y)-chartTensorField e H y u v)) (reserve+cold) := by
   let live := fun y => ∑ t, ∑ i, (V t).chartMean e i y u v
@@ -153,7 +153,7 @@ theorem measured_integral_rooms (A : BufferedScalarAtlas L n M) (body : L → Se
         chartTensorField (e i) (H i) y (unit a) (unit b))) integralFee ∧
       ∀ l ≤ m, ∃ fee : ℝ, (δ:ℝ)^l *
         ‖iteratedFDeriv ℝ l (fun y => (∑ t, ∑ k, mass i t k*raw i t k a b y) -
-          continuum i a b y) (e i p)‖ ≤ fee ∧ |gain|*fee ≤ reserve) →
+          continuum i a b y) (e i p)‖ ≤ fee ∧ |gain| * fee ≤ reserve) →
     ∀ z ∈ A.observationSet c s j, ∀ u v : X,
       ForcingJet m δ f.target {z} (fun y => ∑ i, measuredCompactError (V i) (H i) gain f y u v)
         ((cap:ℝ)*
