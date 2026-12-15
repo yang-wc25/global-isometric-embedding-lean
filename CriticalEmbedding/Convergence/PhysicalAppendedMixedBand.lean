@@ -204,7 +204,8 @@ theorem selected_clock_palette {stage : ℕ} (par : PhysicalFeedbackParameters n
       rw [← layout]
       exact a.isLt
     have trueClock : wave (.inr a.val) = d^2 := by
-      simp [wave,selectedSiteWaves,within]
+      change (if a.val < Fintype.card (selectedSiteLayout atoms) then d^2 else later (.inr a.val)) = d^2
+      exact if_pos within
     have exactD : d^2 = h^(e+2*σ) := Real.sq_sqrt (Real.rpow_nonneg pos.le _)
     refine ⟨(trueClock.trans exactD).symm.le,(trueClock.trans exactD).trans_le (low.trans high),?_⟩
     intro k same
