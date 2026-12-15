@@ -41,31 +41,30 @@ collisions!), feeding directly into BOTH Stage 0 (`X` on `Sum.inl`, `levels_L`) 
    `PaidMaterialRoomCover` (completely independent of the target tensor `T`), and proves
    `paid_rooms_step_data` & `prepaidRoomStepLeaf_of_paid_rooms`: wires `joint_product_cells`,
    `joint_layer_entry`, `registered_partition_purchase`, `assigned_band_prices`,
-   `physical_native_family`, `unit_spatial_coefficients_with_support_prices`, `realize_joint_room`,
+   `physical_native_family`, `physical_shift_window` + `ground_cut_extension`, `realize_joint_room`,
    `reached_grid_geometry`, `registered_room_placements`, and `history_owner_envelope` to
    unconditionally produce `PrepaidRoomStepLeaf` (with `keep` carrying the full `SlowPair` draw
    certificate!) for ANY `Priced site T` tensor `T`!
 4. **Section 4 — Stage-0 End-to-End Instantiation (`X` on `Sum.inl`)**:
    Wires `paid_rooms_step_data` directly into `installed_grid_mean_at` + `measured_layer` AND
    `stage0_primary_draw_cover_and_velocity`, producing `X` on `Sum.inl` (`mean = 0`,
-   `HasOnlyLeftLabels X`), `MixedPrimaryCover`, fine-width `observedVelocityWindow`, and
-   Stage-0 `MaterialGridMeanData` from `PaidMaterialRoomCover`!
-5. **Section 5 — Acyclic Stage-2 End-to-End Instantiation (`(P, M_fine)` on `Sum.inr`)**:
-   Resolves the Stage-2 `(m_high ↔ par, N_high > grade)` dependency cleanly by choosing an
-   `m_high`-independent Stage-2 refinement parameter `stage2RefinementParameters n stage m_exit`,
-   building `(depth₂, q₂, need₂, grade₂, m_high := grade₂ 0)` acyclically, consuming
-   `split_fourth_zero_tensor_tight_priced` at `m_high` on `site₁`, running
-   `paid_rooms_step_data` at `N₀ = m_exit` on `site₂` (same failed state, same `reference`,
-   same `v = √(h^e)`!), and proving `localNormals_stage2_mean_of_site_transfer` to deliver
-   BOTH `CommonGridFourthNormalMeans` AND `MaterialGridMeanData ... stage m_exit ... 2` ON `site₁`
-   plus `MixedPrimaryCover` and right-register velocity bounds for `P` on `Sum.inr`!
+   `HasOnlyLeftLabels X`), `MixedPrimaryCover`, exact node-address & wavelength provenance,
+   fine-width `observedVelocityWindow`, and Stage-0 `MaterialGridMeanData` from `PaidMaterialRoomCover`!
+5. **Section 5 — Unified-`par` Stage-2 End-to-End Instantiation (`(P, M_fine)` on `Sum.inr`)**:
+   Uses **ONE SINGLE shared `par : PhysicalFeedbackParameters n stage`** (e.g. `twoTierSampling`),
+   ONE SINGLE `site`, ONE SINGLE reference wavelength `λ_* = h ^ (e + 2 * par.β)`, and ONE SINGLE
+   `PaidMaterialRoomCover` across BOTH Stage 0 (`levels_L`) and Stage 2 (`levels_R := stage2RefinementDepth stage`),
+   proving `localNormals_stage2_mean_at_same_par` (with ZERO extra `h ^ (-2 * par.β)` loss!) and
+   `stage2_fine_primary_and_mean_of_paid_rooms` delivering `P` on `Sum.inr`, `MixedPrimaryCover`,
+   exact node-address & wavelength provenance, right-register velocity bounds, AND Stage-2
+   `CommonGridFourthNormalMeans` + `MaterialGridMeanData ... 2` directly ON `site`!
 -/
 
 noncomputable section
 
 open Set Function Metric Filter MeasureTheory Manifold IsManifold Bundle
   GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators ContDiff Topology NNReal ENNReal Classical
+open scoped BigOperators ContDiff Topology NNReal ENNReal Classical ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2RoomStepLeaf
 
@@ -503,7 +502,7 @@ structure PaidMaterialRoomCover {stage : ℕ} {S : Type}
 exact `SlowPair J_vel` and lattice-center support certificate needed by Section-5 draw packages! -/
 def SlowPairDrawKeep {stage depth : ℕ} (par : PhysicalFeedbackParameters n stage)
     (site : Site) (t : Fin depth) (J_vel : ℕ) (freq base : ℝ)
-    {Room : Type} [Fintype Room] (owner : Room → idx) (center : Room → X)
+    {Room : Type} (owner : Room → idx) (center : Room → X)
     (i : Room) (code : ℕ × ℕ × (Fin n → ℤ)) (_ : ℝ) (_ : Set M) (f g : M → Y) : Prop :=
   let h := site.amplitude
   let e := blockExponent stage
@@ -547,7 +546,7 @@ private theorem nonempty_of_measureReal_pos {α : Type*} [MeasurableSpace α]
   simp [Measure.real] at h
 
 /-- Helper: casting `PositiveMomentRule` across an equality of measures preserves `.node`. -/
-private theorem positiveMomentRule_cast_node {Θ M : Type*} {ν₁ ν₂ : Measure Θ}
+private theorem positiveMomentRule_cast_node {Θ M : Type*} [MeasurableSpace Θ] {ν₁ ν₂ : Measure Θ}
     {f : Θ → M} {L : ℕ} (h : ν₁ = ν₂) (r : PositiveMomentRule ν₁ f L) :
     (h ▸ r).node = r.node := by
   subst h; rfl
@@ -829,15 +828,15 @@ private theorem single_room_step_data
     let large := tsupport bufX.cutoff
     have hLargeThick : closure D₀.domain ⊆ interior large :=
       bufX.includes.trans (interior_maximal
-        (fun z hz ↦ subset_tsupport _ (by rw [bufX.plateau hz]; exact one_ne_zero)) bufX.openBody)
+        (fun z hz ↦ subset_tsupport _ (by rw [Function.mem_support, bufX.plateau hz]; exact one_ne_zero)) bufX.openBody)
     obtain ⟨U_sh, hUopen, hUsmooth, hUmem⟩ :=
       (P.original a).angular.physical_shift_window (P.original a).offset P.window P.openWindow
-        (P.original a).offsetSmooth Kθ (convex_univ_pi fun j ↦ convexK (P.arity j))
+        (P.original a).offsetSmooth Kθ (convex_pi fun j _ ↦ convexK (P.arity j))
         (fun j _ ↦ zeroK (P.arity j)) (read a) P.samplingRadius (hInsideGuard a)
-    let π : Θ × X → NativeMarkSource 96 (P.arity a) × X := fun q ↦ (P.samplingRadius • read a q.1, q.2)
-    have hπSm : ContDiff ℝ ∞ π :=
+    let projPair : Θ × X → NativeMarkSource 96 (P.arity a) × X := fun q ↦ (P.samplingRadius • read a q.1, q.2)
+    have hπSm : ContDiff ℝ ∞ projPair :=
       (((read a).contDiff.comp contDiff_fst).const_smul P.samplingRadius).prodMk contDiff_snd
-    let W_pair : Set (Θ × X) := π ⁻¹' U_sh
+    let W_pair : Set (Θ × X) := projPair ⁻¹' U_sh
     have hWopen : IsOpen W_pair := hUopen.preimage hπSm.continuous
     have hKL_sub : Kθ ×ˢ large ⊆ W_pair := fun ⟨θ, x⟩ ⟨hθ, hx⟩ ↦
       hUmem x (bufX.supported hx) ⟨θ, hθ⟩ P.samplingRadius ⟨P.radius_pos.le, le_rfl⟩
@@ -1200,7 +1199,6 @@ theorem paid_rooms_step_data
             ∀ (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
                 order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
                 angular spatial₀ Rad),
-            letI := cover.finiteRoom
             (∀ i, ball (cover.center i) (32 * (u : ℝ)) ⊆ (site.chart (cover.owner i)).target) ∧
             ∀ (t : Fin depth) (before : ℕ) (T : Tensor) (targetFee : ℝ),
               max (grade t + q + n + 1) (N₀ + 3) + q ≤ before →
@@ -1216,7 +1214,7 @@ theorem paid_rooms_step_data
               let step : Pos := ⟨(d : ℝ) * h ^ par.β,
                 mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
               let mask := fun i : cover.Room ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ)
-              (∀ x, ∑ i, mask i x = 1) ∧
+              (∀ x, @Finset.sum cover.Room ℝ _ (@Finset.univ cover.Room cover.finiteRoom) (fun i ↦ mask i x) = 1) ∧
               ∀ i : cover.Room,
                 ∃ A : PhysicalSampleRoom.{_, 0} n M, ∃ P_plan : NormalPlan.{_, _, 0} S site T (N₀ + 2) v d,
                   P_plan.owner = cover.owner i ∧ P_plan.mask = mask i ∧
@@ -1256,7 +1254,7 @@ theorem paid_rooms_step_data
   let floor : ℝ := Real.exp (-((templateCap * templateCap) * ((count : ℝ) / visGap)))
   have hfloorPos : 0 < floor := Real.exp_pos _
   obtain ⟨mass, hmass1, hJointEntry⟩ :=
-    joint_layer_entry.{_} (M := M) (S := S) μ₀ K₀ par hdepth hAngle count arityCap q cap hqOrd
+    joint_layer_entry.{_} (M := M) (S := S) (idx := idx) μ₀ K₀ par hdepth hAngle count arityCap q cap hqOrd
       compactK convexK insideK
   obtain ⟨total, atom, htotalNN, hatomNN, hPrep, hRatioGood, _, hEntryWith⟩ :=
     hJointEntry stress c hc N₀ grade (fun _ ↦ q) (fun _ ↦ targetCap) (fun _ ↦ floor) R₀
@@ -1316,7 +1314,7 @@ theorem paid_rooms_step_data
     hatomNN, fun t ↦ (hRatioGood t).1, hinitProfNN, hEntryLim, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune Q order
     hCorr hleQ hStd hEps hleLim hOrdVel site u cover
-  letI := cover.finiteRoom
+  let _instRoom : Fintype cover.Room := cover.finiteRoom
   have hleAssign : p.amplitude ≤ (limAssign : ℝ) :=
     hleLim.trans ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hleGeo : p.amplitude ≤ (limGeo : ℝ) :=
@@ -1600,7 +1598,6 @@ theorem prepaidRoomStepLeaf_of_paid_rooms
   obtain ⟨hInside, hStep⟩ := hData centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune
     Q order hCorr hleQ hStd hEps hleLim hOrdVel cover
   obtain ⟨hSumMask, hRoomData⟩ := hStep t before T targetFee hSuff hHigh hOrd8 hft hPriced
-  letI := cover.finiteRoom
   exact ⟨⟨cover.Room, cover.finiteRoom, cover.owner, cover.center, u, rfl, hInside,
     fun i ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ), hSumMask, cover.bumpOverlap, hRoomData⟩⟩
 
@@ -1864,7 +1861,7 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
   have hleMean : p.amplitude ≤ (limMean : ℝ) := hleLim.trans (min_le_left _ _)
   have hleLeaf : p.amplitude ≤ (limLeaf : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hleDraw : p.amplitude ≤ (limDraw : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_right _ _))
-  letI := cover.finiteRoom
+  let _instRoom : Fintype cover.Room := cover.finiteRoom
   obtain ⟨hInside32, hStepData⟩ :=
     hDataOf centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
       hCorr hleQ hStd hEps hleLeaf hOrdVel cover
@@ -1946,35 +1943,35 @@ private theorem placedNormalMean_value_le_occupied_here
     {k J : ℕ} {S : Type}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     {v : Pos} (L : Site) (owner : idx)
-    (D : NormalMeanChart S k L.G (L.chart owner) L.slope)
-    (cost : RealizedNormalMean.SourcePrices D J v) (U : QuarticMeanField n M)
-    (supp : tsupport U.field ⊆ (L.chart owner).symm '' D.support)
-    (ann : ∀ z ∈ D.domain, ∀ q ∈ (D.row z).ker, D.forcing z q = 0)
-    (germ : ∀ z ∈ D.domain, U.field ∘ ((L.chart owner).symm : X → M) =ᶠ[𝓝 z] D.position)
+    (D_ch : NormalMeanChart S k L.G (L.chart owner) L.slope)
+    (cost : RealizedNormalMean.SourcePrices D_ch J v) (U : QuarticMeanField n M)
+    (supp : tsupport U.field ⊆ (L.chart owner).symm '' D_ch.support)
+    (ann : ∀ z ∈ D_ch.domain, ∀ q ∈ (D_ch.row z).ker, D_ch.forcing z q = 0)
+    (germ : ∀ z ∈ D_ch.domain, U.field ∘ ((L.chart owner).symm : X → M) =ᶠ[𝓝 z] D_ch.position)
     (x : M) :
-    ‖U.field x‖ ≤ normalMeanOccupiedPrice ((L.chart owner).symm '' D.support) x
-      ((normalMeanChartPrice L J : ℝ) * cost.positionPrice D) := by
-  by_cases hit : x ∈ (L.chart owner).symm '' D.support
-  · simp only [normalMeanOccupiedPrice, if_pos hit]
+    ‖U.field x‖ ≤ normalMeanOccupiedPrice ((L.chart owner).symm '' D_ch.support) x
+      ((normalMeanChartPrice L J : ℝ) * cost.positionPrice D_ch) := by
+  by_cases hit : x ∈ (L.chart owner).symm '' D_ch.support
+  · simp only [normalMeanOccupiedPrice, hit, ↓reduceIte]
     obtain ⟨y, hy, hyx⟩ := hit
-    have yd : y ∈ D.domain := D.buffered hy
+    have yd : y ∈ D_ch.domain := D_ch.buffered hy
     let Fc := L.G ∘ ((L.chart owner).symm : X → M)
-    let cols := fun (i : Fin k) (z : X) ↦ D.frame z (EuclideanSpace.single i 1)
-    let N := inImageNormalDisplacement L.slope Fc cols (RealizedNormalMean.signedForm D)
+    let cols := fun (i : Fin k) (z : X) ↦ D_ch.frame z (EuclideanSpace.single i 1)
+    let N := inImageNormalDisplacement L.slope Fc cols (RealizedNormalMean.signedForm D_ch)
     let ident := fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
-    have tables := inImage_frame_velocity_selfGram_jetBudgets L.slope Fc D.frame ident
-      (RealizedNormalMean.signedForm D) D.openDomain J v cost.upper cost.lower cost.forcing
-      cost.frame 1 cost.row cost.positive cost.shape (RealizedNormalMean.signedForm_smooth D)
+    have tables := inImage_frame_velocity_selfGram_jetBudgets L.slope Fc D_ch.frame ident
+      (RealizedNormalMean.signedForm D_ch) D_ch.openDomain J v cost.upper cost.lower cost.forcing
+      cost.frame 1 cost.row cost.positive cost.shape (RealizedNormalMean.signedForm_smooth D_ch)
       cost.classBound cost.rowJets cost.forcingJets cost.frameJets
-      (RealizedNormalMean.id_strength_budget (k := k) D.domain (J + 1) v)
-    have position : JetBudget (J + 1) v D.domain D.domain N (cost.positionPrice D) := tables.1
-    have atZero : ‖N y‖ ≤ cost.positionPrice D := by
+      (RealizedNormalMean.id_strength_budget (k := k) D_ch.domain (J + 1) v)
+    have position : JetBudget (J + 1) v D_ch.domain D_ch.domain N (cost.positionPrice D_ch) := tables.1
+    have atZero : ‖N y‖ ≤ cost.positionPrice D_ch := by
       simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using position.2.2 0 (Nat.zero_le _) y yd
     have same : U.field x = N y := by
       calc
         U.field x = U.field ((L.chart owner).symm y) := congrArg U.field hyx.symm
-        _ = D.position y := (germ y yd).eq_of_nhds
-        _ = N y := RealizedNormalMean.position_eq_inImage D y yd (ann y yd)
+        _ = D_ch.position y := (germ y yd).eq_of_nhds
+        _ = N y := RealizedNormalMean.position_eq_inImage D_ch y yd (ann y yd)
           (UniformPolar.injective_of_lower (normalRowEntryMap L.slope Fc cols y)
             cost.lower cost.positive (cost.classBound y yd).2)
     let T := L.atlas.returnedVelocityTransition L.window L.closed L.inside J
@@ -1996,11 +1993,11 @@ private theorem placedNormalMean_value_le_occupied_here
         mul_le_mul (mul_le_mul twoOne sumOne (zero_le _) (zero_le _)) powOne (zero_le _) (zero_le _)
     have chartOneReal : (1 : ℝ) ≤ (normalMeanChartPrice L J : ℝ) := by exact_mod_cast chartOne
     rw [same]
-    exact atZero.trans ((one_mul (cost.positionPrice D)).symm.le.trans
+    exact atZero.trans ((one_mul (cost.positionPrice D_ch)).symm.le.trans
       (mul_le_mul_of_nonneg_right chartOneReal position.2.1))
   · have off : x ∉ tsupport U.field := fun h ↦ hit (supp h)
     have zero : U.field x = 0 := (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
-    simp only [zero, norm_zero, normalMeanOccupiedPrice, if_neg hit, le_rfl]
+    simp only [zero, norm_zero, normalMeanOccupiedPrice, hit, ↓reduceIte, le_rfl]
 
 /-- **Unified-`par` Stage-2 Mean Assembly from `LocalNormals` ON THE SAME `site` AND SAME `par`**:
 consumes `LocalNormals S site (family i) (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)`
@@ -2107,11 +2104,11 @@ theorem localNormals_stage2_mean_at_same_par
           (site.chart ((hLocal (idxN l).1).owner (idxN l).2)).symm '' ((hLocal (idxN l).1).chart (idxN l).2).support
       · have hit₁ : (live.chart a).symm z ∈ (live.chart (own l)).symm '' (ch₀ l).support := hit
         dsimp only [sumAt, value]
-        rw [normalMeanOccupiedPrice, if_pos hit₁, normalMeanOccupiedPrice, if_pos hit]
+        simp only [normalMeanOccupiedPrice, hit₁, hit, ↓reduceIte]
         exact le_of_eq (by ring)
       · have hit₁ : (live.chart a).symm z ∉ (live.chart (own l)).symm '' (ch₀ l).support := hit
         dsimp only [sumAt, value]
-        rw [normalMeanOccupiedPrice, if_neg hit₁, normalMeanOccupiedPrice, if_neg hit, mul_zero]
+        simp only [normalMeanOccupiedPrice, hit₁, hit, ↓reduceIte, mul_zero, le_rfl]
     refine hstep1.trans ?_
     rw [idxN.sum_comp]
     unfold NormalIndex
@@ -2175,7 +2172,7 @@ theorem localNormals_stage2_mean_at_same_par
     rw [hcomp, meanObservationPrice_const_smul g_fn (live.chart a).open_target hzt m_exit live.δ A_tight hApos.le hf_smooth]
     have hvalBd : ‖g_fn z‖ ≤ ((cost.mean 0).coefficient : ℝ) * site.δ ^ (-1 : ℝ) := by
       have hsumEq : g_fn z = ∑ l : Fin cnt, (means₀ l).field ((live.chart a).symm z) := by
-        simp only [g_fn, Function.comp_apply, finiteNormalMean, Finset.sum_apply]
+        simp only [g_fn, Function.comp_apply, finiteNormalMean, Finset.sum_apply]; rfl
       rw [hsumEq]
       refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun l _ ↦
         placedNormalMean_value_le_occupied_here live (own l) (ch₀ l) (src₀ l) (means₀ l)
@@ -2184,13 +2181,13 @@ theorem localNormals_stage2_mean_at_same_par
         live.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖ ≤
           ((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ)) := by
       rw [norm_iteratedFDeriv_fderiv]
-      let termFn : Fin cnt → X → Y := fun l y ↦ (means₀ l).field ((live.chart a).symm y)
+      let termFn : Fin cnt → X → Y := fun l ↦ (means₀ l).field ∘ ((live.chart a).symm : X → M)
       have htermReg (l : Fin cnt) : ContDiffAt ℝ (j.val + 1 : ℕ) (termFn l) z :=
         ((((means₀ l).smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (hmax a))).contDiffOn.contDiffAt
           ((live.chart a).open_target.mem_nhds hzt)).of_le (by simp))
       have hEqSum : g_fn = ∑ l : Fin cnt, termFn l := by
         funext y
-        simp only [g_fn, termFn, Function.comp_apply, finiteNormalMean, Finset.sum_apply]
+        simp only [g_fn, termFn, Function.comp_apply, finiteNormalMean, Finset.sum_apply]; rfl
       rw [hEqSum, iteratedFDeriv_sum_apply (fun l _ ↦ htermReg l)]
       have hpowLe : live.δ ^ j.val ≤ (v : ℝ) ^ j.val := pow_le_pow_left₀ hδpos.le hδ_le_v j.val
       calc
@@ -2204,10 +2201,11 @@ theorem localNormals_stage2_mean_at_same_par
               by_cases hit : (live.chart a).symm z ∈ (live.chart (own l)).symm '' (ch₀ l).support
               · have hvel := RealizedNormalMean.placed_native_velocity (ch₀ l) (src₀ l) (means₀ l) (hKern₀ l) (hGerm₀ l)
                 have hobs := placedNormalMean_observed live (own l) (ch₀ l) (means₀ l) hv1 (hBody₀ l) (hSupp₀ l) hvel a z hz j.val (Nat.le_of_lt_succ j.isLt)
-                simpa only [normalMeanOccupiedPrice, if_pos hit, mul_div_assoc] using hobs
+                simpa only [termFn, normalMeanOccupiedPrice, hit, ↓reduceIte, mul_div_assoc] using hobs
               · have hoff : (live.chart a).symm z ∉ tsupport (means₀ l).field := fun hm ↦ hit (hSupp₀ l hm)
+                dsimp only [termFn]
                 rw [placedNormalMean_zero_off live (means₀ l) a z hz hoff j.val, norm_zero, mul_zero]
-                simp only [normalMeanOccupiedPrice, if_neg hit, zero_div, le_rfl]
+                simp only [normalMeanOccupiedPrice, hit, ↓reduceIte, zero_div, le_rfl]
         _ = (∑ l : Fin cnt, normalMeanOccupiedPrice ((live.chart (own l)).symm '' (ch₀ l).support)
               ((live.chart a).symm z) ((normalMeanChartPrice live (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l))) / (v : ℝ) :=
             (Finset.sum_div _ _ _).symm
@@ -2333,7 +2331,7 @@ theorem localNormals_stage2_mean_at_same_par
       (mul_nonneg hApos.le (pow_nonneg hrpos.le _)) heqOn hreg hbd
     have herr_paid : A_tight * r ^ stage2RefinementDepth stage ≤ (cost.meanError 2 : ℝ) * h ^ (1 / 8 : ℝ) := by
       have h1err : A_tight * r ^ stage2RefinementDepth stage ≤ h ^ (1 / 8 : ℝ) := by
-        have hstepErr := stage2_tight_error_paid (n := n) (stage := stage) (par := par) (L_A := L_A)
+        have hstepErr := stage2_tight_error_paid (stage := stage) (L_A := (L_A : ℝ))
           hp h1 par.fine_width hLA
         simpa only [A_tight, hδEq, τ, r] using hstepErr
       exact h1err.trans (le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) herr1)
@@ -2498,7 +2496,7 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
   let d₂ := fun i : Fin (depth₂ + 1) ↦ (⟨bandWidth par depth₂ h i.val,
     Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
   have hhead₂ : d₂ 0 = v := Subtype.ext (band_endpoints (h := h) par hdepth₂).1
-  letI := cover.finiteRoom
+  let _instRoom : Fintype cover.Room := cover.finiteRoom
   obtain ⟨hInside32, hStepData₂⟩ :=
     hDataOf₂ centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
       hCorr hleQ hStd hEps hleLeaf₂ hOrdVel cover
