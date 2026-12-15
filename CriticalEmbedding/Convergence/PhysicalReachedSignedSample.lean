@@ -195,6 +195,94 @@ theorem signed_rows_at_measured_sample (floor cap : ℝ) (lower : 0 < floor) (up
     exact actual
   · exact cost
 
+section SimultaneousCompletion
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private abbrev simultaneousReadNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    Norm ((V→L[ℝ]ℂ)→L[ℝ] StrongDual ℝ V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := V→L[ℝ]ℂ) (F := StrongDual ℝ V)
+attribute [local instance 2450] simultaneousReadNorm
+
+/-- Complete the signed solve on the entire measured kernel.  The two
+exceptional fields are chosen before either observer order, and both
+complementary fields use the same nominal section at every order. -/
+theorem measured_joint_sample (floor cap : ℝ)
+    (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ c₁ c₂ : ℕ → ℕ → ℝ, (∀ K J, 0 ≤ c₁ K J) ∧ (∀ K J, 0 ≤ c₂ K J) ∧ ∀
+      {S : Type} {W:Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+      (j:S≃ₗ[ℝ]SymmetricSquare Model) (met:S≃L[ℝ]StrongDual ℝ S)
+      (basis:Basis (Fin n) ℝ Model) (C:S→L[ℝ]W) (dC:Model→L[ℝ]S→L[ℝ]W)
+      (ξ:StrongDual ℝ Model) (β:Fin 2→StrongDual ℝ Model) (Q:Fin 2→S)
+      (H:Matrix (Fin n) (Fin n) ℂ) (data:NativePhysicalSampleAt j met basis C dC ξ β Q H)
+      (ε:ℝ), 0 < ε → SpectralSeparated (nativePhysicalRatio j met basis C dC ξ β Q H) ε →
+      let damp := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+      let realH := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+      (∀x,floor*‖x‖^2≤damp x x) → ‖damp‖≤cap → ‖realH‖≤cap →
+      let pair := nativePhysicalPair j met basis C dC ξ β Q
+      let U := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
+      let E₀ := C.ker
+      let q := fun i : Fin 2 ↦ (⟨Q i,(data.2.1 i).1⟩ : E₀)
+      let M₀ := mixedStressPencil j C ξ
+      finrank ℝ (StrongDual ℝ Model)=finrank ℝ E₀ → finrank ℝ M₀.ker=2 →
+      let cols := measuredColumns j met basis C dC ξ β
+      let neg := fun v : Fin n → E₀ →L[ℝ] ℂ ↦ fun i ↦ Complex.conjCLE.toContinuousLinearMap.comp (v i)
+      let coeff := frozenCoefficient 2 cols.1 cols.2 + frozenCoefficient 2 (neg cols.1) (neg cols.2)
+      let T := mixedStressRangeSection j C ξ
+      let re : (E₀→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ E₀ := (ContinuousLinearMap.compL ℝ E₀ ℂ ℝ) Complex.reCLM
+      let im : (E₀→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ E₀ := (ContinuousLinearMap.compL ℝ E₀ ℂ ℝ) Complex.imCLM
+      let L := ContinuousLinearMap.opNorm (E := StrongDual ℝ E₀) (F := StrongDual ℝ Model) (σ₁₂ := RingHom.id ℝ) T
+      ∀ (g : Fin 2 → SchwartzMap Model ℂ) (r s : SchwartzMap Model (StrongDual ℝ E₀)),
+        (∀ i y, g i y = (r y (q i) : ℂ) + Complex.I * (s y (q i) : ℂ)) →
+      ∃ A B : SchwartzMap Model ℂ, ∃ a b : SchwartzMap Model (StrongDual ℝ Model),
+        let G := frozenRow 2 cols.1 cols.2 A + frozenRow 2 (neg cols.1) (neg cols.2) B
+        (∀ y (v : E₀), G y v +
+          Complex.I*2*((M₀ (a y) v:ℂ)+Complex.I*(M₀ (b y) v:ℂ)) =
+          (r y v : ℂ) + Complex.I * (s y v : ℂ)) ∧
+        ∀ K J : ℕ,
+        let req := paidRowRectangle K J (restoredSlot n)
+        let total := c₁ K J * ordinaryDoubleLoss U ε * ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ Model ℂ)) (g i)
+        let G₀ := coeff * ((2:ℝ)^K * (c₂ K J * total))
+        let rate := fun (u : SchwartzMap Model (StrongDual ℝ E₀)) (a : ℝ) ↦
+          (2:ℝ)^K * (‖(2:ℝ)⁻¹‖ * (L * ((2:ℝ)^K *
+            (rowRect (n:=n) K J (StrongDual ℝ E₀) u + a*((2:ℝ)^K * G₀)))))
+        schwartzPacketPrice K J A + schwartzPacketPrice K J B ≤ (2:ℝ)^K * total ∧
+        schwartzPacketPrice K J a ≤ rate s ‖im‖ ∧
+        schwartzPacketPrice K J b ≤ rate r ‖re‖ ∧
+        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T (s - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) im G) ∧
+        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T (r - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) re G) ∧
+        rowRect (n:=n) K J (E₀ →L[ℝ] ℂ) G ≤ G₀ := by
+  classical
+  obtain ⟨fee,nn,solve⟩ := signed_rows_at_measured_sample (n:=n) floor cap lower upper
+  let full := fun (K J : ℕ) ↦ measured_double_completion n K J (restoredSlot n) fee nn
+  let c₁ := fun K J ↦ (full K J).choose
+  let c₂ := fun K J ↦ (full K J).choose_spec.choose
+  have complete (K J : ℕ) := (full K J).choose_spec.choose_spec
+  refine ⟨c₁,c₂,fun K J ↦ (complete K J).1,fun K J ↦ (complete K J).2.1,?_⟩
+  intro S W _ _ _ _ _ _ j met basis C dC ξ β Q H data ε pos selected damp realH lo capQ capB pair U
+    E₀ q M₀ square rank cols neg coeff T re im L g r s input
+  obtain ⟨A,B,eqn,cost⟩ := solve j met basis C dC ξ β Q H data ε pos selected lo capQ capB g
+  have hl : 0 ≤ ordinaryDoubleLoss U ε := by
+    unfold ordinaryDoubleLoss
+    dsimp only
+    positivity
+  have covered := actual_left_range j met basis C dC ξ β Q H data square rank
+  have same (K J : ℕ) := (complete K J).2.2 j met basis C dC ξ β Q (fun i ↦ (data.2.1 i).1)
+    g r s input A B (ordinaryDoubleLoss U ε) hl eqn cost covered
+  obtain ⟨a,b,read,_,_,_,ha,hb,_⟩ := same 0 0
+  refine ⟨A,B,a,b,?_⟩
+  intro G
+  refine ⟨read,?_⟩
+  intro K J req total G₀ rate
+  obtain ⟨a',b',_,AB,pa,pb,ha',hb',closed⟩ := same K J
+  have ea : a' = a := ha'.trans ha.symm
+  have eb : b' = b := hb'.trans hb.symm
+  rw [ea] at pa
+  rw [eb] at pb
+  exact ⟨AB,pa,pb,ha,hb,closed⟩
+
+end SimultaneousCompletion
+
+#print axioms measured_joint_sample
 #print axioms actual_left_range
 #print axioms signed_rows_at_measured_sample
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
