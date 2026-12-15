@@ -349,7 +349,7 @@ theorem fourth_shared_selection (A : BufferedScalarAtlas L n M) (body : L → Se
     obtain ⟨O',opened,here,inc,source⟩ := original a z hz
     have keep : seed = seed₀ := fixedSeed
     rw [keep]
-    refine ⟨O',opened,here,inc,source.smooth,source.budget.1,source.budget.2.1,?_⟩
+    refine ⟨O',opened,here,inc,source.smooth,source.smooth.of_le (by simp),source.budget.2.1,?_⟩
     intro k hk x hx
     have ok : k ≤ quarticFeedbackSourceOrder m depth 2 := by
       rw [(quarticFeedbackSourceOrder_values m depth).2.2]
