@@ -151,7 +151,7 @@ theorem registered_selected_template
       exact bounded slot ⟨(paid i hi θ).2.1,right⟩
     exact registered_radial_signed_payment N N y.val rfl rfl (law i) (μ i) (compact i)
       id ⟨measurable_id,Measure.map_id⟩ (χ i) (pair i) (value i)
-      (χ i) (pair i) (value i) v hr hm hC (fun θ => (paid i hi θ).2.2)
+      (χ i) (pair i) (value i) v hr hm hC.le (fun θ => (paid i hi θ).2.2)
       (signed i hi v hv hd) (size i hi).1 (size i hi).2 (liveIntegral i hi) cap (fun _ => rfl)
   let emits := fun i => accepted i ∧ ∃ v, unit v ∧ ‖v-old i‖ ≤ r
   have covers : ∀ v ∈ (N.row y.val).ker, form (b v) (b v) = 1 →
