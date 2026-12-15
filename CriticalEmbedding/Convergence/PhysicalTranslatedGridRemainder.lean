@@ -22,7 +22,7 @@ private theorem compact_grid_sums {n : ℕ} {B : Type uTranslated} [NormedAddCom
     Summable (fun m : Fin n → ℤ => g (siteOffset (d:ℝ) x (physicalLatticeSite (step:ℝ) m))) := by
   let K := (fun y => x-(d:ℝ) • y) '' (tsupport g)
   have compact : IsCompact K := IsCompact.image (show IsCompact (tsupport g) from body)
-    (continuous_const.sub (continuous_id.const_smul _))
+    (show Continuous (fun y : E n => x-(d:ℝ) • y) by fun_prop)
   apply summable_of_ne_finset_zero (s:=physicalLatticeSites K compact step)
   intro m hm
   apply image_eq_zero_of_notMem_tsupport
@@ -62,10 +62,12 @@ theorem translated_grid_remainder (n N : ℕ) {rate : ℝ} (hr : 0 < rate) :
     (mass.1.mul_left K).of_norm_bounded (fun m => bound (loc m))
   have sp : Summable (fun m => p (loc m)) := by
     simpa only [err,sub_sub_cancel] using sg.sub se
+  have absolute : Summable (fun m => ‖err (loc m)‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun m => bound (loc m)) (mass.1.mul_left K)
   have grid : ‖δ^n • (∑' m, err (loc m))‖ ≤ K*lattice := by
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (pow_pos dp _)]
     have cost : ‖∑' m, err (loc m)‖ ≤ K*(∑' m, gauss (loc m)) :=
-      (norm_tsum_le_tsum_norm se.norm).trans ((se.norm.tsum_le_tsum
+      (norm_tsum_le_tsum_norm absolute).trans ((absolute.tsum_le_tsum
         (fun m => bound (loc m)) (mass.1.mul_left K)).trans_eq (mass.1.tsum_mul_left K))
     exact (mul_le_mul_of_nonneg_left cost (pow_pos dp n).le).trans
       (by rw [mul_left_comm]; exact mul_le_mul_of_nonneg_left mass.2 k0)
