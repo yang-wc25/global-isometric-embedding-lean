@@ -67,8 +67,8 @@ private theorem fresh_pivot_local (x : Block) (rank : ∃ (probe : Matrix (Fin d
     simp only [f,Matrix.det_apply',Matrix.mul_apply,Matrix.of_apply]
     fun_prop
   have top : f x ≠ 0 := by unfold f; rw [test,Matrix.det_one]; exact one_ne_zero
-  have near : {y | f y ≠ 0} ∈ 𝓝 x := (isOpen_ne_fun reg continuous_const).mem_nhds top
-  obtain ⟨r,p,within⟩ := Metric.mem_nhds_iff.mp near
+  have withinCore : {y | f y ≠ 0} ∈ 𝓝 x := (isOpen_ne_fun reg continuous_const).mem_nhds top
+  obtain ⟨r,p,within⟩ := Metric.mem_nhds_iff.mp withinCore
   let P : FreshPivotCut κ ν d := ⟨probe,cols,x,r/4,by positivity,
     fun y hy => within (closedBall_subset_ball (show 2*(r/4) < r by linarith) hy)⟩
   exact ⟨P,Metric.mem_ball_self (half_pos P.positive)⟩
@@ -93,18 +93,22 @@ theorem freshRadial_pivot_price (K : Set Block) (compact : IsCompact K)
   have pos (P) : 0 < c P := inv_pos.mpr (half_pos P.positive)
   let S := ∑ P ∈ net,c P
   have nn : 0 ≤ S := Finset.sum_nonneg fun P _ => (pos P).le
-  refine ⟨⟨net,fun x hx => mem_iUnion₂.mp (cv hx),(1+S)⁻¹,inv_pos.mpr (by linarith),?_⟩⟩
+  have cover : ∀ x ∈ K, ∃ P ∈ net, x ∈ P.carrier := by
+    intro x hx
+    obtain ⟨P,mem,hit⟩ := mem_iUnion₂.mp (cv hx)
+    exact ⟨P,mem,hit⟩
+  refine ⟨⟨net,cover,(1+S)⁻¹,inv_pos.mpr (by linarith),?_⟩⟩
   intro P hp
   have lower : c P ≤ S := Finset.single_le_sum (fun U _ => (pos U).le) hp
   simpa only [c,one_div,inv_inv] using one_div_le_one_div_of_le (pos P)
     (show c P ≤ 1+S by linarith)
 
 namespace FreshPivotBook
-variable {K : Set Block} (B : FreshPivotBook κ ν d K)
+variable {K : Set (κ → ν → ℂ)} (B : FreshPivotBook κ ν d K)
 
 def atMark (x : Block) (hx : x ∈ K) := (B.covers x hx).choose
 
-theorem near {x : Block} (hx : x ∈ K) {y : Block} (gap : dist y x ≤ B.margin) :
+theorem withinCore {x : Block} (hx : x ∈ K) {y : Block} (gap : dist y x ≤ B.margin) :
     y ∈ (B.atMark x hx).core :=
   (B.atMark x hx).reach (B.covers x hx).choose_spec.2
     (gap.trans (B.reserve _ (B.covers x hx).choose_spec.1))
@@ -121,7 +125,7 @@ theorem compact_image : IsCompact B.image := by
 
 theorem read {x : Block} (hx : x ∈ K) {y : Block} (gap : dist y x ≤ B.margin) :
     (fun i a => (B.atMark x hx).entry i a y) ∈ B.image :=
-  mem_iUnion₂.mpr ⟨B.atMark x hx,(B.covers x hx).choose_spec.1,y,B.near hx gap,rfl⟩
+  mem_iUnion₂.mpr ⟨B.atMark x hx,(B.covers x hx).choose_spec.1,y,B.withinCore hx gap,rfl⟩
 
 end FreshPivotBook
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -194,6 +198,12 @@ private theorem freshRadial_real_pivot (A : Matrix κ (Fin n) ℝ) :
   have entry := congrFun (values (Pi.single j 1)) i
   simpa [Matrix.mulVec_single_one,Matrix.col_apply,Matrix.one_apply,Pi.single_apply,eq_comm] using entry
 
+private theorem freshRadial_map_mul {α β γ : Type*} [Fintype β]
+    (X₀ : Matrix α β ℝ) (Y₀ : Matrix β γ ℝ) :
+    X₀.map Complex.ofRealHom * Y₀.map Complex.ofRealHom = (X₀*Y₀).map Complex.ofRealHom := by
+  ext i j : 2
+  simp only [Matrix.mul_apply,Matrix.map_apply,map_sum,map_mul]
+
 private theorem freshRadial_imaginary_pivot (A : Matrix κ (Fin n) ℝ)
     (rk : A.rank+2=n) :
     ∃ (probe : Matrix (Fin (n-2)) κ ℂ)
@@ -204,13 +214,9 @@ private theorem freshRadial_imaginary_pivot (A : Matrix κ (Fin n) ℝ)
     rw [show n-2=A.rank by omega]
     exact freshRadial_real_pivot A
   obtain ⟨P,C,pc⟩ := real
-  have mul {α β γ : Type*} [Fintype β] (X₀ : Matrix α β ℝ) (Y₀ : Matrix β γ ℝ) :
-      X₀.map Complex.ofRealHom * Y₀.map Complex.ofRealHom = (X₀*Y₀).map Complex.ofRealHom := by
-    ext i j : 2
-    simp only [Matrix.mul_apply,Matrix.map_apply,map_sum,map_mul]
   refine ⟨Complex.I⁻¹ • P.map Complex.ofRealHom,C.map Complex.ofRealHom,?_⟩
   rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,inv_mul_cancel₀ Complex.I_ne_zero,one_smul,
-    mul,mul,pc]
+    freshRadial_map_mul P A,freshRadial_map_mul (P*A) C,pc]
   ext i j : 2
   simp only [Matrix.map_apply,Matrix.one_apply,apply_ite Complex.ofRealHom,map_one,map_zero]
 
@@ -338,7 +344,7 @@ theorem freshRadial_swept_section (T : OrdinaryRecursionMaterial N c Z)
       T.symbol basis p *ᵥ (sectionAt T basis P.probe P.cols p *ᵥ v) = v := by
   intro P
   let y : Carrier := fun a i => T.symbol basis p a i
-  have inside : y ∈ P.region := P.inside (B.near hx gap)
+  have inside : y ∈ P.region := P.inside (B.withinCore hx gap)
   have hc := T.center_inside hp
   have hd := sub hc
   have rk : Module.finrank ℂ (T.symbol basis p).mulVecLin.range = n-2 := by
