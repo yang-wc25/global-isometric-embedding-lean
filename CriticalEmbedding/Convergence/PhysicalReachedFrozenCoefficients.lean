@@ -48,6 +48,17 @@ private theorem restricted_price {L:Submodule ℝ S} (U:S→L[ℝ]ℂ)
   rw [same]
   exact U.le_opNorm _
 
+private theorem bounded_contraction {V:Type*} {U:Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (F : V →L[ℝ] V →L[ℝ] U) (r:ℝ) (hr:0≤r) :
+    ∃ price:ℝ, 0≤price ∧ ∀ x y:V, ‖x‖≤r → ‖y‖≤r → ‖F x y‖≤price := by
+  refine ⟨‖F‖*r*r,mul_nonneg (mul_nonneg (norm_nonneg _) hr) hr,?_⟩
+  intro x y hx hy
+  exact ((F x).le_opNorm y).trans (mul_le_mul
+    ((F.le_opNorm x).trans (mul_le_mul_of_nonneg_left hx (norm_nonneg _)))
+    hy (norm_nonneg _) (mul_nonneg (norm_nonneg _) hr))
+
 /-- Ambient coefficient prices do not use a varying choice of orthonormal
 basis in the actual kernel. The section's true complement need not be fixed. -/
 theorem uniform_frozen_coefficients
@@ -63,10 +74,11 @@ theorem uniform_frozen_coefficients
   let r := max 0 R
   have hr : 0≤r := le_max_left _ _
   let mux := contractionKernelCovectorOperator j.toLinearMap
-  let bill : (Model →L[ℝ] ℝ) →L[ℝ] (Model →L[ℝ] ℝ) →L[ℝ] (S →L[ℝ] ℝ) := ambientMixedAngularPencil j
+  obtain ⟨price,hprice,charged⟩ := bounded_contraction
+    (V:=StrongDual ℝ Model) (U:=StrongDual ℝ S) (ambientMixedAngularPencil j) r hr
   let fees := fun x : ℝ ↦ ‖Complex.ofRealCLM‖*x + ‖Complex.I‖*(‖Complex.ofRealCLM‖*x)
   let xlen := fun i:Fin n ↦ fees (‖(basis.coord i).toContinuousLinearMap‖*(‖mux‖*r))
-  let flen := fun i:Fin n ↦ fees (((‖bill‖*r*r)*r)*(r*‖basis i‖))
+  let flen := fun i:Fin n ↦ fees (((price)*r)*(r*‖basis i‖))
   let cost := (∑ i,xlen i) + ‖Complex.I*((2:ℝ):ℂ)‖ * ∑ i,flen i
   refine ⟨max 0 (cost+cost),le_max_left _ _,?_⟩
   intro W _ _ _ met C dC ξ β hξ hβ hd hc cols neg
@@ -95,11 +107,9 @@ theorem uniform_frozen_coefficients
     refine (restricted_price (combine (f 0 i) (f 1 i)) _ (fun _ ↦ rfl)).trans
       (funded (fun u ↦ f u i) ?_)
     intro u
-    have read : ‖mixedStressCovector j ξ (β u)‖≤‖bill‖*r*r :=
-      ((bill ξ).le_opNorm _).trans (mul_le_mul
-        ((bill.le_opNorm _).trans (mul_le_mul_of_nonneg_left rξ (norm_nonneg _)))
-          (rβ u) (norm_nonneg _) (by positivity))
-    have paid : ‖metricRowCoefficient met C (mixedStressCovector j ξ (β u))‖≤(‖bill‖*r*r)*r :=
+    have read : ‖mixedStressCovector j ξ (β u)‖≤price :=
+      charged ξ (β u) rξ (rβ u)
+    have paid : ‖metricRowCoefficient met C (mixedStressCovector j ξ (β u))‖≤(price)*r :=
       (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul read rc (norm_nonneg _) (by positivity))
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul paid
       ((dC.le_opNorm _).trans (mul_le_mul_of_nonneg_right rd (norm_nonneg _))) (norm_nonneg _) (by positivity))
