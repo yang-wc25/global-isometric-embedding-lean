@@ -132,6 +132,94 @@ def OriginalTerminalTemplates.registeredHalf
 /-- Both signs and all orders use one radius. The relative tolerance is
 fixed before the price of the actual held frame. The latter is charged
 on the existing family, including its original coordinate margin. -/
+theorem registered_haar_half_all_scales
+    (large : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) tensor basis₀ chart met eb laws bodies R) (hR:0<R)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g tensor chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Fibre,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    :
+    let book := large.registeredHalf hR
+    ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤R/2,∃ bank:book.Anchors δ₁ hδ small,
+      bank.PrepaidGaussianBounds 3 ∧
+      (∀ J:ℕ,∃ cost>0,∀ scale∈Icc (0:ℝ) (R/2),book.AngularHaarJets δ₁ 3 scale J cost) ∧
+      ∃ V>0,book.PositiveColumnRatio δ₁ 3 V ∧
+      ∃ K₀>0,(∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) tensor g
+        (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀) ∧
+      ∃ K₁>0,(∀ δread:ℝ,δread≤δ₁ → ∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) tensor g
+        (originalCutoffBody atlas chart i) qFrame met 1 δread K₁) ∧
+      ∃ U>0,(∀ i x,∀ hx:x∈(extChartAt IM (chart i)).source,
+        x∈originalCutoffBody atlas chart i → ∀ v:Fibre,
+        let Q:=(originalChartTensorEquiv tensor hx).symm v
+        stressMetricForm g x Q Q=1 → ‖v‖≤U) ∧
+      ∃ osc>0,(∀ move∈Icc (0:ℝ) osc,((‖met.symm.toContinuousLinearMap‖*K₁)*move)*V≤
+        (2*((max 1 ‖met.toContinuousLinearMap‖)*2*U))⁻¹) ∧
+      ∃ M₀>0,book.WholeHaarPrice δ₁ 3 0 M₀ ∧
+        ∀ held:ℝ,0<held → ∃ physical>0,∃ γ>0,
+          bank.CoordinateMargin physical γ ∧ book.WholeHaarFloor δ₁ held 3 physical ∧
+          book.AngularHaarBounds δ₁ held 3 M₀ physical := by
+  intro book
+  have hr := half_pos hR
+  obtain ⟨δ₁,hδ,small,bank,readers,M₀,hM,floorAt,jetsAll,gauss⟩ :=
+    book.original_anchored_gaussian_prices_uniform_scales hr charts href imm old regular order
+      rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
+      haar compact mass 3
+  obtain ⟨_,_,_,_,_,upper⟩ := floorAt 1 zero_lt_one
+  have value : book.WholeHaarPrice δ₁ 3 0 M₀ := by
+    intro i side a stem move row jet «near» frame fit
+    have bound := (upper i side a stem move row jet «near» frame fit).1 (R/2) ⟨hr.le,le_rfl⟩
+    refine ⟨bound,?_⟩
+    intro k hk
+    have zero : k = 0 := Nat.eq_zero_of_le_zero hk
+    simpa only [zero,norm_iteratedFDeriv_zero] using bound
+  have allFloors (held:ℝ) (hheld:0<held) :
+      ∃ physical>0,∃ γ>0,bank.CoordinateMargin physical γ ∧
+        book.WholeHaarFloor δ₁ held 3 physical ∧ book.AngularHaarBounds δ₁ held 3 M₀ physical := by
+    obtain ⟨physical,hphysical,γ,hγ,margin,paid⟩ := floorAt held hheld
+    refine ⟨physical,hphysical,γ,hγ,margin,?_,paid⟩
+    intro i side a stem move row jet «near» frame fit gain v tested
+    exact (paid i side a stem move row jet «near» frame fit).2 gain (R/2) ⟨hr,le_rfl⟩ v tested
+  have cash : bank.PrepaidGaussianBounds 3 := by
+    refine ⟨readers,M₀,hM,value,?_,?_,gauss⟩
+    · intro held hheld
+      obtain ⟨physical,hphysical,γ,hγ,margin,whole,_⟩ := allFloors held hheld
+      exact ⟨physical,hphysical,whole,γ,hγ,margin⟩
+    · intro J
+      obtain ⟨p,hp,all⟩ := jetsAll J
+      have bought := all (R/2) ⟨hr.le,le_rfl⟩
+      refine ⟨p,hp,?_⟩
+      intro i side a stem move row jet «near» frame fit
+      have atJet := bought i side a stem move row jet «near» frame fit
+      refine ⟨?_,atJet⟩
+      simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J)
+  refine ⟨δ₁,hδ,small,bank,cash,jetsAll,?_⟩
+  obtain ⟨_,_,amplitude,_,bounds,_⟩ := gauss
+  let V := bareAngularStressPrice tensor amplitude/(R/2)
+  have hV : 0<V := div_pos (bareAngularStressPrice_pos tensor amplitude) hr
+  have ratio := book.positive_column_ratio_of_gaussian positive haar compact small bounds
+  obtain ⟨K₀,hK₀,zero⟩ := readers 0
+  obtain ⟨K₁,hK₁,one⟩ := readers 1
+  obtain ⟨U,hU,unit,osc,hOsc,fits⟩ :=
+    original_relative_reader_price (atlas:=atlas) (g:=g) basis₀ tensor chart charts met
+      V K₁ hV.le hK₁.le
+  exact ⟨V,hV,ratio,K₀,hK₀,zero δ₁ le_rfl,K₁,hK₁,one,U,hU,unit,osc,hOsc,fits,M₀,hM,value,allFloors⟩
+
 theorem registered_haar_half_price
     (large : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) tensor basis₀ chart met eb laws bodies R) (hR:0<R)
@@ -174,22 +262,16 @@ theorem registered_haar_half_price
         ∀ held:ℝ,0<held → ∃ physical>0,book.WholeHaarFloor δ₁ held 3 physical ∧
           ∃ γ>0,bank.CoordinateMargin physical γ := by
   intro book
-  have hr := half_pos hR
-  obtain ⟨δ₁,hδ,small,bank,cash,jets⟩ :=
-    book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order
+  obtain ⟨δ₁,hδ,small,bank,cash,jetsAll,V,hV,ratio,K₀,hK₀,zero,K₁,hK₁,one,U,hU,unit,
+      osc,hOsc,fits,M₀,hM,value,allFloors⟩ :=
+    registered_haar_half_all_scales large hR charts href imm old regular order
       rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
-      haar compact mass 3
-  refine ⟨δ₁,hδ,small,bank,cash,jets,?_⟩
-  obtain ⟨readers,M₀,hM,value,floorAt,_,_,_,amplitude,_,bounds,_⟩ := cash
-  let V := bareAngularStressPrice tensor amplitude/(R/2)
-  have hV : 0<V := div_pos (bareAngularStressPrice_pos tensor amplitude) hr
-  have ratio := book.positive_column_ratio_of_gaussian positive haar compact small bounds
-  obtain ⟨K₀,hK₀,zero⟩ := readers 0
-  obtain ⟨K₁,hK₁,one⟩ := readers 1
-  obtain ⟨U,hU,unit,osc,hOsc,fits⟩ :=
-    original_relative_reader_price (atlas:=atlas) (g:=g) basis₀ tensor chart charts met
-      V K₁ hV.le hK₁.le
-  exact ⟨V,hV,ratio,K₀,hK₀,zero δ₁ le_rfl,K₁,hK₁,one,U,hU,unit,osc,hOsc,fits,M₀,hM,value,floorAt⟩
+      haar compact mass
+  refine ⟨δ₁,hδ,small,bank,cash,jetsAll,V,hV,ratio,K₀,hK₀,zero,K₁,hK₁,one,U,hU,unit,
+      osc,hOsc,fits,M₀,hM,value,?_⟩
+  intro held hheld
+  obtain ⟨physical,hphysical,γ,hγ,margin,whole,_⟩ := allFloors held hheld
+  exact ⟨physical,hphysical,whole,γ,hγ,margin⟩
 
 section FrozenChoice
 
@@ -252,10 +334,10 @@ theorem registered_irrational_sample_on_anchor
 
 /-- A single address is chosen for the chart mark. Its nominated support
 supplies the signed node. The late-jet tests use the same room and frame. -/
-theorem registered_anchored_signed_reading
+theorem registered_anchored_signed_reading_of_live
     (bank:book.Anchors δ₁ δpos δsmall)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
-    (i:«ι») (side:Bool) (w:ObsHost) (shell:w∈regShell i)
+    (i:«ι») (side:Bool) (w:ObsHost)
     (frames:(x:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm x)
     (row:Fibre→L[ℝ]ObsOut) (jet:Model→L[ℝ]Fibre→L[ℝ]ObsOut)
     (v:Fibre) (hv:‖v-w.2‖<δ₁)
@@ -263,10 +345,11 @@ theorem registered_anchored_signed_reading
            let fr := completeObservationMap names (Nrm x₀) (frames x₀)
            _root_.Dist.dist (row,jet)
              (fr.comp ((regShape i) w),((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) fr).comp
-               ((regJet i) w)) < δ₁) :
-    ∃ l:bank.Label i side,∃ live:active l,∃ member:live∈(bank.family i side l.1).window l.2,
-      (bank.matched l live member).mark=w ∧
-      (bank.matched l live member).readsFrame book frames ∧
+               ((regJet i) w)) < δ₁)
+    (l:bank.Label i side) (live:active l)
+    (member:live∈(bank.family i side l.1).window l.2)
+    (marked:(bank.matched l live member).mark=w)
+    (read:(bank.matched l live member).readsFrame book frames) :
       w∈l.1.val.core ∧ r≤l.1.val.margin ∧
       l.1.val.sampled tensor met eb (regShape i) (regJet i) Prod.snd
         (fun _=>polarity side) (laws i) (bodies i) r ∧
@@ -275,7 +358,6 @@ theorem registered_anchored_signed_reading
       OriginalMeasuredSignedNode tensor met eb row jet v (polarity side) r ∧
       l.1.val.servesNear tensor met eb (regShape i) (regJet i) Prod.snd
         (fun _=>polarity side) (laws i) (bodies i) r w row jet v := by
-  obtain ⟨l,live,member,marked,read⟩ := bank.select i side w shell frames
   let addr := bank.matched l live member
   have hit : w∈l.1.val.core := by
     rw [← marked]
@@ -288,7 +370,7 @@ theorem registered_anchored_signed_reading
   have signed := registered_signed_visit_at (sg:=polarity side) l.1.val sampled
     (compact i) (mass i) w hit home rfl names (frames home) row jet v
     (hv.trans_le δsmall) (close.trans_le δsmall)
-  refine ⟨l,live,member,marked,read,hit,book.margin i side l.1,sampled,signed.1,?_,signed.2.2⟩
+  refine ⟨hit,book.margin i side l.1,sampled,signed.1,?_,signed.2.2⟩
   have orbit : _root_.Dist.dist (row,jet)
       (outputOrbitShape (l.1.val.shape (regShape i)) live,
        outputOrbitJet (l.1.val.jet (regJet i)) live) < δ₁ := by
@@ -314,6 +396,34 @@ theorem registered_anchored_signed_reading
   let data := (H.stem l.2,(row,jet))
   let node := (data,c.sectionPoint data+(r/2) • t)
   exact ⟨src.chart (1,c.angle node),c.right node,c.left node,c.hessian node,tested⟩
+
+theorem registered_anchored_signed_reading
+    (bank:book.Anchors δ₁ δpos δsmall)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (i:«ι») (side:Bool) (w:ObsHost) (shell:w∈regShell i)
+    (frames:(x:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm x)
+    (row:Fibre→L[ℝ]ObsOut) (jet:Model→L[ℝ]Fibre→L[ℝ]ObsOut)
+    (v:Fibre) (hv:‖v-w.2‖<δ₁)
+    (close:let x₀ := (extChartAt IM (chart i)).symm w.1.1
+           let fr := completeObservationMap names (Nrm x₀) (frames x₀)
+           _root_.Dist.dist (row,jet)
+             (fr.comp ((regShape i) w),((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) fr).comp
+               ((regJet i) w)) < δ₁) :
+    ∃ l:bank.Label i side,∃ live:active l,∃ member:live∈(bank.family i side l.1).window l.2,
+      (bank.matched l live member).mark=w ∧
+      (bank.matched l live member).readsFrame book frames ∧
+      w∈l.1.val.core ∧ r≤l.1.val.margin ∧
+      l.1.val.sampled tensor met eb (regShape i) (regJet i) Prod.snd
+        (fun _=>polarity side) (laws i) (bodies i) r ∧
+      l.1.val.serves tensor met eb (regShape i) (regJet i) Prod.snd
+        (fun _=>polarity side) (laws i) (bodies i) r w row jet ∧
+      OriginalMeasuredSignedNode tensor met eb row jet v (polarity side) r ∧
+      l.1.val.servesNear tensor met eb (regShape i) (regJet i) Prod.snd
+        (fun _=>polarity side) (laws i) (bodies i) r w row jet v := by
+  obtain ⟨l,live,member,marked,read⟩ := bank.select i side w shell frames
+  exact ⟨l,live,member,marked,read,
+    registered_anchored_signed_reading_of_live bank compact mass i side w frames row jet v hv close
+      l live member marked read⟩
 
 variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
@@ -413,8 +523,10 @@ theorem registered_true_kernel_nodes
 end FrozenChoice
 
 #print axioms OriginalTerminalTemplates.registeredHalf
+#print axioms registered_haar_half_all_scales
 #print axioms registered_haar_half_price
 #print axioms registered_irrational_sample_on_anchor
+#print axioms registered_anchored_signed_reading_of_live
 #print axioms registered_anchored_signed_reading
 #print axioms registered_true_kernel_nodes
 
