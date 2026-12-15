@@ -122,12 +122,18 @@ theorem selected_owner_pair {base : Site} (Z : Θ → FixedGaussianMaterial base
           recoveredPair (φ flat z) (fderiv ℝ T.nativeReal z) (fderiv ℝ T.nativeImag z) := by
         by_cases active : z ∈ T.body
         · have ph : φ site z = φ flat z := by
-            simp only [φ,materialIntegerPhase,support,Finset.prod_singleton,letter active,wave]
+            change (∏ l ∈ m.support,
+                Complex.exp (Complex.I*(((site.phase o l z/site.wavelength o l:ℝ):ℂ)))^(m l)) =
+              (∏ l ∈ m.support,
+                Complex.exp (Complex.I*(((flat.phase o l z/flat.wavelength o l:ℝ):ℂ)))^(m l))
+            simp only [support,Finset.prod_singleton,letter active,wave]
           rw [ph]
         · have rr : z ∉ tsupport T.nativeReal := fun hz ↦ active (T.native_support.1 hz)
           have ii : z ∉ tsupport T.nativeImag := fun hz ↦ active (T.native_support.2 hz)
-          simp [recoveredPair,(notMem_tsupport_iff_eventuallyEq.mp rr).fderiv_eq (𝕜:=ℝ),
-            (notMem_tsupport_iff_eventuallyEq.mp ii).fderiv_eq (𝕜:=ℝ)]
+          apply Prod.ext <;> apply ContinuousLinearMap.ext <;> intro u <;>
+            simp [recoveredPair,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
+              (notMem_tsupport_iff_eventuallyEq.mp rr).fderiv_eq (𝕜:=ℝ),
+              (notMem_tsupport_iff_eventuallyEq.mp ii).fderiv_eq (𝕜:=ℝ)]
       dsimp only [val]
       rw [symbol]
     have both := a.trans (eq.trans b.symm)
