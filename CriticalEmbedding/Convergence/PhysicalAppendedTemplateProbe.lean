@@ -89,8 +89,9 @@ theorem probe_continuous (k : T.centers) (w : ProbeRaw) (hw : w ∈ T.probeDomai
     intro t ht
     have ht' : t ∈ L (T.probeSheet k) (T.cell k).d := by rw [unit]; exact ht
     exact (fiber a ha (small.trans cap)).1 ht'
-  have reg : Continuous read :=
-    continuous_const.prodMk (continuous_const.add (continuous_const.smul continuous_id))
+  have reg : Continuous read := by
+    unfold read
+    fun_prop
   have cont : ContinuousOn (T.probeAngular k w a) K :=
     (T.source k.val).chart.continuous.comp_continuousOn
       (continuousOn_const.prodMk (smooth.2.2.2.continuousOn.comp reg.continuousOn inside))
