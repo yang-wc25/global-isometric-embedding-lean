@@ -26,7 +26,7 @@ theorem registered_transport_pair (R : ℝ) (one : 1 ≤ R) :
     ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
       ∀ (U : Matrix (Fin n) (Fin 2) ℂ), (twoColumnGram U).PosDef →
       ∀ (ε : ℝ), 0<ε → spectralMinus (gramCross U) (gramDet U)<0 →
-      (∀ a b : ℕ, |spectralMinus (gramCross U) (gramDet U)|*ε/((a:ℝ)+1)^2 ≤
+      (∀ a b : ℕ, |spectralMinus (gramCross U) (gramDet U)| * ε/((a:ℝ)+1)^2 ≤
          |((a:ℝ)+1)*spectralPlus (gramCross U) (gramDet U)+
           ((b:ℝ)+1)*spectralMinus (gramCross U) (gramDet U)|) →
       ∀ (realH : Model →L[ℝ] Model →L[ℝ] ℝ) (e : Model ≃L[ℝ] Model),
@@ -54,7 +54,7 @@ theorem registered_transport_pair (R : ℝ) (one : 1 ≤ R) :
   refine ⟨fun k l ↦ cf k l*c₁ k l*c₂ k l,fun k l ↦
     mul_nonneg (mul_nonneg (hf k l) (h₁ k l)) (h₂ k l),?_⟩
   intro U gram ε hε negative separated realH e parameters fwd bwd tr inv g
-  let gap := 2*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+  let gap := 2*(|spectralMinus (gramCross U) (gramDet U)| * ε)
   obtain ⟨X,Y,eqn,cost⟩ := pairSolve 2 (by norm_num) U gram ε hε negative separated (fun i ↦ inv (g i))
   refine ⟨X,Y,eqn,?_⟩
   · intro k l
