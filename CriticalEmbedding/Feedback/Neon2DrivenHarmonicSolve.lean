@@ -68,6 +68,7 @@ open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2UnifiedBudget
 open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Coefficients
@@ -136,13 +137,13 @@ theorem slowPair_add {n J : ℕ} {d : Pos} {c : CriticalEmbedding.E n}
     simp only [Pi.add_apply, smul_add]
     abel
 
-/-- Finite sum of `SlowPair`s over any `Finset ι` at the same width `d`, center `c`, frequency `ξ`. -/
-theorem slowPair_finset_sum {n J : ℕ} {ι : Type*} [DecidableEq ι]
+/-- Finite sum of `SlowPair`s over any `Finset Idx` at the same width `d`, center `c`, frequency `ξ`. -/
+theorem slowPair_finset_sum {n J : ℕ} {Idx : Type*} [DecidableEq Idx]
     {d : Pos} {c : CriticalEmbedding.E n} {ξ : StrongDual ℝ (CriticalEmbedding.E n)}
     {O : Set (CriticalEmbedding.E n)} (op : IsOpen O)
-    (s : Finset ι)
-    (F H : ι → CriticalEmbedding.E n → CriticalEmbedding.E (criticalDim n))
-    (K : ι → ℝ)
+    (s : Finset Idx)
+    (F H : Idx → CriticalEmbedding.E n → CriticalEmbedding.E (criticalDim n))
+    (K : Idx → ℝ)
     (hK : ∀ m ∈ s, SlowPair J d c ξ O (F m) (H m) (K m)) :
     SlowPair J d c ξ O (∑ m ∈ s, F m) (∑ m ∈ s, H m) (∑ m ∈ s, K m) := by
   induction s using Finset.induction_on with
@@ -172,12 +173,11 @@ theorem unscaled_movement_bill_of_margin
       h ^ (((i.succ.val : ℝ) + 1) / 2 - 1 / 40) * δ ^ (-3 * (i.succ.val : ℝ) / 2) := by
   have hu2 : 0 < u ^ 2 := sq_pos_of_pos hu
   have hinv_u : (u ^ 2)⁻¹ ≤ 2 * δ ^ (-1 : ℝ) := by
-    rw [Real.rpow_neg_one]
-    have hmul : δ * (u ^ 2)⁻¹ ≤ 2 := by
-      rw [← div_eq_mul_inv]
+    rw [Real.rpow_neg_one, ← div_eq_mul_inv]
+    have hmul : (u ^ 2)⁻¹ * δ ≤ 2 := by
+      rw [mul_comm, ← div_eq_mul_inv]
       exact (div_le_iff₀ hu2).mpr hclock
-    have hstep := (inv_mul_le_iff₀ hδ).mpr (by simpa only [mul_comm (u ^ 2)⁻¹ δ] using hmul)
-    linarith only [hstep]
+    exact (le_div_iff₀ hδ).mpr hmul
   have hδpow : δ ^ (-3 * (i.val : ℝ) / 2) * (u ^ 2)⁻¹ ≤ 2 * δ ^ (-3 * (i.succ.val : ℝ) / 2) := by
     calc
       δ ^ (-3 * (i.val : ℝ) / 2) * (u ^ 2)⁻¹
@@ -276,7 +276,8 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ, CriticalEmbedding.E (criticalDim n))
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
+omit [T2Space M] [CompactSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+  [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
 /-- Replacing `actual` by `doubleVisitPhase u c ξ` on an open subset `U₀ ⊆ Ω` where they agree
 preserves `RegisteredSlotRepresentatives` (since `homogeneousStress` depends only on the germ!). -/
 theorem registeredSlotRepresentatives_congr_carrier
@@ -374,9 +375,9 @@ theorem forced_normal_zero_covector_slowPair
       (2 : ℝ) ^ (J + 1) * 2 * (‖registeredRiesz dim‖ *
         ((2 : ℝ) ^ (J + 1) * ((1 / 2 : ℝ) * M_row) * registeredCompFee (J + 1) (max 1 B₁) invoice)) =
       (u : ℝ) ^ 2 * (forcedNormalLiftPrice dim (J + 1) B₁ invoice * M_row / (u : ℝ) ^ 2) := by
-    have hu2 : (u : ℝ) ^ 2 ≠ 0 := pow_ne_zero 2 u.property.ne'
     unfold forcedNormalLiftPrice
-    field_simp [hu2]
+    field_simp [u.property.ne']
+    ring
   have hzero_cov : ∀ y : X, ordinaryReturnCovectors c u β carrier 0 0 0 0 y = (0, 0) := fun y ↦ by
     have hs0 : ∀ z : X, (0 : SchwartzMap X ℂ) z = 0 := fun _ ↦ rfl
     have hd0 : ∀ z : X, (0 : SchwartzMap X (StrongDual ℝ X)) z = 0 := fun _ ↦ rfl
@@ -384,7 +385,7 @@ theorem forced_normal_zero_covector_slowPair
   refine ⟨A, B, hA_raw.increase (le_of_eq hcost_eq), hB_raw.increase (le_of_eq hcost_eq), ?_⟩
   intro x hx
   have hrow : physicalMaterialShapeRow N₁.stress site.σ G N₁.frame str x = N₁.row x :=
-    normalChart_physical_shape N₁ x (dom hx) (hGsm.contDiffAt (op.mem_nhds hx))
+    (normalChart_physical_shape N₁ x (dom hx) (hGsm.contDiffAt (op.mem_nhds hx))).symm
   have hcut1 : (fun y ↦ gate y • (ordinaryReturnCovectors c u β carrier 0 0 0 0 y).1) = fun _ ↦ 0 := by
     funext y; simp [hzero_cov y]
   have hcut2 : (fun y ↦ gate y • (ordinaryReturnCovectors c u β carrier 0 0 0 0 y).2) = fun _ ↦ 0 := by
@@ -397,8 +398,7 @@ theorem forced_normal_zero_covector_slowPair
     have hcomb : (0 : StrongDual ℝ S) - (1 / 2 : ℝ) • (a • T₁ + b • T₂) =
         a • ((-(1 / 2 : ℝ)) • T₁) + b • ((-(1 / 2 : ℝ)) • T₂) := by
       ext v
-      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.zero_apply,
-        ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul]
+      simp only [sub_apply, zero_apply, smul_apply, add_apply, smul_eq_mul]
       ring
     have hmrc : metricRowCoefficient met (N₁.row x)
         (a • ((-(1 / 2 : ℝ)) • T₁) + b • ((-(1 / 2 : ℝ)) • T₂)) =
@@ -406,12 +406,12 @@ theorem forced_normal_zero_covector_slowPair
         b • metricRowCoefficient met (N₁.row x) ((-(1 / 2 : ℝ)) • T₂) := by
       ext v
       simp only [metricRowCoefficient, ContinuousLinearMap.comp_apply,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+        add_apply, smul_apply, smul_eq_mul]
     rw [hcomb, hmrc, map_add, map_smul, map_smul, map_add, map_smul, map_smul]
   constructor
   · have h1 := reps.1 (inside hx)
-    change w₀ ((site.chart o).symm x) = _
-    rw [h1, hcut1]
+    refine h1.trans ?_
+    rw [hcut1]
     dsimp only [registeredSlotVector]
     rw [hrow, metric, homogeneousStress_zero, smul_zero, map_zero, zero_add]
     have hsub : (carrier x).re • R x - (carrier x).im • I x =
@@ -420,8 +420,8 @@ theorem forced_normal_zero_covector_slowPair
     rw [hsub]
     exact hlin (carrier x).re (-(carrier x).im) (R x) (I x)
   · have h2 := reps.2 (inside hx)
-    change z₀ ((site.chart o).symm x) = _
-    rw [h2, hcut2]
+    refine h2.trans ?_
+    rw [hcut2]
     dsimp only [registeredSlotVector]
     rw [hrow, metric, homogeneousStress_zero, smul_zero, map_zero, zero_add]
     exact hlin (carrier x).im (carrier x).re (R x) (I x)
@@ -457,8 +457,8 @@ theorem forced_normal_zero_covector_slowPair_scaled
   have hcancel :
       forcedNormalLiftPrice dim (J + 1) B₁ invoice * ((u : ℝ) ^ 2 * S_row) / (u : ℝ) ^ 2 =
       forcedNormalLiftPrice dim (J + 1) B₁ invoice * S_row := by
-    have hu2 : (u : ℝ) ^ 2 ≠ 0 := pow_ne_zero 2 u.property.ne'
-    field_simp [hu2]
+    field_simp [u.property.ne']
+    ring
   rwa [hcancel] at hraw
 
 omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq idx] in
@@ -621,7 +621,7 @@ theorem driven_terminal_sum_slowPair_scaled
       (site.chart o) Ω (gate 0)
       (ordinaryReturnCovectors c u β actual (A 0) (B 0) (a 0) (b 0))
       actual R I (U_edge 0) (V_edge 0) := by
-    simpa only [ite_eq_left rfl, Fin.val_zero] using hreps 0
+    simpa only [ite_true, Fin.val_zero] using hreps 0
   -- Split edge 0 into homogeneous (u₀, v₀) + zero-covector forced normal (w₀, z₀)
   obtain ⟨u₀, v₀, w₀, z₀, hU0_eq, hV0_eq, _, _, _, _, _, _, _, _, hrep_hom0, hrep_forced⟩ :=
     registered_terminal_first_split site.reference site.smooth (site.chart o) he
@@ -661,7 +661,7 @@ theorem driven_terminal_sum_slowPair_scaled
         (doubleVisitPhase u c ξ) 0 0 (homU m) (homV m) := by
       by_cases hm : m = 0
       · subst hm
-        simpa only [homU, homV, ite_eq_left rfl, Fin.val_zero] using
+        simpa only [homU, homV, ite_true, Fin.val_zero] using
           registeredSlotRepresentatives_congr_carrier N₁.stress (N₁.metric c) site.σ
             (site.reference ∘ ((site.chart o).symm : X → M)) N₁.frame
             (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim))
@@ -694,7 +694,7 @@ theorem driven_terminal_sum_slowPair_scaled
     funext x
     simp only [Function.comp_apply, Pi.add_apply, Finset.sum_apply]
     rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
-    simp only [homU, ite_eq_left rfl, Fin.succ_ne_zero, ite_eq_right, hU0_eq, Pi.add_apply]
+    simp only [homU, ite_true, Fin.succ_ne_zero, ite_false, hU0_eq, Pi.add_apply]
     abel
   have hV_eq : (∑ m : Fin (depth + 1), V_edge m) ∘ ((site.chart o).symm : X → M) =
       (∑ m : Fin (depth + 1), homV m ∘ ((site.chart o).symm : X → M)) +
@@ -702,7 +702,7 @@ theorem driven_terminal_sum_slowPair_scaled
     funext x
     simp only [Function.comp_apply, Pi.add_apply, Finset.sum_apply]
     rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
-    simp only [homV, ite_eq_left rfl, Fin.succ_ne_zero, ite_eq_right, hV0_eq, Pi.add_apply]
+    simp only [homV, ite_true, Fin.succ_ne_zero, ite_false, hV0_eq, Pi.add_apply]
     abel
   rw [hU_eq, hV_eq]
   have hdrive_nn : 0 ≤ driveSum := Finset.sum_nonneg fun m _ ↦
@@ -807,21 +807,22 @@ theorem driven_terminal_sum_slowPair_unscaled
       ((∑ m : Fin (depth + 1), V_edge m) ∘ ((site.chart o).symm : X → M))
       (K_tot * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) / (u : ℝ) ^ 2) := by
   intro lift driveSum K_tot
-  have hu2 : (u : ℝ) ^ 2 ≠ 0 := pow_ne_zero 2 u.property.ne'
   have hR_scaled : ForcingJet (J + 1) u U₀ U₀ R
       ((u : ℝ) ^ 2 * (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * (src_val / (u : ℝ) ^ 2)))) := by
     refine hRjet.increase (le_of_eq ?_)
-    field_simp [hu2]
+    field_simp [u.property.ne']
+    ring
   have hI_scaled : ForcingJet (J + 1) u U₀ U₀ I
       ((u : ℝ) ^ 2 * (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * (src_val / (u : ℝ) ^ 2)))) := by
     refine hIjet.increase (le_of_eq ?_)
-    field_simp [hu2]
+    field_simp [u.property.ne']
+    ring
   have hedge_scaled : ∀ m : Fin (depth + 1),
       edgeBill m / (u : ℝ) ^ 2 ≤
         (registeredTerminalDrive cost feed m.val + feed m) *
           site.amplitude ^ (-(3 : ℝ) * par.η) * (src_val / (u : ℝ) ^ 2) := by
     intro m
-    rw [mul_div_assoc]
+    rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (hedgeLe m) (sq_nonneg _)
   have hprof_scaled : ∀ m : Fin (depth + 1), ∀ k ≤ grade m.val,
       RegisteredProfileCosts (grade m.val) k (A m) (B m) (a m) (b m)
@@ -1039,7 +1040,7 @@ theorem delayed_terminal_last_remainder_jet
   refine ForcingJet.congr isOpen_univ Subset.rfl (hsum_jet.increase (le_of_eq hcost_eq)) ?_
   intro z _
   have heval := congrArg (fun f : SchwartzMap X (V →L[ℝ] ℂ) ↦ f ((u : ℝ)⁻¹ • (z - c))) hlast_eq
-  simpa only [SchwartzMap.add_apply, Pi.add_apply] using heval.symm
+  simpa only [add_apply, Pi.add_apply] using heval
 
 /-- **LEAF 2C (End-to-End Delayed Placement → `ownerStrainError` across ALL stages `i : Fin 3`)**:
 Connects `MaterialHaarRoom.registered_actual_delayed_terminal_placement` +
@@ -1210,7 +1211,9 @@ theorem delayed_placement_to_ownerStrainError_stage
     ext q
     rw [hseedEq y q]
     obtain ⟨h1, h2⟩ := hmaskZero (c + (u : ℝ) • y) hy
-    simp [extRow, h1, h2]
+    dsimp only [extRow, extended, pair]
+    rw [h1, h2]
+    simp
   obtain ⟨hedges, hkept, hlastJet⟩ :=
     delayed_terminal_last_remainder_jet (V := (N₁.row c).ker) par hdepth cost feed nc nf
       grid N_ord G_ord m_ord hmG site.positive site.small c u (G.ownerMask cell o) gate
@@ -1230,8 +1233,7 @@ theorem delayed_placement_to_ownerStrainError_stage
             ((u : ℝ)⁻¹ • (y - c)) q)) := by
     intro y hy a₁ b₁ v q hq
     have hread := hstrainId y hy a₁ b₁ q hq
-    simpa only [V_mode, extRow, registeredDelayedRemainder, SchwartzMap.add_apply,
-      SchwartzMap.sub_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply] using hread
+    simpa only [V_mode, extRow, registeredDelayedRemainder, add_apply, sub_apply] using hread
   obtain ⟨_, err, _, hdef, _, herrJet⟩ :=
     owner_retuned_strain_stage j site par rim o P metricEq stress paid J order w fit scale
       moment band center buffer phase wave key ξ bounded registered G cell k hp hi u
@@ -1453,7 +1455,7 @@ theorem driven_slot_to_singleLetterOwnerSolve
   obtain ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
       hUsumSm, hVsumSm, _, err, hdef, herrJet⟩ :=
     delayed_placement_to_ownerStrainError_stage (depth := depth) j site par hdepth rim o P
-      metricEq stress paid grade₀ (by omega) w fitW scaleW moment band center buffer phase wave
+      metricEq stress paid grade₀ (by dsimp only [grade₀, depthG]; omega) w fitW scaleW moment band center buffer phase wave
       key ξ hfreq registered G (mixedGridCell G.labels a) k hk_pos hk_le u room β gate
       hgateReg hgateComp hgateHeld hgateFlat0 hgateNested hgateRim A B a_cov b_cov cost_d feed_d
       nc nf grid N_ord G_ord m_ord hJm hmG tests seed inc balance
@@ -1860,7 +1862,7 @@ theorem unscaled_driven_slot_to_ownerSolve
   obtain ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
       hUsumSm, hVsumSm, _, err, hdef, herrJet⟩ :=
     delayed_placement_to_ownerStrainError_stage (depth := depth) j site par hdepth rim o P
-      metricEq stress paid grade₀ (by omega) w fitW scaleW moment band center buffer phase wave
+      metricEq stress paid grade₀ (by dsimp only [grade₀, depthG]; omega) w fitW scaleW moment band center buffer phase wave
       key ξ hfreq registered G (mixedGridCell G.labels a) k hk_pos hk_le u room β gate
       hgateReg hgateComp hgateHeld hgateFlat0 hgateNested hgateRim A B a_cov b_cov cost_d feed_d
       nc nf grid N_ord G_ord m_ord hJm hmG tests seed inc balance
