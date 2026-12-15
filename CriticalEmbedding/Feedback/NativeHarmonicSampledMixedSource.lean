@@ -439,5 +439,224 @@ theorem native_sampled_menu_orders {atlas : BufferedScalarAtlas L n M}
 #print axioms nativeSampledMaterialOrder
 #print axioms native_sampled_menu_orders
 
+/-- A carried return in the paid observation ball also lies in the
+window of the selected-word lemma. An empty source uses the empty
+window, without requiring any support to be nonempty. -/
+private theorem sampled_wide_carry {Cut : Type*}
+    (site : MixedPhysicalSite Letter L n M) (origins : L → Model) (mesh : Pos)
+    (chart : Cut → L) (index : Cut → Fin n → ℤ) (W : Weight)
+    (P : Cut → Finset Letter)
+    (small : W.carriedByRooms
+      (fun c => nativeHarmonicWindow site origins mesh (chart c) (index c)) P) :
+    W.carriedByRooms (fun c => registeredWideWindow site origins mesh (chart c) (index c)) P := by
+  intro a
+  obtain ⟨c,letters,placed⟩ := small a
+  refine ⟨c,letters,placed.trans ?_⟩
+  change nativeHarmonicWindow site origins mesh (chart c) (index c) ⊆
+    registeredWideWindow site origins mesh (chart c) (index c)
+  unfold nativeHarmonicWindow
+  split
+  · unfold nativeHarmonicBall registeredWideWindow
+    exact Set.image_mono Set.subset_union_right
+  · exact Set.empty_subset _
+
+/-- The selected word is read on the original mask and transported
+through the occupied-letter inclusion, without moving its actual center.
+This gives the installed mixed readings for every return on this box. -/
+theorem native_sampled_mixed_returns
+    (atlas : BufferedScalarAtlas L n M) (windows : MixedPriceGeometry atlas)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (stage material : ℕ) (C α₀ : Pos) (L₀ rowCost inverseCost value : ℝ) (nonneg : 0 ≤ value)
+    (enough : quarticFeedbackOrder (samplingGrade stage) (nativeGridFeedbackDepth n stage) ≤ material)
+    {orders : ℕ → SamplingOrders} {loss : ℕ → SamplingLosses Unit}
+    {minimum : ℕ → ℝ} {rawPrice : ℕ → Pos} {met : Pos}
+    {menu : HistoryMenu Unit Unit} {required : HistoryFloor}
+    {collar : MaterialPhaseCollar atlas windows.window} {index₀ : ℕ} {book : SpatialGridPriceBook}
+    (quoted : MenuReceipt (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+      atlas windows collar orders loss minimum rawPrice met menu required stage index₀ book)
+    (B δ : ℝ) (hB : 1 ≤ B) (hd : 0 < δ)
+    (compare : ChargedAtlasComparisonNear atlas windows δ B)
+    (carried : ∀ o : L, tsupport (atlas.part o) ⊆ windows.window o)
+    (chart : L → M)
+    (charted : ∀ o, (atlas.chart o).toPartialEquiv = extChartAt IM (chart o))
+    (covered : ∀ o, originalCutoffBody atlas chart o ⊆ interior (windows.window o)) :
+    let offer := native_sampled_mixed_source atlas windows dual basis stage material C α₀
+      L₀ rowCost inverseCost value nonneg enough
+    let charge := offer.choose_spec.choose_spec.choose
+    let price := menu stage (book.quoteHistory stage) index₀ ()
+    price.inverse = offer.choose → price.kernel = offer.choose_spec.choose →
+    price.determinant = (fun _ => C) →
+    let tensor := registeredMaterialTensor n
+    let metric := registeredStressCoordinateMetric n
+    let grade := samplingGrade stage
+    let depth := nativeGridFeedbackDepth n stage
+    let order := quarticFeedbackSourceOrder grade depth
+    let full := quarticFeedbackOrder grade depth
+    let par := samplingAt (q:=criticalDim n-n) tensor dual basis atlas windows book stage
+    ∃ entry : ℝ, 0 < entry ∧
+    ∀ (c:L→Model) (s:{u:ℝ//0<u}) (small:(s:ℝ)≤1) (blocks:ℕ→TransferBlock)
+      (g₁:Reference.Draft.Metric n M) (F:M→Target) (regular:ContMDiff IM 𝓘(ℝ,Target) ∞ F)
+      (μ low:ℝ) (hμ:0<μ) (one:μ≤1) (state:PhysicalIterationState (n:=n) (M:=M)),
+      state.amplitude ≤ entry →
+      PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage full state →
+      PhysicalIterationStandard atlas c s small blocks g₁ F ((s:ℝ)*μ) stage state →
+      (blocks stage).ε=blockExponent stage/2048 →
+    ∀(ph:L→(ℕ⊕ℕ)→Model→ℝ) (wv:L→(ℕ⊕ℕ)→ℝ),
+      let site:=physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
+        stage par.β par.beta_pos.le par.fine_width state ph wv
+      ∀ (owner:M→L) (H:L→Type) (laws:∀i,H i→∀k,Measure (NativeMarkSource 96 k))
+        (bodies:∀i,H i→∀k,Set (NativeMarkSource 96 k)) (r:ℝ)
+        (R:∀x:M,OriginalSpatialSiteRoom (h:=criticalDim n-n) site (owner x) tensor metric (laws (owner x)) (bodies (owner x)) r x)
+        (E₀:ReachedGaussianPartition R) (U:MixedPhysicalWeight (ℕ⊕ℕ) n M)
+        (src:Fin U.weight.count→FixedGaussianMaterial site) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ),
+        let exp₀:=blockExponent stage
+        let d₀ := Real.sqrt (state.amplitude^(exp₀+2*par.β))
+        let waves := chargedWaveRegister U.weight.count d₀ later
+        let phase:=chargedPhaseRegister src other
+        let installed:=site.withMaterialPhases phase waves
+        ∀ (cover:MixedPrimaryCover installed U) (geometry:Fin U.weight.count→L×Model×StrongDual ℝ Model)
+          (room:Fin U.weight.count→↥E₀.labels),E₀.ChargedBufferedLayout R cover src geometry room →
+          (∀a,U.label a=Finsupp.single (Sum.inl a.val) 1) →
+        ∀(w:{u:ℝ//0<u}), (w:ℝ)=33*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 →
+          E₀.PhysicalBumps R w → (∀i:↥E₀.labels,16*(w:ℝ)≤E₀.width i.val) →
+          (∀ j : ↥E₀.labels, RegisteredMaterialWindow true (R j.val).normal
+            (R j.val).packet.window (R j.val).center (128*(w:ℝ)) (128*(w:ℝ))
+            material rowCost inverseCost) →
+        ∀ {Node : Type uM} [Fintype Node] [DecidableEq Node]
+          (number : Node ≃ Fin U.weight.count) (zone : Node → Finset Node)
+          (center : Node → Model) (tag : Node → ↥E₀.labels)
+          (field : Node → Node → StrongDual ℝ Model),
+        let own := fun a => owner (tag a).val
+        (∀ a, room (number a) = tag a ∧ (src (number a)).center = center a ∧
+          cover.body (number a) ⊆ Metric.closedBall (center a)
+            (Real.sqrt (n:ℝ)*(d₀*(2/state.amplitude^par.β))) ∧
+          center a ∈ Metric.closedBall (R (tag a).val).center (E₀.width (tag a).val) ∧
+          (geometry (number a)).1 = own a ∧ ‖(geometry (number a)).2.2‖ ≤ value) →
+        let ref := fun a k => site.chart (own k) ((site.chart (own a)).symm (center a))
+        let clock := fun t : Bool => if t then state.amplitude^(exp₀+2*par.β) else state.amplitude^exp₀
+        (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+          (some sg,letters) ∈ registeredClusterTests zone →
+          let u := quarticOccurrenceWord sg letters
+          let fast := decide (∃ _k ∈ u.support, true = true)
+          ∃ a ∈ u.support, ∃ visible : ref a a ∈ (R (tag a).val).packet.window,
+            let frame := (R (tag a).val).packet.actualKernelCoordinates (ref a a) visible
+            charge*state.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
+              ((R (tag a).val).normal.row (ref a a)) frame
+              (∑ k ∈ u.support, ((u k:ℝ)*(clock fast/clock true)) • field a k)).det|) →
+        let b : Pos := ⟨Real.sqrt (state.amplitude^exp₀),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
+        ∀ large : Pos, (large:ℝ) = 4*((n:ℝ)+1)*(1+B*(B*2+2))*(b:ℝ) →
+        (∀ (shift : L → Model) (o : L) (idx : Fin n → ℤ),
+          (physicalGridSourceBody atlas c s shift large o idx).Nonempty →
+          let z := nativeGridCenter (shift o) large idx
+          let hit := fun a : Node => ∃ y ∈ nativeGridPaletteWindow site shift large o idx,
+            (site.chart o).symm y ∈ (site.chart (cover.source (number a))).symm '' cover.body (number a)
+          let changeChart := fun a => fderiv ℝ
+            (((site.chart (own a)):M→Model) ∘ ((site.chart o).symm:Model→M)) z
+          ∀ a k, hit a → hit k → k ∈ zone a ∧ ref a a = center a ∧
+            ‖(geometry (number k)).2.2.comp (changeChart k) - (field a k).comp (changeChart a)‖ ≤
+              state.amplitude^par.detLoss/4) →
+        ∀ (W : Weight) (elected : MixedPrimaryCover installed W),
+          (∀ a, W.label a = Finsupp.single (Sum.inl a.val) 1) →
+        ∀ (origins : L → Model) (box : Finset (Fin n → ℤ))
+          (stencil : ∀ i y, y ∈ tsupport (atlas.part i) →
+            gridCardinalStencil (nativeChart (site.chart i) (origins i) b y) ⊆ box),
+          let cuts := (Finset.univ ×ˢ box : Finset (L × (Fin n → ℤ)))
+          let idx := fun c : ↥cuts => c.val.2
+          let origin := fun c : ↥cuts => c.val.1
+          let partition := physicalGridPartition atlas c s origins b box stencil
+          let inside : ∀ t, tsupport (partition t) ⊆ (site.chart (origin t)).source :=
+            fun t ↦ ((physicalGridPartition_spec atlas c s origins b box stencil).2.2.2 t).trans
+              (atlas.subordinate (origin t))
+          let roomAt := fun t : ↥cuts =>
+            tsupport (physicalGridMask atlas c s origins b (origin t) (idx t))
+          let wideAt := fun t : ↥cuts => registeredWideWindow site origins b (origin t) (idx t)
+          (∀ T : Set M, W.occupiedLetters T ⊆ U.occupiedLetters (returnSourceRegion roomAt wideAt T)) →
+          let masks := fun t => tsupport (partition t)
+          let balls := fun t => nativeHarmonicWindow site origins b (origin t) (idx t)
+          ∀ (V Z : Weight) (i : Fin 3) (two : 1 ≤ i.val → V.hasLetterOrder 2)
+            (three : 2 ≤ i.val → Z.hasLetterOrder 3),
+            (1 ≤ i.val → V.carriedByRooms balls (fun t ↦ W.occupiedLetters (masks t))) →
+            (2 ≤ i.val → Z.carriedByRooms balls
+              (fun t ↦ W.occupiedLetters (masks t) ∪ V.occupiedLetters (masks t))) →
+            let G := on_rooms installed W V Z i elected.hasLetterOrder two three origin partition inside
+            registeredMixedReadings (q:=criticalDim n-n) tensor dual basis site phase waves stage grade
+              (book.seed stage) (book.inverse stage) (book.kernel stage) origins b idx G := by
+  intro offer charge price sameInverse sameKernel sameDet tensor metric grade depth order full par
+  obtain ⟨rawEntry,posRaw,buy⟩ := offer.choose_spec.choose_spec.choose_spec.2
+    par B δ hB hd compare carried
+  obtain ⟨_,_,gate,hGate,_,reach⟩ := registered_wide_word_entry par B δ atlas.radius 0
+    hB hd atlas.radius_pos le_rfl
+  refine ⟨min rawEntry gate,lt_min posRaw hGate,?_⟩
+  intro c s small blocks g₁ F regular μ low hμ one state entered source std exp ph wv
+    site owner H laws bodies r R E₀ U src other later exp₀ d₀ waves phase installed cover
+    geometry room layout named w width bumps wide materialWindow Node finite dec number
+    zone center tag field own matched ref clock passed b large big comparisons W elected
+    labels origins box stencil cuts idx origin partition inside roomAt wideAt bridge masks balls
+    V Z i two three second third G
+  obtain ⟨rawPaid,gatePaid⟩ := le_min_iff.mp entered
+  have registered := buy c s small blocks g₁ F regular μ low hμ one state rawPaid
+    source std exp ph wv owner H laws bodies r R E₀ U src other later cover geometry room layout
+    named w width bumps wide materialWindow number zone center tag field matched passed large big
+  obtain ⟨le,spread,radius,_,_,close⟩ := reach _ state.positive gatePaid
+  have fits : 2*materialGridRadius n b ≤ atlas.radius :=
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left le
+      (add_nonneg (Real.sqrt_nonneg _) zero_le_one)) (by norm_num : (0:ℝ) ≤ 2)).trans radius
+  have fitsWide : 2*materialGridRadius n large ≤ atlas.radius := by
+    unfold materialGridRadius
+    rw [big]
+    exact radius
+  let d := ((n:ℝ)+1)*(b:ℝ)
+  have widthOK : 4*(d+B*(B*(2*d)+2*d)) ≤ (large:ℝ) := spread.trans_eq big.symm
+  have path := (close s s.property.le small exp₀ exp₀ (Or.inl rfl) (Or.inl rfl)).1
+  have maskOn := (physicalGridPartition_spec atlas c s origins b box stencil).1
+  have identity : masks = roomAt := by
+    funext t
+    change tsupport (partition t : M → ℝ) = _
+    rw [maskOn t]
+    rfl
+  have carried₂ (h : 1 ≤ i.val) : V.carriedByRooms wideAt
+      (fun t => W.occupiedLetters (roomAt t)) := by
+    rw [← identity]
+    exact sampled_wide_carry site origins b origin idx V _ (second h)
+  have carried₃ (h : 2 ≤ i.val) : Z.carriedByRooms wideAt
+      (fun t => W.occupiedLetters (roomAt t) ∪ V.occupiedLetters (roomAt t)) := by
+    rw [← identity]
+    exact sampled_wide_carry site origins b origin idx Z _ (third h)
+  refine native_mixed_readings_on_menu (q:=criticalDim n-n) tensor dual basis
+    site phase waves quoted () origins b idx G ?_
+  intro a mixed cell l center₀ label seen
+  have palette : G.palette cell = occupiedFeedbackPalette W V Z i (roomAt cell) := by
+    rw [← identity]
+    exact ((on_rooms_spec installed W V Z i elected.hasLetterOrder two three
+      origin partition inside).2.2 cell).2
+  have body : G.body cell = physicalGridSourceBody atlas c s origins b l (idx cell) := by
+    change (site.chart (origin cell)) '' tsupport (partition cell : M → ℝ) = _
+    rw [maskOn cell]
+    rfl
+  have selected : label ∈ selectedReturnWordSet (G.palette cell) (i.val+2) (G.body cell)
+      (installed.forcing W V Z i l) := (mixedGridIndex G.labels a).2.property
+  rw [palette,body] at selected
+  obtain ⟨eqZ,occupied,admitted⟩ := registered_actual_selected_word_window installed U W V Z
+    cover elected labels carried origins b origin idx fits δ B hB compare chart charted covered
+    large fitsWide i cell path widthOK bridge carried₂ carried₃ label selected
+  let shift := fun _ : L => center₀
+  let zero := fun _ : Fin n => (0:ℤ)
+  have comparison := comparisons shift l zero occupied
+  rw [show nativeGridCenter (shift l) large zero = center₀ from eqZ] at comparison
+  obtain ⟨x,Δ,band,positive,unit,reserve,data,same⟩ :=
+    registered i origins l (idx cell) label eqZ occupied admitted mixed comparison
+  refine ⟨x,Δ,band,positive,unit,?_,order i,le_rfl,?_⟩
+  · change state.amplitude^par.detLoss ≤ (price.determinant i:ℝ)*Δ
+    rw [sameDet]
+    exact reserve
+  · change ∃ supplied : MaterialGridCarrierSource (q:=criticalDim n-n)
+        installed tensor dual basis (price.inverse i) (price.kernel i)
+        (order i) l label center₀ (materialGridRadius n b) x Δ,
+      materialGridCenterCarrier installed l label x center₀ = Complex.ofRealCLM.comp supplied.nominal
+    rw [sameInverse,sameKernel]
+    exact ⟨data,same⟩
+
+#print axioms native_sampled_mixed_returns
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
