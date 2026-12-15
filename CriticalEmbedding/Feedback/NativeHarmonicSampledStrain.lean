@@ -199,9 +199,9 @@ private theorem measured_off_cell
         (inducedMetric (I:=IM) (fun x => site.reference x + t • f x)) y) 0 / site.σ -
         (G.entry a b y u v + G.entry a b y v u)/2) z k site.δ price) := by
   let ob := site.chart b
-  let hull := tsupport f ∪ tsupport (G.partition (mixedGridCell G.labels a))
-  let O := ob.target ∩ (ob.symm : X → M) ⁻¹' hullᶜ
-  have closed : IsClosed hull := (isClosed_tsupport _).union (isClosed_tsupport _)
+  let sampledSupportUnion := tsupport f ∪ tsupport (G.partition (mixedGridCell G.labels a))
+  let O := ob.target ∩ (ob.symm : X → M) ⁻¹' sampledSupportUnionᶜ
+  have closed : IsClosed sampledSupportUnion := (isClosed_tsupport _).union (isClosed_tsupport _)
   have op : IsOpen O := ob.isOpen_inter_preimage_symm closed.isOpen_compl
   have mem : z ∈ O := ⟨hz,off⟩
   have same : EqOn (fun y => deriv (fun t : ℝ => quarticPacketComponent ob u v
