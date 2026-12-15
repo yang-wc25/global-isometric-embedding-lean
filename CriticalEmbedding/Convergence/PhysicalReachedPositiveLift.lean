@@ -404,7 +404,8 @@ theorem exists_positive_source_lift
       (ContinuousLinearMap.compL ℝ Q S ℝ).flip
   obtain ⟨cL,hcL,payL⟩ := positiveFixedPrice (n := n)
     (U := Q →L[ℝ] S) (V := StrongDual ℝ S →L[ℝ] Q) L
-  refine ⟨(2:ℝ)^N*((2:ℝ)^N*F₀*E₀)*(cL*U),by positivity,?_⟩
+  refine ⟨(2:ℝ)^N*F₀*((2:ℝ)^N*E₀*(cL*U)),mul_nonneg (mul_nonneg (by positivity) hf)
+    (mul_nonneg (mul_nonneg (by positivity) he) (mul_nonneg hcL hU)),?_⟩
   intro b hb μ cG G₀ «G» frame strength Ω Z op inside geo
   let B := physicalMaterialShapeRow j μ «G» frame strength
   have delta (k : ℕ) (h : 1 ≤ k) (hk : k ≤ N) (y : X) (hy : y ∈ Z) :
@@ -413,10 +414,12 @@ theorem exists_positive_source_lift
       (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hr hb) (norm_nonneg (Coefficients.ReachedShape.assembleShapeRows q j)))
   have inverse := buy b Ω Z B op inside geo.onto geo.inverse geo.rowSmooth delta
   have raised := payL op inside inverse
-  obtain ⟨regular,budget⟩ := geo.strengthenedFrame_jets op inside hf he
-  have frozen : ForcingJet N b Ω Z (fun y ↦ (frame y).comp (strength y)) ((2:ℝ)^N*F₀*E₀) :=
-    ⟨regular,budget⟩
-  exact positiveComposeJet op inside frozen raised
+  have frames : ForcingJet N b Ω Z frame F₀ :=
+    ⟨geo.frameSmooth,geo.frameSmooth.of_le (by simp),hf,fun d hd x hx ↦ (geo.frameJets d hd x hx).1⟩
+  have held : ForcingJet N b Ω Z strength E₀ :=
+    ⟨geo.strengthSmooth,geo.strengthSmooth.of_le (by simp),he,fun d hd x hx ↦ (geo.frameJets d hd x hx).2⟩
+  have packed := positiveComposeJet op inside held raised
+  exact positiveComposeJet op inside frames packed
 
 #print axioms material_positive
 #print axioms exists_positive_source_lift
