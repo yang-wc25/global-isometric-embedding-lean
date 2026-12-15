@@ -20,7 +20,7 @@ def FreshScalar (P : ℕ) (F : X → ℝ) : Prop :=
   ∀ S y a w, FreshMoment P S y a w → a*F y = ∑ u ∈ S, w u*F u
 
 namespace FreshScalar
-variable {F G : X → ℝ}
+variable {F G : EuclideanSpace ℝ (Fin n) → ℝ}
 
 theorem mono (h : FreshScalar P F) (le : P ≤ Q) : FreshScalar Q F := by
   intro S y a w hw
@@ -121,7 +121,11 @@ private theorem fresh_exponential_step {k : ℕ} (u v : U → X → ℝ) (x : U)
   change Real.exp (-(v x y)) * iteratedFDeriv ℝ (k+1) f x t =
     fderiv ℝ (fun z => Real.exp (-(v z y))*g z) x (t 0) +
       Real.exp (-(v x y)) * g x * fderiv ℝ (fun z => v z y) x (t 0)
-  rw [di.iteratedFDeriv_succ_apply_left',dr.fderiv]
+  have unpack : fderiv ℝ (fun z => Real.exp (-(v z y))*g z) x =
+      Real.exp (-(v x y)) • fderiv ℝ g x +
+        g x • Real.exp (-(v x y)) • (-fderiv ℝ (fun z => v z y) x) :=
+    dr.fderiv
+  rw [di.iteratedFDeriv_succ_apply_left',unpack]
   simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.neg_apply,smul_eq_mul]
   unfold g
@@ -169,7 +173,7 @@ def FreshComplex (P : ℕ) (f : X → ℂ) : Prop :=
   FreshScalar P (fun y => (f y).re) ∧ FreshScalar P (fun y => (f y).im)
 
 namespace FreshComplex
-variable {f g : X → ℂ}
+variable {f g : EuclideanSpace ℝ (Fin n) → ℂ}
 
 theorem mono (hf : FreshComplex P f) (le : P ≤ Q) : FreshComplex Q f :=
   ⟨hf.1.mono le,hf.2.mono le⟩
