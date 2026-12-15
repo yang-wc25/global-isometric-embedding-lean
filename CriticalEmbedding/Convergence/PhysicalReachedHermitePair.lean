@@ -38,7 +38,7 @@ private theorem registered_curl_l2 (U : Matrix (Fin n) (Fin 2) ℂ)
   intro minus Z
   obtain ⟨S,original,cost⟩:=physical_hermite_original_curl_gap (n:=n)
   refine ⟨S,original,?_⟩
-  have strict : 0<|minus| * ε₀ := mul_pos (abs_pos.mpr negative.ne) positive
+  have strict : 0 < |minus| * ε₀ := mul_pos (abs_pos.mpr negative.ne) positive
   intro D₀ m₀ hm f hf solution
   let H:=(((D₀+n:ℕ):ℝ)+1)^2
   have hH:0<H:=by dsimp [H]; positivity
@@ -54,7 +54,8 @@ private theorem registered_curl_l2 (U : Matrix (Fin n) (Fin 2) ℂ)
     (fun i hi l hl ↦ abs_pos.mp (gapPos.trans_le (reserve i (by simpa using hi) l (by simpa using hl))))
     f ((mem_restrictTotalDegree _ _ _).mpr hf)
   refine ⟨exactSolution.2,?_⟩
-  have divBound:= (le_div_iff₀ (mul_pos hm gapPos)).mpr (by simpa only [mul_comm] using paid)
+  have divBound: ‖S solution‖ ≤ ‖S f‖ / (m₀*gap) :=
+    (le_div_iff₀ (mul_pos hm gapPos)).mpr ((mul_comm _ _).trans_le paid)
   calc
     ‖S solution‖ ≤ ‖S f‖/(m₀*gap) := divBound
     _=H/(m₀*(|minus| * ε₀))*‖S f‖ := by dsimp only [gap]; field_simp [hm.ne',strict.ne',hH.ne'] <;> ring
@@ -95,7 +96,7 @@ theorem registered_curl_rectangle :
   let piece := fun α ↦ coef α • physicalGaussianMode (inverse α)
   have grade (α : Fin n → ℕ) : tensorHermiteMode α ∈ restrictTotalDegree (Fin n) ℂ (∑ i,α i) := by
     rw [← tensorHermiteMode_span_totalDegree]
-    exact Submodule.subset_span ⟨α,le_rfl,rfl⟩
+    exact Submodule.subset_span ⟨α,by simp,rfl⟩
   have degree (α : Fin n → ℕ) : inverse α ∈ restrictTotalDegree (Fin n) ℂ (∑ i,α i) :=
     inverseAtPoles_preserves _ _ (physicalRowCurl_cut m hm.le U _) _ (grade α)
   have solve (α : Fin n → ℕ) : physicalRowCurl m U (inverse α) = tensorHermiteMode α ∧
@@ -105,7 +106,7 @@ theorem registered_curl_rectangle :
     rw [same,B.orthonormal.norm_eq_one,mul_one] at bill
     have height : (((∑ i,α i)+n : ℕ) : ℝ)+1 ≤ ((n : ℝ)+1)*physicalOccupationHeight α := by
       dsimp [physicalOccupationHeight]; push_cast
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Nat.cast_nonneg (α:=ℝ) (∑ i,α i))]
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (show 0 ≤ ∑ i,(α i:ℝ) by positivity)]
     refine ⟨eq,bill.trans ((div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) height 2)
       gapPositive.le).trans_eq ?_)⟩
     rw [mul_pow]; ring
@@ -136,6 +137,7 @@ theorem registered_curl_rectangle :
     have basis (α : Fin n → ℕ) : proj (Z₀ • physicalCartesianMode α) = B α := by
       apply Lp.ext
       filter_upwards [(Z₀ • physicalCartesianMode α).coeFn_toLp 2 volume,original α] with x hx h
+      change ((Z₀ • physicalCartesianMode α).toLp 2 volume) x = B α x
       rw [hx,h]
       simp [Z₀,Z,physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,mul_assoc]
     have each (α : Fin n → ℕ) : proj (physicalSchwartzRowCurl m U (piece α)) =
