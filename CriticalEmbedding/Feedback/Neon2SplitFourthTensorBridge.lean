@@ -1520,7 +1520,7 @@ theorem split_fourth_zero_tensor_tight_forcingJet_at_coarse
         (splitHarmonicMiddleBook (q := q) j β basis site.atlas winₛ r m₀ rawRates cost fixed₀ growth₀)
         1 fixed₁ growth₁)
       1 one_pos site.positive hcapTight
-    simpa only [min_self] using hs
+    exact hs.trans (min_le_left 1 1)
   have hjet := jet.increase hunit
   have hAt : site.δ ^ (-3 : ℝ) * site.amplitude ^ (-2 * ((splitFourthTightLoss
       (quarticGramSeedRate order₂ ((bookₛ last).2 0) ((bookₛ last).2 1) ((bookₛ last).2 2) 2) : ℝ≥0) : ℝ) *
@@ -1609,7 +1609,7 @@ theorem split_fourth_zero_tensor_tight_forcingJet_at_fine
         (splitHarmonicMiddleBook (q := q) j β basis site.atlas winₛ r m₀ rawRates cost fixed₀ growth₀)
         1 fixed₁ growth₁)
       1 one_pos site.positive hcapTight
-    simpa only [min_self] using hs
+    exact hs.trans (min_le_left 1 1)
   have hjet := jet.increase hunit
   have hAt : site.δ ^ (-3 : ℝ) * site.amplitude ^ (-2 * ((splitFourthTightLoss
       (quarticGramSeedRate order₂ ((bookₛ last).2 0) ((bookₛ last).2 1) ((bookₛ last).2 2) 2) : ℝ≥0) : ℝ) *
@@ -1854,7 +1854,7 @@ theorem exists_prepaid_split_sampling_prefix
           h ^ ((samplingAt (q := q) j β basis ag geometry plan₁ r).β +
                (samplingAt (q := q) j β basis ag geometry plan₁ r).η) ≤ 1
         rw [hsame, hparSame]
-        simpa only [min_self] using hspec
+        exact hspec.trans (min_le_left 1 1)
   refine ⟨supply, ?_⟩
   intro bad every
   refine funded_first_blocked_prefix eligible
