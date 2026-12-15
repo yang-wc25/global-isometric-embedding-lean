@@ -708,6 +708,141 @@ theorem fullIntegerVelocityOperators_of_envelope
   fullIntegerVelocityOperators_of_envelope_germ T ob hob i m φ «λ₀» w hw same fast N ell U Z
     openU inside target P Q p A «D» env phaseSmooth phasePaid placed
 
+namespace FreshTransverse
+
+/-- At each actual carrier the two transverse velocities are just the
+two derivatives of the slow fields, with the second sign reversed by the
+Fourier convention. This requires neither a price for the position divided
+by wavelength nor a uniform price for its fast derivative. -/
+theorem velocity_germ {W : QuarticWeight n M}
+    (T : WeightCarrierTable W) (ob : OpenPartialHomeomorph M X)
+    (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count)
+    (m : κ →₀ ℤ) (φ : κ → X → ℝ) (wave : κ → ℝ) (w : ℝ) (hw : 0 < w)
+    (same : T.phase i = materialIntegerPhase m φ wave) (fast : ∀ l ∈ m.support, w ≤ wave l)
+    (y : X) (hy : y ∈ ob.target) (reg : ∀ l ∈ m.support, ContDiffAt ℝ ∞ (φ l) y)
+    (P Q : X → Y) (hp : DifferentiableAt ℝ P y) (hq : DifferentiableAt ℝ Q y)
+    (placed : ∀ c : Fin (criticalDim n),
+      (fun z ↦ (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ))
+        =ᶠ[𝓝 y] fun z ↦ T.phase i z*integerComplexEnvelope P Q c z)
+    (u : X) (tangent : forcingWordFrequency m φ wave w y u = 0) :
+    realVelocityCoefficients T ob y u (some i) =
+      (fderiv ℝ P y u,-fderiv ℝ Q y u) := by
+  have logd := forcingWord_log_derivative m φ wave w hw fast y reg
+  have phaseAt : DifferentiableAt ℝ (T.phase i) y := by rw [same]; exact logd.1
+  have nonzero : T.phase i y ≠ 0 := by
+    rw [same]
+    intro h
+    have unit := materialIntegerPhase_unit m φ wave y
+    rw [h,norm_zero] at unit
+    exact zero_ne_one unit
+  have imagChart : DifferentiableAt ℝ (W.imagField i ∘ (ob.symm : X → M)) y := by
+    have represented : DifferentiableAt ℝ
+        (fun z ↦ (T.phase i z).re • Q z + (T.phase i z).im • P z) y :=
+      ((Complex.reCLM.differentiableAt.comp y phaseAt).smul hq).add
+        ((Complex.imCLM.differentiableAt.comp y phaseAt).smul hp)
+    apply represented.congr_of_eventuallyEq
+    have allC : ∀ᶠ z in 𝓝 y, ∀ c : Fin (criticalDim n),
+        (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ) =
+          T.phase i z*integerComplexEnvelope P Q c z :=
+      eventually_all.mpr placed
+    filter_upwards [allC] with z hz
+    ext c
+    change W.imagField i (ob.symm z) c = (T.phase i z).re * Q z c + (T.phase i z).im * P z c
+    simpa [integerComplexEnvelope,Complex.mul_im,Complex.mul_re] using congrArg Complex.im (hz c)
+  have read (c : Fin (criticalDim n)) :
+      weightFourierVelocity W T.phase ob (some i) y u c =
+      ((fderiv ℝ P y u c:ℂ)+Complex.I*(fderiv ℝ Q y u c:ℂ)) := by
+    have dc := forcingEnvelope_derivative P Q c y hp hq
+    have deriv := forcingVelocity_of_chart_germ T ob hob i y u hy c (integerComplexEnvelope P Q c)
+      imagChart dc.1 phaseAt nonzero (placed c)
+    rw [deriv,dc.2 u,same,logd.2 u,tangent,Complex.ofReal_zero,mul_zero,zero_div,zero_mul,add_zero]
+  apply Prod.ext <;> ext c
+  · change (weightFourierVelocity W T.phase ob (some i) y u c).re = _
+    rw [read]
+    simp
+  · change -(weightFourierVelocity W T.phase ob (some i) y u c).im = -(fderiv ℝ Q y u c)
+    rw [read]
+    simp
+
+/-- Either sign of a true second harmonic has the same transverse
+directions as its single letter, with the original physical wavelength. -/
+theorem signed_kernel (l : κ) (m : κ →₀ ℤ)
+    (dbl : m = Finsupp.single l 2 ∨ m = -Finsupp.single l 2)
+    (φ : κ → X → ℝ) (wave : κ → ℝ) (w : ℝ) (y u : X)
+    (perp : forcingWordFrequency m φ wave w y u = 0) :
+    forcingWordFrequency (Finsupp.single l 1) φ wave w y u = 0 := by
+  have single (k : ℤ) (hk : k ≠ 0) :
+      forcingWordFrequency (Finsupp.single l k) φ wave w y u =
+      (k:ℝ)*((w/wave l)*fderiv ℝ (φ l) y u) := by
+    have support : (Finsupp.single l k).support = {l} := by
+      ext t
+      rw [Finsupp.mem_support_iff,Finsupp.single_apply]
+      by_cases e : l = t
+      · simp [e,hk]
+      · simp [e,Ne.symm e]
+    simp [forcingWordFrequency,support,mul_assoc]
+  have nonzero : ∃ k : ℤ, k ≠ 0 ∧ m = Finsupp.single l k := by
+    rcases dbl with h|h
+    · exact ⟨2,by norm_num,h⟩
+    refine ⟨-2,by norm_num,?_⟩
+    rw [h]
+    ext t
+    rw [Finsupp.neg_apply,Finsupp.single_apply,Finsupp.single_apply]
+    split <;> norm_num
+  obtain ⟨k,hk,hm⟩ := nonzero
+  rw [hm,single k hk] at perp
+  rw [single 1 one_ne_zero,Int.cast_one,one_mul]
+  exact (mul_eq_zero.mp perp).resolve_left (by exact_mod_cast hk)
+
+
+/-- For a moving frame tangent to the actual signed doubled row the
+price is the slow derivative price times the frame price. The latter
+may depend on the full chart; the former contains no w⁻¹. -/
+theorem doubled_velocity_jet {W : QuarticWeight n M}
+    (T : WeightCarrierTable W) (ob : OpenPartialHomeomorph M X)
+    (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count)
+    (l : κ) (m : κ →₀ ℤ)
+    (dbl : m = Finsupp.single l 2 ∨ m = -Finsupp.single l 2)
+    (φ : κ → X → ℝ) (wave : κ → ℝ) (w : ℝ) (hw : 0 < w)
+    (same : T.phase i = materialIntegerPhase (Finsupp.single l 1) φ wave)
+    (fast : w ≤ wave l) {Ω Z : Set X} (op : IsOpen Ω) (inside : Z ⊆ Ω)
+    (chart : Ω ⊆ ob.target) (reg : ContDiffOn ℝ ∞ (φ l) Ω)
+    (P Q : X → Y) (hp : ContDiffOn ℝ ∞ P Ω) (hq : ContDiffOn ℝ ∞ Q Ω)
+    (placed : ∀ y ∈ Ω, ∀ c : Fin (criticalDim n),
+      (fun z ↦ (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ))
+        =ᶠ[𝓝 y] fun z ↦ T.phase i z*integerComplexEnvelope P Q c z)
+    {N : ℕ} {ell : {r : ℝ // 0 < r}} {a d : ℝ}
+    (rp : ForcingJet N ell Ω Z (fderiv ℝ P) d)
+    (rq : ForcingJet N ell Ω Z (fderiv ℝ Q) d)
+    (V : X → X) (paid : ForcingJet N ell Ω Z V a)
+    (perp : ∀ z ∈ Ω, forcingWordFrequency m φ wave w z (V z) = 0) :
+    let raw := fun z ↦ realVelocityCoefficients T ob z (V z) (some i)
+    ForcingJet N ell Ω Z (fun z ↦ (raw z).1) (2^N*d*a) ∧
+    ForcingJet N ell Ω Z (fun z ↦ (raw z).2) (2^N*d*a) := by
+  intro raw
+  have read (y : X) (hy : y ∈ Ω) : raw y =
+      (fderiv ℝ P y (V y), -fderiv ℝ Q y (V y)) := by
+    have oneLetter (k : κ) (hk : k ∈ (Finsupp.single l (1 : ℤ)).support) : k = l := by
+      rw [Finsupp.mem_support_iff,Finsupp.single_apply] at hk
+      by_contra bad
+      simp [bad, Ne.symm bad] at hk
+    refine velocity_germ T ob hob i (Finsupp.single l 1) φ wave w hw same ?_
+      y (chart hy) ?_ P Q ((hp.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp))
+      ((hq.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)) (placed y hy) (V y)
+      (signed_kernel l m dbl φ wave w y (V y) (perp y hy))
+    · intro k hk; rw [oneLetter k hk]; exact fast
+    · intro k hk; rw [oneLetter k hk]; exact reg.contDiffAt (op.mem_nhds hy)
+  let pair := ContinuousLinearMap.id ℝ (X →L[ℝ] Y)
+  have p := ForcingJet.bilinear op inside pair ContinuousLinearMap.norm_id_le rp paid
+  have q := ForcingJet.bilinear op inside pair ContinuousLinearMap.norm_id_le rq paid
+  exact ⟨ForcingJet.congr op inside p (fun y hy ↦ congrArg Prod.fst (read y hy)),
+    ForcingJet.congr op inside (ForcingJet.neg op inside q) (fun y hy ↦ congrArg Prod.snd (read y hy))⟩
+
+#print axioms velocity_germ
+#print axioms signed_kernel
+#print axioms doubled_velocity_jet
+end FreshTransverse
+
 end LowerVelocity
 
 /-- Convert exactly the N+1 slow envelope rows returned by the physical
