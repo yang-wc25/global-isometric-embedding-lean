@@ -365,6 +365,25 @@ theorem material_positive (j : S ≃ₗ[ℝ] SymmetricSquare X)
     _ = ‖A‖ * ∑ i, (b : ℝ)^d * ‖iteratedFDeriv ℝ d (row i) x‖ := by rw [← Finset.mul_sum]; ring
     _ ≤ ‖A‖ * (R₀ * (b : ℝ)) := mul_le_mul_of_nonneg_left (geo.rows d hd₀ hd x hx) (norm_nonneg A)
 
+private theorem positiveFixedPrice {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (T : U →L[ℝ] V) :
+    ∃ c : ℝ, 0 ≤ c ∧ ∀ {m : ℕ} {d : Pos} {O Z : Set X}, IsOpen O → Z ⊆ O →
+      ∀ {f : X → U} {p : ℝ}, ForcingJet m d O Z f p → ForcingJet m d O Z (fun x => T (f x)) (c*p) := by
+  refine ⟨‖T‖, norm_nonneg T, ?_⟩
+  intro m d O Z op inside f p h
+  exact ForcingJet.linear op inside T h
+
+private theorem positiveComposeJet
+    {U V W : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {N : ℕ} {b : Pos} {Ω Z : Set X} (op : IsOpen Ω) (inside : Z ⊆ Ω)
+    {f : X → (V →L[ℝ] W)} {g : X → (U →L[ℝ] V)} {c d : ℝ}
+    (hf : ForcingJet N b Ω Z f c) (hg : ForcingJet N b Ω Z g d) :
+    ForcingJet N b Ω Z (fun x => (f x).comp (g x)) ((2 : ℝ)^N * c * d) :=
+  ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ U V W)
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) hf hg
+
 /-- The actual source already pays all the data needed by the normal
 receiver. In particular no price for the divided second fundamental
 form (and no choice of a different frame) is needed. -/
@@ -383,7 +402,9 @@ theorem exists_positive_source_lift
   let L : (Q →L[ℝ] S) →L[ℝ] (StrongDual ℝ S →L[ℝ] Q) :=
     ((ContinuousLinearMap.compL ℝ (StrongDual ℝ S) (StrongDual ℝ Q) Q) sharp).comp
       (ContinuousLinearMap.compL ℝ Q S ℝ).flip
-  refine ⟨(2:ℝ)^N*((2:ℝ)^N*F₀*E₀)*(‖L‖*U),by positivity,?_⟩
+  obtain ⟨cL,hcL,payL⟩ := positiveFixedPrice (n := n)
+    (U := Q →L[ℝ] S) (V := StrongDual ℝ S →L[ℝ] Q) L
+  refine ⟨(2:ℝ)^N*((2:ℝ)^N*F₀*E₀)*(cL*U),by positivity,?_⟩
   intro b hb μ cG G₀ «G» frame strength Ω Z op inside geo
   let B := physicalMaterialShapeRow j μ «G» frame strength
   have delta (k : ℕ) (h : 1 ≤ k) (hk : k ≤ N) (y : X) (hy : y ∈ Z) :
@@ -391,12 +412,11 @@ theorem exists_positive_source_lift
     (material_positive j geo op inside k h hk y hy).trans
       (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hr hb) (norm_nonneg (Coefficients.ReachedShape.assembleShapeRows q j)))
   have inverse := buy b Ω Z B op inside geo.onto geo.inverse geo.rowSmooth delta
-  have raised := ForcingJet.linear op inside L inverse
+  have raised := payL op inside inverse
   obtain ⟨regular,budget⟩ := geo.strengthenedFrame_jets op inside hf he
   have frozen : ForcingJet N b Ω Z (fun y ↦ (frame y).comp (strength y)) ((2:ℝ)^N*F₀*E₀) :=
     ⟨regular,budget⟩
-  exact ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ (StrongDual ℝ S) Q Y)
-    (ContinuousLinearMap.norm_compL_le ℝ (StrongDual ℝ S) Q Y) frozen raised
+  exact positiveComposeJet op inside frozen raised
 
 #print axioms material_positive
 #print axioms exists_positive_source_lift
