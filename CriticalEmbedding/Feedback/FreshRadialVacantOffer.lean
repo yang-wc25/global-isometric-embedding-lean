@@ -80,7 +80,7 @@ theorem freshRadial_owner_select {Θ : Type*} (i : L) (o : X) (v : ℝ) (hv : 0 
   refine ⟨Z,?_⟩
   intro z θ B α
   obtain ⟨owner,center,width,frequency,bounded,plate,dead⟩ := prop z θ
-  obtain ⟨_,_,_,_,there,off,on⟩ :=
+  obtain ⟨_,_,_,_,there,off,chosen⟩ :=
     freshRadialPhysical_safe (Z z) mask z rad (fun τ => (prop z τ).2.2.2.2.1) θ
   refine ⟨owner,center,width,frequency,bounded,plate,dead,there,off,?_⟩
   intro active
@@ -90,7 +90,7 @@ theorem freshRadial_owner_select {Θ : Type*} (i : L) (o : X) (v : ℝ) (hv : 0 
   have hz : z ∈ closedBall o (2*v) :=
     closedBall_subset_closedBall (by linarith only [hv] : 4*(33/128*v) ≤ 2*v)
       (support (inner (mem_closedBall_self nr)))
-  exact ⟨plate hz,on active⟩
+  exact ⟨plate hz,chosen active⟩
 
 #print axioms freshRadial_vacant
 #print axioms freshRadial_owner_select
