@@ -264,6 +264,13 @@ theorem FundedPolarChartCover.registered_affine_readings
 
 open CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
 
+set_option synthInstance.maxHeartbeats 280000 in
+set_option synthInstance.maxSize 8192 in
+private def late_affine_column_price {n₁ : ℕ} {S : Type*}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare (E n₁)) (count j : ℕ) (U p H : ℝ) : ℝ :=
+  ∑ i : Fin count, ‖materialRowInsertion tensor i‖ * (2^j * (U*p) * H)
+
 /-- At the movable tail slots a fixed, already installed slope may enter
 the preliminary price. The resulting cap will only be imposed on those
 slots, never on the anchor or the first reached packet. -/
@@ -309,11 +316,8 @@ private theorem late_affine_correction_table
   obtain ⟨cJ,_,frameJ⟩:=exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame I a₀ P hα₀ hP
   let H := |μ⁻¹| * P
   have hH : 0 ≤ H := mul_nonneg (abs_nonneg _) hP
-  let charge (j:ℕ) (p:ℝ) := ∑ i:Fin qFrame,
-    ‖materialRowInsertion tensor i‖*(2^j*(U₀*p)*H)
-  let r₁ := charge 1 p₁
-  let rJ := charge I pJ
-  have hr₁ : 0≤r₁ := by dsimp only [r₁,charge]; exact Finset.sum_nonneg fun _ _ => by positivity
+  let r₁ := late_affine_column_price tensor qFrame 1 U₀ p₁ H
+  let rJ := late_affine_column_price tensor qFrame I U₀ pJ H
   let Λ:=(firstCost+r₁)*K
   let rowFee (d:ℕ) (r:ℝ):ℝ:=1+(1+((d:ℝ)+1)*Λ)*r
   refine ⟨rowFee 1 r₁,rowFee I rJ,rowFee I (U₀*cJ),?_⟩
