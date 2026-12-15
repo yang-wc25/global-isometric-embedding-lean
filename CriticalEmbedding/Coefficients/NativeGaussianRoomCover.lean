@@ -157,6 +157,29 @@ attribute [local irreducible] MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.nativeStressAtMark MaterialKernelPatch.physicalWeakReading
   MaterialKernelPatch.RawSignedProgram.floorAt
 
+set_option linter.unusedSectionVars false
+
+/-- Both zero extensions branch on the same source.  Work in the fixed
+matrix spaces before inserting the moving geometric data. -/
+private theorem selected_pair_window {I : Type*} [Fintype I]
+    {active : Prop} [Decidable active]
+    (entries : active → (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ))
+    (hit : active) :
+    let table := if h : active then entries h else 0
+    let X := columnsOfRealImag (table.1 0) (table.1 1)
+    let A := columnsOfRealImag (table.2 0) (table.2 1)
+    9 ≤ ((phaseRowGram X A).map Complex.re).rank →
+    (∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X A i v)) →
+    ∃ v : Fin 96 → ℝ, ∃ r > 0,
+      Metric.closedBall (if h : active then pairStructuredReading (entries h) else 0) r ⊆
+        gaussianSuccessWindow v := by
+  simp only [dif_pos hit]
+  exact gaussianSuccessWindow_ball _ _
+
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.cotangentReindex materialPencilRead
+
 /-- One open room, its closed lifts, the compact core, the group, the
 success radius and the entire monotone sequence of prices are fixed before
 the output order, normal frames and tangent bases are chosen. -/
@@ -188,22 +211,40 @@ theorem OriginalGaussianNeighborhoodAt.closed_paid_room_before_frames
               ∀ y∈closure O,∃ w : P.rawSource × CubicKernelCoordinates cmp.ker,(w.1.val,w.2)∈K ∧
                 P.movingStressMarkMap b q a ha imm w=y := by
   classical
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
+  refine Exists.elim stable (fun μ location_1 => ?_)
+  refine Exists.elim location_1 (fun P location_2 => ?_)
+  refine Exists.elim location_2 (fun a location_3 => ?_)
+  refine Exists.elim location_3 (fun ha location_4 => ?_)
+  refine Exists.elim location_4 (fun onto location_5 => ?_)
+  refine Exists.elim location_5 (fun τ location_6 => ?_)
+  refine Exists.elim location_6 (fun plane location_7 => ?_)
+  refine Exists.elim location_7 (fun piv location_8 => ?_)
+  have dim := location_8.1
+  refine Exists.elim location_8.2 (fun F location_10 => ?_)
+  refine Exists.elim location_10 (fun L location_11 => ?_)
+  refine Exists.elim location_11 (fun w0 location => ?_)
+  have h0 := location.1
+  have hit := location.2.1
+  refine Exists.elim location.2.2 (fun j tests => ?_)
+  have rank := tests.2.2.1
+  have ind := tests.2.2.2.1
+  refine Exists.elim tests.2.2.2.2.1 (fun V neighborhood => ?_)
+  have opV := neighborhood.1
+  have atV := neighborhood.2.1
+  have inReg := neighborhood.2.2.1
+  have schur := neighborhood.2.2.2
   let cmp := Cmp P q a ha imm
   let Z := ((Parameter×ChartSpace) × CubicKernelCoordinates cmp.ker)
   let strip (w : P.rawSource×CubicKernelCoordinates cmp.ker) : Z := (w.1.val,w.2)
   let c := strip w0
   let R (w : Z) := P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j
-  let table := L.gaussianMatrices b P Names (NB imm μ) (TC μ) c j
-  let X := columnsOfRealImag (table.1 0) (table.1 1)
-  let A := columnsOfRealImag (table.2 0) (table.2 1)
-  have eq : R c=physicalCubicTarget X A := by
-    have hx : c.1 ∈ P.rawSource := w0.1.property
-    change R c = pairStructuredReading table
-    simp only [R,table,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dif_pos hx]
-  obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball X A rank ind
-  rw [←eq] at all
+  have selected : ∃ v : Fin 96 → ℝ, ∃ r > 0,
+      Metric.closedBall (R c) r ⊆ gaussianSuccessWindow v :=
+    selected_pair_window (I:=Fin n) (active:=c.1∈P.rawSource)
+      (fun h => P.movingGaussianMatrices b q a ha imm Names (NB imm μ) (TC μ)
+        c.1.1 c.1.2 h (L.u j c) (L.right j c) (L.left j c))
+      w0.1.property rank ind
+  obtain ⟨v,r,hr,all⟩ := selected
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
   have cr : ContinuousAt R c :=
     (continuousOn_pi.mp smooth.continuousOn j).continuousAt (L.opened.mem_nhds h0)
@@ -251,13 +292,30 @@ theorem OriginalGaussianNeighborhoodAt.closed_paid_room
     ∃ (O : Set (Moving radius B)) (κ : ℝ) (price : ℕ → ℝ),
       IsOpen O ∧ y∈O ∧ IsCompact (closure O) ∧ 0<κ ∧ Monotone price ∧ (∀ k,0<price k) ∧
       ClosedRoom width.le radius B imm q sign O κ price := by
-  obtain ⟨O,κ,price,op,member,compact,hk,increasing,hprice,μ,P,a,ha,onto,τ,plane,piv,
-    dim,F,L,j,v,K,kc,ks,core,paid,lift⟩ :=
-    OriginalGaussianNeighborhoodAt.closed_paid_room_before_frames
+  have allFrames := OriginalGaussianNeighborhoodAt.closed_paid_room_before_frames
       b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q sign
       hf hflag hsite hinner hsol gonto y stable
-  exact ⟨O,κ,price,op,member,compact,hk,increasing,hprice,μ,P,a,ha,onto,τ,plane,piv,
-    dim,F,L,j,v,K,kc,ks,core,paid Names (NB imm μ) (TC μ),lift⟩
+  refine Exists.elim allFrames (fun O outer_1 => ?_)
+  refine Exists.elim outer_1 (fun κ outer_2 => ?_)
+  refine Exists.elim outer_2 (fun price outer => ?_)
+  refine Exists.elim outer.2.2.2.2.2.2 (fun μ coreData_4 => ?_)
+  refine Exists.elim coreData_4 (fun P coreData_5 => ?_)
+  refine Exists.elim coreData_5 (fun a coreData_6 => ?_)
+  refine Exists.elim coreData_6 (fun ha coreData_7 => ?_)
+  refine Exists.elim coreData_7 (fun onto coreData_8 => ?_)
+  refine Exists.elim coreData_8 (fun τ coreData_9 => ?_)
+  refine Exists.elim coreData_9 (fun plane coreData_10 => ?_)
+  refine Exists.elim coreData_10 (fun piv coreData_11 => ?_)
+  have dim := coreData_11.1
+  refine Exists.elim coreData_11.2 (fun F coreData_13 => ?_)
+  refine Exists.elim coreData_13 (fun L coreData_14 => ?_)
+  refine Exists.elim coreData_14 (fun j coreData_15 => ?_)
+  refine Exists.elim coreData_15 (fun v coreData_16 => ?_)
+  refine Exists.elim coreData_16 (fun K coreData => ?_)
+  exact ⟨O,κ,price,outer.1,outer.2.1,outer.2.2.1,outer.2.2.2.1,
+    outer.2.2.2.2.1,outer.2.2.2.2.2.1,μ,P,a,ha,onto,τ,plane,piv,
+    dim,F,L,j,v,K,coreData.1,coreData.2.1,coreData.2.2.1,
+    coreData.2.2.2.1 Names (NB imm μ) (TC μ),coreData.2.2.2.2⟩
 
 /-- Keep the same program, group and vector on a neighborhood of the marked stress. -/
 theorem OriginalGaussianNeighborhoodAt.paid_room
@@ -275,9 +333,23 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
   obtain ⟨O,κ,price,op,member,_,hk,_,hp,room⟩ :=
     OriginalGaussianNeighborhoodAt.closed_paid_room b «D» raw z m ρ sf θ d ds ε δ C code g
       width radius B spray imm q sign hf hflag hsite hinner hsol gonto y stable
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,core,paid,lift⟩ := room
+  refine Exists.elim room (fun μ fields_1 => ?_)
+  refine Exists.elim fields_1 (fun P fields_2 => ?_)
+  refine Exists.elim fields_2 (fun a fields_3 => ?_)
+  refine Exists.elim fields_3 (fun ha fields_4 => ?_)
+  refine Exists.elim fields_4 (fun onto fields_5 => ?_)
+  refine Exists.elim fields_5 (fun τ fields_6 => ?_)
+  refine Exists.elim fields_6 (fun plane fields_7 => ?_)
+  refine Exists.elim fields_7 (fun piv fields_8 => ?_)
+  have dim := fields_8.1
+  refine Exists.elim fields_8.2 (fun F fields_10 => ?_)
+  refine Exists.elim fields_10 (fun L fields_11 => ?_)
+  refine Exists.elim fields_11 (fun j fields_12 => ?_)
+  refine Exists.elim fields_12 (fun v fields_13 => ?_)
+  refine Exists.elim fields_13 (fun K fields => ?_)
   exact ⟨O,κ,price order,op,member,hk,hp order,μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,
-    kc,ks,core,paid order,fun t ht => lift t (subset_closure ht)⟩
+    fields.1,fields.2.1,fields.2.2.1,fields.2.2.2.1 order,
+    fun t ht => fields.2.2.2.2 t (subset_closure ht)⟩
 
 local notation:max "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high
