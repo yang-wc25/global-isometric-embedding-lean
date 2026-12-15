@@ -503,7 +503,13 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
       physicalRates.2.2.1 physicalRates.2.2.2 (pulse.trans unitBase) actualFees.1
       amounts.1 amounts.2.1 amounts.2.2.1 amounts.2.2.2
       (shape k) (columnFit k) (windows i center) (reads i)
-      (by simpa only [← ordinaryRates,← pulseRate] using axisPaid) (paidCut anchor)
+      (by
+        have ordinaryAt (j : Fin bCount) :
+            a / (base:ℝ) * (width j:ℝ) = a * prefixRatio t j.castSucc :=
+          (congrFun physicalRates.1 j).symm
+        have pulseAt : a / (base:ℝ) * (p:ℝ) = a * prefixRatio t (Fin.last bCount) :=
+          physicalRates.2.1.symm
+        simpa only [ordinaryAt,pulseAt] using! axisPaid) (paidCut anchor)
     have native := (serve (starts i center)).2 (tol/2) acquired.2.2 (feesAt anchor ha).le
     have frozen := original_polar_frozen_packet (width:=width) (pulseWidth:=p)
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors)
