@@ -135,9 +135,9 @@ private theorem physical_column_read (H:Matrix (Fin n) (Fin n) ℂ) (symm:H.tran
     rw [show B x (axisₛ k)=(materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).re from rfl,
       show Q x (axisₛ k)=(materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).im from rfl,
       mul_comm Complex.I,Complex.re_add_im,materialPhaseBilinear_apply]
-    have delta (i:Fin n): ((if i=k then (1:ℝ) else 0):ℂ)=(if i=k then (1:ℂ) else 0) := by
+    have delta (i:Fin n): Complex.ofReal (if i=k then (1:ℝ) else 0)=(if i=k then (1:ℂ) else 0) := by
       by_cases h:i=k <;> simp [h]
-    simp [Matrix.mulVec,dotProduct,Pi.single_apply,delta]
+    simp [Matrix.mulVec,dotProduct,Pi.single_apply,delta,mul_ite]
   rw [←matched,Finset.mul_sum,←Finset.sum_add_distrib]
   simp_rw [show ∀ k:Fin n,X k j*(B x (axisₛ k):ℂ)+Complex.I*(X k j*(Q x (axisₛ k):ℂ))=
       X k j*((B x (axisₛ k):ℂ)+Complex.I*(Q x (axisₛ k):ℂ)) from fun _↦by ring,
