@@ -470,11 +470,16 @@ private def raw (l : FRow) (x : Y × Y) (r : FRow) (y : Y × Y) : Full :=
    Finsupp.single (l-r) ((inner ℝ x.2 y.1 - inner ℝ x.1 y.2)/2) +
     Finsupp.single (l+r) ((inner ℝ x.2 y.1 + inner ℝ x.1 y.2)/2))
 
-private theorem raw_square (j : ℕ) (l r : FRow) (x y : Y × Y)
-    (hl : x ≠ 0 → l (.inr j) = 0 ∨ l = Finsupp.single (.inr j) 1)
-    (hr : y ≠ 0 → r (.inr j) = 0 ∨ r = Finsupp.single (.inr j) 1) :
-    let e : FRow := Finsupp.single (.inr j) 1
-    let m : FRow := Finsupp.single (.inr j) 2
+private def atKey (site : Site) (T : Weight) (o : L) (z u : X) (j : Key) : Y × Y :=
+  let table := WeightCarrierTable.integer T.weight T.label (site.phase o) (site.wavelength o)
+  ∑ i : Fin T.weight.count, if T.label i = Finsupp.single j 1 then
+    realVelocityCoefficients table (site.chart o) z u (some i) else 0
+
+private theorem raw_square (j : Key) (l r : FRow) (x y : Y × Y)
+    (hl : x ≠ 0 → l j = 0 ∨ l = Finsupp.single j 1)
+    (hr : y ≠ 0 → r j = 0 ∨ r = Finsupp.single j 1) :
+    let e : FRow := Finsupp.single j 1
+    let m : FRow := Finsupp.single j 2
     readNeg m (raw l x r y) = squareRead (if l = e then x else 0) (if r = e then y else 0) := by
   intro e m
   change foldedIntegerSource (-(raw l x r y)) m = _
@@ -482,20 +487,20 @@ private theorem raw_square (j : ℕ) (l r : FRow) (x y : Y × Y)
   · simp [a,raw,foldedIntegerSource,squareRead]
   by_cases b : y = 0
   · simp [b,raw,foldedIntegerSource,squareRead]
-  have forbid (p : FRow) (h : -1 ≤ p (.inr j) ∧ p (.inr j) ≤ 1) :
+  have forbid (p : FRow) (h : -1 ≤ p j ∧ p j ≤ 1) :
       p ≠ m ∧ p ≠ -m := by
     constructor <;> intro eq <;> rw [eq] at h <;> norm_num [m] at h
   have doub : e+e = m := by
     ext k; simp only [e,m,Finsupp.add_apply,Finsupp.single_apply]; split <;> norm_num
   have ne : m ≠ -m := by
     intro h
-    have val := congrArg (fun a : FRow ↦ a (.inr j)) h
+    have val := congrArg (fun a : FRow ↦ a j) h
     norm_num [m] at val
-  have entry : e (.inr j) = 1 := by simp [e]
+  have entry : e j = 1 := by simp [e]
   have u := hl a
   have v := hr b
-  change l (.inr j) = 0 ∨ l = e at u
-  change r (.inr j) = 0 ∨ r = e at v
+  change l j = 0 ∨ l = e at u
+  change r j = 0 ∨ r = e at v
   obtain ⟨diff,diff'⟩ := forbid (l-r) (by
     rw [Finsupp.sub_apply]
     rcases u with u|u <;> rcases v with v|v <;> norm_num [u,v,entry])
@@ -518,22 +523,22 @@ private theorem raw_square (j : ℕ) (l r : FRow) (x y : Y × Y)
   · simp [Finsupp.single_apply,diff,diff',sum₀,sum₁,eq,squareRead]
 
 
-private theorem slot_square (site : Site) (T : Weight) (o : L) (z u v : X) (j : ℕ)
+private theorem slot_square (site : Site) (T : Weight) (o : L) (z u v : X) (j : Key)
     (clean : ∀ i, (site.chart o).symm z ∈ body T i →
-      T.label i (.inr j) = 0 ∨ T.label i = Finsupp.single (.inr j) 1) :
+      T.label i j = 0 ∨ T.label i = Finsupp.single j 1) :
     let k := T.carriers (site.phase o) (site.wavelength o)
-    let m : FRow := Finsupp.single (.inr j) 2
+    let m : FRow := Finsupp.single j 2
     readNeg m (physicalGramCoefficients k k (site.chart o) z u v) =
-      squareRead (along site T o z u j) (along site T o z v j) := by
+      squareRead (atKey site T o z u j) (atKey site T o z v j) := by
   intro k m
-  let e : FRow := Finsupp.single (.inr j) 1
+  let e : FRow := Finsupp.single j 1
   let tab := WeightCarrierTable.integer T.weight T.label (site.phase o) (site.wavelength o)
   let read := fun y i ↦ realVelocityCoefficients tab (site.chart o) z y i
   let B := fun y i ↦ if k.slotLabel i = e then read y i else 0
-  have total (y) : (∑ i, B y i) = along site T o z y j := by
+  have total (y) : (∑ i, B y i) = atKey site T o z y j := by
     have nz : (0 : FRow) ≠ e := by
       intro eq
-      have unit := congrArg (fun t : FRow ↦ t (.inr j)) eq
+      have unit := congrArg (fun t : FRow ↦ t j) eq
       norm_num [e] at unit
     rw [Fintype.sum_option]
     have off : B y none = 0 := by
@@ -551,7 +556,7 @@ private theorem slot_square (site : Site) (T : Weight) (o : L) (z u v : X) (j : 
         add_zero,zero_add,sub_zero,zero_div,Prod.fst_sum,Prod.snd_sum,Prod.fst_add,Prod.snd_add,
         Finsupp.finsetSum_apply,Finsupp.add_apply,Finsupp.single_apply,Finsupp.zero_apply,
         ite_self,Finset.sum_const_zero] <;> rfl
-  have valid := fun y ↦ slot (A:=T) site o z y (fun l ↦ l (.inr j) = 0 ∨ l = e) (Or.inl rfl) clean
+  have valid := fun y ↦ slot (A:=T) site o z y (fun l ↦ l j = 0 ∨ l = e) (Or.inl rfl) clean
   change readNeg m g = _
   rw [expand,map_sum,←total u,←total v,←sum_square]
   refine Finset.sum_congr rfl ?_
@@ -600,10 +605,182 @@ theorem doubled_reading [Fintype L] (site : Site) (U T R W C : Weight)
   obtain ⟨a,b,c,d⟩ := gone m (by norm_num [m])
   obtain ⟨a',b',c',d'⟩ := gone (-m) (by norm_num [m])
   have pos : foldedIntegerSource f m = h := by
-    refine Eq.trans ?_ (slot_square site T o z u v j special)
+    refine Eq.trans ?_ (slot_square site T o z u v (.inr j) special)
     change foldedIntegerSource (-(g U R + g R U + g T T)) m = foldedIntegerSource (-(g T T)) m
     simp [foldedIntegerSource,a,b,c,d,a',b',c',d']
   exact ⟨pos,(foldedIntegerSource_neg _ _).trans (congrArg conj pos)⟩
+
+private theorem primary_single (site : Site) (U : Weight) (o : L) (z u : X)
+    (named : ∀ i, U.label i = Finsupp.single (.inl i.val) 1) (slot : Fin U.weight.count) :
+    let tab := WeightCarrierTable.integer U.weight U.label (site.phase o) (site.wavelength o)
+    atKey site U o z u (.inl slot.val) =
+      realVelocityCoefficients tab (site.chart o) z u (some slot) := by
+  intro tab
+  change (∑ i : Fin U.weight.count, if U.label i = Finsupp.single (.inl slot.val) 1 then
+    realVelocityCoefficients tab (site.chart o) z u (some i) else 0) = _
+  rw [Finset.sum_eq_single slot]
+  · simp only [named,if_true,tab]
+  · intro i _ ne
+    have h : U.label i ≠ Finsupp.single (.inl slot.val) 1 := by
+      intro eq
+      have miss : i.val ≠ slot.val := fun h ↦ ne (Fin.ext h)
+      have val := congrArg (fun l : FRow ↦ l (.inl slot.val)) eq
+      simp [named,Finsupp.single_apply,miss,Ne.symm miss] at val
+    rw [if_neg h]
+  · simp
+
+/-- The same calculation at stage zero, in the original register.
+The coefficient of the complete primary source is the square of the
+single indexed, demodulated velocity, not a chosen geometric summand. -/
+theorem primary_reading (site : Site) (U : Weight) (o : L) (z u v : X)
+    (named : ∀ i, U.label i = Finsupp.single (.inl i.val) 1) (slot : Fin U.weight.count) :
+    let tab := WeightCarrierTable.integer U.weight U.label (site.phase o) (site.wavelength o)
+    let read := fun y ↦ realVelocityCoefficients tab (site.chart o) z y (some slot)
+    let m : FRow := Finsupp.single (.inl slot.val) 2
+    foldedIntegerSource (site.forcing U U U 0 o u v z) m = squareRead (read u) (read v) := by
+  intro tab read m
+  have clean (i) (_ : (site.chart o).symm z ∈ body U i) :
+      U.label i (.inl slot.val) = 0 ∨ U.label i = Finsupp.single (.inl slot.val) 1 := by
+    by_cases same : i = slot
+    · subst i; exact Or.inr (named slot)
+    have ne : i.val ≠ slot.val := fun eq ↦ same (Fin.ext eq)
+    exact Or.inl (by simp [named,Finsupp.single_apply,ne,Ne.symm ne])
+  have exactRead := slot_square site U o z u v (.inl slot.val) clean
+  rw [primary_single site U o z u named slot,primary_single site U o z v named slot] at exactRead
+  exact exactRead
+
+private theorem squareRead_comm (a b : Y × Y) : squareRead b a = squareRead a b := by
+  unfold squareRead
+  have sym (x y : Y) : inner ℝ x y = inner ℝ y x := by rw [real_inner_comm]
+  rw [sym b.1 a.1,sym b.2 a.2,sym b.2 a.1,sym b.1 a.2,add_comm (inner ℝ a.1 b.2)]
+
+/-- Root normalization of the *actual* two-row field W of the primary
+ordinary solve. The symmetry average disappears. Only the real-to-complex
+Gram factor inside squareRead and the kernel-solve half remain. -/
+theorem primary_half_principal {S F : Type*} {q : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site) (U : Weight)
+    (named : ∀ i, U.label i = Finsupp.single (.inl i.val) 1) (slot : Fin U.weight.count)
+    («D» : MixedIntegerWord Key L S F n q)
+    (dbl : «D».label = Finsupp.single (.inl slot.val) 2)
+    (mask : X → ℝ) (z : X) (hz : z ∈ (site.chart «D».source).target) (u v : X) :
+    let W := «D».withFoldedSource j site U U U 0 mask
+    let tensor := j.symm (symmetricSquareProduct X u v)
+    let tab := WeightCarrierTable.integer U.weight U.label (site.phase «D».source) (site.wavelength «D».source)
+    let read := fun y ↦ realVelocityCoefficients tab (site.chart «D».source) z y (some slot)
+    ((W.forcing.1 z tensor : ℂ)+Complex.I*(W.forcing.2 z tensor : ℂ))/2 =
+      (mask z : ℂ)*squareRead (read u) (read v)/2 := by
+  intro W tensor tab read
+  let o := «D».source
+  let e := site.chart o
+  let k := U.carriers (site.phase o) (site.wavelength o)
+  have idNear : ((e : M → X) ∘ (e.symm : X → M)) =ᶠ[𝓝 z] id :=
+    (show EqOn ((e : M → X) ∘ (e.symm : X → M)) id e.target from
+      fun x h ↦ e.right_inv h).eventuallyEq_of_mem (e.open_target.mem_nhds hz)
+  have idJ (t : X) : fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) z t = t := by
+    rw [idNear.fderiv_eq,fderiv_id] <;> rfl
+  have formula := quarticFoldedSourceRows_principal j k k k e e «D».label 0 mask z u v
+  change integerReturnPrincipal j W.forcing u v z = _ at formula
+  have shape : integerReturnPrincipal j W.forcing u v z =
+      (mask z : ℂ)*(squareRead (read u) (read v) + squareRead (read v) (read u))/2 := by
+    have first : foldedIntegerSource (site.forcing U U U 0 o u v z) «D».label =
+        squareRead (read u) (read v) := by
+      rw [dbl]; exact primary_reading site U o z u v named slot
+    have second : foldedIntegerSource (site.forcing U U U 0 o v u z) «D».label =
+        squareRead (read v) (read u) := by
+      rw [dbl]; exact primary_reading site U o z v u named slot
+    rw [← first,← second]
+    have here : e (e.symm z) = z := e.right_inv hz
+    simp only [idJ,Function.comp_apply,here] at formula
+    exact formula
+  change integerReturnPrincipal j W.forcing u v z / 2 = _
+  rw [shape,squareRead_comm (read u) (read v)]
+  ring
+
+#print axioms primary_reading
+#print axioms primary_half_principal
+
+
+open scoped TensorProduct
+
+section Principal
+
+variable {S F : Type*} {q : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- The actual complex Gram stress on the symmetric quotient. -/
+def squareStress (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (A : (X →L[ℝ] Y) × (X →L[ℝ] Y)) (s : S) : ℂ :=
+  let g := fun (a b : X →L[ℝ] Y) ↦ (innerSL ℝ (E := Y)).bilinearComp a b
+  -((integerFeedbackStressRead j (g A.1 A.1 - g A.2 A.2) s : ℝ) : ℂ)/2 +
+    Complex.I*((integerFeedbackStressRead j (g A.2 A.1 + g A.1 A.2) s : ℝ) : ℂ)/2
+
+theorem squareStress_read (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (A : (X →L[ℝ] Y) × (X →L[ℝ] Y)) (u v : X) :
+    squareStress j A (j.symm (symmetricSquareProduct X u v)) =
+      squareRead (A.1 u,A.2 u) (A.1 v,A.2 v) := by
+  have sym (x y : Y) : inner ℝ x y = inner ℝ y x := by rw [real_inner_comm]
+  simp only [squareStress,squareRead,integerFeedbackStressRead_product,
+    ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.bilinearComp_apply,innerSL_apply_apply]
+  rw [sym (A.1 v) (A.1 u),sym (A.2 v) (A.2 u),sym (A.2 v) (A.1 u),sym (A.1 v) (A.2 u)]
+  push_cast
+  ring
+
+/-- At every material point, for every stress (including the moving
+projection of a fixed central kernel vector), the actual source divided
+by two reads the very same masked square, also divided by two. No
+restriction on the chart point outside the closed support is needed. -/
+theorem primary_half_pulled (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site) (U : Weight)
+    (named : ∀ i, U.label i = Finsupp.single (.inl i.val) 1) (slot : Fin U.weight.count)
+    («D» : MixedIntegerWord Key L S F n q)
+    (dbl : «D».label = Finsupp.single (.inl slot.val) 2)
+    (mask : X → ℝ) (inside : tsupport mask ⊆ (site.chart «D».source).target)
+    (z : X) (s : S) :
+    let W := «D».withFoldedSource j site U U U 0 mask
+    let tab := WeightCarrierTable.integer U.weight U.label (site.phase «D».source) (site.wavelength «D».source)
+    let A := fullIntegerVelocityOperators tab (site.chart «D».source) z (some slot)
+    ((W.forcing.1 z s : ℂ)+Complex.I*(W.forcing.2 z s : ℂ))/2 =
+      (mask z : ℂ)*squareStress j A s/2 := by
+  intro W tab A
+  by_cases hz : mask z = 0
+  · simp [W,MixedIntegerWord.withFoldedSource,quarticFoldedSourceRows,hz]
+  have chart := inside (subset_tsupport mask hz)
+  let left := fun t ↦ ((W.forcing.1 z t : ℂ)+Complex.I*(W.forcing.2 z t : ℂ))/2
+  let right := fun t ↦ (mask z : ℂ)*squareStress j A t/2
+  have on (t : X ⊗[ℝ] X) :
+      left (j.symm (symmetricSquareQuotient X t)) = right (j.symm (symmetricSquareQuotient X t)) := by
+    induction t using TensorProduct.induction_on with
+    | zero => simp [left,right,squareStress]
+    | tmul u v =>
+      change left (j.symm (symmetricSquareProduct X u v)) = (mask z : ℂ)*
+        squareStress j A (j.symm (symmetricSquareProduct X u v))/2
+      rw [squareStress_read]
+      have ev (w : X) : (A.1 w,A.2 w) =
+          realVelocityCoefficients tab (site.chart «D».source) z w (some slot) :=
+        fullIntegerVelocityOperators_apply tab _ _ w _
+      rw [ev,ev]
+      exact primary_half_principal j site U named slot «D» dbl mask z chart u v
+    | add x y hx hy =>
+      have la (a b : S) : left (a+b) = left a + left b := by
+        simp only [left,map_add,Complex.ofReal_add]
+        ring
+      have ra (a b : S) : right (a+b) = right a + right b := by
+        simp only [right,squareStress,map_add,Complex.ofReal_add]
+        ring
+      rw [map_add,map_add,la,ra,hx,hy]
+  have any (t : SymmetricSquare X) : left (j.symm t) = right (j.symm t) := by
+    induction t using Submodule.Quotient.induction_on with
+    | _ v => exact on v
+  have done₀ := any (j s)
+  rw [j.symm_apply_apply] at done₀
+  exact done₀
+
+end Principal
+
+#print axioms primary_half_pulled
 
 #print axioms doubled_reading
 
