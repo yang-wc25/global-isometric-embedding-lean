@@ -71,32 +71,32 @@ variable (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (m
   (src : NativeCubicCenter r tensor metric basis C₀ dC₀ P K κ)
   (cell : NativeMarkedCell r A P (CriticalEmbedding.E n) Fibre (CriticalEmbedding.E h) (Fin n))
 
-local notation "Arg" => NativeMarkSource r cell.d
-
 /-- Evaluate the *original* native pencil, including its left pair and
 its shape derivative. Neither the observer basis nor any reconstructed
 Gaussian is re-elected. -/
-def freshCellRate (p : Arg × JRaw) : ℝ :=
+def freshCellRate (p : (NativeMarkSource r cell.d) × JRaw) : ℝ :=
   let mark := (p.2,cell.sectionPoint p.2 + p.1)
   nativePhysicalRatio tensor metric basis p.2.2.1 p.2.2.2
     (src.chart (1,cell.angle mark)) (cell.right mark) (cell.left mark) (cell.hessian mark)
 
-variable (L₀ : Set Arg) (μ : Measure Arg)
-
 /-- The *same* surd is fixed at every raw jet in the paid open
 tube. In particular this is not an assertion about an arbitrary family
 of resonant points selected from unrelated cells. -/
-theorem freshCellRate_eq {w : JRaw} (paid : cell.works tensor metric basis src μ L₀ w) :
+theorem freshCellRate_eq
+    (L₀ : Set (NativeMarkSource r cell.d)) (μ : Measure (NativeMarkSource r cell.d))
+    {w : JRaw} (paid : cell.works tensor metric basis src μ L₀ w) :
     freshCellRate tensor metric basis src cell (0,w) = quadraticSurd cell.surd := by
   obtain ⟨_,_,_,_,_,_,value,_⟩ := paid
   simp only [freshCellRate,add_zero]
   exact value
 
-theorem freshCellRate_smooth {w : JRaw} (paid : cell.works tensor metric basis src μ L₀ w)
-    (a : Arg) (hit : (w,cell.sectionPoint w + a) ∈ cell.guard) :
+theorem freshCellRate_smooth
+    (L₀ : Set (NativeMarkSource r cell.d)) (μ : Measure (NativeMarkSource r cell.d))
+    {w : JRaw} (paid : cell.works tensor metric basis src μ L₀ w)
+    (a : (NativeMarkSource r cell.d)) (hit : (w,cell.sectionPoint w + a) ∈ cell.guard) :
     ContDiffAt ℝ ∞ (freshCellRate tensor metric basis src cell) (a,w) := by
-  let point := fun q : Arg × JRaw => (q.2,cell.sectionPoint q.2 + q.1)
-  have sec : ContDiffAt ℝ ∞ (fun q : Arg × JRaw => cell.sectionPoint q.2) (a,w) :=
+  let point := fun q : (NativeMarkSource r cell.d) × JRaw => (q.2,cell.sectionPoint q.2 + q.1)
+  have sec : ContDiffAt ℝ ∞ (fun q : (NativeMarkSource r cell.d) × JRaw => cell.sectionPoint q.2) (a,w) :=
     paid.2.1.comp (a,w) contDiffAt_snd
   have reg : ContDiffAt ℝ ∞ point (a,w) :=
     contDiffAt_snd.prodMk (sec.add contDiffAt_fst)
@@ -106,7 +106,9 @@ theorem freshCellRate_smooth {w : JRaw} (paid : cell.works tensor metric basis s
 /-- Uniform over the whole *openly tilted* physical law on a preselected
 compact raw box.  Both the tolerance and the divisor floor are chosen
 before any state, center, cubature address, or observer. -/
-theorem freshCellRate_stage (I : Set JRaw) (ci : IsCompact I)
+theorem freshCellRate_stage
+    (L₀ : Set (NativeMarkSource r cell.d)) (μ : Measure (NativeMarkSource r cell.d))
+    (I : Set JRaw) (ci : IsCompact I)
     (paid : ∀ w ∈ I, cell.works tensor metric basis src μ L₀ w)
     (cap : ℝ) (cp : 0 < cap) (cl : IsCompact L₀)
     (gate : ∀ w ∈ I, ∀ u ∈ Icc (0:ℝ) cap, ∀ θ ∈ L₀,
@@ -122,7 +124,7 @@ theorem freshCellRate_stage (I : Set JRaw) (ci : IsCompact I)
   intro f
   obtain ⟨ε,ep,κ,kp,avoid⟩ := fresh_stage_surd_floor cell.surd (3*s+n)
   let U := Icc (0:ℝ) cap ×ˢ (I ×ˢ L₀)
-  let sh := fun p : ℝ × JRaw × Arg => (p.1 • p.2.2,p.2.1)
+  let sh := fun p : ℝ × JRaw × (NativeMarkSource r cell.d) => (p.1 • p.2.2,p.2.1)
   have cu : IsCompact U := isCompact_Icc.prod (ci.prod cl)
   have cont : ContinuousOn (f ∘ sh) U := by
     rintro ⟨u,w,θ⟩ ⟨hu,hw,hθ⟩
