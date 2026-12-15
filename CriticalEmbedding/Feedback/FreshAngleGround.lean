@@ -107,7 +107,7 @@ theorem fresh_origin_density (law:Measure Θ) (density:ℝ≥0)
     (gain:ℝ) (gp:0<gain) (a t:ℝ) (f:Θ→ℝ) :
     gain*(a^2*((density:ℝ)*(t/gain))*(∫ θ,f θ ∂law)) =
       a^2*t*(∫ θ,f θ ∂(law.withDensity (fun _=>(density:ℝ≥0∞)))) := by
-  rw [withDensity_const,integral_smul_measure,ENNReal.toReal_coe_nnnreal,smul_eq_mul]
+  rw [withDensity_const,integral_smul_measure,show (density:ℝ≥0∞).toReal=(density:ℝ) by simp,smul_eq_mul]
   field_simp
   <;> ring
 
