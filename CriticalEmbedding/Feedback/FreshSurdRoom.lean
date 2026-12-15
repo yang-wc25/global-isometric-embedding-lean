@@ -30,6 +30,9 @@ local notation "Stem₁" => (A₁ × (Out₁ →L[ℝ] Out₁))
 local notation "Raw₁" => (Stem₁ × ((Fibre →L[ℝ] Out₁) × (Model →L[ℝ] Fibre →L[ℝ] Out₁)))
 
 
+private theorem fresh_surd_norm_sub {A : Type*} [NormedAddCommGroup A] (x y : A) (r : ℝ)
+    (h : dist x y ≤ r) : ‖x-y‖ ≤ r := by rwa [dist_eq_norm] at h
+
 /-- On the actual elected template the smoothed section still lies on
 the same irrational branch at zero. Every matched stem in the half
 tube, not just the original anchor, inherits a single phase floor. -/
@@ -91,9 +94,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.fresh_surd_before_scale
           (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
             (le_max_left _ _).trans ((le_max_right _ _).trans hw))
       have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
-        simpa only [dist_eq_norm] using
-          (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
-            (le_max_right _ _).trans ((le_max_right _ _).trans hw))
+        have hit : dist w.2.2 (outputOrbitJet (room.jet angular) z.val) ≤ r₀ :=
+          (le_max_right _ _).trans ((le_max_right _ _).trans hw)
+        exact fresh_surd_norm_sub w.2.2 (outputOrbitJet (room.jet angular) z.val) r₀ hit
       exact (test z hz w.1 ds w.2.1 dc w.2.2 dj
         (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) z : Fibre)
         (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
