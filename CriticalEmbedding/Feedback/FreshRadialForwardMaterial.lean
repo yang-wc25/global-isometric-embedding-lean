@@ -239,7 +239,7 @@ theorem freshRadial_projection_paid (B : FixedGaussianMaterial site)
     (U : Set X) (op : IsOpen U) (hit : x ∈ U)
     (diff : ∀ y ∈ U, DifferentiableAt ℝ (site.reference ∘ (B.chart.symm : X → M)) y)
     {gain price rate error : ℝ} (gp : 1 ≤ gain) (pp : 0 ≤ price) (rp : 0 ≤ rate)
-    (cap : |site.σ⁻¹|*price*‖freshRadial_pair j‖*site.amplitude^(1/10:ℝ) ≤ error)
+    (cap : |site.σ⁻¹| * price*‖freshRadial_pair j‖*site.amplitude^(1/10:ℝ) ≤ error)
     (width : (B.width:ℝ) ≤ 1)
     (paid : ForcingJet J v U {x} (gain • primaryMetricVariation
       (site.reference ∘ (B.chart.symm : X → M)) B.nativeReal u w)
@@ -268,15 +268,15 @@ theorem freshRadial_projection_paid (B : FixedGaussianMaterial site)
       site.amplitude^(2:ℝ)*site.amplitude^(1/10:ℝ) := by
     rw [←Real.rpow_add ap]
     norm_num
-  have norm : |site.σ⁻¹/gain|*(price*‖j.symm (symmetricSquareProduct X u w)‖*
+  have norm : |site.σ⁻¹/gain| * (price*‖j.symm (symmetricSquareProduct X u w)‖*
       (B.width:ℝ)^3*site.amplitude^(21/10:ℝ)*Real.exp (-rate*‖siteOffset B.width x B.center‖^2)) ≤
       (site.amplitude^(2:ℝ))*(error*‖u‖*‖w‖) := by
     calc
-      _ ≤ |site.σ⁻¹|*(price*(‖freshRadial_pair j‖*‖u‖*‖w‖)*1*
+      _ ≤ |site.σ⁻¹| * (price*(‖freshRadial_pair j‖*‖u‖*‖w‖)*1*
           site.amplitude^(21/10:ℝ)*1) := by
             have third := pow_le_one₀ dp.le width 3
             gcongr
-      _ = (site.amplitude^(2:ℝ))*((|site.σ⁻¹|*price*‖freshRadial_pair j‖*
+      _ = (site.amplitude^(2:ℝ))*((|site.σ⁻¹| * price*‖freshRadial_pair j‖*
           site.amplitude^(1/10:ℝ))*‖u‖*‖w‖) := by rw [pwr]; ring
       _ ≤ _ := by gcongr
   have lifted := jet.increase norm
@@ -355,7 +355,7 @@ theorem freshRadial_forward_live (sub : c.domain ⊆ N.domain)
               a^(21/10:ℝ) * Real.exp (-rate*‖siteOffset d x z‖^2))) ∧
         (site.reference = F → B.chart = chart → site.δ ≤ (d:ℝ)^2 →
           ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ site.reference →
-          ∀ error : ℝ, |site.σ⁻¹|*price*‖freshRadial_pair N.stress‖*a^(1/10:ℝ) ≤ error →
+          ∀ error : ℝ, |site.σ⁻¹| * price*‖freshRadial_pair N.stress‖*a^(1/10:ℝ) ≤ error →
           ∀ x ∈ field.body, ∀ u f : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
             ForcingJet J ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
               (field.spatialSite.sourceProjection site.reference site.σ u f)
