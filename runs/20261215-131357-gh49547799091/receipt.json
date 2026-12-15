@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49547799091",
+  "timestamp_utc": "2026-12-15T13:17:21Z",
+  "commit_sha": "8a91e28488243959137c1e332b2be2dd4b2a7956",
+  "worker_session": "gh-actions-49547799091",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 19,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalAppendedPrincipal"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_slot_support",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_relay_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_observer_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.appended_principal",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.appended_selected_read"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalAppendedPrincipal.lean": {
+      "bytes": 15890,
+      "git_blob_sha": "7ce1a5c59698581c1cddf99df65b9304311030ef"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 203.26,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalAppendedPrincipal",
+      "exit_code": 0,
+      "duration_sec": 196.86,
+      "output_bytes": 2238021
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.16,
+      "output_bytes": 14137
+    }
+  ]
+}
