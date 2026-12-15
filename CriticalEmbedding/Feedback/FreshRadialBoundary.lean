@@ -44,8 +44,8 @@ theorem freshRadial_flat_edge {a : X → ℝ} {A r : ℝ} {w : Pos} {N : ℕ}
       have cp : 0 ≤ C := by dsimp only [C]; positivity
       have diff (x : X) (_ : x ∈ Metric.closedBall z r) :
           DifferentiableAt ℝ (iteratedFDeriv ℝ k a) x := by
-        apply (jets.smooth.contDiffAt (univ_mem : (univ : Set X) ∈ 𝓝 x)).differentiableAt_iteratedFDeriv
-        simp
+        exact (jets.smooth.contDiffAt (univ_mem : (univ : Set X) ∈ 𝓝 x)).differentiableAt_iteratedFDeriv
+          (m := k) (WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k))
       have grad (x : X) (hx : x ∈ Metric.closedBall z r) :
           ‖fderiv ℝ (iteratedFDeriv ℝ k a) x‖ ≤ C := by
         rw [norm_fderiv_iteratedFDeriv]
@@ -189,7 +189,7 @@ theorem freshRadialCenter_fourth_payment {stage : ℕ} (P : PhysicalFeedbackPara
   · calc
       _ ≤ gain * (((d*(2/ρ)/(w:ℝ))^N * A)^2) := mul_le_mul_of_nonneg_left loss.2.2 gp
       _ = gain * ((d*(2/ρ)/(w:ℝ))^2)^N * A^2 := by
-        rw [mul_pow,← pow_mul, Nat.mul_comm N 2,pow_mul,mul_assoc]
+        rw [mul_pow,← pow_mul, Nat.mul_comm N 2,pow_mul,← mul_assoc gain]
       _ ≤ gain * (d/(w:ℝ))^N * A^2 := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sq_nonneg _) cut N) gp) (sq_nonneg _)
       _ ≤ _ := mul_le_mul_of_nonneg_right paid (sq_nonneg _)
@@ -234,7 +234,8 @@ section InstalledColumn
 open Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open CriticalEmbedding.Phase1 Endpoint Convergence.Smoothing Installation Correction.Phase1
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
-variable {M Θ : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M Θ : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 
 set_option maxHeartbeats 2400000 in
 /-- Charge the difference of the actual two reweighted global Hermitian
