@@ -232,6 +232,119 @@ theorem registered_receiver_cap_spec :
 
 end Prepaid
 
+variable {Tag:Type*} [Fintype Tag]
+
+/-- The index supplied by the history theorem is used for the actual
+tariff. The sampling entry alone may have an unnamed reserve index,
+which suffices only for the loss-only parameter identity. -/
+theorem registered_menu_tag_price
+    (ag:BufferedScalarAtlas L n M) (geo:MixedPriceGeometry ag)
+    (collar:MaterialPhaseCollar ag geo.window)
+    {orders:ℕ→SamplingOrders} {loss:ℕ→SamplingLosses Test}
+    {minimum:ℕ→ℝ} {raw:ℕ→Pos} {metric:Pos}
+    {menu:HistoryMenu Tag Test} {required:HistoryFloor}
+    {r k:ℕ} {book:SpatialGridPriceBook}
+    (receipt:MenuReceipt (q:=q) j dual basis ag geo collar orders loss minimum raw metric
+      menu required r k book) (positive:1≤minimum r) (tag:Tag) :
+    let price := menu r (book.quoteHistory r) k tag
+    let anchor := sampledSeed ag geo r (loss r) price
+    let actual := book.seed r
+    samplingAt (q:=q) j dual basis ag geo book r =
+        earlySampling (q:=q) j dual basis ag geo r (loss r) ∧
+      anchor.primaryCount.coefficient ≤ actual.primaryCount.coefficient ∧
+      anchor.primaryCount.loss = actual.primaryCount.loss ∧
+      anchor.primary.coefficient ≤ actual.primary.coefficient ∧
+      anchor.primary.loss = actual.primary.loss ∧
+      (actual.mean 0).loss = 0 ∧
+      (∀ l:Fin 2,1 ≤ (actual.mean l).coefficient) ∧
+      PaidModes (q:=q) j dual basis ag geo r (samplingGrade r) (book.inverse r) actual
+        (fundedCap (q:=q) j dual basis ag geo collar book r) ∧
+      ChargedSamplingPrice (q:=q) j dual basis ag geo collar (orders r) (loss r) r book price := by
+  intro price anchor actual
+  obtain ⟨large,_,mode,installed,reserve,paid⟩ := receipt
+  have pars : samplingAt (q:=q) j dual basis ag geo book r =
+      earlySampling (q:=q) j dual basis ag geo r (loss r) := by
+    obtain ⟨k',_,_,_,_,seed,inv,_⟩ := mode.1
+    unfold samplingAt
+    rw [seed,inv]
+    exact earlySampling_eq (q:=q) j dual basis ag geo r (loss r) _
+  have covered := (HistoryMenu.pays menu r (book.quoteHistory r) k tag).reserve
+    n r k (raw r) metric
+  have card := registered_tag_coefficients ag geo r (loss r) covered
+  rw [← installed] at card
+  have free : ((book.seed r).mean 0).loss = 0 := by rw [installed]; rfl
+  have reserveOne : (1:ℝ≥0) ≤ k := by exact_mod_cast (positive.trans large)
+  exact ⟨pars,card.1,card.2.1,card.2.2.1,card.2.2.2,free,
+    fun i ↦ reserveOne.trans (reserve.2.2.2.1 i),mode.2,paid tag⟩
+
+/-- Every numerical payment is made on the same base. In particular
+the failure of a four-component solve rules out all three successful
+returns at the selected primary and exactly this price. -/
+theorem registered_tagged_receiver_of_failure
+    (book:SpatialGridPriceBook) (r:ℕ) (base:MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (phase:(ℕ ⊕ ℕ) → M → ℝ) (wave:(ℕ ⊕ ℕ) → ℝ)
+    (packet:Fin 3 → ℝ≥0) (owner:Fin 2 → ℝ≥0) (gap:Fin 3 → Pos)
+    (collar:MaterialPhaseCollar base.atlas base.window)
+    {orders:ℕ→SamplingOrders} {loss:ℕ→SamplingLosses Test}
+    {minimum:ℕ→ℝ} {raw:ℕ→Pos} {metric:Pos}
+    {menu:HistoryMenu Tag Test} {required:HistoryFloor} {k:ℕ}
+    {blocks:ℕ→TransferBlock}
+    {g:ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : M→Type _)}
+    {Fstar:M→CriticalEmbedding.E (criticalDim n)} {σ:ℝ} {state:PhysicalIterationState (n:=n) (M:=M)}
+    (std:PhysicalIterationStandard base.atlas base.center base.scale base.smallScale blocks g Fstar σ r state)
+    (same:base.amplitude=state.amplitude) (exp:(blocks r).ε=blockExponent r/2048)
+    (carry:∀ i,tsupport (base.atlas.part i) ⊆ base.window i)
+    (positive:1≤minimum r) :
+    let geo : MixedPriceGeometry base.atlas := ⟨base.window,base.closed,base.inside⟩
+    let pars := samplingAt (q:=q) j dual basis base.atlas geo book r
+    MenuReceipt (q:=q) j dual basis base.atlas geo collar orders loss minimum raw metric
+      menu required r k book →
+    base.exponent = blockExponent r + 2*pars.β →
+    base.amplitude ≤ registeredReceiverCap (q:=q) j dual basis base.atlas geo collar book r packet owner gap →
+    ¬ Nonempty (FeedbackComponentWeights base (samplingGrade r)
+        (registeredMenuMove book r) (registeredMenuError book r)) →
+    ∀ tag:Tag,registeredTaggedReceiver (q:=q) j dual basis book r base phase wave
+      packet owner gap (loss r) (menu r (book.quoteHistory r) k tag) := by
+  intro geo pars receipt width entered failed tag
+  obtain ⟨atEarly,countPaid,countLoss,velPaid,velLoss,meanFree,floorPaid,modes,_⟩ :=
+    registered_menu_tag_price (q:=q) j dual basis base.atlas geo collar receipt positive tag
+  obtain ⟨funded,common,half,tiny,short⟩ :=
+    (registered_receiver_cap_spec (q:=q) j dual basis base.atlas geo collar book r
+      packet owner gap).2 base.amplitude base.positive entered
+  intro site geometry anchor early mesh origins box stencil cuts part sub P cover _ count lossPaid velocity palettes
+  have parsEq : pars = early := atEarly
+  have many : cover.countRate ≤ (book.seed r).primaryCount.coefficient := count.trans countPaid
+  have low : (cover.loss:ℝ) ≤ ((book.seed r).primaryCount.loss:ℝ)*(pars.β+pars.η) := by
+    rw [parsEq,← countLoss]
+    exact lossPaid
+  have modePaid (i:Fin 3) := (modes site rfl rfl funded i cover.countRate cover.loss many low).1
+  have primary (i:Fin 3) :
+      registeredLowerWindow (q:=q) j dual basis base phase wave r (samplingGrade r)
+        (book.seed r) (book.inverse r) P.selected 0 i := by
+    intro a y band z hz
+    change y=blockExponent r ∨ y=blockExponent r+2*pars.β at band
+    rw [parsEq] at band
+    let meshY : Pos := ⟨Real.sqrt (base.amplitude^y),Real.sqrt_pos.mpr
+      (Real.rpow_pos_of_pos base.positive _)⟩
+    change site.observedVelocityWindow P.selected a
+      (quarticFeedbackSourceOrder (samplingGrade r) (nativeGridFeedbackDepth n r) i)
+      meshY (book.seed r).primary (pars.β+pars.η) 0 z
+    rw [parsEq]
+    exact registered_window_on_book site P.selected a _ meshY velPaid velLoss _ z
+      (velocity i y band a z hz)
+  have noChain : ¬∃ W₂ W₃ W₄:Weight,
+      returned base book r 0 P.selected P.selected P.selected W₂ ∧
+      returned base book r 1 P.selected W₂ P.selected W₃ ∧
+      returned base book r 2 P.selected W₂ W₃ W₄ := by
+    rintro ⟨W₂,W₃,W₄,two,three,four⟩
+    obtain ⟨parts,_⟩ := registered_feedback_on_book book r base phase wave P W₂ W₃ W₄ two three four
+    exact failed ⟨parts⟩
+  have received := registered_receiver_failures (q:=q) j dual basis base phase wave r
+    (samplingGrade r) (book.seed r) (book.inverse r) (book.kernel r) cover true std same exp carry
+    many low modePaid common width half primary packet owner gap tiny meanFree
+    (fun i ↦ ⟨floorPaid i,short i⟩) noChain
+  exact received.1 origins box stencil sub palettes
+
 #print axioms registeredMenuMove
 #print axioms registeredMenuError
 #print axioms registeredTaggedReceiver
@@ -240,6 +353,8 @@ end Prepaid
 #print axioms registered_window_on_book
 #print axioms registeredReceiverCap
 #print axioms registered_receiver_cap_spec
+#print axioms registered_menu_tag_price
+#print axioms registered_tagged_receiver_of_failure
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
