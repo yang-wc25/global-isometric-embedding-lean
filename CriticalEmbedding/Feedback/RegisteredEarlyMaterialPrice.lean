@@ -92,7 +92,7 @@ private theorem registered_periodic_pair_budget
     have got := fderiv_comp_add_right (𝕜:=ℝ) (f:=P) (x:=(x,v,s)) shift
     rwa [tr,move] at got
   have inside : (x,v,s)∈box :=
-    ⟨hx,hv₀,(Real.Angle.neg_pi_lt_toReal _).le,Real.Angle.toReal_le_pi _⟩
+    ⟨hx,hv₀,(Real.Angle.neg_pi_lt_toReal (t:Real.Angle)).le,Real.Angle.toReal_le_pi (t:Real.Angle)⟩
   have pay : ‖val (x,v,s)‖ + ‖jet (x,v,s)‖ ≤ B := bound ⟨_,inside,rfl⟩
   have a := (le_add_of_nonneg_right (norm_nonneg (jet (x,v,s)))).trans pay
   have b := (le_add_of_nonneg_left (norm_nonneg (val (x,v,s)))).trans pay
@@ -216,7 +216,7 @@ theorem registered_early_material_price (ag : BufferedScalarAtlas «ι» n M)
       (packet i) (slowΦ ∘ e.symm) (join i) per smooth sm
     refine ⟨price,hprice,?_⟩
     intro x hx e₀ pulse
-    have angles : centeredMaterialAngle slowΦ (e₀:ℝ) x∈Metric.closedBall 0 Real.pi := by
+    have angles : centeredMaterialAngle slowΦ (e₀:ℝ) x∈Metric.closedBall (0 : Fin (n/20) → ℝ) Real.pi := by
       simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound slowΦ (e₀:ℝ) x
     exact pay (e x) ⟨x,hx,rfl⟩ _ angles pulse
   choose priceAt hprice pay using price
