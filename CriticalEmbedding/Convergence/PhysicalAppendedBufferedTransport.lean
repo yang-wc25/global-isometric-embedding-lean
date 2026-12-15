@@ -133,8 +133,30 @@ theorem buffered_chart_price (atlas : BufferedScalarAtlas L n M) (window : L →
     (atlas.compact_observationBody l).union (closed l).isCompact
   have sub (l : L) : cores l ⊆ (atlas.chart l).source :=
     union_subset (atlas.observationBody_subset_source l) (inside l)
-  obtain ⟨B,bp,jets⟩ := compact_material_native_transition_price atlas.chart atlas.smoothChart
-    cores compact sub 2
+  let K := fun j i => (atlas.chart i) '' (cores j ∩ cores i)
+  have fixed (j i : L) : IsCompact (K j i) :=
+    ((compact j).isClosed.inter (compact i).isClosed).isCompact.image_of_continuousOn
+      ((atlas.chart i).continuousOn.mono (inter_subset_right.trans (sub i)))
+  have into (j i : L) : K j i ⊆ (atlas.chart i).target ∩ (atlas.chart i).symm ⁻¹' (atlas.chart j).source := by
+    rintro _ ⟨x,⟨hx,hi⟩,rfl⟩
+    refine ⟨(atlas.chart i).map_source (sub i hi),?_⟩
+    rw [mem_preimage,(atlas.chart i).left_inv (sub i hi)]
+    exact sub j hx
+  obtain ⟨B,bp,serve⟩ := exists_finite_nativeTransition_power_bound atlas.chart
+    atlas.smoothChart K fixed into 2
+  have jets (j i : L) (c : L → Model) (s : Pos) (hs : (s:ℝ) ≤ 1)
+      (m : ℕ) (lo : 1 ≤ m) (hi : m ≤ 2)
+      (z : Model) (hz : z ∈ (atlas.nativeCharts c s i).target)
+      (hit : (atlas.nativeCharts c s i).symm z ∈ cores j ∩ cores i) :
+      ‖iteratedFDeriv ℝ m ((atlas.nativeCharts c s j : M → Model) ∘
+        ((atlas.nativeCharts c s i).symm : Model → M)) z‖ ≤ B^m := by
+    refine serve j i (c j) (c i) s hs m lo hi z ⟨_,hit,?_⟩
+    have idy := (atlas.nativeCharts c s i).right_inv hz
+    change (s:ℝ)⁻¹ • (atlas.chart i ((atlas.nativeCharts c s i).symm z)-c i) = z at idy
+    have price := congrArg (fun u : Model => (s:ℝ) • u) idy
+    change (s:ℝ) • ((s:ℝ)⁻¹ • _) = _ at price
+    rw [smul_inv_smul₀ s.property.ne'] at price
+    exact (sub_eq_iff_eq_add.mp price).trans (add_comm _ _)
   refine ⟨δ,A,B,dt,ap,bp,?_⟩
   intro c s small o i j ob first other z seen target p x y pi₀ pj₀ center R gap collar one two
     a b g inv back A₁ K₁ J K₂ direct
@@ -156,14 +178,14 @@ theorem buffered_chart_price (atlas : BufferedScalarAtlas L n M) (window : L →
   have max₂ : other ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (atlas.smoothChart j) (c j) s
   have da : ‖A₁‖ ≤ B := by
-    have est := jets i o (c i) (c o) s small 1 le_rfl (by decide) z target ⟨f₀,observed⟩
+    have est := jets i o c s small 1 le_rfl (by decide) z target ⟨f₀,observed⟩
     simpa only [norm_iteratedFDeriv_one,pow_one] using est
   have db : ‖direct‖ ≤ B := by
-    have est := jets j o (c j) (c o) s small 1 le_rfl (by decide) z target ⟨f₁,observed⟩
+    have est := jets j o c s small 1 le_rfl (by decide) z target ⟨f₁,observed⟩
     simpa only [norm_iteratedFDeriv_one,pow_one] using est
   have dk : ‖K₁‖ ≤ B := by
     have op : first.symm x ∈ cores o ∩ cores i := by rw [xinv]; exact ⟨observed,f₀⟩
-    have est := jets o i (c o) (c i) s small 1 le_rfl (by decide) x (first.map_source hp) op
+    have est := jets o i c s small 1 le_rfl (by decide) x (first.map_source hp) op
     simpa only [norm_iteratedFDeriv_one,pow_one] using est
   let Ω := first.target ∩ (first.symm : Model → M) ⁻¹' other.source
   have op : IsOpen Ω := first.isOpen_inter_preimage_symm other.open_source
@@ -184,7 +206,7 @@ theorem buffered_chart_price (atlas : BufferedScalarAtlas L n M) (window : L →
   have cc : center ∈ closedBall x R := mem_closedBall.mpr ((dist_comm _ _).trans_le gap)
   obtain ⟨⟨ct,src⟩,atCenter⟩ := paid center cc
   have dj : ‖J‖ ≤ B := by
-    have est := jets j i (c j) (c i) s small 1 le_rfl (by decide) center ct atCenter
+    have est := jets j i c s small 1 le_rfl (by decide) center ct atCenter
     simpa only [norm_iteratedFDeriv_one,pow_one] using est
   have invCenter : other.symm (g center) = first.symm center := other.left_inv src
   have targetCenter : g center ∈ other.target := other.map_source src
@@ -192,7 +214,7 @@ theorem buffered_chart_price (atlas : BufferedScalarAtlas L n M) (window : L →
     have hit : other.symm (g center) ∈ cores i ∩ cores j := by
       rw [invCenter]
       exact ⟨atCenter.2,atCenter.1⟩
-    have est := jets i j (c i) (c j) s small 1 le_rfl (by decide) (g center) targetCenter hit
+    have est := jets i j c s small 1 le_rfl (by decide) (g center) targetCenter hit
     simpa only [norm_iteratedFDeriv_one,pow_one] using est
   have right : J.comp K₂ = ContinuousLinearMap.id ℝ Model :=
     buffered_chart_inverse first other max₁ max₂ center ct src
@@ -209,7 +231,7 @@ theorem buffered_chart_price (atlas : BufferedScalarAtlas L n M) (window : L →
   have ds := smooth.fderiv_of_isOpen op (m:=∞) (by simp)
   have hess (q : Model) (hq : q ∈ closedBall x R) : ‖fderiv ℝ (fderiv ℝ g) q‖ ≤ B^2 := by
     obtain ⟨live,hit⟩ := paid q hq
-    have bound := jets j i (c j) (c i) s small 2 (by decide) le_rfl q live.1 hit
+    have bound := jets j i c s small 2 (by decide) le_rfl q live.1 hit
     rw [←norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
     exact bound
   have cv : Convex ℝ (closedBall x R) := convex_closedBall _ _
