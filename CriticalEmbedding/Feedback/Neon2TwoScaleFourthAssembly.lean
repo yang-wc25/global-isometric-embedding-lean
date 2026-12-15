@@ -908,20 +908,6 @@ theorem physicalGramCoefficients_append_right
           (appendMixedWeight B C).label φ wave) e z v (some j))) = _
   rw [hmodes, add_assoc]
 
-private lemma slotLabel_append_inl
-    (B C : MixedPhysicalWeight κ n M) (φ : κ → X → ℝ) (wave : κ → ℝ) (b : Fin B.weight.count) :
-    ((appendMixedWeight B C).carriers φ wave).slotLabel (some (finSumFinEquiv (Sum.inl b))) =
-      (B.carriers φ wave).slotLabel (some b) := by
-  change Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inl b))) = B.label b
-  simp only [Equiv.symm_apply_apply, Sum.elim_inl]
-
-private lemma slotLabel_append_inr
-    (B C : MixedPhysicalWeight κ n M) (φ : κ → X → ℝ) (wave : κ → ℝ) (c : Fin C.weight.count) :
-    ((appendMixedWeight B C).carriers φ wave).slotLabel (some (finSumFinEquiv (Sum.inr c))) =
-      (C.carriers φ wave).slotLabel (some c) := by
-  change Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inr c))) = C.label c
-  simp only [Equiv.symm_apply_apply, Sum.elim_inr]
-
 /-- **Full Fourier-table left additivity under `appendMixedWeight`** whenever `C.weight.mean = 0`. -/
 theorem physicalGramCoefficients_append_left
     (A B C : MixedPhysicalWeight κ n M) (hCmean : C.weight.mean = 0)
@@ -929,76 +915,67 @@ theorem physicalGramCoefficients_append_left
     physicalGramCoefficients ((appendMixedWeight B C).carriers φ wave) (A.carriers φ wave) e z u v =
       physicalGramCoefficients (B.carriers φ wave) (A.carriers φ wave) e z u v +
       physicalGramCoefficients (C.carriers φ wave) (A.carriers φ wave) e z u v := by
-  rw [physicalGramCoefficients_eq_slot_sum, physicalGramCoefficients_eq_slot_sum,
-    physicalGramCoefficients_eq_slot_sum]
-  have hsplit (W : MixedPhysicalWeight κ n M) :
-      (∑ i : Option (Fin W.weight.count), ∑ j : Option (Fin A.weight.count),
-        gramSlotTerm ((W.carriers φ wave).slotLabel i) ((A.carriers φ wave).slotLabel j)
-          (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u i)
-          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) =
-      (∑ j : Option (Fin A.weight.count),
-        gramSlotTerm ((W.carriers φ wave).slotLabel none) ((A.carriers φ wave).slotLabel j)
-          (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u none)
-          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) +
-      (∑ i : Fin W.weight.count, ∑ j : Option (Fin A.weight.count),
-        gramSlotTerm ((W.carriers φ wave).slotLabel (some i)) ((A.carriers φ wave).slotLabel j)
-          (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u (some i))
-          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) :=
-    Fintype.sum_option _
-  rw [hsplit (appendMixedWeight B C), hsplit B, hsplit C]
+  have hswap (W : MixedPhysicalWeight κ n M) :
+      physicalGramCoefficients (W.carriers φ wave) (A.carriers φ wave) e z u v =
+        ∑ j : Option (Fin A.weight.count), ∑ i : Option (Fin W.weight.count),
+          gramSlotTerm ((W.carriers φ wave).slotLabel i) ((A.carriers φ wave).slotLabel j)
+            (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u i)
+            (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j) := by
+    rw [physicalGramCoefficients_eq_slot_sum, Finset.sum_comm]
+  rw [hswap (appendMixedWeight B C), hswap B, hswap C, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [Fintype.sum_option]
   have hC0 : realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u none = 0 :=
     realVelocityCoefficients_none_of_mean_zero _ hCmean e z u
-  have hC0sum : (∑ j : Option (Fin A.weight.count),
-      gramSlotTerm ((C.carriers φ wave).slotLabel none) ((A.carriers φ wave).slotLabel j)
-        (realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u none)
-        (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) = 0 := by
-    simp only [hC0, gramSlotTerm_zero_left, Finset.sum_const_zero]
-  rw [hC0sum, zero_add]
+  rw [hC0, gramSlotTerm_zero_left, zero_add]
   have hnone :
-      (∑ j : Option (Fin A.weight.count),
-        gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel none)
+      gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel none)
           ((A.carriers φ wave).slotLabel j)
           (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
             (appendMixedWeight B C).label φ wave) e z u none)
-          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) =
-      ∑ j : Option (Fin A.weight.count),
-        gramSlotTerm ((B.carriers φ wave).slotLabel none) ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j) =
+      gramSlotTerm ((B.carriers φ wave).slotLabel none) ((A.carriers φ wave).slotLabel j)
           (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ wave) e z u none)
           (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j) := by
-    apply Finset.sum_congr rfl; intro j _
     rw [realVelocityCoefficients_append_none B C hCmean]
     rfl
   have hmodes :
-      (∑ i : Fin (appendMixedWeight B C).weight.count,
-        ∑ j : Option (Fin A.weight.count),
-          gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel (some i))
-            ((A.carriers φ wave).slotLabel j)
-            (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
-              (appendMixedWeight B C).label φ wave) e z u (some i))
-            (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) =
+      (∑ i : Fin (B.weight.count + C.weight.count),
+        gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel (some i))
+          ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
+            (appendMixedWeight B C).label φ wave) e z u (some i))
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) =
       (∑ b : Fin B.weight.count,
-        ∑ j : Option (Fin A.weight.count),
-          gramSlotTerm ((B.carriers φ wave).slotLabel (some b)) ((A.carriers φ wave).slotLabel j)
-            (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ wave) e z u (some b))
-            (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) +
+        gramSlotTerm ((B.carriers φ wave).slotLabel (some b)) ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ wave) e z u (some b))
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) +
       (∑ c : Fin C.weight.count,
-        ∑ j : Option (Fin A.weight.count),
-          gramSlotTerm ((C.carriers φ wave).slotLabel (some c)) ((A.carriers φ wave).slotLabel j)
-            (realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u (some c))
-            (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) := by
-    let eFin : Fin B.weight.count ⊕ Fin C.weight.count ≃ Fin (appendMixedWeight B C).weight.count :=
-      finSumFinEquiv
-    rw [← eFin.sum_comp, Fintype.sum_sum_type]
+        gramSlotTerm ((C.carriers φ wave).slotLabel (some c)) ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u (some c))
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) := by
+    rw [← finSumFinEquiv.sum_comp]
+    simp only [Fintype.sum_sum_type]
     refine congrArg₂ (· + ·) ?_ ?_
     · apply Finset.sum_congr rfl; intro b _
-      apply Finset.sum_congr rfl; intro j _
-      dsimp only [eFin]
-      rw [realVelocityCoefficients_append_inl, slotLabel_append_inl]
+      rw [realVelocityCoefficients_append_inl]
+      change gramSlotTerm (Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inl b)))) _ _ _ = _
+      simp only [Equiv.symm_apply_apply, Sum.elim_inl]
+      rfl
     · apply Finset.sum_congr rfl; intro c _
-      apply Finset.sum_congr rfl; intro j _
-      dsimp only [eFin]
-      rw [realVelocityCoefficients_append_inr, slotLabel_append_inr]
-  rw [hnone, hmodes, add_assoc]
+      rw [realVelocityCoefficients_append_inr]
+      change gramSlotTerm (Sum.elim B.label C.label (finSumFinEquiv.symm (finSumFinEquiv (Sum.inr c)))) _ _ _ = _
+      simp only [Equiv.symm_apply_apply, Sum.elim_inr]
+      rfl
+  rw [hnone]
+  change _ + (∑ i : Fin (B.weight.count + C.weight.count),
+      gramSlotTerm (((appendMixedWeight B C).carriers φ wave).slotLabel (some i))
+        ((A.carriers φ wave).slotLabel j)
+        (realVelocityCoefficients (WeightCarrierTable.integer (appendMixedWeight B C).weight
+          (appendMixedWeight B C).label φ wave) e z u (some i))
+        (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) = _
+  rw [hmodes, add_assoc]
 
 /-- Quadratic scaling of the DC self-Gram `formalTrigMean (physicalGramCoefficients P P)` under `scaleMixedWeight P c`. -/
 theorem formalTrigMean_scale_self
@@ -1734,9 +1711,15 @@ theorem meanObservationPrice_mono {f : X → Y} {z : X} {m₁ m₂ : ℕ} {δ : 
     refine ih.trans ?_
     change (∑ j : Fin (m₁ + d + 3), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) ≤
       ∑ j : Fin ((m₁ + d + 3) + 1), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖
-    rw [Fin.sum_univ_castSucc]
+    have hrhs :
+        (∑ j : Fin ((m₁ + d + 3) + 1), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) =
+          (∑ j : Fin (m₁ + d + 3), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) +
+            δ ^ (m₁ + d + 3) * ‖iteratedFDeriv ℝ (m₁ + d + 3) (fderiv ℝ f) z‖ :=
+      Fin.sum_univ_castSucc (fun j : Fin ((m₁ + d + 3) + 1) ↦
+        δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖)
+    rw [hrhs]
     exact le_add_of_nonneg_right (mul_nonneg (pow_nonneg hδ _)
-      (norm_nonneg (iteratedFDeriv ℝ (Fin.last (m₁ + d + 3)).val (fderiv ℝ f) z)))
+      (norm_nonneg (iteratedFDeriv ℝ (m₁ + d + 3) (fderiv ℝ f) z)))
 
 theorem meanObservationPrice_scale_le (P : QuarticMeanField n M)
     (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
