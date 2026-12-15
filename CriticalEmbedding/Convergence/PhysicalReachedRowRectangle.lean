@@ -82,8 +82,8 @@ theorem first_step_rectangle (n K J : ℕ) :
   have hp : 0 ≤ p := apply_nonneg _ _
   have total : ‖L i‖ + ‖R i‖ ≤ C :=
     Finset.single_le_sum (fun j _ ↦ nn j) (Finset.mem_univ i)
-  have left : ‖L i‖ ≤ C := (le_add_of_nonneg_right (norm_nonneg _)).trans total
-  have right : ‖R i‖ ≤ C := (le_add_of_nonneg_left (norm_nonneg _)).trans total
+  have left : ‖L i‖ ≤ C := (le_add_of_nonneg_right (norm_nonneg (R i))).trans total
+  have right : ‖R i‖ ≤ C := (le_add_of_nonneg_left (norm_nonneg (L i))).trans total
   have price : 0 ≤ (2:ℝ)^J*C*2^(K+1)*p := by positivity
   apply Seminorm.finset_sup_apply_le price
   rintro ⟨k,l⟩ member
