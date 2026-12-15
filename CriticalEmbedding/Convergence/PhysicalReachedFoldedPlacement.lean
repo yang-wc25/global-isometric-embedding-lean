@@ -294,6 +294,32 @@ private theorem folded_normal_trig_jet (im : Bool) (N : ℕ) (Ω Z : Set X)
     (fun l hl ↦ phase l hl x hx) (fun l hl ↦ paid.budget.2.2 l hl x hx)).trans
     (mul_le_mul_of_nonneg_right (le_max_right _ C) paid.budget.2.1)
 
+private theorem folded_trig_read (ψ : X → ℝ) (w : ℝ) (slow : Bool → X → Y) (y : X)
+    (z : ℂ) (angle : z = Complex.exp (((ψ y / w : ℝ) : ℂ)*Complex.I)) :
+    let trig := fun (s im : Bool) ↦ GlobalEmbedding.Continuation.actualTrigModulation s ψ w (slow im)
+    WithLp.toLp 2 (fun k : Fin (criticalDim n) ↦
+      (z*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).re) =
+        (trig false false-trig true true) y ∧
+    WithLp.toLp 2 (fun k : Fin (criticalDim n) ↦
+      (z*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).im) =
+        (trig true false+trig false true) y := by
+  intro trig
+  constructor
+  · ext k
+    change (z*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).re = _
+    rw [Complex.mul_re,angle,Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+    simp [trig,GlobalEmbedding.Continuation.actualTrigModulation] <;> ring
+  · ext k
+    change (z*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).im = _
+    rw [Complex.mul_im,angle,Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+    simp [trig,GlobalEmbedding.Continuation.actualTrigModulation] <;> ring
+
+private theorem folded_two_reads (z : ℂ) (r i p q₀ : ℝ) :
+    ((z.re*r-z.im*i-(z.re*p-z.im*q₀) : ℝ) : ℂ) +
+      Complex.I * ((z.im*r+z.re*i-(z.im*p+z.re*q₀) : ℝ) : ℂ) =
+        z*((r:ℂ)+Complex.I*(i:ℂ)-((p:ℂ)+Complex.I*(q₀:ℂ))) := by
+  apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im] <;> ring
+
 /-- Price the true material integer mode, including the transport and
 metric derivative, using phase control only on its live support. -/
 theorem _root_.CriticalEmbedding.Endpoint.place_folded_normal_mode
@@ -360,16 +386,10 @@ theorem _root_.CriticalEmbedding.Endpoint.place_folded_normal_mode
     folded_normal_trig_jet s (m+1) «D».domain live op liveIn w b wb b1 ψ (slow im) ψreg phasePrice (localPaid im)
   have realPart (y : X) : ν false y = (trig false false-trig true true) y := by
     refine Eq.trans (folded_position_modulation met (B y) («D».frame y) («D».strength y) («D».forcing.1 y) («D».forcing.2 y) (a y)).1 ?_
-    ext k
-    change (a y*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).re = _
-    simp [trig,GlobalEmbedding.Continuation.actualTrigModulation,angle,Complex.exp_ofReal_mul_I_re,
-      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im] <;> ring
+    exact (folded_trig_read ψ w slow y (a y) (angle y)).1
   have imagPart (y : X) : ν true y = (trig true false+trig false true) y := by
     refine Eq.trans (folded_position_modulation met (B y) («D».frame y) («D».strength y) («D».forcing.1 y) («D».forcing.2 y) (a y)).2 ?_
-    ext k
-    change (a y*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).im = _
-    simp [trig,GlobalEmbedding.Continuation.actualTrigModulation,angle,Complex.exp_ofReal_mul_I_re,
-      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im,add_comm] <;> ring
+    exact (folded_trig_read ψ w slow y (a y) (angle y)).2
   have jetsLive (im : Bool) : ForcingJet (m+1) w «D».domain live (ν im) value := by
     have cost : max 0 C*(slowFee*max 0 «D».seed) + max 0 C*(slowFee*max 0 «D».seed) = value := by
       dsimp only [value,fee]; ring
@@ -413,7 +433,8 @@ theorem _root_.CriticalEmbedding.Endpoint.place_folded_normal_mode
   change strain output.realField = rhs false y t-rhs false y (P y t) at rread
   change strain output.imagField = rhs true y t-rhs true y (P y t) at iread
   rw [rread,iread]
-  apply Complex.ext <;> simp [rhs,principal,t,Complex.mul_re,Complex.mul_im] <;> ring
+  exact folded_two_reads (a y) («D».forcing.1 y t) («D».forcing.2 y t)
+    («D».forcing.1 y (P y t)) («D».forcing.2 y (P y t))
 
 #print axioms CriticalEmbedding.Endpoint.place_folded_normal_mode
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
