@@ -19,7 +19,8 @@ local notation "UnitWidth" => (⟨1,one_pos⟩ : {s : ℝ // 0 < s})
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 180000
+set_option synthInstance.maxHeartbeats 420000
+set_option synthInstance.maxSize 1200
 set_option Elab.async false
 
 theorem selected_decay_bound (p : ℕ) {a : ℝ} (pos : 0 < a) (B : ℝ) (y : X) :
@@ -61,6 +62,14 @@ private abbrev PackedGaussian (n : ℕ) :=
   (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)) ×
   CriticalEmbedding.E (criticalDim n) × CriticalEmbedding.E (criticalDim n)
 
+-- Keep the product argument abstract: unfolding the two full spaces of
+-- iterated continuous operators in typeclass search is unnecessary.
+private theorem packed_dimensions (U V W : Type)
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] :
+    FiniteDimensional ℝ (ℝ × U × V × V × W × W) := by infer_instance
+
 private def packedGaussian (p : PackedGaussian n) : PolynomialMark (Fin 1) n (criticalDim n) :=
   ⟨p.1,1,p.2.1,p.2.2.1,p.2.2.2.1,fun _ ↦ p.2.2.2.2.1,fun _ ↦ p.2.2.2.2.2⟩
 
@@ -90,6 +99,7 @@ theorem bounded_singleton_profiles
   letI : ProperSpace (StrongDual ℝ X) := FiniteDimensional.proper ℝ _
   letI : ProperSpace (X →L[ℝ] StrongDual ℝ X) :=
     FiniteDimensional.proper ℝ (X →L[ℝ] StrongDual ℝ X)
+  haveI := packed_dimensions (StrongDual ℝ X) (X →L[ℝ] StrongDual ℝ X) Y
   let P := packedGaussian (n:=n)
   let S := {x : PackedGaussian n | ∀ u : X, damp*‖u‖^2 ≤ (P x).damping u u}
   have closed : IsClosed S := by
