@@ -132,7 +132,7 @@ theorem RegisteredPulseAt.failed_chart
       state.amplitude ≤ finiteExitCap atlas blocks budget guard hg stage →
       ‖state.low atlas c s‖ ≤ guard →
       PhysicalCorrectionOrderAt atlas c s blocks.block g F μ low α guard stage order state →
-      RegisteredAffineBallAt (qFrame:=criticalDim n-n) tensor atlas rooms observer 1 (tol/2+A) (tol/2+A) K b η
+      RegisteredAffineBallAt («qFrame»:=criticalDim n-n) tensor atlas rooms observer 1 (tol/2+A) (tol/2+A) K b η
         blocks.block c s small g F μ stage state →
       RegisteredPulseAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
            (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
@@ -212,7 +212,7 @@ theorem RegisteredPulseAt.failed_chart
       WeightedJetBound (observer stage) ⟨t,ht⟩ V (fderiv ℝ N.row) (tol/2+A+η) ∧
       WeightedJetBound (observer stage) ⟨t,ht⟩ V N.frame (1+η) := by
   obtain ⟨K,hK,cap,hCap,smallCap,pay⟩ := registered_stationary_chart_from_installed_jet
-    (qFrame:=criticalDim n-n) tensor atlas rooms metric positive A tol htol g
+    («qFrame»:=criticalDim n-n) tensor atlas rooms metric positive A tol htol g
   refine ⟨K,hK,cap,hCap,smallCap,?_⟩
   intro observer b η Reg Lab _ blocks c s small F stage order state low α guard hg within
     budget paid₀ paidPos seven mark cb db shapeOrder early fixed μ hμ one installed stamp enough
