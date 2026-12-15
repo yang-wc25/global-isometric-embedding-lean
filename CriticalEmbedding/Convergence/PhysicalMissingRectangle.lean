@@ -190,8 +190,8 @@ theorem cutoff_schwartz_pair (N p : ℕ) {χ : X → ℝ} {μ : ℝ}
     field_simp
   change u*m^2 ≤ ((2:ℝ)^(N+1)*μ*H)^2
   rw [←e,mul_pow]
-  exact mul_le_mul_of_nonneg_right (by rw [pow_two]; exact le_mul_of_one_le_left pos.le h)
-    (sq_nonneg _)
+  have upper : u ≤ u^2 := by rw [pow_two]; exact le_mul_of_one_le_left pos.le h
+  exact mul_le_mul_of_nonneg_right upper (sq_nonneg (m:ℝ))
 #print axioms cutoff_schwartz_pair
 
 /-- Estimate the true complex Schwartz reading on a complete finite
@@ -250,7 +250,7 @@ theorem projected_rectangle {S : Type*}
     have h₀ := mul_le_mul_of_nonneg_left hi₀ (show 0 ≤ 2*a*(d:ℝ)^2 by positivity)
     exact le_trans (le_of_eq (by ring)) ((add_le_add h₁ h₀).trans_eq (by ring))
   · have germ : g =ᶠ[𝓝 y] (0 : X → ℂ) := by
-      have cont : Continuous (fun u : X ↦ c+(d:ℝ) • u) := continuous_const.add (continuous_const.smul continuous_id)
+      have cont : Continuous (fun u : X ↦ c+(d:ℝ) • u) := by fun_prop
       have v : ∀ᶠ z in 𝓝 y, c+(d:ℝ) • z ∉ tsupport mask :=
         (cont.continuousAt (x:=y)).eventually ((isClosed_tsupport mask).isOpen_compl.eventually_mem hit)
       filter_upwards [v] with z hz
@@ -266,6 +266,20 @@ theorem projected_rectangle {S : Type*}
     rw [one_pow,one_mul] at zero
     exact (mul_nonpos_of_nonneg_of_nonpos (by positivity) zero).trans (by positivity)
 #print axioms projected_rectangle
+
+private theorem contracted_variation {S W : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {N : ℕ} {d : Pos} {Ω Z : Set X}
+    {P : X → S →L[ℝ] S} {A : ℝ} (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    (embed : W →L[ℝ] S) (bound : ‖embed‖ ≤ 1) (delta : ForcingJet N d Ω Z P A) :
+    ForcingJet N d Ω Z (fun z ↦ (P z).comp embed) A := by
+  let L₁ : (S →L[ℝ] S) →L[ℝ] W →L[ℝ] S := (ContinuousLinearMap.compL ℝ W S S).flip embed
+  letI : Norm ((S →L[ℝ] S) →L[ℝ] W →L[ℝ] S) :=
+    ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := S →L[ℝ] S) (F := W →L[ℝ] S)
+  have short : ‖L₁‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro U
+    exact (U.opNorm_comp_le embed).trans (by rw [one_mul]; exact mul_le_of_le_one_right (norm_nonneg _) bound)
+  exact (ForcingJet.linear op sub L₁ delta).increase (mul_le_of_le_one_left delta.budget.2.1 short)
 
 /-- Weighted price on the entire frozen kernel (without a missing-row
 assumption), suitable for each real output of quartic_full_kernel_source.
@@ -305,14 +319,9 @@ theorem kernel_rectangle {S : Type*}
     obtain ⟨feePoint,cap,fr⟩ := localPay y hit
     have bound : ‖embed‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
       (fun s ↦ by rw [one_mul]; exact le_rfl)
-    let R₀ : (S →L[ℝ] S) →L[ℝ] R →L[ℝ] S := (ContinuousLinearMap.compL ℝ R S S).flip embed
-    have short : ‖R₀‖ ≤ 1 := by
-      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-      intro U
-      exact (U.opNorm_comp_le embed).trans (by rw [one_mul]; exact mul_le_of_le_one_right (norm_nonneg _) bound)
     have delta := shift_at_point (y:=y) op inside cvx center width inK smooth jet
-    have variation := (ForcingJet.linear op sub R₀ delta).increase (mul_le_of_le_one_left delta.budget.2.1 short)
-    have add := ForcingJet.add op sub ((ForcingJet.const embed).increase bound) variation
+    have variation := contracted_variation op sub embed bound delta
+    have add := ForcingJet.add op sub ((ForcingJet.const (U:=Ω) (Z:={x}) (ell:=d) (N:=N) embed).increase bound) variation
     have sections : ForcingJet N d Ω {x} (fun z ↦ (P z).comp embed) ((1+A)*(1+‖y‖)) := by
       refine (ForcingJet.congr (g:=fun z ↦ (P z).comp embed) op sub add ?_).increase ?_
       · intro z _
@@ -341,7 +350,7 @@ theorem kernel_rectangle {S : Type*}
       (show 0 ≤ (2:ℝ)^N * B * (1+A) /2 by positivity)
     convert h₁ using 1 <;> ring
   · have germ : g =ᶠ[𝓝 y] (0 : X → StrongDual ℝ R) := by
-      have cont : Continuous (fun u : X ↦ c+(d:ℝ) • u) := continuous_const.add (continuous_const.smul continuous_id)
+      have cont : Continuous (fun u : X ↦ c+(d:ℝ) • u) := by fun_prop
       have v : ∀ᶠ z in 𝓝 y, c+(d:ℝ) • z ∉ tsupport mask :=
         (cont.continuousAt (x:=y)).eventually ((isClosed_tsupport mask).isOpen_compl.eventually_mem hit)
       filter_upwards [v] with z hz
@@ -622,7 +631,7 @@ theorem ordinary_axis_remainder {S F : Type*} {q : ℕ}
       dsimp only [unit,cap,rate,fee,L₀,raw] <;> ring
   · have gone : ∀ᶠ z in 𝓝 y, mask (center+(d:ℝ) • z) = 0 := by
       have cont : Continuous (fun u : X ↦ center+(d:ℝ) • u) :=
-        continuous_const.add (continuous_const.smul continuous_id)
+        by fun_prop
       have v : ∀ᶠ z in 𝓝 y, center+(d:ℝ) • z ∉ tsupport mask :=
         (cont.continuousAt (x:=y)).eventually ((isClosed_tsupport mask).isOpen_compl.eventually_mem hit)
       filter_upwards [v] with z hz
