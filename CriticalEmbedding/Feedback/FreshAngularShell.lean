@@ -16,24 +16,6 @@ open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Endpoint.GaussianPrim
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 3200000
 
-section Joint
-variable {K Y : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
-  [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-
-/-- Repeated jet extraction does not introduce factorials. -/
-theorem fresh_norm_mixed_jet (f : K → Y) (z : K) (m j : ℕ) :
-    ‖iteratedFDeriv ℝ j (iteratedFDeriv ℝ m f) z‖ =
-      ‖iteratedFDeriv ℝ (j+m) f z‖ := by
-  induction m generalizing j with
-  | zero =>
-    rw [iteratedFDeriv_zero_eq_comp,LinearIsometryEquiv.norm_iteratedFDeriv_comp_left,Nat.add_zero]
-  | succ m ih =>
-    rw [iteratedFDeriv_succ_eq_comp_left, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left,
-      norm_iteratedFDeriv_fderiv, ih]
-    rw [show j+1+m = j+m.succ by omega]
-
-end Joint
-
 section Slice
 variable {K X V Y : Type*}
   [NormedAddCommGroup K] [NormedSpace ℝ K]
@@ -87,9 +69,12 @@ theorem fresh_receiver_axis (E : K → ℝ) (B : X →L[ℝ] K) (A : V →L[ℝ]
   refine ⟨C.contDiff.contDiffAt.comp u sf, ?_⟩
   have d := fresh_slice_jet «D» A p u sm j
   unfold «D» at d
-  rw [fresh_norm_mixed_jet] at d
+  rw [material_jet_tower_norm] at d
+  have price : ‖iteratedFDeriv ℝ j (fun v => iteratedFDeriv ℝ m E (p+A v)) u‖ ≤
+      ‖iteratedFDeriv ℝ (j+m) E (p+A u)‖ * ‖A‖^j := by
+    simpa only [Nat.add_comm] using d
   exact (C.norm_iteratedFDeriv_comp_left (x:=u) (n:=j) sf (by simp)).trans
-    (mul_le_mul bc d (norm_nonneg _) (by positivity))
+    (mul_le_mul bc price (norm_nonneg _) (by positivity))
 end Slice
 
 section Angular
