@@ -49,18 +49,18 @@ private theorem fresh_pair_slot {A : ℝ} {F G : U → ℂ} (op : IsOpen O) (ht 
     (JetBudget.smul op sub (fresh_center_complex_slot op ht _ lr f) (fresh_center_complex_slot op ht _ lr g))
     (JetBudget.smul op sub (fresh_center_complex_slot op ht _ li f) (fresh_center_complex_slot op ht _ li g))
 
-private theorem fresh_pair_total {ι : Type*} [Fintype ι] {A B : ℝ}
-    (F G : ι → U → ℂ) (weight : U → ℝ) (op : IsOpen O) (ht : t ∈ O)
+private theorem fresh_pair_total {ι₀ : Type*} [Fintype ι₀] {A B : ℝ}
+    (F G : ι₀ → U → ℂ) (weight : U → ℝ) (op : IsOpen O) (ht : t ∈ O)
     (f : ∀ a, JetBudget m w₁ O {t} (F a) A) (g : ∀ a, JetBudget m w₁ O {t} (G a) A)
     (rate : JetBudget m w₁ O {t} weight B) :
     JetBudget m w₁ O {t} (fun x => weight x*((1/2:ℝ)*∑ a,
       ((F a x).re*(G a x).re + (F a x).im*(G a x).im)))
-      (2^m * B * (Fintype.card ι * (2^m * A * A))) := by
+      (2^m * B * (Fintype.card ι₀ * (2^m * A * A))) := by
   classical
   have sub : ({t} : Set U) ⊆ O := singleton_subset_iff.mpr ht
   let pair := fun a x => (F a x).re*(G a x).re + (F a x).im*(G a x).im
   let cost := (2:ℝ)^m*A*A
-  have sum (s : Finset ι) : JetBudget m w₁ O {t}
+  have sum (s : Finset ι₀) : JetBudget m w₁ O {t}
       (fun x => ∑ a ∈ s, pair a x) ((s.card:ℝ)*(cost+cost)) := by
     induction s using Finset.induction_on with
     | empty =>
@@ -76,7 +76,7 @@ private theorem fresh_pair_total {ι : Type*} [Fintype ι] {A B : ℝ}
       exact JetBudget.add op sub (fresh_pair_slot op ht (f a) (g a)) ih
   have half := JetBudget.const_smul op sub (1/2:ℝ) (sum Finset.univ)
   rw [Finset.card_univ,abs_of_pos (by norm_num : (0:ℝ)<1/2),
-    show (1/2:ℝ) * ((Fintype.card ι:ℝ)*(cost+cost)) = (Fintype.card ι:ℝ)*cost by ring] at half
+    show (1/2:ℝ) * ((Fintype.card ι₀:ℝ)*(cost+cost)) = (Fintype.card ι₀:ℝ)*cost by ring] at half
   exact JetBudget.smul op sub rate half
 end Projection
 
@@ -112,7 +112,7 @@ private theorem fresh_clock {L : U →L[ℝ] ℝ} (hL : ‖L‖ ≤ 1) (ht : ‖
   · rw [norm_iteratedFDeriv_zero]; exact ht
   rcases j with _|j
   · rw [norm_iteratedFDeriv_one,L.fderiv]; exact hL
-  · rw [←norm_iteratedFDeriv_fderiv,show fderiv ℝ (L:U → ℝ) = fun _=>L from funext L.fderiv,
+  · rw [←norm_iteratedFDeriv_fderiv,show fderiv ℝ (L:U → ℝ) = fun _=>L from funext (fun _ => L.fderiv),
       iteratedFDeriv_succ_const]
     simp
 
