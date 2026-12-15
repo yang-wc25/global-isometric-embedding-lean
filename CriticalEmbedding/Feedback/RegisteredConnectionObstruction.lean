@@ -89,8 +89,8 @@ def ConnectionSplitRows (A₀ : BufferedScalarAtlas L n M) (N : ℕ)
   let T := early+1+max fixed 1
   1 ≤ T ∧ T * μ * T ≤ 1 ∧
   ∀ (c : L → X) (i : L) y, y ∈ A₀.observationSet c s i →
-    ∀ k ≤ N, let normJet := ‖μ⁻¹ • iteratedFDeriv ℝ (k+2)
-      (nativePosition (F ∘ ((A₀.chart i).symm : X → M)) (c i) s) y‖
+    ∀ k ≤ N,
+    let normJet := ‖μ⁻¹ • iteratedFDeriv ℝ (k+2) (nativePosition (F ∘ ((A₀.chart i).symm : X → M)) (c i) s) y‖
     normJet ≤ T ∧ (1 ≤ k → normJet ≤ early+2) ∧
       ‖iteratedFDeriv ℝ (k+2) (nativePosition (F ∘ ((A₀.chart i).symm : X → M)) (c i) s) y‖ ≤ 1/2
 
