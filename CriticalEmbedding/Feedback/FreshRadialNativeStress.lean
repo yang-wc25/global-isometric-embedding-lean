@@ -27,8 +27,8 @@ variable {k : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] 
 local notation "Qn" => CriticalEmbedding.E k
 local notation "Col" => Fin n → MvPolynomial (Fin n) ℂ
 open Metric
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-variable (N : NormalMeanChart S k F e σ) {o : X}
+variable {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
+variable (N : NormalMeanChart S k F e σ) {o : CriticalEmbedding.E n}
 variable (c : KernelAtlasChart N.row (N.row o).ker o)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
