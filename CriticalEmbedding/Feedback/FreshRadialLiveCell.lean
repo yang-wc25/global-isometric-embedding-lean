@@ -111,7 +111,12 @@ theorem freshRadial_live_read (b : Module.Basis (Fin n) ℝ (N.row o).ker) (p : 
   intro T q
   have live : p∈T.domain := ⟨⟨hz,hc⟩,hp⟩
   refine ⟨live,rfl,rfl,rfl,rfl,?_⟩
-  rw [FreshRoom.rawColumns_read N c b T subc p live,eq,em]
+  have read : T.projected b p =
+      FreshRoom.rawColumns N.stress (N.metric (T.center p)) (N.row (T.center p))
+        (fderiv ℝ N.row (T.center p)) (T.frequency p) (T.rightMark p) (T.leftMark p) (T.hessian p) :=
+    (nativeGraph_projected_pair N c b subc (T.center p) (T.center_inside live)
+      (T.frequency p) (T.rightMark p) (T.leftMark p) (T.hessian p) (T.sample p live)).1
+  rw [read,eq,em]
   rfl
 
 end LiveCell
