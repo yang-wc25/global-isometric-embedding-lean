@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Actions Lean 4.35.0 Native Build Worker for queue #592 and final acceptance #217.
+"""GitHub Actions Lean 4.35.0 Native Build Worker for queue #778 and final acceptance #217.
 
 Produces the exact same receipt schema (`colab.lean.build.receipt.v3`),
 `colab-builds` branch commits (`runs/<run_id>/receipt.json` & `build.log`),
@@ -28,7 +28,7 @@ from lean_targets import lake_target, lean_name
 
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "yang-wc25/global-isometric-embedding-lean")
 BUILD_BRANCH = "colab-builds"
-ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "592"))
+ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "778"))
 ACCEPTANCE_ISSUE = 217
 
 TOP_LEVEL_GUARDED_TARGETS = {
