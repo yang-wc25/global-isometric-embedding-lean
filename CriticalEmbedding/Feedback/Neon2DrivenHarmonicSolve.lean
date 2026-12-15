@@ -3411,3 +3411,248 @@ theorem history_cubic_higher_window
 
 end CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
 end
+
+
+noncomputable section
+open Set Function Metric Filter Manifold IsManifold Bundle
+open scoped BigOperators ContDiff Topology NNReal Classical
+namespace CriticalEmbedding.Convergence.RegisteredGridSpectrum
+open Endpoint Installation Correction.Phase1 Smoothing
+open GlobalEmbedding.Paper GlobalEmbedding.Offline CriticalEmbedding.Correction.IntegerCarriers
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 850000
+set_option synthInstance.maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+variable {idx M : Type*} {n : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S] [Fintype idx] [DecidableEq idx]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [T2Space M] [CompactSpace M]
+local notation "X" => E n
+local notation "Pos" => {r : ℝ // 0 < r}
+local notation "Key" => ℕ ⊕ ℕ
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
+local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+
+private theorem signed_self_price_generic {I : Type*} [Fintype I] [DecidableEq I]
+    (N : ℕ) (k : I → Key →₀ ℤ) (a : I → ℝ) (b : I) (key : Key)
+    (unit : k b = Finsupp.single key 1)
+    (off : ∀ t, t ≠ b → k t key = 0) :
+    let m := Finsupp.single key (2 : ℤ)
+    forcingResonancePrice N k a a m = (2:ℝ)^N*a b*a b ∧
+    forcingResonancePrice N k a a (-m) = 0 := by
+  intro m
+  have yes : k b key = 1 := by rw [unit,Finsupp.single_eq_same]
+  have twice : k b + k b = m := by
+    rw [unit,← Finsupp.single_add] <;> norm_num [m]
+  have mm : m key = 2 := Finsupp.single_eq_same _ _
+  have bounds (x : I) : 0 ≤ k x key ∧ k x key ≤ 1 := by
+    by_cases h : x = b
+    · rw [h,yes];omega
+    · rw [off x h];omega
+  have diff (x y : I) : k x - k y ≠ m ∧ k x - k y ≠ -m := by
+    have bx := bounds x
+    have by₀ := bounds y
+    constructor <;> intro h <;> have test := DFunLike.congr_fun h key <;>
+      simp only [Finsupp.sub_apply,Finsupp.neg_apply,mm] at test <;> omega
+  have add (x y : I) : k x + k y = m ↔ x=b ∧ y=b := by
+    constructor
+    · intro h
+      have test := DFunLike.congr_fun h key
+      rw [Finsupp.add_apply,mm] at test
+      have bx := bounds x
+      have by₀ := bounds y
+      constructor
+      · by_contra nx
+        rw [off x nx] at test
+        omega
+      · by_contra ny
+        rw [off y ny] at test
+        omega
+    · rintro ⟨rfl,rfl⟩
+      exact twice
+  have neg (x y : I) : k x + k y ≠ -m := by
+    intro h
+    have test := DFunLike.congr_fun h key
+    rw [Finsupp.add_apply,Finsupp.neg_apply,mm] at test
+    have bx := bounds x
+    have by₀ := bounds y
+    omega
+  unfold forcingResonancePrice
+  constructor
+  · rw [Finset.sum_eq_single b]
+    · simp [add,fun x y => (diff x y).1]
+    · intro x _ ne
+      exact Finset.sum_eq_zero fun y _ => by simp [add,ne,(diff x y).1]
+    · simp
+  · exact Finset.sum_eq_zero fun x _ => Finset.sum_eq_zero fun y _ =>
+      by simp [(diff x y).2,neg x y]
+
+/-- Only the selected diagonal term survives. In particular the price of the
+other slots, including the true mean, never enters the doublet estimate. -/
+theorem signed_self_price (U : Weight) (labels : ∀ a,
+      U.label a = Finsupp.single (Sum.inl a.val) (1:ℤ))
+    (phase : Key → X → ℝ) (wave : Key → ℝ)
+    (N : ℕ) (a : Option (Fin U.weight.count) → ℝ) (b : Fin U.weight.count) :
+    let car := U.carriers phase wave
+    let m := Finsupp.single (Sum.inl b.val : Key) (2:ℤ)
+    integerGramSourcePrice car car N a a m = (2:ℝ)^N*a (some b)*a (some b) ∧
+    integerGramSourcePrice car car N a a (-m) = 0 := by
+  intro car m
+  have eq (l : Key →₀ ℤ) : integerGramSourcePrice car car N a a l =
+      forcingResonancePrice N car.slotLabel a a l := by
+    simp only [integerGramSourcePrice,forcingResonancePrice,Fintype.sum_sum_type,jointVelocityLabels,
+      Sum.elim_inl,Sum.elim_inr,mul_zero,zero_mul,ite_self,add_zero,zero_add,Finset.sum_const_zero]
+  simp only [eq]
+  refine signed_self_price_generic N car.slotLabel a (some b) (Sum.inl b.val) (labels b) ?_
+  intro t ne
+  cases t with
+  | none => rfl
+  | some u =>
+    have split : b.val ≠ u.val := fun h => ne (congrArg some (Fin.ext h.symm))
+    change U.label u (Sum.inl b.val) = 0
+    simp [labels u,Finsupp.single_apply,split,Ne.symm split]
+
+private local instance ssDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ssDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance ssChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ssChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
+
+def signedSelfCost (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (P : ℝ≥0) : ℝ :=
+  (2:ℝ)^N*(P:ℝ)*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*2^N))
+
+theorem signedSelfCost_nonneg (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (P : ℝ≥0) :
+    0 ≤ signedSelfCost j N P := by
+  have tran : 0 ≤ forcingTransitionPrice 1 N := by
+    unfold forcingTransitionPrice packetTransportPrice
+    positivity
+  exact mul_nonneg (by positivity) (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _)
+    (mul_nonneg tran (by positivity)))
+
+private theorem signed_self_germ
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (U : Weight)
+    (labels : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) (1:ℤ))
+    (o : idx) (a : Fin U.weight.count) (d : Pos) (one : (d:ℝ) ≤ 1)
+    (Ω : Set X) (op : IsOpen Ω) (mask : X → ℝ) (N : ℕ) (P : ℝ≥0)
+    (cut : ForcingJet N d Ω Ω mask (P:ℝ))
+    (v : Pos) (rate : ForcingSeedRate) (τ : ℝ)
+    (x : X) (hx : x∈Ω) (velocity : L.observedVelocityWindow U o N v rate τ 0 x)
+    (C : ℝ) :
+    let e := L.chart o
+    let car := U.carriers (L.phase o) (L.wavelength o)
+    let tab := WeightCarrierTable.integer U.weight U.label (L.phase o) (L.wavelength o)
+    let m := Finsupp.single (Sum.inl a.val : Key) (2:ℤ)
+    let rows := fun l => quarticFoldedSourceRows j car car car e e l 0 mask
+    ForcingJet N d Ω {x} (fun y => (fullIntegerVelocityOperators tab e y (some a)).1) C →
+    ForcingJet N d Ω {x} (fun y => (fullIntegerVelocityOperators tab e y (some a)).2) C →
+    ∃ O : Set X, IsOpen O ∧ x∈O ∧ ∀ l, l = m ∨ l = -m →
+      IntegerReturnInput O {x} univ d N (signedSelfCost j N P*C^2) (rows l) := by
+  intro e car tab m rows re im
+  obtain ⟨A,old,oa,ha,ta,table,_⟩ := velocity
+  let O := Ω ∩ A
+  have oo : IsOpen O := op.inter oa
+  have hit : x∈O := ⟨hx,ha⟩
+  have sing : ({x}:Set X) ⊆ O := Set.singleton_subset_iff.2 hit
+  have inΩ : O ⊆ Ω := fun _ h => h.1
+  have inA : O ⊆ A := fun _ h => h.2
+  let fees := fun b => if b = some a then C else (max 1 ((d:ℝ)/(v:ℝ)))^N*old b
+  have all : FullVelocityJetTable tab e N d O {x} fees := by
+    intro b
+    dsimp only [fees]
+    split_ifs with h
+    · subst b
+      exact ⟨re.restrict_domain inΩ,im.restrict_domain inΩ⟩
+    · exact ⟨(table b).1.change_width le_rfl inA Subset.rfl,
+        (table b).2.change_width le_rfl inA Subset.rfl⟩
+  have own : fees (some a) = C := if_pos rfl
+  have mask₀ : ForcingJet N d O {x} mask (P:ℝ) :=
+    ⟨cut.smooth.mono inΩ,cut.budget.1.mono inΩ,cut.budget.2.1,
+     fun k hk y hy => cut.budget.2.2 k hk y (inΩ (sing hy))⟩
+  let R := (e : M → X) ∘ (e.symm : X → M)
+  have self := sameChart_seed_transition e O (inA.trans ta)
+  have move : R '' ({x}:Set X) = {x} := by
+    rw [Set.image_singleton]; exact congrArg (fun z : X => ({z}:Set X)) (self.2.2 x hit).1
+  have moved : FullVelocityJetTable tab e N d O (R '' {x}) fees := by rw [move]; exact all
+  let Q := integerGramSourcePrice car car N fees fees
+  have pair : Q m=(2:ℝ)^N*fees (some a)*fees (some a) ∧ Q (-m)=0 :=
+    signed_self_price U labels (L.phase o) (L.wavelength o) N fees a
+  refine ⟨O,oo,hit,?_⟩
+  intro l hl
+  have bill : Q l+Q (-l)=(2:ℝ)^N*C*C := by
+    rcases hl with rfl | rfl
+    · rw [pair.1,pair.2,own,add_zero]
+    · rw [neg_neg,pair.1,pair.2,own,zero_add]
+  have raw := quarticFoldedSourceRows_input j car car car e e l 0 mask N d one O O {x} univ
+    oo oo sing fees fees fees 1 (P:ℝ) zero_le_one mask₀
+    (fun _ _ no => (no (Set.mem_univ _)).elim) self.1 self.2.1
+    (fun y hy k hk _ => (self.2.2 y (sing hy)).2 k hk) moved
+    (fun bad => absurd bad (by decide)) (fun bad => absurd bad (by decide))
+  change IntegerReturnInput O {x} univ (d:ℝ) N
+    ((2:ℝ)^N*(P:ℝ)*(‖integerFeedbackStressRead j‖*
+      (forcingTransitionPrice 1 N*(Q l+Q (-l))))) (rows l) at raw
+  rw [bill] at raw
+  have shift : (2:ℝ)^N*(P:ℝ)*(‖integerFeedbackStressRead j‖*
+      (forcingTransitionPrice 1 N*((2:ℝ)^N*C*C))) = signedSelfCost j N P*C^2 := by
+    unfold signedSelfCost
+    ring
+  rw [shift] at raw
+  exact raw
+
+/-- Both signs are read from the same mask, carrier and row.  Other positions
+supply germs, but only the selected diagonal contributes to the price. -/
+theorem signed_self_weighted_rows
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (U : Weight)
+    (labels : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) (1:ℤ))
+    (o : idx) (a : Fin U.weight.count) (c : X) (d : Pos) (one : (d:ℝ) ≤ 1)
+    (Ω : Set X) (op : IsOpen Ω) (inside : Ω ⊆ L.obs o) (mask : X → ℝ)
+    (N p : ℕ) (P : ℝ≥0) (cut : ForcingJet N d Ω Ω mask (P:ℝ))
+    (v : Pos) (rate : ForcingSeedRate) (τ : ℝ)
+    (velocity : ∀ x∈L.obs o, L.observedVelocityWindow U o N v rate τ 0 x)
+    (F : ℝ) :
+    let e := L.chart o
+    let car := U.carriers (L.phase o) (L.wavelength o)
+    let tab := WeightCarrierTable.integer U.weight U.label (L.phase o) (L.wavelength o)
+    let m := Finsupp.single (Sum.inl a.val : Key) (2:ℤ)
+    let rows := fun l => quarticFoldedSourceRows j car car car e e l 0 mask
+    (∀ x∈Ω,∃ C : ℝ,0 ≤ C ∧ (1+‖(d:ℝ)⁻¹ • (x-c)‖)^p*C ≤ F ∧
+      ForcingJet N d Ω {x} (fun y => (fullIntegerVelocityOperators tab e y (some a)).1) C ∧
+      ForcingJet N d Ω {x} (fun y => (fullIntegerVelocityOperators tab e y (some a)).2) C) →
+    ∀ x∈Ω,∃ C : ℝ,0 ≤ C ∧ (1+‖(d:ℝ)⁻¹ • (x-c)‖)^p*C ≤ signedSelfCost j N P*F^2 ∧
+      ∀ l, l = m ∨ l = -m → ForcingJet N d Ω {x} (rows l).1 C ∧ ForcingJet N d Ω {x} (rows l).2 C := by
+  intro e car tab m rows weighted
+  choose amount nn budget jets using weighted
+  have localBill (x : X) (hx : x∈Ω) := signed_self_germ j L U labels o a d one Ω op mask
+    N P cut v rate τ x hx (velocity x (inside hx)) (amount x hx)
+    (jets x hx).1 (jets x hx).2
+  intro x hx
+  let D := amount x hx
+  let K := signedSelfCost j N P
+  have kn : 0 ≤ K := signedSelfCost_nonneg j N P
+  have dn : 0 ≤ D := nn x hx
+  have cp : 0 ≤ K*D^2 := mul_nonneg kn (sq_nonneg _)
+  refine ⟨K*D^2,cp,?_,?_⟩
+  · let w := (1+‖(d:ℝ)⁻¹ • (x-c)‖)^p
+    have unit : 1 ≤ w := one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg _))
+    have db : D ≤ w*D := le_mul_of_one_le_left dn unit
+    have wf : w*D ≤ F := budget x hx
+    calc
+      _ = K*((w*D)*D) := by dsimp only [w];ring
+      _ ≤ K*(F*F) := mul_le_mul_of_nonneg_left (mul_le_mul wf (db.trans wf) dn
+        (dn.trans (db.trans wf))) kn
+      _ = _ := by rw [sq]
+  · intro l hl
+    have sm (y : X) (hy : y ∈ Ω) : ContDiffAt ℝ ∞ (rows l).1 y ∧ ContDiffAt ℝ ∞ (rows l).2 y := by
+      obtain ⟨O,oo,hy₀,row⟩ := localBill y hy
+      exact ⟨(row l hl).1.contDiffAt (oo.mem_nhds hy₀),(row l hl).2.1.contDiffAt (oo.mem_nhds hy₀)⟩
+    have sr : ContDiffOn ℝ ∞ (rows l).1 Ω := fun y hy => (sm y hy).1.contDiffWithinAt
+    have si : ContDiffOn ℝ ∞ (rows l).2 Ω := fun y hy => (sm y hy).2.contDiffWithinAt
+    obtain ⟨_,_,_,raw⟩ := localBill x hx
+    exact ⟨⟨sr,sr.of_le (by simp),cp,fun k hk y hy => ((raw l hl).2.2.2 k hk y hy).1⟩,
+           ⟨si,si.of_le (by simp),cp,fun k hk y hy => ((raw l hl).2.2.2 k hk y hy).2⟩⟩
+
+#print axioms signed_self_price
+#print axioms signed_self_weighted_rows
+end CriticalEmbedding.Convergence.RegisteredGridSpectrum
+end
