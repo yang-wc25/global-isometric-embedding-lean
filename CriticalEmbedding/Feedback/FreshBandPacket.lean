@@ -1,0 +1,227 @@
+import CriticalEmbedding.Feedback.FreshBandObserver
+
+noncomputable section
+open IsManifold Set Function Metric Filter MeasureTheory Manifold Bundle
+  GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators ContDiff Topology NNReal ENNReal Classical
+namespace CriticalEmbedding.Feedback.PhysicalBand
+open CriticalEmbedding.Phase1 Convergence Endpoint Installation Correction.Phase1 Convergence.Smoothing
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open Correction.IntegerCarriers CriticalEmbedding.NewBatch09
+open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Coefficients.Continuation
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 220000
+set_option synthInstance.maxSize 4096
+
+variable {n stage depth m : ℕ} {idx : Type*} [Fintype idx] [DecidableEq idx]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+local notation "Key₀" => (ℕ ⊕ ℕ)
+local notation "Site₀" => MixedPhysicalSite Key₀ idx n M
+local notation "Weight₀" => MixedPhysicalWeight Key₀ n M
+local notation "X₀" => CriticalEmbedding.E n
+local notation "first₀" => ((0:Fin 2).castSucc)
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+
+local notation "Pos₀" => {v : ℝ // 0 < v}
+local notation "Y₀" => CriticalEmbedding.E (criticalDim n)
+
+
+
+open CriticalEmbedding.Endpoint.SpatialGaussianFamily CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+open CriticalEmbedding.Endpoint.GaussianPrimary GlobalEmbedding.Continuation
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch08 CriticalEmbedding.NewBatch06
+
+variable {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  {k ℓ ord : ℕ}
+
+
+variable [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+local notation "IM₀" => 𝓘(ℝ,CriticalEmbedding.E n)
+local notation "IY₀" => 𝓘(ℝ,CriticalEmbedding.E (criticalDim n))
+
+/-- Removing the intermediate cutoff does not rely on an estimate.
+The previous outgoing source is carried in the unit plateau of the
+next visit, and there is no forced input at vertex zero. -/
+theorem broad_signed_gate {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (ℓ : ℕ) (z : X₀) (d : Pos₀) (ρ : ℝ) (pos : 0 < ρ) (thin : ρ ≤ 1)
+    (src : Fin (ℓ+1+1) → SchwartzMap X₀ (V →L[ℝ] ℂ)) (zero : src 0 = 0) :
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ
+    (∀ p : Fin (ℓ+1), tsupport (src p.succ : X₀ → V →L[ℝ] ℂ) ⊆
+        (fun y => z+(d₀:ℝ) • y) ⁻¹' tsupport (χ p.val)) →
+    ∀ p : Fin (ℓ+1), ∀ x : X₀, ∀ q : V,
+      let y := (d₀:ℝ)⁻¹ • (x-z)
+      (χ p.val x:ℂ)*src p.castSucc y q = src p.castSucc y q := by
+  intro d₀ χ keep p x q y
+  have nest := ((history_fine_masks n ℓ 0).choose_spec.2
+    (fun _ => 0) (fun _ => le_rfl) z d ρ pos thin).2.2.2.2.2.1
+  have return_x : z+(d₀:ℝ) • y = x := by
+    unfold y
+    rw [smul_inv_smul₀ d₀.property.ne',add_comm,sub_add_cancel]
+  by_cases hp : p.val = 0
+  · have isZero : p.castSucc = 0 := Fin.ext hp
+    rw [isZero,zero]
+    change _ * (0:ℂ) = 0
+    rw [mul_zero]
+  let i : Fin (ℓ+1) := ⟨p.val-1,by omega⟩
+  have same : p.castSucc = i.succ := Fin.ext (by dsimp [i];omega)
+  rw [same]
+  by_cases enter : y ∈ tsupport (src i.succ : X₀ → V →L[ℝ] ℂ)
+  · have hit : z+(d₀:ℝ) • y ∈ tsupport (χ i.val) := keep i enter
+    rw [return_x] at hit
+    have one : χ p.val x = 1 := by
+      have next : p.val = i.val+1 := by dsimp [i];omega
+      rw [next]
+      exact nest i.val (by dsimp [i];omega) x hit
+    rw [one,Complex.ofReal_one,one_mul]
+  · have off : src i.succ y = 0 := image_eq_zero_of_notMem_tsupport enter
+    rw [off,ContinuousLinearMap.zero_apply,mul_zero]
+
+/-- The owner and observer phases are not re-sampled. The output is
+the comparison slot needed by `SampledPrimaryCosts` and carries no
+additional primary density or layer weight. The only signed analytic
+input is the actual path on the selected ordinary profile. -/
+theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
+    (length : broadVisitOrder stage ≤ ℓ+1)
+    (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p, 0 ≤ fee p)
+    (initial : ℝ) (start : 0 ≤ initial)
+     (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z center : X₀) (d : Pos₀) {ρ u : ℝ} (pos : 0 < ρ) (thin : ρ ≤ 1) (up : 0 < u)
+    (nearby : z ∈ closedBall center (4*u)) (flight : (d:ℝ)*(2/ρ) ≤ u)
+    (dom : ball center (8*u) ⊆ N.domain)
+    (mk : PolynomialMark (Fin 1) n (criticalDim n)) (trace : BroadTrace n)
+    (f f' : M → Y₀) (mass : ℝ)
+    (freq : ℝ) (hf : ‖mk.frequency‖ ≤ freq)
+    (pair : X₀ →L[ℝ] X₀ →L[ℝ] S)
+    (same : ∀ y w, pair y w = N.stress.symm (symmetricSquareProduct X₀ y w))
+    (body : Set M) (win : body ⊆ site.window i)
+    (within : ∀ p ∈ body, site.chart i p ∈ ball center (8*u))
+    (support : tsupport (Real.sqrt mass • f) ⊆ body)
+    (smooth : ContMDiff IM₀ IY₀ ∞ (Real.sqrt mass • f))
+    {cG G₀ R₀ R_B F₀ E₀ : ℝ} :
+    let e := site.chart i
+    let O := ball center (8*u)
+    let G := site.reference ∘ (e.symm : X₀ → M)
+    let str := fun _ : X₀ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ
+    let carrier := doubleVisitPhase d₀ z mk.frequency
+    let row := physicalMaterialShapeRow N.stress site.σ G N.frame str
+    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O O d₀ 1 ord
+      cG G₀ R₀ R_B F₀ E₀ →
+    PlacedReturn (site:=site) (i:=i) N ℓ ρ O z d mk trace f f' →
+    ∀ (L : X₀ → S →L[ℝ] S)
+      (lifts : ∀ x∈O,∀ t, L x t ∈ (N.row z).ker ∧
+        metricKernelProjection (N.metric z) (N.row x) (L x t) =
+          metricKernelProjection (N.metric z) (N.row x) t),
+    d₀.val ≤ 1 → site.δ ≤ d₀.val^2 →
+    ∀ (K : ℝ), ForcingJet m d₀ O O L K →
+    let γ := 7*(blockExponent stage/5120)
+    let base := registeredFineValues fee 1 par.η γ initial (ℓ+1)
+    let tail := registeredFineValues fee site.amplitude par.η γ initial (ℓ+1)
+    let bill := fun F : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ) =>
+      ForcingJet m d₀ univ univ (fun x => F ((d₀:ℝ)⁻¹ • (x-z))) tail
+    (∀ β A B a b, trace β A B a b →
+      let read := fun p =>
+        ordinaryReturnCovectors z d₀ β carrier (A p) (B p) (a p) (b p)
+      ∃ src : Fin (ℓ+1+1) → SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+        src 0 = 0 ∧ bill (src (Fin.last (ℓ+1))) ∧
+        (∀ p : Fin (ℓ+1), tsupport (src p.succ : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+          (fun y => z+(d₀:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+        ∀ p : Fin (ℓ+1), ∀ y : X₀, ∀ q : (N.row z).ker,
+          let x := z+(d₀:ℝ) • y
+          let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+          (homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).2) x κ : ℂ) =
+            carrier x*((χ p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) →
+    (∀ x∈O,N.metric x=N.metric z) →
+    let power := (max 1 (2*freq))^m
+    let carrierFee := ‖Complex.ofRealCLM‖*power+(2:ℝ)^m*power*‖Complex.I‖
+    let atlasFee := gaussianProjectionFactor site.atlas site.window site.closed site.inside m
+    let cost := atlasFee * (2*(‖Complex.reCLM‖ *
+      ((2:ℝ)^m*carrierFee*((2:ℝ)^m*base*(‖pair‖*K)))))
+    ∀ b x, x ∈ site.obs b → ∀ l ≤ m, ∀ y w : X₀,
+      let error := if (site.chart b).symm x ∈ body then
+        Real.sqrt mass*(cost*site.amplitude^2) else 0
+      Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart b) y w
+        (linearStrain (I:=IM₀) site.σ site.reference (Real.sqrt mass • f)))
+        x l site.δ (error*(‖y‖*‖w‖))) := by
+  classical
+  intro e O G str d₀ χ carrier row geo placed L lifts narrow fine K jets γ base tail bill
+    path fixed power carrierFee atlasFee cost
+  have issue := broad_signed_terminal site i N z center d pos thin up nearby flight dom
+    mk trace f f' mass geo placed L lifts bill
+  have ready : ∀ β A B a b, trace β A B a b →
+      ∃ src : Fin (ℓ+1+1) → SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+        src 0 = 0 ∧ bill (src (Fin.last (ℓ+1))) ∧
+        ∀ p : Fin (ℓ+1), ∀ x∈O, ∀ q : (N.row z).ker,
+          let y := (d₀:ℝ)⁻¹ • (x-z)
+          homogeneousStress N.stress G (fun v => χ p.val v •
+            (ordinaryReturnCovectors z d₀ β carrier (A p.val) (B p.val) (a p.val) (b p.val) v).1)
+            x (metricKernelProjection (N.metric z) (N.row x) q.val) =
+            (carrier x*(src p.castSucc y q-src p.succ y q)).re := by
+    intro β A B a b live
+    obtain ⟨src,zero,paid,keep,step⟩ := path β A B a b live
+    refine ⟨src,zero,paid,?_⟩
+    intro p x hx q y
+    have edge := step p y q
+    have back : z+(d₀:ℝ) • y = x := by
+      unfold y
+      rw [smul_inv_smul₀ d₀.property.ne',add_comm,sub_add_cancel]
+    dsimp only at edge
+    rw [back,fixed x hx,broad_signed_gate ℓ z d ρ pos thin src zero keep p x q] at edge
+    simpa only [Complex.add_re,Complex.ofReal_re,Complex.mul_re,Complex.I_re,Complex.I_im,
+      Complex.ofReal_im,mul_zero,zero_mul,sub_zero,add_zero] using congrArg Complex.re edge
+  obtain ⟨dst,paid,slot⟩ := issue ready
+  have last : ForcingJet m d₀ univ univ (fun x => dst ((d₀:ℝ)⁻¹ • (x-z))) tail := paid
+  have endJet := last.increase (broad_visit_decay par length fee nf site.amplitude initial
+    site.positive site.small start).2
+  let C := Real.sqrt mass * (2*(‖Complex.reCLM‖ *
+      ((2:ℝ)^m*carrierFee*((2:ℝ)^m*(base*site.amplitude^2)*(‖pair‖*K)))))
+  have nn : 0 ≤ base := (broad_visit_decay par length fee nf _ initial site.positive site.small start).1
+  have kn : 0 ≤ K := jets.budget.2.1
+  have cp : 0 ≤ carrierFee := by unfold carrierFee power; positivity
+  have cn : 0 ≤ C := by unfold C; positivity
+  let δ₀ : Pos₀ := ⟨(d₀:ℝ)^2,sq_pos_of_pos d₀.property⟩
+  have each (u v : X₀) : ForcingJet m δ₀ O O
+      (quarticPacketComponent e u v
+        (linearStrain (I:=IM₀) site.σ site.reference (Real.sqrt mass • f)))
+      (C*(‖u‖*‖v‖)) := by
+    let t := N.stress.symm (symmetricSquareProduct X₀ u v)
+    have size : ‖t‖ ≤ ‖pair‖*(‖u‖*‖v‖) := by
+      unfold t
+      rw [←same,←mul_assoc]
+      exact ((pair u).le_opNorm v).trans
+        (mul_le_mul_of_nonneg_right (pair.le_opNorm u) (norm_nonneg _))
+    have lifted := broad_terminal_lift (mass:=mass) (N.row z).ker isOpen_ball z d₀ narrow
+      mk.frequency freq hf t L (fun x hx => (lifts x hx t).1) jets dst endJet
+      (quarticPacketComponent e u v
+        (linearStrain (I:=IM₀) site.σ site.reference (Real.sqrt mass • f)))
+      (fun x hx => slot x hx u v)
+    apply lifted.increase
+    change Real.sqrt mass * (2*(‖Complex.reCLM‖ *
+      ((2:ℝ)^m*carrierFee*((2:ℝ)^m*(base*site.amplitude^2)*(‖t‖*K))))) ≤ _
+    calc
+      _ ≤ Real.sqrt mass * (2*(‖Complex.reCLM‖ * ((2:ℝ)^m*carrierFee*
+          ((2:ℝ)^m*(base*site.amplitude^2)*((‖pair‖*(‖u‖*‖v‖))*K))))) := by gcongr
+      _ = _ := by unfold C;ring
+  intro b x hx l hl y w error
+  have result := broad_observed_strain site i _ smooth body support win O within m δ₀ fine C cn
+    each b x hx l hl y w
+  have eq : (if (site.chart b).symm x ∈ body then atlasFee*C else 0) = error := by
+    unfold error
+    split_ifs
+    · unfold cost C
+      ring
+    · rfl
+  rw [←eq]
+  exact result
+
+#print axioms broad_signed_packet
+end CriticalEmbedding.Feedback.PhysicalBand
+end
