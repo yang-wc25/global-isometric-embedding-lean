@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
+import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 
 /-!
 # Two-Partition Band-0 ⊕ Band-1 Joint LLL Packet Selection (`Neon2TwoPartitionJointLLL`)
@@ -57,26 +57,40 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Reference
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
-open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.NewBatch01
-open CriticalEmbedding.Coefficients.FlagStarRows
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Incidence
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Incidence.OldRows
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Incidence.FundedInventory
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Incidence.MasterGroup
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Installation
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Installation.TerminalMetricBudget
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Installation.FiniteInstallationFamily
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Installation.PulseStageMetricBudget
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Installation.TerminalShapeBudget
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Incidence.ActualCopies
-open SignedPencils SignedPencils.P03 SignedPencils.P04
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
+open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Stress CriticalEmbedding.Coefficients.NativeStress
+open CriticalEmbedding.Coefficients.FlagStarRows CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SprayComparison
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint
+open CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
+open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint.UniformEndpoint
+open CriticalEmbedding.Coefficients.AngularPolynomial
+open CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy
+open CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport
+open CriticalEmbedding.Coefficients.FlagStarRows.FrozenNormal
+open CriticalEmbedding.Coefficients.FlagStarRows.ProbeRetraction
+open CriticalEmbedding.Coefficients.FlagStarRows.EnlargedEndpoint
+open CriticalEmbedding.Coefficients.FlagStarRows.PolynomialEndpoint
+open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.OldClassification
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.PhysicalRegister
+open CriticalEmbedding.Incidence.FundedInventory CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.Incidence.FundedBaseline CriticalEmbedding.Incidence.BaselineBlocks
+open CriticalEmbedding.Incidence.SharpBaseline CriticalEmbedding.Incidence.DetectorElection
+open CriticalEmbedding.Incidence.ActualCopies
+open CriticalEmbedding.Coefficients.DenseFundedCharacters CriticalEmbedding.Coefficients.DenseRewrittenFunding
+open CriticalEmbedding.Coefficients.FundedInertia CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmonics
+open CriticalEmbedding.Installation.MasterSeparationWindow
+open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
+open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
 open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -428,7 +442,7 @@ theorem twoPartition_registered_radial_moment_subzones
       exact (ENNReal.coe_le_coe.mpr (min_le_right reserve₀ reserve₁)).trans h1
   have hPosMass (a : Key) : 0 < μ a (windows a) :=
     (show (0 : ℝ≥0∞) < reserve by exact_mod_cast hResPos).trans_le (hFloor a)
-  have (a : Key) : IsFiniteMeasure (μ a) := by
+  letI (a : Key) : IsFiniteMeasure (μ a) := by
     cases a with
     | inl a =>
       exact (compactMaterialHaar_spec _ _
@@ -440,7 +454,7 @@ theorem twoPartition_registered_radial_moment_subzones
           nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₁ b.1 j)))).1
   let law (a : Key) : Measure ↥(windows a) :=
     samplingProbability ((μ a).comap ((↑) : windows a → Θ a))
-  have (a : Key) : IsProbabilityMeasure (law a) := by
+  letI (a : Key) : IsProbabilityMeasure (law a) := by
     cases a with
     | inl a =>
       exact radialMomentStratumLaw_probability (arity₀ a.1) (U₀ a.1 a.2.2)
@@ -1184,8 +1198,8 @@ theorem twoPartition_registered_material_moment_word_cost
   have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
     (compactMaterialHaar_spec _ _ (isCompact_univ_pi fun i =>
       nativeRadialBody_compact (nativeSamplingUnitBall_compact (a₀ i)))).1
-  have : IsFiniteMeasure (radialMomentHaar arity₁) := finite arity₁
-  have : IsFiniteMeasure (radialMomentHaar arity₂) := finite arity₂
+  letI : IsFiniteMeasure (radialMomentHaar arity₁) := finite arity₁
+  letI : IsFiniteMeasure (radialMomentHaar arity₂) := finite arity₂
   apply le_trans _ original
   apply measureReal_mono
   intro draw bad
@@ -1324,7 +1338,7 @@ theorem twoPartition_charged_mixed_test_price
     have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
       (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
       word fine (twoPartition_four_occurrences_mass sg letters) a ha b hb distinct frame shift
-    simpa only [freq, va, vb, chartRead, ↓reduceIte, idv, ContinuousLinearEquiv.refl_apply,
+    simpa only [freq, if_pos va, if_pos vb, chartRead, if_pos rfl, idv, ContinuousLinearEquiv.refl_apply,
       twoPartitionMomentFrequency, map_smul] using raw
 
 end MaterialCenterPricing
@@ -1682,18 +1696,31 @@ theorem exists_twoPartition_charged_mixed_grid_packets
       dsimp only [stress]
       rw [fixed]
       simp only [visible, ↓reduceDIte, frame]
-    have hTermEq (k : Node) :
-        freqMatch (some sg, letters) k (match k with
-          | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
-          | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2) =
-        rf a k (match k with
-          | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
-          | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2) := by
+    let drawMatch : ∀ k : Node, ΘMatch k := fun k => match k with
+      | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
+      | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
+    let drawGoal : ∀ k : Node, radialMomentBody (arityOf k) := fun k => match k with
+      | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
+      | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
+    have hTermEq (k : Node) : freqMatch (some sg, letters) k (drawMatch k) = rf a k (drawGoal k) := by
       cases k with
-      | inl k => simp only [freqMatch, fromMatch, id_eq, fixed]
-      | inr k => simp only [freqMatch, fromMatch, id_eq, fixed]
+      | inl k => simp only [freqMatch, fromMatch, id_eq, fixed, drawMatch, drawGoal]
+      | inr k => simp only [freqMatch, fromMatch, id_eq, fixed, drawMatch, drawGoal]
+    have hSumEq :
+        (∑ k ∈ word.support, ((word k : ℝ) * (fastest (some sg, letters) / wave (fine k))) •
+          freqMatch (some sg, letters) k (drawMatch k)) =
+        (∑ k ∈ word.support, ((word k : ℝ) * (wave fast / wave (fine k))) •
+          rf a k (drawGoal k)) :=
+      Finset.sum_congr rfl fun k _ => by
+        rw [hTermEq k]
+        rfl
     have hPass := allPassed sg letters tested
-    simpa only [fastest, hStress, hTermEq, word, fast] using hPass
+    change gain * h₀ ^ par.detLoss <
+      |(nativeRegisteredPencilMatrix j₀ dual (stress (some sg, letters))
+        (∑ k ∈ word.support, ((word k : ℝ) * (fastest (some sg, letters) / wave (fine k))) •
+          freqMatch (some sg, letters) k (drawMatch k))).det| at hPass
+    rw [hStress, hSumEq] at hPass
+    exact hPass
 
 end TwoPartitionPacketElection
 
