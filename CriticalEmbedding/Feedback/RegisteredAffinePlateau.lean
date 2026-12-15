@@ -72,7 +72,7 @@ private theorem registered_plateau_restrict
     (f : X → Y) (data : WeightedJetBound J t (Metric.closedBall y t) f M)
     (diff : ∀ z ∈ Metric.closedBall y t, DifferentiableAt ℝ f z) :
     WeightedJetBound J u (Metric.closedBall y u) f M ∧
-      ∀ z ∈ Metric.closedBall y u, ‖f z - f y‖ ≤ ρ := by
+      ∀ z ∈ Metric.closedBall y u, dist (f z) (f y) ≤ ρ := by
   have sub : Metric.closedBall y (u:ℝ) ⊆ Metric.closedBall y (t:ℝ) :=
     Metric.closedBall_subset_closedBall ut
   refine ⟨⟨data.1,fun k hk z hz => ?_⟩,?_⟩
@@ -85,6 +85,7 @@ private theorem registered_plateau_restrict
   have bound := (convex_closedBall y (t:ℝ)).norm_image_sub_le_of_norm_fderiv_le diff derivative
     (Metric.mem_closedBall_self t.2.le) (sub hz)
   have displacement : ‖z-y‖ ≤ (u:ℝ) := by simpa only [dist_eq_norm] using Metric.mem_closedBall.mp hz
+  rw [dist_eq_norm]
   calc
     ‖f z - f y‖ ≤ (M/(t:ℝ))*‖z-y‖ := bound
     _ ≤ (M/(t:ℝ))*(u:ℝ) := mul_le_mul_of_nonneg_left displacement (div_nonneg data.1 t.2.le)
@@ -139,8 +140,7 @@ theorem registered_affine_plateau (r J : ℕ) (order : 1 ≤ J)
   refine ⟨hu,half,sub.trans inside,fun z hz => right z (sub hz),val.1,jet.1,?_⟩
   intro z hz
   rw [Prod.dist_eq]
-  exact max_le (by simpa only [dist_eq_norm] using val.2 z hz)
-    (by simpa only [dist_eq_norm] using jet.2 z hz)
+  exact max_le (val.2 z hz) (jet.2 z hz)
 
 #print axioms registered_affine_plateau
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
