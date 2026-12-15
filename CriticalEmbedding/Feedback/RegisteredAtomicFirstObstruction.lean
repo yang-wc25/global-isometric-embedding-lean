@@ -242,6 +242,223 @@ def AtomicWideVisitAt (Reg Lab : Type*) [Fintype Lab]
         IsCompact (closure W.domain) ∧ closure W.domain ⊆ e.target
 
 include hh seed q spray rawSmooth core copies in
+theorem registered_atomic_reached_obstruction
+    [DecidableEq «ι»] {Test : Type*} [Fintype Test]
+    (qIndex : ℕ)
+    (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ q:Fibre, q≠0 → 0<metric q q)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (geo : MixedPriceGeometry atlas)
+    (collar : MaterialPhaseCollar atlas geo.window)
+    (carry : ∀ i, tsupport (atlas.part i) ⊆ geo.window i)
+    (hcb : 0 < cb) (hdb : 0 < db)
+    (cut : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : ElectedFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B refImm q)
+    (smoothWeight : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (quote : ℕ → RegisteredAtomicTier basis)
+    (widthPlan : ∀ i, PhysicalFeedbackParameters n i → QuotedWidth i) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
+    ∃ tol₀ > (0:ℝ), ∀ tol > (0:ℝ), tol ≤ tol₀ →
+    ∀ (observer : ℕ → ℕ), (∀ r, 1 ≤ observer r) →
+      ∀ shapeOrder : ℕ, jointConnectionOrder n observer 1 ≤ shapeOrder →
+    ∃ nominal > (0:ℝ), ∃ U : PrefixChartCollars atlas bCount, ∃ charge > (0:ℝ),
+    (∀ G : ℕ, BufferedComponentInvoice («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (spray:=spray) (q:=installationRawColumn (n:=n) q) (σ:=χ)
+      (weight:=weight) (weak:=weak) (fields:=fields) h₇ core copies U G charge) ∧
+    ∀ rooms : FundedPolarChartCover atlas U (referencePolarPatch f),
+    ∃ K > (0:ℝ), ∀ η : ℝ, 0 < η → η ≤ 1 →
+    ∃ inverse : ℕ → ℝ, (∀ i, 0 < inverse i) ∧
+    ∀ (loss : ℕ → SamplingLosses Test) (floor : ℕ → ℝ) (debit : ℕ → Pos) (allowance : Pos)
+      {Tag : Type uReg} [Fintype Tag] (menu : HistoryMenu Tag Test) (tag : Tag) (extra : HistoryFloor),
+    ∃ L α : ℝ, 0 < L ∧ 0 < α ∧
+    ∃ (blocks : PhysicalTransferBlocks atlas) (guard : ℝ) (hg : 0 < guard),
+      (∀ i, (blocks.block i).grade = Checks.outputGrade (blockExponent i) ∧
+        (blocks.block i).ε = blockExponent i / 2048) ∧
+      (∀ i, CorrectionSourceObservation atlas (blocks.block i)
+        (max (jointConnectionOrder n observer i) (blocks.block (i+1)).grade)) ∧
+      (∀ i, 4 * (16:ℝ) ≤ ((blocks.block i).velocityPrice:ℝ) ∧
+        4 * 16 + (2:ℝ)^(blocks.block (i+1)).grade * (10 * 16^2) ≤ ((blocks.block i).comparisonPrice:ℝ)) ∧
+    ∃ early > (0:ℝ), ∀ (drift old wanted : ℕ → Pos), ∃ fixed > (0:ℝ), ∀ slopeBound : Pos,
+    ∃ μ : ℝ, ∃ (hμ : 0 < μ) (unit : μ ≤ 1), μ ≤ (slopeBound:ℝ) ∧
+    ∀ size : Pos, ∃ (F : M → CriticalEmbedding.E (criticalDim n)) (scale : Pos),
+      (scale:ℝ) ≤ (size:ℝ) ∧ ∃ smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F,
+      Topology.IsClosedEmbedding F ∧
+      (∃ (analytic₀ : ℕ → ℝ) (ha₀ : ∀ i,0 < analytic₀ i),
+        EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=analytic₀)
+          (hα:=ha₀) (guard:=guard) (hg:=hg) (fun x => s • height x) cb db F scale μ) ∧
+      ConnectionSplitRows atlas shapeOrder early fixed F scale μ ∧
+    ∀ c : «ι» → Model, ∃ small : (scale:ℝ) ≤ 1,
+    CurrentPhysicalEllipticity g F ∧ ∀ late : ℕ → Pos,
+      (¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) →
+      ∃ (r : ℕ) (p : State), 0 < r ∧ p.amplitude ≤ (old r:ℝ) ∧
+        p.amplitude ≤ (wanted r:ℝ) ∧ (1 < r → p.amplitude ≤ (late r:ℝ)) ∧
+        PhysicalIterationStandard atlas c scale small blocks.block g F ((scale:ℝ)*μ) r p ∧
+        ‖p.low atlas c scale‖ < guard ∧
+        (blocks.block (r+1)).grade = samplingGrade r ∧
+        4 * (16:ℝ) ≤ ((blocks.block r).velocityPrice:ℝ) ∧
+        4 * 16 + (2:ℝ)^(blocks.block (r+1)).grade * (10 * 16^2) ≤ ((blocks.block r).comparisonPrice:ℝ) ∧
+        PhysicalCorrectionOrderAt atlas c scale blocks.block g F μ L α guard r (jointConnectionOrder n observer r) p ∧
+        AtomicWideVisitAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+          (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (fields:=fields)
+          (χ:=χ) (B:=B) (spray:=spray) (q:=q) (Register n) regLabel rooms tensor basis₀ chart
+          metric nominal tol K η (inverse r) (drift r:ℝ) observer g F scale μ blocks c small r p ∧
+        let windows : FeedbackMaterialWindows atlas (ℕ ⊕ ℕ) := ⟨geo,fun _ _ _ => 0,fun _ _ => 1⟩
+        let samp := fun i => atomicSampling (q:=qIndex) tensor dual basis atlas geo i (quote i)
+        let offsets := fun i => (widthPlan i (samp i)).β
+        let bill := fun i => atomicLimit (q:=qIndex) tensor dual basis atlas geo i (quote i)
+        p.amplitude ≤ (bill r:ℝ) ∧
+        (∃ analytic : ℕ → ℝ, (∀ i, 0 < analytic i ∧ analytic i ≤ (bill i:ℝ)) ∧
+          (∀ i, 0 ≤ offsets i ∧ 2 * offsets i ≤ blockExponent i/4096) ∧
+          p.amplitude ≤ finiteExitCap atlas blocks analytic guard hg r ∧
+          ∃ (h : ℝ) (hh : 0 < h) (hh₁ : h < 1),
+            (finiteExitSystem atlas c scale small blocks.block g F ((scale:ℝ)*μ) offsets
+              (finiteExitCap atlas blocks analytic guard hg) guard).Reached
+              (ExecutedPacketFamily atlas c scale small blocks.block g F ((scale:ℝ)*μ) offsets)
+              (PhysicalIterationState.first h hh hh₁) r p) ∧
+        (¬ PhysicalQuarticPacketSolve atlas c scale small blocks.block g F
+          ((scale:ℝ)*μ) r (offsets r) p) ∧
+        (offsets r=(samp r).β →
+          ¬ RealizedAtomicLayers (q:=qIndex) tensor dual basis atlas blocks c scale small g F smooth μ hμ unit r p windows (quote r)) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro distance
+  let sampler := fun i => atomicSampling (q:=qIndex) tensor dual basis atlas geo i (quote i)
+  let schedule := some (fun i => widthPlan i (sampler i))
+  obtain ⟨tol₀,pos₀,demand⟩ := registered_installed_owner_visits_using.{uReg}
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (fields:=fields) (Test:=Test) schedule qIndex tensor basis₀ chart charts
+    metric positive dual basis geo collar carry hcb hdb cut refSmooth refImm rad geom rot
+    smoothWeight regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices distance
+  refine ⟨tol₀,pos₀,?_⟩
+  intro tol htol smallTol observer one shapeOrder depth
+  obtain ⟨nominal,hA,U,charge,hCharge,billed,roomOffer⟩ := demand tol htol smallTol observer one shapeOrder depth
+  refine ⟨nominal,hA,U,charge,hCharge,billed,?_⟩
+  intro rooms
+  obtain ⟨K,hK,cap,positiveCap,_,front⟩ := roomOffer rooms
+  refine ⟨K,hK,?_⟩
+  intro η hη smallη
+  choose inverse posInverse wide using fun i =>
+    registered_wide_normal_room (n:=n) (k:=qFrame) (M:=M)
+      metric positive (tol/2+nominal+η) (2*K) (observer i)
+  refine ⟨inverse,posInverse,?_⟩
+  intro loss floor debit allowance Tag finite menu tag extra
+  obtain ⟨limit,alive,half,avail,L,α,hL,hα,reserve,gain,early,hEarly,buy⟩ := front
+  let guard := min reserve cap
+  have hg : 0 < guard := lt_min gain positiveCap
+  let windows : FeedbackMaterialWindows atlas (ℕ ⊕ ℕ) := ⟨geo,fun _ _ _ => 0,fun _ _ => 1⟩
+  let offered := fun i => atomicLimit (q:=qIndex) tensor dual basis atlas geo i (quote i)
+  obtain ⟨orders,bill⟩ := buy guard hg (min_le_left _ _) loss floor debit allowance
+  obtain ⟨plan,_,_,_,index,receipts,_,_,blocks,ticket,source,_,gate,hgate,request⟩ :=
+    bill (registeredAtomicMenu menu tag) extra
+  have bought := fun i => registered_atomic_block_price (q:=qIndex)
+    tensor dual basis atlas geo collar tag (receipts i) ticket
+  refine ⟨L,α,hL,hα,blocks,guard,hg,(fun i => ⟨(ticket.1 i).1,(ticket.1 i).2.1⟩),source,bought,early,hEarly,?_⟩
+  intro drift old wanted
+  have basePrice : 0 ≤ tol/2+nominal := by positivity
+  have baseDrift : 0 ≤ tol/2+nominal+η := add_nonneg basePrice hη.le
+  choose motionCap goodCap variation using fun i =>
+    registered_owner_plateau (n:=n) (M:=M) («qFrame»:=qFrame) (Fibre:=Fibre)
+      i (observer i) (one i) (tol/2+nominal+η) (drift i:ℝ) baseDrift (drift i).2
+  let prepaid : ℕ → Pos := fun i => ⟨min (old i:ℝ) (min (offered i:ℝ) (motionCap i)),
+    lt_min (old i).2 (lt_min (offered i).2 (goodCap i))⟩
+  obtain ⟨aperture,send⟩ := request 1 (tol/2+nominal) (tol/2+nominal) K 66 η
+    zero_le_one basePrice basePrice hK.le (by norm_num) hη
+  let cap₀ := fun r ↦ registeredReceiverCap (q:=qIndex) tensor dual basis atlas geo collar plan r
+    (fun _ => 1) (fun _ => 1) (fun _ => ⟨1,one_pos⟩)
+  let common := fun i ↦ min (min (min (prepaid i:ℝ) (aperture i:ℝ)) gate) (cap₀ i)
+  obtain ⟨posCommon,execute⟩ := send (fun _ _ => 1) (fun _ _ => 1) (fun _ _ => ⟨1,one_pos⟩) prepaid
+  let target₁ := fun i ↦ min (min (wanted i:ℝ) limit) (measuredExitCap atlas blocks i)
+  let req₁ := fun i ↦ lt_min (lt_min (wanted i).2 alive) (measuredExitCap_pos atlas blocks i)
+  let costs := nativeFirstGridBudget atlas blocks target₁ common guard hg
+  let h := installedQuarticAmplitude atlas blocks costs guard hg
+  have spec := nativeFirstGridBudget_entrance atlas blocks target₁ common req₁ posCommon guard hg
+  obtain ⟨fine,finePos,_,_,_,_,_,_,fixed,hFixed,select⟩ := execute wanted
+  refine ⟨fixed,hFixed,?_⟩
+  intro slopeBound
+  obtain ⟨μ,hμ,unit,smallμ,_,post,install⟩ := select (slopeBound:ℝ) slopeBound.2
+  refine ⟨μ,hμ,unit,smallμ,?_⟩
+  intro size
+  obtain ⟨F,scale,narrow,short,installed,jets,rows,⟨stamp,visits⟩,grant⟩ := install (size:ℝ) size.2
+  refine ⟨F,scale,narrow,installed.1,installed.2.1,⟨_,_,installed⟩,rows,?_⟩
+  intro c
+  obtain ⟨_,_,_,elliptic,_⟩ := installed.2.2.2.2 c
+  obtain ⟨small,first,W₀,_,_,_,_,_,_,tails⟩ := grant c
+  refine ⟨small,elliptic,?_⟩
+  intro late absent
+  obtain ⟨tail,tailBound,_,_,_,_,_,_,obstruction⟩ := tails late
+  let clipped := fun i => min (min (tail i) (common i)) h
+  have earlyPaid (i : ℕ) : 0 < clipped i ∧ clipped i ≤ (offered i:ℝ) := by
+    refine ⟨lt_min (lt_min (tailBound i).1 (posCommon i)) spec.1,?_⟩
+    have prior : common i ≤ (prepaid i:ℝ) :=
+      (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
+    exact (min_le_left _ _).trans ((min_le_right _ _).trans
+      (prior.trans ((min_le_right _ _).trans (min_le_left _ _))))
+  obtain ⟨r,p,hr,valid,reached,full,req,under,shorter,smaller,charged,width,balls,missing,least,noWeights,read,tagged⟩ :=
+    obstruction absent
+  have paid : p.amplitude ≤ (prepaid r:ℝ) :=
+    under.trans ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _)))
+  have paidLimit : p.amplitude ≤ (offered r:ℝ) := paid.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have paidDrift : p.amplitude ≤ motionCap r := paid.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have roomPrice := bought r
+  refine ⟨r,p,hr,paid.trans (min_le_left _ _),req.trans ((min_le_left _ _).trans (min_le_left _ _)),
+    fun h => (smaller h).trans (min_le_left _ _),valid.2.1,valid.2.2.2.2,
+    (ticket.1 (r+1)).1,roomPrice.1,roomPrice.2,charged,?_,paidLimit,
+    ⟨clipped,earlyPaid,(fun i => ⟨(widthPlan i (sampler i)).nonnegative,(widthPlan i (sampler i)).fine_width⟩),
+      valid.2.2.2.1,h,spec.1,spec.2.1,reached⟩,missing,?_⟩
+  swap
+  · intro aligned
+    apply registered_atomic_exclusion (q:=qIndex) tensor dual basis atlas
+      blocks c scale small g F installed.1 μ hμ unit r p windows (quote r)
+      carry collar tag (receipts r) ticket paidLimit
+    change ¬ PhysicalQuarticPacketSolve atlas c scale small blocks.block g F ((scale:ℝ)*μ) r (sampler r).β p
+    rw [← aligned]
+    exact missing
+  obtain ⟨names,pulse,held,heldOne,serve⟩ :=
+    visits 66 η blocks c small r p L α guard hg (min_le_right _ _)
+      _ _ _ early fixed hμ unit installed rows valid.2.2.2.1 valid.2.2.2.2.le charged balls width
+  unfold AtomicWideVisitAt
+  intro width₀ native σ current need pair Fbar exponent u
+  refine ⟨names,pulse,held,heldOne,?_⟩
+  intro x₀ a ha hx hcore
+  obtain ⟨y,value,hit,centered,w,frame,unit₀,attach⟩ := serve x₀ a ha hx hcore
+  refine ⟨y,value,hit,centered,w,frame,unit₀,?_⟩
+  refine fun force smooth => ?_
+  obtain ⟨N,ht,smallT,thin,inside,whereN,st,met,row,fast,close,affine,spare,
+    active,right,motion,rowsN,high,frames⟩ :=
+    attach (sampler r) (exponent-exponent/256) le_rfl
+      (registeredRoomForce y u force) (registeredRoomForce_contDiffOn y u smooth)
+  let t : Pos := ⟨66*Real.sqrt (p.amplitude^(exponent-exponent/256)),ht⟩
+  have driftPaid := variation r p.amplitude p.positive paidDrift N y ht
+    (fun _ hz => (inside hz).2) rowsN high
+  have halfWidth : 256*(u:ℝ) ≤ (t:ℝ)/2 :=
+    (registered_owner_width r p.positive).ge.trans driftPaid.1
+  have big : 256*(u:ℝ) ≤ (t:ℝ) := halfWidth.trans (half_le_self t.2.le)
+  have stay : Metric.closedBall y (256*(u:ℝ)) ⊆ Metric.closedBall y
+      (66*Real.sqrt (p.amplitude^(exponent-exponent/320))) :=
+    Metric.closedBall_subset_closedBall (registered_owner_width r p.positive).ge
+  obtain ⟨W,ws,wm,wr,wf,wf₀,transfer,ground,visible,_,_,purchased,support,
+    window,interior,_,compact,insideChart⟩ :=
+    wide r N y u t (atlas.observationSet c scale (rooms.chart a))
+      (atlas.observationSet c scale (rooms.chart a)) (observer r) η force
+      le_rfl smallη big inside Subset.rfl met active right rowsN high frames
+  exact ⟨N,ht,smallT,thin,inside,whereN,st,met,row,fast,close,affine,spare,active,right,
+    motion,rowsN,high,frames,halfWidth,(fun z hz => driftPaid.2 z (stay hz)),
+    W,ws,wm,wr,wf,wf₀,transfer,ground,visible,purchased,support,
+    window,interior,compact,insideChart⟩
+
+include hh seed q spray rawSmooth core copies in
 theorem registered_atomic_first_obstruction
     [DecidableEq «ι»] {Test : Type*} [Fintype Test]
     (qIndex : ℕ)
@@ -312,105 +529,42 @@ theorem registered_atomic_first_obstruction
         ¬ RealizedAtomicLayers (q:=qIndex) tensor dual basis atlas blocks c scale small g F smooth μ hμ unit r p windows (quote r) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distance
-  let sampler := fun i => atomicSampling (q:=qIndex) tensor dual basis atlas geo i (quote i)
-  let schedule := some (fun i => quotationWidth (sampler i))
-  obtain ⟨tol₀,pos₀,demand⟩ := registered_installed_owner_visits_using.{uReg}
+  obtain ⟨tol₀,pos₀,obtainVisit⟩ := registered_atomic_reached_obstruction.{uReg}
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
-    (copies:=copies) (fields:=fields) (Test:=Test) schedule qIndex tensor basis₀ chart charts
+    (copies:=copies) (fields:=fields) (Test:=Test) qIndex tensor basis₀ chart charts
     metric positive dual basis geo collar carry hcb hdb cut refSmooth refImm rad geom rot
-    smoothWeight regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices distance
+    smoothWeight regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices
+    quote (fun _ par => quotationWidth par) distance
   refine ⟨tol₀,pos₀,?_⟩
-  intro tol htol smallTol observer one shapeOrder depth
-  obtain ⟨nominal,hA,U,charge,hCharge,billed,roomOffer⟩ := demand tol htol smallTol observer one shapeOrder depth
-  refine ⟨nominal,hA,U,charge,hCharge,billed,?_⟩
+  intro tol htol cap observer one shapeOrder depth
+  obtain ⟨A,hA,U,invoice,hi,stored,select⟩ := obtainVisit tol htol cap observer one shapeOrder depth
+  refine ⟨A,hA,U,invoice,hi,stored,?_⟩
   intro rooms
-  obtain ⟨K,hK,cap,positiveCap,_,front⟩ := roomOffer rooms
+  obtain ⟨K,hK,enter⟩ := select rooms
   refine ⟨K,hK,?_⟩
-  intro η hη smallη
-  choose inverse posInverse wide using fun i =>
-    registered_wide_normal_room (n:=n) (k:=qFrame) (M:=M)
-      metric positive (tol/2+nominal+η) (2*K) (observer i)
-  refine ⟨inverse,posInverse,?_⟩
+  intro η hη bound
+  obtain ⟨inverse,positiveInv,advance⟩ := enter η hη bound
+  refine ⟨inverse,positiveInv,?_⟩
   intro loss floor debit allowance Tag finite menu tag extra
-  obtain ⟨limit,alive,half,avail,L,α,hL,hα,reserve,gain,early,hEarly,buy⟩ := front
-  let guard := min reserve cap
-  have hg : 0 < guard := lt_min gain positiveCap
-  let windows : FeedbackMaterialWindows atlas (ℕ ⊕ ℕ) := ⟨geo,fun _ _ _ => 0,fun _ _ => 1⟩
-  let offered := fun i => atomicLimit (q:=qIndex) tensor dual basis atlas geo i (quote i)
-  obtain ⟨orders,bill⟩ := buy guard hg (min_le_left _ _) loss floor debit allowance
-  obtain ⟨plan,_,_,_,index,receipts,_,_,blocks,ticket,source,_,gate,hgate,request⟩ :=
-    bill (registeredAtomicMenu menu tag) extra
-  have bought := fun i => registered_atomic_block_price (q:=qIndex)
-    tensor dual basis atlas geo collar tag (receipts i) ticket
-  refine ⟨L,α,hL,hα,blocks,guard,hg,(fun i => ⟨(ticket.1 i).1,(ticket.1 i).2.1⟩),source,bought,?_⟩
+  obtain ⟨L,α,hL,hα,blocks,guard,hg,arith,source,blockBill,_,_,proceed⟩ :=
+    advance loss floor debit allowance menu tag extra
+  refine ⟨L,α,hL,hα,blocks,guard,hg,arith,source,blockBill,?_⟩
   intro drift old wanted slopeBound
-  have basePrice : 0 ≤ tol/2+nominal := by positivity
-  have baseDrift : 0 ≤ tol/2+nominal+η := add_nonneg basePrice hη.le
-  choose motionCap goodCap variation using fun i =>
-    registered_owner_plateau (n:=n) (M:=M) («qFrame»:=qFrame) (Fibre:=Fibre)
-      i (observer i) (one i) (tol/2+nominal+η) (drift i:ℝ) baseDrift (drift i).2
-  let prepaid : ℕ → Pos := fun i => ⟨min (old i:ℝ) (min (offered i:ℝ) (motionCap i)),
-    lt_min (old i).2 (lt_min (offered i).2 (goodCap i))⟩
-  obtain ⟨aperture,send⟩ := request 1 (tol/2+nominal) (tol/2+nominal) K 66 η
-    zero_le_one basePrice basePrice hK.le (by norm_num) hη
-  obtain ⟨_,execute⟩ := send (fun _ _ => 1) (fun _ _ => 1) (fun _ _ => ⟨1,one_pos⟩) prepaid
-  obtain ⟨fine,finePos,_,_,_,_,_,_,fixed,hFixed,select⟩ := execute wanted
-  obtain ⟨μ,hμ,unit,smallμ,_,post,install⟩ := select (slopeBound:ℝ) slopeBound.2
-  refine ⟨μ,hμ,unit,smallμ,?_⟩
+  obtain ⟨_,_,pick⟩ := proceed drift old wanted
+  obtain ⟨μ,hμ,unit,narrow,go⟩ := pick slopeBound
+  refine ⟨μ,hμ,unit,narrow,?_⟩
   intro size
-  obtain ⟨F,scale,narrow,short,installed,jets,rows,⟨stamp,visits⟩,grant⟩ := install (size:ℝ) size.2
-  refine ⟨F,scale,narrow,installed.1,?_⟩
+  obtain ⟨F,scale,tiny,smooth,_,_,_,nextStep⟩ := go size
+  refine ⟨F,scale,tiny,smooth,?_⟩
   intro c
-  obtain ⟨small,first,W₀,_,_,_,_,_,_,tails⟩ := grant c
+  obtain ⟨small,_,run⟩ := nextStep c
   refine ⟨small,?_⟩
   intro late absent
-  obtain ⟨tail,_,_,_,_,_,_,_,obstruction⟩ := tails late
-  obtain ⟨r,p,hr,valid,reached,full,req,under,shorter,smaller,charged,width,balls,missing,least,noWeights,read,tagged⟩ :=
-    obstruction absent
-  have paid : p.amplitude ≤ (prepaid r:ℝ) :=
-    under.trans ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _)))
-  have paidLimit : p.amplitude ≤ (offered r:ℝ) := paid.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have paidDrift : p.amplitude ≤ motionCap r := paid.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have roomPrice := bought r
-  have blocked := registered_atomic_exclusion (q:=qIndex) tensor dual basis atlas
-    blocks c scale small g F installed.1 μ hμ unit r p windows (quote r)
-    carry collar tag (receipts r) ticket paidLimit missing
-  refine ⟨r,p,hr,paid.trans (min_le_left _ _),req.trans ((min_le_left _ _).trans (min_le_left _ _)),
-    fun h => (smaller h).trans (min_le_left _ _),valid.2.1,valid.2.2.2.2,
-    (ticket.1 (r+1)).1,roomPrice.1,roomPrice.2,charged,?_,blocked⟩
-  obtain ⟨names,pulse,held,heldOne,serve⟩ :=
-    visits 66 η blocks c small r p L α guard hg (min_le_right _ _)
-      _ _ _ early fixed hμ unit installed rows valid.2.2.2.1 valid.2.2.2.2.le charged balls width
-  unfold AtomicWideVisitAt
-  intro width₀ native σ current need pair Fbar exponent u
-  refine ⟨names,pulse,held,heldOne,?_⟩
-  intro x₀ a ha hx hcore
-  obtain ⟨y,value,hit,centered,w,frame,unit₀,attach⟩ := serve x₀ a ha hx hcore
-  refine ⟨y,value,hit,centered,w,frame,unit₀,?_⟩
-  refine fun force smooth => ?_
-  obtain ⟨N,ht,smallT,thin,inside,whereN,st,met,row,fast,close,affine,spare,
-    active,right,motion,rowsN,high,frames⟩ :=
-    attach (sampler r) (exponent-exponent/256) le_rfl
-      (registeredRoomForce y u force) (registeredRoomForce_contDiffOn y u smooth)
-  let t : Pos := ⟨66*Real.sqrt (p.amplitude^(exponent-exponent/256)),ht⟩
-  have driftPaid := variation r p.amplitude p.positive paidDrift N y ht
-    (fun _ hz => (inside hz).2) rowsN high
-  have halfWidth : 256*(u:ℝ) ≤ (t:ℝ)/2 :=
-    (registered_owner_width r p.positive).ge.trans driftPaid.1
-  have big : 256*(u:ℝ) ≤ (t:ℝ) := halfWidth.trans (half_le_self t.2.le)
-  have stay : Metric.closedBall y (256*(u:ℝ)) ⊆ Metric.closedBall y
-      (66*Real.sqrt (p.amplitude^(exponent-exponent/320))) :=
-    Metric.closedBall_subset_closedBall (registered_owner_width r p.positive).ge
-  obtain ⟨W,ws,wm,wr,wf,wf₀,transfer,ground,visible,_,_,purchased,support,
-    window,interior,_,compact,insideChart⟩ :=
-    wide r N y u t (atlas.observationSet c scale (rooms.chart a))
-      (atlas.observationSet c scale (rooms.chart a)) (observer r) η force
-      le_rfl smallη big inside Subset.rfl met active right rowsN high frames
-  exact ⟨N,ht,smallT,thin,inside,whereN,st,met,row,fast,close,affine,spare,active,right,
-    motion,rowsN,high,frames,halfWidth,(fun z hz => driftPaid.2 z (stay hz)),
-    W,ws,wm,wr,wf,wf₀,transfer,ground,visible,purchased,support,
-    window,interior,compact,insideChart⟩
+  obtain ⟨r,p,hr,po,pw,pl,normal,low,grade,velocity,error₀,jet,field,_,_,_,notBoth⟩ :=
+    run late absent
+  exact ⟨r,p,hr,po,pw,pl,normal,low,grade,velocity,error₀,jet,field,notBoth rfl⟩
 
+#print axioms registered_atomic_reached_obstruction
 #print axioms registered_atomic_first_obstruction
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
