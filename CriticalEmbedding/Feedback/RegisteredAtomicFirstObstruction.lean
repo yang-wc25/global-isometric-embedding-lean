@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.RegisteredAtomicBridge
+import CriticalEmbedding.Feedback.RegisteredOwnerPlateau
 
 /-! Simultaneous physical counterstate for the original two-tier call.
 The menu and the physical width are fixed before the installation and the
@@ -154,7 +155,7 @@ def AtomicWideVisitAt (Reg Lab : Type*) [Fintype Lab]
     {U₀ : PrefixChartCollars atlas bCount} {patch : M → Set M}
     (rooms : FundedPolarChartCover atlas U₀ patch) (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
     (basis₀ : Module.Basis (Fin n) ℝ Model) (chart : «ι»→M)
-    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (A tol K η inverse : ℝ) (observer : ℕ → ℕ)
+    (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (A tol K η inverse drift : ℝ) (observer : ℕ → ℕ)
     (g : Reference.Draft.Metric n M)
     (F : M → CriticalEmbedding.E (criticalDim n)) (s : Pos) (μ : ℝ)
     (blocks : PhysicalTransferBlocks atlas) (c : «ι» → Model) (small : (s:ℝ) ≤ 1)
@@ -205,7 +206,7 @@ def AtomicWideVisitAt (Reg Lab : Type*) [Fintype Lab]
     let strength := terminalHeldStrength frame w.C
     let actual := fun z => (moved z).comp (strength z)
     let field := physicalMaterialShapeRow tensor μ f₁ moved strength
-    let x := exponent-exponent/320
+    let x := exponent-exponent/256
     let t := 66*Real.sqrt (state.amplitude^x)
     let V := Metric.closedBall y t
     ∀ force : Model → StrongDual ℝ Fibre, ContDiffOn ℝ ∞ force e.target →
@@ -225,6 +226,9 @@ def AtomicWideVisitAt (Reg Lab : Type*) [Fintype Lab]
       WeightedJetBound (observer stage) ⟨t,ht⟩ V N.row (tol/2+A+η) ∧
       WeightedJetBound (observer stage) ⟨t,ht⟩ V (fderiv ℝ N.row) (tol/2+A+η) ∧
       WeightedJetBound (observer stage) ⟨t,ht⟩ V N.frame (1+η) ∧
+      256*(u:ℝ) ≤ t/2 ∧
+      (∀ z ∈ Metric.closedBall y (256*(u:ℝ)),
+        Dist.dist (N.row z,fderiv ℝ N.row z) (N.row y,fderiv ℝ N.row y) ≤ drift) ∧
       ∃ W : NormalMeanChart Fibre qFrame Fbar e σ,
         W.stress = N.stress ∧ W.metric = N.metric ∧ W.row = N.row ∧ W.frame = N.frame ∧
         W.forcing = N.forcing ∧ EqOn W.forcing force (Metric.closedBall y (4*(u:ℝ))) ∧
@@ -277,9 +281,16 @@ theorem registered_atomic_first_obstruction
     ∃ K > (0:ℝ), ∀ η : ℝ, 0 < η → η ≤ 1 →
     ∃ inverse : ℕ → ℝ, (∀ i, 0 < inverse i) ∧
     ∀ (loss : ℕ → SamplingLosses Test) (floor : ℕ → ℝ) (debit : ℕ → Pos) (allowance : Pos)
-      {Tag : Type uReg} [Fintype Tag] (menu : HistoryMenu Tag Test) (tag : Tag) (extra : HistoryFloor)
-      (old wanted : ℕ → Pos) (slopeBound : Pos),
+      {Tag : Type uReg} [Fintype Tag] (menu : HistoryMenu Tag Test) (tag : Tag) (extra : HistoryFloor),
+    ∃ L α : ℝ, 0 < L ∧ 0 < α ∧
     ∃ blocks : PhysicalTransferBlocks atlas, ∃ guard > (0:ℝ),
+      (∀ i, (blocks.block i).grade = Checks.outputGrade (blockExponent i) ∧
+        (blocks.block i).ε = blockExponent i / 2048) ∧
+      (∀ i, CorrectionSourceObservation atlas (blocks.block i)
+        (max (jointConnectionOrder n observer i) (blocks.block (i+1)).grade)) ∧
+      (∀ i, 4 * (16:ℝ) ≤ ((blocks.block i).velocityPrice:ℝ) ∧
+        4 * 16 + (2:ℝ)^(blocks.block (i+1)).grade * (10 * 16^2) ≤ ((blocks.block i).comparisonPrice:ℝ)) ∧
+    ∀ (drift old wanted : ℕ → Pos) (slopeBound : Pos),
     ∃ μ : ℝ, ∃ (hμ : 0 < μ) (unit : μ ≤ 1), μ ≤ (slopeBound:ℝ) ∧
     ∀ size : Pos, ∃ (F : M → CriticalEmbedding.E (criticalDim n)) (scale : Pos),
       (scale:ℝ) ≤ (size:ℝ) ∧ ∃ smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F,
@@ -287,16 +298,16 @@ theorem registered_atomic_first_obstruction
       (¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) →
       ∃ (r : ℕ) (p : State), 0 < r ∧ p.amplitude ≤ (old r:ℝ) ∧
         p.amplitude ≤ (wanted r:ℝ) ∧ (1 < r → p.amplitude ≤ (late r:ℝ)) ∧
+        PhysicalIterationStandard atlas c scale small blocks.block g F ((scale:ℝ)*μ) r p ∧
         ‖p.low atlas c scale‖ < guard ∧
         (blocks.block (r+1)).grade = samplingGrade r ∧
         4 * (16:ℝ) ≤ ((blocks.block r).velocityPrice:ℝ) ∧
         4 * 16 + (2:ℝ)^(blocks.block (r+1)).grade * (10 * 16^2) ≤ ((blocks.block r).comparisonPrice:ℝ) ∧
-        ∃ low α : ℝ, 0<low ∧ 0<α ∧
-        PhysicalCorrectionOrderAt atlas c scale blocks.block g F μ low α guard r (jointConnectionOrder n observer r) p ∧
+        PhysicalCorrectionOrderAt atlas c scale blocks.block g F μ L α guard r (jointConnectionOrder n observer r) p ∧
         AtomicWideVisitAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
           (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (fields:=fields)
           (χ:=χ) (B:=B) (spray:=spray) (q:=q) (Register n) regLabel rooms tensor basis₀ chart
-          metric nominal tol K η (inverse r) observer g F scale μ blocks c small r p ∧
+          metric nominal tol K η (inverse r) (drift r:ℝ) observer g F scale μ blocks c small r p ∧
         let windows : FeedbackMaterialWindows atlas (ℕ ⊕ ℕ) := ⟨geo,fun _ _ _ => 0,fun _ _ => 1⟩
         ¬ RealizedAtomicLayers (q:=qIndex) tensor dual basis atlas blocks c scale small g F smooth μ hμ unit r p windows (quote r) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -320,24 +331,32 @@ theorem registered_atomic_first_obstruction
     registered_wide_normal_room (n:=n) (k:=qFrame) (M:=M)
       metric positive (tol/2+nominal+η) (2*K) (observer i)
   refine ⟨inverse,posInverse,?_⟩
-  intro loss floor debit allowance Tag finite menu tag extra old wanted slopeBound
+  intro loss floor debit allowance Tag finite menu tag extra
   obtain ⟨limit,alive,half,avail,L,α,hL,hα,reserve,gain,early,hEarly,buy⟩ := front
   let guard := min reserve cap
   have hg : 0 < guard := lt_min gain positiveCap
   let windows : FeedbackMaterialWindows atlas (ℕ ⊕ ℕ) := ⟨geo,fun _ _ _ => 0,fun _ _ => 1⟩
   let offered := fun i => atomicLimit (q:=qIndex) tensor dual basis atlas geo i (quote i)
-  let prepaid : ℕ → Pos := fun i =>
-    ⟨min (old i:ℝ) (offered i:ℝ),lt_min (old i).2 (offered i).2⟩
   obtain ⟨orders,bill⟩ := buy guard hg (min_le_left _ _) loss floor debit allowance
-  obtain ⟨plan,_,_,_,index,receipts,_,_,blocks,ticket,_,_,gate,hgate,request⟩ :=
+  obtain ⟨plan,_,_,_,index,receipts,_,_,blocks,ticket,source,_,gate,hgate,request⟩ :=
     bill (registeredAtomicMenu menu tag) extra
+  have bought := fun i => registered_atomic_block_price (q:=qIndex)
+    tensor dual basis atlas geo collar tag (receipts i) ticket
+  refine ⟨L,α,hL,hα,blocks,guard,hg,(fun i => ⟨(ticket.1 i).1,(ticket.1 i).2.1⟩),source,bought,?_⟩
+  intro drift old wanted slopeBound
   have basePrice : 0 ≤ tol/2+nominal := by positivity
+  have baseDrift : 0 ≤ tol/2+nominal+η := add_nonneg basePrice hη.le
+  choose motionCap goodCap variation using fun i =>
+    registered_owner_plateau (n:=n) (M:=M) («qFrame»:=qFrame) (Fibre:=Fibre)
+      i (observer i) (one i) (tol/2+nominal+η) (drift i:ℝ) baseDrift (drift i).2
+  let prepaid : ℕ → Pos := fun i => ⟨min (old i:ℝ) (min (offered i:ℝ) (motionCap i)),
+    lt_min (old i).2 (lt_min (offered i).2 (goodCap i))⟩
   obtain ⟨aperture,send⟩ := request 1 (tol/2+nominal) (tol/2+nominal) K 66 η
     zero_le_one basePrice basePrice hK.le (by norm_num) hη
   obtain ⟨_,execute⟩ := send (fun _ _ => 1) (fun _ _ => 1) (fun _ _ => ⟨1,one_pos⟩) prepaid
   obtain ⟨fine,finePos,_,_,_,_,_,_,fixed,hFixed,select⟩ := execute wanted
   obtain ⟨μ,hμ,unit,smallμ,_,post,install⟩ := select (slopeBound:ℝ) slopeBound.2
-  refine ⟨blocks,guard,hg,μ,hμ,unit,smallμ,?_⟩
+  refine ⟨μ,hμ,unit,smallμ,?_⟩
   intro size
   obtain ⟨F,scale,narrow,short,installed,jets,rows,⟨stamp,visits⟩,grant⟩ := install (size:ℝ) size.2
   refine ⟨F,scale,narrow,installed.1,?_⟩
@@ -350,15 +369,15 @@ theorem registered_atomic_first_obstruction
     obstruction absent
   have paid : p.amplitude ≤ (prepaid r:ℝ) :=
     under.trans ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _)))
-  have paidLimit : p.amplitude ≤ (offered r:ℝ) := paid.trans (min_le_right _ _)
-  have roomPrice := registered_atomic_block_price (q:=qIndex)
-    tensor dual basis atlas geo collar tag (receipts r) ticket
+  have paidLimit : p.amplitude ≤ (offered r:ℝ) := paid.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have paidDrift : p.amplitude ≤ motionCap r := paid.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have roomPrice := bought r
   have blocked := registered_atomic_exclusion (q:=qIndex) tensor dual basis atlas
     blocks c scale small g F installed.1 μ hμ unit r p windows (quote r)
     carry collar tag (receipts r) ticket paidLimit missing
   refine ⟨r,p,hr,paid.trans (min_le_left _ _),req.trans ((min_le_left _ _).trans (min_le_left _ _)),
-    fun h => (smaller h).trans (min_le_left _ _),valid.2.2.2.2,
-    (ticket.1 (r+1)).1,roomPrice.1,roomPrice.2,L,α,hL,hα,charged,?_,blocked⟩
+    fun h => (smaller h).trans (min_le_left _ _),valid.2.1,valid.2.2.2.2,
+    (ticket.1 (r+1)).1,roomPrice.1,roomPrice.2,charged,?_,blocked⟩
   obtain ⟨names,pulse,held,heldOne,serve⟩ :=
     visits 66 η blocks c small r p L α guard hg (min_le_right _ _)
       _ _ _ early fixed hμ unit installed rows valid.2.2.2.1 valid.2.2.2.2.le charged balls width
@@ -369,22 +388,27 @@ theorem registered_atomic_first_obstruction
   obtain ⟨y,value,hit,centered,w,frame,unit₀,attach⟩ := serve x₀ a ha hx hcore
   refine ⟨y,value,hit,centered,w,frame,unit₀,?_⟩
   refine fun force smooth => ?_
-  have legal : blockExponent r - blockExponent r / 256 ≤ exponent - exponent / 320 := by
-    dsimp only [exponent]
-    linarith only [blockExponent_pos r]
   obtain ⟨N,ht,smallT,thin,inside,whereN,st,met,row,fast,close,affine,spare,
     active,right,motion,rowsN,high,frames⟩ :=
-    attach (sampler r) (exponent-exponent/320) legal
+    attach (sampler r) (exponent-exponent/256) le_rfl
       (registeredRoomForce y u force) (registeredRoomForce_contDiffOn y u smooth)
-  let t : Pos := ⟨66*Real.sqrt (p.amplitude^(exponent-exponent/320)),ht⟩
-  have big : 256*(u:ℝ) ≤ (t:ℝ) := (registered_owner_width r p.positive).ge
+  let t : Pos := ⟨66*Real.sqrt (p.amplitude^(exponent-exponent/256)),ht⟩
+  have driftPaid := variation r p.amplitude p.positive paidDrift N y ht
+    (fun _ hz => (inside hz).2) rowsN high
+  have halfWidth : 256*(u:ℝ) ≤ (t:ℝ)/2 :=
+    (registered_owner_width r p.positive).ge.trans driftPaid.1
+  have big : 256*(u:ℝ) ≤ (t:ℝ) := halfWidth.trans (half_le_self t.2.le)
+  have stay : Metric.closedBall y (256*(u:ℝ)) ⊆ Metric.closedBall y
+      (66*Real.sqrt (p.amplitude^(exponent-exponent/320))) :=
+    Metric.closedBall_subset_closedBall (registered_owner_width r p.positive).ge
   obtain ⟨W,ws,wm,wr,wf,wf₀,transfer,ground,visible,_,_,purchased,support,
     window,interior,_,compact,insideChart⟩ :=
     wide r N y u t (atlas.observationSet c scale (rooms.chart a))
       (atlas.observationSet c scale (rooms.chart a)) (observer r) η force
       le_rfl smallη big inside Subset.rfl met active right rowsN high frames
   exact ⟨N,ht,smallT,thin,inside,whereN,st,met,row,fast,close,affine,spare,active,right,
-    motion,rowsN,high,frames,W,ws,wm,wr,wf,wf₀,transfer,ground,visible,purchased,support,
+    motion,rowsN,high,frames,halfWidth,(fun z hz => driftPaid.2 z (stay hz)),
+    W,ws,wm,wr,wf,wf₀,transfer,ground,visible,purchased,support,
     window,interior,compact,insideChart⟩
 
 #print axioms registered_atomic_first_obstruction
