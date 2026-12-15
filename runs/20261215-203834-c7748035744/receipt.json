@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "neon2-cpu-1-1797367114472",
+  "timestamp_utc": "2026-12-15T20:47:14Z",
+  "commit_sha": "8c3145747774f9904a8ad43ba7da806c2538f24c",
+  "worker_session": "neon2-cpu-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=2 ram=12Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 53,
+    "removed": 51
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.RegisteredAtomicBlockPrice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpatialGridPriceBook.registered_atomic_at_receipt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpatialGridPriceBook.registered_atomic_block_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/RegisteredAtomicBlockPrice.lean": {
+      "bytes": 8454,
+      "git_blob_sha": "0a3daa7ae27b29a8a94d0aba18c70f734e294526"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.RegisteredAtomicBlockPrice",
+      "exit_code": 0,
+      "duration_sec": 502.92,
+      "output_bytes": 4094694
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 8.58,
+      "output_bytes": 6059
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 529.83
+}
