@@ -395,6 +395,7 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
 
 /-- Every selected word of the disjoint-register cross forcing has at least two supporting
 letters, including at least one left-register letter and at least one right-register letter. -/
+omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 theorem twoScaleCross_selected_labels
     (L : Site) (U P : Weight)
     (coverU : MixedPrimaryCover L U) (coverP : MixedPrimaryCover L P)
@@ -425,6 +426,7 @@ theorem twoScaleCross_selected_labels
     exact hkill (Or.inr (Or.inr fun j' => not_not.mp fun hj => hnoR ⟨j', hj⟩))
 
 /-- Exact zero formal mean of the two-scale cross forcing `L.forcing U P U 1`. -/
+omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 theorem twoScaleCross_formalMean_zero
     (L : Site) (U P : Weight)
     (coverU : MixedPrimaryCover L U) (coverP : MixedPrimaryCover L P)
@@ -651,67 +653,68 @@ local notation "fineₛ" => (blockExponent r + 2 * (parₛ).β)
 local notation "tauₛ" => ((parₛ).β + (parₛ).η)
 
 private lemma twoScaleCross_blanks_of_carrier
-    (kernel : MaterialGridKernelCosts)
-    (stable : MaterialGridKernelCosts.rates basis (rawRates 1) = rawRates 1)
+    (raw1 : MixedInverseRates) (kernel : MaterialGridKernelCosts)
+    (stable : MaterialGridKernelCosts.rates basis raw1 = raw1)
+    (par : PhysicalFeedbackParameters n r) (N : ℕ)
     (origin : «ι» → X) (mesh : Pos) (box : Finset (Fin n → ℤ))
     (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
       gridCardinalStencil (nativeChart (site.chart a) (origin a) mesh x) ⊆ box)
     (U P : Weight)
-    (coverU : MixedPrimaryCover live U) (coverP : MixedPrimaryCover live P)
+    (coverU : MixedPrimaryCover (live) U) (coverP : MixedPrimaryCover (live) P)
     (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (hcollar : 2 * materialGridRadius n mesh ≤ site.atlas.radius)
     (hdetRadius : ∀ Δ : ℝ,
-      site.amplitude ^ (parₛ).detLoss ≤ (commonMaterialDeterminantPrice cost.determinant : ℝ) * Δ →
+      site.amplitude ^ par.detLoss ≤ (commonMaterialDeterminantPrice cost.determinant : ℝ) * Δ →
       materialGridRadius n mesh ≤
         (commonMaterialSpectralFraction
-          (fun _ : Fin 3 => kernel.spectralFraction j β basis (rawRates 1)) : ℝ) * Δ)
+          (fun _ : Fin 3 => kernel.spectralFraction j β basis raw1) : ℝ) * Δ)
     {fee : ℝ} (hfee : 1 ≤ fee) (hdetCharge : 2 * fee ≤ (cost.det 1 : ℝ))
-    {high : ℕ} (hOrder : quarticFeedbackSourceOrder m₀ depthₛ 1 ≤ high)
+    {high : ℕ} (hOrder : N ≤ high)
     (hcarrier : ∀ (o : «ι») (idx : Fin n → ℤ),
       let z := nativeGridCenter (origin o) mesh idx
       let mask := physicalGridSourceBody site.atlas site.center site.scale origin mesh o idx
-      let sec := nativeGridPaletteWindow live origin mesh o idx
-      let pal := fourierCellPrimaryPalette live U coverU o sec ∪
-        fourierCellPrimaryPalette live P coverP o sec
+      let sec := nativeGridPaletteWindow (live) origin mesh o idx
+      let pal := fourierCellPrimaryPalette (live) U coverU o sec ∪
+        fourierCellPrimaryPalette (live) P coverP o sec
       closedBall z (materialGridRadius n mesh) ⊆ site.obs o →
-      ∀ l ∈ selectedReturnWordSet pal 3 mask (live.forcing U P U 1 o),
+      ∀ l ∈ selectedReturnWordSet pal 3 mask ((live).forcing U P U 1 o),
       2 ≤ l.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) live j β basis (rawRates 1) kernel high o l z
-        (materialGridRadius n mesh) fineₛ (materialCenterReserve site.amplitude (parₛ).detLoss fee))) :
+      Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis raw1 kernel high o l z
+        (materialGridRadius n mesh) (blockExponent r + 2 * par.β)
+        (materialCenterReserve site.amplitude par.detLoss fee))) :
     let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
-    let G := twoScaleCrossSpectrum live origin mesh box enough U P coverU coverP
+    let G := twoScaleCrossSpectrum (live) origin mesh box enough U P coverU coverP
     let keep := fun a : Fin G.count => 2 ≤ (mixedGridLabel G.labels a).support.card
     (∀ a, (mixedGridLabel G.labels a).support.card ≤ 1) ∨
     ∃ geometry : Cuts → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
-      let W := mixedGridWord live G.labels G.origin geometry a
+      let W := mixedGridWord (live) G.labels G.origin geometry a
       let maskAt := fun y : X => G.partition (mixedGridCell G.labels a)
-        ((live.chart (G.origin (mixedGridCell G.labels a))).symm y)
-      (ratesₛ 1).words j β basis ({W.blank with seed := 1})
-        (site.chart W.source) site.G site.slope site.amplitude
-        (quarticFeedbackSourceOrder m₀ depthₛ 1) ∧
+        (((live).chart (G.origin (mixedGridCell G.labels a))).symm y)
+      raw1.buffered.words j β basis ({W.blank with seed := 1})
+        (site.chart W.source) site.G site.slope site.amplitude N ∧
       W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
       G.body (mixedGridCell G.labels a) ⊆ W.domain ∧
       (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
-      W.exponent = fineₛ ∧
-      site.amplitude ^ (parₛ).detLoss ≤ (cost.buffered.det 1 : ℝ) * W.determinant ∧
+      W.exponent = blockExponent r + 2 * par.β ∧
+      site.amplitude ^ par.detLoss ≤ (cost.buffered.det 1 : ℝ) * W.determinant ∧
       W.samples = G.body (mixedGridCell G.labels a) := by
   intro Cuts G keep
-  have hspec := twoScaleCrossSpectrum_spec live origin mesh box enough U P coverU coverP
+  have hspec := twoScaleCrossSpectrum_spec (live) origin mesh box enough U P coverU coverP
   have hwords := history_fine_words (q := q) G j β basis
-    (fun _ => rawRates 1) (fun _ => kernel) cost (parₛ) origin mesh (fun c => c.val.2)
+    (fun _ => raw1) (fun _ => kernel) cost par origin mesh (fun c => c.val.2)
     (fun c => (hspec.2.2 c).2.1) (fun c => (hspec.2.2 c).2.2.1)
     hcarry hcollar hdetRadius hOrder
   have hres := materialCenterReserve_spec site.positive site.small
-    (show 0 ≤ (parₛ).detLoss from add_nonneg (parₛ).eta_pos.le
-      (mul_nonneg (by positivity) (parₛ).beta_pos.le)) hfee
-  have hfloor : site.amplitude ^ (parₛ).detLoss ≤
-      (cost.det 1 : ℝ) * materialCenterReserve site.amplitude (parₛ).detLoss fee :=
+    (show 0 ≤ par.detLoss from add_nonneg par.eta_pos.le
+      (mul_nonneg (by positivity) par.beta_pos.le)) hfee
+  have hfloor : site.amplitude ^ par.detLoss ≤
+      (cost.det 1 : ℝ) * materialCenterReserve site.amplitude par.detLoss fee :=
     hres.2.2.1.le.trans (mul_le_mul_of_nonneg_right hdetCharge hres.1.le)
   have hraw := hwords (by
     intro a ha hseen
     have hsel : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
       (mixedGridIndex G.labels a).2.property
-    refine ⟨materialCenterReserve site.amplitude (parₛ).detLoss fee, hres.2.1, hfloor, ?_⟩
+    refine ⟨materialCenterReserve site.amplitude par.detLoss fee, hres.2.1, hfloor, ?_⟩
     exact hcarrier (G.origin (mixedGridCell G.labels a)) (mixedGridCell G.labels a).val.2
       hseen (mixedGridLabel G.labels a) hsel ha)
   rcases hraw with hpure | ⟨shape, hshape⟩
@@ -743,7 +746,7 @@ theorem exists_twoScale_cross_response_stage
     (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
       gridCardinalStencil (nativeChart (site.chart a) (origin a) mesh x) ⊆ box)
     (U P : Weight)
-    (coverU : MixedPrimaryCover live U) (coverP : MixedPrimaryCover live P)
+    (coverU : MixedPrimaryCover (live) U) (coverP : MixedPrimaryCover (live) P)
     (hzeroU : U.weight.mean = 0) (hzeroP : P.weight.mean = 0)
     (hleftU : ∀ a, ∃ k, coverU.primary a = Sum.inl k)
     (hrightP : ∀ b, ∃ j', coverP.primary b = Sum.inr j')
@@ -752,74 +755,74 @@ theorem exists_twoScale_cross_response_stage
       (PU.card : ℝ) ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) ∧
       ∀ t : ↥(Finset.univ ×ˢ box),
         x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin mesh box enough t) →
-        fourierCellPrimaryPalette live U coverU t.val.1
-          (nativeGridPaletteWindow live origin mesh t.val.1 t.val.2) ⊆ PU)
+        fourierCellPrimaryPalette (live) U coverU t.val.1
+          (nativeGridPaletteWindow (live) origin mesh t.val.1 t.val.2) ⊆ PU)
     (hroomP : ∀ x : M, ∃ PP : Finset Reg,
       (PP.card : ℝ) ≤ (CP : ℝ) * site.amplitude ^ (-(LP : ℝ)) ∧
       ∀ t : ↥(Finset.univ ×ˢ box),
         x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin mesh box enough t) →
-        fourierCellPrimaryPalette live P coverP t.val.1
-          (nativeGridPaletteWindow live origin mesh t.val.1 t.val.2) ⊆ PP)
+        fourierCellPrimaryPalette (live) P coverP t.val.1
+          (nativeGridPaletteWindow (live) origin mesh t.val.1 t.val.2) ⊆ PP)
     (hCU : coverU.countRate ≤ C) (hLU : coverU.loss ≤ L')
     (hCsum : CU + CP ≤ C) (hLU' : LU ≤ L') (hLP' : LP ≤ L')
     (hmany : C ≤ cost.primaryCount.coefficient)
-    (hloss : (L' : ℝ) ≤ (cost.primaryCount.loss : ℝ) * tauₛ)
     {cap : ℝ} (fraction : Pos)
     (hpaid : ∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1)
-    (hfits : historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates cost ≤ cap)
-    (hsmall : site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
-      winₛ r m₀ rawRates cost fraction)
-    (hwidth : site.exponent = fineₛ)
     (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (hmeshSize : (mesh : ℝ) ≤ 1)
     (hcollar : 2 * materialGridRadius n mesh ≤ site.atlas.radius)
-    (hfitsFine : Real.sqrt (site.amplitude ^ fineₛ) ≤ (mesh : ℝ))
-    (hdetRadius : ∀ Δ : ℝ,
-      site.amplitude ^ (parₛ).detLoss ≤ (commonMaterialDeterminantPrice cost.determinant : ℝ) * Δ →
+    {fee : ℝ} (hfee : 1 ≤ fee) (hdetCharge : 2 * fee ≤ (cost.det 1 : ℝ))
+    {high : ℕ} (hOrder : quarticFeedbackSourceOrder m₀ depthₛ 1 ≤ high) :
+    let par := parₛ
+    let bk := bookₛ
+    let fine := blockExponent r + 2 * par.β
+    let τ := par.β + par.η
+    let vFine : Pos := ⟨Real.sqrt (site.amplitude ^ fine),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+    let G := twoScaleCrossSpectrum (live) origin mesh box enough U P coverU coverP
+    (L' : ℝ) ≤ (cost.primaryCount.loss : ℝ) * τ →
+    historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates cost ≤ cap →
+    site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
+      winₛ r m₀ rawRates cost fraction →
+    site.exponent = fine →
+    Real.sqrt (site.amplitude ^ fine) ≤ (mesh : ℝ) →
+    (∀ Δ : ℝ,
+      site.amplitude ^ par.detLoss ≤ (commonMaterialDeterminantPrice cost.determinant : ℝ) * Δ →
       materialGridRadius n mesh ≤
         (commonMaterialSpectralFraction
-          (fun _ : Fin 3 => kernel.spectralFraction j β basis (rawRates 1)) : ℝ) * Δ)
-    {fee : ℝ} (hfee : 1 ≤ fee) (hdetCharge : 2 * fee ≤ (cost.det 1 : ℝ))
-    {high : ℕ} (hOrder : quarticFeedbackSourceOrder m₀ depthₛ 1 ≤ high)
-    (hcarrier : ∀ (o : «ι») (idx : Fin n → ℤ),
+          (fun _ : Fin 3 => kernel.spectralFraction j β basis (rawRates 1)) : ℝ) * Δ) →
+    (∀ (o : «ι») (idx : Fin n → ℤ),
       let z := nativeGridCenter (origin o) mesh idx
       let mask := physicalGridSourceBody site.atlas site.center site.scale origin mesh o idx
-      let sec := nativeGridPaletteWindow live origin mesh o idx
-      let pal := fourierCellPrimaryPalette live U coverU o sec ∪
-        fourierCellPrimaryPalette live P coverP o sec
+      let sec := nativeGridPaletteWindow (live) origin mesh o idx
+      let pal := fourierCellPrimaryPalette (live) U coverU o sec ∪
+        fourierCellPrimaryPalette (live) P coverP o sec
       closedBall z (materialGridRadius n mesh) ⊆ site.obs o →
-      ∀ l ∈ selectedReturnWordSet pal 3 mask (live.forcing U P U 1 o),
+      ∀ l ∈ selectedReturnWordSet pal 3 mask ((live).forcing U P U 1 o),
       2 ≤ l.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) live j β basis (rawRates 1) kernel high o l z
-        (materialGridRadius n mesh) fineₛ (materialCenterReserve site.amplitude (parₛ).detLoss fee)))
-    (hvelU : ∀ a z, z ∈ site.obs a →
-      live.observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 1)
-        ⟨Real.sqrt (site.amplitude ^ fineₛ),
-          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-        ((bookₛ).2 0) tauₛ 0 z)
-    (hvelP : ∀ a z, z ∈ site.obs a →
-      live.observedVelocityWindow P a (quarticFeedbackSourceOrder m₀ depthₛ 1)
-        ⟨Real.sqrt (site.amplitude ^ fineₛ),
-          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-        ((bookₛ).2 1) tauₛ 1 z) :
-    let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
-    let G := twoScaleCrossSpectrum live origin mesh box enough U P coverU coverP
-    let vFine : Pos := ⟨Real.sqrt (site.amplitude ^ fineₛ),
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 1) kernel high o l z
+        (materialGridRadius n mesh) fine (materialCenterReserve site.amplitude par.detLoss fee))) →
+    (∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 1)
+        vFine (bk.2 0) τ 0 z) →
+    (∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow P a (quarticFeedbackSourceOrder m₀ depthₛ 1)
+        vFine (bk.2 1) τ 1 z) →
     ∃ A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U P U 1 Cuts,
       A.spectrum = G ∧
       A.output.weight.mean = 0 ∧
       HasSomeRightLabel A.output ∧
       (∀ a, 2 ≤ (A.output.label a).support.card) ∧
       A.output.hasLetterOrder 3 ∧
-      live.uses A.output (live.forcing U P U 1) ∧
+      (live).uses A.output ((live).forcing U P U 1) ∧
       HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates cost A ∧
       ∀ b z, z ∈ site.obs b →
-        live.observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ 2)
-          vFine ((bookₛ).2 2) tauₛ 2 z := by
-  intro Cuts G vFine
-  have hspec := twoScaleCrossSpectrum_spec live origin mesh box enough U P coverU coverP
-  let coverXP := enlargePrimaryCover live coverU C L' hCU hLU
+        (live).observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ 2)
+          vFine (bk.2 2) τ 2 z := by
+  intro par bk fine τ vFine Cuts G hloss hfits hsmall hwidth hfitsFine hdetRadius hcarrier hvelU hvelP
+  have hspec := twoScaleCrossSpectrum_spec (live) origin mesh box enough U P coverU coverP
+  let coverXP := enlargePrimaryCover (live) coverU C L' hCU hLU
   have hrooms : roomPaletteBound site phase wave G coverXP :=
     twoScaleCross_roomPaletteBound site phase wave origin mesh box enough U P coverU coverP
       CU CP LU LP hroomU hroomP hCU hLU hCsum hLU' hLP'
@@ -830,7 +833,7 @@ theorem exists_twoScale_cross_response_stage
     intro a
     have hmem : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
       (mixedGridIndex G.labels a).2.property
-    exact twoScaleCross_selected_labels live U P coverU coverP hzeroU hzeroP hleftU hrightP
+    exact twoScaleCross_selected_labels (live) U P coverU coverP hzeroU hzeroP hleftU hrightP
       (G.origin (mixedGridCell G.labels a)) (G.palette (mixedGridCell G.labels a))
       (G.body (mixedGridCell G.labels a)) hmem
   have hnoSingle : ∀ a : Fin G.count, ¬ ((mixedGridLabel G.labels a).support.card ≤ 1) :=
@@ -856,7 +859,7 @@ theorem exists_twoScale_cross_response_stage
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro a ha
     exact hnoSingle a (Finset.mem_filter.mp ha).2
-  have hone : quarticModeBill live (1 : Fin 3).succ (quarticFeedbackBase m₀ depthₛ 1) dummyHarm
+  have hone : quarticModeBill (live) (1 : Fin 3).succ (quarticFeedbackBase m₀ depthₛ 1) dummyHarm
       (fun a => (mixedGridLabel G.labels a).support.card ≤ 1) := by
     intro b z _
     constructor
@@ -866,8 +869,9 @@ theorem exists_twoScale_cross_response_stage
     · intro k _
       rw [hfiltEmpty, Finset.sum_empty, mul_zero]
       exact Real.rpow_nonneg site.positive.le _
-  have hblanks := twoScaleCross_blanks_of_carrier (q := q) j β basis site phase wave r m₀ rawRates cost
-    kernel stable origin mesh box enough U P coverU coverP hcarry hcollar hdetRadius hfee hdetCharge
+  have hblanks := twoScaleCross_blanks_of_carrier (q := q) j β basis site phase wave r cost
+    (rawRates 1) kernel stable par (quarticFeedbackSourceOrder m₀ depthₛ 1)
+    origin mesh box enough U P coverU coverP hcarry hcollar hdetRadius hfee hdetCharge
     hOrder hcarrier
   obtain ⟨A, hAspec, hAmean, hAord, _, hAuses, _, _, hAreceipts⟩ :=
     history_complete_split (q := q) j β basis site phase wave G r m₀ rawRates cost
@@ -891,7 +895,7 @@ theorem exists_twoScale_cross_response_stage
     have hmem : mixedGridLabel A.spectrum.labels a ∈
         A.spectrum.labels (mixedGridCell A.spectrum.labels a) :=
       (mixedGridIndex A.spectrum.labels a).2.property
-    exact twoScaleCross_selected_labels live U P coverU coverP hzeroU hzeroP hleftU hrightP
+    exact twoScaleCross_selected_labels (live) U P coverU coverP hzeroU hzeroP hleftU hrightP
       (A.spectrum.origin (mixedGridCell A.spectrum.labels a))
       (A.spectrum.palette (mixedGridCell A.spectrum.labels a))
       (A.spectrum.body (mixedGridCell A.spectrum.labels a)) hmem
@@ -912,8 +916,7 @@ theorem exists_twoScale_cross_response_stage
     hAord, hAuses (fun a ha => False.elim (hnoSingle a ha)), hAreceipts, ?_⟩
   intro b z hz
   have hw := hread 2 (by decide) b z hz
-  rw [← hbookEq] at hw
-  exact hw
+  exact hbookEq.symm ▸ hw
 
 end CrossStage
 
