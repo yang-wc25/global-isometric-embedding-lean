@@ -104,7 +104,9 @@ private theorem metric_section_same_fibre (h : S ≃L[ℝ] StrongDual ℝ S)
   change r = s
   by_contra bad
   have hit := pos (r-s) (sub_ne_zero.mpr bad)
-  rw [map_sub,ContinuousLinearMap.sub_apply,hr,hs,sub_self] at hit
+  rw [map_sub h r s] at hit
+  change 0 < h r (r-s) - h s (r-s) at hit
+  rw [hr,hs,sub_self] at hit
   exact (lt_irrefl (0:ℝ)) hit
 
 /-- A constant change of row coordinates, depending only on the mark.
@@ -375,7 +377,7 @@ theorem exists_positive_source_lift
       PhysicalSourceRowGeometry j μ «G» frame strength Ω Z b b N cG G₀ R₀ R_B F₀ E₀ →
       ForcingJet N b Ω Z (normalSynthesisMap j μ «G» frame strength) P := by
   let M := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*R₀
-  have hm : 0 ≤ M := mul_nonneg (norm_nonneg _) hr
+  have hm : 0 ≤ M := mul_nonneg (norm_nonneg (Coefficients.ReachedShape.assembleShapeRows q j)) hr
   obtain ⟨U,hU,buy⟩ := positive_section_on_samples (n:=n) (q:=q) (S:=S) N M R_B hm hi
   let sharp := (InnerProductSpace.toDual ℝ Q).symm.toContinuousLinearEquiv.toContinuousLinearMap
   let L : (Q →L[ℝ] S) →L[ℝ] (StrongDual ℝ S →L[ℝ] Q) :=
@@ -387,7 +389,7 @@ theorem exists_positive_source_lift
   have delta (k : ℕ) (h : 1 ≤ k) (hk : k ≤ N) (y : X) (hy : y ∈ Z) :
       (b:ℝ)^k*‖iteratedFDeriv ℝ k B y‖ ≤ M :=
     (material_positive j geo op inside k h hk y hy).trans
-      (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hr hb) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hr hb) (norm_nonneg (Coefficients.ReachedShape.assembleShapeRows q j)))
   have inverse := buy b Ω Z B op inside geo.onto geo.inverse geo.rowSmooth delta
   have raised := ForcingJet.linear op inside L inverse
   obtain ⟨regular,budget⟩ := geo.strengthenedFrame_jets op inside hf he
