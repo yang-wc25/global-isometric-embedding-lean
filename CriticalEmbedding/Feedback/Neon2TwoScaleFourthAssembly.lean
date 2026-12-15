@@ -917,7 +917,21 @@ theorem physicalGramCoefficients_append_left
       physicalGramCoefficients (C.carriers φ wave) (A.carriers φ wave) e z u v := by
   rw [physicalGramCoefficients_eq_slot_sum, physicalGramCoefficients_eq_slot_sum,
     physicalGramCoefficients_eq_slot_sum]
-  rw [Fintype.sum_option, Fintype.sum_option, Fintype.sum_option]
+  have hsplit (W : MixedPhysicalWeight κ n M) :
+      (∑ i : Option (Fin W.weight.count), ∑ j : Option (Fin A.weight.count),
+        gramSlotTerm ((W.carriers φ wave).slotLabel i) ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u i)
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) =
+      (∑ j : Option (Fin A.weight.count),
+        gramSlotTerm ((W.carriers φ wave).slotLabel none) ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u none)
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) +
+      (∑ i : Fin W.weight.count, ∑ j : Option (Fin A.weight.count),
+        gramSlotTerm ((W.carriers φ wave).slotLabel (some i)) ((A.carriers φ wave).slotLabel j)
+          (realVelocityCoefficients (WeightCarrierTable.integer W.weight W.label φ wave) e z u (some i))
+          (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z v j)) :=
+    Fintype.sum_option _
+  rw [hsplit (appendMixedWeight B C), hsplit B, hsplit C]
   have hC0 : realVelocityCoefficients (WeightCarrierTable.integer C.weight C.label φ wave) e z u none = 0 :=
     realVelocityCoefficients_none_of_mean_zero _ hCmean e z u
   have hC0sum : (∑ j : Option (Fin A.weight.count),
@@ -1007,7 +1021,7 @@ theorem formalTrigMean_scale_self
       add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
     apply Finset.sum_congr rfl; intro i _
     apply Finset.sum_congr rfl; intro j _
-    congr 1 <;> (split_ifs <;> rfl)
+    rfl
   rw [hEq (scaleMixedWeight P c), hEq P, Finset.mul_sum]
   apply Finset.sum_congr rfl; intro i _
   rw [Finset.mul_sum]
@@ -1059,9 +1073,6 @@ theorem physicalGram_zero_dc_of_disjoint_registers
     simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
       Sum.elim_inl, Sum.elim_inr, Prod.fst_zero, Prod.snd_zero, inner_zero_left, inner_zero_right,
       add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
-    apply Finset.sum_congr rfl; intro i _
-    apply Finset.sum_congr rfl; intro j _
-    congr 1 <;> (split_ifs <;> rfl)
     apply Finset.sum_eq_zero; intro p _
     apply Finset.sum_eq_zero; intro q _
     cases q with
@@ -1202,7 +1213,8 @@ theorem cross_twoScale_gram_support_of_nonzero
         | some j =>
           have hne₁ : A.label i - B.label j ≠ m := fun h ↦ hbad (hgood i j m (Or.inl h.symm))
           have hne₂ : A.label i + B.label j ≠ m := fun h ↦ hbad (hgood i j m (Or.inr h.symm))
-          simp [gramSlotTerm, LiftedWeightCarriers.slotLabel, hne₁, hne₂]
+          simp [gramSlotTerm, LiftedWeightCarriers.slotLabel, MixedPhysicalWeight.carriers,
+            LiftedWeightCarriers.integer, hne₁, hne₂]
     constructor
     · simp only [Prod.fst_sum, Finsupp.finsetSum_apply]
       exact Finset.sum_eq_zero fun p _ ↦ Finset.sum_eq_zero fun q _ ↦ (hterm p q).1
@@ -1276,7 +1288,8 @@ theorem cross_twoScale_gram_rev_support_of_nonzero
         | some i =>
           have hne₁ : B.label j - A.label i ≠ m := fun h ↦ hbad (hgood j i m (Or.inl h.symm))
           have hne₂ : B.label j + A.label i ≠ m := fun h ↦ hbad (hgood j i m (Or.inr h.symm))
-          simp [gramSlotTerm, LiftedWeightCarriers.slotLabel, hne₁, hne₂]
+          simp [gramSlotTerm, LiftedWeightCarriers.slotLabel, MixedPhysicalWeight.carriers,
+            LiftedWeightCarriers.integer, hne₁, hne₂]
     constructor
     · simp only [Prod.fst_sum, Finsupp.finsetSum_apply]
       exact Finset.sum_eq_zero fun q _ ↦ Finset.sum_eq_zero fun p _ ↦ (hterm q p).1
@@ -1557,7 +1570,9 @@ def quarticWeightPrices_stage1_of_stage0_scale
     nativePacketBound_const_smul_local e he hz (m + 2) c P₀.meanSmooth p₀.mean,
     fun j ↦ nativePacketBound_const_smul_local e he hz (m + 2) c (P₀.realSmooth j) (p₀.packet j),
     ?_, ?_, ?_⟩
-  · simp only [Fin.val_one, Nat.cast_one, hsqrt, hsq, ← Finset.mul_sum, ← mul_add]
+  · dsimp only [scaleQuarticWeight]
+    simp only [Fin.val_one, Nat.cast_one, hsqrt, hsq]
+    rw [← Finset.mul_sum, ← mul_add]
     have hsplit : h * (|c| * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) =
         (Real.sqrt h * |c|) * (Real.sqrt h * (p₀.meanPrice + ∑ j, p₀.packetPrice j)) := by
       calc
@@ -1669,7 +1684,7 @@ theorem scaleNormalMeanChart_position {S₀ : Type*} [NormedAddCommGroup S₀] [
     (M₀ : NormalMeanChart (n := n) S₀ d F e σ) (c : ℝ) (z : X) :
     (scaleNormalMeanChart M₀ c).position z = c • M₀.position z := by
   simp only [NormalMeanChart.position, NormalMeanChart.coefficient, scaleNormalMeanChart,
-    metricRowCoefficient, ContinuousLinearMap.smul_comp, smul_comm (-1 / 2 : ℝ) c, map_smul]
+    Phase1.metricRowCoefficient, ContinuousLinearMap.smul_comp, smul_comm (-1 / 2 : ℝ) c, map_smul]
 
 /-- Scaling a `QuarticMeanField` by `c` scales its `NormalMeanReading` by `c`. -/
 theorem normalMeanReading_scale {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
@@ -1700,7 +1715,7 @@ theorem normalMeanReading_scale {F : M → Y} {e : OpenPartialHomeomorph M X} {�
     apply notMem_tsupport_iff_eventuallyEq.mpr
     filter_upwards [h0] with x hx
     change c • P.field x = 0
-    rw [hx, smul_zero]
+    simp only [hx, Pi.zero_apply, smul_zero]
 
 theorem finiteNormalMean_scale {α : Type*} (I : Finset α) (P : α → QuarticMeanField n M) (c : ℝ) :
     (finiteNormalMean I (fun t ↦ scaleMeanField (P t) c)).field =
@@ -1719,12 +1734,9 @@ theorem meanObservationPrice_mono {f : X → Y} {z : X} {m₁ m₂ : ℕ} {δ : 
   | zero => exact le_rfl
   | succ d ih =>
     refine ih.trans ?_
-    have hstep : (∑ j : Fin (m₁ + d + 1 + 3), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) =
-        (∑ j : Fin (m₁ + d + 3), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) +
-        δ ^ (m₁ + d + 3) * ‖iteratedFDeriv ℝ (m₁ + d + 3) (fderiv ℝ f) z‖ := by
-      rw [show m₁ + d + 1 + 3 = (m₁ + d + 3) + 1 by omega, Fin.sum_univ_castSucc]
-      rfl
-    rw [hstep]
+    change (∑ j : Fin (m₁ + d + 3), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) ≤
+      ∑ j : Fin ((m₁ + d + 3) + 1), δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖
+    rw [Fin.sum_univ_castSucc]
     exact le_add_of_nonneg_right (mul_nonneg (pow_nonneg hδ _) (norm_nonneg _))
 
 theorem meanObservationPrice_scale_le (P : QuarticMeanField n M)
@@ -2107,7 +2119,10 @@ def materialGridMeanData_stage2_of_aux_stage0_data
   · intro a z hz k hk
     have hpow : (Real.sqrt site.amplitude) ^ ((0 : Fin 3).succ.val + 1) = site.amplitude := by
       simpa only [Fin.val_succ, Fin.val_zero] using hsq
-    simpa only [hpow] using mean₀.paidError a z hz k (hk.trans hgrade)
+    have h := mean₀.paidError a z hz k (hk.trans hgrade)
+    change (Real.sqrt site.amplitude) ^ ((0 : Fin 3).succ.val + 1) * mean₀.error a z k ≤
+      (rawCost₀.meanError 0 : ℝ) * site.amplitude ^ (2 + 1 / 8 : ℝ) at h
+    rwa [hpow] at h
 
 end Stage2MeanClosure
 
@@ -2140,7 +2155,8 @@ private theorem fullIntegerVelocityOperators_scale
     | none =>
       change actualVelocity (I := IM) (0 : M → Y) (e.symm z) =
         c • actualVelocity (I := IM) (0 : M → Y) (e.symm z)
-      simp only [actualVelocity_zero, smul_zero]
+      ext u
+      simp [actualVelocity_zero]
     | some j =>
       exact ambientDerivative_const_rescale (W.weight.imagField j) (hImag j) c (e.symm z)
   unfold fullIntegerVelocityOperators
@@ -2148,7 +2164,7 @@ private theorem fullIntegerVelocityOperators_scale
   rw [hvelR, hvelI]
   constructor <;>
     (ext u; simp only [WeightCarrierTable.integer, sub_apply, smul_apply,
-      ContinuousLinearMap.comp_apply, smul_sub, smul_comm _ c])
+      ContinuousLinearMap.comp_apply, smul_sub, smul_comm _ c]; rfl)
 
 /-- **Promote `observedVelocityWindow` from `prior = 0` to `prior = 1` under `scaleMixedWeight P₀ c`.**
 This directly witnesses that a `τ`-scaled amplitude `A₀ = C_A * h ^ (-2 * L_A * τ) * δ ^ (-3)`
