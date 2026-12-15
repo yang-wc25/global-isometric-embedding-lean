@@ -35,13 +35,12 @@ variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDim
     (center : X) (d : Pos) (ξ : StrongDual ℝ X) (Ω : Set X)
     (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
     (mass ambient full gain : ℝ)
-local notation "Pair" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 
 /-- The actual charge rectangle, not an order-zero sample. -/
 def SelectedDoublePrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (N p : ℕ)
     (center : X) (d : Pos) (ξ : StrongDual ℝ X) (Ω : Set X)
     (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
-    (mass ambient full gain : ℝ) (H₁ : Pair) : Prop :=
+    (mass ambient full gain : ℝ) (H₁ : (E n → StrongDual ℝ S) × (E n → StrongDual ℝ S)) : Prop :=
   let P := fun z ↦ metricKernelProjection (met z) (row z)
   let R := (row center).ker
   let Full := fun (H : X → StrongDual ℝ S) ↦
@@ -57,7 +56,7 @@ def SelectedDoublePrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (N p : ℕ)
     ∀ a ≤ p, ∀ l ≤ N, ∀ y : X,
     ‖y‖^a * ‖iteratedFDeriv ℝ l g y‖ ≤ gain*mass*‖s‖*(d:ℝ)
 
-theorem selected_double_conjugate (H₁ : Pair) (op : IsOpen Ω)
+theorem selected_double_conjugate (H₁ : (E n → StrongDual ℝ S) × (E n → StrongDual ℝ S)) (op : IsOpen Ω)
     (paid : SelectedDoublePrice j N p center d ξ Ω met row mass ambient full gain H₁) :
     SelectedDoublePrice j N p center d ξ Ω met row mass ambient full gain (H₁.1,-H₁.2) := by
   refine ⟨fun B sub => ⟨(paid.1 B sub).1,ForcingJet.neg op sub (paid.1 B sub).2⟩,
@@ -75,7 +74,12 @@ theorem selected_double_conjugate (H₁ : Pair) (op : IsOpen Ω)
       rw [Function.comp_apply,Complex.conjLIE_apply,hg]
       have two : conj (2:ℂ) = 2 := by
         rw [show (2:ℂ) = 1 + 1 by norm_num,map_add,map_one]
-      simp [map_div₀,two] <;> ring) a ha l hl y
+      have flip (u v : ℝ) : conj (((u:ℂ)+Complex.I*((-v:ℝ):ℂ))/2) =
+          ((u:ℂ)+Complex.I*(v:ℂ))/2 := by
+        simp [map_div₀,two] <;> ring
+      let z := center + (d:ℝ) • t
+      let r := metricKernelProjection (met z) (row z) s
+      exact flip (H₁.1 z r) (H₁.2 z r)) a ha l hl y
     rw [Complex.conjLIE.norm_iteratedFDeriv_comp_left g y l] at bound
     exact bound
 #print axioms selected_double_conjugate
