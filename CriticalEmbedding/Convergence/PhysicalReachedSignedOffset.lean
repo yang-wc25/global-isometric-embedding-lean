@@ -93,6 +93,18 @@ theorem linear_derivative_jet {V:Type*} [NormedAddCommGroup V] [NormedSpace ℝ 
   exact (L.hasFDerivAt.comp x
     ((smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt).fderiv
 
+private theorem signed_bilinear_price {V U:Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (F : V →L[ℝ] V →L[ℝ] U) :
+    ∃ price:ℝ, 0≤price ∧ ∀ (x y:V) (a b:ℝ),
+      ‖x‖≤a → ‖y‖≤b → ‖F x y‖≤price*a*b := by
+  refine ⟨‖F‖,F.opNorm_nonneg,?_⟩
+  intro x y a b hx hy
+  exact ((F x).le_opNorm y).trans (mul_le_mul
+    ((F.le_opNorm x).trans (mul_le_mul_of_nonneg_left hx F.opNorm_nonneg))
+    hy (norm_nonneg _) (mul_nonneg F.opNorm_nonneg ((norm_nonneg _).trans hx)))
+
 /-- Use the same material right pair in both the motion and residue.
 The raw connection enters with exactly one power of the buffer. -/
 theorem signed_offset_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
@@ -109,11 +121,11 @@ theorem signed_offset_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
         (localOffset d 2 c (read ξ) (fun i ↦ read (EuclideanSpace.proj i)) G f)
         (((d:ℝ)/b)*R*‖q‖*schwartzPacketPrice (N+2) (N+1) f) := by
   let bill : (X→L[ℝ]ℝ)→L[ℝ](X→L[ℝ]ℝ)→L[ℝ](S→L[ℝ]ℝ):=ambientMixedAngularPencil j
+  obtain ⟨billPrice,billNN,billCap⟩:=signed_bilinear_price bill
   let range := V + ∑ i : Fin n, ‖(EuclideanSpace.proj i : X→L[ℝ]ℝ)‖
-  let L:=2*‖Complex.ofRealCLM‖*(‖bill‖*range*V)
+  let L:=2*‖Complex.ofRealCLM‖*(billPrice*range*V)
   let B:=L*A+signsCost N*((2:ℝ)^N*H*A)
   have big : V≤range := le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)
-  have billNN : 0≤‖bill‖:=norm_nonneg bill
   have nonnegL : 0≤L:=by
     have hn:=hv.trans big
     exact mul_nonneg (by positivity) (mul_nonneg (mul_nonneg billNN hn) hv)
@@ -131,9 +143,7 @@ theorem signed_offset_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
     have fprice : ‖F‖≤L := by
       refine signedRead_price sign _ ?_
       intro i
-      exact ((bill ζ).le_opNorm _).trans (mul_le_mul
-        ((bill.le_opNorm _).trans (mul_le_mul_of_nonneg_left cap billNN))
-        ((norm_le_pi_norm β i).trans right) (norm_nonneg _) (mul_nonneg billNN (hv.trans big)))
+      exact billCap ζ (β i) range V cap ((norm_le_pi_norm β i).trans right)
     have ev : ‖(ContinuousLinearMap.apply ℝ S q : (S→L[ℝ]S)→L[ℝ]S)‖ ≤ ‖q‖ :=
       ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg q) fun T ↦ (T.le_opNorm _).trans_eq (mul_comm _ _)
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul fprice ev (norm_nonneg _) nonnegL)
