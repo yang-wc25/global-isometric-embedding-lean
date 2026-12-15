@@ -117,7 +117,7 @@ theorem original_ordinary_increment_normalized {n₁ N m k₀:ℕ} {X:Type*} [To
     change ContDiffAt ℝ (k+2:ℕ) (fun t => (r:ℝ)⁻¹ • (prior (x+(r:ℝ) • t)-prior x)) 0
     have oldAt:ContDiffAt ℝ (k+2:ℕ) prior (x+(r:ℝ) • (0:CriticalEmbedding.E n₁)) := by
       simpa only [smul_zero,add_zero] using hold
-    exact ((oldAt.comp 0 aff).sub contDiffAt_const).const_smul _
+    exact ((oldAt.comp 0 aff).sub contDiffAt_const).const_smul ((r:ℝ)⁻¹)
   apply added_profile_positive_jet (nativePosition prior x r) (nativePosition stepMap x r) Z
     ((L*(r:ℝ)) • Z 0) (L*(r:ℝ)) k scaled hz
   exact Filter.Eventually.of_forall (fun t=>ordinaryStep_native data cols h i r (L*(r:ℝ)) e x t)
@@ -344,7 +344,8 @@ theorem exists_preterminal_circle_increment_price {n₁ N m k:ℕ} (J:ℕ) (φ:E
     iteratedFDeriv ℝ (j+2) (nativePosition (h.F ∘ (e.symm:E n₁→E n₁)) c s) y)‖≤_
   rw [eqn,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (div_nonneg s.property.le r.property.le) _)]
   by_cases zeroOrder:j=0
-  · simpa only [if_pos zeroOrder,zeroOrder,pow_zero,one_mul] using pure
+  · rw [if_pos zeroOrder]
+    simpa only [zeroOrder,pow_zero,one_mul] using pure
   · rw [if_neg zeroOrder]
     exact (mul_le_mul_of_nonneg_left pure (pow_nonneg (div_nonneg s.property.le r.property.le) _)).trans
       (ratio_power_fee ratio τ₁ hH.le j (Nat.pos_of_ne_zero zeroOrder))
@@ -542,7 +543,9 @@ theorem exists_original_preterminal_history_price_at_payment_grade {m₀ k:ℕ} 
     exact b.trans (mul_le_mul_of_nonneg_left limit factorNN)
   have accu (d:ℕ) (dm:d≤m₀):‖qjet (old d).F-qjet init‖≤(d:ℝ)*(factor*fee):=by
     induction d with
-    | zero=>simp [old,ordinaryPrefix]
+    | zero =>
+      change ‖qjet init-qjet init‖ ≤ ((0:ℕ):ℝ)*(factor*fee)
+      simp
     | succ d ih=>
       let i:Fin m₀:=⟨d,by omega⟩
       calc ‖qjet (old (d+1)).F-qjet init‖≤‖qjet (old (d+1)).F-qjet (old d).F‖+
@@ -662,8 +665,9 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
       ((((win.smooth_immersed (m₀+1)).1 (coords x)).comp x
         (contMDiffAt_symm_of_mem_maximalAtlas (atlas.smoothChart i) targetHit)).contDiffAt).of_le (by simp)
     have affine:ContDiffAt ℝ (k+2:ℕ) (fun y:E n=>center+(s:ℝ) • y) z:=
-      contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
-    exact ((chart.comp z affine).sub contDiffAt_const).const_smul _
+      contDiffAt_const.add (contDiffAt_id.const_smul (s:ℝ))
+    change ContDiffAt ℝ (k+2:ℕ) (fun y:E n => (s:ℝ)⁻¹ • ((pre ∘ coords) (center+(s:ℝ) • y)-(pre ∘ coords) center)) z
+    exact ((chart.comp z affine).sub contDiffAt_const).const_smul ((s:ℝ)⁻¹)
   have terminal:=divided_window_curvature (J:=J+1) w valid out offset same B bill k (by omega) z hz actual
   rw [which,old,smul_sub] at terminal
   have triangle:‖jet out‖≤‖jet out-jet (native pre)‖+
