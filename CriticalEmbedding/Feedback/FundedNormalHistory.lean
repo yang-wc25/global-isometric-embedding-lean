@@ -269,7 +269,11 @@ def fundedFourthSmall (B : QuarticMeanField n M)
   · intro y hy
     have vanish := funded_demand_strain site means a op (fun i ↦ Fin.elim0 i)
       (fun i ↦ Fin.elim0 i) u v hy
-    rw [vanish,Finset.univ_eq_empty,Finset.sum_empty,sub_zero]
+    change -inner ℝ (fderiv ℝ f y u) (fderiv ℝ f y v) -
+      quarticPacketComponent (site.chart a) u v
+        (linearStrain site.slope site.G (finiteNormalMean Finset.univ means).field) y =
+      -inner ℝ (fderiv ℝ f y u) (fderiv ℝ f y v)
+    rw [vanish,Finset.univ_eq_empty,Finset.sum_empty,sub_zero] <;> rfl
   refine ⟨⟨_,op,hit,(gram.smooth _ hit).of_le (by simp),?_⟩⟩
   rw [iteratedFDerivWithin_of_isOpen k op hit]
   exact (gram.budget.2.2 k hk z (mem_singleton _)).trans compare
@@ -769,7 +773,7 @@ def _root_.CriticalEmbedding.Endpoint.NormalMeanChart.fundedDivided
     have projection := project (firstJetNormal (fderiv ℝ B z)) (firstJetNormal (fderiv ℝ F z)) jets.1
     rw [N.shape z hz u v,projection,jets.2 u v]
     change ((site.scale:ℝ)*site.slope)⁻¹ • _=_
-    simp only [map_smul,smul_smul,mul_inv_rev]
+    simp only [map_smul,smul_smul,mul_inv_rev] <;> rfl
 
 /-- Both the inactive and active readings survive on the very same
 open set and with the same reading function. -/
