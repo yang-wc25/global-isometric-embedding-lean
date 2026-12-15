@@ -57,13 +57,13 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
     let fee:=fun k:ℕ ↦ packetTransportPrice T k*((max 1 (δ/lambda₀))^k*cost)
     (∀(ob:OpenPartialHomeomorph M X) (z:X), ob∈maximalAtlas IM ∞ M →
       z∈ob.target → ob.symm z∈e.source → e (ob.symm z)∈Z →
-      ∀k:ℕ,k≤g → ∀u v:X, ∀ ω principal:X→ℂ, (∀y,ω y≠0) →
+      ∀k:ℕ,k≤g → ∀u v:X, ∀ carrierObs principal:X→ℂ, (∀y,carrierObs y≠0) →
         let back:=(e:M→X) ∘ (ob.symm:X→M)
         (∀l,1≤l→l≤k+1→‖iteratedFDeriv ℝ l back z‖≤T^l) →
         (∀ᶠ y in 𝓝 z, let p:=tensor.symm (symmetricSquareProduct X (fderiv ℝ back y u) (fderiv ℝ back y v))
-          ω y=carrier (back y) ∧ principal y=(rows.1 (back y) p:ℂ)+Complex.I*(rows.2 (back y) p:ℂ)) →
+          carrierObs y=carrier (back y) ∧ principal y=(rows.1 (back y) p:ℂ)+Complex.I*(rows.2 (back y) p:ℂ)) →
         Nonempty (QuarticModeGerm out site.reference ob u v z k site.σ δ lambda₀
-          (fee k*(‖u‖*‖v‖)) ω principal)) →
+          (fee k*(‖u‖*‖v‖)) carrierObs principal)) →
     (∀ b z,z∈site.obs b →
       NativePacketBound (site.chart b) z g δ out.realField
         (if (site.chart b).symm z∈tsupport out.realField then value else 0)) →
@@ -91,11 +91,11 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
   intro L g e s rows carrier cover owner body within₀ window supported T δ fee read move G t orient paid old active
   let principal:=fun b ↦ observedIntegerPrincipal e (site.chart b) e.target
     (integerReturnPrincipal tensor rows)
-  let ω:=fun b ↦ materialIntegerPhase s (L.phase b) (L.wavelength b)
+  let carrierObs:=fun b ↦ materialIntegerPhase s (L.phase b) (L.wavelength b)
   let data:QuarticComponentData n idx G.count :=
     {old with
       wavelength:=fun l ↦ if l=t then lambda₀ else old.wavelength l
-      carrier:=fun b l ↦ if l=t then ω b else old.carrier b l
+      carrier:=fun b l ↦ if l=t then carrierObs b else old.carrier b l
       principal:=fun b l ↦ if l=t then principal b else old.principal b l
       packetValue:=fun b z l ↦ if l=t then
         (if (site.chart b).symm z∈tsupport out.realField then value else 0) else old.packetValue b z l
@@ -133,7 +133,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
     let ob:=site.chart b
     by_cases meet:z∈integerModeSolveOverlap e ob e.target
     · have hit:ob.symm z∈e.source:=meet.1.2
-      have align:ω b z=carrier (e (ob.symm z)):=by
+      have align:carrierObs b z=carrier (e (ob.symm z)):=by
         change (∏ l ∈ s.support, Complex.exp (Complex.I*
           ((phase l (ob.symm z)/wave l : ℝ):ℂ))^(s l)) =
           ∏ l ∈ s.support, Complex.exp (Complex.I*
