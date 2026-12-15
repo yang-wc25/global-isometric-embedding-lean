@@ -533,7 +533,7 @@ theorem elect_curvature_with_registered_pulse_for (full : Bool) (observer : ℕ 
       (hu:=pl.smooth) (heightSmooth:=hh) (hi:=pl.immersive) (door:=pl.door) (weak:=weak) (fields:=fields)
       (radii:=width) (slopes:=amplitude₀) (rp:=p) (up:=pulse₀) (polarGap:=doors)
       (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray)
-      (parameter:=q) (ord:=ord t) (pulseRatio:=pulseR t) (terminalRatio:=termR τ t)
+      (parameter:=q) («ord»:=ord t) (pulseRatio:=pulseR t) (terminalRatio:=termR τ t)
       tensor refSmooth rawSmooth solved.2.1 heldPos ranged (fun l => (layer l).1) basis₀ g
       refImm rad geom rot hd hsf hds smoothWeight chart charts anchor
     have selected := original.2 (centers i₀) e y hy (by rw [value]; exact Metric.ball_subset_closedBall insideWindow)
@@ -551,7 +551,7 @@ theorem elect_curvature_with_registered_pulse_for (full : Bool) (observer : ℕ 
       (weak:=weak) (fields:=fields) (radii:=width) (slopes:=amplitude₀) (rp:=p) (up:=pulse₀)
       (gap:=doors) (names:=names) (S:=seeds.original anchor) (basis:=seeds.basis anchor)
       (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
-      (ord:=ord t) (pulseRatio:=pulseR t) (terminalRatio:=termR τ t)
+      («ord»:=ord t) (pulseRatio:=pulseR t) (terminalRatio:=termR τ t)
       tensor basis₀ (chart i₀) (centers i₀) e y hy _ _ _
       positivePrice.1.le positivePrice.2.le original.1.le selected
     refine ⟨y,?_⟩
