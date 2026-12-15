@@ -155,7 +155,7 @@ theorem mixed_registered_power {V W S I:Type*}
     (nativeSamplingUnitBall_compact l).measure_lt_top.ne
     ((a^dim)⁻¹) (C*(h^(par.η/2))^((order:ℝ)⁻¹)) G H (by positivity) (by positivity) gn ang
   have asFee : ENNReal.ofReal (μ.real K*H + μ.real K*ν.real L₁*G) = ↑fee :=
-    ENNReal.ofReal_coe_nnreal fee
+    ENNReal.ofReal_coe_nnreal
   obtain ⟨h₁,h₂,bound⟩ := mixed_registered_radial_pair drawing arity other i₁ i₂
     j basis rows two u v hu hv chart par c₁ c₂ hp small radius floor nonneg first second tested
     fee pair quadratics normed (bill.trans_eq asFee) le_rfl
