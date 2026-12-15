@@ -185,14 +185,14 @@ theorem signed_rows_at_measured_sample (floor cap : ℝ) (lower : 0 < floor) (up
     have first (f : SchwartzMap Model ℂ) :=
       measured_whitened_rows H data.2.2.1 pair.1 pair.2 data.2.2.2.1 2 e S read energy i f y
     have actual := congrArg (fun f : SchwartzMap Model ℂ ↦ tr f y) (eqn i)
-    dsimp only at actual
-    change tr (physicalSchwartzRow 2 (U.col i) false X - physicalSchwartzRow 2 (U.col i) true Y) y =
-      tr (inv (g i)) y at actual
+    change (physicalSchwartzTransport 2 0 realH e (0:Model)
+      (physicalSchwartzRow 2 (U.col i) false X - physicalSchwartzRow 2 (U.col i) true Y)) y =
+      (physicalSchwartzTransport 2 0 realH e (0:Model)
+        (physicalSchwartzUntransport 2 0 realH e (0:Model) (g i))) y at actual
     have weighted : U = S.map Complex.ofRealHom*pair.1 := columns pair.1
-    rw [weighted,map_sub,SchwartzMap.sub_apply] at actual
-    change _ = physicalSchwartzTransport 2 0 realH e 0 (physicalSchwartzUntransport 2 0 realH e 0 (g i)) y at actual
-    rw [physicalSchwartzTransport_untransport] at actual
-    exact (by simpa only [tr,realH,(first X).1,(first Y).2,sub_neg_eq_add] using actual)
+    rw [weighted,map_sub,SchwartzMap.sub_apply,(first X).1,(first Y).2,
+      physicalSchwartzTransport_untransport,sub_neg_eq_add] at actual
+    exact actual
   · exact cost
 
 #print axioms actual_left_range
