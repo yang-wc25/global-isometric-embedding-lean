@@ -36,17 +36,19 @@ variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensiona
   {ξ : X × W → StrongDual ℝ X} {anchor : X × W}
 
 def registeredAngularMark
-    (G : NativeAngularField N basis (fderiv ℝ N.row) ξ anchor)
+    {basis : Module.Basis (Fin n) ℝ X} {ξ : X × W → StrongDual ℝ X} {anchor : X × W}
+    (G : NativeAngularField (Z:=W) N basis (fderiv ℝ N.row) ξ anchor)
     (shift : X → W) (read : P →L[ℝ] W) (ρ : ℝ)
     (z : X) (θ : body) : MeanAngularMark n :=
   let pt := (z, shift z + ρ • read θ.val)
   R.complexColumnMark z (ξ pt) (G.right pt 0) (G.right pt 1) (G.gaussianMass pt)
 
 theorem registered_angular_column
+    {basis : Module.Basis (Fin n) ℝ X} {ξ : X × W → StrongDual ℝ X} {anchor : X × W}
     (same : N.stress = R.stress)
     (ground : ∀ z ∈ R.domain, N.groundVector z = R.groundVector z)
     (compact : IsCompact body) (law : Measure body) [IsFiniteMeasure law]
-    (G : NativeAngularField N basis (fderiv ℝ N.row) ξ anchor)
+    (G : NativeAngularField (Z:=W) N basis (fderiv ℝ N.row) ξ anchor)
     (shift : X → W) (read : P →L[ℝ] W) (ρ : ℝ)
     (reg : ContDiffOn ℝ ∞ shift R.domain)
     (inside : ∀ z ∈ R.domain, ∀ θ : body, (z,shift z + ρ • read θ.val) ∈ G.guard) :
@@ -97,6 +99,7 @@ end Column
 single physical owner. The product Haar law and its positive densities
 can be instantiated before the affine offset and radius are chosen. -/
 theorem registered_angular_cover
+    {basis : Module.Basis (Fin n) ℝ X}
     (same : N.stress = R.stress)
     (ground : ∀ z ∈ R.domain, N.groundVector z = R.groundVector z)
     {s d count : ℕ} {K γ : ℝ} (positive : 0 < s) (cap : s ≤ count) (margin : 0 < γ)
@@ -107,7 +110,7 @@ theorem registered_angular_cover
     {W : Fin s → Type} [∀ a,NormedAddCommGroup (W a)] [∀ a,NormedSpace ℝ (W a)]
     [∀ a,FiniteDimensional ℝ (W a)] [∀ a,MeasurableSpace (W a)] [∀ a,BorelSpace (W a)]
     {ξ : ∀ a, X × W a → StrongDual ℝ X} {anchor : ∀ a, X × W a}
-    (field : ∀ a, NativeAngularField N basis (fderiv ℝ N.row) (ξ a) (anchor a))
+    (field : ∀ a, NativeAngularField (Z:=W a) N basis (fderiv ℝ N.row) (ξ a) (anchor a))
     (shift : ∀ a, X → W a) (read : ∀ a, P →L[ℝ] W a) (ρ : ℝ)
     (reg : ∀ a, ContDiffOn ℝ ∞ (shift a) R.domain)
     (inside : ∀ a, ∀ z ∈ R.domain, ∀ θ : body,
