@@ -82,40 +82,50 @@ section Ambient
 
 local notation "Op" => (X →L[ℝ] Y)
 
-private def preGram : (E n →L[ℝ] E (criticalDim n)) →L[ℝ]
-    (E (criticalDim n) →L[ℝ] StrongDual ℝ (E n)) :=
-  let A : (StrongDual ℝ Y →L[ℝ] StrongDual ℝ X) →L[ℝ] Y →L[ℝ] StrongDual ℝ X :=
-    ContinuousLinearMap.precomp (StrongDual ℝ X) (innerSL ℝ (E := Y))
-  A.comp (ContinuousLinearMap.compL ℝ X Y ℝ).flip
+private theorem slot_price {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N : ℕ} {d : Pos} {Ω Z : Set X} {A : X → X →L[ℝ] V} {C : ℝ}
+    (op : IsOpen Ω) (inside : Z ⊆ Ω) (jA : ForcingJet N d Ω Z A C) (u : X) :
+    ForcingJet N d Ω Z (fun z ↦ A z u) (C*‖u‖) := by
+  let ev : (X →L[ℝ] V) →L[ℝ] V := ContinuousLinearMap.apply ℝ V u
+  have bound : ‖ev‖ ≤ ‖u‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun T ↦ (T.le_opNorm u).trans_eq (mul_comm _ _))
+  exact (ForcingJet.linear op inside ev jA).increase
+    ((mul_le_mul_of_nonneg_right bound jA.budget.2.1).trans_eq (mul_comm _ _))
 
-private abbrev preGramOpNorm (n : ℕ) :
-    Norm ((E n →L[ℝ] E (criticalDim n)) →L[ℝ] E (criticalDim n) →L[ℝ] StrongDual ℝ (E n)) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := E n →L[ℝ] E (criticalDim n))
-    (F := E (criticalDim n) →L[ℝ] StrongDual ℝ (E n))
-
-attribute [local instance 2300] preGramOpNorm
-
-private theorem preGram_short : ‖preGram (n:=n)‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro B
-  rw [one_mul]
-  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-  intro v
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-  intro w
-  change ‖inner ℝ v (B w)‖ ≤ ‖B‖*‖v‖*‖w‖
-  exact (norm_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (B.le_opNorm w)
-    (norm_nonneg v)).trans_eq (by ring))
+/-- Recover the full norm by testing both variables.  In particular no
+equivalence constant between component norms and operator norms is used. -/
+private theorem gram_tensor {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {N : ℕ} {d : Pos} {Ω Z : Set X} {A B : X → X →L[ℝ] V}
+    {a b : ℝ} (op : IsOpen Ω) (inside : Z ⊆ Ω)
+    (left : ForcingJet N d Ω Z A a) (right : ForcingJet N d Ω Z B b) :
+    ForcingJet N d Ω Z (fun z ↦ (innerSL ℝ (E:=V)).bilinearComp (A z) (B z))
+      ((2:ℝ)^N*b*a) := by
+  let T := fun z ↦ (innerSL ℝ (E:=V)).bilinearComp (A z) (B z)
+  let g : V →L[ℝ] V →L[ℝ] ℝ := innerSL ℝ
+  have short : ‖g‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    rw [one_mul]
+    exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun u ↦ norm_inner_le_norm v u)
+  have coeff (u v : X) : ForcingJet N d Ω Z (fun z ↦ T z u v)
+      ((2:ℝ)^N*(a*‖u‖)*(b*‖v‖)) :=
+    ForcingJet.bilinear op inside g short (slot_price op inside left u) (slot_price op inside right v)
+  have smooth : ContDiffOn ℝ ∞ T Ω := contDiffOn_clm_apply.mpr fun u ↦
+    contDiffOn_clm_apply.mpr fun v ↦ (coeff u v).smooth
+  have pos : 0 ≤ (2:ℝ)^N*b*a := mul_nonneg (mul_nonneg (by positivity) right.budget.2.1) left.budget.2.1
+  refine ⟨smooth,smooth.of_le (by simp),pos,?_⟩
+  intro k hk z hz
+  have reg : ContDiffAt ℝ k T z := (smooth.contDiffAt (op.mem_nhds (inside hz))).of_le (by simp)
+  apply weighted_bilinear_jet_norm_le reg d.property pos
+  intro u v
+  exact ((coeff u v).budget.2.2 k hk z hz).trans_eq (by ring)
 
 theorem gram_price {N : ℕ} {d : Pos} {Ω Z : Set X} {A B : X → Op}
     {feePoint B₀ : ℝ} (op : IsOpen Ω) (inside : Z ⊆ Ω)
     (left : ForcingJet N d Ω Z A feePoint) (right : ForcingJet N d Ω Z B B₀) :
     ForcingJet N d Ω Z (fun z ↦ (innerSL ℝ (E:=Y)).bilinearComp (A z) (B z))
       ((2:ℝ)^N*B₀*feePoint) := by
-  have r := (ForcingJet.linear op inside preGram right).increase
-    (mul_le_of_le_one_left right.budget.2.1 preGram_short)
-  exact ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ X Y (StrongDual ℝ X))
-    (ContinuousLinearMap.norm_compL_le ℝ X Y (StrongDual ℝ X)) r left
+  exact gram_tensor op inside left right
 
 variable {S F : Type*} {q : ℕ}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
