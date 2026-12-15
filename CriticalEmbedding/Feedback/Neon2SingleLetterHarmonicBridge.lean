@@ -1585,8 +1585,8 @@ theorem single_letter_harmonic_complete_split_package
       refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hpm0)
         (pow_nonneg (Real.sqrt_nonneg _) _)).trans ?_
       have hstep := single_letter_movement_bill_of_margin (i := i)
-        site.positive site.small hδpos hδ1 cntRate.coefficient.property hCmov0
-        src.coefficient.property hmargin hmovGate'
+        site.positive site.small hδpos hδ1 (NNReal.coe_nonneg cntRate.coefficient) hCmov0
+        (NNReal.coe_nonneg src.coefficient) hmargin hmovGate'
       refine le_trans (le_of_eq ?_) hstep
       dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speed, ForcingSeedRate.value, tau]
       ring
