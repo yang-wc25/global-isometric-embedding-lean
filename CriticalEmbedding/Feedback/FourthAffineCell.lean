@@ -144,7 +144,8 @@ def rescaled_cell (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ q : S, q 
     have eq := read_rescaled_normal L i z
     dsimp only
     rw [N.shape z hz u w]
-    rw [eq.1,eq.2,map_smul,map_smul,smul_smul]
+    have sameProjection := congrArg (fun p : Submodule ℝ Y ↦ pᗮ.starProjection) eq.1
+    rw [sameProjection,eq.2,map_smul,map_smul,smul_smul]
     change ((L.scale:ℝ)*L.slope)⁻¹ • _ = _
     rw [mul_inv_rev]
 end Normalize
