@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativePrepaidFlight
 import CriticalEmbedding.Coefficients.NativePrepaidAffineRows
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
@@ -16295,71 +16296,6 @@ theorem FundedPolarChartCover.initial_affine_flight_purchase
     lt_min collarPos framePos,(min_le_left _ _).trans collarOne,min_le_right _ _,?_,fields⟩
   intro κ fee motion blocks centers width small F₀ μ state standard exponent used
   exact across blocks centers width small F₀ μ state standard exponent (used.trans (min_le_left _ _))
-
-
-open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence in
-private theorem first_flight_field_slice {X Y:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (field:Model→X→L[ℝ]Y) (y:Model) (J:ℕ)
-    (w u t:Scale) (tu:(t:ℝ)≤u) (uw:(u:ℝ)≤w) (C A η:ℝ)
-    (smooth:ContDiffOn ℝ ∞ field (Metric.ball y (4*(u:ℝ))))
-    (high:WeightedJetBound (max 1 J) w (Metric.ball y (4*(u:ℝ))) field C)
-    (base:‖field y‖≤A) (hη:0<η) (fee:(1+C)*((t:ℝ)/(u:ℝ))≤η) :
-    (∀z∈Metric.closedBall y (t:ℝ),‖field z-field y‖≤η) ∧
-    WeightedJetBound J t (Metric.closedBall y (t:ℝ)) field (A+η) := by
-  have into:Metric.closedBall y (u:ℝ)⊆Metric.ball y (4*(u:ℝ)):=by
-    intro z hz
-    exact lt_of_le_of_lt (show _root_.dist z y≤(u:ℝ) from hz) (by linarith only [u.property])
-  have fine:WeightedJetBound (max 1 J) w (Metric.closedBall y (u:ℝ)) field C:=
-    ⟨high.1,fun k hk z hz=>high.2 k hk z (into hz)⟩
-  have denom:0<1+C:=by linarith only [high.1]
-  have paid:(1+C)*((t:ℝ)/(w:ℝ))≤η:=
-    (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_left t.property.le u.property uw) denom.le).trans fee
-  have last:(t:ℝ)≤η*(w:ℝ)/(1+C):=by
-    apply (le_div_iff₀ denom).2
-    apply (div_le_iff₀ w.property).mp
-    calc
-      (t:ℝ)*(1+C)/(w:ℝ)=(1+C)*((t:ℝ)/(w:ℝ)):=by ring
-      _≤η:=paid
-  exact (normal_row_price_on_refined_ball field y J w (u:ℝ) u.property C fine
-    (fun z hz=>(smooth.contDiffAt (Metric.isOpen_ball.mem_nhds (into hz))).differentiableAt (by simp))
-    A η base hη).2 t (le_min tu (le_min (tu.trans uw) last))
-
-open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence in
-/-- Apply the interpolation and affine prices on the original observed collar.
-The first derivative is paid on the same displaced ball as both vector fields. -/
-theorem first_flight_spatial_fields
-    {X Y Z:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    [CompleteSpace Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (row:Model→X→L[ℝ]Y) (frame:Model→Y→L[ℝ]Z) (y:Model) (J:ℕ) (order:1≤J)
-    (w u t:Scale) (tu:(t:ℝ)≤u) (uw:(u:ℝ)≤w)
-    (moments:∀k:ℕ,((u:ℝ)/(w:ℝ))^(512+k)≤w)
-    (r₁ r₂ f₂ A B η frameMotion:ℝ) (hη:0<η) (hFrame:0<frameMotion)
-    (sr:ContDiffOn ℝ ∞ row (Metric.ball y (4*(u:ℝ))))
-    (sf:ContDiffOn ℝ ∞ frame (Metric.ball y (4*(u:ℝ))))
-    (low:WeightedJetBound 1 ⟨1,zero_lt_one⟩ (Metric.ball y (4*(u:ℝ))) row r₁)
-    (high:WeightedJetBound (J+513) w (Metric.ball y (4*(u:ℝ))) row r₂)
-    (frameHigh:WeightedJetBound (max 1 J) w (Metric.ball y (4*(u:ℝ))) frame f₂)
-    (atRow:‖row y‖≤A) (atFirst:‖fderiv ℝ row y‖≤B) (atFrame:‖frame y‖≤1) :
-    let κ:=fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511
-    let R:=r₁*kernelGainConstant volume κ J+r₂*kernelTailConstant volume κ 512
-    (1+|R|+|r₂|)*((t:ℝ)/(u:ℝ))≤η → (1+f₂)*((t:ℝ)/(u:ℝ))≤frameMotion →
-    (∀z∈Metric.closedBall y (t:ℝ),‖row z-row y‖≤η) ∧
-    (∀z∈Metric.closedBall y (t:ℝ),‖fderiv ℝ row z-fderiv ℝ row y‖≤η) ∧
-    (∀z∈Metric.closedBall y (t:ℝ),‖frame z-frame y‖≤frameMotion) ∧
-    WeightedJetBound J t (Metric.closedBall y (t:ℝ)) row (A+η) ∧
-    WeightedJetBound J t (Metric.closedBall y (t:ℝ)) (fderiv ℝ row) (B+η) ∧
-    WeightedJetBound J t (Metric.closedBall y (t:ℝ)) frame (1+frameMotion) := by
-  intro κ R fee frameFee
-  have ratio:0≤(t:ℝ)/(u:ℝ):=div_nonneg t.property.le u.property.le
-  have valueFee:1+r₂≤1+|R|+|r₂|:=by linarith only [abs_nonneg R,le_abs_self r₂]
-  have firstFee:1+R≤1+|R|+|r₂|:=by linarith only [le_abs_self R,abs_nonneg r₂]
-  have value:=first_flight_field_slice row y J w u t tu uw r₂ A η sr
-    ⟨high.1,fun k hk=>high.2 k (by omega)⟩ atRow hη ((mul_le_mul_of_nonneg_right valueFee ratio).trans fee)
-  have deriv:=normal_derivative_on_feedback_ball row y J order w u t tu moments r₁ B r₂ η hη sr
-    (fun z hz=>by simpa only [one_pow,one_mul,norm_iteratedFDeriv_one] using low.2 1 le_rfl z hz)
-    low.1 atFirst high ((mul_le_mul_of_nonneg_right firstFee ratio).trans fee)
-  have columns:=first_flight_field_slice frame y J w u t tu uw f₂ 1 frameMotion sf frameHigh atFrame hFrame frameFee
-  exact ⟨value.1,deriv.1,columns.1,value.2,deriv.2,columns.2⟩
 
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
