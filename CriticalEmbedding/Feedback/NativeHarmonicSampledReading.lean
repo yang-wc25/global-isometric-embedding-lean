@@ -91,7 +91,7 @@ theorem native_sampled_reading
     let mask := physicalGridMask site.atlas site.center site.scale origins mesh base (index cell)
     let center := nativeGridCenter (origins base) mesh (index cell)
     let region := (site.chart base).symm '' ball center (materialGridRadius n mesh)
-    let hull := (site.chart base).symm '' closedBall center (materialGridRadius n mesh)
+    let sampledReadingHull := (site.chart base).symm '' closedBall center (materialGridRadius n mesh)
     (G.partition cell : M → ℝ) = mask → G.body cell ⊆ (site.chart base).target →
     label.support.card ≤ 1 →
     ∃ slot : Fin W.weight.count,
@@ -128,7 +128,7 @@ theorem native_sampled_reading
       ForcingJet (g+2) d₀ O O (fun z => (fullIntegerVelocityOperators tab e z (some col)).1) due ∧
       ForcingJet (g+2) d₀ O O (fun z => (fullIntegerVelocityOperators tab e z (some col)).2) due) →
     ∃ V' : M → Y, ((label = positive ∧ V' = V) ∨ (label = -positive ∧ V' = -V)) ∧
-    ContMDiff IM IY ∞ V' ∧ tsupport U ∪ tsupport V' ⊆ hull ∩ site.window owner ∧
+    ContMDiff IM IY ∞ V' ∧ tsupport U ∪ tsupport V' ⊆ sampledReadingHull ∩ site.window owner ∧
     (∀ b z, z ∈ site.obs b →
       NativePacketBound (site.chart b) z (g+2) site.δ U move ∧
       NativePacketBound (site.chart b) z (g+2) site.δ V' move ∧
@@ -150,7 +150,7 @@ theorem native_sampled_reading
   refine ⟨strain,?_⟩
   intro packet bound err total site same win band h x d₀ clock due move error Cells finite
     phase wave W G cover zero named origins mesh index a live cell label base mask center region
-    hull partition inside single
+    sampledReadingHull partition inside single
   obtain ⟨slot,member,sign,nonzero,orient⟩ :=
     native_sampled_selected_owner j G cover zero named a single inside
   refine ⟨slot,member,sign,nonzero,?_⟩
@@ -163,9 +163,9 @@ theorem native_sampled_reading
     (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M) j β basis stage m R cost count
     packet bound strain err h x site.δ site.positive site.small band width loss charge lp nn discount
   have hδ : ((d₀:ℝ)^2) = site.δ := squared
-  have retained : tsupport U ∪ tsupport V' ⊆ hull ∩ site.window owner := by
+  have retained : tsupport U ∪ tsupport V' ⊆ sampledReadingHull ∩ site.window owner := by
     rw [support]
-    have includeBall : region ⊆ hull := image_mono ball_subset_closedBall
+    have includeBall : region ⊆ sampledReadingHull := image_mono ball_subset_closedBall
     exact fun _ hx => ⟨includeBall (allowed hx).1,(allowed hx).2⟩
   have one : tsupport U ⊆ e.symm '' O := fun _ hx => carried (Or.inl hx)
   have assigned := transfer site same win j phase wave W G a owner origins mesh (index cell)
