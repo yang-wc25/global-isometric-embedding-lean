@@ -458,6 +458,7 @@ private theorem common_terminal_cap {I:Type*} [Fintype I] (p:I→ℝ) (pos:∀ i
   obtain ⟨u,hu,small⟩:=finite Finset.univ
   exact ⟨u,hu,fun i=>small i (Finset.mem_univ i)⟩
 
+include B₁ spr₁ q₁ in
 /-- A single full terminal-position price on the purchased chart collars is fixed
 before any held history. The history then determines two positive ceilings.
 The phases, amplitudes, axes and terminal splitting in every accepted window
