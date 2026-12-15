@@ -69,7 +69,7 @@ theorem registered_radial_reader (L : W ≃L[ℝ] V × ℝ)
   have mp : Measurable project := continuousProject.measurable
   have keep : MeasurePreserving project (compactMaterialHaar body law) (compactMaterialHaar K μ) := by
     refine ⟨mp,?_⟩
-    have incl := MeasurableEmbedding.subtypeVal compact.measurableSet
+    have incl := MeasurableEmbedding.subtype_coe compact.measurableSet
     apply incl.map_injective
     rw [Measure.map_map incl.measurable mp,(compactMaterialHaar_spec K μ compact).2]
     change Measure.map (Prod.fst ∘ (fun t : body => L t.val)) _ = _
