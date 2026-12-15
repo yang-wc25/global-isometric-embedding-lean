@@ -714,8 +714,8 @@ variable {S F : Type*} {q : ℕ}
 def squareStress (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (A : (X →L[ℝ] Y) × (X →L[ℝ] Y)) (s : S) : ℂ :=
   let g := fun (a b : X →L[ℝ] Y) ↦ (innerSL ℝ (E := Y)).bilinearComp a b
-  -((integerFeedbackStressRead j (g A.1 A.1 - g A.2 A.2) s : ℝ) : ℂ)/2 +
-    Complex.I*((integerFeedbackStressRead j (g A.2 A.1 + g A.1 A.2) s : ℝ) : ℂ)/2
+  (-((integerFeedbackStressRead j (g A.1 A.1 - g A.2 A.2) s : ℝ) : ℂ)/2 +
+    Complex.I*((integerFeedbackStressRead j (g A.2 A.1 + g A.1 A.2) s : ℝ) : ℂ)/2)
 
 theorem squareStress_read (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (A : (X →L[ℝ] Y) × (X →L[ℝ] Y)) (u v : X) :
@@ -750,7 +750,7 @@ theorem primary_half_pulled (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site) 
   have chart := inside (subset_tsupport mask hz)
   let left := fun t ↦ ((W.forcing.1 z t : ℂ)+Complex.I*(W.forcing.2 z t : ℂ))/2
   let right := fun t ↦ (mask z : ℂ)*squareStress j A t/2
-  have on (t : X ⊗[ℝ] X) :
+  have readsOnTensor (t : X ⊗[ℝ] X) :
       left (j.symm (symmetricSquareQuotient X t)) = right (j.symm (symmetricSquareQuotient X t)) := by
     induction t using TensorProduct.induction_on with
     | zero => simp [left,right,squareStress]
@@ -773,7 +773,7 @@ theorem primary_half_pulled (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site) 
       rw [map_add,map_add,la,ra,hx,hy]
   have any (t : SymmetricSquare X) : left (j.symm t) = right (j.symm t) := by
     induction t using Submodule.Quotient.induction_on with
-    | _ v => exact on v
+    | _ v => exact readsOnTensor v
   have done₀ := any (j s)
   rw [j.symm_apply_apply] at done₀
   exact done₀
