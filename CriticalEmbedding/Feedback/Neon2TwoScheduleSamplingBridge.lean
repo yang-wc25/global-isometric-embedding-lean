@@ -44,12 +44,12 @@ set_option synthInstance.maxHeartbeats 120000
 
 open Set Function Filter Metric Module Manifold IsManifold Bundle MeasureTheory
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
-open CriticalEmbedding.Convergence CriticalEmbedding.Installation
+open CriticalEmbedding.Convergence CriticalEmbedding.Endpoint CriticalEmbedding.Installation
 open CriticalEmbedding.Feedback CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TwoScaleCarrier
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpace
+open scoped BigOperators Classical ContDiff Topology NNReal ENNReal RealInnerProductSpace
 
 namespace CriticalEmbedding.Feedback.Neon2TwoScheduleSampling
 
@@ -89,7 +89,7 @@ theorem twoSchedule_bandWidth_sq_bounds {n stage levels : ℕ}
 /-- Uniform coefficient bounds for ANY word of mass `≤ 4` whose active wavelengths all lie in
 `[h ^ (e + 2 * B), h ^ e]` with common reference `ref = h ^ (e + 2 * B)`. -/
 theorem twoSchedule_band_coefficients {Key : Type*} [DecidableEq Key]
-    {h e B : ℝ} (hp : 0 < h) (h1 : h ≤ 1)
+    {h e B : ℝ} (hp : 0 < h)
     (word : Key →₀ ℤ) (mass : (∑ a ∈ word.support, |(word a : ℝ)|) ≤ 4)
     (wave : Key → ℝ)
     (band : ∀ a ∈ word.support, h ^ (e + 2 * B) ≤ wave a ∧ wave a ≤ h ^ e) :
@@ -277,8 +277,9 @@ theorem exists_twoSchedule_quartic_cluster_sampling_entry {n stage levelsL level
   have neighbor : ((4 * (82 * (mL + mR) ^ 4) : ℕ) : ℝ) ≤
       (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β))) := by
     have lift := pow_le_pow_left₀ (Nat.cast_nonneg (mL + mR)) hSumInt 4
-    rw [mul_pow, ← power] at lift
+    rw [mul_pow] at lift
     have lift12 := lift.trans (mul_le_mul_of_nonneg_left coarse (pow_nonneg C.property _))
+    rw [power] at lift12
     dsimp only [dep]
     push_cast
     nlinarith only [mul_le_mul_of_nonneg_left lift12 (show (0 : ℝ) ≤ 4 * 82 by norm_num)]
@@ -292,7 +293,9 @@ theorem exists_twoSchedule_quartic_cluster_sampling_entry {n stage levelsL level
       _ = (((weight * ordinary : ℝ≥0) : ℝ) * h ^ (par.η - par.β) +
           ((weight * mixed : ℝ≥0) : ℝ) * h ^ (c * par.η - 2 * (dv : ℝ) * par.β)) *
           (1 + (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β)))) := by
-        dsimp only [p, weight]; push_cast; ring
+        dsimp only [p, weight]
+        simp only [NNReal.coe_mul, NNReal.coe_mk]
+        ring
       _ ≤ 1 / 4 := reserve
   apply lt_of_le_of_lt _ (by norm_num : (1 / 4 : ℝ) < 1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le pNN)).trans spend
@@ -437,8 +440,13 @@ private theorem list_sum_fin {α : Type*} (L : List α) (f : α → ℤ) :
   induction L with
   | nil => simp
   | cons hd tl ih =>
-    rw [List.length_cons, Fin.sum_univ_succ]
+    rw [Fin.sum_univ_succ]
     simp [ih]
+
+private theorem finset_sum_toList_map {α β : Type*} [AddCommMonoid β] (s : Finset α) (f : α → β) :
+    (s.toList.map f).sum = ∑ a ∈ s, f a := by
+  rw [← Multiset.sum_coe, ← Multiset.map_coe, Finset.coe_toList]
+  rfl
 
 private theorem list_flatMap_length {α β : Type*} (L : List α) (g : α → List β) :
     (L.flatMap g).length = (L.map fun a => (g a).length).sum := by
@@ -459,12 +467,13 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
     ∃ s : Fin 4 → Fin 3, ∃ l : Fin 4 → Key,
       twoScaleOccWord s l = m ∧ ∀ i, l i ∈ m.support := by
   have hAbsCast (z : ℤ) : ((z.natAbs : ℕ) : ℝ) = |(z : ℝ)| := by
-    have h := Int.cast_natAbs (α := ℝ) z
-    simpa only [Int.cast_abs] using h
-  have hNatMass : (∑ a ∈ m.support, (m a).natAbs) ≤ 4 := by
-    apply Nat.cast_le.mp (α := ℝ)
-    push_cast
-    simpa only [hAbsCast] using mass
+    rcases Int.natAbs_eq z with h | h
+    · conv_rhs => rw [h]
+      simp
+    · conv_rhs => rw [h]
+      simp
+  have hNatMass : (∑ a ∈ m.support, (m a).natAbs) ≤ 4 :=
+    (Nat.cast_le (α := ℝ)).mp (by push_cast; simpa only [hAbsCast] using mass)
   obtain ⟨a₀, ha₀⟩ := Finsupp.support_nonempty_iff.mpr hm
   let oneKey (a : Key) : List (Key × Fin 3) :=
     List.replicate (m a).natAbs (a, if 0 ≤ m a then ⟨1, by decide⟩ else ⟨2, by decide⟩)
@@ -479,7 +488,7 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
         intro a _
         exact List.length_replicate
       rw [hmap]
-      exact Finset.sum_toList m.support (fun a => (m a).natAbs)
+      exact finset_sum_toList_map m.support (fun a => (m a).natAbs)
     exact hEq ▸ hNatMass
   let s : Fin 4 → Fin 3 := fun i =>
     if h : i.val < entries.length then entries[i.val].2 else ⟨0, by decide⟩
@@ -508,9 +517,9 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
           have hge : ¬ i.val < entries.length := by simpa using hi
           simp [s, hge, twoScaleOccSign]
         rw [hSub]
-        refine Finset.sum_bij (fun i hi => ⟨i.val, (Finset.mem_filter.mp hi).2⟩)
+        refine Finset.sum_bij (fun i hi => (⟨i.val, (Finset.mem_filter.mp hi).2⟩ : Fin entries.length))
           (fun _ _ => Finset.mem_univ _)
-          (fun _ _ _ _ h => Fin.ext (congrArg Fin.val h))
+          (fun _ _ _ _ h => Fin.ext (congrArg (fun k : Fin entries.length => k.val) h))
           (fun j _ => ⟨⟨j.val, lt_of_lt_of_le j.isLt hLen⟩,
             Finset.mem_filter.mpr ⟨Finset.mem_univ _, j.isLt⟩, Fin.ext rfl⟩)
           (fun i hi => by
@@ -522,7 +531,7 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
     rw [list_flatMap_map_sum]
     have hEach (a : Key) : ((oneKey a).map f).sum = if a = x then m a else 0 := by
       dsimp only [oneKey, f]
-      rw [List.map_replicate, List.sum_replicate, smul_eq_mul]
+      rw [List.map_replicate, List.sum_replicate, nsmul_eq_mul]
       by_cases hax : a = x
       · subst hax
         simp only [if_true]
@@ -535,7 +544,7 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
     have hMapEq : (m.support.toList.map fun a => ((oneKey a).map f).sum) =
         m.support.toList.map (fun a => if a = x then m a else 0) :=
       List.map_congr_left fun a _ => hEach a
-    rw [hMapEq, Finset.sum_toList]
+    rw [hMapEq, finset_sum_toList_map]
     by_cases hx : x ∈ m.support
     · simp [hx]
     · simp [hx, Finsupp.notMem_support_iff.mp hx]
@@ -572,6 +581,13 @@ private theorem condProb_isProbability {Ω : Type*} [MeasurableSpace Ω] (μ : M
   simp only [condProb, Measure.smul_apply, smul_eq_mul]
   exact ENNReal.inv_mul_cancel hpos (measure_ne_top μ univ)
 
+private theorem comap_subtype_coe_univ {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) {U : Set Ω} (hU : MeasurableSet U) :
+    (μ.comap ((↑) : U → Ω)) univ = μ U := by
+  have hemb := MeasurableEmbedding.subtype_coe hU
+  rw [Measure.comap_apply _ hemb.injective (fun _ hs => hemb.measurableSet_image.mpr hs) _ MeasurableSet.univ]
+  simp
+
 private theorem raw_stratum_product_measure' {I : Type*} [Fintype I]
     (X : I → Type*) [∀ i, MeasurableSpace (X i)] (μ : ∀ i, Measure (X i)) [∀ i, IsFiniteMeasure (μ i)]
     (U : ∀ i, Set (X i)) (meas : ∀ i, MeasurableSet (U i)) (positive : ∀ i, 0 < μ i (U i)) :
@@ -581,15 +597,12 @@ private theorem raw_stratum_product_measure' {I : Type*} [Fintype I]
     (∏ i, μ i (U i)) • (Measure.pi law).map read =
       (Measure.pi μ).restrict (Set.univ.pi U) := by
   intro fiber law read
-  have total (i : I) : fiber i univ = μ i (U i) := by
-    rw [show fiber i univ = μ i (Subtype.val '' (univ : Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
-    simp
-  letI (i : I) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
-  letI (i : I) : IsProbabilityMeasure (law i) :=
+  have total (i : I) : fiber i univ = μ i (U i) := comap_subtype_coe_univ (μ i) (meas i)
+  haveI (i : I) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
+  haveI (i : I) : IsProbabilityMeasure (law i) :=
     condProb_isProbability (fiber i) ((total i).trans_ne (positive i).ne')
   have hread : Measurable read :=
-    measurable_pi_lambda _ fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
+    measurable_pi_iff.mpr fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
   rw [Measure.restrict_pi_pi]
   symm
   apply Measure.pi_eq
@@ -602,7 +615,11 @@ private theorem raw_stratum_product_measure' {I : Type*} [Fintype I]
   change μ i (U i) * (((fiber i univ)⁻¹ • fiber i) (((↑) : U i → X i) ⁻¹' s i)) = _
   rw [Measure.smul_apply, smul_eq_mul, total i, ← mul_assoc,
     ENNReal.mul_inv_cancel (positive i).ne' (measure_ne_top _ _), one_mul, Measure.restrict_apply (hs i)]
-  simpa only [fiber, Subtype.range_coe] using (MeasurableEmbedding.subtype_coe (meas i)).comap_preimage (μ i) (s i)
+  have hemb := MeasurableEmbedding.subtype_coe (meas i)
+  rw [Measure.comap_apply _ hemb.injective (fun _ h => hemb.measurableSet_image.mpr h) _ (hemb.measurable (hs i))]
+  have himg : ((↑) : U i → X i) '' (((↑) : U i → X i) ⁻¹' s i) = s i ∩ U i := by
+    ext x; simp [and_comm]
+  rw [himg]
 
 private theorem raw_stratum_rectangle_bound' {I : Type*} [Fintype I]
     (X : I → Type*) [∀ i, MeasurableSpace (X i)] (μ : ∀ i, Measure (X i)) [∀ i, IsFiniteMeasure (μ i)]
@@ -616,7 +633,7 @@ private theorem raw_stratum_rectangle_bound' {I : Type*} [Fintype I]
   have hp (i : I) : 0 < μ i (U i) := hr.trans_le (floor i)
   have eqn := raw_stratum_product_measure' X μ U meas hp
   have hread : Measurable read :=
-    measurable_pi_lambda _ fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
+    measurable_pi_iff.mpr fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
   have price : (reserve : ℝ≥0∞) ^ Fintype.card I * (Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted : (reserve : ℝ≥0∞) ^ Fintype.card I ≤ ∏ i, μ i (U i) := by
       simpa only [Finset.prod_const, Finset.card_univ] using
@@ -673,19 +690,16 @@ private theorem actual_raw_strata_sections' {Key : Type*} [Fintype Key]
     (Measure.pi law).real {x | (fun i => (x i).val) ∈ B} ≤ (price : ℝ) / (reserve : ℝ) ^ S.card := by
   intro law
   let fiber (i : Key) := (μ i).comap ((↑) : U i → X i)
-  have total (i : Key) : fiber i univ = μ i (U i) := by
-    rw [show fiber i univ = μ i (Subtype.val '' (univ : Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
-    simp
-  letI (i : Key) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
+  have total (i : Key) : fiber i univ = μ i (U i) := comap_subtype_coe_univ (μ i) (meas i)
+  haveI (i : Key) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   have hr : (0 : ℝ≥0∞) < reserve := by exact_mod_cast rp
-  letI (i : Key) : IsProbabilityMeasure (law i) :=
+  haveI (i : Key) : IsProbabilityMeasure (law i) :=
     condProb_isProbability (fiber i) ((total i).trans_ne ((hr.trans_le (floor i)).ne'))
   let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
   let eU := MeasurableEquiv.piEquivPiSubtypeProd (fun i => ↥(U i)) (· ∈ S)
   let read : ((i : Key) → ↥(U i)) → ((i : Key) → X i) := fun x i => (x i).val
   have hread : Measurable read :=
-    measurable_pi_lambda _ fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
+    measurable_pi_iff.mpr fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
   apply joint_sampled_section_bound' (fun i => ↥(U i)) law S (read ⁻¹' B)
     (hread badMeas) (price / reserve ^ S.card)
   intro y
@@ -782,14 +796,11 @@ theorem twoSchedule_quartic_joint_avoidance_direct
           tol < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b (ω b).val)).det| := by
   let tests := twoScaleClusterTests zone
   let fiber (a : Key) := (μ a).comap ((↑) : U a → Θ a)
-  have total (a : Key) : fiber a univ = μ a (U a) := by
-    rw [show fiber a univ = μ a (Subtype.val '' (univ : Set (U a))) from
-      Measure.comap_subtype_coe_apply (opened a) (μ a) univ]
-    simp
-  letI (a : Key) : IsFiniteMeasure (fiber a) := ⟨(total a).trans_lt (measure_lt_top (μ a) (U a))⟩
+  have total (a : Key) : fiber a univ = μ a (U a) := comap_subtype_coe_univ (μ a) (opened a)
+  haveI (a : Key) : IsFiniteMeasure (fiber a) := ⟨(total a).trans_lt (measure_lt_top (μ a) (U a))⟩
   have hr : (0 : ℝ≥0∞) < reserve := by exact_mod_cast rp
   let law (a : Key) := condProb (fiber a)
-  letI (a : Key) : IsProbabilityMeasure (law a) :=
+  haveI (a : Key) : IsProbabilityMeasure (law a) :=
     condProb_isProbability (fiber a) ((total a).trans_ne ((hr.trans_le (floor a)).ne'))
   let anchorOf (e : TwoScaleClusterTest Key) : Key := match e.1 with
     | none => e.2 0
