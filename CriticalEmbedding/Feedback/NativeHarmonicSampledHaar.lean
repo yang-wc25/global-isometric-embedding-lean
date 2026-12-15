@@ -121,10 +121,24 @@ private theorem sampled_physical_pair
     ∀ (a : ledger.Address i true) (v : Vg),
       a.physicalAt ledger x hx stamp kernel frames v → a.nominalJetPair ledger = nominal := by
   intro tensor mark stamp core shape fast frame nominal
+  let observe := fun (u : M) (pair : (Vg →L[ℝ] RawSpace) × (Model →L[ℝ] Vg →L[ℝ] RawSpace)) =>
+    let T := completeObservationMap labels (Nrm u) (frames u)
+    (T.comp pair.1, ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) T).comp pair.2)
+  have period : (shape stamp,fast stamp) = (shape mark,fast mark) :=
+    nominalPacket_on_closed_representative basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2)
+      (chart i) tensor ((extChartAt 𝓘(ℝ,Model) (chart i)) x) angle time
+  have reached : observe ((extChartAt 𝓘(ℝ,Model) (chart i)).symm stamp.1)
+      (shape stamp,fast stamp) = nominal :=
+    congrArg₂ observe ((extChartAt 𝓘(ℝ,Model) (chart i)).left_inv hx) period
+  let physical := fun w : Host =>
+    observe ((extChartAt 𝓘(ℝ,Model) (chart i)).symm w.1.1) (shape w.1,fast w.1)
   have read (a : ledger.Address i true) (v : Vg)
       (seen : a.physicalAt ledger x hx stamp kernel frames v) :
-      a.nominalJetPair ledger = nominal :=
-    sampled_physical_pair (ledger:=ledger) i x hx angle time kernel frames a v seen
+      a.nominalJetPair ledger = nominal := by
+    obtain ⟨carried,Q,_,_,atQ,_⟩ := seen
+    have pair : a.nominalJetPair ledger = physical a.mark := Prod.ext carried.1 carried.2
+    exact pair.trans ((congrArg physical atQ).trans reached)
   exact read
 
 /-- Keep a live label for every central unit stress. Its complete nominal pair
@@ -183,24 +197,10 @@ theorem native_sampled_haar_room
             let addr := bank.matched l live member
             addr.physicalAt ledger x hx stamp kernel frames v ∧ addr.nominalJetPair ledger = nominal := by
   intro tensor mark stamp core shape fast frame nominal E nearAt recovered laws bodies
-  let observe := fun (u : M) (pair : (Vg →L[ℝ] RawSpace) × (Model →L[ℝ] Vg →L[ℝ] RawSpace)) =>
-    let T := completeObservationMap labels (Nrm u) (frames u)
-    (T.comp pair.1, ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) T).comp pair.2)
-  have period : (shape stamp,fast stamp) = (shape mark,fast mark) :=
-    nominalPacket_on_closed_representative basis₀ inv raw z m ρ sf θ d ds ε δ C code
-      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2)
-      (chart i) tensor ((extChartAt 𝓘(ℝ,Model) (chart i)) x) angle time
-  have reached : observe ((extChartAt 𝓘(ℝ,Model) (chart i)).symm stamp.1)
-      (shape stamp,fast stamp) = nominal :=
-    congrArg₂ observe ((extChartAt 𝓘(ℝ,Model) (chart i)).left_inv hx) period
-  let physical := fun w : Host =>
-    observe ((extChartAt 𝓘(ℝ,Model) (chart i)).symm w.1.1) (shape w.1,fast w.1)
   have read (a : ledger.Address i true) (v : Vg)
       (seen : a.physicalAt ledger x hx stamp kernel frames v) :
-      a.nominalJetPair ledger = nominal := by
-    obtain ⟨carried,Q,_,_,atQ,_⟩ := seen
-    have pair : a.nominalJetPair ledger = physical a.mark := Prod.ext carried.1 carried.2
-    exact pair.trans ((congrArg physical atQ).trans reached)
+      a.nominalJetPair ledger = nominal :=
+    sampled_physical_pair (ledger:=ledger) i x hx angle time kernel frames a v seen
   have short : (t:ℝ) ≤ δ₀ := by linarith only [t.property,fits]
   have active : Metric.ball y t ⊆ E :=
     Metric.ball_subset_closedBall.trans
