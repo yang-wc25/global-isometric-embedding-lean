@@ -34,6 +34,31 @@ variable (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (m
   (src : NativeCubicCenter r tensor metric basis C₀ dC₀ P K κ)
   (cell : NativeMarkedCell r A P (CriticalEmbedding.E n) Fibre (CriticalEmbedding.E h) (Fin n))
 
+private theorem fresh_template_tube (B V : Set A) (cb : IsCompact B)
+    (inside : V ⊆ B) {cap : ℝ} (cp : 0 < cap) :
+    ∃ I : Set A, IsCompact I ∧ (∀ w ∈ I, ∃ v ∈ V, dist w v ≤ cap) ∧
+      ∀ v ∈ V, ∀ w : A, dist w v ≤ cap/2 → w ∈ I := by
+  letI : ProperSpace A := FiniteDimensional.proper ℝ A
+  let I := (fun p : A × A => p.1 + p.2) ''
+    ((closure V) ×ˢ Metric.closedBall (0 : A) (cap/2))
+  have cv : IsCompact (closure V) :=
+    cb.of_isClosed_subset isClosed_closure (closure_minimal inside cb.isClosed)
+  refine ⟨I,(cv.prod (isCompact_closedBall _ _)).image
+    (show Continuous (fun p : A × A => p.1 + p.2) from continuous_fst.add continuous_snd),?_,?_⟩
+  · rintro _ ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩
+    have hu : ‖u‖ ≤ cap/2 := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
+    have dx : dist (x+u) x ≤ cap/2 := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
+    obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (cap/2) (half_pos cp)
+    change dist x v < cap/2 at almost
+    exact ⟨v,hv,(dist_triangle (x+u) x v).trans (by linarith)⟩
+  · intro v hv w hw
+    refine ⟨(v,w-v),⟨subset_closure hv,?_⟩,?_⟩
+    · change dist (w-v) 0 ≤ cap/2
+      rw [dist_zero_right,← dist_eq_norm]
+      exact hw
+    · change v + (w-v) = w
+      abel
+
 /-- The family of selected live stems need not be closed. A proper
 subtube of their nominal row box is nevertheless controlled before
 choosing the frozen observer, the state or any price-dependent scales. -/
@@ -53,26 +78,11 @@ theorem fresh_surd_template_family
         ∀ i ≤ 3*s+n, ∀ j ≤ 3*s+n,
           floor ≤ |((i:ℝ)+1)*f (u • θ,w) - ((j:ℝ)+1)| := by
   intro f
-  let I := (fun p : JRaw × JRaw => p.1 + p.2) ''
-    ((closure V) ×ˢ Metric.closedBall (0 : JRaw) (cap/2))
-  have cv : IsCompact (closure V) :=
-    cb.of_isClosed_subset isClosed_closure (closure_minimal inside cb.isClosed)
-  have ball : IsCompact (Metric.closedBall (0:JRaw) (cap/2)) := by
-    letI : ProperSpace A := FiniteDimensional.proper ℝ A
-    letI : ProperSpace (Fibre →L[ℝ] JOut) := FiniteDimensional.proper ℝ _
-    letI : ProperSpace (Model →L[ℝ] Fibre →L[ℝ] JOut) := FiniteDimensional.proper ℝ _
-    letI : ProperSpace ((Fibre →L[ℝ] JOut) × (Model →L[ℝ] Fibre →L[ℝ] JOut)) := prod_properSpace
-    letI : ProperSpace JRaw := prod_properSpace
-    exact isCompact_closedBall _ _
-  have ci : IsCompact I :=
-    (cv.prod ball).image
-      (show Continuous (fun p : JRaw × JRaw => p.1 + p.2) by fun_prop)
+  obtain ⟨I,ci,left,right⟩ := fresh_template_tube B V cb inside cp
   have works : ∀ w ∈ I, cell.works tensor metric basis src μ L₀ w := by
-    rintro _ ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩
-    have hu : ‖u‖ ≤ cap/2 := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
-    have dx : dist (x+u) x ≤ cap/2 := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
-    obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (cap/2) (half_pos cp)
-    exact paid v hv _ ((dist_triangle _ x v).trans (by linarith))
+    intro w hw
+    obtain ⟨v,hv,hwv⟩ := left w hw
+    exact paid v hv w hwv
   have guard : ∀ w ∈ I, ∀ u ∈ Icc (0:ℝ) cap, ∀ θ ∈ L₀,
       (w,cell.sectionPoint w + u • θ) ∈ cell.guard := by
     intro w hw u hu θ hθ
@@ -88,10 +98,7 @@ theorem fresh_surd_template_family
   refine ⟨(buy a ha u hu).1,?_⟩
   intro v hv w hw
   apply (buy a ha u hu).2 w
-  refine ⟨(v,w-v),⟨subset_closure hv,?_⟩,?_⟩
-  · simpa only [Metric.mem_closedBall,dist_zero_right,dist_eq_norm] using hw
-  · change v + (w-v) = w
-    abel
+  exact right v hv w hw
 
 #print axioms fresh_surd_template_family
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
