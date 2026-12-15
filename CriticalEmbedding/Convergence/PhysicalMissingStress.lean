@@ -1,5 +1,4 @@
 import CriticalEmbedding.Convergence.PhysicalSignedCharge
-import CriticalEmbedding.Convergence.PhysicalNormalMeanJets
 import CriticalEmbedding.Foundations.Phase1.CoordinatePencil
 
 /-! Missing-row projection of an actual complete Gram stress. -/
@@ -79,7 +78,7 @@ theorem shear_identity (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual �
     rw [mixedStressCovector_apply,j.apply_symm_apply,
       contractionKernelCovectorEval_apply,contractionKernelQuotientMap_product]
     simp only [map_add,map_smul,smul_eq_mul]
-    ring
+    ring!
   rw [ContinuousLinearMap.add_apply,integerFeedbackStressRead_product,
     integerFeedbackStressRead_product,cross]
   simp only [P,shear,ContinuousLinearMap.bilinearComp_apply,ContinuousLinearMap.sub_apply,
@@ -302,7 +301,8 @@ theorem all_missing_price (j : S ≃ₗ[ℝ] SymmetricSquare X) :
   refine ⟨K,Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (hp i)),?_⟩
   intro N d Ω Z cap op inside pos ξ F prices s miss
   obtain ⟨t,pr⟩ := contractive_shear ξ
-  let G := fun y ↦ normalMeanStressForm j (F y)
+  let G := fun y ↦ (TensorProduct.curry
+    (((F y).toLinearMap.comp j.symm.toLinearMap).comp (symmetricSquareQuotient X))).toContinuousBilinearMap
   have same (y) : integerFeedbackStressRead j (G y) = F y := by
     apply stress_products_ext j
     intro u v
