@@ -310,7 +310,7 @@ of TWO INDEPENDENT Gaussian partitions `(R₀, E₀, w₀)` (requiring `halo ≤
 for ANY local subzone `zone a ⊆ parent a`, using `reserve := min reserve₀ reserve₁` and
 `cap := ⌈bound₀ + bound₁⌉₊`. -/
 theorem twoPartition_registered_radial_moment_subzones
-    {n h₀ h₁ : ℕ} {L M : Type*} {H₀ H₁ : L → Type*} {S I : Type*}
+    {n h₀ h₁ : ℕ} {L M : Type*} {H₀ H₁ : L → Type*} {S : Type} {I : Type*}
     [Fintype L] [DecidableEq L] [Fintype I] [DecidableEq I]
     [TopologicalSpace M] [ChartedSpace (E n) M] [T2Space M]
     [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M] [CompactSpace M]
@@ -542,7 +542,7 @@ theorem twoPartition_registered_radial_moment_subzones
 Specialization of `twoPartition_registered_radial_moment_subzones` to the visible cluster zone
 `chargedVisibleClusterZone`. -/
 theorem twoPartition_registered_visible_radial_moment_grids
-    {n h₀ h₁ : ℕ} {L M : Type*} {H₀ H₁ : L → Type*} {S I : Type*}
+    {n h₀ h₁ : ℕ} {L M : Type*} {H₀ H₁ : L → Type*} {S : Type} {I : Type*}
     [Fintype L] [DecidableEq L] [Fintype I] [DecidableEq I]
     [TopologicalSpace M] [ChartedSpace (E n) M] [T2Space M]
     [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M] [CompactSpace M]
@@ -901,13 +901,21 @@ def twoPartitionHalfRadius
     {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
     (book : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
       (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r)
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (positive : 0 < r) :
     OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
       (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) (r / 2) where
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) (r / 2) where
   rooms := book.rooms
   cover := book.cover
   margin := fun i side room => (half_le_self positive.le).trans (book.margin i side room)
@@ -939,12 +947,20 @@ def twoPartitionMomentFrequency
     {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
     {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
       (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r}
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     {i : L} {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {xm : M} {radius : ℝ}
     {R : OriginalSpatialSiteRoom (h := qFrame) site i j₀ met
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) radius xm}
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+          weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
+          (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+          weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
+          (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) radius xm}
     {j : Fin R.packet.count}
     (reading : OriginalRadialSheetReading (book := cbk) R j) (z₀ : E n)
     (arity : Fin R.packet.count → ℕ) (shape : R.packet.arity = fun k => arity k + 1)
@@ -978,12 +994,20 @@ theorem twoPartitionMomentFrequency_measurable
     {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
     {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
       (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r}
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     {i : L} {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {xm : M} {radius : ℝ}
     {R : OriginalSpatialSiteRoom (h := qFrame) site i j₀ met
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) radius xm}
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+          weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
+          (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+          weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
+          (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) radius xm}
     {j : Fin R.packet.count}
     (reading : OriginalRadialSheetReading (book := cbk) R j) (z₀ : E n) (hz : z₀ ∈ R.packet.window)
     (arity : Fin R.packet.count → ℕ) (shape : R.packet.arity = fun k => arity k + 1) :
@@ -1033,8 +1057,12 @@ theorem twoPartition_registered_material_moment_word_cost
     {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
     {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r}
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     (rp : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk rp).Anchors δ₁ δpos δhalf)
     (dual : Basis (Fin n) ℝ (StrongDual ℝ (E n))) (basis : Basis (Fin n) ℝ F)
@@ -1056,11 +1084,19 @@ theorem twoPartition_registered_material_moment_word_cost
       let radius := (r / 2) * h ^ par.β
       ∀ {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {i₁ i₂ : L} {xm₁ xm₂ : M}
         (R₁ : OriginalSpatialSiteRoom (h := qFrame) site i₁ j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) radius xm₁)
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₁) j₀ g
+            (originalCutoffBody atlas chart i₁)) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₁) j₀ g
+            (originalCutoffBody atlas chart i₁)) k => nativeSamplingUnitBall k)) radius xm₁)
         (R₂ : OriginalSpatialSiteRoom (h := qFrame) site i₂ j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) radius xm₂)
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₂) j₀ g
+            (originalCutoffBody atlas chart i₂)) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₂) j₀ g
+            (originalCutoffBody atlas chart i₂)) k => nativeSamplingUnitBall k)) radius xm₂)
         (tr₁ : OriginalRadialRoomTrace (δ₁ := δ₁) bank R₁ true)
         (tr₂ : OriginalRadialRoomTrace (δ₁ := δ₁) bank R₂ true)
         (j : Fin R₁.packet.count) (k : Fin R₂.packet.count),
@@ -1186,8 +1222,12 @@ theorem twoPartition_charged_mixed_test_price
     {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
     {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r}
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     (rp : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk rp).Anchors δ₁ δpos δhalf)
     (dual : Basis (Fin n) ℝ (StrongDual ℝ (E n))) (basis : Basis (Fin n) ℝ (E n))
@@ -1206,8 +1246,13 @@ theorem twoPartition_charged_mixed_test_price
     ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]
       {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} (own : Letter → L) (anchor : Letter → M)
       (R : ∀ a, OriginalSpatialSiteRoom (h := qFrame) site (own a) j₀ met
-        (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-        (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) ((r / 2) * h₀ ^ par.β) (anchor a))
+        (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+          weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own a)) j₀ g
+          (originalCutoffBody atlas chart (own a))) k => (volume : Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+          weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own a)) j₀ g
+          (originalCutoffBody atlas chart (own a))) k => nativeSamplingUnitBall k))
+        ((r / 2) * h₀ ^ par.β) (anchor a))
       (trace : ∀ a, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R a) true)
       (sheet : ∀ a, Fin (R a).packet.count) (arity : ∀ a, Fin (R a).packet.count → ℕ)
       (shape : ∀ a, (R a).packet.arity = fun j => arity a j + 1) (fine : Letter → Bool)
@@ -1322,8 +1367,12 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
     {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart met eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r}
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     (rp : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk rp).Anchors δ₁ δpos δhalf)
     (dual : Basis (Fin n) ℝ (StrongDual ℝ (E n))) (basis : Basis (Fin n) ℝ (E n))
@@ -1342,14 +1391,22 @@ theorem exists_twoPartition_charged_mixed_grid_packets
       ∀ {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}, site.amplitude ^ (par.η / 2) < ε₀ →
       ∀ (own₀ own₁ : M → L)
         (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₀ p) j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
+            (originalCutoffBody atlas chart (own₀ p))) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
+            (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
         (E₀ : ReachedGaussianPartition R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
+            (originalCutoffBody atlas chart (own₁ p))) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
+            (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
         (E₁ : ReachedGaussianPartition R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
@@ -1380,8 +1437,12 @@ theorem exists_twoPartition_charged_mixed_grid_packets
         let owner : Node → L := Sum.elim (fun a => own₀ a.1.val) (fun b => own₁ b.1.val)
         let anchor : Node → M := Sum.elim (fun a => a.1.val) (fun b => b.1.val)
         let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := qFrame) site (owner a) j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
+            (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
+            (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) (anchor a) :=
           fun a => match a with | .inl a => R₀ a.1.val | .inr b => R₁ b.1.val
         let traceOf : ∀ a : Node, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
@@ -1632,8 +1693,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
       | inl k => simp only [freqMatch, fromMatch, id_eq, fixed]
       | inr k => simp only [freqMatch, fromMatch, id_eq, fixed]
     have hPass := allPassed sg letters tested
-    simp only [fastest, hStress, hTermEq] at hPass
-    exact hPass
+    simpa only [fastest, hStress, hTermEq, word, fast] using hPass
 
 end TwoPartitionPacketElection
 
