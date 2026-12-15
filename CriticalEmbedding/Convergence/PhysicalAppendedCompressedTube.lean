@@ -146,18 +146,9 @@ theorem compressed_frequency_drift {I : Type*} [Fintype I] [DecidableEq I] (slot
     intro a ha
     rw [eq a ha,same a ha]
   refine ⟨read,?_⟩
-  rw [read,dist_eq_norm,← Finset.sum_sub_distrib]
-  refine (norm_sum_le _ _).trans ?_
-  have cap : (∑ a ∈ m.support, |(m a:ℝ)| * err) ≤ 4*err := by
-    rw [← Finset.sum_mul]
-    exact mul_le_mul_of_nonneg_right mass nonneg
-  refine (Finset.sum_le_sum ?_).trans cap
-  intro a ha
-  have positive := vp.trans_le (fast a ha)
-  have bound := (div_le_one positive).mpr (fast a ha)
-  rw [←smul_sub,norm_smul,Real.norm_eq_abs,abs_mul,abs_of_pos (div_pos vp positive)]
-  exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) bound)
-    (by rw [←dist_eq_norm]; exact nearby a ha) (norm_nonneg _) (abs_nonneg _)
+  rw [read]
+  exact materialSignedReading_dist m v vp wave freq
+    (fun a => common (addr a)) nonneg nearby fast mass
 #print axioms compressed_frequency_drift
 
 /-- A single advance choice, valid at all the actual owner centers.
