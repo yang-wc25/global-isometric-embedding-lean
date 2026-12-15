@@ -834,6 +834,161 @@ theorem twoTier_fourth_zero_tensor_tight_unit_priced_of_stages
     hvelZ
   exact ⟨hvelY, hvelZ, hpriced.1, hpriced.2.1, hpriced.2.2.1, hpriced.2.2.2⟩
 
+/-- Consume the selected old fourth-order spectrum from its exact left receipts.
+The two earlier stages keep their own native meshes, and all three velocity
+windows use the same measured fine reference. No right field is required. -/
+set_option maxHeartbeats 2200000 in
+theorem retained_nonzero_of_left_stage_receipts
+    {Cut₀ Cut₁ Cut₂ : Type*} [DecidableEq Cut₀] [Fintype Cut₀] [DecidableEq Cut₁] [Fintype Cut₁]
+    [DecidableEq Cut₂] [Fintype Cut₂]
+    (cost₁ : NativeGridSeedCosts)
+    (hzero : (cost₁.mean 0).loss = 0)
+    (hinit : cost₁.primary.loss = cost₁.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0))
+    (hreserve : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (cost₁.mean 1).loss)
+    (fixed₀ growth₀ fixed₁ growth₁ C_P : ℝ≥0)
+    (hgrowth₀ : growth₀ ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
+    (hgrowth₁ : growth₁ ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
+    (U : Weight) :
+    let singleCount₀ := historyFineCellRate «ι» n (pricesₛ cost₁).primaryCount
+    let src₀ := ((bookₛ cost₁).1 0).positiveRate
+    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ growth₀
+    let extra₀ := (pricesₛ cost₁).chart 0 * (singleCount₀.times rate₀).coefficient
+    let middle₁ := historyFineReturnBook cost₁ 0 extra₀
+    let singleCount₁ := historyFineCellRate «ι» n (pricesₛ middle₁).primaryCount
+    let src₁ := ((bookₛ middle₁).1 1).positiveRate
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ growth₁
+    let extra₁ := (pricesₛ middle₁).chart 1 * (singleCount₁.times rate₁).coefficient
+    let last₁ := historyFineReturnBook middle₁ 1 extra₁
+    let K₁p := twoTierCost₁Padded (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let mid₁p := twoTierMiddle₁Padded (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let samp := twoTierSampling (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let τ := samp.β + samp.η
+    let e := blockExponent r
+    let meshFine : Pos := ⟨Real.sqrt (site.amplitude ^ (e + 2 * samp.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let K₂f := twoTierCost₂Final (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P
+    ∀ (A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 Cut₀)
+      (A₁ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates mid₁p U A₀.output U 1 Cut₁),
+      A₁.mean.count = 0 →
+      HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates K₁p A₀ →
+      HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates mid₁p A₁ →
+      ∀ (cover : MixedPrimaryCover (live) U),
+        roomPaletteBound site phase wave A₀.spectrum cover →
+        roomPaletteBound site phase wave A₁.spectrum cover →
+        (∀ x, (A₀.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) →
+        (∀ x, (A₁.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) →
+        cover.countRate ≤ cost₁.primaryCount.coefficient →
+        (cover.loss : ℝ) ≤ (cost₁.primaryCount.loss : ℝ) * τ →
+        ∀ (origin : «ι» → X) (mesh₀ mesh₁ : Pos)
+          (idx₀ : Cut₀ → Fin n → ℤ) (idx₁ : Cut₁ → Fin n → ℤ),
+          Injective (fun c => (A₀.spectrum.origin c, idx₀ c)) →
+          Injective (fun c => (A₁.spectrum.origin c, idx₁ c)) →
+          (∀ c, A₀.spectrum.body c = site.chart (A₀.spectrum.origin c) '' tsupport (A₀.spectrum.partition c)) →
+          (∀ c, A₁.spectrum.body c = site.chart (A₁.spectrum.origin c) '' tsupport (A₁.spectrum.partition c)) →
+          site.exponent = e + 2 * samp.β →
+          HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
+            K₁p A₀ origin mesh₀ idx₀ fixed₀ growth₀ →
+          HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
+            mid₁p A₁ origin mesh₁ idx₁ fixed₁ growth₁ →
+          (∀ a z, z ∈ site.obs a →
+            (live).observedVelocityWindow U a order₂ meshFine ((bookₛ cost₁).2 0) τ 0 z) →
+          ∀ (G₂ : RegisteredGridSpectrum (live) U A₀.output A₁.output 2 Cut₂)
+            (harm : QuarticComponentData n «ι» G₂.count) (p : Fin G₂.count → QuarticModeField n M),
+          (∀ a, (mixedGridLabel G₂.labels a).support.card ≤ 1 →
+            G₂.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ m₀ a (p a)) →
+          quarticModeBill (live) 3 m₀ harm (fun a => (mixedGridLabel G₂.labels a).support.card ≤ 1) →
+          roomPaletteBound site phase wave G₂ cover →
+          (K₂f.meanMovement 2 : ℝ) ≤ 3 → (K₂f.meanError 2 : ℝ) ≤ 3 →
+          ∀ (cap : ℝ),
+          (∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1) →
+          historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates K₂f ≤ cap →
+          ∀ (fraction : Pos),
+          site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
+            winₛ r m₀ rawRates K₂f fraction →
+          (∀ x, (G₂.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) →
+          ∀ (mesh₂ : Pos) (idx₂ : Cut₂ → Fin n → ℤ),
+          (∀ c, G₂.body c = physicalGridSourceBody site.atlas site.center site.scale origin mesh₂ (G₂.origin c) (idx₂ c)) →
+          (∀ c, (G₂.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin mesh₂ (G₂.origin c) (idx₂ c)) →
+          (mesh₂ : ℝ) ≤ 1 → (meshFine : ℝ) ≤ mesh₂ →
+          ((∀ a, (mixedGridLabel G₂.labels a).support.card ≤ 1) ∨
+            ∃ geometry : Cut₂ → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a,
+              2 ≤ (mixedGridLabel G₂.labels a).support.card →
+              let W := mixedGridWord (live) G₂.labels G₂.origin geometry a
+              let c := mixedGridCell G₂.labels a
+              let maskAt := fun y : X => G₂.partition c (((live).chart (G₂.origin c)).symm y)
+              (ratesₛ 2).words j β basis ({W.blank with seed := 1} : MixedIntegerWord Reg «ι» S X n q)
+                (site.chart W.source) site.G site.slope site.amplitude order₂ ∧
+              W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
+              G₂.body c ⊆ W.domain ∧
+              (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+              W.exponent = e + 2 * samp.β ∧
+              site.amplitude ^ samp.detLoss ≤ (K₂f.buffered.det 2 : ℝ) * W.determinant ∧
+              W.samples = G₂.body c) →
+          ∃ (data : QuarticComponentData n «ι» G₂.count) (modes : Fin G₂.count → QuarticModeField n M),
+            (∀ a, G₂.reads data a) ∧
+            (∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ m₀ a (modes a)) ∧
+            quarticModeBill (live) 3 m₀ data (fun a => (mixedGridLabel G₂.labels a).support.card ≤ 1) ∧
+            quarticModeBill (live) 3 m₀ data (fun a => 2 ≤ (mixedGridLabel G₂.labels a).support.card) := by
+  intro singleCount₀ src₀ rate₀ extra₀ middle₁ singleCount₁ src₁ rate₁ extra₁ last₁
+    K₁p mid₁p samp τ e meshFine K₂f
+    A₀ A₁ hcount₁ hfine₀ hfine₁ cover hrooms₀ hrooms₁ hov₀ hov₁ hmany hloss
+    origin mesh₀ mesh₁ idx₀ idx₁ hinj₀ hinj₁ hbody₀ hbody₁ hwidth hharm₀ hharm₁ hvelU
+    G₂ harm p hsingle hbill hrooms₂ hmove herr cap hGate hQuote fraction small hov₂
+    mesh₂ idx₂ hcells hmasks meshSize fitsFine hblanks
+  have hparEq := twoTier_same_sampling_eq (q := q) j β basis site.atlas winₛ
+    r m₀ rawRates cost₁ extra₀ extra₁ C_P
+  have hearly := twoTier_padded_preserves_early_stages (q := q) j β basis site.atlas winₛ
+    r m₀ rawRates cost₁ extra₀ extra₁ C_P
+  -- 1. `A₀.output` (`Y`) velocity window at `(book middle₁).2 1` and `samp` via opaque-book helper
+  have hvelY : ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow A₀.output a order₂ meshFine ((bookₛ middle₁).2 1) τ 1 z :=
+    stage0_velocity_of_book_match (q := q) j β basis site phase wave r m₀ rawRates
+      K₁p cost₁ samp hparEq.1 hearly.2.1 rfl rfl
+      (hearly.2.2.2.2.2.2.2.2.1 hzero)
+      (hearly.2.2.2.2.2.2.2.2.2.1 hinit)
+      (hearly.2.2.2.2.2.2.2.2.2.2 hreserve)
+      fixed₀ growth₀ hgrowth₀ hearly.2.2.2.2.2.1
+      A₀ hfine₀ cover hrooms₀ hov₀ hmany hloss origin mesh₀ idx₀ hinj₀ hbody₀ hwidth hharm₀
+  -- 2. `A₁.output` (`Z`) unpadded velocity window at `(book last₁).2 2` and `samp`
+  have hvelZ : ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow A₁.output a order₂ meshFine ((bookₛ last₁).2 2) τ 2 z :=
+    twoTier_zeroMean_stage1_unpadded_velocity (q := q) j β basis site phase wave r m₀ rawRates
+      cost₁ hzero hinit hreserve extra₀ fixed₁ growth₁ C_P hgrowth₁ A₁ hcount₁ hfine₁
+      cover hrooms₁ hov₁ hmany hloss origin mesh₁ idx₁ hinj₁ hbody₁ hwidth hharm₁
+  obtain ⟨_,uEq,yEq,_,_,yCoef,yLoss,_,_,_,_,zrCoef,zrLoss⟩ :=
+    twoTier_slot1_and_slot2_dominance (q:=q) j β basis site.atlas winₛ r m₀ rawRates
+      cost₁ extra₀ extra₁ C_P
+  have nn : 0 ≤ τ := add_nonneg samp.beta_pos.le samp.eta_pos.le
+  have hU : ∀ a z, z ∈ site.obs a → (live).observedVelocityWindow U a order₂ meshFine
+      ((bookₛ K₂f).2 0) τ 0 z := by
+    rw [uEq]
+    exact hvelU
+  have hY : ∀ a z, z ∈ site.obs a → (live).observedVelocityWindow A₀.output a order₂ meshFine
+      ((bookₛ K₂f).2 1) τ 1 z := by
+    intro a z hz
+    rw [yEq]
+    exact observedVelocityWindow_mono_rate yCoef yLoss nn (hvelY a z hz)
+  let zRate := (bookₛ last₁).2 2
+  let rRate := (bookₛ (twoTierCost₂ (q:=q) j β basis site.atlas winₛ r m₀ rawRates
+    cost₁ extra₀ extra₁ C_P)).2 2
+  have hzCoef : zRate.coefficient ≤ ((bookₛ K₂f).2 2).coefficient :=
+    (show zRate.coefficient ≤ (zRate.plus rRate).coefficient from le_self_add).trans zrCoef
+  have hzLoss : zRate.loss ≤ ((bookₛ K₂f).2 2).loss :=
+    (show zRate.loss ≤ (zRate.plus rRate).loss from le_max_left _ _).trans zrLoss
+  have hZ : ∀ a z, z ∈ site.obs a → (live).observedVelocityWindow A₁.output a order₂ meshFine
+      ((bookₛ K₂f).2 2) τ 2 z :=
+    fun a z hz => observedVelocityWindow_mono_rate hzCoef hzLoss nn (hvelZ a z hz)
+  have same := hparEq.2.2.2.2
+  exact history_nonzero_split (q:=q) j β basis site phase wave G₂ r m₀ rawRates K₂f
+    hmove herr harm p hsingle hbill cover (Or.inr hrooms₂) hmany
+    (by simpa only [same] using hloss) (cap:=cap) (u:=1) le_rfl hGate hQuote
+    (by simpa only [same] using hwidth) fraction small hov₂ origin mesh₂ idx₂
+    hcells hmasks meshSize (by simpa only [same] using fitsFine)
+    (by simpa only [same] using hblanks) (by simpa only [same] using hU)
+    (fun _ => by simpa only [same] using hY) (fun _ => by simpa only [same] using hZ)
+
+#print axioms retained_nonzero_of_left_stage_receipts
+
 end TwoTierFourthTensor
 
 /-! ## Section 3: Right-Register Auxiliary Promotion `(P, M_fine)` and Cross-Response `R` -/
