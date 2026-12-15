@@ -271,5 +271,156 @@ theorem signed_band_high_mean {depth : ℕ}
 
 #print axioms signed_band_high_mean
 
+section SameLayer
+open GlobalEmbedding.Continuation
+
+/-- Both the order and the row factor of the inverse recursion increase.
+No lower bound on the number of actual summands is used here. -/
+private theorem inverse_inside {a M T : ℝ} (ha : 0 ≤ a) (hm : 0 ≤ M)
+    (up : M ≤ T) {l h : ℕ} (lh : l ≤ h) :
+    slowInverseMajorant a M l ≤ slowInverseMajorant a T h := by
+  have step : Monotone (slowInverseMajorant a M) := by
+    refine monotone_nat_of_le_succ fun j => ?_
+    simp only [slowInverseMajorant]
+    exact le_add_of_nonneg_right (mul_nonneg (mul_nonneg (by positivity) (sq_nonneg _)) hm)
+  refine (step lh).trans ?_
+  clear lh
+  induction h with
+  | zero => simp only [slowInverseMajorant,le_rfl]
+  | succ j ih =>
+    have hn := slowInverseMajorant_nonneg ha hm j
+    simp only [slowInverseMajorant]
+    exact add_le_add ih (mul_le_mul
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hn ih 2) (by positivity))
+      up hm (mul_nonneg (by positivity) (sq_nonneg _)))
+
+private theorem half_inside {l h : ℕ} (lh : l ≤ h) (a M W : ℝ) (m : 0 ≤ M) (w : 0 ≤ W) :
+    halfCoefficientJetBudget l a M W ≤ halfCoefficientJetBudget h a M W := by
+  have pw : (2:ℝ)^l ≤ 2^h := pow_le_pow_right₀ (by norm_num) lh
+  have hn := slowInverseMajorant_nonneg (inv_nonneg.mpr (sq_nonneg a))
+    (show 0 ≤ (2:ℝ)^l*M^2 by positivity) l
+  have step := inverse_inside (inv_nonneg.mpr (sq_nonneg a))
+    (show 0 ≤ (2:ℝ)^l*M^2 by positivity) (mul_le_mul_of_nonneg_right pw (sq_nonneg M)) lh
+  unfold halfCoefficientJetBudget
+  exact mul_le_mul_of_nonneg_right (mul_le_mul
+    (mul_le_mul_of_nonneg_left pw (by positivity))
+    (mul_le_mul (mul_le_mul_of_nonneg_right pw m) step hn (by positivity))
+    (mul_nonneg (by positivity) hn) (by positivity)) w
+
+section Sources
+
+variable {k : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (R : NormalMeanChart (n:=n) S k F e σ) {J H : ℕ} {v : Pos}
+
+private def read_source (lh : J ≤ H) (src : SourcePrices R H v) : SourcePrices R J v where
+  upper := src.upper
+  lower := src.lower
+  positive := src.positive
+  frame := src.frame
+  row := src.row
+  forcing := src.forcing
+  shape := src.shape
+  classBound := src.classBound
+  rowJets i := ⟨(src.rowJets i).1, fun k hk =>
+    (src.rowJets i).2 k (hk.trans (Nat.add_le_add_right lh 1))⟩
+  forcingJets := ⟨src.forcingJets.1, fun k hk =>
+    src.forcingJets.2 k (hk.trans (Nat.add_le_add_right lh 1))⟩
+  frameJets := ⟨src.frameJets.1.of_le (by exact_mod_cast Nat.add_le_add_right lh 1),
+    src.frameJets.2.1, fun k hk => src.frameJets.2.2 k (hk.trans (Nat.add_le_add_right lh 1))⟩
+
+private theorem position_inside (lh : J ≤ H) (src : SourcePrices R H v) :
+    (read_source R lh src).positionPrice R ≤ src.positionPrice R := by
+  have fr := src.frameJets.2.1
+  have rows : 0 ≤ ‖bilinearEntries n‖ * ∑ i, src.row i :=
+    mul_nonneg (norm_nonneg _) (Finset.sum_nonneg fun i _ => (src.rowJets i).1)
+  have force := mul_nonneg (norm_nonneg (bilinearEntries n)) src.forcingJets.1
+  have up := Nat.add_le_add_right lh 1
+  have pw : (2:ℝ)^(J+1) ≤ 2^(H+1) := pow_le_pow_right₀ (by norm_num) up
+  simp only [SourcePrices.positionPrice,read_source]
+  exact mul_le_mul
+    (mul_le_mul pw (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right pw fr) zero_le_one)
+      (by positivity) (by positivity))
+    (half_inside up _ _ _ rows force)
+    (halfCoefficientJetBudget_nonneg _ _ _ _ rows force) (by positivity)
+
+end Sources
+
+/-- Read fewer derivatives of the very same fields. Charge the lower chart
+transition separately; no monotonicity between two atlas choices is needed. -/
+def LocalNormals.descend {site : Site} {P : PhysicalBand n M} {J H : ℕ} {v : Pos}
+    {fee : ℝ} (D : LocalNormals S site P H v (fee / (normalMeanChartPrice site J:ℝ)))
+    (lh : J ≤ H) : LocalNormals S site P J v fee where
+  owner := D.owner
+  rank := D.rank
+  chart := D.chart
+  body := D.body
+  support := D.support
+  kernel := D.kernel
+  germ := D.germ
+  source l := read_source (D.chart l) lh (D.source l)
+  price := by
+    intro b z hz
+    have bp : 0 < (normalMeanChartPrice site J:ℝ) :=
+      lt_of_lt_of_le zero_lt_one (one_le_normalMeanChartPrice site J)
+    refine le_trans ?_ ((mul_le_mul_of_nonneg_left (D.price b z hz) bp.le).trans_eq ?_)
+    · rw [Finset.mul_sum]
+      refine Finset.sum_le_sum fun l _ => ?_
+      by_cases hit : (site.chart b).symm z ∈ (site.chart (D.owner l)).symm '' (D.chart l).support
+      · simp only [normalMeanOccupiedPrice,if_pos hit]
+        have price := (RealizedNormalMean.placed_native_velocity (D.chart l) (D.source l)
+          (P.field l) (D.kernel l) (D.germ l)).budget.2.1
+        have nn : 0 ≤ (D.source l).positionPrice (D.chart l) := by
+          simpa only [zero_mul] using (le_div_iff₀ v.property).mp price
+        exact mul_le_mul_of_nonneg_left ((position_inside (D.chart l) lh (D.source l)).trans
+          (le_mul_of_one_le_left nn (one_le_normalMeanChartPrice site H))) bp.le
+      · simp only [normalMeanOccupiedPrice,if_neg hit,mul_zero,le_rfl]
+    · rw [← mul_assoc,mul_div_cancel₀ _ bp.ne']
+
+/-- One common early order buys the two outputs. The input fee is the
+usual half-budget divided by the *low* chart transition. Its value on
+an installed site is the same atlas and window price as before entry. -/
+theorem signed_band_dual_purchase
+    {q stage depth : ℕ} {J F : Type*}
+    [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site) (phase : Key → M → ℝ) (tune : Key → ℝ)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (family : Fin depth → PhysicalBand n M) (s : Fin depth → ℝ) (H : ℕ)
+    (sale : ∑ i, |s i| * (((cost.mean 0).coefficient:ℝ)/2) ≤ ((cost.mean 0).coefficient:ℝ))
+    (loss : (cost.mean 0).loss = 0) :
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc
+    let v₀ : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let fee := (((cost.mean 0).coefficient:ℝ)/2) / (normalMeanChartPrice site (N+2):ℝ)
+    (v₀:ℝ) ≤ 1 →
+    (∀ i, LocalNormals S site (family i) (max N H + 2) v₀ fee) →
+    Nonempty (SpatialNormalMeanSources (q:=q) stress dual basis site phase tune stage m rates cost
+      (0:Fin 2).castSucc (Fintype.card (NormalIndex family)) (means family s) 0) ∧
+    ∀ v : Pos, (v:ℝ) ≤ v₀ → ∀ b,
+      ForcingJet H v (site.chart b).target (site.obs b)
+        (fderiv ℝ ((finiteNormalMean Finset.univ (means family s)).field ∘
+          ((site.chart b).symm : X → M)))
+        (((cost.mean 0).coefficient:ℝ) * site.δ^(-1:ℝ) / (v:ℝ)) := by
+  intro N v₀ fee hv piece
+  have low (i : Fin depth) : LocalNormals S site (family i) (N+2) v₀
+      (((cost.mean 0).coefficient:ℝ)/2) :=
+    LocalNormals.descend (piece i) (Nat.add_le_add_right (le_max_left N H) 2)
+  refine ⟨local_price_total (q:=q) (stage:=stage) (m:=m) stress dual basis site phase tune rates cost
+    family s (fun _ => ((cost.mean 0).coefficient:ℝ)/2) sale loss low,?_⟩
+  intro v fit b
+  have paid : ∑ i, |s i| * fee ≤ ((cost.mean 0).coefficient:ℝ) := by
+    refine le_trans (Finset.sum_le_sum fun i _ => ?_) sale
+    exact mul_le_mul_of_nonneg_left (div_le_self (by positivity)
+      (one_le_normalMeanChartPrice site (N+2))) (abs_nonneg _)
+  have high := signed_band_high_mean site family s (fun _ => fee) v₀ v hv fit
+    (cost.mean 0).coefficient paid (max N H + 2) piece b
+  exact ⟨high.smooth,high.smooth.of_le (by simp),high.budget.2.1,
+    fun k hk => high.budget.2.2 k (hk.trans (by omega))⟩
+
+#print axioms signed_band_dual_purchase
+
+end SameLayer
+
 end PhysicalBand
 end CriticalEmbedding.Feedback
