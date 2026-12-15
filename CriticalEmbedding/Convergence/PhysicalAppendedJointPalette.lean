@@ -135,7 +135,7 @@ theorem joint_mask_cap (size : ℝ) :
       exact ⟨charts (owner j) y,fun i hi x hx hmx =>
         small i j (hi.trans hj.symm) x hx hmx y hy hmy⟩
     · exact ⟨0,fun i hi x hx hmx => (member ⟨i,hi,x,hx,hmx⟩).elim⟩
-  choose anchor near using origin
+  choose anchor radiusBound using origin
   let point := fun a : L × ↥net => (charts a.1).symm (anchor a.1 + (w:ℝ) • a.2.val)
   let indices := fun a => Finset.univ.filter (fun i : I₁ => point a ∈ tsupport (materialPhysicalBump (charts (owner i)) (center i) w))
   have bound : (Finset.univ.biUnion indices).card ≤ Fintype.card L * net.card * cap := by
@@ -152,7 +152,7 @@ theorem joint_mask_cap (size : ℝ) :
   have close : dist (center i) z ≤ (4+size)*(w:ℝ) := by
     refine (dist_triangle _ (charts (owner i) x) _).trans ?_
     rw [dist_comm (center i),add_mul]
-    exact add_le_add dist₀ (near (owner i) i rfl x hx hm)
+    exact add_le_add dist₀ (radiusBound (owner i) i rfl x hx hm)
   let u := (w:ℝ)⁻¹ • (center i-z)
   have within₁ : u ∈ Metric.closedBall (0:X) (4+size) := by
     rw [Metric.mem_closedBall,dist_zero_right]
@@ -252,7 +252,11 @@ theorem joint_old_bodies {site : Site} {W : Weight} (cover : MixedPrimaryCover s
     · intro i hi j hj eq
       obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hi
       obtain ⟨b,hb,rfl⟩ := Finset.mem_image.mp hj
-      simp only [enc,Equiv.trans_apply,Equiv.apply_symm_apply] at eq ⊢
+      change (node (node.symm (address a))).1.1 =
+        (node (node.symm (address b))).1.1 at eq
+      change dist (c (node (node.symm (address a))).1.1 (node (node.symm (address a))).1.2)
+          (c (node (node.symm (address b))).1.1 (node (node.symm (address b))).1.2) < _
+      simp only [Equiv.apply_symm_apply] at eq ⊢
       change tag a = tag b at eq
       change dist (center a) (center b) < _
       obtain ⟨x,hx,mx,ca⟩ := localized a ha
@@ -371,9 +375,9 @@ theorem joint_selected_palette {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
     refine joint_room_palette site phase wave A H old room cuts pre fresh payPre payFresh
       ?_ many prior extra
     intro b
-    have h := sub b
-    rw [show W = secondary A from rfl,
-      local_appended_palette live U V Z A C old.hasLetterOrder order v z mixed (room b)] at h
+    have h : H.palette b ⊆ occupiedFeedbackPalette U (V.appendModes (secondary A))
+        (Z.appendModes C) 2 (room b) := sub b
+    rw [local_appended_palette live U V Z A C old.hasLetterOrder order v z mixed (room b)] at h
     exact h
 #print axioms joint_selected_palette
 
