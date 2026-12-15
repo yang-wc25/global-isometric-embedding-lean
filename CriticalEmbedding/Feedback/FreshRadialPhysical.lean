@@ -135,7 +135,11 @@ theorem freshRadialPhysical_chart (Z : Θ → FixedGaussianMaterial site)
         (FixedGaussianMaterial.family Z).chartMean ob (pick j) y := by
   rw [freshRadialSelected_chart _ _ _ _ _ hj hi hw]
   by_cases hz : α = 0
-  · simp [hz]
+  · apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    simp [hz,ContinuousLinearMap.smul_apply,smul_eq_mul]
   · rw [show freshRadialPhysical Z α = Z from funext (fun θ => if_neg hz)]
 
 /-- Actual occurrence by occurrence, not a comparison on a test-only field.
