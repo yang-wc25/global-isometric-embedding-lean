@@ -41,8 +41,8 @@ theorem fresh_center_mask {w : Pos₀} {A d : ℝ} (dn : 0 ≤ d) (f : X₀ → 
   have differentiable (z : X₀) (_ : z ∈ (univ : Set X₀)) :
       DifferentiableAt ℝ (iteratedFDeriv ℝ k f) z := by
     have H : ContDiffAt ℝ ∞ f z := smooth.contDiffAt
-    apply H.differentiableAt_iteratedFDeriv
-    simp
+    exact (H.of_le (show ((k+1 : ℕ) : ℕ∞ω) ≤ ∞ by simp)).differentiableAt_iteratedFDeriv
+      (by exact_mod_cast Nat.lt_succ_self k)
   have inc := convex_univ.norm_image_sub_le_of_norm_fderiv_le
     differentiable aux (mem_univ x) (mem_univ (u+x))
   have eq : (fun x => f (x-d • Y) - f x) = (fun x => f (u+x)) - f := by
