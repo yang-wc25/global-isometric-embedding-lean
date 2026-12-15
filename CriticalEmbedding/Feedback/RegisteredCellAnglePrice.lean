@@ -180,6 +180,7 @@ theorem registered_cell_angle_price
         ‖f w a θ‖ ≤ K ∧ ∀ z : JRaw, dist z v ≤ cap/2 → dist z w ≤ δ →
           ‖f z a θ - f w a θ‖ ≤ ε := by
   intro f
+  set_option synthInstance.maxHeartbeats 160000 in
   obtain ⟨I,ci,left,right⟩ := registered_cell_half_tube B V cb inside cp
   have works : ∀ w ∈ I, cell.works tensor metric basis src μ L₀ w := by
     intro w hw
