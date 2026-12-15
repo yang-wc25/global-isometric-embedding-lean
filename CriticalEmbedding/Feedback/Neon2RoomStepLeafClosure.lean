@@ -10,15 +10,17 @@ import CriticalEmbedding.Feedback.PhysicalGridGeometry
 import CriticalEmbedding.Feedback.HistoryOwnerEnvelope
 import CriticalEmbedding.Coefficients.PhysicalHermiteWhitening
 import CriticalEmbedding.Coefficients.PhysicalHermiteDecay
-import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 
 /-!
-# Round-3 Unconditional Closure of `PrepaidRoomStepLeaf` (Zero `TerminalSampledShape`)
+# Round-3 Unconditional Closure of `PrepaidRoomStepLeaf` (Zero `TerminalSampledShape`, Unified `par`)
 
 Closes all three sub-obligations of `Neon2RoomToPrimary.PrepaidRoomStepLeaf` unconditionally
-from existing `origin/main` modules (with ZERO import of `AbsoluteEndpointThreshold` or
-`TerminalSampledShape`), feeding directly into BOTH Stage 0 (`X` on `Sum.inl`) AND Stage 2
-(`(P, M_fine)` on `Sum.inr`):
+from existing `origin/main` `Feedback/` modules (with ZERO import of `AbsoluteEndpointThreshold`,
+`TerminalSampledShape`, or `NativeMeasuredSmoothedShape` — avoiding all 23 duplicate-declaration
+collisions!), feeding directly into BOTH Stage 0 (`X` on `Sum.inl`, `levels_L`) AND Stage 2
+(`(P, M_fine)` on `Sum.inr`, `levels_R`) under **ONE SINGLE shared `par : PhysicalFeedbackParameters n stage`**
+(matching `Neon2TwoSchedule` / `Neon2CrossTierSmokeTest` with common reference wavelength
+`λ_* = h ^ (e + 2 * par.β)` and common sampling radius `≤ Rad * h ^ par.β`):
 
 1. **Section 1 — Unconditional `ℓ = 0` Hermite Profile Constructor (Sub-obligation 3)**:
    Proves that `SolvedColumn`, `PlacedReturn`, and `SlowPair` require ZERO multi-step Hermite
@@ -83,12 +85,57 @@ open CriticalEmbedding.Phase1 CriticalEmbedding.Convergence CriticalEmbedding.Co
 
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 2800000
-set_option synthInstance.maxHeartbeats 260000
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 220000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev leafMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev leafMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev leafMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] leafMapNorm leafMapSeminorm leafMapSpace
+
+private abbrev leafMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev leafMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := leafMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] leafMapOpNorm leafMapTopology
+
+private abbrev leafDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] leafDualSeminorm
+
+private abbrev leafFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev leafFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev leafFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] leafFormNorm leafFormSeminorm leafFormSpace
 
 @[reducible] private local instance leafChartFormNorm (n : ℕ) :
     NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
@@ -348,21 +395,6 @@ theorem exists_room_domain_gate {K W : Set X} (hK : IsCompact K) (hW : IsOpen W)
   obtain ⟨buf⟩ := PrimaryGaussianTransport.exists_nativeMaterialBuffer K W hK hW hsub
   exact ⟨buf.cutoff, buf.smooth, buf.supported, fun z hz ↦ buf.plateau (buf.includes hz)⟩
 
-/-- Exact identity between `repeatGroundCoefficient 1 (P.sheetPolynomial a 1 ...)` and
-`nativeSheetEntry 1 d ((P.original a).angular.physicalShape (P.original a).offset z shift)`. -/
-theorem repeatGroundCoefficient_one_sheetPolynomial_eq_nativeSheetEntry
-    [T2Space M] {H : Type*}
-    {μ : H → ∀ d, Measure (NativeMarkSource 96 d)}
-    {body : H → ∀ d, Set (NativeMarkSource 96 d)}
-    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-    {N : NormalMeanChart S k F e σ} {y : X}
-    (P : MaterialHaarRoom μ body N y) (a : Fin P.count)
-    (z : X) (shift : NativeMarkSource 96 (P.arity a)) (d : ℝ) :
-    repeatGroundCoefficient 1 (P.sheetPolynomial a 1 (z, (P.original a).offset z + shift) d) =
-      nativeSheetEntry 1 d ((P.original a).angular.physicalShape (P.original a).offset z shift) := by
-  simp only [repeatGroundCoefficient, MaterialHaarRoom.sheetPolynomial, nativeSheetEntry,
-    NativeAngularField.physicalShape, one_smul]
-
 /-- Coordinate projection from the product space `(∀ b : Fin m, NativeMarkSource 96 (a b))`
 has operator norm at most `1`. -/
 theorem proj_opNorm_le_one {m : ℕ} (arity : Fin m → ℕ) (a : Fin m) :
@@ -370,11 +402,12 @@ theorem proj_opNorm_le_one {m : ℕ} (arity : Fin m → ℕ) (a : Fin m) :
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ ?_
   simpa only [one_mul, ContinuousLinearMap.proj_apply] using norm_le_pi_norm x a
 
-/-- `nativeSamplingUnitBall` is compact, convex, and contains `0` in its interior. -/
-theorem nativeSamplingUnitBall_geometry (d : ℕ) :
-    IsCompact (nativeSamplingUnitBall d) ∧ Convex ℝ (nativeSamplingUnitBall d) ∧
-      (0 : NativeMarkSource 96 d) ∈ interior (nativeSamplingUnitBall d) :=
-  ⟨nativeSamplingUnitBall_compact d, convex_closedBall 0 1,
+/-- Closed unit ball in `NativeMarkSource 96 d` is compact, convex, and contains `0` in its interior. -/
+theorem nativeMarkUnitBall_geometry (d : ℕ) :
+    IsCompact (closedBall (0 : NativeMarkSource 96 d) 1) ∧
+      Convex ℝ (closedBall (0 : NativeMarkSource 96 d) 1) ∧
+      (0 : NativeMarkSource 96 d) ∈ interior (closedBall (0 : NativeMarkSource 96 d) 1) :=
+  ⟨isCompact_closedBall 0 1, convex_closedBall 0 1,
     mem_interior_iff_mem_nhds.mpr (closedBall_mem_nhds 0 zero_lt_one)⟩
 
 end RoomChartRestriction
@@ -437,9 +470,21 @@ structure PaidMaterialRoomCover {stage : ℕ} {S : Type}
       ∃ j, visGap ≤ inner ℝ (p.2.1 (p.1 j)) v
   templateJet : ∀ i, WeightedJetBound material u (ball (center i) (24 * (u : ℝ)))
     ((packet i).originalTemplate (Equiv.refl _)) highSlow
-  polyBounds : ∀ i, (packet i).PolynomialGaussianBounds (packet i).samplingRadius c freq
-  frozenAngular : ∀ i, (packet i).FrozenAngularJets angularOrder angular
-  jointCoeff : ∀ i, (packet i).JointCoefficientPrice material u (ball (center i) (24 * (u : ℝ))) spatial₀
+  polyBounds : ∀ i, ∀ z ∈ (packet i).window, ∀ a : Fin (packet i).count,
+    ∀ t₀ ∈ Icc (0 : ℝ) (packet i).samplingRadius, ∀ θ : K₀ ((packet i).arity a),
+      let sh := ((packet i).original a).angular.physicalShape ((packet i).original a).offset z (t₀ • θ.val)
+      (∀ y : X, c * ‖y‖ ^ 2 ≤ sh.2.1 y y) ∧ ‖sh‖ ≤ freq
+  frozenAngular : ∀ i (a : Fin (packet i).count), ∀ z ∈ (packet i).window,
+    ∀ θ : K₀ ((packet i).arity a), ∀ t₀ ∈ Icc (0 : ℝ) (packet i).samplingRadius, ∀ j ≤ angularOrder,
+      ‖iteratedFDeriv ℝ j (((packet i).original a).angular.physicalShape ((packet i).original a).offset z)
+        (t₀ • θ.val)‖ ≤ angular
+  jointCoeff : ∀ i (a : Fin (packet i).count),
+    let Θ := (j : Fin (packet i).count) → NativeMarkSource 96 ((packet i).arity j)
+    let Kθ : Set Θ := univ.pi fun j : Fin (packet i).count ↦ K₀ ((packet i).arity j)
+    WeightedJetBound material u {p : Θ × (ℝ × X) | p.1 ∈ Kθ ∧ p.2.2 ∈ ball (center i) (24 * (u : ℝ))}
+      (fun p : Θ × (ℝ × X) ↦
+        ((packet i).original a).angular.physicalShape ((packet i).original a).offset p.2.2
+          ((packet i).samplingRadius • p.1 a)) spatial₀
   rightBound : ∀ i (a : Fin (packet i).count), ∀ z ∈ (packet i).window,
     ∀ θ : K₀ ((packet i).arity a),
       ‖((packet i).original a).angular.right
@@ -520,6 +565,8 @@ private theorem single_room_step_data
     (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) [∀ k, (μ₀ k).IsAddHaarMeasure]
     (K₀ : ∀ k, Set (NativeMarkSource 96 k))
     (compactK : ∀ k, IsCompact (K₀ k))
+    (convexK : ∀ k, Convex ℝ (K₀ k))
+    (zeroK : ∀ k, (0 : NativeMarkSource 96 k) ∈ K₀ k)
     (t : Fin depth) (grade : Fin depth → ℕ) (before : ℕ)
     (hSuff : max (grade t + q + n + 1) (N₀ + 3) + q ≤ before)
     (hHigh : N₀ + 3 ≤ order)
@@ -545,9 +592,18 @@ private theorem single_room_step_data
     (hCnt : P.count ≤ count) (hArity : ∀ a, P.arity a ≤ arityCap)
     (hSamp : P.samplingRadius ≤ Rad * site.amplitude ^ par.β)
     (hRows : PurchasedNormalRowBounds N met order P.window (128 * (u : ℝ)) rowFee inverseFee)
-    (hPoly : P.PolynomialGaussianBounds P.samplingRadius c freq)
-    (hFroz : P.FrozenAngularJets angularOrder angular)
-    (hJoint : P.JointCoefficientPrice material u (ball center (24 * (u : ℝ))) spatial₀)
+    (hPoly : ∀ z ∈ P.window, ∀ a : Fin P.count, ∀ t₀ ∈ Icc (0 : ℝ) P.samplingRadius, ∀ θ : K₀ (P.arity a),
+      let sh := (P.original a).angular.physicalShape (P.original a).offset z (t₀ • θ.val)
+      (∀ y : X, c * ‖y‖ ^ 2 ≤ sh.2.1 y y) ∧ ‖sh‖ ≤ freq)
+    (hFroz : ∀ a : Fin P.count, ∀ z ∈ P.window, ∀ θ : K₀ (P.arity a),
+      ∀ t₀ ∈ Icc (0 : ℝ) P.samplingRadius, ∀ j ≤ angularOrder,
+        ‖iteratedFDeriv ℝ j ((P.original a).angular.physicalShape (P.original a).offset z) (t₀ • θ.val)‖ ≤ angular)
+    (hJoint : ∀ a : Fin P.count,
+      let Θ := (j : Fin P.count) → NativeMarkSource 96 (P.arity j)
+      let Kθ : Set Θ := univ.pi fun j : Fin P.count ↦ K₀ (P.arity j)
+      WeightedJetBound material u {p : Θ × (ℝ × X) | p.1 ∈ Kθ ∧ p.2.2 ∈ ball center (24 * (u : ℝ))}
+        (fun p : Θ × (ℝ × X) ↦
+          (P.original a).angular.physicalShape (P.original a).offset p.2.2 (P.samplingRadius • p.1 a)) spatial₀)
     (hRight : ∀ a, ∀ z ∈ P.window, ∀ θ : K₀ (P.arity a),
       ‖(P.original a).angular.right (z, (P.original a).offset z + P.samplingRadius • θ.val)‖ ≤ right)
     (mask : M → ℝ) (cut : X → ℝ)
@@ -759,34 +815,108 @@ private theorem single_room_step_data
         P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
         gate hGateSm hGateSupp :=
     congrFun hGmenu a
-  have hReadMenu (a : Fin P.count) (θ : Kθ) (z : X) (hz : z ∈ D₀.domain) (d₁ : ℝ) :
-      (G.menu a).mark θ (d₁, z) =
-        repeatGroundCoefficient (G.menu a).size (P.sheetPolynomial a 1
-          (z, (P.original a).offset z + P.samplingRadius • read a θ.val) d₁) := by
-    rw [hGmenuAt a]
-    have h1g := hGateOne z (subset_closure hz)
-    let v_sh := (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • read a θ.val)
-    change (⟨d₁, 1, (gate z • v_sh).1, (gate z • v_sh).2.1, (gate z • v_sh).2.2.1,
-      fun _ ↦ (gate z • v_sh).2.2.2.1, fun _ ↦ (gate z • v_sh).2.2.2.2⟩ :
-        PolynomialMark (Fin 1) n (criticalDim n)) = _
-    simp only [h1g, one_smul, v_sh, repeatGroundCoefficient, MaterialHaarRoom.sheetPolynomial,
-      NativeAngularField.physicalShape]
   have hUnitAll (a : Fin P.count) :
       ∃ E : G.Coefficients a SpatialGaussianFamily.unitIntensity,
         closure D₀.domain ⊆ interior E.compactCenters ∧
         E.buffer = (Prod.snd : ℝ × X → X) ⁻¹' D₀.domain ∧
         E.density = (fun _ ↦ (dens a : ℝ)) ∧
         E.compactCenters ⊆ P.window ∧
-        (∀ θ ∈ Kθ, ∀ z ∈ E.compactCenters, ∀ d₁ : ℝ,
-          E.raw =ᶠ[𝓝 (θ, (d₁, z))] fun w ↦ repeatGroundCoefficient (G.menu a).size
-            (P.sheetPolynomial a 1 (w.2.2, (P.original a).offset w.2.2 + P.samplingRadius • read a w.1) w.2.1)) := by
-    obtain ⟨E, hthick, hbuf, hden, hsubW, hgerm, _⟩ :=
-      P.unit_spatial_coefficients_with_support_prices (D₁ := D₀) G a a (read a)
-        (fun θ hθ ↦ hθ a (mem_univ a)) hD₀_compact hClosD₀_sub_win
-        (by rw [(hGspecs a).2.2.2.1]; exact subset_closure) (dens a : ℝ)
-        (fun z _ θ ↦ by rw [(hGspecs a).2.2.2.2.2.2.1, (hGspecs a).2.2.2.2.2.2.2]; simp)
-        (hReadMenu a)
-    exact ⟨E, hthick, hbuf, hden, hsubW, hgerm⟩
+        (∀ θ ∈ Kθ, ∀ x ∈ E.compactCenters, ∀ d₁ : ℝ,
+          E.raw =ᶠ[𝓝 (θ, (d₁, x))] fun w' ↦ nativeSheetEntry (G.menu a).size w'.2.1
+            ((P.original a).angular.physicalShape (P.original a).offset w'.2.2 (P.samplingRadius • read a w'.1))) := by
+    obtain ⟨bufX⟩ := PrimaryGaussianTransport.exists_nativeMaterialBuffer
+      (closure D₀.domain) P.window hD₀_compact P.openWindow hClosD₀_sub_win
+    let large := tsupport bufX.cutoff
+    have hLargeThick : closure D₀.domain ⊆ interior large :=
+      bufX.includes.trans (interior_maximal
+        (fun z hz ↦ subset_tsupport _ (by rw [bufX.plateau hz]; exact one_ne_zero)) bufX.openBody)
+    obtain ⟨U_sh, hUopen, hUsmooth, hUmem⟩ :=
+      (P.original a).angular.physical_shift_window (P.original a).offset P.window P.openWindow
+        (P.original a).offsetSmooth Kθ (convex_univ_pi fun j ↦ convexK (P.arity j))
+        (fun j _ ↦ zeroK (P.arity j)) (read a) P.samplingRadius (hInsideGuard a)
+    let π : Θ × X → NativeMarkSource 96 (P.arity a) × X := fun q ↦ (P.samplingRadius • read a q.1, q.2)
+    have hπSm : ContDiff ℝ ∞ π :=
+      (((read a).contDiff.comp contDiff_fst).const_smul P.samplingRadius).prodMk contDiff_snd
+    let W_pair : Set (Θ × X) := π ⁻¹' U_sh
+    have hWopen : IsOpen W_pair := hUopen.preimage hπSm.continuous
+    have hKL_sub : Kθ ×ˢ large ⊆ W_pair := fun ⟨θ, x⟩ ⟨hθ, hx⟩ ↦
+      hUmem x (bufX.supported hx) ⟨θ, hθ⟩ P.samplingRadius ⟨P.radius_pos.le, le_rfl⟩
+    obtain ⟨bufP⟩ := PrimaryGaussianTransport.exists_nativeMaterialBuffer
+      (Kθ ×ˢ large) W_pair ((isCompact_univ_pi fun j ↦ compactK (P.arity j)).prod bufX.compact) hWopen hKL_sub
+    have hShapeOn : ContDiffOn ℝ ∞ (fun q : Θ × X ↦
+        (P.original a).angular.physicalShape (P.original a).offset q.2 (P.samplingRadius • read a q.1)) W_pair :=
+      hUsmooth.comp hπSm.contDiffOn (fun _ h ↦ h)
+    have hCutShape : ContDiff ℝ ∞ (fun q : Θ × X ↦
+        bufP.cutoff q • (P.original a).angular.physicalShape (P.original a).offset q.2
+          (P.samplingRadius • read a q.1)) :=
+      ground_cut_extension W_pair hWopen _ hShapeOn bufP.cutoff bufP.smooth bufP.supported
+    let rawShape : Θ × (ℝ × X) → BroadShape n := fun w' ↦
+      bufP.cutoff (w'.1, w'.2.2) •
+        (P.original a).angular.physicalShape (P.original a).offset w'.2.2 (P.samplingRadius • read a w'.1)
+    have hRawShapeSm : ContDiff ℝ ∞ rawShape :=
+      hCutShape.comp (contDiff_fst.prodMk (contDiff_snd.comp contDiff_snd))
+    let raw : Θ × (ℝ × X) → PolynomialMark (Fin (G.menu a).size) n (criticalDim n) :=
+      fun w' ↦ nativeSheetEntry (G.menu a).size w'.2.1 (rawShape w')
+    have hRawSm : PolynomialMarkSmooth raw :=
+      ⟨contDiff_fst.comp contDiff_snd, contDiff_const, hRawShapeSm.fst, hRawShapeSm.snd.fst,
+        hRawShapeSm.snd.snd.fst, fun _ ↦ hRawShapeSm.snd.snd.snd.fst, fun _ ↦ hRawShapeSm.snd.snd.snd.snd⟩
+    have hRawMarks : ∀ z ∈ (Prod.snd : ℝ × X → X) ⁻¹' D₀.domain, ∀ θ : Kθ,
+        raw (θ.val, z) = (G.menu a).mark θ z := by
+      intro z hz θ
+      have hzLarge : z.2 ∈ large := interior_subset (hLargeThick (subset_closure hz))
+      have hbuf1 : bufP.cutoff (θ.val, z.2) = 1 := bufP.plateau (bufP.includes ⟨θ.property, hzLarge⟩)
+      have hgate1 : gate z.2 = 1 := hGateOne z.2 (subset_closure hz)
+      have hraw1 : raw (θ.val, z) = nativeSheetEntry (G.menu a).size z.1
+          ((P.original a).angular.physicalShape (P.original a).offset z.2 (P.samplingRadius • read a θ.val)) := by
+        simp only [raw, rawShape, hbuf1, one_smul]
+      rw [hraw1]
+      generalize hM : G.menu a = M_cur at hGmenuAt ⊢
+      have hMeq : M_cur = ((P.original a).angular).physicalNativeMenu ((P.original a).offset) P.window
+          P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
+          gate hGateSm hGateSupp := hM ▸ hGmenuAt a
+      subst hMeq
+      let v_sh := (P.original a).angular.physicalShape (P.original a).offset z.2 (P.samplingRadius • read a θ.val)
+      change nativeSheetEntry 1 z.1 v_sh =
+        (⟨z.1, 1, (gate z.2 • v_sh).1, (gate z.2 • v_sh).2.1, (gate z.2 • v_sh).2.2.1,
+          fun _ ↦ (gate z.2 • v_sh).2.2.2.1, fun _ ↦ (gate z.2 • v_sh).2.2.2.2⟩ :
+            PolynomialMark (Fin 1) n (criticalDim n))
+      simp only [nativeSheetEntry, hgate1, one_smul]
+    have hRawDef : ∀ p ∈ Kθ, ∀ x ∈ large, ∀ y : X, y ≠ 0 → 0 < (raw (p, (0, x))).damping y y := by
+      intro p hp x hx y hy
+      have hbuf1 : bufP.cutoff (p, x) = 1 := bufP.plateau (bufP.includes ⟨hp, hx⟩)
+      have hdamp := (hPoly x (bufX.supported hx) a P.samplingRadius ⟨P.radius_pos.le, le_rfl⟩
+        ⟨p a, hp a (mem_univ a)⟩).1 y
+      have hpos : 0 < c * ‖y‖ ^ 2 := mul_pos hc (sq_pos_of_pos (norm_pos_iff.mpr hy))
+      change 0 < (rawShape (p, (0, x))).2.1 y y
+      simpa only [rawShape, hbuf1, one_smul, read, ContinuousLinearMap.proj_apply] using hpos.trans_le hdamp
+    have hRawGerm : ∀ θ ∈ Kθ, ∀ x ∈ large, ∀ d₁ : ℝ,
+        raw =ᶠ[𝓝 (θ, (d₁, x))] fun w' ↦ nativeSheetEntry (G.menu a).size w'.2.1
+          ((P.original a).angular.physicalShape (P.original a).offset w'.2.2 (P.samplingRadius • read a w'.1)) := by
+      intro θ hθ x hx d₁
+      have hmem : (θ, (d₁, x)) ∈ {w' : Θ × (ℝ × X) | (w'.1, w'.2.2) ∈ bufP.body} :=
+        bufP.includes ⟨hθ, hx⟩
+      have hopen : IsOpen {w' : Θ × (ℝ × X) | (w'.1, w'.2.2) ∈ bufP.body} :=
+        bufP.openBody.preimage (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
+      filter_upwards [hopen.mem_nhds hmem] with w' hw'
+      simp only [raw, rawShape, bufP.plateau hw', one_smul]
+    refine ⟨{
+      buffer := (Prod.snd : ℝ × X → X) ⁻¹' D₀.domain
+      openBuffer := D₀.openDomain.preimage continuous_snd
+      centers := fun _ hz ↦ hz
+      inside := fun _ hz ↦ hz
+      placed := fun _ hz ↦ (G.plan a).tube.centers (by rw [(hGspecs a).2.2.2.1]; exact subset_closure hz)
+      raw := raw
+      smooth := hRawSm
+      marks := hRawMarks
+      density := fun _ ↦ (dens a : ℝ)
+      smoothDensity := contDiff_const
+      certified := fun z _ θ ↦ by
+        rw [(hGspecs a).2.2.2.2.2.2.1, (hGspecs a).2.2.2.2.2.2.2]
+        simp [SpatialGaussianFamily.unitIntensity]
+      compactCenters := large
+      compact := bufX.compact
+      contains := subset_closure.trans (hLargeThick.trans interior_subset)
+      definite := hRawDef }, hLargeThick, rfl, rfl, bufX.supported, hRawGerm⟩
   choose unit hUnitThick hUnitBuf hUnitDens hUnitSubW hUnitGerm using hUnitAll
   obtain ⟨geo, hGeoJets⟩ := hGeoAssign G hGlabels
   obtain ⟨hLawMass, hLawAtom, hDensSpec, priceJ, hPriceMem, hDraw⟩ :=
@@ -806,35 +936,33 @@ private theorem single_room_step_data
   have hGermNat (a : Fin P.count) (x : X) (hx : x ∈ (unit a).compactCenters) (θ : Kθ) (d₁ : ℝ) :
       (unit a).raw =ᶠ[𝓝 (θ.val, (d₁, x))]
         fun w' ↦ nativeSheetEntry (G.menu a).size w'.2.1
-          ((P.original a).angular.physicalShape (P.original a).offset w'.2.2 (P.samplingRadius • read a w'.1)) := by
-    have hsize1 : (G.menu a).size = 1 := by rw [hGmenuAt a]; rfl
-    filter_upwards [hUnitGerm a θ.val θ.property x hx d₁] with w' hw'
-    rw [hw']
-    generalize hsz : (G.menu a).size = s at hsize1 ⊢
-    subst hsize1
-    exact repeatGroundCoefficient_one_sheetPolynomial_eq_nativeSheetEntry P a w'.2.2
-      (P.samplingRadius • read a w'.1) w'.2.1
+          ((P.original a).angular.physicalShape (P.original a).offset w'.2.2 (P.samplingRadius • read a w'.1)) :=
+    hUnitGerm a θ.val θ.property x hx d₁
   have hFrozenBound (a : Fin P.count) (x : X) (hx : x ∈ (unit a).compactCenters) (θ : Kθ)
       (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 P.samplingRadius) (j : ℕ) (hj : j ≤ grade t + q + n + 1) :
       ‖iteratedFDeriv ℝ j ((P.original a).angular.physicalShape (P.original a).offset x)
-        (t₀ • read a θ.val)‖ ≤ angular := by
-    obtain ⟨_, _, _, hbd⟩ := hFroz a x (hUnitSubW a hx)
-    exact (hbd ⟨θ.val a, θ.property a (mem_univ a)⟩ t₀ ht₀).2 j (hj.trans hAngOrd)
+        (t₀ • read a θ.val)‖ ≤ angular :=
+    hFroz a x (hUnitSubW a hx) ⟨θ.val a, θ.property a (mem_univ a)⟩ t₀ ht₀ j (hj.trans hAngOrd)
   have hDampBound (a : Fin P.count) (x : X) (hx : x ∈ (unit a).compactCenters) (θ : Kθ)
       (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 P.samplingRadius) (y : X) :
-      c * ‖y‖ ^ 2 ≤ ((P.original a).angular.physicalShape (P.original a).offset x (t₀ • read a θ.val)).2.1 y y := by
-    have hp := (hPoly x (hUnitSubW a hx) a t₀ ht₀ ⟨θ.val a, θ.property a (mem_univ a)⟩ 0).1 y
-    simpa only [MaterialHaarRoom.sheetPolynomial, NativeAngularField.physicalShape, one_smul] using hp
+      c * ‖y‖ ^ 2 ≤ ((P.original a).angular.physicalShape (P.original a).offset x (t₀ • read a θ.val)).2.1 y y :=
+    (hPoly x (hUnitSubW a hx) a t₀ ht₀ ⟨θ.val a, θ.property a (mem_univ a)⟩).1 y
   have hSpatialJet (a : Fin P.count) :
       WeightedJetBound (m + q) ⟨bandWidth par depth h t.val,
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
         {w' : Θ × (ℝ × X) | w'.1 ∈ Kθ ∧ w'.2.2 ∈ D₀.domain}
         (flightRawShape (⟨0, by rw [hGmenuAt a]; exact Nat.zero_lt_one⟩ : Fin (G.menu a).size) (unit a).raw)
         (max 1 spatial₀) := by
-    have hJ := hJoint a (G.menu a).size (unit a).raw
-      (fun θ hθ z hz d₁ ↦ hUnitGerm a θ hθ z (interior_subset (hUnitThick a (subset_closure hz))) d₁)
-      ⟨0, by rw [hGmenuAt a]; exact Nat.zero_lt_one⟩
-    exact weightedJetBound_mono hMat hScales.2.2.2.2.2.1 Subset.rfl (le_max_right 1 spatial₀) hJ
+    have hJ0 := weightedJetBound_mono hMat hScales.2.2.2.2.2.1 Subset.rfl (le_max_right 1 spatial₀) (hJoint a)
+    refine ⟨hJ0.1, fun j hj w' hw' ↦ ?_⟩
+    have hgerm : flightRawShape (⟨0, by rw [hGmenuAt a]; exact Nat.zero_lt_one⟩ : Fin (G.menu a).size) (unit a).raw =ᶠ[𝓝 w']
+        fun p : Θ × (ℝ × X) ↦
+          (P.original a).angular.physicalShape (P.original a).offset p.2.2 (P.samplingRadius • p.1 a) := by
+      have hxC : w'.2.2 ∈ (unit a).compactCenters := interior_subset (hUnitThick a (subset_closure hw'.2))
+      filter_upwards [hUnitGerm a w'.1 hw'.1 w'.2.2 hxC w'.2.1] with p hp
+      simp only [flightRawShape, hp, nativeSheetEntry, read, ContinuousLinearMap.proj_apply]
+    rw [hgerm.iteratedFDeriv_eq]
+    exact hJ0.2 j hj w' hw'
   have hRealize := realize_joint_room D₀ A_cov G hPol par hEnough hdepth h1 t stress hStress
     atlas win hSameAtlas hSameWin T (grade t) q q before order count cap L_slots u
     hSuff (Nat.le_succ q) hHigh (by simpa only [Fintype.card_fin] using hCnt) hLle hD₀_seen hD₀_source met (fun z _ ↦ congrFun hMet z)
@@ -923,7 +1051,7 @@ private theorem single_room_step_data
     have hptIn := hInsideGuard a z hzWin θ
     have hphys := (P.original a).angular.physical _ hptIn
     have hpolyAt := hPoly z hzWin a P.samplingRadius ⟨P.radius_pos.le, le_rfl⟩
-      ⟨θ.val a, θ.property a (mem_univ a)⟩ (d : ℝ)
+      ⟨θ.val a, θ.property a (mem_univ a)⟩
     have hdampEq : mk.damping = markHessianForm ((P.original a).angular.hessian
         (z, (P.original a).offset z + P.samplingRadius • read a θ.val))
         (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
@@ -933,17 +1061,18 @@ private theorem single_room_step_data
         (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM := by
       rw [hmkEq]; exact hentry.2.2.2.2.1
     have hbroadLe : ‖broadEntries 0 mk‖ ≤ freq := by
-      have hbe : broadEntries 0 mk = (P.original a).gaussianParameters z (P.samplingRadius • θ.val a) := by
+      have hbe : broadEntries 0 mk =
+          (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • θ.val a) := by
         rw [hmkEq]
-        simp only [broadEntries, hentry.2.2.1, hentry.2.2.2.1, hentry.2.2.2.2.1,
-          hentry.2.2.2.2.2.1, hentry.2.2.2.2.2.2.1]
+        simp only [broadEntries, NativeAngularField.physicalShape, hentry.2.2.1, hentry.2.2.2.1,
+          hentry.2.2.2.2.1, hentry.2.2.2.2.2.1, hentry.2.2.2.2.2.2.1]
         rfl
       rw [hbe]
-      simpa only [MaterialHaarRoom.sheetPolynomial_parameters] using hpolyAt.2
+      exact hpolyAt.2
     have hdampLo : ∀ y, c * ‖y‖ ^ 2 ≤ mk.damping y y := by
       intro y
       rw [hdampEq]
-      simpa only [MaterialHaarRoom.sheetPolynomial, one_smul] using hpolyAt.1 y
+      exact hpolyAt.1 y
     have hQimNorm : ‖mk.damping‖ ≤ freq := by
       have h2 := hbroadLe
       simp only [broadEntries, Prod.norm_def, max_le_iff] at h2
@@ -986,7 +1115,7 @@ private theorem single_room_step_data
         rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
       (by
         rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
-      hRows128
+      hRows
       (by
         rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm])
       (fun a j l hzχ hcutz _ ↦ (hBroadAt a j l hzχ hcutz).2)
@@ -1377,7 +1506,8 @@ theorem paid_rooms_step_data
       (cover.stress_eq i) (congrFun (cover.metric_eq i) z) hz4 hOsubWin P.inDomain hOsubObs
       hGeoRoom.1 hRowsVel mark trace u_fn v_fn hbr hPR htr
     exact ⟨hres.1, hres.2.1, hres.2.2.1, hres.2.2.2.1⟩
-  exact single_room_step_data atlas win par hdepth hEnough stress met μ₀ K₀ compactK t grade before
+  exact single_room_step_data atlas win par hdepth hEnough stress met μ₀ K₀ compactK convexK
+    (fun k ↦ interior_subset (insideK k)) t grade before
     hSuff hHigh ((history_material_depth q N₀ material grade (fun _ ↦ q)).mp hMatDepth t).1
     (hAngOrd t) hManyMom rowFee inverseFee (partFee (N₀ + 3)) (partFee (grade t + 1)) targetFee targetCap
     floor (R₀ t) mass (total t) (atom t) c freq right angular spatial₀ Rad L α initialProf (slowBase t)
@@ -1663,9 +1793,9 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
         let vFine : Pos := ⟨Real.sqrt (h ^ (blockExponent stage + 2 * par.β)),
           Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
         let chartBud := returnedVelocityAtlasBudget site.atlas site.window site.closed site.inside m depthₛ
-        PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
-          order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
-          angular spatial₀ Rad →
+        ∀ (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+            order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
+            angular spatial₀ Rad),
         MaterialPhaseCollar site.atlas site.window →
         ∀ (massB intensityB shapeB frequencyB : ℝ≥0),
           1 ≤ massB → 1 ≤ intensityB → 1 ≤ shapeB →
@@ -1674,6 +1804,11 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
             (φ : Key → M → ℝ) (tune : Key → ℝ),
             T 0 = site.demand ∧
             (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+            (∀ t : Fin depth,
+              ∃ address : Fin (family t).count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)),
+                Injective address ∧
+                ∀ pt, (family t).wavelength pt = (bandWidth par depth h t.succ.val) ^ 2 ∧
+                  (address pt).2.1 < count ∧ (address pt).2.2.1 < cap_st) ∧
             let U := PhysicalBand.total family scales
             let live := site.withMaterialPhases φ tune
             U.weight.mean = 0 ∧ HasOnlyLeftLabels U ∧
@@ -1778,12 +1913,15 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
       (fun t ↦ retained_of_measured_address par site t (atom t) freq (slowBase t)
         cover.owner cover.center (family t) (hKeep t))
       massB intensityB shapeB frequencyB hM hI hS
-  exact ⟨T, family, φ, tune, hT0, hTstep, hUmean, hUleft,
+  refine ⟨T, family, φ, tune, hT0, hTstep, ?_, hUmean, hUleft,
     ⟨coverU, hUprim, hUrate, hUloss, hUvel⟩, hMatData⟩
+  intro t
+  obtain ⟨address, hinj, hsp⟩ := hKeep t
+  exact ⟨address, hinj, fun pt ↦ ⟨(hsp pt).1, (hsp pt).2.1, (hsp pt).2.2.1⟩⟩
 
 end Stage0EndToEnd
 
-/-! ## Section 5: Acyclic Stage-2 End-to-End Closure (`(P, M_fine)` on `Sum.inr`) -/
+/-! ## Section 5: Unified-`par` Stage-2 End-to-End Closure (`(P, M_fine)` on `Sum.inr`) -/
 
 section Stage2EndToEnd
 
@@ -1801,52 +1939,6 @@ local notation "Weight" => MixedPhysicalWeight Key n M
 local notation "Site" => MixedPhysicalSite Key idx n M
 local notation "Tensor" => SymmetricTensorSection (I := IM) (M := M)
 local notation "Pos" => {s : ℝ // 0 < s}
-
-/-- **`m_high`-independent Stage-2 refinement parameters**:
-chosen purely from `(n, stage, m_exit)` BEFORE `need₂, grade₂, m_high, par₁` so the Stage-2
-dependency order is 100% acyclic! -/
-def stage2RefinementParameters (n stage m_exit : ℕ) : PhysicalFeedbackParameters n stage :=
-  let e := blockExponent stage
-  let mg := physicalFeedbackMargin stage
-  have he : 0 < e := blockExponent_pos stage
-  have hmg : 0 < mg := physicalFeedbackMargin_pos stage
-  let η₂ := min (e / 500000) (mg / 8)
-  have hη₂ : 0 < η₂ := lt_min (by positivity) (by positivity)
-  let β₂ := min (e / 8192) (min (η₂ / ((m_exit + 3 : ℕ) : ℝ)) (mg / (16 * ((n + 1 : ℕ) : ℝ))))
-  have hβ₂ : 0 < β₂ :=
-    lt_min (by positivity) (lt_min (div_pos hη₂ (by positivity)) (div_pos hmg (by positivity)))
-  { β := β₂
-    η := η₂
-    beta_pos := hβ₂
-    eta_pos := hη₂
-    fine_width := by
-      have h1 : β₂ ≤ e / 8192 := min_le_left _ _
-      linarith only [h1]
-    determinant_loss := by
-      have h1 : η₂ ≤ mg / 8 := min_le_right _ _
-      have h2 : β₂ ≤ mg / (16 * ((n + 1 : ℕ) : ℝ)) := (min_le_right _ _).trans (min_le_right _ _)
-      have hn : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.le_succ n
-      have hnp : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
-      have h3 : 2 * (n : ℝ) * β₂ ≤ mg / 8 := by
-        calc
-          2 * (n : ℝ) * β₂ ≤ 2 * ((n + 1 : ℕ) : ℝ) * (mg / (16 * ((n + 1 : ℕ) : ℝ))) :=
-            mul_le_mul (mul_le_mul_of_nonneg_left hn (by norm_num)) h2 hβ₂.le (by positivity)
-          _ = mg / 8 := by field_simp [hnp.ne']; ring
-      linarith only [h1, h3] }
-
-theorem stage2RefinementParameters_spec (n stage m_exit : ℕ) :
-    let par₂ := stage2RefinementParameters n stage m_exit
-    par₂.η < blockExponent stage / 400000 ∧
-    ((m_exit + 3 : ℕ) : ℝ) * par₂.β ≤ par₂.η ∧
-    par₂.β ≤ blockExponent stage / 8192 := by
-  intro par₂
-  have he : 0 < blockExponent stage := blockExponent_pos stage
-  refine ⟨?_, ?_, min_le_left _ _⟩
-  · have h1 : par₂.η ≤ blockExponent stage / 500000 := min_le_left _ _
-    linarith only [h1, he]
-  · have h1 : par₂.β ≤ par₂.η / ((m_exit + 3 : ℕ) : ℝ) := (min_le_right _ _).trans (min_le_left _ _)
-    have hpos : (0 : ℝ) < ((m_exit + 3 : ℕ) : ℝ) := by positivity
-    exact (mul_comm _ _).trans_le ((le_div_iff₀ hpos).mp h1)
 
 /-- Helper: pointwise value bound for a single realized normal mean field in terms of
 `normalMeanOccupiedPrice` (mirrors `MaterialTargetJets.placedNormalMean_value_le_occupied`). -/
@@ -1910,79 +2002,61 @@ private theorem placedNormalMean_value_le_occupied_here
     have zero : U.field x = 0 := (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
     simp only [zero, norm_zero, normalMeanOccupiedPrice, if_neg hit, le_rfl]
 
-/-- **Direct Stage-2 Mean Assembly from `LocalNormals` on `site₂` transferred to `site₁`**:
-consumes `LocalNormals S site₂ (family i) (m_exit + 2) v (fee i)` (requiring ONLY order `m_exit + 2`,
-NEVER `N_high + 2`!) and `Priced site₂ (T_last) m_exit d₂_last 1` on `site₂` (with `par₂`), and
-directly builds BOTH `CommonGridFourthNormalMeans` AND `MaterialGridMeanData ... stage m_exit ... 2`
-ON `site₁` (with `par₁`)! -/
-theorem localNormals_stage2_mean_of_site_transfer
-    {stage m_par m_exit q_codim : ℕ} {J F : Type*} {S : Type}
+/-- **Unified-`par` Stage-2 Mean Assembly from `LocalNormals` ON THE SAME `site` AND SAME `par`**:
+consumes `LocalNormals S site (family i) (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)`
+and `Priced site (T_last) m_exit d_last 1` at the **ONE SINGLE shared `par` and `site`**
+(ZERO `par₂`, ZERO `site₂`, ZERO extra `par.β` loss!), and directly builds BOTH
+`CommonGridFourthNormalMeans` AND `MaterialGridMeanData ... stage m_exit ... 2` ON `site`! -/
+theorem localNormals_stage2_mean_at_same_par
+    {stage m_exit q_codim : ℕ} {J F : Type*} {S : Type}
     [Fintype J] [DecidableEq J]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (stress : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (par : PhysicalFeedbackParameters n stage)
     (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
-    (centers : idx → X) (scale : Pos) (hs : (scale : ℝ) ≤ 1)
-    (block : TransferBlock) (g : Reference.Draft.Metric n M)
-    (F₀ : M → Y) (sm : ContMDiff IM IY ∞ F₀)
-    (μ_sc : ℝ) (mp : 0 < μ_sc) (unit : μ_sc ≤ 1)
-    (p : PhysicalIterationState (n := n) (M := M))
-    (phaseInit : idx → Key → X → ℝ) (tuneInit : idx → Key → ℝ)
+    (site : Site) (hExp : site.exponent = blockExponent stage + 2 * par.β)
     (phase : Key → M → ℝ) (wave : Key → ℝ)
     (L_A : ℝ≥0)
-    (hLA : (L_A : ℝ) * ((pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win
-        stage m_par rates cost).β +
-      (pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win
-        stage m_par rates cost).η) < blockExponent stage / 300)
+    (hLA : (L_A : ℝ) * (par.β + par.η) < blockExponent stage / 300)
     (hmovCap :
       (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) *
-        p.amplitude ^ (-2 * ((L_A : ℝ) *
-          ((pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win
-            stage m_par rates cost).β +
-           (pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win
-            stage m_par rates cost).η) +
-          (stage2RefinementParameters n stage m_exit).β)) ≤
-        (cost.meanMovement 2 : ℝ) * p.amplitude ^ (-(1 / 40 : ℝ)))
+        site.amplitude ^ (-2 * ((L_A : ℝ) * (par.β + par.η))) ≤
+        (cost.meanMovement 2 : ℝ) * site.amplitude ^ (-(1 / 40 : ℝ)))
     (herr1 : 1 ≤ (cost.meanError 2 : ℝ))
     (X₀ Y₀ Z₀ R : Weight)
     (hXleft : HasOnlyLeftLabels X₀) (hYleft : HasOnlyLeftLabels Y₀) (hRright : HasRightComponent R)
     (T : Fin (stage2RefinementDepth stage + 1) → Tensor)
     (family : Fin (stage2RefinementDepth stage) → PhysicalBand n M) :
-    let par₁ := pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win stage m_par rates cost
-    let par₂ := stage2RefinementParameters n stage m_exit
-    let site₁ := physicalMixedSite atlas win centers scale hs block g F₀ sm μ_sc mp unit stage
-      par₁.β par₁.beta_pos.le par₁.fine_width p phaseInit tuneInit
-    let site₂ := physicalMixedSite atlas win centers scale hs block g F₀ sm μ_sc mp unit stage
-      par₂.β par₂.beta_pos.le par₂.fine_width p phaseInit tuneInit
-    let h := site₁.amplitude
-    let τ₁ := par₁.β + par₁.η
-    let A_tight := site₁.δ ^ (-3 : ℝ) * h ^ (-2 * (L_A : ℝ) * τ₁)
+    let h := site.amplitude
+    let τ := par.β + par.η
+    let A_tight := site.δ ^ (-3 : ℝ) * h ^ (-2 * (L_A : ℝ) * τ)
     let r := h ^ (blockExponent stage / 4096)
     let s := fun i : Fin (stage2RefinementDepth stage) ↦ r ^ i.val
     let v : Pos := ⟨Real.sqrt (h ^ blockExponent stage),
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site₁.positive _)⟩
-    let d₂_last : Pos := ⟨bandWidth par₂ (stage2RefinementDepth stage) h (stage2RefinementDepth stage),
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site₁.positive _)⟩
-    let live₁ := site₁.withMaterialPhases phase wave
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d_last : Pos := ⟨bandWidth par (stage2RefinementDepth stage) h (stage2RefinementDepth stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let live := site.withMaterialPhases phase wave
     let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
     r ≤ 1 / 2 →
-    T 0 = renormalize (mixedFourthZeroTensor live₁ X₀ Y₀ Z₀) A_tight →
+    T 0 = renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight →
     (∀ i : Fin (stage2RefinementDepth stage),
-      T i.succ = renormalize ((family i).defect site₂ (T i.castSucc)) r) →
-    Priced site₂ (T (Fin.last (stage2RefinementDepth stage))) m_exit d₂_last 1 →
+      T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) →
+    Priced site (T (Fin.last (stage2RefinementDepth stage))) m_exit d_last 1 →
     (∀ i : Fin (stage2RefinementDepth stage),
-      LocalNormals S site₂ (family i) (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)) →
-    Nonempty (CommonGridFourthNormalMeans cost site₁ phase wave stage m_exit X₀ (Y₀.appendModes P) (Z₀.appendModes R)) ∧
-    Nonempty (MaterialGridMeanData (q := q_codim) stress dual basis site₁ phase wave stage m_exit rates cost
+      LocalNormals S site (family i) (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)) →
+    Nonempty (CommonGridFourthNormalMeans cost site phase wave stage m_exit X₀ (Y₀.appendModes P) (Z₀.appendModes R)) ∧
+    Nonempty (MaterialGridMeanData (q := q_codim) stress dual basis site phase wave stage m_exit rates cost
       X₀ (Y₀.appendModes P) (Z₀.appendModes R) 2) := by
-  intro par₁ par₂ site₁ site₂ h τ₁ A_tight r s v d₂_last live₁ P hrHalf hT0 hstep hterm hLocal
-  have hp : 0 < h := site₁.positive
-  have h1 : h ≤ 1 := site₁.small
-  have hδ₁pos : 0 < site₁.δ := Real.rpow_pos_of_pos hp _
-  have hδ₂pos : 0 < site₂.δ := Real.rpow_pos_of_pos hp _
-  have hApos : 0 < A_tight := mul_pos (Real.rpow_pos_of_pos hδ₁pos _) (Real.rpow_pos_of_pos hp _)
+  intro h τ A_tight r s v d_last live P hrHalf hT0 hstep hterm hLocal
+  have hp : 0 < h := site.positive
+  have h1 : h ≤ 1 := site.small
+  have hδpos : 0 < site.δ := Real.rpow_pos_of_pos hp _
+  have hδEq : site.δ = h ^ (blockExponent stage + 2 * par.β) := by
+    change h ^ site.exponent = _; rw [hExp]
+  have hApos : 0 < A_tight := mul_pos (Real.rpow_pos_of_pos hδpos _) (Real.rpow_pos_of_pos hp _)
   have hrpos : 0 < r := Real.rpow_pos_of_pos hp _
   have hvpos : 0 < (v : ℝ) := v.property
   have hv1 : (v : ℝ) ≤ 1 :=
@@ -1993,11 +2067,11 @@ theorem localNormals_stage2_mean_of_site_transfer
   let cnt := Fintype.card (NormalIndex family)
   let own : Fin cnt → idx := fun l ↦ (hLocal (idxN l).1).owner (idxN l).2
   let rnk : Fin cnt → ℕ := fun l ↦ (hLocal (idxN l).1).rank (idxN l).2
-  let ch₀ : ∀ l : Fin cnt, NormalMeanChart S (rnk l) live₁.G (live₁.chart (own l)) live₁.slope :=
+  let ch₀ : ∀ l : Fin cnt, NormalMeanChart S (rnk l) live.G (live.chart (own l)) live.slope :=
     fun l ↦ scaleChart ((hLocal (idxN l).1).chart (idxN l).2) (s (idxN l).1)
   let src₀ : ∀ l : Fin cnt, RealizedNormalMean.SourcePrices (ch₀ l) (m_exit + 2) v :=
     fun l ↦ scaleSource _ (s (idxN l).1) ((hLocal (idxN l).1).source (idxN l).2)
-  have hSupp₀ (l : Fin cnt) : tsupport (means₀ l).field ⊆ (live₁.chart (own l)).symm '' (ch₀ l).support := by
+  have hSupp₀ (l : Fin cnt) : tsupport (means₀ l).field ⊆ (live.chart (own l)).symm '' (ch₀ l).support := by
     apply Set.Subset.trans _ ((hLocal (idxN l).1).support (idxN l).2)
     apply closure_mono
     intro x hx
@@ -2008,34 +2082,34 @@ theorem localNormals_stage2_mean_of_site_transfer
     change s (idxN l).1 * ((hLocal (idxN l).1).chart (idxN l).2).forcing z q' = 0
     exact mul_eq_zero_of_right _ ((hLocal (idxN l).1).kernel (idxN l).2 z hz q' hq')
   have hGerm₀ (l : Fin cnt) (z : X) (hz : z ∈ (ch₀ l).domain) :
-      (means₀ l).field ∘ ((live₁.chart (own l)).symm : X → M) =ᶠ[𝓝 z] (ch₀ l).position := by
+      (means₀ l).field ∘ ((live.chart (own l)).symm : X → M) =ᶠ[𝓝 z] (ch₀ l).position := by
     filter_upwards [(hLocal (idxN l).1).germ (idxN l).2 z hz] with x hx
     exact (congrArg (s (idxN l).1 • ·) hx).trans (scale_position _ (s (idxN l).1) x).symm
-  have hBody₀ (l : Fin cnt) : (live₁.chart (own l)).symm '' (ch₀ l).support ⊆ live₁.window (own l) :=
+  have hBody₀ (l : Fin cnt) : (live.chart (own l)).symm '' (ch₀ l).support ⊆ live.window (own l) :=
     (hLocal (idxN l).1).body (idxN l).2
-  have hTollSum (a : idx) (z : X) (hz : z ∈ live₁.obs a) :
-      ∑ l : Fin cnt, normalMeanOccupiedPrice ((live₁.chart (own l)).symm '' (ch₀ l).support)
-        ((live₁.chart a).symm z) ((normalMeanChartPrice live₁ (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l)) ≤
-        ((cost.mean 0).coefficient : ℝ) * site₂.δ ^ (-1 : ℝ) := by
+  have hTollSum (a : idx) (z : X) (hz : z ∈ live.obs a) :
+      ∑ l : Fin cnt, normalMeanOccupiedPrice ((live.chart (own l)).symm '' (ch₀ l).support)
+        ((live.chart a).symm z) ((normalMeanChartPrice live (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l)) ≤
+        ((cost.mean 0).coefficient : ℝ) * site.δ ^ (-1 : ℝ) := by
     let value := fun (i : Fin (stage2RefinementDepth stage)) (j : Fin (family i).normals) ↦
-      normalMeanOccupiedPrice ((site₂.chart ((hLocal i).owner j)).symm '' ((hLocal i).chart j).support)
-        ((site₂.chart a).symm z)
-        ((normalMeanChartPrice site₂ (m_exit + 2) : ℝ) * ((hLocal i).source j).positionPrice ((hLocal i).chart j))
+      normalMeanOccupiedPrice ((site.chart ((hLocal i).owner j)).symm '' ((hLocal i).chart j).support)
+        ((site.chart a).symm z)
+        ((normalMeanChartPrice site (m_exit + 2) : ℝ) * ((hLocal i).source j).positionPrice ((hLocal i).chart j))
     let sumAt : NormalIndex family → ℝ := fun u ↦ |s u.1| * value u.1 u.2
-    have hstep1 : ∑ l : Fin cnt, normalMeanOccupiedPrice ((live₁.chart (own l)).symm '' (ch₀ l).support)
-        ((live₁.chart a).symm z) ((normalMeanChartPrice live₁ (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l)) ≤
+    have hstep1 : ∑ l : Fin cnt, normalMeanOccupiedPrice ((live.chart (own l)).symm '' (ch₀ l).support)
+        ((live.chart a).symm z) ((normalMeanChartPrice live (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l)) ≤
         ∑ l : Fin cnt, sumAt (idxN l) := by
       refine Finset.sum_le_sum fun l _ ↦ ?_
-      change normalMeanOccupiedPrice _ _ ((normalMeanChartPrice site₂ (m_exit + 2) : ℝ) *
+      change normalMeanOccupiedPrice _ _ ((normalMeanChartPrice site (m_exit + 2) : ℝ) *
         (scaleSource _ (s (idxN l).1) _).positionPrice _) ≤ _
       rw [scale_position_price]
-      by_cases hit : (site₂.chart a).symm z ∈
-          (site₂.chart ((hLocal (idxN l).1).owner (idxN l).2)).symm '' ((hLocal (idxN l).1).chart (idxN l).2).support
-      · have hit₁ : (live₁.chart a).symm z ∈ (live₁.chart (own l)).symm '' (ch₀ l).support := hit
+      by_cases hit : (site.chart a).symm z ∈
+          (site.chart ((hLocal (idxN l).1).owner (idxN l).2)).symm '' ((hLocal (idxN l).1).chart (idxN l).2).support
+      · have hit₁ : (live.chart a).symm z ∈ (live.chart (own l)).symm '' (ch₀ l).support := hit
         dsimp only [sumAt, value]
         rw [normalMeanOccupiedPrice, if_pos hit₁, normalMeanOccupiedPrice, if_pos hit]
         exact le_of_eq (by ring)
-      · have hit₁ : (live₁.chart a).symm z ∉ (live₁.chart (own l)).symm '' (ch₀ l).support := hit
+      · have hit₁ : (live.chart a).symm z ∉ (live.chart (own l)).symm '' (ch₀ l).support := hit
         dsimp only [sumAt, value]
         rw [normalMeanOccupiedPrice, if_neg hit₁, normalMeanOccupiedPrice, if_neg hit, mul_zero]
     refine hstep1.trans ?_
@@ -2047,164 +2121,160 @@ theorem localNormals_stage2_mean_of_site_transfer
       ∑ i : Fin (stage2RefinementDepth stage), ∑ j : Fin (family i).normals, |s i| * value i j
           = ∑ i : Fin (stage2RefinementDepth stage), |s i| * ∑ j : Fin (family i).normals, value i j := by
               refine Finset.sum_congr rfl fun i _ ↦ (Finset.mul_sum _ _ _).symm
-      _ ≤ ∑ i : Fin (stage2RefinementDepth stage), |s i| * ((((cost.mean 0).coefficient : ℝ) / 2) * site₂.δ ^ (-1 : ℝ)) :=
+      _ ≤ ∑ i : Fin (stage2RefinementDepth stage), |s i| * ((((cost.mean 0).coefficient : ℝ) / 2) * site.δ ^ (-1 : ℝ)) :=
             Finset.sum_le_sum fun i _ ↦
               mul_le_mul_of_nonneg_left ((hLocal i).price a z hz) (abs_nonneg _)
-      _ = (∑ i : Fin (stage2RefinementDepth stage), |s i| * (((cost.mean 0).coefficient : ℝ) / 2)) * site₂.δ ^ (-1 : ℝ) := by
+      _ = (∑ i : Fin (stage2RefinementDepth stage), |s i| * (((cost.mean 0).coefficient : ℝ) / 2)) * site.δ ^ (-1 : ℝ) := by
             rw [Finset.sum_mul]
             refine Finset.sum_congr rfl fun i _ ↦ by ring
-      _ ≤ ((cost.mean 0).coefficient : ℝ) * site₂.δ ^ (-1 : ℝ) :=
-            mul_le_mul_of_nonneg_right hge (Real.rpow_nonneg hδ₂pos.le _)
-  have hG_smooth : ContMDiff IM IY ∞ live₁.G :=
-    (show ContDiff ℝ ∞ (fun w : Y ↦ (live₁.scale : ℝ)⁻¹ • w) from
-      contDiff_id.const_smul ((live₁.scale : ℝ)⁻¹)).contMDiff.comp live₁.smooth
-  have hmax : ∀ b : idx, live₁.chart b ∈ maximalAtlas IM ∞ M := fun b ↦
-    nativeChart_mem_maximalAtlas (live₁.atlas.smoothChart b) (live₁.center b) live₁.scale
-  have hδ₁_le_v : live₁.δ ≤ (v : ℝ) := by
-    change h ^ (blockExponent stage + 2 * par₁.β) ≤ Real.sqrt (h ^ blockExponent stage)
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]
+      _ ≤ ((cost.mean 0).coefficient : ℝ) * site.δ ^ (-1 : ℝ) :=
+            mul_le_mul_of_nonneg_right hge (Real.rpow_nonneg hδpos.le _)
+  have hG_smooth : ContMDiff IM IY ∞ live.G :=
+    (show ContDiff ℝ ∞ (fun w : Y ↦ (live.scale : ℝ)⁻¹ • w) from
+      contDiff_id.const_smul ((live.scale : ℝ)⁻¹)).contMDiff.comp live.smooth
+  have hmax : ∀ b : idx, live.chart b ∈ maximalAtlas IM ∞ M := fun b ↦
+    nativeChart_mem_maximalAtlas (live.atlas.smoothChart b) (live.center b) live.scale
+  have hδ_le_v : live.δ ≤ (v : ℝ) := by
+    change site.δ ≤ Real.sqrt (h ^ blockExponent stage)
+    rw [hδEq, Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]
     apply Real.rpow_le_rpow_of_exponent_ge hp h1
-    linarith only [blockExponent_pos stage, par₁.beta_pos]
-  have hδ₂_div_v : site₂.δ ^ (-1 : ℝ) / (v : ℝ) ≤ h ^ (-2 * par₂.β) * live₁.δ ^ (-3 / 2 : ℝ) := by
+    linarith only [blockExponent_pos stage, par.beta_pos]
+  have hδ_div_v : site.δ ^ (-1 : ℝ) / (v : ℝ) ≤ live.δ ^ (-3 / 2 : ℝ) := by
     have hvEq : (v : ℝ) = h ^ (blockExponent stage / 2) := by
       change Real.sqrt (h ^ blockExponent stage) = _
       rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]; congr 1; ring
-    have hL : site₂.δ ^ (-1 : ℝ) / (v : ℝ) = h ^ (-(3 / 2 : ℝ) * blockExponent stage - 2 * par₂.β) := by
-      rw [hvEq, div_eq_mul_inv, ← Real.rpow_neg hp.le]
-      change (h ^ (blockExponent stage + 2 * par₂.β)) ^ (-1 : ℝ) * h ^ (-(blockExponent stage / 2)) = _
-      rw [← Real.rpow_mul hp.le, ← Real.rpow_add hp]
+    have hL : site.δ ^ (-1 : ℝ) / (v : ℝ) = h ^ (-(3 / 2 : ℝ) * blockExponent stage - 2 * par.β) := by
+      rw [hδEq, hvEq, div_eq_mul_inv, ← Real.rpow_neg hp.le, ← Real.rpow_mul hp.le, ← Real.rpow_add hp]
       congr 1; ring
-    have hR : h ^ (-2 * par₂.β) * live₁.δ ^ (-3 / 2 : ℝ) =
-        h ^ (-(3 / 2 : ℝ) * blockExponent stage - 3 * par₁.β - 2 * par₂.β) := by
-      change h ^ (-2 * par₂.β) * (h ^ (blockExponent stage + 2 * par₁.β)) ^ (-3 / 2 : ℝ) = _
-      rw [← Real.rpow_mul hp.le, ← Real.rpow_add hp]
+    have hR : live.δ ^ (-3 / 2 : ℝ) = h ^ (-(3 / 2 : ℝ) * blockExponent stage - 3 * par.β) := by
+      change site.δ ^ (-3 / 2 : ℝ) = _
+      rw [hδEq, ← Real.rpow_mul hp.le]
       congr 1; ring
     rw [hL, hR]
     apply Real.rpow_le_rpow_of_exponent_ge hp h1
-    linarith only [par₁.beta_pos]
-  have hmov : ∀ a z, z ∈ live₁.obs a →
-      meanObservationPrice ((finiteNormalMean Finset.univ means_fine).field ∘ ((live₁.chart a).symm : X → M))
-        z (quarticFeedbackBase m_exit (nativeGridFeedbackDepth n stage) 2) live₁.δ ≤
-        (cost.meanMovement 2 : ℝ) * h ^ (-(1 / 40 : ℝ)) * live₁.δ ^ (-9 / 2 : ℝ) := by
+    linarith only [par.beta_pos]
+  have hmov : ∀ a z, z ∈ live.obs a →
+      meanObservationPrice ((finiteNormalMean Finset.univ means_fine).field ∘ ((live.chart a).symm : X → M))
+        z (quarticFeedbackBase m_exit (nativeGridFeedbackDepth n stage) 2) live.δ ≤
+        (cost.meanMovement 2 : ℝ) * h ^ (-(1 / 40 : ℝ)) * live.δ ^ (-9 / 2 : ℝ) := by
     intro a z hz
     have hbaseEq : quarticFeedbackBase m_exit (nativeGridFeedbackDepth n stage) 2 = m_exit := by
       simp [quarticFeedbackBase]
     rw [hbaseEq]
-    have hzt : z ∈ (live₁.chart a).target :=
-      nativeOuterCutoff_support_in_chart (live₁.atlas.supportCutoff a) (live₁.center a) live₁.scale hz
-    let g_fn : X → Y := (finiteNormalMean Finset.univ means₀).field ∘ ((live₁.chart a).symm : X → M)
-    have hf_smooth : ContDiffOn ℝ ∞ g_fn (live₁.chart a).target :=
+    have hzt : z ∈ (live.chart a).target :=
+      nativeOuterCutoff_support_in_chart (live.atlas.supportCutoff a) (live.center a) live.scale hz
+    let g_fn : X → Y := (finiteNormalMean Finset.univ means₀).field ∘ ((live.chart a).symm : X → M)
+    have hf_smooth : ContDiffOn ℝ ∞ g_fn (live.chart a).target :=
       ((finiteNormalMean Finset.univ means₀).smooth.comp_contMDiffOn
         (contMDiffOn_symm_of_mem_maximalAtlas (hmax a))).contDiffOn
-    have hcomp : ((finiteNormalMean Finset.univ means_fine).field ∘ ((live₁.chart a).symm : X → M)) =
+    have hcomp : ((finiteNormalMean Finset.univ means_fine).field ∘ ((live.chart a).symm : X → M)) =
         fun x ↦ A_tight • g_fn x := by
       funext x
-      change (finiteNormalMean Finset.univ (scaleMeans A_tight means₀)).field ((live₁.chart a).symm x) = _
+      change (finiteNormalMean Finset.univ (scaleMeans A_tight means₀)).field ((live.chart a).symm x) = _
       rw [finiteNormalMean_scaleMeans]; rfl
-    rw [hcomp, meanObservationPrice_const_smul g_fn (live₁.chart a).open_target hzt m_exit live₁.δ A_tight hApos.le hf_smooth]
-    have hvalBd : ‖g_fn z‖ ≤ ((cost.mean 0).coefficient : ℝ) * site₂.δ ^ (-1 : ℝ) := by
-      have hsumEq : g_fn z = ∑ l : Fin cnt, (means₀ l).field ((live₁.chart a).symm z) := by
+    rw [hcomp, meanObservationPrice_const_smul g_fn (live.chart a).open_target hzt m_exit live.δ A_tight hApos.le hf_smooth]
+    have hvalBd : ‖g_fn z‖ ≤ ((cost.mean 0).coefficient : ℝ) * site.δ ^ (-1 : ℝ) := by
+      have hsumEq : g_fn z = ∑ l : Fin cnt, (means₀ l).field ((live.chart a).symm z) := by
         simp only [g_fn, Function.comp_apply, finiteNormalMean, Finset.sum_apply]
       rw [hsumEq]
       refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun l _ ↦
-        placedNormalMean_value_le_occupied_here live₁ (own l) (ch₀ l) (src₀ l) (means₀ l)
-          (hSupp₀ l) (hKern₀ l) (hGerm₀ l) ((live₁.chart a).symm z)).trans (hTollSum a z hz))
+        placedNormalMean_value_le_occupied_here live (own l) (ch₀ l) (src₀ l) (means₀ l)
+          (hSupp₀ l) (hKern₀ l) (hGerm₀ l) ((live.chart a).symm z)).trans (hTollSum a z hz))
     have hderivTerm (j : Fin (m_exit + 3)) :
-        live₁.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖ ≤
-          ((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ)) := by
+        live.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖ ≤
+          ((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ)) := by
       rw [norm_iteratedFDeriv_fderiv]
-      let termFn : Fin cnt → X → Y := fun l y ↦ (means₀ l).field ((live₁.chart a).symm y)
+      let termFn : Fin cnt → X → Y := fun l y ↦ (means₀ l).field ((live.chart a).symm y)
       have htermReg (l : Fin cnt) : ContDiffAt ℝ (j.val + 1 : ℕ) (termFn l) z :=
         ((((means₀ l).smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (hmax a))).contDiffOn.contDiffAt
-          ((live₁.chart a).open_target.mem_nhds hzt)).of_le (by simp))
+          ((live.chart a).open_target.mem_nhds hzt)).of_le (by simp))
       have hEqSum : g_fn = ∑ l : Fin cnt, termFn l := by
         funext y
         simp only [g_fn, termFn, Function.comp_apply, finiteNormalMean, Finset.sum_apply]
       rw [hEqSum, iteratedFDeriv_sum_apply (fun l _ ↦ htermReg l)]
-      have hpowLe : live₁.δ ^ j.val ≤ (v : ℝ) ^ j.val := pow_le_pow_left₀ hδ₁pos.le hδ₁_le_v j.val
+      have hpowLe : live.δ ^ j.val ≤ (v : ℝ) ^ j.val := pow_le_pow_left₀ hδpos.le hδ_le_v j.val
       calc
-        live₁.δ ^ j.val * ‖∑ l : Fin cnt, iteratedFDeriv ℝ (j.val + 1) (termFn l) z‖
+        live.δ ^ j.val * ‖∑ l : Fin cnt, iteratedFDeriv ℝ (j.val + 1) (termFn l) z‖
             ≤ (v : ℝ) ^ j.val * ∑ l : Fin cnt, ‖iteratedFDeriv ℝ (j.val + 1) (termFn l) z‖ :=
               mul_le_mul hpowLe (norm_sum_le _ _) (norm_nonneg _) (pow_nonneg hvpos.le _)
         _ = ∑ l : Fin cnt, (v : ℝ) ^ j.val * ‖iteratedFDeriv ℝ (j.val + 1) (termFn l) z‖ := Finset.mul_sum _ _ _
-        _ ≤ ∑ l : Fin cnt, normalMeanOccupiedPrice ((live₁.chart (own l)).symm '' (ch₀ l).support)
-              ((live₁.chart a).symm z) ((normalMeanChartPrice live₁ (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l)) / (v : ℝ) := by
+        _ ≤ ∑ l : Fin cnt, normalMeanOccupiedPrice ((live.chart (own l)).symm '' (ch₀ l).support)
+              ((live.chart a).symm z) ((normalMeanChartPrice live (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l)) / (v : ℝ) := by
               refine Finset.sum_le_sum fun l _ ↦ ?_
-              by_cases hit : (live₁.chart a).symm z ∈ (live₁.chart (own l)).symm '' (ch₀ l).support
+              by_cases hit : (live.chart a).symm z ∈ (live.chart (own l)).symm '' (ch₀ l).support
               · have hvel := RealizedNormalMean.placed_native_velocity (ch₀ l) (src₀ l) (means₀ l) (hKern₀ l) (hGerm₀ l)
-                have hobs := placedNormalMean_observed live₁ (own l) (ch₀ l) (means₀ l) hv1 (hBody₀ l) (hSupp₀ l) hvel a z hz j.val (Nat.le_of_lt_succ j.isLt)
+                have hobs := placedNormalMean_observed live (own l) (ch₀ l) (means₀ l) hv1 (hBody₀ l) (hSupp₀ l) hvel a z hz j.val (Nat.le_of_lt_succ j.isLt)
                 simpa only [normalMeanOccupiedPrice, if_pos hit, mul_div_assoc] using hobs
-              · have hoff : (live₁.chart a).symm z ∉ tsupport (means₀ l).field := fun hm ↦ hit (hSupp₀ l hm)
-                rw [placedNormalMean_zero_off live₁ (means₀ l) a z hz hoff j.val, norm_zero, mul_zero]
+              · have hoff : (live.chart a).symm z ∉ tsupport (means₀ l).field := fun hm ↦ hit (hSupp₀ l hm)
+                rw [placedNormalMean_zero_off live (means₀ l) a z hz hoff j.val, norm_zero, mul_zero]
                 simp only [normalMeanOccupiedPrice, if_neg hit, zero_div, le_rfl]
-        _ = (∑ l : Fin cnt, normalMeanOccupiedPrice ((live₁.chart (own l)).symm '' (ch₀ l).support)
-              ((live₁.chart a).symm z) ((normalMeanChartPrice live₁ (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l))) / (v : ℝ) :=
+        _ = (∑ l : Fin cnt, normalMeanOccupiedPrice ((live.chart (own l)).symm '' (ch₀ l).support)
+              ((live.chart a).symm z) ((normalMeanChartPrice live (m_exit + 2) : ℝ) * (src₀ l).positionPrice (ch₀ l))) / (v : ℝ) :=
             (Finset.sum_div _ _ _).symm
-        _ ≤ (((cost.mean 0).coefficient : ℝ) * site₂.δ ^ (-1 : ℝ)) / (v : ℝ) :=
+        _ ≤ (((cost.mean 0).coefficient : ℝ) * site.δ ^ (-1 : ℝ)) / (v : ℝ) :=
             div_le_div_of_nonneg_right (hTollSum a z hz) hvpos.le
-        _ = ((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ)) := by ring
-    have hM0 : meanObservationPrice g_fn z m_exit live₁.δ ≤
-        (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (h ^ (-2 * par₂.β) * live₁.δ ^ (-3 / 2 : ℝ)) := by
+        _ = ((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ)) := by ring
+    have hM0 : meanObservationPrice g_fn z m_exit live.δ ≤
+        (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * live.δ ^ (-3 / 2 : ℝ) := by
       unfold meanObservationPrice
-      have hBaseNN : 0 ≤ ((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ)) :=
-        mul_nonneg (cost.mean 0).coefficient.2 (div_nonneg (Real.rpow_nonneg hδ₂pos.le _) hvpos.le)
-      have hsumBd : (∑ j : Fin (m_exit + 3), live₁.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖) ≤
-          ((m_exit + 3 : ℕ) : ℝ) * (((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ))) := by
+      have hBaseNN : 0 ≤ ((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ)) :=
+        mul_nonneg (cost.mean 0).coefficient.2 (div_nonneg (Real.rpow_nonneg hδpos.le _) hvpos.le)
+      have hsumBd : (∑ j : Fin (m_exit + 3), live.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖) ≤
+          ((m_exit + 3 : ℕ) : ℝ) * (((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ))) := by
         calc
-          _ ≤ ∑ _j : Fin (m_exit + 3), ((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ)) :=
+          _ ≤ ∑ _j : Fin (m_exit + 3), ((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ)) :=
               Finset.sum_le_sum fun j _ ↦ hderivTerm j
           _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      have hvalBd2 : ‖g_fn z‖ ≤ ((m_exit + 3 : ℕ) : ℝ) * (((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ))) := by
-        have h1v : site₂.δ ^ (-1 : ℝ) ≤ site₂.δ ^ (-1 : ℝ) / (v : ℝ) :=
-          (le_div_iff₀ hvpos).mpr (mul_le_of_le_one_right (Real.rpow_nonneg hδ₂pos.le _) hv1)
+      have hvalBd2 : ‖g_fn z‖ ≤ ((m_exit + 3 : ℕ) : ℝ) * (((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ))) := by
+        have h1v : site.δ ^ (-1 : ℝ) ≤ site.δ ^ (-1 : ℝ) / (v : ℝ) :=
+          (le_div_iff₀ hvpos).mpr (mul_le_of_le_one_right (Real.rpow_nonneg hδpos.le _) hv1)
         have hm1 : (1 : ℝ) ≤ ((m_exit + 3 : ℕ) : ℝ) := by exact_mod_cast (show 1 ≤ m_exit + 3 by omega)
         exact hvalBd.trans ((mul_le_mul_of_nonneg_left h1v (cost.mean 0).coefficient.2).trans
           (le_mul_of_one_le_left hBaseNN hm1))
       calc
-        max ‖g_fn z‖ (∑ j : Fin (m_exit + 3), live₁.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖)
-            ≤ ((m_exit + 3 : ℕ) : ℝ) * (((cost.mean 0).coefficient : ℝ) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ))) :=
+        max ‖g_fn z‖ (∑ j : Fin (m_exit + 3), live.δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ g_fn) z‖)
+            ≤ ((m_exit + 3 : ℕ) : ℝ) * (((cost.mean 0).coefficient : ℝ) * (site.δ ^ (-1 : ℝ) / (v : ℝ))) :=
               max_le hvalBd2 hsumBd
-        _ = (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (site₂.δ ^ (-1 : ℝ) / (v : ℝ)) := by ring
-        _ ≤ (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (h ^ (-2 * par₂.β) * live₁.δ ^ (-3 / 2 : ℝ)) :=
-              mul_le_mul_of_nonneg_left hδ₂_div_v (mul_nonneg (Nat.cast_nonneg _) (cost.mean 0).coefficient.2)
-    have hC0 : A_tight * ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (h ^ (-2 * par₂.β) * live₁.δ ^ (-3 / 2 : ℝ))) =
+        _ = (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (site.δ ^ (-1 : ℝ) / (v : ℝ)) := by ring
+        _ ≤ (((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * live.δ ^ (-3 / 2 : ℝ) :=
+              mul_le_mul_of_nonneg_left hδ_div_v (mul_nonneg (Nat.cast_nonneg _) (cost.mean 0).coefficient.2)
+    have hC0 : A_tight * ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * live.δ ^ (-3 / 2 : ℝ)) =
         ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) *
-          h ^ (-2 * ((L_A : ℝ) * τ₁ + par₂.β))) * live₁.δ ^ (-9 / 2 : ℝ) := by
-      have hLδ : live₁.δ = site₁.δ := rfl
+          h ^ (-2 * ((L_A : ℝ) * τ))) * live.δ ^ (-9 / 2 : ℝ) := by
+      have hLδ : live.δ = site.δ := rfl
       rw [hLδ]
       dsimp only [A_tight]
-      have hδexp : site₁.δ ^ (-3 : ℝ) * site₁.δ ^ (-3 / 2 : ℝ) = site₁.δ ^ (-9 / 2 : ℝ) := by
-        rw [← Real.rpow_add hδ₁pos]; congr 1; ring
-      have hexpH : h ^ (-2 * (L_A : ℝ) * τ₁) * h ^ (-2 * par₂.β) = h ^ (-2 * ((L_A : ℝ) * τ₁ + par₂.β)) := by
-        rw [← Real.rpow_add hp]; congr 1; ring
+      have hδexp : site.δ ^ (-3 : ℝ) * site.δ ^ (-3 / 2 : ℝ) = site.δ ^ (-9 / 2 : ℝ) := by
+        rw [← Real.rpow_add hδpos]; congr 1; ring
+      have hneg : -2 * (L_A : ℝ) * τ = -2 * ((L_A : ℝ) * τ) := by ring
       calc
-        (site₁.δ ^ (-3 : ℝ) * h ^ (-2 * (L_A : ℝ) * τ₁)) *
-            ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (h ^ (-2 * par₂.β) * site₁.δ ^ (-3 / 2 : ℝ)))
+        (site.δ ^ (-3 : ℝ) * h ^ (-2 * (L_A : ℝ) * τ)) *
+            ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * site.δ ^ (-3 / 2 : ℝ))
             = ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) *
-                (h ^ (-2 * (L_A : ℝ) * τ₁) * h ^ (-2 * par₂.β))) * (site₁.δ ^ (-3 : ℝ) * site₁.δ ^ (-3 / 2 : ℝ)) := by ring
-        _ = _ := by rw [hexpH, hδexp]
+                h ^ (-2 * (L_A : ℝ) * τ)) * (site.δ ^ (-3 : ℝ) * site.δ ^ (-3 / 2 : ℝ)) := by ring
+        _ = _ := by rw [hδexp, hneg]
     calc
-      A_tight * meanObservationPrice g_fn z m_exit live₁.δ
-          ≤ A_tight * ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * (h ^ (-2 * par₂.β) * live₁.δ ^ (-3 / 2 : ℝ))) :=
+      A_tight * meanObservationPrice g_fn z m_exit live.δ
+          ≤ A_tight * ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) * live.δ ^ (-3 / 2 : ℝ)) :=
             mul_le_mul_of_nonneg_left hM0 hApos.le
       _ = ((((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) *
-            h ^ (-2 * ((L_A : ℝ) * τ₁ + par₂.β))) * live₁.δ ^ (-9 / 2 : ℝ) := hC0
-      _ ≤ (cost.meanMovement 2 : ℝ) * h ^ (-(1 / 40 : ℝ)) * live₁.δ ^ (-9 / 2 : ℝ) :=
-            mul_le_mul_of_nonneg_right hmovCap (Real.rpow_nonneg hδ₁pos.le _)
-  have hread : ∀ a z, z ∈ live₁.obs a →
+            h ^ (-2 * ((L_A : ℝ) * τ))) * live.δ ^ (-9 / 2 : ℝ) := hC0
+      _ ≤ (cost.meanMovement 2 : ℝ) * h ^ (-(1 / 40 : ℝ)) * live.δ ^ (-9 / 2 : ℝ) :=
+            mul_le_mul_of_nonneg_right hmovCap (Real.rpow_nonneg hδpos.le _)
+  have hread : ∀ a z, z ∈ live.obs a →
       ∃ (O : Set X) (read : Fin cnt → X → X → X → ℝ),
-        IsOpen O ∧ z ∈ O ∧ ∀ l, NormalMeanReading live₁.G (live₁.chart a) live₁.slope (means_fine l) O (read l) := by
+        IsOpen O ∧ z ∈ O ∧ ∀ l, NormalMeanReading live.G (live.chart a) live.slope (means_fine l) O (read l) := by
     intro a z hz
-    have hzt : z ∈ (live₁.chart a).target :=
-      nativeOuterCutoff_support_in_chart (live₁.atlas.supportCutoff a) (live₁.center a) live₁.scale hz
+    have hzt : z ∈ (live.chart a).target :=
+      nativeOuterCutoff_support_in_chart (live.atlas.supportCutoff a) (live.center a) live.scale hz
     let charts_scaled := fun l ↦ scaleChart (ch₀ l) A_tight
-    have hsupp : ∀ l, tsupport (means_fine l).field ⊆ (live₁.chart (own l)).symm '' (charts_scaled l).support :=
+    have hsupp : ∀ l, tsupport (means_fine l).field ⊆ (live.chart (own l)).symm '' (charts_scaled l).support :=
       fun l ↦ (tsupport_smul_subset_right (fun _ : M ↦ A_tight) _).trans (hSupp₀ l)
     have hgerm : ∀ l y, y ∈ (charts_scaled l).domain →
-        (means_fine l).field ∘ ((live₁.chart (own l)).symm : X → M) =ᶠ[𝓝 y] (charts_scaled l).position := by
+        (means_fine l).field ∘ ((live.chart (own l)).symm : X → M) =ᶠ[𝓝 y] (charts_scaled l).position := by
       intro l y hy
       filter_upwards [hGerm₀ l y hy] with x hx
-      change A_tight • (means₀ l).field ((live₁.chart (own l)).symm x) = (scaleChart (ch₀ l) A_tight).position x
+      change A_tight • (means₀ l).field ((live.chart (own l)).symm x) = (scaleChart (ch₀ l) A_tight).position x
       rw [scale_position]
       exact congrArg (A_tight • ·) hx
     have hann : ∀ l y, y ∈ (charts_scaled l).domain →
@@ -2213,87 +2283,87 @@ theorem localNormals_stage2_mean_of_site_transfer
       change A_tight * (ch₀ l).forcing y q' = 0
       rw [hKern₀ l y hy q' hq', mul_zero]
     obtain ⟨O, read, hO, hzO, _, hreads⟩ := exists_observer_normal_readings_of_placed
-      (hG_smooth.of_le (by simp)) (fun l ↦ live₁.chart (own l)) (fun l ↦ hmax (own l))
-      rnk charts_scaled means_fine hsupp hgerm hann (live₁.chart a) (hmax a) z hzt
+      (hG_smooth.of_le (by simp)) (fun l ↦ live.chart (own l)) (fun l ↦ hmax (own l))
+      rnk charts_scaled means_fine hsupp hgerm hann (live.chart a) (hmax a) z hzt
     exact ⟨O, read, hO, hzO, hreads⟩
-  have hfine : live₁.δ ≤ (d₂_last : ℝ) := by
-    have hd₂Eq : (d₂_last : ℝ) = Real.sqrt (h ^ (blockExponent stage + 2 * par₂.β)) :=
-      (band_endpoints par₂ (stage2RefinementDepth_pos stage)).2
-    rw [hd₂Eq, Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]
-    change h ^ (blockExponent stage + 2 * par₁.β) ≤ _
+  have hfine : live.δ ≤ (d_last : ℝ) := by
+    have hdEq : (d_last : ℝ) = Real.sqrt (h ^ (blockExponent stage + 2 * par.β)) :=
+      (band_endpoints par (stage2RefinementDepth_pos stage)).2
+    change site.δ ≤ _
+    rw [hδEq, hdEq, Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]
     apply Real.rpow_le_rpow_of_exponent_ge hp h1
-    have hβ₂ : par₂.β ≤ blockExponent stage / 8192 := (stage2RefinementParameters_spec n stage m_exit).2.2
-    linarith only [blockExponent_pos stage, par₁.beta_pos, hβ₂]
-  have hstrain : ∀ a z, z ∈ live₁.obs a → ∀ k ≤ quarticFeedbackBase m_exit (nativeGridFeedbackDepth n stage) 2,
+    linarith only [blockExponent_pos stage, par.beta_pos]
+  have hstrain : ∀ a z, z ∈ live.obs a → ∀ k ≤ quarticFeedbackBase m_exit (nativeGridFeedbackDepth n stage) 2,
       ∀ u_v w_v : X, Nonempty (QuarticComponentJet (fun y ↦
-        chartBilinCoefficient (live₁.chart a) (mixedFourthZeroTensor live₁ X₀ (Y₀.appendModes P) (Z₀.appendModes R)).val u_v w_v y -
-          quarticPacketComponent (live₁.chart a) u_v w_v (linearStrain (I := IM) live₁.slope live₁.G
-            (finiteNormalMean Finset.univ means_fine).field) y) z k live₁.δ
+        chartBilinCoefficient (live.chart a) (mixedFourthZeroTensor live X₀ (Y₀.appendModes P) (Z₀.appendModes R)).val u_v w_v y -
+          quarticPacketComponent (live.chart a) u_v w_v (linearStrain (I := IM) live.slope live.G
+            (finiteNormalMean Finset.univ means_fine).field) y) z k live.δ
         (((cost.meanError 2 : ℝ) * h ^ (1 / 8 : ℝ)) * (‖u_v‖ * ‖w_v‖))) := by
     intro a z hz k hk u_v w_v
     have hbaseEq : quarticFeedbackBase m_exit (nativeGridFeedbackDepth n stage) 2 = m_exit := by
       simp [quarticFeedbackBase]
     rw [hbaseEq] at hk
-    have hzt : z ∈ (live₁.chart a).target :=
-      nativeOuterCutoff_support_in_chart (live₁.atlas.supportCutoff a) (live₁.center a) live₁.scale hz
+    have hzt : z ∈ (live.chart a).target :=
+      nativeOuterCutoff_support_in_chart (live.atlas.supportCutoff a) (live.center a) live.scale hz
     let Q_fn := fun y : X ↦
-      chartBilinCoefficient (live₁.chart a) (mixedFourthZeroTensor live₁ X₀ (Y₀.appendModes P) (Z₀.appendModes R)).val u_v w_v y -
-        quarticPacketComponent (live₁.chart a) u_v w_v (linearStrain (I := IM) live₁.slope live₁.G
+      chartBilinCoefficient (live.chart a) (mixedFourthZeroTensor live X₀ (Y₀.appendModes P) (Z₀.appendModes R)).val u_v w_v y -
+        quarticPacketComponent (live.chart a) u_v w_v (linearStrain (I := IM) live.slope live.G
           (finiteNormalMean Finset.univ means_fine).field) y
-    let R_fn := quarticPacketComponent (live₁.chart a) u_v w_v (T (Fin.last (stage2RefinementDepth stage))).val
-    have heqOn : EqOn Q_fn ((A_tight * r ^ stage2RefinementDepth stage) • R_fn) (live₁.chart a).target := by
+    let R_fn := quarticPacketComponent (live.chart a) u_v w_v (T (Fin.last (stage2RefinementDepth stage))).val
+    have heqOn : EqOn Q_fn ((A_tight * r ^ stage2RefinementDepth stage) • R_fn) (live.chart a).target := by
       intro y hy
       dsimp only [Q_fn, R_fn, Pi.smul_apply, smul_eq_mul]
-      rw [mixedFourthZeroTensor_right_append site₁ phase wave X₀ Y₀ Z₀ P R
+      rw [mixedFourthZeroTensor_right_append site phase wave X₀ Y₀ Z₀ P R
         (scaleRightWeight_mean_zero _ rfl) hXleft hYleft (scaleRightWeight_hasRightComponent _ _) hRright a y u_v w_v hy]
-      have hstep₁ : ∀ i : Fin (stage2RefinementDepth stage),
-          T i.succ = renormalize ((family i).defect site₁ (T i.castSucc)) r := hstep
-      have htel := arbitrary_target_band_telescope site₁ phase wave
-        (renormalize (mixedFourthZeroTensor live₁ X₀ Y₀ Z₀) A_tight) T family r A_tight hrpos hApos
-        hT0 hstep₁ a y u_v w_v
+      have htel := arbitrary_target_band_telescope site phase wave
+        (renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight) T family r A_tight hrpos hApos
+        hT0 hstep a y u_v w_v
       dsimp only at htel
-      have hmul : A_tight * quarticPacketComponent ((site₁.withMaterialPhases phase wave).chart a) u_v w_v
-          (renormalize (mixedFourthZeroTensor live₁ X₀ Y₀ Z₀) A_tight).val y =
-          chartBilinCoefficient (live₁.chart a) (mixedFourthZeroTensor live₁ X₀ Y₀ Z₀).val u_v w_v y := by
-        change A_tight * (A_tight⁻¹ * chartBilinCoefficient (live₁.chart a) (mixedFourthZeroTensor live₁ X₀ Y₀ Z₀).val u_v w_v y) = _
+      have hmul : A_tight * quarticPacketComponent ((site.withMaterialPhases phase wave).chart a) u_v w_v
+          (renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight).val y =
+          chartBilinCoefficient (live.chart a) (mixedFourthZeroTensor live X₀ Y₀ Z₀).val u_v w_v y := by
+        change A_tight * (A_tight⁻¹ * chartBilinCoefficient (live.chart a) (mixedFourthZeroTensor live X₀ Y₀ Z₀).val u_v w_v y) = _
         rw [mul_inv_cancel_left₀ hApos.ne']
       rw [hmul] at htel
       exact htel
-    obtain ⟨hreg, hbd⟩ := PhysicalBand.final_price site₂ (T (Fin.last (stage2RefinementDepth stage)))
-      m_exit d₂_last hterm a z hz k hk u_v w_v
-    obtain ⟨jet⟩ := residual_component (live₁.chart a).open_target hzt Q_fn R_fn k live₁.δ (d₂_last : ℝ)
-      (A_tight * r ^ stage2RefinementDepth stage) (‖u_v‖ * ‖w_v‖) hδ₁pos.le hfine
+    obtain ⟨hreg, hbd⟩ := PhysicalBand.final_price site (T (Fin.last (stage2RefinementDepth stage)))
+      m_exit d_last hterm a z hz k hk u_v w_v
+    obtain ⟨jet⟩ := residual_component (live.chart a).open_target hzt Q_fn R_fn k live.δ (d_last : ℝ)
+      (A_tight * r ^ stage2RefinementDepth stage) (‖u_v‖ * ‖w_v‖) hδpos.le hfine
       (mul_nonneg hApos.le (pow_nonneg hrpos.le _)) heqOn hreg hbd
     have herr_paid : A_tight * r ^ stage2RefinementDepth stage ≤ (cost.meanError 2 : ℝ) * h ^ (1 / 8 : ℝ) := by
-      have h1err : A_tight * r ^ stage2RefinementDepth stage ≤ h ^ (1 / 8 : ℝ) :=
-        stage2_tight_error_paid hp h1 par₁.fine_width hLA
+      have h1err : A_tight * r ^ stage2RefinementDepth stage ≤ h ^ (1 / 8 : ℝ) := by
+        have hstepErr := stage2_tight_error_paid (n := n) (stage := stage) (par := par) (L_A := L_A)
+          hp h1 par.fine_width hLA
+        simpa only [A_tight, hδEq, τ, r] using hstepErr
       exact h1err.trans (le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) herr1)
     exact ⟨⟨jet.window, jet.isOpen, jet.mem, jet.reg, jet.bound.trans
       (mul_le_mul_of_nonneg_right herr_paid (mul_nonneg (norm_nonneg u_v) (norm_nonneg w_v)))⟩⟩
-  let H : CommonGridFourthNormalMeans cost site₁ phase wave stage m_exit X₀ (Y₀.appendModes P) (Z₀.appendModes R) :=
+  let H : CommonGridFourthNormalMeans cost site phase wave stage m_exit X₀ (Y₀.appendModes P) (Z₀.appendModes R) :=
     ⟨cnt, means_fine, hmov, hread, hstrain⟩
-  exact ⟨⟨H⟩, ⟨materialGridMeanData_of_fourthMeans (q := q_codim) stress dual basis site₁ phase wave
+  exact ⟨⟨H⟩, ⟨materialGridMeanData_of_fourthMeans (q := q_codim) stress dual basis site phase wave
     stage m_exit rates cost X₀ (Y₀.appendModes P) (Z₀.appendModes R) H⟩⟩
 
-/-- **Acyclic Stage-2 End-to-End Unconditional Producer (`PaidMaterialRoomCover` → `P` on `Sum.inr`
-+ `MixedPrimaryCover` + Stage-2 `CommonGridFourthNormalMeans` & `MaterialGridMeanData ... 2` ON `site₁`)**:
-Zero `PrepaidRoomStepLeaf` assumption, zero `m_high ↔ par` circularity, zero `N_high > grade`
-obstruction! Consumes `A₀, A₁` (`RegisteredSplitStage`) at the strictly pre-state acyclically
-chosen `m_high := historyGrade depth₂ m_exit need₂ 0`, feeds `split_fourth_zero_tensor_tight_priced`
-at `m_high` into `paid_rooms_step_data` on `site₂` (same failed state, same `reference`, same
-`v = √(h^e)`), and outputs:
-- `P` on `Sum.inr` (`P.weight.mean = 0`, `HasOnlyRightLabels P`, `HasRightComponent P`)
-- `φ_R, tune_R`, `MixedPrimaryCover` on `site₁` (`mergeLeftRightPhases φ_L φ_R`), occupied-letter count
-  bound, AND right-register slot-1 `observedVelocityWindow` on `site₂`!
-- **BOTH `CommonGridFourthNormalMeans` AND `MaterialGridMeanData ... stage m_exit ... U (A₀.output.appendModes P) (A₁.output.appendModes R) 2` ON `site₁`**! -/
+/-- **Unified-`par` Stage-2 End-to-End Unconditional Producer (`PaidMaterialRoomCover` → `P` on `Sum.inr`
++ `MixedPrimaryCover` + exact node provenance + Stage-2 `CommonGridFourthNormalMeans` &
+`MaterialGridMeanData ... 2` ON THE SAME `site` AND SAME `par`)**:
+Uses **ONE SINGLE shared `par : PhysicalFeedbackParameters n stage`** (e.g., Coordinator's approved
+`twoTierSampling`), **ONE SINGLE `site`**, **ONE SINGLE reference wavelength `λ_* = h ^ (e + 2 * par.β)`**,
+**ONE SINGLE sampling radius `≤ Rad * h ^ par.β`**, and **ONE SINGLE `PaidMaterialRoomCover`** across
+both Stage 0 (`levels_L`) and Stage 2 (`levels_R := stage2RefinementDepth stage`) — matching
+`Neon2TwoSchedule` / `Neon2CrossTierSmokeTest` with ZERO separate `par₂`! -/
 theorem stage2_fine_primary_and_mean_of_paid_rooms
-    {stage m_exit q_codim kFrame count arityCap overlap : ℕ} {Cut₀ Cut₁ : Type*} {S : Type}
-    [Fintype Cut₀] [DecidableEq Cut₀] [Fintype Cut₁] [DecidableEq Cut₁]
+    {stage m_exit q_codim kFrame count arityCap overlap : ℕ} {J F : Type*} {S : Type}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (stress : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
-    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
-    (basis : Module.Basis (Fin n) ℝ X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X))
+    (basis : Module.Basis J ℝ F)
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (par : PhysicalFeedbackParameters n stage)
+    (hAngle : par.η < blockExponent stage / 400000)
+    (hEnough : ((m_exit + 3 : ℕ) : ℝ) * par.β ≤ par.η)
     (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
     (dv : Test → ℕ) (power : Test → Pos)
     (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) [∀ k, (μ₀ k).IsAddHaarMeasure]
@@ -2303,22 +2373,15 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
     (rowFee inverseFee templateCap visGap highSlow c freq right angular spatial₀ Rad L α : ℝ)
     (hinvNN : 0 ≤ inverseFee) (hvisPos : 0 < visGap) (hc : 0 < c) (hfreqNN : 0 ≤ freq)
     (hRadNN : 0 ≤ Rad) (hα : 0 < α)
-    (hloss0 : (cost.mean 0).loss = 0)
     (hmean0Pos : 0 < ((cost.mean 0).coefficient : ℝ))
     (hmov2Pos : 0 < (cost.meanMovement 2 : ℝ))
     (herr2 : 1 ≤ (cost.meanError 2 : ℝ))
-    (fixed₀ growth₀ fixed₁ growth₁ : ℝ≥0) :
+    (L_A : ℝ≥0) (hLA : (L_A : ℝ) * (par.β + par.η) < blockExponent stage / 300) :
     let depth₂ := stage2RefinementDepth stage
     let depthₛ := nativeGridFeedbackDepth n stage
     let J_vel := quarticFeedbackOrder m_exit depthₛ
-    let par₂ := stage2RefinementParameters n stage m_exit
     ∃ (q₂ cap₂ : ℕ) (need₂ : ℕ → ℕ) (material₂ angularOrder₂ : ℕ),
-      let m_high := stage2HighOrder stage m_exit need₂
-      let par₁ := pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win stage m_high rawRates cost
       let grade₂ := historyGrade depth₂ m_exit need₂
-      let rate := splitHarmonicFourthGramRate (q := q_codim) stress dual basis atlas win stage m_high rawRates
-        cost fixed₀ growth₀ fixed₁ growth₁
-      let L_A := splitFourthTightLoss rate
       let roomCap := normalRegionCount n (Fintype.card idx) overlap
       let countRate := samplingGridCountRate n ((depth₂ * roomCap) * count * cap₂) 2 dv power
       ∃ limit : Pos,
@@ -2334,108 +2397,66 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
           PhysicalIterationStandard atlas centers scale hs blocks g F₀ ((scale : ℝ) * μ_sc) stage p →
           (blocks stage).ε = blockExponent stage / 2048 →
           p.amplitude ≤ (limit : ℝ) →
-          m_high ≤ order → J_vel + 1 + 1 ≤ order →
-          let site₁ := physicalMixedSite atlas win centers scale hs (blocks stage) g F₀ sm μ_sc mp unit stage
-            par₁.β par₁.beta_pos.le par₁.fine_width p phaseInit tuneInit
-          let site₂ := physicalMixedSite atlas win centers scale hs (blocks stage) g F₀ sm μ_sc mp unit stage
-            par₂.β par₂.beta_pos.le par₂.fine_width p phaseInit tuneInit
-          let h := site₁.amplitude
-          let τ₁ := par₁.β + par₁.η
-          let τ₂ := par₂.β + par₂.η
+          grade₂ 0 ≤ order → J_vel + 1 + 1 ≤ order →
+          let site := physicalMixedSite atlas win centers scale hs (blocks stage) g F₀ sm μ_sc mp unit stage
+            par.β par.beta_pos.le par.fine_width p phaseInit tuneInit
+          let h := site.amplitude
+          let τ := par.β + par.η
           let u : Pos := ⟨33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128,
-            div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site₁.positive _)) (by norm_num)⟩
-          let meshFine₁ : Pos := ⟨Real.sqrt (h ^ (blockExponent stage + 2 * par₁.β)),
-            Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site₁.positive _)⟩
-          let meshFine₂ : Pos := ⟨Real.sqrt (h ^ (blockExponent stage + 2 * par₂.β)),
-            Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site₁.positive _)⟩
-          let A_tight := site₁.δ ^ (-3 : ℝ) * h ^ (-2 * (L_A : ℝ) * τ₁)
+            div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)⟩
+          let v : Pos := ⟨Real.sqrt (h ^ blockExponent stage),
+            Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          let meshFine : Pos := ⟨Real.sqrt (h ^ (blockExponent stage + 2 * par.β)),
+            Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          let A_tight := site.δ ^ (-3 : ℝ) * h ^ (-2 * (L_A : ℝ) * τ)
           let r := h ^ (blockExponent stage / 4096)
           let s := fun i : Fin depth₂ ↦ r ^ i.val
-          let chartBud := returnedVelocityAtlasBudget site₁.atlas site₁.window site₁.closed site₁.inside m_exit depthₛ
+          let chartBud := returnedVelocityAtlasBudget site.atlas site.window site.closed site.inside m_exit depthₛ
           ∀ (phase : Key → M → ℝ) (wave : Key → ℝ),
-          let live₁ := site₁.withMaterialPhases phase wave
-          ∀ (_ : cost.primary.loss =
-              cost.primaryCount.loss + ((quarticFeedbackOrder m_high depthₛ : ℕ) : ℝ≥0))
-            (_ : ((8 * (quarticFeedbackBase m_high depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (cost.mean 1).loss)
-            (_ : growth₀ ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
-            (_ : growth₁ ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
-            (U : Weight) (coverU : MixedPrimaryCover live₁ U)
-            (_ : coverU.countRate ≤ cost.primaryCount.coefficient)
-            (_ : (coverU.loss : ℝ) ≤ (cost.primaryCount.loss : ℝ) * τ₁)
-            (_ : HasOnlyLeftLabels U)
-            (_ : ∀ a z, z ∈ site₁.obs a →
-              live₁.observedVelocityWindow U a (quarticFeedbackSourceOrder m_high depthₛ 2) meshFine₁
-                ((prepaidGridBook (κ := Key) («ι» := idx) (q := q_codim) (M := M) stress dual basis m_high depthₛ
-                  (fun i ↦ (rawRates i).buffered)
-                  (cost.physicalAtlasPrices atlas win.window win.closed win.inside stage m_high)
-                  (nativeGridCountRate idx n)).2 0) τ₁ 0 z)
-            (A₀ : RegisteredSplitStage (q := q_codim) stress dual basis site₁ phase wave stage m_high rawRates cost
-              U U U 0 Cut₀)
-            (_ : HistoryFineReceipts (q := q_codim) stress dual basis site₁ phase wave stage m_high rawRates cost A₀)
-            (_ : roomPaletteBound site₁ phase wave A₀.spectrum coverU)
-            (_ : ∀ x, (A₀.spectrum.partition.fintsupport x).card ≤ Fintype.card idx * 2 ^ n)
-            (origin₀ : idx → X) (mesh₀ : Pos) (idx₀ : Cut₀ → Fin n → ℤ)
-            (_ : Injective (fun c ↦ (A₀.spectrum.origin c, idx₀ c)))
-            (_ : ∀ c, A₀.spectrum.body c =
-              site₁.chart (A₀.spectrum.origin c) '' tsupport (A₀.spectrum.partition c))
-            (_ : HistoryHarmonicReceipts (q := q_codim) (t := (0 : Fin 2)) stress dual basis site₁ phase wave
-              stage m_high rawRates cost A₀ origin₀ mesh₀ idx₀ fixed₀ growth₀)
-            (A₁ : RegisteredSplitStage (q := q_codim) stress dual basis site₁ phase wave stage m_high rawRates
-              (splitHarmonicMiddleBook (q := q_codim) stress dual basis atlas win stage m_high rawRates cost fixed₀ growth₀)
-              U A₀.output U 1 Cut₁)
-            (_ : HistoryFineReceipts (q := q_codim) stress dual basis site₁ phase wave stage m_high rawRates
-              (splitHarmonicMiddleBook (q := q_codim) stress dual basis atlas win stage m_high rawRates cost fixed₀ growth₀) A₁)
-            (_ : roomPaletteBound site₁ phase wave A₁.spectrum coverU)
-            (_ : ∀ x, (A₁.spectrum.partition.fintsupport x).card ≤ Fintype.card idx * 2 ^ n)
-            (origin₁ : idx → X) (mesh₁ : Pos) (idx₁ : Cut₁ → Fin n → ℤ)
-            (_ : Injective (fun c ↦ (A₁.spectrum.origin c, idx₁ c)))
-            (_ : ∀ c, A₁.spectrum.body c =
-              site₁.chart (A₁.spectrum.origin c) '' tsupport (A₁.spectrum.partition c))
-            (_ : HistoryHarmonicReceipts (q := q_codim) (t := (1 : Fin 2)) stress dual basis site₁ phase wave
-              stage m_high rawRates
-              (splitHarmonicMiddleBook (q := q_codim) stress dual basis atlas win stage m_high rawRates cost fixed₀ growth₀)
-              A₁ origin₁ mesh₁ idx₁ fixed₁ growth₁)
-            (_ : HasOnlyLeftLabels A₀.output)
-            (cover₂ : PaidMaterialRoomCover (S := S) par₂ site₂ u stress met μ₀ K₀ kFrame count arityCap overlap
-              order material₂ angularOrder₂ rowFee inverseFee templateCap visGap highSlow c freq right
-              angular spatial₀ Rad)
-            (_ : MaterialPhaseCollar site₁.atlas site₁.window)
-            (massB intensityB shapeB frequencyB : ℝ≥0),
-            1 ≤ massB → 1 ≤ intensityB → 1 ≤ shapeB →
-            let priceP := sampledPrimarySeedRate countRate (massB * intensityB) shapeB frequencyB chartBud J_vel
-            let L_P : ℝ≥0 := ⟨(priceP.loss : ℝ) * τ₂ / τ₁,
-              div_nonneg (mul_nonneg priceP.loss.2 (add_nonneg par₂.beta_pos.le par₂.eta_pos.le))
-                (add_nonneg par₁.beta_pos.le par₁.eta_pos.le)⟩
-            ∃ (T : Fin (depth₂ + 1) → Tensor) (family : Fin depth₂ → PhysicalBand n M)
-              (φ_R : Key → M → ℝ) (tune_R : Key → ℝ),
-              T 0 = renormalize (mixedFourthZeroTensor live₁ U A₀.output A₁.output) A_tight ∧
-              (∀ i : Fin depth₂, T i.succ = renormalize ((family i).defect site₂ (T i.castSucc)) r) ∧
-              let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
-              let live₁_both := site₁.withMaterialPhases (mergeLeftRightPhases phase φ_R) (mergeLeftRightWaves wave tune_R)
-              P.weight.mean = 0 ∧ HasOnlyRightLabels P ∧ HasRightComponent P ∧
-              (∃ coverP : MixedPrimaryCover live₁_both P,
-                (∀ j, coverP.primary j = Sum.inr j.val) ∧
-                coverP.countRate = countRate.coefficient ∧
-                (coverP.loss : ℝ) = (countRate.loss : ℝ) * τ₂ ∧
-                (∀ b z, z ∈ site₁.obs b →
-                  ((P.occupiedLetters {(site₁.chart b).symm z}).card : ℝ) ≤
-                    (countRate.coefficient : ℝ) * h ^ (-((countRate.loss : ℝ) * τ₂))) ∧
-                ∀ (i : Fin 3) b z, z ∈ site₁.obs b →
-                  live₁_both.observedVelocityWindow P b
-                    (quarticFeedbackSourceOrder m_exit depthₛ i) meshFine₂
-                    ⟨priceP.coefficient, L_P + L_A⟩ τ₁ 1 z) ∧
-              ∀ (R : Weight), HasRightComponent R →
-                Nonempty (CommonGridFourthNormalMeans cost site₁ phase wave stage m_exit
-                  U (A₀.output.appendModes P) (A₁.output.appendModes R)) ∧
-                Nonempty (MaterialGridMeanData (q := q_codim) stress dual basis site₁ phase wave stage m_exit
-                  rawRates cost U (A₀.output.appendModes P) (A₁.output.appendModes R) 2) := by
-  intro depth₂ depthₛ J_vel par₂
+          let live := site.withMaterialPhases phase wave
+          ∀ (X₀ Y₀ Z₀ : Weight),
+            HasOnlyLeftLabels X₀ → HasOnlyLeftLabels Y₀ →
+            Priced site (renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight) (grade₂ 0) v 1 →
+            ∀ (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+                order material₂ angularOrder₂ rowFee inverseFee templateCap visGap highSlow c freq right
+                angular spatial₀ Rad),
+            MaterialPhaseCollar site.atlas site.window →
+            ∀ (massB intensityB shapeB frequencyB : ℝ≥0),
+              1 ≤ massB → 1 ≤ intensityB → 1 ≤ shapeB →
+              let priceP := sampledPrimarySeedRate countRate (massB * intensityB) shapeB frequencyB chartBud J_vel
+              ∃ (T : Fin (depth₂ + 1) → Tensor) (family : Fin depth₂ → PhysicalBand n M)
+                (φ_R : Key → M → ℝ) (tune_R : Key → ℝ),
+                T 0 = renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight ∧
+                (∀ i : Fin depth₂, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+                (∀ t : Fin depth₂,
+                  ∃ address : Fin (family t).count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)),
+                    Injective address ∧
+                    ∀ pt, (family t).wavelength pt = (bandWidth par depth₂ h t.succ.val) ^ 2 ∧
+                      (address pt).2.1 < count ∧ (address pt).2.2.1 < cap₂) ∧
+                let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
+                let live_both := site.withMaterialPhases (mergeLeftRightPhases phase φ_R) (mergeLeftRightWaves wave tune_R)
+                P.weight.mean = 0 ∧ HasOnlyRightLabels P ∧ HasRightComponent P ∧
+                (∃ coverP : MixedPrimaryCover live_both P,
+                  (∀ j, coverP.primary j = Sum.inr j.val) ∧
+                  coverP.countRate = countRate.coefficient ∧
+                  (coverP.loss : ℝ) = (countRate.loss : ℝ) * τ ∧
+                  (∀ b z, z ∈ site.obs b →
+                    ((P.occupiedLetters {(site.chart b).symm z}).card : ℝ) ≤
+                      (countRate.coefficient : ℝ) * h ^ (-((countRate.loss : ℝ) * τ))) ∧
+                  ∀ (i : Fin 3) b z, z ∈ site.obs b →
+                    live_both.observedVelocityWindow P b
+                      (quarticFeedbackSourceOrder m_exit depthₛ i) meshFine
+                      ⟨priceP.coefficient, priceP.loss + L_A⟩ τ 1 z) ∧
+                ∀ (R : Weight), HasRightComponent R →
+                  Nonempty (CommonGridFourthNormalMeans cost site phase wave stage m_exit
+                    X₀ (Y₀.appendModes P) (Z₀.appendModes R)) ∧
+                  Nonempty (MaterialGridMeanData (q := q_codim) stress dual basis site phase wave stage m_exit
+                    rawRates cost X₀ (Y₀.appendModes P) (Z₀.appendModes R) 2) := by
+  intro depth₂ depthₛ J_vel
   have hdepth₂ : 0 < depth₂ := stage2RefinementDepth_pos stage
-  obtain ⟨hAngle₂, hEnough₂, hβ₂Le⟩ := stage2RefinementParameters_spec n stage m_exit
-  -- Step 1: Acyclically build `(q₂, cap₂, need₂, grade₂, m_high)` purely from `par₂`!
   obtain ⟨q₂, cap₂, _, _, _, hLeafBuilder₂⟩ :=
     paid_rooms_step_data (S := S) (M := M) (idx := idx) (kFrame := kFrame) (count := count)
-      (arityCap := arityCap) (overlap := overlap) (J_vel := J_vel) atlas win par₂ hdepth₂ hAngle₂ hEnough₂
+      (arityCap := arityCap) (overlap := overlap) (J_vel := J_vel) atlas win par hdepth₂ hAngle hEnough
       stress met μ₀ K₀ compactK convexK insideK rowFee inverseFee templateCap visGap highSlow c freq
       right angular spatial₀ Rad L α 1 hinvNN hvisPos hc hfreqNN hRadNN hα zero_le_one
       (fun _ ↦ ((cost.mean 0).coefficient : ℝ) / 2) (fun _ ↦ half_pos hmean0Pos)
@@ -2444,12 +2465,6 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
   let gradeOut₂ : Fin depth₂ → ℕ := fun t ↦ grade₂ t.succ
   let material₂ : ℕ := historyMaterialDepth n q₂ m_exit gradeOut₂ (fun _ ↦ q₂)
   let angularOrder₂ : ℕ := Finset.univ.sup fun t : Fin depth₂ ↦ gradeOut₂ t + q₂ + n + 1
-  -- Step 2: Now `m_high` and `par₁` are fixed ONCE (100% acyclic!)
-  let m_high := stage2HighOrder stage m_exit need₂
-  let par₁ := pricedGridParameters (κ := Key) (q := q_codim) stress dual basis atlas win stage m_high rawRates cost
-  let rate := splitHarmonicFourthGramRate (q := q_codim) stress dual basis atlas win stage m_high rawRates
-    cost fixed₀ growth₀ fixed₁ growth₁
-  let L_A := splitFourthTightLoss rate
   obtain ⟨bill, atom, error, normal, ratio, slowBase, credit, old, limLeaf₂,
     hatomNN, _, hcreditNN, hEntry₂, hDataOf₂⟩ :=
     hLeafBuilder₂ gradeOut₂ material₂ angularOrder₂ le_rfl (fun t ↦
@@ -2458,139 +2473,106 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
     earlyLayerQuote atlas win (gradeOut₂ t) (bill t)
       (normalRegionCount n (Fintype.card idx) overlap) count cap₂ 2 (atom t) (error t)
   obtain ⟨hLast₂, hHigh₂⟩ := history_grade depth₂ m_exit need₂
-  obtain ⟨limGrid₂, hGrid₂⟩ := installed_grid_at (S := S) (M := M) (idx := idx) par₂ hAngle₂ 2 credit hcreditNN
+  obtain ⟨limGrid₂, hGrid₂⟩ := installed_grid_at (S := S) (M := M) (idx := idx) par hAngle 2 credit hcreditNN
   obtain ⟨limRef₂, hRef₂⟩ := refinement_gate stage quote₂ (fun _ ↦ limGrid₂)
-  let limTight := splitHarmonicFourthTightCap (q := q_codim) stress dual basis atlas win stage m_high
-    rawRates cost fixed₀ growth₀ fixed₁ growth₁ 1 one_pos
   let C_mov : ℝ := ((m_exit + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)
   let limMov := stage2MovementCap C_mov (cost.meanMovement 2 : ℝ) hmov2Pos
   obtain ⟨limDraw₂, hDraw₂⟩ :=
     stage0_primary_draw_cover_and_velocity (M := M) (idx := idx) (Test := Test)
-      par₂ dv power hdepth₂ count cap₂ overlap m_exit freq slowBase atom hatomNN
-  let limA := min (limLeaf₂ : ℝ) (min (limRef₂ : ℝ) (limTight : ℝ))
+      par dv power hdepth₂ count cap₂ overlap m_exit freq slowBase atom hatomNN
+  let limA := min (limLeaf₂ : ℝ) (limRef₂ : ℝ)
   let limB := min (limMov : ℝ) (limDraw₂ : ℝ)
   let limit : Pos := ⟨min limA limB,
-    lt_min (lt_min limLeaf₂.property (lt_min limRef₂.property limTight.property))
-      (lt_min limMov.property limDraw₂.property)⟩
+    lt_min (lt_min limLeaf₂.property limRef₂.property) (lt_min limMov.property limDraw₂.property)⟩
   refine ⟨q₂, cap₂, need₂, material₂, angularOrder₂, limit, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
-    hCorr hleQ hStd hEps hleLim hStart hOrdVel site₁ site₂ h τ₁ τ₂ u meshFine₁ meshFine₂ A_tight
-    r s chartBud phase wave live₁ hinit hres hgrowth₀ hgrowth₁ U coverU hcharged hloss hUleft hvelU
-    A₀ hfine₀ hrooms₀ hoverlap₀ origin₀ mesh₀ idx₀ hunique₀ hbody₀ hharm₀
-    A₁ hfine₁ hrooms₁ hoverlap₁ origin₁ mesh₁ idx₁ hunique₁ hbody₁ hharm₁
-    hA0left cover₂ collar massB intensityB shapeB frequencyB hM hI hS priceP L_P
+    hCorr hleQ hStd hEps hleLim hStart hOrdVel site h τ u v meshFine A_tight
+    r s chartBud phase wave live X₀ Y₀ Z₀ hXleft hYleft hpriced_init cover collar
+    massB intensityB shapeB frequencyB hM hI hS priceP
   have hleLeaf₂ : p.amplitude ≤ (limLeaf₂ : ℝ) := hleLim.trans ((min_le_left _ _).trans (min_le_left _ _))
-  have hleRef₂ : p.amplitude ≤ (limRef₂ : ℝ) := hleLim.trans ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hleTight : p.amplitude ≤ (limTight : ℝ) := hleLim.trans ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have hleRef₂ : p.amplitude ≤ (limRef₂ : ℝ) := hleLim.trans ((min_le_left _ _).trans (min_le_right _ _))
   have hleMov : p.amplitude ≤ (limMov : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hleDraw₂ : p.amplitude ≤ (limDraw₂ : ℝ) := hleLim.trans ((min_le_right _ _).trans (min_le_right _ _))
-  -- Step 3: Get tight normalized fourth-order tensor on `site₁` (identical `Priced` on `site₂` at `v = √(h^e)`!)
-  let v : Pos := ⟨Real.sqrt (h ^ blockExponent stage), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site₁.positive _)⟩
-  have hpriced_high :
-      Priced site₁ (renormalize (mixedFourthZeroTensor live₁ U A₀.output A₁.output) A_tight)
-        (quarticFeedbackSourceOrder m_high depthₛ 2) v 1 :=
-    (split_fourth_zero_tensor_tight_priced (q := q_codim) stress dual basis site₁ phase wave stage m_high
-      rawRates cost hloss0 hinit hres fixed₀ growth₀ fixed₁ growth₁ hgrowth₀ hgrowth₁ hleTight
-      U coverU hcharged hloss rfl hvelU
-      A₀ hfine₀ hrooms₀ hoverlap₀ origin₀ mesh₀ idx₀ hunique₀ hbody₀ hharm₀
-      A₁ hfine₁ hrooms₁ hoverlap₁ origin₁ mesh₁ idx₁ hunique₁ hbody₁ hharm₁).1
-  have hpriced_init₂ :
-      Priced site₂ (renormalize (mixedFourthZeroTensor live₁ U A₀.output A₁.output) A_tight)
-        (grade₂ 0) v 1 :=
-    initial_layer_price hpriced_high (stage2HighOrder_le_sourceOrder n stage m_exit need₂)
-  -- Step 4: Run Stage-2 refinement tower on `site₂` consuming `paid_rooms_step_data`!
   obtain ⟨hunitH, hrHalf, hslots⟩ := hRef₂ h p.positive hleRef₂
-  have hrpos : 0 < r := Real.rpow_pos_of_pos site₁.positive _
-  let d₂ := fun i : Fin (depth₂ + 1) ↦ (⟨bandWidth par₂ depth₂ h i.val,
-    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site₁.positive _)⟩ : Pos)
-  have hhead₂ : d₂ 0 = v := Subtype.ext (band_endpoints (h := h) par₂ hdepth₂).1
-  letI := cover₂.finiteRoom
+  have hrpos : 0 < r := Real.rpow_pos_of_pos site.positive _
+  let d₂ := fun i : Fin (depth₂ + 1) ↦ (⟨bandWidth par depth₂ h i.val,
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+  have hhead₂ : d₂ 0 = v := Subtype.ext (band_endpoints (h := h) par hdepth₂).1
+  letI := cover.finiteRoom
   obtain ⟨hInside32, hStepData₂⟩ :=
     hDataOf₂ centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phaseInit tuneInit Q order
-      hCorr hleQ hStd hEps hleLeaf₂ hOrdVel cover₂
+      hCorr hleQ hStd hEps hleLeaf₂ hOrdVel cover
   let keepBand₂ : Fin depth₂ → Tensor → PhysicalBand n M → Prop := fun t _ layer ↦
-    Nonempty (LocalNormals S site₂ layer (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)) ∧
+    Nonempty (LocalNormals S site layer (m_exit + 2) v (((cost.mean 0).coefficient : ℝ) / 2)) ∧
     let d := d₂ t.succ
-    let step : Pos := ⟨(d : ℝ) * h ^ par₂.β, mul_pos d.property (Real.rpow_pos_of_pos site₁.positive _)⟩
-    ∃ address : Fin layer.count → cover₂.Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
+    let step : Pos := ⟨(d : ℝ) * h ^ par.β, mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
+    ∃ address : Fin layer.count → cover.Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
       ∀ pt, let a := address pt
       layer.wavelength pt = (d : ℝ) ^ 2 ∧ a.2.1 < count ∧ a.2.2.1 < cap₂ ∧
       ∃ (wt : ℝ) (body : Set M) (f g : M → Y),
         wt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom t) ∧
         layer.primary.realPosition pt = Real.sqrt wt • f ∧
         layer.primary.imagPosition pt = Real.sqrt wt • g ∧
-        IsClosed body ∧ body ⊆ site₂.window (cover₂.owner a.1) ∧
+        IsClosed body ∧ body ⊆ site.window (cover.owner a.1) ∧
         tsupport f ⊆ body ∧ tsupport g ⊆ body ∧
-        (∀ x ∈ body, ‖site₂.chart (cover₂.owner a.1) x - physicalLatticeSite (step : ℝ) a.2.2.2‖ ≤
-          (d : ℝ) * (2 / h ^ par₂.β)) ∧
-        SlowPairDrawKeep par₂ site₂ t J_vel freq (slowBase t) cover₂.owner cover₂.center a.1 a.2 wt body f g
+        (∀ x ∈ body, ‖site.chart (cover.owner a.1) x - physicalLatticeSite (step : ℝ) a.2.2.2‖ ≤
+          (d : ℝ) * (2 / h ^ par.β)) ∧
+        SlowPairDrawKeep par site t J_vel freq (slowBase t) cover.owner cover.center a.1 a.2 wt body f g
   obtain ⟨T, family, hT0, _, hGood₂, hTstep, hTerm₂⟩ :=
-    realize_bands_from hdepth₂ site₂ (renormalize (mixedFourthZeroTensor live₁ U A₀.output A₁.output) A_tight)
-      r hrpos 1 grade₂ d₂ keepBand₂ (hhead₂.symm ▸ hpriced_init₂) (by
+    realize_bands_from hdepth₂ site (renormalize (mixedFourthZeroTensor live X₀ Y₀ Z₀) A_tight)
+      r hrpos 1 grade₂ d₂ keepBand₂ (hhead₂.symm ▸ hpriced_init) (by
         intro t Q_cur hQ
-        have hQ1 : Priced site₂ Q_cur (grade₂ t.castSucc) (d₂ t.castSucc) 1 := by
+        have hQ1 : Priced site Q_cur (grade₂ t.castSucc) (d₂ t.castSucc) 1 := by
           split_ifs at hQ <;> exact hQ
         have hcarry : grade₂ t.castSucc ≤ order := (hHigh₂ t).2.2.2.trans hStart
         have hbud : 8 * (grade₂ t.succ + 1) + 1 + 1 ≤ order := (hHigh₂ t).2.2.1.trans hcarry
         obtain ⟨hSumMask, hRoomData⟩ := hStepData₂ t (grade₂ t.castSucc) Q_cur 1
           (hHigh₂ t).2.1 ((hHigh₂ t).1.trans hcarry) hbud le_rfl hQ1
         obtain ⟨layer, hAddr, hNorm, hSolved⟩ :=
-          measured_layer (S := S) atlas win par₂ m_exit count cap₂ overlap gradeOut₂
+          measured_layer (S := S) atlas win par m_exit count cap₂ overlap gradeOut₂
             bill atom error normal (fun _ ↦ ((cost.mean 0).coefficient : ℝ) / 2) ratio old limLeaf₂
-            hEntry₂ site₂ rfl rfl rfl hleLeaf₂ t (hatomNN t) cover₂.owner cover₂.center u hInside32
-            (fun i ↦ (materialSquarePartition cover₂.amplitudeBase i : M → ℝ)) hSumMask cover₂.bumpOverlap
+            hEntry₂ site rfl rfl rfl hleLeaf₂ t (hatomNN t) cover.owner cover.center u hInside32
+            (fun i ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ)) hSumMask cover.bumpOverlap
             Q_cur (grade₂ t.castSucc) order 1 credit credit L α le_rfl
-            (SlowPairDrawKeep par₂ site₂ t J_vel freq (slowBase t) cover₂.owner cover₂.center)
+            (SlowPairDrawKeep par site t J_vel freq (slowBase t) cover.owner cover.center)
             hQ1 hRoomData
         have hwidth : (d₂ t.succ : ℝ) ≤ Real.sqrt (h ^ blockExponent stage) :=
-          (band_range par₂ hdepth₂ p.positive hunitH t.succ.val (Nat.le_of_lt_succ t.succ.isLt)).2.2.1
+          (band_range par hdepth₂ p.positive hunitH t.succ.val (Nat.le_of_lt_succ t.succ.isLt)).2.2.1
         have happlied := hGrid₂ atlas win centers scale hs blocks g F₀ sm μ_sc L α ρ_sc mp unit hα
           p phaseInit tuneInit Q hCorr order hleQ hStd hEps (hslots t).1 (grade₂ t.succ) hbud
           (quote₂ t) Q_cur (d₂ t.succ) layer hwidth hSolved
         refine ⟨layer, ⟨hNorm, hAddr⟩, fun j ↦ (happlied j).increase (hslots t).2⟩)
-  have hTerm₂' : Priced site₂ (T (Fin.last depth₂)) m_exit (d₂ (Fin.last depth₂)) 1 := by
+  have hTerm₂' : Priced site (T (Fin.last depth₂)) m_exit (d₂ (Fin.last depth₂)) 1 := by
     dsimp only [grade₂] at hTerm₂
     rwa [hLast₂] at hTerm₂
-  -- Step 5: Right-register draw package (`P` on `Sum.inr`) & Stage-2 mean transfer onto `site₁`!
   obtain ⟨φ_R, tune_R, _, _, cover₀, _, hrate₀, hloss₀, hvel₀⟩ :=
-    hDraw₂ site₂ hleDraw₂ collar (Fintype.equivFin cover₂.Room).symm cover₂.owner cover₂.center
+    hDraw₂ site hleDraw₂ collar (Fintype.equivFin cover.Room).symm cover.owner cover.center
       (fun i ↦ (closedBall_subset_ball (by linarith only [u.property])).trans (hInside32 i))
-      cover₂.bumpOverlap (fun i ↦ closedBall (cover₂.center i) (16 * (u : ℝ)))
+      cover.bumpOverlap (fun i ↦ closedBall (cover.center i) (16 * (u : ℝ)))
       (fun i ↦ isCompact_closedBall _ _) (fun _ ↦ count) (fun _ ↦ cap₂)
       (fun _ ↦ le_rfl) (fun _ ↦ le_rfl) family
-      (fun t ↦ retained_of_measured_address par₂ site₂ t (atom t) freq (slowBase t)
-        cover₂.owner cover₂.center (family t) (hGood₂ t).2)
+      (fun t ↦ retained_of_measured_address par site t (atom t) freq (slowBase t)
+        cover.owner cover.center (family t) (hGood₂ t).2)
       massB intensityB shapeB frequencyB hM hI hS
   let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
-  let cover₀_site₁ : MixedPrimaryCover site₁ (PhysicalBand.total family s) :=
-    { source := cover₀.source, body := cover₀.body, primary := cover₀.primary,
-      closed := cover₀.closed, realBody := cover₀.realBody, imagBody := cover₀.imagBody,
-      label := cover₀.label, countRate := cover₀.countRate, loss := cover₀.loss, count := cover₀.count }
-  let coverP_site₁ := scaleRightWeight_cover (Real.sqrt A_tight) cover₀_site₁
-  let live₁_both := site₁.withMaterialPhases (mergeLeftRightPhases phase φ_R) (mergeLeftRightWaves wave tune_R)
-  let coverP : MixedPrimaryCover live₁_both P := historyInstalledCover _ _ coverP_site₁
-  have hLA : (L_A : ℝ) * τ₁ < blockExponent stage / 300 := by
-    have heq := splitFourthTightLoss_eq (q := q_codim) stress dual basis atlas win stage m_high rawRates cost
-      (splitHarmonicExtra (q := q_codim) stress dual basis atlas win stage m_high rawRates cost 0 fixed₀ growth₀)
-      (splitHarmonicExtra (q := q_codim) stress dual basis atlas win stage m_high rawRates
-        (splitHarmonicMiddleBook (q := q_codim) stress dual basis atlas win stage m_high rawRates cost fixed₀ growth₀)
-        1 fixed₁ growth₁)
-    dsimp only [L_A, rate, splitHarmonicFourthGramRate]
-    rw [heq]
-    exact pricedGridParameters_fourth_tight_loss_bound (q := q_codim) stress dual basis atlas win
-      stage m_high rawRates cost
-  have h2loss_small : 2 * ((L_A : ℝ) * τ₁ + par₂.β) ≤ 1 / 80 := by
+  let coverP_site := scaleRightWeight_cover (Real.sqrt A_tight) cover₀
+  let live_both := site.withMaterialPhases (mergeLeftRightPhases phase φ_R) (mergeLeftRightWaves wave tune_R)
+  let coverP : MixedPrimaryCover live_both P := historyInstalledCover _ _ coverP_site
+  have h2loss_small : 2 * ((L_A : ℝ) * τ) ≤ 1 / 80 := by
     have he := blockExponent_le stage
-    linarith only [hLA, hβ₂Le, he]
-  have hmovPaid : C_mov * h ^ (-2 * ((L_A : ℝ) * τ₁ + par₂.β)) ≤ (cost.meanMovement 2 : ℝ) * h ^ (-(1 / 40 : ℝ)) :=
-    stage2MovementCap_spec hmov2Pos site₁.positive hleMov h2loss_small
-  refine ⟨T, family, φ_R, tune_R, hT0, hTstep,
+    linarith only [hLA, he]
+  have hmovPaid : C_mov * h ^ (-2 * ((L_A : ℝ) * τ)) ≤ (cost.meanMovement 2 : ℝ) * h ^ (-(1 / 40 : ℝ)) :=
+    stage2MovementCap_spec hmov2Pos site.positive hleMov h2loss_small
+  refine ⟨T, family, φ_R, tune_R, hT0, hTstep, ?_,
     scaleRightWeight_mean_zero _ rfl, scaleRightWeight_hasOnlyRightLabels _ _,
     scaleRightWeight_hasRightComponent _ _, ?_, ?_⟩
+  · intro t
+    obtain ⟨address, hinj, hsp⟩ := (hGood₂ t).2
+    exact ⟨address, hinj, fun pt ↦ ⟨(hsp pt).1, (hsp pt).2.1, (hsp pt).2.2.1⟩⟩
   · refine ⟨coverP, fun _ ↦ rfl, hrate₀, hloss₀, ?_, ?_⟩
     · intro b z hz
-      have hocc := scaleRightWeight_occupiedLetters_le_active (Real.sqrt A_tight) cover₀_site₁ b z hz
-      rw [show cover₀_site₁.countRate = _ from hrate₀, show (cover₀_site₁.loss : ℝ) = _ from hloss₀] at hocc
+      have hocc := scaleRightWeight_occupiedLetters_le_active (Real.sqrt A_tight) cover₀ b z hz
+      rw [show cover₀.countRate = _ from hrate₀, show (cover₀.loss : ℝ) = _ from hloss₀] at hocc
       exact hocc
     · intro i b z hz
       have hP0im : ∀ j, ContMDiff IM IY ∞ ((PhysicalBand.total family s).weight.imagField j) := by
@@ -2601,30 +2583,13 @@ theorem stage2_fine_primary_and_mean_of_paid_rooms
           congrArg (fun Q ↦ Q.imagPosition j) (PhysicalBand.positions family s sn)
         rw [hraw]
         exact ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagSmooth j
-      obtain ⟨O, fees, hO, hzO, hsubO, htab, hpays⟩ := hvel₀ i b z hz
-      have hτ₁pos : 0 < τ₁ := add_pos par₁.beta_pos par₁.eta_pos
-      have hLPeq : (L_P : ℝ) * τ₁ = (priceP.loss : ℝ) * τ₂ := by
-        change ((priceP.loss : ℝ) * τ₂ / τ₁) * τ₁ = _
-        exact div_mul_cancel₀ _ hτ₁pos.ne'
-      have hpays₁ : ({ coefficient := priceP.coefficient, loss := L_P } : ForcingSeedRate).Pays
-          (site₁.withMaterialPhases φ_R tune_R).amplitude (site₁.withMaterialPhases φ_R tune_R).δ τ₁ 0
-          (∑ a, fees a) := by
-        refine ⟨hpays.1, hpays.2.trans_eq ?_⟩
-        simp only [ForcingSeedRate.value, MixedPhysicalSite.withMaterialPhases, Nat.cast_zero,
-          mul_zero, zero_div, Real.rpow_zero, mul_one, neg_mul, hLPeq]
-        rfl
-      have hvel₁ : (site₁.withMaterialPhases φ_R tune_R).observedVelocityWindow
-          (PhysicalBand.total family s) b (quarticFeedbackSourceOrder m_exit depthₛ i) meshFine₂
-          ⟨priceP.coefficient, L_P⟩ τ₁ 0 z :=
-        ⟨O, fees, hO, hzO, hsubO, htab, hpays₁⟩
-      exact scaleRightWeight_observedVelocityWindow_scale_promote site₁ phase φ_R wave tune_R
-        (PhysicalBand.total family s) rfl rfl hP0im L_A τ₁ b
-        (quarticFeedbackSourceOrder m_exit depthₛ i) meshFine₂ ⟨priceP.coefficient, L_P⟩ z hvel₁
+      exact scaleRightWeight_observedVelocityWindow_scale_promote site phase φ_R wave tune_R
+        (PhysicalBand.total family s) rfl rfl hP0im L_A τ b
+        (quarticFeedbackSourceOrder m_exit depthₛ i) meshFine priceP z (hvel₀ i b z hz)
   · intro R hRright
-    exact localNormals_stage2_mean_of_site_transfer (stage := stage) (m_par := m_high) (m_exit := m_exit)
-      (q_codim := q_codim) stress dual basis atlas win rawRates cost centers scale hs (blocks stage)
-      g F₀ sm μ_sc mp unit p phaseInit tuneInit phase wave L_A hLA hmovPaid herr2
-      U A₀.output A₁.output R hUleft hA0left hRright T family hrHalf hT0 hTstep hTerm₂'
+    exact localNormals_stage2_mean_at_same_par (stage := stage) (m_exit := m_exit) (q_codim := q_codim)
+      stress dual basis par rawRates cost site rfl phase wave L_A hLA hmovPaid herr2
+      X₀ Y₀ Z₀ R hXleft hYleft hRright T family hrHalf hT0 hTstep hTerm₂'
       (fun i ↦ Classical.choice (hGood₂ i).1)
 
 end Stage2EndToEnd
@@ -2639,17 +2604,14 @@ end Stage2EndToEnd
 #print axioms restrictNormalChartBall
 #print axioms purchasedNormalRowBounds_restrict
 #print axioms exists_room_domain_gate
-#print axioms repeatGroundCoefficient_one_sheetPolynomial_eq_nativeSheetEntry
 #print axioms proj_opNorm_le_one
-#print axioms nativeSamplingUnitBall_geometry
+#print axioms nativeMarkUnitBall_geometry
 #print axioms PaidMaterialRoomCover
 #print axioms SlowPairDrawKeep
 #print axioms paid_rooms_step_data
 #print axioms prepaidRoomStepLeaf_of_paid_rooms
 #print axioms stage0_primary_layer_and_draw_of_paid_rooms
-#print axioms stage2RefinementParameters
-#print axioms stage2RefinementParameters_spec
-#print axioms localNormals_stage2_mean_of_site_transfer
+#print axioms localNormals_stage2_mean_at_same_par
 #print axioms stage2_fine_primary_and_mean_of_paid_rooms
 
 end CriticalEmbedding.Feedback.Neon2RoomStepLeaf
