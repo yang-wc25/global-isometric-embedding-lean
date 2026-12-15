@@ -40,12 +40,12 @@ variable {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimens
 theorem placed_double_quiet (P:QuarticModeField n M) (F:M→Y)
     (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ F) (σ δ lambda₀:ℝ) (nz:σ≠0) (clock:lambda₀≠0)
     (ob:OpenPartialHomeomorph M X) (z a b:X) (k:ℕ)
-    (ω principal:X→ℂ) (unit:∀y,ω y≠0)
+    (carrierObs principal:X→ℂ) (unit:∀y,carrierObs y≠0)
     (off:∀ᶠ y in 𝓝 z, ob.symm y ∉ tsupport P.realField ∧ principal y=0) :
-    Nonempty (QuarticModeGerm P F ob a b z k σ δ lambda₀ 0 ω principal) := by
-  apply QuarticModeGerm.of_strain_defect P F smooth ob a b z k σ δ lambda₀ 0 ω principal nz clock unit
+    Nonempty (QuarticModeGerm P F ob a b z k σ δ lambda₀ 0 carrierObs principal) := by
+  apply QuarticModeGerm.of_strain_defect P F smooth ob a b z k σ δ lambda₀ 0 carrierObs principal nz clock unit
   have eq:(fun y ↦ quarticPacketComponent ob a b (linearStrain (I:=IM) σ F P.realField) y -
-      (ω y*principal y).re) =ᶠ[𝓝 z] fun _ ↦ (0:ℝ):=by
+      (carrierObs y*principal y).re) =ᶠ[𝓝 z] fun _ ↦ (0:ℝ):=by
     filter_upwards [off] with y h
     rw [h.2,mul_zero,Complex.zero_re,sub_zero]
     have curve:=quarticMetricPath_off_support F P.realField (ob.symm y) h.1
@@ -81,24 +81,24 @@ theorem placed_double_observer (tensor:S ≃ₗ[ℝ] SymmetricSquare X)
     let fee:=fun k:ℕ ↦ packetTransportPrice T k*((max 1 (δ/lambda₀))^k*cost)
     (∀(ob:OpenPartialHomeomorph M X) (z:X), ob∈maximalAtlas IM ∞ M →
       z∈ob.target → ob.symm z∈e.source → e (ob.symm z)∈Z →
-      ∀k:ℕ,k≤g → ∀u v:X, ∀ ω principal:X→ℂ, (∀y,ω y≠0) →
+      ∀k:ℕ,k≤g → ∀u v:X, ∀ carrierObs principal:X→ℂ, (∀y,carrierObs y≠0) →
         let back:=(e:M→X) ∘ (ob.symm:X→M)
         (∀l,1≤l→l≤k+1→‖iteratedFDeriv ℝ l back z‖≤T^l) →
         (∀ᶠ y in 𝓝 z, let p:=tensor.symm (symmetricSquareProduct X (fderiv ℝ back y u) (fderiv ℝ back y v))
-          ω y=carrier (back y) ∧ principal y=(rows.1 (back y) p:ℂ)+Complex.I*(rows.2 (back y) p:ℂ)) →
+          carrierObs y=carrier (back y) ∧ principal y=(rows.1 (back y) p:ℂ)+Complex.I*(rows.2 (back y) p:ℂ)) →
         Nonempty (QuarticModeGerm out site.reference ob u v z k site.σ δ lambda₀
-          (fee k*(‖u‖*‖v‖)) ω principal)) →
+          (fee k*(‖u‖*‖v‖)) carrierObs principal)) →
     ∀b z,z∈site.obs b → ∀k:ℕ,k≤g → ∀u v:X,
       let ob:=site.chart b
-      let ω:=materialIntegerPhase s (L.phase b) (L.wavelength b)
+      let carrierObs:=materialIntegerPhase s (L.phase b) (L.wavelength b)
       let principal:=observedIntegerPrincipal e ob e.target (integerReturnPrincipal tensor rows) u v
       let active:=tsupport out.realField ∪ e.symm '' cover.body a
       Nonempty (QuarticModeGerm out site.reference ob u v z k site.σ δ lambda₀
-        ((if ob.symm z ∈ active then fee k else 0)*(‖u‖*‖v‖)) ω principal) := by
+        ((if ob.symm z ∈ active then fee k else 0)*(‖u‖*‖v‖)) carrierObs principal) := by
   classical
-  intro L e s rows carrier cover owner body within₀ window supported T δ fee read b z hz k hk u v ob ω principal active
+  intro L e s rows carrier cover owner body within₀ window supported T δ fee read b z hz k hk u v ob carrierObs principal active
   have target:z∈ob.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz
-  have unit (y:X):ω y≠0 := norm_ne_zero_iff.mp
+  have unit (y:X):carrierObs y≠0 := norm_ne_zero_iff.mp
     ((materialIntegerPhase_unit s (L.phase b) (L.wavelength b) y).trans_ne one_ne_zero)
   by_cases live:ob.symm z∈active
   · rw [if_pos live]
@@ -111,7 +111,7 @@ theorem placed_double_observer (tensor:S ≃ₗ[ℝ] SymmetricSquare X)
       exact hx
     have ho:ob∈maximalAtlas IM ∞ M:=
       nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
-    refine read ob z ho target hc inside k hk u v ω principal unit ?_ ?_
+    refine read ob z ho target hc inside k hk u v carrierObs principal unit ?_ ?_
     · have tr:=site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside g
       exact fun l hl lk ↦ tr.2 site.center site.scale site.smallScale «D».source b z hz visible l hl (by omega)
     · filter_upwards [(ob.isOpen_inter_preimage_symm e.open_source).mem_nhds ⟨target,hc⟩] with y hy
@@ -126,7 +126,7 @@ theorem placed_double_observer (tensor:S ≃ₗ[ℝ] SymmetricSquare X)
       · simp only [principal,observedIntegerPrincipal,if_pos hy'] <;> rfl
   · rw [if_neg live,zero_mul]
     refine placed_double_quiet out site.reference site.smooth site.σ δ lambda₀
-      (mul_ne_zero site.scale.property.ne' site.slope_ne) clock ob z u v k ω principal unit ?_
+      (mul_ne_zero site.scale.property.ne' site.slope_ne) clock ob z u v k carrierObs principal unit ?_
     have closed:IsClosed active:=by
       have coverClosed:IsClosed (e.symm '' cover.body a):=by
         change IsClosed ((site.chart «D».source).symm '' cover.body a)
