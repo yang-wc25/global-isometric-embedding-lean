@@ -37,7 +37,8 @@ def secondary (A : Weight) : Weight :=
 
 /-- Look at the same recorded phase and the same clock in the other alphabet. -/
 def relayed (site : Site) : Site :=
-  {site with phase := fun o => site.phase o ∘ Sum.swap,
+  {site with
+    phase := fun o => site.phase o ∘ Sum.swap
     wavelength := fun o => site.wavelength o ∘ Sum.swap}
 
 theorem appended_joined (A B : Weight) (old : ∀ i j, A.label i (.inr j) = 0) :
@@ -61,7 +62,7 @@ theorem appended_joined (A B : Weight) (old : ∀ i j, A.label i (.inr j) = 0) :
 private theorem appended_single (site : Site) (V A : Weight)
     (old : ∀ i j, V.label i (.inr j) = 0)
     (o : L) (z u : X) (slot : Fin A.weight.count) :
-    let W := secondary A
+    let W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := secondary A
     let tab := WeightCarrierTable.integer W.weight W.label (site.phase o) (site.wavelength o)
     along site (V.appendModes W) o z u slot.val =
       realVelocityCoefficients tab (site.chart o) z u (some slot) := by
@@ -88,8 +89,8 @@ private theorem appended_single (site : Site) (V A : Weight)
   let rows := WeightCarrierTable.integer T.weight T.label (site.phase o) (site.wavelength o)
   change (∑ i : Fin T.weight.count, if T.label i = Finsupp.single (.inr slot.val) 1 then
     realVelocityCoefficients rows (site.chart o) z u (some i) else 0) = _
-  rw [Finset.sum_eq_single last]
-  · rw [if_pos named]
+  erw [Finset.sum_eq_single last]
+  · erw [if_pos named]
     simp only [rows,T,last,pick,tab,MixedPhysicalWeight.appendModes,WeightCarrierTable.integer,
       realVelocityCoefficients,weightFourierVelocity,weightPhaseSlot,weightRealSlot,weightImagSlot,
       Equiv.symm_apply_apply,Sum.elim_inr]
@@ -109,7 +110,7 @@ private theorem same_velocities {W : QuarticWeight n M} (A B : WeightCarrierTabl
 
 theorem relayed_table (A : Weight) (named : ∀ i, A.label i = Finsupp.single (.inl i.val) 1)
     (site : Site) (o : L) :
-    let W := secondary A
+    let W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := secondary A
     WeightCarrierTable.integer W.weight W.label (site.phase o) (site.wavelength o) =
       WeightCarrierTable.integer A.weight A.label ((relayed site).phase o) ((relayed site).wavelength o) := by
   intro W
@@ -126,28 +127,27 @@ theorem relayed_table (A : Weight) (named : ∀ i, A.label i = Finsupp.single (.
   rw [Finsupp.prod_embDomain] <;> rfl
 
 variable [Fintype L]
-variable (site : Site) (U V Z A C : Weight)
+theorem appended_read (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (U V Z A C : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
     (first : ∀ i j, U.label i (.inr j) = 0)
     (second : ∀ i j, V.label i (.inr j) = 0)
     (third : ∀ i j, Z.label i (.inr j) = 0)
     (named : ∀ i, A.label i = Finsupp.single (.inl i.val) 1)
     (uses : site.uses C (site.forcing U (secondary A) U 1))
     (slot : Fin A.weight.count)
-
-include first second third named uses in
-theorem appended_read (o : L) (z u v : X) :
-    let W := secondary A
+    (o : L) (z u v : X) :
+    let W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := secondary A
     foldedIntegerSource (site.forcing U (V.appendModes W) (Z.appendModes C) 2 o u v z)
-      (Finsupp.single (.inr slot.val) 2) =
+      (Finsupp.single (.inr slot.val : Key) (2:ℤ)) =
       foldedIntegerSource ((relayed site).forcing A A A 0 o u v z)
-        (Finsupp.single (.inl slot.val) 2) := by
+        (Finsupp.single (.inl slot.val : Key) (2:ℤ)) := by
   intro W
   have read := (doubled_reading site U (V.appendModes W) (Z.appendModes C) W C
     first (fun _ => rfl) (appended_joined V W second) (appended_joined Z C third)
     uses o z u v slot.val).1
   have base := primary_reading (relayed site) A o z u v named slot
   refine read.trans (Eq.trans ?_ base.symm)
-  rw [appended_single site V A second o z u slot,
+  erw [appended_single site V A second o z u slot,
     appended_single site V A second o z v slot,relayed_table A named site o] <;> rfl
 
 variable {S F : Type*} {q : ℕ}
@@ -158,7 +158,9 @@ local notation "Word" => MixedIntegerWord Key L S F n q
 /-- No choice of a new carrier, phase, clock, center, kernel atlas,
 domain or prices is made. The exponent of the letter keeps its sign. -/
 def relayedWord («D» : Word) (k : ℕ) (p : ℤ) : Word :=
-  {«D» with label := Finsupp.single (.inl k) p, phase := «D».phase ∘ Sum.swap,
+  {«D» with
+    label := Finsupp.single (.inl k) p
+    phase := «D».phase ∘ Sum.swap
     wavelength := «D».wavelength ∘ Sum.swap}
 
 theorem relayed_clock («D» : Word) {k : ℕ} {p : ℤ} (nz : p ≠ 0)
@@ -203,17 +205,24 @@ private theorem pair_ext (j : S ≃ₗ[ℝ] SymmetricSquare X)
   exact Prod.ext (funext fun y => sub_eq_zero.mp (zeroes y).1)
     (funext fun y => sub_eq_zero.mp (zeroes y).2)
 
-include first second third named uses in
-theorem appended_sources (j : S ≃ₗ[ℝ] SymmetricSquare X) (o : L)
+theorem appended_sources (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (U V Z A C : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
+    (first : ∀ i j, U.label i (.inr j) = 0)
+    (second : ∀ i j, V.label i (.inr j) = 0)
+    (third : ∀ i j, Z.label i (.inr j) = 0)
+    (named : ∀ i, A.label i = Finsupp.single (.inl i.val) 1)
+    (uses : site.uses C (site.forcing U (secondary A) U 1))
+    (slot : Fin A.weight.count)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (o : L)
     (e : OpenPartialHomeomorph M X) (mask : X → ℝ) :
-    let W := secondary A
+    let W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := secondary A
     let old := fun B : Weight => B.carriers (site.phase o) (site.wavelength o)
     let newK := A.carriers ((relayed site).phase o) ((relayed site).wavelength o)
     let fresh := quarticFoldedSourceRows j (old U) (old (V.appendModes W))
       (old (Z.appendModes C)) e (site.chart o)
     let primary := quarticFoldedSourceRows j newK newK newK e (site.chart o)
-    let r : FRow := Finsupp.single (.inr slot.val) 2
-    let l : FRow := Finsupp.single (.inl slot.val) 2
+    let r : FRow := Finsupp.single (.inr slot.val : Key) (2:ℤ)
+    let l : FRow := Finsupp.single (.inl slot.val : Key) (2:ℤ)
     fresh r 2 mask = primary l 0 mask ∧
     fresh (-r) 2 mask = primary (-l) 0 mask ∧
     fresh (-r) 2 mask = ((primary l 0 mask).1,-(primary l 0 mask).2) := by
@@ -237,10 +246,17 @@ theorem appended_sources (j : S ≃ₗ[ℝ] SymmetricSquare X) (o : L)
   exact ⟨pos,neg.trans (quarticFoldedSourceRows_neg j newK newK newK
     e (site.chart o) l 0 mask).symm,neg⟩
 
-include first second third named uses in
-theorem appended_word (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word) (mask : X → ℝ)
+theorem appended_word (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (U V Z A C : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
+    (first : ∀ i j, U.label i (.inr j) = 0)
+    (second : ∀ i j, V.label i (.inr j) = 0)
+    (third : ∀ i j, Z.label i (.inr j) = 0)
+    (named : ∀ i, A.label i = Finsupp.single (.inl i.val) 1)
+    (uses : site.uses C (site.forcing U (secondary A) U 1))
+    (slot : Fin A.weight.count)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word) (mask : X → ℝ)
     {p : ℤ} (sign : p = 2 ∨ p = -2) (label : «D».label = Finsupp.single (.inr slot.val) p) :
-    let W := secondary A
+    let W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := secondary A
     let «R» := relayedWord «D» slot.val p
     let actual := «D».withFoldedSource j site U (V.appendModes W) (Z.appendModes C) 2 mask
     let original := «R».withFoldedSource j (relayed site) A A A 0 mask
@@ -265,12 +281,19 @@ theorem appended_word (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word) (mask
 
 open scoped ComplexConjugate
 
-include first second third named uses in
-theorem appended_half (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word)
-    (label : «D».label = Finsupp.single (.inr slot.val) 2)
+theorem appended_half (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (U V Z A C : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
+    (first : ∀ i j, U.label i (.inr j) = 0)
+    (second : ∀ i j, V.label i (.inr j) = 0)
+    (third : ∀ i j, Z.label i (.inr j) = 0)
+    (named : ∀ i, A.label i = Finsupp.single (.inl i.val) 1)
+    (uses : site.uses C (site.forcing U (secondary A) U 1))
+    (slot : Fin A.weight.count)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word)
+    (label : «D».label = Finsupp.single (.inr slot.val : Key) (2:ℤ))
     (mask : X → ℝ) (inside : tsupport mask ⊆ (site.chart «D».source).target)
     (z : X) (s : S) :
-    let W := secondary A
+    let W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := secondary A
     let actual := «D».withFoldedSource j site U (V.appendModes W) (Z.appendModes C) 2 mask
     let tab := WeightCarrierTable.integer W.weight W.label (site.phase «D».source)
       (site.wavelength «D».source)
@@ -290,7 +313,7 @@ theorem appended_half (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word)
     have paid := primary_half_pulled j (relayed site) A named slot (relayedWord «D» slot.val 2)
       rfl mask inside z s
     dsimp only [read,B,tab]
-    rw [relayed_table A named site «D».source]
+    erw [relayed_table A named site «D».source]
     exact paid
   let k := fun R : Weight => R.carriers (site.phase «D».source) (site.wavelength «D».source)
   let ob := site.chart «D».source
