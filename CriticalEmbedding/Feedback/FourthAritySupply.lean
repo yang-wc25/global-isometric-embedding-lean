@@ -23,6 +23,11 @@ local notation "Mat₀" => Matrix I₀ I₀ ℂ
 local notation "Pol₀" => MvPolynomial I₀ ℂ
 local notation "Col₀" => Fin n → Pol₀
 local notation "N₀" => CriticalEmbedding.E k
+open MvPolynomial
+open GlobalEmbedding.Paper GlobalEmbedding.Offline CriticalEmbedding.NewBatch06
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+open CriticalEmbedding.SignedPencils.P04
 open Metric
 open scoped Classical
 set_option synthInstance.maxSize 4096
@@ -36,7 +41,7 @@ theorem measured_arity_supply
     {I : Type*} [Fintype I] {V : I → Type*}
     [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)]
     [∀ i, FiniteDimensional ℝ (V i)]
-    (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀))
     (Ω : Set Z) (K : I → Set Z) (opΩ : IsOpen Ω) (ck : ∀ i, IsCompact (K i)) (sub : ∀ i, K i ⊆ Ω)
     (hH : ∀ i l, ContDiffOn ℝ ∞ (fun z => H z i l) Ω)
@@ -108,7 +113,7 @@ theorem measured_arity_invoice
     {I : Type*} [Fintype I] {V : I → Type*}
     [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)]
     [∀ i, FiniteDimensional ℝ (V i)]
-    (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀))
     (Ω : Set Z) (K : I → Set Z) (opΩ : IsOpen Ω) (ck : ∀ i, IsCompact (K i)) (sub : ∀ i, K i ⊆ Ω)
     (hH : ∀ i l, ContDiffOn ℝ ∞ (fun z => H z i l) Ω)
@@ -206,7 +211,7 @@ theorem measured_arity_turn
     {I : Type*} [Fintype I] {V : I → Type*}
     [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)]
     [∀ i, FiniteDimensional ℝ (V i)]
-    (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀))
     (Ω : Set Z) (K : I → Set Z) (opΩ : IsOpen Ω) (ck : ∀ i, IsCompact (K i)) (sub : ∀ i, K i ⊆ Ω)
     (hH : ∀ i l, ContDiffOn ℝ ∞ (fun z => H z i l) Ω)
