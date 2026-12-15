@@ -3207,3 +3207,207 @@ theorem exists_driven_twoTier_entry_limit
 
 end CriticalEmbedding.Feedback.Neon2OccupiedNonzero
 end
+
+
+noncomputable section
+open Set Function Metric Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators ContDiff Topology NNReal Classical
+
+namespace CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+
+open CriticalEmbedding.Phase1
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.RegisteredGridSpectrum
+open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Feedback.PhysicalBand
+open CriticalEmbedding.Feedback.Neon2UnifiedBudget
+open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
+open CriticalEmbedding.Coefficients
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpatialGridPriceBook
+open CriticalEmbedding.SignedPencils.P04
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+local notation "Pos" => {s : ℝ // 0 < s}
+local notation "Key" => (ℕ ⊕ ℕ)
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+set_option maxHeartbeats 1650000
+set_option maxRecDepth 10000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
+variable {n q : ℕ} {idx M Cut : Type*} [Fintype idx] [DecidableEq idx] [Fintype Cut] [DecidableEq Cut]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [T2Space M] [CompactSpace M]
+local notation "X" => CriticalEmbedding.E n
+
+/-- A second quote on each actual representative at its original positive clock.
+The two signs are not priced by a second selection. -/
+def OccupiedHigher
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)}
+    {basis : Module.Basis (Fin n) ℝ X}
+    {site : MixedPhysicalSite Key idx n M} {phase : Key → M → ℝ} {wave : Key → ℝ}
+    {U V Z : MixedPhysicalWeight Key n M} {i : Fin 3}
+    {G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut}
+    {r m₀ : ℕ} {rawRates : Fin 3 → MixedInverseRates} {cost : NativeGridSeedCosts}
+    {origin : idx → X} {mesh : Pos} {cellIdx : Cut → Fin n → ℤ}
+    {freq K_slow C_err : ℝ≥0} {γ_err : ℝ}
+    (solves : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 →
+      CubicDrivenOwnerSolve (q:=q) j dual basis site phase wave G r m₀ rawRates cost
+        origin mesh cellIdx freq K_slow C_err γ_err b)
+    (H:ℕ) (v:Pos) (τ:ℝ) (rate : ℕ→ForcingSeedRate) : Prop :=
+  ∀ N ≤ H, ∀ b hb, let S₀ := (solves b hb).base;
+    ∃ speed:ℝ, 0≤speed ∧ SlowPair (N+2) S₀.u S₀.center S₀.ξ S₀.domain
+      (S₀.posMode.realField ∘ ((site.chart S₀.owner).symm:X→M))
+      (S₀.posMode.imagField ∘ ((site.chart S₀.owner).symm:X→M)) speed ∧
+      (rate N).Pays site.amplitude site.δ τ (i.val+1)
+        ((max 1 ((v:ℝ)/(S₀.u:ℝ)))^N*((harmonicVelocityFactor N freq:ℝ)*speed))
+
+/-- The low solve and the additional slow table have identical representatives.
+No room-wide use assumption or replacement pure template is needed. -/
+theorem history_cubic_higher_window
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : MixedPhysicalSite Key idx n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    {U V Z : MixedPhysicalWeight Key n M} {i : Fin 3}
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (A : RegisteredSplitStage (q := q) j dual basis site phase wave r m₀ rawRates cost U V Z i Cut)
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+    (harm : QuarticComponentData n idx G.count) (p : Fin G.count → QuarticModeField n M)
+    (same : A.spectrum = G)
+    (retained : ∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1 →
+      ∃ b : Fin G.count, mixedGridCell A.spectrum.labels a = mixedGridCell G.labels b ∧
+        mixedGridLabel A.spectrum.labels a = mixedGridLabel G.labels b ∧
+        A.modes a = p b ∧ A.data.wavelength a = harm.wavelength b)
+    (origin : idx → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (solves : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 →
+      CubicDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates cost
+        origin mesh cellIdx freq K_slow C_err γ_err b)
+    (hp : ∀ b (hb : (mixedGridLabel G.labels b).support.card ≤ 1), p b = (solves b hb).base.orientedMode)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (rooms : roomPaletteBound site phase wave A.spectrum cover)
+    (overlap : ∀ x,(A.spectrum.partition.fintsupport x).card ≤ Fintype.card idx * 2^n)
+    (unique : Injective (fun c => (A.spectrum.origin c,cellIdx c)))
+    (body : ∀ c, A.spectrum.body c = physicalGridSourceBody site.atlas site.center site.scale origin mesh
+      (A.spectrum.origin c) (cellIdx c))
+    (maskEq : ∀ c, (A.spectrum.partition c : M→ℝ) = physicalGridMask site.atlas site.center site.scale origin mesh
+      (A.spectrum.origin c) (cellIdx c))
+    (size : (mesh:ℝ) ≤ 1)
+    (H : ℕ) (promote : HistoryPromotableRows j dual basis site phase wave r m₀ rawRates cost A H)
+    (rate : ℕ → ForcingSeedRate)
+    (g : ℕ) (hg : g ≤ H) (uRate yRate zRate meanRate : ForcingSeedRate) (a₀ : idx)
+    (z : X) (hz : z ∈ site.obs a₀) :
+    let live := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let prices := cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀
+    let par := pricedGridParameters (κ:=Key) (q:=q) j dual basis site.atlas win r m₀ rawRates cost
+    let τ := par.β + par.η
+    let depth := nativeGridFeedbackDepth n r
+    let input := g+3+depth
+    let unit := prepaidGridReturn (κ:=Key) («ι»:=idx) (q:=q) (M:=M) j dual basis
+      (rawRates i).buffered g depth (prices.det i)
+    let v : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r+2*par.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let vel := fun (W : MixedPhysicalWeight Key n M) (c : ForcingSeedRate) (k : ℕ) =>
+      ∀ o x,x∈site.obs o → live.observedVelocityWindow W o input v c τ k x
+    cover.countRate ≤ prices.primaryCount.coefficient →
+    (cover.loss:ℝ) ≤ (prices.primaryCount.loss:ℝ)*τ →
+    (v:ℝ) ≤ mesh →
+    unit.1*((prices.det i:ℝ)*site.amplitude^physicalFeedbackGain r) ≤ 1 →
+    OccupiedHigher solves H v τ rate →
+    vel U uRate 0 → (1 ≤ i.val → vel V yRate 1) → (2 ≤ i.val → vel Z zRate 2) →
+    (∃ f : ℝ, meanRate.Pays site.amplitude site.δ τ (i.val+1) f ∧
+      ∀ l ≤ g, (v:ℝ)^l*‖iteratedFDeriv ℝ (l+1)
+        (A.output.weight.mean ∘ ((site.chart a₀).symm:X→M)) z‖ ≤ f) →
+    live.observedVelocityWindow A.output a₀ g v
+      (historyPromotedRate (q:=q) j dual basis site r m₀ rawRates cost g uRate yRate zRate i
+        meanRate (historyFineCellRate idx n prices.primaryCount) (rate g))
+      τ (i.val+1) z := by
+  intro live win prices par τ depth input unit v vel charge loss fits gate high pu pv pz mean
+  let point := (site.chart a₀).symm z
+  let cells := Finset.univ.filter (fun c : Cut =>
+    (tsupport (A.spectrum.partition c)).Nonempty ∧
+    site.chart (A.spectrum.origin c) point ∈ closedBall
+      (nativeGridCenter (origin (A.spectrum.origin c)) mesh (cellIdx c)) (materialGridRadius n mesh))
+  have cellPrice := history_fine_return_cells site phase wave A.spectrum cover rooms τ
+    prices.primaryCount charge loss origin mesh cellIdx unique point
+  refine history_promoted_window j dual basis site phase wave r m₀ rawRates cost A g uRate yRate zRate
+    promote hg gate origin mesh cellIdx body maskEq size fits cover rooms overlap charge loss
+    a₀ z hz (historyFineCellRate idx n prices.primaryCount) (rate g) cells meanRate cellPrice pu pv pz mean ?_
+  intro a ha
+  obtain ⟨b,hcell,hlab,hmode,_⟩:=retained a ha
+  have hb : (mixedGridLabel G.labels b).support.card ≤ 1 := hlab ▸ ha
+  let S₀ := (solves b hb).base
+  obtain ⟨speed,hspeed0,pair,settled⟩ := high g hg b hb
+  have hre_eq : A.output.weight.realField a = S₀.posMode.realField := by
+    change (A.modes a).realField = _
+    rw [hmode, hp b hb]
+    exact S₀.orientedMode_fields.1
+  have him_eq : A.output.weight.imagField a =
+      if mixedGridLabel G.labels b = Finsupp.single S₀.key S₀.k
+        then S₀.posMode.imagField else -S₀.posMode.imagField := by
+    change (A.modes a).imagField = _
+    rw [hmode, hp b hb]
+    exact S₀.orientedMode_fields.2.1
+  have hAlab : A.output.label a = mixedGridLabel G.labels b := hlab
+  have hvel := slowPair_to_historyModeVelocity_jets site phase wave S₀.owner (grade := g)
+    S₀.key S₀.k S₀.hk_pos (mixedGridLabel G.labels b) S₀.orient S₀.u S₀.hu1 S₀.center S₀.ξ S₀.hfreq
+    S₀.openDomain S₀.targetSub (by rw [S₀.hwave]; exact S₀.hpulse) S₀.affinePhase S₀.posMode
+    hspeed0 pair A.output.weight A.output.label a hAlab hre_eq him_eq
+  let E := site.chart S₀.owner
+  let B := E '' S₀.room
+  have src : S₀.room ⊆ E.source := by
+    intro y hy
+    obtain ⟨x,hx,rfl⟩ := S₀.roomInSample hy
+    exact E.map_target (S₀.targetSub (S₀.sampleSub hx))
+  have narrow : B ⊆ S₀.sample := by
+    rintro _ ⟨y,hy,rfl⟩
+    obtain ⟨x,hx,rfl⟩ := S₀.roomInSample hy
+    rwa [E.right_inv (S₀.targetSub (S₀.sampleSub hx))]
+  have exactBody : E.symm '' B = S₀.room := by
+    unfold B
+    rw [Set.image_image]
+    calc
+      _ = id '' S₀.room := Set.image_congr (fun y hy => E.left_inv (src hy))
+      _ = S₀.room := Set.image_id _
+  have both : tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ E.symm '' B := by
+    rw [exactBody,hmode,hp b hb]
+    exact S₀.orientedMode_fields.2.2.2
+  refine ⟨S₀.owner,S₀.domain,S₀.sample,B,_,
+    ⟨⟨S₀.openDomain,narrow,S₀.sampleSub,S₀.targetSub,
+        (Set.image_mono (narrow.trans S₀.sampleSub)).trans S₀.domainInWindow⟩,both⟩,
+    ⟨hvel.1.change_width (k:=g) (v:=v) (by omega) Subset.rfl S₀.sampleSub,
+     hvel.2.change_width (k:=g) (v:=v) (by omega) Subset.rfl S₀.sampleSub⟩,?_,settled⟩
+  intro seen
+  have inRoom : point ∈ S₀.room := by rw [← exactBody]; exact seen
+  have hsel : mixedGridLabel A.spectrum.labels a ∈
+      A.spectrum.labels (mixedGridCell A.spectrum.labels a) := (mixedGridIndex A.spectrum.labels a).2.property
+  unfold RegisteredGridSpectrum.labels at hsel
+  obtain ⟨_,_,_,w,hw,_⟩ := selectedReturnWordSet_spec hsel
+  rw [body] at hw
+  obtain ⟨pt,hpt,_⟩ := hw
+  have active : (tsupport (A.spectrum.partition (mixedGridCell A.spectrum.labels a))).Nonempty := by
+    rw [maskEq]; exact ⟨pt,hpt⟩
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,active,?_⟩
+  have originEq := congrArg
+    (fun H : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut => H.origin) same
+  rw [originEq,hcell]
+  exact S₀.roomInBall point inRoom
+
+#print axioms history_cubic_higher_window
+
+end CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+end
