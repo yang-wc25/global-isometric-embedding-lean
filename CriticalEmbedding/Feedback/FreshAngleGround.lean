@@ -3,7 +3,7 @@ import CriticalEmbedding.Feedback.FreshAngleOrigin
 
 noncomputable section
 open Set Function Filter Manifold MeasureTheory Metric GlobalEmbedding.Offline GlobalEmbedding.Paper
-open scoped Classical ContDiff Topology BigOperators NNReal Matrix ComplexOrder MatrixOrder InnerProductSpace
+open scoped Classical ContDiff Topology BigOperators ENNReal NNReal Matrix ComplexOrder MatrixOrder InnerProductSpace
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.GaussianPrimary
 open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Convergence
@@ -27,7 +27,7 @@ variable {F : M → CriticalEmbedding.E (criticalDim n)}
   {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   {κ ν τ : Type*} [Fintype κ] [DecidableEq κ] [Fintype ν] [DecidableEq ν] [Fintype τ]
 local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "AmbientY" => CriticalEmbedding.E (criticalDim n)
 local notation "ColX" => Fin n → MvPolynomial (Fin n) ℂ
 local notation "e₀" => EuclideanSpace.basisFun (Fin n) ℝ
 local notation "std" => EuclideanSpace.equiv (Fin n) ℝ
@@ -114,7 +114,7 @@ theorem fresh_origin_density (law:Measure Θ) (density:ℝ≥0)
 /-- Symmetry holds before any averaging or choice of a representative
 in a chart. Both rows use exactly the same electrode and phase. -/
 theorem fresh_flight_symmetric (law:Measure Θ) (ambient:Module.Basis τ ℝ S)
-    (j:S≃ₗ[ℝ]SymmetricSquare X) (scale:ℝ) (B:X→Y) (frame:X→CriticalEmbedding.E h→L[ℝ]Y)
+    (j:S≃ₗ[ℝ]SymmetricSquare X) (scale:ℝ) (B:X→AmbientY) (frame:X→CriticalEmbedding.E h→L[ℝ]AmbientY)
     (strength:X→CriticalEmbedding.E h→L[ℝ]CriticalEmbedding.E h)
     (w:Pos₀) (H:X × V→Matrix (Fin n) (Fin n) ℂ) (ξ:X × V→StrongDual ℝ X)
     (fs:List (X × V→ColX)) (s:ℕ) (i l:Fin n)
