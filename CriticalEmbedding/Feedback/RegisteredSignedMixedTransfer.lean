@@ -38,11 +38,11 @@ theorem registered_mixed_reindex
       let w := (∑ i : Fin 4, Finsupp.single (l i) (((s i).val:ℤ)-1))
       (∀ a : ↥m.support, w (liftKey a) = m a.val) ∧
       (∀ k ∈ w.support, ∃ a : ↥m.support, liftKey a = k) ∧
-      ∀ (ξ : Old → StrongDual ℝ X) (λ₀ : Old → ℝ),
+      ∀ (ξ : Old → StrongDual ℝ X) (givenWave : Old → ℝ),
         (∀ a : ↥m.support, ξ a.val = carrier e (liftKey a)) →
-        (∀ a : ↥m.support, λ₀ a.val = wave (liftKey a)) →
+        (∀ a : ↥m.support, givenWave a.val = wave (liftKey a)) →
         mixed < |(pencil e
-          (∑ a ∈ m.support, ((m a:ℝ)*(fast e/λ₀ a)) • ξ a)).det| := by
+          (∑ a ∈ m.support, ((m a:ℝ)*(fast e/givenWave a)) • ξ a)).det| := by
   classical
   have inj : Injective liftKey := by
     intro a b h
@@ -87,10 +87,10 @@ theorem registered_mixed_reindex
   intro e raw
   have eq : raw = w := equal
   refine ⟨fun a => by rw [eq]; exact head a,fun k hk => outside k (by rwa [← eq]),?_⟩
-  intro ξ λ₀ actual width
+  intro ξ givenWave actual width
   have matchSum :
       (∑ k ∈ w.support, ((w k:ℝ)*(fast e/wave k)) • carrier e k) =
-        ∑ a ∈ m.support, ((m a:ℝ)*(fast e/λ₀ a)) • ξ a := by
+        ∑ a ∈ m.support, ((m a:ℝ)*(fast e/givenWave a)) • ξ a := by
     change (∑ k ∈ Finset.univ.image liftKey, ((w k:ℝ)*(fast e/wave k)) • carrier e k) = _
     rw [Finset.sum_image inj.injOn]
     simp only [head,← actual,← width]
@@ -141,11 +141,11 @@ theorem registered_mixed_selected {Cut Cut₀ Node I : Type*}
         let w := (∑ i : Fin 4, Finsupp.single (l i) (((s i).val:ℤ)-1))
         (∀ a : ↥m.support, w (raw (slot a)) = m a.val) ∧
         (∀ k ∈ w.support, ∃ a : ↥m.support, raw (slot a) = k) ∧
-        ∀ (ξ : Old → StrongDual ℝ X) (λ₀ : Old → ℝ),
+        ∀ (ξ : Old → StrongDual ℝ X) (givenWave : Old → ℝ),
           (∀ a : ↥m.support, ξ a.val = carrier e (raw (slot a))) →
-          (∀ a : ↥m.support, λ₀ a.val = wave (raw (slot a))) →
+          (∀ a : ↥m.support, givenWave a.val = wave (raw (slot a))) →
           mixed < |(pencil e
-            (∑ a ∈ m.support, ((m a:ℝ)*(fast e/λ₀ a)) • ξ a)).det| := by
+            (∑ a ∈ m.support, ((m a:ℝ)*(fast e/givenWave a)) • ξ a)).det| := by
   classical
   intro Key raw region zone together pencil carrier fast wave mixed joint
   obtain ⟨_,_,mass,z,hz,u,v,active⟩ := selectedReturnWordSet_spec selected
