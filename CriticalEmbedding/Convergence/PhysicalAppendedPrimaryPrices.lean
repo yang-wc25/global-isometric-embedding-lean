@@ -210,7 +210,7 @@ private theorem appended_register_price (site : Site) (N m : ℕ)
   have paid (b : L) (z : X) (hz : z ∈ site.obs b) (C : ℝ) (cn : 0 ≤ C) :
       ∑ a, charge C b z a ≤ A*C*h^(-loss) := by
     have total : (∑ a, charge C b z a) = (∑ a ∈ occ b z, coef a)*C := by
-      simp only [charge,mul_ite,mul_zero,Finset.sum_mul,occ,activeIntegerPacketModes,Finset.sum_filter,
+      simp only [charge,mul_ite,mul_zero,ite_mul,zero_mul,Finset.sum_mul,occ,activeIntegerPacketModes,Finset.sum_filter,
         Finset.mem_filter,Finset.mem_univ,true_and]
     rw [total]
     exact (mul_le_mul_of_nonneg_right (localCharge b z hz) cn).trans_eq (by dsimp only [h]; ring)
@@ -249,7 +249,7 @@ private theorem appended_register_price (site : Site) (N m : ℕ)
     rw [positions a]
     by_cases az : coef a = 0
     · simp only [az,charge,zero_smul,zero_mul,appended_zero_strain site.reference site.smooth site.σ]
-      simpa [quarticPacketComponent,chartBilinCoefficient] using appended_zero_jet z k site.δ
+      simpa [quarticPacketComponent,chartBilinCoefficient,materialTensorComponent] using appended_zero_jet z k site.δ
     obtain ⟨p⟩ := appended_projection_jet (B a) m E₀ (live a az).2 b z hz k hk u v
     let f := fun y ↦ quarticPacketComponent (site.chart b) u v
       (linearStrain (I:=IM) site.σ site.reference ((B a).onManifold (B a).nativeReal)) y
@@ -425,7 +425,7 @@ private theorem selected_appended_primary_prices_scaled (share : ℝ) (saving : 
   have c0 (a) : 0 ≤ coef a := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hp : 0 < h := site.positive
   have dp : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
-  have clock : entered.δ = d^2 := (Real.sq_sqrt (Real.rpow_nonneg hp _)).symm
+  have clock : entered.δ = d^2 := (Real.sq_sqrt (Real.rpow_nonneg hp.le _)).symm
   have tick : (⟨entered.δ,Real.rpow_pos_of_pos entered.positive _⟩ : Pos) = ell :=
     Subtype.ext clock
   have jacobian : jac = h^((n:ℝ)*κ) := by
