@@ -124,6 +124,7 @@ omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
     fourierCellPrimaryPalette L (scaleMixedWeight P₀ c) (scalePrimaryCover L cover c) o sec =
       fourierCellPrimaryPalette L P₀ cover o sec := rfl
 
+omit [CompactSpace M] in
 /-- Any weight whose spectrum palette on every cell contains only left-register (`Sum.inl`) keys
 has strictly left-register labels (`Neon2TwoScale.HasOnlyLeftLabels`). -/
 theorem hasOnlyLeftLabels_of_left_palette
@@ -572,7 +573,8 @@ theorem twoTier_fourth_zero_tensor_tight_unit_priced
       (chartTensorField (site.chart a) (-(PhysicalBand.renormalize T A_tight).val)) 1
     have hneg : chartTensorField (site.chart a) (-(PhysicalBand.renormalize T A_tight).val) =
         -chartTensorField (site.chart a) (PhysicalBand.renormalize T A_tight).val := by
-      rw [← neg_one_smul ℝ (PhysicalBand.renormalize T A_tight).val, chartTensorField_smul, neg_one_smul]
+      rw [← neg_one_smul ℝ (PhysicalBand.renormalize T A_tight).val, chartTensorField_smul]
+      exact neg_one_smul ℝ _
     rw [hneg]
     exact hjet
   -- Coarse width bound: `h^(-order₂ * β) * (coeff * h^(2 * τ)) ≤ coeff * h^τ ≤ 1`
@@ -621,7 +623,7 @@ private theorem stage0_velocity_of_book_match
     (hparEq : pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas winₛ r m₀ rawRates K_actual = samp)
     (hsrc0Eq : (bookₛ K_actual).1 0 = (bookₛ K_unpad).1 0)
     (hpcEq : K_actual.primaryCount = K_unpad.primaryCount)
-    (hchEq : K_actual.chart 0 = K_unpad.chart 0)
+    (hchP : (pricesₛ K_actual).chart 0 = (pricesₛ K_unpad).chart 0)
     (hzeroA : (K_actual.mean 0).loss = 0)
     (hinitA : K_actual.primary.loss = K_actual.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0))
     (hresA : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (K_actual.mean 1).loss)
@@ -662,9 +664,6 @@ private theorem stage0_velocity_of_book_match
   have hpcP : (pricesₛ K_actual).primaryCount = (pricesₛ K_unpad).primaryCount := by
     change K_actual.primaryCount = K_unpad.primaryCount
     exact hpcEq
-  have hchP : (pricesₛ K_actual).chart 0 = (pricesₛ K_unpad).chart 0 := by
-    change K_actual.chart 0 = K_unpad.chart 0
-    exact hchEq
   have hread₀ := history_fine_return_read (q := q) (t := (0 : Fin 2)) j β basis site phase wave
     r m₀ rawRates K_actual A₀ hfine₀ cover hrooms₀ hov₀
     (by change cover.countRate ≤ K_actual.primaryCount.coefficient; rw [hpcEq]; exact hmany)
@@ -929,6 +928,7 @@ theorem twoTier_tightScale_bounds
     rw [hδEq, ← Real.rpow_mul hh.le, ← Real.rpow_add hh]
     have h1pow : site.amplitude * site.amplitude ^ ((blockExponent r + 2 * samp.β) * -3 + -2 * (L_A : ℝ) * τ) =
         site.amplitude ^ (1 + ((blockExponent r + 2 * samp.β) * -3 + -2 * (L_A : ℝ) * τ)) := by
+      symm
       rw [Real.rpow_add hh, Real.rpow_one]
     rw [h1pow]
     apply Real.rpow_le_rpow_of_exponent_ge hh h1
@@ -1058,12 +1058,12 @@ def twoTier_stage2_meanData_of_aux
        (twoTierSampling (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P).η)) ≤ 3)
     (hE0cap : (rawCost₀.meanError 0 : ℝ) * site.amplitude ^ (1 / 2 : ℝ) ≤ 3)
     (mean₀ : MaterialGridMeanData (q := q) j β basis
-      { site with demand := smulSymTensor
+      ({ site with demand := (smulSymTensor
           (site.δ ^ (-3 : ℝ) * site.amplitude ^ (-2 *
             (twoTierTightLoss (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ : ℝ) *
             ((twoTierSampling (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P).β +
              (twoTierSampling (q := q) j β basis site.atlas winₛ r m₀ rawRates cost₁ extra₀ extra₁ C_P).η)))⁻¹
-          (mixedFourthZeroTensor (live) U Y Z) }
+          (mixedFourthZeroTensor (live) U Y Z)) })
       phase wave r m₀ rawRates rawCost₀ P₀ V₀ Z₀ 0)
     (hval₀ : ∀ a z, z ∈ (live).obs a →
       site.amplitude * mean₀.value a z ≤ (C_M : ℝ) * (site.amplitude ^ (1 - (0 : ℝ)) * site.δ ^ (-3 / 2 : ℝ))) :
@@ -1241,22 +1241,19 @@ private theorem quarticWeightPrices_of_registeredSplitStage
   exact ⟨(hprice a z hz).some.lower_order hm⟩
 
 set_option linter.constructorNameAsVariable false in
-/-- Helper constructing the stage-2 mixed-blank geometry on `twoScaleStage2Spectrum` from the
-pointwise `MaterialGridCarrierSource` oracle (stripped of `pricedGridParameters` for fast elaboration). -/
-private lemma twoScaleStage2_blanks_of_carrier
+/-- Opaque-spectrum helper constructing stage-2 mixed-blank geometry from the pointwise
+`MaterialGridCarrierSource` oracle without unfolding `twoScaleStage2Spectrum`. -/
+private lemma stage2_blanks_of_carrier_opaque
+    {Cut : Type*} [Fintype Cut]
     (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (r : ℕ) (rawRates : Fin 3 → MixedInverseRates) (kernels : Fin 3 → MaterialGridKernelCosts)
     (stable2 : MaterialGridKernelCosts.rates basis (rawRates 2) = rawRates 2)
     (cost : NativeGridSeedCosts) (par : PhysicalFeedbackParameters n r) (N : ℕ)
-    (origin : «ι» → X) (mesh : Pos) (box : Finset (Fin n → ℤ))
-    (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
-      gridCardinalStencil (nativeChart (site.chart a) (origin a) mesh x) ⊆ box)
-    (U Y P Z R : Weight)
-    (coverU : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
-    (coverP : MixedPrimaryCover (site.withMaterialPhases phase wave) P)
-    (husesY : (site.withMaterialPhases phase wave).uses Y ((site.withMaterialPhases phase wave).forcing U U U 0))
-    (husesZ : (site.withMaterialPhases phase wave).uses Z ((site.withMaterialPhases phase wave).forcing U Y U 1))
-    (husesR : (site.withMaterialPhases phase wave).uses R ((site.withMaterialPhases phase wave).forcing U P U 1))
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    {U V Z : Weight}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z 2 Cut)
+    (hcells : ∀ c, G.body c = physicalGridSourceBody site.atlas site.center site.scale origin mesh (G.origin c) (idx c))
+    (hmasks : ∀ c, (G.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin mesh (G.origin c) (idx c))
     (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (hcollar : 2 * materialGridRadius n mesh ≤ site.atlas.radius)
     (hdetRadius : ∀ Δ : ℝ,
@@ -1266,26 +1263,18 @@ private lemma twoScaleStage2_blanks_of_carrier
           (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
     {fee : ℝ} (hfee : 1 ≤ fee) (hdetCharge : 2 * fee ≤ (cost.det 2 : ℝ))
     {high : ℕ} (hOrder : N ≤ high)
-    (hcarrier : ∀ (o : «ι») (idx : Fin n → ℤ),
-      let z := nativeGridCenter (origin o) mesh idx
-      let mask := physicalGridSourceBody site.atlas site.center site.scale origin mesh o idx
-      let sec := nativeGridPaletteWindow (site.withMaterialPhases phase wave) origin mesh o idx
-      let pal := fourierCellPrimaryPalette (site.withMaterialPhases phase wave) U coverU o sec ∪
-        fourierCellPrimaryPalette (site.withMaterialPhases phase wave) P coverP o sec
-      closedBall z (materialGridRadius n mesh) ⊆ site.obs o →
-      ∀ l ∈ selectedReturnWordSet pal 4 mask
-        ((site.withMaterialPhases phase wave).forcing U (appendMixedWeight Y P) (appendMixedWeight Z R) 2 o),
-      2 ≤ l.support.card →
+    (hcarrier : ∀ c : Cut,
+      let z := nativeGridCenter (origin (G.origin c)) mesh (idx c)
+      closedBall z (materialGridRadius n mesh) ⊆ site.obs (G.origin c) →
+      ∀ l ∈ G.labels c, 2 ≤ l.support.card →
       Nonempty (MaterialGridCarrierSource (q := q) (site.withMaterialPhases phase wave)
-        j β basis (rawRates 2) (kernels 2) high o l z
+        j β basis (rawRates 2) (kernels 2) high (G.origin c) l z
         (materialGridRadius n mesh) (blockExponent r + 2 * par.β)
         (materialCenterReserve site.amplitude par.detLoss fee))) :
     let live := site.withMaterialPhases phase wave
-    let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
-    let G := twoScaleStage2Spectrum live origin mesh box enough U Y P Z R coverU coverP husesY husesZ husesR
     let keep := fun a : Fin G.count => 2 ≤ (mixedGridLabel G.labels a).support.card
     (∀ a, (mixedGridLabel G.labels a).support.card ≤ 1) ∨
-    ∃ geometry : Cuts → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+    ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
       let W := mixedGridWord live G.labels G.origin geometry a
       let maskAt := fun y : X => G.partition (mixedGridCell G.labels a)
         ((live.chart (G.origin (mixedGridCell G.labels a))).symm y)
@@ -1297,11 +1286,9 @@ private lemma twoScaleStage2_blanks_of_carrier
       W.exponent = blockExponent r + 2 * par.β ∧
       site.amplitude ^ par.detLoss ≤ (cost.buffered.det 2 : ℝ) * W.determinant ∧
       W.samples = G.body (mixedGridCell G.labels a) := by
-  intro live Cuts G keep
-  have hspec := twoScaleStage2Spectrum_spec live origin mesh box enough U Y P Z R coverU coverP husesY husesZ husesR
+  intro live keep
   have hwords := history_fine_words (q := q) G j β basis
-    rawRates kernels cost par origin mesh (fun c => c.val.2)
-    (fun c => (hspec.2.2 c).2.1) (fun c => (hspec.2.2 c).2.2.1)
+    rawRates kernels cost par origin mesh idx hcells hmasks
     hcarry hcollar hdetRadius hOrder
   have hres := materialCenterReserve_spec site.positive site.small
     (show 0 ≤ par.detLoss from add_nonneg par.eta_pos.le
@@ -1314,8 +1301,7 @@ private lemma twoScaleStage2_blanks_of_carrier
     have hsel : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
       (mixedGridIndex G.labels a).2.property
     refine ⟨materialCenterReserve site.amplitude par.detLoss fee, hres.2.1, hfloor, ?_⟩
-    exact hcarrier (G.origin (mixedGridCell G.labels a)) (mixedGridCell G.labels a).val.2
-      hseen (mixedGridLabel G.labels a) hsel ha)
+    exact hcarrier (mixedGridCell G.labels a) hseen (mixedGridLabel G.labels a) hsel ha)
   rcases hraw with hpure | ⟨shape, hshape⟩
   · exact Or.inl hpure
   · refine Or.inr ⟨shape, fun a ha => ?_⟩
@@ -1709,9 +1695,11 @@ theorem physicalQuarticPacketSolve_of_twoTier_unified_closure
       coverU coverP husesY husesZ hRuses CU CP LU LP hroomU hroomP₀ hCU hLU hCsum hLU' hLP'
   have hparK2f : pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas
       ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates K₂f = samp := hparEq.2.2.2.2
-  have hblanks₂ := twoScaleStage2_blanks_of_carrier (q := q) j β basis site phase wave r rawRates
-    kernels hstable2 K₂f samp order₂ origin coarse box enough U A₀.output P A₁.output A_R.output
-    coverU coverP husesY husesZ hRuses hK2carry hcollar hdetAll hfee hdet2 le_rfl hcarrierU4
+  have hblanks₂ := stage2_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
+    kernels hstable2 K₂f samp order₂ origin coarse (fun c : Cuts => c.val.2) G₂
+    (fun c => (hG₂spec.2.2 c).2.1) (fun c => (hG₂spec.2.2 c).2.2.1)
+    hK2carry hcollar hdetAll hfee hdet2 le_rfl (fun c hseen l hl ha =>
+      hcarrierU4 c.val.1 c.val.2 hseen l ((hG₂spec.2.2 c).2.2.2 ▸ hl) ha)
   have hvelU₂_K2f : ∀ a z, z ∈ site.obs a →
       live.observedVelocityWindow U a order₂ meshFine ((bookOf K₂f).2 0) τ 0 z := by
     rw [hdom.2.1]; exact hvelU₂
