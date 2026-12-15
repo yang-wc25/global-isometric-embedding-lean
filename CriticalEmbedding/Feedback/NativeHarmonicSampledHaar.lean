@@ -100,6 +100,32 @@ local notation "Nrm" => normalSpace (I:=𝓘(ℝ,Model)) f
 variable {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ shellRadius}
   (bank : ledger.Anchors δ₀ positive tiny)
 
+private theorem sampled_physical_pair
+    (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+    (angle : Fin (n/20) → ℝ) (time : ℝ) (kernel : Set (Old x))
+    (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u) :
+    let tensor := registeredMaterialTensor n
+    let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+    let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let frame := completeObservationMap labels (Nrm x) (frames x)
+    let nominal := (frame.comp (shape mark),
+      ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))
+    ∀ (a : ledger.Address i true) (v : Vg),
+      a.physicalAt ledger x hx stamp kernel frames v → a.nominalJetPair ledger = nominal := by
+  intro tensor mark stamp core shape fast frame nominal
+  have read (a : ledger.Address i true) (v : Vg)
+      (seen : a.physicalAt ledger x hx stamp kernel frames v) :
+      a.nominalJetPair ledger = nominal :=
+    sampled_physical_pair (ledger:=ledger) i x hx angle time kernel frames a v seen
+  exact read
+
 /-- Keep a live label for every central unit stress. Its complete nominal pair
 is evaluated at the original pulse. The ball compares it to the frozen stem. -/
 theorem native_sampled_haar_room
@@ -314,6 +340,94 @@ theorem native_sampled_haar_prices (cash : bank.PrepaidGaussianBounds 3) :
     (base J R R₁ S) _ cap ordinary joint
     (radial_gaussian_joint_price_before_rooms n J shellRadius value).choose_spec.1
     (radial_gaussian_joint_price_before_rooms n J shellRadius value).choose_spec.2
+
+/-- The radius in the denominator is the lower bound on the signed
+stress reading. The angular step is allowed to shrink independently. -/
+theorem native_sampled_positive_column_ratio
+    {damping amplitude : ℝ} (tolerance : δ₀ ≤ shellRadius)
+    (value : ledger.GaussianBounds δ₀ 3 damping amplitude)
+    (i : L) (a : ledger.Address i true)
+    (stem : Host × (Output →L[ℝ] Output))
+    (move : _root_.dist stem (a.mark,a.action) ≤ δ₀)
+    (row : Vg →L[ℝ] Output) (jet : Model →L[ℝ] Vg →L[ℝ] Output)
+    (close : _root_.dist (row,jet) (a.nominalJetPair ledger) ≤ δ₀)
+    (onto : Surjective row)
+    (frame : Output →L[ℝ] Target) (bounded : ‖frame‖ ≤ 3)
+    (v : Vg) (fits : ‖v-a.mark.2‖ ≤ shellRadius)
+    (angular : ℝ) (scale : angular ∈ Ioc 0 shellRadius) :
+    let col := a.jointColumnAtScale (registry:=ledger) angular ((stem,(row,jet)),frame)
+    ‖col‖ ≤ (bareAngularStressPrice (registeredMaterialTensor n) amplitude/shellRadius)*(col v) := by
+  let T := ledger.template i true a.room
+  let cell := T.cell a.center
+  let src := T.source a.center.val
+  let live : a.room.val.core ×ˢ orthogonalOutputActions Output :=
+    ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
+  obtain ⟨hC,hD⟩ := (measuredPairDistance (row,jet) (a.nominalJetPair ledger)).mp
+    (close.trans tolerance)
+  have node := T.haar_box a.center live a.selected stem (move.trans tolerance)
+    row hC jet hD v fits 1 (by simpa only [sub_self,abs_zero] using T.positive.le)
+  obtain ⟨_,_,large,_,opened,regular,_⟩ := T.paid a.center
+  apply jointPhysicalHaarColumn_self_price_of_frequency
+    (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis src cell
+    (registeredStressCoordinateMetric_positive n) angular scale.1 (scale.2.trans large)
+    (nativeSamplingUnitBall cell.d) (nativeSamplingUnitBall_compact cell.d) volume
+    opened regular onto node.1 frame v T.positive
+  intro point hp
+  let reading := a.gaussianRaw ledger (angular • point,((stem,(row,jet)),frame))
+  have cap : ‖reading‖ ≤ amplitude :=
+    (value i true a stem move row jet close frame bounded angular ⟨scale.1.le,scale.2⟩ point hp).2
+  refine ⟨(show ‖reading.1‖ ≤ ‖reading‖ from le_max_left _ _).trans cap,?_⟩
+  simpa only [one_mul] using ((node.2 angular scale.1 scale.2).1 point hp).1.le
+
+/-- Read any purchased order on the actual row ball. A label of this
+room supplies both the physical frame and the original material mark. -/
+theorem native_sampled_haar_reader
+    (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+    (angle : Fin (n/20) → ℝ) (time : ℝ) (kernel : Set (Old x))
+    (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+    {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Vg (criticalDim n-n) F e σ)
+    (y : Model) (angular : Pos)
+    (J : ℕ) (radius price : ℝ)
+    (bought : NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) J radius price) :
+    let tensor := registeredMaterialTensor n
+    let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+    let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let frame := completeObservationMap labels (Nrm x) (frames x)
+    let nominal := (frame.comp (shape mark),
+      ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))
+    let laws := fun (_ : core) k ↦ (volume : Measure (NativeMarkSource 96 k))
+    let bodies := fun (_ : core) k ↦ nativeSamplingUnitBall k
+    ∀ (P : MaterialHaarRoom laws bodies N y) (menu : bank.HaarMenu hx stamp kernel frames P angular),
+    ∀ row : Vg →L[ℝ] Output, ‖row-nominal.1‖ ≤ radius →
+      FullMetricRowJetPrice (registeredStressCoordinateMetric n) J price row ∧
+      FullMeanReaderJetPrice (registeredStressCoordinateMetric n) J price row := by
+  intro tensor mark stamp core shape fast frame nominal laws bodies P menu row close
+  let j : Fin P.count := ⟨0,P.positiveCount⟩
+  obtain ⟨v,_,_,live,member,seen,_⟩ :=
+    (menu.selected (menu.index j).val).mp (menu.index j).property
+  let a := bank.matched (menu.index j).val live member
+  have same : a.nominalJetPair ledger = nominal :=
+    sampled_physical_pair (ledger:=ledger) i x hx angle time kernel frames a v seen
+  let p := (extChartAt 𝓘(ℝ,Model) (chart i)).symm a.mark.1.1
+  let T := completeObservationMap labels (Nrm p) (frames p)
+  have reads : T.comp (shape a.mark.1) = nominal.1 :=
+    seen.1.1.symm.trans (congrArg Prod.fst same)
+  apply bought a.mark (a.room.val.subset a.inCore) labels (frames p) row
+  change ‖row-T.comp (shape a.mark.1)‖ ≤ radius
+  rw [reads]
+  exact close
 
 end Reports
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
