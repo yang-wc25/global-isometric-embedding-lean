@@ -132,9 +132,9 @@ theorem fresh_center_sweep (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetric
     · exact paid p (live act) x hx h hh Y
     have off := notMem_tsupport_iff_eventuallyEq.mp act
     have eq : E =ᶠ[𝓝 (((h,p),x),Y)] (0 : P₀ × X₀ → ℝ) := by
-      have near : ∀ᶠ t : P₀ × X₀ in 𝓝 (((h,p),x),Y), weight t.1.1.2 = 0 :=
+      have local_zero : ∀ᶠ t : P₀ × X₀ in 𝓝 (((h,p),x),Y), weight t.1.1.2 = 0 :=
         (show ContinuousAt (fun t:P₀ × X₀ => t.1.1.2) (((h,p),x),Y) by fun_prop).eventually off
-      filter_upwards [near] with t ht
+      filter_upwards [local_zero] with t ht
       simp only [E,ratioReceiverEnergy,mixedSlowEnergy,ht,zero_mul,Pi.zero_apply]
     refine ⟨(show ContDiffAt ℝ ∞ (0:P₀ × X₀ → ℝ) (((h,p),x),Y) from
       contDiffAt_const).congr_of_eventuallyEq eq,?_⟩
