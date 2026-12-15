@@ -104,10 +104,10 @@ def broad_primary_costs (family:Fin depth → PhysicalBand n M)
         z k site.δ (strain i b z k t*(‖u‖*‖v‖))))
     (roots:(∑ i,Real.sqrt (scales i))≤2)
     (motion:∀ i b z,z∈site.obs b →
-      |Real.sqrt site.amplitude|*(∑ t,pay i b z t) ≤
+      |Real.sqrt site.amplitude| *(∑ t,pay i b z t) ≤
         site.amplitude^(1/2-1/40:ℝ)/2)
     (compare:∀ i b z,z∈site.obs b → ∀ k≤m,
-      |Real.sqrt site.amplitude|*(∑ t,strain i b z k t) ≤
+      |Real.sqrt site.amplitude| *(∑ t,strain i b z k t) ≤
         site.amplitude^(2+1/8:ℝ)/2) :
     SampledPrimaryCosts (fixedLabelCells (Fintype.card (Label family)))
       (primaryAtomicLaw (mass family scales)) id (raw family) (wave family)
