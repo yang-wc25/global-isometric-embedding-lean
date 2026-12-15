@@ -2957,6 +2957,210 @@ theorem retained_cell_point
 #print axioms occupied_at_point
 #print axioms retained_cell_point
 
+open CriticalEmbedding.NewBatch09
+variable {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+
+/-- A missing occupied letter kills both signs of the uncut integer
+row. The mask below is the actual owner-chart pullback; there is no
+hypothesis on its support. -/
+theorem signed_folded_rows_zero
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (U V Z : Weight) (i : Fin 3)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (b : «ι») (z : X) (hz : z ∈ (L.chart b).target) (mask : X → ℝ)
+    (m : Reg →₀ ℤ) (k : Reg) (letter : k ∈ m.support)
+    (absent : k ∉ occupiedFeedbackPalette U V Z i {(L.chart b).symm z}) :
+    let car := fun W : Weight => W.carriers (L.phase b) (L.wavelength b)
+    let e := L.chart b
+    let rows := quarticFoldedSourceRows j (car U) (car V) (car Z) e e m i mask
+    rows.1 z = 0 ∧ rows.2 z = 0 := by
+  intro car e rows
+  let palette := occupiedFeedbackPalette U V Z i {e.symm z}
+  have excluded : m ∉ integerPrimaryWords palette (i.val+2) := fun mem =>
+    absent ((integerPrimaryWords_support_mass mem).1 letter)
+  have opposite : -m ∉ integerPrimaryWords palette (i.val+2) := fun mem =>
+    excluded (by simpa using integerPrimaryWords_neg mem)
+  have vanish (a : Reg →₀ ℤ) (off : a ∉ integerPrimaryWords palette (i.val+2)) :
+      quarticIntegerBinary (car U) (car V) (car Z) e z a i = (0,0) := by
+    have zero (u v : X) := occupied_integer_feedback L U V Z i first second third
+      {e.symm z} b z u v (by rfl) a off
+    apply Prod.ext
+    · ext u v
+      exact (quarticIntegerBinary_apply (car U) (car V) (car Z) e z u v a i).1.trans
+        (zero u v).1
+    · ext u v
+      exact (quarticIntegerBinary_apply (car U) (car V) (car Z) e z u v a i).2.trans
+        (zero u v).2
+  have back : e (e.symm z) = z := e.right_inv hz
+  have blank (A : X →L[ℝ] X) : (0 : ChartForm X).bilinearComp A A = 0 := by
+    ext u v
+    simp only [ContinuousLinearMap.bilinearComp_apply,ContinuousLinearMap.zero_apply]
+  simp only [rows,quarticFoldedSourceRows,Function.comp_apply,back,vanish m excluded,vanish (-m) opposite,
+    zero_add,sub_zero,blank,map_zero,smul_zero,and_self]
+
+/-- Read vanishing at the actual owner point, not on an enlarged source
+set. This applies simultaneously to the two signed rows. -/
+theorem occupied_row_zero
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (U V Z : Weight) (i : Fin 3)
+    (cover : MixedPrimaryCover L U) (reach : Reg → Set M)
+    (first : LetterRegion U reach)
+    (second : 1 ≤ i.val → ArmedRegion V 2 reach)
+    (third : 2 ≤ i.val → ArmedRegion Z 3 reach)
+    (b : «ι») (z : X) (hz : z ∈ (L.chart b).target) (mask : X → ℝ)
+    (m : Reg →₀ ℤ) (k : Reg) (letter : k ∈ m.support)
+    (out : (L.chart b).symm z ∉ reach k) :
+    let car := fun W : Weight => W.carriers (L.phase b) (L.wavelength b)
+    let e := L.chart b
+    let rows := quarticFoldedSourceRows j (car U) (car V) (car Z) e e m i mask
+    rows.1 z = 0 ∧ rows.2 z = 0 :=
+  signed_folded_rows_zero j L U V Z i cover.hasLetterOrder (fun h => (second h).1)
+    (fun h => (third h).1) b z hz mask m k letter
+    (fun used => out (occupied_at_point U V Z i reach first second third _ used))
+
+/-- In particular there is no uncut source outside the owner's small
+ball, even if the grid mask itself touches the exterior. -/
+theorem occupied_owner_far
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site) (U V Z : Weight) (i : Fin 3)
+    (cover : MixedPrimaryCover L U) (reach : Reg → Set M)
+    (first : LetterRegion U reach)
+    (second : 1 ≤ i.val → ArmedRegion V 2 reach)
+    (third : 2 ≤ i.val → ArmedRegion Z 3 reach)
+    (b : «ι») (z : X) (hz : z ∈ (L.chart b).target) (mask : X → ℝ)
+    (m : Reg →₀ ℤ) (k : Reg) (letter : k ∈ m.support)
+    (c : X) (mesh : Pos) (A : ℝ)
+    (near : ∀ p ∈ reach k, p ∈ L.window b ∧ dist (L.chart b p) c ≤ (mesh:ℝ)/(8*A))
+    (far : (mesh:ℝ)/(8*A) < dist z c) :
+    let car := fun W : Weight => W.carriers (L.phase b) (L.wavelength b)
+    let e := L.chart b
+    let rows := quarticFoldedSourceRows j (car U) (car V) (car Z) e e m i mask
+    rows.1 z = 0 ∧ rows.2 z = 0 := by
+  refine occupied_row_zero j L U V Z i cover reach first second third b z hz mask m k letter ?_
+  intro here
+  have bound := (near _ here).2
+  rw [(L.chart b).right_inv hz] at bound
+  exact far.not_ge bound
+
+/-- Use the representative selected by this actual source cell. No
+support enlargement or second election of a word is needed. -/
+theorem signed_owner_touch
+    (L : Site) (U V Z : Weight) (i : Fin 3)
+    (cover : MixedPrimaryCover L U) (reach : Reg → Set M)
+    (first : LetterRegion U reach)
+    (second : 1 ≤ i.val → ArmedRegion V 2 reach)
+    (third : 2 ≤ i.val → ArmedRegion Z 3 reach)
+    (origin : «ι» → X) (mesh : Pos) (b : «ι») (cell : Fin n → ℤ)
+    {alphabet : Finset Reg} {m : Reg →₀ ℤ}
+    (selected : m ∈ selectedReturnWordSet alphabet (i.val+2)
+      (physicalGridSourceBody L.atlas L.center L.scale origin mesh b cell)
+      (L.forcing U V Z i b))
+    (k : Reg) (letter : k ∈ m.support)
+    (j : «ι») (c : X) (A : ℝ)
+    (near : ∀ p ∈ reach k, p ∈ L.window j ∧ dist (L.chart j p) c ≤ (mesh:ℝ)/(8*A)) :
+    ∃ p ∈ tsupport (physicalGridMask L.atlas L.center L.scale origin mesh b cell),
+      p ∈ L.window j ∧ dist (L.chart j p) c ≤ (mesh:ℝ)/(8*A) := by
+  obtain ⟨z,hz,all⟩ := retained_cell_point L U V Z i cover reach first second third b selected
+  obtain ⟨p,hp,rfl⟩ := hz
+  have used := all k letter
+  have back : (L.chart b).symm (L.chart b p) = p := (L.chart b).left_inv
+    (L.atlas.subordinate b (physicalGridMask_tsupport L.atlas L.center L.scale origin mesh b cell hp))
+  rw [back] at used
+  exact ⟨p,hp,near p used⟩
+
+/-- The support of one old mask and the actual terminal cutoff ball fit
+in one owner's chart. The comparison map is spelled out at its native
+arguments, so the installed `BufferedAtlasNear` certificate can be passed
+directly without imposing an additional import on the old branch. -/
+theorem signed_owner_room
+    (L : Site) (origin : «ι» → X) (mesh : Pos) (i b : «ι») (k : Fin n → ℤ)
+    {δ A : ℝ} (large : 1 ≤ A)
+    (move : ∀ (centers : «ι» → X) (s : Pos) (o j : «ι») (p x y : M),
+      let ob := L.atlas.nativeCharts centers s o
+      let own := L.atlas.nativeCharts centers s j
+      p ∈ L.window j → x ∈ L.window o → y ∈ ob.source → p ∈ ob.source →
+      (s:ℝ)*dist (ob x) (ob p) ≤ δ →
+      (s:ℝ)*dist (ob y) (ob p) ≤ δ →
+      y ∈ own.source ∧ dist (own y) (own p) ≤ A*dist (ob y) (ob p))
+    (carry : ∀ j, tsupport (L.atlas.part j) ⊆ L.window j)
+    (buy : ∀ j, L.atlas.observationBody j ⊆ interior (L.window j))
+    (center c : X) (u : Pos) (paid : ball center (8*(u:ℝ)) ⊆ L.obs i)
+    (hit : c ∈ closedBall center (4*(u:ℝ)))
+    (small : (L.scale:ℝ)*(2*materialGridRadius n mesh) ≤ δ)
+    (cost : (2*A*(Real.sqrt n+1)+1)*(mesh:ℝ) ≤ (u:ℝ))
+    (touch : ∃ p ∈ tsupport (physicalGridMask L.atlas L.center L.scale origin mesh b k),
+      p ∈ L.window i ∧ dist (L.chart i p) c ≤ (mesh:ℝ)/(8*A)) :
+    let e := L.chart i
+    let B := tsupport (physicalGridMask L.atlas L.center L.scale origin mesh b k)
+    let E₀ := closedBall c ((mesh:ℝ)/(4*A))
+    let extra := e.symm '' E₀
+    IsCompact (B ∪ extra) ∧
+    B ∪ extra ⊆ e.symm '' closedBall center (6*(u:ℝ)) ∧
+    closedBall center (6*(u:ℝ)) ⊆ ball center (8*(u:ℝ)) ∧
+    e.symm '' ball center (8*(u:ℝ)) ⊆ L.window i ∧
+    E₀ ⊆ e.target ∧ extra ⊆ L.window i ∧
+    ∃ p ∈ B, p ∈ e.source ∧ dist (e p) c ≤ (mesh:ℝ)/(4*A) := by
+  intro e B E₀ extra
+  have ap : 0 < A := zero_lt_one.trans_le large
+  have mp := mesh.property
+  have up := u.property
+  have rad : (mesh:ℝ)/(4*A) ≤ (mesh:ℝ) := by
+    apply div_le_self mp.le
+    linarith only [large]
+  have widen : (mesh:ℝ)/(8*A) ≤ (mesh:ℝ)/(4*A) :=
+    div_le_div_of_nonneg_left mp.le (by positivity) (by linarith only [ap])
+  have budget : A*(2*materialGridRadius n mesh)+(mesh:ℝ) ≤ (u:ℝ) :=
+    (show A*(2*materialGridRadius n mesh)+(mesh:ℝ) =
+      (2*A*(Real.sqrt n+1)+1)*(mesh:ℝ) by unfold materialGridRadius; ring).le.trans cost
+  have cm : (mesh:ℝ) ≤ (u:ℝ) :=
+    (le_add_of_nonneg_left (mul_nonneg ap.le
+      (mul_nonneg (by norm_num) (materialGridRadius_pos n mesh).le))).trans budget
+  have narrow : closedBall center (6*(u:ℝ)) ⊆ ball center (8*(u:ℝ)) :=
+    closedBall_subset_ball (by linarith only [up])
+  have wide : ball center (8*(u:ℝ)) ⊆ e.target :=
+    fun _ hx => nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff i) (L.center i) L.scale (paid hx)
+  have seen : e.symm '' ball center (8*(u:ℝ)) ⊆ L.window i := by
+    rintro _ ⟨x,hx,rfl⟩
+    refine interior_subset (buy i ?_)
+    have paidX := paid hx
+    have cut : L.center i + (L.scale:ℝ) • x ∈ tsupport (L.atlas.cutoff i) := by
+      change x ∈ tsupport (L.atlas.nativeCutoffs L.center L.scale i) at paidX
+      rwa [nativeOuterCutoff_tsupport] at paidX
+    exact ⟨_,cut,rfl⟩
+  have close (z : X) (h : dist z c ≤ (u:ℝ)) : z ∈ closedBall center (6*(u:ℝ)) := by
+    apply mem_closedBall.mpr
+    linarith only [dist_triangle z c center,h,mem_closedBall.mp hit,up]
+  have sub : E₀ ⊆ closedBall center (6*(u:ℝ)) :=
+    fun y hy => close y ((mem_closedBall.mp hy).trans (rad.trans cm))
+  have pad := sub.trans (narrow.trans wide)
+  have push : extra ⊆ e.symm '' closedBall center (6*(u:ℝ)) := Set.image_mono sub
+  have comp : IsCompact extra := (isCompact_closedBall c ((mesh:ℝ)/(4*A))).image_of_continuousOn
+    (e.symm.continuousOn.mono pad)
+  obtain ⟨p,hp,here,near⟩ := touch
+  have atP : p ∈ (L.chart b).source :=
+    L.atlas.subordinate b (physicalGridMask_tsupport L.atlas L.center L.scale origin mesh b k hp)
+  have diameter (x : M) (hx : x ∈ B) :
+      dist (L.chart b x) (nativeGridCenter (origin b) mesh k) ≤ materialGridRadius n mesh :=
+    (mem_ball.mp (physicalGridSourceBody_ball L origin mesh b k ⟨x,hx,rfl⟩)).le
+  refine ⟨(isClosed_tsupport _).isCompact.union comp,Set.union_subset ?_ push,narrow,seen,pad,
+    push.trans ((Set.image_mono narrow).trans seen),p,hp,L.inside i here,near.trans widen⟩
+  intro x hx
+  have found := physicalGridMask_tsupport L.atlas L.center L.scale origin mesh b k hx
+  have distance : dist (L.chart b x) (L.chart b p) ≤ 2*materialGridRadius n mesh := by
+    have tri := dist_triangle (L.chart b x) (nativeGridCenter (origin b) mesh k) (L.chart b p)
+    rw [dist_comm (nativeGridCenter (origin b) mesh k) (L.chart b p)] at tri
+    linarith only [tri,diameter x hx,diameter p hp]
+  have tol := (mul_le_mul_of_nonneg_left distance L.scale.property.le).trans small
+  obtain ⟨source,jump⟩ := move L.center L.scale b i p x x here (carry b found)
+    (L.atlas.subordinate b found) atP tol tol
+  refine ⟨e x,close _ ?_,e.left_inv source⟩
+  exact (dist_triangle (e x) (e p) c).trans
+    ((add_le_add (jump.trans (mul_le_mul_of_nonneg_left distance ap.le))
+      (near.trans (widen.trans rad))).trans budget)
+
+#print axioms occupied_row_zero
+#print axioms occupied_owner_far
+#print axioms signed_owner_touch
+#print axioms signed_owner_room
+
 end InstalledOccupiedLabels
 
 end CriticalEmbedding.Feedback.Neon2OccupiedNonzero
