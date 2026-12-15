@@ -381,7 +381,7 @@ theorem quarticBlockPrices_book_bounds_of_four
 
 /-- Canonical material windows constructed directly from any buffered scalar
 atlas without importing any election module. -/
-def canonicalFeedbackMaterialWindows
+def observationBodyFeedbackMaterialWindows
     {n : ℕ} {idx : Type v} {M : Type u} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype idx]
     (ag : BufferedScalarAtlas idx n M) (κ : Type*) :
@@ -1724,7 +1724,7 @@ theorem prescribedMetricTarget_of_native_first_grid_closure (n₀ : ℕ)
     obtain ⟨selected, hraw⟩ :=
       hsolve r p hrpos hpath hseen horig hstd hold hadv hinit hsmall hreq hcom hlow
         hcorr hpass hinc hhess
-    let actual := canonicalFeedbackMaterialWindows ag (ℕ ⊕ ℕ)
+    let actual := observationBodyFeedbackMaterialWindows ag (ℕ ⊕ ℕ)
     obtain ⟨parts, _⟩ :=
       reached_component_weights_of_adaptive_solves (B := blocks) (μ := μ)
         smooth hμ unit (sampling r) actual hraw
