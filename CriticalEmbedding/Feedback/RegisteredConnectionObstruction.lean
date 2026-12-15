@@ -53,7 +53,7 @@ universe uReg
 /-- The receipt is priced in two steps.  Its first price precedes all
 sampling and block choices, and the second precedes the actual slope.
 It is not allowed to choose a different installed map to satisfy it. -/
-def ConnectionInstallationWith (A₀ : BufferedScalarAtlas L n M)
+def ConnectionInstallationUnder (orderAt : ℕ → ℕ) (A₀ : BufferedScalarAtlas L n M)
     (g₁ : Reference.Draft.Metric n M) (seven : 7 ≤ n)
     (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb₁ db₁ : ℝ)
     (shapeOrder : ℕ) (Receipt : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop) : Prop :=
@@ -71,8 +71,14 @@ def ConnectionInstallationWith (A₀ : BufferedScalarAtlas L n M)
     (∀ (centers : L → X) (i : L) (y : X), y ∈ A₀.observationSet centers e i →
       ∀ j ≤ G, ‖iteratedFDeriv ℝ j (chartHistoryTensor g₁ ((e:ℝ)*slope) F
         (A₀.nativeCharts centers e i)) y‖ ≤ installedQuarticAmplitude A₀ bl fine radius positive) ∧
-    RegisteredConnectionReadings A₀ g₁ bl radius positive L₀ α gate F e slope ∧
+    RegisteredConnectionReadingsFor orderAt A₀ g₁ bl radius positive L₀ α gate F e slope ∧
     Receipt early fixed F e slope
+
+abbrev ConnectionInstallationWith (A₀ : BufferedScalarAtlas L n M)
+    (g₁ : Reference.Draft.Metric n M) (seven : 7 ≤ n)
+    (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb₁ db₁ : ℝ)
+    (shapeOrder : ℕ) (Receipt : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop) : Prop :=
+  ConnectionInstallationUnder (connectionPriceOrder n) A₀ g₁ seven mark cb₁ db₁ shapeOrder Receipt
 
 /-- The form supplied by a terminal purchase: the Hessian may use the
 held prefix price; positive derivatives must already be covered. -/
@@ -141,7 +147,7 @@ theorem ConnectionSplitRows.low {A₀ : BufferedScalarAtlas L n M} {N : ℕ}
   intro i y hy
   exact ⟨(rows.2.2 c i y hy 0 (Nat.zero_le _)).2.2,(rows.2.2 c i y hy 1 order).2.2⟩
 
-def ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
+def ConnectionRegisteredFailureAt {Test : Type*} [Fintype Test] (orderAt : ℕ → ℕ)
     (collar : MaterialPhaseCollar ag geo.window)
     (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
     (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
@@ -171,7 +177,7 @@ def ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
     let fee := registeredMenuError plan
     let pars := samplingAt (q:=q) j dual basis ag geo plan
     let β := fun r ↦ (pars r).β
-    let correction := connectionPriceOrder n
+    let correction := orderAt
     ∃ blocks : PhysicalTransferBlocks ag,
       ObservedQuarticBlockPrices blocks (registeredBlockComparison plan) (registeredBlockVelocity plan) ∧
       (∀ r, CorrectionSourceObservation ag (blocks.block r)
@@ -256,19 +262,28 @@ def ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
             installed.1 μ hμ unit r p) phase wave (packetFee r) (owner r) (gap r)
           (loss r) (menu r (plan.quoteHistory r) (index r) tag)))
 
-theorem ConnectionInstallationWith.registered_connection_obstruction {Test : Type*} [Fintype Test]
+abbrev ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
+    (collar : MaterialPhaseCollar ag geo.window)
+    (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
+    (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
+    (markAt : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop) : Prop :=
+    ConnectionRegisteredFailureAt (q:=q) (Test:=Test) j dual basis ag geo (connectionPriceOrder n)
+      collar g seven mark cb db shapeOrder markAt
+
+theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Type*} [Fintype Test]
+    (orderAt : ℕ → ℕ)
     (collar : MaterialPhaseCollar ag geo.window)
     (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
     (g : Reference.Draft.Metric n M) (cut : ∀ i z, |ag.cutoff i z| ≤ 1)
     (seven : 7 ≤ n) (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
     {cb db : ℝ} (hcb : 0 < cb) (hdb : 0 < db) (shapeOrder : ℕ)
     {stored resulting : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop}
-    (production : ConnectionInstallationWith ag g seven mark cb db shapeOrder stored)
+    (production : ConnectionInstallationUnder orderAt ag g seven mark cb db shapeOrder stored)
     (transfer : ∀ (A B : ℝ) (F : M → Y) (s : Pos) (μ : ℝ), 0 < A → 0 < μ → μ ≤ ((A+1+max B 1)^2)⁻¹ →
       stored A B F s μ → resulting A B F s μ) :
-    ConnectionRegisteredFailure (q:=q) (Test:=Test) j dual basis ag geo collar g seven mark cb db
+    ConnectionRegisteredFailureAt (q:=q) (Test:=Test) j dual basis ag geo orderAt collar g seven mark cb db
       shapeOrder resulting := by
-  unfold ConnectionRegisteredFailure
+  unfold ConnectionRegisteredFailureAt
   obtain ⟨limit,alive,half,allowance,lowPrice,α,roomCap,hL,hα,capacity,_,earlyCost,earlyPay,purchase⟩ := production
   obtain ⟨_,_,chooseHeight⟩ := exists_measured_grid_execution g ag cut
   obtain ⟨reserve,gain,_,_,budget⟩ :=
@@ -417,6 +432,41 @@ theorem ConnectionInstallationWith.registered_connection_obstruction {Test : Typ
       g Fstar installed.1 μ hμ unit r p collar loss menu (index r) (packetFee r) (owner r)
       (gap r) read noWeight⟩
 
+theorem ConnectionInstallationWith.registered_connection_obstruction {Test : Type*} [Fintype Test]
+    (collar : MaterialPhaseCollar ag geo.window)
+    (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
+    (g : Reference.Draft.Metric n M) (cut : ∀ i z, |ag.cutoff i z| ≤ 1)
+    (seven : 7 ≤ n) (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    {cb db : ℝ} (hcb : 0 < cb) (hdb : 0 < db) (shapeOrder : ℕ)
+    {stored resulting : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop}
+    (production : ConnectionInstallationWith ag g seven mark cb db shapeOrder stored)
+    (transfer : ∀ (A B : ℝ) (F : M → Y) (s : Pos) (μ : ℝ), 0 < A → 0 < μ → μ ≤ ((A+1+max B 1)^2)⁻¹ →
+      stored A B F s μ → resulting A B F s μ) :
+    ConnectionRegisteredFailure (q:=q) (Test:=Test) j dual basis ag geo collar g seven mark cb db
+      shapeOrder resulting :=
+  ConnectionInstallationUnder.registered_connection_obstruction (q:=q) (Test:=Test)
+    j dual basis ag geo (connectionPriceOrder n) collar carry g cut seven mark hcb hdb shapeOrder
+    production transfer
+
+/-- Pay the positive-order tariff before the slot prices.  The late
+prefix is allowed to affect the slope but cannot be charged to a guard
+or an already chosen head slot. -/
+theorem ConnectionInstallationUnder.registered_curvature_obstruction {Test : Type*} [Fintype Test]
+    (orderAt : ℕ → ℕ)
+    (collar : MaterialPhaseCollar ag geo.window)
+    (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
+    (g : Reference.Draft.Metric n M) (cut : ∀ i z, |ag.cutoff i z| ≤ 1)
+    (seven : 7 ≤ n) (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    {cb db : ℝ} (hcb : 0 < cb) (hdb : 0 < db) (shapeOrder : ℕ)
+    (production : ConnectionInstallationUnder orderAt ag g seven mark cb db shapeOrder
+      (ConnectionCurvatureRows ag shapeOrder)) :
+    ConnectionRegisteredFailureAt (q:=q) (Test:=Test) j dual basis ag geo orderAt collar g seven mark cb db
+      shapeOrder (ConnectionSplitRows ag shapeOrder) :=
+  ConnectionInstallationUnder.registered_connection_obstruction
+    (q:=q) (Test:=Test) j dual basis ag geo orderAt collar carry g cut seven mark hcb hdb
+    shapeOrder production (fun _ _ _ _ _ he hμ tiny data =>
+      ConnectionCurvatureRows.split_at_entrance data he hμ tiny)
+
 /-- Pay the positive-order tariff before the slot prices.  The late
 prefix is allowed to affect the slope but cannot be charged to a guard
 or an already chosen head slot. -/
@@ -465,6 +515,7 @@ theorem ConnectionMeasuredInstallation.registered_connection_obstruction {Test :
     (q:=q) (Test:=Test) j dual basis ag geo collar carry g cut seven mark hcb hdb
     shapeOrder ready (fun _ _ _ _ _ _ _ _ proof => proof)
 
+#print axioms ConnectionInstallationUnder.registered_curvature_obstruction
 #print axioms ConnectionCurvatureRows.split_at_entrance
 #print axioms ConnectionSplitRows.low
 #print axioms ConnectionInstallationWith.registered_connection_obstruction
@@ -473,3 +524,4 @@ theorem ConnectionMeasuredInstallation.registered_connection_obstruction {Test :
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
+

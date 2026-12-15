@@ -41,9 +41,38 @@ def connectionPriceOrder (n r : ℕ) : ℕ :=
   let depth := nativeGridFeedbackDepth n r
   quarticFeedbackOrder (samplingGrade r + 14 * (depth - 520 + 1)) depth
 
+/-- Prices of requested high-order observers are declared before
+any slots are chosen. They never feed back into the physical grade. -/
+def jointConnectionOrder (n : ℕ) (observer : ℕ → ℕ) (r : ℕ) : ℕ :=
+  max (connectionPriceOrder n r) (observer r + 514)
+
+/-- A single choice for both the Hermite strain and four-envelope
+observation. The parameter k₂ is fixed by the L² inequality in E n. -/
+def jointEnvelopeOrder (n k₂ r J : ℕ) : ℕ :=
+  let g := samplingGrade r
+  max J (40*n + 2*k₂ + 24*g + 85) + 14 * (nativeGridFeedbackDepth n r - 520 + 1)
+
+def installedObserverOrder (n k₂ r : ℕ) : ℕ :=
+  jointEnvelopeOrder n k₂ r (samplingGrade r)
+
+theorem jointEnvelopeOrder_paid (n k₂ r : ℕ) (J : ℕ → ℕ) :
+    max (J r) (40*n + 2*k₂ + 24*samplingGrade r + 85) +
+      14 * (nativeGridFeedbackDepth n r - 520 + 1) + 514 ≤
+        jointConnectionOrder n (fun i => jointEnvelopeOrder n k₂ i (J i)) r :=
+  le_max_right _ _
+
+theorem installedObserverOrder_grade (n k₂ r g : ℕ)
+    (grade : g = Convergence.Checks.outputGrade (blockExponent (r+1))) :
+    g + 14 * (nativeGridFeedbackDepth n r - 520 + 1) + 514 ≤
+      jointConnectionOrder n (installedObserverOrder n k₂) r ∧
+    40*n + 2*k₂ + 24*g + 85 + 514 ≤ jointConnectionOrder n (installedObserverOrder n k₂) r := by
+  rw [grade]
+  dsimp only [jointConnectionOrder,installedObserverOrder,jointEnvelopeOrder,samplingGrade]
+  omega
+
 /-- The tail is renewed once, on the same installed map and before the
 choice of a failed state. Both the low and enlarged arrays are produced. -/
-def RegisteredConnectionReadings (A : BufferedScalarAtlas iAtlas n M)
+def RegisteredConnectionReadingsFor (orderAt : ℕ → ℕ) (A : BufferedScalarAtlas iAtlas n M)
     (g : Draft.Metric n M) (B : PhysicalTransferBlocks A)
     (room : ℝ) (pos : 0 < room) (L α gate : ℝ)
     (F : M → Target) (e : Rad) (μ : ℝ) : Prop :=
@@ -54,14 +83,21 @@ def RegisteredConnectionReadings (A : BufferedScalarAtlas iAtlas n M)
       (∀ r, finiteExitCap A B tail room pos r ≤ finiteExitCap A B initial room pos r) ∧
       ∀ r : ℕ, 0 < r →
       CorrectionSourceObservation A (B.block r)
-        (max (connectionPriceOrder n r) (B.block (r+1)).grade) →
+        (max (orderAt r) (B.block (r+1)).grade) →
       ∀ p : State,
         PhysicalIterationStandard A c e small B.block g F ((e:ℝ)*μ) r p →
         ‖p.low A c e‖ ≤ room → p.amplitude ≤ gate →
         p.amplitude ≤ finiteExitCap A B tail room pos r →
-        PhysicalCorrectionOrderAt A c e B.block g F μ L α room r (connectionPriceOrder n r) p
+        PhysicalCorrectionOrderAt A c e B.block g F μ L α room r (orderAt r) p
 
-theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
+abbrev RegisteredConnectionReadings (A : BufferedScalarAtlas iAtlas n M)
+    (g : Draft.Metric n M) (B : PhysicalTransferBlocks A)
+    (room : ℝ) (pos : 0 < room) (L α gate : ℝ)
+    (F : M → Target) (e : Rad) (μ : ℝ) : Prop :=
+  RegisteredConnectionReadingsFor (connectionPriceOrder n) A g B room pos L α gate F e μ
+
+theorem prepaid_registered_connection_order_for (orderAt : ℕ → ℕ)
+    (covers : ∀ r, connectionPriceOrder n r ≤ orderAt r) (A : BufferedScalarAtlas iAtlas n M)
     (unit : ∀ i w, |A.cutoff i w| ≤ 1) (g : Draft.Metric n M) :
     ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
     ∀ (B : PhysicalTransferBlocks A) (room : ℝ) (pos : 0 < room), room ≤ radius →
@@ -69,10 +105,10 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
       0 < μ → μ ≤ 1 → ContMDiff IM 𝓘(ℝ,Target) ∞ F →
       CurrentPhysicalEllipticity g F →
       (∀ (c : iAtlas → X) i, ∀ y ∈ A.observationSet c e i, ∀ j : ℕ,
-        1 ≤ j → j ≤ connectionPriceOrder n 1 →
+        1 ≤ j → j ≤ orderAt 1 →
         ‖iteratedFDeriv ℝ (j+1)
           (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) e) y‖ ≤ 1/2) →
-      RegisteredConnectionReadings A g B room pos L α gate F e μ := by
+      RegisteredConnectionReadingsFor orderAt A g B room pos L α gate F e μ := by
   obtain ⟨L,α,radius,hL,hα,hr,hsmall,lowJets⟩ :=
     exists_prepaid_physicalComparison_low_jets g A (1/2)
   obtain ⟨_,ellipticCap,_,hElliptic,_,elliptic⟩ := exists_standard_physical_ellipticity A g
@@ -80,18 +116,19 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
   intro B room pos allowed
   obtain ⟨_,gate,_,positive,_,perturb⟩ :=
     exists_physicalComparisonFirstArray_perturbation_cap A (B.block 1).grade
-      (connectionPriceOrder n 1) (B.block 1).ε_pos pos.le
+      (orderAt 1) (B.block 1).ε_pos pos.le
   refine ⟨min gate ellipticCap,lt_min positive hElliptic,?_⟩
   intro F e μ hμ hμ₁ smooth relative first grades c small initial paid
   have source : NativeReferenceSecondThird A c e (1/2) F := by
-    have two : 2 ≤ connectionPriceOrder n 1 := by
+    have two : 2 ≤ orderAt 1 := by
+      refine le_trans ?_ (covers 1)
       dsimp only [connectionPriceOrder,quarticFeedbackOrder]
       omega
     intro i z hz
     exact ⟨first c i z hz 1 le_rfl (Nat.le_trans (by decide) two),first c i z hz 2 (by decide) two⟩
   choose later laterPos _laterBelow laterRows using fun r : ℕ =>
     exists_physicalComparisonFirstArray_cap A c e small F smooth
-      (B.block r).grade (connectionPriceOrder n r) (B.block r).ε_pos pos.le
+      (B.block r).grade (orderAt r) (B.block r).ε_pos pos.le
   let tail := fun r : ℕ => if r ≤ 1 then initial r else min (initial r) (later r)
   have below (r : ℕ) : tail r ≤ initial r := by
     dsimp only [tail]
@@ -109,7 +146,8 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
   have monotone : (B.block r).grade ≤ (B.block (r+1)).grade := by
     rw [grades r, grades (r+1)]
     exact physicalOutputGrade_mono r
-  have beyond : (B.block (r+1)).grade ≤ connectionPriceOrder n r := by
+  have beyond : (B.block (r+1)).grade ≤ orderAt r := by
+    refine le_trans ?_ (covers r)
     rw [grades (r+1)]
     dsimp only [connectionPriceOrder,quarticFeedbackOrder,samplingGrade]
     omega
@@ -119,7 +157,7 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
   have spec := finiteExitCap_spec A B c e small tail htail room pos r
   let width := p.width*p.amplitude^(B.block r).ε
   have array (i : iAtlas) (y : X) (hy : y ∈ A.observationSet c e i) :
-      ∀ j : ℕ, 2 ≤ j → j ≤ connectionPriceOrder n r →
+      ∀ j : ℕ, 2 ≤ j → j ≤ orderAt r →
         width^(j-1)*‖iteratedFDeriv ℝ j
           (physicalComparisonFirstArray A c e (B.block r).grade width μ F p.position demand i) y‖ ≤ 1 := by
     intro j hj hJ
@@ -142,7 +180,7 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
       exact laterRows r p.amplitude p.width p.positive (slot.trans here)
         p.width_pos p.width_le_one μ hμ.le hμ₁ p.position p.smooth lowPaid demand j hj hJ i y hy
   have row (N : ℕ) (hN : (B.block r).grade ≤ N)
-      (under : N ≤ max (connectionPriceOrder n r) (B.block (r+1)).grade)
+      (under : N ≤ max (orderAt r) (B.block (r+1)).grade)
       (i : iAtlas) (y : X) (hy : y ∈ A.observationSet c e i) :=
     nativeComparisonDemand_high_jets A unit c e small (B.block r) N hN g F p.position smooth
       p.smooth μ p.amplitude p.width room p.positive p.width_pos p.width_le_one pos.le
@@ -158,6 +196,21 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
   · intro i y hy
     exact ⟨array i y hy,row _ enough (le_max_left _ _) i y hy⟩
 
+theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
+    (unit : ∀ i w, |A.cutoff i w| ≤ 1) (g : Draft.Metric n M) :
+    ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
+    ∀ (B : PhysicalTransferBlocks A) (room : ℝ) (pos : 0 < room), room ≤ radius →
+    ∃ gate > (0 : ℝ), ∀ (F : M → Target) (e : Rad) (μ : ℝ),
+      0 < μ → μ ≤ 1 → ContMDiff IM 𝓘(ℝ,Target) ∞ F →
+      CurrentPhysicalEllipticity g F →
+      (∀ (c : iAtlas → X) i, ∀ y ∈ A.observationSet c e i, ∀ j : ℕ,
+        1 ≤ j → j ≤ connectionPriceOrder n 1 →
+        ‖iteratedFDeriv ℝ (j+1)
+          (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) e) y‖ ≤ 1/2) →
+      RegisteredConnectionReadings A g B room pos L α gate F e μ :=
+  prepaid_registered_connection_order_for (connectionPriceOrder n) (fun _ => le_rfl) A unit g
+
+#print axioms prepaid_registered_connection_order_for
 #print axioms prepaid_registered_connection_order
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -335,3 +388,4 @@ theorem elect_connection_measured_installation (shapeOrder : ℕ)
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
+
