@@ -22,6 +22,7 @@ open scoped Classical ContDiff Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation Installation.TerminalMetricBudget
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
