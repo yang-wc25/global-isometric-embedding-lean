@@ -28,6 +28,26 @@ local notation "Pos" => {t : ℝ // 0 < t}
 open FourthPolarization
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private theorem signed_label_asymmetry {m : Row} (nz : m ≠ 0) : m ≠ -m := by
+  intro same
+  apply nz
+  ext i
+  have slot := DFunLike.congr_fun same i
+  change m i = -(m i) at slot
+  change m i = 0
+  omega
+
+private theorem has_single_orientation {P₀ : Finset κ} {k₀ : ℕ} {O₀ : Set X}
+    {f : X → X → X → (Row →₀ ℝ) × (Row →₀ ℝ)}
+    (words : ∀ y ∈ O₀, ∀ u v, IntegerTableOn P₀ k₀ (f u v y)) :
+    ∀ m ∈ selectedReturnWordSet P₀ k₀ O₀ f, -m ∉ selectedReturnWordSet P₀ k₀ O₀ f := by
+  intro m hm hneg
+  obtain ⟨nz,_,_,y,hy,a,b,active⟩ := selectedReturnWordSet_spec hm
+  obtain ⟨rep,_,unique⟩ := selectedReturnWordSet_complete words hy a b nz active
+  have refl := unique m ⟨hm,Or.inl rfl⟩
+  have other := unique (-m) ⟨hneg,Or.inr (neg_neg m).symm⟩
+  exact signed_label_asymmetry nz (refl.trans other.symm)
+
 variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
   (site : (MixedPhysicalSite κ «ι» n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
@@ -127,17 +147,7 @@ theorem MaterialGridReturn.joint_at_coarse_width
       (fun _ ↦ s.uses_source j β basis) (fun _ ↦ t.uses_source j β basis)
     have words : ∀ y ∈ K₀, ∀ u v, IntegerTableOn cell 4 ((L).forcing U B C 2 a u v y) :=
       fun y hy ↦ spec () y (buff.2.2 hy)
-    intro label h hm
-    obtain ⟨nz,_,_,y,hy,u,v,active⟩ := selectedReturnWordSet_spec h
-    obtain ⟨rep,_,unique⟩ := selectedReturnWordSet_complete words hy u v nz active
-    have same : label = -label :=
-      (unique label ⟨h,Or.inl rfl⟩).trans (unique (-label) ⟨hm,Or.inr (by simp)⟩).symm
-    apply nz
-    ext i
-    have slot := DFunLike.congr_fun same i
-    change label i = -(label i) at slot
-    change label i = 0
-    omega
+    exact has_single_orientation words
 
 #print axioms MaterialGridReturn.joint_at_coarse_width
 end CriticalEmbedding.Convergence
