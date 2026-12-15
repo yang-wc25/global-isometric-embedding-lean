@@ -322,7 +322,9 @@ theorem appended_half (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
       ob ob «D».label 2 mask
   refine ⟨h,?_⟩
   rw [flipped,← h]
-  simp [map_div₀] <;> ring
+  have two : conj (2:ℂ) = 2 := by
+    rw [show (2:ℂ) = 1 + 1 by norm_num,map_add,map_one]
+  simp [map_div₀,two] <;> ring
 
 #print axioms appended_joined
 #print axioms relayed_table
