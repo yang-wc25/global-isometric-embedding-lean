@@ -44,6 +44,9 @@ variable {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)}
     {L : B → ∀ d, Set (NativeMarkSource 96 d)} {r : ℝ}
     (T : ReferenceOutputRoom.SamplingTemplate (n:=n) (M:=M) room tensor metric basis packet angular σ₀ sg μ L r)
 
+private theorem registered_jet_distance {Y : Type*} [NormedAddCommGroup Y]
+    (x y : Y) : dist x y = ‖x-y‖ := dist_eq_norm _ _
+
 private theorem registered_template_store
     (hC : ContinuousOn packet B) (hD : ContinuousOn angular B) :
     let field := fun z : Stem =>
@@ -123,7 +126,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_frozen_palette
         dist lo (outputOrbitShape (room.shape packet) z.val) ≤ r ∧
         dist hi (outputOrbitJet (room.jet angular) z.val) ≤ r := by
       simpa only [max_le_iff] using hw
-    rw [dist_eq_norm] at hlo hhi
+    rw [dist_eq_norm] at hlo
+    rw [@registered_jet_distance (Model →L[ℝ] Fibre →L[ℝ] JOut)
+      ContinuousLinearMap.toNormedAddCommGroup hi (outputOrbitJet (room.jet angular) z.val)] at hhi
     exact ((T.paid c).2.2.2.2.2.2 z hz p hp lo hlo hi hhi
       (outputOrbitStress (room.shape packet) (room.stress packet σ₀ T.null) z : Fibre)
       (by rw [sub_self,norm_zero];exact T.positive.le)
