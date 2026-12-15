@@ -151,7 +151,7 @@ theorem paid_complement {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
   have pos:0≤amount:=mul_nonneg (by positivity) (apply_nonneg _ _)
   have tensorNN:0≤chargeTensorFee j:=chargeTensorFee_nonneg j
   have nonneg:0≤extra:=by dsimp only [extra,complementCutCost];positivity
-  have cap:raw*‖u‖*amount ≤ |raw|*‖u‖*amount :=
+  have cap:raw*‖u‖*amount ≤ |raw| * ‖u‖*amount :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) (norm_nonneg _)) pos
   have small:(d:ℝ)^2/b ≤ d := (div_le_iff₀ hb).mpr (by rw [sq];gcongr)
   have gain:(d:ℝ)^2 ≤ (d:ℝ)^2/b := (le_div_iff₀ hb).mpr
@@ -163,7 +163,7 @@ theorem paid_complement {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
         (show 0≤extra*‖u‖*amount by positivity)))
     exact paid.increase (le_of_eq (by dsimp only [rate,complementTotalCost,raw,amount,extra];ring))
   · have shift:=(mul_le_mul_of_nonneg_left cap (sq_nonneg (d:ℝ))).trans
-      (mul_le_mul_of_nonneg_right gain (show 0≤|raw|*‖u‖*amount by positivity))
+      (mul_le_mul_of_nonneg_right gain (show 0≤|raw| * ‖u‖*amount by positivity))
     have paid:=ForcingJet.add op inside (ForcingJet.add op inside drift (delta.increase shift)) cut
     refine ForcingJet.congr op inside (paid.increase (le_of_eq
       (by dsimp only [rate,complementTotalCost,raw,amount];ring))) ?_
