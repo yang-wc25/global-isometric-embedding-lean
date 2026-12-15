@@ -280,7 +280,12 @@ theorem halo_short_schedule (κ₀ : Type*) [DecidableEq κ₀]
     apply pay k hk H raw c cp
     · intro i x out
       change (room y hy i).val.val x - (room z hz i).val.val x = 0
-      rw [vanished y hy i x out,vanished z hz i x out,sub_zero]
+      rw [vanished y hy i x out,vanished z hz i x out]
+      apply LinearMap.ext
+      intro u
+      apply LinearMap.ext
+      intro v
+      exact sub_zero (0:ℝ)
     · intro i p hp u v
       change read (room y hy i) (owner i) p (B₀ u) (B₀ v) -
         read (room z hz i) (owner i) p (B₀ u) (B₀ v) = _
