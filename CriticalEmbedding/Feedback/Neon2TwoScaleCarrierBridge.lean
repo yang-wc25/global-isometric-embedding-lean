@@ -1385,6 +1385,7 @@ theorem twoScale_visible_carrier_paid_of_word
       | inr j₂ => exact (heldR j₂).2.1)
     hVisits (mapPrice o).1 (mapPrice o).2 frozenPad hMeasured old _ hDetAt (charge _)
 
+set_option linter.constructorNameAsVariable false in
 private theorem twoScale_four_stages_of_word_oracle
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
@@ -1436,25 +1437,29 @@ private theorem twoScale_four_stages_of_word_oracle
       (nativeGridPaletteWindow_spec site origins mesh o cell).2.1
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro l hsel hmany
-    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage0 site U P₀ coverU coverP
+    have h := twoScale_common_primary_point_stage0 site U P₀ coverU coverP
       o palU mask hMaskIn l hsel
-    obtain ⟨src⟩ := mkWord l hmany hmass ⟨y, hy, htouch⟩
-    exact ⟨materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0) src⟩
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0))
+      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
   · intro l hsel hmany
-    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage1 site U Y P₀ coverU coverP
+    have h := twoScale_common_primary_point_stage1 site U Y P₀ coverU coverP
       hY o palU mask hMaskIn l hsel
-    obtain ⟨src⟩ := mkWord l hmany hmass ⟨y, hy, htouch⟩
-    exact ⟨materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1) src⟩
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
+      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
   · intro l hsel hmany
-    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_crossR site U P₀ c coverU coverP
+    have h := twoScale_common_primary_point_crossR site U P₀ c coverU coverP
       o (palU ∪ palP) mask hMaskIn l hsel
-    obtain ⟨src⟩ := mkWord l hmany hmass ⟨y, hy, htouch⟩
-    exact ⟨materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1) src⟩
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
+      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
   · intro l hsel hmany
-    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage2 site U P₀ Y Z R c coverU coverP
+    have h := twoScale_common_primary_point_stage2 site U P₀ Y Z R c coverU coverP
       hY hZ hR o (palU ∪ palP) mask hMaskIn l hsel
-    obtain ⟨src⟩ := mkWord l hmany hmass ⟨y, hy, htouch⟩
-    exact ⟨materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2) src⟩
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2))
+      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
 
 /-- **All-Four-Stages Simultaneous Two-Register Carrier Producer (Upgradable `PaidBy` Form)**:
 Produces ONE pre-state `(request, quote, stable, det, one)` BEFORE `par`, and for ANY
