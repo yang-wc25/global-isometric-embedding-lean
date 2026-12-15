@@ -807,27 +807,25 @@ private theorem observedGram_append_disjoint_right
   rw [hsplit, Fintype.sum_sum_type]
   have hright_zero : ∀ b₂ : Fin B₂.weight.count, termB (pick.symm (.inr b₂)) = 0 := by
     intro b₂
-    let j := pick.symm (.inr b₂)
     obtain ⟨k, hk⟩ := hB2right b₂
-    have hlabB : (W.carriers φ tune).slotLabel (some j) = B₂.label b₂ := by
+    have hlabB : (W.carriers φ tune).slotLabel (some (pick.symm (.inr b₂))) = B₂.label b₂ := by
       change Sum.elim B₁.label B₂.label (pick (pick.symm (.inr b₂))) = B₂.label b₂
       rw [pick.apply_symm_apply]; rfl
     have hlabA : (A.carriers φ tune).slotLabel i (.inr k) = 0 := by
       cases i with
       | none => rfl
       | some a => exact hAleft a k
-    have hne : (A.carriers φ tune).slotLabel i ≠ (W.carriers φ tune).slotLabel (some j) := by
+    have hne : (A.carriers φ tune).slotLabel i ≠ (W.carriers φ tune).slotLabel (some (pick.symm (.inr b₂))) := by
       intro heq
       have := DFunLike.congr_fun heq (.inr k)
       rw [hlabA, hlabB] at this
       exact hk this.symm
-    have hne_add : (A.carriers φ tune).slotLabel i + (W.carriers φ tune).slotLabel (some j) ≠ 0 := by
+    have hne_add : (A.carriers φ tune).slotLabel i + (W.carriers φ tune).slotLabel (some (pick.symm (.inr b₂))) ≠ 0 := by
       intro heq
       have := DFunLike.congr_fun heq (.inr k)
       simp only [Finsupp.add_apply, Finsupp.zero_apply, hlabA, hlabB, zero_add] at this
       exact hk this
-    dsimp only [termB]
-    simp only [hne, hne_add, ite_false, add_zero]
+    simp [termB, hne, hne_add]
   rw [Finset.sum_eq_zero (fun b₂ _ ↦ hright_zero b₂), add_zero]
   apply Finset.sum_congr rfl
   intro b₁ _
