@@ -38,6 +38,46 @@ open CriticalEmbedding.Phase1
 local notation "UnitWidth" => (⟨1,one_pos⟩ : Pos)
 
 
+set_option synthInstance.maxSize 1200
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev chargedDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] chargedDualSeminorm
+
+private abbrev chargedFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev chargedFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] chargedFormNorm chargedFormSeminorm
+
+private abbrev chargedFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] chargedFormSpace
+
+private abbrev chargedReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2300] chargedReaderNorm
+
+
+/-- Use the exact dual-operator norm, not a new pointwise price. -/
+def registeredDualPrice {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare X) : ℝ := ‖integerFeedbackStressRead j‖
+
+theorem registeredDualPrice_nonneg {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare X) : 0 ≤ registeredDualPrice j :=
+  norm_nonneg (integerFeedbackStressRead j)
+
 section Ambient
 
 local notation "Op" => (X →L[ℝ] Y)
@@ -47,6 +87,13 @@ private def preGram : (E n →L[ℝ] E (criticalDim n)) →L[ℝ]
   let A : (StrongDual ℝ Y →L[ℝ] StrongDual ℝ X) →L[ℝ] Y →L[ℝ] StrongDual ℝ X :=
     ContinuousLinearMap.precomp (StrongDual ℝ X) (innerSL ℝ (E := Y))
   A.comp (ContinuousLinearMap.compL ℝ X Y ℝ).flip
+
+private abbrev preGramOpNorm (n : ℕ) :
+    Norm ((E n →L[ℝ] E (criticalDim n)) →L[ℝ] E (criticalDim n) →L[ℝ] StrongDual ℝ (E n)) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := E n →L[ℝ] E (criticalDim n))
+    (F := E (criticalDim n) →L[ℝ] StrongDual ℝ (E n))
+
+attribute [local instance 2300] preGramOpNorm
 
 private theorem preGram_short : ‖preGram (n:=n)‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
@@ -87,7 +134,7 @@ theorem doubled_dual_price (j : S ≃ₗ[ℝ] SymmetricSquare X)
     let tab := WeightCarrierTable.integer U.weight U.label (site.phase o) (site.wavelength o)
     let A := fun z ↦ fullIntegerVelocityOperators tab (site.chart o) z (some slot)
     let W := «D».withFoldedSource j site U U U 0 mask
-    let price := (2:ℝ)^N*μ*(‖integerFeedbackStressRead j‖*((2:ℝ)^N*feePoint*feePoint))
+    let price := (2:ℝ)^N*μ*(registeredDualPrice j*((2:ℝ)^N*feePoint*feePoint))
     ForcingJet N d Ω Z (fun z ↦ (A z).1) feePoint →
     ForcingJet N d Ω Z (fun z ↦ (A z).2) feePoint →
     ForcingJet N d Ω Z W.forcing.1 price ∧ ForcingJet N d Ω Z W.forcing.2 price := by
@@ -97,7 +144,7 @@ theorem doubled_dual_price (j : S ≃ₗ[ℝ] SymmetricSquare X)
   let g := fun (a b : X →L[ℝ] Y) ↦ (innerSL ℝ (E:=Y)).bilinearComp a b
   let G := fun z ↦ g (A z).1 (A z).1 - g (A z).2 (A z).2
   let H := fun z ↦ g (A z).2 (A z).1 + g (A z).1 (A z).2
-  have ζ : |(1/2:ℝ)|*(p+p) = p := by rw [abs_of_pos (by norm_num : (0:ℝ)<1/2)]; ring
+  have ζ : |(1/2:ℝ)| *(p+p) = p := by rw [abs_of_pos (by norm_num : (0:ℝ)<1/2)]; ring
   have r := ForcingJet.neg op inside (ForcingJet.scale op inside (1/2:ℝ)
     (ForcingJet.sub op inside (gram_price op inside re re) (gram_price op inside im im)))
   have i := ForcingJet.scale op inside (1/2:ℝ)
@@ -160,7 +207,7 @@ theorem sampled_ambient {S F : Type*} {q : ℕ}
     let k : Key := .inl slot.val
     let W := «D».withFoldedSource j site U U U 0 mask
     let fee := |ρ| * feePoint*(1+(2:ℝ)^N*‖ξ‖)
-    let price := (2:ℝ)^N*μ*(‖integerFeedbackStressRead j‖*((2:ℝ)^N*fee*fee))
+    let price := (2:ℝ)^N*μ*(registeredDualPrice j*((2:ℝ)^N*fee*fee))
     e ∈ maximalAtlas IM ∞ M → Ω ⊆ e.target →
     site.wavelength o k = (d:ℝ)^2 →
     EqOn (site.phase o k) (GaussianPrimary.phase ξ center) Ω →
@@ -197,7 +244,7 @@ private theorem shifted_summation {N : ℕ} {d : Pos} {Ω Z : Set X}
   change g x = f x + (g x - f x)
   ring
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 
 /-- The Riesz identification is the original spatially varying one. Its
 first derivative is not paid separately on the kernel. -/
@@ -308,7 +355,7 @@ theorem primary_after_linear {S F : Type*} {q : ℕ}
     EqOn (U.weight.imagField slot ∘ (e.symm : X → M)) (ρ • GaussianPrimary.imagPosition ξ a b center d) Ω →
     ContMDiff IM IY ∞ (U.weight.imagField slot) → tsupport mask ⊆ e.target →
     let raw := |ρ| * feePoint*(1+(2:ℝ)^N*‖ξ‖)
-    let L₀ := (2:ℝ)^N*μ*(‖integerFeedbackStressRead j‖*((2:ℝ)^N*raw*raw))
+    let L₀ := (2:ℝ)^N*μ*(registeredDualPrice j*((2:ℝ)^N*raw*raw))
     ContDiffOn ℝ ∞ P Ω → ForcingJet (N+1) w Ω buffer (fderiv ℝ P) A →
     ∀ s ∈ (row center).ker, (∀ β, mixedStressCovector j ξ β s = 0) →
     let diff := fun (H : X → StrongDual ℝ S) (z : X) ↦
