@@ -109,11 +109,12 @@ theorem fourth_local_representative_count {A Room : Type*} [Fintype Room] [Decid
   let loc (u : ↥T) := u.val.2.2.2.2
   have inj : Injective (fun u : ↥T ↦ (tag u,loc u)) := by
     intro u v eq
+    have locEq := congrArg Prod.snd eq
     apply Subtype.ext
     exact Prod.ext (congrArg (fun p ↦ p.1.1.val) eq)
       (Prod.ext (congrArg (fun p ↦ p.1.2.1.val) eq)
         (Prod.ext (congrArg (fun p ↦ p.1.2.2.1.val) eq)
-          (Prod.ext (congrArg (fun p ↦ p.1.2.2.2) eq) (congrArg Prod.snd eq))))
+          (Prod.ext (congrArg (fun p ↦ p.1.2.2.2) eq) locEq)))
   have radius : 0 ≤ halo/w+1 := add_nonneg (div_nonneg hn hw.le) zero_le_one
   have count := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥T)
     tag loc inj (fun u j ↦ origin u.1.val j / w) radius (fun u _ ↦ (spec u).2.2.2)
@@ -390,7 +391,8 @@ theorem selected_periodic_key
       (fun _ => rad/(step:ℝ)) (fun _ => sep) located o P O m selected
     intro i hi j hj same
     refine @pin i hi j hj (Prod.ext ?_ (congrArg (fun t => t.2.2.2.1) same))
-    exact Prod.ext (congrArg Prod.fst same)
+    have ownerEq := congrArg Prod.fst same
+    exact Prod.ext ownerEq
       (Prod.ext (congrArg (fun t => t.2.1) same) (congrArg (fun t => t.2.2.1) same))
 #print axioms selected_periodic_key
 
