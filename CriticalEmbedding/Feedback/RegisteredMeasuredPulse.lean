@@ -143,11 +143,48 @@ local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "slowΦ" => masterSlowMap (fundedTorusAxis n) raw
 
+/-- Every chosen geometric representative is paid before any visit. With
+`full=false`, forget all but one representative, recovering the original
+existential consumer. -/
+def RegisteredOwnerRange {slots : ℕ} {U : PrefixChartCollars atlas slots} {patch : M → Set M}
+    (rooms : FundedPolarChartCover atlas U patch) (full : Bool) (serve : M → M → Prop) : Prop :=
+  if full then
+    ∀ x a : M, a ∈ rooms.centers → x ∈ (atlas.chart (rooms.chart a)).source →
+      atlas.chart (rooms.chart a) x ∈
+        Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8) → serve x a
+  else ∀ x : M, ∃ a∈rooms.centers, serve x a
+
+theorem RegisteredOwnerRange.mono {slots : ℕ} {U : PrefixChartCollars atlas slots} {patch : M → Set M}
+    {rooms : FundedPolarChartCover atlas U patch} {full : Bool} {P Q : M → M → Prop}
+    (paid : RegisteredOwnerRange rooms full P)
+    (map : ∀ x a, a∈rooms.centers → P x a → Q x a) : RegisteredOwnerRange rooms full Q := by
+  cases full
+  · change ∀ x : M, ∃ a∈rooms.centers, P x a at paid
+    change ∀ x : M, ∃ a∈rooms.centers, Q x a
+    intro x
+    obtain ⟨a,mem,p⟩ := paid x
+    exact ⟨a,mem,map x a mem p⟩
+  · intro x a mem src core
+    exact map x a mem (paid x a mem src core)
+
+theorem RegisteredOwnerRange.of_all {slots : ℕ} {U : PrefixChartCollars atlas slots} {patch : M → Set M}
+    {rooms : FundedPolarChartCover atlas U patch} {full : Bool} {P : M → M → Prop}
+    (paid : ∀ x a : M, a ∈ rooms.centers → x ∈ (atlas.chart (rooms.chart a)).source →
+      atlas.chart (rooms.chart a) x ∈
+        Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8) → P x a) :
+    RegisteredOwnerRange rooms full P := by
+  cases full
+  · change ∀ x : M, ∃ a∈rooms.centers, P x a
+    intro x
+    obtain ⟨a,ha,src,core⟩ := rooms.covers x
+    exact ⟨a,ha,paid x a ha src core⟩
+  · exact paid
+
 /-- The actual initial material point before any failed iterate is chosen.
 The only preassigned objects in the comparison row are the original free packet,
 the selected radius and the material charts. The late phase, point, frame and
 actual installation are shared with the complete derivative, not priced anew. -/
-def RegisteredPulseAt (Reg Lab : Type*) [Fintype Lab]
+def RegisteredPulseFor (full : Bool) (Reg Lab : Type*) [Fintype Lab]
     {U₀ : PrefixChartCollars atlas bCount} {patch : M → Set M}
     (rooms : FundedPolarChartCover atlas U₀ patch) (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
     (basis₀ : Module.Basis (Fin n) ℝ Model) (chart : «ι» → M) (tol nominal : ℝ)
@@ -155,7 +192,7 @@ def RegisteredPulseAt (Reg Lab : Type*) [Fintype Lab]
   qFrame+n = criticalDim n ∧
   ∃ names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Fin axisWidth),
   ∃ p : FiniteInstallationFamily.Scale, ∃ held:ℝ, 1≤held ∧
-  ∀ x:M, ∃ a∈rooms.centers, ∀ C₀ : «ι»→Model,∃ y:Model,
+  RegisteredOwnerRange rooms full fun x a => ∀ C₀ : «ι»→Model,∃ y:Model,
     let i := rooms.chart a
     let c := chart i
     let e := extChartAt IM c
@@ -198,13 +235,23 @@ def RegisteredPulseAt (Reg Lab : Type*) [Fintype Lab]
     DifferentiableAt ℝ actual y ∧
     Dist.dist (physicalShapeJetAt actual y) (row,fast) ≤ 3*tol/8
 
+abbrev RegisteredPulseAt (Reg Lab : Type*) [Fintype Lab]
+    {U₀ : PrefixChartCollars atlas bCount} {patch : M → Set M}
+    (rooms : FundedPolarChartCover atlas U₀ patch) (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
+    (basis₀ : Module.Basis (Fin n) ℝ Model) (chart : «ι» → M) (tol nominal : ℝ)
+    (F₀ : M → CriticalEmbedding.E (criticalDim n)) (e₀ : FiniteInstallationFamily.Scale) (μ₀ : ℝ) : Prop :=
+  RegisteredPulseFor («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+    false Reg Lab rooms tensor basis₀ chart tol nominal F₀ e₀ μ₀
+
 private abbrev registeredWindowFromValid {Reg Lab : Type*} [Fintype Lab] {slots J : ℕ}
     {w : Window Reg Lab (Fin slots) (Fin 2) n (criticalDim n) (criticalDim n)}
     {K Ω : Set Model} {init : MainPacket.Event Lab (criticalDim n) → ℝ}
     (_good : w.Valid J K Ω init) := w
 
 include hh seed q spray rawSmooth core copies in
-theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrder : ℕ)
+theorem elect_curvature_with_registered_pulse_for (full : Bool) (observer : ℕ → ℕ) (shapeOrder : ℕ)
     (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (tol : ℝ) (tolPos : 0<tol)
@@ -233,10 +280,10 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
       ConnectionInstallationUnder (jointConnectionOrder n observer) atlas g h₇
         (fun x => s • height x) cb db shapeOrder
         (fun early fixed Fstar e μ => ConnectionCurvatureRows atlas shapeOrder early fixed Fstar e μ ∧
-          RegisteredPulseAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+          RegisteredPulseFor («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
            (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
            (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
-           (Register n) regLabel rooms tensor basis₀ chart tol nominal Fstar e μ) := by
+           full (Register n) regLabel rooms tensor basis₀ chart tol nominal Fstar e μ) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distance
   obtain ⟨nominal,pricePos,priceAt⟩ := registered_early_material_price
@@ -466,16 +513,47 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
       (width:=width) (pulseWidth:=p) (doors:=doors) refSmooth refImm regular ranged (lt_of_lt_of_le zero_lt_one heldPos) solved
       (bCount+1) le_rfl
     refine ⟨dim,names,p,held,heldPos,?_⟩
-    intro x
-    obtain ⟨anchor,ha,supply⟩ := funded_polar_complete_target (width:=width) (pulseWidth:=p)
-      (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors)
-      (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-      (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
-      tensor basis₀ refSmooth solved heldPos ranged (fun l => (layer l).1) refImm rad geom rot
-      hd hsf hds smoothWeight chart charts x
-    refine ⟨anchor,ha,?_⟩
-    intro centers
-    obtain ⟨y,hy,value,location,insideWindow,serve⟩ := supply centers
+    refine RegisteredOwnerRange.of_all ?_
+    intro x anchor ha source insideWindow centers
+    let i₀ := rooms.chart anchor
+    let y := (e:ℝ)⁻¹ • (atlas.chart i₀ x - centers i₀)
+    have value : centers i₀+(e:ℝ) • y = atlas.chart i₀ x := by
+      dsimp only [y]
+      rw [smul_smul,mul_inv_cancel₀ e.property.ne',one_smul]
+      abel
+    have hy : centers i₀+(e:ℝ) • y ∈ (extChartAt IM (chart i₀)).target := by
+      rw [value,←charts i₀]
+      exact (atlas.chart i₀).map_source source
+    have location : (extChartAt IM (chart i₀)).symm (centers i₀+(e:ℝ) • y)=x := by
+      rw [value,←charts i₀]
+      exact (atlas.chart i₀).left_inv source
+    have original := funded_polar_cutoff_full_jet_at_seed_price («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+      (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+      (σ:=χ) (strength:=held) (weight:=weight) (u:=u) (materialHeight:=height) (h₀:=s) (h₇:=h₇)
+      (hu:=pl.smooth) (heightSmooth:=hh) (hi:=pl.immersive) (door:=pl.door) (weak:=weak) (fields:=fields)
+      (radii:=width) (slopes:=amplitude₀) (rp:=p) (up:=pulse₀) (polarGap:=doors)
+      (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray)
+      (parameter:=q) (ord:=ord t) (pulseRatio:=pulseR t) (terminalRatio:=termR τ t)
+      tensor refSmooth rawSmooth solved.2.1 heldPos ranged (fun l => (layer l).1) basis₀ g
+      refImm rad geom rot hd hsf hds smoothWeight chart charts anchor
+    have selected := original.2 (centers i₀) e y hy (by rw [value]; exact Metric.ball_subset_closedBall insideWindow)
+    have validCut : tsupport (atlas.cutoff i₀)⊆(extChartAt IM (chart i₀)).target := by
+      rw [←charts i₀]
+      exact atlas.supportCutoff i₀
+    have positivePrice := fundedObservationPrices_positive basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight
+      (fun h x => (fields.2.1 h x).2) radius₁ B spray q (chart i₀) tensor smoothWeight
+      rawSmooth hd hsf hds solved.2.1 (originalCutoffBody atlas chart i₀)
+      (originalCutoffBody_compact atlas chart i₀ validCut) (originalCutoffBody_source atlas chart i₀ validCut)
+    have operator := ElectedFullJetReadAt.complete_operator («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+      (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+      (σ:=χ) (strength:=held) (weight:=weight) (u:=u) (height:=physicalHeight) (h₀:=s)
+      (hu:=pl.smooth) (hh:=inventoryHeight_smooth «D» hh) (hi:=pl.immersive) (door:=pl.door)
+      (weak:=weak) (fields:=fields) (radii:=width) (slopes:=amplitude₀) (rp:=p) (up:=pulse₀)
+      (gap:=doors) (names:=names) (S:=seeds.original anchor) (basis:=seeds.basis anchor)
+      (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
+      (ord:=ord t) (pulseRatio:=pulseR t) (terminalRatio:=termR τ t)
+      tensor basis₀ (chart i₀) (centers i₀) e y hy _ _ _
+      positivePrice.1.le positivePrice.2.le original.1.le selected
     refine ⟨y,?_⟩
     intro i loc inv center point
     refine ⟨hy,value,location,by rw [show point=atlas.chart i x from value]; exact insideWindow,?_⟩
@@ -510,7 +588,13 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
         have pulseAt : a / (base:ℝ) * (p:ℝ) = a * prefixRatio t (Fin.last bCount) :=
           physicalRates.2.1.symm
         simpa only [ordinaryAt,pulseAt] using! axisPaid) (paidCut anchor)
-    have native := (serve (starts i center)).2 (tol/2) acquired.2.2 (feesAt anchor ha).le
+    have native := OriginalPolarShapeJetAt.frozen_target (width:=width) (pulseWidth:=p) (names:=names)
+      (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=pl) (doors:=doors)
+      (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
+      tensor basis₀ i loc anchor (charts i) center (starts i center) (tol/2) acquired.2.2 y hy _ _ _
+      operator (feesAt anchor ha).le (show center+(e:ℝ) • y ∈
+        Metric.ball (atlas.chart i anchor) (rooms.radius anchor/8) from value.symm ▸ insideWindow)
     have frozen := original_polar_frozen_packet (width:=width) (pulseWidth:=p)
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=e)
@@ -535,6 +619,46 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
     rw [frozen.1,frozen.2] at price
     exact price.le.trans (by linarith)
 
+include hh seed q spray rawSmooth core copies in
+theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrder : ℕ)
+    (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (tol : ℝ) (tolPos : 0<tol)
+    (buy : jointConnectionOrder n observer 1 ≤ shapeOrder)
+    (cut : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : ElectedFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B refImm q)
+    (smoothWeight : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
+    ∃ nominal > (0:ℝ), ∃ U : PrefixChartCollars atlas bCount, ∃ charge > (0:ℝ),
+    (∀ G : ℕ, BufferedComponentInvoice («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (spray:=spray) (q:=installationRawColumn (n:=n) q) (σ:=χ)
+      (weight:=weight) (weak:=weak) (fields:=fields) h₇ core copies U G charge) ∧
+    ∀ rooms : FundedPolarChartCover atlas U (referencePolarPatch f),
+      ConnectionInstallationUnder (jointConnectionOrder n observer) atlas g h₇
+        (fun x => s • height x) cb db shapeOrder
+        (fun early fixed Fstar e μ => ConnectionCurvatureRows atlas shapeOrder early fixed Fstar e μ ∧
+          RegisteredPulseAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+           (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+           (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+           (Register n) regLabel rooms tensor basis₀ chart tol nominal Fstar e μ) := by
+  exact elect_curvature_with_registered_pulse_for
+    (hh:=hh) (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (atlas:=atlas) false observer shapeOrder tensor basis₀ chart charts tol tolPos buy cut refSmooth refImm
+    rad geom rot smoothWeight regular ranged hsf hds hd outer layer (@firsts) hn hz solved prices
+
+#print axioms elect_curvature_with_registered_pulse_for
 #print axioms elect_curvature_with_registered_pulse
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
