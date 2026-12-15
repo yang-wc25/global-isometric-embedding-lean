@@ -14,7 +14,7 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2900000
 set_option synthInstance.maxHeartbeats 180000
-
+set_option synthInstance.maxSize 1024
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "Pos" => {d : ℝ // 0 < d}
@@ -41,7 +41,7 @@ def freshRadial_gamma (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin n) (p : Pai
   let R := (A.adjoint.comp A).inverse.comp A.adjoint
   let L := (InnerProductSpace.toDual ℝ X (en i)).comp R
   let B := (ContinuousLinearMap.compL ℝ X Y ℝ L).comp p.2
-  -integerFeedbackStressRead j B
+  (-(integerFeedbackStressRead j B))
 
 theorem freshRadial_gram_homogeneous (L : DF)
     (imm : Function.Injective L) (u b : ℝ) (nu : u ≠ 0) (h : Y) :
@@ -92,7 +92,7 @@ theorem freshRadial_connection_identity (j : S ≃ₗ[ℝ] SymmetricSquare X) (i
     have scale := freshRadial_gram_homogeneous A imm c b live (H x y)
     dsimp only at scale
     rw [scale,real_inner_smul_right,real_inner_comm (en i)]
-    simp only [fderiv_const,ContinuousLinearMap.zero_apply,inner_zero_left]
+    simp only [fderiv_fun_const,Pi.zero_apply,ContinuousLinearMap.zero_apply,inner_zero_left]
     ring
   change -integerFeedbackStressRead j B = b • ((1/2:ℝ) • integerFeedbackStressRead j Q)
   rw [eq,map_smul,smul_smul,←neg_smul]
@@ -125,15 +125,18 @@ theorem freshRadial_gamma_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin 
   have first : ContDiffAt ℝ ∞ (fun q : Pair => q.1) p := contDiffAt_fst
   have Ad : ContDiffAt ℝ ∞ (fun q : Pair => q.1.adjoint) p :=
     adj.toContinuousLinearMap.contDiff.contDiffAt.comp p first
-  have inv : ContDiffAt ℝ ∞ (fun q : Pair => (q.1.adjoint.comp q.1).inverse) p :=
-    ((frame_gram_positive_invertible p.1 imm).2.2.contDiffAt_map_inverse (n:=∞)).comp p
-      (Ad.clm_comp first)
+  have smoothInv : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse (p.1.adjoint.comp p.1) :=
+    (frame_gram_positive_invertible p.1 imm).2.2.contDiffAt_map_inverse (n := ∞)
+  have inv := smoothInv.comp p (Ad.clm_comp first)
   let g := fun q : Pair => (InnerProductSpace.toDual ℝ X (en i)).comp
     ((q.1.adjoint.comp q.1).inverse.comp q.1.adjoint)
   have rg : ContDiffAt ℝ ∞ g p := contDiffAt_const.clm_comp (inv.clm_comp Ad)
-  have h : ContDiffAt ℝ ∞ (fun q : Pair => (ContinuousLinearMap.compL ℝ X Y ℝ (g q)).comp q.2) p :=
-    ((ContinuousLinearMap.compL ℝ X Y ℝ).contDiff.contDiffAt.comp p rg).clm_comp contDiffAt_snd
-  exact ((integerFeedbackStressRead j).contDiff.contDiffAt.comp p h).neg
+  let step := ContinuousLinearMap.compL ℝ X Y ℝ
+  have upper : ContDiffAt ℝ ∞ step (g p) := step.contDiff.contDiffAt
+  have h := (upper.comp p rg).clm_comp
+    (show ContDiffAt ℝ ∞ (fun q : Pair => q.2) p from contDiffAt_snd)
+  have fee := ((integerFeedbackStressRead j).contDiff.contDiffAt.comp p h).neg
+  exact fee
 
 open Metric in
 theorem freshRadial_compact_connection (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin n)
@@ -170,7 +173,8 @@ theorem freshRadial_compact_connection (j : S ≃ₗ[ℝ] SymmetricSquare X) (i 
     fun z hz => (freshRadial_gamma_smooth j i (row z) (imm z hz)).comp_contDiffWithinAt z (reg z hz)
   apply buy b Ω U row op sub reg read jets
   intro z hz
-  have active : row z ∈ K := ⟨by simpa using (live z hz).1,mem_iInter.mpr (live z hz).2⟩
+  have active : row z ∈ K := ⟨by rw [mem_closedBall,dist_zero_right]; exact (live z hz).1,
+    mem_iInter.mpr (live z hz).2⟩
   exact ⟨smooth _ active,fun l hl => by simpa only [Nat.add_zero] using price () l hl _ active⟩
 
 /-- Uniform constant-covector charges with *only* the scale-adjusted
@@ -196,7 +200,7 @@ theorem freshRadial_gamma_sector (j : S ≃ₗ[ℝ] SymmetricSquare X)
     ⟨base.smooth,base.smooth.of_le (by simp),base.budget.2.1,
       fun l hl => base.budget.2.2 l (by omega)⟩
   have smoothH : ContDiffOn ℝ ∞ H Ω :=
-    (jet₁.smooth.fderiv_of_isOpen op (m:=∞) (by simp)).const_smul _
+    (jet₁.smooth.fderiv_of_isOpen op (m:=∞) (by simp)).const_smul (b:ℝ)
   have jet₂ : ForcingJet J b Ω U H P := by
     refine ⟨smoothH,smoothH.of_le (by simp),base.budget.2.1,?_⟩
     intro l hl z hz
