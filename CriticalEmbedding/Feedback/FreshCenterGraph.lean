@@ -288,7 +288,7 @@ private theorem fresh_graph_raw_price {A B R : ℝ} (bn : 0 ≤ B)
     let obs := fun z : T₀ => x+(w:ℝ) • z.1.2
     let raw := fun z => (addr z,(w:ℝ),ρ (obs z),fun i => Q i (obs z))
     ContDiffOn ℝ ∞ raw U ∧ WeightedJetBound m w₁ {q} raw (max R (max 1 (max A B))) ∧
-    (raw q).2 ∈ Metric.closedBall 0 (max 1 (max A B)) := by
+    (raw q).2 ∈ Metric.closedBall (0:ℝ × S × (I₀ → ℝ)) (max 1 (max A B)) := by
   intro obs raw
   let T := max 1 (max A B)
   let P : T₀ →L[ℝ] X₀ := (ContinuousLinearMap.snd ℝ (ℝ × V) X₀).comp
@@ -323,7 +323,7 @@ private theorem fresh_graph_raw_price {A B R : ℝ} (bn : 0 ≤ B)
   have charged := fresh_graph_pair opU hq sa sp pa pp
 
   refine ⟨rt,charged,?_⟩
-  change part q ∈ Metric.closedBall 0 T
+  change part q ∈ Metric.closedBall (0:ℝ × S × (I₀ → ℝ)) T
   rw [Metric.mem_closedBall,dist_zero_right]
   simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using pp.2 0 (Nat.zero_le _) q (mem_singleton q)
   
