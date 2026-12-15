@@ -18,7 +18,7 @@ local notation "X" => CriticalEmbedding.E n
 local notation "Pos" => {t : ℝ // 0 < t}
 
 section Aggregate
-variable {J r N : ℕ} {O : Set X} {w : Pos}
+variable {J r N : ℕ} {O : Set (CriticalEmbedding.E n)} {w : Pos}
     {gain band price ratio B : ℝ}
 
 private theorem measured_sheet_sum
@@ -32,7 +32,7 @@ private theorem measured_sheet_sum
       ((N * band * price)*ratio*B) := by
   have each (j : Fin r) (_ : j ∈ (Finset.univ : Finset (Fin r))) :
       ForcingJet J w O O (f j) (band * ratio * (price * (B/gain))) :=
-    ⟨smooth j,(smooth j).of_le (by simp),by positivity,fun k hk x hx ↦ jet j x hx k hk⟩
+    ⟨smooth j,(smooth j).of_le (by simp : (J : ℕ∞ω) ≤ ∞),by positivity,fun k hk x hx ↦ jet j x hx k hk⟩
   have total := ForcingJet.scale op Subset.rfl gain
     (ForcingJet.sum op Subset.rfl Finset.univ f (fun _ ↦ band * ratio * (price * (B/gain))) each)
   rw [abs_of_pos gp,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at total
@@ -77,8 +77,8 @@ theorem measured_sheet_change
     (signed : ∀ j x, x ∈ O → «D» j x = (V j x - V₀ j x) - (W j x - W₀ j x))
     (jet : ∀ j, ∀ x ∈ O, ∀ k ≤ J, (w:ℝ)^k * ‖iteratedFDeriv ℝ k («D» j) x‖ ≤
         band * ratio * (price * (B/gain))) :
-    ForcingJet J w O O ((fun x ↦ gain * ((∑ j, V j x) - ∑ j, V₀ j x)) -
-      fun x ↦ gain * ((∑ j, W j x) - ∑ j, W₀ j x)) ((N * band * price)*ratio*B) := by
+    ForcingJet J w O O ((fun x : CriticalEmbedding.E n ↦ gain * ((∑ j, V j x) - ∑ j, V₀ j x)) -
+      fun x : CriticalEmbedding.E n ↦ gain * ((∑ j, W j x) - ∑ j, W₀ j x)) ((N * band * price)*ratio*B) := by
   have valid (j : Fin r) : ContDiffOn ℝ ∞ («D» j) O := by
     obtain ⟨v,v₀,w,w₀⟩ := smooth j
     exact ((v.sub v₀).sub (w.sub w₀)).congr (fun x hx ↦ signed j x hx)
