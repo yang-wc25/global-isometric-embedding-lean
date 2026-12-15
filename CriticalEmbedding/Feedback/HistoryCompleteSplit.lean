@@ -557,15 +557,20 @@ theorem history_promoted_slots {H : ℕ}
     rw [h]
     exact bound
   · have below : g ≤ g+2 := by omega
-    have ratio : max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)) = 1 := by
-      have same : D₀.exponent = fineₛ := width
-      rw [same]
-      change max 1 ((v:ℝ)/(v:ℝ)) = 1
-      rw [div_self v.property.ne',max_self]
-    have jets := read g below v
-    dsimp only at jets
-    rw [ratio,one_pow,one_mul] at jets
-    exact jets
+    -- The promoted seed changed the price field, not the word or its
+    -- exponent. Read that exponent from the common word before repricing.
+    let pair := fun p : ℝ =>
+      ForcingJet g v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) p ∧
+      ForcingJet g v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) p
+    let w : ℝ := Real.sqrt (site.amplitude ^ base.exponent)
+    have same : w = (v:ℝ) := by
+      dsimp only [w]
+      exact congrArg (fun t : ℝ => Real.sqrt (site.amplitude ^ t))
+        (show base.exponent = fineₛ from width)
+    have fee : (max (1:ℝ) ((v:ℝ) / w)) ^ g * f = f := by
+      rw [same,div_self v.property.ne',max_self,one_pow,one_mul]
+    have jets : pair ((max (1:ℝ) ((v:ℝ) / w)) ^ g * f) := read g below v
+    exact (congrArg pair fee).mp jets
 
 local notation "hiChart" => (returnedVelocityChartPrice
   (site.atlas.returnedVelocityTransition site.window site.closed site.inside g) g)
