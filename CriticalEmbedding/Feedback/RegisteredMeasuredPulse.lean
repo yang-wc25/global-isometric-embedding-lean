@@ -406,7 +406,7 @@ theorem elect_curvature_with_registered_pulse (observer : ℕ → ℕ) (shapeOrd
       (And.left (And.right (And.right (And.right (And.right fields)))))
       width amplitude₀ p pulse₀ doors x)
   obtain ⟨_,_,_,relative,_⟩ := installed.2.2.2.2 (fun _ => 0)
-  refine ⟨_,e,narrow.trans (min_le_left _ _),small,installed,measured,
+  refine ⟨_,e,narrow.trans ((min_le_left _ _).trans (min_le_left _ _)),small,installed,measured,
     service _ e _ hμ unit installed.1 relative ?_,?_,?_⟩
   · intro centers i y hy j hj order
     have enough : j ≤ G := (order.trans buy).trans
