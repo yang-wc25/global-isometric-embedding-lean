@@ -101,6 +101,11 @@ theorem freshRadial_connection_identity (j : S ≃ₗ[ℝ] SymmetricSquare X) (i
   change -((-(b/2))*integerFeedbackStressRead j Q w) = b*(1/2)*integerFeedbackStressRead j Q w
   ring
 
+private theorem freshRadial_post (U V : Type*)
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    ContDiff ℝ ∞ (ContinuousLinearMap.compL ℝ U V ℝ) :=
+  (ContinuousLinearMap.compL ℝ U V ℝ).contDiff
+
 /-- Smoothness is checked at every full-rank first derivative. No bound on
 the unscaled second derivative is required. -/
 theorem freshRadial_gamma_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin n)
@@ -134,10 +139,7 @@ theorem freshRadial_gamma_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin 
   let g := fun q : Pair => (InnerProductSpace.toDual ℝ X (en i)).comp
     ((q.1.adjoint.comp q.1).inverse.comp q.1.adjoint)
   have rg : ContDiffAt ℝ ∞ g p := contDiffAt_const.clm_comp (inv.clm_comp Ad)
-  let step := ContinuousLinearMap.compL ℝ X Y ℝ
-  have upper : ContDiffAt ℝ ∞ step (g p) :=
-    step.toLinearMap.toContinuousLinearMap.contDiff.contDiffAt
-  have h := (upper.comp p rg).clm_comp
+  have h := ((freshRadial_post X Y).contDiffAt.comp p rg).clm_comp
     (show ContDiffAt ℝ ∞ (fun q : Pair => q.2) p from contDiffAt_snd)
   have fee := ((integerFeedbackStressRead j).contDiff.contDiffAt.comp p h).neg
   exact fee
@@ -203,6 +205,20 @@ private theorem jointFee_price {U V : Type*} [NormedAddCommGroup U] [NormedSpace
   change (A z,H z)=(A z,0)+(0,H z)
   simp
 
+private theorem freshRadial_charge_next {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {J : ℕ} {b : Pos} {Ω B : Set X} {A : X → U} {P : ℝ}
+    (op : IsOpen Ω) (sub : B ⊆ Ω) (base : ForcingJet (J+1) b Ω B A P) :
+    ForcingJet J b Ω B ((b:ℝ) • fderiv ℝ A) P := by
+  have reg := base.smooth.fderiv_of_isOpen op (m:=∞) (by simp)
+  have scaled := reg.const_smul (b:ℝ)
+  refine ⟨scaled,scaled.of_le (by simp),base.budget.2.1,?_⟩
+  intro l hl z hz
+  have smooth : ContDiffAt ℝ l (fderiv ℝ A) z :=
+    (reg.contDiffAt (op.mem_nhds (sub hz))).of_le (by simp)
+  rw [iteratedFDeriv_const_smul_apply smooth,norm_smul,Real.norm_eq_abs,
+    abs_of_pos b.property,norm_iteratedFDeriv_fderiv,←mul_assoc,←pow_succ]
+  exact base.budget.2.2 (l+1) (by omega) z hz
+
 /-- Uniform constant-covector charges with *only* the scale-adjusted
 immersed derivative and its next weighted jet supplied by the installer. -/
 theorem freshRadial_gamma_sector (j : S ≃ₗ[ℝ] SymmetricSquare X)
@@ -223,18 +239,7 @@ theorem freshRadial_gamma_sector (j : S ≃ₗ[ℝ] SymmetricSquare X)
   have jet₁ : ForcingJet J b Ω U A P :=
     ⟨base.smooth,base.smooth.of_le (by simp),base.budget.2.1,
       fun l hl => base.budget.2.2 l (by omega)⟩
-  have smoothH : ContDiffOn ℝ ∞ H Ω :=
-    (jet₁.smooth.fderiv_of_isOpen op (m:=∞) (by simp)).const_smul (b:ℝ)
-  have jet₂ : ForcingJet J b Ω U H P := by
-    refine ⟨smoothH,smoothH.of_le (by simp),base.budget.2.1,?_⟩
-    intro l hl z hz
-    have smooth : ContDiffAt ℝ l (fderiv ℝ A) z :=
-      ((base.smooth.fderiv_of_isOpen op (m:=∞) (by simp)).contDiffAt
-        (op.mem_nhds (sub hz))).of_le (by simp)
-    unfold H
-    rw [iteratedFDeriv_const_smul_apply smooth,norm_smul,Real.norm_eq_abs,
-      abs_of_pos b.property,norm_iteratedFDeriv_fderiv,←mul_assoc,←pow_succ]
-    exact base.budget.2.2 (l+1) (by omega) z hz
+  have jet₂ : ForcingJet J b Ω U H P := freshRadial_charge_next op sub base
   have joint : ForcingJet J b Ω U pair price := jointFee_price op sub jet₁ jet₂
   have injection (z : X) (hz : z ∈ Ω) : Injective (pair z).1 :=
     by
