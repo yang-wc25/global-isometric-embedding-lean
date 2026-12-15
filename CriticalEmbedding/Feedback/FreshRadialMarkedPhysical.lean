@@ -58,6 +58,10 @@ local notation "Axis" => (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
 local notation "Mark" => (Matrix (Fin n) (Fin n) ℂ × StrongDual ℝ X)
 local notation "Pair" => Matrix (Fin n) (Fin 2) ℂ
 
+private theorem measured_zero_ball {V : Type*} [NormedAddCommGroup V]
+    (x : V) {r : ℝ} (value : ‖x‖ ≤ r) : x ∈ closedBall (0:V) r := by
+  rw [mem_closedBall,dist_zero_right]
+  exact value
 
 /-- A single parameter room chosen before the installation. The only
 variable data are the measured raw mark, the bounded projection derivative
@@ -135,8 +139,9 @@ theorem native_room (j : S ≃ₗ[ℝ] SymmetricSquare X)
   have inputs : (fun a => c.inclusion z (basis₀ a), T.frequency p,
       fderiv ℝ (graphMaterialProjection N) z, W.symm.toContinuousLinearMap,
       fun i l => nativeRoot (T.hessian p) i l) ∈ phys :=
-    ⟨lay, ⟨_,mark,rfl⟩, mem_closedBall.mpr (by rw [dist_zero_right]; exact diff),
-      mem_closedBall.mpr (by rw [dist_zero_right]; exact (frame _ mark).1), ⟨_,mark,rfl⟩⟩
+    ⟨lay, ⟨_,mark,rfl⟩,
+      measured_zero_ball (fderiv ℝ (graphMaterialProjection N) z) diff,
+      measured_zero_ball W.symm.toContinuousLinearMap (frame _ mark).1, ⟨_,mark,rfl⟩⟩
   have left₀ : (fun i a => T.left basis₀ p i a) ∈ lhs := by
     rw [show lhs = closedBall (0:Lens) (2*fee) from rfl,mem_closedBall,dist_zero_right]
     refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr (fun l =>
