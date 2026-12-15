@@ -776,17 +776,10 @@ private theorem two_raw_labels_law' {Key : Type*} [Fintype Key] [DecidableEq Key
   rw [exactRead]
   exact h₂.comp (h₁.symm reindex)
 
-/-- **Self-Contained Joint LLL Avoidance on `Key` (for `Key = KeyL ⊕ KeyR` with `m = mL + mR`)**:
-Given single-coordinate ordinary failure bounds `≤ single` and pairwise mixed-pencil determinant
-failure bounds `≤ pair` on the unconditioned laws `μ a`, plus the conditioned stratum floor
-`reserve ≤ μ a (U a)` and the LLL inequality
-`Real.exp 1 * (single / reserve + pair / reserve^2) * ((4 * (82 * m^4) : ℕ) + 1 : ℝ) < 1`,
-produces ONE joint draw `ω : ∀ a : Key, ↥(U a)` simultaneously satisfying:
-1. Ordinary avoidance `∀ a, a ∈ zone a → (ω a).val ∉ ordBad a`, AND
-2. Existential anchor-determinant lower bound for EVERY local mixed word `full : Key →₀ ℤ`:
-   `2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 → (∀ a b ∈ full.support, b ∈ zone a) →
-     ∃ a ∈ full.support, tol < |(pencil a (∑ b ∈ full.support, ((full b : ℝ) * (ref / wave b)) • frozen a b (ω b).val)).det|`! -/
-theorem twoSchedule_quartic_joint_avoidance_direct
+/-- One independent draw. The chosen anchor carries its own time scale and determinant
+floor. Its nomination is fixed when the shifted two-label estimate is supplied,
+not after the draw. -/
+theorem twoSchedule_quartic_joint_avoidance_nominated
     {Key V J : Type*} [Fintype Key] [DecidableEq Key] [Fintype J] [DecidableEq J]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V]
@@ -797,26 +790,26 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     (pencil : Key → V → Matrix J J ℝ) (hPencilCont : ∀ a, Continuous (fun v => (pencil a v).det))
     (ordBad : ∀ a, Set (Θ a))
     (frozen : ∀ a b : Key, Θ b → V) (hFrozenMeas : ∀ a b, Measurable (frozen a b))
-    (wave : Key → ℝ) (ref tol : ℝ)
+    (wave : Key → ℝ) (ref tol : Key → ℝ) (chosen : (Key →₀ ℤ) → Key → Prop)
     (zone : Key → Finset Key) (m : ℕ) (hZoneCard : ∀ a, (zone a).card ≤ m)
     (single pair : ℝ≥0)
     (ordinary : ∀ a, (μ a).real (ordBad a) ≤ single)
     (mixed : ∀ (s : Fin 4 → Fin 3) (letters : Fin 4 → Key),
       (some s, letters) ∈ twoScaleClusterTests zone →
       let w := twoScaleOccWord s letters
-      let c := fun i => (w i : ℝ) * (ref / wave i)
-      ∃ a ∈ w.support, ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : V,
+      let c := fun a i => (w i : ℝ) * (ref a / wave i)
+      ∃ a ∈ w.support, chosen w a ∧ ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : V,
         ((μ a).prod (μ b)).real {x : Θ a × Θ b |
-          |(pencil a (shift + c a • frozen a a x.1 + c b • frozen a b x.2)).det| ≤ tol} ≤ pair)
+          |(pencil a (shift + c a a • frozen a a x.1 + c a b • frozen a b x.2)).det| ≤ tol a} ≤ pair)
     (hLLL : Real.exp 1 * ((single : ℝ) / reserve + (pair : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1) :
     ∃ pick : (a : Key) → ↥(U a),
       (∀ a, a ∈ zone a → (pick a).val ∉ ordBad a) ∧
       ∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
         (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
-        ∃ a ∈ full.support,
-          let coeff := fun b : Key => (full b : ℝ) * (ref / wave b)
-          tol < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b (pick b).val)).det| := by
+        ∃ a ∈ full.support, chosen full a ∧
+          let coeff := fun b : Key => (full b : ℝ) * (ref a / wave b)
+          tol a < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b (pick b).val)).det| := by
   let tests := twoScaleClusterTests zone
   let fiber (a : Key) := (μ a).comap ((↑) : U a → Θ a)
   have total (a : Key) : fiber a univ = μ a (U a) := comap_subtype_coe_univ (μ a) (opened a)
@@ -833,8 +826,8 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     | none => {t | (t 0).val ∈ toMeasurable (μ (e.2 0)) (ordBad (e.2 0))}
     | some s => {t | 2 ≤ (twoScaleOccWord s e.2).support.card ∧
         |(pencil (anchorOf e) (∑ i : Fin 4,
-          ((twoScaleOccSign (s i) : ℝ) * (ref / wave (e.2 i))) •
-            frozen (anchorOf e) (e.2 i) (t i).val)).det| ≤ tol}
+          ((twoScaleOccSign (s i) : ℝ) * (ref (anchorOf e) / wave (e.2 i))) •
+            frozen (anchorOf e) (e.2 i) (t i).val)).det| ≤ tol (anchorOf e)}
   have hBadMeas (e : TwoScaleClusterTest Key) : MeasurableSet (badLocal e) := by
     rcases e with ⟨tag, letters⟩
     cases tag with
@@ -891,17 +884,17 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     | some s =>
       let e : TwoScaleClusterTest Key := (some s, letters)
       let w := twoScaleOccWord s letters
-      let c := fun i => (w i : ℝ) * (ref / wave i)
       let a := (mixed s letters he).choose
+      let c := fun i => (w i : ℝ) * (ref a / wave i)
       have haSpec := (mixed s letters he).choose_spec
-      obtain ⟨b, hb, hne, hPairBd⟩ := haSpec.2
+      obtain ⟨b, hb, hne, hPairBd⟩ := haSpec.2.2
       have hAnc : anchorOf e = a := by
         show (if ok : (some s, letters) ∈ tests then (mixed s letters ok).choose else letters 0) = a
         split_ifs with h
         · rfl
         · exact absurd he h
       let B : Set ((i : Key) → Θ i) :=
-        {v | |(pencil a (∑ i ∈ w.support, c i • frozen a i (v i))).det| ≤ tol}
+        {v | |(pencil a (∑ i ∈ w.support, c i • frozen a i (v i))).det| ≤ tol a}
       have hBmeas : MeasurableSet B := by
         apply measurableSet_le _ measurable_const
         exact continuous_abs.measurable.comp ((hPencilCont a).measurable.comp
@@ -923,7 +916,7 @@ theorem twoSchedule_quartic_joint_avoidance_direct
         let shift := ∑ i ∈ tail.attach, c i.val • frozen a i.val (y ⟨i.val, hirrel _ i.property⟩).val
         let read := fun x : (i : {j : Key // pS j}) → Θ i.val => (x ⟨a, Or.inl rfl⟩, x ⟨b, Or.inr rfl⟩)
         let tested : Set (Θ a × Θ b) :=
-          {z | |(pencil a (shift + c a • frozen a a z.1 + c b • frozen a b z.2)).det| ≤ tol}
+          {z | |(pencil a (shift + c a • frozen a a z.1 + c b • frozen a b z.2)).det| ≤ tol a}
         have htm : MeasurableSet tested := by
           apply measurableSet_le _ measurable_const
           exact continuous_abs.measurable.comp ((hPencilCont a).measurable.comp
@@ -957,7 +950,7 @@ theorem twoSchedule_quartic_joint_avoidance_direct
             (MeasurableEquiv.piEquivPiSubtypeProd Θ pS).symm (x, fun i => (y i).val) ∈ B} =
             read ⁻¹' tested := by
           ext x
-          change |(pencil a _).det| ≤ tol ↔ |(pencil a _).det| ≤ tol
+          change |(pencil a _).det| ≤ tol a ↔ |(pencil a _).det| ≤ tol a
           rw [hcoords x]
         have hpres := two_raw_labels_law' Θ μ a b hne'
         rw [hsame, hpres.measureReal_preimage htm.nullMeasurableSet]
@@ -965,14 +958,14 @@ theorem twoSchedule_quartic_joint_avoidance_direct
       rw [hCard] at hSec
       have hSub : A e ⊆ {x : Ω | (fun i => (x i).val) ∈ B} := by
         intro x hx
-        have hid := twoScaleOccWord_read s letters (fun i => (ref / wave i) • frozen a i (x i).val)
+        have hid := twoScaleOccWord_read s letters (fun i => (ref a / wave i) • frozen a i (x i).val)
         dsimp only at hid
         simp only [smul_smul] at hid
         have hdet := hx.2
         rw [hAnc] at hdet
-        change |(pencil a (∑ i ∈ w.support, c i • frozen a i (x i).val)).det| ≤ tol
+        change |(pencil a (∑ i ∈ w.support, c i • frozen a i (x i).val)).det| ≤ tol a
         rw [show (∑ i ∈ w.support, c i • frozen a i (x i).val) =
-          ∑ i : Fin 4, ((twoScaleOccSign (s i) : ℝ) * (ref / wave (letters i))) •
+          ∑ i : Fin 4, ((twoScaleOccSign (s i) : ℝ) * (ref a / wave (letters i))) •
             frozen a (letters i) (x (letters i)).val from hid]
         exact hdet
       exact (measureReal_mono hSub).trans
@@ -1047,17 +1040,226 @@ theorem twoSchedule_quartic_joint_avoidance_direct
       split_ifs with h
       · rfl
       · exact absurd he h
-    refine ⟨a, heq ▸ ha, ?_⟩
+    have designated : chosen (twoScaleOccWord s l) a := (mixed s l he).choose_spec.2.1
+    refine ⟨a, heq ▸ ha, heq ▸ designated, ?_⟩
     apply lt_of_not_ge
     intro hfail
     apply hAvoid e he
     refine ⟨heq ▸ hmany, ?_⟩
     rw [hAnc]
-    have hid := twoScaleOccWord_read s l (fun i => (ref / wave i) • frozen a i (pick i).val)
+    have hid := twoScaleOccWord_read s l (fun i => (ref a / wave i) • frozen a i (pick i).val)
     dsimp only at hid
     simp only [smul_smul, heq] at hid
     rw [← hid]
     exact hfail
+#print axioms twoSchedule_quartic_joint_avoidance_nominated
+
+/-- **Self-Contained Joint LLL Avoidance on `Key` (for `Key = KeyL ⊕ KeyR` with `m = mL + mR`)**:
+Given single-coordinate ordinary failure bounds `≤ single` and pairwise mixed-pencil determinant
+failure bounds `≤ pair` on the unconditioned laws `μ a`, plus the conditioned stratum floor
+`reserve ≤ μ a (U a)` and the LLL inequality
+`Real.exp 1 * (single / reserve + pair / reserve^2) * ((4 * (82 * m^4) : ℕ) + 1 : ℝ) < 1`,
+produces ONE joint draw `ω : ∀ a : Key, ↥(U a)` simultaneously satisfying:
+1. Ordinary avoidance `∀ a, a ∈ zone a → (ω a).val ∉ ordBad a`, AND
+2. Existential anchor-determinant lower bound for EVERY local mixed word `full : Key →₀ ℤ`:
+   `2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 → (∀ a b ∈ full.support, b ∈ zone a) →
+     ∃ a ∈ full.support, tol < |(pencil a (∑ b ∈ full.support, ((full b : ℝ) * (ref / wave b)) • frozen a b (ω b).val)).det|`! -/
+theorem twoSchedule_quartic_joint_avoidance_direct
+    {Key V J : Type*} [Fintype Key] [DecidableEq Key] [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (Θ : Key → Type*) [∀ a, MeasurableSpace (Θ a)]
+    (μ : ∀ a, Measure (Θ a)) [∀ a, IsFiniteMeasure (μ a)]
+    (U : ∀ a, Set (Θ a)) (opened : ∀ a, MeasurableSet (U a))
+    (reserve : ℝ≥0) (rp : 0 < reserve) (floor : ∀ a, (reserve : ℝ≥0∞) ≤ μ a (U a))
+    (pencil : Key → V → Matrix J J ℝ) (hPencilCont : ∀ a, Continuous (fun v => (pencil a v).det))
+    (ordBad : ∀ a, Set (Θ a))
+    (frozen : ∀ a b : Key, Θ b → V) (hFrozenMeas : ∀ a b, Measurable (frozen a b))
+    (wave : Key → ℝ) (ref tol : ℝ)
+    (zone : Key → Finset Key) (m : ℕ) (hZoneCard : ∀ a, (zone a).card ≤ m)
+    (single pair : ℝ≥0)
+    (ordinary : ∀ a, (μ a).real (ordBad a) ≤ single)
+    (mixed : ∀ (s : Fin 4 → Fin 3) (letters : Fin 4 → Key),
+      (some s, letters) ∈ twoScaleClusterTests zone →
+      let w := twoScaleOccWord s letters
+      let c := fun i => (w i : ℝ) * (ref / wave i)
+      ∃ a ∈ w.support, ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : V,
+        ((μ a).prod (μ b)).real {x : Θ a × Θ b |
+          |(pencil a (shift + c a • frozen a a x.1 + c b • frozen a b x.2)).det| ≤ tol} ≤ pair)
+    (hLLL : Real.exp 1 * ((single : ℝ) / reserve + (pair : ℝ) / (reserve : ℝ) ^ 2) *
+      ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1) :
+    ∃ pick : (a : Key) → ↥(U a),
+      (∀ a, a ∈ zone a → (pick a).val ∉ ordBad a) ∧
+      ∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
+        (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
+        ∃ a ∈ full.support,
+          let coeff := fun b : Key => (full b : ℝ) * (ref / wave b)
+          tol < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b (pick b).val)).det| := by
+  obtain ⟨pick,singleton,avoids⟩ :=
+    twoSchedule_quartic_joint_avoidance_nominated Θ μ U opened reserve rp floor
+      pencil hPencilCont ordBad frozen hFrozenMeas wave (fun _ => ref) (fun _ => tol)
+      (fun _ _ => True) zone m hZoneCard single pair ordinary (fun s l h => by
+        obtain ⟨a,ha,rest⟩ := mixed s l h
+        exact ⟨a,ha,trivial,rest⟩) hLLL
+  refine ⟨pick,singleton,?_⟩
+  intro full many size visible
+  obtain ⟨a,ha,_,good⟩ := avoids full many size visible
+  exact ⟨a,ha,good⟩
+
+/-- One draw on the two old schedules plus a separate short clock.
+Only words whose *reduced* support contains a fresh station use the
+new clock and its stronger, separately purchased test. -/
+theorem twoSchedule_joint_with_short
+    {Old Fresh V J : Type*} [Fintype Old] [DecidableEq Old]
+    [Fintype Fresh] [DecidableEq Fresh] [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (Θ : Old ⊕ Fresh → Type*) [∀ a, MeasurableSpace (Θ a)]
+    (μ : ∀ a, Measure (Θ a)) [∀ a, IsFiniteMeasure (μ a)]
+    (U : ∀ a, Set (Θ a)) (opened : ∀ a, MeasurableSet (U a))
+    (reserve : ℝ≥0) (rp : 0 < reserve) (floor : ∀ a, (reserve : ℝ≥0∞) ≤ μ a (U a))
+    (pencil : Old ⊕ Fresh → V → Matrix J J ℝ)
+    (hPencilCont : ∀ a, Continuous (fun v => (pencil a v).det))
+    (frozen : ∀ a b : Old ⊕ Fresh, Θ b → V)
+    (hFrozenMeas : ∀ a b, Measurable (frozen a b))
+    {n stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (h slope gain : ℝ) (oldWave : Old → ℝ)
+    (oldZone : Old → Finset Old) (zone : Old ⊕ Fresh → Finset (Old ⊕ Fresh))
+    (included : ∀ a b, b ∈ oldZone a → Sum.inl b ∈ zone (Sum.inl a))
+    (m : ℕ) (hZoneCard : ∀ a, (zone a).card ≤ m)
+    (pair : ℝ≥0) (hLLL : Real.exp 1 * ((pair:ℝ) / (reserve:ℝ)^2) *
+      ((4 * (82 * m^4) : ℕ) + 1 : ℝ) < 1) :
+    let ref := h^(blockExponent stage+2*par.β)
+    let fast := h^(blockExponent stage+2*slope)
+    let tol := gain*h^(par.η+4*slope)
+    let wave : Old ⊕ Fresh → ℝ := Sum.elim oldWave (fun _ => fast)
+    let atTime : Old ⊕ Fresh → ℝ := Sum.elim (fun _ => ref) (fun _ => fast)
+    let atFloor : Old ⊕ Fresh → ℝ := Sum.elim (fun _ => h^par.detLoss) (fun _ => tol)
+    let tagged := fun w : (Old ⊕ Fresh) →₀ ℤ => ∃ k : Fresh, Sum.inr k ∈ w.support
+    let fresh := fun a : Old ⊕ Fresh => ∃ k : Fresh, a = Sum.inr k
+    (∀ (s : Fin 4 → Fin 3) (letters : Fin 4 → Old ⊕ Fresh),
+      (some s, letters) ∈ twoScaleClusterTests zone →
+      let w := twoScaleOccWord s letters
+      let c := fun a i => (w i:ℝ) * (atTime a / wave i)
+      ∃ a ∈ w.support, (tagged w → fresh a) ∧ ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : V,
+        ((μ a).prod (μ b)).real {x : Θ a × Θ b |
+          |(pencil a (shift + c a a • frozen a a x.1 + c a b • frozen a b x.2)).det| ≤
+            atFloor a} ≤ pair) →
+    ∃ pick : ∀ a, ↥(U a),
+      (∀ w : Old →₀ ℤ, 2 ≤ w.support.card → (∑ i ∈ w.support, |(w i:ℝ)|) ≤ 4 →
+        (∀ a ∈ w.support, ∀ b ∈ w.support, b ∈ oldZone a) →
+        ∃ a ∈ w.support, h^par.detLoss <
+          |(pencil (.inl a) (∑ b ∈ w.support, ((w b:ℝ) * (ref / oldWave b)) •
+            frozen (.inl a) (.inl b) (pick (.inl b)).val)).det|) ∧
+      ∀ w : (Old ⊕ Fresh) →₀ ℤ, tagged w → 2 ≤ w.support.card →
+        (∑ i ∈ w.support, |(w i:ℝ)|) ≤ 4 →
+        (∀ a ∈ w.support, ∀ b ∈ w.support, b ∈ zone a) →
+        ∃ k : Fresh, Sum.inr k ∈ w.support ∧ tol <
+          |(pencil (.inr k) (∑ b ∈ w.support, ((w b:ℝ) * (fast / wave b)) •
+            frozen (.inr k) b (pick b).val)).det| := by
+  intro ref fast tol wave atTime atFloor tagged fresh pairTest
+  have noExtra (a) : (μ a).real (∅ : Set (Θ a)) ≤ ((0:ℝ≥0):ℝ) := by simp
+  obtain ⟨pick,_,tests⟩ := twoSchedule_quartic_joint_avoidance_nominated
+    Θ μ U opened reserve rp floor pencil hPencilCont (fun _ => ∅) frozen hFrozenMeas
+    wave atTime atFloor (fun w a => tagged w → fresh a) zone m hZoneCard
+    0 pair noExtra pairTest (by simpa only [NNReal.coe_zero,zero_div,zero_add] using hLLL)
+  refine ⟨pick,?_,?_⟩
+  · intro w many size visible
+    let inc : Old ↪ (Old ⊕ Fresh) := ⟨Sum.inl,Sum.inl_injective⟩
+    let full := w.embDomain inc
+    have supp : full.support = w.support.map inc := rfl
+    have coeff (x : Old) : full (inc x) = w x := by simp [full]
+    have enough : 2 ≤ full.support.card := by rw [supp,Finset.card_map]; exact many
+    have bill : (∑ i ∈ full.support, |(full i:ℝ)|) ≤ 4 := by
+      rw [supp,Finset.sum_map]
+      simpa only [coeff] using size
+    have see : ∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a := by
+      rw [supp]
+      intro a ha b hb
+      obtain ⟨x,hx,rfl⟩ := Finset.mem_map.mp ha
+      obtain ⟨y,hy,rfl⟩ := Finset.mem_map.mp hb
+      exact included x y (visible x hx y hy)
+    obtain ⟨a,ha,_,good⟩ := tests full enough bill see
+    rw [supp] at ha
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_map.mp ha
+    refine ⟨x,hx,?_⟩
+    dsimp only at good
+    rw [supp,Finset.sum_map] at good
+    simpa only [coeff] using good
+  · intro w hit many size visible
+    obtain ⟨a,ha,chosen,good⟩ := tests w many size visible
+    obtain ⟨k,rfl⟩ := chosen hit
+    exact ⟨k,ha,good⟩
+#print axioms twoSchedule_joint_with_short
+
+private theorem twoScaleOccWord_mass {Key : Type*} [DecidableEq Key]
+    (s : Fin 4 → Fin 3) (l : Fin 4 → Key) :
+    let w := twoScaleOccWord s l
+    (∑ a ∈ w.support, |(w a:ℝ)|) ≤ 4 := by
+  intro w
+  let ε := fun a => if (0:ℝ) ≤ w a then (1:ℝ) else -1
+  have code (a : Key) : |(w a:ℝ)| = (w a:ℝ) • ε a := by
+    dsimp only [ε]
+    split_ifs with good
+    · rw [smul_eq_mul,mul_one,abs_of_nonneg good]
+    · rw [smul_eq_mul,mul_neg_one,abs_of_neg (lt_of_not_ge good)]
+  calc
+    _ = ∑ a ∈ w.support, (w a:ℝ) • ε a := Finset.sum_congr rfl (fun a _ => code a)
+    _ = ∑ i : Fin 4, (twoScaleOccSign (s i):ℝ) • ε (l i) := twoScaleOccWord_read s l ε
+    _ ≤ ∑ _i : Fin 4, (1:ℝ) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      have sign (d : Fin 3) : (twoScaleOccSign d:ℝ) * ε (l i) ≤ 1 := by
+        by_cases nonnegative : (0:ℝ) ≤ w (l i) <;>
+          fin_cases d <;> norm_num [twoScaleOccSign,ε,nonnegative]
+      exact sign (s i)
+    _ = 4 := by norm_num
+
+theorem short_schedule_coefficients {n stage levelsL levelsR : ℕ}
+    (par : PhysicalFeedbackParameters n stage)
+    (BankL : Fin levelsL → Type*) (BankR : Fin levelsR → Type*) (Extra : Type*)
+    (posL : 0 < levelsL) (posR : 0 < levelsR)
+    {h : ℝ} (hp : 0 < h) (small : h ≤ 1) :
+    let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
+    let e := blockExponent stage
+    let slope := e / 8192
+    let fast := h^(e+2*slope)
+    let width := twoScaleKeyWidth par h (BankL:=BankL) (BankR:=BankR)
+    let wave : Key ⊕ Extra → ℝ := Sum.elim (fun a => (width a)^2) (fun _ => fast)
+    (∀ a : Key, h^(e+2*par.β) ≤ (width a)^2 ∧ (width a)^2 ≤ h^e) ∧
+    ∀ w : (Key ⊕ Extra) →₀ ℤ, (∑ a ∈ w.support, |(w a:ℝ)|) ≤ 4 →
+      let c := fun a => (w a:ℝ)*(fast/wave a)
+      (∑ a ∈ w.support, |c a|) ≤ 4 ∧
+      (∀ a ∈ w.support, h^(2*slope) ≤ |c a|) ∧
+      (∀ j : Extra, Sum.inr j ∈ w.support → 1 ≤ |c (.inr j)|) := by
+  classical
+  intro Key e slope fast width wave
+  have old (a : Key) : h^(e+2*par.β) ≤ (width a)^2 ∧ (width a)^2 ≤ h^e := by
+    rcases a with (⟨t,_⟩|⟨t,_⟩)
+    · exact twoSchedule_bandWidth_sq_bounds par posL hp small t.isLt
+    · exact twoSchedule_bandWidth_sq_bounds par posR hp small t.isLt
+  have fine : 2*par.β ≤ e/4096 := par.fine_width
+  have beta : par.β ≤ slope := by dsimp only [slope]; linarith only [fine]
+  have wide : ∀ a, fast ≤ wave a ∧ wave a ≤ h^e := by
+    rintro (a|j)
+    · exact ⟨(Real.rpow_le_rpow_of_exponent_ge hp small
+        (show e+2*par.β ≤ e+2*slope by linarith only [beta])).trans (old a).1,(old a).2⟩
+    · exact ⟨le_rfl,Real.rpow_le_rpow_of_exponent_ge hp small
+        (show e ≤ e+2*slope by linarith only [beta,par.beta_pos])⟩
+  refine ⟨old,?_⟩
+  intro w mass c
+  obtain ⟨each,total⟩ := twoSchedule_band_coefficients (e:=e) (B:=slope) hp w mass wave
+    (fun a _ => wide a)
+  refine ⟨total,fun a ha => (each a ha).2.2.1,?_⟩
+  intro j hj
+  have pos : 0 < fast := Real.rpow_pos_of_pos hp _
+  change 1 ≤ |(w (Sum.inr j):ℝ)*(fast/fast)|
+  rw [div_self pos.ne',mul_one]
+  rcases lt_or_gt_of_ne (Finsupp.mem_support_iff.mp hj) with neg|gt
+  · rw [abs_of_neg (by exact_mod_cast neg)]
+    exact_mod_cast (show 1 ≤ -(w (.inr j)) by omega)
+  · rw [abs_of_pos (by exact_mod_cast gt)]
+    exact_mod_cast (show 1 ≤ w (.inr j) by omega)
+#print axioms short_schedule_coefficients
 
 end TwoScheduleJointLLL
 
@@ -1375,7 +1577,8 @@ copy of a marked angle. The incoming cells are those of the original
 product body, before weighting. Remove the ordinary forbidden sets first.
 Position fields and the late right response may depend on the resulting
 rules. The right load has to justify its own cover, count and clocks.
-The two-column common-shift determinant estimate is still an input on
+Old schedules stay fixed; a separate short family uses the lower clock only
+for words with surviving short support. The two-column common-shift determinant estimate is still an input on
 these exact laws; an estimate on a radial extension is not enough. -/
 theorem twoSchedule_signed_room_carriers
     [MeasurableSpace Cov] [BorelSpace Cov]
@@ -1395,7 +1598,7 @@ theorem twoSchedule_signed_room_carriers
     (∀ i : Fin 3, MaterialGridKernelCosts.rates basis (rawRates i) = rawRates i) ∧
     ∃ det : ℝ, 1 ≤ det ∧
     ∀ (par : PhysicalFeedbackParameters n stage),
-    ∀ (qL capL qR capR : ℕ) (reserve : ℝ≥0), 0 < reserve →
+    ∀ (qL capL qR capR qW capW : ℕ) (gain : ℝ) (gainPos : 0 < gain) (reserve : ℝ≥0), 0 < reserve →
     ∃ limit : Pos,
     ∀ base : MixedPhysicalSite Reg L n M, base.atlas = atlas → base.window = win.window →
     base.amplitude ≤ (limit : ℝ) →
@@ -1410,17 +1613,20 @@ theorem twoSchedule_signed_room_carriers
     let ref := h ^ (e + 2 * par.β)
     ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
     ∀ {StationL : Fin levelsL → Type*} {StationR : Fin levelsR → Type*}
-      [∀ t, Fintype (StationL t)] [∀ t, Fintype (StationR t)],
-    let Addr := (Σ t, StationL t) ⊕ (Σ t, StationR t)
-    let degree : Addr → ℕ := Sum.elim (fun _ => qL) (fun _ => qR)
-    let cap : Addr → ℕ := Sum.elim (fun _ => capL) (fun _ => capR)
+      [∀ t, Fintype (StationL t)] [∀ t, Fintype (StationR t)] {StationW : Type*} [Fintype StationW],
+    let Addr := ((Σ t, StationL t) ⊕ (Σ t, StationR t)) ⊕ StationW
+    let degree : Addr → ℕ := Sum.elim (Sum.elim (fun _ => qL) (fun _ => qR)) (fun _ => qW)
+    let cap : Addr → ℕ := Sum.elim (Sum.elim (fun _ => capL) (fun _ => capR)) (fun _ => capW)
     ∀ (size : ∀ i, Fin (cap i + 1)),
     let slots := fun i => (size i).val
-    let BankL := fun t => Σ i : StationL t, Fin (slots (Sum.inl ⟨t,i⟩))
-    let BankR := fun t => Σ i : StationR t, Fin (slots (Sum.inr ⟨t,i⟩))
+    let BankL := fun t => Σ i : StationL t, Fin (slots (.inl (.inl ⟨t,i⟩)))
+    let BankR := fun t => Σ i : StationR t, Fin (slots (.inl (.inr ⟨t,i⟩)))
     let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
-    let ticket : Key → Σ i, Fin (slots i) := Sum.elim
-      (fun a => ⟨Sum.inl ⟨a.1,a.2.1⟩,a.2.2⟩) (fun a => ⟨Sum.inr ⟨a.1,a.2.1⟩,a.2.2⟩)
+    let Extra := Σ i : StationW, Fin (slots (.inr i))
+    let Full := Key ⊕ Extra
+    let ticket : Full → Σ i, Fin (slots i) := Sum.elim (Sum.elim
+      (fun a => ⟨.inl (.inl ⟨a.1,a.2.1⟩),a.2.2⟩) (fun a => ⟨.inl (.inr ⟨a.1,a.2.1⟩),a.2.2⟩))
+      (fun b => ⟨.inr b.1,b.2⟩)
     let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
     ∀ (V : Addr → Type*) [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)]
       [∀ i, FiniteDimensional ℝ (V i)] [∀ i, MeasurableSpace (V i)] [∀ i, BorelSpace (V i)]
@@ -1431,41 +1637,68 @@ theorem twoSchedule_signed_room_carriers
     let Rule := fun i => PositiveMomentRule (samplingProbability (law i))
       (polynomialMoments (polynomialMomentExponent (σ := Axes (V i)) (degree i))
         (coords (body i))) (slots i)
-    let Θ := fun a : Key => ↥(body (ticket a).1)
-    let μ := fun a : Key => law (ticket a).1
-    ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
-      (pencil : Key → Cov → Matrix (Fin n) (Fin n) ℝ),
-    (∀ a, Continuous (fun ξ => (pencil a ξ).det)) →
+    let Θ := fun a : Full => ↥(body (ticket a).1)
+    let μ := fun a : Full => law (ticket a).1
+    ∀ (owner₀ : Full → L) (center₀ point₀ : Full → X) (active₀ : Full → Set X)
+      (pencil₀ : Full → Cov → Matrix (Fin n) (Fin n) ℝ),
+    (∀ a, Continuous (fun ξ => (pencil₀ a ξ).det)) →
     ∀ (ordBad : ∀ a, Set (Θ a))
-      (drawField : ∀ a : Key, Θ a → X → Cov),
-    let zone := historyVisibleZone base.chart owner point active halo
-    let chart := fun a => base.chart (owner a)
+      (drawField : ∀ a : Full, Θ a → X → Cov),
+    let zone := historyVisibleZone base.chart owner₀ point₀ active₀ halo
+    let chart₀ := fun a => base.chart (owner₀ a)
     let frozenOf := fun a b (θ : Θ b) =>
-      let cross := ((chart b) : M → X) ∘ ((chart a).symm : X → M)
-      (drawField b θ (cross (point a))).comp (fderiv ℝ cross (point a))
+      let cross := ((chart₀ b) : M → X) ∘ ((chart₀ a).symm : X → M)
+      (drawField b θ (cross (point₀ a))).comp (fderiv ℝ cross (point₀ a))
     (∀ a b, Measurable (frozenOf a b)) →
-    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ active a) →
-    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆
-      (chart a).target ∩ (chart a).symm ⁻¹' base.window (owner a)) →
+    (∀ a, closedBall (center₀ a) (8 * (u : ℝ)) ⊆ active₀ a) →
+    (∀ a, closedBall (center₀ a) (8 * (u : ℝ)) ⊆
+      (chart₀ a).target ∩ (chart₀ a).symm ⁻¹' base.window (owner₀ a)) →
     ∀ (m : ℕ) (pair : ℝ≥0),
     (∀ a, (zone a).card ≤ m) →
     (∀ a, (μ a).real (ordBad a) ≤ reserve) →
-    (∀ (s : Fin 4 → Fin 3) (letters : Fin 4 → Key),
-      (some s, letters) ∈ twoScaleClusterTests zone →
-      let w := twoScaleOccWord s letters
-      let c := fun i => (w i : ℝ) * (ref / (width i) ^ 2)
-      ∃ a ∈ w.support, ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : Cov,
-        ((μ a).prod (μ b)).real {x : Θ a × Θ b |
-          |(pencil a (shift + c a • frozenOf a a x.1 + c b • frozenOf a b x.2)).det| ≤
-            h ^ par.detLoss} ≤ pair) →
+    let slope := e/8192
+    let fast := h^(e + 2*slope)
+    let tol := gain*h^(par.η+4*slope)
+    let wave : Full → ℝ := Sum.elim (fun b => (width b)^2) (fun _ => fast)
+    let atTime : Full → ℝ := Sum.elim (fun _ => ref) (fun _ => fast)
+    let atFloor : Full → ℝ := Sum.elim (fun _ => h^par.detLoss) (fun _ => tol)
+    let tagged := fun w : Full →₀ ℤ => ∃ k : Extra, Sum.inr k ∈ w.support
+    let fresh := fun a : Full => ∃ k : Extra, a = Sum.inr k
+    (∀ a b : Key, Sum.inl a ∈ zone (.inl a) → Sum.inl b ∈ zone (.inl a) →
+      a ≠ b → ref ≤ (width a)^2 → (width a)^2 ≤ h^e →
+      ref ≤ (width b)^2 → (width b)^2 ≤ h^e →
+      ∀ u v : ℤ, u ≠ 0 → v ≠ 0 → ∀ shift : Cov,
+        ((μ (.inl a)).prod (μ (.inl b))).real {x : Θ (.inl a) × Θ (.inl b) |
+          |(pencil₀ (.inl a) (shift +
+             ((u:ℝ)*(ref/(width a)^2)) • frozenOf (.inl a) (.inl a) x.1 +
+             ((v:ℝ)*(ref/(width b)^2)) • frozenOf (.inl a) (.inl b) x.2)).det| ≤
+            h^par.detLoss} ≤ pair) →
+    (∀ k : Extra, ∀ b : Full, Sum.inr k ∈ zone (.inr k) → b ∈ zone (.inr k) →
+      Sum.inr k ≠ b → ∀ c₁ c₂ : ℝ, 1 ≤ |c₁| → h^(2*slope) ≤ |c₂| → ∀ shift : Cov,
+        ((μ (.inr k)).prod (μ b)).real {x : Θ (.inr k) × Θ b |
+          |(pencil₀ (.inr k) (shift + c₁ • frozenOf (.inr k) (.inr k) x.1 +
+            c₂ • frozenOf (.inr k) b x.2)).det| ≤ tol} ≤ pair) →
     Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1 →
-    ∃ pick : ∀ a : Key, Θ a, ∃ packet : ∀ i, Rule i,
+    ∃ pick : ∀ a : Full, Θ a, ∃ packet : ∀ i, Rule i,
       (∀ i, slots i ≤ cap i ∧
         (∑ j, (law i).real univ * (packet i).weight j) = (law i).real univ ∧
         ∀ j, (packet i).node j ∈ cells i j) ∧
       (∀ a, (packet (ticket a).1).node (ticket a).2 = pick a ∧ pick a ∉ ordBad a) ∧
-      let draw := fun a => drawField a (pick a)
+      (∀ w : Full →₀ ℤ, tagged w → 2 ≤ w.support.card →
+        (∑ i ∈ w.support, |(w i:ℝ)|) ≤ 4 →
+        (∀ a ∈ w.support, ∀ b ∈ w.support, b ∈ zone a) →
+        (∑ b ∈ w.support, |(w b:ℝ) * (fast / wave b)|) ≤ 4 ∧
+        ∃ k : Extra, Sum.inr k ∈ w.support ∧ tol <
+          |(pencil₀ (.inr k) (∑ b ∈ w.support, ((w b:ℝ) * (fast / wave b)) •
+            frozenOf (.inr k) b ((packet (ticket b).1).node (ticket b).2))).det|) ∧
+      let owner := fun b : Key => owner₀ (.inl b)
+      let center := fun b : Key => center₀ (.inl b)
+      let point := fun b : Key => point₀ (.inl b)
+      let active := fun b : Key => active₀ (.inl b)
+      let pencil := fun b : Key => pencil₀ (.inl b)
+      let chart := fun b : Key => chart₀ (.inl b)
+      let draw := fun b : Key => drawField (.inl b) (pick (.inl b))
       ∀ (familyL : Fin levelsL → PhysicalBand n M)
         (sL : Fin levelsL → ℝ) (countR : Fin levelsR → ℕ)
         (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
@@ -1550,7 +1783,7 @@ theorem twoSchedule_signed_room_carriers
       historyRetainedIndex loaded slotR = historyRetainedIndex familyR slotR ∧
       installedIndex = idx ∧
       (∀ j, let a := installedIndex j
-        (packet (ticket a).1).node (ticket a).2 = pick (idx j)) ∧
+        (packet (ticket (.inl a)).1).node (ticket (.inl a)).2 = pick (.inl (idx j))) ∧
       (twoScalePad (fun j => fromKey (installedIndex (Sum.inl j)))
         (fun j => fromKey (installedIndex (Sum.inr j))) 0 = φ) ∧
       (twoScalePad (PhysicalBand.wave familyL) (PhysicalBand.wave loaded) 1 = tune) ∧
@@ -1586,21 +1819,21 @@ theorem twoSchedule_signed_room_carriers
       tensor dual basis atlas win carried collar posL posR Jmax hJp
       big ep fnn vn hg rn up ap
   refine ⟨fun _ => request,fun _ => quote,fun _ => stable,det,one,?_⟩
-  intro par qL capL qR capR reserve rp
+  intro par qL capL qR capR qW capW gain gainPos reserve rp
   obtain ⟨limit, hRealize⟩ := build request quote (mixedInverseRates_paidBy_refl request) le_rfl le_rfl le_rfl par
   refine ⟨limit, ?_⟩
   intro base hAtlas hWin hAmp hComp h e halo ref u hU
-    StationL StationR _ _ Addr degree cap size slots BankL BankR Key ticket width
+    StationL StationR _ _ StationW _ Addr degree cap size slots BankL BankR Key Extra Full ticket width
     V _ _ _ _ _ body law lawFinite cells openCost exactness Rule Θ μ
-    owner center point active pencil hPencilCont ordBad drawField zone chart frozenOf
-    hFrozenMeas hRoom hFits m pair hZone hOrd hPair hLLL
-  let cell := fun a : Key => cells (ticket a).1 (ticket a).2
-  letI (a : Key) : IsFiniteMeasure (μ a) := lawFinite (ticket a).1
-  let W := fun a : Key => cell a \ toMeasurable (μ a) (ordBad a)
-  have clippedMeas (a : Key) : MeasurableSet (W a) :=
+    owner₀ center₀ point₀ active₀ pencil₀ hPencilCont ordBad drawField zone chart₀ frozenOf
+    hFrozenMeas hRoom hFits m pair hZone hOrd slope fast tol wave atTime atFloor tagged fresh oldPair shortPair hLLL
+  let cell := fun a : Full => cells (ticket a).1 (ticket a).2
+  letI (a : Full) : IsFiniteMeasure (μ a) := lawFinite (ticket a).1
+  let W := fun a : Full => cell a \ toMeasurable (μ a) (ordBad a)
+  have clippedMeas (a : Full) : MeasurableSet (W a) :=
     (openCost (ticket a).1 (ticket a).2).1.diff
       (measurableSet_toMeasurable _ _)
-  have floor (a : Key) : (reserve:ℝ≥0∞) ≤ μ a (W a) := by
+  have floor (a : Full) : (reserve:ℝ≥0∞) ≤ μ a (W a) := by
     let B := toMeasurable (μ a) (ordBad a)
     have sub : cell a ⊆ W a ∪ B := by
       intro z hz
@@ -1622,34 +1855,95 @@ theorem twoSchedule_signed_room_carriers
       linarith only [total,lower,high]
     simpa only [ENNReal.ofReal_toReal ENNReal.coe_ne_top,
       ENNReal.ofReal_toReal (measure_ne_top (μ a) (W a))] using ENNReal.ofReal_le_ofReal low
-  have clean : ∀ a, (μ a).real (∅ : Set (Θ a)) ≤ ((0:ℝ≥0):ℝ) := by simp
-  obtain ⟨x,_,detTests⟩ := twoSchedule_quartic_joint_avoidance_direct
-    Θ μ W clippedMeas reserve rp floor pencil hPencilCont (fun _ => ∅)
-    frozenOf hFrozenMeas (fun a => (width a)^2) ref (h^par.detLoss)
-    zone m hZone 0 pair clean hPair
-    (by simpa only [NNReal.coe_zero,zero_div,zero_add] using hLLL)
-  let pick : ∀ a : Key, Θ a := fun a => (x a).val
-  let node : ∀ i, Fin (slots i) → body i :=
-    fun i => by
-      rcases i with (⟨t,d⟩|⟨t,d⟩)
-      · exact fun l => pick (Sum.inl ⟨t,d,l⟩)
-      · exact fun l => pick (Sum.inr ⟨t,d,l⟩)
+  obtain ⟨oldScale,shortScale⟩ := short_schedule_coefficients par BankL BankR Extra
+    posL posR base.positive base.small
+  have hPair : ∀ (s : Fin 4 → Fin 3) (letters : Fin 4 → Full),
+      (some s, letters) ∈ twoScaleClusterTests zone →
+      let w := twoScaleOccWord s letters
+      let c := fun a i => (w i:ℝ) * (atTime a / wave i)
+      ∃ a ∈ w.support, (tagged w → fresh a) ∧ ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : Cov,
+        ((μ a).prod (μ b)).real {x : Θ a × Θ b |
+          |(pencil₀ a (shift + c a a • frozenOf a a x.1 + c a b • frozenOf a b x.2)).det| ≤
+            atFloor a} ≤ pair := by
+    intro sign labels legal w c
+    have many : 2 ≤ w.support.card := (Finset.mem_filter.mp legal).2.2
+    have occurs (p : Full) (hp : p ∈ w.support) : ∃ i, labels i = p := by
+      by_contra! miss
+      apply Finsupp.mem_support_iff.mp hp
+      simp only [w,twoScaleOccWord,Finsupp.finsetSum_apply,Finsupp.single_apply]
+      exact Finset.sum_eq_zero fun i _ => if_neg (miss i)
+    have nearBoth (p : Full) (hp : p ∈ w.support) (q : Full) (hq : q ∈ w.support) :
+        q ∈ zone p := by
+      obtain ⟨i,rfl⟩ := occurs p hp
+      obtain ⟨j,rfl⟩ := occurs q hq
+      exact (Finset.mem_filter.mp legal).2.1 i j
+    obtain ⟨a,ha,b,hb,diff⟩ := Finset.one_lt_card.mp many
+    by_cases short : tagged w
+    · obtain ⟨j,hj⟩ := short
+      obtain ⟨k,hk,ne⟩ : ∃ k ∈ w.support, Sum.inr j ≠ k := by
+        by_cases eq : Sum.inr j = a
+        · exact ⟨b,hb,fun same => diff (eq.symm.trans same)⟩
+        · exact ⟨a,ha,eq⟩
+      obtain ⟨_,bound,unit⟩ := shortScale w (twoScaleOccWord_mass sign labels)
+      exact ⟨.inr j,hj,fun _ => ⟨j,rfl⟩,k,hk,ne,
+        shortPair j k (nearBoth _ hj _ hj) (nearBoth _ hj _ hk) ne
+          (c (.inr j) (.inr j)) (c (.inr j) k) (unit j hj) (bound k hk)⟩
+    · have left (p : Full) (hp : p ∈ w.support) : ∃ k : Key, p = Sum.inl k := by
+        cases p with
+        | inl k => exact ⟨k,rfl⟩
+        | inr k => exact False.elim (short ⟨k,hp⟩)
+      obtain ⟨i,rfl⟩ := left a ha
+      obtain ⟨j,rfl⟩ := left b hb
+      have dis : i ≠ j := fun eq => diff (congrArg Sum.inl eq)
+      exact ⟨.inl i,ha,fun h₀ => False.elim (short h₀),.inl j,hb,diff,
+        oldPair i j (nearBoth _ ha _ ha) (nearBoth _ ha _ hb) dis
+          (oldScale i).1 (oldScale i).2 (oldScale j).1 (oldScale j).2
+          (w (.inl i)) (w (.inl j)) (Finsupp.mem_support_iff.mp ha)
+            (Finsupp.mem_support_iff.mp hb)⟩
+  let olderZone := historyVisibleZone base.chart
+    (fun a : Key => owner₀ (.inl a)) (fun a : Key => point₀ (.inl a))
+    (fun a : Key => active₀ (.inl a)) halo
+  have included : ∀ a b, b ∈ olderZone a → Sum.inl b ∈ zone (Sum.inl a) := by
+    intro a b hit
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hit).2⟩
+  obtain ⟨x,detTests,shortTests⟩ := twoSchedule_joint_with_short (Old:=Key) (Fresh:=Extra)
+    Θ μ W clippedMeas reserve rp floor pencil₀ hPencilCont frozenOf hFrozenMeas
+    par h slope gain (fun a => (width a)^2) olderZone zone included m hZone pair hLLL hPair
+  let pick : ∀ a : Full, Θ a := fun a => (x a).val
+  let node : ∀ i, Fin (slots i) → body i := fun i => by
+    rcases i with ((⟨t,d⟩|⟨t,d⟩)|b)
+    · exact fun l => pick (.inl (.inl ⟨t,d,l⟩))
+    · exact fun l => pick (.inl (.inr ⟨t,d,l⟩))
+    · exact fun l => pick (.inr ⟨b,l⟩)
   have hit : ∀ i, ∀ l, node i l ∈ cells i l := by
-    rintro (⟨t,d⟩|⟨t,d⟩) l
-    · exact (x (Sum.inl ⟨t,d,l⟩)).property.1
-    · exact (x (Sum.inr ⟨t,d,l⟩)).property.1
+    rintro ((⟨t,d⟩|⟨t,d⟩)|b) l
+    · exact (x (.inl (.inl ⟨t,d,l⟩))).property.1
+    · exact (x (.inl (.inr ⟨t,d,l⟩))).property.1
+    · exact (x (.inr ⟨b,l⟩)).property.1
   have existsRule (i : Addr) : ∃ P : Rule i, P.node = node i ∧
       (∑ j, (law i).real univ * P.weight j) = (law i).real univ := by
     obtain ⟨P,eq,_,mass,_⟩ := exactness i (node i) (hit i)
     exact ⟨P,eq,mass⟩
   choose packet sameNode mass using existsRule
-  have aligned (a : Key) : (packet (ticket a).1).node (ticket a).2 = pick a := by
+  have aligned (a : Full) : (packet (ticket a).1).node (ticket a).2 = pick a := by
     rw [sameNode]
-    rcases a with (⟨t,d,l⟩|⟨t,d,l⟩) <;> rfl
+    rcases a with ((⟨t,d,l⟩|⟨t,d,l⟩)|⟨b,l⟩) <;> rfl
   refine ⟨pick,packet,fun i => ⟨Nat.le_of_lt_succ (size i).isLt,mass i,
     fun j => by rw [sameNode i]; exact hit i j⟩,
-    fun a => ⟨aligned a, fun ha => (x a).property.2 (subset_toMeasurable _ _ ha)⟩,?_⟩
-  intro draw familyL sL countR slotL slotR hSchedL familyR
+    fun a => ⟨aligned a, fun ha => (x a).property.2 (subset_toMeasurable _ _ ha)⟩,?_,?_⟩
+  · intro w taggedW countW massW visibleW
+    obtain ⟨k,hk,proof⟩ := shortTests w taggedW countW massW visibleW
+    refine ⟨(shortScale w massW).1,k,hk,?_⟩
+    have same : (∑ b ∈ w.support, ((w b:ℝ) * (fast / wave b)) •
+        frozenOf (.inr k) b ((packet (ticket b).1).node (ticket b).2)) =
+        ∑ b ∈ w.support, ((w b:ℝ) * (fast / wave b)) •
+          frozenOf (.inr k) b (pick b) := by
+      apply Finset.sum_congr rfl
+      intro b _
+      rw [aligned b]
+    rw [same]
+    exact proof
+  intro owner center point active pencil chart draw familyL sL countR slotL slotR hSchedL familyR
     idx U srcL srcR letterL letterR offsetL offsetR φ tune site coverU heldL preR
     order Q high hj N metric domain bought frames mapPrice
     origins mesh wide o cell₀ z ball₀ mask winCell palU seen
@@ -1685,7 +1979,7 @@ theorem twoSchedule_signed_room_carriers
         count := fun b y _ => by simp [activeIntegerPacketModes] }
     have early := hRealize base hAtlas hWin hAmp hComp u hU
       familyL familyR sL zeroMass slotL slotR owner center point active pencil
-      draw hRoom hFits hSchedL hSchedR detTests coverU vacant heldL
+      draw (fun a => hRoom (.inl a)) (fun a => hFits (.inl a)) hSchedL hSchedR detTests coverU vacant heldL
       (fun j => ⟨(preR j).1,(preR j).2.1,
         fun _ hx => False.elim (by obtain ⟨_,hy,_⟩ := hx; exact hy),(preR j).2.2⟩)
       high hj N metric domain bought frames mapPrice origins mesh wide o cell₀ seen
@@ -1708,11 +2002,11 @@ theorem twoSchedule_signed_room_carriers
     intro t
     exact scheduled_reload_eq (familyR t) (response t) (same t)
       (fun j => (clock t _).trans (hSchedR t j).symm)
-  refine ⟨actual, rfl, rfl, rfl, (fun j => aligned (installedIndex j)), rfl, rfl, ?_⟩
+  refine ⟨actual, rfl, rfl, rfl, (fun j => aligned (.inl (installedIndex j))), rfl, rfl, ?_⟩
   intro P₀ coverP supported palP
   have mkWord := hRealize base hAtlas hWin hAmp hComp u hU
     familyL loaded sL sR slotL slotR owner center point active pencil
-    draw hRoom hFits hSchedL hSchedR detTests coverU coverP heldL
+    draw (fun a => hRoom (.inl a)) (fun a => hFits (.inl a)) hSchedL hSchedR detTests coverU coverP heldL
     (fun j => ⟨(preR j).1,(preR j).2.1,supported j,(preR j).2.2⟩)
     high hj N metric domain bought frames mapPrice origins mesh wide o cell₀ seen
   intro c P
