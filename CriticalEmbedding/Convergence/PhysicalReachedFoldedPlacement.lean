@@ -274,7 +274,7 @@ private theorem placed_normal_component
       _ = (s:ℂ)*((a y)⁻¹*(((strain mode.realField:ℝ):ℂ)+Complex.I*((strain mode.imagField:ℝ):ℂ))) := by push_cast; ring
       _ = _ := by
         rw [read,←mul_assoc (a y)⁻¹ (a y) (principal u v y),inv_mul_cancel₀ (unit y hy),one_mul]
-        simp only [mul_zero,add_zero]
+        simp only [s,mul_zero,add_zero]
 
 
 private theorem folded_normal_trig_jet (im : Bool) (N : ℕ) (Ω Z : Set X)
@@ -359,19 +359,17 @@ theorem _root_.CriticalEmbedding.Endpoint.place_folded_normal_mode
   have priced (s im : Bool) : ForcingJet (m+1) w «D».domain live (trig s im) (max 0 C*(slowFee*max 0 «D».seed)) :=
     folded_normal_trig_jet s (m+1) «D».domain live op liveIn w b wb b1 ψ (slow im) ψreg phasePrice (localPaid im)
   have realPart (y : X) : ν false y = (trig false false-trig true true) y := by
-    dsimp only [ν, rhs, Bool.false_eq_true, if_false]
-    rw [(folded_position_modulation met (B y) («D».frame y) («D».strength y) («D».forcing.1 y) («D».forcing.2 y) (a y)).1]
+    refine Eq.trans (folded_position_modulation met (B y) («D».frame y) («D».strength y) («D».forcing.1 y) («D».forcing.2 y) (a y)).1 ?_
     ext k
     change (a y*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).re = _
     simp [trig,GlobalEmbedding.Continuation.actualTrigModulation,angle,Complex.exp_ofReal_mul_I_re,
-      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im]
+      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im] <;> ring
   have imagPart (y : X) : ν true y = (trig true false+trig false true) y := by
-    dsimp only [ν, rhs, if_true]
-    rw [(folded_position_modulation met (B y) («D».frame y) («D».strength y) («D».forcing.1 y) («D».forcing.2 y) (a y)).2]
+    refine Eq.trans (folded_position_modulation met (B y) («D».frame y) («D».strength y) («D».forcing.1 y) («D».forcing.2 y) (a y)).2 ?_
     ext k
     change (a y*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).im = _
     simp [trig,GlobalEmbedding.Continuation.actualTrigModulation,angle,Complex.exp_ofReal_mul_I_re,
-      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im,add_comm]
+      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im,add_comm] <;> ring
   have jetsLive (im : Bool) : ForcingJet (m+1) w «D».domain live (ν im) value := by
     have cost : max 0 C*(slowFee*max 0 «D».seed) + max 0 C*(slowFee*max 0 «D».seed) = value := by
       dsimp only [value,fee]; ring
