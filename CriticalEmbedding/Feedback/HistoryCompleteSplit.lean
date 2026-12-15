@@ -159,4 +159,80 @@ theorem history_complete_split
 
 #print axioms history_complete_split
 
+/-- Pay only the nonzero spectrum on the old mesh.  The constant mode
+will be cancelled on the independent terminal mesh. -/
+theorem history_nonzero_split
+    (move : (cost.meanMovement i:ℝ) ≤ 3) (last : (cost.meanError i:ℝ) ≤ 3)
+    (harm : QuarticComponentData n «ι» G.count) (p : Fin G.count → QuarticModeField n M)
+    (single : ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      G.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (p a))
+    (one : quarticModeBill (live) i.succ grade₀ harm (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (cover : MixedPrimaryCover (live) U)
+    (ancestry : ((1 ≤ i.val → (live).uses V ((live).forcing U U U 0)) ∧
+      (2 ≤ i.val → (live).uses Z ((live).forcing U V U 1))) ∨ roomPaletteBound site phase wave G cover)
+    (many : cover.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*tauₛ)
+    {cap u : ℝ} (hu : u ≤ 1)
+    (paid : ∀ coeff gain : ℝ, coeff ≤ cap → 1/40 ≤ gain → coeff*site.amplitude^gain ≤ u)
+    (fits : (∑ a, ((earlyₛ a).1^2 + (earlyₛ a).2^2)) ≤ cap)
+    (width : site.exponent = blockExponent r+2*(parsₛ).β)
+    (fraction : {t : ℝ // 0 < t})
+    (small : site.amplitude ≤ pricedGridAmplitudeCap (κ:=ℕ⊕ℕ) (q:=q) j β basis site.atlas windowsₛ
+      r m₀ rawRates cost fraction)
+    (overlap : ∀ x, (G.partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n)
+    (o : «ι» → X) (mesh : Pos) (index : Cut → Fin n → ℤ)
+    (body : ∀ t, G.body t = physicalGridSourceBody site.atlas site.center site.scale o mesh
+      (G.origin t) (index t))
+    (mask : ∀ t, (G.partition t : M → ℝ) = physicalGridMask site.atlas site.center site.scale o mesh
+      (G.origin t) (index t))
+    (size : (mesh:ℝ) ≤ 1) (fitsFine : Real.sqrt (site.amplitude^fineₛ) ≤ mesh) :
+    let keep := fun a : Fin G.count => 2 ≤ (mixedGridLabel G.labels a).support.card
+    ((∀ a, (mixedGridLabel G.labels a).support.card ≤ 1) ∨
+    ∃ geometry : Cut → ((ℕ⊕ℕ) →₀ ℤ) → Word, ∀ a, keep a →
+      let W := mixedGridWord (live) G.labels G.origin geometry a
+      (ratesₛ i).words j β basis ({W.blank with seed := 1} : Word)
+        (site.chart W.source) site.G site.slope site.amplitude orderₛ ∧
+      W.domain ∩ tsupport (maskAt a) ⊆ W.outerBody ∧ G.body (cell a) ⊆ W.domain ∧
+      (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+      W.exponent = fineₛ ∧ site.amplitude^(parsₛ).detLoss ≤ (cost.buffered.det i:ℝ)*W.determinant ∧
+      W.samples = G.body (cell a)) →
+    let v : Pos := ⟨Real.sqrt (site.amplitude^fineₛ),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let velocity := fun (Y : Weight) (l : Fin 3) => ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow Y a orderₛ v ((bookₛ).2 l) tauₛ l.val z
+    velocity U 0 → (1 ≤ i.val → velocity V 1) → (2 ≤ i.val → velocity Z 2) →
+    ∃ (data : QuarticComponentData n «ι» G.count) (modes : Fin G.count → QuarticModeField n M),
+      (∀ a, G.reads data a) ∧
+      (∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (modes a)) ∧
+      quarticModeBill (live) i.succ grade₀ data (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) ∧
+      quarticModeBill (live) i.succ grade₀ data (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) := by
+  classical
+  intro keep cases₀ v velocity pa pb pc
+  rcases cases₀ with pure | ⟨geometry,mixed⟩
+  · have empty : Finset.univ.filter keep = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro a ha
+      exact Nat.not_le.mpr (Nat.lt_succ_of_le (pure a)) (Finset.mem_filter.mp ha).2
+    have mixed : quarticModeBill (live) i.succ grade₀ harm keep := by
+      intro b z hz
+      constructor
+      · rw [empty,Finset.sum_empty,mul_zero]
+        exact mul_nonneg (Real.rpow_nonneg site.positive.le _)
+          (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
+      · intro d hd
+        rw [empty,Finset.sum_empty,mul_zero]
+        exact Real.rpow_nonneg site.positive.le _
+    exact ⟨harm,p,(fun a ↦ (single a (pure a)).1),(fun a ↦ (single a (pure a)).2),one,mixed⟩
+  have points := history_fine_tables j β basis (live) U V Z i G o mesh index body mask
+    fineₛ size fitsFine geometry (ratesₛ i) orderₛ (fun a ha => (mixed a ha).1)
+    (fun a ha => (mixed a ha).2.2.2.2.1) (fun a ha => (mixed a ha).2.2.2.2.2.2)
+    orderₛ ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ pa pb pc
+  exact exists_prepaid_nonzero (q:=q) j β basis site phase wave G geometry r m₀ rawRates cost
+    move last harm p single one cover ancestry many loss hu paid fits width fraction small overlap
+    (fun a ha => (mixed a ha).1) (fun a ha => (mixed a ha).2.1) points
+    (fun a ha => (mixed a ha).2.2.1) (fun a ha => (mixed a ha).2.2.2.1)
+    (fun a ha => Or.inr (mixed a ha).2.2.2.2.1) (fun a ha => (mixed a ha).2.2.2.2.2.1)
+
+#print axioms history_nonzero_split
+
 end CriticalEmbedding.Convergence.RegisteredGridSpectrum
