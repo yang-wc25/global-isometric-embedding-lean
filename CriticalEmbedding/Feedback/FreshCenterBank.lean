@@ -28,27 +28,7 @@ theorem fresh_bank_iterate {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A
     (f : A → E₁) {x : A}
     (h : ContDiffAt ℝ ∞ f x) (i q : ℕ) :
     ‖iteratedFDeriv ℝ i (iteratedFDeriv ℝ q f) x‖ ≤ ‖iteratedFDeriv ℝ (q+i) f x‖ := by
-  induction i generalizing q with
-  | zero => simp only [norm_iteratedFDeriv_zero,Nat.add_zero,le_refl]
-  | succ i ih =>
-    let L := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (q+1) => A) E₁
-    have eq : fderiv ℝ (iteratedFDeriv ℝ q f) =
-        L.toContinuousLinearEquiv.toContinuousLinearMap ∘ iteratedFDeriv ℝ (q+1) f :=
-      fderiv_iteratedFDeriv
-    let A₀ : (A [×(q+1)]→L[ℝ] E₁) →L[ℝ] A →L[ℝ] A [×q]→L[ℝ] E₁ :=
-      L.toContinuousLinearEquiv.toContinuousLinearMap
-    have dim : ‖A₀‖ ≤ 1 := by
-      apply A₀.opNorm_le_bound zero_le_one
-      intro t
-      change ‖L t‖ ≤ _
-      rw [L.norm_map,one_mul]
-    rw [←norm_iteratedFDeriv_fderiv,eq]
-    change ‖iteratedFDeriv ℝ i (A₀ ∘ iteratedFDeriv ℝ (q+1) f) x‖ ≤ _
-    rw [A₀.iteratedFDeriv_comp_left (h.iteratedFDeriv_right (i:=q+1) (m:=∞) (by simp)) (by simp)]
-    apply (A₀.norm_compContinuousMultilinearMap_le _).trans
-    apply (mul_le_of_le_one_left (norm_nonneg _) dim).trans
-    rw [show q+i.succ=q+1+i by omega]
-    exact ih _
+  rw [material_jet_tower_norm] <;> simp only [Nat.add_comm,le_refl]
 
 /-- An array of q+2 physical derivatives costs only q+1 buffer
 powers because the first derivative of the graph projection is already
@@ -274,6 +254,15 @@ theorem fresh_bank_original (G : X₀ → Y₀) (z y : X₀) (ξ : StrongDual �
     simp only [freshBankRead,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
     rfl
 
+private theorem fresh_bank_reader {E₁ E₂ : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    {O K:Set U} {w:Pos₀} {R B:ℝ} (op : IsOpen O) (live:K⊆O)
+    (J:U→E₂→L[ℝ]ℂ) (A:U→E₁→L[ℝ]E₂)
+    (head:JetBudget m w O K J R) (arg:JetBudget m w O K A B) :
+    JetBudget m w O K (fun z=>(J z).comp (A z)) ((2:ℝ)^m*R*B) :=
+  JetBudget.bilinear op live (ContinuousLinearMap.compL ℝ E₁ E₂ ℂ)
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) head arg
+
 theorem fresh_bank_symbols (G : X₀ → Y₀) (w : Pos₀) (w₁ : (w:ℝ) ≤ 1)
     (O K : Set U) (op : IsOpen O) (live : K ⊆ O)
     (center : U →L[ℝ] X₀) (nc : ‖center‖ ≤ 1) (domain : MapsTo center O N.domain)
@@ -313,8 +302,7 @@ theorem fresh_bank_symbols (G : X₀ → Y₀) (w : Pos₀) (w₁ : (w:ℝ) ≤ 
       intro v
       apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
       exact fun L => (L.le_opNorm _).trans_eq (mul_comm _ _)
-    exact JetBudget.bilinear op live (ContinuousLinearMap.compL ℝ (Pi₀) S ℂ)
-      (ContinuousLinearMap.norm_compL_le _ _ _ _) head gc
+    exact fresh_bank_reader (E₁:=S →L[ℝ] S) (E₂:=S) op live J _ head gc
   have identity : (fun z => ((w:ℝ):ℂ)^(j.val+1) *
       iteratedFDeriv ℝ r (fun y => nativeGraphRawMatrix N c basis G ((center z,ξ z),A z)
         (freshBankSlot angle) ((W z).symm y) a i) (W z (center z)) (fun l => e₀ (word l))) =
