@@ -122,6 +122,40 @@ def twoScaleRegister (N₁ N₂ : ℕ) : (Fin N₁ ⊕ Fin N₂) ↪ Reg where
   | inl i => exact twoScalePad_inl_read fL fR d i
   | inr j => exact twoScalePad_inr_read fL fR d j
 
+/-- Exact alignment with W1's `mergeLeftRightPhases` / `mergeLeftRightWaves`: on `Sum.inl k`
+`twoScalePad` agrees definitionally with `historyPad fL d (.inl k)`, and on `Sum.inr k` it
+agrees definitionally with `historyPad fR d (.inl k)`. -/
+theorem twoScalePad_eq_mergeLeftRight {N₁ N₂ : ℕ} {α : Type*}
+    (fL : Fin N₁ → α) (fR : Fin N₂ → α) (d : α) (a : Reg) :
+    twoScalePad fL fR d a = match a with
+      | .inl k => historyPad fL d (.inl k)
+      | .inr k => historyPad fR d (.inl k) := by
+  cases a <;> rfl
+
+/-- Common-refinement identity for `bandWidth` (left schedule embedded into `levelsL * levelsR`). -/
+theorem bandWidth_mul_right {n stage levelsL levelsR : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (posL : 0 < levelsL) (posR : 0 < levelsR)
+    (h : ℝ) (i : ℕ) :
+    bandWidth par (levelsL * levelsR) h (i * levelsR) = bandWidth par levelsL h i := by
+  have hL : (levelsL : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr posL.ne'
+  have hR : (levelsR : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr posR.ne'
+  unfold bandWidth stepExponent
+  congr 2
+  push_cast
+  field_simp [hL, hR]
+
+/-- Common-refinement identity for `bandWidth` (right schedule embedded into `levelsL * levelsR`). -/
+theorem bandWidth_mul_left {n stage levelsL levelsR : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (posL : 0 < levelsL) (posR : 0 < levelsR)
+    (h : ℝ) (j : ℕ) :
+    bandWidth par (levelsL * levelsR) h (j * levelsL) = bandWidth par levelsR h j := by
+  have hL : (levelsL : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr posL.ne'
+  have hR : (levelsR : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr posR.ne'
+  unfold bandWidth stepExponent
+  congr 2
+  push_cast
+  field_simp [hL, hR]
+
 theorem twoScale_register_support {N₁ N₂ : ℕ}
     (m : (Fin N₁ ⊕ Fin N₂) →₀ ℤ) (l : Reg →₀ ℤ)
     (same : m.embDomain (twoScaleRegister N₁ N₂) = l) :
@@ -523,6 +557,57 @@ theorem twoScale_common_primary_point_stage1 [T2Space M] [CompactSpace M]
     b alphabet K inside (fun _ => hY) (fun bad => by omega) l
     (mem_selectedReturnWordSet_cast (show 3 = (1 : Fin 3).val + 2 by decide) selected)
 
+/-- General two-register common primary point for cross-stage `(U, P, U, 1)` for ANY
+right primary weight `P` with primary cover `coverP`. -/
+theorem twoScale_common_primary_point_cross [T2Space M] [CompactSpace M]
+    (site : MixedPhysicalSite κ L n M) (U P : MixedPhysicalWeight κ n M)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P)
+    (b : L) (alphabet : Finset κ) (K : Set X) (inside : K ⊆ (site.chart b).target)
+    (l : κ →₀ ℤ)
+    (selected : l ∈ selectedReturnWordSet alphabet 3 K (site.forcing U P U 1 b)) :
+    ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
+      ∀ j ∈ l.support,
+        (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
+  obtain ⟨_, _, hmass, z, hz, u, v, active⟩ := selectedReturnWordSet_spec selected
+  obtain ⟨O_U, opU, validU, memU, readU⟩ := exists_local_primary_palette site U coverU b z (inside hz)
+  obtain ⟨O_P, opP, _, memP, readP⟩ := exists_local_primary_palette site P coverP b z (inside hz)
+  let O := O_U ∩ O_P
+  have memO : z ∈ O := ⟨memU, memP⟩
+  let palU := fourierCellPrimaryPalette site U coverU b O
+  let palP := fourierCellPrimaryPalette site P coverP b O
+  let pal := palU ∪ palP
+  have hPalU : palU ⊆ fourierCellPrimaryPalette site U coverU b O_U := by
+    intro x hx
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨_, y, hy, hbody⟩ := Finset.mem_filter.mp ha
+    exact Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, y, hy.1, hbody⟩, rfl⟩
+  have hPalP : palP ⊆ fourierCellPrimaryPalette site P coverP b O_P := by
+    intro x hx
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨_, y, hy, hbody⟩ := Finset.mem_filter.mp ha
+    exact Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, y, hy.2, hbody⟩, rfl⟩
+  have hU_vel : ∀ y ∈ O, ∀ d : X,
+      IntegerVelocityWordsAt (U.carriers (site.phase b) (site.wavelength b)) pal 1 (site.chart b) y d :=
+    fun y hy => grid_velocities site U pal 1 b y (primary_cover_ancestry_union_left coverU hy)
+  have hP_vel : ∀ y ∈ O, ∀ d : X,
+      IntegerVelocityWordsAt (P.carriers (site.phase b) (site.wavelength b)) pal 2 (site.chart b) y d :=
+    fun y hy => grid_velocities site P pal 2 b y
+      (fun a ha => integerPrimaryWords_one_le_two (primary_cover_ancestry_union_right coverP hy a ha))
+  have hword : l ∈ integerPrimaryWords pal 3 := by
+    have hact := (foldedIntegerSource_ne_zero_iff _ _).1 active
+    exact mixedWord_mem_of_local_forcing
+      (U.carriers (site.phase b) (site.wavelength b))
+      (P.carriers (site.phase b) (site.wavelength b))
+      (U.carriers (site.phase b) (site.wavelength b))
+      pal (site.chart b) 1 hU_vel (fun _ => hP_vel) (fun bad => by omega) l ⟨z, memO, u, v, hact⟩
+  refine ⟨z, hz, hmass.trans (by norm_num), ?_⟩
+  intro j hj
+  have hjPal : j ∈ pal := (integerPrimaryWords_support_mass hword).1 hj
+  rcases Finset.mem_union.mp hjPal with hjL | hjR
+  · exact Or.inl (readU j (hPalU hjL))
+  · exact Or.inr (readP j (hPalP hjR))
+
 /-- **Two-Register Common Primary Point for Cross-Stage `R`** (`(U, scaleMixedWeight P₀ c, U, 1)`):
 Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
 in `coverU` and every active right primary body in `coverP`! -/
@@ -535,87 +620,42 @@ theorem twoScale_common_primary_point_crossR [T2Space M] [CompactSpace M]
     ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
       ∀ j ∈ l.support,
         (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
-        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
-  obtain ⟨_, _, hmass, z, hz, u, v, active⟩ := selectedReturnWordSet_spec selected
-  obtain ⟨O_U, opU, validU, memU, readU⟩ := exists_local_primary_palette site U coverU b z (inside hz)
-  obtain ⟨O_P, opP, _, memP, readP⟩ := exists_local_primary_palette site P₀ coverP b z (inside hz)
-  let O := O_U ∩ O_P
-  have memO : z ∈ O := ⟨memU, memP⟩
-  let palU := fourierCellPrimaryPalette site U coverU b O
-  let palP := fourierCellPrimaryPalette site P₀ coverP b O
-  let pal := palU ∪ palP
-  have hPalU : palU ⊆ fourierCellPrimaryPalette site U coverU b O_U := by
-    intro x hx
-    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
-    obtain ⟨_, y, hy, hbody⟩ := Finset.mem_filter.mp ha
-    exact Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, y, hy.1, hbody⟩, rfl⟩
-  have hPalP : palP ⊆ fourierCellPrimaryPalette site P₀ coverP b O_P := by
-    intro x hx
-    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
-    obtain ⟨_, y, hy, hbody⟩ := Finset.mem_filter.mp ha
-    exact Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, y, hy.2, hbody⟩, rfl⟩
-  have hU_vel : ∀ y ∈ O, ∀ d : X,
-      IntegerVelocityWordsAt (U.carriers (site.phase b) (site.wavelength b)) pal 1 (site.chart b) y d :=
-    fun y hy => grid_velocities site U pal 1 b y (primary_cover_ancestry_union_left coverU hy)
-  have hP_vel : ∀ y ∈ O, ∀ d : X,
-      IntegerVelocityWordsAt ((scaleMixedWeight P₀ c).carriers (site.phase b) (site.wavelength b))
-        pal 2 (site.chart b) y d := by
-    intro y hy
-    refine grid_velocities site (scaleMixedWeight P₀ c) pal 2 b y ?_
-    intro a ha
-    have ha0 : (site.chart b).symm y ∈ tsupport (P₀.weight.realField a) ∪ tsupport (P₀.weight.imagField a) :=
-      ha.elim (fun h => Or.inl (tsupport_const_smul_subset c _ h))
-        (fun h => Or.inr (tsupport_const_smul_subset c _ h))
-    exact integerPrimaryWords_one_le_two (primary_cover_ancestry_union_right coverP hy a ha0)
-  have hword : l ∈ integerPrimaryWords pal 3 := by
-    have hact := (foldedIntegerSource_ne_zero_iff _ _).1 active
-    exact mixedWord_mem_of_local_forcing
-      (U.carriers (site.phase b) (site.wavelength b))
-      ((scaleMixedWeight P₀ c).carriers (site.phase b) (site.wavelength b))
-      (U.carriers (site.phase b) (site.wavelength b))
-      pal (site.chart b) 1 hU_vel (fun _ => hP_vel) (fun bad => by omega) l ⟨z, memO, u, v, hact⟩
-  refine ⟨z, hz, hmass.trans (by norm_num), ?_⟩
-  intro j hj
-  have hjPal : j ∈ pal := (integerPrimaryWords_support_mass hword).1 hj
-  rcases Finset.mem_union.mp hjPal with hjL | hjR
-  · exact Or.inl (readU j (hPalU hjL))
-  · exact Or.inr (readP j (hPalP hjR))
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) :=
+  twoScale_common_primary_point_cross site U (scaleMixedWeight P₀ c) coverU
+    (scaleMixedWeight_cover coverP c) b alphabet K inside l selected
 
-/-- **Two-Register Common Primary Point for Stage `2` (`U₄`)**
-(`(U, appendMixedWeight Y (scaleMixedWeight P₀ c), appendMixedWeight Z R, 2)`):
-Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
-in `coverU` and every active right primary body in `coverP`! -/
-theorem twoScale_common_primary_point_stage2 [T2Space M] [CompactSpace M]
-    (site : MixedPhysicalSite κ L n M) (U P₀ Y Z R : MixedPhysicalWeight κ n M) (c : ℝ)
-    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀)
+/-- General two-register common primary point for Stage `2` (`U₄`) for ANY right primary weight `P`
+with primary cover `coverP` (free of `scaleMixedWeight` unfolding). -/
+theorem twoScale_common_primary_point_stage2_general [T2Space M] [CompactSpace M]
+    (site : MixedPhysicalSite κ L n M) (U P Y Z R : MixedPhysicalWeight κ n M)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P)
     (hY : site.uses Y (site.forcing U U U 0))
     (hZ : site.uses Z (site.forcing U Y U 1))
-    (hR : site.uses R (site.forcing U (scaleMixedWeight P₀ c) U 1))
+    (hR : site.uses R (site.forcing U P U 1))
     (b : L) (alphabet : Finset κ) (K : Set X) (inside : K ⊆ (site.chart b).target)
     (l : κ →₀ ℤ)
     (selected : l ∈ selectedReturnWordSet alphabet 4 K
-      (site.forcing U (appendMixedWeight Y (scaleMixedWeight P₀ c)) (appendMixedWeight Z R) 2 b)) :
+      (site.forcing U (appendMixedWeight Y P) (appendMixedWeight Z R) 2 b)) :
     ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
       ∀ j ∈ l.support,
         (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
         (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
-  let P := scaleMixedWeight P₀ c
   obtain ⟨_, _, hmass, z, hz, u, v, active⟩ := selectedReturnWordSet_spec selected
   obtain ⟨O_U, opU, validU, memU, readU⟩ := exists_local_primary_palette site U coverU b z (inside hz)
-  obtain ⟨O_P, opP, _, memP, readP⟩ := exists_local_primary_palette site P₀ coverP b z (inside hz)
+  obtain ⟨O_P, opP, _, memP, readP⟩ := exists_local_primary_palette site P coverP b z (inside hz)
   let O := O_U ∩ O_P
   have opO : IsOpen O := opU.inter opP
   have validO : O ⊆ (site.chart b).target := Set.inter_subset_left.trans validU
   have memO : z ∈ O := ⟨memU, memP⟩
   let palU := fourierCellPrimaryPalette site U coverU b O
-  let palP := fourierCellPrimaryPalette site P₀ coverP b O
+  let palP := fourierCellPrimaryPalette site P coverP b O
   let pal := palU ∪ palP
   have hPalU : palU ⊆ fourierCellPrimaryPalette site U coverU b O_U := by
     intro x hx
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨_, y, hy, hbody⟩ := Finset.mem_filter.mp ha
     exact Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, y, hy.1, hbody⟩, rfl⟩
-  have hPalP : palP ⊆ fourierCellPrimaryPalette site P₀ coverP b O_P := by
+  have hPalP : palP ⊆ fourierCellPrimaryPalette site P coverP b O_P := by
     intro x hx
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨_, y, hy, hbody⟩ := Finset.mem_filter.mp ha
@@ -629,12 +669,8 @@ theorem twoScale_common_primary_point_stage2 [T2Space M] [CompactSpace M]
     fun y hy => grid_velocities site U pal 1 b y (hU_anc y hy)
   have hP_anc : ∀ y ∈ O, ∀ a,
       (site.chart b).symm y ∈ tsupport (P.weight.realField a) ∪ tsupport (P.weight.imagField a) →
-      P.label a ∈ integerPrimaryWords pal 2 := by
-    intro y hy a ha
-    have ha0 : (site.chart b).symm y ∈ tsupport (P₀.weight.realField a) ∪ tsupport (P₀.weight.imagField a) :=
-      ha.elim (fun h => Or.inl (tsupport_const_smul_subset c _ h))
-        (fun h => Or.inr (tsupport_const_smul_subset c _ h))
-    exact integerPrimaryWords_one_le_two (primary_cover_ancestry_union_right coverP hy a ha0)
+      P.label a ∈ integerPrimaryWords pal 2 :=
+    fun y hy a ha => integerPrimaryWords_one_le_two (primary_cover_ancestry_union_right coverP hy a ha)
   have hP_vel : ∀ y ∈ O, ∀ d : X,
       IntegerVelocityWordsAt (P.carriers (site.phase b) (site.wavelength b)) pal 2 (site.chart b) y d :=
     fun y hy => grid_velocities site P pal 2 b y (hP_anc y hy)
@@ -679,6 +715,27 @@ theorem twoScale_common_primary_point_stage2 [T2Space M] [CompactSpace M]
   rcases Finset.mem_union.mp hjPal with hjL | hjR
   · exact Or.inl (readU j (hPalU hjL))
   · exact Or.inr (readP j (hPalP hjR))
+
+/-- **Two-Register Common Primary Point for Stage `2` (`U₄`)**
+(`(U, appendMixedWeight Y (scaleMixedWeight P₀ c), appendMixedWeight Z R, 2)`):
+Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
+in `coverU` and every active right primary body in `coverP`! -/
+theorem twoScale_common_primary_point_stage2 [T2Space M] [CompactSpace M]
+    (site : MixedPhysicalSite κ L n M) (U P₀ Y Z R : MixedPhysicalWeight κ n M) (c : ℝ)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀)
+    (hY : site.uses Y (site.forcing U U U 0))
+    (hZ : site.uses Z (site.forcing U Y U 1))
+    (hR : site.uses R (site.forcing U (scaleMixedWeight P₀ c) U 1))
+    (b : L) (alphabet : Finset κ) (K : Set X) (inside : K ⊆ (site.chart b).target)
+    (l : κ →₀ ℤ)
+    (selected : l ∈ selectedReturnWordSet alphabet 4 K
+      (site.forcing U (appendMixedWeight Y (scaleMixedWeight P₀ c)) (appendMixedWeight Z R) 2 b)) :
+    ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
+      ∀ j ∈ l.support,
+        (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) :=
+  twoScale_common_primary_point_stage2_general site U (scaleMixedWeight P₀ c) Y Z R
+    coverU (scaleMixedWeight_cover coverP c) hY hZ hR b alphabet K inside l selected
 
 /-- Restrict a two-register word `l : (ℕ ⊕ ℕ) →₀ ℤ` with a common primary witness `z` in
 `coverU` (on `Sum.inl`) and `coverP` (on `Sum.inr`) to `m : (Fin N₁ ⊕ Fin N₂) →₀ ℤ`. -/
@@ -761,16 +818,18 @@ end CarrierAndCommonWitness
 
 section NonCircularObserverAndPencil
 
-variable {n stage levels : ℕ} {M L : Type*}
+variable {n stage levelsL levelsR : ℕ} {M L : Type*}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
   [Fintype L] [DecidableEq L] [CompactSpace M] [T2Space M]
 local notation "X" => CriticalEmbedding.E n
 local notation "Cov" => StrongDual ℝ X
 
-/-- Combined two-register retained index embedding `Fin countL ⊕ Fin countR ↪ KeyL ⊕ KeyR`. -/
+/-- Combined two-register retained index embedding `Fin countL ⊕ Fin countR ↪ KeyL ⊕ KeyR`,
+supporting two INDEPENDENT layer counts `(levelsL, levelsR)`! -/
 def twoScaleRetainedIndex
-    (familyL familyR : Fin levels → PhysicalBand n M)
-    {BankL BankR : Fin levels → Type*}
+    (familyL : Fin levelsL → PhysicalBand n M)
+    (familyR : Fin levelsR → PhysicalBand n M)
+    {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
     (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
     (slotR : ∀ t, Fin (familyR t).count ↪ BankR t) :
     (Fin (Fintype.card (PhysicalBand.Label familyL)) ⊕
@@ -783,10 +842,14 @@ def twoScaleRetainedIndex
     · exact congrArg Sum.inl ((historyRetainedIndex familyL slotL).injective h)
     · exact congrArg Sum.inr ((historyRetainedIndex familyR slotR).injective h)
 
-/-- Band level `Fin levels` of a key in `KeyL ⊕ KeyR`. -/
-def twoScaleKeyLevel {BankL BankR : Fin levels → Type*} :
-    ((Σ t : Fin levels, BankL t) ⊕ (Σ t : Fin levels, BankR t)) → Fin levels :=
-  Sum.elim Sigma.fst Sigma.fst
+/-- Two-schedule band width on the disjoint union `KeyL ⊕ KeyR`:
+`bandWidth par levelsL h (t.val + 1)` on `Sum.inl ⟨t, _⟩` and
+`bandWidth par levelsR h (t.val + 1)` on `Sum.inr ⟨t, _⟩`. -/
+def twoScaleKeyWidth (par : PhysicalFeedbackParameters n stage) (h : ℝ)
+    {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*} :
+    ((Σ t : Fin levelsL, BankL t) ⊕ (Σ t : Fin levelsR, BankR t)) → ℝ :=
+  Sum.elim (fun a => bandWidth par levelsL h (a.1.val + 1))
+    (fun b => bandWidth par levelsR h (b.1.val + 1))
 
 /-- **Non-Circular Pre-State Observer Reading**: produces atlas constants `B ≥ 1` and `T ≥ 1`
 BEFORE `par : PhysicalFeedbackParameters n stage` is chosen, then for ANY `par` yields `limit : Pos`
@@ -906,14 +969,16 @@ theorem twoScale_retained_visibility (par : PhysicalFeedbackParameters n stage)
     let e := blockExponent stage
     let halo := ((A + 1) * 2) * h ^ (e / 2 - par.β)
     ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
-    ∀ {levels : ℕ}, 0 < levels →
-    ∀ (familyL familyR : Fin levels → PhysicalBand n M)
-      {BankL BankR : Fin levels → Type*} [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
+    ∀ {levelsL levelsR : ℕ}, 0 < levelsL → 0 < levelsR →
+    ∀ (familyL : Fin levelsL → PhysicalBand n M)
+      (familyR : Fin levelsR → PhysicalBand n M)
+      {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
+      [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
       (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
       (slotR : ∀ t, Fin (familyR t).count ↪ BankR t),
     let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
     let idx := twoScaleRetainedIndex familyL familyR slotL slotR
-    let width := fun a : Key => bandWidth par levels h ((twoScaleKeyLevel a).val + 1)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
     ∀ (owner : Key → L) (center point : Key → X) (window : Key → Set X),
     let zone := historyVisibleZone site.chart owner point window halo
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ window a) →
@@ -931,17 +996,26 @@ theorem twoScale_retained_visibility (par : PhysicalFeedbackParameters n stage)
     (∀ i, full (idx i) = m i) := by
   obtain ⟨entry, gate⟩ := history_cluster_collar par dp A big
   refine ⟨entry, ?_⟩
-  intro site entered compare h e halo u scale levels positive familyL familyR BankL BankR _ _
-    slotL slotR Key idx width owner center point window zone inside p m multiple mass active full
+  intro site entered compare h e halo u scale levelsL levelsR posL posR familyL familyR
+    BankL BankR _ _ slotL slotR Key idx width owner center point window zone inside p m
+    multiple mass active full
   obtain ⟨collar, room, identity, paid⟩ := gate h site.positive entered
   let reach := 2 * h ^ (e / 2 - par.β)
   have fits : A * reach + reach ≤ (u : ℝ) := identity.symm.le.trans (room.trans_eq scale.symm)
   have close (i) (hi : i ∈ m.support) :
       dist (site.chart (owner (idx i)) p) (point (idx i)) ≤ reach := by
-    have range := band_range par positive site.positive site.small
-      ((twoScaleKeyLevel (idx i)).val + 1) (twoScaleKeyLevel (idx i)).isLt
     rw [dist_eq_norm]
-    exact (active i hi).2.2.2.trans (paid ⟨_, range.1⟩ range.2.2.1)
+    cases i with
+    | inl j₁ =>
+      have range := band_range par posL site.positive site.small
+        ((historyRetainedIndex familyL slotL j₁).1.val + 1)
+        (historyRetainedIndex familyL slotL j₁).1.isLt
+      exact (active (Sum.inl j₁) hi).2.2.2.trans (paid ⟨_, range.1⟩ range.2.2.1)
+    | inr j₂ =>
+      have range := band_range par posR site.positive site.small
+        ((historyRetainedIndex familyR slotR j₂).1.val + 1)
+        (historyRetainedIndex familyR slotR j₂).1.isLt
+      exact (active (Sum.inr j₂) hi).2.2.2.trans (paid ⟨_, range.1⟩ range.2.2.1)
   have supp : full.support = m.support.map idx := rfl
   have same (i) : full (idx i) = m i := by simp [full]
   have pre (a) (ha : a ∈ full.support) : ∃ i ∈ m.support, idx i = a :=
@@ -958,15 +1032,17 @@ theorem twoScale_retained_visibility (par : PhysicalFeedbackParameters n stage)
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, src, inside _ seen, nearby.trans_eq identity.symm⟩
 
 /-- Two-register counterpart of `history_fine_pencil`: transfers the simultaneous draw
-determinant test on `full = m.embDomain idx : Key →₀ ℤ` to `materialSignedReading l ref tune freq`. -/
+determinant test on `full = m.embDomain idx : Key →₀ ℤ` (with independent layer counts
+`(levelsL, levelsR)`) to `materialSignedReading l ref tune freq`. -/
 theorem twoScale_fine_pencil {J : Type*} [Fintype J] [DecidableEq J]
     (par : PhysicalFeedbackParameters n stage) (h : ℝ)
-    (familyL familyR : Fin levels → PhysicalBand n M)
-    {BankL BankR : Fin levels → Type*}
+    (familyL : Fin levelsL → PhysicalBand n M)
+    (familyR : Fin levelsR → PhysicalBand n M)
+    {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
     (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
     (slotR : ∀ t, Fin (familyR t).count ↪ BankR t)
-    (sameL : ∀ t i, (familyL t).wavelength i = (bandWidth par levels h (t.val + 1)) ^ 2)
-    (sameR : ∀ t i, (familyR t).wavelength i = (bandWidth par levels h (t.val + 1)) ^ 2)
+    (sameL : ∀ t i, (familyL t).wavelength i = (bandWidth par levelsL h (t.val + 1)) ^ 2)
+    (sameR : ∀ t i, (familyR t).wavelength i = (bandWidth par levelsR h (t.val + 1)) ^ 2)
     (pencil : ((Σ t, BankL t) ⊕ (Σ t, BankR t)) → Cov → Matrix J J ℝ)
     (frozen : ((Σ t, BankL t) ⊕ (Σ t, BankR t)) → ((Σ t, BankL t) ⊕ (Σ t, BankR t)) → Cov)
     (m : (Fin (Fintype.card (PhysicalBand.Label familyL)) ⊕
@@ -980,17 +1056,15 @@ theorem twoScale_fine_pencil {J : Type*} [Fintype J] [DecidableEq J]
     let idx := twoScaleRetainedIndex familyL familyR slotL slotR
     let full := m.embDomain idx
     let reference := h ^ (blockExponent stage + 2 * par.β)
-    let width := fun a : Key => bandWidth par levels h ((twoScaleKeyLevel a).val + 1)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
     (∃ a ∈ full.support,
       let coeff := fun b : Key => (full b : ℝ) * (reference / (width b) ^ 2)
-      (∀ b ∈ full.support, 0 < reference ∧ reference ≤ (width b) ^ 2 ∧
-        h ^ (2 * par.β) ≤ |coeff b| ∧ |coeff b| ≤ 4) ∧
       h ^ par.detLoss < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b)).det|) →
     ∃ i ∈ m.support, ∀ freq : Reg → Cov,
       (∀ j ∈ m.support, freq (twoScaleRegister _ _ j) = frozen (idx i) (idx j)) →
       h ^ par.detLoss < |(pencil (idx i) (materialSignedReading word reference tune freq)).det| := by
   intro Key idx full reference width draw
-  obtain ⟨a, ha, _, det⟩ := draw
+  obtain ⟨a, ha, det⟩ := draw
   have supp : full.support = m.support.map idx := rfl
   rw [supp] at ha
   obtain ⟨i, hi, rfl⟩ := Finset.mem_map.mp ha
@@ -1036,26 +1110,24 @@ end NonCircularObserverAndPencil
 
 section TwoScaleVisibleCarrier
 
-variable {n k stage levels : ℕ} {M L : Type*} [Fintype L] [DecidableEq L]
+variable {n k stage levelsL levelsR : ℕ} {M L : Type*} [Fintype L] [DecidableEq L]
   [TopologicalSpace M] [ChartedSpace (E n) M] [T2Space M]
   [IsManifold 𝓘(ℝ, E n) ∞ M] [CompactSpace M]
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 local notation "X" => CriticalEmbedding.E n
 local notation "Cov" => StrongDual ℝ X
 
-/-- **Universal Two-Register Paid Visible Carrier (`twoScale_visible_carrier_paid_of_word`)**:
-Chooses `(request, quote, stable, fee, one)` BEFORE `par : PhysicalFeedbackParameters n stage`
-and BEFORE `(rates, kernel)`. For ANY `(rates, kernel)` paying `(request, quote)` and ANY `par`,
-produces ONE `limit : Pos` such that ANY word `l : (ℕ ⊕ ℕ) →₀ ℤ` with `2 ≤ l.support.card`,
-mass `≤ 4`, and a common physical witness `y ∈ physicalGridSourceBody ... o cell` meeting `coverU`
-(on `Sum.inl`) and `coverP` (on `Sum.inr`) receives a `MaterialGridCarrierSource` at order `J`! -/
+/-- **Universal Two-Register Two-Schedule Paid Visible Carrier (`twoScale_visible_carrier_paid_of_word`)**:
+Supports TWO INDEPENDENT layer counts `(levelsL, levelsR)` sharing ONE `par : PhysicalFeedbackParameters n stage`
+(embedded into the common refinement depth `levelsL * levelsR` via `bandWidth_mul_right`/`bandWidth_mul_left`).
+Chooses `(request, quote, stable, det, one)` BEFORE `par` and BEFORE `(rates, kernel)`. -/
 theorem twoScale_visible_carrier_paid_of_word
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
     (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
     (carried : ∀ i, tsupport (atlas.part i) ⊆ win.window i)
     (collar : MaterialPhaseCollar atlas win.window)
-    (positive : 0 < levels)
+    (posL : 0 < levelsL) (posR : 0 < levelsR)
     (J : ℕ) (jp : 1 ≤ J)
     {A ε fee value graph row inverse α feeG : ℝ}
     (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) (vn : 0 ≤ value)
@@ -1080,14 +1152,16 @@ theorem twoScale_visible_carrier_paid_of_word
     let halo := ((A + 1) * 2) * h ^ (e / 2 - par.β)
     let ref := h ^ (e + 2 * par.β)
     ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
-    ∀ (familyL familyR : Fin levels → PhysicalBand n M)
-      (sL sR : Fin levels → ℝ)
-      {BankL BankR : Fin levels → Type*} [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
+    ∀ (familyL : Fin levelsL → PhysicalBand n M)
+      (familyR : Fin levelsR → PhysicalBand n M)
+      (sL : Fin levelsL → ℝ) (sR : Fin levelsR → ℝ)
+      {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
+      [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
       (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
       (slotR : ∀ t, Fin (familyR t).count ↪ BankR t),
     let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
     let idx := twoScaleRetainedIndex familyL familyR slotL slotR
-    let width := fun a : Key => bandWidth par levels h ((twoScaleKeyLevel a).val + 1)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
     let U := PhysicalBand.total familyL sL
     let P₀ := relabelToRight (PhysicalBand.total familyR sR)
     ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
@@ -1100,14 +1174,12 @@ theorem twoScale_visible_carrier_paid_of_word
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ active a) →
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆
       (chart a).target ∩ (chart a).symm ⁻¹' base.window (owner a)) →
-    (∀ t j, (familyL t).wavelength j = (bandWidth par levels h (t.val + 1)) ^ 2) →
-    (∀ t j, (familyR t).wavelength j = (bandWidth par levels h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyL t).wavelength j = (bandWidth par levelsL h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyR t).wavelength j = (bandWidth par levelsR h (t.val + 1)) ^ 2) →
     (∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
       (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
       ∃ a ∈ full.support,
         let coeff := fun b : Key => (full b : ℝ) * (ref / (width b) ^ 2)
-        (∀ b ∈ full.support, 0 < ref ∧ ref ≤ (width b) ^ 2 ∧
-          h ^ (2 * par.β) ≤ |coeff b| ∧ |coeff b| ≤ 4) ∧
         h ^ par.detLoss < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b)).det|) →
     let srcL := fun j => owner (idx (Sum.inl j))
     let srcR := fun j => owner (idx (Sum.inr j))
@@ -1158,19 +1230,21 @@ theorem twoScale_visible_carrier_paid_of_word
       (∃ a, coverP.primary a = j ∧ (site.chart o).symm y ∈ (site.chart (coverP.source a)).symm '' coverP.body a)) →
     Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel J o l z
       (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det)) := by
+  let levelsLR := levelsL * levelsR
+  have posLR : 0 < levelsLR := Nat.mul_pos posL posR
   obtain ⟨B, bp, T, tp, observePre⟩ := twoScale_observed_letters_prestate (stage := stage)
     atlas win.window win.closed win.inside carried collar (value := value) big ep fnn
   let drift := historyDriftFee A B T (historyCenterSpan n A) fee value
   have cn : 0 ≤ value * B := mul_nonneg vn (zero_le_one.trans bp)
   have kn : 0 ≤ value * B * T := mul_nonneg cn (zero_le_one.trans tp)
   obtain ⟨request, quote, stable, det, one, realizePaid⟩ :=
-    history_grid_carrier_paid (k := k) (stage := stage) (levels := levels) tensor dual basis atlas win collar
+    history_grid_carrier_paid (k := k) (stage := stage) (levels := levelsLR) tensor dual basis atlas win collar
       J jp graph (value * B) (value * B * T) value row inverse α feeG hg cn kn vn rn up ap
   refine ⟨request, quote, stable, det, one, ?_⟩
   intro rates kernel pay anglePay rowPay hessPay par
   obtain ⟨limObs, observe⟩ := observePre par
   obtain ⟨limVis, visible⟩ := twoScale_retained_visibility (L := L) (M := M) par ep big
-  obtain ⟨limReal, realize⟩ := realizePaid rates kernel pay anglePay rowPay hessPay par positive A drift big
+  obtain ⟨limReal, realize⟩ := realizePaid rates kernel pay anglePay rowPay hessPay par posLR A drift big
   refine ⟨⟨min limObs (min limVis limReal), lt_min limObs.property (lt_min limVis.property limReal.property)⟩, ?_⟩
   intro base same aligned entered compare h e halo ref u scale
     familyL familyR sL sR BankL BankR _ _ slotL slotR Key idx width U P₀
@@ -1190,7 +1264,7 @@ theorem twoScale_visible_carrier_paid_of_word
           (site.chart o).symm y ∈ (site.chart (coverP.source j)).symm '' coverP.body j) :=
     twoScale_restrict_word site U P₀ coverU coverP (fun _ => rfl) (fun _ => rfl) o y l mass touch
   obtain ⟨fullMany, fullMass, fullVis, _, _⟩ := visible site
-    (entered.trans ((min_le_right _ _).trans (min_le_left _ _))) compare u scale positive
+    (entered.trans ((min_le_right _ _).trans (min_le_left _ _))) compare u scale posL posR
     familyL familyR slotL slotR owner center point active room ((site.chart o).symm y) m
     (many.trans_eq mcard.symm) mmass (by
       rintro (j₁ | j₂) hj
@@ -1206,16 +1280,24 @@ theorem twoScale_visible_carrier_paid_of_word
     (fun j => twoScalePad_inr_read _ _ _ j)
     (tests _ fullMany fullMass fullVis)
   let gradeL : Fin (Fintype.card (PhysicalBand.Label familyL)) → ℕ :=
-    fun j => (twoScaleKeyLevel (idx (Sum.inl j))).val + 1
+    fun j => ((PhysicalBand.read familyL j).1.val + 1) * levelsR
   let gradeR : Fin (Fintype.card (PhysicalBand.Label familyR)) → ℕ :=
-    fun j => (twoScaleKeyLevel (idx (Sum.inr j))).val + 1
+    fun j => ((PhysicalBand.read familyR j).1.val + 1) * levelsL
   let level : Reg → ℕ := twoScalePad gradeL gradeR 0
-  have hHighL (j) : gradeL j ≤ levels := (twoScaleKeyLevel (idx (Sum.inl j))).isLt
-  have hHighR (j) : gradeR j ≤ levels := (twoScaleKeyLevel (idx (Sum.inr j))).isLt
+  have hHighL (j) : gradeL j ≤ levelsLR :=
+    Nat.mul_le_mul_right levelsR (PhysicalBand.read familyL j).1.isLt
+  have hHighR (j) : gradeR j ≤ levelsLR :=
+    (Nat.mul_le_mul_right levelsL (PhysicalBand.read familyR j).1.isLt).trans_eq (Nat.mul_comm _ _)
+  have hWidthL (j) : width (idx (Sum.inl j)) = bandWidth par levelsLR h (gradeL j) :=
+    (bandWidth_mul_right par posL posR h ((PhysicalBand.read familyL j).1.val + 1)).symm
+  have hWidthR (j) : width (idx (Sum.inr j)) = bandWidth par levelsLR h (gradeR j) :=
+    (bandWidth_mul_left par posL posR h ((PhysicalBand.read familyR j).1.val + 1)).symm
   let dL : Fin (Fintype.card (PhysicalBand.Label familyL)) → Pos := fun j =>
-    ⟨width (idx (Sum.inl j)), (band_range par positive base.positive base.small _ (hHighL j)).1⟩
+    ⟨width (idx (Sum.inl j)),
+      (hWidthL j).symm ▸ (band_range par posLR base.positive base.small _ (hHighL j)).1⟩
   let dR : Fin (Fintype.card (PhysicalBand.Label familyR)) → Pos := fun j =>
-    ⟨width (idx (Sum.inr j)), (band_range par positive base.positive base.small _ (hHighR j)).1⟩
+    ⟨width (idx (Sum.inr j)),
+      (hWidthR j).symm ▸ (band_range par posLR base.positive base.small _ (hHighR j)).1⟩
   obtain ⟨suppEq, _, _, _⟩ := twoScale_register_support m l signed
   have hWritten (j) (hj : j ∈ m.support) : twoScaleRegister _ _ j ∈ l.support :=
     (suppEq _).mpr ⟨j, hj, rfl⟩
@@ -1238,8 +1320,8 @@ theorem twoScale_visible_carrier_paid_of_word
           twoScalePad_register, Sum.elim_inl]
         have hbody := touchL j₁ hj
         have hloc := (heldL j₁).2.2.1 _ hbody
-        have hband := band_range par positive base.positive base.small _ (hHighL j₁)
-        refine ⟨hband.2.2.1.trans_eq wide.symm, ?_, ?_, hloc.1, ?_, ?_⟩
+        have hband := band_range par posLR base.positive base.small _ (hHighL j₁)
+        refine ⟨((hWidthL j₁).symm ▸ hband.2.2.1).trans_eq wide.symm, ?_, ?_, hloc.1, ?_, ?_⟩
         · simpa only [← hscale] using fits (idx (Sum.inl j₁))
         · simpa only [← hscale] using (heldL j₁).2.1
         · rw [dist_eq_norm]; exact hloc.2
@@ -1250,8 +1332,8 @@ theorem twoScale_visible_carrier_paid_of_word
           twoScalePad_register, Sum.elim_inr]
         have hbody := touchR j₂ hj
         have hloc := (heldR j₂).2.2.1 _ hbody
-        have hband := band_range par positive base.positive base.small _ (hHighR j₂)
-        refine ⟨hband.2.2.1.trans_eq wide.symm, ?_, ?_, hloc.1, ?_, ?_⟩
+        have hband := band_range par posLR base.positive base.small _ (hHighR j₂)
+        refine ⟨((hWidthR j₂).symm ▸ hband.2.2.1).trans_eq wide.symm, ?_, ?_, hloc.1, ?_, ?_⟩
         · simpa only [← hscale] using fits (idx (Sum.inr j₂))
         · simpa only [← hscale] using (heldR j₂).2.1
         · rw [dist_eq_norm]; exact hloc.2
@@ -1270,23 +1352,24 @@ theorem twoScale_visible_carrier_paid_of_word
   have hAffine : φ = fun b => (collar.affine base.center base.scale
       (ownerPad b) (letterPad b) (offsetPad b)).phase :=
     twoScale_affine_pad base collar srcL letterL offsetL srcR letterR offsetR o
-  have hFastest : ref = (bandWidth par levels h levels) ^ 2 := by
-    rw [(band_endpoints (h := h) par positive).2, Real.sq_sqrt (Real.rpow_nonneg base.positive.le _)]
+  have hFastest : ref = (bandWidth par levelsLR h levelsLR) ^ 2 := by
+    rw [(band_endpoints (h := h) par posLR).2, Real.sq_sqrt (Real.rpow_nonneg base.positive.le _)]
   have hValid := nativeGridPaletteWindow_spec site origins mesh o cell
   have hyBall : y ∈ ball₀ :=
     ball_subset_closedBall (nativeGridPaletteWindow_subset_receiver site origins mesh o cell (hValid.2.2 hy))
-  have hLabels : ∀ b ∈ l.support, level b ≤ levels ∧
-      tune b = (bandWidth par levels h (level b)) ^ 2 ∧ ref ≤ tune b ∧
+  have hLabels : ∀ b ∈ l.support, level b ≤ levelsLR ∧
+      tune b = (bandWidth par levelsLR h (level b)) ^ 2 ∧ ref ≤ tune b ∧
       ‖letterPad b‖ ≤ value ∧ ∃ y' ∈ ball₀, (site.chart o).symm y' ∈ win.window (ownerPad b) := by
     intro b hb
     obtain ⟨j, hj, rfl⟩ := (suppEq b).mp hb
     cases j with
     | inl j₁ =>
       have hhi := hHighL j₁
-      have hwave : tune (Sum.inl j₁.val) = (bandWidth par levels h (gradeL j₁)) ^ 2 :=
-        (twoScalePad_inl_read _ _ _ j₁).trans
-          (schedL (PhysicalBand.read familyL j₁).1 (PhysicalBand.read familyL j₁).2)
-      have htop := history_wave_ratio par positive base.positive base.small hhi le_rfl
+      have hwave : tune (Sum.inl j₁.val) = (bandWidth par levelsLR h (gradeL j₁)) ^ 2 := by
+        refine (twoScalePad_inl_read _ _ _ j₁).trans ?_
+        exact (schedL (PhysicalBand.read familyL j₁).1 (PhysicalBand.read familyL j₁).2).trans
+          (congrArg (· ^ 2) (hWidthL j₁))
+      have htop := history_wave_ratio par posLR base.positive base.small hhi le_rfl
       have hrefLe : ref ≤ tune (Sum.inl j₁.val) :=
         hFastest.trans_le (((div_le_one htop.1).mp htop.2.2.2).trans_eq hwave.symm)
       have hpt : point (idx (Sum.inl j₁)) ∈ closedBall (center (idx (Sum.inl j₁))) (8 * (u : ℝ)) :=
@@ -1300,10 +1383,11 @@ theorem twoScale_visible_carrier_paid_of_word
         ⟨hhi, hwave, hrefLe, hlet, y, hyBall, hvis⟩
     | inr j₂ =>
       have hhi := hHighR j₂
-      have hwave : tune (Sum.inr j₂.val) = (bandWidth par levels h (gradeR j₂)) ^ 2 :=
-        (twoScalePad_inr_read _ _ _ j₂).trans
-          (schedR (PhysicalBand.read familyR j₂).1 (PhysicalBand.read familyR j₂).2)
-      have htop := history_wave_ratio par positive base.positive base.small hhi le_rfl
+      have hwave : tune (Sum.inr j₂.val) = (bandWidth par levelsLR h (gradeR j₂)) ^ 2 := by
+        refine (twoScalePad_inr_read _ _ _ j₂).trans ?_
+        exact (schedR (PhysicalBand.read familyR j₂).1 (PhysicalBand.read familyR j₂).2).trans
+          (congrArg (· ^ 2) (hWidthR j₂))
+      have htop := history_wave_ratio par posLR base.positive base.small hhi le_rfl
       have hrefLe : ref ≤ tune (Sum.inr j₂.val) :=
         hFastest.trans_le (((div_le_one htop.1).mp htop.2.2.2).trans_eq hwave.symm)
       have hpt : point (idx (Sum.inr j₂)) ∈ closedBall (center (idx (Sum.inr j₂))) (8 * (u : ℝ)) :=
@@ -1385,19 +1469,19 @@ theorem twoScale_visible_carrier_paid_of_word
       | inr j₂ => exact (heldR j₂).2.1)
     hVisits (mapPrice o).1 (mapPrice o).2 frozenPad hMeasured old _ hDetAt (charge _)
 
-set_option linter.constructorNameAsVariable false in
 private theorem twoScale_four_stages_of_word_oracle
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
     (rates : MixedInverseRates) (kernel : MaterialGridKernelCosts)
     (m₀ depth : ℕ)
     (site : MixedPhysicalSite Reg L n M)
-    (U P₀ Y Z R : MixedPhysicalWeight Reg n M) (c : ℝ)
-    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀)
+    (U P Y Z R : MixedPhysicalWeight Reg n M)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P)
     (hY : site.uses Y (site.forcing U U U 0))
     (hZ : site.uses Z (site.forcing U Y U 1))
-    (hR : site.uses R (site.forcing U (scaleMixedWeight P₀ c) U 1))
-    (origins : L → X) (mesh : Pos) (o : L) (cell : Fin n → ℤ) (exp Δ : ℝ)
+    (hR : site.uses R (site.forcing U P U 1))
+    (origins : L → X) (mesh : Pos) (o : L) (cell : Fin n → ℤ)
+    (palU palP : Finset Reg) (exp Δ : ℝ)
     (mkWord : ∀ (l : Reg →₀ ℤ), 2 ≤ l.support.card → (∑ a ∈ l.support, |(l a : ℝ)|) ≤ 4 →
       (∃ y ∈ physicalGridSourceBody site.atlas site.center site.scale origins mesh o cell,
         ∀ j ∈ l.support,
@@ -1408,12 +1492,8 @@ private theorem twoScale_four_stages_of_word_oracle
       Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel
         (quarticFeedbackOrder m₀ depth) o l (nativeGridCenter (origins o) mesh cell)
         (materialGridRadius n mesh) exp Δ)) :
-    let P := scaleMixedWeight P₀ c
     let z := nativeGridCenter (origins o) mesh cell
     let mask := physicalGridSourceBody site.atlas site.center site.scale origins mesh o cell
-    let winCell := nativeGridPaletteWindow site origins mesh o cell
-    let palU := fourierCellPrimaryPalette site U coverU o winCell
-    let palP := fourierCellPrimaryPalette site P₀ coverP o winCell
     (∀ l ∈ selectedReturnWordSet palU 2 mask (site.forcing U U U 0 o),
       2 ≤ l.support.card →
       Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel
@@ -1431,50 +1511,50 @@ private theorem twoScale_four_stages_of_word_oracle
       2 ≤ l.support.card →
       Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel
         (quarticFeedbackSourceOrder m₀ depth 2) o l z (materialGridRadius n mesh) exp Δ)) := by
-  intro P z mask winCell palU palP
+  intro z mask
   have hMaskIn : mask ⊆ (site.chart o).target :=
     (nativeGridPaletteWindow_spec site origins mesh o cell).2.2.trans
       (nativeGridPaletteWindow_spec site origins mesh o cell).2.1
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro l hsel hmany
-    have h := twoScale_common_primary_point_stage0 site U P₀ coverU coverP
+    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage0 site U P coverU coverP
       o palU mask hMaskIn l hsel
     exact Nonempty.map
       (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0))
-      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
+      (mkWord l hmany hmass ⟨y, hy, htouch⟩)
   · intro l hsel hmany
-    have h := twoScale_common_primary_point_stage1 site U Y P₀ coverU coverP
+    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage1 site U Y P coverU coverP
       hY o palU mask hMaskIn l hsel
     exact Nonempty.map
       (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
-      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
+      (mkWord l hmany hmass ⟨y, hy, htouch⟩)
   · intro l hsel hmany
-    have h := twoScale_common_primary_point_crossR site U P₀ c coverU coverP
+    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_cross site U P coverU coverP
       o (palU ∪ palP) mask hMaskIn l hsel
     exact Nonempty.map
       (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
-      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
+      (mkWord l hmany hmass ⟨y, hy, htouch⟩)
   · intro l hsel hmany
-    have h := twoScale_common_primary_point_stage2 site U P₀ Y Z R c coverU coverP
-      hY hZ hR o (palU ∪ palP) mask hMaskIn l hsel
+    obtain ⟨y, hy, hmass, htouch⟩ := twoScale_common_primary_point_stage2_general site U P Y Z R
+      coverU coverP hY hZ hR o (palU ∪ palP) mask hMaskIn l hsel
     exact Nonempty.map
       (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2))
-      (mkWord l hmany h.choose_spec.2.1 ⟨h.choose, h.choose_spec.1, h.choose_spec.2.2⟩)
+      (mkWord l hmany hmass ⟨y, hy, htouch⟩)
 
-/-- **All-Four-Stages Simultaneous Two-Register Carrier Producer (Upgradable `PaidBy` Form)**:
+/-- **All-Four-Stages Simultaneous Two-Register Two-Schedule Carrier Producer (Upgradable `PaidBy` Form)**:
+Supports TWO INDEPENDENT layer counts `(levelsL, levelsR)` sharing ONE `par : PhysicalFeedbackParameters n stage`
+(such as `levelsL = (refinement_depth stage).choose` and `levelsR = stage2RefinementDepth stage`!).
 Produces ONE pre-state `(request, quote, stable, det, one)` BEFORE `par`, and for ANY
-`(rates, kernel)` paying `(request, quote)` and ANY `par : PhysicalFeedbackParameters n stage`
-(such as `twoTierSampling = pricedGridParameters ... rawRates cost`!), yields ONE `limit : Pos`
-simultaneously supplying `MaterialGridCarrierSource` for ALL 4 STAGES (`0`, `1`, Cross-stage `R`,
-and Stage `2` `U₄`) at BOTH exact stage order `quarticFeedbackSourceOrder m₀ depth i` AND top
-order `quarticFeedbackOrder m₀ depth`! -/
+`(rates, kernel)` paying `(request, quote)` and ANY `par` (such as `twoTierSampling`),
+yields ONE `limit : Pos` simultaneously supplying `MaterialGridCarrierSource` for ALL 4 STAGES
+(`0`, `1`, Cross-stage `R`, and Stage `2` `U₄`)! -/
 theorem twoScale_visible_carrier_all_four_stages_paid
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
     (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
     (carried : ∀ i, tsupport (atlas.part i) ⊆ win.window i)
     (collar : MaterialPhaseCollar atlas win.window)
-    (positive : 0 < levels) (m₀ : ℕ)
+    (posL : 0 < levelsL) (posR : 0 < levelsR) (m₀ : ℕ)
     {A ε fee value graph row inverse α feeG : ℝ}
     (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) (vn : 0 ≤ value)
     (hg : 1 ≤ graph) (rn : 0 ≤ row) (up : 0 ≤ inverse) (ap : 0 < α) :
@@ -1500,14 +1580,16 @@ theorem twoScale_visible_carrier_all_four_stages_paid
     let halo := ((A + 1) * 2) * h ^ (e / 2 - par.β)
     let ref := h ^ (e + 2 * par.β)
     ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
-    ∀ (familyL familyR : Fin levels → PhysicalBand n M)
-      (sL sR : Fin levels → ℝ)
-      {BankL BankR : Fin levels → Type*} [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
+    ∀ (familyL : Fin levelsL → PhysicalBand n M)
+      (familyR : Fin levelsR → PhysicalBand n M)
+      (sL : Fin levelsL → ℝ) (sR : Fin levelsR → ℝ)
+      {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
+      [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
       (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
       (slotR : ∀ t, Fin (familyR t).count ↪ BankR t),
     let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
     let idx := twoScaleRetainedIndex familyL familyR slotL slotR
-    let width := fun a : Key => bandWidth par levels h ((twoScaleKeyLevel a).val + 1)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
     let U := PhysicalBand.total familyL sL
     let P₀ := relabelToRight (PhysicalBand.total familyR sR)
     ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
@@ -1520,14 +1602,12 @@ theorem twoScale_visible_carrier_all_four_stages_paid
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ active a) →
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆
       (chart a).target ∩ (chart a).symm ⁻¹' base.window (owner a)) →
-    (∀ t j, (familyL t).wavelength j = (bandWidth par levels h (t.val + 1)) ^ 2) →
-    (∀ t j, (familyR t).wavelength j = (bandWidth par levels h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyL t).wavelength j = (bandWidth par levelsL h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyR t).wavelength j = (bandWidth par levelsR h (t.val + 1)) ^ 2) →
     (∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
       (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
       ∃ a ∈ full.support,
         let coeff := fun b : Key => (full b : ℝ) * (ref / (width b) ^ 2)
-        (∀ b ∈ full.support, 0 < ref ∧ ref ≤ (width b) ^ 2 ∧
-          h ^ (2 * par.β) ≤ |coeff b| ∧ |coeff b| ≤ 4) ∧
         h ^ par.detLoss < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b)).det|) →
     let srcL := fun j => owner (idx (Sum.inl j))
     let srcR := fun j => owner (idx (Sum.inr j))
@@ -1606,8 +1686,9 @@ theorem twoScale_visible_carrier_all_four_stages_paid
     unfold Jmax quarticFeedbackOrder
     omega
   obtain ⟨request, quote, stable, det, one, build⟩ :=
-    twoScale_visible_carrier_paid_of_word (k := k) (stage := stage) (levels := levels)
-      tensor dual basis atlas win carried collar positive Jmax hJp
+    twoScale_visible_carrier_paid_of_word (k := k) (stage := stage)
+      (levelsL := levelsL) (levelsR := levelsR)
+      tensor dual basis atlas win carried collar posL posR Jmax hJp
       big ep fnn vn hg rn up ap
   refine ⟨request, quote, stable, det, one, ?_⟩
   intro rates kernel pay anglePay rowPay hessPay par
@@ -1619,27 +1700,28 @@ theorem twoScale_visible_carrier_all_four_stages_paid
     srcL srcR letterL letterR offsetL offsetR φ tune site coverU coverP heldL heldR
     order Q high hj N metric domain rows frames mapPrice
     c Y Z R P hY hZ hR origins mesh wide o cell z ball₀ mask winCell palU palP seen
-  exact twoScale_four_stages_of_word_oracle tensor dual basis rates kernel m₀ depth site U P₀ Y Z R c
-    coverU coverP hY hZ hR origins mesh o cell (e + 2 * par.β) (materialCenterReserve h par.detLoss det)
+  exact twoScale_four_stages_of_word_oracle tensor dual basis rates kernel m₀ depth site U P Y Z R
+    coverU (scaleMixedWeight_cover coverP c) hY hZ hR origins mesh o cell palU palP
+    (e + 2 * par.β) (materialCenterReserve h par.detLoss det)
     (realize base same aligned entered compare u scale
       familyL familyR sL sR slotL slotR owner center point active pencil draw
       room fits schedL schedR tests coverU coverP heldL heldR high hj
       N metric domain rows frames mapPrice origins mesh wide o cell seen)
 
-/-- **Direct `Fin 3`-Indexed All-Four-Stages Two-Register Carrier Producer**:
+/-- **Direct `Fin 3`-Indexed All-Four-Stages Two-Register Two-Schedule Carrier Producer**:
+Supports TWO INDEPENDENT layer counts `(levelsL, levelsR)` sharing ONE `par : PhysicalFeedbackParameters n stage`.
 Directly produces the joint pre-state `(rawRates : Fin 3 → MixedInverseRates,
-kernels : Fin 3 → MaterialGridKernelCosts, hstable, fee)` with `1 ≤ fee` and
+kernels : Fin 3 → MaterialGridKernelCosts, hstable, det)` with `1 ≤ det` and
 `∀ i, MaterialGridKernelCosts.rates basis (rawRates i) = rawRates i` BEFORE `par`,
-and for ANY `par : PhysicalFeedbackParameters n stage` (e.g. `twoTierSampling`),
-simultaneously supplies `MaterialGridCarrierSource` for ALL 4 STAGES (`0, 1, R, 2`)
-on the SAME `site` and SAME `par`! -/
+and for ANY `par` (e.g. `twoTierSampling`), simultaneously supplies `MaterialGridCarrierSource`
+for ALL 4 STAGES (`0, 1, R, 2`) on the SAME `site` and SAME `par`! -/
 theorem twoScale_visible_carrier_all_four_stages
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
     (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
     (carried : ∀ i, tsupport (atlas.part i) ⊆ win.window i)
     (collar : MaterialPhaseCollar atlas win.window)
-    (positive : 0 < levels) (m₀ : ℕ)
+    (posL : 0 < levelsL) (posR : 0 < levelsR) (m₀ : ℕ)
     {A ε fee value graph row inverse α feeG : ℝ}
     (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) (vn : 0 ≤ value)
     (hg : 1 ≤ graph) (rn : 0 ≤ row) (up : 0 ≤ inverse) (ap : 0 < α) :
@@ -1663,14 +1745,16 @@ theorem twoScale_visible_carrier_all_four_stages
     let halo := ((A + 1) * 2) * h ^ (e / 2 - par.β)
     let ref := h ^ (e + 2 * par.β)
     ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
-    ∀ (familyL familyR : Fin levels → PhysicalBand n M)
-      (sL sR : Fin levels → ℝ)
-      {BankL BankR : Fin levels → Type*} [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
+    ∀ (familyL : Fin levelsL → PhysicalBand n M)
+      (familyR : Fin levelsR → PhysicalBand n M)
+      (sL : Fin levelsL → ℝ) (sR : Fin levelsR → ℝ)
+      {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
+      [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
       (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
       (slotR : ∀ t, Fin (familyR t).count ↪ BankR t),
     let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
     let idx := twoScaleRetainedIndex familyL familyR slotL slotR
-    let width := fun a : Key => bandWidth par levels h ((twoScaleKeyLevel a).val + 1)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
     let U := PhysicalBand.total familyL sL
     let P₀ := relabelToRight (PhysicalBand.total familyR sR)
     ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
@@ -1683,14 +1767,12 @@ theorem twoScale_visible_carrier_all_four_stages
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ active a) →
     (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆
       (chart a).target ∩ (chart a).symm ⁻¹' base.window (owner a)) →
-    (∀ t j, (familyL t).wavelength j = (bandWidth par levels h (t.val + 1)) ^ 2) →
-    (∀ t j, (familyR t).wavelength j = (bandWidth par levels h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyL t).wavelength j = (bandWidth par levelsL h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyR t).wavelength j = (bandWidth par levelsR h (t.val + 1)) ^ 2) →
     (∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
       (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
       ∃ a ∈ full.support,
         let coeff := fun b : Key => (full b : ℝ) * (ref / (width b) ^ 2)
-        (∀ b ∈ full.support, 0 < ref ∧ ref ≤ (width b) ^ 2 ∧
-          h ^ (2 * par.β) ≤ |coeff b| ∧ |coeff b| ≤ 4) ∧
         h ^ par.detLoss < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b)).det|) →
     let srcL := fun j => owner (idx (Sum.inl j))
     let srcR := fun j => owner (idx (Sum.inr j))
@@ -1765,8 +1847,9 @@ theorem twoScale_visible_carrier_all_four_stages
         (quarticFeedbackSourceOrder m₀ depth 2) o l z
         (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) := by
   obtain ⟨request, quote, stable, det, one, build⟩ :=
-    twoScale_visible_carrier_all_four_stages_paid (k := k) (stage := stage) (levels := levels)
-      tensor dual basis atlas win carried collar positive m₀
+    twoScale_visible_carrier_all_four_stages_paid (k := k) (stage := stage)
+      (levelsL := levelsL) (levelsR := levelsR)
+      tensor dual basis atlas win carried collar posL posR m₀
       big ep fnn vn hg rn up ap
   refine ⟨fun _ => request, fun _ => quote, fun _ => stable, det, one, ?_⟩
   intro par
@@ -1900,6 +1983,9 @@ theorem twoScale_roomPaletteBound_of_enlarged_cover
 end TwoScaleRoomPaletteBound
 
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScalePad
+#print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScalePad_eq_mergeLeftRight
+#print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.bandWidth_mul_right
+#print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.bandWidth_mul_left
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScaleRegister
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_register_support
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_register_frequency
@@ -1909,9 +1995,12 @@ end TwoScaleRoomPaletteBound
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.scaleMixedWeight_cover
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.enlargePrimaryCover
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_common_primary_point_stage01
+#print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_common_primary_point_cross
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_common_primary_point_crossR
+#print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_common_primary_point_stage2_general
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_common_primary_point_stage2
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_restrict_word
+#print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScaleKeyWidth
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_observed_letters_prestate
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_retained_visibility
 #print axioms CriticalEmbedding.Feedback.Neon2TwoScaleCarrier.twoScale_fine_pencil
