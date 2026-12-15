@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.HistoryMixedSpectrum
 import CriticalEmbedding.Feedback.Neon2SplitFourthTensorBridge
 import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 import CriticalEmbedding.Feedback.Neon2UnifiedBudgetBridge
@@ -123,6 +124,33 @@ omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
     fourierCellPrimaryPalette L (scaleMixedWeight P₀ c) (scalePrimaryCover L cover c) o sec =
       fourierCellPrimaryPalette L P₀ cover o sec := rfl
 
+/-- Any weight whose spectrum palette on every cell contains only left-register (`Sum.inl`) keys
+has strictly left-register labels (`Neon2TwoScale.HasOnlyLeftLabels`). -/
+theorem hasOnlyLeftLabels_of_left_palette
+    {Cut : Type*} [Fintype Cut] {S : Type} {q : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (site : Site) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {U V Z : Weight} {i : Fin 3}
+    (A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U V Z i Cut)
+    (hpalLeft : ∀ c, ∀ x ∈ A₀.spectrum.palette c, ∃ m, x = Sum.inl m) :
+    Neon2TwoScale.HasOnlyLeftLabels A₀.output := by
+  intro a k
+  have hsel : mixedGridLabel A₀.spectrum.labels a ∈
+      A₀.spectrum.labels (mixedGridCell A₀.spectrum.labels a) :=
+    (mixedGridIndex A₀.spectrum.labels a).2.property
+  unfold RegisteredGridSpectrum.labels at hsel
+  obtain ⟨_, hsub, _, _, _, _, _, _⟩ := selectedReturnWordSet_spec hsel
+  by_contra hne
+  have hmem : Sum.inr k ∈ (mixedGridLabel A₀.spectrum.labels a).support :=
+    Finsupp.mem_support_iff.mpr hne
+  have hpal : Sum.inr k ∈ A₀.spectrum.palette (mixedGridCell A₀.spectrum.labels a) := hsub hmem
+  obtain ⟨m, hm⟩ := hpalLeft (mixedGridCell A₀.spectrum.labels a) (Sum.inr k) hpal
+  exact Sum.inl_ne_inr hm.symm
+
 /-- Any weight whose labels lie in `selectedReturnWordSet` of a strictly left-register palette
 has strictly left-register labels (`Neon2TwoScale.HasOnlyLeftLabels`). -/
 theorem hasOnlyLeftLabels_of_stage0_history_spectrum
@@ -143,22 +171,13 @@ theorem hasOnlyLeftLabels_of_stage0_history_spectrum
     (hspec : A₀.spectrum = historyMixedSpectrum (site.withMaterialPhases phase wave)
       origin mesh box enough U U U 0 coverU (fun h => absurd h (by decide)) (fun h => absurd h (by decide))) :
     Neon2TwoScale.HasOnlyLeftLabels A₀.output := by
-  intro a k
-  have hsel : mixedGridLabel A₀.spectrum.labels a ∈
-      A₀.spectrum.labels (mixedGridCell A₀.spectrum.labels a) :=
-    (mixedGridIndex A₀.spectrum.labels a).2.property
-  unfold RegisteredGridSpectrum.labels at hsel
-  obtain ⟨_, hsub, _, _, _, _, _, _⟩ := selectedReturnWordSet_spec hsel
-  by_contra hne
-  have hmem : Sum.inr k ∈ (mixedGridLabel A₀.spectrum.labels a).support :=
-    Finsupp.mem_support_iff.mpr hne
-  have hpal : Sum.inr k ∈ A₀.spectrum.palette (mixedGridCell A₀.spectrum.labels a) := hsub hmem
-  rw [hspec] at hpal
-  dsimp only [historyMixedSpectrum, fourierCellPrimaryPalette] at hpal
-  obtain ⟨u, _, hu⟩ := Finset.mem_image.mp hpal
+  refine hasOnlyLeftLabels_of_left_palette (q := q) j β basis site phase wave r m₀ rawRates cost A₀ ?_
+  intro c x hx
+  rw [hspec] at hx
+  dsimp only [historyMixedSpectrum, fourierCellPrimaryPalette] at hx
+  obtain ⟨u, _, hu⟩ := Finset.mem_image.mp hx
   obtain ⟨m, hm⟩ := hleftU u
-  rw [hm] at hu
-  exact Sum.inl_ne_inr hu
+  exact ⟨m, hu.symm.trans hm⟩
 
 /-- Registered grid spectrum for the stage-2 two-scale forcing
 `L.forcing U (Y + P) (Z + R) 2` using the union palette `palette(U) ∪ palette(P)`
@@ -415,9 +434,19 @@ private lemma fourth_rate_loss_eq_book_stage2 (cost₁ : NativeGridSeedCosts) (e
     (quarticGramSeedRate order₂ ((bookₛ last₁).2 0) ((bookₛ last₁).2 1) ((bookₛ last₁).2 2) 2).loss =
       ((bookₛ cost₁).1 2).loss := by
   intro last₁
-  have h1 := splitFourthGramRate_loss_eq (q := q) j β basis site.atlas winₛ r m₀ rawRates
-    cost₁ extra₀ extra₁
-  exact h1
+  have h1 := (splitFourthGramRate_loss_eq (q := q) j β basis site.atlas winₛ r m₀ rawRates
+    cost₁ extra₀ extra₁).2
+  have hst := prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
+    j β basis m₀ depthₛ ratesₛ (pricesₛ cost₁) cutsₛ 2
+  have hmask : ((pricesₛ cost₁).mask 2).loss = 0 := rfl
+  have hfold : ((bookₛ cost₁).1 2).loss =
+      (quarticGramSeedRate order₂ ((bookₛ cost₁).2 0) ((bookₛ cost₁).2 1) ((bookₛ cost₁).2 2) 2).loss := by
+    rw [hst]
+    change (0 + ((pricesₛ cost₁).mask 2).loss) +
+      max (quarticGramSeedRate order₂ ((bookₛ cost₁).2 0) ((bookₛ cost₁).2 1) ((bookₛ cost₁).2 2) 2).loss
+        (quarticGramSeedRate order₂ ((bookₛ cost₁).2 0) ((bookₛ cost₁).2 1) ((bookₛ cost₁).2 2) 2).loss = _
+    rw [hmask, zero_add, zero_add, max_self]
+  exact h1.trans hfold.symm
 
 /-- **Same-state unit-priced (`C = 1`) tight fourth-order zero-frequency tensor at `twoTierSampling`**:
 Given fine-width velocity windows of `(U, V, Z)` at the unpadded `last₁` rates `(0, 1, 2)` and the
@@ -541,7 +570,10 @@ theorem twoTier_fourth_zero_tensor_tight_unit_priced
     have hjet := ForcingJet.neg (site.chart a).open_target hsub (hpos a)
     change ForcingJet order₂ w (site.chart a).target (site.obs a)
       (chartTensorField (site.chart a) (-(PhysicalBand.renormalize T A_tight).val)) 1
-    rw [chartTensorField_neg]
+    have hneg : chartTensorField (site.chart a) (-(PhysicalBand.renormalize T A_tight).val) =
+        -chartTensorField (site.chart a) (PhysicalBand.renormalize T A_tight).val := by
+      rw [← neg_one_smul ℝ (PhysicalBand.renormalize T A_tight).val, chartTensorField_smul, neg_one_smul]
+    rw [hneg]
     exact hjet
   -- Coarse width bound: `h^(-order₂ * β) * (coeff * h^(2 * τ)) ≤ coeff * h^τ ≤ 1`
   have hcoarsePts : ∀ a z, z ∈ site.obs a →
@@ -628,12 +660,15 @@ private theorem stage0_velocity_of_book_match
   subst hparEq
   intro singleCount₀ src₀ rate₀ extra₀ middle₁ meshFine a z hz
   have hpcP : (pricesₛ K_actual).primaryCount = (pricesₛ K_unpad).primaryCount := by
-    unfold NativeGridSeedCosts.physicalAtlasPrices; simp only [hpcEq]
+    change K_actual.primaryCount = K_unpad.primaryCount
+    exact hpcEq
   have hchP : (pricesₛ K_actual).chart 0 = (pricesₛ K_unpad).chart 0 := by
-    unfold NativeGridSeedCosts.physicalAtlasPrices; simp only [hchEq]
+    change K_actual.chart 0 = K_unpad.chart 0
+    exact hchEq
   have hread₀ := history_fine_return_read (q := q) (t := (0 : Fin 2)) j β basis site phase wave
     r m₀ rawRates K_actual A₀ hfine₀ cover hrooms₀ hov₀
-    (by rw [hpcEq]; exact hmany) (by rw [hpcEq]; exact hloss)
+    (by change cover.countRate ≤ K_actual.primaryCount.coefficient; rw [hpcEq]; exact hmany)
+    (by change (cover.loss : ℝ) ≤ (K_actual.primaryCount.loss : ℝ) * _; rw [hpcEq]; exact hloss)
     origin mesh idx₀ hinj₀ hbody₀ hwidth fixed₀ growth₀ hharm₀
   have hscA : historyFineCellRate «ι» n (pricesₛ K_actual).primaryCount = singleCount₀ := by
     dsimp only [singleCount₀]; rw [hpcP]
@@ -815,7 +850,7 @@ variable {«ι» M : Type*} {S : Type} {n q : ℕ}
   (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates)
 
 local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ, CriticalEmbedding.E (criticalDim n))
 local notation "Weight" => MixedPhysicalWeight Reg n M
@@ -891,9 +926,11 @@ theorem twoTier_tightScale_bounds
     linarith [heLe, hβLe, hLA160, blockExponent_pos r]
   have hAerr : site.amplitude * A_tight ≤ site.amplitude ^ (1 / 2 : ℝ) := by
     dsimp only [A_tight]
-    rw [hδEq, ← Real.rpow_mul hh.le]
-    conv_lhs => rw [← Real.rpow_one site.amplitude]
-    rw [← Real.rpow_add hh, ← Real.rpow_add hh]
+    rw [hδEq, ← Real.rpow_mul hh.le, ← Real.rpow_add hh]
+    have h1pow : site.amplitude * site.amplitude ^ ((blockExponent r + 2 * samp.β) * -3 + -2 * (L_A : ℝ) * τ) =
+        site.amplitude ^ (1 + ((blockExponent r + 2 * samp.β) * -3 + -2 * (L_A : ℝ) * τ)) := by
+      rw [Real.rpow_add hh, Real.rpow_one]
+    rw [h1pow]
     apply Real.rpow_le_rpow_of_exponent_ge hh h1
     linarith [heLe, hβLe, hLA160, blockExponent_pos r]
   have hAsplit : A_tight = site.amplitude ^ (1 / 40 - ((2 * L_A : ℝ≥0) : ℝ) * τ) *
@@ -1073,7 +1110,7 @@ variable {«ι» M : Type*} {S : Type} {n q : ℕ}
   (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ, CriticalEmbedding.E (criticalDim n))
 local notation "Weight" => MixedPhysicalWeight Reg n M
@@ -1380,7 +1417,7 @@ executes at the **ONE identical reached state `(r, p)`** and the **ONE identical
 theorem physicalQuarticPacketSolve_of_twoTier_unified_closure
     (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (centers : «ι» → X) (s : Pos) (hs : (s : ℝ) ≤ 1)
-    (g : Reference.Draft.Metric n M) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+    (g : Reference.Draft.Metric n M) (Fstar : M → Target) (smooth : ContMDiff IM IY ∞ Fstar)
     (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r m₀ : ℕ)
     (hm : (B.block (r + 1)).grade ≤ m₀)
     (p : PhysicalIterationState (n := n) (M := M))
@@ -1702,7 +1739,7 @@ theorem physicalQuarticPacketSolve_of_twoTier_unified_closure
     (K_Z := 5) (L_Z := 5) (K_R := 5) (L_R := 5) (K_U := 5) (L_U := 5)
     (K_tot := 16) (E_tot := 16)
     hKP0 hLP0 zero_le_one
-    (by simpa only [MixedPhysicalSite.δ] using hsc.2.2.2.1)
+    hsc.2.2.2.1
     (hsc.2.2.2.2.1 ε₀ hε₀)
     hsc.2.2.2.2.2.1
     (by norm_num)
