@@ -32,9 +32,10 @@ local notation "Tensor" => TensorSection (I := IM) (M := M)
 
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-  {k : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+  {k : ℕ} {F : M → CriticalEmbedding.E (criticalDim n)}
+  {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
 local notation "V" => CriticalEmbedding.E k
-variable (N : NormalMeanChart S k F e σ)
+variable (N : NormalMeanChart (n:=n) S k F e σ)
 
 /-- The observer's frame need not be orthonormal. Its adjoint is
 surjective because the full shape row is onto and pure symmetric
@@ -212,6 +213,64 @@ open Correction.IntegerCarriers
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 
+private abbrev pulseMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev pulseMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev pulseMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] pulseMapNorm pulseMapSeminorm pulseMapSpace
+
+private abbrev pulseMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev pulseMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := pulseMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] pulseMapOpNorm pulseMapTopology
+
+private abbrev pulseDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] pulseDualSeminorm
+
+private abbrev pulseFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev pulseFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] pulseFormNorm pulseFormSeminorm
+
+private abbrev pulseFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] pulseFormSpace
+
+private abbrev pulseStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2400] pulseStressReaderNorm
+
+private abbrev pulseGramTargetTopology (n : ℕ) :
+    TopologicalSpace ((E n →L[ℝ] E (criticalDim n)) →L[ℝ] ChartForm (E n)) :=
+  pulseMapTopology (E n →L[ℝ] E (criticalDim n)) (ChartForm (E n))
+
+attribute [local instance 2400] pulseGramTargetTopology
 
 private def gramReader {n : ℕ} :
     (E n →L[ℝ] E (criticalDim n)) →L[ℝ] (E n →L[ℝ] E (criticalDim n)) →L[ℝ] ChartForm (E n) :=
@@ -282,6 +341,13 @@ theorem observed_delta
   rw [← hA,← hB]
   ring
 
+/-- The physical position of the actual signed Gram increment, with
+the metric, normal frame, and scale of the original chart. -/
+def pulsePosition (A B : QuarticWeight n M) (χ : M → ℝ) (y : X) : Y :=
+  let T := χ (e.symm y) • (gramStress N A y - gramStress N B y)
+  let c := (-1/2 : ℝ) • metricRowCoefficient (N.metric y) (N.row y) T
+  N.frame y ((InnerProductSpace.toDual ℝ (E k)).symm c)
+
 /-- A compactly supported owner can cross an observer's support
 boundary. On the full observation chart the residual is the kernel
 part of the actual difference of the two quadratic sources. -/
@@ -294,6 +360,7 @@ theorem patch_increment [T2Space M]
     let Q := mixedChartSelection L.demand A A A L.phase L.wavelength 0
     let Q' := mixedChartSelection L.demand B B B L.phase L.wavelength 0
     ∃ P : QuarticMeanField n M, tsupport P.field ⊆ e₀.symm '' R.support ∧
+      (∀ y ∈ R.domain, P.field ∘ (e₀.symm : X → M) =ᶠ[𝓝 y] pulsePosition R A.weight B.weight χ) ∧
       ∀ b z, z ∈ (L.chart b).target →
         (P.field ((L.chart b).symm z) ∈
           (fderiv ℝ (L.G ∘ ((L.chart b).symm : X → M)) z).toLinearMap.rangeᗮ) ∧
@@ -320,7 +387,7 @@ theorem patch_increment [T2Space M]
     exact miss (same ▸ hw)
   let T := pulseChart R (he o) A.weight B.weight cut diff off
   obtain ⟨P,supp,put⟩ := T.exists_placed (he o)
-  refine ⟨P,supp,?_⟩
+  refine ⟨P,supp,put,?_⟩
   intro b z hz
   refine ⟨normal_in_observer T (he o) smooth P supp put (L.chart b) (he b) z hz,?_⟩
   intro u v d y J q f
@@ -397,6 +464,8 @@ theorem displaced_increment [Fintype idx] [T2Space M]
     let Q' := mixedChartSelection L.demand W W W L.phase L.wavelength 0
     ∃ P : idx → QuarticMeanField n M,
       (∀ b, tsupport (P b).field ⊆ (L.chart b).symm '' (R b).support) ∧
+      (∀ i, ∀ z ∈ (R i).domain, (P i).field ∘ ((L.chart i).symm : X → M) =ᶠ[𝓝 z]
+        pulsePosition (R i) U.weight W.weight (χ i)) ∧
       ∀ b z, z ∈ L.obs b →
         ∃ (O : Set X) (f : X → X → X → ℝ), IsOpen O ∧ z ∈ O ∧
           NormalMeanReading L.G (L.chart b) L.slope (finiteNormalMean Finset.univ P) O f ∧
@@ -407,8 +476,8 @@ theorem displaced_increment [Fintype idx] [T2Space M]
             Q.observed b (L.chart b) w u v - f u v w) z a L.δ price) := by
   classical
   intro W Q Q'
-  choose P supp pulse using fun i ↦ patch_increment L U W i (R i) (χ i) (reg i) (inside i)
-  refine ⟨P,supp,?_⟩
+  choose P supp germ pulse using fun i ↦ patch_increment L U W i (R i) (χ i) (reg i) (inside i)
+  refine ⟨P,supp,germ,?_⟩
   intro b z hz
   let d := L.chart b
   let P₀ := finiteNormalMean Finset.univ P
