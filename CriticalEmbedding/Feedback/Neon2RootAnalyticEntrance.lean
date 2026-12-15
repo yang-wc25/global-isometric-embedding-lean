@@ -48,6 +48,31 @@ open CriticalEmbedding.Feedback.Neon2MeasuredRootEntrance
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private abbrev analyticMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev analyticMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev analyticMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] analyticMapNorm analyticMapSeminorm analyticMapSpace
+
+private abbrev analyticMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev analyticMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := analyticMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] analyticMapOpNorm analyticMapTopology
+
 private local instance (priority := 2100) analyticRootFormSeminorm {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
@@ -376,6 +401,7 @@ theorem prescribedMetricTarget_of_measured_radial_analytic_packet_solve (n₀ : 
                 ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c s Fstar i)) z‖ ≤ 1 / 2 := by
             have hpow1 : (p.width * p.amplitude ^ (blocks.block 1).ε) ^ (j - 1) ≤ 1 :=
               pow_le_one₀ hb0.le hb1
+            have hjN1 : j ≤ N 1 := hjN
             have hjG : j ≤ max (blocks.block 1).grade (max 1 (N 1) + 1) :=
               le_trans (by omega : j ≤ max 1 (N 1) + 1) (le_max_right _ _)
             have hnorm : ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c s Fstar i)) z‖ ≤ 1 / 2 := by
