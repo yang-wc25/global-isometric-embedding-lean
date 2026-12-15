@@ -58,7 +58,7 @@ theorem fresh_mode_damping (H : Mat₀) (z : X₀) :
   exact eq.2.scalar _
 
 theorem fresh_mode_polynomial (cap : ℕ) (p : Pol₀) (bound : p.totalDegree ≤ cap)
-    (z : X₀) : FreshComplex (n*cap) (fun Y => eval (fun i => ((Y+z) i:ℂ)) p) := by
+    (z : X₀) : FreshComplex (n*cap) (fun Y => MvPolynomial.eval (fun i => ((Y+z) i:ℂ)) p) := by
   simp_rw [eval_physical_box cap p bound]
   apply FreshComplex.sum
   intro b _
@@ -82,7 +82,8 @@ theorem fresh_mode_differential {U : Set V} (op : IsOpen U)
   have hit : ∀ᶠ q in 𝓝 (p,z), FreshComplex d (R q) := by
     filter_upwards [(op.prod isOpen_univ).mem_nhds
       (show (p,z) ∈ U ×ˢ (univ : Set X₀) from ⟨hp,mem_univ _⟩)] with q hq
-    simpa only [R,Prod.mk_add_mk,zero_add] using coeff q.1 hq.1 q.2
+    rcases q with ⟨q₁,q₂⟩
+    simpa only [R,Prod.mk_add_mk,zero_add] using coeff q₁ hq.1 q₂
   have reg (y : X₀) : DifferentiableAt ℝ (fun q => R q y) (p,z) := by
     apply (differentiableAt_comp_add_left (𝕜:=ℝ) (f:=F) (0,y)).mpr
     exact (regular.contDiffAt ((op.prod isOpen_univ).mem_nhds
@@ -95,7 +96,7 @@ theorem fresh_mode_velocity (lift : X₀ →L[ℝ] V)
     {d : ℕ} (coeff : ∀ p∈U, ∀ z:X₀, FreshComplex d (fun Y => F (p,Y+z)))
     (p : V) (hp : p ∈ U) (z : X₀) (i : I₀) :
     FreshComplex (1+d) (fun Y => mixedSlowVelocity lift H ξ width F (p,Y+z) i) := by
-  have linear : FreshComplex 1 (fun Y : X₀ => eval (fun l => ((Y+z) l:ℂ))
+  have linear : FreshComplex 1 (fun Y : X₀ => MvPolynomial.eval (fun l => ((Y+z) l:ℂ))
         (linearPhaseRow (H p i))) := by
     simp_rw [linearPhaseRow_eval]
     exact FreshComplex.sum _ fun l _ => (fresh_mode_coord z l).scalar _
@@ -135,10 +136,14 @@ theorem fresh_mode_numerator (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetr
   let velocity := fun a b (Y:X₀) =>
     mixedSlowVelocity receiverLift (fun v:P₀ => H v.1.2) (fun v:P₀ => ξ v.1.2)
       width (F a) (p,Y+z) b
-  have row (a b) : FreshComplex (1+n*(n*(«D»+1))) (velocity a b) :=
-    fresh_mode_velocity receiverLift (fun v:P₀ => H v.1.2) (fun v:P₀ => ξ v.1.2)
-      width op (F a) (sf a) (fun q _ t =>
-        fresh_mode_rescaled basis j μ G frame strength H ξ fs «D» w a q t) p hp z b
+  have coeff (a : A₀) (q : P₀) (_ : q ∈ U) (t : X₀) :
+      FreshComplex (n*(n*(«D»+1))) (fun Y : X₀ => F a (q,Y+t)) :=
+    fresh_mode_rescaled basis j μ G frame strength H ξ fs «D» w a q t
+  have row (a : A₀) (b : I₀) : FreshComplex (1+n*(n*(«D»+1))) (velocity a b) := by
+    dsimp only [velocity]
+    exact fresh_mode_velocity (n:=n) (V:=P₀) (d:=n*(n*(«D»+1))) receiverLift
+      (fun v : P₀ => H v.1.2) (fun v : P₀ => ξ v.1.2) width op (F a) (sf a)
+      (coeff a) p hp z b
   let part := fun a (Y:X₀) => (velocity a i Y).re*(velocity a l Y).re +
     (velocity a i Y).im*(velocity a l Y).im
   have each (a) : FreshScalar (freshModeDegree n «D») (part a) :=
@@ -182,7 +187,14 @@ theorem fresh_mode_observe (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetric
     m t 0 hit
   have same (Y : X₀) : -v 0 Y = 2 * primaryDamping (H p.1.2) Y := by
     simp [v,loc,freshReceiverExponent]
-  simp only [freshExponentialRow,same] at poly
+  have eq : freshExponentialRow u v 0 m t = (fun Y : X₀ =>
+      Real.exp (2*primaryDamping (H p.1.2) Y) *
+        iteratedFDeriv ℝ m (fun z : X₀ => E ((p.1,p.2+d • z),Y+z)) 0 t) := by
+    funext Y
+    change Real.exp (-v 0 Y) * iteratedFDeriv ℝ m
+      (fun z => u z Y * Real.exp (v z Y)) 0 t = _
+    rw [same Y] <;> rfl
+  rw [eq] at poly
   exact poly
 
 #print axioms fresh_mode_observe
