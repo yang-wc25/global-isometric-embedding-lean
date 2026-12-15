@@ -217,7 +217,7 @@ private theorem nominal_group_kernel (mark : UnitMark)
     (completeObservationMap labels (Nrm mark.1.1) basis).comp (C₀ (chart₀ mark.1.1,a,t))
       (originalChartTensorEquiv j hx σ)=0 := by
   let x := mark.1.1
-  let kerAt (φ : Angles) (s : Icc lo₄ hi₄) := materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code
+  let kerAt (φ : Angles) (s : Icc lo₄ hi₄) : Submodule ℝ (Old x) := materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code
     (f:=f) materialRad baseField decode₀ (x,φ,s)
   have eq := congrArg₂ kerAt angular pulse.symm
   have inv := (originalChartTensorEquiv j hx).symm_apply_apply σ
@@ -255,6 +255,10 @@ private theorem nominal_group_derivative (mark : UnitMark)
   exact (equal.trans first).trans second
 
 section Core
+
+-- Respect the existing named tensor and contraction interfaces. All data are
+-- taken at the fixed mark below; none of these proofs needs their constructions.
+set_option backward.isDefEq.respectTransparency true
 
 variable {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable {P : MaterialKernelPatch (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin) (lo:=lo₄) (hi:=hi₄) «D» raw z m ρ sf θ d ds ε δ C code (f:=f) (materialPulseInterval 4).2.1.le (fun (i : OldLine n) (v : M×ℝ) => Radii i v.1) baseField μ}
@@ -338,7 +342,14 @@ private theorem nominal_group_target_at_mark
     have equal := nominal_group_derivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
       spray parameter bounded c j mark hx a t angular cols smooth hf hd hsf hds solved
       labels basis e (Y k) tangent
-    exact left.trans (equal.trans right.symm)
+    calc
+      ((table ν).1.transpose*(table row).2) i k =
+          chartOutputCovector e
+            (des ((chart_tangent_equiv hx).choose tangent) (T (Y k))) := left
+      _ = physicalFastCovector «D» raw z sf d ds δ C code x (Y k) mark.2
+          (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter)
+          labels basis e tangent := equal
+      _ = ((original.1 ν).transpose*original.2 row) i k := right.symm
   let e := fun row => P.gaussianNormalRead parameter u hp labels basis (L.u group w) (L.right group w row)
   let named := fun row => namedOriginalJetTable j hx coords des (move (L.right group w row)) Y (e row)
   have terminal := L.terminal_group_named_transpose w hreg hp group width₄ spray gonto
