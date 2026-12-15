@@ -12,10 +12,11 @@ open Module MeasureTheory MeasureTheory.Measure
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence GlobalEmbedding.Offline
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch07.Sublevel
-open scoped MeasureTheory Matrix.Norms.Elementwise
+open scoped MeasureTheory
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
 set_option maxRecDepth 6000
 set_option quotPrecheck false
 set_option Elab.async false
@@ -33,7 +34,8 @@ def mixedSheetLaw {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) : Measure (Na
   (μ.prod (volume : Measure ℝ)).map (drawing k).symm
 
 theorem mixedSheetLaw_haar {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) [μ.IsAddHaarMeasure] :
-    (mixedSheetLaw drawing μ).IsAddHaarMeasure := by unfold mixedSheetLaw; infer_instance
+    (mixedSheetLaw drawing μ).IsAddHaarMeasure := by
+  exact (drawing k).symm.isAddHaarMeasure_map (μ.prod (volume : Measure ℝ))
 
 theorem mixedSheetBody_compact {k : ℕ} {K : Set (NativeMarkSource 96 k)} (hK : IsCompact K) :
     IsCompact (mixedSheetBody drawing K) := by
@@ -98,6 +100,12 @@ theorem mixed_radial_pair_read {k l:ℕ}
       (compactMaterialHaar _ (mixedSheetLaw drawing ν)) (oldY.prod radial):=
     ⟨(drawing l).continuous.measurable.comp measurable_subtype_coe,mixedSheetLaw_joint drawing ν L₁ lc⟩
   have sw:MeasurePreserving Prod.swap (radial.prod oldY) (oldY.prod radial):=Measure.measurePreserving_swap
+  letI : SFinite (oldY.prod radial) := Measure.prod.instSFinite (μ := oldY) (ν := radial)
+  letI : SFinite (radial.prod oldY) := Measure.prod.instSFinite (μ := radial) (ν := oldY)
+  letI : SFinite (radial.prod (oldY.prod radial)) :=
+    Measure.prod.instSFinite (μ := radial) (ν := oldY.prod radial)
+  letI : SFinite ((radial.prod oldY).prod radial) :=
+    Measure.prod.instSFinite (μ := radial.prod oldY) (ν := radial)
   have x1:=measurePreserving_prodAssoc oldX radial (oldY.prod radial)
   have x2:=(MeasurePreserving.id oldX).prod
     ((measurePreserving_prodAssoc radial oldY radial).symm MeasurableEquiv.prodAssoc)
@@ -211,7 +219,9 @@ theorem mixed_sheet_haar_bound {V W S I:Type*}
       rw [abs_mul,abs_of_pos (inv_pos.mpr normPos),←div_eq_inv_mul]
       exact (div_le_iff₀ normPos).mpr
         (by nlinarith only [vsmall.le,mul_le_mul_of_nonneg_right above (Real.rpow_nonneg hp.le (η/2))])
-    rw [Measure.restrict_apply ((measurable_const.prodMk measurable_id) weakMeas)]
+    have weakX : MeasurableSet (Prod.mk x ⁻¹' weak) :=
+      (show Measurable (Prod.mk x : Y → X × Y) from measurable_const.prodMk measurable_id) weakMeas
+    rw [Measure.restrict_apply weakX]
     exact (measure_mono smallEvent).trans (quadratics _ normalized _ (Real.rpow_pos_of_pos hp _) tested)
   letI : IsFiniteMeasure (μ.restrict K):=⟨by rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
   letI : IsFiniteMeasure (ν.restrict L₁):=⟨by rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
@@ -312,9 +322,10 @@ theorem mixed_registered_radial_raw {V W S I:Type*}
         let y := drawing l z.2.val
         |p (shift+(α x.2*c₁) • u x.1+(α y.2*c₂) • v y.1)| ≤
           gain*(h^(2*fourthExitSlope stage))^2*h^par.η} := by
+    have rotate (c t : ℝ) (ξ : StrongDual ℝ V) : c • t • ξ = (t*c) • ξ :=
+      (smul_smul c t ξ).trans (congrArg (fun a : ℝ => a • ξ) (mul_comm c t))
     ext z
-    dsimp only [mem_setOf_eq, freq₁, freq₂]
-    rw [smul_smul,smul_smul,mul_comm c₁,mul_comm c₂,equal]
+    simp only [Set.mem_setOf_eq, freq₁, freq₂, rotate, equal]
   rw [eq]
   simpa only [measureReal_def,ENNReal.coe_toReal] using
     ENNReal.toReal_mono ENNReal.coe_ne_top (bound.trans invoice)
@@ -427,7 +438,10 @@ theorem mixed_cluster_pair_price {k l:ℕ} (arity:Fin k→ℕ) (other:Fin l→�
   apply (measureReal_mono (Set.preimage_mono (f:=Prod.map (mixedClusterSheet drawing arity i) (mixedClusterSheet drawing other j))
     (subset_toMeasurable (μ.prod ν) E))).trans_eq
   simp only [measureReal_def,mixed_cluster_pair_law drawing arity other i j outerTest (measurableSet_toMeasurable _ _),
-    ENNReal.toReal_mul,outerTest,measure_toMeasurable]
+    ENNReal.toReal_mul]
+  exact congrArg (fun z : ℝ≥0∞ => (mixedClusterRest drawing arity i).toReal *
+    (mixedClusterRest drawing other j).toReal * z.toReal)
+    (measure_toMeasurable (μ.prod ν) E)
 
 
 /-- Go from the two projected sheets to the actual two full unreduced
