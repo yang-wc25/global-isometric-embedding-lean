@@ -59,6 +59,46 @@ private local instance (priority := 2100) rootEntranceFormSeminorm {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
+private abbrev rootMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev rootMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev rootMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] rootMapNorm rootMapSeminorm rootMapSpace
+
+private abbrev rootMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev rootMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := rootMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] rootMapOpNorm rootMapTopology
+
+private abbrev rootLinearSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := CriticalEmbedding.E d) (F := CriticalEmbedding.E q)
+
+attribute [local instance 2450] rootLinearSeminorm
+
+private abbrev rootSecondSeminorm (d q : ℕ) :
+    SeminormedAddCommGroup
+      (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := CriticalEmbedding.E d) (F := CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E q)
+
+attribute [local instance 2450] rootSecondSeminorm
+
 universe u v
 
 local notation "Pos" => {x : ℝ // 0 < x}
@@ -69,7 +109,7 @@ theorem unconditional_finiteEmbeddingEntrance {n : ℕ} (hn : 8 ≤ n)
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] (g : Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
     ∃ (R : E (criticalDim n) →L[ℝ] E (2 * n + 1)) (cb db κ : ℝ), 0 < cb ∧ 0 < db ∧ 0 < κ ∧
-      ∀ {ι : Type v} [Fintype ι] (A : BufferedScalarAtlas ι n M) (μ h : ℝ), 0 < μ → 0 < h →
+      ∀ {idx : Type v} [Fintype idx] (A : BufferedScalarAtlas idx n M) (μ h : ℝ), 0 < μ → 0 < h →
       ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧
         IsClosedEmbedding F ∧
         (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) F x)) ∧
@@ -124,7 +164,7 @@ theorem unconditional_finiteEmbeddingEntrance {n : ℕ} (hn : 8 ≤ n)
     · exact (g₂.pos x v hv).le
   refine ⟨R, δ * cb, δ * db, δ ^ 2 * κ, mul_pos hδ margins.1, mul_pos hδ margins.2.1,
     mul_pos (sq_pos_of_pos hδ) hκ, ?_⟩
-  intro ι _ A μ h hμ hh
+  intro idx _ A μ h hμ hh
   obtain ⟨B, hB, price⟩ := exists_initial_physical_metric_price A g
   let η := h / B ^ 2
   have hη : 0 < η := div_pos hh (sq_pos_of_pos hB)
@@ -187,7 +227,7 @@ theorem quarticBlockPrices_book16 {n : ℕ} {idx : Type v} {M : Type u}
   have hr := hprices r
   have hr1 := hprices (r + 1)
   have hsum4 : (∑ _i : Fin 4, (4 : ℝ≥0)) = 16 := by
-    simp [Fin.sum_univ_four]
+    simp
     norm_num
   constructor
   · rw [hr.2.2.2]
@@ -220,13 +260,12 @@ theorem exists_unconditional_measured_radial_execution {n : ℕ} (hn : 8 ≤ n)
         ∀ (request common β : ℕ → ℝ) (req : ∀ r, 0 < request r) (pos : ∀ r, 0 < common r),
           request 0 ≤ measuredExitCap atlas blocks 0 →
           common 0 ≤ initial → common 1 ≤ firstCap →
-          (∀ r, 0 ≤ β r) → (∀ r, 2 * β r ≤ blockExponent r / 4096) →
+          (hβ0 : ∀ r, 0 ≤ β r) → (hβfine : ∀ r, 2 * β r ≤ blockExponent r / 4096) →
           ∃ (Fstar : M → E (criticalDim n)) (smooth : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fstar)
             (s : Pos),
             MeasuredRadialExecution atlas guard hg orders K fee blocks request common β
-              req pos ‹∀ r, 0 ≤ β r› ‹∀ r, 2 * β r ≤ blockExponent r / 4096›
+              req pos hβ0 hβfine
               g Fstar smooth s 1 zero_lt_one le_rfl := by
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨I, atlas, hcut⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
   obtain ⟨R, cb, db, _, hcb, hdb, _, selectF⟩ := unconditional_finiteEmbeddingEntrance.{u, u} hn g
   obtain ⟨_, _, selectReserve⟩ := exists_measured_grid_execution g atlas hcut
