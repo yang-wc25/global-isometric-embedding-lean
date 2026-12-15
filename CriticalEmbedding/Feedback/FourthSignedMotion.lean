@@ -136,7 +136,7 @@ private theorem crossReader_norm :
     (norm_nonneg _) (by positivity)).trans_eq (by ring))
 
 def fourthForce (A B C : Weight) (z : X) : StrongDual ℝ S :=
-  let V := fun T : Weight ↦ fderiv ℝ (T.field ∘ (e.symm : X → M)) z
+  let V := fun T : Weight ↦ fderiv ℝ (T.field ∘ (e.symm : X → M)) z;
   -(integerFeedbackStressRead N.stress (crossReader (V A) (V C) +
     crossReader (V C) (V A) + crossReader (V B) (V B)))
 
@@ -273,10 +273,10 @@ def patchPrice (A B C : Weight) (χ : M → ℝ) (J : ℕ) (cap : ℝ) : Prop :=
     (∀ i, WeightedJetBound (J+1) v R.support
       (normalizedNormalShapeRow L.slope Fc (cols i)) (row i)) ∧
     JetBudget (J+1) v R.domain R.support R.frame frame ∧
-    ForcingJet (J+1) v R.domain R.support (χ ∘ (e₀.symm : X → M)) t ∧
-    ForcingJet (J+1) v R.domain R.support (fderiv ℝ (A.field ∘ (e₀.symm : X → M))) a ∧
-    ForcingJet (J+1) v R.domain R.support (fderiv ℝ (B.field ∘ (e₀.symm : X → M))) b ∧
-    ForcingJet (J+1) v R.domain R.support (fderiv ℝ (C.field ∘ (e₀.symm : X → M))) c ∧
+    ForcingJet (J+1) v R.domain R.support (χ ∘ ((e₀).symm : X → M)) t ∧
+    ForcingJet (J+1) v R.domain R.support (fderiv ℝ (A.field ∘ ((e₀).symm : X → M))) a ∧
+    ForcingJet (J+1) v R.domain R.support (fderiv ℝ (B.field ∘ ((e₀).symm : X → M))) b ∧
+    ForcingJet (J+1) v R.domain R.support (fderiv ℝ (C.field ∘ ((e₀).symm : X → M))) c ∧
     WeightedJetBound (J+1) v R.support
       (fun z ↦ metricKernelProjection (R.metric z) (R.row z)) r ∧
     let f := fourthCost R (J+1) a b c t
@@ -287,8 +287,8 @@ def patchPrice (A B C : Weight) (χ : M → ℝ) (J : ℕ) (cap : ℝ) : Prop :=
 
 theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M → ℝ) {J : ℕ} {cap : ℝ}
     (buy : patchPrice L o R U₀.weight B C χ J cap)
-    (inside : tsupport χ ⊆ e₀.symm '' R.support)
-    (window : e₀.symm '' R.support ⊆ L.window o) :
+    (inside : tsupport χ ⊆ (e₀).symm '' R.support)
+    (window : (e₀).symm '' R.support ⊆ L.window o) :
     ∃ P : Field, tsupport P.field ⊆ tsupport χ ∧
       ∀ b z, z ∈ L.obs b →
         NativePacketBound (L.chart b) z J L.δ P.field cap ∧
@@ -302,11 +302,11 @@ theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M 
   have smooth : ContMDiff IM IY ∞ L.G := contMDiff_const_rescale _ L.smooth _
   obtain ⟨upper,lower,f,a,b',c,t,r,row,low,floor,rows,columns,mask,hA,hB,hC,kernel,price⟩ := buy
   have paid := fourth_cost R (A:=U₀.weight) (B:=B) (C:=C) mask hA hB hC
-  let cut := χ ∘ (e₀.symm : X → M)
+  let cut := χ ∘ ((e₀).symm : X → M)
   have off (y : X) (hy : y ∈ R.domain) (miss : y ∉ R.support) : cut y = 0 := by
     by_contra nz
-    obtain ⟨w,hw,eq⟩ := inside (subset_tsupport _ (show χ (e₀.symm y) ≠ 0 from nz))
-    have same : w = y := e₀.symm.injOn (R.inside (R.buffered hw)) (R.inside hy) eq
+    obtain ⟨w,hw,eq⟩ := inside (subset_tsupport _ (show χ ((e₀).symm y) ≠ 0 from nz))
+    have same : w = y := (e₀).symm.injOn (R.inside (R.buffered hw)) (R.inside hy) eq
     exact miss (same ▸ hw)
   let T : NormalMeanChart S k L.G e₀ L.slope :=
     { R with
@@ -320,12 +320,12 @@ theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M 
     obtain ⟨y,hy,eq⟩ := support (subset_tsupport _ hx)
     subst x
     apply subset_tsupport
-    change χ (e₀.symm y) ≠ 0
+    change χ ((e₀).symm y) ≠ 0
     intro zero
     apply hx
-    have put : P.field (e₀.symm y) = T.position y := (germ y (R.buffered hy)).eq_of_nhds
+    have put : P.field ((e₀).symm y) = T.position y := (germ y (R.buffered hy)).eq_of_nhds
     have gone : T.forcing y = 0 := by
-      change χ (e₀.symm y) • fourthForce R U₀.weight B C y = 0
+      change χ ((e₀).symm y) • fourthForce R U₀.weight B C y = 0
       rw [zero,zero_smul]
     have co : metricRowCoefficient (T.metric y) (T.row y) (T.forcing y) = 0 := by
       rw [gone]
@@ -347,7 +347,7 @@ theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M 
     nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) _ _ hz
   refine ⟨⟨?_,?_⟩,?_⟩
   · refine le_trans ?_ scalar
-    by_cases hit : (L.chart b).symm z ∈ e₀.symm '' R.support
+    by_cases hit : (L.chart b).symm z ∈ (e₀).symm '' R.support
     · obtain ⟨y,hy,same⟩ := hit
       rw [← same]
       simpa only [norm_iteratedFDeriv_zero,pow_zero,one_mul,Function.comp_apply] using
@@ -367,15 +367,15 @@ theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M 
       quarticPacketComponent d u v (linearStrain (I:=IM) L.slope L.G P.field) w :=
     scaled_strain L P.field _ _ _
   rw [normalized]
-  by_cases cover : d.symm w ∈ e₀.symm '' R.support
+  by_cases cover : d.symm w ∈ (e₀).symm '' R.support
   · let y := e₀ (d.symm w)
     let Z := fderiv ℝ ((e₀ : M → X) ∘ (d.symm : X → M)) w
-    have src : d.symm w ∈ e₀.source ∧ y ∈ R.domain := by
+    have src : d.symm w ∈ (e₀).source ∧ y ∈ R.domain := by
       obtain ⟨v',hv,eq⟩ := cover
       change _ ∧ e₀ (d.symm w) ∈ R.domain
-      rw [← eq,e₀.right_inv (R.inside (R.buffered hv))]
-      exact ⟨e₀.map_target (R.inside (R.buffered hv)),R.buffered hv⟩
-    have state : cut y = χ (d.symm w) := congrArg χ (e₀.left_inv src.1)
+      rw [← eq,(e₀).right_inv (R.inside (R.buffered hv))]
+      exact ⟨(e₀).map_target (R.inside (R.buffered hv)),R.buffered hv⟩
+    have state : cut y = χ (d.symm w) := congrArg χ ((e₀).left_inv src.1)
     have row := fourthForce_apply R (he o) U₀.weight B C src.2 (Z u) (Z v)
     have vel (W : M → Y) (a : X) : weightChartVelocity d W w a =
         weightChartVelocity e₀ W y (Z a) :=
@@ -391,10 +391,12 @@ theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M 
       change L.slope⁻¹ * (inner ℝ (weightChartVelocity d L.G w u) (weightChartVelocity d P.field w v) +
         inner ℝ (weightChartVelocity d P.field w u) (weightChartVelocity d L.G w v)) = _
       rw [vel,vel,vel,vel] <;> rfl
-    rw [shift,strain,← row,T.strain (P:=P) (he o) smooth L.slope_ne src.2
-      (germ y src.2) (Z u) (Z v)]
     let q := R.stress.symm (symmetricSquareProduct X (Z u) (Z v))
     let H := fourthForce R U₀.weight B C y
+    have image : quarticPacketComponent e₀ (Z u) (Z v) (linearStrain (I:=IM) L.slope L.G P.field) y =
+        cut y*H q - cut y*H (R.kernelPart y q) :=
+      T.strain (P:=P) (he o) smooth L.slope_ne src.2 (germ y src.2) (Z u) (Z v)
+    rw [shift,strain,← row,image]
     change χ (d.symm w)*H q - (cut y*H q - cut y*H (R.kernelPart y q)) = _
     rw [state,sub_sub_cancel]
     have dp : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
