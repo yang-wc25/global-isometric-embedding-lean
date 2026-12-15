@@ -123,6 +123,58 @@ local notation "prior" => history inv.beforePulse
 local notation "incoming" => incomingPulseMark recipe columns initialGraph prior valid
   (realize_carries recipe columns initialGraph radii slopes pulseWidth pulseSlope valid gap inv.beforePulse) pulseWidth
 
+/-- Recover every central unit stress from the same original history.
+The output is independent of the subsequent Haar labels and radial packet. -/
+theorem native_sampled_kernel_from_history
+    (charts : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt 𝓘(ℝ,Model) (chart i))
+    (hf : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,Fin (inv.beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars inv raw z m ρ θ ds ε))
+    (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+    (member : x ∈ originalCutoffBody atlas chart i) (terminalWidth : Scale)
+    (δkernel : ℝ)
+    (recovery : NominalUnitKernelRecoveryAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B spray parameter bound₄ (chart i) (registeredMaterialTensor n) g
+      (originalCutoffBody atlas chart i) (criticalDim n-n) δkernel δ₀)
+    (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+    (row : Vg →L[ℝ] Output) :
+    let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (terminalWidth:ℝ) x
+    let time := (pulseWidth:ℝ)⁻¹*recipe.pulsePhase x
+    let kernel := (materialAmbientKernel inv raw z m ρ sf θ d ds ε δ C code (f:=f)
+      (fun (_ : OldLine n) (_ : M×ℝ) ↦ 1) B (materialRawDecode parameter)
+      (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) terminalWidth x,incoming x) : Set (Old x))
+    let tensor := registeredMaterialTensor n
+    let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+    let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter bound₄ (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter bound₄ (chart i) tensor
+    let frame := completeObservationMap labels (Nrm x) (frames x)
+    ‖row-frame.comp (shape mark)‖ ≤ δkernel →
+    ∀ v ∈ row.ker,
+      let lifted := (originalChartTensorEquiv tensor hx).symm v
+      stressMetricForm g x lifted lifted = 1 →
+      ∃ Q : Old x, stressMetricForm g x Q Q = 1 ∧ Q ∈ kernel ∧
+        (stamp,originalChartTensorEquiv tensor hx Q) ∈ core ∧
+        ‖v-originalChartTensorEquiv tensor hx Q‖ < δ₀ := by
+  intro angle time kernel tensor mark stamp core shape frame near v null lifted unit
+  have inside : originalCutoffBody atlas chart i ⊆ (extChartAt 𝓘(ℝ,Model) (chart i)).source :=
+    originalCutoffBody_source atlas chart i
+      (by simpa only [←charts i] using atlas.supportCutoff i)
+  exact original_terminal_kernel_recovery_at
+    (b:=basis₀) («D»:=inv) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (σ:=χ) (strength:=strength) (weight:=weight)
+    (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
+    (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes)
+    (rp:=pulseWidth) (up:=pulseSlope) (gap:=gap)
+    (Radii:=fun _ _ ↦ 1) (baseField:=B) (spray:=spray) (parameter:=parameter)
+    (bounded:=bound₄) (c:=chart i) (j:=tensor)
+    g (originalCutoffBody atlas chart i) inside hf solved δkernel δ₀ recovery
+    x member hx terminalWidth labels (frames x) row near v null unit
+
 /-- Construct the room using the original history's recovered stresses. -/
 theorem native_sampled_haar_room_from_history
     (charts : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt 𝓘(ℝ,Model) (chart i))
@@ -195,24 +247,11 @@ theorem native_sampled_haar_room_from_history
         (((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))) < δread at center
     have first := (lt_of_le_of_lt (le_max_left _ _) center).le.trans kernelPrecision
     simpa only [dist_eq_norm] using first
-  have recovered : ∀ v ∈ (N.row y).ker,
-      let lifted := (originalChartTensorEquiv tensor hx).symm v
-      stressMetricForm g x lifted lifted = 1 →
-      ∃ Q : Old x, stressMetricForm g x Q Q = 1 ∧ Q ∈ kernel ∧
-        (stamp,originalChartTensorEquiv tensor hx Q) ∈ core ∧
-        ‖v-originalChartTensorEquiv tensor hx Q‖ < δ₀ := by
-    intro v null lifted unit
-    exact original_terminal_kernel_recovery_at
-      (b:=basis₀) («D»:=inv) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-      (σ:=χ) (strength:=strength) (weight:=weight)
-      (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
-      (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes)
-      (rp:=pulseWidth) (up:=pulseSlope) (gap:=gap)
-      (Radii:=fun _ _ ↦ 1) (baseField:=B) (spray:=spray) (parameter:=parameter)
-      (bounded:=bound₄) (c:=chart i) (j:=tensor)
-      g (originalCutoffBody atlas chart i) inside hf solved δkernel δ₀ recovery
-      x member hx terminalWidth labels (frames x) (N.row y) rowNear v null unit
+  have recovered := native_sampled_kernel_from_history
+    (χ:=χ) (strength:=strength) (u:=u) (height:=height) (h₀:=h₀)
+    (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
+    (radii:=radii) (slopes:=slopes) (pulseWidth:=pulseWidth) (pulseSlope:=pulseSlope) (gap:=gap)
+    charts hf solved i x hx member terminalWidth δkernel recovery frames (N.row y) rowNear
   exact native_sampled_haar_room bank i x hx angle time kernel frames N y atN stress metric
     demand t fits force graph into coordinates inclusion domain angular below
     (fun z hz ↦ (nearAt z hz).trans_le anchorPrecision) recovered
@@ -220,4 +259,5 @@ theorem native_sampled_haar_room_from_history
 end Reports
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
+#print axioms CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_sampled_kernel_from_history
 #print axioms CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_sampled_haar_room_from_history
