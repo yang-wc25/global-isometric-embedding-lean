@@ -1004,8 +1004,7 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     have localLeaf (e : ↥(hits a)) (k : Fin 4) : e.val.2 k ∈ zone a := by
       have he := Finset.mem_filter.mp e.property
       obtain ⟨j, _, eqn⟩ := Finset.mem_image.mp he.2
-      rw [← eqn]
-      exact hWithin e.val he.1 j k
+      exact Eq.mp (congrArg (fun S => e.val.2 k ∈ S) (congrArg zone eqn)) (hWithin e.val he.1 j k)
     let encode (e : ↥(hits a)) : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) :=
       (e.val.1, fun k => ⟨e.val.2 k, localLeaf e k⟩)
     have inj : Injective encode := by
