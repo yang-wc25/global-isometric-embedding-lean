@@ -463,6 +463,92 @@ theorem scheduled_reference_pair_extra {V W S I:Type*}
   ring
 #print axioms scheduled_reference_pair_extra
 
+/-- The short pulse uses the same old drawing and Haar law. Only the
+angular power is enlarged to cover the expanded incidence count; the
+Hessian and radial dimension, threshold and arbitrary shift are unchanged. -/
+theorem mixed_registered_power_extra {V W S I:Type*}
+    [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    {p₁ p₂ : ℕ} (arity : Fin p₁ → ℕ) (other : Fin p₂ → ℕ) (i₁ : Fin p₁) (i₂ : Fin p₂)
+    (j:S≃ₗ[ℝ]SymmetricSquare V) (basis:I→StrongDual ℝ V) (rows:I→S) (two:2≤Fintype.card I)
+    (u:NativeMarkSource 96 (arity i₁)→StrongDual ℝ V) (v:NativeMarkSource 96 (other i₂)→StrongDual ℝ V)
+    (hu:Measurable u) (hv:Measurable v) (chart:(ℝ×W)≃L[ℝ]StrongDual ℝ V)
+    {stage : ℕ} (extra:ℕ) (cap : ℝ) (hk : 0 ≤ cap)
+    (c₁ c₂ : ℝ) {h R κ gain : ℝ} (hp : 0<h) (small : h≤1)
+    (radius : 0<R) (floor : 0<κ) (nonneg : 0≤gain)
+    (first : 1≤|c₁|) (second : h^(2*fourthExitSlope stage)≤|c₂|)
+    {C ε : ℝ} {order : ℕ} (pos : 0 ≤ C) (ho : 0 < order)
+    (paid : (12*(Fintype.card I:ℝ)+1+extra+finrank ℝ (NativeMarkSource 96 (other i₂)))*order ≤ cap) :
+    let par := physicalSamplingParameters (Fintype.card I) stage cap hk
+    h^(par.η/2)<ε →
+    let k := arity i₁
+    let l := other i₂
+    let μ : Measure (NativeMarkSource 96 k) := volume
+    let ν : Measure (NativeMarkSource 96 l) := volume
+    let K := nativeSamplingUnitBall k
+    let L₁ := nativeSamplingUnitBall l
+    let p := fun ξ => (nativeRegisteredPencilMatrix j basis rows ξ).det
+    let a := R*h^par.β
+    let α := fun t:ℝ => 1+a*(t+1/2)
+    let law₁ := compactMaterialHaar (mixedSheetBody drawing K) (mixedSheetLaw drawing μ)
+    let law₂ := compactMaterialHaar (mixedSheetBody drawing L₁) (mixedSheetLaw drawing ν)
+    let freq₁ := fun x : mixedSheetBody drawing K =>
+      α (drawing k x.val).2 • u (drawing k x.val).1
+    let freq₂ := fun y : mixedSheetBody drawing L₁ =>
+      α (drawing l y.val).2 • v (drawing l y.val).1
+    let C₀ := bivariateCoefficientLengthConstant (Fintype.card I) (1+R) (1+R)
+    (∀Q : QuadraticForm ℝ (StrongDual ℝ V), homogeneousCoefficientNorm (Q.comp chart.toLinearMap)=1 →
+      ∀t:ℝ, 0<t → t<ε → ν {y∈L₁ | |Q (v y)| ≤ t} ≤
+        ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 (other i₂)))⁻¹)*ENNReal.ofReal (C*t^((order:ℝ)⁻¹))) →
+    (∀x∈K, 2*κ ≤ homogeneousCoefficientNorm
+      ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂).comp chart.toLinearMap)) →
+    let dim := finrank ℝ (NativeMarkSource 96 l)
+    let rest := (mixedClusterRest drawing arity i₁).toReal * (mixedClusterRest drawing other i₂).toReal
+    let angleFee := rest * (μ.real K * ((R^dim)⁻¹*C))
+    let radiusFee := rest * (μ.real K*ν.real L₁ *
+      (R⁻¹^2*(C₀*gain/κ)^(((2*Fintype.card I:ℕ):ℝ)⁻¹)))
+    let u₀ := freq₁ ∘ mixedClusterSheet drawing arity i₁
+    let v₀ := freq₂ ∘ mixedClusterSheet drawing other i₂
+    Measurable u₀ ∧ Measurable v₀ ∧ ∀ shift : StrongDual ℝ V,
+    ((mixedClusterHaar drawing arity).prod (mixedClusterHaar drawing other)).real
+      {z | |p (shift+c₁ • u₀ z.1+c₂ • v₀ z.2)| ≤ gain*h^(par.η+4*fourthExitSlope stage)} ≤
+      angleFee*h^((12*(Fintype.card I:ℝ)+1+extra)*par.β) +
+        radiusFee*h^(par.η/(4*(Fintype.card I:ℝ))-2*par.β) := by
+  intro par tested k l μ ν K L₁ p a α law₁ law₂ freq₁ freq₂ C₀ quadratics normed
+    dim rest angleFee radiusFee u₀ v₀
+  have np : 0 < Fintype.card I := lt_of_lt_of_le (by decide : 0 < 2) two
+  have ang := joint_angular_invoice dim order radius hp small pos
+    (scheduled_power_extra (Fintype.card I) stage dim order extra np cap hk ho paid).2.1
+  let pow₁ := (12*(Fintype.card I:ℝ)+1+extra)*par.β
+  let pow₂ := par.η/(4*(Fintype.card I:ℝ))-2*par.β
+  let H := (R^dim)⁻¹*C*h^pow₁
+  let G := R⁻¹^2*(C₀*gain/κ)^(((2*Fintype.card I:ℕ):ℝ)⁻¹)*h^pow₂
+  have cp : 0 < C₀ := bivariateCoefficientLengthConstant_pos (Fintype.card I)
+    (by linarith : 0 < 1+R) (by linarith : 0 < 1+R)
+  have ap : 0 < a := mul_pos radius (Real.rpow_pos_of_pos hp _)
+  have gn : 0 ≤ G := by unfold G; positivity
+  have pn : 0 ≤ H := by unfold H; positivity
+  have restn : 0 ≤ rest := mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+  let fee : ℝ≥0 := ⟨μ.real K*H + μ.real K*ν.real L₁*G,
+    add_nonneg (mul_nonneg measureReal_nonneg pn)
+      (mul_nonneg (mul_nonneg measureReal_nonneg measureReal_nonneg) gn)⟩
+  let pair : ℝ≥0 := ⟨rest*(fee:ℝ),mul_nonneg restn fee.property⟩
+  have bill := scheduled_invoice (μ K) (ν L₁)
+    (nativeSamplingUnitBall_compact k).measure_lt_top.ne
+    (nativeSamplingUnitBall_compact l).measure_lt_top.ne
+    ((a^dim)⁻¹) (C*(h^(par.η/2))^((order:ℝ)⁻¹)) G H (by positivity) (by positivity) gn ang
+  have asFee : ENNReal.ofReal (μ.real K*H + μ.real K*ν.real L₁*G) = ↑fee :=
+    @ENNReal.ofReal_coe_nnreal fee
+  obtain ⟨h₁,h₂,bound⟩ := mixed_registered_radial_pair drawing arity other i₁ i₂
+    j basis rows two u v hu hv chart par c₁ c₂ hp small radius floor nonneg first second tested
+    fee pair quadratics normed (bill.trans_eq asFee) le_rfl
+  refine ⟨h₁,h₂,fun shift => (bound shift).trans_eq ?_⟩
+  change rest*(μ.real K*H+μ.real K*ν.real L₁*G) = angleFee*h^pow₁+radiusFee*h^pow₂
+  dsimp only [angleFee,radiusFee,H,G]
+  ring
+#print axioms mixed_registered_power_extra
+
 end MeasuredCluster
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
