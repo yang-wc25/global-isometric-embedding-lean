@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49560739830",
+  "timestamp_utc": "2026-12-15T14:22:53Z",
+  "commit_sha": "1ceeb2a29ae31f96dd033bc2dbda1bbde869cdf9",
+  "worker_session": "gh-actions-49560739830",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonRoomGeometryAndSpectralDraw"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.materialGridCenterMatrix_linear",
+    "CriticalEmbedding.Convergence.materialGridCenterMatrix_linear_apply",
+    "CriticalEmbedding.Convergence.pencil_det_slice_polynomial",
+    "CriticalEmbedding.Convergence.exists_good_slice_parameter_of_finite_words",
+    "CriticalEmbedding.Convergence.visibleWordsContaining",
+    "CriticalEmbedding.Convergence.mem_visibleWordsContaining",
+    "CriticalEmbedding.Convergence.card_visible_words_containing_le",
+    "CriticalEmbedding.Convergence.exists_sequential_constant_spectral_draw",
+    "CriticalEmbedding.Convergence.pricedGridParameters_nine_sq_gap",
+    "CriticalEmbedding.Convergence.band_coeff_bounds_of_word",
+    "CriticalEmbedding.Convergence.historyVisibleZone_card_bound",
+    "CriticalEmbedding.Convergence.exists_point_pencil_nondegeneracy_of_room_center",
+    "CriticalEmbedding.Convergence.exists_room_constant_spectral_draw_at_reached_site",
+    "CriticalEmbedding.Convergence.isCompact_boundedRightInverse_rows",
+    "CriticalEmbedding.Convergence.exists_compact_fullMetricRowJetPrice_ball",
+    "CriticalEmbedding.Convergence.frozenRoomNormalMeanChart",
+    "CriticalEmbedding.Convergence.exists_frozen_room_normal_chart_and_purchased_rows",
+    "CriticalEmbedding.Convergence.exists_frozen_room_normal_chart_of_low_incoming_exponent",
+    "CriticalEmbedding.Convergence.exists_pre_par_visible_blanks_of_frozen_normal_rooms"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonRoomGeometryAndSpectralDraw.lean": {
+      "bytes": 134465,
+      "git_blob_sha": "138711809286cc017e4ffbd87e55b7a8bc2d89b2"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 114.32,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonRoomGeometryAndSpectralDraw",
+      "exit_code": 0,
+      "duration_sec": 107.84,
+      "output_bytes": 4100793
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.48,
+      "output_bytes": 33138
+    }
+  ]
+}
