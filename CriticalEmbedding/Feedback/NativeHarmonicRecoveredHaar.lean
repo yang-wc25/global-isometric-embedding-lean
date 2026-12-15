@@ -237,9 +237,6 @@ theorem native_sampled_haar_room_from_history
             let addr := bank.matched l live member
             addr.physicalAt ledger x hx stamp kernel frames v ∧ addr.nominalJetPair ledger = nominal := by
   intro angle time kernel tensor mark stamp core shape fast frame nominal E nearAt laws bodies
-  have inside : originalCutoffBody atlas chart i ⊆ (extChartAt 𝓘(ℝ,Model) (chart i)).source :=
-    originalCutoffBody_source atlas chart i
-      (by simpa only [←charts i] using atlas.supportCutoff i)
   have center := nearAt y (Metric.mem_closedBall_self (by positivity))
   have rowNear : ‖N.row y-frame.comp (shape mark)‖ ≤ δkernel := by
     change max (_root_.dist (N.row y) (frame.comp (shape mark)))
@@ -248,6 +245,7 @@ theorem native_sampled_haar_room_from_history
     have first := (lt_of_le_of_lt (le_max_left _ _) center).le.trans kernelPrecision
     simpa only [dist_eq_norm] using first
   have recovered := native_sampled_kernel_from_history
+    (fields:=fields) (weak:=weak) (labels:=labels) (atlas:=atlas) (chart:=chart) (spray:=spray)
     (χ:=χ) (strength:=strength) (u:=u) (height:=height) (h₀:=h₀)
     (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (radii:=radii) (slopes:=slopes) (pulseWidth:=pulseWidth) (pulseSlope:=pulseSlope) (gap:=gap)
