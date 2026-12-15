@@ -600,6 +600,538 @@ local notation "HaarOutput" => CriticalEmbedding.E (criticalDim n-n)
 local notation "HaarOld" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,Model) M)
 local notation "HaarNrm" => normalSpace (I:=𝓘(ℝ,Model)) f
 
+/-- The whole amplitude threshold is selected before the frame
+lower bound and before the local angular floor are known. The reader
+and offset costs use only the early tariff and the measured stage. -/
+theorem NativeSampledQuadraticReadings.on_early_haar
+    (shell : ledger.originalOuterShell) (geometry : MixedPriceGeometry atlas)
+    (covectors : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ X)
+    {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ shellRadius} (bank : ledger.Anchors δ₀ positive tiny)
+    (cash : bank.PrepaidGaussianBounds 3)
+    (dimensional : 2 ≤ n)
+    (A δₐ : ℝ) (one : 1 ≤ A) (δpos : 0 < δₐ) (compare : ChargedAtlasComparisonNear atlas geometry δₐ A)
+    (carry : ∀ o, tsupport (atlas.part o) ⊆ geometry.window o)
+    (charted : ∀ o, (atlas.chart o).toPartialEquiv = extChartAt 𝓘(ℝ,X) (chart o))
+    (covered : ∀ o, originalCutoffBody atlas chart o ⊆ interior (geometry.window o)) :
+    ∃ (floor : ℝ) (lower : 0 < floor) (freq : ℝ) (positiveFreq : 0 < freq),
+    ∃ (fee : ℕ → ℝ → ℝ≥0) (inversePaid : ℕ → ℝ), (∀ J, 0 < inversePaid J) ∧
+    let high : 0 ≤ freq := positiveFreq.le
+    ∃ (dim : ℕ) (power : Pos), 0 < dim ∧
+    ∀ (earlyRates : ℕ → Fin 3 → MixedInverseRates) (detPrice : ℕ → Pos)
+      (otherLoss : ℕ → SamplingLosses Unit) (required : ℕ → ℝ),
+    let det := fun k (_ : Fin 3) => detPrice k
+    let request := nativeSampledMenuLoss geometry covectors basis earlyRates det dim power otherLoss required
+    ∀ (orders : ℕ → SamplingOrders),
+    let sheets := ∑ i : L, Fintype.card (bank.Label i true)
+    let layouts := fun k => finite_radial_moment_layouts sheets bank.momentArityBound (orders k).angle
+    let counts := fun k => (layouts k).choose
+    let allowances := fun k => (layouts k).choose_spec.2.choose
+    let speeds := fun k => (layouts k).choose_spec.2.choose_spec.2.choose
+    (∀ k, 0 < counts k ∧ 0 < allowances k ∧ 0 < speeds k) ∧
+    ∀ (proposal₀ : HistoryMenu Unit Unit) (collar : MaterialPhaseCollar atlas geometry.window)
+    (minimum : ℕ → ℝ) (rawPrice : ℕ → Pos) (metric : Pos) (reserveFloor : HistoryFloor)
+    (trunc₀ extra : ℕ → ℕ) (α : Pos)
+    (weightL : ℝ) (rowTable : ℕ → ℝ),
+    let proposal : HistoryMenu Unit Unit := fun k past index label =>
+      { proposal₀ k past index label with
+        multiplicity := physicalMaterialOverlap (n:=n) M L*sheets
+        nodes := counts k }
+    let full := fun k => quarticFeedbackOrder (samplingGrade k) (nativeGridFeedbackDepth n k)
+    let reserve := fun k => max (extra k) (full k)
+    let materialAt := nativeSampledMaterialOrder n orders trunc₀ reserve
+    let inverseTable := fun k => inversePaid (materialAt k)
+    let jointFee := fun k => fee (materialAt k) (rowTable k)
+    let enough : ∀ k, full k ≤ materialAt k := fun k =>
+      (le_max_right (extra k) (full k)).trans (le_max_left (reserve k) _)
+    let offer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
+      atlas geometry covectors basis
+      k (materialAt k) (detPrice k) α weightL (rowTable k) (inverseTable k) freq high (enough k)
+    let menu : HistoryMenu Unit Unit := fun k past index label =>
+      { proposal k past index label with
+        inverse := (offer k).choose
+        kernel := (offer k).choose_spec.choose
+        determinant := fun _ => detPrice k }
+    let charge := fun k => (offer k).choose_spec.choose_spec.choose
+    ∀ (stage : ℕ) (spatial : SpatialGridPriceBook) (index₀ : ℕ),
+    MenuReceipt (q:=criticalDim n-n) (registeredMaterialTensor n) covectors basis
+      atlas geometry collar orders request minimum rawPrice metric menu reserveFloor stage index₀ spatial →
+    let material := materialAt stage
+    let rowCost := rowTable stage
+    let inverseCost := inverseTable stage
+    let target := (orders stage).moment
+    let degree := (orders stage).angle
+    ∀ (positionPrice Bβ mass total : ℝ)
+    (visitFee solution : Fin (2*nativeGridFeedbackDepth n stage+1+1) → ℝ)
+    (old err : Pos) (comparison : ℝ) (limit : Pos) (bound packetTotal : ℝ≥0)
+    (control : NativeSampledQuadraticReadings (ledger:=ledger) (parameter:=parameter)
+      (dim:=dim) (target:=target) (material:=material) (degree:=degree) (power:=power)
+      shell geometry covectors basis (spatial.seed stage) (spatial.inverse stage) (spatial.kernel stage)
+      floor freq α weightL rowCost inverseCost positionPrice Bβ mass total lower high
+      (samplingAt (q:=criticalDim n-n) (registeredMaterialTensor n) covectors basis atlas geometry spatial stage)
+      visitFee solution old err comparison limit bound packetTotal)
+    (laterPacket : Fin 2 → ℝ≥0) (laterOwner : Fin 1 → ℝ≥0) (laterMargin : Fin 2 → Pos),
+    let packetsDue : Fin 3 → ℝ≥0 := Fin.cases packetTotal laterPacket
+    let ownersDue : Fin 2 → ℝ≥0 := Fin.cases bound laterOwner
+    let margins : Fin 3 → Pos := Fin.cases ⟨1/80,by norm_num⟩ laterMargin
+    let price := menu stage (spatial.quoteHistory stage) index₀ ()
+    let rawCost := spatial.seed stage
+    let inverse := spatial.inverse stage
+    let kernel := spatial.kernel stage
+    let par := samplingAt (q:=criticalDim n-n) (registeredMaterialTensor n) covectors basis atlas
+      geometry spatial stage
+    let grade₀ := Checks.outputGrade (blockExponent (stage+1))
+    let initialRates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (inverse i)
+    let costs := rawCost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage grade₀
+    let cG := (α:ℝ)^2
+    let G₀ := max weightL 1
+    let B₁ := rowCost+1
+    let invoice := registeredMaterialInversePrice n material rowCost inverseCost
+    let depth := nativeGridFeedbackDepth n stage
+    let r := 2*depth
+    let J := quarticFeedbackBase grade₀ depth 0+3
+    let J₀ := quarticFeedbackSourceOrder grade₀ depth 0
+    let ids := (exists_physical_double_rows_uniform_rectangle
+      (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+    let fees := (exists_priced_registered_feedback_profiles_uniform
+      (n:=n) (M:=M) (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)
+      floor freq lower high).choose
+    let cap := fun m => (OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
+      (parameter:=parameter) (cbk:=ledger) shell m ids fees freq invoice).choose
+    let tensor := registeredMaterialTensor n
+    let met := registeredStressCoordinateMetric n
+    let N := registeredFineMoments par
+    let slots := registeredFineSlots ids
+    let grade := registeredPrimaryOrder slots (registeredPrimarySectionSlots slots) N J
+    let need := grade (r+1+1+1)
+    let initial := ∑ q ∈ registeredPrimaryRectangles slots N J (r+1+1) 0,
+      registeredVacuumPrice n floor freq q.1 q.2
+    let visit := fun i : ℕ => grade (r+1+1-i)
+    let C₀ := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => dim) (fun _ => power)) : ℝ)
+    let core := fun l => nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart l) tensor g
+        (originalCutoffBody atlas chart l)
+    let budget := RegisteredHermiteBudget ids 7 J (r+1) par dim power target material degree
+    ∀ (bill guard : ℝ) (originalEntry : Pos),
+    ∃ entry : Pos, (entry:ℝ) ≤ originalEntry ∧ (entry:ℝ) ≤ limit ∧
+    ∀ (held physical M₀ U V K₀ K₁ osc : ℝ)
+    (hPhysical : 0 < physical) (hUnit : 0 < U) (hV : 0 ≤ V) (hK : 0 ≤ K₁) (ho : 0 < osc)
+    (meter : ledger.AngularHaarBounds δ₀ held 3 M₀ physical)
+    (relative : ∃ damping amplitude, ledger.GaussianBounds δ₀ 3 damping amplitude ∧
+      V = bareAngularStressPrice (registeredMaterialTensor n) amplitude / shellRadius)
+    (unitPrice : ∀ i x, ∀ hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source,
+      x ∈ originalCutoffBody atlas chart i → ∀ v : HaarV,
+      let q := (originalChartTensorEquiv (registeredMaterialTensor n) hx).symm v
+      stressMetricForm g x q q = 1 → ‖v‖ ≤ U)
+    (bought₀ : ∀ i, NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 0 δ₀ K₀)
+    (bought₁ : ∀ i, NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 1 δ₀ K₁)
+    (movement : ((‖(registeredStressCoordinateMetric n).symm.toContinuousLinearMap‖*K₁)*osc)*V ≤
+      (2*((max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U))⁻¹)
+    (δkernel : ℝ) (kernelPos : 0 < δkernel)
+    (hf : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,Fin (inv.beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars inv raw z m ρ θ ds ε))
+    (recovery : ∀ i, NominalUnitKernelRecoveryAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B spray parameter (fun i x ↦ (fields.2.1 i x).2)
+      (chart i) (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) δkernel δ₀),
+    let δread := min δkernel (min δ₀ (osc/2))
+    0 < δread ∧
+    ∀ (c : L → X) (s : Pos) (small : (s:ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
+      (F : M → Target) (regular : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Target) ∞ F)
+      (μ : ℝ) (hp : 0 < μ) (unit : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M)),
+      state.amplitude ≤ entry →
+      PhysicalCorrectionOrderAt atlas c s blocks g F μ weightL α guard stage (full stage) state →
+      PhysicalIterationStandard atlas c s small blocks g F ((s:ℝ)*μ) stage state →
+      (blocks stage).ε = blockExponent stage/2048 →
+      (blocks stage).grade = Checks.outputGrade (blockExponent stage) →
+      ‖state.low atlas c s‖ ≤ guard →
+      let smoothWidth := state.width*state.amplitude^(blocks stage).ε
+      (∀ i, let prior := nativePosition (F ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+        ∀ l, 0 < l → l ≤ need+1 → ∀ z ∈ atlas.observationSet c s i,
+          smoothWidth^l * ‖μ⁻¹ • iteratedFDeriv ℝ (l+2) prior z‖ ≤ bill+2) →
+      let site := physicalMixedSite atlas geometry c s small (blocks stage) g F regular μ hp unit
+        stage par.β par.beta_pos.le par.fine_width state
+        (fun (_ : L) (_ : Letter) (_ : Model) => 0) (fun _ _ => 1)
+      let radius := shellRadius*site.amplitude^par.β
+    (∀ phase wave, registeredTaggedReceiver (q:=criticalDim n-n) tensor covectors basis spatial
+      stage site phase wave packetsDue ownersDue margins (request stage) price) →
+    ∀ (χ : RetainedSite n (inv.beforePulse+1) → M → ℝ)
+      (strength : ℝ) (u : M → ReferenceAmbient n)
+      (height : M → CriticalEmbedding.E (inv.beforePulse+1)) (h₀ : ℝ)
+      (hu : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+      (hh : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,CriticalEmbedding.E (inv.beforePulse+1)) ∞ height)
+      (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,Model) 𝓘(ℝ,ReferenceAmbient n) u x))
+      (door : ProjectionDoor (n:=n) f u)
+      (radii : Fin inv.beforePulse → Pos) (slopes : Fin inv.beforePulse → ℝ)
+      (pulseWidth : Pos) (pulseSlope : ℝ),
+    let baseRecipe := innerPulseRecipe inv raw z m ρ θ ds χ ε strength weight
+    let initialGraph := Reference.referenceGraph u height h₀
+    let actualColumns := actualGraphColumns baseRecipe f u height h₀ hi door weak
+      (fun (i : Fin 4) (x : M) _ ↦ fields.2.2.2.1 i x)
+    let past := realize (n:=n) baseRecipe actualColumns initialGraph radii slopes pulseWidth pulseSlope
+    ∀ (gap : ∀ j ≤ inv.beforePulse, ProjectionDoor (n:=n) (past j).F (past (j+1)).F)
+      (owner : M → L),
+    let t : Pos := ⟨33*site.amplitude^(blockExponent stage/2-blockExponent stage/640),
+      mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)⟩
+    let flightWidth : Pos := ⟨2*(t:ℝ),mul_pos (by norm_num) t.property⟩
+    let w : Pos := ⟨(t:ℝ)/128,div_pos t.property (by norm_num)⟩
+    let Jm := max 1 material
+    (∀ x : M, let i := owner x
+      ∃ hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source,
+      x ∈ originalCutoffBody atlas chart i ∧
+      let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+      let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+      ∃ (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] HaarNrm u)
+        (N : NormalMeanChart HaarV (criticalDim n-n) site.reference (site.chart i) site.σ)
+        (y : Model),
+      y ∈ N.domain ∧ (site.chart i).symm y = x ∧
+      N.stress = tensor ∧ N.metric = (fun _ => met) ∧
+      EqOn N.forcing ((integerFeedbackStressRead tensor) ∘ chartTensorField
+        (site.chart i) site.demand.val) (Metric.closedBall y t) ∧
+      Metric.closedBall y ((t:ℝ)/2) ⊆ CenteredGaussianMenu.sourceInterior site i ∧
+      ∃ graph : KernelAtlasChart N.row (N.row y).ker y,
+      graph.domain ⊆ N.domain ∧ graph.coordinates = (N.row y).ker.orthogonalProjectionOnto ∧
+      (∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2) ∧
+      let E := Metric.closedBall y (2*(t:ℝ))
+      E ⊆ graph.domain ∧ E ⊆ atlas.observationSet c s i ∧
+      let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+      let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let frame := completeObservationMap labels (HaarNrm x) (frames x)
+      let nominal := (frame.comp (shape mark),
+        ((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))
+      (∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < δread) ∧
+      (∀ z ∈ E, ∀ u : HaarOutput, held⁻¹*‖u‖ ≤ ‖N.frame z u‖) ∧
+      WeightedJetBound Jm flightWidth E N.row rowCost ∧
+      WeightedJetBound Jm flightWidth E (fderiv ℝ N.row) rowCost ∧
+      WeightedJetBound Jm flightWidth E N.frame 2) →
+      ∃ rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=criticalDim n-n) site (owner y) tensor met
+        (nativeRadialLaws (fun (_ : core (owner y)) k ↦ (volume : Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun (_ : core (owner y)) k ↦ nativeSamplingUnitBall k)) radius y,
+      ∃ part : ReachedGaussianPartition rooms,
+      ∃ traces : ∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true,
+      part.width = (fun x => (rooms x).radius/2) ∧ part.PhysicalBumps rooms w ∧
+      (∀ y, (rooms y).radius = (t:ℝ)/4) ∧
+      (∀ y, RegisteredMaterialWindow true (rooms y).normal (rooms y).packet.window
+        (rooms y).center t t material rowCost inverseCost) ∧
+      (∀ y, ∀ T ⊆ (rooms y).packet.window,
+        (rooms y).packet.JointCoefficientPrice material w T (jointFee stage)) ∧
+      ∀ order : ℕ,
+      let x := blockExponent stage+2*par.β
+      let spacing : Pos := ⟨Real.sqrt (site.amplitude^x)*site.amplitude^par.β,
+        mul_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _))
+          (Real.rpow_pos_of_pos site.positive _)⟩
+      let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+      let C₁ := A*factor
+      let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+      let halo := span*site.amplitude^(blockExponent stage/2-par.β)
+      let nodeCount := counts stage
+      ∃ arity : ∀ i : ↥part.labels, Fin (rooms i.val).packet.count → ℕ,
+      ∃ selected : ∀ i, (rooms i.val).packet.arity = fun j => arity i j+1,
+      (∀ i, RadialMomentStrata (arity i) degree nodeCount (allowances stage) ∧
+        Real.sqrt ((radialMomentHaar (arity i)).real univ)*Real.sqrt nodeCount ≤ speeds stage) ∧
+      ∃ packets : ∀ _ : Fin 2, ∀ v : Σ i : ↥part.labels, part.chargedGridIndex rooms i spacing,
+          RadialFixedMomentPacket (arity v.1) degree nodeCount,
+      let Key := Σ _ : Fin 2, Σ i : ↥part.labels, part.chargedGridIndex rooms i spacing × Fin nodeCount
+      let center := fun a : Key => physicalLatticeSite (spacing:ℝ) a.2.2.1.2.val
+      let zone := chargedVisibleClusterZone site.chart (fun a : Key => owner a.2.1.val)
+        center (fun a => (rooms a.2.1.val).packet.window) halo
+      let ratio := fun a : Key => (rooms a.2.1.val).packet.fieldRatio a.2.2.1.1 (center a) ∘
+        (rooms a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (rooms a.2.1.val).packet.sheet
+          (rooms a.2.1.val).packet.arity (arity a.2.1) (selected a.2.1)
+      let draw := fun a : Key => (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+      (∀ a, a ∈ zone a → draw a ∉ Endpoint.spectralFailure (ratio a) (site.amplitude^par.η)) ∧
+      let own := fun a : Key => owner a.2.1.val
+      let ref := fun a k => site.chart (own k) ((site.chart (own a)).symm (center a))
+      let sheet := fun a : Key => (traces a.2.1.val).registered_sheet (anchors:=bank) a.2.2.1.1
+      ∃ coords : Key → Key → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X,
+      let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+      let chartRead := fun a k => if a=k then idv else
+        if ‖(coords a k).symm.toContinuousLinearMap‖ ≤ chargedReferenceJacobianPrice atlas geometry
+          then coords a k else idv
+      let frequencyRead := fun a k => if ref a k ∈ (rooms k.2.1.val).packet.window then
+        fun t : radialMomentBody (arity k.2.1) =>
+          chartRead a k ((sheet k).momentFrequency (ref a k) (arity k.2.1) (selected k.2.1) t)
+        else fun _ => 0
+      let read := fun a k => frequencyRead a k (draw k)
+      let clock := fun t : Bool => if t then site.amplitude^(blockExponent stage+2*par.β)
+        else site.amplitude^blockExponent stage
+      (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Key),
+        (some sg,letters) ∈ registeredClusterTests zone →
+          let word := quarticOccurrenceWord sg letters
+          let fast := decide (∃ _k ∈ word.support, true = true)
+          ∃ a ∈ word.support, ∃ visible : ref a a ∈ (rooms a.2.1.val).packet.window,
+            let frame := (rooms a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
+            charge stage*site.amplitude^par.detLoss < |(materialGridCenterMatrix tensor covectors basis
+              ((rooms a.2.1.val).normal.row (ref a a)) frame
+              (∑ k ∈ word.support, ((word k:ℝ)*(clock fast/clock true)) • read a k)).det|) ∧
+      let index := fun i : ↥part.labels => (Fintype.equivFin (part.chargedGridIndex rooms i spacing)).symm
+      let atoms := fun i k => part.radialSiteMomentAtoms rooms order i (arity i) (selected i)
+        (packets 0 ⟨i,index i k⟩)
+      let layout := Σ p : (Σ i : ↥part.labels, Fin (Fintype.card (part.chargedGridIndex rooms i spacing))),
+        Fin 1 × Fin nodeCount
+      let ticket := registered_actual_ticket (fun i => part.chargedGridIndex rooms i spacing) nodeCount
+      let d₀ : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage+2*par.β)),
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      let Family := ∀ i : ↥part.labels, Fin (Fintype.card (part.chargedGridIndex rooms i spacing)) →
+        GlobalSamplingPrimary ((rooms i.val).packet.commonBody) n M
+      ∀ (fresh revised : Family),
+      let prior : MixedPhysicalWeight (ℕ⊕ℕ) n M :=
+        ⟨originalSiteLatticeWeight atoms fresh (fun _ => (d₀:ℝ)^2),sampledPrimaryLabel⟩
+      let W : MixedPhysicalWeight (ℕ⊕ℕ) n M :=
+        ⟨originalSiteLatticeWeight atoms revised (fun _ => (d₀:ℝ)^2),sampledPrimaryLabel⟩
+      let countEq : W.weight.count = Fintype.card layout := rfl
+      ∀ (src₀ : Fin W.weight.count → FixedGaussianMaterial site)
+        (other : (ℕ⊕ℕ) → M → ℝ) (later : (ℕ⊕ℕ) → ℝ),
+      let phase := chargedPhaseRegister src₀ other
+      let wave := chargedWaveRegister W.weight.count d₀ later
+      let actual := site.withMaterialPhases (chargedPhaseRegister src₀ other) wave
+      let geo := fun a : Fin W.weight.count =>
+        part.chargedGridPhaseData rooms order spacing d₀ atoms (Fin.cast countEq a)
+      let groups := fun a : Fin W.weight.count =>
+        part.chargedGridRoom rooms order spacing atoms (Fin.cast countEq a)
+      ∀ (original : MixedPrimaryCover actual prior),
+      part.ChargedBufferedLayout rooms original src₀ geo groups →
+      ∀ (cover : MixedPrimaryCover actual W), ChargedPhaseLayout cover src₀ geo →
+      let h := site.amplitude
+      let mesh : Pos := ⟨Real.sqrt (h^blockExponent stage),
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      let reach := Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/h^par.β))
+      (∀ a, original.body a ⊆ Metric.closedBall (geo a).2.1 reach) →
+      (∃ chosen : PrimaryFeedbackComponents actual grade₀ 1 1, chosen.selected = W) →
+      cover.countRate = original.countRate → cover.loss = original.loss →
+      original.countRate = costs.primaryCount.coefficient →
+      (original.loss:ℝ) = (costs.primaryCount.loss:ℝ)*(par.β+par.η) →
+      (∀ k : Fin 3, ∀ y : ℝ, y = blockExponent stage ∨ y = blockExponent stage+2*par.β →
+        let width : Pos := ⟨Real.sqrt (h^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        ∀ a, ∀ z ∈ site.obs a, actual.observedVelocityWindow W a
+          (quarticFeedbackSourceOrder grade₀ depth k) width costs.primary (par.β+par.η) 0 z) →
+      ∀ (origins : L → X) (box : Finset (Fin n → ℤ))
+        (stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+          gridCardinalStencil (nativeChart (site.chart a) (origins a) mesh z) ⊆ box),
+      let Cells := (Finset.univ ×ˢ box : Finset (L × (Fin n → ℤ)))
+      let cellIndex := fun c : ↥Cells ↦ c.val.2
+      let cellChart := fun c : ↥Cells ↦ c.val.1
+      let partition := physicalGridPartition site.atlas site.center site.scale origins mesh box stencil
+      let inside : ∀ c, tsupport (partition c) ⊆ (site.chart (cellChart c)).source :=
+        fun c ↦ ((physicalGridPartition_spec site.atlas site.center site.scale origins mesh
+          box stencil).2.2.2 c).trans (site.atlas.subordinate (cellChart c))
+      registeredRoomPalettes site phase wave cover cellChart partition inside
+        (fun c ↦ registeredWideWindow site origins mesh (cellChart c) (cellIndex c)) →
+      let grid := secondPriceGrid actual W cover cellChart partition inside
+      (∀ T : Set M, W.occupiedLetters T ⊆ prior.occupiedLetters
+        (returnSourceRegion
+          (fun t : ↥Cells => tsupport (physicalGridMask atlas c s origins mesh (cellChart t) (cellIndex t)))
+          (fun t => registeredWideWindow site origins mesh (cellChart t) (cellIndex t)) T)) →
+      ∀ (normal : MaterialGridMeanData (q:=criticalDim n-n) tensor covectors basis site
+        phase wave stage grade₀ initialRates rawCost W W W 0),
+      (∃ cut : ↥Cells → M → ℝ, ∀ a : Fin grid.count,
+      let cell := mixedGridCell grid.labels a
+      let origin := cellChart cell
+      let V₀ := (site.chart origin).symm '' ball
+        (nativeGridCenter (origins origin) mesh (cellIndex cell)) (materialGridRadius n mesh)
+      let mask := physicalGridMask site.atlas site.center site.scale origins mesh origin (cellIndex cell)
+      let plateau := cut cell
+      ∀ slot : Fin W.weight.count,
+      Sum.inl slot.val ∈ (mixedGridLabel grid.labels a).support →
+      let key : Key := ⟨0,ticket.symm (Fin.cast countEq slot)⟩
+      let l := key.2.1
+      let j := key.2.2.1.1
+      let c := (src₀ slot).center
+      let R := rooms l.val
+      let P := R.packet
+      let N₁ := R.normal
+      let o := owner l.val
+      let ob := site.chart o
+      let mark := radialMomentCommonRead P.sheet P.arity (arity l) (selected l) (draw key)
+      let t := P.key j mark
+      RegisteredActualOwnerPrice site (need+1) mesh V₀ mask plateau o ∧
+      ∃ anchor ∈ tsupport mask,
+      RegisteredActualProjectionWindow site par w o R.center (part.width l.val) P.window V₀ mask anchor ∧
+      RegisteredActualSlotMomentBound site par comparison (blockExponent stage+2*par.β)
+        c (ob anchor) ∧
+      let count := h^(-(4*C₀*(par.β+par.η)))
+      let rate := costs.primary
+      ∃ (initialBill coefficient mag : ℝ), 0 ≤ mag ∧ mag ≤ h^((n:ℝ)*par.β/2)*mass ∧
+      RegisteredActualDoubleRowPrices site (chargedPhaseRegister src₀ other) wave W par
+        J₀ (need+1) slot o mask anchor rate ∧
+      (∃ room : c ∈ P.window,
+        R.RegisteredActualInitialVisits par W src₀ other wave slot mask plateau anchor rate
+          J₀ (need+1) J₀ B₁ invoice c d₀ 1 floor freq (h^par.η) lower high j room t
+          initialBill comparison coefficient J (r+1) dim power target material degree visit
+          (purchasedVisitBill par visitFee solution initial h (registeredPrimaryWidth d₀))
+          positionPrice (ledger.originalOuterShell ∧ budget) (need+1) cG G₀ Bβ (min total count) mag ∧
+        P.RegisteredActualProfilePrices j c room t (P.registered_visit_basis c room).toBasis
+          (h^par.η) ids fees h par.η cap)) →
+      nativeSampledSecondResult (q:=criticalDim n-n) tensor covectors basis site phase wave
+        stage spatial origins mesh cellIndex cover cellChart partition inside
+        packetsDue ownersDue margins normal ∧
+      nativeSampledPacketFailure (q:=criticalDim n-n) tensor covectors basis site phase wave
+        stage spatial origins mesh cellIndex cover cellChart partition inside
+        packetsDue ownersDue margins normal := by
+  obtain ⟨floor,lower,freq,positiveFreq,fee,inversePaid,pricePos,roomsPaid⟩ :=
+    native_sampled_haar_partition bank cash
+  obtain ⟨dim,power,posDim,original⟩ :=
+    NativeSampledQuadraticReadings.on_chosen_nodes (ledger:=ledger) shell geometry
+      covectors basis bank dimensional A δₐ one δpos compare carry charted covered
+  refine ⟨floor,lower,freq,positiveFreq,fee,inversePaid,pricePos,?_⟩
+  intro high
+  refine ⟨dim,power,posDim,?_⟩
+  intro earlyRates detPrice otherLoss required det request orders sheets layouts counts allowances speeds
+  obtain ⟨layoutPaid,run⟩ := original earlyRates detPrice otherLoss required orders
+  refine ⟨layoutPaid,?_⟩
+  intro proposal₀ collar minimum rawPrice metric reserveFloor trunc₀ extra α weightL rowTable
+    proposal full reserve materialAt inverseTable jointFee enough offer menu charge stage spatial
+    index₀ quoted material rowCost inverseCost target degree positionPrice Bβ mass total visitFee
+    solution old err comparison limit bound packetTotal control laterPacket laterOwner laterMargin
+    packetsDue ownersDue margins price rawCost inverse kernel par grade₀ initialRates costs cG G₀
+    B₁ invoice depth r J J₀ ids fees cap tensor met N slots grade need initial visit C₀ core budget
+    bill guard originalEntry
+  -- Only this section of the tariff is used by the receipt at stage.
+  let fixedOffer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
+    atlas geometry covectors basis k (materialAt k) (detPrice k) α weightL
+      rowCost inverseCost freq high (enough k)
+  let fixedMenu : HistoryMenu Unit Unit := fun k past index label =>
+    { proposal k past index label with
+      inverse := (fixedOffer k).choose
+      kernel := (fixedOffer k).choose_spec.choose
+      determinant := fun _ => detPrice k }
+  have same : menu stage (spatial.quoteHistory stage) index₀ =
+      fixedMenu stage (spatial.quoteHistory stage) index₀ := rfl
+  have atStage := sampled_stage_receipt geometry covectors basis collar
+    (menu:=menu) (frozen:=fixedMenu) (stage:=stage) (index₀:=index₀) (spatial:=spatial) same quoted
+  obtain ⟨flightCap,posFlight,cover⟩ := sampled_flight_cap positive stage
+  obtain ⟨widthRatio,posRatio,_,buyOffset⟩ :=
+    registered_offset_jet_ratio atlas (Checks.outputGrade (blockExponent stage))
+      (need+1) weightL bill guard
+  obtain ⟨offsetCap,posOffset,covers⟩ := sampled_offset_cap stage posRatio atlas.radius_pos
+  let shortened : Pos := ⟨min (originalEntry:ℝ) (min flightCap offsetCap),
+    lt_min originalEntry.property (lt_min posFlight posOffset)⟩
+  obtain ⟨entry,below,under,serve⟩ := run proposal₀ collar minimum rawPrice metric reserveFloor
+    trunc₀ extra α weightL rowCost inverseCost floor freq lower high jointFee stage spatial
+    index₀ atStage positionPrice Bβ mass total visitFee solution old err comparison limit
+    bound packetTotal control laterPacket laterOwner laterMargin shortened
+  refine ⟨entry,below.trans (min_le_left _ _),under,?_⟩
+  intro held physical M₀ U V K₀ K₁ osc hPhysical hUnit hV hK ho meter relative unitPrice
+    bought₀ bought₁ movement δkernel kernelPos hf solved recovery δread
+  refine ⟨lt_min kernelPos (lt_min positive (half_pos ho)),?_⟩
+  intro c s small blocks F regular μ hp unit state entered source std exp gradeActual
+    controlled smoothWidth originalRows site radius tagged
+    χ strength u height h₀ hu hh hi door radii slopes pulseWidth pulseSlope baseRecipe
+    initialGraph actualColumns past gap owner t flightWidth w Jm reached
+  have immersion := registered_sheet_immersion source geometry small regular hp unit par
+    (fun (_ : L) (_ : Letter) (_ : Model) => 0) (fun _ _ => 1)
+  have fits : site.amplitude ≤ min flightCap offsetCap :=
+    entered.trans (below.trans (min_le_right _ _))
+  obtain ⟨short,thin⟩ := cover site.amplitude site.positive (fits.trans (min_le_left _ _))
+  have chartSite (y : M) : Metric.ball (site.chart (owner y) y) ((t:ℝ)/4) ⊆
+      atlas.observationSet c s (owner y) := by
+    obtain ⟨_,_,_,chartN,z₀,atZ,back,_,_,_,_,_,_,_,_,_,seen,_⟩ := reached y
+    have center := (site.chart (owner y)).right_inv (chartN.inside atZ)
+    rw [back] at center
+    rw [center]
+    exact (Metric.ball_subset_closedBall.trans
+      (Metric.closedBall_subset_closedBall (by linarith only [t.property]))).trans seen
+  let certified := actualGraphColumns_valid baseRecipe f u height h₀ hu hh hi door weak
+    (fun (i : Fin 4) (x : M) _ ↦ fields.2.2.2.1 i x)
+    (fun i x ↦ (fields.2.1 i x).2) fields.2.2.2.2.1
+  let pulse := incomingPulseMark baseRecipe actualColumns initialGraph (past inv.beforePulse) certified
+    (realize_carries baseRecipe actualColumns initialGraph radii slopes pulseWidth pulseSlope
+      certified gap inv.beforePulse) pulseWidth
+  obtain ⟨rooms,part,kept,bumps,bands,paid⟩ :=
+    roomsPaid material rowCost held physical M₀ U V K₀ K₁ osc hPhysical hUnit hV hK ho
+      meter relative unitPrice bought₀ bought₁ movement stage par site state.small.le
+      owner t rfl short thin (by
+        intro x
+        let i := owner x
+        let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+        let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+        let kernelAt := (materialAmbientKernel inv raw z m ρ sf θ d ds ε δ C code (f:=f)
+          (fun (_ : OldLine n) (_ : M×ℝ) ↦ 1) B (materialRawDecode parameter)
+          (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x,pulse x) : Set (HaarOld x))
+        obtain ⟨hx,member,frames,normal,y,atN,back,stress,metric,force,coreOpen,
+          graph,into,coordinates,inclusion,domain,_,nearAt,lowerFrame,row,deriv,frameBound⟩ :=
+          reached x
+        refine ⟨hx,member,angle,time,kernelAt,frames,normal,y,atN,back,stress,metric,force,
+          coreOpen,graph,into,coordinates,inclusion,domain,
+          fun z hz ↦ (nearAt z hz).trans_le (min_le_right _ _),?_,
+          lowerFrame,row,deriv,frameBound⟩
+        let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+        let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+        let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+        let frame := completeObservationMap labels (HaarNrm x) (frames x)
+        have center := nearAt y (Metric.mem_closedBall_self (by positivity))
+        change max (_root_.dist (normal.row y) (frame.comp (shape mark)))
+          (_root_.dist (fderiv ℝ normal.row y)
+            (((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))) <
+            δread at center
+        have rowNear : ‖normal.row y-frame.comp (shape mark)‖ ≤ δkernel := by
+          have first : _root_.dist (normal.row y) (frame.comp (shape mark)) < δread :=
+            lt_of_le_of_lt (le_max_left _ _) center
+          rw [←dist_eq_norm]
+          exact first.le.trans (min_le_left _ _)
+        exact native_sampled_kernel_from_history (fields:=fields) (labels:=labels)
+          (χ:=χ) (strength:=strength) (u:=u) (height:=height) (h₀:=h₀)
+          (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
+          (radii:=radii) (slopes:=slopes) (pulseWidth:=pulseWidth) (pulseSlope:=pulseSlope)
+          (gap:=gap) charted hf solved i x hx member s δkernel (recovery i) frames
+          (normal.row y) rowNear)
+  let traces := fun y => (paid y).2.2.1
+  have rad := fun y => (paid y).1
+  have rich := fun y => (paid y).2.2.2.2.1
+  have joint := fun y => (paid y).2.2.2.2.2
+  obtain ⟨fitRatio,fitAtlas⟩ :=
+    covers state.amplitude state.positive state.small.le (fits.trans (min_le_right _ _))
+  have posWidth : 0 < smoothWidth :=
+    mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)
+  have smoothBound : smoothWidth ≤ state.amplitude^(blockExponent stage/2048) := by
+    dsimp only [smoothWidth]
+    rw [exp]
+    exact mul_le_of_le_one_left (Real.rpow_nonneg state.positive.le _) state.width_le_one
+  have widthUnit := smoothBound.trans (Real.rpow_le_one state.positive.le state.small.le
+    (div_nonneg (blockExponent_pos stage).le (by norm_num)))
+  have within : 2*smoothWidth ≤ atlas.radius :=
+    (mul_le_mul_of_nonneg_left smoothBound (by norm_num : (0:ℝ) ≤ 2)).trans fitAtlas
+  have scale : (w:ℝ) ≤ widthRatio*smoothWidth := by
+    obtain ⟨same,_,smallScale,_⟩ := registered_offset_flight_width std exp par
+    rw [same] at smallScale
+    exact smallScale.trans ((mul_le_mul_of_nonneg_left fitRatio posWidth.le).trans_eq
+      (mul_comm _ _))
+  have offset (y : M) : RegisteredOffsetMap
+      (site.G ∘ ((site.chart (owner y)).symm : X → M)) need w (rooms y).active cG G₀ := by
+    have center : site.chart (owner y) y = (rooms y).center := by
+      have hit := (site.chart (owner y)).right_inv ((rooms y).normal.inside (rooms y).inside)
+      rwa [(rooms y).material] at hit
+    have here : (rooms y).active ⊆ atlas.observationSet c s (owner y) := by
+      change Metric.ball (rooms y).center (rooms y).radius ⊆ _
+      rw [←center,rad y]
+      exact chartSite y
+    exact buyOffset c s small blocks g F μ (α:ℝ) regular hp unit α.property
+      stage (full stage) state gradeActual controlled source posWidth widthUnit within
+      (owner y) (originalRows (owner y)) (rooms y).active (fun z hz ↦
+        ⟨here hz,(rooms y).normal.inside ((rooms y).packet.inDomain ((rooms y).subset hz))⟩)
+      w scale
+  refine ⟨rooms,part,traces,kept,bumps,rad,rich,joint,?_⟩
+  intro order x spacing factor C₁ span halo nodeCount
+  exact serve c s small blocks F regular μ guard hp unit state entered source std exp
+    (owner:=owner) rooms part traces (fun i => (paid i.val).2.2.2.1) tagged
+    (τ:=(t:ℝ)) w rfl rfl bumps rad (fun y => congrFun kept y) rich offset
+    (fun y z hz => immersion (owner y) z ((rooms y).normal.inside hz))
+    order (fun i => (paid i.val).2.1) (bands order x (Or.inr rfl))
+    (fun i => joint i.val)
+
+#print axioms NativeSampledQuadraticReadings.on_early_haar
+
 /-- The same anchor purchase determines the frequency floor, every
 finite reader price and the joint charges before orders or states are
 chosen. Each entry of the menu uses its own material order. At the
@@ -979,16 +1511,14 @@ theorem NativeSampledQuadraticReadings.on_prepaid_haar
       nativeSampledPacketFailure (q:=criticalDim n-n) tensor covectors basis site phase wave
         stage spatial origins mesh cellIndex cover cellChart partition inside
         packetsDue ownersDue margins normal := by
-  obtain ⟨floor,lower,freq,positiveFreq,fee,inversePaid,pricePos,roomsPaid⟩ :=
-    native_sampled_haar_partition bank cash
-  obtain ⟨dim,power,posDim,original⟩ :=
-    NativeSampledQuadraticReadings.on_chosen_nodes (ledger:=ledger) shell geometry
-      covectors basis bank dimensional A δₐ one δpos compare carry charted covered
+  obtain ⟨floor,lower,freq,positiveFreq,fee,inversePaid,pricePos,dim,power,posDim,early⟩ :=
+    NativeSampledQuadraticReadings.on_early_haar (ledger:=ledger) shell geometry covectors basis
+      bank cash dimensional A δₐ one δpos compare carry charted covered
   refine ⟨floor,lower,freq,positiveFreq,fee,inversePaid,pricePos,?_⟩
   intro high
   refine ⟨dim,power,posDim,?_⟩
   intro earlyRates detPrice otherLoss required det request orders sheets layouts counts allowances speeds
-  obtain ⟨layoutPaid,run⟩ := original earlyRates detPrice otherLoss required orders
+  obtain ⟨layoutPaid,run⟩ := early earlyRates detPrice otherLoss required orders
   refine ⟨layoutPaid,?_⟩
   intro proposal₀ collar minimum rawPrice metric reserveFloor trunc₀ extra α weightL rowTable
     proposal full reserve materialAt inverseTable jointFee enough offer menu charge stage spatial
@@ -998,138 +1528,13 @@ theorem NativeSampledQuadraticReadings.on_prepaid_haar
     B₁ invoice depth r J J₀ ids fees cap tensor met N slots grade need initial visit C₀ core budget
     held physical M₀ U V K₀ K₁ osc hPhysical hUnit hV hK ho meter relative unitPrice bought₀ bought₁
     movement δkernel kernelPos hf solved recovery bill guard originalEntry δread
-  -- Only this section of the tariff is used by the receipt at stage.
-  let fixedOffer := fun k => native_sampled_mixed_source.{0,0,uM,uM,uL,_,_}
-    atlas geometry covectors basis k (materialAt k) (detPrice k) α weightL
-      rowCost inverseCost freq high (enough k)
-  let fixedMenu : HistoryMenu Unit Unit := fun k past index label =>
-    { proposal k past index label with
-      inverse := (fixedOffer k).choose
-      kernel := (fixedOffer k).choose_spec.choose
-      determinant := fun _ => detPrice k }
-  have same : menu stage (spatial.quoteHistory stage) index₀ =
-      fixedMenu stage (spatial.quoteHistory stage) index₀ := rfl
-  have atStage := sampled_stage_receipt geometry covectors basis collar
-    (menu:=menu) (frozen:=fixedMenu) (stage:=stage) (index₀:=index₀) (spatial:=spatial) same quoted
-  obtain ⟨flightCap,posFlight,cover⟩ := sampled_flight_cap positive stage
-  obtain ⟨widthRatio,posRatio,_,buyOffset⟩ :=
-    registered_offset_jet_ratio atlas (Checks.outputGrade (blockExponent stage))
-      (need+1) weightL bill guard
-  obtain ⟨offsetCap,posOffset,covers⟩ := sampled_offset_cap stage posRatio atlas.radius_pos
-  let shortened : Pos := ⟨min (originalEntry:ℝ) (min flightCap offsetCap),
-    lt_min originalEntry.property (lt_min posFlight posOffset)⟩
-  obtain ⟨entry,below,under,serve⟩ := run proposal₀ collar minimum rawPrice metric reserveFloor
-    trunc₀ extra α weightL rowCost inverseCost floor freq lower high jointFee stage spatial
-    index₀ atStage positionPrice Bβ mass total visitFee solution old err comparison limit
-    bound packetTotal control laterPacket laterOwner laterMargin shortened
-  refine ⟨lt_min kernelPos (lt_min positive (half_pos ho)),
-    entry,below.trans (min_le_left _ _),under,?_⟩
-  intro c s small blocks F regular μ hp unit state entered source std exp gradeActual
-    controlled smoothWidth originalRows site radius tagged
-    χ strength u height h₀ hu hh hi door radii slopes pulseWidth pulseSlope baseRecipe
-    initialGraph actualColumns past gap owner t flightWidth w Jm reached
-  have immersion := registered_sheet_immersion source geometry small regular hp unit par
-    (fun (_ : L) (_ : Letter) (_ : Model) => 0) (fun _ _ => 1)
-  have fits : site.amplitude ≤ min flightCap offsetCap :=
-    entered.trans (below.trans (min_le_right _ _))
-  obtain ⟨short,thin⟩ := cover site.amplitude site.positive (fits.trans (min_le_left _ _))
-  have chartSite (y : M) : Metric.ball (site.chart (owner y) y) ((t:ℝ)/4) ⊆
-      atlas.observationSet c s (owner y) := by
-    obtain ⟨_,_,_,chartN,z₀,atZ,back,_,_,_,_,_,_,_,_,_,seen,_⟩ := reached y
-    have center := (site.chart (owner y)).right_inv (chartN.inside atZ)
-    rw [back] at center
-    rw [center]
-    exact (Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (by linarith only [t.property]))).trans seen
-  let certified := actualGraphColumns_valid baseRecipe f u height h₀ hu hh hi door weak
-    (fun (i : Fin 4) (x : M) _ ↦ fields.2.2.2.1 i x)
-    (fun i x ↦ (fields.2.1 i x).2) fields.2.2.2.2.1
-  let pulse := incomingPulseMark baseRecipe actualColumns initialGraph (past inv.beforePulse) certified
-    (realize_carries baseRecipe actualColumns initialGraph radii slopes pulseWidth pulseSlope
-      certified gap inv.beforePulse) pulseWidth
-  obtain ⟨rooms,part,kept,bumps,bands,paid⟩ :=
-    roomsPaid material rowCost held physical M₀ U V K₀ K₁ osc hPhysical hUnit hV hK ho
-      meter relative unitPrice bought₀ bought₁ movement stage par site state.small.le
-      owner t rfl short thin (by
-        intro x
-        let i := owner x
-        let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
-        let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
-        let kernelAt := (materialAmbientKernel inv raw z m ρ sf θ d ds ε δ C code (f:=f)
-          (fun (_ : OldLine n) (_ : M×ℝ) ↦ 1) B (materialRawDecode parameter)
-          (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x,pulse x) : Set (HaarOld x))
-        obtain ⟨hx,member,frames,normal,y,atN,back,stress,metric,force,coreOpen,
-          graph,into,coordinates,inclusion,domain,_,nearAt,lowerFrame,row,deriv,frameBound⟩ :=
-          reached x
-        refine ⟨hx,member,angle,time,kernelAt,frames,normal,y,atN,back,stress,metric,force,
-          coreOpen,graph,into,coordinates,inclusion,domain,
-          fun z hz ↦ (nearAt z hz).trans_le (min_le_right _ _),?_,
-          lowerFrame,row,deriv,frameBound⟩
-        let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
-        let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
-        let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
-        let frame := completeObservationMap labels (HaarNrm x) (frames x)
-        have center := nearAt y (Metric.mem_closedBall_self (by positivity))
-        change max (_root_.dist (normal.row y) (frame.comp (shape mark)))
-          (_root_.dist (fderiv ℝ normal.row y)
-            (((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))) <
-            δread at center
-        have rowNear : ‖normal.row y-frame.comp (shape mark)‖ ≤ δkernel := by
-          have first : _root_.dist (normal.row y) (frame.comp (shape mark)) < δread :=
-            lt_of_le_of_lt (le_max_left _ _) center
-          rw [←dist_eq_norm]
-          exact first.le.trans (min_le_left _ _)
-        exact native_sampled_kernel_from_history (fields:=fields) (labels:=labels)
-          (χ:=χ) (strength:=strength) (u:=u) (height:=height) (h₀:=h₀)
-          (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
-          (radii:=radii) (slopes:=slopes) (pulseWidth:=pulseWidth) (pulseSlope:=pulseSlope)
-          (gap:=gap) charted hf solved i x hx member s δkernel (recovery i) frames
-          (normal.row y) rowNear)
-  let traces := fun y => (paid y).2.2.1
-  have rad := fun y => (paid y).1
-  have rich := fun y => (paid y).2.2.2.2.1
-  have joint := fun y => (paid y).2.2.2.2.2
-  obtain ⟨fitRatio,fitAtlas⟩ :=
-    covers state.amplitude state.positive state.small.le (fits.trans (min_le_right _ _))
-  have posWidth : 0 < smoothWidth :=
-    mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)
-  have smoothBound : smoothWidth ≤ state.amplitude^(blockExponent stage/2048) := by
-    dsimp only [smoothWidth]
-    rw [exp]
-    exact mul_le_of_le_one_left (Real.rpow_nonneg state.positive.le _) state.width_le_one
-  have widthUnit := smoothBound.trans (Real.rpow_le_one state.positive.le state.small.le
-    (div_nonneg (blockExponent_pos stage).le (by norm_num)))
-  have within : 2*smoothWidth ≤ atlas.radius :=
-    (mul_le_mul_of_nonneg_left smoothBound (by norm_num : (0:ℝ) ≤ 2)).trans fitAtlas
-  have scale : (w:ℝ) ≤ widthRatio*smoothWidth := by
-    obtain ⟨same,_,smallScale,_⟩ := registered_offset_flight_width std exp par
-    rw [same] at smallScale
-    exact smallScale.trans ((mul_le_mul_of_nonneg_left fitRatio posWidth.le).trans_eq
-      (mul_comm _ _))
-  have offset (y : M) : RegisteredOffsetMap
-      (site.G ∘ ((site.chart (owner y)).symm : X → M)) need w (rooms y).active cG G₀ := by
-    have center : site.chart (owner y) y = (rooms y).center := by
-      have hit := (site.chart (owner y)).right_inv ((rooms y).normal.inside (rooms y).inside)
-      rwa [(rooms y).material] at hit
-    have here : (rooms y).active ⊆ atlas.observationSet c s (owner y) := by
-      change Metric.ball (rooms y).center (rooms y).radius ⊆ _
-      rw [←center,rad y]
-      exact chartSite y
-    exact buyOffset c s small blocks g F μ (α:ℝ) regular hp unit α.property
-      stage (full stage) state gradeActual controlled source posWidth widthUnit within
-      (owner y) (originalRows (owner y)) (rooms y).active (fun z hz ↦
-        ⟨here hz,(rooms y).normal.inside ((rooms y).packet.inDomain ((rooms y).subset hz))⟩)
-      w scale
-  refine ⟨rooms,part,traces,kept,bumps,rad,rich,joint,?_⟩
-  intro order x spacing factor C₁ span halo nodeCount
-  exact serve c s small blocks F regular μ guard hp unit state entered source std exp
-    (owner:=owner) rooms part traces (fun i => (paid i.val).2.2.2.1) tagged
-    (τ:=(t:ℝ)) w rfl rfl bumps rad (fun y => congrFun kept y) rich offset
-    (fun y z hz => immersion (owner y) z ((rooms y).normal.inside hz))
-    order (fun i => (paid i.val).2.1) (bands order x (Or.inr rfl))
-    (fun i => joint i.val)
+  obtain ⟨entry,below,under,allFrames⟩ :=
+    run proposal₀ collar minimum rawPrice metric reserveFloor trunc₀ extra α weightL rowTable stage spatial
+      index₀ quoted positionPrice Bβ mass total visitFee solution old err comparison limit bound
+      packetTotal control laterPacket laterOwner laterMargin bill guard originalEntry
+  obtain ⟨readPositive,serve⟩ := allFrames held physical M₀ U V K₀ K₁ osc hPhysical hUnit hV hK ho
+    meter relative unitPrice bought₀ bought₁ movement δkernel kernelPos hf solved recovery
+  exact ⟨readPositive,entry,below,under,serve⟩
 
 #print axioms NativeSampledQuadraticReadings.on_prepaid_haar
 
@@ -1321,7 +1726,7 @@ theorem FundedPolarChartCover.sampled_charts_from_measurements
       WeightedJetBound Jm flightWidth E N.frame 2 := by
   intro δread precision rowCost Jm tensor met
   have hread : 0 < δread := lt_min kernelPos (lt_min positive (half_pos motionPos))
-  have hp₀ : 0 < precision := sampled_graph_radius hread
+  have hp₀ : 0 < precision := sampled_graph_radius (K:=K) hread
   have tol : precision ≤ δread := min_le_left _ _
   have anchorTol : precision ≤ δ₀ := tol.trans ((min_le_right _ _).trans (min_le_left _ _))
   have kernelTol : precision ≤ δkernel := tol.trans (min_le_left _ _)
