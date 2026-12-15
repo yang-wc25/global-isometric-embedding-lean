@@ -10,7 +10,7 @@ open CriticalEmbedding.NewBatch08 CriticalEmbedding.Phase1 Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients.Continuation
-open NativeStress GlobalEmbedding.Paper.SymmetricSquareNorms
+open GlobalEmbedding.Paper.SymmetricSquareNorms
 open ReachedTaylor Endpoint Endpoint.PrimaryGaussianTransport Smoothing Installation
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance 2450] triplePriceNorm
@@ -149,6 +149,7 @@ theorem paid_complement {j:S≃ₗ[ℝ]SymmetricSquare X} {G:X→Y}
   let raw:=complementStressCost j N A C cG G₀
   let extra:=complementCutCost j N A C
   have pos:0≤amount:=mul_nonneg (by positivity) (apply_nonneg _ _)
+  have tensorNN:0≤‖chargeTensor j‖:=norm_nonneg (chargeTensor j)
   have nonneg:0≤extra:=by dsimp only [extra,complementCutCost];positivity
   have cap:raw*‖u‖*amount ≤ |raw|*‖u‖*amount :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) (norm_nonneg _)) pos
