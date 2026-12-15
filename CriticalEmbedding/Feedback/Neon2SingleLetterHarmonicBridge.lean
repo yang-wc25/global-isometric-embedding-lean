@@ -287,6 +287,9 @@ end PurePrestateHelpers
 
 section OrientationAndPullback
 
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 220000
+
 variable {n : ℕ} {M idx : Type*} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [T2Space M] [CompactSpace M] [Fintype idx] [DecidableEq idx]
@@ -1585,7 +1588,7 @@ theorem single_letter_harmonic_complete_split_package
         site.positive site.small hδpos hδ1 cntRate.coefficient.property hCmov0
         src.coefficient.property hmargin hmovGate'
       refine le_trans (le_of_eq ?_) hstep
-      dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speed, ForcingSeedRate.value]
+      dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speed, ForcingSeedRate.value, tau]
       ring
     · intro deg _
       rw [hsum_err deg]
@@ -1732,8 +1735,6 @@ end SingleLetterProducers
 
 section Stage0Bonus
 
-set_option maxHeartbeats 800000
-
 variable {n : ℕ} {M idx : Type*}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
@@ -1749,6 +1750,13 @@ private theorem physicalBand_total_mean_zero {levels : ℕ}
   unfold PhysicalBand.total MeanSamplingCells.weightField
   rfl
 
+omit [Fintype idx] [DecidableEq idx] [T2Space M] [CompactSpace M] in
+private theorem physicalBand_total_count {levels : ℕ}
+    (family : Fin levels → PhysicalBand n M) (s : Fin levels → ℝ) :
+    (PhysicalBand.total family s).weight.count = Fintype.card (PhysicalBand.Label family) := by
+  unfold PhysicalBand.total MeanSamplingCells.weightField fixedLabelCells
+  rfl
+
 /-- **Stage-0 Bonus Theorem**: On `U = PhysicalBand.total family s` (which has `U.weight.mean = 0`),
 EVERY active single-letter word `w` (`w.support.card ≤ 1`) at stage `0` is strictly a pure second
 harmonic `± Finsupp.single (Sum.inl j.val) 2` (`k = 2`, never `± single l 1`), so its harmonic
@@ -1757,17 +1765,16 @@ theorem stage0_single_letter_exact_double_and_no_retune
     {stage levels : ℕ} (par : PhysicalFeedbackParameters n stage) (hpos : 0 < levels)
     (site : MixedPhysicalSite Key idx n M)
     (hwidth : site.exponent = blockExponent stage + 2 * par.β)
-    (htiny : Real.sqrt (site.amplitude ^ blockExponent stage) ≤ 1 / 2)
     (family : Fin levels → PhysicalBand n M) (s : Fin levels → ℝ)
     (hsched : ∀ t j, (family t).wavelength j =
       (bandWidth par levels site.amplitude (t.val + 1)) ^ 2)
-    (cover : MixedPrimaryCover site (PhysicalBand.total family s))
+    (U : MixedPhysicalWeight Key n M) (hU : U = PhysicalBand.total family s)
+    (cover : MixedPrimaryCover site U)
     (hnamed : ∀ j, cover.primary j = Sum.inl j.val)
     (o : idx) (room mask : Set X) (word : Key →₀ ℤ)
     (hsel : word ∈ selectedReturnWordSet
-      (fourierCellPrimaryPalette site (PhysicalBand.total family s) cover o room)
-      ((0 : Fin 3).val + 2) mask (site.forcing (PhysicalBand.total family s) (PhysicalBand.total family s)
-        (PhysicalBand.total family s) 0 o))
+      (fourierCellPrimaryPalette site U cover o room)
+      2 mask (site.forcing U U U 0 o))
     (hone : word.support.card ≤ 1) :
     let tune := historyPad (PhysicalBand.wave family) 1
     ∃ j : Fin (Fintype.card (PhysicalBand.Label family)),
@@ -1777,35 +1784,37 @@ theorem stage0_single_letter_exact_double_and_no_retune
       (word = Finsupp.single l (2 : ℤ) ∨ word = -Finsupp.single l (2 : ℤ)) ∧
       registeredHarmonicScale (tune l) (2 : ℤ) = d := by
   intro tune
-  obtain ⟨j, _, _, _, hdpos, _, htune, hdelta, a, halo, hahi, _, horient, _⟩ :=
-    history_fine_return_clock par hpos site hwidth htiny family s hsched cover hnamed
-      (PhysicalBand.total family s) (PhysicalBand.total family s) 0 o room mask word hsel hone
-  have hmean0 : (PhysicalBand.total family s).weight.mean = 0 :=
-    physicalBand_total_mean_zero family s
-  have hno1 : a ≠ 1 := by
-    intro ha1
-    have hmiss := selected_quadratic_label_no_single_character site (PhysicalBand.total family s)
-      cover hmean0 o (fourierCellPrimaryPalette site (PhysicalBand.total family s) cover o room)
-      mask word hsel
-    apply hmiss
-    rcases horient with hplus | hminus
-    · left
-      rw [hplus, ha1]
-      simp
-    · right
-      rw [hminus, ha1]
-      simp
-  have ha2 : a = 2 := by
-    change a ≤ (0 : ℤ) + 2 at hahi
-    omega
-  subst ha2
-  refine ⟨j, hdpos, htune, hdelta, horient, ?_⟩
+  have hmean0 : U.weight.mean = 0 := hU ▸ physicalBand_total_mean_zero family s
+  rcases registered_selected_quadratic_double site U cover hmean0 o
+      (fourierCellPrimaryPalette site U cover o room) mask word hsel with
+      hmany | ⟨l, hl, horient, _⟩
+  · omega
+  obtain ⟨j₀, _, hprim⟩ := Finset.mem_image.mp hl
+  have hlab : l = Sum.inl j₀.val := hprim.symm.trans (hnamed j₀)
+  rw [hlab] at horient
+  have hlt : j₀.val < Fintype.card (PhysicalBand.Label family) := by
+    rw [← physicalBand_total_count family s, ← hU]
+    exact j₀.isLt
+  let j : Fin (Fintype.card (PhysicalBand.Label family)) := ⟨j₀.val, hlt⟩
+  let level := (PhysicalBand.read family j).1.val + 1
+  let d := bandWidth par levels site.amplitude level
+  have hcap : level ≤ levels := (PhysicalBand.read family j).1.isLt
+  have hpaid : tune (Sum.inl j.val) = d ^ 2 :=
+    (history_pad_read (PhysicalBand.wave family) 1 j).trans
+      (hsched (PhysicalBand.read family j).1 (PhysicalBand.read family j).2)
+  have hrange := band_range par hpos site.positive site.small level hcap
+  have hfront := history_wave_ratio par hpos site.positive site.small hcap le_rfl
+  have hlast : site.δ = (bandWidth par levels site.amplitude levels) ^ 2 := by
+    unfold MixedPhysicalSite.δ
+    rw [hwidth, (band_endpoints (h := site.amplitude) par hpos).2,
+      Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)]
+  have hdelta : site.δ ≤ d ^ 2 :=
+    hlast.trans_le ((div_le_one hfront.1).mp hfront.2.2.2)
+  refine ⟨j, hrange.1, hpaid, hdelta, horient, ?_⟩
   unfold registeredHarmonicScale
-  rw [htune]
-  have hdiv : 2 * bandWidth par levels site.amplitude ((PhysicalBand.read family j).1.val + 1) ^ 2 /
-      ((2 : ℤ) : ℝ) = bandWidth par levels site.amplitude ((PhysicalBand.read family j).1.val + 1) ^ 2 := by
-    norm_num
-  rw [hdiv, Real.sqrt_sq hdpos.le]
+  rw [hpaid]
+  have hdiv : 2 * d ^ 2 / ((2 : ℤ) : ℝ) = d ^ 2 := by norm_num
+  rw [hdiv, Real.sqrt_sq hrange.1.le]
 
 end Stage0Bonus
 
@@ -1905,7 +1914,9 @@ theorem owner_retuned_strain_to_ownerStrainError
       center buffer phase wave key ξ bounded registered G cell k hp hi u enter inside period pulse
       source gate target covered m grade dst E₀ kept jet V identity
   refine ⟨err, hdef, ?_⟩
-  simpa only [div_self δ.property.ne', max_self, one_pow, one_mul] using
+  have hdiv1 : (δ : ℝ) / (Real.sqrt (site.amplitude ^ x)) ^ 2 = 1 :=
+    div_self (sq_pos_of_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _))).ne'
+  simpa only [hdiv1, max_self, one_pow, one_mul] using
     hjet.change_width (v := δ) le_rfl Subset.rfl hroom
 
 end Stage0RetuneConnection
