@@ -237,7 +237,7 @@ theorem QuotedMeasuredInstallation.registered_first_obstruction {Test : Type*} [
   obtain ⟨blocks,prices,source,run⟩ := buy guard hg inside K fee correction
   have ticket : ObservedQuarticBlockPrices blocks (registeredBlockComparison plan)
       (registeredBlockVelocity plan) :=
-    ⟨prices,fun r c s hs i z hz ↦ (source r c s hs i z hz).lower_grade (le_max_right _ _)⟩
+    ⟨prices,fun c s hs r i z hz ↦ (source r c s hs i z hz).lower_grade (le_max_right _ _)⟩
   refine ⟨blocks,ticket,source,?_,?_⟩
   · intro r
     exact registered_prior_at_menu (q:=q) j dual basis ag geo collar
@@ -251,7 +251,8 @@ theorem QuotedMeasuredInstallation.registered_first_obstruction {Test : Type*} [
   have fund : (ε:ℝ) ≤ (fee 0 1:ℝ) := by
     change (1:ℝ) ≤ (((plan.seed 0).meanError 0 + 2 : ℝ≥0):ℝ)
     exact_mod_cast (show (1:ℝ≥0) ≤ (plan.seed 0).meanError 0 + 2 from
-      (show (1:ℝ≥0) ≤ 2 by norm_num).trans (le_add_of_nonneg_left (zero_le _)))
+      (show (1:ℝ≥0) ≤ 2 by norm_num).trans (le_add_of_nonneg_left
+        (show 0 ≤ (plan.seed 0).meanError 0 by positivity)))
   obtain ⟨fine,finePos,below,kept,head,same,small,firstBound,install⟩ :=
     run wanted common pos ε fund
   refine ⟨fine,finePos,below,kept,head,same,?_⟩
