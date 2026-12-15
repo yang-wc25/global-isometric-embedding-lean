@@ -167,7 +167,7 @@ theorem fresh_grid_site
         (fun i _ => ((sz i).const_smul (Q.weight i)).contDiffAt.of_le (by simp)),
       smul_sub,Finset.smul_sum]
     refine congrArg₂ (·-·) (Finset.sum_congr rfl fun i _ => ?_) ?_
-    · change d^k • iteratedFDeriv ℝ k (Q.weight i • (fun u=>Z i (path u))) x = _
+    · change d^k • iteratedFDeriv ℝ k (fun u => Q.weight i • Z i (path u)) x = _
       rw [iteratedFDeriv_const_smul_apply' ((sz i).contDiffAt.of_le (by simp)),smul_comm]
       exact congrArg (Q.weight i • ·) (frozenSiteTensor_physical (Z i) ⟨d,hd⟩ k t x)
     · exact (frozenSiteTensor_physical G ⟨d,hd⟩ k t x).trans avg
