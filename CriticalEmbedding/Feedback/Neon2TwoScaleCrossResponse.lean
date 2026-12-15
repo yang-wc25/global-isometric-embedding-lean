@@ -98,7 +98,7 @@ private lemma primary_pair_left_right_nonzero {k j : ℕ} {l r : Reg →₀ ℤ}
     ((l - r) (Sum.inl k) ≠ 0 ∧ (l - r) (Sum.inr j) ≠ 0) ∧
     ((l + r) (Sum.inl k) ≠ 0 ∧ (l + r) (Sum.inr j) ≠ 0) := by
   rcases hl with rfl | rfl <;> rcases hr with rfl | rfl <;>
-    simp [Finsupp.single_apply, Sum.inl_ne_inr, Sum.inr_ne_inl]
+    simp [Sum.inl_ne_inr, Sum.inr_ne_inl]
 
 private lemma integerPrimaryWords_succ_subset {κ : Type*} [DecidableEq κ]
     (P : Finset κ) {k : ℕ} {x : κ →₀ ℤ} (hx : x ∈ integerPrimaryWords P k) :
@@ -139,10 +139,12 @@ def enlargePrimaryCover (L : Site) {U : Weight} (cover : MixedPrimaryCover L U)
         (neg_le_neg (by exact_mod_cast hL)))
       (Real.rpow_nonneg L.positive.le _) C.property
 
+omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 @[simp] theorem enlargePrimaryCover_countRate (L : Site) {U : Weight}
     (cover : MixedPrimaryCover L U) (C L' : ℝ≥0) (hC : cover.countRate ≤ C) (hL : cover.loss ≤ L') :
     (enlargePrimaryCover L cover C L' hC hL).countRate = C := rfl
 
+omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 @[simp] theorem enlargePrimaryCover_loss (L : Site) {U : Weight}
     (cover : MixedPrimaryCover L U) (C L' : ℝ≥0) (hC : cover.countRate ≤ C) (hL : cover.loss ≤ L') :
     (enlargePrimaryCover L cover C L' hC hL).loss = L' := rfl
@@ -300,8 +302,10 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
   let ka := U.carriers (L.phase o) (L.wavelength o)
   let kb := P.carriers (L.phase o) (L.wavelength o)
   have hmissLR : ∀ a b,
-      realVelocityCoefficients (U.weight.carrierTable (L.phase o) (L.wavelength o)) (L.chart o) y u a ≠ 0 →
-      realVelocityCoefficients (P.weight.carrierTable (L.phase o) (L.wavelength o)) (L.chart o) y v b ≠ 0 →
+      realVelocityCoefficients (WeightCarrierTable.integer U.weight U.label (L.phase o) (L.wavelength o))
+        (L.chart o) y u a ≠ 0 →
+      realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label (L.phase o) (L.wavelength o))
+        (L.chart o) y v b ≠ 0 →
       m ≠ ka.slotLabel a - kb.slotLabel b ∧ m ≠ ka.slotLabel a + kb.slotLabel b := by
     intro a b ha hb
     cases a with
@@ -311,13 +315,17 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
       | none => exact (hb (realVelocityCoefficients_none_of_zero_mean _ hzeroP (L.chart o) y v)).elim
       | some b =>
         obtain ⟨k, hk⟩ := hleftU a
-        obtain ⟨j, hj⟩ := hrightP b
+        obtain ⟨j', hj⟩ := hrightP b
+        have hka : ka.slotLabel (some a) = U.label a := rfl
+        have hkb : kb.slotLabel (some b) = P.label b := rfl
         have hl : ka.slotLabel (some a) = Finsupp.single (Sum.inl k) 1 ∨
             ka.slotLabel (some a) = Finsupp.single (Sum.inl k) (-1) := by
-          simpa [ka, LiftedWeightCarriers.slotLabel, hk] using coverU.label a
-        have hr : kb.slotLabel (some b) = Finsupp.single (Sum.inr j) 1 ∨
-            kb.slotLabel (some b) = Finsupp.single (Sum.inr j) (-1) := by
-          simpa [kb, LiftedWeightCarriers.slotLabel, hj] using coverP.label b
+          rw [hka, ← hk]
+          exact coverU.label a
+        have hr : kb.slotLabel (some b) = Finsupp.single (Sum.inr j') 1 ∨
+            kb.slotLabel (some b) = Finsupp.single (Sum.inr j') (-1) := by
+          rw [hkb, ← hj]
+          exact coverP.label b
         obtain ⟨⟨hdL, hdR⟩, ⟨hsL, hsR⟩⟩ := primary_pair_left_right_nonzero hl hr
         constructor
         · intro heq
@@ -325,16 +333,18 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
           rcases hbad with hcard | hnoL | hnoR
           · exact Nat.not_succ_le_self 1 ((support_card_ge_two_of_left_right hdL hdR).trans hcard)
           · exact hdL (hnoL k)
-          · exact hdR (hnoR j)
+          · exact hdR (hnoR j')
         · intro heq
           subst heq
           rcases hbad with hcard | hnoL | hnoR
           · exact Nat.not_succ_le_self 1 ((support_card_ge_two_of_left_right hsL hsR).trans hcard)
           · exact hsL (hnoL k)
-          · exact hsR (hnoR j)
+          · exact hsR (hnoR j')
   have hmissRL : ∀ b a,
-      realVelocityCoefficients (P.weight.carrierTable (L.phase o) (L.wavelength o)) (L.chart o) y u b ≠ 0 →
-      realVelocityCoefficients (U.weight.carrierTable (L.phase o) (L.wavelength o)) (L.chart o) y v a ≠ 0 →
+      realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label (L.phase o) (L.wavelength o))
+        (L.chart o) y u b ≠ 0 →
+      realVelocityCoefficients (WeightCarrierTable.integer U.weight U.label (L.phase o) (L.wavelength o))
+        (L.chart o) y v a ≠ 0 →
       m ≠ kb.slotLabel b - ka.slotLabel a ∧ m ≠ kb.slotLabel b + ka.slotLabel a := by
     intro b a hb ha
     cases b with
@@ -344,13 +354,17 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
       | none => exact (ha (realVelocityCoefficients_none_of_zero_mean _ hzeroU (L.chart o) y v)).elim
       | some a =>
         obtain ⟨k, hk⟩ := hleftU a
-        obtain ⟨j, hj⟩ := hrightP b
+        obtain ⟨j', hj⟩ := hrightP b
+        have hka : ka.slotLabel (some a) = U.label a := rfl
+        have hkb : kb.slotLabel (some b) = P.label b := rfl
         have hl : ka.slotLabel (some a) = Finsupp.single (Sum.inl k) 1 ∨
             ka.slotLabel (some a) = Finsupp.single (Sum.inl k) (-1) := by
-          simpa [ka, LiftedWeightCarriers.slotLabel, hk] using coverU.label a
-        have hr : kb.slotLabel (some b) = Finsupp.single (Sum.inr j) 1 ∨
-            kb.slotLabel (some b) = Finsupp.single (Sum.inr j) (-1) := by
-          simpa [kb, LiftedWeightCarriers.slotLabel, hj] using coverP.label b
+          rw [hka, ← hk]
+          exact coverU.label a
+        have hr : kb.slotLabel (some b) = Finsupp.single (Sum.inr j') 1 ∨
+            kb.slotLabel (some b) = Finsupp.single (Sum.inr j') (-1) := by
+          rw [hkb, ← hj]
+          exact coverP.label b
         obtain ⟨⟨hdL, hdR⟩, ⟨hsL, hsR⟩⟩ := primary_pair_left_right_nonzero hl hr
         have hsub : kb.slotLabel (some b) - ka.slotLabel (some a) =
             -(ka.slotLabel (some a) - kb.slotLabel (some b)) := by abel
@@ -363,13 +377,13 @@ theorem twoScaleCross_forcing_zero_of_not_mixed
           · rw [Finsupp.support_neg] at hcard
             exact Nat.not_succ_le_self 1 ((support_card_ge_two_of_left_right hdL hdR).trans hcard)
           · exact hdL (neg_eq_zero.mp (hnoL k))
-          · exact hdR (neg_eq_zero.mp (hnoR j))
+          · exact hdR (neg_eq_zero.mp (hnoR j'))
         · intro heq
           rw [heq, hadd] at hbad
           rcases hbad with hcard | hnoL | hnoR
           · exact Nat.not_succ_le_self 1 ((support_card_ge_two_of_left_right hsL hsR).trans hcard)
           · exact hsL (hnoL k)
-          · exact hsR (hnoR j)
+          · exact hsR (hnoR j')
   have h1 := physicalGram_zero_of_no_resonance ka kb (L.chart o) y u v m hmissLR
   have h2 := physicalGram_zero_of_no_resonance kb ka (L.chart o) y u v m hmissRL
   change (-((physicalGramCoefficients ka kb (L.chart o) y u v).1 +
@@ -405,11 +419,9 @@ theorem twoScaleCross_selected_labels
   · by_contra hlt
     exact hkill (Or.inl (by omega))
   · by_contra hnoL
-    push_neg at hnoL
-    exact hkill (Or.inr (Or.inl hnoL))
+    exact hkill (Or.inr (Or.inl fun k => not_not.mp fun hk => hnoL ⟨k, hk⟩))
   · by_contra hnoR
-    push_neg at hnoR
-    exact hkill (Or.inr (Or.inr hnoR))
+    exact hkill (Or.inr (Or.inr fun j' => not_not.mp fun hj => hnoR ⟨j', hj⟩))
 
 /-- Exact zero formal mean of the two-scale cross forcing `L.forcing U P U 1`. -/
 theorem twoScaleCross_formalMean_zero
@@ -417,12 +429,18 @@ theorem twoScaleCross_formalMean_zero
     (coverU : MixedPrimaryCover L U) (coverP : MixedPrimaryCover L P)
     (hzeroU : U.weight.mean = 0) (hzeroP : P.weight.mean = 0)
     (hleftU : ∀ a, ∃ k, coverU.primary a = Sum.inl k)
-    (hrightP : ∀ b, ∃ j, coverP.primary b = Sum.inr j)
+    (hrightP : ∀ b, ∃ j', coverP.primary b = Sum.inr j')
     (b : «ι») (u v z : X) :
     (mixedChartLift L U P U 1).formalMean b (L.chart b) u v z = 0 := by
+  let ka := U.carriers (L.phase b) (L.wavelength b)
+  let kb := P.carriers (L.phase b) (L.wavelength b)
   have hz := twoScaleCross_forcing_zero_of_not_mixed L U P coverU coverP hzeroU hzeroP hleftU hrightP
     b u v z 0 (Or.inl (by simp))
-  simpa [mixedChartLift, MixedPhysicalSite.forcing, integerQuarticForcingTable] using hz.1
+  change -((physicalGramCoefficients ka kb (L.chart b) z u v).1 0 +
+    (physicalGramCoefficients kb ka (L.chart b) z u v).1 0) = 0
+  have hz1 : (-((physicalGramCoefficients ka kb (L.chart b) z u v).1 +
+      (physicalGramCoefficients kb ka (L.chart b) z u v).1)) 0 = 0 := hz.1
+  simpa only [Finsupp.neg_apply, Finsupp.add_apply] using hz1
 
 end CoverAndSpectrum
 
@@ -433,14 +451,13 @@ variable {«ι» M : Type*} {S : Type} {n q : ℕ}
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
+  (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+  (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+  (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "Weight" => MixedPhysicalWeight Reg n M
 local notation "Site" => MixedPhysicalSite Reg «ι» n M
-
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X)
-  (β : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
-  (basis : Module.Basis (Fin n) ℝ X)
 
 /-- Empty (`count = 0`) `MaterialGridMeanData` for the two-scale cross stage `i = 1`
 with `(U, P, U)`. -/
@@ -452,7 +469,7 @@ def twoScaleCross_zero_mean_data
     (coverP : MixedPrimaryCover (site.withMaterialPhases phase wave) P)
     (hzeroU : U.weight.mean = 0) (hzeroP : P.weight.mean = 0)
     (hleftU : ∀ a, ∃ k, coverU.primary a = Sum.inl k)
-    (hrightP : ∀ b, ∃ j, coverP.primary b = Sum.inr j) :
+    (hrightP : ∀ b, ∃ j', coverP.primary b = Sum.inr j') :
     MaterialGridMeanData (q := q) j β basis site phase wave r m₀ rawRates cost U P U 1 := by
   let L := site.withMaterialPhases phase wave
   let means : Fin 0 → QuarticMeanField n M := fun a => Fin.elim0 a
@@ -508,7 +525,7 @@ def twoScaleCross_zero_mean_data
     (coverP : MixedPrimaryCover (site.withMaterialPhases phase wave) P)
     (hzeroU : U.weight.mean = 0) (hzeroP : P.weight.mean = 0)
     (hleftU : ∀ a, ∃ k, coverU.primary a = Sum.inl k)
-    (hrightP : ∀ b, ∃ j, coverP.primary b = Sum.inr j) :
+    (hrightP : ∀ b, ∃ j', coverP.primary b = Sum.inr j') :
     (twoScaleCross_zero_mean_data (q := q) j β basis site phase wave r m₀ rawRates cost
       U P coverU coverP hzeroU hzeroP hleftU hrightP).count = 0 := rfl
 
@@ -567,8 +584,7 @@ theorem exists_twoScaleCross_entry_limit
     (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
     (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates)
     (kernel : MaterialGridKernelCosts)
-    (stable : MaterialGridKernelCosts.rates basis (rawRates 1) = rawRates 1)
-    (cost : NativeGridSeedCosts) (fraction : Pos) {fee : ℝ} (hfee : 1 ≤ fee) :
+    (cost : NativeGridSeedCosts) (fraction : Pos) :
     let par := pricedGridParameters (κ := Reg) (q := q) j β basis atlas win r m₀ rawRates cost
     let amount := historyFineWeightQuote (q := q) j β basis atlas win r m₀ rawRates cost
     let cap := max 1 amount
@@ -633,7 +649,7 @@ theorem exists_twoScale_cross_response_stage
     (coverP : MixedPrimaryCover (site.withMaterialPhases phase wave) P)
     (hzeroU : U.weight.mean = 0) (hzeroP : P.weight.mean = 0)
     (hleftU : ∀ a, ∃ k, coverU.primary a = Sum.inl k)
-    (hrightP : ∀ b, ∃ j, coverP.primary b = Sum.inr j)
+    (hrightP : ∀ b, ∃ j', coverP.primary b = Sum.inr j')
     (CU CP LU LP C L' : ℝ≥0)
     (hroomU : ∀ x : M, ∃ PU : Finset Reg,
       (PU.card : ℝ) ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) ∧
@@ -747,7 +763,7 @@ theorem exists_twoScale_cross_response_stage
   have hallGeTwo : ∀ a : Fin G.count,
       2 ≤ (mixedGridLabel G.labels a).support.card ∧
       (∃ k, mixedGridLabel G.labels a (Sum.inl k) ≠ 0) ∧
-      (∃ j, mixedGridLabel G.labels a (Sum.inr j) ≠ 0) := by
+      (∃ j', mixedGridLabel G.labels a (Sum.inr j') ≠ 0) := by
     intro a
     have hmem : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
       (mixedGridIndex G.labels a).2.property
@@ -844,7 +860,7 @@ theorem exists_twoScale_cross_response_stage
   have hAlabels : ∀ a : Fin A.output.weight.count,
       2 ≤ (A.output.label a).support.card ∧
       (∃ k, A.output.label a (Sum.inl k) ≠ 0) ∧
-      (∃ j, A.output.label a (Sum.inr j) ≠ 0) := by
+      (∃ j', A.output.label a (Sum.inr j') ≠ 0) := by
     intro a
     change 2 ≤ (mixedGridLabel A.spectrum.labels a).support.card ∧ _
     have hmem : mixedGridLabel A.spectrum.labels a ∈
