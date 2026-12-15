@@ -169,6 +169,75 @@ theorem fourth_masked_rate (f a : X → ℝ) (F : ℝ)
   · exact eq x
   · simp
 
+/-- Read the grid discrepancy on the very atoms used by the physical
+fourth receiver. The normalized rule has its original mass restored once.
+Clipping affects neither the weighted summand nor any observer derivative. -/
+theorem fourth_same_rule_grid_charge {Θ V : Type*} [MeasurableSpace Θ]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {sheets count slots : ℕ} {prob : Measure Θ} (law : Measure Θ) (massPos : 0 < law.real univ)
+    (moment : Θ → V) (window : Set X) (cw : IsCompact window) (step d : Pos)
+    (idx : Fin count ≃ Fin sheets × ↥(physicalLatticeSites window cw step))
+    (Q : ∀ _q : Fin sheets, ∀ _u : ↥(physicalLatticeSites window cw step),
+      PositiveMomentRule prob moment slots)
+    (a : X → ℝ) (F : ℝ) (tab : Fin sheets → ℕ → X → ℝ) (q : ℕ)
+    (live : ∀ t z, z ∈ tsupport a → tab t (q+1) z ∈ Icc 0 F)
+    (flight : Fin sheets → X → Θ → X → ℝ)
+    (continuum : X → ℝ) (x : X) (m : ℕ) (δ gain reserve : ℝ) :
+    let terminal := fun s => tab s (q+1)
+    let z := fun t : Fin count => physicalLatticeSite (step:ℝ) (idx t).2.val
+    let rule := fun t : Fin count => Q (idx t).1 (idx t).2
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let atoms := fun t => meteredAtoms law massPos (Equiv.refl Θ) (rule t)
+    let raw := fun t θ y => if a (z t) = 0 then 0 else flight (idx t).1 (z t) θ y
+    let recorded := fun y => ∑ t, ∑ k,
+      ((atoms t).weight k * (jac * (a (z t)^2 *
+        fourthPointRate F (terminal (idx t).1 (z t))))) *
+          raw t ((atoms t).point k) y
+    let exactGrid := fun y => ∑ t, ∑ k,
+      (law.real univ * (rule t).weight k) *
+        (jac * (a (z t)^2 * terminal (idx t).1 (z t))) *
+          flight (idx t).1 (z t) ((rule t).node k) y
+    (∀ j ≤ m, ∃ fee : ℝ, δ^j *
+      ‖iteratedFDeriv ℝ j (fun y => exactGrid y - continuum y) x‖ ≤ fee ∧
+        |gain| * fee ≤ reserve) →
+    recorded = exactGrid ∧
+    ∀ j ≤ m, ∃ fee : ℝ, δ^j *
+      ‖iteratedFDeriv ℝ j (fun y => recorded y - continuum y) x‖ ≤ fee ∧
+        |gain| * fee ≤ reserve := by
+  classical
+  intro terminal z rule jac atoms raw recorded exactGrid grid
+  have same : recorded = exactGrid := by
+    funext y
+    dsimp only [recorded,exactGrid]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    refine Finset.sum_congr rfl fun (k : Fin slots) _ => ?_
+    change (law.real univ * (rule t).weight k) *
+      (jac * (a (z t)^2 * fourthPointRate F (terminal (idx t).1 (z t)))) *
+      (if a (z t) = 0 then 0 else flight (idx t).1 (z t) ((rule t).node k) y) =
+      (law.real univ * (rule t).weight k) *
+      (jac * (a (z t)^2 * terminal (idx t).1 (z t))) *
+      flight (idx t).1 (z t) ((rule t).node k) y
+    by_cases zero : a (z t) = 0
+    · simp [zero]
+    · rw [if_neg zero]
+      exact congrArg (fun b => (law.real univ * (rule t).weight k) *
+        (jac * b) * flight (idx t).1 (z t) ((rule t).node k) y)
+        (congrFun (fourth_masked_rate (terminal (idx t).1) a F (live (idx t).1)).1 (z t))
+  refine ⟨same,?_⟩
+  intro j hj
+  obtain ⟨fee,price,paid⟩ := grid j hj
+  refine ⟨fee,?_,paid⟩
+  cases j with
+  | zero =>
+    simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero] at price ⊢
+    rw [same]
+    exact price
+  | succ j =>
+    rw [same]
+    exact price
+
+#print axioms fourth_same_rule_grid_charge
+
 theorem fourth_point_charge {T : Type*} [MeasurableSpace T] {μ : Measure T}
     (atoms : OriginalAngularAtoms μ)
     {bound F jac : ℝ} (jp : 0 ≤ jac) (fp : 0 ≤ F) (mass : μ.real univ ≤ bound)
