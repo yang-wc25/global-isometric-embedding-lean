@@ -59,7 +59,10 @@ private theorem matrix_open {Z : Type*} [TopologicalSpace Z]
     subst z
     apply positive.re_dotProduct_pos
     intro zero
-    simpa [zero,S,Metric.mem_sphere] using hy
+    change y = 0 at zero
+    have yn : ‖y‖ = 1 := by simpa only [S,Metric.mem_sphere,dist_zero_right] using hy
+    rw [zero,norm_zero] at yn
+    exact zero_ne_one yn
   obtain ⟨O,W,oo,_,here,covers,good⟩ :=
     generalized_tube_lemma isCompact_singleton (isCompact_sphere _ _) op sub
   refine Filter.mem_of_superset (oo.mem_nhds (here (Set.mem_singleton q))) ?_
@@ -116,7 +119,10 @@ theorem compact_interior (K : Set Point) (ck : IsCompact K) (sub : K ⊆ zone n 
     ∃ E : Set Point, IsCompact E ∧ K ⊆ interior E ∧ E ⊆ liveZone n κ s := by
   apply exists_compact_between ck open_rows.1
   intro q hq
-  exact ⟨sub hq,by rw [paired_eq q (marks q hq).1]; exact (marks q hq).2⟩
+  refine ⟨sub hq,?_⟩
+  change (phaseImaginaryWeight (paired q)).PosDef
+  rw [paired_eq q (marks q hq).1]
+  exact (marks q hq).2
 
 /-- A single open charged patch for every offset and every segment,
 including endpoints. The constants are chosen before its width. -/
@@ -137,7 +143,9 @@ theorem open_charge {Z U:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
       apply Filter.eventually_all.mpr
       intro i
       have ca : ContinuousAt (fun t => (w:ℝ)^i.val * ‖iteratedFDeriv ℝ i.val ψ t‖) v :=
-        continuousAt_const.mul ((sa.differentiableAt_iteratedFDeriv (m:=i.val) (by simp)).continuousAt.norm)
+        continuousAt_const.mul ((sa.differentiableAt_iteratedFDeriv (m:=i.val)
+          (lt_of_lt_of_le (show (i.val : ℕ∞ω) < ↑(i.val+1) by
+            exact_mod_cast Nat.lt_succ_self i.val) (by simp))).continuousAt.norm)
       exact ca.eventually (gt_mem_nhds (hv.2.2 i))
     filter_upwards [op.mem_nhds hv.1,
       sa.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds hv.2.1),fit]
