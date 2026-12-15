@@ -115,6 +115,7 @@ theorem registered_chirp_derivative (R : ℝ) (hR : 0 ≤ R) (N : ℕ) :
   have res := (iteratedFDeriv ℝ j f (L 0)).norm_compContinuousLinearMap_le
     (fun _ : Fin j ↦ L)
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin,map_zero] at res
+  rw [map_zero]
   exact res.trans (mul_le_mul localBound (pow_le_pow_left₀ (norm_nonneg _) hL _)
     (by positivity) hC)
 
