@@ -21,7 +21,18 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "Pos" => {d : ℝ // 0 < d}
 variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
 
-open Correction.IntegerCarriers Convergence.FreshRegister
+open Correction.IntegerCarriers Convergence.FreshRegister PrimaryGaussianTransport
+
+private theorem joint_mass_sum_bound {J V : Type*} [Fintype J] [NormedAddCommGroup V]
+    [NormedSpace ℝ V] (mass : J → ℝ) (gram : J → V) {A B : ℝ} (hB : 0 ≤ B)
+    (nn : ∀ i, 0 ≤ mass i) (spent : ∑ i, mass i ≤ A) (price : ∀ i, ‖gram i‖ ≤ B) :
+    ‖∑ i, mass i • gram i‖ ≤ A*B := by
+  refine (norm_sum_le Finset.univ (fun i => mass i • gram i)).trans ?_
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right spent hB)
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum (fun i _ => ?_)
+  rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (nn i)]
+  exact mul_le_mul_of_nonneg_left (price i) (nn i)
 
 /-- The same angular budget used by the quadratic observable pays the
 linear first variation. Its cost is a square root, including for repeated
@@ -167,12 +178,7 @@ theorem freshRadial_joint_charge {Θ J : Type*} [Fintype J]
       rw [abs_of_nonneg (mul_nonneg (hw i) (mul_nonneg hj (hi _)))]
       dsimp only [mass]; ring
     rw [all y s]
-    refine (norm_sum_le _ _).trans ?_
-    refine le_trans ?_ (mul_le_mul_of_nonneg_right spent hB)
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun i _ => ?_)
-    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (nn i)]
-    exact mul_le_mul_of_nonneg_left (price i) (nn i)
+    exact joint_mass_sum_bound mass (fun i => gram i y s) hB nn spent price
 
 #print axioms freshRadial_root_mass
 #print axioms freshRadial_joint_charge
