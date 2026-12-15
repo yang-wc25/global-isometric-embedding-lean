@@ -146,7 +146,7 @@ theorem measured_packet_readback {P A : Type*} (station : P → A)
       f (mark i ((Q i).node j))) = _
     exact Finset.sum_congr rfl (fun j _ ↦ by rw [mass,mul_assoc])
   · intro j
-    simpa only [data,Function.comp_apply,Equiv.symm_apply_apply,Fin.cast_refl] using good i j
+    simpa only [data,Function.comp_apply,Equiv.symm_apply_apply,Fin.cast_refl,id_eq] using good i j
 
 #print axioms measured_packet_readback
 
@@ -200,8 +200,11 @@ theorem measured_bank_pin {A : Type*} (slots : A → ℕ)
       (linked a).2.symm.trans ((congrArg (fun x => x.2.val) eq).trans (linked b).2)
     apply @pin (.inr i) hi (.inr j) hj
     simp only [code,codedWordKey,dif_pos li,dif_pos lj,Sum.inr.injEq,Option.some.injEq]
-    exact Prod.ext (congrArg Prod.fst common) (Prod.ext (congrArg (fun x => x.2.1) common)
-      (Prod.ext angular (congrArg (fun x => x.2.2) common)))
+    have room := congrArg Prod.fst common
+    have other := congrArg Prod.snd common
+    have sheet := congrArg Prod.fst other
+    have residue := congrArg Prod.snd other
+    exact Prod.ext room (Prod.ext sheet (Prod.ext angular residue))
 #print axioms measured_bank_pin
 
 end PeriodicBank
@@ -230,14 +233,14 @@ private theorem original_clock_image {J : Type*} [DecidableEq J] (addr : (ℕ �
     rw [Finsupp.mapDomain_apply' (m.support : Set (ℕ ⊕ ℕ)) m (Subset.refl _) pin ha]
   · intro a ha b hb
     rw [domain] at ha hb
-    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp ha
-    obtain ⟨b,hb,rfl⟩ := Finset.mem_image.mp hb
-    exact together a ha b hb
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hb
+    exact together u hu v hv
   · intro a ha
     rw [domain] at ha
-    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp ha
-    rw [same a ha]
-    exact span a ha
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp ha
+    rw [same u hu]
+    exact span u hu
 
 /-- The old and fresh counts are added on the same halo, not multiplied.
 The fresh count uses distinct periodic packets only. -/
