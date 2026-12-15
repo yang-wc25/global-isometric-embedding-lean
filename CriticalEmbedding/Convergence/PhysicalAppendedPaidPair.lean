@@ -174,7 +174,7 @@ theorem mixed_actual_pair [FiniteDimensional ℝ A] {b c : ℕ}
   have cost := mixed_registered_power drawing (T.probeArity first) (U.probeArity second) l r
     j β rows' card raw₁ raw₂ meas₁ meas₂ (secondChart.trans transport) (stage:=stage)
     K hk c₁ c₂ ap small rp kp gp c₃ c₄ (ε:=ε) cp.le op paidK
-  simp only [Fintype.card_fin] at cost
+  rw [Fintype.card_fin n] at cost
   have exactFee := (cost tested (angularBound y hy scale sp two₀ transport)
     (lower scale sp one₀)).2.2 shift
   simpa only [v₁,v₂,probeNode,Function.comp_def,raw₁,raw₂,map_smul,
