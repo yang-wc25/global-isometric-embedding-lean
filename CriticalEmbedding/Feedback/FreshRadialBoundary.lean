@@ -277,13 +277,16 @@ theorem freshRadialCenter_chart {stage : ℕ} (P : PhysicalFeedbackParameters n 
     exact ForcingJet.scale op inside (1/2:ℝ) pair
   have read (x : ℝ) (y : X) : (place x).chartMean ob θ y =
       (weight * (jac * (x^2 * intensity))) • G.chartMean ob θ y :=
-    G.chartMean_reweight (fun _ => weight * (jac * (x^2 * intensity)))
-      (fun _ => mul_nonneg hw (mul_nonneg hj (mul_nonneg (sq_nonneg _) hn))) ob θ y
+    (G.select (fun _ : Set.Icc (0:ℝ) 1 => θ)).chartMean_reweight
+      (fun _ => weight * (jac * (x^2 * intensity)))
+      (fun _ => mul_nonneg hw (mul_nonneg hj (mul_nonneg (sq_nonneg _) hn))) ob
+      ⟨0,le_rfl,zero_le_one⟩ y
   apply ForcingJet.congr op inside
     (freshRadialCenter_fourth_response P ap small thin mask c A op inside raw
       weight jac intensity jets)
   intro y _
-  rw [read,read] <;> rfl
+  change gain * ((place (mask c)).chartMean ob θ y u v - (place α).chartMean ob θ y u v) = _
+  rw [read (mask c) y,read α y] <;> rfl
 
 end InstalledColumn
 
