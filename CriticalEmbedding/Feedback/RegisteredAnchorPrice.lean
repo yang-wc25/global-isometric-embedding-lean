@@ -56,6 +56,15 @@ private theorem registered_initial_norm {Y : Type*} [NormedAddCommGroup Y]
     {x : Model} (hx : x ∈ V) : ‖f₀ x‖ ≤ fee := by
   simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using jets.2 0 (Nat.zero_le _) x hx
 
+private theorem registered_chart_pair
+    {P Y Z : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (L : (ℝ × P) ≃L[ℝ] Y) {U : Set Z} (f : Z → P) (smooth : ContDiffOn ℝ ∞ f U) :
+    ContDiffOn ℝ ∞ (fun p => L (1,f p)) U := by
+  have outer : ContDiff ℝ ∞ (fun x : ℝ × P => L x) := L.contDiff
+  have pair : ContDiffOn ℝ ∞ (fun p => ((1:ℝ),f p)) U := contDiffOn_const.prodMk smooth
+  exact outer.comp_contDiffOn pair
+
 /-- The selector has no field input. Only the radius of the actual
 observation center and the joint jet inequalities survive. -/
 theorem ReferenceOutputRoom.SamplingTemplate.registered_anchor_price
@@ -146,13 +155,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_anchor_price
     rw [stress,met]
     exact (bought.2.2.2.2.2.2.2.2.2.2.2.1 (addr p) hp.2).1
   have hy : y.val ∈ N.domain := inside (mem_closedBall_self t.2.le)
-  have angle : ContDiffOn ℝ ∞ (fun p => src.chart (1,cell.angle (addr p))) guard := by
-    intro p hp
-    have regular : ContDiffAt ℝ ∞ (fun q => src.chart (1,cell.angle (addr q))) p :=
-      src.chart.contDiff.contDiffAt.comp p
-        (contDiffAt_const.prodMk ((smooth.2.2.2.contDiffAt (opened.mem_nhds hp.2)).comp p
-          (track.contDiffAt (og.mem_nhds hp))))
-    exact regular.contDiffWithinAt
+  have angle : ContDiffOn ℝ ∞ (fun p => src.chart (1,cell.angle (addr p))) guard :=
+    registered_chart_pair src.chart (cell.angle ∘ addr) (smooth.2.2.2.comp track maps)
   let G : NativeAngularField (Z:=NativeMarkSource 96 cell.d) N basis (fderiv ℝ N.row)
       face (y.val,shift y.val) :=
     ⟨guard,og,⟨hy,bought.1⟩,fun _ h' => h'.1,fun p => cell.right (addr p),
