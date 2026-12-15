@@ -62,6 +62,21 @@ private theorem registered_thick_store {Y : Type*} [NormedAddCommGroup Y] [Norme
     exact ⟨x,hx,(dist_triangle y z x).trans ((add_le_add close.le xz).trans_eq (add_halves d))⟩
   · exact ⟨∅,isCompact_empty,fun _ h => False.elim h,fun x hx => False.elim (hv ⟨x,hx⟩)⟩
 
+private theorem registered_compact_tube_floor {Y Z : Type*} [MetricSpace Y] [TopologicalSpace Z]
+    {I V : Set Y} {L : Set Z} {cap : ℝ} (f : Y × ℝ × Z → ℝ)
+    (U : Set (Y × ℝ × Z)) (cu : IsCompact U)
+    (con : ContinuousOn f U) (pos : ∀ p∈U, 0 < f p)
+    (thick : ∀ v ∈ V, ∀ w, dist w v ≤ cap/2 → w ∈ I)
+    (member : ∀ w ∈ I, ∀ a ∈ Icc (0:ℝ) cap, ∀ θ ∈ L, (w,a,θ) ∈ U) :
+    ∃ lower > (0:ℝ), ∀ v ∈ V, ∀ w, dist w v ≤ cap/2 →
+      ∀ a ∈ Icc (0:ℝ) cap, ∀ θ ∈ L, lower ≤ f (w,a,θ) := by
+  by_cases somePt : U.Nonempty
+  · obtain ⟨p,hp,minimum⟩ := cu.exists_isMinOn somePt con
+    exact ⟨f p,pos p hp,fun v hv w hw a ha θ hθ =>
+      minimum (member w (thick v hv w hw) a ha θ hθ)⟩
+  · exact ⟨1,one_pos,fun v hv w hw a ha θ hθ =>
+      False.elim (somePt ⟨(w,a,θ),member w (thick v hv w hw) a ha θ hθ⟩)⟩
+
 /-- Every authorized point in a half-tube is controlled using the same
 guard and imaginary Hessian as its original candidate. -/
 theorem registered_cell_floor
@@ -96,12 +111,8 @@ theorem registered_cell_floor
     exact nativeGaussianMass_pos _ (markHessianForm_definite (cell.hessian point)
       (EuclideanSpace.equiv (Fin n) ℝ) sample.2.2.1 sample.2.2.2.2.1)
   have cu : IsCompact U := ci.prod (isCompact_Icc.prod cl)
-  by_cases somePt : U.Nonempty
-  · obtain ⟨p,hp,minimum⟩ := cu.exists_isMinOn somePt con
-    exact ⟨f p,pos p hp,fun v hv w hw a ha θ hθ =>
-      minimum (show (w,a,θ) ∈ U from ⟨right v hv w hw,ha,hθ⟩)⟩
-  · exact ⟨1,one_pos,fun v hv w hw a ha θ hθ =>
-      False.elim (somePt ⟨(w,a,θ),right v hv w hw,ha,hθ⟩)⟩
+  exact registered_compact_tube_floor (L:=L₀) f U cu con pos right
+    (fun _ hw _ ha _ hθ => ⟨hw,ha,hθ⟩)
 
 #print axioms registered_cell_floor
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
