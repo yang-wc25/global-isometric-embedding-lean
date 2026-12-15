@@ -42,9 +42,9 @@ theorem broad_box_loss (n : ℕ) (d : Pos₀) {a β : ℝ}
       (7:ℝ)^n * a^(-((2:ℝ)*n*β)) := by
   have dp := d.property
   have rad : (d:ℝ)*(2/a^β)/((d:ℝ)*a^β) = 2*a^(-2*β) := by
-    rw [neg_mul,Real.rpow_neg ap.le,two_mul,Real.rpow_add ap]
+    rw [neg_mul,Real.rpow_neg ap.le,two_mul β,Real.rpow_add ap]
     have hp := Real.rpow_pos_of_pos ap β
-    field_simp
+    field_simp <;> ring
   have one : 1 ≤ a^(-2*β) := by
     simpa only [Real.rpow_zero] using
       Real.rpow_le_rpow_of_exponent_ge ap small (show (-2:ℝ)*β ≤ 0 by linarith)
@@ -144,8 +144,9 @@ theorem broad_retained_count (site : Site₀) (layer : PhysicalBand n M)
       _ ≤ ‖site.chart (owner (room p)) x - z p‖ := PiLp.norm_apply_le _ _
       _ ≤ halo := (geom p).2.2 x (Finset.mem_filter.mp mem).2
       _ = (step:ℝ)*(halo/(step:ℝ)) := by field_simp [step.property.ne']
-  · rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (broad_box_loss n d hp small bn) (Nat.cast_nonneg _)
+  · rw [mul_assoc, mul_assoc _ ((7:ℝ)^n)]
+    exact mul_le_mul_of_nonneg_left (broad_box_loss n d hp small bn)
+      (Nat.cast_nonneg (Fintype.card idx * freshObserverCount n * overlap * (count * cap)))
 
 private theorem broad_scaled_support (r : ℝ)
     (f : M → CriticalEmbedding.E (criticalDim n)) :
