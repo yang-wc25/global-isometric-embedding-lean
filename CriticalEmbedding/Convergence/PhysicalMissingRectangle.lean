@@ -293,6 +293,11 @@ private theorem contracted_half {S W : Type*} [NormedAddCommGroup S] [NormedSpac
       op sub (ContinuousLinearMap.compL ℝ W S ℝ)
       (ContinuousLinearMap.norm_compL_le ℝ W S ℝ) jT jP)
 
+private theorem homogeneous_jet_norm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (g : X → V) (l : ℕ) (z : X) (t : ℝ) (ht : 0 < t) :
+    ‖t • iteratedFDeriv ℝ l g z‖ = t * ‖iteratedFDeriv ℝ l g z‖ := by
+  rw [norm_smul,Real.norm_eq_abs,abs_of_pos ht]
+
 /-- Weighted price on the entire frozen kernel (without a missing-row
 assumption), suitable for each real output of quartic_full_kernel_source.
 The ambient projection is never charged at order zero. -/
@@ -344,7 +349,8 @@ theorem kernel_rectangle {S : Type*}
         nlinarith only [low,norm_nonneg y]
     have both := contracted_half (W:=↥R) (S:=S) op sub fr sections
     have aff := affine_material_source_jet op (f:=H) l (both.smooth.of_le (by simp)) c (d:ℝ) y (inside inK)
-    rw [eq,aff,norm_smul,Real.norm_eq_abs,abs_of_pos (pow_pos hd _)]
+    rw [eq,aff]
+    erw [homogeneous_jet_norm (V:=↥R →L[ℝ] ℝ) H l (c + (d:ℝ) • y) _ (pow_pos hd l)]
     have point := both.budget.2.2 l hl x (mem_singleton x)
     apply (mul_le_mul_of_nonneg_left point (pow_nonneg (norm_nonneg y) i)).trans
     have s₁ : 1 ≤ 1+‖y‖ := le_add_of_nonneg_right (norm_nonneg _)
