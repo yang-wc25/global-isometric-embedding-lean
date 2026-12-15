@@ -10,7 +10,7 @@ open CriticalEmbedding.NewBatch08 CriticalEmbedding.Phase1 Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients.Continuation
-open NativeStress GlobalEmbedding.Paper.SymmetricSquareNorms
+open GlobalEmbedding.Paper.SymmetricSquareNorms
 open ReachedTaylor Endpoint Endpoint.PrimaryGaussianTransport Smoothing Installation
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance 2450] triplePriceNorm
@@ -83,6 +83,7 @@ theorem full_signed_transport_scale (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
   have hH:0≤H:=by unfold H;positivity
   obtain ⟨U,hU,primary⟩:=signed_primary_price j N V A H C hv ha hH hc
   let L:=complementTotalCost j N A V C cG G₀
+  have tensorNN:0≤‖chargeTensor j‖:=norm_nonneg (chargeTensor j)
   have hL:0≤L:=by dsimp only [L,complementTotalCost,driftFee,complementCutCost]; positivity
   let rate:=U*a₀ + (1+t)*L*b₀
   refine ⟨rate,by unfold rate;positivity,?_⟩
