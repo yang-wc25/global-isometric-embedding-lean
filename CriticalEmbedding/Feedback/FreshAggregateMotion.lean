@@ -124,7 +124,8 @@ theorem fresh_aggregate_motion_at_overlap
         (K j / (d:ℝ)^(j.val+1))) :
     let V := fun j => finiteNormalMean Finset.univ (P j)
     let normal := finiteNormalMean Finset.univ (fun j : Fin (p+1) =>
-      (⟨(d:ℝ)^j.val • (V j).field, (V j).smooth.const_smul ((d:ℝ)^j.val)⟩ : QuarticMeanField n M))
+      (⟨(d:ℝ)^j.val • (V j).field, (show ContDiff ℝ ∞ (fun u : CriticalEmbedding.E (criticalDim n) => (d:ℝ)^j.val • u) from
+      contDiff_id.const_smul _).contMDiff.comp (V j).smooth⟩ : QuarticMeanField n M))
     let value := (cap:ℝ) * ∑ j, A j
     let speed := ((cap:ℝ)*(normalMeanChartPrice site (N+2):ℝ) / (d:ℝ)) * ∑ j, K j
     ∀ o z, z ∈ site.obs o →
@@ -134,7 +135,8 @@ theorem fresh_aggregate_motion_at_overlap
   intro V normal value speed o z hz
   let e := site.chart o
   let W := fun j : Fin (p+1) => (⟨(d:ℝ)^j.val • (V j).field,
-    (V j).smooth.const_smul ((d:ℝ)^j.val)⟩ : QuarticMeanField n M)
+    (show ContDiff ℝ ∞ (fun u : CriticalEmbedding.E (criticalDim n) => (d:ℝ)^j.val • u) from
+      contDiff_id.const_smul _).contMDiff.comp (V j).smooth⟩ : QuarticMeanField n M)
   have price (j : Fin (p+1)) := fresh_placed_grade_motion site owner chart region
     window placed cap overlap (N+2) d one (P j) (supp j) (A j / (d:ℝ)^j.val)
     (K j / (d:ℝ)^(j.val+1)) (div_nonneg (nnA j) (pow_nonneg d.property.le _))
