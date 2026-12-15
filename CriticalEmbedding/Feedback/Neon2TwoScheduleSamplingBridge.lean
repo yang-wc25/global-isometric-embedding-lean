@@ -652,7 +652,7 @@ private theorem raw_stratum_rectangle_bound' {I : Type*} [Fintype I]
   have price : (reserve : ℝ≥0∞) ^ Fintype.card I * (Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted : (reserve : ℝ≥0∞) ^ Fintype.card I ≤ ∏ i, μ i (U i) := by
       simpa only [Finset.prod_const, Finset.card_univ] using
-        (Finset.prod_le_prod (s := Finset.univ) (fun _ _ => zero_le) (fun i _ => floor i))
+        (Finset.prod_le_prod (s := Finset.univ) fun i _ => floor i)
     calc
       _ ≤ (∏ i, μ i (U i)) * (Measure.pi law) (read ⁻¹' A) := mul_le_mul' counted le_rfl
       _ = ((∏ i, μ i (U i)) • (Measure.pi law).map read) A := by
@@ -1004,13 +1004,14 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     have localLeaf (e : ↥(hits a)) (k : Fin 4) : e.val.2 k ∈ zone a := by
       have he := Finset.mem_filter.mp e.property
       obtain ⟨j, _, eqn⟩ := Finset.mem_image.mp he.2
-      exact eqn ▸ hWithin e.val he.1 j k
+      rw [← eqn]
+      exact hWithin e.val he.1 j k
     let encode (e : ↥(hits a)) : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) :=
       (e.val.1, fun k => ⟨e.val.2 k, localLeaf e k⟩)
     have inj : Injective encode := by
       intro e f eqn
       apply Subtype.ext
-      refine Prod.ext (congrArg Prod.fst eqn) ?_
+      refine Prod.ext (congrArg (fun v : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) => v.1) eqn) ?_
       funext k
       exact congrArg (fun v : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) => (v.2 k).val) eqn
     have hcard := Fintype.card_le_of_injective encode inj
@@ -1127,14 +1128,15 @@ theorem twoScale_visible_carrier_all_four_stages_of_joint_lll
     let U := PhysicalBand.total familyL sL
     let P₀ := relabelToRight (PhysicalBand.total familyR sR)
     ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
-      (pencil : Key → Cov → Matrix (Fin n) (Fin n) ℝ)
-      (hPencilCont : ∀ a, Continuous (fun ξ => (pencil a ξ).det))
-      (Θ : Key → Type*) [∀ a, MeasurableSpace (Θ a)]
+      (pencil : Key → Cov → Matrix (Fin n) (Fin n) ℝ),
+    (∀ a, Continuous (fun ξ => (pencil a ξ).det)) →
+    ∀ (Θ : Key → Type*) [∀ a, MeasurableSpace (Θ a)]
       (μ : ∀ a, Measure (Θ a)) [∀ a, IsFiniteMeasure (μ a)]
-      (stratum : ∀ a, Set (Θ a)) (hStratumMeas : ∀ a, MeasurableSet (stratum a))
-      (reserve : ℝ≥0) (hResPos : 0 < reserve)
-      (hFloor : ∀ a, (reserve : ℝ≥0∞) ≤ μ a (stratum a))
-      (ordBad : ∀ a, Set (Θ a))
+      (stratum : ∀ a, Set (Θ a)),
+    (∀ a, MeasurableSet (stratum a)) →
+    ∀ (reserve : ℝ≥0), 0 < reserve →
+    (∀ a, (reserve : ℝ≥0∞) ≤ μ a (stratum a)) →
+    ∀ (ordBad : ∀ a, Set (Θ a))
       (drawField : ∀ a : Key, Θ a → X → Cov),
     let zone := historyVisibleZone base.chart owner point active halo
     let chart := fun a => base.chart (owner a)
