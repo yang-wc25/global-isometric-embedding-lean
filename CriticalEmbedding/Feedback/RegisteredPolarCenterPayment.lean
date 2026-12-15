@@ -158,7 +158,8 @@ theorem registered_polar_center_payment {n k : ℕ}
       ((mul_le_mul_of_nonneg_right H.starProjection_norm_le (norm_nonneg _)).trans
         (by rw [one_mul]; exact unit))
   · exact registered_near_norm value cap₀
-  · exact registered_near_norm derivative cap₁
+  · exact @registered_near_norm (E n →L[ℝ] S →L[ℝ] E k)
+      ContinuousLinearMap.toNormedAddCommGroup (fderiv ℝ N.row y) fast (δ/2) A derivative cap₁
 
 #print axioms registered_full_rank_price
 #print axioms registered_polar_center_payment
