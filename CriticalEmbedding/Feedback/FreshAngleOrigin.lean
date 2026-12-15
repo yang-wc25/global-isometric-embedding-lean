@@ -79,7 +79,8 @@ private theorem rebase_last_row {τ : Type*} [Fintype τ]
     intro i
     simp [seed,rankOne,MvPolynomial.totalDegree_C]
   have deg := receiverPolynomial_degree T₀ H (tangentialReceiver μ G) z a d seed small 0
-  rw [rebasePolynomial_eval (d+1) _ _ deg]
+  rw [rebasePolynomial_eval (d+1) (normalizedPhysicalMatrix H)
+    (nativeReceiverPolynomial ambient j μ G frame strength H ξ z a seed 0) deg y]
   let arg := fun i => ∑ l,(normalizedPhysicalMatrix H i l:ℂ)*(y l:ℂ)
   change MvPolynomial.eval arg
     (MvPolynomial.C Complex.I * ∑ i,MvPolynomial.C (T₀.carrier z a i)*seed i) = _
@@ -213,7 +214,7 @@ private theorem damping_is_native (H:Matrix (Fin n) (Fin n) ℂ) (y:X) :
     (primaryHessian H y y).im = markHessianForm H std Complex.imCLM y y := by
   rw [markHessianForm_apply,primaryHessian_apply]
   change _ = (materialPhaseBilinear H (std y) (std y)).im
-  simp [materialPhaseBilinear,smul_eq_mul,mul_assoc,mul_comm,mul_left_comm]
+  simp [materialPhaseBilinear,smul_eq_mul,Finset.mul_sum,mul_assoc,mul_comm,mul_left_comm]
 
 /-- Integrate over the same Y-offset and angular law as the positive
 width calculation. The zero term is the unmodified chart column of
@@ -256,6 +257,7 @@ theorem fresh_origin_integral {P : Type*} [NormedAddCommGroup P] [NormedSpace �
     dsimp only at zero
     rw [same θ,damping_is_native] at zero
     exact congrArg (price * ·) zero
+  change (∫ y : X,source (y,θ)) = _
   rw [eq,integral_const_mul,integral_mul_const]
   change price*(nativeGaussianMass Q*C) = price * N.primaryIntegrand z
     (N.complexColumnMark z v (T.rightMark (q θ) 0) (T.rightMark (q θ) 1) (nativeGaussianMass Q))
