@@ -49,7 +49,7 @@ set_option linter.unusedSectionVars false
 
 open Set Function Filter Metric Module Manifold IsManifold Bundle
   GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpace
+open scoped BigOperators ContDiff Topology NNReal RealInnerProductSpace
 
 namespace CriticalEmbedding.Feedback.Neon2TwoScaleCarrier
 
@@ -486,6 +486,12 @@ theorem twoScale_common_primary_point_stage01 [T2Space M] [CompactSpace M]
     exact bound.trans (by exact_mod_cast (show i.val + 2 ≤ 4 by omega))
   exact ⟨z, hz, mass, fun j hj => Or.inl (touch j hj)⟩
 
+private theorem mem_selectedReturnWordSet_cast {α : Type*} [DecidableEq α]
+    {l : α →₀ ℤ} {pal : Finset α} {k₁ k₂ : ℕ} (hk : k₁ = k₂)
+    {K : Set X} {f : X → X → X → (α →₀ ℝ) × (α →₀ ℝ)}
+    (h : l ∈ selectedReturnWordSet pal k₁ K f) :
+    l ∈ selectedReturnWordSet pal k₂ K f := hk ▸ h
+
 /-- Specialized Stage-0 wrapper (literal degree `2`, zero unfolding of `selectedReturnWordSet`). -/
 theorem twoScale_common_primary_point_stage0 [T2Space M] [CompactSpace M]
     (site : MixedPhysicalSite κ L n M) (U P₀ : MixedPhysicalWeight κ n M)
@@ -495,11 +501,10 @@ theorem twoScale_common_primary_point_stage0 [T2Space M] [CompactSpace M]
     ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
       ∀ j ∈ l.support,
         (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
-        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
-  have hdeg : (0 : Fin 3).val + 2 = 2 := by decide
-  rw [← hdeg] at selected
-  exact twoScale_common_primary_point_stage01 site U U U 0 coverU P₀ coverP
-    b alphabet K inside (fun bad => by omega) (fun bad => by omega) l selected
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) :=
+  twoScale_common_primary_point_stage01 site U U U 0 coverU P₀ coverP
+    b alphabet K inside (fun bad => by omega) (fun bad => by omega) l
+    (mem_selectedReturnWordSet_cast (show 2 = (0 : Fin 3).val + 2 by decide) selected)
 
 /-- Specialized Stage-1 wrapper (literal degree `3`, zero unfolding of `selectedReturnWordSet`). -/
 theorem twoScale_common_primary_point_stage1 [T2Space M] [CompactSpace M]
@@ -511,11 +516,10 @@ theorem twoScale_common_primary_point_stage1 [T2Space M] [CompactSpace M]
     ∃ z ∈ K, (∑ k ∈ l.support, |(l k : ℝ)|) ≤ 4 ∧
       ∀ j ∈ l.support,
         (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
-        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
-  have hdeg : (1 : Fin 3).val + 2 = 3 := by decide
-  rw [← hdeg] at selected
-  exact twoScale_common_primary_point_stage01 site U Y U 1 coverU P₀ coverP
-    b alphabet K inside (fun _ => hY) (fun bad => by omega) l selected
+        (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) :=
+  twoScale_common_primary_point_stage01 site U Y U 1 coverU P₀ coverP
+    b alphabet K inside (fun _ => hY) (fun bad => by omega) l
+    (mem_selectedReturnWordSet_cast (show 3 = (1 : Fin 3).val + 2 by decide) selected)
 
 /-- **Two-Register Common Primary Point for Cross-Stage `R`** (`(U, scaleMixedWeight P₀ c, U, 1)`):
 Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
@@ -530,7 +534,6 @@ theorem twoScale_common_primary_point_crossR [T2Space M] [CompactSpace M]
       ∀ j ∈ l.support,
         (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
         (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
-  classical
   obtain ⟨_, _, hmass, z, hz, u, v, active⟩ := selectedReturnWordSet_spec selected
   obtain ⟨O_U, opU, validU, memU, readU⟩ := exists_local_primary_palette site U coverU b z (inside hz)
   obtain ⟨O_P, opP, _, memP, readP⟩ := exists_local_primary_palette site P₀ coverP b z (inside hz)
@@ -576,7 +579,6 @@ theorem twoScale_common_primary_point_crossR [T2Space M] [CompactSpace M]
   · exact Or.inl (readU j (hPalU hjL))
   · exact Or.inr (readP j (hPalP hjR))
 
-set_option maxHeartbeats 600000 in
 /-- **Two-Register Common Primary Point for Stage `2` (`U₄`)**
 (`(U, appendMixedWeight Y (scaleMixedWeight P₀ c), appendMixedWeight Z R, 2)`):
 Every selected word has ONE point `z ∈ K` simultaneously meeting every active left primary body
@@ -595,7 +597,6 @@ theorem twoScale_common_primary_point_stage2 [T2Space M] [CompactSpace M]
       ∀ j ∈ l.support,
         (∃ a, coverU.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
         (∃ a, coverP.primary a = j ∧ (site.chart b).symm z ∈ (site.chart (coverP.source a)).symm '' coverP.body a) := by
-  classical
   let P := scaleMixedWeight P₀ c
   obtain ⟨_, _, hmass, z, hz, u, v, active⟩ := selectedReturnWordSet_spec selected
   obtain ⟨O_U, opU, validU, memU, readU⟩ := exists_local_primary_palette site U coverU b z (inside hz)
@@ -717,6 +718,7 @@ theorem twoScale_restrict_word
     Finsupp.equivFunOnFinite.symm (fun a => l (index a))
   have read (a : Fin U.weight.count ⊕ Fin P₀.weight.count) : m a = l (index a) := rfl
   have signed : m.embDomain index = l := by
+    classical
     ext p
     by_cases yes : ∃ a, index a = p
     · obtain ⟨a, rfl⟩ := yes
@@ -947,6 +949,7 @@ theorem twoScale_retained_visibility (par : PhysicalFeedbackParameters n stage)
   · rw [supp, Finset.sum_map]
     simpa only [same] using mass
   · intro a ha b hb
+    classical
     obtain ⟨i, hi, rfl⟩ := pre a ha
     obtain ⟨j, hj, rfl⟩ := pre b hb
     obtain ⟨src, seen, nearby⟩ := history_visible_pair site (zero_le_one.trans big) collar fits
@@ -1769,6 +1772,7 @@ end TwoScaleVisibleCarrier
 /-! ## Section 5: Two-Scale `roomPaletteBound` Bridge for Union Palettes `palU ∪ palP` -/
 
 section TwoScaleRoomPaletteBound
+open scoped Classical
 
 variable {n : ℕ} {M L κ Cut : Type*}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
