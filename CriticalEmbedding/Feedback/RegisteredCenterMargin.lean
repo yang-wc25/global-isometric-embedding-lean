@@ -29,7 +29,7 @@ theorem registered_signed_reader_transfer
     (frame.toContinuousLinearEquiv.toContinuousLinearMap.comp L.symm.toContinuousLinearMap)
   let w := (InnerProductSpace.toDual ℝ (E c)).symm read
   have pair (x : V) : inner ℝ (L x) w = inner ℝ (frame x) u := by
-    rw [real_inner_comm (L x) w,real_inner_comm (frame x) u]
+    rw [real_inner_comm w (L x),real_inner_comm u (frame x)]
     change (InnerProductSpace.toDual ℝ (E c)) w (L x) = _
     rw [show (InnerProductSpace.toDual ℝ (E c)) w = read from
       (InnerProductSpace.toDual ℝ (E c)).apply_symm_apply read]
@@ -50,6 +50,18 @@ theorem registered_signed_reader_transfer
   rw [← pair]
   exact (show γ/price = γ*(1/price) by ring).trans_le
     ((mul_le_mul_of_nonneg_left lower margin.le).trans hit)
+
+private theorem registered_chart_reader_bound
+    {A B C : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup C] [NormedSpace ℝ C]
+    (T : B →L[ℝ] C) (S : A →L[ℝ] B) {P : ℝ} (price : ‖T‖ ≤ P) :
+    0 < 1+P*‖S‖ ∧ ∀ x : A, ‖x‖=1 → ‖T (S x)‖ ≤ 1+P*‖S‖ := by
+  have nonneg : 0 ≤ P := (norm_nonneg T).trans price
+  refine ⟨by positivity,?_⟩
+  intro x hx
+  have cost : ‖S x‖ ≤ ‖S‖ := by simpa only [hx,mul_one] using S.le_opNorm x
+  exact (T.le_opNorm (S x)).trans ((mul_le_mul price cost (norm_nonneg (S x)) nonneg).trans
+    (le_add_of_nonneg_left zero_le_one))
 
 /-- Use the same owner, metric, column covectors and selected body. The
 template reader can be in any old coordinates; in particular, the
@@ -86,8 +98,7 @@ theorem registered_center_margin
     exact nativeMeanGraphRead_same N old reader y.val hy oldAt Z
   change ∀ u : E c, ‖u‖ = 1 → ∃ a, γ ≤ inner ℝ (read (H a)) u at test
   let K := 1+B*‖met.toContinuousLinearMap‖
-  have nonneg := (norm_nonneg _).trans price
-  have hp : 0 < K := by dsimp only [K]; positivity
+  obtain ⟨hp,cost⟩ := registered_chart_reader_bound read met.toContinuousLinearMap price
   have bound (x : (R.row y.val).ker) (unit : ‖x‖=1) : ‖L x‖ ≤ K := by
     have identity : R.projectMean y.val y.property (met x.val) = x := by
       apply Subtype.ext
@@ -96,10 +107,7 @@ theorem registered_center_margin
       rw [fixed,met.symm_apply_apply]
       exact metricKernelProjection_of_mem met _ _ x.property
     rw [← identity,← exactRead]
-    have cost : ‖met x.val‖ ≤ ‖met.toContinuousLinearMap‖ := by
-      simpa only [show ‖x.val‖=1 from unit,mul_one] using met.toContinuousLinearMap.le_opNorm x.val
-    exact (read.le_opNorm _).trans ((mul_le_mul price cost (norm_nonneg _) nonneg).trans
-      (le_add_of_nonneg_left zero_le_one))
+    exact cost x.val unit
   let v := fun a => R.projectMean y.val y.property (H a)
   have selected : ∀ u : E c, ‖u‖=1 → ∃ a, γ ≤ inner ℝ (L (v a)) u := by
     intro u hu
