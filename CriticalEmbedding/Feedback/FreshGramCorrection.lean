@@ -59,7 +59,7 @@ private theorem fresh_gram_inverse [μ.IsOpenPosMeasure]
   let G := freshGram μ m cm (fun _ => 1) continuous_const
   have inj : Function.Injective G := by
     apply LinearMap.ker_eq_bot.mp
-    apply Submodule.eq_bot_iff.mpr
+    apply LinearMap.ker_eq_bot'.mpr
     intro l hl
     change G l = 0 at hl
     let f := fun x => l (m x) • m x
@@ -171,7 +171,7 @@ theorem fresh_gram_correct [μ.IsOpenPosMeasure]
     linarith [norm_nonneg l]
   have inj : Function.Injective G := by
     apply LinearMap.ker_eq_bot.mp
-    apply Submodule.eq_bot_iff.mpr
+    apply LinearMap.ker_eq_bot'.mpr
     intro l hl
     change G l = 0 at hl
     have h := lower l
