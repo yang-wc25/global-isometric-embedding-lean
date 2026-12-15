@@ -131,38 +131,45 @@ theorem QuarticWeightSlot.appendModes {a b : X} {k : ℕ} {u v : ℝ}
       ring)
   refine ⟨⟨U,opened,hit,carrier,principal,transport,?_,?_,P.meanFee+Q.meanFee,
     fourthConcat P.transportFee Q.transportFee,mean.1,?_,mean.2,?_,?_⟩⟩
-  · apply fourthConcat_cases (a:=V.weight.count) (b:=W.weight.count)
-    · intro i y hy
+  · dsimp only [MixedPhysicalWeight.appendModes]
+    intro k₀
+    obtain ⟨slot₀,rfl⟩ := (Fintype.equivFin (Fin V.weight.count ⊕ Fin W.weight.count)).surjective k₀
+    rcases slot₀ with i|i
+    · intro y hy
       simpa only [carrier,fourthConcat,Equiv.symm_apply_apply,Sum.elim_inl] using P.nonzero i y hy.1
-    · intro i y hy
+    · intro y hy
       simpa only [carrier,fourthConcat,Equiv.symm_apply_apply,Sum.elim_inr] using Q.nonzero i y hy.2
   · intro y hy
-    apply fourthConcat_cases (a:=V.weight.count) (b:=W.weight.count)
-    · intro i
-      simpa only [carrier,principal,transport,fourthConcat,MixedPhysicalWeight.appendModes,
+    dsimp only [MixedPhysicalWeight.appendModes]
+    intro k₀
+    obtain ⟨slot₀,rfl⟩ := (Fintype.equivFin (Fin V.weight.count ⊕ Fin W.weight.count)).surjective k₀
+    rcases slot₀ with i|i
+    · simpa only [carrier,principal,transport,fourthConcat,MixedPhysicalWeight.appendModes,
         Equiv.symm_apply_apply,Sum.elim_inl] using P.demodulated y hy.1 i
-    · intro i
-      simpa only [carrier,principal,transport,fourthConcat,MixedPhysicalWeight.appendModes,
+    · simpa only [carrier,principal,transport,fourthConcat,MixedPhysicalWeight.appendModes,
         Equiv.symm_apply_apply,Sum.elim_inr] using Q.demodulated y hy.2 i
-  · apply fourthConcat_cases (a:=V.weight.count) (b:=W.weight.count)
-    · intro i
-      simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
+  · dsimp only [MixedPhysicalWeight.appendModes]
+    intro k₀
+    obtain ⟨slot₀,rfl⟩ := (Fintype.equivFin (Fin V.weight.count ⊕ Fin W.weight.count)).surjective k₀
+    rcases slot₀ with i|i
+    · simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
         Equiv.symm_apply_apply,Sum.elim_inl] using
         (P.transportRegular i).mono (show U ⊆ P.window from inter_subset_left)
-    · intro i
-      simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
+    · simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
         Equiv.symm_apply_apply,Sum.elim_inr] using
         (Q.transportRegular i).mono (show U ⊆ Q.window from inter_subset_right)
-  · apply fourthConcat_cases (a:=V.weight.count) (b:=W.weight.count)
-    · intro i
-      simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
+  · dsimp only [MixedPhysicalWeight.appendModes]
+    intro k₀
+    obtain ⟨slot₀,rfl⟩ := (Fintype.equivFin (Fin V.weight.count ⊕ Fin W.weight.count)).surjective k₀
+    rcases slot₀ with i|i
+    · simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
         Equiv.symm_apply_apply,Sum.elim_inl] using
         fourth_transport_bound P.isOpen P.mem opened hit (P.transportBound i)
-    · intro i
-      simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
+    · simpa only [carrier,transport,fourthConcat,MixedPhysicalWeight.appendModes,
         Equiv.symm_apply_apply,Sum.elim_inr] using
         fourth_transport_bound Q.isOpen Q.mem opened hit (Q.transportBound i)
-  · rw [fourthConcat_sum,add_add_add_comm,add_mul]
+  · dsimp only [MixedPhysicalWeight.appendModes]
+    rw [fourthConcat_sum P.transportFee Q.transportFee,add_add_add_comm,add_mul]
     exact add_le_add P.total Q.total
 
 /-- Add the two independent charges, keeping the first mean exactly.
@@ -175,14 +182,16 @@ theorem QuarticWeightPrices.appendModes {m : ℕ} {i : Fin 4} {t h k l k' l' : �
     Nonempty (QuarticWeightPrices i (H+G) (V.appendModes W).weight F e z m t σ h δ (k+k') (l+l')) := by
   refine ⟨⟨P.meanPrice,fourthConcat P.packetPrice Q.packetPrice,
     (fun j ↦ P.errorPrice j+Q.errorPrice j),P.mean,?_,?_,?_,?_⟩⟩
-  · apply fourthConcat_cases (a:=V.weight.count) (b:=W.weight.count)
-    · intro j
-      simpa only [fourthConcat,MixedPhysicalWeight.appendModes,Equiv.symm_apply_apply,
+  · dsimp only [MixedPhysicalWeight.appendModes]
+    intro k₀
+    obtain ⟨slot₀,rfl⟩ := (Fintype.equivFin (Fin V.weight.count ⊕ Fin W.weight.count)).surjective k₀
+    rcases slot₀ with j|j
+    · simpa only [fourthConcat,MixedPhysicalWeight.appendModes,Equiv.symm_apply_apply,
         Sum.elim_inl] using P.packet j
-    · intro j
-      simpa only [fourthConcat,MixedPhysicalWeight.appendModes,Equiv.symm_apply_apply,
+    · simpa only [fourthConcat,MixedPhysicalWeight.appendModes,Equiv.symm_apply_apply,
         Sum.elim_inr] using Q.packet j
-  · rw [fourthConcat_sum]
+  · dsimp only [MixedPhysicalWeight.appendModes]
+    rw [fourthConcat_sum P.packetPrice Q.packetPrice]
     exact fourth_motion_charge (pow_nonneg (abs_nonneg _) _) ((norm_nonneg _).trans Q.mean.1)
       P.degree Q.degree
   · intro j hj
