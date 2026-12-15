@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGaussianChartGeometry
 import CriticalEmbedding.Coefficients.NativeGaussianUniformRooms
+import CriticalEmbedding.Coefficients.NativeGaussianUniformReaders
 
 /-! A paid chart room retains its original readers, geometry, group and
 compact parameter core on the closure.  Each covered parameter has full
@@ -421,6 +422,32 @@ theorem finite_signed_chart_prices_all_orders
     (fun sg hs => FiniteGaussianChartRooms.closed_all_orders tensor center core₀ inChart
       width spray hf hflag hsite hinner hsol (menus sg hs) hr)
 
+/-- Select the two signed chart menus using the actual successful unit
+lifts. One reader value and one geometric price suffice for every order.
+The lower bound and the radius still come from the original lifts. -/
+theorem finite_signed_chart_prices_of_unit_success
+    (closedCore : ∀ i,IsCompact (core₀ i)) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
+    (success : ∀ y∈UnitAt radius B,y.val.1=p → ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+      OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+        ord radius B imm q sg y) :
+    ∃ (r₀ κ₀ reader geometry : ℝ) (price₀ : ℕ → ℝ),
+      0<r₀ ∧ 0<κ₀ ∧ 0<reader ∧ 0<geometry ∧ Monotone price₀ ∧ (∀ k,0<price₀ k) ∧
+      ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+        ClosedGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g tensor center core₀ inChart
+          ord radius B imm q p sg r₀ κ₀ price₀ reader geometry := by
+  obtain ⟨r₀,κ₀,_,fees,hr,hκ,_,_,positive,readers⟩ := finite_signed_gaussian_reader_jets
+    b «D» raw z m ρ sf θ d ds ε δ C code g href width radius B spray imm q p
+    hf hflag hsite hinner hsol success
+  have zero (sg : ℝ) (hs : sg=1 ∨ sg= -1) := ClosedGaussianReaderRooms.at_order (readers sg hs) 0
+  obtain ⟨geometry,hG,menus⟩ := finite_signed_chart_geometry tensor center core₀ inChart closedCore zero
+  obtain ⟨cost,mono,pos,closed⟩ := finite_signed_chart_prices_all_orders tensor center core₀ inChart
+    width spray hf hflag hsite hinner hsol hr.le menus
+  exact ⟨r₀,κ₀,fees 0,geometry,cost,hr,hκ,positive 0,hG,mono,pos,closed⟩
+
 end JointFiniteRooms
 end GaussianPatches
 
@@ -434,5 +461,6 @@ end GaussianPatches
 #print axioms FiniteGaussianChartRooms.closed_all_orders
 #print axioms ClosedGaussianChartRooms.at_order
 #print axioms finite_signed_chart_prices_all_orders
+#print axioms finite_signed_chart_prices_of_unit_success
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
