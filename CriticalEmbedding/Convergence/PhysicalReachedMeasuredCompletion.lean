@@ -58,6 +58,61 @@ private theorem measuredColumns_read
 def paidRowRectangle (K J : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) :=
   (Finset.Iic (K,J) ∪ Finset.Iic (K+1,J+1)).biUnion fun i ↦ ids i.1 i.2
 
+private theorem semantic_completion
+    {V:Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (T:StrongDual ℝ V →L[ℝ] StrongDual ℝ Model)
+    (M₀:StrongDual ℝ Model →ₗ[ℝ] StrongDual ℝ V)
+    (q:Fin 2→V) (sectioned:∀ u:StrongDual ℝ V, (∀i,u (q i)=0) → M₀ (T u)=u)
+    (r s:SchwartzMap Model (StrongDual ℝ V))
+    (G:SchwartzMap Model (V→L[ℝ]ℂ))
+    (readings:∀ i y, G y (q i)=(r y (q i):ℂ)+Complex.I*(s y (q i):ℂ)) :
+    let re : (V→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ V := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
+    let im : (V→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ V := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
+    let er := r - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := Model) re G
+    let ei := s - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := Model) im G
+    let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := Model) T ei
+    let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := Model) T er
+    ∀ y (v:V), G y v + Complex.I*2*((M₀ (a y) v:ℂ)+Complex.I*(M₀ (b y) v:ℂ)) =
+      (r y v : ℂ) + Complex.I * (s y v : ℂ) := by
+  intro re im er ei a b y v
+  have realPart : M₀ (T (er y)) = er y := by
+    apply sectioned
+    intro i
+    change r y (q i)-(G y (q i)).re=0
+    simp [readings]
+  have imagPart : M₀ (T (ei y)) = ei y := by
+    apply sectioned
+    intro i
+    change s y (q i)-(G y (q i)).im=0
+    simp [readings]
+  have left : M₀ (b y) v= (-(2:ℝ)⁻¹)*(r y v-(G y v).re) := by
+    change M₀ ((-(2:ℝ)⁻¹) • T (er y)) v=_
+    rw [map_smul,realPart]; rfl
+  have right : M₀ (a y) v= (2:ℝ)⁻¹*(s y v-(G y v).im) := by
+    change M₀ ((2:ℝ)⁻¹ • T (ei y)) v=_
+    rw [map_smul,imagPart]; rfl
+  rw [left,right]
+  apply Complex.ext <;> simp <;> ring
+
+private theorem measured_debit
+    {V:Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (K J:ℕ) (m:ℝ) (hm : ‖m‖ = ‖(2:ℝ)⁻¹‖)
+    (T:StrongDual ℝ V →L[ℝ] StrongDual ℝ Model)
+    (reader:(V→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ V)
+    (u:SchwartzMap Model (StrongDual ℝ V)) (G:SchwartzMap Model (V→L[ℝ]ℂ))
+    (L G₀:ℝ) (bound:‖T‖≤L) (image:rowRect (n:=n) K J (V→L[ℝ]ℂ) G≤G₀) :
+    schwartzPacketPrice K J (m • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := Model) T
+      (u-SchwartzMap.postcompCLM (𝕜 := ℝ) (E := Model) reader G)) ≤
+      (2:ℝ)^K * (‖(2:ℝ)⁻¹‖ * (L * ((2:ℝ)^K *
+        (rowRect (n:=n) K J (StrongDual ℝ V) u + ‖reader‖*((2:ℝ)^K * G₀))))) := by
+  have nL : 0≤L := T.opNorm_nonneg.trans bound
+  refine (complementary_row_rectangle K J m T reader u G bound).trans ?_
+  rw [hm]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left image (by positivity)) reader.opNorm_nonneg)) (by positivity))
+    nL) (norm_nonneg _)) (by positivity)
+
 theorem measured_double_completion (n K J:ℕ)
     (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (nn : ∀ k l, 0 ≤ fee k l) :
     let req := paidRowRectangle K J ids
@@ -141,55 +196,18 @@ theorem measured_double_completion (n K J:ℕ)
     rw [← val i y]
     have first (k : Fin n) : cols.1 k (q i) = pair.1 k i := (h k i).1
     have second (k : Fin n) : cols.2 k (q i) = pair.2 k i := (h k i).2
-    simp only [G,SchwartzMap.add_apply,ContinuousLinearMap.add_apply,frozenRow_read,neg,
+    simp only [G,SchwartzMap.add_apply,frozenRow_read,neg,
       ContinuousLinearMap.comp_apply,(show ∀ v : ℂ, Complex.conjCLE v = conj v from fun _ ↦ rfl),
       first,second]
     exact eq i y
   let er := r - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) re G
   let ei := s - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) im G
-  have realPart (y : (CriticalEmbedding.E n)) : M₀ (T (er y)) = er y := by
-    apply back
-    apply left
-    intro i
-    change r y (q i)-(G y (q i)).re=0
-    simp [readings]
-  have imagPart (y : (CriticalEmbedding.E n)) : M₀ (T (ei y)) = ei y := by
-    apply back
-    apply left
-    intro i
-    change s y (q i)-(G y (q i)).im=0
-    simp [readings]
   let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T ei
   let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T er
-  have nL : 0 ≤ L := T.opNorm_nonneg.trans bound
-  have debit (m : ℝ) (hm : ‖m‖ = ‖(2:ℝ)⁻¹‖)
-      (reader : (E₀→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ E₀)
-      (u : SchwartzMap (CriticalEmbedding.E n) (StrongDual ℝ E₀)) :
-      schwartzPacketPrice K J (m • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T (u-SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) reader G)) ≤
-        rate u ‖reader‖ := by
-    refine (complementary_row_rectangle K J m T reader u G bound).trans ?_
-    rw [hm]
-    dsimp only [rate]
-    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left image (by positivity)) reader.opNorm_nonneg)) (by positivity))
-      nL) (norm_nonneg _)) (by positivity)
-  refine ⟨a,b,?_,rect,debit _ rfl im s,debit _ (norm_neg _) re r,rfl,rfl,image⟩
-  intro y v
-  have solveR : (-2:ℝ) • M₀ (b y) = er y := by
-    change (-2:ℝ) • M₀ ((-(2:ℝ)⁻¹) • T (er y)) = _
-    rw [map_smul,realPart,smul_smul]
-    norm_num
-  have solveI : (2:ℝ) • M₀ (a y) = ei y := by
-    change (2:ℝ) • M₀ ((2:ℝ)⁻¹ • T (ei y)) = _
-    rw [map_smul,imagPart,smul_smul]
-    norm_num
-  have br := DFunLike.congr_fun solveR v
-  have bi := DFunLike.congr_fun solveI v
-  change (-2:ℝ)*(M₀ (b y) v)=r y v-(G y v).re at br
-  change (2:ℝ)*(M₀ (a y) v)=s y v-(G y v).im at bi
-  change G y v + Complex.I*2*((M₀ (a y) v:ℂ)+Complex.I*(M₀ (b y) v:ℂ))=_
-  apply Complex.ext <;> simp <;> linarith
+  refine ⟨a,b,?_,rect,?_,?_,rfl,rfl,image⟩
+  · exact semantic_completion T M₀ q (fun u h ↦ back u (left u h)) r s G readings
+  · exact measured_debit K J ((2:ℝ)⁻¹) rfl T im s G L G₀ bound image
+  · exact measured_debit K J (-(2:ℝ)⁻¹) (norm_neg _) T re r G L G₀ bound image
 #print axioms measured_double_completion
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
