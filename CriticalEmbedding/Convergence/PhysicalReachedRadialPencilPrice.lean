@@ -95,6 +95,58 @@ def frozenRawCost (metric : Fibre≃L[ℝ]StrongDual ℝ Fibre)
     (ξ:StrongDual ℝ Model) (β:Fin 2→StrongDual ℝ Model) (Q:Fin 2→Fibre) : ℝ :=
   ‖ξ‖ + ‖β‖ + ‖Q‖ + ‖metricRowRightInverse metric C‖ + ‖dC‖
 
+private theorem angle_chart_at {P Z W : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (φ : (ℝ × P) ≃L[ℝ] W) (f : Z → P) (z : Z) (hf : ContDiffAt ℝ ∞ f z) :
+    ContDiffAt ℝ ∞ (fun p ↦ φ (1,f p)) z := by
+  have h : ContDiff ℝ ∞ (fun p : ℝ × P ↦ φ p) := φ.toContinuousLinearMap.contDiff
+  exact h.contDiffAt.comp z (contDiffAt_const.prodMk hf)
+
+private theorem dot_norm_at {Z W : Type*} [TopologicalSpace Z] [NormedAddCommGroup W]
+    (f : Z → W) (z : Z) (hf : ContinuousAt f z) :
+    ContinuousAt (fun t ↦ ‖f t‖) z := hf.norm
+
+private theorem pair_and_raw_continuous {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ]StrongDual ℝ Fibre)
+    (positive : ∀ v : Fibre, v ≠ 0 → 0<metric v v) (basis : Basis (Fin n) ℝ Model)
+    (C : Z → Fibre →L[ℝ] Out₁) (jet : Z → Model →L[ℝ] Fibre →L[ℝ] Out₁)
+    (ξ : Z → StrongDual ℝ Model) (β : Z → Fin 2 → StrongDual ℝ Model) (Q : Z → Fin 2 → Fibre)
+    (y:Z) (sur : Surjective (C y))
+    (rr : ContDiffAt ℝ ∞ C y) (dr : ContDiffAt ℝ ∞ jet y) (freq : ContDiffAt ℝ ∞ ξ y)
+    (rb : ∀ i, ContDiffAt ℝ ∞ (fun p ↦ β p i) y)
+    (rq : ∀ i, ContDiffAt ℝ ∞ (fun p ↦ Q p i) y) :
+    let pair := fun p:Z ↦ nativePhysicalPair tensor metric basis (C p) (jet p) (ξ p) (β p) (Q p)
+    ContinuousAt (fun p ↦ phaseRowGram (pair p).1 (pair p).2) y ∧
+    ContinuousAt (fun p ↦ frozenRawCost metric (C p) (jet p) (ξ p) (β p) (Q p)) y := by
+  intro pair
+  constructor
+  · let tab := fun (p:Z) i ↦ fullShapeJetTable tensor metric basis (C p) (jet p)
+      (ξ p) (β p i) (Q p)
+    have columns (i:Fin 2) : ContDiffAt ℝ ∞ (fun p ↦ (tab p i).1) y ∧
+        ContDiffAt ℝ ∞ (fun p ↦ (tab p i).2) y :=
+      fullShapeJetTable_smooth tensor metric positive basis C jet ξ (fun p ↦ β p i) Q y sur
+        rr dr freq (rb i) rq
+    have p₁ : ContinuousAt (fun p ↦ (pair p).1) y :=
+      complex_columns_continuous_at (fun p i ↦ (tab p i).1) y (fun i ↦ (columns i).1.continuousAt)
+    have p₂ : ContinuousAt (fun p ↦ (pair p).2) y :=
+      complex_columns_continuous_at (fun p i ↦ (tab p i).2) y (fun i ↦ (columns i).2.continuousAt)
+    have contGram : Continuous (fun z:Matrix (Fin n) (Fin 2) ℂ × Matrix (Fin n) (Fin 2) ℂ ↦
+        phaseRowGram z.1 z.2) := by
+      unfold phaseRowGram
+      exact (continuous_const (y:=(2 * Complex.I)⁻¹)).smul
+        ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
+          (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
+    exact contGram.continuousAt.comp (p₁.prodMk p₂)
+  · have right : ContinuousAt β y := continuousAt_pi.mpr (fun i ↦ (rb i).continuousAt)
+    have left : ContinuousAt Q y := continuousAt_pi.mpr (fun i ↦ (rq i).continuousAt)
+    have inv := (metricRowRightInverse_smooth metric positive (C y) sur).comp y rr
+    have dn := dot_norm_at jet y dr.continuousAt
+    have iC := dot_norm_at (fun z ↦ metricRowRightInverse metric (C z)) y inv.continuousAt
+    exact ((((freq.continuousAt.norm.add right.norm).add left.norm).add iC).add dn)
+
 private theorem uniform_loss_on_cell
     {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model} {metric : Fibre≃L[ℝ]StrongDual ℝ Fibre}
     {basis : Basis (Fin n) ℝ Model}
@@ -160,34 +212,17 @@ private theorem uniform_loss_on_cell
     obtain ⟨p,hp,rfl⟩ := hy
     obtain ⟨_,_,_,_,_,_,_,_,_,_,_,all,_⟩ := works p.1 hp.1
     exact (all _ (guard hp)).1
-  have continGram : ContinuousOn gram (tube '' pool) := by
-    intro y hy
-    have live:=og.mem_nhds (inside hy)
-    have freq : ContDiffAt ℝ ∞ ξ y := by
-      let vec := fun p:Y ↦ ((1:ℝ), c.angle p)
-      have hv : ContDiffAt ℝ ∞ vec y := contDiffAt_const.prodMk (rg.2.2.2.contDiffAt live)
-      have he : ContDiffAt ℝ ∞ (fun t ↦ src.chart t) (vec y) := src.chart.contDiff.contDiffAt
-      exact he.comp y hv
-    let tab := fun (p:Y) i ↦ fullShapeJetTable tensor metric basis (p.1.2.1,p.1.2.2)
-      (ξ p) (c.right p i) (c.left p)
-    have columns (i:Fin 2) : ContDiffAt ℝ ∞ (fun p ↦ (tab p i).1) y ∧
-        ContDiffAt ℝ ∞ (fun p ↦ (tab p i).2) y :=
-      fullShapeJetTable_smooth tensor metric positive basis (fun p:Y ↦ p.1.2.1)
-        (fun p:Y ↦ p.1.2.2) ξ (fun p:Y ↦ c.right p i) c.left y (row y hy)
-        ((contDiff_fst.comp contDiff_snd).comp contDiff_fst).contDiffAt
-        ((contDiff_snd.comp contDiff_snd).comp contDiff_fst).contDiffAt freq
-        ((rg.1 i).contDiffAt live) (fun j ↦ (rg.2.1 j).contDiffAt live)
-    have p₁ : ContinuousAt (fun p ↦ (pair p).1) y :=
-      complex_columns_continuous_at (fun p i ↦ (tab p i).1) y (fun i ↦ (columns i).1.continuousAt)
-    have p₂ : ContinuousAt (fun p ↦ (pair p).2) y :=
-      complex_columns_continuous_at (fun p i ↦ (tab p i).2) y (fun i ↦ (columns i).2.continuousAt)
-    have contGram : Continuous (fun z:Matrix (Fin n) (Fin 2) ℂ × Matrix (Fin n) (Fin 2) ℂ ↦
-        phaseRowGram z.1 z.2) := by
-      unfold phaseRowGram
-      exact (continuous_const (y:=(2 * Complex.I)⁻¹)).smul
-        ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
-          (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
-    exact (contGram.continuousAt.comp (p₁.prodMk p₂)).continuousWithinAt
+  let cost := fun y:Y ↦ frozenRawCost metric y.1.2.1 y.1.2.2 (ξ y) (c.right y) (c.left y)
+  have both (y:Y) (hy:y∈tube '' pool) : ContinuousAt gram y ∧ ContinuousAt cost y := by
+    have live := og.mem_nhds (inside hy)
+    exact pair_and_raw_continuous tensor metric positive basis
+      (fun p:Y ↦ p.1.2.1) (fun p:Y ↦ p.1.2.2) ξ c.right c.left y (row y hy)
+      ((contDiff_fst.comp contDiff_snd).comp contDiff_fst).contDiffAt
+      ((contDiff_snd.comp contDiff_snd).comp contDiff_fst).contDiffAt
+      (angle_chart_at src.chart c.angle y (rg.2.2.2.contDiffAt live))
+      (fun i ↦ (rg.1 i).contDiffAt live) (fun i ↦ (rg.2.1 i).contDiffAt live)
+  have continGram : ContinuousOn gram (tube '' pool) :=
+    fun y hy ↦ (both y hy).1.continuousWithinAt
   let scaled := fun z:ℝ × Y ↦ z.1 • gram z.2
   let all := Icc (1:ℝ) (1+r₀) ×ˢ (tube '' pool)
   have kc : IsCompact (scaled '' all) :=
@@ -197,30 +232,8 @@ private theorem uniform_loss_on_cell
     rintro _ ⟨⟨α,y⟩,⟨ha,hy⟩,rfl⟩
     exact (original y hy).2.2.2.2.2.2.1.smul (zero_lt_one.trans_le ha.1)
   obtain ⟨C,hC,paid⟩:=exists_ordinary_gram_price n kc pos
-  let cost := fun y:Y ↦ frozenRawCost metric y.1.2.1 y.1.2.2 (ξ y) (c.right y) (c.left y)
-  have continuousCost : ContinuousOn cost (tube '' pool) := by
-    intro y hy
-    have live := og.mem_nhds (inside hy)
-    have freq : ContDiffAt ℝ ∞ ξ y := by
-      let vec := fun p:Y ↦ ((1:ℝ), c.angle p)
-      have hv : ContDiffAt ℝ ∞ vec y := contDiffAt_const.prodMk (rg.2.2.2.contDiffAt live)
-      have he : ContDiffAt ℝ ∞ (fun t ↦ src.chart t) (vec y) := src.chart.contDiff.contDiffAt
-      exact he.comp y hv
-    have right : ContinuousAt c.right y :=
-      continuousAt_pi.mpr (fun i ↦ ((rg.1 i).contDiffAt live).continuousAt)
-    have left : ContinuousAt c.left y :=
-      continuousAt_pi.mpr (fun i ↦ ((rg.2.1 i).contDiffAt live).continuousAt)
-    have rr : ContDiff ℝ ∞ (fun p:Y ↦ p.1.2.1) :=
-      (contDiff_fst.comp contDiff_snd).comp contDiff_fst
-    have inv := (metricRowRightInverse_smooth metric positive y.1.2.1
-      (row y hy)).comp y rr.contDiffAt
-    have dr : ContDiff ℝ ∞ (fun p:Y ↦ p.1.2.2) := (contDiff_snd.comp contDiff_snd).comp contDiff_fst
-    have dn : ContinuousAt (fun p:Y ↦ ‖p.1.2.2‖) y := by
-      with_unfolding_all exact (dr.contDiffAt (x:=y)).continuousAt.norm
-    have iC : ContinuousAt (fun p:Y ↦ ‖metricRowRightInverse metric p.1.2.1‖) y :=
-      inv.continuousAt.norm
-    with_unfolding_all exact ((((freq.continuousAt.norm.add right.norm).add left.norm).add iC).add
-      dn).continuousWithinAt
+  have continuousCost : ContinuousOn cost (tube '' pool) :=
+    fun y hy ↦ (both y hy).2.continuousWithinAt
   obtain ⟨B,hB⟩ := (compact.image_of_continuousOn cont).exists_bound_of_continuousOn continuousCost
   refine ⟨max B C,hC.trans (le_max_right _ _),?_⟩
   intro w hw a ha t ht α hα b hb y u actual U
@@ -231,10 +244,11 @@ private theorem uniform_loss_on_cell
   exact ⟨(α,y),⟨hα,hy⟩,(radial_shape_gram tensor metric basis w.2.1 w.2.2 u
     (c.right y) (c.left y) (c.hessian y) (original _ hy) α b (zero_lt_one.trans_le hα.1) hb).symm⟩
 
-private theorem cell_closed_tube {Z:Type*} [MetricSpace Z] [ProperSpace Z]
+private theorem cell_closed_tube {Z:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
     (S B O:Set Z) (r:ℝ) (pos:0<r) (comp:IsCompact B) (sub:S⊆B) (inside:B⊆O) (op:IsOpen O) :
     ∃ δ>0,∃ H:Set Z, IsCompact H ∧ H⊆O ∧
       (∀ w∈H, ∃ z∈S,dist w z ≤ r) ∧ ∀ v∈S,∀w:Z,dist w v≤δ → w∈H := by
+  letI : ProperSpace Z := FiniteDimensional.proper ℝ Z
   let G:=O ∩ ⋃v:S, Metric.ball (v:Z) r
   have opened:IsOpen G:=op.inter (isOpen_iUnion fun _ ↦ Metric.isOpen_ball)
   have shell:closure S ⊆ B:=closure_minimal sub comp.isClosed
