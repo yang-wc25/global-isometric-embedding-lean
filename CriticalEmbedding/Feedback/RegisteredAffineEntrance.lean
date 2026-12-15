@@ -114,7 +114,7 @@ private theorem register_first_jet {X E₀ Y : Type*}
   · calc
       fderiv ℝ (fun z => (change z).comp (ref z)) y
           = fderiv ℝ (fun z => (T z).comp (ref z)) y := by
-            rw [hd₁.fderiv,hd₂.fderiv,hval]
+            rw [hd₁.fderiv,hd₂.fderiv,sub_self,map_zero,add_zero]
       _ = fderiv ℝ measured y := eq.fderiv_eq
 
   · funext z
@@ -180,6 +180,7 @@ private theorem registered_frame_kernel (F : Model→Target) (σ : ℝ)
   apply ext_inner_left ℝ
   intro v
   obtain ⟨u,hu⟩ := spans v
+  change ref z u = actual z v at hu
   let l := InnerProductSpace.toDual ℝ ObsOut v
   let k := InnerProductSpace.toDual ℝ ObsOut u
   have eq : l.comp (src z)=k.comp (row z) := by
