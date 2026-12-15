@@ -99,8 +99,8 @@ theorem measured_double_completion (n K J:ℕ)
         schwartzPacketPrice K J A + schwartzPacketPrice K J B ≤ (2:ℝ)^K * total ∧
         schwartzPacketPrice K J a ≤ rate s ‖im‖ ∧
         schwartzPacketPrice K J b ≤ rate r ‖re‖ ∧
-        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T (s - SchwartzMap.postcompCLM im G) ∧
-        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T (r - SchwartzMap.postcompCLM re G) ∧
+        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T (s - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) im G) ∧
+        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T (r - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) re G) ∧
         rowRect (n:=n) K J (E₀ →L[ℝ] ℂ) G ≤ G₀ := by
   classical
   obtain ⟨c₂,h₂,full⟩ := full_row_rectangle n K J
@@ -145,8 +145,8 @@ theorem measured_double_completion (n K J:ℕ)
       ContinuousLinearMap.comp_apply,(show ∀ v : ℂ, Complex.conjCLE v = conj v from fun _ ↦ rfl),
       first,second]
     exact eq i y
-  let er := r - SchwartzMap.postcompCLM re G
-  let ei := s - SchwartzMap.postcompCLM im G
+  let er := r - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) re G
+  let ei := s - SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) im G
   have realPart (y : (CriticalEmbedding.E n)) : M₀ (T (er y)) = er y := by
     apply back
     apply left
@@ -159,13 +159,13 @@ theorem measured_double_completion (n K J:ℕ)
     intro i
     change s y (q i)-(G y (q i)).im=0
     simp [readings]
-  let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei
-  let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
+  let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T ei
+  let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T er
   have nL : 0 ≤ L := T.opNorm_nonneg.trans bound
   have debit (m : ℝ) (hm : ‖m‖ = ‖(2:ℝ)⁻¹‖)
       (reader : (E₀→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ E₀)
       (u : SchwartzMap (CriticalEmbedding.E n) (StrongDual ℝ E₀)) :
-      schwartzPacketPrice K J (m • SchwartzMap.postcompCLM T (u-SchwartzMap.postcompCLM reader G)) ≤
+      schwartzPacketPrice K J (m • SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) T (u-SchwartzMap.postcompCLM (𝕜 := ℝ) (E := CriticalEmbedding.E n) reader G)) ≤
         rate u ‖reader‖ := by
     refine (complementary_row_rectangle K J m T reader u G bound).trans ?_
     rw [hm]
