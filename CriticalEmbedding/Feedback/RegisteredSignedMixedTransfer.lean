@@ -76,8 +76,10 @@ theorem registered_mixed_reindex
     change (∑ k ∈ Finset.univ.image liftKey, |(w k:ℝ)|) ≤ 4
     rw [Finset.sum_image inj.injOn]
     simp only [head]
-    rw [Finset.sum_coe_sort]
-    exact mass
+    refine le_of_eq_of_le ?_ mass
+    exact Finset.sum_bij (fun a _ ↦ a.val) (fun a _ ↦ a.property)
+      (fun _ _ _ _ h ↦ Subtype.ext h)
+      (fun a ha ↦ ⟨⟨a,ha⟩,Finset.mem_univ _,rfl⟩) (fun _ _ ↦ rfl)
   have same (a) (ha : a ∈ w.support) (b) (hb : b ∈ w.support) : b ∈ zone a := by
     obtain ⟨u,rfl⟩ := outside a ha
     obtain ⟨v,rfl⟩ := outside b hb
@@ -94,11 +96,14 @@ theorem registered_mixed_reindex
     change (∑ k ∈ Finset.univ.image liftKey, ((w k:ℝ)*(fast e/wave k)) • carrier e k) = _
     rw [Finset.sum_image inj.injOn]
     simp only [head,← actual,← width]
-    rw [Finset.sum_coe_sort]
+    exact Finset.sum_bij (fun a _ ↦ a.val) (fun a _ ↦ a.property)
+      (fun _ _ _ _ h ↦ Subtype.ext h)
+      (fun a ha ↦ ⟨⟨a,ha⟩,Finset.mem_univ _,rfl⟩) (fun _ _ ↦ rfl)
   rw [← matchSum]
   exact ok
 
-variable {M L : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M L : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "Site" => MixedPhysicalSite Old L n M
 local notation "Weight" => MixedPhysicalWeight Old n M
 
@@ -114,7 +119,7 @@ theorem registered_mixed_selected {Cut Cut₀ Node I : Type*}
     (letters : ∀ B : Set M, U.occupiedLetters B ⊆ W.occupiedLetters (returnSourceRegion room₀ window₀ B))
     (placed₂ : 1 ≤ i.val → V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
     (placed₃ : 2 ≤ i.val → Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
-    (oldName : ∀ a, W.label a = Finsupp.single (.inl a.val : Old) 1)
+    (oldName : ∀ a : Fin W.weight.count, W.label a = Finsupp.single (.inl a.val : Old) 1)
     (b : L) (alphabet : Finset Old) (body : Set X) (m : Word)
     (selected : m ∈ selectedReturnWordSet alphabet (i.val+2) body (site.forcing U V Z i b))
     (two : 2 ≤ m.support.card) (number : Node ≃ Fin W.weight.count) :
