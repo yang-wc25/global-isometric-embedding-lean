@@ -408,7 +408,10 @@ theorem fourth_patch (U₀ : MixedPhysicalWeight κ n M) (B C : Weight) (χ : M 
     have zero := quarticMetricPath_off_support L.G P.field (d.symm w)
       (fun h ↦ cover (support h)) (inverseChartTangent d w u) (inverseChartTangent d w v)
     rw [deriv_actual_metric_path L.G P.field smooth P.smooth] at zero
-    simp only [gone,zero_mul,zero_sub,neg_eq_zero]
+    change χ (d.symm w) * quarticPacketComponent d u v (quarticFourthForcing U₀.weight B C) w -
+        quarticPacketComponent d u v (linearStrain (I:=IM) L.slope L.G P.field) w =
+        χ (d.symm w) * fourthProjection L o R U₀ B C b u v w
+    rw [gone,zero_mul,zero_mul,zero_sub,neg_eq_zero]
     change L.slope⁻¹ * metricCrossTerm (I:=IM) L.G P.field (d.symm w)
       (inverseChartTangent d w u) (inverseChartTangent d w v) = 0
     rw [zero,mul_zero]
