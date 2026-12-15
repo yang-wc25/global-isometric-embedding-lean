@@ -1,0 +1,104 @@
+$ lake build CriticalEmbedding.Feedback.FreshGramCorrection
+[exit=0 duration=27.05s]
+⚠ [2657/2657] Built CriticalEmbedding.Feedback.FreshGramCorrection (12s)
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.MeasureTheory.Measure.OpenPos` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:42:21: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:48:21: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:51:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Feedback.FreshGramCorrection.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_gram_read`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:58:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:106:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Feedback.FreshGramCorrection.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_gram_mass`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:155:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:155:59: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:191:56: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:155:59: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/Feedback/FreshGramCorrection.lean:191:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/Feedback/FreshGramCorrection.lean:207:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_moment_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Feedback/FreshGramCorrection.lean:208:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_gram_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2657 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=2.9s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_moment_coercive : ∀ {Ω : Type u_1} {V : Type u_2}
+  [inst : TopologicalSpace Ω] [CompactSpace Ω] [inst_2 : MeasurableSpace Ω] [BorelSpace Ω]
+  [inst_4 : NormedAddCommGroup V] [inst_5 : NormedSpace ℝ V] [FiniteDimensional ℝ V] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsFiniteMeasure μ] (m : Ω → V),
+  Continuous m →
+    ∀ [μ.IsOpenPosMeasure],
+      (∀ (l : V →L[ℝ] ℝ), (∀ (x : Ω), l (m x) = 0) → l = 0) →
+        ∃ B, 0 < B ∧ ∀ (l : V →L[ℝ] ℝ), ‖l‖ ≤ B * ‖∫ (x : Ω), l (m x) • m x ∂μ‖
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_moment_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_gram_correct : ∀ {Ω : Type u_1} {V : Type u_2}
+  [inst : TopologicalSpace Ω] [CompactSpace Ω] [inst_2 : MeasurableSpace Ω] [BorelSpace Ω]
+  [inst_4 : NormedAddCommGroup V] [inst_5 : NormedSpace ℝ V] [FiniteDimensional ℝ V] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsFiniteMeasure μ] (m : Ω → V),
+  Continuous m →
+    ∀ [μ.IsOpenPosMeasure],
+      (∀ (l : V →L[ℝ] ℝ), (∀ (x : Ω), l (m x) = 0) → l = 0) →
+        ∃ ε,
+          0 < ε ∧
+            ∃ B,
+              0 < B ∧
+                ∀ (H : Ω → ℝ),
+                  Continuous H →
+                    (∀ (x : Ω), H x ≤ 1) →
+                      ∫ (x : Ω), 1 - H x ∂μ ≤ ε →
+                        ∃! l,
+                          ‖l‖ ≤ B ∧
+                            (∀ (x : Ω), |l (m x)| ≤ 1 / 2) ∧
+                              ∫ (x : Ω), (H x * (1 + l (m x))) • m x ∂μ = ∫ (x : Ω), m x ∂μ
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.fresh_gram_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
