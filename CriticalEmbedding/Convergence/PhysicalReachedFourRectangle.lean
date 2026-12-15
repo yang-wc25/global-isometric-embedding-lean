@@ -96,7 +96,7 @@ theorem price_measured_four_rectangle (n K J:ℕ) (req:Finset (ℕ × ℕ))
   let b₀ := t*(‖(2:ℝ)⁻¹‖*(C*(t*(full+i₀*(t*v)))))
   have ht:0≤t:=by unfold t; positivity
   have hq:0≤q:=by unfold q; positivity
-  have hi:0≤i₀:=by unfold i₀; positivity
+  have hi:0 ≤ i₀:=by unfold i₀; positivity
   have hv:0≤v:=by unfold v; positivity
   refine ⟨t*q,b₀,mul_nonneg ht hq,
     by unfold b₀; positivity,?_⟩
@@ -120,7 +120,7 @@ theorem price_measured_four_rectangle (n K J:ℕ) (req:Finset (ℕ × ℕ))
     ring
   have gv : G₀ ≤ v*M₀ :=
     exactImage.trans (mul_le_of_le_one_right (mul_nonneg hv hn) width)
-  have paid (u:SchwartzMap (CriticalEmbedding.E n) (StrongDual ℝ V)) (o:ℝ) (ho:0≤o) (price:o≤i₀)
+  have paid (u:SchwartzMap (CriticalEmbedding.E n) (StrongDual ℝ V)) (o:ℝ) (ho:0≤o) (price:o ≤ i₀)
       (su:rowRect (n:=n) K J (StrongDual ℝ V) u ≤ full*mass) : rate u o ≤ b₀*M₀ := by
     have ok : 0≤G₀ := mul_nonneg hco (mul_nonneg ht (mul_nonneg h₂ pos))
     have lo := su.trans (mul_le_mul_of_nonneg_left mo hf)
