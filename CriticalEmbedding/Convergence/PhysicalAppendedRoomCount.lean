@@ -39,7 +39,8 @@ theorem room_lattice_reduction (step : Pos) (k : ℕ) (u v : Ix)
   have bound : ((k+1:ℕ):ℝ) ≤ |(v j:ℝ)-(u j:ℝ)| := by
     have cast : ((k+1:ℕ):ℝ) ≤ ((v j-u j).natAbs:ℝ) := by exact_mod_cast lower
     have out : ((v j-u j).natAbs:ℝ) = |((v j-u j:ℤ):ℝ)| := by
-      exact_mod_cast Int.natCast_natAbs (v j-u j)
+      simpa only [Int.cast_natCast,Int.cast_abs] using
+        congrArg (fun t : ℤ => (t : ℝ)) (Int.natCast_natAbs (v j-u j))
     rw [out, Int.cast_sub] at cast
     exact cast
   have upper := (PiLp.norm_apply_le (physicalLatticeSite (step:ℝ) v -
