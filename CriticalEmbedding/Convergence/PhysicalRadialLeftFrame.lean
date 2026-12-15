@@ -123,6 +123,28 @@ private theorem measured_kernel_unique
   rw [dd]
   simp only [zero,zero_mul,Finset.sum_const_zero]
 
+private theorem measured_columns_unique
+    {K P : Type*} [NormedAddCommGroup K] [InnerProductSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    (symbol : P →ₗ[ℝ] StrongDual ℝ K) (q : Fin 2 → K)
+    (miss : ∀ v i, symbol v (q i) = 0)
+    (square : finrank ℝ P = finrank ℝ K) (corank : finrank ℝ symbol.ker = 2)
+    (x : Fin 2 → ι₀ → StrongDual ℝ K)
+    (H : Matrix ι₀ ι₀ ℂ) (U T : Matrix ι₀ (Fin 2) ℂ)
+    (sym : H.transpose = H) (prod : H * U = T) (gram : (phaseRowGram U T).PosDef)
+    (read : ∀ k i, U k i = Complex.mk (x 0 k (q i)) (x 1 k (q i)))
+    (b : Fin 2 → K) (vanish : ∀ v i, symbol v (b i) = 0)
+    (Ub : Matrix ι₀ (Fin 2) ℂ) (same : Ub = U)
+    (candidate : ∀ k i, Ub k i = Complex.mk (x 0 k (b i)) (x 1 k (b i))) : b = q := by
+  have sep := measured_row_separates H U T sym prod gram (fun u k i ↦ x u k (q i)) read
+  apply measured_kernel_unique symbol q miss square corank x sep b vanish
+  intro u k i
+  have e : Complex.mk (x 0 k (b i)) (x 1 k (b i)) = Complex.mk (x 0 k (q i)) (x 1 k (q i)) :=
+    (candidate k i).symm.trans ((congrArg (fun m : Matrix ι₀ (Fin 2) ℂ ↦ m k i) same).trans (read k i))
+  fin_cases u
+  · exact congrArg Complex.re e
+  · exact congrArg Complex.im e
+
 private theorem measured_table_read
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (met : S ≃L[ℝ] StrongDual ℝ S)
     (basis : Basis ι₀ ℝ V) (row : S →L[ℝ] W) (jet : V →L[ℝ] S →L[ℝ] W)
@@ -155,20 +177,18 @@ theorem measured_left_unique
   let x : Fin 2 → ι₀ → StrongDual ℝ row.ker := fun u k ↦
     (((basis.coord k).comp (contractionKernelCovectorOperator j.toLinearMap (right u)).toLinearMap).comp
       row.ker.subtype).toContinuousLinearMap
+  let symbol : StrongDual ℝ V →ₗ[ℝ] StrongDual ℝ row.ker := mixedStressPencil j row ξ
   let col := nativePhysicalPair j met basis row jet ξ right left
+  have killed : ∀ v i, symbol v (q i) = 0 := fun v i ↦ (physical.2.1 i).2 v
+  have killed' : ∀ v i, symbol v (b i) = 0 := fun v i ↦ (miss i).2 v
   have read (k : ι₀) (i : Fin 2) : col.1 k i = Complex.mk (x 0 k (q i)) (x 1 k (q i)) :=
     measured_table_read j met basis row jet ξ right left k i
-  have sep := measured_row_separates H col.1 col.2 physical.2.2.1 physical.2.2.2.1
-    physical.2.2.2.2.2.2.1 (fun u k i ↦ x u k (q i)) read
-  have compare (u : Fin 2) (k : ι₀) (i : Fin 2) : x u k (b i) = x u k (q i) := by
-    have e : Complex.mk (x 0 k (b i)) (x 1 k (b i)) = Complex.mk (x 0 k (q i)) (x 1 k (q i)) :=
-      (measured_table_read j met basis row jet ξ right candidate k i).symm.trans
-        ((congrArg (fun m : Matrix ι₀ (Fin 2) ℂ ↦ m k i) same).trans (read k i))
-    fin_cases u
-    · exact congrArg Complex.re e
-    · exact congrArg Complex.im e
-  have eq := measured_kernel_unique (mixedStressPencil j row ξ) q
-    (fun v i ↦ (physical.2.1 i).2 v) square corank x sep b (fun v i ↦ (miss i).2 v) compare
+  let col' := (nativePhysicalPair j met basis row jet ξ right candidate).1
+  have read' (k : ι₀) (i : Fin 2) : col' k i = Complex.mk (x 0 k (b i)) (x 1 k (b i)) :=
+    measured_table_read j met basis row jet ξ right candidate k i
+  have eq : b = q := measured_columns_unique (K:=row.ker) (P:=StrongDual ℝ V) (ι₀:=ι₀)
+    symbol q killed square corank x H col.1 col.2 physical.2.2.1 physical.2.2.2.1
+    physical.2.2.2.2.2.2.1 read b killed' col' same read'
   exact funext fun i ↦ congrArg (fun z : row.ker ↦ z.val) (congrFun eq i)
 #print axioms measured_left_unique
 
