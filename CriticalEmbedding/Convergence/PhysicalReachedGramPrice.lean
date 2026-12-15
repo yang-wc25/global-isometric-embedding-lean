@@ -110,7 +110,7 @@ theorem exists_ordinary_gram_price (n : ℕ) {H : Set Gram₂} (hc : IsCompact H
       Finset.sum_le_sum fun i _ => cols i j) (Real.sqrt_nonneg _)
   have g : 1+gap⁻¹ ≤ (1+b)*(1+ε⁻¹) := by
     change 1+((2:ℝ)*(|lowerMode G| * ε))⁻¹ ≤ _
-    simp only [mul_inv_rev]
+    simp only [_root_.mul_inv_rev]
     rw [inv_eq_one_div (2:ℝ)]
     nlinarith only [bb,inv_nonneg.mpr ep.le,
       mul_nonneg (sub_nonneg.mpr spec) (inv_nonneg.mpr ep.le),
