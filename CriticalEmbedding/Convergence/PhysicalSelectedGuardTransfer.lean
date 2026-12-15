@@ -399,7 +399,7 @@ theorem actual_grid_release (sub : c.domain ⊆ N.domain)
   have summed (t : I) : (∑ i, |old t i|) ≤ jac*(a^(-loss)*(S₀*budget^2)) := by
     calc
       _ ≤ ∑ i, |total t i| * budget^2 := Finset.sum_le_sum (fun i _ => by
-        rw [(ids t i).1,abs_mul,abs_of_nonneg (sq_nonneg _)]
+        rw [(ids t i).1,abs_mul,abs_of_nonneg (sq_nonneg (gate t))]
         exact mul_le_mul_of_nonneg_left (edge t).1 (abs_nonneg _))
       _ = (∑ i, |total t i|)*budget^2 := (Finset.sum_mul _ _ _).symm
       _ ≤ jac*(a^(-loss)*S₀)*budget^2 := mul_le_mul_of_nonneg_right (joint t) (sq_nonneg _)
