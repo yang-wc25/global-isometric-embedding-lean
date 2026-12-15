@@ -99,10 +99,20 @@ private abbrev rootSecondSeminorm (d q : ℕ) :
 
 attribute [local instance 2450] rootSecondSeminorm
 
+@[reducible] private local instance (priority := 2500) rootEntranceRiemannianENorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 universe u v
 
 local notation "Pos" => {x : ℝ // 0 < x}
 
+set_option linter.style.haveILetI false in
 /-- Unconditional finite-embedding entrance for all `n ≥ 8`, requiring zero `TerminalSampledShape`. -/
 theorem unconditional_finiteEmbeddingEntrance {n : ℕ} (hn : 8 ≤ n)
     {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -151,7 +161,7 @@ theorem unconditional_finiteEmbeddingEntrance {n : ℕ} (hn : 8 ≤ n)
     change inner ℝ (mvfderiv 𝓘(ℝ, E n) (fun y ↦ t • b y) x v)
         (mvfderiv 𝓘(ℝ, E n) (fun y ↦ t • b y) x v) =
       t ^ 2 * inner ℝ (mvfderiv 𝓘(ℝ, E n) b x v) (mvfderiv 𝓘(ℝ, E n) b x v)
-    rw [mvfderiv_const_scale b t hb x, ContinuousLinearMap.smul_apply,
+    rw [mvfderiv_const_scale b t hb x, smul_apply,
       real_inner_smul_left, real_inner_smul_right, ← mul_assoc, ← sq]
   obtain ⟨ρ, C, hρ, _, correct⟩ := exists_fixed_metric_correction_scheme_of_dimension
     (show n + 2 ≤ k by dsimp [k]; omega) g₂
@@ -348,7 +358,7 @@ theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
               ((blocks.block r).comparisonPrice : ℝ)) →
           (∀ r, CorrectionSourceObservation atlas (blocks.block r)
             (max (orders r) (blocks.block (r + 1)).grade)) →
-          ∃ (common β : ℕ → ℝ) (hpos : ∀ r, 0 < common r)
+          ∃ (common β : ℕ → ℝ) (_hpos : ∀ r, 0 < common r)
             (hβ0 : ∀ r, 0 ≤ β r) (hβfine : ∀ r, 2 * β r ≤ blockExponent r / 4096)
             (c : I → E n) (windows : FeedbackMaterialWindows atlas (ℕ ⊕ ℕ)),
             ∀ (Fstar : M → E (criticalDim n))
