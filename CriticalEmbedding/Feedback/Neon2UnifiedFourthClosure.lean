@@ -1576,7 +1576,6 @@ wide old mesh. Geometry is bought before the physical state; no carrier or pair
 test is inferred from the amplitude threshold. -/
 set_option maxHeartbeats 2200000 in
 theorem retained_stage2_blanks_on_calibrated_mesh
-    {Cut : Type*} [Fintype Cut]
     (atlas : BufferedScalarAtlas «ι» n M) (r B : ℕ)
     (K : ℝ) (hK : 0 ≤ K) (paidB : (B:ℝ)+1 ≤ K)
     (paidWords : 12*(n:ℝ)+1+4*(n:ℝ)*(B:ℝ) ≤ K)
@@ -1588,6 +1587,7 @@ theorem retained_stage2_blanks_on_calibrated_mesh
     ∀ (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ),
       site.atlas = atlas → site.amplitude ≤ (gate:ℝ) →
     ∀ (ρ : ℝ), 0 ≤ ρ → ρ ≤ ((B:ℝ)+1)*par.β →
+    ∀ {Cut : Type*} [Fintype Cut],
     ∀ (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ),
       (mesh:ℝ) = Real.sqrt (site.amplitude^blockExponent r) / site.amplitude^ρ →
     ∀ {U V Z : Weight}
@@ -1628,7 +1628,7 @@ theorem retained_stage2_blanks_on_calibrated_mesh
       (commonMaterialSpectralFraction
         (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)))
   refine ⟨gate,unit,?_⟩
-  intro site phase wave same early ρ nn wide origin mesh idx meshEq U V Z G
+  intro site phase wave same early ρ nn wide Cut _ origin mesh idx meshEq U V Z G
     cells masks carry fee one charges high order carrier
   obtain ⟨size,collar,fits,spectral⟩ := bought site.amplitude site.positive early ρ nn wide mesh meshEq
   have inCollar : 2 * materialGridRadius n mesh ≤ site.atlas.radius := by
