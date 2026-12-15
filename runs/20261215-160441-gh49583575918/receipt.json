@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49583575918",
+  "timestamp_utc": "2026-12-15T16:06:04Z",
+  "commit_sha": "c4544ec2eca467a2e439b08c4b0977aafa2a64ac",
+  "worker_session": "gh-actions-49583575918",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonSingleBandGenerator"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.PhysicalBand.physical_native_unit_coefficients",
+    "CriticalEmbedding.Feedback.PhysicalBand.realize_single_joint_room_and_placements",
+    "CriticalEmbedding.Feedback.PhysicalBand.generate_measured_single_band",
+    "CriticalEmbedding.Feedback.PhysicalBand.installed_grid_mean_of_room_generator",
+    "CriticalEmbedding.Feedback.PhysicalBand.installed_grid_mean_and_primary_cover_of_rooms"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonSingleBandGenerator.lean": {
+      "bytes": 152574,
+      "git_blob_sha": "c1ecb9fa46cf2b3735792c9c4b0ca2a25232a2fe"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 83.16,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonSingleBandGenerator",
+      "exit_code": 0,
+      "duration_sec": 76.04,
+      "output_bytes": 3010914
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.32,
+      "output_bytes": 14574
+    }
+  ]
+}
