@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.NativeHarmonicSampledMixed
 import CriticalEmbedding.Feedback.NativeHarmonicSampledSecond
+import CriticalEmbedding.Feedback.FineFlight
 import CriticalEmbedding.Feedback.RadialPaidObstruction
 import CriticalEmbedding.Feedback.JoinedReference
 import CriticalEmbedding.Feedback.RegisteredTickets
@@ -275,6 +276,168 @@ theorem native_sampled_mixed_source
     exact realForm
 
 #print axioms native_sampled_mixed_source
+
+/-- Charge the visit rectangles in the second mean and the full fine
+projection in the moment goal. The latter uses the parameter selected
+by these losses, before buying any of the order-dependent coefficients. -/
+def nativeSampledMenuLoss {atlas : BufferedScalarAtlas L n M}
+    (geometry : MixedPriceGeometry atlas)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (early : ℕ → Fin 3 → MixedInverseRates) (det : ℕ → Fin 3 → Pos)
+    (dim : ℕ) (power : Pos) (other : ℕ → SamplingLosses Unit)
+    (required : ℕ → ℝ) (k : ℕ) : SamplingLosses Unit :=
+  let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+    (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+  let J := fun i => quarticFeedbackBase (samplingGrade i) (nativeGridFeedbackDepth n i) 0+3
+  let steps := fun i => 2*nativeGridFeedbackDepth n i+1
+  let top := fun i => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) 7
+    (J i) (steps i+1+1)
+  let reserve := registeredPrimaryReserve ids 7 (J k) (steps k+1)
+  let P := registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
+    dual basis geometry k (samplingGrade k) (early k) (registeredReservedSeed (det k) reserve)
+    dim power
+  let demand := registeredStageDemand (some top) k (required k)
+  let need := registeredFineNeed (M:=M) P+1
+  { other k with
+    dimension := fun _ => dim
+    exponent := fun _ => power
+    secondLoss := reserve
+    fineExtra := max (other k).fineExtra demand
+    momentGoal := max (other k).momentGoal (max (9/8) ((need:ℝ)*P.β)) }
+
+/-- Depth for the inverse transport and its extra derivative. The
+positive truncation, the moment and the raw angular degree are fixed
+before any row tariff or state. -/
+def nativeSampledMaterialOrder (n : ℕ) (orders : ℕ → SamplingOrders)
+    (trunc₀ reserve : ℕ → ℕ) (k : ℕ) : ℕ :=
+  let depth := nativeGridFeedbackDepth n k
+  let tail := quarticFeedbackOrder (samplingGrade k) depth
+  let target := (orders k).moment
+  let height := registeredIntegralDepth n target (tail+target+5) (trunc₀ k+1)
+  max (reserve k) (height + max (depth-520) 1)
+
+/-- In a menu receipt the actual calibrated parameter only sees the
+four losses. The selected slot's determinant and every measured price
+can therefore stay in the installed receipt. -/
+private theorem sampled_receipt_parameter {atlas : BufferedScalarAtlas L n M}
+    (geometry : MixedPriceGeometry atlas)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (k : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
+    (dim : ℕ) (power : Pos) (reserve : ℕ)
+    (loss : SamplingLosses Unit) (price : SamplingPrices Unit) (book : SpatialGridPriceBook)
+    (seed : book.seed k = sampledSeed atlas geometry k loss price)
+    (dimension : loss.dimension = fun _ => dim) (exponent : loss.exponent = fun _ => power)
+    (second : loss.secondLoss = (reserve:ℝ≥0)) :
+    samplingAt (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis atlas geometry book k =
+      registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
+        dual basis geometry k (samplingGrade k) early (registeredReservedSeed det reserve) dim power := by
+  let tensor := registeredMaterialTensor n
+  let rates := fun i => MaterialGridKernelCosts.rates basis (book.inverse k i)
+  have matchStart := (registered_physical_election_from (q:=criticalDim n-n) tensor dual basis
+    geometry k (samplingGrade k) 1 1 (registeredReservedSeed det reserve)
+    dim power 1 1 1 1 1 early rates).1
+  rw [← matchStart]
+  unfold samplingAt
+  rw [seed]
+  unfold sampledSeed
+  rw [dimension, exponent]
+  dsimp only [pricedGridParameters]
+  apply original_native_grid_parameters_of_losses
+    (Key₁:=ℕ⊕ℕ) (Atlas₁:=L) (codim₁:=criticalDim n-n) (Manifold₁:=M) tensor dual basis k
+      (samplingGrade k)
+  · intro i
+    rfl
+  · rfl
+  · rfl
+  · intro i
+    fin_cases i
+    · cases reserve <;> rfl
+    · have adjusted := second.trans (registered_reserved_seed_loss det reserve).symm
+      first | exact adjusted | exact congrArg (fun x : ℝ≥0 => (x:ℝ)) adjusted
+
+/-- The elected moment supplies the fine projection derivative, and
+the angular degree covers the original seven-moment rectangles. The
+extra fine slots use their own schedule. -/
+theorem native_sampled_menu_orders {atlas : BufferedScalarAtlas L n M}
+    (geometry : MixedPriceGeometry atlas)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (early : ℕ → Fin 3 → MixedInverseRates) (det : ℕ → Fin 3 → Pos)
+    (dim : ℕ) (power : Pos) (other : ℕ → SamplingLosses Unit) (required : ℕ → ℝ)
+    (collar : MaterialPhaseCollar atlas geometry.window)
+    {orders : ℕ → SamplingOrders} {minimum : ℕ → ℝ} {rawPrice : ℕ → Pos} {metric : Pos}
+    {menu : HistoryMenu Unit Unit} {reserveFloor : HistoryFloor} {k index₀ : ℕ}
+    {book : SpatialGridPriceBook}
+    (quoted : MenuReceipt (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+      atlas geometry collar orders
+        (nativeSampledMenuLoss geometry dual basis early det dim power other required)
+          minimum rawPrice metric menu reserveFloor k index₀ book)
+    (trunc₀ extra : ℕ) :
+    let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+    let depth := nativeGridFeedbackDepth n k
+    let J := quarticFeedbackBase (samplingGrade k) depth 0+3
+    let steps := 2*depth+1
+    let debit := registeredPrimaryReserve ids 7 J (steps+1)
+    let P := samplingAt (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis atlas geometry book k
+    let q := (orders k).moment
+    let degree := (orders k).angle
+    let tail := quarticFeedbackOrder (samplingGrade k) depth
+    let material := nativeSampledMaterialOrder n orders (fun _ => trunc₀) (fun _ => extra) k
+    P = registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
+      dual basis geometry k (samplingGrade k) (early k) (registeredReservedSeed (det k) debit)
+      dim power ∧
+    RegisteredHermiteBudget ids 7 J steps P dim power q material degree ∧
+    ((9/8:ℝ) < P.β*((q:ℝ)+1) ∧
+      RegisteredSourceFields true (0 < trunc₀+1) (registeredFineNeed (M:=M) P+1 ≤ q) ∧
+      registeredIntegralDepth n q (tail+q+5) (trunc₀+1) + (depth-520) ≤ material ∧
+      registeredIntegralDepth n q (tail+q+5) (trunc₀+1) + 1 ≤ material) ∧
+    required k < ((degree+1:ℕ):ℝ)*P.β := by
+  intro ids depth J steps debit P q degree tail material
+  let start := fun i => quarticFeedbackBase (samplingGrade i) (nativeGridFeedbackDepth n i) 0+3
+  let count := fun i => 2*nativeGridFeedbackDepth n i+1
+  let top := fun i => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
+    7 (start i) (count i+1+1)
+  let demand := registeredStageDemand (some top) k (required k)
+  let loss := nativeSampledMenuLoss geometry dual basis early det dim power other required k
+  obtain ⟨_,_,_,seed,_,all⟩ := quoted
+  have rate := sampled_receipt_parameter geometry dual basis k (early k) (det k) dim power
+    debit loss _ book seed rfl rfl rfl
+  have cover : (orders k).Covers loss P := (all ()).1
+  have moment : max (9/8:ℝ) (((registeredFineNeed (M:=M) P+1:ℕ):ℝ)*P.β) <
+      ((q+1:ℕ):ℝ)*P.β := by
+    let live := registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
+      dual basis geometry k (samplingGrade k) (early k) (registeredReservedSeed (det k) debit)
+      dim power
+    have paid : max (9/8:ℝ) (((registeredFineNeed (M:=M) live+1:ℕ):ℝ)*live.β) <
+        ((q+1:ℕ):ℝ)*P.β :=
+      (le_max_right (other k).momentGoal _).trans_lt cover.2.1
+    have same : live = P := rate.symm
+    rwa [same] at paid
+  have enough : (9/8:ℝ) < P.β*((q:ℝ)+1) := by
+    simpa only [Nat.cast_add,Nat.cast_one,mul_comm P.β] using (le_max_left _ _).trans_lt moment
+  have fit : registeredFineNeed (M:=M) P+1 ≤ q := by
+    have bound := lt_of_mul_lt_mul_right ((le_max_right _ _).trans_lt moment) P.beta_pos.le
+    have strict : registeredFineNeed (M:=M) P+1 < q+1 := by exact_mod_cast bound
+    exact Nat.le_of_lt_succ strict
+  let height := registeredIntegralDepth n q (tail+q+5) (trunc₀+1)
+  have limit : height + max (depth-520) 1 ≤ material := le_max_right _ _
+  have jet : height+1 ≤ material := (Nat.add_le_add (Nat.le_refl height) (le_max_right _ _)).trans limit
+  have gap : demand < ((degree+1:ℕ):ℝ)*P.β := by
+    have enlarged : demand ≤ loss.fineExtra := le_max_right _ _
+    have threshold : demand ≤ 1/8 + 3*blockExponent k + loss.fineExtra := by
+      linarith only [enlarged,blockExponent_pos k]
+    exact (threshold.trans (le_max_right _ _)).trans_lt cover.2.2.2.2.1
+  refine ⟨rate,?_,⟨enough,⟨Nat.succ_pos _,fit⟩,?_,jet⟩,
+    (registered_stage_demand_ge _ _ _).trans_lt gap⟩
+  · rw [rate] at enough gap ⊢
+    exact registered_guarded_stage geometry dual basis ids (fun _ => 7) start count k
+      (samplingGrade k) (early k) (det k) dim power q (trunc₀+1) tail material degree
+        (required k) enough jet gap
+  · exact (Nat.add_le_add (Nat.le_refl height) (le_max_left _ _)).trans limit
+
+#print axioms nativeSampledMenuLoss
+#print axioms nativeSampledMaterialOrder
+#print axioms native_sampled_menu_orders
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
