@@ -158,6 +158,8 @@ theorem registered_haar_half_all_scales
       bank.PrepaidGaussianBounds 3 ∧
       (∀ J:ℕ,∃ cost>0,∀ scale∈Icc (0:ℝ) (R/2),book.AngularHaarJets δ₁ 3 scale J cost) ∧
       ∃ V>0,book.PositiveColumnRatio δ₁ 3 V ∧
+      (∃ damping>0,∃ amplitude>0,book.GaussianBounds δ₁ 3 damping amplitude ∧
+        V=bareAngularStressPrice tensor amplitude/(R/2)) ∧
       ∃ K₀>0,(∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
         weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) tensor g
         (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀) ∧
@@ -209,7 +211,7 @@ theorem registered_haar_half_all_scales
       refine ⟨?_,atJet⟩
       simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J)
   refine ⟨δ₁,hδ,small,bank,cash,jetsAll,?_⟩
-  obtain ⟨_,_,amplitude,_,bounds,_⟩ := gauss
+  obtain ⟨damping,hdamping,amplitude,hamplitude,bounds,_⟩ := gauss
   let V := bareAngularStressPrice tensor amplitude/(R/2)
   have hV : 0<V := div_pos (bareAngularStressPrice_pos tensor amplitude) hr
   have ratio := book.positive_column_ratio_of_gaussian positive haar compact small bounds
@@ -218,7 +220,8 @@ theorem registered_haar_half_all_scales
   obtain ⟨U,hU,unit,osc,hOsc,fits⟩ :=
     original_relative_reader_price (atlas:=atlas) (g:=g) basis₀ tensor chart charts met
       V K₁ hV.le hK₁.le
-  exact ⟨V,hV,ratio,K₀,hK₀,zero δ₁ le_rfl,K₁,hK₁,one,U,hU,unit,osc,hOsc,fits,M₀,hM,value,allFloors⟩
+  exact ⟨V,hV,ratio,⟨damping,hdamping,amplitude,hamplitude,bounds,rfl⟩,
+    K₀,hK₀,zero δ₁ le_rfl,K₁,hK₁,one,U,hU,unit,osc,hOsc,fits,M₀,hM,value,allFloors⟩
 
 theorem registered_haar_half_price
     (large : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
@@ -262,7 +265,7 @@ theorem registered_haar_half_price
         ∀ held:ℝ,0<held → ∃ physical>0,book.WholeHaarFloor δ₁ held 3 physical ∧
           ∃ γ>0,bank.CoordinateMargin physical γ := by
   intro book
-  obtain ⟨δ₁,hδ,small,bank,cash,jetsAll,V,hV,ratio,K₀,hK₀,zero,K₁,hK₁,one,U,hU,unit,
+  obtain ⟨δ₁,hδ,small,bank,cash,jetsAll,V,hV,ratio,_,K₀,hK₀,zero,K₁,hK₁,one,U,hU,unit,
       osc,hOsc,fits,M₀,hM,value,allFloors⟩ :=
     registered_haar_half_all_scales large hR charts href imm old regular order
       rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
