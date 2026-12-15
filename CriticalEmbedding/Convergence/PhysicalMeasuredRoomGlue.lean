@@ -51,7 +51,7 @@ theorem measured_thermal_cancellation {I : Type*} [Fintype I] {J : I → Type*}
   ring
 #print axioms measured_thermal_cancellation
 
-variable [BoundarylessManifold Model₁ M] [CompactSpace M] {L : Type*} [Fintype L]
+variable [BoundarylessManifold 𝓘(ℝ,E n) M] [CompactSpace M] {L : Type*} [Fintype L]
 
 /-- The 4w source body and a w flight lie inside the 6w plateau of an
 observer window. This controls all closed bodies at their own points,
