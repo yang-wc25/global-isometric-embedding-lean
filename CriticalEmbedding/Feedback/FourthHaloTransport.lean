@@ -14,7 +14,15 @@ open Installation Installation.NativeAccelerationJets Continuation Endpoint Corr
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
+set_option synthInstance.maxHeartbeats 220000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance signedHaloDualXNorm {n : ℕ} : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance signedHaloDualXSpace {n : ℕ} : NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] ℝ) := inferInstance
+private local instance signedHaloChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance signedHaloChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) := inferInstance
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -32,7 +40,7 @@ private def stamp (a l : Fin n) : ℝ →L[ℝ] ChartForm X :=
 def haloSlotCost (n : ℕ) : ℝ := ∑ a : Fin n, ∑ l : Fin n, ‖stamp a l‖
 
 private theorem haloSlotCost_nonneg : 0 ≤ haloSlotCost n :=
-  Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ (stamp _ _).opNorm_nonneg
+  Finset.sum_nonneg fun a _ ↦ Finset.sum_nonneg fun l _ ↦ (stamp (n:=n) a l).opNorm_nonneg
 
 /-- Recover the entire derivative tensor from actual diagonal and off-diagonal
 entries, paying for the dimension only once, including a zero-dimensional space. -/
@@ -252,7 +260,7 @@ theorem halo_local_signed_price (J : ℕ) :
       (e.symm.continuousOn.continuousAt (e.open_target.mem_nhds hx)).preimage_mem_nhds
         ((isClosed_tsupport _).isOpen_compl.mem_nhds notin)
     filter_upwards [outside,e.open_target.mem_nhds hx] with y hy insideY
-    rw [eq y insideY,materialChartPart_on_target e _ insideY,image_eq_zero_of_notMem_tsupport hy,zero_mul] <;> rfl
+    rw [eq y insideY,materialChartPart_on_target e _ insideY,Function.comp_apply,image_eq_zero_of_notMem_tsupport hy,zero_mul] <;> rfl
   have everywhere : ContDiffOn ℝ ∞ F e.target := by
     intro y hy
     by_cases hit : y ∈ O
