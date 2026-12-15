@@ -1,0 +1,81 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49505117431",
+  "timestamp_utc": "2026-12-15T09:18:08Z",
+  "commit_sha": "1169bfd44224b6910706517b9e181d70cde7cba1",
+  "worker_session": "gh-actions-49505117431",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonRootTargetClosure"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.prescribedMetricWitness_iff_target_clause",
+    "CriticalEmbedding.Endpoint.prescribedMetricTarget_of_connected_draft_witnesses",
+    "CriticalEmbedding.Endpoint.exitPolarizationExponent_nonneg",
+    "CriticalEmbedding.Endpoint.exitPolarizationExponent_fine",
+    "CriticalEmbedding.Endpoint.quarticBlockPrices_book_bounds_of_sum",
+    "CriticalEmbedding.Endpoint.quarticBlockPrices_book_bounds_of_uniform",
+    "CriticalEmbedding.Endpoint.quarticBlockPrices_book_bounds_of_four",
+    "CriticalEmbedding.Endpoint.nativeFirstGridBudget_self_tail",
+    "CriticalEmbedding.Endpoint.quarticComponentSolve_stage3_of_three_stage1",
+    "CriticalEmbedding.Endpoint.quarticFourthForcing_componentSolve_of_three_displaced",
+    "CriticalEmbedding.Endpoint.physicalQuarticPacketSolve_of_two_widths_le_sixteen",
+    "CriticalEmbedding.Endpoint.physicalQuarticPacketSolve_of_three_displaced_quadratics",
+    "CriticalEmbedding.Endpoint.exists_uniform_book_measured_radial_execution",
+    "CriticalEmbedding.Endpoint.connected_witness_of_radial_packet_solve",
+    "CriticalEmbedding.Endpoint.connected_witness_of_radial_three_quadratic_closure",
+    "CriticalEmbedding.Endpoint.prescribedMetricTarget_of_failed_packet_solve",
+    "CriticalEmbedding.Endpoint.prescribedMetricTarget_of_three_quadratic_closure",
+    "CriticalEmbedding.Endpoint.prescribedMetricTarget_of_native_first_grid_closure"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonRootTargetClosure.lean": {
+      "bytes": 102949,
+      "git_blob_sha": "6925183fdc45efa6f9ae204c6d216dd68aba6d0c"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 88.48,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonRootTargetClosure",
+      "exit_code": 0,
+      "duration_sec": 76.92,
+      "output_bytes": 1266973
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.74,
+      "output_bytes": 42129
+    }
+  ]
+}
