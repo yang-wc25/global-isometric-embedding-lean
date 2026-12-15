@@ -15,6 +15,7 @@ open Module GlobalEmbedding.Upgrade SignedPencils.P04
 open scoped Matrix.Norms.Elementwise
 local notation "Model" => CriticalEmbedding.E n
 set_option maxHeartbeats 3400000
+set_option synthInstance.maxHeartbeats 220000
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 open MeasureTheory Metric SignedPencils.P04
@@ -93,7 +94,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.fresh_surd_before_scale
         simpa only [dist_eq_norm] using
           (show dist w.2.2 (outputOrbitJet (room.jet angular) z.val)≤r₀ from
             (le_max_right _ _).trans ((le_max_right _ _).trans hw))
-      exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (stress z.val.1)
+      exact (test z hz w.1 ds w.2.1 dc w.2.2 dj
+        (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) z : Fibre)
         (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
         (by simpa only [sub_self,abs_zero] using T.positive.le)).1
     obtain ⟨h₀,hp,δ,dp,consume⟩ :=
