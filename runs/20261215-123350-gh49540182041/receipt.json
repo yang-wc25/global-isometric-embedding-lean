@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49540182041",
+  "timestamp_utc": "2026-12-15T12:34:40Z",
+  "commit_sha": "b0a4a56e99b8dd09c97ba633ed2f4997b3e5730d",
+  "worker_session": "gh-actions-49540182041",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonPrimaryStrainAndTariff"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.PhysicalBand.pricedGridParameters_primary_strain_margin",
+    "CriticalEmbedding.Feedback.PhysicalBand.pricedGridParameters_exists_terminal_depth",
+    "CriticalEmbedding.Feedback.PhysicalBand.bandWidth_sq_ge_blockDelta",
+    "CriticalEmbedding.Feedback.PhysicalBand.bandWidth_spatialPrimary_ratio",
+    "CriticalEmbedding.Feedback.PhysicalBand.roomCapFit_of_menu_tags",
+    "CriticalEmbedding.Feedback.PhysicalBand.roomCapFit_of_menu_totals",
+    "CriticalEmbedding.Feedback.PhysicalBand.roomCapFit_of_capacity_menu",
+    "CriticalEmbedding.Feedback.PhysicalBand.exists_primary_capacity_menu_history_plan",
+    "CriticalEmbedding.Feedback.PhysicalBand.doubleVisitPhase_forcingJet",
+    "CriticalEmbedding.Feedback.PhysicalBand.owner_homogeneous_strain_of_depth_reconstruction",
+    "CriticalEmbedding.Feedback.PhysicalBand.owner_homogeneous_strain_of_reconstructed_gaussian",
+    "CriticalEmbedding.Feedback.PhysicalBand.owner_homogeneous_strain_of_complex_defect",
+    "CriticalEmbedding.Feedback.PhysicalBand.owner_homogeneous_strain_of_terminal_projection",
+    "CriticalEmbedding.Feedback.PhysicalBand.owner_homogeneous_strain_of_charged_delayed_return",
+    "CriticalEmbedding.Feedback.PhysicalBand.exists_same_site_primary_package_of_capacity_menu_and_reconstruction",
+    "CriticalEmbedding.Feedback.PhysicalBand.exists_same_site_primary_package_of_menu_tags_and_reconstruction",
+    "CriticalEmbedding.Feedback.PhysicalBand.exists_same_site_primary_package_of_capacity_menu_and_terminal_return",
+    "CriticalEmbedding.Feedback.PhysicalBand.exists_same_site_primary_package_of_menu_tags_and_terminal_return",
+    "CriticalEmbedding.Feedback.PhysicalBand.exists_same_site_primary_package_of_capacity_menu_at_terminal_depth"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonPrimaryStrainAndTariff.lean": {
+      "bytes": 82349,
+      "git_blob_sha": "17f095d32b56b3e9a32300841e1e5a1e5841be27"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 49.64,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonPrimaryStrainAndTariff",
+      "exit_code": 0,
+      "duration_sec": 44.46,
+      "output_bytes": 2975152
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.89,
+      "output_bytes": 43867
+    }
+  ]
+}
