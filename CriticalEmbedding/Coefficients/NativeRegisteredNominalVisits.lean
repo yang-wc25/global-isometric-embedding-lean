@@ -1,4 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeRegisteredHaarChoice
+import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
+import CriticalEmbedding.Convergence.PhysicalMaterialPhaseCollars
+import CriticalEmbedding.Feedback.ChargedAtlasComparison
 
 /-!
 # Nominal visits for the parameter used in the installed history
@@ -294,6 +297,65 @@ theorem registered_nominal_visits_of_rooms
     total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass
 
 #print axioms registered_nominal_visits_of_rooms
+
+/-- Enlarge the physical support of the *original* outer cutoff inside
+its own chart. The partition is already carried by that support, by the
+plateau equality at the point itself. The displacement tolerance is
+paid on the enlarged windows, before choosing any native center. -/
+theorem registered_visit_geometry
+    (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i)) :
+    ∃ geometry : MixedPriceGeometry atlas,
+      (∀ i, tsupport (atlas.part i) ⊆ geometry.window i) ∧
+      (∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i)) ∧
+      (∀ i, atlas.observationBody i ⊆ interior (geometry.window i)) ∧
+      ∃ collar : MaterialPhaseCollar atlas geometry.window,
+      ∃ δₐ > 0, δₐ ≤ (collar.radius:ℝ) ∧
+      ∃ A : ℝ, 1 ≤ A ∧ ChargedAtlasComparisonNear atlas geometry δₐ A := by
+  have same (i : «ι») : originalCutoffBody atlas chart i = atlas.observationBody i := by
+    change (extChartAt IM (chart i)).symm '' tsupport (atlas.cutoff i) =
+      (atlas.chart i).toPartialEquiv.symm '' tsupport (atlas.cutoff i)
+    rw [charted i]
+  have carried (i : «ι») : tsupport (atlas.part i) ⊆ atlas.observationBody i := by
+    intro x hx
+    have one : atlas.cutoff i (atlas.chart i x) = 1 :=
+      atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
+    exact ⟨atlas.chart i x,subset_tsupport _ (one.trans_ne one_ne_zero),
+      (atlas.chart i).left_inv (atlas.subordinate i hx)⟩
+  choose W compact pad contained using fun i =>
+    exists_compact_between (atlas.compact_observationBody i)
+      (atlas.chart i).open_source (atlas.observationBody_subset_source i)
+  let geometry : MixedPriceGeometry atlas := ⟨W,fun i => (compact i).isClosed,contained⟩
+  obtain ⟨collar⟩ := exists_materialPhaseCollar atlas geometry.window geometry.closed geometry.inside
+  obtain ⟨δ,hδ,A,hA,compare⟩ := original_charged_chart_displacement_near atlas geometry
+  refine ⟨geometry,fun i => (carried i).trans ((pad i).trans interior_subset),?_,pad,
+    collar,min δ (collar.radius:ℝ),lt_min hδ collar.radius.property,min_le_right _ _,A,hA,?_⟩
+  · intro i
+    rw [same i]
+    exact pad i
+  · intro centers scale o i p x y
+    exact fun hp hx hy hpo dx dy =>
+      compare centers scale o i p x y hp hx hy hpo
+        (dx.trans (min_le_left _ _)) (dy.trans (min_le_left _ _))
+
+/-- Pick one preferred atlas, including its actual chart centers, for
+the signed room election, the price book and subsequent installation. -/
+theorem exists_registered_visit_atlas :
+    ∃ (indices : Finset M) (A : BufferedScalarAtlas indices n M),
+      (∀ i w, |A.cutoff i w| ≤ 1) ∧
+      (∀ i : indices, (A.chart i).toPartialEquiv = extChartAt IM (i : M)) ∧
+      ∃ geometry : MixedPriceGeometry A,
+        (∀ i, tsupport (A.part i) ⊆ geometry.window i) ∧
+        (∀ i, originalCutoffBody A (fun i : indices => (i:M)) i ⊆ interior (geometry.window i)) ∧
+        (∀ i, A.observationBody i ⊆ interior (geometry.window i)) ∧
+        ∃ collar : MaterialPhaseCollar A geometry.window,
+        ∃ δₐ > 0, δₐ ≤ (collar.radius:ℝ) ∧
+        ∃ price : ℝ, 1 ≤ price ∧ ChargedAtlasComparisonNear A geometry δₐ price := by
+  obtain ⟨indices,A,cut,charted⟩ := exists_preferred_unit_bufferedScalarAtlas (n:=n) (M:=M)
+  exact ⟨indices,A,cut,charted,registered_visit_geometry
+    (chart:=fun i : indices => (i:M)) (atlas:=A) charted⟩
+
+#print axioms registered_visit_geometry
+#print axioms exists_registered_visit_atlas
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
