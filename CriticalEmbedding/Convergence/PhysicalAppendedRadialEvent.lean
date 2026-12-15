@@ -106,9 +106,9 @@ theorem mixed_pair_remez {k n i j:ℕ} (Q:MvPolynomial (Fin (k+2)) ℝ)
     · intro hz
       exact ⟨hz.1.2,hz.2⟩
   have recast:{z:ℝ×ℝ| |MvPolynomial.eval (Fin.cons (α z.2) (Fin.cons (α z.1) tail)) Q|≤t}=smallSet:=by
-    ext z; change _ ↔ |F (move z)|≤t;rw [value]
+    ext z; change _ ↔ |F (move z)|≤t; rw [value]; exact Iff.rfl
   change _≤_
-  rw [recast,show ν.prod ν=mass.restrict box from Measure.prod_restrict _ _ _ _,
+  rw [recast,show ν.prod ν=mass.restrict box from Measure.prod_restrict _ _,
     Measure.restrict_apply ms,same,←Measure.restrict_apply (moveMeas me),←Measure.map_apply moveMeas me]
   calc
     _ ≤ ((ENNReal.ofReal (a⁻¹^2)) • mass) event := reg event
