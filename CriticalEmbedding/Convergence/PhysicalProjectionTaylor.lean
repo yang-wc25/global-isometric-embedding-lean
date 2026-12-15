@@ -129,19 +129,20 @@ theorem first_contact {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     exact (mul_le_mul_of_nonneg_left cell d.property.le).trans
       (by rw [mul_comm _ u]; exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_left d.property.le unit) pay)
 
-section Projection
-variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {q : ℕ} {Ω K Z : Set X} {d b : Pos} {A R L : ℝ} {c : X}
+set_option Elab.async false
 
 /-- On the actual kernel stress only the first variation of the moving
 projection is reserved. This price includes all derivatives of the
 residual against the original, unfrozen, source. -/
-theorem projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
+theorem projected_residual
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {q : ℕ} {Ω K Z : Set X} {d b : Pos} {A R L : ℝ} {c : X}
+    (met : S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
     (op : IsOpen Ω) (inside : K ⊆ Ω) (cvx : Convex ℝ K) (hz : Z ⊆ K)
     (center : c ∈ K) (width : (d:ℝ) ≤ b) («near» : ∀ z ∈ Z, ‖z-c‖ ≤ R*(d:ℝ))
     (H : X → StrongDual ℝ S) (ambient : ForcingJet N d Ω Z H L)
     (s : S) (live : s ∈ (row c).ker) :
-    let P : X → S →L[ℝ] S := fun x ↦ metricKernelProjection met (row x)
+    let P : X → S →L[ℝ] S := (metricKernelProjection met) ∘ row
     let f := fun y ↦ H y (P y s) - H y s - H y (fderiv ℝ P c (y-c) s)
     let amount := (max 1 R)^2*((d:ℝ)^2/(b:ℝ))*A
     ContDiffOn ℝ ∞ P Ω → ForcingJet (N+1) b Ω K (fderiv ℝ P) A →
@@ -165,13 +166,16 @@ theorem projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X → S �
 
 /-- The two physical quadratures use exactly the same frame, centre and
 prepaid projection jet. No positivity of the source price is needed. -/
-theorem half_projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
+theorem half_projected_residual
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {q : ℕ} {Ω K Z : Set X} {d b : Pos} {A R L : ℝ} {c : X}
+    (met : S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
     (op : IsOpen Ω) (inside : K ⊆ Ω) (cvx : Convex ℝ K) (hz : Z ⊆ K)
     (center : c ∈ K) (width : (d:ℝ) ≤ b) («near» : ∀ z ∈ Z, ‖z-c‖ ≤ R*(d:ℝ))
     (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S))
     {body : Set X} (ambient : IntegerReturnInput Ω Z body d N L T) (nonneg : 0 ≤ L)
     (s : S) (live : s ∈ (row c).ker) :
-    let P : X → S →L[ℝ] S := fun x ↦ metricKernelProjection met (row x)
+    let P : X → S →L[ℝ] S := (metricKernelProjection met) ∘ row
     let remainder := fun (H : X → StrongDual ℝ S) (y : X) ↦
       H y (P y s)/2 - H y s/2 - H y (fderiv ℝ P c (y-c) s)/2
     let price := (2:ℝ)^N*L*(‖s‖*((max 1 R)^2*((d:ℝ)^2/(b:ℝ))*A))/2
@@ -184,7 +188,7 @@ theorem half_projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X �
       ForcingJet N d Ω Z (remainder G) price := by
     have full : ForcingJet N d Ω Z G L := ⟨gm,gm.of_le (by simp),nonneg,bp⟩
     have left := projected_residual met row op inside cvx hz center width «near» G full s live smooth jet
-    refine (ForcingJet.congr op sub (ForcingJet.scale op sub (1/2:ℝ) left) ?_).increase ?_
+    refine (ForcingJet.congr (g:=remainder G) op sub (ForcingJet.scale op sub (1/2:ℝ) left) ?_).increase ?_
     · intro y _
       change G y (P y s)/2 - G y s/2 - G y (fderiv ℝ P c (y-c) s)/2 =
         (1/2:ℝ)*(G y (P y s) - G y s - G y (fderiv ℝ P c (y-c) s))
@@ -195,7 +199,6 @@ theorem half_projected_residual (met : S ≃L[ℝ] StrongDual ℝ S) (row : X �
   exact ⟨charge T.1 ambient.1 (fun p hp x hx ↦ (ambient.2.2.2 p hp x hx).1),
     charge T.2 ambient.2.1 (fun p hp x hx ↦ (ambient.2.2.2 p hp x hx).2)⟩
 
-end Projection
 #print axioms centered_shift
 #print axioms first_contact
 #print axioms projected_residual
