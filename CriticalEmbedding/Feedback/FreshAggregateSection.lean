@@ -130,7 +130,7 @@ theorem fresh_germ_native_price
     fresh_rows_section_price (n:=n) (h:=h) met positive (J+1) B K
   let sharp : StrongDual ℝ V →L[ℝ] V :=
     (InnerProductSpace.toDual ℝ V).symm.toContinuousLinearEquiv.toContinuousLinearMap
-  let C := (2:ℝ)^(J+1)*2*(‖sharp‖*(|(-1/2:ℝ)|*((2:ℝ)^(J+1)*U)))
+  let C := (2:ℝ)^(J+1)*2*(‖sharp‖*(|(-1/2:ℝ)| *((2:ℝ)^(J+1)*U)))
   have hC : 0 ≤ C := by dsimp only [C]; positivity
   refine ⟨C,hC,?_⟩
   intro site o N P j d force Q same rows fr ri paid germ
@@ -152,7 +152,7 @@ theorem fresh_germ_native_price
   have coeff := ForcingJet.linear ho Subset.rfl sharp half
   have value := ForcingJet.bilinear ho Subset.rfl (ContinuousLinearMap.id ℝ (V →L[ℝ] Y))
     ContinuousLinearMap.norm_id_le frame coeff
-  have unit : (2:ℝ)^(J+1)*2*(‖sharp‖*(|(-1/2:ℝ)|*((2:ℝ)^(J+1)*(Q/(d:ℝ)^j)*U))) =
+  have unit : (2:ℝ)^(J+1)*2*(‖sharp‖*(|(-1/2:ℝ)| *((2:ℝ)^(J+1)*(Q/(d:ℝ)^j)*U))) =
       C*Q/(d:ℝ)^j := by dsimp only [C]; ring
   rw [unit] at value
   let f := P.field ∘ ((site.chart o).symm : X → M)
