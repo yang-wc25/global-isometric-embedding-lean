@@ -147,10 +147,6 @@ private theorem appended_gram_rectangular {A B : QuarticWeight n M} {pa : Weight
     Sum.elim_inl,Sum.elim_inr,Prod.fst_zero,Prod.snd_zero,inner_zero_left,inner_zero_right,
     add_zero,zero_add,sub_zero,zero_div,ite_self,Finset.sum_const_zero] at eq
   rw [eq]
-  apply Finset.sum_congr rfl; intro i _
-  apply Finset.sum_congr rfl; intro j _
-  dsimp only [x, y]
-  congr 1 <;> (split_ifs <;> rfl)
 
 theorem MixedPhysicalWeight.observedGram_append_right (A B C : Weight)
     (zero : C.weight.mean = 0) (φ : κ → X → ℝ) (wave : κ → ℝ)
@@ -428,6 +424,7 @@ theorem secondary_palette_pullback {C₂ C₃ : Type*}
     let C := returnSourceRegion R₃ O₃ B
     occupiedFeedbackPalette U (V.appendModes W) Z' 2 B ⊆
       U.occupiedLetters (returnSourceRegion R₂ O₂ C) ∪ W.occupiedLetters C := by
+  classical
   intro C
   have lift (A : Set M) (le : A ⊆ C) : U.occupiedLetters A ∪
       (V.appendModes W).occupiedLetters A ⊆
