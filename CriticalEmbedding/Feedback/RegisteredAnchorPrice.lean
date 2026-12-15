@@ -146,8 +146,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_anchor_price
     rw [stress,met]
     exact (bought.2.2.2.2.2.2.2.2.2.2.2.1 (addr p) hp.2).1
   have hy : y.val ∈ N.domain := inside (mem_closedBall_self t.2.le)
-  have angle : ContDiffOn ℝ ∞ (fun p => src.chart (1,cell.angle (addr p))) guard :=
-    src.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (smooth.2.2.2.comp track maps))
+  have angle : ContDiffOn ℝ ∞ (fun p => src.chart (1,cell.angle (addr p))) guard := by
+    intro p hp
+    have regular : ContDiffAt ℝ ∞ (fun q => src.chart (1,cell.angle (addr q))) p :=
+      src.chart.contDiff.contDiffAt.comp p
+        (contDiffAt_const.prodMk ((smooth.2.2.2.contDiffAt (opened.mem_nhds hp.2)).comp p
+          (track.contDiffAt (og.mem_nhds hp))))
+    exact regular.contDiffWithinAt
   let G : NativeAngularField (Z:=NativeMarkSource 96 cell.d) N basis (fderiv ℝ N.row)
       face (y.val,shift y.val) :=
     ⟨guard,og,⟨hy,bought.1⟩,fun _ h' => h'.1,fun p => cell.right (addr p),
