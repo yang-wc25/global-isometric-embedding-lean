@@ -25,24 +25,24 @@ variable {n h : ℕ} {Fibre : Type} [NormedAddCommGroup Fibre] [InnerProductSpac
 
 local notation "Model" => CriticalEmbedding.E n
 
-variable {m dim : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace Model M]
-  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Model) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,Model) M]
+variable {m dim : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,(CriticalEmbedding.E n)) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,(CriticalEmbedding.E n)) M]
   {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
   {f : M → CriticalEmbedding.E dim}
   {B : Set A} {mat : A → M} {names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (dim-n))}
-  {room : ReferenceOutputRoom f B mat names}
+  {room : ReferenceOutputRoom (n:=n) (M:=M) f B mat names}
 local notation "JOut" => CriticalEmbedding.E h
 local notation "RawOut" => (CriticalEmbedding.E (m+1) × CriticalEmbedding.E dim)
 local notation "Stem" => A × (JOut →L[ℝ] JOut)
 local notation "FamilyRaw" => Stem × ((Fibre →L[ℝ] JOut) × (Model →L[ℝ] Fibre →L[ℝ] JOut))
-variable {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model}
+variable {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)}
     {metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre}
-    {basis : Basis (Fin n) ℝ Model}
-    {packet : A → Fibre →L[ℝ] RawOut} {angular : A → Model →L[ℝ] Fibre →L[ℝ] RawOut}
+    {basis : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {packet : A → Fibre →L[ℝ] (CriticalEmbedding.E (m+1) × CriticalEmbedding.E dim)} {angular : A → (CriticalEmbedding.E n) →L[ℝ] Fibre →L[ℝ] (CriticalEmbedding.E (m+1) × CriticalEmbedding.E dim)}
     {σ₀ : A → Fibre} {sg : A → ℝ} {μ : B → ∀ d, Measure (NativeMarkSource 96 d)}
     {L : B → ∀ d, Set (NativeMarkSource 96 d)} {r : ℝ}
-    (T : ReferenceOutputRoom.SamplingTemplate room tensor metric basis packet angular σ₀ sg μ L r)
+    (T : ReferenceOutputRoom.SamplingTemplate (n:=n) (M:=M) room tensor metric basis packet angular σ₀ sg μ L r)
 
 private theorem registered_template_store
     (hC : ContinuousOn packet B) (hD : ContinuousOn angular B) :
