@@ -41,6 +41,48 @@ local notation "Back" => (JOut →L[ℝ] Fibre)
 def freshCellFrequency (w : JRaw) (u : NativeMarkSource r cell.d) : StrongDual ℝ Model :=
   src.chart (1,cell.angle (w,cell.sectionPoint w + u))
 
+
+private theorem fresh_anchor_buffer {U : Type*} [MetricSpace U] [ProperSpace U]
+    {B V : Set U} (cb : IsCompact B) (inside : V ⊆ B) {cap : ℝ} (cp : 0 < cap) :
+    ∃ W : Set U, IsCompact W ∧ (∀ w ∈ W, ∃ v ∈ V, dist w v ≤ cap) ∧
+      (∀ v ∈ V, ∀ w, dist w v ≤ cap/2 → w ∈ W) := by
+  refine ⟨cthickening (cap/2) V,
+    isCompact_of_isClosed_isBounded isClosed_cthickening (cb.isBounded.subset inside).cthickening,?_,?_⟩
+  · intro w hw
+    have hl : w ∈ thickening cap V :=
+      cthickening_subset_thickening' cp (half_lt_self cp) V hw
+    obtain ⟨v,hv,h⟩ := mem_thickening_iff.mp hl
+    exact ⟨v,hv,h.le⟩
+  · intro v hv w hw
+    exact mem_cthickening_of_dist_le w v (cap/2) V hv hw
+
+private theorem fresh_anchor_close {U T : Type*} [MetricSpace U] [MetricSpace T]
+    {Y : Type*} [NormedAddCommGroup Y] {cap : ℝ} (cp : 0 < cap)
+    {W : Set U} {L : Set T} (cw : IsCompact W) (cl : IsCompact L)
+    (f : U × (ℝ × T) → Y) (cf : ContinuousOn f (W ×ˢ (Icc (0:ℝ) cap ×ˢ L)))
+    {ε : ℝ} (hp : 0 < ε) :
+    ∃ r₁ > (0:ℝ), r₁ ≤ cap/2 ∧ ∀ v, ∀ a ∈ W, ∀ b ∈ W,
+      dist a v ≤ r₁ → dist b v ≤ r₁ → ∀ u ∈ Icc (0:ℝ) r₁,∀ θ ∈ L,
+        ‖f (b,u,θ)-f (a,0,θ)‖ < ε := by
+  let tube := W ×ˢ (Icc (0:ℝ) cap ×ˢ L)
+  have ct : IsCompact tube := cw.prod (isCompact_Icc.prod cl)
+  obtain ⟨δ,dp,close⟩ := Metric.uniformContinuousOn_iff.mp (ct.uniformContinuousOn_of_continuous cf) ε hp
+  let r₁ := min (cap/2) (δ/3)
+  have rp : 0 < r₁ := lt_min (half_pos cp) (by linarith)
+  have small : r₁ ≤ cap/2 := min_le_left _ _
+  have few : r₁ ≤ δ/3 := min_le_right _ _
+  refine ⟨r₁,rp,small,?_⟩
+  intro v a in₁ b in₂ h₁ h₂ u hu θ hθ
+  have inc : (b,u,θ) ∈ tube :=
+    ⟨in₂,⟨hu.1,hu.2.trans (small.trans (half_le_self cp.le))⟩, hθ⟩
+  have ref : (a,0,θ) ∈ tube := ⟨in₁,⟨le_rfl,cp.le⟩,hθ⟩
+  have closeEnough : dist (b,u,θ) (a,0,θ) < δ := by
+    rw [Prod.dist_eq,Prod.dist_eq,dist_self,dist_zero_right,Real.norm_eq_abs,abs_of_nonneg hu.1]
+    refine max_lt ((dist_triangle_right b a v).trans_lt ?_) (max_lt ?_ dp)
+    · linarith only [h₁,h₂,few,dp]
+    · linarith only [hu.2,few,dp]
+  simpa only [dist_eq_norm] using close _ inc _ ref closeEnough
+
 private theorem fresh_anchor_rank (dim : finrank ℝ Fibre = h + n)
     (C : Fibre →L[ℝ] JOut) (R : Back)
     (eq : C.comp R = ContinuousLinearMap.id ℝ JOut) : finrank ℝ C.ker = n := by
@@ -72,14 +114,11 @@ theorem fresh_surd_anchor
   intro ξ
   letI : ProperSpace JRaw := FiniteDimensional.proper ℝ JRaw
   letI : ProperSpace Back := FiniteDimensional.proper ℝ Back
-  let W := cthickening (cap/2) V
-  have cw : IsCompact W :=
-    isCompact_of_isClosed_isBounded isClosed_cthickening (cb.isBounded.subset inside).cthickening
+  obtain ⟨W,cw,witness,core⟩ := fresh_anchor_buffer cb inside cp
   have good : ∀ w ∈ W, cell.works tensor metric basis src μ L₀ w := by
     intro w hw
-    obtain ⟨v,hv,h⟩ := mem_thickening_iff.mp
-      (cthickening_subset_thickening' cp (half_lt_self cp) V hw)
-    exact paid v hv w h.le
+    obtain ⟨v,hv,h⟩ := witness w hw
+    exact paid v hv w h
   let eval₀ : JRaw × Back → (JOut →L[ℝ] JOut) := fun p => p.1.2.1.comp p.2
   have ce : Continuous eval₀ :=
     (continuous_fst.comp (continuous_snd.comp continuous_fst)).clm_comp continuous_snd
@@ -107,7 +146,6 @@ theorem fresh_surd_anchor
     simpa only [ξ,freshCellFrequency,add_zero] using rank
 
   let tube := W ×ˢ (Icc (0:ℝ) cap ×ˢ L₀)
-  have ct : IsCompact tube := cw.prod (isCompact_Icc.prod cl)
   let f : JRaw × (ℝ × NativeMarkSource r cell.d) → StrongDual ℝ Model :=
     fun p => ξ p.1 (p.2.1 • p.2.2)
   have cf : ContinuousOn f tube := by
@@ -129,29 +167,17 @@ theorem fresh_surd_anchor
     have angle := (rg.2.2.2.continuousOn.continuousAt (og.mem_nhds hit)).comp point
     exact (src.chart.continuous.continuousAt.comp (continuousAt_const.prodMk angle)).continuousWithinAt
   intro ε hp
-  obtain ⟨δ,dp,close⟩ := Metric.uniformContinuousOn_iff.mp (ct.uniformContinuousOn_of_continuous cf) ε hp
-  let r₁ := min (cap/2) (δ/3)
-  have rp : 0 < r₁ := lt_min (half_pos cp) (by linarith)
-  have small : r₁ ≤ cap/2 := min_le_left _ _
-  have few : r₁ ≤ δ/3 := min_le_right _ _
+  obtain ⟨r₁,rp,small,close⟩ := fresh_anchor_close cp cw cl f cf hp
   refine ⟨r₁,rp,small,?_⟩
   intro v hv w₁ w₂ h₁ h₂ R rn eq
-  have in₁ : w₁ ∈ W := mem_cthickening_of_dist_le _ _ _ _ hv (h₁.trans small)
-  have in₂ : w₂ ∈ W := mem_cthickening_of_dist_le _ _ _ _ hv (h₂.trans small)
+  have in₁ := core v hv w₁ (h₁.trans small)
+  have in₂ := core v hv w₂ (h₂.trans small)
   have out : (w₁,R) ∈ S₁ := by
     refine ⟨⟨in₁,?_⟩,eq⟩
     simpa only [mem_closedBall,dist_zero_right] using rn
   refine ⟨⟨(w₁,R),out,rfl⟩,?_⟩
   intro u hu θ hθ
-  have inc : (w₂,u,θ) ∈ tube :=
-    ⟨in₂,⟨hu.1,hu.2.trans (small.trans (half_le_self cp.le))⟩, hθ⟩
-  have ref : (w₁,0,θ) ∈ tube := ⟨in₁,⟨le_rfl,cp.le⟩,hθ⟩
-  have closeEnough : dist (w₂,u,θ) (w₁,0,θ) < δ := by
-    rw [Prod.dist_eq,Prod.dist_eq,dist_self,dist_zero_right,Real.norm_eq_abs,abs_of_nonneg hu.1]
-    refine max_lt ((dist_triangle_right w₂ w₁ v).trans_lt ?_) (max_lt ?_ dp)
-    · linarith only [h₁,h₂,few,dp]
-    · linarith only [hu.2,few,dp]
-  simpa only [f,zero_smul,dist_eq_norm] using close _ inc _ ref closeEnough
+  simpa only [f,zero_smul] using close v w₁ in₁ w₂ in₂ h₁ h₂ u hu θ hθ
 
 #print axioms fresh_surd_anchor
 end Anchor
