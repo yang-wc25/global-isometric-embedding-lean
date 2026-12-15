@@ -254,12 +254,13 @@ theorem signed_observed {J : ℕ} {v : Pos} (hv : (v:ℝ) ≤ 1)
   · have germ := (notMem_tsupport_iff_eventuallyEq.mp live).comp_tendsto
       (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds target))
     obtain ⟨O,sub,op,hit⟩ := mem_nhds_iff.mp germ
-    have zero : fee = 0 := by simp only [fee,activeCap,if_neg live]
+    have zero : fee = 0 := by unfold fee activeCap; exact if_neg live
     rw [zero,zero_mul]
     refine ⟨O,op,hit,ForcingJet.congr op (Set.singleton_subset_iff.mpr hit) ForcingJet.zero ?_⟩
     intro y hy
-    rw [show χ ((L.chart b).symm y) = 0 from sub hy,zero_mul] <;> rfl
-  have feeEq : fee = ownerObserverPrice L o R J c := by simp only [fee,activeCap,if_pos live]
+    change χ (ob.symm y) * fourthProjection L o R U V Z b u w y = 0
+    rw [show χ (ob.symm y) = 0 from sub hy,zero_mul]
+  have feeEq : fee = ownerObserverPrice L o R J c := by unfold fee activeCap; exact if_pos live
   rw [feeEq]
   obtain ⟨x,hx,same⟩ := supp live
   let e := L.chart o
@@ -290,7 +291,8 @@ theorem signed_observed {J : ℕ} {v : Pos} (hv : (v:ℝ) ≤ 1)
   have paid := ForcingJet.pullback R.openDomain openW one g (reg.mono Set.inter_subset_left) maps
     hv (L.transition J) nn (by
       intro y hy p h1 h2
-      obtain rfl : y = z := Set.mem_singleton_iff.mp hy
+      have hyz : y = z := Set.mem_singleton_iff.mp hy
+      subst y
       exact transition.2 L.center L.scale L.smallScale o b z hz (window ⟨x,hx,same⟩) p h1 (by omega)) onlyCenter
   refine ⟨W,openW,mem,ForcingJet.congr openW one (paid.bilinear_component openW one u w) ?_⟩
   intro y hy
