@@ -292,8 +292,12 @@ private theorem gramStress_contDiff (he : e ∈ maximalAtlas IM ∞ M) (W : Quar
     (QuarticPacketFamily.ofWeights (fun _ ↦ W)).field_smooth 0
   have hA := ((contDiffOn_infty_iff_fderiv_of_isOpen N.openDomain).mp
     ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn.mono N.inside)).2
+  letI : NormedAddCommGroup ((X →L[ℝ] Y) →L[ℝ] ChartForm X) :=
+    pulseMapNorm (X →L[ℝ] Y) (ChartForm X)
+  letI : NormedSpace ℝ ((X →L[ℝ] Y) →L[ℝ] ChartForm X) :=
+    pulseMapSpace (X →L[ℝ] Y) (ChartForm X)
   exact (integerFeedbackStressRead N.stress).contDiff.comp_contDiffOn
-    ((gramReader.contDiff.comp_contDiffOn hA).clm_apply hA)
+    (((gramReader (n:=n)).contDiff.comp_contDiffOn hA).clm_apply hA)
 
 theorem gramStress_apply (he : e ∈ maximalAtlas IM ∞ M) (W : QuarticWeight n M)
     {y : X} (hy : y ∈ N.domain) (u v : X) :
@@ -308,7 +312,7 @@ theorem gramStress_apply (he : e ∈ maximalAtlas IM ∞ M) (W : QuarticWeight n
   change integerFeedbackStressRead N.stress (gramReader A A) _ = _
   rw [integerFeedbackStressRead_product]
   change (inner ℝ (A u) (A v) + inner ℝ (A v) (A u))/2 = _
-  rw [real_inner_comm (A v) (A u)]
+  rw [show inner ℝ (A v) (A u) = inner ℝ (A u) (A v) from real_inner_comm _ _]
   simp only [hv]
   ring
 
