@@ -75,7 +75,7 @@ theorem inner_graph_price (C₀ : S →L[ℝ] Yout)
         ‖rankQKernelGraph C₀ C' q‖ ≤ bound*‖q‖ := by
   letI : ProperSpace (S →L[ℝ] Yout) := FiniteDimensional.proper ℝ _
   let pool := {C' : S →L[ℝ] Yout | ∃ C ∈ family, ‖C'-C‖ ≤ ρ/2}
-  have hull : IsCompact (closure pool) := by
+  have poolCompact : IsCompact (closure pool) := by
     have large : IsCompact (Metric.cthickening (ρ/2) K) := compact.cthickening
     apply large.of_isClosed_subset isClosed_closure
     refine closure_minimal ?_ large.isClosed
@@ -92,7 +92,7 @@ theorem inner_graph_price (C₀ : S →L[ℝ] Yout)
       ((add_le_add close₀.le small).trans_eq (add_halves ρ))
   have regular : ContinuousOn (rankQKernelGraph C₀) (closure pool) :=
     fun C' hw => (schur_graphs_smooth_at_pivot C₀ C' (secure C' hw)).1.continuousAt.continuousWithinAt
-  obtain ⟨A₀,fee⟩ := hull.exists_bound_of_continuousOn regular
+  obtain ⟨A₀,fee⟩ := poolCompact.exists_bound_of_continuousOn regular
   refine ⟨max A₀ 0,le_max_right _ _,?_⟩
   intro C hc C' near₀ q
   have hx : C' ∈ closure pool := subset_closure ⟨C,hc,near₀⟩
