@@ -28,19 +28,44 @@ variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDim
 def chargeTensor (j:S≃ₗ[ℝ]SymmetricSquare X) :
     (X→L[ℝ]ℝ)→L[ℝ](X→L[ℝ]ℝ)→L[ℝ](S→L[ℝ]ℝ) := ambientMixedAngularPencil j
 
+/-- Specialize only after the two operator slots have been paid. The
+norm is the original operator norm, with the spaces kept abstract. -/
+def bilinearRowFee {V W:Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] (T:V→L[ℝ]V→L[ℝ]W) : ℝ := ‖T‖
+
+private theorem bilinearRowFee_nonneg {V W:Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] (T:V→L[ℝ]V→L[ℝ]W) :
+    0≤bilinearRowFee T := T.opNorm_nonneg
+
+def chargeTensorFee (j:S≃ₗ[ℝ]SymmetricSquare X) : ℝ :=
+  bilinearRowFee (V:=StrongDual ℝ X) (W:=StrongDual ℝ S) (chargeTensor j)
+
+theorem chargeTensorFee_nonneg (j:S≃ₗ[ℝ]SymmetricSquare X) : 0≤chargeTensorFee j :=
+  bilinearRowFee_nonneg (V:=StrongDual ℝ X) (W:=StrongDual ℝ S) (chargeTensor j)
+
+private theorem paid_bilinear_row {V W:Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {Ω K:Set X} {b:Pos} (op:IsOpen Ω) (sub:K⊆Ω)
+    (T:V→L[ℝ]V→L[ℝ]W) {u v:X→V} {A B:ℝ}
+    (u₀:ForcingJet N b Ω K u A) (v₀:ForcingJet N b Ω K v B) :
+    ForcingJet N b Ω K (fun z ↦ T (u z) (v z)) ((2:ℝ)^N*(bilinearRowFee T*A)*B) := by
+  let R := ContinuousLinearMap.id ℝ (V→L[ℝ]W)
+  have one:‖R‖≤1 := ContinuousLinearMap.norm_id_le
+  exact ForcingJet.bilinear op sub R one (ForcingJet.linear op sub T u₀) v₀
+
 theorem charged_mixed (j:S≃ₗ[ℝ]SymmetricSquare X)
     {Ω K:Set X} {b:Pos} (op:IsOpen Ω) (sub:K⊆Ω)
     {u v : X→StrongDual ℝ X} {k : X→S} {U V A:ℝ}
     (u₀:ForcingJet N b Ω K u U) (v₀:ForcingJet N b Ω K v V) (k₀:ForcingJet N b Ω K k A) :
     let t := (2:ℝ)^N
     ForcingJet N b Ω K (fun z ↦ mixedStressCovector j (u z) (v z) (k z))
-      (t*(t*(‖chargeTensor j‖*U)*V)*A) := by
+      (t*(t*(chargeTensorFee j*U)*V)*A) := by
   intro t
-  let R := ContinuousLinearMap.id ℝ ((X→L[ℝ]ℝ)→L[ℝ](S→L[ℝ]ℝ))
-  have row:=ForcingJet.bilinear op sub R ContinuousLinearMap.norm_id_le
-    (ForcingJet.linear op sub (chargeTensor j) u₀) v₀
-  exact ForcingJet.bilinear op sub (ContinuousLinearMap.id ℝ (S→L[ℝ]ℝ))
-    ContinuousLinearMap.norm_id_le row k₀
+  have row:=paid_bilinear_row (V:=StrongDual ℝ X) (W:=StrongDual ℝ S) op sub
+    (chargeTensor j) u₀ v₀
+  let read:=ContinuousLinearMap.id ℝ (S→L[ℝ]ℝ)
+  have one:‖read‖≤1 := ContinuousLinearMap.norm_id_le
+  exact ForcingJet.bilinear op sub read one row k₀
 
 theorem cutoff_differential {Ω K:Set X} {b:Pos} (op:IsOpen Ω)
     {χ:X→ℝ} {C:ℝ} (paid:ForcingJet (N+1) b Ω K χ C) :
@@ -71,7 +96,7 @@ def orientedCut (j:S≃ₗ[ℝ]SymmetricSquare X) (s:ℝ)
 
 def cutPrice (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) (V A C:ℝ) :=
   let t:=(2:ℝ)^N
-  t*(signsCost N*(t*(t*(‖chargeTensor j‖*C)*V)*A))
+  t*(signsCost N*(t*(t*(chargeTensorFee j*C)*V)*A))
 
 theorem signed_cut_price (j:S≃ₗ[ℝ]SymmetricSquare X)
     {Ω K:Set X} {b d:Pos} (op:IsOpen Ω) (sub:K⊆Ω) (narrow:(d:ℝ)≤b)
@@ -86,7 +111,7 @@ theorem signed_cut_price (j:S≃ₗ[ℝ]SymmetricSquare X)
   let part:=fun i x ↦ mixedStressCovector j (fderiv ℝ χ x) (β i) (P x q)
   let t:=(2:ℝ)^N
   have letters (i:Fin 2) : ForcingJet N b Ω K (part i)
-      (t*(t*(‖chargeTensor j‖*(C/(b:ℝ)))*V)*(‖q‖*A)) :=
+      (t*(t*(chargeTensorFee j*(C/(b:ℝ)))*V)*(‖q‖*A)) :=
     charged_mixed j op sub deriv ((ForcingJet.const (β i)).increase
       ((norm_le_pi_norm β i).trans right)) test
   have signed:=smaller_width_order narrow le_rfl (charged_signs (F:=part) op sub sign letters)
@@ -119,7 +144,7 @@ theorem signed_primary_price (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
       ForcingJet N d Ω K (signedPrimary j s β ξ P q χ conn c d f)
         (((d:ℝ)/b)*R*‖q‖*schwartzPacketPrice (N+2) (N+1) f) := by
   obtain ⟨R,hR,run⟩:=signed_offset_price j N V A H hv ha hh
-  have tensorNN:0≤‖chargeTensor j‖:=(chargeTensor j).opNorm_nonneg
+  have tensorNN:0≤chargeTensorFee j:=chargeTensorFee_nonneg j
   refine ⟨(2:ℝ)^N*C*R + cutPrice j N V A C,by dsimp only [cutPrice,signsCost];positivity,?_⟩
   intro b d Ω K c P q ξ β s conn χ f op sub cvx center width freq right sign opP opDP gate link
   have offset:=run b d Ω K c P q ξ β s conn f op sub cvx center width freq right sign opP opDP link
