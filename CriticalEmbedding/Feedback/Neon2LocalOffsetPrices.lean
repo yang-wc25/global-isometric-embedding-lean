@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
-import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 
 /-! # Round 4 Part 1: Raw Zero-u Slow Envelope, General-k Strain Identity & Local Contraction Prices -/
 
@@ -28,6 +28,7 @@ open CriticalEmbedding.Feedback
 open CriticalEmbedding.Feedback.Neon2UnifiedBudget
 open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open GlobalEmbedding.Continuation
@@ -537,9 +538,9 @@ theorem ordinary_double_kernel_strain_error_general
       Complex.I * (homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).2) x kv : ℂ)
     let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
     (φ l =ᶠ[𝓝 x] fun z ↦ ξ (z - center)) → DifferentiableAt ℝ χ x →
-    H - carrier x * (χ x : ℂ) * (P.ordinaryKernelAction j_slot c t 2 A B y q +
+    H - carrier x * (χ x : ℂ) * (P.slotOrdinaryKernelAction j_slot c t 2 A B y q +
         Complex.I * 2 * ((sym (a y) q : ℂ) + Complex.I * (sym (b y) q : ℂ))) =
-      carrier x * P.ordinaryDoubleKernelRemainder j_slot c y t q u A B a b χ := by
+      carrier x * P.slotOrdinaryDoubleKernelRemainder j_slot c y t q u A B a b χ := by
   intro x G field pt ξ β kv carrier cov H sym affine reg
   have phase := single_harmonic_character_speed l k hk φ wave ξ center x u hu hpulse affine
   let f := fun (Q : SchwartzMap X ℂ) z ↦ (χ z : ℂ) * ((u : ℂ) * (carrier z * Q (u⁻¹ • (z - c))))
@@ -561,7 +562,7 @@ theorem ordinary_double_kernel_strain_error_general
     ring
   let kfun := fun z ↦ metricKernelProjection (N₁.metric z) (N₁.row z) q.val
   let rem := fun (s : ℝ) (h : SchwartzMap X ℂ) ↦
-    let sy := P.ordinaryOffsetSymbols j_slot c t q s
+    let sy := P.slotOrdinaryOffsetSymbols j_slot c t q s
     ordinaryOffsetRemainder u 2 c sy.1 sy.2.1 sy.2.2 h y
   let cut := fun (s : ℝ) ↦ (mixedStressCovector N₁.stress (fderiv ℝ χ x) (β 0) kv : ℂ) +
     Complex.I * (s : ℂ) * (mixedStressCovector N₁.stress (fderiv ℝ χ x) (β 1) kv : ℂ)
@@ -571,7 +572,7 @@ theorem ordinary_double_kernel_strain_error_general
         (mixedStressCovector N₁.stress (fderiv ℝ χ x) (h y) kv : ℂ))
   have cut_real (s : ℝ) (h : SchwartzMap X ℂ) :
       read s h = carrier x * ((χ x : ℂ) *
-        (let sy := P.ordinaryOffsetSymbols j_slot c t q s
+        (let sy := P.slotOrdinaryOffsetSymbols j_slot c t q s
          ordinaryOffsetOperator u 2 c sy.1 sy.2.1 sy.2.2 h y) +
         (u : ℂ) * h y * cut s) := by
     let A0 := fun (i : Fin 2) z ↦ (mixedStressCovector N₁.stress ξ (β i) (kfun z) : ℂ)
@@ -586,11 +587,11 @@ theorem ordinary_double_kernel_strain_error_general
     dsimp only [read, cut]
     rw [h0, h1]
     have hjoin :
-        (let sy := P.ordinaryOffsetSymbols j_slot c t q s
+        (let sy := P.slotOrdinaryOffsetSymbols j_slot c t q s
          ordinaryOffsetOperator u 2 c sy.1 sy.2.1 sy.2.2 h y) =
         ordinaryOffsetOperator u 2 c (A0 0) (Q0 0) (Γ0 0) h y +
           (Complex.I * (s : ℂ)) * ordinaryOffsetOperator u 2 c (A0 1) (Q0 1) (Γ0 1) h y := by
-      dsimp only [MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+      dsimp only [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
         ordinaryOffsetOperator, A0, Q0, Γ0, kfun, field, pt, ξ, β]
       rw [Finset.mul_sum, ← Finset.sum_add_distrib]
       have hsum :
@@ -610,8 +611,8 @@ theorem ordinary_double_kernel_strain_error_general
     rw [hjoin]
     dsimp only [A0, Q0, Γ0, kfun, x]
     ring
-  have cancel := P.two_column_offset_residual std j_slot c hc t 2 u hu A B y q
-  have modes : read 1 A + read (-1) B - carrier x * (χ x : ℂ) * P.ordinaryKernelAction j_slot c t 2 A B y q =
+  have cancel := P.slot_two_column_offset_residual std j_slot c hc t 2 u hu A B y q
+  have modes : read 1 A + read (-1) B - carrier x * (χ x : ℂ) * P.slotOrdinaryKernelAction j_slot c t 2 A B y q =
       carrier x * ((χ x : ℂ) * (rem 1 A + rem (-1) B) + (u : ℂ) * (A y * cut 1 + B y * cut (-1))) := by
     rw [cut_real 1 A, cut_real (-1) B]
     dsimp only [rem]
@@ -1129,10 +1130,10 @@ theorem exists_purchased_projection_fderiv_jet_price
   exact (h1.comp x h2).fderiv.symm
 
 omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
-/-- **Pre-State Local Price for `MaterialHaarRoom.ordinaryOffsetSymbols`**:
+/-- **Pre-State Local Price for `MaterialHaarRoom.slotOrdinaryOffsetSymbols`**:
 Combines `exists_purchased_projection_fderiv_jet_price` + `exists_metricKernelProjection_field_jet_price` +
 `PhysicalSourceRowGeometry.harmonic_connection` to bound ALL THREE symbol components `(A, dir, Γ)`
-of `P.ordinaryOffsetSymbols j_slot c t q s` on `closedBall c R ⊆ P.window ∩ e.target` by
+of `P.slotOrdinaryOffsetSymbols j_slot c t q s` on `closedBall c R ⊆ P.window ∩ e.target` by
 `(K_sym * ‖q.val‖)` with pre-state `K_sym`! -/
 theorem exists_ordinary_offset_symbols_local_price
     (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
@@ -1155,7 +1156,7 @@ theorem exists_ordinary_offset_symbols_local_price
         (hξ : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq)
         (hβ : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
         (q : (N₁.row c).ker) (s : ℝ) (hs : |s| ≤ 1),
-        let sym := P.ordinaryOffsetSymbols j_slot c t q s
+        let sym := P.slotOrdinaryOffsetSymbols j_slot c t q s
         ContDiffOn ℝ ∞ sym.1 (P.window ∩ chart.target) ∧
         (∀ i, ContDiffOn ℝ ∞ (sym.2.1 i) (P.window ∩ chart.target)) ∧
         ContDiffOn ℝ ∞ sym.2.2 (P.window ∩ chart.target) ∧
@@ -1242,8 +1243,8 @@ theorem exists_ordinary_offset_symbols_local_price
         (Complex.I * (s : ℂ)) • Complex.ofRealCLM.comp
           ((mixedStressCovector j_st ζ (β 1)).comp (ContinuousLinearMap.apply ℝ Stress0 q.val))
       ‖L_read‖ ≤ 2 * Bζ * Bβ * C_mix * ‖q.val‖ ∧
-      (∀ x, (P.projectedOrdinarySymbol c ζ (β 0) q x : ℂ) +
-        Complex.I * (s : ℂ) * (P.projectedOrdinarySymbol c ζ (β 1) q x : ℂ) = L_read (proj x)) := by
+      (∀ x, (P.slotProjectedOrdinarySymbol c ζ (β 0) q x : ℂ) +
+        Complex.I * (s : ℂ) * (P.slotProjectedOrdinarySymbol c ζ (β 1) q x : ℂ) = L_read (proj x)) := by
     intro L_read
     have hterm_norm (u : Fin 2) :
         ‖Complex.ofRealCLM.comp ((mixedStressCovector j_st ζ (β u)).comp
@@ -1273,22 +1274,22 @@ theorem exists_ordinary_offset_symbols_local_price
             rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]; exact hs
           exact add_le_add (hterm_norm 0) (mul_le_mul hIs (hterm_norm 1) (norm_nonneg _) zero_le_one)
         _ = 2 * Bζ * Bβ * C_mix * ‖q.val‖ := by ring
-    · simp only [MaterialHaarRoom.projectedOrdinarySymbol, hproj_eq, hstress, L_read,
+    · simp only [MaterialHaarRoom.slotProjectedOrdinarySymbol, hproj_eq, hstress, L_read,
         ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, smul_eq_mul]
   -- Smoothness and derivative bounds for `sym.1` and `sym.2.1`
   have hL_deriv (ζ : StrongDual ℝ X) (Bζ : ℝ) (hBζ0 : 0 ≤ Bζ) (hζ : ‖ζ‖ ≤ Bζ)
       (m : ℕ) (hm : m ≤ J + 1) (x : X) (hx : x ∈ closedBall c R) :
       (b : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) (fun z ↦
-        (P.projectedOrdinarySymbol c ζ (β 0) q z : ℂ) +
-        Complex.I * (s : ℂ) * (P.projectedOrdinarySymbol c ζ (β 1) q z : ℂ)) x‖ ≤
+        (P.slotProjectedOrdinarySymbol c ζ (β 0) q z : ℂ) +
+        Complex.I * (s : ℂ) * (P.slotProjectedOrdinarySymbol c ζ (β 1) q z : ℂ)) x‖ ≤
         2 * Bζ * Bβ * C_mix * C_dproj * ‖q.val‖ := by
     obtain ⟨hLn, hLeq⟩ := hread_info ζ Bζ hBζ0 hζ
     set L_read := Complex.ofRealCLM.comp ((mixedStressCovector j_st ζ (β 0)).comp (ContinuousLinearMap.apply ℝ Stress0 q.val)) +
         (Complex.I * (s : ℂ)) • Complex.ofRealCLM.comp
           ((mixedStressCovector j_st ζ (β 1)).comp (ContinuousLinearMap.apply ℝ Stress0 q.val))
-    have hfeq : (fun z ↦ (P.projectedOrdinarySymbol c ζ (β 0) q z : ℂ) +
-        Complex.I * (s : ℂ) * (P.projectedOrdinarySymbol c ζ (β 1) q z : ℂ)) = fun z ↦ L_read (proj z) :=
+    have hfeq : (fun z ↦ (P.slotProjectedOrdinarySymbol c ζ (β 0) q z : ℂ) +
+        Complex.I * (s : ℂ) * (P.slotProjectedOrdinarySymbol c ζ (β 1) q z : ℂ)) = fun z ↦ L_read (proj z) :=
       funext hLeq
     rw [hfeq]
     have hcomp := L_read.norm_iteratedFDeriv_comp_left
@@ -1346,7 +1347,7 @@ theorem exists_ordinary_offset_symbols_local_price
     have hsum := ForcingJet.add opΩ hball h0 h1
     refine ForcingJet.congr opΩ hball (hsum.increase (le_of_eq (by ring))) ?_
     intro x _
-    simp only [sym, MaterialHaarRoom.ordinaryOffsetSymbols, hproj_eq, hstress, sharp,
+    simp only [sym, MaterialHaarRoom.slotOrdinaryOffsetSymbols, hproj_eq, hstress, sharp,
       ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply, smul_eq_mul, field, pt, β]
   -- Assemble smoothness and all 3 `OrdinaryOffsetCoefficientPriceOn` inequalities
   have hK1 : 2 * max 1 freq * Bβ * C_mix * C_dproj ≤ K_sym :=

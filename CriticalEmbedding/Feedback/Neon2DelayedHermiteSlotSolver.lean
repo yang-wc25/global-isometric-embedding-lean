@@ -33,7 +33,7 @@ Closes the two remaining per-slot leaves of Round 3's `unscaled_driven_slot_to_o
    - `projection_fderiv_jet_of_purchased_rows`: proves `ForcingJet (J + 1) b Ω K (fderiv ℝ proj)`
      directly from `PurchasedNormalRowBounds` + `exists_metricKernelProjection_derivative_price_of_rightInverse`.
    - `ordinary_offset_symbols_local_price`: proves `OrdinaryOffsetCoefficientPriceOn` for
-     `P.ordinaryOffsetSymbols` from `projection_fderiv_jet_of_purchased_rows` +
+     `P.slotOrdinaryOffsetSymbols` from `projection_fderiv_jet_of_purchased_rows` +
      `PhysicalSourceRowGeometry.harmonic_connection`.
 
 3. **Section 3 — Deliverable 1: Single-Step Hermite Solver & Finite Delayed Iteration (`m : Fin (depth + 1)`)**:
@@ -93,6 +93,7 @@ open CriticalEmbedding.Feedback
 open CriticalEmbedding.Feedback.Neon2UnifiedBudget
 open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open GlobalEmbedding.Continuation
@@ -1170,7 +1171,7 @@ theorem raw_driven_ownerSolve_of_room_and_folded_source
     let depth := 2 * depthG + 1
     let grade₀ := quarticFeedbackBase m₀ depthG i
     let G_ord := grade₀ + 3
-    let dbl := exists_physical_double_rows_rectangle (n := n) (M := M)
+    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M)
       (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
     let grid := dbl.choose
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) 7 G_ord (depth + 1 - m)

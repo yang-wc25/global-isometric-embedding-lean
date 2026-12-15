@@ -27,6 +27,7 @@ open CriticalEmbedding.Feedback
 open CriticalEmbedding.Feedback.Neon2UnifiedBudget
 open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open GlobalEmbedding.Continuation
@@ -80,8 +81,8 @@ structure SlotInverseConditioning
     (t : body (P.sheet j_slot) (P.arity j_slot))
     (ε floor cap B_gram B_comp B_left : ℝ) where
   std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-  hsep : Endpoint.SpectralSeparated (P.fieldRatio j_slot c t) ε
-  hgauss : P.PolynomialGaussianBounds P.samplingRadius floor cap
+  hsep : Endpoint.SpectralSeparated (P.slotFieldRatio j_slot c t) ε
+  hgauss : P.SlotHessianBounds j_slot c t floor cap
   hcorank :
     let field := P.original j_slot
     let pt := (c, field.offset c + P.samplingRadius • t.val)
@@ -403,9 +404,9 @@ private theorem schwartz_and_reading_of_kernel_eval
 /-! ### Public `ordinaryKernelAction` Test Identity & Seminorm Bounds -/
 
 omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
-/-- Proves from PUBLIC `P.ordinaryKernelAction_first` + `P.projectedOrdinarySymbol_jet` that
-evaluating `P.ordinaryKernelAction j_slot c t 2 A B` at the two left-stress tests `q_left i`
-gives the exact two-row physical Hermite system solved by `exists_physical_double_rows_rectangle`! -/
+/-- Proves from PUBLIC `P.slotOrdinaryKernelAction_first` + `P.slotProjectedOrdinarySymbol_jet` that
+evaluating `P.slotOrdinaryKernelAction j_slot c t 2 A B` at the two left-stress tests `q_left i`
+gives the exact two-row physical Hermite system solved by `exists_slot_double_rows_rectangle`! -/
 private theorem ordinaryKernelAction_at_left_tests
     {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
@@ -421,26 +422,26 @@ private theorem ordinaryKernelAction_at_left_tests
     let q_left : (N₁.row c).ker := ⟨field.angular.left pt i, (phys.2.1 i).1⟩
     let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
       (field.frequency pt) (field.angular.right pt) (field.angular.left pt)
-    P.ordinaryKernelAction j_slot c t 2 A B y q_left =
+    P.slotOrdinaryKernelAction j_slot c t 2 A B y q_left =
       physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y +
         physicalOrdinaryStressRow 2 (fun a ↦ conj (pair.1 a i)) (fun a ↦ conj (pair.2 a i)) B y := by
   intro field pt phys q_left pair
   let ξ := field.frequency pt
   let β := field.angular.right pt
-  let pos := P.ordinaryOffsetSymbols j_slot c t q_left 1
-  let neg := P.ordinaryOffsetSymbols j_slot c t q_left (-1)
-  have hfirst := (P.ordinaryKernelAction_first std j_slot c hc t 2 A B y q_left).1
+  let pos := P.slotOrdinaryOffsetSymbols j_slot c t q_left 1
+  let neg := P.slotOrdinaryOffsetSymbols j_slot c t q_left (-1)
+  have hfirst := (P.slotOrdinaryKernelAction_first std j_slot c hc t 2 A B y q_left).1
   rw [hfirst]
   have hdir (a : Fin n) : pos.2.1 a c = pair.1 a i ∧ neg.2.1 a c = conj (pair.1 a i) := by
-    have h0 := (P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 0) q_left 0).1
-    have h1 := (P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 1) q_left 0).1
-    dsimp only [pos, neg, MaterialHaarRoom.ordinaryOffsetSymbols, field, pt, β]
+    have h0 := (P.slotProjectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 0) q_left 0).1
+    have h1 := (P.slotProjectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 1) q_left 0).1
+    dsimp only [pos, neg, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, β]
     rw [h0, h1]
     simp only [pair, nativePhysicalPair, openedRightTable, physicalRightColumns,
       Fintype.linearCombination_apply_single, one_smul, columnsOfRealImag, std,
       EuclideanSpace.basisFun_repr, mixedStressPencil_apply, q_left, ξ, β, field, pt]
     constructor <;> apply Complex.ext <;> simp
-  have hsym_reg (u : Fin 2) : DifferentiableAt ℝ (P.projectedOrdinarySymbol c ξ (β u) q_left) c := by
+  have hsym_reg (u : Fin 2) : DifferentiableAt ℝ (P.slotProjectedOrdinarySymbol c ξ (β u) q_left) c := by
     let proj := fun z ↦ metricKernelProjection (N₁.metric z) (N₁.row z)
     have reg : ContDiffAt ℝ ∞ proj c :=
       (contDiffOn_metricKernelProjection _ _ N₁.metricSmooth N₁.rowSmooth N₁.positive N₁.onto).contDiffAt
@@ -451,11 +452,11 @@ private theorem ordinaryKernelAction_at_left_tests
     have h := ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 0).hasFDerivAt).add
       ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 1).hasFDerivAt).const_smul Complex.I)).fderiv
     have hval := congrArg (fun L : X →L[ℝ] ℂ ↦ L (axisₛ a)) h
-    have h0 := (P.projectedOrdinarySymbol_jet c hc ξ (β 0) q_left (axisₛ a)).2
-    have h1 := (P.projectedOrdinarySymbol_jet c hc ξ (β 1) q_left (axisₛ a)).2
-    have hp1 : pos.1 = fun z ↦ Complex.ofRealCLM (P.projectedOrdinarySymbol c ξ (β 0) q_left z) +
-        Complex.I • Complex.ofRealCLM (P.projectedOrdinarySymbol c ξ (β 1) q_left z) := by
-      funext z; simp [pos, MaterialHaarRoom.ordinaryOffsetSymbols, field, pt, ξ, β]
+    have h0 := (P.slotProjectedOrdinarySymbol_jet c hc ξ (β 0) q_left (axisₛ a)).2
+    have h1 := (P.slotProjectedOrdinarySymbol_jet c hc ξ (β 1) q_left (axisₛ a)).2
+    have hp1 : pos.1 = fun z ↦ Complex.ofRealCLM (P.slotProjectedOrdinarySymbol c ξ (β 0) q_left z) +
+        Complex.I • Complex.ofRealCLM (P.slotProjectedOrdinarySymbol c ξ (β 1) q_left z) := by
+      funext z; simp [pos, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, ξ, β]
     rw [← hp1] at hval
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply, h0, h1, smul_eq_mul] at hval
@@ -467,11 +468,11 @@ private theorem ordinaryKernelAction_at_left_tests
     have h := ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 0).hasFDerivAt).sub
       ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 1).hasFDerivAt).const_smul Complex.I)).fderiv
     have hval := congrArg (fun L : X →L[ℝ] ℂ ↦ L (axisₛ a)) h
-    have h0 := (P.projectedOrdinarySymbol_jet c hc ξ (β 0) q_left (axisₛ a)).2
-    have h1 := (P.projectedOrdinarySymbol_jet c hc ξ (β 1) q_left (axisₛ a)).2
-    have hn1 : neg.1 = fun z ↦ Complex.ofRealCLM (P.projectedOrdinarySymbol c ξ (β 0) q_left z) -
-        Complex.I • Complex.ofRealCLM (P.projectedOrdinarySymbol c ξ (β 1) q_left z) := by
-      funext z; simp [neg, MaterialHaarRoom.ordinaryOffsetSymbols, field, pt, ξ, β, sub_eq_add_neg]
+    have h0 := (P.slotProjectedOrdinarySymbol_jet c hc ξ (β 0) q_left (axisₛ a)).2
+    have h1 := (P.slotProjectedOrdinarySymbol_jet c hc ξ (β 1) q_left (axisₛ a)).2
+    have hn1 : neg.1 = fun z ↦ Complex.ofRealCLM (P.slotProjectedOrdinarySymbol c ξ (β 0) q_left z) -
+        Complex.I • Complex.ofRealCLM (P.slotProjectedOrdinarySymbol c ξ (β 1) q_left z) := by
+      funext z; simp [neg, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, ξ, β, sub_eq_add_neg]
     rw [← hn1] at hval
     simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply, h0, h1, smul_eq_mul] at hval
@@ -566,7 +567,7 @@ private theorem linear_mul_schwartz_seminorm_le
     _ = ((1 + l : ℕ) : ℝ) * ‖L‖ * S := by ring
 
 omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
-/-- Pre-state seminorm bound on `P.ordinaryKernelAction j_slot c t 2 A B` at any `(k, l) ≤ (J_in, J_in + 1)`,
+/-- Pre-state seminorm bound on `P.slotOrdinaryKernelAction j_slot c t 2 A B` at any `(k, l) ≤ (J_in, J_in + 1)`,
 in terms of `A, B` on `Finset.Iic (J_in + 1, J_in + 2)`. -/
 private theorem ordinaryKernelAction_seminorm_le
     {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
@@ -588,7 +589,7 @@ private theorem ordinaryKernelAction_seminorm_le
     let C_act := (4 * ((J_in + 2 : ℕ) : ℝ) * (2 * freq * Bβ * C_mix * I_row * B_row) +
       (n : ℝ) * (2 * Bβ * C_mix))
     ∀ q : (N₁.row c).ker, ∀ z ∈ Finset.Iic (J_in, J_in + 1), ∀ y : X,
-      ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 (fun w ↦ P.ordinaryKernelAction j_slot c t 2 A B w q) y‖ ≤
+      ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 (fun w ↦ P.slotOrdinaryKernelAction j_slot c t 2 A B w q) y‖ ≤
         C_act * ‖q.val‖ *
           (((Finset.Iic (J_in + 1, J_in + 2)).sup (schwartzSeminormFamily ℂ X ℂ)) A +
            ((Finset.Iic (J_in + 1, J_in + 2)).sup (schwartzSeminormFamily ℂ X ℂ)) B) := by
@@ -621,7 +622,7 @@ private theorem ordinaryKernelAction_seminorm_le
     simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hder.2 0 (Nat.zero_le _) c hc
   have hinv_c : ‖metricRowRightInverse (N₁.metric c) (N₁.row c)‖ ≤ I_row := by
     rw [hmet]; exact (paid.1 c hc).2.2.1
-  have hsym_reg (u : Fin 2) : DifferentiableAt ℝ (P.projectedOrdinarySymbol c ξ (β u) q) c := by
+  have hsym_reg (u : Fin 2) : DifferentiableAt ℝ (P.slotProjectedOrdinarySymbol c ξ (β u) q) c := by
     let proj := fun w ↦ metricKernelProjection (N₁.metric w) (N₁.row w)
     have reg : ContDiffAt ℝ ∞ proj c :=
       (contDiffOn_metricKernelProjection _ _ N₁.metricSmooth N₁.rowSmooth N₁.positive N₁.onto).contDiffAt
@@ -629,7 +630,7 @@ private theorem ordinaryKernelAction_seminorm_le
     exact ((mixedStressCovector N₁.stress ξ (β u)).contDiff.contDiffAt.comp c
       (reg.clm_apply contDiffAt_const)).differentiableAt (by simp)
   have hcoeff_norm (s : ℝ) (hs : |s| ≤ 1) :
-      let sy := P.ordinaryOffsetSymbols j_slot c t q s
+      let sy := P.slotOrdinaryOffsetSymbols j_slot c t q s
       ‖fderiv ℝ sy.1 c‖ ≤ 2 * freq * Bβ * C_mix * I_row * B_row * ‖q.val‖ ∧
       ∀ a : Fin n, ‖sy.2.1 a c‖ ≤ 2 * Bβ * C_mix * ‖q.val‖ := by
     intro sy
@@ -637,19 +638,19 @@ private theorem ordinaryKernelAction_seminorm_le
     · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
       intro v
       have hfd : fderiv ℝ sy.1 c v =
-          ((fderiv ℝ (P.projectedOrdinarySymbol c ξ (β 0) q) c v : ℝ) : ℂ) +
-          Complex.I * (s : ℂ) * ((fderiv ℝ (P.projectedOrdinarySymbol c ξ (β 1) q) c v : ℝ) : ℂ) := by
+          ((fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β 0) q) c v : ℝ) : ℂ) +
+          Complex.I * (s : ℂ) * ((fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β 1) q) c v : ℝ) : ℂ) := by
         have h := ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 0).hasFDerivAt).add
           ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 1).hasFDerivAt).const_smul (Complex.I * (s : ℂ)))).fderiv
-        have hsy1 : sy.1 = fun w ↦ Complex.ofRealCLM (P.projectedOrdinarySymbol c ξ (β 0) q w) +
-            (Complex.I * (s : ℂ)) • Complex.ofRealCLM (P.projectedOrdinarySymbol c ξ (β 1) q w) := by
-          funext w; simp [sy, MaterialHaarRoom.ordinaryOffsetSymbols, field, pt, ξ, β]
+        have hsy1 : sy.1 = fun w ↦ Complex.ofRealCLM (P.slotProjectedOrdinarySymbol c ξ (β 0) q w) +
+            (Complex.I * (s : ℂ)) • Complex.ofRealCLM (P.slotProjectedOrdinarySymbol c ξ (β 1) q w) := by
+          funext w; simp [sy, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, ξ, β]
         rw [← hsy1] at h
         simpa using congrArg (fun L : X →L[ℝ] ℂ ↦ L v) h
       have hcomp (u : Fin 2) :
-          ‖fderiv ℝ (P.projectedOrdinarySymbol c ξ (β u) q) c v‖ ≤
+          ‖fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β u) q) c v‖ ≤
             freq * Bβ * C_mix * I_row * B_row * ‖q.val‖ * ‖v‖ := by
-        rw [(P.projectedOrdinarySymbol_jet c hc ξ (β u) q v).2, norm_neg]
+        rw [(P.slotProjectedOrdinarySymbol_jet c hc ξ (β u) q v).2, norm_neg]
         change ‖(mixedStressCovector N₁.stress ξ (β u))
           (metricRowRightInverse (N₁.metric c) (N₁.row c) (fderiv ℝ N₁.row c v q.val))‖ ≤ _
         rw [hstress]
@@ -680,24 +681,24 @@ private theorem ordinaryKernelAction_seminorm_le
       have hIs : ‖Complex.I * (s : ℂ)‖ ≤ 1 := by
         rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]; exact hs
       calc
-        ‖((fderiv ℝ (P.projectedOrdinarySymbol c ξ (β 0) q) c v : ℝ) : ℂ) +
-            Complex.I * (s : ℂ) * ((fderiv ℝ (P.projectedOrdinarySymbol c ξ (β 1) q) c v : ℝ) : ℂ)‖
-          ≤ ‖fderiv ℝ (P.projectedOrdinarySymbol c ξ (β 0) q) c v‖ +
-              1 * ‖fderiv ℝ (P.projectedOrdinarySymbol c ξ (β 1) q) c v‖ := by
+        ‖((fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β 0) q) c v : ℝ) : ℂ) +
+            Complex.I * (s : ℂ) * ((fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β 1) q) c v : ℝ) : ℂ)‖
+          ≤ ‖fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β 0) q) c v‖ +
+              1 * ‖fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ (β 1) q) c v‖ := by
             refine (norm_add_le _ _).trans (add_le_add (by rw [Complex.norm_real]) ?_)
             rw [norm_mul, Complex.norm_real]
             exact mul_le_mul_of_nonneg_right hIs (norm_nonneg _)
         _ ≤ 2 * freq * Bβ * C_mix * I_row * B_row * ‖q.val‖ * ‖v‖ := by
             linarith [hcomp 0, hcomp 1]
     · intro a
-      have h0 := (P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 0) q 0).1
-      have h1 := (P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 1) q 0).1
+      have h0 := (P.slotProjectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 0) q 0).1
+      have h1 := (P.slotProjectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β 1) q 0).1
       have hpa : ‖(EuclideanSpace.proj a : StrongDual ℝ X)‖ ≤ 1 := by
         apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
         intro v; rw [one_mul]; exact PiLp.norm_apply_le v a
-      have hterm (u : Fin 2) : ‖P.projectedOrdinarySymbol c (EuclideanSpace.proj a) (β u) q c‖ ≤
+      have hterm (u : Fin 2) : ‖P.slotProjectedOrdinarySymbol c (EuclideanSpace.proj a) (β u) q c‖ ≤
           Bβ * C_mix * ‖q.val‖ := by
-        rw [(P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β u) q 0).1]
+        rw [(P.slotProjectedOrdinarySymbol_jet c hc (EuclideanSpace.proj a) (β u) q 0).1]
         change ‖mixedStressCovector N₁.stress (EuclideanSpace.proj a) (β u) q.val‖ ≤ _
         rw [hstress]
         calc
@@ -710,19 +711,19 @@ private theorem ordinaryKernelAction_seminorm_le
           _ = Bβ * C_mix * ‖q.val‖ := by ring
       have hIs : ‖Complex.I * (s : ℂ)‖ ≤ 1 := by
         rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]; exact hs
-      dsimp only [sy, MaterialHaarRoom.ordinaryOffsetSymbols, field, pt, β]
+      dsimp only [sy, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, β]
       calc
-        ‖(P.projectedOrdinarySymbol c (EuclideanSpace.proj a) (β 0) q c : ℂ) +
-            Complex.I * (s : ℂ) * (P.projectedOrdinarySymbol c (EuclideanSpace.proj a) (β 1) q c : ℂ)‖
-          ≤ ‖P.projectedOrdinarySymbol c (EuclideanSpace.proj a) (β 0) q c‖ +
-              1 * ‖P.projectedOrdinarySymbol c (EuclideanSpace.proj a) (β 1) q c‖ := by
+        ‖(P.slotProjectedOrdinarySymbol c (EuclideanSpace.proj a) (β 0) q c : ℂ) +
+            Complex.I * (s : ℂ) * (P.slotProjectedOrdinarySymbol c (EuclideanSpace.proj a) (β 1) q c : ℂ)‖
+          ≤ ‖P.slotProjectedOrdinarySymbol c (EuclideanSpace.proj a) (β 0) q c‖ +
+              1 * ‖P.slotProjectedOrdinarySymbol c (EuclideanSpace.proj a) (β 1) q c‖ := by
             refine (norm_add_le _ _).trans (add_le_add (by rw [Complex.norm_real]) ?_)
             rw [norm_mul, Complex.norm_real]
             exact mul_le_mul_of_nonneg_right hIs (norm_nonneg _)
         _ ≤ 2 * Bβ * C_mix * ‖q.val‖ := by linarith [hterm 0, hterm 1]
   -- Bound `ordinaryOffsetFirst 2 c sy.1 sy.2.1 f` for `(s, f) = (1, A)` and `(-1, B)`
   have hone (s : ℝ) (hs : |s| ≤ 1) (f : SchwartzMap X ℂ) :
-      let sy := P.ordinaryOffsetSymbols j_slot c t q s
+      let sy := P.slotOrdinaryOffsetSymbols j_slot c t q s
       ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 (ordinaryOffsetFirst 2 c sy.1 sy.2.1 f) y‖ ≤
         C_act * ‖q.val‖ * ((Finset.Iic (J_in + 1, J_in + 2)).sup (schwartzSeminormFamily ℂ X ℂ)) f := by
     intro sy
@@ -800,16 +801,16 @@ private theorem ordinaryKernelAction_seminorm_le
       _ ≤ 4 * ((J_in + 2 : ℕ) : ℝ) * (2 * freq * Bβ * C_mix * I_row * B_row) * ‖q.val‖ * Sf +
             (n : ℝ) * (2 * Bβ * C_mix) * ‖q.val‖ * Sf := add_le_add hb0 hb1
       _ = C_act * ‖q.val‖ * Sf := by dsimp only [C_act]; ring
-  have heq_fn : (fun w ↦ P.ordinaryKernelAction j_slot c t 2 A B w q) =
+  have heq_fn : (fun w ↦ P.slotOrdinaryKernelAction j_slot c t 2 A B w q) =
       fun w ↦
-        ordinaryOffsetFirst 2 c (P.ordinaryOffsetSymbols j_slot c t q 1).1
-          (P.ordinaryOffsetSymbols j_slot c t q 1).2.1 A w +
-        ordinaryOffsetFirst 2 c (P.ordinaryOffsetSymbols j_slot c t q (-1)).1
-          (P.ordinaryOffsetSymbols j_slot c t q (-1)).2.1 B w :=
-    funext fun w ↦ (P.ordinaryKernelAction_first std j_slot c hc t 2 A B w q).1
+        ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q 1).1
+          (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.1 A w +
+        ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).1
+          (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.1 B w :=
+    funext fun w ↦ (P.slotOrdinaryKernelAction_first std j_slot c hc t 2 A B w q).1
   have hsm_of (s : ℝ) (f : SchwartzMap X ℂ) :
-      ContDiff ℝ ∞ (ordinaryOffsetFirst 2 c (P.ordinaryOffsetSymbols j_slot c t q s).1
-        (P.ordinaryOffsetSymbols j_slot c t q s).2.1 f) := by
+      ContDiff ℝ ∞ (ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
+        (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1 f) := by
     unfold ordinaryOffsetFirst
     exact ((contDiff_const.mul (fderiv ℝ _ c).contDiff).mul f.smooth').add
       (ContDiff.sum fun a _ ↦ contDiff_const.mul ((f.smooth'.fderiv_right (by simp)).clm_apply contDiff_const))
@@ -1585,7 +1586,7 @@ theorem exists_single_step_hermite_solver
     (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hf0 : 0 ≤ freq) (hβ0 : 0 ≤ Bβ)
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
     (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left) :
-    let dbl := exists_physical_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
+    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
       floor cap hfloor hcap
     let grid : ℕ → ℕ → Finset (ℕ × ℕ) := dbl.choose
     ∀ (J_in : ℕ), 1 ≤ J_in →
@@ -1732,7 +1733,7 @@ theorem exists_single_step_hermite_solver
     contDiffOn_metricKernelProjection (fun _ ↦ met) N₁.row contDiffOn_const
       (N₁.rowSmooth.mono hΩdom) (fun _ _ ↦ hmet_pos) (fun x hx ↦ N₁.onto x (hΩdom hx))
   have hfinrank_K : Module.finrank ℝ (N₁.row c).ker = n := by
-    have h1 := (P.menu c hc).coordinates.toLinearEquiv.finrank_eq
+    have h1 := (P.slotKerEquiv c hc).toLinearEquiv.finrank_eq
     have h2 : Module.finrank ℝ X = n := finrank_euclideanSpace_fin
     linarith
   obtain ⟨_, hder_w, _⟩ := paid.2 b hfit_b (closedBall c R) hKwin
@@ -1835,7 +1836,7 @@ theorem exists_single_step_hermite_solver
     rw [Seminorm.finset_sup_apply]
     exact Finset.sup_le fun z hz ↦
       (le_add_of_nonneg_left (apply_nonneg (SchwartzMap.seminorm ℂ z.1 z.2) A)).trans (hAB_box z (hsub hz))
-  let G_act := P.ordinaryKernelAction j_slot c t 2 A B
+  let G_act := P.slotOrdinaryKernelAction j_slot c t 2 A B
   let reCLM : ((N₁.row c).ker →L[ℝ] ℂ) →L[ℝ] StrongDual ℝ (N₁.row c).ker :=
     (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
   let imCLM : ((N₁.row c).ker →L[ℝ] ℂ) →L[ℝ] StrongDual ℝ (N₁.row c).ker :=
@@ -2057,31 +2058,31 @@ theorem exists_single_step_hermite_solver
       have hb0 := apply_nonneg (SchwartzMap.seminorm ℝ deg l) b_cov
       exact ⟨hr, by linarith, by linarith, by linarith, by linarith⟩
   let evalRem : (N₁.row c).ker → X → ℂ := fun q y ↦
-    -P.ordinaryDoubleKernelRemainder j_slot c y t q u A B a b_cov χ
+    -P.slotOrdinaryDoubleKernelRemainder j_slot c y t q u A B a b_cov χ
   have hsym_info := hsym_price P j_slot c t hmet hstress hord paid b hfit_b hb1 hball geoRef hξ hβ
   have heval_lin_add (q₁ q₂ : (N₁.row c).ker) (y : X) :
       evalRem (q₁ + q₂) y = evalRem q₁ y + evalRem q₂ y := by
-    simp only [evalRem, MaterialHaarRoom.ordinaryDoubleKernelRemainder,
-      MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+    simp only [evalRem, MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder,
+      MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
       ordinaryOffsetRemainder, materialFirstDifference, materialSecondDifference,
       Submodule.coe_add, map_add, Complex.ofReal_add, add_sub_add_comm]
     have hfd_add (s : ℝ) :
-        fderiv ℝ (P.ordinaryOffsetSymbols j_slot c t (q₁ + q₂) s).1 c y =
-          fderiv ℝ (P.ordinaryOffsetSymbols j_slot c t q₁ s).1 c y +
-          fderiv ℝ (P.ordinaryOffsetSymbols j_slot c t q₂ s).1 c y := by
-      have hsum_fn : (P.ordinaryOffsetSymbols j_slot c t (q₁ + q₂) s).1 =
-          fun w ↦ (P.ordinaryOffsetSymbols j_slot c t q₁ s).1 w +
-            (P.ordinaryOffsetSymbols j_slot c t q₂ s).1 w := by
+        fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t (q₁ + q₂) s).1 c y =
+          fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q₁ s).1 c y +
+          fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q₂ s).1 c y := by
+      have hsum_fn : (P.slotOrdinaryOffsetSymbols j_slot c t (q₁ + q₂) s).1 =
+          fun w ↦ (P.slotOrdinaryOffsetSymbols j_slot c t q₁ s).1 w +
+            (P.slotOrdinaryOffsetSymbols j_slot c t q₂ s).1 w := by
         funext w
-        simp only [MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+        simp only [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
           Submodule.coe_add, map_add, Complex.ofReal_add]
         ring
-      have hd_of (q' : (N₁.row c).ker) : DifferentiableAt ℝ (P.ordinaryOffsetSymbols j_slot c t q' s).1 c := by
+      have hd_of (q' : (N₁.row c).ker) : DifferentiableAt ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q' s).1 c := by
         let L0 := mixedStressCovector N₁.stress ξ (β 0)
         let L1 := mixedStressCovector N₁.stress ξ (β 1)
-        have heq : (P.ordinaryOffsetSymbols j_slot c t q' s).1 =
+        have heq : (P.slotOrdinaryOffsetSymbols j_slot c t q' s).1 =
             fun w ↦ (L0 (proj w q'.val) : ℂ) + Complex.I * (s : ℂ) * (L1 (proj w q'.val) : ℂ) := by
-          funext w; simp [MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+          funext w; simp [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
             L0, L1, hproj_eq, field, pt, ξ, β]
         rw [heq]
         have hsm' := (Complex.ofRealCLM.contDiff.comp_contDiffOn
@@ -2175,25 +2176,25 @@ theorem exists_single_step_hermite_solver
     rw [hsum1, hsum2]; ring
   have heval_lin_smul (r : ℝ) (q : (N₁.row c).ker) (y : X) :
       evalRem (r • q) y = (r : ℂ) * evalRem q y := by
-    simp only [evalRem, MaterialHaarRoom.ordinaryDoubleKernelRemainder,
-      MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+    simp only [evalRem, MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder,
+      MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
       ordinaryOffsetRemainder, materialFirstDifference, materialSecondDifference,
       Submodule.coe_smul_of_tower, map_smul, smul_eq_mul, Complex.ofReal_mul, ← smul_sub]
     have hfd_smul (s : ℝ) :
-        fderiv ℝ (P.ordinaryOffsetSymbols j_slot c t (r • q) s).1 c y =
-          (r : ℂ) * fderiv ℝ (P.ordinaryOffsetSymbols j_slot c t q s).1 c y := by
-      have hsc_fn : (P.ordinaryOffsetSymbols j_slot c t (r • q) s).1 =
-          fun w ↦ (r : ℂ) • (P.ordinaryOffsetSymbols j_slot c t q s).1 w := by
+        fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t (r • q) s).1 c y =
+          (r : ℂ) * fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 c y := by
+      have hsc_fn : (P.slotOrdinaryOffsetSymbols j_slot c t (r • q) s).1 =
+          fun w ↦ (r : ℂ) • (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 w := by
         funext w
-        simp only [MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+        simp only [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
           Submodule.coe_smul_of_tower, map_smul, smul_eq_mul, Complex.ofReal_mul, smul_eq_mul]
         ring
-      have hd1 : DifferentiableAt ℝ (P.ordinaryOffsetSymbols j_slot c t q s).1 c := by
+      have hd1 : DifferentiableAt ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 c := by
         let L0 := mixedStressCovector N₁.stress ξ (β 0)
         let L1 := mixedStressCovector N₁.stress ξ (β 1)
-        have heq : (P.ordinaryOffsetSymbols j_slot c t q s).1 =
+        have heq : (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 =
             fun w ↦ (L0 (proj w q.val) : ℂ) + Complex.I * (s : ℂ) * (L1 (proj w q.val) : ℂ) := by
-          funext w; simp [MaterialHaarRoom.ordinaryOffsetSymbols, MaterialHaarRoom.projectedOrdinarySymbol,
+          funext w; simp [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
             L0, L1, hproj_eq, field, pt, ξ, β]
         rw [heq]
         have hsm' := (Complex.ofRealCLM.contDiff.comp_contDiffOn
@@ -2265,7 +2266,7 @@ theorem exists_single_step_hermite_solver
       have hloc : χ =ᶠ[𝓝 (c + (u : ℝ) • z)] 0 := notMem_tsupport_iff_eventuallyEq.mp hz
       exact ⟨hloc.eq_of_nhds, by rw [hloc.fderiv_eq, fderiv_const]; rfl⟩
     filter_upwards [hχz'] with z ⟨h0, hd0⟩
-    simp [evalRem, MaterialHaarRoom.ordinaryDoubleKernelRemainder, h0, hd0]
+    simp [evalRem, MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder, h0, hd0]
   have heval_supp (q : (N₁.row c).ker) : tsupport (evalRem q) ⊆ S_comp := by
     apply closure_minimal _ hcompS.isClosed
     intro y hy; by_contra hout
@@ -2284,9 +2285,9 @@ theorem exists_single_step_hermite_solver
         ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const).comp y haff_y
       have hrem_y (s : ℝ) (hs : |s| ≤ 1) (f : SchwartzMap X ℂ) :
           ContDiffAt ℝ ∞ (fun z ↦ ordinaryOffsetRemainder u 2 c
-            (P.ordinaryOffsetSymbols j_slot c t q s).1
-            (P.ordinaryOffsetSymbols j_slot c t q s).2.1
-            (P.ordinaryOffsetSymbols j_slot c t q s).2.2 f z) y := by
+            (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
+            (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1
+            (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2 f z) y := by
         obtain ⟨hs1, hs2, hs3, _⟩ := hsym_info q s hs
         unfold ordinaryOffsetRemainder materialFirstDifference materialSecondDifference
         have hA' := (hs1.contDiffAt (opΩ.mem_nhds hy)).comp y haff_y
@@ -2336,13 +2337,13 @@ theorem exists_single_step_hermite_solver
           (contDiffAt_const.mul ((hχ_y.mul hterm2).add hterm3))
       have heq_rem : evalRem q = fun z ↦
           -((χ (c + (u : ℝ) • z) : ℂ) * (ordinaryOffsetRemainder u 2 c
-              (P.ordinaryOffsetSymbols j_slot c t q 1).1
-              (P.ordinaryOffsetSymbols j_slot c t q 1).2.1
-              (P.ordinaryOffsetSymbols j_slot c t q 1).2.2 A z +
+              (P.slotOrdinaryOffsetSymbols j_slot c t q 1).1
+              (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.1
+              (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.2 A z +
             ordinaryOffsetRemainder u 2 c
-              (P.ordinaryOffsetSymbols j_slot c t q (-1)).1
-              (P.ordinaryOffsetSymbols j_slot c t q (-1)).2.1
-              (P.ordinaryOffsetSymbols j_slot c t q (-1)).2.2 B z) +
+              (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).1
+              (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.1
+              (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.2 B z) +
           (u : ℂ) * (A z * ((mixedStressCovector N₁.stress (fderiv ℝ χ (c + (u : ℝ) • z)) (β 0) (proj (c + (u : ℝ) • z) q.val) : ℂ) +
               Complex.I * (1 : ℂ) * (mixedStressCovector N₁.stress (fderiv ℝ χ (c + (u : ℝ) • z)) (β 1) (proj (c + (u : ℝ) • z) q.val) : ℂ)) +
             B z * ((mixedStressCovector N₁.stress (fderiv ℝ χ (c + (u : ℝ) • z)) (β 0) (proj (c + (u : ℝ) • z) q.val) : ℂ) +
@@ -2354,7 +2355,7 @@ theorem exists_single_step_hermite_solver
               (u : ℂ) ^ 2 * ((χ (c + (u : ℝ) • z) : ℂ) * (homogeneousStress N₁.stress (F₁ ∘ (chart.symm : X → M)) (fun w ↦ (InnerProductSpace.toDual ℝ X).symm (b_cov ((u : ℝ)⁻¹ • (w - c)))) (c + (u : ℝ) • z) (proj (c + (u : ℝ) • z) q.val) : ℂ) +
                 (mixedStressCovector N₁.stress (fderiv ℝ χ (c + (u : ℝ) • z)) (b_cov z) (proj (c + (u : ℝ) • z) q.val) : ℂ)))) := by
         funext z
-        simp only [evalRem, MaterialHaarRoom.ordinaryDoubleKernelRemainder, hproj_eq, field, pt, ξ, β]
+        simp only [evalRem, MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder, hproj_eq, field, pt, ξ, β]
         norm_num
       rw [heq_rem]
       exact (((hχ_y.mul ((hrem_y 1 (by norm_num) A).add (hrem_y (-1) (by norm_num) B))).add
@@ -2425,13 +2426,13 @@ theorem exists_single_step_hermite_solver
       ⟨hχ_jet.smooth, hχ_jet.smooth.of_le (by simp), hχ_jet.budget.2.1,
         fun k hk x hx ↦ hχ_jet.budget.2.2 k (hk.trans (Nat.le_succ _)) x hx⟩
     let T1A := fun w ↦ (χ (c + (u : ℝ) • w) : ℂ) * ordinaryOffsetRemainder u 2 c
-      (P.ordinaryOffsetSymbols j_slot c t q 1).1
-      (P.ordinaryOffsetSymbols j_slot c t q 1).2.1
-      (P.ordinaryOffsetSymbols j_slot c t q 1).2.2 A w
+      (P.slotOrdinaryOffsetSymbols j_slot c t q 1).1
+      (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.1
+      (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.2 A w
     let T1B := fun w ↦ (χ (c + (u : ℝ) • w) : ℂ) * ordinaryOffsetRemainder u 2 c
-      (P.ordinaryOffsetSymbols j_slot c t q (-1)).1
-      (P.ordinaryOffsetSymbols j_slot c t q (-1)).2.1
-      (P.ordinaryOffsetSymbols j_slot c t q (-1)).2.2 B w
+      (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).1
+      (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.1
+      (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.2 B w
     let cutFn := fun (s : ℝ) (x : X) ↦
       (mixedStressCovector j_st (fderiv ℝ χ x) (β 0) (proj x q.val) : ℂ) +
         Complex.I * (s : ℂ) * (mixedStressCovector j_st (fderiv ℝ χ x) (β 1) (proj x q.val) : ℂ)
@@ -2451,7 +2452,7 @@ theorem exists_single_step_hermite_solver
         -(((T1A w + T1B w) + (T2A w + T2B w)) +
           ((T3_drift a w + T3_rest a w) + (Complex.I * T3_drift b_cov w + Complex.I * T3_rest b_cov w))) := by
       funext w
-      simp only [evalRem, MaterialHaarRoom.ordinaryDoubleKernelRemainder, T1A, T1B, T2A, T2B,
+      simp only [evalRem, MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder, T1A, T1B, T2A, T2B,
         T3_drift, T3_rest, cutFn, hproj_eq, hstress, field, pt, ξ, β]
       norm_num; ring
     have hb_T1 : ‖Y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 T1A Y‖ + ‖Y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 T1B Y‖ ≤
@@ -2565,9 +2566,9 @@ theorem exists_single_step_hermite_solver
       (hχ_sm.fderiv_right (by simp)).contDiffAt.comp Y haff_Y
     have hsm_T1 (s : ℝ) (hs : |s| ≤ 1) (f : SchwartzMap X ℂ) :
         ContDiffAt ℝ ∞ (fun w ↦ (χ (c + (u : ℝ) • w) : ℂ) * ordinaryOffsetRemainder u 2 c
-          (P.ordinaryOffsetSymbols j_slot c t q s).1
-          (P.ordinaryOffsetSymbols j_slot c t q s).2.1
-          (P.ordinaryOffsetSymbols j_slot c t q s).2.2 f w) Y :=
+          (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
+          (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1
+          (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2 f w) Y :=
       hsm_piece _ (fun hy ↦ by
         obtain ⟨hs1, hs2, hs3, _⟩ := hsym_info q s hs
         unfold ordinaryOffsetRemainder materialFirstDifference materialSecondDifference
@@ -2756,7 +2757,7 @@ theorem exists_seed_from_folded_rows
     contDiffOn_metricKernelProjection (fun _ ↦ met) N₁.row contDiffOn_const
       (N₁.rowSmooth.mono hΩdom) (fun _ _ ↦ hmet_pos) (fun x hx ↦ N₁.onto x (hΩdom hx))
   have hfinrank_K : Module.finrank ℝ (N₁.row c).ker = n := by
-    have h1 := (P.menu c hc).coordinates.toLinearEquiv.finrank_eq
+    have h1 := (P.slotKerEquiv c hc).toLinearEquiv.finrank_eq
     have h2 : Module.finrank ℝ X = n := finrank_euclideanSpace_fin
     linarith
   obtain ⟨_, hder_w, _⟩ := paid.2 b hfit (closedBall c R_ball) hKwin
@@ -2917,7 +2918,7 @@ theorem exists_finite_delayed_hermite_iteration
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
     (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
     (hH1 : 1 ≤ H) (hCrat0 : 0 ≤ C_ratio) :
-    let dbl := exists_physical_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
+    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
       floor cap hfloor hcap
     let grid : ℕ → ℕ → Finset (ℕ × ℕ) := dbl.choose
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) 7 G_ord (depth + 1 - m)
