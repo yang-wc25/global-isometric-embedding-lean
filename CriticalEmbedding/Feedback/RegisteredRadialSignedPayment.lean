@@ -51,15 +51,15 @@ theorem registered_radial_signed_payment (R N : NormalMeanChart S k F e σ)
     [μ.IsAddHaarMeasure] (compact : IsCompact K)
     (key : palette → K)
     (track : MeasurePreserving key weights (compactMaterialHaar K μ))
-    (ω : K → StrongDual ℝ X) (pair : K → Fin 2 → StrongDual ℝ X) (value : K → ℝ)
+    (freq₀ : K → StrongDual ℝ X) (pair : K → Fin 2 → StrongDual ℝ X) (value : K → ℝ)
     (ξ : palette → StrongDual ℝ X) (β : palette → Fin 2 → StrongDual ℝ X)
     (mass : palette → ℝ) (q : S) {r minMass C floor volumeFee : ℝ}
     (hr : 0 < r) (hm : 0 < minMass) (hC : 0 ≤ C)
     (rate : ∀ θ, minMass ≤ value θ)
-    (signed : ∀ θ, r < mixedStressCovector N.stress (ω θ) (ω θ) q ∧
-      r^2 ≤ N.groundEnergy z (ω θ) (pair θ 0) (pair θ 1)) :
+    (signed : ∀ θ, r < mixedStressCovector N.stress (freq₀ θ) (freq₀ θ) q ∧
+      r^2 ≤ N.groundEnergy z (freq₀ θ) (pair θ 0) (pair θ 1)) :
     let law := compactMaterialHaar K μ
-    let mark := fun θ => N.complexColumnMark z (ω θ) (pair θ 0) (pair θ 1) (value θ)
+    let mark := fun θ => N.complexColumnMark z (freq₀ θ) (pair θ 0) (pair θ 1) (value θ)
     let live := fun θ => R.complexColumnMark z (ξ θ) (β θ 0) (β θ 1) (mass θ)
     floor ≤ law.real univ → law.real univ ≤ volumeFee →
     Integrable (fun θ => N.primaryIntegrand z (mark θ)) law →
