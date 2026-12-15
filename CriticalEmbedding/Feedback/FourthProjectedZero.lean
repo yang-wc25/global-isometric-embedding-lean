@@ -64,7 +64,7 @@ theorem received_zero_source {g : ℝ} {v : Pos} {J H : ℕ}
     ContDiffOn ℝ ∞ (priced T) R.domain ∧
     WeightedJetBound (J+1) v sample (priced T) (‖dual₀‖*g) := by
   have smooth : ContDiffOn ℝ ∞ T (e₀).target := by
-    simpa only [smul_smul,mul_inv_cancel₀ gp.ne',one_smul] using regular.const_smul g
+    simpa only [Pi.smul_apply,smul_smul,mul_inv_cancel₀ gp.ne',one_smul] using regular.const_smul g
   have membership : K₀ ⊆ L.obs i :=
     (physicalGridSourceBody_spec L.atlas L.center L.scale o b i index L.smallScale).2.1
   refine ⟨((dual₀).contDiff.comp_contDiffOn (smooth.mono R.inside)).neg,
