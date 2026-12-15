@@ -473,11 +473,9 @@ theorem scaleRightWeight_observedGram (c : ℝ) (U : Weight)
       dsimp only [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot]
       rw [hph, hre, him]
       constructor
-      · simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-          ContinuousLinearMap.comp_apply, smul_sub]
+      · simp only [sub_apply, smul_apply, ContinuousLinearMap.comp_apply, smul_sub]
         rw [smul_comm _ c, smul_comm _ c]
-      · simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-          ContinuousLinearMap.comp_apply, smul_sub]
+      · simp only [sub_apply, smul_apply, ContinuousLinearMap.comp_apply, smul_sub]
         rw [smul_comm _ c, smul_comm _ c]
   let f : (Key →₀ ℤ) →+ (Key →₀ ℤ) := Finsupp.mapDomain.addMonoidHom Sum.swap
   have hinj : Injective f := by
@@ -829,7 +827,7 @@ private theorem observedGram_append_disjoint_right
       simp only [Finsupp.add_apply, Finsupp.zero_apply, hlabA, hlabB, zero_add] at this
       exact hk this
     dsimp only [termB]
-    rw [if_neg hne, if_neg hne_add, add_zero]
+    simp only [hne, hne_add, ite_false, add_zero]
   rw [Finset.sum_eq_zero (fun b₂ _ ↦ hright_zero b₂), add_zero]
   apply Finset.sum_congr rfl
   intro b₁ _
@@ -1519,13 +1517,8 @@ theorem stage2_fourth_mean_of_refinement_tower
       have hδexp : site.δ ^ (-3 : ℝ) * site.δ ^ (-3 / 2 : ℝ) = site.δ ^ (-9 / 2 : ℝ) := by
         rw [← Real.rpow_add hδpos]; congr 1; ring
       have h2LA : -2 * (L_A : ℝ) * τ = -2 * ((L_A : ℝ) * τ) := by ring
-      rw [h2LA]
-      calc
-        site.δ ^ (-3 : ℝ) * site.amplitude ^ (-2 * ((L_A : ℝ) * τ)) *
-            (((N_par : ℝ) + 3) * (cost.mean 0).coefficient * site.δ ^ (-3 / 2 : ℝ))
-            = (((N_par : ℝ) + 3) * (cost.mean 0).coefficient *
-                site.amplitude ^ (-2 * ((L_A : ℝ) * τ))) * (site.δ ^ (-3 : ℝ) * site.δ ^ (-3 / 2 : ℝ)) := by ring
-        _ = _ := by rw [hδexp]
+      rw [h2LA, ← hδexp]
+      ring
     calc
       A_tight * meanObservationPrice g_fn z m_exit L.δ
           ≤ A_tight * (((((N_par + 3 : ℕ) : ℝ≥0) * (cost.mean 0).coefficient : ℝ≥0) : ℝ) * L.δ ^ (-3 / 2 : ℝ)) :=
