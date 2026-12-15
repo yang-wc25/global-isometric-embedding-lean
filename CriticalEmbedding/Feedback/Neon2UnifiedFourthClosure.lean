@@ -574,7 +574,7 @@ theorem twoTier_fourth_zero_tensor_tight_unit_priced
     have hneg : chartTensorField (site.chart a) (-(PhysicalBand.renormalize T A_tight).val) =
         -chartTensorField (site.chart a) (PhysicalBand.renormalize T A_tight).val := by
       rw [← neg_one_smul ℝ (PhysicalBand.renormalize T A_tight).val, chartTensorField_smul]
-      exact neg_one_smul ℝ _
+      exact neg_one_smul ℝ (chartTensorField (site.chart a) (PhysicalBand.renormalize T A_tight).val)
     rw [hneg]
     exact hjet
   -- Coarse width bound: `h^(-order₂ * β) * (coeff * h^(2 * τ)) ≤ coeff * h^τ ≤ 1`
