@@ -213,6 +213,7 @@ private lemma feedbackLossTotal_eq_coe_bookTotalLossNN (K : NativeGridSeedCosts)
   push_cast
   ring
 
+omit [CompactSpace M] in
 theorem pricedGridParameters_eq_of_bookTotalLossNN_eq {K₁ K₂ : NativeGridSeedCosts}
     (heq : bookTotalLossNN (q := q) j β basis atlas win r m₀ rawRates K₁ =
            bookTotalLossNN (q := q) j β basis atlas win r m₀ rawRates K₂) :
@@ -303,6 +304,7 @@ private lemma historyFineReturnBook_loss_invariants (K : NativeGridSeedCosts) (t
     j β basis m₀ depthₛ ratesₛ ratesₛ (pricesₛ (historyFineReturnBook K t extra)) (pricesₛ K) cutsₛ cutsₛ
     (fun _ => rfl) rfl rfl hm
 
+omit [CompactSpace M] in
 private lemma twoTier_loss_order_facts (cost₁ : NativeGridSeedCosts) (extra₀ extra₁ C_P : ℝ≥0) :
     let K₂ := twoTierCost₂ (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
     let bk₁ := bookₛ cost₁
@@ -501,7 +503,9 @@ theorem twoTier_padded_preserves_early_stages (cost₁ : NativeGridSeedCosts) (e
   have hm0 : K₁p.mean 0 = cost₁.mean 0 := by simp [K₁p, twoTierCost₁Padded]
   have hmidm0 : mid₁p.mean 0 = middle₁.mean 0 := by
     dsimp only [mid₁p, twoTierMiddle₁Padded, middle₁, historyFineReturnBook]
-    simp only [ite_true, hm0]
+    simp only [ite_true]
+    change ({ coefficient := (K₁p.mean 0).coefficient + extra₀, loss := (K₁p.mean 0).loss } : ForcingSeedRate) = _
+    rw [hm0]
   have hfacts := twoTier_loss_order_facts (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have h20 : (bookₛ K₁p).2 0 = (bookₛ cost₁).2 0 := rfl
   have h10 : (bookₛ K₁p).1 0 = (bookₛ cost₁).1 0 := rfl
@@ -737,8 +741,8 @@ local notation:max "bookₛ" K:arg =>
 local notation:max "parₛ" K:arg =>
   (pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas winₛ r m₀ rawRates K)
 
-/-- Opaque-book helper preventing `isDefEq` unfolding of `twoTierMiddle₁Padded` / `twoTierSampling`. -/
 set_option linter.constructorNameAsVariable false in
+/-- Opaque-book helper preventing `isDefEq` unfolding of `twoTierMiddle₁Padded` / `twoTierSampling`. -/
 private theorem zeroMean_stage1_velocity_of_book_match
     {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
     (K_actual K_unpad : NativeGridSeedCosts)
@@ -888,8 +892,7 @@ private theorem zeroMean_stage1_velocity_of_book_match
       owner domain samples body (fun a => (hrows a).1.1) (fun a => (hrows a).1.2)
       fee (fun a => (hrows a).2.1) ((pricesₛ K_unpad).chart 1) htrans combined τ 2 b z hz hspent
   have hmeanZeroField : (finiteNormalMean Finset.univ A.mean.summands).field = 0 := by
-    funext x
-    change (∑ u : Fin A.mean.count, (A.mean.summands u).field x) = 0
+    change ∑ u : Fin A.mean.count, (A.mean.summands u).field = 0
     refine Finset.sum_eq_zero fun u _ => False.elim ?_
     exact (Nat.not_lt_zero u.val) (hcount ▸ u.isLt)
   have hmeanZeroDeriv : ∀ l ≤ N,
@@ -899,7 +902,8 @@ private theorem zeroMean_stage1_velocity_of_book_match
     rw [hmeanZeroField]
     have h0 : ((0 : M → CriticalEmbedding.E (criticalDim n)) ∘ ((site.chart b).symm : X → M)) =
         fun _ : X => (0 : CriticalEmbedding.E (criticalDim n)) := rfl
-    rw [h0, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l), norm_zero, mul_zero]
+    rw [h0, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l)]
+    simp only [Pi.zero_apply, norm_zero, mul_zero, le_refl]
   have hpaidMean : (K_unpad.mean 1).Pays site.amplitude site.δ τ 2 0 :=
     ⟨le_rfl, (K_unpad.mean 1).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _) τ 2⟩
   obtain ⟨fees, htab, hprice⟩ := MixedPhysicalWeight.returned_velocity_window_of_modes
@@ -926,12 +930,12 @@ private theorem zeroMean_stage1_velocity_of_book_match
   rw [hbookEq]
   exact hprice
 
+set_option linter.constructorNameAsVariable false in
 /-- **Unpadded stage-1 velocity recovery at the unified `twoTierSampling`**:
 When `A_Z` is solved on `middle₁Padded` (at the unified `sampling = twoTierSampling`) and has
 zero mean (`A_Z.mean.count = 0`, automatic from `selectedQuadratic_cubicMeanData`), its output
 `A_Z.output` satisfies `observedVelocityWindow` at the **unpadded** `((bookₛ last₁).2 2)` rate
 and unified `sampling` — so `mixedFourthZeroTensor` never sees `M₁_pad`! -/
-set_option linter.constructorNameAsVariable false in
 theorem twoTier_zeroMean_stage1_unpadded_velocity
     {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
     (cost₁ : NativeGridSeedCosts)
