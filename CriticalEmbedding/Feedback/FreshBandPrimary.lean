@@ -141,13 +141,19 @@ def broad_primary_costs (family:Fin depth → PhysicalBand n M)
       (first (read family a).1 b z hz (read family a).2 k hk u v).some
   movement:=by
     intro b z hz
-    rw [pow_one, broad_split_sum family scales (fun i=>pay i b z)]
+    rw [pow_one]
+    change |Real.sqrt site.amplitude| * (∑ a : Fin (Fintype.card (Label family)),
+      Real.sqrt (mass family scales a)*pay (read family a).1 b z (read family a).2) ≤ _
+    rw [broad_split_sum family scales (fun i=>pay i b z)]
     simpa only [zero_add,one_mul,mul_zero,zero_div,Real.rpow_zero,mul_one] using
       broad_layer_bill (s:=scales) |Real.sqrt site.amplitude| roots
         (Real.rpow_nonneg site.positive.le (1/2-1/40)) (fun i=>∑ t,pay i b z t) (fun i=>motion i b z hz)
   comparison:=by
     intro b z hz k hk
-    rw [pow_one,broad_split_sum family scales (fun i=>strain i b z k),one_mul]
+    rw [pow_one,one_mul]
+    change |Real.sqrt site.amplitude| * (∑ a : Fin (Fintype.card (Label family)),
+      Real.sqrt (mass family scales a)*strain (read family a).1 b z k (read family a).2) ≤ _
+    rw [broad_split_sum family scales (fun i=>strain i b z k)]
     exact broad_layer_bill (s:=scales) |Real.sqrt site.amplitude| roots
       (Real.rpow_nonneg site.positive.le _) (fun i=>∑ t,strain i b z k t) (fun i=>compare i b z hz k hk)
 
