@@ -14,11 +14,11 @@ set_option maxHeartbeats 1100000
 set_option backward.isDefEq.respectTransparency false
 
 private theorem projection_norm_from_frozen_jet {Z : Type*} [SeminormedAddCommGroup Z]
-    (x y : Z) (a b : ℝ) (near : dist x y ≤ a) (bounded : ‖y‖ ≤ b) :
+    (x y : Z) (a b : ℝ) (distanceBound : dist x y ≤ a) (bounded : ‖y‖ ≤ b) :
     ‖x‖ ≤ a + b := by
   have step : ‖x‖ ≤ dist x y + ‖y‖ := by
     simpa only [dist_zero_right] using dist_triangle x y (0 : Z)
-  exact step.trans (add_le_add near bounded)
+  exact step.trans (add_le_add distanceBound bounded)
 
 /-- Read the reached plateau directly at its joint nominal jet. The constant
 is selected before the map, scale, reached state, chart, ball and segment.
