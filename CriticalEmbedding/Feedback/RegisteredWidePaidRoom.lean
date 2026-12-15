@@ -130,7 +130,7 @@ theorem registered_wide_normal_room
     · intro v hv Z hZ
       have sub := hZ.trans here
       have small : (v:ℝ) ≤ (t:ℝ) := by
-        have half₁ := hv.trans (min_le_left _ _)
+        have half₁ := hv.trans (mul_le_mul_of_nonneg_left (min_le_left _ _) (by norm_num : (0:ℝ)≤2))
         linarith only [hu,width,half₁]
       exact ⟨wide_restrict_price row hj small sub le_rfl,
         wide_restrict_price high hj small sub le_rfl,
