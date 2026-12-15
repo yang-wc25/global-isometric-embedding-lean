@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeRegisteredExecutedRun
+import CriticalEmbedding.Coefficients.NativeRegisteredInterpolatedRows
+import CriticalEmbedding.Feedback.NativeRegisteredMeasuredGram
 import CriticalEmbedding.Feedback.NativeHarmonicSampledMixedSource
 import CriticalEmbedding.Feedback.NativeHarmonicSampledHaar
 import CriticalEmbedding.Feedback.NativeHarmonicRecoveredHaar
@@ -1129,6 +1132,316 @@ theorem NativeSampledQuadraticReadings.on_prepaid_haar
     (fun i => joint i.val)
 
 #print axioms NativeSampledQuadraticReadings.on_prepaid_haar
+
+open GlobalEmbedding.NormalPolar
+open scoped MatrixOrder
+
+private theorem sampled_dimension_match (positive : 0 < n) :
+    finrank ℝ Target = finrank ℝ Model + finrank ℝ HaarOutput := by
+  simp only [finrank_euclideanSpace_fin]
+  have bound : n*2 ≤ n*(n+1) := Nat.mul_le_mul_left n (by omega)
+  unfold criticalDim
+  omega
+
+private theorem sampled_graph_radius {δread K : ℝ}
+    (positive : 0 < δread) :
+    0 < min δread ((1/8)/(1+|K|)) :=
+  lt_min positive (div_pos (by norm_num) (by positivity))
+
+private theorem sampled_graph_at_nominal
+    {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart HaarV (criticalDim n-n) F e σ)
+    (y : Model) {E : Set Model} (center : y ∈ E) (inside : E ⊆ N.domain)
+    {δread K : ℝ}
+    (metric : HaarV ≃L[ℝ] StrongDual ℝ HaarV)
+    (nominal : (HaarV →L[ℝ] HaarOutput) × (Model →L[ℝ] HaarV →L[ℝ] HaarOutput))
+    (close : ∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal <
+      min δread ((1/8)/(1+|K|)))
+    (reader : FullMetricRowJetPrice metric 1 K (N.row y)) :
+    ∃ graph : KernelAtlasChart N.row (N.row y).ker y,
+      graph.domain ⊆ N.domain ∧ graph.coordinates = (N.row y).ker.orthogonalProjectionOnto ∧
+      (∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2) ∧ E ⊆ graph.domain := by
+  have atY := inside center
+  obtain ⟨graph,domain,projected,included,_⟩ :=
+    exists_normalized_mean_kernel_graph_quantitative N y atY
+  refine ⟨graph,by rw [domain]; exact inter_subset_left,projected,included,?_⟩
+  have price := normalized_mean_kernel_cost_of_metric_price N y atY metric reader
+  have cost : nativeKernelRowCost (N.row y) (N.onto y atY) ≤ 1+|K| :=
+    price.trans (add_le_add le_rfl (le_abs_self K))
+  have move (z : Model) (hz : z ∈ E) : _root_.dist (N.row z) nominal.1 < (1/8)/(1+|K|) := by
+    have pair := close z hz
+    change max (_root_.dist (N.row z) nominal.1)
+      (_root_.dist (fderiv ℝ N.row z) nominal.2) < _ at pair
+    exact (lt_of_le_of_lt (le_max_left _ _) pair).trans_le (min_le_right _ _)
+  intro z hz
+  rw [domain]
+  refine ⟨inside hz,?_⟩
+  have delta : ‖N.row z-N.row y‖ < (1/4)/(1+|K|) := by
+    rw [←dist_eq_norm]
+    have nearY := move y center
+    rw [dist_comm] at nearY
+    apply (dist_triangle (N.row z) nominal.1 (N.row y)).trans_lt
+    have sum := add_lt_add (move z hz) nearY
+    rwa [←add_div,show (1:ℝ)/8 + 1/8 = 1/4 by norm_num] at sum
+  have h := (lt_div_iff₀ (show 0 < 1+|K| by positivity)).mp delta
+  rw [mul_comm] at h
+  exact (mul_le_mul_of_nonneg_right cost (norm_nonneg _)).trans_lt h
+
+/-- Construct the chart family used by the prepaid Haar purchase. The
+advertised price only uses the radius of the anchor purchase. Neither
+the smaller kernel margin nor the later physical state can increase
+this price. The comparison table and the original positive derivatives
+are read at their actual order, independently of the correction order. -/
+theorem FundedPolarChartCover.sampled_charts_from_measurements
+    {groupCount : ℕ} {patchIndex : Type*} {patch : patchIndex → Set M}
+    {collars : PrefixChartCollars atlas groupCount}
+    (rooms : FundedPolarChartCover atlas collars patch)
+    (geometry : MixedPriceGeometry atlas)
+    (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt 𝓘(ℝ,Model) (chart i))
+    (covered : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
+    {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ shellRadius}
+    (bank : ledger.Anchors δ₀ positive tiny)
+    (stage material : ℕ) (α : Pos)
+    (weightL bill guard valueCost firstCost K P low high δkernel osc : ℝ)
+    (pP : 0 < P)
+    (valuePos : 0 < valueCost) (firstPrice : 0 ≤ firstCost) (readerPos : 0 < K)
+    (lowPrice : 0 ≤ low) (highPrice : 0 ≤ high)
+    (kernelPos : 0 < δkernel) (motionPos : 0 < osc)
+    (bought : ∀ i, NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 1 δ₀ K)
+    (recovery : ∀ i, NominalUnitKernelRecoveryAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2)
+      (chart i) (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) δkernel δ₀)
+    (hf : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,Fin (inv.beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars inv raw z m ρ θ ds ε)) :
+    let δread := min δkernel (min δ₀ (osc/2))
+    let precision := min δread ((1/8)/(1+|K|))
+    let rowCost := max (valueCost+δ₀/2) (firstCost+δ₀/2)
+    let Jm := max 1 material
+    let tensor := registeredMaterialTensor n
+    let met := registeredStressCoordinateMetric n
+    0 < precision ∧ 0 < rowCost ∧
+    ∃ entry > (0:ℝ), entry ≤ 1 ∧
+    ∀ columnHeld > (0:ℝ),
+    let held := 2*columnHeld*(valueCost+low)*K
+    0 < held ∧
+    ∀ (blocks : PhysicalTransferBlocks atlas) (c : L → Model) (s : Pos) (small : (s:ℝ) ≤ 1)
+      (F : M → Target) (regular : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,Target) ∞ F)
+      (μ : ℝ) (hp : 0 < μ) (unit : μ ≤ 1) (order : ℕ)
+      (state : PhysicalIterationState (n:=n) (M:=M)),
+      state.amplitude ≤ entry →
+      PhysicalCorrectionOrderAt atlas c s blocks.block g F μ weightL α guard stage order state →
+      PhysicalIterationStandard atlas c s small blocks.block g F ((s:ℝ)*μ) stage state →
+      (blocks.block stage).ε = blockExponent stage/2048 →
+    ∀ par : PhysicalFeedbackParameters n stage,
+    ∀ priceOrder : ℕ, Jm+513 ≤ priceOrder →
+      RegisteredFrozenStage tensor atlas (criticalDim n-n) c s small g F μ
+        (blocks.block stage) stage priceOrder state par α bill P low high →
+      let site := physicalMixedSite atlas geometry c s small (blocks.block stage) g F regular μ hp unit
+        stage par.β par.beta_pos.le par.fine_width state
+        (fun (_ : L) (_ : Letter) (_ : Model) => 0) (fun _ _ => 1)
+    ∀ (χ : RetainedSite n (inv.beforePulse+1) → M → ℝ)
+      (strength : ℝ) (u : M → ReferenceAmbient n)
+      (height : M → CriticalEmbedding.E (inv.beforePulse+1)) (h₀ : ℝ)
+      (hu : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+      (hh : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,CriticalEmbedding.E (inv.beforePulse+1)) ∞ height)
+      (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,Model) 𝓘(ℝ,ReferenceAmbient n) u x))
+      (door : ProjectionDoor (n:=n) f u)
+      (radii : Fin inv.beforePulse → Pos) (slopes : Fin inv.beforePulse → ℝ)
+      (pulseWidth : Pos) (pulseSlope : ℝ),
+    let baseRecipe := innerPulseRecipe inv raw z m ρ θ ds χ ε strength weight
+    let initialGraph := Reference.referenceGraph u height h₀
+    let actualColumns := actualGraphColumns baseRecipe f u height h₀ hi door weak
+      (fun (i : Fin 4) (x : M) _ ↦ fields.2.2.2.1 i x)
+    let past := realize (n:=n) baseRecipe actualColumns initialGraph radii slopes pulseWidth pulseSlope
+    ∀ (gap : ∀ j ≤ inv.beforePulse, ProjectionDoor (n:=n) (past j).F (past (j+1)).F)
+      (slot : M → M) (member : ∀ x, slot x ∈ rooms.centers),
+    let owner : M → L := fun x ↦ rooms.chart (slot x)
+    let t : Pos := ⟨33*site.amplitude^(blockExponent stage/2-blockExponent stage/640),
+      mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)⟩
+    let flightWidth : Pos := ⟨2*(t:ℝ),mul_pos (by norm_num) t.property⟩
+    (∀ x : M, let i := owner x
+      let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+      let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+      ∃ (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] HaarNrm u)
+        (y : Model) (original : Model → HaarOutput →L[ℝ] Target)
+        (change : Model → HaarOutput →L[ℝ] HaarOutput),
+      c i+(s:ℝ) • y ∈ Metric.ball (atlas.chart i (slot x)) (rooms.radius (slot x)/8) ∧
+      (site.chart i).symm y = x ∧
+      let prior := nativePosition (F ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+      let fn := nativePosition (site.reference ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+      let moved := carrierTransportedFrame prior fn original
+      let column := (moved y).comp (change y)
+      let measured := physicalMaterialShapeRow tensor μ fn moved change
+      let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+      let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let frame := completeObservationMap labels (HaarNrm x) (frames x)
+      let nominal := (frame.comp (shape mark),
+        ((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))
+      ‖column‖ ≤ 1 ∧ (∀ v, columnHeld⁻¹*‖v‖ ≤ ‖column v‖) ∧
+      ‖measured y‖ ≤ valueCost ∧ ‖fderiv ℝ measured y‖ ≤ firstCost ∧
+      _root_.dist (measured y,fderiv ℝ measured y) nominal < precision/2) →
+    ∀ x : M, let i := owner x
+      ∃ hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source,
+      x ∈ originalCutoffBody atlas chart i ∧
+      let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+      let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+      ∃ (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] HaarNrm u)
+        (N : NormalMeanChart HaarV (criticalDim n-n) site.reference (site.chart i) site.σ)
+        (y : Model),
+      y ∈ N.domain ∧ (site.chart i).symm y = x ∧
+      N.stress = tensor ∧ N.metric = (fun _ => met) ∧
+      EqOn N.forcing ((integerFeedbackStressRead tensor) ∘ chartTensorField
+        (site.chart i) site.demand.val) (Metric.closedBall y t) ∧
+      Metric.closedBall y ((t:ℝ)/2) ⊆ CenteredGaussianMenu.sourceInterior site i ∧
+      ∃ graph : KernelAtlasChart N.row (N.row y).ker y,
+      graph.domain ⊆ N.domain ∧ graph.coordinates = (N.row y).ker.orthogonalProjectionOnto ∧
+      (∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2) ∧
+      let E := Metric.closedBall y (2*(t:ℝ))
+      E ⊆ graph.domain ∧ E ⊆ atlas.observationSet c s i ∧
+      let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+      let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let frame := completeObservationMap labels (HaarNrm x) (frames x)
+      let nominal := (frame.comp (shape mark),
+        ((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))
+      (∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < δread) ∧
+      (∀ z ∈ E, ∀ u : HaarOutput, held⁻¹*‖u‖ ≤ ‖N.frame z u‖) ∧
+      WeightedJetBound Jm flightWidth E N.row rowCost ∧
+      WeightedJetBound Jm flightWidth E (fderiv ℝ N.row) rowCost ∧
+      WeightedJetBound Jm flightWidth E N.frame 2 := by
+  intro δread precision rowCost Jm tensor met
+  have hread : 0 < δread := lt_min kernelPos (lt_min positive (half_pos motionPos))
+  have hp₀ : 0 < precision := sampled_graph_radius hread
+  have tol : precision ≤ δread := min_le_left _ _
+  have anchorTol : precision ≤ δ₀ := tol.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have kernelTol : precision ≤ δkernel := tol.trans (min_le_left _ _)
+  have rowPrice : 0 < rowCost := (add_pos valuePos (half_pos positive)).trans_le (le_max_left _ _)
+  let span := min 1 ((α:ℝ)/(4*P))
+  have pSpan : 0 < span := lt_min zero_lt_one (div_pos α.property (by positivity))
+  obtain ⟨billed,_,priceEq,maxEntry,posEntry,unitEntry,available⟩ :=
+    rooms.registered_interpolated_chart (qFrame:=criticalDim n-n)
+      tensor g stage Jm (le_max_left _ _) α P valueCost firstCost K low high span precision
+      α.property pP.le firstPrice readerPos.le lowPrice highPrice pSpan hp₀
+  have pays : billed ≤ rowCost := by
+    rw [priceEq]
+    have half := div_le_div_of_nonneg_right anchorTol (by norm_num : (0:ℝ) ≤ 2)
+    exact max_le_max (add_le_add le_rfl half) (add_le_add le_rfl half)
+  refine ⟨hp₀,rowPrice,maxEntry,posEntry,unitEntry,?_⟩
+  intro columnHeld heldPos held
+  have framePrice : 0 < held := mul_pos
+    (mul_pos (mul_pos (by norm_num) heldPos) (add_pos_of_pos_of_nonneg valuePos lowPrice)) readerPos
+  refine ⟨framePrice,?_⟩
+  intro blocks c s small F regular μ hp unit order state entered source std exp
+    par priceOrder highEnough frozen site
+    χ strength u height h₀ hu hh hi door radii slopes pulseWidth pulseSlope baseRecipe
+    initialGraph actualColumns past gap slot member owner t flightWidth elected x i
+  let smoothWidth := state.width*state.amplitude^(blocks.block stage).ε
+  let u₀ := smoothWidth*state.amplitude^(blockExponent stage/1024)
+  obtain ⟨pw,_,up,_,_,twice,short,buyChart⟩ :=
+    available blocks c s small F regular μ weightL guard order state std source exp entered par
+  obtain ⟨frames,y,original,action,place,back,columnUnit,columnLower,atValue,atFirst,central⟩ :=
+    elected x
+  obtain ⟨_,observed,chooseChart⟩ := buyChart (slot x) (member x) y place
+  let O := Metric.ball y (4*u₀)
+  have centerO : y ∈ O := Metric.mem_ball_self (mul_pos (by norm_num) up)
+  have obs : O ⊆ atlas.observationSet c s i :=
+    fun z hz ↦ (observed (Metric.ball_subset_closedBall hz)).1
+  have into : O ⊆ (site.chart i).target :=
+    fun z hz ↦ (observed (Metric.ball_subset_closedBall hz)).2
+  let point := c i+(s:ℝ) • y
+  have cut : point ∈ tsupport (atlas.cutoff i) := by
+    have here := obs centerO
+    change y ∈ tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) s) at here
+    rwa [nativeOuterCutoff_tsupport] at here
+  have old : x ∈ originalCutoffBody atlas chart i := by
+    refine ⟨point,cut,?_⟩
+    refine Eq.trans ?_ back
+    change (extChartAt 𝓘(ℝ,Model) (chart i)).symm point = (atlas.chart i).symm point
+    exact (congrArg (fun e : PartialEquiv M Model => e.symm point) (charted i)).symm
+  have hx := originalCutoffBody_source atlas chart i
+    (by simpa only [←charted i] using atlas.supportCutoff i) old
+  let prior := nativePosition (F ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+  let fn := nativePosition (site.reference ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+  let moved := carrierTransportedFrame prior fn original
+  let column := (moved y).comp (action y)
+  let measured := physicalMaterialShapeRow tensor μ fn moved action
+  let normRef := fun z ↦ (firstJetNormal (fderiv ℝ fn z)).starProjection.comp column
+  let normRow := physicalMaterialShapeRow tensor μ fn normRef
+    (fun _ ↦ ContinuousLinearMap.id ℝ HaarOutput)
+  let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+  let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+  let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+  let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+    (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+  let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+    (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+  let frame := completeObservationMap labels (HaarNrm x) (frames x)
+  let nominal := (frame.comp (shape mark),
+    ((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))
+  obtain ⟨reader,ξ,right,left,gram,_⟩ :=
+    native_measured_gram_from_history (fields:=fields) (weak:=weak) (labels:=labels)
+      (atlas:=atlas) (chart:=chart) (spray:=spray) bank χ strength u height h₀ hu hh hi door
+      radii slopes pulseWidth pulseSlope gap charted hf solved i x hx old s δkernel δ₀ precision
+      K 1 le_rfl hp₀ anchorTol anchorTol kernelTol (bought i) (recovery i) frames measured y central
+  obtain ⟨lower,weighted,frozenRows⟩ :=
+    frozen.on_observation_window pw i column columnUnit O obs
+  have highSlope : WeightedJetBound (Jm+513) ⟨smoothWidth,pw⟩ O (fderiv ℝ fn) P :=
+    ⟨weighted.1,fun k hk z hz ↦ weighted.2 k (hk.trans highEnough) z hz⟩
+  have originalPrice (z : Model) (hz : z ∈ O) :
+      ‖iteratedFDeriv ℝ 1 normRow z‖ ≤ low ∧
+      ∀ k, 0 < k → k ≤ Jm+513 → smoothWidth^k*‖iteratedFDeriv ℝ k normRow z‖ ≤ high :=
+    ⟨(frozenRows z hz).1,fun k hk top ↦ (frozenRows z hz).2 k hk (top.trans highEnough)⟩
+  obtain ⟨N,affine,_,stress,metric,atRow,_,atFrame,observedD,domain,force,_,nearPair,
+    inverse,_,prices⟩ :=
+    chooseChart original action lower highSlope originalPrice columnUnit atValue atFirst
+      nominal central reader (sampled_dimension_match pos)
+      (EuclideanSpace.basisFun (Fin n) ℝ).toBasis ξ right left gram
+  let E := Metric.closedBall y (2*(t:ℝ))
+  have atY : y ∈ E := Metric.mem_closedBall_self flightWidth.property.le
+  have sub : E ⊆ O := Metric.closedBall_subset_ball
+    (twice.trans_lt (by linarith only [up] : u₀ < 4*u₀))
+  have rawFirst (z : Model) (hz : z ∈ E) : ‖fderiv ℝ normRow z‖ ≤ low := by
+    simpa only [norm_iteratedFDeriv_one] using (frozenRows z (sub hz)).1
+  have atCost : ‖N.row y‖ ≤ valueCost := by rw [atRow]; exact atValue
+  obtain ⟨_,_,_,per,_⟩ := frozen
+  have firstBound : WeightedJetBound 1 ⟨1,zero_lt_one⟩ O (fderiv ℝ fn) P :=
+    ⟨(per i).2.2.1.1,fun k hk z hz ↦ (per i).2.2.1.2 k hk z (obs hz)⟩
+  let native := TransferAtlas.ofBufferedScalarAtlas atlas c s small
+  let offset := (s:ℝ)⁻¹ • site.reference ((atlas.chart i).symm (c i))
+  have centered (z : Model) : fn z = (s:ℝ)⁻¹ •
+      (site.reference ∘ ((site.chart i).symm : Model → M)) z-offset := smul_sub (s:ℝ)⁻¹ _ _
+  have facts := source.native_source small
+  have smooth := (prepaid_physical_chart_immersion site.reference facts.1 facts.2.1
+    (site.chart i) (native.maximal i)).1
+  have lowFrame := registered_interpolated_frame_lower tensor s μ site.reference (site.chart i)
+    fn offset y Metric.isOpen_ball into α.property pP flightWidth.property.le
+    (short.trans (min_le_left _ _)) (short.trans (min_le_right _ _)) sub
+    valuePos lowPrice heldPos readerPos smooth centered lower firstBound column columnLower
+    rawFirst N affine atFrame atCost met inverse
+  obtain ⟨graph,within,coordinates,inclusion,contains⟩ :=
+    sampled_graph_at_nominal N y atY domain met nominal nearPair (inverse y atY)
+  have sourceBall : Metric.closedBall y ((t:ℝ)/2) ⊆ CenteredGaussianMenu.sourceInterior site i :=
+    ((Metric.closedBall_subset_closedBall (by linarith only [t.property] :
+      (t:ℝ)/2 ≤ 2*(t:ℝ))).trans observedD).trans
+      (observed_inside_physical_source site chart charted covered i)
+  obtain ⟨row,slope,frameBound⟩ := prices flightWidth le_rfl E Set.Subset.rfl
+  refine ⟨hx,old,frames,N,y,domain atY,back,stress,metric,force,sourceBall,
+    graph,within,coordinates,inclusion,contains,observedD,
+    fun z hz ↦ (nearPair z hz).trans_le tol,lowFrame,?_,?_,frameBound⟩
+  · exact ⟨row.1.trans pays,fun k hk z hz ↦ (row.2 k hk z hz).trans pays⟩
+  · exact ⟨slope.1.trans pays,fun k hk z hz ↦ (slope.2 k hk z hz).trans pays⟩
+
+#print axioms FundedPolarChartCover.sampled_charts_from_measurements
 
 end Quadratic
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
