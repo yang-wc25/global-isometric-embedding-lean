@@ -38,7 +38,10 @@ variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDim
 local notation "Pair" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 
 /-- The actual charge rectangle, not an order-zero sample. -/
-def SelectedDoublePrice (H₁ : Pair) : Prop :=
+def SelectedDoublePrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (N p : ℕ)
+    (center : X) (d : Pos) (ξ : StrongDual ℝ X) (Ω : Set X)
+    (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
+    (mass ambient full gain : ℝ) (H₁ : Pair) : Prop :=
   let P := fun z ↦ metricKernelProjection (met z) (row z)
   let R := (row center).ker
   let Full := fun (H : X → StrongDual ℝ S) ↦
@@ -256,20 +259,20 @@ theorem selected_strain_flip {S F : Type*} [NormedAddCommGroup S] [InnerProductS
     let rev := flip.withFoldedSource j site U V Z₀ 2 mask
     let read₀ := fun (x u v : X) (f : M → Y) =>
       quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference f) x
-    let λ₀ : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
+    let wave₀ : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
     (∀ x ∈ S₀, ∀ u v, let w₀ := j.symm (symmetricSquareProduct X u v)
       (read₀ x u v out.realField : ℂ)+Complex.I*(read₀ x u v out.imagField : ℂ) -
         carrier «D».label x*((raw.forcing.1 x w₀ : ℂ)+Complex.I*(raw.forcing.2 x w₀ : ℂ)) =
         2*carrier «D».label x*residual x w₀) →
     (∀ s, ForcingJet g d U₀ S₀ (fun x => residual x s) (f₀ s)) →
-    ForcingJet (g+2) λ₀ Ω S₀ (carrier «D».label) A₀ →
+    ForcingJet (g+2) wave₀ Ω S₀ (carrier «D».label) A₀ →
     (∀ x ∈ S₀, ∀ u v, let w₀ := j.symm (symmetricSquareProduct X u v)
       (read₀ x u v out.registered_neg_imag.realField : ℂ)+Complex.I*(read₀ x u v out.registered_neg_imag.imagField : ℂ) -
         carrier flip.label x*((rev.forcing.1 x w₀ : ℂ)+Complex.I*(rev.forcing.2 x w₀ : ℂ)) =
         2*carrier flip.label x*conj (residual x w₀)) ∧
     (∀ s, ForcingJet g d U₀ S₀ (fun x => conj (residual x s)) (f₀ s)) ∧
-      ForcingJet (g+2) λ₀ Ω S₀ (carrier flip.label) A₀ := by
-  intro e carrier raw flip rev read₀ λ₀ correct slow fast
+      ForcingJet (g+2) wave₀ Ω S₀ (carrier flip.label) A₀ := by
+  intro e carrier raw flip rev read₀ wave₀ correct slow fast
   let k := fun B : Weight => B.carriers (site.phase «D».source) (site.wavelength «D».source)
   have swapped : rev.forcing = (raw.forcing.1,-raw.forcing.2) :=
     quarticFoldedSourceRows_neg j (k U) (k V) (k Z₀) e e «D».label 2 mask
