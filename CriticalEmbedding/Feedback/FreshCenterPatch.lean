@@ -79,7 +79,7 @@ theorem fresh_center_patch (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetric
     have reg := markedReceiverRow_regular basis j μ α G frame strength H ξ (fs.get u.1) «D» Ω O op
       phys imm hf ht normal sH symm positive sξ (sf _ (List.get_mem _ _)) a u.2
     exact fun e => (reg e).comp view.contDiff.contDiffOn viewIn
-  have mp {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : Z → V} (h : ContDiffOn ℝ ∞ f Ω) :
+  have mp {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : Z → V} (h : ContDiffOn ℝ ∞ f Ω) :
       ContDiffOn ℝ ∞ (fun p : P₀ => f (mark p)) U := h.comp mark.contDiff.contDiffOn markIn
 
   let width := fun v => time v*(w:ℝ)
@@ -89,13 +89,14 @@ theorem fresh_center_patch (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetric
       time.contDiff.contDiffOn rs (fun _ _ _ _ => rebasePolynomial_degree ..) a
   let speed := fun a (d : I₀) (q : J₀) =>
     mixedSlowVelocity receiverLift (fun t => H (mark t)) (fun t => ξ (mark t)) width (F a) q d
-  have fst {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : P₀ → Y}
+  have fst {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : P₀ → Y}
       (h : ContDiffOn ℝ ∞ f U) : ContDiffOn ℝ ∞ (fun q : J₀ => f q.1) V :=
     h.comp contDiffOn_fst (fun _ h => h.1)
   have Y (d : I₀) : ContDiffOn ℝ ∞ (fun q : J₀ => (q.2 d:ℂ)) V :=
     (Complex.ofRealCLM.comp ((PiLp.proj 2 (fun _ : I₀ => ℝ) d).comp
       (ContinuousLinearMap.snd ℝ P₀ X₀))).contDiff.contDiffOn
-  have dh (d r : I₀) := fst (mp (sH d r))
+  have dh (d r : I₀) : ContDiffOn ℝ ∞ (fun q:J₀ => H (mark q.1) d r) V :=
+    fst (mp (sH d r))
   have vel (a : A₀) (d : I₀) : ContDiffOn ℝ ∞ (speed a d) V := by
     have df := (amp a).fderiv_of_isOpen ov (m:=∞) (by simp)
     have lin : ContDiffOn ℝ ∞ (fun q:J₀ => ∑ r, H (mark q.1) d r * (q.2 r:ℂ)) V :=
@@ -196,7 +197,9 @@ theorem fresh_center_raw (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSq
     (2*(cap*n+1)) gg (le_max_left 1 ((n:ℝ)*K*N)) cp U ou hit
     (sa.comp sm.contDiffOn maps) (sq.comp sm.contDiffOn maps) ?_ ?_ gap
   · intro k hk
-    simpa only [one_pow,one_mul] using num.2.2 k hk q (mem_singleton q)
+    have readout := num.2.2 k hk q (mem_singleton q)
+    simp only [one_pow,one_mul] at readout
+    exact readout
   · intro k hk
     have pay := power.2.2 k hk q (mem_singleton q)
     simp only [one_pow,one_mul] at pay
