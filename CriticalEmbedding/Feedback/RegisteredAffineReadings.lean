@@ -264,12 +264,27 @@ theorem FundedPolarChartCover.registered_affine_readings
 
 open CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
 
+section LateAffinePrice
+
+section PayHessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance lateFirstRowGroup : NormedAddCommGroup (E d →L[ℝ] V) := inferInstance
+private local instance lateFirstRowSpace : NormedSpace ℝ (E d →L[ℝ] V) := inferInstance
+private local instance lateSecondRowGroup : NormedAddCommGroup (E d →L[ℝ] E d →L[ℝ] V) := inferInstance
+private local instance lateSecondRowSpace : NormedSpace ℝ (E d →L[ℝ] E d →L[ℝ] V) := inferInstance
+
+end PayHessianSpaces
+attribute [local instance 2400] lateFirstRowGroup lateFirstRowSpace lateSecondRowGroup lateSecondRowSpace
+
 set_option synthInstance.maxHeartbeats 280000 in
 set_option synthInstance.maxSize 8192 in
 private def late_affine_column_price {n₁ : ℕ} {S : Type*}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (tensor : S ≃ₗ[ℝ] SymmetricSquare (E n₁)) (count j : ℕ) (U p H : ℝ) : ℝ :=
   ∑ i : Fin count, ‖materialRowInsertion tensor i‖ * (2^j * (U*p) * H)
+
+end LateAffinePrice
 
 /-- At the movable tail slots a fixed, already installed slope may enter
 the preliminary price. The resulting cap will only be imposed on those
