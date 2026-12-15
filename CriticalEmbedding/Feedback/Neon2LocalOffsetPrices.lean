@@ -88,7 +88,7 @@ theorem raw_movement_bill_of_margin
     have hδ32 : δ ^ (3 / 2 : ℝ) = (Real.sqrt δ) ^ 3 := by
       rw [Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast hδ.le]
       congr 1; norm_num
-    rw [zpow_neg, Real.rpow_neg hδ.le, hδ32]
+    rw [zpow_neg, show -(3 : ℝ) / 2 = -(3 / 2 : ℝ) by ring, Real.rpow_neg hδ.le, hδ32]
     have hu3pos : 0 < u ^ 3 := pow_pos hu 3
     have hd3pos : 0 < (Real.sqrt δ) ^ 3 := pow_pos (Real.sqrt_pos.mpr hδ) 3
     rw [← div_eq_mul_inv, inv_le_div_iff₀ hu3pos hd3pos]
@@ -241,7 +241,7 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ, CriticalEmbedding.E (criticalDim n))
 
-omit [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
+omit [BoundarylessManifold IM M] [DecidableEq idx] in
 /-- **Regime C Leaf-1 (`driven_terminal_sum_slowPair_raw`)**:
 Directly accepts TRUE ZERO-`u` profile costs `RegisteredProfileCosts (hgrade m) deg (A m) (B m) (a m) (b m) (edgeBill m)`
 (with NO `(u : ℝ)` factor at all!) and raw folded sources `R, I` (`C_row * h^(-3 * par.η) * src_val`),
@@ -383,7 +383,7 @@ local notation "axisₛ" => (fun i : Fin n ↦ EuclideanSpace.single i (1 : ℝ)
 theorem norm_iteratedFDeriv_zero_fun {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (k : ℕ) (x : X) : ‖iteratedFDeriv ℝ k (0 : X → W) x‖ = 0 := by
   cases k with
-  | zero => simp [norm_iteratedFDeriv_zero]
+  | zero => simp
   | succ l =>
     change ‖iteratedFDeriv ℝ (l + 1) (fun _ : X ↦ (0 : W)) x‖ = 0
     rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l), Pi.zero_apply, norm_zero]
@@ -493,7 +493,7 @@ private theorem varying_complement_strain_of_speed
     simp only [add_apply, smul_apply, smul_eq_mul,
       mixedStressCovector_apply, realD, imagD, ContinuousLinearMap.comp_apply,
       Complex.reCLM_apply, Complex.imCLM_apply]
-    apply Complex.ext <;> (simp [v, Complex.mul_re, Complex.mul_im]; try ring)
+    apply Complex.ext <;> (simp [v, Complex.mul_re, Complex.mul_im]; rfl)
   have df := congrArg (fun Dv : X →L[ℝ] ℂ ↦ Dv v) hf.fderiv
   change fderiv ℝ f x v = _ at df
   rw [actual, df, map_sub]
@@ -556,6 +556,7 @@ theorem ordinary_double_kernel_strain_error_general
   have cols : H = (read 1 A + read (-1) B) + (col a + Complex.I * col b) := by
     have h := ordinaryReturnCovectors_stress_columns N₁.stress G c u β carrier A B a b χ x kv reg phase.1
     dsimp only at h
+    dsimp only [H, cov]
     rw [h]
     dsimp only [read, col, up, g, f]
     push_cast
@@ -591,22 +592,22 @@ theorem ordinary_double_kernel_strain_error_general
          ordinaryOffsetOperator u 2 c sy.1 sy.2.1 sy.2.2 h y) =
         ordinaryOffsetOperator u 2 c (A0 0) (Q0 0) (Γ0 0) h y +
           (Complex.I * (s : ℂ)) * ordinaryOffsetOperator u 2 c (A0 1) (Q0 1) (Γ0 1) h y := by
-      dsimp only [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
-        ordinaryOffsetOperator, A0, Q0, Γ0, kfun, field, pt, ξ, β]
-      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
       have hsum :
           (∑ i : Fin n,
             ((mixedStressCovector N₁.stress (EuclideanSpace.proj i) (β 0) (kfun (c + u • y)) : ℂ) +
               Complex.I * (s : ℂ) *
                 (mixedStressCovector N₁.stress (EuclideanSpace.proj i) (β 1) (kfun (c + u • y)) : ℂ)) *
               fderiv ℝ (h : X → ℂ) y (axisₛ i)) =
-          ∑ i : Fin n,
-            ((mixedStressCovector N₁.stress (EuclideanSpace.proj i) (β 0) (kfun (c + u • y)) : ℂ) *
-              fderiv ℝ (h : X → ℂ) y (axisₛ i) +
-            Complex.I * (s : ℂ) *
-              ((mixedStressCovector N₁.stress (EuclideanSpace.proj i) (β 1) (kfun (c + u • y)) : ℂ) *
-                fderiv ℝ (h : X → ℂ) y (axisₛ i))) :=
-        Finset.sum_congr rfl fun i _ ↦ by ring
+          (∑ i : Fin n,
+            (mixedStressCovector N₁.stress (EuclideanSpace.proj i) (β 0) (kfun (c + u • y)) : ℂ) *
+              fderiv ℝ (h : X → ℂ) y (axisₛ i)) +
+          (Complex.I * (s : ℂ)) * (∑ i : Fin n,
+            (mixedStressCovector N₁.stress (EuclideanSpace.proj i) (β 1) (kfun (c + u • y)) : ℂ) *
+              fderiv ℝ (h : X → ℂ) y (axisₛ i)) := by
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ ↦ by ring
+      dsimp only [MaterialHaarRoom.slotOrdinaryOffsetSymbols, MaterialHaarRoom.slotProjectedOrdinarySymbol,
+        ordinaryOffsetOperator, A0, Q0, Γ0, kfun, field, pt, ξ, β, G]
       rw [hsum]; ring
     rw [hjoin]
     dsimp only [A0, Q0, Γ0, kfun, x]
@@ -639,24 +640,26 @@ theorem local_dilatedJet {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (c : X) (d : ℝ) (hd : 0 ≤ d) (k : ℕ) (Y : X) (hmem : c + d • Y ∈ Ω) :
     ‖iteratedFDeriv ℝ k (fun y ↦ g (c + d • y)) Y‖ =
       d ^ k * ‖iteratedFDeriv ℝ k g (c + d • Y)‖ := by
-  let shifted := fun y : X ↦ g (c + y)
-  have hsh : ContDiffAt ℝ k shifted (d • Y) :=
-    ((regular.contDiffAt (opΩ.mem_nhds hmem)).of_le (by simp)).comp (d • Y)
-      (contDiffAt_const.add contDiffAt_id)
-  have hscaled : iteratedFDeriv ℝ k (fun y ↦ shifted (d • y)) Y =
-      d ^ k • iteratedFDeriv ℝ k shifted (d • Y) := by
-    let sm : X →L[ℝ] X := d • ContinuousLinearMap.id ℝ X
-    have h1 := ContinuousLinearMap.iteratedFDeriv_comp_right sm hsh Y (i := k) le_rfl
-    change iteratedFDeriv ℝ k (shifted ∘ sm) Y = _ at h1
-    have h2 : (fun y ↦ shifted (d • y)) = shifted ∘ sm := rfl
-    rw [h2, h1]
-    ext m
-    simp [sm, ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      ContinuousMultilinearMap.map_smul_univ, Finset.prod_const]
-  change ‖iteratedFDeriv ℝ k (fun y ↦ shifted (d • y)) Y‖ = _
-  rw [hscaled, norm_smul, norm_pow, Real.norm_of_nonneg hd]
-  exact congrArg (fun T ↦ d ^ k * ‖T‖)
-    (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := g) k c (d • Y))
+  induction k generalizing F with
+  | zero =>
+    simp [norm_iteratedFDeriv_zero]
+  | succ m ih =>
+    have hpre : IsOpen ((fun z : X ↦ c + d • z) ⁻¹' Ω) :=
+      opΩ.preimage (continuous_const.add (continuous_id.const_smul d))
+    have hdg : ContDiffOn ℝ ∞ (fderiv ℝ g) Ω := regular.fderiv_of_isOpen opΩ (by simp)
+    have hfd_eq : fderiv ℝ (fun y ↦ g (c + d • y)) =ᶠ[𝓝 Y] fun y ↦ d • fderiv ℝ g (c + d • y) := by
+      filter_upwards [hpre.mem_nhds hmem] with z hz
+      let sc : X →L[ℝ] X := d • ContinuousLinearMap.id ℝ X
+      have haff : HasFDerivAt (fun w : X ↦ c + d • w) sc z := sc.hasFDerivAt.const_add c
+      have hcomp := ((regular.contDiffAt (opΩ.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.comp z haff
+      have hsc : (fderiv ℝ g (c + d • z)).comp sc = d • fderiv ℝ g (c + d • z) := by
+        ext v; simp [sc]
+      rw [hcomp.fderiv, hsc]
+    have hdg_comp : ContDiffAt ℝ ∞ (fun y ↦ fderiv ℝ g (c + d • y)) Y :=
+      (hdg.contDiffAt (opΩ.mem_nhds hmem)).comp Y (contDiffAt_const.add (contDiffAt_id.const_smul d))
+    rw [← norm_iteratedFDeriv_fderiv, (hfd_eq.iteratedFDeriv ℝ m).eq_of_nhds,
+      iteratedFDeriv_const_smul_apply' (hdg_comp.of_le (by simp)), norm_smul,
+      Real.norm_of_nonneg hd, ih (fderiv ℝ g) hdg, norm_iteratedFDeriv_fderiv, pow_succ', mul_assoc]
 
 private theorem local_difference_fderiv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Ω : Set X} (opΩ : IsOpen Ω) (g : X → F) (regular : ContDiffOn ℝ ∞ g Ω)
@@ -668,15 +671,23 @@ private theorem local_difference_fderiv {F : Type*} [NormedAddCommGroup F] [Norm
     scale.hasFDerivAt.const_add c
   have deriv : HasFDerivAt (fun z ↦ g (c + d • z)) (d • fderiv ℝ g (c + d • Y)) Y := by
     have original := ((regular.contDiffAt (opΩ.mem_nhds hmem)).differentiableAt (by simp)).hasFDerivAt.comp Y affine
-    convert original using 1
-    ext v; simp [scale]
+    have hsc : (fderiv ℝ g (c + d • Y)).comp scale = d • fderiv ℝ g (c + d • Y) := by
+      ext v; simp [scale]
+    rw [← hsc]
+    exact original
   constructor
   · have he := (((deriv.sub_const (g c)).const_smul d⁻¹).fderiv)
-    simpa [materialFirstDifference, smul_smul, hd.ne'] using he
+    have hf1 : materialFirstDifference d c g = d⁻¹ • (fun x ↦ g (c + d • x) - g c) := rfl
+    rw [hf1, he]
+    simp [smul_smul, hd.ne']
   · have he := ((((deriv.sub_const (g c)).sub
       ((fderiv ℝ g c).hasFDerivAt.const_smul d)).const_smul ((d⁻¹) ^ 2)).fderiv)
     have scaled : (d⁻¹) ^ 2 * d = d⁻¹ := by field_simp
-    simpa [materialFirstDifference, materialSecondDifference, smul_sub, smul_smul, scaled] using he
+    have hf2 : materialSecondDifference d c g =
+        (d⁻¹) ^ 2 • ((fun x ↦ g (c + d • x) - g c) - d • (fderiv ℝ g c : X → F)) := by
+      funext x; simp [materialSecondDifference]
+    rw [hf2, he]
+    simp [materialFirstDifference, smul_sub, smul_smul, scaled]
 
 private theorem local_mean_lipschitz {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : X → F) (Y : X) (atZero : g 0 = 0)
@@ -741,9 +752,10 @@ theorem local_material_divided_difference_prices {F : Type*} [NormedAddCommGroup
         exact ((hcomp.sub contDiffAt_const).const_smul d⁻¹).differentiableAt (by simp)
       have hgrad1 : ∀ z ∈ closedBall (0 : X) ‖Y‖, ‖fderiv ℝ (materialFirstDifference d c g) z‖ ≤ K := by
         intro z hz
-        rw [hfd1_eq (hball (hseg z hz))]
-        simpa only [zero_add, pow_zero, one_mul, norm_iteratedFDeriv_one] using
-          pay 0 (Nat.zero_le _) (c + d • z) (hseg z hz)
+        rw [hfd1_eq (hball (hseg z hz)), ← norm_iteratedFDeriv_one]
+        have h0 := pay 0 (Nat.zero_le _) (c + d • z) (hseg z hz)
+        rw [pow_zero, one_mul] at h0
+        exact h0
       exact (local_mean_lipschitz _ Y (by simp [materialFirstDifference]) hdiff1 K hgrad1).trans
         (by nlinarith only [nn])
     · rw [← norm_iteratedFDeriv_fderiv]
@@ -932,8 +944,10 @@ theorem local_ordinaryOffsetRemainder_cut_bound
         SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℂ) (m := (J + 2, J + 1)) (by omega) hm f Y
       rcases a with _ | (idx | _)
       · exact hbase s (by omega)
-      · have h1 := norm_iteratedFDeriv_clm_apply_const (𝕜 := ℝ) (c := axisₛ idx) (n := s) (x := Y)
-          ((f.smooth'.fderiv_right (by simp)).contDiffAt) (by simp)
+      · have hf' : ContDiffAt ℝ ∞ (fderiv ℝ (f : X → ℂ)) Y :=
+          (f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) ≠ 0)).contDiffAt
+        have h1 := norm_iteratedFDeriv_clm_apply_const (𝕜 := ℝ) (c := axisₛ idx) (n := s) (x := Y)
+          hf' (by simp)
         rw [norm_iteratedFDeriv_fderiv] at h1
         have hax : ‖axisₛ idx‖ ≤ 1 := by simp [EuclideanSpace.norm_single]
         exact (mul_le_mul_of_nonneg_left
@@ -948,8 +962,9 @@ theorem local_ordinaryOffsetRemainder_cut_bound
         ContDiffAt.sum fun a _ ↦ (hprod_sm a).1.mul (hprod_sm a).2
       have heq : ordinaryOffsetRemainder u 2 c A dir Γ f = fun y ↦ u • total y := by
         funext y
-        simp [ordinaryOffsetRemainder, total, Index, Fintype.sum_sum_type, g_idx, h_idx,
-          Complex.real_smul, add_assoc]
+        simp only [ordinaryOffsetRemainder, total, Index, Fintype.sum_sum_type, Finset.univ_unique,
+          Finset.sum_singleton, Sum.elim_inl, Sum.elim_inr, g_idx, h_idx, Complex.real_smul]
+        ring
       rw [heq, iteratedFDeriv_const_smul_apply' (htot_sm.of_le (by simp)), norm_smul,
         Real.norm_of_nonneg hu.le]
       have hsumj : iteratedFDeriv ℝ s total Y =
@@ -983,8 +998,9 @@ theorem local_ordinaryOffsetRemainder_cut_bound
       have heq : ordinaryOffsetRemainder u 2 c A dir Γ f =
           fun y ↦ u • ∑ a : Index, g_idx a y * h_idx a y := by
         funext y
-        simp [ordinaryOffsetRemainder, Index, Fintype.sum_sum_type, g_idx, h_idx,
-          Complex.real_smul, add_assoc]
+        simp only [ordinaryOffsetRemainder, Index, Fintype.sum_sum_type, Finset.univ_unique,
+          Finset.sum_singleton, Sum.elim_inl, Sum.elim_inr, g_idx, h_idx, Complex.real_smul]
+        ring
       rw [heq]
       exact (ContDiffOn.sum fun a _ ↦ (hprod_smOn a).1.mul (hprod_smOn a).2).const_smul u
     have hχ_der (i : ℕ) (hi : i ≤ l) :
@@ -1010,7 +1026,9 @@ theorem local_ordinaryOffsetRemainder_cut_bound
       have hpow : (u / (bχ : ℝ)) ^ i ≤ (max 1 (u / (bχ : ℝ))) ^ J :=
         (pow_le_pow_left₀ (div_nonneg hu.le bχ.property.le) (le_max_right _ _) i).trans
           (pow_le_pow_right₀ hmax1 hiJ)
-      exact h1.trans (mul_le_mul hpow hjet_i (by positivity) (pow_nonneg (zero_le_one.trans hmax1) _))
+      exact h1.trans (mul_le_mul hpow hjet_i
+        (mul_nonneg (pow_nonneg bχ.property.le i) (norm_nonneg _))
+        (pow_nonneg (zero_le_one.trans hmax1) _))
     have hmul := local_norm_iteratedFDeriv_mul_le opV hχ_smOn hrem_smOn hYV l
     apply (mul_le_mul_of_nonneg_left hmul (pow_nonneg wn p)).trans
     rw [Finset.mul_sum]
@@ -1043,13 +1061,21 @@ theorem local_ordinaryOffsetRemainder_cut_bound
       have hcont : ContinuousAt (fun z : X ↦ c + u • z) Y :=
         (continuous_const.add (continuous_id.const_smul u)).continuousAt
       filter_upwards [h1.comp_tendsto hcont] with z hz
+      simp only [Function.comp_apply, Pi.zero_apply] at hz
       change (χ (c + u • z) : ℂ) * _ = 0
-      simp [hz]
+      rw [hz, Complex.ofReal_zero, zero_mul]
     rw [(hzero.iteratedFDeriv ℝ l).eq_of_nhds, norm_iteratedFDeriv_zero_fun, mul_zero]
-    positivity
+    exact mul_nonneg
+      (mul_nonneg (pow_nonneg zero_le_two l)
+        (mul_nonneg (pow_nonneg (zero_le_one.trans hmax1) J) hCχ0))
+      (mul_nonneg
+        (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg
+          (div_nonneg hu.le (hu.trans_le hub).le) (Nat.cast_nonneg _)) (by norm_num))
+          (pow_nonneg zero_le_two l)) hK) hrect0)
 
 /-! ### `fderiv ℝ proj` Jet Bound from `PurchasedNormalRowBounds` & Offset-Symbol Local Price -/
 
+set_option maxHeartbeats 2800000 in
 /-- **Pre-State Derivative Jet Price for `fderiv ℝ (metricKernelProjection met ∘ N.row)`**:
 Because `PurchasedNormalRowBounds` supplies `WeightedJetBound ord b Z (fderiv ℝ N.row) B_row`
 (so `‖D^1 N.row‖ = O(1)` with NO `1/b` factor!), the chain rule
@@ -1090,17 +1116,17 @@ theorem exists_purchased_projection_fderiv_jet_price
           = (b : ℝ) * ((b : ℝ) ^ k * ‖iteratedFDeriv ℝ (k + 1) row x‖) := by rw [pow_succ]; ring
         _ ≤ 1 * B_row := mul_le_mul hb1 hd (mul_nonneg (pow_nonneg b.property.le k) (norm_nonneg _)) zero_le_one
         _ = B_row := one_mul _
-  have hF_at : ∀ x ∈ Ω, ContDiffAt ℝ ∞ F_der (row x) := by
+  have hproj_at : ∀ x ∈ Ω, ContDiffAt ℝ ∞ (metricKernelProjection met : (S →L[ℝ] W) → (S →L[ℝ] S)) (row x) := by
     intro x hx
     let R_x := metricRowRightInverse met (row x)
     have hright : (row x).comp R_x = ContinuousLinearMap.id ℝ W := by
       ext w; exact metricRowRightInverse_rightInverse met positive (row x) (honto x hx) w
     obtain ⟨_, _, hout_x⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
       (V := S) (W := W) met positive ‖R_x‖ 0
-    exact ((hout_x (row x) R_x hright le_rfl).1).fderiv_right (by simp)
+    exact (hout_x (row x) R_x hright le_rfl).1
   have hF_comp_sm : ContDiffOn ℝ ∞ (F_der ∘ row) Ω := by
     intro x hx
-    exact ((hF_at x hx).comp x (hsm.contDiffAt (opΩ.mem_nhds hx))).contDiffWithinAt
+    exact (((hproj_at x hx).fderiv_right (by simp)).comp x (hsm.contDiffAt (opΩ.mem_nhds hx))).contDiffWithinAt
   have hF_jet : ForcingJet (J + 1) b Ω Z (F_der ∘ row) fee := by
     refine hcomp b Ω Z row opΩ hZΩ hsm hF_comp_sm hrow_pos ?_
     intro x hx
@@ -1113,18 +1139,20 @@ theorem exists_purchased_projection_fderiv_jet_price
   have hdrow_sm : ContDiffOn ℝ ∞ (fderiv ℝ row) Ω := hsm.fderiv_of_isOpen opΩ (by simp)
   have hdrow_jet : ForcingJet (J + 1) b Ω Z (fderiv ℝ row) B_row :=
     ⟨hdrow_sm, hdrow_sm.of_le (by simp), hB, hder.2⟩
-  have hbilin := ForcingJet.bilinear opΩ hZΩ
+  have hbilin := ForcingJet.bilinear
+    (V := (S →L[ℝ] W) →L[ℝ] (S →L[ℝ] S))
+    (P := X →L[ℝ] (S →L[ℝ] W))
+    (Q := X →L[ℝ] (S →L[ℝ] S))
+    opΩ hZΩ
     (ContinuousLinearMap.compL ℝ X (S →L[ℝ] W) (S →L[ℝ] S))
-    (ContinuousLinearMap.norm_compL_le _ _ _ _) hF_jet hdrow_jet
+    (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦
+      ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun g ↦
+        (ContinuousLinearMap.opNorm_comp_le f g).trans (by rw [one_mul]))
+    hF_jet hdrow_jet
   refine ForcingJet.congr opΩ hZΩ hbilin ?_
   intro x hx
-  have h1 : HasFDerivAt (metricKernelProjection met) (F_der (row x)) (row x) := by
-    let R_x := metricRowRightInverse met (row x)
-    have hright : (row x).comp R_x = ContinuousLinearMap.id ℝ W := by
-      ext w; exact metricRowRightInverse_rightInverse met positive (row x) (honto x hx) w
-    obtain ⟨_, _, hout_x⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
-      (V := S) (W := W) met positive ‖R_x‖ 0
-    exact ((hout_x (row x) R_x hright le_rfl).1.differentiableAt (by simp)).hasFDerivAt
+  have h1 : HasFDerivAt (metricKernelProjection met) (F_der (row x)) (row x) :=
+    ((hproj_at x hx).differentiableAt (by simp)).hasFDerivAt
   have h2 : HasFDerivAt row (fderiv ℝ row x) x :=
     ((hsm.contDiffAt (opΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
   exact (h1.comp x h2).fderiv.symm
@@ -1164,13 +1192,13 @@ theorem exists_ordinary_offset_symbols_local_price
           sym.1 sym.2.1 sym.2.2 := by
   classical
   let met := registeredStressCoordinateMetric n
-  have hpos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_pos n
+  have hpos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_positive n
   obtain ⟨C_dproj, hCd0, hdproj⟩ := exists_purchased_projection_fderiv_jet_price (n := n)
     (W := CriticalEmbedding.E qDim) met hpos B_row I_row hB J
   obtain ⟨C_proj, hCp0, hproj_fee⟩ := exists_metricKernelProjection_field_jet_price (n := n)
     (S := Stress0) (W := CriticalEmbedding.E qDim) met hpos I_row B_row J
   let C_mix : ℝ := ‖contractionKernelCovectorOperator j_st.toLinearMap‖
-  have hCmix0 : 0 ≤ C_mix := norm_nonneg _
+  have hCmix0 : 0 ≤ C_mix := norm_nonneg (contractionKernelCovectorOperator j_st.toLinearMap)
   let R_conn : ℝ := (2 : ℝ) ^ J * G₀ * slowInverseMajorant cG⁻¹ ((2 : ℝ) ^ J * G₀ ^ 2) J
   have hRconn0 : 0 ≤ R_conn := mul_nonneg (mul_nonneg (by positivity) hG₀)
     (slowInverseMajorant_nonneg (inv_nonneg.mpr hcG.le) (by positivity) _)

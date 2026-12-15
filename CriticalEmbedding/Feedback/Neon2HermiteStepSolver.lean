@@ -1649,7 +1649,7 @@ theorem exists_single_step_hermite_solver
   have hCdbl0 : ∀ k l, 0 ≤ C_dbl k l := dbl.choose_spec.choose_spec.1
   have hdbl_solve := dbl.choose_spec.choose_spec.2
   let met := registeredStressCoordinateMetric n
-  have hmet_pos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_pos n
+  have hmet_pos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_positive n
   obtain ⟨K_sym, hKsym0, hsym_price⟩ := exists_ordinary_offset_symbols_local_price (M := M)
     j_st J_in B_row I_row freq Bβ cG G₀ hB0 hf0 hβ0 hcG hG₀
   obtain ⟨C_proj, hCp0, hproj_fee⟩ := exists_metricKernelProjection_field_jet_price (n := n)
@@ -2734,7 +2734,7 @@ theorem exists_seed_from_folded_rows
   classical
   intro P_ord L_ord
   let met := registeredStressCoordinateMetric n
-  have hmet_pos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_pos n
+  have hmet_pos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_positive n
   obtain ⟨C_proj, hCp0, hproj_fee⟩ := exists_metricKernelProjection_field_jet_price (n := n)
     (S := Stress0) (W := CriticalEmbedding.E qDim) met hmet_pos I_row B_row L_ord
   have hH2_1 : 1 ≤ H * Real.sqrt 2 := by
