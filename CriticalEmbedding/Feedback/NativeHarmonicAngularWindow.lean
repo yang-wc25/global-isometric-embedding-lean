@@ -145,7 +145,7 @@ theorem native_sampled_center_stress_at_scale
     rw [dual,show coord w=u from coord.apply_symm_apply u,real_inner_self_eq_norm_sq,unit,one_pow]
   have scaled:N.metric y (w:Vg) q₀=a:=by
     change N.metric y (w:Vg) (a • (v:Vg))=a
-    rw [map_smul,smul_eq_mul,readOne,mul_one]
+    rw [_root_.map_smul,smul_eq_mul,readOne,mul_one]
   have upper:‖(N.metric y).toContinuousLinearMap‖≤max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖:=by
     rw [same];exact le_max_right _ _
   have cap:a≤(max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U:=calc
@@ -178,7 +178,7 @@ theorem native_sampled_relative_margin_at_scale
       physical≤column v ∧ ‖column‖≤V*(column v)) :
     let cap:=(max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U
     dR*V≤(2*cap)⁻¹ → ∀ u:CriticalEmbedding.E n,‖u‖=1 →
-      ∃ j:Fin P.count,physical/(2*cap)≤inner ℝ (P.vector z j) u := by
+      ∃ j:Fin P.count,physical/(2*cap)≤ inner ℝ (P.vector z j) u := by
   intro cap movement u unit
   have capPos:0<cap:=mul_pos (mul_pos (zero_lt_one.trans_le (le_max_left _ _)) (by norm_num)) hU
   obtain ⟨v,null,energy,a,ha,aCap,all⟩:=native_sampled_center_stress_at_scale bank hx stamp kernel frames menu same
@@ -188,8 +188,8 @@ theorem native_sampled_relative_margin_at_scale
   let R:=nativeMeanGraphRead N P.graph P.coordinates
   have pos:0<T v:=hp.trans_le measured
   have base:T v=a*inner ℝ (R y T) u:=all T
-  have basePos:0<inner ℝ (R y T) u:=pos_of_mul_pos_right (show 0<a*inner ℝ (R y T) u by rw [←base];exact pos) ha.le
-  have cash:T v/cap≤inner ℝ (R y T) u:=(div_le_iff₀ capPos).2 <| by
+  have basePos:0< inner ℝ (R y T) u:=pos_of_mul_pos_right (show 0<a*inner ℝ (R y T) u by rw [←base];exact pos) ha.le
+  have cash:T v/cap≤ inner ℝ (R y T) u:=(div_le_iff₀ capPos).2 <| by
     calc T v=a*inner ℝ (R y T) u:=base
          _≤cap*inner ℝ (R y T) u:=mul_le_mul_of_nonneg_right aCap basePos.le
          _=inner ℝ (R y T) u*cap:=mul_comm _ _
@@ -250,7 +250,7 @@ theorem native_sampled_template_window_at_scale
     apply closedBall_subset_convexHull_of_finite_support
     intro u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
-    exact ⟨j,by rw [real_inner_comm u (P.vector z j)];exact hj⟩
+    exact ⟨j,hj.trans_eq (real_inner_comm u (P.vector z j))⟩
 
 end Reports
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
