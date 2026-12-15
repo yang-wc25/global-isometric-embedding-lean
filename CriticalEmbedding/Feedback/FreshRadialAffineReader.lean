@@ -139,6 +139,59 @@ theorem affine_read_registered (x : X) (w : ℝ) (r : JX) (a : Fin (criticalDim 
   change r.1 i * (w^2 * A (en i,0) a) = _
   rw [const]
 
+section JetSynthesis
+private abbrev affineMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev affineMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev affineMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] affineMapNorm affineMapSeminorm affineMapSpace
+
+private abbrev affineMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev affineMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := affineMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] affineMapOpNorm affineMapTopology
+
+
+/-- Uniform operator synthesis from a finite list of basis readings. -/
+private theorem synthesize_rows {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (J : ℕ) (whole : A → ℝ) :
+    ∃ C ≥ (0:ℝ), ∀ (w : Pos) (Ω U : Set X), IsOpen Ω → U ⊆ Ω →
+      ∀ R : X → A →L[ℝ] B, (∀ r, ForcingJet J w Ω U (fun x => R x r) (whole r)) →
+        ForcingJet J w Ω U R C := by
+  classical
+  let b := Module.finBasis ℝ A
+  let embed := fun i => ContinuousLinearMap.smulRightL ℝ A B (b.coord i).toContinuousLinearMap
+  let fee := fun i => ‖embed i‖ * whole (b i)
+  refine ⟨max 0 (∑ i,fee i),le_max_left _ _,?_⟩
+  intro w Ω U op sub R pay
+  have each := fun i => ForcingJet.linear (V:=B) (P:=A →L[ℝ] B) op sub (embed i) (pay (b i))
+  have all := ForcingJet.sum (V:=A →L[ℝ] B) op sub Finset.univ
+    (fun i x => embed i (R x (b i))) fee (fun i _ => each i)
+  refine ForcingJet.increase (ForcingJet.congr op sub all ?_) (le_max_right _ _)
+  intro x _
+  refine ContinuousLinearMap.ext fun r => ?_
+  rw [ContinuousLinearMap.sum_apply]
+  change R x r = ∑ i, (b.repr r i) • R x (b i)
+  simpa only [map_sum,map_smul] using congrArg (R x) (b.sum_repr r).symm
+
+end JetSynthesis
+
 /-- Synthesize the affine operator from the very same finitely many
 registered receiver readings; in particular w is chosen AFTER the bill. -/
 theorem affine_read_early {J : ℕ} {M : ℝ} (pos : 0 ≤ M) :
@@ -152,22 +205,12 @@ theorem affine_read_early {J : ℕ} {M : ℝ} (pos : 0 ≤ M) :
          tangentialReceiver μ G x a i)) M) →
       ForcingJet J w Ω U (fun x =>
         (affine_read j μ G frame strength x).comp (freshScale w)) C := by
-  let b := Module.finBasis ℝ (X × SX)
   let axis (a : Fin (criticalDim n)) := (ContinuousLinearMap.id ℝ ℝ).smulRight (eo a)
   let stress (r : JX) := homogeneousStress j (fun _ => (0:Y)) r.2 0
   let component (r : JX) := (∑ i, |r.1 i| * M) + ‖stress r‖ * M
   let whole (r : JX) := ∑ a, ‖axis a‖ * component r
-  let embed := fun i => ContinuousLinearMap.smulRightL ℝ JX Y (b.coord i).toContinuousLinearMap
-  let charge := fun i => @Norm.norm _
-    (ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := Y) (F := JY)) (embed i)
-  let total := ∑ i, charge i * whole (b i)
-  refine ⟨total,?_,?_⟩
-  · unfold total whole component
-    exact Finset.sum_nonneg fun i _ => mul_nonneg
-      (show 0 ≤ charge i from ContinuousLinearMap.opNorm_nonneg (E:=Y) (F:=JY) (embed i))
-      (Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _)
-        (add_nonneg (Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) pos)
-          (mul_nonneg (norm_nonneg _) pos)))
+  obtain ⟨C,cn,synth⟩ := synthesize_rows (n:=n) (B:=Y) J whole
+  refine ⟨C,cn,?_⟩
   intro μ G frame strength w Ω U op sub rows bodies
   let R := fun x => (affine_read j μ G frame strength x).comp (freshScale w)
   have coord (a : Fin (criticalDim n)) (r : JX) :
@@ -184,14 +227,7 @@ theorem affine_read_early {J : ℕ} {M : ℝ} (pos : 0 ≤ M) :
       (fun a => ‖axis a‖ * component r) (fun a _ => each a))
     intro x _
     exact ((EuclideanSpace.basisFun (Fin (criticalDim n)) ℝ).sum_repr (R x r)).symm
-  have basisJets := fun i => ForcingJet.linear (V:=Y) (P:=JY) op sub (embed i) (value (b i))
-  refine ForcingJet.congr (V:=JY) op sub (ForcingJet.sum (V:=JY) op sub Finset.univ _
-    (fun i => charge i * whole (b i)) (fun i _ => basisJets i)) ?_
-  intro x _
-  refine ContinuousLinearMap.ext fun r => ?_
-  rw [ContinuousLinearMap.sum_apply]
-  change R x r = ∑ i, (b.repr r i) • R x (b i)
-  simpa only [map_sum,map_smul] using congrArg (R x) (b.sum_repr r).symm
+  exact synth w Ω U op sub R value
 
 end Plate
 theorem width_pull {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
