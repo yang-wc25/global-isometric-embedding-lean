@@ -10,6 +10,7 @@ open scoped Classical ComplexConjugate
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 8192
+set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 150000
 set_option backward.isDefEq.respectTransparency false
 
@@ -62,7 +63,7 @@ theorem uniform_frozen_coefficients
   let r := max 0 R
   have hr : 0≤r := le_max_left _ _
   let mux := contractionKernelCovectorOperator j.toLinearMap
-  let bill := ambientMixedAngularPencil j
+  let bill : (Model →L[ℝ] ℝ) →L[ℝ] (Model →L[ℝ] ℝ) →L[ℝ] (S →L[ℝ] ℝ) := ambientMixedAngularPencil j
   let fees := fun x : ℝ ↦ ‖Complex.ofRealCLM‖*x + ‖Complex.I‖*(‖Complex.ofRealCLM‖*x)
   let xlen := fun i:Fin n ↦ fees (‖(basis.coord i).toContinuousLinearMap‖*(‖mux‖*r))
   let flen := fun i:Fin n ↦ fees (((‖bill‖*r*r)*r)*(r*‖basis i‖))
@@ -103,7 +104,7 @@ theorem uniform_frozen_coefficients
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul paid
       ((dC.le_opNorm _).trans (mul_le_mul_of_nonneg_right rd (norm_nonneg _))) (norm_nonneg _) (by positivity))
   have flip (v:Fin n→C.ker→L[ℝ]ℂ) (i:Fin n) : ‖neg v i‖≤‖v i‖ := by
-    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    refine ContinuousLinearMap.opNorm_le_bound (neg v i) (norm_nonneg (v i)) ?_
     intro q
     change ‖conj (v i q)‖ ≤ _
     rw [Complex.norm_conj]
