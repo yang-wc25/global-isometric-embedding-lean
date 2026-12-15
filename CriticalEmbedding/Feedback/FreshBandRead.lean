@@ -100,14 +100,16 @@ mean prices is modified. -/
 theorem fresh_band_mean (reads : ∀ a, G.reads data a) :
     let paid : QuarticComponentData n idx G.count :=
       {data with meanValue := μ.value, meanError := μ.error}
-    (book₁.meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
-    (book₁.meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
+    ((book₁).meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
+    ((book₁).meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
     (∀ a, G.reads paid a) ∧
-    paid.MeanReady L₁.chart L₁.obs
-      (mixedLowerForcing L₁.demand U₁.weight U₁.weight U₁.weight ((0:Fin 2).castSucc))
-      L₁.reference L₁.σ L₁.δ N₁ (finiteNormalMean Finset.univ μ.summands) := by
+    paid.MeanReady (L₁).chart (L₁).obs
+      (mixedLowerForcing (L₁).demand (U₁).weight (U₁).weight (U₁).weight ((0:Fin 2).castSucc))
+      (L₁).reference (L₁).σ (L₁).δ N₁ (finiteNormalMean Finset.univ μ.summands) := by
   intro paid
-  have same : ∀ a, G.reads paid a := reads
+  have same : ∀ a, G.reads paid a := by
+    intro a b z hz u v
+    exact reads a b z hz u v
   have prices := broad_first_split seed N₁
   have unit_le : (1:ℝ) ≤ 3 := by norm_num
   refine ⟨prices.1.le,prices.2.1.le.trans unit_le,same,?_⟩
