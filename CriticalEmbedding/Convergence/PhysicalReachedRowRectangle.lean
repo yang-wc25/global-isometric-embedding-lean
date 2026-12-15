@@ -106,7 +106,7 @@ theorem first_step_rectangle (n K J : ℕ) :
     cases q with
     | false =>
       have d : ForcingJet J ell univ {y} (fderiv ℝ (f : E n → ℂ)) P := by
-        refine ForcingJet.derivative isOpen_univ f.smooth'.contDiffOn pos ?_
+        refine ForcingJet.derivative (f := (f : E n → ℂ)) isOpen_univ f.smooth'.contDiffOn pos ?_
         intro a ha z hz
         rw [mem_singleton_iff.mp hz]
         simpa only [ell,one_pow,one_mul] using single (a+1) (Nat.succ_le_succ ha)
@@ -136,7 +136,7 @@ theorem first_step_rectangle (n K J : ℕ) :
             exact right.trans (le_mul_of_one_le_right hC unit)
           | succ j =>
             have fixed : fderiv ℝ (R i : E n → ℝ) = fun _ ↦ R i := funext fun _ ↦ (R i).fderiv
-            rw [←norm_iteratedFDeriv_fderiv,fixed,iteratedFDeriv_succ_const,norm_zero]
+            rw [←norm_iteratedFDeriv_fderiv,fixed,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]
             exact mul_nonneg hC hT.le
       have b : ForcingJet J ell univ {y} (f : E n → ℂ) P := by
         refine ⟨f.smooth'.contDiffOn,(f.smooth'.of_le (by simp)).contDiffOn,pos,?_⟩
