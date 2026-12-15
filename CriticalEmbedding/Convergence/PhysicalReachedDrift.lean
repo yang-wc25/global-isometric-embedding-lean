@@ -79,7 +79,7 @@ def signedDrift (j:S≃ₗ[ℝ]SymmetricSquare X) (c:X) (d:ℝ) (ξ:StrongDual �
 def driftFee (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) (V A C:ℝ) :=
   let t:=(2:ℝ)^N
   t*(t*(‖Complex.ofRealCLM‖*C)*‖Complex.I*2‖)*
-    (‖Complex.ofRealCLM‖*(t*(t*(‖chargeTensor j‖*V))*A))
+    (‖Complex.ofRealCLM‖*(t*(t*(chargeTensorFee j*V))*A))
 
 private theorem drift_jet {Ω K:Set X} {b d:Pos} {C V D₀:ℝ}
     (j:S≃ₗ[ℝ]SymmetricSquare X) (c:X) (ξ:StrongDual ℝ X) (q:S)
