@@ -415,7 +415,9 @@ theorem forced_normal_zero_covector_slowPair
     rw [hrow, metric, homogeneousStress_zero, smul_zero, map_zero, zero_add]
     have hsub : (carrier x).re • R x - (carrier x).im • I x =
         (carrier x).re • R x + (-(carrier x).im) • I x := by
-      rw [sub_eq_add_neg, ← neg_smul]
+      ext v
+      simp only [sub_apply, add_apply, smul_apply, smul_eq_mul]
+      ring
     rw [hsub]
     exact hlin (carrier x).re (-(carrier x).im) (R x) (I x)
   · have h2 := reps.2 (inside hx)
