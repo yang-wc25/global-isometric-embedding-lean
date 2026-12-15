@@ -33,16 +33,16 @@ private theorem registered_curl_l2 (U : Matrix (Fin n) (Fin 2) ℂ)
       ∀ D₀ : ℕ, ∀ m₀ : ℝ, 0<m₀ → ∀ f : MvPolynomial (Fin n) ℂ, f.totalDegree≤D₀ →
         let solution:=originalCurlInverse D₀ m₀ U f
         physicalRowCurl m₀ U solution=f ∧
-          ‖S solution‖ ≤ (((D₀+n:ℕ):ℝ)+1)^2 / (m₀*(|minus|*ε₀))*‖S f‖ := by
+          ‖S solution‖ ≤ (((D₀+n:ℕ):ℝ)+1)^2 / (m₀*(|minus| * ε₀))*‖S f‖ := by
   classical
   intro minus Z
   obtain ⟨S,original,cost⟩:=physical_hermite_original_curl_gap (n:=n)
   refine ⟨S,original,?_⟩
-  have strict : 0<|minus|*ε₀ := mul_pos (abs_pos.mpr negative.ne) positive
+  have strict : 0<|minus| * ε₀ := mul_pos (abs_pos.mpr negative.ne) positive
   intro D₀ m₀ hm f hf solution
   let H:=(((D₀+n:ℕ):ℝ)+1)^2
   have hH:0<H:=by dsimp [H]; positivity
-  let gap:=|minus|*ε₀/H
+  let gap:=|minus| * ε₀/H
   have gapPos:0<gap:=div_pos strict hH
   have reserve (i) (hi:i≤D₀+n) (l) (_:l≤D₀+n) :
       gap≤|((i:ℝ)+1)*spectralPlus (gramCross U) (gramDet U)+((l:ℝ)+1)*minus| := by
@@ -57,16 +57,16 @@ private theorem registered_curl_l2 (U : Matrix (Fin n) (Fin 2) ℂ)
   have divBound:= (le_div_iff₀ (mul_pos hm gapPos)).mpr (by simpa only [mul_comm] using paid)
   calc
     ‖S solution‖ ≤ ‖S f‖/(m₀*gap) := divBound
-    _=H/(m₀*(|minus|*ε₀))*‖S f‖ := by dsimp only [gap]; field_simp [hm.ne',strict.ne',hH.ne'] <;> ring
+    _=H/(m₀*(|minus| * ε₀))*‖S f‖ := by dsimp only [gap]; field_simp [hm.ne',strict.ne',hH.ne'] <;> ring
 
 theorem registered_curl_rectangle :
     ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
       ∀ (m : ℝ), 0<m → ∀ (U : Matrix (Fin n) (Fin 2) ℂ), (twoColumnGram U).PosDef →
       ∀ (ε : ℝ), 0<ε → spectralMinus (gramCross U) (gramDet U)<0 →
-      (∀ a b : ℕ, |spectralMinus (gramCross U) (gramDet U)|*ε/((a:ℝ)+1)^2 ≤
+      (∀ a b : ℕ, |spectralMinus (gramCross U) (gramDet U)| * ε/((a:ℝ)+1)^2 ≤
          |((a:ℝ)+1)*spectralPlus (gramCross U) (gramDet U)+
           ((b:ℝ)+1)*spectralMinus (gramCross U) (gramDet U)|) →
-        let gap := m*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        let gap := m*(|spectralMinus (gramCross U) (gramDet U)| * ε)
         ∀ f : SchwartzMap Model ℂ, ∃ u : SchwartzMap Model ℂ, physicalSchwartzRowCurl m U u = f ∧
           ∀ k l, SchwartzMap.seminorm ℂ k l u ≤
             C k l/gap*((hermiteSlot n 2 k l).sup (schwartzSeminormFamily ℂ Model ℂ)) f := by
@@ -153,7 +153,7 @@ theorem registered_curl_rectangle :
     have compare := (summed k l).tsum_le_tsum (major k l (R k l) (hR k l) (read k l)) ((rapid _).mul_left E)
     apply (sem k l).trans (compare.trans ?_)
     rw [tsum_mul_left]
-    exact (mul_le_mul_of_nonneg_left (source k l B original f) nonneg).trans_eq (by dsimp [E]; ring)
+    exact (mul_le_mul_of_nonneg_left (source k l B original f) nonneg).trans_eq (by dsimp only [E,slotRect,hermiteSlot]; ring)
 
 theorem registered_primitive_rectangle :
     ∃ C : ℕ → ℕ → ℝ, (∀ w j, 0 ≤ C w j) ∧
@@ -190,7 +190,7 @@ theorem registered_primitive_rectangle :
   apply (paid w j (R w j) (hR w j) (shell w j)).trans
     ((mul_le_mul_of_nonneg_left rows nonneg).trans_eq ?_)
   rw [← Finset.mul_sum]
-  ring
+  simp only [slotRect,hermiteSlot,Nat.add_zero] <;> ring
 
 /-- Size of the two original creation and annihilation rows in Cartesian coordinates. -/
 def registeredPhysicalRowPrice (m : ℝ) (U : Matrix (Fin n) (Fin 2) ℂ) : ℝ :=
@@ -214,11 +214,11 @@ private theorem registered_row_rectangle (s : Finset (ℕ × ℕ)) :
     if b then X-d else X+d
   refine ⟨A,hA,?_⟩
   intro m U j adj f
-  let λ₁ := fun k : Fin n ↦ if adj then starRingEnd ℂ (U k j) else U k j
-  have factor (k : Fin n) : ‖λ₁ k‖ = ‖U k j‖ := by cases adj <;> simp [λ₁]
+  let coef₁ := fun k : Fin n ↦ if adj then starRingEnd ℂ (U k j) else U k j
+  have factor (k : Fin n) : ‖coef₁ k‖ = ‖U k j‖ := by cases adj <;> simp [coef₁]
   have eqn : physicalSchwartzRow m (U.col j) adj f =
-      (Real.sqrt (2*m) : ℂ) • ∑ k : Fin n, λ₁ k • T adj k f := by
-    cases adj <;> simp [physicalSchwartzRow,λ₁,T,ContinuousLinearMap.sum_apply,Matrix.col]
+      (Real.sqrt (2*m) : ℂ) • ∑ k : Fin n, coef₁ k • T adj k f := by
+    cases adj <;> simp [physicalSchwartzRow,coef₁,T,ContinuousLinearMap.sum_apply,Matrix.col]
   let H := (r.sup (schwartzSeminormFamily ℂ Model ℂ)) f
   have component (k : Fin n) : p (T adj k f) ≤ A*H := by
     have same : T adj k f = registered_move adj k f := by cases adj <;> rfl
@@ -230,7 +230,7 @@ private theorem registered_row_rectangle (s : Finset (ℕ × ℕ)) :
   change p _ ≤ _
   rw [eqn,map_smul_eq_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
   calc
-    _ ≤ Real.sqrt (2*m)*∑ k : Fin n, p (λ₁ k • T adj k f) :=
+    _ ≤ Real.sqrt (2*m)*∑ k : Fin n, p (coef₁ k • T adj k f) :=
       mul_le_mul_of_nonneg_left (Finset.map_sum_le_sum p _ _) (Real.sqrt_nonneg _)
     _ ≤ Real.sqrt (2*m)*∑ k : Fin n, ‖U k j‖*((A : ℝ)*H) :=
       mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ ↦ by
@@ -260,7 +260,7 @@ theorem registered_collect_rectangle
   intro u f c hc bound
   apply Seminorm.finset_sup_apply_le (mul_nonneg (mul_nonneg hK hc) (apply_nonneg _ _))
   intro i hi
-  have hr : s i.1 i.2 ⊆ r := Finset.subset_biUnion_of_mem _ hi
+  have hr : s i.1 i.2 ⊆ r := Finset.subset_biUnion_of_mem (fun q : ℕ × ℕ ↦ s q.1 q.2) hi
   have one : C i.1 i.2 ≤ K := Finset.single_le_sum (fun q _ ↦ hC q.1 q.2) hi
   exact (bound i.1 i.2).trans (mul_le_mul (mul_le_mul_of_nonneg_right one hc)
     ((Finset.sup_mono hr : (s i.1 i.2).sup (schwartzSeminormFamily ℂ Model ℂ) ≤
@@ -270,10 +270,10 @@ theorem registered_pair_rectangle :
     ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
       ∀ (m : ℝ), 0<m → ∀ (U : Matrix (Fin n) (Fin 2) ℂ), (twoColumnGram U).PosDef →
       ∀ (ε : ℝ), 0<ε → spectralMinus (gramCross U) (gramDet U)<0 →
-      (∀ a b : ℕ, |spectralMinus (gramCross U) (gramDet U)|*ε/((a:ℝ)+1)^2 ≤
+      (∀ a b : ℕ, |spectralMinus (gramCross U) (gramDet U)| * ε/((a:ℝ)+1)^2 ≤
          |((a:ℝ)+1)*spectralPlus (gramCross U) (gramDet U)+
           ((b:ℝ)+1)*spectralMinus (gramCross U) (gramDet U)|) →
-        let gap := m*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        let gap := m*(|spectralMinus (gramCross U) (gramDet U)| * ε)
         ∀ g : Fin 2 → SchwartzMap Model ℂ, ∃ X Y : SchwartzMap Model ℂ,
           (∀ i, physicalSchwartzRow m (U.col i) false X - physicalSchwartzRow m (U.col i) true Y = g i) ∧
           ∀ k l, SchwartzMap.seminorm ℂ k l X + SchwartzMap.seminorm ℂ k l Y ≤
