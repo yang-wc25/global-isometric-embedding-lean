@@ -78,8 +78,6 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpatialGridPriceBook
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option synthInstance.maxSize 4096
-set_option synthInstance.maxHeartbeats 220000
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Key" => (ℕ ⊕ ℕ)
@@ -187,7 +185,7 @@ theorem harmonic_movement_exponent_margin {n r : ℕ} (par : PhysicalFeedbackPar
 into the exact `quarticModeBill` movement bound at stage `i : Fin 3`. -/
 theorem single_letter_movement_bill_of_margin
     {h δ τ L_cnt L_src g C_cnt C_mov C_src : ℝ} {i : Fin 3}
-    (hh : 0 < h) (h1 : h ≤ 1) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hτ : 0 ≤ τ)
+    (hh : 0 < h) (h1 : h ≤ 1) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hcnt0 : 0 ≤ C_cnt) (hmov0 : 0 ≤ C_mov) (hsrc0 : 0 ≤ C_src)
     (hmargin : (1 / 80 : ℝ) ≤ 1 / 40 - (L_cnt + L_src + g) * τ)
     (hcap : (C_cnt * C_mov * C_src) * h ^ (1 / 80 : ℝ) ≤ 1) :
@@ -363,7 +361,7 @@ theorem materialIntegerPhase_single_orientations
       -(k : ℝ) * (ξ (x - c) / wave key) = -((k : ℝ) / wave key) * ξ (x - c) := by ring
       _ = -(2 / (u : ℝ) ^ 2) * ξ (x - c) := by rw [hratio]
       _ = -(2 : ℝ) * (ξ (x - c) / (u : ℝ) ^ 2) := by ring
-  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
+  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, Int.cast_neg]
   calc
     (-(k : ℂ)) * (Complex.I * (((ξ (x - c) / wave key : ℝ) : ℂ)))
         = Complex.I * (((-(k : ℝ) * (ξ (x - c) / wave key) : ℝ) : ℂ)) := by push_cast; ring
@@ -632,6 +630,7 @@ theorem slowPair_to_historyModeVelocity_jets
     rw [hfee_eq] at hres
     exact hres
 
+omit [T2Space M] [CompactSpace M] [DecidableEq idx] in
 /-- Pull back an owner-chart real strain defect `ForcingJet grade ⟨d^2, _⟩ domain (own '' room) err E`
 (the exact output of `SpatialProjectedRetune.owner_retuned_strain` / `registered_terminal_real_strain`)
 to EVERY observing chart `(b, z ∈ site.obs b)` with `(site.chart b).symm z ∈ room`, producing
@@ -1388,9 +1387,11 @@ theorem single_letter_harmonic_complete_split_package
       rw [hpv, hp_eq, hre_eq]
       refine ⟨hR, ?_⟩
       rw [him_eq]
-      split_ifs with hpos
-      · exact hI
-      · exact hI.registered_neg (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz)
+      by_cases hpos : mixedGridLabel G.labels a = Finsupp.single S₀.key S₀.k
+      · rw [ite_eq_left hpos]
+        exact hI
+      · rw [ite_eq_right hpos]
+        exact hI.registered_neg (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz)
     obtain ⟨err, hdef, herrJet⟩ := S₀.ownerStrainError
     have hready : harm.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (p a) := by
       intro b z hz
@@ -1430,7 +1431,7 @@ theorem single_letter_harmonic_complete_split_package
                   v₁ v₂ y) := by
             funext y
             dsimp only [harm, principalFn, carrierFn, row, S₀]
-            rw [dite_eq_left ha]
+            rw [dite_eq_left ha, dite_eq_left ha]
           rw [hc_eq, hpr_eq]
           obtain ⟨g⟩ := hgerm_pos
           exact g.registered_change_imag (W := p a) (by rw [hp_eq, hre_eq])
@@ -1508,9 +1509,7 @@ theorem single_letter_harmonic_complete_split_package
     have hcnt_val : cntRate.value site.amplitude site.δ tau 0 =
         (cntRate.coefficient : ℝ) * site.amplitude ^ (-(cntRate.loss : ℝ) * tau) := by
       unfold ForcingSeedRate.value
-      simp only [Nat.cast_zero, zero_mul, Real.rpow_zero, mul_one]
-      congr 2
-      ring
+      simp only [Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one]
     rw [hcnt_val] at hcard
     have hact_sub : active ⊆ Finset.univ.filter single := fun a ha ↦
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ha).2.choose⟩
@@ -1572,33 +1571,28 @@ theorem single_letter_harmonic_complete_split_package
       (mul_le_mul_of_nonneg_right hLsum_le hτ0).trans
         (physicalSamplingParameters_stage_total_fee n r Ktot hK0)
     have hmargin := harmonic_movement_exponent_margin par hLfee (le_rfl : (3 : ℝ) ≤ 3)
-    have hval_src : src.value site.amplitude site.δ tau i.val =
-        (src.coefficient : ℝ) * site.amplitude ^ (-(src.loss : ℝ) * tau) *
-          site.δ ^ (-3 * (i.val : ℝ) / 2) := by
-      unfold ForcingSeedRate.value
-      congr 1
-      · congr 1
-        congr 1
-        ring
-      · congr 1
-        ring
+    have hmovGate' : ((cntRate.coefficient : ℝ) *
+        (harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)) *
+        (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1 := hmovGate
+    have herrGate' : ((cntRate.coefficient : ℝ) *
+        forcingTransitionPrice (site.transition grade₀) grade₀ * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * tau) ≤ 1 := herrGate
     constructor
     · rw [hsum_mov]
       refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hpm0)
         (pow_nonneg (Real.sqrt_nonneg _) _)).trans ?_
       have hstep := single_letter_movement_bill_of_margin (i := i)
-        site.positive site.small hδpos hδ1 hτ0 cntRate.coefficient.property hCmov0
-        src.coefficient.property hmargin hmovGate
+        site.positive site.small hδpos hδ1 cntRate.coefficient.property hCmov0
+        src.coefficient.property hmargin hmovGate'
       refine le_trans (le_of_eq ?_) hstep
-      dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speed]
-      rw [hval_src]
+      dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speed, ForcingSeedRate.value]
       ring
     · intro deg _
       rw [hsum_err deg]
       refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hpe0)
         (pow_nonneg (Real.sqrt_nonneg _) _)).trans ?_
       exact single_letter_error_bill_of_margin (i := i) site.positive site.small
-        cntRate.coefficient.property hCtr0 C_err.property herrGate
+        cntRate.coefficient.property hCtr0 C_err.property herrGate'
   -- 3. `rooms`: compact/closed room family via `G.exists_harmonic_rooms`
   have hrooms : ∃ W : Cut → Set M, (∀ c, IsClosed (W c)) ∧
       (∀ c, tsupport (G.partition c) ⊆ W c) ∧
@@ -1621,6 +1615,7 @@ theorem single_letter_harmonic_complete_split_package
     fun a ha ↦ ⟨(hsingle_and_imag a ha).1, (hsingle_and_imag a ha).2.1⟩,
     hbill, hrooms, fun a ha ↦ (hsingle_and_imag a ha).2.2, hloc⟩
 
+omit [CompactSpace M] [DecidableEq Cut] in
 /-- **Main Producer Theorem 2: `HistoryHarmonicReceipts` Producer with Concrete `(fixed_t, 3)`.**
 For stages `t : Fin 2` (`i = 0, 1`), given ANY `A : RegisteredSplitStage` returned by
 `history_complete_split` retaining `(harm, p)` from `single_letter_harmonic_complete_split_package`,
@@ -1737,7 +1732,7 @@ end SingleLetterProducers
 
 section Stage0Bonus
 
-set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 800000
 
 variable {n : ℕ} {M idx : Type*}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -1771,7 +1766,7 @@ theorem stage0_single_letter_exact_double_and_no_retune
     (o : idx) (room mask : Set X) (word : Key →₀ ℤ)
     (hsel : word ∈ selectedReturnWordSet
       (fourierCellPrimaryPalette site (PhysicalBand.total family s) cover o room)
-      2 mask (site.forcing (PhysicalBand.total family s) (PhysicalBand.total family s)
+      ((0 : Fin 3).val + 2) mask (site.forcing (PhysicalBand.total family s) (PhysicalBand.total family s)
         (PhysicalBand.total family s) 0 o))
     (hone : word.support.card ≤ 1) :
     let tune := historyPad (PhysicalBand.wave family) 1
@@ -1819,6 +1814,7 @@ section Stage0RetuneConnection
 open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper.SymmetricSquareNorms
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 800000
 
 variable {n : ℕ} {M idx Cut : Type*}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
