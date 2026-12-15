@@ -261,13 +261,15 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
       valid.regularTangent.masks,?_,valid.regularTangent.accelerations⟩
     intro i
     change JetBudget _ _ Ω _ (w.μ • w.lift) (w.μ*w.tangentPrices.transport i)
-    simpa only [sign] using JetBudget.const_smul opened materialSubset w.μ (valid.regularTangent.transports i)
+    have cost := JetBudget.const_smul opened materialSubset w.μ (valid.regularTangent.transports i)
+    rw [sign] at cost
+    exact cost
   have tangentSum:tang.total=w.μ*w.tangentPrices.total:=by
     dsimp only [tang,PacketPrices.total]
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _=>by ring
   have cover : fixed.Covers aux:=by
-    refine ⟨mainSum.trans (add_le_add_left mainCap _),?_,le_rfl,
+    refine ⟨mainSum.trans (add_le_add le_rfl mainCap),?_,le_rfl,
       fun _=>le_rfl,?_,fun _=>le_rfl⟩
     · change tang.total≤1
       rwa [tangentSum]
@@ -305,7 +307,7 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
       rw [div_eq_mul_inv,←mul_assoc,inv_mul_cancel₀ valid.μ_pos.ne',one_mul]
     have tangentSlope : w.μ⁻¹*w.μ^2=w.μ := by field_simp [valid.μ_pos.ne']
     simp only [inv_one,one_pow,one_smul,one_div,smul_add,smul_smul,
-      inv_mul_cancel₀ valid.μ_pos.ne',strong,tangentSlope]
+      inv_mul_cancel₀ valid.μ_pos.ne',strong,tangentSlope,one_mul]
   have done:=paid aux ph pe inputs cover
   rwa [split] at done
 
@@ -328,9 +330,11 @@ private theorem unit_energy_fourier_values {Y : Type*} [NormedAddCommGroup Y]
   have amounts:=energy
   norm_num [Fin.sum_univ_two,TerminalFourierData.harmonicOrder] at amounts
   intro k
-  fin_cases k <;> constructor <;>
-    nlinarith [sq_nonneg ‖U 0‖,sq_nonneg ‖U 1‖,sq_nonneg ‖W 0‖,sq_nonneg ‖W 1‖,
-      norm_nonneg (U 0),norm_nonneg (U 1),norm_nonneg (W 0),norm_nonneg (W 1)]
+  have pair : k = 0 ∨ k = 1 := (show ∀ j : Fin 2, j = 0 ∨ j = 1 from by decide) k
+  have ofSq (v : Y) : ‖v‖^2 ≤ (3:ℝ)^2 → ‖v‖ ≤ 3 :=
+    (sq_le_sq₀ (norm_nonneg v) (by norm_num : (0:ℝ) ≤ 3)).mp
+  rcases pair with rfl | rfl <;> constructor <;> apply ofSq <;>
+    linarith only [amounts,sq_nonneg ‖U 0‖,sq_nonneg ‖U 1‖,sq_nonneg ‖W 0‖,sq_nonneg ‖W 1‖]
 
 /-- The pointwise material inputs to the complete position estimate are
 paid by the original integer masks, master code and unit residual
@@ -383,7 +387,7 @@ theorem elected_terminal_packet_value_bound
       change ‖(Q₁ x).toContinuousLinearMap.comp (Q₁ x).toContinuousLinearMap.adjoint‖≤1
       apply ((Q₁ x).toContinuousLinearMap.opNorm_comp_le _).trans
       rw [LinearIsometryEquiv.norm_map]
-      exact (mul_le_mul p p (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
+      exact (mul_le_mul p p (norm_nonneg (Q₁ x).toContinuousLinearMap) zero_le_one).trans_eq (one_mul 1)
     have ene:(1/2:ℝ)*∑ k:Fin 2,(‖T.cosAccel a (inv x) k‖^2+‖T.sinAccel a (inv x) k‖^2)/
           (TerminalFourierData.harmonicOrder k:ℝ)^2=1:=by
       simpa only [one_pow] using electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
@@ -425,16 +429,16 @@ variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
     (spr₁:NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄
       (fun _ _=>1) B₁) (q₁:Parameter)
 
-local notation "WindowDebit₁" o p r h => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
+local notation "WindowDebit₁" o:arg p:arg r:arg h:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
   σ weight weak fields (fun _ _=>1) o p r h
-local notation "WindowTable₁" t => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+local notation "WindowTable₁" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
   (fun _ _=>1) B₁ spr₁ (installedRawDecode (n:=n) q₁) t
-local notation "pSource₁" a => ((atlas₁.chart a).symm:Model→M)
-local notation "chartTable₁" a t => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
-local notation "chartDebit₁" a o p r h => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
-local notation "originDebit₁" a => chartDebit₁ a (fun _=>1) 1 1 1
-local notation "originTable₁" a => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
-local notation "currentWindow₁" a => Window (Register n)
+local notation "pSource₁" a:arg => ((atlas₁.chart a).symm:Model→M)
+local notation "chartTable₁" a:arg t:arg => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
+local notation "chartDebit₁" a:arg o:arg p:arg r:arg h:arg => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
+local notation "originDebit₁" a:arg => chartDebit₁ a (fun _=>1) 1 1 1
+local notation "originTable₁" a:arg => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
+local notation "currentWindow₁" a:arg => Window (Register n)
   (InstalledPacket.Label (originDebit₁ a)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "currentSplit₁" => (∀ x:M,WithLp 2 (E («D».beforePulse+1)×Nrm x) →ₗᵢ[ℝ] E (criticalDim n))
 
