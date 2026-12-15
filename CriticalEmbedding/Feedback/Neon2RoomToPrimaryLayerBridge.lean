@@ -17,8 +17,8 @@ Connects the Round-1 tight split-stage fourth-order zero-frequency tensor
    `PhysicalBand.Priced site T₀ (historyGrade depth' N_out need 0) v C₀`, with configurable
    depth `stage2RefinementDepth stage` (`1/8 + 4 * blockExponent stage ≤ (blockExponent stage / 4096) * depth'`).
 2. **Right-Register (`Sum.inr`) Scaling, Relabelling & Stage-2 Mean Assembly**:
-   Constructs `P := totalRight family (fun i ↦ A_tight * s i)` on `Sum.inr` (`P.weight.mean = 0`,
-   `HasOnlyRightLabels P`, `HasRightComponent P`, `MixedPrimaryCover`, room palette bound,
+   Constructs `P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)` on `Sum.inr`
+   (`P.weight.mean = 0`, `HasOnlyRightLabels P`, `HasRightComponent P`, `MixedPrimaryCover`, room palette bound,
    tight slot-1 `observedVelocityWindow` at `price.loss + L_A`) and `M_fine := scaleMeans A_tight M₀`,
    proving the exact Stage-2 fourth zero-form shift `mixedFourthZeroForm_right_append` and
    producing an actual `CommonGridFourthNormalMeans` and `MaterialGridMeanData ... 2` for
@@ -38,7 +38,7 @@ Connects the Round-1 tight split-stage fourth-order zero-frequency tensor
    on `Sum.inl` AND Stage-2 `(P, M_fine)` on `Sum.inr` on the exact same failed state `(r, p)`.
 5. **Primary `X` (on `Sum.inl`) & Stage-2 `P` (on `Sum.inr`) Draw Packages**:
    Connects `PhysicalPrimaryDraw.primary_draw_cover` + `HistoryObservedPrimary.history_observed_primary`
-   + `totalRight_cover` + `totalRight_observedVelocityWindow_scale_promote` +
+   + `scaleRightWeight_cover` + `scaleRightWeight_observedVelocityWindow_scale_promote` +
    `primaryComponents_of_homogeneous_bounds` to deliver `PrimaryFeedbackComponents`,
    `MixedPrimaryCover`, room palette bounds, and fine-width `observedVelocityWindow` for BOTH
    `X` (`Sum.inl`) and `P` (`Sum.inr`) on one merged phase table `mergeLeftRightPhases`.
@@ -53,10 +53,12 @@ open scoped BigOperators ContDiff Topology NNReal ENNReal Classical
 namespace CriticalEmbedding.Feedback.Neon2RoomToPrimary
 
 open CriticalEmbedding.Phase1 CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
+  CriticalEmbedding.Convergence.RegisteredGridSpectrum
   CriticalEmbedding.Endpoint CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
   CriticalEmbedding.Correction.IntegerCarriers CriticalEmbedding.Feedback
   CriticalEmbedding.Feedback.PhysicalBand CriticalEmbedding.Feedback.Neon2SplitFourthTensor
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpatialGridPriceBook
   CriticalEmbedding.Endpoint.PhysicalSampleRoom
   CriticalEmbedding.NewBatch09 Installation.NativeAccelerationJets RealizedNormalMean
 
@@ -147,8 +149,7 @@ theorem meanObservationPrice_const_smul {n : ℕ}
     (m : ℕ) (δ c : ℝ) (hc : 0 ≤ c) (hf : ContDiffOn ℝ ∞ f O) :
     meanObservationPrice (fun x ↦ c • f x) z m δ = c * meanObservationPrice f z m δ := by
   unfold meanObservationPrice
-  have hsmul_fderiv : Filter.EventuallyEq (𝓝 z) (fderiv ℝ (fun x ↦ c • f x)) (fun x ↦ c • fderiv ℝ f x) := by
-    filter_upwards [hO.mem_nhds hz] with x hx
+  have heqO : EqOn (fderiv ℝ (fun x ↦ c • f x)) (fun x ↦ c • fderiv ℝ f x) O := fun x hx ↦ by
     have hdiff : DifferentiableAt ℝ f x :=
       ((hf x hx).differentiableWithinAt (by simp)).differentiableAt (hO.mem_nhds hx)
     exact (hdiff.hasFDerivAt.const_smul c).fderiv
@@ -157,7 +158,9 @@ theorem meanObservationPrice_const_smul {n : ℕ}
   have hterm (j : Fin (m + 3)) :
       δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ (fun x ↦ c • f x)) z‖ =
         c * (δ ^ j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) := by
-    rw [Filter.EventuallyEq.iteratedFDeriv_eq hsmul_fderiv j.val]
+    rw [← iteratedFDerivWithin_of_isOpen j.val hO hz,
+      heqO.iteratedFDerivWithin (𝕜 := ℝ) j.val hz,
+      iteratedFDerivWithin_of_isOpen j.val hO hz]
     have hregj : ContDiffAt ℝ (j.val : ℕ) (fderiv ℝ f) z := hfderiv_reg.of_le (by simp)
     change δ ^ j.val * ‖iteratedFDeriv ℝ j.val (c • fderiv ℝ f) z‖ = _
     rw [iteratedFDeriv_const_smul_apply' hregj, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
@@ -307,210 +310,68 @@ def mergeLeftRightWaves (tune_L tune_R : Key → ℝ) : Key → ℝ
   | .inl k => tune_L (.inl k)
   | .inr k => tune_R (.inl k)
 
-/-- Right-register superposition of finitely many `PhysicalBand`s: definitionally the same
-`QuarticWeight` as `PhysicalBand.total family s`, labelled strictly on `Sum.inr`. -/
-def totalRight {I : Type*} [Fintype I] (family : I → PhysicalBand n M) (s : I → ℝ) : Weight :=
-  ⟨(PhysicalBand.total family s).weight, rightPrimaryLabel⟩
+/-- Scale every field of `U` by `c : ℝ` and relabel every mode to `rightPrimaryLabel j = single (.inr j.val) 1`.
+Because `count := U.weight.count` definitionally without unfolding `U`, all cover and velocity
+transfers typecheck instantaneously in the kernel. -/
+def scaleRightWeight (c : ℝ) (U : Weight) : Weight where
+  weight := {
+    count := U.weight.count
+    mean := fun x ↦ c • U.weight.mean x
+    meanSmooth := contMDiff_const_rescale _ U.weight.meanSmooth c
+    realField := fun j x ↦ c • U.weight.realField j x
+    imagField := fun j x ↦ c • U.weight.imagField j x
+    realSmooth := fun j ↦ contMDiff_const_rescale _ (U.weight.realSmooth j) c
+    wavelength := U.weight.wavelength }
+  label := fun j ↦ rightPrimaryLabel j
 
-theorem totalRight_mean_zero {I : Type*} [Fintype I] (family : I → PhysicalBand n M) (s : I → ℝ) :
-    (totalRight family s).weight.mean = 0 := rfl
+theorem scaleRightWeight_mean_zero (c : ℝ) {U : Weight} (hU : U.weight.mean = 0) :
+    (scaleRightWeight c U).weight.mean = 0 := by
+  funext x
+  change c • U.weight.mean x = 0
+  rw [hU]
+  simp
 
-theorem totalRight_hasOnlyRightLabels {I : Type*} [Fintype I]
-    (family : I → PhysicalBand n M) (s : I → ℝ) :
-    HasOnlyRightLabels (totalRight family s) := by
+theorem scaleRightWeight_hasOnlyRightLabels (c : ℝ) (U : Weight) :
+    HasOnlyRightLabels (scaleRightWeight c U) := by
   intro j k
   change Finsupp.single (Sum.inr j.val) (1 : ℤ) (Sum.inl k) = 0
   exact Finsupp.single_eq_of_ne (by simp)
 
-theorem totalRight_hasRightComponent {I : Type*} [Fintype I]
-    (family : I → PhysicalBand n M) (s : I → ℝ) :
-    HasRightComponent (totalRight family s) := by
+theorem scaleRightWeight_hasRightComponent (c : ℝ) (U : Weight) :
+    HasRightComponent (scaleRightWeight c U) := by
   intro j
   refine ⟨j.val, ?_⟩
   change Finsupp.single (Sum.inr j.val) (1 : ℤ) (Sum.inr j.val) ≠ 0
   rw [Finsupp.single_eq_same]
   exact one_ne_zero
 
-/-- Scaling weights by `A ≥ 0` in `totalRight` multiplies every real and imaginary mode field
-by `Real.sqrt A`, preserving `wavelength` and `mean = 0`. -/
-theorem totalRight_fields_scale {I : Type*} [Fintype I]
-    (family : I → PhysicalBand n M) (s : I → ℝ) {A : ℝ} (hA : 0 ≤ A) (hs : ∀ i, 0 ≤ s i)
-    (j : Fin (Fintype.card (PhysicalBand.Label family))) :
-    (totalRight family (fun i ↦ A * s i)).weight.realField j =
-      Real.sqrt A • (PhysicalBand.total family s).weight.realField j ∧
-    (totalRight family (fun i ↦ A * s i)).weight.imagField j =
-      Real.sqrt A • (PhysicalBand.total family s).weight.imagField j ∧
-    (totalRight family (fun i ↦ A * s i)).weight.wavelength j =
-      (PhysicalBand.total family s).weight.wavelength j := by
-  have hAs : ∀ i, 0 ≤ A * s i := fun i ↦ mul_nonneg hA (hs i)
-  have hre (s' : I → ℝ) (hs' : ∀ i, 0 ≤ s' i) :
-      (PhysicalBand.total family s').weight.realField j =
-        Real.sqrt (s' (PhysicalBand.read family j).1) • (PhysicalBand.raw family).realPosition j :=
-    congrArg (fun P ↦ P.realPosition j) (PhysicalBand.positions family s' hs')
-  have him (s' : I → ℝ) (hs' : ∀ i, 0 ≤ s' i) :
-      (PhysicalBand.total family s').weight.imagField j =
-        Real.sqrt (s' (PhysicalBand.read family j).1) • (PhysicalBand.raw family).imagPosition j :=
-    congrArg (fun P ↦ P.imagPosition j) (PhysicalBand.positions family s' hs')
-  refine ⟨?_, ?_, rfl⟩
-  · change (PhysicalBand.total family (fun i ↦ A * s i)).weight.realField j = _
-    rw [hre (fun i ↦ A * s i) hAs, hre s hs, Real.sqrt_mul hA, mul_smul]
-  · change (PhysicalBand.total family (fun i ↦ A * s i)).weight.imagField j = _
-    rw [him (fun i ↦ A * s i) hAs, him s hs, Real.sqrt_mul hA, mul_smul]
-
-/-- Relabelling `sampledPrimaryLabel` to `rightPrimaryLabel` preserves the carrier table
-under `Sum.swap` of phases and wavelengths. -/
-private theorem materialIntegerPhase_rightPrimary {N : ℕ} (j : Fin N)
-    (φ : Key → X → ℝ) (tune : Key → ℝ) :
-    materialIntegerPhase (rightPrimaryLabel j) φ tune =
-      materialIntegerPhase (sampledPrimaryLabel j) (φ ∘ Sum.swap) (tune ∘ Sum.swap) := by
-  funext z
-  simp only [materialIntegerPhase, rightPrimaryLabel, sampledPrimaryLabel,
-    Finsupp.prod_single_index (zpow_zero _), Function.comp_apply, Sum.swap_inl]
-
-/-- The zero-frequency self-Gram of `totalRight family s` equals the exact weighted sum
-`∑ i, s i * (family i).energy e z u v`, for ANY phases `φ` and wavelengths `tune`. -/
-theorem totalRight_diagonal {I : Type*} [Fintype I]
-    (family : I → PhysicalBand n M) (s : I → ℝ) (hs : ∀ i, 0 ≤ s i)
-    (φ : Key → X → ℝ) (tune : Key → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X) :
-    let P := totalRight family s
-    P.observedGram P φ tune e z u v = ∑ i, s i * (family i).energy e z u v := by
-  intro P
-  let W := (PhysicalBand.total family s).weight
-  let φ' : Key → X → ℝ := φ ∘ Sum.swap
-  let tune' : Key → ℝ := tune ∘ Sum.swap
-  have htab : WeightCarrierTable.integer W rightPrimaryLabel φ tune =
-      WeightCarrierTable.integer W sampledPrimaryLabel φ' tune' := by
-    unfold WeightCarrierTable.integer
-    congr 1
-    funext j
-    exact materialIntegerPhase_rightPrimary j φ tune
-  let f : (Key →₀ ℤ) →+ (Key →₀ ℤ) := Finsupp.mapDomain.addMonoidHom Sum.swap
-  have hinj : Injective f := by
-    intro a b hab
-    have hinv : ∀ x : Key →₀ ℤ, f (f x) = x := fun x ↦ by
-      change (x.mapDomain Sum.swap).mapDomain Sum.swap = x
-      rw [← Finsupp.mapDomain_comp]
-      have hcomp : Sum.swap ∘ Sum.swap = (id : Key → Key) := by
-        funext k; cases k <;> rfl
-      rw [hcomp, Finsupp.mapDomain_id]
-    calc a = f (f a) := (hinv a).symm
-      _ = f (f b) := congrArg f hab
-      _ = b := hinv b
-  have hlab : ∀ j : Fin W.count, rightPrimaryLabel j = f (sampledPrimaryLabel j) := fun j ↦ by
-    change Finsupp.single (Sum.inr j.val) 1 = (Finsupp.single (Sum.inl j.val) 1).mapDomain Sum.swap
-    rw [Finsupp.mapDomain_single]
-    rfl
-  let a : LiftedWeightCarriers (WeightCarrierTable.integer W rightPrimaryLabel φ tune) (Key →₀ ℤ) :=
-    { label := sampledPrimaryLabel
-      angle := fun z ↦ (materialIntegerAngle φ tune z).comp f
-      reads := fun j z ↦ by
-        have hr := (LiftedWeightCarriers.integer W rightPrimaryLabel φ tune).reads j z
-        change (WeightCarrierTable.integer W rightPrimaryLabel φ tune).phase j z =
-          Complex.exp (((materialIntegerAngle φ tune z (f (sampledPrimaryLabel j)) : ℝ) : ℂ) * Complex.I)
-        rw [← hlab j]
-        exact hr }
-  have hstep1 :
-      P.observedGram P φ tune e z u v =
-        formalTrigMean (physicalGramCoefficients a a e z u v) :=
-    registered_self_gram_mean a (LiftedWeightCarriers.integer W rightPrimaryLabel φ tune)
-      f hinj hlab e z u v
-  have hstep2 :
-      formalTrigMean (physicalGramCoefficients a a e z u v) =
-        (PhysicalBand.total family s).observedGram (PhysicalBand.total family s) φ' tune' e z u v := by
-    unfold MixedPhysicalWeight.observedGram MixedPhysicalWeight.carriers
-    rw [physicalGramCoefficients_mean, physicalGramCoefficients_mean]
-    have hvel : ∀ (j : Option (Fin W.count)) (w : X),
-        realVelocityCoefficients (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z w j =
-          realVelocityCoefficients (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z w j := by
-      intro j w
-      rw [htab]
-    have hlbl : jointVelocityLabels a a =
-        jointVelocityLabels (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune')
-          (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune') := by
-      funext t
-      cases t with
-      | inl o => cases o <;> rfl
-      | inr o => cases o <;> rfl
-    have hL : jointLeftVelocity (B := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z u =
-        jointLeftVelocity (B := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z u := by
-      funext t; cases t with
-      | inl o => exact hvel o u
-      | inr _ => rfl
-    have hR : jointRightVelocity (A := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z v =
-        jointRightVelocity (A := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z v := by
-      funext t; cases t with
-      | inl _ => rfl
-      | inr o => exact hvel o v
-    change ∑ i, ∑ j, ((if jointVelocityLabels a a i = jointVelocityLabels a a j then
-        (inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z u i).1
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z v j).1 +
-         inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z u i).2
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z v j).2) / 2
-      else 0) + (if jointVelocityLabels a a i + jointVelocityLabels a a j = 0 then
-        (inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z u i).1
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z v j).1 -
-         inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z u i).2
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W rightPrimaryLabel φ tune) e z v j).2) / 2
-      else 0)) =
-      ∑ i, ∑ j, ((if jointVelocityLabels (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune')
-            (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune') i =
-          jointVelocityLabels (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune')
-            (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune') j then
-        (inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z u i).1
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z v j).1 +
-         inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z u i).2
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z v j).2) / 2
-      else 0) + (if jointVelocityLabels (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune')
-            (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune') i +
-          jointVelocityLabels (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune')
-            (LiftedWeightCarriers.integer W sampledPrimaryLabel φ' tune') j = 0 then
-        (inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z u i).1
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z v j).1 -
-         inner ℝ (jointLeftVelocity (B := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z u i).2
-                 (jointRightVelocity (A := W) (WeightCarrierTable.integer W sampledPrimaryLabel φ' tune') e z v j).2) / 2
-      else 0))
-    rw [hlbl, hL, hR]
-  exact hstep1.trans (hstep2.trans (PhysicalBand.diagonal family s hs φ' tune' e z u v))
-
-/-- Transport any `MixedPrimaryCover` of `PhysicalBand.total family s` to a `MixedPrimaryCover`
-of `totalRight family (fun i ↦ A * s i)` on `Sum.inr`, preserving `source`, `body`,
-`countRate`, and `loss` identically. -/
-def totalRight_cover {idx : Type*} [Fintype idx] {I : Type*} [Fintype I]
-    {site : MixedPhysicalSite Key idx n M}
-    (family : I → PhysicalBand n M) (s : I → ℝ) {A : ℝ} (hA : 0 ≤ A) (hs : ∀ i, 0 ≤ s i)
-    (cover₀ : MixedPrimaryCover site (PhysicalBand.total family s)) :
-    MixedPrimaryCover site (totalRight family (fun i ↦ A * s i)) where
+/-- Transport ANY `MixedPrimaryCover` of `U` to a `MixedPrimaryCover` of `scaleRightWeight c U`
+on `Sum.inr`, preserving `source`, `body`, `countRate`, and `loss` identically (zero kernel unfolding). -/
+def scaleRightWeight_cover {idx : Type*} [Fintype idx]
+    {site : MixedPhysicalSite Key idx n M} (c : ℝ) {U : Weight}
+    (cover₀ : MixedPrimaryCover site U) :
+    MixedPrimaryCover site (scaleRightWeight c U) where
   source := cover₀.source
   body := cover₀.body
   primary := fun j ↦ .inr j.val
   closed := cover₀.closed
-  realBody := fun j ↦ by
-    have hsc := (totalRight_fields_scale family s hA hs j).1
-    rw [hsc]
-    exact (tsupport_smul_subset_right (fun _ : M ↦ Real.sqrt A) _).trans (cover₀.realBody j)
-  imagBody := fun j ↦ by
-    have hsc := (totalRight_fields_scale family s hA hs j).2.1
-    rw [hsc]
-    exact (tsupport_smul_subset_right (fun _ : M ↦ Real.sqrt A) _).trans (cover₀.imagBody j)
-  label := fun j ↦ Or.inl rfl
+  realBody := fun j ↦ (tsupport_smul_subset_right (fun _ : M ↦ c) _).trans (cover₀.realBody j)
+  imagBody := fun j ↦ (tsupport_smul_subset_right (fun _ : M ↦ c) _).trans (cover₀.imagBody j)
+  label := fun _ ↦ Or.inl rfl
   countRate := cover₀.countRate
   loss := cover₀.loss
   count := cover₀.count
 
-/-- Room palette cardinality bound for `totalRight`: every occupied letter of
-`totalRight family (fun i ↦ A * s i)` at an observer point comes from a mode active there,
-with cardinality at most `(cover₀.countRate) * h^(-cover₀.loss)`. -/
-theorem totalRight_occupiedLetters_le_active {idx : Type*} [Fintype idx] [T2Space M]
-    {I : Type*} [Fintype I]
-    {site : MixedPhysicalSite Key idx n M}
-    (family : I → PhysicalBand n M) (s : I → ℝ) {A : ℝ} (hA : 0 ≤ A) (hs : ∀ i, 0 ≤ s i)
-    (cover₀ : MixedPrimaryCover site (PhysicalBand.total family s))
+/-- Room palette cardinality bound for `scaleRightWeight c U` at every observer point. -/
+theorem scaleRightWeight_occupiedLetters_le_active {idx : Type*} [Fintype idx] [T2Space M]
+    {site : MixedPhysicalSite Key idx n M} (c : ℝ) {U : Weight}
+    (cover₀ : MixedPrimaryCover site U)
     (b : idx) (z : X) (hz : z ∈ site.obs b) :
-    let P := totalRight family (fun i ↦ A * s i)
+    let P := scaleRightWeight c U
     ((P.occupiedLetters {(site.chart b).symm z}).card : ℝ) ≤
       (cover₀.countRate : ℝ) * site.amplitude ^ (-(cover₀.loss : ℝ)) := by
   intro P
-  let cov := totalRight_cover family s hA hs cover₀
+  let cov := scaleRightWeight_cover c cover₀
   let act := activeIntegerPacketModes site.chart cov.source cov.body b z
   have hsub : P.occupiedLetters {(site.chart b).symm z} ⊆ act.image cov.primary := by
     intro k hk
@@ -524,12 +385,168 @@ theorem totalRight_occupiedLetters_le_active {idx : Type*} [Fintype idx] [T2Spac
     have hact : j ∈ act := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hbody⟩
     have hkeq : k = cov.primary j := by
       by_contra hne
-      have hz0 : P.label j k = 0 := Finsupp.single_eq_of_ne (Ne.symm hne)
+      have hz0 : P.label j k = 0 := Finsupp.single_eq_of_ne (show Sum.inr j.val ≠ k from Ne.symm hne)
       exact (Finsupp.mem_support_iff.mp hkj) hz0
     exact Finset.mem_image.mpr ⟨j, hact, hkeq.symm⟩
   have hcard : (P.occupiedLetters {(site.chart b).symm z}).card ≤ act.card :=
     (Finset.card_le_card hsub).trans Finset.card_image_le
   exact (Nat.cast_le.mpr hcard).trans (cov.count b z hz)
+
+/-- Relabelling `sampledPrimaryLabel` to `rightPrimaryLabel` preserves the carrier phase
+under `Sum.swap` of phases and wavelengths. -/
+private theorem materialIntegerPhase_rightPrimary {N : ℕ} (j : Fin N)
+    (φ : Key → X → ℝ) (tune : Key → ℝ) :
+    materialIntegerPhase (rightPrimaryLabel j) φ tune =
+      materialIntegerPhase (sampledPrimaryLabel j) (φ ∘ Sum.swap) (tune ∘ Sum.swap) := by
+  funext z
+  unfold materialIntegerPhase rightPrimaryLabel sampledPrimaryLabel
+  rw [Finsupp.prod_single_index (by simp), Finsupp.prod_single_index (by simp)]
+  simp
+
+/-- Slotwise `observedGram` formula stripped of outer `Sum` boilerplate. -/
+private theorem observedGram_slot_sum (P Q : Weight) (φ : Key → X → ℝ) (tune : Key → ℝ)
+    (e : OpenPartialHomeomorph M X) (z u v : X) :
+    P.observedGram Q φ tune e z u v =
+      ∑ i : Option (Fin P.weight.count), ∑ j : Option (Fin Q.weight.count),
+        ((if (P.carriers φ tune).slotLabel i = (Q.carriers φ tune).slotLabel j then
+            (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).1
+                     (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).1 +
+             inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).2
+                     (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).2) / 2
+          else 0) +
+         (if (P.carriers φ tune).slotLabel i + (Q.carriers φ tune).slotLabel j = 0 then
+            (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).1
+                     (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).1 -
+             inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).2
+                     (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).2) / 2
+          else 0)) := by
+  classical
+  unfold MixedPhysicalWeight.observedGram
+  rw [physicalGramCoefficients_mean]
+  simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
+    Sum.elim_inl, Sum.elim_inr, Prod.fst_zero, Prod.snd_zero, inner_zero_left, inner_zero_right,
+    add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
+
+/-- Exact quadratic scaling of `observedGram` under `scaleRightWeight c U` for any zero-mean
+smooth `U` labelled by `sampledPrimaryLabel`. -/
+theorem scaleRightWeight_observedGram (c : ℝ) (U : Weight)
+    (hUm : U.weight.mean = 0) (hUlab : U.label = sampledPrimaryLabel)
+    (hUim : ∀ j, ContMDiff IM IY ∞ (U.weight.imagField j))
+    (φ : Key → X → ℝ) (tune : Key → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X) :
+    let P := scaleRightWeight c U
+    P.observedGram P φ tune e z u v =
+      c ^ 2 * U.observedGram U (φ ∘ Sum.swap) (tune ∘ Sum.swap) e z u v := by
+  classical
+  intro P
+  let φ' : Key → X → ℝ := φ ∘ Sum.swap
+  let tune' : Key → ℝ := tune ∘ Sum.swap
+  let tP := WeightCarrierTable.integer P.weight P.label φ tune
+  let tU := WeightCarrierTable.integer U.weight U.label φ' tune'
+  have hphaseEq (j : Fin U.weight.count) : tP.phase j = tU.phase j := by
+    change materialIntegerPhase (rightPrimaryLabel j) φ tune = materialIntegerPhase (U.label j) φ' tune'
+    rw [hUlab]
+    exact materialIntegerPhase_rightPrimary j φ tune
+  have hvelScale (k : Option (Fin U.weight.count)) (w : X) :
+      (realVelocityCoefficients tP e z w k).1 = c • (realVelocityCoefficients tU e z w k).1 ∧
+      (realVelocityCoefficients tP e z w k).2 = c • (realVelocityCoefficients tU e z w k).2 := by
+    have h1 := fullIntegerVelocityOperators_apply tP e z w k
+    have h2 := fullIntegerVelocityOperators_apply tU e z w k
+    rw [← Prod.ext_iff] at h1 h2
+    rw [← h1.1, ← h1.2, ← h2.1, ← h2.2]
+    cases k with
+    | none =>
+      have h0 : actualVelocity (I := IM) (0 : M → Y) (e.symm z) = 0 := by
+        apply ContinuousLinearMap.ext; intro q
+        change (tangentSpaceCastModel (𝓡 (criticalDim n)) (0 : Y))
+          (mfderiv IM IY (fun _ : M ↦ (0 : Y)) (e.symm z) q) = 0
+        rw [mfderiv_const]; simp
+      have hPm : P.weight.mean = 0 := scaleRightWeight_mean_zero c hUm
+      simp [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot, hPm, hUm, h0]
+    | some j =>
+      have hre : actualVelocity (I := IM) (P.weight.realField j) (e.symm z) =
+          c • actualVelocity (I := IM) (U.weight.realField j) (e.symm z) :=
+        ambientDerivative_const_rescale (U.weight.realField j) (U.weight.realSmooth j) c (e.symm z)
+      have him : actualVelocity (I := IM) (P.weight.imagField j) (e.symm z) =
+          c • actualVelocity (I := IM) (U.weight.imagField j) (e.symm z) :=
+        ambientDerivative_const_rescale (U.weight.imagField j) (hUim j) c (e.symm z)
+      have hph : weightPhaseSlot tP.phase (some j) z = weightPhaseSlot tU.phase (some j) z :=
+        congrFun (hphaseEq j) z
+      dsimp only [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot]
+      rw [hph, hre, him]
+      constructor
+      · simp only [sub_apply, smul_apply, ContinuousLinearMap.comp_apply, smul_sub]
+        rw [smul_comm _ c, smul_comm _ c]
+      · simp only [sub_apply, smul_apply, ContinuousLinearMap.comp_apply, smul_sub]
+        rw [smul_comm _ c, smul_comm _ c]
+  let f : (Key →₀ ℤ) →+ (Key →₀ ℤ) := Finsupp.mapDomain.addMonoidHom Sum.swap
+  have hinj : Injective f := by
+    intro a b hab
+    have hinv : ∀ x : Key →₀ ℤ, f (f x) = x := fun x ↦ by
+      change (x.mapDomain Sum.swap).mapDomain Sum.swap = x
+      rw [← Finsupp.mapDomain_comp]
+      have hcomp : Sum.swap ∘ Sum.swap = (id : Key → Key) := by funext k; cases k <;> rfl
+      rw [hcomp, Finsupp.mapDomain_id]
+    calc a = f (f a) := (hinv a).symm
+      _ = f (f b) := congrArg f hab
+      _ = b := hinv b
+  have hslotEq (k : Option (Fin U.weight.count)) :
+      (P.carriers φ tune).slotLabel k = f ((U.carriers φ' tune').slotLabel k) := by
+    cases k with
+    | none => exact (map_zero f).symm
+    | some j =>
+      change Finsupp.single (Sum.inr j.val) 1 = (U.label j).mapDomain Sum.swap
+      rw [hUlab]
+      change Finsupp.single (Sum.inr j.val) 1 = (Finsupp.single (Sum.inl j.val) 1).mapDomain Sum.swap
+      rw [Finsupp.mapDomain_single]
+      rfl
+  rw [observedGram_slot_sum P P φ tune e z u v, observedGram_slot_sum U U φ' tune' e z u v,
+    Finset.mul_sum]
+  apply Finset.sum_congr rfl; intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl; intro j _
+  have heq_iff : ((P.carriers φ tune).slotLabel i = (P.carriers φ tune).slotLabel j) ↔
+      ((U.carriers φ' tune').slotLabel i = (U.carriers φ' tune').slotLabel j) := by
+    rw [hslotEq i, hslotEq j, hinj.eq_iff]
+  have hadd_iff : ((P.carriers φ tune).slotLabel i + (P.carriers φ tune).slotLabel j = 0) ↔
+      ((U.carriers φ' tune').slotLabel i + (U.carriers φ' tune').slotLabel j = 0) := by
+    rw [hslotEq i, hslotEq j, ← map_add f, map_eq_zero_iff f hinj]
+  have hu1 := (hvelScale i u).1
+  have hu2 := (hvelScale i u).2
+  have hv1 := (hvelScale j v).1
+  have hv2 := (hvelScale j v).2
+  change ((if (P.carriers φ tune).slotLabel i = (P.carriers φ tune).slotLabel j then
+      (inner ℝ (realVelocityCoefficients tP e z u i).1 (realVelocityCoefficients tP e z v j).1 +
+       inner ℝ (realVelocityCoefficients tP e z u i).2 (realVelocityCoefficients tP e z v j).2) / 2 else 0) +
+    (if (P.carriers φ tune).slotLabel i + (P.carriers φ tune).slotLabel j = 0 then
+      (inner ℝ (realVelocityCoefficients tP e z u i).1 (realVelocityCoefficients tP e z v j).1 -
+       inner ℝ (realVelocityCoefficients tP e z u i).2 (realVelocityCoefficients tP e z v j).2) / 2 else 0)) =
+    c ^ 2 * ((if (U.carriers φ' tune').slotLabel i = (U.carriers φ' tune').slotLabel j then
+      (inner ℝ (realVelocityCoefficients tU e z u i).1 (realVelocityCoefficients tU e z v j).1 +
+       inner ℝ (realVelocityCoefficients tU e z u i).2 (realVelocityCoefficients tU e z v j).2) / 2 else 0) +
+    (if (U.carriers φ' tune').slotLabel i + (U.carriers φ' tune').slotLabel j = 0 then
+      (inner ℝ (realVelocityCoefficients tU e z u i).1 (realVelocityCoefficients tU e z v j).1 -
+       inner ℝ (realVelocityCoefficients tU e z u i).2 (realVelocityCoefficients tU e z v j).2) / 2 else 0))
+  rw [hu1, hu2, hv1, hv2]
+  simp only [heq_iff, hadd_iff, real_inner_smul_left, real_inner_smul_right]
+  split_ifs <;> ring
+
+/-- The zero-frequency self-Gram of `scaleRightWeight (Real.sqrt A) (PhysicalBand.total family s)`
+equals `A * ∑ i, s i * (family i).energy e z u v` for ANY phases `φ` and wavelengths `tune`. -/
+theorem scaleRightWeight_total_diagonal {I : Type*} [Fintype I]
+    (family : I → PhysicalBand n M) (s : I → ℝ) {A : ℝ} (hA : 0 ≤ A) (hs : ∀ i, 0 ≤ s i)
+    (φ : Key → X → ℝ) (tune : Key → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X) :
+    let P := scaleRightWeight (Real.sqrt A) (PhysicalBand.total family s)
+    P.observedGram P φ tune e z u v = A * ∑ i, s i * (family i).energy e z u v := by
+  intro P
+  have hUim : ∀ j, ContMDiff IM IY ∞ ((PhysicalBand.total family s).weight.imagField j) := by
+    intro j
+    have hraw : (PhysicalBand.total family s).weight.imagField j =
+        ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagPosition j :=
+      congrArg (fun Q ↦ Q.imagPosition j) (PhysicalBand.positions family s hs)
+    rw [hraw]
+    exact ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagSmooth j
+  rw [scaleRightWeight_observedGram (Real.sqrt A) (PhysicalBand.total family s) rfl rfl hUim φ tune e z u v,
+    Real.sq_sqrt hA, PhysicalBand.diagonal family s hs (φ ∘ Sum.swap) (tune ∘ Sum.swap) e z u v]
 
 /-- Replacing the right-register phases/wavelengths (`Sum.inr`) leaves `WeightCarrierTable.integer`
 unchanged for any weight `W` whose labels live strictly on `Sum.inl`. -/
@@ -608,12 +625,16 @@ theorem mixedFourthZeroForm_mergeLeftRight {idx : Type*} [Fintype idx]
           (L_both.phase o) (L_both.wavelength o)) (site.chart o) z w j =
         realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label
           (L_left.phase o) (L_left.wavelength o)) (site.chart o) z w j := by
-      intro j w; rw [hPtab]
+      intro j w
+      dsimp only [L_both, L_left, MixedPhysicalSite.withMaterialPhases]
+      rw [hPtab]
     have hQvel : ∀ j w, realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label
           (L_both.phase o) (L_both.wavelength o)) (site.chart o) z w j =
         realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label
           (L_left.phase o) (L_left.wavelength o)) (site.chart o) z w j := by
-      intro j w; rw [hQtab]
+      intro j w
+      dsimp only [L_both, L_left, MixedPhysicalSite.withMaterialPhases]
+      rw [hQtab]
     have hL : jointLeftVelocity (B := Q.weight) (WeightCarrierTable.integer P.weight P.label
           (L_both.phase o) (L_both.wavelength o)) (site.chart o) z u =
         jointLeftVelocity (B := Q.weight) (WeightCarrierTable.integer P.weight P.label
@@ -647,47 +668,39 @@ theorem mixedFourthZeroForm_mergeLeftRight {idx : Type*} [Fintype idx]
   simp only [Prod.fst_neg, Prod.fst_add, Finsupp.neg_apply, Finsupp.add_apply,
     hgram A C hA hC, hgram C A hC hA, hgram B B hB hB]
 
-/-- Scale-promotion of `observedVelocityWindow` for `totalRight` under `mergeLeftRightPhases`:
-if `PhysicalBand.total family s` satisfies `observedVelocityWindow` on `site.withMaterialPhases φ_R tune_R`
-with `(rate, prior = 0)`, then `totalRight family (fun i ↦ A_tight * s i)` satisfies
-`observedVelocityWindow` on `site.withMaterialPhases (mergeLeftRightPhases φ_L φ_R) (mergeLeftRightWaves tune_L tune_R)`
-with tight slot-1 rate `⟨rate.coefficient, rate.loss + L_A⟩` and `prior = 1`! -/
-theorem totalRight_observedVelocityWindow_scale_promote
-    {idx : Type*} [Fintype idx] {I : Type*} [Fintype I]
+/-- Scale-promotion of `observedVelocityWindow` for `scaleRightWeight (Real.sqrt A_tight) P₀`
+under `mergeLeftRightPhases`: promotes `(rate, prior = 0)` to tight slot-1
+`(⟨rate.coefficient, rate.loss + L_A⟩, prior = 1)` for ANY zero-mean smooth `P₀` with
+`P₀.label = sampledPrimaryLabel`! -/
+theorem scaleRightWeight_observedVelocityWindow_scale_promote
+    {idx : Type*} [Fintype idx]
     (site : MixedPhysicalSite Key idx n M)
     (φ_L φ_R : Key → M → ℝ) (tune_L tune_R : Key → ℝ)
-    (family : I → PhysicalBand n M) (s : I → ℝ) (hs : ∀ i, 0 ≤ s i)
+    (P₀ : Weight) (hP0m : P₀.weight.mean = 0) (hP0lab : P₀.label = sampledPrimaryLabel)
+    (hP0im : ∀ j, ContMDiff IM IY ∞ (P₀.weight.imagField j))
     (L_A : ℝ≥0) (τ : ℝ) (i : idx) (N : ℕ) (ell : Pos) (rate : ForcingSeedRate) (z : X) :
     let A_tight := site.δ ^ (-3 : ℝ) * site.amplitude ^ (-2 * (L_A : ℝ) * τ)
     let L_R := site.withMaterialPhases φ_R tune_R
     let L_both := site.withMaterialPhases (mergeLeftRightPhases φ_L φ_R) (mergeLeftRightWaves tune_L tune_R)
-    let P₀ := PhysicalBand.total family s
-    let P := totalRight family (fun t ↦ A_tight * s t)
+    let P := scaleRightWeight (Real.sqrt A_tight) P₀
     L_R.observedVelocityWindow P₀ i N ell rate τ 0 z →
     L_both.observedVelocityWindow P i N ell ⟨rate.coefficient, rate.loss + L_A⟩ τ 1 z := by
-  intro A_tight L_R L_both P₀ P hobs
+  intro A_tight L_R L_both P hobs
   have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
   have hApos : 0 < A_tight := mul_pos (Real.rpow_pos_of_pos hδpos _) (Real.rpow_pos_of_pos site.positive _)
   have hc0 : 0 ≤ Real.sqrt A_tight := Real.sqrt_nonneg _
   obtain ⟨O, fees, hO, hzO, hOsub, htab, hpays⟩ := hobs
-  have hphaseEq : ∀ j : Fin (Fintype.card (PhysicalBand.Label family)),
+  have hphaseEq (j : Fin P₀.weight.count) :
       (WeightCarrierTable.integer P.weight P.label (L_both.phase i) (L_both.wavelength i)).phase j =
         (WeightCarrierTable.integer P₀.weight P₀.label (L_R.phase i) (L_R.wavelength i)).phase j := by
-    intro j
     funext y
     change materialIntegerPhase (rightPrimaryLabel j) (L_both.phase i) (L_both.wavelength i) y =
-      materialIntegerPhase (sampledPrimaryLabel j) (L_R.phase i) (L_R.wavelength i) y
-    simp only [materialIntegerPhase, rightPrimaryLabel, sampledPrimaryLabel,
-      Finsupp.prod_single_index (zpow_zero _)]
-    rfl
-  have himSmooth (j : Fin (Fintype.card (PhysicalBand.Label family))) :
-      ContMDiff IM IY ∞ (P₀.weight.imagField j) := by
-    have hraw : P₀.weight.imagField j =
-        ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagPosition j :=
-      congrArg (fun Q ↦ Q.imagPosition j) (PhysicalBand.positions family s hs)
-    rw [hraw]
-    exact ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagSmooth j
-  have hopScale (k : Option (Fin (Fintype.card (PhysicalBand.Label family)))) (y : X) :
+      materialIntegerPhase (P₀.label j) (L_R.phase i) (L_R.wavelength i) y
+    rw [hP0lab]
+    unfold materialIntegerPhase rightPrimaryLabel sampledPrimaryLabel
+    rw [Finsupp.prod_single_index (by simp), Finsupp.prod_single_index (by simp)]
+    simp [L_both, L_R, MixedPhysicalSite.withMaterialPhases, mergeLeftRightPhases, mergeLeftRightWaves]
+  have hopScale (k : Option (Fin P₀.weight.count)) (y : X) :
       (fullIntegerVelocityOperators
         (WeightCarrierTable.integer P.weight P.label (L_both.phase i) (L_both.wavelength i))
         (site.chart i) y k).1 =
@@ -709,21 +722,16 @@ theorem totalRight_observedVelocityWindow_scale_promote
         change (tangentSpaceCastModel (𝓡 (criticalDim n)) (0 : Y))
           (mfderiv IM IY (fun _ : M ↦ (0 : Y)) ((site.chart i).symm y) v) = 0
         rw [mfderiv_const]; simp
-      have hPm : P.weight.mean = 0 := rfl
-      have hP0m : P₀.weight.mean = 0 := rfl
-      simp only [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot, hPm, hP0m, h0,
-        ContinuousLinearMap.zero_comp, smul_zero, sub_self, and_self]
+      have hPm : P.weight.mean = 0 := scaleRightWeight_mean_zero _ hP0m
+      constructor <;> (ext v; simp [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot, hPm, hP0m, h0])
     | some j =>
-      have hsc := totalRight_fields_scale family s hApos.le hs j
       have hre : actualVelocity (I := IM) (P.weight.realField j) ((site.chart i).symm y) =
-          Real.sqrt A_tight • actualVelocity (I := IM) (P₀.weight.realField j) ((site.chart i).symm y) := by
-        rw [hsc.1]
-        exact ambientDerivative_const_rescale (P₀.weight.realField j) (P₀.weight.realSmooth j)
+          Real.sqrt A_tight • actualVelocity (I := IM) (P₀.weight.realField j) ((site.chart i).symm y) :=
+        ambientDerivative_const_rescale (P₀.weight.realField j) (P₀.weight.realSmooth j)
           (Real.sqrt A_tight) ((site.chart i).symm y)
       have him : actualVelocity (I := IM) (P.weight.imagField j) ((site.chart i).symm y) =
-          Real.sqrt A_tight • actualVelocity (I := IM) (P₀.weight.imagField j) ((site.chart i).symm y) := by
-        rw [hsc.2.1]
-        exact ambientDerivative_const_rescale (P₀.weight.imagField j) (himSmooth j)
+          Real.sqrt A_tight • actualVelocity (I := IM) (P₀.weight.imagField j) ((site.chart i).symm y) :=
+        ambientDerivative_const_rescale (P₀.weight.imagField j) (hP0im j)
           (Real.sqrt A_tight) ((site.chart i).symm y)
       have hph : weightPhaseSlot (WeightCarrierTable.integer P.weight P.label (L_both.phase i) (L_both.wavelength i)).phase (some j) y =
           weightPhaseSlot (WeightCarrierTable.integer P₀.weight P₀.label (L_R.phase i) (L_R.wavelength i)).phase (some j) y :=
@@ -749,18 +757,13 @@ theorem totalRight_observedVelocityWindow_scale_promote
       splitFourthTightScale_sqrt site.positive hδpos (L_A : ℝ)
     have hval : ForcingSeedRate.value ⟨rate.coefficient, rate.loss + L_A⟩ L_both.amplitude L_both.δ τ 1 =
         Real.sqrt A_tight * ForcingSeedRate.value rate L_R.amplitude L_R.δ τ 0 := by
-      unfold ForcingSeedRate.value
-      change (rate.coefficient : ℝ) * site.amplitude ^ (-(((rate.loss + L_A : ℝ≥0) : ℝ) * τ)) *
-          site.δ ^ (-3 * ((1 : ℕ) : ℝ) / 2) =
-        Real.sqrt A_tight *
-          ((rate.coefficient : ℝ) * site.amplitude ^ (-((rate.loss : ℝ) * τ)) *
-            site.δ ^ (-3 * ((0 : ℕ) : ℝ) / 2))
-      rw [hsqrt, NNReal.coe_add]
+      simp only [ForcingSeedRate.value, L_both, L_R, MixedPhysicalSite.withMaterialPhases, NNReal.coe_add]
+      rw [hsqrt]
       have h0 : site.δ ^ (-3 * ((0 : ℕ) : ℝ) / 2) = 1 := by simp
       have h1 : site.δ ^ (-3 * ((1 : ℕ) : ℝ) / 2) = site.δ ^ (-3 / 2 : ℝ) := by
         congr 1; norm_num
-      have hexp : site.amplitude ^ (-(((rate.loss : ℝ) + (L_A : ℝ)) * τ)) =
-          site.amplitude ^ (-(L_A : ℝ) * τ) * site.amplitude ^ (-((rate.loss : ℝ) * τ)) := by
+      have hexp : site.amplitude ^ (-((rate.loss : ℝ) + (L_A : ℝ)) * τ) =
+          site.amplitude ^ (-(L_A : ℝ) * τ) * site.amplitude ^ (-(rate.loss : ℝ) * τ) := by
         rw [← Real.rpow_add site.positive]
         congr 1; ring
       rw [h0, mul_one, h1, hexp]
@@ -778,39 +781,14 @@ private theorem observedGram_append_disjoint_right
     A.observedGram (B₁.appendModes B₂) φ tune e z u v =
       A.observedGram B₁ φ tune e z u v := by
   classical
-  have hslot : ∀ (P Q : Weight),
-      P.observedGram Q φ tune e z u v =
-        ∑ i : Option (Fin P.weight.count), ∑ j : Option (Fin Q.weight.count),
-          ((if (P.carriers φ tune).slotLabel i = (Q.carriers φ tune).slotLabel j then
-              (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).1
-                       (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).1 +
-               inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).2
-                       (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).2) / 2
-            else 0) +
-           (if (P.carriers φ tune).slotLabel i + (Q.carriers φ tune).slotLabel j = 0 then
-              (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).1
-                       (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).1 -
-               inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label φ tune) e z u i).2
-                       (realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label φ tune) e z v j).2) / 2
-            else 0)) := by
-    intro P Q
-    unfold MixedPhysicalWeight.observedGram
-    rw [physicalGramCoefficients_mean]
-    simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
-      Sum.elim_inl, Sum.elim_inr, Prod.fst_zero, Prod.snd_zero, inner_zero_left, inner_zero_right,
-      add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
-    apply Finset.sum_congr rfl; intro i _
-    apply Finset.sum_congr rfl; intro j _
-    congr 1 <;> (split_ifs <;> rfl)
-  rw [hslot A (B₁.appendModes B₂), hslot A B₁]
+  rw [observedGram_slot_sum A (B₁.appendModes B₂), observedGram_slot_sum A B₁]
   let J := Fin B₁.weight.count ⊕ Fin B₂.weight.count
   let pick : Fin (Fintype.card J) ≃ J := (Fintype.equivFin J).symm
   apply Finset.sum_congr rfl
   intro i _
   rw [Fintype.sum_option, Fintype.sum_option]
   refine congrArg₂ (· + ·) rfl ?_
-  rw [pick.sum_comp (fun p : J ↦
-    let j := pick.symm p
+  rw [← pick.symm.sum_comp (fun j : Fin (B₁.appendModes B₂).weight.count ↦
     ((if (A.carriers φ tune).slotLabel i = ((B₁.appendModes B₂).carriers φ tune).slotLabel (some j) then
         (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ tune) e z u i).1
                  (realVelocityCoefficients (WeightCarrierTable.integer (B₁.appendModes B₂).weight (B₁.appendModes B₂).label φ tune) e z v (some j)).1 +
@@ -893,30 +871,6 @@ private theorem observedGram_append_self_split
     (Y₀.appendModes P).observedGram (Y₀.appendModes P) φ tune e z u v =
       Y₀.observedGram Y₀ φ tune e z u v + P.observedGram P φ tune e z u v := by
   classical
-  have hslot : ∀ (A B : Weight),
-      A.observedGram B φ tune e z u v =
-        ∑ i : Option (Fin A.weight.count), ∑ j : Option (Fin B.weight.count),
-          ((if (A.carriers φ tune).slotLabel i = (B.carriers φ tune).slotLabel j then
-              (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ tune) e z u i).1
-                       (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ tune) e z v j).1 +
-               inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ tune) e z u i).2
-                       (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ tune) e z v j).2) / 2
-            else 0) +
-           (if (A.carriers φ tune).slotLabel i + (B.carriers φ tune).slotLabel j = 0 then
-              (inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ tune) e z u i).1
-                       (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ tune) e z v j).1 -
-               inner ℝ (realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ tune) e z u i).2
-                       (realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ tune) e z v j).2) / 2
-            else 0)) := by
-    intro A B
-    unfold MixedPhysicalWeight.observedGram
-    rw [physicalGramCoefficients_mean]
-    simp only [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity,
-      Sum.elim_inl, Sum.elim_inr, Prod.fst_zero, Prod.snd_zero, inner_zero_left, inner_zero_right,
-      add_zero, zero_add, sub_zero, zero_div, ite_self, Finset.sum_const_zero]
-    apply Finset.sum_congr rfl; intro i _
-    apply Finset.sum_congr rfl; intro j _
-    congr 1 <;> (split_ifs <;> rfl)
   let W := Y₀.appendModes P
   let J := Fin Y₀.weight.count ⊕ Fin P.weight.count
   let pick : Fin (Fintype.card J) ≃ J := (Fintype.equivFin J).symm
@@ -969,10 +923,8 @@ private theorem observedGram_append_self_split
     have hvel0 : weightChartVelocity e (0 : M → Y) z w = 0 := by
       unfold weightChartVelocity; rw [h0]; rfl
     unfold realVelocityCoefficients weightFourierVelocity
-    simp only [weightPhaseSlot, weightRealSlot, weightImagSlot, hPm, hvel0,
-      demodulatedVelocity, Pi.zero_apply, Complex.ofReal_zero, mul_zero, zero_add,
-      Complex.zero_re, Complex.zero_im, neg_zero]
-    ext <;> rfl
+    simp only [weightPhaseSlot, weightRealSlot, weightImagSlot, hPm, hvel0, demodulatedVelocity]
+    ext c <;> simp
   let term (la lb : Key →₀ ℤ) (x y : Y × Y) : ℝ :=
     (if la = lb then (inner ℝ x.1 y.1 + inner ℝ x.2 y.2) / 2 else 0) +
     (if la + lb = 0 then (inner ℝ x.1 y.1 - inner ℝ x.2 y.2) / 2 else 0)
@@ -996,13 +948,13 @@ private theorem observedGram_append_self_split
       simp only [Finsupp.add_apply, Finsupp.zero_apply, hl k, add_zero] at this
       exact hk this
     simp [term, h1, h2]
-  rw [hslot W W, hslot Y₀ Y₀, hslot P P]
+  rw [observedGram_slot_sum W W, observedGram_slot_sum Y₀ Y₀, observedGram_slot_sum P P]
   have expandW : ∀ f : Option (Fin W.weight.count) → ℝ,
       (∑ i : Option (Fin W.weight.count), f i) =
         f none + (∑ a : Fin Y₀.weight.count, f (some (pick.symm (.inl a)))) +
           (∑ b : Fin P.weight.count, f (some (pick.symm (.inr b)))) := by
     intro f
-    rw [Fintype.sum_option, pick.sum_comp (fun p : J ↦ f (some (pick.symm p))),
+    rw [Fintype.sum_option, ← pick.symm.sum_comp (fun j ↦ f (some j)),
       Fintype.sum_sum_type, add_assoc]
   rw [expandW]
   simp_rw [expandW]
@@ -1047,7 +999,8 @@ private theorem observedGram_append_self_split
       term (cY.slotLabel i) (cY.slotLabel j) (realVelocityCoefficients tY e z u i) (realVelocityCoefficients tY e z v j)) +
     (∑ i : Option (Fin P.weight.count), ∑ j : Option (Fin P.weight.count),
       term (cP.slotLabel i) (cP.slotLabel j) (realVelocityCoefficients tP e z u i) (realVelocityCoefficients tP e z v j))
-  simp only [Finset.sum_add_distrib, h0R, hLR, hR0, hRL, add_zero, zero_add]
+  simp only [Finset.sum_add_distrib]
+  rw [h0R, hLR, hR0, hRL, add_zero, add_zero, zero_add, zero_add]
   have hYexpand :
       (∑ i : Option (Fin Y₀.weight.count), ∑ j : Option (Fin Y₀.weight.count),
         term (cY.slotLabel i) (cY.slotLabel j) (realVelocityCoefficients tY e z u i) (realVelocityCoefficients tY e z v j)) =
@@ -1232,7 +1185,8 @@ theorem finiteNormalMean_scaleMeans {cnt : ℕ} (A : ℝ) (means : Fin cnt → Q
   simp only [Finset.sum_apply, scaleMeans, Pi.smul_apply, Finset.smul_sum]
 
 /-- Exact scaled telescoping identity for ANY initial tensor `T₀`, scaled by `A > 0`
-into `P := totalRight family (fun i ↦ A * r^i)` and `M_fine := scaleMeans A (means family s)`. -/
+into `P := scaleRightWeight (Real.sqrt A) (PhysicalBand.total family s)` and
+`M_fine := scaleMeans A (means family s)`. -/
 theorem arbitrary_target_band_telescope {depth : ℕ}
     (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ)
     (T₀ : Tensor) (T : Fin (depth + 1) → Tensor) (family : Fin depth → PhysicalBand n M)
@@ -1242,7 +1196,7 @@ theorem arbitrary_target_band_telescope {depth : ℕ}
     (a : idx) (z u v : X) :
     let L := site.withMaterialPhases phase wave
     let s := fun i : Fin depth ↦ r ^ i.val
-    let P := totalRight family (fun i ↦ A * s i)
+    let P := scaleRightWeight (Real.sqrt A) (PhysicalBand.total family s)
     let M_fine := finiteNormalMean Finset.univ (scaleMeans A (PhysicalBand.means family s))
     (A * quarticPacketComponent (L.chart a) u v T₀.val z -
       P.observedGram P (L.phase a) (L.wavelength a) (L.chart a) z u v) -
@@ -1259,9 +1213,8 @@ theorem arbitrary_target_band_telescope {depth : ℕ}
       exact PhysicalBand.update (family i) site (T i.castSucc) r hr a z u v)
   have hPdiag : P.observedGram P (L.phase a) (L.wavelength a) (L.chart a) z u v =
       A * ∑ i : Fin depth, r ^ i.val * (family i).energy (site.chart a) z u v := by
-    rw [totalRight_diagonal family (fun i ↦ A * s i) (fun i ↦ mul_nonneg hA.le (pow_nonneg hr.le _))]
-    simp only [s, mul_assoc, ← Finset.mul_sum]
-    rfl
+    exact scaleRightWeight_total_diagonal family s hA.le (fun i ↦ pow_nonneg hr.le _)
+      (L.phase a) (L.wavelength a) (site.chart a) z u v
   have hMstrain :
       quarticPacketComponent (L.chart a) u v (linearStrain (I := IM) L.slope L.G M_fine.field) z =
       A * ∑ i : Fin depth, r ^ i.val * (family i).strain site.G site.slope (site.chart a) z u v := by
@@ -1458,6 +1411,7 @@ theorem refinement_band_of_priced_tensor
     unfold MixedPhysicalSite.δ
     exact (band_range par hdepth site.positive site.small depth le_rfl).2.1
   have hterm' : Priced site (T (Fin.last depth)) N_out (d (Fin.last depth)) 1 := by
+    dsimp only [grade] at hterm
     rwa [hlast] at hterm
   refine ⟨T, family, hT0, fun i ↦ (hgood i).1, heq, hterm', hfine, ?_⟩
   intro phase' tune'
@@ -1469,7 +1423,8 @@ theorem refinement_band_of_priced_tensor
 
 /-- Build a Stage-2 `CommonGridFourthNormalMeans` and `MaterialGridMeanData ... 2` directly
 from a scaled arbitrary-target refinement tower solving `renormalize (mixedFourthZeroTensor live X Y Z) A_tight`
-with `P := totalRight family (fun i ↦ A_tight * s i)` and `M_fine := scaleMeans A_tight (means family s)`! -/
+with `P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)` and
+`M_fine := scaleMeans A_tight (means family s)`! -/
 theorem stage2_fourth_mean_of_refinement_tower
     {stage m_par m_exit q : ℕ} {J F : Type*} {S : Type}
     [Fintype J] [DecidableEq J]
@@ -1511,7 +1466,7 @@ theorem stage2_fourth_mean_of_refinement_tower
     let r := site.amplitude ^ (blockExponent stage / 4096)
     let s := fun i : Fin (stage2RefinementDepth stage) ↦ r ^ i.val
     let L := site.withMaterialPhases phase wave
-    let P := totalRight family (fun i ↦ A_tight * s i)
+    let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
     let d_last : Pos := ⟨bandWidth par (stage2RefinementDepth stage) site.amplitude
       (stage2RefinementDepth stage), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     T 0 = renormalize (mixedFourthZeroTensor L X₀ Y₀ Z₀) A_tight →
@@ -1548,20 +1503,18 @@ theorem stage2_fourth_mean_of_refinement_tower
     rw [hbaseEq]
     have hzt : z ∈ (L.chart a).target :=
       nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff a) (L.center a) L.scale hz
-    have hf_smooth : ContDiffOn ℝ ∞ ((finiteNormalMean Finset.univ means₀).field ∘ ((L.chart a).symm : X → M))
-        (L.chart a).target :=
+    let g_fn : X → Y := (finiteNormalMean Finset.univ means₀).field ∘ ((L.chart a).symm : X → M)
+    have hf_smooth : ContDiffOn ℝ ∞ g_fn (L.chart a).target :=
       ((finiteNormalMean Finset.univ means₀).smooth.comp_contMDiffOn
         (contMDiffOn_symm_of_mem_maximalAtlas (hmax a))).contDiffOn
     have hcomp : ((finiteNormalMean Finset.univ means_fine).field ∘ ((L.chart a).symm : X → M)) =
-        fun x ↦ A_tight • ((finiteNormalMean Finset.univ means₀).field ((L.chart a).symm x)) := by
+        fun x ↦ A_tight • g_fn x := by
       funext x
       change (finiteNormalMean Finset.univ (scaleMeans A_tight means₀)).field ((L.chart a).symm x) = _
       rw [finiteNormalMean_scaleMeans]
       rfl
-    rw [hcomp, meanObservationPrice_const_smul _ (L.chart a).open_target hzt m_exit L.δ A_tight hApos.le hf_smooth]
-    have hmono := meanObservationPrice_mono
-      ((finiteNormalMean Finset.univ means₀).field ∘ ((L.chart a).symm : X → M))
-      z horder hδpos.le
+    rw [hcomp, meanObservationPrice_const_smul g_fn (L.chart a).open_target hzt m_exit L.δ A_tight hApos.le hf_smooth]
+    have hmono := meanObservationPrice_mono g_fn z horder hδpos.le
     have hM0 := hmono.trans (hbroad a z hz)
     have hC0 : A_tight * (((((N_par + 3 : ℕ) : ℝ≥0) * (cost.mean 0).coefficient : ℝ≥0) : ℝ) * L.δ ^ (-3 / 2 : ℝ)) =
         ((((N_par + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) *
@@ -1579,7 +1532,7 @@ theorem stage2_fourth_mean_of_refinement_tower
                 site.amplitude ^ (-2 * ((L_A : ℝ) * τ))) * (site.δ ^ (-3 : ℝ) * site.δ ^ (-3 / 2 : ℝ)) := by ring
         _ = _ := by rw [hδexp]
     calc
-      A_tight * meanObservationPrice ((finiteNormalMean Finset.univ means₀).field ∘ ((L.chart a).symm : X → M)) z m_exit L.δ
+      A_tight * meanObservationPrice g_fn z m_exit L.δ
           ≤ A_tight * (((((N_par + 3 : ℕ) : ℝ≥0) * (cost.mean 0).coefficient : ℝ≥0) : ℝ) * L.δ ^ (-3 / 2 : ℝ)) :=
             mul_le_mul_of_nonneg_left hM0 hApos.le
       _ = ((((N_par + 3 : ℕ) : ℝ) * ((cost.mean 0).coefficient : ℝ)) *
@@ -1633,16 +1586,18 @@ theorem stage2_fourth_mean_of_refinement_tower
       intro y hy
       dsimp only [Q_fn, R_fn, Pi.smul_apply, smul_eq_mul]
       rw [mixedFourthZeroTensor_right_append site phase wave X₀ Y₀ Z₀ P R
-        hXm (totalRight_mean_zero _ _) hRm hXleft hYleft (totalRight_hasRightComponent _ _) hRright a y u v hy]
+        hXm (scaleRightWeight_mean_zero _ rfl) hRm hXleft hYleft (scaleRightWeight_hasRightComponent _ _) hRright a y u v hy]
       have htel := arbitrary_target_band_telescope site phase wave
         (renormalize (mixedFourthZeroTensor L X₀ Y₀ Z₀) A_tight) T family r A_tight hrpos hApos
         hT0 hstep a y u v
-      have hmul : A_tight * quarticPacketComponent (L.chart a) u v
+      dsimp only at htel
+      have hmul : A_tight * quarticPacketComponent ((site.withMaterialPhases phase wave).chart a) u v
           (renormalize (mixedFourthZeroTensor L X₀ Y₀ Z₀) A_tight).val y =
           chartBilinCoefficient (L.chart a) (mixedFourthZeroTensor L X₀ Y₀ Z₀).val u v y := by
         change A_tight * (A_tight⁻¹ * chartBilinCoefficient (L.chart a) (mixedFourthZeroTensor L X₀ Y₀ Z₀).val u v y) = _
         rw [mul_inv_cancel_left₀ hApos.ne']
-      rwa [hmul] at htel
+      rw [hmul] at htel
+      exact htel
     obtain ⟨hreg, hbd⟩ := PhysicalBand.final_price site (T (Fin.last (stage2RefinementDepth stage)))
       m_exit d_last hterm a z hz k hk u v
     obtain ⟨jet⟩ := residual_component (L.chart a).open_target hzt Q_fn R_fn k L.δ (d_last : ℝ)
@@ -1693,7 +1648,8 @@ Runs `A₀` and `A₁` (`RegisteredSplitStage`) at the strictly pre-state lifted
 `par := pricedGridParameters ... stage m_high rawRates cost` and ONE SINGLE `site`,
 and feeds the tight normalized fourth-order tensor directly into the Stage-2 refinement tower
 to produce `(family, P, M_fine)` where:
-- `P := totalRight family (fun i ↦ A_tight * s i)` lives on `Sum.inr` (`mean = 0`, `HasOnlyRightLabels`),
+- `P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)` lives on `Sum.inr`
+  (`mean = 0`, `HasOnlyRightLabels`, `HasRightComponent`),
 - `M_fine := scaleMeans A_tight (PhysicalBand.means family s)` yields BOTH
   `CommonGridFourthNormalMeans` AND `MaterialGridMeanData ... stage m_exit ... U (A₀.output.appendModes P) (A₁.output.appendModes R) 2`
   with ZERO mismatch in `par`, `site`, or derivative order! -/
@@ -1798,7 +1754,7 @@ theorem stage2_fine_primary_and_mean_of_split_stages
         T 0 = renormalize (mixedFourthZeroTensor live U A₀.output A₁.output) A_tight ∧
         (∀ i : Fin depth', keep i (T i.castSucc) (family i)) ∧
         (∀ i : Fin depth', T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
-        let P := totalRight family (fun i ↦ A_tight * s i)
+        let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
         P.weight.mean = 0 ∧ HasOnlyRightLabels P ∧ HasRightComponent P ∧
         ∀ (R : Weight), R.weight.mean = 0 → HasRightComponent R →
           Nonempty (CommonGridFourthNormalMeans cost site phase wave stage m_exit
@@ -1845,13 +1801,16 @@ theorem stage2_fine_primary_and_mean_of_split_stages
         have hQ1 : Priced site Q_cur (grade i.castSucc) (d i.castSucc) 1 := by
           split_ifs at hQ <;> exact hQ
         exact generate i h1 h2 h3 h4 Q_cur hQ1)
-  have hLA : (L_A : ℝ) * τ < blockExponent stage / 300 :=
-    pricedGridParameters_fourth_tight_loss_bound (q := q) stress dual basis atlas win
-      stage m_high rawRates cost
+  have hLA : (L_A : ℝ) * τ < blockExponent stage / 300 := by
+    have heq := splitFourthTightLoss_eq (q := q) stress dual basis atlas win stage m_high rawRates cost
       (splitHarmonicExtra (q := q) stress dual basis atlas win stage m_high rawRates cost 0 fixed₀ growth₀)
       (splitHarmonicExtra (q := q) stress dual basis atlas win stage m_high rawRates
         (splitHarmonicMiddleBook (q := q) stress dual basis atlas win stage m_high rawRates cost fixed₀ growth₀)
         1 fixed₁ growth₁)
+    dsimp only [L_A, rate, splitHarmonicFourthGramRate]
+    rw [heq]
+    exact pricedGridParameters_fourth_tight_loss_bound (q := q) stress dual basis atlas win
+      stage m_high rawRates cost
   have h2LA_small : 2 * ((L_A : ℝ) * τ) ≤ 1 / 80 := by
     have he := blockExponent_le stage
     linarith only [hLA, he]
@@ -1860,8 +1819,8 @@ theorem stage2_fine_primary_and_mean_of_split_stages
   have hm_le : m_exit ≤ N_high :=
     (stage2_m_exit_le_highOrder stage m_exit need).trans (quarticFeedbackBase_ge m_high depthₛ 0)
   obtain ⟨src⟩ := hsrc phase wave
-  refine ⟨T, family, hT0, hkeep, hstep, totalRight_mean_zero _ _, totalRight_hasOnlyRightLabels _ _,
-    totalRight_hasRightComponent _ _, ?_⟩
+  refine ⟨T, family, hT0, hkeep, hstep, scaleRightWeight_mean_zero _ rfl,
+    scaleRightWeight_hasOnlyRightLabels _ _, scaleRightWeight_hasRightComponent _ _, ?_⟩
   intro R hRm hRright
   exact stage2_fourth_mean_of_refinement_tower (stage := stage) (m_par := m_high) (m_exit := m_exit)
     (q := q) stress dual basis site phase wave rawRates cost hm_le hloss0 rfl L_A hLA hmovPaid
@@ -2082,7 +2041,7 @@ theorem measured_band_step_of_room_leaf
       Room → (ℕ × ℕ × (Fin n → ℤ)) → ℝ → Set M → (M → Y) → (M → Y) → Prop)
     (priced : Priced site T before ⟨bandWidth par depth site.amplitude t.val,
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ target)
-    (leaf : PrepaidRoomStepLeaf atlas win par N₀ count cap overlap grade bill atom error normal
+    (leaf : PrepaidRoomStepLeaf (S := S) atlas win par N₀ count cap overlap grade bill atom error normal
       site t T order credit L α keep) :
     let h := site.amplitude
     let v : Pos := ⟨Real.sqrt (h ^ blockExponent stage),
@@ -2110,7 +2069,7 @@ theorem measured_band_step_of_room_leaf
       Nonempty (LocalNormals S site layer (N₀ + 2) v (fee t)) ∧
       SolvedGrid.{0, _, _, 0} S par (grade t) order 2 C L α quote site T d layer := by
   letI := leaf.finiteRoom
-  exact measured_layer atlas win par N₀ count cap overlap grade bill atom error normal fee ratio
+  exact measured_layer (S := S) atlas win par N₀ count cap overlap grade bill atom error normal fee ratio
     old limit entry site sameAtlas sameWindow exponent small t nn
     leaf.owner leaf.center leaf.u leaf.inside leaf.mask leaf.partition leaf.many
     T before order target credit C L α funded (keep leaf.owner leaf.center) priced leaf.roomData
@@ -2207,7 +2166,7 @@ theorem stage0_primary_layer_of_room_leaf
     hMean centers scale hs blocks g F₀ sm μ L α ρ mp unit floor p phase tune
       Q source order le std exp hleMean start (fun _ _ _ ↦ True) (fun t h1 h2 h3 h4 Q_cur hQ ↦ by
         obtain ⟨leaf⟩ := leaves t h1 h2 h3 h4 Q_cur hQ
-        obtain ⟨layer, _, hNorm, hGrid⟩ := measured_band_step_of_room_leaf atlas win par N count cap overlap
+        obtain ⟨layer, _, hNorm, hGrid⟩ := measured_band_step_of_room_leaf (S := S) atlas win par N count cap overlap
           (fun i ↦ grade i.succ) bill atom error normal
           (fun _ ↦ ((cost.mean 0).coefficient : ℝ) / 2) ratio old limLayer hEntry
           site rfl rfl rfl hleLayer t (atomNN t) Q_cur (grade t.castSucc) order
@@ -2326,7 +2285,7 @@ theorem stage2_fine_primary_and_mean_of_room_leaf
       ∃ T : Fin (depth' + 1) → Tensor, ∃ family : Fin depth' → PhysicalBand n M,
         T 0 = renormalize (mixedFourthZeroTensor live U A₀.output A₁.output) A_tight ∧
         (∀ i : Fin depth', T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
-        let P := totalRight family (fun i ↦ A_tight * s i)
+        let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
         P.weight.mean = 0 ∧ HasOnlyRightLabels P ∧ HasRightComponent P ∧
         ∀ (R : Weight), R.weight.mean = 0 → HasRightComponent R →
           Nonempty (CommonGridFourthNormalMeans cost site phase wave stage m_exit
@@ -2365,7 +2324,7 @@ theorem stage2_fine_primary_and_mean_of_room_leaf
       A₁ fine₁ rooms₁ overlap₁ origin₁ mesh₁ idx₁ unique₁ sourceBody₁ harm₁
       hA0left (fun _ _ _ ↦ True) (fun t h1 h2 h3 h4 Q_cur hQ ↦ by
         obtain ⟨leaf⟩ := leaves t h1 h2 h3 h4 Q_cur hQ
-        obtain ⟨layer, _, hNorm, hGrid⟩ := measured_band_step_of_room_leaf atlas win par N_high count cap overlap
+        obtain ⟨layer, _, hNorm, hGrid⟩ := measured_band_step_of_room_leaf (S := S) atlas win par N_high count cap overlap
           (fun i ↦ grade i.succ) bill atom error normal
           (fun _ ↦ ((cost.mean 0).coefficient : ℝ) / 2) ratio old limLayer hEntry
           site rfl rfl rfl hleLayer t (atomNN t) Q_cur (grade t.castSucc) order
@@ -2593,7 +2552,6 @@ theorem stage0_primary_draw_cover_and_velocity
       obtain ⟨hit, nearby, _, _, wt, f, g, hwt, hre, him, _, _, hO, hbn, _⟩ := hplaced j
       obtain ⟨hξ, wt', f', g', hwt', hre', him', hsp'⟩ := hξ_spec j
       have hsrcj : cover.source j = owner (room j) := congrFun hsrc j
-      have hix1 : (ix j).1 = (PhysicalBand.read family j).1 := rfl
       refine ⟨hit, ?_, ?_, hbn, hξ, wt', f', g', hwt'.2, hre', him', hsp'⟩
       · intro x hx
         have hn := nearby x hx
@@ -2606,8 +2564,8 @@ theorem stage0_primary_draw_cover_and_velocity
 
 /-- **Stage-2 right-register `P` draw → `MixedPrimaryCover live_both P` + tight slot-1
 `observedVelocityWindow` on `Sum.inr` (preserving all left-register `Sum.inl` phases untouched)**:
-combines `stage0_primary_draw_cover_and_velocity`, `totalRight_cover`,
-`totalRight_observedVelocityWindow_scale_promote`, and `mixedFourthZeroForm_mergeLeftRight`. -/
+combines `stage0_primary_draw_cover_and_velocity`, `scaleRightWeight_cover`,
+`scaleRightWeight_observedVelocityWindow_scale_promote`, and `mixedFourthZeroForm_mergeLeftRight`. -/
 theorem stage2_right_primary_draw_cover_and_velocity
     (par : PhysicalFeedbackParameters n stage) (dv : Test → ℕ) (power : Test → Pos)
     (pos : 0 < levels) (maxSheet maxSlot overlap : ℕ)
@@ -2640,7 +2598,7 @@ theorem stage2_right_primary_draw_cover_and_velocity
       (∀ i, sheets i ≤ maxSheet) → (∀ i, slots i ≤ maxSlot) →
       ∀ (family : Fin levels → PhysicalBand n M),
       let label := fun t ↦ HistoryLayerLabels K compact sheets slots (step t)
-      let P := totalRight family (fun t ↦ A_tight * s t)
+      let P := scaleRightWeight (Real.sqrt A_tight) (PhysicalBand.total family s)
       (∀ t, ∃ (locate : Fin (family t).count ↪ label t)
           (body : Fin (family t).count → Set M), ∀ pt,
         let y := locate pt
@@ -2690,25 +2648,31 @@ theorem stage2_right_primary_draw_cover_and_velocity
   obtain ⟨φ_R, tune_R, _, _, cover₀, _, hrate, hloss, hvel₀⟩ :=
     h0 site small collar index owner center inside many K compact sheets slots hs ha family retained
       mass intensity shape frequency large thick strong
-  have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
-  have hApos : 0 < A_tight := mul_pos (Real.rpow_pos_of_pos hδpos _) (Real.rpow_pos_of_pos site.positive _)
   have sn : ∀ t : Fin levels, 0 ≤ s t := fun t ↦ pow_nonneg (Real.rpow_nonneg site.positive.le _) _
   let live_both := site.withMaterialPhases (mergeLeftRightPhases φ_L φ_R) (mergeLeftRightWaves tune_L tune_R)
   let cover₀_site : MixedPrimaryCover site (PhysicalBand.total family s) :=
     { source := cover₀.source, body := cover₀.body, primary := cover₀.primary,
       closed := cover₀.closed, realBody := cover₀.realBody, imagBody := cover₀.imagBody,
       label := cover₀.label, countRate := cover₀.countRate, loss := cover₀.loss, count := cover₀.count }
-  let coverP_site := totalRight_cover family s hApos.le sn cover₀_site
+  let coverP_site := scaleRightWeight_cover (Real.sqrt A_tight) cover₀_site
   let coverP : MixedPrimaryCover live_both P := historyInstalledCover _ _ coverP_site
-  refine ⟨φ_R, tune_R, totalRight_mean_zero _ _, totalRight_hasOnlyRightLabels _ _,
-    totalRight_hasRightComponent _ _, coverP, fun _ ↦ rfl, hrate, hloss, ?_, ?_⟩
+  have hUim : ∀ j, ContMDiff IM IY ∞ ((PhysicalBand.total family s).weight.imagField j) := by
+    intro j
+    have hraw : (PhysicalBand.total family s).weight.imagField j =
+        ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagPosition j :=
+      congrArg (fun Q ↦ Q.imagPosition j) (PhysicalBand.positions family s sn)
+    rw [hraw]
+    exact ((PhysicalBand.raw family).reweight (PhysicalBand.mass family s)).imagSmooth j
+  refine ⟨φ_R, tune_R, scaleRightWeight_mean_zero _ rfl, scaleRightWeight_hasOnlyRightLabels _ _,
+    scaleRightWeight_hasRightComponent _ _, coverP, fun _ ↦ rfl, hrate, hloss, ?_, ?_⟩
   · intro b z hz
-    have hocc := totalRight_occupiedLetters_le_active family s hApos.le sn cover₀_site b z hz
+    have hocc := scaleRightWeight_occupiedLetters_le_active (Real.sqrt A_tight) cover₀_site b z hz
     rw [show cover₀_site.countRate = count.coefficient from hrate,
         show (cover₀_site.loss : ℝ) = (count.loss : ℝ) * τ from hloss] at hocc
     exact hocc
   · intro i b z hz
-    exact totalRight_observedVelocityWindow_scale_promote site φ_L φ_R tune_L tune_R family s sn
+    exact scaleRightWeight_observedVelocityWindow_scale_promote site φ_L φ_R tune_L tune_R
+      (PhysicalBand.total family s) rfl rfl hUim
       L_A τ b (quarticFeedbackSourceOrder m depth i) v price z (hvel₀ i b z hz)
 
 end PrimaryAndRightDrawPackages
@@ -2733,18 +2697,18 @@ end PrimaryAndRightDrawPackages
 #print axioms hasOnlyLeftLabels_of_primaryCover
 #print axioms mergeLeftRightPhases
 #print axioms mergeLeftRightWaves
-#print axioms totalRight
-#print axioms totalRight_mean_zero
-#print axioms totalRight_hasOnlyRightLabels
-#print axioms totalRight_hasRightComponent
-#print axioms totalRight_fields_scale
-#print axioms totalRight_diagonal
-#print axioms totalRight_cover
-#print axioms totalRight_occupiedLetters_le_active
+#print axioms scaleRightWeight
+#print axioms scaleRightWeight_mean_zero
+#print axioms scaleRightWeight_hasOnlyRightLabels
+#print axioms scaleRightWeight_hasRightComponent
+#print axioms scaleRightWeight_cover
+#print axioms scaleRightWeight_occupiedLetters_le_active
+#print axioms scaleRightWeight_observedGram
+#print axioms scaleRightWeight_total_diagonal
 #print axioms carrierTable_mergeLeftRight_left
 #print axioms observedVelocityWindow_mergeLeftRight_left
 #print axioms mixedFourthZeroForm_mergeLeftRight
-#print axioms totalRight_observedVelocityWindow_scale_promote
+#print axioms scaleRightWeight_observedVelocityWindow_scale_promote
 #print axioms mixedFourthZeroForm_right_append
 #print axioms mixedFourthZeroTensor_right_append
 #print axioms realize_bands_from
