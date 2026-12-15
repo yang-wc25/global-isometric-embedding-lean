@@ -83,9 +83,13 @@ theorem registered_chirp_derivative (R : ℝ) (hR : 0 ≤ R) (N : ℕ) :
     rw [norm_smul,Real.norm_of_nonneg (by norm_num : 0 ≤ (2:ℝ)⁻¹)]
     linarith [norm_add_le (B h) (B.flip h)]
   have radius : ‖b‖ ≤ R := by
-    dsimp only [b]
+    apply ContinuousLinearMap.opNorm_le_bound _ hR
+    intro x₀
+    change ‖(t⁻¹)^2 • B x₀‖ ≤ R*‖x₀‖
     rw [norm_smul,Real.norm_of_nonneg (sq_nonneg _)]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (by positivity) lim)).trans hB
+    exact (mul_le_of_le_one_left (norm_nonneg (B x₀))
+      (pow_le_one₀ (inv_nonneg.mpr tp.le) lim)).trans
+        ((B.le_opNorm x₀).trans (mul_le_mul_of_nonneg_right hB (norm_nonneg _)))
   have data' : ‖(m,e,b,(0:X))‖ ≤ A := by
     simp only [Prod.norm_def,max_le_iff,norm_zero]
     exact ⟨hm.trans bound,energy,radius.trans bound,hR.trans bound⟩
@@ -101,7 +105,7 @@ theorem registered_chirp_derivative (R : ℝ) (hR : 0 ≤ R) (N : ℕ) :
   have one : ‖physicalSchwartzChirp m ξ B (x-z)‖ = 1 := by
     simp [physicalSchwartzChirp,Complex.norm_exp,Complex.mul_re]
   have law : (fun y ↦ physicalSchwartzChirp m ξ B (y-z)) =
-      physicalSchwartzChirp m ξ B (x-z) • (fun y ↦ (f ∘ L) (y-x)) :=
+      (fun y ↦ physicalSchwartzChirp m ξ B (x-z) • (f ∘ L) (y-x)) :=
     rescale_affine_chirp m ξ B z x t tp
   have smooth : ContDiff ℝ ∞ (fun y ↦ (f ∘ L) (y-x)) :=
     (fReg.comp L.contDiff).comp (contDiff_id.sub contDiff_const)
