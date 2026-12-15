@@ -119,7 +119,9 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
           (U.carriers (L.phase (cover.source a)) (L.wavelength (cover.source a)))
           (U.carriers (L.phase (cover.source a)) (L.wavelength (cover.source a)))
           own own s 0 μ := by
-        simp only [rows,MixedIntegerWord.withFoldedSource,dbl,owner]
+        unfold own
+        rw [← owner]
+        simp only [rows,MixedIntegerWord.withFoldedSource,dbl]
         <;> rfl
       have sameCarrier:carrier=materialIntegerPhase s (L.phase (cover.source a)) (L.wavelength (cover.source a)):=by
         unfold carrier
@@ -128,7 +130,7 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
       rw [sameRow,sameCarrier,sameE]
       rw [sameE] at actual
       exact actual
-    simp only [data,if_pos rfl]
+    simp only [data,if_pos rfl,if_true]
     refine Eq.trans ?_ raw
     let ob:=site.chart b
     by_cases meet:z∈integerModeSolveOverlap e ob e.target
@@ -147,10 +149,10 @@ theorem placed_double_ready {Cut:Type*} [Fintype Cut] (tensor:S ≃ₗ[ℝ] Symm
       rw [quiet,mul_zero,mul_zero]
   · intro b z hz
     refine ⟨?_,?_⟩
-    · simp only [data,if_pos rfl]
+    · simp only [data,if_pos rfl,if_true]
       exact move b z hz
     · intro k hk u v
-      simp only [data,if_pos rfl]
+      simp only [data,if_pos rfl,if_true]
       exact placed_double_observer tensor site phase wave U named a «D» dbl μ Z out lambda₀ clock g cost
         cover owner body within₀ window supported read b z hz k (hk.trans (Nat.le_add_right _ _)) u v
   · intro l ne
