@@ -1228,10 +1228,13 @@ theorem prescribedMetricTarget_of_twoTier_atomic_closure (n₀ : ℕ)
       ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [CompactSpace M]
         [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
         [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [ConnectedSpace M],
-      ∀ (g : Reference.Draft.Metric n M) (I : Finset M) (atlas : BufferedScalarAtlas I n M),
+      ∀ (g : Reference.Draft.Metric n M) (I : Finset M) (atlas : BufferedScalarAtlas I n M)
+        (guard : ℝ) (hg : 0 < guard) (κ : ℝ) (_hκ : 0 < κ),
         (∀ i z, |atlas.cutoff i z| ≤ 1) →
         ∃ (orders : ℕ → ℕ),
         ∀ (blocks : PhysicalTransferBlocks atlas),
+          (∀ r, (blocks.block r).grade = Checks.outputGrade (blockExponent r) ∧
+            (blocks.block r).ε = blockExponent r / 2048) →
           (∀ r, 4 * (16 : ℝ) ≤ ((blocks.block r).velocityPrice : ℝ) ∧
             4 * 16 + (2 : ℝ) ^ (blocks.block (r + 1)).grade * (10 * 16 ^ 2) ≤
               ((blocks.block r).comparisonPrice : ℝ)) →
@@ -1288,8 +1291,27 @@ theorem prescribedMetricTarget_of_twoTier_atomic_closure (n₀ : ℕ)
                   (smooth : ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, CriticalEmbedding.E (criticalDim n)) ∞ Fstar)
                   (s : Pos) (hs : (s : ℝ) ≤ 1)
                   (p : PhysicalIterationState (n := n) (M := M)),
+                  Topology.IsClosedEmbedding Fstar →
+                  (∀ x, Function.Injective (mfderiv 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, CriticalEmbedding.E (criticalDim n)) Fstar x)) →
+                  (∀ x v, κ * g.inner x v v ≤ Reference.inducedMetric (I := 𝓘(ℝ, CriticalEmbedding.E n)) Fstar x v v) →
+                  (∀ i, ∀ z ∈ atlas.observationSet c s i, ∀ j,
+                    1 ≤ j → j ≤ max (blocks.block 1).grade (max 1 (orders 1) + 1) →
+                    ‖iteratedFDeriv ℝ (j + 1)
+                      (nativePosition (Fstar ∘ ((atlas.chart i).symm : CriticalEmbedding.E n → M)) (c i) s) z‖ ≤ 1 / 2) →
                   0 < r →
+                  PhysicalIterationStandard atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) r p →
+                  ‖p.low atlas c s‖ < guard →
                   p.amplitude ≤ (limit : ℝ) →
+                  (∃ (analytic β_seq : ℕ → ℝ),
+                    (∀ k, 0 < analytic k) ∧ analytic r ≤ (limit : ℝ) ∧
+                    (∀ k, 0 ≤ β_seq k ∧ 2 * β_seq k ≤ blockExponent k / 4096) ∧
+                    β_seq r = samp.β ∧
+                    p.amplitude ≤ finiteExitCap atlas blocks analytic guard hg r ∧
+                    ∃ (h0 : ℝ) (hh0 : 0 < h0) (hh01 : h0 < 1),
+                      (finiteExitSystem atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β_seq
+                        (finiteExitCap atlas blocks analytic guard hg) guard).Reached
+                        (ExecutedPacketFamily atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β_seq)
+                        (PhysicalIterationState.first h0 hh0 hh01) r p) →
                   let site := reachedMixedPhysicalSite atlas blocks c s hs g Fstar smooth 1 zero_lt_one le_rfl r samp p windows
                   let d := 33 * p.amplitude ^ (e / 2 - e / 640)
                   let b := p.width * p.amplitude ^ (blocks.block r).ε
@@ -1442,11 +1464,11 @@ theorem prescribedMetricTarget_of_twoTier_atomic_closure (n₀ : ℕ)
                                   origin coarse (fun t : Cuts => t.val.2) freq K_slow C_err γ_err a)))) :
     CriticalEmbedding.PrescribedMetricTarget.{u} := by
   apply prescribedMetricTarget_of_measured_radial_packet_solve.{u} n₀
-  intro n hn M _ _ _ _ _ _ _ g I atlas hcut
-  obtain ⟨orders, hblocks⟩ := hleaf n hn M g I atlas hcut
+  intro n hn M _ _ _ _ _ _ _ g I atlas guard hg κ hκ hcut
+  obtain ⟨orders, hblocks⟩ := hleaf n hn M g I atlas guard hg κ hκ hcut
   refine ⟨orders, ?_⟩
-  intro blocks hbook16 hobs
-  obtain ⟨c, windows, hcarry, hstageChoice⟩ := hblocks blocks hbook16 hobs
+  intro blocks hblockShape hbook16 hobs
+  obtain ⟨c, windows, hcarry, hstageChoice⟩ := hblocks blocks hblockShape hbook16 hobs
   -- Extract per-stage pre-state `(samp r, limit r)` via Classical.choose
   choose rawRates kernels hstable C_prim C_cnt L_cnt C_mean0 C_P C_M freq K_slow C_err
     rawCost₀ γ_err hγ fraction fee hfee hstate using hstageChoice
@@ -1490,11 +1512,25 @@ theorem prescribedMetricTarget_of_twoTier_atomic_closure (n₀ : ℕ)
     fun r => (samp r).beta_pos.le,
     fun r => (samp r).fine_width,
     c, windows, ?_⟩
-  intro Fstar smooth s hs r p hrpos hamp hoffer
+  intro Fstar smooth s hs r p hEmb hImm hGram hposRows hrpos hstd hlow hamp hreachPack hoffer
+  obtain ⟨analytic, hanal, hcap, h0, hh0, hh01, hreached⟩ := hreachPack
+  have hreachR :
+      ∃ (analytic' β_seq : ℕ → ℝ),
+        (∀ k, 0 < analytic' k) ∧ analytic' r ≤ (limPos r : ℝ) ∧
+        (∀ k, 0 ≤ β_seq k ∧ 2 * β_seq k ≤ blockExponent k / 4096) ∧
+        β_seq r = (samp r).β ∧
+        p.amplitude ≤ finiteExitCap atlas blocks analytic' guard hg r ∧
+        ∃ (h0' : ℝ) (hh0' : 0 < h0') (hh01' : h0' < 1),
+          (finiteExitSystem atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β_seq
+            (finiteExitCap atlas blocks analytic' guard hg) guard).Reached
+            (ExecutedPacketFamily atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β_seq)
+            (PhysicalIterationState.first h0' hh0' hh01') r p :=
+    ⟨analytic, fun k => (samp k).β, fun k => (hanal k).1, (hanal r).2,
+      fun k => ⟨(samp k).beta_pos.le, (samp k).fine_width⟩, rfl, hcap, h0, hh0, hh01, hreached⟩
   obtain ⟨phase, wave, origin, box, enough, U, coverU, hzeroU, hleftLabelsU, hleftU, hpriceU, hvelU₀,
     CU, CP, LU, LP, C, L', hCU, hLU, hCsum, hLU', hLP', hmany, hloss, hroomU, ⟨mean₀_stage0⟩,
     hcarrier0, hsolves0, hstage1Oracles, hauxAll⟩ :=
-    hstate r Fstar smooth s hs p hrpos hamp hoffer
+    hstate r Fstar smooth s hs p hEmb hImm hGram hposRows hrpos hstd hlow hamp hreachR hoffer
   exact physicalQuarticPacketSolve_of_twoTier_atomic_inputs (q := q_of_n n) j dual basis
     atlas blocks c s hs g Fstar smooth 1 zero_lt_one le_rfl r (m₀ r) (le_max_left _ _) p
     windows hcarry (hbook16 r) (rawRates r) (kernels r) (hstable r)

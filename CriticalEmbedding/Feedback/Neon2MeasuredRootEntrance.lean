@@ -252,13 +252,15 @@ theorem quarticBlockPrices_book16 {n : ℕ} {idx : Type v} {M : Type u}
     exact le_rfl
 
 /-- **Unconditional `MeasuredRadialExecution` installer** for every `n ≥ 8` and every
-compact `T2` smooth `n`-manifold `(M, g)` in any universe `u` (zero `TerminalSampledShape`). -/
+compact `T2` smooth `n`-manifold `(M, g)` in any universe `u` (zero `TerminalSampledShape`),
+retaining the closed-embedding, immersion, uniform Gram lower bound, and positive-order
+reference-row bounds of `Fstar`. -/
 theorem exists_unconditional_measured_radial_execution {n : ℕ} (hn : 8 ≤ n)
     {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     (g : Draft.Metric n M) :
     ∃ (I : Finset M) (atlas : BufferedScalarAtlas I n M) (guard : ℝ) (hg : 0 < guard)
-      (initial : ℝ), 0 < initial ∧ (∀ i z, |atlas.cutoff i z| ≤ 1) ∧
+      (initial : ℝ) (κ : ℝ), 0 < initial ∧ 0 < κ ∧ (∀ i z, |atlas.cutoff i z| ≤ 1) ∧
       ∀ (orders : ℕ → ℕ), ∃ firstCap : ℝ, 0 < firstCap ∧
       ∀ (K fee : ℕ → Fin 4 → ℝ≥0), 0 < (fee 0 1 : ℝ) →
       ∃ blocks : PhysicalTransferBlocks atlas,
@@ -273,15 +275,22 @@ theorem exists_unconditional_measured_radial_execution {n : ℕ} (hn : 8 ≤ n)
           (hβ0 : ∀ r, 0 ≤ β r) → (hβfine : ∀ r, 2 * β r ≤ blockExponent r / 4096) →
           ∃ (Fstar : M → E (criticalDim n)) (smooth : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fstar)
             (s : Pos),
+            IsClosedEmbedding Fstar ∧
+            (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) Fstar x)) ∧
+            (∀ x v, κ * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ, E n)) Fstar x v v) ∧
+            (∀ (c : I → E n) i, ∀ z ∈ atlas.observationSet c s i, ∀ j,
+              1 ≤ j → j ≤ max (blocks.block 1).grade (max 1 (orders 1) + 1) →
+              ‖iteratedFDeriv ℝ (j + 1)
+                (nativePosition (Fstar ∘ ((atlas.chart i).symm : E n → M)) (c i) s) z‖ ≤ 1 / 2) ∧
             MeasuredRadialExecution atlas guard hg orders K fee blocks request common β
               req pos hβ0 hβfine
               g Fstar smooth s 1 zero_lt_one le_rfl := by
   obtain ⟨I, atlas, hcut⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
-  obtain ⟨R, cb, db, _, hcb, hdb, _, selectF⟩ := unconditional_finiteEmbeddingEntrance.{u, u} hn g
+  obtain ⟨R, cb, db, κ, hcb, hdb, hκ, selectF⟩ := unconditional_finiteEmbeddingEntrance.{u, u} hn g
   obtain ⟨_, _, selectReserve⟩ := exists_measured_grid_execution g atlas hcut
   obtain ⟨reserve, hres, _, _, selectBlocks⟩ := selectReserve R hcb hdb
   obtain ⟨initial, hinit, selectFirstCap⟩ := measured_radial_packet_failure atlas reserve hres
-  refine ⟨I, atlas, reserve, hres, initial, hinit, hcut, ?_⟩
+  refine ⟨I, atlas, reserve, hres, initial, κ, hinit, hκ, hcut, ?_⟩
   intro orders
   obtain ⟨firstCap, hfirstCap, toRadial⟩ := selectFirstCap orders
   refine ⟨firstCap, hfirstCap, ?_⟩
@@ -306,7 +315,7 @@ theorem exists_unconditional_measured_radial_execution {n : ℕ} (hn : 8 ≤ n)
   have hh₀_le_h : h₀ ≤ h := (min_le_left _ _).trans (min_le_left _ _)
   have hh₀_le_half : h₀ ≤ 1 / 2 := (min_le_left _ _).trans (min_le_right _ _)
   have hh₀_le_fdp : h₀ ≤ (fdp : ℝ) * h := min_le_right _ _
-  obtain ⟨Fstar, smooth, _, _, _, zeroOrder, hmargins⟩ :=
+  obtain ⟨Fstar, smooth, hEmb, hImm, hGram, zeroOrder, hmargins⟩ :=
     selectF atlas 1 h₀ zero_lt_one hh₀
   obtain ⟨δ, hδ, hδ1, _, hEntry⟩ := exists_radius_physicalBlockEntrance atlas blocks.block
     g Fstar smooth 1 h₀ zero_lt_one hh₀ hh₀1 (fun _ ↦ h₀) 1 le_rfl J hJ0 zeroOrder 1 zero_lt_one
@@ -333,26 +342,26 @@ theorem exists_unconditional_measured_radial_execution {n : ℕ} (hn : 8 ≤ n)
     have hr := (hEntry s le_rfl c hs1).referencePosition i z hz (j + 1) (by omega) (by omega)
     rw [div_one] at hr
     exact hr.trans hh₀_le_half
-  refine ⟨Fstar, smooth, s, ?_⟩
+  refine ⟨Fstar, smooth, s, hEmb, hImm, hGram, hposRows, ?_⟩
   exact toRadial K fee blocks hprices request common β req pos hcom0 hcom1 hβ0 hβfine
     g Fstar smooth s 1 zero_lt_one le_rfl hgrid G hGord hposRows
 
-/-- **Direct Root Reduction to `CriticalEmbedding.PrescribedMetricTarget.{u}`**:
-Any pre-state selection of `(orders, common, β, centers, windows)` that constructs
-`PhysicalQuarticPacketSolve` at a single first positive failure state `(r, p)`
-(with `0 < r`, `p.amplitude ≤ common r`, standard `16`-book, and the `MeasuredRadialFailure`
-divided-Hessian `offer (1/2) 1` on `site`) IMMEDIATELY proves
-**`CriticalEmbedding.PrescribedMetricTarget.{u}`** (exact universe-polymorphic target!). -/
+/-- **Direct Root Reduction to `CriticalEmbedding.PrescribedMetricTarget.{u}`** (retaining the
+FULL reached-state, standard-class, low-jet guard, uniform-cap, short-immersion, and divided-Hessian
+invariants from `MeasuredRadialExecution` and `unconditional_finiteEmbeddingEntrance`!). -/
 theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
     (hsolve :
       ∀ n : ℕ, max 8 n₀ ≤ n →
       ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [CompactSpace M]
         [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
         [BoundarylessManifold 𝓘(ℝ, E n) M] [ConnectedSpace M],
-      ∀ (g : Draft.Metric n M) (I : Finset M) (atlas : BufferedScalarAtlas I n M),
+      ∀ (g : Draft.Metric n M) (I : Finset M) (atlas : BufferedScalarAtlas I n M)
+        (guard : ℝ) (hg : 0 < guard) (κ : ℝ) (hκ : 0 < κ),
         (∀ i z, |atlas.cutoff i z| ≤ 1) →
         ∃ (orders : ℕ → ℕ),
         ∀ (blocks : PhysicalTransferBlocks atlas),
+          (∀ r, (blocks.block r).grade = Checks.outputGrade (blockExponent r) ∧
+            (blocks.block r).ε = blockExponent r / 2048) →
           (∀ r, 4 * (16 : ℝ) ≤ ((blocks.block r).velocityPrice : ℝ) ∧
             4 * 16 + (2 : ℝ) ^ (blocks.block (r + 1)).grade * (10 * 16 ^ 2) ≤
               ((blocks.block r).comparisonPrice : ℝ)) →
@@ -365,8 +374,24 @@ theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
               (smooth : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fstar)
               (s : Pos) (hs : (s : ℝ) ≤ 1) (r : ℕ)
               (p : PhysicalIterationState (n := n) (M := M)),
+              IsClosedEmbedding Fstar →
+              (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) Fstar x)) →
+              (∀ x v, κ * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ, E n)) Fstar x v v) →
+              (∀ i, ∀ z ∈ atlas.observationSet c s i, ∀ j,
+                1 ≤ j → j ≤ max (blocks.block 1).grade (max 1 (orders 1) + 1) →
+                ‖iteratedFDeriv ℝ (j + 1)
+                  (nativePosition (Fstar ∘ ((atlas.chart i).symm : E n → M)) (c i) s) z‖ ≤ 1 / 2) →
               0 < r →
+              PhysicalIterationStandard atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) r p →
+              ‖p.low atlas c s‖ < guard →
               p.amplitude ≤ common r →
+              (∃ (analytic : ℕ → ℝ), (∀ k, 0 < analytic k ∧ analytic k ≤ common k) ∧
+                p.amplitude ≤ finiteExitCap atlas blocks analytic guard hg r ∧
+                ∃ (h0 : ℝ) (hh0 : 0 < h0) (hh01 : h0 < 1),
+                  (finiteExitSystem atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β
+                    (finiteExitCap atlas blocks analytic guard hg) guard).Reached
+                    (ExecutedPacketFamily atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β)
+                    (PhysicalIterationState.first h0 hh0 hh01) r p) →
               let d := 33 * p.amplitude ^ (blockExponent r / 2 - blockExponent r / 640)
               let b := p.width * p.amplitude ^ (blocks.block r).ε
               let site := physicalMixedSite atlas windows.geometry c s hs (blocks.block r) g Fstar smooth
@@ -393,18 +418,21 @@ theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
   refine ⟨max 8 n₀, ?_⟩
   intro n hn M _ _ _ _ _ _ _ g
   have h8 : 8 ≤ n := (le_max_left 8 n₀).trans hn
-  obtain ⟨I, atlas, guard, hg, initial, hinit, hcut, step1⟩ :=
+  obtain ⟨I, atlas, guard, hg, initial, κ, hinit, hκ, hcut, step1⟩ :=
     exists_unconditional_measured_radial_execution.{u} h8 g
-  obtain ⟨orders, hblocks⟩ := hsolve n hn M g I atlas hcut
+  obtain ⟨orders, hblocks⟩ := hsolve n hn M g I atlas guard hg κ hκ hcut
   obtain ⟨firstCap, hfirstCap, step2⟩ := step1 orders
   let K4 : ℕ → Fin 4 → ℝ≥0 := fun _ _ ↦ 4
   have hfee01 : 0 < (K4 0 1 : ℝ) := by norm_num [K4]
   obtain ⟨blocks, hprices, hobs, step3⟩ := step2 K4 K4 hfee01
+  have hblockShape : ∀ r, (blocks.block r).grade = Checks.outputGrade (blockExponent r) ∧
+      (blocks.block r).ε = blockExponent r / 2048 :=
+    fun r ↦ ⟨(hprices r).1, (hprices r).2.1⟩
   have hbook16 : ∀ r, 4 * (16 : ℝ) ≤ ((blocks.block r).velocityPrice : ℝ) ∧
       4 * 16 + (2 : ℝ) ^ (blocks.block (r + 1)).grade * (10 * 16 ^ 2) ≤
         ((blocks.block r).comparisonPrice : ℝ) :=
     fun r ↦ quarticBlockPrices_book16 hprices r
-  obtain ⟨common, β, hpos, hβ0, hβfine, c, windows, hpacket⟩ := hblocks blocks hbook16 hobs
+  obtain ⟨common, β, hpos, hβ0, hβfine, c, windows, hpacket⟩ := hblocks blocks hblockShape hbook16 hobs
   let common' : ℕ → ℝ := fun r ↦ min (common r) (min initial firstCap)
   have hpos' : ∀ r, 0 < common' r := fun r ↦ lt_min (hpos r) (lt_min hinit hfirstCap)
   let request : ℕ → ℝ := fun r ↦ min (common' r) (measuredExitCap atlas blocks r)
@@ -412,7 +440,8 @@ theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
   have hreq0 : request 0 ≤ measuredExitCap atlas blocks 0 := min_le_right _ _
   have hcom0 : common' 0 ≤ initial := (min_le_right _ _).trans (min_le_left _ _)
   have hcom1 : common' 1 ≤ firstCap := (min_le_right _ _).trans (min_le_right _ _)
-  obtain ⟨Fstar, smooth, s, hrad⟩ := step3 request common' β hreq hpos' hreq0 hcom0 hcom1 hβ0 hβfine
+  obtain ⟨Fstar, smooth, s, hEmb, hImm, hGram, hposRows, hrad⟩ :=
+    step3 request common' β hreq hpos' hreq0 hcom0 hcom1 hβ0 hβfine
   by_contra hno
   unfold MeasuredRadialExecution at hrad
   let paid := nativeFirstGridBudget atlas blocks request common' guard hg
@@ -426,9 +455,23 @@ theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
     spec.2.2.1.trans ((finiteExitCap_le_uniform atlas blocks paid guard hg 0).trans (min_le_left _ _))
   have hh1 : h ≤ paid 1 :=
     spec.2.2.2.1.trans ((finiteExitCap_le_uniform atlas blocks paid guard hg 1).trans (min_le_left _ _))
-  obtain ⟨adjusted, _, _, _, _, _, hfail⟩ := hradTail paid hpaidBounds hh0 hh1
-  obtain ⟨r, p, hrpos, _, _, _, _, hampCom', _, hnotSolve, _, hoffer, _⟩ := hfail hno
+  obtain ⟨adjusted, hadjBounds, _, _, _, _, hfail⟩ := hradTail paid hpaidBounds hh0 hh1
+  obtain ⟨r, p, hrpos, helig, hreached, _, _, hampCom', _, hnotSolve, _, hoffer, _⟩ := hfail hno
   have hampCom : p.amplitude ≤ common r := hampCom'.trans (min_le_left _ _)
+  have hstd : PhysicalIterationStandard atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) r p := helig.2.1
+  have hlow : ‖p.low atlas c s‖ < guard := helig.2.2.2.2
+  let clipped : ℕ → ℝ := fun k ↦ min (min (adjusted k) (common' k)) h
+  have hclipPos : ∀ k, 0 < clipped k ∧ clipped k ≤ common k := fun k ↦
+    ⟨lt_min (lt_min (hadjBounds k).1 (hpos' k)) spec.1,
+      ((min_le_left _ _).trans (min_le_right _ _)).trans (min_le_left _ _)⟩
+  have hreachPack : ∃ (analytic : ℕ → ℝ), (∀ k, 0 < analytic k ∧ analytic k ≤ common k) ∧
+      p.amplitude ≤ finiteExitCap atlas blocks analytic guard hg r ∧
+      ∃ (h0 : ℝ) (hh0 : 0 < h0) (hh01 : h0 < 1),
+        (finiteExitSystem atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β
+          (finiteExitCap atlas blocks analytic guard hg) guard).Reached
+          (ExecutedPacketFamily atlas c s hs blocks.block g Fstar ((s : ℝ) * 1) β)
+          (PhysicalIterationState.first h0 hh0 hh01) r p :=
+    ⟨clipped, hclipPos, helig.2.2.2.1, h, spec.1, spec.2.1, hreached⟩
   have hofferHalf :
       let d := 33 * p.amplitude ^ (blockExponent r / 2 - blockExponent r / 640)
       let b := p.width * p.amplitude ^ (blocks.block r).ε
@@ -451,7 +494,8 @@ theorem prescribedMetricTarget_of_measured_radial_packet_solve (n₀ : ℕ)
               ForcingJet (j + 1) ell (site.chart i).target body
                 (Hessian - fun _ ↦ Hessian center) ((1 / 2 + 2 + 1) * radius) := by
     simpa only [inv_one] using hoffer
-  exact hnotSolve (hpacket Fstar smooth s hs r p hrpos hampCom hofferHalf)
+  exact hnotSolve (hpacket Fstar smooth s hs r p hEmb hImm hGram (hposRows c) hrpos
+    hstd hlow hampCom hreachPack hofferHalf)
 
 #print axioms unconditional_finiteEmbeddingEntrance
 #print axioms quarticBlockPrices_book16
