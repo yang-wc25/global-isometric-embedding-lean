@@ -168,7 +168,7 @@ theorem fresh_center_plate (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmetric
     (fun a b => (hH a b).comp sm maps) (hξ.comp sm maps)
     (fun _ hz => symm _ (maps hz)) (fun _ hz => positive _ (maps hz)) sw sr i l
     small support H₀ X M total (2*g) hn un mn tn (by positivity)
-  have len : rows.length = fs.length := List.length_map
+  have len : rows.length = fs.length := List.length_map _
   unfold C
   rw [← len]
   apply side
