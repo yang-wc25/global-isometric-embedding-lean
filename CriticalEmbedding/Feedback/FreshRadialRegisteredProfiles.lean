@@ -287,7 +287,6 @@ theorem registered_profiles {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
         intro x _
         change GaussianPrimary.envelope x • (R.placed.cutoff x • f x) = _
         rw [smul_comm,link]
-        rfl
       have smooth := (GaussianPrimary.envelope_smooth.smul sf).contDiffOn (s:=univ)
       exact ⟨smooth,smooth.of_le (by simp),localJet.budget.2⟩
     constructor
