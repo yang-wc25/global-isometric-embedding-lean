@@ -72,8 +72,10 @@ theorem registered_transport_pair (R : ℝ) (one : 1 ≤ R) :
       have h := restore k l (inv (g i)) (g i) 1 (by norm_num) (fun a b ↦ by
         have o := backward a b 2 0 realH e parameters fwd bwd (g i)
         rw [restored_real_complex_rectangle] at o
-        simpa only [mul_one] using o)
-      simpa only [mul_one] using h
+        simp only [mul_one]
+        exact o)
+      simp only [mul_one] at h
+      exact h
     have mid : (sr.sup p) X + (sr.sup p) Y ≤
         c₁ k l * fee * ∑ i : Fin 2, ((s₁ k l).sup p) (inv (g i)) :=
       registered_signed_schwartz_cap sr (pairedSlot n) cp hp (fun i ↦ inv (g i)) X Y nf le_rfl
