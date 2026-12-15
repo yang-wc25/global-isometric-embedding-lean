@@ -104,7 +104,7 @@ the original forcing minus the entire positive-width defect, including
 every lower Hermite grade. No sum of separately chosen fields occurs.
 The inputs below are one-step bounds on whole tensors and their signed
 differences, not solvability of the positive-width equation. -/
-theorem fresh_center_picard {w B λ₀ : ℝ} (wp : 0 < w) (bp : 0 ≤ B) (lp : 0 ≤ λ₀)
+theorem fresh_center_picard {w B contraction : ℝ} (wp : 0 < w) (bp : 0 ≤ B) (lp : 0 ≤ contraction)
     (m q : ℕ) (O : L → Set X₀) (seed : Y) (read gap : Y → L → X₀ → V) (renew : Y → Y)
     (reg : ∀ i, ∀ x ∈ O i, ContDiffAt ℝ ∞ (read seed i) x)
     (smooth : ∀ y i, ∀ x ∈ O i, ContDiffAt ℝ ∞ (gap y i) x)
@@ -115,15 +115,15 @@ theorem fresh_center_picard {w B λ₀ : ℝ} (wp : 0 < w) (bp : 0 ≤ B) (lp : 
     (lip : ∀ k ≤ m+q, ∀ y z, freshCenterJet O w (k+1) (read y) (2*B) →
       freshCenterJet O w (k+1) (read z) (2*B) →
       ∀ c ≥ (0 : ℝ), freshCenterJet O w (k+1) (read y - read z) c →
-        freshCenterJet O w k (gap y - gap z) (λ₀*c)) :
+        freshCenterJet O w k (gap y - gap z) (contraction*c)) :
     let y := renew^[q] seed
     freshCenterJet O w (m+1) (read y) (2*B) ∧
-      freshCenterJet O w m (read seed - read y - gap y) (B*λ₀^q) := by
+      freshCenterJet O w m (read seed - read y - gap y) (B*contraction^q) := by
   let f (j : ℕ) := renew^[j] seed
   have nextStep (j : ℕ) : f (j+1) = renew (f j) := Function.iterate_succ_apply' _ _ _
   have inv (j : ℕ) (jt : j ≤ q) :
       freshCenterJet O w (m+(q-j)+1) (read (f j)) (2*B) ∧
-      freshCenterJet O w (m+(q-j)) (read (f (j+1)) - read (f j)) (B*λ₀^j) := by
+      freshCenterJet O w (m+(q-j)) (read (f (j+1)) - read (f j)) (B*contraction^j) := by
     induction j with
     | zero =>
       simp only [Nat.sub_zero,pow_zero,mul_one]
@@ -133,7 +133,7 @@ theorem fresh_center_picard {w B λ₀ : ℝ} (wp : 0 < w) (bp : 0 ≤ B) (lp : 
       have base := face (m+q) le_rfl (f 0) start
       intro i x hx k hk
       have eq : (read (f 1) - read (f 0)) i =ᶠ[𝓝 x] -(gap (f 0) i) := by
-        rw [Pi.sub_apply,nextStep]
+        rw [Pi.sub_apply,show f 1 = renew (f 0) from nextStep 0]
         filter_upwards [step (f 0) i x hx] with u hu
         simp only [Pi.sub_apply,Pi.neg_apply] at hu ⊢
         rw [hu,show f 0 = seed from rfl]
@@ -153,7 +153,7 @@ theorem fresh_center_picard {w B λ₀ : ℝ} (wp : 0 < w) (bp : 0 ≤ B) (lp : 
       refine ⟨nxt,?_⟩
       have move := lip t (by omega) (f (j+1)) (f j) nxt
         (cur.cut (Nat.le_succ _) le_rfl) _ (mul_nonneg bp (pow_nonneg lp _)) last
-      rw [show B*λ₀^(j+1) = λ₀*(B*λ₀^j) by ring]
+      rw [show B*contraction^(j+1) = contraction*(B*contraction^j) by ring]
       intro i x hx k hk
       have eq : (read (f (j+1+1)) - read (f (j+1))) i =ᶠ[𝓝 x]
           -((gap (f (j+1)) - gap (f j)) i) := by
