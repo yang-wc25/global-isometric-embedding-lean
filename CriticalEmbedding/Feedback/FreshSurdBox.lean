@@ -54,6 +54,54 @@ theorem fresh_stage_surd_floor (q : ℚ) (K : ℕ) :
   linarith
 
 
+private theorem fresh_uniform_surd_tube
+    {B C : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup C] [NormedSpace ℝ C]
+    (I : Set B) (L₀ : Set C) (ci : IsCompact I) (cl : IsCompact L₀)
+    (cap : ℝ) (cp : 0 < cap) (q : ℚ) (N : ℕ) (R σ : ℝ) (rp : 0 < R) (sp : 0 < σ)
+    (f : C × B → ℝ) (center : ∀ w ∈ I, f (0,w) = quadraticSurd q)
+    (smooth : ∀ w ∈ I, ∀ u ∈ Icc (0:ℝ) cap, ∀ θ ∈ L₀, ContDiffAt ℝ ∞ f (u • θ,w)) :
+    ∃ h₀ > (0:ℝ), ∃ floor > (0:ℝ), ∀ a ∈ Ioc (0:ℝ) h₀,
+      ∀ u ∈ Icc (0:ℝ) (R*a^σ), u ≤ cap ∧
+      ∀ w ∈ I, ∀ θ ∈ L₀,
+        ContDiffAt ℝ ∞ f (u • θ,w) ∧
+        ∀ i ≤ N, ∀ j ≤ N,
+          floor ≤ |((i:ℝ)+1)*f (u • θ,w) - ((j:ℝ)+1)| := by
+  obtain ⟨ε,ep,κ,kp,avoid⟩ := fresh_stage_surd_floor q N
+  let U := Icc (0:ℝ) cap ×ˢ (I ×ˢ L₀)
+  let sh := fun p : ℝ × B × C => (p.1 • p.2.2,p.2.1)
+  have cu : IsCompact U := isCompact_Icc.prod (ci.prod cl)
+  have cont : ContinuousOn (f ∘ sh) U := by
+    rintro ⟨u,w,θ⟩ ⟨hu,hw,hθ⟩
+    have reg : ContinuousAt f (sh (u,w,θ)) := (smooth w hw u hu θ hθ).continuousAt
+    have sm : Continuous sh := by unfold sh; fun_prop
+    exact (reg.comp (show ContinuousAt sh (u,w,θ) from sm.continuousAt)).continuousWithinAt
+  have uc : UniformContinuousOn (f ∘ sh) U := cu.uniformContinuousOn_of_continuous cont
+  obtain ⟨η,hη,move⟩ := (Metric.uniformContinuousOn_iff (s:=U) (f:=f ∘ sh)).mp uc ε ep
+  let b := min cap (η / 2)
+  have bp : 0 < b := lt_min cp (half_pos hη)
+  let a₀ := (b/R)^(σ⁻¹)
+  have ap : 0 < a₀ := Real.rpow_pos_of_pos (div_pos bp rp) _
+  refine ⟨a₀,ap,κ,kp,?_⟩
+  intro a ha u hu
+  have cut : u ≤ b := by
+    apply hu.2.trans
+    rw [mul_comm]
+    apply (le_div_iff₀ rp).mp
+    refine (Real.rpow_le_rpow ha.1.le ha.2 sp.le).trans_eq ?_
+    unfold a₀
+    rw [←Real.rpow_mul (div_pos bp rp).le,inv_mul_cancel₀ sp.ne',Real.rpow_one]
+  have bound := cut.trans (min_le_left _ _)
+  refine ⟨bound,?_⟩
+  intro w hw θ hθ
+  have diff : dist (u,w,θ) ((0:ℝ),w,θ) < η := by
+    have du : u < η := (cut.trans (min_le_right _ _)).trans_lt (half_lt_self hη)
+    simpa [Prod.dist_eq,Real.dist_eq,abs_of_nonneg hu.1,max_eq_left hu.1] using du
+  have z : ((0:ℝ),w,θ) ∈ U := ⟨⟨le_rfl,cp.le⟩,hw,hθ⟩
+  have y : (u,w,θ) ∈ U := ⟨⟨hu.1,bound⟩,hw,hθ⟩
+  have close : dist (f (u • θ,w)) (f ((0:ℝ) • θ,w)) < ε := move _ y _ z diff
+  rw [zero_smul,center w hw,Real.dist_eq] at close
+  exact ⟨smooth w hw u ⟨hu.1,bound⟩ θ hθ,avoid _ close.le⟩
+
 variable {n h : ℕ} {Fibre : Type} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
   [FiniteDimensional ℝ Fibre]
 
@@ -122,46 +170,10 @@ theorem freshCellRate_stage
         ∀ i ≤ 3*s+n, ∀ j ≤ 3*s+n,
           floor ≤ |((i:ℝ)+1)*f (u • θ,w) - ((j:ℝ)+1)| := by
   intro f
-  obtain ⟨ε,ep,κ,kp,avoid⟩ := fresh_stage_surd_floor cell.surd (3*s+n)
-  let U := Icc (0:ℝ) cap ×ˢ (I ×ˢ L₀)
-  let sh := fun p : ℝ × JRaw × (NativeMarkSource r cell.d) => (p.1 • p.2.2,p.2.1)
-  have cu : IsCompact U := isCompact_Icc.prod (ci.prod cl)
-  have cont : ContinuousOn (f ∘ sh) U := by
-    rintro ⟨u,w,θ⟩ ⟨hu,hw,hθ⟩
-    have c := freshCellRate_smooth tensor metric basis src cell L₀ μ
-      (paid w hw) _ (gate w hw u hu θ hθ)
-    have reg : ContinuousAt f (sh (u,w,θ)) := c.continuousAt
-    have sm : Continuous sh := by unfold sh; fun_prop
-    exact (reg.comp sm.continuousAt).continuousWithinAt
-  have uc : UniformContinuousOn (f ∘ sh) U := cu.uniformContinuousOn_of_continuous cont
-  obtain ⟨η,hη,move⟩ := (Metric.uniformContinuousOn_iff (s:=U) (f:=f ∘ sh)).mp uc ε ep
-  let b := min cap (η / 2)
-  have bp : 0 < b := lt_min cp (half_pos hη)
-  let a₀ := (b/R)^(σ⁻¹)
-  have ap : 0 < a₀ := Real.rpow_pos_of_pos (div_pos bp rp) _
-  refine ⟨a₀,ap,κ,kp,?_⟩
-  intro a ha u hu
-  have cut : u ≤ b := by
-    apply hu.2.trans
-    rw [mul_comm]
-    apply (le_div_iff₀ rp).mp
-    refine (Real.rpow_le_rpow ha.1.le ha.2 sp.le).trans_eq ?_
-    unfold a₀
-    rw [←Real.rpow_mul (div_pos bp rp).le,inv_mul_cancel₀ sp.ne',Real.rpow_one]
-  have bound := cut.trans (min_le_left _ _)
-  refine ⟨bound,?_⟩
-  intro w hw θ hθ
-  have diff : dist (u,w,θ) ((0:ℝ),w,θ) < η := by
-    have du : u < η := (cut.trans (min_le_right _ _)).trans_lt (half_lt_self hη)
-    simpa [Prod.dist_eq,Real.dist_eq,abs_of_nonneg hu.1,max_eq_left hu.1] using du
-  have z : ((0:ℝ),w,θ) ∈ U := ⟨⟨le_rfl,cp.le⟩,hw,hθ⟩
-  have y : (u,w,θ) ∈ U := ⟨⟨hu.1,bound⟩,hw,hθ⟩
-  have close : dist (f (u • θ,w)) (f ((0:ℝ) • θ,w)) < ε := move _ y _ z diff
-  have same : f (0,w) = quadraticSurd cell.surd :=
-    freshCellRate_eq tensor metric basis src cell L₀ μ (paid w hw)
-  rw [zero_smul,same,Real.dist_eq] at close
-  exact ⟨freshCellRate_smooth tensor metric basis src cell L₀ μ
-    (paid w hw) _ (gate w hw u ⟨hu.1,bound⟩ θ hθ),avoid _ close.le⟩
+  exact fresh_uniform_surd_tube I L₀ ci cl cap cp cell.surd (3*s+n) R σ rp sp f
+    (fun w hw => freshCellRate_eq tensor metric basis src cell L₀ μ (paid w hw))
+    (fun w hw u hu θ hθ => freshCellRate_smooth tensor metric basis src cell L₀ μ
+      (paid w hw) (u • θ) (gate w hw u hu θ hθ))
 
 section Reading
 variable {b : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
