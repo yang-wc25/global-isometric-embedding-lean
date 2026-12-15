@@ -154,6 +154,40 @@ open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch09 Correction.Intege
 open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport
 variable {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 
+section
+private abbrev stressUnitDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] stressUnitDualSeminorm
+
+private abbrev stressUnitFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev stressUnitFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] stressUnitFormNorm stressUnitFormSeminorm
+
+private abbrev stressUnitFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] stressUnitFormSpace
+
+private abbrev stressUnitReadNorm (W V : Type*) [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] : Norm (ChartForm W →L[ℝ] StrongDual ℝ V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm W) (F := StrongDual ℝ V)
+
+attribute [local instance 2450] stressUnitReadNorm
+
+private theorem unit_stress_nonneg (j:S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) :
+    0 ≤ ‖integerFeedbackStressRead j‖ :=
+  ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead j)
+end
+
 /-- One factor of the carrier wavelength pays the full connection term,
 including the ordinary derivative of the slow covector. -/
 theorem preclosedStressPrice_le_unit (N:ℕ) (j:S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
@@ -188,7 +222,7 @@ theorem preclosedStressPrice_le_unit (N:ℕ) (j:S ≃ₗ[ℝ] SymmetricSquare (C
   apply Finset.sum_le_sum
   intro i _
   rw [add_mul,Finset.sum_mul]
-  exact add_le_add (first _ _ _ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _))
+  exact add_le_add (first _ _ _ (norm_nonneg _) (unit_stress_nonneg j) (norm_nonneg _))
     (Finset.sum_le_sum (fun l _ ↦ second _ _ _ (norm_nonneg _)
       (norm_nonneg (ContinuousLinearMap.apply ℝ ℝ ((EuclideanSpace.basisFun (Fin n) ℝ) l) :
         StrongDual ℝ (CriticalEmbedding.E n) →L[ℝ] ℝ)) (norm_nonneg _)))
