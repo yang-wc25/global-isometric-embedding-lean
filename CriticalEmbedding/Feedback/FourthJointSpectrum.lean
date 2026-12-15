@@ -229,7 +229,7 @@ theorem observed_joint_spectrum
     a b c L.positive L.small (Real.rpow_pos_of_pos L.positive L.exponent) ht
     ⟨fun l ↦ (ja l).1.budget.2.1,ma⟩ ⟨fun l ↦ (jb l).1.budget.2.1,mb⟩ ⟨fun l ↦ (jc l).1.budget.2.1,mc⟩
   have nn : 0 ≤ foldedOperator j L N :=
-    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice L.atlas N).2) (norm_nonneg _)
+    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice L.atlas N).2) (norm_nonneg (integerFeedbackStressRead j))
   calc
     _ = foldedOperator j L N * (∑ m ∈ labels, (Q m + Q (-m))) := by
       rw [Finset.mul_sum]
@@ -303,7 +303,7 @@ theorem observed_joint_at_gain
     unfold g signedGain
     positivity
   have nn : 0 ≤ foldedOperator j L N :=
-    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice L.atlas N).2) (norm_nonneg _)
+    mul_nonneg (mul_nonneg (by positivity) (carrierObservationCutoffPrice L.atlas N).2) (norm_nonneg (integerFeedbackStressRead j))
   have hz : ({z} : Set X) ⊆ O := Set.singleton_subset_iff.mpr hit
   refine ⟨O,fun m ↦ |g⁻¹| * p m,op,hit,aim,?_,?_⟩
   · intro m
