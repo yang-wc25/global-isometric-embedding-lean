@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.BandPacket
 import CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
 import CriticalEmbedding.Feedback.Neon2SingleLetterHarmonicBridge
 import CriticalEmbedding.Feedback.SlowSynthesis
@@ -2779,6 +2780,125 @@ theorem exists_driven_twoTier_entry_limit
     mkErr E₂' (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _))⟩
 
 #print axioms exists_driven_twoTier_entry_limit
+
+section InstalledOccupiedLabels
+open CriticalEmbedding.Phase1
+variable {«ι» M : Type*} {n : ℕ}
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+  [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
+
+local notation "X" => CriticalEmbedding.E n
+local notation "Weight" => MixedPhysicalWeight Reg n M
+local notation "Site" => MixedPhysicalSite Reg «ι» n M
+
+/-- Read the support of a selected word in the occupied table at its
+actual witness. No palette-size bound, open cover or prior .uses is involved. -/
+theorem retained_occupied_at_word
+    (L : Site) (U V Z : Weight) (i : Fin 3)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (b : «ι») {alphabet : Finset Reg} {K : Set X} {l : Reg →₀ ℤ}
+    (selected : l ∈ selectedReturnWordSet alphabet (i.val+2) K (L.forcing U V Z i b)) :
+    ∃ z ∈ K, l.support ⊆ occupiedFeedbackPalette U V Z i {(L.chart b).symm z} := by
+  classical
+  obtain ⟨_,_,_,z,hz,u,v,active⟩ := selectedReturnWordSet_spec selected
+  let B := {(L.chart b).symm z}
+  have spec := occupied_integer_feedback L U V Z i first second third B b z u v
+    (by simp [B])
+  let pal := occupiedFeedbackPalette U V Z i B
+  have word : l ∈ integerPrimaryWords pal (i.val+2) := by
+    by_contra absent
+    have opposite : -l ∉ integerPrimaryWords pal (i.val+2) := fun yes ↦
+      absent (by simpa using integerPrimaryWords_neg yes)
+    obtain ⟨p₁,q₁⟩ := spec _ absent
+    obtain ⟨p₂,q₂⟩ := spec _ opposite
+    have present := (foldedIntegerSource_ne_zero_iff _ _).1 active
+    simp [p₁,p₂,q₁,q₂] at present
+  exact ⟨z,hz,(integerPrimaryWords_support_mass word).1⟩
+
+private theorem retained_left_by_occupancy
+    {Cut : Type*} [Fintype Cut] {S : Type} {q : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : Site) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {U V Z : Weight} {i : Fin 3}
+    (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U V Z i Cut)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (uLeft : Neon2TwoScale.HasOnlyLeftLabels U)
+    (vLeft : 1 ≤ i.val → Neon2TwoScale.HasOnlyLeftLabels V)
+    (zLeft : 2 ≤ i.val → Neon2TwoScale.HasOnlyLeftLabels Z) :
+    Neon2TwoScale.HasOnlyLeftLabels A.output := by
+  intro a k
+  have sel : mixedGridLabel A.spectrum.labels a ∈
+      A.spectrum.labels (mixedGridCell A.spectrum.labels a) :=
+    (mixedGridIndex A.spectrum.labels a).2.property
+  unfold RegisteredGridSpectrum.labels at sel
+  obtain ⟨z,_,sub⟩ := retained_occupied_at_word (site.withMaterialPhases phase wave) U V Z i
+    first second third (A.spectrum.origin (mixedGridCell A.spectrum.labels a)) sel
+  by_contra nz
+  have used := sub (show Sum.inr k ∈ (mixedGridLabel A.spectrum.labels a).support from
+    Finsupp.mem_support_iff.mpr nz)
+  have exclude (W : Weight) (left : Neon2TwoScale.HasOnlyLeftLabels W) (B : Set M) :
+      Sum.inr k ∉ W.occupiedLetters B := by
+    intro hit
+    obtain ⟨t,_,letter⟩ := Finset.mem_biUnion.mp hit
+    exact (Finsupp.mem_support_iff.mp letter) (left t k)
+  unfold occupiedFeedbackPalette at used
+  rcases Finset.mem_union.mp used with ab | c
+  · rcases Finset.mem_union.mp ab with a₀ | b
+    · exact exclude U uLeft _ a₀
+    · split_ifs at b with h
+      · exact exclude V (vLeft h) _ b
+      · simp at b
+  · split_ifs at c with h
+    · exact exclude Z (zLeft h) _ c
+    · simp at c
+
+/-- At the short exit, the unchanged total and both of its actual split stages
+use only old keys. Their charges, meshes and partitions need not agree. -/
+theorem retained_total_left_stages
+    {Cut₀ Cut₁ : Type*} [Fintype Cut₀] [Fintype Cut₁]
+    {S : Type} {q levels : ℕ}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (site : Site) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (K₁p mid₁p : NativeGridSeedCosts)
+    (family : Fin levels → PhysicalBand n M) (scalesL : Fin levels → ℝ) :
+    let U := PhysicalBand.total family scalesL
+    ∀ (coverU : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+      (A₀ : RegisteredSplitStage (q:=q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 Cut₀)
+      (A₁ : RegisteredSplitStage (q:=q) j β basis site phase wave r m₀ rawRates mid₁p U A₀.output U 1 Cut₁),
+      (∀ a, U.label a = Finsupp.single (Sum.inl a.val) (1 : ℤ)) ∧
+      Neon2TwoScale.HasOnlyLeftLabels U ∧
+      Neon2TwoScale.HasOnlyLeftLabels A₀.output ∧
+      Neon2TwoScale.HasOnlyLeftLabels A₁.output := by
+  intro U coverU A₀ A₁
+  have orderY : A₀.output.hasLetterOrder 2 :=
+    A₀.spectrum.hasLetterOrder A₀.data.wavelength (finiteNormalMean Finset.univ A₀.mean.summands) A₀.modes
+  have tagsU : ∀ a, U.label a = Finsupp.single (.inl a.val) (1 : ℤ) := fun _ => rfl
+  have leftU : Neon2TwoScale.HasOnlyLeftLabels U := by
+    intro a k
+    rw [tagsU a]
+    exact Finsupp.single_eq_of_ne (by simp)
+  have leftY := retained_left_by_occupancy (q:=q) j β basis site phase wave r m₀ rawRates K₁p
+    A₀ coverU.hasLetterOrder (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
+    leftU (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
+  have leftZ := retained_left_by_occupancy (q:=q) j β basis site phase wave r m₀ rawRates mid₁p
+    A₁ coverU.hasLetterOrder (fun _ => orderY) (fun h => absurd h (by decide))
+    leftU (fun _ => leftY) (fun h => absurd h (by decide))
+  exact ⟨tagsU,leftU,leftY,leftZ⟩
+
+#print axioms retained_occupied_at_word
+#print axioms retained_total_left_stages
+
+end InstalledOccupiedLabels
 
 end CriticalEmbedding.Feedback.Neon2OccupiedNonzero
 end
