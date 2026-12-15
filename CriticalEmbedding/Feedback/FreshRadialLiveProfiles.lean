@@ -223,7 +223,8 @@ theorem outer_price (sub : c.domain ⊆ N.domain)
     have read₀ := signed_read N.stress σ G N.frame str (T.frequency q) (T.center q) d
       A.1 A.2 ab.1 ab.2
     let O := (fun u : X => T.center q + (d:ℝ) • u) ⁻¹' N.domain
-    have op : IsOpen O := N.openDomain.preimage (continuous_const.add (continuous_id.const_smul _))
+    have mapc : Continuous (fun u : X => T.center q + (d:ℝ) • u) := by fun_prop
+    have op : IsOpen O := N.openDomain.preimage mapc
     have cover : ({y} : Set X) ⊆ O := singleton_subset_iff.mpr (inside atx)
     let I₀ := C₀ * Real.exp (-rate*‖y‖^2)
     have buy (a b : X → X) (t : ℝ) (ht : |t| ≤ 1)
