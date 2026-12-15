@@ -132,7 +132,7 @@ theorem probe_window_motion [FiniteDimensional ℝ A]
       ∀ w' ∈ domain,
         dist ((1+a*(z+1/2)) • T.probeAngular k w' a t)
           ((1+a*(z+1/2)) • T.probeAngular k w a t) ≤ C*dist w' w := by
-  letI : ProperSpace ProbeRaw := FiniteDimensional.proper ℝ _
+  letI : ProperSpace ProbeRaw := FiniteDimensional.proper ℝ ProbeRaw
   let anchors := i.core ×ˢ orthogonalOutputActions Yout
   let nominal := fun z : A × (Yout →L[ℝ] Yout) =>
     (z,(outputOrbitShape (i.shape packet) z,outputOrbitJet (i.jet angular) z))
@@ -261,7 +261,7 @@ theorem probe_node_motion [FiniteDimensional ℝ A]
   intro chart c bound
   rw [dist_eq_norm,←map_sub,mul_assoc]
   exact (chart.le_of_opNorm_le bound _).trans
-    (mul_le_mul_of_nonneg_left (by rw [←dist_eq_norm]; exact move) ((norm_nonneg _).trans bound))
+    (mul_le_mul_of_nonneg_left (by rw [←dist_eq_norm]; exact move) ((norm_nonneg chart).trans bound))
 #print axioms probe_node_motion
 
 end ReferenceOutputRoom.SamplingTemplate
