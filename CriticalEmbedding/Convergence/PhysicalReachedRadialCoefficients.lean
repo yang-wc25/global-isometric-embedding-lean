@@ -59,7 +59,7 @@ theorem priced_radial_coefficients
   have bp:0<b:=by unfold b; positivity
   have price : ‖b‖≤(1+r)+(1+r)^n:=by
     rw [Real.norm_eq_abs,abs_of_pos bp]
-    have pw : 1≤α^n:=one_le_pow₀ band.1 _
+    have pw : 1≤α^n:=one_le_pow₀ band.1
     have rt : 1≤Real.sqrt (α^n):=by simpa using Real.sqrt_le_sqrt pw
     refine le_trans ?_ (le_add_of_nonneg_left (zero_le_one.trans one))
     refine le_trans ?_ (pow_le_pow_left₀ ap.le band.2 n)
