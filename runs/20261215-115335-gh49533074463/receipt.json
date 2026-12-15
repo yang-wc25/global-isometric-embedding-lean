@@ -1,0 +1,94 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49533074463",
+  "timestamp_utc": "2026-12-15T11:54:29Z",
+  "commit_sha": "d2585d0d2395e88d1776e89d8560fa146a22fb55",
+  "worker_session": "gh-actions-49533074463",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.NeonFourthKernelAnnihilation",
+    "CriticalEmbedding.Feedback.NeonStage3MeanDataBridge"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.kernelGramOperator_injective",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.kernelGramOperator_isInvertible",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.smoothKernelPot_mem_ker",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.smoothKernelCoeff_annihilates",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.smoothKernelCoeff_l2_bound",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.contDiffOn_kernelGramOperator",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.contDiffOn_kernelGramOperator_inverse",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.contDiffOn_smoothKernelCoeff",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.exists_smooth_annihilating_normalMeanReading",
+    "CriticalEmbedding.Feedback.NeonGlobalKernel.physicalMeanMenu_signed_kernel_separating",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.modeQuadratureCovector_slot",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.realVelocityCoefficients_inner_phase_free",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.sampledPrimaryLabel_properties",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.physicalGramCoefficients_appendMixed_right",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.physicalGramCoefficients_appendMixed_left",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.formalTrigMean_gram_scaleMixedConst",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.formalMean_stage3_append_scaleMixedConst",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.stage3_forcing_append_scaleMixedConst",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.appendMixed_scaleMixedConst_label_mem",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.exists_bounded_kernel_annihilating_weights",
+    "CriticalEmbedding.Feedback.NeonFourthCancel.exists_stage3_kernel_annihilating_scale",
+    "CriticalEmbedding.Feedback.NeonStage3Mean.stage3_materialGridMeanJets_trivial",
+    "CriticalEmbedding.Feedback.NeonStage3Mean.stage3_materialGridMeanData_of_placed_charts",
+    "CriticalEmbedding.Feedback.NeonStage3Mean.stage3_materialGridMeanData_exact_zero_error",
+    "CriticalEmbedding.Feedback.NeonStage3Mean.partitionWeightedChart",
+    "CriticalEmbedding.Feedback.NeonStage3Mean.exists_stage3_partition_exact_means"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/NeonFourthKernelAnnihilation.lean": {
+      "bytes": 55481,
+      "git_blob_sha": "a994fd49f5b7f06f3996881568f13d57938fe81c"
+    },
+    "CriticalEmbedding/Feedback/NeonStage3MeanDataBridge.lean": {
+      "bytes": 29620,
+      "git_blob_sha": "1e1573bf60ad23318ee64e17689d16042c13725b"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 54.51,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.NeonFourthKernelAnnihilation CriticalEmbedding.Feedback.NeonStage3MeanDataBridge",
+      "exit_code": 0,
+      "duration_sec": 42.65,
+      "output_bytes": 2448729
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.77,
+      "output_bytes": 64173
+    }
+  ]
+}
