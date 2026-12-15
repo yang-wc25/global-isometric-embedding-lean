@@ -559,6 +559,7 @@ theorem native_sampled_haar_template
       v stressFit angular small
   · exact movement
 
+
 private theorem sampled_on_subwindow {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {J : ℕ} {u w : Pos} {E Z : Set Model} {f : Model → Y} {C : ℝ}
     (paid : WeightedJetBound J u E f C) (width : (w:ℝ) ≤ u) (inside : Z ⊆ E) :
@@ -567,6 +568,151 @@ private theorem sampled_on_subwindow {Y : Type*} [NormedAddCommGroup Y] [NormedS
   intro k hk z hz
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ w.property.le width k)
     (norm_nonneg _)).trans (paid.2 k hk z (inside hz))
+
+/-- Purchase the radial room on the same normal chart. The packet
+contains the full trace on its original basis, including the angular
+marginal and all later frequency tests. The price function is chosen
+before all charts, phases, grades, trial widths and material states. -/
+private theorem radial_with_live_readers (cash : bank.PrepaidGaussianBounds 3) :
+    ∃ floor > (0:ℝ), ∃ freq > (0:ℝ), ∃ fee : ℕ → ℝ → ℝ → ℝ → ℝ≥0,
+    ∀
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
+    (i : L) (x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source)
+    (angle : Fin (n/20) → ℝ) (time : ℝ) (kernel : Set (Old x))
+    (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+    (N : NormalMeanChart Vg (criticalDim n-n) site.reference (site.chart i) site.σ)
+    (y : Model) (atN : y ∈ N.domain) (back : (site.chart i).symm y = x)
+    (stress : N.stress = registeredMaterialTensor n)
+    (metric : N.metric = fun _ => registeredStressCoordinateMetric n)
+    (t : Pos) (fits : 2*(t:ℝ) ≤ δ₀)
+    (force : EqOn N.forcing ((integerFeedbackStressRead (registeredMaterialTensor n)) ∘
+      chartTensorField (site.chart i) site.demand.val) (Metric.closedBall y t))
+    (source : Metric.closedBall y ((t:ℝ)/2) ⊆ CenteredGaussianMenu.sourceInterior site i)
+    (graph : KernelAtlasChart N.row (N.row y).ker y)
+    (into : graph.domain ⊆ N.domain)
+    (coordinates : graph.coordinates = (N.row y).ker.orthogonalProjectionOnto)
+    (inclusion : ∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2)
+    (domain : Metric.closedBall y (2*(t:ℝ)) ⊆ graph.domain)
+    (angular : Pos) (below : (angular:ℝ) ≤ shellRadius)
+    (held physical M₀ U V K₀ K₁ osc : ℝ)
+    (hp : 0 < physical) (hu : 0 < U) (hV : 0 ≤ V) (hK : 0 ≤ K₁) (ho : 0 < osc)
+    (meter : ledger.AngularHaarBounds δ₀ held 3 M₀ physical)
+    (relative : ∃ damping amplitude, ledger.GaussianBounds δ₀ 3 damping amplitude ∧
+      V = bareAngularStressPrice (registeredMaterialTensor n) amplitude / shellRadius)
+    (unitPrice : ∀ v : Vg, let q := (originalChartTensorEquiv (registeredMaterialTensor n) hx).symm v
+      stressMetricForm g x q q = 1 → ‖v‖ ≤ U)
+    (bought₀ : NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 0 δ₀ K₀)
+    (bought₁ : NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 1 δ₀ K₁)
+    (movement : ((‖(registeredStressCoordinateMetric n).symm.toContinuousLinearMap‖*K₁)*osc)*V ≤
+      (2*((max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U))⁻¹),
+    let tensor := registeredMaterialTensor n
+    let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+    let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+    let core := nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor
+    let frame := completeObservationMap labels (Nrm x) (frames x)
+    let nominal := (frame.comp (shape mark),
+      ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))
+    let E := Metric.closedBall y (2*(t:ℝ))
+    (∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < min δ₀ (osc/2)) →
+    (∀ v ∈ (N.row y).ker,
+      let lifted := (originalChartTensorEquiv tensor hx).symm v
+      stressMetricForm g x lifted lifted = 1 →
+      ∃ Q : Old x, stressMetricForm g x Q Q = 1 ∧ Q ∈ kernel ∧
+        (stamp,originalChartTensorEquiv tensor hx Q) ∈ core ∧
+        ‖v-originalChartTensorEquiv tensor hx Q‖ < δ₀) →
+    (∀ z ∈ E, ‖N.frame z‖ ≤ 3) →
+    (∀ z ∈ E, ∀ u : Output, held⁻¹*‖u‖ ≤ ‖N.frame z u‖) →
+    let laws := fun (_ : core) k ↦ (volume : Measure (NativeMarkSource 96 k))
+    let bodies := fun (_ : core) k ↦ nativeSamplingUnitBall k
+    ∃ R : OriginalSpatialSiteRoom (h:=criticalDim n-n) site i tensor (registeredStressCoordinateMetric n)
+      (nativeRadialLaws laws) (nativeRadialBodies bodies) angular x,
+      R.center = y ∧ R.normal = N ∧ R.radius = (t:ℝ)/4 ∧
+      R.active = Metric.ball y ((t:ℝ)/4) ∧ R.packet.window = Metric.ball y t ∧
+      R.ground.cut = physicalGroundCutoff n ∧
+      R.packet.count ≤ (∑ o : L, Fintype.card (bank.Label o true)) ∧
+      OriginalRadialRoomTrace (δ₁:=δ₀) bank R true ∧
+      R.packet.PolynomialGaussianBounds angular floor freq ∧
+      (∀ (J : ℕ) (K : ℝ), NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) J δ₀ K →
+        ∀ z ∈ R.packet.window,
+          FullMetricRowJetPrice (registeredStressCoordinateMetric n) J K (N.row z)) ∧
+      ∀ (J : ℕ) (u w : Pos), (w:ℝ) ≤ 1 → (w:ℝ) ≤ u →
+      ∀ A B₁ S : ℝ, WeightedJetBound J u E N.row A →
+        WeightedJetBound J u E (fderiv ℝ N.row) B₁ →
+        WeightedJetBound J u E N.frame S →
+        ∀ Z ⊆ R.packet.window, R.packet.JointCoefficientPrice J w Z (fee J A B₁ S) := by
+  obtain ⟨floor,hfloor,freq,hfreq,fee,pay⟩ := native_sampled_haar_prices bank cash
+  refine ⟨floor,hfloor,freq,hfreq,fee,?_⟩
+  intro site i x hx angle time kernel frames N y atN back stress metric t fits force source graph
+    into coordinates inclusion domain angular below held physical M₀ U V K₀ K₁ osc hp hu hV hK
+    ho meter relative unitPrice bought₀ bought₁ movement tensor mark stamp core shape fast frame
+    nominal E nearAt recovered upper lower laws bodies
+  let demand := (integerFeedbackStressRead tensor) ∘ chartTensorField (site.chart i) site.demand.val
+  obtain ⟨P,_,win,forced,_,menu,receipt,common,registered,_⟩ :=
+    native_sampled_haar_room bank i x hx angle time kernel frames N y atN stress metric demand
+      t fits force graph into coordinates inclusion domain angular below
+      (fun z hz => (lt_min_iff.mp (nearAt z hz)).1) recovered
+  have inside : P.window ⊆ E := by
+    rw [win]
+    exact Metric.ball_subset_closedBall.trans
+      (Metric.closedBall_subset_closedBall (by linarith only [t.property]))
+  obtain ⟨W,whole⟩ := native_sampled_haar_template bank i x hx angle time kernel frames N y angular
+    stress metric held physical M₀ U V K₀ K₁ osc hp hu hV hK ho meter relative unitPrice
+    bought₀ bought₁ movement P menu common (fun z hz => nearAt z (inside hz))
+    (fun z hz => upper z (inside hz)) (fun z hz => lower z (inside hz))
+  have strong : 0 < physical/(2*((max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U)) :=
+    div_pos hp (mul_pos (by norm_num)
+      (mul_pos (mul_pos (zero_lt_one.trans_le (le_max_left _ _)) (by norm_num)) hu))
+  have signed (z : Model) (hz : z ∈ P.window) : (P.menu z hz).Signed :=
+    W.signed_at bank hx stamp kernel frames strong z (by rwa [whole])
+  obtain ⟨R,perm,center,normal,radius,active,cut,same,window,layout,_,_,fieldsAt⟩ :=
+    OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference
+      (site:=site) (idx:=i) (keepWindow:=true) N P back stress metric menu.radius forced
+      (fun _ _ => by infer_instance) (fun _ k => nativeSamplingUnitBall_compact k)
+      t t.property win source signed
+  have card := Fintype.card_congr perm
+  rw [Fintype.card_fin,Fintype.card_fin] at card
+  obtain ⟨poly,full⟩ := pay i x hx stamp kernel frames N y P angular menu nominal common metric
+    (fun z hz => (lt_min_iff.mp (nearAt z (inside hz))).1) (fun z hz => upper z (inside hz))
+    R.packet perm same window R.sample_eq
+  refine ⟨R,center,normal,radius,active,window.trans win,cut,
+    card.symm.le.trans (menu.count_uniform bank hx stamp kernel frames),?_,poly,?_,?_⟩
+  · have convex : Convex ℝ P.window := by rw [win]; exact convex_ball _ _
+    refine ⟨y,N,P,hx,stamp,kernel,frames,menu,
+      MaterialEstimateWithRows.of_pair true receipt ⟨registered,convex⟩,perm,
+      center,normal,same,window,layout,?_,fieldsAt⟩
+    intro degree m₀ price coord posPrice paid _ _ _ _
+    have old := W.frozen_angular_jets bank hx stamp kernel frames whole common
+      (registeredStressCoordinateMetric_positive n) metric (degree+1+m₀) price paid
+    exact same.frozen_angular_jets window (R.sample_eq.trans menu.radius.symm)
+      _ (menu.radius.le.trans below) posPrice old
+      (radial_gaussian_joint_price_before_rooms n (degree+1+m₀) shellRadius price).choose_spec.2
+  · intro J K bought z hz
+    have hh : z ∈ E := inside (by rwa [← window])
+    have rowCap : ‖N.row z-nominal.1‖ ≤ δ₀ := by
+      rw [← dist_eq_norm]
+      exact (le_max_left _ (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
+        (lt_min_iff.mp (nearAt z hh)).1.le
+    exact (native_sampled_haar_reader bank i x hx angle time kernel frames N y angular
+      J δ₀ K bought P menu (N.row z) rowCap).1
+  · intro J u w short width A B₁ S row deriv basis Z sub
+    have restrict : Z ⊆ E := sub.trans (window.symm ▸ inside)
+    exact full J w short Z sub A B₁ S (sampled_on_subwindow row width restrict)
+      (sampled_on_subwindow deriv width restrict) (sampled_on_subwindow basis width restrict)
 
 /-- Purchase the radial room on the same normal chart. The packet
 contains the full trace on its original basis, including the angular
@@ -648,56 +794,213 @@ theorem native_sampled_haar_radial (cash : bank.PrepaidGaussianBounds 3) :
         WeightedJetBound J u E (fderiv ℝ N.row) B₁ →
         WeightedJetBound J u E N.frame S →
         ∀ Z ⊆ R.packet.window, R.packet.JointCoefficientPrice J w Z (fee J A B₁ S) := by
-  obtain ⟨floor,hfloor,freq,hfreq,fee,pay⟩ := native_sampled_haar_prices bank cash
+  obtain ⟨floor,hfloor,freq,hfreq,fee,run⟩ := radial_with_live_readers bank cash
   refine ⟨floor,hfloor,freq,hfreq,fee,?_⟩
   intro site i x hx angle time kernel frames N y atN back stress metric t fits force source graph
     into coordinates inclusion domain angular below held physical M₀ U V K₀ K₁ osc hp hu hV hK
     ho meter relative unitPrice bought₀ bought₁ movement tensor mark stamp core shape fast frame
     nominal E nearAt recovered upper lower laws bodies
-  let demand := (integerFeedbackStressRead tensor) ∘ chartTensorField (site.chart i) site.demand.val
-  obtain ⟨P,_,win,forced,_,menu,receipt,common,registered,_⟩ :=
-    native_sampled_haar_room bank i x hx angle time kernel frames N y atN stress metric demand
-      t fits force graph into coordinates inclusion domain angular below
-      (fun z hz => (lt_min_iff.mp (nearAt z hz)).1) recovered
-  have inside : P.window ⊆ E := by
-    rw [win]
-    exact Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (by linarith only [t.property]))
-  obtain ⟨W,whole⟩ := native_sampled_haar_template bank i x hx angle time kernel frames N y angular
-    stress metric held physical M₀ U V K₀ K₁ osc hp hu hV hK ho meter relative unitPrice
-    bought₀ bought₁ movement P menu common (fun z hz => nearAt z (inside hz))
-    (fun z hz => upper z (inside hz)) (fun z hz => lower z (inside hz))
-  have strong : 0 < physical/(2*((max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U)) :=
-    div_pos hp (mul_pos (by norm_num)
-      (mul_pos (mul_pos (zero_lt_one.trans_le (le_max_left _ _)) (by norm_num)) hu))
-  have signed (z : Model) (hz : z ∈ P.window) : (P.menu z hz).Signed :=
-    W.signed_at bank hx stamp kernel frames strong z (by rwa [whole])
-  obtain ⟨R,perm,center,normal,radius,active,cut,same,window,layout,_,_,fieldsAt⟩ :=
-    OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference
-      (site:=site) (idx:=i) (keepWindow:=true) N P back stress metric menu.radius forced
-      (fun _ _ => by infer_instance) (fun _ k => nativeSamplingUnitBall_compact k)
-      t t.property win source signed
-  have card := Fintype.card_congr perm
-  rw [Fintype.card_fin,Fintype.card_fin] at card
-  obtain ⟨poly,full⟩ := pay i x hx stamp kernel frames N y P angular menu nominal common metric
-    (fun z hz => (lt_min_iff.mp (nearAt z (inside hz))).1) (fun z hz => upper z (inside hz))
-    R.packet perm same window R.sample_eq
-  refine ⟨R,center,normal,radius,active,window.trans win,cut,
-    card.symm.le.trans (menu.count_uniform bank hx stamp kernel frames),?_,poly,?_⟩
-  · have convex : Convex ℝ P.window := by rw [win]; exact convex_ball _ _
-    refine ⟨y,N,P,hx,stamp,kernel,frames,menu,
-      MaterialEstimateWithRows.of_pair true receipt ⟨registered,convex⟩,perm,
-      center,normal,same,window,layout,?_,fieldsAt⟩
-    intro degree m₀ price coord posPrice paid _ _ _ _
-    have old := W.frozen_angular_jets bank hx stamp kernel frames whole common
-      (registeredStressCoordinateMetric_positive n) metric (degree+1+m₀) price paid
-    exact same.frozen_angular_jets window (R.sample_eq.trans menu.radius.symm)
-      _ (menu.radius.le.trans below) posPrice old
-      (radial_gaussian_joint_price_before_rooms n (degree+1+m₀) shellRadius price).choose_spec.2
-  · intro J u w short width A B₁ S row deriv basis Z sub
-    have restrict : Z ⊆ E := sub.trans (window.symm ▸ inside)
-    exact full J w short Z sub A B₁ S (sampled_on_subwindow row width restrict)
-      (sampled_on_subwindow deriv width restrict) (sampled_on_subwindow basis width restrict)
+  obtain ⟨R,center,normal,radius,active,win,cut,count,trace,poly,_,joint⟩ :=
+    run site i x hx angle time kernel frames N y atN back stress metric t fits force source graph
+      into coordinates inclusion domain angular below held physical M₀ U V K₀ K₁ osc hp hu hV hK
+      ho meter relative unitPrice bought₀ bought₁ movement nearAt recovered upper lower
+  exact ⟨R,center,normal,radius,active,win,cut,count,trace,poly,joint⟩
+
+/-- Install all radial packets before selecting the finite physical
+partition. Both tested widths, the material inverse and the registered
+Gaussian jets use the same chosen packet at every surviving label. -/
+theorem native_sampled_haar_partition (cash : bank.PrepaidGaussianBounds 3) :
+    ∃ floor > (0:ℝ), ∃ freq > (0:ℝ), ∃ fee : ℕ → ℝ → ℝ≥0, ∃ inverse : ℕ → ℝ,
+    (∀ J, 0 < inverse J) ∧
+    ∀ (material : ℕ) (rowCost held physical M₀ U V K₀ K₁ osc : ℝ)
+    (hp : 0 < physical) (hu : 0 < U) (hV : 0 ≤ V) (hK : 0 ≤ K₁) (ho : 0 < osc)
+    (meter : ledger.AngularHaarBounds δ₀ held 3 M₀ physical)
+    (relative : ∃ damping amplitude, ledger.GaussianBounds δ₀ 3 damping amplitude ∧
+      V = bareAngularStressPrice (registeredMaterialTensor n) amplitude / shellRadius)
+    (unitPrice : ∀ i x, ∀ hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source,
+      x ∈ originalCutoffBody atlas chart i → ∀ v : Vg,
+      let q := (originalChartTensorEquiv (registeredMaterialTensor n) hx).symm v
+      stressMetricForm g x q q = 1 → ‖v‖ ≤ U)
+    (bought₀ : ∀ i, NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 0 δ₀ K₀)
+    (bought₁ : ∀ i, NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 1 δ₀ K₁)
+    (movement : ((‖(registeredStressCoordinateMetric n).symm.toContinuousLinearMap‖*K₁)*osc)*V ≤
+      (2*((max 1 ‖(registeredStressCoordinateMetric n).toContinuousLinearMap‖)*2*U))⁻¹)
+    (stage : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (unit : site.amplitude ≤ 1)
+    (owner : M → L) (t : Pos),
+    (t:ℝ) = 33*site.amplitude^(blockExponent stage/2-blockExponent stage/640) →
+    (t:ℝ) ≤ 1/2 → 2*(t:ℝ) ≤ δ₀ →
+    let tensor := registeredMaterialTensor n
+    let met := registeredStressCoordinateMetric n
+    let core := fun i => nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i)
+    let laws := fun i (_ : core i) k ↦ (volume : Measure (NativeMarkSource 96 k))
+    let bodies := fun i (_ : core i) k ↦ nativeSamplingUnitBall k
+    let width : Pos := ⟨2*(t:ℝ),mul_pos (by norm_num) t.property⟩
+    let J := max 1 material
+    (∀ x : M, let i := owner x
+      ∃ hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source,
+      x ∈ originalCutoffBody atlas chart i ∧
+      ∃ (angle : Fin (n/20) → ℝ) (time : ℝ) (kernel : Set (Old x))
+        (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm u)
+        (N : NormalMeanChart Vg (criticalDim n-n) site.reference (site.chart i) site.σ)
+        (y : Model),
+      y ∈ N.domain ∧ (site.chart i).symm y = x ∧
+      N.stress = tensor ∧ N.metric = (fun _ => met) ∧
+      EqOn N.forcing ((integerFeedbackStressRead tensor) ∘ chartTensorField
+        (site.chart i) site.demand.val) (Metric.closedBall y t) ∧
+      Metric.closedBall y ((t:ℝ)/2) ⊆ CenteredGaussianMenu.sourceInterior site i ∧
+      ∃ graph : KernelAtlasChart N.row (N.row y).ker y,
+      graph.domain ⊆ N.domain ∧ graph.coordinates = (N.row y).ker.orthogonalProjectionOnto ∧
+      (∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2) ∧
+      let E := Metric.closedBall y (2*(t:ℝ))
+      E ⊆ graph.domain ∧
+      let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+      let stamp := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,nominalPulseRepresentative time)
+      let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let frame := completeObservationMap labels (Nrm x) (frames x)
+      let nominal := (frame.comp (shape mark),
+        ((ContinuousLinearMap.compL ℝ Vg RawSpace Output) frame).comp (fast mark))
+      (∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < min δ₀ (osc/2)) ∧
+      (∀ v ∈ (N.row y).ker, let q := (originalChartTensorEquiv tensor hx).symm v
+        stressMetricForm g x q q = 1 →
+        ∃ Q : Old x, stressMetricForm g x Q Q = 1 ∧ Q ∈ kernel ∧
+          (stamp,originalChartTensorEquiv tensor hx Q) ∈ core i ∧
+          ‖v-originalChartTensorEquiv tensor hx Q‖ < δ₀) ∧
+      (∀ z ∈ E, ∀ u : Output, held⁻¹*‖u‖ ≤ ‖N.frame z u‖) ∧
+      WeightedJetBound J width E N.row rowCost ∧
+      WeightedJetBound J width E (fderiv ℝ N.row) rowCost ∧
+      WeightedJetBound J width E N.frame 2) →
+    let radius := shellRadius*site.amplitude^par.β
+    let w : Pos := ⟨(t:ℝ)/128,div_pos t.property (by norm_num)⟩
+    ∃ R : ∀ x : M, OriginalSpatialSiteRoom (h:=criticalDim n-n) site (owner x) tensor met
+      (nativeRadialLaws (laws (owner x))) (nativeRadialBodies (bodies (owner x))) radius x,
+    ∃ part : ReachedGaussianPartition R,
+      part.width = (fun x => (R x).radius/2) ∧ part.PhysicalBumps R w ∧
+      (∀ order band, band = blockExponent stage ∨ band = blockExponent stage+2*par.β →
+        ∀ i a, part.admitsBand R order par band site.amplitude i a) ∧
+      ∀ x : M, (R x).radius = (t:ℝ)/4 ∧ (R x).ground.cut = physicalGroundCutoff n ∧
+        OriginalRadialRoomTrace (δ₁:=δ₀) bank (R x) true ∧
+        (R x).packet.PolynomialGaussianBounds radius floor freq ∧
+        RegisteredMaterialWindow true (R x).normal (R x).packet.window (R x).center
+          t t material rowCost (inverse material) ∧
+        ∀ T ⊆ (R x).packet.window,
+          (R x).packet.JointCoefficientPrice material w T (fee material rowCost) := by
+  classical
+  obtain ⟨floor,hfloor,freq,hfreq,fee,purchase⟩ := radial_with_live_readers bank cash
+  choose costs costPos buy using cash.1
+  let inverse := fun J => costs (max 1 J + 513)
+  let joint := fun J R => fee J R R 2
+  refine ⟨floor,hfloor,freq,hfreq,joint,inverse,fun _ => costPos _,?_⟩
+  intro material rowCost held physical M₀ U V K₀ K₁ osc hp hu hV hK ho meter relative
+    unitPrice bought₀ bought₁ movement stage par site unit owner t amount short fits
+    tensor met core laws bodies width J reached radius w
+  have range : radius ∈ Ioc 0 shellRadius :=
+    angular_sampling_scale_mem (positive.trans_le tiny) site.positive unit par.beta_pos.le
+  let angular : Pos := ⟨radius,range.1⟩
+  have wOne : (w:ℝ) ≤ 1 := by change (t:ℝ)/128 ≤ 1; linarith only [short]
+  have widthLe : (w:ℝ) ≤ width := by
+    change (t:ℝ)/128 ≤ 2*(t:ℝ)
+    linarith only [t.property]
+  have small : 0 < (t:ℝ) := t.property
+  have single (x : M) :
+      ∃ R : OriginalSpatialSiteRoom (h:=criticalDim n-n) site (owner x) tensor met
+        (nativeRadialLaws (laws (owner x))) (nativeRadialBodies (bodies (owner x))) radius x,
+        (Metric.closedBall R.center (2*R.radius) ⊆ CenteredGaussianMenu.sourceInterior site (owner x)) ∧
+        R.radius = (t:ℝ)/4 ∧ R.ground.cut = physicalGroundCutoff n ∧
+        OriginalRadialRoomTrace (δ₁:=δ₀) bank R true ∧
+        R.packet.PolynomialGaussianBounds radius floor freq ∧
+        RegisteredMaterialWindow true R.normal R.packet.window R.center
+          t t material rowCost (inverse material) ∧
+        ∀ T ⊆ R.packet.window, R.packet.JointCoefficientPrice material w T (joint material rowCost) := by
+    let i := owner x
+    obtain ⟨hx,covered,angle,time,kernel,frames,N,y,atN,back,stress,metric,force,source,
+      graph,into,coordinates,inclusion,domain,close,recovered,lower,row,deriv,basis⟩ := reached x
+    let E := Metric.closedBall y (2*(t:ℝ))
+    have upper (z : Model) (hz : z ∈ E) : ‖N.frame z‖ ≤ 3 := by
+      have bound : ‖N.frame z‖ ≤ 2 := by
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+          basis.2 0 (Nat.zero_le _) z hz
+      exact bound.trans (by norm_num)
+    obtain ⟨R,center,normal,rad,_,window,cut,_,trace,poly,reader,full⟩ :=
+      purchase site i x hx angle time kernel frames N y atN back stress metric t fits force source
+        graph into coordinates inclusion domain angular range.2 held physical M₀ U V K₀ K₁ osc
+        hp hu hV hK ho meter relative (unitPrice i x hx covered) (bought₀ i) (bought₁ i)
+        movement close recovered upper lower
+    have collar : Metric.closedBall R.center (2*R.radius) ⊆
+        CenteredGaussianMenu.sourceInterior site i := by
+      rw [center,rad,show 2*((t:ℝ)/4) = (t:ℝ)/2 by ring]
+      exact source
+    have inside : R.packet.window ⊆ E := by
+      rw [window]
+      exact Metric.ball_subset_closedBall.trans
+        (Metric.closedBall_subset_closedBall (by linarith only [small]))
+    have rows : PurchasedNormalRowBounds N met J R.packet.window t rowCost (inverse material) := by
+      refine ⟨reader (J+513) (inverse material) (buy (J+513) δ₀ le_rfl i),?_⟩
+      intro v hv Z hZ
+      exact ⟨sampled_on_subwindow row hv (hZ.trans inside),
+        sampled_on_subwindow deriv hv (hZ.trans inside),
+        sampled_on_subwindow basis hv (hZ.trans inside)⟩
+    have rich : RegisteredMaterialWindow true N R.packet.window y t t material
+        rowCost (inverse material) := by
+      have h : (t:ℝ) = min (t:ℝ) (1/2) := (min_eq_left short).symm
+      have extra : rowCost ≤ rowCost+1 := le_add_of_nonneg_right zero_le_one
+      have keep := registered_material_window_paid true N material small window rows
+        (fun v _ hv Z hZ => by
+          obtain ⟨row₀,jet₀,frame₀⟩ := rows.2 v hv Z hZ
+          exact ⟨⟨row₀.1.trans extra,fun k hk z hz => (row₀.2 k hk z hz).trans extra⟩,
+            ⟨jet₀.1.trans extra,fun k hk z hz => (jet₀.2 k hk z hz).trans extra⟩,frame₀⟩)
+      rwa [← h] at keep
+    have purchaseAt := full material width w wOne widthLe rowCost rowCost 2
+      ⟨row.1,fun j hj => row.2 j (hj.trans (le_max_right _ _))⟩
+      ⟨deriv.1,fun j hj => deriv.2 j (hj.trans (le_max_right _ _))⟩
+      ⟨basis.1,fun j hj => basis.2 j (hj.trans (le_max_right _ _))⟩
+    refine ⟨R,collar,rad,cut,trace,poly,?_,purchaseAt⟩
+    exact Eq.mp (congrArg₂ (fun (T : NormalMeanChart Vg (criticalDim n-n) site.reference
+      (site.chart i) site.σ) (q : Model) => RegisteredMaterialWindow true T R.packet.window
+        q t t material rowCost (inverse material)) normal.symm center.symm) rich
+  choose R paid using single
+  have radii (x : M) := (paid x).2.1
+  obtain ⟨part,kept,bumps⟩ :=
+    exists_reached_gaussian_partition_on_flight R w w.property wOne
+      (fun x => by rw [radii x]; change (t:ℝ)/4 = 32*((t:ℝ)/128); ring)
+  refine ⟨R,part,kept,bumps,?_,fun x => (paid x).2⟩
+  intro order band admitted i a
+  have ex : blockExponent stage ≤ band := by
+    rcases admitted with h|h <;> rw [h] <;> linarith only [par.beta_pos]
+  have root : Real.sqrt (site.amplitude^band) ≤ site.amplitude^(band/2-par.β) := by
+    rw [Real.sqrt_eq_rpow,← Real.rpow_mul site.positive.le]
+    exact Real.rpow_le_rpow_of_exponent_ge site.positive unit (by linarith only [par.beta_pos])
+  have gain := Real.rpow_le_rpow_of_exponent_ge site.positive unit
+    (show blockExponent stage/2-blockExponent stage/640 ≤ band/2-par.β by
+      linarith only [ex,par.fine_width,blockExponent_pos stage])
+  have nonneg := Real.rpow_nonneg site.positive.le (blockExponent stage/2-blockExponent stage/640)
+  have price : 8*site.amplitude^(band/2-par.β) ≤ (R i.val).radius := by
+    rw [radii i.val,amount]
+    linarith only [gain,nonneg]
+  obtain ⟨capEq,cutoff,_⟩ :=
+    part.band_geometry_on_original_balls R order kept (fun j => (paid j.val).1) i a
+  have capOk : site.amplitude^(band/2-par.β) ≤ ((part.gaussian R order i).plan a).tube.cap := by
+    rw [capEq]
+    linarith only [price]
+  have bounded : Real.sqrt (site.amplitude^band) ≤ 1 := by
+    have good : 0 < band := (blockExponent_pos stage).trans_le ex
+    rw [Real.sqrt_eq_rpow,← Real.rpow_mul site.positive.le]
+    exact Real.rpow_le_one site.positive.le unit (by positivity)
+  refine ⟨bounded,root.trans capOk,capOk,?_⟩
+  have offset := mul_le_mul_of_nonneg_left cutoff (Real.rpow_nonneg site.positive.le (band/2-par.β))
+  rw [congrFun kept i.val]
+  linarith only [offset,price]
 
 end Reports
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
