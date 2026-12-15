@@ -31,32 +31,33 @@ local notation "UnitWidth" => (⟨1,one_pos⟩ : Pos)
 
 section Price
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {q : ℕ} (j : S ≃ₗ[ℝ] SymmetricSquare X) (N p : ℕ)
-    (center : X) (d : Pos) (ξ : StrongDual ℝ X) (Ω : Set X)
-    (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
-    (mass ambient full gain : ℝ)
+    {q : ℕ}
 
 /-- The actual charge rectangle, not an order-zero sample. -/
-def SelectedDoublePrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (N p : ℕ)
-    (center : X) (d : Pos) (ξ : StrongDual ℝ X) (Ω : Set X)
-    (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] E q)
+def SelectedDoublePrice (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (N p : ℕ)
+    (center : (CriticalEmbedding.E n)) (d : Pos) (ξ : StrongDual ℝ (CriticalEmbedding.E n)) (Ω : Set (CriticalEmbedding.E n))
+    (met : (CriticalEmbedding.E n) → S ≃L[ℝ] StrongDual ℝ S) (row : (CriticalEmbedding.E n) → S →L[ℝ] E q)
     (mass ambient full gain : ℝ) (H₁ : (E n → StrongDual ℝ S) × (E n → StrongDual ℝ S)) : Prop :=
   let P := fun z ↦ metricKernelProjection (met z) (row z)
   let R := (row center).ker
-  let Full := fun (H : X → StrongDual ℝ S) ↦
-    ∀ r : X → StrongDual ℝ R, (∀ y : X, ∀ s : R, let x := center+(d:ℝ) • y
+  let Full := fun (H : (CriticalEmbedding.E n) → StrongDual ℝ S) ↦
+    ∀ r : (CriticalEmbedding.E n) → StrongDual ℝ R, (∀ y : (CriticalEmbedding.E n), ∀ s : R, let x := center+(d:ℝ) • y
       r y s = H x (P x s)/2) →
-    ∀ a ≤ p, ∀ l ≤ N, ∀ y : X,
+    ∀ a ≤ p, ∀ l ≤ N, ∀ y : (CriticalEmbedding.E n),
       ‖y‖^a * ‖iteratedFDeriv ℝ l r y‖ ≤ full*mass
   (∀ B ⊆ Ω, ForcingJet N d Ω B H₁.1 (ambient*mass) ∧ ForcingJet N d Ω B H₁.2 (ambient*mass)) ∧
   Full H₁.1 ∧ Full H₁.2 ∧
     ∀ s ∈ R, (∀ β, mixedStressCovector j ξ β s = 0) →
-    ∀ g : X → ℂ, (∀ y : X, let x := center+(d:ℝ) • y
+    ∀ g : (CriticalEmbedding.E n) → ℂ, (∀ y : (CriticalEmbedding.E n), let x := center+(d:ℝ) • y
       g y = ((H₁.1 x (P x s):ℂ)+Complex.I*(H₁.2 x (P x s):ℂ))/2) →
-    ∀ a ≤ p, ∀ l ≤ N, ∀ y : X,
+    ∀ a ≤ p, ∀ l ≤ N, ∀ y : (CriticalEmbedding.E n),
     ‖y‖^a * ‖iteratedFDeriv ℝ l g y‖ ≤ gain*mass*‖s‖*(d:ℝ)
 
-theorem selected_double_conjugate (H₁ : (E n → StrongDual ℝ S) × (E n → StrongDual ℝ S)) (op : IsOpen Ω)
+theorem selected_double_conjugate (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (N p : ℕ)
+    (center : (CriticalEmbedding.E n)) (d : Pos) (ξ : StrongDual ℝ (CriticalEmbedding.E n)) (Ω : Set (CriticalEmbedding.E n))
+    (met : (CriticalEmbedding.E n) → S ≃L[ℝ] StrongDual ℝ S) (row : (CriticalEmbedding.E n) → S →L[ℝ] E q)
+    (mass ambient full gain : ℝ)
+    (H₁ : (E n → StrongDual ℝ S) × (E n → StrongDual ℝ S)) (op : IsOpen Ω)
     (paid : SelectedDoublePrice j N p center d ξ Ω met row mass ambient full gain H₁) :
     SelectedDoublePrice j N p center d ξ Ω met row mass ambient full gain (H₁.1,-H₁.2) := by
   refine ⟨fun B sub => ⟨(paid.1 B sub).1,ForcingJet.neg op sub (paid.1 B sub).2⟩,
