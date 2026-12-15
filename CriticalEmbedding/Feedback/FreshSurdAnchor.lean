@@ -70,8 +70,8 @@ theorem fresh_surd_anchor
         (w₁.2.1, ξ w₁ 0) ∈ I ∧
         ∀ u ∈ Icc (0:ℝ) r₁, ∀ θ ∈ L₀, ‖ξ w₂ (u • θ) - ξ w₁ 0‖ < ε := by
   intro ξ
-  letI : ProperSpace JRaw := FiniteDimensional.proper ℝ _
-  letI : ProperSpace Back := FiniteDimensional.proper ℝ _
+  letI : ProperSpace JRaw := FiniteDimensional.proper ℝ JRaw
+  letI : ProperSpace Back := FiniteDimensional.proper ℝ Back
   let W := cthickening (cap/2) V
   have cw : IsCompact W :=
     isCompact_of_isClosed_isBounded isClosed_cthickening (cb.isBounded.subset inside).cthickening
@@ -146,12 +146,12 @@ theorem fresh_surd_anchor
   have inc : (w₂,u,θ) ∈ tube :=
     ⟨in₂,⟨hu.1,hu.2.trans (small.trans (half_le_self cp.le))⟩, hθ⟩
   have ref : (w₁,0,θ) ∈ tube := ⟨in₁,⟨le_rfl,cp.le⟩,hθ⟩
-  have near : dist (w₂,u,θ) (w₁,0,θ) < δ := by
+  have closeEnough : dist (w₂,u,θ) (w₁,0,θ) < δ := by
     rw [Prod.dist_eq,Prod.dist_eq,dist_self,dist_zero_right,Real.norm_eq_abs,abs_of_nonneg hu.1]
     refine max_lt ((dist_triangle_right w₂ w₁ v).trans_lt ?_) (max_lt ?_ dp)
     · linarith only [h₁,h₂,few,dp]
     · linarith only [hu.2,few,dp]
-  simpa only [f,zero_smul,dist_eq_norm] using close _ inc _ ref near
+  simpa only [f,zero_smul,dist_eq_norm] using close _ inc _ ref closeEnough
 
 #print axioms fresh_surd_anchor
 end Anchor
