@@ -86,7 +86,7 @@ local notation "dualₚ" => ((axesₚ).map (InnerProductSpace.toDual ℝ (Critic
 open scoped NNReal
 open Convergence.RegisteredGridSpectrum SpatialGridPriceBook
 local notation "Pos" => {t : ℝ // 0 < t}
-universe uTest uTensor
+universe uTag uTest uTensor
 attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 /-- Same height and atlas for all tensor coordinates and price requests. -/
@@ -111,7 +111,7 @@ def PrescribedMetricRegisteredFront
         [FiniteDimensional ℝ S] (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
         {Test : Type uTest} [Fintype Test] (loss : ℕ → SamplingLosses Test)
         (floor : ℕ → ℝ) (rawRate : ℕ → Pos) (conversion : Pos),
-        QuotedRegisteredFailure (q:=criticalDim n - n) tensor
+        QuotedRegisteredFailure.{uTag} (q:=criticalDim n - n) tensor
           dualₚ axesₚ A geometry collar g seven mark cb db shapeOrder loss floor rawRate conversion
 
 /-- A single initial graph supplies the true registered failure, rather
