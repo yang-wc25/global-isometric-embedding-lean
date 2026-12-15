@@ -44,12 +44,17 @@ set_option synthInstance.maxHeartbeats 120000
 
 open Set Function Filter Metric Module Manifold IsManifold Bundle MeasureTheory
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
-open CriticalEmbedding.Convergence CriticalEmbedding.Endpoint CriticalEmbedding.Installation
+open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Endpoint CriticalEmbedding.Installation
+open CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.Feedback CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2TwoScale
+open CriticalEmbedding.Feedback.Neon2PrimarySplitGlue
 open CriticalEmbedding.Feedback.Neon2TwoScaleCarrier
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal RealInnerProductSpace
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 namespace CriticalEmbedding.Feedback.Neon2TwoScheduleSampling
 
@@ -296,7 +301,7 @@ theorem exists_twoSchedule_quartic_cluster_sampling_entry {n stage levelsL level
           (1 + (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β)))) := by
         have hw : (weight : ℝ) = Real.exp 1 := rfl
         dsimp only [p]
-        rw [NNReal.coe_mul, NNReal.coe_mul, hw]
+        rw [NNReal.coe_mul weight ordinary, NNReal.coe_mul weight mixed, hw]
         ring
       _ ≤ 1 / 4 := reserve
   apply lt_of_le_of_lt _ (by norm_num : (1 / 4 : ℝ) < 1)
@@ -393,7 +398,7 @@ theorem twoSchedule_layer_neighbors_sum {RoomL RoomR : Type*} [Fintype RoomL] [F
     simp only [Finset.mem_map, iL, iR, Function.Embedding.coeFn_mk] at hxL hxR
     rcases hxL with ⟨b, _, rfl⟩
     rcases hxR with ⟨c, _, hc⟩
-    exact Sum.noConfusion hc
+    cases hc
   have hL : zL.card ≤ mL :=
     history_layer_neighbors_at_origin ownerL centerL wL overlapL boundL KL compactL innerL
       sheetsL slotsL maxSheetL maxSlotL hsL haL stepL halo nn smallL (origin a) zL
@@ -647,7 +652,7 @@ private theorem raw_stratum_rectangle_bound' {I : Type*} [Fintype I]
   have price : (reserve : ℝ≥0∞) ^ Fintype.card I * (Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted : (reserve : ℝ≥0∞) ^ Fintype.card I ≤ ∏ i, μ i (U i) := by
       simpa only [Finset.prod_const, Finset.card_univ] using
-        (Finset.prod_le_prod (s := Finset.univ) (fun _ _ => zero_le _) (fun i _ => floor i))
+        (Finset.prod_le_prod (s := Finset.univ) (fun _ _ => zero_le) (fun i _ => floor i))
     calc
       _ ≤ (∏ i, μ i (U i)) * (Measure.pi law) (read ⁻¹' A) := mul_le_mul' counted le_rfl
       _ = ((∏ i, μ i (U i)) • (Measure.pi law).map read) A := by
@@ -663,19 +668,19 @@ private theorem raw_stratum_rectangle_bound' {I : Type*} [Fintype I]
 private theorem joint_sampled_section_bound' {Key : Type*} [Fintype Key]
     (X : Key → Type*) [∀ i, MeasurableSpace (X i)] (law : ∀ i, Measure (X i))
     [∀ i, IsProbabilityMeasure (law i)]
-    (S : Finset Key) [DecidablePred (· ∈ S)] (bad : Set ((i : Key) → X i))
+    (p : Key → Prop) [DecidablePred p] (bad : Set ((i : Key) → X i))
     (meas : MeasurableSet bad) (price : ℝ≥0)
-    (bound : ∀ y : (i : {j : Key // ¬ j ∈ S}) → X i.val,
-      (Measure.pi (fun i : {j : Key // j ∈ S} => law i.val)).real
-        {x | (MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)).symm (x, y) ∈ bad} ≤ (price : ℝ)) :
+    (bound : ∀ y : (i : {j : Key // ¬ p j}) → X i.val,
+      (Measure.pi (fun i : {j : Key // p j} => law i.val)).real
+        {x | (MeasurableEquiv.piEquivPiSubtypeProd X p).symm (x, y) ∈ bad} ≤ (price : ℝ)) :
     (Measure.pi law).real bad ≤ price := by
-  let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
-  let inner := Measure.pi (fun i : {j : Key // j ∈ S} => law i.val)
-  let outer := Measure.pi (fun i : {j : Key // ¬ j ∈ S} => law i.val)
+  let e := MeasurableEquiv.piEquivPiSubtypeProd X p
+  let inner := Measure.pi (fun i : {j : Key // p j} => law i.val)
+  let outer := Measure.pi (fun i : {j : Key // ¬ p j} => law i.val)
   let event := e.symm ⁻¹' bad
   have eventMeas : MeasurableSet event := e.symm.measurable meas
   have map : MeasurePreserving e (Measure.pi law) (inner.prod outer) :=
-    measurePreserving_piEquivPiSubtypeProd law (· ∈ S)
+    measurePreserving_piEquivPiSubtypeProd law p
   have pair : (Measure.pi law) bad = (inner.prod outer) event := by
     rw [← map.map_eq, Measure.map_apply e.measurable eventMeas]
     congr 1; ext x; simp only [event, Set.mem_preimage, e.symm_apply_apply]
@@ -691,14 +696,15 @@ private theorem joint_sampled_section_bound' {Key : Type*} [Fintype Key]
 private theorem actual_raw_strata_sections' {Key : Type*} [Fintype Key]
     (X : Key → Type*) [∀ i, MeasurableSpace (X i)] (μ : ∀ i, Measure (X i)) [∀ i, IsFiniteMeasure (μ i)]
     (U : ∀ i, Set (X i)) (meas : ∀ i, MeasurableSet (U i)) (reserve : ℝ≥0) (rp : 0 < reserve)
-    (floor : ∀ i, (reserve : ℝ≥0∞) ≤ μ i (U i)) (S : Finset Key) [DecidablePred (· ∈ S)]
+    (floor : ∀ i, (reserve : ℝ≥0∞) ≤ μ i (U i)) (p : Key → Prop) [DecidablePred p]
     (B : Set ((i : Key) → X i)) (badMeas : MeasurableSet B) (price : ℝ≥0)
-    (sections : ∀ y : (i : {j : Key // ¬ j ∈ S}) → ↥(U i.val),
-      (Measure.pi (fun i : {j : Key // j ∈ S} => μ i.val)).real
-        {x | (MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)).symm
+    (sections : ∀ y : (i : {j : Key // ¬ p j}) → ↥(U i.val),
+      (Measure.pi (fun i : {j : Key // p j} => μ i.val)).real
+        {x | (MeasurableEquiv.piEquivPiSubtypeProd X p).symm
           (x, fun i => (y i).val) ∈ B} ≤ price) :
     let law := fun i => condProb ((μ i).comap ((↑) : U i → X i))
-    (Measure.pi law).real {x | (fun i => (x i).val) ∈ B} ≤ (price : ℝ) / (reserve : ℝ) ^ S.card := by
+    (Measure.pi law).real {x | (fun i => (x i).val) ∈ B} ≤
+      (price : ℝ) / (reserve : ℝ) ^ Fintype.card {j : Key // p j} := by
   intro law
   let fiber (i : Key) := (μ i).comap ((↑) : U i → X i)
   have total (i : Key) : fiber i univ = μ i (U i) := comap_subtype_coe_univ (μ i) (meas i)
@@ -706,63 +712,63 @@ private theorem actual_raw_strata_sections' {Key : Type*} [Fintype Key]
   have hr : (0 : ℝ≥0∞) < reserve := by exact_mod_cast rp
   have (i : Key) : IsProbabilityMeasure (law i) :=
     condProb_isProbability (fiber i) ((total i).trans_ne ((hr.trans_le (floor i)).ne'))
-  let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
-  let eU := MeasurableEquiv.piEquivPiSubtypeProd (fun i => ↥(U i)) (· ∈ S)
+  let e := MeasurableEquiv.piEquivPiSubtypeProd X p
+  let eU := MeasurableEquiv.piEquivPiSubtypeProd (fun i => ↥(U i)) p
   let read : ((i : Key) → ↥(U i)) → ((i : Key) → X i) := fun x i => (x i).val
   have hread : Measurable read :=
     measurable_pi_iff.mpr fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
-  have hCardS : Fintype.card {j : Key // j ∈ S} = S.card := by
-    rw [Fintype.card_subtype, Finset.filter_mem_eq_inter, Finset.univ_inter]
-  apply joint_sampled_section_bound' (fun i => ↥(U i)) law S (read ⁻¹' B)
-    (hread badMeas) (price / reserve ^ S.card)
+  apply joint_sampled_section_bound' (fun i => ↥(U i)) law p (read ⁻¹' B)
+    (hread badMeas) (price / reserve ^ Fintype.card {j : Key // p j})
   intro y
-  let test : Set ((i : {j : Key // j ∈ S}) → X i.val) := {x | e.symm (x, fun i => (y i).val) ∈ B}
+  let test : Set ((i : {j : Key // p j}) → X i.val) := {x | e.symm (x, fun i => (y i).val) ∈ B}
   have testMeas : MeasurableSet test :=
     (e.symm.measurable.comp (measurable_id.prodMk measurable_const)) badMeas
-  have fromRaw := raw_stratum_rectangle_bound' (fun i : {j : Key // j ∈ S} => X i.val)
+  have fromRaw := raw_stratum_rectangle_bound' (fun i : {j : Key // p j} => X i.val)
     (fun i => μ i.val) (fun i => U i.val) (fun i => meas i.val)
     reserve rp (fun i => floor i.val) test testMeas
-  have rule : (fun x : (i : {j : Key // j ∈ S}) → ↥(U i.val) => read (eU.symm (x, y))) =
+  have rule : (fun x : (i : {j : Key // p j}) → ↥(U i.val) => read (eU.symm (x, y))) =
       (fun x => e.symm (fun i => (x i).val, fun i => (y i).val)) := by
     funext x j
-    by_cases hj : j ∈ S <;>
+    by_cases hj : p j <;>
       simp [read, eU, e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hj]
-  change (Measure.pi (fun i : {j : Key // j ∈ S} => law i.val)).real
+  have hPreEq : (fun x : (i : {j : Key // p j}) → ↥(U i.val) => read (eU.symm (x, y))) ⁻¹' B =
+      (fun x : (i : {j : Key // p j}) → ↥(U i.val) => fun i => (x i).val) ⁻¹' test := by
+    rw [rule]; rfl
+  change (Measure.pi (fun i : {j : Key // p j} => law i.val)).real
     ((fun x => read (eU.symm (x, y))) ⁻¹' B) ≤ _
-  rw [rule]
-  simpa only [NNReal.coe_div, NNReal.coe_pow, hCardS] using
+  rw [hPreEq]
+  simpa only [NNReal.coe_div, NNReal.coe_pow] using
     fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
 
-private def twoRawLabels' {Key : Type*} [DecidableEq Key] (a b : Key) (ne : a ≠ b) :
-    Fin 2 ≃ {x : Key // x ∈ ({a, b} : Finset Key)} :=
-  Equiv.ofBijective (Fin.cases (⟨a, by simp⟩ : {x : Key // x ∈ ({a, b} : Finset Key)}) (fun _ => ⟨b, by simp⟩)) (by
+private def twoRawLabels' {Key : Type*} (a b : Key) (ne : a ≠ b) :
+    Fin 2 ≃ {x : Key // x = a ∨ x = b} :=
+  Equiv.ofBijective (Fin.cases (⟨a, Or.inl rfl⟩ : {x : Key // x = a ∨ x = b}) (fun _ => ⟨b, Or.inr rfl⟩)) (by
     constructor
     · intro i j eqn
       fin_cases i <;> fin_cases j <;> first | rfl | exact (ne (congrArg Subtype.val eqn)).elim |
         exact (ne (congrArg Subtype.val eqn).symm).elim
-    · rintro ⟨x, hx⟩
-      rcases Finset.mem_insert.mp hx with h | h
+    · rintro ⟨x, h | h⟩
       · exact ⟨0, Subtype.ext h.symm⟩
-      · exact ⟨1, Subtype.ext (Finset.mem_singleton.mp h).symm⟩)
+      · exact ⟨1, Subtype.ext h.symm⟩)
 
 private theorem two_raw_labels_law' {Key : Type*} [Fintype Key] [DecidableEq Key] (X : Key → Type*)
     [∀ a, MeasurableSpace (X a)] (μ : ∀ a, Measure (X a)) [∀ a, IsFiniteMeasure (μ a)]
     (a b : Key) (ne : a ≠ b) :
-    let S : Finset Key := {a, b}
-    MeasurePreserving (fun f : (x : {j : Key // j ∈ S}) → X x.val => (f ⟨a, by simp [S]⟩, f ⟨b, by simp [S]⟩))
-      (Measure.pi (fun x : {j : Key // j ∈ S} => μ x.val)) ((μ a).prod (μ b)) := by
-  intro S
-  let name : Fin 2 ≃ {j : Key // j ∈ S} := twoRawLabels' a b ne
-  let Y := fun j : {j : Key // j ∈ S} => X j.val
+    MeasurePreserving (fun f : (x : {j : Key // j = a ∨ j = b}) → X x.val =>
+        (f ⟨a, Or.inl rfl⟩, f ⟨b, Or.inr rfl⟩))
+      (Measure.pi (fun x : {j : Key // j = a ∨ j = b} => μ x.val)) ((μ a).prod (μ b)) := by
+  let name : Fin 2 ≃ {j : Key // j = a ∨ j = b} := twoRawLabels' a b ne
+  let Y := fun j : {j : Key // j = a ∨ j = b} => X j.val
   let reindex := MeasurableEquiv.piCongrLeft Y name
-  have h₁ := measurePreserving_piCongrLeft (fun i : {j : Key // j ∈ S} => μ i.val) name
+  have h₁ := measurePreserving_piCongrLeft (fun i : {j : Key // j = a ∨ j = b} => μ i.val) name
   have h₂ := measurePreserving_piFinTwo (fun i : Fin 2 => μ (name i).val)
-  have read (f : (x : {j : Key // j ∈ S}) → X x.val) (k : Fin 2) : reindex.symm f k = f (name k) := by
+  have read (f : (x : {j : Key // j = a ∨ j = b}) → X x.val) (k : Fin 2) : reindex.symm f k = f (name k) := by
     have value := MeasurableEquiv.piCongrLeft_apply_apply name (reindex.symm f) k
     change reindex (reindex.symm f) (name k) = _ at value
     rw [reindex.apply_symm_apply] at value
     exact value.symm
-  have exactRead : (fun f : (x : {j : Key // j ∈ S}) → X x.val => (f ⟨a, by simp [S]⟩, f ⟨b, by simp [S]⟩)) =
+  have exactRead : (fun f : (x : {j : Key // j = a ∨ j = b}) → X x.val =>
+        (f ⟨a, Or.inl rfl⟩, f ⟨b, Or.inr rfl⟩)) =
       (MeasurableEquiv.piFinTwo (fun j : Fin 2 => Y (name j))) ∘ reindex.symm := by
     funext f
     exact Prod.ext (read f 0).symm (read f 1).symm
@@ -888,7 +894,11 @@ theorem twoSchedule_quartic_joint_avoidance_direct
       let a := (mixed s letters he).choose
       have haSpec := (mixed s letters he).choose_spec
       obtain ⟨b, hb, hne, hPairBd⟩ := haSpec.2
-      have hAnc : anchorOf e = a := by simp only [anchorOf, e, dif_pos he, a]
+      have hAnc : anchorOf e = a := by
+        show (if ok : (some s, letters) ∈ tests then (mixed s letters ok).choose else letters 0) = a
+        split_ifs with h
+        · rfl
+        · exact absurd he h
       let B : Set ((i : Key) → Θ i) :=
         {v | |(pencil a (∑ i ∈ w.support, c i • frozen a i (v i))).det| ≤ tol}
       have hBmeas : MeasurableSet B := by
@@ -896,17 +906,21 @@ theorem twoSchedule_quartic_joint_avoidance_direct
         exact continuous_abs.measurable.comp ((hPencilCont a).measurable.comp
           (Finset.measurable_sum _ fun i _ =>
             ((hFrozenMeas a i).comp (measurable_pi_apply i)).const_smul (c i)))
-      let S : Finset Key := {a, b}
-      have hCard : S.card = 2 := by simp [S, hne]
-      have hSec := actual_raw_strata_sections' Θ μ U opened reserve rp floor S B hBmeas pair (by
+      let pS : Key → Prop := fun x => x = a ∨ x = b
+      have hne' : a ≠ b := hne
+      have hCard : Fintype.card {j : Key // pS j} = 2 :=
+        (Fintype.card_congr (twoRawLabels' a b hne')).symm.trans (Fintype.card_fin 2)
+      have hSec := actual_raw_strata_sections' Θ μ U opened reserve rp floor pS B hBmeas pair (by
         intro y
         let tail := (w.support.erase a).erase b
-        have hirrel (i : Key) (hi : i ∈ tail) : ¬ i ∈ S := by
+        have hirrel (i : Key) (hi : i ∈ tail) : ¬ pS i := by
           have d1 := Finset.mem_erase.mp hi
           have d2 := Finset.mem_erase.mp d1.2
-          simp [S, d1.1, d2.1]
+          rintro (rfl | rfl)
+          · exact d2.1 rfl
+          · exact d1.1 rfl
         let shift := ∑ i ∈ tail.attach, c i.val • frozen a i.val (y ⟨i.val, hirrel _ i.property⟩).val
-        let read := fun x : (i : {j : Key // j ∈ S}) → Θ i.val => (x ⟨a, by simp [S]⟩, x ⟨b, by simp [S]⟩)
+        let read := fun x : (i : {j : Key // pS j}) → Θ i.val => (x ⟨a, Or.inl rfl⟩, x ⟨b, Or.inr rfl⟩)
         let tested : Set (Θ a × Θ b) :=
           {z | |(pencil a (shift + c a • frozen a a z.1 + c b • frozen a b z.2)).det| ≤ tol}
         have htm : MeasurableSet tested := by
@@ -914,14 +928,14 @@ theorem twoSchedule_quartic_joint_avoidance_direct
           exact continuous_abs.measurable.comp ((hPencilCont a).measurable.comp
             ((measurable_const.add (((hFrozenMeas a a).comp measurable_fst).const_smul (c a))).add
               (((hFrozenMeas a b).comp measurable_snd).const_smul (c b))))
-        have hcoords (x : (i : {j : Key // j ∈ S}) → Θ i.val) :
+        have hcoords (x : (i : {j : Key // pS j}) → Θ i.val) :
             (∑ i ∈ w.support, c i • frozen a i
-              ((MeasurableEquiv.piEquivPiSubtypeProd Θ (· ∈ S)).symm (x, fun i => (y i).val) i)) =
+              ((MeasurableEquiv.piEquivPiSubtypeProd Θ pS).symm (x, fun i => (y i).val) i)) =
               shift + c a • frozen a a (read x).1 + c b • frozen a b (read x).2 := by
           let g := fun i => c i • frozen a i
-            ((MeasurableEquiv.piEquivPiSubtypeProd Θ (· ∈ S)).symm (x, fun i => (y i).val) i)
-          have haS : a ∈ S := by simp [S]
-          have hbS : b ∈ S := by simp [S]
+            ((MeasurableEquiv.piEquivPiSubtypeProd Θ pS).symm (x, fun i => (y i).val) i)
+          have haS : pS a := Or.inl rfl
+          have hbS : pS b := Or.inr rfl
           have hga : g a = c a • frozen a a (read x).1 := by
             simp [g, read, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, haS]
           have hgb : g b = c b • frozen a b (read x).2 := by
@@ -931,20 +945,20 @@ theorem twoSchedule_quartic_joint_avoidance_direct
             apply Finset.sum_congr rfl
             intro i _
             simp [g, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hirrel i.val i.property]
-          have hba : b ∈ w.support.erase a := Finset.mem_erase.mpr ⟨hne.symm, hb⟩
+          have hba : b ∈ w.support.erase a := Finset.mem_erase.mpr ⟨hne'.symm, hb⟩
           have s0 := Finset.sum_erase_add _ g haSpec.1
           have s1 := Finset.sum_erase_add _ g hba
           change (∑ i ∈ w.support, g i) = _
           rw [← s0, ← s1]
           change (∑ i ∈ tail, g i) + g b + g a = _
           rw [hgt, hga, hgb]; abel
-        have hsame : {x : (i : {j : Key // j ∈ S}) → Θ i.val |
-            (MeasurableEquiv.piEquivPiSubtypeProd Θ (· ∈ S)).symm (x, fun i => (y i).val) ∈ B} =
+        have hsame : {x : (i : {j : Key // pS j}) → Θ i.val |
+            (MeasurableEquiv.piEquivPiSubtypeProd Θ pS).symm (x, fun i => (y i).val) ∈ B} =
             read ⁻¹' tested := by
           ext x
           change |(pencil a _).det| ≤ tol ↔ |(pencil a _).det| ≤ tol
           rw [hcoords x]
-        have hpres := two_raw_labels_law' Θ μ a b hne
+        have hpres := two_raw_labels_law' Θ μ a b hne'
         rw [hsame, hpres.measureReal_preimage htm.nullMeasurableSet]
         exact hPairBd shift)
       rw [hCard] at hSec
@@ -964,7 +978,7 @@ theorem twoSchedule_quartic_joint_avoidance_direct
         (hSec.trans (le_add_of_nonneg_left (div_nonneg single.property reserve.property)))
   let source (a : Key) : MeasurableSpace Ω :=
     MeasurableSpace.comap (fun pick : Ω => pick a) inferInstance
-  have sourceMeas (a : Key) : source a ≤ inferInstance :=
+  have sourceMeas (a : Key) : source a ≤ (inferInstance : MeasurableSpace Ω) :=
     measurable_iff_comap_le.mp (measurable_pi_apply a)
   have independent : ProbabilityTheory.iIndep source mu :=
     (ProbabilityTheory.iIndepFun_pi (μ := law) (X := fun _ => id)
@@ -1027,7 +1041,11 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     let e : TwoScaleClusterTest Key := (some s, l)
     let a := (mixed s l he).choose
     have ha : a ∈ (twoScaleOccWord s l).support := (mixed s l he).choose_spec.1
-    have hAnc : anchorOf e = a := by simp only [anchorOf, e, dif_pos he, a]
+    have hAnc : anchorOf e = a := by
+      show (if ok : (some s, l) ∈ tests then (mixed s l ok).choose else l 0) = a
+      split_ifs with h
+      · rfl
+      · exact absurd he h
     refine ⟨a, heq ▸ ha, ?_⟩
     apply lt_of_not_ge
     intro hfail
