@@ -98,7 +98,7 @@ variable (G : RegisteredGridSpectrum L₁ U₁ U₁ U₁ ((0:Fin 2).castSucc) Cu
 /-- Use the same mean for every complete read. No field except the two
 mean prices is modified. -/
 theorem fresh_band_mean (reads : ∀ a, G.reads data a) :
-    let paid : QuarticComponentData n idx G.count :=
+    let paid :=
       {data with meanValue := μ.value, meanError := μ.error}
     ((book₁).meanMovement ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
     ((book₁).meanError ((0:Fin 2).castSucc) : ℝ) ≤ 3 ∧
