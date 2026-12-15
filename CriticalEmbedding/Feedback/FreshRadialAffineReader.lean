@@ -110,7 +110,7 @@ theorem affine_read_registered (x : X) (w : ℝ) (r : JX) (a : Fin (criticalDim 
     rw [linear_part]
   have decomp : freshScale w r =
       (∑ i, (r.1 i) • (w^2 • ((en i, (0:SX)) : JX))) + (0,r.2) := by
-    have sum : ∑ i, r.1 i • en i = r.1 := en.sum_repr r.1
+    have sum : ∑ i, r.1 i • en i = r.1 := (EuclideanSpace.basisFun (Fin n) ℝ).sum_repr r.1
     rw [show (∑ i, r.1 i • (w^2 • ((en i, (0:SX)) : JX))) =
         (w^2) • ∑ i, r.1 i • ((en i, (0:SX)) : JX) from by
           rw [Finset.smul_sum]
@@ -121,7 +121,12 @@ theorem affine_read_registered (x : X) (w : ℝ) (r : JX) (a : Fin (criticalDim 
     change (∑ i, r.1 i • ((en i, (0:SX)) : JX)) = (r.1,0) at inc
     rw [inc]
     change (w^2 • r.1,r.2) = ((w^2 • r.1,w^2 • (0:SX)) : JX) + (0,r.2)
-    simp
+    have vanish : w^2 • (0:SX) = 0 := by
+      refine ContinuousLinearMap.ext fun t => ?_
+      change w^2 • (0:X) = 0
+      exact smul_zero _
+    rw [vanish]
+    exact Prod.ext (add_zero _).symm (zero_add _).symm
   change A (freshScale w r) a = _
   rw [decomp,map_add,map_sum]
   let πa : Y →L[ℝ] ℝ := EuclideanSpace.proj a
@@ -130,7 +135,7 @@ theorem affine_read_registered (x : X) (w : ℝ) (r : JX) (a : Fin (criticalDim 
   apply congrArg (fun t => t + homogeneousStress j (fun _ => (0:Y)) r.2 0
     (nativeAmbientRows basis j μ G frame strength x a))
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul,map_smul]
+  rw [map_smul A,map_smul A,map_smul πa,map_smul πa]
   change r.1 i * (w^2 * A (en i,0) a) = _
   rw [const]
 
@@ -153,10 +158,13 @@ theorem affine_read_early {J : ℕ} {M : ℝ} (pos : 0 ≤ M) :
   let component (r : JX) := (∑ i, |r.1 i| * M) + ‖stress r‖ * M
   let whole (r : JX) := ∑ a, ‖axis a‖ * component r
   let embed := fun i => ContinuousLinearMap.smulRightL ℝ JX Y (b.coord i).toContinuousLinearMap
-  let total := ∑ i, ‖embed i‖ * whole (b i)
+  let charge := fun i => @Norm.norm _
+    (ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := Y) (F := JY)) (embed i)
+  let total := ∑ i, charge i * whole (b i)
   refine ⟨total,?_,?_⟩
   · unfold total whole component
-    exact Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _)
+    exact Finset.sum_nonneg fun i _ => mul_nonneg
+      (show 0 ≤ charge i from ContinuousLinearMap.opNorm_nonneg (E:=Y) (F:=JY) (embed i))
       (Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _)
         (add_nonneg (Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) pos)
           (mul_nonneg (norm_nonneg _) pos)))
@@ -175,10 +183,10 @@ theorem affine_read_early {J : ℕ} {M : ℝ} (pos : 0 ≤ M) :
     apply ForcingJet.congr op sub (ForcingJet.sum op sub Finset.univ _
       (fun a => ‖axis a‖ * component r) (fun a _ => each a))
     intro x _
-    exact (eo.sum_repr (R x r)).symm
-  have basisJets := fun i => ForcingJet.linear op sub (embed i) (value (b i))
-  refine ForcingJet.congr op sub (ForcingJet.sum op sub Finset.univ _
-    (fun i => ‖embed i‖ * whole (b i)) (fun i _ => basisJets i)) ?_
+    exact ((EuclideanSpace.basisFun (Fin (criticalDim n)) ℝ).sum_repr (R x r)).symm
+  have basisJets := fun i => ForcingJet.linear (V:=Y) (P:=JY) op sub (embed i) (value (b i))
+  refine ForcingJet.congr (V:=JY) op sub (ForcingJet.sum (V:=JY) op sub Finset.univ _
+    (fun i => charge i * whole (b i)) (fun i _ => basisJets i)) ?_
   intro x _
   refine ContinuousLinearMap.ext fun r => ?_
   rw [ContinuousLinearMap.sum_apply]
