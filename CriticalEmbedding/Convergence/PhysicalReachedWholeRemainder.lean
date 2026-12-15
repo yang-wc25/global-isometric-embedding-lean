@@ -19,6 +19,34 @@ set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 150000
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
+private abbrev ordinaryWholeDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] ordinaryWholeDualSeminorm
+
+private abbrev ordinaryWholeFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev ordinaryWholeFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] ordinaryWholeFormNorm ordinaryWholeFormSeminorm
+
+private abbrev ordinaryWholeFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] ordinaryWholeFormSpace
+
+private abbrev ordinaryWholeReadNorm (W V : Type*) [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] : Norm (ChartForm W →L[ℝ] StrongDual ℝ V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm W) (F := StrongDual ℝ V)
+
+attribute [local instance 2450] ordinaryWholeReadNorm
+
 variable {n N : ℕ}
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -80,7 +108,8 @@ theorem full_signed_transport_scale (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
   have nn:0≤t:=by unfold t;positivity
   have hr:0≤R:=mul_nonneg (mul_nonneg nn hg) (slowInverseMajorant_nonneg
     (inv_nonneg.mpr hG.le) (mul_nonneg nn (sq_nonneg _)) N)
-  have hH:0≤H:=by unfold H;positivity
+  have nr : 0≤‖integerFeedbackStressRead j‖ := (integerFeedbackStressRead j).opNorm_nonneg
+  have hH:0≤H:=mul_nonneg (mul_nonneg nr (mul_nonneg (mul_nonneg nn hr) hg)) hv
   obtain ⟨U,hU,primary⟩:=signed_primary_price j N V A H C hv ha hH hc
   let L:=complementTotalCost j N A V C cG G₀
   have tensorNN:0≤chargeTensorFee j:=chargeTensorFee_nonneg j
@@ -98,7 +127,7 @@ theorem full_signed_transport_scale (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
     refine source.increase ?_
     rw [LinearIsometryEquiv.norm_map]
     refine (mul_le_mul_of_nonneg_left ((norm_le_pi_norm β i).trans right)
-      (show 0≤‖integerFeedbackStressRead j‖*(t*R*(G₀/(w:ℝ))) by positivity)).trans_eq ?_
+      (mul_nonneg nr (mul_nonneg (mul_nonneg nn hr) (div_nonneg hg hw.le)))).trans_eq ?_
     unfold H
     ring
   have f:=primary w d Ω K c P u ξ β 1 conn χ F op inside cvx center width freq right
