@@ -97,7 +97,7 @@ def freshRadial_live_cell : OrdinaryRecursionMaterial N c Addr := by
     obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,dom,_⟩ := work p.1 hp.1.1
     obtain ⟨mem,_,rank⟩ := dom (inc p) hp.2
     rw [eq]
-    exact ((rank _ mem).mp rfl).1
+    exact ((rank _ mem).mpr rfl).1
 
 theorem freshRadial_live_read (b : Module.Basis (Fin n) ℝ (N.row o).ker) (p : Addr)
     (subc : c.domain ⊆ N.domain) (hz : p.1 ∈ U) (hc : p.1 ∈ c.domain)

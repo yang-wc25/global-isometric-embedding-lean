@@ -78,7 +78,7 @@ theorem freshRadial_columns_continuous (K₀ : Set Param) (rg : cell.smoothOnGua
       ContinuousOn (fun p => f p l i a) K₀ := by
     have col := (contractionKernelCovectorOperator tensor.toLinearMap).contDiff.comp_contDiffOn
       ((rg.1 l).mono sub)
-    exact (Axes.coord i).toContinuousLinearMap.continuous.comp_continuousOn
+    exact ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.coord i).toContinuousLinearMap.continuous.comp_continuousOn
       (col.clm_apply ((rg.2.1 a).mono sub)).continuousOn
   have first (i : Fin n) (a : Fin 2) : ContinuousOn (fun p => A p i a) K₀ := by
     have eq : (fun p => A p i a) = fun p => (f p 0 i a:ℂ) + (f p 1 i a:ℂ)*Complex.I :=
