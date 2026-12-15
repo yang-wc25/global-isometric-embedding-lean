@@ -41,9 +41,9 @@ open Installation.FirstJetClass Installation.PolarGap Installation.NativeAcceler
 before a determinant or an inverse on that word is considered. -/
 theorem _root_.CriticalEmbedding.Convergence.MixedWordNativeSource.folded_input
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
-    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {L : MixedPhysicalSite Key ι n M}
-    {«D» : MixedIntegerWord Key ι S F n q} {U V Z : MixedPhysicalWeight Key n M}
+    {F «ι» : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype «ι»]
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {L : MixedPhysicalSite Key «ι» n M}
+    {«D» : MixedIntegerWord Key «ι» S F n q} {U V Z : MixedPhysicalWeight Key n M}
     {grade : Fin 3} {N : ℕ} {mask : X → ℝ}
     (native : MixedWordNativeSource tensor «D» L U V Z grade N mask)
     (op : IsOpen «D».domain) (inside : «D».domain ⊆ (L.chart «D».source).target)
@@ -243,8 +243,8 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price_of
     (positive : ∀ u : S, u ≠ 0 → 0 < met u u) (N : ℕ)
     (R₀ R_B F₀ E₀ : ℝ) (hR : 0 ≤ R₀) (hinv : 0 ≤ R_B)
     (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
-    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
-      (site : MixedPhysicalSite Key ι n M) («D» : MixedIntegerWord Key ι S F n q)
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ {F «ι» : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype «ι»]
+      (site : MixedPhysicalSite Key «ι» n M) («D» : MixedIntegerWord Key «ι» S F n q)
       (U V Z : MixedPhysicalWeight Key n M) (grade : Fin 3) (mask : X → ℝ),
       let W := «D».withFoldedSource tensor site U V Z grade mask
       let e := site.chart «D».source
@@ -268,7 +268,7 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price_of
   let price := (2:ℝ)^N*liftFee*(1/2*(1+(2:ℝ)^N*projectionFee))
   have priceNonneg : 0 ≤ price := by dsimp only [price]; positivity
   refine ⟨price,priceNonneg,?_⟩
-  intro F ι _ _ _ site «D» U V Z grade mask W e G b B source ν native op inside sample small cG G₀ geo im
+  intro F «ι» _ _ _ site «D» U V Z grade mask W e G b B source ν native op inside sample small cG G₀ geo im
   have narrow : (b:ℝ) ≤ 1 := by simpa only [b,Real.sqrt_one] using Real.sqrt_le_sqrt small
   have lift := buyLift b narrow site.slope cG G₀ G «D».frame «D».strength «D».domain «D».samples op sample geo
   have projection := buyProjection b «D».domain «D».samples B op sample geo.onto geo.rowSmooth
@@ -298,8 +298,8 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price
     (positive : ∀ u : S, u ≠ 0 → 0 < met u u) (N : ℕ)
     (H₀ R₀ R_B F₀ E₀ : ℝ) (hH : 0 ≤ H₀) (hR : 0 ≤ R₀) (hinv : 0 ≤ R_B)
     (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
-    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
-      (site : MixedPhysicalSite Key ι n M) («D» : MixedIntegerWord Key ι S F n q)
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ {F «ι» : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype «ι»]
+      (site : MixedPhysicalSite Key «ι» n M) («D» : MixedIntegerWord Key «ι» S F n q)
       (U V Z : MixedPhysicalWeight Key n M) (grade : Fin 3) (mask : X → ℝ),
       let W := «D».withFoldedSource tensor site U V Z grade mask
       let e := site.chart «D».source
@@ -319,7 +319,7 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price
   obtain ⟨fee,nn,buy⟩ := Endpoint.exists_folded_normal_envelope_price_of_positive_rows
     (n:=n) (q:=q) (M:=M) tensor met positive N R₀ R_B F₀ E₀ hR hinv hF hE
   refine ⟨fee,nn,?_⟩
-  intro F ι _ _ _ site «D» U V Z grade mask W e G b B source ν native op inside sample small cG G₀ geo _
+  intro F «ι» _ _ _ site «D» U V Z grade mask W e G b B source ν native op inside sample small cG G₀ geo _
   exact buy site «D» U V Z grade mask native op inside sample small cG G₀ geo
 
 #print axioms CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price
