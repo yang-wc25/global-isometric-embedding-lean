@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PhysicalMomentCells
 import CriticalEmbedding.Feedback.Neon2TwoScaleCarrierBridge
 import CriticalEmbedding.Feedback.HistoryLayerNeighbors
 import CriticalEmbedding.Convergence.PhysicalSamplingParameterChoice
@@ -1259,6 +1260,476 @@ theorem twoScale_visible_carrier_all_four_stages_of_joint_lll
   exact hRealize base hAtlas hWin hAmp hComp u hU
     familyL familyR sL sR slotL slotR owner center point active pencil
     (fun a => drawField a (pick a).val) hRoom hFits hSchedL hSchedR hDetTests
+
+
+open CriticalEmbedding.Endpoint.PhysicalAngles
+open CriticalEmbedding.Phase1 CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Endpoint.GaussianPrimary
+
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+/-- Fix the *actual* paid filter before reading a right-hand tensor.
+For an assigned cover the guard is one; `realize_joint_room` then
+bounds the sole history factor from below. No nonvanishing of a cut,
+density, Jacobian, or uncharged mark weight is required. -/
+theorem scheduled_paid_points
+    {I P : Type*} [Fintype I]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}
+    {site : MixedPhysicalSite Reg L n M} {i : L} {σ : ℝ}
+    {F : M → CriticalEmbedding.E (criticalDim n)}
+    {chart₀ : NormalMeanChart S k F (site.chart i) σ}
+    {A : (z : chart₀.domain) → PhysicalMeanCover chart₀ z.1 z.2 Kθ}
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (C : ℝ) (degree : ℕ) (r d : Pos) (W : X → ℝ)
+    (family : I → PhysicalStencil (samplingProbability G.law₀) n r)
+    (plateau : ∀ z b, (A z).guard b = 1)
+    (cover : ∀ a, tsupport (family a).cut ⊆ chart₀.domain)
+    (active : ∀ a, tsupport (family a).cut ⊆ (G.plan a).tube.centerWindow) :
+    let bill (p : PhysicalStencil.Labels family) : ℝ :=
+      let a := p.1
+      let x := (family a).centre p.2
+      let θ := (family a).angle p.2
+      ((r:ℝ) / d)^n * ((family a).weight p.2 *
+        (G.law₀.real univ * (W x * (family a).cut x) * (G.weights a x θ : ℝ) *
+          (G.jacobian a x * ((G.menu a).mark θ ((d:ℝ),x)).weight)))
+    let fixed := Finset.univ.filter (fun p => bill p ≠ 0)
+    ∀ T : SymmetricTensorSection (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M),
+    (∀ (z : chart₀.domain) b j, (A z).guard b = 1 →
+      1/2 ≤ G.historyIntensity pol T C degree d z b j) →
+    G.paidPoints pol T C degree r d W family = fixed := by
+  intro bill fixed T live
+  apply Finset.ext
+  intro p
+  have hx := (family p.1).centre_mem p.2
+  have hz := cover p.1 hx
+  have link := G.history_multipliers pol T C degree p.1 d
+    ((family p.1).centre p.2) hz (active p.1 hx) ((family p.1).angle p.2)
+  let z : chart₀.domain := ⟨(family p.1).centre p.2,hz⟩
+  have nz := ne_of_gt (lt_of_lt_of_le (by norm_num : (0:ℝ) < 1/2)
+    (live z (G.labels z p.1).1 (G.labels z p.1).2 (plateau z _)))
+  dsimp only at link
+  dsimp only [z] at nz
+  simp only [fixed, SpatialGaussianFamily.paidPoints, Finset.mem_filter,
+    SpatialGaussianFamily.stencilMass, SpatialGaussianFamily.siteMass,
+    SpatialGaussianFamily.siteFactor, bill, link, mul_eq_zero, nz, false_or]
+
+/-- The common paid filters determine the full sigma enumeration used
+for a band. In particular, after the count cast, the original room and
+its *entire* input label (sheet, lattice site, node) agree pointwise. -/
+theorem scheduled_paid_order {cnt : ℕ} {Label₀ : Fin cnt → Type*}
+    (fixed kept : ∀ i, Finset (Label₀ i)) (same : ∀ i, kept i = fixed i) :
+    let count := fun (f : ∀ i, Finset (Label₀ i)) =>
+      Fintype.card (Σ i : Fin cnt, ↥(f i))
+    let read₀ : ∀ f : ∀ i, Finset (Label₀ i), Fin (count f) → Σ i, Label₀ i :=
+      fun f j =>
+        let p := (Fintype.equivFin (Σ i : Fin cnt, ↥(f i))).symm j
+        ⟨p.1,p.2.val⟩
+    ∃ eq : count kept = count fixed,
+      ∀ j, read₀ kept j = read₀ fixed (Fin.cast eq j) := by
+  intro count read₀
+  have e : kept = fixed := funext same
+  subst kept
+  exact ⟨rfl,fun _ => rfl⟩
+
+#print axioms scheduled_paid_points
+#print axioms scheduled_paid_order
+
+/-- Load the two actual smooth fields on preassigned slots, with no
+change to the wavelength or the ordering of those slots. -/
+def scheduledReload (seed actualBand : PhysicalBand n M) (same : actualBand.count = seed.count) :
+    PhysicalBand n M where
+  count := seed.count
+  primary := {
+    realPosition := fun j => actualBand.primary.realPosition (Fin.cast same.symm j)
+    imagPosition := fun j => actualBand.primary.imagPosition (Fin.cast same.symm j)
+    realSmooth := fun j => actualBand.primary.realSmooth (Fin.cast same.symm j)
+    imagSmooth := fun j => actualBand.primary.imagSmooth (Fin.cast same.symm j) }
+  wavelength := seed.wavelength
+  normals := actualBand.normals
+  field := actualBand.field
+
+/-- Not a replacement source: the reloaded band is the actual response,
+including both spatial positions and every normal. -/
+theorem scheduled_reload_eq (seed actualBand : PhysicalBand n M)
+    (same : actualBand.count = seed.count)
+    (clocks : ∀ j, actualBand.wavelength (Fin.cast same.symm j) = seed.wavelength j) :
+    scheduledReload seed actualBand same = actualBand := by
+  rcases seed with ⟨z,pk,wv,r,g⟩
+  rcases actualBand with ⟨z',pk',wv',r',g'⟩
+  change z' = z at same
+  subst z'
+  have waves : wv' = wv := funext clocks
+  subst wv'
+  rfl
+#print axioms scheduled_reload_eq
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxRecDepth 5000 in
+set_option synthInstance.maxSize 4096 in
+set_option maxHeartbeats 4400000 in
+/-- Use the *actual* positive rule at each (level, room, sheet, lattice
+point). Each column witnesses one LLL coordinate, never a new independent
+copy of a marked angle. The incoming cells are those of the original
+product body, before weighting. Remove the ordinary forbidden sets first.
+Position fields and the late right response may depend on the resulting
+rules. The right load has to justify its own cover, count and clocks.
+The two-column common-shift determinant estimate is still an input on
+these exact laws; an estimate on a radial extension is not enough. -/
+theorem twoSchedule_signed_room_carriers
+    [MeasurableSpace Cov] [BorelSpace Cov]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
+    (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
+    (carried : ∀ i, tsupport (atlas.part i) ⊆ win.window i)
+    (collar : MaterialPhaseCollar atlas win.window)
+    (posL : 0 < levelsL) (posR : 0 < levelsR) (m₀ : ℕ)
+    {A ε fee value graph row inverse α feeG : ℝ}
+    (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) (vn : 0 ≤ value)
+    (hg : 1 ≤ graph) (rn : 0 ≤ row) (up : 0 ≤ inverse) (ap : 0 < α) :
+    let depth := nativeGridFeedbackDepth n stage
+    let Jmax := quarticFeedbackOrder m₀ depth
+    ∃ rawRates : Fin 3 → MixedInverseRates,
+    ∃ kernels : Fin 3 → MaterialGridKernelCosts,
+    (∀ i : Fin 3, MaterialGridKernelCosts.rates basis (rawRates i) = rawRates i) ∧
+    ∃ det : ℝ, 1 ≤ det ∧
+    ∀ (par : PhysicalFeedbackParameters n stage),
+    ∀ (qL capL qR capR : ℕ) (reserve : ℝ≥0), 0 < reserve →
+    ∃ limit : Pos,
+    ∀ base : MixedPhysicalSite Reg L n M, base.atlas = atlas → base.window = win.window →
+    base.amplitude ≤ (limit : ℝ) →
+    (∀ (i j : L) (p y : M),
+      p ∈ base.window j → p ∈ base.window i → y ∈ (base.chart i).source →
+      (base.scale : ℝ) * dist (base.chart i y) (base.chart i p) ≤ ε →
+      y ∈ (base.chart j).source ∧
+        dist (base.chart j y) (base.chart j p) ≤ A * dist (base.chart i y) (base.chart i p)) →
+    let h := base.amplitude
+    let e := blockExponent stage
+    let halo := ((A + 1) * 2) * h ^ (e / 2 - par.β)
+    let ref := h ^ (e + 2 * par.β)
+    ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
+    ∀ {StationL : Fin levelsL → Type*} {StationR : Fin levelsR → Type*}
+      [∀ t, Fintype (StationL t)] [∀ t, Fintype (StationR t)],
+    let Addr := (Σ t, StationL t) ⊕ (Σ t, StationR t)
+    let degree : Addr → ℕ := Sum.elim (fun _ => qL) (fun _ => qR)
+    let cap : Addr → ℕ := Sum.elim (fun _ => capL) (fun _ => capR)
+    ∀ (size : ∀ i, Fin (cap i + 1)),
+    let slots := fun i => (size i).val
+    let BankL := fun t => Σ i : StationL t, Fin (slots (Sum.inl ⟨t,i⟩))
+    let BankR := fun t => Σ i : StationR t, Fin (slots (Sum.inr ⟨t,i⟩))
+    let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
+    let ticket : Key → Σ i, Fin (slots i) := Sum.elim
+      (fun a => ⟨Sum.inl ⟨a.1,a.2.1⟩,a.2.2⟩) (fun a => ⟨Sum.inr ⟨a.1,a.2.1⟩,a.2.2⟩)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
+    ∀ (V : Addr → Type*) [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)]
+      [∀ i, FiniteDimensional ℝ (V i)] [∀ i, MeasurableSpace (V i)] [∀ i, BorelSpace (V i)]
+      (body : ∀ i, Set (V i)) (law : ∀ i, Measure (body i)) [∀ i, IsFiniteMeasure (law i)]
+      (cells : ∀ i, Fin (slots i) → Set (body i)),
+    (∀ i l, MeasurableSet (cells i l) ∧ 2 * (reserve : ℝ) ≤ (law i).real (cells i l)) →
+    (∀ i, JointMomentCells (body i) (law i) (degree i) (slots i) (cells i)) →
+    let Rule := fun i => PositiveMomentRule (samplingProbability (law i))
+      (polynomialMoments (polynomialMomentExponent (σ := Axes (V i)) (degree i))
+        (coords (body i))) (slots i)
+    let Θ := fun a : Key => ↥(body (ticket a).1)
+    let μ := fun a : Key => law (ticket a).1
+    ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
+      (pencil : Key → Cov → Matrix (Fin n) (Fin n) ℝ),
+    (∀ a, Continuous (fun ξ => (pencil a ξ).det)) →
+    ∀ (ordBad : ∀ a, Set (Θ a))
+      (drawField : ∀ a : Key, Θ a → X → Cov),
+    let zone := historyVisibleZone base.chart owner point active halo
+    let chart := fun a => base.chart (owner a)
+    let frozenOf := fun a b (θ : Θ b) =>
+      let cross := ((chart b) : M → X) ∘ ((chart a).symm : X → M)
+      (drawField b θ (cross (point a))).comp (fderiv ℝ cross (point a))
+    (∀ a b, Measurable (frozenOf a b)) →
+    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ active a) →
+    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆
+      (chart a).target ∩ (chart a).symm ⁻¹' base.window (owner a)) →
+    ∀ (m : ℕ) (pair : ℝ≥0),
+    (∀ a, (zone a).card ≤ m) →
+    (∀ a, (μ a).real (ordBad a) ≤ reserve) →
+    (∀ (s : Fin 4 → Fin 3) (letters : Fin 4 → Key),
+      (some s, letters) ∈ twoScaleClusterTests zone →
+      let w := twoScaleOccWord s letters
+      let c := fun i => (w i : ℝ) * (ref / (width i) ^ 2)
+      ∃ a ∈ w.support, ∃ b ∈ w.support, a ≠ b ∧ ∀ shift : Cov,
+        ((μ a).prod (μ b)).real {x : Θ a × Θ b |
+          |(pencil a (shift + c a • frozenOf a a x.1 + c b • frozenOf a b x.2)).det| ≤
+            h ^ par.detLoss} ≤ pair) →
+    Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) *
+      ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1 →
+    ∃ pick : ∀ a : Key, Θ a, ∃ packet : ∀ i, Rule i,
+      (∀ i, slots i ≤ cap i ∧
+        (∑ j, (law i).real univ * (packet i).weight j) = (law i).real univ ∧
+        ∀ j, (packet i).node j ∈ cells i j) ∧
+      (∀ a, (packet (ticket a).1).node (ticket a).2 = pick a ∧ pick a ∉ ordBad a) ∧
+      let draw := fun a => drawField a (pick a)
+      ∀ (familyL : Fin levelsL → PhysicalBand n M)
+        (sL : Fin levelsL → ℝ) (countR : Fin levelsR → ℕ)
+        (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
+        (slotR : ∀ t, Fin (countR t) ↪ BankR t),
+      (∀ t j, (familyL t).wavelength j = (bandWidth par levelsL h (t.val + 1)) ^ 2) →
+      let familyR : Fin levelsR → PhysicalBand n M := fun t =>
+        { count := countR t
+          primary := {
+            realPosition := fun _ _ => 0
+            imagPosition := fun _ _ => 0
+            realSmooth := fun _ => contMDiff_const
+            imagSmooth := fun _ => contMDiff_const }
+          wavelength := fun _ => (bandWidth par levelsR h (t.val + 1)) ^ 2
+          normals := 0
+          field := Fin.elim0 }
+      let idx := twoScaleRetainedIndex familyL familyR slotL slotR
+      let U := PhysicalBand.total familyL sL
+      let srcL := fun j => owner (idx (Sum.inl j))
+      let srcR := fun j => owner (idx (Sum.inr j))
+      let letterL := fun j => draw (idx (Sum.inl j)) (point (idx (Sum.inl j)))
+      let letterR := fun j => draw (idx (Sum.inr j)) (point (idx (Sum.inr j)))
+      let offsetL := fun j => -(letterL j (point (idx (Sum.inl j))))
+      let offsetR := fun j => -(letterR j (point (idx (Sum.inr j))))
+      let φ := twoScalePad
+        (fun j => (collar.affine base.center base.scale (srcL j) (letterL j) (offsetL j)).phase)
+        (fun j => (collar.affine base.center base.scale (srcR j) (letterR j) (offsetR j)).phase) 0
+      let tune := twoScalePad (PhysicalBand.wave familyL) (PhysicalBand.wave familyR) 1
+      let site := base.withMaterialPhases φ tune
+      ∀ (coverU : MixedPrimaryCover site U),
+      (∀ j, let a := idx (Sum.inl j)
+        point a ∈ (chart a).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+        (∀ x ∈ (site.chart (coverU.source j)).symm '' coverU.body j,
+          x ∈ site.window (owner a) ∧ ‖chart a x - point a‖ ≤ width a * (2 / h ^ par.β)) ∧
+        ∀ p ∈ closedBall (center a) (8 * (u : ℝ)), ‖draw a p‖ ≤ value ∧
+          ‖letterL j - draw a p‖ ≤ (fee / (u : ℝ)) * dist (point a) p) →
+      (∀ j, let a := idx (Sum.inr j)
+        point a ∈ (chart a).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+        ∀ p ∈ closedBall (center a) (8 * (u : ℝ)), ‖draw a p‖ ≤ value ∧
+          ‖letterR j - draw a p‖ ≤ (fee / (u : ℝ)) * dist (point a) p) →
+      ∀ {order Q : ℕ}, Jmax ≤ order → Jmax ≤ Q →
+      ∀ (N : ∀ a, NormalMeanChart S k base.reference (chart a) base.σ)
+        (metric : S ≃L[ℝ] StrongDual ℝ S) (domain : Key → Set X),
+      (∀ a, (N a).stress = tensor ∧
+        PurchasedNormalRowBounds (N a) metric order (domain a) (128 * (u : ℝ)) row inverse ∧
+        closedBall (center a) (8 * (u : ℝ)) ⊆ domain a ∧ domain a ⊆ (N a).domain) →
+      (∀ a : Key,
+        ∃ old : ((N a).row (point a)).ker ≃ₗᵢ[ℝ] X, ∀ ξ : Cov,
+          |(pencil a ξ).det| ≤ graph * |(materialGridCenterMatrix tensor dual basis
+            ((N a).row (point a)) old ξ).det|) →
+      (∀ o : L, let G := site.G ∘ ((site.chart o).symm : X → M)
+        (∀ z ∈ site.obs o, ∀ w : X, α ^ 2 * ‖w‖ ^ 2 ≤ ‖fderiv ℝ G z w‖ ^ 2) ∧
+        (∀ j ≤ Q, ∀ z ∈ site.obs o, (Real.sqrt ref) ^ j * ‖iteratedFDeriv ℝ (j + 1) G z‖ ≤ feeG)) →
+      ∀ (origins : L → X) (mesh : Pos), (mesh : ℝ) = Real.sqrt (h ^ e) →
+      ∀ (o : L) (cell : Fin n → ℤ),
+      let z := nativeGridCenter (origins o) mesh cell
+      let ball₀ := closedBall z (materialGridRadius n mesh)
+      let mask := physicalGridSourceBody site.atlas site.center site.scale origins mesh o cell
+      let winCell := nativeGridPaletteWindow site origins mesh o cell
+      let palU := fourierCellPrimaryPalette site U coverU o winCell
+      ball₀ ⊆ site.obs o →
+      ((∀ l ∈ selectedReturnWordSet palU 2 mask (site.forcing U U U 0 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 0) (kernels 0)
+          (quarticFeedbackSourceOrder m₀ depth 0) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) ∧
+      (∀ Y : MixedPhysicalWeight Reg n M, site.uses Y (site.forcing U U U 0) →
+       ∀ l ∈ selectedReturnWordSet palU 3 mask (site.forcing U Y U 1 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 1) (kernels 1)
+          (quarticFeedbackSourceOrder m₀ depth 1) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det)))) ∧
+      ∀ (sR : Fin levelsR → ℝ)
+        (response : Fin levelsR → PhysicalBand n M)
+        (same : ∀ t, (response t).count = (familyR t).count),
+      (∀ t j, (response t).wavelength j = (bandWidth par levelsR h (t.val + 1)) ^ 2) →
+      let loaded := fun t => scheduledReload (familyR t) (response t) (same t)
+      let installedIndex := twoScaleRetainedIndex familyL loaded slotL slotR
+      let fromKey := fun a => (collar.affine base.center base.scale (owner a)
+        (draw a (point a)) (-(draw a (point a) (point a)))).phase
+      loaded = response ∧
+      PhysicalBand.read loaded = PhysicalBand.read familyR ∧
+      historyRetainedIndex loaded slotR = historyRetainedIndex familyR slotR ∧
+      installedIndex = idx ∧
+      (∀ j, let a := installedIndex j
+        (packet (ticket a).1).node (ticket a).2 = pick (idx j)) ∧
+      (twoScalePad (fun j => fromKey (installedIndex (Sum.inl j)))
+        (fun j => fromKey (installedIndex (Sum.inr j))) 0 = φ) ∧
+      (twoScalePad (PhysicalBand.wave familyL) (PhysicalBand.wave loaded) 1 = tune) ∧
+      let P₀ := relabelToRight (PhysicalBand.total loaded sR)
+      ∀ (coverP : MixedPrimaryCover site P₀),
+      (∀ j, let a := idx (Sum.inr j)
+        ∀ x ∈ (site.chart (coverP.source j)).symm '' coverP.body j,
+          x ∈ site.window (owner a) ∧ ‖chart a x - point a‖ ≤ width a * (2 / h ^ par.β)) →
+      let palP := fourierCellPrimaryPalette site P₀ coverP o winCell
+      ∀ c : ℝ, let P := scaleMixedWeight P₀ c
+      (∀ l ∈ selectedReturnWordSet (palU ∪ palP) 3 mask (site.forcing U P U 1 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 1) (kernels 1)
+          (quarticFeedbackSourceOrder m₀ depth 1) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) ∧
+      (∀ Y Z R : MixedPhysicalWeight Reg n M,
+        site.uses Y (site.forcing U U U 0) →
+        site.uses Z (site.forcing U Y U 1) →
+        site.uses R (site.forcing U P U 1) →
+        ∀ l ∈ selectedReturnWordSet (palU ∪ palP) 4 mask
+          (site.forcing U (appendMixedWeight Y P) (appendMixedWeight Z R) 2 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 2) (kernels 2)
+          (quarticFeedbackSourceOrder m₀ depth 2) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) := by
+  intro depth Jmax
+  have hJp : 1 ≤ Jmax := by
+    unfold Jmax quarticFeedbackOrder
+    omega
+  obtain ⟨request, quote, stable, det, one, build⟩ :=
+    twoScale_visible_carrier_paid_of_word (k := k) (stage := stage) (feeG := feeG)
+      (levelsL := levelsL) (levelsR := levelsR)
+      tensor dual basis atlas win carried collar posL posR Jmax hJp
+      big ep fnn vn hg rn up ap
+  refine ⟨fun _ => request,fun _ => quote,fun _ => stable,det,one,?_⟩
+  intro par qL capL qR capR reserve rp
+  obtain ⟨limit, hRealize⟩ := build request quote (mixedInverseRates_paidBy_refl request) le_rfl le_rfl le_rfl par
+  refine ⟨limit, ?_⟩
+  intro base hAtlas hWin hAmp hComp h e halo ref u hU
+    StationL StationR _ _ Addr degree cap size slots BankL BankR Key ticket width
+    V _ _ _ _ _ body law lawFinite cells openCost exactness Rule Θ μ
+    owner center point active pencil hPencilCont ordBad drawField zone chart frozenOf
+    hFrozenMeas hRoom hFits m pair hZone hOrd hPair hLLL
+  let cell := fun a : Key => cells (ticket a).1 (ticket a).2
+  letI (a : Key) : IsFiniteMeasure (μ a) := lawFinite (ticket a).1
+  let W := fun a : Key => cell a \ toMeasurable (μ a) (ordBad a)
+  have clippedMeas (a : Key) : MeasurableSet (W a) :=
+    (openCost (ticket a).1 (ticket a).2).1.diff
+      (measurableSet_toMeasurable _ _)
+  have floor (a : Key) : (reserve:ℝ≥0∞) ≤ μ a (W a) := by
+    let B := toMeasurable (μ a) (ordBad a)
+    have sub : cell a ⊆ W a ∪ B := by
+      intro z hz
+      by_cases hit : z ∈ B
+      · exact Or.inr hit
+      · exact Or.inl ⟨hz,hit⟩
+    have bound : μ a (cell a) ≤ μ a (W a) + μ a (ordBad a) := by
+      have p := (measure_mono (μ := μ a) sub).trans (measure_union_le _ _)
+      dsimp only [B] at p
+      rwa [measure_toMeasurable (μ := μ a) (ordBad a)] at p
+    have total := ENNReal.toReal_mono
+      (ENNReal.add_ne_top.mpr ⟨measure_ne_top _ _,measure_ne_top _ _⟩) bound
+    rw [ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)] at total
+    have lower : 2 * (reserve : ℝ) ≤ (μ a (cell a)).toReal :=
+      (openCost (ticket a).1 (ticket a).2).2
+    have high : (μ a (ordBad a)).toReal ≤ (reserve : ℝ) := hOrd a
+    have low : (reserve : ℝ≥0∞).toReal ≤ (μ a (W a)).toReal := by
+      rw [ENNReal.coe_toReal]
+      linarith only [total,lower,high]
+    simpa only [ENNReal.ofReal_toReal ENNReal.coe_ne_top,
+      ENNReal.ofReal_toReal (measure_ne_top (μ a) (W a))] using ENNReal.ofReal_le_ofReal low
+  have clean : ∀ a, (μ a).real (∅ : Set (Θ a)) ≤ ((0:ℝ≥0):ℝ) := by simp
+  obtain ⟨x,_,detTests⟩ := twoSchedule_quartic_joint_avoidance_direct
+    Θ μ W clippedMeas reserve rp floor pencil hPencilCont (fun _ => ∅)
+    frozenOf hFrozenMeas (fun a => (width a)^2) ref (h^par.detLoss)
+    zone m hZone 0 pair clean hPair
+    (by simpa only [NNReal.coe_zero,zero_div,zero_add] using hLLL)
+  let pick : ∀ a : Key, Θ a := fun a => (x a).val
+  let node : ∀ i, Fin (slots i) → body i :=
+    fun i => by
+      rcases i with (⟨t,d⟩|⟨t,d⟩)
+      · exact fun l => pick (Sum.inl ⟨t,d,l⟩)
+      · exact fun l => pick (Sum.inr ⟨t,d,l⟩)
+  have hit : ∀ i, ∀ l, node i l ∈ cells i l := by
+    rintro (⟨t,d⟩|⟨t,d⟩) l
+    · exact (x (Sum.inl ⟨t,d,l⟩)).property.1
+    · exact (x (Sum.inr ⟨t,d,l⟩)).property.1
+  have existsRule (i : Addr) : ∃ P : Rule i, P.node = node i ∧
+      (∑ j, (law i).real univ * P.weight j) = (law i).real univ := by
+    obtain ⟨P,eq,_,mass,_⟩ := exactness i (node i) (hit i)
+    exact ⟨P,eq,mass⟩
+  choose packet sameNode mass using existsRule
+  have aligned (a : Key) : (packet (ticket a).1).node (ticket a).2 = pick a := by
+    rw [sameNode]
+    rcases a with (⟨t,d,l⟩|⟨t,d,l⟩) <;> rfl
+  refine ⟨pick,packet,fun i => ⟨Nat.le_of_lt_succ (size i).isLt,mass i,
+    fun j => by rw [sameNode i]; exact hit i j⟩,
+    fun a => ⟨aligned a, fun ha => (x a).property.2 (subset_toMeasurable _ _ ha)⟩,?_⟩
+  intro draw familyL sL countR slotL slotR hSchedL familyR
+    idx U srcL srcR letterL letterR offsetL offsetR φ tune site coverU heldL preR
+    order Q high hj N metric domain bought frames mapPrice
+    origins mesh wide o cell₀ z ball₀ mask winCell palU seen
+  have hSchedR : ∀ t j, (familyR t).wavelength j =
+      (bandWidth par levelsR h (t.val + 1))^2 := fun _ _ => rfl
+  have hMaskIn : mask ⊆ (site.chart o).target :=
+    (nativeGridPaletteWindow_spec site origins mesh o cell₀).2.2.trans
+      (nativeGridPaletteWindow_spec site origins mesh o cell₀).2.1
+  -- Before either cubic field is available, only the right-hand
+  -- addresses and phase clocks have been reserved. Both right positions
+  -- vanish, so the support witness in stages 0 and 1 must be on the left.
+  constructor
+  · let zeroMass : Fin levelsR → ℝ := fun _ => 0
+    let emptyR := relabelToRight (PhysicalBand.total familyR zeroMass)
+    have vanished (j : Fin emptyR.weight.count) :
+        emptyR.weight.realField j = 0 ∧ emptyR.weight.imagField j = 0 := by
+      have pos := PhysicalBand.positions familyR zeroMass (fun _ => le_rfl)
+      have er := congrArg (fun T : GlobalSamplingPrimary (Fin (Fintype.card (PhysicalBand.Label familyR))) n M => T.realPosition j) pos
+      have ei := congrArg (fun T : GlobalSamplingPrimary (Fin (Fintype.card (PhysicalBand.Label familyR))) n M => T.imagPosition j) pos
+      constructor
+      · exact er.trans (by simp [GlobalSamplingPrimary.reweight,PhysicalBand.mass,zeroMass])
+      · exact ei.trans (by simp [GlobalSamplingPrimary.reweight,PhysicalBand.mass,zeroMass])
+    let vacant : MixedPrimaryCover site emptyR :=
+      { source := srcR
+        body := fun _ => ∅
+        primary := fun a => Sum.inr a.val
+        closed := fun _ => by simp
+        realBody := fun j => by rw [(vanished j).1]; simp [tsupport]
+        imagBody := fun j => by rw [(vanished j).2]; simp [tsupport]
+        label := fun _ => Or.inl rfl
+        countRate := 0
+        loss := 0
+        count := fun b y _ => by simp [activeIntegerPacketModes] }
+    have early := hRealize base hAtlas hWin hAmp hComp u hU
+      familyL familyR sL zeroMass slotL slotR owner center point active pencil
+      draw hRoom hFits hSchedL hSchedR detTests coverU vacant heldL
+      (fun j => ⟨(preR j).1,(preR j).2.1,
+        fun _ hx => False.elim (by obtain ⟨_,hy,_⟩ := hx; exact hy),(preR j).2.2⟩)
+      high hj N metric domain bought frames mapPrice origins mesh wide o cell₀ seen
+    constructor
+    · intro l hsel hmany
+      obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage0 site U emptyR coverU vacant
+        o palU mask hMaskIn l hsel
+      exact Nonempty.map
+        (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0))
+        (early l hmany hmass ⟨y,hy,htouch⟩)
+    · intro Y hY l hsel hmany
+      obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage1 site U Y emptyR coverU vacant
+        hY o palU mask hMaskIn l hsel
+      exact Nonempty.map
+        (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
+        (early l hmany hmass ⟨y,hy,htouch⟩)
+  intro sR response same clock loaded installedIndex fromKey
+  have actual : loaded = response := by
+    apply funext
+    intro t
+    exact scheduled_reload_eq (familyR t) (response t) (same t)
+      (fun j => (clock t _).trans (hSchedR t j).symm)
+  refine ⟨actual, rfl, rfl, rfl, (fun j => aligned (installedIndex j)), rfl, rfl, ?_⟩
+  intro P₀ coverP supported palP
+  have mkWord := hRealize base hAtlas hWin hAmp hComp u hU
+    familyL loaded sL sR slotL slotR owner center point active pencil
+    draw hRoom hFits hSchedL hSchedR detTests coverU coverP heldL
+    (fun j => ⟨(preR j).1,(preR j).2.1,supported j,(preR j).2.2⟩)
+    high hj N metric domain bought frames mapPrice origins mesh wide o cell₀ seen
+  intro c P
+  constructor
+  · intro l hsel hmany
+    obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_crossR site U P₀ c
+      coverU coverP o (palU ∪ palP) mask hMaskIn l hsel
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
+      (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+  · intro Y Z R hY hZ hR l hsel hmany
+    obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage2 site U P₀ Y Z R c
+      coverU coverP hY hZ hR o (palU ∪ palP) mask hMaskIn l hsel
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2))
+      (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+#print axioms twoSchedule_signed_room_carriers
 
 end DirectCarrierDischarge
 
