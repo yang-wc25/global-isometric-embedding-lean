@@ -26,7 +26,7 @@ local notation "Pos" => {s : ℝ // 0 < s}
 
 /-- Reduction is injective on the stated diameter, not on the whole lattice. -/
 theorem room_lattice_reduction (step : Pos) (k : ℕ) (u v : Ix)
-    (near : dist (physicalLatticeSite (step:ℝ) u) (physicalLatticeSite (step:ℝ) v) <
+    (close₀ : dist (physicalLatticeSite (step:ℝ) u) (physicalLatticeSite (step:ℝ) v) <
       ((k+1:ℕ):ℝ)*(step:ℝ))
     (equal : (fun j => (u j : ZMod (k+1))) = (fun j => (v j : ZMod (k+1)))) :
     u = v := by
@@ -42,7 +42,7 @@ theorem room_lattice_reduction (step : Pos) (k : ℕ) (u v : Ix)
   have upper := (PiLp.norm_apply_le (physicalLatticeSite (step:ℝ) v -
     physicalLatticeSite (step:ℝ) u) j).trans_lt
     (show ‖physicalLatticeSite (step:ℝ) v - physicalLatticeSite (step:ℝ) u‖ <
-      ((k+1:ℕ):ℝ)*(step:ℝ) from by rw [←dist_eq_norm,dist_comm]; exact near)
+      ((k+1:ℕ):ℝ)*(step:ℝ) from by rw [←dist_eq_norm,dist_comm]; exact close₀)
   change ‖-(step:ℝ)*(v j:ℝ) - (-(step:ℝ))*(u j:ℝ)‖ < _ at upper
   rw [←mul_sub,Real.norm_eq_abs,abs_mul,abs_neg,abs_of_pos step.property,mul_comm] at upper
   exact not_lt_of_ge (mul_le_mul_of_nonneg_right bound step.property.le) upper
@@ -66,7 +66,7 @@ theorem live_address_count (upper : ∀ i, sheets i ≤ r) (k rank : ℕ) (angul
         ((k+1:ℕ):ℝ)*(step:ℝ)) →
     s.card ≤ rooms.card*(r*((k+1)^n*rank)) := by
   classical
-  intro node c present near
+  intro node c present close₀
   let address := fun h : selectedSiteLayout atoms =>
     (h.1.1,Fin.castLE (upper h.1.1) (idx h.1.1 h.1.2).1,
      (fun j => (((idx h.1.1 h.1.2).2.val j : ℤ) : ZMod (k+1))),h.2.2.val)
@@ -95,7 +95,7 @@ theorem live_address_count (upper : ∀ i, sheets i ≤ r) (k rank : ℕ) (angul
         ⟨Finset.mem_univ _,Finset.mem_product.mpr ⟨Finset.mem_univ _,
           Finset.mem_range.mpr ((node a).2.2.isLt.trans_le (angular _ _))⟩⟩⟩
     · intro a ha b hb h
-      exact node.injective (unique _ _ h (near a ha b hb (congrArg Prod.fst h)))
+      exact node.injective (unique _ _ h (close₀ a ha b hb (congrArg Prod.fst h)))
   simpa only [box,Finset.card_product,Finset.card_univ,Finset.card_range,
     Fintype.card_fun,Fintype.card_fin,ZMod.card] using le
 
