@@ -243,7 +243,7 @@ theorem actual_grid_tail (sub : c.domain ⊆ N.domain)
         mass t i * E₁ ((((d:ℝ)/(w:ℝ),q t ((atoms t).point i)),z),primaryOffset (location t) d z)))
       ((r:ℝ)*S₀*C₁*a^(1/8:ℝ)) := by
   intro G str
-  obtain ⟨rate,hr,cost,hc,paid⟩ := actual_receiver_tail W (ι₀:=ι₀) sub balance source imm
+  obtain ⟨rate,hr,cost,hc,paid⟩ := actual_receiver_tail W (ι₀:=ι₀) (L:=L) sub balance source imm
     χ supp reg K ck ki avoid U cu inside m oneχ par
   obtain ⟨lattice,lp,total⟩ := sampled_grid_cost hr n
   refine ⟨cost*lattice,mul_nonneg hc lp.le,?_⟩

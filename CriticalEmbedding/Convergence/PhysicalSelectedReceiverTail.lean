@@ -175,7 +175,7 @@ theorem actual_receiver_tail (sub : c.domain ⊆ N.domain)
         mass * E₁ ((((d:ℝ)/(w:ℝ),q),z),primaryOffset (T.center q) d z)))
       (|mass| *cost*a^(1/8+1/40:ℝ)*Real.exp (-rate*‖primaryOffset (T.center q) d x‖^2)) := by
   intro G str
-  obtain ⟨rate,hr,cost,hc,paid⟩ := actual_thermal_tail W sub balance source imm χ supp reg K ck ki
+  obtain ⟨rate,hr,cost,hc,paid⟩ := actual_thermal_tail W (L:=L) sub balance source imm χ supp reg K ck ki
     avoid U cu inside m oneχ par
   refine ⟨rate,hr,cost,hc,?_⟩
   intro q hq site Θ J menu jac gate intensity pick weight hj hi hw i w x amb a₁ a₂ B a e d ρ gain
