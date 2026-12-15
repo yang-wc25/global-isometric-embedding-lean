@@ -66,7 +66,10 @@ theorem freshRadial_columns_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) :
       ((show ContDiff ℝ ∞ (fun r : Cases => r.2.1) by fun_prop).clm_apply
         (H.contDiff.comp (by fun_prop)))
   · intro i a m
-    apply ContDiff.sum
+    change ContDiff ℝ ∞ (fun r : Cases => ∑ l : Fin n, (r.2.2.2.2 i l:ℂ) *
+      freshRadial_entry j (dual₀ (e₀ l)) m (r.1 a))
+    apply ContDiff.sum (s:=Finset.univ) (f:=fun (l:Fin n) (r:Cases) =>
+      (r.2.2.2.2 i l:ℂ) * freshRadial_entry j (dual₀ (e₀ l)) m (r.1 a))
     intro l _
     exact (Complex.ofRealCLM.contDiff.comp (by fun_prop :
       ContDiff ℝ ∞ (fun r : Cases => r.2.2.2.2 i l))).mul
