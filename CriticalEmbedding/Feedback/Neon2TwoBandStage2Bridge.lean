@@ -1242,6 +1242,41 @@ theorem stage2_band1_density_floor_and_jets {n : ℕ} {L Hh M : Type*} {S : Type
   change (1 / 2 : ℝ) ≤ q 0 + ∑ s : Fin p₂, d₁ ^ (s.val + 1) * q (s.val + 1)
   linarith only [(abs_le.mp hSumLe).1, hFloor0]
 
+/-- Explicit pre-state Stage-2 mean source coefficient, depending ONLY on the pre-state
+parameters `(site.atlas, geometry, j₀, stage, m, p₂, J₂, sheets, rate, value, mass, joint, M₀, γ, slow, rowCost, inverseCost)`
+(ZERO dependence on `T_unit` or `p`!). -/
+def stage2MeanSourceCoeff {n : ℕ} {M : Type u}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    {«ι» : Type v} [Fintype «ι»] [DecidableEq «ι»]
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M)
+    (stage m p₂ J₂ sheets : ℕ)
+    (rate value mass joint M₀ γ slow rowCost inverseCost : ℝ)
+    (hλPos : 0 < rate) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) : ℝ≥0 :=
+  let depth := nativeGridFeedbackDepth n stage
+  let grade := quarticFeedbackBase m depth (0 : Fin 2).castSucc
+  let Jₘ := grade + 2
+  let geometry : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+  let scalar₂ := stage2UniformReserve n sheets M₀ γ hM₀ hγ *
+    (1 + ‖integerFeedbackStressRead j₀‖)
+  let fees₂ := physicalSolvedSourcePrices site.atlas geometry j₀ J₂ sheets
+    (‖integerFeedbackStressRead j₀‖ * 1) mass joint rate value M₀ γ slow scalar₂ hλPos hγ
+  let invFee : ℝ := max 0 inverseCost
+  let A_amp : ℝ := materialNativeAmplitudePrice site.atlas geometry (Jₘ + 2)
+  let targetFee : Fin (p₂ + 1) → ℝ := fun j => (fees₂ j.val).1
+  let densityFee : Fin (p₂ + 1) → ℝ := fun j => |(fees₂ j.val).2|
+  let primaryFee : Fin (p₂ + 1) → ℝ := fun j =>
+    (1 + mass * densityFee j) *
+      band0MaterialCoeffPrice n sheets (Jₘ + 1) 0 A_amp mass joint rate value hλPos
+  let meanFee : Fin (p₂ + 1) → ℝ := fun j =>
+    max 0 (originalMeanGeometryFee (h := criticalDim n - n) j₀ Jₘ rowCost 2 invFee *
+      ((2 : ℝ) ^ (Jₘ + 1) * (2 ^ (Jₘ + 1) * A_amp * A_amp) * targetFee j +
+        ‖integerFeedbackStressRead j₀‖ * primaryFee j))
+  ((physicalMaterialOverlap (n := n) M «ι» : ℝ) *
+    (normalMeanChartPrice site Jₘ : ℝ) * (∑ j : Fin (p₂ + 1), meanFee j)).toNNReal
+
 /-- **Single-Step Band-1 Stage-2 Closure (`stage2_band1_primary_and_mean_of_radial_rooms`)**:
 Given ANY smooth unit-normalized fourth-order tensor `T_unit` satisfying `ForcingJet J₂ d₀ ... 1`
 (at a post-`par`, pre-state `p₂, J₂` with `observer + p₂ + 5 ≤ J₂`), together with the
@@ -1383,6 +1418,9 @@ theorem stage2_band1_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
         quarticFeedbackOrder m depth ∧
       (∀ i, (raw₂.mean i).loss = (costs.mean i).loss) ∧
       raw₂.meanError = costs.meanError ∧
+      (raw₂.mean 0).coefficient = max (costs.mean 0).coefficient
+        (max (stage2MeanSourceCoeff j₀ site stage m p₂ J₂ sheets rate value mass joint M₀ γ slow
+          rowCost inverseCost hλPos hM₀ hγ) (max meanPosition meanVelocity)) ∧
       let bookOut₂ := prepaidGridBook (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := codim₁) (M := M) j₀ dual normal m depth
         (fun j => (rates j).buffered) (raw₂.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
         (nativeGridCountRate «ι» n)
@@ -1768,7 +1806,7 @@ theorem stage2_band1_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
         (hph ▸ hwv ▸ mean₀_left).value a z = mean₀_left.value a z := by
       rintro _ _ rfl rfl; rfl
     exact (hcast _ _ hPhaseSwap hWaveSwap).trans rfl
-  exact ⟨raw₂, hActEq, hLosses.1, hLosses.2.1, hLosses.2.2.1, hLosses.2.2.2,
+  exact ⟨raw₂, hActEq, hLosses.1, hLosses.2.1, hLosses.2.2.1, hLosses.2.2.2, rfl,
     src₂, cover₂, hCntEq, hLossEq, hLossLe, rfl, fun _ => rfl,
     originalSiteLatticeWeight_imagSmooth atoms₂ prim₂ (fun _ => (d₁ : ℝ) ^ 2),
     ⟨mean₀_R, hMeanVal⟩, hVel₂⟩
