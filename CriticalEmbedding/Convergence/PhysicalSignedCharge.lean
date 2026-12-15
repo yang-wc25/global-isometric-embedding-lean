@@ -107,10 +107,14 @@ theorem square_charge {N : ℕ} {ell : Pos} {Ω Z : Set X} {a b : ℝ} {P Q : X 
   constructor
   · refine ForcingJet.congr op inside re ?_
     intro y _
-    simp [squareRead,g,innerSL_apply_apply,Complex.mul_re,Complex.mul_im] <;> ring
+    change (squareRead (P y) (Q y)).re = -((1/2:ℝ)*
+      (inner ℝ (P y).1 (Q y).1 - inner ℝ (P y).2 (Q y).2))
+    simp [squareRead,Complex.mul_re] <;> ring
   · refine ForcingJet.congr op inside im ?_
     intro y _
-    simp [squareRead,g,innerSL_apply_apply,Complex.mul_re,Complex.mul_im] <;> ring
+    change (squareRead (P y) (Q y)).im = (1/2:ℝ)*
+      (inner ℝ (P y).2 (Q y).1 + inner ℝ (P y).1 (Q y).2)
+    simp [squareRead,Complex.mul_im] <;> ring
 
 /-- Native, full fourth input against two moving rows. Both signs are
 covered. No mixed or zero slot and no alias is discarded. -/
