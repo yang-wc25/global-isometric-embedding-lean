@@ -65,7 +65,11 @@ private theorem fresh_dead_mean {site : Site} {I : Type*} (src : Ξ → FixedGau
       (fun _ => jac * ((0:ℝ)^2 * bill (pick j))) (fun _ => by simp)
       ob ⟨0,le_rfl,zero_le_one⟩ x
   rw [H] at R
-  simpa using R
+  change ((V.select pick).reweight W).chartMean ob j x = _
+  rw [R]
+  ext u v
+  change W j * ((jac * ((0:ℝ)^2 * bill (pick j))) * (G.chartMean ob (pick j) x u v)) = 0
+  ring
 
 /-- Full positive-width quadrature for the true selected physical rows.
 A single density `weight` on the material family is used on the original
@@ -193,7 +197,7 @@ theorem fresh_angular_measured (basis : Basis τ ℝ S) (j₀ : S ≃ₗ[ℝ] Sy
     have reg : ContDiffAt ℝ ∞ E (((h,v),z+d • Y),Y) :=
       (all v (interior_subset (inside hp)) x lx h ⟨hh.le,h1⟩ Y).1
     have sf₀ : ContDiffAt ℝ k₀ f Y :=
-      (reg.comp Y (show ContDiffAt ℝ ∞ (fun u : X₀ => (((h,v),z+d • u),u)) Y by fun_prop)).of_le (by simp)
+      (reg.comp (f := fun u : X₀ => (((h,v),z+d • u),u)) Y (by fun_prop)).of_le (by simp)
     rw [(germ.iteratedFDeriv ℝ k₀).eq_of_nhds, iteratedFDeriv_const_smul_apply sf₀,smul_smul]
     exact congrArg (fun g : X₀ [×k₀]→L[ℝ] ℝ => ((mass*jac*β^2)*Q.weight j) • g)
       (fresh_track_affine E v z Y h d k₀ reg)
