@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeRegisteredRoomCenters
 import CriticalEmbedding.Coefficients.NativeRegisteredExecutedRun
 import CriticalEmbedding.Coefficients.NativeRegisteredInterpolatedRows
 import CriticalEmbedding.Feedback.NativeRegisteredMeasuredGram
@@ -1847,6 +1848,207 @@ theorem FundedPolarChartCover.sampled_charts_from_measurements
   · exact ⟨slope.1.trans pays,fun k hk z hz ↦ (slope.2 k hk z hz).trans pays⟩
 
 #print axioms FundedPolarChartCover.sampled_charts_from_measurements
+
+private theorem sampled_measured_pair_priced {Y Z : Type*}
+    [SeminormedAddCommGroup Y] [SeminormedAddCommGroup Z]
+    {actual nominal : Y × Z} {precision radius base : ℝ}
+    (central : _root_.dist actual nominal < precision/2) (limit : precision ≤ radius)
+    (priced : ‖nominal.1‖ ≤ base ∧ ‖nominal.2‖ ≤ base) :
+    ‖actual.1‖ ≤ base+radius/2 ∧ ‖actual.2‖ ≤ base+radius/2 := by
+  have cap : ‖actual‖ ≤ base+radius/2 := calc
+    ‖actual‖ = ‖actual-nominal+nominal‖ := congrArg norm (sub_add_cancel actual nominal).symm
+    _ ≤ ‖actual-nominal‖+‖nominal‖ := norm_add_le _ _
+    _ ≤ base+radius/2 := by
+      rw [←dist_eq_norm, add_comm]
+      exact add_le_add (show ‖nominal‖ ≤ base from max_le priced.1 priced.2)
+        (central.le.trans (div_le_div_of_nonneg_right limit (by norm_num : (0:ℝ) ≤ 2)))
+  exact ⟨(show ‖actual.1‖ ≤ ‖actual‖ from le_max_left _ _).trans cap,
+    (show ‖actual.2‖ ≤ ‖actual‖ from le_max_right _ _).trans cap⟩
+
+/-- Pick the original owner once, before the chart scale or failed state.
+The complete nominal pair is uniformly priced on the actual compact cutoff
+bodies. Its price pays the measured value and derivative at every original
+point, so the election only has to compare the pair and bound the column. -/
+theorem FundedPolarChartCover.sampled_charts_at_original_points
+    {groupCount : ℕ} {patchIndex : Type*} {patch : patchIndex → Set M}
+    {collars : PrefixChartCollars atlas groupCount}
+    (rooms : FundedPolarChartCover atlas collars patch)
+    (geometry : MixedPriceGeometry atlas)
+    (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt 𝓘(ℝ,Model) (chart i))
+    (covered : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
+    {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ shellRadius}
+    (bank : ledger.Anchors δ₀ positive tiny)
+    (smooth : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (weight l))
+    (hd : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (d l))
+    (hsf : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (ds l))
+    (hf : ∀ l, ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ℝ) ∞ (raw l))
+    (solved : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,Fin (inv.beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars inv raw z m ρ θ ds ε)) :
+    let slot := rooms.registered_room_centers.choose
+    let owner : M → L := fun x ↦ rooms.chart (slot x)
+    ∃ base > (0:ℝ),
+    let valueCost := base+δ₀/2
+    let rowCost := max (valueCost+δ₀/2) (valueCost+δ₀/2)
+    ∀ (stage material : ℕ) (α : Pos)
+    (weightL bill guard K P low high δkernel osc : ℝ)
+    (pP : 0 < P) (readerPos : 0 < K)
+    (lowPrice : 0 ≤ low) (highPrice : 0 ≤ high)
+    (kernelPos : 0 < δkernel) (motionPos : 0 < osc)
+    (bought : ∀ i, NominalMeanReaderJetsAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B spray parameter (fun a u => (fields.2.1 a u).2) (chart i)
+      (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) (registeredStressCoordinateMetric n) 1 δ₀ K)
+    (recovery : ∀ i, NominalUnitKernelRecoveryAt basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2)
+      (chart i) (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)
+      (criticalDim n-n) δkernel δ₀),
+    let δread := min δkernel (min δ₀ (osc/2))
+    let precision := min δread ((1/8)/(1+|K|))
+    let Jm := max 1 material
+    let tensor := registeredMaterialTensor n
+    let met := registeredStressCoordinateMetric n
+    0 < precision ∧ 0 < rowCost ∧
+    ∃ entry > (0:ℝ), entry ≤ 1 ∧
+    ∀ columnHeld > (0:ℝ),
+    let held := 2*columnHeld*(valueCost+low)*K
+    0 < held ∧
+    ∀ (blocks : PhysicalTransferBlocks atlas) (c : L → Model) (s : Pos) (small : (s:ℝ) ≤ 1)
+      (F : M → Target) (regular : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,Target) ∞ F)
+      (μ : ℝ) (hp : 0 < μ) (unit : μ ≤ 1) (order : ℕ)
+      (state : PhysicalIterationState (n:=n) (M:=M)),
+      state.amplitude ≤ entry →
+      PhysicalCorrectionOrderAt atlas c s blocks.block g F μ weightL α guard stage order state →
+      PhysicalIterationStandard atlas c s small blocks.block g F ((s:ℝ)*μ) stage state →
+      (blocks.block stage).ε = blockExponent stage/2048 →
+    ∀ par : PhysicalFeedbackParameters n stage,
+    ∀ priceOrder : ℕ, Jm+513 ≤ priceOrder →
+      RegisteredFrozenStage tensor atlas (criticalDim n-n) c s small g F μ
+        (blocks.block stage) stage priceOrder state par α bill P low high →
+      let site := physicalMixedSite atlas geometry c s small (blocks.block stage) g F regular μ hp unit
+        stage par.β par.beta_pos.le par.fine_width state
+        (fun (_ : L) (_ : Letter) (_ : Model) => 0) (fun _ _ => 1)
+    ∀ (χ : RetainedSite n (inv.beforePulse+1) → M → ℝ)
+      (strength : ℝ) (u : M → ReferenceAmbient n)
+      (height : M → CriticalEmbedding.E (inv.beforePulse+1)) (h₀ : ℝ)
+      (hu : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+      (hh : ContMDiff 𝓘(ℝ,Model) 𝓘(ℝ,CriticalEmbedding.E (inv.beforePulse+1)) ∞ height)
+      (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,Model) 𝓘(ℝ,ReferenceAmbient n) u x))
+      (door : ProjectionDoor (n:=n) f u)
+      (radii : Fin inv.beforePulse → Pos) (slopes : Fin inv.beforePulse → ℝ)
+      (pulseWidth : Pos) (pulseSlope : ℝ),
+    let baseRecipe := innerPulseRecipe inv raw z m ρ θ ds χ ε strength weight
+    let initialGraph := Reference.referenceGraph u height h₀
+    let actualColumns := actualGraphColumns baseRecipe f u height h₀ hi door weak
+      (fun (i : Fin 4) (x : M) _ ↦ fields.2.2.2.1 i x)
+    let past := realize (n:=n) baseRecipe actualColumns initialGraph radii slopes pulseWidth pulseSlope
+    ∀ (gap : ∀ j ≤ inv.beforePulse, ProjectionDoor (n:=n) (past j).F (past (j+1)).F),
+    let t : Pos := ⟨33*site.amplitude^(blockExponent stage/2-blockExponent stage/640),
+      mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)⟩
+    let flightWidth : Pos := ⟨2*(t:ℝ),mul_pos (by norm_num) t.property⟩
+    (∀ x : M, let i := owner x
+      let y := (s:ℝ)⁻¹ • (atlas.chart i x-c i)
+      let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+      let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+      ∃ (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] HaarNrm u)
+        (original : Model → HaarOutput →L[ℝ] Target)
+        (change : Model → HaarOutput →L[ℝ] HaarOutput),
+      let prior := nativePosition (F ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+      let fn := nativePosition (site.reference ∘ ((atlas.chart i).symm : Model → M)) (c i) s
+      let moved := carrierTransportedFrame prior fn original
+      let column := (moved y).comp (change y)
+      let measured := physicalMaterialShapeRow tensor μ fn moved change
+      let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+      let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let frame := completeObservationMap labels (HaarNrm x) (frames x)
+      let nominal := (frame.comp (shape mark),
+        ((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))
+      ‖column‖ ≤ 1 ∧ (∀ v, columnHeld⁻¹*‖v‖ ≤ ‖column v‖) ∧
+      _root_.dist (measured y,fderiv ℝ measured y) nominal < precision/2) →
+    ∀ x : M, let i := owner x
+      ∃ hx : x ∈ (extChartAt 𝓘(ℝ,Model) (chart i)).source,
+      x ∈ originalCutoffBody atlas chart i ∧
+      let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (s:ℝ) x
+      let time := (pulseWidth:ℝ)⁻¹*baseRecipe.pulsePhase x
+      ∃ (frames : (u : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] HaarNrm u)
+        (N : NormalMeanChart HaarV (criticalDim n-n) site.reference (site.chart i) site.σ)
+        (y : Model),
+      y ∈ N.domain ∧ (site.chart i).symm y = x ∧
+      N.stress = tensor ∧ N.metric = (fun _ => met) ∧
+      EqOn N.forcing ((integerFeedbackStressRead tensor) ∘ chartTensorField
+        (site.chart i) site.demand.val) (Metric.closedBall y t) ∧
+      Metric.closedBall y ((t:ℝ)/2) ⊆ CenteredGaussianMenu.sourceInterior site i ∧
+      ∃ graph : KernelAtlasChart N.row (N.row y).ker y,
+      graph.domain ⊆ N.domain ∧ graph.coordinates = (N.row y).ker.orthogonalProjectionOnto ∧
+      (∀ z ∈ graph.domain, ‖graph.inclusion z‖ ≤ 2) ∧
+      let E := Metric.closedBall y (2*(t:ℝ))
+      E ⊆ graph.domain ∧ E ⊆ atlas.observationSet c s i ∧
+      let mark := ((extChartAt 𝓘(ℝ,Model) (chart i)) x,angle,time)
+      let shape := nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let fast := nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ ↦ 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2) (chart i) tensor
+      let frame := completeObservationMap labels (HaarNrm x) (frames x)
+      let nominal := (frame.comp (shape mark),
+        ((ContinuousLinearMap.compL ℝ HaarV HaarRaw HaarOutput) frame).comp (fast mark))
+      (∀ z ∈ E, _root_.dist (N.row z,fderiv ℝ N.row z) nominal < δread) ∧
+      (∀ z ∈ E, ∀ u : HaarOutput, held⁻¹*‖u‖ ≤ ‖N.frame z u‖) ∧
+      WeightedJetBound Jm flightWidth E N.row rowCost ∧
+      WeightedJetBound Jm flightWidth E (fderiv ℝ N.row) rowCost ∧
+      WeightedJetBound Jm flightWidth E N.frame 2 := by
+  intro slot owner
+  have trusted := rooms.registered_room_centers.choose_spec
+  have member : ∀ x, slot x ∈ rooms.centers := trusted.1
+  have physical := trusted.2.1
+  have late := trusted.2.2
+  have cut (i : L) : tsupport (atlas.cutoff i) ⊆
+      (extChartAt 𝓘(ℝ,Model) (chart i)).target := by
+    simpa only [←charted i] using atlas.supportCutoff i
+  let body := originalCutoffBody atlas chart
+  have inside (i : L) : body i ⊆ (extChartAt 𝓘(ℝ,Model) (chart i)).source :=
+    originalCutoffBody_source atlas chart i (cut i)
+  obtain ⟨base,bp,buy⟩ := nominalPacket_complete_first_price basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B spray parameter (fun a u ↦ (fields.2.1 a u).2)
+    (registeredMaterialTensor n) chart body
+    (fun i ↦ originalCutoffBody_compact atlas chart i (cut i)) inside smooth hf hd hsf hds solved
+  refine ⟨base,bp,?_⟩
+  intro valueCost rowCost stage material α weightL bill guard K P low high δkernel osc
+    pP readerPos lowPrice highPrice kernelPos motionPos bought recovery
+    δread precision Jm tensor met
+  have valuePos : 0 < valueCost := add_pos bp (half_pos positive)
+  obtain ⟨precise,rowPositive,entry,entryPos,unitEntry,acquired⟩ :=
+    rooms.sampled_charts_from_measurements (ledger:=ledger) geometry charted covered bank
+      stage material α weightL bill guard valueCost valueCost K P low high δkernel osc
+      pP valuePos valuePos.le readerPos lowPrice highPrice kernelPos motionPos bought recovery hf solved
+  refine ⟨precise,rowPositive,entry,entryPos,unitEntry,?_⟩
+  intro columnHeld heldPos held
+  obtain ⟨framePos,read⟩ := acquired columnHeld heldPos
+  refine ⟨framePos,?_⟩
+  intro blocks c s small F regular μ hp unit order state entered source std exp
+    par priceOrder highEnough frozen site
+    χ strength u height h₀ hu hh hi door radii slopes pulseWidth pulseSlope baseRecipe
+    initialGraph actualColumns past gap t flightWidth elected
+  refine read blocks c s small F regular μ hp unit order state entered source std exp
+    par priceOrder highEnough frozen χ strength u height h₀ hu hh hi door radii slopes
+    pulseWidth pulseSlope gap slot member ?_
+  intro x i angle time
+  let y := (s:ℝ)⁻¹ • (atlas.chart i x-c i)
+  obtain ⟨frames,original,action,columnUnit,columnLower,central⟩ := elected x
+  obtain ⟨_,_,_,back,placement,_⟩ := late c s small x
+  have active : x ∈ body i := by
+    refine ⟨atlas.chart i x,subset_tsupport _ ((physical x).2.2.1.trans_ne one_ne_zero),?_⟩
+    exact (congrArg (fun e : PartialEquiv M Model ↦ e.symm (atlas.chart i x)) (charted i)).symm.trans
+      ((atlas.chart i).left_inv (physical x).1)
+  have nominalBound := buy s i x active time labels (frames x)
+  have limit : precision ≤ δ₀ :=
+    (min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have both := sampled_measured_pair_priced central limit nominalBound
+  exact ⟨frames,y,original,action,placement,back,columnUnit,columnLower,both.1,both.2,central⟩
+
+#print axioms FundedPolarChartCover.sampled_charts_at_original_points
 
 end Quadratic
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
