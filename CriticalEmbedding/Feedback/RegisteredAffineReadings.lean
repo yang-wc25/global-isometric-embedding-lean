@@ -307,7 +307,7 @@ private theorem late_affine_correction_table
   obtain ⟨pJ,hpJ,highJet⟩ := exists_frozen_material_row_budget
     (p₁:=criticalDim n) (q₁:=qFrame) tensor I a₀ P hα₀ hP
   obtain ⟨cJ,_,frameJ⟩:=exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame I a₀ P hα₀ hP
-  let H := |μ⁻¹|*P
+  let H := |μ⁻¹| * P
   have hH : 0 ≤ H := mul_nonneg (abs_nonneg _) hP
   let charge (j:ℕ) (p:ℝ) := ∑ i:Fin qFrame,
     ‖materialRowInsertion tensor i‖*(2^j*(U₀*p)*H)
