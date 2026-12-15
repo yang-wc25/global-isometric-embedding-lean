@@ -83,7 +83,7 @@ theorem full_signed_transport_scale (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ)
   have hH:0≤H:=by unfold H;positivity
   obtain ⟨U,hU,primary⟩:=signed_primary_price j N V A H C hv ha hH hc
   let L:=complementTotalCost j N A V C cG G₀
-  have tensorNN:0≤‖chargeTensor j‖:=norm_nonneg (chargeTensor j)
+  have tensorNN:0≤‖chargeTensor j‖:=(chargeTensor j).opNorm_nonneg
   have hL:0≤L:=by dsimp only [L,complementTotalCost,driftFee,complementCutCost]; positivity
   let rate:=U*a₀ + (1+t)*L*b₀
   refine ⟨rate,by unfold rate;positivity,?_⟩
