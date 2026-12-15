@@ -3,7 +3,7 @@ import CriticalEmbedding.Feedback.HistoryLayerNeighbors
 import CriticalEmbedding.Convergence.PhysicalSamplingParameterChoice
 import CriticalEmbedding.Convergence.ReferenceCoefficientThresholds
 import CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence
-import Mathlib.MeasureTheory.Integral.Pi
+import CriticalEmbedding.NewBatch04.SphereGaussianMoments
 
 /-!
 # Fast Two-Schedule Sampling Entry, Disjoint-Union LLL, & Direct Carrier Discharge
@@ -280,9 +280,10 @@ theorem exists_twoSchedule_quartic_cluster_sampling_entry {n stage levelsL level
     rw [mul_pow] at lift
     have lift12 := lift.trans (mul_le_mul_of_nonneg_left coarse (pow_nonneg C.property _))
     rw [power] at lift12
+    have hmul := mul_le_mul_of_nonneg_left lift12 (show (0 : ℝ) ≤ 4 * 82 by norm_num)
     dsimp only [dep]
-    push_cast
-    nlinarith only [mul_le_mul_of_nonneg_left lift12 (show (0 : ℝ) ≤ 4 * 82 by norm_num)]
+    push_cast at hmul ⊢
+    linarith only [hmul]
   refine ⟨hHaloNN, haloSmall, hStepPosL, hStepPosR, ?_⟩
   have pNN : 0 ≤ p := add_nonneg (mul_nonneg ordinary.property (Real.rpow_nonneg hp.le _))
     (mul_nonneg mixed.property (Real.rpow_nonneg hp.le _))
@@ -293,8 +294,9 @@ theorem exists_twoSchedule_quartic_cluster_sampling_entry {n stage levelsL level
       _ = (((weight * ordinary : ℝ≥0) : ℝ) * h ^ (par.η - par.β) +
           ((weight * mixed : ℝ≥0) : ℝ) * h ^ (c * par.η - 2 * (dv : ℝ) * par.β)) *
           (1 + (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β)))) := by
-        dsimp only [p, weight]
-        simp only [NNReal.coe_mul, NNReal.coe_mk]
+        have hw : (weight : ℝ) = Real.exp 1 := rfl
+        dsimp only [p]
+        rw [NNReal.coe_mul, NNReal.coe_mul, hw]
         ring
       _ ≤ 1 / 4 := reserve
   apply lt_of_le_of_lt _ (by norm_num : (1 / 4 : ℝ) < 1)
@@ -378,9 +380,20 @@ theorem twoSchedule_layer_neighbors_sum {RoomL RoomR : Type*} [Fintype RoomL] [F
   intro KeyL KeyR Key point owner roomCapL roomCapR mL mR origin zone hzone a
   let zL : Finset KeyL := Finset.univ.filter fun b => Sum.inl b ∈ zone a
   let zR : Finset KeyR := Finset.univ.filter fun b => Sum.inr b ∈ zone a
-  have hEq : zone a = zL.disjSum zR := by
+  let iL : KeyL ↪ Key := ⟨Sum.inl, Sum.inl_injective⟩
+  let iR : KeyR ↪ Key := ⟨Sum.inr, Sum.inr_injective⟩
+  have hEq : zone a = zL.map iL ∪ zR.map iR := by
     ext x
-    cases x <;> simp [zL, zR]
+    cases x with
+    | inl b => simp [zL, iL, iR]
+    | inr b => simp [zR, iL, iR]
+  have hDisj : Disjoint (zL.map iL) (zR.map iR) := by
+    rw [Finset.disjoint_left]
+    intro x hxL hxR
+    simp only [Finset.mem_map, iL, iR, Function.Embedding.coeFn_mk] at hxL hxR
+    rcases hxL with ⟨b, _, rfl⟩
+    rcases hxR with ⟨c, _, hc⟩
+    exact Sum.noConfusion hc
   have hL : zL.card ≤ mL :=
     history_layer_neighbors_at_origin ownerL centerL wL overlapL boundL KL compactL innerL
       sheetsL slotsL maxSheetL maxSlotL hsL haL stepL halo nn smallL (origin a) zL
@@ -389,7 +402,7 @@ theorem twoSchedule_layer_neighbors_sum {RoomL RoomR : Type*} [Fintype RoomL] [F
     history_layer_neighbors_at_origin ownerR centerR wR overlapR boundR KR compactR innerR
       sheetsR slotsR maxSheetR maxSlotR hsR haR stepR halo nn smallR (origin a) zR
       (fun b hb => hzone a (Sum.inr b) (Finset.mem_filter.mp hb).2)
-  rw [hEq, Finset.card_disjSum]
+  rw [hEq, Finset.card_union_of_disjoint hDisj, Finset.card_map, Finset.card_map]
   exact Nat.add_le_add hL hR
 
 end TwoScheduleNeighbors
@@ -440,8 +453,9 @@ private theorem list_sum_fin {α : Type*} (L : List α) (f : α → ℤ) :
   induction L with
   | nil => simp
   | cons hd tl ih =>
+    change (∑ i : Fin (tl.length + 1), f (hd :: tl)[i.val]) = f hd + (tl.map f).sum
     rw [Fin.sum_univ_succ]
-    simp [ih]
+    simp only [Fin.val_zero, Fin.val_succ, List.getElem_cons_zero, List.getElem_cons_succ, ih]
 
 private theorem finset_sum_toList_map {α β : Type*} [AddCommMonoid β] (s : Finset α) (f : α → β) :
     (s.toList.map f).sum = ∑ a ∈ s, f a := by
@@ -499,9 +513,6 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
     have hEval : (twoScaleOccWord s l) x =
         ∑ i : Fin 4, if l i = x then twoScaleOccSign (s i) else 0 := by
       simp only [twoScaleOccWord, Finsupp.finsetSum_apply, Finsupp.single_apply]
-      apply Finset.sum_congr rfl
-      intro i _
-      split <;> simp_all
     rw [hEval]
     let f : Key × Fin 3 → ℤ := fun p => if p.1 = x then twoScaleOccSign p.2 else 0
     have hFin4 : (∑ i : Fin 4, if l i = x then twoScaleOccSign (s i) else 0) =
@@ -534,11 +545,10 @@ private theorem twoScaleOccWord_of_mass {Key : Type*} [DecidableEq Key]
       rw [List.map_replicate, List.sum_replicate, nsmul_eq_mul]
       by_cases hax : a = x
       · subst hax
-        simp only [if_true]
         by_cases hpos : 0 ≤ m a
-        · simp only [if_pos hpos, twoScaleOccSign, mul_one]
+        · simp only [ite_true, hpos, twoScaleOccSign, mul_one]
           rcases Int.natAbs_eq (m a) with h | h <;> linarith
-        · simp only [if_neg hpos, twoScaleOccSign, mul_neg_one]
+        · simp only [ite_true, hpos, ite_false, twoScaleOccSign, mul_neg_one]
           rcases Int.natAbs_eq (m a) with h | h <;> linarith
       · simp [hax]
     have hMapEq : (m.support.toList.map fun a => ((oneKey a).map f).sum) =
@@ -598,8 +608,8 @@ private theorem raw_stratum_product_measure' {I : Type*} [Fintype I]
       (Measure.pi μ).restrict (Set.univ.pi U) := by
   intro fiber law read
   have total (i : I) : fiber i univ = μ i (U i) := comap_subtype_coe_univ (μ i) (meas i)
-  haveI (i : I) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
-  haveI (i : I) : IsProbabilityMeasure (law i) :=
+  have (i : I) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
+  have (i : I) : IsProbabilityMeasure (law i) :=
     condProb_isProbability (fiber i) ((total i).trans_ne (positive i).ne')
   have hread : Measurable read :=
     measurable_pi_iff.mpr fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
@@ -637,9 +647,9 @@ private theorem raw_stratum_rectangle_bound' {I : Type*} [Fintype I]
   have price : (reserve : ℝ≥0∞) ^ Fintype.card I * (Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted : (reserve : ℝ≥0∞) ^ Fintype.card I ≤ ∏ i, μ i (U i) := by
       simpa only [Finset.prod_const, Finset.card_univ] using
-        (Finset.prod_le_prod' (s := Finset.univ) fun i _ => floor i)
+        (Finset.prod_le_prod (s := Finset.univ) (fun _ _ => zero_le _) (fun i _ => floor i))
     calc
-      _ ≤ (∏ i, μ i (U i)) * (Measure.pi law) (read ⁻¹' A) := mul_le_mul_right' counted _
+      _ ≤ (∏ i, μ i (U i)) * (Measure.pi law) (read ⁻¹' A) := mul_le_mul' counted le_rfl
       _ = ((∏ i, μ i (U i)) • (Measure.pi law).map read) A := by
         rw [Measure.smul_apply, smul_eq_mul, Measure.map_apply hread ha]
       _ = ((Measure.pi μ).restrict (Set.univ.pi U)) A :=
@@ -655,13 +665,13 @@ private theorem joint_sampled_section_bound' {Key : Type*} [Fintype Key]
     [∀ i, IsProbabilityMeasure (law i)]
     (S : Finset Key) [DecidablePred (· ∈ S)] (bad : Set ((i : Key) → X i))
     (meas : MeasurableSet bad) (price : ℝ≥0)
-    (bound : let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
-      ∀ y : (i : {j : Key // j ∉ S}) → X i.val, (Measure.pi (fun i : ↥S => law i.val)).real
-        {x | e.symm (x, y) ∈ bad} ≤ (price : ℝ)) :
+    (bound : ∀ y : (i : {j : Key // ¬ j ∈ S}) → X i.val,
+      (Measure.pi (fun i : {j : Key // j ∈ S} => law i.val)).real
+        {x | (MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)).symm (x, y) ∈ bad} ≤ (price : ℝ)) :
     (Measure.pi law).real bad ≤ price := by
   let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
-  let inner := Measure.pi (fun i : ↥S => law i.val)
-  let outer := Measure.pi (fun i : {j : Key // j ∉ S} => law i.val)
+  let inner := Measure.pi (fun i : {j : Key // j ∈ S} => law i.val)
+  let outer := Measure.pi (fun i : {j : Key // ¬ j ∈ S} => law i.val)
   let event := e.symm ⁻¹' bad
   have eventMeas : MeasurableSet event := e.symm.measurable meas
   have map : MeasurePreserving e (Measure.pi law) (inner.prod outer) :=
@@ -683,44 +693,49 @@ private theorem actual_raw_strata_sections' {Key : Type*} [Fintype Key]
     (U : ∀ i, Set (X i)) (meas : ∀ i, MeasurableSet (U i)) (reserve : ℝ≥0) (rp : 0 < reserve)
     (floor : ∀ i, (reserve : ℝ≥0∞) ≤ μ i (U i)) (S : Finset Key) [DecidablePred (· ∈ S)]
     (B : Set ((i : Key) → X i)) (badMeas : MeasurableSet B) (price : ℝ≥0)
-    (sections : let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
-      ∀ y : (i : {j : Key // j ∉ S}) → ↥(U i.val), (Measure.pi (fun i : ↥S => μ i.val)).real
-        {x | e.symm (x, fun i => (y i).val) ∈ B} ≤ price) :
+    (sections : ∀ y : (i : {j : Key // ¬ j ∈ S}) → ↥(U i.val),
+      (Measure.pi (fun i : {j : Key // j ∈ S} => μ i.val)).real
+        {x | (MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)).symm
+          (x, fun i => (y i).val) ∈ B} ≤ price) :
     let law := fun i => condProb ((μ i).comap ((↑) : U i → X i))
     (Measure.pi law).real {x | (fun i => (x i).val) ∈ B} ≤ (price : ℝ) / (reserve : ℝ) ^ S.card := by
   intro law
   let fiber (i : Key) := (μ i).comap ((↑) : U i → X i)
   have total (i : Key) : fiber i univ = μ i (U i) := comap_subtype_coe_univ (μ i) (meas i)
-  haveI (i : Key) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
+  have (i : Key) : IsFiniteMeasure (fiber i) := ⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   have hr : (0 : ℝ≥0∞) < reserve := by exact_mod_cast rp
-  haveI (i : Key) : IsProbabilityMeasure (law i) :=
+  have (i : Key) : IsProbabilityMeasure (law i) :=
     condProb_isProbability (fiber i) ((total i).trans_ne ((hr.trans_le (floor i)).ne'))
   let e := MeasurableEquiv.piEquivPiSubtypeProd X (· ∈ S)
   let eU := MeasurableEquiv.piEquivPiSubtypeProd (fun i => ↥(U i)) (· ∈ S)
   let read : ((i : Key) → ↥(U i)) → ((i : Key) → X i) := fun x i => (x i).val
   have hread : Measurable read :=
     measurable_pi_iff.mpr fun i => measurable_subtype_coe.comp (measurable_pi_apply i)
+  have hCardS : Fintype.card {j : Key // j ∈ S} = S.card := by
+    rw [Fintype.card_subtype, Finset.filter_mem_eq_inter, Finset.univ_inter]
   apply joint_sampled_section_bound' (fun i => ↥(U i)) law S (read ⁻¹' B)
     (hread badMeas) (price / reserve ^ S.card)
   intro y
-  let test : Set ((i : ↥S) → X i.val) := {x | e.symm (x, fun i => (y i).val) ∈ B}
+  let test : Set ((i : {j : Key // j ∈ S}) → X i.val) := {x | e.symm (x, fun i => (y i).val) ∈ B}
   have testMeas : MeasurableSet test :=
     (e.symm.measurable.comp (measurable_id.prodMk measurable_const)) badMeas
-  have fromRaw := raw_stratum_rectangle_bound' (fun i : ↥S => X i.val) (fun i => μ i.val)
-    (fun i => U i.val) (fun i => meas i.val) reserve rp (fun i => floor i.val) test testMeas
-  have rule : (fun x : (i : ↥S) → ↥(U i.val) => read (eU.symm (x, y))) =
+  have fromRaw := raw_stratum_rectangle_bound' (fun i : {j : Key // j ∈ S} => X i.val)
+    (fun i => μ i.val) (fun i => U i.val) (fun i => meas i.val)
+    reserve rp (fun i => floor i.val) test testMeas
+  have rule : (fun x : (i : {j : Key // j ∈ S}) → ↥(U i.val) => read (eU.symm (x, y))) =
       (fun x => e.symm (fun i => (x i).val, fun i => (y i).val)) := by
     funext x j
     by_cases hj : j ∈ S <;>
       simp [read, eU, e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hj]
-  change (Measure.pi (fun i : ↥S => law i.val)).real ((fun x => read (eU.symm (x, y))) ⁻¹' B) ≤ _
+  change (Measure.pi (fun i : {j : Key // j ∈ S} => law i.val)).real
+    ((fun x => read (eU.symm (x, y))) ⁻¹' B) ≤ _
   rw [rule]
-  simpa only [NNReal.coe_div, NNReal.coe_pow, Fintype.card_coe] using
+  simpa only [NNReal.coe_div, NNReal.coe_pow, hCardS] using
     fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
 
 private def twoRawLabels' {Key : Type*} [DecidableEq Key] (a b : Key) (ne : a ≠ b) :
-    Fin 2 ≃ ↥({a, b} : Finset Key) :=
-  Equiv.ofBijective (Fin.cases (⟨a, by simp⟩ : ↥({a, b} : Finset Key)) (fun _ => ⟨b, by simp⟩)) (by
+    Fin 2 ≃ {x : Key // x ∈ ({a, b} : Finset Key)} :=
+  Equiv.ofBijective (Fin.cases (⟨a, by simp⟩ : {x : Key // x ∈ ({a, b} : Finset Key)}) (fun _ => ⟨b, by simp⟩)) (by
     constructor
     · intro i j eqn
       fin_cases i <;> fin_cases j <;> first | rfl | exact (ne (congrArg Subtype.val eqn)).elim |
@@ -730,24 +745,24 @@ private def twoRawLabels' {Key : Type*} [DecidableEq Key] (a b : Key) (ne : a �
       · exact ⟨0, Subtype.ext h.symm⟩
       · exact ⟨1, Subtype.ext (Finset.mem_singleton.mp h).symm⟩)
 
-private theorem two_raw_labels_law' {Key : Type*} [DecidableEq Key] (X : Key → Type*)
+private theorem two_raw_labels_law' {Key : Type*} [Fintype Key] [DecidableEq Key] (X : Key → Type*)
     [∀ a, MeasurableSpace (X a)] (μ : ∀ a, Measure (X a)) [∀ a, IsFiniteMeasure (μ a)]
     (a b : Key) (ne : a ≠ b) :
     let S : Finset Key := {a, b}
-    MeasurePreserving (fun f : (x : ↥S) → X x.val => (f ⟨a, by simp [S]⟩, f ⟨b, by simp [S]⟩))
-      (Measure.pi (fun x : ↥S => μ x.val)) ((μ a).prod (μ b)) := by
+    MeasurePreserving (fun f : (x : {j : Key // j ∈ S}) → X x.val => (f ⟨a, by simp [S]⟩, f ⟨b, by simp [S]⟩))
+      (Measure.pi (fun x : {j : Key // j ∈ S} => μ x.val)) ((μ a).prod (μ b)) := by
   intro S
-  let name : Fin 2 ≃ ↥S := twoRawLabels' a b ne
-  let Y := fun j : ↥S => X j.val
+  let name : Fin 2 ≃ {j : Key // j ∈ S} := twoRawLabels' a b ne
+  let Y := fun j : {j : Key // j ∈ S} => X j.val
   let reindex := MeasurableEquiv.piCongrLeft Y name
-  have h₁ := measurePreserving_piCongrLeft (fun i : ↥S => μ i.val) name
+  have h₁ := measurePreserving_piCongrLeft (fun i : {j : Key // j ∈ S} => μ i.val) name
   have h₂ := measurePreserving_piFinTwo (fun i : Fin 2 => μ (name i).val)
-  have read (f : (x : ↥S) → X x.val) (k : Fin 2) : reindex.symm f k = f (name k) := by
+  have read (f : (x : {j : Key // j ∈ S}) → X x.val) (k : Fin 2) : reindex.symm f k = f (name k) := by
     have value := MeasurableEquiv.piCongrLeft_apply_apply name (reindex.symm f) k
     change reindex (reindex.symm f) (name k) = _ at value
     rw [reindex.apply_symm_apply] at value
     exact value.symm
-  have exactRead : (fun f : (x : ↥S) → X x.val => (f ⟨a, by simp [S]⟩, f ⟨b, by simp [S]⟩)) =
+  have exactRead : (fun f : (x : {j : Key // j ∈ S}) → X x.val => (f ⟨a, by simp [S]⟩, f ⟨b, by simp [S]⟩)) =
       (MeasurableEquiv.piFinTwo (fun j : Fin 2 => Y (name j))) ∘ reindex.symm := by
     funext f
     exact Prod.ext (read f 0).symm (read f 1).symm
@@ -767,6 +782,7 @@ produces ONE joint draw `ω : ∀ a : Key, ↥(U a)` simultaneously satisfying:
 theorem twoSchedule_quartic_joint_avoidance_direct
     {Key V J : Type*} [Fintype Key] [DecidableEq Key] [Fintype J] [DecidableEq J]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
     (Θ : Key → Type*) [∀ a, MeasurableSpace (Θ a)]
     (μ : ∀ a, Measure (Θ a)) [∀ a, IsFiniteMeasure (μ a)]
     (U : ∀ a, Set (Θ a)) (opened : ∀ a, MeasurableSet (U a))
@@ -787,20 +803,20 @@ theorem twoSchedule_quartic_joint_avoidance_direct
           |(pencil a (shift + c a • frozen a a x.1 + c b • frozen a b x.2)).det| ≤ tol} ≤ pair)
     (hLLL : Real.exp 1 * ((single : ℝ) / reserve + (pair : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1) :
-    ∃ ω : ∀ a : Key, ↥(U a),
-      (∀ a, a ∈ zone a → (ω a).val ∉ ordBad a) ∧
+    ∃ pick : (a : Key) → ↥(U a),
+      (∀ a, a ∈ zone a → (pick a).val ∉ ordBad a) ∧
       ∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
         (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
         ∃ a ∈ full.support,
           let coeff := fun b : Key => (full b : ℝ) * (ref / wave b)
-          tol < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b (ω b).val)).det| := by
+          tol < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b (pick b).val)).det| := by
   let tests := twoScaleClusterTests zone
   let fiber (a : Key) := (μ a).comap ((↑) : U a → Θ a)
   have total (a : Key) : fiber a univ = μ a (U a) := comap_subtype_coe_univ (μ a) (opened a)
-  haveI (a : Key) : IsFiniteMeasure (fiber a) := ⟨(total a).trans_lt (measure_lt_top (μ a) (U a))⟩
+  have (a : Key) : IsFiniteMeasure (fiber a) := ⟨(total a).trans_lt (measure_lt_top (μ a) (U a))⟩
   have hr : (0 : ℝ≥0∞) < reserve := by exact_mod_cast rp
   let law (a : Key) := condProb (fiber a)
-  haveI (a : Key) : IsProbabilityMeasure (law a) :=
+  have (a : Key) : IsProbabilityMeasure (law a) :=
     condProb_isProbability (fiber a) ((total a).trans_ne ((hr.trans_le (floor a)).ne'))
   let anchorOf (e : TwoScaleClusterTest Key) : Key := match e.1 with
     | none => e.2 0
@@ -822,12 +838,13 @@ theorem twoSchedule_quartic_joint_avoidance_direct
       by_cases enough : 2 ≤ (twoScaleOccWord s letters).support.card
       · simp only [enough, true_and]
         apply measurableSet_le _ measurable_const
-        exact ((hPencilCont _).measurable.comp (Finset.measurable_sum _ fun i _ =>
-          ((hFrozenMeas _ _).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _)).abs
+        exact continuous_abs.measurable.comp ((hPencilCont _).measurable.comp
+          (Finset.measurable_sum _ fun i _ =>
+            ((hFrozenMeas _ _).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _))
       · simp [enough]
-  let Ω := ∀ a : Key, ↥(U a)
+  let Ω := (a : Key) → ↥(U a)
   let mu := Measure.pi law
-  let A (e : TwoScaleClusterTest Key) : Set Ω := {ω | (fun i => ω (e.2 i)) ∈ badLocal e}
+  let A (e : TwoScaleClusterTest Key) : Set Ω := {pick | (fun i => pick (e.2 i)) ∈ badLocal e}
   have hMarg (e : TwoScaleClusterTest Key) (he : e ∈ tests) :
       mu.real (A e) ≤ (single : ℝ) / reserve + (pair : ℝ) / (reserve : ℝ) ^ 2 := by
     rcases e with ⟨tag, letters⟩
@@ -838,24 +855,32 @@ theorem twoSchedule_quartic_joint_avoidance_direct
       have hBmeas : MeasurableSet B := measurableSet_toMeasurable _ _
       have hBprice : (μ a).real B ≤ single := by
         simpa only [B, measureReal_def, measure_toMeasurable] using ordinary a
-      let S : Finset Key := {a}
-      letI huniq : Unique ↥S := ⟨⟨⟨a, Finset.mem_singleton_self a⟩⟩,
-        fun i => Subtype.ext (Finset.mem_singleton.mp i.property)⟩
-      have hSec := actual_raw_strata_sections' Θ μ U opened reserve rp floor S
-        (Function.eval a ⁻¹' B) ((measurable_pi_apply a) hBmeas) single (by
-          intro y
-          let read := MeasurableEquiv.piUnique (fun i : ↥S => Θ i.val)
-          have pres := measurePreserving_piUnique (fun i : ↥S => μ i.val)
-          have hsame : {x : (i : ↥S) → Θ i.val |
-              (MeasurableEquiv.piEquivPiSubtypeProd Θ (· ∈ S)).symm
-                (x, fun j => (y j).val) ∈ Function.eval a ⁻¹' B} = read ⁻¹' B := by
-            ext x
-            simp [Function.eval, MeasurableEquiv.piEquivPiSubtypeProd,
-              Equiv.piEquivPiSubtypeProd, read, MeasurableEquiv.piUnique, Equiv.piUnique, S]
-          rw [hsame, measureReal_def, ← Measure.map_apply pres.measurable hBmeas, pres.map_eq]
-          exact hBprice)
-      rw [Finset.card_singleton, pow_one] at hSec
-      exact hSec.trans (le_add_of_nonneg_right (div_nonneg pair.property (sq_nonneg _)))
+      have heval := MeasureTheory.measurePreserving_eval law a
+      have hpre : A (none, letters) = Function.eval a ⁻¹' (((↑) : U a → Θ a) ⁻¹' B) := rfl
+      have hsetMeas : MeasurableSet (((↑) : U a → Θ a) ⁻¹' B) := measurable_subtype_coe hBmeas
+      have hlawEq : mu.real (A (none, letters)) = (law a).real (((↑) : U a → Θ a) ⁻¹' B) := by
+        rw [hpre]
+        exact heval.measureReal_preimage hsetMeas.nullMeasurableSet
+      have hfval : fiber a (((↑) : U a → Θ a) ⁻¹' B) ≤ μ a B := by
+        have hemb := MeasurableEmbedding.subtype_coe (opened a)
+        rw [Measure.comap_apply _ hemb.injective (fun _ h => hemb.measurableSet_image.mpr h) _ hsetMeas]
+        exact measure_mono (Set.image_preimage_subset _ _)
+      have hsub : (reserve : ℝ≥0∞) * law a (((↑) : U a → Θ a) ⁻¹' B) ≤ μ a B := by
+        change (reserve : ℝ≥0∞) * (((fiber a univ)⁻¹ • fiber a) (((↑) : U a → Θ a) ⁻¹' B)) ≤ μ a B
+        rw [Measure.smul_apply, smul_eq_mul, total a, ← mul_assoc]
+        calc
+          (reserve : ℝ≥0∞) * (μ a (U a))⁻¹ * fiber a (((↑) : U a → Θ a) ⁻¹' B)
+              ≤ (μ a (U a)) * (μ a (U a))⁻¹ * fiber a (((↑) : U a → Θ a) ⁻¹' B) :=
+            mul_le_mul' (mul_le_mul' (floor a) le_rfl) le_rfl
+          _ = fiber a (((↑) : U a → Θ a) ⁻¹' B) := by
+            rw [ENNReal.mul_inv_cancel ((hr.trans_le (floor a)).ne') (measure_ne_top _ _), one_mul]
+          _ ≤ μ a B := hfval
+      have hReal : mu.real (A (none, letters)) ≤ (single : ℝ) / reserve := by
+        rw [hlawEq, le_div_iff₀ (show (0 : ℝ) < reserve by exact_mod_cast rp), mul_comm]
+        have hToReal := ENNReal.toReal_mono (measure_ne_top (μ a) B) hsub
+        rw [ENNReal.toReal_mul, ENNReal.coe_toReal] at hToReal
+        exact hToReal.trans hBprice
+      exact hReal.trans (le_add_of_nonneg_right (div_nonneg pair.property (sq_nonneg _)))
     | some s =>
       let e : TwoScaleClusterTest Key := (some s, letters)
       let w := twoScaleOccWord s letters
@@ -868,27 +893,28 @@ theorem twoSchedule_quartic_joint_avoidance_direct
         {v | |(pencil a (∑ i ∈ w.support, c i • frozen a i (v i))).det| ≤ tol}
       have hBmeas : MeasurableSet B := by
         apply measurableSet_le _ measurable_const
-        exact ((hPencilCont a).measurable.comp (Finset.measurable_sum _ fun i _ =>
-          ((hFrozenMeas a i).comp (measurable_pi_apply i)).const_smul (c i))).abs
+        exact continuous_abs.measurable.comp ((hPencilCont a).measurable.comp
+          (Finset.measurable_sum _ fun i _ =>
+            ((hFrozenMeas a i).comp (measurable_pi_apply i)).const_smul (c i)))
       let S : Finset Key := {a, b}
       have hCard : S.card = 2 := by simp [S, hne]
       have hSec := actual_raw_strata_sections' Θ μ U opened reserve rp floor S B hBmeas pair (by
         intro y
         let tail := (w.support.erase a).erase b
-        have hirrel (i : Key) (hi : i ∈ tail) : i ∉ S := by
+        have hirrel (i : Key) (hi : i ∈ tail) : ¬ i ∈ S := by
           have d1 := Finset.mem_erase.mp hi
           have d2 := Finset.mem_erase.mp d1.2
           simp [S, d1.1, d2.1]
         let shift := ∑ i ∈ tail.attach, c i.val • frozen a i.val (y ⟨i.val, hirrel _ i.property⟩).val
-        let read := fun x : (i : ↥S) → Θ i.val => (x ⟨a, by simp [S]⟩, x ⟨b, by simp [S]⟩)
+        let read := fun x : (i : {j : Key // j ∈ S}) → Θ i.val => (x ⟨a, by simp [S]⟩, x ⟨b, by simp [S]⟩)
         let tested : Set (Θ a × Θ b) :=
           {z | |(pencil a (shift + c a • frozen a a z.1 + c b • frozen a b z.2)).det| ≤ tol}
         have htm : MeasurableSet tested := by
           apply measurableSet_le _ measurable_const
-          exact ((hPencilCont a).measurable.comp
+          exact continuous_abs.measurable.comp ((hPencilCont a).measurable.comp
             ((measurable_const.add (((hFrozenMeas a a).comp measurable_fst).const_smul (c a))).add
-              (((hFrozenMeas a b).comp measurable_snd).const_smul (c b)))).abs
-        have hcoords (x : (i : ↥S) → Θ i.val) :
+              (((hFrozenMeas a b).comp measurable_snd).const_smul (c b))))
+        have hcoords (x : (i : {j : Key // j ∈ S}) → Θ i.val) :
             (∑ i ∈ w.support, c i • frozen a i
               ((MeasurableEquiv.piEquivPiSubtypeProd Θ (· ∈ S)).symm (x, fun i => (y i).val) i)) =
               shift + c a • frozen a a (read x).1 + c b • frozen a b (read x).2 := by
@@ -912,14 +938,14 @@ theorem twoSchedule_quartic_joint_avoidance_direct
           rw [← s0, ← s1]
           change (∑ i ∈ tail, g i) + g b + g a = _
           rw [hgt, hga, hgb]; abel
-        have hsame : {x : (i : ↥S) → Θ i.val |
+        have hsame : {x : (i : {j : Key // j ∈ S}) → Θ i.val |
             (MeasurableEquiv.piEquivPiSubtypeProd Θ (· ∈ S)).symm (x, fun i => (y i).val) ∈ B} =
             read ⁻¹' tested := by
           ext x
           change |(pencil a _).det| ≤ tol ↔ |(pencil a _).det| ≤ tol
           rw [hcoords x]
         have hpres := two_raw_labels_law' Θ μ a b hne
-        rw [hsame, measureReal_def, ← Measure.map_apply hpres.measurable htm, hpres.map_eq]
+        rw [hsame, hpres.measureReal_preimage htm.nullMeasurableSet]
         exact hPairBd shift)
       rw [hCard] at hSec
       have hSub : A e ⊆ {x : Ω | (fun i => (x i).val) ∈ B} := by
@@ -937,23 +963,22 @@ theorem twoSchedule_quartic_joint_avoidance_direct
       exact (measureReal_mono hSub).trans
         (hSec.trans (le_add_of_nonneg_left (div_nonneg single.property reserve.property)))
   let source (a : Key) : MeasurableSpace Ω :=
-    MeasurableSpace.comap (fun ω : Ω => ω a) inferInstance
+    MeasurableSpace.comap (fun pick : Ω => pick a) inferInstance
   have sourceMeas (a : Key) : source a ≤ inferInstance :=
     measurable_iff_comap_le.mp (measurable_pi_apply a)
   have independent : ProbabilityTheory.iIndep source mu :=
-    (ProbabilityTheory.iIndepFun_iff_iIndep _ _ _).mp
-      (ProbabilityTheory.iIndepFun_pi (μ := law) (X := fun a => (id : ↥(U a) → ↥(U a)))
-        fun _ => measurable_id.aemeasurable)
+    (ProbabilityTheory.iIndepFun_pi (μ := law) (X := fun _ => id)
+      fun _ => aemeasurable_id).iIndep
   let leaves (e : TwoScaleClusterTest Key) : Finset Key := Finset.univ.image e.2
   let hits (a : Key) : Finset (TwoScaleClusterTest Key) := tests.filter fun e => a ∈ leaves e
   have readable (e : TwoScaleClusterTest Key) :
       MeasurableSet[⨆ a ∈ (leaves e : Set Key), source a] (A e) := by
     let Z := ⨆ a ∈ (leaves e : Set Key), source a
     have singleM (a : Key) (ha : a ∈ leaves e) :
-        @Measurable Ω ↥(U a) Z inferInstance (fun ω => ω a) :=
-      measurable_iff_comap_le.mpr (le_iSup₂_of_le a ha le_rfl)
+        @Measurable Ω ↥(U a) Z inferInstance (fun pick => pick a) :=
+      measurable_iff_comap_le.mpr (le_iSup₂_of_le a (Finset.mem_coe.mpr ha) le_rfl)
     have tupleM : @Measurable Ω ((j : Fin 4) → ↥(U (e.2 j))) Z inferInstance
-        (fun ω j => ω (e.2 j)) :=
+        (fun pick j => pick (e.2 j)) :=
       measurable_pi_iff.mpr fun j => singleM _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
     exact tupleM (hBadMeas e)
   have hLeafCard (e : TwoScaleClusterTest Key) : (leaves e).card ≤ 4 := by
@@ -989,10 +1014,10 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     intro hzero
     rw [measureReal_def, hzero, ENNReal.toReal_zero] at hMass
     exact not_le_of_gt (Real.exp_pos _) hMass
-  obtain ⟨ω, hGood⟩ := nonempty_of_measure_ne_zero hNZ
-  have hAvoid (e : TwoScaleClusterTest Key) (he : e ∈ tests) : (fun j => ω (e.2 j)) ∉ badLocal e :=
+  obtain ⟨pick, hGood⟩ := nonempty_of_measure_ne_zero hNZ
+  have hAvoid (e : TwoScaleClusterTest Key) (he : e ∈ tests) : (fun j => pick (e.2 j)) ∉ badLocal e :=
     Set.mem_iInter₂.mp hGood e he
-  refine ⟨ω, ?_, ?_⟩
+  refine ⟨pick, ?_, ?_⟩
   · intro a ha hfail
     let e : TwoScaleClusterTest Key := (none, fun _ => a)
     have he : e ∈ tests := Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun _ _ => ha, fun _ => rfl⟩
@@ -1009,7 +1034,7 @@ theorem twoSchedule_quartic_joint_avoidance_direct
     apply hAvoid e he
     refine ⟨heq ▸ hmany, ?_⟩
     rw [hAnc]
-    have hid := twoScaleOccWord_read s l (fun i => (ref / wave i) • frozen a i (ω i).val)
+    have hid := twoScaleOccWord_read s l (fun i => (ref / wave i) • frozen a i (pick i).val)
     dsimp only at hid
     simp only [smul_smul, heq] at hid
     rw [← hid]
@@ -1041,6 +1066,7 @@ satisfying ONLY the single-sheet + pairwise mixed-pencil probability bounds and
 producing `MaterialGridCarrierSource` for ALL 4 STAGES (`Stage 0`, `Stage 1`, `Cross-stage R`,
 and `Stage 2 U₄`) on the SAME `site` and SAME `par`! -/
 theorem twoScale_visible_carrier_all_four_stages_of_joint_lll
+    [MeasurableSpace Cov] [BorelSpace Cov]
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
     (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
@@ -1116,9 +1142,9 @@ theorem twoScale_visible_carrier_all_four_stages_of_joint_lll
             h ^ par.detLoss} ≤ pair) →
     Real.exp 1 * ((single : ℝ) / reserve + (pair : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1 →
-    ∃ ω : ∀ a : Key, ↥(stratum a),
-      (∀ a, a ∈ zone a → (ω a).val ∉ ordBad a) ∧
-      let draw := fun a => drawField a (ω a).val
+    ∃ pick : (a : Key) → ↥(stratum a),
+      (∀ a, a ∈ zone a → (pick a).val ∉ ordBad a) ∧
+      let draw := fun a => drawField a (pick a).val
       let srcL := fun j => owner (idx (Sum.inl j))
       let srcR := fun j => owner (idx (Sum.inr j))
       let letterL := fun j => draw (idx (Sum.inl j)) (point (idx (Sum.inl j)))
@@ -1194,7 +1220,7 @@ theorem twoScale_visible_carrier_all_four_stages_of_joint_lll
   intro depth Jmax
   obtain ⟨rawRates, kernels, hstable, det, hdet, hCarrier⟩ :=
     twoScale_visible_carrier_all_four_stages (k := k) (stage := stage)
-      (levelsL := levelsL) (levelsR := levelsR)
+      (levelsL := levelsL) (levelsR := levelsR) (feeG := feeG)
       tensor dual basis atlas win carried collar posL posR m₀
       big ep fnn vn hg rn up ap
   refine ⟨rawRates, kernels, hstable, det, hdet, ?_⟩
@@ -1206,14 +1232,14 @@ theorem twoScale_visible_carrier_all_four_stages_of_joint_lll
     owner center point active pencil hPencilCont Θ _ μ _ stratum hStratumMeas
     reserve hResPos hFloor ordBad drawField zone chart frozenOf hFrozenMeas
     hRoom hFits hSchedL hSchedR m single pair hZoneCard hOrd hPair hLLL
-  obtain ⟨ω, hOrdOk, hDetTests⟩ := twoSchedule_quartic_joint_avoidance_direct
+  obtain ⟨pick, hOrdOk, hDetTests⟩ := twoSchedule_quartic_joint_avoidance_direct
     Θ μ stratum hStratumMeas reserve hResPos hFloor pencil hPencilCont ordBad
     frozenOf hFrozenMeas (fun a => (width a) ^ 2) ref (h ^ par.detLoss)
     zone m hZoneCard single pair hOrd hPair hLLL
-  refine ⟨ω, hOrdOk, ?_⟩
+  refine ⟨pick, hOrdOk, ?_⟩
   exact hRealize base hAtlas hWin hAmp hComp u hU
     familyL familyR sL sR slotL slotR owner center point active pencil
-    (fun a => drawField a (ω a).val) hRoom hFits hSchedL hSchedR hDetTests
+    (fun a => drawField a (pick a).val) hRoom hFits hSchedL hSchedR hDetTests
 
 end DirectCarrierDischarge
 
