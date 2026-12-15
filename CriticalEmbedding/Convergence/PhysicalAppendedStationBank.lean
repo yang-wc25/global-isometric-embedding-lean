@@ -86,21 +86,31 @@ theorem station_halo_count (rank : I → ℕ)
     (x.1.val.1,x.1.val.2.1,x.2.val,x.1.val.2.2)
   have exactKey : Injective key := by
     rintro ⟨q,l⟩ ⟨p,j⟩ h
-    have same : q = p := Subtype.ext
-      (Prod.ext (congrArg Prod.fst h) (Prod.ext (congrArg Prod.fst (congrArg Prod.snd h))
-        (congrArg Prod.snd (congrArg Prod.snd (congrArg Prod.snd h)))))
+    have same : q = p := by
+      have room := congrArg Prod.fst h
+      have sheet := congrArg Prod.fst (congrArg Prod.snd h)
+      have spatial := congrArg Prod.snd (congrArg Prod.snd (congrArg Prod.snd h))
+      exact Subtype.ext (Prod.ext room (Prod.ext sheet spatial))
     subst p
-    have node : l = j := Fin.ext (congrArg Prod.fst (congrArg Prod.snd (congrArg Prod.snd h)))
+    have node : l = j := by
+      have eq := congrArg Prod.fst (congrArg Prod.snd (congrArg Prod.snd h))
+      exact Fin.ext eq
     subst j
     rfl
   rw [← Finset.card_image_of_injective _ exactKey,Finset.image_image]
-  exact fourth_local_representative_count S kept (fun a => a.1)
+  have paid := fourth_local_representative_count S kept (fun a => a.1)
     (fun a => (idx a.1 a.2.1).1.val) (fun a => a.2.2.val)
     (fun a => -(idx a.1 a.2.1).2.val)
     (fun a => physicalLatticeSite (step:ℝ) (idx a.1 a.2.1).2.val)
     origin pos wp hn rooms copies angles size active
     (fun a ha => lt_of_lt_of_le (idx a.1 a.2.1).1.isLt (count₀ a.1 (active a ha)))
     (fun a ha => lt_of_lt_of_le a.2.2.isLt (rank₀ a.1 (active a ha))) hit
+  refine le_trans ?_ paid
+  apply Nat.cast_le.mpr
+  apply Finset.card_le_card
+  intro x hx
+  obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hx
+  exact Finset.mem_image.mpr ⟨a,ha,rfl⟩
 #print axioms station_halo_count
 end Incident
 
@@ -208,7 +218,9 @@ theorem station_projected_readback
     point := mark i ∘ (Q (site i t)).node
     weight := fun j ↦ (ν i).real univ * (Q (site i t)).weight j
     positive := fun j ↦ mul_pos (positive i) ((Q (site i t)).positive j)
-    mass := by rw [←Finset.mul_sum,(Q (site i t)).total,mul_one] }
+    mass := by
+      rw [←Finset.mul_sum]
+      exact (congrArg (fun c : ℝ => (ν i).real univ * c) (Q (site i t)).total).trans (mul_one _) }
   refine ⟨atoms,fun _ _ => rfl,?_⟩
   intro i t packet
   have whole : (source i) univ = rest i * (ν i) univ := by
