@@ -14,9 +14,9 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n : ℕ}
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
+set_option quotPrecheck false
 local notation "UnitWidth" => (⟨1,one_pos⟩ : {s : ℝ // 0 < s})
 
-set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 180000
@@ -49,9 +49,9 @@ theorem selected_profile_decay (N p : ℕ) {γ : ℝ} (pos : 0 < γ) {B : ℝ≥
       ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • b z)
         ((B:ℝ)*Real.exp (-γ*‖y‖^2))) :
     let Cstar := (B:ℝ)^2*((p.factorial:ℝ)*Real.exp (1+1/(2*γ)))
-    ∀ y : X, ∃ C : ℝ, (1+‖y‖)^p*C^2 ≤ Cstar ∧
-      ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • a z) C ∧
-      ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • b z) C :=
+    ∀ y : X, ∃ feePoint : ℝ, (1+‖y‖)^p*feePoint^2 ≤ Cstar ∧
+      ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • a z) feePoint ∧
+      ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • b z) feePoint :=
   fun y ↦ ⟨_,selected_decay_bound p pos (B:ℝ) y,paid y⟩
 #print axioms selected_profile_decay
 
@@ -84,9 +84,9 @@ theorem bounded_singleton_profiles
     ∀ (G : PolynomialMark (Fin 1) n (criticalDim n)), G.weight = 1 → G.width ∈ Icc (0:ℝ) 1 →
       (∀ u : X, damp*‖u‖^2 ≤ G.damping u u) →
       ‖(G.frequency,(G.damping,(G.chirp,(G.realCoeff 0,G.imagCoeff 0))))‖ ≤ value →
-    ∀ (gate : ℝ), gate ∈ Icc (0:ℝ) 1 → ∀ y : X, ∃ C : ℝ, (1+‖y‖)^p*C^2 ≤ Cstar ∧
+    ∀ (gate : ℝ), gate ∈ Icc (0:ℝ) 1 → ∀ y : X, ∃ feePoint : ℝ, (1+‖y‖)^p*feePoint^2 ≤ Cstar ∧
       ∀ im : Bool, ForcingJet (N+1) UnitWidth univ {y}
-        (growingPrimaryProfile G χ coordinate grade power true im gate) C := by
+        (growingPrimaryProfile G χ coordinate grade power true im gate) feePoint := by
   let P := packedGaussian (n:=n)
   let S := {x : PackedGaussian n | ∀ u : X, damp*‖u‖^2 ≤ (P x).damping u u}
   have closed : IsClosed S := by
@@ -213,9 +213,9 @@ theorem selected_history_positions {site : Site} (Z : Θ → FixedGaussianMateri
       let ρ := Real.sqrt (weight i)*Real.sqrt (jac*(α^2*intensity (pick i)))
       EqOn (V.realPosition i ∘ (T.chart.symm : X → M)) (ρ • T.nativeReal) T.chart.target ∧
       EqOn (V.imagPosition i ∘ (T.chart.symm : X → M)) (ρ • T.nativeImag) T.chart.target ∧
-      ∀ y : X, ∃ C : ℝ, (1+‖y‖)^p*C^2 ≤ Cstar ∧
-        ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • T.realShape z) C ∧
-        ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • T.imagShape z) C := by
+      ∀ y : X, ∃ feePoint : ℝ, (1+‖y‖)^p*feePoint^2 ≤ Cstar ∧
+        ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • T.realShape z) feePoint ∧
+        ForcingJet (N+1) UnitWidth univ {y} (fun z ↦ GaussianPrimary.envelope z • T.imagShape z) feePoint := by
   intro V Cstar i T ρ
   have e := selected_primary_positions Z jac α intensity pick weight i
   refine ⟨?_,?_,selected_profile_decay N p pos (paid (pick i))⟩
