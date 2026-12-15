@@ -29,7 +29,7 @@ local notation "Col" => Fin n → MvPolynomial (Fin n) ℂ
 open Metric Matrix
 open scoped MatrixOrder Matrix.Norms.Elementwise
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
   (N : NormalMeanChart S k F e σ)
 
 /-- A single kernel chart covers the entire prescribed ball. We use the
@@ -147,7 +147,7 @@ theorem freshRadial_uniform_kernel
   let b : Pos := ⟨1,one_pos⟩
   have price : WeightedJetBound 0 b V (fderiv ℝ N.row) Mrow := by
     constructor
-    · exact (norm_nonneg _).trans (row o ho)
+    · exact (norm_nonneg (fderiv ℝ N.row o)).trans (row o ho)
     · intro i hi x hx
       rw [Nat.eq_zero_of_le_zero hi,pow_zero,one_mul,norm_iteratedFDeriv_zero]
       exact row x hx
@@ -167,8 +167,9 @@ theorem freshRadial_uniform_kernel
         (norm_nonneg _) (add_nonneg zero_le_one paid.1))
   have short (x) (hx : x ∈ V) : ‖graphRieszProjection N x - graphRieszProjection N o‖ ≤ 1/4 :=
     (vary _ (graphRieszProjection_smooth N) real x hx).trans
-      (by rw [mul_comm]; exact (le_div_iff₀ (by positivity : 0 < 1+Q)).mp
-        (tiny.trans (min_le_left _ _)))
+      (by
+        rw [mul_comm]
+        exact (le_div_iff₀ (by positivity : 0 < 1+Q)).mp (tiny.trans (min_le_left _ _)))
   obtain ⟨c,sub,co,lb,live⟩ := freshRadial_kernel_room N V inside ho short
   refine ⟨c,sub,co,lb,live,?_⟩
   intro z hz

@@ -121,7 +121,7 @@ theorem regular : IsOpen (zone n κ s) ∧
   · intro i a;simp only [L,Matrix.of_apply];fun_prop
   · intro i;unfold seed;fun_prop
   · exact fun i a => (im i a).contDiffOn
-  · exact Complex.ofRealCLM.contDiff.comp_contDiffOn (by unfold scale; fun_prop)
+  · exact Complex.ofRealCLM.contDiff.comp_contDiffOn (by fun_prop)
   · exact fun q hq => hq.1
   · simpa only [Fintype.card_fin] using
       (show ∀ q ∈ K,∀ i ≤ 3*s+n,∀ j ≤ 3*s+n,
@@ -130,6 +130,32 @@ theorem regular : IsOpen (zone n κ s) ∧
           fun q hq => hq.2)
 
 
+/-- Use a literal tuple as the reading lemma's normal form.  Its
+arguments are independent of any normal chart or coframe instance. -/
+private def pack (s : ℕ) (M₀ : Matrix Idx Idx ℂ) (ξ : StrongDual ℝ V)
+    (T₀ : PrimaryStressArrays n κ) (z : V) (R₀ : Matrix Idx κ ℂ)
+    (L₀ : Matrix (Fin 2) κ ℂ) (B₀ : Idx → ℂ) (U₀ : Matrix Idx (Fin 2) ℂ)
+    (b : ℝ) : Board n κ s :=
+  ((fun i j => M₀ i j,ξ),
+    (fun i j => whitenedHessian M₀ i j,
+      fun i a l => spatialEntries T₀.carrier z i a l,
+      fun i a l => T₀.direction i z a l),
+    (fun i a => R₀ i a,fun i a => L₀ i a,B₀,fun i a => U₀ i a),
+    pay s T₀ z b,b)
+
+private theorem pack_read (s : ℕ) (M₀ : Matrix Idx Idx ℂ) (ξ : StrongDual ℝ V)
+    (T₀ : PrimaryStressArrays n κ) (z : V) (R₀ : Matrix Idx κ ℂ)
+    (L₀ : Matrix (Fin 2) κ ℂ) (B₀ : Idx → ℂ) (U₀ : Matrix Idx (Fin 2) ℂ)
+    (b : ℝ) (M₁ : Matrix κ Idx ℂ) :
+    let u := pack s M₀ ξ T₀ z R₀ L₀ B₀ U₀ b
+    (rows n κ s).map (fun f => f u) =
+      normalizeHistory (b:ℂ) (transportCoefficients (T₀.operators 1 (whitenedHessian M₀) z)
+        M₁ L₀ B₀ 1 U₀ s R₀) := by
+  intro u
+  unfold rows
+  rw [materialCoefficients_eval]
+  exact chart_normalized s T₀ z b (whitenedHessian M₀) R₀ M₁ L₀ B₀ U₀
+
 section Prepay
 open Manifold IsManifold Bundle
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -137,24 +163,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) 
 variable {k : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
     [FiniteDimensional ℝ S] {Z₀ : Type*} [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀]
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
-variable {F:M→Y} {e:OpenPartialHomeomorph M V} {σ:ℝ}
-    {N:NormalMeanChart S k F e σ} {o:V} {c:KernelAtlasChart N.row (N.row o).ker o}
+variable {F : M → CriticalEmbedding.E (criticalDim n)}
+    {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ:ℝ}
+    {N:NormalMeanChart S k F e σ} {o : CriticalEmbedding.E n} {c:KernelAtlasChart N.row (N.row o).ker o}
     (T:OrdinaryRecursionMaterial N c Z₀) (basis:Module.Basis κ ℝ (N.row o).ker)
-    {τ:Type*} [Fintype τ] [DecidableEq τ] (probe:Matrix τ κ ℂ) (cols:Matrix Idx τ ℂ)
+    {τ:Type*} [Fintype τ] [DecidableEq τ] (probe:Matrix τ κ ℂ) (cols : Matrix (Fin n) τ ℂ)
 
 /-- Actual coordinate map. An arbitrary address is accepted as input,
 while exact reading and membership are used only in the active locus. -/
 def point (s:ℕ) (p:Z₀) (W:V≃L[ℝ]V) (b:ℝ) : Board n κ s :=
   let T₀ := (T.arrays basis p).inCoframe W (nativeRoot (T.hessian p))
   let z := W (T.center p)
-  ((fun i j => T.hessian p i j,T.frequency p),
-    (fun i j => whitenedHessian (T.hessian p) i j,
-      fun i a l => spatialEntries T₀.carrier z i a l,
-      fun i a l => T₀.direction i z a l),
-    (fun i a => OrdinaryRecursionMaterial.sectionAt T basis probe cols p i a,
-      fun i a => T.left basis p i a,nativeRightColumn (T.rightMark p),
-      fun i a => T.projected basis p i a),
-    pay s T₀ z b,b)
+  pack s (T.hessian p) (T.frequency p) T₀ z (OrdinaryRecursionMaterial.sectionAt T basis probe cols p)
+    (T.left basis p) (nativeRightColumn (T.rightMark p)) (T.projected basis p) b
 
 theorem read (s:ℕ) (p:Z₀) (hp:p∈T.domain) (b:ℝ) :
     let W := T.coframe p hp
@@ -163,14 +184,10 @@ theorem read (s:ℕ) (p:Z₀) (hp:p∈T.domain) (b:ℝ) :
     (rows n κ s).map (fun f => f u)=normalizeHistory (b:ℂ) (T.history basis probe cols s p hp) ∧
     (rows n κ s).map (fun f => f u)=(T.bufferedRows basis probe cols s).map (fun f => f (p,b)) := by
   intro W u
-  have same : (rows n κ s).map (fun f => f u)=
-      normalizeHistory (b:ℂ) (T.history basis probe cols s p hp) := by
-    unfold rows
-    rw [materialCoefficients_eval]
-    exact chart_normalized s ((T.arrays basis p).inCoframe W (nativeRoot (T.hessian p)))
-      (W (T.center p)) b (whitenedHessian (T.hessian p))
-      (OrdinaryRecursionMaterial.sectionAt T basis probe cols p) (T.symbol basis p)
-      (T.left basis p) (nativeRightColumn (T.rightMark p)) (T.projected basis p)
+  have same := pack_read s (T.hessian p) (T.frequency p)
+    ((T.arrays basis p).inCoframe W (nativeRoot (T.hessian p))) (W (T.center p))
+    (OrdinaryRecursionMaterial.sectionAt T basis probe cols p) (T.left basis p)
+    (nativeRightColumn (T.rightMark p)) (T.projected basis p) b (T.symbol basis p)
   exact ⟨rfl,rfl,same,same.trans (T.bufferedRows_read basis probe cols s p hp b).symm⟩
 
 end Prepay
