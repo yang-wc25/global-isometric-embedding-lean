@@ -93,9 +93,18 @@ private theorem turns (m : ℕ) (ell : Pos) (O : Set X) (x : X) (op : IsOpen O) 
     have dph : HasFDerivAt (GaussianPrimary.phase ξ c) (ξ.comp (ContinuousLinearMap.id ℝ X)) z :=
       ξ.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const c)
     rw [ContinuousLinearMap.comp_id] at dph
-    simpa only [t,v,div_eq_inv_mul,smul_eq_mul] using dph.const_smul (ell:ℝ)⁻¹
+    have asFunction : t = (ell:ℝ)⁻¹ • (GaussianPrimary.phase ξ c) := by
+      funext y
+      change GaussianPrimary.phase ξ c y / (ell:ℝ) = (ell:ℝ)⁻¹ * GaussianPrimary.phase ξ c y
+      rw [div_eq_inv_mul]
+    rw [asFunction]
+    exact dph.const_smul (ell:ℝ)⁻¹
   have dc (z : X) : fderiv ℝ C z = S₀ z • (-v) := by
-    simpa only [C,S₀,neg_smul,smul_neg] using (dt z).cos.fderiv
+    refine (dt z).cos.fderiv.trans ?_
+    apply ContinuousLinearMap.ext
+    intro u
+    change (-Real.sin (t z)) * v u = Real.sin (t z) * (-(v u))
+    rw [neg_mul,mul_neg]
   have ds (z : X) : fderiv ℝ S₀ z = C z • v := (dt z).sin.fderiv
   have speed : (ell:ℝ)*‖v‖ ≤ B := by
     dsimp only [v]
