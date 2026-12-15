@@ -425,19 +425,16 @@ section OriginalChartPrices
 open Endpoint Installation.TerminalMetricBudget.InstalledPacket
 
 variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
-    (B₁:M×ℝ→Arr)
-    (spr₁:NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄
-      (fun _ _=>1) B₁) (q₁:Parameter)
 
 local notation "WindowDebit₁" o:arg p:arg r:arg h:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
   σ weight weak fields (fun _ _=>1) o p r h
-local notation "WindowTable₁" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
-  (fun _ _=>1) B₁ spr₁ (installedRawDecode (n:=n) q₁) t
+local notation "WindowTable₁" fld:arg spr:arg par:arg t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+  (fun _ _=>1) fld spr (installedRawDecode (n:=n) par) t
 local notation "pSource₁" a:arg => ((atlas₁.chart a).symm:Model→M)
-local notation "chartTable₁" a:arg t:arg => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
+local notation "chartTable₁" fld:arg spr:arg par:arg a:arg t:arg => terminalFourierChartData (WindowTable₁ fld spr par t) (pSource₁ a)
 local notation "chartDebit₁" a:arg o:arg p:arg r:arg h:arg => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
 local notation "originDebit₁" a:arg => chartDebit₁ a (fun _=>1) 1 1 1
-local notation "originTable₁" a:arg => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
+local notation "originTable₁" fld:arg spr:arg par:arg a:arg => chartTable₁ fld spr par a (fun _ : M=>(⟨0,by simp⟩:Pulse))
 local notation "currentWindow₁" a:arg => Window (Register n)
   (InstalledPacket.Label (originDebit₁ a)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "currentSplit₁" => (∀ x:M,WithLp 2 (E («D».beforePulse+1)×Nrm x) →ₗᵢ[ℝ] E (criticalDim n))
@@ -458,12 +455,16 @@ private theorem common_terminal_cap {I:Type*} [Fintype I] (p:I→ℝ) (pos:∀ i
   obtain ⟨u,hu,small⟩:=finite Finset.univ
   exact ⟨u,hu,fun i=>small i (Finset.mem_univ i)⟩
 
-include B₁ spr₁ q₁ in
 /-- A single full terminal-position price on the purchased chart collars is fixed
 before any held history. The history then determines two positive ceilings.
 The phases, amplitudes, axes and terminal splitting in every accepted window
 are those of the same elected physical packet. -/
-theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
+theorem elected_original_atlas_terminal_price_before_history
+    (B₁ : M × ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (spr₁ : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+       (materialPulseInterval 4).2.1.le (fun _ _=>1) B₁)
+    (q₁ : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+    (J : ℕ)
     (U:PrefixChartCollars atlas₁ «D».beforePulse) (charge:ℝ) (chargeNN:0≤charge)
     (rawReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (sfReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (dReg:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
@@ -471,7 +472,7 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
     ∃ bill>0,∀ hist:I₁→HistoryPrices,∃ ratioCap>0,∃ amplitudeCap>0,
       ∀ (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ) (t:M→Pulse)
         (L:currentSplit₁) (w:currentWindow₁ a),
-        w.main=InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
+        w.main=InstalledPacket.packet (chartTable₁ B₁ spr₁ q₁ a t) (chartDebit₁ a o up rt held)
           (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
           (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) →
         w.Valid J (tsupport (atlas₁.cutoff a)) (U.patch a) (fun _=>charge) → (hist a).Covers w →
@@ -481,15 +482,15 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
   obtain ⟨V,positive,values⟩:=elected_terminal_packet_value_bound («D»:=«D»)
     (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
     (code:=code) (seed:=seed) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) sfReg dsReg dReg
-  have phase (a:I₁) (i):ContDiffOn ℝ ∞ (materialPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=
+  have phase (a:I₁) (i):ContDiffOn ℝ ∞ (materialPhase (originTable₁ B₁ spr₁ q₁ a) (originDebit₁ a) i) (U.patch a):=
     chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=installedRawDecode (n:=n) q₁) rawReg a
-      (baseRow (originTable₁ a) (originDebit₁ a) i) (U.patch a) (U.patch_target a)
-  have event (a:I₁) (i):ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ a) (originDebit₁ a) i) (U.patch a):=by
+      (baseRow (originTable₁ B₁ spr₁ q₁ a) (originDebit₁ a) i) (U.patch a) (U.patch_target a)
+  have event (a:I₁) (i):ContDiffOn ℝ ∞ (materialEventPhase (originTable₁ B₁ spr₁ q₁ a) (originDebit₁ a) i) (U.patch a):=by
     unfold materialEventPhase
     exact chart_reading_smooth («D»:=«D») (atlas:=atlas₁) (seed:=seed) (spray:=spr₁) (q:=installedRawDecode (n:=n) q₁) rawReg a _ _ (U.patch_target a)
   have buy (a:I₁):=exists_original_divided_terminal_price (Reg:=Register n)
-    (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) J (materialPhase (originTable₁ a) (originDebit₁ a))
-    (materialEventPhase (originTable₁ a) (originDebit₁ a)) (fun _=>charge) (tsupport (atlas₁.cutoff a))
+    (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) J (materialPhase (originTable₁ B₁ spr₁ q₁ a) (originDebit₁ a))
+    (materialEventPhase (originTable₁ B₁ spr₁ q₁ a) (originDebit₁ a)) (fun _=>charge) (tsupport (atlas₁.cutoff a))
     (U.patch a) (atlas₁.compactCutoff a) (U.patch_open a) (U.observes a) (phase a) (event a)
     (fun _=>chargeNN) V positive.le
   choose B hB before using buy
