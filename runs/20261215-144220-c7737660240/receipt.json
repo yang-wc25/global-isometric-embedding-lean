@@ -1,0 +1,62 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "neon2-cpu-2-1797345765693",
+  "timestamp_utc": "2026-12-15T15:25:00Z",
+  "commit_sha": "a80af10e2b7facfaaea65e9fb643c5bb5e0310b4",
+  "worker_session": "neon2-cpu-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=2 ram=12Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2PhaseDecoupledClosure"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2MeasuredRootEntrance.unconditional_finiteEmbeddingEntrance",
+    "CriticalEmbedding.Feedback.Neon2MeasuredRootEntrance.exists_unconditional_measured_radial_execution",
+    "CriticalEmbedding.Feedback.Neon2MeasuredRootEntrance.prescribedMetricTarget_of_measured_radial_packet_solve",
+    "CriticalEmbedding.Feedback.Neon2TwoTierAtomicClosure.prescribedMetricTarget_of_twoTier_atomic_closure",
+    "CriticalEmbedding.Feedback.Neon2PhaseDecoupledClosure.prescribedMetricTarget_of_phase_decoupled_twoTier"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2PhaseDecoupledClosure.lean": {
+      "bytes": 123302,
+      "git_blob_sha": "a62d2d90f4c06b8f5394801dff3b0f662e75892c"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2PhaseDecoupledClosure",
+      "exit_code": 124,
+      "duration_sec": 2500.19,
+      "output_bytes": 3149874
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2546.65
+}
