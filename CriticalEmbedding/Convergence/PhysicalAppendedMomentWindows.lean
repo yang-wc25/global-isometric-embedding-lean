@@ -145,7 +145,8 @@ private theorem joint_open_pos {k : ℕ} (arity : Fin k → ℕ) :
   rw [Measure.map_apply measurable_subtype_coe op.measurableSet,Measure.restrict_apply op.measurableSet] at push
   change compactMaterialHaar K (Measure.pi law) (Subtype.val ⁻¹' W) ≠ 0
   rw [push]
-  exact (mass.trans_le (measure_mono (fun _ h => ⟨h.1,interior_subset h.2⟩))).ne'
+  have sub : W ∩ interior K ⊆ W ∩ K := fun _ h => ⟨h.1,interior_subset h.2⟩
+  exact (mass.trans_le (measure_mono sub)).ne'
 
 private theorem joint_coordinate_box {k : ℕ} (arity : Fin k → ℕ) :
     ∃ ε>0,Set.univ.pi (fun _ => Ioo (-ε) ε)⊆Set.range (jointMomentCoordinate drawing arity) := by
