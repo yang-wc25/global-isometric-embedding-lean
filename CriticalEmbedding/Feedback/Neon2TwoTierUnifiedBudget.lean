@@ -1132,3 +1132,50 @@ theorem exists_twoTier_unified_cap
 end UnifiedCap
 
 end CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+
+namespace CriticalEmbedding.Feedback.Neon2TwoTierAtomicClosure
+
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.RegisteredGridSpectrum
+open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Correction.IntegerCarriers
+
+
+/-- Concrete pre-state base book `NativeGridSeedCosts` satisfying ALL two-tier book invariants
+unconditionally (`hzero`, `hinit`, `hreserve`, `hmove*`, `herr*`, `hdet*`). -/
+def twoTierBaseCost (n r m₀ : ℕ) (C_prim C_cnt L_cnt C_mean0 : ℝ≥0)
+    (fee : ℝ) (hfee : 1 ≤ fee) : NativeGridSeedCosts where
+  mask := fun _ => ForcingSeedRate.fixed 1
+  primary := ⟨C_prim, L_cnt + ((quarticFeedbackOrder m₀ (nativeGridFeedbackDepth n r) : ℕ) : ℝ≥0)⟩
+  primaryCount := ⟨C_cnt, L_cnt⟩
+  mean := fun t =>
+    if t = 0 then ⟨C_mean0, 0⟩
+    else ⟨1, ((8 * (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) 0 + 3) : ℕ) : ℝ≥0)⟩
+  chart := fun _ => 1
+  determinant := fun _ => ⟨2 * fee, by linarith⟩
+  meanMovement := fun _ => 3
+  meanError := fun _ => 3
+
+theorem twoTierBaseCost_invariants (n r m₀ : ℕ) (C_prim C_cnt L_cnt C_mean0 : ℝ≥0)
+    (fee : ℝ) (hfee : 1 ≤ fee) :
+    let K := twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee
+    let depthₛ := nativeGridFeedbackDepth n r
+    (K.mean 0).loss = 0 ∧
+    K.primary.loss = K.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0) ∧
+    ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (K.mean 1).loss ∧
+    (∀ i : Fin 3, (K.meanMovement i : ℝ) = 3) ∧
+    (∀ i : Fin 3, (K.meanError i : ℝ) = 3) ∧
+    (∀ i : Fin 3, 2 * fee ≤ (K.det i : ℝ)) := by
+  intro K depthₛ
+  refine ⟨rfl, rfl, ?_, fun _ => by norm_num [K, twoTierBaseCost],
+    fun _ => by norm_num [K, twoTierBaseCost], fun _ => le_rfl⟩
+  simpa only [K,twoTierBaseCost,show (1 : Fin 2) ≠ 0 by decide,ite_false] using
+    (le_refl ((8*(quarticFeedbackBase m₀ depthₛ 0+3):ℕ):ℝ≥0))
+
+#print axioms twoTierBaseCost
+#print axioms twoTierBaseCost_invariants
+
+end CriticalEmbedding.Feedback.Neon2TwoTierAtomicClosure
