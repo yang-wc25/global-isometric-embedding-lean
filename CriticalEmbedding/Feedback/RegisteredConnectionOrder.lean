@@ -130,8 +130,8 @@ theorem prepaid_registered_connection_order (A : BufferedScalarAtlas iAtlas n M)
         rw [norm_iteratedFDeriv_fderiv,
           nativeReferenceMap_eq_centered_jet A c e F smooth i y hy (j+1) (by omega)]
         exact first c i y hy j (by omega) hJ
-      have factor := pow_le_one₀ (mul_nonneg p.width_pos.le (Real.rpow_nonneg p.positive.le _))
-        w₁ (j-1)
+      have factor : (p.width*p.amplitude^(B.block 1).ε)^(j-1) ≤ 1 :=
+        pow_le_one₀ (mul_nonneg p.width_pos.le (Real.rpow_nonneg p.positive.le _)) w₁
       exact (test c e small μ hμ.le hμ₁ p.position p.smooth lowPaid).2
         F smooth demand i j hj hJ y hy ((mul_le_of_le_one_left (norm_nonneg _) factor).trans ref)
     · have slot := atSlot.trans spec.2.1
