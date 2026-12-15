@@ -10,7 +10,7 @@ open CriticalEmbedding.NewBatch08 CriticalEmbedding.Phase1 Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients.Continuation
-open NativeStress GlobalEmbedding.Paper.SymmetricSquareNorms
+open GlobalEmbedding.Paper.SymmetricSquareNorms
 open ReachedTaylor Endpoint Endpoint.PrimaryGaussianTransport Smoothing Installation
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 2600000
