@@ -95,8 +95,11 @@ theorem freshRadial_connection_identity (j : S ≃ₗ[ℝ] SymmetricSquare X) (i
     simp only [fderiv_fun_const,Pi.zero_apply,ContinuousLinearMap.zero_apply,inner_zero_left]
     ring
   change -integerFeedbackStressRead j B = b • ((1/2:ℝ) • integerFeedbackStressRead j Q)
-  rw [eq,map_smul,smul_smul,←neg_smul]
-  ring_nf
+  rw [eq,map_smul,smul_smul]
+  apply ContinuousLinearMap.ext
+  intro w
+  change -((-(b/2))*integerFeedbackStressRead j Q w) = b*(1/2)*integerFeedbackStressRead j Q w
+  ring
 
 /-- Smoothness is checked at every full-rank first derivative. No bound on
 the unscaled second derivative is required. -/
@@ -132,11 +135,20 @@ theorem freshRadial_gamma_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin 
     ((q.1.adjoint.comp q.1).inverse.comp q.1.adjoint)
   have rg : ContDiffAt ℝ ∞ g p := contDiffAt_const.clm_comp (inv.clm_comp Ad)
   let step := ContinuousLinearMap.compL ℝ X Y ℝ
-  have upper : ContDiffAt ℝ ∞ step (g p) := step.contDiff.contDiffAt
+  have upper : ContDiffAt ℝ ∞ step (g p) :=
+    step.toLinearMap.toContinuousLinearMap.contDiff.contDiffAt
   have h := (upper.comp p rg).clm_comp
     (show ContDiffAt ℝ ∞ (fun q : Pair => q.2) p from contDiffAt_snd)
   have fee := ((integerFeedbackStressRead j).contDiff.contDiffAt.comp p h).neg
   exact fee
+
+private theorem freshRadial_finite_box (Z : Type*) [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [FiniteDimensional ℝ Z] (R:ℝ) : IsCompact {z : Z | ‖z‖ ≤ R} := by
+  letI := FiniteDimensional.proper ℝ Z
+  have eq : {z : Z | ‖z‖ ≤ R} = Metric.closedBall (0:Z) R := by
+    ext x; rw [Set.mem_setOf_eq,Metric.mem_closedBall,dist_zero_right]
+  rw [eq]
+  exact isCompact_closedBall _ _
 
 open Metric in
 theorem freshRadial_compact_connection (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : Fin n)
@@ -147,10 +159,9 @@ theorem freshRadial_compact_connection (j : S ≃ₗ[ℝ] SymmetricSquare X) (i 
     (∀ z ∈ U, ‖row z‖ ≤ R ∧ ∀ w : X, ρ*‖w‖ ≤ ‖(row z).1 w‖) →
     (∀ l, 1 ≤ l → l ≤ J → ∀ z ∈ U, (b:ℝ)^l*‖iteratedFDeriv ℝ l row z‖ ≤ P) →
     ForcingJet J b Ω U (freshRadial_gamma j i ∘ row) A := by
-  let K : Set Pair := closedBall 0 R ∩ ⋂ w : X, {p : Pair | ρ*‖w‖ ≤ ‖p.1 w‖}
+  let K : Set Pair := {p : Pair | ‖p‖ ≤ R} ∩ ⋂ w : X, {p : Pair | ρ*‖w‖ ≤ ‖p.1 w‖}
   have ck : IsCompact K := by
-    apply (isCompact_closedBall (0:Pair) R).of_isClosed_subset _ inter_subset_left
-    apply isClosed_closedBall.inter
+    refine (freshRadial_finite_box Pair R).inter_right ?_
     apply isClosed_iInter
     intro w
     exact isClosed_le continuous_const (continuous_fst.clm_apply continuous_const).norm
@@ -173,9 +184,24 @@ theorem freshRadial_compact_connection (j : S ≃ₗ[ℝ] SymmetricSquare X) (i 
     fun z hz => (freshRadial_gamma_smooth j i (row z) (imm z hz)).comp_contDiffWithinAt z (reg z hz)
   apply buy b Ω U row op sub reg read jets
   intro z hz
-  have active : row z ∈ K := ⟨by rw [mem_closedBall,dist_zero_right]; exact (live z hz).1,
-    mem_iInter.mpr (live z hz).2⟩
+  have active : row z ∈ K := ⟨(live z hz).1,mem_iInter.mpr (live z hz).2⟩
   exact ⟨smooth _ active,fun l hl => by simpa only [Nat.add_zero] using price () l hl _ active⟩
+
+private def jointFee (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (P : ℝ) :=
+  ‖ContinuousLinearMap.inl ℝ U V‖*P + ‖ContinuousLinearMap.inr ℝ U V‖*P
+
+private theorem jointFee_price {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {J : ℕ} {b : Pos} {Ω B : Set X}
+    {A : X → U} {H : X → V} {P : ℝ} (op : IsOpen Ω) (sub : B ⊆ Ω)
+    (a : ForcingJet J b Ω B A P) (h : ForcingJet J b Ω B H P) :
+    ForcingJet J b Ω B (fun z => (A z,H z)) (jointFee U V P) := by
+  refine ForcingJet.congr op sub (ForcingJet.add op sub
+    (ForcingJet.linear op sub (ContinuousLinearMap.inl ℝ U V) a)
+    (ForcingJet.linear op sub (ContinuousLinearMap.inr ℝ U V) h)) ?_
+  intro z _
+  change (A z,H z)=(A z,0)+(0,H z)
+  simp
 
 /-- Uniform constant-covector charges with *only* the scale-adjusted
 immersed derivative and its next weighted jet supplied by the installer. -/
@@ -187,9 +213,7 @@ theorem freshRadial_gamma_sector (j : S ≃ₗ[ℝ] SymmetricSquare X)
       (∀ z ∈ U, ∀ w : X, ρ*‖w‖ ≤ ‖c • fderiv ℝ G z w‖) →
       ForcingJet (J+1) b Ω U (c • fderiv ℝ G) P →
       ∀ i, ForcingJet J b Ω U ((b:ℝ) • homogeneousStress j G (fun _ => en i)) A := by
-  let left := ContinuousLinearMap.inl ℝ DF DDF
-  let right := ContinuousLinearMap.inr ℝ DF DDF
-  let price := ‖left‖*P + ‖right‖*P
+  let price := jointFee DF DDF P
   choose C nn buy using fun i : Fin n => freshRadial_compact_connection j i J price price ρ rp
   refine ⟨∑ i, C i,Finset.sum_nonneg (fun i _ => nn i),?_⟩
   intro b Ω U G c live op sub imm floor base i
@@ -208,15 +232,10 @@ theorem freshRadial_gamma_sector (j : S ≃ₗ[ℝ] SymmetricSquare X)
       ((base.smooth.fderiv_of_isOpen op (m:=∞) (by simp)).contDiffAt
         (op.mem_nhds (sub hz))).of_le (by simp)
     unfold H
-    rw [iteratedFDeriv_const_smul_apply' smooth,norm_smul,Real.norm_eq_abs,
+    rw [iteratedFDeriv_const_smul_apply smooth,norm_smul,Real.norm_eq_abs,
       abs_of_pos b.property,norm_iteratedFDeriv_fderiv,←mul_assoc,←pow_succ]
     exact base.budget.2.2 (l+1) (by omega) z hz
-  have joint : ForcingJet J b Ω U pair price := by
-    refine ForcingJet.congr op sub (ForcingJet.add op sub
-      (ForcingJet.linear op sub left jet₁) (ForcingJet.linear op sub right jet₂)) ?_
-    intro z _
-    change (A z,H z)=(A z,0)+(0,H z)
-    simp
+  have joint : ForcingJet J b Ω U pair price := jointFee_price op sub jet₁ jet₂
   have injection (z : X) (hz : z ∈ Ω) : Injective (pair z).1 :=
     by
       intro x y eq
