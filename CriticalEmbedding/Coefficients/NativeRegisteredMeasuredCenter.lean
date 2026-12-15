@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 import CriticalEmbedding.Coefficients.NativeRegisteredRoomCenters
 import CriticalEmbedding.Coefficients.NativePrepaidAffineRows
+import CriticalEmbedding.Coefficients.NativeRegisteredCurvatureElection
 
 /-!
 # The physical measurement before normalization
@@ -829,6 +830,363 @@ theorem registered_measured_center_prices
     exact (allCenters e p (ratio.trans_lt ratioSmall) smaller a ha).le
 
 #print axioms registered_measured_center_prices
+
+
+section ExecutedCenters
+
+open SpatialGridPriceBook
+local notation:max "Pos" => {t : ℝ // 0 < t}
+variable [DecidableEq «ι»] {RunColumn BasisIndex : Type*}
+  [NormedAddCommGroup RunColumn] [NormedSpace ℝ RunColumn]
+  [Fintype BasisIndex] [DecidableEq BasisIndex]
+  (dual : Module.Basis BasisIndex ℝ (StrongDual ℝ Model))
+  (axis : Module.Basis BasisIndex ℝ RunColumn)
+  (windows : MixedPriceGeometry atlas)
+  (support : MaterialPhaseCollar atlas windows.window)
+  (cut : ∀ i z, |atlas.cutoff i z| ≤ 1) (hcb : 0 < cb) (hdb : 0 < db)
+private local instance (priority := 2100) centerChartFormNorm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    SeminormedAddCommGroup (ChartForm X) := inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
+
+private local instance (priority := 2100) centerRunTangentNorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [h : Bundle.RiemannianBundle (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) :=
+  (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
+
+
+/-- Use the actual spatial booking to fix the graph, carried columns and
+terminal observations together. The two room prices see the original
+prefix projection and the same graph. The base may subsequently be
+requested below any positive bound. Both the execution and every
+observed state use this base and these doors. -/
+theorem RegisteredCurvatureOffer.with_measured_centers
+    (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (immRef : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i))
+    (ranged : ∀ i,Set.range (χ i)⊆Icc 0 1)
+    (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h))
+    (hflag : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hsite : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h))
+    (smoothWeight : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : ElectedFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B immRef q)
+    (tol : ℝ) (htol : 0 < tol) (δkernel : ℝ) (fit : tol ≤ δkernel)
+    (rank : ∀ i, NominalFullRowRankAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight radius₁ B spray q (fun h x ↦ (fields.2.1 h x).2) (chart i) tensor g
+      (originalCutoffBody atlas chart i) qFrame δkernel)
+    (offer : RegisteredCurvatureOffer (qFrame:=qFrame) (hh:=hh) (seed:=seed)
+      (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db)
+      (lim:=lim) (χ:=χ) (fields:=fields) tensor dual axis windows support cut hcb hdb) :
+    ∃ cap₂ > (0:ℝ), cap₂ ≤ 1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas tensor tol cap₂ ∧
+    ∀ {Test : Type*} [Fintype Test] {radius : ℝ} (hr : 0 < radius), radius ≤ cap₂ →
+    ∀ (loss : ℕ → SamplingLosses Test) (floor : ℕ → ℝ) (rawRate : ℕ → Pos) (conversion : Pos),
+    let minimum := fun i ↦ max 1 (floor i)
+    let booked := offer hr loss floor rawRate conversion
+    let orders := booked.choose
+    ∀ requested : ℕ,
+    let order := nativeProtectedOrder n requested
+    let geometry := booked.choose_spec requested
+    let collar := geometry.choose
+    let charge := geometry.choose_spec.choose
+    let chartQuote := geometry.choose_spec.choose_spec.2
+    let chartPrice := chartQuote.choose
+    let motion := chartQuote.choose_spec.2
+    let L := motion.choose
+    let exponent := motion.choose_spec.choose
+    let guard := motion.choose_spec.choose_spec.choose
+    let hg := motion.choose_spec.choose_spec.choose_spec.choose
+    let motionSpec := motion.choose_spec.choose_spec.choose_spec.choose_spec
+    let costs := motionSpec.2.2.2.2
+    let lowCost := costs.choose
+    let slopeCost := costs.choose_spec.2.choose
+    let highCost := costs.choose_spec.2.choose_spec.choose
+    let costSpec := costs.choose_spec.2.choose_spec.choose_spec
+    let metric := costSpec.2.choose
+    let mpos := costSpec.2.choose_spec.choose
+    let metricSpec := costSpec.2.choose_spec.choose_spec
+    0 < charge ∧ 0 < chartPrice ∧ 0 < L ∧ 0 < exponent ∧ guard ≤ radius ∧
+      guard ≤ nativeCommonHeightGuard g atlas cut h₇ hcb hdb radius ∧ guard ≤ cap₂ ∧
+    0 < lowCost ∧ (∀ r d, 1 ≤ slopeCost r d ∧ 0 < highCost r d) ∧
+    metric ≤ 1/2 ∧ WeightMetricAllowance g atlas metric ∧
+    ∀ cover : FundedPolarChartCover atlas collar (referencePolarPatch f),
+    ∀ {Tag : Type*} [Fintype Tag] (menu : HistoryMenu Tag Test) (required : HistoryFloor),
+    let taken := metricSpec.2.2 menu required
+    let plan := taken.choose
+    let allowed := QuotedModeEntry (q:=qFrame) tensor dual axis atlas windows support orders loss minimum rawRate conversion
+    let billed := HistoryModeEntry (q:=qFrame) tensor dual axis atlas windows support orders loss minimum rawRate conversion
+      (HistoryMenu.tariff menu) required
+    let receipt := MenuReceipt (q:=qFrame) tensor dual axis atlas windows support orders loss minimum rawRate conversion
+      menu required
+    plan.InitialMeanPaid ∧ (∀ i, allowed i plan) ∧
+      (∀ i, billed i plan) ∧ ∃ index : ℕ → ℕ, (∀ i, receipt i (index i) plan) ∧
+      (∀ i (other : SpatialGridPriceBook), (∀ t ≤ i, other.AgreesAt plan t) →
+        receipt i (index i) other) ∧
+      (∀ r, samplingAt (q:=qFrame) tensor dual axis atlas windows plan r =
+        earlySampling (q:=qFrame) tensor dual axis atlas windows r (loss r)) ∧
+      ∃ blocks : PhysicalTransferBlocks atlas,
+        ObservedQuarticBlockPrices blocks (registeredBlockComparison plan) (registeredBlockVelocity plan) ∧
+        (∀ r, CorrectionSourceObservation atlas (blocks.block r)
+          (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+      let G := max (order+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+      1 ≤ (registeredMenuError plan 0 1:ℝ) ∧ (4:ℝ)*1 ≤ ((blocks.block 0).comparisonPrice:ℝ) ∧
+      max 1 (blocks.block 1).grade ≤ G ∧
+      ∃ (limit : ℝ) (hlim : 0 < limit), limit ≤ 1 ∧
+      ∀ (packet : ℕ → Fin 3 → ℝ≥0) (owner : ℕ → Fin 2 → ℝ≥0)
+        (gap : ℕ → Fin 3 → Pos) (request : ℕ → Pos),
+      let common := fun r ↦ registeredReceiverCap (q:=qFrame) tensor dual axis atlas windows support
+        plan r (packet r) (owner r) (gap r)
+      let commonPos := fun r ↦ (registered_receiver_cap_spec (q:=qFrame) tensor dual axis atlas windows support
+        plan r (packet r) (owner r) (gap r)).1
+      let submit := fun r ↦ min (request r : ℝ) (common r)
+      let req := fun r ↦ lt_min (request r).property (commonPos r)
+      let accepted := weightInitialAllowance submit limit
+      let acceptPos := weightInitialAllowance_pos req hlim
+      let ask := weightInitialAllowance accepted metric
+      let positive := weightInitialAllowance_pos acceptPos mpos
+      let paidRun := nativeFirstGridBudget atlas blocks ask common guard hg
+      let paidPos := fun k ↦ (nativeFirstGridBudget_bounds atlas blocks ask common positive commonPos guard hg k).1
+      let h := installedQuarticAmplitude atlas blocks paidRun guard hg
+      let spec := nativeFirstGridBudget_entrance atlas blocks ask common positive commonPos guard hg
+      let start := PhysicalIterationState.first (n:=n) (M:=M) h spec.1 spec.2.1
+      weightInitialAllowance paidRun metric = paidRun ∧
+      let firstTolerance := nativeFirstMetricPrice atlas (blocks.block 1).grade ⟨1,zero_lt_one⟩ ⟨h,spec.1⟩
+      ∃ (fine : ℕ → ℝ) (finePos : ∀ k, 0 < fine k),
+      let fineAmp := installedQuarticAmplitude atlas blocks fine guard hg
+      (∀ k, fine k ≤ paidRun k) ∧ (∀ k, 0 < k → fine k = paidRun k) ∧
+      weightInitialAllowance fine metric = fine ∧ fineAmp ≤ h ∧ fineAmp/h ≤ (firstTolerance:ℝ) ∧
+      let fineRequest := weightInitialAllowance fine metric
+      let hp := weightInitialAllowance_pos finePos mpos
+      let entrance := installedQuarticAmplitude atlas blocks fineRequest guard hg
+    ∃ threshold≥(1:ℝ),∀ held≥threshold,
+    ∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+    ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+    ∃ hessian > (0:ℝ), ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+    ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+    ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ maxA≤1 ∧ ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,
+      ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+      ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+      let μ := A*(termR τ t)
+      ∃ (slopePos : 0 < μ) (unit : μ ≤ 1),
+      ∃ seeds : seedsFor held u pl cover, ∀ bound > (0:ℝ),
+      ∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+      RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u μ entrance (blocks.block 0).grade base ∧
+      ∃ (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale),
+        let bank₀ := criticalHistoryColumns «D» h₇ (col held u pl)
+        let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
+          (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
+        NativePrefixPayment collar (recipe held) bank₀ (criticalF u) (blocks.block 0).grade t τ (entrance/4) A base width p e ∧
+        ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+          let last := registeredInstalledTerminal (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+          (e:ℝ)≤bound ∧ (e:ℝ)≤1 ∧
+          ∃ installed : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=fineRequest) (hα:=hp)
+            (guard:=guard) (hg:=hg) (fun x => s • height x) cb db last e μ,
+          (∀ (centers : «ι» → Model) (i : «ι») (y : Model), y∈atlas.observationSet centers e i →
+            ∀ j≤G, ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((e:ℝ)*μ) last
+              (atlas.nativeCharts centers e i)) y‖ ≤ installedQuarticAmplitude atlas blocks fine guard hg) ∧
+          (∀ (centers : «ι» → Model) (i : «ι») (y : Model), y∈atlas.observationSet centers e i →
+            ∀ j : ℕ, 1≤j → j≤G → ‖iteratedFDeriv ℝ (j+1)
+              (nativePosition (last ∘ ((atlas.chart i).symm : Model → M)) (centers i) e) y‖≤1/2) ∧
+          EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=paidRun) (hα:=paidPos)
+            (guard:=guard) (hg:=hg) (fun x => s • height x) cb db last e μ ∧
+          (∀ centers : «ι» → Model, ∀ i y, y ∈ atlas.observationSet centers e i →
+            ∀ k ≤ order, ‖μ⁻¹ • iteratedFDeriv ℝ (k+2)
+              (nativePosition (last ∘ ((atlas.chart i).symm : Model → M)) (centers i) e) y‖ ≤
+                chartPrice+1+(if k=0 then hessian else 1)) ∧
+          (∀ centers : «ι» → Model, ∀ he : (e:ℝ) ≤ 1,
+            (∀ i y, y ∈ atlas.observationSet centers e i → ∀ k ≤ (blocks.block 0).grade,
+              ‖iteratedFDeriv ℝ k (chartTensorField (atlas.nativeCharts centers e i)
+                (originalTransferDemand g last ((e:ℝ)*μ) h).val) y‖ ≤ (firstTolerance:ℝ)) ∧
+            RegisteredMovingOutcome (q:=qFrame) tensor dual axis atlas windows support g plan
+              blocks loss menu index packet owner gap L exponent guard hg metric accepted paidRun common h start
+              last installed.1 e μ slopePos unit centers he order chartPrice lowCost slopeCost highCost) ∧
+          OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+            (analytic:=fineRequest) (hα:=hp) (guard:=guard) (hg:=hg) ∧
+          OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
+          ∃ err : ℝ,PrefixInitialData collar (recipe held) bank₀ (criticalF u) G A base upper lower initialPrice err ∧
+            FixedPrefixChartPrices collar (recipe held) bank₀ (criticalF u) G t τ (entrance/4) A
+              base width p upper lower stages column err ∧ ∃ cap : ℝ,cap≤τ^2*(entrance/4)/((bCount:ℝ)+2) ∧
+            (∀ i,PrefixChartReadings (recipe held) bank₀ (criticalF u) (atlas.chart i) (collar.patch i) G width p
+              (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A/(base:ℝ)) upper lower column cap) ∧
+            ∃ starts : «ι» → Model → Window (Register n) (physicalTerminalLabels (debit held τ t))
+              (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n), (∀ i center,
+              FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+                (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+                (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+                (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                (U:=collar) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+                i center (starts i center) order (hist i) (fees i) bill) ∧
+              (∀ a ∈ cover.centers, ∀ center : Model, let i := cover.chart a
+                let start := starts i center
+                OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=p) (names:=names)
+                  (rooms:=cover) (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+                  (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                  (U:=collar) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
+                  i a center start ∧
+                OriginalPolarColumnsAt (width:=width) (pulseWidth:=p) (names:=names)
+                  (rooms:=cover) (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+                  (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                  (U:=collar) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
+                  i a center start ∧
+                OriginalPolarShapeJetAt (width:=width) (pulseWidth:=p) (names:=names)
+                  (rooms:=cover) (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+                  (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                  (U:=collar) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
+                  tensor i a center start tol) ∧
+              let cutIn (i : «ι») : tsupport (atlas.cutoff i) ⊆ (extChartAt IM (chart i)).target := by
+                simpa only [←charts i] using atlas.supportCutoff i
+              let rates := fun i ↦ fundedObservationPrices basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+                weight (fun h x ↦ (fields.2.1 h x).2) radius₁ B spray q (chart i) tensor
+                smoothWeight rawSmooth hd hflag hsite solve.2.1 (originalCutoffBody atlas chart i)
+                (originalCutoffBody_compact atlas chart i (cutIn i))
+                (originalCutoffBody_source atlas chart i (cutIn i))
+              (∀ a ∈ cover.centers, let i := cover.chart a
+                completePacketOutputBound bCount ((2*n-1)-n) *
+                ((rates i).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
+                 (e:ℝ)*(seeds.framePrice href immRef chart charts a)*(rates i).2) ≤ tol/4) ∧
+              let slot := cover.registered_room_centers.choose
+              ∀ (centers : «ι» → Model) (small : (e:ℝ) ≤ 1),
+              ∀ (stage : ℕ) (state : State) (budget : ℕ → ℝ) (depth : ℕ),
+                state.amplitude ≤ finiteExitCap atlas blocks budget guard hg stage →
+                ‖state.low atlas centers e‖ ≤ guard →
+                PhysicalCorrectionOrderAt atlas centers e blocks.block g last μ L exponent guard
+                  stage depth state →
+              let native := TransferAtlas.ofBufferedScalarAtlas atlas centers e small
+              let β := state.width*state.amplitude^(blocks.block stage).ε
+              let σ := (e:ℝ)*μ
+              let demand := originalTransferDemand g (installedPosition last state.position σ) σ state.amplitude
+              let pair := smoothedCorrectionPair (blocks.block stage).grade β native.part
+                native.chart native.cutoff state.position demand
+              let Fbar := installedPosition last pair.1 σ
+              ∀ x : M, let i := cover.chart (slot x)
+                let y := (e:ℝ)⁻¹ • (atlas.chart i x-centers i)
+                let angle := centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
+                let pulseTime := (p:ℝ)⁻¹*(recipe held).pulsePhase x
+                ∃ (frames : (p : M) → CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm p)
+                  (original : Model → ObsOut →L[ℝ] Target)
+                  (gain : Model → ObsOut →L[ℝ] ObsOut),
+                let f₀ := nativePosition (last ∘ (pull i)) (centers i) e
+                let fn := nativePosition (Fbar ∘ (pull i)) (centers i) e
+                let moved := carrierTransportedFrame f₀ fn original
+                let column := (moved y).comp (gain y)
+                let measured := physicalMaterialShapeRow tensor μ fn moved gain
+                let mark := ((extChartAt IM (chart i)) x,angle,pulseTime)
+                let read := completeObservationMap names (Nrm x) (frames x)
+                let nominal := (read.comp (nominalShape basis₀ (chart i) mark),
+                  ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) read).comp
+                    (nominalJet basis₀ (chart i) mark))
+                ‖column‖ ≤ 1 ∧ (∀ v, held⁻¹*‖v‖ ≤ ‖column v‖) ∧
+                  _root_.dist (measured y,fderiv ℝ measured y) nominal < tol := by
+  classical
+  obtain ⟨cap₂,pos₂,unit₂,early,schedule⟩ := registered_measured_center_prices
+    (atlas:=atlas) (names:=names) (hh:=hh) (fields:=fields) (tensor:=tensor)
+    (spray:=spray) (q:=q) (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (g₀:=g₀) (g:=g) (h₇:=h₇) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
+    basis₀ href solve immRef regular ranged outer layer hd hflag hsite smoothWeight chart charts tol htol
+  refine ⟨cap₂,pos₂,unit₂,early,?_⟩
+  intro Test testFinite radius hr allowedRadius loss floor rawRate conversion minimum booked orders
+    requested order geometry collar charge chartQuote chartPrice motion L exponent guard hg motionSpec
+    costs lowCost slopeCost highCost costSpec metric mpos metricSpec
+  have chargePos : 0 < charge := geometry.choose_spec.choose_spec.1
+  have guarded : guard ≤ cap₂ := motionSpec.2.2.1.trans allowedRadius
+  refine ⟨chargePos,chartQuote.choose_spec.1,motionSpec.1,motionSpec.2.1,motionSpec.2.2.1,
+    motionSpec.2.2.2.1,guarded,costs.choose_spec.1,costSpec.1,metricSpec.1,metricSpec.2.1,?_⟩
+  intro cover
+  have orderPos : 1 ≤ order := le_max_left _ _
+  obtain ⟨floorHeld,oneHeld,bookHeld⟩ := schedule collar cover order orderPos charge chargePos.le
+  intro Tag tagFinite menu required taken plan allowed billed receipt
+  obtain ⟨initialPaid,possible,marked,index,receipts,stable,sampling,blocks,ticket,observe,
+    firstFee,comparison,enough,limit,hlim,limitOne,atPacket⟩ := taken.choose_spec
+  refine ⟨initialPaid,possible,marked,index,receipts,stable,sampling,blocks,ticket,observe,?_⟩
+  intro G
+  have orderRoom : order+1 ≤ G := le_max_left _ _
+  have two : 2 ≤ G := (le_max_left _ _).trans (le_max_right _ _)
+  refine ⟨firstFee,comparison,enough,limit,hlim,limitOne,?_⟩
+  intro packet owner gap request common commonPos submit req accepted acceptPos ask positive paidRun
+    paidPos h spec start
+  obtain ⟨paidMetric,fine,finePos,below,later,same,closer,ratio,threshold,large,elect⟩ :=
+    atPacket packet owner gap request
+  refine ⟨paidMetric,?_⟩
+  intro firstTolerance
+  refine ⟨fine,finePos,?_⟩
+  intro fineAmp
+  refine ⟨below,later,same,closer,ratio,?_⟩
+  intro fineRequest hp entrance
+  refine ⟨max threshold floorHeld,large.trans (le_max_left _ _),?_⟩
+  intro held high
+  have nativeFloor := (le_max_left _ _).trans high
+  have roomFloor := (le_max_right _ _).trans high
+  have one : 1 ≤ held := oneHeld.trans roomFloor
+  obtain ⟨initialPrice,hi,upper,lower,hl,stages,hs,column,hc,fund,hf,hist,fees,bill,hb,H,hH,atRatio⟩ :=
+    elect held nativeFloor
+  obtain ⟨roomRatio,posRatio,roomAmp,posAmp,buyGraph⟩ :=
+    bookHeld blocks fineRequest hp guard hg G orderRoom held roomFloor
+      initialPrice upper lower column hi hl hc hist fees bill hb
+  refine ⟨initialPrice,hi,upper,lower,hl,stages,hs,column,hc,fund,hf,hist,fees,bill,hb,H,hH,?_⟩
+  intro ratioCap ratioPos amplitudeCap ampPos
+  obtain ⟨τ,hτ,within,t,ht,maxA,hmax,under,narrow,fee,hfee,atAmplitude⟩ :=
+    atRatio (min ratioCap roomRatio) (lt_min ratioPos posRatio)
+      (min amplitudeCap roomAmp) (lt_min ampPos posAmp)
+  refine ⟨τ,hτ,within.trans (min_le_left _ _),t,ht,maxA,hmax,under.trans (min_le_left _ _),
+    narrow,fee,hfee,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,slopePos,unit,atBase⟩ := atAmplitude A hA
+  obtain ⟨seeds,roomWidth,posWidth,buyWidth⟩ := buyGraph τ hτ (within.trans (min_le_right _ _)) t ht A
+    ⟨hA.1,hA.2.le.trans (under.trans (min_le_right _ _))⟩ fee η u pl
+  refine ⟨η,hη,u,pl,?_⟩
+  intro μ
+  refine ⟨slopePos,unit,seeds,?_⟩
+  intro bound widthPos
+  obtain ⟨base,small,baseOne,tables,width,p,e,payment,doors,controlled,bounded,installed,
+    measured,positiveRows,replay,divided,execution,correction,heightOk,err,init,fixed,
+    cap,oldBound,readings,starts,components⟩ :=
+    atBase (min bound roomWidth) (lt_min widthPos posWidth)
+  obtain ⟨laws,charges⟩ :=
+    buyWidth base (small.trans (min_le_right _ _)) baseOne width p e payment doors heightOk
+      err stages init fixed cap oldBound readings fund starts components
+  refine ⟨base,small.trans (min_le_left _ _),baseOne,tables,width,p,e,?_⟩
+  intro bank₀ run
+  refine ⟨payment,doors,?_⟩
+  intro last
+  refine ⟨controlled.trans (min_le_left _ _),bounded,installed,measured,positiveRows,replay,divided,
+    execution,correction,heightOk,err,init,fixed,cap,oldBound,readings,starts,components,laws,?_⟩
+  intro cutIn rates
+  refine ⟨charges,?_⟩
+  intro slot centers smallEnd stage state budget depth entered low source
+  obtain ⟨_,_,_,elliptic,_⟩ := installed.2.2.2.2 centers
+  have reference : NativeReferenceSecondThird atlas centers e (1/2) last := by
+    intro i y seen
+    exact ⟨positiveRows centers i y seen 1 le_rfl ((by decide : 1 ≤ 2).trans two),
+      positiveRows centers i y seen 2 (by decide) two⟩
+  exact registered_measured_at_room_centers
+    (place:=pl) (hh:=hh) (width:=width) (pulseWidth:=p)
+    (names:=names) (rooms:=cover) (seeds:=seeds) (doors:=doors)
+    (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (U:=collar) (cap:=cap) (fund:=fund) (τ:=τ) (terminalWidth:=e)
+    (tensor:=tensor) (blocks:=blocks)
+    basis₀ href solve one ranged (fun i => (layer i).1) immRef rad geom rot
+    hd hflag hsite smoothWeight chart charts tol δkernel fit rank starts laws
+    slopePos unit cap₂ guard hg guarded early installed.1 elliptic charges centers smallEnd reference
+    stage state budget L exponent depth entered low source
+
+#print axioms RegisteredCurvatureOffer.with_measured_centers
+
+end ExecutedCenters
 
 end MeasurementPrices
 
