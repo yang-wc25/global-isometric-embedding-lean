@@ -50,10 +50,12 @@ private theorem physical_chirp_direction (m:ℝ) (B:Model→L[ℝ]Model→L[ℝ]
     · simp [physicalSchwartzChirp,physicalRealPhase,phase,smul_eq_mul];push_cast;ring
   have composed:HasFDerivAt (fun y:Model↦f (e y))
       ((fderiv ℝ (f:Model→ℂ) (e x)).comp e.toContinuousLinearMap) x :=
-    ((f.smooth.differentiable (by simp)).differentiableAt.hasFDerivAt).comp x e.toContinuousLinearMap.hasFDerivAt
+    (((f.smooth 1).differentiable (by simp)).differentiableAt.hasFDerivAt).comp x e.toContinuousLinearMap.hasFDerivAt
   have eq:(T f:Model→ℂ)=fun y↦physicalSchwartzChirp m 0 B y*f (e y):=by
     funext y;simp only [T,physicalSchwartzTransport_apply,sub_zero]
-  rw [eq,(hφ.mul composed).fderiv]
+  rw [eq]
+  change fderiv ℝ (physicalSchwartzChirp m 0 B * fun y ↦ f (e y)) x v = _
+  rw [(hφ.mul composed).fderiv]
   simp [C,phase,ContinuousLinearMap.comp_apply,smul_eq_mul];ring
 
 private theorem physical_coordinate_expand (L:Model→L[ℝ]ℂ) (x:Model) :
@@ -64,7 +66,7 @@ private theorem physical_coordinate_expand (L:Model→L[ℝ]ℂ) (x:Model) :
     map_smul,Complex.real_smul] using h.symm
 
 private theorem physical_weighted_dot (S:Matrix (Fin n) (Fin n) ℝ) (v:Fin n→ℂ)
-    (r:ℝ) (e:Model≃L[ℝ]Model) (read:∀u,e u=r • Matrix.toEuclideanCLM S u)
+    (r:ℝ) (e:Model≃L[ℝ]Model) (read:∀u,e u=r • Matrix.toEuclideanCLM (n:=Fin n) (𝕜:=ℝ) S u)
     (L:Model→L[ℝ]ℂ) :
     ∑i,v i*L (e (axisₛ i))=(r:ℂ)*∑k,((S.map Complex.ofRealHom)*ᵥv) k*L (axisₛ k) := by
   have basis (i k:Fin n):(e (axisₛ i)) k=r*S k i := by
@@ -73,7 +75,8 @@ private theorem physical_weighted_dot (S:Matrix (Fin n) (Fin n) ℝ) (v:Fin n→
     simp [Matrix.mulVec,dotProduct,Pi.single_apply]
   simp_rw [physical_coordinate_expand L (e (axisₛ _)),basis,Complex.ofReal_mul,Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,Finset.sum_mul,
+  have cast (s:ℝ):Complex.ofRealHom s=(s:ℂ):=rfl
+  simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,cast,Finset.sum_mul,
     Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
@@ -98,12 +101,12 @@ private theorem physical_whitening_inner (H:Matrix (Fin n) (Fin n) ℂ)
   have hu:=mass u
   have hv:=mass v
   rw [←real_inner_self_eq_norm_sq] at hu hv
-  rw [real_inner_comm (e v) (e u),physical_mark_symmetric H symm Complex.imCLM v u] at h
+  rw [real_inner_comm (e u) (e v),physical_mark_symmetric H symm Complex.imCLM v u] at h
   linarith only [hu,hv,h]
 
 private theorem physical_weighted_position (H:Matrix (Fin n) (Fin n) ℂ)
     (symmetric:H.transpose=H) (m:ℝ) (e:Model≃L[ℝ]Model)
-    (S:Matrix (Fin n) (Fin n) ℝ) (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM S u)
+    (S:Matrix (Fin n) (Fin n) ℝ) (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM (n:=Fin n) (𝕜:=ℝ) S u)
     (energy:∀v,‖e v‖^2=(2*m)*markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v)
     (v:Fin n→ℂ) (x:Model) :
     (Real.sqrt (2*m):ℂ)*(∑k,((S.map Complex.ofRealHom)*ᵥv) k*((e x k:ℝ):ℂ)) =
@@ -132,7 +135,9 @@ private theorem physical_column_read (H:Matrix (Fin n) (Fin n) ℂ) (symm:H.tran
     rw [show B x (axisₛ k)=(materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).re from rfl,
       show Q x (axisₛ k)=(materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).im from rfl,
       mul_comm Complex.I,Complex.re_add_im,materialPhaseBilinear_apply]
-    simp [Matrix.mulVec,dotProduct,Pi.single_apply]
+    have delta (i:Fin n): ((if i=k then (1:ℝ) else 0):ℂ)=(if i=k then (1:ℂ) else 0) := by
+      by_cases h:i=k <;> simp [h]
+    simp [Matrix.mulVec,dotProduct,Pi.single_apply,delta]
   rw [←matched,Finset.mul_sum,←Finset.sum_add_distrib]
   simp_rw [show ∀ k:Fin n,X k j*(B x (axisₛ k):ℂ)+Complex.I*(X k j*(Q x (axisₛ k):ℂ))=
       X k j*((B x (axisₛ k):ℂ)+Complex.I*(Q x (axisₛ k):ℂ)) from fun _↦by ring,
@@ -148,11 +153,12 @@ private theorem physical_row_value (m:ℝ) (a:Fin n→ℂ) (f:SchwartzMap Model 
   intro b sign
   have mulX (i:Fin n) : (SchwartzMap.smulLeftCLM ℂ (fun z:Model↦(z i:ℂ)/2) f) x =
       ((x i:ℂ)/2)*f x := physicalGaussianHalfCoordinate_apply i f x
+  have ld (i:Fin n):lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (axisₛ i) f = ∂_{axisₛ i} f := rfl
   cases up <;>
     simp only [physicalSchwartzRow,b,sign,ite_false,ite_true,Bool.false_eq_true,
       ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
       ContinuousLinearMap.sub_apply,SchwartzMap.sum_apply,SchwartzMap.smul_apply,SchwartzMap.add_apply,
-      SchwartzMap.sub_apply,smul_eq_mul,SchwartzMap.lineDerivOp_apply_eq_fderiv,
+      SchwartzMap.sub_apply,smul_eq_mul,ld,SchwartzMap.lineDerivOp_apply_eq_fderiv,
       mulX]
   all_goals
     congr 1
@@ -168,7 +174,7 @@ theorem measured_whitened_rows
     (H:Matrix (Fin n) (Fin n) ℂ) (symm:H.transpose=H)
     (X F:Matrix (Fin n) (Fin 2) ℂ) (matched:H*X=F)
     (m:ℝ) (e:Model≃L[ℝ]Model) (S:Matrix (Fin n) (Fin n) ℝ)
-    (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM S u)
+    (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM (n:=Fin n) (𝕜:=ℝ) S u)
     (energy:∀u,‖e u‖^2=(2*m)*markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u)
     (j:Fin 2) (f:SchwartzMap Model ℂ) (x:Model) :
     let U:=S.map Complex.ofRealHom*X
@@ -205,7 +211,6 @@ theorem measured_whitened_rows
       intro i _
       ring
     rw [expanded,physical_weighted_dot S v R e read]
-    rfl
   have mulY (v:Fin n→ℂ):
       (R:ℂ)*sum ((S.map Complex.ofRealHom)*ᵥv) y₁ = 2*(m:ℂ)*sum v qi :=
     physical_weighted_position H symm m e S read energy v x
@@ -220,7 +225,7 @@ theorem measured_whitened_rows
     simpa only [map_add,map_mul,Complex.conj_I,y₀,qr,qi,starReal,neg_mul,sub_eq_add_neg] using v
   have mb:(S.map Complex.ofRealHom)*ᵥa=b:=rfl
   have mc:(S.map Complex.ofRealHom)*ᵥ(starVec a)=starVec b := by
-    ext i;simp [starVec,a,b,U,Matrix.col,Matrix.mulVec,Matrix.mul_apply,dotProduct,map_sum]
+    ext i;simp [starVec,a,b,U,Matrix.col,Matrix.mulVec,Matrix.mul_apply,dotProduct,map_sum,mul_comm]
   have s₀:=transform a
   have s₁:=transform (starVec a)
   have m₀:=mulY a
@@ -238,7 +243,7 @@ theorem measured_whitened_rows
     change phase*((R:ℂ)*(sum (starVec b) y₁*atX/2+-1*sum (starVec b) Du))=
       -(sum (starVec a) Dt-Complex.I*(m:ℂ)*sum (starVec c) y₀*(T f x))
     rw [restored,s₁,conjugate]
-    linear_combination (norm := (ring_nf; simp [Complex.I_sq]; ring)) (phase*atX/2)*m₁
+    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (phase*atX/2)*m₁
 
 
 #print axioms measured_whitened_rows
