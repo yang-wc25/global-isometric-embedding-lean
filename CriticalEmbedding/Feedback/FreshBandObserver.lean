@@ -83,7 +83,7 @@ theorem broad_observed_strain (site : Site₀) (i : idx)
       change ContDiffOn ℝ ∞
         (chartTensorField e (site.σ⁻¹ • metricCrossTerm (I:=IM₀) site.reference F)) e.target
       rw [chartTensorField_smul]
-      exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ site.smooth smooth).const_smul _
+      exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ site.smooth smooth).const_smul (site.σ⁻¹:ℝ)
     let T := gaussianProjectionTransition site.atlas site.window site.closed site.inside m
     have bank := gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m
     have tr := bank.2.2.2 site.center site.scale site.smallScale i b z hz (win hit)
@@ -104,7 +104,7 @@ theorem broad_observed_strain (site : Site₀) (i : idx)
       change ContDiffOn ℝ ∞
         (chartTensorField ob (site.σ⁻¹ • metricCrossTerm (I:=IM₀) site.reference F)) ob.target
       rw [chartTensorField_smul]
-      exact (chartTensorField_metricCrossTerm_contDiffOn ob hb _ _ site.smooth smooth).const_smul _
+      exact (chartTensorField_metricCrossTerm_contDiffOn ob hb _ _ site.smooth smooth).const_smul (site.σ⁻¹:ℝ)
     have scalar := (smoothO.clm_apply (contDiffOn_const (c:=u))).clm_apply (contDiffOn_const (c:=v))
     change Nonempty (QuarticComponentJet actual z k site.δ (price*(‖u‖*‖v‖)))
     refine ⟨⟨U,op,loc,((scalar z hz').of_le (by simp)).mono inter_subset_left,?_⟩⟩
@@ -121,7 +121,8 @@ theorem broad_observed_strain (site : Site₀) (i : idx)
       intro x hx
       have killed : (F ∘ (ob.symm : X₀ → M)) =ᶠ[𝓝 x] (fun _ => (0:Y₀)) := by
         filter_upwards [op.mem_nhds hx] with y hy
-        exact image_eq_zero_of_notMem_tsupport hy.2
+        change F (ob.symm y) = 0
+        exact image_eq_zero_of_notMem_tsupport (show ob.symm y ∉ tsupport F from hy.2)
       have zero : fderiv ℝ (F ∘ (ob.symm : X₀ → M)) x = 0 := by
         erw [killed.fderiv_eq (𝕜:=ℝ),fderiv_const] <;> rfl
       have vel (a : X₀) : weightChartVelocity ob F x a = 0 := by
