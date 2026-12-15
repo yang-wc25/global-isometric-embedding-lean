@@ -156,6 +156,28 @@ theorem exists_projection_derivative (n N : ℕ) (a L P : ℝ)
   change μ⁻¹ • fderiv ℝ proj x u = -(S₁ x u)-dual (S₁ x u)
   rw [deriv,smul_sub,smul_neg,← dual.map_smul,← scale]
 
+private abbrev reachedDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] reachedDualSeminorm
+
+private abbrev reachedFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev reachedFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] reachedFormNorm reachedFormSeminorm
+
+private abbrev reachedFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] reachedFormSpace
+
 /-- The physical stress product, in the original finite-dimensional
 coordinates.  In particular there is no choice of a new normal frame. -/
 private def pairLift (j : S ≃ₗ[ℝ] SymmetricSquare X) : X →L[ℝ] X →L[ℝ] S :=
@@ -179,8 +201,23 @@ private def pairLift (j : S ≃ₗ[ℝ] SymmetricSquare X) : X →L[ℝ] X →L[
 
 private def readPair (j : S ≃ₗ[ℝ] SymmetricSquare X) :
     (S →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) :=
-  ((ContinuousLinearMap.compL ℝ X (X →L[ℝ] S) (X →L[ℝ] Y)).flip (pairLift j)).comp
-    (ContinuousLinearMap.compL ℝ X S Y)
+  let L : (S →L[ℝ] Y) →ₗ[ℝ] (X →L[ℝ] X →L[ℝ] Y) :=
+    { toFun := fun A ↦ (ContinuousLinearMap.compL ℝ X S Y A).comp (pairLift j)
+      map_add' := by
+        intro A B
+        apply ContinuousLinearMap.ext
+        intro u
+        apply ContinuousLinearMap.ext
+        intro v
+        rfl
+      map_smul' := by
+        intro c A
+        apply ContinuousLinearMap.ext
+        intro u
+        apply ContinuousLinearMap.ext
+        intro v
+        rfl }
+  L.toContinuousLinearMap
 
 section Fields
 
@@ -195,9 +232,12 @@ private theorem held_injective
     (y : X) (hy : y ∈ O) : Injective ((frame y).comp (strength y)) := by
   let K := (frame y).comp (strength y)
   let B := physicalMaterialShapeRow j μ «G» frame strength y
-  apply (injective_iff_map_eq_zero _).mpr
-  intro v hv
-  let l := InnerProductSpace.toDual ℝ Nm v
+  intro u w₀ eq
+  let v : E k := u - w₀
+  have hv : K v = 0 := by
+    change K u = K w₀ at eq
+    exact (map_sub K u w₀).trans (sub_eq_zero.mpr eq)
+  let l : E k →L[ℝ] ℝ := InnerProductSpace.toDual ℝ (E k) v
   let r := (l.comp B).toLinearMap.comp j.symm.toLinearMap
   have zero : r.comp (symmetricSquareQuotient X) = 0 := by
     apply TensorProduct.ext'
@@ -205,7 +245,6 @@ private theorem held_injective
     change inner ℝ v (B (j.symm (symmetricSquareProduct X a b'))) = 0
     have read : B (j.symm (symmetricSquareProduct X a b')) =
         μ⁻¹ • K.adjoint (nativeSecondFormArray «G» y a b') := geo.reading y hy a b'
-    change K v = 0 at hv
     rw [read,real_inner_smul_right,K.adjoint_inner_right,hv,inner_zero_left,mul_zero]
   have kill (p : SymmetricSquare X) : r p = 0 := by
     induction p using Submodule.Quotient.induction_on with
@@ -215,7 +254,7 @@ private theorem held_injective
   have z := kill (j w)
   change inner ℝ v (B (j.symm (j w))) = 0 at z
   rw [j.symm_apply_apply,hw] at z
-  exact (inner_self_eq_zero (𝕜 := ℝ)).mp z
+  exact sub_eq_zero.mp ((inner_self_eq_zero (𝕜 := ℝ)).mp z)
 
 /-- At full codimension K (K* K)⁻¹ B recovers the entire divided normal
 second form.  This identity uses the actual measured row on the open
@@ -233,7 +272,7 @@ private theorem same_frame_recovery
     have turn := (fderiv ℝ «G» y).range.finrank_add_finrank_orthogonal
     have tangent := LinearMap.finrank_range_of_inj
       (f := (fderiv ℝ «G» y).toLinearMap) (geo.immersion y hy)
-    change finrank ℝ (fderiv ℝ «G» y).range + finrank ℝ (firstJetNormal (fderiv ℝ «G» y)) = finrank ℝ Y at turn
+    change finrank ℝ (LinearMap.range (fderiv ℝ «G» y).toLinearMap) + finrank ℝ (firstJetNormal (fderiv ℝ «G» y)) = finrank ℝ Y at turn
     rw [tangent] at turn
     exact Submodule.eq_of_le_of_finrank_le
       (by rintro _ ⟨v,rfl⟩; exact geo.normal y hy v)
