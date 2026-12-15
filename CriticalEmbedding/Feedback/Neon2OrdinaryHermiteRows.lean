@@ -23,7 +23,7 @@ merged alongside `NativeSmoothedShapeElection`.
 
 noncomputable section
 
-open Set Function Filter MeasureTheory Module Matrix Manifold IsManifold
+open Set Function Filter MeasureTheory Module Matrix Manifold IsManifold LineDeriv
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace NNReal ENNReal
 open scoped MatrixOrder ComplexOrder ComplexConjugate LineDeriv
@@ -75,14 +75,20 @@ private theorem physical_chirp_direction (m : ℝ) (B : Model →L[ℝ] Model �
       Complex.ofRealCLM.hasFDerivAt.comp x half
     convert (hh.const_smul (Complex.I * (m : ℂ))).cexp using 1
     · funext y
-      simp [physicalSchwartzChirp, physicalRealPhase, smul_eq_mul]; push_cast; ring
-    · simp [physicalSchwartzChirp, physicalRealPhase, phase, smul_eq_mul]; push_cast; ring
+      simp only [physicalSchwartzChirp, physicalRealPhase, smul_eq_mul, ContinuousLinearMap.zero_apply,
+        zero_add, Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+      congr 1; ring
+    · dsimp only [phase]
+      simp only [physicalSchwartzChirp, physicalRealPhase, smul_eq_mul,
+        ContinuousLinearMap.zero_apply, zero_add, Complex.ofReal_mul, Complex.ofReal_div,
+        Complex.ofReal_one, Complex.ofReal_ofNat]
+      congr 2; ring
   have composed : HasFDerivAt (fun y : Model ↦ f (e y))
       ((fderiv ℝ (f : Model → ℂ) (e x)).comp e.toContinuousLinearMap) x :=
-    ((f.smooth.differentiable (by simp)).differentiableAt.hasFDerivAt).comp x
+    ((f.smooth'.differentiable (by simp)).differentiableAt.hasFDerivAt).comp x
       e.toContinuousLinearMap.hasFDerivAt
-  have eq : (T f : Model → ℂ) = fun y ↦ physicalSchwartzChirp m 0 B y * f (e y) := by
-    funext y; simp only [T, physicalSchwartzTransport_apply, sub_zero]
+  have eq : (T f : Model → ℂ) = physicalSchwartzChirp m 0 B * (fun y ↦ f (e y)) := by
+    funext y; simp only [T, physicalSchwartzTransport_apply, sub_zero, Pi.mul_apply]
   rw [eq, (hφ.mul composed).fderiv]
   simp [C, phase, ContinuousLinearMap.comp_apply, smul_eq_mul]; ring
 
@@ -94,7 +100,7 @@ theorem physical_coordinate_expand (L : Model →L[ℝ] ℂ) (x : Model) :
     map_smul, Complex.real_smul] using h.symm
 
 private theorem physical_weighted_dot (S : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℂ)
-    (r : ℝ) (e : Model ≃L[ℝ] Model) (read : ∀ u, e u = r • Matrix.toEuclideanCLM S u)
+    (r : ℝ) (e : Model ≃L[ℝ] Model) (read : ∀ u, e u = r • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) S u)
     (L : Model →L[ℝ] ℂ) :
     ∑ i, v i * L (e (axisₛ i)) = (r : ℂ) * ∑ k, ((S.map Complex.ofRealHom) *ᵥ v) k * L (axisₛ k) := by
   have basis (i k : Fin n) : (e (axisₛ i)) k = r * S k i := by
@@ -103,7 +109,7 @@ private theorem physical_weighted_dot (S : Matrix (Fin n) (Fin n) ℝ) (v : Fin 
     simp [Matrix.mulVec, dotProduct, Pi.single_apply]
   simp_rw [physical_coordinate_expand L (e (axisₛ _)), basis, Complex.ofReal_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Finset.sum_mul, Finset.mul_sum]
+  simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Complex.coe_ofRealHom, Finset.sum_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
   apply Finset.sum_congr rfl
@@ -123,17 +129,19 @@ private theorem physical_whitening_inner (H : Matrix (Fin n) (Fin n) ℂ)
     (u v : Model) :
     inner ℝ (e u) (e v) = (2 * m) * markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u v := by
   have h := mass (u + v)
-  simp only [map_add, ContinuousLinearMap.add_apply, ← real_inner_self_eq_norm_sq,
+  simp only [map_add, _root_.add_apply, ← real_inner_self_eq_norm_sq,
     inner_add_left, inner_add_right] at h
   have hu := mass u
   have hv := mass v
   rw [← real_inner_self_eq_norm_sq] at hu hv
-  rw [real_inner_comm (e v) (e u), physical_mark_symmetric H symm Complex.imCLM v u] at h
-  linarith only [hu, hv, h]
+  have hcomm : inner ℝ (e v) (e u) = inner ℝ (e u) (e v) := real_inner_comm (e u) (e v)
+  rw [physical_mark_symmetric H symm Complex.imCLM v u] at h
+  linarith only [hu, hv, h, hcomm]
 
 private theorem physical_weighted_position (H : Matrix (Fin n) (Fin n) ℂ)
     (symmetric : H.transpose = H) (m : ℝ) (e : Model ≃L[ℝ] Model)
-    (S : Matrix (Fin n) (Fin n) ℝ) (read : ∀ u, e u = Real.sqrt (2 * m) • Matrix.toEuclideanCLM S u)
+    (S : Matrix (Fin n) (Fin n) ℝ)
+    (read : ∀ u, e u = Real.sqrt (2 * m) • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) S u)
     (energy : ∀ v, ‖e v‖ ^ 2 = (2 * m) * markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v)
     (v : Fin n → ℂ) (x : Model) :
     (Real.sqrt (2 * m) : ℂ) * (∑ k, ((S.map Complex.ofRealHom) *ᵥ v) k * ((e x k : ℝ) : ℂ)) =
@@ -162,7 +170,7 @@ private theorem physical_column_read (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.
     rw [show B x (axisₛ k) = (materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).re from rfl,
       show Q x (axisₛ k) = (materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).im from rfl,
       mul_comm Complex.I, Complex.re_add_im, materialPhaseBilinear_apply]
-    simp [Matrix.mulVec, dotProduct, Pi.single_apply]
+    simp [Matrix.mulVec, dotProduct, Pi.single_apply, apply_ite]
   rw [← matched, Finset.mul_sum, ← Finset.sum_add_distrib]
   simp_rw [show ∀ k : Fin n, X k j * (B x (axisₛ k) : ℂ) + Complex.I * (X k j * (Q x (axisₛ k) : ℂ)) =
       X k j * ((B x (axisₛ k) : ℂ) + Complex.I * (Q x (axisₛ k) : ℂ)) from fun _ ↦ by ring,
@@ -178,11 +186,15 @@ private theorem physical_row_value (m : ℝ) (a : Fin n → ℂ) (f : SchwartzMa
   intro b sign
   have mulX (i : Fin n) : (SchwartzMap.smulLeftCLM ℂ (fun z : Model ↦ (z i : ℂ) / 2) f) x =
       ((x i : ℂ) / 2) * f x := physicalGaussianHalfCoordinate_apply i f x
+  have lineD (i : Fin n) :
+      ((LineDeriv.lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (axisₛ i)) f) x =
+        fderiv ℝ (f : Model → ℂ) x (axisₛ i) := by
+    change (∂_{axisₛ i} f) x = _
+    exact SchwartzMap.lineDerivOp_apply_eq_fderiv ℝ f x (axisₛ i)
   cases up <;>
     simp only [physicalSchwartzRow, b, sign, ite_false, ite_true, Bool.false_eq_true,
-      ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.sub_apply, SchwartzMap.sum_apply, SchwartzMap.smul_apply, SchwartzMap.add_apply,
-      SchwartzMap.sub_apply, smul_eq_mul, SchwartzMap.lineDerivOp_apply_eq_fderiv, mulX]
+      _root_.smul_apply, _root_.sum_apply, _root_.add_apply, _root_.sub_apply,
+      smul_eq_mul, lineD, mulX]
   all_goals
     congr 1
     simp only [Finset.sum_mul, div_eq_mul_inv, Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -195,7 +207,7 @@ theorem physical_ordinary_whitened_rows
     (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.transpose = H)
     (X F : Matrix (Fin n) (Fin 2) ℂ) (matched : H * X = F)
     (m : ℝ) (e : Model ≃L[ℝ] Model) (S : Matrix (Fin n) (Fin n) ℝ)
-    (read : ∀ u, e u = Real.sqrt (2 * m) • Matrix.toEuclideanCLM S u)
+    (read : ∀ u, e u = Real.sqrt (2 * m) • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) S u)
     (energy : ∀ u, ‖e u‖ ^ 2 = (2 * m) * markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u)
     (j : Fin 2) (f : SchwartzMap Model ℂ) (x : Model) :
     let U := S.map Complex.ofRealHom * X
@@ -232,7 +244,6 @@ theorem physical_ordinary_whitened_rows
       intro i _
       ring
     rw [expanded, physical_weighted_dot S v R e read]
-    rfl
   have mulY (v : Fin n → ℂ) :
       (R : ℂ) * sum ((S.map Complex.ofRealHom) *ᵥ v) y₁ = 2 * (m : ℂ) * sum v qi :=
     physical_weighted_position H symm m e S read energy v x
@@ -247,7 +258,7 @@ theorem physical_ordinary_whitened_rows
     simpa only [map_add, map_mul, Complex.conj_I, y₀, qr, qi, starReal, neg_mul, sub_eq_add_neg] using v
   have mb : (S.map Complex.ofRealHom) *ᵥ a = b := rfl
   have mc : (S.map Complex.ofRealHom) *ᵥ (starVec a) = starVec b := by
-    ext i; simp [starVec, a, b, U, Matrix.col, Matrix.mulVec, Matrix.mul_apply, dotProduct, map_sum]
+    ext i; simp [starVec, a, b, U, Matrix.col, Matrix.mulVec, Matrix.mul_apply, dotProduct, map_sum, mul_comm]
   have s₀ := transform a
   have s₁ := transform (starVec a)
   have m₀ := mulY a
@@ -260,12 +271,12 @@ theorem physical_ordinary_whitened_rows
     change phase * ((R : ℂ) * (sum b y₁ * atX / 2 + 1 * sum b Du)) =
       sum a Dt - Complex.I * (m : ℂ) * sum c y₀ * (T f x)
     rw [restored, s₀, normal]
-    linear_combination (norm := (ring_nf; simp [Complex.I_sq]; ring)) (phase * atX / 2) * m₀
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) (phase * atX / 2) * m₀
   · rw [physicalSchwartzTransport_apply, sub_zero, physical_row_value]
     change phase * ((R : ℂ) * (sum (starVec b) y₁ * atX / 2 + -1 * sum (starVec b) Du)) =
       -(sum (starVec a) Dt - Complex.I * (m : ℂ) * sum (starVec c) y₀ * (T f x))
     rw [restored, s₁, conjugate]
-    linear_combination (norm := (ring_nf; simp [Complex.I_sq]; ring)) (phase * atX / 2) * m₁
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) (phase * atX / 2) * m₁
 
 /-! ## Part 2: Offset Operators, Divided Differences & Stress Decomposition -/
 
@@ -282,11 +293,10 @@ theorem ordinaryFullRow_read {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ
     ordinaryFullRow m x f A y q = physicalOrdinaryStressRow m (fun i ↦ x i q) (fun i ↦ f i q) A y := by
   have temp (i : Fin n) : (fun z : Model ↦ (z i : ℂ)).HasTemperateGrowth :=
     (Complex.ofRealCLM.comp (EuclideanSpace.proj i)).hasTemperateGrowth
-  simp only [ordinaryFullRow, SchwartzMap.sum_apply, SchwartzMap.sub_apply, SchwartzMap.smul_apply,
+  simp only [ordinaryFullRow, _root_.sum_apply, _root_.sub_apply, _root_.smul_apply,
     SchwartzMap.postcompCLM_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply,
     SchwartzMap.smulLeftCLM_apply_apply (temp _), SchwartzMap.lineDerivOp_apply_eq_fderiv,
-    ContinuousLinearMap.sub_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
-    physicalOrdinaryStressRow]
+    smul_eq_mul, physicalOrdinaryStressRow]
   simp only [Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
 
 /-- Complex position and covector columns for an arbitrary fixed kernel test. -/
@@ -397,8 +407,8 @@ private theorem ordinaryColumnStrain_read {Vg : Type*} [NormedAddCommGroup Vg] [
   let im := fun y ↦ (f y).im
   have dr := Complex.reCLM.hasFDerivAt.comp x hf.hasFDerivAt
   have di := Complex.imCLM.hasFDerivAt.comp x hf.hasFDerivAt
-  have r := homogeneousStress_cutoff j G re (fun _ ↦ e) dr.differentiableAt differentiableAt_const
-  have h := homogeneousStress_cutoff j G im (fun _ ↦ e) di.differentiableAt differentiableAt_const
+  have r := homogeneousStress_cutoff j G re (fun _ ↦ e) dr.differentiableAt (differentiableAt_const e)
+  have h := homogeneousStress_cutoff j G im (fun _ ↦ e) di.differentiableAt (differentiableAt_const e)
   change (homogeneousStress j G (fun y ↦ re y • e) x t : ℂ) +
     Complex.I * (homogeneousStress j G (fun y ↦ im y • e) x t : ℂ) = _
   rw [r, h, cutoffStress_eq_mixed, cutoffStress_eq_mixed]
@@ -406,10 +416,10 @@ private theorem ordinaryColumnStrain_read {Vg : Type*} [NormedAddCommGroup Vg] [
   have imagD : fderiv ℝ im x = Complex.imCLM.comp (fderiv ℝ f x) := di.fderiv
   have sharp : InnerProductSpace.toDual ℝ Model e = β :=
     (InnerProductSpace.toDual ℝ Model).apply_symm_apply β
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+  simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul,
     mixedStressCovector_apply, sharp, realD, imagD, ContinuousLinearMap.comp_apply,
     Complex.reCLM_apply, Complex.imCLM_apply]
-  apply Complex.ext <;> simp [re, im, v, Complex.mul_re, Complex.mul_im] <;> ring
+  apply Complex.ext <;> simp [re, im, v, Complex.mul_re, Complex.mul_im]
 
 /-- Exact differentiation of one cut rescaled ordinary column with arbitrary carrier speed `m / d^2`. -/
 theorem ordinaryOffsetOperator_cut_column {Vg : Type*} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg]
@@ -431,7 +441,7 @@ theorem ordinaryOffsetOperator_cut_column {Vg : Type*} [NormedAddCommGroup Vg] [
         (d : ℂ) * f y * (mixedStressCovector j (fderiv ℝ χ x) β (k x) : ℂ)) := by
   intro x z packet symbol dir Γ phase cut speed
   let v := contractionKernelCovectorOperator j.toLinearMap β (k x)
-  have hdz := ((hasFDerivAt_id x).sub_const c).const_smul d⁻¹
+  have hdz := ((hasFDerivAt_id (𝕜 := ℝ) x).sub_const c).const_smul d⁻¹
   have restored : z x = y := by simp [z, x, smul_smul, hd]
   have hprofile := (f.smooth'.differentiable (by simp)).differentiableAt.hasFDerivAt.comp x hdz
   have hcut := Complex.ofRealCLM.hasFDerivAt.comp x cut.hasFDerivAt
@@ -446,7 +456,7 @@ theorem ordinaryOffsetOperator_cut_column {Vg : Type*} [NormedAddCommGroup Vg] [
   rw [value, der]
   have read (i : Fin n) : dir i x = (v i : ℂ) := rfl
   have atx : d⁻¹ • (x - c) = y := restored
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+  simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, Complex.ofRealCLM_apply,
     id_eq, atx, map_smul, Complex.real_smul, Complex.ofReal_inv, Function.comp_apply]
   rw [speed v, physical_coordinate_expand (fderiv ℝ (f : Model → ℂ) y) v]
@@ -497,7 +507,7 @@ theorem ordinaryReturnCovectors_stress_columns {Vg : Type*} [NormedAddCommGroup 
     sharp.toContinuousLinearEquiv.toContinuousLinearMap.differentiableAt.comp x
       ((P.smooth'.comp regularY).differentiable (by simp) x)
   have hv (i : Fin 6) : DifferentiableAt ℝ (dir i) x := by
-    fin_cases i <;> first | exact differentiableAt_const | exact he a | exact he b
+    fin_cases i <;> first | exact differentiableAt_const _ | exact he a | exact he b
   have quadrature (op : ℂ →L[ℝ] ℝ) (i : Fin 6) :
       DifferentiableAt ℝ (fun u ↦ op (scalar i u) • dir i u) x :=
     (op.differentiableAt.comp x (hs i)).smul (hv i)
@@ -507,19 +517,19 @@ theorem ordinaryReturnCovectors_stress_columns {Vg : Type*} [NormedAddCommGroup 
     funext u
     simp only [cov, ordinaryReturnCovectors, sr, scalar, dir, E, f, g, y, sharp, Fin.sum_univ_succ,
       Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ, Finset.univ_unique, Fin.default_eq_zero,
-      Finset.sum_singleton, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.mul_im,
-      Complex.add_im, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im,
-      Complex.ofReal_re, Complex.ofReal_im, map_sub, map_add, map_smul, smul_add, smul_sub,
-      smul_smul, zero_mul, one_mul, neg_zero, sub_zero, add_zero, zero_sub, zero_add]
+      Finset.sum_singleton, ← Complex.ofReal_pow, Complex.add_re, Complex.sub_re, Complex.mul_re,
+      Complex.mul_im, Complex.add_im, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.I_re,
+      Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, map_sub, map_add, map_smul, smul_add,
+      smul_sub, smul_smul, zero_mul, one_mul, neg_zero, sub_zero, add_zero, zero_sub]
     module
   have imagEq : (fun u ↦ χ u • (cov u).2) = fun u ↦ ∑ i, si i u := by
     funext u
     simp only [cov, ordinaryReturnCovectors, si, scalar, dir, E, f, g, y, sharp, Fin.sum_univ_succ,
       Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ, Finset.univ_unique, Fin.default_eq_zero,
-      Finset.sum_singleton, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.mul_im,
-      Complex.add_im, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im,
-      Complex.ofReal_re, Complex.ofReal_im, map_sub, map_add, map_smul, smul_add, smul_sub,
-      smul_smul, zero_mul, one_mul, neg_zero, sub_zero, add_zero, zero_sub, zero_add]
+      Finset.sum_singleton, ← Complex.ofReal_pow, Complex.add_re, Complex.sub_re, Complex.mul_re,
+      Complex.mul_im, Complex.add_im, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.I_re,
+      Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, map_sub, map_add, map_smul, smul_add,
+      smul_sub, smul_smul, zero_mul, one_mul, neg_zero, sub_zero, add_zero, zero_add]
     module
   have rsum := homogeneousStress_finset_sum j G Finset.univ sr x
     (fun i _ ↦ quadrature Complex.reCLM i)
@@ -539,17 +549,19 @@ theorem ordinaryReturnCovectors_stress_columns {Vg : Type*} [NormedAddCommGroup 
       homogeneousStress j G (fun u ↦ -(s u).re • e u) x t =
           -homogeneousStress j G (fun u ↦ (s u).re • e u) x t := by
     constructor
-    · simpa only [neg_smul] using neg _ ((Complex.imCLM.differentiableAt.comp x ss).smul se)
-    · simpa only [neg_smul] using neg _ ((Complex.reCLM.differentiableAt.comp x ss).smul se)
+    · simpa only [neg_smul] using neg (fun u ↦ (s u).im • e u)
+        ((Complex.imCLM.differentiableAt.comp x ss).smul se)
+    · simpa only [neg_smul] using neg (fun u ↦ (s u).re • e u)
+        ((Complex.reCLM.differentiableAt.comp x ss).smul se)
   let e₁ := fun _ : Model ↦ sharp (β 1)
-  have nA := (sign (f A) e₁ (hf A) differentiableAt_const).1
-  have nB := (sign (f B) e₁ (hf B) differentiableAt_const).2
+  have nA := (sign (f A) e₁ (hf A) (differentiableAt_const _)).1
+  have nB := (sign (f B) e₁ (hf B) (differentiableAt_const _)).2
   have nb := (sign g (E b) hg (he b)).1
   change homogeneousStress j G (fun u ↦ -((f A u).im) • sharp (β 1)) x t = _ at nA
   change homogeneousStress j G (fun u ↦ -((f B u).re) • sharp (β 1)) x t = _ at nB
   apply Complex.ext <;>
     simp [Fin.sum_univ_succ, sr, si, scalar, dir, column, ordinaryColumnStrain,
-      Complex.mul_re, Complex.mul_im, ← neg_smul] at nA nB nb ⊢ <;>
+      Complex.mul_re, Complex.mul_im] at nA nB nb ⊢ <;>
     linarith only [nA, nB, nb]
 
 /-- Finite Schwartz rectangle used by one application of the offset remainder. -/
@@ -625,7 +637,7 @@ def MaterialHaarRoom.slotOrdinaryKernelAction (P : MaterialHaarRoom law body N�
       (fun i ↦ Complex.conjCLE.toContinuousLinearMap.comp (columns.2 i)) B
 
 /-- The real symbol with both angular and displacement covectors frozen and moving kernel projection. -/
-def MaterialHaarRoom.slotProjectedOrdinarySymbol (P : MaterialHaarRoom law body N₁ yc)
+def MaterialHaarRoom.slotProjectedOrdinarySymbol (_P : MaterialHaarRoom law body N₁ yc)
     (c : Model) (ξ β : StrongDual ℝ Model) (q : (N₁.row c).ker) (z : Model) : ℝ :=
   mixedStressCovector N₁.stress ξ β (metricKernelProjection (N₁.metric z) (N₁.row z) q.val)
 
@@ -636,10 +648,10 @@ theorem MaterialHaarRoom.slotProjectedOrdinarySymbol_jet (P : MaterialHaarRoom l
     fderiv ℝ (P.slotProjectedOrdinarySymbol c ξ β q) c v =
       -metricRowCoefficient (N₁.metric c) (N₁.row c) (mixedStressCovector N₁.stress ξ β)
         (fderiv ℝ N₁.row c v q.val) := by
-  let Πc := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
+  let projK := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
   let read := mixedStressCovector N₁.stress ξ β
   let eval : ((Vg →L[ℝ] Vg) →L[ℝ] ℝ) := read.comp (ContinuousLinearMap.apply ℝ Vg q.val)
-  have smooth : ContDiffAt ℝ ∞ Πc c := (contDiffOn_metricKernelProjection N₁.metric N₁.row
+  have smooth : ContDiffAt ℝ ∞ projK c := (contDiffOn_metricKernelProjection N₁.metric N₁.row
     N₁.metricSmooth N₁.rowSmooth N₁.positive N₁.onto).contDiffAt (N₁.openDomain.mem_nhds (P.inDomain hc))
   have hder := eval.hasFDerivAt.comp c ((smooth.differentiableAt (by simp)).hasFDerivAt)
   have exactProjection := fderiv_metricKernelProjection_apply_of_mem N₁.openDomain N₁.metric N₁.row
@@ -648,9 +660,9 @@ theorem MaterialHaarRoom.slotProjectedOrdinarySymbol_jet (P : MaterialHaarRoom l
   constructor
   · simp only [MaterialHaarRoom.slotProjectedOrdinarySymbol, metricKernelProjection_of_mem _ _ _ q.property]
     rfl
-  · change fderiv ℝ (eval ∘ Πc) c v = _
+  · change fderiv ℝ (eval ∘ projK) c v = _
     rw [hder.fderiv]
-    change read (fderiv ℝ Πc c v q.val) = _
+    change read (fderiv ℝ projK c v q.val) = _
     rw [exactProjection, map_neg]
     rfl
 
@@ -706,21 +718,37 @@ theorem MaterialHaarRoom.slotOrdinaryKernelAction_first (P : MaterialHaarRoom la
     have h1 := (P.slotProjectedOrdinarySymbol_jet c hc (EuclideanSpace.proj i) (β 1) q 0).1
     dsimp only [pos, neg, MaterialHaarRoom.slotOrdinaryOffsetSymbols]
     rw [h0, h1]
-    simp [cols, ordinaryColumnsOnKernel, std, EuclideanSpace.basisFun_repr, mixedStressPencil_apply,
-      field, p, β, ξ]
+    simp only [cols, ordinaryColumnsOnKernel, std, EuclideanSpace.basisFun_repr, mixedStressPencil_apply,
+      field, p, β, ξ, _root_.add_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply,
+      Complex.ofRealCLM_apply, Submodule.coe_subtypeL', Submodule.subtype_apply, map_add, map_mul,
+      Complex.conj_ofReal, Complex.conj_I, smul_eq_mul, Complex.ofReal_one, Complex.ofReal_neg,
+      mul_one, mul_neg, neg_mul, sub_eq_add_neg]
+    exact ⟨rfl, rfl⟩
   let F : Model →L[ℝ] ℂ := Complex.ofRealCLM.comp (form 0) + Complex.I • Complex.ofRealCLM.comp (form 1)
   have readF (i : Fin n) : cols.2 i q = F (axisₛ i) := by
     simp [cols, F, form, ordinaryColumnsOnKernel, std, EuclideanSpace.basisFun_apply]
   have plus : fderiv ℝ pos.1 c Y = -F Y := by
+    have hfun : pos.1 = (Complex.ofRealCLM ∘ sym ξ 0) + Complex.I • (Complex.ofRealCLM ∘ sym ξ 1) := by
+      funext x
+      simp [pos, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, p, ξ, β, sym]
     have h := ((Complex.ofRealCLM.hasFDerivAt.comp c (regular 0).hasFDerivAt).add
       ((Complex.ofRealCLM.hasFDerivAt.comp c (regular 1).hasFDerivAt).const_smul Complex.I)).fderiv
-    simpa [pos, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, p, ξ, β, sym, F, der, Complex.real_smul] using
-      congrArg (fun L : Model →L[ℝ] ℂ ↦ L Y) h
+    rw [hfun, h]
+    simp only [_root_.add_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply,
+      Complex.ofRealCLM_apply, der, ContinuousLinearMap.neg_apply, Complex.ofReal_neg,
+      smul_eq_mul, F]
+    ring
   have minus : fderiv ℝ neg.1 c Y = -conj (F Y) := by
+    have hfun : neg.1 = (Complex.ofRealCLM ∘ sym ξ 0) - Complex.I • (Complex.ofRealCLM ∘ sym ξ 1) := by
+      funext x
+      simp [neg, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, p, ξ, β, sym, sub_eq_add_neg]
     have h := ((Complex.ofRealCLM.hasFDerivAt.comp c (regular 0).hasFDerivAt).sub
       ((Complex.ofRealCLM.hasFDerivAt.comp c (regular 1).hasFDerivAt).const_smul Complex.I)).fderiv
-    simpa [neg, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, p, ξ, β, sym, F, der, Complex.real_smul,
-      sub_eq_add_neg] using congrArg (fun L : Model →L[ℝ] ℂ ↦ L Y) h
+    rw [hfun, h]
+    simp only [_root_.sub_apply, _root_.add_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply,
+      Complex.ofRealCLM_apply, der, ContinuousLinearMap.neg_apply, Complex.ofReal_neg,
+      smul_eq_mul, F, map_add, map_mul, Complex.conj_ofReal, Complex.conj_I]
+    ring
   have vanish (u : Fin 2) : sym ξ u c = 0 := ((P.slotProjectedOrdinarySymbol_jet c hc ξ (β u) q 0).1).trans
     (DFunLike.congr_fun ((field.angular.physical p (field.inside c hc t)).1 u) q)
   refine ⟨?_, by simp [pos, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, p, ξ, β, sym, vanish],
@@ -742,7 +770,7 @@ theorem MaterialHaarRoom.slotOrdinaryKernelAction_first (P : MaterialHaarRoom la
   have x2 : (∑ i, (Complex.conjCLE.toContinuousLinearMap.comp (cols.2 i)) q * (Y i : ℂ)) = conj (F Y) := by
     change (∑ i, conj (cols.2 i q) * (Y i : ℂ)) = Fbar Y
     rw [expandedBar]
-    exact Finset.sum_congr rfl (fun i _ ↦ by rw [readF, mul_comm])
+    exact Finset.sum_congr rfl (fun i _ ↦ by dsimp only [Fbar]; simp [readF, mul_comm])
   simp only [physicalOrdinaryStressRow, ordinaryOffsetFirst, plus, minus, x1, x2]
   ring
 
@@ -786,6 +814,7 @@ def MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder (P : MaterialHaarRoom law
         (mixedStressCovector N₁.stress (fderiv ℝ χ x) (h y) k : ℂ))
   (χ x : ℂ) * (rem 1 A + rem (-1) B) + (d : ℂ) * (A y * cut 1 + B y * cut (-1)) + comp a + Complex.I * comp b
 
+omit [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [T2Space M] in
 /-- Diophantine separation floor at one slot of a `MaterialHaarRoom`. -/
 theorem MaterialHaarRoom.slotPureDrawTransport (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (z : Model) (hz : z ∈ P.window)
@@ -810,6 +839,7 @@ theorem MaterialHaarRoom.slotPureDrawTransport (P : MaterialHaarRoom law body N�
   have floor := shiftedCurlFloor_of_diophantine positive neg rate selected
   exact ⟨neg, floor.1⟩
 
+omit [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [T2Space M] in
 /-- Polynomial curl inverse in physical `L²` at one slot. -/
 theorem MaterialHaarRoom.slotPureDrawCurlL2 (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (z : Model) (hz : z ∈ P.window)
@@ -852,10 +882,11 @@ theorem MaterialHaarRoom.slotPureDrawCurlL2 (P : MaterialHaarRoom law body N₁ 
     exact (div_le_div_of_nonneg_left strict.le (by positivity) denom).trans (measured.2 i l)
   have paid := cost D₀ m₀ hm U definite gap gapPos reserve f ((MvPolynomial.mem_restrictTotalDegree _ _ _).mpr hf)
   have exactSolution := originalCurlInverse_spec D₀ m₀ hm U definite
-    (fun i hi l hl ↦ abs_pos.mp (gapPos.trans_le (reserve i (by simpa using hi) l (by simpa using hl))))
+    (fun i hi l hl ↦ abs_pos.mp (gapPos.trans_le (reserve i hi l hl)))
     f ((MvPolynomial.mem_restrictTotalDegree _ _ _).mpr hf)
   refine ⟨exactSolution.2, ?_⟩
-  have divBound := (le_div_iff₀ (mul_pos hm gapPos)).mpr (by simpa only [mul_comm] using paid)
+  have divBound : ‖S solution‖ ≤ ‖S f‖ / (m₀ * gap) :=
+    (le_div_iff₀ (mul_pos hm gapPos)).mpr (by rw [mul_comm]; exact paid)
   calc
     ‖S solution‖ ≤ ‖S f‖ / (m₀ * gap) := divBound
     _ = H / (m₀ * (|minus| * ε₀)) * ‖S f‖ := by dsimp only [gap]; field_simp [hm.ne', strict.ne', hH.ne']
@@ -888,9 +919,8 @@ private def physicalOffsetOscillator :
 
 private theorem physicalOffsetOscillator_apply (f : SchwartzMap Model ℂ) :
     physicalOffsetOscillator f = physicalShiftedOscillator f := by
-  simp only [physicalOffsetOscillator, physicalShiftedOscillator, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.id_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.comp_apply]
-  rfl
+  simp only [physicalOffsetOscillator, physicalShiftedOscillator, _root_.add_apply,
+    ContinuousLinearMap.id_apply, _root_.sum_apply, ContinuousLinearMap.comp_apply]
 
 private theorem exists_physical_offset_occupation_price (Q : ℕ) :
     ∃ s : Finset (ℕ × ℕ), ∃ C : ℝ, 0 ≤ C ∧
@@ -934,7 +964,7 @@ private theorem exists_physical_offset_occupation_price (Q : ℕ) :
     induction J with
     | zero => simp
     | succ J ih =>
-      rw [pow_succ', ContinuousLinearMap.mul_apply, step, ih, pow_succ]
+      rw [pow_succ', ContinuousLinearMap.mul_apply_eq_comp, ContinuousLinearMap.comp_apply, step, ih, pow_succ]
       ring
   have major (α : Fin n → ℕ) :
       ‖B.repr (f.toLp 2 volume) α‖ * physicalOccupationHeight α ^ Q ≤ ‖T f‖ * weights α := by
@@ -944,7 +974,7 @@ private theorem exists_physical_offset_occupation_price (Q : ℕ) :
     change ‖B.repr (((physicalOffsetOscillator (n := n) ^ (Q + 2 * n)) f).toLp 2 volume) α‖ ≤ ‖T f‖ at coeff
     rw [powers, norm_mul, norm_pow] at coeff
     have base : ‖((1 + ∑ i, α i : ℕ) : ℂ)‖ = physicalOccupationHeight α := by
-      simp [physicalOccupationHeight]
+      rw [Complex.norm_natCast]; rfl
     rw [base, pow_add] at coeff
     change _ ≤ ‖T f‖ * (physicalOccupationHeight α ^ (2 * n))⁻¹
     rw [← div_eq_mul_inv, le_div_iff₀ (pow_pos height _)]
@@ -1000,7 +1030,7 @@ private theorem exists_selected_ordinary_curl_rectangle
   let piece := fun α ↦ coef α • physicalGaussianMode (inverse α)
   have grade (α : Fin n → ℕ) : tensorHermiteMode α ∈ restrictTotalDegree (Fin n) ℂ (∑ i, α i) := by
     rw [← tensorHermiteMode_span_totalDegree]
-    exact Submodule.subset_span ⟨α, le_rfl, rfl⟩
+    exact Submodule.subset_span ⟨α, Set.mem_setOf.mpr le_rfl, rfl⟩
   have degree (α : Fin n → ℕ) : inverse α ∈ restrictTotalDegree (Fin n) ℂ (∑ i, α i) :=
     inverseAtPoles_preserves _ _ (physicalRowCurl_cut m hm.le U _) _ (grade α)
   have solve (α : Fin n → ℕ) : physicalRowCurl m U (inverse α) = tensorHermiteMode α ∧
@@ -1010,7 +1040,8 @@ private theorem exists_selected_ordinary_curl_rectangle
     rw [same, B.orthonormal.norm_eq_one, mul_one] at bill
     have height : (((∑ i, α i) + n : ℕ) : ℝ) + 1 ≤ ((n : ℝ) + 1) * physicalOccupationHeight α := by
       dsimp [physicalOccupationHeight]; push_cast
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (Nat.cast_nonneg (α := ℝ) (∑ i, α i))]
+      have hsum : (0 : ℝ) ≤ ∑ i, (α i : ℝ) := Finset.sum_nonneg fun _ _ ↦ Nat.cast_nonneg _
+      nlinarith [Nat.cast_nonneg (α := ℝ) n, hsum]
     refine ⟨eq, bill.trans ((div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) height 2)
       gapPositive.le).trans_eq ?_)⟩
     rw [mul_pow]; ring
@@ -1041,6 +1072,7 @@ private theorem exists_selected_ordinary_curl_rectangle
     have basis (α : Fin n → ℕ) : proj (Z₀ • physicalCartesianMode α) = B α := by
       apply Lp.ext
       filter_upwards [(Z₀ • physicalCartesianMode α).coeFn_toLp 2 volume, original α] with x hx h
+      change ((Z₀ • physicalCartesianMode α).toLp 2 volume : Model → ℂ) x = _
       rw [hx, h]
       simp [Z₀, Z, physicalCartesianMode, physicalGaussianMode_apply, physicalPolynomialValue, mul_assoc]
     have each (α : Fin n → ℕ) : proj (physicalSchwartzRowCurl m U (piece α)) =
@@ -1114,11 +1146,11 @@ private theorem ordinary_physical_row_rectangle (s : Finset (ℕ × ℕ)) :
   obtain ⟨r, A, _, cost⟩ := Seminorm.bound_of_continuous (schwartz_withSeminorms ℂ Model ℂ) q hq
   refine ⟨r, A, A.property, ?_⟩
   intro m U j adj f
-  let λ₁ := fun k : Fin n ↦ if adj then starRingEnd ℂ (U k j) else U k j
-  have factor (k : Fin n) : ‖λ₁ k‖ = ‖U k j‖ := by cases adj <;> simp [λ₁]
+  let lam1 := fun k : Fin n ↦ if adj then starRingEnd ℂ (U k j) else U k j
+  have factor (k : Fin n) : ‖lam1 k‖ = ‖U k j‖ := by cases adj <;> simp [lam1]
   have eqn : physicalSchwartzRow m (U.col j) adj f =
-      (Real.sqrt (2 * m) : ℂ) • ∑ k : Fin n, λ₁ k • T adj k f := by
-    cases adj <;> simp [physicalSchwartzRow, λ₁, T, ContinuousLinearMap.sum_apply, Matrix.col]
+      (Real.sqrt (2 * m) : ℂ) • ∑ k : Fin n, lam1 k • T adj k f := by
+    cases adj <;> simp [physicalSchwartzRow, lam1, T, _root_.sum_apply, Matrix.col]
   have component (k : Fin n) : p (T adj k f) ≤ q f :=
     Seminorm.le_finset_sup_apply (p := fun a : Bool × Fin n ↦ p.comp (T a.1 a.2).toLinearMap)
       (i := (adj, k)) (Finset.mem_univ _)
@@ -1129,7 +1161,7 @@ private theorem ordinary_physical_row_rectangle (s : Finset (ℕ × ℕ)) :
   change p _ ≤ _
   rw [eqn, map_smul_eq_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
   calc
-    _ ≤ Real.sqrt (2 * m) * ∑ k : Fin n, p (λ₁ k • T adj k f) :=
+    _ ≤ Real.sqrt (2 * m) * ∑ k : Fin n, p (lam1 k • T adj k f) :=
       mul_le_mul_of_nonneg_left (Finset.map_sum_le_sum p _ _) (Real.sqrt_nonneg _)
     _ ≤ Real.sqrt (2 * m) * ∑ k : Fin n, ‖U k j‖ * ((A : ℝ) * H) :=
       mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ ↦ by
@@ -1158,7 +1190,7 @@ private theorem ordinary_collect_rectangle
   intro u f c hc bound
   apply Seminorm.finset_sup_apply_le (mul_nonneg (mul_nonneg hK hc) (apply_nonneg _ _))
   intro i hi
-  have hr : s i.1 i.2 ⊆ r := Finset.subset_biUnion_of_mem _ hi
+  have hr : s i.1 i.2 ⊆ r := Finset.subset_biUnion_of_mem (fun q ↦ s q.1 q.2) hi
   have one : C i.1 i.2 ≤ K := Finset.single_le_sum (fun q _ ↦ hC q.1 q.2) hi
   exact (bound i.1 i.2).trans (mul_le_mul (mul_le_mul_of_nonneg_right one hc)
     ((Finset.sup_mono hr : (s i.1 i.2).sup (schwartzSeminormFamily ℂ Model ℂ) ≤
@@ -1210,7 +1242,10 @@ private theorem exists_selected_ordinary_pair_rectangle
   let h := fun i : Fin 2 ↦ g i + up i Y
   have closed : down 0 (h 1) = down 1 (h 0) := by
     dsimp only [h]; rw [map_add, map_add]
-    simpa only [add_comm, add_left_comm, add_assoc] using (sub_eq_sub_iff_add_eq_add.mp hY).symm
+    have hY' : down 1 (up 0 Y) + down 1 (g 0) = down 0 (g 1) + down 0 (up 1 Y) :=
+      sub_eq_sub_iff_add_eq_add.mp hY
+    rw [add_comm] at hY'
+    exact hY'.symm
   have data := field.angular.physical point (field.inside z hz t)
   have gram : twoColumnGram U = phaseRowGram pair.1 pair.2 :=
     sqrtWeightedColumns_gram_eq_phaseRowGram (field.angular.hessian point) pair.1 pair.2
@@ -1288,7 +1323,7 @@ private theorem ordinary_collect_pair_rectangle
   have hH : 0 ≤ H := Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _
   have terms (i : ℕ × ℕ) (hi : i ∈ out) : p i X + p i Y ≤ K * fee * H := by
     have one : C i.1 i.2 ≤ K := Finset.single_le_sum (fun q _ ↦ hC q.1 q.2) hi
-    have incl : (s i.1 i.2).sup p ≤ r.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+    have incl : (s i.1 i.2).sup p ≤ r.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem (fun q ↦ s q.1 q.2) hi)
     exact (bound i.1 i.2).trans (mul_le_mul (mul_le_mul_of_nonneg_right one hfee)
       (Finset.sum_le_sum fun j _ ↦ incl (g j)) (Finset.sum_nonneg fun j _ ↦ apply_nonneg _ _) (mul_nonneg hK hfee))
   have nonneg := mul_nonneg (mul_nonneg hK hfee) hH
@@ -1336,8 +1371,9 @@ theorem exists_slot_double_rows_rectangle
   let R := 2 + cap + Real.sqrt (2 * 2 * cap) + (Real.sqrt (2 * 2 * floor))⁻¹
   have nonnegR := inv_nonneg.mpr (Real.sqrt_nonneg (2 * 2 * floor))
   have sqR := Real.sqrt_nonneg (2 * 2 * cap)
-  have big : 2 ≤ R := by dsimp only [R]; linarith
-  have one : 1 ≤ R := by linarith
+  have hR_def : R = 2 + cap + Real.sqrt (2 * 2 * cap) + (Real.sqrt (2 * 2 * floor))⁻¹ := rfl
+  have big : 2 ≤ R := by linarith only [hR_def, upper, sqR, nonnegR]
+  have one : 1 ≤ R := by linarith only [big]
   choose lf cf hf forward using (fun k l ↦ physicalSchwartzTransport_uniform_prices (X := Model) R one k l)
   choose lb cb hb backward using (fun k l ↦ physicalSchwartzUntransport_centered_uniform_prices (X := Model) R one k l)
   obtain ⟨sp, cp, hp, pairSolve⟩ := exists_selected_ordinary_pair_rectangle (n := n) (M := M) (qFrame := qFrame) (Vg := Vg)
@@ -1356,12 +1392,12 @@ theorem exists_slot_double_rows_rectangle
   obtain ⟨hfloor, capQ, capB⟩ := paid
   obtain ⟨he, hei⟩ := physical_whitening_norms imagH e 2 floor cap (by norm_num)
     lower upper energy hfloor capQ
-  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := he.trans (by dsimp only [R]; linarith)
-  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := hei.trans (by dsimp only [R]; linarith)
+  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := he.trans (by linarith only [hR_def, upper, nonnegR])
+  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := hei.trans (by linarith only [hR_def, upper, sqR])
   have parameters : ‖((2 : ℝ), (0 : StrongDual ℝ Model), realH, (0 : Model))‖ ≤ R := by
-    have bound : ‖realH‖ ≤ R := capB.trans (by dsimp only [R]; linarith)
+    have bound : ‖realH‖ ≤ R := capB.trans (by linarith only [hR_def, sqR, nonnegR])
     simp only [Prod.norm_def, norm_zero, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num), max_le_iff]
-    exact ⟨big, ⟨by linarith, ⟨bound, by linarith⟩⟩⟩
+    exact ⟨big, ⟨by linarith only [big], ⟨bound, by linarith only [big]⟩⟩⟩
   let tr := physicalSchwartzTransport 2 0 realH e (0 : Model)
   let inv := physicalSchwartzUntransport 2 0 realH e (0 : Model)
   obtain ⟨X, Y, eqn, cost⟩ := pairSolve P j z hz t hε selected (m := 2) (by norm_num) (fun i ↦ inv (g i))
@@ -1370,11 +1406,10 @@ theorem exists_slot_double_rows_rectangle
     have first (f : SchwartzMap Model ℂ) :=
       physical_ordinary_whitened_rows H data.2.2.1 pair.1 pair.2 data.2.2.2.1 2 e S read energy i f y
     have actual := congrArg (fun f : SchwartzMap Model ℂ ↦ tr f y) (eqn i)
-    dsimp only at actual
     change tr (physicalSchwartzRow 2 (U.col i) false X - physicalSchwartzRow 2 (U.col i) true Y) y =
       tr (inv (g i)) y at actual
     have weighted : U = S.map Complex.ofRealHom * pair.1 := columns pair.1
-    rw [weighted, map_sub, SchwartzMap.sub_apply] at actual
+    rw [weighted, map_sub, _root_.sub_apply] at actual
     change _ = physicalSchwartzTransport 2 0 realH e 0 (physicalSchwartzUntransport 2 0 realH e 0 (g i)) y at actual
     rw [physicalSchwartzTransport_untransport] at actual
     exact (by simpa only [tr, realH, (first X).1, (first Y).2, sub_neg_eq_add] using actual)
@@ -1388,11 +1423,13 @@ theorem exists_slot_double_rows_rectangle
     have fCost (f : SchwartzMap Model ℂ) : SchwartzMap.seminorm ℂ k l (tr f) ≤ cf k l * (sr.sup p) f := by
       have h := forward k l 2 0 realH e 0 parameters fwd bwd f
       rw [ordinary_offset_real_complex_rectangle] at h
+      change SchwartzMap.seminorm ℂ k l (tr f) ≤ _ at h
       exact h
     have iCost (i : Fin 2) : ((s₁ k l).sup p) (inv (g i)) ≤ c₂ k l * ((s₂ k l).sup p) (g i) := by
       have h := restore k l (inv (g i)) (g i) 1 (by norm_num) (fun a b ↦ by
         have o := backward a b 2 0 realH e parameters fwd bwd (g i)
         rw [ordinary_offset_real_complex_rectangle] at o
+        change SchwartzMap.seminorm ℂ a b (inv (g i)) ≤ _ at o
         simpa only [mul_one] using o)
       simpa only [mul_one] using h
     have mid := middle k l X Y (fun i ↦ inv (g i)) fee nf (fun a b ↦ by
