@@ -71,6 +71,7 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2UnifiedBudget
+open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpatialGridPriceBook
 
@@ -108,7 +109,7 @@ def prestateHarmonicFixed (n r m₀ : ℕ) (t : Fin 2) (freq K_slow : ℝ≥0) :
 
 /-- Concrete pre-state slow-envelope constant built directly from `registeredFineSlowLiftPrice`
 and `registeredTerminalDrive` (purely pre-state geometry, normal-row, and Hermite-drive scalars). -/
-def prestateDrivenSlowPrice {n : ℕ} {S : Type*}
+def prestateDrivenSlowPrice {n : ℕ} {S : Type}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (stress : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (dim r m₀ : ℕ) (t : Fin 3)
@@ -235,7 +236,7 @@ theorem single_letter_movement_bill_of_margin
       _ = (C_cnt * C_mov * C_src) * (h ^ (-L_cnt * τ) * (h ^ (-g * τ) * h ^ (-L_src * τ))) *
             δ ^ (-3 * (i.val : ℝ) / 2) := by ring
       _ = _ := by rw [hadd]
-  rw [hsqrt, hrhs_split, hlhs_eq, mul_assoc]
+  rw [hsqrt, hrhs_split, hlhs_eq, mul_assoc (h ^ (((i.succ.val : ℝ) + 1) / 2)) (h ^ (-1 / 40 : ℝ))]
   refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg hh.le _)
   exact mul_le_mul hcore hδpow (Real.rpow_nonneg hδ.le _) (Real.rpow_nonneg hh.le _)
 
@@ -303,7 +304,7 @@ theorem doubleVisitPhase_neg (u : Pos) (c : X) (ξ : StrongDual ℝ X) (x : X) :
   have h2 : (2 : ℤ) ≠ 0 := by norm_num
   simp only [doubleVisitPhase, materialIntegerPhase, Finsupp.prod,
     Finsupp.support_single () h2, Finset.prod_singleton, Finsupp.single_eq_same,
-    ContinuousLinearMap.neg_apply, neg_div]
+    neg_apply, neg_div]
   rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, zpow_natCast, zpow_natCast, map_pow,
     ← Complex.exp_conj]
   congr 1
@@ -362,7 +363,7 @@ theorem materialIntegerPhase_single_orientations
       -(k : ℝ) * (ξ (x - c) / wave key) = -((k : ℝ) / wave key) * ξ (x - c) := by ring
       _ = -(2 / (u : ℝ) ^ 2) * ξ (x - c) := by rw [hratio]
       _ = -(2 : ℝ) * (ξ (x - c) / (u : ℝ) ^ 2) := by ring
-  simp only [Complex.conj_ofReal, Complex.conj_I, Int.cast_neg, Int.cast_ofNat, Nat.cast_ofNat]
+  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   calc
     (-(k : ℂ)) * (Complex.I * (((ξ (x - c) / wave key : ℝ) : ℂ)))
         = Complex.I * (((-(k : ℝ) * (ξ (x - c) / wave key) : ℝ) : ℂ)) := by push_cast; ring
@@ -522,7 +523,8 @@ theorem slowPair_to_observed_native
           (((u : ℝ) ^ 2 * (harmonicFastEnvelopeFactor grade freq * K)) / (η : ℝ))) ≤ price := by
     rw [hdiv]
     unfold price harmonicObservedMovementFactor
-    rw [mul_assoc ((2 : ℝ) ^ (grade + 2))]
+    rw [mul_assoc (packetTransitionPrice (site.transition grade) (grade + 2)),
+      mul_assoc ((2 : ℝ) ^ (grade + 2))]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hpow hfast0) hpt0
   have hprice0 : 0 ≤ price :=
     mul_nonneg (harmonicObservedMovementFactor_nonneg grade hT0 freq) hK0
@@ -537,25 +539,25 @@ theorem slowPair_to_observed_native
     ⟨h.1.trans h12, fun k hk ↦ (h.2 k hk).trans h12⟩
   constructor
   · by_cases hmem : (site.chart b).symm z ∈ room
-    · rw [if_pos hmem]
+    · rw [ite_eq_left hmem]
       by_cases hts : (site.chart b).symm z ∈ tsupport P.realField
-      · rw [if_pos hts] at hReObs
+      · rw [ite_eq_left hts] at hReObs
         exact hmono hReObs (by simpa only [Nat.add_sub_cancel] using hle)
-      · rw [if_neg hts] at hReObs
+      · rw [ite_eq_right hts] at hReObs
         exact hmono hReObs hprice0
-    · rw [if_neg hmem]
+    · rw [ite_eq_right hmem]
       have hts : (site.chart b).symm z ∉ tsupport P.realField := fun h ↦ hmem (hsupp (Or.inl h))
-      rwa [if_neg hts] at hReObs
+      rwa [ite_eq_right hts] at hReObs
   · by_cases hmem : (site.chart b).symm z ∈ room
-    · rw [if_pos hmem]
+    · rw [ite_eq_left hmem]
       by_cases hts : (site.chart b).symm z ∈ tsupport P.imagField
-      · rw [if_pos hts] at hImObs
+      · rw [ite_eq_left hts] at hImObs
         exact hmono hImObs (by simpa only [Nat.add_sub_cancel] using hle)
-      · rw [if_neg hts] at hImObs
+      · rw [ite_eq_right hts] at hImObs
         exact hmono hImObs hprice0
-    · rw [if_neg hmem]
+    · rw [ite_eq_right hmem]
       have hts : (site.chart b).symm z ∉ tsupport P.imagField := fun h ↦ hmem (hsupp (Or.inr h))
-      rwa [if_neg hts] at hImObs
+      rwa [ite_eq_right hts] at hImObs
 
 omit [T2Space M] [CompactSpace M] [Fintype idx] [DecidableEq idx] in
 /-- Orientation-safe demodulated velocity jets for `fullIntegerVelocityOperators` on `domain`:
@@ -607,7 +609,7 @@ theorem slowPair_to_historyModeVelocity_jets
         W.realField a (e.symm x) = (doubleVisitPhase u c ξ x).re • A x + (-(doubleVisitPhase u c ξ x).im) • B x ∧
         W.imagField a (e.symm x) = (doubleVisitPhase u c ξ x).im • A x + (doubleVisitPhase u c ξ x).re • B x := by
       intro x hx
-      rw [hreal, himag, if_pos hpos]
+      rw [hreal, himag, ite_eq_left hpos]
       exact hrep x hx
     have hres := registered_fine_slow_table T e he a c u ξ hf hK0 hu1 op htarget A B hA hB htabPhase hrot
     rw [hfee_eq] at hres
@@ -624,7 +626,7 @@ theorem slowPair_to_historyModeVelocity_jets
         W.realField a (e.symm x) = (doubleVisitPhase u c (-ξ) x).re • A x + (-(doubleVisitPhase u c (-ξ) x).im) • B x ∧
         W.imagField a (e.symm x) = (doubleVisitPhase u c (-ξ) x).im • A x + (doubleVisitPhase u c (-ξ) x).re • B x := by
       intro x hx
-      rw [hreal, himag, if_neg hpos]
+      rw [hreal, himag, ite_eq_right hpos]
       exact hrep x hx
     have hres := registered_fine_slow_table T e he a c u (-ξ) hnf hK0 hu1 op htarget A B hA hB htabPhase hrot
     rw [hfee_eq] at hres
@@ -672,7 +674,7 @@ theorem owner_strain_pullback_to_modeGerm
     ∀ deg ≤ grade, ∀ v₁ v₂ : X,
       Nonempty (QuarticModeGerm P site.reference ob v₁ v₂ z deg site.σ site.δ w
         ((forcingTransitionPrice (site.transition grade) grade * E) * (‖v₁‖ * ‖v₂‖))
-        obsCarrier obsPrincipal) := by
+        obsCarrier (obsPrincipal v₁ v₂)) := by
   intro live e ob k rows carrier obsCarrier raw obsPrincipal deg hdeg v₁ v₂
   have he : e ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart owner) (site.center owner) site.scale
@@ -714,14 +716,14 @@ theorem owner_strain_pullback_to_modeGerm
   have hshrunk : ForcingJet deg δ_site O {z}
       (fun y ↦ (err (R y)).bilinearComp (fderiv ℝ R y) (fderiv ℝ R y))
       (forcingTransitionPrice (site.transition grade) grade * E) := by
-    have hle1 : site.δ / (δ_d : ℝ) ≤ 1 := (div_le_one δ_d.property).mpr hδle
+    have hle1 : (δ_site : ℝ) / (δ_d : ℝ) ≤ 1 := (div_le_one δ_d.property).mpr hδle
     simpa only [max_eq_left hle1, one_pow, one_mul] using
       hpull.change_width (v := δ_site) hdeg Subset.rfl Subset.rfl
   have hc_nz : ∀ y ∈ ob.target, obsCarrier y ≠ 0 := fun y _ ↦
     norm_ne_zero_iff.mp ((materialIntegerPhase_unit row (live.phase b) (live.wavelength b) y).trans_ne one_ne_zero)
   refine QuarticModeGerm.of_registered_real_error P site.reference ob v₁ v₂ z deg site.σ site.δ w
     ((forcingTransitionPrice (site.transition grade) grade * E) * (‖v₁‖ * ‖v₂‖))
-    obsCarrier obsPrincipal (mul_ne_zero site.scale.property.ne' site.slope_ne) hw hz_tgt hc_nz ?_
+    obsCarrier (obsPrincipal v₁ v₂) (mul_ne_zero site.scale.property.ne' site.slope_ne) hw hz_tgt hc_nz ?_
   have hval_eq : EqOn (fun y ↦
       deriv (fun t : ℝ ↦ quarticPacketComponent ob v₁ v₂
         (inducedMetric (I := IM) (fun x ↦ site.reference x + t • P.realField x)) y) 0 / site.σ -
@@ -731,6 +733,8 @@ theorem owner_strain_pullback_to_modeGerm
     have hpath : deriv (fun t : ℝ ↦ quarticPacketComponent ob v₁ v₂
         (inducedMetric (I := IM) (fun x ↦ site.reference x + t • P.realField x)) y) 0 / site.σ =
         quarticPacketComponent ob v₁ v₂ (linearStrain (I := IM) site.σ site.reference P.realField) y := by
+      change deriv (fun t : ℝ ↦ inducedMetric (I := IM) (fun x ↦ site.reference x + t • P.realField x)
+        (ob.symm y) (inverseChartTangent ob y v₁) (inverseChartTangent ob y v₂)) 0 / site.σ = _
       rw [deriv_actual_metric_path site.reference P.realField site.smooth P.realSmooth]
       change metricCrossTerm (I := IM) site.reference P.realField (ob.symm y)
           (inverseChartTangent ob y v₁) (inverseChartTangent ob y v₂) / site.σ =
@@ -750,7 +754,8 @@ theorem owner_strain_pullback_to_modeGerm
       ⟨⟨hy.1.1, hy.1.2⟩, htarget hy.2⟩
     have hraw_eq : raw v₁ v₂ y =
         carrier (R y) * integerReturnPrincipal j rows (fderiv ℝ R y v₁) (fderiv ℝ R y v₂) (R y) := by
-      simp only [raw, observedIntegerCarrier, observedIntegerPrincipal, if_pos hov, R, comp_apply]
+      simp only [raw, observedIntegerCarrier, observedIntegerPrincipal, ite_eq_left hov, R, comp_apply]
+    dsimp only
     rw [hpath, htr_lin, hprod, hraw_eq]
     exact hdefect (R y) hy.2 (fderiv ℝ R y v₁) (fderiv ℝ R y v₂)
   have hscalar : ForcingJet deg δ_site O {z}
@@ -1150,6 +1155,7 @@ def SingleLetterOwnerSolve.orientedMode
   if mixedGridLabel G.labels a = Finsupp.single S₀.key S₀.k then S₀.posMode
   else ⟨S₀.posMode.realField, -S₀.posMode.imagField, S₀.posMode.realSmooth⟩
 
+omit [CompactSpace M] [DecidableEq Cut] in
 theorem SingleLetterOwnerSolve.orientedMode_fields
     {site : MixedPhysicalSite Key idx n M} {phase : Key → M → ℝ} {wave : Key → ℝ}
     {U V Z : MixedPhysicalWeight Key n M} {i : Fin 3}
@@ -1342,10 +1348,10 @@ theorem single_letter_harmonic_complete_split_package
     let row := Finsupp.single S₀.key S₀.k
     obtain ⟨hwin, hsrc, hdom⟩ := hroom_geo a ha
     obtain ⟨hre_eq, him_eq, him_sm, hsupp⟩ := S₀.orientedMode_fields
-    have hp_eq : p a = S₀.orientedMode := dif_pos ha
+    have hp_eq : p a = S₀.orientedMode := dite_eq_left ha
     have hc_nz : ∀ b z, harm.carrier b a z ≠ 0 := by
       intro b z
-      simp only [harm, carrierFn, dif_pos ha]
+      simp only [harm, carrierFn, dite_eq_left ha]
       exact norm_ne_zero_iff.mp
         ((materialIntegerPhase_unit row (live.phase b) (live.wavelength b) z).trans_ne one_ne_zero)
     have hread : G.reads harm a := by
@@ -1364,7 +1370,7 @@ theorem single_letter_harmonic_complete_split_package
                 (live.chart S₀.owner) (live.chart S₀.owner) row i
                 (fun y ↦ G.partition (mixedGridCell G.labels a) ((live.chart S₀.owner).symm y))))
             v₁ v₂ z := by
-        simp only [harm, principalFn, dif_pos ha]
+        simp only [harm, principalFn, dite_eq_left ha]
         rw [← mul_assoc, mul_inv_cancel₀ (hc_nz b z), one_mul]
       rw [hmul]
       exact hsr
@@ -1377,7 +1383,8 @@ theorem single_letter_harmonic_complete_split_package
       obtain ⟨hR, hI⟩ := hnat_pos b z hz
       have hpv : harm.packetValue b z a =
           if (site.chart b).symm z ∈ S₀.room then priceMov else 0 := by
-        simp only [harm, dif_pos ha]
+        dsimp only [harm, S₀]
+        rw [dite_eq_left ha]
       rw [hpv, hp_eq, hre_eq]
       refine ⟨hR, ?_⟩
       rw [him_eq]
@@ -1390,11 +1397,12 @@ theorem single_letter_harmonic_complete_split_package
       refine ⟨(hnat b z hz).1, ?_⟩
       intro deg hdeg v₁ v₂
       have hw_ne : harm.wavelength a ≠ 0 := by
-        simp only [harm, dif_pos ha]
+        simp only [harm, dite_eq_left ha]
         exact pow_ne_zero 2 S₀.u.property.ne'
       by_cases hmem : (site.chart b).symm z ∈ S₀.room
       · have hpe : harm.packetError b z deg a = priceErr := by
-          simp only [harm, dif_pos ha, if_pos hmem]
+          dsimp only [harm, S₀]
+          rw [dite_eq_left ha, ite_eq_left hmem]
         have hgerm_pos := owner_strain_pullback_to_modeGerm j site phase wave (i := i)
           S₀.owner row (fun y ↦ G.partition (mixedGridCell G.labels a) ((site.chart S₀.owner).symm y))
           S₀.posMode S₀.hd1 S₀.hdelta hw_ne S₀.openDomain S₀.targetSub hwin hdom
@@ -1405,7 +1413,8 @@ theorem single_letter_harmonic_complete_split_package
           rw [hpe]
           have hc_eq : harm.carrier b a = materialIntegerPhase row (live.phase b) (live.wavelength b) := by
             funext y
-            simp only [harm, carrierFn, dif_pos ha]
+            dsimp only [harm, carrierFn, row, S₀]
+            rw [dite_eq_left ha]
           have hpr_eq : harm.principal b a v₁ v₂ = fun y ↦
               (materialIntegerPhase row (live.phase b) (live.wavelength b) y)⁻¹ *
                 (observedIntegerCarrier (live.chart S₀.owner) (live.chart b) (live.chart S₀.owner).target
@@ -1420,14 +1429,16 @@ theorem single_letter_harmonic_complete_split_package
                       (fun t ↦ G.partition (mixedGridCell G.labels a) ((live.chart S₀.owner).symm t))))
                   v₁ v₂ y) := by
             funext y
-            simp only [harm, principalFn, carrierFn, dif_pos ha]
+            dsimp only [harm, principalFn, carrierFn, row, S₀]
+            rw [dite_eq_left ha]
           rw [hc_eq, hpr_eq]
           obtain ⟨g⟩ := hgerm_pos
           exact g.registered_change_imag (W := p a) (by rw [hp_eq, hre_eq])
             (mul_ne_zero site.scale.property.ne' site.slope_ne) hw_ne
         exact hgerm_eq
       · have hpe : harm.packetError b z deg a = 0 := by
-          simp only [harm, dif_pos ha, if_neg hmem]
+          dsimp only [harm, S₀]
+          rw [dite_eq_left ha, ite_eq_right hmem]
         rw [hpe, zero_mul]
         let ob := site.chart b
         have hz_tgt : z ∈ ob.target :=
@@ -1454,7 +1465,9 @@ theorem single_letter_harmonic_complete_split_package
             quarticMetricPath_off_support site.reference (p a).realField (ob.symm y) hout
               (inverseChartTangent ob y v₁) (inverseChartTangent ob y v₂)
           have hent : ∀ s t : X, G.entry a b y s t = 0 := fun s t ↦ by
-            simp only [RegisteredGridSpectrum.entry, hpart, zero_mul]
+            dsimp only [RegisteredGridSpectrum.entry, MixedPhysicalSite.withMaterialPhases]
+            change G.partition (mixedGridCell G.labels a) (ob.symm y) * _ = 0
+            rw [hpart, zero_mul]
           change deriv _ 0 / site.σ - (harm.carrier b a y * harm.principal b a v₁ v₂ y).re = 0
           rw [hvan, hread b y hy.1 v₁ v₂, hent v₁ v₂, hent v₂ v₁]
           simp
@@ -1494,36 +1507,51 @@ theorem single_letter_harmonic_complete_split_package
       exact (Nat.cast_le.mpr hsub).trans hcells.bound
     have hcnt_val : cntRate.value site.amplitude site.δ tau 0 =
         (cntRate.coefficient : ℝ) * site.amplitude ^ (-(cntRate.loss : ℝ) * tau) := by
-      simp [ForcingSeedRate.value]
+      unfold ForcingSeedRate.value
+      simp only [Nat.cast_zero, zero_mul, Real.rpow_zero, mul_one]
+      congr 2
+      ring
     rw [hcnt_val] at hcard
+    have hact_sub : active ⊆ Finset.univ.filter single := fun a ha ↦
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ha).2.choose⟩
     have hsum_mov : (∑ a ∈ Finset.univ.filter single, harm.packetValue b z a) =
         (active.card : ℝ) * priceMov := by
       have heq : (∑ a ∈ Finset.univ.filter single, harm.packetValue b z a) =
           ∑ a ∈ active, priceMov := by
-        rw [Finset.sum_subset (fun a ha ↦ Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ha).2.choose⟩)]
-        · refine Finset.sum_congr rfl fun a ha ↦ ?_
-          obtain ⟨hsing, hmem⟩ := (Finset.mem_filter.mp ha).2
-          simp only [harm, dif_pos hsing, if_pos hmem]
-        · intro a ha hnot
-          have hsing := (Finset.mem_filter.mp ha).2
-          have hmem : x ∉ (solves a hsing).room := fun h ↦
-            hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsing, h⟩)
-          simp only [harm, dif_pos hsing, if_neg hmem]
+        symm
+        calc
+          ∑ a ∈ active, priceMov = ∑ a ∈ active, harm.packetValue b z a := by
+            refine Finset.sum_congr rfl fun a ha ↦ ?_
+            obtain ⟨hsing, hmem⟩ := (Finset.mem_filter.mp ha).2
+            dsimp only [harm]
+            rw [dite_eq_left hsing, ite_eq_left hmem]
+          _ = ∑ a ∈ Finset.univ.filter single, harm.packetValue b z a := by
+            refine Finset.sum_subset hact_sub fun a ha hnot ↦ ?_
+            have hsing : single a := (Finset.mem_filter.mp ha).2
+            have hmem : x ∉ (solves a hsing).room := fun h ↦
+              hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsing, h⟩)
+            dsimp only [harm]
+            rw [dite_eq_left hsing, ite_eq_right hmem]
       rw [heq, Finset.sum_const, nsmul_eq_mul]
     have hsum_err : ∀ deg, (∑ a ∈ Finset.univ.filter single, harm.packetError b z deg a) =
         (active.card : ℝ) * priceErr := by
       intro deg
       have heq : (∑ a ∈ Finset.univ.filter single, harm.packetError b z deg a) =
           ∑ a ∈ active, priceErr := by
-        rw [Finset.sum_subset (fun a ha ↦ Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ha).2.choose⟩)]
-        · refine Finset.sum_congr rfl fun a ha ↦ ?_
-          obtain ⟨hsing, hmem⟩ := (Finset.mem_filter.mp ha).2
-          simp only [harm, dif_pos hsing, if_pos hmem]
-        · intro a ha hnot
-          have hsing := (Finset.mem_filter.mp ha).2
-          have hmem : x ∉ (solves a hsing).room := fun h ↦
-            hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsing, h⟩)
-          simp only [harm, dif_pos hsing, if_neg hmem]
+        symm
+        calc
+          ∑ a ∈ active, priceErr = ∑ a ∈ active, harm.packetError b z deg a := by
+            refine Finset.sum_congr rfl fun a ha ↦ ?_
+            obtain ⟨hsing, hmem⟩ := (Finset.mem_filter.mp ha).2
+            dsimp only [harm]
+            rw [dite_eq_left hsing, ite_eq_left hmem]
+          _ = ∑ a ∈ Finset.univ.filter single, harm.packetError b z deg a := by
+            refine Finset.sum_subset hact_sub fun a ha hnot ↦ ?_
+            have hsing : single a := (Finset.mem_filter.mp ha).2
+            have hmem : x ∉ (solves a hsing).room := fun h ↦
+              hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsing, h⟩)
+            dsimp only [harm]
+            rw [dite_eq_left hsing, ite_eq_right hmem]
       rw [heq, Finset.sum_const, nsmul_eq_mul]
     -- Loss margin for movement: (cntRate.loss + src.loss) * tau ≤ blockExponent r / 160
     let inv := nativeGridParameterLoss (κ := Key) («ι» := idx) (q := q) (M := M)
@@ -1544,6 +1572,16 @@ theorem single_letter_harmonic_complete_split_package
       (mul_le_mul_of_nonneg_right hLsum_le hτ0).trans
         (physicalSamplingParameters_stage_total_fee n r Ktot hK0)
     have hmargin := harmonic_movement_exponent_margin par hLfee (le_rfl : (3 : ℝ) ≤ 3)
+    have hval_src : src.value site.amplitude site.δ tau i.val =
+        (src.coefficient : ℝ) * site.amplitude ^ (-(src.loss : ℝ) * tau) *
+          site.δ ^ (-3 * (i.val : ℝ) / 2) := by
+      unfold ForcingSeedRate.value
+      congr 1
+      · congr 1
+        congr 1
+        ring
+      · congr 1
+        ring
     constructor
     · rw [hsum_mov]
       refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hpm0)
@@ -1552,7 +1590,8 @@ theorem single_letter_harmonic_complete_split_package
         site.positive site.small hδpos hδ1 hτ0 cntRate.coefficient.property hCmov0
         src.coefficient.property hmargin hmovGate
       refine le_trans (le_of_eq ?_) hstep
-      unfold priceMov speed ForcingSeedRate.value
+      dsimp only [live, MixedPhysicalSite.withMaterialPhases, priceMov, speed]
+      rw [hval_src]
       ring
     · intro deg _
       rw [hsum_err deg]
@@ -1568,7 +1607,7 @@ theorem single_letter_harmonic_complete_split_package
       G.exists_harmonic_rooms (fun a ha ↦ (solves a ha).room) (fun a ha ↦ (solves a ha).compactRoom)
     refine ⟨W, hWcl, hWpart, hWmodes p ?_⟩
     intro a ha
-    rw [show p a = (solves a ha).orientedMode from dif_pos ha]
+    rw [show p a = (solves a ha).orientedMode from dite_eq_left ha]
     exact (solves a ha).orientedMode_fields.2.2.2
   -- 5. `localSupp`
   have hloc : (∀ a (ha : single a), (solves a ha).room ⊆ closure (localSourceSet site phase wave G a)) →
@@ -1576,9 +1615,9 @@ theorem single_letter_harmonic_complete_split_package
         tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
           closure (localSourceSet site phase wave G a) := by
     intro hsub a ha
-    rw [show p a = (solves a ha).orientedMode from dif_pos ha]
+    rw [show p a = (solves a ha).orientedMode from dite_eq_left ha]
     exact (solves a ha).orientedMode_fields.2.2.2.trans (hsub a ha)
-  exact ⟨harm, p, fun a ha ↦ dif_pos ha,
+  exact ⟨harm, p, fun a ha ↦ dite_eq_left ha,
     fun a ha ↦ ⟨(hsingle_and_imag a ha).1, (hsingle_and_imag a ha).2.1⟩,
     hbill, hrooms, fun a ha ↦ (hsingle_and_imag a ha).2.2, hloc⟩
 
@@ -1679,7 +1718,9 @@ theorem single_letter_harmonic_receipts_of_owner_solves
       _ = src.value site.amplitude site.δ tau t.val *
             site.amplitude ^ (-(prestateDrivenGrowth : ℝ) * tau) *
             (prestateHarmonicFixed n r m₀ t freq K_slow : ℝ) := by
-          unfold fee speed prestateHarmonicFixed prestateDrivenGrowth
+          have h3 : (prestateDrivenGrowth : ℝ) = 3 := rfl
+          rw [h3]
+          dsimp only [fee, speed, prestateHarmonicFixed, grade₀, depth]
           push_cast
           ring
   refine ⟨S₀.owner, S₀.domain, S₀.sample, S₀.u, fee,
@@ -1694,16 +1735,24 @@ end SingleLetterProducers
 
 /-! ## Section 5: Stage-0 Bonus (`k = 2`, Zero Retuning `u = d`) & `owner_retuned_strain` Connection -/
 
-section Stage0BonusAndRetune
+section Stage0Bonus
 
-variable {n q : ℕ} {M idx Cut : Type*}
+set_option backward.isDefEq.respectTransparency true
+
+variable {n : ℕ} {M idx : Type*}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
-  [Fintype idx] [DecidableEq idx] [Fintype Cut] [DecidableEq Cut]
+  [Fintype idx] [DecidableEq idx]
 
 local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
+
+omit [Fintype idx] [DecidableEq idx] [T2Space M] [CompactSpace M] in
+private theorem physicalBand_total_mean_zero {levels : ℕ}
+    (family : Fin levels → PhysicalBand n M) (s : Fin levels → ℝ) :
+    (PhysicalBand.total family s).weight.mean = 0 := by
+  unfold PhysicalBand.total MeanSamplingCells.weightField
+  rfl
 
 /-- **Stage-0 Bonus Theorem**: On `U = PhysicalBand.total family s` (which has `U.weight.mean = 0`),
 EVERY active single-letter word `w` (`w.support.card ≤ 1`) at stage `0` is strictly a pure second
@@ -1736,19 +1785,20 @@ theorem stage0_single_letter_exact_double_and_no_retune
   obtain ⟨j, _, _, _, hdpos, _, htune, hdelta, a, halo, hahi, _, horient, _⟩ :=
     history_fine_return_clock par hpos site hwidth htiny family s hsched cover hnamed
       (PhysicalBand.total family s) (PhysicalBand.total family s) 0 o room mask word hsel hone
-  have hmean0 : (PhysicalBand.total family s).weight.mean = 0 := rfl
+  have hmean0 : (PhysicalBand.total family s).weight.mean = 0 :=
+    physicalBand_total_mean_zero family s
   have hno1 : a ≠ 1 := by
     intro ha1
     have hmiss := selected_quadratic_label_no_single_character site (PhysicalBand.total family s)
       cover hmean0 o (fourierCellPrimaryPalette site (PhysicalBand.total family s) cover o room)
       mask word hsel
     apply hmiss
-    rcases horient with hpos | hneg
+    rcases horient with hplus | hminus
     · left
-      rw [hpos, ha1]
+      rw [hplus, ha1]
       simp
     · right
-      rw [hneg, ha1]
+      rw [hminus, ha1]
       simp
   have ha2 : a = 2 := by
     change a ≤ (0 : ℤ) + 2 at hahi
@@ -1761,6 +1811,22 @@ theorem stage0_single_letter_exact_double_and_no_retune
       ((2 : ℤ) : ℝ) = bandWidth par levels site.amplitude ((PhysicalBand.read family j).1.val + 1) ^ 2 := by
     norm_num
   rw [hdiv, Real.sqrt_sq hdpos.le]
+
+end Stage0Bonus
+
+section Stage0RetuneConnection
+
+open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper.SymmetricSquareNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+set_option backward.isDefEq.respectTransparency false
+
+variable {n : ℕ} {M idx Cut : Type*}
+  [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+  [Fintype idx] [DecidableEq idx] [Fintype Cut]
+
+local notation "X" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 
 /-- **Direct Bridge from `SpatialProjectedRetune.owner_retuned_strain` to `ownerStrainError` at Stage `0`.**
 Shows that the existing repo theorem `owner_retuned_strain` directly produces the `ownerStrainError`
@@ -1846,7 +1912,7 @@ theorem owner_retuned_strain_to_ownerStrainError
   simpa only [div_self δ.property.ne', max_self, one_pow, one_mul] using
     hjet.change_width (v := δ) le_rfl Subset.rfl hroom
 
-end Stage0BonusAndRetune
+end Stage0RetuneConnection
 
 #print axioms prestateDrivenGrowth
 #print axioms prestateDrivenGrowth_le_budget
