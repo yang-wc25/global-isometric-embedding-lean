@@ -2511,6 +2511,7 @@ private def roomMesh {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (s
   ⟨Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)),
    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
 
+set_option cleanup.letToHave false in
 set_option maxHeartbeats 1000000 in
 /-- **Stage-0 End-to-End Unconditional Primary Layer + Draw Package + Mean Data from `PaidMaterialRoomCover`**:
 Zero `PrepaidRoomStepLeaf` assumption left! Consumes ONLY `PaidMaterialRoomCover` at one failed state
@@ -3124,6 +3125,7 @@ theorem localNormals_stage2_mean_at_same_par
   exact ⟨⟨H⟩, ⟨materialGridMeanData_of_fourthMeans (q := q_codim) stress dual basis site phase wave
     stage m_exit rates cost X₀ (Y₀.appendModes P) (Z₀.appendModes R) H⟩⟩
 
+set_option cleanup.letToHave false in
 set_option maxHeartbeats 1000000 in
 /-- **Unified-`par` Stage-2 End-to-End Unconditional Producer (`PaidMaterialRoomCover` → `P` on `Sum.inr`
 + `MixedPrimaryCover` + exact node provenance + Stage-2 `CommonGridFourthNormalMeans` &
