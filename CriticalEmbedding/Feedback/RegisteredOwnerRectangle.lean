@@ -15,6 +15,20 @@ set_option backward.isDefEq.respectTransparency false
 def registeredVisitNeed (n k : ℕ) :=
   registeredL2Weight n + 2 * registeredDoubleOrder n (k+1) (k+1)
 
+set_option maxRecDepth 4096 in
+private theorem registered_paid_axes (n J : ℕ) :
+    ∀ z ∈ paidRowRectangle J J (restoredSlot n),
+      z.1 ≤ registeredL2Weight n + 2*registeredDoubleOrder n J J ∧
+      z.2 ≤ registeredDoubleOrder n J J := by
+  have inner (s : Finset (ℕ×ℕ)) (b : ℕ×ℕ)
+      (sub : s ⊆ Finset.Iic b) : ∀ z ∈ s, z.1 ≤ b.1 ∧ z.2 ≤ b.2 := by
+    intro z hz
+    have inBox : z ∈ Finset.Iic b := sub hz
+    exact Finset.mem_Iic.mp inBox
+  exact inner (paidRowRectangle J J (restoredSlot n))
+    (registeredL2Weight n + 2*registeredDoubleOrder n J J,registeredDoubleOrder n J J)
+    (paidRowRectangle_bounds n J J)
+
 theorem registered_owner_rectangle {n r : ℕ} (par : PhysicalFeedbackParameters n r)
     {q₀ : ℕ} {need : ℕ → ℕ} {degree : Fin (refinement_depth r).choose → ℕ} {order : ℕ}
     (bought : RegisteredBandOrdersAt par q₀ need degree order) (m top : ℕ) :
@@ -44,10 +58,7 @@ theorem registered_owner_rectangle {n r : ℕ} (par : PhysicalFeedbackParameters
   · intro i hi J z hz
     have allowance : registeredL2Weight n + 2*registeredDoubleOrder n J J + 2*q₀+3 ≤ grade i :=
       (next i hi).2
-    have width : z.1 ≤ registeredL2Weight n+2*registeredDoubleOrder n J J :=
-      (Finset.mem_Iic.mp (paidRowRectangle_bounds n J J hz)).1
-    have height : z.2 ≤ registeredDoubleOrder n J J :=
-      (Finset.mem_Iic.mp (paidRowRectangle_bounds n J J hz)).2
+    obtain ⟨width,height⟩ := registered_paid_axes n J z hz
     constructor <;> omega
 
 #print axioms registered_owner_rectangle
