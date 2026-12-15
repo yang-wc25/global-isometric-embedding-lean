@@ -120,6 +120,20 @@ variable {F : M → CriticalEmbedding.E (criticalDim n)}
   {probe : Matrix τ κ ℂ} {cols : Matrix (Fin n) τ ℂ}
   (W : T.ImageWindow basis probe cols)
 
+private theorem freshRadial_clm_norm {A V : Type*} [TopologicalSpace A]
+    [NormedAddCommGroup V] {K : Set A} (compact : IsCompact K) (f : A → V)
+    (cont : ContinuousOn f K) : ∃ C : ℝ, ∀ p ∈ K, ‖f p‖ ≤ C :=
+  compact.exists_bound_of_continuousOn cont
+
+private theorem freshRadial_nested_norm {A V : Type*} [TopologicalSpace A]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {K : Set A} (compact : IsCompact K)
+    (f : A → V →L[ℝ] V →L[ℝ] V) (cont : ContinuousOn f K) :
+    ∃ C : ℝ, ∀ p ∈ K, ‖f p‖ ≤ C := by
+  letI : NormedAddCommGroup (V →L[ℝ] V) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (V →L[ℝ] V) := inferInstance
+  let outer : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] V) := ContinuousLinearMap.toNormedAddCommGroup
+  exact @freshRadial_clm_norm A (V →L[ℝ] V →L[ℝ] V) _ outer K compact f cont
+
 /-- Both normalized profiles, before the physical selection weight, of any
 source realizing these two cut transports. These hypotheses are direct
 equalities of the material returned by freshRadial_native_history. The
@@ -171,8 +185,7 @@ theorem outer_price (sub : c.domain ⊆ N.domain)
   let Xr := ContinuousLinearMap.smulRightL ℝ X X
   have freq : ContinuousOn (fun q => Xr (T.frequency q)) K :=
     Xr.continuous.comp_continuousOn (T.frequency_smooth.continuousOn.mono (ki.trans W.inside))
-  have priceReg : ContinuousOn (fun q => ‖Xr (T.frequency q)‖) K := freq.norm
-  obtain ⟨price,reserve⟩ := ck.exists_bound_of_continuousOn priceReg
+  obtain ⟨price,reserve⟩ := freshRadial_nested_norm (V:=X) ck (fun q => Xr (T.frequency q)) freq
   let fee := (2:ℝ)^J * P * ((2+|price|)*C₀)
   have hfee : 0 ≤ fee := by dsimp [fee]; positivity
   refine ⟨rate,hr,⟨fee,hfee⟩,?_⟩
@@ -206,7 +219,7 @@ theorem outer_price (sub : c.domain ⊆ N.domain)
       (fun u => (V u).1) (fun u => (V u).2) (realPart.trans recov.1.symm) (imagPart.trans recov.2.symm)
     have hd : (d:ℝ) ∈ Icc (0:ℝ) 1 := ⟨d.property.le,d1⟩
     have hz : ‖Xr (T.frequency q)‖ ≤ |price| :=
-      ((Real.le_norm_self _).trans (reserve q hq)).trans (le_abs_self _)
+      (reserve q hq).trans (le_abs_self _)
     have read₀ := signed_read N.stress σ G N.frame str (T.frequency q) (T.center q) d
       A.1 A.2 ab.1 ab.2
     let O := (fun u : X => T.center q + (d:ℝ) • u) ⁻¹' N.domain
@@ -387,10 +400,12 @@ theorem freshRadial_schwartz_history [FiniteDimensional ℝ P] [MeasurableSpace 
   obtain ⟨_,cutPrice⟩ := freshRadial_cut_pressure par
   have rho := cutPrice site.positive site.small thin
   have center : T.center p = z := family.center p
-  have applyPrice := cost p (maps z home t ht θ hθ) d slow (3*ρ) rho.1 (site:=site)
-  try dsimp only at applyPrice
-  rw [center] at applyPrice
-  exact applyPrice Z ctr width same re im body
+  let carry := fun (im : Bool) (x : X) => reconstructedPosition N.stress σ G
+    (physicalCutChannel χ (T.hessian p) (T.sample p hd).2.2.1 (T.sample p hd).2.2.2.2.1
+      (T.frequency p) x d (3*ρ) vs im) N.frame str
+  exact cost p (maps z home t ht θ hθ) d slow (3*ρ) rho.1 Z (ctr.trans center.symm)
+    width same (re.trans (congrArg (carry false) center.symm))
+      (im.trans (congrArg (carry true) center.symm)) body
 
 #print axioms freshRadial_schwartz_history
 
