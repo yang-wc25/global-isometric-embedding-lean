@@ -59,7 +59,8 @@ private theorem registered_owner_transitions
   subst ag
   subst win
   let x := (site.chart i).symm z
-  have hz' : z ∈ (site.chart i).target ∧ x ∈ site.window i := interior_subset (seen i hz)
+  have hz' : z ∈ ((site.chart i).target ∩ ((site.chart i).symm ⁻¹' site.window i)) :=
+    interior_subset (seen i hz)
   have hx : (site.chart j).symm ((site.chart j) x) ∈ site.window j :=
     (interior_subset (seen j live)).2
   rw [(site.chart j).left_inv src] at hx
@@ -86,7 +87,7 @@ private theorem registered_owner_sources (site : Site)
   let V := e.target ∩ e.symm ⁻¹' interior (site.window i)
   have op : IsOpen V := e.symm.continuousOn.isOpen_inter_preimage e.open_target isOpen_interior
   exact mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (op.mem_nhds ⟨target,inside⟩)
-    (fun _ hp => ⟨hp.1,interior_subset hp.2⟩))
+    (fun x hp => ⟨hp.1,show e.symm x ∈ site.window i from interior_subset hp.2⟩))
 
 /-- The local interface keeps the actual old jet and material label in
 `attached`.  Its provider is free to use the original smooth force,
