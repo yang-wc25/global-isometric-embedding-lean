@@ -66,7 +66,7 @@ private theorem registered_haar_room_lower
   rw [raw]
   exact ENNReal.toReal_pos occupied.ne' compact.measure_lt_top.ne
 
-private theorem registered_room_bills {ι : Type*} [Fintype ι] (cost : ι → ℝ)
+private theorem registered_room_bills {Index₀ : Type*} [Fintype Index₀] (cost : Index₀ → ℝ)
     (pos : ∀ i, 0 < cost i) :
     ∃ low > (0:ℝ), ∃ high > (0:ℝ), ∀ i, low ≤ cost i ∧ cost i ≤ high := by
   obtain ⟨low,hlo,get⟩ := positive_floor_on_finset cost pos Finset.univ
