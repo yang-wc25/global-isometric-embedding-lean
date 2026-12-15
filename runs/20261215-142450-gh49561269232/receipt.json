@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49561269232",
+  "timestamp_utc": "2026-12-15T14:28:03Z",
+  "commit_sha": "3cdff5bc6847dd24a3e71b7cd3c3102685a70949",
+  "worker_session": "gh-actions-49561269232",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 25,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalAppendedMixedBand"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.fourth_site_fastest_pair",
+    "CriticalEmbedding.Convergence.fourth_site_determinant_budget",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.mixed_fast_band",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_clock_palette",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_fourth_fastest",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_cubic_clocks",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.selected_cubic_band"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalAppendedMixedBand.lean": {
+      "bytes": 17970,
+      "git_blob_sha": "7da5a046781c8a0a7dac4d610da972ec5403a376"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 192.61,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalAppendedMixedBand",
+      "exit_code": 1,
+      "duration_sec": 184.17,
+      "output_bytes": 2746281
+    }
+  ]
+}
