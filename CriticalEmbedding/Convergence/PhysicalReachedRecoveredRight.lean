@@ -85,7 +85,7 @@ theorem measured_right_radial
     (smul_ne_zero ha.ne' nz) (live i) (scaled.1 i) ?_
   have mixed : mixedStressCovector j (a • ξ) (b • β i)=(a*b) • mixedStressCovector j ξ (β i) := by
     ext q
-    simp [mixedStressCovector,ContinuousLinearMap.comp_apply,mul_assoc]
+    simp [mixedStressCovector,ContinuousLinearMap.comp_apply,mul_assoc,mul_left_comm]
   simpa only [mixed,metricRowCoefficient,ContinuousLinearMap.smul_comp,map_smul]
     using same i
 
