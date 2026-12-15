@@ -224,7 +224,7 @@ theorem fourth_origin_column {J : ℕ}
     exact mul_nonneg (mul_nonneg (mul_nonneg an (Real.exp_pos _).le) h) (measureReal_nonneg)
   have sm : ContDiffOn ℝ ∞ (fun z => N.primaryColumn z law (emitted z) slot) O :=
     smooth.clm_apply contDiffOn_const
-  refine ⟨sm,sm.of_le (by simp : (J : ℕ∞ω) ≤ ∞),normed,?_⟩
+  refine ⟨sm,sm.of_le (by simp),normed,?_⟩
   intro r hr x hx
   have germ : (fun z => N.primaryColumn z law (emitted z) slot) =ᶠ[𝓝 x] value :=
     Filter.eventually_of_mem (op.mem_nhds hx) eq
@@ -244,8 +244,8 @@ theorem fourth_masked_origin
     (fs:List (X × V→ColX)) (i l:Fin n)
     (q:X→Θ→Z)
     (point:Θ→V) (emitted : X → Θ → MeanAngularMark n)
-    (α f λ₀:X→ℝ) (gain:ℝ) (gp:0<gain) (ρ:ℝ≥0)
-    (sameBill:∀z∈tsupport α,f z=(ρ:ℝ)*(λ₀ z/gain)) :
+    (α f rate₀:X→ℝ) (gain:ℝ) (gp:0<gain) (ρ:ℝ≥0)
+    (sameBill:∀z∈tsupport α,f z=(ρ:ℝ)*(rate₀ z/gain)) :
     let p:=fun (z:X) (θ:Θ)=>(z,(w:ℝ) • point θ)
     let raw := ratioReceiverEnergy ambient N.stress σ (F ∘ (chart.symm : X → M))
       N.frame (fun _=>ContinuousLinearMap.id ℝ (CriticalEmbedding.E h))
@@ -261,7 +261,7 @@ theorem fourth_masked_origin
     (∀ z∈tsupport α, Integrable (fun y:X × Θ ↦ raw (((0,p z y.2),z),y.1))
       ((volume:Measure X).prod law)) →
     ∀ z, gain*(∫ y, freshCenterFlight raw w w point α f 0 y z ∂((volume:Measure X).prod law)) =
-      α z^2 * λ₀ z * (∫ θ, N.primaryIntegrand z (emitted z θ) slot
+      α z^2 * rate₀ z * (∫ θ, N.primaryIntegrand z (emitted z θ) slot
         ∂(law.withDensity (fun _=>(ρ:ℝ≥0∞)))) := by
   intro p raw mark slot registered same paid z
   by_cases hit:z∈tsupport α
@@ -280,7 +280,7 @@ theorem fourth_masked_origin
       funext y
       simp only [freshCenterFlight,zero_mul,zero_smul,sub_zero,p]
     rw [clean, integral_const_mul, eq, sameBill z hit]
-    exact fresh_origin_density law ρ gain gp (α z) (λ₀ z)
+    exact fresh_origin_density law ρ gain gp (α z) (rate₀ z)
       (fun θ => N.primaryIntegrand z (emitted z θ) slot)
   · simp [freshCenterFlight,image_eq_zero_of_notMem_tsupport hit]
 
@@ -316,6 +316,15 @@ theorem fourth_origin_smooth {U:Set X} {w:Pos₀} {J:ℕ} {A:ℝ}
 
 open Continuation CriticalEmbedding.Installation.NativeAccelerationJets
 local notation "B₀" => (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance nativeOriginDualXNorm {n : ℕ} : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance nativeOriginDualXSpace {n : ℕ} : NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] ℝ) := inferInstance
+private local instance nativeOriginChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance nativeOriginChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) := inferInstance
+
 private def columnStamp (a l : Fin n) : ℝ →L[ℝ] ChartForm X :=
   (ContinuousLinearMap.id ℝ ℝ).smulRight
     (((B₀).coord a).toContinuousLinearMap.smulRight ((B₀).coord l).toContinuousLinearMap)
