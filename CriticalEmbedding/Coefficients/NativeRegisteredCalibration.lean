@@ -316,6 +316,21 @@ theorem registered_normal_chart_at_measurement
     change bump p • forcing p = forcing p
     rw [show bump p = 1 from hp,one_smul]
 
+private local instance (priority := 2300) registeredDualNorm {d : ℕ} :
+    NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2300) registeredDualSpace {d : ℕ} :
+    NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] ℝ) := inferInstance
+
+private local instance (priority := 2300) registeredChartFormNorm {d : ℕ} :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E d)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2300) registeredChartFormSpace {d : ℕ} :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E d)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] ℝ))
+
 open scoped ComplexOrder MatrixOrder in
 /-- The old carrier, the centered position, and the incoming tensor all
 refer to the very same installation. The only phase input used to check
