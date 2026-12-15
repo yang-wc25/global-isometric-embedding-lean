@@ -61,6 +61,28 @@ private abbrev PackedGaussian (n : ℕ) :=
   (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)) ×
   CriticalEmbedding.E (criticalDim n) × CriticalEmbedding.E (criticalDim n)
 
+private theorem packed_product_finite {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
+    FiniteDimensional ℝ (U × V) := by infer_instance
+
+private theorem packed_operator_finite {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
+    FiniteDimensional ℝ (U →L[ℝ] V) := by infer_instance
+
+private theorem packed_finite : FiniteDimensional ℝ (PackedGaussian n) := by
+  letI : FiniteDimensional ℝ (StrongDual ℝ X) := packed_operator_finite (U:=X) (V:=ℝ)
+  letI : FiniteDimensional ℝ (X →L[ℝ] StrongDual ℝ X) := packed_operator_finite
+  letI : FiniteDimensional ℝ (Y × Y) := packed_product_finite
+  letI : FiniteDimensional ℝ ((X →L[ℝ] StrongDual ℝ X) × (Y × Y)) := packed_product_finite
+  letI : FiniteDimensional ℝ ((X →L[ℝ] StrongDual ℝ X) ×
+    (X →L[ℝ] StrongDual ℝ X) × Y × Y) := packed_product_finite
+  letI : FiniteDimensional ℝ (StrongDual ℝ X ×
+    (X →L[ℝ] StrongDual ℝ X) × (X →L[ℝ] StrongDual ℝ X) × Y × Y) := packed_product_finite
+  exact packed_product_finite (U:=ℝ)
+    (V:=StrongDual ℝ X × (X →L[ℝ] StrongDual ℝ X) × (X →L[ℝ] StrongDual ℝ X) × Y × Y)
+
 private def packedGaussian (p : PackedGaussian n) : PolynomialMark (Fin 1) n (criticalDim n) :=
   ⟨p.1,1,p.2.1,p.2.2.1,p.2.2.2.1,fun _ ↦ p.2.2.2.2.1,fun _ ↦ p.2.2.2.2.2⟩
 
@@ -87,6 +109,8 @@ theorem bounded_singleton_profiles
     ∀ (gate : ℝ), gate ∈ Icc (0:ℝ) 1 → ∀ y : X, ∃ feePoint : ℝ, (1+‖y‖)^p*feePoint^2 ≤ Cstar ∧
       ∀ im : Bool, ForcingJet (N+1) UnitWidth univ {y}
         (growingPrimaryProfile G χ coordinate grade power true im gate) feePoint := by
+  letI : FiniteDimensional ℝ (PackedGaussian n) := packed_finite (n:=n)
+  letI : ProperSpace (PackedGaussian n) := FiniteDimensional.proper ℝ _
   let P := packedGaussian (n:=n)
   let S := {x : PackedGaussian n | ∀ u : X, damp*‖u‖^2 ≤ (P x).damping u u}
   have closed : IsClosed S := by
