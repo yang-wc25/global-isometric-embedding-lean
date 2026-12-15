@@ -125,7 +125,170 @@ theorem registered_packet_on_site
   exact ⟨QuarticPacketFamily.ofWeights parts.weights,
     PricedQuarticWeights.packet ag c s hs B.block g F ((s:ℝ)*μ) paid velocity comparison⟩
 
+variable {Test Tag : Type*} [Fintype Test] [Fintype Tag]
+    (collar : MaterialPhaseCollar ag geo.window)
+    (loss : ℕ → SamplingLosses Test) (menu : HistoryMenu Tag Test)
+    (k : ℕ) (packet : Fin 3 → ℝ≥0) (owner : Fin 2 → ℝ≥0)
+    (gap : Fin 3 → {t : ℝ // 0 < t})
+
+/-- The quantitative data use the selected menu index, including the
+two physical primary prices. The successful alternative retains the
+individual registered fields. On failure every designation is allowed. -/
+def registeredSpatialReading : Prop :=
+  let par := samplingAt (q:=q) j dual basis ag geo book r
+  let base := baseₘ
+  let m := samplingGrade r
+  let N := quarticFeedbackOrder m (nativeGridFeedbackDepth n r)
+  PaidModes (q:=q) j dual basis ag geo r m (book.inverse r) (book.seed r)
+    (fundedCap (q:=q) j dual basis ag geo collar book r) ∧
+  (∀ tag : Tag,
+    let price := menu r (book.quoteHistory r) k tag
+    let total := spatialPrimaryTotalPrice n (price.multiplicity*price.nodes) 1 2
+      (price.mass*price.intensity)
+    total*(packetTransitionPrice (base.transition N) N *
+      spatialPrimaryNativePrice N price.frequency price.shape) ≤ (registeredMenuMove book r 0:ℝ) ∧
+    total*(gaussianProjectionFactor base.atlas base.window base.closed base.inside m *
+      price.projection) ≤ (registeredMenuError book r 0:ℝ) ∧
+    samplingBounds ag geo collar (loss r) price par p.amplitude ∧
+    ((fourthAt (q:=q) j dual basis ag geo book r).coefficient:ℝ)*
+      p.amplitude^(blockExponent r/64) ≤ min (price.target:ℝ) 1 ∧
+    (commonMaterialDeterminantPrice (book.seed r).buffered.determinant:ℝ)*
+      p.amplitude^physicalFeedbackGain r ≤ (price.target:ℝ)) ∧
+  ((∃ parts : FeedbackComponentWeights base m (registeredMenuMove book r) (registeredMenuError book r),
+    PricedQuarticWeights ag c s hs B.block g F ((s:ℝ)*μ) r par.β p
+      (registeredMenuMove book r) (registeredMenuError book r) parts.weights ∧
+    PhysicalQuarticPacketSolve ag c s hs B.block g F ((s:ℝ)*μ) r par.β p) ∨
+  (∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
+    registeredTaggedReceiver (q:=q) j dual basis book r base phase wave packet owner gap
+      (loss r) (menu r (book.quoteHistory r) k tag)))
+
+theorem registered_reading_of_receipt
+    {orders : ℕ → SamplingOrders} {minimum : ℕ → ℝ} {raw : ℕ → Pos} {metric : Pos}
+    {required : HistoryFloor}
+    (receipt : MenuReceipt (q:=q) j dual basis ag geo collar orders loss minimum raw metric
+      menu required r k book)
+    (positive : 1 ≤ minimum r)
+    (ticket : ObservedQuarticBlockPrices B (registeredBlockComparison book)
+      (registeredBlockVelocity book))
+    (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
+    (std : PhysicalIterationStandard ag c s hs B.block g F ((s:ℝ)*μ) r p)
+    (entered : p.amplitude ≤ registeredReceiverCap (q:=q) j dual basis ag geo collar
+      book r packet owner gap) :
+    registeredSpatialReading (q:=q) j dual basis ag geo book B c s hs g F smooth μ hμ unit
+      r p collar loss menu k packet owner gap := by
+  let base := baseₘ
+  have funded := ((registered_receiver_cap_spec (q:=q) j dual basis ag geo collar book r
+    packet owner gap).2 p.amplitude p.positive entered).1
+  refine ⟨receipt.2.2.1.2, ?_, ?_⟩
+  · intro tag
+    have charged := receipt.2.2.2.2.2 tag
+    obtain ⟨move, err, rest⟩ := ChargedSamplingPrice.on_site (q:=q) j dual basis ag geo
+      collar charged base rfl rfl funded
+    have moveBound : (book.primaryK r:ℝ) ≤ (registeredMenuMove book r 0:ℝ) := by
+      change (book.primaryK r:ℝ) ≤ ((max 1 (book.primaryK r) : ℝ≥0):ℝ)
+      exact_mod_cast (le_max_right (1:ℝ≥0) (book.primaryK r))
+    have errBound : (book.primaryFee r:ℝ) ≤ (registeredMenuError book r 0:ℝ) := by
+      change (book.primaryFee r:ℝ) ≤ ((max 1 (book.primaryFee r) : ℝ≥0):ℝ)
+      exact_mod_cast (le_max_right (1:ℝ≥0) (book.primaryFee r))
+    exact ⟨move.trans moveBound,err.trans errBound,rest⟩
+  · by_cases success : Nonempty (FeedbackComponentWeights base (samplingGrade r)
+        (registeredMenuMove book r) (registeredMenuError book r))
+    · obtain ⟨parts⟩ := success
+      exact Or.inl ⟨parts, registered_priced_on_site (q:=q) j dual basis ag geo book B c s hs
+        g F smooth μ hμ unit r p ticket parts, registered_packet_on_site (q:=q) j dual basis
+        ag geo book B c s hs g F smooth μ hμ unit r p ticket parts⟩
+    · right
+      intro phase wave
+      exact registered_tagged_receiver_of_failure (q:=q) j dual basis book r base phase wave
+        packet owner gap collar (blocks:=B.block) (g:=g) (Fstar:=F) (σ:=(s:ℝ)*μ) (state:=p)
+        std rfl (ticket.prices r).2.1 carry positive receipt rfl entered success
+
+/-- An actual negative four-weight test excludes the paid branch.
+The test uses the prices of this same book at this same state. -/
+theorem registered_reading_at_negative_test
+    (read : registeredSpatialReading (q:=q) j dual basis ag geo book B c s hs g F smooth μ hμ unit
+      r p collar loss menu k packet owner gap)
+    (failed : ¬∃ W, PricedQuarticWeights ag c s hs B.block g F ((s:ℝ)*μ) r
+      (samplingAt (q:=q) j dual basis ag geo book r).β p
+      (registeredMenuMove book r) (registeredMenuError book r) W) :
+    ∀ (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (tag : Tag),
+      registeredTaggedReceiver (q:=q) j dual basis book r baseₘ phase wave packet owner gap
+        (loss r) (menu r (book.quoteHistory r) k tag) := by
+  rcases read.2.2 with ⟨parts,paid,_⟩ | received
+  · exact (failed ⟨parts.weights,paid⟩).elim
+  · exact received
+
 end Installed
+
+universe u
+
+/-- Elect the order from the loss table, then accept a menu and its
+history-dependent floor. Fix its index and buy the blocks before the
+request. The user can tighten any stage of the request and choose the
+installation afterwards. A reached state must meet the accepted limit. -/
+theorem exists_registered_spatial_book {Test : Type*} [Fintype Test]
+    (collar : MaterialPhaseCollar ag geo.window)
+    (carry : ∀ a, tsupport (ag.part a) ⊆ geo.window a)
+    (loss : ℕ → SamplingLosses Test)
+    (floor : ℕ → ℝ) (raw : ℕ → Pos) (metric : Pos) :
+    let minimum := fun i ↦ max 1 (floor i)
+    ∃ orders : ℕ → SamplingOrders,
+    ∀ {Tag : Type u} [Fintype Tag] (menu : HistoryMenu Tag Test) (required : HistoryFloor),
+    let allowed := QuotedModeEntry (q:=q) j dual basis ag geo collar orders loss minimum raw metric
+    let paid := HistoryModeEntry (q:=q) j dual basis ag geo collar orders loss minimum raw metric
+      (HistoryMenu.tariff menu) required
+    let receipt := MenuReceipt (q:=q) j dual basis ag geo collar orders loss minimum raw metric
+      menu required
+    ∃ plan : SpatialGridPriceBook, plan.InitialMeanPaid ∧ (∀ i, allowed i plan) ∧
+      (∀ i, paid i plan) ∧ ∃ index : ℕ → ℕ, (∀ i, receipt i (index i) plan) ∧
+      (∀ i (other : SpatialGridPriceBook), (∀ t ≤ i, other.AgreesAt plan t) →
+        receipt i (index i) other) ∧
+      (∀ r, samplingAt (q:=q) j dual basis ag geo plan r =
+        earlySampling (q:=q) j dual basis ag geo r (loss r)) ∧
+      ∃ B : PhysicalTransferBlocks ag,
+        ObservedQuarticBlockPrices B (registeredBlockComparison plan) (registeredBlockVelocity plan) ∧
+        (∀ r, CorrectionSourceObservation ag (B.block r)
+          (quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+      ∀ (packet : ℕ → Fin 3 → ℝ≥0) (owner : ℕ → Fin 2 → ℝ≥0)
+        (gap : ℕ → Fin 3 → Pos) (request : ℕ → Pos),
+        let limit := fun r ↦ registeredReceiverCap (q:=q) j dual basis ag geo collar
+          plan r (packet r) (owner r) (gap r)
+        let submit := fun r ↦ min (request r : ℝ) (limit r)
+        (∀ r, 0 < submit r ∧ submit r ≤ request r ∧ submit r ≤ limit r) ∧
+        ∀ (accepted : ℕ → ℝ), (∀ t, accepted t ≤ submit t) →
+        ∀ (c : L → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+          (g : Reference.Draft.Metric n M) (F : M → Y)
+          (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F) (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1)
+          (r : ℕ) (p : State),
+          PhysicalIterationStandard ag c s hs B.block g F ((s:ℝ)*μ) r p →
+          p.amplitude ≤ accepted r →
+          registeredSpatialReading (q:=q) j dual basis ag geo plan B c s hs g F smooth μ hμ unit
+            r p collar loss menu (index r) (packet r) (owner r) (gap r) := by
+  intro minimum
+  obtain ⟨orders, buyAt⟩ := exists_menu_history_plan (q:=q) j dual basis ag geo collar
+    loss minimum raw metric
+  refine ⟨orders, ?_⟩
+  intro Tag finite menu required allowed paid receipt
+  obtain ⟨plan,initial,possible,marked,index,receipts,stable⟩ := buyAt menu required
+  have early (r : ℕ) : samplingAt (q:=q) j dual basis ag geo plan r =
+      earlySampling (q:=q) j dual basis ag geo r (loss r) := by
+    obtain ⟨_,_,mode,_,_,_⟩ := receipts r
+    obtain ⟨k,_,_,_,_,seed,inv,_⟩ := mode.1
+    unfold samplingAt
+    rw [seed,inv]
+    exact earlySampling_eq (q:=q) j dual basis ag geo r (loss r) _
+  obtain ⟨B,ticket,source⟩ := registered_physical_blocks ag plan
+  refine ⟨plan,initial,possible,marked,index,receipts,stable,early,B,ticket,source,?_⟩
+  intro packet owner gap request limit submit
+  have within (r : ℕ) : 0 < submit r ∧ submit r ≤ request r ∧ submit r ≤ limit r :=
+    ⟨lt_min (request r).property (registered_receiver_cap_spec (q:=q) j dual basis ag geo
+       collar plan r (packet r) (owner r) (gap r)).1,min_le_left _ _,min_le_right _ _⟩
+  refine ⟨within,?_⟩
+  intro accepted lower c s hs g F smooth μ hμ unit r p std fits
+  have small : p.amplitude ≤ limit r := (fits.trans (lower r)).trans (within r).2.2
+  exact registered_reading_of_receipt (q:=q) j dual basis ag geo plan B c s hs
+    g F smooth μ hμ unit r p collar loss menu (index r) (packet r) (owner r) (gap r)
+    (receipts r) (le_max_left 1 (floor r)) ticket carry std small
 
 #print axioms registeredBlockComparison
 #print axioms registeredBlockVelocity
@@ -133,5 +296,9 @@ end Installed
 #print axioms registeredBookSite
 #print axioms registered_priced_on_site
 #print axioms registered_packet_on_site
+#print axioms registeredSpatialReading
+#print axioms registered_reading_of_receipt
+#print axioms registered_reading_at_negative_test
+#print axioms exists_registered_spatial_book
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
