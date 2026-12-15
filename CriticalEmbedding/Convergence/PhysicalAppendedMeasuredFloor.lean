@@ -11,6 +11,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Module MeasureTheory MeasureTheory.Measure
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence GlobalEmbedding.Offline
+open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch07.Sublevel
 open scoped MeasureTheory
