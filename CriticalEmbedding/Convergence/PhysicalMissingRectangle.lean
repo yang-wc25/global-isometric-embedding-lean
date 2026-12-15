@@ -189,7 +189,7 @@ theorem cutoff_schwartz_pair (N p : ℕ) {χ : X → ℝ} {μ : ℝ}
     dsimp only [m]
     field_simp
   change u*m^2 ≤ ((2:ℝ)^(N+1)*μ*H)^2
-  rw [←e,mul_pow]
+  rw [←e,mul_pow u m 2]
   have upper : u ≤ u^2 := by rw [pow_two]; exact le_mul_of_one_le_left pos.le h
   exact mul_le_mul_of_nonneg_right upper (sq_nonneg (m:ℝ))
 #print axioms cutoff_schwartz_pair
@@ -281,6 +281,18 @@ private theorem contracted_variation {S W : Type*} [NormedAddCommGroup S] [Norme
     exact (U.opNorm_comp_le embed).trans (by rw [one_mul]; exact mul_le_of_le_one_right (norm_nonneg _) bound)
   exact (ForcingJet.linear op sub L₁ delta).increase (mul_le_of_le_one_left delta.budget.2.1 short)
 
+private theorem contracted_half {S W : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {N : ℕ} {d : Pos} {Ω Z : Set X}
+    {T : X → StrongDual ℝ S} {P : X → W →L[ℝ] S} {A B : ℝ}
+    (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    (jT : ForcingJet N d Ω Z T A) (jP : ForcingJet N d Ω Z P B) :
+    ForcingJet N d Ω Z (fun z ↦ (1/2:ℝ) • (T z).comp (P z))
+        (|(1/2:ℝ)| * ((2:ℝ)^N*A*B)) := by
+  exact ForcingJet.scale op sub (1/2:ℝ)
+    (ForcingJet.bilinear (V := S →L[ℝ] ℝ) (P := W →L[ℝ] S) (Q := W →L[ℝ] ℝ)
+      op sub (ContinuousLinearMap.compL ℝ W S ℝ)
+      (ContinuousLinearMap.norm_compL_le ℝ W S ℝ) jT jP)
+
 /-- Weighted price on the entire frozen kernel (without a missing-row
 assumption), suitable for each real output of quartic_full_kernel_source.
 The ambient projection is never charged at order zero. -/
@@ -330,9 +342,7 @@ theorem kernel_rectangle {S : Type*}
         rw [plane]; abel
       · have low := mul_le_of_le_one_right (show 0 ≤ A*(1+‖y‖) by positivity) small
         nlinarith only [low,norm_nonneg y]
-    have raw := ForcingJet.bilinear op sub (ContinuousLinearMap.compL ℝ R S ℝ)
-      (ContinuousLinearMap.norm_compL_le ℝ R S ℝ) fr sections
-    have both := ForcingJet.scale op sub (1/2:ℝ) raw
+    have both := contracted_half (W:=↥R) (S:=S) op sub fr sections
     have aff := affine_material_source_jet op (f:=H) l (both.smooth.of_le (by simp)) c (d:ℝ) y (inside inK)
     rw [eq,aff,norm_smul,Real.norm_eq_abs,abs_of_pos (pow_pos hd _)]
     have point := both.budget.2.2 l hl x (mem_singleton x)
