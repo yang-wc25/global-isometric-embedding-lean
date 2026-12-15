@@ -135,6 +135,7 @@ local notation:max "parₛ" K:arg =>
 
 /-! ### Exact `ℝ≥0` loss decomposition of `prepaidGridBook` and `feedbackLossTotal` -/
 
+omit [CompactSpace M] in
 private lemma book_losses_exact (K : NativeGridSeedCosts) :
     let bk := bookₛ K
     let p := K.primary.loss
@@ -168,7 +169,7 @@ private lemma book_losses_exact (K : NativeGridSeedCosts) :
     change max (K.mean 0).loss ((0 + ((2 : ℕ) : ℝ≥0) * C) + (0 + ((bk.1 0).loss + _))) = _
     dsimp only
     rw [h10, hw0]
-    simp [show ((2 : ℕ) : ℝ≥0) = 2 by norm_num]
+    simp
   have h11 : (bk.1 1).loss = p + (bk.2 1).loss := by
     change (0 + 0) + max (max (0 + p + (bk.2 1).loss) (0 + (bk.2 1).loss + p))
       (max (0 + p + (bk.2 1).loss) (0 + (bk.2 1).loss + p)) = p + (bk.2 1).loss
@@ -177,7 +178,7 @@ private lemma book_losses_exact (K : NativeGridSeedCosts) :
     change max (K.mean 1).loss ((0 + ((3 : ℕ) : ℝ≥0) * C) + (0 + ((bk.1 1).loss + _))) = _
     dsimp only
     rw [hw1]
-    simp [show ((3 : ℕ) : ℝ≥0) = 3 by norm_num]
+    simp
   have h12 : (bk.1 2).loss = max (p + (bk.2 2).loss) ((bk.2 1).loss + (bk.2 1).loss) := by
     change (0 + 0) + max
       (max (max (0 + p + (bk.2 2).loss) (0 + (bk.2 2).loss + p)) (0 + (bk.2 1).loss + (bk.2 1).loss))
@@ -191,6 +192,7 @@ def bookTotalLossNN (K : NativeGridSeedCosts) : ℝ≥0 :=
   let C := K.primaryCount.loss
   (2 * C + (bk.1 0).loss) + (3 * C + (bk.1 1).loss) + (4 * C + (bk.1 2).loss)
 
+omit [CompactSpace M] in
 private lemma feedbackLossTotal_eq_coe_bookTotalLossNN (K : NativeGridSeedCosts) :
     feedbackLossTotal Finset.univ
       (nativeGridParameterLoss (κ := Reg) («ι» := «ι») (q := q) (M := M)
@@ -289,6 +291,7 @@ def twoTierSampling (cost₁ : NativeGridSeedCosts) (extra₀ extra₁ C_P : ℝ
 
 /-! ### Exact arithmetic & single-sampling equalization theorems -/
 
+omit [CompactSpace M] in
 private lemma historyFineReturnBook_loss_invariants (K : NativeGridSeedCosts) (t : Fin 2) (extra : ℝ≥0) :
     (∀ i, ((bookₛ (historyFineReturnBook K t extra)).1 i).loss = ((bookₛ K).1 i).loss ∧
       ((bookₛ (historyFineReturnBook K t extra)).2 i).loss = ((bookₛ K).2 i).loss) := by
@@ -339,7 +342,7 @@ private lemma twoTier_loss_order_facts (cost₁ : NativeGridSeedCosts) (extra₀
     rw [hb2.2.2.1]
     have hmean0 : (K₂.mean 0).loss = max ((bookₛ (historyFineReturnBook cost₁ 0 extra₀)).2 1).loss L_P := by
       dsimp only [K₂, twoTierCost₂, L_P]
-      rw [if_pos rfl]
+      simp only [ite_true]
     rw [hmean0]
     exact (le_max_right _ _).trans (le_max_left _ _)
   have hL1_le_L1' : (bk₁.2 1).loss ≤ (bk₂.2 1).loss := hL1_le_LP.trans hLP_le_L1'
@@ -498,7 +501,7 @@ theorem twoTier_padded_preserves_early_stages (cost₁ : NativeGridSeedCosts) (e
   have hm0 : K₁p.mean 0 = cost₁.mean 0 := by simp [K₁p, twoTierCost₁Padded]
   have hmidm0 : mid₁p.mean 0 = middle₁.mean 0 := by
     dsimp only [mid₁p, twoTierMiddle₁Padded, middle₁, historyFineReturnBook]
-    rw [if_pos rfl, if_pos rfl, hm0]
+    simp only [ite_true, hm0]
   have hfacts := twoTier_loss_order_facts (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have h20 : (bookₛ K₁p).2 0 = (bookₛ cost₁).2 0 := rfl
   have h10 : (bookₛ K₁p).1 0 = (bookₛ cost₁).1 0 := rfl
@@ -734,11 +737,201 @@ local notation:max "bookₛ" K:arg =>
 local notation:max "parₛ" K:arg =>
   (pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas winₛ r m₀ rawRates K)
 
+/-- Opaque-book helper preventing `isDefEq` unfolding of `twoTierMiddle₁Padded` / `twoTierSampling`. -/
+set_option linter.constructorNameAsVariable false in
+private theorem zeroMean_stage1_velocity_of_book_match
+    {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
+    (K_actual K_unpad : NativeGridSeedCosts)
+    (samp : PhysicalFeedbackParameters n r)
+    (hparEq : parₛ K_actual = samp)
+    (hsrcEq : (bookₛ K_actual).1 1 = (bookₛ K_unpad).1 1)
+    (hdetP : (pricesₛ K_actual).det 1 = (pricesₛ K_unpad).det 1)
+    (hzero : (K_unpad.mean 0).loss = 0)
+    (hinit : K_unpad.primary.loss = K_unpad.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0))
+    (hreserve : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (K_unpad.mean 1).loss)
+    (fixed₁ growth₁ : ℝ≥0)
+    (hgrowth₁ : growth₁ ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
+    {U V Z : MixedPhysicalWeight Reg n M}
+    (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K_actual U V Z 1 Cut)
+    (hcount : A.mean.count = 0)
+    (hfine : HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates K_actual A)
+    (cover : MixedPrimaryCover (live) U)
+    (hrooms : roomPaletteBound site phase wave A.spectrum cover)
+    (hoverlap : ∀ x, (A.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n)
+    (hmany : cover.countRate ≤ K_unpad.primaryCount.coefficient)
+    (hloss : (cover.loss : ℝ) ≤ (K_unpad.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (hunique : Injective (fun c => (A.spectrum.origin c, idx c)))
+    (hbody : ∀ c, A.spectrum.body c = site.chart (A.spectrum.origin c) '' tsupport (A.spectrum.partition c))
+    (hwidth : site.exponent = blockExponent r + 2 * samp.β)
+    (hharm : HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
+      K_actual A origin mesh idx fixed₁ growth₁)
+    (b : «ι») (z : X) (hz : z ∈ site.obs b) :
+    let singleCount := historyFineCellRate «ι» n (pricesₛ K_unpad).primaryCount
+    let src₁ := ((bookₛ K_unpad).1 1).positiveRate
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ growth₁
+    let extra₁ := (pricesₛ K_unpad).chart 1 * (singleCount.times rate₁).coefficient
+    let last₁ := historyFineReturnBook K_unpad 1 extra₁
+    let meshFine : Pos := ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    (live).observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ 2)
+      meshFine ((bookₛ last₁).2 2) (samp.β + samp.η) 2 z := by
+  intro singleCount src₁ rate₁ extra₁ last₁ meshFine
+  let τ := samp.β + samp.η
+  have hτnn : 0 ≤ τ := add_nonneg samp.beta_pos.le samp.eta_pos.le
+  let N := quarticFeedbackSourceOrder m₀ depthₛ 2
+  let grade₁ := quarticFeedbackBase m₀ depthₛ 1
+  have hbelow : N ≤ grade₁ + 2 := quarticFeedback_earlier_order m₀ depthₛ 1 2 (by decide)
+  have hmixed := history_fine_return_slots (q := q) j β basis site phase wave r m₀ rawRates K_actual
+    A hfine 2 (by decide)
+  let p := (site.chart b).symm z
+  let cells := Finset.univ.filter (fun c : Cut =>
+    (tsupport (A.spectrum.partition c)).Nonempty ∧
+    site.chart (A.spectrum.origin c) p ∈ closedBall
+      (nativeGridCenter (origin (A.spectrum.origin c)) mesh (idx c)) (materialGridRadius n mesh))
+  have hbill := history_fine_return_cells site phase wave A.spectrum cover hrooms τ
+    (pricesₛ K_unpad).primaryCount hmany hloss origin mesh idx hunique p
+  let offer₁ := prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
+    (ratesₛ 1) grade₁ depthₛ ((pricesₛ K_unpad).det 1)
+  let pairs := src₁.times offer₁.2
+  have hper : ∀ a : Fin A.spectrum.count,
+      ∃ (o : «ι») (domain sample body : Set X) (f : ℝ),
+        let e := site.chart o
+        let T := WeightCarrierTable.integer A.output.weight A.output.label ((live).phase o) ((live).wavelength o)
+        ((IsOpen domain ∧ body ⊆ sample ∧ sample ⊆ domain ∧
+          domain ⊆ e.target ∧ e.symm '' body ⊆ site.window o) ∧
+          tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' body) ∧
+        (ForcingJet N meshFine domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
+         ForcingJet N meshFine domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f) ∧
+        ((mixedGridLabel A.spectrum.labels a).support.card ≤ 1 → p ∈ e.symm '' body →
+          mixedGridCell A.spectrum.labels a ∈ cells ∧ rate₁.Pays site.amplitude site.δ τ 2 f) ∧
+        (2 ≤ (mixedGridLabel A.spectrum.labels a).support.card → p ∈ e.symm '' body →
+          p ∈ tsupport (A.spectrum.partition (mixedGridCell A.spectrum.labels a)) ∧
+          pairs.Pays site.amplitude site.δ τ 2 f) := by
+    intro a
+    by_cases hs : (mixedGridLabel A.spectrum.labels a).support.card ≤ 1
+    · have hactive : (tsupport (A.spectrum.partition (mixedGridCell A.spectrum.labels a))).Nonempty := by
+        have hsel : mixedGridLabel A.spectrum.labels a ∈
+            A.spectrum.labels (mixedGridCell A.spectrum.labels a) :=
+          (mixedGridIndex A.spectrum.labels a).2.property
+        unfold RegisteredGridSpectrum.labels at hsel
+        obtain ⟨_, _, _, w, hw, _⟩ := selectedReturnWordSet_spec hsel
+        rw [hbody] at hw
+        obtain ⟨x, hx, _⟩ := hw
+        exact ⟨x, hx⟩
+      obtain ⟨owner, D₀, B₀, u, f, op, inside, target, window, ball, carried, span, re, im, amount⟩ :=
+        hharm a hs
+      let e := site.chart owner
+      let held := tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField
+      let body := B₀ ∩ e.symm ⁻¹' held
+      have hsupp : held ⊆ e.symm '' body := by
+        intro y hy
+        obtain ⟨x, hx, rfl⟩ := carried hy
+        exact ⟨x, ⟨hx, hy⟩, rfl⟩
+      have hdelta : site.δ = site.amplitude ^ (blockExponent r + 2 * samp.β) := by
+        unfold MixedPhysicalSite.δ; rw [hwidth]
+      have hclock : site.amplitude ^ (blockExponent r + 2 * samp.β) ≤ 2 * (u : ℝ) ^ 2 := by
+        rw [← hdelta]; exact span
+      have hprice : (u : ℝ) ^ 3 * f ≤ src₁.value site.amplitude
+          (site.amplitude ^ (blockExponent r + 2 * samp.β)) τ 1 *
+          site.amplitude ^ (-(growth₁ : ℝ) * τ) * (fixed₁ : ℝ) := by
+        rw [← hdelta]
+        have h1 : (u : ℝ) ^ 3 * f ≤ ((bookₛ K_actual).1 1).positiveRate.value site.amplitude site.δ
+            ((parₛ K_actual).β + (parₛ K_actual).η) 1 *
+            site.amplitude ^ (-(growth₁ : ℝ) * ((parₛ K_actual).β + (parₛ K_actual).η)) * (fixed₁ : ℝ) := amount
+        rw [hsrcEq, hparEq] at h1
+        exact h1
+      obtain ⟨pay, first, second, spent⟩ := history_fine_return_home site.positive
+        (Real.rpow_pos_of_pos site.positive _) hclock src₁ fixed₁ growth₁ hbelow re im hprice
+      refine ⟨owner, D₀, B₀, body, pay,
+        ⟨⟨op, inter_subset_left, inside, target, (Set.image_mono inter_subset_left).trans window⟩, hsupp⟩,
+        ⟨first, second⟩, ?_, fun h => False.elim (Nat.not_succ_le_self 1 (h.trans hs))⟩
+      intro _ htouched
+      obtain ⟨x, hx, heq⟩ := htouched
+      have hpHeld : p ∈ held := by rw [← heq]; exact hx.2
+      refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hactive, ball p hpHeld⟩, ?_⟩
+      rw [hdelta]; exact spent
+    · obtain ⟨o, D₀, S₀, B₀, f, geo, supp, mask, paid, rows⟩ := hmixed a (Nat.lt_of_not_ge hs)
+      refine ⟨o, D₀, S₀, B₀, f, ⟨geo, supp⟩, ?_, fun h => False.elim (hs h), fun _ htouched => ⟨mask htouched, ?_⟩⟩
+      · have hrow : ForcingJet N ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * (parₛ K_actual).β)),
+              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ D₀ S₀ _ f ∧
+            ForcingJet N ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * (parₛ K_actual).β)),
+              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ D₀ S₀ _ f := rows
+        rw [hparEq] at hrow
+        exact hrow
+      · have hp : (((bookₛ K_actual).1 1).positiveRate.times
+              (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
+                (ratesₛ 1) grade₁ depthₛ ((pricesₛ K_actual).det 1)).2).Pays
+            site.amplitude site.δ ((parₛ K_actual).β + (parₛ K_actual).η) 2 f := paid
+        rw [hsrcEq, hdetP, hparEq] at hp
+        exact hp
+  choose owner domain samples body fee hrows using hper
+  let active := activeIntegerPacketModes site.chart owner body b z
+  have hocc (a) (ha : a ∈ active) : p ∈ (site.chart (owner a)).symm '' body a :=
+    (Finset.mem_filter.mp ha).2
+  let combined := (singleCount.times rate₁).plus
+    (mixedActiveSeedRate 3 (pricesₛ K_unpad).primaryCount (ForcingSeedRate.fixed cutsₛ) pairs)
+  have hspent : combined.Pays site.amplitude site.δ τ 2 (∑ a ∈ active, fee a) :=
+    history_fine_return_active site phase wave A.spectrum cover hrooms hoverlap
+      τ hτnn (pricesₛ K_unpad).primaryCount singleCount rate₁ pairs hmany hloss p active fee cells
+      hbill (fun a ha h => (hrows a).2.2.1 h (hocc a ha))
+        (fun a ha h => (hrows a).2.2.2 h (hocc a ha))
+  have hsmaller : (meshFine : ℝ) ≤ Real.sqrt (site.amplitude ^ blockExponent r) :=
+    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (le_add_of_nonneg_right (mul_nonneg (by norm_num) samp.beta_pos.le)))
+  have hunit : (meshFine : ℝ) ≤ 1 :=
+    hsmaller.trans ((Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small
+      (blockExponent_pos r).le)).trans_eq Real.sqrt_one)
+  have htrans := (K_unpad.physicalAtlasPrices_spec live r m₀).2.2 1 2
+  obtain ⟨O, f, op, hit, target, observed, total⟩ :=
+    MixedPhysicalWeight.returned_velocity_mode_window A.output site phase wave N meshFine hunit
+      owner domain samples body (fun a => (hrows a).1.1) (fun a => (hrows a).1.2)
+      fee (fun a => (hrows a).2.1) ((pricesₛ K_unpad).chart 1) htrans combined τ 2 b z hz hspent
+  have hmeanZeroField : (finiteNormalMean Finset.univ A.mean.summands).field = 0 := by
+    funext x
+    change (∑ u : Fin A.mean.count, (A.mean.summands u).field x) = 0
+    refine Finset.sum_eq_zero fun u _ => False.elim ?_
+    exact (Nat.not_lt_zero u.val) (hcount ▸ u.isLt)
+  have hmeanZeroDeriv : ∀ l ≤ N,
+      (meshFine : ℝ) ^ l * ‖iteratedFDeriv ℝ (l + 1)
+        ((finiteNormalMean Finset.univ A.mean.summands).field ∘ ((site.chart b).symm : X → M)) z‖ ≤ 0 := by
+    intro l _
+    rw [hmeanZeroField]
+    have h0 : ((0 : M → CriticalEmbedding.E (criticalDim n)) ∘ ((site.chart b).symm : X → M)) =
+        fun _ : X => (0 : CriticalEmbedding.E (criticalDim n)) := rfl
+    rw [h0, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l), norm_zero, mul_zero]
+  have hpaidMean : (K_unpad.mean 1).Pays site.amplitude site.δ τ 2 0 :=
+    ⟨le_rfl, (K_unpad.mean 1).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _) τ 2⟩
+  obtain ⟨fees, htab, hprice⟩ := MixedPhysicalWeight.returned_velocity_window_of_modes
+    A.output site phase wave N meshFine (K_unpad.mean 1)
+    ((ForcingSeedRate.fixed ((pricesₛ K_unpad).chart 1)).times combined)
+    hτnn 2 b z 0 hpaidMean hmeanZeroDeriv O f op hit target observed total
+  have hbookUp := history_fine_return_book (q := q) j β basis site.atlas winₛ r m₀ rawRates K_unpad 1 singleCount rate₁
+  have hlossUp : (singleCount.times rate₁).loss ≤
+      max (K_unpad.mean 1).loss
+        (mixedActiveSeedRate 3 (pricesₛ K_unpad).primaryCount (ForcingSeedRate.fixed cutsₛ) pairs).loss := by
+    have hraw := history_fine_return_loss (q := q) j β basis site.atlas winₛ r m₀ rawRates K_unpad
+      hzero hinit hreserve 1 (s := 2 * depthₛ + 2) le_rfl
+    have hcnt : singleCount.loss = (pricesₛ K_unpad).primaryCount.loss := by
+      change 0 + (pricesₛ K_unpad).primaryCount.loss = _; exact zero_add _
+    have hrt : rate₁.loss = src₁.loss + growth₁ := rfl
+    have hprod : (singleCount.times rate₁).loss = (pricesₛ K_unpad).primaryCount.loss + (src₁.loss + growth₁) := by
+      change singleCount.loss + rate₁.loss = _; rw [hcnt, hrt]
+    rw [hprod]
+    exact (add_le_add le_rfl (add_le_add le_rfl hgrowth₁)).trans hraw
+  have hbookEq : (bookₛ last₁).2 2 =
+      (K_unpad.mean 1).plus ((ForcingSeedRate.fixed ((pricesₛ K_unpad).chart 1)).times combined) :=
+    hbookUp.2.2.2 hlossUp
+  refine ⟨O, fees, op, hit, target, htab, ?_⟩
+  rw [hbookEq]
+  exact hprice
+
 /-- **Unpadded stage-1 velocity recovery at the unified `twoTierSampling`**:
 When `A_Z` is solved on `middle₁Padded` (at the unified `sampling = twoTierSampling`) and has
 zero mean (`A_Z.mean.count = 0`, automatic from `selectedQuadratic_cubicMeanData`), its output
 `A_Z.output` satisfies `observedVelocityWindow` at the **unpadded** `((bookₛ last₁).2 2)` rate
 and unified `sampling` — so `mixedFourthZeroTensor` never sees `M₁_pad`! -/
+set_option linter.constructorNameAsVariable false in
 theorem twoTier_zeroMean_stage1_unpadded_velocity
     {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
     (cost₁ : NativeGridSeedCosts)
@@ -784,147 +977,14 @@ theorem twoTier_zeroMean_stage1_unpadded_velocity
       r m₀ rawRates cost₁ extra₀ extra₁ C_P).2.1
   have hearly := twoTier_padded_preserves_early_stages (q := q) j β basis site.atlas winₛ
     r m₀ rawRates cost₁ extra₀ extra₁ C_P
-  have hsrcEq : (bookₛ mid₁p).1 1 = (bookₛ middle₁).1 1 := hearly.2.2.2.2.2.2.1
-  let τ := samp.β + samp.η
-  have hτnn : 0 ≤ τ := add_nonneg samp.beta_pos.le samp.eta_pos.le
-  let N := quarticFeedbackSourceOrder m₀ depthₛ 2
-  let grade₁ := quarticFeedbackBase m₀ depthₛ 1
-  have hbelow : N ≤ grade₁ + 2 := quarticFeedback_earlier_order m₀ depthₛ 1 2 (by decide)
-  have hmixed := history_fine_return_slots (q := q) j β basis site phase wave r m₀ rawRates mid₁p
-    A hfine 2 (by decide)
-  let p := (site.chart b).symm z
-  let cells := Finset.univ.filter (fun c : Cut =>
-    (tsupport (A.spectrum.partition c)).Nonempty ∧
-    site.chart (A.spectrum.origin c) p ∈ closedBall
-      (nativeGridCenter (origin (A.spectrum.origin c)) mesh (idx c)) (materialGridRadius n mesh))
-  have hbill := history_fine_return_cells site phase wave A.spectrum cover hrooms τ
-    (pricesₛ mid₁p).primaryCount hmany hloss origin mesh idx hunique p
-  let offer₁ := prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
-    (ratesₛ 1) grade₁ depthₛ ((pricesₛ middle₁).det 1)
-  let pairs := src₁.times offer₁.2
-  have hper : ∀ a : Fin A.spectrum.count,
-      ∃ (o : «ι») (domain sample body : Set X) (f : ℝ),
-        let e := site.chart o
-        let T := WeightCarrierTable.integer A.output.weight A.output.label ((live).phase o) ((live).wavelength o)
-        ((IsOpen domain ∧ body ⊆ sample ∧ sample ⊆ domain ∧
-          domain ⊆ e.target ∧ e.symm '' body ⊆ site.window o) ∧
-          tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' body) ∧
-        (ForcingJet N meshFine domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
-         ForcingJet N meshFine domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f) ∧
-        ((mixedGridLabel A.spectrum.labels a).support.card ≤ 1 → p ∈ e.symm '' body →
-          mixedGridCell A.spectrum.labels a ∈ cells ∧ rate₁.Pays site.amplitude site.δ τ 2 f) ∧
-        (2 ≤ (mixedGridLabel A.spectrum.labels a).support.card → p ∈ e.symm '' body →
-          p ∈ tsupport (A.spectrum.partition (mixedGridCell A.spectrum.labels a)) ∧
-          pairs.Pays site.amplitude site.δ τ 2 f) := by
-    intro a
-    by_cases hs : (mixedGridLabel A.spectrum.labels a).support.card ≤ 1
-    · have hactive : (tsupport (A.spectrum.partition (mixedGridCell A.spectrum.labels a))).Nonempty := by
-        have hsel : mixedGridLabel A.spectrum.labels a ∈
-            A.spectrum.labels (mixedGridCell A.spectrum.labels a) :=
-          (mixedGridIndex A.spectrum.labels a).2.property
-        unfold RegisteredGridSpectrum.labels at hsel
-        obtain ⟨_, _, _, w, hw, _⟩ := selectedReturnWordSet_spec hsel
-        rw [hbody] at hw
-        obtain ⟨x, hx, _⟩ := hw
-        exact ⟨x, hx⟩
-      obtain ⟨owner, D₀, B₀, u, f, op, inside, target, window, ball, carried, span, re, im, amount⟩ :=
-        hharm a hs
-      let e := site.chart owner
-      let held := tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField
-      let body := B₀ ∩ e.symm ⁻¹' held
-      have hsupp : held ⊆ e.symm '' body := by
-        intro y hy
-        obtain ⟨x, hx, rfl⟩ := carried hy
-        exact ⟨x, ⟨hx, hy⟩, rfl⟩
-      have hdelta : site.δ = site.amplitude ^ (blockExponent r + 2 * samp.β) := by
-        unfold MixedPhysicalSite.δ; rw [hwidth]
-      have hclock : site.amplitude ^ (blockExponent r + 2 * samp.β) ≤ 2 * (u : ℝ) ^ 2 := by
-        rw [← hdelta]; exact span
-      have hprice : (u : ℝ) ^ 3 * f ≤ src₁.value site.amplitude
-          (site.amplitude ^ (blockExponent r + 2 * samp.β)) τ 1 *
-          site.amplitude ^ (-(growth₁ : ℝ) * τ) * (fixed₁ : ℝ) := by
-        rw [← hdelta]
-        simpa only [src₁, hsrcEq, hparEq, τ] using amount
-      obtain ⟨pay, first, second, spent⟩ := history_fine_return_home site.positive
-        (Real.rpow_pos_of_pos site.positive _) hclock src₁ fixed₁ growth₁ hbelow re im hprice
-      refine ⟨owner, D₀, B₀, body, pay,
-        ⟨⟨op, inter_subset_left, inside, target, (Set.image_mono inter_subset_left).trans window⟩, hsupp⟩,
-        ⟨first, second⟩, ?_, fun h => False.elim (Nat.not_succ_le_self 1 (h.trans hs))⟩
-      intro _ htouched
-      obtain ⟨x, hx, heq⟩ := htouched
-      have hpHeld : p ∈ held := by rw [← heq]; exact hx.2
-      refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hactive, ball p hpHeld⟩, ?_⟩
-      rw [hdelta]; exact spent
-    · obtain ⟨o, D₀, S₀, B₀, f, geo, supp, mask, paid, rows⟩ := hmixed a (Nat.lt_of_not_ge hs)
-      refine ⟨o, D₀, S₀, B₀, f, ⟨geo, supp⟩, ?_, fun h => False.elim (hs h), fun _ htouched => ⟨mask htouched, ?_⟩⟩
-      · simpa only [meshFine, hparEq] using rows
-      · simpa only [pairs, src₁, hsrcEq, hparEq, τ] using paid
-  choose owner domain samples body fee hrows using hper
-  let active := activeIntegerPacketModes site.chart owner body b z
-  have hocc (a) (ha : a ∈ active) : p ∈ (site.chart (owner a)).symm '' body a :=
-    (Finset.mem_filter.mp ha).2
-  let combined := (singleCount.times rate₁).plus
-    (mixedActiveSeedRate 3 (pricesₛ middle₁).primaryCount (ForcingSeedRate.fixed cutsₛ) pairs)
-  have hspent : combined.Pays site.amplitude site.δ τ 2 (∑ a ∈ active, fee a) :=
-    history_fine_return_active site phase wave A.spectrum cover hrooms hoverlap
-      τ hτnn (pricesₛ middle₁).primaryCount singleCount rate₁ pairs hmany hloss p active fee cells
-      hbill (fun a ha h => (hrows a).2.2.1 h (hocc a ha))
-        (fun a ha h => (hrows a).2.2.2 h (hocc a ha))
-  have hsmaller : (meshFine : ℝ) ≤ Real.sqrt (site.amplitude ^ blockExponent r) :=
-    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-      (le_add_of_nonneg_right (mul_nonneg (by norm_num) samp.beta_pos.le)))
-  have hunit : (meshFine : ℝ) ≤ 1 :=
-    hsmaller.trans ((Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small
-      (blockExponent_pos r).le)).trans_eq Real.sqrt_one)
-  have htrans := (middle₁.physicalAtlasPrices_spec live r m₀).2.2 1 2
-  obtain ⟨O, f, op, hit, target, observed, total⟩ :=
-    MixedPhysicalWeight.returned_velocity_mode_window A.output site phase wave N meshFine hunit
-      owner domain samples body (fun a => (hrows a).1.1) (fun a => (hrows a).1.2)
-      fee (fun a => (hrows a).2.1) ((pricesₛ middle₁).chart 1) htrans combined τ 2 b z hz hspent
-  have hmeanZeroField : (finiteNormalMean Finset.univ A.mean.summands).field = 0 := by
-    funext x
-    change (∑ u : Fin A.mean.count, (A.mean.summands u).field x) = 0
-    refine Finset.sum_eq_zero fun u _ => False.elim ?_
-    exact (Nat.not_lt_zero u.val) (hcount ▸ u.isLt)
-  have hmeanZeroDeriv : ∀ l ≤ N,
-      (meshFine : ℝ) ^ l * ‖iteratedFDeriv ℝ (l + 1)
-        ((finiteNormalMean Finset.univ A.mean.summands).field ∘ ((site.chart b).symm : X → M)) z‖ ≤ 0 := by
-    intro l _
-    rw [hmeanZeroField]
-    have h0 : ((0 : M → CriticalEmbedding.E (criticalDim n)) ∘ ((site.chart b).symm : X → M)) =
-        fun _ : X => (0 : CriticalEmbedding.E (criticalDim n)) := rfl
-    rw [h0, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l), norm_zero, mul_zero]
-  have hpaidMean : (middle₁.mean 1).Pays site.amplitude site.δ τ 2 0 :=
-    ⟨le_rfl, (middle₁.mean 1).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _) τ 2⟩
-  obtain ⟨fees, htab, hprice⟩ := MixedPhysicalWeight.returned_velocity_window_of_modes
-    A.output site phase wave N meshFine (middle₁.mean 1)
-    ((ForcingSeedRate.fixed ((pricesₛ middle₁).chart 1)).times combined)
-    hτnn 2 b z 0 hpaidMean hmeanZeroDeriv O f op hit target observed total
-  have hbookUp := history_fine_return_book (q := q) j β basis site.atlas winₛ r m₀ rawRates middle₁ 1 singleCount rate₁
-  have hlossUp : (singleCount.times rate₁).loss ≤
-      max (middle₁.mean 1).loss
-        (mixedActiveSeedRate 3 (pricesₛ middle₁).primaryCount (ForcingSeedRate.fixed cutsₛ) pairs).loss := by
-    have hmidZero : (middle₁.mean 0).loss = 0 := by
-      simpa [middle₁, historyFineReturnBook] using hzero
-    have hmidInit : middle₁.primary.loss =
-        middle₁.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0) := hinit
-    have hmidRes : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (middle₁.mean 1).loss := by
-      simpa [middle₁, historyFineReturnBook] using hreserve
-    have hraw := history_fine_return_loss (q := q) j β basis site.atlas winₛ r m₀ rawRates middle₁
-      hmidZero hmidInit hmidRes 1 (s := 2 * depthₛ + 2) le_rfl
-    have hcnt : singleCount.loss = (pricesₛ middle₁).primaryCount.loss := by
-      change 0 + (pricesₛ middle₁).primaryCount.loss = _; exact zero_add _
-    have hrt : rate₁.loss = src₁.loss + growth₁ := rfl
-    have hprod : (singleCount.times rate₁).loss = (pricesₛ middle₁).primaryCount.loss + (src₁.loss + growth₁) := by
-      change singleCount.loss + rate₁.loss = _; rw [hcnt, hrt]
-    rw [hprod]
-    exact (add_le_add le_rfl (add_le_add le_rfl hgrowth₁)).trans hraw
-  have hbookEq : (bookₛ last₁).2 2 =
-      (middle₁.mean 1).plus ((ForcingSeedRate.fixed ((pricesₛ middle₁).chart 1)).times combined) :=
-    hbookUp.2.2.2 hlossUp
-  refine ⟨O, fees, op, hit, target, htab, ?_⟩
-  rw [hbookEq]
-  exact hprice
+  have hmidZero : (middle₁.mean 0).loss = 0 := by
+    simpa [middle₁, historyFineReturnBook] using hzero
+  have hmidRes : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (middle₁.mean 1).loss := by
+    simpa [middle₁, historyFineReturnBook] using hreserve
+  exact zeroMean_stage1_velocity_of_book_match (q := q) j β basis site phase wave r m₀ rawRates
+    mid₁p middle₁ samp hparEq hearly.2.2.2.2.2.2.1 rfl hmidZero hinit hmidRes
+    fixed₁ growth₁ hgrowth₁ A hcount hfine cover hrooms hoverlap hmany hloss
+    origin mesh idx hunique hbody hwidth hharm b z hz
 
 end SiteStage1
 
