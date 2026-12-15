@@ -227,7 +227,7 @@ theorem selected_material_support {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
     obtain ⟨p,hp,rfl⟩ := hit
     rw [named,e.left_inv (inside hp)]
     exact hp
-  have scale (F : M → Y) (hf : tsupport F ⊆ B.chart.symm '' B.body) :
+  have scale (F : M → E (criticalDim n)) (hf : tsupport F ⊆ B.chart.symm '' B.body) :
       tsupport (g • (h • F)) ⊆ tsupport mask :=
     (tsupport_smul_subset_right (fun _ : M => g) (h • F)).trans
       ((tsupport_smul_subset_right (fun _ : M => h) F).trans (hf.trans place))
