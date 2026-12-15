@@ -75,6 +75,74 @@ theorem weighted_gram_on (A : PhysicalBand n M) (W : QuarticWeight n M)
 #print axioms weighted_gram_on
 
 
+/-- The grid proof only reads the actual placed normal fields. In particular it
+does not choose a second family when there are several price receipts. -/
+theorem layer_from_placed_fields
+    (P : Fin cnt → NormalPlan S site T J v d)
+    (par : PhysicalFeedbackParameters n stage)
+    (N order : ℕ) (radius C L α quote : ℝ)
+    (A : PhysicalBand n M) (W U : QuarticWeight n M)
+    (j : Fin A.count → Fin W.count) (l : Fin A.count → Fin U.count)
+    (sw : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField (j i)))
+    (su : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (U.imagField (l i)))
+    (mass : Fin A.count → ℝ) (nn : ∀ i, 0 ≤ mass i)
+    (room : Fin A.count → Fin cnt) (sheet angle : Fin A.count → ℕ)
+    (index : Fin A.count → Fin n → ℤ) (rooms sheets angles : ℕ)
+    (D₀ : Fin A.count → Set M) (step : Pos) (K R atom E₀ : ℝ)
+    (unique : Injective (fun i => (room i,sheet i,angle i,index i)))
+    (ls : ∀ i, sheet i < sheets) (la : ∀ i, angle i < angles)
+    (closed : ∀ i, IsClosed (D₀ i)) (inside : ∀ i, D₀ i ⊆ (P (room i)).region)
+    (old : ∀ i, tsupport (W.realField (j i)) ⊆ D₀ i ∧ tsupport (W.imagField (j i)) ⊆ D₀ i)
+    (live : ∀ i, tsupport (U.realField (l i)) ⊆ D₀ i ∧ tsupport (U.imagField (l i)) ⊆ D₀ i)
+    (fine : (step:ℝ) ≤ d) (small : (d:ℝ) ≤ 1) (nr : 0 ≤ R) (na : 0 ≤ atom)
+    (partition : ∀ x, (∑ i, (P i).mask x) = 1)
+    (overlap : ∀ x : M, (Finset.univ.filter fun i => x ∈ (P i).region).card ≤ rooms)
+    (close : ∀ i, ∀ x ∈ D₀ i, ∀ k, |(site.chart (P (room i)).owner x -
+        physicalLatticeSite (step:ℝ) (index i)) k| ≤ (d:ℝ)*(R/site.amplitude^par.β))
+    (weights : ∀ i, mass i ≤ ((step:ℝ)/d)^n * atom)
+    (columns : ∀ i, SolvedColumn.{_,_,_,uVisit} (W:=W) (T:=U) S par N order radius C L α K
+      site d (P (room i)).owner (j i) (l i) (D₀ i))
+    (en : 0 ≤ E₀)
+    (smooth : ∀ i, ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) (site.chart i).target) :
+    let r := site.amplitude^(3*blockExponent stage/8192)
+    let E₁ := (rooms:ℝ)*(forcingTransitionPrice (site.transition N) N * E₀)
+    gridCoefficient n N K rooms sheets angles R atom E₁ (site.transition N) ≤ quote →
+    (∀ i, let e := site.chart (P i).owner
+      ForcingJet N d (P i).chart.domain (P i).chart.support
+        ((P i).nominal - fun z => ∑ a : Fin A.count with room a = i,
+            mass a • bandGram W (j a) e z) (E₀*r)) →
+    ∀ fields : Fin cnt → QuarticMeanField n M, (∀ i, RoomRead (P i) (fields i)) →
+      SolvedGrid.{uVisit,_,_,0} S par N order radius C L α quote site T d
+        ((A.measured U l su mass).withNormals fields) := by
+  intro r E₁ budget nominal fields data
+  have cover (a : Fin A.count) :
+      tsupport ((A.measured W j sw mass).primary.realPosition a) ⊆ (P (room a)).region ∧
+      tsupport ((A.measured W j sw mass).primary.imagPosition a) ⊆ (P (room a)).region :=
+    ⟨(tsupport_smul_subset_right (fun _ : M => Real.sqrt (mass a)) (W.realField (j a))).trans
+        ((old a).1.trans (inside a)),
+      (tsupport_smul_subset_right (fun _ : M => Real.sqrt (mass a)) (W.imagField (j a))).trans
+        ((old a).2.trans (inside a))⟩
+  have price := nominal_room_estimate P (A.measured W j sw mass) room fields data partition
+    cover rooms overlap N small (E₀*r)
+    (mul_nonneg en (Real.rpow_nonneg site.positive.le _)) smooth (by
+      intro i
+      dsimp only
+      rw [weighted_gram_on A W j sw mass nn]
+      exact nominal i)
+  refine ⟨A.withNormals fields,W,U,j,l,sw,su,mass,nn,rfl,Fin cnt,inferInstance,room,
+    sheet,angle,index,rooms,sheets,angles,fun i => (P i).owner,D₀,step,K,R,atom,E₁,
+    unique,ls,la,closed,fun i => (inside i).trans (P (room i)).body,old,live,fine,nr,na,
+    ?_,close,weights,columns,budget,?_⟩
+  · intro x
+    exact ⟨_,overlap x,fun i hx => Finset.mem_filter.mpr ⟨Finset.mem_univ _,inside i hx⟩⟩
+  · have eq : (rooms:ℝ)*(forcingTransitionPrice (site.transition N) N * (E₀*r)) = E₁*r := by
+      unfold E₁
+      ring
+    rw [eq] at price
+    exact price
+
+#print axioms layer_from_placed_fields
+
 theorem layer_from_rooms
     (P : Fin cnt → NormalPlan S site T J v d)
     (par : PhysicalFeedbackParameters n stage)
@@ -120,31 +188,10 @@ theorem layer_from_rooms
   refine ⟨fields,data,?_⟩
   intro result
   refine ⟨normal _,?_⟩
-  have cover (a : Fin A.count) :
-      tsupport ((A.measured W j sw mass).primary.realPosition a) ⊆ (P (room a)).region ∧
-      tsupport ((A.measured W j sw mass).primary.imagPosition a) ⊆ (P (room a)).region :=
-    ⟨(tsupport_smul_subset_right (fun _ : M => Real.sqrt (mass a)) (W.realField (j a))).trans
-        ((old a).1.trans (inside a)),
-      (tsupport_smul_subset_right (fun _ : M => Real.sqrt (mass a)) (W.imagField (j a))).trans
-        ((old a).2.trans (inside a))⟩
-  have price := nominal_room_estimate P (A.measured W j sw mass) room fields data partition
-    cover rooms overlap N small (E₀*r)
-    (mul_nonneg en (Real.rpow_nonneg site.positive.le _)) smooth (by
-      intro i
-      dsimp only
-      rw [weighted_gram_on A W j sw mass nn]
-      exact nominal i)
-  refine ⟨A.withNormals fields,W,U,j,l,sw,su,mass,nn,rfl,Fin cnt,inferInstance,room,
-    sheet,angle,index,rooms,sheets,angles,fun i => (P i).owner,D₀,step,K,R,atom,E₁,
-    unique,ls,la,closed,fun i => (inside i).trans (P (room i)).body,old,live,fine,nr,na,
-    ?_,close,weights,columns,budget,?_⟩
-  · intro x
-    exact ⟨_,overlap x,fun i hx => Finset.mem_filter.mpr ⟨Finset.mem_univ _,inside i hx⟩⟩
-  · have eq : (rooms:ℝ)*(forcingTransitionPrice (site.transition N) N * (E₀*r)) = E₁*r := by
-      unfold E₁
-      ring
-    rw [eq] at price
-    exact price
+  exact layer_from_placed_fields P par N order radius C L α quote A W U j l sw su
+    mass nn room sheet angle index rooms sheets angles D₀ step K R atom E₀
+    unique ls la closed inside old live fine small nr na partition overlap close weights
+    columns en smooth budget nominal fields data
 
 #print axioms layer_from_rooms
 
