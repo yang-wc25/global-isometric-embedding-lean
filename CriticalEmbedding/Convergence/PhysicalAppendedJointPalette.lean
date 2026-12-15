@@ -139,8 +139,10 @@ theorem joint_mask_cap (size : ℝ) :
   let point := fun a : L × ↥net => (charts a.1).symm (anchor a.1 + (w:ℝ) • a.2.val)
   let indices := fun a => Finset.univ.filter (fun i : I₁ => point a ∈ tsupport (materialPhysicalBump (charts (owner i)) (center i) w))
   have bound : (Finset.univ.biUnion indices).card ≤ Fintype.card L * net.card * cap := by
-    have h : (Finset.univ.biUnion indices).card ≤ (Finset.univ : Finset (L × ↥net)).card * cap :=
-      Finset.card_biUnion_le_card_mul (fun a _ => overlap (point a))
+    have h : (Finset.univ.biUnion indices).card ≤ (Finset.univ : Finset (L × ↥net)).card * cap := by
+      apply Finset.card_biUnion_le_card_mul
+      intro a _
+      exact overlap (point a)
     simpa only [Finset.card_univ,Fintype.card_prod,Fintype.card_coe] using h
   refine (Finset.card_le_card ?_).trans bound
   intro i hi
@@ -256,9 +258,12 @@ theorem joint_old_bodies {site : Site} {W : Weight} (cover : MixedPrimaryCover s
         (node (node.symm (address b))).1.1 at eq
       change dist (c (node (node.symm (address a))).1.1 (node (node.symm (address a))).1.2)
           (c (node (node.symm (address b))).1.1 (node (node.symm (address b))).1.2) < _
-      simp only [Equiv.apply_symm_apply] at eq ⊢
+      simp only [Equiv.apply_symm_apply] at eq
       change tag a = tag b at eq
-      change dist (center a) (center b) < _
+      have along (l : Fin W.weight.count) :
+          c (node (node.symm (address l))).1.1 (node (node.symm (address l))).1.2 = center l :=
+        congrArg (fun p : selectedSiteLayout atoms => c p.1.1 p.1.2) (node.apply_symm_apply (address l))
+      rw [along a,along b]
       obtain ⟨x,hx,mx,ca⟩ := localized a ha
       obtain ⟨y,hy,my,cb⟩ := localized b hb
       have mid : dist (site.chart (owner (tag a)) x) (site.chart (owner (tag b)) y) ≤ size*rad := by
