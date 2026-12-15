@@ -84,7 +84,8 @@ theorem fresh_moment_gram_reader (room : p+p ≤ degree)
     rw [Fintype.sum_option,tail]
     have zero : r none θ = 1 := angularMonomial_zero _
     rw [zero,one_smul]
-    simp [e,idx,z,freshMomentFeatures]
+    change ((1,z) : 𝕄 p) = (1,0) + (0,z)
+    simp
   have pair (i j : Option I) :
       ∃ F : 𝕄 degree →L[ℝ] ℝ, ∀ θ, F (𝒯 degree θ) = r i θ * r j θ := by
     let y := expn i + expn j
