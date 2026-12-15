@@ -2898,6 +2898,65 @@ theorem retained_total_left_stages
 #print axioms retained_occupied_at_word
 #print axioms retained_total_left_stages
 
+/-- Actual physical support of each letter. This does not assert that an
+entire solution room occurs in the source. -/
+def LetterRegion (W : Weight) (reach : Reg → Set M) : Prop :=
+  ∀ a, ∀ x ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a),
+    ∀ k ∈ (W.label a).support, x ∈ reach k
+
+def ArmedRegion (W : Weight) (order : ℕ) (reach : Reg → Set M) : Prop :=
+  W.hasLetterOrder order ∧ LetterRegion W reach
+
+def leftReach {L : Site} {U : Weight} (cover : MixedPrimaryCover L U) (k : Reg) : Set M :=
+  {x | ∃ a, cover.primary a = k ∧ x ∈ (L.chart (cover.source a)).symm '' cover.body a}
+
+def maskCore (L : Site) (origin : «ι» → X) (mesh : Pos) (reach : Reg → Set M)
+    (j : Reg) : Set M :=
+  {x | x ∈ reach j ∧ ∀ o k,
+    x ∈ tsupport (physicalGridMask L.atlas L.center L.scale origin mesh o k) →
+    tsupport (physicalGridMask L.atlas L.center L.scale origin mesh o k) ⊆ reach j}
+
+theorem occupied_at_point (U V Z : Weight) (i : Fin 3) (reach : Reg → Set M)
+    (first : LetterRegion U reach)
+    (second : 1 ≤ i.val → ArmedRegion V 2 reach)
+    (third : 2 ≤ i.val → ArmedRegion Z 3 reach)
+    (p : M) {k : Reg} (used : k ∈ occupiedFeedbackPalette U V Z i {p}) :
+    p ∈ reach k := by
+  have atKey (W : Weight) (region : LetterRegion W reach)
+      (key : k ∈ W.occupiedLetters {p}) : p ∈ reach k := by
+    obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp key
+    obtain ⟨x,hx,active⟩ := (Finset.mem_filter.mp ha).2
+    have same : x = p := hx
+    subst x
+    exact region a p active k letter
+  unfold occupiedFeedbackPalette at used
+  rcases Finset.mem_union.mp used with ab | c
+  · rcases Finset.mem_union.mp ab with a | b
+    · exact atKey U first a
+    · split_ifs at b with h
+      · exact atKey V (second h).2 b
+      · simp at b
+  · split_ifs at c with h
+    · exact atKey Z (third h).2 c
+    · simp at c
+
+/-- Each letter is present at the same selected point, even with a larger
+prepaid geometric aperture and independent meshes on successive stages. -/
+theorem retained_cell_point
+    (L : Site) (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
+    (reach : Reg → Set M) (first : LetterRegion U reach)
+    (second : 1 ≤ i.val → ArmedRegion V 2 reach)
+    (third : 2 ≤ i.val → ArmedRegion Z 3 reach)
+    (b : «ι») {alphabet : Finset Reg} {K : Set X} {l : Reg →₀ ℤ}
+    (selected : l ∈ selectedReturnWordSet alphabet (i.val+2) K (L.forcing U V Z i b)) :
+    ∃ z ∈ K, ∀ j ∈ l.support, (L.chart b).symm z ∈ reach j := by
+  obtain ⟨z,hz,sub⟩ := retained_occupied_at_word L U V Z i cover.hasLetterOrder
+    (fun h => (second h).1) (fun h => (third h).1) b selected
+  exact ⟨z,hz,fun _ hj => occupied_at_point U V Z i reach first second third _ (sub hj)⟩
+
+#print axioms occupied_at_point
+#print axioms retained_cell_point
+
 end InstalledOccupiedLabels
 
 end CriticalEmbedding.Feedback.Neon2OccupiedNonzero
