@@ -328,7 +328,9 @@ theorem registered_haar_room_cover
 /-- Fix the angular price and the observation precision from one set of
 signed charts. Elect the loss before the orders, the protected request
 before the cover, and all chart and mixed entries before the packet.
-The receipt and the paid grid refer to the measured-center purchase. -/
+The receipt and the paid grid refer to the measured-center purchase.
+For every realized quadratic tariff the scalar entry is fixed before the
+frame, and the invoice then uses the same first reader and anchors. -/
 theorem registered_haar_orders
     (basis₀ : Module.Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -529,6 +531,48 @@ theorem registered_haar_orders
       registeredFineNeed (M:=M) par + 1 ≤ target ∧
       target ≤ material k ∧ registeredFineNeed (M:=M) par + 1 ≤ depth k ∧
       required k < ((degree+1:ℕ):ℝ)*par.β) ∧
+    (∀ (k : ℕ) (positionPrice Bβ mass total : ℝ)
+      (visitFee solution : Fin (2*nativeGridFeedbackDepth n k+1+1) → ℝ)
+      (old err : Pos) (comparison : ℝ) (prior : Pos) (bound packetTotal : ℝ≥0)
+      (control : NativeSampledQuadraticReadings (ledger:=ledger) (parameter:=q)
+        (dim:=dim) (target:=(orders k).moment) (material:=material k)
+        (degree:=(orders k).angle) (power:=power)
+        shell windows dualₚ axesₚ (plan.seed k) (plan.inverse k) (plan.kernel k)
+        floorPrice freq α L rowCost (inversePaid (material k)) positionPrice Bβ mass total
+        angular.choose_spec.choose freqPos.le
+        (samplingAt (q:=criticalDim n-n) (registeredMaterialTensor n) dualₚ axesₚ atlas windows plan k)
+        visitFee solution old err comparison prior bound packetTotal)
+      (laterPacket : Fin 2 → ℝ≥0) (laterOwner : Fin 1 → ℝ≥0) (laterMargin : Fin 2 → Pos),
+      let posted := servers k positionPrice Bβ mass total visitFee solution old err comparison
+        prior bound packetTotal control laterPacket laterOwner laterMargin chartPrice guard (entry k)
+      let packets : Fin 3 → ℝ≥0 := Fin.cases packetTotal laterPacket
+      let owners : Fin 2 → ℝ≥0 := Fin.cases bound laterOwner
+      let margins : Fin 3 → Pos := Fin.cases ⟨1/80,by norm_num⟩ laterMargin
+      let mixed := native_sampled_chosen_second atlas windows dualₚ axesₚ k
+        (material k) (detPrice k) α L rowCost (inversePaid (material k)) freq freqPos.le
+        ((registered_haar_depth_spec n orders trunc₀ extra).2 k).2.1
+        (record.1 k) A δₐ oneA δpos compare carry chart charts covered packets owners margins rfl rfl rfl
+      let reserved := min (posted.choose:ℝ) mixed.choose
+      0 < reserved ∧ reserved ≤ prior ∧ reserved ≤ (entry k:ℝ) ∧ reserved ≤ mixed.choose ∧
+      ∀ (columnHeld : ℝ) (hc : 0 < columnHeld),
+      let strength := 2*columnHeld*(valueCost+lowCost)*K
+      let strengthPos : 0 < strength := ((gate k).2.2.choose_spec.2.2 columnHeld hc).1
+      let meter := kernelPrice.choose_spec.2.2.2.2 strength strengthPos
+      let physical := meter.choose
+      let margin := meter.choose_spec.2.choose
+      let certificate := meter.choose_spec.2.choose_spec
+      let ratio : ∃ damping amplitude, ledger.GaussianBounds δ₁ 3 damping amplitude ∧
+          bankSpec.2.2.choose = bareAngularStressPrice (registeredMaterialTensor n) amplitude / (R/2) :=
+        ⟨relative.2.1.choose,relative.2.1.choose_spec.2.choose,
+          relative.2.1.choose_spec.2.choose_spec.2⟩
+      let live := posted.choose_spec.2.2 strength physical whole.choose unitSize.choose
+        bankSpec.2.2.choose readers₀.choose K osc meter.choose_spec.1 unitSize.choose_spec.1
+        bankSpec.2.2.choose_spec.1.le readerPos.le oscPos certificate.2.2.2 ratio
+        unitSize.choose_spec.2.1 readers₀.choose_spec.2.1 bought
+        (motionPrice.choose_spec.2.1 osc ⟨oscPos.le,le_rfl⟩) δkernel kernelPos rawSmooth
+        solve.2.1 recovery
+      0 < δread ∧ 0 < physical ∧ 0 < margin ∧ bank.CoordinateMargin physical margin ∧
+        ledger.AngularHaarBounds δ₁ strength 3 whole.choose physical) ∧
     ∀ (packet : ℕ → Fin 3 → ℝ≥0) (owner : ℕ → Fin 2 → ℝ≥0)
       (gap : ℕ → Fin 3 → Pos) (request₀ : ℕ → Pos),
     let mixedGate := fun k ↦ native_sampled_chosen_second atlas windows dualₚ axesₚ k
@@ -656,7 +700,7 @@ theorem registered_haar_orders
     servers batches blocks payment G reserve limit hlim
   have high : depth 1 + 1 ≤ G :=
     (Nat.add_le_add_right shape.1 1).trans (le_max_left _ _)
-  refine ⟨purchased.1,payment.1,payment.2.1,high,record.1,?_,?_⟩
+  refine ⟨purchased.1,payment.1,payment.2.1,high,record.1,?_,?_,?_⟩
   · intro k ids j count par target degree
     have receipt := record.1 k
     have actual := native_sampled_menu_orders windows dualₚ axesₚ earlyRates det dim power
@@ -667,6 +711,14 @@ theorem registered_haar_orders
     have upper : material k ≤ depth k :=
       (le_max_right _ _).trans ((Nat.le_add_right _ 513).trans (shape.2 k).2.2)
     exact ⟨actual.2.1,actual.2.2.1.1,need,covers,need.trans (covers.trans upper),actual.2.2.2⟩
+  · intro k positionPrice Bβ mass total visitFee solution old err comparison prior bound
+      packetTotal control laterPacket laterOwner laterMargin posted packets owners margins
+      mixed reserved
+    refine ⟨lt_min posted.choose.property mixed.choose_spec.1,
+      (min_le_left _ _).trans posted.choose_spec.2.1,
+      (min_le_left _ _).trans posted.choose_spec.1,min_le_right _ _,?_⟩
+    intro columnHeld hc strength strengthPos meter physical margin certificate ratio live
+    exact ⟨live.1,meter.choose_spec.1,certificate.1,certificate.2.1,certificate.2.2.2⟩
   intro packet owner gap request₀ mixedGate request₁ request run common commonPos submit req accepted acceptPos
     ask positive paidRun paidPos h spec start accuracy fine fineData fineAmp firstTolerance
   have inRange (k : ℕ) : accepted k ≤ min (request₁ k:ℝ) (entry k:ℝ) :=
