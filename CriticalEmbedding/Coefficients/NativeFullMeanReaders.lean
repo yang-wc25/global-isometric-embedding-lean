@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow
 import CriticalEmbedding.Coefficients.NativeCompactKernelRecovery
 import CriticalEmbedding.Coefficients.NativeSpatialOperatorPrice
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
