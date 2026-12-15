@@ -121,8 +121,9 @@ theorem freshRadial_native_stress (inside : c.domain ⊆ N.domain)
             (price * ‖N.stress.symm (symmetricSquareProduct X u f)‖ * (d:ℝ)^3 *
               a^(1/8+1/40:ℝ) * Real.exp (-rate*‖siteOffset d x z‖^2)) := by
   intro G str
-  obtain ⟨r,hr,win,book⟩ := exists_uniform_graph_metric_price N c inside basis α nz phys imm Ω K
-    ki ck H ξ sh sξ sym pos χ cχ sχ oneχ
+  obtain ⟨r,hr,win,book⟩ := exists_uniform_graph_metric_price N c inside basis α nz phys imm K K
+    Subset.rfl ck H ξ (fun i j => (sh i j).mono ki) sξ (fun p hp => sym p (ki hp))
+    (fun p hp => pos p (ki hp)) χ cχ sχ oneχ
   let U := ball o r
   let K₀ := closedBall o (r/2)
   have small : K₀ ⊆ U := closedBall_subset_ball (half_lt_self hr)
@@ -147,8 +148,8 @@ theorem freshRadial_native_stress (inside : c.domain ⊆ N.domain)
     apply win
     rw [mem_ball]
     refine (dist_triangle y z o).trans_lt ?_
-    have near : dist y z < r/2 := (mem_closedBall.mp hy.2).trans_lt fit
-    linarith only [near,mem_closedBall.mp hz]
+    have neighborDist : dist y z < r/2 := (mem_closedBall.mp hy.2).trans_lt fit
+    linarith only [neighborDist,mem_closedBall.mp hz]
   obtain ⟨T,src,ctr,width,freq₀,body,box,_,re,im,_⟩ :=
     freshRadial_whitened_position B N.stress σ α nz G N.frame str N.domain N.openDomain phys
       imm N.frameSmooth contDiffOn_const (fun y hy v => N.normal y hy v)
