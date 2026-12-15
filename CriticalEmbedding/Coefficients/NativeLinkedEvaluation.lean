@@ -32,14 +32,6 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -47,9 +39,26 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+private abbrev linkedOperatorModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev linkedOperatorModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
+private abbrev linkedOperatorModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] linkedOperatorModelNorm linkedOperatorModelSpace linkedOperatorModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -155,7 +164,8 @@ local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code 
 
 -- The full operator is indexed by the very same projected carrier
 -- as the full flag system and its calibrated vertex readings.
-local notation "ent₂" => (fun j : JJ =>
+include S in
+abbrev linkedFullOperator := (fun j : JJ =>
   normalCarrierOperator (X := TopCat.of X₂) (P := TopCat.of remaining)
     υ trueGood (fullN j) cDim
     (fullRoomNumeric (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
@@ -165,12 +175,17 @@ local notation "ent₂" => (fun j : JJ =>
     (normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S j))
 
+local notation "ent₂" => linkedFullOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
 local notation "sys₁" => calibratedSmallSystem (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "sys₂" => NestedFlagTransport.elected
+include S in
+abbrev linkedFullSystem := NestedFlagTransport.elected
   (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim) υ trueGood fullN
   (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂
+
+local notation "sys₂" => linkedFullSystem (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 local notation "N" => comparisonNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "id₁" => (𝟙 (TopCat.of X₁))
@@ -193,8 +208,14 @@ local notation "commv₁" => onCover_deck τ N τ smallN getM id₁ comm₁ send
 local notation "commv₂" => onCover_deck τ N υ fullN getF φ comm₂ send₂
 local notation "p₁" => parameterArrow τ trueGood N τ smallGood smallN getM inclP pres land₁
 local notation "p₂" => parameterArrow τ trueGood N υ trueGood fullN getF id₂ pres₂ land₂
-local notation "entry₁" => (fun (l : L) => NormalThomCoverCone.pull (c := cDim) (v₁ l) (commv₁ l) (move (c := cDim) (p₁ l) (ent₁ (getM l))))
-local notation "entry₂" => (fun (l : L) => NormalThomCoverCone.pull (c := cDim) (v₂ l) (commv₂ l) (move (c := cDim) (p₂ l) (ent₂ (getF l))))
+include S in
+private abbrev linkedSmallPull := (fun (l : L) => NormalThomCoverCone.pull (c := cDim) (v₁ l) (commv₁ l) (move (c := cDim) (p₁ l) (ent₁ (getM l))))
+
+local notation "entry₁" => linkedSmallPull (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+include S in
+private abbrev linkedLargePull := (fun (l : L) => NormalThomCoverCone.pull (c := cDim) (v₂ l) (commv₂ l) (move (c := cDim) (p₂ l) (ent₂ (getF l))))
+
+local notation "entry₂" => linkedLargePull (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 private theorem evaluationFullNear (j : JJ) (w : (fullN j).val.1) :
