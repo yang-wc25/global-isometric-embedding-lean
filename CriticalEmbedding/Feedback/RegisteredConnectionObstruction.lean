@@ -267,7 +267,7 @@ abbrev ConnectionRegisteredFailure {Test : Type*} [Fintype Test]
     (g : Reference.Draft.Metric n M) (seven : 7 ≤ n)
     (mark : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (cb db : ℝ) (shapeOrder : ℕ)
     (markAt : ℝ → ℝ → (M → Y) → Pos → ℝ → Prop) : Prop :=
-    ConnectionRegisteredFailureAt (q:=q) (Test:=Test) j dual basis ag geo (connectionPriceOrder n)
+    ConnectionRegisteredFailureAt.{uReg} (q:=q) (Test:=Test) j dual basis ag geo (connectionPriceOrder n)
       collar g seven mark cb db shapeOrder markAt
 
 theorem ConnectionInstallationUnder.registered_connection_obstruction {Test : Type*} [Fintype Test]
