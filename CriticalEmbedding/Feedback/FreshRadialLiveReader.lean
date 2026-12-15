@@ -97,7 +97,16 @@ def affine_read (x : X) : JY :=
       simpa only [one_smul] using affine_lin j μ G frame strength x 1 1 r t
     map_smul' := by
       intro a r
-      simpa only [zero_smul,add_zero,RingHom.id_apply] using affine_lin j μ G frame strength x a 0 r r }
+      have sum : a • r + (0:ℝ) • r = a • r := by
+        apply Prod.ext
+        · change a • r.1 + (0:ℝ) • r.1 = a • r.1
+          rw [zero_smul,add_zero]
+        · apply ContinuousLinearMap.ext
+          intro u
+          change a • r.2 u + (0:ℝ) • r.2 u = a • r.2 u
+          rw [zero_smul,add_zero]
+      simpa only [sum,zero_smul,add_zero,RingHom.id_apply] using
+        affine_lin j μ G frame strength x a 0 r r }
 
 /-- Smoothness is purchased from the already existing ambient-row inverse
 at width one with zero phase and an affine test input. -/
@@ -210,8 +219,17 @@ theorem signed_read (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (G : X → 
     GaussianPrimary.envelope y • V.2 =
       R (signed_jet ξ 1 d (damp B) (damp A) y) := by
   intro V R
+  have minus (T U : SX) : T + (-1:ℝ) • U = T - U := by
+    apply ContinuousLinearMap.ext
+    intro u
+    change T u + (-1:ℝ) • U u = T u - U u
+    simp [sub_eq_add_neg]
+  have plus (T : SX) : (1:ℝ) • T = T := by
+    apply ContinuousLinearMap.ext
+    intro u
+    exact one_smul ℝ (T u)
   rw [signed_exact ξ (-1) d A B sa,signed_exact ξ 1 d B A sb,map_smul,map_smul,
-    neg_one_smul,← sub_eq_add_neg,one_smul]
+    minus,plus]
   exact ⟨rfl,rfl⟩
 
 private theorem jet_restrict {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -238,7 +256,7 @@ theorem signed_jet_price {J : ℕ} {A B : X → X} {y : X} {a d C rawCost : ℝ}
   have bb : ForcingJet J unitJet univ {y} B rawCost :=
     ⟨bp.smooth,bp.smooth.of_le (by simp),bp.budget.2.1,fun k hk => bp.budget.2.2 k (by omega)⟩
   have hp := aa.budget.2.1
-  have hc := (norm_nonneg _).trans hz
+  have hc : 0 ≤ C := le_trans (norm_nonneg (ContinuousLinearMap.smulRightL ℝ X X ξ)) hz
   have sq : |d^2| ≤ 1 := by rw [abs_of_nonneg (sq_nonneg _)]; exact pow_le_one₀ hd.1 hd.2
   have s := (ForcingJet.scale isOpen_univ (subset_univ _) (d^2) aa).increase
     (mul_le_of_le_one_left hp sq)
