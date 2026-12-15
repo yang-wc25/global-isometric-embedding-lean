@@ -45,7 +45,7 @@ private theorem fresh_grid_read_lift (E : T₀ → ℝ) (f χ : X₀ → ℝ)
     simp only [U,L,freshAngleTranslation,freshCenterZoom,ContinuousLinearMap.prod_apply,
       ContinuousLinearMap.zero_apply,ContinuousLinearMap.inr_apply,Prod.fst_add,Prod.snd_add,
       zero_add,smul_add]
-    simp [z,Prod.mk_add_mk]
+    simp [z,←add_assoc,Prod.mk_add_mk]
   have summ : L v + a = b + L v := by
     simp [a,b,L,freshAngleTranslation,freshGridMotion]
   have read := congrFun (fresh_grid_fiber E w h x z (fun p => H (z,p)) f
@@ -109,7 +109,7 @@ theorem fresh_grid_angular
   have axis : read = fun θ => F (r • angularVector coord θ) :=
     funext fun θ => fresh_grid_read_lift E f χ w h x unit regular _ k y
   rw [axis]
-  exact fresh_rule_on_rays Q hc F univ isOpen_univ (gs.const_smul _).contDiffOn
+  exact fresh_rule_on_rays Q hc F univ isOpen_univ (gs.const_smul (f (x-d • y))).contDiffOn
     r size _ rp (by positivity) bounded (fun _ _ _ => ⟨mem_univ _,fee _⟩)
 
 
@@ -136,7 +136,7 @@ theorem fresh_grid_site
         ((w:ℝ)/d)^k * (2*((‖f t‖*A)*(r*size)^(p+1)/(p.factorial : ℝ))) := by
   intro d H key G err sh
   have hd : 0 < d := mul_pos w.property hh.1
-  have ckey : Continuous key := ((angularVector_continuous _ hc).const_smul r).const_smul _
+  have ckey : Continuous key := ((angularVector_continuous coord hc).const_smul r).const_smul (w:ℝ)
   have sg : ContDiff ℝ ∞ G := (fresh_grid_on_law H sh ν key ckey).1
   let Z := fun i q => H (key (Q.node i),q)
   let path := fun u => (t,siteOffset d u t)
@@ -212,6 +212,7 @@ theorem fresh_grid_angles (c : ℝ) (pc : 0 < c) :
   let ess := fun u => Real.exp (-c*‖siteOffset d x (pos u)‖^2)
   let rate := ((w:ℝ)/d)^k * (2*((F*A)*(r*size)^(p+1)/(p.factorial : ℝ)))
   have hd : 0 < d := mul_pos w.property hh.1
+  have wp := w.property
   have rn : 0 ≤ rate := by unfold rate; positivity
   have each (u:S) : ContDiff ℝ ∞ (err u) ∧
       (w:ℝ)^k * ‖iteratedFDeriv ℝ k (err u) x‖ ≤ rate * ess u := by
@@ -229,7 +230,7 @@ theorem fresh_grid_angles (c : ℝ) (pc : 0 < c) :
   have jac : 0 ≤ ((s:ℝ)/d)^n := pow_nonneg (div_nonneg s.property.le hd.le) _
   have total : ((s:ℝ)/d)^n*(∑ u ∈ S.attach,ess u) ≤ L := by
     unfold ess pos
-    rw [Finset.sum_attach]
+    rw [Finset.sum_attach S (fun t:Idx => Real.exp (-c*‖siteOffset d x (physicalLatticeSite (s:ℝ) t)‖^2))]
     exact grid K ck s d x hd small
   refine ⟨reg.const_smul _,?_⟩
   unfold gap
@@ -282,7 +283,7 @@ theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
       (s/d)^n • (∑ u ∈ S.attach,err u x) + physicalLatticeError S s d G x := by
   intro d H key G pos err
   let point := fun θ => r • angularVector coord θ
-  have pt : Continuous point := (angularVector_continuous _ hc).const_smul _
+  have pt : Continuous point := (angularVector_continuous coord hc).const_smul r
   have hd : 0 < d := mul_pos w.property hp
   have agree (t Y : X₀) (he : t+d • Y=x) (θ : Θ) :
       H (key θ,(t,Y)) = a t^2*f t*E₀ (((h,(t,key θ)),x),Y) := by
@@ -321,7 +322,7 @@ theorem fresh_grid_unclip {o : X₀} {t₀ : ℝ} (small : 0 < t₀) {P : Set V}
   have regroup : (∑ u ∈ S.attach,G (pos u,siteOffset d x (pos u))) =
       ∑ t ∈ S,G (physicalLatticeSite s t,siteOffset d x (physicalLatticeSite s t)) := by
     unfold pos
-    rw [Finset.sum_attach]
+    exact Finset.sum_attach S (fun t:Idx => G (physicalLatticeSite s t,siteOffset d x (physicalLatticeSite s t)))
   simp only [physicalLatticeError,cell,Finset.sum_sub_distrib,smul_sub,regroup,integralHit]
   rw [sub_add_sub_cancel]
   rfl
@@ -375,7 +376,7 @@ theorem fresh_grid_joint (coord : Θ → σ → ℝ) (p N : ℕ) (c : ℝ) (cp :
       (∑ i, (Q u).weight i • H (key ((Q u).node i),(pos u,siteOffset d t (pos u)))) -
       G (pos u,siteOffset d t (pos u))
   let gap := fun t => ((s:ℝ)/d)^n • (∑ u ∈ S.attach,err u t)
-  have ckey : Continuous key := ((angularVector_continuous _ hc).const_smul r).const_smul _
+  have ckey : Continuous key := ((angularVector_continuous coord hc).const_smul r).const_smul (w:ℝ)
   have sg₁ : ContDiff ℝ ∞ G := (fresh_grid_on_law H sh ν key ckey).1
   have off : ∀ t ∉ K, ∀ y, G (t,y) = 0 := by
     intro t ht y
