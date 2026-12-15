@@ -97,12 +97,12 @@ def freshQuadraticRow (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquar
   homogeneousStress j G (fun _ => e₀ i) x (nativeAmbientRows basis j μ G frame strength x a) +
     tangentialReceiver μ G x a i
 
-private def freshAmbientCost {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] (T : A →L[ℝ] B) := ‖T‖
-
-private theorem freshAmbientCost_nn {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] (T : A →L[ℝ] B) : 0 ≤ freshAmbientCost T :=
-  norm_nonneg T
+private theorem freshReaderPrice {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (T : A →L[ℝ] B) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (w : Pos₀) (O Z₀ : Set X₀) (c : ℝ) (g : X₀ → A),
+      IsOpen O → Z₀ ⊆ O → ForcingJet m w O Z₀ g c →
+      ForcingJet m w O Z₀ (fun x => T (g x)) (M*c) :=
+  ⟨‖T‖,norm_nonneg T,fun _ _ _ _ _ op sub buy => ForcingJet.linear op sub T buy⟩
 
 private def freshAmbientReader (basis : Basis τ ℝ S) (a : A₀) :
     (StrongDual ℝ S →L[ℝ] Y₀) →L[ℝ] S :=
@@ -139,17 +139,20 @@ theorem fresh_center_material (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symmet
     (k:=k) j m B₀ R₀ R_B F₀ E₀ bb hr hi hf he
   obtain ⟨R,C,hR,hC,tangent⟩ := PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw
     (k:=k) j m cG G₀ H₀ cg gg hh
-  let M := ∑ a:A₀, freshAmbientCost (freshAmbientReader (n:=n) basis a)
-  have hm : 0 ≤ M := Finset.sum_nonneg (fun a _ => freshAmbientCost_nn (freshAmbientReader (n:=n) basis a))
+  have each (a : A₀) := freshReaderPrice (n:=n) (m:=m)
+    (A:=StrongDual ℝ S →L[ℝ] Y₀) (B:=S) (freshAmbientReader (n:=n) basis a)
+  choose fee₀ fn use₀ using each
+  let M := ∑ a:A₀, fee₀ a
+  have hm : 0 ≤ M := Finset.sum_nonneg (fun a _ => fn a)
   let A := M*U
   have ha := mul_nonneg hm hu
   refine ⟨A, (2:ℝ)^m*C*A + R, ha, add_nonneg (mul_nonneg (by positivity) ha) hR,?_⟩
   intro w small μ pos one G frame strength O Z₀ op inside geo vz raw a
   have buy := normal w small μ cG G₀ G frame strength O Z₀ op inside geo vz
-  have fee : freshAmbientCost (freshAmbientReader (n:=n) basis a) ≤ M := Finset.single_le_sum
-    (f:=fun a:A₀ => freshAmbientCost (freshAmbientReader (n:=n) basis a)) (fun i _ => freshAmbientCost_nn (freshAmbientReader (n:=n) basis i)) (Finset.mem_univ a)
+  have fee : fee₀ a ≤ M := Finset.single_le_sum
+    (f:=fee₀) (fun i _ => fn i) (Finset.mem_univ a)
   have row : ForcingJet m w O Z₀ (fun x => nativeAmbientRows basis j μ G frame strength x a) A :=
-    (ForcingJet.linear op inside (freshAmbientReader (n:=n) basis a) buy).increase
+    (use₀ a w O Z₀ U _ op inside buy).increase
       (mul_le_mul_of_nonneg_right fee hu)
   obtain ⟨right,stress⟩ := tangent w μ pos one G frame strength O Z₀ op inside R₀ R_B F₀ E₀ geo raw
   refine ⟨row,?_⟩
