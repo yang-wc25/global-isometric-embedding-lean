@@ -1185,7 +1185,11 @@ theorem twoSchedule_joint_with_short
     refine ⟨x,hx,?_⟩
     dsimp only at good
     rw [supp,Finset.sum_map] at good
-    simpa only [coeff] using good
+    have oldTime : atTime (inc x) = ref := rfl
+    have oldFloor : atFloor (inc x) = h^par.detLoss := rfl
+    have oldClock (b : Old) : wave (inc b) = oldWave b := rfl
+    simp only [coeff, oldTime, oldFloor, oldClock] at good
+    exact good
   · intro w hit many size visible
     obtain ⟨a,ha,chosen,good⟩ := tests w many size visible
     obtain ⟨k,rfl⟩ := chosen hit
@@ -1209,8 +1213,8 @@ private theorem twoScaleOccWord_mass {Key : Type*} [DecidableEq Key]
     _ ≤ ∑ _i : Fin 4, (1:ℝ) := by
       refine Finset.sum_le_sum fun i _ => ?_
       have sign (d : Fin 3) : (twoScaleOccSign d:ℝ) * ε (l i) ≤ 1 := by
-        by_cases nonnegative : (0:ℝ) ≤ w (l i) <;>
-          fin_cases d <;> norm_num [twoScaleOccSign,ε,nonnegative]
+        dsimp only [ε]
+        split_ifs <;> fin_cases d <;> norm_num [twoScaleOccSign]
       exact sign (s i)
     _ = 4 := by norm_num
 
@@ -1515,7 +1519,7 @@ theorem scheduled_paid_points
   dsimp only [z] at nz
   simp only [fixed, SpatialGaussianFamily.paidPoints, Finset.mem_filter,
     SpatialGaussianFamily.stencilMass, SpatialGaussianFamily.siteMass,
-    SpatialGaussianFamily.siteFactor, bill, link, mul_eq_zero, nz, false_or]
+    SpatialGaussianFamily.siteFactor, bill, link, ne_eq, mul_eq_zero, nz, false_or]
 
 /-- The common paid filters determine the full sigma enumeration used
 for a band. In particular, after the count cast, the original room and
@@ -1568,6 +1572,72 @@ theorem scheduled_reload_eq (seed actualBand : PhysicalBand n M)
 #print axioms scheduled_reload_eq
 
 set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+set_option maxHeartbeats 1200000 in
+private theorem scheduled_common_sources
+    (site : MixedPhysicalSite Reg L n M) (U P₀ : MixedPhysicalWeight Reg n M)
+    (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀)
+    (o : L) (palU palP : Finset Reg) (mask : Set X)
+    (hMaskIn : mask ⊆ (site.chart o).target)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
+    (rates : MixedInverseRates) (kernel : MaterialGridKernelCosts)
+    (m₀ depth : ℕ) (z : X) (radius exponent Δ : ℝ)
+    (mkWord : ∀ (l : Reg →₀ ℤ), 2 ≤ l.support.card → (∑ a ∈ l.support, |(l a : ℝ)|) ≤ 4 →
+      (∃ y ∈ mask, ∀ j ∈ l.support,
+        (∃ a, coverU.primary a = j ∧ (site.chart o).symm y ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
+        (∃ a, coverP.primary a = j ∧ (site.chart o).symm y ∈ (site.chart (coverP.source a)).symm '' coverP.body a)) →
+      Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel
+        (quarticFeedbackOrder m₀ depth) o l z radius exponent Δ)) :
+    let read := fun (order : ℕ) (l : Reg →₀ ℤ) =>
+      Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel
+        order o l z radius exponent Δ)
+    ((∀ l ∈ selectedReturnWordSet palU 2 mask (site.forcing U U U 0 o),
+        2 ≤ l.support.card → read (quarticFeedbackSourceOrder m₀ depth 0) l) ∧
+      (∀ Y : MixedPhysicalWeight Reg n M, site.uses Y (site.forcing U U U 0) →
+       ∀ l ∈ selectedReturnWordSet palU 3 mask (site.forcing U Y U 1 o),
+        2 ≤ l.support.card → read (quarticFeedbackSourceOrder m₀ depth 1) l)) ∧
+      ∀ c : ℝ, let P := scaleMixedWeight P₀ c
+      (∀ l ∈ selectedReturnWordSet (palU ∪ palP) 3 mask (site.forcing U P U 1 o),
+        2 ≤ l.support.card → read (quarticFeedbackSourceOrder m₀ depth 1) l) ∧
+      (∀ Y Z R : MixedPhysicalWeight Reg n M,
+        site.uses Y (site.forcing U U U 0) →
+        site.uses Z (site.forcing U Y U 1) →
+        site.uses R (site.forcing U P U 1) →
+        ∀ l ∈ selectedReturnWordSet (palU ∪ palP) 4 mask
+          (site.forcing U (appendMixedWeight Y P) (appendMixedWeight Z R) 2 o),
+        2 ≤ l.support.card → read (quarticFeedbackSourceOrder m₀ depth 2) l) := by
+  intro read
+  constructor
+  · constructor
+    · intro l hsel hmany
+      obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage0 site U P₀ coverU coverP
+        o palU mask hMaskIn l hsel
+      exact Nonempty.map
+        (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0))
+        (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+    · intro Y hY l hsel hmany
+      obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage1 site U Y P₀ coverU coverP
+        hY o palU mask hMaskIn l hsel
+      exact Nonempty.map
+        (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
+        (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+  intro c P
+  constructor
+  · intro l hsel hmany
+    obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_crossR site U P₀ c
+      coverU coverP o (palU ∪ palP) mask hMaskIn l hsel
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
+      (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+  · intro Y Z R hY hZ hR l hsel hmany
+    obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage2 site U P₀ Y Z R c
+      coverU coverP hY hZ hR o (palU ∪ palP) mask hMaskIn l hsel
+    exact Nonempty.map
+      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2))
+      (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+
+set_option backward.isDefEq.respectTransparency false in
 set_option maxRecDepth 5000 in
 set_option synthInstance.maxSize 4096 in
 set_option maxHeartbeats 4400000 in
@@ -1580,7 +1650,7 @@ rules. The right load has to justify its own cover, count and clocks.
 Old schedules stay fixed; a separate short family uses the lower clock only
 for words with surviving short support. The two-column common-shift determinant estimate is still an input on
 these exact laws; an estimate on a radial extension is not enough. -/
-theorem twoSchedule_signed_room_carriers
+theorem twoSchedule_signed_room_carriers_with_old
     [MeasurableSpace Cov] [BorelSpace Cov]
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
@@ -1685,6 +1755,13 @@ theorem twoSchedule_signed_room_carriers
         (∑ j, (law i).real univ * (packet i).weight j) = (law i).real univ ∧
         ∀ j, (packet i).node j ∈ cells i j) ∧
       (∀ a, (packet (ticket a).1).node (ticket a).2 = pick a ∧ pick a ∉ ordBad a) ∧
+      (∀ w : Key →₀ ℤ, 2 ≤ w.support.card →
+        (∑ i ∈ w.support, |(w i:ℝ)|) ≤ 4 →
+        (∀ a ∈ w.support, ∀ b ∈ w.support, Sum.inl b ∈ zone (Sum.inl a)) →
+        ∃ a ∈ w.support, h^par.detLoss <
+          |(pencil₀ (.inl a) (∑ b ∈ w.support, ((w b:ℝ)*(ref / (width b)^2)) •
+            frozenOf (.inl a) (.inl b)
+              ((packet (ticket (.inl b)).1).node (ticket (.inl b)).2))).det|) ∧
       (∀ w : Full →₀ ℤ, tagged w → 2 ≤ w.support.card →
         (∑ i ∈ w.support, |(w i:ℝ)|) ≤ 4 →
         (∀ a ∈ w.support, ∀ b ∈ w.support, b ∈ zone a) →
@@ -1930,7 +2007,22 @@ theorem twoSchedule_signed_room_carriers
     rcases a with ((⟨t,d,l⟩|⟨t,d,l⟩)|⟨b,l⟩) <;> rfl
   refine ⟨pick,packet,fun i => ⟨Nat.le_of_lt_succ (size i).isLt,mass i,
     fun j => by rw [sameNode i]; exact hit i j⟩,
-    fun a => ⟨aligned a, fun ha => (x a).property.2 (subset_toMeasurable _ _ ha)⟩,?_,?_⟩
+    fun a => ⟨aligned a, fun ha => (x a).property.2 (subset_toMeasurable _ _ ha)⟩,?_,?_,?_⟩
+  · intro w many sizeW visible
+    have seen : ∀ a ∈ w.support, ∀ b ∈ w.support, b ∈ olderZone a := by
+      intro a ha b hb
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp (visible a ha b hb)).2⟩
+    obtain ⟨a,ha,good⟩ := detTests w many sizeW seen
+    refine ⟨a,ha,?_⟩
+    have same : (∑ b ∈ w.support, ((w b:ℝ)*(ref / (width b)^2)) •
+        frozenOf (.inl a) (.inl b) ((packet (ticket (.inl b)).1).node (ticket (.inl b)).2)) =
+        ∑ b ∈ w.support, ((w b:ℝ)*(ref / (width b)^2)) •
+          frozenOf (.inl a) (.inl b) (pick (.inl b)) := by
+      apply Finset.sum_congr rfl
+      intro b _
+      rw [aligned (.inl b)]
+    rw [same]
+    exact good
   · intro w taggedW countW massW visibleW
     obtain ⟨k,hk,proof⟩ := shortTests w taggedW countW massW visibleW
     refine ⟨(shortScale w massW).1,k,hk,?_⟩
@@ -1983,19 +2075,9 @@ theorem twoSchedule_signed_room_carriers
       (fun j => ⟨(preR j).1,(preR j).2.1,
         fun _ hx => False.elim (by obtain ⟨_,hy,_⟩ := hx; exact hy),(preR j).2.2⟩)
       high hj N metric domain bought frames mapPrice origins mesh wide o cell₀ seen
-    constructor
-    · intro l hsel hmany
-      obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage0 site U emptyR coverU vacant
-        o palU mask hMaskIn l hsel
-      exact Nonempty.map
-        (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 0))
-        (early l hmany hmass ⟨y,hy,htouch⟩)
-    · intro Y hY l hsel hmany
-      obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage1 site U Y emptyR coverU vacant
-        hY o palU mask hMaskIn l hsel
-      exact Nonempty.map
-        (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
-        (early l hmany hmass ⟨y,hy,htouch⟩)
+    exact (scheduled_common_sources (k := k) site U emptyR coverU vacant o palU ∅ mask
+      hMaskIn tensor dual basis request quote m₀ depth z (materialGridRadius n mesh)
+      (e + 2 * par.β) (materialCenterReserve h par.detLoss det) early).1
   intro sR response same clock loaded installedIndex fromKey
   have actual : loaded = response := by
     apply funext
@@ -2009,20 +2091,264 @@ theorem twoSchedule_signed_room_carriers
     draw (fun a => hRoom (.inl a)) (fun a => hFits (.inl a)) hSchedL hSchedR detTests coverU coverP heldL
     (fun j => ⟨(preR j).1,(preR j).2.1,supported j,(preR j).2.2⟩)
     high hj N metric domain bought frames mapPrice origins mesh wide o cell₀ seen
-  intro c P
-  constructor
-  · intro l hsel hmany
-    obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_crossR site U P₀ c
-      coverU coverP o (palU ∪ palP) mask hMaskIn l hsel
-    exact Nonempty.map
-      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 1))
-      (mkWord l hmany hmass ⟨y,hy,htouch⟩)
-  · intro Y Z R hY hZ hR l hsel hmany
-    obtain ⟨y,hy,hmass,htouch⟩ := twoScale_common_primary_point_stage2 site U P₀ Y Z R c
-      coverU coverP hY hZ hR o (palU ∪ palP) mask hMaskIn l hsel
-    exact Nonempty.map
-      (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2))
-      (mkWord l hmany hmass ⟨y,hy,htouch⟩)
+  exact (scheduled_common_sources (k := k) site U P₀ coverU coverP o palU palP mask
+      hMaskIn tensor dual basis request quote m₀ depth z (materialGridRadius n mesh)
+      (e + 2 * par.β) (materialCenterReserve h par.detLoss det) mkWord).2
+set_option backward.isDefEq.respectTransparency false in
+set_option maxRecDepth 5000 in
+set_option synthInstance.maxSize 4096 in
+set_option maxHeartbeats 4400000 in
+/-- Original four-stage interface, keeping the same joint witnesses. -/
+theorem twoSchedule_signed_room_carriers
+    [MeasurableSpace Cov] [BorelSpace Cov]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
+    (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
+    (carried : ∀ i, tsupport (atlas.part i) ⊆ win.window i)
+    (collar : MaterialPhaseCollar atlas win.window)
+    (posL : 0 < levelsL) (posR : 0 < levelsR) (m₀ : ℕ)
+    {A ε fee value graph row inverse α feeG : ℝ}
+    (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) (vn : 0 ≤ value)
+    (hg : 1 ≤ graph) (rn : 0 ≤ row) (up : 0 ≤ inverse) (ap : 0 < α) :
+    let depth := nativeGridFeedbackDepth n stage
+    let Jmax := quarticFeedbackOrder m₀ depth
+    ∃ rawRates : Fin 3 → MixedInverseRates,
+    ∃ kernels : Fin 3 → MaterialGridKernelCosts,
+    (∀ i : Fin 3, MaterialGridKernelCosts.rates basis (rawRates i) = rawRates i) ∧
+    ∃ det : ℝ, 1 ≤ det ∧
+    ∀ (par : PhysicalFeedbackParameters n stage),
+    ∀ (qL capL qR capR qW capW : ℕ) (gain : ℝ) (gainPos : 0 < gain) (reserve : ℝ≥0), 0 < reserve →
+    ∃ limit : Pos,
+    ∀ base : MixedPhysicalSite Reg L n M, base.atlas = atlas → base.window = win.window →
+    base.amplitude ≤ (limit : ℝ) →
+    (∀ (i j : L) (p y : M),
+      p ∈ base.window j → p ∈ base.window i → y ∈ (base.chart i).source →
+      (base.scale : ℝ) * dist (base.chart i y) (base.chart i p) ≤ ε →
+      y ∈ (base.chart j).source ∧
+        dist (base.chart j y) (base.chart j p) ≤ A * dist (base.chart i y) (base.chart i p)) →
+    let h := base.amplitude
+    let e := blockExponent stage
+    let halo := ((A + 1) * 2) * h ^ (e / 2 - par.β)
+    let ref := h ^ (e + 2 * par.β)
+    ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
+    ∀ {StationL : Fin levelsL → Type*} {StationR : Fin levelsR → Type*}
+      [∀ t, Fintype (StationL t)] [∀ t, Fintype (StationR t)] {StationW : Type*} [Fintype StationW],
+    let Addr := ((Σ t, StationL t) ⊕ (Σ t, StationR t)) ⊕ StationW
+    let degree : Addr → ℕ := Sum.elim (Sum.elim (fun _ => qL) (fun _ => qR)) (fun _ => qW)
+    let cap : Addr → ℕ := Sum.elim (Sum.elim (fun _ => capL) (fun _ => capR)) (fun _ => capW)
+    ∀ (size : ∀ i, Fin (cap i + 1)),
+    let slots := fun i => (size i).val
+    let BankL := fun t => Σ i : StationL t, Fin (slots (.inl (.inl ⟨t,i⟩)))
+    let BankR := fun t => Σ i : StationR t, Fin (slots (.inl (.inr ⟨t,i⟩)))
+    let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
+    let Extra := Σ i : StationW, Fin (slots (.inr i))
+    let Full := Key ⊕ Extra
+    let ticket : Full → Σ i, Fin (slots i) := Sum.elim (Sum.elim
+      (fun a => ⟨.inl (.inl ⟨a.1,a.2.1⟩),a.2.2⟩) (fun a => ⟨.inl (.inr ⟨a.1,a.2.1⟩),a.2.2⟩))
+      (fun b => ⟨.inr b.1,b.2⟩)
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
+    ∀ (V : Addr → Type*) [∀ i, NormedAddCommGroup (V i)] [∀ i, NormedSpace ℝ (V i)]
+      [∀ i, FiniteDimensional ℝ (V i)] [∀ i, MeasurableSpace (V i)] [∀ i, BorelSpace (V i)]
+      (body : ∀ i, Set (V i)) (law : ∀ i, Measure (body i)) [∀ i, IsFiniteMeasure (law i)]
+      (cells : ∀ i, Fin (slots i) → Set (body i)),
+    (∀ i l, MeasurableSet (cells i l) ∧ 2 * (reserve : ℝ) ≤ (law i).real (cells i l)) →
+    (∀ i, JointMomentCells (body i) (law i) (degree i) (slots i) (cells i)) →
+    let Rule := fun i => PositiveMomentRule (samplingProbability (law i))
+      (polynomialMoments (polynomialMomentExponent (σ := Axes (V i)) (degree i))
+        (coords (body i))) (slots i)
+    let Θ := fun a : Full => ↥(body (ticket a).1)
+    let μ := fun a : Full => law (ticket a).1
+    ∀ (owner₀ : Full → L) (center₀ point₀ : Full → X) (active₀ : Full → Set X)
+      (pencil₀ : Full → Cov → Matrix (Fin n) (Fin n) ℝ),
+    (∀ a, Continuous (fun ξ => (pencil₀ a ξ).det)) →
+    ∀ (ordBad : ∀ a, Set (Θ a))
+      (drawField : ∀ a : Full, Θ a → X → Cov),
+    let zone := historyVisibleZone base.chart owner₀ point₀ active₀ halo
+    let chart₀ := fun a => base.chart (owner₀ a)
+    let frozenOf := fun a b (θ : Θ b) =>
+      let cross := ((chart₀ b) : M → X) ∘ ((chart₀ a).symm : X → M)
+      (drawField b θ (cross (point₀ a))).comp (fderiv ℝ cross (point₀ a))
+    (∀ a b, Measurable (frozenOf a b)) →
+    (∀ a, closedBall (center₀ a) (8 * (u : ℝ)) ⊆ active₀ a) →
+    (∀ a, closedBall (center₀ a) (8 * (u : ℝ)) ⊆
+      (chart₀ a).target ∩ (chart₀ a).symm ⁻¹' base.window (owner₀ a)) →
+    ∀ (m : ℕ) (pair : ℝ≥0),
+    (∀ a, (zone a).card ≤ m) →
+    (∀ a, (μ a).real (ordBad a) ≤ reserve) →
+    let slope := e/8192
+    let fast := h^(e + 2*slope)
+    let tol := gain*h^(par.η+4*slope)
+    let wave : Full → ℝ := Sum.elim (fun b => (width b)^2) (fun _ => fast)
+    let atTime : Full → ℝ := Sum.elim (fun _ => ref) (fun _ => fast)
+    let atFloor : Full → ℝ := Sum.elim (fun _ => h^par.detLoss) (fun _ => tol)
+    let tagged := fun w : Full →₀ ℤ => ∃ k : Extra, Sum.inr k ∈ w.support
+    let fresh := fun a : Full => ∃ k : Extra, a = Sum.inr k
+    (∀ a b : Key, Sum.inl a ∈ zone (.inl a) → Sum.inl b ∈ zone (.inl a) →
+      a ≠ b → ref ≤ (width a)^2 → (width a)^2 ≤ h^e →
+      ref ≤ (width b)^2 → (width b)^2 ≤ h^e →
+      ∀ u v : ℤ, u ≠ 0 → v ≠ 0 → ∀ shift : Cov,
+        ((μ (.inl a)).prod (μ (.inl b))).real {x : Θ (.inl a) × Θ (.inl b) |
+          |(pencil₀ (.inl a) (shift +
+             ((u:ℝ)*(ref/(width a)^2)) • frozenOf (.inl a) (.inl a) x.1 +
+             ((v:ℝ)*(ref/(width b)^2)) • frozenOf (.inl a) (.inl b) x.2)).det| ≤
+            h^par.detLoss} ≤ pair) →
+    (∀ k : Extra, ∀ b : Full, Sum.inr k ∈ zone (.inr k) → b ∈ zone (.inr k) →
+      Sum.inr k ≠ b → ∀ c₁ c₂ : ℝ, 1 ≤ |c₁| → h^(2*slope) ≤ |c₂| → ∀ shift : Cov,
+        ((μ (.inr k)).prod (μ b)).real {x : Θ (.inr k) × Θ b |
+          |(pencil₀ (.inr k) (shift + c₁ • frozenOf (.inr k) (.inr k) x.1 +
+            c₂ • frozenOf (.inr k) b x.2)).det| ≤ tol} ≤ pair) →
+    Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) *
+      ((4 * (82 * m ^ 4) : ℕ) + 1 : ℝ) < 1 →
+    ∃ pick : ∀ a : Full, Θ a, ∃ packet : ∀ i, Rule i,
+      (∀ i, slots i ≤ cap i ∧
+        (∑ j, (law i).real univ * (packet i).weight j) = (law i).real univ ∧
+        ∀ j, (packet i).node j ∈ cells i j) ∧
+      (∀ a, (packet (ticket a).1).node (ticket a).2 = pick a ∧ pick a ∉ ordBad a) ∧
+      (∀ w : Full →₀ ℤ, tagged w → 2 ≤ w.support.card →
+        (∑ i ∈ w.support, |(w i:ℝ)|) ≤ 4 →
+        (∀ a ∈ w.support, ∀ b ∈ w.support, b ∈ zone a) →
+        (∑ b ∈ w.support, |(w b:ℝ) * (fast / wave b)|) ≤ 4 ∧
+        ∃ k : Extra, Sum.inr k ∈ w.support ∧ tol <
+          |(pencil₀ (.inr k) (∑ b ∈ w.support, ((w b:ℝ) * (fast / wave b)) •
+            frozenOf (.inr k) b ((packet (ticket b).1).node (ticket b).2))).det|) ∧
+      let owner := fun b : Key => owner₀ (.inl b)
+      let center := fun b : Key => center₀ (.inl b)
+      let point := fun b : Key => point₀ (.inl b)
+      let active := fun b : Key => active₀ (.inl b)
+      let pencil := fun b : Key => pencil₀ (.inl b)
+      let chart := fun b : Key => chart₀ (.inl b)
+      let draw := fun b : Key => drawField (.inl b) (pick (.inl b))
+      ∀ (familyL : Fin levelsL → PhysicalBand n M)
+        (sL : Fin levelsL → ℝ) (countR : Fin levelsR → ℕ)
+        (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
+        (slotR : ∀ t, Fin (countR t) ↪ BankR t),
+      (∀ t j, (familyL t).wavelength j = (bandWidth par levelsL h (t.val + 1)) ^ 2) →
+      let familyR : Fin levelsR → PhysicalBand n M := fun t =>
+        { count := countR t
+          primary := {
+            realPosition := fun _ _ => 0
+            imagPosition := fun _ _ => 0
+            realSmooth := fun _ => contMDiff_const
+            imagSmooth := fun _ => contMDiff_const }
+          wavelength := fun _ => (bandWidth par levelsR h (t.val + 1)) ^ 2
+          normals := 0
+          field := Fin.elim0 }
+      let idx := twoScaleRetainedIndex familyL familyR slotL slotR
+      let U := PhysicalBand.total familyL sL
+      let srcL := fun j => owner (idx (Sum.inl j))
+      let srcR := fun j => owner (idx (Sum.inr j))
+      let letterL := fun j => draw (idx (Sum.inl j)) (point (idx (Sum.inl j)))
+      let letterR := fun j => draw (idx (Sum.inr j)) (point (idx (Sum.inr j)))
+      let offsetL := fun j => -(letterL j (point (idx (Sum.inl j))))
+      let offsetR := fun j => -(letterR j (point (idx (Sum.inr j))))
+      let φ := twoScalePad
+        (fun j => (collar.affine base.center base.scale (srcL j) (letterL j) (offsetL j)).phase)
+        (fun j => (collar.affine base.center base.scale (srcR j) (letterR j) (offsetR j)).phase) 0
+      let tune := twoScalePad (PhysicalBand.wave familyL) (PhysicalBand.wave familyR) 1
+      let site := base.withMaterialPhases φ tune
+      ∀ (coverU : MixedPrimaryCover site U),
+      (∀ j, let a := idx (Sum.inl j)
+        point a ∈ (chart a).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+        (∀ x ∈ (site.chart (coverU.source j)).symm '' coverU.body j,
+          x ∈ site.window (owner a) ∧ ‖chart a x - point a‖ ≤ width a * (2 / h ^ par.β)) ∧
+        ∀ p ∈ closedBall (center a) (8 * (u : ℝ)), ‖draw a p‖ ≤ value ∧
+          ‖letterL j - draw a p‖ ≤ (fee / (u : ℝ)) * dist (point a) p) →
+      (∀ j, let a := idx (Sum.inr j)
+        point a ∈ (chart a).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+        ∀ p ∈ closedBall (center a) (8 * (u : ℝ)), ‖draw a p‖ ≤ value ∧
+          ‖letterR j - draw a p‖ ≤ (fee / (u : ℝ)) * dist (point a) p) →
+      ∀ {order Q : ℕ}, Jmax ≤ order → Jmax ≤ Q →
+      ∀ (N : ∀ a, NormalMeanChart S k base.reference (chart a) base.σ)
+        (metric : S ≃L[ℝ] StrongDual ℝ S) (domain : Key → Set X),
+      (∀ a, (N a).stress = tensor ∧
+        PurchasedNormalRowBounds (N a) metric order (domain a) (128 * (u : ℝ)) row inverse ∧
+        closedBall (center a) (8 * (u : ℝ)) ⊆ domain a ∧ domain a ⊆ (N a).domain) →
+      (∀ a : Key,
+        ∃ old : ((N a).row (point a)).ker ≃ₗᵢ[ℝ] X, ∀ ξ : Cov,
+          |(pencil a ξ).det| ≤ graph * |(materialGridCenterMatrix tensor dual basis
+            ((N a).row (point a)) old ξ).det|) →
+      (∀ o : L, let G := site.G ∘ ((site.chart o).symm : X → M)
+        (∀ z ∈ site.obs o, ∀ w : X, α ^ 2 * ‖w‖ ^ 2 ≤ ‖fderiv ℝ G z w‖ ^ 2) ∧
+        (∀ j ≤ Q, ∀ z ∈ site.obs o, (Real.sqrt ref) ^ j * ‖iteratedFDeriv ℝ (j + 1) G z‖ ≤ feeG)) →
+      ∀ (origins : L → X) (mesh : Pos), (mesh : ℝ) = Real.sqrt (h ^ e) →
+      ∀ (o : L) (cell : Fin n → ℤ),
+      let z := nativeGridCenter (origins o) mesh cell
+      let ball₀ := closedBall z (materialGridRadius n mesh)
+      let mask := physicalGridSourceBody site.atlas site.center site.scale origins mesh o cell
+      let winCell := nativeGridPaletteWindow site origins mesh o cell
+      let palU := fourierCellPrimaryPalette site U coverU o winCell
+      ball₀ ⊆ site.obs o →
+      ((∀ l ∈ selectedReturnWordSet palU 2 mask (site.forcing U U U 0 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 0) (kernels 0)
+          (quarticFeedbackSourceOrder m₀ depth 0) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) ∧
+      (∀ Y : MixedPhysicalWeight Reg n M, site.uses Y (site.forcing U U U 0) →
+       ∀ l ∈ selectedReturnWordSet palU 3 mask (site.forcing U Y U 1 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 1) (kernels 1)
+          (quarticFeedbackSourceOrder m₀ depth 1) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det)))) ∧
+      ∀ (sR : Fin levelsR → ℝ)
+        (response : Fin levelsR → PhysicalBand n M)
+        (same : ∀ t, (response t).count = (familyR t).count),
+      (∀ t j, (response t).wavelength j = (bandWidth par levelsR h (t.val + 1)) ^ 2) →
+      let loaded := fun t => scheduledReload (familyR t) (response t) (same t)
+      let installedIndex := twoScaleRetainedIndex familyL loaded slotL slotR
+      let fromKey := fun a => (collar.affine base.center base.scale (owner a)
+        (draw a (point a)) (-(draw a (point a) (point a)))).phase
+      loaded = response ∧
+      PhysicalBand.read loaded = PhysicalBand.read familyR ∧
+      historyRetainedIndex loaded slotR = historyRetainedIndex familyR slotR ∧
+      installedIndex = idx ∧
+      (∀ j, let a := installedIndex j
+        (packet (ticket (.inl a)).1).node (ticket (.inl a)).2 = pick (.inl (idx j))) ∧
+      (twoScalePad (fun j => fromKey (installedIndex (Sum.inl j)))
+        (fun j => fromKey (installedIndex (Sum.inr j))) 0 = φ) ∧
+      (twoScalePad (PhysicalBand.wave familyL) (PhysicalBand.wave loaded) 1 = tune) ∧
+      let P₀ := relabelToRight (PhysicalBand.total loaded sR)
+      ∀ (coverP : MixedPrimaryCover site P₀),
+      (∀ j, let a := idx (Sum.inr j)
+        ∀ x ∈ (site.chart (coverP.source j)).symm '' coverP.body j,
+          x ∈ site.window (owner a) ∧ ‖chart a x - point a‖ ≤ width a * (2 / h ^ par.β)) →
+      let palP := fourierCellPrimaryPalette site P₀ coverP o winCell
+      ∀ c : ℝ, let P := scaleMixedWeight P₀ c
+      (∀ l ∈ selectedReturnWordSet (palU ∪ palP) 3 mask (site.forcing U P U 1 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 1) (kernels 1)
+          (quarticFeedbackSourceOrder m₀ depth 1) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) ∧
+      (∀ Y Z R : MixedPhysicalWeight Reg n M,
+        site.uses Y (site.forcing U U U 0) →
+        site.uses Z (site.forcing U Y U 1) →
+        site.uses R (site.forcing U P U 1) →
+        ∀ l ∈ selectedReturnWordSet (palU ∪ palP) 4 mask
+          (site.forcing U (appendMixedWeight Y P) (appendMixedWeight Z R) 2 o),
+        2 ≤ l.support.card →
+        Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 2) (kernels 2)
+          (quarticFeedbackSourceOrder m₀ depth 2) o l z
+          (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) := by
+  intro depth Jmax
+  obtain ⟨raw,kernels,stable,det,one,serve⟩ :=
+    twoSchedule_signed_room_carriers_with_old (k := k) (stage := stage) (feeG := feeG)
+      tensor dual basis atlas win carried collar posL posR m₀ big ep fnn vn hg rn up ap
+  refine ⟨raw,kernels,stable,det,one,?_⟩
+  intro par qL capL qR capR qW capW gain good reserve rp
+  obtain ⟨limit,work⟩ := serve par qL capL qR capR qW capW gain good reserve rp
+  refine ⟨limit,?_⟩
+  intro base eq₁ eq₂ small near₀ h e halo ref u fixed
+    StationL StationR _ _ StationW _ Addr degree cap size slots BankL BankR Key Extra Full ticket width
+    V _ _ _ _ _ body law lawFinite cells paid exactness Rule Θ μ
+    owner center point active pencil cont ordBad draw zone chart₀ frozen
+    meas window₈ onChart m pair neighbors ordinary slope fast tol wave atTime atFloor tagged fresh
+    oldPair shortPair hLLL
+  obtain ⟨pick,packet,bill,nodes,_,short,carrier⟩ :=
+    work base eq₁ eq₂ small near₀ u fixed (StationL:=StationL) (StationR:=StationR)
+      (StationW:=StationW) size V body law cells paid exactness owner center point active pencil
+      cont ordBad draw meas window₈ onChart m pair neighbors ordinary oldPair shortPair hLLL
+  exact ⟨pick,packet,bill,nodes,short,carrier⟩
+
+#print axioms twoSchedule_signed_room_carriers_with_old
 #print axioms twoSchedule_signed_room_carriers
 
 end DirectCarrierDischarge
