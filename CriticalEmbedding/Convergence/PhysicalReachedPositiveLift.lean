@@ -421,6 +421,42 @@ theorem exists_positive_source_lift
   have packed := positiveComposeJet op inside held raised
   exact positiveComposeJet op inside frames packed
 
+/-- Read the projection and its derivative in the same paid material chart.
+The first derivative of the row has an undivided fee because both widths of
+the purchased carrier are b. -/
+theorem exists_paid_material_projection_jets
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (J : ℕ) (R₀ R_B : ℝ) (hr : 0 ≤ R₀) :
+    ∃ P D : ℝ, 0 ≤ P ∧ 0 ≤ D ∧ ∀ (b : Pos), (b:ℝ) ≤ 1 →
+      ∀ (μ cG G₀ F₀ E₀ : ℝ) («G» : X → Y)
+        (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (O Z : Set X),
+      IsOpen O → Z ⊆ O →
+      PhysicalSourceRowGeometry j μ «G» frame strength O Z b b (J+1) cG G₀ R₀ R_B F₀ E₀ →
+      let B := physicalMaterialShapeRow j μ «G» frame strength
+      let proj := fun x ↦ metricKernelProjection met (B x)
+      ForcingJet J b O Z proj P ∧ ForcingJet J b O Z (fderiv ℝ proj) D := by
+  let rate := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*R₀
+  have rn := mul_nonneg (norm_nonneg (Coefficients.ReachedShape.assembleShapeRows q j)) hr
+  obtain ⟨p,d,pn,dn,paid⟩ := exists_metricKernelProjection_field_and_derivative_price
+    (n:=n) (W:=Q) met positive R_B rate rn J
+  refine ⟨p,d,pn,dn,?_⟩
+  intro b unit μ cG G₀ F₀ E₀ «G» frame strength O Z ho hz geo B proj
+  have derivative : ForcingJet J b O Z (fderiv ℝ B) rate := by
+    apply ForcingJet.derivative ho geo.rowSmooth rn
+    intro k hk x hx
+    have original := material_positive j geo ho hz (k+1) (by omega) (by omega) x hx
+    apply (mul_le_mul_right₀ b.property).mp
+    calc
+      _ = (b:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) B x‖ := by rw [pow_succ]; ring
+      _ ≤ _ := by simpa only [rate,mul_assoc] using original
+  refine paid b O Z B ho hz unit geo.onto geo.rowSmooth ?_ derivative
+  intro x hx
+  refine ⟨metricRowRightInverse Riesz (B x),?_,geo.inverse x hx⟩
+  exact ContinuousLinearMap.ext (metricRowRightInverse_rightInverse Riesz
+    (fun v hv ↦ real_inner_self_pos.mpr hv) (B x) (geo.onto x (hz hx)))
+
+#print axioms exists_paid_material_projection_jets
+
 #print axioms material_positive
 #print axioms exists_positive_source_lift
 end ReachedNormal

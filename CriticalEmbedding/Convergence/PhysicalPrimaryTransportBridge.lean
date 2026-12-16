@@ -3077,20 +3077,21 @@ variable {S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [Finite
 /-- The installed first-jet floor pays the tangent inverse at the same width
 as the divided Hessian. These two fields determine the entire constant-covector
 Christoffel stress, including its zeroth and all spatial derivative orders. -/
-theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw
+private theorem tangent_and_constant_stress_exact_price
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ H : ℝ) (hc : 0<cG) (hg : 0≤G₀) (hH : 0≤H) :
-    ∃ R C : ℝ, 0≤R ∧ 0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
+    let R := (2:ℝ)^N*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+    let C := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*H)
+    0≤R ∧ 0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
       ∀ («G» : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X),
       IsOpen O → Z⊆O → ∀ R₀ R_B F₀ E₀ : ℝ,
       PhysicalSourceRowGeometry j μ «G» frame strength O Z b b N cG G₀ R₀ R_B F₀ E₀ →
       ForcingJet N b O Z (ShapeResponse.rawHessian «G») H →
       ForcingJet N b O Z (fun x => freeGramRightInverse (fderiv ℝ «G» x)) R ∧
       ∀ a : X, ForcingJet N b O Z (homogeneousStress j «G» (fun _ => a)) (C*‖a‖) := by
-  let R := (2:ℝ)^N*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
-  let C := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*H)
+  intro R C
   have hr : 0≤R := mul_nonneg (mul_nonneg (by positivity) hg)
     (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
-  refine ⟨R,C,hr,mul_nonneg (norm_nonneg (integerFeedbackStressRead j)) (mul_nonneg (mul_nonneg (by positivity) hr) hH),?_⟩
+  refine ⟨hr,mul_nonneg (norm_nonneg (integerFeedbackStressRead j)) (mul_nonneg (mul_nonneg (by positivity) hr) hH),?_⟩
   intro b μ _ _ «G» frame strength O Z op inside R₀ R_B F₀ E₀ geo raw
   let A := fderiv ℝ «G»
   let Riesz := fun x => freeGramRightInverse (A x)
@@ -3133,6 +3134,54 @@ theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw
   change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm «G» (fun _ => a) x) = _
   rw [same,map_smul,smul_smul]
   norm_num <;> rfl
+
+theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ H : ℝ) (hc : 0<cG) (hg : 0≤G₀) (hH : 0≤H) :
+    ∃ R C : ℝ, 0≤R ∧ 0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
+      ∀ («G» : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X),
+      IsOpen O → Z⊆O → ∀ R₀ R_B F₀ E₀ : ℝ,
+      PhysicalSourceRowGeometry j μ «G» frame strength O Z b b N cG G₀ R₀ R_B F₀ E₀ →
+      ForcingJet N b O Z (ShapeResponse.rawHessian «G») H →
+      ForcingJet N b O Z (fun x => freeGramRightInverse (fderiv ℝ «G» x)) R ∧
+      ∀ a : X, ForcingJet N b O Z (homogeneousStress j «G» (fun _ => a)) (C*‖a‖) := by
+  have bought := tangent_and_constant_stress_exact_price (k:=k) j N cG G₀ H hc hg hH
+  let R := (2:ℝ)^N*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+  let C := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*H)
+  exact ⟨R,C,bought⟩
+
+/-- The observation order itself buys the needed raw Hessian, keeping the
+single width loss explicit in the connection price. The common multiplier
+is fixed before the width and chart are chosen. -/
+theorem PhysicalSourceRowGeometry.constant_stress_jets_from_position
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ : ℝ) (hc : 0<cG) (hg : 0≤G₀) :
+    ∃ C : ℝ,0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
+      ∀ («G» : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X),
+      IsOpen O → Z⊆O → ∀ R₀ R_B F₀ E₀ : ℝ,
+      PhysicalSourceRowGeometry j μ «G» frame strength O Z b b (N+1) cG G₀ R₀ R_B F₀ E₀ →
+      ∀ a : X, ForcingJet N b O Z (homogeneousStress j «G» (fun _ => a)) (C*‖a‖/(b:ℝ)) := by
+  let R := (2:ℝ)^N*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+  let C := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*G₀)
+  have early := tangent_and_constant_stress_exact_price (k:=k) j N cG G₀ G₀ hc hg hg
+  refine ⟨C,early.2.1,?_⟩
+  intro b μ positive unit «G» frame strength O Z op inside R₀ R_B F₀ E₀ geo a
+  have hH : 0≤G₀/(b:ℝ) := div_nonneg hg b.property.le
+  have dg : ContDiffOn ℝ ∞ (fderiv ℝ «G») O := geo.smooth.fderiv_of_isOpen op (by simp)
+  have hess : ForcingJet N b O Z (ShapeResponse.rawHessian «G») (G₀/(b:ℝ)) := by
+    change ForcingJet N b O Z (fderiv ℝ (fderiv ℝ «G»)) (G₀/(b:ℝ))
+    apply ForcingJet.derivative op dg hH
+    intro k hk x hx
+    apply (le_div_iff₀ b.property).2
+    calc
+      _ = (b:ℝ)^(k+1) * ‖iteratedFDeriv ℝ (k+1+1) «G» x‖ := by
+        rw [norm_iteratedFDeriv_fderiv,pow_succ]; ring
+      _ ≤ _ := geo.position (k+1) (by omega) x hx
+  have bought := (tangent_and_constant_stress_exact_price (k:=k)
+    j N cG G₀ (G₀/(b:ℝ)) hc hg hH).2.2 b μ positive unit «G» frame strength O Z op inside
+      R₀ R_B F₀ E₀ (geo.lower (Nat.le_succ _)) hess
+  refine (bought.2 a).increase (le_of_eq ?_)
+  dsimp only [C,R]
+  ring
+
 
 theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ H : ℝ) (hc : 0<cG) (hg : 0≤G₀) (hH : 0≤H) :

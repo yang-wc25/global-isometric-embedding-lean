@@ -1296,6 +1296,73 @@ theorem MaterialHaarRoom.ordinary_offset_wide_room_rectangles
   simpa only [rem₁,rem₂,mul_add] using add_le_add plus minus
 
 
+/-- Consume the original paid physical shape, rather than a separately
+asserted projector or connection window. The output is still the remainder
+of the registered measured slot. -/
+theorem MaterialHaarRoom.ordinary_offset_wide_room_of_geometry
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (slot:Fin P.count) (c:X)
+    (t:body (P.sheet slot) (P.arity slot)) (q:(N₁.row c).ker)
+    (met:VG ≃L[ℝ] StrongDual ℝ VG) (fixed:N₁.metric = fun _ ↦ met)
+    (positive:∀ u:VG,u≠0→0<met u u)
+    (σpos:0<σ₁) (σunit:σ₁≤1)
+    (b:OffsetPos) (J:ℕ) (cG G₀ R₀ R_B F₀ E₀ V:ℝ)
+    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V)
+    {O I:Set X} (op:IsOpen O) (hi:IsOpen I) (hc:c∈I)
+    (inside:closedBall c (b:ℝ)⊆O) (domain:O⊆N₁.domain)
+    (κ:X→ℝ) (Fχ:ℝ) (support:tsupport κ⊆closedBall c (b:ℝ))
+    (flat:∀x∈I,κ x=1) (cut:ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ Fχ)
+    (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1)
+    (right:‖(P.original slot).angular.right
+      (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
+    (geo:PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm:X→M))
+      N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
+      O (closedBall c (b:ℝ)) b b (J+2) cG G₀ R₀ R_B F₀ E₀) :
+    ∃ K:ℝ,0≤K ∧ ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
+      let pos := P.ordinaryOffsetSymbols slot c t q 1
+      let neg := P.ordinaryOffsetSymbols slot c t q (-1)
+      let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
+      let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
+      (1+‖y‖)^k*(‖iteratedFDeriv ℝ l rem₁ y‖+‖iteratedFDeriv ℝ l rem₂ y‖) ≤
+        (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K*
+          (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
+  let G := F₁ ∘ (chart.symm:X→M)
+  let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)
+  let B := physicalMaterialShapeRow N₁.stress σ₁ G N₁.frame str
+  let Z := closedBall c (b:ℝ)
+  let proj := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
+  let trueProj := fun x ↦ metricKernelProjection met (B x)
+  obtain ⟨H,D,hH,hD,buy⟩ := Convergence.ReachedNormal.exists_paid_material_projection_jets
+    (q:=dim₀) N₁.stress met positive (J+1) R₀ R_B r0
+  have scene := buy b small σ₁ cG G₀ F₀ E₀ G N₁.frame str O Z op inside geo
+  have same : EqOn proj trueProj O := by
+    intro x hx
+    have row := normalChart_physical_shape N₁ x (domain hx)
+      (geo.smooth.contDiffAt (op.mem_nhds hx))
+    change metricKernelProjection (N₁.metric x) (N₁.row x) = metricKernelProjection met (B x)
+    rw [show N₁.metric x=met from congrFun fixed x,show N₁.row x=B x from row]
+  have projJ : ForcingJet J b O Z proj H :=
+    ForcingJet.congr op inside ⟨scene.1.smooth,scene.1.smooth.of_le (by simp),hH,
+      fun l hl x hx ↦ scene.1.budget.2.2 l (hl.trans (Nat.le_succ _)) x hx⟩ same
+  have projD : ForcingJet (J+1) b O Z (fderiv ℝ proj) D :=
+    ForcingJet.congr op inside scene.2 fun x hx ↦ (same.eventuallyEq_of_mem (op.mem_nhds hx)).fderiv_eq
+  obtain ⟨C,hC,conn⟩ := PhysicalSourceRowGeometry.constant_stress_jets_from_position
+    (k:=dim₀) N₁.stress J cG G₀ imm g0
+  let β := (P.original slot).angular.right (c,(P.original slot).offset c+P.samplingRadius • t.val)
+  have paid (i : Fin 2) : ForcingJet J b O Z (homogeneousStress N₁.stress G
+      (fun _ ↦ (InnerProductSpace.toDual ℝ X).symm (β i))) ((C*V)/(b:ℝ)) := by
+    have original := conn b σ₁ σpos σunit G N₁.frame str O Z op inside R₀ R_B F₀ E₀
+      (geo.lower (Nat.le_succ _)) ((InnerProductSpace.toDual ℝ X).symm (β i))
+    refine original.increase (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hC) b.property.le)
+    rw [LinearIsometryEquiv.norm_map]
+    exact (norm_le_pi_norm β i).trans right
+  exact P.ordinary_offset_wide_room_rectangles slot c t q b J H D (C*V) op hi hc inside κ Fχ
+    support flat cut d hd fit small projJ projD paid
+
+#print axioms MaterialHaarRoom.ordinary_offset_wide_room_of_geometry
+
 #print axioms MaterialHaarRoom.ordinary_offset_wide_room_rectangles
 
 end PaidWideOrdinaryOffsets

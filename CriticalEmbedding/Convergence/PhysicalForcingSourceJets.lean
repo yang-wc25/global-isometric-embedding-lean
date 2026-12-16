@@ -1815,6 +1815,79 @@ theorem exists_metricKernelProjection_field_jet_price {W : Type*}
   obtain ⟨R,right,paid⟩ := sections x hx
   exact outer (row x) R right paid
 
+/-- The same physical row yields both the projection and its derivative.
+Taking the derivative after the composition estimate would divide by the
+observing width and lose the Picard gain; here the genuine row derivative is
+inserted as a separate purchased factor in the chain rule. -/
+theorem exists_metricKernelProjection_field_and_derivative_price {W : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (R_B Mrow : ℝ) (hM : 0 ≤ Mrow) (N : ℕ) :
+    ∃ P Q : ℝ, 0 ≤ P ∧ 0 ≤ Q ∧ ∀ (b : Pos) (O Z : Set X) (row : X → S →L[ℝ] W),
+      IsOpen O → Z ⊆ O → (b:ℝ) ≤ 1 →
+      (∀ x ∈ O, Surjective (row x)) → ContDiffOn ℝ ∞ row O →
+      (∀ x ∈ Z, ∃ R : W →L[ℝ] S, (row x).comp R = ContinuousLinearMap.id ℝ W ∧ ‖R‖ ≤ R_B) →
+      ForcingJet N b O Z (fderiv ℝ row) Mrow →
+      let proj := fun x ↦ metricKernelProjection met (row x)
+      ForcingJet N b O Z proj P ∧ ForcingJet N b O Z (fderiv ℝ proj) Q := by
+  let op := (metricKernelProjection met : (S →L[ℝ] W) → (S →L[ℝ] S))
+  let Full := {B : S →L[ℝ] W | Surjective B}
+  have openFull : IsOpen Full := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro B hB
+    let R := metricRowRightInverse met B
+    have right := metricRowRightInverse_rightInverse met positive B hB
+    have eq : B.comp R = ContinuousLinearMap.id ℝ W := ContinuousLinearMap.ext right
+    have inv : (B.comp R).IsInvertible := by
+      rw [eq]
+      exact ⟨ContinuousLinearEquiv.refl ℝ W,rfl⟩
+    have chain : Continuous (fun T : S →L[ℝ] W ↦ T.comp R) := continuous_id.clm_comp_const R
+    have near : ∀ᶠ T : S →L[ℝ] W in 𝓝 B, (T.comp R).IsInvertible :=
+      chain.continuousAt.preimage_mem_nhds inv.eventually_nhds
+    filter_upwards [near] with T hT
+    exact fun w ↦ ⟨R ((T.comp R).inverse w),hT.self_apply_inverse w⟩
+  have smooth : ContDiffOn ℝ ∞ op Full :=
+    contDiffOn_metricKernelProjection (fun _ ↦ met) id contDiffOn_const contDiffOn_id
+      (fun _ _ ↦ positive) (fun _ h ↦ h)
+  let Dop := fderiv ℝ op
+  have dsmooth : ContDiffOn ℝ ∞ Dop Full := smooth.fderiv_of_isOpen openFull (by simp)
+  obtain ⟨P,pn,projPrice⟩ := exists_metricKernelProjection_field_jet_price (n:=n)
+    (W:=W) met positive R_B Mrow N
+  obtain ⟨C,cn,derivPrice⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
+    (W:=W) met positive R_B (N+1)
+  obtain ⟨E,en,compose⟩ := ForcingJet.exists_weighted_composition_price (n:=n) Dop N C Mrow cn
+  refine ⟨P,(2:ℝ)^N*E*Mrow,pn,by positivity,?_⟩
+  intro b O Z row ho hz unit onto reg sections dr proj
+  have scaled (k : ℕ) (kp : 1≤k) (hk : k≤N) (x : X) (hx : x∈Z) :
+      (b:ℝ)^k*‖iteratedFDeriv ℝ k row x‖ ≤ Mrow := by
+    cases k with
+    | zero => omega
+    | succ k =>
+        rw [pow_succ,←norm_iteratedFDeriv_fderiv]
+        exact (mul_le_mul_of_nonneg_right (dr.budget.2.2 k (by omega) x hx) b.property.le).trans
+          (mul_le_of_le_one_right hM unit)
+  have good : MapsTo row O Full := fun x hx ↦ onto x hx
+  have full := compose b O Z row ho hz reg (dsmooth.comp reg good) scaled (by
+    intro x hx
+    obtain ⟨R,hr,hp⟩ := sections x hx
+    have outer := derivPrice (row x) R hr hp
+    refine ⟨dsmooth.contDiffAt (openFull.mem_nhds (good (hz hx))),?_⟩
+    intro k hk
+    change ‖iteratedFDeriv ℝ k (fderiv ℝ op) (row x)‖ ≤ C
+    rw [norm_iteratedFDeriv_fderiv]
+    exact outer.2 (k+1) (by omega))
+  refine ⟨projPrice b O Z row ho hz onto reg scaled sections,?_⟩
+  have paid := ForcingJet.bilinear ho hz
+    (ContinuousLinearMap.compL ℝ X (S →L[ℝ] W) (S →L[ℝ] S))
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) full dr
+  refine ForcingJet.congr ho hz paid ?_
+  intro x hx
+  exact fderiv_comp x
+    ((smooth.contDiffAt (openFull.mem_nhds (good hx))).differentiableAt (by simp))
+    ((reg.contDiffAt (ho.mem_nhds hx)).differentiableAt (by simp))
+
+#print axioms exists_metricKernelProjection_field_and_derivative_price
+
 section VaryingMetricProjection
 local notation "EndS" => (S →L[ℝ] S)
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
