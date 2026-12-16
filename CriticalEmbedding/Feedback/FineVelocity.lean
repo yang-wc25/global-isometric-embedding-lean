@@ -88,6 +88,185 @@ theorem registered_fine_slow_velocity_sharp
         ((Nat.le_succ _).trans order)) (by positivity))) nn
   exact ⟨row.1.increase (enough.trans pay),row.2.increase (enough.trans pay)⟩
 
+
+/-- Both demodulated velocity rows of the field actually returned by the
+visits, carrying their original mass multiplier. The plus-one clock of the
+returned weight agrees with the doubled visit clock at the original band. -/
+theorem registered_weighted_return_velocity
+    {J ℓ k : ℕ} (par : PhysicalFeedbackParameters n k)
+    (fee solution : Fin (ℓ+1)→ℝ) (nf : ∀p,0≤fee p) (ns : ∀p,0≤solution p)
+    (initial : ℝ) (start : 0 ≤ initial) (P freq : ℝ) (np : 0 ≤ P)
+    (h : ℝ) (hp : 0<h) (unit : h≤1)
+    (e : OpenPartialHomeomorph M X) (chart : e ∈ maximalAtlas IM ∞ M)
+    (F H : ℕ→M→Y) (d b : Pos) (short : (b:ℝ)≤1)
+    (clock : (b:ℝ)^2=2*(d:ℝ)^2)
+    (c : X) (ξ : StrongDual ℝ X) (hf : ‖ξ‖≤freq)
+    {O : Set X} (op : IsOpen O) (target : O⊆e.target)
+    (mag : ℝ) (magNN : 0≤mag)
+    {W : QuarticWeight n M} (a : Fin W.count)
+    (φ : (ℕ⊕ℕ)→X→ℝ) (wave : (ℕ⊕ℕ)→ℝ) (label : Fin W.count→(ℕ⊕ℕ)→₀ℤ)
+    (key : ℕ⊕ℕ) (named : label a=Finsupp.single key 1)
+    (letter : EqOn (φ key) (fun x=>ξ (x-c)) O)
+    (waveEq : wave key=(d:ℝ)^2)
+    (real : W.realField a=∑ p∈Finset.range (ℓ+1),mag • F p)
+    (imag : W.imagField a=∑ p∈Finset.range (ℓ+1),mag • H p) :
+    let vals:=registeredFineValues fee h par.η (7*(blockExponent k/5120)) initial
+    let carrier:=materialIntegerPhase (Finsupp.single () (2:ℤ))
+      (fun _ : Unit=>fun y=>ξ (y-c)) (fun _=>(b:ℝ)^2)
+    (∀ i:Fin (ℓ+1),
+      let price:=P*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val)
+      ∃ re im : X→Y, ForcingJet J b O O re price ∧ ForcingJet J b O O im price ∧
+        ∀ x∈O,F i.val (e.symm x)=(carrier x).re • re x+(-(carrier x).im) • im x ∧
+          H i.val (e.symm x)=(carrier x).im • re x+(carrier x).re • im x) →
+    let base:=∑ p:Fin (ℓ+1),solution p*(registeredFineValues fee 1 par.η (7*(blockExponent k/5120)) initial) p.val
+    let K:=(1+(2:ℝ)^J*(2*freq))*(P*base)
+    let T:=WeightCarrierTable.integer W label φ wave
+    0≤K ∧ ∀ N : ℕ,N+1≤J →
+      ForcingJet N b O O (fun x=>(fullIntegerVelocityOperators T e x (some a)).1) (mag*K*h^(-par.η)) ∧
+      ForcingJet N b O O (fun x=>(fullIntegerVelocityOperators T e x (some a)).2) (mag*K*h^(-par.η)) := by
+  intro vals carrier jets base K T
+  let U := fun p:ℕ=>mag • F p
+  let V := fun p:ℕ=>mag • H p
+  have rows (i:Fin (ℓ+1)) :
+      let price:=(mag*P)*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val)
+      ∃ re im:X→Y,ForcingJet J b O O re price ∧ ForcingJet J b O O im price ∧
+        ∀ x∈O,U i.val (e.symm x)=(carrier x).re • re x+(-(carrier x).im) • im x ∧
+          V i.val (e.symm x)=(carrier x).im • re x+(carrier x).re • im x := by
+    obtain ⟨re,im,hre,him,read⟩:=jets i
+    have rePaid:=ForcingJet.scale op Subset.rfl mag hre
+    have imPaid:=ForcingJet.scale op Subset.rfl mag him
+    have eq : (mag*P)*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val) =
+        |mag| * (P * (b:ℝ)^2 * (solution i * h^(-par.η) * vals i.val)) := by
+      rw [abs_of_nonneg magNN]
+      ring
+    refine ⟨mag • re,mag • im,?_,?_,?_⟩
+    · rw [eq]
+      exact rePaid
+    · rw [eq]
+      exact imPaid
+    · intro x hx
+      obtain ⟨rf,ifield⟩:=read x hx
+      dsimp only [U,V,Pi.smul_apply]
+      rw [rf,ifield]
+      simp only [smul_add,smul_smul,mul_comm, and_self]
+  have carrierEq : EqOn (T.phase a) carrier O := by
+    intro y hy
+    change materialIntegerPhase (label a) φ wave y = carrier y
+    rw [named]
+    have dpos : (d:ℝ)^2≠0 := (sq_pos_of_pos d.property).ne'
+    have phaseValue : φ key y / wave key = (2:ℝ)*(ξ (y-c)/(b:ℝ)^2) := by
+      rw [letter hy,waveEq,clock]
+      field_simp [dpos] <;> ring
+    have onePhase : materialIntegerPhase (Finsupp.single key (1:ℤ)) φ wave y =
+        Complex.exp (Complex.I*((φ key y / wave key : ℝ):ℂ)) := by
+      simpa [materialIntegerPhase,Finsupp.prod] using
+        congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y
+    have twoPhase : carrier y =
+        Complex.exp (Complex.I*((2*ξ (y-c)/(b:ℝ)^2:ℝ):ℂ)) := by
+      simpa [carrier,materialIntegerPhase,Finsupp.prod,show (2:ℤ)≠0 by norm_num] using
+        congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+          (fun _ : Unit=>fun t=>ξ (t-c)) (fun _=>(b:ℝ)^2)) y
+    rw [onePhase,twoPhase,phaseValue,mul_div_assoc]
+  have bought:=registered_fine_slow_velocity_sharp (J:=J) par fee solution nf ns initial start
+    (mag*P) freq (mul_nonneg magNN np) h hp unit e chart U V b short c ξ hf op target rows
+  have original:=registered_fine_values_sharp par fee solution nf ns h initial hp unit start
+  have freqNN : 0≤freq := (norm_nonneg _).trans hf
+  have kNN:0≤K:=mul_nonneg (by positivity) (mul_nonneg np original.2.1)
+  refine ⟨kNN,?_⟩
+  intro N valid
+  have observed:=bought.2.2 T a real imag op Subset.rfl carrierEq N valid
+  have scaleEq :
+      (1+(2:ℝ)^J*(2*freq))*((mag*P)*base)*h^(-par.η)=mag*K*h^(-par.η) := by
+    dsimp only [K]
+    ring
+  have cost : ∀ {f:X→Y},
+      ForcingJet N b O O f ((1+(2:ℝ)^J*(2*freq))*((mag*P)*base)*h^(-par.η)) →
+      ForcingJet N b O O f (mag*K*h^(-par.η)) := by
+    intro f paid
+    exact paid.increase scaleEq.le
+  exact ⟨cost observed.1,cost observed.2⟩
+
+#print axioms registered_weighted_return_velocity
+
 #print axioms registered_fine_slow_velocity_sharp
+
+/-- The actual weighted high tape is read on the owner phase window
+of the same scheduled slot. The total-field scale is contractive; the
+only mass charged is the atom already in the occupied native ledger. -/
+theorem registered_scheduled_clock_velocity
+    {J ℓ stage:ℕ} (par:PhysicalFeedbackParameters n stage) (N:ℕ) (order:N≤J)
+    (fee solution:Fin (ℓ+1)→ℝ) (feeNN:∀ p,0≤fee p) (solNN:∀ p,0≤solution p)
+    (initial:ℝ) (init:0≤initial) (lift freq:ℝ) (liftNN:0≤lift)
+    (h:ℝ) (hp:0<h) (h1:h≤1) (occupancy:ℝ) (occNN:0≤occupancy)
+    (mag:ℝ) (magNN:0≤mag) (massPaid:mag^2≤occupancy*h^(-((n:ℝ)*par.β)))
+    (e:OpenPartialHomeomorph M X) (maximal:e∈maximalAtlas IM ∞ M)
+    (F H:ℕ→M→Y) (d b:Pos) (short:(b:ℝ)≤1) (clock:(b:ℝ)^2=2*(d:ℝ)^2)
+    (c:X) (ξ:StrongDual ℝ X) (bounded:‖ξ‖≤freq)
+    {O B:Set X} (op:IsOpen B) (within:B⊆O) (target:B⊆e.target)
+    {old U:QuarticWeight n M} (k:Fin old.count) (a:Fin U.count)
+    (ρ:ℝ) (ρNN:0≤ρ) (ρOne:ρ≤1)
+    (oldReal:old.realField k=∑ p∈Finset.range (ℓ+1),mag • F p)
+    (oldImag:old.imagField k=∑ p∈Finset.range (ℓ+1),mag • H p)
+    (realRead:U.realField a=ρ • old.realField k) (imagRead:U.imagField a=ρ • old.imagField k)
+    (φ:(ℕ⊕ℕ)→X→ℝ) (wave:(ℕ⊕ℕ)→ℝ) (label:Fin U.count→(ℕ⊕ℕ)→₀ℤ)
+    (key:ℕ⊕ℕ) (named:label a=Finsupp.single key 1)
+    (letter:EqOn (φ key) (fun x=>ξ (x-c)) B) (waveEq:wave key=(d:ℝ)^2) :
+    let vals:=registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
+    let carrier:=materialIntegerPhase (Finsupp.single () (2:ℤ))
+      (fun _ : Unit=>fun y=>ξ (y-c)) (fun _=>(b:ℝ)^2)
+    (∀ p:Fin (ℓ+1),
+      let price:=lift*(b:ℝ)^2*(solution p*h^(-par.η)*vals p.val)
+      ∃ f g:X→Y,ForcingJet (J+1) b O O f price ∧ ForcingJet (J+1) b O O g price ∧
+        ∀ x∈O,F p.val (e.symm x)=(carrier x).re • f x+(-(carrier x).im) • g x ∧
+          H p.val (e.symm x)=(carrier x).im • f x+(carrier x).re • g x) →
+    let base:=∑ p:Fin (ℓ+1),solution p*(registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial) p.val
+    let K:=(1+(2:ℝ)^(J+1)*(2*freq))*(lift*base)
+    let price:=Real.sqrt occupancy*K*h^(-((n:ℝ)*par.β+par.η))
+    let T:=WeightCarrierTable.integer U label φ wave
+    ForcingJet N b B B (fun x=>(fullIntegerVelocityOperators T e x (some a)).1) price ∧
+    ForcingJet N b B B (fun x=>(fullIntegerVelocityOperators T e x (some a)).2) price := by
+  intro vals carrier tape base K price T
+  let retained:=ρ*mag
+  have retainedNN:0≤retained:=mul_nonneg ρNN magNN
+  have hr : U.realField a=∑ p∈Finset.range (ℓ+1),retained • F p:=by
+    rw [realRead,oldReal,Finset.smul_sum]
+    simp only [retained,smul_smul]
+  have hi : U.imagField a=∑ p∈Finset.range (ℓ+1),retained • H p:=by
+    rw [imagRead,oldImag,Finset.smul_sum]
+    simp only [retained,smul_smul]
+  have lower {g:X→Y} {fee:ℝ} (ticket:ForcingJet (J+1) b O O g fee) :
+      ForcingJet (J+1) b B B g fee :=
+    ⟨ticket.smooth.mono within,ticket.budget.1.mono within,ticket.budget.2.1,
+      fun j hj x hx↦ticket.budget.2.2 j hj x (within hx)⟩
+  have proper := registered_weighted_return_velocity (J:=J+1) par fee solution feeNN solNN initial init lift freq liftNN
+    h hp h1 e maximal F H d b short clock c ξ bounded op target retained retainedNN a φ wave label key named letter waveEq
+    hr hi (fun j↦by
+      obtain ⟨f,g,payF,payG,read⟩:=tape j
+      exact ⟨f,g,lower payF,lower payG,fun x hx↦read x (within hx)⟩)
+  let βloss:=(n:ℝ)*par.β
+  have expNN:0≤βloss:=mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le
+  have one:1≤h^(-βloss):=by
+    simpa only [Real.rpow_zero] using
+      Real.rpow_le_rpow_of_exponent_ge hp h1 (neg_nonpos.mpr expNN)
+  have βsqrt:mag≤Real.sqrt occupancy*h^(-βloss):=by
+    apply (sq_le_sq₀ magNN (by positivity)).mp
+    rw [mul_pow,Real.sq_sqrt occNN]
+    exact massPaid.trans (mul_le_mul_of_nonneg_left
+      (by nlinarith only [one,sq_nonneg (h^(-βloss)-1)] : h^(-βloss)≤(h^(-βloss))^2) occNN)
+  have retainedPaid:retained≤Real.sqrt occupancy*h^(-βloss):=
+    (mul_le_of_le_one_left magNN ρOne).trans βsqrt
+  have coeff:retained*K*h^(-par.η)≤price:=by
+    calc
+      _≤(Real.sqrt occupancy*h^(-βloss))*K*h^(-par.η):=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right retainedPaid proper.1) (Real.rpow_nonneg hp.le _)
+      _=price:=by
+        dsimp only [price]
+        rw [show -((n:ℝ)*par.β+par.η)=(-βloss)+(-par.η) by dsimp only [βloss]; ring,
+          Real.rpow_add hp]
+        ring
+  obtain ⟨re,im⟩:=proper.2 N (Nat.succ_le_succ order)
+  exact ⟨re.increase coeff,im.increase coeff⟩
+
+#print axioms registered_scheduled_clock_velocity
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
