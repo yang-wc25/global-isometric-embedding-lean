@@ -41245,9 +41245,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                (R i.val).packet.JointCoefficientPrice depth v Z joint) ∧
              ∀ p≤depth,∀ (schedulePar:PhysicalFeedbackParameters n stage) {x:ℝ}
                (band:x=blockExponent stage ∨ x=blockExponent stage+2*schedulePar.β)
-               (d space gain:ℝ),0<d → 0≤space → 0<gain →
-               d/(v:ℝ)≤state.amplitude^gain →
-               state.amplitude≤fixedSourceThreshold (physicalSharedTailPrice depth price) gain (min 1 (1/2)) →
+               (d space:ℝ),0<d → 0≤space →
+               (d/(v:ℝ))*physicalSharedTailPrice depth price≤min 1 (1/2) →
                ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:(E₀.equation R i).domain),
                  E₀.RetunedAdjacentSlot R first order p retunedScalar schedulePar band d space i a c) ∧
              ∀ depth≤observer stage,
@@ -42928,21 +42927,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
           (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2 depth spent)
           (fun i=>(E₀.equation R i).domain) (fun _=>Subset.rfl) localInput
         refine ⟨fun i a z=>floor i z z.property a,paid,jointLow,?_⟩
-        intro p hp schedulePar x band d space gain dp spaceNN gainPos ratio entered i a c
+        intro p hp schedulePar x band d space dp spaceNN spend i a c
         let tail:=physicalSharedTailPrice depth price
         let current:=fun s:Fin p=>(price (s.val+1)).2
         have fitsTail:1+(∑s:Fin p,|current s|)≤tail:=physicalSharedTailPrice_prefix depth price hp
         have tOne:1≤tail:=(le_add_of_nonneg_right
           (Finset.sum_nonneg (fun s _=>abs_nonneg (current s)))).trans fitsTail
-        have nn:0≤tail:=zero_le_one.trans tOne
-        have pre:=fixedSourceThreshold_spec nn gainPos
-          (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
-        have cash:state.amplitude^gain*tail≤min 1 (1/2:ℝ):=by
-          simpa only [one_mul,mul_one,pow_one] using
-            pre.2.2 state.amplitude 1 state.positive entered one_pos le_rfl 1 le_rfl tail nn le_rfl
         have ratioNN:0≤d/(prev:ℝ):=div_nonneg dp.le prev.property.le
-        have spend:(d/(prev:ℝ))*tail≤min 1 (1/2:ℝ):=
-          (mul_le_mul_of_nonneg_right ratio nn).trans cash
         have dFits:d≤(prev:ℝ):=(div_le_one prev.property).1
           ((le_mul_of_one_le_right ratioNN tOne).trans (spend.trans (min_le_left _ _)))
         have actual:(d/(prev:ℝ))*(∑s:Fin p,|current s|)≤1/2:=
