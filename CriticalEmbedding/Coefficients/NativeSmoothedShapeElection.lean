@@ -41114,15 +41114,15 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
 
 /-- The retuning purchase, retained only on the density-observer lane.
 The scalar and these finite per-stage units precede ceilings and reached rooms. -/
-def RadialRetunedSelection (keep : Bool) (use : ℝ → (ℕ→ℝ≥0) → Prop) : Prop :=
-  if keep then ∃ C>0,∃ unit,use C unit else use 0 (fun _=>0)
+def RadialRetunedSelection (keep : Bool) (use : ℝ → (ℕ→ℕ→ℝ≥0) → Prop) : Prop :=
+  if keep then ∃ C>0,∃ unit,use C unit else use 0 (fun _ _=>0)
 
 private theorem RadialRetunedSelection.map (keep : Bool)
-    {P Q : ℝ → (ℕ→ℝ≥0) → Prop}
+    {P Q : ℝ → (ℕ→ℕ→ℝ≥0) → Prop}
     (step : ∀ C units,P C units → Q C units) (bought : RadialRetunedSelection keep P) :
     RadialRetunedSelection keep Q := by
   cases keep
-  · exact step 0 (fun _=>0) bought
+  · exact step 0 (fun _ _=>0) bought
   · obtain ⟨C,positive,unit,use⟩:=bought
     exact ⟨C,positive,unit,step C unit use⟩
 
@@ -41137,7 +41137,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
     (density:Option (ℕ→ℝ×ℝ):=none) : Prop :=
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    let use := fun (retunedScalar:ℝ) (retunedUnit:ℕ→ℝ≥0) =>
+    let use := fun (retunedScalar:ℝ) (retunedUnit:ℕ→ℕ→ℝ≥0) =>
       ∃ slow jointCost:ℕ→ℝ,
       let costs:=fun stage=>quote.radialStageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
       (jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
@@ -41185,8 +41185,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                    (max 1 bill.1) ∧
                  (∀ Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice (observer stage) v Z
                    (radialMaterialJointFee n (observer stage) r quote.gaussianValue bill.2)) ∧
-                 (R xm).packet.PhysicalRetunedMeanPrice slots site (own xm) (observer stage) v
-                   retunedScalar (retunedUnit stage:ℝ) 1 1)) ∧
+                 ∀ depth≤observer stage,(R xm).packet.PhysicalRetunedMeanPrice slots site (own xm) depth v
+                   retunedScalar (retunedUnit stage depth:ℝ) 1 1)) ∧
           ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
           (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
             (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ (radialMaterialValueFee n r quote.gaussianValue) ∧
@@ -41205,10 +41205,10 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
               (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
                 ((G i).labels z a).1 ((G i).labels z a).2)
             (let bill := (density.getD (fun _ => (0,0))) stage
-             let Jhi := observer stage
-             let joint := radialMaterialJointFee n Jhi r quote.gaussianValue bill.2
+             let joint := radialMaterialJointFee n (observer stage) r quote.gaussianValue bill.2
              let bound := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
-             let price := physicalSolvedSourcePrices atlas geometry j₀ Jhi
+             ∀ depth≤observer stage,
+             let price := physicalSolvedSourcePrices atlas geometry j₀ depth
                 (∑o:«ι»,Fintype.card (anchors.Label o true)) (‖integerFeedbackStressRead j₀‖*1)
                 anchors.productMassFee joint quote.λ (radialMaterialValueFee n r quote.gaussianValue)
                 bound (γ/2) (max 1 bill.1) retunedScalar
@@ -41217,22 +41217,22 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
              ∀ (T:SymmetricTensorSection (I:=IM) (M:=M))
                 (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
                   ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target),
-             (∀o,ForcingJet Jhi v (site.chart o).target (site.obs o)
+             (∀o,ForcingJet depth v (site.chart o).target (site.obs o)
                   (chartTensorField (site.chart o) T.val) 1) →
              let first:=E₀.readTarget R T reg
              let history:=E₀.sharedTargetsFrom R first order retunedScalar
              let G:=E₀.gaussian R order
              (∀(i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain),
                1≤first.intensities R E₀ 0 retunedScalar i z ((G i).labels z a).1 ((G i).labels z a).2) ∧
-             (∀ k≤Jhi,∀ i:↥E₀.labels,let O:=(E₀.equation R i).domain
-               WeightedJetBound (Jhi-k) v O (fun z=>(v:ℝ)^k • (history k).chartRead i z) (price k).1 ∧
-               ∀ a,WeightedJetBound (Jhi-k) v O
+             (∀ k≤depth,∀ i:↥E₀.labels,let O:=(E₀.equation R i).domain
+               WeightedJetBound (depth-k) v O (fun z=>(v:ℝ)^k • (history k).chartRead i z) (price k).1 ∧
+               ∀ a,WeightedJetBound (depth-k) v O
                  (fun z=>(v:ℝ)^k • (history k).densityRead R E₀ order k retunedScalar i a z) (price k).2) ∧
-             ∀ p≤Jhi,∀ (schedulePar:PhysicalFeedbackParameters n stage) {x:ℝ}
+             ∀ p≤depth,∀ (schedulePar:PhysicalFeedbackParameters n stage) {x:ℝ}
                (band:x=blockExponent stage ∨ x=blockExponent stage+2*schedulePar.β)
                (d space gain:ℝ),0<d → 0≤space → 0<gain →
                d/(v:ℝ)≤state.amplitude^gain →
-               state.amplitude≤fixedSourceThreshold (physicalSharedTailPrice Jhi price) gain (min 1 (1/2)) →
+               state.amplitude≤fixedSourceThreshold (physicalSharedTailPrice depth price) gain (min 1 (1/2)) →
                ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:(E₀.equation R i).domain),
                  E₀.RetunedAdjacentSlot R first order p retunedScalar schedulePar band d space i a c)
     RadialRetunedSelection density.isSome use
@@ -42549,8 +42549,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   obtain ⟨retunedScalar,retunedPos,retunedBooking⟩ :=
     anchors.exists_retuned_physical_template_prices rawBound (γ/2) 1 rawNonneg
       (half_pos quote.margin_pos) zero_le_one
-  choose retunedUnit retunedPaid using fun stage : ℕ =>
-    retunedBooking (observer stage) (fun _=>max 1 ((density.getD (fun _=>(0,0))) stage).1)
+  choose retunedUnit retunedPaid using fun (stage depth : ℕ) =>
+    retunedBooking depth (fun _=>max 1 ((density.getD (fun _=>(0,0))) stage).1)
       (fun _=>le_max_left _ _) 1 zero_le_one
   unfold OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver
   intro orderTable use
@@ -42661,8 +42661,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
              WeightedJetBound (observer stage) v R.active (R.packet.templateRaw f) (max 1 bill.1) ∧
              (∀Z⊆R.packet.window,R.packet.JointCoefficientPrice (observer stage) v Z
                (radialMaterialJointFee n (observer stage) r quote.gaussianValue bill.2)) ∧
-             R.packet.PhysicalRetunedMeanPrice f site (own xm) (observer stage) v
-               retunedScalar (retunedUnit stage:ℝ) 1 1) := by
+             ∀ depth≤observer stage,R.packet.PhysicalRetunedMeanPrice f site (own xm) depth v
+               retunedScalar (retunedUnit stage depth:ℝ) 1 1) := by
     let a:=slot xm
     let i:=own xm
     have member:a∈rooms.centers:=(slots xm).1
@@ -42771,8 +42771,10 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
             (observedHigh v (within.trans short) (within.trans wOne) Z (by rwa [equals])).2
             (radial_gaussian_joint_price_before_rooms n (observer stage) r quote.gaussianValue).choose_spec.1
             (radial_gaussian_joint_price_before_rooms n (observer stage) r quote.gaussianValue).choose_spec.2
-        · exact retunedPaid stage site v i _ _ _ N (y xm) P xm (hx xm) _ _ _ menu _ _ W
-            stress w within paidWide room.packet labels (by rw [win,←equals]) raw
+        · intro depth spent
+          exact retunedPaid stage depth site v i _ _ _ N (y xm) P xm (hx xm) _ _ _ menu _ _ W
+            stress w within ⟨paidWide.1,fun k hk=>paidWide.2 k (hk.trans spent)⟩ room.packet labels
+            (by rw [win,←equals]) raw
   let R:=fun x:M=>(individual x).choose
   have facts (x:M):=(individual x).choose_spec
   have radii (x:M):=(facts x).1
@@ -42848,21 +42850,30 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         nativeWidth (unit stage:ℝ) (fun i=>mean i.val) (fun i=>observed i.val)
         (fun i=>normed i.val) (fun i=>margin i.val) (fun i=>rawPrice i.val) (fun i=>jointPaid i.val)
         source pde
-    · intro keep bill Jhi joint boundHi price order prev within T reg input first history G
+    · intro keep bill joint boundHi depth spent price order prev within T reg input first history G
       have high (i:↥E₀.labels) :=
         radial_rows_at_purchase (items i.val).2.2.2.2.2.2.2.2.2.2 keep prev within
-      have initial:=E₀.initial_from_retuned_physical_demand R first order Jhi retunedScalar
+      have rawLow (i:↥E₀.labels) :
+          WeightedJetBound depth prev (E₀.equation R i).domain ((R i.val).packet.templateRaw (slotsOf i.val))
+            (max 1 bill.1) :=
+        ⟨(high i).1.1,fun k hk=>(high i).1.2 k (hk.trans spent)⟩
+      have jointLow (i:↥E₀.labels) (Z:Set Model) (sub:Z⊆(R i.val).packet.window) :
+          (R i.val).packet.JointCoefficientPrice depth prev Z joint := by
+        intro j count coeff same l
+        have paid := (high i).2.1 Z sub j count coeff same l
+        exact ⟨paid.1,fun k hk=>paid.2 k (hk.trans spent)⟩
+      have initial:=E₀.initial_from_retuned_physical_demand R first order depth retunedScalar
         prev 1 (fun i=>observed i.val) input
-      have paid:=E₀.paid_shared_source_jets_from R first order Jhi retunedScalar
+      have paid:=E₀.paid_shared_source_jets_from R first order depth retunedScalar
         (‖integerFeedbackStressRead j₀‖*1) w prev within (within.trans wOne) bumps small
         count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee joint
         boundHi (γ/2) (max 1 bill.1) ratePos anchors.productMassFee_one
         (half_pos quote.margin_pos) (le_max_left _ _)
         (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
         (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
-        (fun i=>normed i.val) (fun i=>margin i.val) (fun i=>(high i).1) (fun i=>(high i).2.1) initial
+        (fun i=>normed i.val) (fun i=>margin i.val) rawLow jointLow initial
       have localInput (i:↥E₀.labels) :
-            ForcingJet Jhi prev (E₀.equation R i).domain (E₀.equation R i).domain
+            ForcingJet depth prev (E₀.equation R i).domain (E₀.equation R i).domain
               (chartTensorField (site.chart (own i.val)) first.tensorField.val) 1 := by
           have got:=input (own i.val)
           have sub: (E₀.equation R i).domain ⊆ (site.chart (own i.val)).target :=
@@ -42870,14 +42881,14 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
           refine ⟨got.smooth.mono sub,got.budget.1.mono sub,got.budget.2.1,?_⟩
           intro k hk z hz
           exact got.budget.2.2 k hk z (observed i.val hz)
-      have floor:=first.prepaid_zero_floor R E₀ order Jhi prev retunedScalar (retunedUnit stage:ℝ) 1
-        (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2)
+      have floor:=first.prepaid_zero_floor R E₀ order depth prev retunedScalar (retunedUnit stage depth:ℝ) 1
+        (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2 depth spent)
         (fun i=>(E₀.equation R i).domain) (fun _=>Subset.rfl) localInput
       refine ⟨fun i a z=>floor i z z.property a,paid,?_⟩
       intro p hp schedulePar x band d space gain dp spaceNN gainPos ratio entered i a c
-      let tail:=physicalSharedTailPrice Jhi price
+      let tail:=physicalSharedTailPrice depth price
       let current:=fun s:Fin p=>(price (s.val+1)).2
-      have fitsTail:1+(∑s:Fin p,|current s|)≤tail:=physicalSharedTailPrice_prefix Jhi price hp
+      have fitsTail:1+(∑s:Fin p,|current s|)≤tail:=physicalSharedTailPrice_prefix depth price hp
       have tOne:1≤tail:=(le_add_of_nonneg_right
         (Finset.sum_nonneg (fun s _=>abs_nonneg (current s)))).trans fitsTail
       have nn:0≤tail:=zero_le_one.trans tOne
@@ -42895,7 +42906,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         (mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans fitsTail) ratioNN).trans
           (spend.trans (min_le_right _ _))
       exact E₀.charged_retuned_slot_of_paid_adjacent_band R first order p retunedScalar schedulePar band
-        prev d space dp spaceNN dFits (fun s=>Jhi-(s.val+1)) current actual
+        prev d space dp spaceNN dFits (fun s=>depth-(s.val+1)) current actual
         (fun i=>(E₀.equation R i).domain) (fun i a z hz=>floor i z hz a)
         (fun s i a=>(paid (s.val+1) ((Nat.succ_le_of_lt s.isLt).trans hp) i).2 a)
         i a c c.property
