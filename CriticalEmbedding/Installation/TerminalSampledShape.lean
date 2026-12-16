@@ -699,15 +699,15 @@ private theorem native_early_open_signed_owner
     (L : ∀ i:P,X×S→∀ d,Set (NativeMarkSource 96 d))
     (bought : NativeSignedUnitCellBook jg gm e K C D₁ E₀ sg μ L) (i:P) :
     let B := fun k => {z:X×S | ∃ h:z.1∈K k,E₀ k (⟨z.1,h⟩,z.2)=1 ∧ C k z.1 z.2=0}
-    let centers := bought.choose_spec.choose
-    let labels := bought.choose_spec.choose_spec.choose
-    let cell := bought.choose_spec.choose_spec.choose_spec.choose
-    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-    let ρ := prices.choose
-    let δ := prices.choose_spec.2.choose
-    let tubes := prices.choose_spec.2.choose_spec.2.2.2.1
-    let U := tubes.choose
-    let r := tubes.choose_spec.choose
+    let centers := (Classical.choice bought).centers
+    let labels := (Classical.choice bought).labels
+    let cell := (Classical.choice bought).cell
+    let prices := (Classical.choice bought)
+    let ρ := prices.ρ
+    let δ := prices.δ
+    let tubes := prices
+    let U := tubes.U
+    let r := tubes.r
     let Par := X×((S→L[ℝ]N)×(Model→L[ℝ]S→L[ℝ]N))
     ∀ (p:Par) (hk:p.1∈K i) (v:S),p.2.1 v=0 → E₀ i (⟨p.1,hk⟩,v)=1 →
       ‖p.2.1-C i p.1‖≤min ρ δ/2 → ‖p.2.2-D₁ i p.1‖≤min ρ δ/2 →
@@ -722,14 +722,14 @@ private theorem native_early_open_signed_owner
           ∀ v'∈testSet,∀ b:ℝ,0≤b → b≤r i → ∀ t∈L i l.val.val c.d,
             r i<c.sampledStress jg a.chart ((w.1,z.val.2),w.2) v' (sg i) b t := by
   intro B centers labels cell prices ρ δ tubes U r Par p hk v ker unit closeF closeD
-  have hp : 0<min ρ δ := lt_min prices.choose_spec.1 prices.choose_spec.2.choose_spec.1
+  have hp : 0<min ρ δ := lt_min prices.hρ prices.hδ
   have smaller := half_lt_self hp
   obtain ⟨z,l,owner,zx,_,nearV,nearF,nearD,_,_⟩ :=
-    tubes.choose_spec.choose_spec.2.2.2 i p.1 hk p.2.1 p.2.2 v ker unit
+    tubes.recover i p.1 hk p.2.1 p.2.2 v ker unit
       (closeF.trans_lt smaller) ((closeD.trans_lt smaller).trans_le (min_le_left _ _))
   refine ⟨z,l,owner,zx,?_⟩
   intro O testSet c a
-  have rp := (tubes.choose_spec.choose_spec.1 i).1
+  have rp := (tubes.radii i).1
   have op : IsOpen O :=
     (isOpen_lt (continuous_fst.dist continuous_const) continuous_const).inter
       ((isOpen_lt ((continuous_fst.comp continuous_snd).sub continuous_const).norm continuous_const).inter
@@ -740,7 +740,7 @@ private theorem native_early_open_signed_owner
     have keyDist : Dist.dist (w.1,z.val.2) z.val≤r i := by
       rw [Prod.dist_eq,dist_self,max_eq_left dist_nonneg]
       exact hw.1.le
-    have use := (tubes.choose_spec.choose_spec.2.2.1 i l).2.2.2 z owner
+    have use := (tubes.windows i l).2.2.2 z owner
       (w.1,z.val.2) keyDist w.2.1 hw.2.1.le w.2.2 hw.2.2.le
     have sameSign : |sg i-sg i|≤r i := by simpa only [sub_self,abs_zero] using rp.le
     refine ⟨(use z.val.2 (by simpa only [sub_self,norm_zero] using rp.le) (sg i) sameSign).1,?_⟩
@@ -852,15 +852,15 @@ private theorem native_paired_templates_of_same_book
     ∀ bought : NativeSignedUnitCellBook jg gm e (fun p:P=>K p.1 p.2.1) (fun p=>C p.1)
       (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1) sg (fun p=>μ p.1 (sg p)) (fun p=>L p.1 (sg p)),
     let B := fun p:P => {z:X×S | ∃ h:z.1∈K p.1 p.2.1,E₀ p.1 p.2.1 (⟨z.1,h⟩,z.2)=1 ∧ C p.1 z.1 z.2=0}
-    let centers := bought.choose_spec.choose
-    let labs := bought.choose_spec.choose_spec.choose
-    let cells := bought.choose_spec.choose_spec.choose_spec.choose
-    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-    let ρ := prices.choose
-    let δ := prices.choose_spec.2.choose
-    let opens := prices.choose_spec.2.choose_spec.2.2.2.1
-    let U := opens.choose
-    let r := opens.choose_spec.choose
+    let centers := (Classical.choice bought).centers
+    let labs := (Classical.choice bought).labels
+    let cells := (Classical.choice bought).cell
+    let prices := (Classical.choice bought)
+    let ρ := prices.ρ
+    let δ := prices.δ
+    let opens := prices
+    let U := opens.U
+    let r := opens.r
     let Par := X×((S→L[ℝ]N)×(Model→L[ℝ]S→L[ℝ]N))
     let graph := {q:Par×S | ∃ hk:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,hk⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
       ‖q.1.2.1-C i₀ q.1.1‖≤min ρ δ/2 ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤min ρ δ/2}
@@ -1001,9 +1001,9 @@ private theorem native_prepaid_signed_ray_collar
   let tags := coverAt.choose_spec.choose
   let part := coverAt.choose_spec.choose_spec.choose_spec.choose
   let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
-  let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  let ζ := min prices.choose prices.choose_spec.2.choose / 2
-  let rad := prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose
+  let prices := (Classical.choice bought)
+  let ζ := min prices.ρ prices.δ / 2
+  let rad := prices.r
   let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
   let tests := fun (site:↥sites) (tag:↥(tags site)) (bit:Bool) =>
     Metric.ball (z tag.val.val bit).val.2 (rad (addr bit))
@@ -1186,11 +1186,11 @@ private abbrev native_active_template_physical_family
   let region := coverAt.choose_spec.choose_spec.choose
   let part := coverAt.choose_spec.choose_spec.choose_spec.choose
   let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
-  let centers := bought.choose_spec.choose
-  let cells := bought.choose_spec.choose_spec.choose_spec.choose
-  let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  let facts := prices.choose_spec.2.choose_spec.2
-  let tubes := facts.2.2.1
+  let centers := (Classical.choice bought).centers
+  let cells := (Classical.choice bought).cell
+  let prices := (Classical.choice bought)
+  let facts := prices
+  let tubes := facts
   let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
   fun (site:↥sites) (t:↥(tags site)) (bit:Bool) (x:Model) (hx:x∈V)
       (inSupport:(liftY x,(test x,fderiv ℝ test x))∈tsupport (part site)) =>
@@ -1199,12 +1199,12 @@ private abbrev native_active_template_physical_family
     let c := cells (addr bit) lab
     let center := centers (addr bit) lab.val
     let sign : ℝ := if bit then -1 else 1
-    let radius := tubes.choose_spec.choose (addr bit)
+    let radius := tubes.r (addr bit)
     let tests := Metric.ball key.val.2 radius
     let room := info.2.2 site
     native_original_physical_window_on_template (n:=n) upd jg gm gmPos coords center c
-      (facts.2.1 (addr bit) lab).1 (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
-      key.val.2 sign radius (tubes.choose_spec.choose_spec.2.2.1 (addr bit) lab).2.2.1 tests
+      (facts.guards (addr bit) lab).1 (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
+      key.val.2 sign radius (tubes.windows (addr bit) lab).2.2.1 tests
       (region site) room.1 (room.2.2.2.2 t bit)
       V openV onD liftY test rawOn onto undo x hx (info.1 site inSupport)
 
@@ -1282,11 +1282,11 @@ abbrev native_prepaid_physical_signed_parameter_window
   let region := coverAt.choose_spec.choose_spec.choose
   let part := coverAt.choose_spec.choose_spec.choose_spec.choose
   let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
-  let centers := bought.choose_spec.choose
-  let cells := bought.choose_spec.choose_spec.choose_spec.choose
-  let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  let facts := prices.choose_spec.2.choose_spec.2
-  let tubes := facts.2.2.1
+  let centers := (Classical.choice bought).centers
+  let cells := (Classical.choice bought).cell
+  let prices := (Classical.choice bought)
+  let facts := prices
+  let tubes := facts
   let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
   let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
     i₀ l₀ compact cn cd ce epos resc bought
@@ -1294,8 +1294,8 @@ abbrev native_prepaid_physical_signed_parameter_window
   let keep := ray.choose_spec.2.2
   let paid := fun site:↥sites => native_paired_owner_stress_floor
     (fun (t:↥(tags site)) (bit:Bool)=>(z t.val.val bit).val.2)
-    (fun bit:Bool=>tubes.choose_spec.choose (addr bit))
-    (fun bit=>(tubes.choose_spec.choose_spec.1 (addr bit)).1)
+    (fun bit:Bool=>tubes.r (addr bit))
+    (fun bit=>(tubes.radii (addr bit)).1)
   And.intro (fun site:↥sites=>(paid site).choose_spec.1)
   (fun {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {F₀:M→CriticalEmbedding.E (criticalDim n)}
     {amp:ℝ} (upd : NormalMeanChart (n:=n) S k F₀ ep amp) (V:Set Model) (openV:IsOpen V) (onD:V⊆upd.domain)
@@ -1323,7 +1323,7 @@ abbrev native_prepaid_physical_signed_parameter_window
       let c := cells (addr bit) lab
       L i₀ (if bit then (-1:ℝ) else 1) lab.val.val c.d
     let signedAt := fun (v:S) (nv:v≠0) (kv:v∈(upd.row y).ker) =>
-      show ∃ t:↥(tags site),∀ bit:Bool,∀ a:ℝ,0≤a → a≤tubes.choose_spec.choose (addr bit) →
+      show ∃ t:↥(tags site),∀ bit:Bool,∀ a:ℝ,0≤a → a≤tubes.r (addr bit) →
           ∀ η∈bodyAt t bit,(paid site).choose*‖v‖<sight t bit v (if bit then -1 else 1) a η from by
         have kt : test y v=0 := by
           obtain ⟨U₀,read,_⟩ := undo y hyV
@@ -1339,7 +1339,7 @@ abbrev native_prepaid_physical_signed_parameter_window
             m*sight t bit v (if bit then -1 else 1) a η := by
           simp only [sight,CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.sampledStress,map_smul,smul_eq_mul]
           ring
-        change tubes.choose_spec.choose (addr bit)<sight t bit (m • v) (if bit then -1 else 1) a η at receiptAt
+        change tubes.r (addr bit)<sight t bit (m • v) (if bit then -1 else 1) a η at receiptAt
         rw [read] at receiptAt
         exact (paid site).choose_spec.2 t v nv m hm
           (fun b=>by simpa only [Metric.mem_ball,dist_eq_norm] using marks b) bit _ receiptAt
@@ -4888,8 +4888,8 @@ private theorem native_funded_history_room_amplitudes
 
 private abbrev native_funded_room_history_spent (bought : RoomBook)
     (fullPrice : Option (↥rg.centers → ℝ) := none) : Prop :=
-  let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  ∃ joint : 4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.choose prices.choose_spec.2.choose)/2,
+  let prices := (Classical.choice bought)
+  ∃ joint : 4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.ρ prices.δ)/2,
   ∃ history : RoomResultAt fullPrice,
   ∀ (mOrd NOrd:ℕ) (centers:Tg.ids→Model) (l:↥rg.centers),
     let i := rg.chart l.val
@@ -4924,8 +4924,8 @@ private abbrev native_funded_room_history_spent (bought : RoomBook)
       let window := fun (u:At) (b:Bool) => (sheet u b).choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2
       let roomOf := fun (u:At) (b:Bool) => (window u b).choose
       let both := fun u:At => roomOf u false ∩ roomOf u true
-      let facts := prices.choose_spec.2.choose_spec.2
-      let rad := fun b:Bool => facts.2.2.1.choose_spec.choose (⟨gi,tile,b⟩:HistIndex)
+      let facts := prices
+      let rad := fun b:Bool => facts.r (⟨gi,tile,b⟩:HistIndex)
       ∃ (J₀ : Finset {u:At // x∈both u}) (Onew:Set Model),
         J₀.Nonempty ∧ IsOpen Onew ∧ x∈Onew ∧ Onew⊆V ∧
         (∀ t:↥J₀,∀ b:Bool,Onew⊆roomOf t.val.val b) ∧
@@ -4934,8 +4934,8 @@ private abbrev native_funded_room_history_spent (bought : RoomBook)
             let u := t.val.val
             let idx : HistIndex := ⟨gi,tile,b⟩
             let labelAt := label u b
-            let c := bought.choose_spec.choose_spec.choose_spec.choose idx labelAt
-            let center := bought.choose_spec.choose idx labelAt.val
+            let c := (Classical.choice bought).cell idx labelAt
+            let center := (Classical.choice bought).centers idx labelAt.val
             let rawY := fun w':Model => ((liftY w',u.val),(test w',fderiv ℝ test w'))
             ‖v-anchor u b‖<rad b ∧
               ∀ a:ℝ,0≤a → a≤rad b → ∀ θ∈HistSupport idx labelAt.val.val c.d,
@@ -4958,8 +4958,8 @@ private theorem native_funded_room_history_spent_iff
     (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
     (strict : Module.finrank ℝ (CriticalEmbedding.E qFrame)<Module.finrank ℝ Fibre) (bought : RoomBook)
     {fullPrice : Option (↥rg.centers → ℝ)} :
-    let prices:=bought.choose_spec.choose_spec.choose_spec.choose_spec
-    SpentRoomAt bought fullPrice ↔ (4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.choose prices.choose_spec.2.choose)/2
+    let prices:=(Classical.choice bought)
+    SpentRoomAt bought fullPrice ↔ (4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.ρ prices.δ)/2
       ∧ RoomResultAt fullPrice) := by
   classical
   intro prices
@@ -5003,7 +5003,7 @@ private theorem native_funded_room_history_spent_iff
         apply (named x).symm.injective
         exact (((whole x hx).2.1 σ).symm.trans (show upd.row x σ=0 from hKernel)).trans
           (map_zero (named x).symm).symm
-      have small := fit prices.choose prices.choose_spec.2.choose (joint.trans (half_le_self (le_min prices.choose_spec.1.le prices.choose_spec.2.choose_spec.1.le)))
+      have small := fit prices.ρ prices.δ (joint.trans (half_le_self (le_min prices.hρ.le prices.hδ.le)))
       exact native_signed_unit_cell_physical_sampling jg gm gmPos coords HistK
         (fun a:HistIndex=>nom a.1) (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport
         bought idx V openV x hx liftY key inTile hLift test upd.row named rawOn
@@ -5047,8 +5047,8 @@ theorem native_funded_room_full_normal_jets (price : ↥rg.centers → ℝ)
 private theorem native_spent_room_raw_parameters
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (one : 1≤j) (bought : RoomBook) (spent : SpentRoom bought) :
-    let prices:=bought.choose_spec.choose_spec.choose_spec.choose_spec
-    let ζ:=min prices.choose prices.choose_spec.2.choose
+    let prices:=(Classical.choice bought)
+    let ζ:=min prices.ρ prices.δ
     let history:=spent.choose_spec.choose
     ∀ (mOrd NOrd:ℕ) (centers:Tg.ids→Model) (l:↥rg.centers),
     let i:=rg.chart l.val
@@ -6343,16 +6343,16 @@ private abbrev native_prepaid_template_columns
   let region := coverAt.choose_spec.choose_spec.choose
   let part := coverAt.choose_spec.choose_spec.choose_spec.choose
   let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
-  let centers := bought.choose_spec.choose
-  let cells := bought.choose_spec.choose_spec.choose_spec.choose
-  let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  let facts := prices.choose_spec.2.choose_spec.2
-  let tubes := facts.2.2.1
+  let centers := (Classical.choice bought).centers
+  let cells := (Classical.choice bought).cell
+  let prices := (Classical.choice bought)
+  let facts := prices
+  let tubes := facts
   let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
   let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
     i₀ l₀ compact cn cd ce epos resc bought
   let pad := ray.choose
-  let ζ := min prices.choose prices.choose_spec.2.choose/2
+  let ζ := min prices.ρ prices.δ/2
   let Par := X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))
   let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
     ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
@@ -6385,16 +6385,16 @@ private abbrev native_prepaid_template_columns
         exact (sampling a pos ha.2).1 hθ
     let face := fun p=>center.chart (1,c.angle p)
     let material := fun p=>((face p,(c.right p 0,c.right p 1)),((c.left p 0,c.left p 1),c.hessian p))
-    let smooth := (facts.2.1 index lab).2.1
+    let smooth := (facts.guards index lab).2.1
     let reg : ContDiffOn ℝ ∞ material c.guard :=
       (((center.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk smooth.2.2.2)).prodMk
         ((smooth.1 0).prodMk (smooth.1 1))).prodMk (((smooth.2.1 0).prodMk (smooth.2.1 1)).prodMk smooth.2.2.1))
-    let priced := native_radial_column_quadrature material c.guard (facts.2.1 index lab).1 reg H cH b
+    let priced := native_radial_column_quadrature material c.guard (facts.guards index lab).1 reg H cH b
       (compactBody _ _ _ _) μ₀ c.sectionPoint (fun v hv=>(actual v hv).2.1.continuousAt.continuousWithinAt) c.scale maps
     let raw := fun (w:Par) (hw:w∈buffer.choose) => priced.choose_spec.2 (input w) ⟨w,hw,rfl⟩
     And.intro buffer (And.intro priced.choose_spec.1 raw)
   fun (y:Model) (hy:y∈V) (base:par y∈Prod.fst '' graph)
-      (a:ℝ) (ha:0<a) (har:a≤tubes.choose_spec.choose (addr false))
+      (a:ℝ) (ha:0<a) (har:a≤tubes.r (addr false))
       {dim:ℕ} (frame:(upd.row y).ker≃L[ℝ]CriticalEmbedding.E dim) =>
   let selected := part.exists_pos_of_mem base
   let primary := selected.choose
@@ -6445,7 +6445,7 @@ private abbrev native_prepaid_template_columns
       have track : ContDiffOn ℝ ∞ (inc t) (guard t) :=
         (rawReg.comp contDiffOn_fst (fun _ hp => hp.1.1)).prodMk contDiffOn_snd
       have inside : MapsTo (inc t) (guard t) (cell t).guard := fun _ hp=>hp.2
-      have smooth := (facts.2.1 index (lab t)).2.1
+      have smooth := (facts.guards index (lab t)).2.1
       exact
         { guard := guard t
           isOpen_guard := source.2.2.2.1
@@ -6578,10 +6578,10 @@ private abbrev native_prepaid_template_columns
       And.intro menu placed
     let spectral := fun (x:Model) (hx:x∈rows.window) (t:T) =>
       let openAt := inActive hx
-      let rad := tubes.choose_spec.choose index
-      let below := (tubes.choose_spec.choose_spec.2.2.1 index (lab t)).2.2.1
+      let rad := tubes.r index
+      let below := (tubes.windows index (lab t)).2.2.1
       let original := native_original_physical_window_on_template upd jg gm gmPos coords (center t) (cell t)
-        (facts.2.1 index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
+        (facts.guards index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
         (Metric.ball (prototype t) rad) (region site) (info.2.2 site).1 ((info.2.2 site).2.2.2.2 t false)
         V openV onD liftY test rawOn onto undo x openAt.1.1 openAt.1.2
       let ν := compactMaterialHaar (body t) (law t)
@@ -6597,13 +6597,13 @@ private abbrev native_prepaid_template_columns
         dsimp only [ratio]
         rw [sameStress]
         exact native_original_spectral_marginal (law t) (body t) (compactBody _ _ _ _) original.2.2.2.2.2.2.1
-          (facts.2.1 index (lab t)).2.2.2.le a ha (har.trans below)
+          (facts.guards index (lab t)).2.2.2.le a ha (har.trans below)
       let physical := fun θ:body t => (G t).physical (x,shift t x+a • θ.val) (maps t x openAt θ.property)
       And.intro event physical
     let radial := fun (K:Set Model) (ck:IsCompact K) (fits:K⊆rows.window) (t:T) =>
       let activeK := fits.trans inActive
-      let rad := tubes.choose_spec.choose index
-      let below := (tubes.choose_spec.choose_spec.2.2.1 index (lab t)).2.2.1
+      let rad := tubes.r index
+      let below := (tubes.windows index (lab t)).2.2.1
       let rawFit : IsCompact ((rawAt t) '' K) := ck.image_of_continuousOn
         (((rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd).continuousOn.mono (fun _ hx=>(activeK hx).1.1))
       let worksAt (v) (hv:v∈(rawAt t) '' K) := show (cell t).works jg gm coords (center t) (law t) (body t) v from by
@@ -6613,12 +6613,12 @@ private abbrev native_prepaid_template_columns
         obtain ⟨x,hx,rfl⟩ := hv
         exact onto x (activeK hx).1.1
       let inverse := (cell t).exists_uniform_mixedStressRangeSection_bound_on_tube jg gm coords (center t)
-        rawFit (compactBody _ _ _ _) worksAt (facts.2.1 index (lab t)).2.1 ontoAt
+        rawFit (compactBody _ _ _ _) worksAt (facts.guards index (lab t)).2.1 ontoAt
         (show rad∈Icc (0:ℝ) (cell t).scale from ⟨ha.le.trans har,below⟩)
       let mapsAt (x:Model) (hx:x∈K) (r:ℝ) (hr:r∈Icc (0:ℝ) rad) (θ:Z t) (hθ:θ∈body t) :
           (x,shift t x+r • θ)∈(G t).guard := by
         let full := native_original_physical_window_on_template upd jg gm gmPos coords (center t) (cell t)
-          (facts.2.1 index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
+          (facts.guards index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
           (Metric.ball (prototype t) rad) (region site) (info.2.2 site).1 ((info.2.2 site).2.2.2.2 t false)
           V openV onD liftY test rawOn onto undo x (activeK hx).1.1 (activeK hx).1.2
         rcases hr.1.eq_or_lt with eq | pos
@@ -6984,7 +6984,7 @@ private abbrev native_prepaid_template_columns
       letI : (sourceAt k).IsAddHaarMeasure := haar _ _ _ _
       exact ENNReal.toReal_pos (mass _ _ _ _).ne' ((compactBody _ _ _ _).measure_lt_top).ne
     let nonnegative (k:Tag) : 0≤feeAt k := mul_nonneg
-      (div_nonneg (facts.2.1 (addr false) (labelAt k.2.val.val false)).2.2.2.le ha.le) (by positivity)
+      (div_nonneg (facts.guards (addr false) (labelAt k.2.val.val false)).2.2.2.le ha.le) (by positivity)
     let electedFloor := native_finite_ground_spectral_floor amountAt feeAt positiveMass nonnegative
     let ε := electedFloor.choose
     let event := fun (x:Model) (hx:x∈K₀) (s:↥participants) (t:↥(tags s.val)) =>
@@ -7132,7 +7132,7 @@ private abbrev native_prepaid_template_columns
           ⟨interior_subset (ray.choose_spec.2.1 base),(Finset.mem_filter.mp s.property).2⟩)
       let k : Tag := ⟨s.val,t⟩
       let small : a≤(cellAt k).scale := har.trans
-        ((tubes.choose_spec.choose_spec.2.2.1 (addr false) (labelAt t.val.val false)).2.2.1)
+        ((tubes.windows (addr false) (labelAt t.val.val false)).2.2.1)
       let pick := (nodes y (Metric.mem_closedBall_self positiveRadius.le) s t).2.1.choose
       receipt.2.2 (par y) (interior_subset member) a ⟨ha.le,small⟩ pick
     let atSection := fun (x:Model) (hx:x∈K₀) (s:↥participants) (t:↥(tags s.val))=>
@@ -7238,8 +7238,8 @@ theorem native_funded_room_angular_field
     let sheet := cells.choose bit u ker unit
     let idx : HistIndex := ⟨gi,ticket.choose,bit⟩
     let label := sheet.choose_spec.choose
-    let c := bought.choose_spec.choose_spec.choose_spec.choose idx label
-    let center := bought.choose_spec.choose idx label.val
+    let c := (Classical.choice bought).cell idx label
+    let center := (Classical.choice bought).centers idx label.val
     let Z := NativeMarkSource 96 c.d
     let rawY := fun y : Model => ((liftY y,u),(test y,fderiv ℝ test y))
     let inc := fun p : Model×Z => (rawY p.1,p.2)
@@ -7247,8 +7247,8 @@ theorem native_funded_room_angular_field
     let ξ := fun p => center.chart (1,c.angle (inc p))
     let offset := fun y => c.sectionPoint (rawY y)
     let window := sheet.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2
-    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-    let rad := prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose idx
+    let prices := (Classical.choice bought)
+    let rad := prices.r idx
     let body := HistSupport idx label.val.val c.d
     let law := HistMu idx label.val.val c.d
     ∃ G : NativeAngularField upd coords (fderiv ℝ upd.row) ξ (x,offset x),
@@ -7287,7 +7287,7 @@ theorem native_funded_room_angular_field
   have track : ContDiffOn ℝ ∞ inc guard :=
     (smoothRaw.comp contDiffOn_fst (fun _ hp => hp.1)).prodMk contDiffOn_snd
   have inCell : MapsTo inc guard c.guard := fun _ hp => hp.2
-  have smooth := (prices.choose_spec.2.choose_spec.2.2.1 idx label).2.1
+  have smooth := (prices.guards idx label).2.1
   obtain ⟨_,_,_,_,_,_,_,_,opened,anchor,samples,_,_⟩ := sheet.choose_spec.choose_spec
   let G : NativeAngularField upd coords (fderiv ℝ upd.row) ξ (x,offset x) :=
     { guard := guard
@@ -7353,8 +7353,8 @@ theorem native_funded_room_signed_primary_column
     let sheet := cells.choose bit u ker unit
     let idx : HistIndex := ⟨gi,ticket.choose,bit⟩
     let label := sheet.choose_spec.choose
-    let c := bought.choose_spec.choose_spec.choose_spec.choose idx label
-    let center := bought.choose_spec.choose idx label.val
+    let c := (Classical.choice bought).cell idx label
+    let center := (Classical.choice bought).centers idx label.val
     let Z := NativeMarkSource 96 c.d
     let rawY := fun y : Model => ((liftY y,u),(test y,fderiv ℝ test y))
     let inc := fun p : Model×Z => (rawY p.1,p.2)
@@ -7362,8 +7362,8 @@ theorem native_funded_room_signed_primary_column
     let ξ := fun p => center.chart (1,c.angle (inc p))
     let offset := fun y => c.sectionPoint (rawY y)
     let window := sheet.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2
-    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-    let rad := prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose idx
+    let prices := (Classical.choice bought)
+    let rad := prices.r idx
     let body := HistSupport idx label.val.val c.d
     let law := HistMu idx label.val.val c.d
     ∀ y∈window.choose, ∀ a : ℝ, 0<a → a≤rad →
@@ -7408,7 +7408,7 @@ theorem native_funded_room_signed_primary_column
   let f := fun θ : body => sign*upd.primaryIntegrand y (P.mark z θ) v
   have sameStress : upd.stress=jg :=
     (atUpdate state low b₀ hb h1 hs D₀).choose_spec.2.2.2.1.trans oldData.2.2.2.2.2.1
-  have radiusPos : 0<rad := (prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose_spec.1 idx).1
+  have radiusPos : 0<rad := (prices.radii idx).1
   have strict (θ : body) : 0<f θ := by
     let q := (y,offset y+a • θ.val)
     have onGuard : q∈G.guard := maps θ.property
@@ -8128,12 +8128,12 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
               stressMetricForm g (Tg.decode p.1 z.1.val).1 tensorAt tensorAt
             ∃ bought : NativeSignedUnitCellBook jg gm coords K (fun p => nom p.1) (fun p => fast p.1) energy sg
               (fun p z d => μ p.1 (sg p) z d) (fun p z d => L p.1 (sg p) z d),
-            let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
-            let ρCell := radii.choose
-            let deltaTicket := radii.choose_spec.2
-            let δCell := deltaTicket.choose
-            let hρ := radii.choose_spec.1
-            let hδ := deltaTicket.choose_spec.1
+            let radii := (Classical.choice bought)
+            let ρCell := radii.ρ
+            let deltaTicket := radii
+            let δCell := deltaTicket.δ
+            let hρ := radii.hρ
+            let hδ := deltaTicket.hδ
             let regNom := fun i => (regOpen i).mono (Tg.K_subset_smoothDomain i)
             let j := max 1 requestedJ
             let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen
@@ -8506,12 +8506,12 @@ theorem native_grouped_cell_book_and_funded_history
               stressMetricForm g (Tg.decode p.1 z.1.val).1 tensorAt tensorAt
             ∃ bought : NativeSignedUnitCellBook jg gm coords K (fun p => nom p.1) (fun p => fast p.1) energy sg
               (fun p z d => μ p.1 (sg p) z d) (fun p z d => L p.1 (sg p) z d),
-            let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
-            let ρCell := radii.choose
-            let deltaTicket := radii.choose_spec.2
-            let δCell := deltaTicket.choose
-            let hρ := radii.choose_spec.1
-            let hδ := deltaTicket.choose_spec.1
+            let radii := (Classical.choice bought)
+            let ρCell := radii.ρ
+            let deltaTicket := radii
+            let δCell := deltaTicket.δ
+            let hρ := radii.hρ
+            let hδ := deltaTicket.hδ
             let regNom := fun i => (regOpen i).mono (Tg.K_subset_smoothDomain i)
             let j := max 1 requestedJ
             let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen

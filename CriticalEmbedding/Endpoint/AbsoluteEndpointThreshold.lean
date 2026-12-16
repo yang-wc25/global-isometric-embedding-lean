@@ -916,9 +916,9 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
   have normNom (i : Tg.ids) (key) (hk : key ∈ Tg.K i) : ‖nom i key‖ ≤ nominalPrice :=
     (nominalBound i key hk).trans ((le_max_right 0 (per i)).trans
       (Finset.single_le_sum (fun a _ ↦ le_max_left 0 (per a)) (Finset.mem_univ i)))
-  let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  let tol := min radii.choose radii.choose_spec.2.choose / 2
-  have hTol : 0 ≤ tol := (half_pos (lt_min radii.choose_spec.1 radii.choose_spec.2.choose_spec.1)).le
+  let radii := (Classical.choice bought)
+  let tol := min radii.ρ radii.δ / 2
+  have hTol : 0 ≤ tol := (half_pos (lt_min radii.hρ radii.hδ)).le
   let reserve := (exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
     (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
   let guard := min radius reserve.choose
