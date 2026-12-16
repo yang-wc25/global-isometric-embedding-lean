@@ -4560,6 +4560,74 @@ theorem MaterialHaarRoom.ordinary_double_kernel_first_material_remainder
 #print axioms MaterialHaarRoom.ordinary_double_kernel_first_material_remainder
 
 
+/-- Charge the actual first outgoing native residual, at the unchanged
+node and with all four profiles from its one frozen solve. The reference
+field is a second read of those profiles, using the old cutoff, not a
+second solution. -/
+theorem MaterialHaarRoom.first_material_actual_outgoing_price
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j)) (d b w:OffsetPos)
+    (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (short:(d:ℝ)≤1)
+    (J k l:ℕ) (hl:l≤J) {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ:X→ℝ) (ampFee cutFee projFee V:ℝ) (nonneg:0≤V)
+    (amp:ForcingJet (J+1) b univ univ α ampFee)
+    (gate:ForcingJet J w univ univ χ cutFee) (support:tsupport χ⊆Z)
+    (proj:ForcingJet J b O Z (fun x↦metricKernelProjection (N.metric x) (N.row x)) projFee)
+    (A B:SchwartzMap X ℂ) (a b₀:SchwartzMap X (StrongDual ℝ X))
+    (plain actual:SchwartzMap X ((N.row c).ker→L[ℝ]ℂ))
+    (readPlain:∀ y q,plain y q= -P.ordinaryDoubleKernelRemainder j c y t q d A B a b₀ χ)
+    (readActual:∀ y q,actual y q= -P.ordinaryDoubleKernelRemainder j c y t q d A B a b₀
+      (fun x↦α x*χ x)) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let β := field.angular.right pt
+    let C := (2:ℝ)^(3*J)*ampFee*cutFee*projFee*‖contractionKernelCovectorOperator N.stress.toLinearMap‖
+    let cost := 2*V*(ordinaryTapeComplexPrice k J A+ordinaryTapeComplexPrice k J B)+
+      (n:ℝ)*‖Complex.ofRealCLM‖*(ordinaryTapeRealPrice k (J+1) a+ordinaryTapeRealPrice k (J+1) b₀)
+    let rect := (2:ℝ)^k*((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X ((N.row c).ker→L[ℝ]ℂ))) plain
+    ‖β‖≤V →
+    SchwartzMap.seminorm ℝ k l actual≤(2:ℝ)^J*ampFee*rect+C*((d:ℝ)/(b:ℝ))*cost := by
+  intro field pt β C cost rect right
+  let Π := fun x ↦ metricKernelProjection (N.metric x) (N.row x)
+  let x := fun y:X ↦ c+(d:ℝ) • y
+  let F := fun (q:(N.row c).ker) (v:X) (r:StrongDual ℝ X) ↦
+    (mixedStressCovector N.stress (fderiv ℝ α (x v)) r (Π (x v) q.val):ℂ)
+  let cross := fun (q:(N.row c).ker) (v:X) ↦ (χ (x v):ℂ) *
+    ((d:ℂ)*(A v*(F q v (β 0)+Complex.I*F q v (β 1))+
+      B v*(F q v (β 0)-Complex.I*F q v (β 1)))+
+      (d:ℂ)^2*(F q v (a v)+Complex.I*F q v (b₀ v)))
+  have billNN : 0≤C*((d:ℝ)/(b:ℝ))*cost := by
+    have aNN := amp.budget.2.1
+    have cNN := gate.budget.2.1
+    have pNN := proj.budget.2.1
+    have dNN := div_nonneg d.property.le b.property.le
+    have nA := ordinaryTapeComplexPrice_nn k J A
+    have nB := ordinaryTapeComplexPrice_nn k J B
+    have na := ordinaryTapeRealPrice_nn k (J+1) a
+    have nb := ordinaryTapeRealPrice_nn k (J+1) b₀
+    dsimp only [C,cost]
+    positivity
+  have lower : ForcingJet J b univ univ α ampFee := by
+    simpa only [max_eq_left (le_refl (1:ℝ)),div_self b.property.ne',one_pow,one_mul] using
+      amp.change_width (v:=b) (Nat.le_succ J) Subset.rfl Subset.rfl
+  have same (y:X) (q:(N.row c).ker) : actual y q=(α (x y):ℂ)*plain y q-cross q y := by
+    have av := (contDiffOn_univ.mp amp.smooth).differentiable (by simp) (x y)
+    have cv := (contDiffOn_univ.mp gate.smooth).differentiable (by simp) (x y)
+    have h := P.ordinary_double_kernel_first_material_remainder j c y t q d A B a b₀ α χ av cv
+    rw [readActual y q,readPlain y q,h]
+    dsimp only [x,cross,F,Π,β,pt,field]
+    ring
+  apply first_material_outgoing_seminorm c d b fit J k l hl α ampFee lower plain actual cross
+    (C*((d:ℝ)/(b:ℝ))*cost) billNN same
+  intro y q
+  exact first_material_cross_rectangle N.stress c d b w fit gateFit short J op inside α χ
+    ampFee cutFee projFee V nonneg β right q.val Π amp gate support proj A B a b₀ k l hl y
+
+#print axioms MaterialHaarRoom.first_material_actual_outgoing_price
+
 /-- Run the actual native range-section tape with the material amplitude in
 visit zero. The first outgoing Schwartz field, not a postprocessed
 velocity, contains the amplitude commutator. Later visits use the booked
