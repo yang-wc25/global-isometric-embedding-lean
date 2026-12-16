@@ -293,7 +293,7 @@ theorem atomic_sampling_eq_native_registered_two_tier (offer : RegisteredAtomicT
     have u := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R U
     have a := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R A
     have b := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R B
-    have l_A₁ : (A.mean 1).loss=w := rfl
+    have l_A₁ : (A.mean 1).loss=w := by simp [A,historyFineReturnBook,U,twoTierBaseCost,w,m,d]
     have l_A₀ : (A.mean 0).loss=0 := by simp [A,historyFineReturnBook,U,twoTierBaseCost]
     have l_B₀ : (B.mean 0).loss=0 := by simpa [B,historyFineReturnBook] using l_A₀
     have l_B₁ : (B.mean 1).loss=w := by simpa [B,historyFineReturnBook] using l_A₁
