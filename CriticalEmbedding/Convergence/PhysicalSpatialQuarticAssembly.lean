@@ -6804,8 +6804,8 @@ theorem buy_quadratic_split_entry
   let inverse:=physicalFeedbackEntryCap r (price.det 0) (max fast.1 slow.1)
   have fastOne:1≤fast.1:=
     (mixedUnitFees_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis (rates 0) low short).1
-  have inverseSpec:=physicalFeedbackEntryCap_spec (r:=r) (price.determinant 0).property
-    (fastOne.trans (le_max_left _ _))
+  have inverseSpec:=physicalFeedbackEntryCap_spec (r:=r) (Ct:=max fast.1 slow.1)
+    (price.determinant 0).property (fastOne.trans (le_max_left _ _))
   let entry:{t:ℝ // 0<t}:=⟨min numeric inverse,lt_min npay.1 inverseSpec.1⟩
   refine ⟨entry,(min_le_right _ _).trans inverseSpec.2.1.le,?_⟩
   intro h hp used
@@ -6893,7 +6893,8 @@ theorem exists_quadratic_split_on_original_entry
       entered₀.1 entered₀.2.1 width entered₀.2.2 o b index body maskOn size fits primary overlap
       raw support samples inside inWindow kind floor
   refine ⟨A,same,meanEq,?_,stages⟩
-  simpa only [mixedLowerForcing] using A.solve
+  have stageOne : (0:Fin 3).succ=(1:Fin 4) := Fin.ext rfl
+  simpa only [mixedLowerForcing,Matrix.cons_val_zero,stageOne] using A.solve
 
 #print axioms buy_quadratic_split_entry
 #print axioms exists_quadratic_split_on_original_entry
