@@ -8595,8 +8595,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096)) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
-        (phase:L→Key→X→ℝ) (wave:L→Key→ℝ),
-      PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage (need+2) p →
+        (phase:L→Key→X→ℝ) (wave:L→Key→ℝ) (high:ℕ), need+2≤high →
+      PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p →
       let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
         par.β par.beta_pos.le par.fine_width p phase wave
       ∀ (owner:M→L)
@@ -8942,7 +8942,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp small
     exact ⟨one,half,(spent 0).2⟩
-  intro p phase wave source site owner R partition trace enterSmall u uUnit width
+  intro p phase wave high highFit source site owner R partition trace enterSmall u uUnit width
     roomWidth partitionWidth bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order slots
     densityFee counted lawPaid densityPaid baseStrength arity shape packets
     rate value mass joint ratePos massOne countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
@@ -8969,12 +8969,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       have atNode := Metric.mem_closedBall.mp hy
       exact Metric.mem_ball.mpr ((dist_triangle y c yc).trans_lt (by linarith only [atNode,atRoom,u.property]))
     have roomFit : (u:ℝ)≤2*(128*(u:ℝ)) := by linarith only [u.property]
-    have refGeo := reached_reference_wide_geometry ag win centers scale scaleSmall blocks metric Fstar smooth
-      μ L₀ α₀ guard μpos μunit αpos stage p par phase wave (need+2) source (owner i.val) N met P.window O
+    have refGeo := reached_reference_wide_geometry_at_source_order ag win centers scale scaleSmall blocks metric Fstar smooth
+      μ L₀ α₀ guard μpos μunit αpos stage p par phase wave high (need+2) highFit source (owner i.val) N met P.window O
       (Metric.closedBall c (u:ℝ)) Metric.isOpen_ball inside obs P.inDomain (observed i.val)
       (128*(u:ℝ)) rowFee inverseFee (purchased i) u roomFit fitWidth
-    have fastGeo := reached_owner_geometry ag win centers scale scaleSmall blocks metric Fstar smooth
-      μ L₀ α₀ guard μpos μunit αpos stage p par phase wave (need+2) source (owner i.val) N met P.window O
+    have fastGeo := reached_owner_geometry_at_source_order ag win centers scale scaleSmall blocks metric Fstar smooth
+      μ L₀ α₀ guard μpos μunit αpos stage p par phase wave high (need+2) highFit source (owner i.val) N met P.window O
       Metric.isOpen_ball obs P.inDomain (observed i.val) (128*(u:ℝ)) rowFee inverseFee (purchased i) u roomFit fitWidth
     have geo : PhysicalSourceRowGeometry j₀ site.σ
         (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
