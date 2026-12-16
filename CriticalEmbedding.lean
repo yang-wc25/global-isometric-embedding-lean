@@ -16811,9 +16811,24 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
     let entry:=q₁₀.choose
     let ready:=angularData.2 taylorCost (1/8:ℝ) taylorNN (by norm_num) detPrice charges
       (entry:ℝ) entry.property
+    let taylor := ready.choose
+    let taylorData := ready.choose_spec
+    let firstGeometry := taylorData.2.2.2.2.2.2
+    let allowance := firstGeometry.choose_spec.2.choose_spec.2.2.2.2
+    let mc := allowance.choose
+    let mPos := allowance.choose_spec.choose
+    let initialData := allowance.choose_spec.choose_spec
+    let atRequest := fun (request:ℕ→ℝ) (req:∀ j,0<request j) =>
+      let launched := initialData.2.2.2 request req
+      let h₀ := installedQuarticAmplitude atlas chosen (weightInitialAllowance request mc) room roomPos
+      have paidToTape:h₀≤(entry:ℝ):=
+        launched.1.1.2.2.2.1.trans
+          ((min_le_right _ _).trans ((min_le_left _ _).trans
+            (taylorData.2.1.trans (min_le_right _ _))))
+      (h₀, PLift.up (And.intro paidToTape launched))
     let ticket:=(bought.choose, q₁.choose, q₂.choose, q₃.choose, q₄.choose, q₅.choose, q₆.choose,
       q₇.choose, q₈.choose, q₉.choose, entry)
-    (chosen, L₀, α₀, room, quote, slots, reserve, velocityAt, coord, angleFee, ticket,
+    (chosen, L₀, α₀, room, quote, slots, reserve, velocityAt, coord, angleFee, ticket, atRequest,
       PLift.up (And.intro chosenData.1 (And.intro law (And.intro radial.1
         (And.intro angularData.1 (And.intro q₁₀.choose_spec ready))))))
 
