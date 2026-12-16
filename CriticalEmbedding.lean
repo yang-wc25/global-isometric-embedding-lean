@@ -8335,6 +8335,42 @@ theorem OriginalRadialSheetReading.momentFrequency_at_paid_center
 
 #print axioms OriginalRadialSheetReading.momentFrequency_at_paid_center
 
+/-- Apply the one affine mark of the selected slot at its actual paid
+reference point. The transported covector is the gradient in the
+observer's owner chart, not the pencil of a newly read mark. -/
+theorem charged_affine_phase_cotangent {Idx:Type*} [Fintype Idx]
+    (site:MixedPhysicalSite Key Idx n M) (o k:Idx) (c center:X)
+    (phase:M→ℝ) (ξ:StrongDual ℝ X) (B:Set X) (op:IsOpen B)
+    (target:c∈(site.chart o).target)
+    (source:(site.chart o).symm c∈(site.chart k).source)
+    (near:(site.chart k) ((site.chart o).symm c)∈B)
+    (affine:EqOn (phase∘((site.chart k).symm:X→M)) (fun y↦ξ (y-center)) B) :
+    fderiv ℝ (phase∘((site.chart o).symm:X→M)) c=
+      ξ.comp (fderiv ℝ ((site.chart k:M→X)∘((site.chart o).symm:X→M)) c) := by
+  let e:=site.chart o
+  let f:=site.chart k
+  let cross: X→X := (f:M→X)∘(e.symm:X→M)
+  let V:=e.target ∩ (e.symm:X→M) ⁻¹' f.source
+  have openV:IsOpen V:=e.isOpen_inter_preimage_symm f.open_source
+  have inV:c∈V:=⟨target,source⟩
+  have smooth:ContDiffOn ℝ ∞ cross V:=
+    maximalTransition_contDiffOn (original_mixed_chart_maximal (site:=site) k)
+      (original_mixed_chart_maximal (site:=site) o)
+  have diff:DifferentiableAt ℝ cross c:=
+    (smooth.contDiffAt (openV.mem_nhds inV)).differentiableAt (by simp)
+  have compatible:∀ᶠ y in 𝓝 c,cross y∈B:=diff.continuousAt (op.mem_nhds near)
+  have same:(phase∘(e.symm:X→M))=ᶠ[𝓝 c]fun y↦ξ (cross y-center):=by
+    filter_upwards [openV.mem_nhds inV,compatible] with y hy hz
+    have eq:=affine hz
+    change phase (f.symm (f (e.symm y)))=ξ (cross y-center) at eq
+    rwa [f.left_inv hy.2] at eq
+  have atRef:HasFDerivAt (fun y:X↦ξ (y-center)) ξ (cross c):=by
+    simpa only [ContinuousLinearMap.comp_id] using
+      ξ.hasFDerivAt.comp (cross c) ((hasFDerivAt_id (cross c)).sub_const center)
+  exact same.fderiv_eq.trans (atRef.comp c diff.hasFDerivAt).fderiv
+
+#print axioms charged_affine_phase_cotangent
+
 private theorem four_registered_occurrences_mass {Letter : Type*} [DecidableEq Letter]
     (sign : Fin 4 → Fin 3) (letters : Fin 4 → Letter) :
     let word := quarticOccurrenceWord sign letters
@@ -8815,8 +8851,13 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
     have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
       (ref a a) va (centers b) (centerIn b) (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
       (coeff a) (coeff b) (weights a ha).1 (weights b hb).1 frame shift
-    simpa only [freq,centerRead,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
-      OriginalRadialSheetReading.momentFrequency,map_smul] using raw
+    let readA:=(trace a).registered_sheet (anchors:=bank) (sheet a)
+    have centerJet:
+        frozen_mean_jet (R a).normal (readA.frozen.mark,readA.frozen.action) (centers a)=
+          frozen_mean_jet (R a).normal (readA.frozen.mark,readA.frozen.action) (ref a a) :=
+      congrArg (frozen_mean_jet (R a).normal (readA.frozen.mark,readA.frozen.action)) centerRead.symm
+    simpa only [freq,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
+      OriginalRadialSheetReading.momentFrequency,map_smul,centerJet] using raw
 
 theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets [DecidableEq L]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
