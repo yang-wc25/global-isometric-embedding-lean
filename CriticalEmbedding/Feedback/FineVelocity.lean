@@ -88,6 +88,96 @@ theorem registered_fine_slow_velocity_sharp
         ((Nat.le_succ _).trans order)) (by positivity))) nn
   exact ⟨row.1.increase (enough.trans pay),row.2.increase (enough.trans pay)⟩
 
+
+/-- Both demodulated velocity rows of the field actually returned by the
+visits, carrying their original mass multiplier. The plus-one clock of the
+returned weight agrees with the doubled visit clock at the original band. -/
+theorem registered_weighted_return_velocity
+    {J ℓ k : ℕ} (par : PhysicalFeedbackParameters n k)
+    (fee solution : Fin (ℓ+1)→ℝ) (nf : ∀p,0≤fee p) (ns : ∀p,0≤solution p)
+    (initial : ℝ) (start : 0≤initial) (P freq : ℝ) (np : 0≤P)
+    (h : ℝ) (hp : 0<h) (unit : h≤1)
+    (e : OpenPartialHomeomorph M X) (chart : e ∈ maximalAtlas IM ∞ M)
+    (F H : ℕ→M→Y) (d b : Pos) (short : (b:ℝ)≤1)
+    (clock : (b:ℝ)^2=2*(d:ℝ)^2)
+    (c : X) (ξ : StrongDual ℝ X) (hf : ‖ξ‖≤freq)
+    {O : Set X} (op : IsOpen O) (target : O⊆e.target)
+    (mag : ℝ) (magNN : 0≤mag)
+    {W : QuarticWeight n M} (a : Fin W.count)
+    (φ : (ℕ⊕ℕ)→X→ℝ) (wave : (ℕ⊕ℕ)→ℝ) (label : Fin W.count→(ℕ⊕ℕ)→₀ℤ)
+    (key : ℕ⊕ℕ) (named : label a=Finsupp.single key 1)
+    (letter : EqOn (φ key) (fun x=>ξ (x-c)) O)
+    (waveEq : wave key=(d:ℝ)^2)
+    (real : W.realField a=∑ p∈Finset.range (ℓ+1),mag • F p)
+    (imag : W.imagField a=∑ p∈Finset.range (ℓ+1),mag • H p) :
+    let vals:=registeredFineValues fee h par.η (7*(blockExponent k/5120)) initial
+    let carrier:=materialIntegerPhase (Finsupp.single () (2:ℤ))
+      (fun _ : Unit=>fun y=>ξ (y-c)) (fun _=>(b:ℝ)^2)
+    (∀ i:Fin (ℓ+1),
+      let price:=P*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val)
+      ∃ re im : X→Y, ForcingJet J b O O re price ∧ ForcingJet J b O O im price ∧
+        ∀ x∈O,F i.val (e.symm x)=(carrier x).re • re x+(-(carrier x).im) • im x ∧
+          H i.val (e.symm x)=(carrier x).im • re x+(carrier x).re • im x) →
+    let base:=∑ p:Fin (ℓ+1),solution p*(registeredFineValues fee 1 par.η (7*(blockExponent k/5120)) initial) p.val
+    let K:=(1+(2:ℝ)^J*(2*freq))*(P*base)
+    let T:=WeightCarrierTable.integer W label φ wave
+    0≤K ∧ ∀ N : ℕ,N+1≤J →
+      ForcingJet N b O O (fun x=>(fullIntegerVelocityOperators T e x (some a)).1) (mag*K*h^(-par.η)) ∧
+      ForcingJet N b O O (fun x=>(fullIntegerVelocityOperators T e x (some a)).2) (mag*K*h^(-par.η)) := by
+  intro vals carrier jets base K T
+  let U := fun p:ℕ=>mag • F p
+  let V := fun p:ℕ=>mag • H p
+  have rows (i:Fin (ℓ+1)) :
+      let price:=(mag*P)*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val)
+      ∃ re im:X→Y,ForcingJet J b O O re price ∧ ForcingJet J b O O im price ∧
+        ∀ x∈O,U i.val (e.symm x)=(carrier x).re • re x+(-(carrier x).im) • im x ∧
+          V i.val (e.symm x)=(carrier x).im • re x+(carrier x).re • im x := by
+    obtain ⟨re,im,hre,him,read⟩:=jets i
+    have rePaid:=ForcingJet.scale op Subset.rfl mag hre
+    have imPaid:=ForcingJet.scale op Subset.rfl mag him
+    have eq : (mag*P)*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val) =
+        |mag|*(P*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val)) := by
+      rw [abs_of_nonneg magNN]
+      ring
+    refine ⟨mag • re,mag • im,?_,?_,?_⟩
+    · rw [eq]
+      exact rePaid
+    · rw [eq]
+      exact imPaid
+    · intro x hx
+      obtain ⟨rf,ifield⟩:=read x hx
+      dsimp only [U,V,Pi.smul_apply]
+      rw [rf,ifield]
+      simp only [smul_add,smul_smul,mul_comm, and_self]
+  have carrierEq : EqOn (T.phase a) carrier O := by
+    intro y hy
+    change materialIntegerPhase (label a) φ wave y = carrier y
+    rw [named]
+    have dpos : (d:ℝ)^2≠0 := (sq_pos_of_pos d.property).ne'
+    have phaseValue : φ key y / wave key = (2:ℝ)*ξ (y-c)/(b:ℝ)^2 := by
+      rw [letter hy,waveEq,clock]
+      field_simp [dpos] <;> ring
+    dsimp only [carrier]
+    rw [congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y,
+      congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+        (fun _ : Unit=>fun t=>ξ (t-c)) (fun _=>(b:ℝ)^2)) y]
+    simp [phaseValue]
+  have bought:=registered_fine_slow_velocity_sharp (J:=J) par fee solution nf ns initial start
+    (mag*P) freq (mul_nonneg magNN np) h hp unit e chart U V b short c ξ hf op target rows
+  have original:=registered_fine_values_sharp par fee solution nf ns h initial hp unit start
+  have freqNN : 0≤freq := (norm_nonneg _).trans hf
+  have kNN:0≤K:=mul_nonneg (by positivity) (mul_nonneg np original.2.1)
+  refine ⟨kNN,?_⟩
+  intro N valid
+  have observed:=bought.2.2 T a real imag op Subset.rfl carrierEq N valid
+  have scaleEq :
+      (1+(2:ℝ)^J*(2*freq))*((mag*P)*base)*h^(-par.η)=mag*K*h^(-par.η) := by
+    dsimp only [K]
+    ring
+  simpa only [scaleEq] using observed
+
+#print axioms registered_weighted_return_velocity
+
 #print axioms registered_fine_slow_velocity_sharp
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
