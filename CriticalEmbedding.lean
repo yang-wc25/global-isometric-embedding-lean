@@ -10718,13 +10718,13 @@ noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
   let h:=site.amplitude
   let b:=registeredPrimaryWidth d
   let Station:=Σi:↥E₀.labels,E₀.chargedGridIndex R i step
-  let Address:=Station×Fin slots
   let own:=fun a:Station↦owner a.1.val
   let center:=fun a:Station↦physicalLatticeSite (step:ℝ) a.2.2.val
   let keep:=fun a:Station↦center a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
   let halo:=2*((d:ℝ)/(h^par.β))
   let support:=fun a:Station↦if keep a then (site.chart (own a)).symm '' Metric.closedBall (center a) halo else ∅
   let atoms:=fun a:Station↦E₀.radialSiteMomentAtoms R order a.1 (arity a.1) (shape a.1) (packets a)
+  let Address:=Σa:Station,Fin (atoms a).count
   let jac:=((step:ℝ)/(d:ℝ))^n
   let density:=fun a:Station↦jac*((R a.1.val).packet.density a.2.1:ℝ)*max 0
     (E₀.actualStrengthFrom R first order p C a.1 a.2.1 d (center a))
@@ -10761,22 +10761,37 @@ noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
     · simp only [support,if_neg ha,empty_subset]
   have massPrice:=E₀.charged_return_mass_occupancy_from R first par order p C fees u prev d step
     bumps whole previous mesh thin sheets counted massCap sheetCap massBound sheetBound sourceGrade source atoms keep target
-  have nonMass (a:Address):0≤mass a:=massPrice.1 ⟨a.1,a.2⟩
+  have nonMass (a:Address):0≤mass a:=massPrice.1 a
   have nonOcc:0≤occupancyFee:=massPrice.2.1.trans occupancyPaid
   have amount (x:M):(∑ a:Address with x∈support a.1,|mass a|)≤occupancyFee*h^(-ν):=by
-    have read:=massPrice.2.2 x
-    rw [Finset.sum_filter,Fintype.sum_sigma] at read
-    have bound := mul_le_mul_of_nonneg_right occupancyPaid (Real.rpow_nonneg site.positive.le (-ν))
-    have formula:(∑ a:Address with x∈support a.1,|mass a|)≤
+    have priced : (∑ a:Address with x∈support a.1,|mass a|)≤
           (((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
             ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees))*h^(-ν):=by
-      rw [Finset.sum_filter,Fintype.sum_prod_type]
-      simpa only [h,ν,neg_mul] using read
-    exact formula.trans bound
+      simpa only [h,ν,neg_mul] using massPrice.2.2 x
+    exact priced.trans (mul_le_mul_of_nonneg_right occupancyPaid (Real.rpow_nonneg site.positive.le _))
+  -- Only the counting finset uses product notation; every field and mass keeps its sigma address.
+  let addressCount:Address≃Station×Fin slots:=
+    ⟨fun a↦(a.1,a.2),fun a↦⟨a.1,a.2⟩,fun a↦by cases a; rfl,fun a↦by cases a; rfl⟩
   have count (x:M):((Finset.univ.filter (fun a:Address↦x∈support a.1)).card:ℝ)≤countFee*h^(-2*ν):=by
+    let selected:=Finset.univ.filter (fun a:Address↦x∈support a.1)
+    let countedProduct:=Finset.univ.filter (fun a:Station×Fin slots↦x∈support a.1)
+    have mapped : selected.map addressCount.toEmbedding=countedProduct := by
+      ext a
+      constructor
+      · intro ha
+        obtain ⟨z,hz,rfl⟩:=Finset.mem_map.mp ha
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hz).2⟩
+      · intro ha
+        refine Finset.mem_map.mpr ⟨addressCount.symm a,?_,addressCount.apply_symm_apply a⟩
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp ha).2⟩
+    have cardEq:selected.card=countedProduct.card:=by rw [←mapped,Finset.card_map]
     have got:=E₀.charged_return_atom_count R par u d step bumps whole spacing sheets slots counted thin
       (fun a↦decide (keep a)) (fun a ha↦target a (of_decide_eq_true ha)) x
-    simpa only [countFee,support,decide_eq_true_eq,ν,neg_mul,mul_assoc] using got
+    have exactCount:(countedProduct.card:ℝ)≤countFee*h^(-2*ν):=by
+      simpa only [countedProduct,countFee,support,decide_eq_true_eq,ν,neg_mul,mul_assoc] using got
+    change (selected.card:ℝ)≤_
+    rw [cardEq]
+    exact exactCount
   have exactMass (a:Address):Real.sqrt (mass a)=mag a:=by
     simpa only [mass,mag] using Real.sqrt_mul ((atoms a.1).positive a.2).le (density a.1)
   have bWidth:(d:ℝ)≤(b:ℝ):=by
