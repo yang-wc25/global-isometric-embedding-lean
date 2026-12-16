@@ -7465,6 +7465,56 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
   exact ⟨fee,one,fun z hz B close ↦ bound (C z.val) ⟨z,hz,rfl⟩ B
     (by simpa only [Metric.mem_closedBall,dist_eq_norm,C] using close)⟩
 
+/-- On a nominated Gaussian cell, the original radius-doubling receipt pays the
+pivot on the entire twice-radius closed tube. Every independently registered row basis has
+one price against the receiver's isometric kernel coordinates. -/
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
+theorem ReferenceOutputRoom.SamplingTemplate.registered_material_center_price_of_pivot
+    {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {k h p : ℕ} {f : M → CriticalEmbedding.E p} {body : Set A} {mat : A → M}
+    {names : Fin h ≃ Fin k ⊕ (Unit ⊕ Fin (p-n))}
+    {i : ReferenceOutputRoom f body mat names} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Module.Basis (Fin n) ℝ X}
+    {packet : A → S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {angular : A → X →L[ℝ] S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {σ : A → S} {sg : A → ℝ} {μ : body → ∀ d, Measure (NativeMarkSource 96 d)}
+    {marks : body → ∀ d, Set (NativeMarkSource 96 d)} {r : ℝ}
+    (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ marks r)
+    (pivot : T.ShapePivotRadius (2*r)) (cell : T.centers)
+    (onto : Function.Surjective (T.nominatedShape cell))
+    (boundedNominals : ContinuousOn (outputOrbitShape (i.shape packet))
+      (i.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E h)))
+    (dual registeredDual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ F)
+    (registeredRows : Module.Basis (Fin n) ℝ (T.nominatedShape cell).ker) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ z ∈ T.window cell, ∀ (B : S →L[ℝ] CriticalEmbedding.E h),
+      ‖B-outputOrbitShape (i.shape packet) z‖ ≤ r →
+      ∀ frame : B.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ X,
+      |(nativeRegisteredPencilMatrix j registeredDual
+          (fun l ↦ rankQKernelGraph (T.nominatedShape cell) B (registeredRows l)) ξ).det| ≤
+        fee*|(materialGridCenterMatrix j dual basis B frame ξ).det| := by
+  classical
+  let Z := i.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E h)
+  let C := outputOrbitShape (i.shape packet)
+  let image := (fun z : Z ↦ C z.val) '' T.window cell
+  let shell := C '' Z
+  have contains : image ⊆ shell := by
+    rintro _ ⟨z,_,rfl⟩
+    exact ⟨z.val,z.property,rfl⟩
+  have compact : IsCompact shell :=
+    (i.compact.prod (isCompact_orthogonalOutputActions (N:=CriticalEmbedding.E h))).image_of_continuousOn
+      boundedNominals
+  have guards (a : S →L[ℝ] CriticalEmbedding.E h) (ha : a ∈ image)
+      (B : S →L[ℝ] CriticalEmbedding.E h) (close : B ∈ Metric.closedBall a (2*r)) :
+      (rankQBlockA (T.nominatedShape cell) B).IsInvertible := by
+    obtain ⟨z,hz,rfl⟩ := ha
+    have paid := pivot cell z hz B (by simpa only [Metric.mem_closedBall,dist_eq_norm,C] using close)
+    first | exact paid | exact paid.1
+  obtain ⟨fee,one,bound⟩ := registered_graph_tube_det_price j dual registeredDual basis
+    (T.nominatedShape cell) onto registeredRows image shell contains compact (2*r) (mul_pos (by norm_num) T.positive) guards
+  exact ⟨fee,one,fun z hz B close ↦ bound (C z.val) ⟨z,hz,rfl⟩ B
+    (by rw [show (2*r)/2=r by ring]; simpa only [Metric.mem_closedBall,dist_eq_norm,C] using close)⟩
+
 #print axioms ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
 
 section OriginalMixedMomentCost
@@ -7516,7 +7566,7 @@ def OriginalTerminalTemplates.halfRadius
   margin := fun i side room ↦ (half_le_self positive.le).trans (book.margin i side room)
   template := fun i side room ↦ (book.template i side room).smaller (r/2) (half_pos positive) (half_le_self positive.le)
 
-variable (rp : 0 < r) {δhalf : δ₁ ≤ r/2} (bank : (cbk.halfRadius rp).Anchors δ₁ δpos δhalf)
+variable (rp : 0 < r) (bank : cbk.Anchors δ₁ δpos δsmall)
 
 
 /-- Isometric coordinates of a live kernel determine the nominal rank as
@@ -7544,6 +7594,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ F)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i))
     (spatial : 2 ≤ n) :
     let Idx := Σ i:L,Σ side:Bool,Σ room:cbk.rooms i side,(cbk.template i side room).centers
@@ -7553,7 +7604,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
     0 < exponent ∧
       ∀inverseBound gain:ℝ,0≤inverseBound→0≤gain→∃ fee>0,
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
-      let radius:=(r/2)*h^par.β
+      let radius:=r*h^par.β
       ∀{site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {i₁ i₂:L} {xm₁ xm₂:M}
         (R₁:OriginalSpatialSiteRoom (h:=qFrame) site i₁ j₀ met (nativeRadialLaws (ordinaryLaw i₁))
           (nativeRadialBodies (ordinaryBody i₁)) radius xm₁)
@@ -7592,19 +7643,17 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
   classical
   intro Idx templ
   obtain ⟨ε₀,openThreshold,order,dimension,po,pd,positive,registeredDual,rows,charged⟩ :=
-    bank.registered_moment_word_cost
-      (fun i side room ↦ (cbk.template i side room).quadraticWindows_smaller (windows i side room)
-        (r/2) (half_pos rp) (half_le_self rp.le)) (half_pos rp) spatial
+    bank.registered_moment_word_cost windows rp spatial
   have convertCell (u : Idx) :
       ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ (templ u).window u.2.2.2,
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
-          ‖B₁-outputOrbitShape (u.2.2.1.val.shape (packetAt u.1)) w‖ ≤ r/2 →
+          ‖B₁-outputOrbitShape (u.2.2.1.val.shape (packetAt u.1)) w‖ ≤ r →
           Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ X,
           |(nativeRegisteredPencilMatrix j₀ (registeredDual u)
             (fun l ↦ rankQKernelGraph ((templ u).nominatedShape u.2.2.2) B₁ (rows u l)) ξ).det| ≤
             fee*|(materialGridCenterMatrix j₀ dual basis B₁ frame ξ).det| := by
     by_cases full : Function.Surjective ((templ u).nominatedShape u.2.2.2)
-    · obtain ⟨fee,hfee,works⟩ := (templ u).registered_material_center_price (windows _ _ _) u.2.2.2
+    · obtain ⟨fee,hfee,works⟩ := (templ u).registered_material_center_price_of_pivot (pivot _ _ _) u.2.2.2
         full (by
           apply continuous_snd.continuousOn.clm_comp
           apply (u.2.2.1.val.continuousCarrier.clm_comp ((smoothShape u.1).mono u.2.2.1.val.subset)).comp
@@ -7632,7 +7681,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
     arity₁ arity₂ shape₁ shape₂ word fine mass a ha b hb distinct shift
   let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
     ⟨(A.live.mark,A.live.action),A.live.inCore,A.live.orthogonal⟩
-  have nearRow : ‖R₁.normal.row z₁-(A.live.nominalJetPair (cbk.halfRadius rp)).1‖ ≤ r/2 := by
+  have nearRow : ‖R₁.normal.row z₁-(A.live.nominalJetPair cbk).1‖ ≤ r := by
     have close := (A.reference z₁ hz₁).2.1
     have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
     simpa only [dist_eq_norm] using bound
@@ -7735,6 +7784,7 @@ reference point. The deterministic interferer can contain all those leaves. -/
 theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
     let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
@@ -7744,7 +7794,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
     ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]
       {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} (own : Letter → L) (anchor : Letter → M)
       (R : ∀ a,OriginalSpatialSiteRoom (h:=qFrame) site (own a) j₀ met (nativeRadialLaws (ordinaryLaw (own a)))
-        (nativeRadialBodies (ordinaryBody (own a))) ((r/2)*h₀^par.β) (anchor a))
+        (nativeRadialBodies (ordinaryBody (own a))) (r*h₀^par.β) (anchor a))
       (trace : ∀ a,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R a) true)
       (sheet : ∀ a,Fin (R a).packet.count) (arity : ∀ a,Fin (R a).packet.count → ℕ)
       (shape : ∀ a,(R a).packet.arity=fun j ↦ arity a j+1) (fine : Letter → Bool)
@@ -7776,7 +7826,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
                 (fee*h₀^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
   classical
   obtain ⟨ε₀,opened,order,dimension,orderPos,dimensionPos,positive,purchase⟩ :=
-    bank.registered_material_moment_word_cost rp dual basis windows smoothShape spatial
+    bank.registered_material_moment_word_cost rp dual basis windows pivot smoothShape spatial
   refine ⟨ε₀,opened,order,dimension,orderPos,dimensionPos,positive,?_⟩
   intro inverseBound gain hbound hg
   obtain ⟨fee,costPos,paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
@@ -7824,6 +7874,7 @@ on the same cubature nodes and original registered sheet laws. -/
 theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [DecidableEq L]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
     (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
@@ -7832,7 +7883,7 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
       ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M}, site.amplitude^(par.η/2)<ε₀ →
       ∀ (own : M→L) (R : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
           (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
-          ((r/2)*site.amplitude^par.β) p) (E₀ : ReachedGaussianPartition R)
+          (r*site.amplitude^par.β) p) (E₀ : ReachedGaussianPartition R)
         (trace : ∀p,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R p) true)
         (w : ℝ) (bumps : E₀.PhysicalBumps R w) (widths : ∀x,E₀.width x≤16*w)
         (step : Fin 2 → {s:ℝ // 0<s}) (degree slots : ℕ) (reserve : ℝ≥0),
@@ -7881,10 +7932,10 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
                 frame (∑ k∈word.support,((word k:ℝ)*(wave fast/wave (fine k))) • rf a k (draw k))).det| := by
   classical
   obtain ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,price⟩ :=
-    bank.charged_mixed_test_price rp dual basis windows smoothShape spatial
+    bank.charged_mixed_test_price rp dual basis windows pivot smoothShape spatial
   obtain ⟨fee,feePos,mixedPrice⟩ := price inverseBound gain boundOne gainNN
   obtain ⟨sheetMass,massOne,upper⟩ := finite_radial_sheet_masses sheets arityCap
-  let single : ℝ≥0 := (sheetMass*(bank.ordinaryRatioBudget/(r/2))).toNNReal
+  let single : ℝ≥0 := (sheetMass*(bank.ordinaryRatioBudget/r)).toNNReal
   let pair : ℝ≥0 := ((sheetMass*sheetMass)*fee).toNNReal
   refine ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,single,pair,?_⟩
   intro stage par site thin own R E₀ trace w bumps widths step degree slots reserve reservePos count arity shape
@@ -7925,10 +7976,10 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
       apply ((E₀.buffer a.2.1.val).2 ?_).1
       exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
     have paid := (trace a.2.1.val).ordinary_moment_word_cost (bank:=bank) par site.positive site.small
-      (half_pos rp) (ticket a) (arity a.2.1) (shape a.2.1) (centers a) centerIn
+      rp (ticket a) (arity a.2.1) (shape a.2.1) (centers a) centerIn
     have sheetBound := (upper (arity a.2.1) (count a.2.1) (within a.2.1) (ticket a)).1
-    have quota : 0 ≤ bank.ordinaryRatioBudget/(r/2) :=
-      div_nonneg (zero_le_one.trans bank.ordinaryRatioBudget_spec.1) (half_pos rp).le
+    have quota : 0 ≤ bank.ordinaryRatioBudget/r :=
+      div_nonneg (zero_le_one.trans bank.ordinaryRatioBudget_spec.1) rp.le
     exact paid.trans (mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right sheetBound quota).trans
       (Real.le_coe_toNNReal _)) p₁)
   have pairs (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node) (ok : (some sg,letters)∈registeredClusterTests zone) :
