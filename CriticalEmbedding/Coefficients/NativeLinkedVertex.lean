@@ -204,20 +204,34 @@ abbrev linkedSmallPull := (coupled).smallPull
 include S in
 abbrev linkedLargePull := (coupled).fullPull
 
-/-- Push the selected small value to the region of the full label at the
-same lifted point. -/
-theorem linked_value_square (l : L) (u : ((coupled).nodes l).val.1) :
-    (integral (coupled).c).map
-      (parameterArrow (coupled).τ (coupled).G (coupled).nodes (coupled).τ (coupled).U
-        (coupled).A (coupled).r (coupled).inc (coupled).good (coupled).lands l)
-      ((coupled).readSmall l u) =
-      (coupled).readFull l ⟨(coupled).φ u.val,(coupled).sends l u.property⟩ :=
-  (coupled).value_square l u
+section LinkedStatements
 
-theorem linked_vertex_read (l : L) (σ : Simplex (TopCat.of ((coupled).nodes l).val.1) 0) :
-    classOf _ (coupled).c (atVertex ((coupled).smallPull l) σ) =
-      classOf _ (coupled).c (atVertex ((coupled).fullPull l) σ) :=
-  (coupled).vertex_read l σ
+variable {I₀ J₀ W₀ : Type} [Preorder I₀] [Preorder J₀] [Preorder W₀]
+  (cal : LinkedCalibration I₀ J₀ W₀)
+
+private abbrev valueOnEveryLink : Prop :=
+  ∀ (l : I₀) (u : (cal.nodes l).val.1),
+    (integral cal.c).map
+      (parameterArrow cal.τ cal.G cal.nodes cal.τ cal.U
+        cal.A cal.r cal.inc cal.good cal.lands l)
+      (cal.readSmall l u) =
+      cal.readFull l ⟨cal.φ u.val,cal.sends l u.property⟩
+
+private abbrev classOnEveryLink : Prop :=
+  ∀ (l : I₀) (σ : Simplex (TopCat.of (cal.nodes l).val.1) 0),
+    classOf _ cal.c (atVertex (cal.smallPull l) σ) =
+      classOf _ cal.c (atVertex (cal.fullPull l) σ)
+
+private theorem readEveryLink : valueOnEveryLink cal := cal.value_square
+private theorem compareEveryLink : classOnEveryLink cal := cal.vertex_read
+
+end LinkedStatements
+
+/-- Evaluate the small value on the actual full neighborhood of its link. -/
+theorem linked_value_square : valueOnEveryLink (coupled) := readEveryLink (coupled)
+
+/-- Read the two actual transported operators on each singular vertex. -/
+theorem linked_vertex_read : classOnEveryLink (coupled) := compareEveryLink (coupled)
 
 include S in
 /-- Extend the signed vertex comparison using the free involution and
