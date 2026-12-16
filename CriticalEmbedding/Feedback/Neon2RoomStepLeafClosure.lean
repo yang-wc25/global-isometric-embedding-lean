@@ -2448,6 +2448,169 @@ private def MeasuredBandKeep {stage levels count cap J_vel : ℕ}
         (d : ℝ) * (2 / h ^ par.β)) ∧
       SlowPairDrawKeep par site t J_vel freq (slowBase t) owner center a.1 a.2 wt body f g
 
+/-- Assemble the actual charged positions and the common normal field once. The
+fine receipt comes from the same room source that supports the old solve. -/
+theorem measured_layer_with_fine {stage depth : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (par : PhysicalFeedbackParameters n stage) (N₀ count cap overlap : ℕ)
+    (grade : Fin depth → ℕ) (bill atom error normal fee : Fin depth → ℝ)
+    (H : ℕ) (fineBill : ℝ) (fineFee : ℝ) (fp : 0 < fineFee)
+    (hdepth : 0 < depth) (angle : par.η < blockExponent stage/400000)
+    (t : Fin depth) (ff : 0 < fee t) (nn : 0 ≤ atom t) :
+    ∃ limit : Pos, ∀ (site : Site), site.atlas = atlas → site.window = win.window →
+    site.exponent = blockExponent stage+2*par.β → site.amplitude ≤ (limit:ℝ) →
+    ∀ {Room : Type*} [Fintype Room]
+    (owner : Room → idx) (center : Room → X) (u : Pos)
+    (inside : ∀ i, ball (center i) (32*(u:ℝ)) ⊆ (site.chart (owner i)).target)
+    (mask : Room → M → ℝ) (partition : ∀ x, ∑ i, mask i x = 1)
+    (many : ∀ x, (Finset.univ.filter (fun i => x ∈ tsupport
+      (materialPhysicalBump (site.chart (owner i)) (center i) u))).card ≤ overlap)
+    (T : Tensor) (before order : ℕ) (target credit C L α : ℝ) (funded : credit ≤ C)
+    (keep : Room → (ℕ × ℕ × (Fin n → ℤ)) → ℝ → Set M → (M → Y) → (M → Y) → Prop),
+    let h := site.amplitude
+    let J := N₀+2
+    let N := grade t
+    let v : Pos := ⟨Real.sqrt (h^blockExponent stage),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let w : Pos := ⟨bandWidth par depth h t.val,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d : Pos := ⟨bandWidth par depth h t.succ.val,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let step : Pos := ⟨(d:ℝ)*h^par.β,mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
+    let finalWidth : Pos := ⟨Real.sqrt (h^(blockExponent stage+2*par.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let quote := earlyLayerQuote atlas win N (bill t)
+      (normalRegionCount n (Fintype.card idx) overlap) count cap 2 (atom t) (error t)
+    Priced site T before w target →
+    (∀ i : Room, ∃ A : PhysicalSampleRoom.{_,0} n M, ∃ P : NormalPlan.{_,_,0} S site T J v d,
+      P.owner = owner i ∧ P.mask = mask i ∧
+      P.region = (site.chart (owner i)).symm '' closedBall (center i) (8*(u:ℝ)) ∧
+      (earlyNormalChartPrice atlas win J:ℝ)*P.price ≤ |normal t| * h^(-par.η) ∧
+      (∃ src : SourcePrices P.fitted (H+2) finalWidth,
+        (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice P.fitted ≤ |fineBill|) ∧
+      (Injective A.code ∧ ∀ p : A.Point, (A.code p).1 < count ∧ (A.code p).2.1 < cap) ∧
+      (∀ p : A.Point,
+        let z := physicalLatticeSite (step:ℝ) (A.code p).2.2
+        A.mass p ∈ Ioc (0:ℝ) (((step:ℝ)/d)^n * atom t) ∧
+        IsClosed (A.body p) ∧ A.body p ⊆ P.region ∧
+        tsupport (A.positions.realPosition p) ⊆ A.body p ∧
+        tsupport (A.positions.imagPosition p) ⊆ A.body p ∧
+        ∀ x ∈ A.body p, ‖site.chart P.owner x - z‖ ≤ (d:ℝ)*(2/h^par.β)) ∧
+      ForcingJet N d P.chart.domain P.chart.support
+        (P.nominal - A.reading (site.chart P.owner)) (error t*h^(3*blockExponent stage/8192)) ∧
+      ∀ p : A.Point, ∃ f g : M → Y,
+        ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ f ∧ ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ g ∧
+        tsupport f ⊆ A.body p ∧ tsupport g ⊆ A.body p ∧ keep i (A.code p) (A.mass p) (A.body p) f g ∧
+        ∀ (W U : QuarticWeight n M) (j : Fin W.count) (l : Fin U.count),
+          W.realField j = A.positions.realPosition p → W.imagField j = A.positions.imagPosition p →
+          U.realField l = f → U.imagField l = g →
+          SolvedColumn.{_,_,_,0} (W:=W) (T:=U) S par N order 2 credit L α (bill t)
+            site d P.owner j l (A.body p)) →
+    ∃ layer : PhysicalBand n M,
+      (∃ address : Fin layer.count → Room × (ℕ × ℕ × (Fin n → ℤ)), Injective address ∧
+        ∀ p, let a := address p
+        layer.wavelength p = (d:ℝ)^2 ∧ a.2.1 < count ∧ a.2.2.1 < cap ∧
+        ∃ (m : ℝ) (body : Set M) (f g : M → Y),
+          m ∈ Ioc (0:ℝ) (((step:ℝ)/d)^n * atom t) ∧
+          layer.primary.realPosition p = Real.sqrt m • f ∧
+          layer.primary.imagPosition p = Real.sqrt m • g ∧
+          IsClosed body ∧ body ⊆ site.window (owner a.1) ∧ tsupport f ⊆ body ∧ tsupport g ⊆ body ∧
+          (∀ x ∈ body, ‖site.chart (owner a.1) x - physicalLatticeSite (step:ℝ) a.2.2.2‖ ≤
+            (d:ℝ)*(2/h^par.β)) ∧ keep a.1 a.2 m body f g) ∧
+      Nonempty (LocalNormals S site layer J v (fee t)) ∧
+      Nonempty (LocalNormals S site layer (H+2) finalWidth fineFee) ∧
+      SolvedGrid.{0,_,_,0} S par N order 2 C L α quote site T d layer := by
+  let size := normalRegionCount n (Fintype.card idx) overlap
+  obtain ⟨lo, early⟩ := history_normal_gate par angle size (normal t) ff
+  obtain ⟨hi, paid⟩ := joint_fine_assembly_entry (S:=S) (N:=N₀) (idx:=idx) (M:=M)
+    par angle size H fineBill fineFee fp
+  refine ⟨⟨min (lo:ℝ) (hi:ℝ),lt_min lo.property hi.property⟩,?_⟩
+  intro site sameAtlas sameWindow exponent small Room inst owner center u inside mask partition many
+    T before order target credit C L α funded keep h J N v w d step finalWidth quote priced provide
+  have gate := le_min_iff.mp small
+  obtain ⟨unit,hn,low⟩ := early h site.positive gate.1
+  have reserve : (size:ℝ)*(|normal t|*h^(-par.η)) ≤ fee t*site.δ^(-1:ℝ) := by
+    simpa only [MixedPhysicalSite.δ,exponent] using low
+  have dn : 0 ≤ h^(-par.η) := Real.rpow_nonneg site.positive.le _
+  have ds : (d:ℝ) ≤ 1 :=
+    ((band_range par hdepth site.positive unit t.succ.val t.isLt).2.2.1).trans
+      (Real.sqrt_le_one.mpr (Real.rpow_le_one site.positive.le unit (blockExponent_pos stage).le))
+  have fine : (step:ℝ) ≤ d := mul_le_of_le_one_right d.property.le
+    (Real.rpow_le_one site.positive.le unit par.beta_pos.le)
+  choose data plans valid using provide
+  let index : Fin (Fintype.card Room) ≃ Room := (Fintype.equivFin _).symm
+  let rooms := data ∘ index
+  let P := plans ∘ index
+  have good i := valid (index i)
+  obtain ⟨sum,few⟩ := installed_region_partition site owner center u mask overlap
+    inside partition many index P (fun i => (good i).2.1) (fun i => (good i).2.2.1)
+  have names (i : Fin (Fintype.card Room)) := (good i).2.2.2.2.2.1
+  have rows (i : Fin (Fintype.card Room)) := (good i).2.2.2.2.2.2.1
+  have cap₀ := prepaid_room_normal P atlas win sameAtlas sameWindow
+    (normal:=|normal t|) (H:=|normal t|*h^(-par.η)) dn
+    (fun i => (good i).2.2.2.1) (by rw [abs_abs])
+  obtain ⟨fields,dataAt,paired⟩ := paid site exponent gate.2 P (|normal t|*h^(-par.η)) (fee t)
+    hn cap₀ few reserve (fun i => (good i).2.2.2.2.1)
+  have solvedAt (i : Fin (Fintype.card Room)) (p : (rooms i).Point) := (good i).2.2.2.2.2.2.2.2 p
+  choose re im cert using solvedAt
+  let U : GlobalSamplingPrimary (Fin (Count rooms)) n M := {
+    realPosition := fun p => re (room rooms p) (slot rooms p)
+    imagPosition := fun p => im (room rooms p) (slot rooms p)
+    realSmooth := fun p => (cert (room rooms p) (slot rooms p)).1
+    imagSmooth := fun p => (cert (room rooms p) (slot rooms p)).2.1 }
+  let rawLayer := (band rooms d).measured (weight rooms d U) id U.imagSmooth (charge rooms)
+  let layer := rawLayer.withNormals fields
+  have held (p : Fin (Count rooms)) := (cert (room rooms p) (slot rooms p)).2.2
+  have entry (p : Fin (Count rooms)) := rows (room rooms p) (slot rooms p)
+  have bounds (p : Fin (Count rooms)) := (names (room rooms p)).2 (slot rooms p)
+  have solved : SolvedGrid.{0,_,_,0} S par N order 2 C L α quote site T d layer := by
+    refine layer_from_placed_fields P par N order 2 C L α quote
+      (band rooms d) (nominal rooms d) (weight rooms d U) id id (raw rooms).imagSmooth U.imagSmooth
+      (charge rooms) (fun p => (entry p).1.1.le) (room rooms)
+      (fun p => (label rooms p).1) (fun p => (label rooms p).2.1) (fun p => (label rooms p).2.2)
+      size count cap (footprint rooms) step (bill t) 2 (atom t) (max 0 (error t))
+      (distinct rooms (fun i => (names i).1)) (fun p => (bounds p).1) (fun p => (bounds p).2)
+      (fun p => (entry p).2.1) (fun p => (entry p).2.2.1)
+      (fun p => ⟨(entry p).2.2.2.1,(entry p).2.2.2.2.1⟩)
+      (fun p => ⟨(held p).1,(held p).2.1⟩)
+      fine ds (by norm_num) nn sum few ?_ (fun p => (entry p).1.2) ?_ (le_max_left _ _)
+      (fun i => (priced i).smooth)
+      (early_layer_quote atlas win site sameAtlas sameWindow N (bill t) size count cap 2 (atom t) (error t)).le
+      ?_ fields dataAt
+    · intro p x hx j
+      rw [← Real.norm_eq_abs]
+      exact (PiLp.norm_apply_le _ j).trans ((entry p).2.2.2.2.2 x hx)
+    · intro p
+      exact ((held p).2.2.2 (nominal rooms d) (weight rooms d U) p p rfl rfl rfl rfl).mono
+        le_rfl funded le_rfl
+    · intro i e
+      change ForcingJet N d (P i).chart.domain (P i).chart.support
+        ((P i).nominal - fun z => ∑ p : Fin (Count rooms) with room rooms p = i,
+          charge rooms p • bandGram (nominal rooms d) p e z)
+        (max 0 (error t)*h^(3*blockExponent stage/8192))
+      rw [funext (read_room rooms d i e)]
+      exact early_layer_local_error ((good i).2.2.2.2.2.2.2.1) le_rfl
+        (Real.rpow_pos_of_pos site.positive _).le
+  refine ⟨layer,?_,(paired rawLayer).1,(paired rawLayer).2,solved⟩
+  let address := fun p : Fin (Count rooms) => (index (room rooms p),label rooms p)
+  refine ⟨address,?_,?_⟩
+  · intro p q eq
+    apply distinct rooms (fun i => (names i).1)
+    have short := congrArg (fun x : Room × (ℕ × ℕ × (Fin n → ℤ)) => x.2) eq
+    have same := congrArg (fun x : Room × (ℕ × ℕ × (Fin n → ℤ)) => x.1) eq
+    exact Prod.ext (index.injective same) short
+  intro p a
+  let j := room rooms p
+  let r := slot rooms p
+  obtain ⟨mass,closed,covered,_,_,close⟩ := rows j r
+  refine ⟨rfl,((names j).2 r).1,((names j).2 r).2,charge rooms p,footprint rooms p,
+    U.realPosition p,U.imagPosition p,mass,rfl,rfl,closed,?_,
+    (held p).1,(held p).2.1,?_,(held p).2.2.1⟩
+  · rw [← show (P j).owner = owner a.1 from (good j).1]
+    exact covered.trans (P j).body
+  · rw [← show (P j).owner = owner a.1 from (good j).1]
+    exact close
+
+#print axioms measured_layer_with_fine
+
 /-- Helper converting a `measured_layer` address witness with `SlowPairDrawKeep` into the exact
 `HistoryLayerLabels` retained witness expected by `stage0_primary_draw_cover_and_velocity`
 and `stage2_right_primary_draw_cover_and_velocity`. -/
