@@ -30,6 +30,51 @@ def chargedWaveRegister (k:ℕ) (d:ℝ) (other:(ℕ⊕ℕ)→ℝ) : (ℕ⊕ℕ)�
   | .inl j => if j<k then d^2 else other (.inl j)
   | .inr j => other (.inr j)
 
+/-- Keep the paid wavelength of each charged address, rather than using
+one band's wavelength on the combined register. -/
+def chargedSlotWaveRegister {k:ℕ} (src : Fin k → FixedGaussianMaterial site)
+    (other:(ℕ⊕ℕ)→ℝ) : (ℕ⊕ℕ)→ℝ
+  | .inl j => if h:j<k then ((src ⟨j,h⟩).width:ℝ)^2 else other (.inl j)
+  | .inr j => other (.inr j)
+
+@[simp] theorem chargedSlotWaveRegister_at {k:ℕ} (src : Fin k → FixedGaussianMaterial site)
+    (other:(ℕ⊕ℕ)→ℝ) (j:Fin k) :
+    chargedSlotWaveRegister src other (.inl j.val)=((src j).width:ℝ)^2 := by
+  simp only [chargedSlotWaveRegister,dif_pos j.isLt]
+
+/-- The native signed return uses the doubled harmonic at width
+`sqrt (2)*d`; its phase is the owner germ of the *original* singleton
+at wavelength `d^2`. This uses the selected material covector and body,
+not a separately elected phase. -/
+theorem charged_slot_phase_germ {k:ℕ} (src : Fin k → FixedGaussianMaterial site)
+    (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) (j:Fin k)
+    (b:{x:ℝ//0<x}) (square:(b:ℝ)^2=2*((src j).width:ℝ)^2)
+    {y:Model} (hy:y∈(src j).body) :
+    let e := (src j).chart
+    let φ := fun l x ↦ chargedPhaseRegister src other l (e.symm x)
+    let wave := chargedSlotWaveRegister src later
+    materialIntegerPhase (Finsupp.single (.inl j.val : ℕ⊕ℕ) (1:ℤ)) φ wave
+      =ᶠ[𝓝 y] materialIntegerPhase (Finsupp.single () (2:ℤ))
+        (fun _ x ↦ (src j).frequency (x-(src j).center)) (fun _ ↦ (b:ℝ)^2) := by
+  intro e φ wave
+  have hp := (src j).registered_double_affine hy
+  filter_upwards [hp] with x hx
+  change (src j).extension.phase (e.symm x)=(src j).frequency (x-(src j).center) at hx
+  have phase : φ (.inl j.val) x = (src j).frequency (x-(src j).center) := by
+    simpa only [φ,chargedPhaseRegister,dif_pos j.isLt] using hx
+  have clock : wave (.inl j.val) = ((src j).width:ℝ)^2 := chargedSlotWaveRegister_at src later j
+  have scale : (2:ℝ)*(src j).frequency (x-(src j).center)/(b:ℝ)^2 =
+      (src j).frequency (x-(src j).center)/((src j).width:ℝ)^2 := by
+    have hn : ((src j).width:ℝ) ≠ 0 := (src j).width.property.ne'
+    rw [square]
+    field_simp [hn] <;> ring
+  unfold materialIntegerPhase
+  rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
+      (Finsupp.single (.inl j.val : ℕ⊕ℕ) (1:ℤ)) φ wave) x,
+    congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+      (fun _ x ↦ (src j).frequency (x-(src j).center)) (fun _ ↦ (b:ℝ)^2)) x]
+  simp [phase,clock,scale]
+
 /-- Uniform first-order comparison on the original compact chart footprints.
 Only one endpoint is required to lie in the source footprint.  The other endpoint
 lies in the observer footprint, so both ends can approach its boundary. -/
@@ -154,6 +199,7 @@ theorem original_charged_chart_displacement
 
 #print axioms chargedPhaseRegister
 #print axioms chargedWaveRegister
+#print axioms charged_slot_phase_germ
 #print axioms original_charged_chart_displacement_near
 #print axioms original_charged_chart_displacement
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
