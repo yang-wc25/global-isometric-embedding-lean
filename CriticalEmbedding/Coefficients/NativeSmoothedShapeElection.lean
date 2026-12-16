@@ -29536,6 +29536,86 @@ theorem ReachedGaussianPartition.charged_lattice_cotangent_at_reference
   exact charged_owner_cotangent_at_reference site (owner i.val) (owner j.val) c₁ firstIn.2
     ⟨secondWindow,firstWindow⟩
 
+
+/-- Pay the cotangent transport on the actual two-clock common zone, before
+sampling any mark.  The chart of the reference lattice point and both closed
+atlas windows are the ones used by the packet. -/
+theorem ReachedGaussianPartition.charged_visible_grid_cotangent
+    (step : Fin 2→{s:ℝ//0<s}) (slots:ℕ) (halo:ℝ)
+    (radius : ∀ i:↥E₀.labels, E₀.width i.val + halo < (R i.val).radius)
+    (inverseBound : ℝ) (one : 1≤inverseBound)
+    (paid : chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩ ≤ inverseBound) :
+    let Key:=Σt:Fin 2,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)×Fin slots
+    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    let own:=fun a:Key=>owner a.2.1.val
+    let zone:=chargedVisibleClusterZone site.chart own center
+      (fun a:Key=>(R a.2.1.val).packet.window) halo
+    ∃ coord:Key→Key→StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      (∀ a k,‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound) ∧
+      ∀ a k, k∈zone a →
+        ∀ ξ:StrongDual ℝ Model,
+        (if a=k then ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model) else
+          if ‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound then coord a k
+          else ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)) ξ =
+          ξ.comp (fderiv ℝ ((site.chart (own k):M→Model) ∘
+            ((site.chart (own a)).symm:Model→M)) (center a)) := by
+  classical
+  intro Key center own zone
+  have hit (a:Key) : center a∈Metric.closedBall (R a.2.1.val).center (E₀.width a.2.1.val) :=
+    (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
+  have bought (a k:Key) (live:k∈zone a) :
+      ∃ T:StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+        ‖T.symm.toContinuousLinearMap‖≤inverseBound ∧
+        ∀ ξ:StrongDual ℝ Model,
+          T ξ = ξ.comp (fderiv ℝ ((site.chart (own k):M→Model) ∘
+            ((site.chart (own a)).symm:Model→M)) (center a)) := by
+    have seen : (site.chart (own a)).symm (center a)∈(site.chart (own k)).source ∧
+        (site.chart (own k)) ((site.chart (own a)).symm (center a))∈(R k.2.1.val).packet.window ∧
+        dist (center k) ((site.chart (own k)) ((site.chart (own a)).symm (center a)))≤halo :=
+      (Finset.mem_filter.mp live).2
+    have origin := ((E₀.buffer a.2.1.val).2 (hit a))
+    let p:=(site.chart (own a)).symm (center a)
+    let z:=(site.chart (own k)) p
+    have length:dist z (R k.2.1.val).center≤E₀.width k.2.1.val+halo := by
+      have near:dist z (center k)≤halo:=by rw [dist_comm]; exact seen.2.2
+      exact (dist_triangle _ _ _).trans (by
+        linarith only [near,Metric.mem_closedBall.mp (hit k)])
+    have second:z∈(R k.2.1.val).active:=Metric.mem_ball.mpr (length.trans_lt (radius k.2.1))
+    have firstWindow : p∈site.window (own a):=
+      (interior_subset ((R a.2.1.val).source (subset_closure origin.1))).2
+    have secondWindow := (interior_subset ((R k.2.1.val).source (subset_closure second))).2
+    change (site.chart (own k)).symm z∈site.window (own k) at secondWindow
+    rw [show (site.chart (own k)).symm z=p from (site.chart (own k)).left_inv seen.1] at secondWindow
+    obtain ⟨T,_,bound,read,_⟩ := charged_owner_cotangent_at_reference site (own a) (own k)
+      (center a) origin.2 ⟨secondWindow,firstWindow⟩
+    exact ⟨T,bound.trans paid,read⟩
+  let I:=ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)
+  let coord (a k:Key) := if live:k∈zone a then (bought a k live).choose else I
+  have fit (a k:Key):‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound := by
+    unfold coord
+    split
+    · exact (bought a k ‹_›).choose_spec.1
+    · change ‖ContinuousLinearMap.id ℝ (StrongDual ℝ Model)‖≤inverseBound
+      exact (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=StrongDual ℝ Model)).trans one
+  refine ⟨coord,fit,?_⟩
+  intro a k live ξ
+  by_cases eq:a=k
+  · subst k
+    rw [if_pos rfl]
+    have ht := ((E₀.buffer a.2.1.val).2 (hit a)).2
+    have localId : ((site.chart (own a):M→Model) ∘
+        ((site.chart (own a)).symm:Model→M)) =ᶠ[𝓝 (center a)] id := by
+      filter_upwards [(site.chart (own a)).open_target.mem_nhds ht] with y hy
+      exact (site.chart (own a)).right_inv hy
+    rw [localId.fderiv_eq, fderiv_id]
+    exact (ContinuousLinearMap.comp_id _).symm
+  · rw [if_neg eq,if_pos (fit a k)]
+    dsimp only [coord]
+    rw [dif_pos live]
+    exact (bought a k live).choose_spec.2 ξ
+
+#print axioms ReachedGaussianPartition.charged_visible_grid_cotangent
+
 #print axioms ReachedGaussianPartition.charged_lattice_cotangent_at_reference
 
 /-- Freeze the change between the two owners at the first registered center.
