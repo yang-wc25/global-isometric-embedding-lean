@@ -171,6 +171,7 @@ private theorem winning_pair_transport {I J : Type*}
   subst d'
   exact h
 
+set_option maxHeartbeats 1600000 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
@@ -186,11 +187,8 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       let V := columnsOfRealImag (pair.2 0) (pair.2 1)
       9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  let k := sprayMark ord (μ w.1.2)
-  let K := chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
-    (materialRawDecode (n := n) w.1.1) k
-  let cot := Cot w hx
-  let native := Native w hx
+  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
+  intro u τnow native cot k K
   let enc := cubicKernelCoordinatesEquiv (C₀).ker
   let frame := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
   let selected := fun i => frame (enc.symm (L.left j w i))
@@ -203,14 +201,14 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
   have equal : L.gaussianMatrices b P names normal basis w j = pair := by
     unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
-    exact dif_pos hx
+    exact dite_eq_left hx
   have tables := P.ordinary_elected_tables b q a ha w.1.1 w.1.2 hx imm hf
     names normal basis (L.u j w) (L.right j w) (L.left j w)
   have opening := L.ordinary_opening_of_schur w hw hx j schur
   exact reserve_of_physical_opening (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
     (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
     (W_at w) (C_at w hx) cot native polar sq plane pivot.read
-    (L.u j w) (frame (enc.symm w.2)) sign (L.right j w) selected
+    u τnow sign (L.right j w) selected
     native.injective opening pair tab tables test keep
     (winning_pair_transport equal good)
 

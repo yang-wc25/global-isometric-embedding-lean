@@ -18,6 +18,8 @@ angular chart of the original compression. -/
 noncomputable section
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter
