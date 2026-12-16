@@ -356,25 +356,38 @@ theorem first_mean_by_native_return_transitions
     ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
       T 0 = site.demand ∧
       (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+      (∀ i : Fin depth, Nonempty (LocalNormals S site (family i) (N+2) v
+        (((cost.mean 0).coefficient:ℝ)/2))) ∧
       (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
       let U := total family s
       ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
         Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
           stage m rates cost U V Z (0:Fin 2).castSucc) := by
   intro win par N h r s v d executed width loss reserve margin small last initial returnAt
-  apply first_mean_by_predecessor_refinement (q:=q) (m:=m) stress dual basis site rates cost positive
-    enough order C keep width loss reserve margin small last initial
-  intro i T bought
-  obtain ⟨P,count,fields,held,normal,sources,signed,read,jets⟩:=returnAt i T bought
-  have step := priced_defect_of_retained_normal (q:=q) stress dual basis site phase wave rates
-    (normalBook i) P T (executed i) r (((cost.mean 0).coefficient:ℝ)/2) fields normal
-    (bookLoss i) (bookPrice i) sources signed read jets
-  have sameWidth : d i.succ = executed i := by
-    apply Subtype.ext
-    change bandWidth par depth h (i.val+1-1)=bandWidth par depth h i.val
-    rw [Nat.add_sub_cancel]
-  refine ⟨withNormalFields P fields,held,step.1,?_⟩
-  exact sameWidth.symm ▸ step.2
+  let fee : ℝ := ((cost.mean 0).coefficient:ℝ)/2
+  let keep' (i:Fin depth) (T:Tensor) (P:PhysicalBand n M) :=
+    keep i T P ∧ Nonempty (LocalNormals S site P (N+2) v fee)
+  have transition (i:Fin depth) (T:Tensor)
+      (bought : Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val=0 then C else 1)) :
+      ∃ P : PhysicalBand n M, keep' i T P ∧
+        Nonempty (LocalNormals S site P (N+2) v fee) ∧
+        Priced site (P.defect site T) (order i.succ) (d i.succ) r := by
+    obtain ⟨P,count,fields,held,normal,sources,signed,read,jets⟩:=returnAt i T bought
+    have step := priced_defect_of_retained_normal (q:=q) stress dual basis site phase wave rates
+      (normalBook i) P T (executed i) r fee fields normal
+      (bookLoss i) (bookPrice i) sources signed read jets
+    have sameWidth : d i.succ = executed i := by
+      apply Subtype.ext
+      change bandWidth par depth h (i.val+1-1)=bandWidth par depth h i.val
+      rw [Nat.add_sub_cancel]
+    refine ⟨withNormalFields P fields,⟨held,step.1⟩,step.1,?_⟩
+    rw [sameWidth]
+    exact step.2
+  obtain ⟨T,family,first,retained,recur,mean⟩:=
+    first_mean_by_predecessor_refinement (q:=q) (m:=m) stress dual basis site rates cost positive
+      enough order C keep' width loss reserve margin small last initial transition
+  exact ⟨T,family,first,fun i=>(retained i).1,fun i=>(retained i).2,recur,mean⟩
 
 #print axioms first_mean_by_native_return_transitions
 

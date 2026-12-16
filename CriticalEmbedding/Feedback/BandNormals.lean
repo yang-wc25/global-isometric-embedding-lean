@@ -137,7 +137,7 @@ def LocalNormals.ofFirstSources
     (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ)
     (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (P : PhysicalBand n M) {count : ℕ} (fields : Fin count → QuarticMeanField n M)
-    (fee : ℝ) (loss : (raw.mean 0).loss = 0) (amount : (raw.mean 0).coefficient ≤ fee)
+    (fee : ℝ) (loss : (raw.mean 0).loss = 0) (amount : ((raw.mean 0).coefficient:ℝ) ≤ fee)
     (placed : SpatialNormalMeanSources (q:=q) stress dual basis site phase wave stage m rates raw
       (0:Fin 2).castSucc count fields 0) :
     let J₀ := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc + 2
@@ -150,7 +150,7 @@ def LocalNormals.ofFirstSources
   intro b z hz
   have bought := placed.price b z hz
   have power : ((1-3*(((0:Fin 2).val+1:ℕ):ℝ))/2 : ℝ) = -1 := by norm_num
-  rw [loss,NNReal.coe_zero,zero_mul,neg_zero,Real.rpow_zero,mul_one,power] at bought
+  simp only [loss,NNReal.coe_zero,neg_zero,zero_mul,Real.rpow_zero,mul_one,power] at bought
   exact bought.trans (mul_le_mul_of_nonneg_right amount
     (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le site.exponent) _))
 
