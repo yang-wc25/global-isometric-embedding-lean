@@ -13351,6 +13351,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
         (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : birthN≤observerAt stage)
         (εobs : ℝ), 0≤εobs →
+    let birthObserver:=fun k:ℕ=>if k=stage then birthN else observerAt k
     let meanJ:=meanN+2
     let meanCount:=∑o:L,Fintype.card (installedBank.Label o true)
     let normalAtlas:=returnedVelocityChartPrice
@@ -13425,6 +13426,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (∀ i:Fin (levels+1), historyOrder i+2≤need+2) ∧
         (∀ i:Fin levels,8*(historyOrder i.succ+1)≤receiver) ∧
         birthN+pLayer+5≤densityOrder ∧
+        birthObserver stage+pLayer+5≤birthOrder ∧
+        installedBank.RadialAngularInventory degreeAt birthObserver coord angularFee ∧
         ∀i:Fin levels,0<i.val→meanJ+1+meanDegree i≤historyOrder i.castSucc) ∧
       (meanOrder:ℝ)*par.β≤blockExponent stage/160 ∧
       ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 ∧
@@ -13552,7 +13555,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityOrder densityFees degreeAt observerAt coord angularFee
     rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
     inventory orderShape observerFit εobs entranceNN
-    meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
+    birthObserver meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
     clockPar continuumFee latticeFee birthContinuum birthLattice
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
   have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
@@ -13602,6 +13605,18 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have holds:=hgrades 0 (Nat.zero_le _)
     omega
   have birthOrderFit : birthN+pLayer+5≤densityOrder := by omega
+  have birthObserverFit : birthObserver stage+pLayer+5≤birthOrder := by
+    rw [show birthObserver stage=birthN from if_pos rfl]
+    exact le_max_right _ _
+  have sameInventory : installedBank.RadialAngularInventory degreeAt birthObserver coord angularFee := by
+    refine ⟨inventory.1,inventory.2.1,inventory.2.2.1,?_⟩
+    intro k i site xm radius R trace body m hm
+    have paid : birthObserver k≤observerAt k := by
+      by_cases eq:k=stage
+      · subst k
+        simpa only [birthObserver,if_pos rfl] using observerFit
+      · exact (if_neg eq : birthObserver k=observerAt k).le
+    exact inventory.2.2.2 k i site xm radius R trace body m (hm.trans paid)
   have budgetOrder (i:Fin levels) (later:0<i.val) : meanJ+1+meanDegree i≤historyOrder i.castSucc := by
     have minimum : terminal≤historyOrder i.succ :=
       native_retuned_history_order_lower par levelsPositive terminal i.succ.val
@@ -13897,7 +13912,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
-    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthOrderFit,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
+    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthOrderFit,birthObserverFit,sameInventory,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
     clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,
     ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
   · intro h hp small
