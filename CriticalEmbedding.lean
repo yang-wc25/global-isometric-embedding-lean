@@ -10541,7 +10541,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
-/-- Produce the genuine high velocity rows before projecting the original return to its low component solve. -/
+/-- Prepay source-order rows of the actual returned primary, retaining its original closed cover. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_for_quadratic_receiver [DecidableEq L]
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
     (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee gramFee:ℝ}
@@ -10835,7 +10835,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           let O:=Metric.ball (R room.val).center (8*(u:ℝ))
           let mag:=Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt
             (jac*(P.density j:ℝ)*max 0 (partition.actualStrength R order pLayer densityFee room j d z))
-          let price:=mag*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift)*h^(-par.η)
+          let price:=Real.sqrt budget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift)*h^(-((n:ℝ)*par.β+par.η))
           ∀ {V : QuarticWeight n M} (l : Fin V.count), V.realField l=W.realField k → V.imagField l=W.imagField k →
             ∀ B:Set X,IsOpen B→B⊆O→
             ∀ (φ : Key→X→ℝ) (wave : Key→ℝ) (label : Fin V.count→Key→₀ℤ) (key:Key),
@@ -10891,7 +10891,19 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
                  ((replacement a).realField (slot a)) (move o z a)) ∧
            QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt h) site.σ h site.δ 1 1
              {(chargedReturnedPrimary replacement slot).weight} ∧
-           ∀ a:Address,returnRows a (replacement a) (slot a)) := by
+           (∀ a:Address,returnRows a (replacement a) (slot a)) ∧
+           (∀ (phase':Key→M→ℝ) (wave':Key→ℝ),
+             let Q:=chargedReturnedPrimary replacement slot
+             let ix:Fin Q.weight.count≃Address:=(Fintype.equivFin Address).symm
+             ∃ cover : MixedPrimaryCover (site.withMaterialPhases phase' wave') Q,
+               (∀ a,cover.primary a=Sum.inl a.val ∧
+                 cover.source a=owner (ix a).1.1.val ∧
+                 (site.chart (cover.source a)).symm '' cover.body a=support (ix a).1 ∧
+                 support (ix a).1⊆site.window (cover.source a) ∧
+                 ContMDiff IM 𝓘(ℝ,Y) ∞ (Q.weight.imagField a) ∧
+                 Q.weight.wavelength a=(d:ℝ)^2) ∧
+               (cover.countRate:ℝ)=(((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n) ∧
+               (cover.loss:ℝ)=2*(n:ℝ)*par.β)) := by
   intro inverse action
   obtain ⟨cost,nn,tapes⟩ :=
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
@@ -11656,7 +11668,45 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           (fun p=>(paid p).1.trans (paid p).2) (fun p=>(paid p).1) initial init lift ν liftNN h hp site.small
           e maxChart F H d b (fit.trans uUnit) clockB z ξ hf opO targetO mag magNN
           l φ wave' label key named affine time exactR exactI rows
-        simpa only [price,revisitBase] using read.2 sourceOrder (usesSource.trans (Nat.le_succ _))
+        have atomLive : (site.chart o).symm z∈support a.1 := by
+          rw [support,if_pos ha]
+          exact ⟨z,Metric.mem_closedBall_self (by positivity),rfl⟩
+        have atomPrice : atomMass a ≤ budget*h^(-(n:ℝ)*par.β) := by
+          have yes : a∈Finset.univ.filter (fun k:Address=>(site.chart o).symm z∈support k.1) :=
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _,atomLive⟩
+          have single := Finset.single_le_sum (f:=fun a:Address=>|atomMass a|)
+            (fun i _=>abs_nonneg _) yes
+          rw [abs_of_nonneg (massNN a)] at single
+          exact single.trans (amount ((site.chart o).symm z))
+        have magSq : mag^2=atomMass a := by
+          rw [show mag=Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt
+            (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*
+              max 0 (partition.actualStrength R order pLayer densityFee a.1.1 a.1.2.1 d (c a.1))) from rfl]
+          rw [mul_pow,Real.sq_sqrt ((atoms a.1).positive a.2).le,Real.sq_sqrt]
+          · rfl
+          · dsimp only [jac]; positivity
+        have expNN : 0≤(n:ℝ)*par.β := mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le
+        have one : 1≤h^(-(n:ℝ)*par.β) := by
+          simpa only [Real.rpow_zero,neg_mul] using
+            (Real.rpow_le_rpow_of_exponent_ge hp site.small (neg_nonpos.mpr expNN))
+        have magPaid : mag≤Real.sqrt budget*h^(-(n:ℝ)*par.β) := by
+          apply (sq_le_sq₀ magNN (by positivity)).mp
+          rw [magSq,mul_pow,Real.sq_sqrt massPrice.2.1]
+          have extra : h^(-(n:ℝ)*par.β)≤(h^(-(n:ℝ)*par.β))^2:=by
+            nlinarith only [sq_nonneg (h^(-(n:ℝ)*par.β)-1),one]
+          exact atomPrice.trans (mul_le_mul_of_nonneg_left extra massPrice.2.1)
+        let C:=(1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift
+        have Cnn:0≤C:=read.1
+        have cost : mag*C*h^(-par.η)≤price := by
+          calc
+            _≤(Real.sqrt budget*h^(-(n:ℝ)*par.β))*C*h^(-par.η):=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right magPaid Cnn) (Real.rpow_nonneg hp.le _)
+            _=price:=by
+              dsimp only [price,C]
+              rw [show -((n:ℝ)*par.β+par.η)=(-(n:ℝ)*par.β)+(-par.η) by ring,Real.rpow_add hp]
+              ring
+        obtain ⟨oneRow,twoRow⟩:=read.2 sourceOrder (usesSource.trans (Nat.le_succ _))
+        exact ⟨oneRow.increase cost,twoRow.increase cost⟩
       · refine ⟨?_,?_⟩
         · rw [gainEq] at gram
           simpa only [support,if_pos ha,prim,U,H,scale,total,atoms,c,jac] using gram
@@ -11852,7 +11902,79 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     exact charged_returned_primary_component site m replacement slot
       (fun a↦by rw [exactWave a]; exact (sq_pos_of_pos d.property).ne')
       move error native strain movement comparison
-  refine ⟨?_,actualSigns,actualMotion,actualStageZero,readRows⟩
+  have actualCover (phase':Key→M→ℝ) (wave':Key→ℝ) :
+      let Q:=chargedReturnedPrimary replacement slot
+      let ix:Fin Q.weight.count≃Address:=(Fintype.equivFin Address).symm
+      ∃ cover : MixedPrimaryCover (site.withMaterialPhases phase' wave') Q,
+        (∀ a,cover.primary a=Sum.inl a.val ∧
+          cover.source a=owner (ix a).1.1.val ∧
+          (site.chart (cover.source a)).symm '' cover.body a=support (ix a).1 ∧
+          support (ix a).1⊆site.window (cover.source a) ∧
+          ContMDiff IM 𝓘(ℝ,Y) ∞ (Q.weight.imagField a) ∧
+          Q.weight.wavelength a=(d:ℝ)^2) ∧
+        (cover.countRate:ℝ)=(((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n) ∧
+        (cover.loss:ℝ)=2*(n:ℝ)*par.β := by
+    intro Q ix
+    let src := fun a:Fin Q.weight.count↦owner (ix a).1.1.val
+    let body := fun a:Fin Q.weight.count↦if keep (ix a).1 then
+      Metric.closedBall (c (ix a).1) (2*((d:ℝ)/(h^par.β))) else ∅
+    have supportEq (a:Fin Q.weight.count) :
+        (site.chart (src a)).symm '' body a=support (ix a).1 := by
+      by_cases ha:keep (ix a).1
+      · simp only [body,src,support,if_pos ha]
+      · simp only [body,src,support,if_neg ha,Set.image_empty]
+    let count : ℝ≥0 := countFee.toNNReal
+    let loss : ℝ≥0 := (2*(n:ℝ)*par.β).toNNReal
+    have countEq : (count:ℝ)=countFee :=
+      Real.coe_toNNReal _ (by dsimp only [countFee]; positivity)
+    have lossEq : (loss:ℝ)=2*(n:ℝ)*par.β :=
+      Real.coe_toNNReal _ (by positivity)
+    have countedCover (o:L) (z:X) :
+        ((activeIntegerPacketModes site.chart src body o z).card:ℝ)≤
+          (count:ℝ)*h^(-(loss:ℝ)) := by
+      let used := activeIntegerPacketModes site.chart src body o z
+      let native := Finset.univ.filter fun a:Address↦(site.chart o).symm z∈support a.1
+      have mapEq : used.map ix.toEmbedding=native := by
+        ext a
+        constructor
+        · intro ha
+          obtain ⟨l,hl,rfl⟩:=Finset.mem_map.mp ha
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
+          change (site.chart o).symm z∈support (ix l).1
+          rw [←supportEq l]
+          exact (Finset.mem_filter.mp hl).2
+        · intro ha
+          refine Finset.mem_map.mpr ⟨ix.symm a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,ix.apply_symm_apply a⟩
+          change (site.chart o).symm z∈(site.chart (src (ix.symm a))).symm '' body (ix.symm a)
+          rw [supportEq,ix.apply_symm_apply]
+          exact (Finset.mem_filter.mp ha).2
+      have cardEq : used.card=native.card := by rw [←mapEq,Finset.card_map]
+      have original := partition.charged_return_atom_count R par u d (step band) bumps partitionWidth
+        (spacing band) sheets slots counted thinRad (fun a↦decide (keep a))
+        (fun a aTrue↦target a (of_decide_eq_true aTrue)) ((site.chart o).symm z)
+      change (used.card:ℝ)≤_
+      rw [cardEq,countEq,lossEq]
+      simpa only [native,keep,support,countFee,decide_eq_true_eq,neg_mul,mul_assoc] using original
+    let cover : MixedPrimaryCover (site.withMaterialPhases phase' wave') Q :=
+      { source:=src, body:=body, primary:=fun a↦Sum.inl a.val
+        closed:=fun a↦by
+          change IsClosed ((site.chart (src a)).symm '' body a)
+          rw [supportEq]
+          exact close (ix a)
+        realBody:=fun a↦by
+          change tsupport (Q.weight.realField a)⊆(site.chart (src a)).symm '' body a
+          rw [supportEq]
+          exact realSupport (ix a)
+        imagBody:=fun a↦by
+          change tsupport (Q.weight.imagField a)⊆(site.chart (src a)).symm '' body a
+          rw [supportEq]
+          exact imagSupport (ix a)
+        label:=fun _↦Or.inl rfl
+        countRate:=count,loss:=loss,count:=fun o z _↦countedCover o z }
+    refine ⟨cover,?_,countEq,lossEq⟩
+    intro a
+    exact ⟨rfl,rfl,supportEq a,owned (ix a),smooth (ix a),exactWave (ix a)⟩
+  refine ⟨?_,actualSigns,actualMotion,actualStageZero,readRows,actualCover⟩
   · have joined := charged_gram_owner_sum par angle m site (fun a:Address↦owner a.1.1.val) (fun a↦U a.1)
       replacement (fun a↦a.2) slot regular smooth (fun a↦support a.1) close owned previous
       (fun a↦⟨realSupport a,imagSupport a⟩) b (fit.trans uUnit) atomMass massNN H budget hH massPrice.2.1 amount rows
