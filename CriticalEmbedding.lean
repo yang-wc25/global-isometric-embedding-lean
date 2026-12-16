@@ -8976,6 +8976,162 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observe
 
 #print axioms OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observer
 
+/-- The schedule's exponent interval is fixed before the aperture is
+chosen. In particular its number of clocks can enter the finite count
+without entering any of the sampler's loss powers. -/
+theorem native_scheduled_real_clock_range {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (pos:0<levels) (t:Fin levels) :
+    blockExponent stage+2*(par.β/(levels:ℝ))*t.val∈
+      Icc (blockExponent stage) (blockExponent stage+2*par.β) := by
+  have levelsPos:0<(levels:ℝ):=by exact_mod_cast pos
+  have index:(t.val:ℝ)≤(levels:ℝ):=by exact_mod_cast t.isLt.le
+  have slope:0≤par.β/(levels:ℝ):=div_nonneg par.beta_pos.le levelsPos.le
+  have h:2*(par.β/(levels:ℝ))*(t.val:ℝ)≤2*par.β := calc
+    _≤2*(par.β/(levels:ℝ))*(levels:ℝ):=mul_le_mul_of_nonneg_left index (mul_nonneg (by norm_num) slope)
+    _=2*par.β:=by rw [mul_assoc,div_mul_cancel₀ _ levelsPos.ne']
+  exact ⟨le_add_of_nonneg_right (mul_nonneg (mul_nonneg (by norm_num) slope) (Nat.cast_nonneg _)),
+    add_le_add_left h _⟩
+
+/-- One elected product of determinant and spectral tests for the entire
+fixed native history. The stage's steps and waves are literal values of
+that history, not additional choices of the receiver. -/
+def OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw [DecidableEq L]
+    (levels:ℕ→ℕ) (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (ε₀ : ℝ) (dᵥ : ℕ) (exponent : ℝ) (sheets arityCap : ℕ)
+    (inverseBound gain : ℝ) (single pair : ℝ≥0) : Prop :=
+    ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
+      ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M}, site.amplitude^(par.η/2)<ε₀ →
+      ∀ (own : M→L) (R : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
+          (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
+          (r*site.amplitude^par.β) p) (E₀ : ReachedGaussianPartition R)
+        (trace : ∀p,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R p) true)
+        (w : ℝ) (bumps : E₀.PhysicalBumps R w) (widths : ∀x,E₀.width x≤16*w)
+        (degree slots : ℕ) (reserve : ℝ≥0),
+        0 < reserve → (∀i:↥E₀.labels,(R i.val).packet.count≤sheets) →
+        ∀ (arity : ∀i:↥E₀.labels,Fin (R i.val).packet.count → ℕ)
+          (shape : ∀i,(R i.val).packet.arity=fun j ↦ arity i j+1),
+          (∀i j,arity i j≤arityCap) → (∀i,RadialMomentStrata (arity i) degree slots reserve) →
+        ∀ halo : ℝ, 0 ≤ halo → halo ≤ w →
+        let Clock:=Fin (levels stage)
+        let x:=fun t:Clock=>blockExponent stage+2*(par.β/(levels stage:ℝ))*t.val
+        let step:=fun t:Clock=> (⟨Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β,
+          mul_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _))
+            (Real.rpow_pos_of_pos site.positive _)⟩ : {s:ℝ//0<s})
+        let Sites := fun t:Clock ↦ Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)
+        let Node := Σt:Clock,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t) × Fin slots
+        let centers := fun a : Node ↦ physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+        let owner := fun a : Node ↦ own a.2.1.val
+        let zone := chargedVisibleClusterZone site.chart owner centers (fun a ↦ (R a.2.1.val).packet.window) halo
+        let ref := fun (a k : Node) ↦ (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
+        let ticket := fun a : Node ↦ a.2.2.1.1
+        let mass := fun a : Node ↦ radialMomentHaar (arity a.2.1)
+        let reading := fun a : Node ↦ (trace a.2.1.val).registered_sheet (anchors:=bank) (ticket a)
+        let ratio := fun a : Node ↦ (R a.2.1.val).packet.fieldRatio (ticket a) (centers a) ∘
+          (R a.2.1.val).packet.key (ticket a) ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+            (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+        let cap := ⌈∑t:Clock,((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*
+          (2*(halo/(step t:ℝ))+5)^n⌉₊
+        let h₀ := site.amplitude
+        let cost₁ := (single:ℝ)*h₀^(par.η-par.β)
+        let cost₂ := (pair:ℝ)*h₀^(exponent*par.η-2*(dᵥ:ℝ)*par.β)
+        Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
+          ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ) < 1 →
+        ∀ (coord : Node → Node → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X),
+        let wave:=fun a:Node=>h₀^(x a.1)
+        let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+        let chartRead := fun a k ↦ if a=k then idv else
+          if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
+        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
+          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
+            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        ∃ packets : ∀ t:Clock,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
+          let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+          (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
+          ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+            (some sg,letters) ∈ registeredClusterTests zone →
+            let word := quarticOccurrenceWord sg letters
+            let fast := registeredWordWavelength word wave
+            ∃ a∈word.support, ∃ visible : ref a a ∈ (R a.2.1.val).packet.window,
+              let frame := (R a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
+              gain*h₀^par.detLoss < |(materialGridCenterMatrix j₀ dual basis ((R a.2.1.val).normal.row (ref a a))
+                frame (∑ k∈word.support,((word k:ℝ)*(fast/wave k)) • rf a k (draw k))).det|
+
+/-- Fix the count loss on the original booked product before selecting the
+observer. The continuation is executed now, before any amplitude, on its
+entire fixed sampler. The draw receipt is the original producer's actual
+callback, not a new source inferred from equality of exponents. -/
+theorem OriginalTerminalTemplates.Anchors.charged_scheduled_grid_with_native_observer_for_at_orders
+    [DecidableEq L]
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
+    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain)
+    (levels:ℕ→ℕ) (levelsPos:∀ k,0<levels k)
+    (countBefore : ℕ → ℝ≥0) (shapeOrder : ℕ)
+    (spatialRequested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ)
+    (positive : ∀ k P,1≤spatialRequested k P)
+    (Ready : (∀k,PhysicalFeedbackParameters n k) → ℕ → (ℕ→ℕ) → Prop)
+    (install : ∀ par jobs, (∀ k,1≤jobs k) → Ready par shapeOrder jobs) :
+    ∃ ε₀ > (0:ℝ), ∃ probeOrder dᵥ : ℕ, 0 < probeOrder ∧ 0 < dᵥ ∧
+    ∃ exponent:{v:ℝ//0<v}, (exponent:ℝ)=min (1/(2*(probeOrder:ℝ))) (1/(4*(n:ℝ))) ∧
+    ∃ single pair : ℝ≥0,
+      let reserveLoss := spectralCalibration n (dᵥ+6*n*(1+2)) exponent
+      let countLoss := fun r=>countBefore r+reserveLoss+1250
+      let parAt := fun r=>nativeRegisteredTwoTierSampling n r
+        (Checks.outputGrade (blockExponent (r+1))) (countLoss r)
+      let observer := fun r=>spatialRequested r (parAt r)
+      (∀r,(parAt r).η<blockExponent r/400000) ∧
+      (∀r,12*(n:ℝ)*((parAt r).β+(parAt r).β+(parAt r).β) <
+        min ((parAt r).η-(parAt r).β) ((exponent:ℝ)*(parAt r).η-2*(dᵥ:ℝ)*(parAt r).β)) ∧
+      Ready parAt shapeOrder observer ∧
+      bank.ChargedScheduledGridDraw levels dual basis ε₀ dᵥ exponent sheets arityCap inverseBound gain single pair := by
+  classical
+  obtain ⟨ε₀,hε,m,d,hm,hd,ePos,single,pair,draw⟩ :=
+    bank.exists_charged_scheduled_grid_packets rp dual basis windows pivot smoothShape spatial
+      sheets arityCap inverseBound gain boundOne gainNN
+  let exponent : {v:ℝ//0<v} := ⟨min (1/(2*(m:ℝ))) (1/(4*(n:ℝ))),ePos⟩
+  refine ⟨ε₀,hε,m,d,hm,hd,exponent,rfl,single,pair,?_⟩
+  intro reserveLoss countLoss parAt observer
+  have one : (1:ℝ)≤(n:ℝ) := by exact_mod_cast (show 1≤n by omega)
+  have nPos : 0<(n:ℝ) := zero_lt_one.trans_le one
+  have exponent_le : (exponent:ℝ) ≤ 1 :=
+    (min_le_right _ _).trans ((div_le_iff₀ (by positivity : 0<4*(n:ℝ))).mpr
+      (by linarith only [one]))
+  have paid (k:ℕ) : reserveLoss ≤ countLoss k :=
+    (le_add_of_nonneg_left (show 0≤countBefore k from bot_le)).trans
+      (le_add_of_nonneg_right (by norm_num))
+  have angle (k:ℕ) : (parAt k).η<blockExponent k/400000 := by
+    let loss := nativeRegisteredTwoTierLoss n k (Checks.outputGrade (blockExponent (k+1))) (countLoss k)
+    let total := feedbackLossTotal Finset.univ loss
+    have reserve : (1250:ℝ)≤(countLoss k:ℝ) :=
+      NNReal.coe_le_coe.mpr (le_add_of_nonneg_left
+        (show 0≤countBefore k+reserveLoss from bot_le))
+    have enough : (1250:ℝ)≤total := reserve.trans (nativeRegisteredTwoTierLoss_count _ _ _ _)
+    have maxEta := feedbackSamplingEta_block n k total
+    have hD : 0<320*(1+total) := by linarith only [enough]
+    have h := (le_div_iff₀ hD).mp maxEta
+    apply (lt_div_iff₀ (by norm_num : (0:ℝ)<400000)).mpr
+    have strict : (400000:ℝ)<320*(1+total) := by linarith only [enough]
+    exact (mul_lt_mul_of_pos_left strict (parAt k).eta_pos).trans_le h
+  refine ⟨angle,?_,install parAt observer (fun k=>positive k (parAt k)),?_⟩
+  · intro k
+    have price := nativeRegisteredTwoTierSampling_halo n k (Checks.outputGrade (blockExponent (k+1))) d 1
+      (show 1≤n by omega) exponent exponent_le (countLoss k) (paid k)
+    rw [show 12*(n:ℝ)*((parAt k).β+(parAt k).β+(parAt k).β) =
+      12*((n:ℝ)*((1:ℝ)+2)*(parAt k).β) by ring]
+    exact lt_min price.1 price.2
+  · intro stage P site thinAt own R E₀ trace w bumps widths degree slots reserve reservePos sheetCount
+      arity shape arityBound strata halo nonnegative haloFit Clock x step Sites Node centers owner zone ref ticket mass reading
+      ratio cap h₀ cost₁ cost₂ dependency coord wave idv chartRead rf
+    have inRange (a:Node):wave a∈Icc (h₀^(blockExponent stage+2*P.β)) (h₀^blockExponent stage):=
+      let box:=native_scheduled_real_clock_range P (levelsPos stage) a.1
+      ⟨Real.rpow_le_rpow_of_exponent_ge site.positive site.small box.2,
+        Real.rpow_le_rpow_of_exponent_ge site.positive site.small box.1⟩
+    exact draw stage P thinAt own R E₀ trace w bumps widths Clock step degree slots reserve reservePos sheetCount
+      arity shape arityBound strata halo nonnegative haloFit dependency coord wave inRange
+
+
 section InstalledNativeObserver
 
 variable {seed : UnitReferenceSeed (E:=X) f}
@@ -9108,6 +9264,72 @@ theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularO
       (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂
       geometry true par ord J (some (fun k=>angleRequested k (par k))))
     (fun par J hJ => serve par shapeOrder J hJ (some (fun k=>angleRequested k (par k))))
+
+/-- Elect the spatial and angular observation orders from the same already
+funded native sampler. The one physical book, pivot, angular quote and joint
+draw remain those of the original installation. -/
+theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder.prepay_full_native_observers_scheduled
+    [DecidableEq L] {tol : ℝ}
+    (rPos : 0<r)
+    (installation :
+      OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder (tol:=tol)
+        (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+        (laws:=fun i=>ordinaryLaw i) (bodies:=fun i=>ordinaryBody i)
+        (names:=names) (atlas:=atlas) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height)
+        (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
+        (hh:=hh) (seed:=seed) (spray:=spray) (q:=parameter) (rawSmooth:=rawSmooth)
+        (core:=core) (copies:=copies) r true)
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2≤n)
+    (inverseBound gain : ℝ) (boundOne : 1≤inverseBound) (gainNN : 0≤gain)
+    (levels:ℕ→ℕ) (levelsPos:∀ k,0<levels k)
+    (countBefore : ℕ→ℝ≥0) (shapeOrder : ℕ)
+    (requested extraSpatial angleRequested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ) :
+    ∃ book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb (fun i=>ordinaryLaw i) (fun i=>ordinaryBody i) r,
+    ∃ δ : ℝ,∃ hd : 0<δ,∃ small : δ≤r,∃ bank : book.Anchors δ hd small,
+    tol≤δ/8 ∧ bank.sampledBookPrices true ∧
+    (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧
+    ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry : MixedPriceGeometry atlas,
+      (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
+    ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
+    ∃ ε₀ > (0:ℝ), ∃ probeOrder dᵥ : ℕ, 0<probeOrder ∧ 0<dᵥ ∧
+    ∃ exponent : {v:ℝ // 0<v},
+    (exponent:ℝ)=min (1/(2*(probeOrder:ℝ))) (1/(4*(n:ℝ))) ∧ ∃ single pair : ℝ≥0,
+      let sheets := ∑ i, Fintype.card (bank.Label i true)
+      let arityCap := bank.momentArityBound
+      let reserveLoss := spectralCalibration n (dᵥ+6*n*(1+2)) exponent
+      let countLoss := fun k=>countBefore k+reserveLoss+1250
+      let parAt := fun k=>nativeRegisteredTwoTierSampling n k
+        (Checks.outputGrade (blockExponent (k+1))) (countLoss k)
+      let observer := fun k=>max (ordinaryChargedReturnObserverFor (M:=M) S qFrame (parAt k) (requested k (parAt k)))
+        (extraSpatial k (parAt k))
+      (∀k,(parAt k).η<blockExponent k/400000) ∧
+      (∀k,12*(n:ℝ)*((parAt k).β+(parAt k).β+(parAt k).β) <
+        min ((parAt k).η-(parAt k).β) ((exponent:ℝ)*(parAt k).η-2*(dᵥ:ℝ)*(parAt k).β)) ∧
+      OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=parameter) (hh:=hh)
+        (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (seed:=seed)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂ geometry
+        true parAt shapeOrder observer (some (fun k=>angleRequested k (parAt k))) ∧
+      bank.ChargedScheduledGridDraw levels dual basis ε₀ dᵥ exponent sheets arityCap inverseBound gain single pair := by
+  classical
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap₂,capOne,smoothed,serve⟩ := installation
+  refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap₂,capOne,smoothed,?_⟩
+  exact bank.charged_scheduled_grid_with_native_observer_for_at_orders rPos dual basis cash.2 pivot smoothShape spatial
+    (∑ i, Fintype.card (bank.Label i true)) bank.momentArityBound inverseBound gain boundOne gainNN
+    levels levelsPos countBefore shapeOrder
+    (fun k par=>max (ordinaryChargedReturnObserverFor (M:=M) S qFrame par (requested k par)) (extraSpatial k par))
+    (fun k par=>(ordinaryChargedReturnObserverFor_positive (M:=M) S qFrame par (requested k par)).trans (le_max_left _ _))
+    (fun par ord J => OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=parameter) (hh:=hh)
+        (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
+      (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂
+      geometry true par ord J (some (fun k=>angleRequested k (par k))))
+    (fun par J hJ => serve par shapeOrder J hJ (some (fun k=>angleRequested k (par k))))
+
+#print axioms OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder.prepay_full_native_observers_scheduled
+
 
 theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserver.prepay_full_native_observer
     [DecidableEq L] {tol : ℝ}
