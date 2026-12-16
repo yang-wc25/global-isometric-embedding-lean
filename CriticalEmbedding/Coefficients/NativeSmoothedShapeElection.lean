@@ -28330,6 +28330,87 @@ theorem ReachedGaussianPartition.radial_site_moment_primary_return
 
 /-- The two physical grids use the conditioned angular-radial product laws of the
 first elected rooms. The positive moment rules retain the actual successful draws. -/
+theorem ReachedGaussianPartition.joint_radial_moment_grids_scheduled [DecidableEq L]
+    {Clock:Type*} [Fintype Clock] [DecidableEq Clock]
+    (w : ℝ) (bumps : Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
+    (step : Clock → {s:ℝ//0<s}) (degree slots sheets:ℕ) {rejection:ℝ}
+    (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count → ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1) (positive:0<rejection)
+    (strata:∀i:↥Eᵣ.labels,RadialMomentStrata (arity i) degree slots rejection) :
+    let Sites:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Bank:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t) × Fin slots
+    let Key:=Σt:Clock,Bank t
+    let Θ:=fun (a:Key)=>radialMomentBody (arity a.2.1)
+    let roomCap:=materialClusterRoomPrice (n:=n) M L
+    (∀i:↥Eᵣ.labels,∃read:radialMomentBody (arity i)≃ᵐ(Rᵣ i.val).packet.commonBody,
+      MeasurePreserving read (radialMomentHaar (arity i)) (Eᵣ.gaussian Rᵣ 0 i).law₀) ∧
+    ∃ windows:∀a:Key,Set (Θ a),
+      (∀a,IsOpen (windows a) ∧ 0 < radialMomentHaar (arity a.2.1) (windows a) ∧
+        ENNReal.ofReal rejection≤radialMomentHaar (arity a.2.1) (windows a)) ∧
+      (∀a,IsProbabilityMeasure (radialMomentStratumLaw (arity a.2.1) (windows a))) ∧
+      ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
+      let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+      let zone:=fun a:Key=>Finset.univ.filter (fun b:Key =>
+        dist (centers b) (origin a (owner b.2.1.val))≤halo)
+      let localBound:=∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n
+      let m:=⌈localBound⌉₊
+      (∀a,(zone a).card≤m) ∧
+      ∀tests:Finset (QuarticStratumTest Key),
+      (∀e∈tests,∀j k, e.2 k∈zone (e.2 j)) →
+      let law:=fun a:Key=>radialMomentStratumLaw (arity a.2.1) (windows a)
+      ∀ (bad:(e:QuarticStratumTest Key)→Set ((j:Fin 4)→↥(windows (e.2 j)))),
+        (∀e∈tests,MeasurableSet (bad e)) → ∀ p:ℝ,
+        (∀e∈tests,(Measure.pi law).real {ω|(fun j=>ω (e.2 j))∈bad e}≤p) →
+        Real.exp 1*p*((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 →
+        ∃packet:∀t:Clock,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+          ∃raw:∀a:Key,↥(windows a),
+          (∀a,(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2=(raw a).val) ∧
+          ∀e∈tests,(fun j=>raw (e.2 j))∉bad e := by
+  classical
+  intro Sites Bank Key Θ roomCap
+  have grid:=Eᵣ.enlarged_cluster_grid_count Rᵣ
+  refine ⟨fun i=>radial_product_law_read (Rᵣ i.val).packet.sheet _ _ (selected i),?_⟩
+  choose U lower correct using strata
+  let windows (a:Key):Set (Θ a):=U a.2.1 a.2.2.2
+  have win (a:Key):IsOpen (windows a) ∧
+      0<radialMomentHaar (arity a.2.1) (windows a) ∧
+      ENNReal.ofReal rejection≤radialMomentHaar (arity a.2.1) (windows a) := by
+    have room:=lower a.2.1 a.2.2.2
+    exact ⟨room.1,(ENNReal.ofReal_pos.mpr positive).trans_le room.2,room.2⟩
+  let law (a:Key):Measure ↥(windows a):=radialMomentStratumLaw _ (windows a)
+  letI prob : ∀a:Key,IsProbabilityMeasure (law a) := fun a=>
+    radialMomentStratumLaw_probability _ (windows a) (win a).1 (win a).2.1
+  refine ⟨windows,win,prob,?_⟩
+  intro origin halo nonneg small centers zone localBound m
+  have bound (a:Key):(zone a).card≤m := by
+    let row (t:Clock):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
+      dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
+    have equal : zone a = (Finset.univ:Finset (Clock)).sigma row := by
+      ext z
+      rcases z with ⟨t,b⟩
+      simp [zone,row]
+    have count (t:Clock) : ((row t).card:ℝ)≤
+        ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
+      grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
+    apply Nat.cast_le.mp (α:=ℝ)
+    calc
+      _ = ∑t:Clock,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
+      _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
+      _ ≤ (m:ℝ) := Nat.le_ceil _
+  refine ⟨bound,?_⟩
+  intro tests within laws bad meas p marginal numeric
+  obtain ⟨x, avoids⟩:=quartic_stratum_joint_avoidance (fun a:Key=>↥(windows a)) law
+    tests zone within m bound bad meas p marginal numeric
+  have solve (t:Clock) (v:Sites t):∃Q:RadialFixedMomentPacket (arity v.1) degree slots,
+      Q.rule.node=(fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).val) :=
+    correct v.1 _ (fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).property)
+  choose packet points using solve
+  refine ⟨packet,x,?_,avoids⟩
+  rintro ⟨t,i,l,j⟩
+  exact congrFun (points t ⟨i,l⟩) j
+
+
 theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
     (w : ℝ) (bumps : Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
     (step : Fin 2 → {s:ℝ//0<s}) (degree slots sheets:ℕ) {rejection:ℝ}
@@ -28365,49 +28446,10 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
         ∃packet:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
           ∃raw:∀a:Key,↥(windows a),
           (∀a,(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2=(raw a).val) ∧
-          ∀e∈tests,(fun j=>raw (e.2 j))∉bad e := by
-  classical
-  intro Sites Bank Key Θ roomCap
-  have grid:=Eᵣ.enlarged_cluster_grid_count Rᵣ
-  refine ⟨fun i=>radial_product_law_read (Rᵣ i.val).packet.sheet _ _ (selected i),?_⟩
-  choose U lower correct using strata
-  let windows (a:Key):Set (Θ a):=U a.2.1 a.2.2.2
-  have win (a:Key):IsOpen (windows a) ∧
-      0<radialMomentHaar (arity a.2.1) (windows a) ∧
-      ENNReal.ofReal rejection≤radialMomentHaar (arity a.2.1) (windows a) := by
-    have room:=lower a.2.1 a.2.2.2
-    exact ⟨room.1,(ENNReal.ofReal_pos.mpr positive).trans_le room.2,room.2⟩
-  let law (a:Key):Measure ↥(windows a):=radialMomentStratumLaw _ (windows a)
-  letI prob : ∀a:Key,IsProbabilityMeasure (law a) := fun a=>
-    radialMomentStratumLaw_probability _ (windows a) (win a).1 (win a).2.1
-  refine ⟨windows,win,prob,?_⟩
-  intro origin halo nonneg small centers zone localBound m
-  have bound (a:Key):(zone a).card≤m := by
-    let row (t:Fin 2):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
-      dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
-    have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
-      ext z
-      rcases z with ⟨t,b⟩
-      simp [zone,row]
-    have count (t:Fin 2) : ((row t).card:ℝ)≤
-        ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
-      grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
-    apply Nat.cast_le.mp (α:=ℝ)
-    calc
-      _ = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
-      _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
-      _ ≤ (m:ℝ) := Nat.le_ceil _
-  refine ⟨bound,?_⟩
-  intro tests within laws bad meas p marginal numeric
-  obtain ⟨x, avoids⟩:=quartic_stratum_joint_avoidance (fun a:Key=>↥(windows a)) law
-    tests zone within m bound bad meas p marginal numeric
-  have solve (t:Fin 2) (v:Sites t):∃Q:RadialFixedMomentPacket (arity v.1) degree slots,
-      Q.rule.node=(fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).val) :=
-    correct v.1 _ (fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).property)
-  choose packet points using solve
-  refine ⟨packet,x,?_,avoids⟩
-  rintro ⟨t,i,l,j⟩
-  exact congrFun (points t ⟨i,l⟩) j
+          ∀e∈tests,(fun j=>raw (e.2 j))∉bad e :=
+  Eᵣ.joint_radial_moment_grids_scheduled Rᵣ w bumps widths step degree slots sheets
+    sheetBound arity selected positive strata
+
 
 #print axioms ReachedGaussianPartition.joint_radial_moment_grids
 #print axioms ReachedGaussianPartition.unit_radial_moment_slot
@@ -28418,16 +28460,17 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
 /-- The enlarged cluster and the two physical meshes share one amplitude ceiling.
 The spatial packing and all rounded incidence counts are paid before choosing
 any of the grid points. -/
-theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+theorem exists_scheduled_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {Clock:Type*} [Fintype Clock] (exponent:Clock→ℝ)
+    (ranged:∀t,exponent t∈Icc (blockExponent stage) (blockExponent stage+2*par.β))
     (c:ℝ) (dv roomCap sheets slots:ℕ) (span ordinary mixed:ℝ≥0)
     (gap:12*(n:ℝ)*(par.β+par.β+par.β)<min (par.η-par.β) (c*par.η-2*(dv:ℝ)*par.β)) :
     let e:=blockExponent stage
     ∃ entry>0,entry≤1 ∧ ∀h:ℝ,0<h→h≤entry→
       let halo:=(span:ℝ)*h^(e/2-par.β)
       let w:=33*h^(e/2-e/640)/128
-      let exponent:=fun t:Fin 2=>if t=0 then e else e+2*par.β
-      let step:=fun t:Fin 2=>Real.sqrt (h^(exponent t))*h^par.β
-      let localBound:=∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n
+      let step:=fun t:Clock=>Real.sqrt (h^(exponent t))*h^par.β
+      let localBound:=∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n
       let m:=⌈localBound⌉₊
       let p:=(ordinary:ℝ)*h^(par.η-par.β)+(mixed:ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β)
       0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧ Real.exp 1*p*
@@ -28435,7 +28478,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   intro e
   let tags:ℕ:=roomCap*sheets*slots
   let shapes:ℕ:=Fintype.card (Option (Fin 4→Fin 3))
-  let C:ℝ≥0:=2*(tags:ℝ≥0)*(2*span+5)^n+1
+  let C:ℝ≥0:=(Fintype.card Clock:ℝ≥0)*(tags:ℝ≥0)*(2*span+5)^n+1
   let dep:ℝ≥0:=4*shapes*C^4
   let weight:ℝ≥0:=⟨Real.exp 1,(Real.exp_pos _).le⟩
   obtain ⟨cap,pos,small,paid⟩:=exists_sampling_power_cap par c dv gap (weight*ordinary) (weight*mixed) dep
@@ -28447,7 +28490,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   let flight:=fixedSourceThreshold (128*(span:ℝ)) (e/640-par.β) 33
   have bought:=fixedSourceThreshold_spec (show 0≤128*(span:ℝ) by positivity) gain (by norm_num:(0:ℝ)<33)
   refine ⟨min cap flight,lt_min pos bought.1,(min_le_left _ _).trans small.le,?_⟩
-  intro h hp under halo w exponent step localBound m p
+  intro h hp under halo w step localBound m p
   have h1:h≤1 := (under.trans (min_le_left _ _)).trans small.le
   have first:=bought.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
     (128*(span:ℝ)) (by positivity) le_rfl
@@ -28458,34 +28501,35 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
     dsimp only [halo,w]
     rw [partial]
     nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg hp.le (e/2-e/640))]
-  have stepEq(t:Fin 2):step t=h^(exponent t/2+par.β):=by
+  have stepEq(t:Clock):step t=h^(exponent t/2+par.β):=by
     dsimp only [step]
     rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le,←Real.rpow_add hp]
     congr 1
     ring
-  have stepPos(t:Fin 2):0<step t:=by rw [stepEq];exact Real.rpow_pos_of_pos hp _
+  have stepPos(t:Clock):0<step t:=by rw [stepEq];exact Real.rpow_pos_of_pos hp _
   let A:=h^(-(par.β+par.β+par.β))
   have Aone:1≤A:=by
     simpa only [A,Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1
       (show -(par.β+par.β+par.β)≤0 by linarith only [par.beta_pos])
-  have ratio (t:Fin 2):halo/step t≤(span:ℝ)*A:=by
+  have ratio (t:Clock):halo/step t≤(span:ℝ)*A:=by
     rw [stepEq]
     change (span:ℝ)*h^(e/2-par.β)/h^(exponent t/2+par.β)≤_
     rw [mul_div_assoc,←Real.rpow_sub hp]
     apply mul_le_mul_of_nonneg_left _ span.property
     apply Real.rpow_le_rpow_of_exponent_ge hp h1
-    by_cases ht:t=0 <;> dsimp only [exponent] <;> simp only [ht,if_true,if_false] <;> linarith only [par.beta_pos]
-  have sNN(t:Fin 2):0≤2*(halo/step t)+5:=by
+    have bounded:exponent t≤e+2*par.β:=(ranged t).2
+    linarith only [bounded,par.beta_pos]
+  have sNN(t:Clock):0≤2*(halo/step t)+5:=by
     have hp₀:0≤halo:=mul_nonneg span.property (Real.rpow_nonneg hp.le _)
     positivity
-  have size:localBound≤2*(tags:ℝ)*(2*(span:ℝ)+5)^n*A^n:=by
+  have size:localBound≤(Fintype.card Clock:ℝ)*(tags:ℝ)*(2*(span:ℝ)+5)^n*A^n:=by
     calc
-      _ ≤ ∑ _t:Fin 2,(tags:ℝ)*((2*(span:ℝ)+5)*A)^n := Finset.sum_le_sum (by
+      _ ≤ ∑ _t:Clock,(tags:ℝ)*((2*(span:ℝ)+5)*A)^n := Finset.sum_le_sum (by
         intro t _
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg tags)
         apply pow_le_pow_left₀ (sNN t) _ n
         nlinarith only [ratio t,Aone])
-      _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_pow];ring
+      _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_pow];ring
   have localNN:0≤localBound:=Finset.sum_nonneg (fun t _=>mul_nonneg (Nat.cast_nonneg tags) (pow_nonneg (sNN t) n))
   have An:1≤A^n:=one_le_pow₀ Aone
   have integer:(m:ℝ)≤(C:ℝ)*A^n:=by
@@ -28520,6 +28564,32 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
   simpa only [add_comm] using add_le_add_right neighbor 1
+
+
+theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (c:ℝ) (dv roomCap sheets slots:ℕ) (span ordinary mixed:ℝ≥0)
+    (gap:12*(n:ℝ)*(par.β+par.β+par.β)<min (par.η-par.β) (c*par.η-2*(dv:ℝ)*par.β)) :
+    let e:=blockExponent stage
+    ∃ entry>0,entry≤1 ∧ ∀h:ℝ,0<h→h≤entry→
+      let halo:=(span:ℝ)*h^(e/2-par.β)
+      let w:=33*h^(e/2-e/640)/128
+      let exponent:=fun t:Fin 2=>if t=0 then e else e+2*par.β
+      let step:=fun t:Fin 2=>Real.sqrt (h^(exponent t))*h^par.β
+      let localBound:=∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n
+      let m:=⌈localBound⌉₊
+      let p:=(ordinary:ℝ)*h^(par.η-par.β)+(mixed:ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β)
+      0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧ Real.exp 1*p*
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 := by
+  intro e
+  let exponent:=fun t:Fin 2=>if t=0 then blockExponent stage else blockExponent stage+2*par.β
+  have ranged (t:Fin 2) : exponent t∈Icc (blockExponent stage) (blockExponent stage+2*par.β) := by
+    have below:blockExponent stage≤blockExponent stage+2*par.β:=by linarith only [par.beta_pos]
+    by_cases first:t=0 <;> simp only [exponent,first,if_true,if_false]
+    · exact ⟨le_rfl,below⟩
+    · exact ⟨below,le_rfl⟩
+  exact exists_scheduled_quartic_cluster_sampling_entry par exponent ranged c dv roomCap sheets slots
+    span ordinary mixed gap
+
 
 /-- On the distinguished coordinates, undoing the normalization of the
 chosen strata recovers precisely the restriction of the original product law. -/
@@ -29726,6 +29796,49 @@ theorem quartic_fastest_coefficients {Key:Type*} [DecidableEq Key] (m:Key→₀�
 
 
 
+def registeredWordWavelength {Key:Type*} [DecidableEq Key] (m:Key→₀ℤ) (wave:Key→ℝ) : ℝ :=
+  if active : m.support.Nonempty then m.support.inf' active wave else 1
+ 
+
+theorem registeredWordWavelength_coefficients {Key:Type*} [DecidableEq Key]
+    (m:Key→₀ℤ) (wave:Key→ℝ) {h e β₀:ℝ} (hp:0<h)
+    (limits:∀a∈m.support,wave a∈Icc (h^(e+2*β₀)) (h^e))
+    (mass:(∑a∈m.support,|(m a:ℝ)|)≤4) :
+    ∀a∈m.support,
+      let c:=(m a:ℝ)*(registeredWordWavelength m wave / wave a)
+      h^(2*β₀)≤|c| ∧ |c|≤4 := by
+  intro a ha c
+  let active:m.support.Nonempty:=⟨a,ha⟩
+  have low:h^(e+2*β₀)≤registeredWordWavelength m wave:=by
+    rw [registeredWordWavelength,dif_pos active]
+    exact Finset.le_inf' active wave fun b hb=>(limits b hb).1
+  have high:registeredWordWavelength m wave≤wave a:=by
+    rw [registeredWordWavelength,dif_pos active]
+    exact Finset.inf'_le _ ha
+  have wavePos:0<wave a:=(Real.rpow_pos_of_pos hp _).trans_le (limits a ha).1
+  have minNN:0≤registeredWordWavelength m wave:=(Real.rpow_nonneg hp.le _).trans low
+  have ratioLow:h^(2*β₀)≤registeredWordWavelength m wave / wave a:=by
+    apply (le_div_iff₀ wavePos).2
+    calc
+      _ ≤ h^(2*β₀)*h^e:=mul_le_mul_of_nonneg_left (limits a ha).2 (Real.rpow_nonneg hp.le _)
+      _ = h^(e+2*β₀):=by rw [mul_comm,←Real.rpow_add hp]
+      _ ≤ _ := low
+  have ratioNN:0≤registeredWordWavelength m wave / wave a:=div_nonneg minNN wavePos.le
+  have ratioHigh:registeredWordWavelength m wave / wave a≤1:=(div_le_one wavePos).2 high
+  have minInt:1≤|(m a:ℝ)|:=by
+    have nz:=Finsupp.mem_support_iff.mp ha
+    rcases lt_or_gt_of_ne nz with neg|pos
+    · rw [abs_of_neg (by exact_mod_cast neg)]
+      exact_mod_cast (show 1≤ -(m a) by omega)
+    · rw [abs_of_pos (by exact_mod_cast pos)]
+      exact_mod_cast (show 1≤m a by omega)
+  have maxInt:|(m a:ℝ)|≤4:=(Finset.single_le_sum
+    (f:=fun b:Key=>|(m b:ℝ)|) (fun b _=>abs_nonneg _) ha).trans mass
+  dsimp only [c]
+  rw [abs_mul,abs_of_nonneg ratioNN]
+  exact ⟨ratioLow.trans (le_mul_of_one_le_left ratioNN minInt),
+    (mul_le_of_le_one_right (abs_nonneg _) ratioHigh).trans maxInt⟩
+
 /-- The nominal mixed covector is the signed sum in the same physical
 wavelengths as the registered word. At diagonal draws all occurrences of
 one raw label use its one selected coordinate. -/
@@ -30040,15 +30153,15 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
 moment rules meets every ordinary test and every local mixed signed
 word. The inputs concerning probability are estimates on one original
 sheet or on an original pair with a fixed interference covector. -/
-private theorem ReachedGaussianPartition.registered_radial_moment_subzones [DecidableEq L] {I:Type*}
+private theorem ReachedGaussianPartition.registered_radial_moment_subzones [DecidableEq L] {I Clock:Type*} [Fintype Clock] [DecidableEq Clock]
     [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
-    (step:Fin 2→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
+    (step:Clock→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
     (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
     (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
     (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1) (positive:0<reserve)
     (strata:∀i:↥Eᵣ.labels,RadialMomentStrata (arity i) degree slots reserve) :
-    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
-    let Key:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let Sites:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Key:=Σt:Clock,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
     let Θ:=fun a:Key=>radialMomentBody (arity a.2.1)
     let μ:=fun a:Key=>radialMomentHaar (arity a.2.1)
     let roomCap:=materialClusterRoomPrice (n:=n) M L
@@ -30056,7 +30169,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
     ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
     let parent:=fun a:Key=>Finset.univ.filter (fun b:Key=>dist (centers b) (origin a (owner b.2.1.val))≤halo)
     ∀(zone:Key→Finset Key), (∀a,zone a⊆parent a) →
-    let cap:=⌈∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
+    let cap:=⌈∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
     ∀(basis:QuarticStratumTest Key→I→StrongDual ℝ Model) (rows:QuarticStratumTest Key→I→S)
       (ratio:∀a,Θ a→ℝ) (freq:∀e:QuarticStratumTest Key,∀a,Θ a→StrongDual ℝ Model)
       (wave:Key→ℝ) (fast:QuarticStratumTest Key→ℝ) (ordinary mixed:ℝ) (one two:ℝ≥0),
@@ -30071,7 +30184,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
             (shift+c a • freq e a x.1+c b • freq e b x.2)).det|≤mixed}≤two) →
       Real.exp 1*((one:ℝ)/reserve+(two:ℝ)/(reserve:ℝ)^2)*
         ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ)<1 →
-      ∃packet:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+      ∃packet:∀t:Clock,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
         let draw:=fun a:Key=>(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
         (∀a,a∈zone a→draw a∉spectralFailure (ratio a) ordinary) ∧
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
@@ -30088,7 +30201,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
   classical
   intro Sites Key Θ μ roomCap centers origin halo zero small parent zone sub cap basis rows ratio freq wave fast ordinary
     mixed one two freqMeas ordPaid mixedPaid numeric
-  have program:=Eᵣ.joint_radial_moment_grids Rᵣ w bumps widths step degree slots sheets sheetBound
+  have program:=Eᵣ.joint_radial_moment_grids_scheduled Rᵣ w bumps widths step degree slots sheets sheetBound
     arity selected (show 0<(reserve:ℝ) by exact_mod_cast positive) strata
   obtain ⟨U,openU,prob,localGrid⟩:=program.2
   let law:=fun a:Key=>radialMomentStratumLaw (arity a.2.1) (U a)
@@ -30131,6 +30244,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
   · intro m multiple mass nearby
     obtain ⟨s,l,contained,eqn,_⟩:=registeredClusterTests_complete zone m multiple mass nearby
     exact ⟨s,l,eqn,by simpa only [eqn] using passed s l contained⟩
+
 
 theorem ReachedGaussianPartition.registered_radial_moment_grids [DecidableEq L] {I:Type*}
     [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
@@ -30195,6 +30309,60 @@ noncomputable def chargedVisibleClusterZone {Key:Type*} [Fintype Key]
 /-- A single joint draw produces the two positive moment tables. The tests
 use the visible subzones of the original geometric packing, so their joint
 dependency count is bounded by exactly the same fourth power. -/
+theorem ReachedGaussianPartition.registered_visible_radial_moment_grids_scheduled [DecidableEq L] {I Clock:Type*} [Fintype Clock] [DecidableEq Clock]
+    [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
+    (step:Clock→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
+    (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1) (positive:0<reserve)
+    (strata:∀i:↥Eᵣ.labels,RadialMomentStrata (arity i) degree slots reserve) :
+    let Sites:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Key:=Σt:Clock,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let Θ:=fun a:Key=>radialMomentBody (arity a.2.1)
+    let μ:=fun a:Key=>radialMomentHaar (arity a.2.1)
+    let roomCap:=materialClusterRoomPrice (n:=n) M L
+    let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    ∀(halo:ℝ),0≤halo→halo≤w →
+    let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val)
+      centers (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
+    let cap:=⌈∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
+    ∀(basis:QuarticStratumTest Key→I→StrongDual ℝ Model) (rows:QuarticStratumTest Key→I→S)
+      (ratio:∀a,Θ a→ℝ) (freq:∀e:QuarticStratumTest Key,∀a,Θ a→StrongDual ℝ Model)
+      (wave:Key→ℝ) (fast:QuarticStratumTest Key→ℝ) (ordinary mixed:ℝ) (one two:ℝ≥0),
+      (∀e a,Measurable (freq e a)) →
+      (∀a,(μ a).real (spectralFailure (ratio a) ordinary)≤one) →
+      (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone→
+        let e:QuarticStratumTest Key:=(some s,l)
+        let m:=quarticOccurrenceWord s l
+        let c:=fun i=>(m i:ℝ)*(fast e/wave i)
+        ∃a∈m.support,∃b∈m.support,a≠b ∧ ∀shift:StrongDual ℝ Model,
+          ((μ a).prod (μ b)).real {x:Θ a×Θ b | |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            (shift+c a • freq e a x.1+c b • freq e b x.2)).det|≤mixed}≤two) →
+      Real.exp 1*((one:ℝ)/reserve+(two:ℝ)/(reserve:ℝ)^2)*
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ)<1 →
+      ∃packet:∀t:Clock,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+        let draw:=fun a:Key=>(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+        (∀a,a∈zone a→draw a∉spectralFailure (ratio a) ordinary) ∧
+        (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
+          let e:QuarticStratumTest Key:=(some s,l)
+          let m:=quarticOccurrenceWord s l
+          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
+        ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
+          (∀a∈m.support,∀b∈m.support,b∈zone a) →
+          ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
+            let e:QuarticStratumTest Key:=(some s,l)
+            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+              (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
+  classical
+  intro Sites Key Θ μ roomCap centers halo nonnegative small zone
+  let origin (a:Key) (l:L):=site.chart l ((site.chart (owner a.2.1.val)).symm (centers a))
+  apply Eᵣ.registered_radial_moment_subzones Rᵣ w bumps widths step degree slots sheets reserve
+    sheetBound arity selected positive strata origin halo nonnegative small zone
+  intro a b hb
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hb).2.2.2⟩
+
+
 theorem ReachedGaussianPartition.registered_visible_radial_moment_grids [DecidableEq L] {I:Type*}
     [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
     (step:Fin 2→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
@@ -30239,14 +30407,10 @@ theorem ReachedGaussianPartition.registered_visible_radial_moment_grids [Decidab
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
             mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
-              (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
-  classical
-  intro Sites Key Θ μ roomCap centers halo nonnegative small zone
-  let origin (a:Key) (l:L):=site.chart l ((site.chart (owner a.2.1.val)).symm (centers a))
-  apply Eᵣ.registered_radial_moment_subzones Rᵣ w bumps widths step degree slots sheets reserve
-    sheetBound arity selected positive strata origin halo nonnegative small zone
-  intro a b hb
-  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hb).2.2.2⟩
+              (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| :=
+  Eᵣ.registered_visible_radial_moment_grids_scheduled Rᵣ w bumps widths step degree slots sheets reserve
+    sheetBound arity selected positive strata
+
 
 #print axioms ReachedGaussianPartition.registered_visible_radial_moment_grids
 
@@ -31752,6 +31916,188 @@ def chargedReferenceJacobianPrice {L₁:Type*} [Fintype L₁]
   max (measured_grid_transition_jets atlas windows 0).choose
     (compact_material_native_transition_price atlas.chart atlas.smoothChart windows.window
       (fun i=>(windows.closed i).isCompact) windows.inside 2).choose
+
+theorem charged_owner_cotangent_at_reference
+    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (o i : L) (z : Model)
+    (target : z ∈ (site.chart o).target)
+    (common : (site.chart o).symm z ∈ site.window i ∩ site.window o) :
+    let ob := site.chart o
+    let own := site.chart i
+    let back : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+    let reverse : Model → Model := (ob : M → Model) ∘ (own.symm : Model → M)
+    let B := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    ∃ transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      ‖transport.toContinuousLinearMap‖ ≤ B ∧ ‖transport.symm.toContinuousLinearMap‖ ≤ B ∧
+      (∀ ξ, transport ξ = ξ.comp (fderiv ℝ back z)) ∧
+      (∀ ξ, transport.symm ξ = ξ.comp (fderiv ℝ reverse (back z))) := by
+  intro ob own back reverse B
+  let windows : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+  let booked := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart
+    windows.window (fun k ↦ (windows.closed k).isCompact) windows.inside 2
+  have hbook : booked.choose ≤ B := le_max_right _ _
+  have source : ob.symm z ∈ own.source := site.inside i common.1
+  have ownTarget : back z ∈ own.target := own.map_source source
+  have same : own.symm (back z) = ob.symm z := own.left_inv source
+  have backPt : own.symm (back z) ∈ ob.source := by rw [same]; exact ob.map_target target
+  have backTarget : reverse (back z) = z := by
+    change ob (own.symm (back z)) = z
+    rw [same, ob.right_inv target]
+  have ho := original_mixed_chart_maximal (site:=site) o
+  have hi := original_mixed_chart_maximal (site:=site) i
+  let D := fderiv ℝ back z
+  let Dinv := fderiv ℝ reverse (back z)
+  let U : Set Model := ob.target ∩ (ob.symm : Model → M) ⁻¹' own.source
+  let V : Set Model := own.target ∩ (own.symm : Model → M) ⁻¹' ob.source
+  have openU : IsOpen U := ob.isOpen_inter_preimage_symm own.open_source
+  have openV : IsOpen V := own.isOpen_inter_preimage_symm ob.open_source
+  have atU : z∈U := ⟨target,source⟩
+  have atV : back z∈V := ⟨ownTarget,backPt⟩
+  have smoothBack : ContDiffOn ℝ ∞ back U := maximalTransition_contDiffOn hi ho
+  have smoothReverse : ContDiffOn ℝ ∞ reverse V := maximalTransition_contDiffOn ho hi
+  have diffBack : DifferentiableAt ℝ back z :=
+    (smoothBack.contDiffAt (openU.mem_nhds atU)).differentiableAt (by simp)
+  have diffReverse : DifferentiableAt ℝ reverse (back z) :=
+    (smoothReverse.contDiffAt (openV.mem_nhds atV)).differentiableAt (by simp)
+  have leftId : reverse ∘ back =ᶠ[𝓝 z] id := by
+    filter_upwards [openU.mem_nhds atU] with t ht
+    change ob (own.symm (own (ob.symm t)))=t
+    rw [own.left_inv ht.2,ob.right_inv ht.1]
+  have rightId : back ∘ reverse =ᶠ[𝓝 (back z)] id := by
+    filter_upwards [openV.mem_nhds atV] with t ht
+    change own (ob.symm (ob (own.symm t)))=t
+    rw [ob.left_inv ht.2,own.right_inv ht.1]
+  have left : Dinv.comp D = ContinuousLinearMap.id ℝ Model := by
+    have read := leftId.fderiv_eq
+    rw [fderiv_comp z diffReverse diffBack,fderiv_id] at read
+    exact read
+  have right : D.comp Dinv = ContinuousLinearMap.id ℝ Model := by
+    have diffBackAt : DifferentiableAt ℝ back (reverse (back z)) := backTarget.symm ▸ diffBack
+    have read := rightId.fderiv_eq
+    rw [fderiv_comp (back z) diffBackAt diffReverse,fderiv_id,backTarget] at read
+    exact read
+  have forwardPaid : ‖D‖ ≤ B := by
+    have cost := booked.choose_spec.2 i o (site.center i) (site.center o) site.scale site.smallScale
+      1 le_rfl (by decide) z target common
+    exact (by simpa only [D,back,ob,own,norm_iteratedFDeriv_one,pow_one] using cost :
+      ‖D‖ ≤ booked.choose).trans hbook
+  have backwardPaid : ‖Dinv‖ ≤ B := by
+    have both : own.symm (back z) ∈ windows.window o ∩ windows.window i := by
+      rw [same]
+      exact ⟨common.2,common.1⟩
+    have cost := booked.choose_spec.2 o i (site.center o) (site.center i) site.scale site.smallScale
+      1 le_rfl (by decide) (back z) ownTarget both
+    exact (by simpa only [Dinv,reverse,ob,own,norm_iteratedFDeriv_one,pow_one] using cost :
+      ‖Dinv‖ ≤ booked.choose).trans hbook
+  let pull : StrongDual ℝ Model →L[ℝ] StrongDual ℝ Model :=
+    (ContinuousLinearMap.compL ℝ Model Model ℝ).flip D
+  let push : StrongDual ℝ Model →L[ℝ] StrongDual ℝ Model :=
+    (ContinuousLinearMap.compL ℝ Model Model ℝ).flip Dinv
+  let transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model :=
+    { toLinearEquiv :=
+        { toFun := pull
+          invFun := push
+          map_add' := pull.map_add
+          map_smul' := pull.map_smul
+          left_inv := fun ξ ↦ by
+            apply ContinuousLinearMap.ext
+            intro v
+            change ξ (D (Dinv v)) = ξ v
+            exact congrArg (fun t : Model ↦ ξ t) (DFunLike.congr_fun right v)
+          right_inv := fun ξ ↦ by
+            apply ContinuousLinearMap.ext
+            intro v
+            change ξ (Dinv (D v)) = ξ v
+            exact congrArg (fun t : Model ↦ ξ t) (DFunLike.congr_fun left v) }
+      continuous_toFun := pull.continuous
+      continuous_invFun := push.continuous }
+  have Bnonneg : 0≤B := (norm_nonneg D).trans forwardPaid
+  refine ⟨transport,?_,?_,fun _↦rfl,fun _↦rfl⟩
+  · refine ContinuousLinearMap.opNorm_le_bound _ Bnonneg (fun ξ ↦ ?_)
+    change ‖ξ.comp D‖ ≤ B*‖ξ‖
+    rw [mul_comm]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left forwardPaid (norm_nonneg _))
+  · refine ContinuousLinearMap.opNorm_le_bound _ Bnonneg (fun ξ ↦ ?_)
+    change ‖ξ.comp Dinv‖ ≤ B*‖ξ‖
+    rw [mul_comm]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left backwardPaid (norm_nonneg _))
+
+
+theorem ReachedGaussianPartition.charged_visible_scheduled_grid_cotangent
+    {Clock:Type*} [Fintype Clock] [DecidableEq Clock]
+    (step : Clock→{s:ℝ//0<s}) (slots:ℕ) (halo:ℝ)
+    (radius : ∀ i:↥E₀.labels, E₀.width i.val + halo < (R i.val).radius)
+    (inverseBound : ℝ) (one : 1≤inverseBound)
+    (paid : chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩ ≤ inverseBound) :
+    let Key:=Σt:Clock,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)×Fin slots
+    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    let own:=fun a:Key=>owner a.2.1.val
+    let zone:=chargedVisibleClusterZone site.chart own center
+      (fun a:Key=>(R a.2.1.val).packet.window) halo
+    ∃ coord:Key→Key→StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      (∀ a k,‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound) ∧
+      ∀ a k, k∈zone a →
+        ∀ ξ:StrongDual ℝ Model,
+        (if a=k then ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model) else
+          if ‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound then coord a k
+          else ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)) ξ =
+          ξ.comp (fderiv ℝ ((site.chart (own k):M→Model) ∘
+            ((site.chart (own a)).symm:Model→M)) (center a)) := by
+  classical
+  intro Key center own zone
+  have hit (a:Key) : center a∈Metric.closedBall (R a.2.1.val).center (E₀.width a.2.1.val) :=
+    (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
+  have bought (a k:Key) (live:k∈zone a) :
+      ∃ T:StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+        ‖T.symm.toContinuousLinearMap‖≤inverseBound ∧
+        ∀ ξ:StrongDual ℝ Model,
+          T ξ = ξ.comp (fderiv ℝ ((site.chart (own k):M→Model) ∘
+            ((site.chart (own a)).symm:Model→M)) (center a)) := by
+    have seen : (site.chart (own a)).symm (center a)∈(site.chart (own k)).source ∧
+        (site.chart (own k)) ((site.chart (own a)).symm (center a))∈(R k.2.1.val).packet.window ∧
+        dist (center k) ((site.chart (own k)) ((site.chart (own a)).symm (center a)))≤halo :=
+      (Finset.mem_filter.mp live).2
+    have origin := ((E₀.buffer a.2.1.val).2 (hit a))
+    let p:=(site.chart (own a)).symm (center a)
+    let z:=(site.chart (own k)) p
+    have length:dist z (R k.2.1.val).center≤E₀.width k.2.1.val+halo := by
+      have near:dist z (center k)≤halo:=by rw [dist_comm]; exact seen.2.2
+      exact (dist_triangle _ _ _).trans (by
+        linarith only [near,Metric.mem_closedBall.mp (hit k)])
+    have second:z∈(R k.2.1.val).active:=Metric.mem_ball.mpr (length.trans_lt (radius k.2.1))
+    have firstWindow : p∈site.window (own a):=
+      (interior_subset ((R a.2.1.val).source (subset_closure origin.1))).2
+    have secondWindow := (interior_subset ((R k.2.1.val).source (subset_closure second))).2
+    change (site.chart (own k)).symm z∈site.window (own k) at secondWindow
+    rw [show (site.chart (own k)).symm z=p from (site.chart (own k)).left_inv seen.1] at secondWindow
+    obtain ⟨T,_,bound,read,_⟩ := charged_owner_cotangent_at_reference site (own a) (own k)
+      (center a) origin.2 ⟨secondWindow,firstWindow⟩
+    exact ⟨T,bound.trans paid,read⟩
+  let I:=ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)
+  let coord (a k:Key) := if live:k∈zone a then (bought a k live).choose else I
+  have fit (a k:Key):‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound := by
+    unfold coord
+    split
+    · exact (bought a k ‹_›).choose_spec.1
+    · change ‖ContinuousLinearMap.id ℝ (StrongDual ℝ Model)‖≤inverseBound
+      exact (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=StrongDual ℝ Model)).trans one
+  refine ⟨coord,fit,?_⟩
+  intro a k live ξ
+  by_cases eq:a=k
+  · subst k
+    rw [if_pos rfl]
+    have ht := ((E₀.buffer a.2.1.val).2 (hit a)).2
+    have localId : ((site.chart (own a):M→Model) ∘
+        ((site.chart (own a)).symm:Model→M)) =ᶠ[𝓝 (center a)] id := by
+      filter_upwards [(site.chart (own a)).open_target.mem_nhds ht] with y hy
+      exact (site.chart (own a)).right_inv hy
+    rw [localId.fderiv_eq, fderiv_id]
+    exact (ContinuousLinearMap.comp_id _).symm
+  · rw [if_neg eq,if_pos (fit a k)]
+    dsimp only [coord]
+    rw [dif_pos live]
+    exact (bought a k live).choose_spec.2 ξ
 
 /-- Freeze the change between the two owners at the first registered center.
 The observer-to-first-owner map is evaluated at its actual point. The Hessian
@@ -47704,6 +48050,60 @@ theorem exists_fixed_sampler_radial_charges
   let radius:ℝ≥0:=⟨span,nonneg⟩
   have purchase (k:ℕ) (slow joint eps:ℝ) :=
     exists_quartic_cluster_sampling_entry (par k) exponent dᵥ
+      (materialClusterRoomPrice (n:=n) M «ι») sheets (slots k) radius
+      (ordinary k slow joint eps/(reserve k).val)
+      (mixed k slow joint eps/(reserve k).val^2) (gap k)
+  have aperture (k:ℕ) :=
+    exists_registered_cluster_transfer_entry (par k) 0 0 1 ε₀ le_rfl le_rfl zero_lt_one thin
+  let charge:RegisteredRadialCharges:=⟨transfer,tolerance,fun k slow joint eps=>
+    ⟨min (purchase k slow joint eps).choose (aperture k).choose,
+      lt_min (purchase k slow joint eps).choose_spec.1 (aperture k).choose_spec.1⟩⟩
+  refine ⟨charge,rfl,rfl,?_⟩
+  intro k slow joint eps h pos paid e halo w x step c one two
+  have all := (charge.cap_iff atlas geometry (par k) slow joint eps h).mp paid
+  have both : h≤min (purchase k slow joint eps).choose (aperture k).choose := all.1
+  obtain ⟨hn,hw,hs,small⟩ := (purchase k slow joint eps).choose_spec.2.2 h pos (both.trans (min_le_left _ _))
+  have fit := ((aperture k).choose_spec.2.2 h pos (both.trans (min_le_right _ _))).1
+  refine ⟨all.2,fit,hn,hw,hs,?_⟩
+  convert small using 2 <;> dsimp only [one,two] <;> push_cast <;> ring
+
+theorem exists_fixed_sampler_scheduled_radial_charges
+    (geometry:MixedPriceGeometry atlas)
+    (par:∀k,PhysicalFeedbackParameters n k)
+    (levels:ℕ→ℕ) (clock:∀ k,Fin (levels k)→ℝ)
+    (ranged:∀ k t,clock k t∈Icc (blockExponent k) (blockExponent k+2*(par k).β))
+    (dᵥ:ℕ) (exponent:{v:ℝ//0<v}) (ε₀:ℝ) (thin:0<ε₀)
+    (gap:∀k,12*(n:ℝ)*((par k).β+(par k).β+(par k).β) <
+      min ((par k).η-(par k).β) ((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β))
+    (sheets:ℕ) (slots:ℕ→ℕ) (reserve:ℕ→{v:ℝ≥0//0<v})
+    (ordinary mixed transfer:ℕ→ℝ→ℝ→ℝ→ℝ≥0) (tolerance:ℕ→ℝ→ℝ→ℝ→{v:ℝ//0<v}) :
+    let chart:=original_charged_chart_displacement_near atlas geometry
+    let A:=chart.choose_spec.2.choose
+    let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    ∃ charge:RegisteredRadialCharges,charge.transferFee=transfer ∧ charge.tolerance=tolerance ∧
+      ∀k slow joint eps h,0<h→h≤(charge.cap atlas geometry (par k) slow joint eps:ℝ) →
+        let e:=blockExponent k
+        let halo:=span*h^(e/2-(par k).β)
+        let w:=33*h^(e/2-e/640)/128
+        let x:=clock k
+        let step:=fun t=>Real.sqrt (h^(x t))*h^(par k).β
+        let c:=⌈∑t:Fin (levels k),((materialClusterRoomPrice (n:=n) M «ι»*sheets*slots k:ℕ):ℝ)*(2*(halo/step t)+5)^n⌉₊
+        let one:=(ordinary k slow joint eps:ℝ)*h^((par k).η-(par k).β)
+        let two:=(mixed k slow joint eps:ℝ)*h^((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β)
+        h≤(exists_charged_lattice_reference_entry_with_span (par k) A chart.choose
+          (transfer k slow joint eps) (tolerance k slow joint eps)
+          chart.choose_spec.2.choose_spec.1 chart.choose_spec.1
+          (transfer k slow joint eps).property (tolerance k slow joint eps).property).choose ∧
+        h^((par k).η/2)<ε₀ ∧ 0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧
+          Real.exp 1*(one/((reserve k).val:ℝ)+two/((reserve k).val:ℝ)^2)*
+            ((4*(Fintype.card (Option (Fin 4→Fin 3))*c^4):ℕ)+1:ℝ)<1 := by
+  classical
+  intro chart A span
+  have hA:0≤A:=zero_le_one.trans chart.choose_spec.2.choose_spec.1
+  have nonneg:0≤span:=by dsimp only [span]; positivity
+  let radius:ℝ≥0:=⟨span,nonneg⟩
+  have purchase (k:ℕ) (slow joint eps:ℝ) :=
+    exists_scheduled_quartic_cluster_sampling_entry (par k) (clock k) (ranged k) exponent dᵥ
       (materialClusterRoomPrice (n:=n) M «ι») sheets (slots k) radius
       (ordinary k slow joint eps/(reserve k).val)
       (mixed k slow joint eps/(reserve k).val^2) (gap k)
