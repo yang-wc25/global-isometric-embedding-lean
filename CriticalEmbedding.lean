@@ -17157,10 +17157,14 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
               let count:=∑o:L,Fintype.card (installedBank.Label o true)
               let mass:=installedBank.productMassFee
               let bound:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
-              let densityPrice:=fun (i:Fin levelsAt) =>
-                physicalSolvedSourcePrices atlas geometry j₀ (needAt i) count
-                  (‖integerFeedbackStressRead j₀‖*demandBill i) mass jointBill quote.λ cap
-                  bound (γ/2) (max 1 highBill.1) (densityScalar i) damping (half_pos quote.margin_pos)
+              let birthFees:=physicalSolvedSourcePrices atlas geometry j₀ birthDepth count
+                (‖integerFeedbackStressRead j₀‖*physicalDemandJetFee atlas k birthDepth) mass jointBill quote.λ cap
+                bound (γ/2) (max 1 highBill.1) scalar damping (half_pos quote.margin_pos)
+              let retunedFees:=fun i:Fin levelsAt=>
+                physicalSolvedSourcePrices atlas geometry j₀ (historyOrder i.castSucc) count
+                  (‖integerFeedbackStressRead j₀‖*1) mass jointBill quote.λ cap
+                  bound (γ/2) (max 1 highBill.1) quote.retunedDensityScalar damping (half_pos quote.margin_pos)
+              let densityPrice:=fun (i:Fin levelsAt)=>if i.val=0 then birthFees else retunedFees i
               let numeric:=tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h state.positive tapeEntered
               let birth:Fin levelsAt:=⟨0,levelsPos k⟩
               have wideTail:(Real.sqrt (h^blockExponent k)/(u:ℝ))*
@@ -17244,8 +17248,8 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                     have shapeWide:(d:ℝ)≤u:=dFits
                     have slots:=entry.2.2.2.2 birthDegree depthPaid P (Or.inl rfl) (d:ℝ) _ d.property nonneg
                       (wEq.symm ▸ shapeWide) (by
-                        simpa only [billEq,←wEq,birth,needAt,demandBill,densityScalar,densityPrice,Fin.val_zero,if_pos rfl] using ratio)
-                    simpa only [J₁,v,first,C,price,degree,readWidth,needAt,degreeAtClock,demandBill,densityScalar,densityPrice,
+                        simpa only [billEq,←wEq,birth,needAt,demandBill,densityScalar,densityPrice,birthFees,Fin.val_zero,if_pos rfl] using ratio)
+                    simpa only [J₁,v,first,C,price,degree,readWidth,needAt,degreeAtClock,demandBill,densityScalar,densityPrice,birthFees,
                       birth,Fin.val_zero,if_pos rfl,dif_pos rfl,billEq,wEq,rootEq] using
                       And.intro entry.2.1 (And.intro entry.2.2.2.1 slots)
                   · have positive:0<i.val:=Nat.pos_of_ne_zero hi
@@ -17259,8 +17263,8 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                     have slots:=entry.2.2.2 (nativeRetunedHistoryTaylor (par k) (levelsPos k) (terminal k) i)
                       (by simpa only [J₁,needAt,degree,degreeAtClock,if_neg hi] using depthPaid)
                       P (Or.inl rfl) (d:ℝ) _ d.property nonneg
-                      (by simpa only [d,nativeScheduledClockWidth,previous,billEq,needAt,demandBill,densityScalar,densityPrice,if_neg hi] using paidRatio)
-                    simpa only [J₁,v,first,C,price,degree,readWidth,needAt,degreeAtClock,demandBill,densityScalar,densityPrice,
+                      (by simpa only [d,nativeScheduledClockWidth,previous,billEq,needAt,demandBill,densityScalar,densityPrice,retunedFees,if_neg hi] using paidRatio)
+                    simpa only [J₁,v,first,C,price,degree,readWidth,needAt,degreeAtClock,demandBill,densityScalar,densityPrice,retunedFees,
                       if_neg hi,dif_neg hi,billEq,rootEq] using And.intro entry.2.1 (And.intro entry.2.2.1 slots)
                 (first,v,d,pitch,PLift.up (And.intro tensorEq
                   (And.intro sim (And.intro readFits (And.intro dFits bookAt)))))
@@ -17394,7 +17398,7 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                 have expRadius:r*site.amplitude^(par k).β=r*time^P.β:=by rw [sim.2.2.2.1]
                 have mesh:(pitch:ℝ)=Real.sqrt (time^blockExponent k)*time^P.β:=by
                   simp only [pitch,nativeScheduledClockStep,sim.2.2.1,sim.2.2.2.1]
-                  rfl
+                  <;> rfl
                 have tailRatio:Real.sqrt (time^blockExponent k)≤(v:ℝ):=by
                   rw [sim.2.2.1]
                   exact already.2.2.2.1
@@ -17435,8 +17439,13 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                       subst i
                       have power:=native_predecessor_spatial_allowance (par k) (levelsPos k) h state.positive numeric.1 birth D
                       have bound:=birthPay.trans (mul_le_mul_of_nonneg_left power.1 (by norm_num : (0:ℝ)≤1/8))
-                      simpa [v,d,pitch,atClock,readWidth,firstClock,birth,degreeAtClock,densityPrice,needAt,demandBill,densityScalar,
-                        CriticalEmbedding.Feedback.commonDrawParameters,CriticalEmbedding.Feedback.localPower,
+                      let base:=par k
+                      have samePar:P=base:=by
+                        change CriticalEmbedding.Feedback.commonDrawParameters base (levelsPos k) 0=base
+                        cases base
+                        simp [CriticalEmbedding.Feedback.commonDrawParameters,CriticalEmbedding.Feedback.localPower]
+                      simpa [v,d,pitch,atClock,readWidth,birth,degreeAtClock,densityPrice,needAt,demandBill,densityScalar,
+                        samePar,CriticalEmbedding.Feedback.localPower,
                         tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,add_mul,mul_add,mul_comm,mul_left_comm,mul_assoc,add_comm,add_left_comm,add_assoc] using bound
                     · simpa only [v,d,pitch,atClock,readWidth,if_neg hi,previous,nativeScheduledClockWidth,
                         nativeScheduledClockStep,sim.2.2.1,sourceFees,densityPrice,needAt,demandBill,densityScalar,
@@ -17479,9 +17488,72 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                   (by simpa only [clockCompare,gramCost,add_assoc] using tapeLedger.2.2.2.2.2.2.2.2.1 i)
                   (by simpa only [commonCost,clockCompare,gramCost,add_assoc] using numeric.2.2.1)
                 PLift.up (And.intro already.1 solved)
+              let assembleAt:=fun (basePoint:M) (standardBasis:eb=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+                  (chartAgreement:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+                  (chartCover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+                  (meanPhase:Key→M→ℝ) (meanWave:Key→ℝ) =>
+                let signed:=signedAt basePoint standardBasis chartAgreement chartCover meanPhase meanWave
+                let demandPrice:=physicalDemandJetFee atlas k birthDepth
+                let constantBook:=fun _ : Fin levelsAt=>normalBook
+                let chooseBand:=fun (i:Fin levelsAt) (T:SymmetricTensorSection (I:=IM) (M:=M))
+                    (born:i.val=0→T=site.demand)
+                    (bought:PhysicalBand.Priced site T (historyOrder i.castSucc) (previous i)
+                      (if i.val=0 then demandPrice else 1)) =>
+                  let event:=(signed i T born bought).down
+                  let receipt:=event.2
+                  let replacement:=receipt.choose
+                  let slot:=receipt.choose_spec.choose
+                  let imag:=receipt.choose_spec.choose_spec.choose
+                  let fieldsPaid:=receipt.choose_spec.choose_spec.choose_spec
+                  let reachedTarget:=(atClock i T born bought).1
+                  let d:=nativeScheduledClockWidth (par k) h state.positive i
+                  let mean:=partition.triangleMeanFrom R reachedTarget shapeOrder
+                    (degreeAtClock i) (densityScalar i) (d:ℝ)
+                  let fields:=partition.retunedMeanFields R reachedTarget shapeOrder
+                    (degreeAtClock i) (densityScalar i) (d:ℝ)
+                  let Q:=chargedReturnedBand replacement slot imag mean
+                  (replacement,slot,imag,Q,fields,PLift.up (And.intro event.1 fieldsPaid))
+                let keep:=fun (i:Fin levelsAt) (T:SymmetricTensorSection (I:=IM) (M:=M)) (B:PhysicalBand n M) =>
+                  ∃ (born:i.val=0→T=site.demand)
+                    (bought:PhysicalBand.Priced site T (historyOrder i.castSucc) (previous i)
+                      (if i.val=0 then demandPrice else 1)),
+                    let original:=chooseBand i T born bought
+                    B=PhysicalBand.withNormalFields original.2.2.2.1 original.2.2.2.2.1
+                let age:=tapeLedger.2.2.1
+                have bookPar:pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis atlas geometry
+                    k m (rawRates k) mainBook=par k:=tapeLedger.1
+                let bookFits:=tapeLedger.2.2.2.2.2.1
+                have terminalFit:M₀≤historyOrder (Fin.last levelsAt):=
+                  tapeLedger.2.2.2.1.2.2.1
+                let built:=PhysicalBand.first_mean_by_native_return_transitions_from_origin (q:=qFrame) (m:=m)
+                  j₀ dual gridBasis site (rawRates k) mainBook (levelsPos k) (depthPaid k)
+                  historyOrder demandPrice keep meanPhase meanWave constantBook (fun _=>age.2.1)
+                  (fun _=>age.2.2.1.le)
+                  (by
+                    change blockExponent k+2*(par k).β=blockExponent k+2*
+                      (pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis atlas geometry k m
+                        (rawRates k) mainBook).β
+                    rw [bookPar])
+                  age.1 bookFits age.2.2.2 numeric.2.1 terminalFit (originAt basePoint).1.2.2
+                  (by
+                    intro i T born bought
+                    have buy:PhysicalBand.Priced site T (historyOrder i.castSucc) (previous i)
+                        (if i.val=0 then demandPrice else 1):=by
+                      simpa only [bookPar] using bought
+                    let original:=chooseBand i T born buy
+                    let Q:=original.2.2.2.1
+                    let fields:=original.2.2.2.2.1
+                    let read:=original.2.2.2.2.2.down
+                    let paid:=read.2
+                    refine ⟨Q,_,fields,⟨born,buy,rfl⟩,paid.2.2.1,paid.2.2.2.1,
+                      fun o=>chartTensorField (site.chart o) (Q.defect site T).val,
+                      (fun _ _ _=>rfl),?_⟩
+                    intro o
+                    simpa only [read.1,bookPar,nativeScheduledClockWidth] using paid.2.2.2.2.1 o)
+                (chooseBand,PLift.up built)
               let stateRead:=And.intro (admitted k state first exit) (And.intro pieces (And.intro entered paid))
               (R, partition, u, halo, PLift.up stateRead, PLift.up (And.intro sourceAt (And.intro analyticAt layoutRead)),
-                readTape, originAt, atClock, signedAt)
+                readTape, originAt, atClock, signedAt, assembleAt)
             (caps, atState, PLift.up (And.intro small (And.intro reached admitted)))
           (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
             atCenters, reference, PLift.up (And.intro μpos (And.intro μunit (And.intro terminalRun baseline.1))))
