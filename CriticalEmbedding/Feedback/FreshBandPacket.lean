@@ -484,5 +484,99 @@ theorem broad_signed_cut_path (site : Site₀) (i : idx)
 
 #print axioms broad_signed_cut_path
 
+/-- Differentiating the actual visit cutoff spends a single previously
+purchased moment of its original profile. The quantitative gain is absent
+from the cutoff invoice: it comes from the zero derivative on the core
+and the Schwartz bound on the annulus. -/
+theorem broad_signed_cutoff_product (par : PhysicalFeedbackParameters n stage)
+    (h : ℝ) (hp : 0 < h) (unit : h ≤ 1)
+    (J moments : ℕ)
+    (paid : 7*(blockExponent stage/5120) ≤ (moments:ℝ)*par.β)
+    (z : X₀) (d : Pos₀) (p : ℕ)
+    (A : SchwartzMap X₀ ℝ) (charge : ℝ)
+    (low : ∀ k ≤ J, SchwartzMap.seminorm ℝ 0 k A ≤ charge)
+    (moment : ∀ k ≤ J, SchwartzMap.seminorm ℝ moments k A ≤ charge) :
+    let ρ := h^par.β
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ p
+    let Cχ := (history_fine_masks n ℓ J).choose
+    let γ := 7*(blockExponent stage/5120)
+    ∀ x : X₀,
+      ForcingJet J d₀ univ {x}
+        (fun v => (d₀:ℝ) • (A ((d₀:ℝ)⁻¹ • (v-z)) • fderiv ℝ χ v))
+        ((2:ℝ)^J*Cχ*(charge*((4:ℝ)^moments*h^γ))) := by
+  intro ρ d₀ χ Cχ γ x
+  have rp : 0 < ρ := Real.rpow_pos_of_pos hp _
+  have ru : ρ ≤ 1 := Real.rpow_le_one hp.le unit par.beta_pos.le
+  have invoice := (history_fine_masks n ℓ J).choose_spec
+  have nonneg : 0 ≤ Cχ := zero_le_one.trans invoice.1
+  have masks := invoice.2 (fun _ => J) (fun _ => le_rfl) z d ρ rp ru
+  have base : ForcingJet (J+1) d₀ univ univ χ Cχ := masks.2.2.2.2.1 p univ
+  let y := (d₀:ℝ)⁻¹ • (x-z)
+  let R := (1/4:ℝ)*ρ⁻¹
+  let f := fun v : X₀ => A ((d₀:ℝ)⁻¹ • (v-z))
+  have back : z+(d₀:ℝ) • y = x := by
+    unfold y
+    rw [smul_inv_smul₀ d₀.property.ne',add_comm,sub_add_cancel]
+  have cn : 0 ≤ charge := (apply_nonneg _ _).trans (low 0 (Nat.zero_le _))
+  have multiply {K L : ℝ} (hf : ForcingJet J d₀ univ {x} f K)
+      (hg : ForcingJet J d₀ univ {x} (fderiv ℝ χ) L) :
+      ForcingJet J d₀ univ {x} (fun v => (d₀:ℝ) • (f v • fderiv ℝ χ v))
+        (|(d₀:ℝ)|*((2:ℝ)^J*K*L)) :=
+    ForcingJet.scale isOpen_univ (subset_univ _) (d₀:ℝ)
+      (ForcingJet.product isOpen_univ (subset_univ _) hf hg)
+  by_cases near : ‖y‖ < R
+  · have flat : χ =ᶠ[𝓝 x] fun _ => (1:ℝ) := by
+      rw [←back]
+      exact masks.2.2.2.2.2.2.2.1 p y near
+    have gradient : ForcingJet J d₀ univ {x} (fderiv ℝ χ) 0 := by
+      apply ForcingJet.derivative isOpen_univ base.smooth le_rfl
+      intro k hk v hv
+      have eq : v = x := Set.mem_singleton_iff.mp hv
+      simp only [eq,(flat.iteratedFDeriv ℝ (k+1)).eq_of_nhds,iteratedFDeriv_succ_const,
+        norm_zero,mul_zero,le_refl]
+    have initial : ForcingJet J ⟨1,one_pos⟩ univ univ (A : X₀ → ℝ) charge := by
+      refine ⟨A.smooth'.contDiffOn,A.smooth'.contDiffOn.of_le (by simp),cn,?_⟩
+      intro k hk v hv
+      simpa only [one_pow,pow_zero,one_mul] using
+        (SchwartzMap.le_seminorm ℝ 0 k A v).trans (low k hk)
+    have hA := registered_fine_terminal_shift initial z d₀
+    have restricted : ForcingJet J d₀ univ {x} f charge :=
+      ⟨hA.smooth,hA.budget.1,cn,fun k hk v _ => hA.budget.2.2 k hk v (mem_univ _)⟩
+    apply (multiply restricted gradient).increase
+    rw [mul_zero,mul_zero]
+    positivity
+  · have Rpos : 0 < R := by dsimp [R]; positivity
+    have outside (v : X₀) (hv : v ∈ ({x}:Set X₀)) :
+        R ≤ ‖(d₀:ℝ)⁻¹ • (v-z)‖ := by
+      rw [Set.mem_singleton_iff.mp hv]
+      exact le_of_not_gt near
+    have hA := registered_fine_far_profile (J:=J) (p:=moments) (U:=univ) (Z:={x})
+      z d₀ Rpos outside A moment
+    have rEq : R⁻¹ = 4*ρ := by
+      dsimp only [R]
+      field_simp [rp.ne'] <;> ring
+    have ratio : charge/R^moments ≤ charge*((4:ℝ)^moments*h^γ) := by
+      rw [div_eq_mul_inv,←inv_pow,rEq,mul_pow]
+      apply mul_le_mul_of_nonneg_left _ cn
+      apply mul_le_mul_of_nonneg_left _ (pow_nonneg (by norm_num) _)
+      unfold ρ γ
+      rw [← Real.rpow_mul_natCast hp.le, mul_comm par.β (moments:ℝ)]
+      exact Real.rpow_le_rpow_of_exponent_ge hp unit paid
+    have gradient : ForcingJet J d₀ univ {x} (fderiv ℝ χ) (Cχ/(d₀:ℝ)) := by
+      apply ForcingJet.derivative isOpen_univ base.smooth (div_nonneg nonneg d₀.property.le)
+      intro k hk v _
+      apply (le_div_iff₀ d₀.property).mpr
+      have bound := base.budget.2.2 (k+1) (Nat.succ_le_succ hk) v (mem_univ _)
+      rw [pow_succ] at bound
+      calc
+        _ = (d₀:ℝ)^k*(d₀:ℝ)*‖iteratedFDeriv ℝ (k+1) χ v‖ := by ring
+        _ ≤ _ := bound
+    apply (multiply (hA.increase ratio) gradient).increase
+    rw [abs_of_pos d₀.property]
+    field_simp [d₀.property.ne'] <;> ring
+
+#print axioms broad_signed_cutoff_product
+
 end CriticalEmbedding.Feedback.PhysicalBand
 end
