@@ -6685,6 +6685,27 @@ theorem physical_band_radius {stage:ℕ} (P:PhysicalFeedbackParameters n stage) 
     <;> ring
   exact ⟨radius,by rw [radius]; exact P.growing_radius_identity hh⟩
 
+/-- The spatial cutoff uses the original physical amplitude at every
+intermediate exponent. There is no change of material room or of scale. -/
+theorem physical_band_radius_above_coarse {stage:ℕ} (P:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (coarse:blockExponent stage≤x) :
+    0<2*P.β/x ∧ 2*P.β/x<1 ∧ ∀ h:ℝ,0<h →
+      (Real.sqrt (h^x))^(2*P.β/x)=h^P.β ∧
+      Real.sqrt (h^x)/(Real.sqrt (h^x))^(2*P.β/x)=h^(x/2-P.β) := by
+  have gap:=P.growing_radius_exponent (Or.inl (rfl:blockExponent stage=blockExponent stage))
+  have range:2*P.β<x:=by linarith only [gap,coarse]
+  have xp:0<x:=(mul_pos (by norm_num) P.beta_pos).trans range
+  refine ⟨div_pos (mul_pos (by norm_num) P.beta_pos) xp,(div_lt_iff₀ xp).mpr range,?_⟩
+  intro h hp
+  have exactCut : (Real.sqrt (h^x))^(2*P.β/x)=h^P.β := by
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le,←Real.rpow_mul hp.le]
+    congr 1
+    field_simp [xp.ne'] <;> ring
+  refine ⟨exactCut,?_⟩
+  rw [exactCut,Real.sqrt_eq_rpow,←Real.rpow_mul hp.le,←Real.rpow_sub hp]
+  congr 1
+  ring
+
 /-- The support of the true power cutoff is contained in the elected
 source chart and its physical window at every admitted band width. -/
 theorem physical_band_cutoff_fits {stage:ℕ} (P:PhysicalFeedbackParameters n stage) {x:ℝ}
@@ -17258,16 +17279,45 @@ open Correction.Phase1
 /-- The two global band positions at a physical center, with the
 spatial mass, original sheet density, and solved positive intensity
 included once in the square of their amplitude. -/
+def ReachedGaussianPartition.chargedBandPrimaryAtExponent (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (coarse:blockExponent stage≤x) (i:↥E₀.labels)
+    (a:Fin (R i.val).packet.count) (d space:ℝ) (c:Model) :
+    GlobalSamplingPrimary ((R i.val).packet.commonBody) n M :=
+  let G:=E₀.gaussian R order i
+  let ν:=2*par.β/x
+  let Q:=powerGaussianFamily G ν (physical_band_radius_above_coarse par coarse).1 (physical_band_radius_above_coarse par coarse).2.1
+  let V:=materialAmplitudePrimary ((Q.plan a).family d c) (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1
+  V.reweight (fun _=>space*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrengthFrom R first order p C i a d c))
+
 def ReachedGaussianPartition.chargedBandPrimaryFrom (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (d space:ℝ) (c:Model) :
     GlobalSamplingPrimary ((R i.val).packet.commonBody) n M :=
-  let G:=E₀.gaussian R order i
-  let ν:=2*par.β/x
-  let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
-  let V:=materialAmplitudePrimary ((Q.plan a).family d c) (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1
-  V.reweight (fun _=>space*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrengthFrom R first order p C i a d c))
+  E₀.chargedBandPrimaryAtExponent R first order p C par
+    (by rcases band with h|h <;> rw [h] <;> linarith only [par.beta_pos]) i a d space c
+
+/-- Neither of the two physical profiles is recomputed on retuning.
+Only the actual square root multiplying them changes. -/
+theorem ReachedGaussianPartition.charged_primary_at_exponent_positions
+    (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (coarse:blockExponent stage≤x)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d space:ℝ) (c:Model)
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l:Fin atoms.count) :
+    let G:=E₀.gaussian R order i
+    let Q:=powerGaussianFamily G (2*par.β/x)
+      (physical_band_radius_above_coarse par coarse).1 (physical_band_radius_above_coarse par coarse).2.1
+    let old:=(Q.plan a).family d c
+    let α:=E₀.amplitude R i
+    let mag:=Real.sqrt (atoms.weight l)*
+      Real.sqrt (space*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrengthFrom R first order p C i a d c))
+    let U:=atoms.positions (E₀.chargedBandPrimaryAtExponent R first order p C par coarse i a d space c)
+    (∀ y:M,U.realPosition l y=(mag*α y) • old.realPosition (atoms.point l) y) ∧
+    (∀ y:M,U.imagPosition l y=(mag*α y) • old.imagPosition (atoms.point l) y) := by
+  intro G Q old α mag U
+  constructor <;> intro y <;> change _ • (_ • (_ • _)) = (_*_*_) • _
+  all_goals rw [smul_smul,smul_smul]
 
 /-- The two global band positions at a physical center, with the
 spatial mass, original sheet density, and solved positive intensity
@@ -22089,15 +22139,16 @@ theorem ReachedGaussianPartition.charged_site_sampled_material (order p N : ℕ)
 
 /-- Both physical positions, after both actual square-root weights, have support in the
 same closed body. The coordinate halo concerns the actual center of this primary. -/
-theorem ReachedGaussianPartition.charged_grid_position_body (order p:ℕ) (C:ℝ) {stage:ℕ}
-    (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+theorem ReachedGaussianPartition.charged_grid_position_body_at_exponent
+    (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (coarse:blockExponent stage≤x)
     (hh:0<h) (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
     (c:Model) (hc:c∈(E₀.equation R i).domain) (jac:ℝ)
     (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j:Fin atoms.count) :
     let d:=Real.sqrt (h^x)
     let e:=site.chart (owner i.val)
     let B:=E₀.chargedGridBody R order par (x:=x) hh i a c
-    let positions:=atoms.positions (E₀.chargedBandPrimary R order p C par band i a d jac c)
+    let positions:=atoms.positions (E₀.chargedBandPrimaryAtExponent R first order p C par coarse i a d jac c)
     IsClosed (e.symm '' B) ∧ B⊆e.target ∧
       tsupport (positions.realPosition j)⊆e.symm '' B ∧
       tsupport (positions.imagPosition j)⊆e.symm '' B ∧
@@ -22107,16 +22158,22 @@ theorem ReachedGaussianPartition.charged_grid_position_body (order p:ℕ) (C:ℝ
   classical
   intro d e B positions
   let G:=E₀.gaussian R order i
-  let Q:=powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+  let Q:=powerGaussianFamily G (2*par.β/x) (physical_band_radius_above_coarse par coarse).1 (physical_band_radius_above_coarse par coarse).2.1
   let P:=Q.plan a
   have positiveWidth:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)
-  have good:d∈Ioc 0 P.cap:=⟨positiveWidth,((E₀.admitsBand_iff R order par band hh i a).mp admitted).2⟩
+  have cap:d≤P.cap := by
+    change d≤powerPlanCap (G.plan a).tube.cap (2*par.β/x)
+    rw [powerPlanCap_iff (G.plan a).tube.positive positiveWidth
+      (physical_band_radius_above_coarse par coarse).2.1,
+      ((physical_band_radius_above_coarse par coarse).2.2 h hh).2]
+    exact ⟨admitted.2.1,admitted.2.2.1⟩
+  have good:d∈Ioc 0 P.cap:=⟨positiveWidth,cap⟩
   have active:c∈P.tube.centerWindow:=P.tube.centers (subset_closure hc)
   let material:=P.selected d good c active (atoms.point j)
   let χ:=((G.menu a).cutoff)
   let τ:=h^par.β
   let supportBody:=primaryCutoffBody (fun y=>χ (τ • y)) c ⟨d,positiveWidth⟩
-  have radius:Q.radius a d=τ:=((physical_band_radius par band).2.2 h hh).1
+  have radius:Q.radius a d=τ:=((physical_band_radius_above_coarse par coarse).2.2 h hh).1
   have bodyEq:material.body=supportBody:=by
     change primaryCutoffBody (fun y=>χ (Q.radius a d • y)) c ⟨d,positiveWidth⟩=_
     rw [radius]
@@ -22134,7 +22191,7 @@ theorem ReachedGaussianPartition.charged_grid_position_body (order p:ℕ) (C:ℝ
       tsupport (V.imagPosition (atoms.point j))⊆e.symm '' supportBody:=by
     rw [show V=FixedGaussianMaterial.family (P.selected d good c active) from P.family_at d good c active,←bodyEq]
     exact ⟨material.real_spec.2.1,material.imag_spec.2.1⟩
-  let gain:=jac*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)
+  let gain:=jac*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrengthFrom R first order p C i a d c)
   have re:=paid_cut_position_support (E₀.amplitude R i) (V.realPosition (atoms.point j))
     (Real.sqrt (atoms.weight j)) (Real.sqrt gain)
   have im:=paid_cut_position_support (E₀.amplitude R i) (V.imagPosition (atoms.point j))
@@ -22149,6 +22206,24 @@ theorem ReachedGaussianPartition.charged_grid_position_body (order p:ℕ) (C:ℝ
   · intro cap bounded z hz k
     exact primaryCutoffBody_coordinate_bound _ c ⟨d,positiveWidth⟩
       (scaled_primary_cutoff_radius χ (Real.rpow_pos_of_pos hh _) bounded) z hz.1 k
+
+theorem ReachedGaussianPartition.charged_grid_position_body (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (hh:0<h) (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
+    (c:Model) (hc:c∈(E₀.equation R i).domain) (jac:ℝ)
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j:Fin atoms.count) :
+    let d:=Real.sqrt (h^x)
+    let e:=site.chart (owner i.val)
+    let B:=E₀.chargedGridBody R order par (x:=x) hh i a c
+    let positions:=atoms.positions (E₀.chargedBandPrimary R order p C par band i a d jac c)
+    IsClosed (e.symm '' B) ∧ B⊆e.target ∧
+      tsupport (positions.realPosition j)⊆e.symm '' B ∧
+      tsupport (positions.imagPosition j)⊆e.symm '' B ∧
+      e.symm '' B⊆tsupport (E₀.amplitude R i) ∧
+      ∀cap:ℝ≥0,(∀y∈tsupport ((E₀.gaussian R order i).menu a).cutoff,∀k:Fin n,|y k|≤cap) →
+        ∀z∈B,∀k:Fin n,|(z-c) k|≤d*((cap:ℝ)/h^par.β) :=
+  E₀.charged_grid_position_body_at_exponent R (E₀.initialTarget R) order p C par
+    (by rcases band with h|h <;> rw [h] <;> linarith only [par.beta_pos]) hh i a admitted c hc jac atoms j
 
 private theorem active_gaussian_grid_count {A Room : Type*} [Fintype Room]
     (S : Finset A) (kept : Finset Room) (room : A → Room) (sheet angle : A → ℕ)
