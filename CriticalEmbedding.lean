@@ -11711,7 +11711,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           rw [index] at path
           exact path
         rw [eq]
-        field_simp [prevPos.ne']
+        field_simp [prevPos.ne'] <;> ring
     · intro signed each
       have total : (∑ i,signed i)≤(levels:ℝ)*signedTotal*h^2*h^(-2*((n:ℝ)*par.β)) := by
         calc
