@@ -52,6 +52,16 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
+
+-- Use the model norm on a single chart fiber. The quadratic readings
+-- still use the prescribed tensor and the actual cotangent reindexing.
+private local instance hostTangentNorm (x : M) : NormedAddCommGroup (TangentSpace IM x) :=
+  inferInstanceAs (NormedAddCommGroup Model)
+private local instance hostTangentSpace (x : M) : NormedSpace ℝ (TangentSpace IM x) :=
+  inferInstanceAs (NormedSpace ℝ Model)
+private local instance hostTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace IM x) :=
+  inferInstanceAs (FiniteDimensional ℝ Model)
+
 section
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
