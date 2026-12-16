@@ -26780,6 +26780,86 @@ theorem ReachedGaussianPartition.radial_site_moment_primary_return
 
 /-- The two physical grids use the conditioned angular-radial product laws of the
 first elected rooms. The positive moment rules retain the actual successful draws. -/
+theorem ReachedGaussianPartition.joint_radial_moment_grids_scheduled [DecidableEq L]
+    {Clock:Type*} [Fintype Clock] [DecidableEq Clock]
+    (w : ℝ) (bumps : Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
+    (step : Clock → {s:ℝ//0<s}) (degree slots sheets:ℕ) {rejection:ℝ}
+    (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count → ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1) (positive:0<rejection)
+    (strata:∀i:↥Eᵣ.labels,RadialMomentStrata (arity i) degree slots rejection) :
+    let Sites:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Bank:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t) × Fin slots
+    let Key:=Σt:Clock,Bank t
+    let Θ:=fun (a:Key)=>radialMomentBody (arity a.2.1)
+    let roomCap:=materialClusterRoomPrice (n:=n) M L
+    (∀i:↥Eᵣ.labels,∃read:radialMomentBody (arity i)≃ᵐ(Rᵣ i.val).packet.commonBody,
+      MeasurePreserving read (radialMomentHaar (arity i)) (Eᵣ.gaussian Rᵣ 0 i).law₀) ∧
+    ∃ windows:∀a:Key,Set (Θ a),
+      (∀a,IsOpen (windows a) ∧ 0 < radialMomentHaar (arity a.2.1) (windows a) ∧
+        ENNReal.ofReal rejection≤radialMomentHaar (arity a.2.1) (windows a)) ∧
+      (∀a,IsProbabilityMeasure (radialMomentStratumLaw (arity a.2.1) (windows a))) ∧
+      ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
+      let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+      let zone:=fun a:Key=>Finset.univ.filter (fun b:Key =>
+        dist (centers b) (origin a (owner b.2.1.val))≤halo)
+      let localBound:=∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n
+      let m:=⌈localBound⌉₊
+      (∀a,(zone a).card≤m) ∧
+      ∀tests:Finset (QuarticStratumTest Key),
+      (∀e∈tests,∀j k, e.2 k∈zone (e.2 j)) →
+      let law:=fun a:Key=>radialMomentStratumLaw (arity a.2.1) (windows a)
+      ∀ (bad:(e:QuarticStratumTest Key)→Set ((j:Fin 4)→↥(windows (e.2 j)))),
+        (∀e∈tests,MeasurableSet (bad e)) → ∀ p:ℝ,
+        (∀e∈tests,(Measure.pi law).real {ω|(fun j=>ω (e.2 j))∈bad e}≤p) →
+        Real.exp 1*p*((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 →
+        ∃packet:∀t:Clock,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+          ∃raw:∀a:Key,↥(windows a),
+          (∀a,(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2=(raw a).val) ∧
+          ∀e∈tests,(fun j=>raw (e.2 j))∉bad e := by
+  classical
+  intro Sites Bank Key Θ roomCap
+  have grid:=Eᵣ.enlarged_cluster_grid_count Rᵣ
+  refine ⟨fun i=>radial_product_law_read (Rᵣ i.val).packet.sheet _ _ (selected i),?_⟩
+  choose U lower correct using strata
+  let windows (a:Key):Set (Θ a):=U a.2.1 a.2.2.2
+  have win (a:Key):IsOpen (windows a) ∧
+      0<radialMomentHaar (arity a.2.1) (windows a) ∧
+      ENNReal.ofReal rejection≤radialMomentHaar (arity a.2.1) (windows a) := by
+    have room:=lower a.2.1 a.2.2.2
+    exact ⟨room.1,(ENNReal.ofReal_pos.mpr positive).trans_le room.2,room.2⟩
+  let law (a:Key):Measure ↥(windows a):=radialMomentStratumLaw _ (windows a)
+  letI prob : ∀a:Key,IsProbabilityMeasure (law a) := fun a=>
+    radialMomentStratumLaw_probability _ (windows a) (win a).1 (win a).2.1
+  refine ⟨windows,win,prob,?_⟩
+  intro origin halo nonneg small centers zone localBound m
+  have bound (a:Key):(zone a).card≤m := by
+    let row (t:Clock):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
+      dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
+    have equal : zone a = (Finset.univ:Finset (Clock)).sigma row := by
+      ext z
+      rcases z with ⟨t,b⟩
+      simp [zone,row]
+    have count (t:Clock) : ((row t).card:ℝ)≤
+        ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
+      grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
+    apply Nat.cast_le.mp (α:=ℝ)
+    calc
+      _ = ∑t:Clock,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
+      _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
+      _ ≤ (m:ℝ) := Nat.le_ceil _
+  refine ⟨bound,?_⟩
+  intro tests within laws bad meas p marginal numeric
+  obtain ⟨x, avoids⟩:=quartic_stratum_joint_avoidance (fun a:Key=>↥(windows a)) law
+    tests zone within m bound bad meas p marginal numeric
+  have solve (t:Clock) (v:Sites t):∃Q:RadialFixedMomentPacket (arity v.1) degree slots,
+      Q.rule.node=(fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).val) :=
+    correct v.1 _ (fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).property)
+  choose packet points using solve
+  refine ⟨packet,x,?_,avoids⟩
+  rintro ⟨t,i,l,j⟩
+  exact congrFun (points t ⟨i,l⟩) j
+
 theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
     (w : ℝ) (bumps : Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
     (step : Fin 2 → {s:ℝ//0<s}) (degree slots sheets:ℕ) {rejection:ℝ}
@@ -26815,49 +26895,9 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
         ∃packet:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
           ∃raw:∀a:Key,↥(windows a),
           (∀a,(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2=(raw a).val) ∧
-          ∀e∈tests,(fun j=>raw (e.2 j))∉bad e := by
-  classical
-  intro Sites Bank Key Θ roomCap
-  have grid:=Eᵣ.enlarged_cluster_grid_count Rᵣ
-  refine ⟨fun i=>radial_product_law_read (Rᵣ i.val).packet.sheet _ _ (selected i),?_⟩
-  choose U lower correct using strata
-  let windows (a:Key):Set (Θ a):=U a.2.1 a.2.2.2
-  have win (a:Key):IsOpen (windows a) ∧
-      0<radialMomentHaar (arity a.2.1) (windows a) ∧
-      ENNReal.ofReal rejection≤radialMomentHaar (arity a.2.1) (windows a) := by
-    have room:=lower a.2.1 a.2.2.2
-    exact ⟨room.1,(ENNReal.ofReal_pos.mpr positive).trans_le room.2,room.2⟩
-  let law (a:Key):Measure ↥(windows a):=radialMomentStratumLaw _ (windows a)
-  letI prob : ∀a:Key,IsProbabilityMeasure (law a) := fun a=>
-    radialMomentStratumLaw_probability _ (windows a) (win a).1 (win a).2.1
-  refine ⟨windows,win,prob,?_⟩
-  intro origin halo nonneg small centers zone localBound m
-  have bound (a:Key):(zone a).card≤m := by
-    let row (t:Fin 2):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
-      dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
-    have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
-      ext z
-      rcases z with ⟨t,b⟩
-      simp [zone,row]
-    have count (t:Fin 2) : ((row t).card:ℝ)≤
-        ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
-      grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
-    apply Nat.cast_le.mp (α:=ℝ)
-    calc
-      _ = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
-      _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
-      _ ≤ (m:ℝ) := Nat.le_ceil _
-  refine ⟨bound,?_⟩
-  intro tests within laws bad meas p marginal numeric
-  obtain ⟨x, avoids⟩:=quartic_stratum_joint_avoidance (fun a:Key=>↥(windows a)) law
-    tests zone within m bound bad meas p marginal numeric
-  have solve (t:Fin 2) (v:Sites t):∃Q:RadialFixedMomentPacket (arity v.1) degree slots,
-      Q.rule.node=(fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).val) :=
-    correct v.1 _ (fun j=>(x ⟨t,⟨v.1,v.2,j⟩⟩).property)
-  choose packet points using solve
-  refine ⟨packet,x,?_,avoids⟩
-  rintro ⟨t,i,l,j⟩
-  exact congrFun (points t ⟨i,l⟩) j
+          ∀e∈tests,(fun j=>raw (e.2 j))∉bad e :=
+  Eᵣ.joint_radial_moment_grids_scheduled Rᵣ w bumps widths step degree slots sheets
+    sheetBound arity selected positive strata
 
 #print axioms ReachedGaussianPartition.joint_radial_moment_grids
 #print axioms ReachedGaussianPartition.unit_radial_moment_slot
@@ -28536,15 +28576,15 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
 moment rules meets every ordinary test and every local mixed signed
 word. The inputs concerning probability are estimates on one original
 sheet or on an original pair with a fixed interference covector. -/
-private theorem ReachedGaussianPartition.registered_radial_moment_subzones [DecidableEq L] {I:Type*}
+private theorem ReachedGaussianPartition.registered_radial_moment_subzones [DecidableEq L] {I Clock:Type*} [Fintype Clock] [DecidableEq Clock]
     [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
-    (step:Fin 2→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
+    (step:Clock→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
     (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
     (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
     (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1) (positive:0<reserve)
     (strata:∀i:↥Eᵣ.labels,RadialMomentStrata (arity i) degree slots reserve) :
-    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
-    let Key:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let Sites:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Key:=Σt:Clock,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
     let Θ:=fun a:Key=>radialMomentBody (arity a.2.1)
     let μ:=fun a:Key=>radialMomentHaar (arity a.2.1)
     let roomCap:=materialClusterRoomPrice (n:=n) M L
@@ -28552,7 +28592,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
     ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
     let parent:=fun a:Key=>Finset.univ.filter (fun b:Key=>dist (centers b) (origin a (owner b.2.1.val))≤halo)
     ∀(zone:Key→Finset Key), (∀a,zone a⊆parent a) →
-    let cap:=⌈∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
+    let cap:=⌈∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
     ∀(basis:QuarticStratumTest Key→I→StrongDual ℝ Model) (rows:QuarticStratumTest Key→I→S)
       (ratio:∀a,Θ a→ℝ) (freq:∀e:QuarticStratumTest Key,∀a,Θ a→StrongDual ℝ Model)
       (wave:Key→ℝ) (fast:QuarticStratumTest Key→ℝ) (ordinary mixed:ℝ) (one two:ℝ≥0),
@@ -28567,7 +28607,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
             (shift+c a • freq e a x.1+c b • freq e b x.2)).det|≤mixed}≤two) →
       Real.exp 1*((one:ℝ)/reserve+(two:ℝ)/(reserve:ℝ)^2)*
         ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ)<1 →
-      ∃packet:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+      ∃packet:∀t:Clock,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
         let draw:=fun a:Key=>(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
         (∀a,a∈zone a→draw a∉spectralFailure (ratio a) ordinary) ∧
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
@@ -28584,7 +28624,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
   classical
   intro Sites Key Θ μ roomCap centers origin halo zero small parent zone sub cap basis rows ratio freq wave fast ordinary
     mixed one two freqMeas ordPaid mixedPaid numeric
-  have program:=Eᵣ.joint_radial_moment_grids Rᵣ w bumps widths step degree slots sheets sheetBound
+  have program:=Eᵣ.joint_radial_moment_grids_scheduled Rᵣ w bumps widths step degree slots sheets sheetBound
     arity selected (show 0<(reserve:ℝ) by exact_mod_cast positive) strata
   obtain ⟨U,openU,prob,localGrid⟩:=program.2
   let law:=fun a:Key=>radialMomentStratumLaw (arity a.2.1) (U a)
@@ -28691,6 +28731,59 @@ noncomputable def chargedVisibleClusterZone {Key:Type*} [Fintype Key]
 /-- A single joint draw produces the two positive moment tables. The tests
 use the visible subzones of the original geometric packing, so their joint
 dependency count is bounded by exactly the same fourth power. -/
+theorem ReachedGaussianPartition.registered_visible_radial_moment_grids_scheduled [DecidableEq L] {I Clock:Type*} [Fintype Clock] [DecidableEq Clock]
+    [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
+    (step:Clock→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
+    (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1) (positive:0<reserve)
+    (strata:∀i:↥Eᵣ.labels,RadialMomentStrata (arity i) degree slots reserve) :
+    let Sites:=fun t:Clock=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Key:=Σt:Clock,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let Θ:=fun a:Key=>radialMomentBody (arity a.2.1)
+    let μ:=fun a:Key=>radialMomentHaar (arity a.2.1)
+    let roomCap:=materialClusterRoomPrice (n:=n) M L
+    let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    ∀(halo:ℝ),0≤halo→halo≤w →
+    let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val)
+      centers (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
+    let cap:=⌈∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
+    ∀(basis:QuarticStratumTest Key→I→StrongDual ℝ Model) (rows:QuarticStratumTest Key→I→S)
+      (ratio:∀a,Θ a→ℝ) (freq:∀e:QuarticStratumTest Key,∀a,Θ a→StrongDual ℝ Model)
+      (wave:Key→ℝ) (fast:QuarticStratumTest Key→ℝ) (ordinary mixed:ℝ) (one two:ℝ≥0),
+      (∀e a,Measurable (freq e a)) →
+      (∀a,(μ a).real (spectralFailure (ratio a) ordinary)≤one) →
+      (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone→
+        let e:QuarticStratumTest Key:=(some s,l)
+        let m:=quarticOccurrenceWord s l
+        let c:=fun i=>(m i:ℝ)*(fast e/wave i)
+        ∃a∈m.support,∃b∈m.support,a≠b ∧ ∀shift:StrongDual ℝ Model,
+          ((μ a).prod (μ b)).real {x:Θ a×Θ b | |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            (shift+c a • freq e a x.1+c b • freq e b x.2)).det|≤mixed}≤two) →
+      Real.exp 1*((one:ℝ)/reserve+(two:ℝ)/(reserve:ℝ)^2)*
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ)<1 →
+      ∃packet:∀t:Clock,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+        let draw:=fun a:Key=>(packet a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+        (∀a,a∈zone a→draw a∉spectralFailure (ratio a) ordinary) ∧
+        (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
+          let e:QuarticStratumTest Key:=(some s,l)
+          let m:=quarticOccurrenceWord s l
+          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
+        ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
+          (∀a∈m.support,∀b∈m.support,b∈zone a) →
+          ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
+            let e:QuarticStratumTest Key:=(some s,l)
+            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+              (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
+  classical
+  intro Sites Key Θ μ roomCap centers halo nonnegative small zone
+  let origin (a:Key) (l:L):=site.chart l ((site.chart (owner a.2.1.val)).symm (centers a))
+  apply Eᵣ.registered_radial_moment_subzones Rᵣ w bumps widths step degree slots sheets reserve
+    sheetBound arity selected positive strata origin halo nonnegative small zone
+  intro a b hb
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hb).2.2.2⟩
+
 theorem ReachedGaussianPartition.registered_visible_radial_moment_grids [DecidableEq L] {I:Type*}
     [Fintype I] [DecidableEq I] (w:ℝ) (bumps:Eᵣ.PhysicalBumps Rᵣ w) (widths:∀x,Eᵣ.width x≤16*w)
     (step:Fin 2→{s:ℝ//0<s}) (degree slots sheets:ℕ) (reserve:ℝ≥0)
@@ -28735,14 +28828,9 @@ theorem ReachedGaussianPartition.registered_visible_radial_moment_grids [Decidab
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
             mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
-              (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
-  classical
-  intro Sites Key Θ μ roomCap centers halo nonnegative small zone
-  let origin (a:Key) (l:L):=site.chart l ((site.chart (owner a.2.1.val)).symm (centers a))
-  apply Eᵣ.registered_radial_moment_subzones Rᵣ w bumps widths step degree slots sheets reserve
-    sheetBound arity selected positive strata origin halo nonnegative small zone
-  intro a b hb
-  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hb).2.2.2⟩
+              (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| :=
+  Eᵣ.registered_visible_radial_moment_grids_scheduled Rᵣ w bumps widths step degree slots sheets reserve
+    sheetBound arity selected positive strata
 
 #print axioms ReachedGaussianPartition.registered_visible_radial_moment_grids
 
