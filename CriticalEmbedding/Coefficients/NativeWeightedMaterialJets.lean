@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeSpatialOperatorPrice
+import CriticalEmbedding.Convergence.Smoothing.MaterialDilatedJets
 import CriticalEmbedding.Coefficients.NativeMaterialPackingBounds
 import CriticalEmbedding.Installation.NativeAccelerationJets
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds

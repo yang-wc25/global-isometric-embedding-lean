@@ -1,32 +1,15 @@
 import CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice
-import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
-import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
-import CriticalEmbedding.Convergence.PhysicalAnalyticClass
 import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
-import CriticalEmbedding.Installation.NativeJointFrameJets
-import CriticalEmbedding.Installation.UniformPolar
 import CriticalEmbedding.NewBatch08.PacketFamilyJets
-import CriticalEmbedding.Convergence.PhysicalPrepaidGridStages
-import CriticalEmbedding.Convergence.PhysicalFeedbackWindows
-import GlobalEmbedding.Offline.LocalKernelGain
-import GlobalEmbedding.Offline.LocalSmoothingEstimates
-import GlobalEmbedding.Offline.FixedSmoothingKernel
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 /-! Frozen material rows and scale-normalized projection estimates. -/
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
-open scoped Classical ContDiff BigOperators InnerProductSpace Topology ComplexOrder Matrix.Norms.Elementwise
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle Manifold
-open MeasureTheory
-open scoped MeasureTheory
+open Set Function GlobalEmbedding.Paper
+open scoped Classical ContDiff BigOperators Topology InnerProductSpace
 open CriticalEmbedding.Installation
-open Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
-open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open CriticalEmbedding.ThirdBatch06
 
 set_option synthInstance.maxHeartbeats 280000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -472,5 +455,7 @@ end FrozenProjectionPrice
 #print axioms frozen_normal_shape_row_budget
 #print axioms exists_frozen_material_row_budget
 #print axioms exists_calibrated_material_row_price
+#print axioms exists_scaled_normal_projection_jets
+#print axioms frozen_material_positive_jets
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
