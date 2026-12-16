@@ -9208,6 +9208,171 @@ private theorem charged_returned_primary_component {I idx:Type*} [Fintype I] [Fi
   simpa only [same] using pack.componentSolve
 
 
+/-- Pay an arbitrarily prescribed finite positive power gap before the
+amplitude is chosen. The price here may be the actual evaluated tariff
+after selecting the two integer differentiation depths. -/
+private theorem native_charged_power_price
+    (C e q fee:ℝ) (nn:0≤C) (gap:q<e) (pos:0<fee) :
+    ∃ u:{r:ℝ//0<r}, (u:ℝ)≤1 ∧ ∀ h:ℝ,0<h→h≤(u:ℝ)→C*h^e≤fee*h^q := by
+  let a:=max 1 (C/fee)
+  have ha:0<a := zero_lt_one.trans_le (le_max_left _ _)
+  let w:ℝ:=(a⁻¹)^((e-q)⁻¹)
+  have wp : 0<w := Real.rpow_pos_of_pos (inv_pos.mpr ha) _
+  let u:{r:ℝ//0<r}:=⟨min 1 w,lt_min zero_lt_one wp⟩
+  have mul : w^(e-q)=a⁻¹ := by
+    dsimp only [w]
+    rw [←Real.rpow_mul (inv_nonneg.mpr ha.le),inv_mul_cancel₀ (sub_pos.mpr gap).ne',Real.rpow_one]
+  refine ⟨u,min_le_left _ _,?_⟩
+  intro h hp used
+  have withCost : a*h^(e-q)≤1 := calc
+    _≤a*w^(e-q) := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow hp.le (used.trans (min_le_right _ _)) (sub_nonneg.mpr gap.le)) ha.le
+    _=1 := by rw [mul,mul_inv_cancel₀ ha.ne']
+  have spend : C*h^(e-q)≤fee := calc
+    _≤(fee*a)*h^(e-q) := mul_le_mul_of_nonneg_right
+      (by
+        have t:=mul_le_mul_of_nonneg_left (le_max_right (1:ℝ) (C/fee)) pos.le
+        have same:fee*(C/fee)=C := by field_simp
+        rwa [same] at t) (Real.rpow_nonneg hp.le _)
+    _=fee*(a*h^(e-q)) := by ring
+    _≤fee := mul_le_of_le_one_right pos.le withCost
+  calc
+    _=(C*h^(e-q))*h^q := by rw [mul_assoc,←Real.rpow_add hp]; congr 1 <;> ring
+    _≤_ := mul_le_mul_of_nonneg_right spend (Real.rpow_nonneg hp.le _)
+
+/-- Enlarge the actual physical Taylor order before fixing its price.
+The horizontal derivative budget is independent of the selected sampler
+and the terminal output grade. Choosing the angular order here is only
+needed if the legacy squared-width angular observer is used. -/
+theorem native_charged_refinement_depth {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (J:ℕ) :
+    let gain:=blockExponent stage/640
+    let budget:ℝ:=9/8+(J:ℝ)*(blockExponent stage/2+par.β)
+    ∃ p degree:ℕ, budget<gain*((p+1:ℕ):ℝ) ∧ budget<par.β*((degree+1:ℕ):ℝ) ∧
+      ∀ K A r fee:ℝ,0≤K→0≤A→0≤r→0<fee→
+        ∃ cap:{h:ℝ//0<h}, (cap:ℝ)≤1 ∧ ∀ h:ℝ,0<h→h≤(cap:ℝ)→
+        ∀ x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+        let d:=Real.sqrt (h^x)
+        let w:=(33:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128
+        K*(d/w)^(p+1)≤fee*h^budget ∧ (r*h^par.β)^(degree+1)*A≤fee*h^budget := by
+  intro gain budget
+  have gp:0<gain := div_pos (blockExponent_pos stage) (by norm_num)
+  obtain ⟨p,payP⟩ := exists_nat_gt (budget/gain)
+  obtain ⟨degree,payD⟩ := exists_nat_gt (budget/par.β)
+  have pitch : budget<gain*((p+1:ℕ):ℝ) := calc
+    _<(p:ℝ)*gain := (div_lt_iff₀ gp).mp payP
+    _≤_ := by push_cast; nlinarith only [gp]
+  have angle : budget<par.β*((degree+1:ℕ):ℝ) := calc
+    _<(degree:ℝ)*par.β := (div_lt_iff₀ par.beta_pos).mp payD
+    _≤_ := by push_cast; nlinarith only [par.beta_pos]
+  refine ⟨p,degree,pitch,angle,?_⟩
+  intro K A r fee hK hA hr hf
+  obtain ⟨s,os,spatial⟩ := native_charged_power_price (K*(128/33:ℝ)^(p+1)) _ budget fee
+    (by positivity) pitch hf
+  obtain ⟨a,oa,angular⟩ := native_charged_power_price (r^(degree+1)*A) _ budget fee
+    (by positivity) angle hf
+  let cap:{h:ℝ//0<h}:=⟨min (s:ℝ) a,lt_min s.property a.property⟩
+  refine ⟨cap,(min_le_left _ _).trans os,?_⟩
+  intro h hp small x band d w
+  have hs:h≤(s:ℝ):=small.trans (min_le_left _ _)
+  have ha:h≤(a:ℝ):=small.trans (min_le_right _ _)
+  have low:blockExponent stage≤x := by
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
+  have root:d=h^(x/2) := by
+    dsimp only [d]
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1 <;> ring
+  have wpos : 0<w := by dsimp only [w]; positivity
+  have rwd : d/w=(128/33:ℝ)*h^(x/2-(blockExponent stage/2-blockExponent stage/640)) := by
+    rw [root,Real.rpow_sub hp]
+    dsimp only [w]
+    field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
+  have ratio:d/w≤(128/33:ℝ)*h^gain := by
+    rw [rwd]
+    exact mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hp (hs.trans os) (by dsimp only [gain]; linarith only [low]))
+      (by norm_num)
+  refine ⟨?_,?_⟩
+  · have divNN:0≤d/w := div_nonneg (Real.sqrt_nonneg _) wpos.le
+    refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ divNN ratio _) hK).trans ?_
+    rw [mul_pow,←Real.rpow_mul_natCast hp.le,←mul_assoc]
+    exact spatial h hp hs
+  · rw [mul_pow,←Real.rpow_mul_natCast hp.le]
+    rw [mul_right_comm]
+    exact angular h hp ha
+
+/-- Keep the original moment degree and sampler. Prepay more spatial
+Taylor depth for the original continuous and frozen-grid tariffs, so the
+latter's squared-width proof can be read at the actual spatial width.
+The lattice step, finite angular packets and selected angles do not
+occur in the choice of the spatial depth. -/
+theorem OriginalTerminalTemplates.Anchors.prepaid_spatial_refinement_depth
+    [DecidableEq L] (geometry:MixedPriceGeometry atlas)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (N:ℕ) :
+    let count:=∑o:L,Fintype.card (bank.Label o true)
+    let loss:ℝ:=(N:ℝ)*(blockExponent stage/2+par.β)
+    ∃ p:ℕ, ∀ rate value mass joint:ℝ,∀ positive:0<rate,
+      ∀ (densityPrices:ℕ→ℝ) (tolerance:ℝ),0<tolerance →
+      let cont:=physicalPositivePrimaryPairFee atlas geometry p N count par mass joint rate value
+        positive densityPrices
+      let grid:=physicalFrozenGridPairFee atlas geometry p N (fixedPrimaryMeshOrder par p) count par
+        mass joint rate value positive densityPrices
+      ∃ cap:{v:ℝ//0<v}, (cap:ℝ)≤1 ∧ ∀ h:ℝ,0<h→h≤(cap:ℝ)→
+        ∀ x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+        let d:=Real.sqrt (h^x)
+        let w:=(33:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128
+        (cont+2*grid)*(d/w)^(p+1)≤tolerance*h^(9/8+loss) := by
+  intro count loss
+  obtain ⟨p,degree,_,_,pay⟩ := native_charged_refinement_depth par N
+  refine ⟨p,?_⟩
+  intro rate value mass joint positive densityPrices tolerance tp cont grid
+  have cn:0≤cont:=zero_le_one.trans (le_max_left _ _)
+  have gn:0≤grid:=zero_le_one.trans (le_max_left _ _)
+  obtain ⟨cap,one,bought⟩:=pay (cont+2*grid) 0 0 tolerance
+    (add_nonneg cn (mul_nonneg (by norm_num) gn)) le_rfl le_rfl tp
+  refine ⟨cap,one,?_⟩
+  intro h hp small x band d w
+  exact (bought h hp small x band).1
+
+/-- For the same physical slot, spend just the purchased extra amplitude
+power; the actual order and the original derivative remain unchanged. -/
+private theorem native_charged_component_to_spatial_width
+    {f:X→ℝ} {z:X} {k J stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {h x C:ℝ} (hp:0<h) (small:h≤1) (hk:k≤J)
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (cn:0≤C)
+    (p:QuarticComponentJet f z k (h^x) (C*h^(9/8+(J:ℝ)*(blockExponent stage/2+par.β)))) :
+    QuarticComponentJet f z k (Real.sqrt (h^x)) (C*h^(9/8:ℝ)) := by
+  let d:=Real.sqrt (h^x)
+  have dp:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have sq:d^2=h^x:=Real.sq_sqrt (Real.rpow_nonneg hp.le _)
+  have root:d=h^(x/2) := by
+    dsimp only [d]
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1 <;> ring
+  have lo:0≤x/2 := by
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [blockExponent_pos stage,par.beta_pos]
+  have hi:x/2≤blockExponent stage/2+par.β := by
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
+  have power : h^((J:ℝ)*(blockExponent stage/2+par.β))≤d^k := by
+    rw [root,←Real.rpow_mul_natCast hp.le]
+    apply Real.rpow_le_rpow_of_exponent_ge hp small
+    have km:(k:ℝ)≤(J:ℝ) := by exact_mod_cast hk
+    calc
+      _≤(x/2)*(J:ℝ) := mul_le_mul_of_nonneg_left km lo
+      _≤_ := by rw [mul_comm (x/2) (J:ℝ)]; exact mul_le_mul_of_nonneg_left hi (Nat.cast_nonneg _)
+  refine ⟨p.window,p.isOpen,p.mem,p.reg,?_⟩
+  have seen:=p.bound
+  have widthPow : (h^x)^k=d^k*d^k := by rw [←sq,pow_two,mul_pow]
+  rw [widthPow,Real.rpow_add hp] at seen
+  change d^k*‖iteratedFDerivWithin ℝ k f p.window z‖≤_
+  apply (mul_le_mul_iff_right₀ (pow_pos dp k)).mp
+  calc
+    (d^k*‖iteratedFDerivWithin ℝ k f p.window z‖)*d^k
+        =d^k*d^k*‖iteratedFDerivWithin ℝ k f p.window z‖ := by ring
+    _≤C*(h^(9/8:ℝ)*h^((J:ℝ)*(blockExponent stage/2+par.β))) := seen
+    _≤_ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left power
+          (mul_nonneg cn (Real.rpow_nonneg hp.le _))
+
 /-- Recover the norm of the same tensor derivative from its two test slots.
 No basis-dependent price or change of observing width enters this step. -/
 private theorem native_bilinear_jet_of_components
