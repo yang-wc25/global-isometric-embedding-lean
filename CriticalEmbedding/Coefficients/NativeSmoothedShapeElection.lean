@@ -39945,7 +39945,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
 
 /-- The paid observer belongs to the exact same native radial room as the angular trace. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver
-    (keepRows : Bool) (rowCost inverseCost observerCost : ℕ→ℝ) (observer : ℕ→ℕ) (L α₀ : ℝ)
+    (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ) (observer : ℕ→ℕ) (L α₀ : ℝ)
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
@@ -39990,10 +39990,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
         (∀ (xm : M), PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
           (max (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage))
              (observer stage+514)) state) ∧
-        (∀ (xm : M) (v : {s : ℝ // 0<s}), (v:ℝ)≤2*t → ∀ Z⊆(R xm).packet.window,
-          WeightedJetBound (observer stage) v Z (R xm).normal.row (observerCost stage) ∧
-          WeightedJetBound (observer stage) v Z (fderiv ℝ (R xm).normal.row) (observerCost stage) ∧
-          WeightedJetBound (observer stage) v Z (R xm).normal.frame 2) ∧
+        (∀ xm : M,PurchasedNormalRowBounds (R xm).normal met (observer stage)
+          (R xm).packet.window t (observerCost stage) (observerInverseCost stage)) ∧
         ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
         (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
           (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ (radialMaterialValueFee n r quote.gaussianValue) ∧
@@ -41288,7 +41286,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
 /-- Transfer the observer's derivative receipts through the original radial
 readback; the normal and window are replaced solely by their proved equalities. -/
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_row_prices_retaining_observer
-    (keepRows : Bool) (rowCost inverseCost observerCost : ℕ→ℝ) (observer : ℕ→ℕ) (keepSection:Bool)
+    (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ) (observer : ℕ→ℕ) (keepSection:Bool)
     (grades:PaidMaterialGrades n) (interpolation:Bool) (angularAt:ℕ→ℝ→ℝ)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
@@ -41301,7 +41299,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     (wide:∀stage,(parAt stage).η≤lossAt stage)
     (sampled:∀stage,materialWindowLoss interpolation (parAt stage) (blockExponent stage) (lossAt stage))
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
-    (run:quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    (run:quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap)
@@ -41309,7 +41307,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade)
       (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+3
     installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0) →
-    quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
+    quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
       (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
       (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -41412,10 +41410,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
           (max (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage))
              (observer stage+514)) state ∧
-        ∀ (v : {s : ℝ // 0<s}), (v:ℝ)≤2*t → ∀ Z⊆R.packet.window,
-          WeightedJetBound (observer stage) v Z R.normal.row (observerCost stage) ∧
-          WeightedJetBound (observer stage) v Z (fderiv ℝ R.normal.row) (observerCost stage) ∧
-          WeightedJetBound (observer stage) v Z R.normal.frame 2 := by
+        PurchasedNormalRowBounds R.normal met (observer stage) R.packet.window t
+          (observerCost stage) (observerInverseCost stage) := by
     let a:=slot xm
     let i:=own xm
     have member:a∈rooms.centers:=(slots xm).1
@@ -42290,9 +42286,9 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
             (seeds:=chosenSeeds) (doors:=runDoors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth)
             i a center (starts i center)) ∧
-        ∃ rowCost inverseCost observerCost : ℕ→ℝ,
+        ∃ rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ,
           rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
-          quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+          quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
             (positiveCost:=positiveCost) (grades:=PaidMaterialGrades.fixedFlight n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
           (terminalWidth:=terminalWidth) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors)
           (spray:=spray) (q:=q) (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule)
@@ -42539,12 +42535,12 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
       angularAt k h∈Ioc 0 r:=
     ⟨mul_pos radiusPos (Real.rpow_pos_of_pos hp _),mul_le_of_le_one_right radiusPos.le
       (Real.rpow_le_one hp.le (used.trans amplitudeOne.le) (nonnegative k))⟩
-  obtain ⟨rowCost,inverseCost,observerCost,firstRow,firstInverse,stagesWithRows⟩ :=
+  obtain ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stagesWithRows⟩ :=
     applyStages (fun _=>32) (by intro; norm_num) rfl
-  refine ⟨rowCost,inverseCost,observerCost,firstRow,firstInverse,?_⟩
+  refine ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,?_⟩
   have selected:=
     OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angular_radius_retaining_observer
-      (observer:=observer) (observerCost:=observerCost)
+      (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost)
       (rowCost:=rowCost) (inverseCost:=inverseCost)
       (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors)
       (width:=ws) (pulseWidth:=p) (terminalWidth:=e) (names:=names) (rooms:=rooms) (hh:=hh)
@@ -42552,7 +42548,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap₁)
       (τ:=τ) (blocks:=blocks) quote heightOk.1 request guard hg starts L α₀ (fun _=>32)
       keepSection stagesWithRows angularAt allowed
-  exact quote.all_reached_radial_densities_with_row_prices_retaining_observer (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
+  exact quote.all_reached_radial_densities_with_row_prices_retaining_observer (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
     (interpolation:=true) (angularAt:=angularAt) (anchors:=anchors)
     (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q)
     (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -42724,9 +42720,9 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
   refine ⟨chosen,last,hLast,?_⟩
   intro desired hd
   obtain ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
-    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,firstRow,firstInverse,slow,joint,zero,stagesAt⟩:=serve desired hd
+    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,slow,joint,zero,stagesAt⟩:=serve desired hd
   refine ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
-    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,firstRow,firstInverse,slow,joint,zero,?_⟩
+    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,slow,joint,zero,?_⟩
   intro ceiling hceiling
   choose entry hentry consume using fun k=>purchase k (slow k) (joint k) (ceiling k) (hceiling k)
   let newCap:=fun k=>min (ceiling k) (entry k)

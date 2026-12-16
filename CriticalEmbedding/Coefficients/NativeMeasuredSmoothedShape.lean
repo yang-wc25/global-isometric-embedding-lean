@@ -27690,7 +27690,7 @@ open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence Critica
 open scoped NNReal in
 /-- The original marked room retains an independently paid high spatial observation. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWithRowPricesAndObserver
-    (keepRows : Bool) (rowCost inverseCost observerCost : ℕ → ℝ) (observer : ℕ→ℕ)
+    (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ → ℝ) (observer : ℕ→ℕ)
     (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
@@ -27802,10 +27802,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
                     let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
                       Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
                     P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit stage:ℝ) true) ∧
-                  ∀ (v : {x : ℝ // 0<x}), (v:ℝ)≤2*t → ∀ Z⊆W.domain,
-                    WeightedJetBound (observer stage) v Z N.row (observerCost stage) ∧
-                    WeightedJetBound (observer stage) v Z (fderiv ℝ N.row) (observerCost stage) ∧
-                    WeightedJetBound (observer stage) v Z N.frame 2
+                  PurchasedNormalRowBounds N met (observer stage) W.domain t
+                    (observerCost stage) (observerInverseCost stage)
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
@@ -27901,13 +27899,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angular_radius_retaining_observer
-    (rowCost inverseCost observerCost : ℕ → ℝ) (observer : ℕ→ℕ)
+    (rowCost inverseCost observerCost observerInverseCost : ℕ → ℝ) (observer : ℕ→ℕ)
     (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
     (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ)
     (keepSection:Bool)
-    (paid:quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    (paid:quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun _ _=>MaterialAngularScales true r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -27915,7 +27913,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     smoothFout requestCaps guard gpos starts L α₀ flight)
     (angularAt:ℕ→ℝ→ℝ) (within:∀ j:ℕ,∀ h:ℝ,0<h →
       h≤installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
-    quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -28372,9 +28370,9 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
       (max 1 (observer 0+513)) bill H)
     (keepSection:Bool:=false) :
-    ∃ rowCost inverseCost observerCost : ℕ → ℝ,
+    ∃ rowCost inverseCost observerCost obsInverse : ℕ → ℝ,
       rowCost 0 = max 1 (tol + quote.Kfast + quote.η) ∧ inverseCost 0 = quote.K ∧
-      ∀ keepRows : Bool, quote.QuarticStagesSelectingWithRowPricesAndObserver (observerCost:=observerCost) (observer:=observer)
+      ∀ keepRows : Bool, quote.QuarticStagesSelectingWithRowPricesAndObserver (observerCost:=observerCost) (observerInverseCost:=obsInverse) (observer:=observer)
       (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
@@ -28410,8 +28408,10 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     j₀ basis₀ met eb chart laws bodies r requestCaps guard gpos starts L α₀ tol signed entry entryPos (fun r=>observer r+514) observeSource
   let rowCost := fun j : ℕ => if j=0 then max 1 (tol + quote.Kfast + quote.η) else R
   let inverseCost := fun j : ℕ => if j=0 then quote.K else K j
+  obtain ⟨allReaders,_⟩:=cash
+  choose obsInverse obsInvPos obsInvPay using fun k : ℕ=>allReaders (observer k+513)
   let observerCost := fun k:ℕ=>if k=0 then max 1 (tol+quote.Kfast+quote.η) else tol+KfastObs+η
-  refine ⟨rowCost,inverseCost,observerCost,by simp [rowCost],by simp [inverseCost],?_⟩
+  refine ⟨rowCost,inverseCost,observerCost,obsInverse,by simp [rowCost],by simp [inverseCost],?_⟩
   intro keepRows J₀ R₀ host₀ slow₀ joint₀ valueBound
   let scales:=fun j:ℕ=>if j=0 then slow₀ else slow j
   let joints:=fun j:ℕ=>if j=0 then joint₀ else jointCost j
@@ -28442,6 +28442,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
   have inverse:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm:=by
     rw [xy,(extChartAt IM (chart i)).left_inv hx]
   have receipts:=columns a (member xm).1 (centers i)
+  have purchasedInverse := original_mean_reader_at_reached_row (tensor:=j₀)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+    (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+    (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
+    basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw met
+    (observer stage+513) δ₁ (obsInverse stage) (obsInvPay stage δ₁ le_rfl)
+    terminalWidth a (centers i) y inner
   refine ⟨source,highSource,ranked,«near»,?_⟩
   by_cases initial:stage=0
   · subst stage
@@ -28492,11 +28499,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
     · intro win slopePos slopeOne fine finePos fineBound phase wave
       simpa only [units,if_pos rfl] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices 0).1
-    · simpa only [observerCost,if_pos rfl,R₀] using observe (observer 0) Λobs entryObs maxμObs
-        (by have h := le_max_right
-                (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
-                (observer 0+514); omega)
-        (h₀.trans entryBeforeObserve) μCapObs observeBand observeCurvature
+    · refine ⟨?_,?_⟩
+      · intro z hz
+        refine (purchasedInverse (N.row z) ?_).1
+        rw [←dist_eq_norm]
+        exact ((le_max_left _ _).trans_lt (W.row_near z hz)).le
+      · simpa only [observerCost,if_pos rfl,R₀] using observe (observer 0) Λobs entryObs maxμObs
+          (by have h := le_max_right
+                  (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
+                  (observer 0+514); omega)
+          (h₀.trans entryBeforeObserve) μCapObs observeBand observeCurvature
   · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
     have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
       (starts i (centers i)) small state guard standard source highSource (ordinary.prices stage).2.1 below
@@ -28526,7 +28538,12 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
     · intro win slopePos slopeOne fine finePos fineBound phase wave
       simpa only [units,if_neg initial] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices stage).1
-    · simpa only [observerCost,if_neg initial] using observe
+    · refine ⟨?_,?_⟩
+      · intro z hz
+        refine (purchasedInverse (N.row z) ?_).1
+        rw [←dist_eq_norm]
+        exact ((le_max_left _ _).trans_lt (W.row_near z hz)).le
+      · simpa only [observerCost,if_neg initial] using observe
 
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
@@ -29032,9 +29049,9 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithRowPricesA
             (U:=U) (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth)
             i a center (starts i center)) ∧
         ∀ flight:ℕ→ℝ,(∀ j,0<flight j) → flight 0=firstFlight →
-            ∃ rowCost inverseCost observerCost : ℕ→ℝ,
+            ∃ rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ,
               rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
-              quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+              quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
                 (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
                 (terminalWidth:=terminalWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl)
                 (seed:=seed) (doors:=runDoors) (spray:=spray) (q:=q) (seeds:=chosenSeeds)
@@ -29288,7 +29305,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
   obtain ⟨runDoors,correction,heightOk,first,paidCap,capBound,starts,windows,columns,signed⟩:=run
   refine ⟨runDoors,correction,heightOk,first,paidCap,capBound,starts,windows,columns,?_⟩
   intro flight flightPos sameFlight
-  obtain ⟨rowCost,inverseCost,observerCost,firstRow,firstInverse,stages⟩ := quote.quartic_iterations_with_row_prices_and_observer (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names)
+  obtain ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stages⟩ := quote.quartic_iterations_with_row_prices_and_observer (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names)
           (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors) (spray:=spray)
           (q:=q) (seeds:=chosenSeeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
           (U:=U) (fund:=fund) (cap:=paidCap) (τ:=τ) (blocks:=blocks)
@@ -29302,7 +29319,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
         (serve r p st amp entered low).2⟩)
     Λobs entryObs maxμObs entryBeforeObserve μCapObs
     (by simpa only [sameFlight] using observeBand) (observeCurvature runDoors)
-  exact ⟨rowCost,inverseCost,observerCost,firstRow,firstInverse,stages true⟩
+  exact ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stages true⟩
 
 
 include hh rawSmooth in
