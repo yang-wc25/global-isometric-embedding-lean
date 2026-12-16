@@ -299,10 +299,10 @@ private theorem outgoing_compact_zoom {V : Type*}
     exact hy ((atNext y).trans zero)
   exact supp (subset_closure mem)
 
+open CriticalEmbedding.SignedPencils.P04 in
 /-- Compute the outgoing Schwartz source from the actual placed covectors at
 one visit. The cutoff and carrier stay inside differentiation. No tail
 bound, or equality between independently chosen sources, is used here. -/
-open CriticalEmbedding.SignedPencils.P04 in
 theorem ordinary_outgoing_schwartz_step
     {F₁ : M → Target} {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
     (N : NormalMeanChart Vg qFrame F₁ chart σ₁)
