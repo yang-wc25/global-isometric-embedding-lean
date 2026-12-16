@@ -4427,11 +4427,12 @@ def ReachedGaussianPartition.initialTarget : ReachedGaussianTarget R E₀ where
   same i := (R i.val).targetExtension_read (materialChartPart (chartOf i.val) (E₀.part i))
     (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1
 
-/-- Read the same newly formed global tensor back into every old chart
-through its own buffer. Each buffer equals one on that entire room. -/
-def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M))
-    (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
-      ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target) : ReachedGaussianTarget R E₀ where
+/-- Read the newly formed tensor on its original owner charts. The proof
+uses only smoothness on those charts, and keeps each original buffer. -/
+def ReachedGaussianPartition.readTargetInNativeCharts
+    (T:SymmetricTensorSection (I:=IM) (M:=M))
+    (reg:∀ o:L,ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T.val) (site.chart o).target) :
+    ReachedGaussianTarget R E₀ where
   tensorField := T
   chartRead i z := (R i.val).ground.gate z • (E₀.equation R i).readGlobalMeanTensor T z
   smooth i := by
@@ -4441,11 +4442,29 @@ def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M)
     have read : ContDiffOn ℝ ∞ (N.readGlobalMeanTensor T) R₁.packet.window := by
       rw [N.readGlobalMeanTensor_eq_fixedStressRead]
       exact (integerFeedbackStressRead N.stress).contDiff.comp_contDiffOn
-        ((reg _ (original_mixed_chart_maximal (site:=site) (owner i.val))).mono valid)
+        ((reg (owner i.val)).mono valid)
     exact ground_cut_extension R₁.packet.window R₁.packet.openWindow _ read
       R₁.ground.gate R₁.ground.smoothGate R₁.ground.gateSupport
   same i z hz := by
     rw [((R i.val).ground.plateau z (subset_closure hz)).eq_of_nhds,one_smul]
+
+/-- The original maximal-atlas interface uses the same chart readers. -/
+def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M))
+    (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target) : ReachedGaussianTarget R E₀ :=
+  E₀.readTargetInNativeCharts R T
+    (fun o↦reg _ (original_mixed_chart_maximal (site:=site) o))
+
+/-- The normalized adaptive defect is already smooth in the original
+owner charts by its actual forcing jet. No new extension or fresh tensor
+choice is made before the next density retune. -/
+def ReachedGaussianPartition.readTargetOfForcingJet
+    (T:SymmetricTensorSection (I:=IM) (M:=M)) {J:ℕ} {v:{t:ℝ//0<t}} {C:ℝ}
+    (paid:∀ o:L,ForcingJet J v (site.chart o).target (site.obs o)
+      (chartTensorField (site.chart o) T.val) C) : ReachedGaussianTarget R E₀ :=
+  E₀.readTargetInNativeCharts R T (fun o↦(paid o).smooth)
+
+#print axioms ReachedGaussianPartition.readTargetOfForcingJet
 
 variable (H₁:ReachedGaussianTarget R E₀)
 
