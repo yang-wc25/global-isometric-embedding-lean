@@ -136,7 +136,7 @@ theorem native_paired_owner_stress_floor
     _ = ‖m • v‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos hm]
     _ = ‖(m • v-prototype t b)+prototype t b‖ := by rw [sub_add_cancel]
     _ ≤ ‖m • v-prototype t b‖+‖prototype t b‖ := norm_add_le _ _
-    _ ≤ radius b+‖prototype t b‖ := add_le_add_right (inside b).le _
+    _ ≤ radius b+‖prototype t b‖ := add_le_add (inside b).le le_rfl
     _ ≤ C := bound t b
   have valuePos : 0<value := pos_of_mul_pos_right ((positive b).trans measured) hm.le
   have total : min (radius false) (radius true)*‖v‖<C*value := calc
@@ -162,7 +162,7 @@ theorem native_finite_paired_owner_windows
     let At := {v:S // v∈(N.row x).ker ∧ N.metric x v v=1}
     ∀ (room : At→Bool→Set Model) (anchor : At→Bool→S) (radius : At→Bool→ℝ),
       (∀ u b,IsOpen (room u b)) → (∀ u b,x∈room u b) →
-      (∀ u b,‖(u:S)-anchor u b‖<radius u b) →
+      (∀ (u : At) b,‖(u:S)-anchor u b‖<radius u b) →
       let both := fun u:At => room u false ∩ room u true
       ∃ (I : Finset {u:At // x∈both u}) (O : Set Model),
         I.Nonempty ∧ IsOpen O ∧ x∈O ∧ O⊆V ∧
