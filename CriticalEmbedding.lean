@@ -16992,6 +16992,7 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
           let terminalWidth:=scales.choose_spec.choose_spec.choose
           let terminalRun:=scales.choose_spec.choose_spec.choose_spec.2.2.2.2.2
           let nativeRun:=terminalRun.2
+          let correction:=nativeRun.choose_spec.choose
           let installedHeight:=nativeRun.choose_spec.choose_spec.choose
           let reference:=OriginalInstalledHeight.native_return_reference installedHeight
           let saved:=nativeRun.choose_spec.choose_spec.choose_spec.2
@@ -17620,9 +17621,26 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
               let stateRead:=And.intro (admitted k state first exit) (And.intro pieces (And.intro entered paid))
               (R, partition, u, halo, PLift.up stateRead, PLift.up (And.intro sourceAt (And.intro analyticAt layoutRead)),
                 readTape, originAt, atClock, signedAt, assembleAt)
-            (caps, atState, PLift.up (And.intro small (And.intro reached admitted)))
+            let originalCaps:=weightInitialAllowance request mc
+            have originalPositive:∀k,0<originalCaps k:=weightInitialAllowance_pos req mPos
+            let spec:=installedQuarticAmplitude_spec atlas chosen originalCaps originalPositive room roomPos
+            let start:=PhysicalIterationState.first (n:=n) (M:=M) h₀ spec.1 spec.2.1
+            let initialProof:=(correction centers).choose_spec
+            have standardStart:PhysicalIterationStandard atlas centers terminalWidth small chosen.block g
+                reference.val ((terminalWidth:ℝ)*μ) 0 start:=initialProof.2.1.1
+            have capStart:start.amplitude≤finiteExitCap atlas chosen caps room roomPos 0:=by
+              rw [finiteExitCap_congr_at atlas chosen caps originalCaps room roomPos 0 reached.2.1]
+              exact initialProof.2.1.2.2.2.1
+            have rawStart:start.amplitude≤installedQuarticAmplitude atlas chosen originalCaps room roomPos:=le_rfl
+            have lowStart:‖start.low atlas centers terminalWidth‖≤room:=initialProof.2.2.2.2.le
+            let atBirth:=fun phase wave=>atState 0 start standardStart rawStart capStart lowStart phase wave
+            (caps, atState, PLift.up (And.intro small (And.intro reached admitted)),start,atBirth)
+          let asEmbedded := fun (hdist :
+              letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+              dist=(fun x y:M=>(riemannianEDist IM x y).toReal)) =>
+            OriginalInstalledHeight.measured_embedded_start correction installedHeight hdist
           (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
-            atCenters, reference, PLift.up (And.intro μpos (And.intro μunit (And.intro terminalRun baseline.1))))
+            atCenters, reference, asEmbedded, PLift.up (And.intro μpos (And.intro μunit (And.intro terminalRun baseline.1))))
         (held, τ, t, A, fee, atScale, PLift.up installed)
       (h₀, atGraph, PLift.up (And.intro paidToTape launched))
     let ticket:=(bought.choose, q₁.choose, q₂.choose, q₃.choose, q₄.choose, q₅.choose, q₆.choose,
