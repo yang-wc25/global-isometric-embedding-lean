@@ -28360,7 +28360,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         ‖p.low atlas centers terminalWidth‖≤guard →
         PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard r
           (max (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r)) (observer r+514)) p)
-    (Λobs entryObs maxμObs:ℝ) (entryBeforeObserve : entry₀≤entryObs) (μCapObs : αt≤maxμObs)
+    (Λobs entryObs maxμObs:ℝ) (entryBeforeObserve : installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entryObs) (μCapObs : αt≤maxμObs)
     (observeBand:rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
       (blocks.block 0).grade (observer 0) L α₀ bill guard 1 (tol+quote.Kfast)
       (tol+quote.Kfast) quote.K r quote.η (1+flight 0) Λobs entryObs H maxμObs)
@@ -28493,7 +28493,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         (by have h := le_max_right
                 (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
                 (observer 0+514); omega)
-        ((h₀.trans entryPaid).trans entryBeforeObserve) μCapObs observeBand observeCurvature
+        (h₀.trans entryBeforeObserve) μCapObs observeBand observeCurvature
   · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
     have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
       (starts i (centers i)) small state guard standard source highSource (ordinary.prices stage).2.1 below
@@ -29265,7 +29265,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
         (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (analytic:=requestCaps) (guard:=guard) (hg:=gpos) paidGrade (fun r=>observer r+514) L α₀)
-    (Λobs entryObs maxμObs:ℝ) (entryBeforeObserve : entry₀≤entryObs)
+    (Λobs entryObs maxμObs:ℝ) (entryBeforeObserve : installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entryObs)
     (μCapObs : A*totalRatio τ schedule≤maxμObs)
     (observeBand:rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
       (blocks.block 0).grade (observer 0) L α₀ bill guard 1 (tol+quote.Kfast)
@@ -29743,7 +29743,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
       (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol)
     (cap₂:ℝ) (guarded:guard≤cap₂) (early:OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂)
     (observerPositive : ∀r,1≤observer r)
-    (Λobs entryObs maxμObs : ℝ) (entryBeforeObserve : entry₀≤entryObs)
+    (Λobs entryObs maxμObs : ℝ) (entryBeforeObserve : installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entryObs)
     (μCapObs : A*totalRatio τ schedule≤maxμObs)
     (observeBand:rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
       (blocks.block 0).grade (observer 0) L α₀ bill guard 1 (tol+quote.Kfast)
