@@ -50,8 +50,10 @@ theorem native_paid_jet_cell_bounds
     nlinarith only [mulEq,hePos.le,hz.le,mul_le_mul_of_nonneg_left errSum hK]
   have both := err.trans_le small
   rw [Prod.dist_eq] at both
-  exact ⟨by simpa only [dist_eq_norm] using (le_max_left _ _).trans_lt both,
-    by simpa only [dist_eq_norm] using ((le_max_right _ _).trans_lt both).trans_le (min_le_left ρ δ)⟩
+  constructor
+  · exact lt_of_eq_of_lt (dist_eq_norm (Test y) C).symm ((le_max_left _ _).trans_lt both)
+  · exact lt_of_eq_of_lt (dist_eq_norm (fderiv ℝ Test y) jet).symm
+      (((le_max_right _ _).trans_lt both).trans_le (min_le_left ρ δ))
 
 #print axioms native_paid_jet_cell_bounds
 
@@ -130,38 +132,44 @@ private theorem compact_set_of_same_points {T : Type*} [TopologicalSpace T] {s t
     (hs : IsCompact s) (same : ∀ x,x∈s ↔ x∈t) : IsCompact t :=
   (Set.ext same : s=t) ▸ hs
 
-/-- Keep the two closed perturbation balls separate. Translation is
-continuous only on the compact base and no extension of either center
-off the base is needed. -/
+private theorem operator_ball_compact {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] (r : ℝ) :
+    IsCompact {u : V →L[ℝ] F | ‖u‖≤r} := by
+  refine compact_set_of_same_points (isCompact_closedBall (0 : V →L[ℝ] F) r) ?_
+  intro u
+  exact Metric.mem_closedBall.trans (by rw [dist_zero_right]; rfl)
+
+/-- Translation only needs the additive topology of the two operator
+spaces. Neither center needs a continuous extension off the base. -/
 private theorem compact_paired_tube {T A B : Type*} [TopologicalSpace T]
-    [NormedAddCommGroup A] [ProperSpace A] [NormedAddCommGroup B] [ProperSpace B]
+    [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
+    [AddCommGroup B] [TopologicalSpace B] [IsTopologicalAddGroup B]
     {H : Set T} (hH : IsCompact H) {f : T → A} {j : T → B}
-    (hf : ContinuousOn f H) (hj : ContinuousOn j H) (r : ℝ) :
-    IsCompact {p : T × (A × B) | p.1∈H ∧ ‖p.2.1-f p.1‖≤r ∧ ‖p.2.2-j p.1‖≤r} := by
-  let d := Metric.closedBall (0:A) r ×ˢ Metric.closedBall (0:B) r
+    (hf : ContinuousOn f H) (hj : ContinuousOn j H)
+    {U : Set A} {V : Set B} (hU : IsCompact U) (hV : IsCompact V) :
+    IsCompact {p : T × (A × B) | p.1∈H ∧ p.2.1-f p.1∈U ∧ p.2.2-j p.1∈V} := by
   let update := fun p : T × (A × B) => (p.1,(p.2.1+f p.1,p.2.2+j p.1))
-  have into : MapsTo Prod.fst (H ×ˢ d) H := fun _ h => h.1
-  have reg : ContinuousOn update (H ×ˢ d) :=
+  have into : MapsTo Prod.fst (H ×ˢ (U ×ˢ V)) H := fun _ h => h.1
+  have reg : ContinuousOn update (H ×ˢ (U ×ˢ V)) :=
     continuous_fst.continuousOn.prodMk
       (((continuous_fst.comp continuous_snd).continuousOn.add
         (hf.comp continuous_fst.continuousOn into)).prodMk
        ((continuous_snd.comp continuous_snd).continuousOn.add
         (hj.comp continuous_fst.continuousOn into)))
-  have hd : IsCompact d := (isCompact_closedBall _ _).prod (isCompact_closedBall _ _)
-  refine compact_set_of_same_points ((hH.prod hd).image_of_continuousOn reg) ?_
+  refine compact_set_of_same_points ((hH.prod (hU.prod hV)).image_of_continuousOn reg) ?_
   intro p
   constructor
   · rintro ⟨q,hq,rfl⟩
     refine ⟨hq.1,?_,?_⟩
-    · change ‖q.2.1+f q.1-f q.1‖≤r
-      simpa only [add_sub_cancel_right,Metric.mem_closedBall,dist_zero_right] using hq.2.1
-    · change ‖q.2.2+j q.1-j q.1‖≤r
-      simpa only [add_sub_cancel_right,Metric.mem_closedBall,dist_zero_right] using hq.2.2
+    · change q.2.1+f q.1-f q.1∈U
+      rw [add_sub_cancel_right]
+      exact hq.2.1
+    · change q.2.2+j q.1-j q.1∈V
+      rw [add_sub_cancel_right]
+      exact hq.2.2
   · rintro ⟨hp,hf',hj'⟩
-    refine ⟨(p.1,(p.2.1-f p.1,p.2.2-j p.1)),⟨hp,?_,?_⟩,?_⟩
-    · exact Metric.mem_closedBall.mpr (by rw [dist_zero_right]; exact hf')
-    · exact Metric.mem_closedBall.mpr (by rw [dist_zero_right]; exact hj')
-    · simp only [update,sub_add_cancel,Prod.mk.eta]
+    exact ⟨(p.1,(p.2.1-f p.1,p.2.2-j p.1)),⟨hp,hf',hj'⟩,
+      by simp only [update,sub_add_cancel,Prod.mk.eta]⟩
 
 /-- The unit condition refers to the original energy and the kernel
 condition is imposed on the perturbed row itself. -/
@@ -192,8 +200,11 @@ theorem native_early_perturbed_unit_graph
     intro z hz
     obtain ⟨hk,_⟩ := hz
     exact hk
-  have tube := compact_paired_tube ch (hc.comp continuous_fst.continuousOn into)
-    (hd.comp continuous_fst.continuousOn into) r
+  have tube := compact_paired_tube (T:=X×S) (A:=S→L[ℝ]N) (B:=V→L[ℝ]S→L[ℝ]N)
+    (f:=fun z => C z.1) (j:=fun z => D₁ z.1) ch (hc.comp continuous_fst.continuousOn into)
+    (hd.comp continuous_fst.continuousOn into)
+    (operator_ball_compact (V:=S) (F:=N) r)
+    (operator_ball_compact (V:=V) (F:=S→L[ℝ]N) r)
   let eval := fun p : (X×S)×((S→L[ℝ]N)×(V→L[ℝ]S→L[ℝ]N)) => p.2.1 p.1.2
   have reg : Continuous eval :=
     (continuous_fst.comp continuous_snd).clm_apply (continuous_snd.comp continuous_fst)
