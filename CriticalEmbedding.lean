@@ -6080,6 +6080,67 @@ theorem ReachedGaussianPartition.far_charged_material_return_zero
 
 #print axioms ReachedGaussianPartition.far_charged_material_return_zero
 
+
+/-- The same native startup column pays the old first-visit comparison.
+Only its actual paid profile is used: the positive remainder visits are
+not charged against this first-position bill. -/
+theorem native_material_plain_startup_gain {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (angle:par.η<blockExponent stage/400000)
+    {ℓ:ℕ} (solution:Fin (ℓ+1)→ℝ) (initial:ℝ)
+    (s0:0≤solution 0) (i0:0≤initial) :
+    ∃ enter:OffsetPos,∀ h:ℝ,0<h→h≤(enter:ℝ)→
+    ∀ d:OffsetPos,(d:ℝ)≤Real.sqrt (h^blockExponent stage)→
+    let b:=registeredPrimaryWidth d
+    let bill:=solution 0*h^(-par.η)*((b:ℝ)^3*initial)
+    (b:ℝ)*bill≤(b:ℝ)^3*h^(blockExponent stage/1024) := by
+  let E:=blockExponent stage
+  let slack:=E/2-par.η-E/1024
+  have ep:0<E:=blockExponent_pos stage
+  have ss:0<slack:=by dsimp only [slack]; linarith only [ep,angle]
+  let K:=max 1 (2*solution 0*initial)
+  have kk:0<K:=zero_lt_one.trans_le (le_max_left _ _)
+  let enter:OffsetPos:=⟨(K⁻¹)^slack⁻¹,Real.rpow_pos_of_pos (inv_pos.mpr kk) _⟩
+  refine ⟨enter,?_⟩
+  intro h hp small d width b bill
+  have entry : (enter:ℝ)^slack=K⁻¹ := by
+    change ((K⁻¹)^slack⁻¹)^slack=K⁻¹
+    rw [←Real.rpow_mul (inv_nonneg.mpr kk.le),inv_mul_cancel₀ ss.ne',Real.rpow_one]
+  have paid : (2*solution 0*initial)*h^slack≤1 := by
+    calc
+      _ ≤ K*h^slack := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)
+      _ ≤ K*(enter:ℝ)^slack :=
+        mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hp.le small ss.le) kk.le
+      _ = 1 := by rw [entry,mul_inv_cancel₀ kk.ne']
+  have sqrtE : Real.sqrt (h^E)=h^(E/2) := by
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1
+    ring
+  have b2: (b:ℝ)≤2*(d:ℝ) := by
+    change (registeredPrimaryWidth d:ℝ)≤2*(d:ℝ)
+    nlinarith only [registeredPrimaryWidth_sq d,d.property,sq_nonneg (d:ℝ)]
+  have size: (b:ℝ)≤2*h^(E/2) :=
+    b2.trans (mul_le_mul_of_nonneg_left (width.trans_eq sqrtE) (by norm_num))
+  have exponent : h^(E/2)*h^(-par.η)=h^slack*h^(E/1024) := by
+    rw [←Real.rpow_add hp,←Real.rpow_add hp]
+    congr 1
+    dsimp only [slack]
+    ring
+  have charge : (b:ℝ)*(solution 0*h^(-par.η)*initial)≤h^(E/1024) := by
+    calc
+      _ ≤ (2*h^(E/2))*(solution 0*h^(-par.η)*initial) :=
+        mul_le_mul_of_nonneg_right size (by positivity)
+      _ = ((2*solution 0*initial)*h^slack)*h^(E/1024) := by
+        calc
+          _ = (2*solution 0*initial)*(h^(E/2)*h^(-par.η)) := by ring
+          _ = _ := by rw [exponent]; ring
+      _ ≤ _ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) paid
+  dsimp only [bill]
+  calc
+    _ = (b:ℝ)^3*((b:ℝ)*(solution 0*h^(-par.η)*initial)) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left charge (by positivity)
+
+#print axioms native_material_plain_startup_gain
+
 end PaidWideOrdinaryOffsets
 
 end SampledPureReturn
@@ -7043,6 +7104,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
     ∃ (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)),
     ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+      (angle:par.η<blockExponent stage/400000)
       (ℓ J : ℕ) (grade : ℕ→ℕ) (need pTail : ℕ)
       (hiOrder:∀ p,J+1≤grade p) (velOrder:J+2≤need+2)
       (hgrades : ∀ p≤ℓ+1, grade p≤need)
@@ -7136,6 +7198,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
             (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (weighted p.val)) ∧
         (∀ p<ℓ,∀ x∈tsupport (weighted p),weighted (p+1) x=1) ∧
         (b:ℝ)≤(u:ℝ) ∧ (b:ℝ)≤1 ∧
+        (b:ℝ)*(solution 0*h^(-par.η)*((b:ℝ)^3*initial))≤(b:ℝ)^3*h^(blockExponent stage/1024) ∧
         (∀ p,tsupport (χ p)⊆Metric.closedBall c (u:ℝ)) ∧
         (∀ (p : Fin (ℓ+1)) y (q : K),
           src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
@@ -7192,10 +7255,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   refine ⟨inverse,action,?_⟩
-  intro stage par ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap
+  intro stage par angle ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap
     imm g0 r0 v0 ν0 mk0 ls0
-  obtain ⟨initial,fee,solution,enter,init,paid,use⟩ :=
+  obtain ⟨initial,fee,solution,enterProfile,init,paid,use⟩ :=
     buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap imm g0 r0 v0 ν0 mk0 ls0
+  obtain ⟨enterStart,startPay⟩ := native_material_plain_startup_gain par angle solution initial (paid 0).1 init
+  let enter : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) enterStart,lt_min enterProfile.property enterStart.property⟩
   refine ⟨initial,fee,solution,enter,init,paid,?_⟩
   intro site owner R partition trace h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
     step order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
@@ -7204,9 +7269,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
     packets halo haloNN safe std gauss band i slot l
   obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,χwide,readback,evolves,sourceFee,profiles⟩ :=
-    use site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
+    use site owner R partition h1 (he.trans (min_le_left _ _)) σpos σunit d u uUnit clock width roomWidth bumps siteSmall
       i order (step band) slot atoms l (std i) hc6 testPaid lossPaid right freq (gauss i) tape ampCost F₀ E₀ geo
-  refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,χwide,readback,evolves,sourceFee,profiles,?_⟩
+  have startPrice := startPay h site.positive (he.trans (min_le_right _ _)) d clock
+  refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,sourceFee,profiles,?_⟩
   have inRoom : c∈(R i.val).active :=
     ((partition.buffer i.val).2
       ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
