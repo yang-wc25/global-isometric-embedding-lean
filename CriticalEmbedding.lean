@@ -6922,6 +6922,145 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes
 
+
+/-- Close the measured profile recurrence at each occupied address of the
+actual joint positive draw. The inverse bound is prepaid on the original
+tight radial aperture; the selected tape is produced, not postulated. -/
+theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape [DecidableEq L]
+    (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee:ℝ}
+    (enterA:δ₁≤aperture) (sectionNN:0≤sectionFee)
+    (sectionPay:(cbk.halfRadius rp).RadialSectionPrice aperture sectionFee)
+    (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
+    (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
+    ∃ (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)),
+    ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+      (ℓ : ℕ) (grade : ℕ→ℕ) (need pTail : ℕ)
+      (hgrades : ∀ p≤ℓ+1, grade p≤need)
+      (ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p)
+      (moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β)
+      (cG G₀ R₀ R_B V ν marks lossCap : ℝ)
+      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (mk0:0≤marks) (ls0:0≤lossCap),
+    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
+      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧
+      ∀ {site:MixedPhysicalSite Key L n M} (owner:M→L)
+        (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+          ((r/2)*site.amplitude^par.β) x)
+        (partition:ReachedGaussianPartition R)
+        (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R x) true true)
+        (h1 : site.amplitude≤1) (henter : site.amplitude≤(enter:ℝ))
+        (σpos : 0<site.σ) (σunit : site.σ≤1)
+        (d u : {v:ℝ // 0<v}) (uUnit : (u:ℝ)≤1)
+        (clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage))
+        (width : (u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+        (roomWidth:∀ x:M,(R x).radius=32*(u:ℝ))
+        (bumps:partition.PhysicalBumps R u) (siteSmall:(site.scale:ℝ)≤1)
+        (step:Fin 2→{v:ℝ // 0<v}) (order degree slots:ℕ)
+      (arity:∀ i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
+      (packets:∀ t:Fin 2,∀ v:Σi:↥partition.labels,partition.chargedGridIndex R i (step t),
+        RadialFixedMomentPacket (arity v.1) degree slots) (halo:ℝ),0≤halo →
+      let Node:=Σt:Fin 2,Σi:↥partition.labels,partition.chargedGridIndex R i (step t)×Fin slots
+      let centers:=fun a:Node↦physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+      let owns:=fun a:Node↦owner a.2.1.val
+      let zone:=chargedVisibleClusterZone site.chart owns centers (fun a↦(R a.2.1.val).packet.window) halo
+      let ratio:=fun a:Node↦(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (centers a) ∘
+        (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+          (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+      let draw:=fun a:Node↦(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+      (∀ a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η)) →
+      (∀ i:↥partition.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) →
+      (∀ i:↥partition.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap) →
+      ∀ (band:Fin 2) (i:↥partition.labels) (slot:Fin (Fintype.card (partition.chargedGridIndex R i (step band)))) (l:Fin slots),
+      let P := (R i.val).packet
+      let N := (R i.val).normal
+      let yc := (R i.val).center
+      let key := (Fintype.equivFin (partition.chargedGridIndex R i (step band))).symm slot
+      let j := key.1
+      let c := physicalLatticeSite (step band:ℝ) key.2.val
+      let atoms:=partition.radialSiteMomentAtoms R order i (arity i) (shape i) (packets band ⟨i,key⟩)
+      let t := P.key j (atoms.point l)
+      let α := materialChartPart (site.chart (owner i.val)) (partition.amplitude R i)
+      let hc : c∈P.window := (R i.val).subset ((partition.buffer i.val).2
+        ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
+      let field := P.original j
+      let pt := (c,field.offset c+P.samplingRadius • t.val)
+      let ξ := field.frequency pt
+      let h := site.amplitude
+      let ε := h^par.η
+      let b := registeredPrimaryWidth d
+      let O := Metric.ball yc (8*(u:ℝ))
+      let χ := historyFineMask ℓ c d (h^par.β)
+      let weighted := firstMaterialHistoryMask α χ
+      let H₀ := field.angular.hessian pt
+      let Q := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+      let chirp := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+      let K := (N.row c).ker
+      let physics := field.angular.physical pt (field.inside c hc t)
+      let tests := fun r:Fin 2 ↦ (⟨field.angular.left pt r,(physics.2.1 r).1⟩ : K)
+      let pair := nativePhysicalPair N.stress (N.metric c) P.basis (N.row c) (fderiv ℝ N.row c)
+        ξ (field.angular.right pt) (field.angular.left pt)
+      let U := sqrtWeightedColumns (phaseImaginaryWeight H₀) pair.1
+      let loss := (1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
+        (1+(2*(|spectralMinus (gramCross U) (gramDet U)|*ε))⁻¹)
+      c∈Metric.closedBall yc (6*(u:ℝ)) →
+      (∀ r,‖tests r‖≤marks) → loss≤lossCap*(1+ε⁻¹) →
+      ‖field.angular.right pt‖≤V → ‖ξ‖≤ν →
+      materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1) →
+      ∀ (F₀ E₀ : ℝ),
+      PhysicalSourceRowGeometry j₀ site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
+        N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E qFrame))
+        O (Metric.closedBall c (u:ℝ)) u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+      ∃ (src : Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ))
+        (A B : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
+        src 0=0 ∧ B 0=0 ∧
+        (∀ y, A 0 y=registeredPrimaryScale b *
+          (physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))) ∧
+        (∀ p:Fin (ℓ+1),
+          tsupport (src p.succ : X→K→L[ℝ]ℂ) ⊆
+            (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (weighted p.val)) ∧
+        (∀ p<ℓ,∀ x∈tsupport (weighted p),weighted (p+1) x=1) ∧
+        (∀ (p : Fin (ℓ+1)) y (q : K),
+          src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
+            (A p.val) (B p.val) (a p.val) (z p.val) (weighted p.val)) ∧
+        (∀ (p : Fin (ℓ+1)) y (q : K),
+          let x := c+(b:ℝ) • y
+          let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+          let phase := materialIntegerPhase (Finsupp.single () (2:ℤ))
+            (fun _ : Unit ↦ fun v ↦ ξ (v-c)) (fun _ : Unit ↦ (b:ℝ)^2)
+          let columns := ordinaryReturnCovectors c b (field.angular.right pt) phase
+            (A p.val) (B p.val) (a p.val) (z p.val)
+          let G := site.reference∘((site.chart (owner i.val)).symm:X→M)
+          (homogeneousStress N.stress G (fun v ↦ weighted p.val v • (columns v).1) x κ : ℂ)+
+            Complex.I*(homogeneousStress N.stress G (fun v ↦ weighted p.val v • (columns v).2) x κ : ℂ) =
+              phase x*((weighted p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
+        let vals := registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
+        (∀ i : Fin (ℓ+2),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val) →
+          SchwartzMap.seminorm ℝ k l (src i)≤(b:ℝ)^3*vals i.val) ∧
+        ∀ p:Fin (ℓ+1),∀ j≤grade p.val,
+          RegisteredProfileCosts (grade p.val) j (A p.val) (B p.val) (a p.val) (z p.val)
+            (solution p*h^(-par.η)*((b:ℝ)^3*vals p.val)) := by
+  obtain ⟨inverse,cost,nn,tapes⟩ :=
+    bank.prepaid_charged_node_kernel_tapes rp floor cap lower upper
+  obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
+    (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
+  refine ⟨inverse,action,?_⟩
+  intro stage par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap
+    imm g0 r0 v0 ν0 mk0 ls0
+  obtain ⟨initial,fee,solution,enter,init,paid,use⟩ :=
+    buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap imm g0 r0 v0 ν0 mk0 ls0
+  refine ⟨initial,fee,solution,enter,init,paid,?_⟩
+  intro site owner R partition trace h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
+    step order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
+    band i slot l P N yc key j c atoms t α hc field pt ξ h ε b O χ weighted H₀ Q chirp K physics tests pair U loss
+    hc6 testPaid lossPaid right freq ampCost F₀ E₀ geo
+  have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
+    packets halo haloNN safe std gauss band i slot l
+  exact use site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
+    i order (step band) slot atoms l (std i) hc6 testPaid lossPaid right freq (gauss i) tape ampCost F₀ E₀ geo
+
+#print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
