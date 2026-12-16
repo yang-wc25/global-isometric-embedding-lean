@@ -9437,6 +9437,89 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_spatial_refinement_depth
   intro h hp small x band d w
   exact (bought h hp small x band).1
 
+/-- Choose both spatial orders on the original amplitude budget. The
+Taylor term uses the actual wide room over the original h; the frozen
+grid uses the original step ratio. The angular cubature degree is not
+changed by this purchase. -/
+theorem native_refinement_spatial_history_entry {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (N:ℕ) :
+    let maxScale:ℝ:=1+2*par.β/blockExponent stage
+    let target:ℝ:=maxScale*(9/8+(N:ℝ)*(blockExponent stage/2+par.β))
+    ∃ p gridOrder:ℕ,
+      ∀ materialPrice latticePrice:Fin (levels+1)→ℝ,
+        (∀ i,0≤materialPrice i) → (∀ i,0≤latticePrice i) → ∀ fee>0,
+      ∃ enter:{x:ℝ//0<x}, (enter:ℝ)≤1 ∧
+        ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin(levels+1),
+        let s:=CriticalEmbedding.Feedback.localPower par levels i.val
+        let P:=nativeRefinementParameters par s (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+        let t:=h^s
+        let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+        let w:=(33:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128
+        let step:=d*h^par.β
+        materialPrice i*(d/w)^(p+1)+latticePrice i*(step/d)^gridOrder≤
+          fee*t^(9/8+(N:ℝ)*(blockExponent stage/2+P.β)) := by
+  intro maxScale target
+  let gain:=blockExponent stage/640
+  have gp:0<gain:=div_pos (blockExponent_pos _) (by norm_num)
+  obtain ⟨p,qp⟩:=exists_nat_gt (target/gain)
+  obtain ⟨gridOrder,qg⟩:=exists_nat_gt (target/par.β)
+  have pgap:target<gain*((p+1:ℕ):ℝ) := calc
+    _<(p:ℝ)*gain := (div_lt_iff₀ gp).mp qp
+    _≤_ := by push_cast; nlinarith only [gp]
+  have ggap:target<par.β*(gridOrder:ℝ) :=
+    ((div_lt_iff₀ par.beta_pos).mp qg).trans_eq (mul_comm _ _)
+  refine ⟨p,gridOrder,?_⟩
+  intro materialPrice latticePrice mp lp fee fp
+  let C:=∑i,materialPrice i
+  let G:=∑i,latticePrice i
+  have cN:0≤C:=Finset.sum_nonneg fun i _=>mp i
+  have gN:0≤G:=Finset.sum_nonneg fun i _=>lp i
+  obtain ⟨c,cOne,materialGate⟩ := native_charged_power_price (C*(128/33:ℝ)^(p+1))
+    (gain*((p+1:ℕ):ℝ)) target (fee/2) (by positivity) pgap (half_pos fp)
+  obtain ⟨g,gOne,gridGate⟩ := native_charged_power_price G (par.β*(gridOrder:ℝ)) target (fee/2)
+    gN ggap (half_pos fp)
+  let enter:{x:ℝ//0<x}:=⟨min (c:ℝ) g,lt_min c.property g.property⟩
+  refine ⟨enter,(min_le_left _ _).trans cOne,?_⟩
+  intro h hp allowed i s P t d w step
+  have hc:h≤(c:ℝ):=allowed.trans (min_le_left _ _)
+  have hg:h≤(g:ℝ):=allowed.trans (min_le_right _ _)
+  have small:h≤1:=hc.trans cOne
+  obtain ⟨tp,_,dp,dc,top,βeq,_,_,_,_,mesh,_⟩:=native_refinement_band_geometry par levelsPos h hp small i
+  have wn:0<w := by dsimp only [w]; positivity
+  have coarse:Real.sqrt (h^blockExponent stage)/w=(128/33:ℝ)*h^gain:=by
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    dsimp only [w,gain]
+    rw [show blockExponent stage*(1/2:ℝ)=
+      (blockExponent stage/2-blockExponent stage/640)+(blockExponent stage/640) by ring,Real.rpow_add hp]
+    field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
+  have ratio:d/w≤(128/33:ℝ)*h^gain:=
+    (div_le_div_of_nonneg_right dc wn.le).trans_eq coarse
+  have matN : materialPrice i≤C := Finset.single_le_sum (fun a _=>mp a) (Finset.mem_univ i)
+  have meshN : latticePrice i≤G := Finset.single_le_sum (fun a _=>lp a) (Finset.mem_univ i)
+  have spendMat : materialPrice i*(d/w)^(p+1)≤(fee/2)*h^target := by
+    have price := mul_le_mul matN (pow_le_pow_left₀ (div_nonneg dp.le wn.le) ratio _) (by positivity) cN
+    refine price.trans ?_
+    rw [mul_pow,←Real.rpow_mul_natCast hp.le,←mul_assoc]
+    exact materialGate h hp hc
+  have spendGrid : latticePrice i*(step/d)^gridOrder≤(fee/2)*h^target := by
+    rw [show step/d=h^par.β from mesh.trans βeq,←Real.rpow_mul_natCast hp.le]
+    exact (mul_le_mul_of_nonneg_right meshN (Real.rpow_nonneg hp.le _)).trans (gridGate h hp hg)
+  have sp:0<s:=zero_lt_one.trans_le (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+  have betaBound:P.β≤par.β := div_le_self par.beta_pos.le (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+  have a:0≤(9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+P.β) :=
+    add_nonneg (by norm_num) (mul_nonneg (Nat.cast_nonneg _)
+      (add_nonneg (div_nonneg (blockExponent_pos stage).le (by norm_num)) P.beta_pos.le))
+  have b:0≤maxScale:=sp.le.trans top
+  have final : h^target≤t^(9/8+(N:ℝ)*(blockExponent stage/2+P.β)) := by
+    change h^target≤(h^s)^(9/8+(N:ℝ)*(blockExponent stage/2+P.β))
+    rw [←Real.rpow_mul hp.le]
+    exact Real.rpow_le_rpow_of_exponent_ge hp small (mul_le_mul top
+      (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_left betaBound _) (Nat.cast_nonneg _)) _) a b)
+  calc
+    _≤(fee/2)*h^target+(fee/2)*h^target := add_le_add spendMat spendGrid
+    _=fee*h^target := by ring
+    _≤_ := mul_le_mul_of_nonneg_left final fp.le
+
 /-- For the same physical slot, spend just the purchased extra amplitude
 power; the actual order and the original derivative remain unchanged. -/
 private theorem native_charged_component_to_spatial_width
