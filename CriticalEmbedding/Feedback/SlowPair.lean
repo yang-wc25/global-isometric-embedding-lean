@@ -52,6 +52,20 @@ theorem increase (paid : SlowPair J d c ξ O F H K) (le : K ≤ E₀) :
   have cap := mul_le_mul_of_nonneg_left le (sq_nonneg (d:ℝ))
   exact ⟨A,B,ForcingJet.increase ca cap,ForcingJet.increase cb cap,eq⟩
 
+/-- Read fewer derivatives of the two already paid slow profiles.
+Their carrier, width, coefficient functions and original charge stay fixed. -/
+theorem lower_order (paid : SlowPair J d c ξ O F H K) {N : ℕ} (le : N ≤ J) :
+    SlowPair N d c ξ O F H K := by
+  rcases paid with ⟨A,B,ca,cb,eq⟩
+  have fixed : max 1 ((d:ℝ)/(d:ℝ))=1 :=
+    max_eq_left ((div_le_one d.property).mpr le_rfl)
+  have lo : N+1 ≤ J+1 := Nat.succ_le_succ le
+  refine ⟨A,B,?_,?_,eq⟩
+  · simpa only [fixed,one_pow,one_mul] using
+      (ca.change_width (v:=d) lo (Subset.rfl : O⊆O) (Subset.rfl : O⊆O))
+  · simpa only [fixed,one_pow,one_mul] using
+      (cb.change_width (v:=d) lo (Subset.rfl : O⊆O) (Subset.rfl : O⊆O))
+
 theorem absent (nn : 0 ≤ K) : SlowPair J d c ξ O 0 0 K := by
   have cost : ‖(0:Y)‖ ≤ (d:ℝ)^2*K := by rw [norm_zero]; positivity
   have z : ForcingJet (J+1) d O O (0 : X → Y) ((d:ℝ)^2*K) :=
