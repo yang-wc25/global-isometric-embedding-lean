@@ -9393,6 +9393,114 @@ def chargedReturnedPrimary {I:Type*} [Fintype I]
       fun a↦(W (idx a)).realSmooth (slot (idx a)),
       fun a↦(W (idx a)).wavelength (slot (idx a))⟩,sampledPrimaryLabel⟩
 
+/-- Telescope the exact native signed evolution on the actual placed
+fields and original center kernel. The live test is read through the same
+near-identity projection; its jet and its range condition are retained
+together for the subsequent local slot price. -/
+theorem charged_retuned_full_signed_from_evolution
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {Idx:Type*} [Fintype Idx] (site:MixedPhysicalSite Key Idx n M) (owner:Idx)
+    {rank ℓ:ℕ} (N:NormalMeanChart S rank site.reference (site.chart owner) site.σ)
+    (met:S≃L[ℝ]StrongDual ℝ S) (positive:∀t:S,t≠0→0<met t t)
+    (fixed:∀x:X,N.metric x=met)
+    (c:X) (center:c∈N.domain) (b u:{r:ℝ // 0<r}) (fit:(b:ℝ)≤u)
+    (O:Set X) (op:IsOpen O) (live:O⊆N.domain) (inside:Metric.closedBall c (u:ℝ)⊆O)
+    (m J:ℕ) (order:m≤J) (freq:StrongDual ℝ X)
+    (χ:ℕ→X→ℝ) (columns:ℕ→X→(StrongDual ℝ X)×(StrongDual ℝ X))
+    (F D:ℕ→M→Y) :
+    let e:=site.chart owner
+    let G:=site.reference∘((e.symm:X→M))
+    let ident:=fun _ : X↦ContinuousLinearMap.id ℝ (E rank)
+    let K:=(N.row c).ker
+    let carrier:=doubleVisitPhase b c freq
+    let Π:=fun x↦metricKernelProjection (N.metric x) (N.row x)
+    let V:=Metric.ball c (u:ℝ)
+    let lift:=fun y↦(nativeProjectionIntertwiner (Π c) (Π y)).inverse.comp (Π y)
+    ∀ (src:Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ)),src 0=0 →
+    (∀p:Fin (ℓ+1),tsupport (src p.succ:X→K→L[ℝ]ℂ)⊆
+      (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (χ p.val)) →
+    (∀p<ℓ,∀x∈tsupport (χ p),χ (p+1) x=1) →
+    ContDiffOn ℝ ∞ G O →
+    (∀p:Fin (ℓ+1),RegisteredSlotRepresentatives N.stress (N.metric c)
+      site.σ G N.frame ident e O (χ p.val) (columns p.val) carrier 0 0 (F p.val) (D p.val)) →
+    (∀ (p:Fin (ℓ+1)) y (q:K), let x:=c+(b:ℝ) • y
+      let κ:=Π x q.val
+      (homogeneousStress N.stress G (fun v↦χ p.val v • (columns p.val v).1) x κ:ℂ)+
+        Complex.I*(homogeneousStress N.stress G (fun v↦χ p.val v • (columns p.val v).2) x κ:ℂ) =
+      carrier x*((χ p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) →
+    ∀ projectFee derFee testFee:ℝ,
+    ForcingJet J u O (Metric.closedBall c (u:ℝ)) Π projectFee →
+    ForcingJet (J+1) u O (Metric.closedBall c (u:ℝ)) (fderiv ℝ Π) derFee →
+    ((2*projectFee+1)*derFee)*(u:ℝ)≤1/2 →
+    (∀P:X→S→L[ℝ]S,ForcingJet m u V V P projectFee →
+      (∀y∈V,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
+      ForcingJet m u V V (fun y↦(nativeProjectionIntertwiner (P c) (P y)).inverse.comp (P y)) testFee) →
+    ForcingJet m b V V lift testFee ∧
+    (∀y∈V,∀t:S,lift y t∈K) ∧
+    (∀ y∈V,∀v w:X,let t:=N.stress.symm (symmetricSquareProduct X v w)
+      ∃q:K,(q:S)=lift y t ∧
+        (∑p:Fin (ℓ+1),(quarticPacketComponent e v w
+          (linearStrain (I:=IM) site.σ site.reference (F p.val)) y:ℂ)+Complex.I*
+          (quarticPacketComponent e v w
+            (linearStrain (I:=IM) site.σ site.reference (D p.val)) y:ℂ))=
+        (-2:ℂ)*(carrier y*src (Fin.last (ℓ+1)) ((b:ℝ)⁻¹ • (y-c)) q)) := by
+  intro e G ident K carrier Π V lift src zero kept nested smooth placed evolves
+    projectFee derFee testFee projection derivative enter testBuy
+  let inner : V⊆O := Metric.ball_subset_closedBall.trans inside
+  have signs (y:X) (hy:y∈O) (v w:X) (q:K) :
+      let t:=N.stress.symm (symmetricSquareProduct X v w)
+      let read:=fun f:M→Y↦quarticPacketComponent e v w (linearStrain (I:=IM) site.σ site.reference f) y
+      Π y t=Π y q.val →
+      (∑p:Fin (ℓ+1),(read (F p.val):ℂ)+Complex.I*(read (D p.val):ℂ))=
+        (-2:ℂ)*(carrier y*src (Fin.last (ℓ+1)) ((b:ℝ)⁻¹ • (y-c)) q) := by
+    intro t read same
+    let y₀:=(b:ℝ)⁻¹ • (y-c)
+    have zoom : c+(b:ℝ) • y₀=y := by
+      dsimp only [y₀];rw [smul_smul,mul_inv_cancel₀ b.property.ne',one_smul];abel
+    have rowEq : physicalMaterialShapeRow N.stress site.σ G N.frame ident y=N.row y :=
+      (normalChart_physical_shape N y (live hy) (smooth.contDiffAt (op.mem_nhds hy))).symm
+    have metricEq : N.metric c=N.metric y := by rw [fixed c,fixed y]
+    have per (p:Fin(ℓ+1)) :
+        (read (F p.val):ℂ)+Complex.I*(read (D p.val):ℂ)=
+          (2:ℂ)*carrier y*((χ p.val y:ℂ)*src p.castSucc y₀ q-src p.succ y₀ q) := by
+      have law := (placed p).2 y hy v w
+      dsimp only at law
+      change metricKernelProjection (N.metric y) (N.row y) t=
+        metricKernelProjection (N.metric y) (N.row y) q.val at same
+      rw [rowEq,metricEq,same] at law
+      have step:=evolves p y₀ q
+      dsimp only at step
+      rw [zoom] at step
+      dsimp only [carrier,doubleVisitPhase] at law step ⊢
+      rw [law,step]
+      ring
+    have endTape:=native_material_cut_telescope ℓ χ c b src zero kept nested y₀ q
+    rw [zoom] at endTape
+    simp_rw [per]
+    rw [←Finset.mul_sum,endTape]
+    ring
+  have near := native_return_projection_window u c op inside Π projectFee derFee J projection derivative enter
+  have projectionSmall : ForcingJet m u V V Π projectFee := by
+    refine ⟨projection.smooth.mono inner,(projection.budget.1.mono inner).of_le (by exact_mod_cast order),
+      projection.budget.2.1,?_⟩
+    intro k hk y hy
+    exact projection.budget.2.2 k (hk.trans order) y (Metric.ball_subset_closedBall hy)
+  have liftPaid := testBuy Π projectionSmall (fun y hy↦near y (Metric.ball_subset_closedBall hy))
+  have paid : ForcingJet m b V V lift testFee := by
+    simpa only [max_eq_left ((div_le_one u.property).mpr fit),one_pow,one_mul] using
+      liftPaid.change_width (v:=b) (le_refl m) Subset.rfl Subset.rfl
+  have test (y:X) (hy:y∈V) (t:S) : lift y t∈K ∧ Π y (lift y t)=Π y t := by
+    have get := native_return_center_kernel_lift met positive (N.row c) (N.row y)
+      (N.onto c center) (N.onto y (live (inner hy)))
+    have bounded := get (by simpa only [Π,fixed] using near y (Metric.ball_subset_closedBall hy))
+    simpa only [Π,lift,ContinuousLinearMap.comp_apply,fixed,ContinuousLinearMap.mem_ker] using bounded.2.2 t
+  refine ⟨paid,fun y hy t↦(test y hy t).1,?_⟩
+  intro y hy v w t
+  exact ⟨⟨lift y t,(test y hy t).1⟩,rfl,signs y (inner hy) v w
+    ⟨lift y t,(test y hy t).1⟩ (test y hy t).2.symm⟩
+
+#print axioms charged_retuned_full_signed_from_evolution
+
 /-- Read the actual terminal signed tape and the actual sum of placed
 slow pairs on the same weighted node. This calculation is independent of
 the cardinality or endpoint of the clock list: only the genuine two
