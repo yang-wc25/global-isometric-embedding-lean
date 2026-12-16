@@ -10960,18 +10960,30 @@ theorem ReachedGaussianTarget.coefficient_unit_density (order j:ℕ) (C:ℝ) (i:
     (H₁.coefficient R E₀ order j C i a).density (θ,(d,z)) =
       H₁.densityRead R E₀ order j C i a z*(E₀.unitPacket R order i a).density (θ,(d,z)) := rfl
 
-def ReachedGaussianPartition.actualStrength (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
+def ReachedGaussianPartition.actualStrengthFrom (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (d:ℝ) (z:Model) : ℝ:=
-  ∑j:Fin(p+1),d^j.val*(E₀.sharedTargets R order C j.val).densityRead R E₀ order j.val C i a z
+  ∑j:Fin(p+1),d^j.val*(E₀.sharedTargetsFrom R first order C j.val).densityRead R E₀ order j.val C i a z
+
+theorem ReachedGaussianPartition.actualStrengthFrom_eq (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
+    (a:Fin (R i.val).packet.count) (d:ℝ) (z:(E₀.equation R i).domain) :
+    let G:=E₀.gaussian R order i
+    let stages:=E₀.sharedTargetsFrom R first order C
+    E₀.actualStrengthFrom R first order p C i a d z.val=∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀
+      j.val C i z (G.labels z a).1 (G.labels z a).2:=by
+  intro G stages
+  exact Finset.sum_congr rfl fun j _=>congrArg (d^j.val*·) (((stages j.val).densityRead_spec R E₀ order j.val C i a).2 z)
+
+def ReachedGaussianPartition.actualStrength (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
+    (a:Fin (R i.val).packet.count) (d:ℝ) (z:Model) : ℝ :=
+  E₀.actualStrengthFrom R (E₀.initialTarget R) order p C i a d z
 
 theorem ReachedGaussianPartition.actualStrength_eq (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (d:ℝ) (z:(E₀.equation R i).domain) :
     let G:=E₀.gaussian R order i
     let stages:=E₀.sharedTargets R order C
     E₀.actualStrength R order p C i a d z.val=∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀
-      j.val C i z (G.labels z a).1 (G.labels z a).2:=by
-  intro G stages
-  exact Finset.sum_congr rfl fun j _=>congrArg (d^j.val*·) (((stages j.val).densityRead_spec R E₀ order j.val C i a).2 z)
+      j.val C i z (G.labels z a).1 (G.labels z a).2:=
+  E₀.actualStrengthFrom_eq R (E₀.initialTarget R) order p C i a d z
 
 def ReachedGaussianPartition.positiveBandMean (order p:ℕ) (C:ℝ) {stage:ℕ} (P:PhysicalFeedbackParameters n stage)
     {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*P.β) (i:↥E₀.labels)
@@ -13734,6 +13746,98 @@ theorem physical_band_density_ratio {stage:ℕ} (P:PhysicalFeedbackParameters n 
 /-- Spend the original, fixed amplitude threshold on the solved
 positive grades. The zeroth density is read from the very same table
 and both band sums retain that same scalar, tuple and ground chart. -/
+theorem ReachedGaussianPartition.fixed_retuned_density_at_ratio (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C floor:ℝ)
+    (fp:0<floor) (v:{s:ℝ//0<s}) (h₀ gain:ℝ) (hp:0<h₀) (hg:0<gain)
+    (Iset:Set ℝ) (nonnegative:Iset⊆Ici 0) (ratioPaid:∀d∈Iset,d/(v:ℝ)≤h₀^gain)
+    (degree:Fin p→ℕ) (price:Fin p→ℝ) (tail:ℝ)
+    (enough:1+∑s:Fin p,|price s|≤tail) :
+    let G:=E₀.gaussian R order
+    let H:=E₀.sharedTargetsFrom R first order C
+    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
+    (∀i a (z:(E₀.equation R i).domain),floor≤(H 0).intensities R E₀ 0 C i z
+      ((G i).labels z a).1 ((G i).labels z a).2) →
+    (∀(s:Fin p)(i:↥E₀.labels) a,WeightedJetBound (degree s) v (O i)
+      (fun z=>(v:ℝ)^(s.val+1) • (H (s.val+1)).densityRead R E₀ order (s.val+1) C i a z) (price s)) →
+    h₀≤fixedSourceThreshold tail gain (min 1 (floor/2)) →
+    ∀d∈Iset,∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+      floor/2≤∑k:Fin (p+1),d^k.val*(H k.val).intensities R E₀ k.val C i z
+        ((G i).labels z a).1 ((G i).labels z a).2 := by
+  classical
+  intro G H O initial rows entry d hd i a z
+  have dNN : 0≤d := nonnegative hd
+  have tailOne:1≤tail:=(le_add_of_nonneg_right (Finset.sum_nonneg (fun s _=>abs_nonneg (price s)))).trans enough
+  have tnn:0≤tail:=zero_le_one.trans tailOne
+  have pre:=fixedSourceThreshold_spec tnn hg (lt_min one_pos (half_pos fp))
+  have cash:h₀^gain*tail≤min 1 (floor/2):=by
+    simpa only [one_mul,mul_one,pow_one] using pre.2.2 h₀ 1 hp entry one_pos le_rfl 1 le_rfl
+      tail tnn le_rfl
+  let ratio:=d/(v:ℝ)
+  have nonneg:0≤ratio:=div_nonneg dNN v.property.le
+  have cost:ratio*tail≤min 1 (floor/2):=by
+    exact (mul_le_mul_of_nonneg_right (ratioPaid d hd) tnn).trans cash
+  have one:ratio≤1:=(le_mul_of_one_le_right nonneg tailOne).trans (cost.trans (min_le_left _ _))
+  let q:=fun k:ℕ=>(H k).intensities R E₀ k C i z ((G i).labels z a).1 ((G i).labels z a).2
+  have bound (s:Fin p):|d^(s.val+1)*q (s.val+1)|≤ratio*|price s|:=by
+    have val:=((H (s.val+1)).densityRead_spec R E₀ order (s.val+1) C i a).2 z
+    have norm:(v:ℝ)^(s.val+1)*|q (s.val+1)|≤price s:=by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
+        abs_mul,abs_of_nonneg (pow_nonneg v.property.le _),val,q] using
+        (rows s i a).2 0 (Nat.zero_le _) z.val z.property
+    have pow:ratio^(s.val+1)≤ratio:=by
+      rw [pow_succ]
+      exact mul_le_of_le_one_left nonneg (pow_le_one₀ nonneg one)
+    calc
+      |d^(s.val+1)*q (s.val+1)|=ratio^(s.val+1)*((v:ℝ)^(s.val+1)*|q (s.val+1)|):=by
+        rw [abs_mul,abs_of_nonneg (pow_nonneg dNN _)]
+        dsimp only [ratio]
+        rw [div_pow]
+        field_simp [pow_ne_zero _ v.property.ne']
+      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _)) (by positivity) nonneg
+  have total:|∑s:Fin p,d^(s.val+1)*q (s.val+1)|≤floor/2:=by
+    rw [←Real.norm_eq_abs]
+    apply (norm_sum_le _ _).trans
+    calc
+      _≤∑s:Fin p,ratio*|price s|:=Finset.sum_le_sum (fun s _=>by simpa only [Real.norm_eq_abs] using bound s)
+      _=ratio*(∑s:Fin p,|price s|):=(Finset.mul_sum ..).symm
+      _≤ratio*tail:=mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans enough) nonneg
+      _≤floor/2:=cost.trans (min_le_right _ _)
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
+  change floor/2≤q 0+∑s:Fin p,d^(s.val+1)*q (s.val+1)
+  linarith only [(abs_le.mp total).1,show floor≤q 0 from initial i a z]
+
+
+/-- After the first band, a new source priced at the original spatial
+width still leaves one genuine factor h^β at the preselected fine band.
+Only the intensity changes; the original table and its columns are unchanged. -/
+theorem ReachedGaussianPartition.fixed_retuned_density_on_fine_band
+    (first : ReachedGaussianTarget R E₀) (order p stage:ℕ) (C floor:ℝ) (fp:0<floor)
+    (par:PhysicalFeedbackParameters n stage) (h:ℝ) (hp:0<h)
+    (v:{s:ℝ//0<s}) (oldWidth:(v:ℝ)=Real.sqrt (h^blockExponent stage))
+    (degree:Fin p→ℕ) (price:Fin p→ℝ) (tail:ℝ)
+    (enough:1+∑s:Fin p,|price s|≤tail) :
+    let G:=E₀.gaussian R order
+    let H:=E₀.sharedTargetsFrom R first order C
+    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
+    (∀i a (z:(E₀.equation R i).domain),floor≤(H 0).intensities R E₀ 0 C i z
+      ((G i).labels z a).1 ((G i).labels z a).2) →
+    (∀(s:Fin p)(i:↥E₀.labels) a,WeightedJetBound (degree s) v (O i)
+      (fun z=>(v:ℝ)^(s.val+1) • (H (s.val+1)).densityRead R E₀ order (s.val+1) C i a z) (price s)) →
+    h≤fixedSourceThreshold tail par.β (min 1 (floor/2)) →
+    ∀d∈Icc (0:ℝ) (Real.sqrt (h^(blockExponent stage+2*par.β))),
+      ∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+        floor/2≤∑k:Fin (p+1),d^k.val*(H k.val).intensities R E₀ k.val C i z
+          ((G i).labels z a).1 ((G i).labels z a).2 := by
+  have widths:Real.sqrt (h^(blockExponent stage+2*par.β))=(v:ℝ)*h^par.β := calc
+    _ = h^((blockExponent stage+2*par.β)*(1/(2:ℝ))) := by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    _ = h^(blockExponent stage*(1/(2:ℝ))+par.β) :=
+      congrArg (fun a:ℝ => h^a) (by ring)
+    _ = (v:ℝ)*h^par.β := by rw [Real.rpow_add hp,oldWidth,Real.sqrt_eq_rpow,Real.rpow_mul hp.le]
+  exact E₀.fixed_retuned_density_at_ratio R first order p C floor fp v h par.β hp par.beta_pos
+    _ (fun _ hd=>hd.1) (fun d hd=>(div_le_iff₀ v.property).2 (by simpa only [widths,mul_comm] using hd.2))
+    degree price tail enough
+
 theorem ReachedGaussianPartition.fixed_positive_density_on_larger_scale (order p stage:ℕ) (C floor:ℝ)
     (fp:0<floor) (P:PhysicalFeedbackParameters n stage) (b:ℝ) (bnn:0≤b)
     (v:{s:ℝ//0<s}) (h₀:ℝ) (hp:0<h₀)
@@ -13994,27 +14098,27 @@ private theorem normalized_width_power_jets (w:{x:ℝ//0<x}) (K:Set (ℝ×Model)
 on the two actual bands. The price depends on the paid finite source
 fees and their orders only. It requires no width derivatives of an
 independent density extension. -/
-theorem ReachedGaussianPartition.actualStrength_sqrt_jet (order p N J:ℕ) (orderFit:N+p≤J)
+theorem ReachedGaussianPartition.actualStrength_sqrt_jet_from (first : ReachedGaussianTarget R E₀) (order p N J:ℕ) (orderFit:N+p≤J)
     (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
     (w:{x:ℝ//0<x}) (fee:ℕ→ℝ×ℝ) (Iset:Set ℝ)
     (fit:∀d∈Iset,|d|≤(w:ℝ))
     (source:∀k≤p,WeightedJetBound (J-k) w (E₀.equation R i).domain
-      (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z) (fee k).2)
+      (fun z=>(w:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a z) (fee k).2)
     (floor:∀d∈Iset,∀z:(E₀.equation R i).domain,
-      (1/2:ℝ)≤E₀.actualStrength R order p C i a d z.val) :
+      (1/2:ℝ)≤E₀.actualStrengthFrom R first order p C i a d z.val) :
     let O:=(E₀.equation R i).domain
     let K:=Iset ×ˢ O
-    let rho:=fun u:ℝ×Model=>E₀.actualStrength R order p C i a u.1 u.2
+    let rho:=fun u:ℝ×Model=>E₀.actualStrengthFrom R first order p C i a u.1 u.2
     ContDiff ℝ ∞ rho ∧ (∀x∈K,ContDiffAt ℝ ∞ (Real.sqrt ∘ rho) x) ∧
     WeightedJetBound N w K rho (physicalDensityPolynomialFee p N fee) ∧
     WeightedJetBound N w K (Real.sqrt ∘ rho) (physicalDensitySqrtFee p N fee) := by
   classical
   intro O K rho
-  let f:=fun (k:Fin (p+1))=>(E₀.sharedTargets R order C k.val).densityRead R E₀ order k.val C i a
+  let f:=fun (k:Fin (p+1))=>(E₀.sharedTargetsFrom R first order C k.val).densityRead R E₀ order k.val C i a
   let proj:=ContinuousLinearMap.snd ℝ ℝ Model
   let term:=fun (k:Fin (p+1)) (u:ℝ×Model)=>(u.1/(w:ℝ))^k.val*((w:ℝ)^k.val*f k u.2)
   have reg (k:Fin (p+1)):ContDiff ℝ ∞ (f k):=
-    ((E₀.sharedTargets R order C k.val).densityRead_spec R E₀ order k.val C i a).1
+    ((E₀.sharedTargetsFrom R first order C k.val).densityRead_spec R E₀ order k.val C i a).1
   have smoothTerm (k:Fin (p+1)):ContDiff ℝ ∞ (term k):=
     ((contDiff_fst.div_const _).pow k.val).mul (contDiff_const.mul ((reg k).comp contDiff_snd))
   have eqn:rho=fun u=>∑k:Fin(p+1),term k u:=by
@@ -14075,6 +14179,22 @@ theorem ReachedGaussianPartition.actualStrength_sqrt_jet (order p N J:ℕ) (orde
       regRho.contDiffOn op x (mem_univ x) hx (gt x hx) w N _ cap.choose poly
       (fun l hl=>cap.choose_spec.2 _ (valRange x hx) l hl) k hk
 
+theorem ReachedGaussianPartition.actualStrength_sqrt_jet (order p N J:ℕ) (orderFit:N+p≤J)
+    (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+    (w:{x:ℝ//0<x}) (fee:ℕ→ℝ×ℝ) (Iset:Set ℝ)
+    (fit:∀d∈Iset,|d|≤(w:ℝ))
+    (source:∀k≤p,WeightedJetBound (J-k) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z) (fee k).2)
+    (floor:∀d∈Iset,∀z:(E₀.equation R i).domain,
+      (1/2:ℝ)≤E₀.actualStrength R order p C i a d z.val) :
+    let O:=(E₀.equation R i).domain
+    let K:=Iset ×ˢ O
+    let rho:=fun u:ℝ×Model=>E₀.actualStrength R order p C i a u.1 u.2
+    ContDiff ℝ ∞ rho ∧ (∀x∈K,ContDiffAt ℝ ∞ (Real.sqrt ∘ rho) x) ∧
+    WeightedJetBound N w K rho (physicalDensityPolynomialFee p N fee) ∧
+    WeightedJetBound N w K (Real.sqrt ∘ rho) (physicalDensitySqrtFee p N fee) :=
+  E₀.actualStrength_sqrt_jet_from R (E₀.initialTarget R) order p N J orderFit C i a w fee Iset fit source floor
+
 private theorem weighted_second_projection {X Y Z:Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (f:X→Y×Z) (smooth:ContDiff ℝ ∞ f)
@@ -14090,28 +14210,23 @@ private theorem weighted_second_projection {X Y Z:Type*}
 coefficients carry one positive square root of the solved density. Joint
 derivatives include the actual width coordinate and the moving center.
 The scalar intensity stays attached to the same sheet and Haar law. -/
-theorem ReachedGaussianPartition.paid_positive_position_coefficients
-    (order p N J:ℕ) (orderFit:N+p≤J) (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+theorem ReachedGaussianPartition.paid_positive_position_coefficients_from
+    (first : ReachedGaussianTarget R E₀) (order p N J:ℕ) (orderFit:N+p≤J) (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
     (w:{s:ℝ//0<s}) (fee:ℕ→ℝ×ℝ) (jointFee:ℝ)
-    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (flight:ℝ) (flightNN:0≤flight)
-    (h:ℝ) (hpos:0<h) (hOne:h≤1)
-    (length:(w:ℝ)=(1+flight)*h^(blockExponent stage/2-par.β-par.η)/128)
-    (entry:h≤physicalSharedDensityEntry par flight site.atlas.radius fee J)
-    (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (Iset:Set ℝ) (fit:∀d∈Iset,|d|≤(w:ℝ))
     (source:∀k≤p,WeightedJetBound (J-k) w (E₀.equation R i).domain
-      (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z) (fee k).2)
-    (floor:∀d∈Icc 0 (Real.sqrt (h^x)),∀z:(E₀.equation R i).domain,
+      (fun z=>(w:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a z) (fee k).2)
+    (floor:∀d∈Iset,∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(E₀.sharedTargets R order C k.val).intensities R E₀ k.val C i z
+      (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(E₀.sharedTargetsFrom R first order C k.val).intensities R E₀ k.val C i z
         ((G.labels z a).1) ((G.labels z a).2))
     (cost:(R i.val).packet.JointCoefficientPrice N w (E₀.equation R i).domain jointFee) :
     let P:=(R i.val).packet
     let Θ:=(l:Fin P.count)→NativeMarkSource 96 (P.arity l)
     let O:=(E₀.equation R i).domain
-    let Iset:=Icc 0 (Real.sqrt (h^x))
     let K:Set (Θ×(ℝ×Model)):=P.commonBody ×ˢ (Iset ×ˢ O)
     let unit:=E₀.unitPacket R order i a
-    let strength:=fun q:ℝ×Model=>E₀.actualStrength R order p C i a q.1 q.2
+    let strength:=fun q:ℝ×Model=>E₀.actualStrengthFrom R first order p C i a q.1 q.2
     let rootFee:=physicalDensitySqrtFee p N fee
     (∀u∈Iset ×ˢ O,(1/2:ℝ)≤strength u ∧
       (Real.sqrt (strength u))^2=strength u ∧ ContDiffAt ℝ ∞ (Real.sqrt ∘ strength) u) ∧
@@ -14127,27 +14242,16 @@ theorem ReachedGaussianPartition.paid_positive_position_coefficients
       pair.realPosition θ m=Real.sqrt (strength u) • (α m • V.realPosition θ m) ∧
       pair.imagPosition θ m=Real.sqrt (strength u) • (α m • V.imagPosition θ m) := by
   classical
-  intro P Θ O Iset K unit strength rootFee
+  intro P Θ O K unit strength rootFee
   have floorAt (d:ℝ)(hd:d∈Iset)(z:O):(1/2:ℝ)≤strength (d,z.val):=by
-    change _≤E₀.actualStrength R order p C i a d z.val
-    rw [E₀.actualStrength_eq R order p C i a d z]
+    change _≤E₀.actualStrengthFrom R first order p C i a d z.val
+    rw [E₀.actualStrengthFrom_eq R first order p C i a d z]
     exact floor d hd z
-  have ratio:=((physicalSharedDensityEntry_spec par flight site.atlas.radius fee J
-    flightNN site.atlas.radius_pos).2 h hpos entry).2
-  have tail:1≤physicalSharedTailPrice J fee:=by
-    simpa using
-      (physicalSharedTailPrice_prefix J fee (p:=0) (Nat.zero_le _))
-  have fit(d:ℝ)(hd:d∈Iset):|d|≤(w:ℝ):=by
-    rw [abs_of_nonneg hd.1]
-    apply (div_le_one w.property).mp
-    have step:=physical_band_density_ratio par flight flightNN h hpos hOne w length band hd.2
-    have pos:0≤h^(par.β+par.η):=Real.rpow_nonneg hpos.le _
-    nlinarith only [step,ratio,mul_nonneg (sub_nonneg.mpr tail) pos]
   obtain ⟨sr,germs,_,sqrtPaid⟩:=
-    E₀.actualStrength_sqrt_jet R order p N J orderFit C i a w fee Iset fit source floorAt
+    E₀.actualStrength_sqrt_jet_from R first order p N J orderFit C i a w fee Iset fit source floorAt
   refine ⟨fun u hu=>⟨floorAt u.1 hu.1 ⟨u.2,hu.2⟩,
     Real.sq_sqrt ((by norm_num : (0:ℝ)≤1/2).trans (floorAt u.1 hu.1 ⟨u.2,hu.2⟩)),germs u hu⟩,sqrtPaid,?_,?_⟩
-  · let stage₀:=E₀.sharedTargets R order C 0
+  · let stage₀:=E₀.sharedTargetsFrom R first order C 0
     let row:=stage₀.coefficient R E₀ order 0 C i a
     let G:=E₀.gaussian R order i
     let params:=fun u:Θ×(ℝ×Model)=>let m:=row.raw u
@@ -14187,6 +14291,126 @@ theorem ReachedGaussianPartition.paid_positive_position_coefficients
     dsimp only [pair]
     rw [max_eq_right nn]
     exact ⟨rfl,rfl⟩
+
+theorem ReachedGaussianPartition.paid_positive_position_coefficients
+    (order p N J:ℕ) (orderFit:N+p≤J) (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+    (w:{s:ℝ//0<s}) (fee:ℕ→ℝ×ℝ) (jointFee:ℝ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (flight:ℝ) (flightNN:0≤flight)
+    (h:ℝ) (hpos:0<h) (hOne:h≤1)
+    (length:(w:ℝ)=(1+flight)*h^(blockExponent stage/2-par.β-par.η)/128)
+    (entry:h≤physicalSharedDensityEntry par flight site.atlas.radius fee J)
+    (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (source:∀k≤p,WeightedJetBound (J-k) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z) (fee k).2)
+    (floor:∀d∈Icc 0 (Real.sqrt (h^x)),∀z:(E₀.equation R i).domain,
+      let G:=E₀.gaussian R order i
+      (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(E₀.sharedTargets R order C k.val).intensities R E₀ k.val C i z
+        ((G.labels z a).1) ((G.labels z a).2))
+    (cost:(R i.val).packet.JointCoefficientPrice N w (E₀.equation R i).domain jointFee) :
+    let P:=(R i.val).packet
+    let Θ:=(l:Fin P.count)→NativeMarkSource 96 (P.arity l)
+    let O:=(E₀.equation R i).domain
+    let Iset:=Icc 0 (Real.sqrt (h^x))
+    let K:Set (Θ×(ℝ×Model)):=P.commonBody ×ˢ (Iset ×ˢ O)
+    let unit:=E₀.unitPacket R order i a
+    let strength:=fun q:ℝ×Model=>E₀.actualStrength R order p C i a q.1 q.2
+    let rootFee:=physicalDensitySqrtFee p N fee
+    (∀u∈Iset ×ˢ O,(1/2:ℝ)≤strength u ∧
+      (Real.sqrt (strength u))^2=strength u ∧ ContDiffAt ℝ ∞ (Real.sqrt ∘ strength) u) ∧
+    WeightedJetBound N w (Iset ×ˢ O) (Real.sqrt ∘ strength) rootFee ∧
+    WeightedJetBound N w K (fun z=>
+      Real.sqrt (strength z.2) • ((unit.raw z).realCoeff 0,(unit.raw z).imagCoeff 0))
+      (2^N*rootFee*jointFee) ∧
+    ∀ u∈Iset ×ˢ O,∀ θ:P.commonBody,∀ m:M,
+      let V:=((E₀.gaussian R order i).plan a).family u.1 u.2
+      let α:=E₀.amplitude R i
+      let pair:=(materialAmplitudePrimary V α ((E₀.amplitude_data R).1 i).1).reweight
+        (fun _=>max 0 (strength u))
+      pair.realPosition θ m=Real.sqrt (strength u) • (α m • V.realPosition θ m) ∧
+      pair.imagPosition θ m=Real.sqrt (strength u) • (α m • V.imagPosition θ m) := by
+  classical
+  intro P Θ O Iset K unit strength rootFee
+  have ratio:=((physicalSharedDensityEntry_spec par flight site.atlas.radius fee J
+    flightNN site.atlas.radius_pos).2 h hpos entry).2
+  have tail:1≤physicalSharedTailPrice J fee:=by
+    simpa using
+      (physicalSharedTailPrice_prefix J fee (p:=0) (Nat.zero_le _))
+  have fit(d:ℝ)(hd:d∈Iset):|d|≤(w:ℝ):=by
+    rw [abs_of_nonneg hd.1]
+    apply (div_le_one w.property).mp
+    have step:=physical_band_density_ratio par flight flightNN h hpos hOne w length band hd.2
+    have pos:0≤h^(par.β+par.η):=Real.rpow_nonneg hpos.le _
+    nlinarith only [step,ratio,mul_nonneg (sub_nonneg.mpr tail) pos]
+  exact E₀.paid_positive_position_coefficients_from R (E₀.initialTarget R) order p N J orderFit
+    C i a w fee jointFee Iset fit source floor cost
+
+/-- Read the paid retuned density on the actual fine-width positions.
+The earlier coarse width prices the density derivatives; the selected fine
+band has another h^β for the polynomial tail, with no change of mark or law. -/
+theorem ReachedGaussianPartition.paid_retuned_fine_band_positions
+    (first : ReachedGaussianTarget R E₀) (order p N J:ℕ) (orderFit:N+p≤J) (C:ℝ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (h:ℝ) (hp:0<h)
+    (v:{s:ℝ//0<s}) (oldWidth:(v:ℝ)=Real.sqrt (h^blockExponent stage))
+    (fee:ℕ→ℝ×ℝ) (jointFee tail:ℝ)
+    (enough:1+(∑s:Fin p,|(fee (s.val+1)).2|)≤tail)
+    (entry:h≤fixedSourceThreshold tail par.β (min 1 (1/2)))
+    (initial:∀i a (z:(E₀.equation R i).domain),1≤first.intensities R E₀ 0 C i z
+      (((E₀.gaussian R order i).labels z a).1) (((E₀.gaussian R order i).labels z a).2))
+    (source:∀i a k,k≤p→WeightedJetBound (J-k) v (E₀.equation R i).domain
+      (fun z=>(v:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a z) (fee k).2)
+    (cost:∀i,(R i.val).packet.JointCoefficientPrice N v (E₀.equation R i).domain jointFee)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) :
+    let P:=(R i.val).packet
+    let O:=(E₀.equation R i).domain
+    let x:=blockExponent stage+2*par.β
+    let band : x=blockExponent stage ∨ x=blockExponent stage+2*par.β := Or.inr rfl
+    let G:=E₀.gaussian R order i
+    let Q:=powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1
+      (physical_band_radius par band).2.1
+    let d:=Real.sqrt (h^x)
+    let Iset:=Icc 0 d
+    let strength:=fun q:ℝ×Model=>E₀.actualStrengthFrom R first order p C i a q.1 q.2
+    let V:=(Q.plan a).family d
+    let α:=E₀.amplitude R i
+    (1/2:ℝ)≤strength (d,(R i.val).center) ∧
+    WeightedJetBound N v (Iset ×ˢ O) (Real.sqrt ∘ strength) (physicalDensitySqrtFee p N fee) ∧
+    ∀ c∈O,∀θ:P.commonBody,∀m:M,
+      let pair:=(materialAmplitudePrimary (V c) α ((E₀.amplitude_data R).1 i).1).reweight
+        (fun _=>max 0 (strength (d,c)))
+      pair.realPosition θ m=Real.sqrt (strength (d,c)) • (α m • (V c).realPosition θ m) ∧
+      pair.imagPosition θ m=Real.sqrt (strength (d,c)) • (α m • (V c).imagPosition θ m) := by
+  intro P O x band G Q d Iset strength V α
+  have tnn : 0≤tail :=
+    (add_nonneg zero_le_one (Finset.sum_nonneg (fun s _=>abs_nonneg (fee (s.val+1)).2))).trans enough
+  have hOne : h≤1:=entry.trans
+    (fixedSourceThreshold_spec tnn par.beta_pos
+      (lt_min one_pos (by norm_num : (0:ℝ)<1/2))).2.1.le
+  have fit (a:ℝ) (ha:a∈Iset) : |a|≤(v:ℝ) := by
+    rw [abs_of_nonneg ha.1, oldWidth]
+    apply ha.2.trans (Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge hp hOne _))
+    dsimp only [x]
+    linarith only [par.beta_pos]
+  have init (i₁:↥E₀.labels) (a₁:Fin (R i₁.val).packet.count) (z:(E₀.equation R i₁).domain) :
+      1≤(E₀.sharedTargetsFrom R first order C 0).intensities R E₀ 0 C i₁ z
+        (((E₀.gaussian R order i₁).labels z a₁).1) (((E₀.gaussian R order i₁).labels z a₁).2) := by
+    rw [E₀.sharedTargetsFrom_zero R first order C]
+    exact initial i₁ a₁ z
+  have floor := E₀.fixed_retuned_density_on_fine_band R first order p stage C 1 one_pos par h hp
+    v oldWidth (fun s=>J-(s.val+1)) (fun s=>(fee (s.val+1)).2) tail enough init
+      (fun s i a=>source i a (s.val+1) (by omega)) entry
+  obtain ⟨bound, sqrtPaid, _, _⟩ := E₀.paid_positive_position_coefficients_from R first order
+    p N J orderFit C i a v fee jointFee Iset fit (source i a)
+    (fun q hq z=>floor q hq i a z) (cost i)
+  have hd : d∈Iset := ⟨Real.sqrt_nonneg _, le_rfl⟩
+  have hc : (R i.val).center∈O :=
+    ((E₀.buffer i.val).2 (Metric.mem_closedBall_self (E₀.buffer i.val).1.le)).1
+  refine ⟨(bound _ ⟨hd,hc⟩).1, sqrtPaid, ?_⟩
+  intro c hc θ m pair
+  have nonneg : 0≤strength (d,c) := by
+    exact (by norm_num : (0:ℝ)≤1/2).trans (bound _ ⟨hd,hc⟩).1
+  dsimp only [pair]
+  rw [max_eq_right nonneg]
+  exact ⟨rfl,rfl⟩
 
 /-- All factors from the unnormalised Haar product, signed scalar
 density, Gaussian parameter derivatives, and offset integration. -/
