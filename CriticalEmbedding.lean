@@ -10973,6 +10973,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       let splitEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
       let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par ∧
+      ((quarticFeedbackBase m (nativeGridFeedbackDepth n stage) 0+3:ℕ):ℝ)*par.β≤blockExponent stage/160 ∧
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧ 0≤movementCost ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096) ∧
@@ -11309,7 +11310,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     m par countFee nativeCost ℓ J sourceOrder receiver orderPositive primaryPositive primaryLoss pTail request grade need
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityFees degreeAt observerAt coord angularFee
     inventory orderShape observerFit εobs entranceNN
-  obtain ⟨meshLoss,pitch,angle⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
+  obtain ⟨meshLoss,pitch,angle,paidPitch⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
+  have meanPitch : ((quarticFeedbackBase m (nativeGridFeedbackDepth n stage) 0+3:ℕ):ℝ)*par.β≤blockExponent stage/160 := by
+    have fit : quarticFeedbackBase m (nativeGridFeedbackDepth n stage) 0+3≤
+        quarticFeedbackOrder m (nativeGridFeedbackDepth n stage) :=
+      (Nat.le_add_right _ _).trans (quarticFeedbackSourceOrder_le m (nativeGridFeedbackDepth n stage) 0)
+    exact (paidPitch _ fit).trans (by linarith only [angle,blockExponent_pos stage])
   have countLossTwo:2≤nativeCost.primaryCount.loss:=hloss
   have countFits:countFee≤(nativeCost.primaryCount.coefficient:ℝ) := by
     have cp:0≤countFee:=by dsimp only [countFee]; positivity
@@ -11457,7 +11463,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
     dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
     positivity
-  refine ⟨parPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_⟩
+  refine ⟨parPaid,meanPitch,init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have native : h≤min (primaryEntry:ℝ) (splitEntry:ℝ):=small.trans (min_le_right _ _)
