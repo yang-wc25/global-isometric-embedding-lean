@@ -4924,6 +4924,7 @@ theorem ReachedGaussianPartition.paid_material_return_gram
     (fee solution : Fin (ℓ+1)→ℝ) (feeNN : ∀ p,0≤fee p) (solNN : ∀ p,0≤solution p)
     (initial P₀ nominal firstCost projectionCost freq : ℝ)
     (init : 0≤initial) (p0 : 0≤P₀) (f0 : 0≤firstCost) (pr0 : 0≤projectionCost)
+    (magnitude:ℝ) (nonnegative:0≤magnitude)
     {W V : QuarticWeight n M} (iw : Fin W.count) (iv : Fin V.count)
     (sw : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField iw)) (sv : ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField iv))
     (S : Set M) (closed : IsClosed S) (own : S ⊆ (site.chart (owner i.val)).source)
@@ -4944,8 +4945,7 @@ theorem ReachedGaussianPartition.paid_material_return_gram
     let orig := (powered.plan j).family d c.val
     let ξ := ((powered.menu j).mark θ ((d:ℝ),c.val)).frequency
     let α := E₀.amplitude R i
-    let mag := Real.sqrt (atoms.weight l)*Real.sqrt
-      (jac*(P.density j:ℝ)*max 0 (E₀.actualStrength R order p C i j d c.val))
+    let mag := magnitude
     let pack := fun (f:ℕ→M→Y) p y ↦ mag • f p y
     let k := 8*(J+1)
     let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
@@ -4974,7 +4974,7 @@ theorem ReachedGaussianPartition.paid_material_return_gram
   classical
   intro h b e P G powered θ orig ξ α mag pack k amp scale output hf real imag Fsum Hsum oldPair visits entrance
   let q : X→ℝ := α ∘ (e.symm : X→M)
-  have magNN : 0≤mag := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have magNN : 0≤mag := nonnegative
   have Cnn : 0≤max 1 amp := zero_le_one.trans (le_max_left _ _)
   have scaleNN : 0≤scale := mul_nonneg (by positivity) (mul_nonneg magNN Cnn)
   let chartCut := materialChartPart e α
@@ -6563,6 +6563,52 @@ theorem charged_gaussian_position_slow_pair
 #print axioms charged_gaussian_position_slow_pair
 
 
+
+/-- Scaling an already matched physical pair changes exactly its squared
+mass. This is a field identity, including both derivatives of the actual
+positions, not a bound on individual mode coefficients. -/
+private theorem gram_change_of_slot_mass
+    {W U W₀ U₀:QuarticWeight n M} (j:Fin W.count) (l:Fin U.count)
+    (j₀:Fin W₀.count) (l₀:Fin U₀.count)
+    (sw:ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField j)) (su:ContMDiff IM 𝓘(ℝ,Y) ∞ (U.imagField l))
+    (sw₀:ContMDiff IM 𝓘(ℝ,Y) ∞ (W₀.imagField j₀)) (su₀:ContMDiff IM 𝓘(ℝ,Y) ∞ (U₀.imagField l₀))
+    (e:OpenPartialHomeomorph M X) (mass:ℝ) (nn:0≤mass)
+    (r:W.realField j=mass • W₀.realField j₀) (s:W.imagField j=mass • W₀.imagField j₀)
+    (t:U.realField l=mass • U₀.realField l₀) (v:U.imagField l=mass • U₀.imagField l₀) :
+    chartTensorField e (gramChange (W:=W) (U:=U) j l) =
+      mass^2 • chartTensorField e (gramChange (W:=W₀) (U:=U₀) j₀ l₀) := by
+  have chart {F G:GlobalSamplingPrimary Unit n M}
+      (real : (G.realPosition ())=mass • F.realPosition ())
+      (imag : (G.imagPosition ())=mass • F.imagPosition ()) (x:X) :
+      G.chartMean e () x=mass^2 • F.chartMean e () x := by
+    let R := F.reweight (fun _=>mass^2)
+    have sqrt : Real.sqrt (mass^2)=mass := by rw [Real.sqrt_sq_eq_abs,abs_of_nonneg nn]
+    have readR : R.realPosition=G.realPosition := by
+      funext u; cases u
+      change Real.sqrt (mass^2) • F.realPosition ()=G.realPosition ()
+      rw [sqrt,real]
+    have readI : R.imagPosition=G.imagPosition := by
+      funext u; cases u
+      change Real.sqrt (mass^2) • F.imagPosition ()=G.imagPosition ()
+      rw [sqrt,imag]
+    have exactField {P Q:GlobalSamplingPrimary Unit n M}
+        (hr:P.realPosition=Q.realPosition) (hi:P.imagPosition=Q.imagPosition) : P=Q := by
+      cases P
+      cases Q
+      cases hr
+      cases hi
+      rfl
+    have same : R=G := exactField readR readI
+    rw [←same]
+    exact F.chartMean_reweight (fun _=>mass^2) (fun _=>sq_nonneg mass) e () x
+  rw [gram_change_formula,gram_change_formula]
+  funext x
+  have old := chart (F:=oneSlot W₀ j₀ sw₀) (G:=oneSlot W j sw) r s x
+  have late := chart (F:=oneSlot U₀ l₀ su₀) (G:=oneSlot U l su) t v x
+  change bandGram W j e x=mass^2 • bandGram W₀ j₀ e x at old
+  change bandGram U l e x=mass^2 • bandGram U₀ l₀ e x at late
+  simp only [Pi.sub_apply,Pi.smul_apply,late,old,smul_sub]
+
 /-- The original occupied atom and its replacement carry the same positive
 mass. On their common compact body the actual Gram difference is paid from
 the two priced startup comparisons and the retained slow visits. -/
@@ -6610,11 +6656,11 @@ theorem ReachedGaussianPartition.charged_return_atom_gram
     let W:=atoms.weightField prim (fun _↦(d:ℝ)^2)
     let k:=8*(J+1)
     let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
-    let scale:=(2:ℝ)^(k+1)*(mag*(max 1 A))
+    let scale:=(2:ℝ)^(k+1)*(max 1 A)
     let total := revisitBase par fee solution initial (scale*P₀)
-    let cost := visitOrderMass J
-      (matchedVelocityPrice k (max (scale*nominal) total) (2*total+mag*(firstCost+projectionCost)) freq) *
-      h^incomingExponent par
+    let cost := mag^2*(visitOrderMass J
+      (matchedVelocityPrice k (max (scale*nominal) total) (2*total+(firstCost+projectionCost)) freq) *
+      h^incomingExponent par)
     (d:ℝ)≤Real.sqrt (h^blockExponent stage) → (b:ℝ)≤1 →
     (b:ℝ)/(h^par.β)≤(u:ℝ)/8 → ‖ξ‖≤freq →
     (∀ q:Fin (ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (F q.val) ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ (H q.val) ∧
@@ -6685,28 +6731,31 @@ theorem ReachedGaussianPartition.charged_return_atom_gram
       _ ≤ (u:ℝ) := by linarith only [u.property]
   have oldParts : tsupport (W.realField l)⊆S₀ ∧ tsupport (W.imagField l)⊆S₀ :=
     ⟨original.2.2.1.trans (image_mono thin),original.2.2.2.1.trans (image_mono thin)⟩
-  let weightSum := fun (f:ℕ→M→Y) ↦ ∑ t∈Finset.range (ℓ+1),mag • f t
-  have ft (f:ℕ→M→Y) (reg:∀ q:Fin (ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (f q.val)) :
-      ContMDiff IM 𝓘(ℝ,Y) ∞ (weightSum f) := by
+  let weightSum := fun (mass:ℝ) (f:ℕ→M→Y) ↦ ∑ t∈Finset.range (ℓ+1),mass • f t
+  have ft (mass:ℝ) (f:ℕ→M→Y) (reg:∀ q:Fin (ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (f q.val)) :
+      ContMDiff IM 𝓘(ℝ,Y) ∞ (weightSum mass f) := by
     have finite (s:Finset ℕ) (within:∀t∈s,t<ℓ+1) :
-        ContMDiff IM 𝓘(ℝ,Y) ∞ (∑ t∈s,mag • f t) := by
+        ContMDiff IM 𝓘(ℝ,Y) ∞ (∑ t∈s,mass • f t) := by
       induction s using Finset.induction_on with
       | empty => simp only [Finset.sum_empty]; exact contMDiff_const
       | insert t s miss ih =>
         rw [Finset.sum_insert miss]
-        exact ((reg ⟨t,within t (Finset.mem_insert_self ..)⟩).const_smul mag).add
+        exact ((reg ⟨t,within t (Finset.mem_insert_self ..)⟩).const_smul mass).add
           (ih (fun a ha↦within a (Finset.mem_insert_of_mem ha)))
     exact finite _ (fun _ h↦Finset.mem_range.mp h)
-  let V:QuarticWeight n M := ⟨1,0,fun _↦weightSum F,fun _↦weightSum H,contMDiff_const,
-    fun _↦ft F (fun q↦(support q).1),fun _↦(d:ℝ)^2⟩
+  let V:QuarticWeight n M := ⟨1,0,fun _↦weightSum mag F,fun _↦weightSum mag H,contMDiff_const,
+    fun _↦ft mag F (fun q↦(support q).1),fun _↦(d:ℝ)^2⟩
+  let V₀:QuarticWeight n M := ⟨1,0,fun _↦weightSum 1 F,fun _↦weightSum 1 H,contMDiff_const,
+    fun _↦ft 1 F (fun q↦(support q).1),fun _↦(d:ℝ)^2⟩
   let a:Fin V.count:=0
-  have sup (f:ℕ→M→Y) (held:∀ q:Fin (ℓ+1),tsupport (f q.val)⊆S₀) :
-        tsupport (weightSum f)⊆S₀ := by
+  let a₀:Fin V₀.count:=0
+  have sup (mass:ℝ) (f:ℕ→M→Y) (held:∀ q:Fin (ℓ+1),tsupport (f q.val)⊆S₀) :
+        tsupport (weightSum mass f)⊆S₀ := by
     apply closure_minimal _ closed
     intro y hy
     by_contra away
     apply hy
-    change (∑ t∈Finset.range (ℓ+1),mag • f t) y=0
+    change (∑ t∈Finset.range (ℓ+1),mass • f t) y=0
     rw [Finset.sum_apply]
     apply Finset.sum_eq_zero
     intro t ht
@@ -6732,19 +6781,54 @@ theorem ReachedGaussianPartition.charged_return_atom_gram
       Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_nonpos.mpr par.eta_pos.le)
   have oldLow : SlowPair k b c.val ξ O (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M))
       (nominal*h^(-par.η)) := nominalPaid.increase (le_mul_of_one_le_right nomNN gap)
+  have ampReg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ amp := ((E₀.amplitude_data R).1 i).1
+  let W₀ : QuarticWeight n M :=
+    ⟨1,0,fun _↦amp • old.realPosition θ,fun _↦amp • old.imagPosition θ,contMDiff_const,
+      fun _↦ampReg.smul (old.realSmooth θ),fun _↦(d:ℝ)^2⟩
+  let l₀:Fin W₀.count :=0
+  have smOld : ContMDiff IM 𝓘(ℝ,Y) ∞ (W₀.imagField l₀) := ampReg.smul (old.imagSmooth θ)
+  have mNN : 0≤mag := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have leading : W.realField l=mag • W₀.realField l₀ := by
+    funext y
+    simpa only [W₀,Pi.smul_apply,smul_smul] using rep y
+  have leadingI : W.imagField l=mag • W₀.imagField l₀ := by
+    funext y
+    simpa only [W₀,Pi.smul_apply,smul_smul] using imp y
+  have endField (f:ℕ→M→Y) : weightSum mag f=mag • weightSum 1 f := by
+    simp only [weightSum,one_smul,Finset.smul_sum]
+  have squareField := gram_change_of_slot_mass l a l₀ a₀ ((atoms.positions prim).imagSmooth l)
+    (ft mag H (fun q↦(support q).2.1)) smOld (ft 1 H (fun q↦(support q).2.1)) e mag mNN
+    leading leadingI (endField F) (endField H)
   refine ⟨V,a,rfl,rfl,rfl,rfl,?_⟩
-  exact E₀.paid_material_return_gram R i par angle band order p J ℓ C jac j c d u width short fit bumps scaleSmall site.small
-    atoms l fee solution feeNN solNN initial P₀ nominal firstCost projectionCost freq init p0 f0 pr0 l a
-    ((atoms.positions prim).imagSmooth l) (ft H (fun q↦(support q).2.1)) S₀ closed owned oldParts
-    ⟨sup F (fun q↦(support q).2.2.1),sup H (fun q↦(support q).2.2.2)⟩ O op reads target observed
+  rw [squareField]
+  by_cases zero : mag=0
+  · simpa only [cost,zero,zero_pow (by norm_num : (2:ℕ)≠0),zero_smul,zero_mul] using
+      (ForcingJet.zero (n:=n) (N:=J) (ell:=b) (U:=e.target) (Z:=e '' S₀))
+  have transfer (f g : M→Y) (eq : f=mag • g) (held:tsupport f⊆S₀) : tsupport g⊆S₀ := by
+    apply closure_minimal _ closed
+    intro y hy
+    have fLive : f y≠0 := by
+      rw [eq,Pi.smul_apply]
+      exact smul_ne_zero zero hy
+    exact held (subset_tsupport _ fLive)
+  have normalized := E₀.paid_material_return_gram R i par angle band order p J ℓ C jac j c d u width short fit
+    bumps scaleSmall site.small atoms l fee solution feeNN solNN initial P₀ nominal firstCost projectionCost freq init p0 f0 pr0
+    1 zero_le_one l₀ a₀ smOld (ft 1 H (fun q↦(support q).2.1)) S₀ closed owned
+    ⟨transfer _ _ leading oldParts.1,transfer _ _ leadingI oldParts.2⟩
+    ⟨sup 1 F (fun q↦(support q).2.2.1),sup 1 H (fun q↦(support q).2.2.2)⟩ O op reads target observed
     F H plainF plainH (fun y↦F 0 (e.symm y)-amp (e.symm y) • plainF (e.symm y))
-    (fun y↦H 0 (e.symm y)-amp (e.symm y) • plainH (e.symm y)) hf rep imp rfl rfl oldLow visits (by
+    (fun y↦H 0 (e.symm y)-amp (e.symm y) • plainH (e.symm y)) hf
+    (fun y↦by simp only [W₀,Pi.smul_apply,one_mul]) (fun y↦by simp only [W₀,Pi.smul_apply,one_mul])
+    rfl rfl oldLow visits (by
       intro y hy
       have hyO:=reads hy
       obtain ⟨r,i⟩:=first y hyO
       obtain ⟨dr,di⟩:=defect y hyO
       rw [materialChartPart_on_target e amp (target hyO)] at dr di
       exact ⟨by abel,by abel,r,i,dr,di⟩)
+  have samples : e '' S₀⊆e.target := reads.trans target
+  have final := ForcingJet.scale e.open_target samples (mag^2) normalized
+  simpa only [cost,scale,total,one_mul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg mag)] using final
 
 #print axioms ReachedGaussianPartition.charged_return_atom_gram
 
@@ -7912,11 +7996,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         let mag:=Real.sqrt (atoms.weight l)*Real.sqrt
           (jac*(P.density j:ℝ)*max 0 (partition.actualStrength R order pLayer densityFee i j d c))
         let A₁ := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
-        let box := (2:ℝ)^(J+1)*(mag*(max 1 A₁))
+        let box := (2:ℝ)^(J+1)*(max 1 A₁)
         let total := revisitBase par fee solution initial (box*lift)
-        let price := visitOrderMass m
-          (matchedVelocityPrice J (max (box*nominal) total) (2*total+mag*(firstCost+projectionCost)) ν)*
-          h^incomingExponent par
+        let price := mag^2*(visitOrderMass m
+          (matchedVelocityPrice J (max (box*nominal) total) (2*total+(firstCost+projectionCost)) ν)*
+          h^incomingExponent par)
         (∀ y∈e.target,
           old.realPosition θ (e.symm y)=GaussianPrimary.realPosition mark.frequency (amp false) (amp true) c d y ∧
           old.imagPosition θ (e.symm y)=GaussianPrimary.imagPosition mark.frequency (amp false) (amp true) c d y) ∧
