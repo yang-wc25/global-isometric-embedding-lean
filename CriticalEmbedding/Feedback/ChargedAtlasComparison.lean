@@ -30,6 +30,51 @@ def chargedWaveRegister (k:ℕ) (d:ℝ) (other:(ℕ⊕ℕ)→ℝ) : (ℕ⊕ℕ)�
   | .inl j => if j<k then d^2 else other (.inl j)
   | .inr j => other (.inr j)
 
+/-- Keep the paid wavelength of each charged address, rather than using
+one band's wavelength on the combined register. -/
+def chargedSlotWaveRegister {k:ℕ} (src : Fin k → FixedGaussianMaterial site)
+    (other:(ℕ⊕ℕ)→ℝ) : (ℕ⊕ℕ)→ℝ
+  | .inl j => if h:j<k then ((src ⟨j,h⟩).width:ℝ)^2 else other (.inl j)
+  | .inr j => other (.inr j)
+
+@[simp] theorem chargedSlotWaveRegister_at {k:ℕ} (src : Fin k → FixedGaussianMaterial site)
+    (other:(ℕ⊕ℕ)→ℝ) (j:Fin k) :
+    chargedSlotWaveRegister src other (.inl j.val)=((src j).width:ℝ)^2 := by
+  simp only [chargedSlotWaveRegister,dif_pos j.isLt]
+
+/-- The native signed return uses the doubled harmonic at width
+`sqrt (2)*d`; its phase is the owner germ of the *original* singleton
+at wavelength `d^2`. This uses the selected material covector and body,
+not a separately elected phase. -/
+theorem charged_slot_phase_germ {k:ℕ} (src : Fin k → FixedGaussianMaterial site)
+    (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) (j:Fin k)
+    (b:{x:ℝ//0<x}) (square:(b:ℝ)^2=2*((src j).width:ℝ)^2)
+    {y:Model} (hy:y∈(src j).body) :
+    let e := (src j).chart
+    let φ := fun l x ↦ chargedPhaseRegister src other l (e.symm x)
+    let wave := chargedSlotWaveRegister src later
+    materialIntegerPhase (Finsupp.single (.inl j.val : ℕ⊕ℕ) (1:ℤ)) φ wave
+      =ᶠ[𝓝 y] materialIntegerPhase (Finsupp.single () (2:ℤ))
+        (fun _ x ↦ (src j).frequency (x-(src j).center)) (fun _ ↦ (b:ℝ)^2) := by
+  intro e φ wave
+  have hp := (src j).registered_double_affine hy
+  filter_upwards [hp] with x hx
+  change (src j).extension.phase (e.symm x)=(src j).frequency (x-(src j).center) at hx
+  have phase : φ (.inl j.val) x = (src j).frequency (x-(src j).center) := by
+    simpa only [φ,chargedPhaseRegister,dif_pos j.isLt] using hx
+  have clock : wave (.inl j.val) = ((src j).width:ℝ)^2 := chargedSlotWaveRegister_at src later j
+  have scale : (2:ℝ)*(src j).frequency (x-(src j).center)/(b:ℝ)^2 =
+      (src j).frequency (x-(src j).center)/((src j).width:ℝ)^2 := by
+    have hn : ((src j).width:ℝ) ≠ 0 := (src j).width.property.ne'
+    rw [square]
+    field_simp [hn] <;> ring
+  unfold materialIntegerPhase
+  rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
+      (Finsupp.single (.inl j.val : ℕ⊕ℕ) (1:ℤ)) φ wave) x,
+    congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+      (fun _ x ↦ (src j).frequency (x-(src j).center)) (fun _ ↦ (b:ℝ)^2)) x]
+  simp [phase,clock,scale]
+
 /-- Uniform first-order comparison on the original compact chart footprints.
 Only one endpoint is required to lie in the source footprint.  The other endpoint
 lies in the observer footprint, so both ends can approach its boundary. -/
@@ -152,8 +197,112 @@ theorem original_charged_chart_displacement
   intro centers s o i p y ob own hp hy pobs close
   exact paid centers s o i p y y hp hy (windows.inside o hy) pobs close close
 
+/-- A touch of the true closed return body transports to the common
+observer point. The statement does not require that this body stay
+inside the first material amplitude's support. -/
+private theorem charged_return_touch_at
+    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (o : L) (mat : FixedGaussianMaterial site)
+    (x p : M) (r diam δ A : ℝ) (nn : 0 ≤ A)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (carry : p ∈ site.window o) (seen : x ∈ (site.chart o).source)
+    (fit : Metric.closedBall mat.center r ⊆ mat.body)
+    (touch : x ∈ mat.chart.symm '' Metric.closedBall mat.center r)
+    (move : _root_.Dist.dist (site.chart o p) (site.chart o x) ≤ diam) (collar : (site.scale:ℝ)*diam ≤ δ) :
+    p ∈ mat.chart.source ∧ _root_.Dist.dist (mat.chart p) mat.center ≤ A*diam+r := by
+  obtain ⟨z,hz,rfl⟩:=touch
+  have source : mat.chart.symm z ∈ site.window mat.source := mat.window ⟨z,fit hz,rfl⟩
+  have jump : (site.scale:ℝ)*_root_.Dist.dist (site.chart o p) (site.chart o (mat.chart.symm z)) ≤ δ :=
+    (mul_le_mul_of_nonneg_left move site.scale.property.le).trans collar
+  obtain ⟨visible,leg⟩:=compare site.center site.scale o mat.source (mat.chart.symm z) p p
+    source carry (site.inside o carry) seen jump jump
+  have small : _root_.Dist.dist (mat.chart p) z ≤ A*diam := by
+    change _root_.Dist.dist (mat.chart p) (mat.chart (mat.chart.symm z)) ≤ A*_root_.Dist.dist (site.chart o p) (site.chart o (mat.chart.symm z)) at leg
+    rw [mat.chart.right_inv (mat.target (fit hz))] at leg
+    exact leg.trans (mul_le_mul_of_nonneg_left move nn)
+  exact ⟨visible,(dist_triangle _ z _).trans (add_le_add small (Metric.mem_closedBall.mp hz))⟩
+
+/-- Two retained signed supports in one actual observer cell have their
+original common lattice reference inside the second purchased room. The
+first material amplitude is not used after the first visit. Both centers
+and both closed supports are from the original address table. -/
+theorem charged_closed_return_common_reference
+    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (o : L) (left right : FixedGaussianMaterial site)
+    (q₁ q₂ : Model) (x₁ x₂ p : M) (r₁ r₂ diam δ A halo : ℝ) (u : {v:ℝ//0<v})
+    (one : 1 ≤ A) (nr₁ : 0 ≤ r₁) (nr₂ : 0 ≤ r₂) (nd : 0 ≤ diam)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (carry : p ∈ site.window o) (seen₁ : x₁ ∈ (site.chart o).source) (seen₂ : x₂ ∈ (site.chart o).source)
+    (wide₁ : Metric.closedBall q₁ (8*(u:ℝ)) ⊆ left.body)
+    (wide₂ : Metric.closedBall q₂ (8*(u:ℝ)) ⊆ right.body)
+    (keep₁ : left.center ∈ Metric.closedBall q₁ (6*(u:ℝ)))
+    (keep₂ : right.center ∈ Metric.closedBall q₂ (6*(u:ℝ)))
+    (touch₁ : x₁ ∈ left.chart.symm '' Metric.closedBall left.center r₁)
+    (touch₂ : x₂ ∈ right.chart.symm '' Metric.closedBall right.center r₂)
+    (move₁ : _root_.Dist.dist (site.chart o p) (site.chart o x₁) ≤ diam)
+    (move₂ : _root_.Dist.dist (site.chart o p) (site.chart o x₂) ≤ diam)
+    (collar : (site.scale:ℝ)*diam ≤ δ)
+    (collar₁ : (site.scale:ℝ)*(A*diam+r₁) ≤ δ)
+    (pay : A*(A*diam+r₁)+(A*diam+r₂) ≤ halo) (within : halo ≤ (u:ℝ)) :
+    let ref := left.chart.symm left.center
+    ref ∈ right.chart.source ∧ right.chart ref ∈ Metric.closedBall q₂ (7*(u:ℝ)) ∧
+      right.chart ref ∈ right.body ∧ _root_.Dist.dist (right.chart ref) right.center ≤ halo := by
+  intro ref
+  have nn : 0 ≤ A := zero_le_one.trans one
+  have l₀ : 0 ≤ A*diam+r₁ := by positivity
+  have r₀ : 0 ≤ A*diam+r₂ := by positivity
+  have size₁ : A*diam+r₁ ≤ (u:ℝ) :=
+    ((le_mul_of_one_le_left l₀ one).trans (le_add_of_nonneg_right r₀)).trans (pay.trans within)
+  have size₂ : A*diam+r₂ ≤ (u:ℝ) :=
+    (le_add_of_nonneg_left (mul_nonneg nn l₀)).trans (pay.trans within)
+  have sub (mat : FixedGaussianMaterial site) (q : Model) (r : ℝ)
+      (wide : Metric.closedBall q (8*(u:ℝ)) ⊆ mat.body)
+      (kept : mat.center ∈ Metric.closedBall q (6*(u:ℝ))) (bound : r≤(u:ℝ)) :
+      Metric.closedBall mat.center r ⊆ mat.body := by
+    intro z hz
+    apply wide (Metric.mem_closedBall.mpr ?_)
+    exact (dist_triangle _ mat.center _).trans (by
+      have h₁ := Metric.mem_closedBall.mp hz
+      have h₂ := Metric.mem_closedBall.mp kept
+      linarith only [h₁,h₂,bound,u.property])
+  have ball₁ := sub left q₁ r₁ wide₁ keep₁ (by linarith only [size₁,mul_nonneg nn nd])
+  have ball₂ := sub right q₂ r₂ wide₂ keep₂ (by linarith only [size₂,mul_nonneg nn nd])
+  obtain ⟨see₁,near₁⟩:=charged_return_touch_at site o left x₁ p r₁ diam δ A nn compare
+    carry seen₁ ball₁ touch₁ move₁ collar
+  obtain ⟨see₂,near₂⟩:=charged_return_touch_at site o right x₂ p r₂ diam δ A nn compare
+    carry seen₂ ball₂ touch₂ move₂ collar
+  have window (mat : FixedGaussianMaterial site) (q : Model) (r : ℝ)
+      (wide : Metric.closedBall q (8*(u:ℝ)) ⊆ mat.body)
+      (kept : mat.center ∈ Metric.closedBall q (6*(u:ℝ)))
+      (access : p∈mat.chart.source) (read : _root_.Dist.dist (mat.chart p) mat.center≤r) (bound : r≤(u:ℝ)) :
+      p∈site.window mat.source :=
+    mat.window ⟨mat.chart p,sub mat q r wide kept bound (Metric.mem_closedBall.mpr read),mat.chart.left_inv access⟩
+  have w₁ := window left q₁ (A*diam+r₁) wide₁ keep₁ see₁ near₁ size₁
+  have w₂ := window right q₂ (A*diam+r₂) wide₂ keep₂ see₂ near₂ size₂
+  have cz : left.center∈left.chart.target :=
+    left.target (ball₁ (Metric.mem_closedBall_self nr₁))
+  have refIn : ref∈left.chart.source := left.chart.map_target cz
+  have jump : (site.scale:ℝ)*_root_.Dist.dist (left.chart ref) (left.chart p)≤δ := by
+    rw [show left.chart ref=left.center from left.chart.right_inv cz,dist_comm]
+    exact (mul_le_mul_of_nonneg_left near₁ site.scale.property.le).trans collar₁
+  have zero : (site.scale:ℝ)*_root_.Dist.dist (left.chart p) (left.chart p)≤δ := by
+    rw [dist_self,mul_zero]
+    exact (mul_nonneg site.scale.property.le nd).trans collar
+  obtain ⟨seen,motion⟩:=compare site.center site.scale left.source right.source p p ref
+    w₂ w₁ refIn see₁ zero jump
+  change _root_.Dist.dist (right.chart ref) (right.chart p)≤A*_root_.Dist.dist (left.chart ref) (left.chart p) at motion
+  rw [show left.chart ref=left.center from left.chart.right_inv cz,dist_comm left.center] at motion
+  have distance : _root_.Dist.dist (right.chart ref) right.center ≤ halo :=
+    ((dist_triangle _ (right.chart p) _).trans
+      (add_le_add (motion.trans (mul_le_mul_of_nonneg_left near₁ nn)) near₂)).trans pay
+  have geom : right.chart ref∈Metric.closedBall q₂ (7*(u:ℝ)) := Metric.mem_closedBall.mpr
+    ((dist_triangle _ right.center _).trans (by
+      have h := Metric.mem_closedBall.mp keep₂
+      linarith only [distance,h,within]))
+  exact ⟨seen,geom,wide₂ (Metric.closedBall_subset_closedBall (by linarith only [u.property]) geom),distance⟩
+
 #print axioms chargedPhaseRegister
 #print axioms chargedWaveRegister
+#print axioms charged_slot_phase_germ
+#print axioms charged_closed_return_common_reference
 #print axioms original_charged_chart_displacement_near
 #print axioms original_charged_chart_displacement
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
