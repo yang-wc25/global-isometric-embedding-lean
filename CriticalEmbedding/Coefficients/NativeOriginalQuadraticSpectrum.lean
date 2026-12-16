@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum
 import CriticalEmbedding.Coefficients.NativeOriginalQuadraticHost
 
 /-! At one attained mark the opening curve meets the angular neighborhood
