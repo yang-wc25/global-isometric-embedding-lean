@@ -1108,6 +1108,101 @@ theorem elect_full_quartic_polar_history_at_first_entries (shapeOrder : ℕ)
   rw [fixed] at small
   exact ⟨small.trans hgeo,small.trans hpde⟩
 
+/-- Supply the two stage-zero entries after the actual block, chart collars,
+polar cover and charge have been selected, and before the metric allowance or
+any analytic request. Both inequalities concern the initial amplitude of the
+very same full-order history. They continue to hold for every later budget
+that retains its zeroth analytic allowance. -/
+theorem elect_observer_polar_history_at_first_entries (shapeOrder : ℕ) (observer : ℕ→ℕ)
+    (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    : let fullOrder:=max shapeOrder (max (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1) (observer 0))
+      ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+      ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
+      ∃ chosen : PhysicalTransferBlocks atlas,ObservedQuarticBlockPrices chosen comparison velocity ∧
+      (∀ r,CorrectionSourceObservation atlas (chosen.block r)
+        (max (quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) (observer r))) ∧
+      (let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+       ∀ r,firstMeasuredFeedbackOrder chosen G r=
+        quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
+      ∃ collar : PrefixChartCollars atlas bCount,
+      ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
+      ∀ geometricEntry pdeEntry : ℝ,0<geometricEntry → 0<pdeEntry →
+      ∃ mc:ℝ,∃ mcPos:0<mc,mc≤geometricEntry ∧ mc≤pdeEntry ∧ WeightMetricAllowance g atlas mc ∧
+      ∀ request:ℕ→ℝ,∀ req:∀ j,0<request j,
+        let initial:=weightInitialAllowance request mc
+        let hp:=weightInitialAllowance_pos req mcPos
+        let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+        let h₀ := installedQuarticAmplitude atlas chosen initial room positive
+        (0<h₀ ∧ h₀≤request 0 ∧ h₀≤geometricEntry ∧ h₀≤pdeEntry ∧
+          ∀ budget:ℕ→ℝ,budget 0=initial 0 →
+            installedQuarticAmplitude atlas chosen budget room positive=h₀ ∧
+            ∀ amplitude:ℝ,amplitude≤ installedQuarticAmplitude atlas chosen budget room positive →
+              amplitude≤geometricEntry ∧ amplitude≤pdeEntry) ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
+          ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+          ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+          ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+            OriginalTightFeedbackHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
+              (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) (names:=names) (rooms:=rooms)
+              L α axisPrice initialPrice fullOrder G observer charge fund upper lower stages
+              column bill hist fees held τ t A fee η u pl := by
+  intro fullOrder
+  let low₀ := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+  have firstWithin : max low₀ (observer 0) ≤ fullOrder := by
+    apply max_le
+    · exact (Nat.le_succ low₀).trans ((le_max_left _ _).trans (le_max_right _ _))
+    · exact (le_max_right _ _).trans (le_max_right _ _)
+  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩:=elect_observer_feedback_polar_history_before_request
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (atlas:=atlas) (names:=names) fullOrder observer firstWithin unitCutoff refSmooth refImm regular
+    ranged hsf hds hd outer layer (@firsts) hn hz solved prices
+  refine ⟨L,α,radius,hL,hα,hr,one,?_⟩
+  intro room positive within comparison velocity
+  obtain ⟨chosen,ordinary,source,collar,rooms,charge,chargePos,purchase⟩:=
+    buy room positive within comparison velocity
+  refine ⟨chosen,ordinary,source,?_,collar,rooms,charge,chargePos,?_⟩
+  · intro G k
+    apply firstMeasuredFeedbackOrder_full chosen
+    rw [(ordinary.prices 1).1]
+    change low₀≤G
+    exact ((le_max_left low₀ _).trans firstWithin).trans
+      ((Nat.le_succ fullOrder).trans (le_max_left _ _))
+  intro geometricEntry pdeEntry geoPos pdePos
+  let ceiling:=min geometricEntry pdeEntry
+  obtain ⟨mc,mcPos,mcUnder,metric,respond⟩:=purchase ceiling (lt_min geoPos pdePos)
+  refine ⟨mc,mcPos,mcUnder.trans (min_le_left _ _),mcUnder.trans (min_le_right _ _),metric,?_⟩
+  intro request req initial hp G h₀
+  obtain ⟨entry,history⟩:=respond request req
+  have hgeo:h₀≤geometricEntry:=entry.trans (min_le_left _ _)
+  have hpde:h₀≤pdeEntry:=entry.trans (min_le_right _ _)
+  have seed₀:=installedQuarticAmplitude_spec atlas chosen initial hp room positive
+  have initialBound:h₀≤ initial 0:=
+    seed₀.2.2.trans ((finiteExitCap_le_uniform atlas chosen initial room positive 0).trans
+      (physicalUniformThreshold_spec atlas chosen.block initial room positive hp 0).2.2.1)
+  have requested:initial 0≤request 0:=min_le_left _ _
+  refine ⟨⟨seed₀.1,initialBound.trans requested,hgeo,hpde,?_⟩,history⟩
+  intro budget sameZero
+  have fixed:installedQuarticAmplitude atlas chosen budget room positive=h₀:=
+    installedQuarticAmplitude_initial_congr atlas chosen budget initial room positive sameZero
+  refine ⟨fixed,?_⟩
+  intro amplitude small
+  rw [fixed] at small
+  exact ⟨small.trans hgeo,small.trans hpde⟩
+
+#print axioms elect_observer_polar_history_at_first_entries
+
 /-- Forget the optional first-amplitude cap, preserving the purchased high order. -/
 theorem elect_full_quartic_polar_history (shapeOrder : ℕ)
     (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
