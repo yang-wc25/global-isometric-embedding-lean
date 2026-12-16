@@ -2438,6 +2438,93 @@ theorem OriginalRoomQuarticIteration.with_successor_entries
           ((min_le_left _ _).trans cap)))
 
 include hh in
+/-- Intersect only the early budgets of the ordinary and observer readers.
+The room index, center, state, and signed node are still the original ones. -/
+theorem OriginalRoomQuarticIteration.with_successor_entries_and_observer
+    (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (L α₀ tol : ℝ)
+    (paid:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
+      (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+      (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+      tensor basis₀ metric coords chart law support r requestCaps guard positive starts L α₀ tol)
+    (entries:ℕ→ℝ) (entryPos:∀ k,0<entries k) (highOrder : ℕ→ℕ)
+    (observer : ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,∃ caps : ℕ→ℝ,
+      (∀ r,0<caps r) ∧ caps 0=requestCaps 0 ∧
+      ∀ r (p : State),
+        PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+          ((terminalWidth:ℝ)*αt) r p →
+        p.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+        p.amplitude≤finiteExitCap atlas blocks caps guard positive r →
+        ‖p.low atlas centers terminalWidth‖≤guard →
+        PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard r
+          (max (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r)) (highOrder r)) p) :
+  ∃ slot : M→M,(∀ x,slot x∈rooms.centers ∧ atlas.chart (rooms.chart (slot x)) x∈roomBase (slot x)) ∧
+  ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,∃ budget : ℕ→ℝ,
+      (∀ k,0<budget k ∧ budget k≤requestCaps k) ∧ budget 0=requestCaps 0 ∧
+      installedQuarticAmplitude atlas blocks budget guard positive=
+        installedQuarticAmplitude atlas blocks requestCaps guard positive ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout budget guard positive ∧
+      ∀ x : M,∃ y : Model,
+        let a := slot x
+        let i := rooms.chart a
+        centers i+(terminalWidth:ℝ) • y=atlas.chart i x ∧
+        y∈(funded i (centers i) (starts i (centers i))).point ⁻¹' roomBase a ∧
+        ∃ hx : x∈(extChartAt IM (chart i)).source,∀ stage (state : State),
+          PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+            ((terminalWidth:ℝ)*αt) stage state →
+          state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+          state.amplitude≤finiteExitCap atlas blocks budget guard positive stage →
+          ‖state.low atlas centers terminalWidth‖≤guard →
+          state.amplitude≤(if stage=0 then installedQuarticAmplitude atlas blocks requestCaps guard positive else entries stage) ∧
+          PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+            (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
+          PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+            (max (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage))
+              (highOrder stage)) state ∧
+          let measured := physicalShapeJetAt
+            (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
+          rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
+          _root_.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+            originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
+  obtain ⟨slot,member,serve⟩:=OriginalRoomQuarticIteration.with_successor_entries
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
+    (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    tensor basis₀ metric coords chart law support r requestCaps guard positive starts L α₀ tol
+    paid entries entryPos
+  refine ⟨slot,member,?_⟩
+  intro centers
+  obtain ⟨small,ordinary,under,zero,_,table,read⟩:=serve centers
+  obtain ⟨_,high,highPos,highZero,readHigh⟩:=observer centers
+  let budget : ℕ→ℝ := fun k => min (ordinary k) (high k)
+  have ordinaryLe (k : ℕ) : budget k ≤ ordinary k := min_le_left _ _
+  have highLe (k : ℕ) : budget k ≤ high k := min_le_right _ _
+  have first : budget 0 = requestCaps 0 := by simp only [budget,zero,highZero,min_self]
+  refine ⟨small,budget,fun k => ⟨lt_min (under k).1 (highPos k),(ordinaryLe k).trans (under k).2⟩,
+    first,installedQuarticAmplitude_initial_congr atlas blocks budget requestCaps guard positive first,?_,?_⟩
+  · intro stage amp w ha entry wp wone i k hk horder y hy
+    exact table stage amp w ha (entry.trans
+      (finiteExitCap_mono atlas blocks budget ordinary guard positive ordinaryLe (stage+1)))
+      wp wone i k hk horder y hy
+  · intro x
+    obtain ⟨y,coord,yV,hx,atState⟩:=read x
+    refine ⟨y,coord,yV,hx,?_⟩
+    intro stage state standard amp entered low
+    have useOrdinary := entered.trans
+      (finiteExitCap_mono atlas blocks budget ordinary guard positive ordinaryLe stage)
+    have useObserver := entered.trans
+      (finiteExitCap_mono atlas blocks budget high guard positive highLe stage)
+    obtain ⟨enteredLocal,lowSource,kernel,close⟩ :=
+      atState stage state standard amp useOrdinary low
+    exact ⟨enteredLocal,lowSource,readHigh stage state standard amp useObserver low,kernel,close⟩
+
+include hh in
 private theorem refined_signed_iteration_data
     (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
@@ -5996,7 +6083,7 @@ include hh rawSmooth in
 /-- The initial-normal receipt and the same affine frame yield the uniform
 price two at every order requested by the actual MTJ source. The price of the
 unnormalized slope enters the amplitude threshold for the two physical bands. -/
-theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrades n) (flight : Bool := true) (basis₀ : Basis (Fin n) ℝ Model)
+theorem reached_mtj_frame_on_sampled_band_at_source_order (flight : Bool := true) (basis₀ : Basis (Fin n) ℝ Model)
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
@@ -6008,15 +6095,13 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
     (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
     (L α₀:ℝ) (hα:0<α₀) :
     ∃ Kfast>0,∀ K tol:ℝ,∃ Λ>0,∃ Q₁>0,
-      ∀ (stage m:ℕ) (b η:ℝ),0<b → 0<η →
-      let returns := nativeGridFeedbackDepth n stage
-      let J := quarticFeedbackBase (grades.grade stage m) returns (0:Fin 2).castSucc+3
+      ∀ (stage J:ℕ) (b η:ℝ),0<b → 0<η →
       ∃ entry>0,∀ a∈rooms.centers,
-      ∀ (centers:«ι»→Model) (start:Local) (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
+      ∀ (centers:«ι»→Model) (start:Local) (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ) (order:ℕ),
       PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
         ((terminalWidth:ℝ)*αt) stage state →
       PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ low stage
-        (quarticFeedbackOrder m returns) state →
+        order state → max 1 J+1≤order →
       (blocks.block stage).ε=blockExponent stage/2048 →
       state.amplitude≤entry →
       let i := rooms.chart a
@@ -6080,7 +6165,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
   intro K tol
   obtain ⟨Λ,hΛ,Q₁,hQ,atState⟩ := buy K tol
   refine ⟨Λ,hΛ,Q₁,hQ,?_⟩
-  intro stage m b η hb hη returns J
+  intro stage J b η hb hη
   let P:=max L 1
   have hP:0≤P:=zero_le_one.trans (le_max_right _ _)
   obtain ⟨C,hC,frameBudget⟩ := exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame J α₀ P hα hP
@@ -6094,7 +6179,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
   obtain ⟨radius,positive,radiusFee⟩ := feedback_flight_radius_cap stage b Q₁ gap (min 1 η) hb hQ.le hgap targetPos
   let entry:=min radius (fixedSourceThreshold (b*(1+W)) gain (min 1 η))
   refine ⟨entry,lt_min positive (fixedSourceThreshold_spec hM hg targetPos).1,?_⟩
-  intro a ha centers start small state low standard source exp enter i native e β σ Fn Din pair Fbar
+  intro a ha centers start small state low order standard source enough exp enter i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column initial y inner N yN affine value jet
     metric early old fast «near» G ref row
   let O := (fun z:Model=>centers i+(terminalWidth:ℝ)•z) ⁻¹'
@@ -6122,9 +6207,8 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
   have ratio : d/β≤1 := (le_mul_of_one_le_left (div_nonneg hd.le bw.le) (by linarith only [hW] : 1≤1+W)).trans
     (whole.trans (min_le_left _ _))
   have fits : d≤β := (div_le_one bw).mp ratio
-  have many := (grades.orders stage m).2
   obtain ⟨coercive,slopes,_⟩ := normalized_native_shape_budget_at_source_order atlas centers terminalWidth
-    small blocks.block g Fout αt L α₀ low stage state _ source J (by dsimp only [J,returns]; omega)
+    small blocks.block g Fout αt L α₀ low stage state order source J enough
     ⟨β,bw⟩ bu (Or.inr le_rfl) i O (fun _ hz=>(inside hz).1)
   let off := (terminalWidth:ℝ)⁻¹ • Fbar ((pull i) (centers i))
   have centered : (fun z=>(terminalWidth:ℝ)⁻¹ • G z-off)=f₁ := by
@@ -6206,6 +6290,199 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
     | succ k => exact ((high (k+1) hk (Nat.zero_lt_succ k) z hz).trans
         (min_le_left _ _)).trans (by norm_num)
 
+
+
+include hh rawSmooth in
+/-- The original material order spends the same independently ordered frame purchase. -/
+theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrades n) (flight : Bool := true) (basis₀ : Basis (Fin n) ℝ Model)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (L α₀:ℝ) (hα:0<α₀) :
+    ∃ Kfast>0,∀ K tol:ℝ,∃ Λ>0,∃ Q₁>0,
+      ∀ (stage m:ℕ) (b η:ℝ),0<b → 0<η →
+      let returns := nativeGridFeedbackDepth n stage
+      let J := quarticFeedbackBase (grades.grade stage m) returns (0:Fin 2).castSucc+3
+      ∃ entry>0,∀ a∈rooms.centers,
+      ∀ (centers:«ι»→Model) (start:Local) (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+        ((terminalWidth:ℝ)*αt) stage state →
+      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ low stage
+        (quarticFeedbackOrder m returns) state →
+      (blocks.block stage).ε=blockExponent stage/2048 →
+      state.amplitude≤entry →
+      let i := rooms.chart a
+      let native := TransferAtlas.ofBufferedScalarAtlas atlas centers terminalWidth small
+      let e := native.chart i
+      let β := state.width*state.amplitude^(blocks.block stage).ε
+      let σ := (terminalWidth:ℝ)*αt
+      let Fn := installedPosition Fout state.position σ
+      let Din := originalTransferDemand g Fn σ state.amplitude
+      let pair := smoothedCorrectionPair (blocks.block stage).grade β native.part native.chart
+        native.cutoff state.position Din
+      let Fbar := installedPosition Fout pair.1 σ
+      let w₀ := funded i (centers i) start
+      let V := w₀.point ⁻¹' roomBase a
+      let w := workingShapeWindow w₀ V V
+      let frame := actualFrame a i w
+      let f₀ := nativePosition (Fout ∘ (pull i)) (centers i) terminalWidth
+      let f₁ := nativePosition (Fbar ∘ (pull i)) (centers i) terminalWidth
+      let base := terminalCarrierFrame w frame
+      let strength₁ := terminalHeldStrength frame w.C
+      let moved := carrierTransportedFrame f₀ f₁ base
+      let actual := fun z => (moved z).comp (strength₁ z)
+      let field := smoothed₀ terminalWidth a centers start small stage state
+      OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      ∀ y∈V,∀ (N:NormalMeanChart Fibre qFrame Fbar e σ),y∈N.domain →
+        AffineMeasuredShapeChart tensor Fbar e σ y actual N →
+        N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
+      ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
+      let old := originalModel₀ terminalWidth i a (centers i) y
+      let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
+      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      let G := Fbar ∘ (e.symm:Model→M)
+      let ref := fun z=>(firstJetNormal (fderiv ℝ G z)).starProjection.comp (actual y)
+      let row := physicalMaterialShapeRow tensor σ G ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
+      ∃ l:Model→L[ℝ](ObsOut→L[ℝ]ObsOut),
+        N.row=(fun z=>(ContinuousLinearMap.id ℝ ObsOut+l (z-y)).comp (row z)) ∧
+        N.frame=(fun z=>(ref z).comp (ContinuousLinearMap.id ℝ ObsOut+l (z-y)).adjoint) ∧
+        ‖l‖≤Λ ∧ ‖fderiv ℝ field y‖≤tol+Kfast ∧ ∀ (par:PhysicalFeedbackParameters n stage)
+          (x:ℝ), sampledFeedbackBand flight par x →
+          let d:=b*Real.sqrt (state.amplitude^x)
+          let Z:=Metric.closedBall y d
+          ∃ hd:0<d, (∀ z∈Z,‖fderiv ℝ N.frame z‖≤Q₁) ∧
+            (∀ z∈Z,‖N.frame z-N.frame y‖≤η ∧
+              ‖N.frame z‖≤2 ∧ ∀v:ObsOut,(strength⁻¹-η)*‖v‖≤‖N.frame z v‖) ∧
+            (∀ k≤J,0<k → ∀ z∈Z,d^k*‖iteratedFDeriv ℝ k N.frame z‖≤η) ∧
+            WeightedJetBound J ⟨d,hd⟩ Z N.frame 2 := by
+  obtain ⟨Kfast,kp,observed⟩:=reached_mtj_frame_on_sampled_band_at_source_order (flight:=flight)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
+    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth)
+    (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
+    (tensor:=tensor) (blocks:=blocks) basis₀ chart charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα
+  refine ⟨Kfast,kp,?_⟩
+  intro K tol
+  obtain ⟨Λ,Λpos,Q₁,Qpos,use⟩:=observed K tol
+  refine ⟨Λ,Λpos,Q₁,Qpos,?_⟩
+  intro stage m b η hb hη returns J
+  obtain ⟨entry,positive,spend⟩:=use stage J b η hb hη
+  refine ⟨entry,positive,?_⟩
+  intro a ha centers start small state low standard source exp entered
+  have ledger := (grades.orders stage m).2
+  exact spend a ha centers start small state low (quarticFeedbackOrder m returns) standard source
+    (by dsimp only [J,returns]; omega) exp entered
+
+include hh rawSmooth in
+/-- Buy the higher row, unweighted row derivative, and frame on the one
+actual affine chart, at the original interpolation-band length. -/
+theorem reached_affine_observer_on_sampled_band (flight : Bool := true) (basis₀ : Basis (Fin n) ℝ Model)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (L α₀:ℝ) (hα:0<α₀) :
+    ∃ Kfast>0,∀ (J:ℕ),1≤J → ∀ (stage:ℕ) (K tol η b:ℝ), 0<η → 0<b →
+      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+        (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ) (order:ℕ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+        ((terminalWidth:ℝ)*αt) stage state →
+      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ low stage order state →
+      (blocks.block stage).ε=blockExponent stage/2048 →
+      J+514≤order → state.amplitude≤entry →
+      let i := rooms.chart a
+      let native := TransferAtlas.ofBufferedScalarAtlas atlas centers terminalWidth small
+      let e := native.chart i
+      let β := state.width*state.amplitude^(blocks.block stage).ε
+      let σ := (terminalWidth:ℝ)*αt
+      let Fn := installedPosition Fout state.position σ
+      let Din := originalTransferDemand g Fn σ state.amplitude
+      let pair := smoothedCorrectionPair (blocks.block stage).grade β native.part native.chart
+        native.cutoff state.position Din
+      let Fbar := installedPosition Fout pair.1 σ
+      let w₀ := funded i (centers i) start
+      let V := w₀.point ⁻¹' roomBase a
+      let w := workingShapeWindow w₀ V V
+      let frame := actualFrame a i w
+      let f₀ := nativePosition (Fout ∘ (pull i)) (centers i) terminalWidth
+      let f₁ := nativePosition (Fbar ∘ (pull i)) (centers i) terminalWidth
+      let base := terminalCarrierFrame w frame
+      let strength₁ := terminalHeldStrength frame w.C
+      let moved := carrierTransportedFrame f₀ f₁ base
+      let actual := fun z => (moved z).comp (strength₁ z)
+      let field := smoothed₀ terminalWidth a centers start small stage state
+      OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+        (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+        (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      ∀ y:Model,y∈V → ∀ (N:NormalMeanChart Fibre qFrame Fbar e σ), y∈N.domain →
+      AffineMeasuredShapeChart tensor Fbar e σ y actual N →
+      N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
+      ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
+      let old := originalModel₀ terminalWidth i a (centers i) y
+      let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
+      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
+        sampledFeedbackBand flight par x →
+        let t := b * Real.sqrt (state.amplitude^x)
+        let B₁ := Metric.closedBall y t
+        ∃ ht:0<t,
+          WeightedJetBound J ⟨t,ht⟩ B₁ N.row (tol+Kfast+η) ∧
+          WeightedJetBound J ⟨t,ht⟩ B₁ (fderiv ℝ N.row) (tol+Kfast+η) ∧
+          WeightedJetBound J ⟨t,ht⟩ B₁ N.frame 2 := by
+  obtain ⟨Kfast,kp,rowsAt⟩ := reached_affine_row_on_sampled_band (flight:=flight)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+    (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (tensor:=tensor) (blocks:=blocks)
+    basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα
+  obtain ⟨_,_,framesAt⟩ := reached_mtj_frame_on_sampled_band_at_source_order (flight:=flight)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+    (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (tensor:=tensor) (blocks:=blocks)
+    basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα
+  refine ⟨Kfast,kp,?_⟩
+  intro J j1 stage K tol η b hp hb
+  obtain ⟨entryR,entryRpos,spendRow⟩:=rowsAt J j1 stage K tol η b hp hb
+  obtain ⟨_,_,_,_,frameOrder⟩:=framesAt K tol
+  obtain ⟨entryF,entryFpos,spendFrame⟩:=frameOrder stage J b η hb hp
+  refine ⟨min entryR entryF,lt_min entryRpos entryFpos,?_⟩
+  intro a ha centers start small state low order standard source exp ordered enter i native e β σ Fn Din pair Fbar
+    w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y center N yN affine
+    rowEq slopeEq metric early old fast «near» par x band t B₁
+  obtain ⟨ht,_,_,rows,_,_,slopes⟩:=
+    spendRow a ha centers start small state low order standard source exp ordered
+      (enter.trans (min_le_left _ _)) columns y center N affine rowEq slopeEq metric early «near» par x band
+  have first : FullMetricRowJetPrice metric 1 K (field y) :=
+    ⟨early.1,early.2.1,early.2.2.1,fun d hd=>early.2.2.2 d (by omega)⟩
+  obtain ⟨_,_,_,_,_,later⟩:=spendFrame a ha centers start small state low order standard source
+    (by omega) exp (enter.trans (min_le_right _ _)) columns normals y center N yN affine
+    rowEq slopeEq metric first «near»
+  obtain ⟨_,_,_,_,frames⟩:=later par x band
+  exact ⟨ht,rows,slopes,frames⟩
 
 include hh rawSmooth in
 theorem reached_mtj_frame_on_sampled_band (flight : Bool := true) (basis₀ : Basis (Fin n) ℝ Model)
@@ -26605,6 +26882,221 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 include hh rawSmooth in
+/-- Spend the independently prepaid observer on the material room selected
+by the original low stage. The node, template, and mean receipt are retained. -/
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windows_with_rows_and_observer (keepRows : Bool) (observer : ℕ→ℕ) (observerPositive : ∀k,1≤observer k) (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (L α₀:ℝ) (hα:0<α₀) (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
+    (positive:∀ Q:Vg,Q≠0→0<met Q Q)
+    (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (cash:anchors.PrepaidGaussianBounds 3) {tol physical γ scalar:ℝ} {m₂:ℕ}
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar m₂)
+    (allStages:quote.AngularStageLaw (anchors:=anchors) sampleAll)
+    (ht:0<tol) (within:tol≤δ₁/8) :
+      let M₀:=quote.M₀
+      let K₀:=quote.K₀
+      let K₁:=quote.K₁
+      let price:=quote.price
+      let λ:=quote.λ
+      let gaussianValue:=quote.gaussianValue
+      ∃ angularCap>0,
+      ∃ η>0,η+tol≤δ₁/2 ∧
+        (‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2 ∧
+      ∃ Kfast>0,∃ KfastObs>0,∀ stage m₁:ℕ,
+      let returns:=nativeGridFeedbackDepth n stage
+      let J:=quarticFeedbackBase (grades.grade stage m₁) returns (0:Fin 2).castSucc+3
+      ∃ K>0,∀ b:ℝ,0<b →
+      ∃ pJ>0,MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J pJ a) ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      let R:=max 1 (tol+Kfast+η)
+      let host:=max (max anchors.stemBudget (max R R)) 2
+      let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
+      let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)
+      let slow:=max columnFee (max readerFee 1)
+      1≤slow ∧ ∃ unit:ℝ≥0,
+      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+        (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+        ((terminalWidth:ℝ)*αt) stage state →
+      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ low stage (quarticFeedbackOrder m₁ returns) state →
+      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ low stage
+        (max (quarticFeedbackOrder m₁ returns) (observer stage+514)) state →
+      (blocks.block stage).ε=blockExponent stage/2048 →
+      state.amplitude≤entry →
+      let i := rooms.chart a
+      let native := TransferAtlas.ofBufferedScalarAtlas atlas centers terminalWidth small
+      let e := native.chart i
+      let β := state.width*state.amplitude^(blocks.block stage).ε
+      let σ := (terminalWidth:ℝ)*αt
+      let Fn := installedPosition Fout state.position σ
+      let Din := originalTransferDemand g Fn σ state.amplitude
+      let pair := smoothedCorrectionPair (blocks.block stage).grade β native.part native.chart
+        native.cutoff state.position Din
+      let Fbar := installedPosition Fout pair.1 σ
+      let w₀ := funded i (centers i) start
+      let V := w₀.point ⁻¹' roomBase a
+      let w := workingShapeWindow w₀ V V
+      let frame := actualFrame a i w
+      let f₀ := nativePosition (Fout ∘ (pull i)) (centers i) terminalWidth
+      let f₁ := nativePosition (Fbar ∘ (pull i)) (centers i) terminalWidth
+      let base := terminalCarrierFrame w frame
+      let strength₁ := terminalHeldStrength frame w.C
+      let moved := carrierTransportedFrame f₀ f₁ base
+      let actual := fun z => (moved z).comp (strength₁ z)
+      let field := originalSmoothedPolarOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+        (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+        (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) j₀ blocks a centers start small stage state
+      OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      ∀ y:Model,y∈V → ∀ xm:M,∀ hx:xm∈(extChartAt IM (chart i)).source,
+      centers i+(terminalWidth:ℝ) • y∈(extChartAt IM (chart i)).target →
+      (extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm →
+      OriginalTrueKernelNodes (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
+        (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth)
+        (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i xm hx (field y) (fderiv ℝ field y) →
+      let old:=originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+        (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (terminalWidth:=terminalWidth) j₀ i a (centers i) y
+      let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+        (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
+      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
+        (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
+        MaterialAngularScales sampleAll r fun angularScale =>
+        let exponent:=band-2*par.β-2*loss
+        let t:=(1+b)*Real.sqrt (state.amplitude^exponent)
+        let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
+        ∃ ht:0<t,∃ N:NormalMeanChart Vg qFrame Fbar e σ,
+          AffineMeasuredShapeChart j₀ Fbar e σ y actual N ∧
+          N.stress=j₀ ∧ N.metric=(fun _=>met) ∧ N.row y=field y ∧ fderiv ℝ N.row y=fderiv ℝ field y ∧
+          ∃ P:MaterialHaarRoom (laws i) (bodies i) N y,P.window=Metric.ball y t ∧
+            EqOn N.forcing source P.window ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
+            ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
+              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
+              Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
+              ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
+                (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),
+                Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
+                W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
+                MaterialEstimateWithRows keepRows (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
+                  WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow)
+                  (PurchasedNormalRowBounds N met J W.domain t R K) ∧
+                P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue ∧
+                (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
+                  P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*jointFee*
+                    (1+((J:ℝ)+1)*max (r*max angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
+                (∀ (win:MixedPriceGeometry atlas) (slopePos:0<αt) (slopeOne:αt≤1)
+                  (fine:ℝ) (finePos:0≤fine) (smallFine:2*fine≤blockExponent stage/4096)
+                  (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
+                  (blocks.block stage).grade=Checks.outputGrade (blockExponent stage) →
+                  let site:=physicalMixedSite atlas win centers terminalWidth small (blocks.block stage) g Fout
+                    smoothFout αt slopePos slopeOne stage fine finePos smallFine state phase wave
+                  let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
+                    Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+                  P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit:ℝ) true) ∧
+                ∀ (v : {s : ℝ // 0<s}), (v:ℝ)≤2*t → ∀ Z⊆W.domain,
+                  WeightedJetBound (observer stage) v Z N.row (tol+KfastObs+η) ∧
+                  WeightedJetBound (observer stage) v Z (fderiv ℝ N.row) (tol+KfastObs+η) ∧
+                  WeightedJetBound (observer stage) v Z N.frame 2 := by
+  classical
+  intro M₀ K₀ K₁ price λ gaussianValue
+  obtain ⟨angularCap,hcap,η,hη,fit,margin,Kfast,hfast,buy⟩:=
+    quote.material_stage_windows_with_rows (keepRows:=keepRows) (sampleAll:=sampleAll) (grades:=grades)
+    (interpolation:=interpolation)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+    (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout
+    positive isHaar compact mass cash allStages ht within
+  obtain ⟨KfastObs,hfastObs,observed⟩ :=
+    reached_affine_observer_on_sampled_band (flight:=true) (tensor:=j₀)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+    (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα
+  obtain ⟨readers,_⟩:=cash
+  refine ⟨angularCap,hcap,η,hη,fit,margin,Kfast,hfast,KfastObs,hfastObs,?_⟩
+  intro stage m₁ returns J
+  obtain ⟨K,hK,serve⟩:=buy stage m₁
+  obtain ⟨Kobs,hKobs,readAt⟩:=readers (observer stage+513)
+  refine ⟨K,hK,?_⟩
+  intro b hb
+  obtain ⟨pJ,hpJ,jets,jointFee,jointPos,coefficient,one,unit,entry,entryPos,windowAt⟩:=serve b hb
+  let factor := 2*(1+b)
+  have factorPos : 0<factor := by dsimp only [factor]; positivity
+  obtain ⟨entryObs,entryObsPos,observeAt⟩:=observed (observer stage) (observerPositive stage)
+    stage Kobs tol η factor hη factorPos
+  refine ⟨pJ,hpJ,jets,jointFee,jointPos,coefficient,one,unit,min entry entryObs,lt_min entryPos entryObsPos,?_⟩
+  intro a ha centers start small state low standard source highSource exp entered
+    i native e β σ Fn Din pair Fbar w₀ V w frame f₀ f₁ base strength₁ moved actual field
+    columns normals y hy xm hx atChart atPoint nodes old fast «near» par band loss bandLabel lossNN lossPaid
+  have rooms := windowAt a ha centers start small state low standard source exp
+    (entered.trans (min_le_left _ _)) columns normals y hy xm hx atChart atPoint nodes «near»
+    par band loss bandLabel lossNN lossPaid
+  apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+  intro angularScale aFit fixed exponent t lead
+  obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,graph,menu,receipt,W,roomOK,eqWindow,
+    signed,paid,damping,coeff,mean⟩:=MaterialAngularScales.take rooms angularScale aFit fixed
+  refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,graph,menu,receipt,W,roomOK,eqWindow,
+    signed,paid,damping,coeff,mean,?_⟩
+  have close : ‖field y-old‖≤δ₁/2 := by
+    rw [←dist_eq_norm]
+    have less : _root_.dist (field y) old < tol :=
+      (le_max_left (_root_.dist (field y) old) (_root_.dist (fderiv ℝ field y) fast)).trans_lt «near»
+    exact less.le.trans (le_trans (le_add_of_nonneg_left hη.le) fit)
+  have center := original_mean_reader_at_reached_row (tensor:=j₀)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+    (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
+    basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw met
+    (observer stage+513) (δ₁/2) Kobs (readAt (δ₁/2) (half_le_self δpos.le))
+    terminalWidth a (centers i) y hy (field y) close
+  obtain ⟨htObs,rows,slopes,frames⟩:=observeAt a ha centers start small state low _
+    standard highSource exp (le_max_right _ _) (entered.trans (min_le_right _ _))
+    columns normals y hy N (P.inDomain P.atCenter) aff val der met center.1 «near»
+    par exponent (materialWindowLoss.band par bandLabel lossPaid)
+  have doubled : factor*Real.sqrt (state.amplitude^exponent)=2*t := by
+    dsimp only [factor,t]
+    ring
+  intro v fits Z seen
+  have sub : Z⊆Metric.closedBall y (factor*Real.sqrt (state.amplitude^exponent)) := by
+    rw [doubled]
+    exact seen.trans (by
+      rw [eqWindow,window]
+      exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [ht])))
+  have grow {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C] (f : Model→C) (R : ℝ)
+      (j : WeightedJetBound (observer stage) ⟨_,htObs⟩
+        (Metric.closedBall y (factor*Real.sqrt (state.amplitude^exponent))) f R) :
+      WeightedJetBound (observer stage) v Z f R := by
+    refine ⟨j.1,?_⟩
+    intro k hk z hz
+    exact (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ v.property.le (fits.trans_eq doubled.symm) k) (norm_nonneg _)).trans
+      (j.2 k hk z (sub hz))
+  exact ⟨grow _ _ rows,grow _ _ slopes,grow _ _ frames⟩
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+include hh rawSmooth in
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windows_with_orders (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
@@ -27196,6 +27688,124 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
+/-- The original marked room retains an independently paid high spatial observation. -/
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWithRowPricesAndObserver
+    (keepRows : Bool) (rowCost inverseCost observerCost : ℕ → ℝ) (observer : ℕ→ℕ)
+    (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) (keepSection:Bool:=false) : Prop :=
+    let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+    let R₀:=max 1 (tol+quote.Kfast+quote.η)
+    let host₀:=max (max anchors.stemBudget (max R₀ R₀)) 2
+    let slow₀:=max ((J₀.factorial:ℝ)*quote.pJ*(1+((J₀:ℝ)+1)*host₀)^J₀)
+      (max (‖met.symm.toContinuousLinearMap‖*((J₀.factorial:ℝ)*quote.K*(1+((J₀:ℝ)+1)*R₀)^J₀)) 1)
+    let joint₀:=(J₀.factorial:ℝ)*quote.jointFee*
+      (1+((J₀:ℝ)+1)*max (r*max quote.angularCap 1) host₀)^J₀
+    let valueBound:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+    ∃ slow jointCost:ℕ→ℝ,∃ unit:ℕ→ℝ≥0,
+      slow 0=slow₀ ∧ jointCost 0=joint₀ ∧ unit 0=quote.unit ∧
+      (∀ j,1≤slow j) ∧
+      ∃ slot:M→M,(∀ x,slot x∈rooms.centers ∧ atlas.chart (rooms.chart (slot x)) x∈roomBase (slot x)) ∧
+      ∀ centers:«ι»→Model,∃ small:(terminalWidth:ℝ)≤1,∃ budget:ℕ→ℝ,
+        (∀ j,0<budget j ∧ budget j≤requestCaps j) ∧ budget 0=requestCaps 0 ∧
+        installedQuarticAmplitude atlas blocks budget guard gpos=
+          installedQuarticAmplitude atlas blocks requestCaps guard gpos ∧
+        EndpointReferenceTable atlas blocks centers terminalWidth Fout budget guard gpos ∧
+        ∀ xm:M,∃ y:Model,let a:=slot xm
+        let i:=rooms.chart a
+        centers i+(terminalWidth:ℝ) • y=atlas.chart i xm ∧
+        ∃ hx:xm∈(extChartAt IM (chart i)).source,∀ stage (state:State),
+        PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+          ((terminalWidth:ℝ)*αt) stage state →
+        state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard gpos →
+        state.amplitude≤finiteExitCap atlas blocks budget guard gpos stage →
+        ‖state.low atlas centers terminalWidth‖≤guard →
+        let J:=quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
+          (0:Fin 2).castSucc+3
+        let native := TransferAtlas.ofBufferedScalarAtlas atlas centers terminalWidth small
+        let e := native.chart i
+        let β := state.width*state.amplitude^(blocks.block stage).ε
+        let σ := (terminalWidth:ℝ)*αt
+        let Fn := installedPosition Fout state.position σ
+        let Din := originalTransferDemand g Fn σ state.amplitude
+        let pair := smoothedCorrectionPair (blocks.block stage).grade β native.part native.chart
+          native.cutoff state.position Din
+        let Fbar := installedPosition Fout pair.1 σ
+        let w₀ := funded i (centers i) (starts i (centers i))
+        let V := w₀.point ⁻¹' roomBase a
+        let w := workingShapeWindow w₀ V V
+        let frame := actualFrame a i w
+        let f₀ := nativePosition (Fout ∘ (pull i)) (centers i) terminalWidth
+        let f₁ := nativePosition (Fbar ∘ (pull i)) (centers i) terminalWidth
+        let base := terminalCarrierFrame w frame
+        let strength₁ := terminalHeldStrength frame w.C
+        let moved := carrierTransportedFrame f₀ f₁ base
+        let actual := fun z => (moved z).comp (strength₁ z)
+        let field := originalSmoothedPolarOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+          (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+          (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+          (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) j₀ blocks a centers (starts i (centers i)) small stage state
+        let old:=originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+          (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+          (terminalWidth:=terminalWidth) j₀ i a (centers i) y
+        let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+          (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+          (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
+        PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+          (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
+        (Surjective (field y) ∧ OriginalTrueKernelNodes
+          (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
+          (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth)
+          (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i xm hx
+          (field y) (fderiv ℝ field y)) ∧
+        _root_.dist (physicalShapeJetAt field y) (old,fast)<tol ∧
+        ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
+          (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
+          useAngle stage state.amplitude fun angularScale =>
+          let exponent:=band-2*par.β-2*loss
+          let t:=(1+flight stage)*Real.sqrt (state.amplitude^exponent)
+          let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
+          ∃ ht:0<t,∃ N:NormalMeanChart Vg qFrame Fbar e σ,
+            AffineMeasuredShapeChart j₀ Fbar e σ y actual N ∧
+            N.stress=j₀ ∧ N.metric=(fun _=>met) ∧ N.row y=field y ∧ fderiv ℝ N.row y=fderiv ℝ field y ∧
+            ∃ P:MaterialHaarRoom (laws i) (bodies i) N y,P.window=Metric.ball y t ∧
+              EqOn N.forcing source P.window ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
+              ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
+                (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
+                Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
+                ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
+                  valueBound (γ/2),
+                  Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
+                  W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
+                  MaterialEstimateWithRows keepRows (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
+                    WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) (slow stage))
+                    (PurchasedNormalRowBounds N met J W.domain t (rowCost stage) (inverseCost stage) ∧
+                      menu.RegisteredRawWindowWithin anchors hx _ _ _ (if keepSection then δ₁ else r)) ∧
+                  P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue ∧
+                  (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
+                    P.JointCoefficientPrice J bslow Z (jointCost stage)) ∧
+                  (∀ (degree m:ℕ) (price coord:ℝ),book.GaussianJets δ₁ 3 (degree+1+m) price →
+                    1≤coord → ‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord →
+                    ‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord →
+                    (∀ j:Fin P.count,nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j)) →
+                    P.FrozenMomentResponses degree m price coord ∧ P.FrozenAngularJets (degree+1+m) price) ∧
+                  (∀ (win:MixedPriceGeometry atlas) (slopePos:0<αt) (slopeOne:αt≤1)
+                    (fine:ℝ) (finePos:0≤fine) (smallFine:2*fine≤blockExponent stage/4096)
+                    (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
+
+                    let site:=physicalMixedSite atlas win centers terminalWidth small (blocks.block stage) g Fout
+                      smoothFout αt slopePos slopeOne stage fine finePos smallFine state phase wave
+                    let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
+                      Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+                    P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit stage:ℝ) true) ∧
+                  ∀ (v : {x : ℝ // 0<x}), (v:ℝ)≤2*t → ∀ Z⊆W.domain,
+                    WeightedJetBound (observer stage) v Z N.row (observerCost stage) ∧
+                    WeightedJetBound (observer stage) v Z (fderiv ℝ N.row) (observerCost stage) ∧
+                    WeightedJetBound (observer stage) v Z N.frame 2
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWithOrders
     (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
@@ -27650,6 +28260,233 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
     intro win slopePos slopeOne fine finePos fineBound phase wave
     simpa only [units,if_neg initial] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices stage).1
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+include hh rawSmooth in
+/-- Read the higher priced scene at the original marked room, before the
+window is passed to the native radial conversion, without a second ballot. -/
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_with_row_prices_and_observer
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (L α₀:ℝ) (hα:0<α₀) (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
+    (positive:∀ Q:Vg,Q≠0→0<met Q Q)
+    (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (cash:anchors.PrepaidGaussianBounds 3) (tol:ℝ) (ht:0<tol) (within:tol≤δ₁/8)
+    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local)
+    (signed:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+      (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
+      (terminalWidth:=terminalWidth) (blocks:=blocks)
+      j₀ basis₀ met eb chart laws bodies r requestCaps guard gpos starts L α₀ tol)
+    (columns:∀ a∈rooms.centers,∀ center:Model,let i:=rooms.chart a
+      OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+        (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+        (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a center (starts i center) ∧
+      OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds)
+        (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+        (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a center (starts i center))
+    (flight:ℕ→ℝ) (flightPos:∀ stage,0<flight stage)
+    (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
+    {physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (allStages:quote.AngularStageLaw (anchors:=anchors) sampleAll) (bill Λ entry₀ H maxμ:ℝ) (entryOne:entry₀≤1)
+    (bufferAt:∀ h w:ℝ,0<h → h≤entry₀ → 0<w → w≤1 → 2*(w*h^(blockExponent 0/2048))≤atlas.radius)
+    (firstBand:let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+      rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame) (blocks.block 0).grade J₀ L α₀ bill
+        guard 1 (tol+quote.Kfast) (tol+quote.Kfast) quote.K r quote.η (1+flight 0) Λ entry₀ H maxμ)
+    (curvature:let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+      InstalledReferenceCurvatureAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+        (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (max 1 (J₀+513)) bill H)
+    (μpos:0<αt) (μcap:αt≤maxμ)
+    (entryPaid:installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entry₀)
+    (observer : ℕ→ℕ) (observerPositive : ∀r,1≤observer r)
+    (observeSource : ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,∃ caps : ℕ→ℝ,
+      (∀ r,0<caps r) ∧ caps 0=requestCaps 0 ∧
+      ∀ r (p : State),
+        PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+          ((terminalWidth:ℝ)*αt) r p →
+        p.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard gpos →
+        p.amplitude≤finiteExitCap atlas blocks caps guard gpos r →
+        ‖p.low atlas centers terminalWidth‖≤guard →
+        PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard r
+          (max (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r)) (observer r+514)) p)
+    (Λobs entryObs maxμObs:ℝ) (entryBeforeObserve : entry₀≤entryObs) (μCapObs : αt≤maxμObs)
+    (observeBand:rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
+      (blocks.block 0).grade (observer 0) L α₀ bill guard 1 (tol+quote.Kfast)
+      (tol+quote.Kfast) quote.K r quote.η (1+flight 0) Λobs entryObs H maxμObs)
+    (observeCurvature:InstalledReferenceCurvatureAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
+      (max 1 (observer 0+513)) bill H)
+    (keepSection:Bool:=false) :
+    ∃ rowCost inverseCost observerCost : ℕ → ℝ,
+      rowCost 0 = max 1 (tol + quote.Kfast + quote.η) ∧ inverseCost 0 = quote.K ∧
+      ∀ keepRows : Bool, quote.QuarticStagesSelectingWithRowPricesAndObserver (observerCost:=observerCost) (observer:=observer)
+      (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+      (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+      (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
+      (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight := by
+  classical
+  obtain ⟨angularCap,_,η,_,_,_,Kfast,_,KfastObs,_,buy⟩:=
+    quote.material_stage_windows_with_rows_and_observer (keepRows:=true) (observer:=observer) (observerPositive:=observerPositive) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+      (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
+      (terminalWidth:=terminalWidth) (blocks:=blocks)
+      charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
+      isHaar compact mass cash allStages ht within
+  let order:=fun j=>quarticFeedbackBase (grades.grade j (blocks.block (j+1)).grade) (nativeGridFeedbackDepth n j)
+    (0:Fin 2).castSucc+3
+  choose K hK stagePrice using fun j:ℕ=>buy j (blocks.block (j+1)).grade
+  choose P hP colPrice Gcost hgCost fieldPrice evaluation using
+    fun j:ℕ=>stagePrice j (flight j) (flightPos j)
+  let R:=max 1 (tol+Kfast+η)
+  let host:=max (max anchors.stemBudget (max R R)) 2
+  let slow:=fun j=>max (((order j).factorial:ℝ)*P j*(1+((order j:ℝ)+1)*host)^(order j))
+    (max (‖met.symm.toContinuousLinearMap‖*(((order j).factorial:ℝ)*K j*
+       (1+((order j:ℝ)+1)*R)^(order j))) 1)
+  let jointCost:=fun j=>((order j).factorial:ℝ)*Gcost j*
+    (1+((order j:ℝ)+1)*max (r*max angularCap 1) host)^(order j)
+  let unit:=fun j=>(evaluation j).2.choose
+  let entry:=fun j=>(evaluation j).2.choose_spec.choose
+  have entryPos:∀ j,0<entry j:=fun j=>(evaluation j).2.choose_spec.choose_spec.1
+  obtain ⟨slot,member,windows⟩:=OriginalRoomQuarticIteration.with_successor_entries_and_observer (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+      (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
+      (terminalWidth:=terminalWidth) (blocks:=blocks)
+    j₀ basis₀ met eb chart laws bodies r requestCaps guard gpos starts L α₀ tol signed entry entryPos (fun r=>observer r+514) observeSource
+  let rowCost := fun j : ℕ => if j=0 then max 1 (tol + quote.Kfast + quote.η) else R
+  let inverseCost := fun j : ℕ => if j=0 then quote.K else K j
+  let observerCost := fun k:ℕ=>if k=0 then max 1 (tol+quote.Kfast+quote.η) else tol+KfastObs+η
+  refine ⟨rowCost,inverseCost,observerCost,by simp [rowCost],by simp [inverseCost],?_⟩
+  intro keepRows J₀ R₀ host₀ slow₀ joint₀ valueBound
+  let scales:=fun j:ℕ=>if j=0 then slow₀ else slow j
+  let joints:=fun j:ℕ=>if j=0 then joint₀ else jointCost j
+  let units:=fun j:ℕ=>if j=0 then quote.unit else unit j
+  refine ⟨scales,joints,units,by simp [scales],by simp [joints],by simp [units],?_,slot,member,?_⟩
+  · intro j
+    by_cases h:j=0
+    · simp only [scales,if_pos h]
+      exact (le_max_right _ _).trans (le_max_right _ _)
+    · simpa only [scales,if_neg h] using (evaluation j).1
+  intro centers
+  obtain ⟨small,budget,paid,zero,amplitude,table,atMaterial⟩:=windows centers
+  refine ⟨small,budget,paid,zero,amplitude,table,?_⟩
+  intro xm
+  obtain ⟨y,coord,inner,hx,atState⟩:=atMaterial xm
+  let a:=slot xm
+  let i:=rooms.chart a
+  refine ⟨y,coord,hx,?_⟩
+  intro stage state standard h₀ tail low
+  obtain ⟨capped,source,highSource,ranked,«near»⟩:=atState stage state standard h₀ tail low
+  have atPreferred:(extChartAt IM (chart i)) xm=atlas.chart i xm:=by
+    change (extChartAt IM (chart i)) xm=(atlas.chart i).toPartialEquiv xm
+    rw [charts i]
+  have xy:centers i+(terminalWidth:ℝ) • y=(extChartAt IM (chart i)) xm:=coord.trans atPreferred.symm
+  have target:centers i+(terminalWidth:ℝ) • y∈(extChartAt IM (chart i)).target:=by
+    rw [xy]
+    exact (extChartAt IM (chart i)).map_source hx
+  have inverse:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm:=by
+    rw [xy,(extChartAt IM (chart i)).left_inv hx]
+  have receipts:=columns a (member xm).1 (centers i)
+  refine ⟨source,ranked,«near»,?_⟩
+  by_cases initial:stage=0
+  · subst stage
+    have many:= (grades.orders 0 (blocks.block 1).grade).2
+    have enough:max 1 (J₀+513)+1≤quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0):=by
+      change J₀+514≤_ at many
+      omega
+    intro par band loss bandOK lossPos lossBound
+    apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+    intro angularScale fitsAngle fixed
+    obtain ⟨_,floorPay,valuePay,onePay,topPay,_⟩:=allStages.prices (anchors:=anchors) cash
+    have supply:=anchors.first_material_at_angular_scale_with_rows_retaining_observer (keepObserver:=true) (keepRows:=true)
+      (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+      (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
+      (terminalWidth:=terminalWidth) (blocks:=blocks)
+      charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
+      isHaar compact mass quote (fun _=>angularScale)
+      (fun _ _ _=>⟨fitsAngle,floorPay.take angularScale fitsAngle fixed,valuePay.take angularScale fitsAngle fixed,
+        onePay.take angularScale fitsAngle fixed,topPay.take angularScale fitsAngle fixed⟩) (blocks.block 0).grade (flight 0) bill guard Λ entry₀ H maxμ (flightPos 0)
+      entryOne bufferAt firstBand curvature μpos μcap rfl a (member xm).1 centers (starts i (centers i))
+      small state guard (max (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
+        (observer 0+514)) standard highSource low (enough.trans (le_max_left _ _)) (ordinary.prices 0).2.1 (h₀.trans entryPaid) receipts.1
+      y inner xm hx target inverse ranked.2 «near»
+    let exponent:=band-2*par.β-2*loss
+    have fitBand:sampledFeedbackBand true par exponent:=materialWindowLoss.band par bandOK lossBound
+    have coarse:exponent≤blockExponent 0:=by
+      rcases bandOK with h | h <;> dsimp only [exponent] <;> rw [h] <;> linarith only [lossPos,par.beta_pos]
+    obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
+      domain,sign,⟨rawFee,rowBounds⟩,polynomial,coefficient,mean,observe⟩:=supply par exponent fitBand coarse
+    have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
+      anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
+    refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
+      domain,sign,?_,polynomial,?_,?_,?_,?_⟩
+    · apply MaterialEstimateWithRows.of_pair
+      · simpa only [scales,if_pos rfl] using rawFee
+      · refine ⟨?_,?_⟩
+        · simpa only [rowCost,inverseCost,if_pos rfl] using rowBounds
+        · cases keepSection
+          · exact W.registered_raw_window anchors hx _ _ _ domain common
+          · exact W.registered_raw_window_within anchors hx _ _ _ domain common
+    · simpa only [joints,if_pos rfl] using coefficient
+    · intro degree m price coord cost hcoord forward backward body
+      exact ⟨W.frozen_moment_responses anchors hx _ _ _ domain common positive metric body
+        degree m price cost coord hcoord forward backward,
+        W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
+    · intro win slopePos slopeOne fine finePos fineBound phase wave
+      simpa only [units,if_pos rfl] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices 0).1
+    · simpa only [observerCost,if_pos rfl,R₀] using observe (observer 0) Λobs entryObs maxμObs
+        (by have h := le_max_right
+                (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
+                (observer 0+514); omega)
+        ((h₀.trans entryPaid).trans entryBeforeObserve) μCapObs observeBand observeCurvature
+  · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
+    have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
+      (starts i (centers i)) small state guard standard source highSource (ordinary.prices stage).2.1 below
+      receipts.2 receipts.1 y inner xm hx target inverse ranked.2 «near»
+    intro par band loss bandOK lossPos lossBound
+    apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+    intro angularScale fitsAngle fixed
+    obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
+      domain,sign,⟨rawFee,rowBounds⟩,polynomial,coefficient,mean,observe⟩:=MaterialAngularScales.take (supply par band loss bandOK lossPos lossBound) angularScale fitsAngle fixed
+    have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
+      anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
+    refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
+      domain,sign,?_,polynomial,?_,?_,?_,?_⟩
+    · apply MaterialEstimateWithRows.of_pair
+      · simpa only [scales,if_neg initial] using rawFee
+      · refine ⟨?_,?_⟩
+        · simpa only [rowCost,inverseCost,if_neg initial] using rowBounds
+        · cases keepSection
+          · exact W.registered_raw_window anchors hx _ _ _ domain common
+          · exact W.registered_raw_window_within anchors hx _ _ _ domain common
+    · simpa only [joints,if_neg initial] using coefficient
+    · intro degree m price coord cost hcoord forward backward body
+      exact ⟨W.frozen_moment_responses anchors hx _ _ _ domain common positive metric body
+        degree m price cost coord hcoord forward backward,
+        W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
+    · intro win slopePos slopeOne fine finePos fineBound phase wave
+      simpa only [units,if_neg initial] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices stage).1
+    · simpa only [observerCost,if_neg initial] using observe
+
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
