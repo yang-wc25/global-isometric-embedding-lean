@@ -34,8 +34,10 @@ local notation "Y₀" => CriticalEmbedding.E (criticalDim n)
 of the angular loss, safety radius and all measured profiles. -/
 def broadVisitOrder (stage : ℕ) : ℕ := ⌈4096 / blockExponent stage⌉₊
 
-theorem broad_visit_decay (par : PhysicalFeedbackParameters n stage) {ℓ : ℕ}
-    (need : broadVisitOrder stage ≤ ℓ+1)
+/-- Pay the last value from the actual accumulated exponent, without
+asking a schedule for more passes than are needed for this payment. -/
+theorem broad_visit_decay_of_power (par : PhysicalFeedbackParameters n stage) {ℓ : ℕ}
+    (power : 2 ≤ (-par.η+7*(blockExponent stage/5120))*((ℓ+1:ℕ):ℝ))
     (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p,0 ≤ fee p) (h initial : ℝ)
     (hp : 0 < h) (small : h ≤ 1) (start : 0 ≤ initial) :
     let γ := 7*(blockExponent stage/5120)
@@ -43,24 +45,57 @@ theorem broad_visit_decay (par : PhysicalFeedbackParameters n stage) {ℓ : ℕ}
     let dst := registeredFineValues fee h par.η γ initial (ℓ+1)
     0 ≤ base ∧ dst ≤ base*h^2 := by
   intro γ base dst
+  obtain ⟨free,eq⟩ := registered_fine_prefix fee nf h par.η γ initial start (ℓ+1) le_rfl
+  change dst = base*(h^(-par.η)*h^γ)^(ℓ+1) at eq
+  rw [eq,←Real.rpow_add hp,←Real.rpow_mul_natCast hp.le]
+  refine ⟨free,mul_le_mul_of_nonneg_left ?_ free⟩
+  simpa only [Real.rpow_two] using Real.rpow_le_rpow_of_exponent_ge hp small power
+
+/-- Retain the old coarse visit-count entry as a sufficient condition. -/
+theorem broad_visit_order_power (par : PhysicalFeedbackParameters n stage) {ℓ : ℕ}
+    (need : broadVisitOrder stage ≤ ℓ+1) :
+    2 ≤ (-par.η+7*(blockExponent stage/5120))*((ℓ+1:ℕ):ℝ) := by
   have E := blockExponent_pos stage
-  have gap : blockExponent stage / 2048 ≤ -par.η + γ := by
+  have gap : blockExponent stage / 2048 ≤ -par.η + 7*(blockExponent stage/5120) := by
     have margin := par.determinant_loss
     have free : 0 ≤ 2*(n:ℝ)*par.β := by have := par.beta_pos; positivity
     unfold physicalFeedbackMargin at margin
-    unfold γ
     linarith only [E,margin,free]
-  have need' : 4096 / blockExponent stage ≤ ((ℓ+1:ℕ):ℝ) :=
+  have used : 4096 / blockExponent stage ≤ ((ℓ+1:ℕ):ℝ) :=
     (Nat.le_ceil _).trans (Nat.cast_le.mpr need)
-  have exp : 2 ≤ (-par.η+γ) * ((ℓ+1:ℕ):ℝ) := by
-    apply le_trans _ (mul_le_mul_of_nonneg_right gap (Nat.cast_nonneg _))
-    linarith only [(div_le_iff₀ E).mp need']
-  obtain ⟨free,eq⟩ := registered_fine_prefix fee nf h par.η γ initial start (ℓ+1) le_rfl
-  refine ⟨free,?_⟩
-  change dst = base*(h^(-par.η)*h^γ)^(ℓ+1) at eq
-  rw [eq,←Real.rpow_add hp,←Real.rpow_mul_natCast hp.le]
-  refine mul_le_mul_of_nonneg_left ?_ free
-  simpa only [Real.rpow_two] using Real.rpow_le_rpow_of_exponent_ge hp small exp
+  apply le_trans _ (mul_le_mul_of_nonneg_right gap (Nat.cast_nonneg _))
+  linarith only [(div_le_iff₀ E).mp used]
+
+/-- For the actual native profile schedule, use the sampler's small
+angular loss, not the stronger coarse visit-count assertion. -/
+theorem broad_native_visit_power (par : PhysicalFeedbackParameters n stage)
+    (smallAngle : par.η < blockExponent stage/400000) :
+    let ℓ := 2*nativeGridFeedbackDepth n stage+1
+    2 ≤ (-par.η+7*(blockExponent stage/5120))*((ℓ+1:ℕ):ℝ) := by
+  intro ℓ
+  let D := nativeGridFeedbackDepth n stage
+  have spent := (nativeGridFeedbackDepth_spec n stage).1
+  change 4 < ((D+1:ℕ):ℝ)*physicalFeedbackMargin stage at spent
+  have price : physicalFeedbackMargin stage/4 ≤ -par.η+7*(blockExponent stage/5120) := by
+    unfold physicalFeedbackMargin
+    linarith only [smallAngle,blockExponent_pos stage]
+  have total := mul_le_mul_of_nonneg_right price (Nat.cast_nonneg (D+1))
+  change 2 ≤ (-par.η+7*(blockExponent stage/5120))*((2*D+1+1:ℕ):ℝ)
+  push_cast at spent total ⊢
+  nlinarith only [spent,total]
+
+theorem broad_visit_decay (par : PhysicalFeedbackParameters n stage) {ℓ : ℕ}
+    (need : broadVisitOrder stage ≤ ℓ+1)
+    (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p,0 ≤ fee p) (h initial : ℝ)
+    (hp : 0 < h) (small : h ≤ 1) (start : 0 ≤ initial) :
+    let γ := 7*(blockExponent stage/5120)
+    let base := registeredFineValues fee 1 par.η γ initial (ℓ+1)
+    let dst := registeredFineValues fee h par.η γ initial (ℓ+1)
+    0 ≤ base ∧ dst ≤ base*h^2 :=
+  broad_visit_decay_of_power par (broad_visit_order_power par need) fee nf h initial hp small start
+
+#print axioms broad_visit_decay_of_power
+#print axioms broad_native_visit_power
 
 /-- The terminal current needs just the zero-weight seminorms, not
 the weighted rectangle of the inverse used on earlier visits. -/
