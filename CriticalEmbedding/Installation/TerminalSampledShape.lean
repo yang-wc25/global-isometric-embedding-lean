@@ -1,3 +1,4 @@
+import CriticalEmbedding.Installation.TerminalFundedDomains
 import CriticalEmbedding.Installation.TerminalNormalRoomJets
 import CriticalEmbedding.Installation.TerminalNominalMeanCharts
 import CriticalEmbedding.Installation.TerminalSynthesisJetBudget
@@ -43,6 +44,7 @@ unconditional reference construction is assumed to have been completed here.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -74,6 +76,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
+local notation "Scale" => {t : ℝ // 0 < t}
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
@@ -94,7 +98,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation:max "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -127,7 +131,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -140,9 +144,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -155,7 +159,7 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
+local notation:max "Th" t:arg => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
   (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
     ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
@@ -188,7 +192,7 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
-local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
+local notation:max "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
   ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (st j).F)
 local notation "errs" => ActualMetricHistory.stageError moves rows slope
@@ -219,12 +223,12 @@ variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n
 local notation "Cells" => physicalTerminalLabels H₁
 local notation "Ev" => MainPacket.Event Cells (criticalDim n)
 local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "pull" i => ((atlas.chart i).symm : Model → M)
-local notation "chartBill" i => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
+local notation:max "pull" i:arg => ((atlas.chart i).symm : Model → M)
+local notation:max "chartBill" i:arg => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
   (terminalDebitChartData H₁ (pull i))
-local notation "startAt" i win fund rad => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
+local notation:max "startAt" i:arg win:arg fund:arg rad:arg => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
   (pull i) win fund rad
-local notation "workAt" i win fund rad => withNativeTangentLift
+local notation:max "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
   (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
@@ -235,16 +239,16 @@ variable (U : PrefixChartCollars atlas bCount)
 local notation "Pheight" => criticalHeightReadout n h₇
 local notation "path" => nativeInstalledHistory innerData paid physical width α pulseWidth αp Fout
 
-local notation "Receipt" i J U₀ init history lead tail =>
+local notation:max "Receipt" i:arg J:arg U₀:arg init:arg history:arg lead:arg tail:arg =>
   ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=materialRawDecode q)
     (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
 
 variable (J : ℕ) (charge fund cap τ : ℝ)
-local notation "prepared" i y start => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
+local notation:max "prepared" i:arg y:arg start:arg => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
   y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
-local notation "funded" i y start => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
+local notation:max "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
 
 
 open SignedPencils.P04 Installation.TerminalShapeBudget
@@ -255,11 +259,11 @@ variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
     place.smooth hh place.immersive place.door rooms names)
-local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
-local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
-local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation:max "roomAt" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
+local notation:max "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation:max "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+local notation:max "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 
 private theorem native_euclidean_packet_stress_dim
@@ -273,210 +277,6 @@ private theorem native_euclidean_packet_stress_dim
   exact ⟨dim₀.trans (CriticalEmbedding.Coefficients.stressCoordinateCount n),by omega⟩
 
 #print axioms native_euclidean_packet_stress_dim
-
-/-- A finite partition is supported in the actual open funded rooms for every
-native rescaling of their charts. -/
-private theorem native_funded_room_partition_support :
-    let patch := fun a : ↥rooms.centers =>
-      (atlas.chart (rooms.chart a.val)).source ∩
-        (atlas.chart (rooms.chart a.val)) ⁻¹' (roomBase a.val)
-    ∃ part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M),
-      (part.IsSubordinate patch ∧
-        ∀ a,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part a x))) ∧
-      (∀ x : M, ∑ a, part a x = 1) ∧
-      ∀ (c : «ι» → Model) (s₀ : Scale) (a : ↥rooms.centers),
-        let i := rooms.chart a.val
-        let e := atlas.nativeCharts c s₀ i
-        let K := e '' tsupport (part a)
-        let V := (fun y : Model => c i + (s₀:ℝ) • y) ⁻¹' (roomBase a.val)
-        IsCompact K ∧ K ⊆ V ∧
-          ∀ y ∈ e.target, y ∉ K → part a (e.symm y) = 0 := by
-  classical
-  intro patch
-  have opened (a : ↥rooms.centers) : IsOpen (patch a) :=
-    (atlas.chart (rooms.chart a.val)).continuousOn.isOpen_inter_preimage
-      (atlas.chart (rooms.chart a.val)).open_source Metric.isOpen_ball
-  have covered : (univ : Set M) ⊆ ⋃ a : ↥rooms.centers, patch a := by
-    intro x _
-    obtain ⟨a,ha,inSource,inBall⟩ := rooms.covers x
-    exact mem_iUnion.mpr ⟨⟨a,ha⟩,inSource,inBall⟩
-  obtain ⟨θ₀,sub₀⟩ := SmoothPartitionOfUnity.exists_isSubordinate IM isClosed_univ patch opened covered
-  let den := fun x : M => ∑ a : ↥rooms.centers,(θ₀ a x)^2
-  have hden (x : M) : 0 < den x := by
-    obtain ⟨a,ha⟩ := θ₀.exists_pos_of_mem (mem_univ x)
-    exact (sq_pos_of_pos ha).trans_le (Finset.single_le_sum
-      (s:=Finset.univ) (f:=fun b : ↥rooms.centers=>(θ₀ b x)^2)
-      (fun b _=>sq_nonneg _) (Finset.mem_univ a))
-  have denReg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ den :=
-    contMDiff_finsetSum (t := Finset.univ) (fun a _=>(θ₀ a).contMDiff.pow 2)
-  let amp₀ := fun (a : ↥rooms.centers) (x : M) => θ₀ a x / Real.sqrt (den x)
-  have ampNonneg (a) (x) : 0 ≤ amp₀ a x := div_nonneg (θ₀.nonneg a x) (Real.sqrt_nonneg _)
-  have ampReg (a) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (amp₀ a) := by
-    intro x
-    have sr : ContDiffAt ℝ ∞ (fun t : ℝ => (Real.sqrt t)⁻¹) (den x) :=
-      (Real.contDiffAt_sqrt (hden x).ne').inv (Real.sqrt_pos.mpr (hden x)).ne'
-    simpa only [amp₀,div_eq_mul_inv] using
-      ((θ₀ a).contMDiff x).mul (sr.contMDiffAt.comp x (denReg x))
-  have squaredSum (x : M) : ∑ a : ↥rooms.centers,(amp₀ a x)^2 = 1 := by
-    calc
-      (∑ a : ↥rooms.centers,(amp₀ a x)^2) = den x / den x := by
-        simp only [amp₀,div_pow,←Finset.sum_div,Real.sq_sqrt (hden x).le,den]
-      _ = 1 := div_self (hden x).ne'
-  let part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M) := {
-    toFun := fun a => ⟨fun x => (amp₀ a x)^2,(ampReg a).pow 2⟩
-    locallyFinite' := locallyFinite_of_finite _
-    nonneg' := fun _ _ => sq_nonneg _
-    sum_eq_one' := fun x _ => by simpa only [finsum_fintype] using squaredSum x
-    sum_le_one' := fun x => by simpa only [finsum_fintype] using (squaredSum x).le }
-  have sameSupp (a : ↥rooms.centers) : tsupport (part a)=tsupport (θ₀ a) := by
-    apply congrArg closure
-    ext x
-    change (amp₀ a x)^2≠0 ↔ θ₀ a x≠0
-    constructor
-    · intro h nz
-      exact h (by simp only [amp₀,nz,zero_div,zero_pow (by decide : 2≠0)])
-    · intro h
-      exact pow_ne_zero 2 (div_ne_zero h (Real.sqrt_pos.mpr (hden x)).ne')
-  have sub : part.IsSubordinate patch := fun a => (sameSupp a).subset.trans (sub₀ a)
-  have rootReg (a : ↥rooms.centers) :
-      ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part a x)) := by
-    have same : (fun x : M => Real.sqrt (part a x))=amp₀ a :=
-      funext (fun x => Real.sqrt_sq (ampNonneg a x))
-    rw [same]
-    exact ampReg a
-  refine ⟨part,⟨sub,rootReg⟩,fun x => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ x),?_⟩
-  intro c s₀ a i e K V
-  have ins : tsupport (part a) ⊆ e.source := fun x hx => (sub a hx).1
-  refine ⟨(isClosed_tsupport (part a)).isCompact.image_of_continuousOn (e.continuousOn.mono ins),?_,?_⟩
-  · rintro _ ⟨x,hx,rfl⟩
-    have read : c i + (s₀:ℝ) • e x = atlas.chart i x :=
-      (nativeCoordinateHomeomorph (c i) s₀).symm_apply_apply (atlas.chart i x)
-    change c i + (s₀:ℝ) • e x ∈ roomBase a.val
-    rw [read]
-    exact (sub a hx).2
-  · intro y hy off
-    by_contra nonzero
-    exact off ⟨e.symm y,subset_tsupport _ nonzero,e.right_inv hy⟩
-
-#print axioms native_funded_room_partition_support
-
-/-- Choose the actual open observation domain and its compact support from
-one funded partition, with the original weighted forcing on that domain. -/
-private theorem native_funded_room_sampling_domains :
-    let patch := fun l : ↥rooms.centers => (atlas.chart (rooms.chart l.val)).source ∩
-      (atlas.chart (rooms.chart l.val)) ⁻¹' roomBase l.val
-    ∃ part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M),
-      (part.IsSubordinate patch ∧
-        ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part l x))) ∧
-      (∀ x : M, ∑ l, part l x=1) ∧
-      ∀ (c : «ι» → Model) (scale : Scale) (l : ↥rooms.centers)
-        {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] (rawForce : Model → E₁),
-    let i := rooms.chart l.val
-    let e := atlas.nativeCharts c scale i
-    let V := (fun y : Model => c i+(scale:ℝ) • y) ⁻¹' roomBase l.val
-    let K := e '' tsupport (part l)
-    let force := fun y => part l (e.symm y) • rawForce y
-    ContDiffOn ℝ ∞ rawForce V →
-    ∃ z∈V, IsOpen V ∧ V⊆atlas.observationSet c scale i ∧ V⊆e.target ∧
-      IsCompact K ∧ K⊆V ∧ ContDiffOn ℝ ∞ force V ∧ (∀ y∈V,y∉K → force y=0) := by
-  classical
-  intro patch
-  obtain ⟨part,sub,total,supportAt⟩ := native_funded_room_partition_support (atlas:=atlas) (U:=U) rooms
-  refine ⟨part,sub,total,?_⟩
-  intro c scale l E₁ instGroup instSpace rawForce i e V K force forceRegular
-  let co := nativeCoordinateHomeomorph (c i) scale
-  let z := co (atlas.chart i l.val)
-  have pos : 0<rooms.radius l.val/8 := by linarith [rooms.positive l.val]
-  have hit : c i+(scale:ℝ) • z=atlas.chart i l.val := co.symm_apply_apply _
-  have hz : z∈V := by
-    change c i+(scale:ℝ) • z∈Metric.ball (atlas.chart i l.val) (rooms.radius l.val/8)
-    rw [hit]
-    exact Metric.mem_ball_self pos
-  have seen : V⊆atlas.observationSet c scale i := by
-    intro y hy
-    have hc := rooms.supported l.val (c i+(scale:ℝ) • y)
-      (Metric.ball_subset_closedBall (Metric.ball_subset_ball (show rooms.radius l.val/8≤rooms.radius l.val by linarith [rooms.positive l.val]) hy))
-    change y∈tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) scale)
-    rw [nativeOuterCutoff_tsupport]
-    exact subset_tsupport _ (hc.2.1.trans_ne one_ne_zero)
-  have into : V⊆e.target := seen.trans (nativeOuterCutoff_support_in_chart (atlas.supportCutoff i) (c i) scale)
-  obtain ⟨hK,body,offPart⟩ := supportAt c scale l
-  have reg : ContDiffOn ℝ ∞ (fun y=>part l (e.symm y)) V := by
-    intro y hy
-    have cy := contMDiffAt_symm_of_mem_maximalAtlas
-      (nativeChart_mem_maximalAtlas (atlas.smoothChart i) (c i) scale) (into hy)
-    exact (((part l).contMDiff.contMDiffAt.comp y cy).contDiffAt).contDiffWithinAt
-  refine ⟨z,hz,Metric.isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_id)),
-    seen,into,hK,body,reg.smul forceRegular,?_⟩
-  intro y hy off
-  have zero := offPart y (into hy) off
-  exact (congrArg (fun r : ℝ => r • rawForce y) zero).trans (zero_smul _ _)
-
-#print axioms native_funded_room_sampling_domains
-
-/-- Splitting the complete old forcing preserves its value, including every
-component, and sends each active summand to its own funded room. -/
-private theorem native_funded_room_split_forcing
-    {E₁ : Type*} [AddCommGroup E₁] [Module ℝ E₁]
-    (part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M))
-    (sub : part.IsSubordinate (fun a =>
-      (atlas.chart (rooms.chart a.val)).source ∩
-        (atlas.chart (rooms.chart a.val)) ⁻¹' (roomBase a.val)))
-    (c : «ι» → Model) (s₀ : Scale) (i : «ι») (mask : M → ℝ) (w : Model → E₁) :
-    let old := atlas.nativeCharts c s₀ i
-    let F := fun y : Model => -(mask (old.symm y) • w y)
-    (fun y : Model => ∑ a : ↥rooms.centers, part a (old.symm y) • F y) = F ∧
-      ∀ (a : ↥rooms.centers) (y : Model), part a (old.symm y) • F y ≠ 0 →
-        let p := old.symm y
-        let e := atlas.nativeCharts c s₀ (rooms.chart a.val)
-        e p ∈ e '' tsupport (part a) ∧ e.symm (e p) = p := by
-  classical
-  intro old F
-  constructor
-  · funext y
-    have total : (∑ a : ↥rooms.centers, part a (old.symm y)) = 1 := by
-      simpa only [finsum_fintype] using part.sum_eq_one (mem_univ (old.symm y))
-    change (∑ a : ↥rooms.centers, part a (old.symm y) • F y) = F y
-    rw [← Finset.sum_smul, total, one_smul]
-  · intro a y active p e
-    have hn : part a p ≠ 0 := fun h => active (by
-      change part a p • F y = 0
-      rw [h,zero_smul])
-    have hit : p ∈ tsupport (part a) := subset_tsupport _ hn
-    exact ⟨⟨p,hit,rfl⟩,e.left_inv (sub a hit).1⟩
-
-#print axioms native_funded_room_split_forcing
-
-private theorem native_funded_room_refined_forcing
-    {E₁ : Type*} [AddCommGroup E₁] [Module ℝ E₁]
-    (part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M))
-    (sub : part.IsSubordinate (fun a =>
-      (atlas.chart (rooms.chart a.val)).source ∩
-        (atlas.chart (rooms.chart a.val)) ⁻¹' (roomBase a.val)))
-    (c : «ι» → Model) (s₀ : Scale) (i : «ι») (mask : M → ℝ) (w : Model → E₁)
-    {J₁ : ↥rooms.centers → Type*} [∀ a,Fintype (J₁ a)]
-    (θ : ∀ a,J₁ a → Model → ℝ)
-    (localOne : ∀ a,∀ z∈(atlas.nativeCharts c s₀ (rooms.chart a.val)) '' tsupport (part a),
-      (∑ t,θ a t z)=1) :
-    let old := atlas.nativeCharts c s₀ i
-    let F₁ := fun y : Model => -(mask (old.symm y) • w y)
-    (fun y : Model => ∑ a : ↥rooms.centers, ∑ t : J₁ a,
-      θ a t (atlas.nativeCharts c s₀ (rooms.chart a.val) (old.symm y)) •
-        (part a (old.symm y) • F₁ y)) = F₁ := by
-  classical
-  intro old F₁
-  have first := (native_funded_room_split_forcing part sub c s₀ i mask w).1
-  funext y
-  refine Eq.trans (Finset.sum_congr rfl ?_) (congrFun first y)
-  intro a _
-  by_cases h : part a (old.symm y)=0
-  · simp only [h,zero_smul,smul_zero,Finset.sum_const_zero]
-  · have zIn : atlas.nativeCharts c s₀ (rooms.chart a.val) (old.symm y) ∈
-        (atlas.nativeCharts c s₀ (rooms.chart a.val)) '' tsupport (part a) :=
-      ⟨old.symm y,subset_tsupport _ h,rfl⟩
-    rw [←Finset.sum_smul,localOne a _ zIn,one_smul]
-
-#print axioms native_funded_room_refined_forcing
 
 /-- The complete placed field can be split over the funded rooms while its
 sum and its physical strain on both tangent arguments remain equal. -/
@@ -2824,7 +2624,7 @@ private def nativeRoomOriginalModel (i : «ι») (a : M) (center : Model) : Mode
     (frame.model strength point y+readTensor (frame.reader strength y)
       (packetAcceleration packet center terminalWidth y))
 
-local notation "originalModel" i a center =>
+local notation:max "originalModel" i:arg a:arg center:arg =>
   nativeRoomOriginalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (terminalWidth:=terminalWidth) material i a center
 
@@ -3174,7 +2974,7 @@ private def native_room_marked_operator
     (((completePacketOperator ord bas heldRows weakRows).comp
       (originalChartTensorEquiv material hx).symm.toLinearMap).toContinuousLinearMap)
 
-local notation "fullMarkRead" mk ord bas hx =>
+local notation:max "fullMarkRead" mk:arg ord:arg bas:arg hx:arg =>
   native_room_marked_operator («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
     (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
     (B:=B) (spray:=spray) (q:=q) material mk ord bas hx
