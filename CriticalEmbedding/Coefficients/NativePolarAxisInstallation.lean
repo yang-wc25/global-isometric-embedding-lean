@@ -386,6 +386,26 @@ def OriginalMeasuredFeedbackAt (G:ℕ) (L α:ℝ) : Prop :=
     OriginalFeedbackRefinement atlas blocks g Fout c terminalWidth small αt L α guard hg analytic G
 
 variable {place width pulseWidth terminalWidth doors rawSmooth core copies blocks analytic hα guard hg} in
+/-- Use the ordinary part of the paired observer purchase without choosing
+another tail, width or door. -/
+theorem OriginalMeasuredFeedbackAtObserver.to_measured {G:ℕ} {observer:ℕ→ℕ} {L α:ℝ}
+    (paid : OriginalMeasuredFeedbackAtObserver
+      (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (analytic:=analytic) (guard:=guard) (hg:=hg) G observer L α) :
+    OriginalMeasuredFeedbackAt
+      (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (analytic:=analytic) (guard:=guard) (hg:=hg) G L α := by
+  refine ⟨paid.1,?_⟩
+  intro c
+  obtain ⟨small,tail,under,zero,amplitude,table,states⟩ := paid.2 c
+  exact ⟨small,tail,under,zero,amplitude,table,fun r p st h cap low =>
+    (states r p st h cap low).1⟩
+
+variable {place width pulseWidth terminalWidth doors rawSmooth core copies blocks analytic hα guard hg} in
 /-- The zeroth state of the actual installation can be used with the
 budget of any later Gaussian refinement retaining the zeroth allowance.
 The standard, ellipticity and low tensor are those of the purchased map. -/
