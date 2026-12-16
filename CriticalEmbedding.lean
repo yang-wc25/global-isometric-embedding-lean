@@ -8118,12 +8118,26 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     let firstCost := positionGatePrice pTail floor (1/4:ℝ) 1
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
     let nominal := (2:ℝ)^(J+1)*((groundParameterMenu n floor cap lower).positionPrice (J+1):ℝ)
+    ∀ (sheets densityOrder pLayer : ℕ) (massCap sheetCap : ℝ≥0) (densityFees : ℕ→ℝ×ℝ)
+        (entranceFee : ℝ), 0≤entranceFee →
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
       let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
         αCost (need+1)*startupSlot
+      let amplitudeFee := fun k:ℕ↦materialNativeAmplitudePrice ag ⟨win.window,win.closed,win.inside⟩ k
+      let gateFee := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amplitudeFee (need+1))
+      let liftFee := registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) gateFee ν V rowFee inverseFee
+      let scalarFee := (2:ℝ)^(J+1)*max 1 (amplitudeFee (J+1))
+      let returnFee := revisitBase par fee solution initial (scalarFee*liftFee)
+      let gramCost := visitOrderMass m
+        (matchedVelocityPrice J (max (scalarFee*nominal) returnFee) (2*returnFee+firstCost+projectionCost) ν)
+      let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+        ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
+      let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
+        (entranceFee+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096)) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ),
       PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage (need+2) p →
@@ -8139,6 +8153,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (u : {v:ℝ // 0<v}) (uUnit : (u:ℝ)≤1)
         (width : (u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
         (roomWidth:∀ x:M,(R x).radius=32*(u:ℝ))
+        (partitionWidth:∀ x:M,partition.width x≤16*(u:ℝ))
         (bumps:partition.PhysicalBumps R u)
         (cutEq:∀ i:↥partition.labels,(R i.val).ground.cut=physicalGroundCutoff n)
         (observed:∀ z:M,Metric.ball (R z).center (8*(u:ℝ))⊆site.obs (owner z))
@@ -8149,7 +8164,14 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           (R i.val).packet.window (128*(u:ℝ)) rowFee inverseFee)
         (x:Fin 2→ℝ) (bandLaw:∀ t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
         (step:Fin 2→{v:ℝ // 0<v}) (spacing:∀ t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
-        (order degree slots pLayer:ℕ) (densityFee:ℝ)
+        (order degree slots:ℕ) (densityFee:ℝ)
+        (counted:∀ i:↥partition.labels,(R i.val).packet.count≤sheets)
+        (lawPaid:∀ i:↥partition.labels,(partition.gaussian R order i).law₀.real univ≤↑massCap)
+        (densityPaid:∀ i:↥partition.labels,∀ j:Fin (R i.val).packet.count,((R i.val).packet.density j:ℝ)≤↑sheetCap)
+        (baseStrength:∀ i:↥partition.labels,∀ a:Fin (R i.val).packet.count,∀ k≤pLayer,
+          WeightedJetBound (densityOrder-k) u (partition.equation R i).domain
+            (fun y↦(u:ℝ)^k • (partition.sharedTargets R order densityFee k).densityRead R partition order k densityFee i a y)
+            (densityFees k).2)
       (arity:∀ i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
       (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
       (packets:∀ t:Fin 2,∀ v:Σi:↥partition.labels,partition.chargedGridIndex R i (step t),
@@ -8165,7 +8187,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       (∀ a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η)) →
       (∀ i:↥partition.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) →
       (∀ i:↥partition.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap) →
-      ∀ (band:Fin 2) (i:↥partition.labels) (slot:Fin (Fintype.card (partition.chargedGridIndex R i (step band)))) (l:Fin slots),
+      let nodeReceipt := ∀ (band:Fin 2) (i:↥partition.labels) (slot:Fin (Fintype.card (partition.chargedGridIndex R i (step band)))) (l:Fin slots),
       let P := (R i.val).packet
       let N := (R i.val).normal
       let yc := (R i.val).center
@@ -8294,13 +8316,52 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
             V.realField a=∑ q∈Finset.range (ℓ+1),mag • F q ∧
             V.imagField a=∑ q∈Finset.range (ℓ+1),mag • H q ∧
             tsupport (V.realField a)⊆e.symm '' Ksel ∧ tsupport (V.imagField a)⊆e.symm '' Ksel ∧
-            ForcingJet m b e.target (e '' (e.symm '' Ksel)) (chartTensorField e (gramChange (W:=W) (U:=V) l a)) price := by
+            ForcingJet m b e.target (e '' (e.symm '' Ksel)) (chartTensorField e (gramChange (W:=W) (U:=V) l a)) price
+      nodeReceipt ∧
+      (∀ band:Fin 2,
+        let originalBand:=bandLaw band
+        let h:=site.amplitude
+        let d : {v:ℝ // 0<v} := ⟨Real.sqrt (h^(x band)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let b:=registeredPrimaryWidth d
+        let Station:=Σ i:↥partition.labels,partition.chargedGridIndex R i (step band)
+        let Address:=Station×Fin slots
+        let c:=fun a:Station↦physicalLatticeSite (step band:ℝ) a.2.2.val
+        let atoms:=fun a:Station↦partition.radialSiteMomentAtoms R order a.1 (arity a.1) (shape a.1) (packets band a)
+        let jac:=((step band:ℝ)/(d:ℝ))^n
+        let U:=fun a:Station↦(atoms a).weightField
+          (partition.chargedBandPrimary R order pLayer densityFee par originalBand a.1 a.2.1 d jac (c a))
+          (fun _↦(d:ℝ)^2)
+        let keep:=fun a:Station↦c a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
+        let support:=fun a:Station↦if keep a then
+          (site.chart (owner a.1.val)).symm '' Metric.closedBall (c a) (2*((d:ℝ)/(h^par.β))) else ∅
+        let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)
+        let cut := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amp)
+        let lift := registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) cut ν V rowFee inverseFee
+        let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
+        let scale := (2:ℝ)^(J+1)*max 1 A
+        let total := revisitBase par fee solution initial (scale*lift)
+        let H := visitOrderMass m
+          (matchedVelocityPrice J (max (scale*nominal) total) (2*total+(firstCost+projectionCost)) ν)
+        let budget := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+          ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
+        (∀ a:Station,partition.admitsBand R order par (x band) site.amplitude a.1 a.2.1) →
+        amp≤αCost (need+1) →
+        ∃ (replacement:Address→QuarticWeight n M) (slot:∀ a,Fin (replacement a).count),
+          (∀ a,(replacement a).count=1 ∧ (replacement a).wavelength (slot a)=(d:ℝ)^2 ∧
+            tsupport ((replacement a).realField (slot a))⊆support a.1 ∧
+            tsupport ((replacement a).imagField (slot a))⊆support a.1) ∧
+          ∀ o:L,let e:=site.chart o
+            ForcingJet m b e.target (site.obs o)
+              (fun z↦∑ a:Address,chartTensorField e
+                (gramChange (W:=U a.1) (U:=replacement a) a.2 (slot a)) z)
+              (commonCost*h^(3*blockExponent stage/8192))) := by
   intro inverse action
   obtain ⟨cost,nn,tapes⟩ :=
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
   have buy := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   intro stage par angle ℓ m J pTail request grade need cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal
+    sheets densityOrder pLayer massCap sheetCap densityFees entranceFee entranceNN
   have paidOrders := ordinary_native_profile_ladder_paid inverse action pTail (J+1) (ℓ+1)
   have hgrades (p:ℕ) (_:p≤ℓ+1) : grade p≤need := paidOrders.1 p
   have ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p :=
@@ -8323,10 +8384,28 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks gramFee imm g0 r0 nnV nnν nmarks gramNN
   obtain ⟨enterStart,startPay⟩ := native_material_plain_startup_gain par angle solution initial (paid 0).1 init
   obtain ⟨enterMatch,matchPay⟩ := uniform_reached_initial_match (M:=M) (S:=S) (ι₀:=L) (κ:=Key) par 2
-  let q : {v:ℝ // 0<v} := ⟨min (enterStart:ℝ) enterMatch,lt_min enterStart.property enterMatch.property⟩
-  let enter : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) q,lt_min enterProfile.property q.property⟩
+  obtain ⟨enterThin,thinPay⟩:=native_history_wide_clearance par
+  let suffix : {v:ℝ // 0<v} := ⟨min (enterMatch:ℝ) enterThin,lt_min enterMatch.property enterThin.property⟩
+  let q : {v:ℝ // 0<v} := ⟨min (enterStart:ℝ) suffix,lt_min enterStart.property suffix.property⟩
+  let basic : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) q,lt_min enterProfile.property q.property⟩
+  let amplitudeFee:=fun k:ℕ↦materialNativeAmplitudePrice ag ⟨win.window,win.closed,win.inside⟩ k
+  let gateFee := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amplitudeFee (need+1))
+  let liftFee := registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) gateFee ν V rowFee inverseFee
+  let scalarFee := (2:ℝ)^(J+1)*max 1 (amplitudeFee (J+1))
+  let returnFee := revisitBase par fee solution initial (scalarFee*liftFee)
+  let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+    registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
+  let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
+    αCost (need+1)*startupSlot
+  let gramCost := visitOrderMass m
+    (matchedVelocityPrice J (max (scalarFee*nominal) returnFee) (2*returnFee+firstCost+projectionCost) ν)
+  let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+    ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
+  let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
+  obtain ⟨enter,gate⟩ := refinement_gate stage (fun _ : Fin 1↦entranceFee+2*commonCost) (fun _↦basic)
   refine ⟨initial,fee,solution,enter,?_⟩
-  intro startupSlot projectionCost
+  dsimp only
+
   have χNN : 0≤(history_fine_masks n ℓ need).choose :=
     zero_le_one.trans (history_fine_masks n ℓ need).choose_spec.1
   have slotNN : 0≤startupSlot := by
@@ -8362,264 +8441,422 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
     dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
     positivity
-  refine ⟨init,paid,firstNN,projectionNN,?_⟩
-  intro p phase wave source site owner R partition trace he u uUnit width roomWidth bumps cutEq observed sourceCollar fitWidth purchased
-    x bandLaw step spacing order degree slots pLayer densityFee arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
-    band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
-    hc6 admitted ampCost
-  have h1 : site.amplitude≤1 := site.small
-  have σpos : 0<site.σ := mul_pos scale.property μpos
-  have σunit : site.σ≤1 := mul_le_one₀ scaleSmall μpos.le μunit
-  have obs : O⊆P.window := by
-    intro y hy
-    apply (R i.val).subset
-    apply Metric.mem_ball.mpr
-    rw [roomWidth]
-    exact (Metric.mem_ball.mp hy).trans (by linarith only [u.property])
-  have inside : Metric.closedBall c (u:ℝ)⊆O := by
-    intro y hy
-    have atRoom := Metric.mem_closedBall.mp hc6
-    have atNode := Metric.mem_closedBall.mp hy
-    exact Metric.mem_ball.mpr ((dist_triangle y c yc).trans_lt (by linarith only [atNode,atRoom,u.property]))
-  have roomFit : (u:ℝ)≤2*(128*(u:ℝ)) := by linarith only [u.property]
-  have refGeo := reached_reference_wide_geometry ag win centers scale scaleSmall blocks metric Fstar smooth
-    μ L₀ α₀ guard μpos μunit αpos stage p par phase wave (need+2) source (owner i.val) N met P.window O
-    (Metric.closedBall c (u:ℝ)) Metric.isOpen_ball inside obs P.inDomain (observed i.val)
-    (128*(u:ℝ)) rowFee inverseFee (purchased i) u roomFit fitWidth
-  have fastGeo := reached_owner_geometry ag win centers scale scaleSmall blocks metric Fstar smooth
-    μ L₀ α₀ guard μpos μunit αpos stage p par phase wave (need+2) source (owner i.val) N met P.window O
-    Metric.isOpen_ball obs P.inDomain (observed i.val) (128*(u:ℝ)) rowFee inverseFee (purchased i) u roomFit fitWidth
-  have geo : PhysicalSourceRowGeometry j₀ site.σ
-      (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
-      (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
-      u u (need+2) cG G₀ R₀ R_B 2 1 := by
-    simpa only [cG,G₀,R₀,R_B,(R i.val).tensor_eq] using refGeo
-  have clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage) := by
-    apply Real.sqrt_le_sqrt
-    apply Real.rpow_le_rpow_of_exponent_ge site.positive h1
-    rcases bandLaw band with e|e
-    · rw [e]
-    · rw [e]
-      linarith only [par.beta_pos]
-  obtain ⟨freq,right,left,loss⟩ :=
-    (trace i.val).ordinary_price_at_sample (anchors:=installedBank) enterA gramPay j c hc t
-  have paidLoss := loss ε (Real.rpow_pos_of_pos site.positive _)
-  simp only [CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss] at paidLoss
-  have sameLeft (l:Fin 2) :
-      ‖(⟨field.angular.left pt l, ((field.angular.physical pt (field.inside c hc t)).2.1 l).1⟩ : K)‖≤marks := left l
-  have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
-    packets halo haloNN safe std gauss band i slot l
-  obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,narrow,gainWidth,χwide,readback,evolves,sourceFee,profiles⟩ :=
-    use site owner R partition h1 (he.trans (min_le_left _ _)) σpos σunit d u uUnit clock width roomWidth bumps scaleSmall
-      i order (step band) slot atoms l (std i) hc6 sameLeft paidLoss right freq (gauss i) tape ampCost 2 1 geo
-  have enterStartAt : h≤(enterStart:ℝ) :=
-    (he.trans (min_le_right _ _)).trans (min_le_left _ _)
-  have enterMatchAt : p.amplitude≤(enterMatch:ℝ) :=
-    (he.trans (min_le_right _ _)).trans (min_le_right _ _)
-  have startPrice := startPay h site.positive enterStartAt d clock
-  refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,sourceFee,profiles,?_⟩
-  have inRoom : c∈(R i.val).active :=
-    ((partition.buffer i.val).2
-      ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
-  intro e G idn carrier rightMark K₀ Ksel ampPrice cut lift ρ oldG originalBand powered θ mark amp old
-    jac W mag A₁ box total price
-  obtain ⟨markExact,oldPosition⟩ := partition.charged_plain_position_at_first_mark R i order par originalBand j
-    ⟨c,inRoom⟩ atoms l admitted
-  have oldNominal : SlowPair J b c ξ O (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) nominal := by
-    have form := gauss i c hc j P.samplingRadius ⟨P.radius_pos.le,le_rfl⟩ t (d:ℝ)
-    have scaled : (h^par.β)∈Icc (0:ℝ) 1 :=
-      ⟨(Real.rpow_pos_of_pos site.positive _).le,Real.rpow_le_one site.positive.le site.small par.beta_pos.le⟩
-    have d1 : (d:ℝ)≤1 := (clock.trans (Real.sqrt_le_sqrt
-      (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le))).trans_eq (by norm_num)
-    have frequency : mark.frequency=ξ := by
+  refine ⟨init,paid,firstNN,projectionNN,?_,?_⟩
+  · intro h hp small
+    obtain ⟨one,half,spent⟩:=gate h hp small
+    exact ⟨one,half,(spent 0).2⟩
+  intro p phase wave source site owner R partition trace enterSmall u uUnit width
+    roomWidth partitionWidth bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order degree slots
+    densityFee counted lawPaid densityPaid baseStrength arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss nodeReceipt
+  have he : site.amplitude≤(basic:ℝ) := ((gate site.amplitude site.positive enterSmall).2.2 0).1
+  have paidNodes : nodeReceipt := by
+    intro band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
+      hc6 admitted ampCost
+    have h1 : site.amplitude≤1 := site.small
+    have σpos : 0<site.σ := mul_pos scale.property μpos
+    have σunit : site.σ≤1 := mul_le_one₀ scaleSmall μpos.le μunit
+    have obs : O⊆P.window := by
+      intro y hy
+      apply (R i.val).subset
+      apply Metric.mem_ball.mpr
+      rw [roomWidth]
+      exact (Metric.mem_ball.mp hy).trans (by linarith only [u.property])
+    have inside : Metric.closedBall c (u:ℝ)⊆O := by
+      intro y hy
+      have atRoom := Metric.mem_closedBall.mp hc6
+      have atNode := Metric.mem_closedBall.mp hy
+      exact Metric.mem_ball.mpr ((dist_triangle y c yc).trans_lt (by linarith only [atNode,atRoom,u.property]))
+    have roomFit : (u:ℝ)≤2*(128*(u:ℝ)) := by linarith only [u.property]
+    have refGeo := reached_reference_wide_geometry ag win centers scale scaleSmall blocks metric Fstar smooth
+      μ L₀ α₀ guard μpos μunit αpos stage p par phase wave (need+2) source (owner i.val) N met P.window O
+      (Metric.closedBall c (u:ℝ)) Metric.isOpen_ball inside obs P.inDomain (observed i.val)
+      (128*(u:ℝ)) rowFee inverseFee (purchased i) u roomFit fitWidth
+    have fastGeo := reached_owner_geometry ag win centers scale scaleSmall blocks metric Fstar smooth
+      μ L₀ α₀ guard μpos μunit αpos stage p par phase wave (need+2) source (owner i.val) N met P.window O
+      Metric.isOpen_ball obs P.inDomain (observed i.val) (128*(u:ℝ)) rowFee inverseFee (purchased i) u roomFit fitWidth
+    have geo : PhysicalSourceRowGeometry j₀ site.σ
+        (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
+        (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
+        u u (need+2) cG G₀ R₀ R_B 2 1 := by
+      simpa only [cG,G₀,R₀,R_B,(R i.val).tensor_eq] using refGeo
+    have clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage) := by
+      apply Real.sqrt_le_sqrt
+      apply Real.rpow_le_rpow_of_exponent_ge site.positive h1
+      rcases bandLaw band with e|e
+      · rw [e]
+      · rw [e]
+        linarith only [par.beta_pos]
+    obtain ⟨freq,right,left,loss⟩ :=
+      (trace i.val).ordinary_price_at_sample (anchors:=installedBank) enterA gramPay j c hc t
+    have paidLoss := loss ε (Real.rpow_pos_of_pos site.positive _)
+    simp only [CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss] at paidLoss
+    have sameLeft (l:Fin 2) :
+        ‖(⟨field.angular.left pt l, ((field.angular.physical pt (field.inside c hc t)).2.1 l).1⟩ : K)‖≤marks := left l
+    have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
+      packets halo haloNN safe std gauss band i slot l
+    obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,narrow,gainWidth,χwide,readback,evolves,sourceFee,profiles⟩ :=
+      use site owner R partition h1 (he.trans (min_le_left _ _)) σpos σunit d u uUnit clock width roomWidth bumps scaleSmall
+        i order (step band) slot atoms l (std i) hc6 sameLeft paidLoss right freq (gauss i) tape ampCost 2 1 geo
+    have enterStartAt : h≤(enterStart:ℝ) :=
+      (he.trans (min_le_right _ _)).trans (min_le_left _ _)
+    have enterMatchAt : p.amplitude≤(enterMatch:ℝ) :=
+      ((he.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _)
+    have startPrice := startPay h site.positive enterStartAt d clock
+    refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,sourceFee,profiles,?_⟩
+    have inRoom : c∈(R i.val).active :=
+      ((partition.buffer i.val).2
+        ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
+    intro e G idn carrier rightMark K₀ Ksel ampPrice cut lift ρ oldG originalBand powered θ mark amp old
+      jac W mag A₁ box total price
+    obtain ⟨markExact,oldPosition⟩ := partition.charged_plain_position_at_first_mark R i order par originalBand j
+      ⟨c,inRoom⟩ atoms l admitted
+    have oldNominal : SlowPair J b c ξ O (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) nominal := by
+      have form := gauss i c hc j P.samplingRadius ⟨P.radius_pos.le,le_rfl⟩ t (d:ℝ)
+      have scaled : (h^par.β)∈Icc (0:ℝ) 1 :=
+        ⟨(Real.rpow_pos_of_pos site.positive _).le,Real.rpow_le_one site.positive.le site.small par.beta_pos.le⟩
+      have d1 : (d:ℝ)≤1 := (clock.trans (Real.sqrt_le_sqrt
+        (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le))).trans_eq (by norm_num)
+      have frequency : mark.frequency=ξ := by
+        simp only [mark,MaterialHaarRoom.sheetPolynomial,one_smul,ξ] <;> rfl
+      have read := charged_gaussian_position_slow_pair J d c (h^par.β) floor cap lower scaled d1 mark
+        rfl form.2 form.1 (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) O (by
+          intro y hy
+          have hyT := N.inside (P.inDomain (obs hy))
+          simpa only [Function.comp_apply,amp,oldG,
+            show (groundParameterMenu n floor cap lower).cutoff=(oldG.menu j).cutoff from (cutEq i).symm]
+            using oldPosition y hyT)
+      simpa only [frequency,nominal] using read
+    refine ⟨oldPosition,oldNominal,?_⟩
+    have sameScene : PhysicalSourceRowGeometry N.stress site.σ
+        (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
+        (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
+        u u (need+2) cG G₀ R₀ R_B 2 1 := by
+      rw [(R i.val).tensor_eq]
+      exact geo
+    obtain ⟨F,H,plainF,plainH,placed,plain,projection⟩ := partition.place_first_material_return R i par order ℓ need
+      (need+2) h1 j ⟨c,inRoom⟩ d atoms l A B a z O (Metric.closedBall c (u:ℝ))
+      Metric.isOpen_ball obs (isCompact_closedBall _ _) inside χwide sameScene
+    let bill := solution 0*h^(-par.η)*((b:ℝ)^3*initial)
+    have bNN : 0≤bill := by dsimp only [bill]; exact mul_nonneg
+      (mul_nonneg (paid 0).1 (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (pow_nonneg b.property.le _) init)
+    have paidStart : RegisteredProfileCosts (grade 0) 0 (A 0) 0 (a 0) (z 0) bill := by
+      simpa only [Fin.val_zero,registeredFineValues,zero,bill] using profiles 0 0 (Nat.zero_le _)
+    have sameStart : ∀ y:X,A 0 y=registeredPrimaryScale b*
+        (physicalSchwartzChirp 2 0 mark.chirp y*(Real.exp (-mark.damping y y):ℂ)) := by
+      simpa only [mark,MaterialHaarRoom.sheetPolynomial,one_smul,Q,chirp,H₀] using start
+    have pStart : RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame idn e O (χ 0)
+        (ordinaryReturnCovectors c b rightMark carrier (A 0) 0 (a 0) (z 0)) carrier 0 0 plainF plainH := by
+      simpa only [zero] using plain.2.2.2.2
+    have startMatch := ReachedGaussianPartition.paid_plain_first_position_match par enterMatch (matchPay qFrame Unit)
+      ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos p
+      phase wave source.1 enterMatchAt R partition i order ℓ (grade 0) need pTail moments j ⟨c,inRoom⟩
+      atoms l originalBand admitted (cutEq i) u width clock narrow Metric.isOpen_ball (observed i.val) obs
+      (inside.trans obs) (need+2) (by omega) rowFee inverseFee Bmatch floor cap lower (purchased i)
+      oneMatch invMatch gradMatch feeMatch capMatch cutMatch (gauss i) (A 0) (a 0) (z 0) plainF plainH
+      bill bNN (freq.trans freqMatch) (right.trans rightMatch) paidStart sameStart startPrice pStart
+    have first : ∀ y∈O,
+        ‖plainF (e.symm y)-old.realPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+        ‖plainH (e.symm y)-old.imagPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) := by
+      simpa only [(R i.val).tensor_eq,firstCost] using startMatch
+    have defect : ∀ y∈O,
+        ‖F 0 (e.symm y)-α y • plainF (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+        ‖H 0 (e.symm y)-α y • plainH (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) := by
+      let cov := ordinaryReturnCovectors c b rightMark carrier (A 0) (B 0) (a 0) (z 0)
+      let f := fun y:X↦χ 0 y • (cov y).1
+      let g := fun y:X↦χ 0 y • (cov y).2
+      let T₀:=solution 0*initial*h^(-par.η)
+      have payA : RegisteredProfileCosts (grade 0) 0 (A 0) (B 0) (a 0) (z 0) ((b:ℝ)^3*T₀) := by
+        have eq : (b:ℝ)^3*T₀=bill := by dsimp only [T₀,bill]; ring
+        simpa only [zero,eq] using paidStart
+      have βp : 0<h^par.β := Real.rpow_pos_of_pos site.positive _
+      have β1 : h^par.β≤1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
+      obtain ⟨_,_,_,reg,paidχ,_,_,_,_,_⟩ :=
+        (history_fine_masks n ℓ need).choose_spec.2 (fun _↦grade 0) (fun _↦hgrades 0 (by omega))
+          c d (h^par.β) βp β1
+      obtain ⟨uw,_,bought⟩ := partition.owner_amplitude_forcing_jet R (u:ℝ) bumps scaleSmall (need+1) i
+      have sameWidth : (⟨(u:ℝ),uw⟩ : {v:ℝ // 0<v})=u := Subtype.ext rfl
+      rw [sameWidth] at bought
+      have phase := (history_carrier_smooth d c ξ).contDiffOn (s:=O)
+      have sm := ordinaryReturnCovectors_smooth c (b:ℝ) rightMark carrier (A 0) (B 0) (a 0) (z 0) phase
+      obtain ⟨_,_,frameJet⟩ := (purchased i).2 u roomFit O obs
+      intro y hy
+      have hr : ‖N.frame y‖≤2 :=
+        by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+          frameJet.2 0 (Nat.zero_le _) y hy
+      have ha : DifferentiableAt ℝ α y := (bought.smooth.contDiffAt (isOpen_univ.mem_nhds trivial)).differentiableAt (by simp)
+      have ampBound : ‖fderiv ℝ α y‖≤αCost (need+1)/(u:ℝ) := by
+        apply (le_div_iff₀ u.property).2
+        rw [mul_comm]
+        have read : (u:ℝ)*‖fderiv ℝ α y‖ ≤
+            materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1) := by
+          simpa only [pow_one,norm_iteratedFDeriv_one] using
+            bought.budget.2.2 1 (by omega : 1≤need+1) y trivial
+        exact read.trans ampCost
+      have freeF : DifferentiableAt ℝ f y :=
+        (((reg 0).contDiffOn.smul sm.1).contDiffAt (Metric.isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
+      have freeG : DifferentiableAt ℝ g y :=
+        (((reg 0).contDiffOn.smul sm.2).contDiffAt (Metric.isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
+      have unit : ‖carrier y‖≤1 := (materialIntegerPhase_unit _ _ _ y).le
+      obtain ⟨rawF,rawG⟩ := first_material_raw_covector_position c b rightMark (χ 0) (A 0) (B 0) (a 0) (z 0) carrier
+        Metric.isOpen_ball le_rfl unitB right (paidχ 0 O) payA y hy unit
+      have expand : (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+          (registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(b:ℝ)^4*T₀)
+          =startupSlot*((b:ℝ)^4*h^(-par.η)) := by dsimp only [T₀,startupSlot]; ring
+      have priceF : ‖f y‖≤startupSlot*((b:ℝ)^4*h^(-par.η)) := rawF.trans_eq expand
+      have priceG : ‖g y‖≤startupSlot*((b:ℝ)^4*h^(-par.η)) := rawG.trans_eq expand
+      have raw := (purchased i).section_at (obs hy)
+      have sameRow : N.row y = physicalMaterialShapeRow N.stress site.σ G N.frame idn y :=
+        normalChart_physical_shape N y (P.inDomain (obs hy))
+          (sameScene.smooth.contDiffAt (Metric.isOpen_ball.mem_nhds hy))
+      have invAt : ‖metricRowRightInverse (N.metric c) (physicalMaterialShapeRow N.stress site.σ G N.frame idn y)‖≤
+          max 0 inverseFee := by
+        rw [←sameRow,congrFun (R i.val).metric_eq c]
+        exact raw.2.trans (le_max_right _ _)
+      have payF := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
+        N.stress (N.metric c) site.σ G N.frame α f y ha freeF 2 (max 0 inverseFee)
+        (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceF invAt
+      have payG := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
+        N.stress (N.metric c) site.σ G N.frame α g y ha freeG 2 (max 0 inverseFee)
+        (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceG invAt
+      have newRead := (placed (0:Fin (ℓ+1))).2.2.2.2
+      have base := plain.2.2.2.2
+      have fNew := newRead.1 hy
+      have hNew := newRead.2 hy
+      have fBase := base.1 hy
+      have hBase := base.2 hy
+      change F 0 (e.symm y)=_ at fNew
+      change H 0 (e.symm y)=_ at hNew
+      change plainF (e.symm y)=_ at fBase
+      change plainH (e.symm y)=_ at hBase
+      rw [fNew,hNew,fBase,hBase]
+      simpa only [weighted,firstMaterialHistoryMask,if_pos rfl,Fin.val_zero,mul_smul,cov,f,g,
+        Pi.zero_apply,smul_zero,sub_zero,zero_add,(R i.val).tensor_eq,projectionCost] using And.intro payF payG
+    have billVisits : ∀ q:Fin (ℓ+1),SlowPair J b c ξ O (F q.val∘(e.symm:X→M)) (H q.val∘(e.symm:X→M))
+        (lift*revisitBill par fee solution h initial q) := by
+      simpa only [lift,(R i.val).tensor_eq] using partition.paid_material_return_slow_pairs R i par J (need+2)
+        need velOrder grade hiOrder hgrades order j ⟨c,inRoom⟩ atoms l d u wideB unitB bumps scaleSmall
+        fee solution initial (fun p↦(paid p).1.trans (paid p).2) (fun p↦(paid p).1) init
+        (α₀^2) (max L₀ 1) ((∑ k:Fin qFrame,‖physicalNormalColumnRead N.stress k‖)*rowFee)
+        (1+inverseFee) 2 1 (128*(u:ℝ)) 1 rowFee inverseFee ν V (sq_pos_of_pos αpos)
+        (zero_le_one.trans (le_max_right _ _)) roomFit Metric.isOpen_ball obs Subset.rfl (purchased i)
+        A B a z F H freq right fastGeo profiles (fun p↦(placed p).2.2.2.2)
+    refine ⟨F,H,plainF,plainH,placed,plain,first,defect,billVisits,projection,?_⟩
+    have sourceSeen : O⊆CenteredGaussianMenu.sourceInterior site (owner i.val) := by
+      intro y hy
+      apply sourceCollar i.val
+      rw [roomWidth]
+      exact Metric.mem_closedBall.mpr ((Metric.mem_ball.mp hy).le.trans (by linarith only [u.property]))
+    have keyFreq : ((powered.menu j).mark θ ((d:ℝ),c)).frequency=ξ := by
+      change ((oldG.menu j).mark θ ((d:ℝ),c)).frequency=ξ
+      rw [markExact]
       simp only [mark,MaterialHaarRoom.sheetPolynomial,one_smul,ξ] <;> rfl
-    have read := charged_gaussian_position_slow_pair J d c (h^par.β) floor cap lower scaled d1 mark
-      rfl form.2 form.1 (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) O (by
-        intro y hy
-        have hyT := N.inside (P.inDomain (obs hy))
-        simpa only [Function.comp_apply,amp,oldG,
-          show (groundParameterMenu n floor cap lower).cutoff=(oldG.menu j).cutoff from (cutEq i).symm]
-          using oldPosition y hyT)
-    simpa only [frequency,nominal] using read
-  refine ⟨oldPosition,oldNominal,?_⟩
-  have sameScene : PhysicalSourceRowGeometry N.stress site.σ
-      (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
-      (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
-      u u (need+2) cG G₀ R₀ R_B 2 1 := by
-    rw [(R i.val).tensor_eq]
-    exact geo
-  obtain ⟨F,H,plainF,plainH,placed,plain,projection⟩ := partition.place_first_material_return R i par order ℓ need
-    (need+2) h1 j ⟨c,inRoom⟩ d atoms l A B a z O (Metric.closedBall c (u:ℝ))
-    Metric.isOpen_ball obs (isCompact_closedBall _ _) inside χwide sameScene
-  let bill := solution 0*h^(-par.η)*((b:ℝ)^3*initial)
-  have bNN : 0≤bill := by dsimp only [bill]; exact mul_nonneg
-    (mul_nonneg (paid 0).1 (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (pow_nonneg b.property.le _) init)
-  have paidStart : RegisteredProfileCosts (grade 0) 0 (A 0) 0 (a 0) (z 0) bill := by
-    simpa only [Fin.val_zero,registeredFineValues,zero,bill] using profiles 0 0 (Nat.zero_le _)
-  have sameStart : ∀ y:X,A 0 y=registeredPrimaryScale b*
-      (physicalSchwartzChirp 2 0 mark.chirp y*(Real.exp (-mark.damping y y):ℂ)) := by
-    simpa only [mark,MaterialHaarRoom.sheetPolynomial,one_smul,Q,chirp,H₀] using start
-  have pStart : RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame idn e O (χ 0)
-      (ordinaryReturnCovectors c b rightMark carrier (A 0) 0 (a 0) (z 0)) carrier 0 0 plainF plainH := by
-    simpa only [zero] using plain.2.2.2.2
-  have startMatch := ReachedGaussianPartition.paid_plain_first_position_match par enterMatch (matchPay qFrame Unit)
-    ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos p
-    phase wave source.1 enterMatchAt R partition i order ℓ (grade 0) need pTail moments j ⟨c,inRoom⟩
-    atoms l originalBand admitted (cutEq i) u width clock narrow Metric.isOpen_ball (observed i.val) obs
-    (inside.trans obs) (need+2) (by omega) rowFee inverseFee Bmatch floor cap lower (purchased i)
-    oneMatch invMatch gradMatch feeMatch capMatch cutMatch (gauss i) (A 0) (a 0) (z 0) plainF plainH
-    bill bNN (freq.trans freqMatch) (right.trans rightMatch) paidStart sameStart startPrice pStart
-  have first : ∀ y∈O,
-      ‖plainF (e.symm y)-old.realPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
-      ‖plainH (e.symm y)-old.imagPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) := by
-    simpa only [(R i.val).tensor_eq,firstCost] using startMatch
-  have defect : ∀ y∈O,
-      ‖F 0 (e.symm y)-α y • plainF (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
-      ‖H 0 (e.symm y)-α y • plainH (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) := by
-    let cov := ordinaryReturnCovectors c b rightMark carrier (A 0) (B 0) (a 0) (z 0)
-    let f := fun y:X↦χ 0 y • (cov y).1
-    let g := fun y:X↦χ 0 y • (cov y).2
-    let T₀:=solution 0*initial*h^(-par.η)
-    have payA : RegisteredProfileCosts (grade 0) 0 (A 0) (B 0) (a 0) (z 0) ((b:ℝ)^3*T₀) := by
-      have eq : (b:ℝ)^3*T₀=bill := by dsimp only [T₀,bill]; ring
-      simpa only [zero,eq] using paidStart
+    have hLift : 0≤lift := by dsimp only [lift,registeredFineSlowLiftPrice]; exact abs_nonneg _
+    have hNominal : 0≤nominal := by dsimp only [nominal]; positivity
+    have hJac : 0≤jac := pow_nonneg (div_nonneg (step band).property.le d.property.le) _
     have βp : 0<h^par.β := Real.rpow_pos_of_pos site.positive _
-    have β1 : h^par.β≤1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
-    obtain ⟨_,_,_,reg,paidχ,_,_,_,_,_⟩ :=
-      (history_fine_masks n ℓ need).choose_spec.2 (fun _↦grade 0) (fun _↦hgrades 0 (by omega))
-        c d (h^par.β) βp β1
-    obtain ⟨uw,_,bought⟩ := partition.owner_amplitude_forcing_jet R (u:ℝ) bumps scaleSmall (need+1) i
-    have sameWidth : (⟨(u:ℝ),uw⟩ : {v:ℝ // 0<v})=u := Subtype.ext rfl
-    rw [sameWidth] at bought
-    have phase := (history_carrier_smooth d c ξ).contDiffOn (s:=O)
-    have sm := ordinaryReturnCovectors_smooth c (b:ℝ) rightMark carrier (A 0) (B 0) (a 0) (z 0) phase
-    obtain ⟨_,_,frameJet⟩ := (purchased i).2 u roomFit O obs
-    intro y hy
-    have hr : ‖N.frame y‖≤2 :=
-      by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
-        frameJet.2 0 (Nat.zero_le _) y hy
-    have ha : DifferentiableAt ℝ α y := (bought.smooth.contDiffAt (isOpen_univ.mem_nhds trivial)).differentiableAt (by simp)
-    have ampBound : ‖fderiv ℝ α y‖≤αCost (need+1)/(u:ℝ) := by
-      apply (le_div_iff₀ u.property).2
-      rw [mul_comm]
-      have read : (u:ℝ)*‖fderiv ℝ α y‖ ≤
-          materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1) := by
-        simpa only [pow_one,norm_iteratedFDeriv_one] using
-          bought.budget.2.2 1 (by omega : 1≤need+1) y trivial
-      exact read.trans ampCost
-    have freeF : DifferentiableAt ℝ f y :=
-      (((reg 0).contDiffOn.smul sm.1).contDiffAt (Metric.isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
-    have freeG : DifferentiableAt ℝ g y :=
-      (((reg 0).contDiffOn.smul sm.2).contDiffAt (Metric.isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
-    have unit : ‖carrier y‖≤1 := (materialIntegerPhase_unit _ _ _ y).le
-    obtain ⟨rawF,rawG⟩ := first_material_raw_covector_position c b rightMark (χ 0) (A 0) (B 0) (a 0) (z 0) carrier
-      Metric.isOpen_ball le_rfl unitB right (paidχ 0 O) payA y hy unit
-    have expand : (‖Complex.reCLM‖+‖Complex.imCLM‖)*
-        (registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(b:ℝ)^4*T₀)
-        =startupSlot*((b:ℝ)^4*h^(-par.η)) := by dsimp only [T₀,startupSlot]; ring
-    have priceF : ‖f y‖≤startupSlot*((b:ℝ)^4*h^(-par.η)) := rawF.trans_eq expand
-    have priceG : ‖g y‖≤startupSlot*((b:ℝ)^4*h^(-par.η)) := rawG.trans_eq expand
-    have raw := (purchased i).section_at (obs hy)
-    have sameRow : N.row y = physicalMaterialShapeRow N.stress site.σ G N.frame idn y :=
-      normalChart_physical_shape N y (P.inDomain (obs hy))
-        (sameScene.smooth.contDiffAt (Metric.isOpen_ball.mem_nhds hy))
-    have invAt : ‖metricRowRightInverse (N.metric c) (physicalMaterialShapeRow N.stress site.σ G N.frame idn y)‖≤
-        max 0 inverseFee := by
-      rw [←sameRow,congrFun (R i.val).metric_eq c]
-      exact raw.2.trans (le_max_right _ _)
-    have payF := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
-      N.stress (N.metric c) site.σ G N.frame α f y ha freeF 2 (max 0 inverseFee)
-      (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceF invAt
-    have payG := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
-      N.stress (N.metric c) site.σ G N.frame α g y ha freeG 2 (max 0 inverseFee)
-      (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceG invAt
-    have newRead := (placed (0:Fin (ℓ+1))).2.2.2.2
-    have base := plain.2.2.2.2
-    have fNew := newRead.1 hy
-    have hNew := newRead.2 hy
-    have fBase := base.1 hy
-    have hBase := base.2 hy
-    change F 0 (e.symm y)=_ at fNew
-    change H 0 (e.symm y)=_ at hNew
-    change plainF (e.symm y)=_ at fBase
-    change plainH (e.symm y)=_ at hBase
-    rw [fNew,hNew,fBase,hBase]
-    simpa only [weighted,firstMaterialHistoryMask,if_pos rfl,Fin.val_zero,mul_smul,cov,f,g,
-      Pi.zero_apply,smul_zero,sub_zero,zero_add,(R i.val).tensor_eq,projectionCost] using And.intro payF payG
-  have billVisits : ∀ q:Fin (ℓ+1),SlowPair J b c ξ O (F q.val∘(e.symm:X→M)) (H q.val∘(e.symm:X→M))
-      (lift*revisitBill par fee solution h initial q) := by
-    simpa only [lift,(R i.val).tensor_eq] using partition.paid_material_return_slow_pairs R i par J (need+2)
-      need velOrder grade hiOrder hgrades order j ⟨c,inRoom⟩ atoms l d u wideB unitB bumps scaleSmall
-      fee solution initial (fun p↦(paid p).1.trans (paid p).2) (fun p↦(paid p).1) init
-      (α₀^2) (max L₀ 1) ((∑ k:Fin qFrame,‖physicalNormalColumnRead N.stress k‖)*rowFee)
-      (1+inverseFee) 2 1 (128*(u:ℝ)) 1 rowFee inverseFee ν V (sq_pos_of_pos αpos)
-      (zero_le_one.trans (le_max_right _ _)) roomFit Metric.isOpen_ball obs Subset.rfl (purchased i)
-      A B a z F H freq right fastGeo profiles (fun p↦(placed p).2.2.2.2)
-  refine ⟨F,H,plainF,plainH,placed,plain,first,defect,billVisits,projection,?_⟩
-  have sourceSeen : O⊆CenteredGaussianMenu.sourceInterior site (owner i.val) := by
-    intro y hy
-    apply sourceCollar i.val
-    rw [roomWidth]
-    exact Metric.mem_closedBall.mpr ((Metric.mem_ball.mp hy).le.trans (by linarith only [u.property]))
-  have keyFreq : ((powered.menu j).mark θ ((d:ℝ),c)).frequency=ξ := by
-    change ((oldG.menu j).mark θ ((d:ℝ),c)).frequency=ξ
-    rw [markExact]
-    simp only [mark,MaterialHaarRoom.sheetPolynomial,one_smul,ξ] <;> rfl
-  have hLift : 0≤lift := by dsimp only [lift,registeredFineSlowLiftPrice]; exact abs_nonneg _
-  have hNominal : 0≤nominal := by dsimp only [nominal]; positivity
-  have hJac : 0≤jac := pow_nonneg (div_nonneg (step band).property.le d.property.le) _
-  have βp : 0<h^par.β := Real.rpow_pos_of_pos site.positive _
-  have β1:h^par.β≤1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
-  obtain ⟨compactχ,_,rawThin,regχ,_,nestedχ,_,_,_,_⟩ :=
-    (history_fine_masks n ℓ 0).choose_spec.2 (fun _↦0) (fun _↦le_rfl) c d (h^par.β) βp β1
-  have ampReg : ContDiff ℝ ∞ α := ((partition.amplitude_data R).2.2.1 i).1
-  obtain ⟨supportWeighted,_,_,_,_⟩ := first_material_history_mask_receipts α χ ampReg regχ compactχ
-    (fun p↦(χwide p).trans inside) ℓ nestedχ
-  have thin (q:ℕ) : tsupport (weighted q)⊆Ksel :=
-    (supportWeighted q).trans ((rawThin q).trans (charged_ground_thin_support c d βp))
-  have dB : (d:ℝ)≤(b:ℝ) := by
+    have β1:h^par.β≤1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
+    obtain ⟨compactχ,_,rawThin,regχ,_,nestedχ,_,_,_,_⟩ :=
+      (history_fine_masks n ℓ 0).choose_spec.2 (fun _↦0) (fun _↦le_rfl) c d (h^par.β) βp β1
+    have ampReg : ContDiff ℝ ∞ α := ((partition.amplitude_data R).2.2.1 i).1
+    obtain ⟨supportWeighted,_,_,_,_⟩ := first_material_history_mask_receipts α χ ampReg regχ compactχ
+      (fun p↦(χwide p).trans inside) ℓ nestedχ
+    have thin (q:ℕ) : tsupport (weighted q)⊆Ksel :=
+      (supportWeighted q).trans ((rawThin q).trans (charged_ground_thin_support c d βp))
+    have dB : (d:ℝ)≤(b:ℝ) := by
+      apply (sq_le_sq₀ d.property.le b.property.le).mp
+      rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
+      linarith only [sq_nonneg (d:ℝ)]
+    have thinInside : Ksel⊆K₀ := by
+      apply Metric.closedBall_subset_closedBall
+      calc
+        2*((d:ℝ)/(h^par.β))≤2*((b:ℝ)/(h^par.β)) :=
+          mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right dB βp.le) (by norm_num)
+        _≤2*((u:ℝ)/8) := mul_le_mul_of_nonneg_left narrow (by norm_num)
+        _≤(u:ℝ) := by linarith only [u.property]
+    have target : O⊆e.target := fun y hy↦N.inside (P.inDomain (obs hy))
+    have thinClosed : IsClosed (e.symm '' Ksel) :=
+      ((isCompact_closedBall _ _).image_of_continuousOn
+        (e.continuousOn_symm.mono (thinInside.trans (inside.trans target)))).isClosed
+    have narrowSlots (q:Fin (ℓ+1)) :
+        tsupport (F q.val)⊆e.symm '' Ksel ∧ tsupport (H q.val)⊆e.symm '' Ksel := by
+      have absent (y:X) (hy:y∈K₀) (outside:y∉Ksel) :
+          F q.val (e.symm y)=0 ∧ H q.val (e.symm y)=0 := by
+        have no : y∉tsupport (weighted q.val) := fun bad↦outside (thin _ bad)
+        obtain ⟨r,i⟩ := slot_pair_off N.stress (N.metric c) site.σ G N.frame idn e O (weighted q.val)
+          _ carrier (F q.val) (H q.val) (placed q).2.2.2.2
+          (Metric.isOpen_ball.mem_nhds (inside hy)) no
+        exact ⟨r.eq_of_nhds,i.eq_of_nhds⟩
+      have squeeze (f:M→Y) (held:tsupport f⊆e.symm '' K₀)
+          (dead:∀ y∈K₀,y∉Ksel→f (e.symm y)=0) : tsupport f⊆e.symm '' Ksel := by
+        apply closure_minimal _ thinClosed
+        intro x hx
+        obtain ⟨y,hy,rfl⟩ := held (subset_tsupport _ hx)
+        have yThin : y∈Ksel := by
+          by_contra off
+          exact hx (dead y hy off)
+        exact ⟨y,yThin,rfl⟩
+      exact ⟨squeeze _ (placed q).2.2.1 (fun y hy off↦(absent y hy off).1),
+        squeeze _ (placed q).2.2.2.1 (fun y hy off↦(absent y hy off).2)⟩
+    have result := partition.charged_return_atom_gram R i par angle originalBand order pLayer m ℓ densityFee
+      j ⟨c,inRoom⟩ u bumps scaleSmall atoms l jac hJac admitted (cutEq i) floor cap lower (gauss i)
+      fee solution (fun p↦(paid p).1.trans (paid p).2) (fun p↦(paid p).1) initial lift nominal firstCost projectionCost ν
+      init hLift hNominal firstNN projectionNN Metric.isOpen_ball sourceSeen obs inside F H plainF plainH clock unitB
+      narrow (by simpa only [keyFreq] using freq)
+      (fun p↦⟨(placed p).1,(placed p).2.1,(narrowSlots p).1,(narrowSlots p).2⟩)
+      (by simpa only [keyFreq] using oldNominal) (by simpa only [keyFreq] using billVisits) first defect
+    exact result
+
+
+  refine ⟨paidNodes,?_⟩
+  intro band originalBand h d b Station Address c atoms jac U keep support amp cut lift A scale total H budget admitted ampPaid
+  have hp:0<h := site.positive
+  have βp : 0<h^par.β := Real.rpow_pos_of_pos hp _
+  have β1 : h^par.β≤1 := Real.rpow_le_one hp.le site.small par.beta_pos.le
+  have dw : (d:ℝ)≤Real.sqrt (h^blockExponent stage) := by
+    apply Real.sqrt_le_sqrt
+    apply Real.rpow_le_rpow_of_exponent_ge hp site.small
+    rcases originalBand with same|same
+    · rw [same]
+    · rw [same]
+      linarith only [par.beta_pos]
+  have ds : (d:ℝ)≤(b:ℝ) := by
     apply (sq_le_sq₀ d.property.le b.property.le).mp
     rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
     linarith only [sq_nonneg (d:ℝ)]
-  have thinInside : Ksel⊆K₀ := by
-    apply Metric.closedBall_subset_closedBall
-    calc
-      2*((d:ℝ)/(h^par.β))≤2*((b:ℝ)/(h^par.β)) :=
-        mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right dB βp.le) (by norm_num)
-      _≤2*((u:ℝ)/8) := mul_le_mul_of_nonneg_left narrow (by norm_num)
-      _≤(u:ℝ) := by linarith only [u.property]
-  have target : O⊆e.target := fun y hy↦N.inside (P.inDomain (obs hy))
-  have thinClosed : IsClosed (e.symm '' Ksel) :=
-    ((isCompact_closedBall _ _).image_of_continuousOn
-      (e.continuousOn_symm.mono (thinInside.trans (inside.trans target)))).isClosed
-  have narrowSlots (q:Fin (ℓ+1)) :
-      tsupport (F q.val)⊆e.symm '' Ksel ∧ tsupport (H q.val)⊆e.symm '' Ksel := by
-    have absent (y:X) (hy:y∈K₀) (outside:y∉Ksel) :
-        F q.val (e.symm y)=0 ∧ H q.val (e.symm y)=0 := by
-      have no : y∉tsupport (weighted q.val) := fun bad↦outside (thin _ bad)
-      obtain ⟨r,i⟩ := slot_pair_off N.stress (N.metric c) site.σ G N.frame idn e O (weighted q.val)
-        _ carrier (F q.val) (H q.val) (placed q).2.2.2.2
-        (Metric.isOpen_ball.mem_nhds (inside hy)) no
-      exact ⟨r.eq_of_nhds,i.eq_of_nhds⟩
-    have squeeze (f:M→Y) (held:tsupport f⊆e.symm '' K₀)
-        (dead:∀ y∈K₀,y∉Ksel→f (e.symm y)=0) : tsupport f⊆e.symm '' Ksel := by
-      apply closure_minimal _ thinClosed
-      intro x hx
-      obtain ⟨y,hy,rfl⟩ := held (subset_tsupport _ hx)
-      have yThin : y∈Ksel := by
-        by_contra off
-        exact hx (dead y hy off)
-      exact ⟨y,yThin,rfl⟩
-    exact ⟨squeeze _ (placed q).2.2.1 (fun y hy off↦(absent y hy off).1),
-      squeeze _ (placed q).2.2.2.1 (fun y hy off↦(absent y hy off).2)⟩
-  have result := partition.charged_return_atom_gram R i par angle originalBand order pLayer m ℓ densityFee
-    j ⟨c,inRoom⟩ u bumps scaleSmall atoms l jac hJac admitted (cutEq i) floor cap lower (gauss i)
-    fee solution (fun p↦(paid p).1.trans (paid p).2) (fun p↦(paid p).1) initial lift nominal firstCost projectionCost ν
-    init hLift hNominal firstNN projectionNN Metric.isOpen_ball sourceSeen obs inside F H plainF plainH clock unitB
-    narrow (by simpa only [keyFreq] using freq)
-    (fun p↦⟨(placed p).1,(placed p).2.1,(narrowSlots p).1,(narrowSlots p).2⟩)
-    (by simpa only [keyFreq] using oldNominal) (by simpa only [keyFreq] using billVisits) first defect
-  exact result
+  have d2 : (b:ℝ)≤2*(d:ℝ) := by
+    nlinarith only [registeredPrimaryWidth_sq d,d.property,sq_nonneg (d:ℝ)]
+  have sqrtEq : Real.sqrt (h^blockExponent stage)=h^(blockExponent stage/2) := by
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1 <;> ring
+  have thinEntered : h≤enterThin :=
+    (((he.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _))
+  have thin := thinPay h b u hp thinEntered
+    (d2.trans (mul_le_mul_of_nonneg_left (dw.trans_eq sqrtEq) (by norm_num))) width
+  have fit : (b:ℝ)≤(u:ℝ) :=
+    ((le_div_iff₀ βp).mpr (mul_le_of_le_one_right b.property.le β1)).trans
+      (thin.trans (by linarith only [u.property]))
+  have shape : 2*((d:ℝ)/(h^par.β))≤(u:ℝ) :=
+    ((mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right ds βp.le) (by norm_num : (0:ℝ)≤2)).trans
+      (mul_le_mul_of_nonneg_left thin (by norm_num))).trans (by linarith only [u.property])
+  have mesh : (step band:ℝ)≤(d:ℝ) := by
+    rw [spacing]
+    exact mul_le_of_le_one_right d.property.le β1
+  have cActive (a:Station) : c a∈(R a.1.val).active :=
+    ((partition.buffer a.1.val).2
+      ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp a.2.2.property)).1
+  have roomRead (a:Station) (ha:keep a) :
+      Metric.closedBall (c a) (2*((d:ℝ)/(h^par.β)))⊆
+        CenteredGaussianMenu.sourceInterior site (owner a.1.val) := by
+    intro y hy
+    have a0:=Metric.mem_closedBall.mp ha
+    have t0:dist y (c a)≤(u:ℝ):=(Metric.mem_closedBall.mp hy).trans shape
+    apply sourceCollar a.1.val
+    rw [roomWidth]
+    exact Metric.mem_closedBall.mpr ((dist_triangle y (c a) (R a.1.val).center).trans
+      (by linarith only [a0,t0,u.property]))
+  have target (a:Station) (ha:keep a) :
+      Metric.closedBall (c a) (2*((d:ℝ)/(h^par.β)))⊆(site.chart (owner a.1.val)).target :=
+    fun y hy↦(interior_subset (roomRead a ha hy)).1
+  have owned (a:Address) : support a.1⊆site.window (owner a.1.1.val) := by
+    by_cases ha:keep a.1
+    · rw [support,if_pos ha]
+      rintro _ ⟨y,hy,rfl⟩
+      exact (interior_subset (roomRead a.1 ha hy)).2
+    · simpa only [support,if_neg ha] using (empty_subset (site.window (owner a.1.1.val)))
+  have close (a:Address) : IsClosed (support a.1) := by
+    by_cases ha:keep a.1
+    · rw [support,if_pos ha]
+      exact ((isCompact_closedBall _ _).image_of_continuousOn
+        ((site.chart (owner a.1.1.val)).continuousOn_symm.mono (target a.1 ha))).isClosed
+    · simpa only [support,if_neg ha] using (isClosed_empty : IsClosed (∅:Set M))
+  let prim := fun a:Station↦partition.chargedBandPrimary R order pLayer densityFee par originalBand a.1 a.2.1 d jac (c a)
+  have regular (a:Address) : ContMDiff IM 𝓘(ℝ,Y) ∞ ((U a.1).imagField a.2) :=
+    ((atoms a.1).positions (prim a.1)).imagSmooth a.2
+  have previous (a:Address) :
+      tsupport ((U a.1).realField a.2)⊆support a.1 ∧ tsupport ((U a.1).imagField a.2)⊆support a.1 := by
+    by_cases ha:keep a.1
+    · let j:=a.1.2.1
+      let K:=partition.chargedGridBody R order par (x:=x band) hp a.1.1 j (c a.1)
+      have law := partition.charged_grid_position_body R order pLayer densityFee par originalBand hp
+        a.1.1 j (admitted a.1) (c a.1) (cActive a.1) jac (atoms a.1) a.2
+      have thinK : K⊆Metric.closedBall (c a.1) (2*((d:ℝ)/(h^par.β))) := by
+        intro y hy
+        have active : y∈primaryCutoffBody (fun v:X↦(R a.1.1.val).ground.cut ((h^par.β) • v)) (c a.1) d:=hy.1
+        rw [cutEq] at active
+        exact charged_ground_thin_support (c a.1) d βp active
+      rw [support,if_pos ha]
+      exact ⟨law.2.2.1.trans (image_mono thinK),law.2.2.2.1.trans (image_mono thinK)⟩
+    · have off := partition.far_charged_material_return_zero R a.1.1 order pLayer ℓ densityFee par originalBand
+        site.small u bumps scaleSmall a.1.2.1 (cutEq a.1.1) (admitted a.1) (c a.1) (cActive a.1)
+        jac (atoms a.1) a.2 thin ha
+      change tsupport (((atoms a.1).positions (prim a.1)).realPosition a.2)⊆_ ∧
+        tsupport (((atoms a.1).positions (prim a.1)).imagPosition a.2)⊆_
+      rw [off.1,off.2,tsupport_zero,tsupport_zero]
+      exact ⟨empty_subset _,empty_subset _⟩
+  let mass := fun a:Address↦(atoms a.1).weight a.2 *
+    (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*
+      max 0 (partition.actualStrength R order pLayer densityFee a.1.1 a.1.2.1 d (c a.1)))
+  have massPrice := partition.charged_return_mass_occupancy R par order pLayer densityFee densityFees u d
+    (step band) bumps partitionWidth (ds.trans fit) mesh shape sheets counted massCap sheetCap lawPaid densityPaid
+    densityOrder baseStrength atoms keep target
+  have massNN (a:Address):0≤mass a := massPrice.1 ⟨a.1,a.2⟩
+  have amount (x:M) : (∑ a:Address with x∈support a.1,|mass a|)≤budget*h^(-(n:ℝ)*par.β) := by
+    have read := massPrice.2.2 x
+    rw [Finset.sum_filter,Fintype.sum_sigma] at read
+    rw [Finset.sum_filter,Fintype.sum_prod_type]
+    exact read
+  have hH : 0≤H := by
+    dsimp only [H,visitOrderMass,visitGramPrice]
+    positivity
+  have actual (a:Address) : ∃ (W:QuarticWeight n M) (k:Fin W.count),
+        W.count=1 ∧ W.wavelength k=(d:ℝ)^2 ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField k) ∧
+        tsupport (W.realField k)⊆support a.1 ∧ tsupport (W.imagField k)⊆support a.1 ∧
+        let e:=site.chart (owner a.1.1.val)
+        ForcingJet m b e.target (e '' support a.1)
+          (chartTensorField e (gramChange (W:=U a.1) (U:=W) a.2 k)) (mass a*(H*h^incomingExponent par)) := by
+    by_cases ha:keep a.1
+    · have read := paidNodes band a.1.1 ((Fintype.equivFin _) a.1.2) a.2
+      dsimp only at read
+      simp only [Equiv.symm_apply_apply] at read
+      obtain ⟨src,A₀,B₀,a₀,z₀,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,
+        sourceFee,profiles,oldPosition,oldPair,F,Gvisit,plainF,plainH,placed,plain,first,defect,billVisits,projection,
+        V,k,count,wave,rf,ifield,suppR,suppI,gram⟩ := read ha (admitted a.1) ampPaid
+      have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField k) := by
+        rw [ifield]
+        exact ContMDiff.sum (fun t ht↦((placed ⟨t,Finset.mem_range.mp ht⟩).2.1).const_smul _)
+      have gainEq : (Real.sqrt ((atoms a.1).weight a.2)*
+          Real.sqrt (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*
+            max 0 (partition.actualStrength R order pLayer densityFee a.1.1 a.1.2.1 d (c a.1))))^2=mass a := by
+        rw [mul_pow,Real.sq_sqrt ((atoms a.1).positive a.2).le,Real.sq_sqrt]
+        · rfl
+        · dsimp only [jac]; positivity
+      refine ⟨V,k,count,wave,smooth,?_,?_,?_⟩
+      · simpa only [support,if_pos ha] using suppR
+      · simpa only [support,if_pos ha] using suppI
+      · rw [gainEq] at gram
+        simpa only [support,if_pos ha,prim,U,H,scale,total,atoms,c,jac] using gram
+    · let V : QuarticWeight n M := ⟨1,0,fun _↦0,fun _↦0,contMDiff_const,fun _↦contMDiff_const,fun _↦(d:ℝ)^2⟩
+      let k:Fin V.count:=0
+      have ns : tsupport (V.realField k)⊆support a.1 ∧ tsupport (V.imagField k)⊆support a.1 := by
+        simp only [V,tsupport_zero,empty_subset,and_self]
+      let e:=site.chart (owner a.1.1.val)
+      have he : e∈maximalAtlas IM ∞ M :=
+        nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner a.1.1.val)) (site.center _) site.scale
+      have state := gram_change_chart a.2 k (regular a) (show ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField k) from contMDiff_const)
+        e he (support a.1) (close a) (previous a) ns
+      let val:=chartTensorField e (gramChange (W:=U a.1) (U:=V) a.2 k)
+      have nn : 0≤mass a*(H*h^incomingExponent par) :=
+        mul_nonneg (massNN a) (mul_nonneg hH (Real.rpow_nonneg hp.le _))
+      refine ⟨V,k,rfl,rfl,contMDiff_const,ns.1,ns.2,state.1,state.1.of_le (by simp),nn,?_⟩
+      intro q hq z hz
+      exfalso
+      simpa only [support,if_neg ha,Set.image_empty,Set.mem_empty_iff_false] using hz
+  choose replacement slot exactCount exactWave smooth realSupport imagSupport rows using actual
+  refine ⟨replacement,slot,fun a↦⟨exactCount a,exactWave a,realSupport a,imagSupport a⟩,?_⟩
+  have joined := charged_gram_owner_sum par angle m site (fun a:Address↦owner a.1.1.val) (fun a↦U a.1)
+    replacement (fun a↦a.2) slot regular smooth (fun a↦support a.1) close owned previous
+    (fun a↦⟨realSupport a,imagSupport a⟩) b (fit.trans uUnit) mass massNN H budget hH massPrice.2.1 amount rows
+  simpa only [commonCost,occupancyFee,gramCost,returnFee,scalarFee,liftFee,gateFee,amplitudeFee,add_assoc] using joined
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
