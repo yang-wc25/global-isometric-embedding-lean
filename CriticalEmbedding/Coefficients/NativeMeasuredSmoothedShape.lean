@@ -20318,19 +20318,24 @@ theorem OriginalTerminalTemplates.Anchors.exists_retuned_physical_template_price
           original.domain⊆W.domain → ∀ (bslow:{t:ℝ // 0<t}), (v:ℝ)≤bslow →
           WeightedJetBound J bslow original.domain (P.templateRaw (menu.slots anchors hx stamp kernel frames))
             (slowPrice ⟨i,menu.active⟩) →
+        ∀ {Host:Type*} {law : Host→∀ k, Measure (NativeMarkSource 96 k)}
+          {body : Host→∀ k, Set (NativeMarkSource 96 k)}
+          (P₁:MaterialHaarRoom law body N₀ y) (labels:Fin P.count≃Fin P₁.count),
+          EqOn (P₁.templateRaw ((menu.slots anchors hx stamp kernel frames).trans labels))
+            (P.templateRaw (menu.slots anchors hx stamp kernel frames)) original.domain →
         ∀ (angle:Type) [NormedAddCommGroup angle] [NormedSpace ℝ angle] [FiniteDimensional ℝ angle]
           [MeasurableSpace angle] [BorelSpace angle] (angularBody:Set angle)
           (A:(z:original.domain)→PhysicalMeanCover original z.val z.property angularBody)
-          (family:SpatialGaussianFamily (site:=site) (i:=i) A (Fin P.count))
+          (family:SpatialGaussianFamily (site:=site) (i:=i) A (Fin P₁.count))
           (pol:∀ j,GaussianSourcePlan.EnergyAgreement (family.plan j) (family.measureData j)),
-          P.FamilyReadings (menu.slots anchors hx stamp kernel frames) family →
+          P₁.FamilyReadings ((menu.slots anchors hx stamp kernel frames).trans labels) family →
         ∀ (Z:Set Model),Z⊆original.domain →
         ∀ (target:SymmetricTensorSection (I:=IM) (M:=M)),
           (∀ z∈Z,‖chartTensorField (site.chart i) target.val z‖≤targetBound) →
           ForcingJet J v original.domain Z (chartTensorField (site.chart i) target.val) targetFee →
           ForcingJet J v original.domain Z
             (original.materialMeanDifference A (family.table pol) target scalar 0) (unit:ℝ) ∧
-          (∀ z:original.domain,z.val∈Z→∀ j:Fin P.count,
+          (∀ z:original.domain,z.val∈Z→∀ j:Fin P₁.count,
             (A z).guard (family.labels z j).1=1 →
             1≤(A z).selected 0 scalar (original.readGlobalMeanTensor target z.val)
               (family.labels z j).1 (family.labels z j).2) ∧
@@ -20345,17 +20350,25 @@ theorem OriginalTerminalTemplates.Anchors.exists_retuned_physical_template_price
   obtain ⟨unit,all⟩ := stages J slowPrice slowOne targetFee nn
   refine ⟨unit,?_⟩
   intro site v i k original stress F₀ e₀ σ₀ N₀ y P x hx stamp kernel frames angularScale menu nominal
-    upper W subset bslow fit price angle _ _ _ _ _ angularBody A family pol data Z inside target low high
+    upper W subset bslow fit price Host law body P₁ labels same angle _ _ _ _ _ angularBody A family
+    pol data Z inside target low high
   let slots:=menu.slots anchors hx stamp kernel frames
+  let names:=slots.trans labels
   let layout:anchors.Layout:=⟨i,menu.active⟩
-  obtain ⟨forcing,strict,reserve⟩ := all layout k (Fin P.count) slots angle angularBody site v
+  have readEq (z:original.domain) (a:Fin _) :
+      P₁.templateRaw names z.val a=P.templateRaw slots z.val a := congrFun (same z.property) a
+  obtain ⟨forcing,strict,reserve⟩ := all layout k (Fin P₁.count) names angle angularBody site v
     i original stress A family pol bslow fit (P.templateRaw slots) (W.regular.mono subset)
     (fun z hz=>W.cost z (subset hz)) (fun j _ hj z hz=>price.2 j hj z hz)
     (fun z hz=>W.margin z (subset hz)) (fun z _=>data.coordinate z) data.enumeration data.label
-    data.column data.read data.mask data.guard Z inside target low high
+    (fun z a j=>(congrArg (fun m=>m.1 j) (readEq z a)).symm.trans (data.column z a j))
+    (fun z a H=>(congrArg (fun m=>m.2.1 H) (readEq z a)).symm.trans (data.read z a H))
+    (fun z a=>(congrArg (fun m=>m.2.2.1) (readEq z a)).symm.trans (data.mask z a))
+    (fun z a=>(congrArg (fun m=>m.2.2.2) (readEq z a)).symm.trans (data.guard z a))
+    Z inside target low high
   refine ⟨forcing,?_,reserve⟩
   intro z hz j plateau
-  have p := strict z hz (slots.symm j)
+  have p := strict z hz (names.symm j)
   simpa only [Equiv.apply_symm_apply] using p (by simpa only [Equiv.apply_symm_apply] using plateau)
 
 include hh rawSmooth in
