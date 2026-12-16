@@ -3418,13 +3418,13 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall {y : Model}
     (haar : ∀j k,(laws j k).IsAddHaarMeasure) (compact : ∀j k,IsCompact (bounds j k))
     (t : ℝ) (ht : 0<t) (window : P.window=Metric.ball y t)
     (source : Metric.closedBall y (t/2)⊆CenteredGaussianMenu.sourceInterior site idx)
-    (signed : ∀z,∀hz:z∈P.window,(P.menu z hz).Signed) (keepWindow : Bool := false) :
+    (signed : ∀z,∀hz:z∈P.window,(P.menu z hz).Signed) (keepWindow : Bool := false) (keepFrames : Bool := false) :
     ∃ R : OriginalSpatialSiteRoom (h:=h) site idx j₀ g₁
         (nativeRadialLaws laws) (nativeRadialBodies bounds) r x₀,
       ∃ labels : Fin P.count ≃ Fin R.packet.count,
         R.center=y ∧ R.normal=N ∧ R.radius=t/4 ∧ R.active=Metric.ball y (t/4) ∧
         R.ground.cut=(⟨1,2,one_pos,by norm_num⟩:ContDiffBump (0:Model)) ∧
-        P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
+        P.RadialGaussianReadings R.packet labels keepFrames ∧ R.packet.window=P.window ∧
         (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
         (∀ m (slots : Fin m≃Fin P.count),
           EqOn (R.packet.templateRaw (slots.trans labels)) (P.templateRaw slots) P.window) ∧
@@ -3462,7 +3462,7 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall {y : Model}
             mark.chirp=markHessianForm (α • old.angular.hessian p) coords Complex.reCLM := by
   classical
   letI (j : H) (k : ℕ) : (laws j k).IsAddHaarMeasure := haar j k
-  obtain ⟨P',labels,parameters,win,radii,originalBasis,_,_,layout,columns,raw,prices,field⟩ := P.radial_purchase_with_parameters haar compact
+  obtain ⟨P',labels,parameters,win,radii,originalBasis,_,_,layout,columns,raw,prices,field⟩ := P.radial_purchase_with_parameters haar compact keepFrames
   have newHaar (j : H) : ∀ k,(nativeRadialLaws laws j k).IsAddHaarMeasure
     | 0 => haar j 0
     | k+1 => nativeRadialLaw_haar (laws j k)
@@ -3527,13 +3527,13 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference {y : Model}
     (haar : ∀j k,(laws j k).IsAddHaarMeasure) (compact : ∀j k,IsCompact (bounds j k))
     (t : ℝ) (ht : 0<t) (window : P.window=Metric.ball y t)
     (source : Metric.closedBall y (t/2)⊆CenteredGaussianMenu.sourceInterior site idx)
-    (signed : ∀z,∀hz:z∈P.window,(P.menu z hz).Signed) (keepWindow : Bool := false) :
+    (signed : ∀z,∀hz:z∈P.window,(P.menu z hz).Signed) (keepWindow : Bool := false) (keepFrames : Bool := false) :
     ∃ R : OriginalSpatialSiteRoom (h:=h) site idx j₀ g₁
         (nativeRadialLaws laws) (nativeRadialBodies bounds) r x₀,
       ∃ labels : Fin P.count ≃ Fin R.packet.count,
         R.center=y ∧ R.normal=N ∧ R.radius=t/4 ∧ R.active=Metric.ball y (t/4) ∧
         R.ground.cut=(⟨1,2,one_pos,by norm_num⟩:ContDiffBump (0:Model)) ∧
-        P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
+        P.RadialGaussianReadings R.packet labels keepFrames ∧ R.packet.window=P.window ∧
         (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
         (∀ m (slots : Fin m≃Fin P.count),
           EqOn (R.packet.templateRaw (slots.trans labels)) (P.templateRaw slots) P.window) ∧
@@ -3578,7 +3578,7 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference {y : Model}
                 (1+P.samplingRadius)*((fee/(v:ℝ))*dist z.val zref)*‖transition‖ := by
   obtain ⟨R,labels,center,normal,rad,active,cut,readings,sameWindow,layout,table,mean,fields⟩ :=
     OriginalSpatialSiteRoom.purchaseRadialFirstBall N P back stress metric sample agree haar compact t ht
-      window source signed (keepWindow:=keepWindow)
+      window source signed (keepWindow:=keepWindow) (keepFrames:=keepFrames)
   refine ⟨R,labels,center,normal,rad,active,cut,readings,sameWindow,layout,table,mean,?_⟩
   intro j
   obtain ⟨read,measure,angular,ratio,evaluates⟩:=fields j
@@ -33392,7 +33392,7 @@ theorem OriginalTerminalTemplates.whole_radial_section_price_before_amplitude (h
 
 /-- The companion inverse price is read on the actual two-column Gram
 built from the addressed, rotated material tuple. -/
-def OriginalTerminalTemplates.RadialOrdinaryPrice (aperture price : ℝ) : Prop :=
+def OriginalTerminalTemplates.RadialOrdinaryPrice (aperture price : ℝ) (keepRaw : Bool := false) : Prop :=
   ∀ i side (a : book.Address i side) (rawAt : RegisteredJet),
     _root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book) ≤ aperture →
     ∀ radius ∈ Icc (0 : ℝ) r,
@@ -33403,7 +33403,17 @@ def OriginalTerminalTemplates.RadialOrdinaryPrice (aperture price : ℝ) : Prop 
           let pair := nativePhysicalPair j₀ met eb rawAt.2.1 rawAt.2.2
             (a.directionAt (book:=book) rawAt radius θ) (cell.right y) (cell.left y)
           let U := sqrtWeightedColumns (phaseImaginaryWeight (α • cell.hessian y)) pair.1
-          ∀ ε>0, CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss U ε≤price*(1+ε⁻¹)
+          let estimate := ∀ ε>0, CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss U ε≤price*(1+ε⁻¹)
+          if keepRaw then
+            frozenRawCost met rawAt.2.1 rawAt.2.2 (a.directionAt (book:=book) rawAt radius θ)
+              (cell.right y) (cell.left y) ≤ price ∧ estimate
+          else estimate
+
+theorem OriginalTerminalTemplates.RadialOrdinaryPrice.forget_raw {aperture price : ℝ}
+    (paid : book.RadialOrdinaryPrice aperture price true) :
+    book.RadialOrdinaryPrice aperture price := by
+  intro i side a rawAt close radius radiusFit θ θFit α alpha
+  exact (paid i side a rawAt close radius radiusFit θ θFit α alpha).2
 
 /-- Prepay both inverse quantities in the original finite template book.
 The two estimates use the same aperture, degree-independent constant,
@@ -33414,7 +33424,7 @@ theorem OriginalTerminalTemplates.whole_radial_inverse_prices_before_amplitude (
     (ca : ∀ i, ContinuousOn (registeredDerivatives i) (pencilShellAt i))
     (compact : ∀ i l k, IsCompact (bodies i l k)) :
     ∃ aperture > 0, aperture ≤ r ∧ ∃ price : ℝ, 0 ≤ price ∧
-      book.RadialSectionPrice aperture price ∧ book.RadialOrdinaryPrice aperture price := by
+      book.RadialSectionPrice aperture price ∧ book.RadialOrdinaryPrice aperture price keepRaw := by
   classical
   let I := Σ i:«ι»,Σ side:Bool,book.rooms i side
   have each (q:I) := (book.template q.1 q.2.1 q.2.2).uniform_radial_pencil_section
@@ -33443,21 +33453,26 @@ theorem OriginalTerminalTemplates.whole_radial_inverse_prices_before_amplitude (
     have pay := use q aperture ap ((min_le_right _ _).trans (fit q (Finset.mem_univ q))) a.center
       rawAt (atAddress i side a rawAt close) radius radiusFit θ θFit α one
     exact pay.1.trans (mul_le_mul_of_nonneg_left (budget q) (inv_nonneg.mpr (zero_le_one.trans one)))
-  · intro i side a rawAt close radius radiusFit θ θFit α alpha cell y pair U ε ep
+  · intro i side a rawAt close radius radiusFit θ θFit α alpha cell y pair U
     let q:I := ⟨i,side,a.room⟩
     have pay := use q aperture ap ((min_le_right _ _).trans (fit q (Finset.mem_univ q))) a.center
       rawAt (atAddress i side a rawAt close) radius radiusFit θ θFit α alpha.1
-    have exactPair := native_pair_radial j₀ met eb rawAt.2.1 rawAt.2.2
-      (a.directionAt (book:=book) rawAt radius θ) (cell.right y) (cell.left y) α 1
-      (one_ne_zero : (1:ℝ)≠0)
-    have sure := (pay.2 alpha.2 1 (by norm_num)).2 ε ep
-    simp only [inv_one,one_smul] at exactPair sure
-    change CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss (sqrtWeightedColumns (phaseImaginaryWeight (α • cell.hessian y))
-      (nativePhysicalPair j₀ met eb rawAt.2.1 rawAt.2.2
-        (α • a.directionAt (book:=book) rawAt radius θ) (cell.right y) (cell.left y)).1) ε
-       ≤ price q * (1+ε⁻¹) at sure
-    rw [exactPair] at sure
-    exact sure.trans (mul_le_mul_of_nonneg_right (budget q) (by positivity))
+    have gram : ∀ ε>0, CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss U ε≤(∑ q,price q)*(1+ε⁻¹) := by
+      intro ε ep
+      have exactPair := native_pair_radial j₀ met eb rawAt.2.1 rawAt.2.2
+        (a.directionAt (book:=book) rawAt radius θ) (cell.right y) (cell.left y) α 1
+        (one_ne_zero : (1:ℝ)≠0)
+      have sure := (pay.2 alpha.2 1 (by norm_num)).2 ε ep
+      simp only [inv_one,one_smul] at exactPair sure
+      change CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss (sqrtWeightedColumns (phaseImaginaryWeight (α • cell.hessian y))
+        (nativePhysicalPair j₀ met eb rawAt.2.1 rawAt.2.2
+          (α • a.directionAt (book:=book) rawAt radius θ) (cell.right y) (cell.left y)).1) ε
+         ≤ price q * (1+ε⁻¹) at sure
+      rw [exactPair] at sure
+      exact sure.trans (mul_le_mul_of_nonneg_right (budget q) (by positivity))
+    cases keepRaw
+    · exact gram
+    · exact ⟨(pay.2 alpha.2 1 (by norm_num)).1.trans (budget q),gram⟩
 
 #print axioms OriginalTerminalTemplates.whole_radial_inverse_prices_before_amplitude
 
@@ -33488,13 +33503,13 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_and_return_prices (b
     (cp : ∀ i, ContinuousOn (registeredValues i) (pencilShellAt i))
     (ca : ∀ i, ContinuousOn (registeredDerivatives i) (pencilShellAt i)) :
     ∃ aperture>0, aperture≤r ∧ ∃ fee:ℝ,0≤fee ∧
-      book.RadialSectionPrice aperture fee ∧ book.RadialOrdinaryPrice aperture fee ∧
+      book.RadialSectionPrice aperture fee ∧ book.RadialOrdinaryPrice aperture fee true ∧
     ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
       δ₁≤aperture ∧
       A.PrepaidGaussianBounds framePrice ∧
         ∀ J:ℕ,∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J cost := by
   obtain ⟨aperture,ap,fit,fee,feeNN,sectionPay,gramPay⟩ :=
-    book.whole_radial_inverse_prices_before_amplitude hr positive cp ca compact
+    book.whole_radial_inverse_prices_before_amplitude hr positive cp ca compact true
   obtain ⟨d,dp,small,anchors,enter,cash,angular⟩ :=
     book.original_prepaid_gaussian_bounds_uniform_below hr charts href imm old regular order
       rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved
@@ -38362,7 +38377,7 @@ def OriginalRadialRoomTrace
       (menu.RegisteredRawWindowWithin anchors hx stamp kernel frame (if keepSection then δ₁ else r) ∧
         Convex ℝ P.window) ∧
     ∃labels:Fin P.count≃Fin R.packet.count,
-      R.center=y ∧ R.normal=N ∧ P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
+      R.center=y ∧ R.normal=N ∧ P.RadialGaussianReadings R.packet labels keepSection ∧ R.packet.window=P.window ∧
       (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
       (∀ degree m:ℕ,∀price coord:ℝ,0≤price → book.GaussianJets δ₁ 3 (degree+1+m) price →
         1≤coord → ‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord →
@@ -38412,15 +38427,21 @@ theorem OriginalRadialRoomTrace.to_unregistered
       (nativeRadialBodies (bodies i)) a xm} {keepRegistration keepSection:Bool}
     (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration keepSection) :
     OriginalRadialRoomTrace (δ₁:=δ₁) anchors R := by
-  cases keepRegistration
-  · exact trace
-  · obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,center,normal,readings,window,
-      shape,angular,fields⟩:=trace
-    refine ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt.1,labels,center,normal,readings,window,
-      shape,angular,?_⟩
-    intro j
+  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,center,normal,readings,window,
+    shape,angular,fields⟩:=trace
+  have read : P.RadialGaussianReadings R.packet labels := by
+    cases keepSection
+    · exact readings
+    · exact readings.forget_frames
+  refine ⟨y,N,P,hx,stamp,kernel,frame,menu,?_,labels,center,normal,read,window,shape,angular,?_⟩
+  · cases keepRegistration
+    · exact receipt
+    · exact receipt.1
+  · intro j
     obtain ⟨read,law,marginal,ratio,marks⟩:=fields j
-    exact ⟨read,law,marginal,ratio.1,marks⟩
+    cases keepRegistration
+    · exact ⟨read,law,marginal,ratio,marks⟩
+    · exact ⟨read,law,marginal,ratio.1,marks⟩
 
 /-- Erase just the tighter aperture, keeping the opening, field and node reading. -/
 theorem OriginalRadialRoomTrace.forget_section
@@ -38434,7 +38455,7 @@ theorem OriginalRadialRoomTrace.forget_section
   have raw := OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindowWithin.mono
     anchors hx stamp kernel frame δsmall receipt.2.1
   exact ⟨y,N,P,hx,stamp,kernel,frame,menu,⟨receipt.1,raw,receipt.2.2⟩,labels,roomCenter,normal,
-    reading,window,shape,angular,fields⟩
+    reading.forget_frames,window,shape,angular,fields⟩
 
 /-- The frequency tested at the reference is the chart frequency of the
 original elected cell. The radial scalar, angular coordinate and original
@@ -39003,8 +39024,8 @@ theorem OriginalRadialRoomTrace.ordinary_price_at_sample
     {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
       (nativeRadialBodies (bodies i)) a xm}
     (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true true)
-    {aperture fee:ℝ} (early:δ₁≤aperture)
-    (paid:book.RadialOrdinaryPrice aperture fee)
+    {aperture fee:ℝ} (early:δ₁≤aperture) {keepRaw:Bool := false}
+    (paid:book.RadialOrdinaryPrice aperture fee keepRaw)
     (j:Fin R.packet.count) (z:Model) (hz:z∈R.packet.window)
     (t:nativeRadialBodies (bodies i) (R.packet.sheet j) (R.packet.arity j)) :
     let fresh := R.packet.original j
@@ -39013,11 +39034,16 @@ theorem OriginalRadialRoomTrace.ordinary_price_at_sample
       (R.normal.row z) (fderiv ℝ R.normal.row z) (fresh.frequency p) (fresh.angular.right p)
       (fresh.angular.left p)
     let U := sqrtWeightedColumns (phaseImaginaryWeight (fresh.angular.hessian p)) T.1
-    ∀ ε>0,CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss U ε ≤ fee*(1+ε⁻¹) := by
+    let estimate := ∀ ε>0,CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss U ε ≤ fee*(1+ε⁻¹)
+    if keepRaw then
+      ‖fresh.frequency p‖≤(1+r)*fee ∧
+      ‖fresh.angular.right p‖≤Real.sqrt (Real.sqrt ((1+r)^n))*fee ∧
+      (∀ l:Fin 2,‖fresh.angular.left p l‖≤(1+r)^2*fee) ∧ estimate
+    else estimate := by
   obtain ⟨y,N,P,hx,stamp,kernel,frames,menu,receipt,labels,_,normal,pairs,window,_,_,_⟩ := trace
   subst N
   obtain ⟨j,rfl⟩ := labels.surjective j
-  intro fresh p T U ε ep
+  intro fresh p T U estimate
   obtain ⟨angleEquiv,bodyFits,formula⟩ := pairs j
   let draw : nativeRadialBody (bodies i (P.sheet j) (P.arity j)) := ⟨angleEquiv.symm t.val,bodyFits t⟩
   let θ₀ := nativeRadialAngularKey _ draw
@@ -39053,7 +39079,7 @@ theorem OriginalRadialRoomTrace.ordinary_price_at_sample
       (show 0 < 1+d/2+
         (nativeRadialSourceSplit (P.arity j) (angleEquiv.symm (R.packet.samplingRadius • t.val))).2
         by rw [alphaEq]; exact positive)
-    have snd := pay.2
+    have snd := pay.2.1
     dsimp only at snd
     rw [alphaEq,congrArg Prod.fst scaled] at snd
     exact snd
@@ -39080,8 +39106,79 @@ theorem OriginalRadialRoomTrace.ordinary_price_at_sample
     change U = _ at one
     rw [baseEq] at one
     exact one
-  rw [uEq]
-  exact paid i true live raw within d scale θ body α aBound ε ep
+  have bill := paid i true live raw within d scale θ body α aBound
+  have estimateAt : ∀ ε>0,CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss U ε≤fee*(1+ε⁻¹) := by
+    intro ε ep
+    rw [uEq]
+    cases keepRaw
+    · exact bill ε ep
+    · exact bill.2 ε ep
+  cases keepRaw
+  · exact estimateAt
+  · let old := P.original j
+    let p₀ := (z,old.offset z+d • θ₀.val)
+    have source : old.framesAtShift z (d • θ₀.val) =
+        (live.directionAt (book:=book) raw d θ,cell.right point,cell.left point) :=
+      menu.sheet_frames_at_shift anchors hx stamp kernel frames j z d θ₀.val
+    have oldξ : old.frequency p₀ = live.directionAt (book:=book) raw d θ := congrArg Prod.fst source
+    have oldβ : old.angular.right p₀ = cell.right point := congrArg (fun w=>w.2.1) source
+    have oldQ : old.angular.left p₀ = cell.left point := congrArg (fun w=>w.2.2) source
+    let g := radialGroundGain n α/α
+    have ng : 0<g := div_pos (radialGroundGain_pos n positive) positive
+    have frame := formula z (R.packet.samplingRadius • t.val)
+      (show 0 < 1+d/2+
+        (nativeRadialSourceSplit (P.arity j) (angleEquiv.symm (R.packet.samplingRadius • t.val))).2
+        by rw [alphaEq]; exact positive)
+    have freshξ := congrArg Prod.fst frame.1
+    have freshβ := frame.2.2.1
+    have freshQ := frame.2.2.2
+    dsimp only [radialGaussianParameters] at freshξ
+    dsimp only at freshβ freshQ
+    rw [alphaEq,congrArg Prod.fst scaled] at freshξ freshβ freshQ
+    have hξ : fresh.frequency p=α•old.frequency p₀ := freshξ
+    have hβ : fresh.angular.right p=(fun l=>g • old.angular.right p₀ l) := freshβ
+    have hQ : fresh.angular.left p=(fun l=>g⁻¹ • old.angular.left p₀ l) := freshQ
+    have rawPaid : frozenRawCost met raw.2.1 raw.2.2
+        (live.directionAt (book:=book) raw d θ) (cell.right point) (cell.left point)≤fee := bill.1
+    have rawξ : ‖old.frequency p₀‖≤fee := by
+      rw [oldξ]
+      unfold frozenRawCost at rawPaid
+      linarith only [rawPaid,norm_nonneg (cell.right point),norm_nonneg (cell.left point),
+        norm_nonneg (metricRowRightInverse met raw.2.1),norm_nonneg raw.2.2]
+    have rawβ : ‖old.angular.right p₀‖≤fee := by
+      rw [oldβ]
+      unfold frozenRawCost at rawPaid
+      linarith only [rawPaid,norm_nonneg (live.directionAt (book:=book) raw d θ),norm_nonneg (cell.left point),
+        norm_nonneg (metricRowRightInverse met raw.2.1),norm_nonneg raw.2.2]
+    have rawQ : ‖old.angular.left p₀‖≤fee := by
+      rw [oldQ]
+      unfold frozenRawCost at rawPaid
+      linarith only [rawPaid,norm_nonneg (live.directionAt (book:=book) raw d θ),norm_nonneg (cell.right point),
+        norm_nonneg (metricRowRightInverse met raw.2.1),norm_nonneg raw.2.2]
+    have nonneg : 0≤fee := (norm_nonneg _).trans rawξ
+    have form : g=Real.sqrt (Real.sqrt (α^n))/α^2 := by dsimp only [g,radialGroundGain]; rw [div_div,pow_two]
+    have sq : 1≤α^2 := by nlinarith only [aBound.1]
+    have base : 1≤Real.sqrt (Real.sqrt (α^n)) := by
+      have power : (1:ℝ)≤α^n := one_le_pow₀ aBound.1
+      have m := Real.sqrt_le_sqrt (Real.sqrt_le_sqrt power)
+      simpa only [Real.sqrt_one] using m
+    have ncap : Real.sqrt (Real.sqrt (α^n)) ≤ Real.sqrt (Real.sqrt ((1+r)^n)) :=
+      Real.sqrt_le_sqrt (Real.sqrt_le_sqrt (pow_le_pow_left₀ positive.le aBound.2 _))
+    have gc : g≤Real.sqrt (Real.sqrt ((1+r)^n)) := by
+      rw [form]
+      exact (div_le_self (Real.sqrt_nonneg _) sq).trans ncap
+    have gi : g⁻¹≤(1+r)^2 := by
+      rw [form,inv_div]
+      exact (div_le_self (sq_nonneg _) base).trans (pow_le_pow_left₀ positive.le aBound.2 _)
+    refine ⟨?_,?_,?_,estimateAt⟩
+    · rw [hξ,norm_smul,Real.norm_eq_abs,abs_of_pos positive]
+      exact mul_le_mul aBound.2 rawξ (norm_nonneg _) (by positivity)
+    · rw [hβ,show (fun l=>g • old.angular.right p₀ l)=g • old.angular.right p₀ from rfl,
+        norm_smul,Real.norm_eq_abs,abs_of_pos ng]
+      exact mul_le_mul gc rawβ (norm_nonneg _) (Real.sqrt_nonneg _)
+    · intro l
+      rw [hQ,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr ng)]
+      exact mul_le_mul gi ((norm_le_pi_norm _ l).trans rawQ) (norm_nonneg _) (sq_nonneg _)
 
 #print axioms OriginalRadialRoomTrace.ordinary_price_at_sample
 
@@ -40525,7 +40622,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     have physicalBall:Metric.closedBall (y xm) (t/2)⊆CenteredGaussianMenu.sourceInterior site i:=
       observed_flight_ball_source site chart charts cover i ht observed
     obtain ⟨room,labels,center,sameN,radius,active,cut,same,win,layout,rawEq,meanAt,fieldsAt⟩:=
-      OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference (site:=site) (idx:=i) (keepWindow:=keepRows)
+      OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference (site:=site) (idx:=i) (keepWindow:=keepRows) (keepFrames:=keepSection)
         N P chartBack stress metN menu.radius forcing (isHaar i) (compact i) t ht window physicalBall
         (fun z hz=>signed z (by rwa [equals]))
     have sub:room.active⊆P.window:=win ▸ room.subset
