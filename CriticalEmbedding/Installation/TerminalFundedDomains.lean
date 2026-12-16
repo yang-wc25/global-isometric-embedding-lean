@@ -33,6 +33,7 @@ local notation "Scale" => {s : ℝ // 0 < s}
 local notation:max "roomBase" a:arg =>
   Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a / 8)
 
+omit [Fintype «ι»] in
 /-- A finite partition is supported in the actual open funded rooms for every
 native rescaling of their charts. -/
 theorem native_funded_room_partition_support :
@@ -132,7 +133,7 @@ theorem native_funded_room_sampling_domains :
       (nativeChart_mem_maximalAtlas (atlas.smoothChart i) (c i) scale) (into hy)
     exact (((part l).contMDiff.contMDiffAt.comp y cy).contDiffAt).contDiffWithinAt
   have affine : Continuous (fun y : Model => c i + (scale:ℝ) • y) :=
-    continuous_const.add (continuous_const.smul continuous_id)
+    co.symm.continuous
   refine ⟨z,hz,Metric.isOpen_ball.preimage affine,
     seen,into,hK,body,reg.smul forceRegular,?_⟩
   intro y hy off
@@ -140,6 +141,9 @@ theorem native_funded_room_sampling_domains :
   exact (congrArg (fun r : ℝ => r • rawForce y) zero).trans (zero_smul _ _)
 
 #print axioms native_funded_room_sampling_domains
+
+omit [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Model) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,Model) M] [Fintype «ι»]
 
 /-- Splitting the complete old forcing preserves its value, including every
 component, and sends each active summand to its own funded room. -/
@@ -199,7 +203,8 @@ theorem native_funded_room_refined_forcing
   refine Eq.trans (Finset.sum_congr rfl ?_) (congrFun first y)
   intro a _
   by_cases h : part a (old.symm y)=0
-  · simp only [h,zero_smul,smul_zero,Finset.sum_const_zero]
+  · dsimp only [old] at h ⊢
+    simp only [h, zero_smul, smul_zero, Finset.sum_const_zero]
   · have zIn : atlas.nativeCharts c s₀ (rooms.chart a.val) (old.symm y) ∈
         (atlas.nativeCharts c s₀ (rooms.chart a.val)) '' tsupport (part a) :=
       ⟨old.symm y,subset_tsupport _ h,rfl⟩
