@@ -1,0 +1,67 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49716259267",
+  "timestamp_utc": "2026-12-16T04:16:40Z",
+  "commit_sha": "91cb7c5e0e4cb1e168dab647175fd1607ac5a81d",
+  "worker_session": "gh-actions-49716259267",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 10,
+    "removed": 10
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedLinkedVertices"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedEvaluationVertices.LinkedCalibration.value_square",
+    "CriticalEmbedding.Coefficients.NestedEvaluationVertices.LinkedCalibration.vertex_read",
+    "CriticalEmbedding.Coefficients.NestedEvaluationVertices.LinkedCalibration.vertex",
+    "CriticalEmbedding.Coefficients.NestedEvaluationVertices.LinkedCalibration.chainSquare"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedLinkedVertices.lean": {
+      "bytes": 6731,
+      "git_blob_sha": "3d58574f56568a760f357f7e963a0f7323a21c90"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 52.81,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedLinkedVertices",
+      "exit_code": 0,
+      "duration_sec": 46.4,
+      "output_bytes": 1357099
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.79,
+      "output_bytes": 4658
+    }
+  ]
+}
