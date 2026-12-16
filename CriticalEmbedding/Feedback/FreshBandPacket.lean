@@ -224,10 +224,10 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
 
 #print axioms broad_signed_packet
 
+open CriticalEmbedding.SignedPencils.P04 in
 /-- Compute the outgoing Schwartz source from the actual placed covectors at
 one visit. The cutoff and carrier stay inside differentiation. No tail
 bound, or equality between independently chosen sources, is used here. -/
-open CriticalEmbedding.SignedPencils.P04 in
 theorem broad_signed_cut_step (site : Site₀) (i : idx)
     (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
     (z : X₀) (d₀ : Pos₀) (O : Set X₀) (op : IsOpen O) (inside : O ⊆ N.domain)
