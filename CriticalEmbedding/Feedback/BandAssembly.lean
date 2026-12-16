@@ -229,6 +229,44 @@ theorem first_mean_by_predecessor_refinement
 
 #print axioms first_mean_by_predecessor_refinement
 
+/-- The true signed defect price may be evaluated against the assembled
+mean. The adaptive layer retains the witnessed local summands of that
+*same* mean, restoring their owners without changing the primary field,
+the frequencies, or the physical defect. -/
+theorem priced_step_with_retained_normals
+    {q stage N : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (P : PhysicalBand n M) (T : Tensor) (width : Pos) (r fee : ℝ)
+    {count : ℕ} (fields : Fin count → QuarticMeanField n M)
+    (same : (finiteNormalMean Finset.univ fields).field = P.normal.field)
+    (loss : (raw.mean 0).loss=0) (afford : ((raw.mean 0).coefficient:ℝ)≤fee)
+    (placed : Nonempty (SpatialNormalMeanSources (q:=q) stress dual basis site phase wave
+      stage m rates raw (0:Fin 2).castSucc count fields 0))
+    (priced : Priced site (P.defect site T) N width r) :
+    let Q:=withNormalFields P fields
+    let J₀:=quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+2
+    let v:Pos:=⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    Nonempty (LocalNormals S site Q J₀ v fee) ∧ Priced site (Q.defect site T) N width r := by
+  intro Q J₀ v
+  obtain ⟨source⟩:=placed
+  refine ⟨⟨LocalNormals.ofFirstSources (q:=q) stress dual basis site phase wave rates raw P
+      fields fee loss afford source⟩,?_⟩
+  have unchanged : Q.defect site T=P.defect site T := by
+    apply Subtype.ext
+    change T.val-P.gramSection.val-
+        linearStrain (I:=IM) site.slope site.G (finiteNormalMean Finset.univ fields).field =
+      T.val-P.gramSection.val-linearStrain (I:=IM) site.slope site.G P.normal.field
+    rw [same]
+  rwa [unchanged]
+
+#print axioms priced_step_with_retained_normals
+
 #print axioms first_mean_by_refinement
 
 end PhysicalBand
