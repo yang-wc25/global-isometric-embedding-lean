@@ -35203,6 +35203,78 @@ theorem exists_ordinary_cut_complement_drift_price
       mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg (norm_nonneg _) _)
     _ ≤ _ := by rw [Finset.mul_sum,Finset.sum_mul]; exact Finset.sum_le_sum (fun i _ ↦ bound i)
 
+/-- Pay the complementary projection drift on the original measured
+room. Only the product with the physical cutoff is compared off the
+room. The coefficient is bought before the centre, angle and profiles. -/
+theorem exists_material_ordinary_complement_rectangle
+    (tensor : Vg ≃ₗ[ℝ] SymmetricSquare Model) (met : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (positive : ∀ u : Vg, u ≠ 0 → 0 < met u u) (R₀ R_B : ℝ) (rowNN : 0 ≤ R₀)
+    (N : ℕ) (first : 1 ≤ N) :
+    ∃ MP : ℝ, 0 ≤ MP ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+        {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+        {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+        (stress : N₁.stress = tensor) (b : {s : ℝ // 0 < s}) (Ω K : Set Model)
+        (Δ cG G₀ F₀ E₀ : ℝ),
+        let G := F₁ ∘ (chart.symm : Model → M)
+        let str := fun _ : Model => ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)
+        ∀ (op : IsOpen Ω) (conv : Convex ℝ K) (inside : K ⊆ Ω) (visible : Ω ⊆ P.window),
+        (∀ z ∈ Ω, N₁.metric z = met) → Δ ≤ 1 →
+        PhysicalSourceRowGeometry tensor σ₁ G N₁.frame str Ω K b Δ N cG G₀ R₀ R_B F₀ E₀ →
+        ∀ (j : Fin P.count) (c : Model), c ∈ K →
+        ∀ (t : body (P.sheet j) (P.arity j)) (d : ℝ), 0 < d → d ≤ (b:ℝ) →
+        ∀ (χ : Model → ℝ) (bχ : {s : ℝ // 0 < s}) (Cχ : ℝ),
+          ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+        ∀ (a : SchwartzMap Model (StrongDual ℝ Model)) (p : ℕ),
+          let field := P.original j
+          let ξ := field.frequency (c,field.offset c+P.samplingRadius • t.val)
+          let x := fun y : Model => c+d • y
+          let e := EuclideanSpace.basisFun (Fin n) ℝ
+          let L := fun i => mixedStressCovector tensor ξ (InnerProductSpace.toDual ℝ Model (e i))
+          let rectangle := ∑ i ∈ Finset.range (N+1),
+            (SchwartzMap.seminorm ℝ p i a+SchwartzMap.seminorm ℝ (p+1) i a)
+          let cost := fun i => (2:ℝ)^N*((max 1 (d/(bχ:ℝ)))^N*Cχ)*
+            (‖L i‖*((2:ℝ)^N*MP*(d/(b:ℝ))*‖e i‖*rectangle))
+          ∀ (q : (N₁.row c).ker) (y : Model) (k : ℕ), k ≤ N →
+            ‖y‖^p * ‖iteratedFDeriv ℝ k (fun z => χ (x z) *
+              mixedStressCovector tensor ξ (a z)
+                (metricKernelProjection (N₁.metric (x z)) (N₁.row (x z)) q.val-q.val)) y‖ ≤
+                (∑ i, cost i)*‖q.val‖ := by
+  obtain ⟨MP,nn,pay⟩ := exists_ordinary_cut_complement_drift_price
+    (n:=n) (qFrame:=qFrame) tensor met positive R₀ R_B rowNN N first
+  refine ⟨MP,nn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P stress b Ω K Δ cG G₀ F₀ E₀ G str
+    op conv inside visible fixed small geo j c hc t d hd fit χ bχ Cχ cut support
+    a p field ξ x e L rectangle cost q y k hk
+  let B := physicalMaterialShapeRow tensor σ₁ G N₁.frame str
+  have same (v : Model) (hv : v ∈ Ω) : N₁.row v=B v := by
+    have actual := normalChart_physical_shape N₁ v (P.inDomain (visible hv))
+      (geo.smooth.contDiffAt (op.mem_nhds hv))
+    simpa only [B,stress] using actual
+  let test : (B c).ker := ⟨q.val,by
+    change B c q.val=0
+    rw [←same c (inside hc)]
+    exact q.property⟩
+  have raw := pay b Ω K σ₁ Δ cG G₀ F₀ E₀ G N₁.frame str op conv inside small geo
+    c hc d hd fit χ bχ Cχ cut support ξ a p test y k hk
+  have align :
+      (fun z => χ (x z) * mixedStressCovector tensor ξ (a z)
+        (metricKernelProjection (N₁.metric (x z)) (N₁.row (x z)) q.val-q.val)) =
+      (fun z => χ (x z) * mixedStressCovector tensor ξ (a z)
+        (metricKernelProjection met (B (x z)) test.val-test.val)) := by
+    funext z
+    by_cases hit : x z ∈ Ω
+    · rw [fixed _ hit,same _ hit] <;> rfl
+    · have off : x z ∉ tsupport χ := fun hz => hit (inside (support hz))
+      have hz : χ (x z)=0 := image_eq_zero_of_notMem_tsupport off
+      simp only [hz,zero_mul]
+  rw [align]
+  exact raw
+
+#print axioms exists_material_ordinary_complement_rectangle
+
 /-- A selected ordinary doubled word supplies its own two kernel profiles,
 its two complementary profiles, and two actual global displacements.
 The outer cutoff is chosen from the true folded support and equals one
