@@ -16665,6 +16665,79 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   · simpa only [normalMeanChartPrice,normalAtlas] using paid.2.2
 
 
+/-- Use the actual native observer quote to buy the complete scheduled
+profile entry. The section/Gram aperture, the padded row inverse and the
+density/retuned prices come from this same anchor book. The result still
+precedes any terminal map, scale, amplitude, or reached room. -/
+noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_from_observer
+    [DecidableEq L] {tol physical γ scalar:ℝ} {m₁:ℕ}
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (quote:installedBank.WeakMaterialQuote tol physical γ scalar m₁)
+    (law:quote.AngularStageLaw (anchors:=installedBank) true)
+    (cash:installedBank.PrepaidGaussianBounds 3) (native:nativeReturnBookCash cbk δ₁)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
+    (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (blocks:ℕ→TransferBlock) (L₀ α₀ guard:ℝ) (αpos:0<α₀)
+    (observerOrder:ℕ) (rowFee:ℝ) (rowNN:0≤rowFee) :=
+  let aperture := native.choose
+  let gramFee := native.choose_spec.choose
+  have purchase:=native.choose_spec.choose_spec
+  let αCost:=fun k=>materialNativeAmplitudePrice ag win k
+  have αNN (k:ℕ):0≤αCost k:=by
+    let transitions:=compact_material_native_transition_price ag.chart ag.smoothChart win.window
+      (fun j=>(win.closed j).isCompact) win.inside k
+    exact (quantitative_material_amplitude_observer_prices (n:=n) (M:=M) k
+      (physicalMaterialOverlap (n:=n) M L) transitions.choose transitions.choose_spec.1).choose_spec.1.le
+  let tariffs:=quote.densityObserverTariffs law cash observerOrder
+  let bill:=quote.densityObserverBill law cash observerOrder rowFee
+  let inverseFee:=tariffs.2.2
+  let mass:=installedBank.productMassFee
+  have massOne:1≤mass:=installedBank.productMassFee_one
+  let massCap:ℝ≥0:=⟨mass,zero_le_one.trans massOne⟩
+  let joint:=radialMaterialJointFee n observerOrder r quote.gaussianValue bill.2
+  let value:=radialMaterialValueFee n r quote.gaussianValue
+  have ratePos:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+  have gaussPos:0<quote.gaussianValue:=quote.numbers.2.2.2.2.2.2.2.2.2.1
+  have valueNN:0≤value:=by
+    dsimp only [value,radialMaterialValueFee]
+    have intr:0≤1+r:=by linarith only [rPos]
+    exact mul_nonneg (add_nonneg intr (pow_nonneg intr _)) gaussPos.le
+  let bound:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+  let buy:=installedBank.prepaid_scheduled_profile_tape_for_quadratic_receiver dual gridBasis
+    rPos positive purchase.2.2.1 purchase.2.2.2.1 purchase.2.2.2.2.1
+    purchase.2.2.2.1 purchase.2.2.2.2.2 αCost αNN quote.λ value ratePos valueNN
+    ag win blocks L₀ α₀ guard αpos rowFee inverseFee rowNN
+  fun {stage:ℕ} (rawRates:Fin 3→MixedInverseRates)
+      (primary countLoss:ℝ≥0) (hprimary:0<primary) (hloss:2≤countLoss)
+      (bookFee:ℝ) (bookFeeOne:1≤bookFee) (sheets slots levels:ℕ)
+      (levelsPositive:0<levels) (depthPaid:(9/8:ℝ)≤(blockExponent stage/4096)*levels)
+      (birthGrade:(blocks stage).grade=Checks.outputGrade (blockExponent stage))
+      (birthExponent:(blocks stage).ε=blockExponent stage/2048)
+      (degreeAt observerAt:ℕ→ℕ) (coord:ℝ) (angularFee:ℕ→ℝ) =>
+    buy (stage:=stage) rawRates primary countLoss hprimary hloss bookFee bookFeeOne
+      sheets slots levels levelsPositive depthPaid birthGrade birthExponent massCap massCap degreeAt observerAt
+      coord angularFee quote.λ value mass joint ratePos massOne bound (γ/2) bill.1 scalar
+      quote.retunedDensityScalar 2 (half_pos quote.margin_pos)
+
+/-- At birth the observer's row cost is already determined by the quote,
+before the native flight consumes its upper bound or elects an amplitude. -/
+noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_at_birth
+    [DecidableEq L] {tol physical γ scalar:ℝ} {m₁:ℕ}
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (quote:installedBank.WeakMaterialQuote tol physical γ scalar m₁)
+    (law:quote.AngularStageLaw (anchors:=installedBank) true)
+    (cash:installedBank.PrepaidGaussianBounds 3) (native:nativeReturnBookCash cbk δ₁)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
+    (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (blocks:ℕ→TransferBlock) (L₀ α₀ guard:ℝ) (αpos:0<α₀)
+    (observerOrder:ℕ) :=
+  OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_from_observer
+    installedBank quote law cash native dual gridBasis rPos positive
+    ag win blocks L₀ α₀ guard αpos observerOrder (max 1 (tol+quote.Kfast+quote.η))
+    (zero_le_one.trans (le_max_left _ _))
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
