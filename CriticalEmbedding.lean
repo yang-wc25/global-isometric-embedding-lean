@@ -15512,14 +15512,35 @@ noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.
   let D:=fun a:Address=>if ha:keep a then (selected ⟨a,ha⟩).choose_spec.choose else (0:ℕ→M→Y)
   let plainF:=fun a:Address=>if ha:keep a then (selected ⟨a,ha⟩).choose_spec.choose_spec.choose else (0:M→Y)
   let plainD:=fun a:Address=>if ha:keep a then (selected ⟨a,ha⟩).choose_spec.choose_spec.choose_spec.choose else (0:M→Y)
+  let restrictPair := fun {g k:ℕ} {b:OffsetPos} {c:X} {ξ:StrongDual ℝ X} {O:Set X}
+      {f g₁:X→Y} {C:ℝ} (order:k≤g) (pair:SlowPair g b c ξ O f g₁ C) =>
+    show SlowPair k b c ξ O f g₁ C from by
+      obtain ⟨a₁,a₂,paid₁,paid₂,readPair⟩:=pair
+      refine ⟨a₁,a₂,?_,?_,readPair⟩
+      · exact ⟨paid₁.smooth,paid₁.budget.1,paid₁.budget.2.1,fun j hj y hy↦
+          paid₁.budget.2.2 j (hj.trans (Nat.succ_le_succ order)) y hy⟩
+      · exact ⟨paid₂.smooth,paid₂.budget.1,paid₂.budget.2.1,fun j hj y hy↦
+          paid₂.budget.2.2 j (hj.trans (Nat.succ_le_succ order)) y hy⟩
   (F,D,plainF,plainD,fun (a:Address) (ha:keep a) =>
     let got:=selected ⟨a,ha⟩
-    PLift.up (And.intro
+    let fields:=got.choose_spec.choose_spec.choose_spec.choose_spec
+    let actual:=fields.1
+    let clockEnvelope:=fun (k:ℕ) (order:k≤J) =>
+      let freq:=actual.2.2.2.2.1
+      let smoothSupport:=fun q:Fin (ℓ+1)=>And.intro (actual.1 q).1
+        (And.intro (actual.1 q).2.1 (actual.2.2.2.1 q))
+      let nominal:=restrictPair order actual.2.2.2.2.2.2.2.1
+      let visits:=fun q:Fin (ℓ+1)=>restrictPair order (actual.2.2.2.2.2.2.2.2.1 q)
+      let projection:=actual.2.2.2.2.2.2.2.2.2.1
+      let starting:=actual.2.2.2.2.2.2.2.2.2.2
+      And.intro freq (And.intro smoothSupport (And.intro nominal
+        (And.intro visits (And.intro starting projection))))
+    (PLift.up (And.intro
       (show F a=got.choose from dif_pos ha)
       (And.intro (show D a=got.choose_spec.choose from dif_pos ha)
         (And.intro (show plainF a=got.choose_spec.choose_spec.choose from dif_pos ha)
           (And.intro (show plainD a=got.choose_spec.choose_spec.choose_spec.choose from dif_pos ha)
-            got.choose_spec.choose_spec.choose_spec.choose_spec)))))
+            fields)))),fun k (order:k≤J)=>PLift.up (clockEnvelope k order)))
 
 
 
