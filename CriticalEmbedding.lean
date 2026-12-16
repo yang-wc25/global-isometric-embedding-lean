@@ -1423,7 +1423,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
     (positive:∀ u:VG,u≠0→0<met u u)
     (J:ℕ) (cG G₀ R₀ R_B V ν Fχ:ℝ)
     (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fχ) :
-    ∃ K:ℝ,0≤K ∧
+    ∃ K H:ℝ,0≤K ∧ 0≤H ∧
     ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
       {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
       {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
@@ -1443,6 +1443,8 @@ theorem exists_ordinary_offset_wide_room_of_geometry
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M))
         N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
         O (closedBall c (b:ℝ)) b b (J+2) cG G₀ R₀ R_B F₀ E₀),
+    ForcingJet J b O (closedBall c (b:ℝ))
+      (fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)) H ∧
     ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
       let pos := P.ordinaryOffsetSymbols slot c t q 1
       let neg := P.ordinaryOffsetSymbols slot c t q (-1)
@@ -1459,7 +1461,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
   let K := (2:ℝ)^(J+2)*Fχ*ordinaryWideRoomJetPrice tensor J H D (C*V) V ν
   have kn : 0≤K := mul_nonneg (mul_nonneg (by positivity) cutNN)
     (ordinaryWideRoomJetPrice_nonneg tensor J hH hD (mul_nonneg hC v0) v0 ν0)
-  refine ⟨K,kn,?_⟩
+  refine ⟨K,H,kn,hH,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress slot c t q fixed σpos σunit b F₀ E₀ O I
     op hi hc inside domain κ support flat cut d hd fit small right frequency geo
   let G := F₁ ∘ (chart.symm:X→M)
@@ -1493,7 +1495,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
     exact (norm_le_pi_norm β i).trans right
   have bought := P.ordinary_offset_wide_room_rectangles slot c t q b J H D (C*V) V ν
     op hi hc inside κ Fχ support flat cut d hd fit small projJ projD paid right frequency
-  simpa only [K,stress] using bought
+  exact ⟨projJ,by simpa only [K,stress] using bought⟩
 
 #print axioms exists_ordinary_offset_wide_room_of_geometry
 
@@ -1518,6 +1520,117 @@ private theorem ordinary_actual_cut_dilated_norm (c:X) (d:ℝ) (hd:0≤d)
     _ ≤ (bχ:ℝ)^l*‖iteratedFDeriv ℝ l χ (c+d • y)‖ :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hd fit l) (norm_nonneg _)
     _ ≤ Cχ := gate.budget.2.2 l hl _ (mem_univ _)
+
+
+private theorem ordinary_offset_normalize_jet
+    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (c:X) (d b:OffsetPos) (fit:(d:ℝ)≤(b:ℝ)) {J:ℕ} {f:X→A} {C:ℝ}
+    (geo:ForcingJet J b univ univ f C) :
+    ForcingJet J ⟨1,zero_lt_one⟩ univ univ (fun y ↦ f (c+(d:ℝ) • y)) C := by
+  have mapReg : ContDiff ℝ ∞ (fun y:X ↦ c+(d:ℝ) • y) :=
+    contDiff_const.add (contDiff_id.const_smul _)
+  have smooth := (contDiffOn_univ.mp geo.smooth).comp mapReg
+  refine ⟨smooth.contDiffOn,smooth.contDiffOn.of_le (by simp),geo.budget.2.1,?_⟩
+  intro k hk y _
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling f c
+    (inv_ne_zero d.property.ne') k y
+  simp only [inv_inv] at scale
+  simp only [one_pow,one_mul]
+  rw [scale,norm_smul,Real.norm_of_nonneg (pow_nonneg d.property.le _)]
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le fit k) (norm_nonneg _)).trans
+    (geo.budget.2.2 k hk _ (mem_univ _))
+
+private theorem ordinary_cut_derivative_zero_off
+    (χ:X→ℝ) {x:X} (h:x∉tsupport χ) : fderiv ℝ χ x=0 := by
+  have zero := notMem_tsupport_iff_eventuallyEq.mp h
+  rw [zero.fderiv_eq]
+  simp
+
+/-- The derivative of the physical cutoff is charged at its own width, not
+at the wide-room width. Its entire jet vanishes on the true plateau, so
+the already purchased Schwartz tail pays this term separately from the
+principal return contraction. -/
+theorem measured_ordinary_cut_covector_jet
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (c:X) (d b bχ:OffsetPos)
+    (fit:(d:ℝ)≤(b:ℝ)) (clip:(d:ℝ)≤(bχ:ℝ)) (J:ℕ)
+    {O I I₀ Z:Set X} (op:IsOpen O) (op₀:IsOpen I₀) (sub:Z⊆O)
+    (χ κ:X→ℝ) (Cχ Cκ H:ℝ) (β:StrongDual ℝ X) (q:VG) (Π:X→VG→L[ℝ] VG)
+    (gate:ForcingJet (J+1) bχ univ univ χ Cχ) (plat:∀ x∈I₀,χ x=1)
+    (inside:tsupport χ⊆I)
+    (extension:ForcingJet J b O Z κ Cκ) (tail:tsupport κ⊆Z)
+    (flat:∀ x∈I,κ x=1) (proj:ForcingJet J b O Z Π H) :
+    let x := fun y:X ↦ c+(d:ℝ) • y
+    let f := fun y:X ↦ (d:ℝ)*mixedStressCovector tensor (fderiv ℝ χ (x y)) β (Π (x y) q)
+    let rate := (2:ℝ)^(2*J)*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖*
+      ‖β‖*‖q‖*((d:ℝ)/(bχ:ℝ))
+    ForcingJet J ⟨1,zero_lt_one⟩ univ univ f rate ∧
+      ∀ y:X,x y∈I₀→∀l:ℕ,iteratedFDeriv ℝ l f y=0 := by
+  intro x f rate
+  let T := contractionKernelCovectorOperator tensor.toLinearMap
+  let eval : (VG→L[ℝ] VG)→L[ℝ] VG := ContinuousLinearMap.apply ℝ VG q
+  let E := (T β).comp eval
+  have eNorm : ‖E‖≤(‖T‖*‖β‖)*‖q‖ := by
+    have ev : ‖eval‖≤‖q‖ := by
+      apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      intro A
+      change ‖A q‖≤‖q‖*‖A‖
+      exact (A.le_opNorm q).trans_eq (mul_comm _ _)
+    exact ((T β).opNorm_comp_le eval).trans
+      (mul_le_mul (T.le_opNorm β) ev (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
+  have pjet := ordinary_offset_normalize_jet c d b fit (ForcingJet.global_product op sub tail extension proj)
+  have col := ForcingJet.linear isOpen_univ (Subset.refl _) E pjet
+  have sg : ForcingJet J bχ univ univ (fderiv ℝ χ) (Cχ/(bχ:ℝ)) := by
+    apply ForcingJet.derivative isOpen_univ gate.smooth
+      (div_nonneg gate.budget.2.1 bχ.property.le)
+    intro k hk y _
+    apply (le_div_iff₀ bχ.property).2
+    calc
+      _ = (bχ:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) χ y‖ := by
+        rw [norm_iteratedFDeriv_fderiv,pow_succ]; ring
+      _ ≤ _ := gate.budget.2.2 (k+1) (by omega) y (mem_univ _)
+  have derivative := ordinary_offset_normalize_jet c d bχ clip sg
+  have product := ForcingJet.bilinear isOpen_univ (Subset.refl _)
+    (ContinuousLinearMap.id ℝ (X→L[ℝ] ℝ))
+    (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=X→L[ℝ] ℝ)) derivative col
+  have scaled := ForcingJet.scale isOpen_univ (Subset.refl _) (d:ℝ) product
+  have paid := scaled.increase (show
+      |(d:ℝ)|*((2:ℝ)^J*(Cχ/(bχ:ℝ))*(‖E‖*((2:ℝ)^J*Cκ*H)))≤rate from by
+    rw [abs_of_nonneg d.property.le]
+    calc
+      _ ≤ (d:ℝ)*((2:ℝ)^J*(Cχ/(bχ:ℝ))*(((‖T‖*‖β‖)*‖q‖)*((2:ℝ)^J*Cκ*H))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_right eNorm
+              (mul_nonneg (mul_nonneg (by positivity) extension.budget.2.1) proj.budget.2.1))
+            (mul_nonneg (by positivity) sg.budget.2.1)) d.property.le
+      _ = rate := by dsimp only [rate,T]; rw [two_mul,pow_add]; ring)
+  have actual : ForcingJet J ⟨1,zero_lt_one⟩ univ univ f rate := by
+    apply ForcingJet.congr isOpen_univ (Subset.refl _) paid
+    intro y _
+    by_cases live : x y∈tsupport χ
+    · change (d:ℝ)*(fderiv ℝ χ (x y)) (T β (Π (x y) q)) =
+        (d:ℝ) • (fderiv ℝ χ (x y)) (E (κ (x y) • Π (x y)))
+      rw [flat (x y) (inside live),one_smul]
+      rfl
+    · change (d:ℝ)*(fderiv ℝ χ (x y)) (T β (Π (x y) q)) =
+        (d:ℝ) • (fderiv ℝ χ (x y)) (E (κ (x y) • Π (x y)))
+      simp only [ordinary_cut_derivative_zero_off χ live,ContinuousLinearMap.zero_apply,mul_zero,smul_zero]
+  refine ⟨actual,?_⟩
+  intro y hy l
+  have con : Continuous x := continuous_const.add (continuous_id.const_smul _)
+  have stay := con.continuousAt.preimage_mem_nhds (op₀.mem_nhds hy)
+  have zero : f =ᶠ[𝓝 y] (0:X→ℝ) := by
+    filter_upwards [stay] with v hv
+    have eq : EqOn χ (fun _ : X ↦ (1:ℝ)) I₀ := plat
+    have dv : fderiv ℝ χ (x v)=0 := by
+      rw [(eq.eventuallyEq_of_mem (op₀.mem_nhds hv)).fderiv_eq]
+      simp
+    change (d:ℝ)*(fderiv ℝ χ (x v)) (T β (Π (x v) q))=0
+    rw [dv,ContinuousLinearMap.zero_apply,mul_zero]
+  rw [(zero.iteratedFDeriv ℝ l).eq_of_nhds]
+  simp
+
+#print axioms measured_ordinary_cut_covector_jet
 
 /-- The first term of the native kernel remainder uses the actual return
 cutoff. Its price is global even though the uncut coefficients were only
@@ -1588,7 +1701,7 @@ theorem exists_ordinary_double_tape_room_receipts
     (positive:∀ u:VG,u≠0→0<met u u)
     (J:ℕ) (first:1≤J) (cG G₀ R₀ R_B V ν Fκ Cχ:ℝ)
     (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fκ) :
-    ∃ K MP:ℝ,0≤K ∧ 0≤MP ∧
+    ∃ K MP H:ℝ,0≤K ∧ 0≤MP ∧ 0≤H ∧
     ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
       {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
       {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
@@ -1611,7 +1724,8 @@ theorem exists_ordinary_double_tape_room_receipts
         (J+2) cG G₀ R₀ R_B F₀ E₀)
       (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
       (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
-      (gate:∀ p, ForcingJet J bχ univ univ (χ p) Cχ)
+      (gate:∀ p, ForcingJet (J+1) bχ univ univ (χ p) Cχ)
+      {I₀:Set X} (op₀:IsOpen I₀) (plateau:∀ p,∀ v∈I₀,χ p v=1)
       (innerGate:∀ p,tsupport (χ p)⊆I) (wideGate:∀ p,tsupport (χ p)⊆closedBall c (b:ℝ))
       (src:Fin (L+1+1)→SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ)),
     let G := F₁ ∘ (chart.symm : X → M)
@@ -1655,22 +1769,33 @@ theorem exists_ordinary_double_tape_room_receipts
           (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val) ∧
         (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ (χ p.val (x v):ℂ)*(rem₁ v+rem₂ v)) y‖≤
           (2:ℝ)^l*Cχ*((d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^J*(K*‖q.val‖)*rect) ∧
-        ∀ g : SchwartzMap X (StrongDual ℝ X), ‖y‖^k*‖iteratedFDeriv ℝ l (drift g) y‖ ≤
-          (∑ i, driftPrice g i)*‖q.val‖ := by
-  obtain ⟨K,kn,taylor⟩ := exists_ordinary_offset_wide_room_of_geometry
+        (∀ g : SchwartzMap X (StrongDual ℝ X), ‖y‖^k*‖iteratedFDeriv ℝ l (drift g) y‖ ≤
+          (∑ i, driftPrice g i)*‖q.val‖) ∧
+        ∀ i : Fin 2,
+          let f := fun v : X ↦ d*mixedStressCovector tensor (fderiv ℝ (χ p.val) (x v))
+            (β i) (metricKernelProjection (N₁.metric (x v)) (N₁.row (x v)) q.val)
+          let rate := (2:ℝ)^(2*J)*Cχ*Fκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖*
+            ‖β i‖*‖q.val‖*(d/(bχ:ℝ))
+          ForcingJet J ⟨1,zero_lt_one⟩ univ univ f rate ∧
+          (x y∈I₀ → iteratedFDeriv ℝ l f y=0) := by
+  obtain ⟨K,H,kn,hn,taylor⟩ := exists_ordinary_offset_wide_room_of_geometry
     (M:=M) (dim₀:=dim₀) tensor met positive J cG G₀ R₀ R_B V ν Fκ imm g0 r0 v0 ν0 cutNN
   obtain ⟨MP,mn,complement⟩ := exists_material_ordinary_complement_rectangle
     (M:=M) (qFrame:=dim₀) tensor met positive R₀ R_B r0 J first
-  refine ⟨K,MP,kn,mn,?_⟩
+  refine ⟨K,MP,H,kn,mn,hn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
     op hi hc inside visible κ support flat cut d hd fit small right frequency geo
-    L A B a z χ bχ gateFit gate innerGate wideGate src G field pt ξ β φ wave w phase sym cv complete path
+    L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β φ wave w phase sym cv complete path
     p q y k l hk hl x pos neg rem₁ rem₂ rect axis read drift driftPrice
   have value := P.ordinary_double_kernel_path_readback std slot c hcP t d hd L A B a z χ
     (fun p ↦ contDiffOn_univ.mp (gate p).smooth) src complete path p y q
-  refine ⟨value,?_,?_⟩
-  · have buy := taylor P stress slot c t q fixed σpos σunit b F₀ E₀ op hi hc inside
-      (fun v hv ↦ P.inDomain (visible hv)) κ support flat cut d hd fit small right frequency geo
+  have lowGate : ForcingJet J bχ univ univ (χ p.val) Cχ :=
+    ⟨(gate p.val).smooth,(gate p.val).smooth.of_le (by simp),(gate p.val).budget.2.1,
+      fun k hk v hv ↦ (gate p.val).budget.2.2 k (hk.trans (Nat.le_succ _)) v hv⟩
+  have buy₀ := taylor P stress slot c t q fixed σpos σunit b F₀ E₀ op hi hc inside
+    (fun v hv ↦ P.inDomain (visible hv)) κ support flat cut d hd fit small right frequency geo
+  refine ⟨value,?_,?_,?_⟩
+  · have buy := buy₀.2
     let D := (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)
     have dNN : 0≤D := by dsimp only [D]; positivity
     have rectNN : 0≤rect := by
@@ -1680,7 +1805,7 @@ theorem exists_ordinary_double_tape_room_receipts
         (mul_nonneg (by positivity) (apply_nonneg _ _))
     have Kq := mul_nonneg kn (norm_nonneg q.val)
     apply charged_double_taylor_cut_rectangle c d hd.le J (χ p.val) bχ gateFit Cχ _ ?_
-      (gate p.val) (innerGate p.val) rem₁ rem₂ k y ?_ l hl
+      lowGate (innerGate p.val) rem₁ rem₂ k y ?_ l hl
     · exact mul_nonneg (mul_nonneg (mul_nonneg dNN (by positivity)) Kq) rectNN
     · intro hit
       have now := buy (A p.val) (B p.val) k hk l hl y hit
@@ -1694,7 +1819,16 @@ theorem exists_ordinary_double_tape_room_receipts
     exact complement P stress b O (closedBall c (b:ℝ)) b cG G₀ F₀ E₀ op
       (convex_closedBall c _) inside visible (fun v _ ↦ congrFun fixed v) small
       (geo.lower (show J≤J+2 by omega)) slot c (mem_closedBall_self b.property.le) t d hd fit
-      (χ p.val) bχ Cχ (gate p.val) (wideGate p.val) g k q y l hl
+      (χ p.val) bχ Cχ lowGate (wideGate p.val) g k q y l hl
+  · intro i f rate
+    have cutLow : ForcingJet J b O (closedBall c (b:ℝ)) κ Fκ :=
+      ⟨cut.smooth,cut.smooth.of_le (by simp),cut.budget.2.1,
+        fun k hk v hv ↦ cut.budget.2.2 k (by omega) v hv⟩
+    have paid := measured_ordinary_cut_covector_jet tensor c ⟨d,hd⟩ b bχ fit gateFit J
+      op op₀ inside (χ p.val) κ Cχ Fκ H (β i) q.val
+      (fun v ↦ metricKernelProjection (N₁.metric v) (N₁.row v))
+      (gate p.val) (plateau p.val) (innerGate p.val) cutLow support flat buy₀.1
+    exact ⟨paid.1,fun hit ↦ paid.2 y hit l⟩
 
 #print axioms exists_ordinary_double_tape_room_receipts
 
