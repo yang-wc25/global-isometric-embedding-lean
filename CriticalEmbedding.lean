@@ -6142,6 +6142,76 @@ theorem native_material_plain_startup_gain {stage:ℕ}
 
 #print axioms native_material_plain_startup_gain
 
+
+/-- Exact old position chart at a charged node. The selected growing plan is
+read on the original angular point and retains its measured frequency,
+ground covectors, damping and chirp. No nominal position is chosen. -/
+theorem ReachedGaussianPartition.charged_plain_position_at_first_mark
+    {idx:Type*} [Fintype idx] {Host:idx→Type*} {site:MixedPhysicalSite Key idx n M} {owner:M→idx}
+    {stress:VG≃ₗ[ℝ]SymmetricSquare X} {met:VG≃L[ℝ]StrongDual ℝ VG}
+    {law:∀ i,Host i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i,Host i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (partition:ReachedGaussianPartition R) (i:↥partition.labels) (order:ℕ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (j:Fin (R i.val).packet.count) (c:↥(R i.val).active)
+    (atoms:OriginalAngularAtoms (partition.gaussian R order i).law₀) (l:Fin atoms.count)
+    (admitted:partition.admitsBand R order par x site.amplitude i j) :
+    let P:=(R i.val).packet
+    let e:=site.chart (owner i.val)
+    let d:OffsetPos:=⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let ρ:OffsetPos:=⟨site.amplitude^par.β,Real.rpow_pos_of_pos site.positive _⟩
+    let G:=partition.gaussian R order i
+    let Q:=powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let θ:=atoms.point l
+    let t:=P.key j θ
+    let field:=P.original j
+    let pt:=(c.val,field.offset c.val+P.samplingRadius • t.val)
+    let old:=(Q.plan j).family d c.val
+    let mark:=P.sheetPolynomial j 1 pt (d:ℝ)
+    let amp:=fun side:Bool↦mark.chartAmplitude (G.menu j).cutoff (G.menu j).coordinate (G.menu j).grade
+      (G.menu j).multi true side ρ
+    (G.menu j).mark θ ((d:ℝ),c.val)=mark ∧
+    ∀ y∈e.target,
+      old.realPosition θ (e.symm y)=GaussianPrimary.realPosition mark.frequency (amp false) (amp true) c.val d y ∧
+      old.imagPosition θ (e.symm y)=GaussianPrimary.imagPosition mark.frequency (amp false) (amp true) c.val d y := by
+  intro P e d ρ G Q θ t field pt old mark amp
+  have sameMark : (G.menu j).mark θ ((d:ℝ),c.val)=mark := by
+    change P.sheetPolynomial j ((R i.val).ground.gate c.val) pt (d:ℝ)=_
+    rw [((R i.val).ground.plateau c.val (subset_closure c.property)).eq_of_nhds]
+  refine ⟨sameMark,?_⟩
+  let plan:=Q.plan j
+  let E₁ := partition.unitPacket R order i j
+  have good : (d:ℝ)∈Ioc (0:ℝ) plan.cap :=
+    ⟨d.property,((partition.admitsBand_iff R order par band site.positive i j).mp admitted).2⟩
+  have cLive:c.val∈(partition.equation R i).domain := c.property
+  have active:c.val∈plan.tube.centerWindow:=plan.tube.centers (subset_closure cLive)
+  have hbuf : ((d:ℝ),c.val)∈E₁.buffer := by
+    change ((d:ℝ),c.val)∈(partition.unitPacket R order i j).buffer
+    rw [(partition.unitPacket_cylinder R order i j).1]
+    exact cLive
+  have ⟨target,window⟩ := physical_band_cutoff_fits G par band j site.positive c.val active good
+  have exactRoom := physical_band_growing_material G par band E₁ site.positive c.val good active hbuf θ target window
+  have mk : E₁.raw (θ.val,((d:ℝ),c.val))=mark := (E₁.marks (d,c.val) hbuf θ).trans sameMark
+  have family := plan.family_at (d:ℝ) good c.val active
+  intro y hy
+  rw [show old=FixedGaussianMaterial.family (plan.selected d good c.val active) from family,←exactRoom]
+  let m := growingPrimary_material (E₁.raw (θ.val,((d:ℝ),c.val))) (G.menu j).cutoff
+    (G.menu j).compactCutoff (G.menu j).regularCutoff (G.menu j).coordinate (G.menu j).grade (G.menu j).multi
+    site (owner i.val) c.val d ρ target window
+  have fields := growingPrimary_material_fields (E₁.raw (θ.val,((d:ℝ),c.val))) (G.menu j).cutoff
+    (G.menu j).compactCutoff (G.menu j).regularCutoff (G.menu j).coordinate (G.menu j).grade (G.menu j).multi
+    site (owner i.val) c.val d ρ target window
+  change m.onManifold m.nativeReal (e.symm y)=_ ∧ m.onManifold m.nativeImag (e.symm y)=_
+  rw [(m.real_spec.2.2 y hy).eq_of_nhds,(m.imag_spec.2.2 y hy).eq_of_nhds]
+  change GaussianPrimary.realPosition (E₁.raw (θ.val,((d:ℝ),c.val))).frequency m.realShape m.imagShape c.val d y=_ ∧
+    GaussianPrimary.imagPosition (E₁.raw (θ.val,((d:ℝ),c.val))).frequency m.realShape m.imagShape c.val d y=_
+  rw [show m.realShape=_ from fields.1,show m.imagShape=_ from fields.2,mk]
+  exact ⟨rfl,rfl⟩
+
+#print axioms ReachedGaussianPartition.charged_plain_position_at_first_mark
+
 end PaidWideOrdinaryOffsets
 
 end SampledPureReturn
@@ -7195,6 +7265,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       let chirp := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
       let K := (N.row c).ker
       c∈Metric.closedBall yc (6*(u:ℝ)) →
+      partition.admitsBand R order par (x band) site.amplitude i j →
       materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1) →
       ∃ (src : Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ))
         (A B : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
@@ -7237,6 +7308,19 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)
         let cut := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amp)
         let lift := registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) cut ν V rowFee inverseFee
+        let ρ : {v:ℝ // 0<v} := ⟨h^par.β,Real.rpow_pos_of_pos site.positive _⟩
+        let oldG := partition.gaussian R order i
+        let originalBand:=bandLaw band
+        let powered:=powerGaussianFamily oldG (2*par.β/(x band))
+          (physical_band_radius par originalBand).1 (physical_band_radius par originalBand).2.1
+        let θ:=atoms.point l
+        let mark:=P.sheetPolynomial j 1 pt (d:ℝ)
+        let amp:=fun side:Bool↦mark.chartAmplitude (oldG.menu j).cutoff (oldG.menu j).coordinate
+          (oldG.menu j).grade (oldG.menu j).multi true side ρ
+        let old:=(powered.plan j).family d c
+        (∀ y∈e.target,
+          old.realPosition θ (e.symm y)=GaussianPrimary.realPosition mark.frequency (amp false) (amp true) c d y ∧
+          old.imagPosition θ (e.symm y)=GaussianPrimary.imagPosition mark.frequency (amp false) (amp true) c d y) ∧
         ∃ (F H : ℕ→M→Y) (plainF plainH : M→Y),
           (∀ p:Fin (ℓ+1), ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val) ∧
             ContMDiff IM 𝓘(ℝ,Y) ∞ (H p.val) ∧
@@ -7278,7 +7362,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   intro p phase wave source site owner R partition trace he u uUnit width roomWidth bumps observed fitWidth purchased
     x bandLaw step spacing order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
     band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
-    hc6 ampCost
+    hc6 admitted ampCost
   have h1 : site.amplitude≤1 := site.small
   have σpos : 0<site.σ := mul_pos scale.property μpos
   have σunit : site.σ≤1 := mul_le_one₀ scaleSmall μpos.le μunit
@@ -7329,6 +7413,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   have inRoom : c∈(R i.val).active :=
     ((partition.buffer i.val).2
       ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
+  intro e G idn carrier rightMark K₀ ampPrice cut lift ρ oldG originalBand powered θ mark amp old
+  have oldPosition := (partition.charged_plain_position_at_first_mark R i order par originalBand j
+    ⟨c,inRoom⟩ atoms l admitted).2
+  refine ⟨oldPosition,?_⟩
   have sameScene : PhysicalSourceRowGeometry N.stress site.σ
       (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
       (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
