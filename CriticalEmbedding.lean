@@ -7445,7 +7445,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     let firstCost := positionGatePrice pTail floor (1/4:ℝ) 1
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
-      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧
+      let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+        registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
+      let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
+        αCost (need+1)*startupSlot
+      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ),
       PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage (need+2) p →
@@ -7584,6 +7588,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           (∀ y∈O,
             ‖plainF (e.symm y)-old.realPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
             ‖plainH (e.symm y)-old.imagPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024)) ∧
+          (∀ y∈O,
+            ‖F 0 (e.symm y)-α y • plainF (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+            ‖H 0 (e.symm y)-α y • plainH (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024)) ∧
           (∀ p:Fin (ℓ+1),SlowPair J b c ξ O (F p.val∘(e.symm:X→M)) (H p.val∘(e.symm:X→M))
             (lift*revisitBill par fee solution h initial p)) ∧
           ∀ y∈O,
@@ -7611,7 +7618,18 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨enterMatch,matchPay⟩ := uniform_reached_initial_match (M:=M) (S:=S) (ι₀:=L) (κ:=Key) par 2
   let q : {v:ℝ // 0<v} := ⟨min (enterStart:ℝ) enterMatch,lt_min enterStart.property enterMatch.property⟩
   let enter : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) q,lt_min enterProfile.property q.property⟩
-  refine ⟨initial,fee,solution,enter,init,paid,?_⟩
+  refine ⟨initial,fee,solution,enter,?_⟩
+  intro startupSlot projectionCost
+  have χNN : 0≤(history_fine_masks n ℓ need).choose :=
+    zero_le_one.trans (history_fine_masks n ℓ need).choose_spec.1
+  have slotNN : 0≤startupSlot := by
+    dsimp only [startupSlot,registeredFineGatedPrice,registeredFineCovectorPrice]
+    have solutionNN := (paid 0).1
+    positivity
+  have projectionNN : 0≤projectionCost := by
+    dsimp only [projectionCost]
+    have paidA:=αNN (need+1)
+    positivity
   have oneMatch : 1≤Bmatch := by
     dsimp only [Bmatch]; linarith only [abs_nonneg α₀⁻¹,abs_nonneg (α₀⁻¹*L₀),
       abs_nonneg (2*inverseFee*(1+rowFee)),abs_nonneg (2*cap),
@@ -7632,6 +7650,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨invMatch,gradMatch,feeMatch,capMatch,cutMatch,rightMatch,freqMatch⟩ :=
     boundMatch α₀⁻¹ (α₀⁻¹*L₀) (2*inverseFee*(1+rowFee)) (2*cap)
       (history_fine_masks n ℓ need).choose V ν
+  have firstNN : 0≤firstCost := by
+    have mNN : 0≤max Bmatch (complementaryPrice Bmatch) := (zero_le_one.trans oneMatch).trans (le_max_left _ _)
+    have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
+    dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
+    positivity
+  refine ⟨init,paid,firstNN,projectionNN,?_⟩
   intro p phase wave source site owner R partition trace he u uUnit width roomWidth bumps cutEq observed fitWidth purchased
     x bandLaw step spacing order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
     band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
@@ -7721,8 +7745,78 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     (inside.trans obs) (need+2) (by omega) rowFee inverseFee Bmatch floor cap lower (purchased i)
     oneMatch invMatch gradMatch feeMatch capMatch cutMatch (gauss i) (A 0) (a 0) (z 0) plainF plainH
     bill bNN (freq.trans freqMatch) (right.trans rightMatch) paidStart sameStart startPrice pStart
-  refine ⟨F,H,plainF,plainH,placed,plain,?_,?_,projection⟩
+  refine ⟨F,H,plainF,plainH,placed,plain,?_,?_,?_,projection⟩
   · simpa only [(R i.val).tensor_eq,firstCost] using startMatch
+  · let cov := ordinaryReturnCovectors c b rightMark carrier (A 0) (B 0) (a 0) (z 0)
+    let f := fun y:X↦χ 0 y • (cov y).1
+    let g := fun y:X↦χ 0 y • (cov y).2
+    let T₀:=solution 0*initial*h^(-par.η)
+    have payA : RegisteredProfileCosts (grade 0) 0 (A 0) (B 0) (a 0) (z 0) ((b:ℝ)^3*T₀) := by
+      have eq : (b:ℝ)^3*T₀=bill := by dsimp only [T₀,bill]; ring
+      simpa only [zero,eq] using paidStart
+    have βp : 0<h^par.β := Real.rpow_pos_of_pos site.positive _
+    have β1 : h^par.β≤1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
+    obtain ⟨_,_,_,reg,paidχ,_,_,_,_,_⟩ :=
+      (history_fine_masks n ℓ need).choose_spec.2 (fun _↦grade 0) (fun _↦hgrades 0 (by omega))
+        c d (h^par.β) βp β1
+    obtain ⟨uw,_,bought⟩ := partition.owner_amplitude_forcing_jet R (u:ℝ) bumps scaleSmall (need+1) i
+    have sameWidth : (⟨(u:ℝ),uw⟩ : {v:ℝ // 0<v})=u := Subtype.ext rfl
+    rw [sameWidth] at bought
+    have phase := (history_carrier_smooth d c ξ).contDiffOn (s:=O)
+    have sm := ordinaryReturnCovectors_smooth c (b:ℝ) rightMark carrier (A 0) (B 0) (a 0) (z 0) phase
+    obtain ⟨_,_,frameJet⟩ := (purchased i).2 u roomFit O obs
+    intro y hy
+    have hr : ‖N.frame y‖≤2 :=
+      by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        frameJet.2 0 (Nat.zero_le _) y hy
+    have ha : DifferentiableAt ℝ α y := (bought.smooth.contDiffAt (isOpen_univ.mem_nhds trivial)).differentiableAt (by simp)
+    have ampBound : ‖fderiv ℝ α y‖≤αCost (need+1)/(u:ℝ) := by
+      apply (le_div_iff₀ u.property).2
+      rw [mul_comm]
+      have read : (u:ℝ)*‖fderiv ℝ α y‖ ≤
+          materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1) := by
+        simpa only [pow_one,norm_iteratedFDeriv_one] using
+          bought.budget.2.2 1 (by omega : 1≤need+1) y trivial
+      exact read.trans ampCost
+    have freeF : DifferentiableAt ℝ f y :=
+      (((reg 0).contDiffOn.smul sm.1).contDiffAt (Metric.isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
+    have freeG : DifferentiableAt ℝ g y :=
+      (((reg 0).contDiffOn.smul sm.2).contDiffAt (Metric.isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
+    have unit : ‖carrier y‖≤1 := (materialIntegerPhase_unit _ _ _ y).le
+    obtain ⟨rawF,rawG⟩ := first_material_raw_covector_position c b rightMark (χ 0) (A 0) (B 0) (a 0) (z 0) carrier
+      Metric.isOpen_ball le_rfl unitB right (paidχ 0 O) payA y hy unit
+    have expand : (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+        (registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(b:ℝ)^4*T₀)
+        =startupSlot*((b:ℝ)^4*h^(-par.η)) := by dsimp only [T₀,startupSlot]; ring
+    have priceF : ‖f y‖≤startupSlot*((b:ℝ)^4*h^(-par.η)) := rawF.trans_eq expand
+    have priceG : ‖g y‖≤startupSlot*((b:ℝ)^4*h^(-par.η)) := rawG.trans_eq expand
+    have raw := (purchased i).section_at (obs hy)
+    have sameRow : N.row y = physicalMaterialShapeRow N.stress site.σ G N.frame idn y :=
+      normalChart_physical_shape N y (P.inDomain (obs hy))
+        (sameScene.smooth.contDiffAt (Metric.isOpen_ball.mem_nhds hy))
+    have invAt : ‖metricRowRightInverse (N.metric c) (physicalMaterialShapeRow N.stress site.σ G N.frame idn y)‖≤
+        max 0 inverseFee := by
+      rw [←sameRow,congrFun (R i.val).metric_eq c]
+      exact raw.2.trans (le_max_right _ _)
+    have payF := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
+      N.stress (N.metric c) site.σ G N.frame α f y ha freeF 2 (max 0 inverseFee)
+      (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceF invAt
+    have payG := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
+      N.stress (N.metric c) site.σ G N.frame α g y ha freeG 2 (max 0 inverseFee)
+      (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceG invAt
+    have newRead := (placed (0:Fin (ℓ+1))).2.2.2.2
+    have base := plain.2.2.2.2
+    have fNew := newRead.1 hy
+    have hNew := newRead.2 hy
+    have fBase := base.1 hy
+    have hBase := base.2 hy
+    change F 0 (e.symm y)=_ at fNew
+    change H 0 (e.symm y)=_ at hNew
+    change plainF (e.symm y)=_ at fBase
+    change plainH (e.symm y)=_ at hBase
+    rw [fNew,hNew,fBase,hBase]
+    simpa only [weighted,firstMaterialHistoryMask,if_pos rfl,Fin.val_zero,mul_smul,cov,f,g,
+      Pi.zero_apply,smul_zero,sub_zero,zero_add,(R i.val).tensor_eq,projectionCost] using And.intro payF payG
   · exact partition.paid_material_return_slow_pairs R i par J (need+2) need velOrder grade hiOrder hgrades
       order j ⟨c,inRoom⟩ atoms l d u wideB unitB bumps scaleSmall fee solution initial
       (fun p↦(paid p).1.trans (paid p).2) (fun p↦(paid p).1) init
