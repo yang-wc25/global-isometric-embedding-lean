@@ -16842,6 +16842,23 @@ noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_sch
     win blocks L₀ α₀ guard αpos observerOrder (max 1 (tol+quote.Kfast+quote.η))
     (zero_le_one.trans (le_max_left _ _))
 
+/-- The original row return paid at the coarse width also pays every
+scheduled width. No power of the determinant and no aperture is changed. -/
+theorem OriginalChargedRowReturnAt.at_scheduled_clock {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    {C:OffsetPos} {h:ℝ} (hp:0<h) (one:h≤1) (paid:OriginalChargedRowReturnAt par C h)
+    (i:Fin levels) (Δ:ℝ) (det:h^par.detLoss≤(C:ℝ)*Δ) :
+    let w:=33*h^(blockExponent stage/2-blockExponent stage/640)/128
+    let d:=nativeScheduledClockWidth par h hp i
+    0<w ∧ w≤1 ∧ (d:ℝ)≤w ∧ (d:ℝ)/w≤Δ/2 := by
+  intro w d
+  have old:=paid.2 Δ (blockExponent stage) det (Or.inl rfl)
+  have under:(d:ℝ)≤Real.sqrt (h^blockExponent stage):=
+    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge hp one
+      (native_scheduled_real_clock_range par levelsPos i).1)
+  exact ⟨old.1,old.2.1,under.trans old.2.2.1,
+    (div_le_div_of_nonneg_right under old.1.le).trans old.2.2.2⟩
+
 /-- Run the actual native flight up to its first amplitude request. The
 same chosen blocks and quote first buy the scheduled receiver and its
 angle inventory. Their entry is then passed as the native flight's
@@ -17081,6 +17098,14 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                 · have pay:=(reached.2.2.2.1 k born).2 h state.positive exit
                   simpa only [eps,if_neg born] using pay.1.1
               let entered:=spendCharge k (slow k) (joint k) eps h state.positive enteredCharge
+              have returnedRow:OriginalChargedRowReturnAt (par k) (detPrice k) h:=by
+                by_cases born:k=0
+                · subst k
+                  have firstSmall:h≤h₀:=reached.2.2.1 ▸ first
+                  exact (launched.1.2 h state.positive firstSmall).2
+                · exact ((reached.2.2.2.1 k born).2 h state.positive exit).1.2
+              let rowAt:=OriginalChargedRowReturnAt.at_scheduled_clock (par k) (levelsPos k)
+                state.positive state.small.le returnedRow
               let chart:=original_charged_chart_displacement_near atlas geometry
               let A:=chart.choose_spec.2.choose
               let halo:=((A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*h^(blockExponent k/2-(par k).β)
@@ -17620,7 +17645,7 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                 (chooseBand,PLift.up built)
               let stateRead:=And.intro (admitted k state first exit) (And.intro pieces (And.intro entered paid))
               (R, partition, u, halo, PLift.up stateRead, PLift.up (And.intro sourceAt (And.intro analyticAt layoutRead)),
-                readTape, originAt, atClock, signedAt, assembleAt)
+                readTape, originAt, atClock, signedAt, assembleAt, rowAt)
             let originalCaps:=weightInitialAllowance request mc
             have originalPositive:∀k,0<originalCaps k:=weightInitialAllowance_pos req mPos
             let spec:=installedQuarticAmplitude_spec atlas chosen originalCaps originalPositive room roomPos
