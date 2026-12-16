@@ -1980,22 +1980,9 @@ theorem exists_ordinary_double_tape_room_receipts
     let pt := (c,field.offset c+P.samplingRadius • t.val)
     let ξ := field.frequency pt
     let β := field.angular.right pt
-    let φ := fun _ : Unit => fun x => ξ (x-c)
-    let wave := fun _ : Unit => d^2
-    let w := Finsupp.single () (2:ℤ)
-    let phase := materialIntegerPhase w φ wave
-    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
-    let cv := fun p => ordinaryReturnCovectors c d β phase (A p) (B p) (a p) (z p)
     (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
-      P.ordinaryKernelAction slot c t 2 (A p.val) (B p.val) y q+
-        Complex.I*2*((sym (a p.val y) q : ℂ)+Complex.I*(sym (z p.val y) q : ℂ)) =
-          src p.castSucc y q) →
-    (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
-      let x := c+d • y
-      let Q := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
-      (homogeneousStress N₁.stress G (fun v => χ p.val v • (cv p.val v).1) x Q : ℂ)+
-        Complex.I*(homogeneousStress N₁.stress G (fun v => χ p.val v • (cv p.val v).2) x Q : ℂ) =
-          phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) →
+      src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val)) →
     ∀ (p:Fin (L+1)) (q:(N₁.row c).ker) (y:X) (k l:ℕ), k≤J → l≤J →
       let x := fun v : X ↦ c+d • v
       let pos := P.ordinaryOffsetSymbols slot c t q 1
@@ -2076,10 +2063,9 @@ theorem exists_ordinary_double_tape_room_receipts
   refine ⟨K,MP,H,F,kn,mn,hn,fn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
     op hi hc inside visible κ support flat cut d hd fit small right frequency geo
-    L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β φ wave w phase sym cv complete path
+    L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β readback
     p q y k l hk hl x pos neg rem₁ rem₂ rect axis read drift driftPrice
-  have value := P.ordinary_double_kernel_path_readback std slot c hcP t d hd L A B a z χ
-    (fun p ↦ contDiffOn_univ.mp (gate p).smooth) src complete path p y q
+  have value := readback p y q
   have lowGate : ForcingJet J bχ univ univ (χ p.val) Cχ :=
     ⟨(gate p.val).smooth,(gate p.val).smooth.of_le (by simp),(gate p.val).budget.2.1,
       fun k hk v hv ↦ (gate p.val).budget.2.2 k (hk.trans (Nat.le_succ _)) v hv⟩
@@ -2351,22 +2337,9 @@ theorem exists_ordinary_double_tape_one_step
     let pt := (c,field.offset c+P.samplingRadius • t.val)
     let ξ := field.frequency pt
     let β := field.angular.right pt
-    let φ := fun _ : Unit => fun x => ξ (x-c)
-    let wave := fun _ : Unit => d^2
-    let w := Finsupp.single () (2:ℤ)
-    let phase := materialIntegerPhase w φ wave
-    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
-    let cv := fun p => ordinaryReturnCovectors c d β phase (A p) (B p) (a p) (z p)
     (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
-      P.ordinaryKernelAction slot c t 2 (A p.val) (B p.val) y q+
-        Complex.I*2*((sym (a p.val y) q : ℂ)+Complex.I*(sym (z p.val y) q : ℂ)) =
-          src p.castSucc y q) →
-    (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
-      let x := c+d • y
-      let Q := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
-      (homogeneousStress N₁.stress G (fun v => χ p.val v • (cv p.val v).1) x Q : ℂ)+
-        Complex.I*(homogeneousStress N₁.stress G (fun v => χ p.val v • (cv p.val v).2) x Q : ℂ) =
-          phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) →
+      src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val)) →
     ∀ (p:Fin (L+1)) (k l pTail:ℕ) (T:ℝ),
       k≤J → l≤J → 0≤T →
       (∀ v:X,c+d • v∉I₀→1≤T*(1+‖v‖)^pTail) →
@@ -2403,7 +2376,7 @@ theorem exists_ordinary_double_tape_one_step
   refine ⟨C,cn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
     op hi hc inside visible κ support flat cut d hd fit small right frequency geo
-    L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β φ wave w phase sym cv complete path
+    L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β readback
     p k l pTail T hk hl tn tail wideAB wideC driftC tailAB tailC
   let x := fun v:X ↦ c+d • v
   let Π := fun v ↦ metricKernelProjection (N₁.metric v) (N₁.row v)
@@ -2434,7 +2407,7 @@ theorem exists_ordinary_double_tape_one_step
   have qNN : 0≤qn := norm_nonneg _
   have receipts := book P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible
     κ support flat cut d hd fit small right frequency geo L A B a z χ bχ gateFit gate op₀ plateau
-    innerGate wideGate src complete path p q y k l hk hl
+    innerGate wideGate src readback p q y k l hk hl
   obtain ⟨realized,priceAB,priceDrift,priceCut,priceCA,priceCB,priceCC,priceColumns⟩ := receipts
   let rem := fun (sign:ℝ) (f:SchwartzMap X ℂ) ↦
     let s := P.ordinaryOffsetSymbols slot c t q sign
@@ -2706,8 +2679,7 @@ theorem exists_ordinary_double_tape_one_step
     rw [cutEq,compEq,compEq]
     dsimp only [full,comp]
     linear_combination ((2:ℂ)*(drift (z p.val) v:ℂ))*Complex.I_mul_I
-  have read := P.ordinary_double_kernel_path_readback std slot c hcP t d hd L A B a z χ
-    (fun p ↦ contDiffOn_univ.mp (gate p).smooth) src complete path p
+  have read := readback p
   have eq : (fun v ↦ src p.succ v q) = fun v ↦ -full v := by
     funext v
     rw [read v q,nativeEq v]
