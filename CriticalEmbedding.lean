@@ -8129,6 +8129,56 @@ theorem ordinaryChargedReturnObserver_positive (Vg : Type) [NormedAddCommGroup V
 #print axioms ordinaryChargedReturnObserver
 #print axioms ordinaryChargedReturnObserver_positive
 
+/-- Read the new diagonal defect at the width of the original positive
+cubature. Only the new correction is restricted from the wider return
+window; the old scalar defects are not rescaled upwards. -/
+private theorem charged_component_defect_sub
+    (leading physical sampled correction:X→ChartForm X)
+    (O Z:Set X) (op:IsOpen O) (inside:Z⊆O)
+    (m k:ℕ) (hk:k≤m) (δ b:{v:ℝ // 0<v}) (fit:(δ:ℝ)≤(b:ℝ))
+    (z:X) (hz:z∈Z) (v w:X) (leftFee rightFee changeFee total:ℝ)
+    (left:QuarticComponentJet (fun y↦(leading y-physical y) v w) z k δ (leftFee*(‖v‖*‖w‖)))
+    (right:QuarticComponentJet (fun y↦(physical y-sampled y) v w) z k δ (rightFee*(‖v‖*‖w‖)))
+    (correctionJet:ForcingJet m b O Z correction changeFee)
+    (spent:leftFee+rightFee+changeFee≤total) :
+    Nonempty (QuarticComponentJet (fun y↦(leading y-(sampled y+correction y)) v w) z k δ
+      (total*(‖v‖*‖w‖))) := by
+  have obs:=inside hz
+  have deltaReg:ContDiffAt ℝ k correction z :=
+    (correctionJet.smooth.contDiffAt (op.mem_nhds obs)).of_le (by simp)
+  have deltaBound:(δ:ℝ)^k*‖iteratedFDeriv ℝ k correction z‖≤changeFee :=
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ δ.property.le fit _) (norm_nonneg _)).trans
+      (correctionJet.budget.2.2 k hk z hz)
+  obtain ⟨cut⟩ := quadrature_bilinear_jet op obs deltaReg.contDiffWithinAt δ.property.le
+    deltaBound v w
+  have localL:=left.reg.contDiffAt (left.isOpen.mem_nhds left.mem)
+  have localR:=right.reg.contDiffAt (right.isOpen.mem_nhds right.mem)
+  have localC:=cut.reg.contDiffAt (cut.isOpen.mem_nhds cut.mem)
+  let l:=fun y↦(leading y-physical y) v w
+  let r:=fun y↦(physical y-sampled y) v w
+  let c:=fun y↦correction y v w
+  have eq : (fun y↦(leading y-(sampled y+correction y)) v w)=l+r-c := by
+    funext y
+    simp only [l,r,c,Pi.add_apply,Pi.sub_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply]
+    ring
+  rw [eq]
+  refine ⟨⟨O,op,obs,((localL.add localR).sub localC).contDiffWithinAt,?_⟩⟩
+  rw [iteratedFDerivWithin_of_isOpen k op obs,iteratedFDeriv_sub_apply (localL.add localR) localC,
+    iteratedFDeriv_add_apply localL localR]
+  have ll := left.restrict_bound op obs
+  have rr := right.restrict_bound op obs
+  have cc := cut.restrict_bound op obs
+  rw [iteratedFDerivWithin_of_isOpen k op obs] at ll rr cc
+  calc
+    _ ≤ (δ:ℝ)^k*(‖iteratedFDeriv ℝ k l z‖+‖iteratedFDeriv ℝ k r z‖+‖iteratedFDeriv ℝ k c z‖) :=
+      mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans
+        (add_le_add_right (norm_add_le _ _) _))) (pow_nonneg δ.property.le _)
+    _ = (δ:ℝ)^k*‖iteratedFDeriv ℝ k l z‖+(δ:ℝ)^k*‖iteratedFDeriv ℝ k r z‖+
+          (δ:ℝ)^k*‖iteratedFDeriv ℝ k c z‖ := by ring
+    _ ≤ (leftFee+rightFee+changeFee)*(‖v‖*‖w‖) := by
+      simpa only [add_mul] using add_le_add (add_le_add ll rr) cc
+    _ ≤ _ := mul_le_mul_of_nonneg_right spent (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
@@ -8170,7 +8220,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
     let nominal := (2:ℝ)^(J+1)*((groundParameterMenu n floor cap lower).positionPrice (J+1):ℝ)
     ∀ (sheets densityOrder pLayer : ℕ) (massCap sheetCap : ℝ≥0) (densityFees : ℕ→ℝ×ℝ)
-        (entranceFee : ℝ), 0≤entranceFee →
+        (degreeAt observerAt : ℕ→ℕ) (coord : ℝ) (angularFee : ℕ→ℝ)
+        (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
+        (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : m≤observerAt stage)
+        (εobs : ℝ), 0≤εobs →
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
@@ -8188,7 +8241,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
-        (entranceFee+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096)) ∧
+        (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096)) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ),
       PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage (need+2) p →
@@ -8215,18 +8268,29 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           (R i.val).packet.window (128*(u:ℝ)) rowFee inverseFee)
         (x:Fin 2→ℝ) (bandLaw:∀ t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
         (step:Fin 2→{v:ℝ // 0<v}) (spacing:∀ t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
-        (order degree slots:ℕ) (densityFee:ℝ)
+        (order slots:ℕ) (densityFee:ℝ)
         (counted:∀ i:↥partition.labels,(R i.val).packet.count≤sheets)
         (lawPaid:∀ i:↥partition.labels,(partition.gaussian R order i).law₀.real univ≤↑massCap)
         (densityPaid:∀ i:↥partition.labels,∀ j:Fin (R i.val).packet.count,((R i.val).packet.density j:ℝ)≤↑sheetCap)
-        (baseStrength:∀ i:↥partition.labels,∀ a:Fin (R i.val).packet.count,∀ k≤pLayer,
+        (baseStrength:∀ i:↥partition.labels,∀ a:Fin (R i.val).packet.count,∀ k≤densityOrder,
           WeightedJetBound (densityOrder-k) u (partition.equation R i).domain
             (fun y↦(u:ℝ)^k • (partition.sharedTargets R order densityFee k).densityRead R partition order k densityFee i a y)
             (densityFees k).2)
       (arity:∀ i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
       (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
       (packets:∀ t:Fin 2,∀ v:Σi:↥partition.labels,partition.chargedGridIndex R i (step t),
-        RadialFixedMomentPacket (arity v.1) degree slots) (halo:ℝ),0≤halo →
+        RadialFixedMomentPacket (arity v.1) (degreeAt stage) slots)
+       (rate value mass joint:ℝ) (ratePos:0<rate) (massOne:1≤mass)
+       (countedBook:∀ y:M,(R y).packet.count≤∑o:L,Fintype.card (installedBank.Label o true))
+       (oldValues:∀ y:M,(R y).ground.cut=physicalGroundCutoff n ∧
+         (R y).packet.PolynomialGaussianBounds (r*site.amplitude^par.β) rate value ∧
+         (compactMaterialHaar (R y).packet.commonBody (R y).packet.commonHaar).real univ≤mass ∧
+         ∀ a,((R y).packet.density a:ℝ)≤mass)
+       (oldJoint:∀ i:↥partition.labels,∀ Z⊆(R i.val).packet.window,
+         (R i.val).packet.JointCoefficientPrice densityOrder u Z joint)
+       (chartId:∀ i,(site.atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+       (chartCover:∀ i,originalCutoffBody site.atlas chart i⊆interior (site.window i))
+       (halo:ℝ),0≤halo →
       let Node:=Σt:Fin 2,Σi:↥partition.labels,partition.chargedGridIndex R i (step t)×Fin slots
       let centers:=fun a:Node↦physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
       let owns:=fun a:Node↦owner a.2.1.val
@@ -8397,22 +8461,46 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
         (∀ a:Station,partition.admitsBand R order par (x band) site.amplitude a.1 a.2.1) →
         amp≤αCost (need+1) →
+        (∀ i a (z:(partition.equation R i).domain),
+          let G:=partition.gaussian R order i
+          (1/2:ℝ)≤∑k:Fin(pLayer+1),(d:ℝ)^k.val*
+            (partition.sharedTargets R order densityFee k.val).intensities R partition k.val densityFee i z
+              ((G.labels z a).1) ((G.labels z a).2)) →
+        (r*h^par.β)^(degreeAt stage+1)*physicalMomentPairFee site.atlas
+          ⟨site.window,site.closed,site.inside⟩ pLayer (observerAt stage) (degreeAt stage)
+          (∑o:L,Fintype.card (installedBank.Label o true)) par rate value mass (angularFee stage) coord
+          ratePos densityFees≤εobs*h^(9/8:ℝ) →
+        (let count:=∑o:L,Fintype.card (installedBank.Label o true)
+         let geometry:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
+         let cont:=physicalPositivePrimaryPairFee site.atlas geometry pLayer (observerAt stage) count
+           par mass joint rate value ratePos (fun k↦(densityFees k).2)
+         let grid:=physicalFrozenGridPairFee site.atlas geometry pLayer (observerAt stage)
+           (fixedPrimaryMeshOrder par pLayer) count par mass joint rate value ratePos (fun k↦(densityFees k).2)
+         (cont+2*grid)*((d:ℝ)/(u:ℝ))^(pLayer+1)≤εobs*h^(9/8:ℝ)) →
         ∃ (replacement:Address→QuarticWeight n M) (slot:∀ a,Fin (replacement a).count),
           (∀ a,(replacement a).count=1 ∧ (replacement a).wavelength (slot a)=(d:ℝ)^2 ∧
             tsupport ((replacement a).realField (slot a))⊆support a.1 ∧
             tsupport ((replacement a).imagField (slot a))⊆support a.1) ∧
           ∀ o:L,let e:=site.chart o
-            ForcingJet m b e.target (site.obs o)
-              (fun z↦∑ a:Address,chartTensorField e
+            let correction := (fun z↦∑ a:Address,chartTensorField e
                 (gramChange (W:=U a.1) (U:=replacement a) a.2 (slot a)) z)
-              (commonCost*h^(3*blockExponent stage/8192))) := by
+            let old := fun z↦∑ a:Station,(atoms a).diagonal
+              (partition.chargedBandPrimary R order pLayer densityFee par originalBand a.1 a.2.1 d jac (c a)) e z
+            let leading := chartTensorField e site.demand.val-chartTensorField e
+              (linearStrain (I:=IM) site.σ site.reference (partition.triangleMean R order pLayer densityFee d).field)
+            ForcingJet m b e.target (site.obs o) correction (commonCost*h^(3*blockExponent stage/8192)) ∧
+            ∀ z∈site.obs o,∀ k≤m,∀ v w:X,
+              Nonempty (QuarticComponentJet (fun y↦
+                (leading y-∑ a:Address,bandGram (replacement a) (slot a) e y) v w) z k (h^(x band))
+                (h^(blockExponent stage/4096)*(‖v‖*‖w‖)))) := by
   intro inverse action
   obtain ⟨cost,nn,tapes⟩ :=
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
   have buy := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   intro stage par angle ℓ m J pTail request grade need cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal
-    sheets densityOrder pLayer massCap sheetCap densityFees entranceFee entranceNN
+    sheets densityOrder pLayer massCap sheetCap densityFees degreeAt observerAt coord angularFee inventory
+    orderShape observerFit εobs entranceNN
   have paidOrders := ordinary_native_profile_ladder_paid inverse action pTail (J+1) (ℓ+1)
   have hgrades (p:ℕ) (_:p≤ℓ+1) : grade p≤need := paidOrders.1 p
   have ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p :=
@@ -8453,7 +8541,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
     ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
   let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
-  obtain ⟨enter,gate⟩ := refinement_gate stage (fun _ : Fin 1↦entranceFee+2*commonCost) (fun _↦basic)
+  obtain ⟨enter,gate⟩ := refinement_gate stage (fun _ : Fin 1↦3*εobs+2*commonCost) (fun _↦basic)
   refine ⟨initial,fee,solution,enter,?_⟩
   dsimp only
 
@@ -8497,8 +8585,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     obtain ⟨one,half,spent⟩:=gate h hp small
     exact ⟨one,half,(spent 0).2⟩
   intro p phase wave source site owner R partition trace enterSmall u uUnit width
-    roomWidth partitionWidth bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order degree slots
-    densityFee counted lawPaid densityPaid baseStrength arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss nodeReceipt
+    roomWidth partitionWidth bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order slots
+    densityFee counted lawPaid densityPaid baseStrength arity shape packets
+    rate value mass joint ratePos massOne countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
   have he : site.amplitude≤(basic:ℝ) := ((gate site.amplitude site.positive enterSmall).2.2 0).1
   have paidNodes : nodeReceipt := by
     intro band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
@@ -8543,7 +8632,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     simp only [CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss] at paidLoss
     have sameLeft (l:Fin 2) :
         ‖(⟨field.angular.left pt l, ((field.angular.physical pt (field.inside c hc t)).2.1 l).1⟩ : K)‖≤marks := left l
-    have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
+    have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order (degreeAt stage) slots arity shape
       packets halo haloNN safe std gauss band i slot l
     obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,narrow,gainWidth,χwide,readback,evolves,sourceFee,profiles⟩ :=
       use site owner R partition h1 (he.trans (min_le_left _ _)) σpos σunit d u uUnit clock width roomWidth bumps scaleSmall
@@ -8759,7 +8848,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
 
 
   refine ⟨paidNodes,?_⟩
-  intro band originalBand h d b Station Address c atoms jac U keep support amp cut lift A scale total H budget admitted ampPaid
+  intro band originalBand h d b Station Address c atoms jac U keep support amp cut lift A scale total H budget admitted ampPaid intensity reserve spatial
   have hp:0<h := site.positive
   have βp : 0<h^par.β := Real.rpow_pos_of_pos hp _
   have β1 : h^par.β≤1 := Real.rpow_le_one hp.le site.small par.beta_pos.le
@@ -8786,7 +8875,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   have fit : (b:ℝ)≤(u:ℝ) :=
     ((le_div_iff₀ βp).mpr (mul_le_of_le_one_right b.property.le β1)).trans
       (thin.trans (by linarith only [u.property]))
-  have shape : 2*((d:ℝ)/(h^par.β))≤(u:ℝ) :=
+  have thinRad : 2*((d:ℝ)/(h^par.β))≤(u:ℝ) :=
     ((mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right ds βp.le) (by norm_num : (0:ℝ)≤2)).trans
       (mul_le_mul_of_nonneg_left thin (by norm_num))).trans (by linarith only [u.property])
   have mesh : (step band:ℝ)≤(d:ℝ) := by
@@ -8800,7 +8889,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         CenteredGaussianMenu.sourceInterior site (owner a.1.val) := by
     intro y hy
     have a0:=Metric.mem_closedBall.mp ha
-    have t0:dist y (c a)≤(u:ℝ):=(Metric.mem_closedBall.mp hy).trans shape
+    have t0:dist y (c a)≤(u:ℝ):=(Metric.mem_closedBall.mp hy).trans thinRad
     apply sourceCollar a.1.val
     rw [roomWidth]
     exact Metric.mem_closedBall.mpr ((dist_triangle y (c a) (R a.1.val).center).trans
@@ -8844,14 +8933,14 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         tsupport (((atoms a.1).positions (prim a.1)).imagPosition a.2)⊆_
       rw [off.1,off.2,tsupport_zero,tsupport_zero]
       exact ⟨empty_subset _,empty_subset _⟩
-  let mass := fun a:Address↦(atoms a.1).weight a.2 *
+  let atomMass := fun a:Address↦(atoms a.1).weight a.2 *
     (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*
       max 0 (partition.actualStrength R order pLayer densityFee a.1.1 a.1.2.1 d (c a.1)))
   have massPrice := partition.charged_return_mass_occupancy R par order pLayer densityFee densityFees u d
     (step band) bumps partitionWidth (ds.trans fit) mesh shape sheets counted massCap sheetCap lawPaid densityPaid
-    densityOrder baseStrength atoms keep target
-  have massNN (a:Address):0≤mass a := massPrice.1 ⟨a.1,a.2⟩
-  have amount (x:M) : (∑ a:Address with x∈support a.1,|mass a|)≤budget*h^(-(n:ℝ)*par.β) := by
+    densityOrder (fun i a k hk↦baseStrength i a k (hk.trans (by omega))) atoms keep target
+  have massNN (a:Address):0≤atomMass a := massPrice.1 ⟨a.1,a.2⟩
+  have amount (x:M) : (∑ a:Address with x∈support a.1,|atomMass a|)≤budget*h^(-(n:ℝ)*par.β) := by
     have read := massPrice.2.2 x
     rw [Finset.sum_filter,Fintype.sum_sigma] at read
     rw [Finset.sum_filter,Fintype.sum_prod_type]
@@ -8864,7 +8953,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         tsupport (W.realField k)⊆support a.1 ∧ tsupport (W.imagField k)⊆support a.1 ∧
         let e:=site.chart (owner a.1.1.val)
         ForcingJet m b e.target (e '' support a.1)
-          (chartTensorField e (gramChange (W:=U a.1) (U:=W) a.2 k)) (mass a*(H*h^incomingExponent par)) := by
+          (chartTensorField e (gramChange (W:=U a.1) (U:=W) a.2 k)) (atomMass a*(H*h^incomingExponent par)) := by
     by_cases ha:keep a.1
     · have read := paidNodes band a.1.1 ((Fintype.equivFin _) a.1.2) a.2
       dsimp only at read
@@ -8877,7 +8966,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         exact ContMDiff.sum (fun t ht↦((placed ⟨t,Finset.mem_range.mp ht⟩).2.1).const_smul _)
       have gainEq : (Real.sqrt ((atoms a.1).weight a.2)*
           Real.sqrt (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*
-            max 0 (partition.actualStrength R order pLayer densityFee a.1.1 a.1.2.1 d (c a.1))))^2=mass a := by
+            max 0 (partition.actualStrength R order pLayer densityFee a.1.1 a.1.2.1 d (c a.1))))^2=atomMass a := by
         rw [mul_pow,Real.sq_sqrt ((atoms a.1).positive a.2).le,Real.sq_sqrt]
         · rfl
         · dsimp only [jac]; positivity
@@ -8896,7 +8985,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       have state := gram_change_chart a.2 k (regular a) (show ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField k) from contMDiff_const)
         e he (support a.1) (close a) (previous a) ns
       let val:=chartTensorField e (gramChange (W:=U a.1) (U:=V) a.2 k)
-      have nn : 0≤mass a*(H*h^incomingExponent par) :=
+      have nn : 0≤atomMass a*(H*h^incomingExponent par) :=
         mul_nonneg (massNN a) (mul_nonneg hH (Real.rpow_nonneg hp.le _))
       refine ⟨V,k,rfl,rfl,contMDiff_const,ns.1,ns.2,state.1,state.1.of_le (by simp),nn,?_⟩
       intro q hq z hz
@@ -8906,8 +8995,93 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   refine ⟨replacement,slot,fun a↦⟨exactCount a,exactWave a,realSupport a,imagSupport a⟩,?_⟩
   have joined := charged_gram_owner_sum par angle m site (fun a:Address↦owner a.1.1.val) (fun a↦U a.1)
     replacement (fun a↦a.2) slot regular smooth (fun a↦support a.1) close owned previous
-    (fun a↦⟨realSupport a,imagSupport a⟩) b (fit.trans uUnit) mass massNN H budget hH massPrice.2.1 amount rows
-  simpa only [commonCost,occupancyFee,gramCost,returnFee,scalarFee,liftFee,gateFee,amplitudeFee,add_assoc] using joined
+    (fun a↦⟨realSupport a,imagSupport a⟩) b (fit.trans uUnit) atomMass massNN H budget hH massPrice.2.1 amount rows
+  have exactGram (o:L) : let e:=site.chart o
+      ForcingJet m b e.target (site.obs o)
+        (fun z↦∑ a:Address,chartTensorField e
+          (gramChange (W:=U a.1) (U:=replacement a) a.2 (slot a)) z)
+        (commonCost*h^(3*blockExponent stage/8192)) := by
+    simpa only [commonCost,occupancyFee,gramCost,returnFee,scalarFee,liftFee,gateFee,amplitudeFee,add_assoc] using joined o
+  let eqFin (i:↥partition.labels) := Fintype.equivFin (partition.chargedGridIndex R i (step band))
+  have admittedBook : ∀ i a,partition.admitsBand R order par (x band) h i a := by
+    intro i a
+    /- The original analytic positivity is on each sheet, not only the finite grid. -/
+    exact bandAdmitted band i a
+  have original := inventory.primary_return_on_registered_atoms (R:=R) par hp partition order pLayer densityOrder slots
+    orderShape densityFee rate value mass ratePos εobs densityFees countedBook
+    (fun y↦(trace y).to_unregistered) oldValues u bumps scaleSmall uUnit
+    (fun k hk i a↦baseStrength i a k hk) (x band) originalBand admittedBook intensity
+    (ds.trans fit) (step band) (spacing band) arity shape
+    (fun i l↦packets band ⟨i,(eqFin i).symm l⟩) reserve joint oldJoint massOne site.small
+    (by simpa only [show (1+32:ℝ)=33 by norm_num] using width) chartId chartCover spatial
+  have spent := ((gate h hp enterSmall).2.2 0).2
+  have oldPower : h^(9/8:ℝ)≤h^(3*blockExponent stage/8192) :=
+    Real.rpow_le_rpow_of_exponent_ge hp site.small (by linarith only [blockExponent_le stage])
+  have hδ : (Real.sqrt (h^(x band)))^2=h^(x band) :=
+    Real.sq_sqrt (Real.rpow_nonneg hp.le _)
+  let δ : {v:ℝ // 0<v}:=⟨h^(x band),Real.rpow_pos_of_pos hp _⟩
+  have δb:(δ:ℝ)≤(b:ℝ) := by
+    calc
+      (δ:ℝ)=(d:ℝ)^2 := hδ.symm
+      _≤(d:ℝ) := by
+        rw [pow_two]
+        exact mul_le_of_le_one_right d.property.le (ds.trans (fit.trans uUnit))
+      _≤(b:ℝ) := ds
+  intro o e correction old leading
+  refine ⟨exactGram o,?_⟩
+  have inside : site.obs o⊆e.target := fun y hy↦
+    (interior_subset (observed_inside_physical_source site chart chartId chartCover o hy)).1
+  have oldRead (y:X) : (∑i:↥partition.labels,∑l,(partition.radialSiteMomentAtoms R order i
+        (arity i) (shape i) (packets band ⟨i,(eqFin i).symm l⟩)).diagonal
+        (partition.chargedGridPrimary R order pLayer densityFee par originalBand i d (step band) l) e y)=old y := by
+    dsimp only [old]
+    rw [Fintype.sum_sigma]
+    apply Finset.sum_congr rfl
+    intro i _
+    change (∑ l,(atoms ⟨i,(eqFin i).symm l⟩).diagonal (prim ⟨i,(eqFin i).symm l⟩) e y)=
+      ∑ a,(atoms ⟨i,a⟩).diagonal (prim ⟨i,a⟩) e y
+    exact (eqFin i).symm.sum_comp _
+  have commonNN : 0≤commonCost := by
+    by_contra! bad
+    exact (not_lt_of_ge (exactGram o).budget.2.1) (mul_neg_of_neg_of_pos bad (Real.rpow_pos_of_pos hp _))
+  have total : εobs*h^(9/8:ℝ)+2*εobs*h^(9/8:ℝ)+commonCost*h^(3*blockExponent stage/8192)≤
+      h^(blockExponent stage/4096) := by
+    calc
+      _ ≤ (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192) := by
+        have x := mul_le_mul_of_nonneg_left oldPower entranceNN
+        have y := mul_nonneg commonNN (Real.rpow_nonneg hp.le (3*blockExponent stage/8192))
+        nlinarith only [x,y]
+      _ ≤ _ := spent
+  have actualDiagonal (y:X) : old y+correction y=∑ a:Address,bandGram (replacement a) (slot a) e y := by
+    have oldGram : old y=∑ a:Address,bandGram (U a.1) a.2 e y := by
+      dsimp only [old]
+      rw [Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl
+      intro a _
+      unfold OriginalAngularAtoms.diagonal
+      apply Finset.sum_congr rfl
+      intro l _
+      rfl
+    have diff : correction y=∑ a:Address,(bandGram (replacement a) (slot a) e y-bandGram (U a.1) a.2 e y) := by
+      simp only [correction,gram_change_formula,Pi.sub_apply]
+    rw [oldGram,diff,Finset.sum_sub_distrib]
+    abel
+  intro y hy k hk v w
+  have replacementEq :
+      (fun z↦(leading z-∑ a:Address,bandGram (replacement a) (slot a) e z) v w)=
+        (fun z↦(leading z-(old z+correction z)) v w) := by
+    funext z; rw [actualDiagonal]
+  rw [replacementEq]
+  obtain ⟨⟨left⟩,⟨right⟩⟩:=original o y hy k (hk.trans observerFit) v w
+  let phys := fun z↦∑i:↥partition.labels,chartTensorField e
+    (partition.integratedRoomTensor R order pLayer densityFee par originalBand i d).val z
+  have sampleEq : (fun z↦(phys z-(∑i:↥partition.labels,∑l,(partition.radialSiteMomentAtoms R order i
+      (arity i) (shape i) (packets band ⟨i,(eqFin i).symm l⟩)).diagonal
+      (partition.chargedGridPrimary R order pLayer densityFee par originalBand i d (step band) l) e z)) v w)=
+      (fun z↦(phys z-old z) v w) := by
+    funext z; rw [oldRead]
+  exact charged_component_defect_sub leading phys old correction e.target (site.obs o) e.open_target inside
+    m k hk δ b δb y hy v w _ _ _ _ right (by rw [←sampleEq]; exact left) (exactGram o) total
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
