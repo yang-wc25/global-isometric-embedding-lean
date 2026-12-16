@@ -34181,7 +34181,9 @@ def OriginalMaterialQuoteSamplingAt (sampleAll:Bool) (radius tolerance:ℝ) (qua
       ∃ physical>0,∃ γ>0,∃ scalar>0,∀ m₁:ℕ,
         ∃ quote:A.WeakMaterialQuote tolerance physical γ scalar m₁,quote.AngularStageLaw (anchors:=A) sampleAll
 
-def OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:Bool) (radius tolerance:ℝ) (quadratic:Bool:=false) : Prop :=
+def OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:Bool) (radius tolerance:ℝ) (quadratic:Bool:=false)
+    (native:Option ((OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies radius)→ℝ→Prop):=none) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
   originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
@@ -34191,7 +34193,7 @@ def OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:Bool) (radius tolerance:
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
     ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤radius,∃ A:book.Anchors δ₁ hδ small,
-      tolerance≤δ₁/8 ∧ A.sampledBookPrices quadratic ∧
+      tolerance≤δ₁/8 ∧ RetainedMaterialCash native book δ₁ (A.sampledBookPrices quadratic) ∧
          (∀ i side room,(book.template i side room).ShapePivotRadius (2*radius)) ∧
       ∃ physical>0,∃ γ>0,∃ scalar>0,∀ m₁:ℕ,
         ∃ quote:A.WeakMaterialQuote tolerance physical γ scalar m₁,quote.AngularStageLaw (anchors:=A) sampleAll
@@ -35007,10 +35009,13 @@ theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_pr
 
 include hh rawSmooth in
 theorem OriginalMaterialQuoteSamplingAtWithPivot.initial_quartic_history_with_observer
-    {sampleAll quadratic:Bool} {tol:ℝ} (sample:OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:=sampleAll)
+    {sampleAll quadratic:Bool} {tol:ℝ}
+    {native:Option ((OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r)→ℝ→Prop):=none}
+    (sample:OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:=sampleAll)
       (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
       (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
-      (fields:=fields) r tol quadratic) (tolPos:0<tol)
+      (fields:=fields) r tol quadratic native) (tolPos:0<tol)
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (compact:∀i l k,IsCompact (bodies i l k))
     (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
@@ -35026,7 +35031,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.initial_quartic_history_with_ob
     : ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
         (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ A:book.Anchors δ₁ hδ small,
-      tol≤δ₁/8 ∧ A.sampledBookPrices quadratic ∧
+      tol≤δ₁/8 ∧ RetainedMaterialCash native book δ₁ (A.sampledBookPrices quadratic) ∧
        (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
       (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
       ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
@@ -35113,10 +35118,13 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.initial_quartic_history_with_ob
 
 include hh rawSmooth in
 theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_with_scene_observer (keepSection : Bool)
-    {sampleAll quadratic:Bool} {tol:ℝ} (sample:OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:=sampleAll)
+    {sampleAll quadratic:Bool} {tol:ℝ}
+    {native:Option ((OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r)→ℝ→Prop):=none}
+    (sample:OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:=sampleAll)
       (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
       (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
-      (fields:=fields) r tol quadratic) (tolPos:0<tol)
+      (fields:=fields) r tol quadratic native) (tolPos:0<tol)
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (compact:∀i l k,IsCompact (bodies i l k))
     (metricPos:∀Q:Vg,Q≠0→0<met Q Q) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
@@ -35136,7 +35144,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
     : ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
         (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
-      tol≤δ₁/8 ∧ bank.sampledBookPrices quadratic ∧
+      tol≤δ₁/8 ∧ RetainedMaterialCash native book δ₁ (bank.sampledBookPrices quadratic) ∧
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧
       ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
       (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
@@ -35213,7 +35221,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
       (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas)
       (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol:=
     ⟨sample.1,sample.2.1,sample.2.2.1,book,δ₁,hδ,small,bank,fit,
-      OriginalTerminalTemplates.Anchors.sampledBookPrices.gaussian cash⟩
+      OriginalTerminalTemplates.Anchors.sampledBookPrices.gaussian cash.main⟩
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap₂,capOne,smoothColumns,?_⟩
   intro shapeOrder observer observerPositive highOrder fullOrder
@@ -35355,7 +35363,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
     (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl) (strength:=held) (τ:=τ) (A:=amplitude)
     (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
     charts refSmooth solved (hmin.trans oldMin) ranged (fun i=>(layer i).1) refImm rad geom rot
-    hd hsf hds fields.1 L α hα metricPos isHaar compact mass (OriginalTerminalTemplates.Anchors.sampledBookPrices.gaussian cash) tol tolPos fit
+    hd hsf hds fields.1 L α hα metricPos isHaar compact mass (OriginalTerminalTemplates.Anchors.sampledBookPrices.gaussian cash.main) tol tolPos fit
     initial hp guard hg axis initialPrice fullOrder G observer upper lower stages column bill hist fees
     comparison velocity ordinary allStages 32 early Λ entry H maxμ entryOne bufferAt firstBand
     μpos μone μmax num.2.2.1 sampling cap₂ (fits.trans roomSmooth) smoothColumns
@@ -36573,7 +36581,7 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_and_return_prices (b
 
 /-- The early quote, frame and inverse prices all remember the same native
 book and the original aperture actually used to choose its anchors. -/
-def OriginalMaterialQuoteSamplingAtWithNativeReturns (r tol:ℝ) : Prop :=
+def OriginalMaterialQuoteSamplingAtWithNativeReturns (r tol:ℝ) (keepPivot:Bool:=false) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r ∧
   originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
@@ -36584,19 +36592,20 @@ def OriginalMaterialQuoteSamplingAtWithNativeReturns (r tol:ℝ) : Prop :=
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
     ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ A:book.Anchors δ₁ hδ small,
       tol≤δ₁/8 ∧ A.sampledBookPrices true ∧
+      (if keepPivot then ∀ i side room,(book.template i side room).ShapePivotRadius (2*r) else True) ∧
       ∃ aperture fee:ℝ,0<aperture ∧ aperture≤r ∧ δ₁≤aperture ∧ 0≤fee ∧
         book.RadialSectionPrice aperture fee ∧ book.RadialOrdinaryPrice aperture fee true ∧
       ∃ physical>0,∃ γ>0,∃ scalar>0,∀ m₁:ℕ,
         ∃ quote:A.WeakMaterialQuote tol physical γ scalar m₁,quote.AngularStageLaw (anchors:=A) true
 
-theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.forget {r tol:ℝ}
+theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.forget {r tol:ℝ} {keepPivot:Bool}
     (quote:OriginalMaterialQuoteSamplingAtWithNativeReturns (j₀:=j₀) (basis₀:=basis₀) (chart:=chart)
       (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas)
-      (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol) :
+      (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol keepPivot) :
     OriginalMaterialQuoteSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
       (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (q:=q) (fields:=fields) true r tol true := by
-  obtain ⟨orbit,near,full,book,δ₁,pos,small,bank,fit,gauss,_,_,_,_,_,_,_,_,quotes⟩ := quote
+  obtain ⟨orbit,near,full,book,δ₁,pos,small,bank,fit,gauss,_,_,_,_,_,_,_,_,_,quotes⟩ := quote
   exact ⟨orbit,near,full,book,δ₁,pos,small,bank,fit,gauss,quotes⟩
 
 theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_return_entrance
@@ -36617,12 +36626,12 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_return_entrance
     (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
     (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
-    :
+    (keepPivot:Bool:=false) :
     ∃ r>0,∃ tol>0,tol≤r ∧ OriginalMaterialQuoteSamplingAtWithNativeReturns
       (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies)
-      (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol := by
-  obtain ⟨r,hr,book,weak,quadratics,initial,hi,ir,recover,rank⟩:=
-    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling (tensor:=j₀) (names:=names)
+      (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol keepPivot := by
+  obtain ⟨r,hr,book,weak,quadratics,pivot,initial,hi,ir,recover,rank⟩:=
+    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling_with_pivot (tensor:=j₀) (names:=names)
       (spray:=spray) (q:=q) (seed:=seed) (fields:=fields) basis₀ href imm old regular order
       rawRadius κ jets total geometry rawPos hk chart charts menus geom smooth hf hd hsf hds solved
       met positive eb laws haar bodies compact
@@ -36651,8 +36660,12 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_return_entrance
   obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
     charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
     (min_le_right _ _) first coord
+  have heldPivot : (if keepPivot then ∀ i side room,(book.template i side room).ShapePivotRadius (2*r) else True) := by
+    cases keepPivot
+    · trivial
+    · exact pivot
   refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
-    book,δ₁,hδ,small,A,min_le_right _ _,⟨paid,quadratics⟩,aperture,fee,ap,apFit,enters,feeNN,
+    book,δ₁,hδ,small,A,min_le_right _ _,⟨paid,quadratics⟩,heldPivot,aperture,fee,ap,apFit,enters,feeNN,
     sectionPay,gramPay,physical,hphys,γ,hγ,scalar,hs,?_⟩
   · intro i w hw x late frame nominal F close
     exact recover i w hw late frame F (close.trans early)
@@ -36674,18 +36687,32 @@ def nativeReturnBookCash {r:ℝ}
   ∃ aperture fee:ℝ,0<aperture ∧ aperture≤r ∧ δ₁≤aperture ∧ 0≤fee ∧
     book.RadialSectionPrice aperture fee ∧ book.RadialOrdinaryPrice aperture fee true
 
-theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.quote_sampling_retaining {r tol:ℝ}
+theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.quote_sampling_retaining {r tol:ℝ} {keepPivot:Bool}
     (sample:OriginalMaterialQuoteSamplingAtWithNativeReturns (j₀:=j₀) (basis₀:=basis₀)
       (chart:=chart) (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names)
-      (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol) :
+      (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol keepPivot) :
     OriginalMaterialQuoteSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met)
       (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (q:=q) (fields:=fields) true r tol true (some nativeReturnBookCash) := by
-  obtain ⟨orbit,near,full,book,δ₁,pos,small,A,fit,gauss,aperture,fee,ap,apFit,enters,feeNN,sectionPay,gramPay,rest⟩ :=
+  obtain ⟨orbit,near,full,book,δ₁,pos,small,A,fit,gauss,_,aperture,fee,ap,apFit,enters,feeNN,sectionPay,gramPay,rest⟩ :=
     sample
   exact ⟨orbit,near,full,book,δ₁,pos,small,A,fit,
     ⟨gauss,aperture,fee,ap,apFit,enters,feeNN,sectionPay,gramPay⟩,rest⟩
 
+
+
+
+theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.quote_sampling_retaining_pivot {r tol:ℝ}
+    (sample:OriginalMaterialQuoteSamplingAtWithNativeReturns (j₀:=j₀) (basis₀:=basis₀)
+      (chart:=chart) (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names)
+      (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol true) :
+    OriginalMaterialQuoteSamplingAtWithPivot (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met)
+      (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (q:=q) (fields:=fields) true r tol true (some nativeReturnBookCash) := by
+  obtain ⟨orbit,near,full,book,δ₁,pos,small,A,fit,gauss,pivot,aperture,fee,ap,apFit,enters,feeNN,
+    sectionPay,gramPay,rest⟩:=sample
+  exact ⟨orbit,near,full,book,δ₁,pos,small,A,fit,
+    ⟨gauss,aperture,fee,ap,apFit,enters,feeNN,sectionPay,gramPay⟩,pivot,rest⟩
 
 
 /-- Real thin consumer of the early section price, still on the same
@@ -48486,11 +48513,13 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
     parAt shapeOrder spatialObserver none (keepDensity:=keepDensity)
 
 
-def OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder {tol:ℝ} (r:ℝ) (keepSection : Bool) (keepDensity:Bool:=false) : Prop :=
+def OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder {tol:ℝ} (r:ℝ) (keepSection : Bool) (keepDensity:Bool:=false)
+    (native:Option ((OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r)→ℝ→Prop):=none) : Prop :=
     ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
         (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
-      tol≤δ₁/8 ∧ bank.sampledBookPrices true ∧
+      tol≤δ₁/8 ∧ RetainedMaterialCash native book δ₁ (bank.sampledBookPrices true) ∧
       (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
       (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
       ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
@@ -48925,11 +48954,14 @@ theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.installed_radial_densit
     rot regular ranged hsf hds hd outer layer firsts hn hz solved prices
 
 include hh rawSmooth in
-theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order
-    {tol:ℝ} (sample:OriginalQuadraticFixedMomentSamplingAtWithPivot
+theorem OriginalMaterialQuoteSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order
+    {tol:ℝ}
+    {native:Option ((OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r)→ℝ→Prop):=none}
+    (sample:OriginalMaterialQuoteSamplingAtWithPivot
       (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
       (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
-      (fields:=fields) r tol) (tolPos:0<tol)
+      (fields:=fields) true r tol true native) (tolPos:0<tol)
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (compact:∀i l k,IsCompact (bodies i l k))
     (metricPos:∀Q:Vg,Q≠0→0<met Q Q) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
@@ -48948,12 +48980,12 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
     (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (keepSection : Bool) (keepDensity:Bool:=false) : OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder (keepDensity:=keepDensity) (tol:=tol) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
       (chart:=chart) (laws:=laws) (bodies:=bodies) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) r keepSection := by
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) r keepSection (native:=native) := by
   classical
   obtain ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,serve⟩:=
     OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_with_scene_observer (keepDensity:=keepDensity) (keepSection:=keepSection) (allowCap:=true) (radialEntry:=true) (sampleAll:=true) (hh:=hh) (rawSmooth:=rawSmooth)
-      (seed:=seed) (core:=core) (copies:=copies) sample.quote_sampling tolPos charts compact metricPos isHaar mass
+      (seed:=seed) (core:=core) (copies:=copies) sample tolPos charts compact metricPos isHaar mass
       unitCutoff refSmooth refImm rad geom rot regular ranged hsf hds hd outer layer firsts hn hz solved prices
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,?_⟩
@@ -48969,7 +49001,7 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
     finite_radial_moment_layouts (∑i:«ι»,Fintype.card (bank.Label i true)) bank.momentArityBound (degrees k)
   refine ⟨slots,reserves,velocities,fun k=>⟨hslots k,hres k,hvel k,layouts k⟩,?_⟩
   intro observer
-  obtain ⟨coord,angular,inventory⟩:=bank.radial_moment_jet_costs cash.1 degrees observer
+  obtain ⟨coord,angular,inventory⟩:=bank.radial_moment_jet_costs cash.main.1 degrees observer
   refine ⟨coord,angular,inventory,?_⟩
   intro K tolerance hK hTol detPrice charges angularFee accept cap capPos
   let sourceCap:=charges.cap atlas geometry par quote.initialSlowFee quote.initialJointFee tolerance
@@ -49072,8 +49104,8 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) r keepSection := by
   obtain ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,serve⟩ :=
-    OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order
-      (hh:=hh) (rawSmooth:=rawSmooth) sample tolPos charts compact metricPos isHaar mass unitCutoff
+    OriginalMaterialQuoteSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order
+      (hh:=hh) (rawSmooth:=rawSmooth) sample.quote_sampling tolPos charts compact metricPos isHaar mass unitCutoff
       refSmooth refImm rad geom rot regular ranged hsf hds hd outer layer firsts hn hz solved prices keepSection (keepDensity:=keepDensity)
   exact ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,fun par shapeOrder observer one=>serve par shapeOrder observer one none⟩
@@ -49572,6 +49604,76 @@ theorem PreferredMeasuredGaussianProgram.installed_radial_density_with_row_price
     sampling ht charts (fun _ _ k=>nativeSamplingUnitBall_compact k) positive (fun _ _ _=>inferInstance)
     (fun _ _ k=>nativeSamplingUnitBall_pos k volume) unitCutoff href imm rad geom rotation
     switch ranged hflag hsite hd outer layer firsts hn hz solve prices keepSection
+
+/-- One original fixed-moment installation retains the native section and Gram
+cash before the anchor book, its true pivot radius, and the high observer
+consumer. No second template book or angular draw is elected. -/
+include hh rawSmooth in
+theorem PreferredMeasuredGaussianProgram.installed_native_return_with_scene_and_angular_observers
+    (positive : ∀ v:Vg,v≠0→0<met v v)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (rad : ℝ) (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h))
+    (hflag : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hsite : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h))
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (unitCutoff:∀ i y,|atlas.cutoff i y|≤1)
+    (switch:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged:∀ i,range (χ i)⊆Icc 0 1)
+    (layer:∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (firsts:WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+      (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (hn:100≤n) (hz:z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (prices:GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (program : PreferredMeasuredGaussianProgram (hh:=hh) (seed:=seed) (b:=basis₀) («D»:=«D»)
+      (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ)
+      (C:=C) (code:=code) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      j₀ chart charts imm) (keepDensity:Bool:=false) :
+    ∃ B' : M×ℝ→Arr,
+    ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
+    ∃ p∈Metric.ball (0:Parameter) 1,
+      OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B' imm p ∧
+      OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
+      (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B' p y i)=1) ∧
+      OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+        (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (χ:=χ)
+        (weight:=weight) (weak:=weak) (fields:=fields) live p ∧
+      MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
+      OriginalSignedComplexCharts basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
+      ∃ radius>0,∃ tolerance:ℝ,∃ hTol:0<tolerance,tolerance≤radius ∧
+      OriginalMaterialQuoteSamplingAtWithNativeReturns (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+        (laws:=(fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))) (bodies:=(fun _ _ k => nativeSamplingUnitBall k)) (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p) (fields:=fields) radius tolerance true ∧
+      OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder (keepDensity:=keepDensity) (tol:=tolerance) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
+        (chart:=chart) (laws:=(fun _ _ k=>(volume:Measure (NativeMarkSource 96 k))))
+        (bodies:=(fun _ _ k=>nativeSamplingUnitBall k)) (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) radius true (native:=some nativeReturnBookCash) := by
+  obtain ⟨E,V,B',opened,slab,smooth,normalized,comparison,live,old,hold,p,hp,
+    regular,rotation,unit,reads,pair,stable,signs,complex,menus⟩ := program
+  obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
+  have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
+    intro i x hx
+    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
+  refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
+  obtain ⟨r,hr,tol,ht,fit,sampling⟩:=FiniteGaussianChartRooms.original_quadratic_fixed_moment_return_entrance
+    (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+    (laws:=(fun _ _ k => (volume : Measure (NativeMarkSource 96 k))))
+    (bodies:=(fun _ _ k => nativeSamplingUnitBall k))
+    (seed:=seed) (spray:=live) (q:=p) (fields:=fields) (atlas:=atlas) (names:=names) (g:=g)
+    charts href imm old regular 1 rawRadius κ jets total geometry hr.le hκ.le chartRooms
+    geom fields.1 rawSmooth hd hflag hsite solve.2.1 positive (fun _ _ _=>inferInstance)
+    (fun _ _ k=>nativeSamplingUnitBall_compact k) (fun _ _ k=>nativeSamplingUnitBall_pos k volume)
+     (keepPivot:=true)
+  refine ⟨r,hr,tol,ht,fit,sampling,?_⟩
+  exact OriginalMaterialQuoteSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order (keepDensity:=keepDensity) (hh:=hh)
+    (seed:=seed) (spray:=live) (q:=p) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    sampling.quote_sampling_retaining_pivot ht charts (fun _ _ k=>nativeSamplingUnitBall_compact k) positive (fun _ _ _=>inferInstance)
+    (fun _ _ k=>nativeSamplingUnitBall_pos k volume) unitCutoff href imm rad geom rotation
+    switch ranged hflag hsite hd outer layer firsts hn hz solve prices true
 
 include hh rawSmooth in
 theorem PreferredMeasuredGaussianProgram.installed_radial_density
