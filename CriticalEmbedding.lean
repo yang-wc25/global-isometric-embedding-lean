@@ -1212,8 +1212,8 @@ private theorem measured_ordinary_jet_at_wide_room
     (∀ i, ForcingJet J b O Z (slot i) (C/(b:ℝ))) →
     ‖β‖≤V → ‖field.frequency point‖≤ν →
     let sym := P.ordinaryOffsetSymbols j c t q sign
-    ContDiffOn ℝ ∞ sym.1 O ∧ (∀ i, ContDiffOn ℝ ∞ (sym.2.1 i) O) ∧
     let K := ordinaryWideRoomJetPrice N₁.stress J H D C V ν*‖q.val‖
+    ContDiffOn ℝ ∞ sym.1 O ∧ (∀ i, ContDiffOn ℝ ∞ (sym.2.1 i) O) ∧
     0≤K ∧
       ForcingJet J b O Z (fderiv ℝ (fderiv ℝ sym.1)) (K/(b:ℝ)) ∧
       (∀ i, ForcingJet J b O Z (fderiv ℝ (sym.2.1 i)) K) ∧
