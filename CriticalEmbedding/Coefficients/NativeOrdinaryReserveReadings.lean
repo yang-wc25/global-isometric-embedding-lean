@@ -39,6 +39,7 @@ local notation "Tang" => (plane ⊓ p.ker : Submodule ℝ X)
 local notation "Two" => (Fin 2 → ℝ)
 local notation "Rows" => (Two →ₗ[ℝ] Matrix I (Fin 2) ℝ)
 
+set_option maxHeartbeats 900000 in
 /-- Buy the gain radius and the interval simultaneously. The witness on
 the central axis uses the same ordered stresses as the elected high group. -/
 theorem reserve_of_physical_opening
@@ -94,7 +95,9 @@ theorem reserve_of_physical_opening
                let F := columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1))
                9 ≤ ((phaseRowGram T F).map Complex.re).rank ∧
                  ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms T F i v)) := by
-    simpa only [e₂,T₀,V₀,ref,(high 0).1,(high 1).1,(high 0).2,(high 1).2] using good
+    dsimp only [e₂,T₀,V₀,ref]
+    rw [(high 0).1, (high 1).1, (high 0).2, (high 1).2]
+    exact good
   obtain ⟨d₂,hd₂,a,c₀,c₁,ind,cross⟩ := elect_original_crossing_rows T₀ V₀ rank
   let oriented : Fin 2 → Two := ![Pi.single 0 (1:ℝ),d₂]
   obtain ⟨ψ,r,l,center,centralL,nearby⟩ := openRows a c₀ c₁ ind
