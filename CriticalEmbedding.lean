@@ -2425,7 +2425,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_packets_on_registered_budget_a
               (Real.rpow_pos_of_pos site.positive _)⟩ : {s:ℝ // 0<s})
         ∀ (bumps : E₀.PhysicalBumps R w) (widths : ∀x,E₀.width x≤16*w),
         (∀i:↥E₀.labels,(R i.val).packet.count≤sheets) →
-         (∀i:↥E₀.labels,E₀.width i.val + w < (R i.val).radius) →
+         E₀.width=(fun x=>(R x).radius/2) →
         ∀ (arity : ∀i:↥E₀.labels,Fin (R i.val).packet.count → ℕ)
           (shape : ∀i,(R i.val).packet.arity=fun j ↦ arity i j+1),
           (∀i j,arity i j≤arityCap) →
@@ -2489,7 +2489,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_packets_on_registered_budget_a
   obtain ⟨reference,thin,haloNN,haloFits,_,dependency⟩ :=
     (ready stage).2 slow joint eps site.amplitude site.positive entered
   refine ⟨reference,?_⟩
-  intro own R E₀ trace h₀ E w halo fineExp step bumps widths count roomGap arity shape size strata
+  intro own R E₀ trace h₀ E w halo fineExp step bumps widths count actualWidth arity shape size strata
   have boundAt : chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩ ≤ inverseBound := by
     subst atlas
     have same : (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)=geometry := by
@@ -2499,7 +2499,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_packets_on_registered_budget_a
     rw [same]
     exact le_max_right _ _
   obtain ⟨coord,_,chartPaid⟩ := E₀.charged_visible_grid_cotangent R step (slots stage) halo
-    (fun i ↦ lt_of_le_of_lt (add_le_add_left haloFits _) (roomGap i)) inverseBound boundOne boundAt
+    (E₀.charged_halo_room_gap R (by omega) w halo bumps haloFits actualWidth) inverseBound boundOne boundAt
   refine ⟨coord,chartPaid,?_⟩
   exact draw stage par thin own R E₀ trace w bumps widths step (degree stage) (slots stage) (reserve stage).val
     (reserve stage).property count arity shape size strata halo haloNN haloFits dependency coord
