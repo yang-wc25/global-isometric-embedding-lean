@@ -20295,6 +20295,69 @@ theorem OriginalTerminalTemplates.Anchors.exists_physical_template_prices
   · exact zero_lt_one.trans_le paid
   · exact paid
 
+open GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+/-- The original booked templates fund the actual offset and response for a
+retuned bounded target, with one scalar selected before any reached room.
+The field, table packing, and divided stress reader are read at the same label. -/
+theorem OriginalTerminalTemplates.Anchors.exists_retuned_physical_template_prices
+    (Mraw margin targetBound:ℝ) (hM:0≤Mraw) (hm:0<margin) (cap:0≤targetBound) :
+    ∃ scalar:ℝ,0<scalar ∧ ∀ (J:ℕ) (slowPrice:anchors.Layout→ℝ),
+      (∀ t,1≤slowPrice t) → ∀ targetFee:ℝ,0≤targetFee →
+      ∃ unit:ℝ≥0,∀ (site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M) (v:{r:ℝ // 0<r}),
+        ∀ (i:«ι») (k:ℕ) (original:NormalMeanChart Vg k site.G (site.chart i) site.slope),
+          original.stress=j₀ →
+        ∀ (F₀:M→Target) (e₀:OpenPartialHomeomorph M Model) (σ₀:ℝ)
+          (N₀:NormalMeanChart Vg qFrame F₀ e₀ σ₀) (y:Model)
+          (P:MaterialHaarRoom (laws i) (bodies i) N₀ y)
+          (x:M) (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
+          (kernel:Set (Old x)) (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u)
+          {angularScale:ℝ} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+          (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)) (upper:ℝ)
+          (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper Mraw margin),
+          original.domain⊆W.domain → ∀ (bslow:{t:ℝ // 0<t}), (v:ℝ)≤bslow →
+          WeightedJetBound J bslow original.domain (P.templateRaw (menu.slots anchors hx stamp kernel frames))
+            (slowPrice ⟨i,menu.active⟩) →
+        ∀ (angle:Type) [NormedAddCommGroup angle] [NormedSpace ℝ angle] [FiniteDimensional ℝ angle]
+          [MeasurableSpace angle] [BorelSpace angle] (angularBody:Set angle)
+          (A:(z:original.domain)→PhysicalMeanCover original z.val z.property angularBody)
+          (family:SpatialGaussianFamily (site:=site) (i:=i) A (Fin P.count))
+          (pol:∀ j,GaussianSourcePlan.EnergyAgreement (family.plan j) (family.measureData j)),
+          P.FamilyReadings (menu.slots anchors hx stamp kernel frames) family →
+        ∀ (Z:Set Model),Z⊆original.domain →
+        ∀ (target:SymmetricTensorSection (I:=IM) (M:=M)),
+          (∀ z∈Z,‖chartTensorField (site.chart i) target.val z‖≤targetBound) →
+          ForcingJet J v original.domain Z (chartTensorField (site.chart i) target.val) targetFee →
+          ForcingJet J v original.domain Z
+            (original.materialMeanDifference A (family.table pol) target scalar 0) (unit:ℝ) ∧
+          (∀ z:original.domain,z.val∈Z→∀ j:Fin P.count,
+            (A z).guard (family.labels z j).1=1 →
+            1≤(A z).selected 0 scalar (original.readGlobalMeanTensor target z.val)
+              (family.labels z j).1 (family.labels z j).2) ∧
+          (unit:ℝ)≤(unit:ℝ)*site.δ^(-1:ℝ) := by
+  classical
+  obtain ⟨scalar,positive,stages⟩ :=
+    SpatialGaussianFamily.exists_prepaid_retuned_zeroMean_prices (n:=n) («ι»:=«ι») (M:=M) j₀
+      anchors.TemplateLabels anchors.templateCount anchors.templateDim anchors.templateSlot
+      (fun _=>Mraw) (fun _=>margin) (fun _=>hM) (fun _=>hm) targetBound cap
+  refine ⟨scalar,positive,?_⟩
+  intro J slowPrice slowOne targetFee nn
+  obtain ⟨unit,all⟩ := stages J slowPrice slowOne targetFee nn
+  refine ⟨unit,?_⟩
+  intro site v i k original stress F₀ e₀ σ₀ N₀ y P x hx stamp kernel frames angularScale menu nominal
+    upper W subset bslow fit price angle _ _ _ _ _ angularBody A family pol data Z inside target low high
+  let slots:=menu.slots anchors hx stamp kernel frames
+  let layout:anchors.Layout:=⟨i,menu.active⟩
+  obtain ⟨forcing,strict,reserve⟩ := all layout k (Fin P.count) slots angle angularBody site v
+    i original stress A family pol bslow fit (P.templateRaw slots) (W.regular.mono subset)
+    (fun z hz=>W.cost z (subset hz)) (fun j _ hj z hz=>price.2 j hj z hz)
+    (fun z hz=>W.margin z (subset hz)) (fun z _=>data.coordinate z) data.enumeration data.label
+    data.column data.read data.mask data.guard Z inside target low high
+  refine ⟨forcing,?_,reserve⟩
+  intro z hz j plateau
+  have p := strict z hz (slots.symm j)
+  simpa only [Equiv.apply_symm_apply] using p (by simpa only [Equiv.apply_symm_apply] using plateau)
+
 include hh rawSmooth in
 /-- Every selected label can be tested against one reached nominal pair.
 The stress witnessing membership may depend on the label. -/
