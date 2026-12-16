@@ -77,16 +77,20 @@ theorem occupied_price_add (region : Fin cnt → Set M) (price : Fin cnt → ℝ
 #print axioms occupied_price_add
 
 
-theorem assemble_normal_plans (P : Fin cnt → NormalPlan S site T J v d)
+/-- Retain the fitted germ on the actual fields chosen by the room
+construction. The strain equation alone does not identify this germ. -/
+theorem assemble_normal_plans_at_source (P : Fin cnt → NormalPlan S site T J v d)
     (rooms : ℕ) (K fee : ℝ) (nn : 0 ≤ K)
     (cap : ∀ i, (normalMeanChartPrice site J:ℝ)*(P i).price ≤ K)
     (overlap : ∀ x : M, (Finset.univ.filter fun i => x ∈ (P i).region).card ≤ rooms)
     (reserve : (rooms:ℝ)*K ≤ fee*site.δ^(-1:ℝ)) :
     ∃ W : Fin cnt → QuarticMeanField n M, (∀ i, RoomRead (P i) (W i)) ∧
+      (∀ i, ∀ z ∈ (P i).fitted.domain,
+        (W i).field ∘ ((site.chart (P i).owner).symm : X → M) =ᶠ[𝓝 z] (P i).fitted.position) ∧
       ∀ A : PhysicalBand n M, Nonempty (LocalNormals S site (A.withNormals W) J v fee) := by
   choose source cost rest using fun i => (P i).place.2
   choose W support germ read using rest
-  refine ⟨W,fun i => ⟨support i,read i⟩,?_⟩
+  refine ⟨W,fun i => ⟨support i,read i⟩,germ,?_⟩
   intro A
   refine ⟨{
     owner := fun i => (P i).owner
@@ -107,7 +111,54 @@ theorem assemble_normal_plans (P : Fin cnt → NormalPlan S site T J v d)
     (fun i => (normalMeanChartPrice site J:ℝ)*(source i).positionPrice (P i).fitted)
     nn each rooms ((site.chart b).symm z) (overlap _)).trans reserve
 
+#print axioms assemble_normal_plans_at_source
+
+theorem assemble_normal_plans (P : Fin cnt → NormalPlan S site T J v d)
+    (rooms : ℕ) (K fee : ℝ) (nn : 0 ≤ K)
+    (cap : ∀ i, (normalMeanChartPrice site J:ℝ)*(P i).price ≤ K)
+    (overlap : ∀ x : M, (Finset.univ.filter fun i => x ∈ (P i).region).card ≤ rooms)
+    (reserve : (rooms:ℝ)*K ≤ fee*site.δ^(-1:ℝ)) :
+    ∃ W : Fin cnt → QuarticMeanField n M, (∀ i, RoomRead (P i) (W i)) ∧
+      ∀ A : PhysicalBand n M, Nonempty (LocalNormals S site (A.withNormals W) J v fee) := by
+  obtain ⟨W,read,_,paid⟩ := assemble_normal_plans_at_source P rooms K fee nn cap overlap reserve
+  exact ⟨W,read,paid⟩
+
 #print axioms assemble_normal_plans
+
+/-- The second receipts come from the same fitted charts, with a
+separate up-front reserve. They are used on the fields already chosen
+by the low assembly, before any primary weight is supplied. -/
+theorem assemble_normal_plans_paired (P : Fin cnt → NormalPlan S site T J v d)
+    (rooms : ℕ) (K fee : ℝ) (nn : 0 ≤ K)
+    (cap : ∀ i, (normalMeanChartPrice site J:ℝ)*(P i).price ≤ K)
+    (overlap : ∀ x : M, (Finset.univ.filter fun i => x ∈ (P i).region).card ≤ rooms)
+    (reserve : (rooms:ℝ)*K ≤ fee*site.δ^(-1:ℝ))
+    (H : ℕ) (fine : Pos) (bill fineFee : ℝ)
+    (high : ∀ i, ∃ src : SourcePrices (P i).fitted (H+2) fine,
+      (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice (P i).fitted ≤ |bill|)
+    (fineReserve : (rooms:ℝ)*|bill| ≤ fineFee*site.δ^(-1:ℝ)) :
+    ∃ W : Fin cnt → QuarticMeanField n M, (∀ i, RoomRead (P i) (W i)) ∧
+      ∀ A : PhysicalBand n M,
+        Nonempty (LocalNormals S site (A.withNormals W) J v fee) ∧
+        Nonempty (LocalNormals S site (A.withNormals W) (H+2) fine fineFee) := by
+  obtain ⟨W,read,germ,low⟩ := assemble_normal_plans_at_source P rooms K fee nn cap overlap reserve
+  choose src cost using high
+  refine ⟨W,read,fun A => ⟨low A,⟨{
+    owner := fun i => (P i).owner
+    rank := fun i => (P i).rank
+    chart := fun i => (P i).fitted
+    body := fun i => (P i).body
+    support := fun i => (read i).1
+    kernel := fun i => (P i).place.1
+    germ := germ
+    source := src
+    price := ?_ }⟩⟩⟩
+  intro b z _
+  exact (occupied_price_add (fun i => (P i).region)
+    (fun i => (normalMeanChartPrice site (H+2):ℝ)*(src i).positionPrice (P i).fitted)
+    (abs_nonneg bill) cost rooms ((site.chart b).symm z) (overlap _)).trans fineReserve
+
+#print axioms assemble_normal_plans_paired
 
 end PhysicalBand
 end CriticalEmbedding.Feedback
