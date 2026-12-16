@@ -36698,6 +36698,65 @@ theorem MaterialHaarRoom.ordinary_double_kernel_start
 
 #print axioms MaterialHaarRoom.ordinary_double_kernel_start
 
+/-- The prescribed zeroth profile has an early uniform price at every
+Schwartz index. The physical scale is retained as a separate factor;
+for the registered primary it is -I d₀³/4. There is no incoming
+spectral solve at zero, and this does not set its complementary
+profiles equal to zero. -/
+theorem exists_material_ordinary_vacuum_seminorm_price (floor cap : ℝ)
+    (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+    ∀ (H : Matrix (Fin n) (Fin n) ℂ), H.transpose=H → (phaseImaginaryWeight H).PosDef →
+      let coords := EuclideanSpace.equiv (Fin n) ℝ
+      let Q := markHessianForm H coords Complex.imCLM
+      let chirp := markHessianForm H coords Complex.reCLM
+      (∀ y : Model, floor*‖y‖^2 ≤ Q y y) → ‖Q‖ ≤ cap → ‖chirp‖ ≤ cap →
+      ∀ (scale : ℂ) (A : SchwartzMap Model ℂ),
+        (∀ y, A y=scale*(physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))) →
+        ∀ k l, SchwartzMap.seminorm ℂ k l A ≤ ‖scale‖*C k l := by
+  let R : ℝ := max 2 (max cap (max (Real.sqrt (4*cap)) (Real.sqrt (4*floor))⁻¹))
+  have one : 1 ≤ R := (by norm_num : (1:ℝ)≤2).trans (le_max_left _ _)
+  let vac : SchwartzMap Model ℂ := primaryNativeVacuum (n:=n)
+  choose request cost nonnegative uniform using fun k l =>
+    physicalSchwartzTransport_uniform_prices (X:=Model) R one k l
+  let cash := fun k l => cost k l *
+    ((Finset.Iic (request k l+k,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) vac
+  refine ⟨cash,fun k l => mul_nonneg (nonnegative k l) (apply_nonneg _ _),?_⟩
+  intro H symmetric definite coords Q chirp lowerQ capQ capChirp scale A values k l
+  obtain ⟨e,_,heNorm,_,heExp⟩ := physical_packet_whitening H symmetric definite 2 (by norm_num)
+  have eUnits := physical_whitening_norms Q e 2 floor cap
+    (by norm_num) lower upper heNorm lowerQ capQ
+  have mul₁ : (2:ℝ)*2*cap = 4*cap := by ring
+  have mul₂ : (2:ℝ)*2*floor = 4*floor := by ring
+  rw [mul₁,mul₂] at eUnits
+  have scaleE : ‖e.toContinuousLinearMap‖ ≤ R :=
+    eUnits.1.trans ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+  have scaleInv : ‖e.symm.toContinuousLinearMap‖ ≤ R :=
+    eUnits.2.trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+  have chirpR : ‖chirp‖ ≤ R := capChirp.trans ((le_max_left _ _).trans (le_max_right _ _))
+  have tuple : ‖((2:ℝ),(0:StrongDual ℝ Model),chirp,(0:Model))‖ ≤ R := by
+    simp only [Prod.norm_def,Real.norm_eq_abs,norm_zero,max_le_iff]
+    exact ⟨by rw [abs_of_nonneg (by norm_num : (0:ℝ)≤2)]; exact le_max_left _ _,
+      zero_le_one.trans one,chirpR,zero_le_one.trans one⟩
+  let seed := physicalSchwartzTransport 2 0 chirp e (0:Model) vac
+  have pay : SchwartzMap.seminorm ℂ k l seed ≤ cash k l := by
+    apply SchwartzMap.seminorm_le_bound ℂ k l _ (mul_nonneg (nonnegative k l) (apply_nonneg _ _))
+    intro y
+    exact (SchwartzMap.le_seminorm ℝ k l seed y).trans
+      (uniform k l 2 0 chirp e 0 tuple scaleE scaleInv vac)
+  have same : A = scale • seed := by
+    ext y
+    have weights : Real.exp (-‖e y‖^2/4)=Real.exp (-Q y y) := by
+      rw [heExp]
+      norm_num [Q]
+    rw [values]
+    simp only [seed,SchwartzMap.smul_apply,smul_eq_mul,physicalSchwartzTransport_apply,sub_zero,
+      vac,primaryNativeVacuum_apply,weights]
+  rw [same,map_smul_eq_mul]
+  exact mul_le_mul_of_nonneg_left pay (norm_nonneg scale)
+
+#print axioms exists_material_ordinary_vacuum_seminorm_price
+
 /-- Exact error in the two first-order columns and the complementary
 displacement, after pulling out the selected Fourier character. -/
 def MaterialHaarRoom.ordinaryDoubleKernelRemainder
