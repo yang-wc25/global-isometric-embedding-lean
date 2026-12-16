@@ -3962,6 +3962,52 @@ theorem ReachedGaussianPartition.amplitude_data :
     · rw [E₀.squares]
       exact square
 
+/-- On the owner chart, the pre-paid physical amplitude has its
+global jet in the same wide scale. Outside its actual closed support
+the original chart extension is locally zero. -/
+theorem ReachedGaussianPartition.owner_amplitude_forcing_jet
+    (w:ℝ) (bumps:E₀.PhysicalBumps R w) (scaleSmall:(site.scale:ℝ)≤1)
+    (J:ℕ) (i:↥E₀.labels) :
+    ∃ hw:0<w,
+      let α := materialChartPart (chartOf i.val) (E₀.amplitude R i)
+      let fee := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ J
+      tsupport α ⊆ Metric.closedBall (coreOf i.val) (4*w) ∧
+      ForcingJet J (⟨w,hw⟩:{u:ℝ//0<u}) univ univ α fee := by
+  let e := chartOf i.val
+  let α := materialChartPart e (E₀.amplitude R i)
+  let Z := CenteredGaussianMenu.sourceInterior site (owner i.val)
+  have regular : ContDiff ℝ ∞ α := ((E₀.amplitude_data R).2.2.1 i).1
+  have source : tsupport (E₀.amplitude R i)⊆e.source := by
+    rw [((E₀.amplitude_data R).1 i).2.2.1]
+    exact (E₀.subordinate i).trans inter_subset_left
+  obtain ⟨hw,paid⟩ := E₀.physical_amplitude_observer R w bumps scaleSmall J
+    (owner i.val) Z (Subset.refl _)
+  obtain ⟨bpos,_,inner,_,_,same,_⟩ := bumps
+  let scale : {u:ℝ//0<u} := ⟨w,bpos⟩
+  have support : tsupport α ⊆ Metric.closedBall (coreOf i.val) (4*w) := by
+    change tsupport (materialChartPart e (E₀.amplitude R i)) ⊆ _
+    rw [materialChartPart_tsupport e _ source]
+    change e '' tsupport (materialSquareAmplitude E₀.amplitudeBase i) ⊆ _
+    rw [materialSquareAmplitude_tsupport E₀.amplitudeBase i,same i]
+    rintro _ ⟨x,hx,rfl⟩
+    exact Metric.mem_closedBall.mpr
+      (materialPhysicalBump_support_read e (coreOf i.val) scale ((inner i).trans inter_subset_right) hx).2
+  refine ⟨hw,support,regular.contDiffOn,regular.contDiffOn.of_le (by simp),(paid i).1,?_⟩
+  intro k hk z _
+  by_cases live : z∈tsupport α
+  · have active : z∈activeOf i.val := ((E₀.amplitude_data R).2.2.1 i).2.2.1 live
+    have visible : z∈Z := (R i.val).source (subset_closure active)
+    have inTarget : z∈e.target := (interior_subset visible).1
+    have eq := (materialChartPart_on_target e (E₀.amplitude R i)).eventuallyEq_of_mem
+      (e.open_target.mem_nhds inTarget)
+    rw [(eq.iteratedFDeriv ℝ k).eq_of_nhds]
+    exact (paid i).2 k hk z visible
+  · have dead := notMem_tsupport_iff_eventuallyEq.mp live
+    rw [(dead.iteratedFDeriv ℝ k).eq_of_nhds]
+    simpa using (paid i).1
+
+#print axioms ReachedGaussianPartition.owner_amplitude_forcing_jet
+
 abbrev ReachedGaussianPartition.equation (i : ↥E₀.labels) :=
   (R i.val).allocatedNormal (materialChartPart (chartOf i.val) (E₀.part i))
     (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1
