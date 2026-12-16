@@ -1423,7 +1423,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
     (positive:∀ u:VG,u≠0→0<met u u)
     (J:ℕ) (cG G₀ R₀ R_B V ν Fχ:ℝ)
     (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fχ) :
-    ∃ K H:ℝ,0≤K ∧ 0≤H ∧
+    ∃ K H D:ℝ,0≤K ∧ 0≤H ∧ 0≤D ∧
     ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
       {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
       {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
@@ -1443,8 +1443,9 @@ theorem exists_ordinary_offset_wide_room_of_geometry
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M))
         N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
         O (closedBall c (b:ℝ)) b b (J+2) cG G₀ R₀ R_B F₀ E₀),
-    ForcingJet J b O (closedBall c (b:ℝ))
-      (fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)) H ∧
+    let Π := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
+    ForcingJet J b O (closedBall c (b:ℝ)) Π H ∧
+    ForcingJet (J+1) b O (closedBall c (b:ℝ)) (fderiv ℝ Π) D ∧
     ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
       let pos := P.ordinaryOffsetSymbols slot c t q 1
       let neg := P.ordinaryOffsetSymbols slot c t q (-1)
@@ -1461,7 +1462,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
   let K := (2:ℝ)^(J+2)*Fχ*ordinaryWideRoomJetPrice tensor J H D (C*V) V ν
   have kn : 0≤K := mul_nonneg (mul_nonneg (by positivity) cutNN)
     (ordinaryWideRoomJetPrice_nonneg tensor J hH hD (mul_nonneg hC v0) v0 ν0)
-  refine ⟨K,H,kn,hH,?_⟩
+  refine ⟨K,H,D,kn,hH,hD,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress slot c t q fixed σpos σunit b F₀ E₀ O I
     op hi hc inside domain κ support flat cut d hd fit small right frequency geo
   let G := F₁ ∘ (chart.symm:X→M)
@@ -1495,7 +1496,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
     exact (norm_le_pi_norm β i).trans right
   have bought := P.ordinary_offset_wide_room_rectangles slot c t q b J H D (C*V) V ν
     op hi hc inside κ Fχ support flat cut d hd fit small projJ projD paid right frequency
-  exact ⟨projJ,by simpa only [K,stress] using bought⟩
+  exact ⟨projJ,projD,by simpa only [K,stress] using bought⟩
 
 #print axioms exists_ordinary_offset_wide_room_of_geometry
 
@@ -2054,7 +2055,7 @@ theorem exists_ordinary_double_tape_room_receipts
             (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ cc i v*coord i v) y‖≤
               (2:ℝ)^l*((2:ℝ)^(2*J)*Cχ*Fκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖*
                 ‖InnerProductSpace.toDual ℝ X (axis i)‖*‖q.val‖*(d/(bχ:ℝ)))*T*(‖axis i‖*price pTail) := by
-  obtain ⟨K,H,kn,hn,taylor⟩ := exists_ordinary_offset_wide_room_of_geometry
+  obtain ⟨K,H,D,kn,hn,dn,taylor⟩ := exists_ordinary_offset_wide_room_of_geometry
     (M:=M) (dim₀:=dim₀) tensor met positive J cG G₀ R₀ R_B V ν Fκ imm g0 r0 v0 ν0 cutNN
   obtain ⟨MP,mn,complement⟩ := exists_material_ordinary_complement_rectangle
     (M:=M) (qFrame:=dim₀) tensor met positive R₀ R_B r0 J first
@@ -2075,7 +2076,7 @@ theorem exists_ordinary_double_tape_room_receipts
     ⟨cut.smooth,cut.smooth.of_le (by simp),cut.budget.2.1,
       fun k hk v hv ↦ cut.budget.2.2 k (by omega) v hv⟩
   refine ⟨value,?_,?_,?_,?_⟩
-  · have buy := buy₀.2
+  · have buy := buy₀.2.2
     let D := (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)
     have dNN : 0≤D := by dsimp only [D]; positivity
     have rectNN : 0≤rect := by
@@ -2715,74 +2716,6 @@ theorem exists_ordinary_double_tape_one_step
     _ = _ := by change _ = C*((d/b)*(wideAB+wideC+driftC)+T*(tailAB+tailC))*qn; ring
 
 #print axioms exists_ordinary_double_tape_one_step
-
-/-- The canonical section estimates both complementary envelopes from the
-literal same-source residual. The real/imaginary split spends no extra
-moment, derivative, or copy of the section fee. -/
-theorem MaterialHaarRoom.ordinary_return_complement_residual_price
-    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
-    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
-    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
-    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
-    (t:body (P.sheet j) (P.arity j))
-    (T:StrongDual ℝ (N₁.row c).ker→L[ℝ] StrongDual ℝ X) (fee:ℝ) (bound:‖T‖≤fee)
-    (src:SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ))
-    (A B:SchwartzMap X ℂ) (a b:SchwartzMap X (StrongDual ℝ X)) :
-    let K := (N₁.row c).ker
-    let action := P.ordinaryKernelAction j c t 2 A B
-    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
-    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
-    let er := SchwartzMap.postcompCLM re src-SchwartzMap.postcompCLM re action
-    let ei := SchwartzMap.postcompCLM im src-SchwartzMap.postcompCLM im action
-    (a=(2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
-      b=(-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er) →
-    ∀ k l,SchwartzMap.seminorm ℝ k l a+SchwartzMap.seminorm ℝ k l b≤
-      fee*(SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action) := by
-  intro K action re im er ei recipe k l
-  let rP : Seminorm ℝ (SchwartzMap X (StrongDual ℝ K)) := SchwartzMap.seminorm ℝ k l
-  have fn : 0≤fee := (norm_nonneg T).trans bound
-  have re₁ : ‖Complex.reCLM‖≤1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro v
-    change |v.re|≤1*‖v‖
-    simpa only [one_mul] using Complex.abs_re_le_norm v
-  have im₁ : ‖Complex.imCLM‖≤1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro v
-    change |v.im|≤1*‖v‖
-    simpa only [one_mul] using Complex.abs_im_le_norm v
-  have comp₁ (L:ℂ→L[ℝ] ℝ) (ln:‖L‖≤1) :
-      ‖ContinuousLinearMap.compL ℝ K ℂ ℝ L‖≤1 :=
-    ((ContinuousLinearMap.compL ℝ K ℂ ℝ).le_opNorm L).trans
-      ((mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_compL_le _ _ _ _)).trans ln)
-  have residual (L:(K→L[ℝ] ℂ)→L[ℝ] StrongDual ℝ K) (ln:‖L‖≤1) :
-      rP (SchwartzMap.postcompCLM L src-SchwartzMap.postcompCLM L action) ≤
-        SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action := by
-    apply (map_sub_le_add _ _ _).trans
-    exact add_le_add
-      ((schwartz_seminorm_postcompCLM_le L src k l).trans (mul_le_of_le_one_left (apply_nonneg _ _) ln))
-      ((schwartz_seminorm_postcompCLM_le L action k l).trans (mul_le_of_le_one_left (apply_nonneg _ _) ln))
-  have column (s:ℝ) (hs:‖s‖=1/2) (u:SchwartzMap X (StrongDual ℝ K)) :
-      SchwartzMap.seminorm ℝ k l (s • SchwartzMap.postcompCLM T u)≤(fee/2)*rP u := by
-    rw [map_smul_eq_mul,hs,show fee/2=1/2*fee by ring,mul_assoc]
-    apply mul_le_mul_of_nonneg_left _ (by norm_num)
-    exact (schwartz_seminorm_postcompCLM_le T u k l).trans
-      (mul_le_mul_of_nonneg_right bound (apply_nonneg _ _))
-  have ca : SchwartzMap.seminorm ℝ k l a≤(fee/2)*rP ei := by
-    rw [recipe.1]
-    exact column _ (by norm_num [Real.norm_eq_abs]) ei
-  have cb : SchwartzMap.seminorm ℝ k l b≤(fee/2)*rP er := by
-    rw [recipe.2]
-    exact column _ (by norm_num [Real.norm_eq_abs]) er
-  calc
-    _ ≤ (fee/2)*rP ei+(fee/2)*rP er := add_le_add ca cb
-    _ ≤ (fee/2)*(SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action)+
-        (fee/2)*(SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action) :=
-      add_le_add (mul_le_mul_of_nonneg_left (residual im (comp₁ _ im₁)) (by positivity))
-        (mul_le_mul_of_nonneg_left (residual re (comp₁ _ re₁)) (by positivity))
-    _ = _ := by ring
-
-#print axioms MaterialHaarRoom.ordinary_return_complement_residual_price
 
 /-- Low-order visits contract in the wide room, while a separate high
 rectangle pays the collar. The high rectangle never spends the extra

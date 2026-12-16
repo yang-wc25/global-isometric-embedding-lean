@@ -34389,6 +34389,148 @@ private theorem ordinaryColumnsOnKernel_read
     Fintype.linearCombination_apply_single,one_smul,columnsOfRealImag,fullShapeJetTable,fullShapeJetTableFor]
   constructor <;> apply Complex.ext <;> simp
 
+/-- Price of the two original conjugate kernel column tables on the
+whole kernel, not just on the two left tests. -/
+def MaterialHaarRoom.ordinary_action_column_cost
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Target}
+    {chart:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc:Model} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:Model)
+    (t:body (P.sheet j) (P.arity j)) : ℝ :=
+  let field := P.original j
+  let pt := (c,field.offset c+P.samplingRadius • t.val)
+  let columns := ordinaryColumnsOnKernel N₁.stress (N₁.metric c) P.basis (N₁.row c)
+    (fderiv ℝ N₁.row c) (field.frequency pt) (field.angular.right pt)
+  let negative := fun L : (N₁.row c).ker →L[ℝ] ℂ => Complex.conjCLE.toContinuousLinearMap.comp L
+  max ((∑ i,‖columns.1 i‖)+2*(∑ i,‖columns.2 i‖))
+    ((∑ i,‖negative (columns.1 i)‖)+2*(∑ i,‖negative (columns.2 i)‖))
+
+/-- The actual whole-kernel frozen action is paid by the same center
+projection derivative that pays the wide remainder. Both signs use the
+same tensor, measured right covectors and standard axes. -/
+theorem MaterialHaarRoom.ordinary_action_columns_from_projection
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Target}
+    {chart:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc:Model} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:Model) (hc:c∈P.window)
+    (t:body (P.sheet j) (P.arity j))
+    (std:P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (V ν D:ℝ) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let Π := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
+    ‖β‖≤V → ‖ξ‖≤ν → ‖fderiv ℝ Π c‖≤D →
+    let axes := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let M₀ := 2*‖Complex.ofRealCLM‖*‖contractionKernelCovectorOperator N₁.stress.toLinearMap‖*V
+    P.ordinary_action_column_cost j c t ≤ M₀*((∑ i,‖(axes.coord i).toContinuousLinearMap‖)+2*ν*D*(∑ i,‖axes i‖)) := by
+  classical
+  intro field pt ξ β Π right frequency derivative axes M₀
+  let columns := ordinaryColumnsOnKernel N₁.stress (N₁.metric c) P.basis (N₁.row c)
+    (fderiv ℝ N₁.row c) ξ β
+  let negative := fun L : (N₁.row c).ker →L[ℝ] ℂ => Complex.conjCLE.toContinuousLinearMap.comp L
+  let tensor := N₁.stress
+  let C := N₁.row c
+  let T := contractionKernelCovectorOperator tensor.toLinearMap
+  let X₀ := fun (u:Fin 2) (i:Fin n) ↦
+    ((P.basis.coord i).toContinuousLinearMap.comp (T (β u))).comp C.ker.subtypeL
+  let F₀ := fun (u:Fin 2) (i:Fin n) ↦
+    ((metricRowCoefficient (N₁.metric c) C (mixedStressCovector tensor ξ (β u))).comp
+      (fderiv ℝ N₁.row c (P.basis i))).comp C.ker.subtypeL
+  let combine := fun (a b:StrongDual ℝ C.ker) ↦
+    Complex.ofRealCLM.comp a+Complex.I • Complex.ofRealCLM.comp b
+  have vNN := (norm_nonneg β).trans right
+  have ξNN := (norm_nonneg ξ).trans frequency
+  have dNN := (norm_nonneg (fderiv ℝ Π c)).trans derivative
+  have rc (u:Fin 2) : ‖β u‖≤V := (norm_le_pi_norm β u).trans right
+  have symNN : 0≤‖T‖*V := mul_nonneg (norm_nonneg _) vNN
+  have read (u:Fin 2) : ‖mixedStressCovector tensor ξ (β u)‖≤ν*(‖T‖*V) := by
+    change ‖ξ.comp (T (β u))‖≤ν*(‖T‖*V)
+    apply (ξ.opNorm_comp_le _).trans
+    exact mul_le_mul frequency ((T.le_opNorm (β u)).trans
+      (mul_le_mul_of_nonneg_left (rc u) (norm_nonneg _))) (norm_nonneg _) ξNN
+  have xBound (u:Fin 2) (i:Fin n) : ‖X₀ u i‖≤‖(P.basis.coord i).toContinuousLinearMap‖*(‖T‖*V) := by
+    have B := (P.basis.coord i).toContinuousLinearMap
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro q
+    change ‖B (T (β u) q.val)‖≤‖B‖*(‖T‖*V)*‖q.val‖
+    calc
+      _ ≤ ‖B‖*(‖T (β u)‖*‖q.val‖) :=
+        (B.le_opNorm _).trans (mul_le_mul_of_nonneg_left ((T (β u)).le_opNorm _) (norm_nonneg _))
+      _ ≤ ‖B‖*((‖T‖*V)*‖q.val‖) := by
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right ((T.le_opNorm _).trans
+            (mul_le_mul_of_nonneg_left (rc u) (norm_nonneg _))) (norm_nonneg _)) (norm_nonneg _)
+      _ = _ := by ring
+  have smoothΠ : ContDiffAt ℝ ∞ Π c := (contDiffOn_metricKernelProjection N₁.metric N₁.row
+    N₁.metricSmooth N₁.rowSmooth N₁.positive N₁.onto).contDiffAt
+      (N₁.openDomain.mem_nhds (P.inDomain hc))
+  have fBound (u:Fin 2) (i:Fin n) : ‖F₀ u i‖≤(ν*(‖T‖*V))*D*‖P.basis i‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro q
+    let cov := mixedStressCovector tensor ξ (β u)
+    let ev := cov.comp (ContinuousLinearMap.apply ℝ Vg q.val)
+    have grad := (ev.hasFDerivAt.comp c (smoothΠ.differentiableAt (by simp)).hasFDerivAt).fderiv
+    have same (v:Model) : fderiv ℝ (P.projectedOrdinarySymbol c ξ (β u) q) c v =
+        cov (fderiv ℝ Π c v q.val) := by
+      exact congrArg (fun L : Model →L[ℝ] ℝ ↦ L v) grad
+    have born := (P.projectedOrdinarySymbol_jet c hc ξ (β u) q (P.basis i)).2
+    have identity : F₀ u i q = -cov (fderiv ℝ Π c (P.basis i) q.val) := by
+      rw [same (P.basis i)] at born
+      change cov (fderiv ℝ Π c (P.basis i) q.val) = -F₀ u i q at born
+      linarith only [born]
+    rw [identity,norm_neg]
+    have hz : ‖fderiv ℝ Π c (P.basis i) q.val‖≤(D*‖P.basis i‖)*‖q.val‖ :=
+      ((fderiv ℝ Π c (P.basis i)).le_opNorm q.val).trans
+        (mul_le_mul_of_nonneg_right
+          (((fderiv ℝ Π c).le_opNorm (P.basis i)).trans
+            (mul_le_mul_of_nonneg_right derivative (norm_nonneg _))) (norm_nonneg _))
+    calc
+      _ ≤ ‖cov‖*‖fderiv ℝ Π c (P.basis i) q.val‖ := cov.le_opNorm _
+      _ ≤ (ν*(‖T‖*V))*((D*‖P.basis i‖)*‖q.val‖) :=
+        mul_le_mul (read u) hz (norm_nonneg _) (mul_nonneg ξNN symNN)
+      _ = _ := by change _ = _ * ‖q.val‖; ring
+  have combo {a b : StrongDual ℝ C.ker} {r:ℝ} (a0:‖a‖≤r) (b0:‖b‖≤r) :
+      ‖combine a b‖≤2*‖Complex.ofRealCLM‖*r := by
+    apply (norm_add_le _ _).trans
+    rw [norm_smul,Complex.norm_I,one_mul]
+    have h := add_le_add
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_left a0 (norm_nonneg _)))
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_left b0 (norm_nonneg _)))
+    exact h.trans_eq (by ring)
+  have colsX (i:Fin n) : ‖columns.1 i‖≤M₀*‖(axes.coord i).toContinuousLinearMap‖ := by
+    change ‖combine (X₀ 0 i) (X₀ 1 i)‖≤_
+    apply (combo (xBound 0 i) (xBound 1 i)).trans_eq
+    dsimp only [M₀,T,tensor]
+    rw [show axes=P.basis from std.symm]
+    ring
+  have colsF (i:Fin n) : ‖columns.2 i‖≤M₀*ν*D*‖axes i‖ := by
+    change ‖combine (F₀ 0 i) (F₀ 1 i)‖≤_
+    apply (combo (fBound 0 i) (fBound 1 i)).trans_eq
+    dsimp only [M₀,T,tensor]
+    rw [show axes=P.basis from std.symm]
+    ring
+  have conj₁ : ‖Complex.conjCLE.toContinuousLinearMap‖≤1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro z
+    simpa only [one_mul] using le_of_eq (Complex.norm_conj z)
+  have neg (L : C.ker→L[ℝ] ℂ) : ‖negative L‖≤‖L‖ :=
+    (Complex.conjCLE.toContinuousLinearMap.opNorm_comp_le L).trans
+      (mul_le_of_le_one_left (norm_nonneg _) conj₁)
+  let limit := (∑ i,‖columns.1 i‖)+2*(∑ i,‖columns.2 i‖)
+  have reduce : P.ordinary_action_column_cost j c t≤limit := max_le le_rfl
+    (add_le_add (Finset.sum_le_sum fun i _ ↦ neg (columns.1 i))
+      (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ neg (columns.2 i)) (by norm_num)))
+  apply reduce.trans
+  calc
+    _ ≤ (∑ i, M₀*‖(axes.coord i).toContinuousLinearMap‖)+2*(∑ i,M₀*ν*D*‖axes i‖) :=
+      add_le_add (Finset.sum_le_sum fun i _ ↦ colsX i)
+        (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ colsF i) (by norm_num))
+    _ = _ := by rw [←Finset.mul_sum,←Finset.mul_sum]; ring
+
+#print axioms MaterialHaarRoom.ordinary_action_columns_from_projection
+
 /-- First-order image of the two solved kernel columns, evaluated on the
 entire fixed kernel. -/
 def MaterialHaarRoom.ordinaryKernelAction
