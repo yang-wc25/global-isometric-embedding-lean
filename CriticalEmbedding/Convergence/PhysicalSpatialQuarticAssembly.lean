@@ -4862,6 +4862,22 @@ set_option synthInstance.maxHeartbeats 180000
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 
+/-- These are the normalized coefficients used to fund the observed
+blocks, not the raw fees of the four constructions. The raw fees are
+spent in their corresponding entry bounds before the state is selected. -/
+def registeredNativeComponentSlots : Fin 4 → ℝ≥0 :=
+  Fin.cases 1 (fun _ ↦ 5)
+
+theorem registeredNativeComponentSlots_sum : (∑ i:Fin 4,registeredNativeComponentSlots i)=16 := by
+  norm_num [Fin.sum_univ_succ,registeredNativeComponentSlots]
+
+def registeredNativeBlockComparison (stage:ℕ) : ℝ≥0 :=
+  quarticBlockComparisonPrice (Checks.outputGrade (blockExponent (stage+1)))
+    registeredNativeComponentSlots registeredNativeComponentSlots
+
+def registeredNativeBlockVelocity (_stage:ℕ) : ℝ≥0 :=
+  quarticBlockVelocityPrice registeredNativeComponentSlots
+
 /-- Charge the first three actual outputs at the sampling width. The
 fourth solve is only asked for at the exit width of the same state. -/
 theorem physicalPacket_of_split_exit
@@ -4899,6 +4915,54 @@ theorem physicalPacket_of_split_exit
   · exact third.solve
 
 #print axioms physicalPacket_of_split_exit
+
+/-- Consume the original observed-block budget at the two executed widths.
+The root's primary price is its actual same-clock quadrature receipt.
+The cubic tariff need not be the quadratic tariff, and the fourth price
+is required only at the shorter exit width, not at the sampling width. -/
+theorem physicalPacket_of_paid_native_split_exit
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → E n)
+    (s : {t : ℝ // 0 < t}) (hs : (s:ℝ) ≤ 1) (g : Reference.Draft.Metric n M)
+    (Fstar : M → E (criticalDim n))
+    (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r)
+    (p : PhysicalIterationState (n:=n) (M:=M))
+    (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (raw₂ raw₃ : Fin 3 → MixedInverseRates) (cost₂ cost₃ : NativeGridSeedCosts)
+    {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃]
+    (observed : QuarticBlockPrices B registeredNativeBlockComparison registeredNativeBlockVelocity) :
+    let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+    let m := (B.block (r+1)).grade
+    let installed := site.withMaterialPhases phase wave
+    let w := p.amplitude^(blockExponent r + 2*(blockExponent r/8192))
+    ∀ (U : MixedPhysicalWeight κ n M)
+      (primary : QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt site.amplitude)
+        site.σ site.amplitude site.δ 1 1 {U.weight})
+      (second : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₂ cost₂ U U U 0 C₂)
+      (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₃ cost₃ U second.output U 1 C₃)
+      (last : QuarticWeight n M),
+      QuarticComponentSolve installed.chart installed.obs 3
+        (mixedLowerForcing installed.demand U.weight second.output.weight third.output.weight 2)
+        installed.reference m (Real.sqrt installed.amplitude) installed.σ installed.amplitude w 5 5 {last} →
+      PhysicalQuarticPacketSolve A c s hs B.block g Fstar ((s:ℝ)*μ) r (blockExponent r/8192) p := by
+  intro site m installed w U primary second third last fourth
+  have budget : 4*(16:ℝ) ≤ (B.block r).velocityPrice ∧
+      4*16+(2:ℝ)^(B.block (r+1)).grade*(10*16^2) ≤ (B.block r).comparisonPrice := by
+    constructor
+    · rw [(observed r).2.2.2]
+      norm_num [registeredNativeBlockVelocity,quarticBlockVelocityPrice,registeredNativeComponentSlots_sum]
+    · rw [(observed r).2.2.1,(observed (r+1)).1]
+      norm_num [registeredNativeBlockComparison,quarticBlockComparisonPrice,registeredNativeComponentSlots_sum]
+  refine physicalQuarticPacketSolve_of_two_widths A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p
+    windows U.weight second.output.weight third.output.weight last budget ?_ ?_ ?_ fourth
+  · exact primary
+  · exact second.solve
+  · exact third.solve
+
+#print axioms physicalPacket_of_paid_native_split_exit
+
 end CriticalEmbedding.Convergence
 end
 
@@ -5490,12 +5554,6 @@ theorem feedbackComponents_of_terminal_solve
   · exact fourth
 
 #print axioms feedbackComponents_of_terminal_solve
-
-/-- These are the normalized coefficients used to fund the observed
-blocks, not the raw fees of the four constructions. The raw fees are
-spent in their corresponding entry bounds before the state is selected. -/
-def registeredNativeComponentSlots : Fin 4 → ℝ≥0 :=
-  Fin.cases 1 (fun _ ↦ 5)
 
 /-- Consume the exact witnessed primary, quadratic, cubic and terminal
 fields at the predeclared normalized rates. Different already-paid
