@@ -525,10 +525,10 @@ theorem broad_signed_cutoff_product (par : PhysicalFeedbackParameters n stage)
         (|(d₀:ℝ)|*((2:ℝ)^J*K*L)) :=
     ForcingJet.scale isOpen_univ (subset_univ _) (d₀:ℝ)
       (ForcingJet.product isOpen_univ (subset_univ _) hf hg)
-  by_cases near : ‖y‖ < R
+  by_cases hnear : ‖y‖ < R
   · have flat : χ =ᶠ[𝓝 x] fun _ => (1:ℝ) := by
       rw [←back]
-      exact masks.2.2.2.2.2.2.2.1 p y near
+      exact masks.2.2.2.2.2.2.2.1 p y hnear
     have gradient : ForcingJet J d₀ univ {x} (fderiv ℝ χ) 0 := by
       apply ForcingJet.derivative isOpen_univ base.smooth le_rfl
       intro k hk v hv
@@ -550,7 +550,7 @@ theorem broad_signed_cutoff_product (par : PhysicalFeedbackParameters n stage)
     have outside (v : X₀) (hv : v ∈ ({x}:Set X₀)) :
         R ≤ ‖(d₀:ℝ)⁻¹ • (v-z)‖ := by
       rw [Set.mem_singleton_iff.mp hv]
-      exact le_of_not_gt near
+      exact le_of_not_gt hnear
     have hA := registered_fine_far_profile (J:=J) (p:=moments) (U:=univ) (Z:={x})
       z d₀ Rpos outside A moment
     have rEq : R⁻¹ = 4*ρ := by
