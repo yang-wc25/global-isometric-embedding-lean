@@ -45,6 +45,43 @@ open CategoryTheory FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSli
   ResidualHomologyPatch IntegralOrientationCover SignedNormalChainComparison
   SingularSubdivision.Realization SignedSingular NormalChains LocalRelativeHomology
 
+
+section CalibratedRoom
+
+open NestedNormalFlags MatchedNormalCarriers MatchedRoomEntryTransport
+
+private abbrev Generates {X : TopCat.{0}} {τ : X ⟶ X} {P : TopPair.{0}} {c : ℕ}
+    (A : Operator τ c P) : Prop :=
+  ∀ σ : Simplex X 0, ∃ r : NormalChains.Group P c ≃+ ℤ,
+    r (classOf P c (atVertex A σ)) = 1
+
+private abbrev ProductIso {X : TopCat.{0}} {τ : X ⟶ X} {P : TopPair.{0}} {c : ℕ}
+    (A : Operator τ c P) (k : ℕ) : Prop :=
+  IsIso (NormalProductHomology.induced A k)
+
+private abbrev TruncatedIso {X : TopCat.{0}} {τ : X ⟶ X} {P : TopPair.{0}} {c : ℕ}
+    (A : Operator τ c P) (k : ℕ) : Prop :=
+  IsIso (HomologicalComplex.homologyMap (NormalCycleTruncation.chainMap A) k)
+
+private theorem truncatedIso_of_productIso {X : TopCat.{0}} {τ : X ⟶ X} {P : TopPair.{0}} {c : ℕ}
+    (A : Operator τ c P) (k : ℕ) (iso : ProductIso A k) : TruncatedIso A k :=
+  NormalCycleTruncation.chainMap_isIso A k iso
+
+variable {d₀ : ReadingSquare}
+local notation "nodes₀" => smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms
+
+/-- Use the original packet selected by this specific calibration. -/
+private abbrev smallEntryFromRead (_ : d₀.readA) (i : d₀.labels) := d₀.packetA.val i
+
+private theorem generators_from_calibration (reads : d₀.readA) (i : d₀.labels)
+    (point : ∀ w : (nodes₀ i).val.1,
+       ∃ e : NormalChains.Group (region d₀.τ d₀.G (nodes₀ i)) d₀.k ≃+ ℤ,
+         e (roomValue d₀.τ d₀.G d₀.p d₀.k d₀.u nodes₀ d₀.nearA i w) = 1) :
+    Generates (smallEntryFromRead reads i) :=
+  fun σ => primitiveOfReading (reads i σ) (point (CostalkFlagProducts.vertexPoint σ))
+
+end CalibratedRoom
+
 -- Fix the normal basis in the actual coordinate model. The signed
 -- operator itself supplies the continuity and deck sign of its vertex classes.
 private theorem linkedRoomIso {V Y : Type}
@@ -182,9 +219,9 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
-set_option backward.isDefEq.respectTransparency true
--- The two selected primitive maps are opaque during the vertex calculation.
-attribute [local irreducible] smallEnergyPrimitive fullEnergyPrimitive
+-- Reuse the chart-space instances used by the rectangle and its
+-- primitive generator, including the full tangent product.
+set_option linter.unusedSectionVars false
 
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
@@ -234,25 +271,22 @@ local notation "support₁" => linkedHomologySupport (f := f) (lo := lo) (hi := 
 local notation "Xloc" => TopCat.of ↥(support₁)
 local notation "d₁" => SignedSubspaceChains.deck τ support₁ (smallN (getM l)).property
 local notation "chart" => smallTangentSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
-local notation "entry" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l)
+local notation "linkReading" => small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "entry" => smallEntryFromRead linkReading (getM l)
 local notation "actualIso" => linkedSmallRectangleIso (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 
 /-- At every vertex of the lifted small sheet the calibrated operator reads
 the class of the primitive pulled back from the full orientation cover. -/
-theorem linked_small_vertex_primitive (σ : Simplex Xloc 0) :
-    ∃ r : NormalChains.Group (region τ smallGood (smallN (getM l))) cDim ≃+ ℤ,
-      r (classOf _ cDim (atVertex entry σ)) = 1 := by
-  exact primitiveOfReading
-    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l) σ)
+theorem linked_small_vertex_primitive : Generates entry :=
+  generators_from_calibration linkReading (getM l)
     (small_class_primitive (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l
-      (CostalkFlagProducts.vertexPoint σ))
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l)
 
 /-- The actual rectangle of the matched label and its tangent-sheet
 coordinates give the integral homology isomorphism in every degree. -/
-theorem linked_small_room_homology (k : ℕ) : IsIso (NormalProductHomology.induced entry k) := by
+theorem linked_small_room_homology (k : ℕ) : ProductIso entry k := by
   exact linkedRoomIso (P := region τ smallGood (smallN (getM l))) (X := Xloc)
     (H₀).small g₀ (H₀).source_good src actualIso d₁
     cDim (linkedPositiveDegree n) (H₀).dimension chart
@@ -260,9 +294,8 @@ theorem linked_small_room_homology (k : ℕ) : IsIso (NormalProductHomology.indu
     entry (linked_small_vertex_primitive (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l) k
 
-theorem linked_small_room_chain_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap
-    (NormalCycleTruncation.chainMap entry) k) :=
-  NormalCycleTruncation.chainMap_isIso entry k (linked_small_room_homology (f := f) (lo := lo) (hi := hi) (code := code)
+theorem linked_small_room_chain_isIso (k : ℕ) : TruncatedIso entry k :=
+  truncatedIso_of_productIso entry k (linked_small_room_homology (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R
     hR hf hs metric hn inj η frames P₀ S l k)
 
