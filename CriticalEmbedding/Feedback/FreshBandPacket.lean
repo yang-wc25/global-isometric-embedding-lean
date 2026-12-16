@@ -223,5 +223,192 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
   exact result
 
 #print axioms broad_signed_packet
+
+/-- Compute the outgoing Schwartz source from the actual placed covectors at
+one visit. The cutoff and carrier stay inside differentiation. No tail
+bound, or equality between independently chosen sources, is used here. -/
+open CriticalEmbedding.SignedPencils.P04 in
+theorem broad_signed_cut_step (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z : X₀) (d₀ : Pos₀) (O : Set X₀) (op : IsOpen O) (inside : O ⊆ N.domain)
+    (phase : X₀ → ℂ) (regPhase : ContDiff ℝ ∞ phase) (phaseNe : ∀ x, phase x ≠ 0)
+    (β : Fin 2 → StrongDual ℝ X₀)
+    (A B : SchwartzMap X₀ ℂ) (a b : SchwartzMap X₀ (StrongDual ℝ X₀))
+    (χ : X₀ → ℝ) (regχ : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    (cut : tsupport χ ⊆ O)
+    (input : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ)) :
+    let G := site.reference ∘ ((site.chart i).symm : X₀ → M)
+    let cov := ordinaryReturnCovectors z d₀ β phase A B a b
+    ContDiffOn ℝ ∞ G O →
+    (∀ x ∈ O, Function.Injective (fderiv ℝ G x)) →
+    ∃ next : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+      tsupport (next : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+        (fun y : X₀ => z+(d₀:ℝ) • y) ⁻¹' tsupport χ ∧
+      ∀ y (q : (N.row z).ker),
+        let x := z+(d₀:ℝ) • y
+        let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+        (homogeneousStress N.stress G (fun v => χ v • (cov v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ v • (cov v).2) x κ : ℂ) =
+            phase x*((χ x : ℂ)*input y q-next y q) := by
+  intro G cov regular imm
+  let K := (N.row z).ker
+  let sections := fun x : X₀ =>
+    (metricKernelProjection (N.metric x) (N.row x)).comp K.subtypeL
+  let offset := fun x : X₀ => (d₀:ℝ)⁻¹ • (x-z)
+  let U := fun x : X₀ => χ x • (cov x).1
+  let V := fun x : X₀ => χ x • (cov x).2
+  let read := fun (F : X₀ → X₀) x =>
+    (Complex.ofRealCLM.comp (homogeneousStress N.stress G F x)).comp (sections x)
+  let outgoing := fun x => χ x • input (offset x) -
+    (phase x)⁻¹ • (read U x + Complex.I • read V x)
+  have off : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
+  have sc : ContDiff ℝ ∞ (fun x => (cov x).1) ∧ ContDiff ℝ ∞ (fun x => (cov x).2) := by
+    have sA := A.smooth'.comp off
+    have sB := B.smooth'.comp off
+    have sa := a.smooth'.comp off
+    have sb := b.smooth'.comp off
+    have re := Complex.reCLM.contDiff.comp regPhase
+    have im := Complex.imCLM.contDiff.comp regPhase
+    have plus := regPhase.mul (sA.add sB)
+    have minus := (regPhase.mul (contDiff_const (c := Complex.I))).mul (sA.sub sB)
+    let sharp := (InnerProductSpace.toDual ℝ X₀).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    constructor
+    · exact ((((Complex.reCLM.contDiff.comp plus).smul contDiff_const).add
+        ((Complex.reCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+        ((sharp.contDiff.comp ((re.smul sa).sub (im.smul sb))).const_smul ((d₀:ℝ)^2))
+    · exact ((((Complex.imCLM.contDiff.comp plus).smul contDiff_const).add
+        ((Complex.imCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+        ((sharp.contDiff.comp ((re.smul sb).add (im.smul sa))).const_smul ((d₀:ℝ)^2))
+  have project : ContDiffOn ℝ ∞ sections O := by
+    exact ((contDiffOn_metricKernelProjection N.metric N.row N.metricSmooth N.rowSmooth
+      N.positive N.onto).mono inside).clm_comp contDiffOn_const
+  have readSmooth (F : X₀ → X₀) (sF : ContDiff ℝ ∞ F) :
+      ContDiffOn ℝ ∞ (read F) O := by
+    let coe := (ContinuousLinearMap.compL ℝ S ℝ ℂ) Complex.ofRealCLM
+    exact (coe.contDiff.comp_contDiffOn
+      (homogeneousStress_smooth N.stress G F op regular imm sF.contDiffOn)).clm_comp project
+  have regU : ContDiff ℝ ∞ U := regχ.smul sc.fst
+  have regV : ContDiff ℝ ∞ V := regχ.smul sc.snd
+  have regInv : ContDiffOn ℝ ∞ (fun x => (phase x)⁻¹) O :=
+    regPhase.contDiffOn.inv (fun x _ => phaseNe x)
+  have smooth : ContDiffOn ℝ ∞ outgoing O :=
+    (regχ.contDiffOn.smul (input.smooth'.comp off).contDiffOn).sub
+      (regInv.smul ((readSmooth U regU).add ((readSmooth V regV).const_smul Complex.I)))
+  have vanishes {x : X₀} (hx : x ∉ tsupport χ) : outgoing x = 0 := by
+    have nearχ := notMem_tsupport_iff_eventuallyEq.mp hx
+    have kill (w : X₀ → X₀) :
+        homogeneousStress N.stress G (fun v => χ v • w v) x = 0 := by
+      let F := fun v => χ v • w v
+      have germ : F =ᶠ[𝓝 x] fun _ => (0 : X₀) :=
+        nearχ.mono (fun v hv => by change χ v = 0 at hv; simp [F,hv])
+      have form : packetLeviCivitaForm G F x = 0 := by
+        ext u v
+        change inner ℝ (fderiv ℝ F x u) v + inner ℝ (fderiv ℝ F x v) u -
+          2 * inner ℝ _ (F x) = 0
+        rw [germ.fderiv_eq,germ.eq_of_nhds]
+        simp
+      change homogeneousStress N.stress G F x = 0
+      simp [homogeneousStress,form]
+    have hz : χ x = 0 := nearχ.eq_of_nhds
+    have hU : homogeneousStress N.stress G U x = 0 := kill (fun v => (cov v).1)
+    have hV : homogeneousStress N.stress G V x = 0 := kill (fun v => (cov v).2)
+    simp [outgoing,read,hz,hU,hV]
+  have globally : ContDiff ℝ ∞ outgoing := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hx : x ∈ O
+    · exact smooth.contDiffAt (op.mem_nhds hx)
+    · have hp : x ∉ tsupport χ := fun h => hx (cut h)
+      have germ : outgoing =ᶠ[𝓝 x] fun _ => (0 : K →L[ℝ] ℂ) :=
+        ((isClosed_tsupport χ).isOpen_compl.mem_nhds hp).mono (fun y hy => vanishes hy)
+      exact contDiffAt_const.congr_of_eventuallyEq germ
+  have supp : tsupport outgoing ⊆ tsupport χ :=
+    closure_minimal (fun x hx => by by_contra offχ; exact hx (vanishes offχ)) (isClosed_tsupport χ)
+  have finite : HasCompactSupport outgoing :=
+    compact.of_isClosed_subset (isClosed_tsupport _) supp
+  let zoom : X₀ ≃L[ℝ] X₀ :=
+    { toLinearEquiv := {
+        toFun := fun x => (d₀:ℝ) • x, invFun := fun x => (d₀:ℝ)⁻¹ • x
+        left_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        right_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        map_add' := fun x y => smul_add _ _ _
+        map_smul' := fun a x => smul_comm _ _ _ }
+      continuous_toFun := by fun_prop
+      continuous_invFun := by fun_prop }
+  let next := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ zoom
+    (SchwartzMap.compSubConstCLM ℝ (-z) (finite.toSchwartzMap globally))
+  have atNext (y : X₀) : next y = outgoing (z+(d₀:ℝ) • y) := by
+    change outgoing ((d₀:ℝ) • y - -z) = _
+    rw [sub_neg_eq_add,add_comm]
+  refine ⟨next,closure_minimal ?_ ((isClosed_tsupport χ).preimage (by fun_prop)),?_⟩
+  · intro y hy
+    by_contra outside
+    exact hy ((atNext y).trans (vanishes outside))
+  · intro y q x κ
+    have restore : offset x = y := by simp [offset,x,smul_smul,d₀.property.ne']
+    rw [atNext]
+    change _ = phase x * ((χ x : ℂ)*input y q - outgoing x q)
+    simp only [outgoing,restore,read,sections,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+      Complex.ofRealCLM_apply,Complex.real_smul,smul_eq_mul,sub_sub_cancel]
+    rw [← mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
+
+#print axioms broad_signed_cut_step
+
+/-- The geometric part of the broad signed return, with exactly the mask,
+curvature phase, and both quadratures of the supplied trajectory. The final
+seminorm invoice is deliberately separate. -/
+theorem broad_signed_cut_path (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z : X₀) (d : Pos₀) {ρ : ℝ} (pos : 0 < ρ) (thin : ρ ≤ 1)
+    (O : Set X₀) (op : IsOpen O) (inside : O ⊆ N.domain)
+    (mk : PolynomialMark (Fin 1) n (criticalDim n))
+    (β : Fin 2 → StrongDual ℝ X₀)
+    (A B : ℕ → SchwartzMap X₀ ℂ) (a b : ℕ → SchwartzMap X₀ (StrongDual ℝ X₀)) :
+    let G := site.reference ∘ ((site.chart i).symm : X₀ → M)
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ
+    let phase := doubleVisitPhase d₀ z mk.frequency
+    let read := fun p => ordinaryReturnCovectors z d₀ β phase (A p) (B p) (a p) (b p)
+    ContDiffOn ℝ ∞ G O →
+    (∀ x ∈ O, Function.Injective (fderiv ℝ G x)) →
+    (∀ p, tsupport (χ p) ⊆ O) →
+    ∃ src : Fin (ℓ+1+1) → SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+      src 0 = 0 ∧
+      (∀ p : Fin (ℓ+1), tsupport (src p.succ : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+        (fun y => z+(d₀:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+      ∀ p : Fin (ℓ+1), ∀ y : X₀, ∀ q : (N.row z).ker,
+        let x := z+(d₀:ℝ) • y
+        let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+        (homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).2) x κ : ℂ) =
+            phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q) := by
+  classical
+  intro G d₀ χ phase read reg imm held
+  have phaseNe (x : X₀) : phase x ≠ 0 := by
+    let w := Finsupp.single () (2:ℤ)
+    let φ := fun _ : Unit => fun y => mk.frequency (y-z)
+    let wave := fun _ : Unit => (d₀:ℝ)^2
+    have eq := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp w φ wave) x
+    have q : phase x = Complex.exp (Complex.I*(((2:ℝ)*mk.frequency (x-z)/(d₀:ℝ)^2:ℝ):ℂ)) := by
+      simpa [phase,doubleVisitPhase,w,φ,wave,materialIntegerPhase,Finsupp.prod] using eq
+    rw [q]
+    exact Complex.exp_ne_zero _
+  have masks := (history_fine_masks n ℓ 0).choose_spec.2
+    (fun _ => 0) (fun _ => le_rfl) z d ρ pos thin
+  let Xs := SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ)
+  have all (p : ℕ) (u : Xs) := broad_signed_cut_step site i N z d₀ O op inside phase
+    (history_carrier_smooth d z mk.frequency) phaseNe β (A p) (B p) (a p) (b p) (χ p)
+    (masks.2.2.2.1 p) (masks.1 p) (held p) u reg imm
+  choose next keep edge using all
+  let source : ℕ → Xs := Nat.rec (motive := fun _ => Xs) 0 next
+  refine ⟨fun p => source p.val,rfl,?_,?_⟩
+  · intro p
+    exact keep p.val (source p.val)
+  · intro p
+    exact edge p.val (source p.val)
+
+#print axioms broad_signed_cut_path
+
 end CriticalEmbedding.Feedback.PhysicalBand
 end
