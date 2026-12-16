@@ -3329,6 +3329,138 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
         mul_le_mul_of_nonneg_left hδgain unit.property
 
 open scoped NNReal in
+/-- Prepay one scalar and the affine material primitive for retuned targets on the
+original finite templates. A zeroth target bound fixes the scalar before the
+spatial order, prices, reached state, or target is chosen. -/
+theorem SpatialGaussianFamily.exists_prepaid_retuned_zeroMean_prices
+    {n : ℕ} {«ι» M T : Type*} {S : Type} [Fintype «ι»] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]
+    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))
+    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t)
+    (targetBound : ℝ) (targetBoundNN : 0 ≤ targetBound) :
+    ∃ scalar : ℝ, 0 < scalar ∧
+      ∀ (N : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →
+      ∀ (targetFee : ℝ), 0 ≤ targetFee → ∃ unit : ℝ≥0,
+          ∀ (t : T) (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
+            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]
+            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)
+            (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (v : {r : ℝ // 0 < r})
+            (i : «ι») («D» : NormalMeanChart S k site.G (site.chart i) site.slope),
+              «D».stress = stress →
+            ∀ (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ)
+              (G : SpatialGaussianFamily A J)
+              (pol : ∀ j : J, GaussianSourcePlan.EnergyAgreement (G.plan j) (G.measureData j))
+              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →
+            ∀ raw : E n → (a : I t) →
+                (Fin (count t a) → StrongDual ℝ S) ×
+                  ((StrongDual ℝ S →L[ℝ] E (dim t a)) × (ℝ × ℝ)),
+              ContDiffOn ℝ ∞ raw «D».domain →
+              (∀ x ∈ «D».domain, ‖raw x‖ ≤ M₀ t) →
+              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ «D».domain,
+                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice t) →
+              (∀ x ∈ «D».domain, ∀ a : I t, ∀ u : E (dim t a), ‖u‖ = 1 →
+                ∃ j : Fin (count t a),
+                  γ t ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+            ∀ (coordinates : (z : «D».domain) → (a : I t) →
+                («D».row z.1).ker ≃L[ℝ] E (dim t a))
+              (enumeration : (z : «D».domain) → (a : I t) →
+                Fin (count t a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),
+              (∀ (z : «D».domain) (a : I t), enumeration z a (label t a) = (G.labels z (names a)).2) →
+              (∀ (z : «D».domain) (a : I t) (j : Fin (count t a)),
+                (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →
+              (∀ (z : «D».domain) (a : I t) (H : StrongDual ℝ S),
+                (raw z.1 a).2.1 H = coordinates z a («D».projectMean z.1 z.2 H)) →
+              (∀ (z : «D».domain) (a : I t), (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →
+              (∀ (z : «D».domain) (a : I t), (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →
+            ∀ (H : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)),
+              (∀ z ∈ «D».domain ∩ site.obs i,
+                ‖chartTensorField (site.chart i) H.val z‖ ≤ targetBound) →
+              ForcingJet N v «D».domain («D».domain ∩ site.obs i)
+                (chartTensorField (site.chart i) H.val) targetFee →
+              ForcingJet N v «D».domain («D».domain ∩ site.obs i)
+                («D».materialMeanDifference A (G.table pol) H scalar 0) (unit : ℝ) ∧
+              (∀ (z : «D».domain), z.1 ∈ site.obs i → ∀ a : I t,
+                (A z).guard (G.labels z (names a)).1 = 1 →
+                1 ≤ (A z).selected 0 scalar («D».readGlobalMeanTensor H z.1)
+                  (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
+              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
+  classical
+  have buy (t : T) :
+      ∃ reserve : ℝ, 0 < reserve ∧
+        ∀ (order : ℕ) (price : ℝ), 1 ≤ price →
+          ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+            ∀ (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
+              (P : Type uMTJAngle), _ :=
+    exists_native_geometry_control_over_material_fibers_with_floor
+      (n := n) («ι» := «ι») (M := M) (S := S)
+      (count t) (dim t) (label t) (M₀ t) (γ t) (hM₀ t) (hγ t)
+  choose reserve hReserve geometryPrices using buy
+  let cap := ‖integerFeedbackStressRead stress‖ * targetBound
+  have capNonneg : 0 ≤ cap :=
+    mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) targetBoundNN
+  let R : ℝ := 1 + ∑ t : T, reserve t
+  have sumNonneg : 0 ≤ ∑ t : T, reserve t :=
+    Finset.sum_nonneg (fun t _ ↦ (hReserve t).le)
+  have Rpos : 0 < R := add_pos_of_pos_of_nonneg zero_lt_one sumNonneg
+  have hRt (t : T) : reserve t ≤ R := by
+    have h : reserve t ≤ ∑ u : T, reserve u :=
+      Finset.single_le_sum (f := reserve) (fun u _ ↦ (hReserve u).le) (Finset.mem_univ t)
+    dsimp only [R]
+    linarith only [h]
+  let scalar := R * (1 + cap)
+  have scalarPos : 0 < scalar := mul_pos Rpos (add_pos_of_pos_of_nonneg zero_lt_one capNonneg)
+  have paidScalar (t : T) : reserve t * (1 + cap) ≤ scalar :=
+    mul_le_mul_of_nonneg_right (hRt t) (add_nonneg zero_le_one capNonneg)
+  refine ⟨scalar, scalarPos, ?_⟩
+  intro N slowPrice slowOne targetFee targetFeeNN
+  choose C₀ Cᵤ hC₀ hCᵤ geometry using (fun t : T ↦ geometryPrices t N (slowPrice t) (slowOne t))
+  let fee (t : T) : ℝ :=
+    |scalar| * C₀ t + (2 : ℝ)^N * Cᵤ t * (‖integerFeedbackStressRead stress‖ * targetFee)
+  have feeNonneg (t : T) : 0 ≤ fee t :=
+    add_nonneg (mul_nonneg (abs_nonneg _) (hC₀ t))
+      (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) N) (hCᵤ t))
+        (mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) targetFeeNN))
+  let unit : ℝ≥0 := ⟨∑ t : T, fee t, Finset.sum_nonneg (fun t _ ↦ feeNonneg t)⟩
+  have paidFee (t : T) : fee t ≤ (unit : ℝ) :=
+    Finset.single_le_sum (f := fee) (fun u _ ↦ feeNonneg u) (Finset.mem_univ t)
+  refine ⟨unit, ?_⟩
+  intro t k J _ names P _ _ _ _ _ Kθ site v i «D» sameStress A G pol bslow fitSlow
+    raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+    H low target
+  obtain ⟨off, resp, positive⟩ := geometry t k J names P Kθ site i site.slope site.G «D» A G
+    bslow v fitSlow raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn
+    sameRead sameMask sameGuard
+  let Z := «D».domain ∩ site.obs i
+  have inside : Z ⊆ «D».domain := fun _ hx ↦ hx.1
+  have narrow {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {f : E n → V} {fee : ℝ} (paid : ForcingJet N v «D».domain «D».domain f fee) :
+      ForcingJet N v «D».domain Z f fee :=
+    ⟨paid.smooth, paid.budget.1, paid.budget.2.1, fun j hj x hx ↦ paid.budget.2.2 j hj x (inside hx)⟩
+  have difference := (G.table pol).zeroDifference_forcingJet_of_offset_response
+    H scalar N v Z inside (C₀ t) (Cᵤ t) targetFee (narrow off) (narrow resp) target
+  rw [sameStress] at difference
+  refine ⟨difference.increase (paidFee t), ?_, ?_⟩
+  · intro z hz a plateau
+    apply positive cap scalar capNonneg (paidScalar t) z a plateau
+      («D».readGlobalMeanTensor H z.1)
+    rw [«D».readGlobalMeanTensor_eq_fixedStressRead H, Function.comp_apply, sameStress]
+    exact ((integerFeedbackStressRead stress).le_opNorm _).trans
+      (mul_le_mul_of_nonneg_left (low z.1 ⟨z.2, hz⟩) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)))
+  · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+    have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+    have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
+      simpa only [Real.rpow_zero] using
+        (Real.rpow_le_rpow_of_exponent_ge hδ hδ₁ (by norm_num : (-1 : ℝ) ≤ 0))
+    calc
+      (unit : ℝ) = (unit : ℝ) * 1 := (mul_one _).symm
+      _ ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) :=
+        mul_le_mul_of_nonneg_left hδgain unit.property
+
+
+open scoped NNReal in
 /-- The same early scalar and primitive fee give a unit lower bound at each guarded slot. -/
 theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor
     {n : ℕ} {«ι» M T : Type*} {S : Type} [Fintype «ι»] [Fintype T]
@@ -3396,55 +3528,20 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
                 1 ≤ (A z).selected 0 scalar («D».readGlobalMeanTensor site.demand z.1)
                   (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
               (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
-  classical
-  have buy (t : T) :
-      ∃ reserve : ℝ, 0 < reserve ∧
-        ∀ (order : ℕ) (price : ℝ), 1 ≤ price →
-          ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
-            ∀ (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
-              (P : Type uMTJAngle), _ :=
-    exists_native_geometry_control_over_material_fibers_with_floor
-      (n := n) («ι» := «ι») (M := M) (S := S)
-      (count t) (dim t) (label t) (M₀ t) (γ t) (hM₀ t) (hγ t)
-  choose reserve hReserve geometryPrices using buy
   obtain ⟨Cₜ, hCₜ, lowPrice⟩ :=
     exists_physicalMixedSite_demand_norm_bound (κ := ℕ ⊕ ℕ) atlas
-  let cap := ‖integerFeedbackStressRead stress‖ * Cₜ
-  have capNonneg : 0 ≤ cap := mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) hCₜ
-  let R : ℝ := 1 + ∑ t : T, reserve t
-  have sumNonneg : 0 ≤ ∑ t : T, reserve t :=
-    Finset.sum_nonneg (fun t _ ↦ (hReserve t).le)
-  have Rpos : 0 < R := add_pos_of_pos_of_nonneg zero_lt_one sumNonneg
-  have hRt (t : T) : reserve t ≤ R := by
-    have h : reserve t ≤ ∑ u : T, reserve u :=
-      Finset.single_le_sum (f := reserve) (fun u _ ↦ (hReserve u).le) (Finset.mem_univ t)
-    dsimp only [R]
-    linarith only [h]
-  let scalar := R * (1 + cap)
-  have scalarPos : 0 < scalar := mul_pos Rpos (add_pos_of_pos_of_nonneg zero_lt_one capNonneg)
-  have paidScalar (t : T) : reserve t * (1 + cap) ≤ scalar :=
-    mul_le_mul_of_nonneg_right (hRt t) (add_nonneg zero_le_one capNonneg)
+  obtain ⟨scalar, scalarPos, stages⟩ :=
+    SpatialGaussianFamily.exists_prepaid_retuned_zeroMean_prices (n := n) («ι» := «ι») (M := M)
+      stress I count dim label M₀ γ hM₀ hγ Cₜ hCₜ
   refine ⟨scalar, scalarPos, ?_⟩
   intro r m slowPrice slowOne kernelGrade N
-  choose C₀ Cᵤ hC₀ hCᵤ geometry using (fun t : T ↦ geometryPrices t N (slowPrice t) (slowOne t))
   obtain ⟨Eₙ, hEₙ, highPrice⟩ :=
     exists_physicalMixedSite_demand_forcingJet_bound (κ := ℕ ⊕ ℕ) atlas kernelGrade N
-  let fee (t : T) : ℝ :=
-    |scalar| * C₀ t + (2 : ℝ)^N * Cᵤ t * (‖integerFeedbackStressRead stress‖ * Eₙ)
-  have feeNonneg (t : T) : 0 ≤ fee t :=
-    add_nonneg (mul_nonneg (abs_nonneg _) (hC₀ t))
-      (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) N) (hCᵤ t))
-        (mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) hEₙ))
-  let unit : ℝ≥0 := ⟨∑ t : T, fee t, Finset.sum_nonneg (fun t _ ↦ feeNonneg t)⟩
-  have paidFee (t : T) : fee t ≤ (unit : ℝ) :=
-    Finset.single_le_sum (f := fee) (fun u _ ↦ feeNonneg u) (Finset.mem_univ t)
+  obtain ⟨unit, all⟩ := stages N slowPrice slowOne Eₙ hEₙ
   refine ⟨unit, ?_⟩
   intro t k J _ names P _ _ _ _ _ Kθ win c s hs B hgrade exponent g Fstar hF μ hμ hμ₁ fine
     hfine smallFine p phase wavelength standard buffer site v i «D» sameStress A G pol bslow fitSlow
     raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
-  obtain ⟨off, resp, positive⟩ := geometry t k J names P Kθ site i site.slope site.G «D» A G
-    bslow v fitSlow raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn
-    sameRead sameMask sameGuard
   have expo : p.incomingExponent + (B r).ε ≤ blockExponent r * (1 / 2 : ℝ) := by
     linarith only [standard.feedback_margin exponent, physicalFeedbackMargin_pos r]
   have fit : (v : ℝ) ≤ p.width * p.amplitude ^ (B r).ε := by
@@ -3456,34 +3553,13 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
     smallFine p phase wavelength standard.1 buffer v fit i
   have low := lowPrice win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
     smallFine p phase wavelength standard.1 buffer
-  let Z := «D».domain ∩ site.obs i
-  have inside : Z ⊆ «D».domain := fun _ hx ↦ hx.1
-  have narrow {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      {f : E n → V} {fee : ℝ} (paid : ForcingJet N v «D».domain «D».domain f fee) :
-      ForcingJet N v «D».domain Z f fee :=
-    ⟨paid.smooth, paid.budget.1, paid.budget.2.1, fun j hj x hx ↦ paid.budget.2.2 j hj x (inside hx)⟩
-  have target : ForcingJet N v «D».domain Z (chartTensorField (site.chart i) site.demand.val) Eₙ :=
+  have target : ForcingJet N v «D».domain («D».domain ∩ site.obs i)
+      (chartTensorField (site.chart i) site.demand.val) Eₙ :=
     ⟨high.smooth.mono «D».inside, high.budget.1.mono «D».inside, high.budget.2.1,
       fun j hj x hx ↦ high.budget.2.2 j hj x hx.2⟩
-  have difference := (G.table pol).zeroDifference_forcingJet_of_offset_response
-    site.demand scalar N v Z inside (C₀ t) (Cᵤ t) Eₙ (narrow off) (narrow resp) target
-  rw [sameStress] at difference
-  refine ⟨difference.increase (paidFee t), ?_, ?_⟩
-  · intro z hz a plateau
-    apply positive cap scalar capNonneg (paidScalar t) z a plateau
-      («D».readGlobalMeanTensor site.demand z.1)
-    rw [«D».readGlobalMeanTensor_eq_fixedStressRead site.demand, Function.comp_apply, sameStress]
-    exact ((integerFeedbackStressRead stress).le_opNorm _).trans
-      (mul_le_mul_of_nonneg_left (low i z.1 hz) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)))
-  · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
-    have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
-    have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
-      simpa only [Real.rpow_zero] using
-        (Real.rpow_le_rpow_of_exponent_ge hδ hδ₁ (by norm_num : (-1 : ℝ) ≤ 0))
-    calc
-      (unit : ℝ) = (unit : ℝ) * 1 := (mul_one _).symm
-      _ ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) :=
-        mul_le_mul_of_nonneg_left hδgain unit.property
+  exact all t k J names P Kθ site v i «D» sameStress A G pol bslow fitSlow raw rawSmooth rawNorm
+    rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard site.demand
+    (fun z hz ↦ low i z hz.2) target
 
 open scoped NNReal in
 /-- One early original scalar and primitive fee for all admitted finite material templates. -/
