@@ -4734,8 +4734,8 @@ theorem ReachedGaussianPartition.sharedTargetsFrom_succ (first : ReachedGaussian
 /-- At every global stage one actual, compactly supported normal field
 per old room pays the new tensor, and the power-series density on that
 room is exactly the one sent to its later spatial moments. -/
-theorem ReachedGaussianPartition.sharedTargets_placed_with_germs (order k:ℕ) (C:ℝ) :
-    let stage := E₀.sharedTargets R order C k
+theorem ReachedGaussianPartition.sharedTargets_placed_with_germs_from (first : ReachedGaussianTarget R E₀) (order k:ℕ) (C:ℝ) :
+    let stage := E₀.sharedTargetsFrom R first order C k
     let lead := fun (i:↥E₀.labels) (z:Model) => if hz:z∈(E₀.equation R i).domain then
       (E₀.table R order i).operator 0 (stage.intensities R E₀ k C i) ⟨z,hz⟩ else 0
     ∃ fields:↥E₀.labels→QuarticMeanField n M,
@@ -4753,6 +4753,25 @@ theorem ReachedGaussianPartition.sharedTargets_placed_with_germs (order k:ℕ) (
           (iteratedFDerivWithin ℝ m rhs obs.target) obs.target := by
   intro stage lead
   exact E₀.place_common_tensor_with_germs R order k C stage.tensorField (stage.chart_regular R E₀)
+
+theorem ReachedGaussianPartition.sharedTargets_placed_with_germs (order k:ℕ) (C:ℝ) :
+    let stage := E₀.sharedTargets R order C k
+    let lead := fun (i:↥E₀.labels) (z:Model) => if hz:z∈(E₀.equation R i).domain then
+      (E₀.table R order i).operator 0 (stage.intensities R E₀ k C i) ⟨z,hz⟩ else 0
+    ∃ fields:↥E₀.labels→QuarticMeanField n M,
+      (∀ i,tsupport (fields i).field⊆tsupport (E₀.amplitude R i)) ∧
+      E₀.PlacedMaterialGerms R order k C stage.tensorField fields ∧
+      ∀ (j:S≃ₗ[ℝ] SymmetricSquare Model) (obs:OpenPartialHomeomorph M Model),
+        obs∈IsManifold.maximalAtlas IM ∞ M →
+        let back:=fun i:↥E₀.labels=>(chartOf i.val:M→Model) ∘ (obs.symm:Model→M)
+        let lhs:=fun y=>integerFeedbackStressRead j (chartTensorField obs stage.tensorField.val y) -
+          integerFeedbackStressRead j (chartTensorField obs (linearStrain (I:=IM) site.σ
+            site.reference (finiteNormalMean Finset.univ fields).field) y)
+        let rhs:=fun y=>∑ i,(E₀.amplitude R i (obs.symm y))^2 •
+          ((lead i (back i y)).comp (meanObserverStressMap j (E₀.equation R i).stress (fderiv ℝ (back i) y)))
+        EqOn lhs rhs obs.target ∧ ∀ m:ℕ,EqOn (iteratedFDerivWithin ℝ m lhs obs.target)
+          (iteratedFDerivWithin ℝ m rhs obs.target) obs.target :=
+  E₀.sharedTargets_placed_with_germs_from R (E₀.initialTarget R) order k C
 
 theorem ReachedGaussianPartition.sharedTargets_placed (order k:ℕ) (C:ℝ) :
     let stage := E₀.sharedTargets R order C k
@@ -12852,6 +12871,56 @@ private theorem ReachedGaussianTarget.degree_zero_in_observer (order j:ℕ) (C:�
 /-- One set of real normal placements per grade gives triangular cancellation
 in every original observing chart, including its full stress coordinates.
 The order-zero term is the prescribed intrinsic demand. -/
+theorem ReachedGaussianPartition.physical_diagonal_placement_with_germs_from (first : ReachedGaussianTarget R E₀) (order:ℕ) (C:ℝ) :
+    let stages:=E₀.sharedTargetsFrom R first order C
+    ∃P:ℕ→↥E₀.labels→QuarticMeanField n M,
+      (∀k i,tsupport (P k i).field⊆tsupport (E₀.amplitude R i)) ∧
+      (∀k,E₀.PlacedMaterialGerms R order k C (stages k).tensorField (P k)) ∧
+      ∀ (k:ℕ) (o:L),
+        let ob:=site.chart o
+        let read:=fun (T:TensorSection (I:=IM) (M:=M)) (z:Model)=>
+          integerFeedbackStressRead tensor (chartTensorField ob T z)
+        let strain:=linearStrain (I:=IM) site.σ site.reference (finiteNormalMean Finset.univ (P k)).field
+        let diagonal:=fun z=>∑l:Fin(k+1),∑i:↥E₀.labels,read
+          ((stages (k-l.val)).contribution R E₀ order (k-l.val) l.val C i).val z
+        let lhs:=fun z=>read strain z+diagonal z
+        let rhs:=fun z=>if k=0 then read first.tensorField.val z else 0
+        EqOn lhs rhs ob.target ∧ ∀m:ℕ,EqOn (iteratedFDerivWithin ℝ m lhs ob.target)
+          (iteratedFDerivWithin ℝ m rhs ob.target) ob.target := by
+  classical
+  intro stages
+  choose P support germs field using fun k=>E₀.sharedTargets_placed_with_germs_from R first order k C
+  refine ⟨P,support,germs,?_⟩
+  intro k o ob read strain diagonal lhs rhs
+  have eqn:EqOn lhs rhs ob.target:=by
+    intro z hz
+    let F:=fun j l=>∑i:↥E₀.labels,read ((stages j).contribution R E₀ order j l C i).val z
+    have place:read strain z+F k 0=read (stages k).tensorField.val z:=by
+      have placed:=((field k) tensor ob (original_mixed_chart_maximal (site:=site) o)).1 hz
+      apply eq_of_sub_eq_zero
+      have sub:read (stages k).tensorField.val z-read strain z=F k 0:=by
+        apply placed.trans
+        exact Finset.sum_congr rfl (fun i _=>((stages k).degree_zero_in_observer R E₀ order k C i o hz).symm)
+      rw [←sub]
+      abel
+    change read strain z+(∑l:Fin(k+1),F (k-l.val) l.val)=if k=0 then read first.tensorField.val z else 0
+    rw [Fin.sum_univ_succ]
+    simp only [Fin.val_zero,Nat.sub_zero,Fin.val_succ]
+    rw [←add_assoc,place]
+    cases k with
+    | zero =>
+      simp [stages,E₀.sharedTargetsFrom_zero R first order C]
+    | succ k =>
+      have target:read (stages (k+1)).tensorField.val z=
+          -(∑l:Fin(k+1),F (k+1-(l.val+1)) (l.val+1)):=by
+        dsimp only [stages,read]
+        rw [E₀.sharedTargetsFrom_succ R first order k C,materialTensorSum_chart]
+        simp only [ReachedGaussianTarget.totalCoefficient,materialTensorSum_chart,
+          neg_one_smul,one_smul,map_neg,map_sum,F,read,stages]
+      rw [target]
+      simp
+  exact ⟨eqn,fun m=>eqn.iteratedFDerivWithin (𝕜:=ℝ) m⟩
+
 theorem ReachedGaussianPartition.physical_diagonal_placement_with_germs (order:ℕ) (C:ℝ) :
     let stages:=E₀.sharedTargets R order C
     ∃P:ℕ→↥E₀.labels→QuarticMeanField n M,
@@ -12867,40 +12936,8 @@ theorem ReachedGaussianPartition.physical_diagonal_placement_with_germs (order:�
         let lhs:=fun z=>read strain z+diagonal z
         let rhs:=fun z=>if k=0 then read site.demand.val z else 0
         EqOn lhs rhs ob.target ∧ ∀m:ℕ,EqOn (iteratedFDerivWithin ℝ m lhs ob.target)
-          (iteratedFDerivWithin ℝ m rhs ob.target) ob.target := by
-  classical
-  intro stages
-  choose P support germs field using fun k=>E₀.sharedTargets_placed_with_germs R order k C
-  refine ⟨P,support,germs,?_⟩
-  intro k o ob read strain diagonal lhs rhs
-  have eqn:EqOn lhs rhs ob.target:=by
-    intro z hz
-    let F:=fun j l=>∑i:↥E₀.labels,read ((stages j).contribution R E₀ order j l C i).val z
-    have place:read strain z+F k 0=read (stages k).tensorField.val z:=by
-      have placed:=((field k) tensor ob (original_mixed_chart_maximal (site:=site) o)).1 hz
-      apply eq_of_sub_eq_zero
-      have sub:read (stages k).tensorField.val z-read strain z=F k 0:=by
-        apply placed.trans
-        exact Finset.sum_congr rfl (fun i _=>((stages k).degree_zero_in_observer R E₀ order k C i o hz).symm)
-      rw [←sub]
-      abel
-    change read strain z+(∑l:Fin(k+1),F (k-l.val) l.val)=if k=0 then read site.demand.val z else 0
-    rw [Fin.sum_univ_succ]
-    simp only [Fin.val_zero,Nat.sub_zero,Fin.val_succ]
-    rw [←add_assoc,place]
-    cases k with
-    | zero =>
-      simp [stages,E₀.sharedTargets_zero R order C]
-    | succ k =>
-      have target:read (stages (k+1)).tensorField.val z=
-          -(∑l:Fin(k+1),F (k+1-(l.val+1)) (l.val+1)):=by
-        dsimp only [stages,read]
-        rw [E₀.sharedTargets_succ R order k C,materialTensorSum_chart]
-        simp only [ReachedGaussianTarget.totalCoefficient,materialTensorSum_chart,
-          neg_one_smul,one_smul,map_neg,map_sum,F,read,stages]
-      rw [target]
-      simp
-  exact ⟨eqn,fun m=>eqn.iteratedFDerivWithin (𝕜:=ℝ) m⟩
+          (iteratedFDerivWithin ℝ m rhs ob.target) ob.target :=
+  E₀.physical_diagonal_placement_with_germs_from R (E₀.initialTarget R) order C
 
 theorem ReachedGaussianPartition.physical_diagonal_placement (order:ℕ) (C:ℝ) :
     let stages:=E₀.sharedTargets R order C
@@ -13147,15 +13184,15 @@ private theorem material_symmetric_stress_injective (tensor:S≃ₗ[ℝ]Symmetri
 /-- The triangle is the original demand minus the strain of one finite
 family of physical normal fields. The same family works in every observing
 chart and for every subsequent width. -/
-theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p:ℕ) (C:ℝ) :
-    let stages:=E₀.sharedTargets R order C
+theorem ReachedGaussianPartition.triangular_physical_leading_with_germs_from (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) :
+    let stages:=E₀.sharedTargetsFrom R first order C
     ∃P:Fin(p+1)→↥E₀.labels→QuarticMeanField n M,
       (∀j i,tsupport (P j i).field⊆tsupport (E₀.amplitude R i)) ∧
       (∀j,E₀.PlacedMaterialGerms R order j.val C (stages j.val).tensorField (P j)) ∧
       ∀ (d:ℝ) (o:L),
         let ob:=site.chart o
         let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j))
-        let target:=chartTensorField ob site.demand.val
+        let target:=chartTensorField ob first.tensorField.val
         let strain:=chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
           (finiteNormalMean Finset.univ means).field)
         let tri:=fun z=>∑j:Fin(p+1),d^j.val • ∑l∈Finset.range(p-j.val+1),d^l •
@@ -13164,7 +13201,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
           (iteratedFDerivWithin ℝ k tri ob.target) ob.target := by
   classical
   intro stages
-  obtain ⟨P,support,germs,placed⟩:=E₀.physical_diagonal_placement_with_germs R order C
+  obtain ⟨P,support,germs,placed⟩:=E₀.physical_diagonal_placement_with_germs_from R first order C
   refine ⟨fun j=>P j.val,fun j=>support j.val,fun j=>germs j.val,?_⟩
   intro d o ob means target strain tri
   have equal:EqOn (target-strain) tri ob.target:=by
@@ -13186,7 +13223,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
         exact Finset.sum_congr rfl (fun i _=>(((stages _).contribution R E₀ order _ _ C i).property _).eq (inverseChartTangent ob z u) (inverseChartTangent ob z v))
       · intro u v
         split_ifs
-        · exact (site.demand.property _).eq _ _
+        · exact (first.tensorField.property _).eq _ _
         · rfl
       · have law:=(placed k o).1 hz
         by_cases hk:k=0
@@ -13233,6 +13270,23 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
     rw [Fin.sum_univ_succ]
     simp [T]
   exact ⟨equal,fun k=>equal.iteratedFDerivWithin (𝕜:=ℝ) k⟩
+
+theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p:ℕ) (C:ℝ) :
+    let stages:=E₀.sharedTargets R order C
+    ∃P:Fin(p+1)→↥E₀.labels→QuarticMeanField n M,
+      (∀j i,tsupport (P j i).field⊆tsupport (E₀.amplitude R i)) ∧
+      (∀j,E₀.PlacedMaterialGerms R order j.val C (stages j.val).tensorField (P j)) ∧
+      ∀ (d:ℝ) (o:L),
+        let ob:=site.chart o
+        let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j))
+        let target:=chartTensorField ob site.demand.val
+        let strain:=chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
+          (finiteNormalMean Finset.univ means).field)
+        let tri:=fun z=>∑j:Fin(p+1),d^j.val • ∑l∈Finset.range(p-j.val+1),d^l •
+          ∑i:↥E₀.labels,chartTensorField ob ((stages j.val).contribution R E₀ order j.val l C i).val z
+        EqOn (target-strain) tri ob.target ∧ ∀k:ℕ,EqOn (iteratedFDerivWithin ℝ k (target-strain) ob.target)
+          (iteratedFDerivWithin ℝ k tri ob.target) ob.target :=
+  E₀.triangular_physical_leading_with_germs_from R (E₀.initialTarget R) order p C
 
 theorem ReachedGaussianPartition.triangular_physical_leading (order p:ℕ) (C:ℝ) :
     let stages:=E₀.sharedTargets R order C
@@ -18859,6 +18913,28 @@ private theorem ReachedGaussianPartition.observed_triangle_at (order p:ℕ) (C:�
 
 /-- The placed normal fields are fixed before the width and the choice of
 band. Both degree expansions use these same fields. -/
+noncomputable def ReachedGaussianPartition.triangleFieldsFrom (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) :
+    Fin(p+1)→↥E₀.labels→QuarticMeanField n M :=
+  (E₀.triangular_physical_leading_with_germs_from R first order p C).choose
+
+
+/-- The canonical fields retain the local formula of the same normal
+placement used in their tensor identity. No second existential choice is made. -/
+theorem ReachedGaussianPartition.triangleFieldsFrom_germs (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) :
+    ∀ j:Fin(p+1), E₀.PlacedMaterialGerms R order j.val C
+      (E₀.sharedTargetsFrom R first order C j.val).tensorField (E₀.triangleFieldsFrom R first order p C j) :=
+  (E₀.triangular_physical_leading_with_germs_from R first order p C).choose_spec.2.1
+
+theorem ReachedGaussianPartition.triangleFieldsFrom_support (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) :
+    ∀ (j:Fin(p+1)) i,tsupport (E₀.triangleFieldsFrom R first order p C j i).field ⊆
+      tsupport (E₀.amplitude R i) :=
+  (E₀.triangular_physical_leading_with_germs_from R first order p C).choose_spec.1
+
+noncomputable def ReachedGaussianPartition.triangleMeanFrom (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C d:ℝ) :
+    QuarticMeanField n M :=
+  finiteNormalMean Finset.univ (fun j:Fin(p+1)=>materialScaledMean (d^j.val)
+    (finiteNormalMean Finset.univ (E₀.triangleFieldsFrom R first order p C j)))
+
 noncomputable def ReachedGaussianPartition.triangleFields (order p:ℕ) (C:ℝ) :
     Fin(p+1)→↥E₀.labels→QuarticMeanField n M :=
   (E₀.triangular_physical_leading_with_germs R order p C).choose
