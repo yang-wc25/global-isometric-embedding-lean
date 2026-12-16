@@ -132,10 +132,8 @@ theorem final_price (site : Site) (T : Tensor) (N : ℕ) (d : Pos)
 #print axioms final_price
 
 /-- Local prices are for an arbitrary normalized *global* tensor at
-the preceding width. The same physical band has to pass the remaining
-tests and produce the next tensor. -/
-/-- The actual first step is at the prescribed demand. Later steps run
-on the normalized defect of the already chosen predecessor. -/
+the preceding width. At birth the tensor is the prescribed demand;
+later steps run on the normalized defect of the already chosen predecessor. -/
 theorem realize_bands_from_origin {depth : ℕ} (positive : 0 < depth) (site : Site)
     (r : ℝ) (pos : 0 < r) (C : ℝ)
     (order : Fin (depth+1) → ℕ) (width : Fin (depth+1) → Pos)
