@@ -36910,6 +36910,153 @@ theorem MaterialHaarRoom.ordinary_kernel_recipe_price
   · rw [recipe.2]
     exact charge er (-(2:ℝ)⁻¹) (by norm_num [Real.norm_eq_abs])
 
+/-- Pay the two actual complementary profiles from the incoming field
+and the actual scalar action, without a second application of the row
+inverse or a new spectral factor. -/
+theorem MaterialHaarRoom.ordinary_kernel_recipe_input_action_price
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : Model) (t : body (P.sheet j) (P.arity j))
+    (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ Model)
+    (u : SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ))
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+    {fee actionPrice : ℝ} (bound : ‖T‖ ≤ fee)
+    (recipe : P.OrdinaryKernelRecipe j c t T u A B a b) (k l : ℕ)
+    (paid : SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 A B) ≤ actionPrice) :
+    let K := (N₁.row c).ker
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    SchwartzMap.seminorm ℝ k l a+SchwartzMap.seminorm ℝ k l b ≤
+      (fee/2)*(‖im‖+‖re‖)*(SchwartzMap.seminorm ℝ k l u+actionPrice) := by
+  intro K re im
+  let action := P.ordinaryKernelAction j c t 2 A B
+  let er := SchwartzMap.postcompCLM re u-SchwartzMap.postcompCLM re action
+  let ei := SchwartzMap.postcompCLM im u-SchwartzMap.postcompCLM im action
+  let p : Seminorm ℝ (SchwartzMap Model (StrongDual ℝ K)) := SchwartzMap.seminorm ℝ k l
+  let s : Seminorm ℝ (SchwartzMap Model (K→L[ℝ]ℂ)) := SchwartzMap.seminorm ℝ k l
+  have price (W : (K→L[ℝ]ℂ) →L[ℝ] StrongDual ℝ K) :
+      p (SchwartzMap.postcompCLM W u-SchwartzMap.postcompCLM W action) ≤ ‖W‖*(s u+actionPrice) := by
+    apply (map_sub_le_add p _ _).trans
+    have hU := schwartz_seminorm_postcompCLM_le W u k l
+    have hA := (schwartz_seminorm_postcompCLM_le W action k l).trans
+      (mul_le_mul_of_nonneg_left paid (norm_nonneg W))
+    exact (add_le_add hU hA).trans_eq (by change ‖W‖*s u+‖W‖*actionPrice=‖W‖*(s u+actionPrice); ring)
+  have hF : 0 ≤ fee/2 := div_nonneg ((norm_nonneg T).trans bound) (by norm_num)
+  obtain ⟨hA,hB⟩ := P.ordinary_kernel_recipe_price j c t T u A B a b bound recipe k l
+  change SchwartzMap.seminorm ℝ k l a+SchwartzMap.seminorm ℝ k l b ≤
+    (fee/2)*(‖im‖+‖re‖)*(s u+actionPrice)
+  calc
+    _ ≤ (fee/2)*p ei+(fee/2)*p er := add_le_add hA hB
+    _ ≤ (fee/2)*(‖im‖*(s u+actionPrice))+(fee/2)*(‖re‖*(s u+actionPrice)) :=
+      add_le_add (mul_le_mul_of_nonneg_left (price im) hF) (mul_le_mul_of_nonneg_left (price re) hF)
+    _ = _ := by ring
+
+#print axioms MaterialHaarRoom.ordinary_kernel_recipe_input_action_price
+
+/-- Buy the Cartesian differentiation and multiplication rectangle before
+any kernel or Gaussian column is chosen. The variable coefficients below
+are the actual full-kernel row covectors, not two scalar test evaluations. -/
+private theorem ordinary_full_kernel_row_rectangle (k l : ℕ) :
+    ∃ rect : Finset (ℕ × ℕ), ∃ C : ℝ, 0 ≤ C ∧
+      ∀ {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+        (m : ℝ) (x f : Fin n → K →L[ℝ] ℂ) (A : SchwartzMap Model ℂ),
+        SchwartzMap.seminorm ℂ k l (ordinaryFullRow m x f A) ≤
+          C*((∑ i, ‖x i‖)+abs m*(∑ i, ‖f i‖))*
+            (rect.sup (schwartzSeminormFamily ℂ Model ℂ)) A := by
+  classical
+  let p : Seminorm ℂ (SchwartzMap Model ℂ) := SchwartzMap.seminorm ℂ k l
+  let op := fun q : Bool × Fin n =>
+    if q.1 then lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (axisₛ q.2)
+    else SchwartzMap.smulLeftCLM ℂ (fun y : Model => (y q.2 : ℂ))
+  let bill := (Finset.univ : Finset (Bool × Fin n)).sup (fun q => p.comp (op q).toLinearMap)
+  have continuousP : Continuous p := (schwartz_withSeminorms ℂ Model ℂ).continuous_seminorm (k,l)
+  have continuousBill : Continuous bill :=
+    Seminorm.continuous_finsetSup fun q _ => continuousP.comp (op q).continuous
+  obtain ⟨rect,C,_,pay⟩ := Seminorm.bound_of_continuous
+    (schwartz_withSeminorms ℂ Model ℂ) bill continuousBill
+  refine ⟨rect,C,C.property,?_⟩
+  intro K _ _ m x f A
+  let q : Seminorm ℂ (SchwartzMap Model (K →L[ℝ] ℂ)) := SchwartzMap.seminorm ℂ k l
+  let R := (rect.sup (schwartzSeminormFamily ℂ Model ℂ)) A
+  let attach := fun (L : K →L[ℝ] ℂ) =>
+    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L)
+  have localBound (i : Bool × Fin n) : p (op i A) ≤ (C:ℝ)*R := by
+    have h : p (op i A) ≤ bill A :=
+      Seminorm.le_finset_sup_apply (p:=fun b : Bool × Fin n => p.comp (op b).toLinearMap)
+        (i:=i) (Finset.mem_univ i)
+    exact h.trans (pay A)
+  have coeff (L : K →L[ℝ] ℂ) (g : SchwartzMap Model ℂ) : q (attach L g) ≤ ‖L‖ * p g := by
+    let S := ((ContinuousLinearMap.id ℂ ℂ).smulRight L).restrictScalars ℝ
+    have hS : ‖S‖ ≤ ‖L‖ := by
+      apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg L)
+      intro z
+      change ‖z • L‖ ≤ ‖L‖*‖z‖
+      exact (norm_smul_le z L).trans_eq (mul_comm _ _)
+    have h := schwartz_seminorm_postcompCLM_le S g k l
+    change q (attach L g) ≤ ‖S‖*p g at h
+    exact h.trans (mul_le_mul_of_nonneg_right hS (apply_nonneg _ _))
+  have sum (b : Bool) (L : Fin n → K →L[ℝ] ℂ) :
+      q (∑ i,attach (L i) (op (b,i) A)) ≤ (∑ i, ‖L i‖)*((C:ℝ)*R) := by
+    rw [Finset.sum_mul]
+    exact (Finset.map_sum_le_sum q _ _).trans (Finset.sum_le_sum fun i _ =>
+      (coeff (L i) (op (b,i) A)).trans (mul_le_mul_of_nonneg_left (localBound (b,i)) (norm_nonneg _)))
+  have row : ordinaryFullRow m x f A =
+      (∑ i,attach (x i) (op (true,i) A)) - (Complex.I*(m:ℂ)) • (∑ i,attach (f i) (op (false,i) A)) := by
+    simp only [ordinaryFullRow,op,if_pos rfl,Bool.false_eq_true,if_false] <;> rfl
+  have absM : ‖Complex.I*(m:ℂ)‖ = abs m := by rw [norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
+  change q (ordinaryFullRow m x f A) ≤ _
+  rw [row]
+  apply (map_sub_le_add q _ _).trans
+  rw [map_smul_eq_mul,absM]
+  exact (add_le_add (sum true x)
+    (mul_le_mul_of_nonneg_left (sum false f) (abs_nonneg m))).trans_eq (by ring)
+
+/-- The same Cartesian rectangle prices both full actions used to form
+the real and imaginary residual. Their linear maps are the actual
+frozen columns on the whole kernel, including the row derivative. -/
+theorem exists_material_ordinary_kernel_action_rectangle :
+    ∃ (rect : ℕ → ℕ → Finset (ℕ × ℕ)) (cost : ℕ → ℕ → ℝ), (∀ k l, 0 ≤ cost k l) ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+        {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+        {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+        (j : Fin P.count) (c : Model) (t : body (P.sheet j) (P.arity j)),
+        let field := P.original j
+        let pt := (c,field.offset c+P.samplingRadius • t.val)
+        let columns := ordinaryColumnsOnKernel N₁.stress (N₁.metric c) P.basis (N₁.row c)
+          (fderiv ℝ N₁.row c) (field.frequency pt) (field.angular.right pt)
+        let negative := fun L : (N₁.row c).ker →L[ℝ] ℂ => Complex.conjCLE.toContinuousLinearMap.comp L
+        let colCost := max ((∑ i, ‖columns.1 i‖)+2*(∑ i, ‖columns.2 i‖))
+          ((∑ i, ‖negative (columns.1 i)‖)+2*(∑ i, ‖negative (columns.2 i)‖))
+        ∀ (A B : SchwartzMap Model ℂ) (k l : ℕ),
+          SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 A B) ≤ cost k l * colCost *
+            (((rect k l).sup (schwartzSeminormFamily ℂ Model ℂ)) A +
+              ((rect k l).sup (schwartzSeminormFamily ℂ Model ℂ)) B) := by
+  classical
+  choose rect C nonneg buy using fun k l => ordinary_full_kernel_row_rectangle (n:=n) k l
+  refine ⟨rect,C,nonneg,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P j c t field pt columns negative colCost A B k l
+  let left := ordinaryFullRow 2 columns.1 columns.2 A
+  let right := ordinaryFullRow 2 (fun i => negative (columns.1 i)) (fun i => negative (columns.2 i)) B
+  let sem : Seminorm ℂ (SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ)) := SchwartzMap.seminorm ℂ k l
+  let inSem := (rect k l).sup (schwartzSeminormFamily ℂ Model ℂ)
+  have aPrice := buy k l 2 columns.1 columns.2 A
+  have bPrice := buy k l 2 (fun i => negative (columns.1 i)) (fun i => negative (columns.2 i)) B
+  rw [abs_of_pos (by norm_num : (0:ℝ)<2)] at aPrice bPrice
+  change sem (left+right) ≤ C k l*colCost*(inSem A+inSem B)
+  apply (map_add_le_add sem _ _).trans
+  have x := aPrice.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (le_max_left _ _) (nonneg k l)) (apply_nonneg inSem A))
+  have y := bPrice.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (le_max_right _ _) (nonneg k l)) (apply_nonneg inSem B))
+  exact (add_le_add x y).trans_eq (by ring)
+
+#print axioms exists_material_ordinary_kernel_action_rectangle
+
 /-- The common output of the actual recurrence, independent of how the
 right section was certified. The angular slot and node stay in its type. -/
 abbrev MaterialOrdinaryKernelSeriesVisitAt
