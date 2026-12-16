@@ -130,6 +130,67 @@ theorem physical_shift_window (offset : X → Z) (W : Set X)
     obtain ⟨p,eq⟩ := point_of_ray K convex zero L ρ θ t ht
     exact ⟨hx,by rw [← eq]; exact inside x hx p⟩
 
+private theorem physical_radial_hessian_form (a : ℝ) (H : Matrix (Fin n) (Fin n) ℂ)
+    (part : ℂ →L[ℝ] ℝ) :
+    markHessianForm (a • H) (EuclideanSpace.equiv (Fin n) ℝ) part =
+      a • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
+  ext u v
+  simp [markHessianForm,materialPhaseBilinear,Matrix.smul_apply,map_smul,Finset.mul_sum,
+    smul_eq_mul,mul_left_comm,mul_assoc,mul_comm]
+
+/-- Read the same radially lifted sheet on the original normal chart.
+This is the meaning of the five Gaussian coefficients consumed by the
+broad mark; neither the chart nor its kernel frame is re-elected. -/
+theorem physical_radial_read {Z' : Type*}
+    [NormedAddCommGroup Z'] [NormedSpace ℝ Z'] [FiniteDimensional ℝ Z']
+    [MeasurableSpace Z'] [BorelSpace Z']
+    {ξ' : X × Z' → StrongDual ℝ X} {o' : X × Z'}
+    (lift : NativeAngularField «D» basis dC ξ' o')
+    (offset : X → Z) (liftOffset : X → Z') (z : X) (u : Z) (v : Z')
+    (rad c : ℝ)
+    (frequency : ξ' (z,liftOffset z+v) = rad • ξ (z,offset z+u))
+    (right : lift.right (z,liftOffset z+v) = fun i => c • field.right (z,offset z+u) i)
+    (hessian : lift.hessian (z,liftOffset z+v) = rad • field.hessian (z,offset z+u)) :
+    let old := field.physicalShape offset z u
+    lift.physicalShape liftOffset z v =
+      (rad • old.1, rad • old.2.1, rad • old.2.2.1,
+        (rad*c) • old.2.2.2.1, (rad*c) • old.2.2.2.2) ∧
+    ‖lift.right (z,liftOffset z+v)‖ = ‖c‖ * ‖field.right (z,offset z+u)‖ := by
+  intro old
+  have ground (i : Fin 2) :
+      lift.realGround i (z,liftOffset z+v) = (rad*c) • field.realGround i (z,offset z+u) := by
+    change «D».groundVector z (ξ' (z,liftOffset z+v)) (lift.right (z,liftOffset z+v) i) = _
+    rw [frequency,right]
+    simp [NativeAngularField.realGround,NormalMeanChart.groundVector,NormalMeanChart.primaryVector,
+      metricRowCoefficient,mixedStressCovector,ContinuousLinearMap.smul_comp,smul_smul,mul_comm]
+  constructor
+  · simp only [physicalShape,old,frequency,hessian,physical_radial_hessian_form,ground]
+  · rw [right]
+    exact norm_smul c _
+
+/-- The actual polynomial placed on a broad sheet uses the five transported
+coefficients from the same point. Width and lattice weight are unchanged. -/
+theorem physical_radial_broad_mark {Z' : Type*}
+    [NormedAddCommGroup Z'] [NormedSpace ℝ Z'] [FiniteDimensional ℝ Z']
+    [MeasurableSpace Z'] [BorelSpace Z']
+    {ξ' : X × Z' → StrongDual ℝ X} {o' : X × Z'}
+    (lift : NativeAngularField «D» basis dC ξ' o')
+    (offset : X → Z) (liftOffset : X → Z') (z : X) (u : Z) (v : Z')
+    (rad c : ℝ)
+    (frequency : ξ' (z,liftOffset z+v) = rad • ξ (z,offset z+u))
+    (right : lift.right (z,liftOffset z+v) = fun i => c • field.right (z,offset z+u) i)
+    (hessian : lift.hessian (z,liftOffset z+v) = rad • field.hessian (z,offset z+u))
+    (s : ℕ) (d : {x : ℝ // 0 < x}) :
+    let old := field.physicalShape offset z u
+    broadMark s d (lift.physicalShape liftOffset z v) =
+      broadMark s d (rad • old.1, rad • old.2.1, rad • old.2.2.1,
+        (rad*c) • old.2.2.2.1, (rad*c) • old.2.2.2.2) := by
+  intro old
+  exact congrArg (broadMark s d)
+    (field.physical_radial_read lift offset liftOffset z u v rad c frequency right hessian).1
+
+#print axioms physical_radial_read
+#print axioms physical_radial_broad_mark
 #print axioms physicalShape
 #print axioms physical_shift_window
 end NativeAngularField
