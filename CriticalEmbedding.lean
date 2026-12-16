@@ -6455,6 +6455,102 @@ theorem ReachedGaussianPartition.paid_plain_first_position_match
 #print axioms ReachedGaussianPartition.paid_plain_first_position_match
 
 
+/-- The old unweighted position uses the exact same 2/d₀² clock as the
+new return. This reads the ground profile tariff before multiplying by
+the physical partition amplitude. -/
+set_option backward.isDefEq.respectTransparency false in
+theorem charged_gaussian_position_slow_pair
+    (J : ℕ) (d : OffsetPos) (c : X) (ρ floor cap : ℝ) (floorPos : 0<floor)
+    (speed : ρ∈Icc (0:ℝ) 1) (unit : (d:ℝ)≤1)
+    (mk : PolynomialMark (Fin 1) n (criticalDim n)) (width : mk.width=(d:ℝ))
+    (tuple : ‖(mk.frequency,(mk.damping,(mk.chirp,(mk.realCoeff 0,mk.imagCoeff 0))))‖≤cap)
+    (damping : ∀ y:X,floor*‖y‖^2≤mk.damping y y)
+    (U V : X→Y) (O:Set X)
+    (read : ∀ y∈O,
+      let menu:=groundParameterMenu n floor cap floorPos
+      let A:=fun side:Bool↦mk.chartAmplitude menu.cutoff menu.coordinate menu.grade menu.powers true side ρ
+      U y=GaussianPrimary.realPosition mk.frequency (A false) (A true) c d y ∧
+      V y=GaussianPrimary.imagPosition mk.frequency (A false) (A true) c d y) :
+    let menu:=groundParameterMenu n floor cap floorPos
+    let K:ℝ:=(2:ℝ)^(J+1)*(menu.positionPrice (J+1):ℝ)
+    SlowPair J (registeredPrimaryWidth d) c mk.frequency O U V K := by
+  classical
+  intro menu K
+  let b:=registeredPrimaryWidth d
+  let mk₀:={mk with weight:=0}
+  let par:=normalizedGroundParameter 1 mk₀
+  have inBounds : par∈menu.parameters := normalizedGroundParameter_mem 1 floor cap mk₀ one_pos
+    (by change |mk.width|≤1; simpa only [width,abs_of_pos d.property] using unit)
+    (by change |(0:ℝ)|≤1; norm_num) tuple damping
+  have markEq : menu.mark par = mk₀ := by
+    change parameterMark (normalizedGroundParameter 1 mk₀)=_
+    simpa only [div_one] using normalizedGroundParameter_mark 1 mk₀
+  have bound (side:Bool) := (menu.paid (J+1) speed inBounds (univ:Set X)).2 true side
+  let A := fun side:Bool↦mk.chartAmplitude menu.cutoff menu.coordinate menu.grade menu.powers true side ρ
+  let G := fun side:Bool↦growingPrimaryProfile mk menu.cutoff menu.coordinate menu.grade menu.powers true side ρ
+  let F := fun side:Bool↦GaussianPrimary.positionAmplitude (A side) c d
+  have bought (side:Bool) :
+      ForcingJet (J+1) (⟨1,one_pos⟩:OffsetPos) univ univ (G side) (menu.positionPrice (J+1):ℝ) := by
+    have field:=bound side
+    rw [markEq] at field
+    exact field
+  have b2 : (b:ℝ)≤2*(d:ℝ) := by
+    nlinarith only [registeredPrimaryWidth_sq d,d.property,sq_nonneg (d:ℝ)]
+  have squareWidth : (d:ℝ)^2≤(b:ℝ)^2 := by
+    rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
+    linarith only [sq_nonneg (d:ℝ)]
+  have price (side:Bool) : ForcingJet (J+1) b O O (F side) ((b:ℝ)^2*K) := by
+    let affine:=fun y:X↦-(d:ℝ)⁻¹ • c+(d:ℝ)⁻¹ • y
+    have formula : F side = fun y:X↦(d:ℝ)^2 • G side (affine y) := by
+      funext y
+      have eq : affine y = GaussianPrimary.offset c d y := by simp [affine,GaussianPrimary.offset,smul_sub,neg_smul,sub_eq_add_neg,add_comm]
+      rw [eq]
+      rfl
+    rw [formula]
+    have sm : ContDiff ℝ ∞ (G side) := contDiffOn_univ.mp (bought side).smooth
+    have sm' : ContDiff ℝ ∞ (fun y:X↦(d:ℝ)^2 • G side (affine y)) :=
+      (sm.comp (contDiff_const.add (contDiff_id.const_smul _))).const_smul _
+    have nn : 0≤(menu.positionPrice (J+1):ℝ) := (bought side).budget.2.1
+    refine ⟨sm'.contDiffOn,sm'.contDiffOn.of_le (by simp),by dsimp only [K]; positivity,?_⟩
+    intro k hk y hy
+    rw [iteratedFDeriv_const_smul_apply ((sm.comp
+      (contDiff_const.add (contDiff_id.const_smul (d:ℝ)⁻¹))).contDiffAt.of_le (by simp)),
+      Correction.Phase1.affine_material_source_jet isOpen_univ k (sm.contDiffOn.of_le (by simp))
+        (-(d:ℝ)⁻¹ • c) (d:ℝ)⁻¹ y (mem_univ _),
+      norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg (d:ℝ)),abs_pow,
+      abs_of_nonneg (inv_nonneg.mpr d.property.le)]
+    have vc : ‖iteratedFDeriv ℝ k (G side) (affine y)‖≤(menu.positionPrice (J+1):ℝ) := by
+      simpa only [one_pow,one_mul] using (bought side).budget.2.2 k hk (affine y) trivial
+    have factor : ((b:ℝ)*(d:ℝ)⁻¹)^k≤(2:ℝ)^(J+1) := by
+      have div : (b:ℝ)*(d:ℝ)⁻¹≤2 := by rw [←div_eq_mul_inv]; exact (div_le_iff₀ d.property).mpr b2
+      exact (pow_le_pow_left₀ (by positivity) div k).trans (pow_le_pow_right₀ (by norm_num) hk)
+    calc
+      _ = (d:ℝ)^2*(((b:ℝ)*(d:ℝ)⁻¹)^k*‖iteratedFDeriv ℝ k (G side) (affine y)‖) := by
+        rw [mul_pow]; ring
+      _ ≤ (b:ℝ)^2*K := mul_le_mul squareWidth
+        (mul_le_mul factor vc (norm_nonneg _) (by positivity)) (by positivity) (sq_nonneg _)
+  have samePhase (y:X) :
+      doubleVisitPhase b c mk.frequency y =
+        Complex.exp (((GaussianPrimary.phase mk.frequency c y/(d:ℝ)^2:ℝ):ℂ)*Complex.I) := by
+    unfold doubleVisitPhase
+    rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+      (fun _ : Unit↦fun y↦mk.frequency (y-c)) (fun _ : Unit↦(b:ℝ)^2)) y]
+    have arg : (2:ℝ)*(mk.frequency (y-c)/(b:ℝ)^2)=GaussianPrimary.phase mk.frequency c y/(d:ℝ)^2 := by
+      rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
+      dsimp only [GaussianPrimary.phase]
+      field_simp [d.property.ne'] <;> ring
+    simp [show (2:ℤ)≠0 by norm_num,arg,mul_div_assoc,mul_comm Complex.I]
+  refine ⟨F false,F true,price false,price true,?_⟩
+  intro y hy
+  obtain ⟨re,im⟩:=read y hy
+  rw [re,im,samePhase]
+  constructor <;> ext j <;>
+    simp [F,GaussianPrimary.realPosition,GaussianPrimary.imagPosition,Complex.mul_re,Complex.mul_im] <;> ring
+
+#print axioms charged_gaussian_position_slow_pair
+
+
+
 end PaidWideOrdinaryOffsets
 
 end SampledPureReturn
@@ -7444,6 +7540,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       |(history_fine_masks n ℓ need).choose|+|V|+|ν|
     let firstCost := positionGatePrice pTail floor (1/4:ℝ) 1
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
+    let nominal := (2:ℝ)^(J+1)*((groundParameterMenu n floor cap lower).positionPrice (J+1):ℝ)
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
@@ -7573,6 +7670,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (∀ y∈e.target,
           old.realPosition θ (e.symm y)=GaussianPrimary.realPosition mark.frequency (amp false) (amp true) c d y ∧
           old.imagPosition θ (e.symm y)=GaussianPrimary.imagPosition mark.frequency (amp false) (amp true) c d y) ∧
+        SlowPair J b c ξ O (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) nominal ∧
         ∃ (F H : ℕ→M→Y) (plainF plainH : M→Y),
           (∀ p:Fin (ℓ+1), ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val) ∧
             ContMDiff IM 𝓘(ℝ,Y) ∞ (H p.val) ∧
@@ -7605,7 +7703,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   refine ⟨inverse,action,?_⟩
-  intro stage par angle ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B marks V ν Bmatch firstCost
+  intro stage par angle ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal
   have imm:0<cG := mul_pos (sq_pos_of_pos scale.property) (sq_pos_of_pos αpos)
   have g0:0≤G₀ := mul_nonneg scale.property.le (zero_le_one.trans (le_max_right _ _))
   have r0:0≤R₀ := mul_nonneg (Finset.sum_nonneg fun _ _↦norm_nonneg _) rowNN
@@ -7717,7 +7815,23 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   intro e G idn carrier rightMark K₀ ampPrice cut lift ρ oldG originalBand powered θ mark amp old
   have oldPosition := (partition.charged_plain_position_at_first_mark R i order par originalBand j
     ⟨c,inRoom⟩ atoms l admitted).2
-  refine ⟨oldPosition,?_⟩
+  have oldNominal : SlowPair J b c ξ O (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) nominal := by
+    have form := gauss i c hc j P.samplingRadius ⟨P.radius_pos.le,le_rfl⟩ t (d:ℝ)
+    have scaled : (h^par.β)∈Icc (0:ℝ) 1 :=
+      ⟨(Real.rpow_pos_of_pos site.positive _).le,Real.rpow_le_one site.positive.le site.small par.beta_pos.le⟩
+    have d1 : (d:ℝ)≤1 := (clock.trans (Real.sqrt_le_sqrt
+      (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le))).trans_eq (by norm_num)
+    have frequency : mark.frequency=ξ := by
+      simp only [mark,MaterialHaarRoom.sheetPolynomial,one_smul,ξ] <;> rfl
+    have read := charged_gaussian_position_slow_pair J d c (h^par.β) floor cap lower scaled d1 mark
+      rfl form.2 form.1 (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) O (by
+        intro y hy
+        have hyT := N.inside (P.inDomain (obs hy))
+        simpa only [Function.comp_apply,amp,oldG,
+          show (groundParameterMenu n floor cap lower).cutoff=(oldG.menu j).cutoff from (cutEq i).symm]
+          using oldPosition y hyT)
+    simpa only [frequency,nominal] using read
+  refine ⟨oldPosition,oldNominal,?_⟩
   have sameScene : PhysicalSourceRowGeometry N.stress site.σ
       (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
       (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
