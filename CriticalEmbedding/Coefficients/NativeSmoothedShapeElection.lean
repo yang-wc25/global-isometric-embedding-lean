@@ -42868,17 +42868,27 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
 
 /-- The retuning purchase, retained only on the density-observer lane.
 The scalar and these finite per-stage units precede ceilings and reached rooms. -/
-def RadialRetunedSelection (keep : Bool) (use : ℝ → (ℕ→ℕ→ℝ≥0) → Prop) : Prop :=
-  if keep then ∃ C>0,∃ unit,use C unit else use 0 (fun _ _=>0)
+def RadialRetunedSelection (keep : Bool) (scalar:ℝ) (use : ℝ → (ℕ→ℕ→ℝ≥0) → Prop) : Prop :=
+  if keep then 0<scalar ∧ ∃ unit,use scalar unit else use 0 (fun _ _=>0)
 
-private theorem RadialRetunedSelection.map (keep : Bool)
+private theorem RadialRetunedSelection.map (keep : Bool) (scalar:ℝ)
     {P Q : ℝ → (ℕ→ℕ→ℝ≥0) → Prop}
-    (step : ∀ C units,P C units → Q C units) (bought : RadialRetunedSelection keep P) :
-    RadialRetunedSelection keep Q := by
+    (step : ∀ C units,P C units → Q C units) (bought : RadialRetunedSelection keep scalar P) :
+    RadialRetunedSelection keep scalar Q := by
   cases keep
   · exact step 0 (fun _ _=>0) bought
-  · obtain ⟨C,positive,unit,use⟩:=bought
-    exact ⟨C,positive,unit,step C unit use⟩
+  · obtain ⟨positive,unit,use⟩:=bought
+    exact ⟨positive,unit,step scalar unit use⟩
+
+/-- The normalization scalar is that of the original prepaid template.
+It is fixed by the quote, independently of all reached fields and rooms. -/
+noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.retunedDensityScalar
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁) : ℝ :=
+  let raw:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+  have nn:0≤raw:=by
+    dsimp only [raw]
+    exact add_nonneg (((zero_le_one.trans (le_max_right _ _)).trans (le_max_right _ _))) zero_le_one
+  (anchors.exists_retuned_physical_template_prices raw (γ/2) 1 nn (half_pos quote.margin_pos) zero_le_one).choose
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver
     (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ) (observer : ℕ→ℕ) (L α₀ : ℝ)
@@ -43014,7 +43024,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                  (d/(w:ℝ))*physicalSharedTailPrice depth birthPrice≤1/2 →
                ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:(E₀.equation R i).domain),
                  E₀.RetunedAdjacentSlot R (E₀.initialTarget R) order p scalar schedulePar band d space i a c)
-    RadialRetunedSelection density.isSome use
+    RadialRetunedSelection density.isSome quote.retunedDensityScalar use
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithOrders
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
@@ -44325,9 +44335,11 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   have rawNonneg : 0≤rawBound := by
     dsimp only [rawBound]
     exact add_nonneg (((zero_le_one.trans (le_max_right _ _)).trans (le_max_right _ _))) zero_le_one
-  obtain ⟨retunedScalar,retunedPos,retunedBooking⟩ :=
-    anchors.exists_retuned_physical_template_prices rawBound (γ/2) 1 rawNonneg
-      (half_pos quote.margin_pos) zero_le_one
+  let booked:=anchors.exists_retuned_physical_template_prices rawBound (γ/2) 1 rawNonneg
+    (half_pos quote.margin_pos) zero_le_one
+  let retunedScalar:=quote.retunedDensityScalar
+  have retunedPos:0<retunedScalar:=booked.choose_spec.1
+  have retunedBooking:=booked.choose_spec.2
   choose retunedUnit retunedPaid using fun (stage depth : ℕ) =>
     retunedBooking depth (fun _=>max 1 ((density.getD (fun _=>(0,0))) stage).1)
       (fun _=>le_max_left _ _) 1 zero_le_one
@@ -44336,7 +44348,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   suffices ready : use retunedScalar retunedUnit by
     cases density
     · exact ready
-    · exact ⟨retunedScalar,retunedPos,retunedUnit,ready⟩
+    · exact ⟨retunedPos,retunedUnit,ready⟩
   obtain ⟨slow,jointCost,unit,slowZero,jointZero,_,slowOne,slot,slots,states⟩:=run
   let costs:=fun stage=>quote.radialStageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
   have zeroEntry : physicalSharedDensityEntry (parAt 0) 32 atlas.radius (costs 0) (orders 0)=
@@ -45892,7 +45904,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
   refine MaterialDensitySelection.map keepDensity ?_ densityBook
   intro density selected
   unfold OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver at selected ⊢
-  refine RadialRetunedSelection.map density.isSome ?_ selected
+  refine RadialRetunedSelection.map density.isSome quote.retunedDensityScalar ?_ selected
   intro scalarRetuned unitRetuned proved
   obtain ⟨slow,joint,zero,stagesAt⟩:=proved
   refine ⟨slow,joint,zero,?_⟩
