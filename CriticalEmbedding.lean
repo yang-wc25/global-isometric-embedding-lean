@@ -13190,6 +13190,156 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
+
+noncomputable def nativeScheduledClockWidth {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (h:ℝ) (hp:0<h) (i:Fin levels) : OffsetPos :=
+  ⟨CriticalEmbedding.Feedback.bandWidth par levels h i.val,
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+
+noncomputable def nativeScheduledClockStep {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (h:ℝ) (hp:0<h) (i:Fin levels) : OffsetPos :=
+  ⟨(nativeScheduledClockWidth par h hp i:ℝ)*h^par.β,
+    mul_pos (nativeScheduledClockWidth par h hp i).property (Real.rpow_pos_of_pos hp _)⟩
+
+noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistory [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (gramFee:ℝ) (αCost:ℕ→ℝ) (floor cap:ℝ) (lower:0<floor)
+    {stage levels:ℕ} (levelsPos:0<levels)
+    (par:PhysicalFeedbackParameters n stage) (ℓ J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice:ℝ)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+    (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
+    (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1)
+    (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos)
+    (read:installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ J grade need pTail
+      cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice ag win centers scale scaleSmall blocks
+      metric Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution enter)
+    (p:PhysicalIterationState (n:=n) (M:=M)) (phase:L→Key→X→ℝ) (wave:L→Key→ℝ)
+    (analytic:PhysicalAnalyticState ag centers scale blocks metric Fstar μ L₀ α₀ guard stage p)
+    (entered:p.amplitude≤(enter:ℝ)) :=
+  let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
+    par.β par.beta_pos.le par.fine_width p phase wave
+  let d:Fin levels→OffsetPos:=nativeScheduledClockWidth par site.amplitude site.positive
+  let step:Fin levels→OffsetPos:=nativeScheduledClockStep par site.amplitude site.positive
+  let bandExp:=fun i:Fin levels=>blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+  have coarse (i:Fin levels):blockExponent stage≤bandExp i :=
+    (Endpoint.scheduled_wave_bounds par levelsPos site.positive site.small i.castSucc).1.1
+  have width (i:Fin levels):(d i:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage) :=
+    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (coarse i))
+  fun (owner:M→L)
+      (R:∀x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+        (r*site.amplitude^par.β) x)
+      (partition:ReachedGaussianPartition R)
+      (trace:∀x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
+      (u:OffsetPos) (uUnit:(u:ℝ)≤1)
+      (roomScale:(u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+      (roomWidth:∀x:M,(R x).radius=32*(u:ℝ))
+      (bumps:partition.PhysicalBumps R u)
+      (rows:∀i:↥partition.labels,
+        PurchasedNormalRowBounds (R i.val).normal met (need+2) (R i.val).packet.window (128*(u:ℝ)) row invoice)
+      (order degree slots:ℕ)
+      (arity:∀i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+      (packets:∀i:Fin levels,∀v:Σo:↥partition.labels,partition.chargedGridIndex R o (step i),
+        RadialFixedMomentPacket (arity v.1) degree slots)
+      (halo:ℝ) (haloNN:0≤halo) =>
+  let Node:=Σi:Fin levels,Σo:↥partition.labels,partition.chargedGridIndex R o (step i)×Fin slots
+  let center:=fun a:Node=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+  let own:=fun a:Node=>owner a.2.1.val
+  let zone:=chargedVisibleClusterZone site.chart own center (fun a=>(R a.2.1.val).packet.window) halo
+  let ratio:=fun a:Node=>(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (center a) ∘
+    (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+      (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+  let draw:=fun a:Node=>(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+  fun (safe:∀a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η))
+      (std:∀i:↥partition.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (gauss:∀i:↥partition.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap)
+      (cut:∀i:↥partition.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+      (coarseAdmission:∀i:↥partition.labels,∀a,
+        partition.admitsBand R order par (blockExponent stage) site.amplitude i a) =>
+  have admitted (i:Fin levels) (o:↥partition.labels) (a:Fin (R o.val).packet.count) :
+      partition.admitsBand R order par (bandExp i) site.amplitude o a := by
+    have radius : site.amplitude^(bandExp i/2-par.β)≤site.amplitude^(blockExponent stage/2-par.β) :=
+      Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [coarse i])
+    have native := coarseAdmission o a
+    exact ⟨(width i).trans native.1,(width i).trans native.2.1,radius.trans native.2.2.1,
+      (mul_le_mul_of_nonneg_right radius (zero_le_one.trans (materialCutoffBound_one _ _))).trans native.2.2.2⟩
+  read p phase wave analytic owner R partition trace site.small entered
+    (mul_pos scale.property μpos) (mul_le_one₀ scaleSmall μpos.le μunit)
+    (Clock:=Fin levels) d bandExp coarse (fun _=>rfl) width u uUnit roomScale roomWidth bumps scaleSmall rows
+    step order degree slots arity shape packets halo haloNN safe std gauss cut admitted
+
+noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryAddresses [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (gramFee:ℝ) (αCost:ℕ→ℝ) (floor cap:ℝ) (lower:0<floor)
+    {stage levels:ℕ} (levelsPos:0<levels)
+    (par:PhysicalFeedbackParameters n stage) (ℓ J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice:ℝ)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+    (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
+    (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1)
+    (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos)
+    (read:installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ J grade need pTail
+      cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice ag win centers scale scaleSmall blocks
+      metric Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution enter)
+    (p:PhysicalIterationState (n:=n) (M:=M)) (phase:L→Key→X→ℝ) (wave:L→Key→ℝ)
+    (analytic:PhysicalAnalyticState ag centers scale blocks metric Fstar μ L₀ α₀ guard stage p)
+    (entered:p.amplitude≤(enter:ℝ)) :=
+  let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
+    par.β par.beta_pos.le par.fine_width p phase wave
+  let d:Fin levels→OffsetPos:=nativeScheduledClockWidth par site.amplitude site.positive
+  let step:Fin levels→OffsetPos:=nativeScheduledClockStep par site.amplitude site.positive
+  let bandExp:=fun i:Fin levels=>blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+  have coarse (i:Fin levels):blockExponent stage≤bandExp i :=
+    (Endpoint.scheduled_wave_bounds par levelsPos site.positive site.small i.castSucc).1.1
+  have width (i:Fin levels):(d i:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage) :=
+    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (coarse i))
+  fun (owner:M→L)
+      (R:∀x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+        (r*site.amplitude^par.β) x)
+      (partition:ReachedGaussianPartition R)
+      (trace:∀x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
+      (u:OffsetPos) (uUnit:(u:ℝ)≤1)
+      (roomScale:(u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+      (roomWidth:∀x:M,(R x).radius=32*(u:ℝ))
+      (bumps:partition.PhysicalBumps R u)
+      (rows:∀i:↥partition.labels,
+        PurchasedNormalRowBounds (R i.val).normal met (need+2) (R i.val).packet.window (128*(u:ℝ)) row invoice)
+      (order degree slots:ℕ)
+      (arity:∀i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+      (packets:∀i:Fin levels,∀v:Σo:↥partition.labels,partition.chargedGridIndex R o (step i),
+        RadialFixedMomentPacket (arity v.1) degree slots)
+      (halo:ℝ) (haloNN:0≤halo) =>
+  let Node:=Σi:Fin levels,Σo:↥partition.labels,partition.chargedGridIndex R o (step i)×Fin slots
+  let center:=fun a:Node=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+  let own:=fun a:Node=>owner a.2.1.val
+  let zone:=chargedVisibleClusterZone site.chart own center (fun a=>(R a.2.1.val).packet.window) halo
+  let ratio:=fun a:Node=>(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (center a) ∘
+    (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+      (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+  let draw:=fun a:Node=>(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+  fun (safe:∀a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η))
+      (std:∀i:↥partition.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (gauss:∀i:↥partition.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap)
+      (cut:∀i:↥partition.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+      (coarseAdmission:∀i:↥partition.labels,∀a,
+        partition.admitsBand R order par (blockExponent stage) site.amplitude i a) =>
+  let raw:=OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistory installedBank
+    gramFee αCost floor cap lower levelsPos par ℓ J grade need pTail
+    cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice ag win centers scale scaleSmall blocks metric Fstar smooth
+    μ L₀ α₀ guard μpos μunit initial fee solution enter read p phase wave analytic entered
+    owner R partition trace u uUnit roomScale roomWidth bumps rows order degree slots arity shape packets halo haloNN
+    safe std gauss cut coarseAdmission
+  fun (band:Fin levels) (a:(Σi:↥partition.labels,partition.chargedGridIndex R i (step band))×Fin slots) =>
+    let eqFin:=Fintype.equivFin (partition.chargedGridIndex R a.1.1 (step band))
+    raw band a.1.1 (eqFin a.1.2) a.2
+
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
