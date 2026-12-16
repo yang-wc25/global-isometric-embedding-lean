@@ -45,6 +45,26 @@ private theorem transfer_reserve {P V P' V' : ℝ × ℝ → Rows}
     OriginalOpeningReserve P' V' b g r :=
   hp ▸ hv ▸ h
 
+/-- Identify the two complete tables first. Substitution then transports
+the Gram rank and the independent test rows together. -/
+private theorem rank_of_column_pair {J : Type*} [Fintype J] [DecidableEq J]
+    (A B : Two →ₗ[ℝ] Matrix I J ℝ)
+    (pair : (Fin 2 → Matrix I J ℝ) × (Fin 2 → Matrix I J ℝ))
+    (same : ∀ i : Fin 2, A (Pi.single i 1) = pair.1 i ∧ B (Pi.single i 1) = pair.2 i)
+    (good : let U := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9 ≤ ((phaseRowGram U V).map Complex.re).rank ∧
+        ∃ v : J → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms U V i v)) :
+    let e : Fin 2 → Two := fun i => Pi.single i (1:ℝ)
+    let U := columnsOfRealImag (A (e 0)) (A (e 1))
+    let V := columnsOfRealImag (B (e 0)) (B (e 1))
+    9 ≤ ((phaseRowGram U V).map Complex.re).rank ∧
+      ∃ v : J → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms U V i v) := by
+  have ident : pair = (fun i => A (Pi.single i 1), fun i => B (Pi.single i 1)) :=
+    Prod.ext (funext fun i => (same i).1.symm) (funext fun i => (same i).2.symm)
+  subst pair
+  exact good
+
 set_option maxHeartbeats 900000 in
 /-- Buy the gain radius and the interval simultaneously. The witness on
 the central axis uses the same ordered stresses as the elected high group. -/
@@ -96,19 +116,7 @@ theorem reserve_of_physical_opening
   obtain ⟨A,B,high,common⟩ := compat
   let T₀ := openingReadTable A r₀ ref
   let V₀ := openingReadTable (fun i => B i u) r₀ ref
-  let e₂ : Fin 2 → Two := fun ν => Pi.single ν (1:ℝ)
-  have rank : (let T := columnsOfRealImag (T₀ (e₂ 0)) (T₀ (e₂ 1))
-               let F := columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1))
-               9 ≤ ((phaseRowGram T F).map Complex.re).rank ∧
-                 ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms T F i v)) := by
-    let wins := fun z : (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ) =>
-      let T := columnsOfRealImag (z.1 0) (z.1 1)
-      let F := columnsOfRealImag (z.2 0) (z.2 1)
-      9 ≤ ((phaseRowGram T F).map Complex.re).rank ∧
-        ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms T F i v)
-    have eq : (fun i => T₀ (e₂ i), fun i => V₀ (e₂ i)) = pair :=
-      Prod.ext (funext fun i => (high i).1) (funext fun i => (high i).2)
-    exact Eq.mpr (congrArg wins eq) good
+  have rank := rank_of_column_pair T₀ V₀ pair high good
   obtain ⟨d₂,hd₂,a,c₀,c₁,ind,cross⟩ := elect_original_crossing_rows T₀ V₀ rank
   let oriented : Fin 2 → Two := ![Pi.single 0 (1:ℝ),d₂]
   obtain ⟨ψ,r,l,center,centralL,nearby⟩ := openRows a c₀ c₁ ind
