@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeOrdinaryTensorTransport
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 
@@ -140,8 +141,7 @@ theorem MaterialKernelPatch.ordinary_original_tensor
   intro vec R
   have go := congrArg (fun z => (P.intrinsicStressAtMark b p x hx imm z).val)
     (R.symm_apply_apply vec)
-  exact go.trans ((P.nativeStressAtMark_eq_tensor b p x hx imm vec).trans
-    (P.gaussianLeftTensor_eq_heldTensor b q a ha imm p x hx v).symm)
+  exact go.trans (P.ordinary_stress_transport b q a ha p x hx imm v)
 
 /-- One pair of multilinear maps simultaneously represents the 96 original
 high-group columns and every two-column reading along the opening.
