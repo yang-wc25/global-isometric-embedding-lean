@@ -7097,9 +7097,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape [DecidableEq L]
-    (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee:ℝ}
+    (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee gramFee:ℝ}
     (enterA:δ₁≤aperture) (sectionNN:0≤sectionFee)
     (sectionPay:(cbk.halfRadius rp).RadialSectionPrice aperture sectionFee)
+    (gramNN:0≤gramFee) (gramPay:(cbk.halfRadius rp).RadialOrdinaryPrice aperture gramFee true)
     (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
     ∃ (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)),
@@ -7110,8 +7111,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       (hgrades : ∀ p≤ℓ+1, grade p≤need)
       (ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p)
       (moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β)
-      (cG G₀ R₀ R_B V ν marks lossCap : ℝ)
-      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (mk0:0≤marks) (ls0:0≤lossCap),
+      (cG G₀ R₀ R_B : ℝ) (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀),
+    let marks := (1+r/2)^2*gramFee
+    let V := Real.sqrt (Real.sqrt ((1+r/2)^n))*gramFee
+    let ν := (1+r/2)*gramFee
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧
       ∀ {site:MixedPhysicalSite Key L n M} (owner:M→L)
@@ -7122,12 +7125,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R x) true true)
         (h1 : site.amplitude≤1) (henter : site.amplitude≤(enter:ℝ))
         (σpos : 0<site.σ) (σunit : site.σ≤1)
-        (d u : {v:ℝ // 0<v}) (uUnit : (u:ℝ)≤1)
-        (clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage))
+        (u : {v:ℝ // 0<v}) (uUnit : (u:ℝ)≤1)
         (width : (u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
         (roomWidth:∀ x:M,(R x).radius=32*(u:ℝ))
         (bumps:partition.PhysicalBumps R u) (siteSmall:(site.scale:ℝ)≤1)
-        (step:Fin 2→{v:ℝ // 0<v}) (order degree slots:ℕ)
+        (x:Fin 2→ℝ) (bandLaw:∀ t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
+        (step:Fin 2→{v:ℝ // 0<v}) (spacing:∀ t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
+        (order degree slots:ℕ)
       (arity:∀ i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
       (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
       (packets:∀ t:Fin 2,∀ v:Σi:↥partition.labels,partition.chargedGridIndex R i (step t),
@@ -7160,6 +7164,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       let ξ := field.frequency pt
       let h := site.amplitude
       let ε := h^par.η
+      let d : {v:ℝ // 0<v} := ⟨Real.sqrt (h^(x band)),
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       let b := registeredPrimaryWidth d
       let O := Metric.ball yc (8*(u:ℝ))
       let χ := historyFineMask ℓ c d (h^par.β)
@@ -7168,16 +7174,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       let Q := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
       let chirp := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
       let K := (N.row c).ker
-      let physics := field.angular.physical pt (field.inside c hc t)
-      let tests := fun r:Fin 2 ↦ (⟨field.angular.left pt r,(physics.2.1 r).1⟩ : K)
-      let pair := nativePhysicalPair N.stress (N.metric c) P.basis (N.row c) (fderiv ℝ N.row c)
-        ξ (field.angular.right pt) (field.angular.left pt)
-      let U := sqrtWeightedColumns (phaseImaginaryWeight H₀) pair.1
-      let loss := (1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
-        (1+(2*(|spectralMinus (gramCross U) (gramDet U)|*ε))⁻¹)
       c∈Metric.closedBall yc (6*(u:ℝ)) →
-      (∀ r,‖tests r‖≤marks) → loss≤lossCap*(1+ε⁻¹) →
-      ‖field.angular.right pt‖≤V → ‖ξ‖≤ν →
       materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1) →
       ∀ (F₀ E₀ : ℝ),
       PhysicalSourceRowGeometry j₀ site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
@@ -7255,22 +7252,37 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   refine ⟨inverse,action,?_⟩
-  intro stage par angle ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap
-    imm g0 r0 v0 ν0 mk0 ls0
+  intro stage par angle ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B imm g0 r0 marks V ν
+  have nnV : 0≤V := mul_nonneg (Real.sqrt_nonneg _) gramNN
+  have nnν : 0≤ν := mul_nonneg (by have := half_pos rp; linarith) gramNN
+  have nmarks : 0≤marks := mul_nonneg (sq_nonneg _) gramNN
   obtain ⟨initial,fee,solution,enterProfile,init,paid,use⟩ :=
-    buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap imm g0 r0 v0 ν0 mk0 ls0
+    buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks gramFee imm g0 r0 nnV nnν nmarks gramNN
   obtain ⟨enterStart,startPay⟩ := native_material_plain_startup_gain par angle solution initial (paid 0).1 init
   let enter : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) enterStart,lt_min enterProfile.property enterStart.property⟩
   refine ⟨initial,fee,solution,enter,init,paid,?_⟩
-  intro site owner R partition trace h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
-    step order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
-    band i slot l P N yc key j c atoms t α hc field pt ξ h ε b O χ weighted H₀ Q chirp K physics tests pair U loss
-    hc6 testPaid lossPaid right freq ampCost F₀ E₀ geo cP Gp Rr Rb Fp Ep τ Δ row invoice cg pg wide rows fastGeo
+  intro site owner R partition trace h1 he σpos σunit u uUnit width roomWidth bumps siteSmall
+    x bandLaw step spacing order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
+    band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
+    hc6 ampCost F₀ E₀ geo cP Gp Rr Rb Fp Ep τ Δ row invoice cg pg wide rows fastGeo
+  have clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage) := by
+    apply Real.sqrt_le_sqrt
+    apply Real.rpow_le_rpow_of_exponent_ge site.positive h1
+    rcases bandLaw band with e|e
+    · rw [e]
+    · rw [e]
+      linarith only [par.beta_pos]
+  obtain ⟨freq,right,left,loss⟩ :=
+    (trace i.val).ordinary_price_at_sample (anchors:=bank) enterA gramPay j c hc t
+  have paidLoss := loss ε (Real.rpow_pos_of_pos site.positive _)
+  simp only [CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss] at paidLoss
+  have sameLeft (l:Fin 2) :
+      ‖(⟨field.angular.left pt l, ((field.angular.physical pt (field.inside c hc t)).2.1 l).1⟩ : K)‖≤marks := left l
   have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
     packets halo haloNN safe std gauss band i slot l
   obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,χwide,readback,evolves,sourceFee,profiles⟩ :=
     use site owner R partition h1 (he.trans (min_le_left _ _)) σpos σunit d u uUnit clock width roomWidth bumps siteSmall
-      i order (step band) slot atoms l (std i) hc6 testPaid lossPaid right freq (gauss i) tape ampCost F₀ E₀ geo
+      i order (step band) slot atoms l (std i) hc6 sameLeft paidLoss right freq (gauss i) tape ampCost F₀ E₀ geo
   have startPrice := startPay h site.positive (he.trans (min_le_right _ _)) d clock
   refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,sourceFee,profiles,?_⟩
   have inRoom : c∈(R i.val).active :=
