@@ -11586,6 +11586,24 @@ theorem native_total_primary_component {I Idx:Type*} [Fintype I] [Fintype Idx]
 
 #print axioms native_total_primary_component
 
+/-- There is no choice of ordering at the retained-band boundary. The
+cast changes only the proof of the size of the original address list. -/
+private theorem native_charged_band_canonical_index
+    {I:Type*} [Fintype I]
+    (replacement:I→QuarticWeight n M) (slot:∀ a,Fin (replacement a).count)
+    (imag:∀ a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a)))
+    (P:PhysicalBand n M) (mean:QuarticMeanField n M) {count:ℕ}
+    (fields:Fin count→QuarticMeanField n M)
+    (same:P=PhysicalBand.withNormalFields (chargedReturnedBand replacement slot imag mean) fields) :
+    let eq: P.count=Fintype.card I:=congrArg PhysicalBand.count same
+    let ix:Fin P.count≃I:=(finCongr eq).trans (Fintype.equivFin I).symm
+    ∀ a,P.primary.realPosition a=(replacement (ix a)).realField (slot (ix a)) ∧
+      P.primary.imagPosition a=(replacement (ix a)).imagField (slot (ix a)) ∧
+      P.wavelength a=(replacement (ix a)).wavelength (slot (ix a)) := by
+  subst P
+  intro eq ix a
+  exact ⟨rfl,rfl,rfl⟩
+
 /-- The native clock records retained by the guarded refinement certify
 the zero forcing component of its very same total field. Replacing the
 normal summands does not change a positive field or its wavelength. -/
@@ -11621,14 +11639,17 @@ theorem native_scheduled_component_after_guarded_mean
       site.σ site.amplitude site.δ 1 1 {U.weight} := by
   classical
   intro s U
-  have read (i:Fin levels) :
-      ∃ eq:Fin (family i).count≃Address i,∀ a,
-        (family i).primary.realPosition a=(replacement i (eq a)).realField (slot i (eq a)) ∧
-        (family i).wavelength a=(replacement i (eq a)).wavelength (slot i (eq a)) := by
+  have naddr (i:Fin levels):(family i).count=Fintype.card (Address i):=by
     obtain ⟨mean,count,fields,same⟩:=retained i
-    rw [same]
-    exact ⟨(Fintype.equivFin (Address i)).symm,fun _↦⟨rfl,rfl⟩⟩
-  choose ix exactRead using read
+    exact congrArg PhysicalBand.count same
+  let ix (i:Fin levels):Fin (family i).count≃Address i:=
+    (finCongr (naddr i)).trans (Fintype.equivFin (Address i)).symm
+  have readEq (i:Fin levels) (a:Fin (family i).count) :
+      (family i).primary.realPosition a=(replacement i (ix i a)).realField (slot i (ix i a)) ∧
+      (family i).primary.imagPosition a=(replacement i (ix i a)).imagField (slot i (ix i a)) ∧
+      (family i).wavelength a=(replacement i (ix i a)).wavelength (slot i (ix i a)) := by
+    obtain ⟨mean,count,fields,same⟩:=retained i
+    exact native_charged_band_canonical_index (replacement i) (slot i) (imag i) (family i) mean fields same a
   let signedFee (i:Fin levels) (o:L) (z:X) (a:Fin (family i).count):=error i o z (ix i a)
   let motionFee (i:Fin levels) (o:L) (z:X) (a:Fin (family i).count):=value i o z (ix i a)
   have nonnegative (i:Fin levels):0≤s i:=pow_nonneg (Real.rpow_nonneg site.positive.le _) _
@@ -11636,17 +11657,17 @@ theorem native_scheduled_component_after_guarded_mean
     pow_le_one₀ (Real.rpow_nonneg site.positive.le _)
       (Real.rpow_le_one site.positive.le site.small (div_nonneg (blockExponent_pos stage).le (by norm_num))) _
   have clock (i:Fin levels) (a:Fin (family i).count):(family i).wavelength a≠0:=by
-    rw [(exactRead i a).2,wave]
+    rw [(readEq i a).2.2,wave]
     exact (sq_pos_of_pos (d i).property).ne'
   have paidSigns (i:Fin levels) (o:L) (z:X) (hz:z∈site.obs o) (a:Fin (family i).count)
       (k:ℕ) (hk:k≤m) (v w:X) :
       Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart o) v w
         (linearStrain (I:=IM) site.σ site.reference ((family i).primary.realPosition a)))
         z k site.δ (signedFee i o z a*(‖v‖*‖w‖))) := by
-    simpa only [signedFee,(exactRead i a).1] using signed i o z hz k hk (ix i a) v w
+    simpa only [signedFee,(readEq i a).1] using signed i o z hz k hk (ix i a) v w
   have paidMotion (i:Fin levels) (o:L) (z:X) (hz:z∈site.obs o) (a:Fin (family i).count) :
       NativePacketBound (site.chart o) z (m+2) site.δ ((family i).primary.realPosition a) (motionFee i o z a) := by
-    simpa only [motionFee,(exactRead i a).1] using motion i o z hz (ix i a)
+    simpa only [motionFee,(readEq i a).1] using motion i o z hz (ix i a)
   have combinedSigns (o:L) (z:X) :
       |Real.sqrt site.amplitude|*(∑ i,∑ a,signedFee i o z a)≤site.amplitude^(17/8:ℝ)/2 := by
     apply paySigns
@@ -14161,6 +14182,7 @@ theorem ReachedGaussianPartition.charged_scheduled_total_cover_after_guarded_mea
          tsupport ((replacement i a).imagField (slot i a))⊆support i a.1) →
     let U:=PhysicalBand.total family (fun i:Fin levels↦(h^(blockExponent stage/4096))^i.val)
     ∃ (ix:∀ i,Fin (family i).count≃Address i) (cover:MixedPrimaryCover (site.withMaterialPhases phase wave) U),
+      (∀ i,∃ eq:(family i).count=Fintype.card (Address i),ix i=(finCongr eq).trans (Fintype.equivFin (Address i)).symm) ∧
       (∀ i a,(family i).primary.realPosition a=(replacement i (ix i a)).realField (slot i (ix i a)) ∧
         (family i).primary.imagPosition a=(replacement i (ix i a)).imagField (slot i (ix i a))) ∧
       (∀ a:Fin U.weight.count,let z:=PhysicalBand.read family a
@@ -14174,15 +14196,17 @@ theorem ReachedGaussianPartition.charged_scheduled_total_cover_after_guarded_mea
   intro h d step Station Address own center keep halo room support thin replacement slot imag retained clock held U
   let s:=fun i:Fin levels↦(h^(blockExponent stage/4096))^i.val
   have positive (i:Fin levels):0≤s i:=pow_nonneg (Real.rpow_nonneg site.positive.le _) _
-  have read (i:Fin levels) :
-      ∃ eq:Fin (family i).count≃Address i,∀ a,
-        (family i).primary.realPosition a=(replacement i (eq a)).realField (slot i (eq a)) ∧
-        (family i).primary.imagPosition a=(replacement i (eq a)).imagField (slot i (eq a)) ∧
-        (family i).wavelength a=(replacement i (eq a)).wavelength (slot i (eq a)) := by
+  have naddr (i:Fin levels):(family i).count=Fintype.card (Address i):=by
     obtain ⟨mean,count,fields,same⟩:=retained i
-    rw [same]
-    exact ⟨(Fintype.equivFin (Address i)).symm,fun _↦⟨rfl,rfl,rfl⟩⟩
-  choose ix readEq using read
+    exact congrArg PhysicalBand.count same
+  let ix (i:Fin levels):Fin (family i).count≃Address i:=
+    (finCongr (naddr i)).trans (Fintype.equivFin (Address i)).symm
+  have readEq (i:Fin levels) (a:Fin (family i).count) :
+      (family i).primary.realPosition a=(replacement i (ix i a)).realField (slot i (ix i a)) ∧
+      (family i).primary.imagPosition a=(replacement i (ix i a)).imagField (slot i (ix i a)) ∧
+      (family i).wavelength a=(replacement i (ix i a)).wavelength (slot i (ix i a)) := by
+    obtain ⟨mean,count,fields,same⟩:=retained i
+    exact native_charged_band_canonical_index (replacement i) (slot i) (imag i) (family i) mean fields same a
   have visible (i:Fin levels) (a:Station i) (ha:keep i a) :
       Metric.closedBall (center i a) (halo i)⊆CenteredGaussianMenu.sourceInterior site (own i a) := by
     intro y hy
@@ -14255,7 +14279,7 @@ theorem ReachedGaussianPartition.charged_scheduled_total_cover_after_guarded_mea
     (fun i a↦by simpa only [ssite,ownerAt,bodyAt,image,(readEq i a).1] using (held i (ix i a)).1)
     (fun i a↦by simpa only [ssite,ownerAt,bodyAt,image,(readEq i a).2.1] using (held i (ix i a)).2)
     (fun _↦rate) loss (fun i o z _↦countAt i o z)
-  refine ⟨ix,cover,(fun i a↦⟨(readEq i a).1,(readEq i a).2.1⟩),actual,?_,?_⟩
+  refine ⟨ix,cover,(fun i↦⟨naddr i,rfl⟩),(fun i a↦⟨(readEq i a).1,(readEq i a).2.1⟩),actual,?_,?_⟩
   · rw [countRate,NNReal.coe_sum]
     simp only [rateEq,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   · rw [actualLoss,lossEq]
