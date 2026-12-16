@@ -2973,7 +2973,7 @@ def ordinaryNativeProfileRequest (inverse action : ℕ→ℕ→Finset (ℕ×ℕ)
 
 def ordinaryNativeProfileSourceOrder (inverse action : ℕ→ℕ→Finset (ℕ×ℕ)) (r:ℕ) : ℕ :=
   let req := ordinaryNativeProfileRequest inverse action r
-  max (req.sup Prod.fst) (req.sup Prod.snd)
+  max 1 (max (req.sup Prod.fst) (req.sup Prod.snd))
 
 /-- Pad the actual source requests by precisely the two extra weights
 and the derivative needed by the spatial remainder. The old history
@@ -2988,8 +2988,8 @@ theorem ordinary_native_source_order_of_mem
     (hit:(k,l)∈ordinaryNativeProfileRequest inverse action r) :
     k≤ordinaryNativeProfileSourceOrder inverse action r ∧
       l≤ordinaryNativeProfileSourceOrder inverse action r := by
-  exact ⟨(Finset.le_sup (f:=Prod.fst) hit).trans (le_max_left _ _),
-    (Finset.le_sup (f:=Prod.snd) hit).trans (le_max_right _ _)⟩
+  exact ⟨((Finset.le_sup (f:=Prod.fst) hit).trans (le_max_left _ _)).trans (le_max_right _ _),
+    ((Finset.le_sup (f:=Prod.snd) hit).trans (le_max_right _ _)).trans (le_max_right _ _)⟩
 
 theorem ordinary_native_profile_ladder_paid
     (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)) (moments base visits:ℕ) :
@@ -3123,7 +3123,7 @@ theorem ordinary_native_tape_all_profile_costs
         SchwartzMap.seminorm ℝ k l (src i.castSucc)≤V) →
       ∀ w≤grade i.val, RegisteredProfileCosts (grade i.val) w (A i.val) (B i.val) (a i.val) (b i.val)
         (solution i*h^(-η)*V))
-    (step:∀ (i:Fin L) (J k l:ℕ), J≤need → k≤J → l≤J →
+    (step:∀ (i:Fin L) (J k l:ℕ), 1≤J → J≤need → k≤J → l≤J →
       let wideAB := ordinarySchwartzRectangle n J (A i.val)+ordinarySchwartzRectangle n J (B i.val)
       let wideC := ordinaryTapeRealPrice k (J+1) (a i.val)+ordinaryTapeRealPrice k (J+1) (b i.val)
       let driftC := ordinaryTapeDriftPrice k J (a i.val)+ordinaryTapeDriftPrice k J (b i.val)
@@ -3176,7 +3176,8 @@ theorem ordinary_native_tape_all_profile_costs
       obtain ⟨hk,hl⟩ := ordinary_native_source_order_of_mem inverse action hit
       have paid := startBill i (fun k l hk ↦ ih (by omega) k l hk)
       have all := ordinary_native_profile_return_rectangles paid jk hk
-      have next := step i J k l jn hk hl
+      have jone : 1≤J := le_max_left _ _
+      have next := step i J k l jone jn hk hl
       change SchwartzMap.seminorm ℝ k l (src i.succ)≤d^3*vals (j+1)
       apply next.trans
       let a0 : ℝ := 4*(2:ℝ)^need+4*((need+1:ℕ):ℝ)
@@ -3449,7 +3450,7 @@ theorem MaterialHaarRoom.exists_native_registered_profiles
         SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 (A i.val) (B i.val))≤E →
         SchwartzMap.seminorm ℝ k l (a i.val)+SchwartzMap.seminorm ℝ k l (b i.val)≤
           sectionCap*(SchwartzMap.seminorm ℝ k l (src i.castSucc)+E))
-      (step:∀ (i:Fin L) (J k l:ℕ), J≤need→k≤J→l≤J→
+      (step:∀ (i:Fin L) (J k l:ℕ),1≤J→J≤need→k≤J→l≤J→
         let wideAB := ordinarySchwartzRectangle n J (A i.val)+ordinarySchwartzRectangle n J (B i.val)
         let wideC := ordinaryTapeRealPrice k (J+1) (a i.val)+ordinaryTapeRealPrice k (J+1) (b i.val)
         let driftC := ordinaryTapeDriftPrice k J (a i.val)+ordinaryTapeDriftPrice k J (b i.val)
@@ -3550,6 +3551,99 @@ theorem MaterialHaarRoom.exists_native_registered_profiles
 
 #print axioms native_ordinary_profile_return_gate
 #print axioms MaterialHaarRoom.exists_native_registered_profiles
+
+/-- Choose one geometric one-step price for the entire prepaid sequence
+of profile orders, not a new coefficient at each measured visit. -/
+theorem exists_ordinary_double_tape_one_step_uniform
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (met:VG ≃L[ℝ] StrongDual ℝ VG)
+    (positive:∀ u:VG,u≠0→0<met u u)
+    (need:ℕ) (cG G₀ R₀ R_B V ν Fκ Cχ:ℝ)
+    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fκ) (χNN:0≤Cχ) :
+    ∃ C:ℝ,0≤C ∧
+    ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+      {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+      {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+      {yc:X} (P:MaterialHaarRoom law body N₁ yc) (stress:N₁.stress=tensor)
+      (std:P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (slot:Fin P.count) (c:X) (hcP:c∈P.window)
+      (t:body (P.sheet slot) (P.arity slot)) (fixed:N₁.metric=fun _ ↦ met)
+      (σpos:0<σ₁) (σunit:σ₁≤1) (b:OffsetPos) (F₀ E₀:ℝ)
+      {O I:Set X} (op:IsOpen O) (hi:IsOpen I) (hc:c∈I)
+      (inside:closedBall c (b:ℝ)⊆O) (visible:O⊆P.window)
+      (κ:X→ℝ) (support:tsupport κ⊆closedBall c (b:ℝ))
+      (flat:∀x∈I,κ x=1) (cut:ForcingJet (need+2) b O (closedBall c (b:ℝ)) κ Fκ)
+      (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1)
+      (right:‖(P.original slot).angular.right
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
+      (frequency:‖(P.original slot).frequency
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
+        (J+2) cG G₀ R₀ R_B F₀ E₀)
+      (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
+      (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
+      (gate:∀ p, ForcingJet (need+1) bχ univ univ (χ p) Cχ)
+      {I₀:Set X} (op₀:IsOpen I₀) (plateau:∀ p,∀ v∈I₀,χ p v=1)
+      (innerGate:∀ p,tsupport (χ p)⊆I) (wideGate:∀ p,tsupport (χ p)⊆closedBall c (b:ℝ))
+      (src:Fin (L+1+1)→SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ)),
+    let G := F₁ ∘ (chart.symm : X → M)
+    let field := P.original slot
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
+      src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val)) →
+    ∀ (p:Fin (L+1)) (J k l pTail:ℕ) (T:ℝ),
+      1≤J → J≤need → k≤J → l≤J → 0≤T →
+      (∀ v:X,c+d • v∉I₀→1≤T*(1+‖v‖)^pTail) →
+      let wideAB := ordinarySchwartzRectangle n J (A p.val)+ordinarySchwartzRectangle n J (B p.val)
+      let wideC := ordinaryTapeRealPrice k (J+1) (a p.val)+ordinaryTapeRealPrice k (J+1) (z p.val)
+      let driftC := ordinaryTapeDriftPrice k J (a p.val)+ordinaryTapeDriftPrice k J (z p.val)
+      let tailAB := ordinaryTapeComplexPrice (k+pTail) J (A p.val)+ordinaryTapeComplexPrice (k+pTail) J (B p.val)
+      let tailC := ordinaryTapeRealPrice (k+pTail) (J+1) (a p.val)+ordinaryTapeRealPrice (k+pTail) (J+1) (z p.val)
+      SchwartzMap.seminorm ℝ k l (src p.succ)≤C*((d/b)*(wideAB+wideC+driftC)+T*(tailAB+tailC)) := by
+  classical
+  let Cₛ : ℕ→ℝ := fun J ↦ if first:1≤J then
+    (exists_ordinary_double_tape_one_step (M:=M) (dim₀:=dim₀) tensor met positive J first
+      cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 cutNN χNN).choose else 0
+  have Cnon (J:ℕ) : 0≤Cₛ J := by
+    by_cases one : 1≤J
+    · simpa only [Cₛ,dif_pos one] using
+        (exists_ordinary_double_tape_one_step (M:=M) (dim₀:=dim₀) tensor met positive J one
+          cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 cutNN χNN).choose_spec.1
+    · simp only [Cₛ,dif_neg one,le_rfl]
+  let C : ℝ := ∑ J∈Finset.range (need+1),Cₛ J
+  refine ⟨C,Finset.sum_nonneg (fun J _ ↦ Cnon J),?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
+    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β readback
+    p J k l pTail T one high hk hl tn tail wideAB wideC driftC tailAB tailC
+  have lowCut : ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ Fκ :=
+    ⟨cut.smooth,cut.smooth.of_le (by simp),cut.budget.2.1,
+      fun i hi x hx ↦ cut.budget.2.2 i (by omega) x hx⟩
+  have lowGate (i:ℕ) : ForcingJet (J+1) bχ univ univ (χ i) Cχ :=
+    ⟨(gate i).smooth,(gate i).smooth.of_le (by simp),(gate i).budget.2.1,
+      fun k hk x hx ↦ (gate i).budget.2.2 k (by omega) x hx⟩
+  have oneStep := (exists_ordinary_double_tape_one_step (M:=M) (dim₀:=dim₀)
+    tensor met positive J one cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 cutNN χNN).choose_spec.2
+  have bought := oneStep P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible
+    κ support flat lowCut d hd fit small right frequency (geo.lower (by omega)) L A B a z χ bχ
+    gateFit lowGate op₀ plateau innerGate wideGate src readback p k l pTail T hk hl tn tail
+  have enable : Cₛ J≤C := Finset.single_le_sum (fun s _ ↦ Cnon s) (Finset.mem_range.mpr (by omega))
+  have AB : 0≤wideAB := add_nonneg
+    (mul_nonneg (by positivity) (apply_nonneg _ _)) (mul_nonneg (by positivity) (apply_nonneg _ _))
+  have wideNN : 0≤(d/b)*(wideAB+wideC+driftC) := mul_nonneg (div_nonneg hd.le b.property.le)
+    (add_nonneg (add_nonneg AB
+      (add_nonneg (ordinaryTapeRealPrice_nn _ _ _) (ordinaryTapeRealPrice_nn _ _ _)))
+      (add_nonneg (ordinaryTapeDriftPrice_nn _ _ _) (ordinaryTapeDriftPrice_nn _ _ _)))
+  have tailNN : 0≤T*(tailAB+tailC) := mul_nonneg tn
+    (add_nonneg (add_nonneg (ordinaryTapeComplexPrice_nn _ _ _) (ordinaryTapeComplexPrice_nn _ _ _))
+      (add_nonneg (ordinaryTapeRealPrice_nn _ _ _) (ordinaryTapeRealPrice_nn _ _ _)))
+  have needBuy := mul_le_mul_of_nonneg_right enable (add_nonneg wideNN tailNN)
+  exact bought.trans (by simpa only [Cₛ,dif_pos one] using needBuy)
+
+#print axioms exists_ordinary_double_tape_one_step_uniform
 
 end PaidWideOrdinaryOffsets
 
