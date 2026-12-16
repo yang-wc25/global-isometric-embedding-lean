@@ -157,11 +157,16 @@ theorem registered_weighted_return_velocity
     have phaseValue : φ key y / wave key = (2:ℝ)*(ξ (y-c)/(b:ℝ)^2) := by
       rw [letter hy,waveEq,clock]
       field_simp [dpos] <;> ring
-    dsimp only [carrier]
-    rw [congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y,
-      congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
-        (fun _ : Unit=>fun t=>ξ (t-c)) (fun _=>(b:ℝ)^2)) y]
-    simp [phaseValue, show (2:ℤ) ≠ 0 by norm_num, mul_div_assoc, mul_comm Complex.I]
+    have onePhase : materialIntegerPhase (Finsupp.single key (1:ℤ)) φ wave y =
+        Complex.exp (Complex.I*((φ key y / wave key : ℝ):ℂ)) := by
+      simpa [materialIntegerPhase,Finsupp.prod] using
+        congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y
+    have twoPhase : carrier y =
+        Complex.exp (Complex.I*((2*ξ (y-c)/(b:ℝ)^2:ℝ):ℂ)) := by
+      simpa [carrier,materialIntegerPhase,Finsupp.prod,show (2:ℤ)≠0 by norm_num] using
+        congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+          (fun _ : Unit=>fun t=>ξ (t-c)) (fun _=>(b:ℝ)^2)) y
+    rw [onePhase,twoPhase,phaseValue,mul_div_assoc]
   have bought:=registered_fine_slow_velocity_sharp (J:=J) par fee solution nf ns initial start
     (mag*P) freq (mul_nonneg magNN np) h hp unit e chart U V b short c ξ hf op target rows
   have original:=registered_fine_values_sharp par fee solution nf ns h initial hp unit start
@@ -174,7 +179,12 @@ theorem registered_weighted_return_velocity
       (1+(2:ℝ)^J*(2*freq))*((mag*P)*base)*h^(-par.η)=mag*K*h^(-par.η) := by
     dsimp only [K]
     ring
-  simpa only [scaleEq] using observed
+  have cost : ∀ {f:X→Y},
+      ForcingJet N b O O f ((1+(2:ℝ)^J*(2*freq))*((mag*P)*base)*h^(-par.η)) →
+      ForcingJet N b O O f (mag*K*h^(-par.η)) := by
+    intro f paid
+    exact paid.increase scaleEq.le
+  exact ⟨cost observed.1,cost observed.2⟩
 
 #print axioms registered_weighted_return_velocity
 
