@@ -5675,6 +5675,19 @@ theorem exists_paid_first_material_returns
 #print axioms exists_paid_first_material_returns
 
 
+
+/-- Fix the source rectangle before buying any room or observer. The
+choice here is the native Schwartz right inverse's own rectangle. -/
+noncomputable def ordinaryEarlyInverseRequest (Vg : Type) [NormedAddCommGroup Vg]
+    [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg] (dim : ℕ) : ℕ→ℕ→Finset (ℕ×ℕ) :=
+  (exists_material_ordinary_kernel_uniform_series_mode (n:=n) (M:=M) (Vg:=Vg) (qFrame:=dim) true).choose
+
+/-- The derivative/coordinate action's actual rectangle. It is chosen
+before any physical node, frequency, row metric or native width. -/
+noncomputable def ordinaryEarlyActionRequest (Vg : Type) [NormedAddCommGroup Vg]
+    [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg] (dim : ℕ) : ℕ→ℕ→Finset (ℕ×ℕ) :=
+  (exists_material_ordinary_kernel_action_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=dim)).choose
+
 /-- The actual wide W1 profile payment with the material amplitude in
 the initial residual. The same canonical tape supplies all the emitted
 Schwartz fields and every registered visit's profile bill. -/
@@ -5684,7 +5697,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (inverse:ℕ→ℕ→Finset (ℕ×ℕ)) (abCost:ℕ→ℕ→ℝ) (abNN:∀ k l,0≤abCost k l)
     (sectionFee:ℝ) (sectionNN:0≤sectionFee) (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
     (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ (action : ℕ→ℕ→Finset (ℕ×ℕ)),
+    let action := ordinaryEarlyActionRequest (n:=n) (M:=M) VG dim₀
     ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
       (ℓ : ℕ) (grade : ℕ→ℕ) (need pTail : ℕ)
       (hgrades : ∀ p≤ℓ+1, grade p≤need)
@@ -5786,10 +5799,10 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
           RegisteredProfileCosts (grade p.val) j (A p.val) (B p.val) (a p.val) (z p.val)
             (solution p*h^(-par.η)*((b:ℝ)^3*vals p.val)) := by
   classical
-  obtain ⟨action,actionCost,actionNN,actionAt⟩ :=
-    exists_material_ordinary_kernel_action_rectangle (n:=n) (M:=M) (Vg:=VG) (qFrame:=dim₀)
+  intro action
+  obtain ⟨actionCost,actionNN,actionAt⟩ :=
+    (exists_material_ordinary_kernel_action_rectangle (n:=n) (M:=M) (Vg:=VG) (qFrame:=dim₀)).choose_spec
   obtain ⟨vac,vaNN,vacAt⟩ := exists_material_ordinary_vacuum_seminorm_price (n:=n) floor cap lower upper
-  refine ⟨action,?_⟩
   intro stage par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap imm g0 r0 v0 ν0 mk0 ls0
   let R := Finset.Iic (grade 0, grade 0+1)
   let Env := R ∪ R.biUnion (fun p:ℕ×ℕ ↦ action p.1 p.2)
@@ -7627,7 +7640,8 @@ atom is read through the same sheet key; no second draw or inverse is used. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [DecidableEq L]
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
-    ∃ (inverse:ℕ→ℕ→Finset (ℕ×ℕ)) (cost:ℕ→ℕ→ℝ),(∀ k l,0≤cost k l) ∧
+    let inverse := ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
+    ∃ (cost:ℕ→ℕ→ℝ),(∀ k l,0≤cost k l) ∧
     ∀ {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
       {site:MixedPhysicalSite Key L n M} (own:M→L)
       (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (own x) j₀ met
@@ -7667,9 +7681,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
       let T:=mixedStressRangeSection N.stress (N.row c) ((P.original j).frequency pt)
       ‖T‖≤fee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse cost P j c hc t (site.amplitude^par.η) (some T) := by
   classical
-  obtain ⟨inverse,buy⟩ := exists_original_radial_kernel_series_with_section (anchors:=installedBank)
-  obtain ⟨cost,nn,use⟩ := buy floor cap lower upper
-  refine ⟨inverse,cost,nn,?_⟩
+  intro inverse
+  obtain ⟨cost,nn,use⟩ :=
+    (exists_material_ordinary_kernel_uniform_series_mode (n:=n) (M:=M) (Vg:=S) (qFrame:=qFrame) true).choose_spec
+      floor cap lower upper
+  refine ⟨cost,nn,?_⟩
   intro stage par site own R E₀ trace aperture fee enter feeNN paid step order degree slots arity shape packets halo haloNN
     Node centers owner zone ratio draw safe std gauss band i slot key atoms l P N j c t pt hc T
   let a:Node:=⟨band,i,key,l⟩
@@ -7685,8 +7701,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
       rwa [(site.chart (own i.val)).right_inv hcTarget,dist_self]
   have separated : Endpoint.SpectralSeparated (P.fieldRatio j c t) (site.amplitude^par.η) :=
     Endpoint.spectralSeparated_of_not_failure (safe a self)
-  exact use (trace i.val) enter feeNN paid (std i) j c hc t
-    (site.amplitude^par.η) (Real.rpow_pos_of_pos site.positive _) separated (gauss i)
+  have paidSection := (trace i.val).section_price_at_sample (anchors:=installedBank) enter feeNN paid j c hc t
+  have rank := OriginalRadialRoomTrace.sheet_kernel_dimension (anchors:=installedBank)
+    (OriginalRadialRoomTrace.forget_section (anchors:=installedBank) (trace i.val)) j c hc t
+  refine ⟨paidSection,use P (std i) j c hc t (Real.rpow_pos_of_pos site.positive _) separated (gauss i) T ?_⟩
+  intro f annihilates
+  apply apply_mixedStressRangeSection
+  exact P.ordinary_left_annihilator_mem_range j c hc t rank f annihilates
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes
 
@@ -7708,7 +7729,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
     (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀)
     (rowFee inverseFee:ℝ) (rowNN:0≤rowFee) :
-    ∃ (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)),
+    let inverse := ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
+    let action := ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
     ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
       (angle:par.η<blockExponent stage/400000)
       (ℓ m : ℕ),
@@ -7900,11 +7922,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
               ((InnerProductSpace.toDual ℝ (E qFrame)).symm (metricRowCoefficient (N.metric c) row T))
             F 0 (e.symm y)=α y • plainF (e.symm y)+proj (cutoffStress N.stress α (fun x↦χ 0 x • (cov x).1) y) ∧
             H 0 (e.symm y)=α y • plainH (e.symm y)+proj (cutoffStress N.stress α (fun x↦χ 0 x • (cov x).2) y) := by
-  obtain ⟨inverse,cost,nn,tapes⟩ :=
+  intro inverse action
+  obtain ⟨cost,nn,tapes⟩ :=
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
-  obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
+  have buy := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
-  refine ⟨inverse,action,?_⟩
   intro stage par angle ℓ m J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal
   have imm:0<cG := mul_pos (sq_pos_of_pos scale.property) (sq_pos_of_pos αpos)
   have g0:0≤G₀ := mul_nonneg scale.property.le (zero_le_one.trans (le_max_right _ _))
