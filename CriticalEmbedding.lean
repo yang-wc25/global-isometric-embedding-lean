@@ -10541,6 +10541,131 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
+/-- Read a returned support point in the original native observation cell.
+The charged body here is the physical cutoff of the returned visits; it need
+not lie in the amplitude support of visit zero. No later draw is involved. -/
+theorem charged_return_visible_anchor {idx:Type*} [Fintype idx] [DecidableEq idx]
+    (site : MixedPhysicalSite Key idx n M)
+    (delta A : ℝ) (hA : 0≤A)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ delta A)
+    (carried : ∀o:idx,tsupport (site.atlas.part o)⊆site.window o)
+    (origins:idx→X) (mesh:OffsetPos) (o i:idx) (k:Fin n→ℤ)
+    (collar:(site.scale:ℝ)*((2*(n+1:ℝ))*(mesh:ℝ))≤delta)
+    (liveCell:(physicalGridSourceBody site.atlas site.center site.scale origins mesh o k).Nonempty)
+    (observes:2*materialGridRadius n mesh≤site.atlas.radius)
+    {center c z:X} {u cut:ℝ} {K:Set X}
+    (last:K⊆Metric.closedBall c cut)
+    (seen:K⊆(site.chart i).target)
+    (held:(site.chart i).symm '' K⊆site.window i)
+    (touch:∃y∈nativeGridPaletteWindow site origins mesh o k,
+      (site.chart o).symm y∈(site.chart i).symm '' K)
+    (inBall:z∈Metric.closedBall (nativeGridCenter (origins o) mesh k) (materialGridRadius n mesh))
+    (corner:dist c center≤6*u)
+    (travel:A*((2*(n+1:ℝ))*(mesh:ℝ))+cut≤u)
+    (roomVisible:(site.chart i).symm '' Metric.closedBall center (8*u)⊆site.window i) :
+    let q:=(site.chart o).symm z
+    q∈site.window i ∧
+    dist ((site.chart i) q) c≤A*((2*(n+1:ℝ))*(mesh:ℝ))+cut ∧
+    dist ((site.chart i) q) center≤7*u := by
+  intro q
+  let ob:=site.chart o
+  let own:=site.chart i
+  obtain ⟨y,seenY,active⟩:=touch
+  obtain ⟨v,hv,back⟩:=active
+  obtain ⟨x,hx⟩:=liveCell
+  have marked:=((nativeGridPaletteWindow_spec site origins mesh o k).2.2 hx)
+  have inBallObs:=physicalGrid_closedBall_observed site origins mesh o k ⟨x,hx⟩ observes
+  have visible:z∈ob.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ (inBallObs inBall)
+  have inObserver:ob.symm x∈site.window o:=by
+    obtain ⟨p,hp,ep⟩:=hx
+    have core:=physicalGridMask_tsupport site.atlas site.center site.scale origins mesh o k hp
+    rw [←ep,ob.left_inv (site.atlas.subordinate o core)]
+    exact carried o core
+  have inOwner:ob.symm y∈site.window i:=held ⟨v,hv,back⟩
+  have anchor:dist x y≤(2*(n+1:ℝ))*(mesh:ℝ):=
+    original_charged_palette_diameter site origins mesh o k marked seenY
+  have lower : Real.sqrt (n:ℝ)≤n := by
+    have sq: (n:ℝ)≤(n:ℝ)^2 := by
+      rcases Nat.eq_zero_or_pos n with zero|positive
+      · simp [zero]
+      · have one : 1≤(n:ℝ) := by exact_mod_cast positive
+        nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0≤(n:ℝ)) (sub_nonneg.mpr one)]
+    exact (Real.sqrt_le_iff.mpr ⟨Nat.cast_nonneg n,sq⟩)
+  have step:dist z y≤(2*(n+1:ℝ))*(mesh:ℝ):=by
+    let a:=nativeGridCenter (origins o) mesh k
+    have zDist:dist z a≤(n+1:ℝ)*(mesh:ℝ):=
+      (Metric.mem_closedBall.mp inBall).trans
+        (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) mesh.property.le)
+    have yDist:=original_charged_palette_center_radius site origins mesh o k seenY
+    calc
+      dist z y≤dist z a+dist a y:=dist_triangle _ _ _
+      _≤(n+1:ℝ)*(mesh:ℝ)+(n+1:ℝ)*(mesh:ℝ):=
+        add_le_add zDist (by rwa [dist_comm a y])
+      _=_:=by ring
+  have zLeg:(site.scale:ℝ)*dist (ob (ob.symm z)) (ob (ob.symm y))≤delta:=by
+    rw [ob.right_inv visible,ob.right_inv seenY.1]
+    exact (mul_le_mul_of_nonneg_left step site.scale.property.le).trans collar
+  have xLeg:(site.scale:ℝ)*dist (ob (ob.symm x)) (ob (ob.symm y))≤delta:=by
+    rw [ob.right_inv marked.1,ob.right_inv seenY.1]
+    exact (mul_le_mul_of_nonneg_left anchor site.scale.property.le).trans collar
+  obtain ⟨owned,jump⟩:=compare site.center site.scale o i (ob.symm y) (ob.symm x) (ob.symm z)
+    inOwner inObserver (ob.map_target visible) (ob.map_target seenY.1) xLeg zLeg
+  have location : own (ob.symm y)=v := by
+    rw [←back,own.right_inv (seen hv)]
+  have leg:dist (own q) v≤A*((2*(n+1:ℝ))*(mesh:ℝ)):=by
+    rw [location,ob.right_inv visible,ob.right_inv seenY.1] at jump
+    exact jump.trans (mul_le_mul_of_nonneg_left step hA)
+  have cutLeg : dist (own q) c≤A*((2*(n+1:ℝ))*(mesh:ℝ))+cut :=
+    (dist_triangle _ v _).trans (add_le_add leg (Metric.mem_closedBall.mp (last hv)))
+  have inSeven : dist (own q) center≤7*u :=
+    (dist_triangle _ c _).trans (by linarith only [cutLeg,corner,travel])
+  have up : 0≤u := by
+    have : 0≤A*((2*(n+1:ℝ))*(mesh:ℝ))+cut := dist_nonneg.trans cutLeg
+    exact this.trans travel
+  have qIn : own q∈Metric.closedBall center (8*u) :=
+    Metric.mem_closedBall.mpr (inSeven.trans (by linarith only [up]))
+  exact ⟨roomVisible ⟨own q,qIn,own.left_inv owned⟩,cutLeg,inSeven⟩
+
+/-- Two returned bodies active at the same observation point can be tested
+at their original first lattice reference.  The original total-travel
+price, rather than the support of the initial amplitude, keeps the
+reference permanently in the second purchased room. -/
+theorem charged_return_first_lattice_reference {idx:Type*} [Fintype idx]
+    (site : MixedPhysicalSite Key idx n M)
+    (delta A:ℝ) (hA:0≤A)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ delta A)
+    {q:M} {i j:idx} {c₁ c₂ y:X} {w t₁ t₂:ℝ}
+    (h₁:q∈site.window i) (h₂:q∈site.window j)
+    (cTarget:c₁∈(site.chart i).target)
+    (leg₁:dist ((site.chart i) q) c₁≤t₁)
+    (leg₂:dist ((site.chart j) q) c₂≤t₂)
+    (center:dist c₂ y≤6*w)
+    (collar:(site.scale:ℝ)*t₁≤delta) (travel:A*t₁+t₂≤w) :
+    let ref:=(site.chart i).symm c₁
+    ref∈(site.chart j).source ∧
+      dist ((site.chart j) ref) c₂≤A*t₁+t₂ ∧
+      (site.chart j) ref∈Metric.closedBall y (7*w) := by
+  intro ref
+  have d : dist ((site.chart i) ref) ((site.chart i) q)≤t₁ := by
+    change dist ((site.chart i) ((site.chart i).symm c₁)) ((site.chart i) q)≤t₁
+    rw [(site.chart i).right_inv cTarget,dist_comm]
+    exact leg₁
+  have tNN : 0≤t₁:=dist_nonneg.trans d
+  have dNN : 0≤delta:=(mul_nonneg site.scale.property.le tNN).trans collar
+  have zero : (site.scale:ℝ)*dist ((site.chart i) q) ((site.chart i) q)≤delta := by
+    simpa only [dist_self,mul_zero] using dNN
+  obtain ⟨inSource,disp⟩:=compare site.center site.scale i j q q ref h₂ h₁
+    ((site.chart i).map_target cTarget) (site.inside i h₁) zero
+    ((mul_le_mul_of_nonneg_left d site.scale.property.le).trans collar)
+  have move:dist ((site.chart j) ref) c₂≤A*t₁+t₂ :=
+    (dist_triangle _ ((site.chart j) q) _).trans
+      (add_le_add (disp.trans (mul_le_mul_of_nonneg_left d hA)) leg₂)
+  exact ⟨inSource,move,Metric.mem_closedBall.mpr
+    ((dist_triangle _ c₂ _).trans (by linarith only [move,travel,center]))⟩
+
+#print axioms charged_return_visible_anchor
+#print axioms charged_return_first_lattice_reference
+
 /-- Buy the original second packet's high input and inverse entries before the native return. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_for_quadratic_receiver [DecidableEq L]
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
