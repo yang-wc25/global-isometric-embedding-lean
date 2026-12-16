@@ -6847,6 +6847,248 @@ theorem ReachedGaussianPartition.charged_return_atom_gram
 #print axioms ReachedGaussianPartition.charged_return_atom_gram
 
 
+/-- Sum the actual quadrature weights on each thin lattice center before
+counting centers. Rotations and atoms are never charged as extra centers. -/
+set_option backward.isDefEq.respectTransparency false in
+theorem ReachedGaussianPartition.charged_return_mass_occupancy
+    {L : Type*} [Fintype L] [DecidableEq L] {Hh : L→Type*}
+    {site : MixedPhysicalSite Key L n M} {owner : M→L}
+    {stress : VG≃ₗ[ℝ]SymmetricSquare X} {met : VG≃L[ℝ]StrongDual ℝ VG}
+    {law : ∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body : ∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius : ℝ}
+    (R : ∀ x:M, OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (E₀ : ReachedGaussianPartition R) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (order p : ℕ) (densityFee : ℝ) (fees : ℕ→ℝ×ℝ)
+    (w d step : OffsetPos) (bumps : E₀.PhysicalBumps R w)
+    (whole : ∀ x:M,E₀.width x≤16*(w:ℝ))
+    (wide:(d:ℝ)≤w) (mesh:(step:ℝ)≤d)
+    (haloWidth : 2*((d:ℝ)/(site.amplitude^par.β))≤(w:ℝ))
+    (sheets : ℕ) (counted:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (massCap sheetCap : ℝ≥0)
+    (massBound : ∀ i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤↑massCap)
+    (sheetBound : ∀ i:↥E₀.labels,∀j:Fin (R i.val).packet.count,((R i.val).packet.density j:ℝ)≤sheetCap)
+    (J : ℕ)
+    (source : ∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,∀ k≤p,
+      WeightedJetBound (J-k) w (E₀.equation R i).domain
+        (fun y↦(w:ℝ)^k • (E₀.sharedTargets R order densityFee k).densityRead R E₀ order k densityFee i a y)
+        (fees k).2) :
+    let Station := Σ i:↥E₀.labels,E₀.chargedGridIndex R i step
+    let center := fun a:Station↦physicalLatticeSite (step:ℝ) a.2.2.val
+    let halo := 2*((d:ℝ)/(site.amplitude^par.β))
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    ∀ (atoms:∀ a:Station,OriginalAngularAtoms (E₀.gaussian R order a.1).law₀)
+      (realized:Station→Prop),
+    ∀ target : (∀ a,realized a→Metric.closedBall (center a) halo ⊆(site.chart (owner a.1.val)).target),
+    let S := fun a:Station↦ if realized a then (site.chart (owner a.1.val)).symm '' Metric.closedBall (center a) halo else ∅
+    let Atom := Σ a:Station,Fin (atoms a).count
+    let mass := fun a:Atom↦(atoms a.1).weight a.2 *
+      (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*max 0 (E₀.actualStrength R order p densityFee a.1.1 a.1.2.1 d (center a.1)))
+    let unit := (massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees
+    let H := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*unit
+    (∀ a,0≤mass a) ∧ 0≤H ∧ ∀ x:M,(∑ a:Atom with x∈S a.1, |mass a|)≤H*site.amplitude^(-(n:ℝ)*par.β) := by
+  classical
+  intro Station center halo jac atoms realized target S Atom mass unit H
+  let h:=site.amplitude
+  have hp:0<h:=site.positive
+  have βp:0<h^par.β:=Real.rpow_pos_of_pos hp _
+  have β1:h^par.β≤1:=Real.rpow_le_one hp.le site.small par.beta_pos.le
+  have jacNN:0≤jac:=pow_nonneg (div_nonneg step.property.le d.property.le) _
+  have feeNN : 0≤physicalDensityPolynomialFee p 0 fees := by
+    unfold physicalDensityPolynomialFee
+    exact Finset.sum_nonneg (fun _ _=>by positivity)
+  have massNN (a:Atom):0≤mass a := by
+    dsimp only [mass]
+    exact mul_nonneg ((atoms a.1).positive a.2).le (mul_nonneg
+      (mul_nonneg jacNN ((R a.1.1.val).packet.density a.1.2.1).property) (le_max_left _ _))
+  have unitNN : 0≤unit := mul_nonneg (mul_nonneg massCap.property sheetCap.property) feeNN
+  have D (a:Station) : max 0 (E₀.actualStrength R order p densityFee a.1 a.2.1 d (center a))≤
+      physicalDensityPolynomialFee p 0 fees := by
+    have cIn := ((E₀.buffer a.1.val).2
+      ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp a.2.2.property)).1
+    let coeff := fun j:ℕ↦(E₀.sharedTargets R order densityFee j).densityRead R E₀ order j densityFee a.1 a.2.1 (center a)
+    have scale: (d:ℝ)/(w:ℝ)≤1 := (div_le_one w.property).mpr wide
+    have term (j:Fin (p+1)) : (d:ℝ)^j.val*coeff j.val≤|(fees j.val).2| := by
+      have price : |(w:ℝ)^j.val*coeff j.val|≤(fees j.val).2 := by
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,smul_eq_mul,coeff] using
+          (source a.1 a.2.1 j.val (Nat.le_of_lt_succ j.isLt)).2 0 (Nat.zero_le _) (center a) cIn
+      calc
+        _ ≤ |(d:ℝ)^j.val*coeff j.val| := le_abs_self _
+        _ = ((d:ℝ)/(w:ℝ))^j.val*|(w:ℝ)^j.val*coeff j.val| := by
+          rw [abs_mul,abs_mul,abs_pow,abs_pow,abs_of_pos d.property,abs_of_pos w.property,div_pow]
+          field_simp [pow_ne_zero j.val w.property.ne'] <;> ring
+        _ ≤ |(w:ℝ)^j.val*coeff j.val| :=
+          mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ (div_nonneg d.property.le w.property.le) scale)
+        _ ≤ _ := price.trans (le_abs_self _)
+    apply max_le feeNN
+    simpa only [ReachedGaussianPartition.actualStrength,physicalDensityPolynomialFee,coeff,pow_zero,one_pow,one_mul]
+      using Finset.sum_le_sum (s:=Finset.univ) (fun j _=>term j)
+  have stationPrice (v:Station) : (∑ l:Fin (atoms v).count,mass ⟨v,l⟩)≤jac*unit := by
+    let density:=((R v.1.val).packet.density v.2.1:ℝ)
+    let a:=max 0 (E₀.actualStrength R order p densityFee v.1 v.2.1 d (center v))
+    have dNN : 0≤density := ((R v.1.val).packet.density v.2.1).property
+    have q : (∑ l,(atoms v).weight l)≤(massCap:ℝ) := (atoms v).mass.le.trans (massBound v.1)
+    change (∑ l,(atoms v).weight l*(jac*density*a))≤_
+    rw [←Finset.sum_mul]
+    calc
+      _ ≤ (massCap:ℝ)*(jac*density*a) :=
+        mul_le_mul_of_nonneg_right q (mul_nonneg (mul_nonneg jacNN dNN) (le_max_left _ _))
+      _ ≤ (massCap:ℝ)*(jac*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul
+          (mul_le_mul_of_nonneg_left (sheetBound v.1 v.2.1) jacNN) (D v) (le_max_left _ _) (by positivity))
+          massCap.property
+      _ = jac*unit := by dsimp only [unit]; ring
+  refine ⟨massNN,(by dsimp only [H]; positivity),?_⟩
+  intro y
+  let origin:=fun i:L↦site.chart i y
+  let count := E₀.enlarged_cluster_grid_count R (w:ℝ) bumps whole sheets 1 counted step origin
+    halo (by dsimp only [halo]; positivity) haloWidth
+  have nearStation (a:Station) (hy:y∈S a) : dist (center a) (origin (owner a.1.val))≤halo := by
+    by_cases chosen:realized a
+    · have inImage : y∈(site.chart (owner a.1.val)).symm '' Metric.closedBall (center a) halo := by
+        simpa only [S,if_pos chosen] using hy
+      obtain ⟨z,hz,rfl⟩ := inImage
+      change dist (center a) ((site.chart (owner a.1.val)) ((site.chart (owner a.1.val)).symm z))≤halo
+      rw [(site.chart (owner a.1.val)).right_inv (target a chosen hz),dist_comm]
+      exact Metric.mem_closedBall.mp hz
+    · exfalso
+      simpa only [S,if_neg chosen,Set.mem_empty_iff_false] using hy
+  let N := (materialClusterRoomPrice (n:=n) M L*sheets:ℕ)
+  have count' :
+      ((Finset.univ.filter fun a:Σi:↥E₀.labels,E₀.chargedGridIndex R i step×Fin 1 =>
+        dist (center ⟨a.1,a.2.1⟩) (origin (owner a.1.val))≤halo).card:ℝ)≤
+          (N:ℝ)*(2*(halo/(step:ℝ))+5)^n := by
+    simpa only [N,mul_one] using count
+  let neib := Finset.univ.filter fun a:Σi:↥E₀.labels,E₀.chargedGridIndex R i step×Fin 1 =>
+    dist (center ⟨a.1,a.2.1⟩) (origin (owner a.1.val))≤halo
+  have pay (a:Station) : (∑ l:Fin (atoms a).count, if y∈S a then mass ⟨a,l⟩ else 0) ≤
+      if dist (center a) (origin (owner a.1.val))≤halo then jac*unit else 0 := by
+    by_cases yes:y∈S a
+    · simpa only [if_pos yes,if_pos (nearStation a yes)] using stationPrice a
+    · simpa only [if_neg yes,Finset.sum_const_zero] using
+        (show 0≤(if dist (center a) (origin (owner a.1.val))≤halo then jac*unit else 0) from
+          by split <;> positivity)
+  have counts :
+      (∑ a:Station, if dist (center a) (origin (owner a.1.val))≤halo then jac*unit else 0) =
+        (neib.card:ℝ)*(jac*unit) := by
+    calc
+      _ = ∑ a:Σ i:↥E₀.labels,E₀.chargedGridIndex R i step×Fin 1,
+          if dist (center ⟨a.1,a.2.1⟩) (origin (owner a.1.val))≤halo then jac*unit else 0 := by
+        simp only [Fintype.sum_sigma,Fintype.sum_prod_type,Fin.sum_univ_one]
+      _ = ∑ _a∈neib,jac*unit := by rw [neib,Finset.sum_filter]
+      _ = _ := by rw [Finset.sum_const,nsmul_eq_mul]
+  have size :
+      (2*(halo/(step:ℝ))+5)*((step:ℝ)/(d:ℝ))≤9*h^(-par.β) := by
+    have m1 : (step:ℝ)/(d:ℝ)≤1 := (div_le_one d.property).mpr mesh
+    have inv1 : 1≤(h^par.β)⁻¹ := (one_le_inv₀ βp).mpr β1
+    rw [Real.rpow_neg hp.le]
+    have eq : (2*(halo/(step:ℝ))+5)*((step:ℝ)/(d:ℝ)) =
+        4*(h^par.β)⁻¹+5*((step:ℝ)/(d:ℝ)) := by
+      dsimp only [halo,h]
+      field_simp [step.property.ne',d.property.ne',βp.ne'] <;> ring
+    linarith only [eq,m1,inv1]
+  calc
+    (∑ a:Atom with y∈S a.1, |mass a|) =
+        ∑ a:Station,∑ l:Fin (atoms a).count, if y∈S a then mass ⟨a,l⟩ else 0 := by
+      rw [Finset.sum_filter,Fintype.sum_sigma]
+      simp only [abs_of_nonneg (massNN _)]
+    _ ≤ (neib.card:ℝ)*(jac*unit) :=
+      (Finset.sum_le_sum (s:=Finset.univ) (fun a _=>pay a)).trans_eq counts
+    _ ≤ (N:ℝ)*(2*(halo/(step:ℝ))+5)^n*(jac*unit) :=
+      mul_le_mul_of_nonneg_right count' (mul_nonneg jacNN unitNN)
+    _ = (N:ℝ)*(((2*(halo/(step:ℝ))+5)*((step:ℝ)/(d:ℝ)))^n)*unit := by
+      dsimp only [jac]; rw [mul_pow]; ring
+    _ ≤ (N:ℝ)*(9*h^(-par.β))^n*unit :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (by dsimp only [halo]; positivity) size n) (Nat.cast_nonneg _)) unitNN
+    _ = H*h^(-(n:ℝ)*par.β) := by
+      dsimp only [H,N,h]
+      rw [mul_pow,←Real.rpow_mul_natCast hp.le,show -par.β*(n:ℝ)=-(n:ℝ)*par.β by ring]
+      ring
+
+#print axioms ReachedGaussianPartition.charged_return_mass_occupancy
+
+
+/-- Transfer the priced Gram terms from their original owner charts and
+sum only their active thin supports. Each term's exact squared mass stays
+in the estimate; no floor is inserted by the owner transfer. -/
+set_option backward.isDefEq.respectTransparency false in
+theorem charged_gram_owner_sum {L I : Type*} [Fintype L] [DecidableEq L] [Fintype I]
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (angle : par.η<blockExponent stage/400000) (J : ℕ)
+    (site : MixedPhysicalSite Key L n M) (owner:I→L)
+    (W U:I→QuarticWeight n M) (j:∀ a,Fin (W a).count) (l:∀ a,Fin (U a).count)
+    (sw:∀ a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((W a).imagField (j a)))
+    (su:∀ a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((U a).imagField (l a)))
+    (support:I→Set M)
+    (closed:∀ a,IsClosed (support a)) (inside:∀ a,support a⊆site.window (owner a))
+    (earlier:∀ a,tsupport ((W a).realField (j a))⊆support a ∧ tsupport ((W a).imagField (j a))⊆support a)
+    (later:∀ a,tsupport ((U a).realField (l a))⊆support a ∧ tsupport ((U a).imagField (l a))⊆support a)
+    (b:OffsetPos) (short:(b:ℝ)≤1) (mass:I→ℝ) (massNN:∀ a,0≤mass a)
+    (H budget:ℝ) (hNN:0≤H) (budgetNN:0≤budget)
+    (counted:∀ x:M,(∑ a:I with x∈support a,|mass a|)≤budget*site.amplitude^(-(n:ℝ)*par.β))
+    (rows:∀ a,let e:=site.chart (owner a)
+      ForcingJet J b e.target (e '' support a)
+        (chartTensorField e (gramChange (W:=W a) (U:=U a) (j a) (l a)))
+        (mass a*(H*site.amplitude^incomingExponent par))) :
+    ∀ o:L,let e:=site.chart o
+      ForcingJet J b e.target (site.obs o)
+        (fun z↦∑ a:I,chartTensorField e (gramChange (W:=W a) (U:=U a) (j a) (l a)) z)
+        ((budget*(forcingTransitionPrice (site.transition J) J*H))*
+          site.amplitude^(3*blockExponent stage/8192)) := by
+  classical
+  intro o e
+  let h:=site.amplitude
+  let T:=fun a↦gramChange (W:=W a) (U:=U a) (j a) (l a)
+  let f:=fun a↦chartTensorField e (T a)
+  let tr:=forcingTransitionPrice (site.transition J) J
+  let power:=H*h^incomingExponent par
+  let cap:=budget*(tr*H)
+  have trNN:0≤tr:=transport_price_nn site J
+  have powNN : 0≤power := mul_nonneg hNN (Real.rpow_nonneg site.positive.le _)
+  have cNN : 0≤cap := mul_nonneg budgetNN (mul_nonneg trNN hNN)
+  have hp : 0<h:=site.positive
+  have he:e∈maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  have all (a:I) := gram_change_chart (j a) (l a) (sw a) (su a) e he (support a) (closed a) (earlier a) (later a)
+  have smooth : ContDiffOn ℝ ∞ (fun z↦∑ a:I,f a z) e.target := ContDiffOn.sum (fun a _↦(all a).1)
+  refine ⟨smooth,smooth.of_le (by simp),mul_nonneg cNN (Real.rpow_nonneg site.positive.le _),?_⟩
+  intro k hk z hz
+  have ht:z∈e.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hz
+  have atPoint (a:I) (_:a∈(Finset.univ:Finset I)) : ContDiffAt ℝ k (f a) z :=
+    ((all a).1.contDiffAt (e.open_target.mem_nhds ht)).of_le (by simp)
+  rw [iteratedFDeriv_fun_sum_apply atPoint]
+  apply (mul_le_mul_of_nonneg_left (norm_sum_le ..) (pow_nonneg b.property.le _)).trans
+  rw [Finset.mul_sum]
+  have each (a:I) :
+      (b:ℝ)^k*‖iteratedFDeriv ℝ k (f a) z‖ ≤ (if e.symm z∈support a then |mass a| else 0)*(tr*power) := by
+    by_cases live:e.symm z∈support a
+    · rw [if_pos live,abs_of_nonneg (massNN a)]
+      have price := rows a
+      have paid := owner_tensor_price site (owner a) o (T a) short z hz (inside a live)
+        (show ForcingJet J b (site.chart (owner a)).target
+          {site.chart (owner a) (e.symm z)} (chartTensorField (site.chart (owner a)) (T a)) (mass a*power) from
+          ⟨price.smooth,price.budget.1,price.budget.2.1,fun r hr y hy↦ by
+            rw [mem_singleton_iff.mp hy]
+            exact price.budget.2.2 r hr _ ⟨e.symm z,live,rfl⟩⟩) k hk
+      exact paid.trans_eq (by dsimp only [tr,power]; ring)
+    · have zero := (all a).2 z ht live
+      rw [(zero.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero,if_neg live,zero_mul]
+  calc
+    _ ≤ ∑ a:I,(if e.symm z∈support a then |mass a| else 0)*(tr*power) :=
+      Finset.sum_le_sum fun a _↦each a
+    _ = (∑ a:I with e.symm z∈support a, |mass a|)*(tr*power) := by rw [←Finset.sum_mul,Finset.sum_filter]
+    _ ≤ budget*h^(-(n:ℝ)*par.β)*(tr*power) :=
+      mul_le_mul_of_nonneg_right (counted (e.symm z)) (mul_nonneg trNN powNN)
+    _ = cap*(h^incomingExponent par*h^(-(n:ℝ)*par.β)) := by dsimp only [cap,power]; ring
+    _ ≤ _ := by
+      rw [←Real.rpow_add hp]
+      exact mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_exponent_ge hp site.small (visit_sum_margin par angle)) cNN
+
+#print axioms charged_gram_owner_sum
+
+
+
 
 
 end PaidWideOrdinaryOffsets
