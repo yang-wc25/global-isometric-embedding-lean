@@ -165,7 +165,7 @@ theorem reached_reference_wide_geometry
     (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
     (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
     (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
-    (F₀ : M → Y) (sm : ContMDiff IM IY ∞ F₀)
+    (F₀ : M → Y) (sm : ContMDiff IM 𝓘(ℝ, Y) ∞ F₀)
     (μ L α ρ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1) (floor : 0 < α)
     (r : ℕ) (p : PhysicalIterationState (n:=n) (M:=M))
     (par : PhysicalFeedbackParameters n r)
