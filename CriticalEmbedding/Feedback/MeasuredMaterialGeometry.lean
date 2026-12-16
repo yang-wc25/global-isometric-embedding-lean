@@ -242,7 +242,7 @@ theorem geometry_of_measured_sections
 wide factor lost by the ordinary row-value projection. All other geometry
 fields come from the same measured chart. -/
 theorem measured_geometry_from_row_slope
-    {S₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
+    {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
     {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ} {h : ℕ}
     (chart₀ : NormalMeanChart S₁ h F e σ) {O Z : Set Model} (opened : IsOpen O)
     (domain : O ⊆ chart₀.domain) (inside : Z ⊆ O)
