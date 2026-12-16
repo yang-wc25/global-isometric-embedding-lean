@@ -15573,11 +15573,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     (gramNN:0≤gramFee) (gramPay:cbk.RadialOrdinaryPrice aperture gramFee true)
     (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap)
-    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
-    (scale:{v:ℝ // 0<v}) (scaleSmall:(scale:ℝ)≤1)
-    (blocks:ℕ→TransferBlock) (metric:Reference.Draft.Metric n M)
-    (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
-    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (blocks:ℕ→TransferBlock) (L₀ α₀ guard:ℝ) (αpos:0<α₀)
     (rowFee inverseFee:ℝ) (rowNN:0≤rowFee) :
     let inverse := ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
     let action := ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
@@ -15629,8 +15626,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let request:=ordinaryNativeProfileLadder inverse action
     let grade:=fun p:ℕ↦historyProfileOrder request pTail (receiver+1) (ℓ+1-p)
     let need:=historyProfileOrder request pTail (receiver+1) (ℓ+2)
-    let cG := (scale:ℝ)^2*α₀^2
-    let G₀ := (scale:ℝ)*max L₀ 1
+    let cG := α₀^2
+    let G₀ := max L₀ 1
     let R₀ := (∑ k:Fin qFrame,‖physicalNormalColumnRead j₀ k‖)*rowFee
     let R_B := 1+inverseFee
     let marks := (1+r)^2*gramFee
@@ -15804,10 +15801,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
           ‖nativeStressTestProduct j₀‖) ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→
         ((2*projectFee+1)*derivativeFee)*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2) ∧
-      (∀ (u:OffsetPos), (u:ℝ)≤1→∀ (σ₁ F₀ E₀:ℝ) (G:X→Y)
+      (∀ (scale u:OffsetPos), (u:ℝ)≤1→∀ (σ₁ F₀ E₀:ℝ) (G:X→Y)
         (frame:X→E qFrame→L[ℝ]Y) (strength:X→E qFrame→L[ℝ]E qFrame)
         (O K:Set X), IsOpen O→K⊆O →
-        PhysicalSourceRowGeometry j₀ σ₁ G frame strength O K u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+        PhysicalSourceRowGeometry j₀ σ₁ G frame strength O K u u (need+2)
+          ((scale:ℝ)^2*cG) ((scale:ℝ)*G₀) R₀ R_B F₀ E₀ →
         let P:=fun y↦metricKernelProjection met (physicalMaterialShapeRow j₀ σ₁ G frame strength y)
         ForcingJet (need+1) u O K P projectFee ∧
           ForcingJet (need+1) u O K (fderiv ℝ P) derivativeFee) ∧
@@ -15816,9 +15814,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (∀ y∈O,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
         ForcingJet m b O O (fun y↦(nativeProjectionIntertwiner (P c) (P y)).inverse.comp (P y)) testFee) ∧
       (enter:ℝ)≤(profileEnter:ℝ) ∧
+      ∀ (centers:L→X) (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1)
+        (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+        (μ:ℝ) (μpos:0<μ) (μunit:μ≤1),
       installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ receiver grade need pTail
-        cG G₀ R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee ag win centers scale scaleSmall blocks metric
-        Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution profileEnter ∧
+        ((scale:ℝ)^2*cG) ((scale:ℝ)*G₀) R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee ag win
+        centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution profileEnter ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ) (high:ℕ),
        nativeRetunedInstalledObserver (M:=M) S qFrame par levelsPositive m≤high →
@@ -15966,8 +15967,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   have moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β :=
     (registered_room_thin_moments stage (ℓ+1) par.β
       (par.η+7*(blockExponent stage/5120)) par.beta_pos).1.le
-  have imm:0<cG := mul_pos (sq_pos_of_pos scale.property) (sq_pos_of_pos αpos)
-  have g0:0≤G₀ := mul_nonneg scale.property.le (zero_le_one.trans (le_max_right _ _))
   have r0:0≤R₀ := mul_nonneg (Finset.sum_nonneg fun _ _↦norm_nonneg _) rowNN
   have nnV : 0≤V := mul_nonneg (Real.sqrt_nonneg _) gramNN
   have nnν : 0≤ν := mul_nonneg (by linarith only [rPos]) gramNN
@@ -15982,7 +15981,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       αCost αNN floor cap lower upper par angle ℓ receiver grade need pTail hiOrder hgrades ladder moments
       (α₀^2) (max L₀ 1) R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee (sq_pos_of_pos αpos)
       (zero_le_one.trans (le_max_right _ _)) r0 (sq_pos_of_pos αpos) (zero_le_one.trans (le_max_right _ _))
-  let profileRead:=profileAt ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos
   obtain ⟨testFee,testNN,testBuy⟩ := exists_native_return_test_jets (S:=S) (n:=n) m projectFee projectNN
   let terminalBase := registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial (ℓ+1)
   have feeNN (p:Fin (ℓ+1)) : 0≤fee p := (paid p).1.trans (paid p).2
@@ -16092,9 +16090,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   have meanNN : 0≤meanPreliminary := Finset.sum_nonneg (fun i _=>clockMeanUnitNN i)
   obtain ⟨meanEntry,meanPaid⟩ := Endpoint.history_normal_promotion_entry par levelsPositive meanOrder
     meanPitch meanPreliminary ((mean₀:ℝ)/2) meanNN meanPos
-  obtain ⟨birthNN,birthEntry,birthPaid⟩ := exists_physicalDemandJetFee_at_history_birth ag win centers scale scaleSmall
-    blocks metric Fstar smooth μ μpos μunit stage birthOrder par 32 (by norm_num) densityFees
-    birthGrade birthExponent
+  obtain ⟨birthNN,birthEntry,birthAt⟩ := exists_physicalDemandJetFee_at_history_birth_before_scene
+    ag stage birthOrder par 32 (by norm_num) densityFees
   let initialTail:=physicalSharedTailPrice birthOrder densityFees
   have initialTailNN : 0≤initialTail := zero_le_one.trans (by
     simpa using physicalSharedTailPrice_prefix birthOrder densityFees (p:=0) (Nat.zero_le _))
@@ -16239,7 +16236,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthObserverFit,sameInventory,angularCover,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
     clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,?_,
-    ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
+    ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have next : h≤(basic:ℝ):=(spent 0).1
@@ -16321,8 +16318,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
     have hg : h≤(angularEntry:ℝ):=(geometry.trans (min_le_right _ _)).trans (min_le_right _ _)
     exact angularPaid h hp hg
-  · intro u small σ₁ F₀ E₀ G frame strength O K op inside geo
-    exact projectBuy u small σ₁ cG G₀ F₀ E₀ G frame strength O K op inside geo
+  · intro scale u small σ₁ F₀ E₀ G frame strength O K op inside geo
+    exact projectBuy u small σ₁ ((scale:ℝ)^2*cG) ((scale:ℝ)*G₀) F₀ E₀ G frame strength O K op inside geo
+  intro centers scale scaleSmall metric Fstar smooth μ μpos μunit
+  refine ⟨profileAt ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos,?_⟩
   intro p phase wave high highFit source standard fullEnter site birthWidth
   have enteredTail : p.amplitude≤(tailEntry:ℝ) :=
     ((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
@@ -16330,7 +16329,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   have enteredSpatial : p.amplitude≤(spatialEntry:ℝ) := enteredGeometry.trans (min_le_left _ _)
   have enteredBirthCap : p.amplitude≤(birthCap:ℝ) := enteredSpatial.trans (min_le_left _ _)
   have enteredBirth : p.amplitude≤(birthEntry:ℝ) := enteredBirthCap.trans (min_le_left _ _)
-  have birthRead := birthPaid p phase wave standard enteredBirth
+  have birthRead := birthAt win centers scale scaleSmall blocks metric Fstar smooth μ μpos μunit birthGrade birthExponent
+    p phase wave standard enteredBirth
   refine ⟨⟨birthNN,birthRead,?_⟩,?_⟩
   · intro o
     have paid := birthRead o

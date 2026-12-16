@@ -13927,18 +13927,20 @@ open GlobalEmbedding.Offline CriticalEmbedding.NewBatch09 in
 /-- Prepay the first (coarse) normalized demand in the original physical
 charts. This is the birth of the adaptive sequence, not an adjacent-band
 retune: no gain from a ratio of consecutive active widths is used. -/
-theorem exists_physicalDemandJetFee_at_history_birth {I:Type*} [Fintype I]
-    (base:BufferedScalarAtlas I n M) (win:MixedPriceGeometry base) (center:I→Model)
+theorem exists_physicalDemandJetFee_at_history_birth_before_scene {I:Type*} [Fintype I]
+    (base:BufferedScalarAtlas I n M)
+    (stage J:ℕ) (P:PhysicalFeedbackParameters n stage)
+    (flight:ℝ) (flightNN:0≤flight) (fee:ℕ→ℝ×ℝ) :
+    0≤physicalDemandJetFee base stage J ∧
+    ∃ entry:{t:ℝ // 0<t}, ∀ (win:MixedPriceGeometry base) (center:I→Model)
     (s:{z:ℝ//0<z}) (small:(s:ℝ)≤1)
     (family:ℕ→TransferBlock) (metric₀:Reference.Draft.Metric n M)
     (F:M→CriticalEmbedding.E (criticalDim n))
     (regular:ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
-    (μ:ℝ) (μpos:0<μ) (μsmall:μ≤1) (stage J:ℕ) (P:PhysicalFeedbackParameters n stage)
-    (flight:ℝ) (flightNN:0≤flight) (fee:ℕ→ℝ×ℝ)
+    (μ:ℝ) (μpos:0<μ) (μsmall:μ≤1)
     (grade:(family stage).grade=Checks.outputGrade (blockExponent stage))
-    (exp:(family stage).ε=blockExponent stage/2048) :
-    0≤physicalDemandJetFee base stage J ∧
-    ∃ entry:{t:ℝ // 0<t}, ∀ (state:PhysicalIterationState (n:=n) (M:=M))
+    (exp:(family stage).ε=blockExponent stage/2048) ,
+      ∀ (state:PhysicalIterationState (n:=n) (M:=M))
       (phase:I→(ℕ⊕ℕ)→Model→ℝ) (wave:I→(ℕ⊕ℕ)→ℝ),
       PhysicalIterationStandard base center s small family metric₀ F ((s:ℝ)*μ) stage state →
       state.amplitude≤(entry:ℝ) →
@@ -13956,7 +13958,7 @@ theorem exists_physicalDemandJetFee_at_history_birth {I:Type*} [Fintype I]
   let entry₀:=physicalSharedDensityEntry P flight base.radius fee J
   have physical := physicalSharedDensityEntry_spec P flight base.radius fee J flightNN base.radius_pos
   refine ⟨⟨min entry₀ _ ,lt_min physical.1 threshold.1⟩,?_⟩
-  intro state phase wave standard enter site v
+  intro win center s small family metric₀ F regular μ μpos μsmall grade exp state phase wave standard enter site v
   let h:=state.amplitude
   have hp:0<h:=state.positive
   have field:=physical.2 h hp (enter.trans (min_le_left _ _))
@@ -13981,6 +13983,30 @@ theorem exists_physicalDemandJetFee_at_history_birth {I:Type*} [Fintype I]
       _ = _ := by ring
   exact C.choose_spec.2 win center s small (family stage) grade metric₀ F regular μ μpos μsmall stage
     P.β P.beta_pos.le P.fine_width state phase wave standard.1 width.2 v (scale.trans width.1)
+
+theorem exists_physicalDemandJetFee_at_history_birth {I:Type*} [Fintype I]
+    (base:BufferedScalarAtlas I n M) (win:MixedPriceGeometry base) (center:I→Model)
+    (s:{z:ℝ//0<z}) (small:(s:ℝ)≤1)
+    (family:ℕ→TransferBlock) (metric₀:Reference.Draft.Metric n M)
+    (F:M→CriticalEmbedding.E (criticalDim n))
+    (regular:ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
+    (μ:ℝ) (μpos:0<μ) (μsmall:μ≤1) (stage J:ℕ) (P:PhysicalFeedbackParameters n stage)
+    (flight:ℝ) (flightNN:0≤flight) (fee:ℕ→ℝ×ℝ)
+    (grade:(family stage).grade=Checks.outputGrade (blockExponent stage))
+    (exp:(family stage).ε=blockExponent stage/2048) :
+    0≤physicalDemandJetFee base stage J ∧
+    ∃ entry:{t:ℝ // 0<t}, ∀ (state:PhysicalIterationState (n:=n) (M:=M))
+      (phase:I→(ℕ⊕ℕ)→Model→ℝ) (wave:I→(ℕ⊕ℕ)→ℝ),
+      PhysicalIterationStandard base center s small family metric₀ F ((s:ℝ)*μ) stage state →
+      state.amplitude≤(entry:ℝ) →
+      let site:=physicalMixedSite base win center s small (family stage) metric₀ F regular
+        μ μpos μsmall stage P.β P.beta_pos.le P.fine_width state phase wave
+      let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
+        Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+      ∀ i,ForcingJet J v (site.chart i).target (site.obs i)
+        (chartTensorField (site.chart i) site.demand.val) (physicalDemandJetFee base stage J) := by
+  obtain ⟨nn,cap,paid⟩:=exists_physicalDemandJetFee_at_history_birth_before_scene base stage J P flight flightNN fee
+  exact ⟨nn,cap,paid win center s small family metric₀ F regular μ μpos μsmall grade exp⟩
 
 #print axioms exists_physicalDemandJetFee_at_history_birth
 
