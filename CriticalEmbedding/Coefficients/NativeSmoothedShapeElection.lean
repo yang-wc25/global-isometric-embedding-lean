@@ -33528,6 +33528,93 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_and_return_prices (b
 
 #print axioms OriginalTerminalTemplates.original_prepaid_gaussian_and_return_prices
 
+
+/-- The early quote, frame and inverse prices all remember the same native
+book and the original aperture actually used to choose its anchors. -/
+def OriginalMaterialQuoteSamplingAtWithNativeReturns (r tol:ℝ) : Prop :=
+  originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met eb laws bodies r ∧
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart r tol ∧
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart tol ∧
+  ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
+    ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ A:book.Anchors δ₁ hδ small,
+      tol≤δ₁/8 ∧ A.sampledBookPrices true ∧
+      ∃ aperture fee:ℝ,0<aperture ∧ aperture≤r ∧ δ₁≤aperture ∧ 0≤fee ∧
+        book.RadialSectionPrice aperture fee ∧ book.RadialOrdinaryPrice aperture fee true ∧
+      ∃ physical>0,∃ γ>0,∃ scalar>0,∀ m₁:ℕ,
+        ∃ quote:A.WeakMaterialQuote tol physical γ scalar m₁,quote.AngularStageLaw (anchors:=A) true
+
+theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.forget {r tol:ℝ}
+    (quote:OriginalMaterialQuoteSamplingAtWithNativeReturns (j₀:=j₀) (basis₀:=basis₀) (chart:=chart)
+      (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas)
+      (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol) :
+    OriginalMaterialQuoteSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+      (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (q:=q) (fields:=fields) true r tol true := by
+  obtain ⟨orbit,near,full,book,δ₁,pos,small,bank,fit,gauss,_,_,_,_,_,_,_,_,quotes⟩ := quote
+  exact ⟨orbit,near,full,book,δ₁,pos,small,bank,fit,gauss,quotes⟩
+
+theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_return_entrance
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (cp:∀ i,ContinuousOn (registeredValues i) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn (registeredDerivatives i) (pencilShellAt i)) :
+    ∃ r>0,∃ tol>0,tol≤r ∧ OriginalMaterialQuoteSamplingAtWithNativeReturns
+      (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies)
+      (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol := by
+  obtain ⟨r,hr,book,weak,quadratics,initial,hi,ir,recover,rank⟩:=
+    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling (tensor:=j₀) (names:=names)
+      (spray:=spray) (q:=q) (seed:=seed) (fields:=fields) basis₀ href imm old regular order
+      rawRadius κ jets total geometry rawPos hk chart charts menus geom smooth hf hd hsf hds solved
+      met positive eb laws haar bodies compact
+  obtain ⟨aperture,ap,apFit,fee,feeNN,sectionPay,gramPay,δ₁,hδ,small,A,enters,paid,uniform⟩:=
+    book.original_prepaid_gaussian_and_return_prices hr charts href imm old regular order rawRadius κ jets
+      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3 cp ca
+  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
+    small hr hλ (show 0<r^2 by positivity) gaussian
+  obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
+  let tolerance:=min initial (δ₁/8)
+  have early:tolerance≤initial:=min_le_left _ _
+  have ht:0<tolerance:=lt_min hi (div_pos hδ (by norm_num))
+  obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
+    charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
+    (min_le_right _ _) first coord
+  refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
+    book,δ₁,hδ,small,A,min_le_right _ _,⟨paid,quadratics⟩,aperture,fee,ap,apFit,enters,feeNN,
+    sectionPay,gramPay,physical,hphys,γ,hγ,scalar,hs,?_⟩
+  · intro i w hw x late frame nominal F close
+    exact recover i w hw late frame F (close.trans early)
+  · intro i w hw x late frame nominal F close
+    exact rank i w hw late frame F (close.trans early)
+
+  · intro m₁
+    obtain ⟨M,hM,law,buy⟩ := quotes
+    obtain ⟨quote,same,all⟩ := buy m₁
+    refine ⟨quote,?_,all,uniform⟩
+    rw [same]
+    exact law
+
+#print axioms FiniteGaussianChartRooms.original_quadratic_fixed_moment_return_entrance
+
 /-- Real thin consumer of the early section price, still on the same
 TemplateWindow, original common-pair witness and original radial draw.
 There is no independent choice between the frequency used for the price
