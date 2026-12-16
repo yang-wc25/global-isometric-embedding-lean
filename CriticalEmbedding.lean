@@ -2046,9 +2046,117 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_mixed_grid_packets [De
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_mixed_grid_packets
 
+/-- The native chart, cluster allowance and two clocks are selected on the
+same atlas before the first physical request. The charged room uses the
+caller's original moment strata and Haar law, and chooses a single packet. -/
+theorem OriginalTerminalTemplates.Anchors.charged_packets_on_registered_budget [DecidableEq L]
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
+    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain)
+    (geometry : MixedPriceGeometry atlas) (grade : ℕ→ℕ)
+    (rates : ℕ→Fin 3→MixedInverseRates) (costs : ℕ→NativeGridSeedCosts) :
+    ∃ (dv : ℕ) (power : {s : ℝ // 0 < s}) (parAt : ∀ stage,PhysicalFeedbackParameters n stage),
+      (∀ stage N nodes : ℕ, ∀ mass intensity shape frequency : ℝ≥0,
+        pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual basis atlas geometry stage (grade stage) (rates stage)
+          (calibratedSpatialMomentGaussianSeedCosts (costs stage) atlas geometry stage (grade stage) N nodes
+            (fun _:Unit ↦ dv) (fun _:Unit ↦ power) mass intensity shape frequency) = parAt stage) ∧
+      let chart := original_charged_chart_displacement_near atlas geometry
+      let A := chart.choose_spec.2.choose
+      let span := (A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+      ∀ (degree slots : ℕ→ℕ) (reserve : ℕ→{v : ℝ≥0 // 0 < v})
+        (transfer : ℕ→ℝ→ℝ→ℝ→ℝ≥0) (tolerance : ℕ→ℝ→ℝ→ℝ→{v:ℝ // 0<v}),
+      ∃ charge : RegisteredRadialCharges, charge.transferFee=transfer ∧ charge.tolerance=tolerance ∧
+      ∀ (stage : ℕ) (slow joint eps : ℝ), let par := parAt stage
+      ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M},
+        site.amplitude ≤ (charge.cap atlas geometry par slow joint eps:ℝ) →
+      site.amplitude ≤ (exists_charged_lattice_reference_entry_with_span par A chart.choose
+        (transfer stage slow joint eps) (tolerance stage slow joint eps)
+        chart.choose_spec.2.choose_spec.1 chart.choose_spec.1
+        (transfer stage slow joint eps).property (tolerance stage slow joint eps).property).choose ∧
+      ∀ (own : M→L) (R : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
+          (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
+          ((r/2)*site.amplitude^par.β) p) (E₀ : ReachedGaussianPartition R)
+        (trace : ∀p,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R p) true)
+        let h₀ := site.amplitude
+        let E := blockExponent stage
+        let w := 33*h₀^(E/2-E/640)/128
+        let halo := span*h₀^(E/2-par.β)
+        let fineExp := fun t:Fin 2 ↦ if t=0 then E else E+2*par.β
+        let step := fun t:Fin 2 ↦
+          (⟨Real.sqrt (h₀^(fineExp t))*h₀^par.β,
+            mul_pos (Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _))
+              (Real.rpow_pos_of_pos site.positive _)⟩ : {s:ℝ // 0<s})
+        ∀ (bumps : E₀.PhysicalBumps R w) (widths : ∀x,E₀.width x≤16*w),
+        (∀i:↥E₀.labels,(R i.val).packet.count≤sheets) →
+        ∀ (arity : ∀i:↥E₀.labels,Fin (R i.val).packet.count → ℕ)
+          (shape : ∀i,(R i.val).packet.arity=fun j ↦ arity i j+1),
+          (∀i j,arity i j≤arityCap) →
+          (∀i,RadialMomentStrata (arity i) (degree stage) (slots stage) (reserve stage).val) →
+        let Sites := fun t:Fin 2 ↦ Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)
+        let Node := Σt:Fin 2,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t) × Fin (slots stage)
+        let centers := fun a : Node ↦ physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+        let owner := fun a : Node ↦ own a.2.1.val
+        let zone := chargedVisibleClusterZone site.chart owner centers (fun a ↦ (R a.2.1.val).packet.window) halo
+        let ref := fun (a k : Node) ↦ (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
+        let ticket := fun a : Node ↦ a.2.2.1.1
+        let mass := fun a : Node ↦ radialMomentHaar (arity a.2.1)
+        let reading := fun a : Node ↦ (trace a.2.1.val).registered_sheet (anchors:=bank) (ticket a)
+        let ratio := fun a : Node ↦ (R a.2.1.val).packet.fieldRatio (ticket a) (centers a) ∘
+          (R a.2.1.val).packet.key (ticket a) ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+            (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+        ∀ (coord : Node → Node → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X) (fine : Node → Bool),
+        let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+        let chartRead := fun a k ↦ if a=k then idv else
+          if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
+        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
+          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
+            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let wave := fun t : Bool ↦ if t then h₀^(blockExponent stage+2*par.β) else h₀^(blockExponent stage)
+        ∃ packets : ∀ t:Fin 2,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) (degree stage) (slots stage),
+          let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+          (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
+          ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+            (some sg,letters) ∈ registeredClusterTests zone →
+            let word := quarticOccurrenceWord sg letters
+            let fast := decide (∃ l∈word.support,fine l=true)
+            ∃ a∈word.support, ∃ visible : ref a a ∈ (R a.2.1.val).packet.window,
+              let frame := (R a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
+              gain*h₀^par.detLoss < |(materialGridCenterMatrix j₀ dual basis ((R a.2.1.val).normal.row (ref a a))
+                frame (∑ k∈word.support,((word k:ℝ)*(wave fast/wave (fine k))) • rf a k (draw k))).det| := by
+  classical
+  obtain ⟨ε,hε,order,dv,_,_,ep,single,pair,draw⟩ :=
+    bank.exists_charged_mixed_grid_packets rp dual basis windows smoothShape spatial
+      sheets arityCap inverseBound gain boundOne gainNN
+  let power : {s : ℝ // 0 < s} := ⟨min (1/(2*(order:ℝ))) (1/(4*(n:ℝ))),ep⟩
+  let dim := fun _:Unit ↦ dv
+  let exp := fun _:Unit ↦ power
+  let parAt := fun stage ↦ pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual basis atlas geometry stage (grade stage)
+    (rates stage) (calibratedSpatialMomentGaussianSeedCosts (costs stage) atlas geometry stage (grade stage)
+      1 1 dim exp 1 1 1 1)
+  refine ⟨dv,power,parAt,?_,?_⟩
+  · intro stage N nodes mass intensity shape frequency
+    exact original_calibrated_spatial_moment_grid_parameters (Key₁:=Key) (codim₁:=qFrame)
+      j₀ dual basis atlas geometry stage (grade stage) (rates stage) (costs stage) (costs stage)
+      dim exp (fun _ ↦ rfl) N nodes 1 1 mass intensity shape frequency 1 1 1 1
+  intro chart A span degree slots reserve transfer tolerance
+  obtain ⟨charge,sameFee,sameTolerance,ready⟩ :=
+    exists_calibrated_radial_charges (j₀:=j₀) (codim₁:=qFrame)
+      dual basis geometry grade rates costs dv power ε hε sheets slots reserve
+      (fun _ _ _ _ ↦ single) (fun _ _ _ _ ↦ pair) transfer tolerance
+  refine ⟨charge,sameFee,sameTolerance,?_⟩
+  intro stage slow joint eps par site entered
+  obtain ⟨reference,thin,haloNN,haloFits,_,dependency⟩ :=
+    (ready stage).2 slow joint eps site.amplitude site.positive entered
+  refine ⟨reference,?_⟩
+  intro own R E₀ trace h₀ E w halo fineExp step bumps widths count arity shape size strata
+  exact draw stage par thin own R E₀ trace w bumps widths step (degree stage) (slots stage) (reserve stage).val
+    (reserve stage).property count arity shape size strata halo haloNN haloFits dependency
+
+#print axioms OriginalTerminalTemplates.Anchors.charged_packets_on_registered_budget
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
