@@ -13297,6 +13297,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let latticeFee:=fun (i:Fin levels) (G:ℕ)=>physicalFrozenGridPairFee ag win (historyTaylor i) (historyOrder i.succ)
       G meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ)
+      (projectFee derivativeFee testFee:ℝ)
       (gridOrder:Fin levels→ℕ) (profileEnter enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
@@ -13390,6 +13391,24 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (continuumFee i+latticeFee i (gridOrder i))*(d/v)^(historyTaylor i+1)+
           latticeFee i (gridOrder i)*(step/d)^(gridOrder i)≤(1/8:ℝ)*t^needed ∧
         t^(9/8:ℝ)≤h^(9/8:ℝ)) ∧
+      (0≤projectFee ∧ 0≤derivativeFee ∧ 0≤testFee ∧
+        let terminalBase:=registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial (ℓ+1)
+        let phaseFee:=‖Complex.ofRealCLM‖*(max 1 (2*ν))^m+(2:ℝ)^m*(max 1 (2*ν))^m*‖Complex.I‖
+        signCost=(2*(‖Complex.reCLM‖*((2:ℝ)^m*phaseFee*((2:ℝ)^m*terminalBase*testFee))))*
+          ‖nativeStressTestProduct j₀‖) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→
+        ((2*projectFee+1)*derivativeFee)*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2) ∧
+      (∀ (u:OffsetPos), (u:ℝ)≤1→∀ (σ₁ F₀ E₀:ℝ) (G:X→Y)
+        (frame:X→E qFrame→L[ℝ]Y) (strength:X→E qFrame→L[ℝ]E qFrame)
+        (O K:Set X), IsOpen O→K⊆O →
+        PhysicalSourceRowGeometry j₀ σ₁ G frame strength O K u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+        let P:=fun y↦metricKernelProjection met (physicalMaterialShapeRow j₀ σ₁ G frame strength y)
+        ForcingJet (need+1) u O K P projectFee ∧
+          ForcingJet (need+2) u O K (fderiv ℝ P) derivativeFee) ∧
+      (∀ b:OffsetPos,∀ {O:Set X},IsOpen O→∀ c∈O,
+        ∀ P:X→S→L[ℝ]S,ForcingJet m b O O P projectFee →
+        (∀ y∈O,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
+        ForcingJet m b O O (fun y↦(nativeProjectionIntertwiner (P c) (P y)).inverse.comp (P y)) testFee) ∧
       (enter:ℝ)≤(profileEnter:ℝ) ∧
       installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ receiver grade need pTail
         cG G₀ R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee ag win centers scale scaleSmall blocks metric
@@ -13673,11 +13692,16 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     calc
       _ = ((128/33:ℝ)*initialTail)*h^(blockExponent stage/640) := by ring
       _ ≤ _ := initialCash
-  refine ⟨initial,fee,solution,signCost,movementCost,gridOrder,profileEnter,fullEntry,?_⟩
+  refine ⟨initial,fee,solution,signCost,movementCost,projectFee,derFee,testFee,gridOrder,profileEnter,fullEntry,?_⟩
   have capBefore : (enter:ℝ)≤(basic:ℝ) := ((gate enter enter.property le_rfl).2.2 0).1
+  have signsLimit : (fullEntry:ℝ)≤(beforeSigns:ℝ) :=
+    ((((min_le_left (enter:ℝ) _).trans capBefore).trans (min_le_left _ _)).trans (min_le_left _ _))
   have profileLimit : (fullEntry:ℝ)≤(profileEnter:ℝ) :=
-    (((((min_le_left (enter:ℝ) _).trans capBefore).trans (min_le_left _ _)).trans
-      (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _)
+    (signsLimit.trans (min_le_left _ _)).trans (min_le_left _ _)
+  have projectLimit : (fullEntry:ℝ)≤(enterProject:ℝ) := signsLimit.trans (min_le_right _ _)
+  have projectSmall (h:ℝ) (hp:0<h) (entered:h≤(fullEntry:ℝ)):
+      ((2*projectFee+1)*derFee)*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2 :=
+    projectEntry h hp (entered.trans projectLimit)
   dsimp only
 
   have χNN : 0≤(history_fine_masks n ℓ need).choose :=
@@ -13753,7 +13777,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
-    clockOccupancyPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_,profileLimit,profileRead,?_⟩
+    clockOccupancyPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_,
+    ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have next : h≤(basic:ℝ):=(spent 0).1
@@ -13817,6 +13842,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have allowance := native_predecessor_spatial_allowance par levelsPositive h hp (hg.trans gridOne)
       i (historyOrder i.succ)
     exact ⟨ordered.trans (mul_le_mul_of_nonneg_left allowance.1 (by norm_num)),allowance.2⟩
+  · intro u small σ₁ F₀ E₀ G frame strength O K op inside geo
+    exact projectBuy u small σ₁ cG G₀ F₀ E₀ G frame strength O K op inside geo
   intro p phase wave high highFit source standard fullEnter site birthWidth
   have enteredTail : p.amplitude≤(tailEntry:ℝ) :=
     ((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
