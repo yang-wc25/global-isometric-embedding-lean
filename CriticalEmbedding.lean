@@ -4,6 +4,9 @@ import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
 import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.Feedback.PurchasedDraw
+import CriticalEmbedding.Feedback.FineValues
+import CriticalEmbedding.Feedback.HistoryProfileOrders
 
 noncomputable section
 
@@ -2957,6 +2960,596 @@ theorem native_ordinary_tape_h2_gate (C budget : ℝ) (cn:0≤C) (pos:0<budget) 
 #print axioms native_ordinary_tape_wide_gate
 #print axioms native_ordinary_tape_terminal_price
 #print axioms native_ordinary_tape_physical_scale
+
+open CriticalEmbedding.Feedback.PhysicalBand
+
+/-- The response asks for the original two-row inverse at every scalar
+action input as well as at every observed output. No new slot is chosen. -/
+def ordinaryNativeProfileRequest (inverse action : ℕ→ℕ→Finset (ℕ×ℕ)) (r:ℕ) :
+    Finset (ℕ×ℕ) :=
+  let out := Finset.Iic (r,r+1)
+  let envelopes := out ∪ out.biUnion (fun p:ℕ×ℕ ↦ action p.1 p.2)
+  out ∪ envelopes.biUnion (fun p:ℕ×ℕ ↦ inverse p.1 p.2)
+
+def ordinaryNativeProfileSourceOrder (inverse action : ℕ→ℕ→Finset (ℕ×ℕ)) (r:ℕ) : ℕ :=
+  let req := ordinaryNativeProfileRequest inverse action r
+  max (req.sup Prod.fst) (req.sup Prod.snd)
+
+/-- Pad the actual source requests by precisely the two extra weights
+and the derivative needed by the spatial remainder. The old history
+order recursion then adds the bought collar moments. -/
+def ordinaryNativeProfileLadder (inverse action : ℕ→ℕ→Finset (ℕ×ℕ)) (r:ℕ) :
+    Finset (ℕ×ℕ) :=
+  let J := ordinaryNativeProfileSourceOrder inverse action r
+  insert (J+2,J+1) (ordinaryNativeProfileRequest inverse action r)
+
+theorem ordinary_native_source_order_of_mem
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)) {r k l:ℕ}
+    (hit:(k,l)∈ordinaryNativeProfileRequest inverse action r) :
+    k≤ordinaryNativeProfileSourceOrder inverse action r ∧
+      l≤ordinaryNativeProfileSourceOrder inverse action r := by
+  exact ⟨(Finset.le_sup (f:=Prod.fst) hit).trans (le_max_left _ _),
+    (Finset.le_sup (f:=Prod.snd) hit).trans (le_max_right _ _)⟩
+
+theorem ordinary_native_profile_ladder_paid
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)) (moments base visits:ℕ) :
+    let request := ordinaryNativeProfileLadder inverse action
+    let grade := fun p ↦ historyProfileOrder request moments base (visits-p)
+    let need := historyProfileOrder request moments base (visits+1)
+    (∀ p,grade p≤need) ∧
+    ∀ p<visits,
+      ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+moments≤grade p := by
+  intro request grade need
+  have rules := history_profile_chain request moments base visits
+  have mono : Monotone (historyProfileOrder request moments base) := by
+    apply monotone_nat_of_le_succ
+    intro i
+    exact (Nat.le_succ _).trans (history_profile_step request moments base i).1
+  refine ⟨fun p ↦ mono (by omega : visits-p≤visits+1),?_⟩
+  intro p hp
+  have buy := (rules.2.2.1 p hp).1
+  let J := ordinaryNativeProfileSourceOrder inverse action (grade (p+1))
+  have goalMem : (J+2,J+1)∈historyProfileRectangle request (grade (p+1)) := by
+    apply Finset.mem_union_left
+    exact Finset.mem_insert_self _ _
+  have row : J+2≤(historyProfileRectangle request (grade (p+1))).sup Prod.fst :=
+    Finset.le_sup (f:=Prod.fst) goalMem
+  exact (Nat.add_le_add_right row moments).trans buy
+
+private theorem ordinary_native_profile_sup
+    {F:Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {𝕜:Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
+    (f:SchwartzMap X F) (w l:ℕ) (C:ℝ) (nn:0≤C)
+    (paid:∀ k≤w,∀ j≤l, SchwartzMap.seminorm 𝕜 k j f≤C) :
+    ((Finset.Iic (w,l)).sup (schwartzSeminormFamily 𝕜 X F)) f≤C := by
+  classical
+  apply Seminorm.finset_sup_apply_le nn
+  intro p hp
+  have le := Finset.mem_Iic.mp hp
+  exact paid p.1 le.1 p.2 le.2
+
+/-- All original four-profile rectangles imply the complete bill used
+by the one-step estimate. The collar needs only the prepaid additional
+moment at the preceding rung. -/
+theorem ordinary_native_profile_return_rectangles
+    {grade J k pTail:ℕ} {C:ℝ}
+    {A B:SchwartzMap X ℂ} {a b:SchwartzMap X (StrongDual ℝ X)}
+    (paid:∀ w≤grade,RegisteredProfileCosts grade w A B a b C)
+    (hgrade:J+2+pTail≤grade) (hk:k≤J) :
+    let wideAB := ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B
+    let wideC := ordinaryTapeRealPrice k (J+1) a+ordinaryTapeRealPrice k (J+1) b
+    let driftC := ordinaryTapeDriftPrice k J a+ordinaryTapeDriftPrice k J b
+    let tailAB := ordinaryTapeComplexPrice (k+pTail) J A+ordinaryTapeComplexPrice (k+pTail) J B
+    let tailC := ordinaryTapeRealPrice (k+pTail) (J+1) a+ordinaryTapeRealPrice (k+pTail) (J+1) b
+    wideAB+wideC+driftC ≤ (4*(2:ℝ)^grade+4*(J+1))*C ∧
+    tailAB+tailC ≤ (4*(2:ℝ)^grade)*C := by
+  intro wideAB wideC driftC tailAB tailC
+  have nn : 0≤C := (apply_nonneg (SchwartzMap.seminorm ℂ 0 0) A).trans
+    ((paid 0 (Nat.zero_le _)).2 0 (Nat.zero_le _)).2.1
+  have prices (w l:ℕ) (hw:w≤grade) (hl:l≤grade+1) := (paid w hw).2 l hl
+  have ra (w l:ℕ) (hw:w≤grade) (hl:l≤grade+1) :
+      ((Finset.Iic (w,l)).sup (schwartzSeminormFamily ℂ X ℂ)) A≤C :=
+    ordinary_native_profile_sup A w l C nn
+      (fun k hk j hj ↦ (prices k j (hk.trans hw) (hj.trans hl)).2.1)
+  have rb (w l:ℕ) (hw:w≤grade) (hl:l≤grade+1) :
+      ((Finset.Iic (w,l)).sup (schwartzSeminormFamily ℂ X ℂ)) B≤C :=
+    ordinary_native_profile_sup B w l C nn
+      (fun k hk j hj ↦ (prices k j (hk.trans hw) (hj.trans hl)).2.2.1)
+  have ca (w l:ℕ) (hw:w≤grade) (hl:l≤grade+1) :
+      ordinaryTapeRealPrice w l a≤(2:ℝ)^grade*C := by
+    unfold ordinaryTapeRealPrice
+    exact mul_le_mul (pow_le_pow_right₀ (by norm_num) hw)
+      (ordinary_native_profile_sup a w l C nn
+        (fun k hk j hj ↦ (prices k j (hk.trans hw) (hj.trans hl)).2.2.2.1))
+      (apply_nonneg _ _) (by positivity)
+  have cb (w l:ℕ) (hw:w≤grade) (hl:l≤grade+1) :
+      ordinaryTapeRealPrice w l b≤(2:ℝ)^grade*C := by
+    unfold ordinaryTapeRealPrice
+    exact mul_le_mul (pow_le_pow_right₀ (by norm_num) hw)
+      (ordinary_native_profile_sup b w l C nn
+        (fun k hk j hj ↦ (prices k j (hk.trans hw) (hj.trans hl)).2.2.2.2))
+      (apply_nonneg _ _) (by positivity)
+  have sab : wideAB≤(2:ℝ)^grade*C+(2:ℝ)^grade*C := by
+    exact add_le_add
+      (mul_le_mul (pow_le_pow_right₀ (by norm_num) (show J+2≤grade by omega))
+        (ra (J+2) (J+1) (by omega) (by omega)) (apply_nonneg _ _) (by positivity))
+      (mul_le_mul (pow_le_pow_right₀ (by norm_num) (show J+2≤grade by omega))
+        (rb (J+2) (J+1) (by omega) (by omega)) (apply_nonneg _ _) (by positivity))
+  have sc : wideC≤(2:ℝ)^grade*C+(2:ℝ)^grade*C :=
+    add_le_add (ca k (J+1) (by omega) (by omega)) (cb k (J+1) (by omega) (by omega))
+  have sd : driftC≤((J+1:ℕ):ℝ)*(4*C) := by
+    unfold driftC ordinaryTapeDriftPrice
+    rw [←Finset.sum_add_distrib]
+    calc
+      _ ≤ ∑ _ ∈ Finset.range (J+1), (4*C) := by
+        refine Finset.sum_le_sum fun l hl ↦ ?_
+        have lJ := Finset.mem_range.mp hl
+        have one := prices k l (by omega) (by omega)
+        have two := prices (k+1) l (by omega) (by omega)
+        linarith only [one.2.2.2.1,one.2.2.2.2,two.2.2.2.1,two.2.2.2.2]
+      _ = _ := by simp
+  have tab : tailAB≤(2:ℝ)^grade*C+(2:ℝ)^grade*C := by
+    dsimp only [tailAB,ordinaryTapeComplexPrice]
+    exact add_le_add
+      (mul_le_mul (pow_le_pow_right₀ (by norm_num) (show k+pTail≤grade by omega))
+        (ra (k+pTail) J (by omega) (by omega)) (apply_nonneg _ _) (by positivity))
+      (mul_le_mul (pow_le_pow_right₀ (by norm_num) (show k+pTail≤grade by omega))
+        (rb (k+pTail) J (by omega) (by omega)) (apply_nonneg _ _) (by positivity))
+  have tc : tailC≤(2:ℝ)^grade*C+(2:ℝ)^grade*C :=
+    add_le_add (ca (k+pTail) (J+1) (by omega) (by omega)) (cb (k+pTail) (J+1) (by omega) (by omega))
+  exact ⟨(add_le_add (add_le_add sab sc) sd).trans_eq (by push_cast; ring),
+    (add_le_add tab tc).trans_eq (by ring)⟩
+
+
+/-- Price every visit on the same native tape. 'response' is the linear
+input-to-profile payment for the measured canonical inverse; it is only
+spent after the preceding source has been paid. The last artificial
+source grade is bookkeeping and selects no field. -/
+theorem ordinary_native_tape_all_profile_costs
+    {K:Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ))
+    (L:ℕ) (Lpos:0<L) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (hgrades:∀ p≤L,grade p≤need)
+    (ladder:∀ p<L,ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p)
+    (h η gain initial d wideWidth T C:ℝ)
+    (hp:0<h) (hd:0<d) (wp:0<wideWidth) (tn:0≤T) (cn:0≤C) (init:0≤initial)
+    (fee solution:Fin L→ℝ) (sn:∀ i,0≤solution i) (fpay:∀ i,solution i≤fee i)
+    (src:Fin (L+1)→SchwartzMap X (K→L[ℝ] ℂ)) (zero:src 0=0)
+    (A B:ℕ→SchwartzMap X ℂ) (a b:ℕ→SchwartzMap X (StrongDual ℝ X))
+    (start:∀ w≤grade 0,RegisteredProfileCosts (grade 0) w (A 0) (B 0) (a 0) (b 0)
+      (solution ⟨0,Lpos⟩*h^(-η)*(d^3*initial)))
+    (response:∀ (i:Fin L), i.val≠0 → ∀ V:ℝ,0≤V →
+      (∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val) →
+        SchwartzMap.seminorm ℝ k l (src i.castSucc)≤V) →
+      ∀ w≤grade i.val, RegisteredProfileCosts (grade i.val) w (A i.val) (B i.val) (a i.val) (b i.val)
+        (solution i*h^(-η)*V))
+    (step:∀ (i:Fin L) (J k l:ℕ), J≤need → k≤J → l≤J →
+      let wideAB := ordinarySchwartzRectangle n J (A i.val)+ordinarySchwartzRectangle n J (B i.val)
+      let wideC := ordinaryTapeRealPrice k (J+1) (a i.val)+ordinaryTapeRealPrice k (J+1) (b i.val)
+      let driftC := ordinaryTapeDriftPrice k J (a i.val)+ordinaryTapeDriftPrice k J (b i.val)
+      let tailAB := ordinaryTapeComplexPrice (k+pTail) J (A i.val)+ordinaryTapeComplexPrice (k+pTail) J (B i.val)
+      let tailC := ordinaryTapeRealPrice (k+pTail) (J+1) (a i.val)+ordinaryTapeRealPrice (k+pTail) (J+1) (b i.val)
+      SchwartzMap.seminorm ℝ k l (src i.succ)≤C*((d/wideWidth)*(wideAB+wideC+driftC)+T*(tailAB+tailC)))
+    (entry:C*(4*(2:ℝ)^need+4*((need+1:ℕ):ℝ))*(d/wideWidth+T)≤h^gain) :
+    let vals := registeredFineValues fee h η gain initial
+    (∀ j : Fin (L+1),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade j.val) →
+      SchwartzMap.seminorm ℝ k l (src j)≤d^3*vals j.val) ∧
+    ∀ p : Fin L,∀ w≤grade p.val,
+      RegisteredProfileCosts (grade p.val) w (A p.val) (B p.val) (a p.val) (b p.val)
+        (solution p*h^(-η)*(d^3*vals p.val)) := by
+  intro vals
+  have feeNN (p:Fin L) : 0≤fee p := (sn p).trans (fpay p)
+  have valsNN (j:ℕ) (hj:j≤L) : 0≤vals j := by
+    obtain ⟨one,price⟩ := registered_fine_prefix fee feeNN h η gain initial init j hj
+    change registeredFineValues fee h η gain initial j = _ at price
+    rw [price]
+    exact mul_nonneg one (pow_nonneg (mul_nonneg (Real.rpow_nonneg hp.le _)
+      (Real.rpow_nonneg hp.le _)) _)
+  have startBill : ∀ p:Fin L, (∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade p.val) →
+      SchwartzMap.seminorm ℝ k l (src p.castSucc)≤d^3*vals p.val) →
+      ∀ w≤grade p.val,RegisteredProfileCosts (grade p.val) w (A p.val) (B p.val) (a p.val) (b p.val)
+        (solution p*h^(-η)*(d^3*vals p.val)) := by
+    intro i paid
+    by_cases ini : i.val=0
+    · have eq : i=⟨0,Lpos⟩ := Fin.ext ini
+      rw [eq]
+      exact start
+    · exact response i ini _ (mul_nonneg (pow_nonneg hd.le _) (valsNN _ i.isLt.le)) paid
+  have indexed : ∀ j:ℕ,∀ hj:j≤L,∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade j) →
+      SchwartzMap.seminorm ℝ k l (src ⟨j,Nat.lt_succ_of_le hj⟩)≤d^3*vals j := by
+    intro j
+    induction j with
+    | zero =>
+      intro jzero k l _
+      rw [show (⟨0,Nat.lt_succ_of_le jzero⟩:Fin (L+1))=0 from Fin.ext rfl,zero,map_zero]
+      exact mul_nonneg (pow_nonneg hd.le _) init
+    | succ j ih =>
+      intro hj k l hit
+      let i : Fin L := ⟨j,by omega⟩
+      let J := ordinaryNativeProfileSourceOrder inverse action (grade (j+1))
+      let price := solution i*h^(-η)*(d^3*vals j)
+      have priceNN : 0≤price := mul_nonneg
+        (mul_nonneg (sn i) (Real.rpow_nonneg hp.le _))
+        (mul_nonneg (pow_nonneg hd.le _) (valsNN j (by omega)))
+      have jk : J+2+pTail≤grade j := ladder j i.isLt
+      have jn : J≤need := (show J≤grade j by omega).trans (hgrades j (by omega))
+      obtain ⟨hk,hl⟩ := ordinary_native_source_order_of_mem inverse action hit
+      have paid := startBill i (fun k l hk ↦ ih (by omega) k l hk)
+      have all := ordinary_native_profile_return_rectangles paid jk hk
+      have next := step i J k l jn hk hl
+      change SchwartzMap.seminorm ℝ k l (src i.succ)≤d^3*vals (j+1)
+      apply next.trans
+      let a0 : ℝ := 4*(2:ℝ)^need+4*((need+1:ℕ):ℝ)
+      have rg : grade j≤need := hgrades j (by omega)
+      have D : d/wideWidth≥0 := div_nonneg hd.le wp.le
+      have ab : (4*(2:ℝ)^grade j+4*(J+1))*price≤a0*price := by
+        apply mul_le_mul_of_nonneg_right _ priceNN
+        exact add_le_add
+          (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) rg) (by norm_num))
+          (mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.succ_le_succ jn) (by norm_num))
+      have tail : (4*(2:ℝ)^grade j)*price≤a0*price := by
+        apply mul_le_mul_of_nonneg_right _ priceNN
+        exact (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) rg) (by norm_num)).trans
+          (le_add_of_nonneg_right (by positivity))
+      calc
+        _ ≤ C*((d/wideWidth)*(a0*price)+T*(a0*price)) :=
+          mul_le_mul_of_nonneg_left
+            (add_le_add (mul_le_mul_of_nonneg_left (all.1.trans ab) D)
+              (mul_le_mul_of_nonneg_left (all.2.trans tail) tn)) cn
+        _ = (C*a0*(d/wideWidth+T))*price := by ring
+        _ ≤ h^gain*price := mul_le_mul_of_nonneg_right entry priceNN
+        _ ≤ d^3*vals (j+1) := by
+          have advance := registered_fine_values_succ fee h η gain initial i
+          change vals (j+1)=fee i*h^(-η)*h^gain*vals j at advance
+          rw [advance]
+          calc
+            _ = solution i*(h^gain*h^(-η)*(d^3*vals j)) := by dsimp only [price]; ring
+            _ ≤ fee i*(h^gain*h^(-η)*(d^3*vals j)) :=
+              mul_le_mul_of_nonneg_right (fpay i) (mul_nonneg
+                (mul_nonneg (Real.rpow_nonneg hp.le _) (Real.rpow_nonneg hp.le _))
+                (mul_nonneg (pow_nonneg hd.le _) (valsNN j (by omega))))
+            _ = _ := by ring
+  exact ⟨fun j ↦ indexed j.val (Nat.le_of_lt_succ j.isLt),
+    fun p ↦ startBill p (fun k l hit ↦ indexed p.val p.isLt.le k l hit)⟩
+
+#print axioms ordinary_native_profile_ladder_paid
+#print axioms ordinary_native_tape_all_profile_costs
+
+/-- All constants in this response price are read before selecting a
+Gaussian slot. The Cartesian action only adds first-order profile
+requests; the complementary section spends no second spectral inverse. -/
+def ordinaryNativeProfileResponseFee
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)) (abCost actionCost:ℕ→ℕ→ℝ)
+    (marks lossCap colCap sectionCap:ℝ) (r:ℕ) : ℝ :=
+  let out := Finset.Iic (r,r+1)
+  let envelopes := out ∪ out.biUnion (fun p:ℕ×ℕ ↦ action p.1 p.2)
+  let ab := 4*marks*lossCap*(1+∑ p∈envelopes,abCost p.1 p.2)
+  let row := colCap*(1+∑ p∈out,actionCost p.1 p.2)
+  ((r+2:ℕ):ℝ)*(ab+sectionCap*(1+2*row*ab))
+
+/-- Spend the sampled left rows and the literal complementary section at
+one visit. This is the response input of the all-visits induction. -/
+theorem MaterialHaarRoom.native_ordinary_profile_response
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j))
+    (source:SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ))
+    (A B:SchwartzMap X ℂ) (a b:SchwartzMap X (StrongDual ℝ X))
+    (tests:Fin 2→(N₁.row c).ker)
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)) (abCost actionCost:ℕ→ℕ→ℝ)
+    (abNN:∀ k l,0≤abCost k l) (acNN:∀ k l,0≤actionCost k l)
+    (h η marks loss lossCap colCap sectionCap V:ℝ) (hp:0<h) (h1:h≤1) (ηn:0≤η)
+    (lm:0≤lossCap) (lcol:0≤colCap) (ls:0≤sectionCap) (vn:0≤V)
+    (left:∀ i,‖tests i‖≤marks) (lossPick:loss≤lossCap*(1+(h^η)⁻¹))
+    (r:ℕ)
+    (sourcePaid:∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action r →
+      SchwartzMap.seminorm ℝ k l source≤V)
+    (abPaid:∀ k l,SchwartzMap.seminorm ℂ k l A+SchwartzMap.seminorm ℂ k l B≤
+      abCost k l*loss*∑ i:Fin 2,((inverse k l).sup (schwartzSeminormFamily ℂ X ℂ))
+        (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) source))
+    (actionPaid:∀ k l,SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 A B)≤
+      actionCost k l*colCap*(((action k l).sup (schwartzSeminormFamily ℂ X ℂ)) A+
+        ((action k l).sup (schwartzSeminormFamily ℂ X ℂ)) B))
+    (complementPaid:∀ k l (E:ℝ),
+      SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 A B)≤E →
+      SchwartzMap.seminorm ℝ k l a+SchwartzMap.seminorm ℝ k l b≤
+        sectionCap*(SchwartzMap.seminorm ℝ k l source+E)) :
+    ∀ w≤r,RegisteredProfileCosts r w A B a b
+      (ordinaryNativeProfileResponseFee inverse action abCost actionCost marks lossCap colCap sectionCap r *
+        h^(-η)*V) := by
+  classical
+  let out := Finset.Iic (r,r+1)
+  let envelopes := out ∪ out.biUnion (fun p:ℕ×ℕ ↦ action p.1 p.2)
+  let ab := 4*marks*lossCap*(1+∑ p∈envelopes,abCost p.1 p.2)
+  let row := colCap*(1+∑ p∈out,actionCost p.1 p.2)
+  let price := (ab+sectionCap*(1+2*row*ab))*h^(-η)*V
+  have marksNN : 0≤marks := (norm_nonneg _).trans (left 0)
+  have inv : 1≤h^(-η) := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1 (neg_nonpos.mpr ηn)
+  have lossBound : loss≤2*lossCap*h^(-η) := by
+    apply lossPick.trans
+    rw [←Real.rpow_neg hp.le]
+    nlinarith only [mul_nonneg lm (sub_nonneg.mpr inv)]
+  have nab : 0≤ab := by
+    dsimp only [ab]
+    positivity
+  have nr : 0≤row := by
+    dsimp only [row]
+    positivity
+  have np : 0≤price := by dsimp only [price]; positivity
+  have read (k l:ℕ) (inside:(k,l)∈envelopes) (i:Fin 2) :
+      ((inverse k l).sup (schwartzSeminormFamily ℂ X ℂ))
+        (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) source)≤marks*V := by
+    apply Seminorm.finset_sup_apply_le (mul_nonneg marksNN vn)
+    intro q hq
+    let eval : ((N₁.row c).ker→L[ℝ] ℂ)→L[ℝ] ℂ := ContinuousLinearMap.apply ℝ ℂ (tests i)
+    have normEval : ‖eval‖≤marks := by
+      apply ContinuousLinearMap.opNorm_le_bound _ marksNN
+      intro F
+      exact (F.le_opNorm (tests i)).trans
+        ((mul_le_mul_of_nonneg_left (left i) (norm_nonneg _)).trans_eq (mul_comm _ _))
+    have req : q∈ordinaryNativeProfileRequest inverse action r := by
+      apply Finset.mem_union_right
+      exact Finset.mem_biUnion.mpr ⟨(k,l),inside,hq⟩
+    exact (schwartz_seminorm_postcompCLM_le eval source q.1 q.2).trans
+      (mul_le_mul normEval (sourcePaid q.1 q.2 req) (apply_nonneg _ _) marksNN)
+  have abBound (k l:ℕ) (inside:(k,l)∈envelopes) :
+      SchwartzMap.seminorm ℂ k l A+SchwartzMap.seminorm ℂ k l B≤ab*h^(-η)*V := by
+    let R := ∑ i:Fin 2,((inverse k l).sup (schwartzSeminormFamily ℂ X ℂ))
+        (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) source)
+    have r0 : 0≤R := Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _
+    have testBound : R≤2*(marks*V) := by
+      have bnd := Finset.sum_le_sum (s:=(Finset.univ:Finset (Fin 2))) (fun i _ ↦ read k l inside i)
+      simpa [R,Finset.sum_const,Fintype.card_fin,nsmul_eq_mul] using bnd
+    have costBound : abCost k l≤1+∑ p∈envelopes,abCost p.1 p.2 :=
+      (Finset.single_le_sum (f:=fun p:ℕ×ℕ ↦ abCost p.1 p.2)
+        (fun p _ ↦ abNN p.1 p.2) inside).trans (le_add_of_nonneg_left (by norm_num))
+    apply (abPaid k l).trans
+    change abCost k l*loss*R≤_
+    calc
+      _ ≤ abCost k l*(2*lossCap*h^(-η))*R :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left lossBound (abNN _ _)) r0
+      _ ≤ (1+∑ p∈envelopes,abCost p.1 p.2)*(2*lossCap*h^(-η))*(2*(marks*V)) :=
+        mul_le_mul (mul_le_mul_of_nonneg_right costBound (by positivity)) testBound r0 (by positivity)
+      _ = _ := by dsimp only [ab]; ring
+  have final (k l:ℕ) (inside:(k,l)∈out) :
+      (SchwartzMap.seminorm ℂ k l A+SchwartzMap.seminorm ℂ k l B)+
+        (SchwartzMap.seminorm ℝ k l a+SchwartzMap.seminorm ℝ k l b)≤price := by
+    have qab := abBound k l (Finset.mem_union_left _ inside)
+    have boundS : SchwartzMap.seminorm ℝ k l source≤V :=
+      sourcePaid k l (Finset.mem_union_left _ inside)
+    have opAB (q:ℕ×ℕ) (hq:q∈action k l) :
+        SchwartzMap.seminorm ℂ q.1 q.2 A+SchwartzMap.seminorm ℂ q.1 q.2 B≤ab*h^(-η)*V :=
+      abBound q.1 q.2 (Finset.mem_union_right _
+        (Finset.mem_biUnion.mpr ⟨(k,l),inside,hq⟩))
+    have Arect : ((action k l).sup (schwartzSeminormFamily ℂ X ℂ)) A≤ab*h^(-η)*V := by
+      apply Seminorm.finset_sup_apply_le (by positivity)
+      exact fun q hq ↦ (le_add_of_nonneg_right (apply_nonneg (SchwartzMap.seminorm ℂ q.1 q.2) B)).trans
+        (opAB q hq)
+    have Brect : ((action k l).sup (schwartzSeminormFamily ℂ X ℂ)) B≤ab*h^(-η)*V := by
+      apply Seminorm.finset_sup_apply_le (by positivity)
+      exact fun q hq ↦ (le_add_of_nonneg_left (apply_nonneg (SchwartzMap.seminorm ℂ q.1 q.2) A)).trans
+        (opAB q hq)
+    have actBound : actionCost k l*colCap≤row :=
+      (mul_le_mul_of_nonneg_right
+        ((Finset.single_le_sum (f:=fun p:ℕ×ℕ ↦ actionCost p.1 p.2)
+          (fun p _ ↦ acNN p.1 p.2) inside).trans (le_add_of_nonneg_left (by norm_num))) lcol).trans_eq
+        (by dsimp only [row]; ring)
+    have ans : SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 A B)≤
+        2*row*(ab*h^(-η)*V) := (actionPaid k l).trans
+      ((mul_le_mul actBound (add_le_add Arect Brect)
+        (add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)) nr).trans_eq (by ring))
+    have comp := complementPaid k l _ ans
+    have boundV : V≤h^(-η)*V := by simpa only [one_mul] using mul_le_mul_of_nonneg_right inv vn
+    apply (add_le_add qab comp).trans
+    have sum : SchwartzMap.seminorm ℝ k l source+2*row*(ab*h^(-η)*V) ≤
+        (1+2*row*ab)*h^(-η)*V :=
+      (add_le_add (boundS.trans boundV) le_rfl).trans_eq (by ring)
+    calc
+      _ ≤ ab*h^(-η)*V+sectionCap*((1+2*row*ab)*h^(-η)*V) :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left sum ls)
+      _ = _ := by dsimp only [price]; ring
+  intro w hw
+  have rowCost (l:ℕ) (hl:l≤r+1) := final w l (Finset.mem_Iic.mpr ⟨hw,hl⟩)
+  let amount := fun l ↦ (SchwartzMap.seminorm ℂ w l A+SchwartzMap.seminorm ℂ w l B)+
+    (SchwartzMap.seminorm ℝ w l a+SchwartzMap.seminorm ℝ w l b)
+  have sumCost : (∑l ∈ Finset.range (r+2),amount l)≤((r+2:ℕ):ℝ)*price := by
+    exact (Finset.sum_le_sum (fun l hl ↦ rowCost l (by have := Finset.mem_range.mp hl; omega))).trans_eq
+      (by rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul])
+  have every (l:ℕ) (hl:l≤r+1) : amount l≤((r+2:ℕ):ℝ)*price := by
+    exact (rowCost l hl).trans (le_mul_of_one_le_left np (by exact_mod_cast (show 1≤r+2 from by omega)))
+  refine ⟨sumCost,?_⟩
+  intro l hl
+  have e := every l hl
+  have nA := apply_nonneg (SchwartzMap.seminorm ℂ w l) A
+  have nB := apply_nonneg (SchwartzMap.seminorm ℂ w l) B
+  have na := apply_nonneg (SchwartzMap.seminorm ℝ w l) a
+  have nb := apply_nonneg (SchwartzMap.seminorm ℝ w l) b
+  exact ⟨e,(by dsimp only [amount] at e; linarith),
+    (by dsimp only [amount] at e; linarith),
+    (by dsimp only [amount] at e; linarith),(by dsimp only [amount] at e; linarith)⟩
+
+#print axioms MaterialHaarRoom.native_ordinary_profile_response
+
+/-- The high moment on the original collar makes its return as small as
+the wide room factor. The single early threshold absorbs the finite
+operator constants; the actual inverse factor remains in the visit fee. -/
+theorem native_ordinary_profile_return_gate {stage:ℕ}
+    (C A:ℝ) (need:ℕ) (cn:0≤C) (an:0≤A) :
+    ∃ cap:OffsetPos,∀ (h d b T:ℝ),0<h→h≤(cap:ℝ)→
+      d/b≤8*h^(blockExponent stage/640)→T≤A*h^(blockExponent stage/640)→
+      C*(4*(2:ℝ)^need+4*((need+1:ℕ):ℝ))*(d/b+T)≤h^(7*blockExponent stage/5120) := by
+  let E := blockExponent stage
+  let Q := 4*(2:ℝ)^need+4*((need+1:ℕ):ℝ)
+  let L := max 1 (C*Q*(8+A))
+  have ep : 0<E/5120 := div_pos (blockExponent_pos stage) (by norm_num)
+  have lp : 0<L := zero_lt_one.trans_le (le_max_left _ _)
+  let cap : OffsetPos := ⟨(L⁻¹)^(E/5120)⁻¹,Real.rpow_pos_of_pos (inv_pos.mpr lp) _⟩
+  refine ⟨cap,?_⟩
+  intro h d b T hp enter wide tail
+  have eq : (cap:ℝ)^(E/5120)=L⁻¹ := by
+    change ((L⁻¹)^(E/5120)⁻¹)^(E/5120)=L⁻¹
+    rw [←Real.rpow_mul (inv_nonneg.mpr lp.le),inv_mul_cancel₀ ep.ne',Real.rpow_one]
+  have hb := Real.rpow_le_rpow hp.le enter ep.le
+  have capPay : C*Q*(8+A)*h^(E/5120)≤1 := by
+    calc
+      _ ≤ L*h^(E/5120) := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)
+      _ ≤ L*(cap:ℝ)^(E/5120) := mul_le_mul_of_nonneg_left hb lp.le
+      _ = _ := by rw [eq,mul_inv_cancel₀ lp.ne']
+  calc
+    _ ≤ C*Q*(8*h^(E/640)+A*h^(E/640)) :=
+      mul_le_mul_of_nonneg_left (add_le_add wide tail) (by dsimp only [Q]; positivity)
+    _ = (C*Q*(8+A)*h^(E/5120))*h^(7*E/5120) := by
+      have powers : h^(E/640)=h^(E/5120)*h^(7*E/5120) := by
+        rw [←Real.rpow_add hp]
+        congr 1 <;> ring
+      rw [powers]
+      ring
+    _ ≤ _ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) capPay
+
+/-- Take the true initial field and all canonical responses on one
+material tape, and produce every bill consumed by PlacedReturn. The
+per-visit solution and fee are fixed from finite bounds before h. -/
+theorem MaterialHaarRoom.exists_native_registered_profiles
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)) (abCost actionCost:ℕ→ℕ→ℝ)
+    (abNN:∀ k l,0≤abCost k l) (actionNN:∀ k l,0≤actionCost k l)
+    (marks lossCap colCap sectionCap:ℝ) (marksNN:0≤marks) (lm:0≤lossCap) (lc:0≤colCap) (ls:0≤sectionCap)
+    (L:ℕ) (pos:0<L) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (hgrades:∀ p≤L,grade p≤need)
+    (ladder:∀ p<L,ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p) :
+    let out₀ := Finset.Iic (grade 0,grade 0+1)
+    let env₀ := out₀ ∪ out₀.biUnion (fun p:ℕ×ℕ ↦ action p.1 p.2)
+    ∃ (fee solution:Fin L→ℝ), (∀ i,0≤solution i ∧ solution i≤fee i) ∧
+    ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+      {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+      {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+      {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
+      (t:body (P.sheet j) (P.arity j))
+      (tests:Fin 2→(N₁.row c).ker) (testPaid:∀ i,‖tests i‖≤marks)
+      (h η gain initial d wideWidth T C loss:ℝ)
+      (hp:0<h) (h1:h≤1) (ηn:0≤η) (hd:0<d) (wp:0<wideWidth)
+      (tn:0≤T) (cn:0≤C) (init:0≤initial)
+      (lossPick:loss≤lossCap*(1+(h^η)⁻¹))
+      (src:Fin (L+1)→SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ)) (zero:src 0=0)
+      (A B:ℕ→SchwartzMap X ℂ) (a b:ℕ→SchwartzMap X (StrongDual ℝ X))
+      (vacuum:∀ k l,(k,l)∈env₀→
+        SchwartzMap.seminorm ℂ k l (A 0)+SchwartzMap.seminorm ℂ k l (B 0)≤d^3*initial)
+      (measure:∀ (i:Fin L),i.val≠0→∀ k l,
+        SchwartzMap.seminorm ℂ k l (A i.val)+SchwartzMap.seminorm ℂ k l (B i.val)≤
+        abCost k l*loss*∑ r:Fin 2,((inverse k l).sup (schwartzSeminormFamily ℂ X ℂ))
+          (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests r)) (src i.castSucc)))
+      (actionPaid:∀ (i:Fin L) k l,
+        SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 (A i.val) (B i.val))≤
+        actionCost k l*colCap*
+          (((action k l).sup (schwartzSeminormFamily ℂ X ℂ)) (A i.val)+
+            ((action k l).sup (schwartzSeminormFamily ℂ X ℂ)) (B i.val)))
+      (complementPaid:∀ (i:Fin L) k l (E:ℝ),
+        SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 (A i.val) (B i.val))≤E →
+        SchwartzMap.seminorm ℝ k l (a i.val)+SchwartzMap.seminorm ℝ k l (b i.val)≤
+          sectionCap*(SchwartzMap.seminorm ℝ k l (src i.castSucc)+E))
+      (step:∀ (i:Fin L) (J k l:ℕ), J≤need→k≤J→l≤J→
+        let wideAB := ordinarySchwartzRectangle n J (A i.val)+ordinarySchwartzRectangle n J (B i.val)
+        let wideC := ordinaryTapeRealPrice k (J+1) (a i.val)+ordinaryTapeRealPrice k (J+1) (b i.val)
+        let driftC := ordinaryTapeDriftPrice k J (a i.val)+ordinaryTapeDriftPrice k J (b i.val)
+        let tailAB := ordinaryTapeComplexPrice (k+pTail) J (A i.val)+ordinaryTapeComplexPrice (k+pTail) J (B i.val)
+        let tailC := ordinaryTapeRealPrice (k+pTail) (J+1) (a i.val)+ordinaryTapeRealPrice (k+pTail) (J+1) (b i.val)
+        SchwartzMap.seminorm ℝ k l (src i.succ)≤C*((d/wideWidth)*(wideAB+wideC+driftC)+T*(tailAB+tailC)))
+      (entry:C*(4*(2:ℝ)^need+4*((need+1:ℕ):ℝ))*(d/wideWidth+T)≤h^gain),
+    let vals := registeredFineValues fee h η gain initial
+    (∀ i : Fin (L+1),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val) →
+      SchwartzMap.seminorm ℝ k l (src i)≤d^3*vals i.val) ∧
+    ∀ i:Fin L,∀ w≤grade i.val,RegisteredProfileCosts (grade i.val) w
+      (A i.val) (B i.val) (a i.val) (b i.val) (solution i*h^(-η)*(d^3*vals i.val)) := by
+  classical
+  intro out₀ env₀
+  let F := ordinaryNativeProfileResponseFee inverse action abCost actionCost marks lossCap colCap sectionCap
+  have fn (r:ℕ) : 0≤F r := by dsimp only [F,ordinaryNativeProfileResponseFee]; positivity
+  let r₀ := colCap*(1+∑ p∈out₀,actionCost p.1 p.2)
+  have rNN : 0≤r₀ := by dsimp only [r₀]; positivity
+  let B₀ := ((grade 0+2:ℕ):ℝ)*(1+sectionCap*(2*r₀))
+  have bNN : 0≤B₀ := by dsimp only [B₀]; positivity
+  let S := 1+B₀+∑ i:Fin L,F (grade i.val)
+  have sNN : 0≤S := add_nonneg (add_nonneg (by norm_num) bNN) (Finset.sum_nonneg fun _ _ ↦ fn _)
+  have sStart : B₀≤S := by
+    dsimp only [S]
+    linarith only [Finset.sum_nonneg (s:=Finset.univ) (fun (i:Fin L) _ ↦ fn (grade i.val))]
+  have sLater (i:Fin L) : F (grade i.val)≤S :=
+    (Finset.single_le_sum (f:=fun i:Fin L ↦ F (grade i.val))
+      (fun i _ ↦ fn _) (Finset.mem_univ i)).trans (le_add_of_nonneg_left (add_nonneg (by norm_num) bNN))
+  refine ⟨fun _ ↦ S,fun _ ↦ S,fun _ ↦ ⟨sNN,le_rfl⟩,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P j c t tests testPaid h η gain initial d wideWidth T C loss
+    hp h1 ηn hd wp tn cn init lossPick src zero A B a b vacuum measure actionPaid complementPaid step entry
+  let X₀ := d^3*initial
+  have nx0 : 0≤X₀ := mul_nonneg (pow_nonneg hd.le _) init
+  have ih : 1≤h^(-η) := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1 (neg_nonpos.mpr ηn)
+  have boot (w:ℕ) (hw:w≤grade 0) :
+      RegisteredProfileCosts (grade 0) w (A 0) (B 0) (a 0) (b 0) (S*h^(-η)*X₀) := by
+    let i₀ : Fin L := ⟨0,pos⟩
+    have pzero : src i₀.castSucc=0 := by
+      have e : i₀.castSucc=(0:Fin (L+1)) := Fin.ext rfl
+      rw [e,zero]
+    let amount := fun l ↦ (SchwartzMap.seminorm ℂ w l (A 0)+SchwartzMap.seminorm ℂ w l (B 0))+
+      (SchwartzMap.seminorm ℝ w l (a 0)+SchwartzMap.seminorm ℝ w l (b 0))
+    have per (l:ℕ) (hl:l≤grade 0+1) : amount l≤(1+sectionCap*(2*r₀))*X₀ := by
+      have loc : (w,l)∈out₀ := Finset.mem_Iic.mpr ⟨hw,hl⟩
+      have vacc := vacuum w l (Finset.mem_union_left _ loc)
+      have both (q:ℕ×ℕ) (hq:q∈action w l) :
+          SchwartzMap.seminorm ℂ q.1 q.2 (A 0)+SchwartzMap.seminorm ℂ q.1 q.2 (B 0)≤X₀ :=
+        vacuum q.1 q.2 (Finset.mem_union_right _
+          (Finset.mem_biUnion.mpr ⟨(w,l),loc,hq⟩))
+      have Arect : ((action w l).sup (schwartzSeminormFamily ℂ X ℂ)) (A 0)≤X₀ := by
+        apply Seminorm.finset_sup_apply_le nx0
+        exact fun q hq ↦ (le_add_of_nonneg_right (apply_nonneg (SchwartzMap.seminorm ℂ q.1 q.2) (B 0))).trans
+          (both q hq)
+      have Brect : ((action w l).sup (schwartzSeminormFamily ℂ X ℂ)) (B 0)≤X₀ := by
+        apply Seminorm.finset_sup_apply_le nx0
+        exact fun q hq ↦ (le_add_of_nonneg_left (apply_nonneg (SchwartzMap.seminorm ℂ q.1 q.2) (A 0))).trans
+          (both q hq)
+      have cost : actionCost w l*colCap≤r₀ :=
+        (mul_le_mul_of_nonneg_right
+          ((Finset.single_le_sum (f:=fun p:ℕ×ℕ ↦ actionCost p.1 p.2)
+            (fun p _ ↦ actionNN p.1 p.2) loc).trans (le_add_of_nonneg_left (by norm_num))) lc).trans_eq
+          (by dsimp only [r₀]; ring)
+      have action₀ : SchwartzMap.seminorm ℝ w l (P.ordinaryKernelAction j c t 2 (A 0) (B 0))≤2*r₀*X₀ :=
+        (actionPaid i₀ w l).trans ((mul_le_mul cost (add_le_add Arect Brect)
+          (add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)) rNN).trans_eq (by ring))
+      have comp := complementPaid i₀ w l _ action₀
+      rw [pzero,map_zero,zero_add] at comp
+      exact (add_le_add vacc comp).trans_eq (by ring)
+    have sum : (∑l∈Finset.range (grade 0+2), amount l)≤B₀*X₀ :=
+      (Finset.sum_le_sum (fun l hl ↦ per l (by have := Finset.mem_range.mp hl; omega))).trans_eq
+        (by simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,B₀]; ring)
+    have bill : B₀*X₀≤S*h^(-η)*X₀ := mul_le_mul_of_nonneg_right
+      ((sStart).trans (le_mul_of_one_le_right sNN ih)) nx0
+    refine ⟨sum.trans bill,?_⟩
+    intro l hl
+    have total : amount l≤S*h^(-η)*X₀ := (per l hl).trans
+      ((by dsimp only [B₀]; rw [mul_assoc]; apply le_mul_of_one_le_left
+        (by positivity)
+        (by exact_mod_cast (show 1≤grade 0+2 from by omega))).trans bill)
+    have nA := apply_nonneg (SchwartzMap.seminorm ℂ w l) (A 0)
+    have nB := apply_nonneg (SchwartzMap.seminorm ℂ w l) (B 0)
+    have na := apply_nonneg (SchwartzMap.seminorm ℝ w l) (a 0)
+    have nb := apply_nonneg (SchwartzMap.seminorm ℝ w l) (b 0)
+    exact ⟨total,(by dsimp only [amount] at total; linarith),
+      (by dsimp only [amount] at total; linarith),
+      (by dsimp only [amount] at total; linarith),(by dsimp only [amount] at total; linarith)⟩
+  apply ordinary_native_tape_all_profile_costs inverse action L pos grade need pTail hgrades ladder h η gain initial
+    d wideWidth T C hp hd wp tn cn init _ _ (fun _ ↦ sNN) (fun _ ↦ le_rfl) src zero A B a b boot
+    ?_ step entry
+  intro i nz V vn paid w hw
+  have actual := P.native_ordinary_profile_response j c t (src i.castSucc) (A i.val) (B i.val)
+    (a i.val) (b i.val) tests inverse action abCost actionCost abNN actionNN
+    h η marks loss lossCap colCap sectionCap V hp h1 ηn lm lc ls vn testPaid lossPick (grade i.val)
+    paid (measure i nz) (actionPaid i) (complementPaid i) w hw
+  exact actual.mono (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (sLater i) (Real.rpow_nonneg hp.le _)) vn)
+
+#print axioms native_ordinary_profile_return_gate
+#print axioms MaterialHaarRoom.exists_native_registered_profiles
 
 end PaidWideOrdinaryOffsets
 
