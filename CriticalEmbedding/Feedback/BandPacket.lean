@@ -69,6 +69,52 @@ theorem positions (positive : ∀ i, 0 ≤ s i) :
   rw [weights]
   rfl
 
+/-- The total positive field uses the original address at each clock.
+Enumerating its modes does not draw, merge, or change any occupied slot. -/
+def totalAddress (Stations : I→Type*) (slot : ∀i,Fin (family i).count≃Stations i) :
+    Fin (total family s).weight.count ≃ (Σ i,Stations i) :=
+  (read family).trans (Equiv.sigmaCongrRight slot)
+
+theorem total_uses_original_addresses (positive : ∀i,0≤s i)
+    (Stations : I→Type*) (slot : ∀i,Fin (family i).count≃Stations i)
+    (clock : I→ℝ) (clockEq : ∀i j,(family i).wavelength j=clock i)
+    (body : (Σi,Stations i)→Set M)
+    (realSupport : ∀i j,tsupport ((family i).primary.realPosition j)⊆body ⟨i,slot i j⟩)
+    (imagSupport : ∀i j,tsupport ((family i).primary.imagPosition j)⊆body ⟨i,slot i j⟩) :
+    let U:=total family s
+    let addr:=totalAddress family s Stations slot
+    ∀a:Fin U.weight.count,
+      U.label a=sampledPrimaryLabel a ∧
+      U.weight.wavelength a=clock (addr a).1 ∧
+      tsupport (U.weight.realField a) ∪ tsupport (U.weight.imagField a)⊆body (addr a) := by
+  intro U addr a
+  let p:=read family a
+  have sameReal (x:M) : U.weight.realField a x=
+      Real.sqrt (s p.1) • (family p.1).primary.realPosition p.2 x := by
+    change ((fixedLabelCells (Fintype.card (Label family))).positions
+      (primaryAtomicLaw (mass family s)) id (raw family)).realPosition a x=_
+    rw [positions family s positive]
+    rfl
+  have sameImag (x:M) : U.weight.imagField a x=
+      Real.sqrt (s p.1) • (family p.1).primary.imagPosition p.2 x := by
+    change ((fixedLabelCells (Fintype.card (Label family))).positions
+      (primaryAtomicLaw (mass family s)) id (raw family)).imagPosition a x=_
+    rw [positions family s positive]
+    rfl
+  have supported {f g : M→Y} (same : ∀x,f x=Real.sqrt (s p.1) • g x) :
+      tsupport f⊆tsupport g := by
+    apply closure_mono
+    intro x hx
+    change f x≠0 at hx
+    change g x≠0
+    intro zero
+    exact hx ((same x).trans (by rw [zero,smul_zero]))
+  refine ⟨rfl,clockEq p.1 p.2,union_subset ?_ ?_⟩
+  · exact (supported sameReal).trans (realSupport p.1 p.2)
+  · exact (supported sameImag).trans (imagSupport p.1 p.2)
+
+#print axioms total_uses_original_addresses
+
 def energy (b : PhysicalBand n M) (e : OpenPartialHomeomorph M X) (z u v : X) : ℝ :=
   ∑ l, b.primary.chartMean e l z u v
 
