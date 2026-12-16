@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeOrdinaryTensorTransport
-import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
+import CriticalEmbedding.Coefficients.NativeOrdinaryCommonTables
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 
 /-! The two elected Gaussian tables on the physical high-group kernel.
@@ -179,24 +179,11 @@ theorem MaterialKernelPatch.ordinary_elected_tables
     physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
       (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
       (P.gaussianNormalRead p x hx names (normal x) ξ v) (basis x i)
-  obtain ⟨X,V,entries⟩ := P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x)
-  have high (t : Fin 96) : T (ref t) = P.gaussianLeftTensor b q a ha imm p x hx (left t) :=
-    P.ordinary_original_tensor b q a ha p x hx imm (left t)
-  refine ⟨X,V,?_,?_⟩
-  · intro ν
-    constructor
-    · refine OrdinarySpectrumWindow.table_basis X right ref ν (pair.1 ν) ?_
-      intro i t
-      exact (entries i u (right ν) (ref t)).1.trans (congrArg (row i (right ν)) (high t))
-    · refine OrdinarySpectrumWindow.table_basis (fun i => V i u) right ref ν (pair.2 ν) ?_
-      intro i t
-      exact (entries i u (right ν) (ref t)).2.trans (congrArg (speed i u (right ν)) (high t))
-  · intro ξ r l tab
-    constructor
-    · exact OrdinarySpectrumWindow.table_eq X r l
-        (fun ν i t => row i (r ν) (T (l t))) (fun ν i t => (entries i ξ (r ν) (l t)).1)
-    · exact OrdinarySpectrumWindow.table_eq (fun i => V i ξ) r l
-        (fun ν i t => speed i ξ (r ν) (T (l t))) (fun ν i t => (entries i ξ (r ν) (l t)).2)
+  exact OrdinarySpectrumWindow.common_tables (I := Fin n) (K := Fin 96) (A := Cov)
+    (Y := Y) (S := Old k.1.1) T row speed u right ref
+    (fun t => P.gaussianLeftTensor b q a ha imm p x hx (left t))
+    (fun t => P.ordinary_original_tensor b q a ha p x hx imm (left t))
+    (P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x))
 
 end MaterialPatchProofs
 
