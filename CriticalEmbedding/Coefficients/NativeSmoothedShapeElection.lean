@@ -44313,6 +44313,63 @@ theorem exists_calibrated_radial_charges {codim₁:ℕ} {Idx F₁:Type*}
   have jointBound:=(charge.cap_iff atlas geometry (par k) slow joint eps h).mp paid
   exact ⟨jointBound.2,(quoted k slow joint eps).2.choose_spec.2.2 h pos jointBound.1⟩
 
+/-- Buy displacement and the rounded dependency bound on the given
+sampler. The two prices come from the same early registered draw invoice;
+its numerical exponent gap has already been paid in the count loss. -/
+theorem exists_fixed_sampler_radial_charges
+    (geometry:MixedPriceGeometry atlas)
+    (par:∀k,PhysicalFeedbackParameters n k)
+    (dᵥ:ℕ) (exponent:{v:ℝ//0<v}) (ε₀:ℝ) (thin:0<ε₀)
+    (gap:∀k,12*(n:ℝ)*((par k).β+(par k).β+(par k).β) <
+      min ((par k).η-(par k).β) ((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β))
+    (sheets:ℕ) (slots:ℕ→ℕ) (reserve:ℕ→{v:ℝ≥0//0<v})
+    (ordinary mixed transfer:ℕ→ℝ→ℝ→ℝ→ℝ≥0) (tolerance:ℕ→ℝ→ℝ→ℝ→{v:ℝ//0<v}) :
+    let chart:=original_charged_chart_displacement_near atlas geometry
+    let A:=chart.choose_spec.2.choose
+    let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    ∃ charge:RegisteredRadialCharges,charge.transferFee=transfer ∧ charge.tolerance=tolerance ∧
+      ∀k slow joint eps h,0<h→h≤(charge.cap atlas geometry (par k) slow joint eps:ℝ) →
+        let e:=blockExponent k
+        let halo:=span*h^(e/2-(par k).β)
+        let w:=33*h^(e/2-e/640)/128
+        let x:=fun t:Fin 2=>if t=0 then e else e+2*(par k).β
+        let step:=fun t=>Real.sqrt (h^(x t))*h^(par k).β
+        let c:=⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M «ι»*sheets*slots k:ℕ):ℝ)*(2*(halo/step t)+5)^n⌉₊
+        let one:=(ordinary k slow joint eps:ℝ)*h^((par k).η-(par k).β)
+        let two:=(mixed k slow joint eps:ℝ)*h^((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β)
+        h≤(exists_charged_lattice_reference_entry_with_span (par k) A chart.choose
+          (transfer k slow joint eps) (tolerance k slow joint eps)
+          chart.choose_spec.2.choose_spec.1 chart.choose_spec.1
+          (transfer k slow joint eps).property (tolerance k slow joint eps).property).choose ∧
+        h^((par k).η/2)<ε₀ ∧ 0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧
+          Real.exp 1*(one/((reserve k).val:ℝ)+two/((reserve k).val:ℝ)^2)*
+            ((4*(Fintype.card (Option (Fin 4→Fin 3))*c^4):ℕ)+1:ℝ)<1 := by
+  classical
+  intro chart A span
+  have hA:0≤A:=zero_le_one.trans chart.choose_spec.2.choose_spec.1
+  have nonneg:0≤span:=by dsimp only [span]; positivity
+  let radius:ℝ≥0:=⟨span,nonneg⟩
+  have purchase (k:ℕ) (slow joint eps:ℝ) :=
+    exists_quartic_cluster_sampling_entry (par k) exponent dᵥ
+      (materialClusterRoomPrice (n:=n) M «ι») sheets (slots k) radius
+      (ordinary k slow joint eps/(reserve k).val)
+      (mixed k slow joint eps/(reserve k).val^2) (gap k)
+  have aperture (k:ℕ) :=
+    exists_registered_cluster_transfer_entry (par k) 0 0 1 ε₀ le_rfl le_rfl zero_lt_one thin
+  let charge:RegisteredRadialCharges:=⟨transfer,tolerance,fun k slow joint eps=>
+    ⟨min (purchase k slow joint eps).choose (aperture k).choose,
+      lt_min (purchase k slow joint eps).choose_spec.1 (aperture k).choose_spec.1⟩⟩
+  refine ⟨charge,rfl,rfl,?_⟩
+  intro k slow joint eps h pos paid e halo w x step c one two
+  have all := (charge.cap_iff atlas geometry (par k) slow joint eps h).mp paid
+  have both : h≤min (purchase k slow joint eps).choose (aperture k).choose := all.1
+  obtain ⟨hn,hw,hs,small⟩ := (purchase k slow joint eps).choose_spec.2.2 h pos (both.trans (min_le_left _ _))
+  have fit := ((aperture k).choose_spec.2.2 h pos (both.trans (min_le_right _ _))).1
+  refine ⟨all.2,fit,hn,hw,hs,?_⟩
+  convert small using 2 <;> dsimp only [one,two] <;> push_cast <;> ring
+
+#print axioms exists_fixed_sampler_radial_charges
+
 def radialChargeRequest (registered:Bool) (P:RegisteredRadialCharges→Prop) : Prop :=
   if registered then ∀c,P c else P trivialRadialCharges
 
@@ -44563,10 +44620,12 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
       let observer:=fun k=>quarticFeedbackBase (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc
       ∃coord:ℝ,∃angular:ℕ→ℝ,bank.RadialAngularInventory degrees observer coord angular ∧
       ∀ K tolerance:ℝ,0≤K→0<tolerance→
+      ∀ (detPrice:ℕ→{v:ℝ//0<v}) (charges:RegisteredRadialCharges),
       let angularFee:=quote.radialStageMomentFee geometry par p N J (degrees 0)
         quote.initialSlowFee quote.initialJointFee (angular 0) coord
       let accept:=fun upperBound:ℝ =>
         ∃ taylorEntry>0,taylorEntry≤min 1 upperBound ∧ taylorEntry≤originalChargedMeshCap atlas geometry 0 ∧
+           taylorEntry≤originalChargedGridRowCap par (detPrice 0) ∧
           (∀h:ℝ,0<h→h≤taylorEntry→∀x:ℝ,(x=blockExponent 0 ∨ x=blockExponent 0+2*par.β)→
             let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
             K*(Real.sqrt (h^x)/w)^(p+1)≤tolerance*h^(9/8:ℝ)) ∧
@@ -44587,12 +44646,15 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
           let hp:=weightInitialAllowance_pos req mcPos
           let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
           let h₀ := installedQuarticAmplitude atlas chosen initial room positive
-          (0<h₀ ∧ h₀≤request 0 ∧ h₀≤geometricEntry ∧ h₀≤pdeEntry ∧
+          ((0<h₀ ∧ h₀≤request 0 ∧ h₀≤geometricEntry ∧ h₀≤pdeEntry ∧
             ∀ budget:ℕ→ℝ,budget 0=initial 0 →
               installedQuarticAmplitude atlas chosen budget room positive=h₀ ∧
               ∀ amplitude:ℝ,0<amplitude→amplitude≤installedQuarticAmplitude atlas chosen budget room positive →
                 amplitude≤geometricEntry ∧ amplitude≤pdeEntry ∧
-                128*physicalSharedTailPrice J sheetFees*amplitude^(par.β+par.η)≤1/2) ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
+                128*physicalSharedTailPrice J sheetFees*amplitude^(par.β+par.η)≤1/2) ∧
+          (∀h:ℝ,0<h→h≤h₀→
+            h≤(charges.cap atlas geometry par quote.initialSlowFee quote.initialJointFee tolerance:ℝ) ∧
+            OriginalChargedRowReturnAt par (detPrice 0) h)) ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
             ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
             ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
             ∃ H>0,∃ maxμ>0,rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
@@ -44608,11 +44670,13 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
                  let depthₖ:=nativeGridFeedbackDepth n k
                  let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
                    (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
-                 (9/8:ℝ)<((degrees k+1:ℕ):ℝ)*parₖ.β →
+                 (h≤(charges.cap atlas geometry parₖ slow joint eps:ℝ) ∧
+                  OriginalChargedRowReturnAt parₖ (detPrice k) h) ∧
+                 ((9/8:ℝ)<((degrees k+1:ℕ):ℝ)*parₖ.β →
                    (r*h^parₖ.β)^(degrees k+1)*quote.radialStageMomentFee geometry parₖ
                      (depthₖ-520) (observer k) orders (degrees k) slow joint (angular k) coord
                    ≤eps*h^(9/8:ℝ) ∧ ∀x:ℝ,(x=blockExponent k ∨ x=blockExponent k+2*parₖ.β) →
-                     Real.sqrt (h^x)≤(1+32:ℝ)*h^(blockExponent k/2-blockExponent k/640)/128)) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+                     Real.sqrt (h^x)≤(1+32:ℝ)*h^(blockExponent k/2-blockExponent k/640)/128))) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
                 (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
                 (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl)
                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -45029,7 +45093,10 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
   intro observer
   obtain ⟨coord,angular,inventory⟩:=bank.radial_moment_jet_costs cash.1 degrees observer
   refine ⟨coord,angular,inventory,?_⟩
-  intro K tolerance hK hTol angularFee accept cap capPos
+  intro K tolerance hK hTol detPrice charges angularFee accept cap capPos
+  let sourceCap:=charges.cap atlas geometry par quote.initialSlowFee quote.initialJointFee tolerance
+  let shared:=min cap (sourceCap:ℝ)
+  have sharedPos:0<shared:=lt_min capPos sourceCap.property
   let depth:=nativeGridFeedbackDepth n 0
   let p:=depth-520
   let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
@@ -45037,21 +45104,29 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
   obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_stage_moment_entry geometry par p N J (degrees 0)
     quote.initialSlowFee quote.initialJointFee (angular 0) coord tolerance hTol
   obtain ⟨taylor,ht,below,ratios,spend⟩:=entries par K tolerance hK hTol
-    (min cap (min angleCap (originalChargedMeshCap atlas geometry 0)))
-    (lt_min capPos (lt_min positive (originalChargedMeshCap_spec atlas geometry 0).1))
-  have observable:taylor≤min 1 cap:=le_min (below.trans (min_le_left _ _))
-    (below.trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have both:taylor≤min angleCap (originalChargedMeshCap atlas geometry 0):=
+    (min shared (min (originalChargedGridRowCap par (detPrice 0)) (min angleCap (originalChargedMeshCap atlas geometry 0))))
+    (lt_min sharedPos (lt_min (originalChargedGridRowCap_spec par (detPrice 0)).1
+      (lt_min positive (originalChargedMeshCap_spec atlas geometry 0).1)))
+  have bothCap:taylor≤shared:=below.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have referencePaid:taylor≤sourceCap:=bothCap.trans (min_le_right _ _)
+  have observable:taylor≤min 1 cap:=le_min (below.trans (min_le_left _ _)) (bothCap.trans (min_le_left _ _))
+  have combined:taylor≤min (originalChargedGridRowCap par (detPrice 0))
+        (min angleCap (originalChargedMeshCap atlas geometry 0)):=
     below.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have rowPaid:taylor≤originalChargedGridRowCap par (detPrice 0):=combined.trans (min_le_left _ _)
+  have both:taylor≤min angleCap (originalChargedMeshCap atlas geometry 0):=combined.trans (min_le_right _ _)
   have angularPaid:taylor≤angleCap:=both.trans (min_le_left _ _)
   have meshPaid:taylor≤originalChargedMeshCap atlas geometry 0:=both.trans (min_le_right _ _)
-  refine ⟨taylor,ht,observable,meshPaid,ratios,fun gap h hp used=>spent gap h hp (used.trans angularPaid),?_⟩
+  refine ⟨taylor,ht,observable,meshPaid,rowPaid,ratios,fun gap h hp used=>spent gap h hp (used.trans angularPaid),?_⟩
   intro entry
   obtain ⟨Λ,hΛ,geo,hgeo,geoOne,buffer,fieldsAt,mc,hmc,mcGeo,mcPDE,metric,respond⟩:=spend
   refine ⟨Λ,hΛ,geo,hgeo,geoOne,buffer,fieldsAt,mc,hmc,mcGeo,mcPDE,metric,?_⟩
   intro request hp initial paid G h₀
   obtain ⟨numeric,minHeld,one,chooseHeld⟩:=respond request hp
-  refine ⟨numeric,minHeld,one,?_⟩
+  have firstSmall:h₀≤taylor:=numeric.2.2.2.1.trans ((min_le_right _ _).trans (min_le_left _ _))
+  refine ⟨⟨numeric,fun h pos inc=>⟨inc.trans (firstSmall.trans referencePaid),
+    originalChargedRowReturnAt_of_cap par (detPrice 0) pos (inc.trans (firstSmall.trans rowPaid))⟩⟩,
+    minHeld,one,?_⟩
   intro held large
   obtain ⟨axis,hx,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,bill,
     hb,H,hH,maxμ,hmaxμ,firstBand,chooseRatio⟩:=chooseHeld held large
@@ -45082,7 +45157,16 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
     (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
   obtain ⟨entryₖ,hₖ,_,angularBound⟩:=quote.radial_stage_moment_entry geometry (parAt k)
     (depthₖ-520) (observer k) orders (degrees k) slow joint (angular k) coord eps heps
-  exact ⟨entryₖ,hₖ,fun h hh used gap=>angularBound gap h hh used⟩
+  have rowPos:0<originalChargedGridRowCap (parAt k) (detPrice k):=
+    (originalChargedGridRowCap_spec (parAt k) (detPrice k)).1
+  let sourceGate:=charges.cap atlas geometry (parAt k) slow joint eps
+  let common:=min (originalChargedGridRowCap (parAt k) (detPrice k)) (sourceGate:ℝ)
+  refine ⟨min entryₖ common,lt_min hₖ (lt_min rowPos sourceGate.property),?_⟩
+  intro h hp used
+  have useBoth:h≤common:=used.trans (min_le_right _ _)
+  exact ⟨⟨useBoth.trans (min_le_right _ _),
+    originalChargedRowReturnAt_of_cap (parAt k) (detPrice k) hp (useBoth.trans (min_le_left _ _))⟩,
+    fun gap=>angularBound gap h hp (used.trans (min_le_left _ _))⟩
 
 include hh rawSmooth in
 theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities
