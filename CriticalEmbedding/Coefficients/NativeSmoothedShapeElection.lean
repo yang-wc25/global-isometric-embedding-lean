@@ -40623,6 +40623,100 @@ variable {cbk:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (sp
 
 /-- Both surviving letters are read on the full, independent site moment laws. Their
 integer coefficients retain the ratio of the two actual band wavelengths. -/
+/-- The two registered leaves only need the actual magnitude gate.
+Thus the original paired sublevel cost remains valid for any two elected
+wavelengths in the old interval, even if the lattice has many levels. -/
+theorem OriginalTerminalTemplates.Anchors.registered_moment_pair_cost_at_coefficients
+    (windows:∀i side room,(cbk.template i side room).QuadraticWindows)
+    (rp:0<r) (spatial:2≤n) :
+    let Idx:=Σi:«ι»,Σside:Bool,Σroom:cbk.rooms i side,(cbk.template i side room).centers
+    let templ:=fun u:Idx=>cbk.template u.1 u.2.1 u.2.2.1
+    ∃ ε₀:ℝ,0<ε₀ ∧ ∃m dᵥ:ℕ,0<m ∧ 0<dᵥ ∧
+    let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
+    0<exponent ∧ ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
+      ∃rowBasis:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
+      ∀inverseBound gain:ℝ,0≤inverseBound→0≤gain→∃ fee>0,
+      ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
+      let radius:=r*h^par.β
+      ∀{site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {i₁ i₂:«ι»} {xm₁ xm₂:M}
+        (R₁:OriginalSpatialSiteRoom (h:=qFrame) site i₁ j₀ met (nativeRadialLaws (ordinaryLaw i₁))
+          (nativeRadialBodies (ordinaryBody i₁)) radius xm₁)
+        (R₂:OriginalSpatialSiteRoom (h:=qFrame) site i₂ j₀ met (nativeRadialLaws (ordinaryLaw i₂))
+          (nativeRadialBodies (ordinaryBody i₂)) radius xm₂)
+        (tr₁:OriginalRadialRoomTrace (δ₁:=δ₁) bank R₁ true)
+        (tr₂:OriginalRadialRoomTrace (δ₁:=δ₁) bank R₂ true) (j:Fin R₁.packet.count) (k:Fin R₂.packet.count),
+      let A:=tr₁.registered_sheet (anchors:=bank) j
+      let B₂:=tr₂.registered_sheet (anchors:=bank) k
+      ∀z₁∈R₁.packet.window,∀z₂∈R₂.packet.window,
+      ∀(L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),‖L.symm.toContinuousLinearMap‖≤inverseBound→
+      ∀(arity₁:Fin R₁.packet.count→ℕ) (arity₂:Fin R₂.packet.count→ℕ)
+        (shape₁:R₁.packet.arity=fun j=>arity₁ j+1) (shape₂:R₂.packet.arity=fun j=>arity₂ j+1),
+      ∀{Key:Type*} [DecidableEq Key] (word:Key→₀ℤ) (fine:Key→Bool),
+        (∑l∈word.support,|(word l:ℝ)|)≤4 → ∀a∈word.support,∀b∈word.support,a≠b →
+        let fast:=decide (∃l∈word.support,fine l=true)
+        let wave:=fun t:Bool=>if t then h^(blockExponent stage+2*par.β) else h^(blockExponent stage)
+        let coeff:=fun l=>(word l:ℝ)*(wave fast/wave (fine l))
+        let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
+        let raw₂:=frozen_mean_jet R₂.normal (B₂.frozen.mark,B₂.frozen.action) z₂
+        let idx:Idx:=⟨i₁,true,A.live.room,A.live.center⟩
+        let rows:=fun l=>rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
+        let angle₁:=radialMomentCommonRead R₁.packet.sheet R₁.packet.arity arity₁ shape₁
+        let angle₂:=radialMomentCommonRead R₂.packet.sheet R₂.packet.arity arity₂ shape₂
+        let f₁:=fun θ:radialMomentBody arity₁=>
+          let u:=nativeRadialSourceSplit _ (A.take (R₁.packet.key j (angle₁ θ))).val
+          (1+radius*(u.2+1/2)) • A.live.directionAt (book:=cbk) raw₁ radius u.1
+        let f₂:=fun θ:radialMomentBody arity₂=>
+          let u:=nativeRadialSourceSplit _ (B₂.take (R₂.packet.key k (angle₂ θ))).val
+          (1+radius*(u.2+1/2)) • L (B₂.live.directionAt (book:=cbk) raw₂ radius u.1)
+        ∀shift:StrongDual ℝ Model,
+          ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
+            {x | |(nativeRegisteredPencilMatrix j₀ (β idx) rows
+              (shift+c₁ • f₁ x.1+c₂ • f₂ x.2)).det|≤gain*h^par.detLoss} ≤
+            ((radialOtherSheetMass arity₁ j).toReal*(radialOtherSheetMass arity₂ k).toReal)*
+              (fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
+  classical
+  intro Idx templ
+  obtain ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,menu⟩:=
+    OriginalTerminalTemplates.registered_room_pair_cost (book:=cbk) (anchors:=bank)
+      windows (fun _ _ _=>inferInstance) (fun _ _ _=>nativeSamplingUnitBall_compact _) rp spatial
+  refine ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,?_⟩
+  intro inverseBound gain nonneg gainNonnegative
+  obtain ⟨fee,hfee,applyPrice⟩:=menu inverseBound gain nonneg gainNonnegative
+  refine ⟨fee,hfee,?_⟩
+  intro stage par h hp one thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂
+    z₁ h₁ z₂ h₂ L hL arity₁ arity₂ shape₁ shape₂ c₁ c₂ first second
+    raw₁ raw₂ idx rows angle₁ angle₂ f₁ f₂ shift
+  let ρ₀:=h^(2*par.β)
+  have paid:=applyPrice stage par h hp one thin R₁ R₂ tr₁ tr₂ j k z₁ h₁ z₂ h₂ L hL
+    shift c₁ c₂ ρ₀ (Real.rpow_pos_of_pos hp _) first second
+  let event:Set ((nativeRadialBodies (ordinaryBody i₁) (R₁.packet.sheet j) (R₁.packet.arity j))×
+      (nativeRadialBodies (ordinaryBody i₂) (R₂.packet.sheet k) (R₂.packet.arity k))):={u |
+    let u₁:=nativeRadialSourceSplit _ (A.take u.1).val
+    let u₂:=nativeRadialSourceSplit _ (B₂.take u.2).val
+    |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
+      (shift+((1+radius*(u₁.2+1/2))*c₁) • A.live.directionAt (book:=cbk) raw₁ radius u₁.1+
+        ((1+radius*(u₂.2+1/2))*c₂) • L (B₂.live.directionAt (book:=cbk) raw₂ radius u₂.1))).det|≤
+      gain*ρ₀^n*h^par.η}
+  have proj:=material_radial_moment_pair_price R₁.packet.sheet R₂.packet.sheet
+    R₁.packet.arity arity₁ R₂.packet.arity arity₂ shape₁ shape₂ j k event
+  have power:gain*ρ₀^n*h^par.η=gain*h^par.detLoss:=by
+    dsimp only [ρ₀,PhysicalFeedbackParameters.detLoss]
+    rw [←Real.rpow_mul_natCast hp.le,mul_assoc,←Real.rpow_add hp]
+    congr 2 <;> ring
+  let key₁:=R₁.packet.key j ∘ angle₁
+  let key₂:=R₂.packet.key k ∘ angle₂
+  have same:{x:radialMomentBody arity₁×radialMomentBody arity₂ |
+      |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
+        (shift+c₁ • f₁ x.1+c₂ • f₂ x.2)).det|≤gain*h^par.detLoss}=
+      Prod.map key₁ key₂ ⁻¹' event:=by
+    ext x
+    simp only [event,Set.mem_preimage,Set.mem_setOf_eq,Prod.map_apply,f₁,f₂,smul_smul,
+      mul_comm (c₁),mul_comm (c₂),power,key₁,key₂,Function.comp_apply]
+  rw [same]
+  exact proj.trans (mul_le_mul_of_nonneg_left paid
+    (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
+
+
 theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
     (windows:∀i side room,(cbk.template i side room).QuadraticWindows)
     (rp:0<r) (spatial:2≤n) :
@@ -40671,48 +40765,21 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
               (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss} ≤
             ((radialOtherSheetMass arity₁ j).toReal*(radialOtherSheetMass arity₂ k).toReal)*
               (fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
-  classical
   intro Idx templ
-  obtain ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,menu⟩:=
-    OriginalTerminalTemplates.registered_room_pair_cost (book:=cbk) (anchors:=bank)
-      windows (fun _ _ _=>inferInstance) (fun _ _ _=>nativeSamplingUnitBall_compact _) rp spatial
-  refine ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,?_⟩
-  intro inverseBound gain nonneg gainNonnegative
-  obtain ⟨fee,hfee,applyPrice⟩:=menu inverseBound gain nonneg gainNonnegative
+  obtain ⟨ε₀,thinPos,m,d,hm,hd,exponentPos,β,rows,pay⟩ :=
+    bank.registered_moment_pair_cost_at_coefficients windows rp spatial
+  refine ⟨ε₀,thinPos,m,d,hm,hd,exponentPos,β,rows,?_⟩
+  intro inverseBound gain hi hg
+  obtain ⟨fee,hfee,spend⟩:=pay inverseBound gain hi hg
   refine ⟨fee,hfee,?_⟩
   intro stage par h hp one thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂
-    z₁ h₁ z₂ h₂ L hL arity₁ arity₂ shape₁ shape₂ Key inst word fine mass a ha b hb _different
-    fast wave coeff raw₁ raw₂ idx rows angle₁ angle₂ f₁ f₂ shift
-  let ρ₀:=h^(2*par.β)
-  have magnitudes:=quartic_fastest_coefficients (e:=blockExponent stage) word fine hp one par.beta_pos.le mass
-  have paid:=applyPrice stage par h hp one thin R₁ R₂ tr₁ tr₂ j k z₁ h₁ z₂ h₂ L hL
-    shift (coeff a) (coeff b) ρ₀ (Real.rpow_pos_of_pos hp _) (magnitudes a ha).1 (magnitudes b hb).1
-  let event:Set ((nativeRadialBodies (ordinaryBody i₁) (R₁.packet.sheet j) (R₁.packet.arity j))×
-      (nativeRadialBodies (ordinaryBody i₂) (R₂.packet.sheet k) (R₂.packet.arity k))):={u |
-    let u₁:=nativeRadialSourceSplit _ (A.take u.1).val
-    let u₂:=nativeRadialSourceSplit _ (B₂.take u.2).val
-    |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
-      (shift+((1+radius*(u₁.2+1/2))*coeff a) • A.live.directionAt (book:=cbk) raw₁ radius u₁.1+
-        ((1+radius*(u₂.2+1/2))*coeff b) • L (B₂.live.directionAt (book:=cbk) raw₂ radius u₂.1))).det|≤
-      gain*ρ₀^n*h^par.η}
-  have proj:=material_radial_moment_pair_price R₁.packet.sheet R₂.packet.sheet
-    R₁.packet.arity arity₁ R₂.packet.arity arity₂ shape₁ shape₂ j k event
-  have power:gain*ρ₀^n*h^par.η=gain*h^par.detLoss:=by
-    dsimp only [ρ₀,PhysicalFeedbackParameters.detLoss]
-    rw [←Real.rpow_mul_natCast hp.le,mul_assoc,←Real.rpow_add hp]
-    congr 2 <;> ring
-  let key₁:=R₁.packet.key j ∘ angle₁
-  let key₂:=R₂.packet.key k ∘ angle₂
-  have same:{x:radialMomentBody arity₁×radialMomentBody arity₂ |
-      |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
-        (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss}=
-      Prod.map key₁ key₂ ⁻¹' event:=by
-    ext x
-    simp only [event,Set.mem_preimage,Set.mem_setOf_eq,Prod.map_apply,f₁,f₂,smul_smul,
-      mul_comm (coeff a),mul_comm (coeff b),power,key₁,key₂,Function.comp_apply]
-  rw [same]
-  exact proj.trans (mul_le_mul_of_nonneg_left paid
-    (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
+    z₁ h₁ z₂ h₂ L hL arity₁ arity₂ shape₁ shape₂ Key inst word fine mass a ha b hb distinct
+    fast wave coeff
+  have size:=quartic_fastest_coefficients (e:=blockExponent stage) word fine hp one par.beta_pos.le mass
+  exact spend stage par h hp one thin R₁ R₂ tr₁ tr₂ j k z₁ h₁ z₂ h₂ L hL arity₁ arity₂ shape₁ shape₂
+    (coeff a) (coeff b) (size a ha).1 (size b hb).1
+
+#print axioms OriginalTerminalTemplates.Anchors.registered_moment_pair_cost_at_coefficients
 
 
 /-- The one-letter price on the actual full site law uses the ordinary
