@@ -13404,7 +13404,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         PhysicalSourceRowGeometry j₀ σ₁ G frame strength O K u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
         let P:=fun y↦metricKernelProjection met (physicalMaterialShapeRow j₀ σ₁ G frame strength y)
         ForcingJet (need+1) u O K P projectFee ∧
-          ForcingJet (need+2) u O K (fderiv ℝ P) derivativeFee) ∧
+          ForcingJet (need+1) u O K (fderiv ℝ P) derivativeFee) ∧
       (∀ b:OffsetPos,∀ {O:Set X},IsOpen O→∀ c∈O,
         ∀ P:X→S→L[ℝ]S,ForcingJet m b O O P projectFee →
         (∀ y∈O,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
