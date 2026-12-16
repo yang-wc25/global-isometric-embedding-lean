@@ -18334,24 +18334,39 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
 
 /-- Each frozen sheet has a fixed live address whose full nominal
 pair controls the material row on the entire purchased window. -/
-def OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindow
+def OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindowWithin
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) : Prop :=
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) (aperture : ℝ) : Prop :=
   ∀ j:Fin P.count,let l:anchors.Label i true:=(menu.index j).val
     let frozen:=anchors.frozen l
     ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
       ∃ member:observer∈(anchors.family i true l.1).window l.2,
         let live:=anchors.matched l observer member
         ∀ z∈P.window,_root_.dist (frozen_mean_jet N (frozen.mark,frozen.action) z)
-            ((live.mark,live.action),live.nominalJetPair book)<r
+            ((live.mark,live.action),live.nominalJetPair book)<aperture
 
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
+def OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindow
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) : Prop :=
+  menu.RegisteredRawWindowWithin anchors hx stamp kernel frames r
+
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindowWithin.mono
+    {angularScale : ℝ} {P : MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu : anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {aperture larger : ℝ} (le : aperture ≤ larger)
+    (paid : menu.RegisteredRawWindowWithin anchors hx stamp kernel frames aperture) :
+    menu.RegisteredRawWindowWithin anchors hx stamp kernel frames larger := by
+  intro j l frozen
+  obtain ⟨observer,member,close⟩ := paid j
+  exact ⟨observer,member,fun z hz => (close z hz).trans_le le⟩
+
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window_within
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
     {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
     {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost margin:ℝ}
     (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
     (whole:W.domain=P.window) (common:menu.CommonPair anchors hx stamp kernel frames nominal) :
-    menu.RegisteredRawWindow anchors hx stamp kernel frames := by
+    menu.RegisteredRawWindowWithin anchors hx stamp kernel frames δ₁ := by
   intro j l frozen
   obtain ⟨observer,member,pair⟩:=common j
   refine ⟨observer,member,?_⟩
@@ -18361,8 +18376,33 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw
       (by linarith only [δpos])
   have price:=W.row_near z (whole.symm ▸ hz)
   rw [←pair] at price
-  exact (max_lt_iff.mpr ⟨move,price⟩).trans_le δsmall
+  exact max_lt_iff.mpr ⟨move,price⟩
 
+/-- The earlier aperture is compared with the installed row budget, not with
+a later displacement. The observer retained for the section is the same
+one already supplied by the original common-pair selection. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_section_window
+    {angularScale : ℝ} {P : MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu : anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal : (Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost margin : ℝ}
+    (W : menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole : W.domain = P.window) (common : menu.CommonPair anchors hx stamp kernel frames nominal)
+    {sectionAperture : ℝ} (early : δ₁ ≤ sectionAperture) :
+    menu.RegisteredRawWindowWithin anchors hx stamp kernel frames (min δ₁ sectionAperture) := by
+  rw [min_eq_left early]
+  exact W.registered_raw_window_within anchors hx stamp kernel frames whole common
+
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost margin:ℝ}
+    (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole:W.domain=P.window) (common:menu.CommonPair anchors hx stamp kernel frames nominal) :
+    menu.RegisteredRawWindow anchors hx stamp kernel frames := by
+  exact OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindowWithin.mono anchors hx stamp kernel frames δsmall
+    (W.registered_raw_window_within anchors hx stamp kernel frames whole common)
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_section_window
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
 
 /-- At each fixed material center the full Gaussian parameter tuple is

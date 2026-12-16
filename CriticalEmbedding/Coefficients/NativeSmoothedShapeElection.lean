@@ -32998,6 +32998,158 @@ theorem exists_fixed_positive_primary_entry (n stage:ℕ) (par:PhysicalFeedbackP
   exact ⟨spent.trans (mul_le_mul_of_nonneg_right (min_le_left tolerance 1) (Real.rpow_nonneg hh.le _)),
     (div_le_one hw).1 ratio⟩
 
+section NativeEarlyRangeSection
+
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04
+  MeasureTheory Metric
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
+  [FiniteDimensional ℝ Fibre]
+variable {A₁ : Type*} [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
+  [CompleteSpace A₁] [FiniteDimensional ℝ A₁]
+  {h ambient paid : ℕ} {embed : M→CriticalEmbedding.E ambient}
+  {B₁ : Set A₁} {material : A₁→M}
+  {names₁ : Fin h ≃ Fin paid ⊕ (Unit ⊕ Fin (ambient-n))}
+  {room : ReferenceOutputRoom embed B₁ material names₁}
+local notation "Out₁" => CriticalEmbedding.E h
+local notation "Full₁" => (CriticalEmbedding.E (paid+1) × CriticalEmbedding.E ambient)
+local notation "Stem₁" => (A₁ × (Out₁ →L[ℝ] Out₁))
+local notation "Raw₁" => (Stem₁ × ((Fibre →L[ℝ] Out₁) × (Model →L[ℝ] Fibre →L[ℝ] Out₁)))
+
+private theorem native_section_closed_tube {Z:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (S B O:Set Z) (r:ℝ) (pos:0<r) (comp:IsCompact B) (sub:S⊆B) (inside:B⊆O) (op:IsOpen O) :
+    ∃ δ>0,∃ H:Set Z, IsCompact H ∧ H⊆O ∧
+      (∀ w∈H, ∃ z∈S,dist w z ≤ r) ∧ ∀ v∈S,∀w:Z,dist w v≤δ → w∈H := by
+  letI : ProperSpace Z := FiniteDimensional.proper ℝ Z
+  let G:=O ∩ ⋃v:S, Metric.ball (v:Z) r
+  have opened:IsOpen G:=op.inter (isOpen_iUnion fun _ ↦ Metric.isOpen_ball)
+  have shell:closure S ⊆ B:=closure_minimal sub comp.isClosed
+  have covered:closure S ⊆ G:=by
+    intro v hv
+    obtain ⟨q,hq,small⟩:=Metric.mem_closure_iff.mp hv r pos
+    exact ⟨inside (shell hv),mem_iUnion.mpr ⟨⟨q,hq⟩,Metric.mem_ball.mpr small⟩⟩
+  have kc:IsCompact (closure S):=comp.of_isClosed_subset isClosed_closure shell
+  obtain ⟨δ,hδ,extend⟩:=kc.exists_cthickening_subset_open opened covered
+  refine ⟨δ,hδ,Metric.cthickening δ (closure S),kc.cthickening,fun w hw ↦ (extend hw).1,?_,?_⟩
+  · intro w hw
+    obtain ⟨v,nearW⟩:=mem_iUnion.mp (extend hw).2
+    exact ⟨v.val,v.property,(Metric.mem_ball.mp nearW).le⟩
+  · intro v hv w hw
+    exact Metric.mem_cthickening_of_dist_le _ _ _ _ (subset_closure hv) hw
+
+private theorem radial_section_jet_dist {X:Type*} [NormedAddCommGroup X] (x y:X) :
+    dist x y = ‖x-y‖ := dist_eq_norm _ _
+
+/-- Simultaneous section for the whole radial family, at the actual row.
+The closure of a window need not lie in the window; take a closed
+thickening of its image *inside the union* of the paid raw balls. -/
+theorem ReferenceOutputRoom.SamplingTemplate.uniform_radial_section_price
+    {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model} {metric : Fibre≃L[ℝ]StrongDual ℝ Fibre}
+    {basis : Basis (Fin n) ℝ Model}
+    {packet : A₁→Fibre→L[ℝ]Full₁} {angular : A₁→Model→L[ℝ]Fibre→L[ℝ]Full₁}
+    {stress : A₁→Fibre} {sign : A₁→ℝ} {r₀ : ℝ}
+    {law : B₁→∀ d,Measure (NativeMarkSource 96 d)}
+    {body : B₁→∀ d,Set (NativeMarkSource 96 d)}
+    (T : ReferenceOutputRoom.SamplingTemplate room tensor metric basis packet angular stress sign law body r₀)
+    (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
+    (compact : ∀ x d,IsCompact (body x d)) :
+    ∃ δ>0, δ≤r₀ ∧ ∃ C:ℝ, 0≤C ∧ ∀ τ, 0<τ → τ≤δ → ∀ k:T.centers,
+      ∀ w∈nativeRawCoverBody (outputOrbitShape (room.shape packet)) (outputOrbitJet (room.jet angular))
+        (T.window k) τ, ∀ a∈Icc (0:ℝ) r₀,∀ t∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+      ∀ α:ℝ,1≤α →
+        let cell:=T.cell k
+        let u:=(T.source k.val).chart (1,cell.angle (w,cell.sectionPoint w+a • t))
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ Model)
+          (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection tensor w.2.1 (α • u)) ≤ α⁻¹ * C := by
+  classical
+  let anchors := room.core ×ˢ orthogonalOutputActions Out₁
+  let nominal := fun z : Stem₁ =>
+    (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
+  have ck : ContinuousOn (room.shape packet) room.core := room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ Fibre Full₁ Out₁).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have lift (u : Stem₁) (hu : u∈anchors) : u.1∈room.core := hu.1
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn lift)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ Fibre Out₁ Out₁).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn lift)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have kb : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N:=Out₁))).image_of_continuousOn cn
+  have onto : ∀ w∈nominal '' anchors,Surjective w.2.1 := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact (T.source ⟨z,hz⟩).onto
+  let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
+  have each (k:T.centers) :
+      ∃ δ>0, ∃ C:ℝ, 0≤C ∧ ∀ v ∈ family k, ∀ w:Raw₁,dist w v≤δ →
+      ∀ a∈Icc (0:ℝ) r₀, ∀ t∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+      ∀ α:ℝ, 1≤α →
+        let cell:=T.cell k
+        let u:=(T.source k.val).chart (1,cell.angle (w,cell.sectionPoint w+a • t))
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ Model)
+          (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection tensor w.2.1 (α • u)) ≤ α⁻¹ * C := by
+    let cell := T.cell k
+    let src := T.source k.val
+    let x : B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
+    let L := body x cell.d
+    let μ := law x cell.d
+    obtain ⟨_,_,scale,_,og,rg,test⟩ := T.paid k
+    have incl : family k⊆nominal '' anchors := by
+      rintro _ ⟨z,_,rfl⟩
+      exact ⟨z.val,z.property,rfl⟩
+    let O := { w:Raw₁ | Surjective w.2.1 }
+    have opened : IsOpen O :=
+      CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage
+        (continuous_fst.comp continuous_snd)
+    have inO : nominal '' anchors ⊆ O := fun w hw ↦ onto _ hw
+    obtain ⟨δ,hδ,H,hH,extend,close,covered⟩ := native_section_closed_tube (family k) (nominal '' anchors)
+      O r₀ T.positive kb incl inO opened
+    have paid (w:Raw₁) (hw:w∈H) : cell.works tensor metric basis src μ L w := by
+      obtain ⟨_,⟨z,hz,rfl⟩,hw⟩ := close w hw
+      have dp : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
+      have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
+        simpa only [dist_eq_norm] using
+          (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
+            (le_max_left _ _).trans ((le_max_right _ _).trans hw))
+      have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
+        have hdist := radial_section_jet_dist w.2.2 (outputOrbitJet (room.jet angular) z.val)
+        have h : dist w.2.2 (outputOrbitJet (room.jet angular) z.val) ≤ r₀ :=
+          (le_max_right _ _).trans ((le_max_right _ _).trans hw)
+        with_unfolding_all exact le_trans hdist.symm.le h
+      exact (test z hz w.1 dp w.2.1 dc w.2.2 dj
+        (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) z : Fibre)
+        (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
+        (by simpa only [sub_self,abs_zero] using T.positive.le)).1
+    obtain ⟨C,hC,price⟩ := cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
+      tensor metric basis src (μ:=μ) (L:=L) (H:=H) hH (compact x cell.d) paid rg
+        (fun _ hw ↦ extend hw) (ρ:=r₀) ⟨T.positive.le,scale⟩
+    exact ⟨δ,hδ,C,hC.le,fun v hv w hw a ha t ht α hα =>
+      price w (covered v hv w hw) a ha t ht α hα⟩
+  choose d hd C hC localPrice using each
+  obtain ⟨δ,hδ,small⟩ := positive_floor_on_finset d hd Finset.univ
+  refine ⟨min r₀ δ,lt_min T.positive hδ,min_le_left _ _,∑ k,C k,
+    Finset.sum_nonneg (fun k _ ↦ hC k),?_⟩
+  rintro τ _ fit k w ⟨z,hz,ds,dc,dj⟩ a ha t ht α hα
+  have hw : dist w (nominal z.val)≤τ := by
+    change max (dist w.1 z.val) (max
+      (dist w.2.1 (outputOrbitShape (room.shape packet) z.val))
+      (dist w.2.2 (outputOrbitJet (room.jet angular) z.val))) ≤ τ
+    refine max_le ds (max_le (by rwa [dist_eq_norm]) ?_)
+    with_unfolding_all exact (radial_section_jet_dist w.2.2 _).le.trans dj
+  have price := localPrice k (nominal z.val) ⟨z,hz,rfl⟩ w
+    (hw.trans (fit.trans ((min_le_right _ _).trans (small k (Finset.mem_univ k))))) a
+    ha t ht α hα
+  have pk := Finset.single_le_sum (fun i _ ↦ hC i) (Finset.mem_univ k)
+  exact price.trans (mul_le_mul_of_nonneg_left pk (inv_nonneg.mpr (zero_le_one.trans hα)))
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.uniform_radial_section_price
+
+end NativeEarlyRangeSection
+
 section RegisteredAddressPairs
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
@@ -33023,6 +33175,44 @@ def OriginalTerminalTemplates.Address.directionAt {i:«ι»} {side:Bool} (a:book
 
 /-- Reindex the actual radial sheet into the live cell that controls the
 complete material row on the entire selected window. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet_within
+    {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
+    (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+    {y:Model} {radius:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N₁ y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P radius)
+    {aperture:ℝ} (registered:menu.RegisteredRawWindowWithin anchors hx stamp kernel frames aperture)
+    (j:Fin P.count) :
+    let l:anchors.Label i true:=(menu.index j).val
+    let fz:=anchors.frozen l
+    ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions RegisteredOutput,
+      ∃ member:observer∈(anchors.family i true l.1).window l.2,
+      let live:=anchors.matched l observer member
+      let K:=bodies i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
+      let μ:=laws i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
+      ∃ read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐnativeRadialBody K,
+        MeasurePreserving read
+          (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
+            (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
+          (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
+        ∀z∈P.window,let rawAt:=frozen_mean_jet N₁ (fz.mark,fz.action) z
+          Surjective rawAt.2.1 ∧ _root_.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<aperture ∧
+          ∀t,let draw:=nativeRadialSourceSplit _ (read t).val
+            draw.2=(nativeRadialSourceSplit _ t.val).2 ∧
+            live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
+              fz.directionAt (book:=book) rawAt P.samplingRadius
+                (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val) := by
+  intro l fz
+  obtain ⟨observer,member,close⟩:=registered j
+  obtain ⟨read,law,split⟩:=menu.radial_source_angle anchors hx stamp kernel frames j
+  refine ⟨observer,member,read,law,?_⟩
+  intro z hz rawAt
+  refine ⟨N₁.onto z (P.inDomain hz),close z hz,?_⟩
+  intro t draw
+  exact ⟨congrArg Prod.snd (split t),congrArg (fz.directionAt (book:=book) rawAt P.samplingRadius)
+    (congrArg Prod.fst (split t))⟩
+
+/-- Read the weaker original material window without changing its observer or angular draw. -/
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
     {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
     (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
@@ -33049,17 +33239,111 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
             live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
               fz.directionAt (book:=book) rawAt P.samplingRadius
                 (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val) := by
-  intro l fz
-  obtain ⟨observer,member,close⟩:=registered j
-  obtain ⟨read,law,split⟩:=menu.radial_source_angle anchors hx stamp kernel frames j
-  refine ⟨observer,member,read,law,?_⟩
-  intro z hz rawAt
-  refine ⟨N₁.onto z (P.inDomain hz),close z hz,?_⟩
-  intro t draw
-  exact ⟨congrArg Prod.snd (split t),congrArg (fz.directionAt (book:=book) rawAt P.samplingRadius)
-    (congrArg Prod.fst (split t))⟩
+  exact menu.registered_radial_sheet_within anchors hx stamp kernel frames registered j
 
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet_within
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
+
+/-- The entire prestate book has one aperture and one price. The mark,
+spatial point, row and angular coordinate are all supplied only afterward. -/
+def OriginalTerminalTemplates.RadialSectionPrice (aperture price : ℝ) : Prop :=
+  ∀ i side (a : book.Address i side) (rawAt : RegisteredJet),
+    _root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book) ≤ aperture →
+    ∀ radius ∈ Icc (0 : ℝ) r,
+      ∀ t ∈ bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),
+      ∀ α : ℝ, 1 ≤ α →
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (rawAt.2.1).ker) (F := StrongDual ℝ Model)
+          (σ₁₂ := RingHom.id ℝ)
+          (mixedStressRangeSection j₀ rawAt.2.1 (α • a.directionAt (book:=book) rawAt radius t)) ≤
+            α⁻¹ * price
+
+theorem OriginalTerminalTemplates.whole_radial_section_price_before_amplitude (hr : 0 < r)
+    (cp : ∀ i, ContinuousOn (registeredValues i) (pencilShellAt i))
+    (ca : ∀ i, ContinuousOn (registeredDerivatives i) (pencilShellAt i))
+    (compact : ∀ i l k, IsCompact (bodies i l k)) :
+    ∃ aperture > 0, aperture ≤ r ∧ ∃ price : ℝ, 0 ≤ price ∧
+      book.RadialSectionPrice aperture price := by
+  classical
+  let I := Σ i : «ι», Σ side : Bool, book.rooms i side
+  have each (q : I) := (book.template q.1 q.2.1 q.2.2).uniform_radial_section_price
+    (cp q.1) (ca q.1) (compact q.1)
+  choose δ δpos below price nonneg use using each
+  obtain ⟨small,positive,fit⟩ := positive_floor_on_finset δ δpos Finset.univ
+  let aperture := min r small
+  refine ⟨aperture,lt_min hr positive,min_le_left _ _,∑ q,price q,
+    Finset.sum_nonneg (fun q _ => nonneg q),?_⟩
+  intro i side a rawAt close radius hrad t ht α ha
+  let q : I := ⟨i,side,a.room⟩
+  let T := book.template i side a.room
+  let o : a.room.val.core ×ˢ orthogonalOutputActions RegisteredOutput :=
+    ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
+  have closeRaw : rawAt∈nativeRawCoverBody
+      (outputOrbitShape (a.room.val.shape (registeredValues i)))
+      (outputOrbitJet (a.room.val.jet (registeredDerivatives i))) (T.window a.center) aperture := by
+    obtain ⟨stem,operators⟩ := max_le_iff.mp close
+    obtain ⟨row,deriv⟩ := max_le_iff.mp operators
+    exact ⟨o,a.selected,stem,by simpa only [dist_eq_norm] using row,
+      by simpa only [dist_eq_norm] using deriv⟩
+  have hLocal := use q aperture (lt_min hr positive)
+    ((min_le_right _ _).trans (fit q (Finset.mem_univ q))) a.center rawAt closeRaw radius hrad t ht α ha
+  have add := Finset.single_le_sum (fun q _ => nonneg q) (Finset.mem_univ q)
+  exact hLocal.trans (mul_le_mul_of_nonneg_left add (inv_nonneg.mpr (zero_le_one.trans ha)))
+
+/-- Real thin consumer of the early section price, still on the same
+TemplateWindow, original common-pair witness and original radial draw.
+There is no independent choice between the frequency used for the price
+and the one read from the purchased field. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.radial_section_at_draw
+    {i : «ι»} {x : M} (hx : x∈(extChartAt IM (chart i)).source)
+    (stamp : HeldChartMark Model (n/20)) (kernel : Set (Old x))
+    (frames : (a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
+    {F₁ : M→Target} {e₁ : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+    {y : Model} {radius : ℝ} {P : MaterialHaarRoom (laws i) (bodies i) N₁ y}
+    {menu : anchors.HaarMenu hx stamp kernel frames P radius}
+    {nominal : (Vg→L[ℝ]RegisteredOutput) × (Model→L[ℝ]Vg→L[ℝ]RegisteredOutput)}
+    {upper rawCost margin aperture price : ℝ}
+    (W : menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole : W.domain = P.window)
+    (common : menu.CommonPair anchors hx stamp kernel frames nominal)
+    (early : δ₁ ≤ aperture) (paid : book.RadialSectionPrice aperture price)
+    (stress : N₁.stress = j₀) (metric : N₁.metric = fun _ => met) :
+    ∀ j : Fin P.count, ∀ z ∈ P.window,
+      ∀ draw : nativeRadialBody (bodies i (P.sheet j) (P.arity j)),
+        let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
+        let old := P.original j
+        let key := nativeRadialAngularKey _ draw
+        let p := (z,old.offset z+P.samplingRadius • key.val)
+        ‖mixedStressRangeSection N₁.stress (N₁.row z) (α • old.frequency p)‖ ≤ α⁻¹*price := by
+  intro j z hz draw α old key p
+  obtain ⟨observer,member,read,_,matchAt⟩ := menu.registered_radial_sheet_within anchors hx stamp kernel frames
+    (W.registered_section_window anchors hx stamp kernel frames whole common early) j
+  let l : anchors.Label i true := (menu.index j).val
+  let frozen := anchors.frozen l
+  let live := anchors.matched l observer member
+  let raw := frozen_mean_jet N₁ (frozen.mark,frozen.action) z
+  let t := nativeRadialAngularKey _ (read draw)
+  have close := (matchAt z hz).2.1.le.trans (min_le_right δ₁ aperture)
+  have hradius : P.samplingRadius ∈ Icc 0 r := ⟨P.radius_pos.le,menu.radius.le.trans menu.scale_le⟩
+  have ha : 1 ≤ α := by
+    have lower := draw.property.2.1
+    have nonneg : 0 ≤ (nativeRadialSourceSplit _ draw.val).2+1/2 := by linarith
+    exact le_add_of_nonneg_right (mul_nonneg P.radius_pos.le nonneg)
+  have norm := paid i true live raw close P.samplingRadius hradius t.val t.property α ha
+  let ξ := live.directionAt (book:=book) raw P.samplingRadius t.val
+  have tuple := menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j z
+    (congrFun metric z) P.samplingRadius key.val 0
+  have oldRead : old.frequency p =
+      frozen.directionAt (book:=book) raw P.samplingRadius
+        (menu.sourceAngle anchors hx stamp kernel frames j key.val) := by
+    simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+  have freq : old.frequency p = ξ := oldRead.trans ((matchAt z hz).2.2 draw).2.symm
+  change ‖mixedStressRangeSection j₀ (N₁.row z) (α • ξ)‖ ≤ α⁻¹*price at norm
+  rw [stress,freq]
+  exact norm
+
+#print axioms OriginalTerminalTemplates.whole_radial_section_price_before_amplitude
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.radial_section_at_draw
 
 private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Address i side)
     (rawAt:RegisteredJet) (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
@@ -36835,20 +37119,13 @@ theorem NativeMarkedCell.material_ordinary_kernel_series_on_tube
   let ζ : StrongDual ℝ Model := source.chart (1,cell.angle p)
   have rankZero : finrank ℝ (mixedStressPencil tensor (N₁.row c) ζ).ker = 2 :=
     ((invRead (cell.angle p) angleIn).mpr rfl).1
-  have projected : projectedMixedStressPencil tensor (N₁.row c) (a • ζ) =
-      a • projectedMixedStressPencil tensor (N₁.row c) ζ := by
-    unfold projectedMixedStressPencil
-    rw [(ambientMixedAngularPencil tensor).map_smul a ζ]
-    exact ContinuousLinearMap.comp_smul _ _ _
   have nonzero : a ≠ 0 := (zero_lt_one.trans_le ha).ne'
-  have ker :
-      (mixedStressPencil tensor (N₁.row c) (a • ζ)).ker =
+  have ker : (mixedStressPencil tensor (N₁.row c) (a • ζ)).ker =
       (mixedStressPencil tensor (N₁.row c) ζ).ker := by
-    rw [←projectedMixedStressPencil_ker,←projectedMixedStressPencil_ker,projected]
     ext u
-    change a • (projectedMixedStressPencil tensor (N₁.row c) ζ u) = 0 ↔
-      projectedMixedStressPencil tensor (N₁.row c) ζ u = 0
-    simp [smul_eq_zero,nonzero]
+    change mixedStressPencil tensor (N₁.row c) (a • ζ) u = 0 ↔
+      mixedStressPencil tensor (N₁.row c) ζ u = 0
+    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_zero,nonzero,false_or]
   have rank : finrank ℝ (mixedStressPencil N₁.stress (N₁.row c) ξ).ker = 2 := by
     rw [stress,read]
     change finrank ℝ (mixedStressPencil tensor (N₁.row c) (a • ζ)).ker = 2
