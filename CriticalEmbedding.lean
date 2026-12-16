@@ -11350,7 +11350,18 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
             V.imagField a=∑ q∈Finset.range (ℓ+1),mag • H q ∧
             tsupport (V.realField a)⊆e.symm '' Ksel ∧ tsupport (V.imagField a)⊆e.symm '' Ksel ∧
             ForcingJet m b e.target (e '' (e.symm '' Ksel)) (chartTensorField e (gramChange (W:=W) (U:=V) l a)) price
-      nodeReceipt ∧
+      let actualMeanTrade := ∀ i:Fin levels,
+        let pred:=CriticalEmbedding.Feedback.bandWidth par levels site.amplitude (i.val-1)
+        let lift:=(max 1 (Real.sqrt (site.amplitude^blockExponent stage)/pred))^(meanJ+1)
+        let fee:=fun j:Fin (meanDegree i+1)=>slotUnit i j*lift
+        (∀j,0≤fee j) ∧
+        (∀j (room:↥partition.labels),
+          originalMeanGeometryFee (h:=qFrame) (partition.equation R room).stress meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead (partition.equation R room).stress‖*primaryPrice i j.val)*lift)≤fee j) ∧
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site meanJ:ℝ)*(∑j,fee j)
+          ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*site.δ^(-1:ℝ)
+      actualMeanTrade ∧ nodeReceipt ∧
       (∀ band:Fin 2,
         let originalBand:=bandLaw band
         let h:=site.amplitude
@@ -11738,9 +11749,45 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
     dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
     positivity
+  have clockTrades : (∀ h:ℝ,0<h→h≤(fullEntry:ℝ)→∀ i:Fin levels,
+        let pred:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let lift:=(max 1 (Real.sqrt (h^blockExponent stage)/pred))^(meanJ+1)
+        let fee:=fun j:Fin (meanDegree i+1)=>slotUnit i j*lift
+        (∀j,0≤fee j) ∧
+        (∀j,originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤fee j) ∧
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,fee j)
+          ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) := by
+    intro h hp small i pred lift feeAt
+    have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
+    have hmean : h≤(meanEntry:ℝ):=
+      ((native.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _)
+    let k : Fin (levels+1) := ⟨i.val-1,(Nat.sub_le _ _).trans_lt (i.isLt.trans (Nat.lt_succ_self _))⟩
+    have paid := (meanPaid h hp hmean).2 k
+    have liftNN : 0≤lift := by dsimp only [lift]; positivity
+    have each (j:Fin (meanDegree i+1)) :
+        originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤feeAt j := by
+      change _≤slotUnit i j*lift
+      rw [←mul_assoc]
+      exact mul_le_mul_of_nonneg_right (le_max_right _ _) liftNN
+    have priceSum : clockMeanUnit i≤meanPreliminary :=
+      Finset.single_le_sum (fun j _=>clockMeanUnitNN j) (Finset.mem_univ i)
+    have spends : meanPreliminary*lift≤((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ) := paid
+    refine ⟨fun j=>mul_nonneg (slotUnitNN i j) liftNN,each,?_⟩
+    rw [clockPrice]
+    calc
+      _ = clockMeanUnit i*lift := by
+        dsimp only [feeAt,clockMeanUnit]
+        rw [←Finset.sum_mul]
+        ring
+      _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
+      _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
-    init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_,?_⟩
+    init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have next : h≤(basic:ℝ):=(spent 0).1
@@ -11786,32 +11833,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
               Finset.sum_le_sum (fun i _=>each i)
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
-  · intro h hp small i pred lift feeAt
-    have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
-    have hmean : h≤(meanEntry:ℝ):=
-      ((native.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _)
-    let k : Fin (levels+1) := ⟨i.val-1,(Nat.sub_le _ _).trans_lt (i.isLt.trans (Nat.lt_succ_self _))⟩
-    have paid := (meanPaid h hp hmean).2 k
-    have liftNN : 0≤lift := by dsimp only [lift]; positivity
-    have each (j:Fin (meanDegree i+1)) :
-        originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
-          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
-            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤feeAt j := by
-      change _≤slotUnit i j*lift
-      rw [←mul_assoc]
-      exact mul_le_mul_of_nonneg_right (le_max_right _ _) liftNN
-    have priceSum : clockMeanUnit i≤meanPreliminary :=
-      Finset.single_le_sum (fun j _=>clockMeanUnitNN j) (Finset.mem_univ i)
-    have spends : meanPreliminary*lift≤((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ) := paid
-    refine ⟨fun j=>mul_nonneg (slotUnitNN i j) liftNN,each,?_⟩
-    rw [clockPrice]
-    calc
-      _ = clockMeanUnit i*lift := by
-        dsimp only [feeAt,clockMeanUnit]
-        rw [←Finset.sum_mul]
-        ring
-      _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
-      _ ≤ _ := spends
   intro p phase wave high highFit source standard fullEnter site birthWidth
   have enteredBirth : p.amplitude≤(birthEntry:ℝ) :=
     (((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
@@ -11820,7 +11841,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   intro owner R partition trace u uUnit width
     roomWidth partitionWidthEq bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order
     densityFee counted lawPaid densityPaid baseStrength arity shape packets
-    countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
+    countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt actualMeanTrade
   have partitionExact (x:M) : partition.width x=16*(u:ℝ) := by
     rw [congrFun partitionWidthEq x,roomWidth]
     ring
@@ -12279,7 +12300,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         by rw [←cost]; exact r.budget.2.1,fun p hp y hy↦(r.budget.2.2 p hp y (body.trans inside hy)).trans_eq cost⟩
 
 
-  refine ⟨paidNodes,?_⟩
+  have paidActualMean : actualMeanTrade := by
+    intro i pred lift fee
+    have paid := clockTrades site.amplitude site.positive fullEnter i
+    refine ⟨paid.1,?_,?_⟩
+    · intro j room
+      have stress : (partition.equation R room).stress=j₀ := (R room.val).tensor_eq
+      simpa only [stress] using paid.2.1 j
+    · simpa only [normalMeanChartPrice,normalAtlas] using paid.2.2
+  refine ⟨paidActualMean,paidNodes,?_⟩
   intro band originalBand h d b Station Address c atoms jac U keep support amp cut lift A scale total H budget returnRows
     oldAtoms oldPrim oldU OldLayout ticket geometry oldRoom other later oldSrc oldCover oldLayout admitted ampPaid floorAtBirth reserve spatial
   have hp:0<h := site.positive
