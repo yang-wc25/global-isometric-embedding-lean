@@ -89,6 +89,28 @@ theorem registered_fine_slow_velocity_sharp
   exact ⟨row.1.increase (enough.trans pay),row.2.increase (enough.trans pay)⟩
 
 
+/-- A plus-one scheduled carrier and the doubled visit have the same
+phase at the original clock. Keep the scalar calculation independent of
+the returned arrays and their prices. -/
+private theorem weighted_return_carrier_eqOn
+    {κ:Type*} [DecidableEq κ] (key:κ)
+    (φ:κ→X→ℝ) (wave:κ→ℝ) (d b:Pos) (clock:(b:ℝ)^2=2*(d:ℝ)^2)
+    (c:X) (ξ:StrongDual ℝ X) {O:Set X}
+    (letter:EqOn (φ key) (fun y↦ξ (y-c)) O) (waveEq:wave key=(d:ℝ)^2) :
+    EqOn (materialIntegerPhase (Finsupp.single key (1:ℤ)) φ wave)
+      (materialIntegerPhase (Finsupp.single () (2:ℤ))
+        (fun _ y↦ξ (y-c)) (fun _↦(b:ℝ)^2)) O := by
+  intro y hy
+  have nz:(d:ℝ)^2≠0:=(sq_pos_of_pos d.property).ne'
+  have scale:ξ (y-c)/(d:ℝ)^2=2*ξ (y-c)/(b:ℝ)^2:=by
+    rw [clock]
+    field_simp [nz] <;> ring
+  have carried:=congrArg (fun r:ℝ↦Complex.exp (Complex.I*(r:ℂ))) scale
+  have left:=congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y
+  have right:=congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
+    (fun _ y↦ξ (y-c)) (fun _↦(b:ℝ)^2)) y
+  exact left.trans (Eq.trans (by simpa [letter hy,waveEq] using carried) right.symm)
+
 /-- Both demodulated velocity rows of the field actually returned by the
 visits, carrying their original mass multiplier. The plus-one clock of the
 returned weight agrees with the doubled visit clock at the original band. -/
@@ -150,23 +172,9 @@ theorem registered_weighted_return_velocity
       rw [rf,ifield]
       simp only [smul_add,smul_smul,mul_comm, and_self]
   have carrierEq : EqOn (T.phase a) carrier O := by
-    intro y hy
-    change materialIntegerPhase (label a) φ wave y = carrier y
+    change EqOn (materialIntegerPhase (label a) φ wave) carrier O
     rw [named]
-    have dpos : (d:ℝ)^2≠0 := (sq_pos_of_pos d.property).ne'
-    have phaseValue : φ key y / wave key = (2:ℝ)*(ξ (y-c)/(b:ℝ)^2) := by
-      rw [letter hy,waveEq,clock]
-      field_simp [dpos] <;> ring
-    have onePhase : materialIntegerPhase (Finsupp.single key (1:ℤ)) φ wave y =
-        Complex.exp (Complex.I*((φ key y / wave key : ℝ):ℂ)) := by
-      simpa [materialIntegerPhase,Finsupp.prod] using
-        congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y
-    have twoPhase : carrier y =
-        Complex.exp (Complex.I*((2*ξ (y-c)/(b:ℝ)^2:ℝ):ℂ)) := by
-      simpa [carrier,materialIntegerPhase,Finsupp.prod,show (2:ℤ)≠0 by norm_num] using
-        congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
-          (fun _ : Unit=>fun t=>ξ (t-c)) (fun _=>(b:ℝ)^2)) y
-    rw [onePhase,twoPhase,phaseValue,mul_div_assoc]
+    exact weighted_return_carrier_eqOn key φ wave d b clock c ξ letter waveEq
   have bought:=registered_fine_slow_velocity_sharp (J:=J) par fee solution nf ns initial start
     (mag*P) freq (mul_nonneg magNN np) h hp unit e chart U V b short c ξ hf op target rows
   have original:=registered_fine_values_sharp par fee solution nf ns h initial hp unit start
@@ -196,7 +204,7 @@ only mass charged is the atom already in the occupied native ledger. -/
 theorem registered_scheduled_clock_velocity
     {J ℓ stage:ℕ} (par:PhysicalFeedbackParameters n stage) (N:ℕ) (order:N≤J)
     (fee solution:Fin (ℓ+1)→ℝ) (feeNN:∀ p,0≤fee p) (solNN:∀ p,0≤solution p)
-    (initial:ℝ) (init:0≤initial) (lift freq:ℝ) (liftNN:0≤lift)
+    (initial:ℝ) (init:0 ≤ initial) (lift freq:ℝ) (liftNN:0≤lift)
     (h:ℝ) (hp:0<h) (h1:h≤1) (occupancy:ℝ) (occNN:0≤occupancy)
     (mag:ℝ) (magNN:0≤mag) (massPaid:mag^2≤occupancy*h^(-((n:ℝ)*par.β)))
     (e:OpenPartialHomeomorph M X) (maximal:e∈maximalAtlas IM ∞ M)
