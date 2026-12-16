@@ -224,7 +224,7 @@ theorem nativeRegisteredTwoTierLoss_count (n r m : ℕ) (count : ℝ≥0) :
   unfold nativeRegisteredTwoTierLoss
   simp only [Fin.val_zero,zero_add,Nat.cast_ofNat]
   exact (show (count:ℝ) ≤ 2*(count:ℝ) by linarith only [count.property]).trans
-    (le_add_of_nonneg_right NNReal.coe_nonneg)
+    (le_add_of_nonneg_right (NNReal.coe_nonneg _))
 
 /-- The pad buys the true aperture exponent, not a replacement angular
 dimension. Both losses refer to the same single early sampler. -/
