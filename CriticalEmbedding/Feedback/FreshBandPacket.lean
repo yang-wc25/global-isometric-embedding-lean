@@ -85,8 +85,8 @@ theorem broad_signed_gate {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 the comparison slot needed by `SampledPrimaryCosts` and carries no
 additional primary density or layer weight. The only signed analytic
 input is the actual path on the selected ordinary profile. -/
-theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
-    (length : broadVisitOrder stage ≤ ℓ+1)
+theorem broad_signed_packet_of_power (par : PhysicalFeedbackParameters n stage)
+    (powerPaid : 2 ≤ (-par.η+7*(blockExponent stage/5120))*((ℓ+1:ℕ):ℝ))
     (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p, 0 ≤ fee p)
     (initial : ℝ) (start : 0 ≤ initial)
      (site : Site₀) (i : idx)
@@ -179,11 +179,11 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
       Complex.ofReal_im,mul_zero,zero_mul,sub_zero,add_zero] using congrArg Complex.re edge
   obtain ⟨dst,paid,slot⟩ := issue ready
   have last : ForcingJet m d₀ univ univ (fun x => dst ((d₀:ℝ)⁻¹ • (x-z))) tail := paid
-  have endJet := last.increase (broad_visit_decay par length fee nf site.amplitude initial
+  have endJet := last.increase (broad_visit_decay_of_power par powerPaid fee nf site.amplitude initial
     site.positive site.small start).2
   let C := Real.sqrt mass * (2*(‖Complex.reCLM‖ *
       ((2:ℝ)^m*carrierFee*((2:ℝ)^m*(base*site.amplitude^2)*(‖pair‖*K)))))
-  have nn : 0 ≤ base := (broad_visit_decay par length fee nf _ initial site.positive site.small start).1
+  have nn : 0 ≤ base := (broad_visit_decay_of_power par powerPaid fee nf _ initial site.positive site.small start).1
   have kn : 0 ≤ K := jets.budget.2.1
   have cp : 0 ≤ carrierFee := by unfold carrierFee power; positivity
   have cn : 0 ≤ C := by unfold C; positivity
@@ -222,6 +222,361 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
   rw [←eq]
   exact result
 
+#print axioms broad_signed_packet_of_power
+
+/-- The original visit-count interface is a sufficient specialization;
+the native schedule can instead pay the exact exponent. -/
+theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
+    (length : broadVisitOrder stage ≤ ℓ+1)
+    (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p, 0 ≤ fee p)
+    (initial : ℝ) (start : 0 ≤ initial)
+     (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z center : X₀) (d : Pos₀) {ρ u : ℝ} (pos : 0 < ρ) (thin : ρ ≤ 1) (up : 0 < u)
+    (nearby : z ∈ closedBall center (4*u)) (flight : (d:ℝ)*(2/ρ) ≤ u)
+    (dom : ball center (8*u) ⊆ N.domain)
+    (mk : PolynomialMark (Fin 1) n (criticalDim n)) (trace : BroadTrace n)
+    (f f' : M → Y₀) (mass : ℝ)
+    (freq : ℝ) (hf : ‖mk.frequency‖ ≤ freq)
+    (pair : X₀ →L[ℝ] X₀ →L[ℝ] S)
+    (same : ∀ y w, pair y w = N.stress.symm (symmetricSquareProduct X₀ y w))
+    (body : Set M) (win : body ⊆ site.window i)
+    (within : ∀ p ∈ body, site.chart i p ∈ ball center (8*u))
+    (support : tsupport (Real.sqrt mass • f) ⊆ body)
+    (smooth : ContMDiff IM₀ IY₀ ∞ (Real.sqrt mass • f))
+    {cG G₀ R₀ R_B F₀ E₀ : ℝ} :
+    let e := site.chart i
+    let O := ball center (8*u)
+    let G := site.reference ∘ (e.symm : X₀ → M)
+    let str := fun _ : X₀ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ
+    let carrier := doubleVisitPhase d₀ z mk.frequency
+    let row := physicalMaterialShapeRow N.stress site.σ G N.frame str
+    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O O d₀ 1 ord
+      cG G₀ R₀ R_B F₀ E₀ →
+    PlacedReturn (site:=site) (i:=i) N ℓ ρ O z d mk trace f f' →
+    ∀ (L : X₀ → S →L[ℝ] S)
+      (lifts : ∀ x∈O,∀ t, L x t ∈ (N.row z).ker ∧
+        metricKernelProjection (N.metric z) (N.row x) (L x t) =
+          metricKernelProjection (N.metric z) (N.row x) t),
+    d₀.val ≤ 1 → site.δ ≤ d₀.val^2 →
+    ∀ (K : ℝ), ForcingJet m d₀ O O L K →
+    let γ := 7*(blockExponent stage/5120)
+    let base := registeredFineValues fee 1 par.η γ initial (ℓ+1)
+    let tail := registeredFineValues fee site.amplitude par.η γ initial (ℓ+1)
+    let bill := fun F : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ) =>
+      ForcingJet m d₀ univ univ (fun x => F ((d₀:ℝ)⁻¹ • (x-z))) tail
+    (∀ β A B a b, trace β A B a b →
+      let read := fun p =>
+        ordinaryReturnCovectors z d₀ β carrier (A p) (B p) (a p) (b p)
+      ∃ src : Fin (ℓ+1+1) → SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+        src 0 = 0 ∧ bill (src (Fin.last (ℓ+1))) ∧
+        (∀ p : Fin (ℓ+1), tsupport (src p.succ : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+          (fun y => z+(d₀:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+        ∀ p : Fin (ℓ+1), ∀ y : X₀, ∀ q : (N.row z).ker,
+          let x := z+(d₀:ℝ) • y
+          let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+          (homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).2) x κ : ℂ) =
+            carrier x*((χ p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) →
+    (∀ x∈O,N.metric x=N.metric z) →
+    let power := (max 1 (2*freq))^m
+    let carrierFee := ‖Complex.ofRealCLM‖*power+(2:ℝ)^m*power*‖Complex.I‖
+    let atlasFee := gaussianProjectionFactor site.atlas site.window site.closed site.inside m
+    let cost := atlasFee * (2*(‖Complex.reCLM‖ *
+      ((2:ℝ)^m*carrierFee*((2:ℝ)^m*base*(‖pair‖*K)))))
+    ∀ b x, x ∈ site.obs b → ∀ l ≤ m, ∀ y w : X₀,
+      let error := if (site.chart b).symm x ∈ body then
+        Real.sqrt mass*(cost*site.amplitude^2) else 0
+      Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart b) y w
+        (linearStrain (I:=IM₀) site.σ site.reference (Real.sqrt mass • f)))
+        x l site.δ (error*(‖y‖*‖w‖))) :=
+  broad_signed_packet_of_power (m:=m) (ord:=ord) par
+    (broad_visit_order_power par length) fee nf initial start site i N z center d
+    pos thin up nearby flight dom mk trace f f' mass freq hf pair same body win within support smooth
+
 #print axioms broad_signed_packet
+
+open CriticalEmbedding.SignedPencils.P04 in
+/-- Compute the outgoing Schwartz source from the actual placed covectors at
+one visit. The cutoff and carrier stay inside differentiation. No tail
+bound, or equality between independently chosen sources, is used here. -/
+theorem broad_signed_cut_step (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z : X₀) (d₀ : Pos₀) (O : Set X₀) (op : IsOpen O) (inside : O ⊆ N.domain)
+    (phase : X₀ → ℂ) (regPhase : ContDiff ℝ ∞ phase) (phaseNe : ∀ x, phase x ≠ 0)
+    (β : Fin 2 → StrongDual ℝ X₀)
+    (A B : SchwartzMap X₀ ℂ) (a b : SchwartzMap X₀ (StrongDual ℝ X₀))
+    (χ : X₀ → ℝ) (regχ : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    (cut : tsupport χ ⊆ O)
+    (input : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ)) :
+    let G := site.reference ∘ ((site.chart i).symm : X₀ → M)
+    let cov := ordinaryReturnCovectors z d₀ β phase A B a b
+    ContDiffOn ℝ ∞ G O →
+    (∀ x ∈ O, Function.Injective (fderiv ℝ G x)) →
+    ∃ next : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+      tsupport (next : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+        (fun y : X₀ => z+(d₀:ℝ) • y) ⁻¹' tsupport χ ∧
+      ∀ y (q : (N.row z).ker),
+        let x := z+(d₀:ℝ) • y
+        let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+        (homogeneousStress N.stress G (fun v => χ v • (cov v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ v • (cov v).2) x κ : ℂ) =
+            phase x*((χ x : ℂ)*input y q-next y q) := by
+  intro G cov regular imm
+  let K := (N.row z).ker
+  let sections := fun x : X₀ =>
+    (metricKernelProjection (N.metric x) (N.row x)).comp K.subtypeL
+  let offset := fun x : X₀ => (d₀:ℝ)⁻¹ • (x-z)
+  let U := fun x : X₀ => χ x • (cov x).1
+  let V := fun x : X₀ => χ x • (cov x).2
+  let read := fun (F : X₀ → X₀) x =>
+    (Complex.ofRealCLM.comp (homogeneousStress N.stress G F x)).comp (sections x)
+  let outgoing := fun x => χ x • input (offset x) -
+    (phase x)⁻¹ • (read U x + Complex.I • read V x)
+  have off : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
+  have sc : ContDiff ℝ ∞ (fun x => (cov x).1) ∧ ContDiff ℝ ∞ (fun x => (cov x).2) := by
+    have sA := A.smooth'.comp off
+    have sB := B.smooth'.comp off
+    have sa := a.smooth'.comp off
+    have sb := b.smooth'.comp off
+    have re := Complex.reCLM.contDiff.comp regPhase
+    have im := Complex.imCLM.contDiff.comp regPhase
+    have plus := regPhase.mul (sA.add sB)
+    have minus := (regPhase.mul (contDiff_const (c := Complex.I))).mul (sA.sub sB)
+    let sharp := (InnerProductSpace.toDual ℝ X₀).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    constructor
+    · exact ((((Complex.reCLM.contDiff.comp plus).smul contDiff_const).add
+        ((Complex.reCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+        ((sharp.contDiff.comp ((re.smul sa).sub (im.smul sb))).const_smul ((d₀:ℝ)^2))
+    · exact ((((Complex.imCLM.contDiff.comp plus).smul contDiff_const).add
+        ((Complex.imCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+        ((sharp.contDiff.comp ((re.smul sb).add (im.smul sa))).const_smul ((d₀:ℝ)^2))
+  have project : ContDiffOn ℝ ∞ sections O := by
+    exact ((contDiffOn_metricKernelProjection N.metric N.row N.metricSmooth N.rowSmooth
+      N.positive N.onto).mono inside).clm_comp contDiffOn_const
+  have readSmooth (F : X₀ → X₀) (sF : ContDiff ℝ ∞ F) :
+      ContDiffOn ℝ ∞ (read F) O := by
+    let coe := (ContinuousLinearMap.compL ℝ S ℝ ℂ) Complex.ofRealCLM
+    exact (coe.contDiff.comp_contDiffOn
+      (homogeneousStress_smooth N.stress G F op regular imm sF.contDiffOn)).clm_comp project
+  have regU : ContDiff ℝ ∞ U := regχ.smul sc.fst
+  have regV : ContDiff ℝ ∞ V := regχ.smul sc.snd
+  have regInv : ContDiffOn ℝ ∞ (fun x => (phase x)⁻¹) O :=
+    regPhase.contDiffOn.inv (fun x _ => phaseNe x)
+  have smooth : ContDiffOn ℝ ∞ outgoing O :=
+    (regχ.contDiffOn.smul (input.smooth'.comp off).contDiffOn).sub
+      (regInv.smul ((readSmooth U regU).add ((readSmooth V regV).const_smul Complex.I)))
+  have vanishes {x : X₀} (hx : x ∉ tsupport χ) : outgoing x = 0 := by
+    have nearχ := notMem_tsupport_iff_eventuallyEq.mp hx
+    have kill (w : X₀ → X₀) :
+        homogeneousStress N.stress G (fun v => χ v • w v) x = 0 := by
+      let F := fun v => χ v • w v
+      have germ : F =ᶠ[𝓝 x] fun _ => (0 : X₀) :=
+        nearχ.mono (fun v hv => by change χ v = 0 at hv; simp [F,hv])
+      have form : packetLeviCivitaForm G F x = 0 := by
+        ext u v
+        change inner ℝ (fderiv ℝ F x u) v + inner ℝ (fderiv ℝ F x v) u -
+          2 * inner ℝ _ (F x) = 0
+        rw [germ.fderiv_eq,germ.eq_of_nhds]
+        simp
+      change homogeneousStress N.stress G F x = 0
+      simp [homogeneousStress,form]
+    have hz : χ x = 0 := nearχ.eq_of_nhds
+    have hU : homogeneousStress N.stress G U x = 0 := kill (fun v => (cov v).1)
+    have hV : homogeneousStress N.stress G V x = 0 := kill (fun v => (cov v).2)
+    simp [outgoing,read,hz,hU,hV]
+  have globally : ContDiff ℝ ∞ outgoing := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hx : x ∈ O
+    · exact smooth.contDiffAt (op.mem_nhds hx)
+    · have hp : x ∉ tsupport χ := fun h => hx (cut h)
+      have germ : outgoing =ᶠ[𝓝 x] fun _ => (0 : K →L[ℝ] ℂ) :=
+        ((isClosed_tsupport χ).isOpen_compl.mem_nhds hp).mono (fun y hy => vanishes hy)
+      exact contDiffAt_const.congr_of_eventuallyEq germ
+  have supp : tsupport outgoing ⊆ tsupport χ :=
+    closure_minimal (fun x hx => by by_contra offχ; exact hx (vanishes offχ)) (isClosed_tsupport χ)
+  have finite : HasCompactSupport outgoing :=
+    compact.of_isClosed_subset (isClosed_tsupport _) supp
+  let zoom : X₀ ≃L[ℝ] X₀ :=
+    { toLinearEquiv := {
+        toFun := fun x => (d₀:ℝ) • x, invFun := fun x => (d₀:ℝ)⁻¹ • x
+        left_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        right_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        map_add' := fun x y => smul_add _ _ _
+        map_smul' := fun a x => smul_comm _ _ _ }
+      continuous_toFun := by fun_prop
+      continuous_invFun := by fun_prop }
+  let next := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ zoom
+    (SchwartzMap.compSubConstCLM ℝ (-z) (finite.toSchwartzMap globally))
+  have atNext (y : X₀) : next y = outgoing (z+(d₀:ℝ) • y) := by
+    change outgoing ((d₀:ℝ) • y - -z) = _
+    rw [sub_neg_eq_add,add_comm]
+  refine ⟨next,closure_minimal ?_ ((isClosed_tsupport χ).preimage (by fun_prop)),?_⟩
+  · intro y hy
+    by_contra outside
+    exact hy ((atNext y).trans (vanishes outside))
+  · intro y q x κ
+    have restore : offset x = y := by simp [offset,x,smul_smul,d₀.property.ne']
+    rw [atNext]
+    change _ = phase x * ((χ x : ℂ)*input y q - outgoing x q)
+    simp only [outgoing,restore,read,sections,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+      Complex.ofRealCLM_apply,Complex.real_smul,smul_eq_mul,sub_sub_cancel]
+    rw [← mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
+
+#print axioms broad_signed_cut_step
+
+/-- The geometric part of the broad signed return, with exactly the mask,
+curvature phase, and both quadratures of the supplied trajectory. The final
+seminorm invoice is deliberately separate. -/
+theorem broad_signed_cut_path (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z : X₀) (d : Pos₀) {ρ : ℝ} (pos : 0 < ρ) (thin : ρ ≤ 1)
+    (O : Set X₀) (op : IsOpen O) (inside : O ⊆ N.domain)
+    (mk : PolynomialMark (Fin 1) n (criticalDim n))
+    (β : Fin 2 → StrongDual ℝ X₀)
+    (A B : ℕ → SchwartzMap X₀ ℂ) (a b : ℕ → SchwartzMap X₀ (StrongDual ℝ X₀)) :
+    let G := site.reference ∘ ((site.chart i).symm : X₀ → M)
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ
+    let phase := doubleVisitPhase d₀ z mk.frequency
+    let read := fun p => ordinaryReturnCovectors z d₀ β phase (A p) (B p) (a p) (b p)
+    ContDiffOn ℝ ∞ G O →
+    (∀ x ∈ O, Function.Injective (fderiv ℝ G x)) →
+    (∀ p, tsupport (χ p) ⊆ O) →
+    ∃ src : Fin (ℓ+1+1) → SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+      src 0 = 0 ∧
+      (∀ p : Fin (ℓ+1), tsupport (src p.succ : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+        (fun y => z+(d₀:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+      ∀ p : Fin (ℓ+1), ∀ y : X₀, ∀ q : (N.row z).ker,
+        let x := z+(d₀:ℝ) • y
+        let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+        (homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).2) x κ : ℂ) =
+            phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q) := by
+  classical
+  intro G d₀ χ phase read reg imm held
+  have phaseNe (x : X₀) : phase x ≠ 0 := by
+    let w := Finsupp.single () (2:ℤ)
+    let φ := fun _ : Unit => fun y => mk.frequency (y-z)
+    let wave := fun _ : Unit => (d₀:ℝ)^2
+    have eq := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp w φ wave) x
+    have q : phase x = Complex.exp (Complex.I*(((2:ℝ)*mk.frequency (x-z)/(d₀:ℝ)^2:ℝ):ℂ)) := by
+      simpa [phase,doubleVisitPhase,w,φ,wave,materialIntegerPhase,Finsupp.prod] using eq
+    rw [q]
+    exact Complex.exp_ne_zero _
+  have masks := (history_fine_masks n ℓ 0).choose_spec.2
+    (fun _ => 0) (fun _ => le_rfl) z d ρ pos thin
+  let Xs := SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ)
+  have all (p : ℕ) (u : Xs) := broad_signed_cut_step site i N z d₀ O op inside phase
+    (history_carrier_smooth d z mk.frequency) phaseNe β (A p) (B p) (a p) (b p) (χ p)
+    (masks.2.2.2.1 p) (masks.1 p) (held p) u reg imm
+  choose next keep edge using all
+  let source : ℕ → Xs := Nat.rec (motive := fun _ => Xs) 0 next
+  refine ⟨fun p => source p.val,rfl,?_,?_⟩
+  · intro p
+    exact keep p.val (source p.val)
+  · intro p
+    exact edge p.val (source p.val)
+
+#print axioms broad_signed_cut_path
+
+/-- Differentiating the actual visit cutoff spends a single previously
+purchased moment of its original profile. The quantitative gain is absent
+from the cutoff invoice: it comes from the zero derivative on the core
+and the Schwartz bound on the annulus. -/
+theorem broad_signed_cutoff_product (par : PhysicalFeedbackParameters n stage)
+    (h : ℝ) (hp : 0 < h) (unit : h ≤ 1)
+    (J moments : ℕ)
+    (paid : 7*(blockExponent stage/5120) ≤ (moments:ℝ)*par.β)
+    (z : X₀) (d : Pos₀) (p : ℕ)
+    (A : SchwartzMap X₀ ℝ) (charge : ℝ)
+    (low : ∀ k ≤ J, SchwartzMap.seminorm ℝ 0 k A ≤ charge)
+    (moment : ∀ k ≤ J, SchwartzMap.seminorm ℝ moments k A ≤ charge) :
+    let ρ := h^par.β
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ p
+    let Cχ := (history_fine_masks n ℓ J).choose
+    let γ := 7*(blockExponent stage/5120)
+    ∀ x : X₀,
+      ForcingJet J d₀ univ {x}
+        (fun v => (d₀:ℝ) • (A ((d₀:ℝ)⁻¹ • (v-z)) • fderiv ℝ χ v))
+        ((2:ℝ)^J*Cχ*(charge*((4:ℝ)^moments*h^γ))) := by
+  intro ρ d₀ χ Cχ γ x
+  have rp : 0 < ρ := Real.rpow_pos_of_pos hp _
+  have ru : ρ ≤ 1 := Real.rpow_le_one hp.le unit par.beta_pos.le
+  have invoice := (history_fine_masks n ℓ J).choose_spec
+  have nonneg : 0 ≤ Cχ := zero_le_one.trans invoice.1
+  have masks := invoice.2 (fun _ => J) (fun _ => le_rfl) z d ρ rp ru
+  have base : ForcingJet (J+1) d₀ univ univ χ Cχ := masks.2.2.2.2.1 p univ
+  let y := (d₀:ℝ)⁻¹ • (x-z)
+  let R := (1/4:ℝ)*ρ⁻¹
+  let f := fun v : X₀ => A ((d₀:ℝ)⁻¹ • (v-z))
+  have back : z+(d₀:ℝ) • y = x := by
+    unfold y
+    rw [smul_inv_smul₀ d₀.property.ne',add_comm,sub_add_cancel]
+  have cn : 0 ≤ charge := (apply_nonneg _ _).trans (low 0 (Nat.zero_le _))
+  have multiply {K L : ℝ} (hf : ForcingJet J d₀ univ {x} f K)
+      (hg : ForcingJet J d₀ univ {x} (fderiv ℝ χ) L) :
+      ForcingJet J d₀ univ {x} (fun v => (d₀:ℝ) • (f v • fderiv ℝ χ v))
+        (|(d₀:ℝ)|*((2:ℝ)^J*K*L)) :=
+    ForcingJet.scale isOpen_univ (subset_univ _) (d₀:ℝ)
+      (ForcingJet.product isOpen_univ (subset_univ _) hf hg)
+  by_cases hnear : ‖y‖ < R
+  · have flat : χ =ᶠ[𝓝 x] fun _ => (1:ℝ) := by
+      rw [←back]
+      exact masks.2.2.2.2.2.2.2.1 p y hnear
+    have gradient : ForcingJet J d₀ univ {x} (fderiv ℝ χ) 0 := by
+      apply ForcingJet.derivative isOpen_univ base.smooth le_rfl
+      intro k hk v hv
+      have eq : v = x := Set.mem_singleton_iff.mp hv
+      simp only [eq,(flat.iteratedFDeriv ℝ (k+1)).eq_of_nhds,iteratedFDeriv_succ_const,
+        norm_zero,mul_zero,le_refl]
+    have initial : ForcingJet J ⟨1,one_pos⟩ univ univ (A : X₀ → ℝ) charge := by
+      refine ⟨A.smooth'.contDiffOn,A.smooth'.contDiffOn.of_le (by simp),cn,?_⟩
+      intro k hk v hv
+      simpa only [one_pow,pow_zero,one_mul] using
+        (SchwartzMap.le_seminorm ℝ 0 k A v).trans (low k hk)
+    have hA := registered_fine_terminal_shift initial z d₀
+    have restricted : ForcingJet J d₀ univ {x} f charge :=
+      ⟨hA.smooth,hA.budget.1,cn,fun k hk v _ => hA.budget.2.2 k hk v (mem_univ _)⟩
+    apply (multiply restricted gradient).increase
+    rw [mul_zero,mul_zero]
+    positivity
+  · have Rpos : 0 < R := by dsimp [R]; positivity
+    have outside (v : X₀) (hv : v ∈ ({x}:Set X₀)) :
+        R ≤ ‖(d₀:ℝ)⁻¹ • (v-z)‖ := by
+      rw [Set.mem_singleton_iff.mp hv]
+      exact le_of_not_gt hnear
+    have hA := registered_fine_far_profile (J:=J) (p:=moments) (U:=univ) (Z:={x})
+      z d₀ Rpos outside A moment
+    have rEq : R⁻¹ = 4*ρ := by
+      dsimp only [R]
+      field_simp [rp.ne'] <;> ring
+    have ratio : charge/R^moments ≤ charge*((4:ℝ)^moments*h^γ) := by
+      rw [div_eq_mul_inv,←inv_pow,rEq,mul_pow]
+      apply mul_le_mul_of_nonneg_left _ cn
+      apply mul_le_mul_of_nonneg_left _ (pow_nonneg (by norm_num) _)
+      unfold ρ γ
+      rw [← Real.rpow_mul_natCast hp.le, mul_comm par.β (moments:ℝ)]
+      exact Real.rpow_le_rpow_of_exponent_ge hp unit paid
+    have gradient : ForcingJet J d₀ univ {x} (fderiv ℝ χ) (Cχ/(d₀:ℝ)) := by
+      apply ForcingJet.derivative isOpen_univ base.smooth (div_nonneg nonneg d₀.property.le)
+      intro k hk v _
+      apply (le_div_iff₀ d₀.property).mpr
+      have bound := base.budget.2.2 (k+1) (Nat.succ_le_succ hk) v (mem_univ _)
+      rw [pow_succ] at bound
+      calc
+        _ = (d₀:ℝ)^k*(d₀:ℝ)*‖iteratedFDeriv ℝ (k+1) χ v‖ := by ring
+        _ ≤ _ := bound
+    apply (multiply (hA.increase ratio) gradient).increase
+    rw [abs_of_pos d₀.property]
+    field_simp [d₀.property.ne'] <;> ring
+
+#print axioms broad_signed_cutoff_product
+
 end CriticalEmbedding.Feedback.PhysicalBand
 end
