@@ -8968,6 +8968,190 @@ private theorem native_charged_observed_strain (site : MixedPhysicalSite Key idx
 
 end NativeSignedOwner
 
+/-- Differentiate the true physical carrier together with its returned
+slow envelope. The amplitude is still weighted by the original squared
+clock, so the first physical derivative does not lose the width. -/
+private theorem native_charged_slow_position (m J:ℕ) (order:m≤J+1)
+    (b:{r:ℝ // 0<r}) (small:(b:ℝ)≤1) (c:X) (ξ:StrongDual ℝ X) (ν:ℝ) (freq:‖ξ‖≤ν)
+    {O:Set X} (op:IsOpen O) (F H:X→Y) (C:ℝ)
+    (pair:SlowPair J b c ξ O F H C) :
+    let clock:{r:ℝ // 0<r}:=⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩
+    let carrierFee:=‖Complex.ofRealCLM‖*(max 1 (2*ν))^m+
+      (2:ℝ)^m*(max 1 (2*ν))^m*‖Complex.I‖
+    let price := (2:ℝ)^m*(‖Complex.reCLM‖+‖Complex.imCLM‖)*carrierFee*C
+    ForcingJet m clock O O F ((clock:ℝ)*price) ∧
+    ForcingJet m clock O O H ((clock:ℝ)*price) := by
+  intro clock carrierFee price
+  let φ := fun _ : Unit ↦ fun x↦ξ (x-c)
+  let wave := fun _ : Unit↦(b:ℝ)^2
+  have fit : (clock:ℝ)≤(b:ℝ) := by
+    change (b:ℝ)^2≤(b:ℝ)
+    rw [pow_two]
+    exact mul_le_of_le_one_right b.property.le small
+  have reg : ContDiffOn ℝ ∞ (φ ()) O := (ξ.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
+  have clockId : ((2:ℤ):ℝ)*(clock:ℝ)=2*wave () := by norm_num [clock,wave]
+  have raw := ForcingJet.harmonic_affine_carrier () 2 (by norm_num) φ wave m clock clockId ξ c
+    (Z:=O) reg (fun _ _↦Filter.EventuallyEq.rfl)
+  have car : ForcingJet m clock O O (doubleVisitPhase b c ξ) carrierFee := by
+    apply raw.increase
+    have value : (max 1 ‖(2:ℝ) • ξ‖)^m≤(max 1 (2*ν))^m := by
+      rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<2)]
+      exact pow_le_pow_left₀ (by positivity) (max_le_max le_rfl
+        (mul_le_mul_of_nonneg_left freq (by norm_num))) _
+    exact add_le_add (mul_le_mul_of_nonneg_left value (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left value (by positivity)) (norm_nonneg _))
+  obtain ⟨A,B,a,b₀,read⟩:=pair
+  have ja : ForcingJet m clock O O A ((clock:ℝ)*C) := by
+    simpa only [clock,max_eq_left ((div_le_one b.property).2 fit),one_pow,one_mul] using
+      a.change_width (v:=clock) order (Subset.rfl : O⊆O) (Subset.rfl : O⊆O)
+  have jb : ForcingJet m clock O O B ((clock:ℝ)*C) := by
+    simpa only [clock,max_eq_left ((div_le_one b.property).2 fit),one_pow,one_mul] using
+      b₀.change_width (v:=clock) order (Subset.rfl : O⊆O) (Subset.rfl : O⊆O)
+  have re := ForcingJet.linear op Subset.rfl Complex.reCLM car
+  have im := ForcingJet.linear op Subset.rfl Complex.imCLM car
+  have real := ForcingJet.add op Subset.rfl (ForcingJet.product op Subset.rfl re ja)
+    (ForcingJet.product op Subset.rfl (ForcingJet.neg op Subset.rfl im) jb)
+  have imag := ForcingJet.add op Subset.rfl (ForcingJet.product op Subset.rfl im ja)
+    (ForcingJet.product op Subset.rfl re jb)
+  refine ⟨(ForcingJet.congr op Subset.rfl real (fun x hx↦(read x hx).1)).increase ?_,
+    (ForcingJet.congr op Subset.rfl imag (fun x hx↦(read x hx).2)).increase ?_⟩ <;>
+    apply le_of_eq <;> dsimp only [price] <;> ring
+
+section NativeMotionTransfer
+variable {idx:Type*} [Fintype idx] [DecidableEq idx]
+
+private def nativeMotionAtlasPrice (site:MixedPhysicalSite Key idx n M) (m:ℕ) : ℝ :=
+  (∑ j∈Finset.range (m+2),(j.factorial:ℝ))*
+    (gaussianProjectionTransition site.atlas site.window site.closed site.inside m)^(m+1)
+
+private theorem native_motion_atlas_one (site:MixedPhysicalSite Key idx n M) (m:ℕ) :
+    1≤nativeMotionAtlasPrice site m := by
+  have trans := (gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m).1
+  have factorial : (1:ℝ)≤∑ j∈Finset.range (m+2),(j.factorial:ℝ) := by
+    simpa only [Nat.factorial_zero,Nat.cast_one] using
+      (Finset.single_le_sum (s:=Finset.range (m+2)) (f:=fun j:ℕ↦(j.factorial:ℝ))
+        (fun _ _↦by positivity) (Finset.mem_range.mpr (show 0<m+2 by omega)))
+  unfold nativeMotionAtlasPrice
+  exact one_le_mul_of_one_le_of_one_le factorial (one_le_pow₀ trans)
+
+private theorem native_charged_observed_motion (site:MixedPhysicalSite Key idx n M) (i:idx)
+    (m:ℕ) (clock:{r:ℝ // 0<r}) (unit:(clock:ℝ)≤1) (fit:site.δ≤(clock:ℝ))
+    (F:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (body:Set M) (held:tsupport F⊆body) (win:body⊆site.window i)
+    (O:Set X) (inside:∀p∈body,site.chart i p∈O)
+    (C:ℝ) (cn:0≤C)
+    (paid:ForcingJet (m+1) clock O O (F∘((site.chart i).symm:X→M)) ((clock:ℝ)*C)) :
+    ∀ o z,z∈site.obs o→NativePacketBound (site.chart o) z m site.δ F
+      (if (site.chart o).symm z∈body then nativeMotionAtlasPrice site m*C else 0) := by
+  classical
+  intro o z hz
+  let e:=site.chart i
+  let ob:=site.chart o
+  let T:=gaussianProjectionTransition site.atlas site.window site.closed site.inside m
+  have he:e∈maximalAtlas IM ∞ M:=nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have ho:ob∈maximalAtlas IM ∞ M:=nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  have hz':z∈ob.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hz
+  by_cases hit:ob.symm z∈body
+  · rw [if_pos hit]
+    let U:=ob.target ∩ (ob.symm:X→M) ⁻¹' e.source
+    let R:=e ∘ (ob.symm:X→M)
+    let f:=F ∘ (e.symm:X→M)
+    have op:=ob.isOpen_inter_preimage_symm e.open_source
+    have inU:z∈U:=⟨hz',site.inside i (win hit)⟩
+    have inO:R z∈O:=inside _ hit
+    have target : MapsTo R U e.target := fun _ h↦e.map_source h.2
+    have ff:ContDiffOn ℝ ∞ f e.target :=
+      (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
+    have rr:ContDiffOn ℝ ∞ R U:=maximalTransition_contDiffOn he ho
+    have same : EqOn (F ∘ (ob.symm:X→M)) (f∘R) U := by
+      intro y hy
+      change F (ob.symm y)=F (e.symm (e (ob.symm y)))
+      rw [e.left_inv hy.2]
+    have read := (gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m).2.2.2
+      site.center site.scale site.smallScale i o z hz (win hit)
+    have τone:1≤T:=(gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m).1
+    have pos : 0<site.δ:=Real.rpow_pos_of_pos site.positive _
+    refine ⟨?_,?_⟩
+    · have localBound : ‖f (R z)‖≤(clock:ℝ)*C := by
+        simpa only [norm_iteratedFDeriv_zero,pow_zero,one_mul] using paid.budget.2.2 0 (Nat.zero_le _) _ inO
+      rw [show F (ob.symm z)=f (R z) from same inU]
+      exact (localBound.trans (mul_le_of_le_one_left cn unit)).trans
+        (le_mul_of_one_le_left cn (native_motion_atlas_one site m))
+    · intro j hj
+      rw [iteratedFDerivWithin_of_isOpen (j+1) ob.open_target hz',
+        ←iteratedFDerivWithin_of_isOpen (j+1) op inU,same.iteratedFDerivWithin (j+1) inU]
+      have chain := norm_iteratedFDerivWithin_comp_le (n:=j+1) ff rr (by simp)
+        e.open_target.uniqueDiffOn op.uniqueDiffOn target inU (C:=C/(clock:ℝ)^j) (D:=T)
+        (fun p hp↦by
+          rw [iteratedFDerivWithin_of_isOpen p e.open_target (target inU)]
+          apply (le_div_iff₀ (pow_pos clock.property _)).mpr
+          have ord : p≤m+1 := hp.trans (Nat.succ_le_succ hj)
+          have base := paid.budget.2.2 p ord _ inO
+          have fit' : (clock:ℝ)^(j+1)≤(clock:ℝ)^p :=
+            pow_le_pow_of_le_one clock.property.le unit hp
+          have narrowed := (mul_le_mul_of_nonneg_right fit' (norm_nonneg _)).trans base
+          have scaled : (clock:ℝ)*(‖iteratedFDeriv ℝ p f (R z)‖*(clock:ℝ)^j)≤(clock:ℝ)*C := calc
+            _ = (clock:ℝ)^(j+1)*‖iteratedFDeriv ℝ p f (R z)‖ := by rw [pow_succ]; ring
+            _ ≤ _ := narrowed
+          exact (mul_le_mul_left clock.property).mp scaled)
+        (fun p positive hp↦ by
+          rw [iteratedFDerivWithin_of_isOpen p op inU]
+          exact read p positive (hp.trans (Nat.succ_le_succ hj)))
+      have fact : ((j+1).factorial:ℝ)≤∑ k∈Finset.range (m+2),(k.factorial:ℝ) :=
+        Finset.single_le_sum (fun _ _↦by positivity) (Finset.mem_range.mpr (by omega))
+      calc
+        _≤(clock:ℝ)^j*(((j+1).factorial:ℝ)*(C/(clock:ℝ)^j)*T^(j+1)) :=
+          mul_le_mul (pow_le_pow_left₀ pos.le fit _) chain (norm_nonneg _) (pow_nonneg clock.property.le _)
+        _=((j+1).factorial:ℝ)*T^(j+1)*C := by field_simp [clock.property.ne'] <;> ring
+        _≤_ := mul_le_mul_of_nonneg_right
+          (mul_le_mul fact (pow_le_pow_right₀ τone (Nat.succ_le_succ hj)) (by positivity) (by positivity)) cn
+  · rw [if_neg hit]
+    let U:=ob.target ∩ (ob.symm:X→M) ⁻¹' (tsupport F)ᶜ
+    have op:=ob.isOpen_inter_preimage_symm (isClosed_tsupport F).isOpen_compl
+    have inU:z∈U:=⟨hz',fun h↦hit (held h)⟩
+    have same : EqOn (F∘(ob.symm:X→M)) (0:X→Y) U :=
+      fun _ hy↦image_eq_zero_of_notMem_tsupport (show _∉tsupport F from hy.2)
+    refine ⟨by rw [show F (ob.symm z)=0 from same inU,norm_zero],?_⟩
+    intro j _
+    rw [iteratedFDerivWithin_of_isOpen (j+1) ob.open_target hz',
+      ←iteratedFDerivWithin_of_isOpen (j+1) op inU,same.iteratedFDerivWithin (j+1) inU]
+    simp only [iteratedFDerivWithin_zero,norm_zero,mul_zero,le_refl]
+
+end NativeMotionTransfer
+
+private theorem native_movement_sum_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (C:ℝ) (cn:0≤C) :
+    ∃ cap:{r:ℝ // 0<r},∀ h:ℝ,0<h→h≤(cap:ℝ)→
+      |Real.sqrt h|*(C*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) := by
+  let γ:=(1/40:ℝ)-(par.η+2*((n:ℝ)*par.β))
+  have det:=par.determinant_loss
+  change par.η+2*(n:ℝ)*par.β≤physicalFeedbackMargin stage/4 at det
+  have qp : 0<γ := by
+    dsimp only [γ]
+    unfold physicalFeedbackMargin at det
+    linarith only [det,blockExponent_le stage]
+  let cost := max (1:ℝ) C
+  have cp : 0<cost := zero_lt_one.trans_le (le_max_left _ _)
+  let cap : {r:ℝ // 0<r} := ⟨(cost⁻¹)^(γ⁻¹),Real.rpow_pos_of_pos (inv_pos.mpr cp) _⟩
+  have capValue : (cap:ℝ)^γ=cost⁻¹ := by
+    dsimp only [cap]
+    rw [←Real.rpow_mul (inv_nonneg.mpr cp.le),inv_mul_cancel₀ qp.ne',Real.rpow_one]
+  refine ⟨cap,fun h hp after↦?_⟩
+  have fit : C*h^γ≤1 := calc
+    _≤cost*h^γ := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)
+    _≤cost*(cap:ℝ)^γ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hp.le after qp.le) cp.le
+    _=1 := by rw [capValue,mul_inv_cancel₀ cp.ne']
+  calc
+    _=(C*h^γ)*h^(1/2-1/40:ℝ) := by
+      rw [abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_eq_rpow]
+      calc
+        _=C*(h^(1/2:ℝ)*h^(-par.η)*h^(-2*((n:ℝ)*par.β))) := by ring
+        _=C*(h^γ*h^(1/2-1/40:ℝ)) := by
+          rw [←Real.rpow_add hp,←Real.rpow_add hp,←Real.rpow_add hp]
+          congr 2; dsimp only [γ]; ring
+        _=_ := by ring
+    _≤_ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) fit
+
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
@@ -9013,7 +9197,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
         (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : m≤observerAt stage)
         (εobs : ℝ), 0≤εobs →
-    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost:ℝ) (enter : {v:ℝ // 0<v}),
+    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ) (enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
       let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
@@ -9028,7 +9212,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
         ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
       let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
-      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧
+      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧ 0≤movementCost ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096)) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
@@ -9288,7 +9472,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
                Nonempty (QuarticComponentJet
                  (quarticPacketComponent (site.chart o) u' v'
                    (linearStrain (I:=IM) site.σ site.reference ((replacement a).realField (slot a))))
-                 z k site.δ (error o z a*(‖u'‖*‖v'‖))))) := by
+                 z k site.δ (error o z a*(‖u'‖*‖v'‖)))) ∧
+           (∃ move:L→X→Address→ℝ,
+             (∀ o z,z∈site.obs o→|Real.sqrt h|*(∑ a,move o z a)≤h^(1/2-1/40:ℝ)) ∧
+             ∀ o z,z∈site.obs o→∀ a:Address,
+               NativePacketBound (site.chart o) z (m+2) site.δ
+                 ((replacement a).realField (slot a)) (move o z a))) := by
   intro inverse action
   obtain ⟨cost,nn,tapes⟩ :=
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
@@ -9343,6 +9532,17 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   let amplitudeFee:=fun k:ℕ↦materialNativeAmplitudePrice ag ⟨win.window,win.closed,win.inside⟩ k
   let gateFee := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amplitudeFee (need+1))
   let liftFee := registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) gateFee ν V rowFee inverseFee
+  let movementPhase := ‖Complex.ofRealCLM‖*(max 1 (2*ν))^(m+3)+
+    (2:ℝ)^(m+3)*(max 1 (2*ν))^(m+3)*‖Complex.I‖
+  let movementFactor := (2:ℝ)^(m+3)*(‖Complex.reCLM‖+‖Complex.imCLM‖)*movementPhase
+  let core := revisitBase par fee solution initial liftFee
+  let movementCost := movementFactor*((2:ℝ)^(J+1)*core)
+  have moveNN : 0≤movementCost := by
+    have liftNN : 0≤liftFee := by dsimp only [liftFee,registeredFineSlowLiftPrice]; exact abs_nonneg _
+    have coreNN := (registered_fine_tail_sharp par angle fee solution feeNN (fun q↦(paid q).1) 1 initial
+      one_pos le_rfl init).2.1
+    dsimp only [movementCost,movementFactor,movementPhase,core,revisitBase]
+    exact mul_nonneg (by positivity) (mul_nonneg (by positivity) (mul_nonneg liftNN coreNN))
   let scalarFee := (2:ℝ)^(J+1)*max 1 (amplitudeFee (J+1))
   let returnFee := revisitBase par fee solution initial (scalarFee*liftFee)
   let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
@@ -9360,9 +9560,18 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   let signedTotal := ownerFee*signCost*Real.sqrt (countFee*occupancyFee)
   obtain ⟨enterSigns,paySigns⟩ := native_signed_sum_entry par signedTotal
     (mul_nonneg (mul_nonneg ownerNN signNN) (Real.sqrt_nonneg _))
-  let basic : {v:ℝ // 0<v} := ⟨min (beforeSigns:ℝ) enterSigns,lt_min beforeSigns.property enterSigns.property⟩
+  let beforeMotion : {v:ℝ // 0<v} := ⟨min (beforeSigns:ℝ) enterSigns,lt_min beforeSigns.property enterSigns.property⟩
+  let movementAtlas := (∑ j∈Finset.range (m+4),(j.factorial:ℝ))*
+    (gaussianProjectionTransition ag win.window win.closed win.inside (m+2))^(m+3)
+  have chartNN : 0≤movementAtlas := by
+    have pos := (gaussianProjectionFactor_spec ag win.window win.closed win.inside (m+2)).1
+    dsimp only [movementAtlas]; positivity
+  let motionTotal := movementAtlas*movementCost*Real.sqrt (countFee*occupancyFee)
+  obtain ⟨enterMotion,payMotion⟩:=native_movement_sum_entry par motionTotal
+    (mul_nonneg (mul_nonneg chartNN moveNN) (Real.sqrt_nonneg _))
+  let basic : {v:ℝ // 0<v} := ⟨min (beforeMotion:ℝ) enterMotion,lt_min beforeMotion.property enterMotion.property⟩
   obtain ⟨enter,gate⟩ := refinement_gate stage (fun _ : Fin 1↦3*εobs+2*commonCost) (fun _↦basic)
-  refine ⟨initial,fee,solution,signCost,enter,?_⟩
+  refine ⟨initial,fee,solution,signCost,movementCost,enter,?_⟩
   dsimp only
 
   have χNN : 0≤(history_fine_masks n ℓ need).choose :=
@@ -9400,7 +9609,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
     dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
     positivity
-  refine ⟨init,paid,firstNN,projectionNN,signNN,?_,?_⟩
+  refine ⟨init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp small
     exact ⟨one,half,(spent 0).2⟩
@@ -9409,7 +9618,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     densityFee counted lawPaid densityPaid baseStrength arity shape packets
     rate value mass joint ratePos massOne countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
   have basicEnter : site.amplitude≤(basic:ℝ) := ((gate site.amplitude site.positive enterSmall).2.2 0).1
-  have beforeSignEnter : site.amplitude≤(beforeSigns:ℝ) := basicEnter.trans (min_le_left _ _)
+  have beforeMotionEnter : site.amplitude≤(beforeMotion:ℝ) := basicEnter.trans (min_le_left _ _)
+  have beforeSignEnter : site.amplitude≤(beforeSigns:ℝ) := beforeMotionEnter.trans (min_le_left _ _)
   have he : site.amplitude≤(before:ℝ) := beforeSignEnter.trans (min_le_left _ _)
   have projectSmall : ((2*projectFee+1)*derFee)*(u:ℝ)≤1/2 := by
     rw [width]
@@ -9776,50 +9986,82 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     have terminal := native_registered_terminal_zoom (n:=n) m b c dst (terminalBase*h^2)
       (mul_nonneg terminalNN (sq_nonneg _)) dstPrice
     intro u' v' _ δ₀ read
-    let test:=N.stress.symm (symmetricSquareProduct X u' v')
-    have rm : 0≤mag := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    let means : Fin (ℓ+1)→QuarticMeanField n M := fun p↦⟨F p.val,(placed p).1⟩
-    have fieldEq : V.realField k=mag • (finiteNormalMean Finset.univ means).field := by
-      rw [fRead,←Fin.sum_univ_eq_sum_range]
-      simp only [finiteNormalMean,means,Finset.smul_sum]
-    have signal (y:X) (hy:y∈O₀) :
-        read y=Real.sqrt (mag^2)*(2*-(carrier y*dst ((b:ℝ)⁻¹ • (y-c)) ⟨qLift y test,liftKer y hy test⟩).re) := by
-      have exactPath:=fullSigned y (body hy) u' v'
-      obtain ⟨Q,Qeq,all⟩:=exactPath
-      have same : Q=(⟨qLift y test,liftKer y hy test⟩:(N.row c).ker) :=
-        Subtype.ext Qeq
-      have all' : (∑ p:Fin (ℓ+1),(quarticPacketComponent e u' v'
-          (linearStrain (I:=IM) site.σ site.reference (F p.val)) y:ℂ)+
-            Complex.I*(quarticPacketComponent e u' v' (linearStrain (I:=IM) site.σ site.reference (H p.val)) y:ℂ)) =
-          (-2:ℂ)*(carrier y*dst ((b:ℝ)⁻¹ • (y-c)) ⟨qLift y test,liftKer y hy test⟩) := by
-        rw [same] at all
-        exact all.trans (by dsimp only [dst]; ring)
-      have signedReal := congrArg Complex.re all'
-      rw [Real.sqrt_sq_eq_abs,abs_of_nonneg rm]
-      change quarticPacketComponent e u' v' (linearStrain (I:=IM) site.σ site.reference (V.realField k)) y = _
-      rw [fieldEq,primary_strain_smul site.reference _ (finiteNormalMean Finset.univ means).smooth]
-      apply congrArg (fun r:ℝ↦mag*r)
-      have sum := (finite_normal_mean_strain Finset.univ means site.reference site.σ).2
-        (e.symm y) (inverseChartTangent e y u') (inverseChartTangent e y v')
-      refine sum.trans ?_
-      change (∑ p:Fin (ℓ+1),quarticPacketComponent e u' v'
-        (linearStrain (I:=IM) site.σ site.reference (F p.val)) y) = _
-      norm_num [Complex.re_sum,Complex.add_re,Complex.mul_re] at signedReal ⊢
-      linarith only [signedReal]
-    have measured := native_terminal_lift (N.row c).ker Metric.isOpen_ball c b unitB ξ ν freq test
-      qLift (fun y hy↦liftKer y hy test) controls dst terminal read signal
-    have width : (δ₀:ℝ)≤(b:ℝ)^2 := pow_le_pow_left₀ d.property.le dB 2
-    have retune := measured.change_width (v:=δ₀) (le_rfl : m≤m) (Subset.rfl : O₀⊆O₀) (Subset.rfl : O₀⊆O₀)
-    have fit : (δ₀:ℝ)/(b:ℝ)^2≤1 := (div_le_one (sq_pos_of_pos b.property)).mpr width
-    simp only [max_eq_left fit,one_pow,one_mul,Real.sqrt_sq_eq_abs,abs_of_nonneg rm] at retune
-    have normed : ‖test‖≤‖nativeStressTestProduct j₀‖*(‖u'‖*‖v'‖) := by
-      simpa only [test,(R i.val).tensor_eq] using native_stress_test_bound j₀ u' v'
-    apply retune.increase
-    calc
-      _ = (mag*(unsignedCost*h^2))*‖test‖ := by dsimp only [unsignedCost,phaseFee]; ring
-      _ ≤ (mag*(unsignedCost*h^2))*(‖nativeStressTestProduct j₀‖*(‖u'‖*‖v'‖)) :=
-        mul_le_mul_of_nonneg_left normed (mul_nonneg rm (mul_nonneg unsignedNN (sq_nonneg _)))
-      _ = _ := by dsimp only [signCost]; ring
+    refine ⟨?_,?_⟩
+    · let test:=N.stress.symm (symmetricSquareProduct X u' v')
+      have rm : 0≤mag := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+      let means : Fin (ℓ+1)→QuarticMeanField n M := fun p↦⟨F p.val,(placed p).1⟩
+      have fieldEq : V.realField k=mag • (finiteNormalMean Finset.univ means).field := by
+        rw [fRead,←Fin.sum_univ_eq_sum_range]
+        simp only [finiteNormalMean,means,Finset.smul_sum]
+      have signal (y:X) (hy:y∈O₀) :
+          read y=Real.sqrt (mag^2)*(2*-(carrier y*dst ((b:ℝ)⁻¹ • (y-c)) ⟨qLift y test,liftKer y hy test⟩).re) := by
+        have exactPath:=fullSigned y (body hy) u' v'
+        obtain ⟨Q,Qeq,all⟩:=exactPath
+        have same : Q=(⟨qLift y test,liftKer y hy test⟩:(N.row c).ker) :=
+          Subtype.ext Qeq
+        have all' : (∑ p:Fin (ℓ+1),(quarticPacketComponent e u' v'
+            (linearStrain (I:=IM) site.σ site.reference (F p.val)) y:ℂ)+
+              Complex.I*(quarticPacketComponent e u' v' (linearStrain (I:=IM) site.σ site.reference (H p.val)) y:ℂ)) =
+            (-2:ℂ)*(carrier y*dst ((b:ℝ)⁻¹ • (y-c)) ⟨qLift y test,liftKer y hy test⟩) := by
+          rw [same] at all
+          exact all.trans (by dsimp only [dst]; ring)
+        have signedReal := congrArg Complex.re all'
+        rw [Real.sqrt_sq_eq_abs,abs_of_nonneg rm]
+        change quarticPacketComponent e u' v' (linearStrain (I:=IM) site.σ site.reference (V.realField k)) y = _
+        rw [fieldEq,primary_strain_smul site.reference _ (finiteNormalMean Finset.univ means).smooth]
+        apply congrArg (fun r:ℝ↦mag*r)
+        have sum := (finite_normal_mean_strain Finset.univ means site.reference site.σ).2
+          (e.symm y) (inverseChartTangent e y u') (inverseChartTangent e y v')
+        refine sum.trans ?_
+        change (∑ p:Fin (ℓ+1),quarticPacketComponent e u' v'
+          (linearStrain (I:=IM) site.σ site.reference (F p.val)) y) = _
+        norm_num [Complex.re_sum,Complex.add_re,Complex.mul_re] at signedReal ⊢
+        linarith only [signedReal]
+      have measured := native_terminal_lift (N.row c).ker Metric.isOpen_ball c b unitB ξ ν freq test
+        qLift (fun y hy↦liftKer y hy test) controls dst terminal read signal
+      have width : (δ₀:ℝ)≤(b:ℝ)^2 := pow_le_pow_left₀ d.property.le dB 2
+      have retune := measured.change_width (v:=δ₀) (le_rfl : m≤m) (Subset.rfl : O₀⊆O₀) (Subset.rfl : O₀⊆O₀)
+      have fit : (δ₀:ℝ)/(b:ℝ)^2≤1 := (div_le_one (sq_pos_of_pos b.property)).mpr width
+      simp only [max_eq_left fit,one_pow,one_mul,Real.sqrt_sq_eq_abs,abs_of_nonneg rm] at retune
+      have normed : ‖test‖≤‖nativeStressTestProduct j₀‖*(‖u'‖*‖v'‖) := by
+        simpa only [test,(R i.val).tensor_eq] using native_stress_test_bound j₀ u' v'
+      apply retune.increase
+      calc
+        _ = (mag*(unsignedCost*h^2))*‖test‖ := by dsimp only [unsignedCost,phaseFee]; ring
+        _ ≤ (mag*(unsignedCost*h^2))*(‖nativeStressTestProduct j₀‖*(‖u'‖*‖v'‖)) :=
+          mul_le_mul_of_nonneg_left normed (mul_nonneg rm (mul_nonneg unsignedNN (sq_nonneg _)))
+        _ = _ := by dsimp only [signCost]; ring
+    · have aggregate := slow_visits par angle fee solution feeNN (fun q↦(paid q).1) initial lift init hLift
+        site.positive h1 e F H b c ξ Metric.isOpen_ball billVisits
+      let base := revisitBase par fee solution initial lift
+      have raw := aggregate.2.1
+      have mNN : 0≤mag := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+      have weight : ForcingJet (J+1) b O O (fun _↦mag) mag := by
+        simpa only [Real.norm_eq_abs,abs_of_nonneg mNN] using
+          (ForcingJet.const (N:=J+1) (ell:=b) (U:=O) (Z:=O) mag)
+      have weightedPair := slowPair_material_scalar Metric.isOpen_ball (fun _↦mag) weight raw
+      have fExact : (V.realField k ∘ (e.symm:X→M)) =
+          (fun y↦mag • ((∑ p∈Finset.range (ℓ+1),F p) ∘ (e.symm:X→M)) y) := by
+        rw [fRead]
+        funext y
+        simp only [Function.comp_apply,Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
+      have hExact : (V.imagField k ∘ (e.symm:X→M)) =
+          (fun y↦mag • ((∑ p∈Finset.range (ℓ+1),H p) ∘ (e.symm:X→M)) y) := by
+        rw [iRead]
+        funext y
+        simp only [Function.comp_apply,Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
+      have read := native_charged_slow_position (m+3) J (by dsimp only [J]; omega)
+        b unitB c ξ ν freq Metric.isOpen_ball _ _ _ weightedPair
+      have r := read.1
+      rw [←fExact] at r
+      have cost : (b:ℝ)^2*((2:ℝ)^(m+3)*(‖Complex.reCLM‖+‖Complex.imCLM‖)*movementPhase*
+          ((2:ℝ)^(J+1)*mag*(base*h^(-par.η))))=(b:ℝ)^2*(mag*movementCost*h^(-par.η)) := by
+        have same : base=core := by simp only [base,core,lift,liftFee,cut,gateFee,ampPrice,amplitudeFee]
+        rw [same]
+        dsimp only [movementCost,movementFactor]
+        ring
+      exact ⟨r.smooth.mono (body.trans inside),r.budget.1.mono (body.trans inside),
+        by rw [←cost]; exact r.budget.2.1,fun p hp y hy↦(r.budget.2.2 p hp y (body.trans inside hy)).trans_eq cost⟩
 
 
   refine ⟨paidNodes,?_⟩
@@ -9932,7 +10174,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (∃ O:Set X,IsOpen O ∧ (∀ y∈support a.1,e y∈O) ∧
            ∀ u' v':X,ForcingJet m (⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩:{v:ℝ // 0<v}) O O
              (quarticPacketComponent e u' v' (linearStrain (I:=IM) site.σ site.reference (W.realField k)))
-             (Real.sqrt (atomMass a)*(signCost*h^2*(‖u'‖*‖v'‖)))) := by
+             (Real.sqrt (atomMass a)*(signCost*h^2*(‖u'‖*‖v'‖))) ∧
+           ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ O O (W.realField k∘(e.symm:X→M))
+             ((b:ℝ)^2*(Real.sqrt (atomMass a)*movementCost*h^(-par.η)))) := by
     by_cases ha:keep a.1
     · have read := paidNodes band a.1.1 ((Fintype.equivFin _) a.1.2) a.2
       dsimp only at read
@@ -9994,21 +10238,28 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           exfalso
           simpa only [support,if_neg ha,Set.mem_empty_iff_false] using hy
         · intro u' v'
-          have zero : linearStrain (I:=IM) site.σ site.reference (V.realField k)=0 := by
-            funext x; ext a b
-            have vel : actualVelocity (I:=IM) (V.realField k) x=0 := by
-              simp [actualVelocity,V,Pi.zero_def,mfderiv_const]
-            simp [linearStrain,vel]
-          rw [zero]
-          simpa only [quarticPacketComponent,Pi.zero_apply,ContinuousLinearMap.zero_apply] using
-            (ForcingJet.zero (N:=m) (ell:=⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩)
-              (U:=e.target) (Z:=e.target) (V:=ℝ)).increase
-                (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (mul_nonneg signNN (sq_nonneg _))
-                  (mul_nonneg (norm_nonneg _) (norm_nonneg _))))
+          refine ⟨?_,?_⟩
+          · have zero : linearStrain (I:=IM) site.σ site.reference (V.realField k)=0 := by
+              funext x; ext a b
+              have vel : actualVelocity (I:=IM) (V.realField k) x=0 := by
+                simp [actualVelocity,V,Pi.zero_def,mfderiv_const]
+              simp [linearStrain,vel]
+            rw [zero]
+            simpa only [quarticPacketComponent,Pi.zero_apply,ContinuousLinearMap.zero_apply] using
+              (ForcingJet.zero (N:=m) (ell:=⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩)
+                (U:=e.target) (Z:=e.target) (V:=ℝ)).increase
+                  (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (mul_nonneg signNN (sq_nonneg _))
+                    (mul_nonneg (norm_nonneg _) (norm_nonneg _))))
+          · have zero : (V.realField k∘(e.symm:X→M))=(0:X→Y) := rfl
+            rw [zero]
+            exact (ForcingJet.zero (N:=m+3) (ell:=⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩)
+              (U:=e.target) (Z:=e.target) (V:=Y)).increase
+                (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) moveNN)
+                  (Real.rpow_nonneg hp.le _)))
   choose replacement slot exactCount exactWave smooth realSupport imagSupport bound using actual
   have rows (a:Address) := (bound a).1
   refine ⟨replacement,slot,fun a↦⟨exactCount a,exactWave a,realSupport a,imagSupport a⟩,?_⟩
-  refine ⟨?_,?_⟩
+  refine ⟨?_,?_,?_⟩
   · have joined := charged_gram_owner_sum par angle m site (fun a:Address↦owner a.1.1.val) (fun a↦U a.1)
       replacement (fun a↦a.2) slot regular smooth (fun a↦support a.1) close owned previous
       (fun a↦⟨realSupport a,imagSupport a⟩) b (fit.trans uUnit) atomMass massNN H budget hH massPrice.2.1 amount rows
@@ -10153,7 +10404,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
             (quarticPacketComponent (site.chart (owner a.1.1.val)) v w
               (linearStrain (I:=IM) site.σ site.reference ((replacement a).realField (slot a))))
             ((Real.sqrt (atomMass a)*(signCost*h^2))*(‖v‖*‖w‖)) := by
-        simpa only [mul_assoc] using charge v w
+        simpa only [mul_assoc] using (charge v w).1
       have priceNN : 0≤Real.sqrt (atomMass a)*(signCost*h^2) := by positivity
       have row := native_charged_observed_strain site (owner a.1.1.val) ((replacement a).realField (slot a))
         ((replacement a).realSmooth (slot a)) (support a.1) (realSupport a) (owned a) O seen m
@@ -10161,3 +10412,59 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (Real.sqrt (atomMass a)*(signCost*h^2)) priceNN bodyPrice o z hz k hk u' v'
       simpa only [error,ownerFee] using row
 
+  · let movePrice := fun (o:L) (z:X) (a:Address)↦
+        if (site.chart o).symm z∈support a.1 then
+          movementAtlas*(Real.sqrt (atomMass a)*movementCost*h^(-par.η)) else 0
+    refine ⟨movePrice,?_,?_⟩
+    · intro o z hz
+      let x:=(site.chart o).symm z
+      let active:=Finset.univ.filter fun a:Address↦x∈support a.1
+      have count := partition.charged_return_atom_count R par u d (step band) bumps partitionWidth
+        (spacing band) sheets slots counted thinRad (fun a↦decide (keep a))
+        (fun a h↦target a (of_decide_eq_true h)) x
+      have cc : (active.card:ℝ)≤countFee*h^(-2*((n:ℝ)*par.β)) := by
+        simpa only [active,keep,support,x,countFee,decide_eq_true_eq,neg_mul,mul_assoc] using count
+      have massPay : (∑ a∈active,|atomMass a|)≤occupancyFee*h^(-((n:ℝ)*par.β)) := by
+        simpa only [active,occupancyFee,budget,mul_assoc,neg_mul] using amount x
+      have cs := charged_return_sqrt_mass active atomMass massNN h ((n:ℝ)*par.β)
+        occupancyFee countFee hp site.small (mul_nonneg (Nat.cast_nonneg n) par.beta_pos.le)
+        massPrice.2.1 (by positivity) cc massPay
+      have eq : (∑ a:Address,movePrice o z a)=movementAtlas*movementCost*h^(-par.η)*
+          (∑ a∈active,Real.sqrt (atomMass a)) := by
+        rw [Finset.mul_sum,Finset.sum_filter]
+        apply Finset.sum_congr rfl
+        intro a _
+        dsimp only [movePrice,x]
+        split <;> ring
+      rw [eq]
+      have factor : 0≤movementAtlas*movementCost*h^(-par.η) :=
+        mul_nonneg (mul_nonneg chartNN moveNN) (Real.rpow_nonneg hp.le _)
+      calc
+        _≤|Real.sqrt h|*(movementAtlas*movementCost*h^(-par.η)*
+          (Real.sqrt (countFee*occupancyFee)*h^(-2*((n:ℝ)*par.β)))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left cs factor) (abs_nonneg _)
+        _=|Real.sqrt h|*(motionTotal*h^(-par.η)*h^(-2*((n:ℝ)*par.β))) := by
+          dsimp only [motionTotal]; ring
+        _≤_ := payMotion h hp (basicEnter.trans (min_le_right _ _))
+    · intro o z hz a
+      obtain ⟨O,op,seen,charge⟩:=(bound a).2
+      have exponentFit : site.δ≤(d:ℝ)^2 := by
+        change h^(blockExponent stage+2*par.β)≤(Real.sqrt (h^(x band)))^2
+        rw [Real.sq_sqrt (Real.rpow_nonneg hp.le _)]
+        apply Real.rpow_le_rpow_of_exponent_ge hp site.small
+        rcases originalBand with same|same
+        · rw [same]; linarith only [par.beta_pos]
+        · rw [same]
+      have clockFit : site.δ≤(b:ℝ)^2 :=
+        exponentFit.trans (pow_le_pow_left₀ d.property.le ds _)
+      have clockOne : (b:ℝ)^2≤1 :=
+        pow_le_one₀ b.property.le (fit.trans uUnit)
+      have feeNonnegative : 0≤Real.sqrt (atomMass a)*movementCost*h^(-par.η) :=
+        mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) moveNN) (Real.rpow_nonneg hp.le _)
+      have result := native_charged_observed_motion site (owner a.1.1.val) (m+2)
+        ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ clockOne clockFit ((replacement a).realField (slot a))
+        ((replacement a).realSmooth (slot a)) (support a.1) (realSupport a) (owned a) O seen
+        (Real.sqrt (atomMass a)*movementCost*h^(-par.η)) feeNonnegative ((charge 0 0).2) o z hz
+      have same : nativeMotionAtlasPrice site (m+2)=movementAtlas := rfl
+      rw [same] at result
+      simpa only [movePrice,mul_assoc] using result
