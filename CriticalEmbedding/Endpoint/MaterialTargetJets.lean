@@ -3375,14 +3375,15 @@ theorem SpatialGaussianFamily.exists_prepaid_retuned_zeroMean_prices
                 (raw z.1 a).2.1 H = coordinates z a («D».projectMean z.1 z.2 H)) →
               (∀ (z : «D».domain) (a : I t), (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →
               (∀ (z : «D».domain) (a : I t), (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →
+            ∀ (Z : Set (E n)), Z ⊆ «D».domain →
             ∀ (H : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)),
-              (∀ z ∈ «D».domain ∩ site.obs i,
+              (∀ z ∈ Z,
                 ‖chartTensorField (site.chart i) H.val z‖ ≤ targetBound) →
-              ForcingJet N v «D».domain («D».domain ∩ site.obs i)
+              ForcingJet N v «D».domain Z
                 (chartTensorField (site.chart i) H.val) targetFee →
-              ForcingJet N v «D».domain («D».domain ∩ site.obs i)
+              ForcingJet N v «D».domain Z
                 («D».materialMeanDifference A (G.table pol) H scalar 0) (unit : ℝ) ∧
-              (∀ (z : «D».domain), z.1 ∈ site.obs i → ∀ a : I t,
+              (∀ (z : «D».domain), z.1 ∈ Z → ∀ a : I t,
                 (A z).guard (G.labels z (names a)).1 = 1 →
                 1 ≤ (A z).selected 0 scalar («D».readGlobalMeanTensor H z.1)
                   (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
@@ -3429,12 +3430,10 @@ theorem SpatialGaussianFamily.exists_prepaid_retuned_zeroMean_prices
   refine ⟨unit, ?_⟩
   intro t k J _ names P _ _ _ _ _ Kθ site v i «D» sameStress A G pol bslow fitSlow
     raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
-    H low target
+    Z inside H low target
   obtain ⟨off, resp, positive⟩ := geometry t k J names P Kθ site i site.slope site.G «D» A G
     bslow v fitSlow raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn
     sameRead sameMask sameGuard
-  let Z := «D».domain ∩ site.obs i
-  have inside : Z ⊆ «D».domain := fun _ hx ↦ hx.1
   have narrow {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
       {f : E n → V} {fee : ℝ} (paid : ForcingJet N v «D».domain «D».domain f fee) :
       ForcingJet N v «D».domain Z f fee :=
@@ -3448,7 +3447,7 @@ theorem SpatialGaussianFamily.exists_prepaid_retuned_zeroMean_prices
       («D».readGlobalMeanTensor H z.1)
     rw [«D».readGlobalMeanTensor_eq_fixedStressRead H, Function.comp_apply, sameStress]
     exact ((integerFeedbackStressRead stress).le_opNorm _).trans
-      (mul_le_mul_of_nonneg_left (low z.1 ⟨z.2, hz⟩) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)))
+      (mul_le_mul_of_nonneg_left (low z.1 hz) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)))
   · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
     have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
     have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
@@ -3557,9 +3556,10 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
       (chartTensorField (site.chart i) site.demand.val) Eₙ :=
     ⟨high.smooth.mono «D».inside, high.budget.1.mono «D».inside, high.budget.2.1,
       fun j hj x hx ↦ high.budget.2.2 j hj x hx.2⟩
-  exact all t k J names P Kθ site v i «D» sameStress A G pol bslow fitSlow raw rawSmooth rawNorm
-    rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard site.demand
-    (fun z hz ↦ low i z hz.2) target
+  obtain ⟨forcing, floor, reserve⟩ := all t k J names P Kθ site v i «D» sameStress A G pol bslow fitSlow
+    raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+    («D».domain ∩ site.obs i) inter_subset_left site.demand (fun z hz ↦ low i z hz.2) target
+  exact ⟨forcing, fun z hz ↦ floor z ⟨z.2, hz⟩, reserve⟩
 
 open scoped NNReal in
 /-- One early original scalar and primitive fee for all admitted finite material templates. -/
