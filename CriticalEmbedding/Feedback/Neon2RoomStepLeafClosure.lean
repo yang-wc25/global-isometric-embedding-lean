@@ -2161,7 +2161,7 @@ theorem paid_rooms_step_data_at
     | some request =>
       have paid := (PhysicalBand.registered_room_thin_visit_moments n stage par.β par.η par.beta_pos).1
       change blockExponent stage / 1024 ≤
-        2 * par.β * (PhysicalBand.registeredRoomThinMoments stage visits par.β par.η : ℝ)
+        2 * par.β * (PhysicalBand.registeredRoomThinVisitMoments n stage par.β par.η : ℝ)
       nlinarith only [paid,blockExponent_pos stage]
   let observer : ℕ := match profileRequest with
     | none => 0
