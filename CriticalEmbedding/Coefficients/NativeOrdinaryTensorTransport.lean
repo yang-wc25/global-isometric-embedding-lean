@@ -31,7 +31,7 @@ open Incidence.FundedGraph
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -61,8 +61,6 @@ end
 attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 set_option quotPrecheck false
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -91,10 +89,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
 
--- Reuse the canonical norm and keep the original tensor equivalence opaque.
--- The physical equalities below are supplied by the native reading lemmas.
 set_option backward.isDefEq.respectTransparency true
-attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
