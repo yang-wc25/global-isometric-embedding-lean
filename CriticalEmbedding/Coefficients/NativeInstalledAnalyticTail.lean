@@ -260,18 +260,18 @@ theorem OriginalFeedbackRefinement.ordinary {i₀ : Type*} [Fintype i₀]
   obtain ⟨tail,paid,zero,entry,table,rows⟩:=h
   exact ⟨tail,paid,zero,entry,table,fun r p st amp cap low=>(rows r p st amp cap low).1⟩
 
-/-- The fixed metric and block parameters buy the first perturbation threshold
-before the amplitude, chart widths, installed reference and its terminal slope.
-At later stages the cap may depend on this already attained smooth reference. -/
-theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
+/-- Pay an independent finite observer on the same measured refinement tail.
+The first perturbation allowance is chosen at the requested order before the
+initial amplitude; changing orders never changes the block's output grade. -/
+theorem prepaid_installed_feedback_refinement_at_orders {i₀ : Type*} [Fintype i₀]
     (atlas : BufferedScalarAtlas i₀ n M) (unit : ∀ i w,|atlas.cutoff i w|≤1)
     (g : Draft.Metric n M) :
     ∃ L α radius:ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
-    ∀ room:ℝ,∀ pos:0<room,room≤radius → ∀ (B:PhysicalTransferBlocks atlas),
-      (∀ r,(B.block r).grade≤(B.block (r+1)).grade) →
-      (∀ r,CorrectionSourceObservation atlas (B.block r)
-        (quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r))) →
-      ∀ G:ℕ,(B.block 1).grade≤G → ∃ cap>0,WeightMetricAllowance g atlas cap ∧
+    ∀ room:ℝ,∀ pos:0<room,room≤radius → ∀ (B:PhysicalTransferBlocks atlas) (orders:ℕ→ℕ),
+       (∀ r,(B.block r).grade≤(B.block (r+1)).grade) →
+       (∀ r,(B.block (r+1)).grade≤orders r) →
+       (∀ r,CorrectionSourceObservation atlas (B.block r) (orders r)) →
+       ∃ cap>0,WeightMetricAllowance g atlas cap ∧
       ∀ (initial:ℕ→ℝ) (paid:∀ r,0 < initial r),initial 0≤cap →
       ∀ (F:M→Target) (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (μ:ℝ),
         0<μ → μ≤1 → ContMDiff IM 𝓘(ℝ,Target) ∞ F →
@@ -282,28 +282,18 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
           PhysicalIterationState.amplitude (PhysicalIterationState.low atlas c e) 0
           (finiteExitCap atlas B initial room pos) room 0 start →
         NativeReferenceSecondThird atlas c e (1/2) F →
-        (∀ i j,2≤j → j≤firstMeasuredFeedbackOrder B G 0 →
+        (∀ i j,2≤j → j≤orders 0 →
           ∀ y∈atlas.observationSet c e i,
           ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c e F i)) y‖≤1/2) →
-        OriginalFeedbackRefinement atlas B g F c e small μ L α room pos initial G := by
+        ∃ tail:ℕ→ℝ,(∀ r,0<tail r ∧ tail r≤initial r) ∧ tail 0=initial 0 ∧
+           installedQuarticAmplitude atlas B tail room pos=h ∧
+           EndpointReferenceTable atlas B c e F tail room pos ∧
+           ∀ r (p:State), PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ) r p →
+             p.amplitude≤h → p.amplitude≤finiteExitCap atlas B tail room pos r → ‖p.low atlas c e‖≤room →
+             PhysicalCorrectionOrderAt atlas c e B.block g F μ L α room r (orders r) p := by
   obtain ⟨L,α,radius,hL,hα,hr,one,bookTail⟩:=prepaid_measured_analytic_refinement atlas unit g
   refine ⟨L,α,radius,hL,hα,hr,one,?_⟩
-  intro room pos within B increasing highObs G firstGrade
-  let orders:=firstMeasuredFeedbackOrder B G
-  have enough (r:ℕ):(B.block (r+1)).grade≤orders r:=by
-    by_cases hr:r=0
-    · subst r
-      change (B.block 1).grade≤min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0))
-      exact le_min firstGrade (by dsimp only [quarticFeedbackOrder]; omega)
-    · simp only [orders,firstMeasuredFeedbackOrder,ite_eq_right hr,quarticFeedbackOrder]; omega
-  have limit (r:ℕ):orders r≤quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r):=by
-    by_cases hr:r=0
-    · subst r
-      change min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0)) ≤ _
-      exact min_le_right _ _
-    · simp only [orders,firstMeasuredFeedbackOrder,ite_eq_right hr,le_refl]
-  have obs (r:ℕ) : CorrectionSourceObservation atlas (B.block r) (orders r) :=
-    fun c e hs i z hz=>(highObs r c e hs i z hz).lower_grade (limit r)
+  intro room pos within B orders increasing enough obs
   have lowObs (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (r:ℕ) (i:i₀) (y:X)
       (hy:y∈atlas.observationSet c e i) := (obs r c e small i y hy).lower_grade (enough r)
   obtain ⟨oldCap,oldPos,metric,buy⟩:=bookTail room pos within B increasing lowObs
@@ -378,5 +368,52 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
     · exact nativeComparisonDemand_high_jets atlas unit c e small (B.block r) N
         ((increasing r).trans (enough r)) g F p.position smooth p.smooth μ p.amplitude p.width room
         p.positive p.width_pos p.width_le_one pos.le nativeCap st.1 lowPaid i y hy (obs r c e small i y hy)
+
+/-- The fixed metric and block parameters buy the first perturbation threshold
+before the amplitude, chart widths, installed reference and its terminal slope.
+At later stages the cap may depend on this already attained smooth reference. -/
+theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
+    (atlas : BufferedScalarAtlas i₀ n M) (unit : ∀ i w,|atlas.cutoff i w|≤1)
+    (g : Draft.Metric n M) :
+    ∃ L α radius:ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+    ∀ room:ℝ,∀ pos:0<room,room≤radius → ∀ (B:PhysicalTransferBlocks atlas),
+      (∀ r,(B.block r).grade≤(B.block (r+1)).grade) →
+      (∀ r,CorrectionSourceObservation atlas (B.block r)
+        (quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r))) →
+      ∀ G:ℕ,(B.block 1).grade≤G → ∃ cap>0,WeightMetricAllowance g atlas cap ∧
+      ∀ (initial:ℕ→ℝ) (paid:∀ r,0 < initial r),initial 0≤cap →
+      ∀ (F:M→Target) (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (μ:ℝ),
+        0<μ → μ≤1 → ContMDiff IM 𝓘(ℝ,Target) ∞ F →
+        let h:=installedQuarticAmplitude atlas B initial room pos
+        let seed:=installedQuarticAmplitude_spec atlas B initial paid room pos
+        let start:=PhysicalIterationState.first (n:=n) (M:=M) h seed.1 seed.2.1
+        BlockEntrance (PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ))
+          PhysicalIterationState.amplitude (PhysicalIterationState.low atlas c e) 0
+          (finiteExitCap atlas B initial room pos) room 0 start →
+        NativeReferenceSecondThird atlas c e (1/2) F →
+        (∀ i j,2≤j → j≤firstMeasuredFeedbackOrder B G 0 →
+          ∀ y∈atlas.observationSet c e i,
+          ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c e F i)) y‖≤1/2) →
+        OriginalFeedbackRefinement atlas B g F c e small μ L α room pos initial G := by
+  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_installed_feedback_refinement_at_orders atlas unit g
+  refine ⟨L,α,radius,hL,hα,hr,one,?_⟩
+  intro room pos within B increasing highObs G firstGrade
+  let orders := firstMeasuredFeedbackOrder B G
+  have enough (r:ℕ) : (B.block (r+1)).grade≤orders r := by
+    by_cases hr:r=0
+    · subst r
+      change (B.block 1).grade≤min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0))
+      exact le_min firstGrade (by dsimp only [quarticFeedbackOrder]; omega)
+    · simp only [orders,firstMeasuredFeedbackOrder,ite_eq_right hr,quarticFeedbackOrder]; omega
+  have limit (r:ℕ) : orders r≤quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r) := by
+    by_cases hr:r=0
+    · subst r
+      change min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0)) ≤ _
+      exact min_le_right _ _
+    · simp only [orders,firstMeasuredFeedbackOrder,ite_eq_right hr,le_refl]
+  exact buy room pos within B orders increasing enough
+    (fun r c e hs i z hz ↦ (highObs r c e hs i z hz).lower_grade (limit r))
+
+#print axioms prepaid_installed_feedback_refinement_at_orders
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
