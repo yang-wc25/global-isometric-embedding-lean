@@ -9934,7 +9934,7 @@ theorem OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw.at_paid_parti
       (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
       (r*site.amplitude^par.β) p) (E₀:ReachedGaussianPartition R)
     (trace:∀p,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R p) true true)
-    (u:OffsetPos) (bumps:E₀.PhysicalBumps R u) (widths:∀ x,E₀.width x≤16*(u:ℝ))
+    (u:OffsetPos) (bumps:E₀.PhysicalBumps R u) (kept:E₀.width=fun x=>(R x).radius/2)
     (roomRadius:∀ x,(R x).radius=32*(u:ℝ))
     (degree slots:ℕ) (reserve:ℝ≥0) (reservePos:0<reserve) (velocity:ℝ)
     (count:∀i:↥E₀.labels,(R i.val).packet.count≤∑ o,Fintype.card (bank.Label o true))
@@ -10003,6 +10003,9 @@ theorem OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw.at_paid_parti
     have bound:=(trace i.val).to_unregistered.arity_le j
     rw [arityEq i j] at bound
     exact Nat.le_of_succ_le_succ bound
+  have widths (x:M):E₀.width x≤16*(u:ℝ):=by
+    rw [congrFun kept x,roomRadius]
+    linarith
   have radius (i:↥E₀.labels):E₀.width i.val+halo<(R i.val).radius:=by
     rw [roomRadius]
     exact (add_le_add (widths i.val) haloFit).trans_lt (by linarith only [u.property])
@@ -11676,7 +11679,7 @@ open scoped Classical in
 The same original atom, predecessor density and physical support enter the
 square root, the occurrence count, and the owner transfer. In particular,
 a discarded address has an empty support, not a newly chosen position. -/
-noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
+noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout_with_mag
     {L:Type*} [Fintype L] [DecidableEq L] {Hh:L→Type*}
     {site:MixedPhysicalSite Key L n M} {owner:M→L}
     {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -11791,7 +11794,20 @@ noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
     apply (sq_le_sq₀ d.property.le b.property.le).mp
     rw [registeredPrimaryWidth_sq d]
     linarith only [sq_nonneg (d:ℝ)]
-  charged_retained_slots_readout site m (fun a:Address↦(replacement a).realField (slot a))
+  have nativeMag (a:Address) (ha:keep a.1):0≤mag a ∧ (mag a)^2≤occupancyFee*h^(-ν):=by
+    let x:=(site.chart (own a.1)).symm (center a.1)
+    have active:x∈support a.1:=by
+      rw [support,if_pos ha]
+      have positive:0<h^par.β:=Real.rpow_pos_of_pos site.positive _
+      exact ⟨center a.1,Metric.mem_closedBall_self
+        (mul_nonneg (by norm_num) (div_nonneg d.property.le positive.le)),rfl⟩
+    have hit:a∈Finset.univ.filter (fun j:Address↦x∈support j.1):=Finset.mem_filter.mpr ⟨Finset.mem_univ _,active⟩
+    have single:=Finset.single_le_sum (f:=fun j:Address↦|mass j|) (fun j _↦abs_nonneg _) hit
+    have eq:(mag a)^2=mass a:=by rw [←exactMass a,Real.sq_sqrt (nonMass a)]
+    refine ⟨mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _),?_⟩
+    rw [eq,←abs_of_nonneg (nonMass a)]
+    exact single.trans (amount x)
+  And.intro nativeMag <| charged_retained_slots_readout site m (fun a:Address↦(replacement a).realField (slot a))
     (fun a↦(replacement a).realSmooth (slot a)) (fun a↦own a.1) (fun a↦support a.1) fields
     (fun a↦owned a.1) d b fit bWidth unit par.η ν signCost movementCost countFee occupancyFee
     (mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le) signNN moveNN (by dsimp only [countFee]; positivity)
@@ -11817,6 +11833,75 @@ noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
         · exact ⟨by simp,by simp,mul_nonneg (sq_nonneg _)
             (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) moveNN)
               (Real.rpow_nonneg site.positive.le _)),fun _ _ _ hy↦False.elim hy⟩)
+
+
+#print axioms ReachedGaussianPartition.charged_scheduled_retuned_readout_with_mag
+
+open scoped Classical in
+noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
+    {L:Type*} [Fintype L] [DecidableEq L] {Hh:L→Type*}
+    {site:MixedPhysicalSite Key L n M} {owner:M→L}
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {tensor:S≃ₗ[ℝ]SymmetricSquare X} {met:S≃L[ℝ]StrongDual ℝ S} {rank:ℕ}
+    {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=rank) (Hh:=Hh (owner x)) site (owner x) tensor met
+      (nativeRadialLaws (fun _ k↦(volume:Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k↦nativeSamplingUnitBall k)) radius x)
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (order p m sourceGrade degree slots:ℕ) (C:ℝ) (fees:ℕ→ℝ×ℝ)
+    (u prev d step:OffsetPos) (bumps:E₀.PhysicalBumps R u)
+    (whole:∀ x,E₀.width x≤16*(u:ℝ)) (spacing:(step:ℝ)=(d:ℝ)*site.amplitude^par.β)
+    (previous:(d:ℝ)≤prev) (mesh:(step:ℝ)≤d) (fit:site.δ≤(d:ℝ)^2)
+    (unit:(registeredPrimaryWidth d:ℝ)≤1) (thin:2*((d:ℝ)/(site.amplitude^par.β))≤u)
+    (collar:∀ i:↥E₀.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆
+      CenteredGaussianMenu.sourceInterior site (owner i.val))
+    (sheets:ℕ) (counted:∀ i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (massCap sheetCap:ℝ≥0) (massBound:∀ i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤↑massCap)
+    (sheetBound:∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (source:∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,∀k≤p,
+      WeightedJetBound (sourceGrade-k) prev (E₀.equation R i).domain
+        (fun y↦(prev:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a y)
+        (fees k).2)
+    (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+    (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+    (packets:∀v:Σi:↥E₀.labels,E₀.chargedGridIndex R i step,
+      RadialFixedMomentPacket (arity v.1) degree slots)
+    (signCost movementCost occupancyFee:ℝ) (signNN:0≤signCost) (moveNN:0≤movementCost)
+    (occupancyPaid:((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+      ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees)≤occupancyFee) :=
+  let h:=site.amplitude
+  let b:=registeredPrimaryWidth d
+  let Station:=Σi:↥E₀.labels,E₀.chargedGridIndex R i step
+  let own:=fun a:Station↦owner a.1.val
+  let center:=fun a:Station↦physicalLatticeSite (step:ℝ) a.2.2.val
+  let keep:=fun a:Station↦center a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
+  let halo:=2*((d:ℝ)/(h^par.β))
+  let support:=fun a:Station↦if keep a then (site.chart (own a)).symm '' Metric.closedBall (center a) halo else ∅
+  let atoms:=fun a:Station↦E₀.radialSiteMomentAtoms R order a.1 (arity a.1) (shape a.1) (packets a)
+  let Address:=Σa:Station,Fin (atoms a).count
+  let jac:=((step:ℝ)/(d:ℝ))^n
+  let density:=fun a:Station↦jac*((R a.1.val).packet.density a.2.1:ℝ)*max 0
+    (E₀.actualStrengthFrom R first order p C a.1 a.2.1 d (center a))
+  let mass:=fun a:Address↦(atoms a.1).weight a.2*density a.1
+  let mag:=fun a:Address↦Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt (density a.1)
+  let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
+  let ν:=(n:ℝ)*par.β
+  fun (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
+      (fields:∀a,tsupport ((replacement a).realField (slot a))⊆support a.1)
+      (localRead:∀ a:Address,keep a.1→
+        let e:=site.chart (own a.1)
+        let O:=Metric.ball (center a.1) (u:ℝ)
+        Metric.closedBall (center a.1) halo⊆O ∧
+        (∀ v w:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ O O
+          (quarticPacketComponent e v w (linearStrain (I:=IM) site.σ site.reference ((replacement a).realField (slot a))))
+          ((mag a*(signCost*h^2))*(‖v‖*‖w‖))) ∧
+        ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ O O
+          ((replacement a).realField (slot a)∘(e.symm:X→M))
+          ((b:ℝ)^2*(mag a*movementCost*h^(-par.η)))) =>
+  (charged_scheduled_retuned_readout_with_mag R E₀ first par order p m sourceGrade degree slots C fees u prev d
+    step bumps whole spacing previous mesh fit unit thin collar sheets counted massCap sheetCap massBound sheetBound
+    source arity shape packets signCost movementCost occupancyFee signNN moveNN occupancyPaid replacement slot fields localRead).2
 
 #print axioms ReachedGaussianPartition.charged_scheduled_retuned_readout
 
@@ -13003,17 +13088,16 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     (coarse:blockExponent stage≤xPhys) (sameν:2*par.β/x=2*physicalPar.β/xPhys)
     (clock:h^x=site.amplitude^xPhys)
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
-    (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
-      let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑k:Fin(p+1),(Real.sqrt (h^x))^k.val*(E₀.sharedTargetsFrom R first order scalar k.val).intensities R E₀ k.val scalar i z
-        ((G.labels z a).1) ((G.labels z a).2))
     (within:Real.sqrt (h^x)≤(v:ℝ)) (step:{s:ℝ//0<s}) (mesh:(step:ℝ)=Real.sqrt (h^x)*h^par.β)
+    (slotPrice:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
+      E₀.RetunedAdjacentSlot R first order p scalar par band (Real.sqrt (h^x))
+        (((step:ℝ)/Real.sqrt (h^x))^n) i a z)
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
     (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
     (packets:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→
       RadialFixedMomentPacket (arity i) (degree stage) slots)
     (reserve:(r*site.amplitude^physicalPar.β)^(degree stage+1)*physicalMomentPairFee site.atlas
-      ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage)
+      ⟨site.window,site.closed,site.inside⟩ p N (degree stage)
       (∑o:L,Fintype.card (installedBank.Label o true)) par rate value mass (angleCost stage) coord positive fees
       ≤εobs*h^(9/8:ℝ))
     (joint:ℝ) (gaussian:∀i:↥E₀.labels,∀Z⊆(R i.val).packet.window,
@@ -13046,9 +13130,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     (init:0≤initial) (p0:0≤P₀) (nomNN:0≤nominal) (f0:0≤firstCost) (pr0:0≤projectionCost)
     {BIdx F₀:Type*} [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
     (dual:Module.Basis BIdx ℝ (StrongDual ℝ X)) (basis:Module.Basis BIdx ℝ F₀)
-    (phase:Key→M→ℝ) (wave:Key→ℝ) (gradeOut ν₀:ℕ) (rates:Fin 3→MixedInverseRates)
+    (phase:Key→M→ℝ) (wave:Key→ℝ) (gradeOut rowObserver:ℕ) (rates:Fin 3→MixedInverseRates)
     (normalBook:NativeGridSeedCosts) (loss:(normalBook.mean 0).loss=0)
-    (rowFee frameFee inverseFee:ℝ) (inverseNN:0≤inverseFee)
+    (rowFee inverseFee:ℝ) (inverseNN:0≤inverseFee)
     (normalFee:Fin(p+1)→ℝ) (normalNN:∀j,0≤normalFee j) :
     let d:{v:ℝ//0<v}:=⟨Real.sqrt (site.amplitude^xPhys),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let prim:=fun i:↥E₀.labels=>E₀.chargedGridPrimaryFrom R first order p scalar par band i (d:ℝ) step
@@ -13128,21 +13212,21 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
       (Jm+1) 0 ampMean mass joint rate value positive
     let lift:=(max 1 ((v₀:ℝ)/(v:ℝ)))^(Jm+1)
     Jm+1+p≤J →
-    (∀i:↥E₀.labels,WeightedJetBound (Jm+1) v₀ (E₀.equation R i).domain
-      (E₀.equation R i).row rowFee) →
-    (∀i:↥E₀.labels,WeightedJetBound (Jm+1) v₀ (E₀.equation R i).domain
-      (E₀.equation R i).frame frameFee) →
-    (∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
-      FullMetricRowJetPrice ((E₀.equation R i).metric z) ν₀ inverseFee ((E₀.equation R i).row z)) →
+    Jm+1≤rowObserver → (v₀:ℝ)≤2*(128*(w:ℝ)) →
+    (∀i:↥E₀.labels,PurchasedNormalRowBounds (R i.val).normal met rowObserver
+      (R i.val).packet.window (128*(w:ℝ)) rowFee inverseFee) →
     (∀k≤J,∀i:↥E₀.labels,WeightedJetBound (J-k) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^k • (E₀.sharedTargetsFrom R first order scalar k).chartRead i z) (fees k).1) →
     (∀ (j:Fin(p+1)) (i:↥E₀.labels),
-      originalMeanGeometryFee (h:=qFrame) (E₀.equation R i).stress Jm rowFee frameFee inverseFee*
+      originalMeanGeometryFee (h:=qFrame) (E₀.equation R i).stress Jm rowFee 2 inverseFee*
         (((2:ℝ)^(Jm+1)*(2^(Jm+1)*ampMean*ampMean)*(fees j.val).1+
           ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)*lift)≤normalFee j) →
     (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site Jm:ℝ)*
       (∑j:Fin(p+1),normalFee j)≤((normalBook.mean 0).coefficient:ℝ)*site.δ^(-1:ℝ) →
-    ∀(total:ℝ),0<total → 3*εobs*h^(9/8:ℝ)+changeFee≤total →
+    h≤h₀ → 0≤εobs →
+    ∀ commonCost:ℝ,0≤commonCost →
+      budget*(forcingTransitionPrice (site.transition N) N*H)≤commonCost →
+      (3*εobs+2*commonCost)*h₀^(3*blockExponent stage/8192)≤h₀^(blockExponent stage/4096) →
     ∃ (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
       (imag:∀a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a))),
       (∀a,(replacement a).count=1 ∧ (replacement a).wavelength (slot a)=(d:ℝ)^2 ∧
@@ -13151,12 +13235,13 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
         (keep a.1 →
           ((replacement a).realField (slot a)=∑q∈Finset.range (ℓ+1),mag a • F a q) ∧
           ((replacement a).imagField (slot a)=∑q∈Finset.range (ℓ+1),mag a • D a q))) ∧
+      (∀ a:Address,keep a.1→0≤mag a ∧ (mag a)^2≤occupancyFee*h₀^(-((n:ℝ)*physicalPar.β))) ∧
       let mean:=E₀.triangleMeanFrom R first order p scalar (d:ℝ)
       let P:=chargedReturnedBand replacement slot imag mean
       (finiteNormalMean Finset.univ (E₀.retunedMeanFields R first order p scalar (d:ℝ))).field=P.normal.field ∧
       Nonempty (SpatialNormalMeanSources (q:=qFrame) j₀ dual basis site phase wave stage gradeOut rates normalBook
         (0:Fin 2).castSucc (Fintype.card (Fin(p+1)×↥E₀.labels)) (E₀.retunedMeanFields R first order p scalar (d:ℝ)) 0) ∧
-      PhysicalBand.Priced site (P.defect site first.tensorField) N d total ∧
+      PhysicalBand.Priced site (P.defect site first.tensorField) N d (h₀^(blockExponent stage/4096)) ∧
       let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
       let signedTotal:=gaussianProjectionFactor site.atlas site.window site.closed site.inside gradeOut*
         signCost*Real.sqrt (countFee*occupancyFee)
@@ -13176,16 +13261,41 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
   intro d prim atoms ix Station nativeAtoms Address original h₀ b center owner keep O halo support jac k A scale
     returnFee H budget changeFee mag short thin F D plainF plainD nodes fit signCost movementCost occupancyFee
     signNN movementNN occupancy terminal
-    Jm v₀ count ampMean primaryFee lift meanOrder meanRows meanFrame meanInverse targets meanCosts meanBudget total totalPos spent
+    Jm v₀ count ampMean primaryFee lift meanOrder seen roomRead purchased targets meanCosts meanBudget
+    clockLe errorNN commonCost commonNN paidCommon smallness
+  let total:=h₀^(blockExponent stage/4096)
+  have totalPos:0<total:=Real.rpow_pos_of_pos site.positive _
+  have analyticDecay:h^(9/8:ℝ)≤h₀^(3*blockExponent stage/8192):=
+    (Real.rpow_le_rpow hp.le clockLe (by norm_num)).trans
+      (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [blockExponent_le stage]))
+  have spendCommon:changeFee≤commonCost*h₀^(3*blockExponent stage/8192):=
+    mul_le_mul_of_nonneg_right paidCommon (Real.rpow_nonneg site.positive.le _)
+  have spent:3*εobs*h^(9/8:ℝ)+changeFee≤total:=by
+    apply le_trans _ smallness
+    have angular:=mul_le_mul_of_nonneg_left analyticDecay (mul_nonneg (by norm_num:0≤(3:ℝ)) errorNN)
+    have extra:=mul_nonneg commonNN (Real.rpow_nonneg site.positive.le (3*blockExponent stage/8192))
+    nlinarith only [angular,spendCommon,extra]
+  have allocated:=E₀.paid_allocated_mean_rows R (Jm+1) rowObserver seen v₀
+    (128*(w:ℝ)) rowFee inverseFee roomRead purchased
+  have floor (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain) :=
+    ReachedGaussianPartition.RetunedAdjacentSlot.polynomial_floor R (slotPrice i a z)
+  let loweredObserver:=fun j=>if j=stage then N else observer j
+  have angularLow:=inventory.at_stage_order stage N observes
+  have exactOrder:N≤loweredObserver stage:=by simp only [loweredObserver,if_pos rfl,le_refl]
+  have reserveLow : (r*site.amplitude^physicalPar.β)^(degree stage+1)*physicalMomentPairFee site.atlas
+      ⟨site.window,site.closed,site.inside⟩ p (loweredObserver stage) (degree stage)
+      (∑o:L,Fintype.card (installedBank.Label o true)) par rate value mass (angleCost stage) coord positive fees
+      ≤εobs*h^(9/8:ℝ):=by
+    simpa only [loweredObserver,if_pos rfl] using reserve
   obtain ⟨replacement,slot,imag,fieldData,normalEq,normalSource,defect,_,_,_⟩ :=
-    inventory.retuned_signed_defect_of_placed_visits installedBank par physicalPar hp radiusEq E₀ first
-      order p N J slots gridOrder observes shape scalar rate value mass positive εobs fees counted trace values
+    angularLow.retuned_signed_defect_of_placed_visits installedBank par physicalPar hp radiusEq E₀ first
+      order p N J slots gridOrder exactOrder shape scalar rate value mass positive εobs fees counted trace values
       w v withinRoom bumps siteSmall one sources x xPhys band coarse sameν clock admitted floor within step mesh arity layout
-      packets reserve joint gaussian massOne hOne charts cover spatial angle whole collar sheets sheetCount massCap sheetCap
+      packets reserveLow joint gaussian massOne hOne charts cover spatial angle whole collar sheets sheetCount massCap sheetCap
       massBound sheetBound physicalAdmitted ℓ fee solution feeNN solNN initial P₀ nominal firstCost projectionCost freq
-      init p0 nomNN f0 pr0 dual basis phase wave gradeOut ν₀ rates normalBook loss rowFee frameFee inverseFee inverseNN
-      normalFee normalNN short thin F D plainF plainD nodes meanOrder meanRows meanFrame meanInverse
-      targets meanCosts meanBudget total totalPos spent
+      init p0 nomNN f0 pr0 dual basis phase wave gradeOut (rowObserver+513) rates normalBook loss rowFee 2 inverseFee inverseNN
+      normalFee normalNN short thin F D plainF plainD nodes meanOrder (fun i=>(allocated i).1)
+      (fun i=>(allocated i).2.1) (fun i=>(allocated i).2.2) targets meanCosts meanBudget total totalPos spent
   have sameβ : h₀^physicalPar.β=h^par.β :=
     mul_left_cancel₀ (ne_of_gt (δpos.trans_le δsmall)) radiusEq
   have spacing:(step:ℝ)=(d:ℝ)*h₀^physicalPar.β := by rw [mesh,clock,sameβ]; rfl
@@ -13204,7 +13314,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     have hpβ:=Real.rpow_pos_of_pos site.positive physicalPar.β
     have dm:=div_le_div_of_nonneg_right dLeB hpβ.le
     linarith only [dm,thin,w.property]
-  have measured:=E₀.charged_scheduled_retuned_readout R first physicalPar order p gradeOut J (degree stage) slots scalar fees
+  have measured:=E₀.charged_scheduled_retuned_readout_with_mag R first physicalPar order p gradeOut J (degree stage) slots scalar fees
     w v d step bumps whole spacing dPrev meshFit dFit short haloFit (fun i↦(collar i).trans inter_subset_left)
     sheets sheetCount massCap sheetCap massBound sheetBound (fun i a j hj↦sources j (hj.trans (by omega)) i a)
     arity layout (fun a:Station↦packets a.1 (ix a.1 a.2)) signCost movementCost occupancyFee
@@ -13213,7 +13323,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
       obtain ⟨narrow,paid⟩:=terminal a ha
       have nonneg:0≤mag a:=mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
       exact ⟨narrow,paid (mag a) nonneg _ _ ((fieldData a).2.2.2.2 ha).1 ((fieldData a).2.2.2.2 ha).2⟩)
-  exact ⟨replacement,slot,imag,fieldData,normalEq,normalSource,defect,measured⟩
+  exact ⟨replacement,slot,imag,fieldData,measured.1,normalEq,normalSource,defect,measured.2⟩
 
 #print axioms OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_motion_of_placed_visits
 
