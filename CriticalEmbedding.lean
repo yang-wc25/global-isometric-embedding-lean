@@ -8718,30 +8718,19 @@ no dependence on a failed state, a booked node, or the scalar flight. -/
 /-- Buy and run the actual high-order ordinary tape on every selected
 clock of the original joint draw. The same field ratio and point enter
 both the spectral inverse and the physical wide-room profile recurrence. -/
-theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_nodes [DecidableEq L]
+def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead [DecidableEq L]
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
-    (rPos:0<r) (positive:∀q:S,q≠0→0<met q q)
-    {aperture sectionFee gramFee:ℝ} (enterA:δ₁≤aperture)
-    (sectionNN:0≤sectionFee) (sectionPay:cbk.RadialSectionPrice aperture sectionFee)
-    (gramNN:0≤gramFee) (gramPay:cbk.RadialOrdinaryPrice aperture gramFee true)
-    (αCost:ℕ→ℝ) (αNN:∀J,0≤αCost J)
-    (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
+    (gramFee:ℝ) (αCost:ℕ→ℝ) (floor cap:ℝ) (lower:0<floor)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (ℓ J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice:ℝ)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+    (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
+    (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1)
+    (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos) : Prop :=
     let inverse:=ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
     let action:=ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
-    ∀ {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (angle:par.η<blockExponent stage/400000)
-      (ℓ J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
-      (high:∀q,J+1≤grade q) (hgrades:∀q≤ℓ+1,grade q≤need)
-      (ladder:∀q<ℓ+1,ordinaryNativeProfileSourceOrder inverse action (grade (q+1))+2+pTail≤grade q)
-      (moments:blockExponent stage/640≤(pTail:ℝ)*par.β)
-      (cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice:ℝ)
-      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (fastImm:0<fastCG) (fastNonneg:0≤fastG)
-      (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
-      (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
-      (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
-      (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀),
-    ∃ (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos),
-      0≤initial ∧ (∀q,0≤solution q ∧ solution q≤fee q) ∧
-      ∀ (p:PhysicalIterationState (n:=n) (M:=M)) (phase:L→Key→X→ℝ) (wave:L→Key→ℝ)
+    ∀ (p:PhysicalIterationState (n:=n) (M:=M)) (phase:L→Key→X→ℝ) (wave:L→Key→ℝ)
         (analytic:PhysicalAnalyticState ag centers scale blocks metric Fstar μ L₀ α₀ guard stage p),
       let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
         par.β par.beta_pos.le par.fine_width p phase wave
@@ -8909,7 +8898,34 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
     ∀ y∈O,
       ‖plainF (e.symm y)-old.realPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
-      ‖plainH (e.symm y)-old.imagPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) := by
+      ‖plainH (e.symm y)-old.imagPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024)
+
+theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_nodes [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (rPos:0<r) (positive:∀q:S,q≠0→0<met q q)
+    {aperture sectionFee gramFee:ℝ} (enterA:δ₁≤aperture)
+    (sectionNN:0≤sectionFee) (sectionPay:cbk.RadialSectionPrice aperture sectionFee)
+    (gramNN:0≤gramFee) (gramPay:cbk.RadialOrdinaryPrice aperture gramFee true)
+    (αCost:ℕ→ℝ) (αNN:∀J,0≤αCost J)
+    (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
+    let inverse:=ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
+    let action:=ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
+    ∀ {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (angle:par.η<blockExponent stage/400000)
+      (ℓ J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
+      (high:∀q,J+1≤grade q) (hgrades:∀q≤ℓ+1,grade q≤need)
+      (ladder:∀q<ℓ+1,ordinaryNativeProfileSourceOrder inverse action (grade (q+1))+2+pTail≤grade q)
+      (moments:blockExponent stage/640≤(pTail:ℝ)*par.β)
+      (cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice:ℝ)
+      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (fastImm:0<fastCG) (fastNonneg:0≤fastG)
+      (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+      (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
+      (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+      (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀),
+    ∃ (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos),
+      0≤initial ∧ (∀q,0≤solution q ∧ solution q≤fee q) ∧
+      installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ J grade need pTail
+        cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice ag win centers scale scaleSmall blocks metric
+        Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution enter := by
   intro inverse action
   obtain ⟨cost,costNN,tapes⟩:=
     installedBank.prepaid_charged_scheduled_node_kernel_tapes floor cap lower upper
@@ -8930,6 +8946,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
   let enter:OffsetPos:=⟨min (enterProfile:ℝ) (min (enterStart:ℝ) enterMatch),
     lt_min enterProfile.property (lt_min enterStart.property enterMatch.property)⟩
   refine ⟨initial,fee,solution,enter,init,paid,?_⟩
+  unfold OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead
   intro pCurrent phase wave analytic site owner R partition trace h1 henter σpos σunit Clock _ d bandExp coarse exactWidth clock u uUnit width roomWidth bumps siteSmall
     rows steps order degree slots arity shape packets halo haloNN Node center own zone ratio draw safe std gauss cut admitted
     band i slot l thisStep d₀ key atoms P N yc j c t α hc field pt ξ h ε b O χ weighted H₀ Q chirp K
