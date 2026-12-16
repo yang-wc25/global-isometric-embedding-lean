@@ -4932,7 +4932,9 @@ theorem physicalPacket_of_paid_native_split_exit
     (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
     (raw₂ raw₃ : Fin 3 → MixedInverseRates) (cost₂ cost₃ : NativeGridSeedCosts)
     {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃]
-    (observed : QuarticBlockPrices B registeredNativeBlockComparison registeredNativeBlockVelocity) :
+    (observed : ∀ k, (B.block k).grade=Checks.outputGrade (blockExponent k) ∧
+      (B.block k).comparisonPrice=registeredNativeBlockComparison k ∧
+      (B.block k).velocityPrice=registeredNativeBlockVelocity k) :
     let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
     let m := (B.block (r+1)).grade
     let installed := site.withMaterialPhases phase wave
@@ -4951,9 +4953,9 @@ theorem physicalPacket_of_paid_native_split_exit
   have budget : 4*(16:ℝ) ≤ (B.block r).velocityPrice ∧
       4*16+(2:ℝ)^(B.block (r+1)).grade*(10*16^2) ≤ (B.block r).comparisonPrice := by
     constructor
-    · rw [(observed r).2.2.2]
+    · rw [(observed r).2.2]
       norm_num [registeredNativeBlockVelocity,quarticBlockVelocityPrice,registeredNativeComponentSlots_sum]
-    · rw [(observed r).2.2.1,(observed (r+1)).1]
+    · rw [(observed r).2.1,(observed (r+1)).1]
       norm_num [registeredNativeBlockComparison,quarticBlockComparisonPrice,registeredNativeComponentSlots_sum]
   refine physicalQuarticPacketSolve_of_two_widths A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p
     windows U.weight second.output.weight third.output.weight last budget ?_ ?_ ?_ fourth
