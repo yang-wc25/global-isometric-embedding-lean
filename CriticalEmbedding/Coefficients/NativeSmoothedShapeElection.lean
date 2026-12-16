@@ -4429,9 +4429,10 @@ def ReachedGaussianPartition.initialTarget : ReachedGaussianTarget R E₀ where
 
 /-- Read the same newly formed global tensor back into every old chart
 through its own buffer. Each buffer equals one on that entire room. -/
-def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M))
-    (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
-      ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target) : ReachedGaussianTarget R E₀ where
+def ReachedGaussianPartition.readTargetInNativeCharts
+    (T:SymmetricTensorSection (I:=IM) (M:=M))
+    (reg:∀ o:L,ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T.val) (site.chart o).target) :
+    ReachedGaussianTarget R E₀ where
   tensorField := T
   chartRead i z := (R i.val).ground.gate z • (E₀.equation R i).readGlobalMeanTensor T z
   smooth i := by
@@ -4441,11 +4442,25 @@ def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M)
     have read : ContDiffOn ℝ ∞ (N.readGlobalMeanTensor T) R₁.packet.window := by
       rw [N.readGlobalMeanTensor_eq_fixedStressRead]
       exact (integerFeedbackStressRead N.stress).contDiff.comp_contDiffOn
-        ((reg _ (original_mixed_chart_maximal (site:=site) (owner i.val))).mono valid)
+        ((reg (owner i.val)).mono valid)
     exact ground_cut_extension R₁.packet.window R₁.packet.openWindow _ read
       R₁.ground.gate R₁.ground.smoothGate R₁.ground.gateSupport
   same i z hz := by
     rw [((R i.val).ground.plateau z (subset_closure hz)).eq_of_nhds,one_smul]
+
+def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M))
+    (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target) : ReachedGaussianTarget R E₀ :=
+  E₀.readTargetInNativeCharts R T
+    (fun o↦reg _ (original_mixed_chart_maximal (site:=site) o))
+
+def ReachedGaussianPartition.readTargetOfForcingJet
+    (T:SymmetricTensorSection (I:=IM) (M:=M)) {J:ℕ} {v:{t:ℝ//0<t}} {C:ℝ}
+    (paid:∀ o:L,ForcingJet J v (site.chart o).target (site.obs o)
+      (chartTensorField (site.chart o) T.val) C) : ReachedGaussianTarget R E₀ :=
+  E₀.readTargetInNativeCharts R T (fun o↦(paid o).smooth)
+
+#print axioms ReachedGaussianPartition.readTargetOfForcingJet
 
 variable (H₁:ReachedGaussianTarget R E₀)
 
@@ -41215,11 +41230,9 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                 (by obtain ⟨_,_,_,_,_,_,_,_,hλ,_⟩:=quote.numbers; exact hλ) (half_pos quote.margin_pos)
              ∀ (order:ℕ) (v:{t:ℝ // 0<t}),(v:ℝ)≤(w:ℝ) →
              ∀ (T:SymmetricTensorSection (I:=IM) (M:=M))
-                (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
-                  ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target),
-             (∀o,ForcingJet depth v (site.chart o).target (site.obs o)
-                  (chartTensorField (site.chart o) T.val) 1) →
-             let first:=E₀.readTarget R T reg
+                (input:∀o,ForcingJet depth v (site.chart o).target (site.obs o)
+                  (chartTensorField (site.chart o) T.val) 1),
+             let first:=E₀.readTargetOfForcingJet R T input
              let history:=E₀.sharedTargetsFrom R first order retunedScalar
              let G:=E₀.gaussian R order
              (∀(i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain),
@@ -41228,6 +41241,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                WeightedJetBound (depth-k) v O (fun z=>(v:ℝ)^k • (history k).chartRead i z) (price k).1 ∧
                ∀ a,WeightedJetBound (depth-k) v O
                  (fun z=>(v:ℝ)^k • (history k).densityRead R E₀ order k retunedScalar i a z) (price k).2) ∧
+             (∀ (i:↥E₀.labels) (Z:Set Model),Z⊆(R i.val).packet.window →
+               (R i.val).packet.JointCoefficientPrice depth v Z joint) ∧
              ∀ p≤depth,∀ (schedulePar:PhysicalFeedbackParameters n stage) {x:ℝ}
                (band:x=blockExponent stage ∨ x=blockExponent stage+2*schedulePar.β)
                (d space gain:ℝ),0<d → 0≤space → 0<gain →
@@ -41251,8 +41266,16 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                WeightedJetBound (depth-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (birthPrice k).1 ∧
                ∀ a,WeightedJetBound (depth-k) w O
                  (fun z=>(w:ℝ)^k • (target k).densityRead R E₀ order k scalar i a z) (birthPrice k).2) ∧
-             ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain),
-               1≤(target 0).intensities R E₀ 0 scalar i z ((G i).labels z a).1 ((G i).labels z a).2)
+             (∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain),
+               1≤(target 0).intensities R E₀ 0 scalar i z ((G i).labels z a).1 ((G i).labels z a).2) ∧
+             (∀ (i:↥E₀.labels) (Z:Set Model),Z⊆(R i.val).packet.window →
+               (R i.val).packet.JointCoefficientPrice depth w Z joint) ∧
+             ∀ p≤depth,∀ (schedulePar:PhysicalFeedbackParameters n stage) {x:ℝ}
+               (band:x=blockExponent stage ∨ x=blockExponent stage+2*schedulePar.β)
+               (d space:ℝ),0<d → 0≤space → d≤(w:ℝ) →
+                 (d/(w:ℝ))*physicalSharedTailPrice depth birthPrice≤1/2 →
+               ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:(E₀.equation R i).domain),
+                 E₀.RetunedAdjacentSlot R (E₀.initialTarget R) order p scalar schedulePar band d space i a c)
     RadialRetunedSelection density.isSome use
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithOrders
@@ -42870,7 +42893,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         source pde
     · intro keep bill joint boundHi
       constructor
-      · intro depth spent price order prev within T reg input first history G
+      · intro depth spent price order prev within T input first history G
         have high (i:↥E₀.labels) :=
           radial_rows_at_purchase (items i.val).2.2.2.2.2.2.2.2.2.2 keep prev within
         have rawLow (i:↥E₀.labels) :
@@ -42904,7 +42927,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         have floor:=first.prepaid_zero_floor R E₀ order depth prev retunedScalar (retunedUnit stage depth:ℝ) 1
           (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2 depth spent)
           (fun i=>(E₀.equation R i).domain) (fun _=>Subset.rfl) localInput
-        refine ⟨fun i a z=>floor i z z.property a,paid,?_⟩
+        refine ⟨fun i a z=>floor i z z.property a,paid,jointLow,?_⟩
         intro p hp schedulePar x band d space gain dp spaceNN gainPos ratio entered i a c
         let tail:=physicalSharedTailPrice depth price
         let current:=fun s:Fin p=>(price (s.val+1)).2
@@ -42954,17 +42977,30 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
           (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
           (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
           (fun i=>normed i.val) (fun i=>margin i.val) rawLow jointLow initial
-        refine ⟨demand,paid,?_⟩
-        intro i a z
-        let part:=materialChartPart (site.chart (own i.val)) (E₀.part i)
-        have primitive:=(R i.val).divided_material_price_with_floor part (E₀.charts i).1 (E₀.charts i).2.1
-          (E₀.charts i).2.2.1 (slotsOf i.val) order J nativeWidth scalar (unit stage:ℝ) (mean i.val)
-        let N:=E₀.equation R i
-        let A:=E₀.cover R i
-        change 1≤(A z).selected 0 scalar (N.readGlobalMeanTensor (target 0).tensorField z.val)
-          ((G i).labels z a).1 ((G i).labels z a).2
-        rw [E₀.sharedTargets_zero R order scalar]
-        exact primitive.2.1 z (observed i.val z.property) a rfl
+        have floor (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain) :
+            1≤(target 0).intensities R E₀ 0 scalar i z ((G i).labels z a).1 ((G i).labels z a).2 := by
+          let part:=materialChartPart (site.chart (own i.val)) (E₀.part i)
+          have primitive:=(R i.val).divided_material_price_with_floor part (E₀.charts i).1 (E₀.charts i).2.1
+            (E₀.charts i).2.2.1 (slotsOf i.val) order J nativeWidth scalar (unit stage:ℝ) (mean i.val)
+          let N:=E₀.equation R i
+          let A:=E₀.cover R i
+          change 1≤(A z).selected 0 scalar (N.readGlobalMeanTensor (target 0).tensorField z.val)
+            ((G i).labels z a).1 ((G i).labels z a).2
+          rw [E₀.sharedTargets_zero R order scalar]
+          exact primitive.2.1 z (observed i.val z.property) a rfl
+        refine ⟨demand,paid,floor,jointLow,?_⟩
+        intro k hk schedulePar x band d space dp sn fit ratio i a c
+        let current:=fun q:Fin k=>(birthPrice (q.val+1)).2
+        have prefix:=physicalSharedTailPrice_prefix depth birthPrice hk
+        have sumle:(∑q:Fin k,|current q|)≤physicalSharedTailPrice depth birthPrice:=
+          (le_add_of_nonneg_left zero_le_one).trans prefix
+        have actual:(d/(w:ℝ))*(∑q:Fin k,|current q|)≤1/2:=
+          (mul_le_mul_of_nonneg_left sumle (div_nonneg dp.le w.property.le)).trans ratio
+        exact E₀.charged_retuned_slot_of_paid_adjacent_band R (E₀.initialTarget R) order k scalar schedulePar band
+          w d space dp sn fit (fun q=>depth-(q.val+1)) current actual
+          (fun t=>(E₀.equation R t).domain) (fun t l z _=>by
+            simpa only [ReachedGaussianPartition.sharedTargets_zero] using floor t l z)
+          (fun q t l=>(paid (q.val+1) ((Nat.succ_le_of_lt q.isLt).trans hk) t).2 l) i a c c.property
 
 /-- Use the original early angular moment layout on the packet first selected at
 `r*h^σ`. The count and arities of every reached room satisfy that same layout. -/
