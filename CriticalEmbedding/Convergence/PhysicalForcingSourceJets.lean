@@ -1815,6 +1815,7 @@ theorem exists_metricKernelProjection_field_jet_price {W : Type*}
   obtain ⟨R,right,paid⟩ := sections x hx
   exact outer (row x) R right paid
 
+set_option maxHeartbeats 1200000 in
 /-- The same physical row yields both the projection and its derivative.
 Taking the derivative after the composition estimate would divide by the
 observing width and lose the Picard gain; here the genuine row derivative is
@@ -1864,8 +1865,10 @@ theorem exists_metricKernelProjection_field_and_derivative_price {W : Type*}
     | zero => omega
     | succ k =>
         rw [pow_succ,←norm_iteratedFDeriv_fderiv]
-        exact (mul_le_mul_of_nonneg_right (dr.budget.2.2 k (by omega) x hx) b.property.le).trans
-          (mul_le_of_le_one_right hM unit)
+        calc
+          _ = ((b:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ row) x‖)*(b:ℝ) := by ring
+          _ ≤ Mrow := (mul_le_mul_of_nonneg_right
+            (dr.budget.2.2 k (by omega) x hx) b.property.le).trans (mul_le_of_le_one_right hM unit)
   have good : MapsTo row O Full := fun x hx ↦ onto x hx
   have full := compose b O Z row ho hz reg (dsmooth.comp reg good) scaled (by
     intro x hx
