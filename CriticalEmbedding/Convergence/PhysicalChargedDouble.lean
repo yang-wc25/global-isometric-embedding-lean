@@ -121,6 +121,7 @@ theorem ChargedPhaseLayout.observer_covector
     obtain ⟨p,hp,back⟩ := active
     have target : p∈e.target := by
       have member := (src a).target (inside hp)
+      change p ∈ (src a).chart.target at member
       rw [eq] at member
       exact member
     exact back ▸ e.map_target target
