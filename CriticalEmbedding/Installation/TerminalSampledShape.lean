@@ -1,3 +1,4 @@
+import CriticalEmbedding.Installation.TerminalFrameTransport
 import CriticalEmbedding.Installation.TerminalPerturbedShell
 import CriticalEmbedding.Installation.TerminalParameterMasks
 import CriticalEmbedding.Installation.TerminalSignedCells
@@ -271,41 +272,6 @@ local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds 
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 
 open Installation.PulseStageMetricBudget
-
-private theorem old_frame_strength_smooth_of_columns
-    {n p q : ℕ} (fr : OldFrame n p q) {O : Set (CriticalEmbedding.E n)}
-    (hO : IsOpen O) {C : ℝ} (hC : 1 ≤ C)
-    (axisSmooth : ∀ r, ContDiffOn ℝ ∞
-      (fun x => fr.frame x (EuclideanSpace.single r (1:ℝ))) O)
-    (cutSmooth : ∀ r, fr.kind r = .ordinary → ContDiffOn ℝ ∞ (fr.cutoff r) O)
-    (cutRange : ∀ r x, x ∈ O → fr.kind r = .ordinary →
-      0 ≤ fr.cutoff r x ∧ fr.cutoff r x ≤ 1) :
-    ContDiffOn ℝ ∞ (fun x => (fr.frame x).toContinuousLinearMap) O ∧
-    ContDiffOn ℝ ∞ (terminalHeldStrength fr C) O := by
-  have zeroJet {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-      {g : CriticalEmbedding.E n → E} (sm : ContDiffOn ℝ ∞ g O)
-      (bound : ∀ x ∈ O, ‖g x‖ ≤ 1) :
-      JetBudget 0 DonorGramJets.nativeScale O O g 1 := by
-    refine ⟨sm.of_le (by simp),zero_le_one,?_⟩
-    intro d hd x hx
-    have hd₀ : d = 0 := by omega
-    subst d
-    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using bound x hx
-  have raw0 : TerminalOldOperatorMaterials 0 O O fr (fun _ => 1) (fun _ => 1) := {
-    basisSmooth := axisSmooth
-    basisJet := fun r => zeroJet (axisSmooth r) (fun x _ => by
-      rw [(fr.frame x).norm_map]
-      have unit : ‖EuclideanSpace.single r (1:ℝ)‖ = 1 := by
-        simpa only [EuclideanSpace.basisFun_apply] using
-          (EuclideanSpace.basisFun (Fin q) ℝ).norm_eq_one r
-      exact unit.le)
-    cutoffSmooth := cutSmooth
-    cutoffJet := fun r hr => zeroJet (cutSmooth r hr) (fun x hx => by
-      obtain ⟨lo,hi⟩ := cutRange r x hx hr
-      simpa only [Real.norm_eq_abs,abs_of_nonneg lo] using hi) }
-  exact ⟨(raw0.unweighted hO Subset.rfl).1,(raw0.held hO Subset.rfl hC).1⟩
-
-#print axioms old_frame_strength_smooth_of_columns
 
 include hh in
 private theorem funded_room_old_frame_strength_smooth
@@ -1467,34 +1433,6 @@ private theorem native_finite_paired_owner_windows
 
 
 
-/-- A finite-index transport acts on both the old frame and the actual
-packet before the reader is applied. The equality is of whole functions. -/
-private theorem native_room_recipe_index
-    {n₁ m₁ k₁ q₁ a₁ b₁ : ℕ} {M₁ Rest₁ Reg Res Ord Mode Site₁ : Type*}
-    [Fintype Reg] {W : CriticalEmbedding.E n₁ → Type*}
-    [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)] [∀ x,CompleteSpace (W x)]
-    (h : a₁=b₁) (names₁ : Fin q₁≃Fin m₁⊕(Unit⊕Rest₁))
-    (data₁ : Recipe M₁ m₁ k₁) (cutoff : Fin m₁→M₁→ℝ)
-    (inv : CriticalEmbedding.E n₁→M₁) (point : CriticalEmbedding.E n₁→CriticalEmbedding.E n₁)
-    (axes : CriticalEmbedding.E n₁→CriticalEmbedding.E q₁→ₗᵢ[ℝ] CriticalEmbedding.E a₁)
-    (pulse : M₁→CriticalEmbedding.E a₁)
-    (T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n₁) W)
-    (H : SlowDebit.FourPartData Ord Res (Fin (m₁+1)) Mode Site₁ (CriticalEmbedding.E n₁))
-    (L : ∀ x,WithLp 2 (CriticalEmbedding.E (m₁+1)×W x)→ₗᵢ[ℝ] CriticalEmbedding.E a₁)
-    (strength₁ : ℝ) (center : CriticalEmbedding.E n₁) (scale : Scale) :
-    let J₀ := blockIndexIsometry h
-    let F := recipeTerminalFrame names₁ data₁ cutoff inv point axes pulse
-    let F' := recipeTerminalFrame names₁ data₁ cutoff inv point
-      (fun y => J₀.toLinearIsometry.comp (axes y)) (fun x => J₀ (pulse x))
-    let packet := carriedMainPacket T H L id
-    let packet' := carriedMainPacket T H (fun x => J₀.toLinearIsometry.comp (L x)) id
-    (fun y => F'.model strength₁ point y+
-      readTensor (F'.reader strength₁ y) (packetAcceleration packet' center scale y)) =
-      (fun y => F.model strength₁ point y+
-        readTensor (F.reader strength₁ y) (packetAcceleration packet center scale y)) := by
-  subst b₁
-  rfl
-
 /-- The original-coordinate full model uses the same seed, installed
 ordinary stages, incoming pulse, Fourier table and material parameter. -/
 private def nativeRoomOriginalModel (i : «ι») (a : M) (center : Model) : Model→Shape :=
@@ -1503,7 +1441,7 @@ private def nativeRoomOriginalModel (i : «ι») (a : M) (center : Model) : Mode
   let frame := recipeTerminalFrame names innerData fraction inv point
     (fun y => recipeCarriedAxes initial (seeds.original a) (st (bCount+1)) originalCarry (inv (point y)))
     originalPulse
-  let packet := carriedMainPacket (terminalFourierChartData table inv)
+  let packet := fundedCarriedMainPacket (terminalFourierChartData table inv)
     (terminalDebitChartData H₁ inv) (fun v => originalSplit (inv v)) id
   fun y => terminalTensorStressRead material
     (frame.model strength point y+readTensor (frame.reader strength y)
@@ -1525,7 +1463,7 @@ private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (st
   have center_eq : w.center=center := rfl
   have scale_eq : w.scale=terminalWidth := rfl
   have point_eq : w.point=(fun y : Model => center+(terminalWidth:ℝ) • y) := rfl
-  have main_eq : w.main=carriedMainPacket (terminalFourierChartData table (pull i))
+  have main_eq : w.main=fundedCarriedMainPacket (terminalFourierChartData table (pull i))
       (terminalDebitChartData H₁ (pull i))
       (fun v => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp (originalSplit ((pull i) v))) id := rfl
   have frame_eq := measured_polar_frame_eq «D» raw z m ρ θ ds χ ε strength weight weak fields
@@ -1537,7 +1475,7 @@ private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (st
         (packetAcceleration w.main w.center w.scale y)))=originalModel i a center
   rw [frame_eq]
   simp only [cost_eq,center_eq,scale_eq,point_eq,main_eq]
-  have exact_tensor := native_room_recipe_index (inventory_target_size «D» h₇)
+  have exact_tensor := native_room_recipe_index (inventory_target_size «D»)
     names innerData fraction (pull i) (fun y : Model => center+(terminalWidth:ℝ) • y)
     (fun y => recipeCarriedAxes initial (seeds.original a) (st (bCount+1)) originalCarry
       ((pull i) (center+(terminalWidth:ℝ) • y)))
