@@ -9929,7 +9929,7 @@ theorem OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw.at_paid_parti
     (draw:bank.ChargedScheduledGridDraw levels dual basis ε₀ dᵥ exponent
       (∑ i, Fintype.card (bank.Label i true)) bank.momentArityBound inverseBound gain single pair)
     {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (site:MixedPhysicalSite Key L n M)
+    {site:MixedPhysicalSite Key L n M}
     (own:M→L) (R:∀ p:M,OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
       (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
       (r*site.amplitude^par.β) p) (E₀:ReachedGaussianPartition R)
@@ -16793,13 +16793,21 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
     (bookFee:ℕ→ℝ) (bookFeeOne:∀ k,1≤bookFee k) (levels:ℕ→ℕ) (levelsPos:∀ k,0<levels k)
     (depthPaid:∀k,(9/8:ℝ)≤(blockExponent k/4096)*levels k)
     (degreeAt:ℕ→ℕ) (taylorCost:ℝ) (taylorNN:0≤taylorCost)
-    (detPrice:ℕ→{v:ℝ//0<v}) (charges:RegisteredRadialCharges) :=
+    (detPrice:ℕ→{v:ℝ//0<v})
+    (ε₀:ℝ) (thinPos:0<ε₀) (dᵥ:ℕ) (exponent:{v:ℝ//0<v})
+    (inverseBound gain:ℝ) (single pair:ℝ≥0) (invOne:1≤inverseBound)
+    (chartPaid:chargedReferenceJacobianPrice atlas geometry≤inverseBound)
+    (draw:installedBank.ChargedScheduledGridDraw levels dual gridBasis ε₀ dᵥ exponent
+      (∑i:L,Fintype.card (installedBank.Label i true)) installedBank.momentArityBound inverseBound gain single pair)
+    (transfer:ℕ→ℝ→ℝ→ℝ→ℝ≥0) :=
   let grade:=fun k=>Checks.outputGrade (blockExponent (k+1))
   let par:=fun k=>nativeRegisteredTwoTierSampling n k (grade k) (countLoss k)
   let terminal:=fun k=>max (quarticFeedbackBase (grade k) (nativeGridFeedbackDepth n k) 0)
     (max (grade k) (quarticFeedbackSourceOrder (grade k) (nativeGridFeedbackDepth n k) 0))
   fun (paidOrder:∀k,nativeRetunedHistoryOrder (par k) (levelsPos k) (terminal k) 1≤angleOrder k)
-      (paidDegree:∀k,⌈6/CriticalEmbedding.Feedback.stepExponent (par k) (levels k)⌉₊≤degreeAt k) =>
+      (paidDegree:∀k,⌈6/CriticalEmbedding.Feedback.stepExponent (par k) (levels k)⌉₊≤degreeAt k)
+      (gap:∀k,12*(n:ℝ)*((par k).β+(par k).β+(par k).β) <
+        min ((par k).η-(par k).β) ((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β)) =>
     let L₀:=flight.choose
     let α₀:=flight.choose_spec.choose
     let room:=flight.choose_spec.choose_spec.choose
@@ -16819,6 +16827,16 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
     let reserve:=layouts.choose_spec.choose
     let velocityAt:=layouts.choose_spec.choose_spec.choose
     let radial:=layouts.choose_spec.choose_spec.choose_spec
+    let reserveNN:=fun k:ℕ=>(⟨(reserve k).toNNReal,
+      Real.toNNReal_pos.mpr (radial.1 k).2.1⟩:{v:ℝ≥0//0<v})
+    let bandExp:=fun (k:ℕ) (i:Fin (levels k))=>blockExponent k+2*((par k).β/(levels k:ℝ))*i.val
+    have range (k:ℕ) (i:Fin (levels k)):bandExp k i∈Icc (blockExponent k) (blockExponent k+2*(par k).β):=
+      native_scheduled_real_clock_range (par k) (levelsPos k) i
+    let chargeBill:=exists_fixed_sampler_scheduled_radial_charges geometry par levels bandExp range dᵥ exponent
+      ε₀ thinPos gap (∑o:L,Fintype.card (installedBank.Label o true)) slots reserveNN
+      (fun _ _ _ _=>single) (fun _ _ _ _=>pair) transfer (fun _ _ _ _=>⟨1/8,by norm_num⟩)
+    let charges:=chargeBill.choose
+    let spendCharge:=chargeBill.choose_spec.2.2
     let angular:=radial.2
     let coord:=angular.choose
     let angleFee:=angular.choose_spec.choose
@@ -16957,7 +16975,49 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                     (physicalUniformThreshold_spec atlas chosen.block caps room roomPos
                       (fun j=>(reached.1 j).1) k).2.2.1)
                 exact limit.trans ((reached.2.2.2.1 k born).1)
-            (caps, PLift.up (And.intro small (And.intro reached admitted)))
+            let atState := fun (k:ℕ) (state:PhysicalIterationState (n:=n) (M:=M))
+                standard first exit low phase wave =>
+              let opened:=reached.2.2.2.2.2 k state standard first exit low phase wave
+              let R:=opened.choose
+              let partition:=opened.choose_spec.choose
+              let pieces:=opened.choose_spec.choose_spec
+              let held:=pieces.2.1
+              let h:=state.amplitude
+              let eps:=if k=0 then (1/8:ℝ) else ceiling k
+              have enteredCharge:h≤(charges.cap atlas geometry (par k) (slow k) (joint k) eps:ℝ):=by
+                by_cases born:k=0
+                · subst k
+                  have initialSmall:h≤h₀:=reached.2.2.1 ▸ first
+                  have live:=(launched.1.2 h state.positive initialSmall).1
+                  have old:=baseline.2.choose_spec.choose_spec.1
+                  simpa only [eps,if_pos rfl,old.1,old.2] using live
+                · have pay:=(reached.2.2.2.1 k born).2 h state.positive exit
+                  simpa only [eps,if_neg born] using pay.1.1
+              let entered:=spendCharge k (slow k) (joint k) eps h state.positive enteredCharge
+              let chart:=original_charged_chart_displacement_near atlas geometry
+              let A:=chart.choose_spec.2.choose
+              let halo:=((A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*h^(blockExponent k/2-(par k).β)
+              let u:OffsetPos:=⟨33*h^(blockExponent k/2-blockExponent k/640)/128,
+                div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos state.positive _)) (by norm_num)⟩
+              have wEq:(1+32:ℝ)*h^(blockExponent k/2-(par k).β-(blockExponent k/640-(par k).β))/128=(u:ℝ):=by
+                rw [show blockExponent k/2-(par k).β-(blockExponent k/640-(par k).β)=
+                  blockExponent k/2-blockExponent k/640 by ring]
+                change (1+32:ℝ)*_ /128=33*_ /128
+                norm_num
+              have roomRadius (x:M):(R x).radius=32*(u:ℝ):=by
+                rw [←wEq,(held.2.2 x).1]
+                ring
+              have reserveEq:(↑(reserveNN k).val:ℝ)=reserve k:=Real.coe_toNNReal (radial.1 k).2.1.le
+              let paid := OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw.at_paid_partition
+                levels dual gridBasis ε₀ dᵥ exponent inverseBound gain single pair draw (par k) _ R partition
+                (fun x=>(pieces.2.2.2.2.1 x).1) u (wEq ▸ held.1) pieces.1 roomRadius
+                (degreeAt k) (slots k) (reserveNN k).val (reserveNN k).property (velocityAt k)
+                (fun i=>pieces.2.2.2.1 i.val)
+                (by simpa only [reserveEq] using (radial.1 k).2.2.2) halo invOne chartPaid
+                ⟨entered.2.1,entered.2.2.1,wEq ▸ entered.2.2.2.1,entered.2.2.2.2.2⟩
+              (R, partition, u, halo, PLift.up (And.intro (admitted k state first exit)
+                (And.intro pieces (And.intro entered paid))))
+            (caps, atState, PLift.up (And.intro small (And.intro reached admitted)))
           (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
             atCenters, PLift.up (And.intro terminalRun baseline.1))
         (held, τ, t, A, fee, atScale, PLift.up installed)
