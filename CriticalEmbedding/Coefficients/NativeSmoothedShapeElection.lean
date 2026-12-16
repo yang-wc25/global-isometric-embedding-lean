@@ -13658,6 +13658,61 @@ theorem physical_band_density_ratio {stage:ℕ} (P:PhysicalFeedbackParameters n 
 /-- Spend the original, fixed amplitude threshold on the solved
 positive grades. The zeroth density is read from the very same table
 and both band sums retain that same scalar, tuple and ground chart. -/
+/-- Spend the measured higher coefficients at the true width ratio.
+This form works for the original wide birth window without interpreting
+it as a subsequent normalized predecessor. -/
+theorem ReachedGaussianPartition.fixed_positive_density_of_paid_ratio (order p:ℕ) (C floor:ℝ)
+    (v:{s:ℝ//0<s}) (d:ℝ) (hd:0≤d)
+    (degree:Fin p→ℕ) (price:Fin p→ℝ) (tail:ℝ)
+    (enough:1+∑s:Fin p,|price s|≤tail) :
+    let G:=E₀.gaussian R order
+    let H:=E₀.sharedTargets R order C
+    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
+    (∀i a (z:(E₀.equation R i).domain),floor≤(H 0).intensities R E₀ 0 C i z
+      ((G i).labels z a).1 ((G i).labels z a).2) →
+    (∀(s:Fin p)(i:↥E₀.labels) a,WeightedJetBound (degree s) v (O i)
+      (fun z=>(v:ℝ)^(s.val+1) • (H (s.val+1)).densityRead R E₀ order (s.val+1) C i a z) (price s)) →
+    (d/(v:ℝ))*tail≤min 1 (floor/2) →
+    ∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+      floor/2≤∑k:Fin (p+1),d^k.val*(H k.val).intensities R E₀ k.val C i z
+        ((G i).labels z a).1 ((G i).labels z a).2 := by
+  classical
+  intro G H O first rows cash i a z
+  have tailOne:1≤tail:=(le_add_of_nonneg_right (Finset.sum_nonneg (fun s _=>abs_nonneg (price s)))).trans enough
+  let ratio:=d/(v:ℝ)
+  have nonneg:0≤ratio:=div_nonneg hd v.property.le
+  have cost:ratio*tail≤min 1 (floor/2):=cash
+  have one:ratio≤1:=(le_mul_of_one_le_right nonneg tailOne).trans (cost.trans (min_le_left _ _))
+  let q:=fun k:ℕ=>(H k).intensities R E₀ k C i z ((G i).labels z a).1 ((G i).labels z a).2
+  have bound (s:Fin p):|d^(s.val+1)*q (s.val+1)|≤ratio*|price s|:=by
+    have val:=((H (s.val+1)).densityRead_spec R E₀ order (s.val+1) C i a).2 z
+    have norm:(v:ℝ)^(s.val+1)*|q (s.val+1)|≤price s:=by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
+        abs_mul,abs_of_nonneg (pow_nonneg v.property.le _),val,q] using
+        (rows s i a).2 0 (Nat.zero_le _) z.val z.property
+    have pow:ratio^(s.val+1)≤ratio:=by
+      rw [pow_succ]
+      exact mul_le_of_le_one_left nonneg (pow_le_one₀ nonneg one)
+    calc
+      |d^(s.val+1)*q (s.val+1)|=ratio^(s.val+1)*((v:ℝ)^(s.val+1)*|q (s.val+1)|):=by
+        rw [abs_mul,abs_of_nonneg (pow_nonneg hd _)]
+        dsimp only [ratio]
+        rw [div_pow]
+        field_simp [pow_ne_zero _ v.property.ne']
+      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _)) (by positivity) nonneg
+  have total:|∑s:Fin p,d^(s.val+1)*q (s.val+1)|≤floor/2:=by
+    rw [←Real.norm_eq_abs]
+    apply (norm_sum_le _ _).trans
+    calc
+      _≤∑s:Fin p,ratio*|price s|:=Finset.sum_le_sum (fun s _=>by simpa only [Real.norm_eq_abs] using bound s)
+      _=ratio*(∑s:Fin p,|price s|):=(Finset.mul_sum ..).symm
+      _≤ratio*tail:=mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans enough) nonneg
+      _≤floor/2:=cost.trans (min_le_right _ _)
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
+  change floor/2≤q 0+∑s:Fin p,d^(s.val+1)*q (s.val+1)
+  linarith only [(abs_le.mp total).1,show floor≤q 0 from first i a z]
+
 theorem ReachedGaussianPartition.fixed_positive_density_on_larger_scale (order p stage:ℕ) (C floor:ℝ)
     (fp:0<floor) (P:PhysicalFeedbackParameters n stage) (b:ℝ) (bnn:0≤b)
     (v:{s:ℝ//0<s}) (h₀:ℝ) (hp:0<h₀)
@@ -13692,37 +13747,7 @@ theorem ReachedGaussianPartition.fixed_positive_density_on_larger_scale (order p
   have cost:ratio*tail≤min 1 (floor/2):=by
     have pr:=physical_band_density_ratio_of_width_le P b bnn h₀ hp hs v length band hd.2
     exact (mul_le_mul_of_nonneg_right pr tnn).trans (by simpa only [mul_assoc,mul_left_comm,mul_comm] using cash)
-  have one:ratio≤1:=(le_mul_of_one_le_right nonneg tailOne).trans (cost.trans (min_le_left _ _))
-  let q:=fun k:ℕ=>(H k).intensities R E₀ k C i z ((G i).labels z a).1 ((G i).labels z a).2
-  have bound (s:Fin p):|d^(s.val+1)*q (s.val+1)|≤ratio*|price s|:=by
-    have val:=((H (s.val+1)).densityRead_spec R E₀ order (s.val+1) C i a).2 z
-    have norm:(v:ℝ)^(s.val+1)*|q (s.val+1)|≤price s:=by
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
-        abs_mul,abs_of_nonneg (pow_nonneg v.property.le _),val,q] using
-        (rows s i a).2 0 (Nat.zero_le _) z.val z.property
-    have pow:ratio^(s.val+1)≤ratio:=by
-      rw [pow_succ]
-      exact mul_le_of_le_one_left nonneg (pow_le_one₀ nonneg one)
-    calc
-      |d^(s.val+1)*q (s.val+1)|=ratio^(s.val+1)*((v:ℝ)^(s.val+1)*|q (s.val+1)|):=by
-        rw [abs_mul,abs_of_nonneg (pow_nonneg hd.1 _)]
-        dsimp only [ratio]
-        rw [div_pow]
-        field_simp [pow_ne_zero _ v.property.ne']
-      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _)) (by positivity) nonneg
-  have total:|∑s:Fin p,d^(s.val+1)*q (s.val+1)|≤floor/2:=by
-    rw [←Real.norm_eq_abs]
-    apply (norm_sum_le _ _).trans
-    calc
-      _≤∑s:Fin p,ratio*|price s|:=Finset.sum_le_sum (fun s _=>by simpa only [Real.norm_eq_abs] using bound s)
-      _=ratio*(∑s:Fin p,|price s|):=(Finset.mul_sum ..).symm
-      _≤ratio*tail:=mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans enough) nonneg
-      _≤floor/2:=cost.trans (min_le_right _ _)
-  rw [Fin.sum_univ_succ]
-  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
-  change floor/2≤q 0+∑s:Fin p,d^(s.val+1)*q (s.val+1)
-  linarith only [(abs_le.mp total).1,show floor≤q 0 from first i a z]
-
+  exact E₀.fixed_positive_density_of_paid_ratio R order p C floor v d hd.1 degree price tail enough first rows cost i a z
 
 theorem ReachedGaussianPartition.fixed_positive_density_from_paid_jets (order p stage:ℕ) (C floor:ℝ)
     (fp:0<floor) (P:PhysicalFeedbackParameters n stage) (b:ℝ) (bnn:0≤b)
