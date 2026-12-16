@@ -1584,7 +1584,7 @@ theorem FiniteGaussianChartRooms.original_preferred_orbit_book
 /-- Carry the nominated nonzero weak right through the first finite choice
 of material charts, both signs, reference rooms and angular sources. All
 subsequent radii use the same selected sources and measures. -/
-theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
+theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates_with_pivot
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
     (regular : OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ
@@ -1606,11 +1606,12 @@ theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
     (haar : ∀ i x d,(law i x d).IsAddHaarMeasure)
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
     (supports : ∀ i x d,IsCompact (support i x d)) :
-    ∃ R>0,∀ r,0<r → r≤R →
+    ∃ R>0,∀ r,0<r → 2*r≤R →
       ∃ book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
         (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
         (∀ i side entry,(book.template i side entry).WeakFloor (nativeWeakOutputRead names)) ∧
-        ∀ i side entry,(book.template i side entry).QuadraticWindows := by
+        (∀ i side entry,(book.template i side entry).QuadraticWindows) ∧
+         ∀ i side entry,(book.template i side entry).ShapePivotRadius (2*r) := by
   classical
   let shell:=fun i=>roomShell basis₀ chart i
   let sg (s:Bool):ℝ:=if s then 1 else -1
@@ -1655,20 +1656,65 @@ theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
     (fun u=>lt_min (positiveRadius u) u.2.2.val.positive) Finset.univ
   refine ⟨R,posR,?_⟩
   intro r pos fit
-  have below (u:I):r≤fee u:=fit.trans (lower u (Finset.mem_univ _))
+  have twiceBelow (u:I):2*r≤fee u:=fit.trans (lower u (Finset.mem_univ _))
+  have below (u:I):r≤fee u := (show r≤2*r by linarith only [pos]).trans (twiceBelow u)
   have cell (u:I):r≤radius u:=(below u).trans (min_le_left _ _)
   let book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
       (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r:=
     {rooms:=fun i _=>J i,cover:=fun i _=>cover i,
      margin:=fun i side entry=>(below ⟨i,side,entry⟩).trans (min_le_right _ _),
      template:=fun i side entry=>(template ⟨i,side,entry⟩).smaller r pos (cell _)}
-  refine ⟨book,?_,?_⟩
+  refine ⟨book,?_,?_,?_⟩
   · intro i side entry
     let u:I:=⟨i,side,entry⟩
     exact (template u).weakFloor_smaller (nativeWeakOutputRead names) (keep u) r pos (cell u)
   · intro i side entry
     let u:I:=⟨i,side,entry⟩
     exact (template u).quadraticWindows_smaller (quadratics u) r pos (cell u)
+  · intro i side entry k z hz X close
+    let u:I:=⟨i,side,entry⟩
+    have buffer : 2*r≤radius u := (twiceBelow u).trans (min_le_left _ _)
+    have paid := (template u).shapePivotRadius_smaller (quadratics u) r pos (cell u)
+    exact paid k z hz X (close.trans buffer)
+
+/-- Carry the nominated nonzero weak right through the first finite choice
+of material charts, both signs, reference rooms and angular sources. All
+subsequent radii use the same selected sources and measures. -/
+theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
+    (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
+    (regular : OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+      radius₁ B imm q)
+    (order : ℕ) (rawRadius κ jets total geometry : ℝ) (hr : 0≤rawRadius) (hk : 0≤κ)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (menus : ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g tensor chart (originalCutoffBody atlas chart)
+        (fun i => originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ tested : Fibre,tested≠0→0<metric tested tested)
+    (coords : Basis (Fin n) ℝ Model)
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (haar : ∀ i x d,(law i x d).IsAddHaarMeasure)
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (supports : ∀ i x d,IsCompact (support i x d)) :
+    ∃ R>0,∀ r,0<r → r≤R →
+      ∃ book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
+        (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
+        (∀ i side entry,(book.template i side entry).WeakFloor (nativeWeakOutputRead names)) ∧
+        ∀ i side entry,(book.template i side entry).QuadraticWindows := by
+  obtain ⟨R,posR,keep⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates_with_pivot
+    (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
+    basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts menus geom
+    smooth hf hd hsf hds solved metric positive coords law haar support supports
+  refine ⟨R/2,half_pos posR,?_⟩
+  intro r pos small
+  obtain ⟨book,weak,quadratics,_⟩ := keep r pos (by linarith only [small])
+  exact ⟨book,weak,quadratics⟩
 
 theorem FiniteGaussianChartRooms.original_preferred_weak_templates
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -1774,6 +1820,63 @@ theorem FiniteGaussianChartRooms.original_rank_recovery_and_sampling
   · intro i w hwin late basis F «near»
     exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
 
+theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling_with_pivot
+    (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
+    (regular : OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+      radius₁ B imm q)
+    (order : ℕ) (rawRadius κ jets total geometry : ℝ) (hr : 0≤rawRadius) (hk : 0≤κ)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (menus : ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g tensor chart (originalCutoffBody atlas chart)
+        (fun i => originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ tested : Fibre,tested≠0→0<metric tested tested)
+    (coords : Basis (Fin n) ℝ Model)
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (haar : ∀ i x d,(law i x d).IsAddHaarMeasure)
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (supports : ∀ i x d,IsCompact (support i x d)) :
+    ∃ r>0,∃ book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
+      (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
+      (∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
+      (∀ i side R,(book.template i side R).QuadraticWindows) ∧
+       (∀ i side R,(book.template i side R).ShapePivotRadius (2*r)) ∧
+      ∃ tol>0,tol≤r ∧
+      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+        (fields:=fields) tensor basis₀ chart r tol ∧
+      originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+        (fields:=fields) tensor basis₀ chart tol := by
+  classical
+  obtain ⟨R,posR,book⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates_with_pivot
+    (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
+    basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts
+    menus geom smooth hf hd hsf hds solved metric positive coords law haar support supports
+  let r := R/2
+  have positiveR : 0<r := half_pos posR
+  let cut (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+    simpa only [←charts i] using atlas.supportCutoff i
+  obtain ⟨δ₁,hδ,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
+    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (bounded:=fun h x => (fields.2.1 h x).2) (j:=tensor) g imm old href regular order rawRadius κ
+    jets total geometry hr hk chart (originalCutoffBody atlas chart)
+    (fun i => originalCutoffBody_compact atlas chart i (cut i))
+    (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
+    names metric positive coords r positiveR
+  obtain ⟨chosen,weak,quadratics,pivot⟩:=book r positiveR (by dsimp only [r]; linarith)
+  refine ⟨r,positiveR,chosen,weak,quadratics,pivot,min r δ₁,lt_min positiveR hδ,min_le_left _ _,?_,?_⟩
+  · intro i w hwin late basis F «near» v null unit
+    exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
+  · intro i w hwin late basis F «near»
+    exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
+
 theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
@@ -1805,28 +1908,12 @@ theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
         (fields:=fields) tensor basis₀ chart r tol ∧
       originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
         (fields:=fields) tensor basis₀ chart tol := by
-  classical
-  obtain ⟨r,positiveR,book⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
-    (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
-    basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts
-    menus geom smooth hf hd hsf hds solved metric positive coords law haar support supports
-  let cut (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
-    simpa only [←charts i] using atlas.supportCutoff i
-  obtain ⟨δ₁,hδ,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x => (fields.2.1 h x).2) (j:=tensor) g imm old href regular order rawRadius κ
-    jets total geometry hr hk chart (originalCutoffBody atlas chart)
-    (fun i => originalCutoffBody_compact atlas chart i (cut i))
-    (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
-    names metric positive coords r positiveR
-  obtain ⟨chosen,weak,quadratics⟩:=book r positiveR le_rfl
-  refine ⟨r,positiveR,chosen,weak,quadratics,min r δ₁,lt_min positiveR hδ,min_le_left _ _,?_,?_⟩
-  · intro i w hwin late basis F «near» v null unit
-    exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
-  · intro i w hwin late basis F «near»
-    exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
+  obtain ⟨r,hr,book,weak,quadratics,_,tol,ht,fit,recovery,rank⟩ :=
+    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling_with_pivot
+      (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
+      basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts menus geom
+      smooth hf hd hsf hds solved metric positive coords law haar support supports
+  exact ⟨r,hr,book,weak,quadratics,tol,ht,fit,recovery,rank⟩
 
 theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -21027,6 +21114,68 @@ def OriginalQuadraticFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
       ∃ physical>0,∃ γ>0,∃ scalar>0,A.FixedMomentQuoteFamily tolerance physical γ scalar ∧
         ∀ i side room,(book.template i side room).QuadraticWindows
 
+def OriginalQuadraticFixedMomentSamplingAtWithPivot (radius tolerance:ℝ) : Prop :=
+  originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart radius tolerance ∧
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart tolerance ∧
+  ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
+    ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤radius,∃ A:book.Anchors δ₁ hδ small,
+      tolerance≤δ₁/8 ∧ A.PrepaidGaussianBounds 3 ∧
+      (∀ J:ℕ,∃ p>0,∀ a∈Icc 0 radius,book.AngularHaarJets δ₁ 3 a J p) ∧
+      ∃ physical>0,∃ γ>0,∃ scalar>0,A.FixedMomentQuoteFamily tolerance physical γ scalar ∧
+        (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+        ∀ i side room,(book.template i side room).ShapePivotRadius (2*radius)
+
+theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance_with_pivot
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    : ∃ radius>0,∃ tolerance>0,tolerance≤radius ∧
+      OriginalQuadraticFixedMomentSamplingAtWithPivot (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+      (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) radius tolerance := by
+  obtain ⟨r,hr,book,weak,quadratics,pivot,initial,hi,ir,recover,rank⟩:=
+    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling_with_pivot (tensor:=j₀) (names:=names)
+      (spray:=spray) (q:=q) (seed:=seed) (fields:=fields) basis₀ href imm old regular order
+      rawRadius κ jets total geometry rawPos hk chart charts menus geom smooth hf hd hsf hds solved
+      met positive eb laws haar bodies compact
+  obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
+    book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
+      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
+  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
+    small hr hλ (show 0<r^2 by positivity) gaussian
+  obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
+  let tolerance:=min initial (δ₁/8)
+  have early:tolerance≤initial:=min_le_left _ _
+  have ht:0<tolerance:=lt_min hi (div_pos hδ (by norm_num))
+  obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
+    charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
+    (min_le_right _ _) first coord
+  refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
+    book,δ₁,hδ,small,A,min_le_right _ _,paid,uniform,physical,hphys,γ,hγ,scalar,hs,quotes,quadratics,pivot⟩
+  · intro i w hw x late frame nominal F close
+    exact recover i w hw late frame F (close.trans early)
+  · intro i w hw x late frame nominal F close
+    exact rank i w hw late frame F (close.trans early)
+
 theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
     (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
@@ -21048,30 +21197,15 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
     : ∃ radius>0,∃ tolerance>0,tolerance≤radius ∧
       OriginalQuadraticFixedMomentSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
       (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) radius tolerance := by
-  obtain ⟨r,hr,book,weak,quadratics,initial,hi,ir,recover,rank⟩:=
-    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling (tensor:=j₀) (names:=names)
-      (spray:=spray) (q:=q) (seed:=seed) (fields:=fields) basis₀ href imm old regular order
-      rawRadius κ jets total geometry rawPos hk chart charts menus geom smooth hf hd hsf hds solved
-      met positive eb laws haar bodies compact
-  obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
-    book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
-      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
-  obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
-    small hr hλ (show 0<r^2 by positivity) gaussian
-  obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
-  let tolerance:=min initial (δ₁/8)
-  have early:tolerance≤initial:=min_le_left _ _
-  have ht:0<tolerance:=lt_min hi (div_pos hδ (by norm_num))
-  obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
-    charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
-    (min_le_right _ _) first coord
-  refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
-    book,δ₁,hδ,small,A,min_le_right _ _,paid,uniform,physical,hphys,γ,hγ,scalar,hs,quotes,quadratics⟩
-  · intro i w hw x late frame nominal F close
-    exact recover i w hw late frame F (close.trans early)
-  · intro i w hw x late frame nominal F close
-    exact rank i w hw late frame F (close.trans early)
+  obtain ⟨r,hr,tol,ht,fit,orbit,recover,rank,book,δ₁,hδ,small,A,cap,paid,uniform,
+    physical,hphys,γ,hγ,scalar,hs,quotes,quadratics,_⟩ :=
+    FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance_with_pivot
+      (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (names:=names)
+      (laws:=laws) (bodies:=bodies) (atlas:=atlas) (g:=g) (fields:=fields)
+      charts href imm old regular order rawRadius κ jets total geometry rawPos hk menus geom
+      smooth hf hd hsf hds solved positive haar compact mass
+  exact ⟨r,hr,tol,ht,fit,orbit,recover,rank,book,δ₁,hδ,small,A,cap,paid,uniform,
+    physical,hphys,γ,hγ,scalar,hs,quotes,quadratics⟩
 
 theorem FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
     (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
