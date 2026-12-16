@@ -6774,6 +6774,130 @@ theorem exists_prepaid_quadratic_split_stage
   intro a ha base₀ mask D₀ T
   exact ⟨(rows a ha).1,(rows a ha).2 gains.2 A.output.weight T a rfl rfl rfl⟩
 
+
+/-- Buy the entry of the actual second packet from the original numerical
+book, before any physical state, grid spectrum, or primary return is selected. -/
+theorem buy_quadratic_split_entry
+    (atlas₀ : BufferedScalarAtlas «ι» n M) (win₀ : MixedPriceGeometry atlas₀)
+    (r m : ℕ) (raw : Fin 3→MixedInverseRates) (K : NativeGridSeedCosts) :
+    let depth:=nativeGridFeedbackDepth n r
+    let low:=spatialSplitGrade n r m 0
+    let short:=depth-520
+    let rates:=fun i:Fin 3↦(raw i).buffered
+    let price:=K.physicalAtlasPrices atlas₀ win₀.window win₀.closed win₀.inside r m
+    let count:=nativeGridCountRate «ι» n
+    let par:=pricedGridParameters (κ:=κ) (q:=q) j β basis atlas₀ win₀ r m raw K
+    let paid:=prepaidGridRates (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis r m depth rates price count par
+    let tariff:=({paid 0 with gap:=2*physicalFeedbackGain r}:MixedStageRates)
+    let early:=earlyMixedPrice (κ:=κ) (q:=q) j β basis atlas₀ win₀ (rates 0) tariff low short 2 K.primaryCount.coefficient
+    let fast:=mixedUnitFees (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis (rates 0) low short
+    let slow:=prepaidGridReturn (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis (rates 0) low short (price.det 0)
+    ∃ entry:{t:ℝ // 0<t},(entry:ℝ)≤1 ∧
+      ∀ h:ℝ,0<h→h≤(entry:ℝ)→
+        early.1*h^(3/160:ℝ)≤1 ∧ early.2*h^(3/160:ℝ)≤1 ∧
+        h≤physicalFeedbackEntryCap r (price.det 0) (max fast.1 slow.1) := by
+  intro depth low short rates price count par paid tariff early fast slow
+  let C:=max 0 (max early.1 early.2)
+  have cNN:0≤C:=le_max_left _ _
+  let numeric:=fixedSourceThreshold C (3/160:ℝ) 1
+  have npay:=fixedSourceThreshold_spec cNN (by norm_num : (0:ℝ)<3/160) zero_lt_one
+  let inverse:=physicalFeedbackEntryCap r (price.det 0) (max fast.1 slow.1)
+  have fastOne:1≤fast.1:=
+    (mixedUnitFees_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis (rates 0) low short).1
+  have inverseSpec:=physicalFeedbackEntryCap_spec (r:=r) (price.determinant 0).property
+    (fastOne.trans (le_max_left _ _))
+  let entry:{t:ℝ // 0<t}:=⟨min numeric inverse,lt_min npay.1 inverseSpec.1⟩
+  refine ⟨entry,(min_le_right _ _).trans inverseSpec.2.1.le,?_⟩
+  intro h hp used
+  have nn:=Real.rpow_nonneg hp.le (3/160:ℝ)
+  have enough : C*h^(3/160:ℝ)≤1 := by
+    simpa only [one_mul,mul_one,pow_one,mul_comm] using
+      npay.2.2 h 1 hp (used.trans (min_le_left _ _)) zero_lt_one le_rfl 1 le_rfl C cNN le_rfl
+  exact ⟨(mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_right _ _)) nn).trans enough,
+    (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) nn).trans enough,
+    used.trans (min_le_right _ _)⟩
+
+
+theorem exists_quadratic_split_on_original_entry
+    (mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m₀ rawRates cost U U U 0)
+    (move : (cost.meanMovement 0:ℝ) ≤ 3) (last : (cost.meanError 0:ℝ) ≤ 3)
+    (harm : QuarticComponentData n «ι» G.count) (p : Fin G.count → QuarticModeField n M)
+    (single : ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      G.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ grade₀ a (p a))
+    (one : quarticModeBill (live) (0 : Fin 3).succ grade₀ harm (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (cover : MixedPrimaryCover (live) U)
+    (many : cover.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*tauₛ)
+    (width : site.exponent = blockExponent r+2*(parsₛ).β)
+    (entered : site.amplitude ≤ ((buy_quadratic_split_entry (κ:=κ) (q:=q)
+      j β basis site.atlas windowsₛ r m₀ rawRates cost).choose:ℝ))
+    (o : «ι» → X) (b : {t : ℝ // 0 < t}) (index : Cut → Fin n → ℤ)
+    (body : ∀ t, G.body t = physicalGridSourceBody site.atlas site.center site.scale o b (G.origin t) (index t))
+    (maskOn : ∀ t, (G.partition t : M → ℝ) = physicalGridMask site.atlas site.center site.scale o b (G.origin t) (index t))
+    (size : (b:ℝ) ≤ 1)
+    (fits : ∀ y : ℝ, (y = blockExponent r ∨ y = blockExponent r+2*(parsₛ).β) → Real.sqrt (site.amplitude^y) ≤ b)
+    (primary : ∀ y : ℝ, (y = blockExponent r ∨ y = blockExponent r+2*(parsₛ).β) →
+      ∀ a z, z ∈ site.obs a →
+      let w : {t : ℝ // 0 < t} := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      (live).observedVelocityWindow U a orderₛ w ((bookₛ).2 0) tauₛ 0 z)
+    (overlap : ∀ x, (G.partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n) :
+    let keep := fun a : Fin G.count ↦ 2 ≤ (mixedGridLabel G.labels a).support.card
+    (∀ a, keep a → (ratesₛ 0).words j β basis ({(baseWord a).blank with seed := 1} : MixedIntegerWord κ «ι» S F n q)
+      (site.chart (baseWord a).source) site.G site.slope site.amplitude rowsₛ) →
+    (∀ a, keep a → (baseWord a).domain ∩ tsupport (maskAt a) ⊆ (baseWord a).outerBody) →
+    (∀ a, keep a → (baseWord a).samples = G.body (cell a)) →
+    (∀ a, keep a → G.body (cell a) ⊆ (baseWord a).domain) →
+    (∀ a, keep a → (site.chart (baseWord a).source).symm '' (baseWord a).outerBody ⊆ site.window (baseWord a).source) →
+    (∀ a, keep a → (baseWord a).exponent = blockExponent r ∨ (baseWord a).exponent = blockExponent r+2*(parsₛ).β) →
+    (∀ a, keep a → site.amplitude^(parsₛ).detLoss ≤ ((pricesₛ).det 0:ℝ)*(baseWord a).determinant) →
+    ∃ A : RegisteredSplitStage (q:=q) j β basis site phase wave r m₀ rawRates cost U U U 0 Cut,
+      A.spectrum = G ∧ A.mean = mean ∧
+       QuarticComponentSolve (live).chart (live).obs 1 (quarticSecondForcing (live).demand U.weight)
+         (live).reference m₀ (Real.sqrt (live).amplitude) (live).σ (live).amplitude (live).δ 5 5 {A.output.weight} ∧
+       A.output.hasLetterOrder ((0 : Fin 3).val+2) ∧
+      (∀ windows : Cut → Set M, (∀ t, tsupport (G.partition t) ⊆ windows t) →
+        (∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+          tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ windows (cell a)) →
+        A.output.carriedByRooms windows G.palette) ∧
+      ((∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+          tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ closure (localSourceSet site phase wave G a)) →
+        (live).uses A.output ((live).forcing U U U 0)) ∧
+      ((∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 → ∀ b z, z ∈ site.obs b →
+        NativePacketBound (site.chart b) z (grade₀+2) site.δ (p a).imagField (harm.packetValue b z a)) →
+        Nonempty (A.output.Native site.chart site.obs (grade₀+2) site.δ)) ∧
+      (∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1 →
+        ∃ t : Fin G.count, mixedGridCell A.spectrum.labels a = cell t ∧
+          mixedGridLabel A.spectrum.labels a = mixedGridLabel G.labels t ∧
+          A.modes a = p t ∧ A.data.wavelength a = harm.wavelength t) ∧
+      ∀ a : Fin A.spectrum.count, 2 ≤ (mixedGridLabel A.spectrum.labels a).support.card →
+        let base := mixedGridWord (live) A.spectrum.labels A.spectrum.origin geometry a
+        let mask := fun y : X ↦ A.spectrum.partition (mixedGridCell A.spectrum.labels a)
+          ((site.chart base.source).symm y)
+        let D₀ := base.prepaidMaterialCell j (live) U U U 0 mask orderₛ
+          ((pricesₛ).mask 0) ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ
+        let T := WeightCarrierTable.integer A.output.weight A.output.label ((live).phase D₀.source) ((live).wavelength D₀.source)
+        tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
+        ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed*(offerₛ).2.value site.amplitude site.δ 0 1 ∧
+          ∀ N ≤ grade₀+2, ∀ v : {t : ℝ // 0 < t},
+            let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)))^N*f
+            let e := site.chart D₀.source
+            ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
+            ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee := by
+  intro keep raw support samples inside inWindow kind floor
+  have entered₀:=(buy_quadratic_split_entry (κ:=κ) (q:=q)
+    j β basis site.atlas windowsₛ r m₀ rawRates cost).choose_spec.2
+      site.amplitude site.positive entered
+  obtain ⟨A,same,meanEq,stages⟩:=
+    exists_prepaid_quadratic_split_stage (q:=q) j β basis site phase wave G geometry
+      r m₀ rawRates cost mean move last harm p single one cover many loss
+      entered₀.1 entered₀.2.1 width entered₀.2.2 o b index body maskOn size fits primary overlap
+      raw support samples inside inWindow kind floor
+  refine ⟨A,same,meanEq,?_,stages⟩
+  simpa only [mixedLowerForcing] using A.solve
+
+#print axioms buy_quadratic_split_entry
+#print axioms exists_quadratic_split_on_original_entry
+
 #print axioms exists_prepaid_quadratic_split_stage
 end RegisteredGridSpectrum
 end CriticalEmbedding.Convergence
