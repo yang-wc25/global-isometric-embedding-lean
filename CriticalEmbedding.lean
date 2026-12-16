@@ -4026,6 +4026,336 @@ theorem NativeMarkedCell.exists_wide_w1_profile_callback
 
 #print axioms NativeMarkedCell.exists_wide_w1_profile_callback
 
+
+/-- Multiplication by the material amplitude changes both the returned
+position and its first derivative. The second term is the actual derivative
+of the amplitude, not an evaluation at the center of the cell. -/
+theorem ForcingEnvelopePrices.materialAmplitudeProduct
+    (J : ℕ) (d w : OffsetPos) (fit : (d:ℝ)≤(w:ℝ))
+    {O Z : Set X} (op : IsOpen O) (seen : Z⊆O)
+    (λ C A B : ℝ) (λpos : 0<λ) (a : X→ℝ) (f g : X→Y)
+    (amp : ForcingJet (J+1) w O Z a C)
+    (env : ForcingEnvelopePrices J d O Z λ f g A B) :
+    ForcingEnvelopePrices J d O Z λ (fun z ↦ a z • f z) (fun z ↦ a z • g z)
+      ((2:ℝ)^J*C*A) ((2:ℝ)^J*C*(B+(λ/(w:ℝ))*A)) := by
+  have cn := amp.budget.2.1
+  have aJet : ForcingJet J d O Z a C := by
+    have h := amp.change_width (Nat.le_succ J) (Subset.rfl : O⊆O) (Subset.rfl : Z⊆Z)
+    simpa only [max_eq_left ((div_le_one w.property).2 fit),one_pow,one_mul] using h
+  have daWide : ForcingJet J w O Z (fderiv ℝ a) (C/(w:ℝ)) := by
+    refine ForcingJet.derivative op amp.smooth (div_nonneg cn w.property.le) ?_
+    intro k hk x hx
+    apply (le_div_iff₀ w.property).2
+    rw [mul_right_comm,←pow_succ]
+    exact amp.budget.2.2 (k+1) (Nat.succ_le_succ hk) x hx
+  have da : ForcingJet J d O Z (fderiv ℝ a) (C/(w:ℝ)) := by
+    have h := daWide.change_width (le_rfl : J≤J) (Subset.rfl : O⊆O) (Subset.rfl : Z⊆Z)
+    simpa only [max_eq_left ((div_le_one w.property).2 fit),one_pow,one_mul] using h
+  let rank := ContinuousLinearMap.smulRightL ℝ X Y
+  have rank1 : ‖rank‖≤1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro l
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro v
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro u
+    change ‖l u • v‖≤1*‖l‖*‖v‖*‖u‖
+    rw [norm_smul]
+    exact (mul_le_mul_of_nonneg_right (l.le_opNorm u) (norm_nonneg v)).trans_eq (by ring)
+  have mulAmp (p:X→Y) (small:ForcingJet J d O Z (λ⁻¹ • p) A) :
+      ForcingJet J d O Z (λ⁻¹ • (fun z ↦ a z • p z)) ((2:ℝ)^J*C*A) :=
+    ForcingJet.congr op seen (ForcingJet.product op seen aJet small) (fun z _ ↦ by
+      change λ⁻¹ • (a z • p z)=a z • (λ⁻¹ • p z)
+      rw [smul_comm])
+  have deriv (p:X→Y) (smooth:ContDiffOn ℝ ∞ p O) (small:ForcingJet J d O Z (λ⁻¹ • p) A)
+      (dp₀:∀ k≤J,∀ z∈Z,(d:ℝ)^k*‖iteratedFDeriv ℝ (k+1) p z‖≤B) :
+      ForcingJet J d O Z (fderiv ℝ (fun z ↦ a z • p z)) ((2:ℝ)^J*C*(B+(λ/(w:ℝ))*A)) := by
+    have bJet : ForcingJet J d O Z p (λ*A) := by
+      have h := ForcingJet.scale op seen λ small
+      simpa only [abs_of_pos λpos,smul_smul,mul_inv_cancel₀ λpos.ne',one_smul] using h
+    have dp := ForcingJet.derivative op smooth env.derivative_nonneg dp₀
+    have base := ForcingJet.product op seen aJet dp
+    have cross := ForcingJet.bilinear op seen rank rank1 da bJet
+    have both := ForcingJet.add op seen base cross
+    have paid : (2:ℝ)^J*C*B+(2:ℝ)^J*(C/(w:ℝ))*(λ*A)=(2:ℝ)^J*C*(B+(λ/(w:ℝ))*A) := by ring
+    rw [paid] at both
+    exact ForcingJet.congr op seen both (fun z hz ↦ by
+      have ha := (amp.smooth.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)
+      have hp := (smooth.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)
+      have leib := (ha.hasFDerivAt.smul hp.hasFDerivAt).fderiv
+      change fderiv ℝ (fun z ↦ a z • p z) z =
+        a z • fderiv ℝ p z+(fderiv ℝ a z).smulRight (p z)
+      first | exact leib | simpa only [add_comm] using leib)
+  have fp := amp.smooth.smul env.smoothReal
+  have gp := amp.smooth.smul env.smoothImag
+  have fPaid := deriv f env.smoothReal env.amplitudeReal env.derivativeReal
+  have gPaid := deriv g env.smoothImag env.amplitudeImag env.derivativeImag
+  refine ⟨fp,gp,mulAmp f env.amplitudeReal,mulAmp g env.amplitudeImag,fPaid.budget.2.1,?_,?_⟩
+  · intro k hk x hx
+    simpa only [norm_iteratedFDeriv_fderiv] using fPaid.budget.2.2 k hk x hx
+  · intro k hk x hx
+    simpa only [norm_iteratedFDeriv_fderiv] using gPaid.budget.2.2 k hk x hx
+
+#print axioms ForcingEnvelopePrices.materialAmplitudeProduct
+
+/-- Apply the derivative rule to the *actual* amplitude of the original
+charged room, on the observation window priced before its angular draw.
+Its full space derivative produces a width-ratio charge. -/
+theorem ReachedGaussianPartition.return_amplitude_envelope
+    {L : Type*} [Fintype L] {Hh : L→Type*} {site : MixedPhysicalSite Key L n M}
+    {owner : M→L} {stress : VG≃ₗ[ℝ]SymmetricSquare X} {met : VG≃L[ℝ]StrongDual ℝ VG}
+    {law : ∀ i:L, Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body : ∀ i:L, Hh i→∀k,Set (NativeMarkSource 96 k)} {radius : ℝ}
+    (R : ∀ x:M, OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (E₀ : ReachedGaussianPartition R) (i : ↥E₀.labels)
+    (J : ℕ) (d w : OffsetPos) (fit : (d:ℝ)≤(w:ℝ))
+    (bumps : E₀.PhysicalBumps R w) (unit : (site.scale:ℝ)≤1)
+    {O Z : Set X} (op : IsOpen O) (sub : Z⊆O)
+    (ownerWindow : O⊆(site.chart (owner i.val)).target)
+    (paidWindow : Z⊆CenteredGaussianMenu.sourceInterior site (owner i.val))
+    (λ A B : ℝ) (λpos : 0<λ) (f g : X→Y)
+    (env : ForcingEnvelopePrices J d O Z λ f g A B) :
+    let α := E₀.amplitude R i ∘ ((site.chart (owner i.val)).symm : X→M)
+    let C := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
+    ForcingEnvelopePrices J d O Z λ (fun z ↦ α z • f z) (fun z ↦ α z • g z)
+      ((2:ℝ)^J*C*A) ((2:ℝ)^J*C*(B+(λ/(w:ℝ))*A)) := by
+  intro α C
+  let e := site.chart (owner i.val)
+  let β := materialChartPart e (E₀.amplitude R i)
+  have eqn : EqOn α β O := fun z hz ↦ (materialChartPart_on_target e _ (ownerWindow hz)).symm
+  have smooth : ContDiffOn ℝ ∞ α O :=
+    (((E₀.amplitude_data R).2.2.1 i).1.contDiffOn).congr eqn
+  obtain ⟨hw,bought⟩ := E₀.physical_amplitude_observer R w bumps unit (J+1) (owner i.val) Z paidWindow
+  have exactWidth : (⟨(w:ℝ),hw⟩ : OffsetPos)=w := Subtype.ext rfl
+  have jet : ForcingJet (J+1) w O Z α C := by
+    have bound := bought i
+    rw [exactWidth] at bound
+    exact ⟨smooth,smooth.of_le (by simp),bound.1,bound.2⟩
+  exact ForcingEnvelopePrices.materialAmplitudeProduct J d w fit op sub λ C A B λpos α f g jet env
+
+#print axioms ReachedGaussianPartition.return_amplitude_envelope
+
+
+/-- Only the prescribed initial field carries the installed spatial
+amplitude. Later visits compensate the preceding outgoing field directly;
+in particular they must not divide by the amplitude at a zero of its bump. -/
+def firstMaterialHistoryMask (α : X→ℝ) (χ : ℕ→X→ℝ) (p : ℕ) : X→ℝ :=
+  if p=0 then fun z ↦ α z * χ 0 z else χ p
+
+/-- The next original cutoff still covers the outgoing field of the
+weighted initial visit. No regularity or positivity of the amplitude
+off the original support is used for this inclusion. -/
+theorem first_material_history_mask_receipts
+    (α : X→ℝ) (χ : ℕ→X→ℝ) {O : Set X}
+    (smooth : ContDiff ℝ ∞ α) (reg : ∀ p,ContDiff ℝ ∞ (χ p))
+    (compact : ∀ p,HasCompactSupport (χ p)) (held : ∀ p,tsupport (χ p)⊆O)
+    (ℓ : ℕ) (nested : ∀ p<ℓ,∀ z∈tsupport (χ p), χ (p+1) z=1) :
+    let ξ := firstMaterialHistoryMask α χ
+    (∀ p,tsupport (ξ p)⊆tsupport (χ p)) ∧
+    (∀ p,ContDiff ℝ ∞ (ξ p)) ∧ (∀ p,HasCompactSupport (ξ p)) ∧
+    (∀ p,tsupport (ξ p)⊆O) ∧
+    (∀ p<ℓ,∀ z∈tsupport (ξ p),ξ (p+1) z=1) := by
+  intro ξ
+  have support (p:ℕ) : tsupport (ξ p)⊆tsupport (χ p) := by
+    by_cases zero:p=0
+    · subst p
+      apply closure_mono
+      intro x h
+      exact fun hx ↦ h (by
+        change firstMaterialHistoryMask α χ 0 x=0
+        simp only [firstMaterialHistoryMask,if_pos rfl,show χ 0 x=0 from hx,mul_zero])
+    · simpa only [ξ,firstMaterialHistoryMask,if_neg zero] using (Subset.rfl : tsupport (χ p)⊆tsupport (χ p))
+  refine ⟨support,?_,fun p ↦ (show IsCompact (tsupport (χ p)) from compact p).of_isClosed_subset (isClosed_tsupport _) (support p),
+    fun p ↦ (support p).trans (held p),?_⟩
+  · intro p
+    by_cases zero:p=0
+    · subst p
+      simpa only [ξ,firstMaterialHistoryMask,if_pos rfl] using smooth.mul (reg 0)
+    · simpa only [ξ,firstMaterialHistoryMask,if_neg zero] using reg p
+  · intro p hp z hz
+    simpa only [ξ,firstMaterialHistoryMask,if_neg (Nat.succ_ne_zero p)] using nested p hp z (support p hz)
+
+/-- The startup commutator is the literal derivative of the original
+material multiplier in the remainder. It is paid once: the thin-cutoff
+part has already been included in the first summand. -/
+theorem MaterialHaarRoom.ordinary_double_kernel_first_material_remainder
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N yc) (j:Fin P.count) (c y:X)
+    (t:body (P.sheet j) (P.arity j)) (q:(N.row c).ker) (d:ℝ)
+    (A B:SchwartzMap X ℂ) (a b:SchwartzMap X (StrongDual ℝ X))
+    (α χ:X→ℝ)
+    (ha:DifferentiableAt ℝ α (c+d • y)) (hχ:DifferentiableAt ℝ χ (c+d • y)) :
+    let x := c+d • y
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let β := field.angular.right pt
+    let k := metricKernelProjection (N.metric x) (N.row x) q.val
+    let form := fun v:StrongDual ℝ X ↦
+      (mixedStressCovector N.stress (fderiv ℝ α x) v k:ℂ)
+    let cross := (d:ℂ) * (A y*(form (β 0)+Complex.I*form (β 1))+
+      B y*(form (β 0)-Complex.I*form (β 1)))+
+      (d:ℂ)^2*(form (a y)+Complex.I*form (b y))
+    P.ordinaryDoubleKernelRemainder j c y t q d A B a b (fun z ↦ α z*χ z) =
+      (α x:ℂ)*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ+(χ x:ℂ)*cross := by
+  intro x field pt β k form cross
+  have mulD : fderiv ℝ (fun z:X ↦ α z*χ z) x =
+      α x • fderiv ℝ χ x+χ x • fderiv ℝ α x := by
+    have eq := (ha.hasFDerivAt.mul hχ.hasFDerivAt).fderiv
+    first | exact eq | simpa only [add_comm] using eq
+  simp only [MaterialHaarRoom.ordinaryDoubleKernelRemainder,mulD, mixedStressCovector_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    smul_eq_mul,Complex.ofReal_mul,Complex.ofReal_add,Complex.ofReal_neg,Complex.ofReal_one,
+    form,cross,field,pt,β,k,x]
+  ring
+
+#print axioms first_material_history_mask_receipts
+#print axioms MaterialHaarRoom.ordinary_double_kernel_first_material_remainder
+
+
+/-- Run the actual native range-section tape with the material amplitude in
+visit zero. The first outgoing Schwartz field, not a postprocessed
+velocity, contains the amplitude commutator. Later visits use the booked
+native spectrum and the same section to solve that field on the same node. -/
+theorem ReachedGaussianPartition.first_material_return_tape
+    {L : Type*} [Fintype L] {Hh : L→Type*} {site : MixedPhysicalSite Key L n M}
+    {owner : M→L} {stress : VG≃ₗ[ℝ]SymmetricSquare X} {met : VG≃L[ℝ]StrongDual ℝ VG}
+    {law : ∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body : ∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius : ℝ}
+    (R : ∀ x:M, OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (E₀ : ReachedGaussianPartition R) (i : ↥E₀.labels) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (order nVisits need p : ℕ) (C : ℝ) (jac : ℝ)
+    (j : Fin (R i.val).packet.count) (c : ↥(R i.val).active) (d : OffsetPos)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l : Fin atoms.count)
+    (unit : site.amplitude≤1)
+    (inverse : ℕ→ℕ→Finset (ℕ×ℕ)) (abCost : ℕ→ℕ→ℝ) {O : Set X}
+    (op : IsOpen O) (visible : O ⊆ (R i.val).packet.window) :
+    let P := (R i.val).packet
+    let N := (R i.val).normal
+    let G := site.reference∘((site.chart (owner i.val)).symm:X→M)
+    let hc := (R i.val).subset c.property
+    let t := P.key j (atoms.point l)
+    let field := P.original j
+    let pt := (c.val,field.offset c.val+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let H := field.angular.hessian pt
+    let Q := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+    let B := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+    let h := site.amplitude
+    let ε := h^par.η
+    let b := registeredPrimaryWidth d
+    let K := (N.row c.val).ker
+    let physics := field.angular.physical pt (field.inside c.val hc t)
+    let test := fun r:Fin 2 ↦ (⟨field.angular.left pt r,(physics.2.1 r).1⟩ : K)
+    let pair := nativePhysicalPair N.stress (N.metric c.val) P.basis (N.row c.val) (fderiv ℝ N.row c.val)
+      ξ β (field.angular.left pt)
+    let U := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
+    let cost := (1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
+      (1+(2*(|spectralMinus (gramCross U) (gramDet U)|*ε))⁻¹)
+    let α := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let χ := historyFineMask nVisits c.val d (h^par.β)
+    let weighted := firstMaterialHistoryMask α χ
+    let T := mixedStressRangeSection N.stress (N.row c.val) ξ
+    let mass := Real.sqrt (atoms.weight l)*
+      Real.sqrt (jac*(P.density j:ℝ)*max 0 (E₀.actualStrength R order p C i j d c.val))
+    (∀ p,tsupport (χ p)⊆O)→ContDiffOn ℝ ∞ G O→(∀x∈O,Function.Injective (fderiv ℝ G x)) →
+    MaterialOrdinaryKernelSeriesVisitAt inverse abCost P j c.val hc t ε (some T) →
+    ‖(mass:ℂ)*registeredPrimaryScale b‖=mass*(b:ℝ)^3/4 ∧
+    (∀ p<nVisits,∀z∈tsupport (weighted p),weighted (p+1) z=1) ∧
+    ∃ (src : Fin (nVisits+2)→SchwartzMap X (K→L[ℝ]ℂ))
+      (A D : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
+      src 0=0 ∧ D 0=0 ∧
+      (∀ y,A 0 y=registeredPrimaryScale b *
+        (physicalSchwartzChirp 2 0 B y*(Real.exp (-Q y y):ℂ))) ∧
+      (∀ p:Fin (nVisits+1), p.val≠0→∀ k l,
+        SchwartzMap.seminorm ℂ k l (A p.val)+SchwartzMap.seminorm ℂ k l (D p.val)≤
+        abCost k l*cost*∑ s:Fin 2,((inverse k l).sup (schwartzSeminormFamily ℂ X ℂ))
+          (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (test s)) (src p.castSucc))) ∧
+      (∀ p:Fin (nVisits+1),P.OrdinaryKernelRecipe j c.val t T (src p.castSucc)
+        (A p.val) (D p.val) (a p.val) (z p.val)) ∧
+      (∀ p:Fin (nVisits+1),tsupport (src p.succ : X→K→L[ℝ]ℂ)⊆
+        (fun y:X ↦ c.val+(b:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+      (∀ p:Fin (nVisits+1),∀ y q,
+        src p.succ y q = -P.ordinaryDoubleKernelRemainder j c.val y t q b
+          (A p.val) (D p.val) (a p.val) (z p.val) (weighted p.val)) ∧
+      (∀ y:X,∀ q:K,
+        (∑ p : Fin (nVisits+1),((weighted p.val (c.val+(b:ℝ) • y):ℝ):ℂ)*src p.castSucc y q-src p.succ y q) =
+          -src (Fin.last (nVisits+1)) y q) ∧
+      (∀ p:Fin (nVisits+1),∀ y q,
+        let x := c.val+(b:ℝ) • y
+        let k := metricKernelProjection (N.metric x) (N.row x) q.val
+        let phase := materialIntegerPhase (Finsupp.single () (2:ℤ))
+          (fun _ : Unit ↦ fun z ↦ ξ (z-c.val)) (fun _ : Unit ↦ (b:ℝ)^2)
+        let v := ordinaryReturnCovectors c.val b β phase (A p.val) (D p.val) (a p.val) (z p.val)
+        (homogeneousStress N.stress G (fun y ↦ weighted p.val y • (v y).1) x k : ℂ)+
+          Complex.I*(homogeneousStress N.stress G (fun y ↦ weighted p.val y • (v y).2) x k : ℂ) =
+          phase x*((weighted p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) ∧
+      (∀ y:X,∀ q:K,
+        let x := c.val+(b:ℝ) • y
+        let k := metricKernelProjection (N.metric x) (N.row x) q.val
+        let F := fun v:StrongDual ℝ X ↦ (mixedStressCovector N.stress (fderiv ℝ α x) v k:ℂ)
+        let cross := ((b:ℝ):ℂ) * (A 0 y*(F (β 0)+Complex.I*F (β 1)))+
+          ((b:ℝ):ℂ)^2*(F (a 0 y)+Complex.I*F (z 0 y))
+        src (0:Fin (nVisits+1)).succ y q =
+          -(α x:ℂ)*P.ordinaryDoubleKernelRemainder j c.val y t q b (A 0) (D 0) (a 0) (z 0) (χ 0) -
+            (χ 0 x:ℂ)*cross) := by
+  intro P N G hc t field pt ξ β H Q B h ε b K physics test pair U cost α χ weighted T mass held regG imm series
+  have hp : 0<h := site.positive
+  have bp := Real.rpow_pos_of_pos hp par.β
+  have bs := Real.rpow_le_one hp.le unit par.beta_pos.le
+  have regA : ContDiff ℝ ∞ α := ((E₀.amplitude_data R).2.2.1 i).1
+  obtain ⟨compact,_,_,reg,_,nested,_,_⟩ :=
+    (history_fine_masks n nVisits need).choose_spec.2 (fun _↦need) (fun _↦le_rfl) c.val d (h^par.β) bp bs
+  obtain ⟨support,regWeighted,compactWeighted,heldWeighted,nestedWeighted⟩ :=
+    first_material_history_mask_receipts α χ regA reg compact held nVisits nested
+  obtain ⟨src,A,D,a,z,zero,negative,initial,kept,priced,evolves,readback,recipe⟩ :=
+    series nVisits b (registeredPrimaryScale b) O op (visible.trans P.inDomain) regG imm
+      weighted regWeighted compactWeighted heldWeighted
+  have nonnegative : 0≤mass := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  refine ⟨?_,nestedWeighted,src,A,D,a,z,zero,negative,initial,?_,recipe,
+    fun p ↦ (kept p).trans (Set.preimage_mono (support p.val)),readback,?_,evolves,?_⟩
+  · rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg nonnegative,
+      show ‖registeredPrimaryScale b‖=(b:ℝ)^3/4 from native_ordinary_tape_physical_scale b]
+    ring
+  · intro p nz k l
+    simpa only [cost,mul_assoc] using priced p nz k l
+  · intro y q
+    have paidInput (p:Fin (nVisits+1)) :
+        (weighted p.val (c.val+(b:ℝ) • y):ℂ)*src p.castSucc y q=src p.castSucc y q := by
+      by_cases atZero : p.val=0
+      · have eq : p.castSucc=(0:Fin (nVisits+2)) := Fin.ext atZero
+        rw [eq,zero]
+        simp
+      · by_cases nz : src p.castSucc y q=0
+        · simp only [nz,mul_zero]
+        have ppos : 0<p.val := Nat.pos_of_ne_zero atZero
+        let prev : Fin (nVisits+1) := ⟨p.val-1,by omega⟩
+        have eq : prev.succ=p.castSucc := Fin.ext (by dsimp only [prev]; omega)
+        have point : y∈tsupport (src p.castSucc : X→K→L[ℝ]ℂ) :=
+          subset_tsupport _ (fun fail ↦ nz (by
+            change src p.castSucc y=0 at fail
+            rw [fail,ContinuousLinearMap.zero_apply]))
+        have touch := kept prev (by simpa only [eq] using point)
+        have value := nestedWeighted prev.val (by dsimp only [prev]; omega)
+          (c.val+(b:ℝ) • y) touch
+        have idx : prev.val+1=p.val := by dsimp only [prev]; omega
+        rw [idx,value,Complex.ofReal_one,one_mul]
+    simp only [Finset.sum_sub_distrib,paidInput]
+    have endSum := Fin.sum_univ_castSucc (fun r:Fin (nVisits+2) ↦ src r y q)
+    have startSum := Fin.sum_univ_succ (fun r:Fin (nVisits+2) ↦ src r y q)
+    simp only [zero,SchwartzMap.zero_apply,ContinuousLinearMap.zero_apply,zero_add] at startSum
+    linear_combination startSum-endSum
+  · intro y q x k F cross
+    have write := readback (0:Fin (nVisits+1)) y q
+    have algebra := P.ordinary_double_kernel_first_material_remainder j c.val y t q b (A 0) (D 0) (a 0) (z 0)
+      α (χ 0) (regA.differentiable (by simp) _) ((reg 0).differentiable (by simp) _)
+    have zD : D 0 y=0 := by rw [negative]; rfl
+    simpa only [Fin.val_zero,weighted,firstMaterialHistoryMask,if_pos rfl,algebra,zD,zero_mul,add_zero,neg_add_rev,
+      sub_eq_add_neg,add_comm,neg_mul] using write
+
+#print axioms ReachedGaussianPartition.first_material_return_tape
+
 end PaidWideOrdinaryOffsets
 
 end SampledPureReturn
