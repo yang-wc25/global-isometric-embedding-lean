@@ -2590,6 +2590,65 @@ theorem first_material_outgoing_seminorm
 #print axioms first_material_outgoing_seminorm
 
 
+/-- The original physical first cutoff times either covector has width
+power four. Remove the carrier only while reading the prepaid order-zero
+envelopes and rotate the two *same* covectors back at the same point. -/
+theorem first_material_raw_covector_position
+    (c : X) (d : OffsetPos) (β : Fin 2→StrongDual ℝ X) (χ : X→ℝ)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    (phase : X→ℂ) {grade : ℕ} {w : OffsetPos} {O : Set X} {V Cχ bill : ℝ}
+    (op : IsOpen O) (fits : (d:ℝ)≤(w:ℝ)) (small : (d:ℝ)≤1) (right : ‖β‖≤V)
+    (gate : ForcingJet (grade+1) w O O χ Cχ)
+    (profiles : RegisteredProfileCosts grade 0 A B a b ((d:ℝ)^3*bill))
+    (x : X) (hx : x∈O) (unit : ‖phase x‖≤1) :
+    let cov := ordinaryReturnCovectors c d β phase A B a b
+    let price := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+      (registeredFineGatedPrice 0 Cχ ‖(1:ℂ)‖ V*(d:ℝ)^4*bill)
+    ‖χ x • (cov x).1‖ ≤ price ∧ ‖χ x • (cov x).2‖ ≤ price := by
+  intro cov price
+  let slow := ordinaryReturnCovectors c d β (fun _ ↦ 1) A B a b
+  let C := registeredFineGatedPrice 0 Cχ ‖(1:ℂ)‖ V*(d:ℝ)^4*bill
+  obtain ⟨_,pr,pi⟩ := registered_fine_slow_cov c d β χ A B a b
+    (J:=0) op (Nat.zero_le _) fits small right gate profiles
+  have real : ‖χ x • (slow x).1‖≤C := by
+    simpa only [slow,C,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      pr.budget.2.2 0 (by omega) x hx
+  have imag : ‖χ x • (slow x).2‖≤C := by
+    simpa only [slow,C,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      pi.budget.2.2 0 (by omega) x hx
+  have cNN : 0≤C := (norm_nonneg _).trans real
+  have re : |(phase x).re|≤‖Complex.reCLM‖ := by
+    have raw := (Complex.reCLM.le_opNorm (phase x)).trans
+      (mul_le_of_le_one_right (norm_nonneg _) unit)
+    simpa only [Complex.reCLM_apply,Real.norm_eq_abs] using raw
+  have im : |(phase x).im|≤‖Complex.imCLM‖ := by
+    have raw := (Complex.imCLM.le_opNorm (phase x)).trans
+      (mul_le_of_le_one_right (norm_nonneg _) unit)
+    simpa only [Complex.imCLM_apply,Real.norm_eq_abs] using raw
+  have rotate : cov x=((phase x).re • (slow x).1+(-(phase x).im) • (slow x).2,
+      (phase x).im • (slow x).1+(phase x).re • (slow x).2) := by
+    let y := (d:ℝ)⁻¹ • (x-c)
+    exact registered_harmonic_profile_rotation (d:ℝ) (phase x) (A y) (B y) β (a y) (b y)
+  have both (r s R S : ℝ) (u v : X) (hr : |r|≤R) (hs : |s|≤S)
+      (hu : ‖u‖≤C) (hv : ‖v‖≤C) :
+      ‖r • u+s • v‖≤(R+S)*C := by
+    apply (norm_add_le _ _).trans
+    rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,add_mul]
+    exact add_le_add (mul_le_mul hr hu (norm_nonneg _) ((abs_nonneg _).trans hr))
+      (mul_le_mul hs hv (norm_nonneg _) ((abs_nonneg _).trans hs))
+  constructor
+  · have eq : χ x • (cov x).1=(phase x).re • (χ x • (slow x).1)+
+        (-(phase x).im) • (χ x • (slow x).2) := by rw [rotate]; module
+    rw [eq]
+    exact both _ _ _ _ _ _ re (by simpa only [abs_neg] using im) real imag
+  · have eq : χ x • (cov x).2=(phase x).im • (χ x • (slow x).1)+
+        (phase x).re • (χ x • (slow x).2) := by rw [rotate]; module
+    rw [eq]
+    simpa only [add_comm ‖Complex.imCLM‖ ‖Complex.reCLM‖] using
+      both _ _ _ _ _ _ im re real imag
+
+#print axioms first_material_raw_covector_position
+
 /-- A single bought constant pays the complete physical successor on the
 same solved signed tape. The cutoff derivative is paid by the original
 plateau and its extra moment, not by changing the return width. -/
