@@ -11562,7 +11562,7 @@ open scoped Classical in
 The same original atom, predecessor density and physical support enter the
 square root, the occurrence count, and the owner transfer. In particular,
 a discarded address has an empty support, not a newly chosen position. -/
-noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
+noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout_with_mag
     {L:Type*} [Fintype L] [DecidableEq L] {Hh:L→Type*}
     {site:MixedPhysicalSite Key L n M} {owner:M→L}
     {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -11677,7 +11677,20 @@ noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
     apply (sq_le_sq₀ d.property.le b.property.le).mp
     rw [registeredPrimaryWidth_sq d]
     linarith only [sq_nonneg (d:ℝ)]
-  charged_retained_slots_readout site m (fun a:Address↦(replacement a).realField (slot a))
+  have nativeMag (a:Address) (ha:keep a.1):0≤mag a ∧ (mag a)^2≤occupancyFee*h^(-ν):=by
+    let x:=(site.chart (own a.1)).symm (center a.1)
+    have active:x∈support a.1:=by
+      rw [support,if_pos ha]
+      have positive:0<h^par.β:=Real.rpow_pos_of_pos site.positive _
+      exact ⟨center a.1,Metric.mem_closedBall_self
+        (mul_nonneg (by norm_num) (div_nonneg d.property.le positive.le)),rfl⟩
+    have hit:a∈Finset.univ.filter (fun j:Address↦x∈support j.1):=Finset.mem_filter.mpr ⟨Finset.mem_univ _,active⟩
+    have single:=Finset.single_le_sum (f:=fun j:Address↦|mass j|) (fun j _↦abs_nonneg _) hit
+    have eq:(mag a)^2=mass a:=by rw [←exactMass a,Real.sq_sqrt (nonMass a)]
+    refine ⟨mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _),?_⟩
+    rw [eq,←abs_of_nonneg (nonMass a)]
+    exact single.trans (amount x)
+  And.intro nativeMag <| charged_retained_slots_readout site m (fun a:Address↦(replacement a).realField (slot a))
     (fun a↦(replacement a).realSmooth (slot a)) (fun a↦own a.1) (fun a↦support a.1) fields
     (fun a↦owned a.1) d b fit bWidth unit par.η ν signCost movementCost countFee occupancyFee
     (mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le) signNN moveNN (by dsimp only [countFee]; positivity)
@@ -11703,6 +11716,75 @@ noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
         · exact ⟨by simp,by simp,mul_nonneg (sq_nonneg _)
             (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) moveNN)
               (Real.rpow_nonneg site.positive.le _)),fun _ _ _ hy↦False.elim hy⟩)
+
+
+#print axioms ReachedGaussianPartition.charged_scheduled_retuned_readout_with_mag
+
+open scoped Classical in
+noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
+    {L:Type*} [Fintype L] [DecidableEq L] {Hh:L→Type*}
+    {site:MixedPhysicalSite Key L n M} {owner:M→L}
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {tensor:S≃ₗ[ℝ]SymmetricSquare X} {met:S≃L[ℝ]StrongDual ℝ S} {rank:ℕ}
+    {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=rank) (Hh:=Hh (owner x)) site (owner x) tensor met
+      (nativeRadialLaws (fun _ k↦(volume:Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k↦nativeSamplingUnitBall k)) radius x)
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (order p m sourceGrade degree slots:ℕ) (C:ℝ) (fees:ℕ→ℝ×ℝ)
+    (u prev d step:OffsetPos) (bumps:E₀.PhysicalBumps R u)
+    (whole:∀ x,E₀.width x≤16*(u:ℝ)) (spacing:(step:ℝ)=(d:ℝ)*site.amplitude^par.β)
+    (previous:(d:ℝ)≤prev) (mesh:(step:ℝ)≤d) (fit:site.δ≤(d:ℝ)^2)
+    (unit:(registeredPrimaryWidth d:ℝ)≤1) (thin:2*((d:ℝ)/(site.amplitude^par.β))≤u)
+    (collar:∀ i:↥E₀.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆
+      CenteredGaussianMenu.sourceInterior site (owner i.val))
+    (sheets:ℕ) (counted:∀ i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (massCap sheetCap:ℝ≥0) (massBound:∀ i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤↑massCap)
+    (sheetBound:∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (source:∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,∀k≤p,
+      WeightedJetBound (sourceGrade-k) prev (E₀.equation R i).domain
+        (fun y↦(prev:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a y)
+        (fees k).2)
+    (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+    (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+    (packets:∀v:Σi:↥E₀.labels,E₀.chargedGridIndex R i step,
+      RadialFixedMomentPacket (arity v.1) degree slots)
+    (signCost movementCost occupancyFee:ℝ) (signNN:0≤signCost) (moveNN:0≤movementCost)
+    (occupancyPaid:((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+      ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees)≤occupancyFee) :=
+  let h:=site.amplitude
+  let b:=registeredPrimaryWidth d
+  let Station:=Σi:↥E₀.labels,E₀.chargedGridIndex R i step
+  let own:=fun a:Station↦owner a.1.val
+  let center:=fun a:Station↦physicalLatticeSite (step:ℝ) a.2.2.val
+  let keep:=fun a:Station↦center a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
+  let halo:=2*((d:ℝ)/(h^par.β))
+  let support:=fun a:Station↦if keep a then (site.chart (own a)).symm '' Metric.closedBall (center a) halo else ∅
+  let atoms:=fun a:Station↦E₀.radialSiteMomentAtoms R order a.1 (arity a.1) (shape a.1) (packets a)
+  let Address:=Σa:Station,Fin (atoms a).count
+  let jac:=((step:ℝ)/(d:ℝ))^n
+  let density:=fun a:Station↦jac*((R a.1.val).packet.density a.2.1:ℝ)*max 0
+    (E₀.actualStrengthFrom R first order p C a.1 a.2.1 d (center a))
+  let mass:=fun a:Address↦(atoms a.1).weight a.2*density a.1
+  let mag:=fun a:Address↦Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt (density a.1)
+  let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
+  let ν:=(n:ℝ)*par.β
+  fun (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
+      (fields:∀a,tsupport ((replacement a).realField (slot a))⊆support a.1)
+      (localRead:∀ a:Address,keep a.1→
+        let e:=site.chart (own a.1)
+        let O:=Metric.ball (center a.1) (u:ℝ)
+        Metric.closedBall (center a.1) halo⊆O ∧
+        (∀ v w:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ O O
+          (quarticPacketComponent e v w (linearStrain (I:=IM) site.σ site.reference ((replacement a).realField (slot a))))
+          ((mag a*(signCost*h^2))*(‖v‖*‖w‖))) ∧
+        ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ O O
+          ((replacement a).realField (slot a)∘(e.symm:X→M))
+          ((b:ℝ)^2*(mag a*movementCost*h^(-par.η)))) =>
+  (charged_scheduled_retuned_readout_with_mag R E₀ first par order p m sourceGrade degree slots C fees u prev d
+    step bumps whole spacing previous mesh fit unit thin collar sheets counted massCap sheetCap massBound sheetBound
+    source arity shape packets signCost movementCost occupancyFee signNN moveNN occupancyPaid replacement slot fields localRead).2
 
 #print axioms ReachedGaussianPartition.charged_scheduled_retuned_readout
 
