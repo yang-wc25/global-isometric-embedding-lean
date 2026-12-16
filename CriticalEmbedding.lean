@@ -8338,6 +8338,199 @@ private theorem native_material_cut_telescope {K:Type*} [NormedAddCommGroup K] [
   simp only [zero,SchwartzMap.zero_apply,ContinuousLinearMap.zero_apply,zero_add] at startSum
   linear_combination startSum-endSum
 
+/-- Intertwine the exact center and live kernel projections without choosing
+a new frame, contour or marked point. The inverse is the operator inverse
+on the fixed ambient stress space, so its compact price precedes the node. -/
+private def nativeProjectionIntertwiner {S:Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (P₀ P:S→L[ℝ]S) : S→L[ℝ]S :=
+  ContinuousLinearMap.id ℝ S+(P-P₀).comp ((2:ℝ) • P₀-ContinuousLinearMap.id ℝ S)
+
+private theorem nativeProjectionIntertwiner_near {S:Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (P₀ P:S→L[ℝ]S) :
+    ‖nativeProjectionIntertwiner P₀ P-ContinuousLinearMap.id ℝ S‖≤‖P-P₀‖*(2*‖P₀‖+1) := by
+  rw [nativeProjectionIntertwiner,add_sub_cancel_left]
+  apply (ContinuousLinearMap.opNorm_comp_le _ _).trans
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+  apply (norm_sub_le _ _).trans
+  rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
+  exact add_le_add_left (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=S)) _
+
+private theorem native_return_center_kernel_lift
+    {S T:Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
+    (met:S≃L[ℝ]StrongDual ℝ S) (positive:∀ u:S,u≠0→0<met u u)
+    (B₀ B:S→L[ℝ]T) (onto₀:Function.Surjective B₀) (onto:Function.Surjective B) :
+    let P₀:=metricKernelProjection met B₀
+    let P:=metricKernelProjection met B
+    let A:=nativeProjectionIntertwiner P₀ P
+    ‖P-P₀‖*(2*‖P₀‖+1)≤1/2 →
+    A.IsInvertible ∧ ‖A.inverse‖≤2 ∧
+    ∀ t:S,let q:=A.inverse (P t)
+      B₀ q=0 ∧ P q=P t := by
+  intro P₀ P A small
+  obtain ⟨L,same,bound⟩:=near_identity_equiv_with_inverse_bound A
+    ((nativeProjectionIntertwiner_near P₀ P).trans small)
+  have pc (t:S) : B₀ (P₀ t)=0 :=
+    metricKernelProjection_mem met positive B₀ onto₀ t
+  have live (t:S) : B (P t)=0 :=
+    metricKernelProjection_mem met positive B onto t
+  have pcTwice (t:S):P₀ (P₀ t)=P₀ t := metricKernelProjection_of_mem met B₀ (P₀ t) (pc t)
+  have twice (t:S):P (P t)=P t := metricKernelProjection_of_mem met B (P t) (live t)
+  have unfoldA (t:S) : A t=P (P₀ t)+(t-P₀ t-P (t-P₀ t)) := by
+    simp only [A,nativeProjectionIntertwiner,ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.sub_apply,ContinuousLinearMap.id_apply,ContinuousLinearMap.smul_apply,
+      map_sub,map_smul,pcTwice,two_smul]
+    abel
+  have commute (t:S) : A (P₀ t)=P (A t) := by
+    simp only [unfoldA,pcTwice,sub_self,map_zero,sub_zero,add_zero,map_add,map_sub,twice] <;> abel
+  refine ⟨⟨L,same⟩,?_,?_⟩
+  · rw [←same,ContinuousLinearMap.inverse_equiv]
+    exact bound
+  intro t q
+  have Aq : A q=P t := by
+    change A (A.inverse (P t))=_
+    rw [←same,ContinuousLinearMap.inverse_equiv]
+    exact L.apply_symm_apply _
+  have fixed : P₀ q=q := by
+    apply L.injective
+    change A (P₀ q)=A q
+    rw [commute,Aq,twice]
+  refine ⟨?_,?_⟩
+  · simpa only [fixed] using pc q
+  · rw [←Aq,unfoldA,fixed,sub_self,map_zero,sub_zero,add_zero]
+
+/-- A compact inverse bill on the fixed operator space. The live kernel
+does not enter the compactness argument. -/
+private theorem exists_native_return_inverse_jet {S:Type*} [NormedAddCommGroup S]
+    [NormedSpace ℝ S] [FiniteDimensional ℝ S] (J:ℕ) :
+    ∃ C:ℝ,0≤C ∧
+      ∀ b:{r:ℝ // 0<r},∀ {O Z:Set X},IsOpen O→Z⊆O→
+      ∀ A:X→S→L[ℝ]S,∀ B:ℝ,ForcingJet J b O Z A B →
+      (∀ y∈O,‖A y-ContinuousLinearMap.id ℝ S‖≤(1:ℝ)/2) →
+      ForcingJet J b O Z (fun y↦(A y).inverse)
+        ((∑ k∈Finset.range (J+1),(k.factorial:ℝ))*C*(max 1 B)^J) := by
+  let I:=ContinuousLinearMap.id ℝ S
+  let ball:=Metric.ball I (3/4:ℝ)
+  let compact:=Metric.closedBall I (1/2:ℝ)
+  let inv : (S→L[ℝ]S)→(S→L[ℝ]S):=ContinuousLinearMap.inverse
+  have invAt (A:S→L[ℝ]S) (ha:A∈ball) : A.IsInvertible := by
+    have small:‖A-I‖<1 := by
+      have bound:‖A-I‖<3/4 := by simpa only [ball,Metric.mem_ball,dist_eq_norm] using ha
+      linarith only [bound]
+    have injective:Function.Injective A := by
+      intro v w same
+      let k:=v-w
+      have hk:A k=0 := by simp only [k,map_sub,same,sub_self]
+      have zero : k=0 := by
+        by_contra nz
+        have positive:=norm_pos_iff.mpr nz
+        have lower : ‖k‖≤‖A-I‖*‖k‖ := by
+          have read := (A-I).le_opNorm k
+          simpa only [ContinuousLinearMap.sub_apply,I,ContinuousLinearMap.id_apply,hk,zero_sub,norm_neg] using read
+        apply (not_lt_of_ge lower)
+        simpa only [one_mul] using mul_lt_mul_of_pos_right small positive
+      exact sub_eq_zero.mp zero
+    refine ⟨(LinearEquiv.ofBijective A.toLinearMap ⟨injective,LinearMap.surjective_of_injective injective⟩).toContinuousLinearEquiv,rfl⟩
+  have inside : compact⊆ball :=
+    Metric.closedBall_subset_ball (by norm_num)
+  have smooth : ContDiffOn ℝ ∞ inv ball :=
+    fun A hA↦(invAt A hA).contDiffAt_map_inverse.contDiffWithinAt
+  have fees (k:ℕ) : ∃ price:ℝ,0≤price ∧ ∀ A∈compact,‖iteratedFDeriv ℝ k inv A‖≤price := by
+    have regular : ContinuousOn (fun A↦‖iteratedFDeriv ℝ k inv A‖) compact :=
+      fun A ha↦((invAt A (inside ha)).contDiffAt_map_inverse (n:=∞)
+        |>.continuousAt_iteratedFDeriv (by simp) |>.norm).continuousWithinAt
+    obtain ⟨price,charged⟩ := (isCompact_closedBall I (1/2:ℝ)).bddAbove_image regular
+    exact ⟨max 0 price,le_max_left _ _,fun A ha↦(charged ⟨A,ha,rfl⟩).trans (le_max_right _ _)⟩
+  choose fee nonneg paid using fees
+  let C:=∑ k∈Finset.range (J+1),fee k
+  have cNN : 0≤C := Finset.sum_nonneg (fun k _↦nonneg k)
+  refine ⟨C,cNN,?_⟩
+  intro b O Z op sub A B jet small
+  let D:=max 1 B
+  let cap:ℝ:=∑ k∈Finset.range (J+1),(k.factorial:ℝ)
+  have bound (y:X) (hy:y∈O):A y∈compact := by
+    simpa only [compact,Metric.mem_closedBall,dist_eq_norm] using small y hy
+  have maps : MapsTo A O ball := fun y hy↦inside (bound y hy)
+  have r : ContDiffOn ℝ ∞ (fun y↦(A y).inverse) O := smooth.comp jet.smooth maps
+  have dn : 0≤D := zero_le_one.trans (le_max_left _ _)
+  refine ⟨r,r.of_le (by simp),mul_nonneg
+    (mul_nonneg (Finset.sum_nonneg fun k _↦Nat.cast_nonneg _) cNN) (pow_nonneg dn _),?_⟩
+  intro k hk y hy
+  have atO:=sub hy
+  have fit : (∑ j∈Finset.range (J+1),(j.factorial:ℝ))≥(k.factorial:ℝ) :=
+    Finset.single_le_sum (fun j _↦Nat.cast_nonneg _) (Finset.mem_range.mpr (by omega))
+  have raw := norm_iteratedFDerivWithin_comp_le (n:=k) smooth jet.smooth (by simp)
+    Metric.isOpen_ball.uniqueDiffOn op.uniqueDiffOn maps atO (C:=C) (D:=D/(b:ℝ))
+    (fun i hi↦by
+      rw [iteratedFDerivWithin_of_isOpen i Metric.isOpen_ball (maps atO)]
+      exact (paid i _ (bound y atO)).trans
+        (Finset.single_le_sum (fun j _↦nonneg j) (Finset.mem_range.mpr (by omega))))
+    (fun i first last↦by
+      rw [iteratedFDerivWithin_of_isOpen i op atO,div_pow]
+      apply (le_div_iff₀ (pow_pos b.property _)).mpr
+      rw [mul_comm]
+      refine (jet.budget.2.2 i (last.trans hk) y hy).trans ?_
+      have atLeast : 1≤D := le_max_left _ _
+      exact (le_max_right _ _).trans (by simpa only [pow_one] using pow_le_pow_right₀ atLeast first))
+  rw [iteratedFDerivWithin_of_isOpen k op atO] at raw
+  calc
+    _ ≤ (b:ℝ)^k*((k.factorial:ℝ)*C*(D/(b:ℝ))^k) :=
+      mul_le_mul_of_nonneg_left raw (pow_nonneg b.property.le _)
+    _ = ((k.factorial:ℝ)*C)*D^k := by
+      rw [div_pow]; field_simp [b.property.ne'] <;> ring
+    _ ≤ (cap*C)*D^J :=
+      mul_le_mul (mul_le_mul_of_nonneg_right fit cNN) (pow_le_pow_right₀ (le_max_left _ _) hk)
+        (pow_nonneg dn _) (by positivity)
+
+/-- The actual paid derivative of the projection controls the change on
+its observed closed node ball; the consumed width remains the original
+physical size of that ball. -/
+private theorem native_return_projection_window {S:Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (b:{r:ℝ // 0<r}) (c:X) {O:Set X} (op:IsOpen O)
+    (inside:Metric.closedBall c (b:ℝ)⊆O) (P:X→S→L[ℝ]S) (H D:ℝ) (J:ℕ)
+    (jet:ForcingJet J b O (Metric.closedBall c (b:ℝ)) P H)
+    (der:ForcingJet (J+1) b O (Metric.closedBall c (b:ℝ)) (fderiv ℝ P) D)
+    (small:((2*H+1)*D)*(b:ℝ)≤1/2) :
+    ∀ y∈Metric.closedBall c (b:ℝ),‖P y-P c‖*(2*‖P c‖+1)≤1/2 := by
+  have hc:c∈Metric.closedBall c (b:ℝ) := Metric.mem_closedBall_self b.property.le
+  have cap : ‖P c‖≤H := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using jet.budget.2.2 0 (Nat.zero_le _) c hc
+  have first (z:X) (hz:z∈Metric.closedBall c (b:ℝ)) : ‖fderiv ℝ P z‖≤D := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using der.budget.2.2 0 (Nat.zero_le _) z hz
+  intro y hy
+  have localPrice := (convex_closedBall c (b:ℝ)).norm_image_sub_le_of_norm_fderiv_le
+    (fun z hz↦(jet.smooth.contDiffAt (op.mem_nhds (inside hz))).differentiableAt (by simp))
+    first hc hy
+  have fit : ‖y-c‖≤(b:ℝ) := by simpa only [Metric.mem_closedBall,dist_eq_norm] using hy
+  have diff : ‖P y-P c‖≤D*(b:ℝ) :=
+    localPrice.trans (mul_le_mul_of_nonneg_left fit der.budget.2.1)
+  calc
+    _≤ (D*(b:ℝ))*(2*H+1) :=
+      mul_le_mul diff (by linarith only [cap]) (by positivity)
+        (mul_nonneg der.budget.2.1 b.property.le)
+    _ = ((2*H+1)*D)*(b:ℝ) := by ring
+    _≤_ := small
+
+private theorem native_return_projection_entry (stage:ℕ) (price:ℝ)
+    (nn:0≤price) :
+    ∃ enter : {r:ℝ // 0<r},∀ h:ℝ,0<h→h≤(enter:ℝ)→
+      price*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2 := by
+  let E:=blockExponent stage/2-blockExponent stage/640
+  have ep:0<E := by dsimp only [E]; linarith only [blockExponent_pos stage]
+  let D:=max 1 (price*33/128)
+  have dp : 0<D := zero_lt_one.trans_le (le_max_left _ _)
+  let e : {r:ℝ // 0<r}:=⟨((2*D)⁻¹)^(E⁻¹),Real.rpow_pos_of_pos (inv_pos.mpr (by positivity)) _⟩
+  have eq : (e:ℝ)^E=(2*D)⁻¹ := by
+    dsimp only [e]
+    rw [←Real.rpow_mul (by positivity : 0≤(2*D)⁻¹),inv_mul_cancel₀ ep.ne',Real.rpow_one]
+  refine ⟨e,fun h hp he↦?_⟩
+  change price*(33*h^E/128)≤_
+  calc
+    _=(price*33/128)*h^E := by ring
+    _≤ D*h^E := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)
+    _≤ D*(e:ℝ)^E := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hp.le he ep.le) dp.le
+    _=1/2 := by rw [eq]; field_simp [dp.ne']; <;> ring
+
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
@@ -8678,6 +8871,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   have nnV : 0≤V := mul_nonneg (Real.sqrt_nonneg _) gramNN
   have nnν : 0≤ν := mul_nonneg (by linarith only [rPos]) gramNN
   have nmarks : 0≤marks := mul_nonneg (sq_nonneg _) gramNN
+  obtain ⟨projectFee,derFee,projectNN,derNN,projectBuy⟩ :=
+    Convergence.ReachedNormal.exists_paid_material_projection_jets
+      (q:=qFrame) j₀ met positive (need+1) R₀ R_B r0
+  obtain ⟨enterProject,projectEntry⟩ := native_return_projection_entry stage ((2*projectFee+1)*derFee)
+    (mul_nonneg (by linarith only [projectNN]) derNN)
   obtain ⟨initial,fee,solution,enterProfile,init,paid,use⟩ :=
     buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks gramFee imm g0 r0 nnV nnν nmarks gramNN
   obtain ⟨enterStart,startPay⟩ := native_material_plain_startup_gain par angle solution initial (paid 0).1 init
@@ -8685,7 +8883,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨enterThin,thinPay⟩:=native_history_wide_clearance par
   let suffix : {v:ℝ // 0<v} := ⟨min (enterMatch:ℝ) enterThin,lt_min enterMatch.property enterThin.property⟩
   let q : {v:ℝ // 0<v} := ⟨min (enterStart:ℝ) suffix,lt_min enterStart.property suffix.property⟩
-  let basic : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) q,lt_min enterProfile.property q.property⟩
+  let before : {v:ℝ // 0<v} := ⟨min (enterProfile:ℝ) q,lt_min enterProfile.property q.property⟩
+  let basic : {v:ℝ // 0<v} := ⟨min (before:ℝ) enterProject,lt_min before.property enterProject.property⟩
   let amplitudeFee:=fun k:ℕ↦materialNativeAmplitudePrice ag ⟨win.window,win.closed,win.inside⟩ k
   let gateFee := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amplitudeFee (need+1))
   let liftFee := registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) gateFee ν V rowFee inverseFee
@@ -8747,7 +8946,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     roomWidth partitionWidth bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order slots
     densityFee counted lawPaid densityPaid baseStrength arity shape packets
     rate value mass joint ratePos massOne countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
-  have he : site.amplitude≤(basic:ℝ) := ((gate site.amplitude site.positive enterSmall).2.2 0).1
+  have basicEnter : site.amplitude≤(basic:ℝ) := ((gate site.amplitude site.positive enterSmall).2.2 0).1
+  have he : site.amplitude≤(before:ℝ) := basicEnter.trans (min_le_left _ _)
+  have projectSmall : ((2*projectFee+1)*derFee)*(u:ℝ)≤1/2 := by
+    rw [width]
+    exact projectEntry site.amplitude site.positive (basicEnter.trans (min_le_right _ _))
   have paidNodes : nodeReceipt := by
     intro band i slot l P N yc key j c atoms t α hc field pt ξ h ε d b O χ weighted H₀ Q chirp K
       hc6 admitted ampCost
@@ -8976,7 +9179,42 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       simp_rw [per]
       rw [←Finset.mul_sum,terminal]
       ring
-    refine ⟨F,H,plainF,plainH,placedBase,plain,first,defect,billVisits,signed,projection,?_⟩
+    let Π := fun x↦metricKernelProjection (N.metric x) (N.row x)
+    have sameΠ (y:X) (hy:y∈O) :
+        Π y=metricKernelProjection met (physicalMaterialShapeRow j₀ site.σ G N.frame idn y) := by
+      have localRow := normalChart_physical_shape N y (P.inDomain (obs hy))
+        (geo.smooth.contDiffAt (Metric.isOpen_ball.mem_nhds hy))
+      change metricKernelProjection (N.metric y) (N.row y)=_
+      rw [congrFun (R i.val).metric_eq y,localRow,(R i.val).tensor_eq]
+    have boughtProjection := projectBuy u uUnit site.σ cG G₀ 2 1 G N.frame idn O K₀ Metric.isOpen_ball inside geo
+    have Pjet : ForcingJet (need+1) u O K₀ Π projectFee :=
+      ForcingJet.congr Metric.isOpen_ball inside boughtProjection.1 sameΠ
+    have Djet : ForcingJet (need+2) u O K₀ (fderiv ℝ Π) derFee :=
+      ForcingJet.congr Metric.isOpen_ball inside boughtProjection.2 (fun y hy↦
+        ((show EqOn Π (fun x↦metricKernelProjection met
+          (physicalMaterialShapeRow j₀ site.σ G N.frame idn x)) O from sameΠ).eventuallyEq_of_mem
+            (Metric.isOpen_ball.mem_nhds hy)).fderiv_eq)
+    have Πsize := native_return_projection_window u c Metric.isOpen_ball inside Π projectFee derFee
+      (need+1) Pjet Djet projectSmall
+    have fullSigned (y:X) (hy:y∈K₀) (u v:X) :
+        let t := N.stress.symm (symmetricSquareProduct X u v)
+        let read := fun f:M→Y↦quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference f) y
+        ∃ q:K,(q:S)=(nativeProjectionIntertwiner (Π c) (Π y)).inverse (Π y t) ∧
+          (∑ p:Fin (ℓ+1),(read (F p.val):ℂ)+Complex.I*(read (H p.val):ℂ)) =
+            -(2:ℂ)*carrier y*src (Fin.last (ℓ+1)) ((b:ℝ)⁻¹ • (y-c)) q := by
+      intro t read
+      have fixed (x:X):N.metric x=met := congrFun (R i.val).metric_eq x
+      have cDomain : c∈N.domain := P.inDomain hc
+      have yDomain : y∈N.domain := P.inDomain (obs (inside hy))
+      have raw := native_return_center_kernel_lift met positive (N.row c) (N.row y)
+        (N.onto c cDomain) (N.onto y yDomain)
+      have hold := raw (by simpa only [Π,fixed] using Πsize y hy)
+      obtain ⟨ker,test⟩:=hold.2.2 t
+      let Q := (nativeProjectionIntertwiner (Π c) (Π y)).inverse (Π y t)
+      have belongs : Q∈(N.row c).ker := by simpa only [Q,Π,fixed,ContinuousLinearMap.mem_ker] using ker
+      refine ⟨⟨Q,belongs⟩,rfl,signed y (inside hy) u v ⟨Q,belongs⟩ ?_⟩
+      simpa only [Q,Π,fixed] using test.symm
+    refine ⟨F,H,plainF,plainH,placedBase,plain,first,defect,billVisits,signed,fullSigned,projection,?_⟩
     have sourceSeen : O⊆CenteredGaussianMenu.sourceInterior site (owner i.val) := by
       intro y hy
       apply sourceCollar i.val
@@ -9155,7 +9393,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       dsimp only at read
       simp only [Equiv.symm_apply_apply] at read
       obtain ⟨src,A₀,B₀,a₀,z₀,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,
-        sourceFee,profiles,oldPosition,oldPair,F,Gvisit,plainF,plainH,placed,plain,first,defect,billVisits,signed,projection,
+        sourceFee,profiles,oldPosition,oldPair,F,Gvisit,plainF,plainH,placed,plain,first,defect,billVisits,signed,fullSigned,projection,
         V,k,count,wave,rf,ifield,suppR,suppI,gram⟩ := read ha (admitted a.1) ampPaid
       have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField k) := by
         rw [ifield]
