@@ -242,8 +242,7 @@ theorem pricedGridParameters_nativeFundedFirstSplitBook
     change ((i.val+2:ℕ):ℝ)*(K.primaryCount.loss:ℝ)+
       (((prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m
         (nativeGridFeedbackDepth n r) rates' P count).1 i).loss:ℝ)=_
-    rw [book.1 i]
-    rfl
+    rw [book.1 i] <;> rfl
   have total := (exists_native_registered_first_padding n r m countLoss).choose_spec.2
   unfold pricedGridParameters nativeGridFeedbackParameters nativeRegisteredTwoTierSampling
   dsimp only
@@ -258,7 +257,8 @@ contraction. Its strict angle cap follows from the genuine feedback depth,
 not a newly imposed lower bound on the room coefficient. -/
 theorem nativeRegisteredTwoTierAngularBounds (n r m:ℕ) (countLoss:ℝ≥0) :
     let par:=nativeRegisteredTwoTierSampling n r m countLoss
-    (n:ℝ)*par.β≤par.η ∧ par.β≤par.η ∧ par.η<blockExponent r/400000 := by
+    (n:ℝ)*par.β≤par.η ∧ par.β≤par.η ∧ par.η<blockExponent r/400000 ∧
+      ∀ J≤quarticFeedbackOrder m (nativeGridFeedbackDepth n r),(J:ℝ)*par.β≤par.η/128 := by
   intro par
   let d:=nativeGridFeedbackDepth n r
   let order:=quarticFeedbackOrder m d
@@ -286,18 +286,34 @@ theorem nativeRegisteredTwoTierAngularBounds (n r m:ℕ) (countLoss:ℝ≥0) :
     rw [loss₀]
     push_cast
     linarith only [countLoss.property,(Nat.cast_nonneg order:0≤(order:ℝ))]
-  have paid : (1250:ℝ)≤B :=
-    orderPaid.trans (wordPaid.trans (feedbackLossTotal_term Finset.univ losses (Finset.mem_univ _)))
+  have orderCharge : (order:ℝ)≤B :=
+    wordPaid.trans (feedbackLossTotal_term Finset.univ losses (Finset.mem_univ _))
+  have paid : (1250:ℝ)≤B := orderPaid.trans orderCharge
   have den := physicalSamplingParameters_balance n r B bNN
   have enoughDim : (n:ℝ)≤feedbackSamplingDenominator n B := by
     have high := (feedbackSamplingDenominator_bounds n bNN).2.1
     linarith only [high,(Nat.cast_nonneg n:0≤(n:ℝ))]
-  change (n:ℝ)*(physicalSamplingParameters n r B bNN).β≤_ ∧ _∧_
+  change (n:ℝ)*(physicalSamplingParameters n r B bNN).β≤_ ∧ _∧_∧_
   refine ⟨(mul_le_mul_of_nonneg_right enoughDim (physicalSamplingParameters n r B bNN).beta_pos.le).trans den.symm,
-    (physicalSamplingParameters_separated n r B bNN).le,?_⟩
-  have high : (400000:ℝ)<320*(1+B) := by linarith only [paid]
-  have eta := feedbackSamplingEta_block n r B
-  exact eta.trans_lt (div_lt_div_of_pos_left (blockExponent_pos r) (by norm_num) high)
+    (physicalSamplingParameters_separated n r B bNN).le,?_,?_⟩
+  · have high : (400000:ℝ)<320*(1+B) := by linarith only [paid]
+    have eta := feedbackSamplingEta_block n r B
+    exact eta.trans_lt (div_lt_div_of_pos_left (blockExponent_pos r) (by norm_num) high)
+  · intro J hJ
+    have jB : (J:ℝ)≤B := (show (J:ℝ)≤(order:ℝ) by exact_mod_cast hJ).trans orderCharge
+    have jden : 128*(J:ℝ)≤feedbackSamplingDenominator n B := by
+      calc
+        _≤128*(1+B):=by linarith only [jB]
+        _≤_:=by
+          unfold feedbackSamplingDenominator
+          nlinarith only [(Nat.cast_nonneg n:0≤(n:ℝ)),mul_nonneg (Nat.cast_nonneg n) bNN]
+    have sold := mul_le_mul_of_nonneg_right jden (physicalSamplingParameters n r B bNN).beta_pos.le
+    have bound : (J:ℝ)*par.β*128 ≤ par.η := by
+      change (J:ℝ)*(physicalSamplingParameters n r B bNN).β*128 ≤
+        (physicalSamplingParameters n r B bNN).η
+      rw [den]
+      nlinarith only [sold]
+    exact (le_div_iff₀ (by norm_num : (0:ℝ)<128)).mpr bound
 
 #print axioms nativeRegisteredTwoTierAngularBounds
 
