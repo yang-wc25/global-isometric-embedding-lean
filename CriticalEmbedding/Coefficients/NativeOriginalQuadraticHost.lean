@@ -53,14 +53,17 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 
--- Use the model norm on a single chart fiber. The quadratic readings
--- still use the prescribed tensor and the actual cotangent reindexing.
-private local instance hostTangentNorm (x : M) : NormedAddCommGroup (TangentSpace IM x) :=
-  inferInstanceAs (NormedAddCommGroup Model)
-private local instance hostTangentSpace (x : M) : NormedSpace ℝ (TangentSpace IM x) :=
-  inferInstanceAs (NormedSpace ℝ Model)
-private local instance hostTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace IM x) :=
-  inferInstanceAs (FiniteDimensional ℝ Model)
+-- Fix a norm on the physical dual in this chart. We still transport the
+-- actual covectors by cotangentReindex, including their full pencil values.
+private local instance (priority := 2500) physicalCotangentNorm (x : M) :
+    NormedAddCommGroup (TangentSpace IM x →L[ℝ] ℝ) :=
+  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] ℝ))
+private local instance (priority := 2500) physicalCotangentSpace (x : M) :
+    NormedSpace ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
+private local instance (priority := 2500) physicalCotangentFinite (x : M) :
+    FiniteDimensional ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
+  inferInstanceAs (FiniteDimensional ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
 
 section
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -210,7 +213,7 @@ theorem MaterialKernelPatch.RawSignedProgram.original_host_of_schur
   intro k K polar sq
   let e := AtStress w hx
   let native := Native w hx
-  let cot := (Cot w hx).toContinuousLinearEquiv
+  let cot : Cov ≃L[ℝ] (TangentSpace IM k.1 →L[ℝ] ℝ) := (Cot w hx).toContinuousLinearEquiv
   have node := group.2.2 j
   exact physicalQuadraticHost_of_schur (X:=Cov) (E₀:=Fin (n-1) → ℝ) (K:=↥K)
     (Y:=TangentSpace IM k.1 →L[ℝ] ℝ) (W_at w) (C_at w hx) cot native polar sq pivot (L.u j w)
