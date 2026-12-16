@@ -156,6 +156,62 @@ def LocalNormals.ofFirstSources
 
 #print axioms LocalNormals.ofFirstSources
 
+/-- Keep the high derivative read for the very mean assembled from the
+retained normal fields. Every summand is read at its own purchased width
+and only restricted to a smaller receiving width. Neither the low
+LocalNormals receipt nor a new choice of local normal enters. -/
+theorem total_mean_derivative_from_retained_paid
+    {I:Type*} [Fintype I] (site:Site) (family:I→PhysicalBand n M) (s:I→ℝ)
+    (J:ℕ) (v:Pos) (width:I→Pos) (fit:∀ i,(v:ℝ)≤width i)
+    (fee:I→ℝ)
+    (paid:∀ i o,ForcingJet J (width i) (site.chart o).target (site.obs o)
+      (fderiv ℝ ((family i).normal.field ∘ ((site.chart o).symm:X→M))) (fee i)) :
+    ∀ o,ForcingJet J v (site.chart o).target (site.obs o)
+      (fderiv ℝ ((finiteNormalMean Finset.univ (means family s)).field ∘ ((site.chart o).symm:X→M)))
+      (∑ i,|s i|*fee i) := by
+  classical
+  intro o
+  let e:=site.chart o
+  let F (i:I):=(family i).normal.field ∘ (e.symm:X→M)
+  let H:=(finiteNormalMean Finset.univ (means family s)).field ∘ (e.symm:X→M)
+  have subset : site.obs o⊆e.target :=
+    fun _ hx↦nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hx
+  have he : e∈IsManifold.maximalAtlas IM ∞ M:=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  have regular (i:I) : ContDiffOn ℝ ∞ (F i) e.target :=
+    ((family i).normal.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
+  have place : H = ∑ i,s i • F i := by
+    funext y
+    simp only [H,F,means,normal,finiteNormalMean,Function.comp_apply,Finset.sum_apply,Pi.smul_apply]
+    let term:=fun a:NormalIndex family↦s a.1 • ((family a.1).field a.2).field (e.symm y)
+    change (∑ a,term (normalIndex family a))=_
+    rw [(normalIndex family).sum_comp term,Fintype.sum_sigma]
+    simp only [term,Finset.smul_sum]
+  have derivative : EqOn (fderiv ℝ H) (fun z↦∑ i,s i • fderiv ℝ (F i) z) e.target := by
+    intro z hz
+    have dz (i:I):DifferentiableAt ℝ (F i) z :=
+      ((regular i).contDiffAt (e.open_target.mem_nhds hz)).differentiableAt (by simp)
+    have combined (A:Finset I) : DifferentiableAt ℝ (∑ i∈A,s i • F i) z ∧
+        fderiv ℝ (∑ i∈A,s i • F i) z=∑ i∈A,s i • fderiv ℝ (F i) z := by
+      induction A using Finset.induction_on with
+      | empty => simp
+      | insert i A fresh ih =>
+        simp only [Finset.sum_insert fresh]
+        have one : DifferentiableAt ℝ (s i • F i) z := (dz i).const_smul (s i)
+        exact ⟨one.add ih.1,by rw [fderiv_add one ih.1,fderiv_const_smul (dz i) (s i),ih.2]⟩
+    rw [place]
+    exact (combined Finset.univ).2
+  have all:=ForcingJet.sum e.open_target subset Finset.univ
+    (fun i↦s i • fderiv ℝ (F i)) (fun i↦|s i|*fee i) (fun i _↦by
+      have jet := (paid i o).change_width (v:=v) (le_refl J) Subset.rfl Subset.rfl
+      have same : max 1 ((v:ℝ)/(width i:ℝ))=1 :=
+        max_eq_left ((div_le_one (width i).property).mpr (fit i))
+      simp only [same,one_pow,one_mul] at jet
+      exact jet.scale e.open_target subset (s i))
+  exact all.congr e.open_target subset derivative
+
+#print axioms total_mean_derivative_from_retained_paid
+
 theorem local_price_total
     {q stage depth : ℕ} {J F : Type*}
     [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
