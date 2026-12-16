@@ -24,15 +24,16 @@ theorem native_chart_base_on_ball (c : M) (a : Model)
   obtain ⟨r,hr,inside⟩ := Metric.isOpen_iff.mp (isOpen_extChartAt_target (I:=IM) c) a ha
   let b : ContDiffBump a := ⟨r/3,2*r/3,by linarith only [hr],by linarith only [hr]⟩
   let Φ := fun t : Model => a+b t • (t-a)
-  have reg : ContDiff ℝ ∞ Φ := by unfold Φ; fun_prop
+  have bump : ContDiff ℝ ∞ (fun t : Model => b t) := b.contDiff
+  have reg : ContDiff ℝ ∞ Φ := contDiff_const.add (bump.smul (contDiff_id.sub contDiff_const))
   have image (t : Model) : Φ t ∈ (extChartAt IM c).target := by
     apply inside
     have off : Φ t-a=b t • (t-a) := by change a+b t • (t-a)-a=_; abel
-    change _root_.dist (Φ t) a<r
+    change Dist.dist (Φ t) a<r
     rw [dist_eq_norm,off,norm_smul,Real.norm_eq_abs,abs_of_nonneg (b.nonneg' t)]
     by_cases «near» : ‖t-a‖<r
     · exact (mul_le_of_le_one_left (norm_nonneg _) b.le_one).trans_lt «near»
-    · have out : b.rOut≤_root_.dist t a := by
+    · have out : b.rOut≤Dist.dist t a := by
         rw [dist_eq_norm]; change 2*r/3≤‖t-a‖; linarith only [le_of_not_gt «near»,hr]
       rw [b.zero_of_le_dist out,zero_mul]
       exact hr

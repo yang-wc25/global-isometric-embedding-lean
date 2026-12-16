@@ -15,7 +15,10 @@ is needed beyond the given linear equivalence with symmetric tensors.
 -/
 
 noncomputable section
-set_option maxHeartbeats 1200000
+set_option autoImplicit false
+set_option Elab.async false
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 120000
 set_option backward.isDefEq.respectTransparency false
 
@@ -24,7 +27,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Module Function Filter Bundle Manifold IsManifold GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle Manifold
-open Stress NativeStress CriticalEmbedding.Endpoint CriticalEmbedding.Incidence
+open Stress NativeStress CriticalEmbedding.Endpoint CriticalEmbedding.Incidence Continuation
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -62,16 +65,16 @@ theorem native_euclidean_packet_stress_dim
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
-  (material : Str ≃ₗ[ℝ] SymmetricSquare Model)
   {g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _)}
 
 /-- One domain coordinate change represents the same stress throughout the chart. -/
-theorem native_room_fixed_stress_coordinates (c : M) :
+theorem native_room_fixed_stress_coordinates
+    (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (c : M) :
     ∃ J : Str ≃ₗ[ℝ] StressCoordinateModel n, ∀ (x : M)
       (hx : x∈(extChartAt IM c).source) (σ : Str),
-      originalStressFrame b c x hx (J σ) = (originalChartTensorEquiv material hx).symm σ := by
+      originalStressFrame b c x hx (J σ) = (originalChartTensorEquiv (M:=M) (n:=n) material hx).symm σ := by
   let hc := mem_extChartAt_source (I:=IM) c
-  let e := (originalStressFrame b c c hc).toLinearEquiv.trans (originalChartTensorEquiv material hc)
+  let e := (originalStressFrame b c c hc).toLinearEquiv.trans (originalChartTensorEquiv (M:=M) (n:=n) material hc)
   let J := e.symm
   refine ⟨J,?_⟩
   intro x hx σ
@@ -82,11 +85,11 @@ theorem native_room_fixed_stress_coordinates (c : M) :
     change (originalStressCoordinates b hz).symm (modelPrimitiveCoordinates (I:=IM) b c Q)=_
     rw [modelPrimitiveCoordinates_original b hz,(originalStressCoordinates b hz).symm_apply_apply]
   have eval {z : M} (hz : z∈(extChartAt IM c).source) :
-      originalChartTensorEquiv material hz (originalStressFrame b c z hz Q) =
+      originalChartTensorEquiv (M:=M) (n:=n) material hz (originalStressFrame b c z hz Q) =
         ∑ i,∑ k,materialStressEntries n v i k • material.symm (symmetricSquareProduct Model (b i) (b k)) := by
     rw [←get hz,originalStressCoordinates_synthesis,originalStressSynthesis_apply]
     simp only [map_sum,map_smul,originalChartTensorEquiv_product]
-  apply (originalChartTensorEquiv material hx).injective
+  apply (originalChartTensorEquiv (M:=M) (n:=n) material hx).injective
   rw [LinearEquiv.apply_symm_apply]
   exact ((eval hx).trans (eval hc).symm).trans (e.apply_symm_apply σ)
 
@@ -96,6 +99,7 @@ include b in
 /-- The prescribed metric in the fixed coordinates is smooth on precisely
 the supplied open set and positive at every point of that set. -/
 theorem native_room_prescribed_stress_metric
+    (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (c : M) (foot : Model → M) (V : Set Model) (op : IsOpen V)
     (footReg : ContMDiffOn 𝓘(ℝ,Model) IM ∞ foot V)
     (inside : MapsTo foot V (extChartAt IM c).source) :
@@ -104,13 +108,13 @@ theorem native_room_prescribed_stress_metric
       (∀ y∈V,∀ σ : Str,σ≠0 → 0<met y σ σ) ∧
       ∀ y (hy : y∈V) (u v : Str), met y u v =
         stressMetricForm g (foot y)
-          ((originalChartTensorEquiv material (inside hy)).symm u)
-          ((originalChartTensorEquiv material (inside hy)).symm v) := by
+          ((originalChartTensorEquiv (M:=M) (n:=n) material (inside hy)).symm u)
+          ((originalChartTensorEquiv (M:=M) (n:=n) material (inside hy)).symm v) := by
   classical
   let _ : (stressBundleCore IM M).IsContMDiff IM ∞ := stressBundleCore_isContMDiff IM M
   let tr := trivializationAt (SymmetricSquare Model) (fun x : M => Old x) c
   let inFiber (x : M) (hx : x∈(extChartAt IM c).source) :=
-    (originalChartTensorEquiv material hx).symm.toContinuousLinearEquiv
+    (originalChartTensorEquiv (M:=M) (n:=n) material hx).symm.toContinuousLinearEquiv
   let atX (x : M) (hx : x∈(extChartAt IM c).source) : Str ≃L[ℝ] StrongDual ℝ Str :=
     ((inFiber x hx).trans (stressMetricFlat g x)).trans
       ((inFiber x hx).symm.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ))
@@ -160,6 +164,7 @@ include b in
 /-- The metric chosen before the update still reads the same bilinear form
 at any decoded point with the given center and foot. -/
 theorem native_updated_room_core_metric
+    (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     {atlas : FiniteJetAtlas IM M} {lo hi : ℝ}
     (T : CriticalEmbedding.SignedPencils.P03.NativeCompactMarkAtlas atlas n lo hi)
     (i : T.ids) (ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (V : Set Model)
@@ -184,17 +189,17 @@ theorem native_updated_room_core_metric
   rw [updStress,oldStress]
   have transport {c₀ c₁ x₀ x₁ : M} (ce : c₀=c₁) (xe : x₀=x₁)
       (h₀ : x₀∈(extChartAt IM c₀).source) (h₁ : x₁∈(extChartAt IM c₁).source) :
-      stressMetricForm g x₀ ((originalChartTensorEquiv material h₀).symm u)
-        ((originalChartTensorEquiv material h₀).symm v) =
-      stressMetricForm g x₁ ((originalChartTensorEquiv material h₁).symm u)
-        ((originalChartTensorEquiv material h₁).symm v) := by
+      stressMetricForm g x₀ ((originalChartTensorEquiv (M:=M) (n:=n) material h₀).symm u)
+        ((originalChartTensorEquiv (M:=M) (n:=n) material h₀).symm v) =
+      stressMetricForm g x₁ ((originalChartTensorEquiv (M:=M) (n:=n) material h₁).symm u)
+        ((originalChartTensorEquiv (M:=M) (n:=n) material h₁).symm v) := by
     cases ce
     cases xe
     rfl
   calc
     upd.metric y u v = met y u v := by rw [updMet,oldMet]
-    _ = stressMetricForm g (ep.symm y) ((originalChartTensorEquiv material (src hy)).symm u)
-        ((originalChartTensorEquiv material (src hy)).symm v) := atMet y hy u v
+    _ = stressMetricForm g (ep.symm y) ((originalChartTensorEquiv (M:=M) (n:=n) material (src hy)).symm u)
+        ((originalChartTensorEquiv (M:=M) (n:=n) material (src hy)).symm v) := atMet y hy u v
     _ = _ := transport centerEq.symm pointEq.symm (src hy) (T.K_point j key hk).1
 
 #print axioms native_updated_room_core_metric
@@ -202,10 +207,11 @@ theorem native_updated_room_core_metric
 include b in
 /-- The chart stresses carry the original prescribed metric energy. -/
 theorem native_original_chart_energy_on
+    (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     {X : Type*} [TopologicalSpace X] (c : M) (foot : X → M)
     (cf : Continuous foot) (source : ∀ x,foot x∈(extChartAt IM c).source) :
     let E := fun z : X×Str =>
-      let Q := (originalChartTensorEquiv material (source z.1)).symm z.2
+      let Q := (originalChartTensorEquiv (M:=M) (n:=n) material (source z.1)).symm z.2
       stressMetricForm g (foot z.1) Q Q
     Continuous E ∧ (∀ x (v : Str),v≠0 → 0<E (x,v)) ∧
       ∀ x (v : Str) (r : ℝ), E (x,r • v)=r*r*E (x,v) := by
@@ -214,14 +220,14 @@ theorem native_original_chart_energy_on
   let T := trivializationAt (SymmetricSquare Model) (fun x : M => Old x) c
   have base (x : X) : foot x∈T.baseSet := spectral_stress_base (source x)
   let s := fun z : X×Str => TotalSpace.mk' (SymmetricSquare Model) (foot z.1)
-    ((originalChartTensorEquiv material (source z.1)).symm z.2)
+    ((originalChartTensorEquiv (M:=M) (n:=n) material (source z.1)).symm z.2)
   let e := NativeStress.coordinateEquiv b
   let f := fun z : X×Str => (foot z.1,e.symm (J z.2))
   have reps (z : X×Str) : T (s z)=f z := by
     have src : s z∈T.source := T.mem_source.mpr (base z.1)
     apply Prod.ext (T.coe_fst src)
     let tr := T.continuousLinearEquivAt ℝ (foot z.1) (base z.1)
-    change tr ((originalChartTensorEquiv material (source z.1)).symm z.2)=e.symm (J z.2)
+    change tr ((originalChartTensorEquiv (M:=M) (n:=n) material (source z.1)).symm z.2)=e.symm (J z.2)
     rw [←read (foot z.1) (source z.1) z.2]
     change tr (tr.symm (e.symm (J z.2)))=e.symm (J z.2)
     exact tr.apply_symm_apply _
@@ -243,7 +249,7 @@ theorem native_original_chart_energy_on
   refine ⟨(originalStressEnergy_continuous g).comp cont,?_,?_⟩
   · intro x v hv
     apply stressMetricForm_pos
-    exact fun h => hv ((originalChartTensorEquiv material (source x)).symm.injective (h.trans (map_zero _).symm))
+    exact fun h => hv ((originalChartTensorEquiv (M:=M) (n:=n) material (source x)).symm.injective (h.trans (map_zero _).symm))
   · intro x v r
     dsimp only [E]
     rw [map_smul]
