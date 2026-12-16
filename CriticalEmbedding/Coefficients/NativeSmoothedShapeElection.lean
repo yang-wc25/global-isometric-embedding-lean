@@ -45954,6 +45954,64 @@ theorem exists_fixed_sampler_radial_charges
   refine ⟨all.2,fit,hn,hw,hs,?_⟩
   convert small using 2 <;> dsimp only [one,two] <;> push_cast <;> ring
 
+/-- Prepay the actual rounded neighborhood of every chosen history clock,
+without reopening either the original room geometry or the installed
+sampler. The two stratum-mass denominators are paid on that one product. -/
+theorem exists_fixed_sampler_scheduled_radial_charges
+    (geometry:MixedPriceGeometry atlas)
+    (par:∀k,PhysicalFeedbackParameters n k)
+    (levels:ℕ→ℕ) (clock:∀ k,Fin (levels k)→ℝ)
+    (ranged:∀ k t,clock k t∈Icc (blockExponent k) (blockExponent k+2*(par k).β))
+    (dᵥ:ℕ) (exponent:{v:ℝ//0<v}) (ε₀:ℝ) (thin:0<ε₀)
+    (gap:∀k,12*(n:ℝ)*((par k).β+(par k).β+(par k).β) <
+      min ((par k).η-(par k).β) ((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β))
+    (sheets:ℕ) (slots:ℕ→ℕ) (reserve:ℕ→{v:ℝ≥0//0<v})
+    (ordinary mixed transfer:ℕ→ℝ→ℝ→ℝ→ℝ≥0) (tolerance:ℕ→ℝ→ℝ→ℝ→{v:ℝ//0<v}) :
+    let chart:=original_charged_chart_displacement_near atlas geometry
+    let A:=chart.choose_spec.2.choose
+    let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    ∃ charge:RegisteredRadialCharges,charge.transferFee=transfer ∧ charge.tolerance=tolerance ∧
+      ∀k slow joint eps h,0<h→h≤(charge.cap atlas geometry (par k) slow joint eps:ℝ) →
+        let e:=blockExponent k
+        let halo:=span*h^(e/2-(par k).β)
+        let w:=33*h^(e/2-e/640)/128
+        let x:=clock k
+        let step:=fun t=>Real.sqrt (h^(x t))*h^(par k).β
+        let c:=⌈∑t:Fin (levels k),((materialClusterRoomPrice (n:=n) M «ι»*sheets*slots k:ℕ):ℝ)*(2*(halo/step t)+5)^n⌉₊
+        let one:=(ordinary k slow joint eps:ℝ)*h^((par k).η-(par k).β)
+        let two:=(mixed k slow joint eps:ℝ)*h^((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β)
+        h≤(exists_charged_lattice_reference_entry_with_span (par k) A chart.choose
+          (transfer k slow joint eps) (tolerance k slow joint eps)
+          chart.choose_spec.2.choose_spec.1 chart.choose_spec.1
+          (transfer k slow joint eps).property (tolerance k slow joint eps).property).choose ∧
+        h^((par k).η/2)<ε₀ ∧ 0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧
+          Real.exp 1*(one/((reserve k).val:ℝ)+two/((reserve k).val:ℝ)^2)*
+            ((4*(Fintype.card (Option (Fin 4→Fin 3))*c^4):ℕ)+1:ℝ)<1 := by
+  classical
+  intro chart A span
+  have hA:0≤A:=zero_le_one.trans chart.choose_spec.2.choose_spec.1
+  have nonneg:0≤span:=by dsimp only [span]; positivity
+  let radius:ℝ≥0:=⟨span,nonneg⟩
+  have purchase (k:ℕ) (slow joint eps:ℝ) :=
+    exists_scheduled_quartic_cluster_sampling_entry (par k) (clock k) (ranged k) exponent dᵥ
+      (materialClusterRoomPrice (n:=n) M «ι») sheets (slots k) radius
+      (ordinary k slow joint eps/(reserve k).val)
+      (mixed k slow joint eps/(reserve k).val^2) (gap k)
+  have aperture (k:ℕ) :=
+    exists_registered_cluster_transfer_entry (par k) 0 0 1 ε₀ le_rfl le_rfl zero_lt_one thin
+  let charge:RegisteredRadialCharges:=⟨transfer,tolerance,fun k slow joint eps=>
+    ⟨min (purchase k slow joint eps).choose (aperture k).choose,
+      lt_min (purchase k slow joint eps).choose_spec.1 (aperture k).choose_spec.1⟩⟩
+  refine ⟨charge,rfl,rfl,?_⟩
+  intro k slow joint eps h pos paid e halo w x step c one two
+  have all := (charge.cap_iff atlas geometry (par k) slow joint eps h).mp paid
+  have both : h≤min (purchase k slow joint eps).choose (aperture k).choose := all.1
+  obtain ⟨hn,hw,hs,small⟩ := (purchase k slow joint eps).choose_spec.2.2 h pos (both.trans (min_le_left _ _))
+  have fit := ((aperture k).choose_spec.2.2 h pos (both.trans (min_le_right _ _))).1
+  refine ⟨all.2,fit,hn,hw,hs,?_⟩
+  convert small using 2 <;> dsimp only [one,two] <;> push_cast <;> ring
+
+
 def radialChargeRequest (registered:Bool) (P:RegisteredRadialCharges→Prop) : Prop :=
   if registered then ∀c,P c else P trivialRadialCharges
 
