@@ -402,7 +402,7 @@ theorem registered_fine_weighted_fields
       intro l hl z hz
       rw [mem_singleton_iff.mp hz]
       exact (paid.budget.2.2 l hl x hw).trans le
-    by_cases near : ‖y‖ ≤ 1
+    by_cases inUnit : ‖y‖ ≤ 1
     · have h : fee ≤ registeredWeightedCost n J p * fee / (1+‖y‖)^p := by
         rw [le_div_iff₀ (pow_pos pos p),mul_comm fee]
         exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ pos.le (by linarith : 1+‖y‖ ≤ 4) p)
