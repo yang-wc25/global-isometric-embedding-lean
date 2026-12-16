@@ -299,6 +299,59 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
 #print axioms broad_signed_packet
 
 open CriticalEmbedding.SignedPencils.P04 in
+private theorem broad_signed_covectors_smooth
+    (z : X₀) (d₀ : Pos₀) (phase : X₀ → ℂ) (regPhase : ContDiff ℝ ∞ phase)
+    (β : Fin 2 → StrongDual ℝ X₀)
+    (A B : SchwartzMap X₀ ℂ) (a b : SchwartzMap X₀ (StrongDual ℝ X₀)) :
+    let cov := ordinaryReturnCovectors z d₀ β phase A B a b
+    ContDiff ℝ ∞ (fun x => (cov x).1) ∧ ContDiff ℝ ∞ (fun x => (cov x).2) := by
+  intro cov
+  let offset := fun x : X₀ => (d₀:ℝ)⁻¹ • (x-z)
+  have off : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
+  have sA := A.smooth'.comp off
+  have sB := B.smooth'.comp off
+  have sa := a.smooth'.comp off
+  have sb := b.smooth'.comp off
+  have re := Complex.reCLM.contDiff.comp regPhase
+  have im := Complex.imCLM.contDiff.comp regPhase
+  have plus := regPhase.mul (sA.add sB)
+  have minus := (regPhase.mul (contDiff_const (c := Complex.I))).mul (sA.sub sB)
+  let sharp := (InnerProductSpace.toDual ℝ X₀).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  constructor
+  · exact ((((Complex.reCLM.contDiff.comp plus).smul contDiff_const).add
+      ((Complex.reCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+      ((sharp.contDiff.comp ((re.smul sa).sub (im.smul sb))).const_smul ((d₀:ℝ)^2))
+  · exact ((((Complex.imCLM.contDiff.comp plus).smul contDiff_const).add
+      ((Complex.imCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+      ((sharp.contDiff.comp ((re.smul sb).add (im.smul sa))).const_smul ((d₀:ℝ)^2))
+
+private theorem broad_signed_compact_zoom {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (z : X₀) (d₀ : Pos₀) (f : X₀ → V) (smooth : ContDiff ℝ ∞ f)
+    (compact : HasCompactSupport f) (K : Set X₀) (closed : IsClosed K) (supp : tsupport f ⊆ K) :
+    ∃ g : SchwartzMap X₀ V, (∀ y, g y = f (z+(d₀:ℝ) • y)) ∧
+      tsupport (g : X₀ → V) ⊆ (fun y : X₀ => z+(d₀:ℝ) • y) ⁻¹' K := by
+  let zoom : X₀ ≃L[ℝ] X₀ :=
+    { toLinearEquiv := {
+        toFun := fun x => (d₀:ℝ) • x, invFun := fun x => (d₀:ℝ)⁻¹ • x
+        left_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        right_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        map_add' := fun x y => smul_add _ _ _
+        map_smul' := fun a x => smul_comm _ _ _ }
+      continuous_toFun := by fun_prop
+      continuous_invFun := by fun_prop }
+  let next := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ zoom
+    (SchwartzMap.compSubConstCLM ℝ (-z) (compact.toSchwartzMap smooth))
+  have atNext (y : X₀) : next y = f (z+(d₀:ℝ) • y) := by
+    change f ((d₀:ℝ) • y - -z) = _
+    rw [sub_neg_eq_add,add_comm]
+  refine ⟨next,atNext,closure_minimal ?_ (closed.preimage (by fun_prop))⟩
+  intro y hy
+  have mem : z+(d₀:ℝ) • y ∈ Function.support f := by
+    intro zero
+    exact hy ((atNext y).trans zero)
+  exact supp (subset_closure mem)
+
 /-- Compute the outgoing Schwartz source from the actual placed covectors at
 one visit. The cutoff and carrier stay inside differentiation. No tail
 bound, or equality between independently chosen sources, is used here. -/
@@ -331,28 +384,12 @@ theorem broad_signed_cut_step (site : Site₀) (i : idx)
   let offset := fun x : X₀ => (d₀:ℝ)⁻¹ • (x-z)
   let U := fun x : X₀ => χ x • (cov x).1
   let V := fun x : X₀ => χ x • (cov x).2
-  let read := fun (F : X₀ → X₀) x =>
+  let read : (X₀ → X₀) → X₀ → K →L[ℝ] ℂ := fun F x =>
     (Complex.ofRealCLM.comp (homogeneousStress N.stress G F x)).comp (sections x)
-  let outgoing := fun x => χ x • input (offset x) -
+  let outgoing : X₀ → K →L[ℝ] ℂ := fun x => (χ x : ℂ) • input (offset x) -
     (phase x)⁻¹ • (read U x + Complex.I • read V x)
   have off : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
-  have sc : ContDiff ℝ ∞ (fun x => (cov x).1) ∧ ContDiff ℝ ∞ (fun x => (cov x).2) := by
-    have sA := A.smooth'.comp off
-    have sB := B.smooth'.comp off
-    have sa := a.smooth'.comp off
-    have sb := b.smooth'.comp off
-    have re := Complex.reCLM.contDiff.comp regPhase
-    have im := Complex.imCLM.contDiff.comp regPhase
-    have plus := regPhase.mul (sA.add sB)
-    have minus := (regPhase.mul (contDiff_const (c := Complex.I))).mul (sA.sub sB)
-    let sharp := (InnerProductSpace.toDual ℝ X₀).symm.toContinuousLinearEquiv.toContinuousLinearMap
-    constructor
-    · exact ((((Complex.reCLM.contDiff.comp plus).smul contDiff_const).add
-        ((Complex.reCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
-        ((sharp.contDiff.comp ((re.smul sa).sub (im.smul sb))).const_smul ((d₀:ℝ)^2))
-    · exact ((((Complex.imCLM.contDiff.comp plus).smul contDiff_const).add
-        ((Complex.imCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
-        ((sharp.contDiff.comp ((re.smul sb).add (im.smul sa))).const_smul ((d₀:ℝ)^2))
+  have sc := broad_signed_covectors_smooth z d₀ phase regPhase β A B a b
   have project : ContDiffOn ℝ ∞ sections O := by
     exact ((contDiffOn_metricKernelProjection N.metric N.row N.metricSmooth N.rowSmooth
       N.positive N.onto).mono inside).clm_comp contDiffOn_const
@@ -361,13 +398,16 @@ theorem broad_signed_cut_step (site : Site₀) (i : idx)
     let coe := (ContinuousLinearMap.compL ℝ S ℝ ℂ) Complex.ofRealCLM
     exact (coe.contDiff.comp_contDiffOn
       (homogeneousStress_smooth N.stress G F op regular imm sF.contDiffOn)).clm_comp project
-  have regU : ContDiff ℝ ∞ U := regχ.smul sc.fst
-  have regV : ContDiff ℝ ∞ V := regχ.smul sc.snd
+  have regU : ContDiff ℝ ∞ U := regχ.smul sc.1
+  have regV : ContDiff ℝ ∞ V := regχ.smul sc.2
   have regInv : ContDiffOn ℝ ∞ (fun x => (phase x)⁻¹) O :=
     regPhase.contDiffOn.inv (fun x _ => phaseNe x)
-  have smooth : ContDiffOn ℝ ∞ outgoing O :=
-    (regχ.contDiffOn.smul (input.smooth'.comp off).contDiffOn).sub
-      (regInv.smul ((readSmooth U regU).add ((readSmooth V regV).const_smul Complex.I)))
+  have inp : ContDiffOn ℝ ∞ (fun x => (χ x : ℂ) • input (offset x)) O :=
+    ((Complex.ofRealCLM.contDiff.comp regχ).smul (input.smooth'.comp off)).contDiffOn
+  have placed : ContDiffOn ℝ ∞
+      (fun x => (phase x)⁻¹ • (read U x + Complex.I • read V x)) O :=
+    regInv.smul ((readSmooth U regU).add ((readSmooth V regV).const_smul Complex.I))
+  have smooth : ContDiffOn ℝ ∞ outgoing O := inp.sub placed
   have vanishes {x : X₀} (hx : x ∉ tsupport χ) : outgoing x = 0 := by
     have nearχ := notMem_tsupport_iff_eventuallyEq.mp hx
     have kill (w : X₀ → X₀) :
@@ -394,38 +434,25 @@ theorem broad_signed_cut_step (site : Site₀) (i : idx)
     · exact smooth.contDiffAt (op.mem_nhds hx)
     · have hp : x ∉ tsupport χ := fun h => hx (cut h)
       have germ : outgoing =ᶠ[𝓝 x] fun _ => (0 : K →L[ℝ] ℂ) :=
-        ((isClosed_tsupport χ).isOpen_compl.mem_nhds hp).mono (fun y hy => vanishes hy)
+        Filter.Eventually.mono
+          (show ∀ᶠ y in 𝓝 x, y ∈ (tsupport χ)ᶜ from (isClosed_tsupport χ).isOpen_compl.mem_nhds hp)
+          (fun _ hy => vanishes hy)
       exact contDiffAt_const.congr_of_eventuallyEq germ
   have supp : tsupport outgoing ⊆ tsupport χ :=
     closure_minimal (fun x hx => by by_contra offχ; exact hx (vanishes offχ)) (isClosed_tsupport χ)
   have finite : HasCompactSupport outgoing :=
     compact.of_isClosed_subset (isClosed_tsupport _) supp
-  let zoom : X₀ ≃L[ℝ] X₀ :=
-    { toLinearEquiv := {
-        toFun := fun x => (d₀:ℝ) • x, invFun := fun x => (d₀:ℝ)⁻¹ • x
-        left_inv := fun x => by simp [smul_smul,d₀.property.ne']
-        right_inv := fun x => by simp [smul_smul,d₀.property.ne']
-        map_add' := fun x y => smul_add _ _ _
-        map_smul' := fun a x => smul_comm _ _ _ }
-      continuous_toFun := by fun_prop
-      continuous_invFun := by fun_prop }
-  let next := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ zoom
-    (SchwartzMap.compSubConstCLM ℝ (-z) (finite.toSchwartzMap globally))
-  have atNext (y : X₀) : next y = outgoing (z+(d₀:ℝ) • y) := by
-    change outgoing ((d₀:ℝ) • y - -z) = _
-    rw [sub_neg_eq_add,add_comm]
-  refine ⟨next,closure_minimal ?_ ((isClosed_tsupport χ).preimage (by fun_prop)),?_⟩
-  · intro y hy
-    by_contra outside
-    exact hy ((atNext y).trans (vanishes outside))
-  · intro y q x κ
-    have restore : offset x = y := by simp [offset,x,smul_smul,d₀.property.ne']
-    rw [atNext]
-    change _ = phase x * ((χ x : ℂ)*input y q - outgoing x q)
-    simp only [outgoing,restore,read,sections,ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
-      Complex.ofRealCLM_apply,Complex.real_smul,smul_eq_mul,sub_sub_cancel]
-    rw [← mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
+  obtain ⟨next,atNext,insideNext⟩ :=
+    broad_signed_compact_zoom z d₀ outgoing globally finite (tsupport χ) (isClosed_tsupport χ) supp
+  refine ⟨next,insideNext,?_⟩
+  intro y q x κ
+  have restore : offset x = y := by simp [offset,x,smul_smul,d₀.property.ne']
+  rw [atNext]
+  change _ = phase x * ((χ x : ℂ)*input y q - outgoing x q)
+  simp only [outgoing,restore,read,sections,ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+    Complex.ofRealCLM_apply,Complex.real_smul,smul_eq_mul,sub_sub_cancel]
+  rw [← mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
 
 #print axioms broad_signed_cut_step
 
@@ -522,7 +549,7 @@ theorem broad_signed_cutoff_product (par : PhysicalFeedbackParameters n stage)
   have multiply {K L : ℝ} (hf : ForcingJet J d₀ univ {x} f K)
       (hg : ForcingJet J d₀ univ {x} (fderiv ℝ χ) L) :
       ForcingJet J d₀ univ {x} (fun v => (d₀:ℝ) • (f v • fderiv ℝ χ v))
-        (|(d₀:ℝ)|*((2:ℝ)^J*K*L)) :=
+        (abs (d₀:ℝ) * ((2:ℝ)^J*K*L)) :=
     ForcingJet.scale isOpen_univ (subset_univ _) (d₀:ℝ)
       (ForcingJet.product isOpen_univ (subset_univ _) hf hg)
   by_cases hnear : ‖y‖ < R
