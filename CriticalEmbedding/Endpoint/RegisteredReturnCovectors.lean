@@ -279,10 +279,12 @@ theorem ordinary_outgoing_schwartz_step
   let offset := fun x : Model => (d₀:ℝ)⁻¹ • (x-z)
   let U := fun x : Model => χ x • (cov x).1
   let V := fun x : Model => χ x • (cov x).2
-  let read := fun (F : Model → Model) x =>
+  let read : (Model → Model) → Model → K →L[ℝ] ℂ := fun F x =>
     (Complex.ofRealCLM.comp (homogeneousStress N.stress G F x)).comp (sections x)
-  let outgoing := fun x => χ x • input (offset x) -
-    (phase x)⁻¹ • (read U x + Complex.I • read V x)
+  let times : ℂ → (K →L[ℝ] ℂ) → K →L[ℝ] ℂ :=
+    fun c L => ((ContinuousLinearMap.mul ℝ ℂ) c).comp L
+  let outgoing : Model → K →L[ℝ] ℂ := fun x => times (χ x : ℂ) (input (offset x)) -
+    times (phase x)⁻¹ (read U x + times Complex.I (read V x))
   have off : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
   have sc : ContDiff ℝ ∞ (fun x => (cov x).1) ∧ ContDiff ℝ ∞ (fun x => (cov x).2) := by
     have sA := A.smooth'.comp off
@@ -313,9 +315,18 @@ theorem ordinary_outgoing_schwartz_step
   have regV : ContDiff ℝ ∞ V := regχ.smul sc.snd
   have regInv : ContDiffOn ℝ ∞ (fun x => (phase x)⁻¹) O :=
     regPhase.contDiffOn.inv (fun x _ => phaseNe x)
-  have smooth : ContDiffOn ℝ ∞ outgoing O :=
-    (regχ.contDiffOn.smul (input.smooth'.comp off).contDiffOn).sub
-      (regInv.smul ((readSmooth U regU).add ((readSmooth V regV).const_smul Complex.I)))
+  have mulSmooth (g : Model → ℂ) (L : Model → K →L[ℝ] ℂ)
+      (cg : ContDiffOn ℝ ∞ g O) (cL : ContDiffOn ℝ ∞ L O) :
+      ContDiffOn ℝ ∞ (fun x => times (g x) (L x)) O :=
+    ((ContinuousLinearMap.mul ℝ ℂ).contDiff.comp_contDiffOn cg).clm_comp cL
+  have inp : ContDiffOn ℝ ∞ (fun x => times (χ x : ℂ) (input (offset x))) O :=
+    mulSmooth _ _ (Complex.ofRealCLM.contDiff.comp regχ).contDiffOn
+      (input.smooth'.comp off).contDiffOn
+  have placed : ContDiffOn ℝ ∞
+      (fun x => times (phase x)⁻¹ (read U x + times Complex.I (read V x))) O :=
+    mulSmooth _ _ regInv ((readSmooth U regU).add
+      (mulSmooth _ _ contDiffOn_const (readSmooth V regV)))
+  have smooth : ContDiffOn ℝ ∞ outgoing O := inp.sub placed
   have vanishes {x : Model} (hx : x ∉ tsupport χ) : outgoing x = 0 := by
     have nearχ := notMem_tsupport_iff_eventuallyEq.mp hx
     have kill (w : Model → Model) :
@@ -334,7 +345,12 @@ theorem ordinary_outgoing_schwartz_step
     have hz : χ x = 0 := nearχ.eq_of_nhds
     have hU : homogeneousStress N.stress G U x = 0 := kill (fun v => (cov v).1)
     have hV : homogeneousStress N.stress G V x = 0 := kill (fun v => (cov v).2)
-    simp [outgoing,read,hz,hU,hV]
+    apply ContinuousLinearMap.ext
+    intro q
+    simp only [outgoing,times,read,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.mul_apply',
+      Complex.ofRealCLM_apply,hz,hU,hV,Complex.ofReal_zero,ContinuousLinearMap.zero_apply,
+      zero_mul,mul_zero,add_zero,sub_zero]
   have globally : ContDiff ℝ ∞ outgoing := by
     apply contDiff_iff_contDiffAt.mpr
     intro x
@@ -369,11 +385,16 @@ theorem ordinary_outgoing_schwartz_step
   · intro y q x κ
     have restore : offset x = y := by simp [offset,x,smul_smul,d₀.property.ne']
     rw [atNext]
-    change _ = phase x * ((χ x : ℂ)*input y q - outgoing x q)
-    simp only [outgoing,restore,read,sections,ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
-      Complex.ofRealCLM_apply,Complex.real_smul,smul_eq_mul,sub_sub_cancel]
-    rw [← mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
+    let stress : ℂ := (homogeneousStress N.stress G U x κ : ℂ) +
+      Complex.I*(homogeneousStress N.stress G V x κ : ℂ)
+    let s : ℂ := (χ x : ℂ)*input y q
+    have value : outgoing x q = s - (phase x)⁻¹ * stress := by
+      simp only [outgoing,times,restore,read,sections,stress,s,κ,
+        ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.mul_apply',Complex.ofRealCLM_apply] <;> rfl
+    change stress = phase x*(s-outgoing x q)
+    rw [value,show s-(s-(phase x)⁻¹*stress)=(phase x)⁻¹*stress by abel,
+      ←mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
 
 #print axioms ordinary_outgoing_schwartz_step
 
