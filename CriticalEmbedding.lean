@@ -13290,6 +13290,82 @@ noncomputable def nativeRetunedInstalledObserver (Vg:Type) [NormedAddCommGroup V
   max (nativeRetunedSpatialObserver (M:=M) Vg frame par levelsPos m)
     (nativeRetunedBirthDemandOrder par levelsPos m)
 
+/-- The angular quote is read on the same physical radius at every
+scheduled clock. The stricter gap is at analytic time, not the older
+single-clock condition. The existing moment degree pays it before h. -/
+theorem native_scheduled_angular_entry [DecidableEq L] {stage levels:ℕ}
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (par:PhysicalFeedbackParameters n stage) (levelsPositive:0<levels)
+    (p observer:Fin levels→ℕ) (degree count:ℕ)
+    (degreePaid:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degree)
+    (radius rate value mass cost coord:ℝ) (positive:0<rate) (rr:0≤radius)
+    (fees:Fin levels→ℕ→ℝ×ℝ) (εobs:ℝ) (εpos:0<εobs) :
+    ∃ enter:OffsetPos,(enter:ℝ)≤1 ∧ ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
+      let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+      let t:=h^CriticalEmbedding.Feedback.localPower par levels i.val
+      (radius*h^par.β)^(degree+1)*physicalMomentPairFee ag win (p i) (observer i) degree count
+        P rate value mass cost coord positive (fees i)≤εobs*t^(9/8:ℝ) := by
+  classical
+  let P:=fun i:Fin levels=>CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+  let power:=fun i:Fin levels=>CriticalEmbedding.Feedback.localPower par levels i.val
+  have stepPos:0<CriticalEmbedding.Feedback.stepExponent par levels :=
+    (CriticalEmbedding.Feedback.step_range par levelsPositive).1
+  have stepBeta:CriticalEmbedding.Feedback.stepExponent par levels≤par.β :=
+    (CriticalEmbedding.Feedback.step_range par levelsPositive).2
+  have six:6≤((degree+1:ℕ):ℝ)*par.β := by
+    have ceilPaid:6/CriticalEmbedding.Feedback.stepExponent par levels≤(degree:ℝ) :=
+      (Nat.le_ceil _).trans (by exact_mod_cast degreePaid)
+    have paid:6≤(degree:ℝ)*CriticalEmbedding.Feedback.stepExponent par levels :=
+      (div_le_iff₀ stepPos).mp ceilPaid
+    exact paid.trans ((mul_le_mul_of_nonneg_left stepBeta (Nat.cast_nonneg _)).trans
+      (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_succ degree) par.beta_pos.le))
+  have powerPos (i:Fin levels):0<power i :=
+    zero_lt_one.trans_le (CriticalEmbedding.Feedback.localPower_one par levelsPositive _)
+  have powerBound (i:Fin levels):power i≤2 := by
+    have E:=blockExponent_pos stage
+    have levelsR:0<(levels:ℝ):=by exact_mod_cast levelsPositive
+    have iR:(i.val:ℝ)≤(levels:ℝ):=by exact_mod_cast i.isLt.le
+    have term:2*CriticalEmbedding.Feedback.stepExponent par levels*(i.val:ℝ)≤2*par.β := by
+      unfold CriticalEmbedding.Feedback.stepExponent
+      calc
+        _ ≤ 2*(par.β/(levels:ℝ))*(levels:ℝ) :=
+          mul_le_mul_of_nonneg_left iR (by positivity)
+        _ = _ := by rw [mul_assoc,div_mul_cancel₀ _ levelsR.ne']
+    have upper:(2*CriticalEmbedding.Feedback.stepExponent par levels*(i.val:ℝ))/blockExponent stage≤1 :=
+      (div_le_iff₀ E).mpr (term.trans (by linarith only [par.fine_width,E]))
+    change 1+_≤2
+    linarith only [upper]
+  have gap (i:Fin levels):(9/8:ℝ)<((degree+1:ℕ):ℝ)*(P i).β := by
+    change (9/8:ℝ)<((degree+1:ℕ):ℝ)*(par.β/power i)
+    rw [←mul_div_assoc]
+    exact (lt_div_iff₀ (powerPos i)).mpr (by linarith only [six,powerBound i])
+  have localPaid (i:Fin levels) := exists_fixed_moment_pair_entry ag win (P i) (p i) (observer i)
+    degree count radius rate value mass cost coord positive rr (fees i) εobs εpos (gap i)
+  choose A ap ao spend using localPaid
+  let C:ℝ:=1+∑i:Fin levels,(A i)⁻¹
+  have sumNN:0≤∑i:Fin levels,(A i)⁻¹ :=
+    Finset.sum_nonneg fun i _=>inv_nonneg.mpr (ap i).le
+  have cp:0<C := by dsimp only [C]; positivity
+  let enter:OffsetPos:=⟨1/C,one_div_pos.mpr cp⟩
+  refine ⟨enter,(div_le_one cp).mpr (by dsimp only [C]; linarith),?_⟩
+  intro h hp small i Pᵢ t
+  have payGate:(enter:ℝ)≤A i := by
+    have invPaid:(A i)⁻¹≤C := by
+      have there:(A i)⁻¹≤∑j:Fin levels,(A j)⁻¹ :=
+        Finset.single_le_sum (f:=fun j=>(A j)⁻¹) (fun j _=>inv_nonneg.mpr (ap j).le) (Finset.mem_univ i)
+      dsimp only [C]
+      linarith
+    change 1/C≤A i
+    apply (div_le_iff₀ cp).mpr
+    have m:=mul_le_mul_of_nonneg_left invPaid (ap i).le
+    rwa [mul_inv_cancel₀ (ap i).ne'] at m
+  have clocks:=CriticalEmbedding.Feedback.commonDraw_band par levelsPositive hp
+    (small.trans ((div_le_one cp).mpr (by dsimp only [C]; linarith))) i.val
+  have got:=(spend i t clocks.1 (clocks.2.1.trans (small.trans payGate))).1
+  have radiusEq:t^(P i).β=h^par.β:=clocks.2.2.2.1
+  rw [radiusEq] at got
+  exact got
+
 /-- Purchase the original second packet's window before the first native draw.
 The backwards observer and the finite aggregate of all motion/sign costs
 are fixed on the same sampler. The coefficient reserved for the first mean
@@ -13377,7 +13453,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint:ℝ) (meanMarginPos:0<meanMargin)
         (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
         (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : birthN≤observerAt stage)
-        (εobs : ℝ), 0≤εobs →
+        (degreePaid:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degreeAt stage)
+        (εobs : ℝ), 0<εobs →
     let birthObserver:=fun k:ℕ=>if k=stage then birthN else observerAt k
     let meanJ:=meanN+2
     let meanCount:=∑o:L,Fintype.card (installedBank.Label o true)
@@ -13455,6 +13532,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         birthN+pLayer+5≤densityOrder ∧
         birthObserver stage+pLayer+5≤birthOrder ∧
         installedBank.RadialAngularInventory degreeAt birthObserver coord angularFee ∧
+        (∀i:Fin levels,historyOrder i.succ≤birthObserver stage) ∧
         ∀i:Fin levels,0<i.val→meanJ+1+meanDegree i≤historyOrder i.castSucc) ∧
       (meanOrder:ℝ)*par.β≤blockExponent stage/160 ∧
       ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 ∧
@@ -13518,6 +13596,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (continuumFee i+latticeFee i (gridOrder i))*(d/v)^(historyTaylor i+1)+
           latticeFee i (gridOrder i)*(step/d)^(gridOrder i)≤(1/8:ℝ)*t^needed ∧
         t^(9/8:ℝ)≤h^(9/8:ℝ)) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
+        let t:=h^CriticalEmbedding.Feedback.localPower par levels i.val
+        (r*h^par.β)^(degreeAt stage+1)*
+          physicalMomentPairFee ag win (meanDegree i) (historyOrder i.succ) (degreeAt stage) meanCount
+            (clockPar i) rate value mass (angularFee stage) coord ratePos (sourcePrices i)≤εobs*t^(9/8:ℝ)) ∧
       (0≤projectFee ∧ 0≤derivativeFee ∧ 0≤testFee ∧
         let terminalBase:=registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial (ℓ+1)
         let phaseFee:=‖Complex.ofRealCLM‖*(max 1 (2*ν))^m+(2:ℝ)^m*(max 1 (2*ν))^m*‖Complex.I‖
@@ -13579,7 +13662,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityOrder densityFees degreeAt observerAt coord angularFee
     rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
-    inventory orderShape observerFit εobs entranceNN
+    inventory orderShape observerFit degreePaid εobs εobsPos
     birthObserver meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
     clockPar continuumFee latticeFee birthContinuum birthLattice
   let plan := native_retuned_birth_spatial_entry_ordered par birthN
@@ -13645,6 +13728,17 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         simpa only [birthObserver,if_pos rfl] using observerFit
       · exact (if_neg eq : birthObserver k=observerAt k).le
     exact inventory.2.2.2 k i site xm radius R trace body m (hm.trans paid)
+  have angularCover (i:Fin levels) : historyOrder i.succ≤birthObserver stage := by
+    rw [show birthObserver stage=birthN from if_pos rfl]
+    let ladder := fun fuel:ℕ=>Nat.rec terminal
+      (fun _ out=>out+(native_retuned_taylor_degree_exists par levelsPositive out).choose+5) fuel
+    have mono : Monotone ladder := by
+      apply monotone_nat_of_le_succ
+      intro t
+      change ladder t≤ladder t+(native_retuned_taylor_degree_exists par levelsPositive (ladder t)).choose+5
+      omega
+    change ladder (levels-(i.val+1))≤ladder (levels-1)
+    exact mono (Nat.sub_le_sub_left (Nat.succ_le_succ (Nat.zero_le i.val)) levels)
   have budgetOrder (i:Fin levels) (later:0<i.val) : meanJ+1+meanDegree i≤historyOrder i.castSucc := by
     have minimum : terminal≤historyOrder i.succ :=
       native_retuned_history_order_lower par levelsPositive terminal i.succ.val
@@ -13832,8 +13926,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     (fun p G=>add_nonneg (birthContNN p) (birthLatticeNN p G)) birthLatticeNN (1/8) (by norm_num)
   let gridOrder:=fun i:Fin levels=>if i.val=0 then birthGrid else laterGrid i
   have gridAtBirth : gridOrder ⟨0,levelsPositive⟩=birthGrid:=if_pos rfl
-  let signedGridEntry : {v:ℝ // 0<v}:=
+  obtain ⟨angularEntry,angularOne,angularPaid⟩ := native_scheduled_angular_entry ag win par levelsPositive
+    meanDegree (fun i=>historyOrder i.succ) (degreeAt stage) meanCount degreePaid
+    r rate value mass (angularFee stage) coord ratePos rPos.le sourcePrices εobs εobsPos
+  let nativeGridEntry : {v:ℝ // 0<v}:=
     ⟨min (gridEntry:ℝ) birthGridEntry,lt_min gridEntry.property birthGridEntry.property⟩
+  let signedGridEntry : {v:ℝ // 0<v}:=
+    ⟨min (nativeGridEntry:ℝ) angularEntry,lt_min nativeGridEntry.property angularEntry.property⟩
   let geometryEntry : {v:ℝ // 0<v} :=
     ⟨min (spatialEntry:ℝ) signedGridEntry,lt_min spatialEntry.property signedGridEntry.property⟩
   let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) geometryEntry,lt_min meanEntry.property geometryEntry.property⟩
@@ -13940,8 +14039,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
-    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthOrderFit,birthObserverFit,sameInventory,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
-    clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,
+    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthOrderFit,birthObserverFit,sameInventory,angularCover,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
+    clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,?_,
     ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
@@ -14000,13 +14099,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have budget : h≤(tailEntry:ℝ) :=
       ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
     have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
-    have hg : h≤(birthGridEntry:ℝ):=(geometry.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have hg : h≤(birthGridEntry:ℝ):=
+      ((geometry.trans (min_le_right _ _)).trans (min_le_left _ _)).trans (min_le_right _ _)
     exact birthGridPaid h hp hg
   · intro h hp entered
     have budget : h≤(tailEntry:ℝ) :=
       ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
     have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
-    have hg : h≤(gridEntry:ℝ):=(geometry.trans (min_le_right _ _)).trans (min_le_left _ _)
+    have hg : h≤(gridEntry:ℝ):=
+      ((geometry.trans (min_le_right _ _)).trans (min_le_left _ _)).trans (min_le_left _ _)
     intro i later v d step t needed
     have ordered := gridPaid h hp hg i later
     have allowance := native_predecessor_spatial_allowance par levelsPositive h hp (hg.trans gridOne)
@@ -14014,6 +14115,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have same : gridOrder i=laterGrid i:=if_neg (Nat.ne_of_gt later)
     rw [same]
     exact ⟨ordered.trans (mul_le_mul_of_nonneg_left allowance.1 (by norm_num)),allowance.2⟩
+  · intro h hp entered
+    have budget : h≤(tailEntry:ℝ) :=
+      ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
+    have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
+    have hg : h≤(angularEntry:ℝ):=(geometry.trans (min_le_right _ _)).trans (min_le_right _ _)
+    exact angularPaid h hp hg
   · intro u small σ₁ F₀ E₀ G frame strength O K op inside geo
     exact projectBuy u small σ₁ cG G₀ F₀ E₀ G frame strength O K op inside geo
   intro p phase wave high highFit source standard fullEnter site birthWidth
