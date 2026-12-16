@@ -140,6 +140,74 @@ private theorem primary_zero_jet (z : X) (k : ℕ) (δ : ℝ) :
   | zero => simp [norm_iteratedFDerivWithin_zero]
   | succ j => simp [iteratedFDerivWithin_const_of_ne (Nat.succ_ne_zero j)]
 
+/-- Build the stage-zero component ledger on a given physical weight.
+The selected positions, labels, and wavelengths are exactly those of
+that weight. Only the principal term is zero: the two true physical
+quadratures still enter the transported mode. -/
+def PrimaryFeedbackComponents.of_homogeneous_bounds
+    (site : Site) (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (m : ℕ) (K fee : ℝ)
+    (zero : U.weight.mean = 0)
+    (value : «ι» → X → Fin U.weight.count → ℝ)
+    (error : «ι» → X → ℕ → Fin U.weight.count → ℝ)
+    (wave : ∀ a, U.weight.wavelength a ≠ 0)
+    (native : ∀ b z, z ∈ site.obs b → ∀ a,
+      NativePacketBound (site.chart b) z (m+2) site.δ (U.weight.realField a) (value b z a))
+    (strain : ∀ b z, z ∈ site.obs b → ∀ a k, k ≤ m → ∀ u v : X,
+      Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
+        (linearStrain (I:=IM) site.σ site.reference (U.weight.realField a)) y)
+        z k site.δ (error b z k a*(‖u‖*‖v‖))))
+    (move : ∀ b z, z ∈ site.obs b → |Real.sqrt site.amplitude|^(1:ℕ)*(∑ a, value b z a) ≤
+      K*(site.amplitude^(((0:ℝ)+1)/2-1/40)*site.δ^(-3*(0:ℝ)/2)))
+    (compare : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, |Real.sqrt site.amplitude|^(1:ℕ)*(∑ a, error b z k a) ≤
+      fee*site.amplitude^(2+1/8:ℝ)) :
+    PrimaryFeedbackComponents site m K fee := by
+  let mode (i : Fin U.weight.count) : QuarticModeField n M :=
+    ⟨U.weight.realField i,U.weight.imagField i,U.weight.realSmooth i⟩
+  let mean : QuarticMeanField n M := ⟨U.weight.mean,U.weight.meanSmooth⟩
+  let D : QuarticComponentData n «ι» U.weight.count :=
+    { wavelength := U.weight.wavelength,
+      carrier := fun b a ↦ materialIntegerPhase (U.label a) (site.phase b) (site.wavelength b),
+      principal := fun _ _ _ _ _ ↦ 0, meanValue := fun _ _ ↦ 0, packetValue := value,
+      meanError := fun _ _ _ ↦ 0, packetError := error }
+  have hMean : mean.field = 0 := zero
+  refine ⟨U.weight.count,D,mean,mode,U.label,?_,?_,?_,?_⟩
+  · intro b z hz
+    refine ⟨?_,?_⟩
+    · change NativePacketBound (site.chart b) z (m+2) site.δ mean.field 0
+      rw [hMean]
+      exact primary_zero_native _ _ _ _
+    · intro k hk u v
+      have eq : (fun y ↦ quarticPacketComponent (site.chart b) u v (0:TensorSection (I:=IM) (M:=M)) y -
+          quarticPacketComponent (site.chart b) u v (linearStrain (I:=IM) site.σ site.reference mean.field) y -
+          ∑ a, (D.carrier b a y*D.principal b a u v y).re) = fun _ : X ↦ (0:ℝ) := by
+        rw [hMean]
+        funext y
+        simp [D,primary_zero_strain site.reference site.smooth site.σ,quarticPacketComponent,chartBilinCoefficient]
+      rw [eq]
+      simpa only [D,zero_mul] using primary_zero_jet z k site.δ
+  · intro a b z hz
+    refine ⟨native b z hz a,?_⟩
+    intro k hk u v
+    exact primaryModeGerm_of_homogeneous_strain (mode a) site.reference site.smooth
+      (site.chart b) u v z k site.σ site.δ (U.weight.wavelength a) _
+      (mul_ne_zero site.scale.property.ne' site.slope_ne) (wave a) (D.carrier b a)
+      (fun y ↦ norm_ne_zero_iff.mp (by
+        rw [show ‖D.carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]
+        norm_num))
+      (strain b z hz a k hk u v).some
+  · intro b z hz
+    simpa only [D,zero_add] using move b z hz
+  · intro b z hz k hk
+    simpa only [D,zero_add] using compare b z hz k hk
+
+@[simp] theorem PrimaryFeedbackComponents.of_homogeneous_bounds_selected
+    (site : Site) (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (m : ℕ) (K fee : ℝ)
+    (zero value error wave native strain move compare) :
+    (PrimaryFeedbackComponents.of_homogeneous_bounds site U m K fee zero value error wave
+      native strain move compare).selected = U := by
+  rcases U with ⟨⟨N,P,F,G,sm,reg,w⟩,label⟩
+  rfl
+
 section Samples
 variable {Θ Γ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
   [PseudoMetricSpace Γ] [CompactSpace Γ] {rad : ℝ}
@@ -180,37 +248,11 @@ external mean solver. Its global mean is zero and its wavelengths and
 positions remain those of this sample. -/
 def SampledPrimaryCosts.components {site : Site} {m d : ℕ} {K fee : ℝ}
     (cost : SampledPrimaryCosts cells law pick G wave site m d K fee) : PrimaryFeedbackComponents site m K fee := by
-  let W := cells.positions law pick G
-  let mode (i : Fin cells.count) : QuarticModeField n M :=
-    ⟨W.realPosition i,W.imagPosition i,W.realSmooth i⟩
-  let zeroMean : QuarticMeanField n M := ⟨0,contMDiff_const⟩
-  let «D» : QuarticComponentData n «ι» cells.count :=
-    { wavelength := wave, carrier := fun b a ↦ materialIntegerPhase (sampledPrimaryLabel a) (site.phase b) (site.wavelength b),
-      principal := fun _ _ _ _ _ ↦ 0, meanValue := fun _ _ ↦ 0, packetValue := cost.value,
-      meanError := fun _ _ _ ↦ 0, packetError := cost.error }
+  let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨cells.weightField law pick G wave,sampledPrimaryLabel⟩
   have grades : m+2 ≤ quarticFeedbackOrder m d := by unfold quarticFeedbackOrder; omega
-  refine ⟨cells.count,«D»,zeroMean,mode,sampledPrimaryLabel,?_,?_,?_,?_⟩
-  · intro b z hz
-    refine ⟨primary_zero_native _ _ _ _,?_⟩
-    intro k hk u v
-    have eq : (fun y ↦ quarticPacketComponent (site.chart b) u v (0:TensorSection (I:=IM) (M:=M)) y -
-        quarticPacketComponent (site.chart b) u v (linearStrain (I:=IM) site.σ site.reference zeroMean.field) y -
-        ∑ a, («D».carrier b a y*«D».principal b a u v y).re) = fun _ : X ↦ (0:ℝ) := by
-      funext y
-      simp [zeroMean,«D»,primary_zero_strain site.reference site.smooth site.σ,quarticPacketComponent,chartBilinCoefficient]
-    rw [eq]
-    simpa only [«D»,zero_mul] using primary_zero_jet z k site.δ
-  · intro a b z hz
-    refine ⟨(cost.native b z hz a).1.lower_order grades,?_⟩
-    intro k hk u v
-    exact primaryModeGerm_of_homogeneous_strain (mode a) site.reference site.smooth (site.chart b) u v z k
-      site.σ site.δ (wave a) _ (mul_ne_zero site.scale.property.ne' site.slope_ne) (cost.wave_ne a) («D».carrier b a)
-      (fun y ↦ norm_ne_zero_iff.mp (by rw [show ‖«D».carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num))
-      (cost.homogeneous b z hz a k hk u v).some
-  · intro b z hz
-    simpa only [«D»,zero_add] using cost.movement b z hz
-  · intro b z hz k hk
-    simpa only [«D»,zero_add] using cost.comparison b z hz k hk
+  exact PrimaryFeedbackComponents.of_homogeneous_bounds site U m K fee rfl cost.value cost.error
+    cost.wave_ne (fun b z hz a ↦ (cost.native b z hz a).1.lower_order grades)
+    cost.homogeneous cost.movement cost.comparison
 
 @[simp] theorem SampledPrimaryCosts.selected_weight {site : Site} {m d : ℕ} {K fee : ℝ}
     (cost : SampledPrimaryCosts cells law pick G wave site m d K fee) :
