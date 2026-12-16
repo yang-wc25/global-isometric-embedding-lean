@@ -886,7 +886,9 @@ private theorem single_room_broad_at
       mk.realCoeff 0 = N.groundVector z mk.frequency (β 0) ∧
       mk.imagCoeff 0 = N.groundVector z mk.frequency (β 1) ∧
       ∃ (A₁ D₁ : ℕ → SchwartzMap X ℂ) (a₁ b₁ : ℕ → SchwartzMap X (StrongDual ℝ X)),
-        (‖β‖ ≤ right ∧ ∀ p' : Fin 1, ∀ w' ≤ needProf,
+        (β = (P.original a).angular.right
+          (z,(P.original a).offset z+P.samplingRadius • θ.val a) ∧
+          ‖β‖ ≤ right ∧ ∀ p' : Fin 1, ∀ w' ≤ needProf,
           RegisteredProfileCosts needProf w' (A₁ p'.val) (D₁ p'.val) (a₁ p'.val) (b₁ p'.val)
             ((1 : ℝ) * h ^ (-par.η) * ((registeredPrimaryWidth d : ℝ) ^ 3 * vals p'.val))) ∧
         D₁ 0 = 0 ∧
@@ -905,7 +907,7 @@ private theorem single_room_broad_at
   obtain ⟨A₁,D₁,a₁,b₁,zero,vacuum,paid⟩ :=
     hInitProf H symmetric positive (by rwa [←dampEq]) (by rwa [←dampEq]) (by rwa [←chirpEq])
       (registeredPrimaryWidth d)
-  refine ⟨same,damp,bound,β,βBound,realRead,imagRead,A₁,D₁,a₁,b₁,⟨βBound,paid⟩,zero,?_,paid⟩
+  refine ⟨same,damp,bound,β,βBound,realRead,imagRead,A₁,D₁,a₁,b₁,⟨rfl,βBound,paid⟩,zero,?_,paid⟩
   intro y
   rw [dampEq,chirpEq]
   exact vacuum y
@@ -948,6 +950,56 @@ def RoomStationRead {stage kFrame L : ℕ} {S : Type}
         (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • θ.val a) ∧
       PlacedReturn (site:=site) (i:=i) N 0 (site.amplitude^par.β) (ball center (8*(u:ℝ)))
         z d mk trace f g
+
+/-- Retained placement at the original station, with the actual starting right
+column recorded in its profile trace. The visit count does not change the node. -/
+def RoomStationReadAt {stage kFrame L : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (par : PhysicalFeedbackParameters n stage)
+    (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) (K₀ : ∀ k, Set (NativeMarkSource 96 k))
+    (site : Site) (i : idx) (center : X) (u step d : Pos)
+    (N : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
+    {Host : Type}
+    (P : MaterialHaarRoom (fun (_ : Host) ↦ μ₀) (fun (_ : Host) ↦ K₀) N center)
+    (node : Fin P.count →
+      ↥(physicalLatticeSites (tsupport (flightWindow center u)) (flight_window_compact center u) step) →
+      Fin L → ↥(univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)))
+    (ℓ : ℕ) (code : ℕ × ℕ × (Fin n → ℤ)) (f g : M → Y) : Prop :=
+  ∃ (a : Fin P.count)
+    (j : ↥(physicalLatticeSites (tsupport (flightWindow center u)) (flight_window_compact center u) step))
+    (l : Fin L),
+    code = ((Fintype.equivFin (Fin P.count) a).val,l.val,j.val) ∧
+    let z := physicalLatticeSite (step:ℝ) j.val
+    let θ := node a j l
+    let Trace := (Fin 2 → StrongDual ℝ X) → (ℕ → SchwartzMap X ℂ) → (ℕ → SchwartzMap X ℂ) →
+      (ℕ → SchwartzMap X (StrongDual ℝ X)) → (ℕ → SchwartzMap X (StrongDual ℝ X)) → Prop
+    ∃ (mk : PolynomialMark (Fin 1) n (criticalDim n)) (trace : Trace),
+      broadEntries 0 mk =
+        (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • θ.val a) ∧
+      (∀ β A D a₁ b₁, trace β A D a₁ b₁ →
+        β = (P.original a).angular.right
+          (z,(P.original a).offset z+P.samplingRadius • θ.val a)) ∧
+      PlacedReturn (site:=site) (i:=i) N ℓ (site.amplitude^par.β) (ball center (8*(u:ℝ)))
+        z d mk trace f g
+
+theorem RoomStationReadAt.initial {stage kFrame L : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (par : PhysicalFeedbackParameters n stage)
+    (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) (K₀ : ∀ k, Set (NativeMarkSource 96 k))
+    (site : Site) (i : idx) (center : X) (u step d : Pos)
+    (N : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
+    {Host : Type}
+    (P : MaterialHaarRoom (fun (_ : Host) ↦ μ₀) (fun (_ : Host) ↦ K₀) N center)
+    (node : Fin P.count →
+      ↥(physicalLatticeSites (tsupport (flightWindow center u)) (flight_window_compact center u) step) →
+      Fin L → ↥(univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)))
+    (code : ℕ × ℕ × (Fin n → ℤ)) (f g : M → Y)
+    (read : RoomStationReadAt par μ₀ K₀ site i center u step d N P node 0 code f g) :
+    RoomStationRead par μ₀ K₀ site i center u step d N P node code f g := by
+  unfold RoomStationReadAt at read
+  unfold RoomStationRead
+  obtain ⟨a,j,l,same,mk,trace,broad,_,placed⟩ := read
+  exact ⟨a,j,l,same,mk,trace,broad,placed⟩
 
 /-- Helper (Part 3 of per-room assembly): wires `G.registered_room_placements` + `hSlowEnv` on an already
 constructed `(G, rule, hPosχ, hCutActive)` so the kernel checks `realize_joint_room` and
@@ -1102,7 +1154,7 @@ private theorem single_room_placements_of_realized
        ∃ ξ : StrongDual ℝ X, ‖ξ‖ ≤ freq ∧
          SlowPair J_vel (registeredPrimaryWidth d) z ξ O
            (f ∘ (ob.symm : X → M)) (g ∘ (ob.symm : X → M)) (slowBase * h ^ (-par.η))) ∧
-      RoomStationRead par μ₀ K₀ site i center u step d N P node (A.code pt) f g ∧
+      RoomStationReadAt par μ₀ K₀ site i center u step d N P node 0 (A.code pt) f g ∧
       ∀ (W U : QuarticWeight n M) (j : Fin W.count) (l : Fin U.count),
         W.realField j = A.positions.realPosition pt → W.imagField j = A.positions.imagPosition pt →
         U.realField l = f → U.imagField l = g →
@@ -1120,7 +1172,11 @@ private theorem single_room_placements_of_realized
   let trace : Fin P.count → ↥sites → Fin L_slots →
       (Fin 2 → StrongDual ℝ X) → (ℕ → SchwartzMap X ℂ) → (ℕ → SchwartzMap X ℂ) →
       (ℕ → SchwartzMap X (StrongDual ℝ X)) → (ℕ → SchwartzMap X (StrongDual ℝ X)) → Prop :=
-    fun _ _ _ β A₁ D₁ a₁ b₁ ↦
+    fun a j l β A₁ D₁ a₁ b₁ ↦
+      let z := physicalLatticeSite (step:ℝ) j.val
+      let θ := node a j l
+      β = (P.original a).angular.right
+        (z,(P.original a).offset z+P.samplingRadius • θ.val a) ∧
       ‖β‖ ≤ right ∧
       ∀ p' : Fin 1, ∀ w' ≤ needProf,
         RegisteredProfileCosts needProf w' (A₁ p'.val) (D₁ p'.val) (a₁ p'.val) (b₁ p'.val)
@@ -1181,9 +1237,9 @@ private theorem single_room_placements_of_realized
     rw [← hzCode]; exact hCutActive pt
   have hz4 : physicalLatticeSite (step : ℝ) j.val ∈ closedBall center (4 * (u : ℝ)) :=
     hPosχ _ hzχ hcutz
-  have hB := single_room_broad_at par μ₀ K₀ c freq right initialProf site u d i center
+  have hB := single_room_native_mark_at par μ₀ K₀ c freq right site u d i center
     N P h24_sub_win hPoly hRight D₀ hD₀_dom A_cov G gate hGateSm hGateSupp hGateOne hInsideGuard
-    hGmenuAt hInitProf a (physicalLatticeSite (step : ℝ) j.val) hz4 (node a j l)
+    hGmenuAt a (physicalLatticeSite (step : ℝ) j.val) hz4 (node a j l)
   have hRet' : PlacedReturn (site := site) (i := i) N 0 (h ^ par.β) (ball center (8 * (u : ℝ)))
       (physicalLatticeSite (step : ℝ) j.val) d
       (singleHistoryMark ((G.menu a).mark (node a j l) ((d : ℝ), physicalLatticeSite (step : ℝ) j.val))
@@ -1192,8 +1248,8 @@ private theorem single_room_placements_of_realized
     rwa [show 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 = (u : ℝ) from huEq.symm] at hRet
   obtain ⟨hsbNN, hξle, hOsub, hSlow⟩ :=
     hSlowEnv (physicalLatticeSite (step : ℝ) j.val) _ (trace a j l) f g hz4 hB.2.2.1 hRet'
-      (fun β A₁ D₁ a₁ b₁ ht ↦ ht)
-  refine ⟨f, g, hfSm, hgSm, htf, htg, ?_, ⟨a,j,l,hcode,_,_,hB.1,hRet'⟩, hSolved⟩
+      (fun β A₁ D₁ a₁ b₁ ht ↦ ht.2)
+  refine ⟨f, g, hfSm, hgSm, htf, htg, ?_, ⟨a,j,l,hcode,_,_,hB.1,(fun _ _ _ _ _ ht => ht.1),hRet'⟩, hSolved⟩
   rw [hzCode]
   exact ⟨hz4, hOsub, hsbNN, _, hξle, hSlow⟩
 
@@ -1891,11 +1947,15 @@ private theorem single_room_step_of_family
             (flight_window_compact center u) (paid a)))
         (RoomStationRead par μ₀ K₀ site i center u step d N P node) _) ?_
     as_aux_lemma =>
-      exact single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
+      have place := single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
         rowFee inverseFee c freq right L α initialProf slowBase C_hist hc hinitProfNN scale site h1 u huEq
         i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ hD₀_dom hClosD₀ A_cov G hPol
         gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt T cut hGspecs hScales.2.2.2.2.2.2.1
         hGeoSrc hInitProf hSlowEnv paid node hRuleSame
+      intro pt
+      obtain ⟨f,g,sf,sg,tf,tg,slow,read,solved⟩ := place pt
+      exact ⟨f,g,sf,sg,tf,tg,slow,
+        RoomStationReadAt.initial par μ₀ K₀ site i center u step d N P node _ f g read,solved⟩
 
 set_option maxHeartbeats 1400000 in
 /-- **Concrete Room-Level Step Data (preserving `cover.Room, cover.owner, cover.center` definitionally)**:
