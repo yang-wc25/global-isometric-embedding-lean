@@ -466,6 +466,122 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
 
 #print axioms CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
 
+/-- The ordinary complement of the actual selected doubled primary. No
+nominal lattice vector enters this source: the two folded covectors are
+computed from the two returned fields of U, at the frame and label of
+the original room. The old sample only supplies the spectral chart. -/
+theorem _root_.CriticalEmbedding.Endpoint.returned_primary_double_ordinary_return
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+    {site : MixedPhysicalSite Key ι n M} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {met : S ≃L[ℝ] StrongDual ℝ S} {Host : Type*}
+    {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)}
+    (U : MixedPhysicalWeight Key n M) (src : Fin U.weight.count → FixedGaussianMaterial site)
+    (slot : Fin U.weight.count) (other : Key → M → ℝ) (later : Key → ℝ)
+    («D» : MixedIntegerWord Key ι S F n q) (mask : X → ℝ) (reg : ContDiff ℝ ∞ mask)
+    (compact : HasCompactSupport mask) (d : {s : ℝ // 0 < s}) :
+    let L := site.withMaterialPhases (chargedPhaseRegister src other) (chargedWaveRegister U.weight.count (d:ℝ) later)
+    let e := site.chart «D».source
+    ∀ {o : X} (N : NormalMeanChart S q site.reference e site.σ)
+        (P : MaterialHaarRoom law body N o) (c : X) (j : Fin P.count)
+        (t : body (P.sheet j) (P.arity j)),
+    «D».label = Finsupp.single (.inl slot.val : Key) (2:ℤ) →
+    N.stress = tensor → N.metric = (fun _ ↦ met) →
+    c ∈ P.window →
+    (∀ a, U.label a = Finsupp.single (.inl a.val : Key) 1) →
+    (∀ a, ContMDiff IM 𝓘(ℝ,Y) ∞ (U.weight.imagField a)) →
+    (src slot).frequency = (P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • t.val) →
+    let W := «D».withFoldedSource tensor L U U U 0 mask
+    let ξ := (src slot).frequency
+    let symbol := mixedStressPencil tensor (N.row c) ξ
+    P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis →
+    ∀ {ε floor cap : ℝ}, 0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
+    0 < floor → 0 ≤ cap → P.PolynomialGaussianBounds P.samplingRadius floor cap →
+    tsupport mask ⊆ P.window ∩ e.target →
+    finrank ℝ (mixedStressPencil N.stress (N.row c) ((P.original j).frequency
+       (c,(P.original j).offset c+P.samplingRadius • t.val))).ker = 2 →
+    ∃ A B : SchwartzMap X ℂ, ∃ a b : SchwartzMap X (StrongDual ℝ X), ∀ v : (N.row c).ker,
+      let pos := P.ordinaryOffsetSymbols j c t v 1
+      let neg := P.ordinaryOffsetSymbols j c t v (-1)
+      let remP := ordinaryOffsetRemainder (d:ℝ) 2 c pos.1 pos.2.1 pos.2.2 A
+      let remN := ordinaryOffsetRemainder (d:ℝ) 2 c neg.1 neg.2.1 neg.2.2 B
+      let complement := fun y ↦ Complex.I*(2:ℂ)*((symbol (a y) v:ℂ)+Complex.I*(symbol (b y) v:ℂ))
+      let rhs := fun y ↦
+        let x := c+(d:ℝ) • y
+        let pulled := metricKernelProjection met (N.row x) v.val
+        ((W.forcing.1 x pulled : ℂ)+Complex.I*(W.forcing.2 x pulled : ℂ))/2
+      (∀ y, P.ordinaryKernelAction j c t 2 A B y v+complement y = rhs y ∧
+        ordinaryOffsetOperator (d:ℝ) 2 c pos.1 pos.2.1 pos.2.2 A y+
+          ordinaryOffsetOperator (d:ℝ) 2 c neg.1 neg.2.1 neg.2.2 B y+complement y = rhs y+(remP y+remN y)) ∧
+      ∀ (J : ℕ) (buf K₀ : ℝ), (d:ℝ) ≤ buf → buf ≤ 1 → 0 ≤ K₀ →
+        ContDiff ℝ ∞ pos.1 → (∀ i, ContDiff ℝ ∞ (pos.2.1 i)) → ContDiff ℝ ∞ pos.2.2 →
+        ContDiff ℝ ∞ neg.1 → (∀ i, ContDiff ℝ ∞ (neg.2.1 i)) → ContDiff ℝ ∞ neg.2.2 →
+        OrdinaryOffsetCoefficientPrice buf J K₀ pos.1 pos.2.1 pos.2.2 →
+        OrdinaryOffsetCoefficientPrice buf J K₀ neg.1 neg.2.1 neg.2.2 →
+        ∀ k ≤ J, ∀ l ≤ J, ∀ y : X,
+          (1+‖y‖)^k*(‖iteratedFDeriv ℝ l remP y‖+‖iteratedFDeriv ℝ l remN y‖) ≤
+            ((d:ℝ)/buf)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K₀*
+              (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
+  classical
+  intro L e o N P c j t label stressEq metEq member named imag freqEq W ξ symbol
+  intro basis ε floor cap εpos separated lower upper paid supported dim
+  let lifts := U.carriers (L.phase «D».source) (L.wavelength «D».source)
+  let tab := WeightCarrierTable.integer U.weight U.label (L.phase «D».source) (L.wavelength «D».source)
+  have atlas : e ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart «D».source) (site.center «D».source) site.scale
+  have regular (a : Fin U.weight.count) : ContDiffOn ℝ ∞ (tab.phase a) (P.window ∩ e.target) := by
+    let angle := L.phase «D».source (.inl a.val)
+    let wave := L.wavelength «D».source (.inl a.val)
+    have smooth : ContDiffOn ℝ ∞ angle (P.window ∩ e.target) := by
+      intro z hz
+      change ContDiffWithinAt ℝ ∞ (chargedPhaseRegister src other (.inl a.val) ∘ (e.symm : X → M)) _ z
+      simp only [chargedPhaseRegister,dif_pos a.isLt]
+      exact ((((src a).extension.smooth _).comp z
+        (contMDiffAt_symm_of_mem_maximalAtlas atlas hz.2)).contDiffAt).contDiffWithinAt
+    have one : tab.phase a = fun z ↦ Complex.exp (Complex.I*((angle z/wave:ℝ):ℂ)) := by
+      funext z
+      change materialIntegerPhase (U.label a) _ _ z = _
+      rw [named a]
+      simp [materialIntegerPhase,angle,wave]
+    rw [one]
+    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn (smooth.div_const wave))).cexp
+  have sameRows : W.forcing = quarticFoldedSourceRows N.stress lifts lifts lifts e e
+      (Finsupp.single (.inl slot.val : Key) 2) 0 mask := by
+    dsimp only [W,MixedIntegerWord.withFoldedSource]
+    rw [label,stressEq] <;> rfl
+  have sameFreq : ξ = (P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • t.val) := freqEq
+  obtain ⟨A,B,a,b,solve⟩ := P.pure_quartic_complete_rows j c member t εpos separated lower upper paid
+    atlas lifts lifts lifts imag imag imag
+    regular regular regular mask reg compact supported (.inl slot.val : Key) 2 (by decide) 0 (d:ℝ) d.property dim
+  refine ⟨A,B,a,b,?_⟩
+  intro v pos neg remP remN complement rhs
+  constructor
+  · intro y
+    have center := P.ordinaryKernelAction_first basis j c member t 2 A B y v
+    have result : P.ordinaryKernelAction j c t 2 A B y v+complement y = rhs y := by
+      dsimp only [complement,rhs,symbol]
+      rw [sameRows,sameFreq,← stressEq]
+      simpa [metEq] using solve y v
+    refine ⟨result,?_⟩
+    rw [ordinaryOffsetOperator_eq (d:ℝ) 2 hd.ne' c pos.1 pos.2.1 pos.2.2 A y,
+      ordinaryOffsetOperator_eq (d:ℝ) 2 hd.ne' c neg.1 neg.2.1 neg.2.2 B y]
+    have zp : pos.1 c = 0 := center.2.1
+    have zn : neg.1 c = 0 := center.2.2
+    simp only [zp,zn,mul_zero,zero_mul,zero_add]
+    rw [center.1] at result
+    dsimp only [remP,remN]
+    linear_combination result
+  · intro J buf K₀ fit small nonneg p₀ pi p₂ n₀ ni n₂ bookP bookN k hk l hl y
+    have plus := ordinaryOffsetRemainder_rectangle c (d:ℝ) buf 2 d.property fit small J K₀ nonneg
+      pos.1 pos.2.1 pos.2.2 p₀ pi p₂ bookP A hk hl y
+    have minus := ordinaryOffsetRemainder_rectangle c (d:ℝ) buf 2 d.property fit small J K₀ nonneg
+      neg.1 neg.2.1 neg.2.2 n₀ ni n₂ bookN B hk hl y
+    simpa only [mul_add] using add_le_add plus minus
+
+#print axioms CriticalEmbedding.Endpoint.returned_primary_double_ordinary_return
+
+
 /-- At a common material point the transported projected test belongs to the
 owner's stressed kernel. Its difference from the owner projection is the raw
 right inverse applied to the variation of the frozen-center row. -/
