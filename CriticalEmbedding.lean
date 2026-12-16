@@ -16856,7 +16856,62 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
         launched.1.1.2.2.2.1.trans
           ((min_le_right _ _).trans ((min_le_left _ _).trans
             (taylorData.2.1.trans (min_le_right _ _))))
-      (h₀, PLift.up (And.intro paidToTape launched))
+      let installation:=launched.2
+      let held:=installation.choose
+      let quantitative:=installation.choose_spec.2 held le_rfl
+      let startPrice:=quantitative.choose_spec.2
+      let upper:=startPrice.choose_spec.2
+      let lower:=upper.choose_spec
+      let allPrices:=lower.choose_spec.2
+      let columnPrice:=allPrices.choose_spec.2
+      let funds:=columnPrice.choose_spec.2
+      let histories:=funds.choose_spec.2
+      let rooms:=histories.choose_spec
+      let invoice:=rooms.choose_spec
+      let firstBudget:=invoice.choose_spec.2
+      let allowableSlope:=firstBudget.choose_spec.2
+      let firstBand:=allowableSlope.choose_spec.2
+      let atGraph:=fun (ratioCap:ℝ) (ratioPos:0<ratioCap) (amplitudeCap:ℝ) (ampPos:0<amplitudeCap) =>
+        let originalGraph:=firstBand.2 ratioCap ratioPos amplitudeCap ampPos
+        let τ:=originalGraph.choose
+        let schedule:=originalGraph.choose_spec.2.2
+        let t:=schedule.choose
+        let amplitudes:=schedule.choose_spec.2
+        let maximum:=amplitudes.choose
+        let A:=maximum/2
+        have activeA:A∈Ioo (0:ℝ) maximum:=
+          ⟨half_pos amplitudes.choose_spec.1,half_lt_self amplitudes.choose_spec.1⟩
+        let chargeAt:=amplitudes.choose_spec.2.2
+        let fee:=chargeAt.choose
+        let installed:=chargeAt.choose_spec.2 A activeA
+        let graph:=installed.choose_spec.2.choose_spec
+        let slope:=graph.choose_spec.choose_spec.choose_spec
+        let windows:=slope.2
+        let atScale:=fun (requested:ℝ) (requestedPos:0<requested) =>
+          let selectedScale:=windows.choose_spec.choose_spec.2 requested requestedPos
+          let base:=selectedScale.choose
+          let scales:=selectedScale.choose_spec.2.2.2.2
+          let widths:=scales.choose
+          let pulse:=scales.choose_spec.choose
+          let terminalWidth:=scales.choose_spec.choose_spec.choose
+          let terminalRun:=scales.choose_spec.choose_spec.choose_spec.2.2.2.2.2
+          let nativeRun:=terminalRun.2
+          let saved:=nativeRun.choose_spec.choose_spec.choose_spec.2
+          let starts:=saved.choose_spec.2
+          let rowBill:=starts.choose_spec.2.2
+          let rowFee:=rowBill.choose_spec.choose_spec.choose
+          let inverseFee:=rowBill.choose_spec.choose_spec.choose_spec.choose
+          let density:=rowBill.choose_spec.choose_spec.choose_spec.choose_spec.2.2
+          let bill:=density.choose
+          let actual:=density.choose_spec
+          let unit:=actual.2.choose
+          let baseline:=actual.2.choose_spec
+          let claim:=baseline.2.choose_spec.choose_spec.2
+          (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit,
+            PLift.up (And.intro terminalRun baseline.1),
+            fun (ceiling:ℕ→ℝ) (positive:∀ k,0<ceiling k) => PLift.up (claim ceiling positive))
+        (held, τ, t, A, fee, atScale, PLift.up installed)
+      (h₀, atGraph, PLift.up (And.intro paidToTape launched))
     let ticket:=(bought.choose, q₁.choose, q₂.choose, q₃.choose, q₄.choose, q₅.choose, q₆.choose,
       q₇.choose, q₈.choose, q₉.choose, entry)
     (chosen, L₀, α₀, room, quote, slots, reserve, velocityAt, coord, angleFee, ticket, atRequest,
