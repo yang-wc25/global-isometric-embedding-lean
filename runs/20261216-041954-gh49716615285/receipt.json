@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49716615285",
+  "timestamp_utc": "2026-12-16T04:20:43Z",
+  "commit_sha": "2b9f47f9eba2e26d174c20332af0068418a17c8d",
+  "worker_session": "gh-actions-49716615285",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.TerminalStressMetric"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_euclidean_packet_stress_dim",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_room_fixed_stress_coordinates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_room_prescribed_stress_metric",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_updated_room_core_metric",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_original_chart_energy_on"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/TerminalStressMetric.lean": {
+      "bytes": 15192,
+      "git_blob_sha": "97335a450c5ded03fa990d40fd3e65a4f07c8480"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 48.58,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.TerminalStressMetric",
+      "exit_code": 0,
+      "duration_sec": 41.42,
+      "output_bytes": 3381982
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.23,
+      "output_bytes": 9176
+    }
+  ]
+}
