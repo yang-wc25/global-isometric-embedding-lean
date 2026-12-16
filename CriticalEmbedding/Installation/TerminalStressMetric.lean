@@ -65,7 +65,6 @@ theorem native_euclidean_packet_stress_dim
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
-  {g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _)}
 
 /-- One domain coordinate change represents the same stress throughout the chart. -/
 theorem native_room_fixed_stress_coordinates
@@ -99,6 +98,8 @@ include b in
 /-- The prescribed metric in the fixed coordinates is smooth on precisely
 the supplied open set and positive at every point of that set. -/
 theorem native_room_prescribed_stress_metric
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
     (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (c : M) (foot : Model → M) (V : Set Model) (op : IsOpen V)
     (footReg : ContMDiffOn 𝓘(ℝ,Model) IM ∞ foot V)
@@ -123,7 +124,7 @@ theorem native_room_prescribed_stress_metric
   have read (y : Model) (hy : y∈V) (u v : Str) :
       met y u v = stressMetricForm g (foot y) (inFiber (foot y) (inside hy) u)
         (inFiber (foot y) (inside hy) v) := by
-    rw [show met y = atX (foot y) (inside hy) from dif_pos (inside hy)] <;> rfl
+    rw [show met y = atX (foot y) (inside hy) from dite_eq_left (inside hy)] <;> rfl
   obtain ⟨Jc,hJc⟩ := native_room_fixed_stress_coordinates (b:=b) material c
   let reference (u : Str) := (NativeStress.coordinateEquiv b).symm (Jc u)
   let sec (u : Str) (x : M) := tr.symmL ℝ x (reference u)
@@ -164,6 +165,8 @@ include b in
 /-- The metric chosen before the update still reads the same bilinear form
 at any decoded point with the given center and foot. -/
 theorem native_updated_room_core_metric
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
     (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     {atlas : FiniteJetAtlas IM M} {lo hi : ℝ}
     (T : CriticalEmbedding.SignedPencils.P03.NativeCompactMarkAtlas atlas n lo hi)
@@ -207,6 +210,8 @@ theorem native_updated_room_core_metric
 include b in
 /-- The chart stresses carry the original prescribed metric energy. -/
 theorem native_original_chart_energy_on
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
     (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     {X : Type*} [TopologicalSpace X] (c : M) (foot : X → M)
     (cf : Continuous foot) (source : ∀ x,foot x∈(extChartAt IM c).source) :

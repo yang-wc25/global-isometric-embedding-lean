@@ -712,7 +712,7 @@ private theorem native_early_open_signed_owner
     ∀ (p:Par) (hk:p.1∈K i) (v:S),p.2.1 v=0 → E₀ i (⟨p.1,hk⟩,v)=1 →
       ‖p.2.1-C i p.1‖≤min ρ δ/2 → ‖p.2.2-D₁ i p.1‖≤min ρ δ/2 →
       ∃ (z:↥(B i)) (l:↥(labels i)),z∈U i l ∧ z.val.1=p.1 ∧
-        let O := {w:Par | _root_.dist w.1 z.val.1<r i ∧
+        let O := {w:Par | Dist.dist w.1 z.val.1<r i ∧
           ‖w.2.1-C i z.val.1‖<r i ∧ ‖w.2.2-D₁ i z.val.1‖<r i}
         let testSet := Metric.ball z.val.2 (r i)
         let c := cell i l
@@ -737,7 +737,7 @@ private theorem native_early_open_signed_owner
   refine ⟨op,⟨by simpa only [zx,dist_self] using rp,nearF,nearD⟩,Metric.isOpen_ball,?_,?_⟩
   · simpa only [Metric.mem_ball,dist_eq_norm] using nearV
   · intro w hw
-    have keyDist : _root_.dist (w.1,z.val.2) z.val≤r i := by
+    have keyDist : Dist.dist (w.1,z.val.2) z.val≤r i := by
       rw [Prod.dist_eq,dist_self,max_eq_left dist_nonneg]
       exact hw.1.le
     have use := (tubes.choose_spec.choose_spec.2.2.1 i l).2.2.2 z owner
@@ -867,7 +867,7 @@ private theorem native_paired_templates_of_same_book
     let bases := Prod.fst '' graph
     ∃ (z:∀ t:↥graph,∀ b:Bool,↥(B (addr b))) (l:∀ t:↥graph,∀ b:Bool,↥(labs (addr b))),
       (∀ t b,z t b∈U (addr b) (l t b) ∧ (z t b).val.1=t.val.1.1) ∧
-      let O := fun (t:↥graph) (b:Bool) => {w:Par | _root_.dist w.1 (z t b).val.1<r (addr b) ∧
+      let O := fun (t:↥graph) (b:Bool) => {w:Par | Dist.dist w.1 (z t b).val.1<r (addr b) ∧
         ‖w.2.1-C i₀ (z t b).val.1‖<r (addr b) ∧ ‖w.2.2-D₁ i₀ (z t b).val.1‖<r (addr b)}
       let tests := fun (t:↥graph) (b:Bool) => Metric.ball (z t b).val.2 (r (addr b))
       ∃ sites : Finset (↥bases), ∃ tags : ∀ p:↥sites,Finset {t:↥graph // p.val.val∈O t false ∩ O t true},
@@ -2615,7 +2615,7 @@ private theorem native_frozen_success_at_grouped_key
     (f:=f) (lo:=lowerₚ) (hi:=upperₚ) radius₁ B
   let y : Moving := ⟨(q,(TotalSpace.mk' (SymmetricSquare Model) (E:=fun x : M => Old x) mk.1 t,mk.2)),srcKer⟩
   obtain ⟨count,opens,room,cover⟩ := paidRooms
-  obtain ⟨index,hy⟩ := cover y ht (by change _root_.dist q q≤rad; simpa only [dist_self] using hrad)
+  obtain ⟨index,hy⟩ := cover y ht (by change Dist.dist q q≤rad; simpa only [dist_self] using hrad)
   obtain ⟨_,low,high,low_ge,_,μg,Pg,a₀,ha₀,onto₀,τ₀,plane,pivot,rank,F,L,group,v,K,hK,sub,core,jets,lift⟩ := room index
   obtain ⟨w,win,hit⟩ := lift y hy
   let zG := μg w.1.val.2
@@ -3607,10 +3607,10 @@ private theorem native_funded_grouped_paid_jet
     ‖fderiv ℝ radial y‖≤τ*qRad ∧ ‖fderiv ℝ gathered y-Dfast‖≤fee ∧
     (∀ t σ,σ∈(model y).ker → fderiv ℝ gathered y t σ=action y (fderiv ℝ model y t σ)) ∧
     ∀ (current : Model→Shape) (ηRow : ℝ), DifferentiableAt ℝ current y →
-      _root_.dist (physicalShapeJetAt current y) (physicalShapeJetAt model y)<2*ηRow →
+      Dist.dist (physicalShapeJetAt current y) (physicalShapeJetAt model y)<2*ηRow →
       let test := fun t : Model => (action t).comp (current t)
       DifferentiableAt ℝ test y ∧
-        _root_.dist (physicalShapeJetAt test y) (nominal j key,Dfast)<4*ηRow+fee ∧
+        Dist.dist (physicalShapeJetAt test y) (nominal j key,Dfast)<4*ηRow+fee ∧
         ∀ t σ,σ∈(current y).ker → fderiv ℝ test y t σ=action y (fderiv ℝ current y t σ) := by
   classical
   intro capU i pair w model preRad radial fee widthSmall radialBill modelDiff y hy x
@@ -3728,7 +3728,7 @@ private theorem native_funded_grouped_paid_jet
       model gathered current action y Dfast ηRow fee (modelDiff y hy) dCurrent
       (actionSmooth.differentiableAt (by simp)) unit actionPrice whole gap fastError
     refine ⟨dtest,?_,ker⟩
-    change _root_.dist (test y,fderiv ℝ test y) (nominal j key,Dfast)<4*ηRow+fee
+    change Dist.dist (test y,fderiv ℝ test y) (nominal j key,Dfast)<4*ηRow+fee
     rw [←show gathered y=nominal j key from atKey]
     exact priced
 
@@ -3788,7 +3788,7 @@ private abbrev native_funded_room_history_result
             (fun y => terminalTensorStressRead material (shapeResidual w fr y)) V ∧
           (let lowJet := ∀ (_ : 1≤j) x∈V,
             DifferentiableAt ℝ (terminalModelShape material w fr) x ∧
-            _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt (terminalModelShape material w fr) x) ≤
+            Dist.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt (terminalModelShape material w fr) x) ≤
               ‖terminalTensorStressRead (q:=qFrame) material‖*tol
            match fullPrice with
            | none => lowJet
@@ -3829,7 +3829,7 @@ private abbrev native_funded_room_history_result
           upd.frame=(fun y => (moved y).comp (gainF y)) ∧ upd.row=physicalMaterialShapeRow material αt fbar moved gainF ∧
           ∀ (x:Model) (hx:x∈V), (‖upd.row x-old.row x‖<ηRow ∧ ‖fderiv ℝ upd.row x-fderiv ℝ old.row x‖<ηRow) ∧
             (∀ d≤NOrd,b₀^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (αt⁻¹ • (fbar-f₀))) x‖≤Hu) ∧
-            (∀ _ : 1≤j, _root_.dist (physicalShapeJetAt upd.row x)
+            (∀ _ : 1≤j, Dist.dist (physicalShapeJetAt upd.row x)
               (physicalShapeJetAt (terminalModelShape material w fr) x)<2*ηRow ∧
               ∃ (gidx:Tg.ids) (key:HeldChartMark Model (n/20)) (liftY:Model→HeldChartMark Model (n/20)),
               let named := fun t : Model => let foot := (ag.chart i).symm (w.point t)
@@ -4087,7 +4087,7 @@ private theorem native_funded_grouped_mean_rooms
     _ ≤ tol*(1+readCost) := mul_le_mul_of_nonneg_left (by linarith) htol.le
     _ ≤ ηRow := (le_div_iff₀ hden).mp (show tol≤ηRow/(1+readCost) from min_le_right _ _)
   have paidJet : ∀ (_ : 1≤j) x∈V, DifferentiableAt ℝ model x ∧
-      _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) ≤ readCost*tol := by
+      Dist.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) ≤ readCost*tol := by
     intro one x hx
     let real := terminalPhysicalShape material w fr
     let delta := fun y => real y-model y
@@ -4103,9 +4103,9 @@ private theorem native_funded_grouped_mean_rooms
     refine ⟨dm,?_⟩
     have sub : fderiv ℝ real x-fderiv ℝ model x=fderiv ℝ delta x :=
       (dr.hasFDerivAt.sub dm.hasFDerivAt).fderiv.symm
-    change max (_root_.dist (old.row x) (model x)) (_root_.dist (fderiv ℝ old.row x) (fderiv ℝ model x)) ≤ _
+    change max (Dist.dist (old.row x) (model x)) (Dist.dist (fderiv ℝ old.row x) (fderiv ℝ model x)) ≤ _
     rw [«near».eq_of_nhds,«near».fderiv_eq]
-    change max (_root_.dist (real x) (model x)) (_root_.dist (fderiv ℝ real x) (fderiv ℝ model x)) ≤ _
+    change max (Dist.dist (real x) (model x)) (Dist.dist (fderiv ℝ real x) (fderiv ℝ model x)) ≤ _
     apply max_le
     · simpa only [dist_eq_norm,DonorGramJets.nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero]
         using err.2.2 0 (Nat.zero_le _) x hx
@@ -4297,14 +4297,14 @@ private theorem native_funded_grouped_mean_rooms
       obtain ⟨nearby,highPrices⟩ := est x hx
       refine ⟨nearby,highPrices,?_⟩
       intro one
-      have dNow : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x)<ηRow := by
-        change max (_root_.dist (upd.row x) (old.row x)) (_root_.dist (fderiv ℝ upd.row x) (fderiv ℝ old.row x))<ηRow
+      have dNow : Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x)<ηRow := by
+        change max (Dist.dist (upd.row x) (old.row x)) (Dist.dist (fderiv ℝ upd.row x) (fderiv ℝ old.row x))<ηRow
         exact max_lt (by simpa only [dist_eq_norm] using nearby.1) (by simpa only [dist_eq_norm] using nearby.2)
-      have currentClose : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x)<2*ηRow := by
+      have currentClose : Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x)<2*ηRow := by
         calc
-          _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x) ≤
-              _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x) +
-              _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) := _root_.dist_triangle _ _ _
+          Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x) ≤
+              Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x) +
+              Dist.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) := Dist.dist_triangle _ _ _
           _ < ηRow+ηRow := add_lt_add_of_lt_of_le dNow ((paidJet one x hx).2.trans hprice)
           _ = 2*ηRow := (two_mul ηRow).symm
 
@@ -4324,7 +4324,7 @@ private theorem native_funded_grouped_mean_rooms
       refine ⟨rfl,rfl,rfl,sameBase,sameChart,hKey,hMark,liftAt,liftOnV,testOn,testDiff,kerJet,?_,rawOn,?_⟩
       · intro ρCell δCell budget
         have both := jetClose.trans_le budget
-        change max (_root_.dist (test x) (nom gidx key)) (_root_.dist (fderiv ℝ test x) fast)<min ρCell δCell at both
+        change max (Dist.dist (test x) (nom gidx key)) (Dist.dist (fderiv ℝ test x) fast)<min ρCell δCell at both
         exact ⟨by simpa only [dist_eq_norm] using (le_max_left _ _).trans_lt both,
           by simpa only [dist_eq_norm] using ((le_max_right _ _).trans_lt both).trans_le (min_le_left ρCell δCell)⟩
       · intro y hy
