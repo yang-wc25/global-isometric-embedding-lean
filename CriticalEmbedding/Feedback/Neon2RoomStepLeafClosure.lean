@@ -1249,6 +1249,14 @@ private theorem single_room_realize_of_family
       P_plan.owner = i ∧ P_plan.mask = mask ∧
       P_plan.region = (site.chart i).symm '' closedBall center (8 * (u : ℝ)) ∧
       (earlyNormalChartPrice atlas win (N₀ + 2) : ℝ) * P_plan.price ≤ |normalT| * h ^ (-par.η) ∧
+      (∀ (H : ℕ) (cutH : ℝ), max N₀ H+3 ≤ q → H+3 ≤ order →
+        WeightedJetBound (H+3) u univ cut cutH →
+        let fine : Pos := ⟨Real.sqrt (h^(blockExponent stage+2*par.β)),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        ∃ src : SourcePrices P_plan.fitted (H+2) fine,
+          (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice P_plan.fitted ≤
+            |jointNormalCost stress atlas win kFrame H (grade t) q q count c (max 1 spatial₀)
+              R₀ mass initialT floor hc rowFee inverseFee cutH|) ∧
       (Injective A.code ∧ ∀ pt : A.Point, (A.code pt).1 < count ∧ (A.code pt).2.1 < cap) ∧
       (∀ pt : A.Point,
         let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
@@ -1304,7 +1312,7 @@ private theorem single_room_realize_of_family
     exact hJ0.2 j hj w' ⟨hw'.1, by rw [← hD₀_dom]; exact hw'.2⟩
   have hCollar16 : closedBall center (16 * (u : ℝ)) ⊆ D₀.domain := by
     rw [hD₀_dom]; exact closedBall_subset_ball (by linarith only [hu])
-  have hRealize := realize_joint_room D₀ A_cov G hPol par hEnough hdepth h1 t stress hD₀_stress
+  have hRealize := realize_joint_room_fine D₀ A_cov G hPol par hEnough hdepth h1 t stress hD₀_stress
     atlas win hSameAtlas hSameWin T (grade t) q q before order count cap L_slots u
     hSuff (Nat.le_succ q) hHigh (by simpa only [Fintype.card_fin] using hCnt) hLle hD₀_seen hD₀_source met hD₀_met
     rowFee inverseFee cutFeeN targetFee hinvNN c (max 1 spatial₀) R₀ mass initialT floor hc
@@ -1329,10 +1337,10 @@ private theorem single_room_realize_of_family
     (fun a ↦ (P.original a).offsetSmooth) hInsideGuard hGermNat hFrozenBound hDampBound hSpatialJet
     node
   obtain ⟨hPosχ, _, _, hRoomOut⟩ := hRealize
-  obtain ⟨_, _, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hRoomCode, hRoomPts, hRoomJet⟩ :=
+  obtain ⟨_, _, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hPlanBuy, hRoomCode, hRoomPts, hRoomJet⟩ :=
     hRoomOut rule hRuleSame
   rw [hD₀_supp] at hPlanReg
-  exact ⟨hPosχ, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hRoomCode, hRoomPts, hRoomJet⟩
+  exact ⟨hPosχ, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hPlanBuy, hRoomCode, hRoomPts, hRoomJet⟩
 
 /-- Helper (Part 3a of per-room assembly): isolates `SpatialGaussianFamily.physical_native_family`
 on `D₀ := restrictNormalChartBall N center u h24_sub_dom` and `A_cov := P.assignedCover D₀ ...`
@@ -1407,7 +1415,128 @@ private theorem single_room_build_family
       (fun _ _ ↦ rfl) hColEq center u hD₀_sub_32 hCollar d (site.amplitude ^ par.β) hBetaIoc hShort 0
   exact ⟨G, hPol, fun a ↦ congrFun hGmenu a, hGlabels, hGlaw₀, hGspecs⟩
 
-set_option maxHeartbeats 3200000 in
+/-- Package the two certificates before instantiating the room.
+Neither a stencil, a Gaussian, nor the surrounding atlas choice occurs in the proof term. -/
+private theorem zip_room_certificates
+    {stage N₀ count cap order J_vel : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (par : PhysicalFeedbackParameters n stage) (site : Site) (T : Tensor)
+    (grade : ℕ) (i : idx) (center : X) (mask : M → ℝ)
+    (u v d step : Pos) (h normalT atom errorT initialProf L α billT freq slowBase : ℝ)
+    (A : PhysicalSampleRoom.{_, 0} n M)
+    (Extra : NormalPlan.{_,_,0} S site T (N₀+2) v d → Prop)
+    (realized :
+    ∃ P_plan : NormalPlan.{_, _, 0} S site T (N₀ + 2) v d,
+      P_plan.owner = i ∧ P_plan.mask = mask ∧
+      P_plan.region = (site.chart i).symm '' closedBall center (8 * (u : ℝ)) ∧
+      (earlyNormalChartPrice atlas win (N₀ + 2) : ℝ) * P_plan.price ≤ |normalT| * h ^ (-par.η) ∧
+      Extra P_plan ∧
+      (Injective A.code ∧ ∀ pt : A.Point, (A.code pt).1 < count ∧ (A.code pt).2.1 < cap) ∧
+      (∀ pt : A.Point,
+        let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
+        A.mass pt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom) ∧
+        IsClosed (A.body pt) ∧ A.body pt ⊆ P_plan.region ∧
+        tsupport (A.positions.realPosition pt) ⊆ A.body pt ∧
+        tsupport (A.positions.imagPosition pt) ⊆ A.body pt ∧
+        ∀ x ∈ A.body pt, ‖site.chart P_plan.owner x - z‖ ≤ (d : ℝ) * (2 / h ^ par.β)) ∧
+      ForcingJet grade d P_plan.chart.domain P_plan.chart.support
+        (P_plan.nominal - A.reading (site.chart P_plan.owner))
+        (errorT * h ^ (3 * blockExponent stage / 8192)))
+    (placed :
+    ∀ pt : A.Point, ∃ f g : M → Y,
+      ContMDiff IM IY ∞ f ∧ ContMDiff IM IY ∞ g ∧
+      tsupport f ⊆ A.body pt ∧ tsupport g ⊆ A.body pt ∧
+      (let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
+       let ob := site.chart i
+       let O := ball center (8 * (u : ℝ))
+       z ∈ closedBall center (4 * (u : ℝ)) ∧ O ⊆ ob.target ∧ 0 ≤ slowBase ∧
+       ∃ ξ : StrongDual ℝ X, ‖ξ‖ ≤ freq ∧
+         SlowPair J_vel (registeredPrimaryWidth d) z ξ O
+           (f ∘ (ob.symm : X → M)) (g ∘ (ob.symm : X → M)) (slowBase * h ^ (-par.η))) ∧
+      ∀ (W U : QuarticWeight n M) (j : Fin W.count) (l : Fin U.count),
+        W.realField j = A.positions.realPosition pt → W.imagField j = A.positions.imagPosition pt →
+        U.realField l = f → U.imagField l = g →
+        SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par grade order 2 initialProf L α billT
+          site d i j l (A.body pt)) :
+    ∃ A : PhysicalSampleRoom.{_, 0} n M, ∃ P_plan : NormalPlan.{_, _, 0} S site T (N₀ + 2) v d,
+      P_plan.owner = i ∧ P_plan.mask = mask ∧
+      P_plan.region = (site.chart i).symm '' closedBall center (8 * (u : ℝ)) ∧
+      (earlyNormalChartPrice atlas win (N₀ + 2) : ℝ) * P_plan.price ≤ |normalT| * h ^ (-par.η) ∧
+      Extra P_plan ∧
+      (Injective A.code ∧ ∀ pt : A.Point, (A.code pt).1 < count ∧ (A.code pt).2.1 < cap) ∧
+      (∀ pt : A.Point,
+        let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
+        A.mass pt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom) ∧
+        IsClosed (A.body pt) ∧ A.body pt ⊆ P_plan.region ∧
+        tsupport (A.positions.realPosition pt) ⊆ A.body pt ∧
+        tsupport (A.positions.imagPosition pt) ⊆ A.body pt ∧
+        ∀ x ∈ A.body pt, ‖site.chart P_plan.owner x - z‖ ≤ (d : ℝ) * (2 / h ^ par.β)) ∧
+      ForcingJet grade d P_plan.chart.domain P_plan.chart.support
+        (P_plan.nominal - A.reading (site.chart P_plan.owner))
+        (errorT * h ^ (3 * blockExponent stage / 8192)) ∧
+      ∀ pt : A.Point, ∃ f g : M → Y,
+        ContMDiff IM IY ∞ f ∧ ContMDiff IM IY ∞ g ∧
+        tsupport f ⊆ A.body pt ∧ tsupport g ⊆ A.body pt ∧
+        (let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
+         let ob := site.chart i
+         let O := ball center (8 * (u : ℝ))
+         z ∈ closedBall center (4 * (u : ℝ)) ∧ O ⊆ ob.target ∧ 0 ≤ slowBase ∧
+         ∃ ξ : StrongDual ℝ X, ‖ξ‖ ≤ freq ∧
+           SlowPair J_vel (registeredPrimaryWidth d) z ξ O
+             (f ∘ (ob.symm : X → M)) (g ∘ (ob.symm : X → M)) (slowBase * h ^ (-par.η))) ∧
+        ∀ (W U : QuarticWeight n M) (j : Fin W.count) (l : Fin U.count),
+          W.realField j = A.positions.realPosition pt → W.imagField j = A.positions.imagPosition pt →
+          U.realField l = f → U.imagField l = g →
+          SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par grade order 2 initialProf L α billT
+            site d P_plan.owner j l (A.body pt) := by
+  obtain ⟨plan, owner, maskEq, region, planPrice, bought, code, points, jet⟩ := realized
+  refine ⟨A, plan, owner, maskEq, region, planPrice, bought, code, points, jet, ?_⟩
+  intro pt
+  obtain ⟨f, g, hf, hg, sf, sg, slow, col⟩ := placed pt
+  refine ⟨f, g, hf, hg, sf, sg, slow, ?_⟩
+  intro W U j l hr hi hu hv
+  rw [owner]
+  exact col W U j l hr hi hu hv
+
+/-- The actual slot rule at each original room station, on its unmodified product law. -/
+abbrev RoomStationRules {cnt : ℕ}
+    (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) (K₀ : ∀ k, Set (NativeMarkSource 96 k))
+    (q L : ℕ) (arity : Fin cnt → ℕ) (center : X) (u step : Pos) :=
+  let body := univ.pi fun a : Fin cnt ↦ K₀ (arity a)
+  let law := compactMaterialHaar body (Measure.pi fun a : Fin cnt ↦ μ₀ (arity a))
+  Fin cnt → ↥(physicalLatticeSites (tsupport (flightWindow center u)) (flight_window_compact center u) step) →
+    PositiveMomentRule (samplingProbability law)
+      (polynomialMoments (polynomialMomentExponent
+        (σ:=Axes ((a : Fin cnt) → NativeMarkSource 96 (arity a))) q) (coords body)) L
+
+private theorem with_room_inputs
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    {K : Set V} {ν μ : Measure K} {q L : ℕ}
+    {Sheet SiteIndex Units : Type*} {enough : Units → Prop} {Goal : Prop}
+    (law : ν = μ)
+    (paid : Sheet → SiteIndex → PositiveMomentRule (samplingProbability μ)
+      (polynomialMoments (polynomialMomentExponent (σ := Axes V) q) (coords K)) L)
+    (units : ∃ unit, enough unit)
+    (applyRoom : ∀ unit, enough unit →
+      ∀ (rule : Sheet → SiteIndex → PositiveMomentRule (samplingProbability ν)
+          (polynomialMoments (polynomialMomentExponent (σ := Axes V) q) (coords K)) L)
+        (node : Sheet → SiteIndex → Fin L → K),
+      (∀ a j, (rule a j).node = node a j) → Goal) : Goal := by
+  obtain ⟨unit, cost⟩ := units
+  exact applyRoom unit cost (fun a j ↦ (congrArg samplingProbability law.symm) ▸ paid a j)
+    (fun a j ↦ (paid a j).node)
+    (fun a j ↦ positiveMomentRule_cast_node (congrArg samplingProbability law.symm) (paid a j))
+
+/-- Only the two support facts are needed to place the already realized room.
+Keep these projections out of the dependent room proof. -/
+private theorem compose_room_step {Zone Active Plan Placement Goal : Prop}
+    (actual : Zone ∧ Active ∧ Plan) (assemble : Plan → Placement → Goal)
+    (place : Zone → Active → Placement) : Goal :=
+  assemble actual.2.2 (place actual.1 actual.2.1)
+
+set_option maxHeartbeats 1200000 in
 /-- Helper (Part 3b of per-room assembly): combines `single_room_unit_coefficients`,
 `single_room_realize_of_family`, and `single_room_placements_of_realized` on abstract
 `(D₀, A_cov, G, gate, geo)` — NEVER unfolding `restrictNormalChartBall` or `P.assignedCover`. -/
@@ -1473,12 +1602,10 @@ private theorem single_room_step_of_family
     (hPrepared : PreparedLayout.{uIdx, 0} (M := M) (S := S) μ₀ K₀ par depth count arityCap q mass
       c hc (grade t) N₀ q stress initialT floor R₀ angular (max 1 spatial₀) Rad cutFeeJ total atom)
     (hLle : L_slots ≤ cap)
-    (cells : Fin L_slots → Set (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)))
-    (hCellsPos : ∀ l, 0 < (compactMaterialHaar (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a))
-      (Measure.pi fun a : Fin P.count ↦ μ₀ (P.arity a))).real (cells l))
-    (hCells : JointMomentCells (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a))
-      (compactMaterialHaar (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a))
-        (Measure.pi fun a : Fin P.count ↦ μ₀ (P.arity a))) q L_slots cells)
+    (rule : RoomStationRules μ₀ K₀ q L_slots P.arity center u
+      ⟨bandWidth par depth site.amplitude t.succ.val * site.amplitude^par.β,
+        mul_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _))
+          (Real.rpow_pos_of_pos site.positive _)⟩)
     (hGeoSrc :
       let d : Pos := ⟨bandWidth par depth site.amplitude t.succ.val,
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -1606,6 +1733,14 @@ private theorem single_room_step_of_family
       P_plan.owner = i ∧ P_plan.mask = mask ∧
       P_plan.region = (site.chart i).symm '' closedBall center (8 * (u : ℝ)) ∧
       (earlyNormalChartPrice atlas win (N₀ + 2) : ℝ) * P_plan.price ≤ |normalT| * h ^ (-par.η) ∧
+      (∀ (H : ℕ) (cutH : ℝ), max N₀ H+3 ≤ q → H+3 ≤ order →
+        WeightedJetBound (H+3) u univ cut cutH →
+        let fine : Pos := ⟨Real.sqrt (h^(blockExponent stage+2*par.β)),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        ∃ src : SourcePrices P_plan.fitted (H+2) fine,
+          (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice P_plan.fitted ≤
+            |jointNormalCost stress atlas win kFrame H (grade t) q q count c (max 1 spatial₀)
+              R₀ mass initialT floor hc rowFee inverseFee cutH|) ∧
       (Injective A.code ∧ ∀ pt : A.Point, (A.code pt).1 < count ∧ (A.code pt).2.1 < cap) ∧
       (∀ pt : A.Point,
         let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
@@ -1633,51 +1768,41 @@ private theorem single_room_step_of_family
           SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par (grade t) order 2 initialProf L α billT
             site d P_plan.owner j l (A.body pt) := by
   intro h v d step m C_hist fees_hist errorT normalT Cχ B_vis billT
-  let Θ := (a : Fin P.count) → NativeMarkSource 96 (P.arity a)
-  let Kθ : Set Θ := univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)
-  obtain ⟨unit, hUnitThick, hUnitBuf, hUnitDens, hUnitSubW, hUnitGerm⟩ :=
-    single_room_unit_coefficients par μ₀ K₀ compactK convexK zeroK c freq hc site u i center N P
+  refine with_room_inputs hGlaw₀ rule
+    (single_room_unit_coefficients par μ₀ K₀ compactK convexK zeroK c freq hc site u i center N P
       hPoly D₀ hD₀_compact hClosD₀_sub_win A_cov G gate hGateSm hGateSupp hGateOne
-      hInsideGuard hGmenuAt d hGspecs
-  let χ := flightWindow center u
-  let compactχ := flight_window_compact center u
-  let sites := physicalLatticeSites (tsupport χ) compactχ step
-  have hPickCell (l : Fin L_slots) : ∃ θ : Kθ, θ ∈ cells l := nonempty_of_measureReal_pos (hCellsPos l)
-  choose cellNode hCellNode using hPickCell
-  let node : Fin P.count → ↥sites → Fin L_slots → Kθ := fun _ _ l ↦ cellNode l
-  obtain ⟨rule₀, hRuleNode, _, _, _⟩ := hCells cellNode hCellNode
-  let rule : Fin P.count → ↥sites → PositiveMomentRule (samplingProbability G.law₀)
-      (polynomialMoments (polynomialMomentExponent (σ := Axes Θ) q) (coords Kθ)) L_slots :=
-    fun _ _ ↦ (congrArg samplingProbability hGlaw₀.symm) ▸ rule₀
-  have hRuleSame (a : Fin P.count) (j : ↥sites) : (rule a j).node = node a j :=
-    (positiveMomentRule_cast_node (congrArg samplingProbability hGlaw₀.symm) rule₀).trans hRuleNode
-  obtain ⟨hPosχ, hCutActive, plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hRoomCode, hRoomPts, hRoomJet⟩ :=
-    single_room_realize_of_family atlas win par hdepth hEnough stress met μ₀ K₀ t grade before
-      hSuff hHigh hMat hAngOrd rowFee inverseFee cutFeeN cutFeeJ targetFee initialT floor R₀ mass total atom
-      c freq angular spatial₀ Rad hinvNN hc hft site hSameAtlas hSameWin h1 u huEq i center N hStress hMet P
-      hCnt hArity hSamp hPoly hFroz hJoint mask cut hMaskSm hCutEq hCutSm hCutRng hMaskSub hJetN hJetJ
-      hLle hPrepared hScales T hPriced D₀ hD₀_stress hD₀_met hD₀_dom hD₀_supp hD₀_seen hD₀_source
-      hD₀_compact hD₀_inside hD₀_rows A_cov hPlateau hGuard hPosWt G hPol hGlaw₀ gate hGateSm hGateSupp
-      hInsideGuard hGmenuAt hGspecs unit hUnitThick hUnitBuf hUnitDens hUnitSubW hUnitGerm geo hGeoJets
-      rule node hRuleSame
-  have hPl := single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
-    rowFee inverseFee c freq right L α initialProf slowBase C_hist hc hinitProfNN scale site h1 u huEq
-    i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ hD₀_dom hClosD₀ A_cov G hPol
-    gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt T cut hGspecs hScales.2.2.2.2.2.2.1
-    hGeoSrc hInitProf hSlowEnv rule node hRuleSame hPosχ hCutActive
-  refine ⟨G.activeRoom hPol T C_hist q step d cut
-      (fun a ↦ PhysicalStencil.fromPolynomialRule q (coords Kθ) step χ compactχ (rule a)),
-    plan, hPlanOwner, hPlanMask, hPlanReg, hPlanPrice, hRoomCode, hRoomPts, hRoomJet, ?_⟩
-  intro pt
-  obtain ⟨f, g, hfSm, hgSm, htf, htg, hkeep, hSolved⟩ := hPl pt
-  exact ⟨f, g, hfSm, hgSm, htf, htg, hkeep, fun W U jW lU hre him hUre hUim ↦ by
-    rw [hPlanOwner]; exact hSolved W U jW lU hre him hUre hUim⟩
+      hInsideGuard hGmenuAt d hGspecs) ?_
+  intro unit enough paid node hRuleSame
+  as_aux_lemma =>
+    refine compose_room_step
+      (single_room_realize_of_family atlas win par hdepth hEnough stress met μ₀ K₀ t grade before
+          hSuff hHigh hMat hAngOrd rowFee inverseFee cutFeeN cutFeeJ targetFee initialT floor R₀ mass total atom
+          c freq angular spatial₀ Rad hinvNN hc hft site hSameAtlas hSameWin h1 u huEq i center N hStress hMet P
+          hCnt hArity hSamp hPoly hFroz hJoint mask cut hMaskSm hCutEq hCutSm hCutRng hMaskSub hJetN hJetJ
+          hLle hPrepared hScales T hPriced D₀ hD₀_stress hD₀_met hD₀_dom hD₀_supp hD₀_seen hD₀_source
+          hD₀_compact hD₀_inside hD₀_rows A_cov hPlateau hGuard hPosWt G hPol hGlaw₀ gate hGateSm hGateSupp
+          hInsideGuard hGmenuAt hGspecs unit enough.1 enough.2.1 enough.2.2.1 enough.2.2.2.1
+          enough.2.2.2.2 geo hGeoJets
+          paid node hRuleSame)
+      (zip_room_certificates (S := S) (N₀ := N₀) (count := count) (cap := cap)
+        (order := order) (J_vel := J_vel) atlas win par site T (grade t) i center mask
+        u v d step h normalT atom errorT initialProf L α billT freq slowBase
+        (G.activeRoom hPol T C_hist q step d cut
+          (fun a ↦ PhysicalStencil.fromPolynomialRule q
+            (coords (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j))) step (flightWindow center u)
+            (flight_window_compact center u) (paid a))) _) ?_
+    as_aux_lemma =>
+      exact single_room_placements_of_realized par μ₀ K₀ t grade hNeed8 hManyMom stress met
+        rowFee inverseFee c freq right L α initialProf slowBase C_hist hc hinitProfNN scale site h1 u huEq
+        i center N hStress hMet P hWin hSeen hRows h24_sub_win hPoly hRight D₀ hD₀_dom hClosD₀ A_cov G hPol
+        gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt T cut hGspecs hScales.2.2.2.2.2.2.1
+        hGeoSrc hInitProf hSlowEnv paid node hRuleSame
 
-set_option maxHeartbeats 3200000 in
+set_option maxHeartbeats 1400000 in
 /-- **Concrete Room-Level Step Data (preserving `cover.Room, cover.owner, cover.center` definitionally)**:
 produces `inside, mask, partition, roomData` directly on `cover.Room` with `SlowPairDrawKeep`,
 feeding BOTH `PrepaidRoomStepLeaf` (below) AND `measured_layer` without any type casts! -/
-theorem paid_rooms_step_data
+theorem paid_rooms_step_data_at
     {stage depth N₀ kFrame count arityCap overlap J_vel : ℕ} {S : Type}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
@@ -1692,13 +1817,21 @@ theorem paid_rooms_step_data
     (rowFee inverseFee templateCap visGap highSlow c freq right angular spatial₀ Rad L α targetCap : ℝ)
     (hinvNN : 0 ≤ inverseFee) (hvisPos : 0 < visGap) (hc : 0 < c) (hfreqNN : 0 ≤ freq)
     (hRadNN : 0 ≤ Rad) (hα : 0 < α) (htargetNN : 0 ≤ targetCap)
-    (fee : Fin depth → ℝ) (hfeePos : ∀ t, 0 < fee t) :
-    ∃ (q cap : ℕ), 0 < q ∧ 0 < cap ∧
-      blockExponent stage / 640 ≤ stepExponent par depth * (q : ℝ) ∧
+    (fee : Fin depth → ℝ) (hfeePos : ∀ t, 0 < fee t)
+    (q : ℕ) (hqPos : 0 < q)
+    (hqOrd : blockExponent stage/640 ≤ stepExponent par depth*(q:ℝ)) :
+    ∃ cap : ℕ, 0 < cap ∧
+      ∃ reserve > (0:ℝ),
+      (∀ slots ≤ count, ∀ a : Fin slots → ℕ, (∀ j, a j ≤ arityCap) →
+        let body := univ.pi fun j => K₀ (a j)
+        let law := compactMaterialHaar body (Measure.pi fun j => μ₀ (a j))
+        ∃ L : ℕ, 0 < L ∧ L ≤ cap ∧ ∃ cells : Fin L → Set body,
+          (∀ j, IsOpen (cells j) ∧ reserve ≤ law.real (cells j)) ∧
+          JointMomentCells body law q L cells) ∧
       ∀ (grade : Fin depth → ℕ) (material angularOrder : ℕ),
         historyMaterialDepth n q N₀ grade (fun _ ↦ q) ≤ material →
         (∀ t, grade t + q + n + 1 ≤ angularOrder) →
-        ∃ (bill atom error normal ratio slowBase : Fin depth → ℝ) (credit : ℝ)
+        ∃ (bill atom error normal ratio slowBase : Fin depth → ℝ) (credit : ℝ) (fineBill : ℕ → Fin depth → ℝ)
           (old : Fin depth → Pos) (limit : Pos),
           (∀ t, 0 ≤ atom t) ∧ (∀ t, 0 < ratio t) ∧ 0 ≤ credit ∧
           EntryForRoomsWith.{0, 0, 0} atlas win par N₀ grade
@@ -1740,12 +1873,19 @@ theorem paid_rooms_step_data
               let step : Pos := ⟨(d : ℝ) * h ^ par.β,
                 mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
               let mask := fun i : Room ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ)
+              (∀ i : Room, ∃ L_slots ≤ cap,
+                Nonempty (RoomStationRules μ₀ K₀ q L_slots (cover.packet i).arity (cover.center i) u step)) →
               (∀ x, ∑ i : Room, mask i x = 1) ∧
               ∀ i : Room,
                 ∃ A : PhysicalSampleRoom.{_, 0} n M, ∃ P_plan : NormalPlan.{_, _, 0} S site T (N₀ + 2) v d,
                   P_plan.owner = cover.owner i ∧ P_plan.mask = mask i ∧
                   P_plan.region = (site.chart (cover.owner i)).symm '' closedBall (cover.center i) (8 * (u : ℝ)) ∧
                   (earlyNormalChartPrice atlas win (N₀ + 2) : ℝ) * P_plan.price ≤ |normal t| * h ^ (-par.η) ∧
+                  (∀ H, max N₀ H+3 ≤ q → H+3 ≤ order →
+                    let fine : Pos := ⟨Real.sqrt (h^(blockExponent stage+2*par.β)),
+                      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                    ∃ src : SourcePrices P_plan.fitted (H+2) fine,
+                      (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice P_plan.fitted ≤ |fineBill H t|) ∧
                   (Injective A.code ∧ ∀ pt : A.Point, (A.code pt).1 < count ∧ (A.code pt).2.1 < cap) ∧
                   (∀ pt : A.Point,
                     let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
@@ -1767,10 +1907,9 @@ theorem paid_rooms_step_data
                       U.realField l = f → U.imagField l = g →
                       SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par (grade t) order 2 credit L α (bill t)
                         site d P_plan.owner j l (A.body pt) := by
-  obtain ⟨q, hqPos, hqOrd, cap, hcapPos, reserve, hresPos, hCellsAll⟩ :=
-    joint_product_cells (n := n) (stage := stage) (levels := depth) μ₀ K₀ par hdepth count arityCap
-      compactK convexK insideK
-  refine ⟨q, cap, hqPos, hcapPos, hqOrd, ?_⟩
+  obtain ⟨cap, hcapPos, reserve, hresPos, hCellsAll⟩ :=
+    joint_product_cells_at μ₀ K₀ q count arityCap compactK convexK insideK
+  refine ⟨cap, hcapPos, reserve, hresPos, hCellsAll, ?_⟩
   intro grade material angularOrder hMatDepth hAngOrd
   obtain ⟨partFee, hpartFeePos, hPartPurchase⟩ :=
     registered_partition_purchase.{0, _, _} atlas win overlap
@@ -1799,6 +1938,9 @@ theorem paid_rooms_step_data
   let normal : Fin depth → ℝ := fun t ↦
     jointNormalCost stress atlas win kFrame N₀ (grade t) q q count c (max 1 spatial₀)
       (R₀ t) mass targetCap floor hc rowFee inverseFee (partFee (N₀ + 3))
+  let fineBill : ℕ → Fin depth → ℝ := fun H t =>
+    jointNormalCost stress atlas win kFrame H (grade t) q q count c (max 1 spatial₀)
+      (R₀ t) mass targetCap floor hc rowFee inverseFee (partFee (H+3))
   let needProf : ℕ := max (Finset.univ.sup fun t : Fin depth ↦ 8 * (grade t + 1) + 1) (J_vel + 1)
   have hNeed8 (t : Fin depth) : 8 * (grade t + 1) + 1 ≤ needProf :=
     (Finset.le_sup (f := fun i : Fin depth ↦ 8 * (grade i + 1) + 1) (Finset.mem_univ t)).trans (le_max_left _ _)
@@ -1836,7 +1978,7 @@ theorem paid_rooms_step_data
       bill (fun _ ↦ 2) atom error normal fee ratio old limit := by
     intro site hA hW hE hle
     exact hEntry site hA hW hE (hle.trans ((min_le_left _ _).trans (min_le_left _ _)))
-  refine ⟨bill, atom, error, normal, ratio, slowBase, initialProf, old, limit,
+  refine ⟨bill, atom, error, normal, ratio, slowBase, initialProf, fineBill, old, limit,
     hatomNN, fun t ↦ (hRatioGood t).1, hinitProfNN, hEntryLim, ?_⟩
   intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune Q order
     hCorr hleQ hStd hEps hleLim hOrdVel site u Room _ cover
@@ -1864,7 +2006,7 @@ theorem paid_rooms_step_data
     rfl cover.bumpNormalized
   obtain ⟨hSumMask, _, hTarget32, _, hPartEach⟩ := hPart
   refine ⟨hTarget32, ?_⟩
-  intro t before T targetFee hSuff hHigh hOrd8 hft hPriced
+  intro t before T targetFee hSuff hHigh hOrd8 hft hPriced h v d step mask booked
   have hMatRun := hMat site.amplitude site.positive h1 hleMat u rfl depth hdepth q N₀ material
     grade (fun _ ↦ q) hMatDepth t
     ⟨bandWidth par depth site.amplitude t.val, Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -1965,8 +2107,7 @@ theorem paid_rooms_step_data
       (cover.collar i) hSign h24_sub_win gate hGateSm hGateSupp hGateOne d_band
       hScales.1 hScales.2.2.2.2.2.2.2.1
   obtain ⟨geo, hGeoJets, hPosWt⟩ := hAssignAt G hGlabels
-  obtain ⟨L_slots, _, hLle, cells, hCellsSpec, hCells⟩ :=
-    hCellsAll P.count (cover.count_le i) P.arity (cover.arity_le i)
+  obtain ⟨L_slots,hLle,⟨stationRule⟩⟩ := booked i
   have hPartI := hPartEach i
   have hEnvAt :
       let d : Pos := ⟨bandWidth par depth site.amplitude t.succ.val,
@@ -2011,7 +2152,8 @@ theorem paid_rooms_step_data
       (cover.stress_eq i) (congrFun (cover.metric_eq i) z) hz4 hOsubWin P.inDomain hOsubObs
       hGeoRoom.1 hRowsVel mark trace u_fn v_fn hbr hPR htr
     exact ⟨hres.1, hres.2.1, hres.2.2.1, hres.2.2.2.1⟩
-  exact single_room_step_of_family atlas win par hdepth hEnough stress met μ₀ K₀ compactK convexK
+  obtain ⟨data,plan,owner,maskEq,region,planPrice,read,names,rooms,err,placed⟩ :=
+    single_room_step_of_family atlas win par hdepth hEnough stress met μ₀ K₀ compactK convexK
     (fun k ↦ interior_subset (insideK k)) t grade before
     hSuff hHigh ((history_material_depth q N₀ material grade (fun _ ↦ q)).mp hMatDepth t).1
     (hAngOrd t) hManyMom rowFee inverseFee (partFee (N₀ + 3)) (partFee (grade t + 1)) targetFee targetCap
@@ -2025,7 +2167,7 @@ theorem paid_rooms_step_data
     hPartI.1 hPartI.2.1 hPartI.2.2.1
     hPartI.2.2.2.1 hPartI.2.2.2.2.1 (hPartI.2.2.2.2.2.2.2 N₀ (grade t)).1
     (hPartI.2.2.2.2.2.2.2 N₀ (grade t)).2 h24_sub_win (hPrep t)
-    hLle cells (fun l ↦ lt_of_lt_of_le hresPos (hCellsSpec l).2) hCells hGeoRoom.2.2.2
+    hLle stationRule hGeoRoom.2.2.2
     hScales needProf (hNeed8 t)
     (fun H hsymm him hlo hhiIm hhiRe d₀ ↦ hInitProf H hsymm him hlo hhiIm hhiRe d₀
       site.amplitude par.η (7 * (blockExponent stage / 5120)) site.positive h1 par.eta_pos.le)
@@ -2037,6 +2179,140 @@ theorem paid_rooms_step_data
     G hPol hGlaw₀ gate hGateSm hGateSupp hGateOne
     (fun a x hx θ ↦ (P.original a).inside x hx ⟨θ.val a, θ.property a (mem_univ a)⟩)
     hGmenuAt hGspecs geo hGeoJets
+  refine ⟨data,plan,owner,maskEq,region,planPrice,?_,names,rooms,err,placed⟩
+  intro H hq
+  intro hHorder
+  exact read H (partFee (H+3)) hq hHorder (hPartI.2.2.2.2.2.2.2 H (grade t)).1
+
+set_option maxHeartbeats 1400000 in
+theorem paid_rooms_step_data
+    {stage depth N₀ kFrame count arityCap overlap J_vel : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (par : PhysicalFeedbackParameters n stage)
+    (hdepth : 0 < depth) (hAngle : par.η < blockExponent stage / 400000)
+    (hEnough : ((N₀ + 3 : ℕ) : ℝ) * par.β ≤ par.η)
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) [∀ k, (μ₀ k).IsAddHaarMeasure]
+    (K₀ : ∀ k, Set (NativeMarkSource 96 k))
+    (compactK : ∀ k, IsCompact (K₀ k)) (convexK : ∀ k, Convex ℝ (K₀ k))
+    (insideK : ∀ k, (0 : NativeMarkSource 96 k) ∈ interior (K₀ k))
+    (rowFee inverseFee templateCap visGap highSlow c freq right angular spatial₀ Rad L α targetCap : ℝ)
+    (hinvNN : 0 ≤ inverseFee) (hvisPos : 0 < visGap) (hc : 0 < c) (hfreqNN : 0 ≤ freq)
+    (hRadNN : 0 ≤ Rad) (hα : 0 < α) (htargetNN : 0 ≤ targetCap)
+    (fee : Fin depth → ℝ) (hfeePos : ∀ t, 0 < fee t) :
+    ∃ (q cap : ℕ), 0 < q ∧ 0 < cap ∧
+      blockExponent stage / 640 ≤ stepExponent par depth * (q : ℝ) ∧
+      ∀ (grade : Fin depth → ℕ) (material angularOrder : ℕ),
+        historyMaterialDepth n q N₀ grade (fun _ ↦ q) ≤ material →
+        (∀ t, grade t + q + n + 1 ≤ angularOrder) →
+        ∃ (bill atom error normal ratio slowBase : Fin depth → ℝ) (credit : ℝ)
+          (old : Fin depth → Pos) (limit : Pos),
+          (∀ t, 0 ≤ atom t) ∧ (∀ t, 0 < ratio t) ∧ 0 ≤ credit ∧
+          EntryForRoomsWith.{0, 0, 0} atlas win par N₀ grade
+            (fun _ ↦ normalRegionCount n (Fintype.card idx) overlap) (fun _ ↦ count) (fun _ ↦ cap)
+            bill (fun _ ↦ 2) atom error normal fee ratio old limit ∧
+          ∀ (centers : idx → X) (scale : Pos) (hs : (scale : ℝ) ≤ 1)
+            (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+            (F₀ : M → Y) (sm : ContMDiff IM IY ∞ F₀)
+            (μ_sc ρ_sc : ℝ) (mp : 0 < μ_sc) (unit : μ_sc ≤ 1)
+            (p : PhysicalIterationState (n := n) (M := M))
+            (phase : idx → Key → X → ℝ) (tune : idx → Key → ℝ)
+            (Q order : ℕ),
+            PhysicalCorrectionOrderAt atlas centers scale blocks g F₀ μ_sc L α ρ_sc stage Q p →
+            order ≤ Q →
+            PhysicalIterationStandard atlas centers scale hs blocks g F₀ ((scale : ℝ) * μ_sc) stage p →
+            (blocks stage).ε = blockExponent stage / 2048 →
+            p.amplitude ≤ (limit : ℝ) →
+            J_vel + 1 + 1 ≤ order →
+            let site := physicalMixedSite atlas win centers scale hs (blocks stage) g F₀ sm μ_sc mp unit stage
+              par.β par.beta_pos.le par.fine_width p phase tune
+            let u : Pos := ⟨33 * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128,
+              div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)⟩
+            ∀ {Room : Type} [Fintype Room]
+              (cover : PaidMaterialRoomCover (S := S) par site u stress met μ₀ K₀ kFrame count arityCap overlap
+                order material angularOrder rowFee inverseFee templateCap visGap highSlow c freq right
+                angular spatial₀ Rad Room),
+            (∀ i, ball (cover.center i) (32 * (u : ℝ)) ⊆ (site.chart (cover.owner i)).target) ∧
+            ∀ (t : Fin depth) (before : ℕ) (T : Tensor) (targetFee : ℝ),
+              max (grade t + q + n + 1) (N₀ + 3) + q ≤ before →
+              N₀ + 3 ≤ order → 8 * (grade t + 1) + 1 + 1 ≤ order →
+              targetFee ≤ targetCap →
+              Priced site T before ⟨bandWidth par depth site.amplitude t.val,
+                Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ targetFee →
+              let h := site.amplitude
+              let v : Pos := ⟨Real.sqrt (h ^ blockExponent stage),
+                Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+              let d : Pos := ⟨bandWidth par depth h t.succ.val,
+                Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+              let step : Pos := ⟨(d : ℝ) * h ^ par.β,
+                mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
+              let mask := fun i : Room ↦ (materialSquarePartition cover.amplitudeBase i : M → ℝ)
+              (∀ x, ∑ i : Room, mask i x = 1) ∧
+              ∀ i : Room,
+                ∃ A : PhysicalSampleRoom.{_, 0} n M, ∃ P_plan : NormalPlan.{_, _, 0} S site T (N₀ + 2) v d,
+                  P_plan.owner = cover.owner i ∧ P_plan.mask = mask i ∧
+                  P_plan.region = (site.chart (cover.owner i)).symm '' closedBall (cover.center i) (8 * (u : ℝ)) ∧
+                  (earlyNormalChartPrice atlas win (N₀ + 2) : ℝ) * P_plan.price ≤ |normal t| * h ^ (-par.η) ∧
+                  (Injective A.code ∧ ∀ pt : A.Point, (A.code pt).1 < count ∧ (A.code pt).2.1 < cap) ∧
+                  (∀ pt : A.Point,
+                    let z := physicalLatticeSite (step : ℝ) (A.code pt).2.2
+                    A.mass pt ∈ Ioc (0 : ℝ) (((step : ℝ) / d) ^ n * atom t) ∧
+                    IsClosed (A.body pt) ∧ A.body pt ⊆ P_plan.region ∧
+                    tsupport (A.positions.realPosition pt) ⊆ A.body pt ∧
+                    tsupport (A.positions.imagPosition pt) ⊆ A.body pt ∧
+                    ∀ x ∈ A.body pt, ‖site.chart P_plan.owner x - z‖ ≤ (d : ℝ) * (2 / h ^ par.β)) ∧
+                  ForcingJet (grade t) d P_plan.chart.domain P_plan.chart.support
+                    (P_plan.nominal - A.reading (site.chart P_plan.owner))
+                    (error t * h ^ (3 * blockExponent stage / 8192)) ∧
+                  ∀ pt : A.Point, ∃ f g : M → Y,
+                    ContMDiff IM IY ∞ f ∧ ContMDiff IM IY ∞ g ∧
+                    tsupport f ⊆ A.body pt ∧ tsupport g ⊆ A.body pt ∧
+                    SlowPairDrawKeep par site t J_vel freq (slowBase t) cover.owner cover.center
+                      i (A.code pt) (A.mass pt) (A.body pt) f g ∧
+                    ∀ (W U : QuarticWeight n M) (j : Fin W.count) (l : Fin U.count),
+                      W.realField j = A.positions.realPosition pt → W.imagField j = A.positions.imagPosition pt →
+                      U.realField l = f → U.imagField l = g →
+                      SolvedColumn.{_, _, _, 0} (W := W) (T := U) S par (grade t) order 2 credit L α (bill t)
+                        site d P_plan.owner j l (A.body pt) := by
+  obtain ⟨q,hqPos,hqOrd⟩ := stencil_order par hdepth
+  obtain ⟨cap,hcap,reserve,rp,cells,build⟩ := paid_rooms_step_data_at (kFrame:=kFrame)
+    (count:=count) (arityCap:=arityCap) (overlap:=overlap) (J_vel:=J_vel)
+    atlas win par hdepth hAngle hEnough stress met μ₀ K₀ compactK convexK insideK
+    rowFee inverseFee templateCap visGap highSlow c freq right angular spatial₀ Rad L α targetCap
+    hinvNN hvisPos hc hfreqNN hRadNN hα htargetNN fee hfeePos q hqPos hqOrd
+  refine ⟨q,cap,hqPos,hcap,hqOrd,?_⟩
+  intro grade material angularOrder hMat hAng
+  obtain ⟨bill,atom,error,normal,ratio,slowBase,credit,_,old,limit,
+    nn,ratioPos,cn,entry,data⟩ := build grade material angularOrder hMat hAng
+  refine ⟨bill,atom,error,normal,ratio,slowBase,credit,old,limit,nn,ratioPos,cn,entry,?_⟩
+  intro centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune Q order
+    hCorr hleQ hStd hEps hleLim hOrdVel site u Room ft cover
+  obtain ⟨inside,run⟩ := data centers scale hs blocks g F₀ sm μ_sc ρ_sc mp unit p phase tune
+    Q order hCorr hleQ hStd hEps hleLim hOrdVel cover
+  refine ⟨inside,?_⟩
+  intro t before T targetFee hSuff hHigh hOrd8 hft hPriced
+  have simple (i : Room) :
+      let d : Pos := ⟨bandWidth par depth site.amplitude t.succ.val,
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      let step : Pos := ⟨(d:ℝ)*site.amplitude^par.β,
+        mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
+      ∃ L_slots ≤ cap,
+        Nonempty (RoomStationRules μ₀ K₀ q L_slots (cover.packet i).arity (cover.center i) u step) := by
+    intro d step
+    let P := cover.packet i
+    obtain ⟨slots,_,cap₂,cells₀,cost,exactCell⟩ :=
+      cells P.count (cover.count_le i) P.arity (cover.arity_le i)
+    have pick (l : Fin slots) : ∃ θ, θ ∈ cells₀ l :=
+      nonempty_of_measureReal_pos (rp.trans_le (cost l).2)
+    choose node hit using pick
+    obtain ⟨packet,_,_⟩ := exactCell node hit
+    exact ⟨slots,cap₂,⟨fun _ _ ↦ packet⟩⟩
+  obtain ⟨sum,draw⟩ := run t before T targetFee hSuff hHigh hOrd8 hft hPriced simple
+  refine ⟨sum,?_⟩
+  intro i
+  obtain ⟨A,P,owner,mask,region,price,_,names,points,jet,stored⟩ := draw i
+  exact ⟨A,P,owner,mask,region,price,names,points,jet,stored⟩
 
 /-- **Direct `PrepaidRoomStepLeaf` Corollary**: packages `paid_rooms_step_data` directly into
 `Neon2RoomToPrimary.PrepaidRoomStepLeaf` (carrying `SlowPairDrawKeep`) with zero remaining leaves! -/
@@ -2406,7 +2682,8 @@ private def roomMesh {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (s
   ⟨Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)),
    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
 
-set_option maxHeartbeats 3200000 in
+set_option cleanup.letToHave false in
+set_option maxHeartbeats 1000000 in
 /-- **Stage-0 End-to-End Unconditional Primary Layer + Draw Package + Mean Data from `PaidMaterialRoomCover`**:
 Zero `PrepaidRoomStepLeaf` assumption left! Consumes ONLY `PaidMaterialRoomCover` at one failed state
 `(stage, p)` and produces:
@@ -3019,7 +3296,8 @@ theorem localNormals_stage2_mean_at_same_par
   exact ⟨⟨H⟩, ⟨materialGridMeanData_of_fourthMeans (q := q_codim) stress dual basis site phase wave
     stage m_exit rates cost X₀ (Y₀.appendModes P) (Z₀.appendModes R) H⟩⟩
 
-set_option maxHeartbeats 3200000 in
+set_option cleanup.letToHave false in
+set_option maxHeartbeats 1000000 in
 /-- **Unified-`par` Stage-2 End-to-End Unconditional Producer (`PaidMaterialRoomCover` → `P` on `Sum.inr`
 + `MixedPrimaryCover` + exact node provenance + Stage-2 `CommonGridFourthNormalMeans` &
 `MaterialGridMeanData ... 2` ON THE SAME `site` AND SAME `par`)**:
