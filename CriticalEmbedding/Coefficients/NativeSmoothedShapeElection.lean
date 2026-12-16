@@ -13531,6 +13531,67 @@ theorem physicalDemandJetFee_at_entry {I:Type*} [Fintype I] (base:BufferedScalar
   exact law win center s small (family stage) grade metric₀ F regular μ μpos μsmall stage
     P.β P.beta_pos.le P.fine_width state phase wave standard.1 width.2 v (length.trans_le width.1)
 
+open GlobalEmbedding.Offline CriticalEmbedding.NewBatch09 in
+/-- Prepay the first (coarse) normalized demand in the original physical
+charts. This is the birth of the adaptive sequence, not an adjacent-band
+retune: no gain from a ratio of consecutive active widths is used. -/
+theorem exists_physicalDemandJetFee_at_history_birth {I:Type*} [Fintype I]
+    (base:BufferedScalarAtlas I n M) (win:MixedPriceGeometry base) (center:I→Model)
+    (s:{z:ℝ//0<z}) (small:(s:ℝ)≤1)
+    (family:ℕ→TransferBlock) (metric₀:Reference.Draft.Metric n M)
+    (F:M→CriticalEmbedding.E (criticalDim n))
+    (regular:ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
+    (μ:ℝ) (μpos:0<μ) (μsmall:μ≤1) (stage J:ℕ) (P:PhysicalFeedbackParameters n stage)
+    (flight:ℝ) (flightNN:0≤flight) (fee:ℕ→ℝ×ℝ)
+    (grade:(family stage).grade=Checks.outputGrade (blockExponent stage))
+    (exp:(family stage).ε=blockExponent stage/2048) :
+    0≤physicalDemandJetFee base stage J ∧
+    ∃ entry:{t:ℝ // 0<t}, ∀ (state:PhysicalIterationState (n:=n) (M:=M))
+      (phase:I→(ℕ⊕ℕ)→Model→ℝ) (wave:I→(ℕ⊕ℕ)→ℝ),
+      PhysicalIterationStandard base center s small family metric₀ F ((s:ℝ)*μ) stage state →
+      state.amplitude≤(entry:ℝ) →
+      let site:=physicalMixedSite base win center s small (family stage) metric₀ F regular
+        μ μpos μsmall stage P.β P.beta_pos.le P.fine_width state phase wave
+      let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
+        Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+      ∀ i,ForcingJet J v (site.chart i).target (site.obs i)
+        (chartTensorField (site.chart i) site.demand.val) (physicalDemandJetFee base stage J) := by
+  let C:=exists_physicalMixedSite_demand_forcingJet_bound (κ:=ℕ⊕ℕ) base
+    (Checks.outputGrade (blockExponent stage)) J
+  refine ⟨C.choose_spec.1,?_⟩
+  have threshold := fixedSourceThreshold_spec (K:=1) zero_le_one
+    (add_pos P.beta_pos P.eta_pos) (show 0<(1+flight)/128 by positivity)
+  let entry₀:=physicalSharedDensityEntry P flight base.radius fee J
+  have physical := physicalSharedDensityEntry_spec P flight base.radius fee J flightNN base.radius_pos
+  refine ⟨⟨min entry₀ _ ,lt_min physical.1 threshold.1⟩,?_⟩
+  intro state phase wave standard enter site v
+  let h:=state.amplitude
+  have hp:0<h:=state.positive
+  have field:=physical.2 h hp (enter.trans (min_le_left _ _))
+  have width:=(physicalObserverEntry_spec P flight base.radius flightNN base.radius_pos).2
+    h hp state.small.le field.1 state.incomingExponent (family stage).ε exp
+    state.width_le_one (standard.feedback_margin exp)
+  have rate : h^(P.β+P.η)≤(1+flight)/128 := by
+    simpa only [one_mul,one_pow,mul_one] using
+      threshold.2.2 h 1 hp (enter.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl 1 zero_le_one le_rfl
+  have scale : (v:ℝ)≤(1+flight)*h^(blockExponent stage/2-P.β-P.η)/128 := by
+    have coarse : (v:ℝ)=h^(blockExponent stage/2) := by
+      change Real.sqrt (h^blockExponent stage)=_
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+      congr 1 <;> ring
+    have clock : (blockExponent stage/2-P.β-P.η)+(P.β+P.η)=blockExponent stage/2 := by ring
+    have split : h^(blockExponent stage/2-P.β-P.η)*h^(P.β+P.η)=(v:ℝ) := by
+      rw [←Real.rpow_add hp,clock,coarse]
+    calc
+      (v:ℝ) = h^(blockExponent stage/2-P.β-P.η)*h^(P.β+P.η) := split.symm
+      _ ≤ h^(blockExponent stage/2-P.β-P.η)*((1+flight)/128) :=
+        mul_le_mul_of_nonneg_left rate (Real.rpow_nonneg hp.le _)
+      _ = _ := by ring
+  exact C.choose_spec.2 win center s small (family stage) grade metric₀ F regular μ μpos μsmall stage
+    P.β P.beta_pos.le P.fine_width state phase wave standard.1 width.2 v (scale.trans width.1)
+
+#print axioms exists_physicalDemandJetFee_at_history_birth
+
 /-- The initial reader is the fixed stress-coordinate read of the
 actual physical demand on every original selected room. -/
 theorem ReachedGaussianPartition.initial_from_physical_demand (order J:ℕ) (C:ℝ)
