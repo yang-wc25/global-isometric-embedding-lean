@@ -22,6 +22,11 @@ on:
         description: "Allow top-level guarded targets"
         required: false
         default: "false"
+      extended:
+        description: "Allow up to 150 minutes for one expensive CriticalEmbedding module"
+        type: boolean
+        required: false
+        default: false
       comment_id:
         description: "Optional queue comment id to reply to"
         required: false
@@ -85,7 +90,7 @@ jobs:
     needs: route
     if: needs.route.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event_name == 'issues' && 240 || 55 }}
+    timeout-minutes: ${{ github.event_name == 'issues' && 240 || (github.event_name == 'workflow_dispatch' && inputs.extended && 175) || 55 }}
     steps:
       - name: Free runner disk space (~25 GB)
         run: |
@@ -183,7 +188,8 @@ jobs:
       - name: Fetch target commit and execute native Lean 4.35 build + publish receipt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_BUDGET_SEC: ${{ github.event_name == 'issues' && '12600' || '2700' }}
+          GH_EXTENDED_BUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.extended && 'true' || 'false' }}
+          GH_BUDGET_SEC: ${{ github.event_name == 'issues' && '12600' || (github.event_name == 'workflow_dispatch' && inputs.extended && '9600') || '2700' }}
         working-directory: /content/repo
         run: |
           SHA="${{ needs.route.outputs.commit_sha }}"

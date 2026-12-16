@@ -8,6 +8,25 @@ from unittest.mock import patch
 import gh_lean_worker as worker
 
 
+class LakeTimeoutTests(unittest.TestCase):
+    target = {"targets": ["CriticalEmbedding.Coefficients.NativeLinkedRoomHomology"]}
+
+    def test_extended_budget_is_explicit_and_manual(self):
+        self.assertEqual(worker.lake_build_timeout("workflow_dispatch", self.target), 2400)
+        self.assertEqual(worker.lake_build_timeout("workflow_dispatch", self.target, True), 9000)
+        self.assertEqual(worker.lake_build_timeout("issue_comment", self.target, True), 2400)
+        self.assertEqual(worker.lake_build_timeout("issues", {"targets": ["CriticalEmbedding"]}, True), 11100)
+
+    def test_only_single_native_submodules_can_use_extended_budget(self):
+        for req in ({}, {"targets": ["CriticalEmbedding"]}, {"targets": ["GlobalEmbedding.Paper"]},
+                    {"targets": ["CriticalEmbedding.A", "CriticalEmbedding.B"]},
+                    dict(self.target, files=["Extra.lean"]), dict(self.target, overlays=[{}])):
+            with self.subTest(req=req), self.assertRaises(ValueError):
+                worker.lake_build_timeout("workflow_dispatch", req, True)
+        with self.assertRaises(ValueError):
+            worker.event_request({}, {"targets": ["CriticalEmbedding"]}, "workflow_dispatch")
+
+
 class RotationTests(unittest.TestCase):
     def setUp(self):
         self.old = dict(name="cache", id=11, size=30, state="uploaded")
