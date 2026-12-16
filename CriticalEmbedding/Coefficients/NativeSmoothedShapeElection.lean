@@ -35869,6 +35869,38 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     dsimp only [fee]; ring
 
 
+private theorem ordinary_kernel_finish_on_tests
+    {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (sym : StrongDual ℝ Model →ₗ[ℝ] StrongDual ℝ K) (tests : Fin 2 → K)
+    (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ Model)
+    (sectionRead : ∀ r : StrongDual ℝ K, (∀ i, r (tests i)=0) → sym (T r)=r)
+    (action F : SchwartzMap Model (K →L[ℝ] ℂ))
+    (reading : ∀ (i : Fin 2) y, action y (tests i)=F y (tests i)) :
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    let er := SchwartzMap.postcompCLM re F - SchwartzMap.postcompCLM re action
+    let ei := SchwartzMap.postcompCLM im F - SchwartzMap.postcompCLM im action
+    let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei
+    let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
+    ∀ y q, action y q+Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q := by
+  intro re im er ei a b
+  have erZero (y : Model) (i : Fin 2) : er y (tests i)=0 := by
+    change (F y (tests i)).re-(action y (tests i)).re=0
+    rw [reading,sub_self]
+  have eiZero (y : Model) (i : Fin 2) : ei y (tests i)=0 := by
+    change (F y (tests i)).im-(action y (tests i)).im=0
+    rw [reading,sub_self]
+  have once (y : Model) : (-2:ℝ) • sym (b y)=er y ∧ (2:ℝ) • sym (a y)=ei y := by
+    constructor <;> norm_num [a,b,SchwartzMap.postcompCLM_apply,map_smul,smul_smul,
+      sectionRead (er y) (erZero y),sectionRead (ei y) (eiZero y)]
+  intro y q
+  have br := DFunLike.congr_fun (once y).1 q
+  have bi := DFunLike.congr_fun (once y).2 q
+  change (-2:ℝ)*(sym (b y) q)=(F y q).re-(action y q).re at br
+  change (2:ℝ)*(sym (a y) q)=(F y q).im-(action y q).im at bi
+  change action y q+Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q
+  apply Complex.ext <;> simp <;> linarith only [br,bi]
+
 /-- Finish the full doubled kernel equation for the original incoming
 Schwartz source. The two paid rows see the actual two stress tests of the
 sample. The complementary solve uses the section supplied for that
@@ -35938,27 +35970,147 @@ theorem exists_physical_double_kernel_rectangle (floor cap : ℝ)
       (show ∀v:ℂ,Complex.conjCLE v=conj v from fun _ => rfl),
       fun k => (cols k i).1,fun k => (cols k i).2]
     exact h
-  have erZero (y : Model) (i : Fin 2) : er y (tests i)=0 := by
-    change (F y (tests i)).re-(action y (tests i)).re=0
-    rw [reading,sub_self]
-  have eiZero (y : Model) (i : Fin 2) : ei y (tests i)=0 := by
-    change (F y (tests i)).im-(action y (tests i)).im=0
-    rw [reading,sub_self]
   let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei
   let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
-  have once (y : Model) : (-2:ℝ) • sym (b y)=er y ∧ (2:ℝ) • sym (a y)=ei y := by
-    constructor <;> norm_num [a,b,SchwartzMap.postcompCLM_apply,map_smul,smul_smul,
-      sectionRead (er y) (erZero y),sectionRead (ei y) (eiZero y)]
   refine ⟨A,B,a,b,price,rfl,rfl,?_⟩
-  intro y q
-  have br := DFunLike.congr_fun (once y).1 q
-  have bi := DFunLike.congr_fun (once y).2 q
-  change (-2:ℝ)*(sym (b y) q)=(F y q).re-(action y q).re at br
-  change (2:ℝ)*(sym (a y) q)=(F y q).im-(action y q).im at bi
-  change action y q+Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q
-  apply Complex.ext <;> simp <;> linarith only [br,bi]
+  exact ordinary_kernel_finish_on_tests sym tests T sectionRead action F reading
 
 #print axioms exists_physical_double_kernel_rectangle
+
+private def primaryNativeVacuum : SchwartzMap Model ℂ :=
+  let vacuum:SchwartzMap Model ℝ := polynomialGaussian (fun _:Model ↦ (1:ℝ))
+    (fun x ↦ (1/4:ℝ)*‖x‖^2) (by fun_prop) (by fun_prop) (by norm_num : 0<(1/4:ℝ)) (fun _ ↦ le_rfl)
+  vacuum.postcompCLM Complex.ofRealCLM
+
+private theorem primaryNativeVacuum_apply (x : Model) :
+    primaryNativeVacuum (n:=n) x = (Real.exp (-‖x‖^2/4) : ℂ) := by
+  change ((1*Real.exp (-((1/4:ℝ)*‖x‖^2)):ℝ):ℂ)=_
+  rw [one_mul,show -((1/4:ℝ)*‖x‖^2) = -‖x‖^2/4 by ring]
+
+private theorem primaryNativeVacuum_row (m : ℝ) (a : Fin n → ℂ) :
+    physicalSchwartzRow m a false (primaryNativeVacuum (n:=n)) = 0 := by
+  have down (i : Fin n) :
+      SchwartzMap.smulLeftCLM ℂ (fun x : Model ↦ (x i:ℂ)/2) (primaryNativeVacuum (n:=n)) +
+      ∂_{EuclideanSpace.single i (1:ℝ)} (primaryNativeVacuum (n:=n)) = 0 := by
+    ext x : 1
+    have hg:(fun y:Model ↦ (y i:ℂ)/2).HasTemperateGrowth := by
+      simp only [div_eq_mul_inv]
+      exact (Complex.ofRealCLM.comp (EuclideanSpace.proj i)).hasTemperateGrowth.mul (.const _)
+    let v:=EuclideanSpace.single i (1:ℝ)
+    let scalar:=fun y:Model ↦ (Real.exp (-‖y‖^2/4):ℂ)
+    have gDeriv:fderiv ℝ scalar x v=(-(x i:ℂ)/2)*scalar x := by
+      let t:=fun y:Model ↦ ((-(1/4:ℝ))*‖y‖^2)
+      have dg:=((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (-(1/4:ℝ))).exp
+      have composed:=Complex.ofRealCLM.hasFDerivAt.comp x dg
+      have represented:scalar=Complex.ofRealCLM ∘ (fun y:Model ↦ Real.exp (t y)) := by
+        funext y; change (Real.exp (-‖y‖^2/4):ℂ)=(Real.exp ((-(1/4:ℝ))*‖y‖^2):ℂ)
+        rw [show -‖y‖^2/4=(-(1/4:ℝ))*‖y‖^2 by ring]
+      rw [represented,composed.fderiv]
+      simp [t,v,ContinuousLinearMap.comp_apply,EuclideanSpace.inner_single_right]
+      <;> push_cast <;> ring
+    have repr : (primaryNativeVacuum (n:=n) : Model → ℂ) = scalar := funext primaryNativeVacuum_apply
+    rw [SchwartzMap.add_apply,SchwartzMap.smulLeftCLM_apply_apply hg,
+      SchwartzMap.lineDerivOp_apply_eq_fderiv]
+    change (x i:ℂ)/2 * primaryNativeVacuum (n:=n) x + fderiv ℝ (primaryNativeVacuum (n:=n) : Model → ℂ) x v = 0
+    rw [repr,gDeriv]
+    ring
+  simp only [physicalSchwartzRow,ite_false,Bool.false_eq_true,ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply]
+  have vanishes : (∑ i : Fin n, a i • (SchwartzMap.smulLeftCLM ℂ (fun x : Model ↦ (x i:ℂ)/2)
+      (primaryNativeVacuum (n:=n)) + ∂_{EuclideanSpace.single i (1:ℝ)} (primaryNativeVacuum (n:=n)))) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i _
+    rw [down,smul_zero]
+  exact congrArg ((Real.sqrt (2*m):ℂ) • ·) vanishes |>.trans (smul_zero _)
+
+/-- The zeroth visit starts with the original, prescribed positive
+Gaussian, not the arbitrary zero solution of the forced row equation.
+Its negative profile is zero and it uses the same supplied complementary
+section as all later visits. No divisor estimate is needed at this visit. -/
+theorem MaterialHaarRoom.ordinary_double_kernel_start
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j)) (scale : ℂ) :
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let K := (N₁.row c).ker
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let physical := field.angular.physical addr (field.inside c hc t)
+    let tests := fun i : Fin 2 => (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : K)
+    let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr)
+    let raw := field.angular.hessian addr
+    let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+    let chirp := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+    ∀ (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ Model),
+      (∀ r : StrongDual ℝ K, (∀ i, r (tests i)=0) → sym (T r)=r) →
+      ∃ (A : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)),
+        (∀ y, A y = scale * (physicalSchwartzChirp 2 0 chirp y * (Real.exp (-Q y y) : ℂ))) ∧
+        (∀ y q, P.ordinaryKernelAction j c t 2 A 0 y q + Complex.I*2*
+          ((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=0) ∧
+        let action := P.ordinaryKernelAction j c t 2 A 0
+        let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+        let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T (SchwartzMap.postcompCLM im 0 -
+          SchwartzMap.postcompCLM im action) ∧
+        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T (SchwartzMap.postcompCLM re 0 -
+          SchwartzMap.postcompCLM re action) := by
+  intro field addr ξ β K sym physical tests pair raw Q chirp T sectionRead
+  obtain ⟨e,whiten,energy,_,mass⟩ := physical_packet_whitening raw physical.2.2.1
+    physical.2.2.2.2.1 2 (by norm_num)
+  let L := CFC.sqrt (raw.map Complex.im)
+  let W := L.map Complex.ofRealHom * pair.1
+  let seed := scale • primaryNativeVacuum (n:=n)
+  let transport := physicalSchwartzTransport 2 0 chirp e (0:Model)
+  let A := transport seed
+  have value (y : Model) : A y = scale * (physicalSchwartzChirp 2 0 chirp y *
+      (Real.exp (-Q y y) : ℂ)) := by
+    have mass' : Real.exp (-‖e y‖^2/4) = Real.exp (-Q y y) := by
+      rw [mass]
+      norm_num [Q]
+    rw [show A = transport seed from rfl]
+    simp only [transport,physicalSchwartzTransport_apply,sub_zero,seed,SchwartzMap.smul_apply,
+      smul_eq_mul,primaryNativeVacuum_apply,mass']
+    ring
+  have left (i : Fin 2) (y : Model) :
+      physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y = 0 := by
+    have first := (physical_ordinary_whitened_rows raw physical.2.2.1 pair.1 pair.2
+      physical.2.2.2.1 2 e L whiten energy i seed y).1
+    have down : physicalSchwartzRow 2 (W.col i) false seed = 0 := by
+      rw [show seed = scale • (primaryNativeVacuum (n:=n)) from rfl,map_smul,
+        primaryNativeVacuum_row,smul_zero]
+    change transport (physicalSchwartzRow 2 (W.col i) false seed) y =
+      physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y at first
+    rw [←first,down,map_zero] <;> rfl
+  let F : SchwartzMap Model (K →L[ℝ] ℂ) := 0
+  let action := P.ordinaryKernelAction j c t 2 A 0
+  let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+  let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+  let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T
+    (SchwartzMap.postcompCLM im F - SchwartzMap.postcompCLM im action)
+  let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T
+    (SchwartzMap.postcompCLM re F - SchwartzMap.postcompCLM re action)
+  have read (i : Fin 2) (y : Model) : action y (tests i)=F y (tests i) := by
+    have cols := ordinaryColumnsOnKernel_read N₁.stress (N₁.metric c) P.basis
+      (N₁.row c) (fderiv ℝ N₁.row c) ξ β (field.angular.left addr)
+      (fun l => (physical.2.1 l).1)
+    simp only [action,MaterialHaarRoom.ordinaryKernelAction,SchwartzMap.add_apply,
+      ContinuousLinearMap.add_apply,ordinaryFullRow_read,ContinuousLinearMap.comp_apply,
+      (show ∀v:ℂ,Complex.conjCLE v=conj v from fun _ => rfl),
+      fun k => (cols k i).1,fun k => (cols k i).2]
+    have zero (x z : Fin n → ℂ) : physicalOrdinaryStressRow 2 x z 0 y = 0 := by
+      unfold physicalOrdinaryStressRow
+      rw [show ((0 : SchwartzMap Model ℂ) : Model → ℂ) = fun _ => 0 from rfl]
+      simp
+    rw [left,zero,add_zero] <;> rfl
+  refine ⟨A,a,b,value,?_,rfl,rfl⟩
+  exact ordinary_kernel_finish_on_tests sym tests T sectionRead action F read
+
+#print axioms MaterialHaarRoom.ordinary_double_kernel_start
 
 /-- Exact error in the two first-order columns and the complementary
 displacement, after pulling out the selected Fourier character. -/
