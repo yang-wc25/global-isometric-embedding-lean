@@ -33415,6 +33415,48 @@ theorem OriginalTerminalTemplates.whole_radial_inverse_prices_before_amplitude (
 
 #print axioms OriginalTerminalTemplates.whole_radial_inverse_prices_before_amplitude
 
+/-- Buy the return radius and its two native inverse prices before
+choosing the anchored family. The nominal mean-reader purchase uses
+that same radius as part of its first target, so neither the original
+plan nor the subsequent Gaussian room is re-elected. -/
+theorem OriginalTerminalTemplates.original_prepaid_gaussian_and_return_prices (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (framePrice:ℝ)
+    (cp : ∀ i, ContinuousOn (registeredValues i) (pencilShellAt i))
+    (ca : ∀ i, ContinuousOn (registeredDerivatives i) (pencilShellAt i)) :
+    ∃ aperture>0, aperture≤r ∧ ∃ fee:ℝ,0≤fee ∧
+      book.RadialSectionPrice aperture fee ∧ book.RadialOrdinaryPrice aperture fee ∧
+    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      δ₁≤aperture ∧
+      A.PrepaidGaussianBounds framePrice ∧
+        ∀ J:ℕ,∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J cost := by
+  obtain ⟨aperture,ap,fit,fee,feeNN,sectionPay,gramPay⟩ :=
+    book.whole_radial_inverse_prices_before_amplitude hr positive cp ca compact
+  obtain ⟨d,dp,small,anchors,enter,cash,angular⟩ :=
+    book.original_prepaid_gaussian_bounds_uniform_below hr charts href imm old regular order
+      rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved
+      positive haar compact mass framePrice aperture ap
+  exact ⟨aperture,ap,fit,fee,feeNN,sectionPay,gramPay,d,dp,small,anchors,enter,cash,angular⟩
+
+#print axioms OriginalTerminalTemplates.original_prepaid_gaussian_and_return_prices
+
 /-- Real thin consumer of the early section price, still on the same
 TemplateWindow, original common-pair witness and original radial draw.
 There is no independent choice between the frequency used for the price

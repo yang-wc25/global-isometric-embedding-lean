@@ -20160,6 +20160,89 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_prices
 /-- These constants are fixed using only the original finite material
 rooms and the preferred cutoff charts. The row projection price and the
 number of available layouts are independent of the reached state. -/
+theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scales_below (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (framePrice aperture:ℝ) (aperture_pos:0<aperture) :
+    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      δ₁≤aperture ∧
+      (∀ J:ℕ,∃ K>0,∀ δread:ℝ,δread≤δ₁ → ∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met J δread K) ∧
+      ∃ M₀>0,(∀ strength₁:ℝ,0<strength₁ → ∃ physical>0,∃ γ>0,
+        A.CoordinateMargin physical γ ∧ book.AngularHaarBounds δ₁ strength₁ framePrice M₀ physical) ∧
+        (∀ J:ℕ,∃ M₁>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J M₁) ∧
+        ∃ λ>0,∃ gaussianValue>0,book.GaussianBounds δ₁ framePrice λ gaussianValue ∧
+          ∀ J,∃ cost>0,book.GaussianJets δ₁ framePrice J cost := by
+  classical
+  have cut (i:«ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+    simpa only [←charts i] using atlas.supportCutoff i
+  have data (i:«ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
+    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old regular order rawRadius κ jets total geometry
+    rawPos hk chart (originalCutoffBody atlas chart)
+    (fun l=>originalCutoffBody_compact atlas chart l (cut l))
+    (fun l=>originalCutoffBody_source atlas chart l (cut l)) menus i geom smooth hf hd hsf hds solved
+    names met positive eb
+  obtain ⟨δ₀,hδ₀,small,M₀,hM₀,floorAt,jetsPaid⟩ :=
+    book.whole_haar_bounds_before_strength hr positive (fun i=>(data i).2.2.1)
+      (fun i=>(data i).2.2.2.1) haar compact mass framePrice
+  obtain ⟨δG,hG,_,λ,hλ,gaussianValue,hValue,gaussianBounds,gaussianJets⟩:=
+    book.whole_gaussian_prices_before_scale hr positive (fun i=>(data i).2.2.1)
+      (fun i=>(data i).2.2.2.1) compact framePrice
+  obtain ⟨δu,hu,_,uniform⟩:=book.whole_uniform_angular_haar_jets hr positive (fun i=>(data i).2.2.1)
+    (fun i=>(data i).2.2.2.1) haar compact framePrice
+  let target:=min aperture (min δ₀ (min δu δG))
+  obtain ⟨d₁,hd₁,«near»,reader⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
+    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old href regular order rawRadius κ jets total geometry
+    rawPos hk chart (originalCutoffBody atlas chart) (fun i=>originalCutoffBody_compact atlas chart i (cut i))
+    (fun i=>originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
+    names met positive eb target (lt_min aperture_pos (lt_min hδ₀ (lt_min hu hG)))
+  have enters : d₁≤aperture := «near».trans (min_le_left _ _)
+  have other : d₁≤min δ₀ (min δu δG) := «near».trans (min_le_right _ _)
+  have haarNear:d₁≤δ₀:=other.trans (min_le_left _ _)
+  have spaceNear:d₁≤δu:=other.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have gaussianNear:d₁≤δG:=other.trans ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨A⟩ := book.has_anchors d₁ hd₁ (haarNear.trans small)
+  refine ⟨d₁,hd₁,haarNear.trans small,A,enters,?_,M₀,hM₀,?_,?_,λ,hλ,gaussianValue,hValue,
+    book.whole_column_restrict gaussianNear gaussianBounds,?_⟩
+  · intro order₁
+    obtain ⟨K,hK,paidReader⟩ := reader order₁
+    refine ⟨K,hK,?_⟩
+    intro δread limit i w hw x labels frame nominal F close
+    exact paidReader i w hw labels frame F (close.trans limit)
+  · intro strength₁ hs
+    obtain ⟨physical,hphysical,paid⟩:=floorAt strength₁ hs
+    obtain ⟨γ,hγ,coordinate⟩:=A.coordinate_margin charts physical hphysical
+    exact ⟨physical,hphysical,γ,hγ,coordinate,book.whole_column_restrict haarNear paid⟩
+  · intro J
+    obtain ⟨price,hp,atJ⟩:=uniform J
+    exact ⟨price,hp,fun a ha=>book.whole_column_restrict spaceNear (atJ a ha)⟩
+  · intro J
+    obtain ⟨cost,hc,atJ⟩:=gaussianJets J
+    exact ⟨cost,hc,book.whole_column_restrict gaussianNear atJ⟩
+
 theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scales (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
     (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
@@ -20189,56 +20272,11 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
         (∀ J:ℕ,∃ M₁>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J M₁) ∧
         ∃ λ>0,∃ gaussianValue>0,book.GaussianBounds δ₁ framePrice λ gaussianValue ∧
           ∀ J,∃ cost>0,book.GaussianJets δ₁ framePrice J cost := by
-  classical
-  have cut (i:«ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
-    simpa only [←charts i] using atlas.supportCutoff i
-  have data (i:«ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old regular order rawRadius κ jets total geometry
-    rawPos hk chart (originalCutoffBody atlas chart)
-    (fun l=>originalCutoffBody_compact atlas chart l (cut l))
-    (fun l=>originalCutoffBody_source atlas chart l (cut l)) menus i geom smooth hf hd hsf hds solved
-    names met positive eb
-  obtain ⟨δ₀,hδ₀,small,M₀,hM₀,floorAt,jetsPaid⟩ :=
-    book.whole_haar_bounds_before_strength hr positive (fun i=>(data i).2.2.1)
-      (fun i=>(data i).2.2.2.1) haar compact mass framePrice
-  obtain ⟨δG,hG,_,λ,hλ,gaussianValue,hValue,gaussianBounds,gaussianJets⟩:=
-    book.whole_gaussian_prices_before_scale hr positive (fun i=>(data i).2.2.1)
-      (fun i=>(data i).2.2.2.1) compact framePrice
-  obtain ⟨δu,hu,_,uniform⟩:=book.whole_uniform_angular_haar_jets hr positive (fun i=>(data i).2.2.1)
-    (fun i=>(data i).2.2.2.1) haar compact framePrice
-  let target:=min δ₀ (min δu δG)
-  obtain ⟨d₁,hd₁,«near»,reader⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old href regular order rawRadius κ jets total geometry
-    rawPos hk chart (originalCutoffBody atlas chart) (fun i=>originalCutoffBody_compact atlas chart i (cut i))
-    (fun i=>originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
-    names met positive eb target (lt_min hδ₀ (lt_min hu hG))
-  have haarNear:d₁≤δ₀:=«near».trans (min_le_left _ _)
-  have spaceNear:d₁≤δu:=«near».trans ((min_le_right _ _).trans (min_le_left _ _))
-  have gaussianNear:d₁≤δG:=«near».trans ((min_le_right _ _).trans (min_le_right _ _))
-  obtain ⟨A⟩ := book.has_anchors d₁ hd₁ (haarNear.trans small)
-  refine ⟨d₁,hd₁,haarNear.trans small,A,?_,M₀,hM₀,?_,?_,λ,hλ,gaussianValue,hValue,
-    book.whole_column_restrict gaussianNear gaussianBounds,?_⟩
-  · intro order₁
-    obtain ⟨K,hK,paidReader⟩ := reader order₁
-    refine ⟨K,hK,?_⟩
-    intro δread limit i w hw x labels frame nominal F close
-    exact paidReader i w hw labels frame F (close.trans limit)
-  · intro strength₁ hs
-    obtain ⟨physical,hphysical,paid⟩:=floorAt strength₁ hs
-    obtain ⟨γ,hγ,coordinate⟩:=A.coordinate_margin charts physical hphysical
-    exact ⟨physical,hphysical,γ,hγ,coordinate,book.whole_column_restrict haarNear paid⟩
-  · intro J
-    obtain ⟨price,hp,atJ⟩:=uniform J
-    exact ⟨price,hp,fun a ha=>book.whole_column_restrict spaceNear (atJ a ha)⟩
-  · intro J
-    obtain ⟨cost,hc,atJ⟩:=gaussianJets J
-    exact ⟨cost,hc,book.whole_column_restrict gaussianNear atJ⟩
+  obtain ⟨d,dp,fit,A,_,rest⟩ :=
+    book.original_anchored_gaussian_prices_uniform_scales_below hr charts href imm old regular order
+      rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
+      haar compact mass framePrice r hr
+  exact ⟨d,dp,fit,A,rest⟩
 
 theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_before_strength (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
@@ -20784,6 +20822,56 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initial_entries
     (tol+quote.Kfast) (tol+quote.Kfast) quote.K r quote.η (1+b) r₁ r₂ f₁ f₂ Λ (min entry cap) pay
     narrowed rad hη
 
+theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_uniform_below (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (framePrice aperture:ℝ) (aperture_pos:0<aperture) :
+    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      δ₁≤aperture ∧
+      A.PrepaidGaussianBounds framePrice ∧
+        ∀ J:ℕ,∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J cost := by
+  obtain ⟨δ₁,hδ,small,A,enters,readers,M₀,hM,floorAt,jets,gauss⟩:=
+    book.original_anchored_gaussian_prices_uniform_scales_below hr charts href imm old regular order
+      rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
+      haar compact mass framePrice aperture aperture_pos
+  obtain ⟨_,_,_,_,_,upper⟩:=floorAt 1 zero_lt_one
+  refine ⟨δ₁,hδ,small,A,enters,⟨readers,M₀,hM,?_,?_,?_,gauss⟩,jets⟩
+  · intro i side a stem move row jet «near» frame fit
+    have bound:=(upper i side a stem move row jet «near» frame fit).1 r ⟨hr.le,le_rfl⟩
+    refine ⟨bound,?_⟩
+    intro k hk
+    have zero:k=0:=Nat.eq_zero_of_le_zero hk
+    simpa only [zero,norm_iteratedFDeriv_zero] using bound
+  · intro held hheld
+    obtain ⟨physical,hphysical,γ,hγ,margin,paid⟩:=floorAt held hheld
+    refine ⟨physical,hphysical,?_,γ,hγ,margin⟩
+    intro i side a stem move row jet «near» frame fit gain v tested
+    exact (paid i side a stem move row jet «near» frame fit).2 gain r ⟨hr,le_rfl⟩ v tested
+  · intro J
+    obtain ⟨p,hp,all⟩:=jets J
+    have bought:=all r ⟨hr.le,le_rfl⟩
+    refine ⟨p,hp,?_⟩
+    intro i side a stem move row jet «near» frame fit
+    have atJet:=bought i side a stem move row jet «near» frame fit
+    refine ⟨?_,atJet⟩
+    simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J)
+
 theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_uniform (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
     (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
@@ -20807,31 +20895,11 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_uniform (book
     ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
       A.PrepaidGaussianBounds framePrice ∧
         ∀ J:ℕ,∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J cost := by
-  obtain ⟨δ₁,hδ,small,A,readers,M₀,hM,floorAt,jets,gauss⟩:=
-    book.original_anchored_gaussian_prices_uniform_scales hr charts href imm old regular order
+  obtain ⟨d,dp,fit,A,_,cash,jetsPaid⟩ :=
+    book.original_prepaid_gaussian_bounds_uniform_below hr charts href imm old regular order
       rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive
-      haar compact mass framePrice
-  obtain ⟨_,_,_,_,_,upper⟩:=floorAt 1 zero_lt_one
-  refine ⟨δ₁,hδ,small,A,⟨readers,M₀,hM,?_,?_,?_,gauss⟩,jets⟩
-  · intro i side a stem move row jet «near» frame fit
-    have bound:=(upper i side a stem move row jet «near» frame fit).1 r ⟨hr.le,le_rfl⟩
-    refine ⟨bound,?_⟩
-    intro k hk
-    have zero:k=0:=Nat.eq_zero_of_le_zero hk
-    simpa only [zero,norm_iteratedFDeriv_zero] using bound
-  · intro held hheld
-    obtain ⟨physical,hphysical,γ,hγ,margin,paid⟩:=floorAt held hheld
-    refine ⟨physical,hphysical,?_,γ,hγ,margin⟩
-    intro i side a stem move row jet «near» frame fit gain v tested
-    exact (paid i side a stem move row jet «near» frame fit).2 gain r ⟨hr,le_rfl⟩ v tested
-  · intro J
-    obtain ⟨p,hp,all⟩:=jets J
-    have bought:=all r ⟨hr.le,le_rfl⟩
-    refine ⟨p,hp,?_⟩
-    intro i side a stem move row jet «near» frame fit
-    have atJet:=bought i side a stem move row jet «near» frame fit
-    refine ⟨?_,atJet⟩
-    simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J)
+      haar compact mass framePrice r hr
+  exact ⟨d,dp,fit,A,cash,jetsPaid⟩
 
 theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
