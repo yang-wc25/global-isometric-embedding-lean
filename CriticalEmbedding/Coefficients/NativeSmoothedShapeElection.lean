@@ -33102,7 +33102,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
     (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) (allowCap:Bool:=false) (radialEntry:Bool:=false)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) (allowCap:Bool:=false) (radialEntry:Bool:=false) (keepDensity:Bool:=false)
     : ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
         (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
@@ -33167,7 +33167,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
             ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
               ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
               0<A*totalRatio τ t ∧ A*totalRatio τ t≤1 ∧ A*totalRatio τ t≤maxμ ∧
-              quote.QuarticWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+              quote.QuarticWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
                 (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
                 (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl)
                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -33320,7 +33320,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
   have hObs : installedQuarticAmplitude atlas chosen initial guard hg≤entryObs :=
     num.2.2.2.1.trans ((min_le_right _ _).trans ceilingObserver)
   refine ⟨η,hη,u,pl,μpos,μone,μmax,?_⟩
-  exact quote.windows_of_priced_history_with_row_prices_and_scene_observer (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+  exact quote.windows_of_priced_history_with_row_prices_and_scene_observer (keepDensity:=keepDensity) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (U:=collar)
     (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl) (strength:=held) (τ:=τ) (A:=amplitude)
     (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -40862,6 +40862,20 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
           (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
+/-- The retuning purchase, retained only on the density-observer lane.
+The scalar and these finite per-stage units precede ceilings and reached rooms. -/
+def RadialRetunedSelection (keep : Bool) (use : ℝ → (ℕ→ℝ≥0) → Prop) : Prop :=
+  if keep then ∃ C>0,∃ unit,use C unit else use 0 (fun _=>0)
+
+private theorem RadialRetunedSelection.map (keep : Bool)
+    {P Q : ℝ → (ℕ→ℝ≥0) → Prop}
+    (step : ∀ C units,P C units → Q C units) (bought : RadialRetunedSelection keep P) :
+    RadialRetunedSelection keep Q := by
+  cases keep
+  · exact step 0 (fun _=>0) bought
+  · obtain ⟨C,positive,unit,use⟩:=bought
+    exact ⟨C,positive,unit,step C unit use⟩
+
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver
     (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ) (observer : ℕ→ℕ) (L α₀ : ℝ)
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
@@ -40964,8 +40978,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                WeightedJetBound (Jhi-k) v O (fun z=>(v:ℝ)^k • (history k).chartRead i z) (price k).1 ∧
                ∀ a,WeightedJetBound (Jhi-k) v O
                  (fun z=>(v:ℝ)^k • (history k).densityRead R E₀ order k retunedScalar i a z) (price k).2)
-    if density.isSome then ∃ C>0,∃ unit,use C unit
-    else use 0 (fun _=>0)
+    RadialRetunedSelection density.isSome use
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithOrders
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
@@ -43290,7 +43303,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
     (L α₀:ℝ) (shapeOrder paidGrade:ℕ) (observer : ℕ→ℕ) (fixedCost:ℝ)
     (history:«ι»→HistoryPrices) (componentCaps:«ι»→FundedShapeCaps)
-    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) : Prop :=
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) (keepDensity:Bool:=false) : Prop :=
     ∃ runDoors : ∀ k≤bCount,ProjectionDoor (n:=n) (runTrajectory k).F (runTrajectory (k+1)).F,
       ∃ correction : OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
         (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -43327,12 +43340,13 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
             i a center (starts i center)) ∧
         ∃ rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ,
           rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
-          quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+          MaterialDensitySelection keepDensity (fun density=>
+            quote.RadialDensityStagesWithRowPricesAndSceneObserver (density:=density) (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
             (positiveCost:=positiveCost) (grades:=PaidMaterialGrades.fixedFlight n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
           (terminalWidth:=terminalWidth) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors)
           (spray:=spray) (q:=q) (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule)
           (strength:=strength) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (names:=names) (rooms:=rooms) (blocks:=blocks)
-          installedHeight.1 geometry requestCaps guard positive μpos μone parAt (fun k=>blockExponent k/640-(parAt k).β)
+          installedHeight.1 geometry requestCaps guard positive μpos μone parAt (fun k=>blockExponent k/640-(parAt k).β))
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRun
     {tol physical γ scalar:ℝ}
@@ -43421,7 +43435,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
     (guard:ℝ) (positive:0<guard) (L α₀ axisCost initialCost:ℝ) (shapeOrder paidGrade:ℕ) (observer : ℕ→ℕ)
     (upper lower stageCost columnCost fixedCost:ℝ) (history:«ι»→HistoryPrices)
     (componentCaps:«ι»→FundedShapeCaps)
-    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) : Prop :=
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) (keepDensity:Bool:=false) : Prop :=
     ∃ seeds₁:OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
       pl.smooth hh pl.immersive pl.door rooms names,
       ∃ last>0,∀ requested>0,∃ base:Scale,(base:ℝ)≤requested ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
@@ -43434,7 +43448,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
       (guard:=guard) (hg:=positive) (U:=U) (names:=names) (rooms:=rooms)
         j₀ tol L α₀ axisCost initialCost shapeOrder paidGrade (fun r=>observer r+514) charge fund upper lower stageCost
         columnCost fixedCost history componentCaps strength τ schedule A price η u pl seeds₁ base widths p e ∧
-          quote.RadialDensityRunWithRowPricesAndSceneObserver (keepSection:=keepSection) (positiveCost:=positiveCost) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          quote.RadialDensityRunWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (positiveCost:=positiveCost) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
         (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
@@ -43548,12 +43562,12 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps)
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
-    (keepSection:Bool)
-    (source:quote.QuarticWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (keepSection:Bool) {keepDensity:Bool}
+    (source:quote.QuarticWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade observer upper lower stages column bill hist fees) :
-    quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       geometry parAt (fun j h=>r*h^(σangle j)) μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade observer
@@ -43576,17 +43590,19 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
   obtain ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stagesWithRows⟩ :=
     applyStages (fun _=>32) (by intro; norm_num) rfl
   refine ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,?_⟩
+  refine MaterialDensitySelection.map keepDensity ?_ stagesWithRows
+  intro density ready
   have selected:=
     OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angular_radius_retaining_observer
-      (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost)
+      (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost)
       (rowCost:=rowCost) (inverseCost:=inverseCost)
       (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors)
       (width:=ws) (pulseWidth:=p) (terminalWidth:=e) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q) (seeds:=chosen)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap₁)
       (τ:=τ) (blocks:=blocks) quote heightOk.1 request guard hg starts L α₀ (fun _=>32)
-      keepSection stagesWithRows angularAt allowed
-  exact quote.all_reached_radial_densities_with_row_prices_retaining_observer (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
+      keepSection ready angularAt allowed
+  exact quote.all_reached_radial_densities_with_row_prices_retaining_observer (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
     (interpolation:=true) (angularAt:=angularAt) (anchors:=anchors)
     (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q)
     (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -43743,12 +43759,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
     (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps)
     (pay:ℕ→ℝ→ℝ→ℝ→ℝ→Prop)
     (purchase:∀k:ℕ,∀slow joint eps:ℝ,0<eps→∃entry>0,∀h:ℝ,0<h→h≤entry→pay k slow joint eps h)
-    (windows:quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    {keepDensity:Bool}
+    (windows:quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade observer
       upper lower stages column bill hist fees) :
-    quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (positiveCost:=some pay) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (positiveCost:=some pay) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade observer
@@ -43758,9 +43775,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
   refine ⟨chosen,last,hLast,?_⟩
   intro desired hd
   obtain ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
-    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,slow,joint,zero,stagesAt⟩:=serve desired hd
+    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,densityBook⟩:=serve desired hd
   refine ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
-    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,slow,joint,zero,?_⟩
+    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,?_⟩
+  refine MaterialDensitySelection.map keepDensity ?_ densityBook
+  intro density selected
+  unfold OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver at selected ⊢
+  refine RadialRetunedSelection.map density.isSome ?_ selected
+  intro scalarRetuned unitRetuned proved
+  obtain ⟨slow,joint,zero,stagesAt⟩:=proved
+  refine ⟨slow,joint,zero,?_⟩
   intro ceiling hceiling
   choose entry hentry consume using fun k=>purchase k (slow k) (joint k) (ceiling k) (hceiling k)
   let newCap:=fun k=>min (ceiling k) (entry k)
@@ -45564,7 +45588,7 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r}
     {hδ:0<δ₁} {small:δ₁≤r} (bank:book.Anchors δ₁ hδ small)
     (physical γ scalar cap₂:ℝ) (geometry:MixedPriceGeometry atlas) (keepSection:Bool)
-    (parAt:∀k,PhysicalFeedbackParameters n k) (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ) : Prop :=
+    (parAt:∀k,PhysicalFeedbackParameters n k) (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ) (keepDensity:Bool:=false) : Prop :=
        let fullOrder:=max shapeOrder (max (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1) (spatialObserver 0+514))
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -45639,7 +45663,7 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
             ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
               ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
               ∃ μpos:0<A*totalRatio τ t,∃ μone:A*totalRatio τ t≤1,A*totalRatio τ t≤maxμ ∧
-              quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (positiveCost:=some (fun k slow joint eps h=>
+              quote.RadialDensityWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (positiveCost:=some (fun k slow joint eps h=>
                  let parₖ:=parAt k
                  let depthₖ:=nativeGridFeedbackDepth n k
                  let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
@@ -45657,7 +45681,7 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
                 geometry parAt (fun k h=>r*h^(parAt k).β) μpos μone initial hp room positive L α axisPrice initialPrice fullOrder G spatialObserver upper lower stages column bill hist fees
       ∀ upperBound>0,accept upperBound
 
-def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:ℝ) (keepSection : Bool) : Prop :=
+def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:ℝ) (keepSection : Bool) (keepDensity:Bool:=false) : Prop :=
     ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
         (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
@@ -45667,7 +45691,7 @@ def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:
       ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
       ∀ (parAt : ∀ r,PhysicalFeedbackParameters n r),
       ∀ (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ), (∀ r,1≤spatialObserver r) →
-      OriginalRadialDensityObserverFlight (tol:=tol) (q:=q) (hh:=hh) (seed:=seed)
+      OriginalRadialDensityObserverFlight (keepDensity:=keepDensity) (tol:=tol) (q:=q) (hh:=hh) (seed:=seed)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂ geometry keepSection
         parAt shapeOrder spatialObserver
 
@@ -46101,13 +46125,13 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
-    (keepSection : Bool) : OriginalRadialDensityInstallationWithRowPricesAndSceneObserver (tol:=tol) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
+    (keepSection : Bool) (keepDensity:Bool:=false) : OriginalRadialDensityInstallationWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (tol:=tol) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
       (chart:=chart) (laws:=laws) (bodies:=bodies) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) r keepSection := by
   classical
   obtain ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,serve⟩:=
-    OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_with_scene_observer (keepSection:=keepSection) (allowCap:=true) (radialEntry:=true) (sampleAll:=true) (hh:=hh) (rawSmooth:=rawSmooth)
+    OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_with_scene_observer (keepDensity:=keepDensity) (keepSection:=keepSection) (allowCap:=true) (radialEntry:=true) (sampleAll:=true) (hh:=hh) (rawSmooth:=rawSmooth)
       (seed:=seed) (core:=core) (copies:=copies) sample.quote_sampling tolPos charts compact metricPos isHaar mass
       unitCutoff refSmooth refImm rad geom rot regular ranged hsf hds hd outer layer firsts hn hz solved prices
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
@@ -46171,14 +46195,14 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
   intro A₁ hA₁
   obtain ⟨η,hη,u,pl,μpos,μone,μmax,windows⟩:=pick A₁ hA₁
   refine ⟨η,hη,u,pl,μpos,μone,μmax,?_⟩
-  have purchased:=quote.fixed_radial_density_windows_retaining_observer (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+  have purchased:=quote.fixed_radial_density_windows_retaining_observer (keepDensity:=keepDensity) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (U:=collar)
     (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl) (strength:=held) (τ:=τ) (A:=A₁)
     (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
     charts compact isHaar geometry cover parAt (fun k=>(parAt k).β) (fun k=>(parAt k).beta_pos.le)
     μpos μone initial paid guard hg L α axis initialPrice fullOrder G spatialObserver upper lower stages column bill
     hist fees comparison velocity prices (numeric.2.2.2.1.trans ((min_le_right _ _).trans (min_le_right _ _))) keepSection windows
-  refine quote.radial_windows_with_positive_caps_and_row_prices_observer (anchors:=bank) (hh:=hh) (seed:=seed)
+  refine quote.radial_windows_with_positive_caps_and_row_prices_observer (keepDensity:=keepDensity) (anchors:=bank) (hh:=hh) (seed:=seed)
     (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
     (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl) (strength:=held)
     (τ:=τ) (A:=A₁) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -46653,7 +46677,7 @@ theorem PreferredMeasuredGaussianProgram.installed_radial_density_with_row_price
       (C:=C) (code:=code) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
       (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
-      j₀ chart charts imm) :
+      j₀ chart charts imm) (keepDensity:Bool:=false) :
     ∃ B' : M×ℝ→Arr,
     ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
     ∃ p∈Metric.ball (0:Parameter) 1,
@@ -46668,7 +46692,7 @@ theorem PreferredMeasuredGaussianProgram.installed_radial_density_with_row_price
       ∃ radius>0,∃ tolerance:ℝ,∃ hTol:0<tolerance,tolerance≤radius ∧
       OriginalQuadraticFixedMomentSamplingAtWithPivot (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
         (laws:=(fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))) (bodies:=(fun _ _ k => nativeSamplingUnitBall k)) (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p) (fields:=fields) radius tolerance ∧
-      OriginalRadialDensityInstallationWithRowPricesAndSceneObserver (tol:=tolerance) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
+      OriginalRadialDensityInstallationWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (tol:=tolerance) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
         (chart:=chart) (laws:=(fun _ _ k=>(volume:Measure (NativeMarkSource 96 k))))
         (bodies:=(fun _ _ k=>nativeSamplingUnitBall k)) (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) radius keepSection := by
@@ -46689,7 +46713,7 @@ theorem PreferredMeasuredGaussianProgram.installed_radial_density_with_row_price
     geom fields.1 rawSmooth hd hflag hsite solve.2.1 positive (fun _ _ _=>inferInstance)
     (fun _ _ k=>nativeSamplingUnitBall_compact k) (fun _ _ k=>nativeSamplingUnitBall_pos k volume)
   refine ⟨r,hr,tol,ht,fit,sampling,?_⟩
-  exact OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer (hh:=hh)
+  exact OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer (keepDensity:=keepDensity) (hh:=hh)
     (seed:=seed) (spray:=live) (q:=p) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     sampling ht charts (fun _ _ k=>nativeSamplingUnitBall_compact k) positive (fun _ _ _=>inferInstance)
     (fun _ _ k=>nativeSamplingUnitBall_pos k volume) unitCutoff href imm rad geom rotation
