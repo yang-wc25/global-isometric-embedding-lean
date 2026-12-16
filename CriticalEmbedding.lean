@@ -10932,7 +10932,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           (quarticFeedbackSourceOrder_le m (nativeGridFeedbackDepth n stage) 0)
       exact (paidPitch meanOrder fit).trans (by linarith only [angle,blockExponent_pos stage])
     let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
-    let nativeCost:=nativeFundedFirstSplitBook n stage m primary countFee.toNNReal countLoss mean₀ bookFee bookFeeOne
+    let allCount:=(levels:ℝ)*countFee
+    let nativeCost:=nativeFundedFirstSplitBook n stage m primary allCount.toNNReal countLoss mean₀ bookFee bookFeeOne
     let ℓ:=2*nativeGridFeedbackDepth n stage+1
     let J:=8*(m+1)
     let sourceOrder:=quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n stage) 0
@@ -10988,6 +10989,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par ∧
       (meanOrder:ℝ)*par.β≤blockExponent stage/160 ∧
       ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 ∧
+      allCount≤(nativeCost.primaryCount.coefficient:ℝ) ∧
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧ 0≤movementCost ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096) ∧
@@ -11325,7 +11327,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   intro stage rawRates primary countLoss hprimary hloss bookFee bookFeeOne sheets densityOrder pLayer slots levels
     levelsPositive meanPreliminary meanNN
-    m par meanOrder mean₀ meanPos meanPitch countFee nativeCost ℓ J sourceOrder receiver orderPositive primaryPositive primaryLoss pTail request grade need
+    m par meanOrder mean₀ meanPos meanPitch countFee allCount nativeCost ℓ J sourceOrder receiver orderPositive primaryPositive primaryLoss pTail request grade need
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityFees degreeAt observerAt coord angularFee
     inventory orderShape observerFit εobs entranceNN
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
@@ -11333,13 +11335,16 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
     rw [mul_inv_cancel₀ (by dsimp only [meanOrder]; positivity)] <;> norm_num
   have countLossTwo:2≤nativeCost.primaryCount.loss:=hloss
-  have countFits:countFee≤(nativeCost.primaryCount.coefficient:ℝ) := by
-    have cp:0≤countFee:=by dsimp only [countFee]; positivity
-    change countFee≤((max 2 countFee.toNNReal:ℝ≥0):ℝ)
-    exact (Real.coe_toNNReal countFee cp).symm.le.trans (NNReal.coe_le_coe.mpr (le_max_right _ _))
+  have eachCountNN:0≤countFee:=by dsimp only [countFee]; positivity
+  have allCountPaid:allCount≤(nativeCost.primaryCount.coefficient:ℝ) := by
+    have cp:0≤allCount:=mul_nonneg (Nat.cast_nonneg _) eachCountNN
+    change allCount≤((max 2 allCount.toNNReal:ℝ≥0):ℝ)
+    exact (Real.coe_toNNReal allCount cp).symm.le.trans (NNReal.coe_le_coe.mpr (le_max_right _ _))
+  have countFits:countFee≤(nativeCost.primaryCount.coefficient:ℝ) :=
+    (le_mul_of_one_le_left eachCountNN (by exact_mod_cast (Nat.succ_le_of_lt levelsPositive))).trans allCountPaid
   have parPaid:pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par :=
     pricedGridParameters_nativeFundedFirstSplitBook (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates
-      primary countFee.toNNReal countLoss mean₀ bookFee bookFeeOne
+      primary allCount.toNNReal countLoss mean₀ bookFee bookFeeOne
   have paidOrders := ordinary_native_profile_ladder_paid inverse action pTail (receiver+1) (ℓ+1)
   have hgrades (p:ℕ) (_:p≤ℓ+1) : grade p≤need := paidOrders.1 p
   have ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p :=
@@ -11482,7 +11487,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
     dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
     positivity
-  refine ⟨parPaid,meanPitch,meanMotion,init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_⟩
+  refine ⟨parPaid,meanPitch,meanMotion,allCountPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (meanEntry:ℝ)):=small.trans (min_le_right _ _)
