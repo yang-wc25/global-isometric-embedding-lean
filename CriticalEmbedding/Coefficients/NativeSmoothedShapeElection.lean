@@ -19480,6 +19480,148 @@ theorem ReachedGaussianPartition.triangle_normal_sources_of_material_prices
   exact mul_le_of_le_one_right (raw.mean 0).coefficient.2 small
 
 
+/-- Move the actual forcing jet to the comparison width, charging exactly
+the scale ratio and not re-solving its placed normal. -/
+private theorem prepaid_forcing_jet_at_main_width {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {N:ℕ} {u v:{s:ℝ // 0<s}}
+    {O Z:Set Model} {f:Model→V} {B:ℝ} (paid:ForcingJet N u O Z f B) :
+    ForcingJet N v O Z f (B*(max 1 ((v:ℝ)/(u:ℝ)))^N) := by
+  let A:=max 1 ((v:ℝ)/(u:ℝ))
+  have rise:1≤A:=le_max_left _ _
+  have ratioNN:0≤(v:ℝ)/(u:ℝ):=div_nonneg v.property.le u.property.le
+  have bound:0≤B:=paid.budget.2.1
+  refine ⟨paid.smooth,paid.budget.1,mul_nonneg bound (pow_nonneg (zero_le_one.trans rise) _),?_⟩
+  intro k hk x hx
+  have repr:(v:ℝ)=(v:ℝ)/(u:ℝ)*(u:ℝ):=(div_mul_cancel₀ _ u.property.ne').symm
+  calc
+    _ = ((v:ℝ)/(u:ℝ))^k*((u:ℝ)^k*‖iteratedFDeriv ℝ k f x‖) := by
+      have powers : (v:ℝ)^k=((v:ℝ)/(u:ℝ))^k*(u:ℝ)^k :=
+        (congrArg (fun x:ℝ=>x^k) repr).trans (mul_pow _ _ _)
+      rw [powers,mul_assoc]
+    _ ≤ ((v:ℝ)/(u:ℝ))^k*B := mul_le_mul_of_nonneg_left (paid.budget.2.2 k hk x hx) (pow_nonneg ratioNN _)
+    _ ≤ A^N*B := mul_le_mul_of_nonneg_right
+      ((pow_le_pow_left₀ ratioNN (le_max_right 1 _) k).trans (pow_le_pow_right₀ rise hk)) bound
+    _ = _ := mul_comm _ _
+
+/-- The retuned band's means are the original local placements, scaled by
+the true executed width. Their own forcing price at the preceding width
+is moved to the common comparison width with a paid scale ratio. -/
+theorem ReachedGaussianPartition.retuned_triangle_normal_sources
+    {q:ℕ} {BIdx F₀:Type*} [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
+    [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
+    (βbasis:Module.Basis BIdx ℝ (StrongDual ℝ Model)) (basis:Module.Basis BIdx ℝ F₀)
+    (phase:(ℕ⊕ℕ)→M→ℝ) (wavelength:(ℕ⊕ℕ)→ℝ)
+    (first : ReachedGaussianTarget R E₀) (stage m order p ν:ℕ) (C:ℝ) (rates:Fin 3→MixedInverseRates) (raw:NativeGridSeedCosts)
+    (w readWidth:{s:ℝ // 0<s}) (d:ℝ) (dNN:0≤d)
+    (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (rowFee frameFee inverseFee:ℝ) (inverseNonnegative:0≤inverseFee)
+    (targetFee primaryFee fee:Fin(p+1)→ℝ) (nonnegative:∀j,0≤fee j) :
+    let J:=quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+2
+    let v:{s:ℝ // 0<s}:=⟨Real.sqrt (site.amplitude^(blockExponent stage)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let I₁:=Fin(p+1)×↥E₀.labels
+    let enum:Fin (Fintype.card I₁)≃I₁:=(Fintype.equivFin I₁).symm
+    let means:=fun a:Fin (Fintype.card I₁)=>materialScaledMean (d^(enum a).1.val)
+      (E₀.triangleFieldsFrom R first order p C (enum a).1 (enum a).2)
+    let lift:=(max 1 ((v:ℝ)/(readWidth:ℝ)))^(J+1)
+    (readWidth:ℝ)≤w → d≤readWidth → (raw.mean 0).loss=0 →
+    (∀i:↥E₀.labels,WeightedJetBound (J+1) v (E₀.equation R i).domain
+      (E₀.equation R i).row rowFee) →
+    (∀i:↥E₀.labels,WeightedJetBound (J+1) v (E₀.equation R i).domain
+      (E₀.equation R i).frame frameFee) →
+    (∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
+      FullMetricRowJetPrice ((E₀.equation R i).metric z) ν inverseFee ((E₀.equation R i).row z)) →
+    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (J+1) readWidth (E₀.equation R i).domain
+      (fun z=>(readWidth:ℝ)^j.val • (E₀.sharedTargetsFrom R first order C j.val).chartRead i z) (targetFee j)) →
+    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (J+1) readWidth (E₀.equation R i).domain
+      (fun z=>(readWidth:ℝ)^j.val •
+        (E₀.sharedTargetsFrom R first order C j.val).localPrimary R E₀ order j.val 0 C i z) (primaryFee j)) →
+    (let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+2)
+      ∀(j:Fin(p+1))(i:↥E₀.labels),
+        originalMeanGeometryFee (h:=h) (E₀.equation R i).stress J rowFee frameFee inverseFee*
+          (((2:ℝ)^(J+1)*(2^(J+1)*A*A)*targetFee j+
+            ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)*lift)≤fee j) →
+    (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site J:ℝ)*
+      (∑j:Fin(p+1),fee j)≤((raw.mean 0).coefficient:ℝ)*site.δ^(-1:ℝ) →
+    Nonempty (SpatialNormalMeanSources (q:=q) tensor βbasis basis site phase wavelength stage m rates raw
+      (0:Fin 2).castSucc (Fintype.card I₁) means 0) := by
+  classical
+  intro J v I₁ enum means lift within fit loss rows frames inverses targets primary charge bought
+  have made (j:Fin(p+1)) (i:↥E₀.labels) :
+      ∃D:NormalMeanChart S h site.G (site.chart (owner i.val)) site.slope,
+        ∃cost:RealizedNormalMean.SourcePrices D J v,
+          (site.chart (owner i.val)).symm '' D.support=tsupport (E₀.amplitude R i) ∧
+          (site.chart (owner i.val)).symm '' D.support⊆site.window (owner i.val) ∧
+          tsupport (materialScaledMean (d^j.val) (E₀.triangleFieldsFrom R first order p C j i)).field⊆
+            (site.chart (owner i.val)).symm '' D.support ∧
+          (∀z∈D.domain,∀b∈(D.row z).ker,D.forcing z b=0) ∧
+          (∀z∈D.domain,(materialScaledMean (d^j.val) (E₀.triangleFieldsFrom R first order p C j i)).field ∘
+            ((site.chart (owner i.val)).symm:Model→M)=ᶠ[𝓝 z] D.position) ∧
+          cost.positionPrice D≤fee j := by
+    let N:=E₀.equation R i
+    let T:=E₀.sharedTargetsFrom R first order C j.val
+    let gain:=(readWidth:ℝ)^j.val
+    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+2)
+    let B:=(2:ℝ)^(J+1)*(2^(J+1)*A*A)*targetFee j+
+      ‖integerFeedbackStressRead N.stress‖*primaryFee j
+    have force₀:=T.scaled_placed_forcing_price R E₀ order j.val (J+1) C gain i w readWidth within
+      bumps siteSmall (targetFee j) (primaryFee j) (targets j i) (primary j i)
+    have force := prepaid_forcing_jet_at_main_width (v:=v) force₀
+    obtain ⟨D,cost,body,window,support,kernel,germ,price⟩:=
+      T.scaled_room_normal_source R E₀ order j.val J ν C gain (d^j.val) (pow_pos readWidth.property _)
+        (pow_nonneg dNN _) i v (E₀.triangleFieldsFrom R first order p C j)
+        (E₀.triangleFieldsFrom_germs R first order p C j) (E₀.triangleFieldsFrom_support R first order p C j i)
+        rowFee frameFee inverseFee (B*lift) inverseNonnegative (rows i) (frames i) (inverses i) force
+    refine ⟨D,cost,body,window,support,kernel,germ,?_⟩
+    rw [price]
+    change (d^j.val/(readWidth:ℝ)^j.val)*_≤fee j
+    rw [←div_pow]
+    apply (mul_le_mul_of_nonneg_left (charge j i)
+      (pow_nonneg (div_nonneg dNN readWidth.property.le) _)).trans
+    exact mul_le_of_le_one_left (nonnegative j)
+      (pow_le_one₀ (div_nonneg dNN readWidth.property.le) ((div_le_one readWidth.property).mpr fit))
+  choose chart cost body window support kernel germ priced using made
+  refine ⟨{
+    owner:=fun a=>owner (enum a).2.val
+    rank:=fun _=>h
+    chart:=fun a=>chart (enum a).1 (enum a).2
+    body:=fun a=>window (enum a).1 (enum a).2
+    support:=fun a=>support (enum a).1 (enum a).2
+    kernel:=fun a=>kernel (enum a).1 (enum a).2
+    germ:=fun a=>germ (enum a).1 (enum a).2
+    source:=fun a=>cost (enum a).1 (enum a).2
+    price:=?_}⟩
+  intro b z hz
+  let tariff:ℝ:=normalMeanChartPrice site J
+  have sumPrice:=E₀.normal_source_overlap R p w bumps
+    (fun j i=>tariff*(cost j i).positionPrice (chart j i)) (fun j=>tariff*fee j)
+    (fun j=>mul_nonneg (normalMeanChartPrice site J).2 (nonnegative j))
+    (fun j i=>mul_le_mul_of_nonneg_left (priced j i) (normalMeanChartPrice site J).2)
+    ((site.chart b).symm z)
+  have actual:
+      (∑a:Fin(Fintype.card I₁),normalMeanOccupiedPrice
+        ((site.chart (owner (enum a).2.val)).symm '' (chart (enum a).1 (enum a).2).support)
+        ((site.chart b).symm z) (tariff*(cost (enum a).1 (enum a).2).positionPrice
+          (chart (enum a).1 (enum a).2))) ≤
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*tariff*(∑j:Fin(p+1),fee j):=by
+    simp_rw [body]
+    have eqn:(physicalMaterialOverlap (n:=n) M L:ℝ)*
+        (∑j:Fin(p+1),tariff*fee j)=
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*tariff*(∑j:Fin(p+1),fee j):=by
+      rw [←Finset.mul_sum]
+      ring
+    exact sumPrice.trans_eq eqn
+  refine actual.trans ?_
+  change _≤((raw.mean 0).coefficient:ℝ)*
+      site.amplitude^(-((raw.mean 0).loss:ℝ)*
+        ((pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor βbasis basis site.atlas
+          ⟨site.window,site.closed,site.inside⟩ stage m rates raw).β+
+         (pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor βbasis basis site.atlas
+          ⟨site.window,site.closed,site.inside⟩ stage m rates raw).η))*site.δ^(-1:ℝ)
+  simpa only [loss,NNReal.coe_zero,zero_mul,neg_zero,Real.rpow_zero,mul_one] using bought
+
+#print axioms ReachedGaussianPartition.retuned_triangle_normal_sources
+
 /-- The purchased source order prices the same triangular fields and their
 native derivatives, including the actual zeroth order local formula. -/
 private theorem ReachedGaussianPartition.triangle_material_source_pair
