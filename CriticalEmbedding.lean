@@ -11376,9 +11376,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         amp≤αCost (need+1) →
         (∀ i a (z:(partition.equation R i).domain),
           let G:=partition.gaussian R order i
-          (1/2:ℝ)≤∑k:Fin(pLayer+1),(d:ℝ)^k.val*
-            (partition.sharedTargets R order densityFee k.val).intensities R partition k.val densityFee i z
-              ((G.labels z a).1) ((G.labels z a).2)) →
+          1≤(partition.sharedTargets R order densityFee 0).intensities R partition 0 densityFee i z
+            ((G.labels z a).1) ((G.labels z a).2)) →
         (r*h^par.β)^(degreeAt stage+1)*physicalMomentPairFee site.atlas
           ⟨site.window,site.closed,site.inside⟩ pLayer (observerAt stage) (degreeAt stage)
           (∑o:L,Fintype.card (installedBank.Label o true)) par rate value mass (angularFee stage) coord
@@ -11625,6 +11624,22 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   let fullEntry: {v:ℝ // 0<v} :=
     ⟨min (enter:ℝ) (min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ))),
       lt_min enter.property (lt_min primaryEntry.property (lt_min splitEntry.property tailEntry.property))⟩
+  have paidBirthDensity (h:ℝ) (hp:0<h) (initialFit:h≤(initialEntry:ℝ)) :
+      (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
+        *initialTail≤1/2 := by
+    have initialCash:((128/33:ℝ)*initialTail)*h^(blockExponent stage/640)≤1/2 := by
+      simpa only [one_mul,pow_one,mul_one,mul_comm] using
+        initialGate.2.2 h 1 hp initialFit one_pos le_rfl 1 le_rfl _ (by positivity) le_rfl
+    have trueRatio:Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128)=
+        (128/33:ℝ)*h^(blockExponent stage/640) := by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+      rw [show blockExponent stage*(1/2:ℝ)=
+        (blockExponent stage/2-blockExponent stage/640)+(blockExponent stage/640) by ring,Real.rpow_add hp]
+      field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
+    rw [trueRatio]
+    calc
+      _ = ((128/33:ℝ)*initialTail)*h^(blockExponent stage/640) := by ring
+      _ ≤ _ := initialCash
   refine ⟨initial,fee,solution,signCost,movementCost,fullEntry,?_⟩
   dsimp only
 
@@ -11675,22 +11690,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have rest : h≤min (splitEntry:ℝ) (tailEntry:ℝ):=native.trans (min_le_right _ _)
     have birthFit:h≤(birthCap:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
     have initialFit:h≤(initialEntry:ℝ):=birthFit.trans (min_le_right _ _)
-    have initialCash:((128/33:ℝ)*initialTail)*h^(blockExponent stage/640)≤1/2 := by
-      simpa only [one_mul,pow_one,mul_one,mul_comm] using
-        initialGate.2.2 h 1 hp initialFit one_pos le_rfl 1 le_rfl _ (by positivity) le_rfl
-    have trueRatio:Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128)=
-        (128/33:ℝ)*h^(blockExponent stage/640) := by
-      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
-      rw [show blockExponent stage*(1/2:ℝ)=
-        (blockExponent stage/2-blockExponent stage/640)+(blockExponent stage/640) by ring,Real.rpow_add hp]
-      field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
-    have initialFloorCash :
-        (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
-          *initialTail≤1/2 := by
-      rw [trueRatio]
-      calc
-        _ = ((128/33:ℝ)*initialTail)*h^(blockExponent stage/640) := by ring
-        _ ≤ _ := initialCash
+    have initialFloorCash:=paidBirthDensity h hp initialFit
     refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,?_,
       ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
       (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
@@ -12195,7 +12195,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
 
   refine ⟨paidNodes,?_⟩
   intro band originalBand h d b Station Address c atoms jac U keep support amp cut lift A scale total H budget returnRows
-    oldAtoms oldPrim oldU OldLayout ticket geometry oldRoom other later oldSrc oldCover oldLayout admitted ampPaid intensity reserve spatial
+    oldAtoms oldPrim oldU OldLayout ticket geometry oldRoom other later oldSrc oldCover oldLayout admitted ampPaid floorAtBirth reserve spatial
   have hp:0<h := site.positive
   have βp : 0<h^par.β := Real.rpow_pos_of_pos hp _
   have β1 : h^par.β≤1 := Real.rpow_le_one hp.le site.small par.beta_pos.le
@@ -12206,6 +12206,21 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     · rw [same]
     · rw [same]
       linarith only [par.beta_pos]
+  have initialUnder : h≤(initialEntry:ℝ) :=
+    (((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
+      (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _))
+  have initialPayment := paidBirthDensity h hp initialUnder
+  have ratioCash : ((d:ℝ)/(u:ℝ))*initialTail≤min 1 (1/2:ℝ) := by
+    rw [min_eq_right (by norm_num : (1/2:ℝ)≤1)]
+    refine (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right dw u.property.le) initialTailNN).trans ?_
+    rw [width]
+    exact initialPayment
+  have levelFit : pLayer≤densityOrder := by omega
+  have tailRoom : pLayer≤max pLayer (historyOrder 0) := le_max_left _ _
+  have intensity := partition.fixed_positive_density_of_paid_ratio R order pLayer densityFee 1 u (d:ℝ) d.property.le
+    (fun k=>densityOrder-(k.val+1)) (fun k=>(densityFees (k.val+1)).2) initialTail
+    (physicalSharedTailPrice_prefix _ _ tailRoom) floorAtBirth
+    (fun k i a=>baseStrength i a (k.val+1) ((Nat.succ_le_of_lt k.isLt).trans levelFit)) ratioCash
   have ds : (d:ℝ)≤(b:ℝ) := by
     apply (sq_le_sq₀ d.property.le b.property.le).mp
     rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
