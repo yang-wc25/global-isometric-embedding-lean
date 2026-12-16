@@ -146,4 +146,56 @@ theorem history_fine_words
     exact Nat.le_of_not_gt (fun h ↦ existsMixed ⟨a,h⟩)
 
 #print axioms history_fine_words
+
+/-- Consume the selected cell's paid carrier at the installed mesh. The
+reference, source geometry and sample body are the ones read by the next
+split; no carrier at the smaller grid is substituted. -/
+theorem history_fine_blanks_of_paid_carrier
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts)
+    (stable : MaterialGridKernelCosts.rates basis (inverse i) = inverse i)
+    (cost : NativeGridSeedCosts) {r : ℕ} (P : PhysicalFeedbackParameters n r)
+    (o : «ι» → X) (b : {t : ℝ // 0 < t}) (index : Cut → Fin n → ℤ)
+    (body : ∀ t, G.body t = physicalGridSourceBody L.atlas L.center L.scale o b (G.origin t) (index t))
+    (mask : ∀ t, (G.partition t : M → ℝ) = physicalGridMask L.atlas L.center L.scale o b (G.origin t) (index t))
+    (carry : ∀ u, tsupport (L.atlas.part u) ⊆ L.window u)
+    (collar : 2*materialGridRadius n b ≤ L.atlas.radius)
+    (size : ∀ Δ : ℝ, L.amplitude^P.detLoss ≤ (commonMaterialDeterminantPrice cost.determinant:ℝ)*Δ →
+      materialGridRadius n b ≤ (commonMaterialSpectralFraction
+        (fun k ↦ (kernel k).spectralFraction j β basis (inverse k)):ℝ)*Δ)
+    {N high : ℕ} (lower : N ≤ high) {Δ : ℝ} (unit : Δ ≤ 1)
+    (floor : L.amplitude^P.detLoss ≤ (cost.det i:ℝ)*Δ)
+    (carrier : ∀ c : Cut,
+      let z := nativeGridCenter (o (G.origin c)) b (index c)
+      Metric.closedBall z (materialGridRadius n b) ⊆ L.obs (G.origin c) →
+      ∀ l ∈ G.labels c, 2 ≤ l.support.card →
+      Nonempty (MaterialGridCarrierSource (q:=q) L j β basis (inverse i) (kernel i) high
+        (G.origin c) l z (materialGridRadius n b) (blockExponent r + 2*P.β) Δ)) :
+    let key := mixedGridLabel G.labels
+    let cut := mixedGridCell G.labels
+    let many := fun a : Fin G.count ↦ 2 ≤ (key a).support.card
+    let owner := fun a ↦ G.origin (cut a)
+    (∀ a, (key a).support.card ≤ 1) ∨
+    ∃ geometry : Cut → (κ →₀ ℤ) → Word, ∀ a, many a →
+      let W := mixedGridWord L G.labels G.origin geometry a
+      (inverse i).buffered.words j β basis
+        ({W.blank with seed := 1} : Word) (L.chart (owner a)) L.G L.slope L.amplitude N ∧
+      W.domain ∩ tsupport (fun y ↦ G.partition (cut a) ((L.chart (owner a)).symm y)) ⊆ W.outerBody ∧
+      G.body (cut a) ⊆ W.domain ∧ (L.chart (owner a)).symm '' W.outerBody ⊆ L.window (owner a) ∧
+      W.exponent = blockExponent r + 2*P.β ∧
+      L.amplitude^P.detLoss ≤ (cost.buffered.det i:ℝ)*W.determinant ∧ W.samples = G.body (cut a) := by
+  intro key cut many owner
+  have purchased := history_fine_words (q:=q) G j β basis inverse kernel cost P
+    o b index body mask carry collar size (N:=N) (high:=high) lower (by
+      intro a ha seen
+      have chosen : key a ∈ G.labels (cut a) := (mixedGridIndex G.labels a).2.property
+      exact ⟨Δ,unit,floor,carrier (cut a) seen (key a) chosen ha⟩)
+  rcases purchased with pure | ⟨shape,rows⟩
+  · exact Or.inl pure
+  · refine Or.inr ⟨shape,fun a ha => ?_⟩
+    have paid := rows a ha
+    exact ⟨by simpa only [stable] using paid.1,paid.2⟩
+
+#print axioms history_fine_blanks_of_paid_carrier
 end CriticalEmbedding.Convergence
