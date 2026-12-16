@@ -11068,6 +11068,58 @@ theorem native_retuned_spatial_history_entry {stage levels:ℕ}
     (fun i _=>materialPrice i) (fun i _=>latticePrice i)
     (fun i _=>nonnegMaterial i) (fun i _=>nonnegLattice i) ε εpos
 
+/-- At the birth the original target is read at its paid wide-room
+scale, not at the previous clock (there is no previous clock). Buy its
+Taylor degree from the requested output order, then the independent
+lattice degree, and only then spend the actual early tariffs. -/
+theorem native_retuned_birth_spatial_entry {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (N:ℕ)
+    (materialPrice latticePrice:ℕ→ℕ→ℝ)
+    (nonnegMaterial:∀ p G,0≤materialPrice p G) (nonnegLattice:∀ p G,0≤latticePrice p G)
+    (ε:ℝ) (εpos:0<ε) :
+    ∃ p G:ℕ,∃ enter:{x:ℝ//0<x},(enter:ℝ)≤1 ∧
+      ∀h:ℝ,0<h→h≤(enter:ℝ)→
+      let d:=Real.sqrt (h^blockExponent stage)
+      let u:=33*h^(blockExponent stage/2-blockExponent stage/640)/128
+      let step:=d*h^par.β
+      materialPrice p G*(d/u)^(p+1)+latticePrice p G*(step/d)^G≤ε*h^(nativeRetunedOutputPower par N) := by
+  let τ:=blockExponent stage/640
+  let exponent:=nativeRetunedOutputPower par N
+  have τp:0<τ:=div_pos (blockExponent_pos stage) (by norm_num)
+  obtain ⟨p,ap⟩:=exists_nat_gt (exponent/τ)
+  obtain ⟨G,aG⟩:=exists_nat_gt (exponent/par.β)
+  have paidP:exponent<τ*((p+1:ℕ):ℝ):=
+    ((div_lt_iff₀ τp).mp ap).trans_le (by
+      rw [mul_comm (p:ℝ)]
+      exact mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.le_succ p) τp.le)
+  have paidG:exponent<par.β*(G:ℝ):=by
+    simpa only [mul_comm (G:ℝ) par.β] using (div_lt_iff₀ par.beta_pos).mp aG
+  let pref:ℝ:=128/33
+  have prefNN:0≤pref:=by dsimp only [pref]; norm_num
+  obtain ⟨A,Aone,mat⟩:=native_charged_power_price
+    (materialPrice p G*pref^(p+1)) (τ*((p+1:ℕ):ℝ)) exponent (ε/2)
+    (mul_nonneg (nonnegMaterial _ _) (pow_nonneg prefNN _)) paidP (half_pos εpos)
+  obtain ⟨B,Bone,grid⟩:=native_charged_power_price
+    (latticePrice p G) (par.β*(G:ℝ)) exponent (ε/2)
+    (nonnegLattice _ _) paidG (half_pos εpos)
+  let enter:{x:ℝ//0<x}:=⟨min (A:ℝ) (B:ℝ),lt_min A.property B.property⟩
+  refine ⟨p,G,enter,(min_le_left _ _).trans Aone,?_⟩
+  intro h hp fits d u step
+  have hs:d=h^(blockExponent stage/2):=by
+    dsimp only [d]
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1 <;> ring
+  have width:d/u=pref*h^τ:=by
+    dsimp only [u,τ,pref]
+    rw [hs,Real.rpow_sub hp]
+    field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/640)).ne',
+      (Real.rpow_pos_of_pos hp (blockExponent stage/2)).ne'] <;> ring
+  have dp:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have mesh:step/d=h^par.β:=by dsimp only [step]; field_simp [dp.ne']
+  rw [width,mesh,mul_pow,←mul_assoc,←Real.rpow_mul_natCast hp.le,←Real.rpow_mul_natCast hp.le]
+  exact (add_le_add (mat h hp (fits.trans (min_le_left _ _))) (grid h hp (fits.trans (min_le_right _ _)))).trans_eq
+    (by dsimp only [exponent]; ring)
+
 /-- The two analytic quadrature targets transported from the genuine
 pre-h physical clock. No installed row radius is changed by this read. -/
 theorem native_retuned_analytic_allowance {stage levels:ℕ}
