@@ -90,6 +90,38 @@ theorem history_band_tail_entry {n stage levels : ℕ}
     Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
   exact ⟨(div_le_one width).mp bill.1,bill.2⟩
 
+/-- The entry for retuning uses the original finite schedule twice:
+the consecutive price controls the change of the density, and the
+original local entry pays the same signed return at each attained width.
+The clocks keep the already selected angular radius and loss factors. -/
+theorem common_draw_history_entry {n stage levels : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (levelsPositive : 0 < levels)
+    (degree : Fin levels → ℕ) (tailFee : ∀ i, Fin (degree i) → ℝ)
+    (nonneg : ∀ i j, 0 ≤ tailFee i j) (localCap : Fin levels → {r : ℝ // 0 < r})
+    (foldFee : Fin levels → ℝ) :
+    ∃ gate : {r : ℝ // 0 < r}, ∀ h : ℝ, 0<h → h≤(gate:ℝ) → h≤1 ∧
+      ∀ i : Fin levels,
+        let t:=h^localPower par levels i.val
+        let P:=commonDrawParameters par levelsPositive i.val
+        let old:=bandWidth par levels h i.val
+        let next:=bandWidth par levels h (i.val+1)
+        0<t ∧ t≤(localCap i:ℝ) ∧ old=Real.sqrt (t^blockExponent stage) ∧
+        t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss ∧
+        next≤old ∧ (next/old)*(∑ j,tailFee i j)≤1/2 ∧
+        foldFee i*t^(blockExponent stage/640)≤h^(blockExponent stage/4096) := by
+  obtain ⟨tailGate,tail⟩:=history_band_tail_entry par levelsPositive degree tailFee nonneg
+  obtain ⟨returnGate,paid⟩:=band_entry par levelsPositive localCap foldFee
+  refine ⟨⟨min (tailGate:ℝ) (returnGate:ℝ),lt_min tailGate.property returnGate.property⟩,?_⟩
+  intro h hp fit
+  obtain ⟨hOne,tailAt⟩:=tail h hp (fit.trans (min_le_left _ _))
+  obtain ⟨_,returnAt⟩:=paid h hp (fit.trans (min_le_right _ _))
+  refine ⟨hOne,?_⟩
+  intro i t P old next
+  obtain ⟨pos,_,width,beta,eta,det⟩:=commonDraw_band par levelsPositive hp hOne i.val
+  exact ⟨pos,(returnAt i).1,width,beta,eta,det,(tailAt i).1,(tailAt i).2,(returnAt i).2⟩
+
+#print axioms common_draw_history_entry
+
 #print axioms common_history_ratio
 #print axioms common_history_band_entry
 #print axioms history_band_tail_entry
