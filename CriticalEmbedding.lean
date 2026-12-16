@@ -9018,6 +9018,65 @@ theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserver.prepay_fu
       geometry true par ord J)
     (fun par J hJ => serve par shapeOrder J hJ)
 
+/-- Elect the spatial and angular observation orders from the same already
+funded native sampler. The one physical book, pivot, angular quote and joint
+draw remain those of the original installation. -/
+theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder.prepay_full_native_observers
+    [DecidableEq L] {tol : ℝ}
+    (rPos : 0<r)
+    (installation :
+      OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder (tol:=tol)
+        (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+        (laws:=fun i=>ordinaryLaw i) (bodies:=fun i=>ordinaryBody i)
+        (names:=names) (atlas:=atlas) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height)
+        (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
+        (hh:=hh) (seed:=seed) (spray:=spray) (q:=parameter) (rawSmooth:=rawSmooth)
+        (core:=core) (copies:=copies) r true)
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2≤n)
+    (inverseBound gain : ℝ) (boundOne : 1≤inverseBound) (gainNN : 0≤gain)
+    (countBefore : ℕ→ℝ≥0) (shapeOrder : ℕ)
+    (requested angleRequested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ) :
+    ∃ book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb (fun i=>ordinaryLaw i) (fun i=>ordinaryBody i) r,
+    ∃ δ : ℝ,∃ hd : 0<δ,∃ small : δ≤r,∃ bank : book.Anchors δ hd small,
+    tol≤δ/8 ∧ bank.sampledBookPrices true ∧
+    (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧
+    ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry : MixedPriceGeometry atlas,
+      (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
+    ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
+    ∃ ε₀ > (0:ℝ), ∃ probeOrder dᵥ : ℕ, 0<probeOrder ∧ 0<dᵥ ∧
+    ∃ exponent : {v:ℝ // 0<v},
+    (exponent:ℝ)=min (1/(2*(probeOrder:ℝ))) (1/(4*(n:ℝ))) ∧ ∃ single pair : ℝ≥0,
+      let sheets := ∑ i, Fintype.card (bank.Label i true)
+      let arityCap := bank.momentArityBound
+      let reserveLoss := spectralCalibration n (dᵥ+6*n*(1+2)) exponent
+      let countLoss := fun k=>countBefore k+reserveLoss+1250
+      let parAt := fun k=>nativeRegisteredTwoTierSampling n k
+        (Checks.outputGrade (blockExponent (k+1))) (countLoss k)
+      let observer := fun k=>ordinaryChargedReturnObserverFor (M:=M) S qFrame (parAt k) (requested k (parAt k))
+      (∀k,(parAt k).η<blockExponent k/400000) ∧
+      (∀k,12*(n:ℝ)*((parAt k).β+(parAt k).β+(parAt k).β) <
+        min ((parAt k).η-(parAt k).β) ((exponent:ℝ)*(parAt k).η-2*(dᵥ:ℝ)*(parAt k).β)) ∧
+      OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=parameter) (hh:=hh)
+        (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (seed:=seed)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂ geometry
+        true parAt shapeOrder observer (some (fun k=>angleRequested k (parAt k))) ∧
+      bank.ChargedMixedGridDraw dual basis ε₀ dᵥ exponent sheets arityCap inverseBound gain single pair := by
+  classical
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap₂,capOne,smoothed,serve⟩ := installation
+  refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap₂,capOne,smoothed,?_⟩
+  exact bank.charged_mixed_grid_with_native_observer_for rPos dual basis cash.2 pivot smoothShape spatial
+    (∑ i, Fintype.card (bank.Label i true)) bank.momentArityBound inverseBound gain boundOne gainNN
+    countBefore shapeOrder requested
+    (fun par ord J => OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=parameter) (hh:=hh)
+        (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
+      (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂
+      geometry true par ord J (some (fun k=>angleRequested k (par k))))
+    (fun par J hJ => serve par shapeOrder J hJ (some (fun k=>angleRequested k (par k))))
+
 theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserver.prepay_full_native_observer
     [DecidableEq L] {tol : ℝ}
     (rPos : 0<r)
