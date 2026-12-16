@@ -13794,6 +13794,56 @@ theorem physical_band_density_ratio {stage:ℕ} (P:PhysicalFeedbackParameters n 
 /-- Spend the original, fixed amplitude threshold on the solved
 positive grades. The zeroth density is read from the very same table
 and both band sums retain that same scalar, tuple and ground chart. -/
+theorem ReachedGaussianPartition.fixed_retuned_density_of_adjacent_ticket
+    (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C floor:ℝ)
+    (v:{s:ℝ//0<s}) (d:ℝ) (dNN:0≤d) (fit:d≤(v:ℝ))
+    (degree:Fin p→ℕ) (price:Fin p→ℝ)
+    (paid:(d/(v:ℝ))*(∑s:Fin p,|price s|)≤floor/2)
+    (Z:↥E₀.labels→Set Model) :
+    let G:=E₀.gaussian R order
+    let H:=E₀.sharedTargetsFrom R first order C
+    (∀i a (z:(E₀.equation R i).domain),z.val∈Z i→floor≤(H 0).intensities R E₀ 0 C i z
+      ((G i).labels z a).1 ((G i).labels z a).2) →
+    (∀(s:Fin p)(i:↥E₀.labels) a,WeightedJetBound (degree s) v (Z i)
+      (fun z=>(v:ℝ)^(s.val+1) • (H (s.val+1)).densityRead R E₀ order (s.val+1) C i a z) (price s)) →
+    ∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),z.val∈Z i→
+      floor/2≤∑k:Fin (p+1),d^k.val*(H k.val).intensities R E₀ k.val C i z
+        ((G i).labels z a).1 ((G i).labels z a).2 := by
+  classical
+  intro G H initial rows i a z hz
+  let ratio:=d/(v:ℝ)
+  have nonneg:0≤ratio:=div_nonneg dNN v.property.le
+  have one:ratio≤1:=(div_le_one v.property).2 fit
+  let q:=fun k:ℕ=>(H k).intensities R E₀ k C i z ((G i).labels z a).1 ((G i).labels z a).2
+  have bound (s:Fin p):|d^(s.val+1)*q (s.val+1)|≤ratio*|price s|:=by
+    have val:=((H (s.val+1)).densityRead_spec R E₀ order (s.val+1) C i a).2 z
+    have norm:(v:ℝ)^(s.val+1)*|q (s.val+1)|≤price s:=by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
+        abs_mul,abs_of_nonneg (pow_nonneg v.property.le _),val,q] using
+        (rows s i a).2 0 (Nat.zero_le _) z.val hz
+    have pow:ratio^(s.val+1)≤ratio:=by
+      rw [pow_succ]
+      exact mul_le_of_le_one_left nonneg (pow_le_one₀ nonneg one)
+    calc
+      |d^(s.val+1)*q (s.val+1)|=ratio^(s.val+1)*((v:ℝ)^(s.val+1)*|q (s.val+1)|):=by
+        rw [abs_mul,abs_of_nonneg (pow_nonneg dNN _)]
+        dsimp only [ratio]
+        rw [div_pow]
+        field_simp [pow_ne_zero _ v.property.ne']
+      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _)) (by positivity) nonneg
+  have total:|∑s:Fin p,d^(s.val+1)*q (s.val+1)|≤floor/2:=by
+    rw [←Real.norm_eq_abs]
+    apply (norm_sum_le _ _).trans
+    calc
+      _≤∑s:Fin p,ratio*|price s|:=Finset.sum_le_sum (fun s _=>by simpa only [Real.norm_eq_abs] using bound s)
+      _=ratio*(∑s:Fin p,|price s|):=(Finset.mul_sum ..).symm
+      _≤floor/2:=paid
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
+  change floor/2≤q 0+∑s:Fin p,d^(s.val+1)*q (s.val+1)
+  linarith only [(abs_le.mp total).1,show floor≤q 0 from initial i a z hz]
+
+
 theorem ReachedGaussianPartition.fixed_retuned_density_at_ratio (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C floor:ℝ)
     (fp:0<floor) (v:{s:ℝ//0<s}) (h₀ gain:ℝ) (hp:0<h₀) (hg:0<gain)
     (Iset:Set ℝ) (nonnegative:Iset⊆Ici 0) (ratioPaid:∀d∈Iset,d/(v:ℝ)≤h₀^gain)
@@ -13824,36 +13874,12 @@ theorem ReachedGaussianPartition.fixed_retuned_density_at_ratio (first : Reached
   have cost:ratio*tail≤min 1 (floor/2):=by
     exact (mul_le_mul_of_nonneg_right (ratioPaid d hd) tnn).trans cash
   have one:ratio≤1:=(le_mul_of_one_le_right nonneg tailOne).trans (cost.trans (min_le_left _ _))
-  let q:=fun k:ℕ=>(H k).intensities R E₀ k C i z ((G i).labels z a).1 ((G i).labels z a).2
-  have bound (s:Fin p):|d^(s.val+1)*q (s.val+1)|≤ratio*|price s|:=by
-    have val:=((H (s.val+1)).densityRead_spec R E₀ order (s.val+1) C i a).2 z
-    have norm:(v:ℝ)^(s.val+1)*|q (s.val+1)|≤price s:=by
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
-        abs_mul,abs_of_nonneg (pow_nonneg v.property.le _),val,q] using
-        (rows s i a).2 0 (Nat.zero_le _) z.val z.property
-    have pow:ratio^(s.val+1)≤ratio:=by
-      rw [pow_succ]
-      exact mul_le_of_le_one_left nonneg (pow_le_one₀ nonneg one)
-    calc
-      |d^(s.val+1)*q (s.val+1)|=ratio^(s.val+1)*((v:ℝ)^(s.val+1)*|q (s.val+1)|):=by
-        rw [abs_mul,abs_of_nonneg (pow_nonneg dNN _)]
-        dsimp only [ratio]
-        rw [div_pow]
-        field_simp [pow_ne_zero _ v.property.ne']
-      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _)) (by positivity) nonneg
-  have total:|∑s:Fin p,d^(s.val+1)*q (s.val+1)|≤floor/2:=by
-    rw [←Real.norm_eq_abs]
-    apply (norm_sum_le _ _).trans
-    calc
-      _≤∑s:Fin p,ratio*|price s|:=Finset.sum_le_sum (fun s _=>by simpa only [Real.norm_eq_abs] using bound s)
-      _=ratio*(∑s:Fin p,|price s|):=(Finset.mul_sum ..).symm
-      _≤ratio*tail:=mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans enough) nonneg
-      _≤floor/2:=cost.trans (min_le_right _ _)
-  rw [Fin.sum_univ_succ]
-  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
-  change floor/2≤q 0+∑s:Fin p,d^(s.val+1)*q (s.val+1)
-  linarith only [(abs_le.mp total).1,show floor≤q 0 from initial i a z]
-
+  have fit : d≤(v:ℝ):=(div_le_one v.property).1 one
+  have exactTail : ratio*(∑s:Fin p,|price s|)≤floor/2:=
+    (mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans enough) nonneg).trans
+      (cost.trans (min_le_right _ _))
+  exact E₀.fixed_retuned_density_of_adjacent_ticket R first order p C floor v d dNN fit
+    degree price exactTail O (fun i a z _=>initial i a z) rows i a z z.property
 
 /-- After the first band, a new source priced at the original spatial
 width still leaves one genuine factor h^β at the preselected fine band.
@@ -17205,7 +17231,7 @@ open Correction.Phase1
 /-- The two global band positions at a physical center, with the
 spatial mass, original sheet density, and solved positive intensity
 included once in the square of their amplitude. -/
-def ReachedGaussianPartition.chargedBandPrimary (order p:ℕ) (C:ℝ) {stage:ℕ}
+def ReachedGaussianPartition.chargedBandPrimaryFrom (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (d space:ℝ) (c:Model) :
@@ -17214,9 +17240,16 @@ def ReachedGaussianPartition.chargedBandPrimary (order p:ℕ) (C:ℝ) {stage:ℕ
   let ν:=2*par.β/x
   let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
   let V:=materialAmplitudePrimary ((Q.plan a).family d c) (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1
-  V.reweight (fun _=>space*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c))
+  V.reweight (fun _=>space*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrengthFrom R first order p C i a d c))
 
-theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {stage:ℕ}
+def ReachedGaussianPartition.chargedBandPrimary (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (i:↥E₀.labels)
+    (a:Fin (R i.val).packet.count) (d space:ℝ) (c:Model) :
+    GlobalSamplingPrimary ((R i.val).packet.commonBody) n M :=
+  E₀.chargedBandPrimaryFrom R (E₀.initialTarget R) order p C par band i a d space c
+
+theorem ReachedGaussianPartition.chargedBandPrimary_row_from (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d space:ℝ) (hd:0<d) (nn:0≤space)
@@ -17227,16 +17260,16 @@ theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {s
     let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
     let unit:=powerGaussianCoefficients G ν (physical_band_radius par band).1
       (physical_band_radius par band).2.1 (E₀.unitPacket R order i a)
-    let strength:=E₀.actualStrength R order p C i a d
+    let strength:=E₀.actualStrengthFrom R first order p C i a d
     let α:=E₀.amplitude R i
     let sm:=((E₀.amplitude_data R).1 i).1
-    let U:=E₀.chargedBandPrimary R order p C par band i a d space c
+    let U:=E₀.chargedBandPrimaryFrom R first order p C par band i a d space c
     ∀θ:P.commonBody,∀z u v:Model,U.chartMean (site.chart (owner i.val)) θ z u v=
       space*reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ := by
   intro P G ν Q unit strength α sm U θ z u v
   let e:=site.chart (owner i.val)
   let V:=materialAmplitudePrimary ((Q.plan a).family d c) α sm
-  let X:=E₀.sharedTargets R order C 0
+  let X:=E₀.sharedTargetsFrom R first order C 0
   let row:=X.coefficient R E₀ order 0 C i a
   have compactCenter:c∈row.compactCenters:=interior_subset ((X.thick R E₀ order 0 C i a) (subset_closure hc))
   have wt:(unit.raw (θ.val,(d,c))).weight=1:=
@@ -17257,6 +17290,81 @@ theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {s
   change b*(V.chartMean e θ z u v)=_
   dsimp only [b]
   ring
+
+/-- Apply the consecutive-width receipt at the already selected center.
+The returned primary is the original charged band reweighted by the
+retuned density, with the original spatial mass and sheet density once. -/
+theorem ReachedGaussianPartition.charged_retuned_slot_of_paid_adjacent_band
+    (first : ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (v:{s:ℝ//0<s}) (d space:ℝ) (hd:0<d) (spaceNN:0≤space) (fit:d≤(v:ℝ))
+    (degree:Fin p→ℕ) (price:Fin p→ℝ)
+    (paid:(d/(v:ℝ))*(∑s:Fin p,|price s|)≤1/2)
+    (Z:↥E₀.labels→Set Model)
+    (initial:∀i a (z:(E₀.equation R i).domain),z.val∈Z i→1≤first.intensities R E₀ 0 C i z
+      (((E₀.gaussian R order i).labels z a).1) (((E₀.gaussian R order i).labels z a).2))
+    (rows:∀(s:Fin p)(i:↥E₀.labels) a,WeightedJetBound (degree s) v (Z i)
+      (fun z=>(v:ℝ)^(s.val+1) • (E₀.sharedTargetsFrom R first order C (s.val+1)).densityRead
+        R E₀ order (s.val+1) C i a z) (price s))
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:(E₀.equation R i).domain) (observe:c.val∈Z i) :
+    let P:=(R i.val).packet
+    let G:=E₀.gaussian R order i
+    let ν:=2*par.β/x
+    let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let U:=E₀.chargedBandPrimaryFrom R first order p C par band i a d space c.val
+    let strength:=E₀.actualStrengthFrom R first order p C i a d c.val
+    let α:=E₀.amplitude R i
+    let V:=(Q.plan a).family d c.val
+    let wt:=space*(P.density a:ℝ)*strength
+    (1/2:ℝ)≤strength ∧ 0≤wt ∧
+    (∀θ:P.commonBody,∀m:M,
+      U.realPosition θ m=Real.sqrt wt • (α m • V.realPosition θ m) ∧
+      U.imagPosition θ m=Real.sqrt wt • (α m • V.imagPosition θ m)) ∧
+    (∀θ:P.commonBody,∀z u v:Model,U.chartMean (site.chart (owner i.val)) θ z u v=
+      space*reachedPositiveHermitianRead Q a
+        (powerGaussianCoefficients G ν (physical_band_radius par band).1
+          (physical_band_radius par band).2.1 (E₀.unitPacket R order i a))
+        (E₀.actualStrengthFrom R first order p C i a d) α ((E₀.amplitude_data R).1 i).1
+        u v d z (siteOffset d z c.val) θ) := by
+  intro P G ν Q U strength α V wt
+  have start (i₁:↥E₀.labels) (a₁:Fin (R i₁.val).packet.count) (z:(E₀.equation R i₁).domain)
+      (hz:z.val∈Z i₁) :
+      1≤(E₀.sharedTargetsFrom R first order C 0).intensities R E₀ 0 C i₁ z
+        (((E₀.gaussian R order i₁).labels z a₁).1) (((E₀.gaussian R order i₁).labels z a₁).2) := by
+    rw [E₀.sharedTargetsFrom_zero R first order C]
+    exact initial i₁ a₁ z hz
+  have floor : (1/2:ℝ)≤strength := by
+    change (1:ℝ)/2≤E₀.actualStrengthFrom R first order p C i a d c.val
+    rw [E₀.actualStrengthFrom_eq R first order p C i a d c]
+    exact E₀.fixed_retuned_density_of_adjacent_ticket R first order p C 1 v d hd.le fit
+      degree price paid Z start rows i a c observe
+  have nonneg : 0≤strength := (by norm_num : (0:ℝ)≤1/2).trans floor
+  refine ⟨floor,mul_nonneg (mul_nonneg spaceNN (P.density a).property) nonneg,?_,?_⟩
+  · intro θ m
+    dsimp only [U,ReachedGaussianPartition.chargedBandPrimaryFrom]
+    rw [max_eq_right (show 0≤E₀.actualStrengthFrom R first order p C i a d c.val from nonneg)]
+    exact ⟨rfl,rfl⟩
+  · exact E₀.chargedBandPrimary_row_from R first order p C par band i a d space hd spaceNN c.val c.property
+
+theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d space:ℝ) (hd:0<d) (nn:0≤space)
+    (c:Model) (hc:c∈(E₀.equation R i).domain) :
+    let P:=(R i.val).packet
+    let G:=E₀.gaussian R order i
+    let ν:=2*par.β/x
+    let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let unit:=powerGaussianCoefficients G ν (physical_band_radius par band).1
+      (physical_band_radius par band).2.1 (E₀.unitPacket R order i a)
+    let strength:=E₀.actualStrength R order p C i a d
+    let α:=E₀.amplitude R i
+    let sm:=((E₀.amplitude_data R).1 i).1
+    let U:=E₀.chargedBandPrimary R order p C par band i a d space c
+    ∀θ:P.commonBody,∀z u v:Model,U.chartMean (site.chart (owner i.val)) θ z u v=
+      space*reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ :=
+  E₀.chargedBandPrimary_row_from R (E₀.initialTarget R) order p C par band i a d space hd nn c hc
 
 private theorem fixed_angular_error_jets {A X T:Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup X] [NormedSpace ℝ X]
