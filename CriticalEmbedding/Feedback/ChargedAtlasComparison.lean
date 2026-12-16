@@ -72,7 +72,8 @@ theorem charged_slot_phase_germ {k:ℕ} (src : Fin k → FixedGaussianMaterial s
     (Finsupp.single (.inl j.val : ℕ⊕ℕ) (1:ℤ)) φ wave) x
   have right := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
     (fun _ x ↦ (src j).frequency (x-(src j).center)) (fun _ ↦ (b:ℝ)^2)) x
-  exact left.trans (Eq.trans (by simp [phase,clock,scale]) right.symm)
+  have exponents := congrArg (fun v : ℝ ↦ Complex.exp (Complex.I * (v:ℂ))) scale.symm
+  exact left.trans (Eq.trans (by simpa [phase,clock] using exponents) right.symm)
 
 /-- Uniform first-order comparison on the original compact chart footprints.
 Only one endpoint is required to lie in the source footprint.  The other endpoint
