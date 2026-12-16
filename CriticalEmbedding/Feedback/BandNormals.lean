@@ -119,6 +119,43 @@ structure LocalNormals (S : Type) [NormedAddCommGroup S] [InnerProductSpace ℝ 
 
 
 
+/-- Keep the returned positive positions and their wavelengths, and store
+the actual local summands of their mean instead of hiding the whole mean
+under a single atlas label. -/
+def withNormalFields (P : PhysicalBand n M) {count : ℕ}
+    (fields : Fin count → QuarticMeanField n M) : PhysicalBand n M :=
+  ⟨P.count,P.primary,P.wavelength,count,fields⟩
+
+/-- The source priced by the native room construction is already in the
+form needed by the adaptive mean. Its original owner, chart, support,
+zero kernel and germ are not reconstructed from a total field. -/
+def LocalNormals.ofFirstSources
+    {q stage : ℕ} {J F : Type*} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (P : PhysicalBand n M) {count : ℕ} (fields : Fin count → QuarticMeanField n M)
+    (fee : ℝ) (loss : (raw.mean 0).loss = 0) (amount : ((raw.mean 0).coefficient:ℝ) ≤ fee)
+    (placed : SpatialNormalMeanSources (q:=q) stress dual basis site phase wave stage m rates raw
+      (0:Fin 2).castSucc count fields 0) :
+    let J₀ := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc + 2
+    let v : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    LocalNormals S site (withNormalFields P fields) J₀ v fee := by
+  intro J₀ v
+  refine ⟨placed.owner,placed.rank,placed.chart,placed.body,placed.support,
+    placed.kernel,placed.germ,placed.source,?_⟩
+  intro b z hz
+  have bought := placed.price b z hz
+  have power : ((1-3*(((0:Fin 2).val+1:ℕ):ℝ))/2 : ℝ) = -1 := by norm_num
+  simp only [loss,NNReal.coe_zero,neg_zero,zero_mul,Real.rpow_zero,mul_one,power] at bought
+  exact bought.trans (mul_le_mul_of_nonneg_right amount
+    (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le site.exponent) _))
+
+#print axioms LocalNormals.ofFirstSources
+
 theorem local_price_total
     {q stage depth : ℕ} {J F : Type*}
     [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]

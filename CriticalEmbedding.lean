@@ -9744,6 +9744,121 @@ theorem native_scheduled_real_clock_range {stage levels:ℕ}
   exact ⟨le_add_of_nonneg_right (mul_nonneg (mul_nonneg (by norm_num) slope) (Nat.cast_nonneg _)),
     add_le_add_left h _⟩
 
+/-- All scheduled slots are admitted by the original coarse tube. The
+analytic clock changes neither the tube radius nor the cutoff radius of
+the actual selected native room. -/
+theorem ReachedGaussianPartition.scheduled_admission_of_coarse
+    {site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {own:M→L} {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met
+      (nativeRadialLaws (ordinaryLaw (own xm))) (nativeRadialBodies (ordinaryBody (own xm)))
+      (r*site.amplitude^par.β) xm}
+    (E₀:ReachedGaussianPartition R) (order:ℕ) (i:Fin levels)
+    (birth:∀a b,E₀.admitsBand R order par (blockExponent stage) site.amplitude a b) :
+    let h:=site.amplitude
+    let E:=blockExponent stage
+    let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPos i.val
+    let t:=h^CriticalEmbedding.Feedback.localPower par levels i.val
+    let x:=E+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+    0<t ∧ t≤h ∧ t^E=h^x ∧ t^P.β=h^par.β ∧
+      2*P.β/E=2*par.β/x ∧
+      (∀a b,E₀.admitsBand R order par x h a b) ∧
+      ∀a b,E₀.admitsBand R order P E t a b := by
+  intro h E P t x
+  let k:=CriticalEmbedding.Feedback.localPower par levels i.val
+  have hpos:0<h:=site.positive
+  have hs:h≤1:=site.small
+  have epos:0<E:=blockExponent_pos stage
+  have kpos:0<k:=zero_lt_one.trans_le (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+  have widen:E≤x:=(native_scheduled_real_clock_range par levelsPos i).1
+  have xPos:0<x:=epos.trans_le widen
+  have xeq:k*E=x:=by
+    dsimp only [k,CriticalEmbedding.Feedback.localPower,x,E]
+    rw [add_mul,one_mul,div_mul_cancel₀ _ (blockExponent_pos stage).ne']
+  have timeEq:t^E=h^x:=by
+    change (h^k)^E=h^x
+    rw [←Real.rpow_mul hpos.le,xeq]
+  have betaEq:k*P.β=par.β:=by
+    change k*(par.β/k)=par.β
+    exact mul_div_cancel₀ _ kpos.ne'
+  have νEq:2*P.β/E=2*par.β/x:=by
+    apply (div_eq_div_iff epos.ne' xPos.ne').mpr
+    rw [←xeq,←betaEq]
+    ring
+  obtain ⟨tp,leH,_,hβ,_,_⟩:=
+    CriticalEmbedding.Feedback.commonDraw_band par levelsPos hpos hs i.val
+  have actual (a:↥E₀.labels) (b:Fin (R a.val).packet.count) :
+      E₀.admitsBand R order par x h a b := by
+    have w:Real.sqrt (h^x)≤Real.sqrt (h^E):=
+      Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge hpos hs widen)
+    have wβ:h^(x/2-par.β)≤h^(E/2-par.β):=
+      Real.rpow_le_rpow_of_exponent_ge hpos hs (by linarith only [widen])
+    obtain ⟨one,raised,tube,room⟩:=birth a b
+    exact ⟨w.trans one,w.trans raised,wβ.trans tube,
+      (mul_le_mul_of_nonneg_right wβ
+        (zero_le_one.trans (materialCutoffBound_one (E₀.gaussian R order a) b))).trans room⟩
+  have haloEq:t^(E/2-P.β)=h^(x/2-par.β):=by
+    change (h^k)^(E/2-P.β)=h^(x/2-par.β)
+    rw [←Real.rpow_mul hpos.le]
+    congr 1
+    calc
+      k*(E/2-P.β)=k*E/2-k*P.β:=by ring
+      _=x/2-par.β:=by rw [xeq,betaEq]
+  refine ⟨tp,leH,timeEq,hβ,νEq,actual,?_⟩
+  intro a b
+  simpa only [ReachedGaussianPartition.admitsBand,timeEq,haloEq] using actual a b
+
+/-- The explicit birth-tail purchase also locates every predecessor
+width inside the same original wide room. In particular the birth uses the
+wide source, not an adjacent ratio of one. -/
+theorem native_scheduled_read_widths_of_birth_tail {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    {h:ℝ} (positive:0<h) (unit:h≤1) (w:OffsetPos) {tail:ℝ} (one:1≤tail)
+    (paid:(Real.sqrt (h^blockExponent stage)/(w:ℝ))*tail≤1/2) (i:Fin levels) :
+    let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+    let prev:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+    d≤prev ∧ prev≤(w:ℝ) ∧
+      (i.val=0→max 1 (Real.sqrt (h^blockExponent stage)/(w:ℝ))=max 1 (Real.sqrt (h^blockExponent stage)/prev)) := by
+  intro d prev
+  let coarse:=Real.sqrt (h^blockExponent stage)
+  have ratioNN:0≤coarse/(w:ℝ):=div_nonneg (Real.sqrt_nonneg _) w.property.le
+  have bound:coarse/(w:ℝ)≤1/2:=by
+    have scale:=mul_le_mul_of_nonneg_left one ratioNN
+    rw [mul_one] at scale
+    exact scale.trans paid
+  have fit:coarse≤(w:ℝ):=(div_le_one w.property).mp (bound.trans (by norm_num))
+  have mono:Antitone (CriticalEmbedding.Feedback.bandWidth par levels h) := by
+    intro a b ab
+    apply Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge positive unit _)
+    exact add_le_add_left (mul_le_mul_of_nonneg_left (by exact_mod_cast ab)
+      (mul_nonneg (by norm_num) (CriticalEmbedding.Feedback.step_range par levelsPos).1.le)) _
+  have left:d≤prev:=mono (Nat.sub_le _ _)
+  have right:prev≤coarse:=(mono (Nat.zero_le _)).trans_eq
+    (CriticalEmbedding.Feedback.band_endpoints (h:=h) par levelsPos).1
+  refine ⟨left,right.trans fit,?_⟩
+  intro first
+  have eq:prev=coarse:=by
+    simp only [prev,first,Nat.zero_sub]
+    exact (CriticalEmbedding.Feedback.band_endpoints (h:=h) par levelsPos).1
+  rw [eq,max_eq_left ((div_le_one w.property).2 fit),
+    div_self (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos positive _)).ne',max_self]
+
+/-- The selected angular tables don't change when reading fewer of their
+already-paid derivatives at one scheduled return. -/
+theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.at_stage_order
+    {degree observer:ℕ→ℕ} {coord:ℝ} {fee:ℕ→ℝ}
+    (inventory:bank.RadialAngularInventory degree observer coord fee)
+    (stage N:ℕ) (paid:N≤observer stage) :
+    bank.RadialAngularInventory degree (fun k=>if k=stage then N else observer k) coord fee := by
+  refine ⟨inventory.1,inventory.2.1,inventory.2.2.1,?_⟩
+  intro k o site xm radius R trace bodies m hm
+  have h:(if k=stage then N else observer k)≤observer k:=by
+    by_cases eq:k=stage
+    · subst k
+      simpa only [if_pos rfl] using paid
+    · simp only [if_neg eq,le_refl]
+  exact inventory.2.2.2 k o site xm radius R trace bodies m (hm.trans h)
+
 def OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw [DecidableEq L]
     (levels:ℕ→ℕ) (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (ε₀ : ℝ) (dᵥ : ℕ) (exponent : ℝ) (sheets arityCap : ℕ)

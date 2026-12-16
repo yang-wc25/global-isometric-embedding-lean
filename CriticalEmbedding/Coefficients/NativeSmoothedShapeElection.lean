@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PhysicalHistoryWidth
 import CriticalEmbedding.Convergence.PhysicalChargedDouble
 import CriticalEmbedding.Convergence.PhysicalReachedRadialPencilPrice
 import CriticalEmbedding.Feedback.GroundParameterMenu
@@ -4059,6 +4060,31 @@ theorem ReachedGaussianPartition.owner_amplitude_forcing_jet
 abbrev ReachedGaussianPartition.equation (i : ↥E₀.labels) :=
   (R i.val).allocatedNormal (materialChartPart (chartOf i.val) (E₀.part i))
     (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1
+
+/-- The allocated mean chart changes forcing, not its row, frame or
+metric. Spend the high purchase on the very same reached normal chart
+at the coarse motion scale, and only restrict its observed domain and
+derivative order. -/
+theorem ReachedGaussianPartition.paid_allocated_mean_rows
+    (J Jobs:ℕ) (order:J≤Jobs) (v:{s:ℝ//0<s}) (t B K:ℝ)
+    (fit:(v:ℝ)≤2*t)
+    (bought:∀i:↥E₀.labels,PurchasedNormalRowBounds (R i.val).normal metric Jobs
+      (R i.val).packet.window t B K) :
+    ∀i:↥E₀.labels,
+      WeightedJetBound J v (E₀.equation R i).domain (E₀.equation R i).row B ∧
+      WeightedJetBound J v (E₀.equation R i).domain (E₀.equation R i).frame 2 ∧
+      (∀ z∈(E₀.equation R i).domain,
+        FullMetricRowJetPrice ((E₀.equation R i).metric z) (Jobs+513) K
+          ((E₀.equation R i).row z)) := by
+  intro i
+  have inside:(E₀.equation R i).domain⊆(R i.val).packet.window := (R i.val).subset
+  obtain ⟨rowJets,_,frameJets⟩:=(bought i).2 v fit _ inside
+  refine ⟨⟨rowJets.1,fun j hj=>rowJets.2 j (hj.trans order)⟩,
+    ⟨frameJets.1,fun j hj=>frameJets.2 j (hj.trans order)⟩,?_⟩
+  intro z hz
+  change FullMetricRowJetPrice ((R i.val).normal.metric z) (Jobs+513) K ((R i.val).normal.row z)
+  rw [(R i.val).metric_eq]
+  exact (bought i).1 z (inside hz)
 
 abbrev ReachedGaussianPartition.cover (i : ↥E₀.labels) :=
   (R i.val).allocatedCover (materialChartPart (chartOf i.val) (E₀.part i))
@@ -17858,6 +17884,22 @@ def ReachedGaussianPartition.RetunedAdjacentSlot
         (E₀.actualStrengthFrom R first order p C i a d) α ((E₀.amplitude_data R).1 i).1
         u v d z (siteOffset d z c.val) θ)
 
+/-- The quadrature reader uses the very polynomial whose positive
+strength was spent when building this slot, not another density. -/
+theorem ReachedGaussianPartition.RetunedAdjacentSlot.polynomial_floor
+    {first:ReachedGaussianTarget R E₀} {order p:ℕ} {C:ℝ}
+    {stage:ℕ} {par:PhysicalFeedbackParameters n stage} {x:ℝ}
+    {band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β}
+    {d space:ℝ} {i:↥E₀.labels} {a:Fin (R i.val).packet.count}
+    {c:(E₀.equation R i).domain}
+    (paid:E₀.RetunedAdjacentSlot R first order p C par band d space i a c) :
+    let G:=E₀.gaussian R order i
+    (1/2:ℝ)≤∑j:Fin(p+1),d^j.val*(E₀.sharedTargetsFrom R first order C j.val).intensities
+      R E₀ j.val C i c (G.labels c a).1 (G.labels c a).2 := by
+  intro G
+  rw [←E₀.actualStrengthFrom_eq R first order p C i a d c]
+  exact paid.1
+
 /-- Apply the consecutive-width receipt at the already selected center.
 The returned primary is the original charged band reweighted by the
 retuned density, with the original spatial mass and sheet density once. -/
@@ -28500,96 +28542,9 @@ theorem exists_scheduled_quartic_cluster_sampling_entry {stage:ℕ} (par:Physica
       let m:=⌈localBound⌉₊
       let p:=(ordinary:ℝ)*h^(par.η-par.β)+(mixed:ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β)
       0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧ Real.exp 1*p*
-        ((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 := by
-  intro e
-  let tags:ℕ:=roomCap*sheets*slots
-  let shapes:ℕ:=Fintype.card (Option (Fin 4→Fin 3))
-  let C:ℝ≥0:=(Fintype.card Clock:ℝ≥0)*(tags:ℝ≥0)*(2*span+5)^n+1
-  let dep:ℝ≥0:=4*shapes*C^4
-  let weight:ℝ≥0:=⟨Real.exp 1,(Real.exp_pos _).le⟩
-  obtain ⟨cap,pos,small,paid⟩:=exists_sampling_power_cap par c dv gap (weight*ordinary) (weight*mixed) dep
-  have gain:0<e/640-par.β:=by
-    have bounds:=par.fine_width
-    have ep:=blockExponent_pos stage
-    dsimp only [e]
-    linarith only [bounds,ep]
-  let flight:=fixedSourceThreshold (128*(span:ℝ)) (e/640-par.β) 33
-  have bought:=fixedSourceThreshold_spec (show 0≤128*(span:ℝ) by positivity) gain (by norm_num:(0:ℝ)<33)
-  refine ⟨min cap flight,lt_min pos bought.1,(min_le_left _ _).trans small.le,?_⟩
-  intro h hp under halo w step localBound m p
-  have h1:h≤1 := (under.trans (min_le_left _ _)).trans small.le
-  have first:=bought.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
-    (128*(span:ℝ)) (by positivity) le_rfl
-  have absorb:h^(e/640-par.β)*(128*(span:ℝ))≤33:=by simpa only [mul_one,one_mul,pow_one] using first
-  have partial:h^(e/2-par.β)=h^(e/640-par.β)*h^(e/2-e/640):=by
-    rw [←Real.rpow_add hp];congr 1;ring
-  have haloSmall:halo≤w:=by
-    dsimp only [halo,w]
-    rw [partial]
-    nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg hp.le (e/2-e/640))]
-  have stepEq(t:Clock):step t=h^(exponent t/2+par.β):=by
-    dsimp only [step]
-    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le,←Real.rpow_add hp]
-    congr 1
-    ring
-  have stepPos(t:Clock):0<step t:=by rw [stepEq];exact Real.rpow_pos_of_pos hp _
-  let A:=h^(-(par.β+par.β+par.β))
-  have Aone:1≤A:=by
-    simpa only [A,Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1
-      (show -(par.β+par.β+par.β)≤0 by linarith only [par.beta_pos])
-  have ratio (t:Clock):halo/step t≤(span:ℝ)*A:=by
-    rw [stepEq]
-    change (span:ℝ)*h^(e/2-par.β)/h^(exponent t/2+par.β)≤_
-    rw [mul_div_assoc,←Real.rpow_sub hp]
-    apply mul_le_mul_of_nonneg_left _ span.property
-    apply Real.rpow_le_rpow_of_exponent_ge hp h1
-    have bounded:exponent t≤e+2*par.β:=(ranged t).2
-    linarith only [bounded,par.beta_pos]
-  have sNN(t:Clock):0≤2*(halo/step t)+5:=by
-    have hp₀:0≤halo:=mul_nonneg span.property (Real.rpow_nonneg hp.le _)
-    positivity
-  have size:localBound≤(Fintype.card Clock:ℝ)*(tags:ℝ)*(2*(span:ℝ)+5)^n*A^n:=by
-    calc
-      _ ≤ ∑ _t:Clock,(tags:ℝ)*((2*(span:ℝ)+5)*A)^n := Finset.sum_le_sum (by
-        intro t _
-        apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg tags)
-        apply pow_le_pow_left₀ (sNN t) _ n
-        nlinarith only [ratio t,Aone])
-      _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_pow];ring
-  have localNN:0≤localBound:=Finset.sum_nonneg (fun t _=>mul_nonneg (Nat.cast_nonneg tags) (pow_nonneg (sNN t) n))
-  have An:1≤A^n:=one_le_pow₀ Aone
-  have integer:(m:ℝ)≤(C:ℝ)*A^n:=by
-    have upper: (m:ℝ)<localBound+1:=Nat.ceil_lt_add_one localNN
-    dsimp only [C]
-    push_cast
-    linarith only [upper.le,size,An]
-  have coarse:(A^n)^4≤(A^n)^12:=pow_le_pow_right₀ An (by norm_num)
-  have power:(A^n)^12=h^(-(12*(n:ℝ)*(par.β+par.β+par.β))):=by
-    dsimp only [A]
-    rw [←Real.rpow_mul_natCast hp.le,←Real.rpow_mul_natCast hp.le];congr 1;push_cast;ring
-  have neighbor:((4*(shapes*m^4):ℕ):ℝ)≤(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β))):=by
-    have lift:=pow_le_pow_left₀ (Nat.cast_nonneg m) integer 4
-    rw [mul_pow] at lift
-    rw [←power]
-    dsimp only [dep]
-    push_cast
-    nlinarith only [mul_le_mul_of_nonneg_left
-      (lift.trans (mul_le_mul_of_nonneg_left coarse (pow_nonneg C.property _)))
-      (show 0≤4*(shapes:ℝ) by positivity)]
-  refine ⟨mul_nonneg span.property (Real.rpow_nonneg hp.le _),haloSmall,stepPos,?_⟩
-  have nonneg:0≤p:=add_nonneg (mul_nonneg ordinary.property (Real.rpow_nonneg hp.le _))
-    (mul_nonneg mixed.property (Real.rpow_nonneg hp.le _))
-  have reserve:=paid h hp (under.trans (min_le_left _ _))
-  have spend : Real.exp 1*p*(1+(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β))))≤1/4:=by
-    calc
-      _ = (((weight*ordinary:ℝ≥0):ℝ)*h^(par.η-par.β)+
-          ((weight*mixed:ℝ≥0):ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β))*
-          (1+(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β)))) := by
-        dsimp only [p,weight]; push_cast; ring
-      _ ≤ 1/4 := reserve
-  apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
-  refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
-  simpa only [add_comm] using add_le_add_right neighbor 1
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 :=
+  CriticalEmbedding.Endpoint.scheduled_quartic_cluster_sampling_entry par exponent ranged c dv roomCap sheets slots
+    span ordinary mixed gap
 
 
 theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
@@ -48170,7 +48125,7 @@ theorem exists_fixed_sampler_scheduled_radial_charges
   have nonneg:0≤span:=by dsimp only [span]; positivity
   let radius:ℝ≥0:=⟨span,nonneg⟩
   have purchase (k:ℕ) (slow joint eps:ℝ) :=
-    exists_scheduled_quartic_cluster_sampling_entry (par k) (clock k) (ranged k) exponent dᵥ
+    CriticalEmbedding.Endpoint.scheduled_quartic_cluster_sampling_entry (par k) (clock k) (ranged k) exponent dᵥ
       (materialClusterRoomPrice (n:=n) M «ι») sheets (slots k) radius
       (ordinary k slow joint eps/(reserve k).val)
       (mixed k slow joint eps/(reserve k).val^2) (gap k)
