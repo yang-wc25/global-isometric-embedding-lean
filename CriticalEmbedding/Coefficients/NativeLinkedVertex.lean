@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NestedLinkedVertices
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
 import CriticalEmbedding.Coefficients.NativeLinkedFullSystem
 
@@ -8,7 +9,7 @@ takes place on the full region even when the matched region is smaller. -/
 
 noncomputable section
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
@@ -132,22 +133,6 @@ local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
 
-/-- Restricting the free involution to the actual lift preserves both
-involution laws. The comparison then needs only the vertex calculation and
-the vanishing in the target above the normal degree. -/
-private def compareOnLift {X Y : TopCat.{0}} (τ₀ : X ⟶ X) (G : Set Y)
-    (N₀ : Carrier τ₀ Y) (k : ℕ)
-    (sq : ∀ x, τ₀ (τ₀ x) = x) (free : ∀ x, τ₀ x ≠ x)
-    (A B : Operator (SignedSubspaceChains.deck τ₀ N₀.val.1 N₀.property) k (region τ₀ G N₀))
-    (ev : ∀ σ : Simplex (TopCat.of N₀.val.1) 0,
-      classOf _ k (atVertex A σ) = classOf _ k (atVertex B σ))
-    (vanish : ∀ j : ℕ, k < j → IsZero (NormalChains.Group (region τ₀ G N₀) j)) :
-    Comparison A B :=
-  SignedNormalChainComparison.of_classes A B
-    (TopCat.ext fun x => Subtype.ext (sq x.val))
-    (fun x eq => free x.val (congrArg Subtype.val eq)) ev
-    (fun j => vanish (k+j+1) (Nat.lt_succ_of_le (Nat.le_add_right k j)))
-
 local notation "smallN" => smallNodes τ υ φ inclP F
 local notation "X₁" => (Atlas.PullbackTotal full ν)
 local notation "X₂" => (Atlas.PullbackTotal full μ)
@@ -177,121 +162,70 @@ local notation "ent₂" => linkedFullOperator (f := f) (lo := lo) (hi := hi) (co
 
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
-local notation "N" => comparisonNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "id₁" => (𝟙 (TopCat.of X₁))
-local notation "id₂" => (𝟙 (TopCat.of remaining))
-local notation "comm₁" => (show τ ≫ id₁=id₁ ≫ τ from TopCat.ext fun _ => rfl)
 local notation "comm₂" => (show τ ≫ φ=φ ≫ υ from TopCat.ext fun _ => rfl)
 local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h)
-local notation "pres₂" => (show MapsTo id₂ trueGood trueGood from fun _ h => h)
-local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (smallN (getM l)))) from fun _ h => h))
 
 local notation "send₂" => evaluationSends (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "land₂" => (fun (l : L) => (show MapsTo id₂ (Prod.snd (Subtype.val (fullN (getF l)))) (Prod.snd (Subtype.val (N l))) from fun _ h => h))
 open NestedFlagTransport SignedNormalTotalHomotopy
-local notation "v₁" => onCover τ N τ smallN getM id₁ send₁
-local notation "v₂" => onCover τ N υ fullN getF φ send₂
-local notation "commv₁" => onCover_deck τ N τ smallN getM id₁ comm₁ send₁
-local notation "commv₂" => onCover_deck τ N υ fullN getF φ comm₂ send₂
-local notation "p₁" => parameterArrow τ trueGood N τ smallGood smallN getM inclP pres land₁
-local notation "p₂" => parameterArrow τ trueGood N υ trueGood fullN getF id₂ pres₂ land₂
-local notation:max "linkDeck" l:arg =>
-  SignedSubspaceChains.deck τ (N l).val.1 (N l).property
-local notation:max "linkRegion" l:arg => region τ trueGood (N l)
+
+local notation "JM" => MatchedNormalCarriers.Index τ υ φ inclP F
+local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 include S in
-/-- The small operator is pushed along the zero-polynomial inclusion. -/
-abbrev linkedSmallPull (l : L) : Operator (linkDeck l) cDim (linkRegion l) :=
-  NormalThomCoverCone.pull (c := cDim) (v₁ l) (commv₁ l)
-    (move (c := cDim) (p₁ l) (ent₁ (getM l)))
-
-include S in
-/-- The full operator is pulled back to the linked sheet with the
-identity on its full parameter region. -/
-abbrev linkedLargePull (l : L) : Operator (linkDeck l) cDim (linkRegion l) :=
-  NormalThomCoverCone.pull (c := cDim) (v₂ l) (commv₂ l)
-    (move (c := cDim) (p₂ l) (ent₂ (getF l)))
-
-local notation "entry₁" => linkedSmallPull (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "entry₂" => linkedLargePull (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
-private theorem evaluationFullNear (j : JJ) (w : (fullN j).val.1) :
-    (fullN j).val.2 ∈ 𝓝 (π₂ w.val) :=
-  normalRoomNear (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ j
-    w.val.val.1 w.property
-
-local notation "ne₂" => evaluationFullNear (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-
-local notation "read₁" => small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
-include S in
-private abbrev linkedReadingOnSmall (l : L) (w : (smallN (getM l)).val.1) :
-    NormalChains.Group (region τ smallGood (smallN (getM l))) cDim :=
-  CostalkFlagProducts.value (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet)
-    smallGood π₁ cDim prim₁ w.val (smallN (getM l)).val.2 (ne₁ (getM l) w)
-
-include S in
-private abbrev linkedReadingOnFull (l : L) (w : (fullN (getF l)).val.1) :
-    NormalChains.Group (linkRegion l) cDim :=
-  CostalkFlagProducts.value (X := TopCat.of X₂) (P := TopCat.of remaining)
-    trueGood π₂ cDim prim₂ w.val (fullN (getF l)).val.2 (ne₂ (getF l) w)
-
-local notation "onSmall" => linkedReadingOnSmall (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "onFull" => linkedReadingOnFull (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
-/-- The link can land in a full room strictly larger than the matched
-target. Push the value into this full region at the same lifted point. -/
-theorem linked_value_square (l : L) (u : (N l).val.1) :
-    (integral cDim).map (p₁ l) (onSmall l (v₁ l u)) = onFull l (v₂ l u) :=
-  value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-    (getM l) (N l).val.2 (land₁ l) (v₁ l u) (ne₂ (getF l) (v₂ l u))
-
-/-- Push the small primitive into the region of the full label. The equality
-holds on every singular vertex of the common cover. -/
-theorem linked_vertex_read (l : L) (σ : Simplex (TopCat.of (N l).val.1) 0) :
-    classOf _ cDim (atVertex (entry₁ l) σ)=classOf _ cDim (atVertex (entry₂ l) σ) := by
-  exact evaluationAtVertex (c := cDim)
-    (X := TopCat.of (N l).val.1) (Y := TopCat.of (smallN (getM l)).val.1)
-    (Z := TopCat.of (fullN (getF l)).val.1) (P := region τ smallGood (smallN (getM l)))
-    (Q := region τ trueGood (N l))
-    (τ := SignedSubspaceChains.deck τ (N l).val.1 (N l).property)
-    (υ := SignedSubspaceChains.deck τ (smallN (getM l)).val.1 (smallN (getM l)).property)
-    (δ := SignedSubspaceChains.deck υ (fullN (getF l)).val.1 (fullN (getF l)).property)
-    (v₁ l) (v₂ l) (commv₁ l) (commv₂ l)
-    (p₁ l) (p₂ l) (TopCat.ext fun _ => rfl) (ent₁ (getM l)) (ent₂ (getF l))
-    (onSmall l) (onFull l)
-    (read₁ (getM l))
+/-- Specialize the calibrated pair once. The target label of a link can be
+strictly larger than the original matched room. -/
+abbrev linkedCalibration : LinkedCalibration L JM JJ :=
+  LinkedCalibration.mk (TopCat.of X₁) (TopCat.of X₂) (TopCat.of ↥retainedZeroSet) (TopCat.of remaining)
+    τ υ smallGood trueGood smallN fullN getM getF φ inclP pres comm₂ send₂ land₁
+    (fullFlip_squared full ν) (fullFlip_free full ν) cDim π₁ π₂ prim₁ prim₂ ne₁
+    (fun j w => normalRoomNear (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ j
+      w.val.val.1 w.property)
+    ent₁ ent₂
+    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getF l))
-    (linked_value_square (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l) σ
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    (value_square_into (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    off₂
 
-/-- The free deck action and vanishing above the normal degree extend
-the actual vertex equality to the signed chain comparison. -/
-def linkedVertex (l : L) : Comparison (entry₁ l) (entry₂ l) := by
-  exact compareOnLift (X := TopCat.of X₁) (Y := TopCat.of remaining)
-    τ trueGood (N l) cDim (fullFlip_squared full ν) (fullFlip_free full ν)
-    (entry₁ l) (entry₂ l)
-    (linked_vertex_read (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l)
-    (off₂ (getF l))
+local notation "coupled" => linkedCalibration (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+include S in
+abbrev linkedSmallPull := (coupled).smallPull
+include S in
+abbrev linkedLargePull := (coupled).fullPull
+
+/-- Push the selected small value to the region of the full label at the
+same lifted point. -/
+theorem linked_value_square (l : L) (u : ((coupled).nodes l).val.1) :
+    (integral (coupled).c).map
+      (parameterArrow (coupled).τ (coupled).G (coupled).nodes (coupled).τ (coupled).U
+        (coupled).A (coupled).r (coupled).inc (coupled).good (coupled).lands l)
+      ((coupled).readSmall l u) =
+      (coupled).readFull l ⟨(coupled).φ u.val,(coupled).sends l u.property⟩ :=
+  (coupled).value_square l u
+
+theorem linked_vertex_read (l : L) (σ : Simplex (TopCat.of ((coupled).nodes l).val.1) 0) :
+    classOf _ (coupled).c (atVertex ((coupled).smallPull l) σ) =
+      classOf _ (coupled).c (atVertex ((coupled).fullPull l) σ) :=
+  (coupled).vertex_read l σ
+
+include S in
+/-- Extend the signed vertex comparison using the free involution and
+vanishing on the actual full room. -/
+def linkedVertex := (coupled).vertex
 
 end MatchedEnergyRoom
-
+#print axioms MatchedEnergyRoom.linkedCalibration
 #print axioms MatchedEnergyRoom.linked_value_square
 #print axioms MatchedEnergyRoom.linked_vertex_read
 #print axioms MatchedEnergyRoom.linkedVertex
