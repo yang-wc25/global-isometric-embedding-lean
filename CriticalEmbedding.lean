@@ -8592,12 +8592,10 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
 #print axioms OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets
 
 
-/-- The independent radial prices and the paid same-node avoidance of the
-common draw yield the native return tape of the actual charged atom. The
-atom is read through the same sheet key; no second draw or inverse is used. -/
-/-- On every retained clock, spend the same tiny-window spectral ticket
-at the already selected ordinary point in the same original chart. Both
-the nullity and the section remain those of this trace. -/
+/-- On every retained clock, the independent radial prices and the paid
+same-node avoidance of the common draw yield the actual native return tape.
+The nullity and section are read through the same sheet key and original
+chart; no second draw or inverse is used. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_scheduled_node_kernel_tapes [DecidableEq L]
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
