@@ -46169,12 +46169,13 @@ def OriginalRadialDensityInstallationWithRowPrices {tol:ℝ} (r:ℝ)
                 geometry parAt (fun k h=>r*h^(parAt k).β) μpos μone initial hp room positive L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees
       ∀ upperBound>0,accept upperBound
 
-def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
+def OriginalRadialDensityObserverFlightAtAngularOrder {tol r δ₁:ℝ}
     {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb laws bodies r}
     {hδ:0<δ₁} {small:δ₁≤r} (bank:book.Anchors δ₁ hδ small)
     (physical γ scalar cap₂:ℝ) (geometry:MixedPriceGeometry atlas) (keepSection:Bool)
-    (parAt:∀k,PhysicalFeedbackParameters n k) (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ) : Prop :=
+    (parAt:∀k,PhysicalFeedbackParameters n k) (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ)
+    (angularObserver:Option (ℕ→ℕ)) : Prop :=
        let fullOrder:=max shapeOrder (max (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1) (spatialObserver 0+514))
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -46201,11 +46202,12 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
           ∀arity:Fin c→ℕ,(∀j,arity j≤bank.momentArityBound)→
             RadialMomentStrata arity (degrees k) (slots k) (reserve k) ∧
             Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt (slots k)≤velocity k) ∧
-      let observer:=fun k=>quarticFeedbackBase (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc
+      let observer:=angularObserver.getD
+        (fun k=>quarticFeedbackBase (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc)
       ∃coord:ℝ,∃angular:ℕ→ℝ,bank.RadialAngularInventory degrees observer coord angular ∧
       ∀ K tolerance:ℝ,0≤K→0<tolerance→
       ∀ (detPrice:ℕ→{v:ℝ//0<v}) (charges:RegisteredRadialCharges),
-      let angularFee:=quote.radialStageMomentFee geometry par p N J (degrees 0)
+      let angularFee:=quote.radialStageMomentFee geometry par p (observer 0) J (degrees 0)
         quote.initialSlowFee quote.initialJointFee (angular 0) coord
       let accept:=fun upperBound:ℝ =>
         ∃ taylorEntry>0,taylorEntry≤min 1 upperBound ∧ taylorEntry≤originalChargedMeshCap atlas geometry 0 ∧
@@ -46266,6 +46268,31 @@ def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
                 geometry parAt (fun k h=>r*h^(parAt k).β) μpos μone initial hp room positive L α axisPrice initialPrice fullOrder G spatialObserver upper lower stages column bill hist fees
       ∀ upperBound>0,accept upperBound
+
+def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
+    {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r}
+    {hδ:0<δ₁} {small:δ₁≤r} (bank:book.Anchors δ₁ hδ small)
+    (physical γ scalar cap₂:ℝ) (geometry:MixedPriceGeometry atlas) (keepSection:Bool)
+    (parAt:∀k,PhysicalFeedbackParameters n k) (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ) : Prop :=
+  OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=q) (hh:=hh) (seed:=seed)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂ geometry keepSection
+    parAt shapeOrder spatialObserver none
+
+def OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder {tol:ℝ} (r:ℝ) (keepSection : Bool) : Prop :=
+    ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+        (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
+      ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
+      tol≤δ₁/8 ∧ bank.sampledBookPrices true ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
+      (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
+      ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
+      ∀ (parAt : ∀ r,PhysicalFeedbackParameters n r),
+      ∀ (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ), (∀ r,1≤spatialObserver r) →
+      ∀ (angularObserver:Option (ℕ→ℕ)),
+      OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=q) (hh:=hh) (seed:=seed)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂ geometry keepSection
+        parAt shapeOrder spatialObserver angularObserver
 
 def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:ℝ) (keepSection : Bool) : Prop :=
     ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
@@ -46690,7 +46717,7 @@ theorem OriginalMaterialQuoteSamplingAtWithNativeReturns.installed_radial_densit
     rot regular ranged hsf hds hd outer layer firsts hn hz solved prices
 
 include hh rawSmooth in
-theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer
+theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order
     {tol:ℝ} (sample:OriginalQuadraticFixedMomentSamplingAtWithPivot
       (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
       (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
@@ -46711,7 +46738,7 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
-    (keepSection : Bool) : OriginalRadialDensityInstallationWithRowPricesAndSceneObserver (tol:=tol) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
+    (keepSection : Bool) : OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularOrder (tol:=tol) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
       (chart:=chart) (laws:=laws) (bodies:=bodies) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) r keepSection := by
   classical
@@ -46722,7 +46749,7 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
       unitCutoff refSmooth refImm rad geom rot regular ranged hsf hds hd outer layer firsts hn hz solved prices
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,?_⟩
-  intro parAt shapeOrder spatialObserver observerPositive fullOrder
+  intro parAt shapeOrder spatialObserver observerPositive angularObserver fullOrder
   obtain ⟨L,α,limit,hL,hα,hl,leOne,leSmooth,select⟩:=serve shapeOrder spatialObserver observerPositive
   refine ⟨L,α,limit,hL,hα,hl,leOne,leSmooth,?_⟩
   intro guard hg roomFit comparison velocity
@@ -46742,9 +46769,8 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
   have sharedPos:0<shared:=lt_min capPos sourceCap.property
   let depth:=nativeGridFeedbackDepth n 0
   let p:=depth-520
-  let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
   let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
-  obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_stage_moment_entry geometry par p N J (degrees 0)
+  obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_stage_moment_entry geometry par p (observer 0) J (degrees 0)
     quote.initialSlowFee quote.initialJointFee (angular 0) coord tolerance hTol
   obtain ⟨taylor,ht,below,ratios,spend⟩:=entries par K tolerance hK hTol
     (min shared (min (originalChargedGridRowCap par (detPrice 0)) (min angleCap (originalChargedMeshCap atlas geometry 0))))
@@ -46810,6 +46836,39 @@ theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densiti
   exact ⟨⟨useBoth.trans (min_le_right _ _),
     originalChargedRowReturnAt_of_cap (parAt k) (detPrice k) hp (useBoth.trans (min_le_left _ _))⟩,
     fun gap=>angularBound gap h hp (used.trans (min_le_left _ _))⟩
+
+include hh rawSmooth in
+theorem OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer
+    {tol:ℝ} (sample:OriginalQuadraticFixedMomentSamplingAtWithPivot
+      (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
+      (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
+      (fields:=fields) r tol) (tolPos:0<tol)
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (compact:∀i l k,IsCompact (bodies i l k))
+    (metricPos:∀Q:Vg,Q≠0→0<met Q Q) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
+    (mass:∀i l k,0<laws i l k (bodies i l k))
+    (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (rad:ℝ) (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot:OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B refImm q)
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (keepSection : Bool) : OriginalRadialDensityInstallationWithRowPricesAndSceneObserver (tol:=tol) (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met)
+      (chart:=chart) (laws:=laws) (bodies:=bodies) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) r keepSection := by
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,serve⟩ :=
+    OriginalQuadraticFixedMomentSamplingAtWithPivot.installed_radial_densities_with_row_prices_and_scene_observer_at_angular_order
+      (hh:=hh) (rawSmooth:=rawSmooth) sample tolPos charts compact metricPos isHaar mass unitCutoff
+      refSmooth refImm rad geom rot regular ranged hsf hds hd outer layer firsts hn hz solved prices keepSection
+  exact ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,fun par shapeOrder observer one=>serve par shapeOrder observer one none⟩
 
 include hh rawSmooth in
 theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities
