@@ -5867,6 +5867,110 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
 
 #print axioms ReachedGaussianPartition.exists_wide_w1_material_profile_callback
 
+
+/-- A far charged station is truly inactive, even though the common lattice
+enumerates its address. The two original material positions and the first
+weighted return mask vanish without deleting or resampling that address. -/
+theorem ReachedGaussianPartition.far_charged_material_return_zero
+    {idx:Type*} [Fintype idx] {Host:idx→Type*}
+    {site:MixedPhysicalSite Key idx n M} {owner:M→idx}
+    {stress:VG≃ₗ[ℝ]SymmetricSquare X} {met:VG≃L[ℝ]StrongDual ℝ VG}
+    {law:∀ i,Host i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i,Host i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (E₀:ReachedGaussianPartition R) (i:↥E₀.labels) (order p ℓ:ℕ) (C:ℝ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (h1:site.amplitude≤1) (u:OffsetPos) (bumps:E₀.PhysicalBumps R u) (scaleSmall:(site.scale:ℝ)≤1)
+    (j:Fin (R i.val).packet.count) (cut:(R i.val).ground.cut=physicalGroundCutoff n)
+    (admitted:E₀.admitsBand R order par x site.amplitude i j)
+    (c:X) (live:c∈(E₀.equation R i).domain) (jac:ℝ)
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l:Fin atoms.count) :
+    let h:=site.amplitude
+    let d:OffsetPos:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let b:=registeredPrimaryWidth d
+    let α:=materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let χ:=historyFineMask ℓ c d (h^par.β)
+    let U:=atoms.positions (E₀.chargedBandPrimary R order p C par band i j d jac c)
+    (b:ℝ)/(h^par.β)≤(u:ℝ)/8 →
+    c∉Metric.closedBall (R i.val).center (6*(u:ℝ)) →
+    (U.realPosition l=(0:M→Y)) ∧ (U.imagPosition l=(0:M→Y)) ∧
+      firstMaterialHistoryMask α χ 0=(0:X→ℝ) := by
+  classical
+  intro h d b α χ U fit far
+  let e:=site.chart (owner i.val)
+  let yc:=(R i.val).center
+  let ρ:=h^par.β
+  have ρpos:0<ρ:=Real.rpow_pos_of_pos site.positive _
+  obtain ⟨_,supportα,_⟩ := E₀.owner_amplitude_forcing_jet R (u:ℝ) bumps scaleSmall 0 i
+  have source : tsupport (E₀.amplitude R i)⊆e.source := by
+    rw [((E₀.amplitude_data R).1 i).2.2.1]
+    exact (E₀.subordinate i).trans inter_subset_left
+  have farDist (z:X) (ht:z∈tsupport α) (hx:dist z c≤(u:ℝ)) : False := by
+    apply far
+    have a := Metric.mem_closedBall.mp (supportα ht)
+    have b := dist_triangle c z yc
+    rw [dist_comm c z] at b
+    exact Metric.mem_closedBall.mpr (b.trans (by linarith only [hx,a,u.property]))
+  let K:=E₀.chargedGridBody R order par (x:=x) site.positive i j c
+  have placed := E₀.charged_grid_position_body R order p C par band site.positive i j admitted c live jac atoms l
+  have pre : tsupport (fun y:X↦physicalGroundCutoff n (ρ • y)) ⊆ {y|‖ρ • y‖≤2} := by
+    apply closure_minimal _ (isClosed_le ((continuous_const_smul ρ).norm) continuous_const)
+    intro y hy
+    let bump : ContDiffBump (0:X) := ⟨1,2,one_pos,by norm_num⟩
+    have hit : ρ • y ∈ Function.support (bump : X→ℝ) := hy
+    rw [bump.support_eq,Metric.mem_ball,dist_zero_right] at hit
+    exact hit.le
+  have nearK (z:X) (hz:z∈K) : dist z c≤(u:ℝ) := by
+    have hK : z∈primaryCutoffBody (fun y:X↦physicalGroundCutoff n (ρ • y)) c d := by
+      have hold : z∈primaryCutoffBody (fun y:X↦(R i.val).ground.cut (ρ • y)) c d := hz.1
+      rwa [cut] at hold
+    rw [primaryCutoffBody_offset] at hK
+    have s : ρ*(d:ℝ)⁻¹*dist z c≤2 := by
+      simpa only [GaussianPrimary.offset,norm_smul,Real.norm_eq_abs,abs_of_pos ρpos,
+        abs_of_pos (inv_pos.mpr d.property),dist_eq_norm,mul_assoc] using pre hK
+    have dB : (d:ℝ)≤(b:ℝ) := by
+      apply (sq_le_sq₀ d.property.le b.property.le).mp
+      rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
+      linarith only [sq_nonneg (d:ℝ)]
+    calc
+      dist z c = ((d:ℝ)/ρ)*(ρ*(d:ℝ)⁻¹*dist z c) := by
+        field_simp [ρpos.ne',d.property.ne'] <;> ring
+      _ ≤ 2*((d:ℝ)/ρ) := by
+        simpa only [mul_comm (2:ℝ)] using mul_le_mul_of_nonneg_left s (div_nonneg d.property.le ρpos.le)
+      _ ≤ 2*((b:ℝ)/ρ) := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right dB ρpos.le) (by norm_num)
+      _ ≤ 2*((u:ℝ)/8) := mul_le_mul_of_nonneg_left fit (by norm_num)
+      _ ≤ (u:ℝ) := by linarith only [u.property]
+  have empty (z:X) (hz:z∈K) : False := by
+    have hTarget : z∈e.target := placed.2.1 hz
+    have ha : z∈tsupport α := by
+      change z∈tsupport (materialChartPart e (E₀.amplitude R i))
+      rw [materialChartPart_tsupport e _ source]
+      exact ⟨e.symm z,hz.2,e.right_inv hTarget⟩
+    exact farDist z ha (nearK z hz)
+  have posZero (f:M→Y) (bound:tsupport f⊆e.symm '' K) : f=0 := by
+    funext y
+    by_contra active
+    have hit : y∈tsupport f := subset_tsupport _ (show y∈Function.support f from active)
+    obtain ⟨z,hz,_⟩ := bound hit
+    exact empty z hz
+  refine ⟨posZero _ placed.2.2.1,posZero _ placed.2.2.2.1,?_⟩
+  obtain ⟨_,_,masks⟩ := history_fine_masks n ℓ 0
+  have ρunit : ρ≤1 := Real.rpow_le_one site.positive.le h1 par.beta_pos.le
+  have suppχ:= (masks (fun _↦0) (fun _↦le_rfl) c d ρ ρpos ρunit).2.1
+  funext z
+  by_cases ha : α z=0
+  · simp [firstMaterialHistoryMask,ha]
+  · have ha' : z∈tsupport α := subset_tsupport _ ha
+    have hz : χ 0 z=0 := by
+      by_contra live
+      have hit : z∈tsupport (χ 0) := subset_tsupport _ live
+      have hn := Metric.mem_ball.mp (suppχ 0 hit)
+      exact farDist z ha' (hn.le.trans (by linarith only [fit,u.property]))
+    simp [firstMaterialHistoryMask,hz]
+
+#print axioms ReachedGaussianPartition.far_charged_material_return_zero
+
 end PaidWideOrdinaryOffsets
 
 end SampledPureReturn
