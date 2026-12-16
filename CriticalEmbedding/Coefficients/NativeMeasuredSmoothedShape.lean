@@ -17866,6 +17866,21 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_at_shift
     (read_corresponding_angle (menu.arity_eq j) (menu.gaussian_eq j z metric)
       (matchingAngularSpace_heq (menu.arity_eq j) θ) scale)
 
+/-- The two measured columns and the full Hessian are read on the same
+native angular shift as the jointly constructed Gaussian parameters. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_pair_at_shift
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (j:Fin P.count) (z:Model) (metric:N.metric z=met) (scale:ℝ)
+    (θ:NativeMarkSource 96 (P.arity j)) :
+    let a:=anchors.frozen (menu.index j).val
+    (P.original j).physicalPairAtShift z (scale • θ)=
+      a.physicalPairAtShift (registry:=book) (N:=N) z
+        (scale • menu.sourceAngle anchors hx stamp kernel frames j θ) := by
+  intro a
+  exact read_corresponding_angle (menu.arity_eq j) (menu.pair_eq j z metric)
+    (matchingAngularSpace_heq (menu.arity_eq j) θ) scale
+
 /-- At a point of the compact-center collar the actual Gaussian parameters
 agree as germs in the original angular input, the width, and the center.
 Every named copy of the ground coefficient uses the same two vectors. -/
