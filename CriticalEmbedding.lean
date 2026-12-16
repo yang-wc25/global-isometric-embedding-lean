@@ -14119,6 +14119,150 @@ noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.
 #print axioms OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryPaidSignedAddresses
 
 
+open scoped Classical in
+/-- The actual thin owner bodies of the scheduled atom table cover the
+same primary total that the guarded mean refinement returned. Only the
+counting proof uses a product address; the body and the two supports
+use the original dependent atom address. -/
+theorem ReachedGaussianPartition.charged_scheduled_total_cover_after_guarded_mean
+    {L:Type*} [Fintype L] {Hh:L→Type*}
+    {site:MixedPhysicalSite Key L n M} {owner:M→L}
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {tensor:S≃ₗ[ℝ]SymmetricSquare X} {met:S≃L[ℝ]StrongDual ℝ S} {rank:ℕ}
+    {law:∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=rank) site (owner x) tensor met (law (owner x)) (body (owner x)) radius x)
+    (E₀:ReachedGaussianPartition R) {stage levels:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (u:OffsetPos) (bumps:E₀.PhysicalBumps R u) (whole:∀ x,E₀.width x≤16*(u:ℝ))
+    (collar:∀ i:↥E₀.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆
+      CenteredGaussianMenu.sourceInterior site (owner i.val))
+    (sheets slots:ℕ) (counted:∀ i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (family:Fin levels→PhysicalBand n M) (phase:Key→M→ℝ) (wave:Key→ℝ) :
+    let h:=site.amplitude
+    let d:Fin levels→OffsetPos:=nativeScheduledClockWidth par h site.positive
+    let step:Fin levels→OffsetPos:=nativeScheduledClockStep par h site.positive
+    let Station:=fun i:Fin levels↦Σ j:↥E₀.labels,E₀.chargedGridIndex R j (step i)
+    let Address:=fun i:Fin levels↦Σ _a:Station i,Fin slots
+    let own:=fun (i:Fin levels) (a:Station i)↦owner a.1.val
+    let center:=fun (i:Fin levels) (a:Station i)↦physicalLatticeSite (step i:ℝ) a.2.2.val
+    let keep:=fun (i:Fin levels) (a:Station i)↦center i a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
+    let halo:=fun i:Fin levels↦2*((d i:ℝ)/(h^par.β))
+    let room:=fun (i:Fin levels) (a:Station i)↦if keep i a then Metric.closedBall (center i a) (halo i) else ∅
+    let support:=fun (i:Fin levels) (a:Station i)↦if keep i a then
+      (site.chart (own i a)).symm '' Metric.closedBall (center i a) (halo i) else ∅
+    (∀ i,halo i≤(u:ℝ)) →
+    ∀ (replacement:∀ i,Address i→QuarticWeight n M)
+      (slot:∀ i a,Fin (replacement i a).count)
+      (imag:∀ i a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement i a).imagField (slot i a))),
+    (∀ i,∃ (mean:QuarticMeanField n M) (count:ℕ) (fields:Fin count→QuarticMeanField n M),
+      family i=PhysicalBand.withNormalFields (chargedReturnedBand (replacement i) (slot i) (imag i) mean) fields) →
+    (∀ i a,(replacement i a).wavelength (slot i a)=(d i:ℝ)^2) →
+    (∀ i a,tsupport ((replacement i a).realField (slot i a))⊆support i a.1 ∧
+         tsupport ((replacement i a).imagField (slot i a))⊆support i a.1) →
+    let U:=PhysicalBand.total family (fun i:Fin levels↦(h^(blockExponent stage/4096))^i.val)
+    ∃ (ix:∀ i,Fin (family i).count≃Address i) (cover:MixedPrimaryCover (site.withMaterialPhases phase wave) U),
+      (∀ i a,(family i).primary.realPosition a=(replacement i (ix i a)).realField (slot i (ix i a)) ∧
+        (family i).primary.imagPosition a=(replacement i (ix i a)).imagField (slot i (ix i a))) ∧
+      (∀ a:Fin U.weight.count,let z:=PhysicalBand.read family a
+        cover.primary a=Sum.inl a.val ∧ cover.source a=own z.1 (ix z.1 z.2).1 ∧
+        cover.body a=room z.1 (ix z.1 z.2).1 ∧
+        (site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a) ∧
+        U.weight.wavelength a=(d z.1:ℝ)^2) ∧
+      (cover.countRate:ℝ)=(levels:ℝ)*(((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n) ∧
+      (cover.loss:ℝ)=2*(n:ℝ)*par.β := by
+  classical
+  intro h d step Station Address own center keep halo room support thin replacement slot imag retained clock held U
+  let s:=fun i:Fin levels↦(h^(blockExponent stage/4096))^i.val
+  have positive (i:Fin levels):0≤s i:=pow_nonneg (Real.rpow_nonneg site.positive.le _) _
+  have read (i:Fin levels) :
+      ∃ eq:Fin (family i).count≃Address i,∀ a,
+        (family i).primary.realPosition a=(replacement i (eq a)).realField (slot i (eq a)) ∧
+        (family i).primary.imagPosition a=(replacement i (eq a)).imagField (slot i (eq a)) ∧
+        (family i).wavelength a=(replacement i (eq a)).wavelength (slot i (eq a)) := by
+    obtain ⟨mean,count,fields,same⟩:=retained i
+    rw [same]
+    exact ⟨(Fintype.equivFin (Address i)).symm,fun _↦⟨rfl,rfl,rfl⟩⟩
+  choose ix readEq using read
+  have visible (i:Fin levels) (a:Station i) (ha:keep i a) :
+      Metric.closedBall (center i a) (halo i)⊆CenteredGaussianMenu.sourceInterior site (own i a) := by
+    intro y hy
+    have h₁:dist y (center i a)≤(u:ℝ):=(Metric.mem_closedBall.mp hy).trans (thin i)
+    have h₂:=Metric.mem_closedBall.mp ha
+    exact collar a.1 (Metric.mem_ball.mpr ((dist_triangle y (center i a) (R a.1.val).center).trans_lt
+      (by linarith only [h₁,h₂,u.property])))
+  have target (i:Fin levels) (a:Station i) (ha:keep i a) :
+      Metric.closedBall (center i a) (halo i)⊆(site.chart (own i a)).target:=
+    fun y hy↦(interior_subset (visible i a ha hy)).1
+  have image (i:Fin levels) (a:Station i):(site.chart (own i a)).symm '' room i a=support i a:=by
+    by_cases ha:keep i a <;> simp only [room,support,ha,if_true,if_false,Set.image_empty]
+  have closed (i:Fin levels) (a:Station i):IsClosed (support i a):=by
+    by_cases ha:keep i a
+    · rw [support,if_pos ha]
+      exact ((isCompact_closedBall _ _).image_of_continuousOn
+        ((site.chart (own i a)).continuousOn_symm.mono (target i a ha))).isClosed
+    · simpa only [support,if_neg ha] using (isClosed_empty : IsClosed (∅:Set M))
+  have inside (i:Fin levels) (a:Station i):support i a⊆site.window (own i a):=by
+    by_cases ha:keep i a
+    · rw [support,if_pos ha]
+      rintro x ⟨y,hy,rfl⟩
+      exact (interior_subset (visible i a ha hy)).2
+    · simp only [support,if_neg ha,empty_subset]
+  let ownerAt (i:Fin levels) (a:Fin (family i).count):=own i (ix i a).1
+  let bodyAt (i:Fin levels) (a:Fin (family i).count):=room i (ix i a).1
+  let ssite:=site.withMaterialPhases phase wave
+  let fee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
+  let rate:ℝ≥0:=fee.toNNReal
+  let loss:ℝ≥0:=(2*(n:ℝ)*par.β).toNNReal
+  have rateEq:(rate:ℝ)=fee:=Real.coe_toNNReal _ (by dsimp only [fee]; positivity)
+  have lossEq:(loss:ℝ)=2*(n:ℝ)*par.β:=Real.coe_toNNReal _ (by positivity)
+  have countAt (i:Fin levels) (o:L) (z:X) :
+      ((activeIntegerPacketModes ssite.chart (ownerAt i) (bodyAt i) o z).card:ℝ)≤
+        (rate:ℝ)*site.amplitude^(-(loss:ℝ)) := by
+    let countRead:Address i≃Station i×Fin slots:=
+      ⟨fun a↦(a.1,a.2),fun a↦⟨a.1,a.2⟩,fun a↦by cases a; rfl,fun a↦by cases a; rfl⟩
+    let index:Fin (family i).count≃Station i×Fin slots:=(ix i).trans countRead
+    let used:=activeIntegerPacketModes ssite.chart (ownerAt i) (bodyAt i) o z
+    let x:=(site.chart o).symm z
+    let original:=Finset.univ.filter (fun a:Station i×Fin slots↦x∈support i a.1)
+    have same : used.map index.toEmbedding=original:=by
+      ext a
+      constructor
+      · intro ha
+        obtain ⟨k,hk,rfl⟩:=Finset.mem_map.mp ha
+        refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
+        change x∈support i (ix i k).1
+        rw [←image i (ix i k).1]
+        exact (Finset.mem_filter.mp hk).2
+      · intro ha
+        refine Finset.mem_map.mpr ⟨index.symm a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,
+          index.apply_symm_apply a⟩
+        change x∈(site.chart (own i (ix i (index.symm a)).1)).symm '' room i (ix i (index.symm a)).1
+        rw [image]
+        change x∈support i (index (index.symm a)).1
+        rw [index.apply_symm_apply]
+        exact (Finset.mem_filter.mp ha).2
+    have cardEq:used.card=original.card:=by rw [←same,Finset.card_map]
+    have book:=E₀.charged_return_atom_count R par u (d i) (step i) bumps whole (by rfl)
+      sheets slots counted (thin i) (fun a↦decide (keep i a)) (fun a ha↦target i a (of_decide_eq_true ha)) x
+    change (used.card:ℝ)≤_
+    rw [cardEq,rateEq,lossEq]
+    simpa only [original,support,decide_eq_true_eq,fee,neg_mul,mul_assoc] using book
+  obtain ⟨cover,actual,countRate,actualLoss⟩:=PhysicalBand.total_cover_of_original_bodies family s ssite positive
+    (fun i↦(d i:ℝ)^2) (fun i a↦(readEq i a).2.2.trans (clock i _))
+    ownerAt bodyAt
+    (fun i a↦by simpa only [ssite,ownerAt,bodyAt,image] using closed i (ix i a).1)
+    (fun i a↦by simpa only [ssite,ownerAt,bodyAt,image] using inside i (ix i a).1)
+    (fun i a↦by simpa only [ssite,ownerAt,bodyAt,image,(readEq i a).1] using (held i (ix i a)).1)
+    (fun i a↦by simpa only [ssite,ownerAt,bodyAt,image,(readEq i a).2.1] using (held i (ix i a)).2)
+    (fun _↦rate) loss (fun i o z _↦countAt i o z)
+  refine ⟨ix,cover,(fun i a↦⟨(readEq i a).1,(readEq i a).2.1⟩),actual,?_,?_⟩
+  · rw [countRate,NNReal.coe_sum]
+    simp only [rateEq,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  · rw [actualLoss,lossEq]
+
+#print axioms ReachedGaussianPartition.charged_scheduled_total_cover_after_guarded_mean
+
+
 theorem native_retuned_history_order_lower {stage levels:ℕ}
     (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal i:ℕ) :
     terminal≤nativeRetunedHistoryOrder par levelsPos terminal i := by
