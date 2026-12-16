@@ -20318,7 +20318,7 @@ theorem OriginalTerminalTemplates.Anchors.exists_retuned_physical_template_price
           original.domain⊆W.domain → ∀ (bslow:{t:ℝ // 0<t}), (v:ℝ)≤bslow →
           WeightedJetBound J bslow original.domain (P.templateRaw (menu.slots anchors hx stamp kernel frames))
             (slowPrice ⟨i,menu.active⟩) →
-        ∀ {Host:Type*} {law : Host→∀ k, Measure (NativeMarkSource 96 k)}
+        ∀ {Host:Type*} {law : Host→∀ k, MeasureTheory.Measure (NativeMarkSource 96 k)}
           {body : Host→∀ k, Set (NativeMarkSource 96 k)}
           (P₁:MaterialHaarRoom law body N₀ y) (labels:Fin P.count≃Fin P₁.count),
           EqOn (P₁.templateRaw ((menu.slots anchors hx stamp kernel frames).trans labels))
