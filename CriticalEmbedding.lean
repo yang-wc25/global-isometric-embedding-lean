@@ -2302,6 +2302,248 @@ private theorem ordinaryTapeDriftPrice_nn (k J:ℕ) (f:SchwartzMap X (StrongDual
     0≤ordinaryTapeDriftPrice k J f :=
   Finset.sum_nonneg fun _ _ ↦ add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
 
+/-- The spatial amplitude is a wide-scale multiplier, not a second
+thin cutoff. Its derivative is paid in the original owner room and the
+physical `χ₀` is then multiplied at its own scale. -/
+theorem first_material_covector_price
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (c:X) (d b w:OffsetPos)
+    (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (J:ℕ)
+    {O I Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ κ:X→ℝ) (A Cχ Cκ H:ℝ)
+    (β:StrongDual ℝ X) (q:VG) (Π:X→VG→L[ℝ] VG)
+    (amp:ForcingJet (J+1) b univ univ α A)
+    (gate:ForcingJet J w univ univ χ Cχ)
+    (holds:tsupport α⊆I) (ext:ForcingJet J b O Z κ Cκ)
+    (compact:tsupport κ⊆Z) (flat:∀x∈I,κ x=1)
+    (proj:ForcingJet J b O Z Π H) :
+    let x := fun y:X ↦ c+(d:ℝ) • y
+    let value := fun y:X ↦ χ (x y)*((d:ℝ)*mixedStressCovector tensor (fderiv ℝ α (x y)) β (Π (x y) q))
+    let C := (2:ℝ)^(3*J)*A*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
+    ForcingJet J ⟨1,zero_lt_one⟩ univ univ value (C*((d:ℝ)/(b:ℝ))*‖β‖*‖q‖) := by
+  intro x value C
+  have cut := (measured_ordinary_cut_covector_jet tensor c d b b fit fit J
+    op isOpen_empty inside α κ A Cκ H β q Π amp (by simp) holds ext compact flat proj).1
+  have χJet := ordinary_offset_normalize_jet c d w gateFit gate
+  have paid := ForcingJet.product isOpen_univ (Subset.refl _) χJet cut
+  convert paid using 1
+  dsimp only [C]
+  rw [show 3*J=J+2*J by omega,pow_add]
+  ring
+
+/-- Pay all four real-resolved columns of the actual first spatial
+product.  The complex profiles and the complementary section are the
+same objects as in the unweighted native output. No extra moment is
+used: the amplitude variation costs d/b in the wide room. -/
+theorem first_material_cross_rectangle
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (c:X) (d b w:OffsetPos)
+    (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (small:(d:ℝ)≤1) (J:ℕ)
+    {O I Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ κ:X→ℝ) (A Cχ Cκ H V:ℝ) (vNN:0≤V)
+    (β:Fin 2→StrongDual ℝ X) (right:‖β‖≤V) (q:VG)
+    (Π:X→VG→L[ℝ] VG)
+    (amp:ForcingJet (J+1) b univ univ α A) (gate:ForcingJet J w univ univ χ Cχ)
+    (holds:tsupport α⊆I) (ext:ForcingJet J b O Z κ Cκ)
+    (compact:tsupport κ⊆Z) (flat:∀x∈I,κ x=1) (proj:ForcingJet J b O Z Π H)
+    (A₀ B₀:SchwartzMap X ℂ) (a₀ b₀:SchwartzMap X (StrongDual ℝ X))
+    (k l:ℕ) (hl:l≤J) (y:X) :
+    let x := fun y:X ↦ c+(d:ℝ) • y
+    let F := fun (v:X) (r:StrongDual ℝ X) ↦
+      (mixedStressCovector tensor (fderiv ℝ α (x v)) r (Π (x v) q):ℂ)
+    let cross := fun v:X ↦ (χ (x v):ℂ) *
+      ((d:ℂ)*(A₀ v*(F v (β 0)+Complex.I*F v (β 1))+
+          B₀ v*(F v (β 0)-Complex.I*F v (β 1)))+
+        (d:ℂ)^2*(F v (a₀ v)+Complex.I*F v (b₀ v)))
+    let C := (2:ℝ)^(4*J)*A*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
+    let cost := 2*V*(ordinaryTapeComplexPrice k J A₀+ordinaryTapeComplexPrice k J B₀)+
+      (n:ℝ)*‖Complex.ofRealCLM‖*(ordinaryTapeRealPrice k (J+1) a₀+ordinaryTapeRealPrice k (J+1) b₀)
+    ContDiffAt ℝ l cross y ∧
+      (1+‖y‖)^k*‖iteratedFDeriv ℝ l cross y‖≤C*((d:ℝ)/(b:ℝ))*cost*‖q‖ := by
+  intro x F cross C cost
+  let W := (1+‖y‖)^k
+  have wn : 0≤W := by dsimp only [W]; positivity
+  let rawFee := (2:ℝ)^(3*J)*A*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
+  let scale := (d:ℝ)/(b:ℝ)
+  let E := (2:ℝ)^J*rawFee*scale*‖q‖
+  have dNN : 0≤rawFee := by
+    dsimp only [rawFee]
+    have an := amp.budget.2.1
+    have cn := gate.budget.2.1
+    have kn := ext.budget.2.1
+    have hn := proj.budget.2.1
+    positivity
+  have ep : 0≤E := by dsimp only [E,scale]; positivity
+  have orderFee : (2:ℝ)^l≤(2:ℝ)^J := pow_le_pow_right₀ (by norm_num) hl
+  let g := fun (r:StrongDual ℝ X) (v:X) ↦
+    χ (x v)*((d:ℝ)*mixedStressCovector tensor (fderiv ℝ α (x v)) r (Π (x v) q))
+  have jet (r:StrongDual ℝ X) : ForcingJet J ⟨1,zero_lt_one⟩ univ univ (g r)
+      (rawFee*scale*‖r‖*‖q‖) :=
+    first_material_covector_price tensor c d b w fit gateFit J op inside α χ κ A Cχ Cκ H r q Π
+      amp gate holds ext compact flat proj
+  have complexPrice (r:StrongDual ℝ X) (f:SchwartzMap X ℂ) :
+      OrdinaryPaidAt y l W (E*‖r‖*ordinaryTapeComplexPrice k J f) (fun v ⇒ g r v • f v) := by
+    have jet₀ := jet r
+    have bound := charged_cut_profile_tail_rectangle J 0 k l hl y f (g r) _ 1 jet₀
+      zero_le_one False (fun h ⇒ False.elim h) (by simp)
+    refine ⟨(((contDiffOn_univ.mp jet₀.smooth).contDiffAt).smul f.smooth'.contDiffAt).of_le
+      (by simp),?_⟩
+    simp only [Nat.add_zero,mul_one] at bound
+    apply bound.trans
+    calc
+      _ ≤ (2:ℝ)^J*(rawFee*scale*‖r‖*‖q‖)*ordinaryTapeComplexPrice k J f :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right orderFee jet₀.budget.2.1)
+          (ordinaryTapeComplexPrice_nn _ _ _)
+      _ = _ := by dsimp only [E]; ring
+  have complexFixed (j:Fin 2) (f:SchwartzMap X ℂ) :
+      OrdinaryPaidAt y l W (E*V*ordinaryTapeComplexPrice k J f) (fun v ⇒ g (β j) v • f v) :=
+    ordinaryPaid_bound (complexPrice (β j) f) (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left ((norm_le_pi_norm β j).trans right) ep)
+      (ordinaryTapeComplexPrice_nn _ _ _))
+  let e := EuclideanSpace.basisFun (Fin n) ℝ
+  have en (j:Fin n) : ‖e j‖=1 := e.orthonormal.norm_eq_one j
+  have dual (j:Fin n) : ‖InnerProductSpace.toDual ℝ X (e j)‖=1 := by
+    rw [LinearIsometryEquiv.norm_map,en]
+  let real := fun (f:SchwartzMap X (StrongDual ℝ X)) (v:X) ⇒
+    ∑ j:Fin n,g (InnerProductSpace.toDual ℝ X (e j)) v * f v (e j)
+  have realPrice (f:SchwartzMap X (StrongDual ℝ X)) :
+      OrdinaryPaidAt y l W ((n:ℝ)*E*ordinaryTapeRealPrice k (J+1) f) (real f) := by
+    have each (j:Fin n) : OrdinaryPaidAt y l W (E*ordinaryTapeRealPrice k (J+1) f)
+        (fun v ⇒ g (InnerProductSpace.toDual ℝ X (e j)) v * f v (e j)) := by
+      let r := InnerProductSpace.toDual ℝ X (e j)
+      have jet₀ := jet r
+      have coords := (ContinuousLinearMap.apply ℝ ℝ (e j)).contDiff.comp f.smooth'
+      have bound := (ordinary_complement_profile_products J 0 k l hl y (e j) (0:X) f
+        (g r) _ 1 jet₀ zero_le_one False (fun h ⇒ False.elim h) (by simp)).1
+      refine ⟨(((contDiffOn_univ.mp jet₀.smooth).mul coords).contDiffAt).of_le (by simp),?_⟩
+      simp only [Nat.add_zero,en,mul_one,one_mul] at bound
+      apply bound.trans
+      calc
+        _ ≤ (2:ℝ)^J*(rawFee*scale*‖r‖*‖q‖)*ordinaryTapeRealPrice k (J+1) f :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right orderFee jet₀.budget.2.1)
+            (ordinaryTapeRealPrice_nn _ _ _)
+        _ = _ := by dsimp only [E,r]; rw [dual]; ring
+    convert ordinaryPaid_sum wn Finset.univ
+      (fun _ : Fin n ⇒ E*ordinaryTapeRealPrice k (J+1) f) _ (fun j _ ⇒ each j) using 1
+    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    ring
+  have aPaid := ordinaryPaid_add wn (complexFixed 0 A₀)
+    (ordinaryPaid_complex_scale wn Complex.I (complexFixed 1 A₀))
+  have bPaid := ordinaryPaid_add wn (complexFixed 0 B₀)
+    (ordinaryPaid_complex_scale wn (-Complex.I) (complexFixed 1 B₀))
+  have ca := ordinaryPaid_real_scale wn (d:ℂ) (realPrice a₀)
+  have cb := ordinaryPaid_real_scale wn ((d:ℂ)*Complex.I) (realPrice b₀)
+  have all := ordinaryPaid_add wn (ordinaryPaid_add wn aPaid bPaid) (ordinaryPaid_add wn ca cb)
+  have unfoldCoord (f:SchwartzMap X (StrongDual ℝ X)) (v:X) :
+      real f v=χ (x v)*((d:ℝ)*mixedStressCovector tensor (fderiv ℝ α (x v)) (f v) (Π (x v) q)) := by
+    have expand := congrArg (fun θ:StrongDual ℝ X ↦
+      fderiv ℝ α (x v) (contractionKernelCovectorOperator tensor.toLinearMap θ (Π (x v) q)))
+      (primaryDerivative_coordinates (f v))
+    have xs : mixedStressCovector tensor (fderiv ℝ α (x v)) (f v) (Π (x v) q) =
+        ∑ j:Fin n,mixedStressCovector tensor (fderiv ℝ α (x v))
+          (InnerProductSpace.toDual ℝ X (e j)) (Π (x v) q)*f v (e j) := by
+      simpa only [e,mixedStressCovector_apply,map_sum,map_smul,Finset.sum_apply,
+        ContinuousLinearMap.smul_apply,smul_eq_mul,mul_comm] using expand
+    rw [xs,Finset.mul_sum,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [g]
+    ring
+  have eq : (fun v:X ⇒ (g (β 0) v • A₀ v+Complex.I*(g (β 1) v • A₀ v))+
+      (g (β 0) v • B₀ v+(-Complex.I)*(g (β 1) v • B₀ v))+
+        ((d:ℂ)*(real a₀ v:ℂ)+((d:ℂ)*Complex.I)*(real b₀ v:ℂ))) = cross := by
+    funext v
+    rw [unfoldCoord,unfoldCoord]
+    dsimp only [g,F,cross]
+    simp only [Complex.real_smul]
+    push_cast
+    ring
+  rw [eq] at all
+  refine ⟨all.1,all.2.trans ?_⟩
+  simp only [Complex.norm_I,norm_neg,one_mul,norm_mul,Complex.norm_real,
+    Real.norm_of_nonneg d.property.le,mul_one]
+  have realPrice : 0≤(n:ℝ)*E*ordinaryTapeRealPrice k (J+1) a₀+
+      (n:ℝ)*E*ordinaryTapeRealPrice k (J+1) b₀ :=
+    add_nonneg (mul_nonneg (mul_nonneg (by positivity) ep) (ordinaryTapeRealPrice_nn _ _ _))
+      (mul_nonneg (mul_nonneg (by positivity) ep) (ordinaryTapeRealPrice_nn _ _ _))
+  calc
+    _ = 2*(E*V)*(ordinaryTapeComplexPrice k J A₀+ordinaryTapeComplexPrice k J B₀)+
+        (d:ℝ)*(‖Complex.ofRealCLM‖*((n:ℝ)*E*ordinaryTapeRealPrice k (J+1) a₀+
+          (n:ℝ)*E*ordinaryTapeRealPrice k (J+1) b₀)) := by ring
+    _ ≤ 2*(E*V)*(ordinaryTapeComplexPrice k J A₀+ordinaryTapeComplexPrice k J B₀)+
+        ‖Complex.ofRealCLM‖*((n:ℝ)*E*ordinaryTapeRealPrice k (J+1) a₀+
+          (n:ℝ)*E*ordinaryTapeRealPrice k (J+1) b₀) :=
+      add_le_add_left (mul_le_of_le_one_left (mul_nonneg (norm_nonneg _) realPrice) small) _
+    _ = _ := by
+      dsimp only [E,rawFee,C,cost,scale]
+      rw [show 4*J=J+3*J by omega,pow_add]
+      ring
+
+#print axioms first_material_cross_rectangle
+
+/-- Promote the scalar product and cross receipt to the actual outgoing
+Schwartz tape. The unweighted output is computed from the very same four
+profiles and frozen solve; this lemma neither chooses a new profile nor
+asks for a stronger input norm at the selected node. -/
+theorem first_material_outgoing_seminorm
+    {K:Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (c:X) (d b:OffsetPos) (fit:(d:ℝ)≤(b:ℝ)) (J k l:ℕ) (hl:l≤J)
+    (α:X→ℝ) (A:ℝ) (amp:ForcingJet J b univ univ α A)
+    (plain actual:SchwartzMap X (K→L[ℝ] ℂ))
+    (cross:K→X→ℂ) (bill:ℝ) (billNN:0≤bill)
+    (same:∀ y q,actual y q=(α (c+(d:ℝ) • y):ℂ)*plain y q-cross q y)
+    (paid:∀ y q,ContDiffAt ℝ l (cross q) y ∧
+      (1+‖y‖)^k*‖iteratedFDeriv ℝ l (cross q) y‖≤bill*‖q‖) :
+    let rect := (2:ℝ)^k*((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain
+    SchwartzMap.seminorm ℝ k l actual≤(2:ℝ)^J*A*rect+bill := by
+  intro rect
+  have αJet := ordinary_offset_normalize_jet c d b fit amp
+  have αNN := amp.budget.2.1
+  have rectNN : 0≤rect := mul_nonneg (by positivity) (apply_nonneg _ _)
+  have qNN : 0≤(2:ℝ)^J*A*rect := mul_nonneg (mul_nonneg (by positivity) αNN) rectNN
+  apply ordinary_dual_tape_seminorm_unweighted actual k l _ (add_nonneg qNN billNN)
+  intro y q
+  let W := (1+‖y‖)^k
+  have wNN : 0≤W := by dsimp only [W]; positivity
+  let f := fun v:X ⇒ plain v q
+  let α' := fun v:X ⇒ α (c+(d:ℝ) • v)
+  have smooth : ContDiffAt ℝ ∞ f y :=
+    plain.smooth'.contDiffAt.clm_apply contDiffAt_const
+  have each (j:ℕ) (hj:j≤J) : W*‖iteratedFDeriv ℝ j f y‖≤‖q‖*rect := by
+    have comp := norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=q) (n:=j) (x:=y)
+      plain.smooth'.contDiffAt (by simp)
+    have bound := SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℝ) (m:=(k,J)) le_rfl hj plain y
+    calc
+      _ ≤ W*(‖iteratedFDeriv ℝ j (plain:X→K→L[ℝ] ℂ) y‖*‖q‖) :=
+        mul_le_mul_of_nonneg_left comp wNN
+      _ = ‖q‖*(W*‖iteratedFDeriv ℝ j (plain:X→K→L[ℝ] ℂ) y‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left bound (norm_nonneg _)
+  have high := ordinary_weighted_paid_smul J 0 k l hl y f smooth α' A 1 (‖q‖*rect)
+    αJet zero_le_one (mul_nonneg (norm_nonneg _) rectNN) False (fun h ⇒ False.elim h)
+    (by simp) (fun j jJ ⇒ by simpa only [Nat.add_zero] using each j jJ)
+  simp only [one_mul] at high
+  have mulBound : W*‖iteratedFDeriv ℝ l (fun v ⇒ α' v • f v) y‖≤((2:ℝ)^J*A*rect)*‖q‖ := by
+    apply high.trans
+    calc
+      _ ≤ (2:ℝ)^J*A*(‖q‖*rect) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) hl) αNN)
+          (mul_nonneg (norm_nonneg _) rectNN)
+      _ = _ := by ring
+  have mulSmooth : ContDiffAt ℝ l (fun v ⇒ α' v • f v) y :=
+    (((contDiffOn_univ.mp αJet.smooth).contDiffAt).smul smooth).of_le (by simp)
+  have eq : (fun v:X ⇒ actual v q) = fun v ⇒ α' v • f v-cross q v := by
+    funext v
+    simpa only [α',f,Complex.real_smul] using same v q
+  have hp := paid y q
+  rw [eq,iteratedFDeriv_sub_apply mulSmooth hp.1]
+  apply (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (norm_nonneg y) (by linarith) k) (norm_nonneg _)).trans
+  apply (mul_le_mul_of_nonneg_left (norm_sub_le _ _) wNN).trans
+  rw [mul_add,add_mul]
+  exact add_le_add mulBound hp.2
+
+#print axioms first_material_outgoing_seminorm
+
+
 /-- A single bought constant pays the complete physical successor on the
 same solved signed tape. The cutoff derivative is paid by the original
 plateau and its extra moment, not by changing the return width. -/
