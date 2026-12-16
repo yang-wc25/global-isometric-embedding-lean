@@ -37391,8 +37391,13 @@ abbrev MaterialOrdinaryKernelSeriesVisitAt
       -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val)
     match keepSection with
     | none => readback
-    | some T => readback ∧ ∀ p : Fin (L+1),
-        P.OrdinaryKernelRecipe j c t T (src p.castSucc) (A p.val) (B p.val) (a p.val) (b p.val)
+    | some T => readback ∧
+      (∀ p : Fin (L+1),
+        P.OrdinaryKernelRecipe j c t T (src p.castSucc) (A p.val) (B p.val) (a p.val) (b p.val)) ∧
+      (∀ (p : Fin (L+1)) y (q : K),
+        let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+        P.ordinaryKernelAction j c t 2 (A p.val) (B p.val) y q+
+          Complex.I*2*((sym (a p.val y) q : ℂ)+Complex.I*(sym (b p.val y) q : ℂ))=src p.castSucc y q)
 
 /-- The actual signed series: the first visit is the prescribed vacuum;
 each later visit solves the preceding outgoing Schwartz field at the same
@@ -37509,7 +37514,7 @@ theorem exists_material_ordinary_kernel_uniform_series_mode (keepSection : Bool)
         solved evolves
     cases keepSection
     · exact readback
-    · refine ⟨readback,?_⟩
+    · refine ⟨readback,?_,solved⟩
       intro p
       simpa only [A,B,a,b,src,Fin.val_castSucc,actualInput p] using recipes p.val (realSrc p.val)
 
