@@ -9770,7 +9770,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
            par mass joint rate value ratePos (fun k↦(densityFees k).2)
          let grid:=physicalFrozenGridPairFee site.atlas geometry pLayer (observerAt stage)
            (fixedPrimaryMeshOrder par pLayer) count par mass joint rate value ratePos (fun k↦(densityFees k).2)
-         (cont+2*grid)*((d:ℝ)/(u:ℝ))^(pLayer+1)≤εobs*h^(9/8:ℝ)) →
+         (cont+2*grid)*((d:ℝ)/(u:ℝ))^(pLayer+1)≤
+           εobs*h^(9/8+(observerAt stage:ℝ)*(blockExponent stage/2+par.β))) →
         ∃ (replacement:Address→QuarticWeight n M) (slot:∀ a,Fin (replacement a).count)
           (imag:∀ a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a))),
           (∀ a,(replacement a).count=1 ∧ (replacement a).wavelength (slot a)=(d:ℝ)^2 ∧
@@ -9789,7 +9790,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
                 (leading y-∑ a:Address,bandGram (replacement a) (slot a) e y) v w) z k (h^(x band))
                 (h^(blockExponent stage/4096)*(‖v‖*‖w‖)))) ∧
            (let P:=chargedReturnedBand replacement slot imag (partition.triangleMean R order pLayer densityFee d)
-            let v : {y:ℝ//0<y}:=⟨h^(x band),Real.rpow_pos_of_pos site.positive _⟩
+            let v := d
             ∃ T₁:ReachedGaussianTarget R partition,
               T₁.tensorField=PhysicalBand.renormalize (P.defect site site.demand) (h^(blockExponent stage/4096)) ∧
               PhysicalBand.Priced site T₁.tensorField m v 1)) ∧
@@ -10819,7 +10820,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       intro i a
       /- The original analytic positivity is on each sheet, not only the finite grid. -/
       exact bandAdmitted band i a
-    have original := inventory.primary_return_on_registered_atoms (R:=R) par hp partition order pLayer densityOrder slots
+    have original := inventory.primary_return_on_registered_atoms_at_refinement_width (R:=R) par hp partition order pLayer densityOrder slots
       orderShape densityFee rate value mass ratePos εobs densityFees countedBook
       (fun y↦(trace y).to_unregistered) oldValues u bumps scaleSmall uUnit
       (fun k hk i a↦baseStrength i a k hk) (x band) originalBand admittedBook intensity
@@ -10832,14 +10833,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     have hδ : (Real.sqrt (h^(x band)))^2=h^(x band) :=
       Real.sq_sqrt (Real.rpow_nonneg hp.le _)
     let δ : {v:ℝ // 0<v}:=⟨h^(x band),Real.rpow_pos_of_pos hp _⟩
-    have δb:(δ:ℝ)≤(b:ℝ) := by
+    have δd:(δ:ℝ)≤(d:ℝ) := by
       calc
         (δ:ℝ)=(d:ℝ)^2 := hδ.symm
         _≤(d:ℝ) := by
           rw [pow_two]
           exact mul_le_of_le_one_right d.property.le (ds.trans (fit.trans uUnit))
-        _≤(b:ℝ) := ds
-    have diagonal : ∀ o:L,let e:=site.chart o
+    have diagonalAtD : ∀ o:L,let e:=site.chart o
         let correction:=fun z↦∑ a:Address,chartTensorField e
           (gramChange (W:=U a.1) (U:=replacement a) a.2 (slot a)) z
         let old:=fun z↦∑ a:Station,(atoms a).diagonal
@@ -10847,10 +10847,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         let leading:=chartTensorField e site.demand.val-chartTensorField e
           (linearStrain (I:=IM) site.σ site.reference (partition.triangleMean R order pLayer densityFee d).field)
         ForcingJet m b e.target (site.obs o) correction (commonCost*h^(3*blockExponent stage/8192)) ∧
-        ∀ z∈site.obs o,∀ k≤m,∀ v w:X,
-          Nonempty (QuarticComponentJet (fun y↦
-            (leading y-∑ a:Address,bandGram (replacement a) (slot a) e y) v w) z k (h^(x band))
-              (h^(blockExponent stage/4096)*(‖v‖*‖w‖))) := by
+        ForcingJet m d e.target (site.obs o)
+          (fun y↦leading y-∑ a:Address,bandGram (replacement a) (slot a) e y)
+          (h^(blockExponent stage/4096)) := by
       intro o e correction old leading
       refine ⟨exactGram o,?_⟩
       have inside : site.obs o⊆e.target := fun y hy↦
@@ -10890,75 +10889,96 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           simp only [correction,gram_change_formula,Pi.sub_apply]
         rw [oldGram,diff,Finset.sum_sub_distrib]
         abel
-      intro y hy k hk v w
-      have replacementEq :
-          (fun z↦(leading z-∑ a:Address,bandGram (replacement a) (slot a) e z) v w)=
-            (fun z↦(leading z-(old z+correction z)) v w) := by
-        funext z; rw [actualDiagonal]
-      rw [replacementEq]
-      obtain ⟨⟨left⟩,⟨right⟩⟩:=original o y hy k (hk.trans observerFit) v w
       let phys := fun z↦∑i:↥partition.labels,chartTensorField e
         (partition.integratedRoomTensor R order pLayer densityFee par originalBand i d).val z
-      have sampleEq : (fun z↦(phys z-(∑i:↥partition.labels,∑l,(partition.radialSiteMomentAtoms R order i
-          (arity i) (shape i) (packets band ⟨i,(eqFin i).symm l⟩)).diagonal
-          (partition.chargedGridPrimary R order pLayer densityFee par originalBand i d (step band) l) e z)) v w)=
-          (fun z↦(phys z-old z) v w) := by
-        funext z; rw [oldRead]
-      exact charged_component_defect_sub leading phys old correction e.target (site.obs o) e.open_target inside
-        m k hk δ b δb y hy v w _ _ _ _ right (by rw [←sampleEq]; exact left) (exactGram o) total
-
-    refine ⟨diagonal,?_⟩
-    intro P v
-    let mean := partition.triangleMean R order pLayer densityFee d
-    let defect := P.defect site site.demand
-    let r₀ := h^(blockExponent stage/4096)
-    have rp₀ : 0<r₀ := Real.rpow_pos_of_pos hp _
-    let next := PhysicalBand.renormalize defect r₀
-    have demandSmooth (e:OpenPartialHomeomorph M X) (he:e∈maximalAtlas IM ∞ M) :
-        ContDiffOn ℝ ∞ (chartTensorField e site.demand.val) e.target := by
-      let B₀:=TransferAtlas.ofBufferedScalarAtlas ag centers scale scaleSmall
-      let w:=p.width*p.amplitude^(blocks stage).ε
-      let σ:=(scale:ℝ)*μ
-      let F₀:=installedPosition Fstar p.position σ
-      let D₀:=originalTransferDemand metric F₀ σ p.amplitude
-      let Q:=smoothedCorrectionPair (blocks stage).grade w B₀.part B₀.chart B₀.cutoff p.position D₀
-      have smooth₀ : ContMDiff IM 𝓘(ℝ,Y) ∞ F₀ :=
-        smooth.add (contMDiff_const_rescale p.position p.smooth σ)
-      have regular₀ := incoming_tensor_total_contMDiff metric F₀ smooth₀ p.positive.ne' D₀
-        (originalTransferDemand_spec metric F₀ σ p.amplitude p.positive)
-      have sf := (smoothedCorrectionPair_spec (blocks stage).grade w B₀.part B₀.chart
-        B₀.maximal B₀.subordinate B₀.cutoff (fun i↦(B₀.regular i).1)
-        (fun i↦(B₀.regular i).2.1) (fun i↦(B₀.regular i).2.2)
-        p.position p.smooth D₀ regular₀).2.2.2
-      change ContDiffOn ℝ ∞ (chartTensorField e Q.2.val) e.target
-      exact chartTensorField_contDiffOn e he Q.2.val sf
-    have defectSmooth (e:OpenPartialHomeomorph M X) (he:e∈maximalAtlas IM ∞ M) :
-        ContDiffOn ℝ ∞ (chartTensorField e defect.val) e.target :=
-      (charged_returned_band_defect_read site site.demand replacement slot imagSmooth mean e he).2 (demandSmooth e he)
-    have nextSmooth (e:OpenPartialHomeomorph M X) (he:e∈maximalAtlas IM ∞ M) :
-        ContDiffOn ℝ ∞ (chartTensorField e next.val) e.target := by
-      change ContDiffOn ℝ ∞ (chartTensorField e (r₀⁻¹ • defect.val)) e.target
-      rw [chartTensorField_smul]
-      exact (defectSmooth e he).const_smul _
-    have fitDefect : PhysicalBand.Priced site defect m v r₀ := by
-      intro o
-      let e:=site.chart o
-      have he:e∈maximalAtlas IM ∞ M :=
-        nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
-      let f:=fun y↦chartTensorField e site.demand.val y-
-        chartTensorField e (linearStrain (I:=IM) site.σ site.reference mean.field) y-
-        ∑ a:Address,bandGram (replacement a) (slot a) e y
-      have read : EqOn (chartTensorField e defect.val) f e.target :=
-        (charged_returned_band_defect_read site site.demand replacement slot imagSmooth mean e he).1
+      let nativeSample := fun z↦∑i:↥partition.labels,∑l,(partition.radialSiteMomentAtoms R order i
+        (arity i) (shape i) (packets band ⟨i,(eqFin i).symm l⟩)).diagonal
+        (partition.chargedGridPrimary R order pLayer densityFee par originalBand i d (step band) l) e z
+      have sameClock:max 1 ((d:ℝ)/(d:ℝ))=1 :=
+        max_eq_left ((div_le_one d.property).mpr le_rfl)
+      have left₀ : ForcingJet m d e.target (site.obs o) (phys-nativeSample) (2*εobs*h^(9/8:ℝ)) := by
+        simpa only [sameClock,one_pow,one_mul] using
+          ((original o).1.change_width (v:=d) observerFit Subset.rfl Subset.rfl)
+      have left : ForcingJet m d e.target (site.obs o) (phys-old) (2*εobs*h^(9/8:ℝ)) :=
+        left₀.congr e.open_target inside (fun z _↦by
+          simp only [Pi.sub_apply]
+          rw [show nativeSample z=old z from oldRead z])
+      have right : ForcingJet m d e.target (site.obs o) (leading-phys) (εobs*h^(9/8:ℝ)) := by
+        simpa only [sameClock,one_pow,one_mul] using
+          ((original o).2.change_width (v:=d) observerFit Subset.rfl Subset.rfl)
+      have changePaid : ForcingJet m d e.target (site.obs o) correction (commonCost*h^(3*blockExponent stage/8192)) := by
+        simpa only [max_eq_left ((div_le_one b.property).mpr ds),one_pow,one_mul] using
+          ((exactGram o).change_width (v:=d) (le_refl m) Subset.rfl Subset.rfl)
+      have paid := (((right.add e.open_target inside left).sub e.open_target inside changePaid).increase total)
+      refine paid.congr e.open_target inside ?_
+      intro z _
+      simp only [Pi.sub_apply,Pi.add_apply]
+      rw [←actualDiagonal z]
+      abel
+    refine ⟨?_,?_⟩
+    · intro o e correction old leading
+      refine ⟨(diagonalAtD o).1,?_⟩
+      intro z hz k hk v w
       have inside : site.obs o⊆e.target := fun y hy↦
         (interior_subset (observed_inside_physical_source site chart chartId chartCover o hy)).1
-      have jet : ForcingJet m v e.target (site.obs o) f r₀ :=
-        native_bilinear_jet_of_components f e.target (site.obs o) e.open_target inside m v r₀ rp₀.le
-          ((defectSmooth e he).congr (fun y hy↦(read hy).symm))
-          (fun z hz k hk a b↦(diagonal o).2 z hz k hk a b)
-      exact jet.congr e.open_target inside read
-    refine ⟨partition.readTarget R next nextSmooth,rfl,?_⟩
-    exact PhysicalBand.reduce_price site defect m v r₀ rp₀ fitDefect
+      have jet : ForcingJet m δ e.target (site.obs o)
+          (fun y↦leading y-∑ a:Address,bandGram (replacement a) (slot a) e y)
+          (h^(blockExponent stage/4096)) := by
+        simpa only [max_eq_left ((div_le_one d.property).mpr δd),one_pow,one_mul] using
+          (((diagonalAtD o).2).change_width (v:=δ) (le_refl m) Subset.rfl Subset.rfl)
+      have row := jet.bilinear_component e.open_target inside v w
+      have atObs := row.smooth.contDiffAt (e.open_target.mem_nhds (inside hz))
+      refine ⟨⟨e.target,e.open_target,inside hz,(atObs.of_le (by simp)).contDiffWithinAt,?_⟩⟩
+      rw [iteratedFDerivWithin_of_isOpen k e.open_target (inside hz)]
+      exact row.budget.2.2 k hk z hz
+    · intro P v
+      let mean := partition.triangleMean R order pLayer densityFee d
+      let defect := P.defect site site.demand
+      let r₀ := h^(blockExponent stage/4096)
+      have rp₀ : 0<r₀ := Real.rpow_pos_of_pos hp _
+      let next := PhysicalBand.renormalize defect r₀
+      have demandSmooth (e:OpenPartialHomeomorph M X) (he:e∈maximalAtlas IM ∞ M) :
+          ContDiffOn ℝ ∞ (chartTensorField e site.demand.val) e.target := by
+        let B₀:=TransferAtlas.ofBufferedScalarAtlas ag centers scale scaleSmall
+        let w:=p.width*p.amplitude^(blocks stage).ε
+        let σ:=(scale:ℝ)*μ
+        let F₀:=installedPosition Fstar p.position σ
+        let D₀:=originalTransferDemand metric F₀ σ p.amplitude
+        let Q:=smoothedCorrectionPair (blocks stage).grade w B₀.part B₀.chart B₀.cutoff p.position D₀
+        have smooth₀ : ContMDiff IM 𝓘(ℝ,Y) ∞ F₀ :=
+          smooth.add (contMDiff_const_rescale p.position p.smooth σ)
+        have regular₀ := incoming_tensor_total_contMDiff metric F₀ smooth₀ p.positive.ne' D₀
+          (originalTransferDemand_spec metric F₀ σ p.amplitude p.positive)
+        have sf := (smoothedCorrectionPair_spec (blocks stage).grade w B₀.part B₀.chart
+          B₀.maximal B₀.subordinate B₀.cutoff (fun i↦(B₀.regular i).1)
+          (fun i↦(B₀.regular i).2.1) (fun i↦(B₀.regular i).2.2)
+          p.position p.smooth D₀ regular₀).2.2.2
+        change ContDiffOn ℝ ∞ (chartTensorField e Q.2.val) e.target
+        exact chartTensorField_contDiffOn e he Q.2.val sf
+      have defectSmooth (e:OpenPartialHomeomorph M X) (he:e∈maximalAtlas IM ∞ M) :
+          ContDiffOn ℝ ∞ (chartTensorField e defect.val) e.target :=
+        (charged_returned_band_defect_read site site.demand replacement slot imagSmooth mean e he).2 (demandSmooth e he)
+      have nextSmooth (e:OpenPartialHomeomorph M X) (he:e∈maximalAtlas IM ∞ M) :
+          ContDiffOn ℝ ∞ (chartTensorField e next.val) e.target := by
+        change ContDiffOn ℝ ∞ (chartTensorField e (r₀⁻¹ • defect.val)) e.target
+        rw [chartTensorField_smul]
+        exact (defectSmooth e he).const_smul _
+      have fitDefect : PhysicalBand.Priced site defect m v r₀ := by
+        intro o
+        let e:=site.chart o
+        have he:e∈maximalAtlas IM ∞ M :=
+          nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+        let f:=fun y↦chartTensorField e site.demand.val y-
+          chartTensorField e (linearStrain (I:=IM) site.σ site.reference mean.field) y-
+          ∑ a:Address,bandGram (replacement a) (slot a) e y
+        have read : EqOn (chartTensorField e defect.val) f e.target :=
+          (charged_returned_band_defect_read site site.demand replacement slot imagSmooth mean e he).1
+        have inside : site.obs o⊆e.target := fun y hy↦
+          (interior_subset (observed_inside_physical_source site chart chartId chartCover o hy)).1
+        have jet : ForcingJet m v e.target (site.obs o) f r₀ := (diagonalAtD o).2
+        exact jet.congr e.open_target inside read
+      refine ⟨partition.readTarget R next nextSmooth,rfl,?_⟩
+      exact PhysicalBand.reduce_price site defect m v r₀ rp₀ fitDefect
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
