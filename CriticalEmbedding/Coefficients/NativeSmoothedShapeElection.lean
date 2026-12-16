@@ -18935,6 +18935,32 @@ noncomputable def ReachedGaussianPartition.triangleMeanFrom (first : ReachedGaus
   finiteNormalMean Finset.univ (fun j:Fin(p+1)=>materialScaledMean (d^j.val)
     (finiteNormalMean Finset.univ (E₀.triangleFieldsFrom R first order p C j)))
 
+/-- Enumerate the same triangular fields by degree and original room.
+Their sum is the true retuned mean; keeping all summands retains their
+local supports and native source prices. -/
+noncomputable def ReachedGaussianPartition.retunedMeanFields (first:ReachedGaussianTarget R E₀)
+    (order p:ℕ) (C d:ℝ) : Fin (Fintype.card (Fin(p+1)×↥E₀.labels))→QuarticMeanField n M :=
+  let enum:Fin (Fintype.card (Fin(p+1)×↥E₀.labels))≃(Fin(p+1)×↥E₀.labels):=(Fintype.equivFin _).symm
+  fun a=>materialScaledMean (d^(enum a).1.val)
+    (E₀.triangleFieldsFrom R first order p C (enum a).1 (enum a).2)
+
+theorem ReachedGaussianPartition.retunedMeanFields_read (first:ReachedGaussianTarget R E₀)
+    (order p:ℕ) (C d:ℝ) :
+    (finiteNormalMean Finset.univ (E₀.retunedMeanFields R first order p C d)).field =
+      (E₀.triangleMeanFrom R first order p C d).field := by
+  funext x
+  let I₁:=Fin(p+1)×↥E₀.labels
+  let enum:Fin (Fintype.card I₁)≃I₁:=(Fintype.equivFin I₁).symm
+  let f:=fun a:I₁=>d^a.1.val • (E₀.triangleFieldsFrom R first order p C a.1 a.2).field x
+  change (∑ a,f (enum a))=_
+  rw [enum.sum_comp]
+  change (∑ a:Fin(p+1)×↥E₀.labels,f a)=_
+  rw [Fintype.sum_prod_type]
+  simp only [f,ReachedGaussianPartition.triangleMeanFrom,finiteNormalMean,materialScaledMean,
+    Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
+
+#print axioms ReachedGaussianPartition.retunedMeanFields_read
+
 noncomputable def ReachedGaussianPartition.triangleFields (order p:ℕ) (C:ℝ) :
     Fin(p+1)→↥E₀.labels→QuarticMeanField n M :=
   (E₀.triangular_physical_leading_with_germs R order p C).choose
@@ -19521,8 +19547,7 @@ theorem ReachedGaussianPartition.retuned_triangle_normal_sources
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let I₁:=Fin(p+1)×↥E₀.labels
     let enum:Fin (Fintype.card I₁)≃I₁:=(Fintype.equivFin I₁).symm
-    let means:=fun a:Fin (Fintype.card I₁)=>materialScaledMean (d^(enum a).1.val)
-      (E₀.triangleFieldsFrom R first order p C (enum a).1 (enum a).2)
+    let means:=E₀.retunedMeanFields R first order p C d
     let lift:=(max 1 ((v:ℝ)/(readWidth:ℝ)))^(J+1)
     (readWidth:ℝ)≤w → d≤readWidth → (raw.mean 0).loss=0 →
     (∀i:↥E₀.labels,WeightedJetBound (J+1) v (E₀.equation R i).domain
