@@ -26905,9 +26905,6 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
 #print axioms ReachedGaussianPartition.radial_site_moment_observer_error
 #print axioms ReachedGaussianPartition.radial_site_moment_primary_return
 
-/-- The enlarged cluster and the two physical meshes share one amplitude ceiling.
-The spatial packing and all rounded incidence counts are paid before choosing
-any of the grid points. -/
 /-- The pre-h neighborhood count is the sum over the already fixed
 clock family. Its common loss still comes from the same original
 two endpoints; only the finite multiplier in the rounded cap changes. -/
@@ -27016,6 +27013,9 @@ theorem exists_scheduled_quartic_cluster_sampling_entry {stage:ℕ} (par:Physica
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
   simpa only [add_comm] using add_le_add_right neighbor 1
 
+/-- The enlarged cluster and the two physical meshes share one amplitude ceiling.
+The spatial packing and all rounded incidence counts are paid before choosing
+any of the grid points. -/
 theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
     (c:ℝ) (dv roomCap sheets slots:ℕ) (span ordinary mixed:ℝ≥0)
     (gap:12*(n:ℝ)*(par.β+par.β+par.β)<min (par.η-par.β) (c*par.η-2*(dv:ℝ)*par.β)) :
@@ -28263,7 +28263,7 @@ theorem registeredWordWavelength_coefficients {Key:Type*} [DecidableEq Key]
   let active:m.support.Nonempty:=⟨a,ha⟩
   have low:h^(e+2*β₀)≤registeredWordWavelength m wave:=by
     rw [registeredWordWavelength,dif_pos active]
-    exact Finset.le_inf' _ fun b hb=>(limits b hb).1
+    exact Finset.le_inf' active wave fun b hb=>(limits b hb).1
   have high:registeredWordWavelength m wave≤wave a:=by
     rw [registeredWordWavelength,dif_pos active]
     exact Finset.inf'_le _ ha
