@@ -16677,15 +16677,15 @@ noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_sch
     (cash:installedBank.PrepaidGaussianBounds 3) (native:nativeReturnBookCash cbk δ₁)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
     (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q)
-    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (win:MixedPriceGeometry atlas)
     (blocks:ℕ→TransferBlock) (L₀ α₀ guard:ℝ) (αpos:0<α₀)
     (observerOrder:ℕ) (rowFee:ℝ) (rowNN:0≤rowFee) :=
   let aperture := native.choose
   let gramFee := native.choose_spec.choose
   have purchase:=native.choose_spec.choose_spec
-  let αCost:=fun k=>materialNativeAmplitudePrice ag win k
+  let αCost:=fun k=>materialNativeAmplitudePrice atlas win k
   have αNN (k:ℕ):0≤αCost k:=by
-    let transitions:=compact_material_native_transition_price ag.chart ag.smoothChart win.window
+    let transitions:=compact_material_native_transition_price atlas.chart atlas.smoothChart win.window
       (fun j=>(win.closed j).isCompact) win.inside k
     exact (quantitative_material_amplitude_observer_prices (n:=n) (M:=M) k
       (physicalMaterialOverlap (n:=n) M L) transitions.choose transitions.choose_spec.1).choose_spec.1.le
@@ -16707,7 +16707,7 @@ noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_sch
   let buy:=installedBank.prepaid_scheduled_profile_tape_for_quadratic_receiver dual gridBasis
     rPos positive purchase.2.2.1 purchase.2.2.2.1 purchase.2.2.2.2.1
     purchase.2.2.2.1 purchase.2.2.2.2.2 αCost αNN quote.λ value ratePos valueNN
-    ag win blocks L₀ α₀ guard αpos rowFee inverseFee rowNN
+    atlas win blocks L₀ α₀ guard αpos rowFee inverseFee rowNN
   fun {stage:ℕ} (rawRates:Fin 3→MixedInverseRates)
       (primary countLoss:ℝ≥0) (hprimary:0<primary) (hloss:2≤countLoss)
       (bookFee:ℝ) (bookFeeOne:1≤bookFee) (sheets slots levels:ℕ)
@@ -16730,13 +16730,92 @@ noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_sch
     (cash:installedBank.PrepaidGaussianBounds 3) (native:nativeReturnBookCash cbk δ₁)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
     (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q)
-    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (win:MixedPriceGeometry atlas)
     (blocks:ℕ→TransferBlock) (L₀ α₀ guard:ℝ) (αpos:0<α₀)
     (observerOrder:ℕ) :=
   OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_from_observer
     installedBank quote law cash native dual gridBasis rPos positive
-    ag win blocks L₀ α₀ guard αpos observerOrder (max 1 (tol+quote.Kfast+quote.η))
+    win blocks L₀ α₀ guard αpos observerOrder (max 1 (tol+quote.Kfast+quote.η))
     (zero_le_one.trans (le_max_left _ _))
+
+/-- Run the actual native flight up to its first amplitude request. The
+same chosen blocks and quote first buy the scheduled receiver and its
+angle inventory. Their entry is then passed as the native flight's
+original upper bound, before request 0 or the terminal map can be chosen.
+The higher-stage exits still use their own original ceilings. -/
+noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native_birth_entry
+    [DecidableEq L] {tol physical γ scalar cap₂:ℝ}
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (cash:installedBank.PrepaidGaussianBounds 3) (native:nativeReturnBookCash cbk δ₁)
+    (geometry:MixedPriceGeometry atlas) (shapeOrder:ℕ) (observer angleOrder:ℕ→ℕ)
+    (countLoss:ℕ→ℝ≥0) (lossPaid:2≤countLoss 0)
+    (flight:OriginalRadialDensityObserverFlightAtAngularOrder (keepDensity:=true)
+      (tol:=tol) (q:=parameter) (hh:=hh) (g₀:=g₀) (h₇:=h₇) (height:=height)
+      (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (seed:=seed)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      installedBank physical γ scalar cap₂ geometry true
+      (fun k=>nativeRegisteredTwoTierSampling n k (Checks.outputGrade (blockExponent (k+1))) (countLoss k))
+      shapeOrder observer (some angleOrder))
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
+    (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q)
+    (comparison velocity:ℕ→ℝ≥0)
+    (rawRates:Fin 3→MixedInverseRates) (primary:ℝ≥0) (hprimary:0<primary)
+    (bookFee:ℝ) (bookFeeOne:1≤bookFee) (levels:ℕ) (levelsPos:0<levels)
+    (depthPaid:(9/8:ℝ)≤(blockExponent 0/4096)*levels)
+    (degreeAt:ℕ→ℕ) (taylorCost:ℝ) (taylorNN:0≤taylorCost)
+    (detPrice:ℕ→{v:ℝ//0<v}) (charges:RegisteredRadialCharges) :=
+  let par:=nativeRegisteredTwoTierSampling n 0 (Checks.outputGrade (blockExponent 1)) (countLoss 0)
+  let terminal:=max (quarticFeedbackBase (Checks.outputGrade (blockExponent 1)) (nativeGridFeedbackDepth n 0) 0)
+    (max (Checks.outputGrade (blockExponent 1))
+      (quarticFeedbackSourceOrder (Checks.outputGrade (blockExponent 1)) (nativeGridFeedbackDepth n 0) 0))
+  fun (paidOrder:nativeRetunedHistoryOrder par levelsPos terminal 1≤angleOrder 0)
+      (paidDegree:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degreeAt 0) =>
+    let L₀:=flight.choose
+    let α₀:=flight.choose_spec.choose
+    let room:=flight.choose_spec.choose_spec.choose
+    let roomData:=flight.choose_spec.choose_spec.choose_spec
+    have roomPos:0<room:=roomData.2.2.1
+    let selected:=roomData.2.2.2.2.2 room roomPos le_rfl comparison velocity
+    let chosen:=selected.choose
+    let chosenData:=selected.choose_spec
+    let chargeData:=chosenData.2.2.2.choose_spec.choose_spec
+    let original:=chargeData.choose_spec.2
+    let quote:=original.choose
+    let law:=original.choose_spec.1
+    let layouts:=original.choose_spec.2.2.2.choose_spec.2 degreeAt
+    let slots:=layouts.choose
+    let reserve:=layouts.choose_spec.choose
+    let velocityAt:=layouts.choose_spec.choose_spec.choose
+    let radial:=layouts.choose_spec.choose_spec.choose_spec
+    let angular:=radial.2
+    let coord:=angular.choose
+    let angleFee:=angular.choose_spec.choose
+    let angularData:=angular.choose_spec.choose_spec
+    let purchase:=OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_at_birth
+      installedBank quote law cash native dual gridBasis rPos positive geometry chosen.block L₀ α₀ room
+      roomData.2.1 (observer 0)
+    let bought:=purchase (stage:=0) rawRates primary (countLoss 0) hprimary lossPaid bookFee bookFeeOne
+      (∑ o:L,Fintype.card (installedBank.Label o true)) (slots 0) levels levelsPos depthPaid
+      (chosenData.1.prices 0).1 (chosenData.1.prices 0).2.1 degreeAt angleOrder coord angleFee
+      angularData.1 paidOrder paidDegree
+    let q₁:=bought.choose_spec
+    let q₂:=q₁.choose_spec
+    let q₃:=q₂.choose_spec
+    let q₄:=q₃.choose_spec
+    let q₅:=q₄.choose_spec
+    let q₆:=q₅.choose_spec
+    let q₇:=q₆.choose_spec
+    let q₈:=q₇.choose_spec
+    let q₉:=q₈.choose_spec
+    let q₁₀:=q₉.choose_spec
+    let entry:=q₁₀.choose
+    let ready:=angularData.2 taylorCost (1/8:ℝ) taylorNN (by norm_num) detPrice charges
+      (entry:ℝ) entry.property
+    let ticket:=(bought.choose, q₁.choose, q₂.choose, q₃.choose, q₄.choose, q₅.choose, q₆.choose,
+      q₇.choose, q₈.choose, q₉.choose, entry)
+    (chosen, L₀, α₀, room, quote, slots, reserve, velocityAt, coord, angleFee, ticket,
+      PLift.up (And.intro chosenData.1 (And.intro law (And.intro radial.1
+        (And.intro angularData.1 (And.intro q₁₀.choose_spec ready))))))
 
 end OriginalMixedMomentCost
 
