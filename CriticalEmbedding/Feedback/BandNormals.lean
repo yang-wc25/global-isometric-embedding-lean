@@ -150,7 +150,7 @@ def LocalNormals.ofFirstSources
   intro b z hz
   have bought := placed.price b z hz
   have power : ((1-3*(((0:Fin 2).val+1:ℕ):ℝ))/2 : ℝ) = -1 := by norm_num
-  rw [loss,NNReal.coe_zero,zero_mul,neg_zero,Real.rpow_zero,mul_one,power] at bought
+  simp only [loss,NNReal.coe_zero,neg_zero,zero_mul,Real.rpow_zero,mul_one,power] at bought
   exact bought.trans (mul_le_mul_of_nonneg_right amount
     (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le site.exponent) _))
 

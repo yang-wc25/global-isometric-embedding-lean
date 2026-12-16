@@ -384,10 +384,10 @@ theorem first_mean_by_native_return_transitions
     refine ⟨withNormalFields P fields,⟨held,step.1⟩,step.1,?_⟩
     rw [sameWidth]
     exact step.2
-  obtain ⟨T,family,first,retained,rec,mean⟩:=
+  obtain ⟨T,family,first,retained,recur,mean⟩:=
     first_mean_by_predecessor_refinement (q:=q) (m:=m) stress dual basis site rates cost positive
       enough order C keep' width loss reserve margin small last initial transition
-  exact ⟨T,family,first,fun i=>(retained i).1,fun i=>(retained i).2,rec,mean⟩
+  exact ⟨T,family,first,fun i=>(retained i).1,fun i=>(retained i).2,recur,mean⟩
 
 #print axioms first_mean_by_native_return_transitions
 
