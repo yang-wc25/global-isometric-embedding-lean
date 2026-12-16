@@ -2716,6 +2716,167 @@ theorem exists_ordinary_double_tape_one_step
 
 #print axioms exists_ordinary_double_tape_one_step
 
+/-- The canonical section estimates both complementary envelopes from the
+literal same-source residual. The real/imaginary split spends no extra
+moment, derivative, or copy of the section fee. -/
+theorem MaterialHaarRoom.ordinary_return_complement_residual_price
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j))
+    (T:StrongDual ℝ (N₁.row c).ker→L[ℝ] StrongDual ℝ X) (fee:ℝ) (bound:‖T‖≤fee)
+    (src:SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ))
+    (A B:SchwartzMap X ℂ) (a b:SchwartzMap X (StrongDual ℝ X)) :
+    let K := (N₁.row c).ker
+    let action := P.ordinaryKernelAction j c t 2 A B
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    let er := SchwartzMap.postcompCLM re src-SchwartzMap.postcompCLM re action
+    let ei := SchwartzMap.postcompCLM im src-SchwartzMap.postcompCLM im action
+    (a=(2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+      b=(-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er) →
+    ∀ k l,SchwartzMap.seminorm ℝ k l a+SchwartzMap.seminorm ℝ k l b≤
+      fee*(SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action) := by
+  intro K action re im er ei recipe k l
+  let rP : Seminorm ℝ (SchwartzMap X (StrongDual ℝ K)) := SchwartzMap.seminorm ℝ k l
+  have fn : 0≤fee := (norm_nonneg T).trans bound
+  have re₁ : ‖Complex.reCLM‖≤1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    change |v.re|≤1*‖v‖
+    simpa only [one_mul] using Complex.abs_re_le_norm v
+  have im₁ : ‖Complex.imCLM‖≤1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    change |v.im|≤1*‖v‖
+    simpa only [one_mul] using Complex.abs_im_le_norm v
+  have comp₁ (L:ℂ→L[ℝ] ℝ) (ln:‖L‖≤1) :
+      ‖ContinuousLinearMap.compL ℝ K ℂ ℝ L‖≤1 :=
+    ((ContinuousLinearMap.compL ℝ K ℂ ℝ).le_opNorm L).trans
+      ((mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_compL_le _ _ _ _)).trans ln)
+  have residual (L:(K→L[ℝ] ℂ)→L[ℝ] StrongDual ℝ K) (ln:‖L‖≤1) :
+      rP (SchwartzMap.postcompCLM L src-SchwartzMap.postcompCLM L action) ≤
+        SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action := by
+    apply (map_sub_le_add _ _ _).trans
+    exact add_le_add
+      ((schwartz_seminorm_postcompCLM_le L src k l).trans (mul_le_of_le_one_left (apply_nonneg _ _) ln))
+      ((schwartz_seminorm_postcompCLM_le L action k l).trans (mul_le_of_le_one_left (apply_nonneg _ _) ln))
+  have column (s:ℝ) (hs:‖s‖=1/2) (u:SchwartzMap X (StrongDual ℝ K)) :
+      SchwartzMap.seminorm ℝ k l (s • SchwartzMap.postcompCLM T u)≤(fee/2)*rP u := by
+    rw [map_smul_eq_mul,hs,show fee/2=1/2*fee by ring,mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    exact (schwartz_seminorm_postcompCLM_le T u k l).trans
+      (mul_le_mul_of_nonneg_right bound (apply_nonneg _ _))
+  have ca : SchwartzMap.seminorm ℝ k l a≤(fee/2)*rP ei := by
+    rw [recipe.1]
+    exact column _ (by norm_num [Real.norm_eq_abs]) ei
+  have cb : SchwartzMap.seminorm ℝ k l b≤(fee/2)*rP er := by
+    rw [recipe.2]
+    exact column _ (by norm_num [Real.norm_eq_abs]) er
+  calc
+    _ ≤ (fee/2)*rP ei+(fee/2)*rP er := add_le_add ca cb
+    _ ≤ (fee/2)*(SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action)+
+        (fee/2)*(SchwartzMap.seminorm ℝ k l src+SchwartzMap.seminorm ℝ k l action) :=
+      add_le_add (mul_le_mul_of_nonneg_left (residual im (comp₁ _ im₁)) (by positivity))
+        (mul_le_mul_of_nonneg_left (residual re (comp₁ _ re₁)) (by positivity))
+    _ = _ := by ring
+
+#print axioms MaterialHaarRoom.ordinary_return_complement_residual_price
+
+/-- Low-order visits contract in the wide room, while a separate high
+rectangle pays the collar. The high rectangle never spends the extra
+collar moment recursively. -/
+theorem ordinary_finite_tape_two_prices
+    (N:ℕ) (ρ U T:ℝ) (p:ℕ→ℝ) (q:ℕ→ℝ)
+    (ρn:0≤ρ) (ρ₁:ρ≤1) (U₁:1≤U) (Tn:0≤T) (q₀:0≤q 0)
+    (high:∀ j<N,q (j+1)≤U*q j)
+    (low:∀ j<N,p (j+1)≤ρ*p j+T*q j) :
+    p N≤ρ^N*p 0+(N:ℝ)*T*U^N*q 0 := by
+  have u0 := zero_le_one.trans U₁
+  have controls (j:ℕ) (hj:j≤N) : q j≤U^j*q 0 := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      calc
+        q (j+1) ≤ U*q j := high j (by omega)
+        _ ≤ U*(U^j*q 0) := mul_le_mul_of_nonneg_left (ih (by omega)) u0
+        _ = U^(j+1)*q 0 := by rw [pow_succ]; ring
+  have bill (j:ℕ) (hj:j≤N) : p j≤ρ^j*p 0+(j:ℝ)*T*U^j*q 0 := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      calc
+        _ ≤ ρ*p j+T*q j := low j (by omega)
+        _ ≤ ρ*(ρ^j*p 0+(j:ℝ)*T*U^j*q 0)+T*(U^j*q 0) :=
+          add_le_add (mul_le_mul_of_nonneg_left (ih (by omega)) ρn)
+            (mul_le_mul_of_nonneg_left (controls j (by omega)) Tn)
+        _ = ρ^(j+1)*p 0+(ρ*(j:ℝ)+1)*(T*U^j*q 0) := by rw [pow_succ]; ring
+        _ ≤ ρ^(j+1)*p 0+((j:ℝ)+1)*(T*U^(j+1)*q 0) := by
+          apply add_le_add_left
+          exact mul_le_mul
+            (add_le_add_right (mul_le_of_le_one_left (by positivity) ρ₁) _)
+            (mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ U₁ (Nat.le_succ _)) Tn) q₀)
+            (by positivity) (by positivity)
+        _ = _ := by rw [Nat.cast_succ]
+  exact bill N le_rfl
+
+/-- In the finite tape estimate, early constants are absorbed once, but
+the true repeated spectral fee changes the power by N η. -/
+theorem ordinary_finite_tape_exponent
+    (N:ℕ) {h:ℝ} (hp:0<h) (h₁:h≤1) (γ η λ ρ U T M A B:ℝ)
+    (ρn:0≤ρ) (ρ₁:ρ≤1) (U₁:1≤U) (Tn:0≤T)
+    (Mn:0≤M) (An:0≤A) (Bn:0≤B)
+    (wide:ρ≤h^γ) (inverse:U≤B*h^(-η)) (thin:T≤A*h^6)
+    (p q:ℕ→ℝ) (q₀:0≤q 0) (p₀:p 0≤M*h^(-λ)) (h₀:q 0≤M*h^(-λ))
+    (high:∀ j<N,q (j+1)≤U*q j)
+    (low:∀ j<N,p (j+1)≤ρ*p j+T*q j) :
+    p N≤M*h^(γ*(N:ℝ)-λ)+(N:ℝ)*A*B^N*M*h^(6-(N:ℝ)*η-λ) := by
+  have u0 := zero_le_one.trans U₁
+  have early := ordinary_finite_tape_two_prices N ρ U T p q ρn ρ₁ U₁ Tn q₀ high low
+  have fwd : ρ^N≤h^(γ*(N:ℝ)) := by
+    calc
+      _ ≤ (h^γ)^N := pow_le_pow_left₀ ρn wide N
+      _ = _ := by rw [←Real.rpow_natCast,←Real.rpow_mul hp.le]
+  have rev : U^N≤B^N*h^(-(N:ℝ)*η) := by
+    have z := pow_le_pow_left₀ u0 inverse N
+    rw [mul_pow] at z
+    calc
+      _≤_ := z
+      _=_ := by
+        congr 1
+        rw [←Real.rpow_natCast,←Real.rpow_mul hp.le]
+        congr 1
+        ring
+  apply early.trans
+  calc
+    _ ≤ h^(γ*(N:ℝ))*(M*h^(-λ))+
+        (N:ℝ)*(A*h^(6:ℝ))*(B^N*h^(-(N:ℝ)*η))*(M*h^(-λ)) := by
+      refine add_le_add ?_ ?_
+      · apply (mul_le_mul_of_nonneg_left p₀ (pow_nonneg ρn _)).trans
+        exact mul_le_mul_of_nonneg_right fwd (mul_nonneg Mn (Real.rpow_nonneg hp.le _))
+      · have nN : 0≤(N:ℝ) := by positivity
+        have qt : 0≤M*h^(-λ) := mul_nonneg Mn (Real.rpow_nonneg hp.le _)
+        have us : 0≤B^N*h^(-(N:ℝ)*η) := mul_nonneg (pow_nonneg Bn _) (Real.rpow_nonneg hp.le _)
+        have th : T≤A*h^(6:ℝ) := by simpa only [Real.rpow_natCast] using thin
+        have nn : 0≤(N:ℝ)*T*U^N := mul_nonneg (mul_nonneg nN Tn) (pow_nonneg u0 _)
+        apply (mul_le_mul_of_nonneg_left h₀ nn).trans
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul (mul_le_mul_of_nonneg_left th nN) rev (pow_nonneg u0 _)
+            (mul_nonneg nN (mul_nonneg An (Real.rpow_nonneg hp.le _)))) qt
+    _ = _ := by
+      have fwdEq : h^(γ*(N:ℝ)-λ)=h^(γ*(N:ℝ))*h^(-λ) := by
+        rw [sub_eq_add_neg,Real.rpow_add hp]
+      have revEq : h^(6-(N:ℝ)*η-λ)=h^(6:ℝ)*h^(-(N:ℝ)*η)*h^(-λ) := by
+        rw [show (6:ℝ)-(N:ℝ)*η-λ=(6:ℝ)+(-(N:ℝ)*η)+(-λ) by ring,
+          Real.rpow_add hp,Real.rpow_add hp]
+      rw [fwdEq,revEq]
+      ring
+
+#print axioms ordinary_finite_tape_two_prices
+#print axioms ordinary_finite_tape_exponent
+
 end PaidWideOrdinaryOffsets
 
 end SampledPureReturn
