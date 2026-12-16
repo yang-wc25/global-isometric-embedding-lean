@@ -292,10 +292,10 @@ theorem measured_geometry_from_row_slope
         _ = ‖L i‖*(((v:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ chart₀.row) x‖)*(v:ℝ)) := by
           rw [pow_succ,norm_iteratedFDeriv_fderiv]
           ring
-        _ ≤ _ := by
-          rw [mul_assoc]
-          apply mul_le_mul_of_nonneg_right _ v.property.le
-          exact mul_le_mul_of_nonneg_left (slope.2 k (by omega) x hx) (norm_nonneg _)
+        _ ≤ (‖L i‖*C)*(v:ℝ) := by
+          rw [←mul_assoc]
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (slope.2 k (by omega) x hx) (norm_nonneg _)) v.property.le
     apply (Finset.sum_le_sum fun i _ ↦ paid i).trans_eq
     simp only [L,cost,Finset.sum_mul]
 
