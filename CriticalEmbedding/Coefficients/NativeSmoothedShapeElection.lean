@@ -36337,6 +36337,144 @@ theorem MaterialHaarRoom.ordinary_double_kernel_path_readback
 
 #print axioms MaterialHaarRoom.ordinary_double_kernel_path_readback
 
+/-- The actual signed series: the first visit is the prescribed vacuum;
+each later visit solves the preceding outgoing Schwartz field at the same
+booked sample and with the same complementary section. The source and
+profiles are selected together before either is iterated. -/
+theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
+    (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+        {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+        {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+        (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+        (j : Fin P.count) (c : Model) (hc : c ∈ P.window)
+        (t : body (P.sheet j) (P.arity j)) {ε : ℝ},
+        0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
+        P.PolynomialGaussianBounds P.samplingRadius floor cap →
+        let G := F₁ ∘ (chart.symm : Model → M)
+        let field := P.original j
+        let pt := (c,field.offset c+P.samplingRadius • t.val)
+        let ξ := field.frequency pt
+        let β := field.angular.right pt
+        let K := (N₁.row c).ker
+        let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+        let physical := field.angular.physical pt (field.inside c hc t)
+        let tests := fun i : Fin 2 =>
+          (⟨field.angular.left pt i,(physical.2.1 i).1⟩ : K)
+        let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c)
+          (fderiv ℝ N₁.row c) ξ β (field.angular.left pt)
+        let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
+        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        ∀ (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ Model),
+          (∀ r : StrongDual ℝ K, (∀ i, r (tests i)=0) → sym (T r)=r) →
+          ∀ (L : ℕ) (d : {v : ℝ // 0 < v}) (scale : ℂ) (Ω : Set Model),
+          IsOpen Ω → Ω ⊆ N₁.domain → ContDiffOn ℝ ∞ G Ω →
+          (∀ x ∈ Ω, Function.Injective (fderiv ℝ G x)) →
+          ∀ (χ : ℕ → Model → ℝ), (∀ p, ContDiff ℝ ∞ (χ p)) →
+          (∀ p, HasCompactSupport (χ p)) → (∀ p, tsupport (χ p) ⊆ Ω) →
+          let φ := fun _ : Unit => fun x => ξ (x-c)
+          let wave := fun _ : Unit => (d:ℝ)^2
+          let phase := materialIntegerPhase (Finsupp.single () (2:ℤ)) φ wave
+          let Q := markHessianForm (field.angular.hessian pt)
+            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+          let chirp := markHessianForm (field.angular.hessian pt)
+            (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+          let Xs := SchwartzMap Model (K →L[ℝ] ℂ)
+          let price := fun (A B : SchwartzMap Model ℂ) (u : Xs) =>
+            ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+              C k l*(1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
+                (1+gap⁻¹)*∑ i : Fin 2, ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ))
+                  (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) u)
+          ∃ (src : Fin (L+1+1) → Xs) (A B : ℕ → SchwartzMap Model ℂ)
+            (a b : ℕ → SchwartzMap Model (StrongDual ℝ Model)),
+            src 0 = 0 ∧ B 0 = 0 ∧
+            (∀ y, A 0 y=scale*(physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))) ∧
+            (∀ (p : Fin (L+1)),
+              tsupport (src p.succ : Model → K →L[ℝ] ℂ) ⊆
+                (fun y : Model => c+(d:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+            (∀ (p : Fin (L+1)), p.val ≠ 0 → price (A p.val) (B p.val) (src p.castSucc)) ∧
+            (∀ (p : Fin (L+1)) y (q : K),
+              let x := c+(d:ℝ) • y
+              let κ := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+              let v := ordinaryReturnCovectors c d β phase (A p.val) (B p.val) (a p.val) (b p.val)
+              (homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).1) x κ : ℂ)+
+                Complex.I*(homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).2) x κ : ℂ) =
+                  phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
+            ∀ (p : Fin (L+1)) y (q : K), src p.succ y q =
+              -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val) := by
+  classical
+  obtain ⟨s,C,nn,buy⟩ :=
+    exists_physical_double_kernel_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+      floor cap lower upper
+  refine ⟨s,C,nn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P std j c hc t ε pos sel paid G field pt ξ β K sym physical
+    tests pair U gap T sectionRead L d scale Ω op dom regG imm χ regχ compact held φ wave phase Q chirp Xs price
+  have phaseExp : phase = fun x => Complex.exp (Complex.I*(((2:ℝ)*ξ (x-c)/(d:ℝ)^2:ℝ):ℂ)) := by
+    funext x
+    have read := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
+      (Finsupp.single () (2:ℤ)) φ wave) x
+    simpa [phase,materialIntegerPhase,Finsupp.prod,φ,wave] using read
+  have regPhase : ContDiff ℝ ∞ phase := by
+    rw [phaseExp]
+    have aff := ξ.contDiff.comp (contDiff_id.sub contDiff_const)
+    exact (contDiff_const.mul (Complex.ofRealCLM.contDiff.comp
+      ((contDiff_const.mul aff).div_const _))).cexp
+  have phaseNe (x : Model) : phase x ≠ 0 := by
+    rw [phaseExp]
+    exact Complex.exp_ne_zero _
+  let solution := fun (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)) (f : Xs) =>
+    ∀ y (q : K), P.ordinaryKernelAction j c t 2 A B y q+Complex.I*2*
+      ((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=f y q
+  let initial := fun p (A B : SchwartzMap Model ℂ) =>
+    p=0 → B=0 ∧ ∀ y, A y=scale*(physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))
+  have steps (p : ℕ) (f : Xs) :
+      ∃ (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)),
+        solution A B a b (if p=0 then 0 else f) ∧ initial p A B ∧ (p≠0 → price A B f) := by
+    by_cases zero : p = 0
+    · obtain ⟨A,a,b,value,exact₀,_⟩ :=
+        P.ordinary_double_kernel_start j c hc t scale T sectionRead
+      exact ⟨A,0,a,b,by simpa [solution,zero] using exact₀,fun _ => ⟨rfl,value⟩,fun no => (no zero).elim⟩
+    · obtain ⟨A,B,a,b,fee,_,_,paidHere⟩ :=
+        buy P j c hc t pos sel paid T sectionRead f
+      exact ⟨A,B,a,b,by simpa [solution,zero] using paidHere,
+        fun atStart => (zero atStart).elim,fun _ => fee⟩
+  choose retA retB retSmallA retSmallB solve seed cash using steps
+  have outgoing (p : ℕ) (f : Xs) :=
+    ordinary_outgoing_schwartz_step N₁ c d Ω op dom phase regPhase phaseNe β
+      (retA p f) (retB p f) (retSmallA p f) (retSmallB p f) (χ p)
+      (regχ p) (compact p) (held p) f regG imm
+  choose next support signed using outgoing
+  let realSrc : ℕ → Xs := Nat.rec (motive:=fun _ => Xs) 0 next
+  let src : Fin (L+1+1) → Xs := fun p => realSrc p.val
+  let A := fun p => retA p (realSrc p)
+  let B := fun p => retB p (realSrc p)
+  let a := fun p => retSmallA p (realSrc p)
+  let b := fun p => retSmallB p (realSrc p)
+  have atZero := seed 0 (realSrc 0) rfl
+  have solved (p : Fin (L+1)) : solution (A p.val) (B p.val) (a p.val) (b p.val) (src p.castSucc) := by
+    have eq : (if p.val=0 then (0:Xs) else realSrc p.val) = realSrc p.val := by
+      split
+      · rename_i same
+        rw [same] <;> rfl
+      · rfl
+    simpa only [A,B,a,b,src,Fin.val_castSucc,eq] using solve p.val (realSrc p.val)
+  have keep (p : Fin (L+1)) : tsupport (src p.succ : Model → K →L[ℝ] ℂ) ⊆
+      (fun y : Model => c+(d:ℝ) • y) ⁻¹' tsupport (χ p.val) :=
+    support p.val (realSrc p.val)
+  have evolves (p : Fin (L+1)) := signed p.val (realSrc p.val)
+  refine ⟨src,A,B,a,b,rfl,atZero.1,atZero.2,keep,?_,?_,?_⟩
+  · intro p nonzero
+    exact cash p.val (realSrc p.val) nonzero
+  · intro p
+    exact evolves p
+  · exact P.ordinary_double_kernel_path_readback std j c hc t d d.property L A B a b χ regχ src
+      solved evolves
+
+#print axioms exists_material_ordinary_kernel_series
+
 /-- Reprojecting the frozen test formed from the live kernel vector has an
 error with two vanishing factors, the change of projection and of original row. -/
 theorem ordinary_reprojected_kernel_drift
