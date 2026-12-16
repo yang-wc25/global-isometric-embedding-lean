@@ -13780,6 +13780,67 @@ theorem physicalDemandJetFee_at_entry {I:Type*} [Fintype I] (base:BufferedScalar
   exact law win center s small (family stage) grade metric₀ F regular μ μpos μsmall stage
     P.β P.beta_pos.le P.fine_width state phase wave standard.1 width.2 v (length.trans_le width.1)
 
+open GlobalEmbedding.Offline CriticalEmbedding.NewBatch09 in
+/-- Prepay the first (coarse) normalized demand in the original physical
+charts. This is the birth of the adaptive sequence, not an adjacent-band
+retune: no gain from a ratio of consecutive active widths is used. -/
+theorem exists_physicalDemandJetFee_at_history_birth {I:Type*} [Fintype I]
+    (base:BufferedScalarAtlas I n M) (win:MixedPriceGeometry base) (center:I→Model)
+    (s:{z:ℝ//0<z}) (small:(s:ℝ)≤1)
+    (family:ℕ→TransferBlock) (metric₀:Reference.Draft.Metric n M)
+    (F:M→CriticalEmbedding.E (criticalDim n))
+    (regular:ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
+    (μ:ℝ) (μpos:0<μ) (μsmall:μ≤1) (stage J:ℕ) (P:PhysicalFeedbackParameters n stage)
+    (flight:ℝ) (flightNN:0≤flight) (fee:ℕ→ℝ×ℝ)
+    (grade:(family stage).grade=Checks.outputGrade (blockExponent stage))
+    (exp:(family stage).ε=blockExponent stage/2048) :
+    0≤physicalDemandJetFee base stage J ∧
+    ∃ entry:{t:ℝ // 0<t}, ∀ (state:PhysicalIterationState (n:=n) (M:=M))
+      (phase:I→(ℕ⊕ℕ)→Model→ℝ) (wave:I→(ℕ⊕ℕ)→ℝ),
+      PhysicalIterationStandard base center s small family metric₀ F ((s:ℝ)*μ) stage state →
+      state.amplitude≤(entry:ℝ) →
+      let site:=physicalMixedSite base win center s small (family stage) metric₀ F regular
+        μ μpos μsmall stage P.β P.beta_pos.le P.fine_width state phase wave
+      let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
+        Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+      ∀ i,ForcingJet J v (site.chart i).target (site.obs i)
+        (chartTensorField (site.chart i) site.demand.val) (physicalDemandJetFee base stage J) := by
+  let C:=exists_physicalMixedSite_demand_forcingJet_bound (κ:=ℕ⊕ℕ) base
+    (Checks.outputGrade (blockExponent stage)) J
+  refine ⟨C.choose_spec.1,?_⟩
+  have threshold := fixedSourceThreshold_spec (K:=1) zero_le_one
+    (add_pos P.beta_pos P.eta_pos) (show 0<(1+flight)/128 by positivity)
+  let entry₀:=physicalSharedDensityEntry P flight base.radius fee J
+  have physical := physicalSharedDensityEntry_spec P flight base.radius fee J flightNN base.radius_pos
+  refine ⟨⟨min entry₀ _ ,lt_min physical.1 threshold.1⟩,?_⟩
+  intro state phase wave standard enter site v
+  let h:=state.amplitude
+  have hp:0<h:=state.positive
+  have field:=physical.2 h hp (enter.trans (min_le_left _ _))
+  have width:=(physicalObserverEntry_spec P flight base.radius flightNN base.radius_pos).2
+    h hp state.small.le field.1 state.incomingExponent (family stage).ε exp
+    state.width_le_one (standard.feedback_margin exp)
+  have rate : h^(P.β+P.η)≤(1+flight)/128 := by
+    simpa only [one_mul,one_pow,mul_one] using
+      threshold.2.2 h 1 hp (enter.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl 1 zero_le_one le_rfl
+  have scale : (v:ℝ)≤(1+flight)*h^(blockExponent stage/2-P.β-P.η)/128 := by
+    have coarse : (v:ℝ)=h^(blockExponent stage/2) := by
+      change Real.sqrt (h^blockExponent stage)=_
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+      congr 1 <;> ring
+    have clock : (blockExponent stage/2-P.β-P.η)+(P.β+P.η)=blockExponent stage/2 := by ring
+    have split : h^(blockExponent stage/2-P.β-P.η)*h^(P.β+P.η)=(v:ℝ) := by
+      rw [←Real.rpow_add hp,clock,coarse]
+    calc
+      (v:ℝ) = h^(blockExponent stage/2-P.β-P.η)*h^(P.β+P.η) := split.symm
+      _ ≤ h^(blockExponent stage/2-P.β-P.η)*((1+flight)/128) :=
+        mul_le_mul_of_nonneg_left rate (Real.rpow_nonneg hp.le _)
+      _ = _ := by ring
+  exact C.choose_spec.2 win center s small (family stage) grade metric₀ F regular μ μpos μsmall stage
+    P.β P.beta_pos.le P.fine_width state phase wave standard.1 width.2 v (scale.trans width.1)
+
+#print axioms exists_physicalDemandJetFee_at_history_birth
+
 /-- The initial reader is the fixed stress-coordinate read of the
 actual physical demand on every original selected room. -/
 theorem ReachedGaussianPartition.initial_from_physical_demand (order J:ℕ) (C:ℝ)
@@ -31205,6 +31266,195 @@ def chargedReferenceJacobianPrice {L₁:Type*} [Fintype L₁]
   max (measured_grid_transition_jets atlas windows 0).choose
     (compact_material_native_transition_price atlas.chart atlas.smoothChart windows.window
       (fun i=>(windows.closed i).isCompact) windows.inside 2).choose
+
+/-- The actual cotangent read at a shared owner reference. Its inverse is
+the derivative in the reverse charts on the very same physical point. The
+constant is the existing early owner-transition price. -/
+theorem charged_owner_cotangent_at_reference
+    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (o i : L) (z : Model)
+    (target : z ∈ (site.chart o).target)
+    (common : (site.chart o).symm z ∈ site.window i ∩ site.window o) :
+    let ob := site.chart o
+    let own := site.chart i
+    let back : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+    let reverse : Model → Model := (ob : M → Model) ∘ (own.symm : Model → M)
+    let B := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    ∃ transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      ‖transport.toContinuousLinearMap‖ ≤ B ∧ ‖transport.symm.toContinuousLinearMap‖ ≤ B ∧
+      (∀ ξ, transport ξ = ξ.comp (fderiv ℝ back z)) ∧
+      (∀ ξ, transport.symm ξ = ξ.comp (fderiv ℝ reverse (back z))) := by
+  intro ob own back reverse B
+  let windows : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+  let booked := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart
+    windows.window (fun k ↦ (windows.closed k).isCompact) windows.inside 2
+  have hbook : booked.choose ≤ B := le_max_right _ _
+  have source : ob.symm z ∈ own.source := site.inside i common.1
+  have ownTarget : back z ∈ own.target := own.map_source source
+  have same : own.symm (back z) = ob.symm z := own.left_inv source
+  have backPt : own.symm (back z) ∈ ob.source := by rw [same]; exact ob.map_target target
+  have backTarget : reverse (back z) = z := by
+    change ob (own.symm (back z)) = z
+    rw [same, ob.right_inv target]
+  have ho := original_mixed_chart_maximal (site:=site) o
+  have hi := original_mixed_chart_maximal (site:=site) i
+  let D := fderiv ℝ back z
+  let Dinv := fderiv ℝ reverse (back z)
+  let U : Set Model := ob.target ∩ (ob.symm : Model → M) ⁻¹' own.source
+  let V : Set Model := own.target ∩ (own.symm : Model → M) ⁻¹' ob.source
+  have openU : IsOpen U := ob.isOpen_inter_preimage_symm own.open_source
+  have openV : IsOpen V := own.isOpen_inter_preimage_symm ob.open_source
+  have atU : z∈U := ⟨target,source⟩
+  have atV : back z∈V := ⟨ownTarget,backPt⟩
+  have smoothBack : ContDiffOn ℝ ∞ back U := maximalTransition_contDiffOn hi ho
+  have smoothReverse : ContDiffOn ℝ ∞ reverse V := maximalTransition_contDiffOn ho hi
+  have diffBack : DifferentiableAt ℝ back z :=
+    (smoothBack.contDiffAt (openU.mem_nhds atU)).differentiableAt (by simp)
+  have diffReverse : DifferentiableAt ℝ reverse (back z) :=
+    (smoothReverse.contDiffAt (openV.mem_nhds atV)).differentiableAt (by simp)
+  have leftId : reverse ∘ back =ᶠ[𝓝 z] id := by
+    filter_upwards [openU.mem_nhds atU] with t ht
+    change ob (own.symm (own (ob.symm t)))=t
+    rw [own.left_inv ht.2,ob.right_inv ht.1]
+  have rightId : back ∘ reverse =ᶠ[𝓝 (back z)] id := by
+    filter_upwards [openV.mem_nhds atV] with t ht
+    change own (ob.symm (ob (own.symm t)))=t
+    rw [ob.left_inv ht.2,own.right_inv ht.1]
+  have left : Dinv.comp D = ContinuousLinearMap.id ℝ Model := by
+    have read := leftId.fderiv_eq
+    rw [fderiv_comp z diffReverse diffBack,fderiv_id] at read
+    exact read
+  have right : D.comp Dinv = ContinuousLinearMap.id ℝ Model := by
+    have diffBackAt : DifferentiableAt ℝ back (reverse (back z)) := backTarget.symm ▸ diffBack
+    have read := rightId.fderiv_eq
+    rw [fderiv_comp (back z) diffBackAt diffReverse,fderiv_id,backTarget] at read
+    exact read
+  have forwardPaid : ‖D‖ ≤ B := by
+    have cost := booked.choose_spec.2 i o (site.center i) (site.center o) site.scale site.smallScale
+      1 le_rfl (by decide) z target common
+    exact (by simpa only [D,back,ob,own,norm_iteratedFDeriv_one,pow_one] using cost :
+      ‖D‖ ≤ booked.choose).trans hbook
+  have backwardPaid : ‖Dinv‖ ≤ B := by
+    have both : own.symm (back z) ∈ windows.window o ∩ windows.window i := by
+      rw [same]
+      exact ⟨common.2,common.1⟩
+    have cost := booked.choose_spec.2 o i (site.center o) (site.center i) site.scale site.smallScale
+      1 le_rfl (by decide) (back z) ownTarget both
+    exact (by simpa only [Dinv,reverse,ob,own,norm_iteratedFDeriv_one,pow_one] using cost :
+      ‖Dinv‖ ≤ booked.choose).trans hbook
+  let pull : StrongDual ℝ Model →L[ℝ] StrongDual ℝ Model :=
+    (ContinuousLinearMap.compL ℝ Model Model ℝ).flip D
+  let push : StrongDual ℝ Model →L[ℝ] StrongDual ℝ Model :=
+    (ContinuousLinearMap.compL ℝ Model Model ℝ).flip Dinv
+  let transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model :=
+    { toLinearEquiv :=
+        { toFun := pull
+          invFun := push
+          map_add' := pull.map_add
+          map_smul' := pull.map_smul
+          left_inv := fun ξ ↦ by
+            apply ContinuousLinearMap.ext
+            intro v
+            change ξ (D (Dinv v)) = ξ v
+            exact congrArg (fun t : Model ↦ ξ t) (DFunLike.congr_fun right v)
+          right_inv := fun ξ ↦ by
+            apply ContinuousLinearMap.ext
+            intro v
+            change ξ (Dinv (D v)) = ξ v
+            exact congrArg (fun t : Model ↦ ξ t) (DFunLike.congr_fun left v) }
+      continuous_toFun := pull.continuous
+      continuous_invFun := push.continuous }
+  have Bnonneg : 0≤B := (norm_nonneg D).trans forwardPaid
+  refine ⟨transport,?_,?_,fun _↦rfl,fun _↦rfl⟩
+  · refine ContinuousLinearMap.opNorm_le_bound _ Bnonneg (fun ξ ↦ ?_)
+    change ‖ξ.comp D‖ ≤ B*‖ξ‖
+    rw [mul_comm]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left forwardPaid (norm_nonneg _))
+  · refine ContinuousLinearMap.opNorm_le_bound _ Bnonneg (fun ξ ↦ ?_)
+    change ‖ξ.comp Dinv‖ ≤ B*‖ξ‖
+    rw [mul_comm]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left backwardPaid (norm_nonneg _))
+
+/-- Pay the cotangent transport on the actual finite-clock common zone, before
+sampling any mark.  The chart of the reference lattice point and both closed
+atlas windows are the ones used by the packet. -/
+theorem ReachedGaussianPartition.charged_visible_scheduled_grid_cotangent
+    {Clock:Type*} [Fintype Clock] [DecidableEq Clock]
+    (step : Clock→{s:ℝ//0<s}) (slots:ℕ) (halo:ℝ)
+    (radius : ∀ i:↥E₀.labels, E₀.width i.val + halo < (R i.val).radius)
+    (inverseBound : ℝ) (one : 1≤inverseBound)
+    (paid : chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩ ≤ inverseBound) :
+    let Key:=Σt:Clock,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)×Fin slots
+    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    let own:=fun a:Key=>owner a.2.1.val
+    let zone:=chargedVisibleClusterZone site.chart own center
+      (fun a:Key=>(R a.2.1.val).packet.window) halo
+    ∃ coord:Key→Key→StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      (∀ a k,‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound) ∧
+      ∀ a k, k∈zone a →
+        ∀ ξ:StrongDual ℝ Model,
+        (if a=k then ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model) else
+          if ‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound then coord a k
+          else ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)) ξ =
+          ξ.comp (fderiv ℝ ((site.chart (own k):M→Model) ∘
+            ((site.chart (own a)).symm:Model→M)) (center a)) := by
+  classical
+  intro Key center own zone
+  have hit (a:Key) : center a∈Metric.closedBall (R a.2.1.val).center (E₀.width a.2.1.val) :=
+    (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
+  have bought (a k:Key) (live:k∈zone a) :
+      ∃ T:StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+        ‖T.symm.toContinuousLinearMap‖≤inverseBound ∧
+        ∀ ξ:StrongDual ℝ Model,
+          T ξ = ξ.comp (fderiv ℝ ((site.chart (own k):M→Model) ∘
+            ((site.chart (own a)).symm:Model→M)) (center a)) := by
+    have seen : (site.chart (own a)).symm (center a)∈(site.chart (own k)).source ∧
+        (site.chart (own k)) ((site.chart (own a)).symm (center a))∈(R k.2.1.val).packet.window ∧
+        dist (center k) ((site.chart (own k)) ((site.chart (own a)).symm (center a)))≤halo :=
+      (Finset.mem_filter.mp live).2
+    have origin := ((E₀.buffer a.2.1.val).2 (hit a))
+    let p:=(site.chart (own a)).symm (center a)
+    let z:=(site.chart (own k)) p
+    have length:dist z (R k.2.1.val).center≤E₀.width k.2.1.val+halo := by
+      have near:dist z (center k)≤halo:=by rw [dist_comm]; exact seen.2.2
+      exact (dist_triangle _ _ _).trans (by
+        linarith only [near,Metric.mem_closedBall.mp (hit k)])
+    have second:z∈(R k.2.1.val).active:=Metric.mem_ball.mpr (length.trans_lt (radius k.2.1))
+    have firstWindow : p∈site.window (own a):=
+      (interior_subset ((R a.2.1.val).source (subset_closure origin.1))).2
+    have secondWindow := (interior_subset ((R k.2.1.val).source (subset_closure second))).2
+    change (site.chart (own k)).symm z∈site.window (own k) at secondWindow
+    rw [show (site.chart (own k)).symm z=p from (site.chart (own k)).left_inv seen.1] at secondWindow
+    obtain ⟨T,_,bound,read,_⟩ := charged_owner_cotangent_at_reference site (own a) (own k)
+      (center a) origin.2 ⟨secondWindow,firstWindow⟩
+    exact ⟨T,bound.trans paid,read⟩
+  let I:=ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)
+  let coord (a k:Key) := if live:k∈zone a then (bought a k live).choose else I
+  have fit (a k:Key):‖(coord a k).symm.toContinuousLinearMap‖≤inverseBound := by
+    unfold coord
+    split
+    · exact (bought a k ‹_›).choose_spec.1
+    · change ‖ContinuousLinearMap.id ℝ (StrongDual ℝ Model)‖≤inverseBound
+      exact (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=StrongDual ℝ Model)).trans one
+  refine ⟨coord,fit,?_⟩
+  intro a k live ξ
+  by_cases eq:a=k
+  · subst k
+    rw [if_pos rfl]
+    have ht := ((E₀.buffer a.2.1.val).2 (hit a)).2
+    have localId : ((site.chart (own a):M→Model) ∘
+        ((site.chart (own a)).symm:Model→M)) =ᶠ[𝓝 (center a)] id := by
+      filter_upwards [(site.chart (own a)).open_target.mem_nhds ht] with y hy
+      exact (site.chart (own a)).right_inv hy
+    rw [localId.fderiv_eq, fderiv_id]
+    exact (ContinuousLinearMap.comp_id _).symm
+  · rw [if_neg eq,if_pos (fit a k)]
+    dsimp only [coord]
+    rw [dif_pos live]
+    exact (bought a k live).choose_spec.2 ξ
+
+#print axioms ReachedGaussianPartition.charged_visible_scheduled_grid_cotangent
 
 /-- Freeze the change between the two owners at the first registered center.
 The observer-to-first-owner map is evaluated at its actual point. The Hessian
