@@ -7712,6 +7712,32 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes
 
 
+
+/-- This independent observer is selected from the actual sampler, the
+canonical block grade, and the two native operator rectangles. There is
+no dependence on a failed state, a booked node, or the scalar flight. -/
+noncomputable def ordinaryChargedReturnObserver (Vg : Type) [NormedAddCommGroup Vg]
+    [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg] (dim : ℕ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) : ℕ :=
+  let visits:=2*nativeGridFeedbackDepth n stage+2
+  let output:=Checks.outputGrade (blockExponent (stage+1))
+  let base:=8*(output+1)+1
+  let pTail:=registeredRoomThinMoments stage visits par.β (par.η+7*(blockExponent stage/5120))
+  let request:=ordinaryNativeProfileLadder
+    (ordinaryEarlyInverseRequest (n:=n) (M:=M) Vg dim)
+    (ordinaryEarlyActionRequest (n:=n) (M:=M) Vg dim)
+  historyProfileOrder request pTail base (visits+1)+2
+
+theorem ordinaryChargedReturnObserver_positive (Vg : Type) [NormedAddCommGroup Vg]
+    [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg] (dim : ℕ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) :
+    1≤ordinaryChargedReturnObserver (M:=M) Vg dim par := by
+  unfold ordinaryChargedReturnObserver
+  omega
+
+#print axioms ordinaryChargedReturnObserver
+#print axioms ordinaryChargedReturnObserver_positive
+
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
@@ -7732,14 +7758,14 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     let inverse := ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
     let action := ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
     ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-      (angle:par.η<blockExponent stage/400000)
-      (ℓ m : ℕ),
-      let J:=8*(m+1)
-      ∀ (grade : ℕ→ℕ) (need pTail : ℕ)
-      (hiOrder:∀ p,J+1≤grade p) (velOrder:J+2≤need+2)
-      (hgrades : ∀ p≤ℓ+1, grade p≤need)
-      (ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p)
-      (moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β),
+      (angle:par.η<blockExponent stage/400000),
+    let ℓ:=2*nativeGridFeedbackDepth n stage+1
+    let m:=Checks.outputGrade (blockExponent (stage+1))
+    let J:=8*(m+1)
+    let pTail:=registeredRoomThinMoments stage (ℓ+1) par.β (par.η+7*(blockExponent stage/5120))
+    let request:=ordinaryNativeProfileLadder inverse action
+    let grade:=fun p:ℕ↦historyProfileOrder request pTail (J+1) (ℓ+1-p)
+    let need:=historyProfileOrder request pTail (J+1) (ℓ+2)
     let cG := (scale:ℝ)^2*α₀^2
     let G₀ := (scale:ℝ)*max L₀ 1
     let R₀ := (∑ k:Fin qFrame,‖physicalNormalColumnRead j₀ k‖)*rowFee
@@ -7927,7 +7953,19 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
   have buy := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
-  intro stage par angle ℓ m J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal
+  intro stage par angle ℓ m J pTail request grade need cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal
+  have paidOrders := ordinary_native_profile_ladder_paid inverse action pTail (J+1) (ℓ+1)
+  have hgrades (p:ℕ) (_:p≤ℓ+1) : grade p≤need := paidOrders.1 p
+  have ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p :=
+    paidOrders.2
+  have chain := history_profile_chain request pTail (J+1) (ℓ+1)
+  have hiOrder (p:ℕ) : J+1≤grade p := (chain.2.1 p).1
+  have velOrder : J+2≤need+2 := by
+    have high := (hiOrder 0).trans (hgrades 0 (Nat.zero_le _))
+    omega
+  have moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β :=
+    (registered_room_thin_moments stage (ℓ+1) par.β
+      (par.η+7*(blockExponent stage/5120)) par.beta_pos).1.le
   have imm:0<cG := mul_pos (sq_pos_of_pos scale.property) (sq_pos_of_pos αpos)
   have g0:0≤G₀ := mul_nonneg scale.property.le (zero_le_one.trans (le_max_right _ _))
   have r0:0≤R₀ := mul_nonneg (Finset.sum_nonneg fun _ _↦norm_nonneg _) rowNN
