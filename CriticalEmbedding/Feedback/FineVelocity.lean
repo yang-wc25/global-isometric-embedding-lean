@@ -95,7 +95,7 @@ returned weight agrees with the doubled visit clock at the original band. -/
 theorem registered_weighted_return_velocity
     {J ℓ k : ℕ} (par : PhysicalFeedbackParameters n k)
     (fee solution : Fin (ℓ+1)→ℝ) (nf : ∀p,0≤fee p) (ns : ∀p,0≤solution p)
-    (initial : ℝ) (start : 0≤initial) (P freq : ℝ) (np : 0≤P)
+    (initial : ℝ) (start : 0 ≤ initial) (P freq : ℝ) (np : 0 ≤ P)
     (h : ℝ) (hp : 0<h) (unit : h≤1)
     (e : OpenPartialHomeomorph M X) (chart : e ∈ maximalAtlas IM ∞ M)
     (F H : ℕ→M→Y) (d b : Pos) (short : (b:ℝ)≤1)
@@ -136,7 +136,7 @@ theorem registered_weighted_return_velocity
     have rePaid:=ForcingJet.scale op Subset.rfl mag hre
     have imPaid:=ForcingJet.scale op Subset.rfl mag him
     have eq : (mag*P)*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val) =
-        |mag|*(P*(b:ℝ)^2*(solution i*h^(-par.η)*vals i.val)) := by
+        |mag| * (P * (b:ℝ)^2 * (solution i * h^(-par.η) * vals i.val)) := by
       rw [abs_of_nonneg magNN]
       ring
     refine ⟨mag • re,mag • im,?_,?_,?_⟩
@@ -154,14 +154,14 @@ theorem registered_weighted_return_velocity
     change materialIntegerPhase (label a) φ wave y = carrier y
     rw [named]
     have dpos : (d:ℝ)^2≠0 := (sq_pos_of_pos d.property).ne'
-    have phaseValue : φ key y / wave key = (2:ℝ)*ξ (y-c)/(b:ℝ)^2 := by
+    have phaseValue : φ key y / wave key = (2:ℝ)*(ξ (y-c)/(b:ℝ)^2) := by
       rw [letter hy,waveEq,clock]
       field_simp [dpos] <;> ring
     dsimp only [carrier]
     rw [congrFun (integer_carrier_product_eq_exp (Finsupp.single key (1:ℤ)) φ wave) y,
       congrFun (integer_carrier_product_eq_exp (Finsupp.single () (2:ℤ))
         (fun _ : Unit=>fun t=>ξ (t-c)) (fun _=>(b:ℝ)^2)) y]
-    simp [phaseValue]
+    simp [phaseValue, show (2:ℤ) ≠ 0 by norm_num, mul_div_assoc, mul_comm Complex.I]
   have bought:=registered_fine_slow_velocity_sharp (J:=J) par fee solution nf ns initial start
     (mag*P) freq (mul_nonneg magNN np) h hp unit e chart U V b short c ξ hf op target rows
   have original:=registered_fine_values_sharp par fee solution nf ns h initial hp unit start
