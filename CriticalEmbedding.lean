@@ -1453,9 +1453,10 @@ theorem exists_ordinary_offset_wide_room_of_geometry
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
       (frequency:‖(P.original slot).frequency
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (lateScale:ℝ) (latePos:0<lateScale) (lateOne:lateScale≤1)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M))
         N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
-        O (closedBall c (b:ℝ)) b b (J+2) cG G₀ R₀ R_B F₀ E₀),
+        O (closedBall c (b:ℝ)) b b (J+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀),
     let Π := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
     ForcingJet J b O (closedBall c (b:ℝ)) Π H ∧
     ForcingJet (J+1) b O (closedBall c (b:ℝ)) (fderiv ℝ Π) D ∧
@@ -1470,21 +1471,23 @@ theorem exists_ordinary_offset_wide_room_of_geometry
           (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
   obtain ⟨H,D,hH,hD,buy⟩ := Convergence.ReachedNormal.exists_paid_material_projection_jets
     (q:=dim₀) tensor met positive (J+1) R₀ R_B r0
-  obtain ⟨C,hC,conn⟩ := PhysicalSourceRowGeometry.constant_stress_jets_from_position
+  let C := constantStressPositionPrice tensor J cG G₀
+  have conn := PhysicalSourceRowGeometry.constant_stress_jets_from_prepaid_scale
     (k:=dim₀) tensor J cG G₀ imm g0
+  have hC : 0≤C := conn.1
   let K := (2:ℝ)^(J+2)*Fχ*ordinaryWideRoomJetPrice tensor J H D (C*V) V ν
   have kn : 0≤K := mul_nonneg (mul_nonneg (by positivity) cutNN)
     (ordinaryWideRoomJetPrice_nonneg tensor J hH hD (mul_nonneg hC v0) v0 ν0)
   refine ⟨K,H,D,kn,hH,hD,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress slot c t q fixed σpos σunit b F₀ E₀ O I
-    op hi hc inside domain κ support flat cut d hd fit small right frequency geo
+    op hi hc inside domain κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo
   let G := F₁ ∘ (chart.symm:X→M)
   let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)
   let B := physicalMaterialShapeRow tensor σ₁ G N₁.frame str
   let Z := closedBall c (b:ℝ)
   let proj := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
   let trueProj := fun x ↦ metricKernelProjection met (B x)
-  have scene := buy b small σ₁ cG G₀ F₀ E₀ G N₁.frame str O Z op inside geo
+  have scene := buy b small σ₁ (lateScale^2*cG) (lateScale*G₀) F₀ E₀ G N₁.frame str O Z op inside geo
   have same : EqOn proj trueProj O := by
     intro x hx
     have row := normalChart_physical_shape N₁ x (domain hx)
@@ -1501,7 +1504,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
   let β := (P.original slot).angular.right (c,(P.original slot).offset c+P.samplingRadius • t.val)
   have paid (i : Fin 2) : ForcingJet J b O Z (homogeneousStress N₁.stress G
       (fun _ ↦ (InnerProductSpace.toDual ℝ X).symm (β i))) ((C*V)/(b:ℝ)) := by
-    have original := conn b σ₁ σpos σunit G N₁.frame str O Z op inside R₀ R_B F₀ E₀
+    have original := conn.2 lateScale latePos lateOne b σ₁ σpos σunit G N₁.frame str O Z op inside R₀ R_B F₀ E₀
       (geo.lower (Nat.le_succ _)) ((InnerProductSpace.toDual ℝ X).symm (β i))
     rw [stress]
     refine original.increase (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hC) b.property.le)
@@ -1980,9 +1983,10 @@ theorem exists_ordinary_double_tape_room_receipts
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
       (frequency:‖(P.original slot).frequency
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (lateScale:ℝ) (latePos:0<lateScale) (lateOne:lateScale≤1)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
         (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
-        (J+2) cG G₀ R₀ R_B F₀ E₀)
+        (J+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀)
       (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
       (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
       (gate:∀ p, ForcingJet (J+1) bχ univ univ (χ p) Cχ)
@@ -2072,11 +2076,13 @@ theorem exists_ordinary_double_tape_room_receipts
     (M:=M) (dim₀:=dim₀) tensor met positive J cG G₀ R₀ R_B V ν Fκ imm g0 r0 v0 ν0 cutNN
   obtain ⟨MP,mn,complement⟩ := exists_material_ordinary_complement_rectangle
     (M:=M) (qFrame:=dim₀) tensor met positive R₀ R_B r0 J first
-  obtain ⟨F,fn,charge⟩ := PhysicalSourceRowGeometry.constant_stress_jets_from_position
+  let F := constantStressPositionPrice tensor J cG G₀
+  have charge := PhysicalSourceRowGeometry.constant_stress_jets_from_prepaid_scale
     (k:=dim₀) tensor J cG G₀ imm g0
+  have fn : 0≤F := charge.1
   refine ⟨K,MP,H,F,kn,mn,hn,fn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
-    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    op hi hc inside visible κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo
     L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β readback
     p q y k l hk hl x pos neg rem₁ rem₂ rect axis read drift driftPrice
   have value := readback p y q
@@ -2084,7 +2090,7 @@ theorem exists_ordinary_double_tape_room_receipts
     ⟨(gate p.val).smooth,(gate p.val).smooth.of_le (by simp),(gate p.val).budget.2.1,
       fun k hk v hv ↦ (gate p.val).budget.2.2 k (hk.trans (Nat.le_succ _)) v hv⟩
   have buy₀ := taylor P stress slot c t q fixed σpos σunit b F₀ E₀ op hi hc inside
-    (fun v hv ↦ P.inDomain (visible hv)) κ support flat cut d hd fit small right frequency geo
+    (fun v hv ↦ P.inDomain (visible hv)) κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo
   have cutLow : ForcingJet J b O (closedBall c (b:ℝ)) κ Fκ :=
     ⟨cut.smooth,cut.smooth.of_le (by simp),cut.budget.2.1,
       fun k hk v hv ↦ cut.budget.2.2 k (by omega) v hv⟩
@@ -2110,7 +2116,7 @@ theorem exists_ordinary_double_tape_room_receipts
         (mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hs) dNN) Kq) rectNN)
   · intro g
-    exact complement P stress b O (closedBall c (b:ℝ)) b cG G₀ F₀ E₀ op
+    exact complement P stress b O (closedBall c (b:ℝ)) b (lateScale^2*cG) (lateScale*G₀) F₀ E₀ op
       (convex_closedBall c _) inside visible (fun v _ ↦ congrFun fixed v) small
       (geo.lower (show J≤J+2 by omega)) slot c (mem_closedBall_self b.property.le) t d hd fit
       (χ p.val) bχ Cχ lowGate (wideGate p.val) g k q y l hl
@@ -2126,7 +2132,7 @@ theorem exists_ordinary_double_tape_room_receipts
   · intro Π S mix ca cb pp sp
     have scene : ∀ i, ForcingJet J b O (closedBall c (b:ℝ)) (S i) (F/(b:ℝ)) := by
       intro i
-      have original := charge b σ₁ σpos σunit G N₁.frame
+      have original := charge.2 lateScale latePos lateOne b σ₁ σpos σunit G N₁.frame
         (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) op inside
         R₀ R_B F₀ E₀ (geo.lower (Nat.le_succ _)) (axis i)
       have ones : ‖axis i‖=1 := axis.orthonormal.norm_eq_one i
@@ -2625,9 +2631,10 @@ theorem exists_ordinary_double_tape_one_step
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
       (frequency:‖(P.original slot).frequency
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (lateScale:ℝ) (latePos:0<lateScale) (lateOne:lateScale≤1)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
         (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
-        (J+2) cG G₀ R₀ R_B F₀ E₀)
+        (J+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀)
       (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
       (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
       (gate:∀ p, ForcingJet (J+1) bχ univ univ (χ p) Cχ)
@@ -2677,7 +2684,7 @@ theorem exists_ordinary_double_tape_one_step
   have cn : 0≤C := by dsimp only [C]; positivity
   refine ⟨C,cn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
-    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    op hi hc inside visible κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo
     L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β readback
     p k l pTail T hk hl tn tail wideAB wideC driftC tailAB tailC
   let x := fun v:X ↦ c+d • v
@@ -2708,7 +2715,7 @@ theorem exists_ordinary_double_tape_one_step
   let qn := ‖q.val‖
   have qNN : 0≤qn := norm_nonneg _
   have receipts := book P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible
-    κ support flat cut d hd fit small right frequency geo L A B a z χ bχ gateFit gate op₀ plateau
+    κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo L A B a z χ bχ gateFit gate op₀ plateau
     innerGate wideGate src readback p q y k l hk hl
   obtain ⟨realized,priceAB,priceDrift,priceCut,priceCA,priceCB,priceCC,priceColumns⟩ := receipts
   let rem := fun (sign:ℝ) (f:SchwartzMap X ℂ) ↦
@@ -3996,9 +4003,10 @@ theorem exists_ordinary_double_tape_one_step_uniform
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
       (frequency:‖(P.original slot).frequency
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (lateScale:ℝ) (latePos:0<lateScale) (lateOne:lateScale≤1)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
         (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
-        (need+2) cG G₀ R₀ R_B F₀ E₀)
+        (need+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀)
       (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
       (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
       (gate:∀ p, ForcingJet (need+1) bχ univ univ (χ p) Cχ)
@@ -4035,7 +4043,7 @@ theorem exists_ordinary_double_tape_one_step_uniform
   let C : ℝ := ∑ J∈Finset.range (need+1),Cₛ J
   refine ⟨C,Finset.sum_nonneg (fun J _ ↦ Cnon J),?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
-    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    op hi hc inside visible κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo
     L A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β readback
     p J k l pTail T one high hk hl tn tail wideAB wideC driftC tailAB tailC
   have lowCut : ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ Fκ :=
@@ -4047,7 +4055,7 @@ theorem exists_ordinary_double_tape_one_step_uniform
   have oneStep := (exists_ordinary_double_tape_one_step (M:=M) (dim₀:=dim₀)
     tensor met positive J one cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 cutNN χNN).choose_spec.2
   have bought := oneStep P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible
-    κ support flat lowCut d hd fit small right frequency (geo.lower (by omega)) L A B a z χ bχ
+    κ support flat lowCut d hd fit small right frequency lateScale latePos lateOne (geo.lower (by omega)) L A B a z χ bχ
     gateFit lowGate op₀ plateau innerGate wideGate src readback p k l pTail T hk hl tn tail
   have enable : Cₛ J≤C := Finset.single_le_sum (fun s _ ↦ Cnon s) (Finset.mem_range.mpr (by omega))
   have AB : 0≤wideAB := add_nonneg
@@ -4246,7 +4254,8 @@ theorem MaterialHaarRoom.exists_wide_w1_profile_callback_of_tape
       fun k hk x hx ↦ cut.budget.2.2 k hk x trivial⟩
   have good : c∈Metric.closedBall c (u:ℝ) := Metric.mem_closedBall_self u.property.le
   obtain ⟨_,jetD,_⟩ := projAt P stressAt j c t (0:K) fixed σpos σunit u F₀ E₀ op hi cI inside
-    (visible.trans P.inDomain) κ supp wide1 cutLocal b b.property bu uUnit right freq geo
+    (visible.trans P.inDomain) κ supp wide1 cutLocal b b.property bu uUnit right freq 1 one_pos le_rfl
+    (by simpa only [one_pow,one_mul] using geo)
   have dp : ‖fderiv ℝ (fun x ↦ metricKernelProjection (N.metric x) (N.row x)) c‖≤D := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
       using jetD.budget.2.2 0 (Nat.zero_le _) c good
@@ -4308,7 +4317,8 @@ theorem MaterialHaarRoom.exists_wide_w1_profile_callback_of_tape
     ac realPiece (by
       intro p J k l first high hk hl
       exact oneStep P stressAt std j c hc t fixed σpos σunit u F₀ E₀ op hi cI inside visible
-        κ supp wide1 cutLocal b b.property bu uUnit right freq geo ℓ A B a z χ b le_rfl χjets
+        κ supp wide1 cutLocal b b.property bu uUnit right freq 1 one_pos le_rfl
+        (by simpa only [one_pow,one_mul] using geo) ℓ A B a z χ b le_rfl χjets
         hi₀ flat χin χwide src readback p J k l pTail T first high hk hl tn tail)
     (by simpa only [mul_div_assoc] using entry)
   exact ⟨src,A,B,a,z,srcZero,zero,start,readback,evolves,allPaid⟩
@@ -5410,9 +5420,10 @@ theorem exists_ordinary_double_tape_one_step_at_profile
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
       (frequency:‖(P.original slot).frequency
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (lateScale:ℝ) (latePos:0<lateScale) (lateOne:lateScale≤1)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
         (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
-        (need+2) cG G₀ R₀ R_B F₀ E₀)
+        (need+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀)
       (A B:SchwartzMap X ℂ) (a z:SchwartzMap X (StrongDual ℝ X))
       (χ:X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
       (gate:ForcingJet (need+1) bχ univ univ χ Cχ)
@@ -5440,11 +5451,11 @@ theorem exists_ordinary_double_tape_one_step_at_profile
     tensor met positive need cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 cutNN χNN
   refine ⟨C,nn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
-    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    op hi hc inside visible κ support flat cut d hd fit small right frequency lateScale latePos lateOne geo
     A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β read
     J k l pTail T first high hk hl tn tail
   exact use P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible κ support flat cut
-    d hd fit small right frequency geo 0 (fun _↦A) (fun _↦B) (fun _↦a) (fun _↦z) (fun _↦χ)
+    d hd fit small right frequency lateScale latePos lateOne geo 0 (fun _↦A) (fun _↦B) (fun _↦a) (fun _↦z) (fun _↦χ)
     bχ gateFit (fun _↦gate) op₀ (fun _↦plateau) (fun _↦innerGate) (fun _↦wideGate)
     (fun _↦src) (fun _↦read) (0:Fin (0+1)) J k l pTail T first high hk hl tn tail
 
@@ -5580,9 +5591,10 @@ theorem exists_paid_first_material_returns
       (flat:∀x∈I,κ x=1) (cut:ForcingJet (need+2) b O (closedBall c (b:ℝ)) κ Fκ)
       (right:‖(P.original slot).angular.right (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
       (frequency:‖(P.original slot).frequency (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (lateScale:ℝ) (latePos:0<lateScale) (lateOne:lateScale≤1)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁∘(chart.symm:X→M))
         N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
-        O (closedBall c (b:ℝ)) b b (need+2) cG G₀ R₀ R_B F₀ E₀)
+        O (closedBall c (b:ℝ)) b b (need+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀)
       (α:X→ℝ) (amp:ForcingJet (need+1) b univ univ α αCost)
       (χ:ℕ→X→ℝ) (gate:∀ p,ForcingJet (need+1) d univ univ (χ p) Cχ)
       (plateau:∀ p,∀ y∈I₀,χ p y=1) (inner:∀ p,tsupport (χ p)⊆I)
@@ -5609,7 +5621,7 @@ theorem exists_paid_first_material_returns
   let C := K+Added
   refine ⟨C,add_nonneg kN addNN,?_⟩
   intro Host law body F₁ chart σ₁ N yc P stress std slot c hcP t fixed σpos σunit d b fit bUnit
-    F₀ E₀ O I I₀ op hi hi₀ hc inside visible κ supp flat cut right frequency geo α amp χ gate
+    F₀ E₀ O I I₀ op hi hi₀ hc inside visible κ supp flat cut right frequency lateScale latePos lateOne geo α amp χ gate
     plateau inner wide T tNN tail ℓ A B a z src plain pRead read p grade J k l jone jNeed kJ lJ atGrade gradeNeed budget bNN profiles
   let R := 4*(2:ℝ)^need+4*((need+1:ℕ):ℝ)
   have rNN : 0≤R := by dsimp only [R]; positivity
@@ -5621,7 +5633,7 @@ theorem exists_paid_first_material_returns
       (j₀ l₀ : ℕ) (h₁:j₀≤J) (h₂:l₀≤J) :
       SchwartzMap.seminorm ℝ j₀ l₀ output≤K*((d:ℝ)/b+T)*R*budget := by
     have raw := oneStep P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible κ
-      supp flat cut d d.property fit bUnit right frequency geo (A v) (B v) (a v) (z v) (χ v)
+      supp flat cut d d.property fit bUnit right frequency lateScale latePos lateOne geo (A v) (B v) (a v) (z v) (χ v)
       d le_rfl (gate v) hi₀ (plateau v) (inner v) (wide v) output read J j₀ l₀ pTail T jone jNeed h₁ h₂ tNN tail
     have receipts := ordinary_native_profile_return_rectangles pay atGrade h₁
     have widePaid : (4*(2:ℝ)^grade+4*(J+1))*budget≤R*budget := by
@@ -5639,7 +5651,7 @@ theorem exists_paid_first_material_returns
       (mul_le_mul_of_nonneg_left (receipts.2.trans thinPaid) tNN)) kN).trans_eq (by ring)
   by_cases zero : p.val=0
   · obtain ⟨proj,_,_⟩ := geometry P stress slot c t (0:(N.row c).ker) fixed σpos σunit b F₀ E₀
-      op hi hc inside (visible.trans P.inDomain) κ supp flat cut d d.property fit bUnit right frequency geo
+      op hi hc inside (visible.trans P.inDomain) κ supp flat cut d d.property fit bUnit right frequency lateScale latePos lateOne geo
     have proj' : ForcingJet J b O (closedBall c (b:ℝ))
         (fun x↦metricKernelProjection (N.metric x) (N.row x)) Proj :=
       ⟨proj.smooth,proj.smooth.of_le (by simp),pN,
@@ -5767,10 +5779,10 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
       (let T := mixedStressRangeSection N.stress (N.row c) ξ
        ‖T‖ ≤ sectionFee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse abCost P j c hc t ε (some T)) →
       materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1) →
-      ∀ (F₀ E₀ : ℝ),
+      ∀ (lateScale:ℝ),0<lateScale→lateScale≤1→∀ (F₀ E₀ : ℝ),
       PhysicalSourceRowGeometry stress site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
         N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
-        O (Metric.closedBall c (u:ℝ)) u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+        O (Metric.closedBall c (u:ℝ)) u u (need+2) (lateScale^2*cG) (lateScale*G₀) R₀ R_B F₀ E₀ →
       ∃ (src : Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ))
         (A B : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
         src 0=0 ∧ B 0=0 ∧
@@ -5839,7 +5851,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
   refine ⟨initial,fee,solution,enter,init,paid,?_⟩
   intro idx fi Host law body radius site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth
     bumps siteSmall i order step slot atoms l P N yc key j c t α hc field pt ξ h ε b O χ weighted H₀ Q chirp K
-    physics tests pair U loss std hc6 testPaid lossPaid right freq gauss tape ampCost F₀ E₀ geo
+    physics tests pair U loss std hc6 testPaid lossPaid right freq gauss tape ampCost lateScale latePos lateOne F₀ E₀ geo
   have stressAt : N.stress=stress := (R i.val).tensor_eq
   have fixed : N.metric=fun _↦met := (R i.val).metric_eq
   have visible : O⊆P.window := by
@@ -5912,7 +5924,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
       fun k hk x hx ↦ cut.budget.2.2 k hk x trivial⟩
   have good : c∈Metric.closedBall c (u:ℝ) := Metric.mem_closedBall_self u.property.le
   obtain ⟨_,jetD,_⟩ := projAt P stressAt j c t (0:K) fixed σpos σunit u F₀ E₀ op hi cI inside
-    (visible.trans P.inDomain) κ supp wide1 cutLocal b b.property bu uUnit right freq geo
+    (visible.trans P.inDomain) κ supp wide1 cutLocal b b.property bu uUnit right freq lateScale latePos lateOne geo
   have dp : ‖fderiv ℝ (fun x ↦ metricKernelProjection (N.metric x) (N.row x)) c‖≤D := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
       using jetD.budget.2.2 0 (Nat.zero_le _) c good
@@ -5987,7 +5999,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
       have high : J≤need := (show J≤grade p.val by omega).trans (hgrades _ p.isLt.le)
       obtain ⟨hk,hl⟩ := ordinary_native_source_order_of_mem inverse action hit
       have bill := oneStep P stressAt std j c hc t fixed σpos σunit b u bu uUnit F₀ E₀ op hi hi₀ cI
-        inside visible κ supp wide1 cutLocal right freq geo α amp χ χjets flat χin χwide T tn tail
+        inside visible κ supp wide1 cutLocal right freq lateScale latePos lateOne geo α amp χ χjets flat χin χwide T tn tail
         ℓ A B a z src plain plainRead readback p (grade p.val) J k l
         (le_max_left _ _) high hk hl step (hgrades _ p.isLt.le) budget bNN paid
       refine bill.trans ?_
@@ -9264,15 +9276,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
       (ladder:∀q<ℓ+1,ordinaryNativeProfileSourceOrder inverse action (grade (q+1))+2+pTail≤grade q)
       (moments:blockExponent stage/640≤(pTail:ℝ)*par.β)
       (cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice:ℝ)
-      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (fastImm:0<fastCG) (fastNonneg:0≤fastG)
-      (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (fastImm:0<fastCG) (fastNonneg:0≤fastG),
+    ∃ (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos),
+      0≤initial ∧ (∀q,0≤solution q ∧ solution q≤fee q) ∧
+      ∀ (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
       (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
       (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
       (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀),
-    ∃ (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos),
-      0≤initial ∧ (∀q,0≤solution q ∧ solution q≤fee q) ∧
       installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ J grade need pTail
-        cG G₀ R₀ R_B fastCG fastG fastR fastInv row invoice ag win centers scale scaleSmall blocks metric
+        ((scale:ℝ)^2*cG) ((scale:ℝ)*G₀) R₀ R_B fastCG fastG fastR fastInv row invoice ag win centers scale scaleSmall blocks metric
         Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution enter := by
   intro inverse action
   obtain ⟨cost,costNN,tapes⟩:=
@@ -9280,7 +9292,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
   have buy:=ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost costNN sectionFee sectionNN αCost αNN floor cap lower upper
   intro stage par angle ℓ J grade need pTail high hgrades ladder moments cG G₀ R₀ R_B fastCG fastG fastR fastInv
-    rowFee invoice imm g0 r0 fastImm fastNonneg ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos
+    rowFee invoice imm g0 r0 fastImm fastNonneg
   let V:=Real.sqrt (Real.sqrt ((1+r)^n))*gramFee
   let ν:=(1+r)*gramFee
   let marks:=(1+r)^2*gramFee
@@ -9294,6 +9306,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
   let enter:OffsetPos:=⟨min (enterProfile:ℝ) (min (enterStart:ℝ) enterMatch),
     lt_min enterProfile.property (lt_min enterStart.property enterMatch.property)⟩
   refine ⟨initial,fee,solution,enter,init,paid,?_⟩
+  intro ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos
   unfold OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead
   intro pCurrent phase wave analytic site owner R partition trace h1 henter σpos σunit Clock _ d bandExp coarse exactWidth clock u uUnit width roomWidth bumps siteSmall
     rows steps order degree slots arity shape packets halo haloNN Node center own zone ratio draw safe std gauss cut admitted
@@ -9309,7 +9322,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
     left q
   obtain ⟨src,A,B,a,z,zeroSrc,zeroB,start,srcSupport,nested,wideB,unitB,thin,gain,χwide,readback,evolves,sourceFee,profiles⟩:=
     use site owner R partition h1 (henter.trans (min_le_left _ _)) σpos σunit d₀ u uUnit (clock band) width roomWidth bumps scaleSmall
-      i order thisStep slot atoms l (std i) close inside lossAt right freq (gauss i) row amp F₀ E₀ geo
+      i order thisStep slot atoms l (std i) close inside lossAt right freq (gauss i) row amp (scale:ℝ) scale.property scaleSmall F₀ E₀ geo
   have live:c∈(R i.val).active:=
     ((partition.buffer i.val).2
       ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) thisStep _).mp key.2.property)).1
@@ -9321,7 +9334,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_charged_profile_node
   have actualGeometry:
       PhysicalSourceRowGeometry N.stress site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
         N.frame (fun _ : X=>ContinuousLinearMap.id ℝ (E qFrame))
-        O (Metric.closedBall c (u:ℝ)) u u (need+2) cG G₀ R₀ R_B F₀ E₀:=by
+        O (Metric.closedBall c (u:ℝ)) u u (need+2) ((scale:ℝ)^2*cG) ((scale:ℝ)*G₀) R₀ R_B F₀ E₀:=by
     rw [(R i.val).tensor_eq]
     exact geo
   obtain ⟨F,H,plainF,plainH,placed,plain,projected⟩:=
@@ -13612,7 +13625,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       packets halo haloNN safe std gauss band i slot l
     obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,narrow,gainWidth,χwide,readback,evolves,sourceFee,profiles⟩ :=
       use site owner R partition h1 (he.trans (min_le_left _ _)) σpos σunit d u uUnit clock width roomWidth bumps scaleSmall
-        i order (step band) slot atoms l (std i) hc6 sameLeft paidLoss right freq (gauss i) tape ampCost 2 1 geo
+        i order (step band) slot atoms l (std i) hc6 sameLeft paidLoss right freq (gauss i) tape ampCost 1 one_pos le_rfl 2 1
+        (by simpa only [one_pow,one_mul] using geo)
     have enterStartAt : h≤(enterStart:ℝ) :=
       (he.trans (min_le_right _ _)).trans (min_le_left _ _)
     have enterMatchAt : p.amplitude≤(enterMatch:ℝ) :=
@@ -15963,12 +15977,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       (q:=qFrame) j₀ met positive (need+1) R₀ R_B r0
   obtain ⟨enterProject,projectEntry⟩ := native_return_projection_entry stage ((2*projectFee+1)*derFee)
     (mul_nonneg (by linarith only [projectNN]) derNN)
-  obtain ⟨initial,fee,solution,profileEnter,init,paid,profileRead⟩ :=
+  obtain ⟨initial,fee,solution,profileEnter,init,paid,profileAt⟩ :=
     installedBank.prepaid_scheduled_charged_profile_nodes rPos positive enterA sectionNN sectionPay gramNN gramPay
       αCost αNN floor cap lower upper par angle ℓ receiver grade need pTail hiOrder hgrades ladder moments
-      cG G₀ R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee imm g0 r0 (sq_pos_of_pos αpos)
-      (zero_le_one.trans (le_max_right _ _)) ag win centers scale scaleSmall blocks metric Fstar smooth
-      μ L₀ α₀ guard μpos μunit αpos
+      (α₀^2) (max L₀ 1) R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee (sq_pos_of_pos αpos)
+      (zero_le_one.trans (le_max_right _ _)) r0 (sq_pos_of_pos αpos) (zero_le_one.trans (le_max_right _ _))
+  let profileRead:=profileAt ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos
   obtain ⟨testFee,testNN,testBuy⟩ := exists_native_return_test_jets (S:=S) (n:=n) m projectFee projectNN
   let terminalBase := registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial (ℓ+1)
   have feeNN (p:Fin (ℓ+1)) : 0≤fee p := (paid p).1.trans (paid p).2
