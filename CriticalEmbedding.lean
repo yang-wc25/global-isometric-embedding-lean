@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.PhysicalChargedDouble
 import CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold
+import CriticalEmbedding.Endpoint.PrimaryFeedbackAssembly
 import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
 import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
@@ -9117,6 +9118,124 @@ theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserver.prepay_fu
 
 end InstalledNativeObserver
 
+
+/-- Consume the actual finite per-clock native position and signed strain
+ledgers on the positive field constructed by the adaptive telescope.
+Only the known amplitude factors square-rooted by `PhysicalBand.total`
+are introduced. They are contractive, so the prepaid sum of the original
+per-clock prices suffices at the shared receiver width. -/
+theorem native_total_primary_component {I Idx:Type*} [Fintype I] [Fintype Idx]
+    (site:MixedPhysicalSite Key Idx n M) (family:I→PhysicalBand n M)
+    (s:I→ℝ) (positive:∀i,0≤s i) (unit:∀i,s i≤1) (m:ℕ)
+    (wave:∀i a,(family i).wavelength a≠0)
+    (value error:∀i,Idx→X→Fin (family i).count→ℝ)
+    (errorNN:∀i o z a,0≤error i o z a)
+    (native:∀i o z,z∈site.obs o→∀ a:Fin (family i).count,
+      NativePacketBound (site.chart o) z (m+2) site.δ
+        ((family i).primary.realPosition a) (value i o z a))
+    (strain:∀i o z,z∈site.obs o→∀ a:Fin (family i).count,∀ k≤m,∀ u v:X,
+      Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart o) u v
+        (linearStrain (I:=IM) site.σ site.reference ((family i).primary.realPosition a)))
+        z k site.δ (error i o z a*(‖u‖*‖v‖))))
+    (move:∀o z,z∈site.obs o→|Real.sqrt site.amplitude|*(∑ i,∑ a,value i o z a)≤
+      site.amplitude^(1/2-1/40:ℝ))
+    (compare:∀o z,z∈site.obs o→|Real.sqrt site.amplitude|*(∑ i,∑ a,error i o z a)≤
+      site.amplitude^(17/8:ℝ)/2) :
+    let U:=PhysicalBand.total family s
+    QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt site.amplitude)
+      site.σ site.amplitude site.δ 1 1 {U.weight} := by
+  classical
+  intro U
+  let ix : Fin U.weight.count ≃ PhysicalBand.Label family := PhysicalBand.read family
+  let value₀ (o:Idx) (z:X) (a:Fin U.weight.count) := value (ix a).1 o z (ix a).2
+  let error₀ (o:Idx) (z:X) (_:ℕ) (a:Fin U.weight.count) := error (ix a).1 o z (ix a).2
+  have field (a:Fin U.weight.count) :
+      U.weight.realField a=Real.sqrt (s (ix a).1) • (family (ix a).1).primary.realPosition (ix a).2 := by
+    funext x
+    change ((fixedLabelCells (Fintype.card (PhysicalBand.Label family))).positions
+      (primaryAtomicLaw (PhysicalBand.mass family s)) id (PhysicalBand.raw family)).realPosition a x=_
+    rw [PhysicalBand.positions family s positive]
+    rfl
+  have clock (a:Fin U.weight.count) : U.weight.wavelength a≠0 :=
+    wave (ix a).1 (ix a).2
+  have target (o:Idx) (z:X) (hz:z∈site.obs o) : z∈(site.chart o).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hz
+  have paid (o:Idx) (z:X) (hz:z∈site.obs o) (a:Fin U.weight.count) :
+      NativePacketBound (site.chart o) z (m+2) site.δ (U.weight.realField a) (value₀ o z a) := by
+    let e:=site.chart o
+    let i:=ix a
+    let c:=Real.sqrt (s i.1)
+    let F:=(family i.1).primary.realPosition i.2
+    have cn:0≤c:=Real.sqrt_nonneg _
+    have cu:c≤1:=(Real.sqrt_le_sqrt (unit i.1)).trans_eq Real.sqrt_one
+    have observe:=native i.1 o z hz i.2
+    have nn:0≤value₀ o z a:=(norm_nonneg _).trans observe.1
+    have he:e∈maximalAtlas IM ∞ M:=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+    have reg : ContDiffOn ℝ ∞ (F ∘ (e.symm:X→M)) e.target :=
+      (((family i.1).primary.realSmooth i.2).comp_contMDiffOn
+        (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
+    rw [field]
+    change NativePacketBound e z (m+2) site.δ (c • F) (value₀ o z a)
+    refine ⟨?_,?_⟩
+    · rw [Pi.smul_apply,norm_smul,Real.norm_eq_abs,abs_of_nonneg cn]
+      exact (mul_le_mul_of_nonneg_left observe.1 cn).trans (mul_le_of_le_one_left nn cu)
+    · intro k hk
+      have old:=observe.2 k hk
+      have seen:=target o z hz
+      have regular : ContDiffAt ℝ (k+1:ℕ) (F ∘ (e.symm:X→M)) z :=
+        (reg.contDiffAt (e.open_target.mem_nhds seen)).of_le (by simp)
+      rw [iteratedFDerivWithin_of_isOpen (k+1) e.open_target seen] at old ⊢
+      change site.δ^k*‖iteratedFDeriv ℝ (k+1) (c • (F ∘ (e.symm:X→M))) z‖≤_
+      rw [iteratedFDeriv_const_smul_apply regular,norm_smul,Real.norm_eq_abs,abs_of_nonneg cn,mul_left_comm]
+      exact (mul_le_mul_of_nonneg_left old cn).trans (mul_le_of_le_one_left nn cu)
+  have signs (o:Idx) (z:X) (hz:z∈site.obs o) (a:Fin U.weight.count)
+      (k:ℕ) (hk:k≤m) (u v:X) :
+      Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart o) u v
+        (linearStrain (I:=IM) site.σ site.reference (U.weight.realField a)))
+        z k site.δ (error₀ o z k a*(‖u‖*‖v‖))) := by
+    let e:=site.chart o
+    let i:=ix a
+    let c:=Real.sqrt (s i.1)
+    let F:=(family i.1).primary.realPosition i.2
+    let f:=quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference F)
+    have cn:0≤c:=Real.sqrt_nonneg _
+    have cu:c≤1:=(Real.sqrt_le_sqrt (unit i.1)).trans_eq Real.sqrt_one
+    have nn:0≤error₀ o z k a*(‖u‖*‖v‖):=
+      mul_nonneg (errorNN i.1 o z i.2) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    have scalar : quarticPacketComponent (site.chart o) u v
+        (linearStrain (I:=IM) site.σ site.reference (U.weight.realField a)) = c • f := by
+      funext y
+      rw [field]
+      exact primary_strain_smul site.reference c ((family i.1).primary.realSmooth i.2)
+        site.σ e u v y
+    obtain ⟨old⟩:=strain i.1 o z hz i.2 k hk u v
+    rw [scalar]
+    refine ⟨⟨old.window,old.isOpen,old.mem,old.reg.const_smul c,?_⟩⟩
+    have prev:=old.bound
+    have regular : ContDiffAt ℝ k f z := old.reg.contDiffAt (old.isOpen.mem_nhds old.mem)
+    rw [iteratedFDerivWithin_of_isOpen k old.isOpen old.mem] at prev ⊢
+    rw [iteratedFDeriv_const_smul_apply regular,norm_smul,Real.norm_eq_abs,abs_of_nonneg cn,mul_left_comm]
+    exact (mul_le_mul_of_nonneg_left prev cn).trans (mul_le_of_le_one_left nn cu)
+  have movement (o:Idx) (z:X) (hz:z∈site.obs o) :
+      |Real.sqrt site.amplitude|^(1:ℕ)*(∑ a,value₀ o z a)≤
+        1*(site.amplitude^(((0:ℝ)+1)/2-1/40)*site.δ^(-3*(0:ℝ)/2)) := by
+    change |Real.sqrt site.amplitude|^(1:ℕ)*(∑ a,value (ix a).1 o z (ix a).2)≤_
+    rw [ix.sum_comp (fun p↦value p.1 o z p.2),Fintype.sum_sigma]
+    simpa only [pow_one,zero_add,one_mul,mul_zero,zero_div,Real.rpow_zero,mul_one] using move o z hz
+  have comparison (o:Idx) (z:X) (hz:z∈site.obs o) (k:ℕ) (_:k≤m) :
+      |Real.sqrt site.amplitude|^(1:ℕ)*(∑ a,error₀ o z k a)≤1*site.amplitude^(2+1/8:ℝ) := by
+    change |Real.sqrt site.amplitude|^(1:ℕ)*(∑ a,error (ix a).1 o z (ix a).2)≤_
+    rw [ix.sum_comp (fun p↦error p.1 o z p.2),Fintype.sum_sigma,pow_one,one_mul,
+      show (2+1/8:ℝ)=17/8 by norm_num]
+    exact (compare o z hz).trans (half_le_self (Real.rpow_nonneg site.positive.le _))
+  let finished := PrimaryFeedbackComponents.of_homogeneous_bounds site U m 1 1 rfl
+    value₀ error₀ clock paid signs movement comparison
+  have same : finished.selected=U := by
+    simp only [finished,PrimaryFeedbackComponents.of_homogeneous_bounds_selected]
+  simpa only [same] using finished.componentSolve
+
+#print axioms native_total_primary_component
 
 /-- Read the new diagonal defect at the width of the original positive
 cubature. Only the new correction is restricted from the wider return
