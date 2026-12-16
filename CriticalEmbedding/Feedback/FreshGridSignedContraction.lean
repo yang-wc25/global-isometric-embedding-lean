@@ -48,7 +48,7 @@ theorem fresh_rule_directional_average {B : Type*} [NormedAddCommGroup B]
   have ig : Integrable read ν := compact_source_integrable ν _
     (sg.continuous.comp ((angularVector_continuous coord hc).const_smul r))
   have it : Integrable poly ν :=
-    compact_source_integrable ν _ (angular_taylor_continuous hc g 0 r)
+    compact_source_integrable ν _ (angular_taylor_continuous (P:=p) hc g 0 r)
   have exactness : (∑ i, Q.weight i • poly (Q.node i)) = ∫ θ, poly θ ∂ν :=
     Q.angular_taylor_exact hc g 0 r
   have close (θ : Θ) : ‖err θ‖ ≤ price θ/(p.factorial:ℝ) := by
@@ -194,11 +194,9 @@ theorem fresh_grid_directional_block (c : ℝ) (pc : 0 < c) :
   let ess := fun u => Real.exp (-c*‖siteOffset d x (pos u)‖^2)
   let rate := (2*((F*A)*(r*size)^(p+1)/(p.factorial : ℝ)))
   have hd : 0 < d := mul_pos w.property hh.1
-  have wp := w.property
   have rn : 0 ≤ rate := by unfold rate; positivity
   have each (u:S) : ContDiff ℝ ∞ (err u) ∧
       d^k * ‖iteratedFDeriv ℝ k (err u) x‖ ≤ rate * ess u := by
-    have pe : 0 ≤ ess u := (Real.exp_pos _).le
     let tariff := (‖f (pos u)‖ * (A*ess u)) * (r*size)^(p+1)
     have one := fresh_grid_directional_site (Q u) hc E w hh x (pos u) f χ k r
       (fun _=>tariff) (integrable_const tariff) sh (price u)
@@ -415,8 +413,7 @@ theorem fresh_grid_signed_terminal_split {o : X₀} {t₀ : ℝ}
         ((sh _ (sdelta j (Finset.mem_range.mp hj))).continuous.comp (hk.prodMk continuous_const))
     change (∫ θ,H term (key θ,t) ∂ν) = _
     simp only [hlin]
-    rw [integral_add i₀ (integrable_finsetSum _ ij),integral_finsetSum _ ij]
-    rfl
+    rw [integral_add i₀ (integrable_finsetSum _ ij),integral_finsetSum _ ij] <;> rfl
   have integrable (f : X₀ → ℝ) (sf : ContDiff ℝ ∞ f) (off : ∀ z∉K,f z = 0) (y : X₀) :
       Integrable (fun z => Haar f (z,siteOffset d y z)) := by
     have smooth := (fresh_grid_on_law (H f) (sh f sf) ν key hk).1
