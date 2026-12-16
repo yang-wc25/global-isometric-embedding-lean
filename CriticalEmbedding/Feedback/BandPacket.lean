@@ -143,7 +143,7 @@ theorem total_cover_of_original_bodies {idx:Type*} [Fintype idx]
   classical
   intro U
   let own (a:Fin U.weight.count):=owner (read family a).1 (read family a).2
-  let hull (a:Fin U.weight.count):=body (read family a).1 (read family a).2
+  let chosenBody (a:Fin U.weight.count):=body (read family a).1 (read family a).2
   let carrier (b:Label family):=(site.chart (owner b.1 b.2)).symm '' body b.1 b.2
   have fields := total_uses_original_addresses family s positive
     (fun i↦Fin (family i).count) (fun i↦Equiv.refl (Fin (family i).count))
@@ -153,10 +153,10 @@ theorem total_cover_of_original_bodies {idx:Type*} [Fintype idx]
     rw [←Finset.sum_filter]
     simp
   have count (o:idx) (z:X) (hz:z∈site.obs o) :
-      ((activeIntegerPacketModes site.chart own hull o z).card:ℝ)≤
+      ((activeIntegerPacketModes site.chart own chosenBody o z).card:ℝ)≤
         ((∑i,rate i:ℝ≥0):ℝ)*site.amplitude^(-(loss:ℝ)) := by
     have enumerated :
-        ((activeIntegerPacketModes site.chart own hull o z).card:ℝ)=
+        ((activeIntegerPacketModes site.chart own chosenBody o z).card:ℝ)=
         ∑i,((activeIntegerPacketModes site.chart (owner i) (body i) o z).card:ℝ) := by
       let hit (b:Label family):Prop:=(site.chart o).symm z∈carrier b
       change ((Finset.univ.filter (fun a:Fin U.weight.count↦hit (read family a))).card:ℝ)=_
@@ -167,7 +167,7 @@ theorem total_cover_of_original_bodies {idx:Type*} [Fintype idx]
     rw [enumerated,NNReal.coe_sum,Finset.sum_mul]
     exact Finset.sum_le_sum fun i _↦paid i o z hz
   let cover:MixedPrimaryCover site U :=
-    { source:=own, body:=hull, primary:=fun a↦Sum.inl a.val
+    { source:=own, body:=chosenBody, primary:=fun a↦Sum.inl a.val
       closed:=fun a↦closed (read family a).1 (read family a).2
       realBody:=fun a↦(subset_union_left.trans (fields a).2.2)
       imagBody:=fun a↦(subset_union_right.trans (fields a).2.2)
