@@ -11067,6 +11067,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     let retunedPrices:=physicalSolvedSourcePrices ag win j₀ (need+2) meanCount
       (‖integerFeedbackStressRead j₀‖*1) mass retunedJoint rate value meanBound meanMargin meanSlow meanScalar ratePos meanMarginPos
     let sourcePrices:=fun i:Fin levels=>if i.val=0 then densityFees else retunedPrices
+    let retunedTail:=physicalSharedTailPrice (need+2) retunedPrices
     let meanJoint:=fun i:Fin levels=>if i.val=0 then joint else retunedJoint
     let Amean:=materialNativeAmplitudePrice ag win (meanJ+2)
     let primaryPrice:=fun (i:Fin levels) (j:ℕ)=>
@@ -11126,6 +11127,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         h≤(primaryEntry:ℝ) ∧ h≤(splitEntry:ℝ) ∧
         (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
           *initialTail≤1/2 ∧
+        h≤fixedSourceThreshold retunedTail (CriticalEmbedding.Feedback.stepExponent par levels) (min 1 (1/2:ℝ)) ∧
         (∀ i:Fin levels,
           let x:=blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
           let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
@@ -11136,7 +11138,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           0<d*h^par.β ∧ d^2=h^x ∧ d^2∈Icc (h^(blockExponent stage+2*par.β)) (h^blockExponent stage) ∧
           0<t ∧ t≤h ∧ d=Real.sqrt (t^blockExponent stage) ∧
           t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss ∧
-          (i.val=0→d/prev=1) ∧ (0<i.val→d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels)) ∧
+          (i.val=0→d/prev=1) ∧ (0<i.val→d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels ∧
+            (d/prev)*retunedTail≤min 1 (1/2:ℝ))) ∧
         ((∀ gain:ℝ,0<gain→0<gain*h^par.detLoss) ∧
           |Real.sqrt h|*(((levels:ℝ)*clockSigns)*h^2*h^(-2*((n:ℝ)*par.β)))≤h^(17/8:ℝ)/2 ∧
           |Real.sqrt h|*(((levels:ℝ)*clockMotion)*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) ∧
@@ -11510,7 +11513,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityFees degreeAt observerAt coord angularFee
     rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
     inventory orderShape observerFit εobs entranceNN
-    meanJ meanCount normalAtlas retunedPrices sourcePrices meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
+    meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
   have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
     change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
@@ -11714,7 +11717,14 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     wideGain (by norm_num : (0:ℝ)<1/2)
   let initialEntry : {v:ℝ // 0<v} := ⟨_,initialGate.1⟩
   let birthCap : {v:ℝ // 0<v} := ⟨min (birthEntry:ℝ) initialEntry,lt_min birthEntry.property initialEntry.property⟩
-  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) birthCap,lt_min meanEntry.property birthCap.property⟩
+  have retunedTailNN : 0≤retunedTail := zero_le_one.trans (by
+    simpa using physicalSharedTailPrice_prefix (need+2) retunedPrices (p:=0) (Nat.zero_le _))
+  have adjacentPitch := (CriticalEmbedding.Feedback.step_range par levelsPositive).1
+  have adjacentGate:=fixedSourceThreshold_spec retunedTailNN adjacentPitch
+    (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
+  let adjacentEntry : {v:ℝ // 0<v} := ⟨_,adjacentGate.1⟩
+  let spatialEntry : {v:ℝ // 0<v} := ⟨min (birthCap:ℝ) adjacentEntry,lt_min birthCap.property adjacentEntry.property⟩
+  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) spatialEntry,lt_min meanEntry.property spatialEntry.property⟩
   let fullEntry: {v:ℝ // 0<v} :=
     ⟨min (enter:ℝ) (min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ))),
       lt_min enter.property (lt_min primaryEntry.property (lt_min splitEntry.property tailEntry.property))⟩
@@ -11818,10 +11828,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have signs : h≤(enterSigns:ℝ):=(next.trans (min_le_left _ _)).trans (min_le_right _ _)
     have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
     have rest : h≤min (splitEntry:ℝ) (tailEntry:ℝ):=native.trans (min_le_right _ _)
-    have birthFit:h≤(birthCap:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have spaceFit:h≤(spatialEntry:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have birthFit:h≤(birthCap:ℝ):=spaceFit.trans (min_le_left _ _)
+    have adjFit:h≤(adjacentEntry:ℝ):=spaceFit.trans (min_le_right _ _)
     have initialFit:h≤(initialEntry:ℝ):=birthFit.trans (min_le_right _ _)
     have initialFloorCash:=paidBirthDensity h hp initialFit
-    refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,?_,
+    have adjCash : h^(CriticalEmbedding.Feedback.stepExponent par levels)*retunedTail≤min 1 (1/2:ℝ) := by
+      simpa only [one_mul,mul_one,pow_one] using
+        adjacentGate.2.2 h 1 hp adjFit one_pos le_rfl 1 le_rfl retunedTail retunedTailNN le_rfl
+    refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,adjFit,?_,
       ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
       (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
     · intro i x d prev t P
@@ -11840,8 +11855,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         have eq : d=prev*h^CriticalEmbedding.Feedback.stepExponent par levels := by
           rw [index] at path
           exact path
-        rw [eq]
-        field_simp [prevPos.ne'] <;> ring
+        have ratio : d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels := by
+          rw [eq]
+          field_simp [prevPos.ne'] <;> ring
+        exact ⟨ratio,ratio.symm ▸ adjCash⟩
     · intro signed each
       have total : (∑ i,signed i)≤(levels:ℝ)*signedBudget*h^2*h^(-2*((n:ℝ)*par.β)) := by
         calc
@@ -11857,9 +11874,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
   intro p phase wave high highFit source standard fullEnter site birthWidth
-  have enteredBirth : p.amplitude≤(birthEntry:ℝ) :=
-    (((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
-      (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _))
+  have enteredTail : p.amplitude≤(tailEntry:ℝ) :=
+    ((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
+  have enteredBirthCap : p.amplitude≤(birthCap:ℝ) :=
+    (enteredTail.trans (min_le_right _ _)).trans (min_le_left _ _)
+  have enteredBirth : p.amplitude≤(birthEntry:ℝ) := enteredBirthCap.trans (min_le_left _ _)
   refine ⟨⟨birthNN,birthPaid p phase wave standard enteredBirth⟩,?_⟩
   intro owner R partition trace u uUnit width
     roomWidth partitionWidthEq bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order
@@ -12344,9 +12363,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     · rw [same]
     · rw [same]
       linarith only [par.beta_pos]
-  have initialUnder : h≤(initialEntry:ℝ) :=
-    (((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
-      (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _))
+  have initialUnder : h≤(initialEntry:ℝ) := enteredBirthCap.trans (min_le_right _ _)
   have initialPayment := paidBirthDensity h hp initialUnder
   have ratioCash : ((d:ℝ)/(u:ℝ))*initialTail≤min 1 (1/2:ℝ) := by
     rw [min_eq_right (by norm_num : (1/2:ℝ)≤1)]
