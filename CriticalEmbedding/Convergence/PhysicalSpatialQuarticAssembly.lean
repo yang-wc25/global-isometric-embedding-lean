@@ -4862,6 +4862,22 @@ set_option synthInstance.maxHeartbeats 180000
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 
+/-- These are the normalized coefficients used to fund the observed
+blocks, not the raw fees of the four constructions. The raw fees are
+spent in their corresponding entry bounds before the state is selected. -/
+def registeredNativeComponentSlots : Fin 4 → ℝ≥0 :=
+  Fin.cases 1 (fun _ ↦ 5)
+
+theorem registeredNativeComponentSlots_sum : (∑ i:Fin 4,registeredNativeComponentSlots i)=16 := by
+  norm_num [Fin.sum_univ_succ,registeredNativeComponentSlots]
+
+def registeredNativeBlockComparison (stage:ℕ) : ℝ≥0 :=
+  quarticBlockComparisonPrice (Checks.outputGrade (blockExponent (stage+1)))
+    registeredNativeComponentSlots registeredNativeComponentSlots
+
+def registeredNativeBlockVelocity (_stage:ℕ) : ℝ≥0 :=
+  quarticBlockVelocityPrice registeredNativeComponentSlots
+
 /-- Charge the first three actual outputs at the sampling width. The
 fourth solve is only asked for at the exit width of the same state. -/
 theorem physicalPacket_of_split_exit
@@ -4899,6 +4915,54 @@ theorem physicalPacket_of_split_exit
   · exact third.solve
 
 #print axioms physicalPacket_of_split_exit
+
+/-- Consume the original observed-block budget at the two executed widths.
+The root's primary price is its actual same-clock quadrature receipt.
+The cubic tariff need not be the quadratic tariff, and the fourth price
+is required only at the shorter exit width, not at the sampling width. -/
+theorem physicalPacket_of_paid_native_split_exit
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → E n)
+    (s : {t : ℝ // 0 < t}) (hs : (s:ℝ) ≤ 1) (g : Reference.Draft.Metric n M)
+    (Fstar : M → E (criticalDim n))
+    (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r)
+    (p : PhysicalIterationState (n:=n) (M:=M))
+    (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (raw₂ raw₃ : Fin 3 → MixedInverseRates) (cost₂ cost₃ : NativeGridSeedCosts)
+    {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃]
+    (observed : QuarticBlockPrices B registeredNativeBlockComparison registeredNativeBlockVelocity) :
+    let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+    let m := (B.block (r+1)).grade
+    let installed := site.withMaterialPhases phase wave
+    let w := p.amplitude^(blockExponent r + 2*(blockExponent r/8192))
+    ∀ (U : MixedPhysicalWeight κ n M)
+      (primary : QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt site.amplitude)
+        site.σ site.amplitude site.δ 1 1 {U.weight})
+      (second : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₂ cost₂ U U U 0 C₂)
+      (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₃ cost₃ U second.output U 1 C₃)
+      (last : QuarticWeight n M),
+      QuarticComponentSolve installed.chart installed.obs 3
+        (mixedLowerForcing installed.demand U.weight second.output.weight third.output.weight 2)
+        installed.reference m (Real.sqrt installed.amplitude) installed.σ installed.amplitude w 5 5 {last} →
+      PhysicalQuarticPacketSolve A c s hs B.block g Fstar ((s:ℝ)*μ) r (blockExponent r/8192) p := by
+  intro site m installed w U primary second third last fourth
+  have budget : 4*(16:ℝ) ≤ (B.block r).velocityPrice ∧
+      4*16+(2:ℝ)^(B.block (r+1)).grade*(10*16^2) ≤ (B.block r).comparisonPrice := by
+    constructor
+    · rw [(observed r).2.2.2]
+      norm_num [registeredNativeBlockVelocity,quarticBlockVelocityPrice,registeredNativeComponentSlots_sum]
+    · rw [(observed r).2.2.1,(observed (r+1)).1]
+      norm_num [registeredNativeBlockComparison,quarticBlockComparisonPrice,registeredNativeComponentSlots_sum]
+  refine physicalQuarticPacketSolve_of_two_widths A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p
+    windows U.weight second.output.weight third.output.weight last budget ?_ ?_ ?_ fourth
+  · exact primary
+  · exact second.solve
+  · exact third.solve
+
+#print axioms physicalPacket_of_paid_native_split_exit
+
 end CriticalEmbedding.Convergence
 end
 
@@ -5490,6 +5554,41 @@ theorem feedbackComponents_of_terminal_solve
   · exact fourth
 
 #print axioms feedbackComponents_of_terminal_solve
+
+/-- Consume the exact witnessed primary, quadratic, cubic and terminal
+fields at the predeclared normalized rates. Different already-paid
+quadratic and cubic books do not change the returned weights or clocks. -/
+theorem feedbackComponents_of_paid_native_terminal
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (raw₂ raw₃ : Fin 3 → MixedInverseRates) (cost₂ cost₃ : NativeGridSeedCosts)
+    {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃]
+    (U : MixedPhysicalWeight κ n M)
+    (first : QuarticComponentSolve site.chart site.obs 0 0 site.reference m
+      (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1 {U.weight})
+    (second : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₂ cost₂ U U U 0 C₂)
+    (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₃ cost₃ U second.output U 1 C₃)
+    (last : QuarticWeight n M)
+    (fourth : QuarticComponentSolve (site.withMaterialPhases phase wave).chart
+      (site.withMaterialPhases phase wave).obs 3
+      (mixedLowerForcing (site.withMaterialPhases phase wave).demand U.weight
+        second.output.weight third.output.weight 2)
+      (site.withMaterialPhases phase wave).reference m (Real.sqrt site.amplitude) site.σ
+      site.amplitude site.δ 5 5 {last}) :
+    ∃ parts : FeedbackComponentWeights (site.withMaterialPhases phase wave) m
+      registeredNativeComponentSlots registeredNativeComponentSlots,
+      parts.weights = ![U.weight,second.output.weight,third.output.weight,last] := by
+  apply feedbackComponents_of_fixed_weights
+  intro i
+  fin_cases i
+  · exact first
+  · exact second.solve
+  · exact third.solve
+  · exact fourth
+
+#print axioms feedbackComponents_of_paid_native_terminal
+
 end CriticalEmbedding.Convergence
 end
 
@@ -6817,6 +6916,42 @@ theorem buy_quadratic_split_entry
     (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) nn).trans enough,
     used.trans (min_le_right _ _)⟩
 
+
+/-- The registered mixed normalization bill is spent before choosing a site
+or its Fourier partition. The tariff uses all three actual raw inverse and
+seed-table prices and the booked primary count. -/
+theorem buy_prepaid_split_discounts
+    (atlas₀ : BufferedScalarAtlas «ι» n M) (win₀ : MixedPriceGeometry atlas₀)
+    (r m : ℕ) (raw : Fin 3→MixedInverseRates) (K : NativeGridSeedCosts) :
+    let depth:=nativeGridFeedbackDepth n r
+    let rates:=fun i:Fin 3↦(raw i).buffered
+    let prices:=K.physicalAtlasPrices atlas₀ win₀.window win₀.closed win₀.inside r m
+    let par:=pricedGridParameters (κ:=κ) (q:=q) j β basis atlas₀ win₀ r m raw K
+    let booked:=prepaidGridRates (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis r m depth rates prices
+      (nativeGridCountRate «ι» n) par
+    let early:=earlyMixedWeightPrices (κ:=κ) (q:=q) j β basis atlas₀ win₀ m depth rates booked
+      K.primaryCount.coefficient
+    let amount:=∑ i:Fin 3,((early i).1^2+(early i).2^2)
+    ∃ enter:{v:ℝ // 0<v},(enter:ℝ)≤1 ∧
+      ∀ h:ℝ,0<h→h≤(enter:ℝ)→
+       ∀ c gain:ℝ,c≤amount→(1/40:ℝ)≤gain→c*h^gain≤1 := by
+  intro depth rates prices par booked early amount
+  have nn : 0≤amount := Finset.sum_nonneg fun i _=>add_nonneg (sq_nonneg _) (sq_nonneg _)
+  let cap:=fixedSourceThreshold amount (1/40:ℝ) 1
+  have gate:=fixedSourceThreshold_spec nn (by norm_num : (0:ℝ)<1/40) zero_lt_one
+  refine ⟨⟨cap,gate.1⟩,gate.2.1.le,?_⟩
+  intro h hp entered c gain paid above
+  have hOne:h≤1:=entered.trans gate.2.1.le
+  have spent : amount*h^(1/40:ℝ)≤1 := by
+    simpa only [one_mul,mul_one,pow_one,mul_comm] using
+      gate.2.2 h 1 hp entered one_pos le_rfl 1 le_rfl amount nn le_rfl
+  calc
+    _≤amount*h^gain:=mul_le_mul_of_nonneg_right paid (Real.rpow_nonneg hp.le _)
+    _≤amount*h^(1/40:ℝ):=mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hp hOne above) nn
+    _≤1:=spent
+
+#print axioms buy_prepaid_split_discounts
 
 theorem exists_quadratic_split_on_original_entry
     (mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m₀ rawRates cost U U U 0)

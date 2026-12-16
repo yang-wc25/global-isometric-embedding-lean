@@ -28014,9 +28014,9 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityObserverBaseline
   | none=>True
   | some bill =>
       rowFee 0=max 1 (tol+quote.Kfast+quote.η) ∧
-      ∀ (law:quote.AngularStageLaw (anchors:=anchors) observeAll) (cash:anchors.PrepaidGaussianBounds 3) (k:ℕ),
+      (∀ (law:quote.AngularStageLaw (anchors:=anchors) observeAll) (cash:anchors.PrepaidGaussianBounds 3) (k:ℕ),
         bill k=quote.densityObserverBill law cash (order k) (rowFee k) ∧
-        inverseFee k=(quote.densityObserverTariffs law cash (order k)).2.2
+        inverseFee k=(quote.densityObserverTariffs law cash (order k)).2.2) ∧ (∀ k,0≤rowFee k)
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWithRowPricesAndObserver
     (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ → ℝ) (observer : ℕ→ℕ)
@@ -28718,7 +28718,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
           (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight
       MaterialDensitySelection keepDensity (fun density=>∀ keepRows,use keepRows density) := by
   classical
-  obtain ⟨angularCap,_,η,_,_,_,Kfast,_,KfastObs,_,buy⟩:=
+  obtain ⟨angularCap,_,η,hη,_,_,Kfast,_,KfastObs,hKfastObs,buy⟩:=
     quote.material_stage_windows_with_rows_and_observer (keepRows:=true) (observer:=observer) (observerPositive:=observerPositive) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -28773,9 +28773,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       sampleAll observerCost obsInverse observer
     cases keepDensity
     · trivial
-    · refine ⟨by simp only [observerCost,if_pos rfl],?_⟩
-      intro candidate candidateCash k
-      exact ⟨rfl,rfl⟩
+    · refine ⟨by simp only [observerCost,if_pos rfl],fun candidate candidateCash k=>⟨rfl,rfl⟩,?_⟩
+      intro k
+      by_cases first:k=0
+      · simp only [observerCost,if_pos first]
+        exact zero_le_one.trans (le_max_left _ _)
+      · simp only [observerCost,if_neg first]
+        exact (add_pos (add_pos ht hKfastObs) hη).le
   intro J₀ R₀ host₀ slow₀ joint₀ valueBound
   have capNN : 0≤quote.angularCap := (quote.numbers.2.2.2.2.2.2.2.2.2.2.2).le
   let scales:=fun j:ℕ=>if j=0 then slow₀ else slow j

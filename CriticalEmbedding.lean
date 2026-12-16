@@ -16779,7 +16779,7 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
     (cash:installedBank.PrepaidGaussianBounds 3) (native:nativeReturnBookCash cbk δ₁)
     (geometry:MixedPriceGeometry atlas) (shapeOrder:ℕ) (observer angleOrder:ℕ→ℕ)
-    (countLoss:ℕ→ℝ≥0) (lossPaid:2≤countLoss 0)
+    (countLoss:ℕ→ℝ≥0) (lossPaid:∀ k,2≤countLoss k)
     (flight:OriginalRadialDensityObserverFlightAtAngularOrder (keepDensity:=true)
       (tol:=tol) (q:=parameter) (hh:=hh) (g₀:=g₀) (h₇:=h₇) (height:=height)
       (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (seed:=seed)
@@ -16789,26 +16789,27 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
       shapeOrder observer (some angleOrder))
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
     (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q)
-    (comparison velocity:ℕ→ℝ≥0)
-    (rawRates:Fin 3→MixedInverseRates) (primary:ℝ≥0) (hprimary:0<primary)
-    (bookFee:ℝ) (bookFeeOne:1≤bookFee) (levels:ℕ) (levelsPos:0<levels)
-    (depthPaid:(9/8:ℝ)≤(blockExponent 0/4096)*levels)
+    (rawRates:ℕ→Fin 3→MixedInverseRates) (primary:ℕ→ℝ≥0) (hprimary:∀ k,0<primary k)
+    (bookFee:ℕ→ℝ) (bookFeeOne:∀ k,1≤bookFee k) (levels:ℕ→ℕ) (levelsPos:∀ k,0<levels k)
+    (depthPaid:∀k,(9/8:ℝ)≤(blockExponent k/4096)*levels k)
     (degreeAt:ℕ→ℕ) (taylorCost:ℝ) (taylorNN:0≤taylorCost)
     (detPrice:ℕ→{v:ℝ//0<v}) (charges:RegisteredRadialCharges) :=
-  let par:=nativeRegisteredTwoTierSampling n 0 (Checks.outputGrade (blockExponent 1)) (countLoss 0)
-  let terminal:=max (quarticFeedbackBase (Checks.outputGrade (blockExponent 1)) (nativeGridFeedbackDepth n 0) 0)
-    (max (Checks.outputGrade (blockExponent 1))
-      (quarticFeedbackSourceOrder (Checks.outputGrade (blockExponent 1)) (nativeGridFeedbackDepth n 0) 0))
-  fun (paidOrder:nativeRetunedHistoryOrder par levelsPos terminal 1≤angleOrder 0)
-      (paidDegree:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degreeAt 0) =>
+  let grade:=fun k=>Checks.outputGrade (blockExponent (k+1))
+  let par:=fun k=>nativeRegisteredTwoTierSampling n k (grade k) (countLoss k)
+  let terminal:=fun k=>max (quarticFeedbackBase (grade k) (nativeGridFeedbackDepth n k) 0)
+    (max (grade k) (quarticFeedbackSourceOrder (grade k) (nativeGridFeedbackDepth n k) 0))
+  fun (paidOrder:∀k,nativeRetunedHistoryOrder (par k) (levelsPos k) (terminal k) 1≤angleOrder k)
+      (paidDegree:∀k,⌈6/CriticalEmbedding.Feedback.stepExponent (par k) (levels k)⌉₊≤degreeAt k) =>
     let L₀:=flight.choose
     let α₀:=flight.choose_spec.choose
     let room:=flight.choose_spec.choose_spec.choose
     let roomData:=flight.choose_spec.choose_spec.choose_spec
     have roomPos:0<room:=roomData.2.2.1
-    let selected:=roomData.2.2.2.2.2 room roomPos le_rfl comparison velocity
+    let selected:=roomData.2.2.2.2.2 room roomPos le_rfl registeredNativeBlockComparison registeredNativeBlockVelocity
     let chosen:=selected.choose
     let chosenData:=selected.choose_spec
+    let collar:=chosenData.2.2.2.choose
+    let nativeRooms:=chosenData.2.2.2.choose_spec.choose
     let chargeData:=chosenData.2.2.2.choose_spec.choose_spec
     let original:=chargeData.choose_spec.2
     let quote:=original.choose
@@ -16825,10 +16826,10 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
     let purchase:=OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_at_birth
       installedBank quote law cash native dual gridBasis rPos positive geometry chosen.block L₀ α₀ room
       roomData.2.1 (observer 0)
-    let bought:=purchase (stage:=0) rawRates primary (countLoss 0) hprimary lossPaid bookFee bookFeeOne
-      (∑ o:L,Fintype.card (installedBank.Label o true)) (slots 0) levels levelsPos depthPaid
-      (chosenData.1.prices 0).1 (chosenData.1.prices 0).2.1 degreeAt angleOrder coord angleFee
-      angularData.1 paidOrder paidDegree
+    let bought:=purchase (stage:=0) (rawRates 0) (primary 0) (countLoss 0) (hprimary 0) (lossPaid 0)
+      (bookFee 0) (bookFeeOne 0) (∑ o:L,Fintype.card (installedBank.Label o true)) (slots 0)
+      (levels 0) (levelsPos 0) (depthPaid 0) (chosenData.1.prices 0).1 (chosenData.1.prices 0).2.1
+      degreeAt angleOrder coord angleFee angularData.1 (paidOrder 0) (paidDegree 0)
     let q₁:=bought.choose_spec
     let q₂:=q₁.choose_spec
     let q₃:=q₂.choose_spec
@@ -16906,15 +16907,64 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
           let actual:=density.choose_spec
           let unit:=actual.2.choose
           let baseline:=actual.2.choose_spec
+          let slow:=baseline.2.choose
+          let joint:=baseline.2.choose_spec.choose
           let claim:=baseline.2.choose_spec.choose_spec.2
-          (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit,
-            PLift.up (And.intro terminalRun baseline.1),
-            fun (ceiling:ℕ→ℝ) (positive:∀ k,0<ceiling k) => PLift.up (claim ceiling positive))
+          let late:=fun (k:ℕ) (_later:k≠0) =>
+            let buy:=OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_from_observer
+              installedBank quote law cash native dual gridBasis rPos positive geometry chosen.block L₀ α₀ room
+              roomData.2.1 (observer k) (rowFee k) (baseline.1.2.2 k)
+            let ordered:=buy (stage:=k) (rawRates k) (primary k) (countLoss k) (hprimary k) (lossPaid k)
+              (bookFee k) (bookFeeOne k) (∑ o:L,Fintype.card (installedBank.Label o true)) (slots k)
+              (levels k) (levelsPos k) (depthPaid k) (chosenData.1.prices k).1 (chosenData.1.prices k).2.1
+              degreeAt angleOrder coord angleFee angularData.1 (paidOrder k) (paidDegree k)
+            let a₁:=ordered.choose_spec
+            let a₂:=a₁.choose_spec
+            let a₃:=a₂.choose_spec
+            let a₄:=a₃.choose_spec
+            let a₅:=a₄.choose_spec
+            let a₆:=a₅.choose_spec
+            let a₇:=a₆.choose_spec
+            let a₈:=a₇.choose_spec
+            let a₉:=a₈.choose_spec
+            let a₁₀:=a₉.choose_spec
+            let lateEntry:=a₁₀.choose
+            (lateEntry, ordered.choose, a₁.choose, a₂.choose, a₃.choose, a₄.choose, a₅.choose, a₆.choose,
+              a₇.choose, a₈.choose, a₉.choose, PLift.up a₁₀.choose_spec)
+          let ceiling:=fun k:ℕ=>if born:k=0 then (entry:ℝ) else ((late k born).1:ℝ)
+          have ceilingPos (k:ℕ):0<ceiling k:=by
+            dsimp only [ceiling]
+            split
+            · exact entry.property
+            · rename_i born
+              exact (late k born).1.property
+          let selected:=claim ceiling ceilingPos
+          let atCenters:=fun (centers:L→X) =>
+            let chosenPoints:=selected.choose_spec.2 centers
+            let small:=chosenPoints.choose
+            let caps:=chosenPoints.choose_spec.choose
+            let reached:=chosenPoints.choose_spec.choose_spec
+            have admitted (k:ℕ) (state:PhysicalIterationState (n:=n) (M:=M))
+                (first:state.amplitude≤installedQuarticAmplitude atlas chosen caps room roomPos)
+                (exit:state.amplitude≤finiteExitCap atlas chosen caps room roomPos k) :
+                state.amplitude≤ceiling k:=by
+              by_cases born:k=0
+              · rw [reached.2.2.1] at first
+                simpa only [ceiling,dif_pos born] using first.trans paidToTape
+              · simp only [ceiling,dif_neg born]
+                have limit:state.amplitude≤caps k:=exit.trans
+                  ((finiteExitCap_le_uniform atlas chosen caps room roomPos k).trans
+                    (physicalUniformThreshold_spec atlas chosen.block caps room roomPos
+                      (fun j=>(reached.1 j).1) k).2.2.1)
+                exact limit.trans ((reached.2.2.2.1 k born).1)
+            (caps, PLift.up (And.intro small (And.intro reached admitted)))
+          (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
+            atCenters, PLift.up (And.intro terminalRun baseline.1))
         (held, τ, t, A, fee, atScale, PLift.up installed)
       (h₀, atGraph, PLift.up (And.intro paidToTape launched))
     let ticket:=(bought.choose, q₁.choose, q₂.choose, q₃.choose, q₄.choose, q₅.choose, q₆.choose,
       q₇.choose, q₈.choose, q₉.choose, entry)
-    (chosen, L₀, α₀, room, quote, slots, reserve, velocityAt, coord, angleFee, ticket, atRequest,
+    (chosen, L₀, α₀, room, collar, nativeRooms, quote, slots, reserve, velocityAt, coord, angleFee, ticket, atRequest,
       PLift.up (And.intro chosenData.1 (And.intro law (And.intro radial.1
         (And.intro angularData.1 (And.intro q₁₀.choose_spec ready))))))
 
