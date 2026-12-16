@@ -27754,6 +27754,9 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
           (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
         PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
           (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
+        PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+          (max (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage))
+             (observer stage+514)) state ∧
         (Surjective (field y) ∧ OriginalTrueKernelNodes
           (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
           (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth)
@@ -27927,8 +27930,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
   obtain ⟨y,coord,hx,stateAt⟩:=points x
   refine ⟨y,coord,hx,?_⟩
   intro stage state standard amplitude cap low
-  obtain ⟨order,rank,error,takeRoom⟩:=stateAt stage state standard amplitude cap low
-  refine ⟨order,rank,error,?_⟩
+  obtain ⟨order,high,rank,error,takeRoom⟩:=stateAt stage state standard amplitude cap low
+  refine ⟨order,high,rank,error,?_⟩
   intro par band loss hb hl window
   exact takeRoom par band loss hb hl window (angularAt stage state.amplitude)
     (within stage state.amplitude state.positive amplitude)
@@ -28439,7 +28442,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
   have inverse:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm:=by
     rw [xy,(extChartAt IM (chart i)).left_inv hx]
   have receipts:=columns a (member xm).1 (centers i)
-  refine ⟨source,ranked,«near»,?_⟩
+  refine ⟨source,highSource,ranked,«near»,?_⟩
   by_cases initial:stage=0
   · subst stage
     have many:= (grades.orders 0 (blocks.block 1).grade).2

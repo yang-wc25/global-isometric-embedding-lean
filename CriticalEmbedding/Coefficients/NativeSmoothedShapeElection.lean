@@ -39945,7 +39945,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
 
 /-- The paid observer belongs to the exact same native radial room as the angular trace. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver
-    (keepRows : Bool) (rowCost inverseCost observerCost : ℕ→ℝ) (observer : ℕ→ℕ)
+    (keepRows : Bool) (rowCost inverseCost observerCost : ℕ→ℝ) (observer : ℕ→ℕ) (L α₀ : ℝ)
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
@@ -39987,6 +39987,9 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
         (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
         (∀xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm) keepRows keepSection)
           (PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t (rowCost stage) (inverseCost stage))) ∧
+        (∀ (xm : M), PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+          (max (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage))
+             (observer stage+514)) state) ∧
         (∀ (xm : M) (v : {s : ℝ // 0<s}), (v:ℝ)≤2*t → ∀ Z⊆(R xm).packet.window,
           WeightedJetBound (observer stage) v Z (R xm).normal.row (observerCost stage) ∧
           WeightedJetBound (observer stage) v Z (fderiv ℝ (R xm).normal.row) (observerCost stage) ∧
@@ -41306,7 +41309,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade)
       (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+3
     installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0) →
-    quote.RadialDensityStagesWithRowPricesAndSceneObserver (observer:=observer) (observerCost:=observerCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
+    quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
       (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
       (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -41406,6 +41409,9 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         R.packet.PhysicalMeanPrice f site (own xm) J nativeWidth scalar (unit stage:ℝ) true ∧
         MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRows keepSection)
           (PurchasedNormalRowBounds R.normal met J R.packet.window t (rowCost stage) (inverseCost stage)) ∧
+        PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+          (max (quarticFeedbackOrder (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage))
+             (observer stage+514)) state ∧
         ∀ (v : {s : ℝ // 0<s}), (v:ℝ)≤2*t → ∀ Z⊆R.packet.window,
           WeightedJetBound (observer stage) v Z R.normal.row (observerCost stage) ∧
           WeightedJetBound (observer stage) v Z (fderiv ℝ R.normal.row) (observerCost stage) ∧
@@ -41424,7 +41430,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     have info:=reached xm stage state standard initial previous low
     obtain ⟨ht,N,aff,stress,metN,val,der,P,window,forcing,graph,menu,receipt,W,observed,
       equals,signed,rawPrices,damping,jointPrice,responses,plan,observerJets⟩:=
-      info.2.2.2 par (blockExponent stage) (lossAt stage) (Or.inl rfl)
+      info.2.2.2.2 par (blockExponent stage) (lossAt stage) (Or.inl rfl)
         (par.eta_pos.le.trans (wide stage)) (sampled stage)
     have size:(1+32:ℝ)*Real.sqrt (state.amplitude^(blockExponent stage-2*par.β-2*lossAt stage))=t:=by
       rw [gaussian_flight_wavelength state.positive]
@@ -41457,7 +41463,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     have originalMass:=menu.product_mass_bounds anchors (hx xm) _ _ _ (fun j=>isHaar i _ _) (fun j=>compact i _ _)
     have massEq:=P.radial_product_masses (fun j=>isHaar i _ _) (fun j=>compact i _ _) room.packet labels layout
     refine ⟨room,radius,collar,cut,obs,_,f.trans labels,card.le.trans (menu.count_uniform anchors (hx xm) _ _ _),
-      ?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+      ?_,?_,?_,?_,?_,?_,?_,?_,info.2.1,?_⟩
     · intro z hz
       rw [raw (sub hz)]
       exact W.cost z (oldActive hz)
@@ -41516,14 +41522,15 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   have massBounds (x:M):=(items x).2.2.2.2.2.2.1
   have mean (x:M):=(items x).2.2.2.2.2.2.2.1
   have traces (x:M):=(items x).2.2.2.2.2.2.2.2.1
-  have observerAt (x:M):=(items x).2.2.2.2.2.2.2.2.2
+  have positionAt (x:M):=(items x).2.2.2.2.2.2.2.2.2.1
+  have observerAt (x:M):=(items x).2.2.2.2.2.2.2.2.2.2
   obtain ⟨E₀,kept,bumps⟩:=exists_reached_gaussian_partition_on_flight R w w.property wOne
     (fun x=>by rw [radii x]; change t/4=32*(t/128); ring)
   have counts (xm:M):(R xm).packet.count≤count:=by
     have card:=Fintype.card_congr (slotsOf xm)
     rw [Fintype.card_fin,Fintype.card_fin] at card
     exact card.ge.trans (number xm)
-  refine ⟨R,E₀,kept,bumps,?_,counts,traces,observerAt,w.property,?_⟩
+  refine ⟨R,E₀,kept,bumps,?_,counts,traces,positionAt,observerAt,w.property,?_⟩
   · intro order x band i a
     have ex:blockExponent stage≤x:=by rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
     have pos:0<x:=lt_of_lt_of_le (blockExponent_pos stage) ex
@@ -42285,7 +42292,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
             i a center (starts i center)) ∧
         ∃ rowCost inverseCost observerCost : ℕ→ℝ,
           rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
-          quote.RadialDensityStagesWithRowPricesAndSceneObserver (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+          quote.RadialDensityStagesWithRowPricesAndSceneObserver (L:=L) (α₀:=α₀) (observer:=observer) (observerCost:=observerCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
             (positiveCost:=positiveCost) (grades:=PaidMaterialGrades.fixedFlight n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
           (terminalWidth:=terminalWidth) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors)
           (spray:=spray) (q:=q) (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule)
