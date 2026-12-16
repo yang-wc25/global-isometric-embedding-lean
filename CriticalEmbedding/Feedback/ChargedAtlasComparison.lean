@@ -305,4 +305,54 @@ theorem charged_closed_return_common_reference
 #print axioms charged_closed_return_common_reference
 #print axioms original_charged_chart_displacement_near
 #print axioms original_charged_chart_displacement
+/-- The native register for a returned slot carries only its original
+affine phase and actual chart body. No new Gaussian profile is bought
+to extend the phase across the thin retained body. -/
+def scheduledChargedLocalPhase (site:MixedPhysicalSite (ℕ⊕ℕ) L n M)
+    (owner:L) (center:Model) (ξ:StrongDual ℝ Model)
+    (room body:Set Model) (op:IsOpen room)
+    (target:room⊆(site.chart owner).target) (compact:IsCompact body) (within:body⊆room) :
+    LocalMaterialPhase n M where
+  chart:=site.chart owner
+  smoothChart:=nativeChart_mem_maximalAtlas (site.atlas.smoothChart owner) _ _
+  domain:=room
+  openDomain:=op
+  inChart:=target
+  body:=body
+  compactBody:=compact
+  bodyIn:=within
+  phase:=fun y↦ξ (y-center)
+  regular:=(ξ.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
+
+def scheduledChargedPhaseRegister {k:ℕ} (src:Fin k→LocalMaterialPhase n M)
+    (other:(ℕ⊕ℕ)→M→ℝ) : (ℕ⊕ℕ)→M→ℝ
+  | .inl j => if h:j<k then (extendMaterialPhase (src ⟨j,h⟩)).phase else other (.inl j)
+  | .inr j => other (.inr j)
+
+def scheduledChargedWaveRegister {k:ℕ} (width:Fin k→{v:ℝ//0<v})
+    (other:(ℕ⊕ℕ)→ℝ) : (ℕ⊕ℕ)→ℝ
+  | .inl j => if h:j<k then ((width ⟨j,h⟩:ℝ)^2) else other (.inl j)
+  | .inr j => other (.inr j)
+
+@[simp] theorem scheduledChargedWaveRegister_at {k:ℕ} (width:Fin k→{v:ℝ//0<v})
+    (other:(ℕ⊕ℕ)→ℝ) (j:Fin k) :
+    scheduledChargedWaveRegister width other (.inl j.val)=((width j:ℝ)^2) := by
+  simp only [scheduledChargedWaveRegister,dif_pos j.isLt]
+
+/-- Read the original affine mark on an open neighborhood of the whole
+actual body, in its original owner chart. The extension is the same
+one later used in the mixed material register. -/
+theorem scheduledChargedPhaseRegister_owner_window {k:ℕ}
+    (src:Fin k→LocalMaterialPhase n M) (other:(ℕ⊕ℕ)→M→ℝ) (j:Fin k) :
+    let e:=(src j).chart
+    ∃ B:Set Model,IsOpen B ∧ (src j).body⊆B ∧ B⊆(src j).domain ∧
+      EqOn (scheduledChargedPhaseRegister src other (.inl j.val)∘(e.symm:Model→M)) (src j).phase B := by
+  intro e
+  let ext:=extendMaterialPhase (src j)
+  refine ⟨ext.buffer,ext.openBuffer,ext.bodyIn,ext.domainIn,?_⟩
+  intro x hx
+  simpa only [Function.comp_apply,e,scheduledChargedPhaseRegister,dif_pos j.isLt,ext] using ext.agrees hx
+
+#print axioms scheduledChargedPhaseRegister_owner_window
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
