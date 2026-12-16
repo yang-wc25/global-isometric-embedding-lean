@@ -35834,6 +35834,221 @@ private theorem ordinary_offset_real_complex_rectangle
   rw [Seminorm.finset_sup_apply,Seminorm.finset_sup_apply]
   rfl
 
+private theorem ordinary_fixed_parameter_offset_jet {X:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (f:X×Model→Y) (reg:ContDiff ℝ ∞ f) (p:X) (y:Model) (k:ℕ) :
+    ‖iteratedFDeriv ℝ k (fun t:Model=>f (p,t)) y‖≤‖iteratedFDeriv ℝ k f (p,y)‖ := by
+  let L:=ContinuousLinearMap.inr ℝ X Model
+  let g:=fun z:X×Model=>f ((p,(0:Model))+z)
+  have sm:ContDiff ℝ ∞ g:=reg.comp (contDiff_const.add contDiff_id)
+  have eqn : g ∘ L = (fun t : Model => f (p,t)) := by
+    funext t
+    simp [g,L]
+  have tr:iteratedFDeriv ℝ k g (L y)=iteratedFDeriv ℝ k f (p,y):=by
+    simpa [g,L] using iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=f) k (p,(0:Model)) (L y)
+  have jet:=L.iteratedFDerivWithin_comp_right (sm.contDiffOn (s:=univ)) uniqueDiffOn_univ
+    (by simpa only [preimage_univ] using (uniqueDiffOn_univ:UniqueDiffOn ℝ (univ:Set Model)))
+    (mem_univ (L y)) (i:=k) (by simp)
+  simp only [preimage_univ,iteratedFDerivWithin_univ,eqn,tr] at jet
+  rw [jet]
+  apply ((iteratedFDeriv ℝ k f (p,y)).norm_compContinuousLinearMap_le (fun _:Fin k=>L)).trans
+  have normL:‖L‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t=>by simp [L])
+  have prodL:(∏_i:Fin k,‖L‖)≤1:=by
+    simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using pow_le_one₀ (norm_nonneg L) normL
+  simpa only [mul_one] using mul_le_mul_of_nonneg_left prodL (norm_nonneg (iteratedFDeriv ℝ k f (p,y)))
+
+/-- The two transport constants may depend on the parameter radius.
+The seminorm indices are fixed before that radius is specified. -/
+private theorem ordinary_centered_transport_orders (k l : ℕ) :
+    ∃ q : ℕ, ∀ R : ℝ, 1 ≤ R → ∃ A «D» : ℝ, 0 ≤ A ∧ 0 ≤ «D» ∧
+      ∀ (m : ℝ) (ξ : Model →L[ℝ] ℝ) (B : Model →L[ℝ] Model →L[ℝ] ℝ)
+        (e : Model ≃L[ℝ] Model),
+        ‖(m,ξ,B,(0 : Model))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R → ∀ f : SchwartzMap Model ℂ,
+        let cost := ((Finset.Iic (q,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) f
+        SchwartzMap.seminorm ℝ k l (physicalSchwartzTransport m ξ B e 0 f) ≤ A*cost ∧
+        SchwartzMap.seminorm ℝ k l (physicalSchwartzUntransport m ξ B e 0 f) ≤ «D»*cost := by
+  obtain ⟨q,u,C,hC,uniform⟩ :=
+    jointPhysicalSchwartzRestore_polynomial_prices (X:=Model) k l
+  refine ⟨q,?_⟩
+  intro R hR
+  have hRp : 0 ≤ R := zero_le_one.trans hR
+  let A := C*R^u
+  have hA : 0 ≤ A := mul_nonneg hC.le (pow_nonneg hRp _)
+  have paid (m : ℝ) (ξ : Model →L[ℝ] ℝ) (B : Model →L[ℝ] Model →L[ℝ] ℝ)
+      (e : Model ≃L[ℝ] Model) (hp : ‖(m,ξ,B,(0:Model))‖ ≤ R)
+      (he : ‖e.toContinuousLinearMap‖ ≤ R) (hei : ‖e.symm.toContinuousLinearMap‖ ≤ R)
+      (f : SchwartzMap Model ℂ) :
+      SchwartzMap.seminorm ℝ k l (physicalSchwartzTransport m ξ B e 0 f) ≤
+        A*((Finset.Iic (q,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) f := by
+    apply SchwartzMap.seminorm_le_bound ℝ k l _ (mul_nonneg hA (apply_nonneg _ _))
+    intro x
+    let p : PhysicalTransportData Model := ((m,ξ,B,0),e.toContinuousLinearMap)
+    have eq : (physicalSchwartzTransport m ξ B e 0 f : Model → ℂ) =
+        fun y : Model ↦ jointPhysicalSchwartzRestore f (p,y) :=
+      funext fun y ↦ (jointPhysicalSchwartzRestore_apply m ξ B e 0 y f).symm
+    rw [eq]
+    exact (mul_le_mul
+      (pow_le_pow_left₀ (norm_nonneg x) (le_add_of_nonneg_left zero_le_one) k)
+      (ordinary_fixed_parameter_offset_jet (jointPhysicalSchwartzRestore f)
+        (jointPhysicalSchwartzRestore_smooth f) p x l)
+      (norm_nonneg _) (by positivity)).trans (uniform R hR m ξ B e 0 hp he hei f x)
+  refine ⟨A,R^(k+l)*A,hA,mul_nonneg (pow_nonneg hRp _) hA,?_⟩
+  intro m ξ B e hp he hei f cost
+  refine ⟨paid m ξ B e hp he hei f,?_⟩
+  let idE := ContinuousLinearEquiv.refl ℝ Model
+  have hid : ‖idE.toContinuousLinearMap‖ ≤ R := by
+    apply le_trans _ hR
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    simp [idE]
+  let g := physicalSchwartzTransport (-m) ξ B idE 0 f
+  have factor : physicalSchwartzUntransport m ξ B e 0 f = physicalSchwartzAffine e.symm 0 g := by
+    ext x
+    simp [g,idE,physicalSchwartzUntransport_apply,physicalSchwartzTransport_apply]
+  have chirpPrice := paid (-m) ξ B idE (by simpa only [Prod.norm_def,norm_neg] using hp)
+    hid (show ‖idE.symm.toContinuousLinearMap‖ ≤ R from hid) f
+  let Q := ((Finset.Iic (q,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) f
+  have hQ : 0 ≤ Q := apply_nonneg _ _
+  rw [factor]
+  apply SchwartzMap.seminorm_le_bound ℝ k l _ (by change 0 ≤ R^(k+l)*A*Q; positivity)
+  intro x
+  have hx : ‖x‖ ≤ R*‖e.symm x‖ := by
+    calc
+      ‖x‖ = ‖e (e.symm x)‖ := by rw [e.apply_symm_apply]
+      _ ≤ ‖e.toContinuousLinearMap‖*‖e.symm x‖ := e.toContinuousLinearMap.le_opNorm _
+      _ ≤ R*‖e.symm x‖ := mul_le_mul_of_nonneg_right he (norm_nonneg _)
+  have hd := physicalSchwartzAffine_jet e.symm 0 g x l
+  rw [sub_zero] at hd
+  have grad := hd.trans (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (norm_nonneg _) hei l) (norm_nonneg _))
+  calc
+    _ ≤ (R*‖e.symm x‖)^k * (R^l*‖iteratedFDeriv ℝ l g (e.symm x)‖) :=
+      mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hx k) grad (norm_nonneg _) (by positivity)
+    _ = R^(k+l)*(‖e.symm x‖^k*‖iteratedFDeriv ℝ l g (e.symm x)‖) := by
+      rw [mul_pow,pow_add]
+      ring
+    _ ≤ R^(k+l)*(A*Q) := mul_le_mul_of_nonneg_left
+      ((SchwartzMap.le_seminorm ℝ k l g (e.symm x)).trans chirpPrice) (pow_nonneg hRp _)
+    _ = _ := by change R^(k+l)*(A*Q) = R^(k+l)*A*Q; ring
+
+/-- Both physical columns have one seminorm schedule even when the Gaussian
+floor and cap are supplied later. The coefficients may depend on both. -/
+theorem exists_physical_double_rows_uniform_rectangle :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
+    ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {e₁ : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+        {y : Model} (P : MaterialHaarRoom law body N₁ y) (j : Fin P.count) (z : Model)
+        (_ : z ∈ P.window) (t : body (P.sheet j) (P.arity j)) {ε : ℝ},
+        0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j z t) ε →
+        P.PolynomialGaussianBounds P.samplingRadius floor cap →
+        let field := P.original j
+        let point := (z,field.offset z + P.samplingRadius • t.val)
+        let pair := nativePhysicalPair N₁.stress (N₁.metric z) P.basis (N₁.row z) (fderiv ℝ N₁.row z)
+          (field.frequency point) (field.angular.right point) (field.angular.left point)
+        let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
+        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)| * ε)
+        ∀ g : Fin 2 → SchwartzMap Model ℂ, ∃ A B : SchwartzMap Model ℂ,
+          (∀ i y, physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y +
+            physicalOrdinaryStressRow 2 (fun a ↦ conj (pair.1 a i)) (fun a ↦ conj (pair.2 a i)) B y = g i y) ∧
+          ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+            C k l*(1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*(1+gap⁻¹)*
+              ∑ i : Fin 2, ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ)) (g i) := by
+  classical
+  let p := schwartzSeminormFamily ℂ Model ℂ
+  choose q plan using fun k l ↦ ordinary_centered_transport_orders (n:=n) k l
+  obtain ⟨sp,cp,hp,pairSolve⟩ := exists_selected_ordinary_pair_rectangle (n:=n) (M:=M) (qFrame:=qFrame) (Vg:=Vg)
+  choose s₁ c₁ h₁ middle using (fun k l ↦ ordinary_collect_pair_rectangle (n:=n) sp cp hp (Finset.Iic (q k l,l)))
+  let rect (i : ℕ × ℕ) := Finset.Iic (q i.1 i.2,i.2)
+  let s₂ (k l : ℕ) := (s₁ k l).biUnion rect
+  refine ⟨s₂,?_⟩
+  intro floor cap lower upper
+  let R := 2+cap+Real.sqrt (2*2*cap)+(Real.sqrt (2*2*floor))⁻¹
+  have nonnegR := inv_nonneg.mpr (Real.sqrt_nonneg (2*2*floor))
+  have sqR := Real.sqrt_nonneg (2*2*cap)
+  have big : 2 ≤ R := by dsimp only [R]; linarith
+  have one : 1 ≤ R := by linarith
+  choose cf cb hf hb transport using fun k l ↦ plan k l R one
+  let c₂ (k l : ℕ) := ∑ i ∈ s₁ k l, cb i.1 i.2
+  have h₂ (k l : ℕ) : 0 ≤ c₂ k l := Finset.sum_nonneg fun i _ ↦ hb i.1 i.2
+  refine ⟨fun k l ↦ cf k l*c₁ k l*c₂ k l,fun k l ↦
+    mul_nonneg (mul_nonneg (hf k l) (h₁ k l)) (h₂ k l),?_⟩
+  intro Host law body F₁ e₁ σ₁ N₁ y P j z hz t ε hε selected paid field point pair U gap g
+  let H := field.angular.hessian point
+  let S := CFC.sqrt (H.map Complex.im)
+  let mark := P.sheetPolynomial j 1 point 0
+  let realH := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+  let imagH := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+  have eqB : mark.chirp = realH := by simp [mark,MaterialHaarRoom.sheetPolynomial,realH,H,field,point]
+  have eqQ : mark.damping = imagH := by simp [mark,MaterialHaarRoom.sheetPolynomial,imagH,H,field,point]
+  have data := field.angular.physical point (field.inside z hz t)
+  obtain ⟨e,read,energy,columns,_⟩ := physical_packet_whitening H data.2.2.1 data.2.2.2.2.1 2 (by norm_num)
+  have energy' (x : Model) : ‖e x‖^2 = (2*2)*mark.damping x x := by rw [eqQ]; exact energy x
+  have material := paid z hz j P.samplingRadius ⟨P.radius_pos.le,le_rfl⟩ t 0
+  have capQ : ‖mark.damping‖ ≤ cap :=
+    ((le_max_left _ _).trans (le_max_right _ _)).trans material.2
+  have capB : ‖mark.chirp‖ ≤ cap :=
+    ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))).trans material.2
+  obtain ⟨he,hei⟩ := physical_whitening_norms mark.damping e 2 floor cap (by norm_num)
+    lower upper energy' material.1 capQ
+  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := he.trans (by dsimp only [R]; linarith)
+  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := hei.trans (by dsimp only [R]; linarith)
+  have parameters : ‖((2:ℝ),(0:StrongDual ℝ Model),realH,(0:Model))‖ ≤ R := by
+    have bound : ‖realH‖ ≤ R := eqB ▸ (capB.trans (by dsimp only [R]; linarith))
+    simp only [Prod.norm_def,norm_zero,Real.norm_eq_abs,abs_of_nonneg (show (0:ℝ)≤2 by norm_num),max_le_iff]
+    exact ⟨big,by exact ⟨by linarith,⟨bound,by linarith⟩⟩⟩
+  let tr := physicalSchwartzTransport 2 0 realH e (0:Model)
+  let inv := physicalSchwartzUntransport 2 0 realH e (0:Model)
+  obtain ⟨X,Y,eqn,cost⟩ := pairSolve P j z hz t hε selected (m:=2) (by norm_num) (fun i ↦ inv (g i))
+  refine ⟨tr X,tr Y,?_,?_⟩
+  · intro i y
+    have first (f : SchwartzMap Model ℂ) :=
+      physical_ordinary_whitened_rows H data.2.2.1 pair.1 pair.2 data.2.2.2.1 2 e S read energy i f y
+    have actual := congrArg (fun f : SchwartzMap Model ℂ ↦ tr f y) (eqn i)
+    dsimp only at actual
+    change tr (physicalSchwartzRow 2 (U.col i) false X - physicalSchwartzRow 2 (U.col i) true Y) y =
+      tr (inv (g i)) y at actual
+    have weighted : U = S.map Complex.ofRealHom*pair.1 := columns pair.1
+    rw [weighted,map_sub,SchwartzMap.sub_apply] at actual
+    change _ = physicalSchwartzTransport 2 0 realH e 0 (physicalSchwartzUntransport 2 0 realH e 0 (g i)) y at actual
+    rw [physicalSchwartzTransport_untransport] at actual
+    exact (by simpa only [tr,realH,(first X).1,(first Y).2,sub_neg_eq_add] using actual)
+  · intro k l
+    let fee := (1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*(1+gap⁻¹)
+    have gg : 0 ≤ gap⁻¹ := inv_nonneg.mpr (mul_nonneg (by norm_num) (mul_nonneg (abs_nonneg _) hε.le))
+    have gp : 0 ≤ ordinaryPrimitiveGramPrice 2 U := by dsimp only [ordinaryPrimitiveGramPrice]; positivity
+    have hr : 0 ≤ ordinaryPhysicalRowPrice 2 U := by dsimp only [ordinaryPhysicalRowPrice]; positivity
+    have nf : 0 ≤ fee := by dsimp only [fee]; positivity
+    let sr := Finset.Iic (q k l,l)
+    have fCost (f : SchwartzMap Model ℂ) : SchwartzMap.seminorm ℂ k l (tr f) ≤ cf k l*(sr.sup p) f := by
+      have h := (transport k l 2 0 realH e parameters fwd bwd f).1
+      rw [ordinary_offset_real_complex_rectangle] at h
+      exact h
+    have iCost (i : Fin 2) : ((s₁ k l).sup p) (inv (g i)) ≤ c₂ k l*((s₂ k l).sup p) (g i) := by
+      apply Seminorm.finset_sup_apply_le (p:=p) (s:=s₁ k l) (x:=inv (g i))
+        (mul_nonneg (h₂ k l) (apply_nonneg _ _))
+      intro b hmem
+      have price : cb b.1 b.2 ≤ c₂ k l :=
+        Finset.single_le_sum (fun a _ ↦ hb a.1 a.2) hmem
+      have cover : (rect b).sup p ≤ (s₂ k l).sup p :=
+        Finset.sup_mono (Finset.subset_biUnion_of_mem rect hmem)
+      have o := (transport b.1 b.2 2 0 realH e parameters fwd bwd (g i)).2
+      rw [ordinary_offset_real_complex_rectangle] at o
+      exact o.trans (mul_le_mul price (cover (g i)) (apply_nonneg _ _) (h₂ k l))
+    have mid := middle k l X Y (fun i ↦ inv (g i)) fee nf (fun a b ↦ by
+      simpa only [fee,mul_assoc] using cost a b)
+    apply (add_le_add (fCost X) (fCost Y)).trans
+    rw [←mul_add]
+    apply (mul_le_mul_of_nonneg_left mid (hf k l)).trans
+    have h := Finset.sum_le_sum (s:=Finset.univ) (fun (i : Fin 2) _ ↦ iCost i)
+    rw [← Finset.mul_sum] at h
+    apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h (mul_nonneg (h₁ k l) nf)) (hf k l)).trans_eq
+    dsimp only [fee]; ring
+
+#print axioms exists_physical_double_rows_uniform_rectangle
+
 /-- At the doubled letter the Gaussian floor and cap determine all coordinate
 prices before the sheet and its mark. The equations and estimates both use
 the physical offset variable of the two original columns. -/
@@ -35977,9 +36192,9 @@ private theorem ordinary_kernel_finish_on_tests
 Schwartz source. The two paid rows see the actual two stress tests of the
 sample. The complementary solve uses the section supplied for that
 same pencil, not a section chosen after the scalar profiles are found. -/
-theorem exists_physical_double_kernel_rectangle (floor cap : ℝ)
-    (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∃ C : ℕ → ℕ → ℝ,
+abbrev PhysicalDoubleKernelRectangleAt
+    (s : ℕ → ℕ → Finset (ℕ × ℕ)) (floor cap : ℝ) : Prop :=
+    ∃ C : ℕ → ℕ → ℝ,
       (∀ k l, 0 ≤ C k l) ∧
       ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
@@ -36021,11 +36236,17 @@ theorem exists_physical_double_kernel_rectangle (floor cap : ℝ)
             a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
             b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
             ∀ y q, action y q+Complex.I*2*
-              ((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q := by
-  obtain ⟨s,C,nonneg,buy⟩ :=
-    exists_physical_double_rows_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
-      floor cap lower upper
-  refine ⟨s,C,nonneg,?_⟩
+              ((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q
+
+theorem exists_physical_double_kernel_uniform_rectangle :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
+      PhysicalDoubleKernelRectangleAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) s floor cap := by
+  obtain ⟨s,rowsAt⟩ :=
+    exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+  refine ⟨s,?_⟩
+  intro floor cap lower upper
+  obtain ⟨C,nonneg,buy⟩ := rowsAt floor cap lower upper
+  refine ⟨C,nonneg,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P j c hc t ε pos selected paid field pt ξ β K sym
     physical tests pair U gap T sectionRead F input re im
   obtain ⟨A,B,rows,price⟩ := buy P j c hc t pos selected paid input
@@ -36047,6 +36268,15 @@ theorem exists_physical_double_kernel_rectangle (floor cap : ℝ)
   refine ⟨A,B,a,b,price,rfl,rfl,?_⟩
   exact ordinary_kernel_finish_on_tests sym tests T sectionRead action F reading
 
+/-- Fixed-floor specialization of the early index purchase. -/
+theorem exists_physical_double_kernel_rectangle (floor cap : ℝ)
+    (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ s, PhysicalDoubleKernelRectangleAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) s floor cap := by
+  obtain ⟨s,paid⟩ :=
+    exists_physical_double_kernel_uniform_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+  exact ⟨s,paid floor cap lower upper⟩
+
+#print axioms exists_physical_double_kernel_uniform_rectangle
 #print axioms exists_physical_double_kernel_rectangle
 
 private def primaryNativeVacuum : SchwartzMap Model ℂ :=
@@ -36341,9 +36571,9 @@ theorem MaterialHaarRoom.ordinary_double_kernel_path_readback
 each later visit solves the preceding outgoing Schwartz field at the same
 booked sample and with the same complementary section. The source and
 profiles are selected together before either is iterated. -/
-theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
-    (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+abbrev MaterialOrdinaryKernelSeriesAt
+    (s : ℕ → ℕ → Finset (ℕ × ℕ)) (floor cap : ℝ) : Prop :=
+    ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
       ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
         {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
@@ -36404,12 +36634,18 @@ theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
                 Complex.I*(homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).2) x κ : ℂ) =
                   phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
             ∀ (p : Fin (L+1)) y (q : K), src p.succ y q =
-              -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val) := by
+              -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val)
+
+theorem exists_material_ordinary_kernel_uniform_series :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
+      MaterialOrdinaryKernelSeriesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) s floor cap := by
   classical
-  obtain ⟨s,C,nn,buy⟩ :=
-    exists_physical_double_kernel_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
-      floor cap lower upper
-  refine ⟨s,C,nn,?_⟩
+  obtain ⟨s,rate⟩ :=
+    exists_physical_double_kernel_uniform_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+  refine ⟨s,?_⟩
+  intro floor cap lower upper
+  obtain ⟨C,nn,buy⟩ := rate floor cap lower upper
+  refine ⟨C,nn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P std j c hc t ε pos sel paid G field pt ξ β K sym physical
     tests pair U gap T sectionRead L d scale Ω op dom regG imm χ regχ compact held φ wave phase Q chirp Xs price
   have phaseExp : phase = fun x => Complex.exp (Complex.I*(((2:ℝ)*ξ (x-c)/(d:ℝ)^2:ℝ):ℂ)) := by
@@ -36473,6 +36709,15 @@ theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
   · exact P.ordinary_double_kernel_path_readback std j c hc t d d.property L A B a b χ regχ src
       solved evolves
 
+/-- The old fixed-floor interface projects the uniform series order. -/
+theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
+    (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ s, MaterialOrdinaryKernelSeriesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) s floor cap := by
+  obtain ⟨s,paid⟩ :=
+    exists_material_ordinary_kernel_uniform_series (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+  exact ⟨s,paid floor cap lower upper⟩
+
+#print axioms exists_material_ordinary_kernel_uniform_series
 #print axioms exists_material_ordinary_kernel_series
 
 /-- Reprojecting the frozen test formed from the live kernel vector has an
