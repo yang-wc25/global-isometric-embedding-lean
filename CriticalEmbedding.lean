@@ -7029,16 +7029,17 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
 common draw yield the native return tape of the actual charged atom. The
 atom is read through the same sheet key; no second draw or inverse is used. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
     ∃ (inverse:ℕ→ℕ→Finset (ℕ×ℕ)) (cost:ℕ→ℕ→ℝ),(∀ k l,0≤cost k l) ∧
     ∀ {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
       {site:MixedPhysicalSite Key L n M} (own:M→L)
       (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (own x) j₀ met
         (nativeRadialLaws (ordinaryLaw (own x))) (nativeRadialBodies (ordinaryBody (own x)))
-        ((r/2)*site.amplitude^par.β) x)
+        (r*site.amplitude^par.β) x)
       (E₀:ReachedGaussianPartition R)
-      (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R x) true true)
-      {aperture fee:ℝ},δ₁≤aperture→0≤fee→(cbk.halfRadius rp).RadialSectionPrice aperture fee →
+      (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
+      {aperture fee:ℝ},δ₁≤aperture→0≤fee→cbk.RadialSectionPrice aperture fee →
     ∀ (step:Fin 2→{u:ℝ//0<u}) (order degree slots:ℕ)
       (arity:∀ i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
       (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
@@ -7070,7 +7071,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
       let T:=mixedStressRangeSection N.stress (N.row c) ((P.original j).frequency pt)
       ‖T‖≤fee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse cost P j c hc t (site.amplitude^par.η) (some T) := by
   classical
-  obtain ⟨inverse,buy⟩ := exists_original_radial_kernel_series_with_section (anchors:=bank)
+  obtain ⟨inverse,buy⟩ := exists_original_radial_kernel_series_with_section (anchors:=installedBank)
   obtain ⟨cost,nn,use⟩ := buy floor cap lower upper
   refine ⟨inverse,cost,nn,?_⟩
   intro stage par site own R E₀ trace aperture fee enter feeNN paid step order degree slots arity shape packets halo haloNN
@@ -7098,10 +7099,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape [DecidableEq L]
-    (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee gramFee:ℝ}
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee gramFee:ℝ}
     (enterA:δ₁≤aperture) (sectionNN:0≤sectionFee)
-    (sectionPay:(cbk.halfRadius rp).RadialSectionPrice aperture sectionFee)
-    (gramNN:0≤gramFee) (gramPay:(cbk.halfRadius rp).RadialOrdinaryPrice aperture gramFee true)
+    (sectionPay:cbk.RadialSectionPrice aperture sectionFee)
+    (gramNN:0≤gramFee) (gramPay:cbk.RadialOrdinaryPrice aperture gramFee true)
     (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap)
     (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
@@ -7122,9 +7124,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     let G₀ := (scale:ℝ)*max L₀ 1
     let R₀ := (∑ k:Fin qFrame,‖physicalNormalColumnRead j₀ k‖)*rowFee
     let R_B := 1+inverseFee
-    let marks := (1+r/2)^2*gramFee
-    let V := Real.sqrt (Real.sqrt ((1+r/2)^n))*gramFee
-    let ν := (1+r/2)*gramFee
+    let marks := (1+r)^2*gramFee
+    let V := Real.sqrt (Real.sqrt ((1+r)^n))*gramFee
+    let ν := (1+r)*gramFee
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : {v:ℝ // 0<v}),
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
@@ -7135,9 +7137,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       ∀ (owner:M→L)
         (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
           (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
-          ((r/2)*site.amplitude^par.β) x)
+          (r*site.amplitude^par.β) x)
         (partition:ReachedGaussianPartition R)
-        (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R x) true true)
+        (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
         (henter : site.amplitude≤(enter:ℝ))
         (u : {v:ℝ // 0<v}) (uUnit : (u:ℝ)≤1)
         (width : (u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
@@ -7257,7 +7259,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
             F 0 (e.symm y)=α y • plainF (e.symm y)+proj (cutoffStress N.stress α (fun x↦χ 0 x • (cov x).1) y) ∧
             H 0 (e.symm y)=α y • plainH (e.symm y)+proj (cutoffStress N.stress α (fun x↦χ 0 x • (cov x).2) y) := by
   obtain ⟨inverse,cost,nn,tapes⟩ :=
-    bank.prepaid_charged_node_kernel_tapes rp floor cap lower upper
+    installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
   obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   refine ⟨inverse,action,?_⟩
@@ -7266,7 +7268,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   have g0:0≤G₀ := mul_nonneg scale.property.le (zero_le_one.trans (le_max_right _ _))
   have r0:0≤R₀ := mul_nonneg (Finset.sum_nonneg fun _ _↦norm_nonneg _) rowNN
   have nnV : 0≤V := mul_nonneg (Real.sqrt_nonneg _) gramNN
-  have nnν : 0≤ν := mul_nonneg (by have := half_pos rp; linarith) gramNN
+  have nnν : 0≤ν := mul_nonneg (by linarith only [rPos]) gramNN
   have nmarks : 0≤marks := mul_nonneg (sq_nonneg _) gramNN
   obtain ⟨initial,fee,solution,enterProfile,init,paid,use⟩ :=
     buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks gramFee imm g0 r0 nnV nnν nmarks gramNN
@@ -7312,7 +7314,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     · rw [e]
       linarith only [par.beta_pos]
   obtain ⟨freq,right,left,loss⟩ :=
-    (trace i.val).ordinary_price_at_sample (anchors:=bank) enterA gramPay j c hc t
+    (trace i.val).ordinary_price_at_sample (anchors:=installedBank) enterA gramPay j c hc t
   have paidLoss := loss ε (Real.rpow_pos_of_pos site.positive _)
   simp only [CriticalEmbedding.Convergence.ReachedNormal.ordinaryDoubleLoss] at paidLoss
   have sameLeft (l:Fin 2) :
