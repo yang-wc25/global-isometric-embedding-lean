@@ -700,6 +700,105 @@ theorem buy_returned_primary_velocity_entry (count : ForcingSeedRate)
     _≤_:=mul_le_mul cost (Real.rpow_le_rpow_of_exponent_ge hp h1 (by simpa only [neg_mul] using reprice))
       (Real.rpow_nonneg hp.le _) book.coefficient.property
 
+/-- Charge the original width of each slot of the full scheduled
+return. A common observation width is paid by the actual scale ratio
+for that slot, not by reading the velocities of an earlier unweighted band. -/
+theorem returned_primary_velocity_on_scheduled_charged_bands [Fintype «ι»]
+    (site : Site) (phase : Key→M→ℝ) (wave : Key→ℝ)
+    (U : MixedPhysicalWeight Key n M) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (zero : U.weight.mean=0)
+    (window : ∀a, (site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a))
+    (N : ℕ) (grade:4≤N) (stage : ℕ) (par:PhysicalFeedbackParameters n stage)
+    (meshLoss:(n:ℝ)*par.β≤par.η) (pitch:par.β≤par.η)
+    (count : ForcingSeedRate) (unitCost chart : ℝ≥0) (book : ForcingSeedRate)
+    (coefficient:0<book.coefficient) (loss : count.loss+(N:ℝ≥0)≤book.loss)
+    (entered : site.amplitude ≤ ((buy_returned_primary_velocity_entry count unitCost chart book N
+      (by omega) (par.β+par.η) (add_pos par.beta_pos par.eta_pos) coefficient loss).choose:ℝ))
+    (many : cover.countRate≤count.coefficient)
+    (charge : (cover.loss:ℝ)≤(count.loss:ℝ)*(par.β+par.η))
+    (transfer : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N≤chart)
+    (d : Fin U.weight.count→Pos) (x : Fin U.weight.count→ℝ)
+    (bands:∀a,blockExponent stage≤x a ∧ x a≤blockExponent stage+2*par.β)
+    (wider : ∀a,Real.sqrt (site.amplitude^(x a))≤(d a:ℝ))
+    (rows : ∀a:Fin U.weight.count,
+      let L := site.withMaterialPhases phase wave
+      let e := L.chart (cover.source a)
+      let tab := WeightCarrierTable.integer U.weight U.label (L.phase (cover.source a)) (L.wavelength (cover.source a))
+      ∃ O:Set X,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+        ForcingJet N (d a) O (cover.body a) (fun y=>(fullIntegerVelocityOperators tab e y (some a)).1)
+          ((unitCost:ℝ)*site.amplitude^(-((n:ℝ)*par.β+par.η))) ∧
+        ForcingJet N (d a) O (cover.body a) (fun y=>(fullIntegerVelocityOperators tab e y (some a)).2)
+          ((unitCost:ℝ)*site.amplitude^(-((n:ℝ)*par.β+par.η)))) :
+    ∀ y:ℝ, (y=blockExponent stage ∨ y=blockExponent stage+2*par.β) →
+    ∀ o z,z∈site.obs o →
+      let v:Pos:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      (site.withMaterialPhases phase wave).observedVelocityWindow U o N v book (par.β+par.η) 0 z := by
+  intro y received o z hz v
+  let h:=site.amplitude
+  let τ:=par.β+par.η
+  let p:ℝ≥0:=((N-1:ℕ):ℝ≥0)
+  have nonneg : 0≤y := by
+    rcases received with rfl|rfl <;> linarith only [blockExponent_pos stage,par.beta_pos]
+  have vOne:(v:ℝ)≤1:=
+    (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small nonneg)).trans_eq Real.sqrt_one
+  have reserve : (N:ℝ)*par.β+(n:ℝ)*par.β+par.η≤(p:ℝ)*τ := by
+    have cast : ((N-1:ℕ):ℝ)+1=(N:ℝ) := by
+      exact_mod_cast (Nat.sub_add_cancel (show 1≤N by omega))
+    have high : (4:ℝ)≤N := by exact_mod_cast grade
+    have extra : 0≤((N:ℝ)-4)*par.η := mul_nonneg (sub_nonneg.mpr high) par.eta_pos.le
+    change _ ≤ ((N-1:ℕ):ℝ)*(par.β+par.η)
+    nlinarith only [cast,extra,meshLoss,pitch]
+  have native : ∀ a:Fin U.weight.count,
+      let L:=site.withMaterialPhases phase wave
+      let e:=L.chart (cover.source a)
+      let T:=WeightCarrierTable.integer U.weight U.label (L.phase (cover.source a)) (L.wavelength (cover.source a))
+      let fee:=h^(-(p:ℝ)*τ)*(unitCost:ℝ)
+      ∃ O:Set X,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+        ForcingJet N v O (cover.body a) (fun y=>(fullIntegerVelocityOperators T e y (some a)).1) fee ∧
+        ForcingJet N v O (cover.body a) (fun y=>(fullIntegerVelocityOperators T e y (some a)).2) fee := by
+    intro a
+    obtain ⟨O,op,body,inside,re,im⟩:=rows a
+    have rough : (max 1 ((v:ℝ)/(d a:ℝ)))^N≤h^(-(N:ℝ)*par.β) := by
+      have ds : 0<Real.sqrt (h^(x a)):=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)
+      have ratio : (v:ℝ)/(d a:ℝ)≤(v:ℝ)/Real.sqrt (h^(x a)) :=
+        div_le_div_of_nonneg_left v.property.le ds (wider a)
+      have yLow : blockExponent stage≤y := by
+        rcases received with eq|eq
+        · rw [eq]
+        · rw [eq]
+          exact le_add_of_nonneg_right (mul_nonneg (by norm_num) par.beta_pos.le)
+      have unitRatio : (v:ℝ)/Real.sqrt (h^(x a))≤h^(-par.β) := by
+        change Real.sqrt (h^y)/Real.sqrt (h^(x a))≤_
+        rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,←Real.rpow_mul site.positive.le,
+          ←Real.rpow_mul site.positive.le,←Real.rpow_sub site.positive]
+        exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [yLow,(bands a).2])
+      have unitFloor : (1:ℝ)≤h^(-par.β) := by
+        simpa only [Real.rpow_zero] using
+          (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_nonpos.mpr par.beta_pos.le))
+      calc
+        _≤(h^(-par.β))^N:=pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _))
+          (max_le unitFloor (ratio.trans unitRatio)) _
+        _=h^(-(N:ℝ)*par.β):=by rw [←Real.rpow_mul_natCast site.positive.le]; congr 1 <;> ring
+    have stretched : (max 1 ((v:ℝ)/(d a:ℝ)))^N*((unitCost:ℝ)*h^(-((n:ℝ)*par.β+par.η)))≤
+        h^(-(p:ℝ)*τ)*(unitCost:ℝ) := by
+      calc
+        _≤h^(-(N:ℝ)*par.β)*((unitCost:ℝ)*h^(-((n:ℝ)*par.β+par.η))):=
+          mul_le_mul_of_nonneg_right rough re.budget.2.1
+        _=(h^(-(N:ℝ)*par.β+(-((n:ℝ)*par.β+par.η))))*(unitCost:ℝ):=by
+          rw [Real.rpow_add site.positive]
+          ring
+        _≤_:=mul_le_mul_of_nonneg_right
+          (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [reserve])) unitCost.property
+    exact ⟨O,op,body,inside,(re.change_width le_rfl Subset.rfl Subset.rfl).increase stretched,
+      (im.change_width le_rfl Subset.rfl Subset.rfl).increase stretched⟩
+  obtain ⟨O,fees,op,mem,window₀,table,price⟩ :=
+    primary_observed_velocity_of_native_jets site phase wave U cover zero window
+      N v vOne τ count unitCost chart p many charge transfer native o z hz
+  have rem := (buy_returned_primary_velocity_entry count unitCost chart book N
+    (by omega) τ (add_pos par.beta_pos par.eta_pos) coefficient loss).choose_spec.2
+      h site.δ site.positive entered
+  exact ⟨O,fees,op,mem,window₀,table,price.nonneg,price.bound.trans rem⟩
+
 /-- The full velocity bill is evaluated for the actual returned mode, not
 the old Gaussian. The source-order read includes both bands. The only
 additional scalar loss is the original occupancy and spectral cost. -/
@@ -732,60 +831,16 @@ theorem returned_primary_velocity_on_charged_bands [Fintype «ι»]
     ∀ o z,z∈site.obs o →
       let v:Pos:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       (site.withMaterialPhases phase wave).observedVelocityWindow U o N v book (par.β+par.η) 0 z := by
-  intro y received o z hz v
-  let h:=site.amplitude
-  let τ:=par.β+par.η
-  let p:ℝ≥0:=((N-1:ℕ):ℝ≥0)
-  have nonneg : 0≤y := by
-    rcases received with rfl|rfl <;> linarith only [blockExponent_pos stage,par.beta_pos]
-  have vOne:(v:ℝ)≤1:=
-    (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small nonneg)).trans_eq Real.sqrt_one
-  have rough : (max 1 ((v:ℝ)/(d:ℝ)))^N≤h^(-(N:ℝ)*par.β) := by
-    have ds : 0<Real.sqrt (h^x):=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)
-    have ratio : (v:ℝ)/(d:ℝ)≤(v:ℝ)/Real.sqrt (h^x) :=
-      div_le_div_of_nonneg_left v.property.le ds wider
-    have repr:=forcingSeed_width_ratio site.positive site.small par.beta_pos.le (le_refl (0:ℝ)) band received N
-    rw [add_zero] at repr
-    exact (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _))
-      (max_le_max le_rfl ratio) _).trans repr
-  have reserve : (N:ℝ)*par.β+(n:ℝ)*par.β+par.η≤(p:ℝ)*τ := by
-    have cast : ((N-1:ℕ):ℝ)+1=(N:ℝ) := by
-      exact_mod_cast (Nat.sub_add_cancel (show 1≤N by omega))
-    have high : (4:ℝ)≤N := by exact_mod_cast grade
-    have extra : 0≤((N:ℝ)-4)*par.η := mul_nonneg (sub_nonneg.mpr high) par.eta_pos.le
-    change _ ≤ ((N-1:ℕ):ℝ)*(par.β+par.η)
-    nlinarith only [cast,extra,meshLoss,pitch]
-  have native : ∀ a:Fin U.weight.count,
-      let L:=site.withMaterialPhases phase wave
-      let e:=L.chart (cover.source a)
-      let T:=WeightCarrierTable.integer U.weight U.label (L.phase (cover.source a)) (L.wavelength (cover.source a))
-      let fee:=h^(-(p:ℝ)*τ)*(unitCost:ℝ)
-      ∃ O:Set X,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
-        ForcingJet N v O (cover.body a) (fun y=>(fullIntegerVelocityOperators T e y (some a)).1) fee ∧
-        ForcingJet N v O (cover.body a) (fun y=>(fullIntegerVelocityOperators T e y (some a)).2) fee := by
-    intro a
-    obtain ⟨O,op,body,inside,re,im⟩:=rows a
-    have stretched : (max 1 ((v:ℝ)/(d:ℝ)))^N*((unitCost:ℝ)*h^(-((n:ℝ)*par.β+par.η)))≤
-        h^(-(p:ℝ)*τ)*(unitCost:ℝ) := by
-      calc
-        _≤h^(-(N:ℝ)*par.β)*((unitCost:ℝ)*h^(-((n:ℝ)*par.β+par.η))):=
-          mul_le_mul_of_nonneg_right rough re.budget.2.1
-        _=(h^(-(N:ℝ)*par.β+(-((n:ℝ)*par.β+par.η))))*(unitCost:ℝ):=by
-          rw [Real.rpow_add site.positive]
-          ring
-        _≤_:=mul_le_mul_of_nonneg_right
-          (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [reserve])) unitCost.property
-    exact ⟨O,op,body,inside,(re.change_width le_rfl Subset.rfl Subset.rfl).increase stretched,
-      (im.change_width le_rfl Subset.rfl Subset.rfl).increase stretched⟩
-  obtain ⟨O,fees,op,mem,window₀,table,price⟩ :=
-    primary_observed_velocity_of_native_jets site phase wave U cover zero window
-      N v vOne τ count unitCost chart p many charge transfer native o z hz
-  have rem := (buy_returned_primary_velocity_entry count unitCost chart book N
-    (by omega) τ (add_pos par.beta_pos par.eta_pos) coefficient loss).choose_spec.2
-      h site.δ site.positive entered
-  exact ⟨O,fees,op,mem,window₀,table,price.nonneg,price.bound.trans rem⟩
+  have range : blockExponent stage≤x ∧ x≤blockExponent stage+2*par.β := by
+    have nonneg := mul_nonneg (by norm_num : (0:ℝ)≤2) par.beta_pos.le
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [nonneg]
+  exact returned_primary_velocity_on_scheduled_charged_bands site phase wave U cover zero window
+    N grade stage par meshLoss pitch count unitCost chart book coefficient loss entered many charge transfer
+    (fun _=>d) (fun _=>x) (fun _=>range) (fun _=>wider) rows
+
 
 #print axioms buy_returned_primary_velocity_entry
+#print axioms returned_primary_velocity_on_scheduled_charged_bands
 #print axioms returned_primary_velocity_on_charged_bands
 
 #print axioms primary_finite_profile_jet
