@@ -15454,10 +15454,12 @@ noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.
       (trace:∀x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
       (u:OffsetPos) (uUnit:(u:ℝ)≤1)
       (roomScale:(u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
-      (roomWidth:∀x:M,(R x).radius=32*(u:ℝ))
+      (layoutAt:∀x:M,(R x).radius=32*(u:ℝ) ∧
+        (R x).packet.window=Metric.ball (R x).center (128*(u:ℝ)) ∧ (R x).active⊆site.obs (owner x))
       (bumps:partition.PhysicalBumps R u)
+      (rowOrder:ℕ) (rowRead:need+2≤rowOrder)
       (rows:∀i:↥partition.labels,
-        PurchasedNormalRowBounds (R i.val).normal met (need+2) (R i.val).packet.window (128*(u:ℝ)) row invoice)
+        PurchasedNormalRowBounds (R i.val).normal met rowOrder (R i.val).packet.window (128*(u:ℝ)) row invoice)
       (order degree slots:ℕ)
       (arity:∀i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
       (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
@@ -15483,13 +15485,21 @@ noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.
     row invoice ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos
     initial fee solution enter positive init paid read p phase wave analytic entered high ord source
     projectFee derivativeFee testFee projectSmall projectAt testAt
-    owner R partition trace u uUnit roomScale roomWidth bumps rows order degree slots arity shape packets
+    owner R partition trace u uUnit roomScale (fun x=>(layoutAt x).1) bumps
+    (fun i=>(rows i).lower_order rowRead) order degree slots arity shape packets
     halo haloNN safe std gauss cut coarseAdmission
   fun (fitWidth:(u:ℝ)≤p.width*p.amplitude^(blocks stage).ε)
-      (roomAt:∀i:↥partition.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆(R i.val).packet.window)
-      (observedAt:∀i:↥partition.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆site.obs (owner i.val))
       (amp:materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1))
       (band:Fin levels) =>
+  have roomAt (i:↥partition.labels):Metric.ball (R i.val).center (8*(u:ℝ))⊆(R i.val).packet.window:=by
+    rw [(layoutAt i.val).2.1]
+    exact Metric.ball_subset_ball (by linarith only [u.property])
+  have observedAt (i:↥partition.labels):Metric.ball (R i.val).center (8*(u:ℝ))⊆site.obs (owner i.val):=by
+    have inside:Metric.ball (R i.val).center (8*(u:ℝ))⊆(R i.val).active:=by
+      unfold OriginalSpatialSiteRoom.active
+      rw [(layoutAt i.val).1]
+      exact Metric.ball_subset_ball (by linarith only [u.property])
+    exact inside.trans (layoutAt i.val).2.2 
   let Station:=Σ i:↥partition.labels,partition.chargedGridIndex R i (step band)
   let atoms:=fun a:Station=>partition.radialSiteMomentAtoms R order a.1 (arity a.1) (shape a.1) (packets band a)
   let Address:=Σ a:Station,Fin (atoms a).count

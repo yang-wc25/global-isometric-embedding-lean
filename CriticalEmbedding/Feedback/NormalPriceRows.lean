@@ -97,6 +97,26 @@ def PurchasedNormalRowBounds {F : M → Target} {e : OpenPartialHomeomorph M Mod
       WeightedJetBound J v Z N.row rowCost ∧
       WeightedJetBound J v Z (fderiv ℝ N.row) rowCost ∧ WeightedJetBound J v Z N.frame 2
 
+/-- Read fewer derivatives of the same purchased row, its derivative and
+its frame. The full inverse witness and both prices remain unchanged. -/
+theorem PurchasedNormalRowBounds.lower_order
+    {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    {N : NormalMeanChart Vg qFrame F e σ}
+    {metric : Vg ≃L[ℝ] StrongDual ℝ Vg} {J K : ℕ} {room : Set Model}
+    {t rowFee inverseFee : ℝ}
+    (paid : PurchasedNormalRowBounds N metric K room t rowFee inverseFee) (order : J ≤ K) :
+    PurchasedNormalRowBounds N metric J room t rowFee inverseFee := by
+  constructor
+  · intro z hz
+    have same := paid.1 z hz
+    exact ⟨same.1,same.2.1,same.2.2.1,fun k hk=>same.2.2.2 k
+      (hk.trans (Nat.add_le_add_right order 513))⟩
+  · intro v fit Z inside
+    obtain ⟨row,der,frame⟩:=paid.2 v fit Z inside
+    exact ⟨⟨row.1,fun j hj=>row.2 j (hj.trans order)⟩,
+      ⟨der.1,fun j hj=>der.2 j (hj.trans order)⟩,
+      ⟨frame.1,fun j hj=>frame.2 j (hj.trans order)⟩⟩
+
 section Basic
 variable {V W : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] {J : ℕ} {Z : Set (CriticalEmbedding.E n)} {v : {t : ℝ // 0 < t}} {B : ℝ}
