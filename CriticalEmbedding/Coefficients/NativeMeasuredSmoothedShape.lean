@@ -13010,6 +13010,207 @@ theorem MaterialHaarRoom.RadialGaussianReadings.joint_price
   rw [(eqGerm.iteratedFDeriv ℝ k).eq_of_nhds]
   exact bound
 
+/-- Frozen angular derivatives of the same material Gaussian function which
+is read by the room's mark. The offset and the actual sampled sheet are part
+of the function; only its angular variable is differentiated. -/
+def MaterialHaarRoom.FrozenGaussianPrice (J : ℕ) (fee : ℝ) : Prop :=
+  0 ≤ fee ∧ ∀ (j : Fin P.count) (z : Model), z ∈ P.window →
+    ∀ (θ : body (P.sheet j) (P.arity j)) (s : ℝ), s ∈ Icc 0 P.samplingRadius →
+    ∀ k ≤ J, ‖iteratedFDeriv ℝ k ((P.original j).gaussianParameters z) (s • θ.val)‖ ≤ fee
+
+/-- The selected lift pays its actual frozen angular derivatives on its whole
+sampled window. The angular projection is contractive; the extra coordinate is
+the same affine radial parameter used by the mark and the physical frequency.
+Equality at a single sample is not used to identify jets. -/
+theorem MaterialHaarRoom.RadialGaussianReadings.frozen_gaussian_price
+    {y' : Model} {N' : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {P' : MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y'}
+    {labels : Fin P.count ≃ Fin P'.count} (same : P.RadialGaussianReadings P' labels)
+    (window : P'.window = P.window) (radii : P'.samplingRadius = P.samplingRadius)
+    (convex : ∀ h k, Convex ℝ (body h k)) (zero : ∀ h k, (0 : NativeMarkSource 96 k) ∈ body h k)
+    (J : ℕ) (radius damping value cost outer : ℝ) (cap : P.samplingRadius ≤ radius)
+    (base : P.PolynomialGaussianBounds P.samplingRadius damping value)
+    (paid : P.FrozenGaussianPrice J cost) (positive : 0 < outer)
+    (price : ∀ a ∈ Icc 1 (1+radius), ∀ q : RadialGaussianTuple n, ‖q‖ ≤ value →
+      ∀ k ≤ J, ‖iteratedFDeriv ℝ k
+        (fun x : ℝ × RadialGaussianTuple n => radialGaussianParameters n x.1 x.2) (a,q)‖ ≤ outer) :
+    P'.FrozenGaussianPrice J ((J.factorial:ℝ)*outer*(1+((J:ℝ)+1)*max (1+radius) cost)^J) := by
+  have radNN : 0 ≤ radius := P.radius_pos.le.trans cap
+  refine ⟨by positivity, ?_⟩
+  intro label z hz θ s hs k hk
+  obtain ⟨j,rfl⟩ := labels.surjective label
+  obtain ⟨read, stays, formula⟩ := same.gaussian j
+  let old := P.original j
+  let fresh := P'.original (labels j)
+  let F := NativeMarkSource 96 (P'.arity (labels j))
+  let E := NativeMarkSource 96 (P.arity j)
+  let split : F →L[ℝ] (E × ℝ) :=
+    (nativeRadialSourceSplit (P.arity j)).toContinuousLinearMap.comp
+      read.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let proj : F →L[ℝ] E := (ContinuousLinearMap.fst ℝ E ℝ).comp split
+  let last : F →L[ℝ] ℝ := (ContinuousLinearMap.snd ℝ E ℝ).comp split
+  have contraction (y : F) : ‖split y‖ ≤ ‖y‖ := by
+    exact (nativeRadialSourceSplit_contracts (P.arity j) (read.symm y)).trans_eq (read.symm.norm_map y)
+  have pn : ‖proj‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro y
+    simpa only [one_mul] using (le_max_left ‖(split y).1‖ ‖(split y).2‖).trans (contraction y)
+  have ln : ‖last‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro y
+    simpa only [one_mul] using (le_max_right ‖(split y).1‖ ‖(split y).2‖).trans (contraction y)
+  let a := P.samplingRadius
+  have ap : 0 < a := P.radius_pos
+  let x : F := s • θ.val
+  let t : body (P.sheet j) (P.arity j) := ⟨proj θ.val,(stays θ).1⟩
+  have oldPoint : proj x = s • t.val := by
+    dsimp only [x,t]
+    exact map_smul proj s θ.val
+  have hs₀ : s ∈ Icc 0 a := by simpa only [radii,a] using hs
+  have hz₀ : z ∈ P.window := window ▸ hz
+  let loc : E → Model × E := fun y => (z,old.offset z+y)
+  let U := loc ⁻¹' old.angular.guard
+  have locSmooth : ContDiff ℝ ∞ loc := contDiff_const.prodMk (contDiff_const.add contDiff_id)
+  have opened : IsOpen U := old.angular.isOpen_guard.preimage locSmooth.continuous
+  let κ := EuclideanSpace.equiv (Fin n) ℝ
+  let g := old.gaussianParameters z
+  have smooth : ContDiffOn ℝ ∞ g U := by
+    have maps : MapsTo loc U old.angular.guard := fun _ h => h
+    exact (old.angular.face.comp locSmooth.contDiffOn maps).prodMk
+      (((old.angular.hessianForm_smooth κ Complex.imCLM).comp locSmooth.contDiffOn maps).prodMk
+        (((old.angular.hessianForm_smooth κ Complex.reCLM).comp locSmooth.contDiffOn maps).prodMk
+          (((old.angular.realGround_smooth 0).comp locSmooth.contDiffOn maps).prodMk
+            ((old.angular.realGround_smooth 1).comp locSmooth.contDiffOn maps))))
+  have reweight : (s/a) • t.val ∈ body (P.sheet j) (P.arity j) := by
+    have nn := div_nonneg hs₀.1 ap.le
+    have one := (div_le_one ap).mpr hs₀.2
+    have sum : 1-s/a+s/a = (1:ℝ) := by ring
+    simpa only [smul_zero,zero_add] using
+      (convex (P.sheet j) (P.arity j)) (zero _ _) t.property (sub_nonneg.mpr one) nn sum
+  have atOld : proj x ∈ U := by
+    have mem := old.inside z hz₀ ⟨(s/a) • t.val,reweight⟩
+    have eq : a • ((s/a) • t.val) = s • t.val := by
+      rw [smul_smul, mul_comm a, div_mul_cancel₀ _ ap.ne']
+    change loc (proj x) ∈ old.angular.guard
+    rw [oldPoint]
+    simpa only [loc,eq] using mem
+  let one : {v : ℝ // 0 < v} := ⟨1,one_pos⟩
+  have oldJets : WeightedJetBound J one {proj x} g cost := by
+    refine ⟨paid.1,?_⟩
+    intro l hl y hy
+    rw [Set.mem_singleton_iff.mp hy,oldPoint]
+    simpa only [one,one_pow,one_mul,g,old] using paid.2 j z hz₀ t s hs₀ l hl
+  have inU : ({proj x} : Set E) ⊆ U := by
+    intro y h
+    rw [Set.mem_singleton_iff.mp h]
+    exact atOld
+  have pull : WeightedJetBound J one {x} (g ∘ proj) cost :=
+    weighted_jet_precompose_contraction proj pn g opened smooth inU
+      (fun y hy => by rw [Set.mem_singleton_iff.mp hy]; exact Set.mem_singleton _) one J oldJets
+  let α : F → ℝ := fun y => 1+a/2+last y
+  have alphaSmooth : ContDiff ℝ ∞ α := contDiff_const.add last.contDiff
+  have interval : α x ∈ Icc 1 (1+radius) := by
+    have tail : last θ.val ∈ nativeRadialInterval := (stays θ).2
+    have low := mul_le_mul_of_nonneg_left tail.1 hs₀.1
+    have high := mul_le_mul_of_nonneg_left tail.2 hs₀.1
+    have eq : last x = s * last θ.val := by dsimp only [x]; rw [map_smul,smul_eq_mul]
+    change 1 ≤ α x ∧ α x ≤ 1+radius
+    dsimp only [α]
+    rw [eq]
+    exact ⟨by linarith only [low,hs₀.2],by linarith only [high,hs₀.2,cap]⟩
+  have alphaPos := zero_lt_one.trans_le interval.1
+  have alphaPaid : WeightedJetBound J one {x} α (1+radius) :=
+    radial_affine_price last (a := 1+a/2) {x} one le_rfl J
+      (ln.trans (by linarith only [radNN]))
+      (fun y hy => by rw [Set.mem_singleton_iff.mp hy,Real.norm_eq_abs,abs_of_pos alphaPos]; exact interval.2)
+      (by linarith only [radNN])
+  let domain := proj ⁻¹' U
+  have openDomain : IsOpen domain := opened.preimage proj.continuous
+  have gSmooth : ContDiffOn ℝ ∞ (g ∘ proj) domain :=
+    smooth.comp proj.contDiff.contDiffOn (fun _ h => h)
+  have atX : x ∈ domain := atOld
+  have sample : ({x} : Set F) ⊆ domain := by
+    intro y hy
+    rw [Set.mem_singleton_iff.mp hy]
+    exact atX
+  have pair := weighted_jet_pair α (g ∘ proj) domain alphaSmooth.contDiffOn gSmooth
+    sample one J alphaPaid pull
+  let inner : F → ℝ × RadialGaussianTuple n := fun y => (α y,g (proj y))
+  let outerMap : ℝ × RadialGaussianTuple n → RadialGaussianTuple n :=
+    fun v => radialGaussianParameters n v.1 v.2
+  have inVal : ‖g (proj x)‖ ≤ value := by
+    rw [oldPoint]
+    have h := (base z hz₀ j s hs₀ t 0).2
+    rwa [P.sheetPolynomial_parameters j z (s • t.val) 0] at h
+  have germ : fresh.gaussianParameters z =ᶠ[𝓝 x] outerMap ∘ inner := by
+    filter_upwards [alphaSmooth.continuous.continuousAt.eventually (Ioi_mem_nhds alphaPos)] with y hy
+    exact formula z y hy
+  change ‖iteratedFDeriv ℝ k (fresh.gaussianParameters z) x‖ ≤ _
+  rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds]
+  have paidAt := weighted_spatial_operator_comp_price inner outerMap openDomain
+    (isOpen_Ioi.prod isOpen_univ) (alphaSmooth.contDiffOn.prodMk gSmooth)
+    (radialGaussianParameters_smooth n) x atX (Set.mem_singleton x) ⟨alphaPos,mem_univ _⟩
+    one J _ outer pair (price _ interval _ inVal) k hk
+  simpa only [one,one_pow,one_mul] using paidAt
+
+/-- An actual purchased lifted room, its original labels and the full
+same-point Haar read, with frozen angular prices attached before drawing
+nodes. This is not a lift of a previously selected moment rule. -/
+theorem MaterialHaarRoom.registered_paid_radial_cover_room
+    (haar : ∀ h k, (μ h k).IsAddHaarMeasure) (compact : ∀ h k, IsCompact (body h k))
+    (convex : ∀ h k, Convex ℝ (body h k)) (zero : ∀ h k, (0 : NativeMarkSource 96 k) ∈ body h k)
+    (J : ℕ) (radius damping value cost outer : ℝ) (cap : P.samplingRadius ≤ radius)
+    (base : P.PolynomialGaussianBounds P.samplingRadius damping value)
+    (paid : P.FrozenGaussianPrice J cost) (positive : 0 < outer) (dampNN : 0 ≤ damping)
+    (price : ∀ a ∈ Icc 1 (1+radius), ∀ q : RadialGaussianTuple n, ‖q‖ ≤ value →
+      ∀ k ≤ J, ‖iteratedFDeriv ℝ k
+        (fun x : ℝ × RadialGaussianTuple n => radialGaussianParameters n x.1 x.2) (a,q)‖ ≤ outer)
+    (Jspace : ℕ) (v : {r : ℝ // 0 < r}) (small : (v:ℝ) ≤ 1)
+    (Z : Set Model) (inside : Z ⊆ P.window)
+    (spaceCost spaceOuter : ℝ) (spacePaid : P.JointCoefficientPrice Jspace v Z spaceCost)
+    (spacePos : 0 < spaceOuter)
+    (spacePrice : ∀ a ∈ Icc 1 (1+radius), ∀ q : RadialGaussianTuple n, ‖q‖ ≤ value →
+      ∀ k ≤ Jspace, ‖iteratedFDeriv ℝ k
+        (fun x : ℝ × RadialGaussianTuple n => radialGaussianParameters n x.1 x.2) (a,q)‖ ≤ spaceOuter) :
+    ∃ P' : MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N y,
+      ∃ labels : Fin P.count ≃ Fin P'.count,
+        P.RadialGaussianReadings P' labels ∧ P'.window = P.window ∧
+        P'.samplingRadius = P.samplingRadius ∧ P'.basis = P.basis ∧
+        P'.coordinates = P.coordinates ∧ P'.graph = P.graph ∧
+        (∀ j, P'.arity (labels j) = P.arity j+1 ∧ P'.sheet (labels j) = P.sheet j) ∧
+        (∀ m₀ (slots : Fin m₀ ≃ Fin P.count),
+          EqOn (P'.templateRaw (slots.trans labels)) (P.templateRaw slots) P.window) ∧
+        P'.PolynomialGaussianBounds P.samplingRadius damping (((1+radius)+(1+radius)^n)*value) ∧
+        P'.FrozenGaussianPrice J ((J.factorial:ℝ)*outer*(1+((J:ℝ)+1)*max (1+radius) cost)^J) ∧
+        P'.JointCoefficientPrice Jspace v Z
+          ((Jspace.factorial:ℝ)*spaceOuter*(1+((Jspace:ℝ)+1)*max (1+radius) spaceCost)^Jspace) ∧
+        ∀ j, ∃ read : nativeRadialBody (body (P.sheet j) (P.arity j)) ≃ᵐ
+            nativeRadialBodies body (P'.sheet (labels j)) (P'.arity (labels j)),
+          MeasurePreserving read
+            (compactMaterialHaar (nativeRadialBody (body (P.sheet j) (P.arity j)))
+              (nativeRadialLaw (μ (P.sheet j) (P.arity j)))) (P'.sheetLaw (labels j)) ∧
+          ∀ z ∈ P.window, ∀ t,
+            let key := nativeRadialAngularKey _ t
+            let p := (z,(P.original j).offset z+P.samplingRadius • key.val)
+            let q := (z,(P'.original (labels j)).offset z+P'.samplingRadius • (read t).val)
+            let a := 1+P.samplingRadius*((nativeRadialSourceSplit _ t.val).2+1/2)
+            (P'.original (labels j)).frequency q = a • (P.original j).frequency p ∧
+            N.primaryIntegrand z (P'.mark (labels j) z (read t)) = N.primaryIntegrand z (P.mark j z key) := by
+  obtain ⟨P',labels,reading,window,radii,basis,coords,graph,layout,_,template,_,sample⟩ :=
+    P.radial_purchase_with_parameters haar compact
+  refine ⟨P',labels,reading,window,radii,basis,coords,graph,layout,template,
+    reading.polynomial_bounds window P.radius_pos cap dampNN base,?_,?_,?_⟩
+  · exact reading.frozen_gaussian_price window radii convex zero J radius damping value cost outer cap
+      base paid positive price
+  · exact reading.joint_price radii Jspace v small Z inside radius damping value spaceCost spaceOuter
+      cap base spacePaid spacePos spacePrice
+  · intro j
+    obtain ⟨read,law,sampled⟩ := sample j
+    exact ⟨read,law,fun z hz t => ⟨(sampled z hz t).1,(sampled z hz t).2.2.1⟩⟩
+
+#print axioms MaterialHaarRoom.RadialGaussianReadings.frozen_gaussian_price
+#print axioms MaterialHaarRoom.registered_paid_radial_cover_room
+
 /-- Coefficients for the actual, fixed plan. The input identities concern
 the primitive mark, center placement and scalar change of measure. The
 global smooth mark and the compact damping estimate are constructed here
