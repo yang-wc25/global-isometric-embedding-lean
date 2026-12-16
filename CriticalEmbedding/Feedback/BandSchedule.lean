@@ -108,12 +108,12 @@ position as a coarse native band while retaining the original draw radius
 and both original prices. Only the analytic time is reparametrized. -/
 def commonDrawParameters (par : PhysicalFeedbackParameters n stage)
     {levels : ℕ} (pos : 0 < levels) (i : ℕ) : PhysicalFeedbackParameters n stage := by
-  let λ := localPower par levels i
-  have one : 1≤λ := localPower_one par pos i
-  have positive : 0<λ := zero_lt_one.trans_le one
-  have beta : par.β/λ≤par.β := div_le_self par.beta_pos.le one
-  have eta : par.η/λ≤par.η := div_le_self par.eta_pos.le one
-  exact ⟨par.β/λ,par.η/λ,div_pos par.beta_pos positive,div_pos par.eta_pos positive,
+  let power := localPower par levels i
+  have one : 1≤power := localPower_one par pos i
+  have positive : 0<power := zero_lt_one.trans_le one
+  have beta : par.β/power≤par.β := div_le_self par.beta_pos.le one
+  have eta : par.η/power≤par.η := div_le_self par.eta_pos.le one
+  exact ⟨par.β/power,par.η/power,div_pos par.beta_pos positive,div_pos par.eta_pos positive,
     (mul_le_mul_of_nonneg_left beta (by norm_num)).trans par.fine_width,
     (add_le_add eta (mul_le_mul_of_nonneg_left beta (by positivity))).trans par.determinant_loss⟩
 
@@ -124,26 +124,26 @@ theorem commonDraw_band (par : PhysicalFeedbackParameters n stage)
     0<t ∧ t≤h ∧ bandWidth par levels h i=Real.sqrt (t^blockExponent stage) ∧
       t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss := by
   intro t P
-  let λ := localPower par levels i
-  have hl : 0<λ := zero_lt_one.trans_le (localPower_one par pos i)
+  let power := localPower par levels i
+  have hl : 0<power := zero_lt_one.trans_le (localPower_one par pos i)
   have clock : 0<t := Real.rpow_pos_of_pos hp _
-  have beta : λ*P.β=par.β := by
-    change λ*(par.β/λ)=par.β
+  have beta : power*P.β=par.β := by
+    change power*(par.β/power)=par.β
     exact mul_div_cancel₀ _ hl.ne'
-  have eta : λ*P.η=par.η := by
-    change λ*(par.η/λ)=par.η
+  have eta : power*P.η=par.η := by
+    change power*(par.η/power)=par.η
     exact mul_div_cancel₀ _ hl.ne'
-  have det : λ*P.detLoss=par.detLoss := by
+  have det : power*P.detLoss=par.detLoss := by
     unfold PhysicalFeedbackParameters.detLoss
     calc
-      _ = λ*P.η+2*(n:ℝ)*(λ*P.β) := by ring
+      _ = power*P.η+2*(n:ℝ)*(power*P.β) := by ring
       _ = _ := by rw [beta,eta]
   refine ⟨clock,(band_step par pos hp small i).2.1,(band_step par pos hp small i).2.2.2.1,?_,?_,?_⟩
-  · change (h^λ)^P.β=h^par.β
+  · change (h^power)^P.β=h^par.β
     rw [←Real.rpow_mul hp.le,beta]
-  · change (h^λ)^P.η=h^par.η
+  · change (h^power)^P.η=h^par.η
     rw [←Real.rpow_mul hp.le,eta]
-  · change (h^λ)^P.detLoss=h^par.detLoss
+  · change (h^power)^P.detLoss=h^par.detLoss
     rw [←Real.rpow_mul hp.le,det]
 
 #print axioms commonDraw_band
