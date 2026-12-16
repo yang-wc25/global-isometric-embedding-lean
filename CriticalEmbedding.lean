@@ -12182,8 +12182,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         (((partition.gaussian R order i).menu j).mark ((atoms a.1).point a.2) ((d:ℝ),c a.1)).frequency) := by
       simp only [geometry,ReachedGaussianPartition.chargedGridPhaseData,ticket,oldAtoms,
         Equiv.symm_apply_apply,i,j,c]
-    rw [raw,exactMark]
-    simp only [MaterialHaarRoom.sheetPolynomial,one_smul,ξ,P,θ,field] <;> rfl
+    rw [raw,exactMark] <;>
+      simp only [MaterialHaarRoom.sheetPolynomial,one_smul,ξ,P,θ,field] <;> rfl
   have wideBody (a:Fin Q.weight.count) :
       cover.body a ⊆ (src a).body ∧
         cover.body a ⊆ Metric.ball (R (ix a).1.1.val).center (8*(u:ℝ)) := by
@@ -12245,8 +12245,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
             dsimp only [revisitBase]
             exact mul_nonneg nnLift ((registered_fine_tail_sharp par angle fee solution feeNN
               (fun q↦(paid q).1) 1 initial one_pos le_rfl init).2.1)
-          exact mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (by positivity) nnBase)]
-    rfl
+          exact mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (by positivity) nnBase)] <;> rfl
   have readNative (a:Fin Q.weight.count) :
       let e:=live.chart (cover.source a)
       let tab:=WeightCarrierTable.integer Q.weight Q.label (live.phase (cover.source a)) (live.wavelength (cover.source a))
