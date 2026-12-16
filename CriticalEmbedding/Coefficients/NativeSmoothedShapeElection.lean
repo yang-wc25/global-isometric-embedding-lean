@@ -29614,6 +29614,35 @@ theorem ReachedGaussianPartition.charged_visible_grid_cotangent
     rw [dif_pos live]
     exact (bought a k live).choose_spec.2 ξ
 
+
+/-- The visible halo fits in the original room. A closed four-width ball is
+already in the active room, and the actual reached partition used half its
+radius. No enlargement or new room election is needed. -/
+theorem ReachedGaussianPartition.charged_halo_room_gap
+    (hn:0<n) (w halo:ℝ) (bumps:E₀.PhysicalBumps R w) (bound:halo≤w)
+    (width:E₀.width=(fun x=>(R x).radius/2)) :
+    ∀ i:↥E₀.labels, E₀.width i.val+halo < (R i.val).radius := by
+  obtain ⟨wpos,_,buffer,_,_,_,_⟩ := bumps
+  intro i
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let v : Model := b ⟨0,hn⟩
+  have vpos:0<‖v‖:=norm_pos_iff.mpr (b.ne_zero ⟨0,hn⟩)
+  let c := (R i.val).center
+  let z := c + ((4*w)/‖v‖) • v
+  have atRadius : dist z c = 4*w := by
+    rw [dist_eq_norm]
+    change ‖c+((4*w)/‖v‖) • v-c‖=4*w
+    rw [add_sub_cancel_left,norm_smul,Real.norm_eq_abs,
+      abs_of_nonneg (div_nonneg (by positivity) vpos.le),div_mul_cancel₀ _ vpos.ne']
+  have inside := (buffer i (Metric.mem_closedBall.mpr atRadius.le)).1
+  have strict:4*w < (R i.val).radius := by
+    simpa only [OriginalSpatialSiteRoom.active,Metric.mem_ball,←atRadius] using inside
+  rw [width]
+  change (R i.val).radius/2+halo < (R i.val).radius
+  linarith only [strict,bound,wpos]
+
+#print axioms ReachedGaussianPartition.charged_halo_room_gap
+
 #print axioms ReachedGaussianPartition.charged_visible_grid_cotangent
 
 #print axioms ReachedGaussianPartition.charged_lattice_cotangent_at_reference
