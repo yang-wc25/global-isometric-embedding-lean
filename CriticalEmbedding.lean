@@ -10,6 +10,7 @@ import CriticalEmbedding.Feedback.HistoryProfileOrders
 import CriticalEmbedding.Feedback.HistoryFineFlight
 import CriticalEmbedding.Feedback.MatchedVisits
 import CriticalEmbedding.Feedback.HistoryHermitePlacement
+import CriticalEmbedding.Feedback.LayerEnvelopes
 
 noncomputable section
 
@@ -5042,6 +5043,112 @@ theorem ReachedGaussianPartition.paid_material_return_gram
 #print axioms ReachedGaussianPartition.paid_material_return_gram
 
 
+
+/-- The derivative of the original first material amplitude remains in the
+paid cutoff; the later masks are the untouched registered masks. Read the
+slow pair of each actual placed visit, not of a new pair of fields. -/
+theorem ReachedGaussianPartition.paid_material_return_slow_pairs
+    {ℓ:ℕ} {L:Type*} [Fintype L] {Hh:L→Type*} {site:MixedPhysicalSite Key L n M}
+    {owner:M→L} {stress:VG≃ₗ[ℝ]SymmetricSquare X} {met:VG≃L[ℝ]StrongDual ℝ VG}
+    {law:∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (partition:ReachedGaussianPartition R) (i:↥partition.labels)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (J ord need:ℕ) (velocityOrder:J+2≤ord)
+    (grade:ℕ→ℕ) (high:∀ p,J+1≤grade p) (bounded:∀ p≤ℓ+1,grade p≤need)
+    (order:ℕ) (j:Fin (R i.val).packet.count) (c:↥(R i.val).active)
+    (atoms:OriginalAngularAtoms (partition.gaussian R order i).law₀) (l:Fin atoms.count)
+    (d u:OffsetPos) (fit:(registeredPrimaryWidth d:ℝ)≤u) (short:(registeredPrimaryWidth d:ℝ)≤1)
+    (bumps:partition.PhysicalBumps R u) (smallScale:(site.scale:ℝ)≤1)
+    (fee solution:Fin (ℓ+1)→ℝ) (initial:ℝ)
+    (feeNN:∀ p,0≤fee p) (solutionNN:∀ p,0≤solution p) (init:0≤initial)
+    (cG G₀ R₀ R_B F₀ E₁ τ Δ row invoice T V:ℝ) (cg:0<cG) (g0:0≤G₀) (roomWidth:(u:ℝ)≤2*τ)
+    {O W:Set X} (op:IsOpen O) (inside:O⊆(R i.val).packet.window) (paidRoom:O⊆W)
+    (rows:PurchasedNormalRowBounds (R i.val).normal met ord W τ row invoice)
+    (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
+    (F H:ℕ→M→Y) :
+    let P:=(R i.val).packet
+    let N:=(R i.val).normal
+    let e:=site.chart (owner i.val)
+    let idn:=fun _ : X↦ContinuousLinearMap.id ℝ (E dim₀)
+    let G:=site.reference∘(e.symm:X→M)
+    let b:=registeredPrimaryWidth d
+    let h:=site.amplitude
+    let t:=P.key j (atoms.point l)
+    let pt:=(c.val,(P.original j).offset c.val+P.samplingRadius • t.val)
+    let ξ:=(P.original j).frequency pt
+    let β:=(P.original j).angular.right pt
+    let χ:=historyFineMask ℓ c.val d (h^par.β)
+    let α:=materialChartPart e (partition.amplitude R i)
+    let weight:=firstMaterialHistoryMask α χ
+    let carrier:=doubleVisitPhase b c.val ξ
+    let ampCost:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)
+    let cutCost:= (history_fine_masks n ℓ need).choose*(max 1 ((2:ℝ)^(need+1)*ampCost))
+    let lift:=registeredFineSlowLiftPrice stress dim₀ (J+1) cG G₀ cutCost T V row invoice
+    let vals:=registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
+    ‖ξ‖≤T → ‖β‖≤V →
+    PhysicalSourceRowGeometry N.stress site.slope (site.G∘(e.symm:X→M))
+      N.frame idn O O u Δ ord cG G₀ R₀ R_B F₀ E₁ →
+    (∀ p:Fin (ℓ+1),∀ k≤grade p.val,
+      RegisteredProfileCosts (grade p.val) k (A p.val) (B p.val) (a p.val) (z p.val)
+        (solution p*h^(-par.η)*((b:ℝ)^3*vals p.val))) →
+    (∀ p:Fin (ℓ+1),RegisteredSlotRepresentatives N.stress (N.metric c.val) site.σ G N.frame idn e O
+      (weight p.val) (ordinaryReturnCovectors c.val b β carrier (A p.val) (B p.val) (a p.val) (z p.val))
+      carrier 0 0 (F p.val) (H p.val)) →
+    ∀ p:Fin (ℓ+1),SlowPair J b c.val ξ O (F p.val∘(e.symm:X→M)) (H p.val∘(e.symm:X→M))
+      (lift*revisitBill par fee solution h initial p) := by
+  classical
+  intro P N e idn G b h t pt ξ β χ α weight carrier ampCost cutCost lift vals freq right geo profile placed p
+  have hp:0<h := site.positive
+  have h1:h≤1 := site.small
+  have bp := Real.rpow_pos_of_pos hp par.β
+  have β1 := Real.rpow_le_one hp.le h1 par.beta_pos.le
+  obtain ⟨_,_,_,_,allCut,_⟩ := (history_fine_masks n ℓ need).choose_spec.2
+    (fun k↦min (grade k) need) (fun _↦min_le_right _ _) c.val d (h^par.β) bp β1
+  have raw : ForcingJet (grade p.val+1) b O O (χ p.val) (history_fine_masks n ℓ need).choose := by
+    simpa only [min_eq_left (bounded _ p.isLt.le)] using allCut p.val O
+  obtain ⟨uPos,_,amp⟩ := partition.owner_amplitude_forcing_jet R (u:ℝ) bumps smallScale (need+1) i
+  have sameWidth : (⟨(u:ℝ),uPos⟩ : OffsetPos)=u := Subtype.ext rfl
+  rw [sameWidth] at amp
+  have ampAt (k:ℕ) (hk:k≤need+1) : ForcingJet k b O O α ampCost := by
+    have shrunk:=amp.change_width hk (subset_univ O) (subset_univ O)
+    simpa only [max_eq_left ((div_le_one u.property).2 fit),one_pow,one_mul] using shrunk
+  have χnn:0≤(history_fine_masks n ℓ need).choose:=zero_le_one.trans (history_fine_masks n ℓ need).choose_spec.1
+  have χat : ForcingJet (grade p.val+1) b O O (weight p.val) cutCost := by
+    by_cases zero:p.val=0
+    · have mulPay := ForcingJet.product op Subset.rfl (ampAt (grade p.val+1) (Nat.succ_le_succ (bounded _ p.isLt.le))) raw
+      apply ForcingJet.increase _ (show (2:ℝ)^(grade p.val+1)*ampCost*(history_fine_masks n ℓ need).choose≤cutCost from ?_)
+      · simpa only [weight,firstMaterialHistoryMask,if_pos zero,smul_eq_mul] using mulPay
+      · dsimp only [cutCost]
+        rw [mul_comm ((2:ℝ)^(grade p.val+1)*ampCost)]
+        exact mul_le_mul_of_nonneg_left
+          ((mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (Nat.succ_le_succ (bounded _))) amp.budget.2.1).trans
+          (le_max_right _ _)) χnn
+    · have out := raw.increase
+        (show (history_fine_masks n ℓ need).choose≤cutCost from
+          le_mul_of_one_le_right χnn (le_max_left _ _))
+      simpa only [weight,firstMaterialHistoryMask,if_neg zero] using out
+  have bn : 0≤revisitBill par fee solution h initial p := by
+    change 0≤solution p*h^(-par.η)*vals p.val
+    have prefix := registered_fine_prefix fee feeNN h par.η (7*(blockExponent stage/5120)) initial init
+      p.val p.isLt.le
+    rw [show vals p.val=_ from prefix.2]
+    exact mul_nonneg (mul_nonneg (solutionNN p) (Real.rpow_nonneg hp.le _))
+      (mul_nonneg prefix.1 (pow_nonneg (mul_nonneg (Real.rpow_nonneg hp.le _) (Real.rpow_nonneg hp.le _)) _))
+  have few (q:X) (_:q∈O) : (Finset.univ.filter fun _ : Unit=>q∈tsupport (weight p.val)).card≤1 :=
+    (Finset.card_le_univ _).trans_eq Fintype.card_unique
+  have paid:= layer_slow_envelopes (J:=J) (site:=site) (o:=owner i.val) (h₀:=h) (η:=par.η)
+    (d₀:=b) (freq:=T) (Bβ:=V) (Cχ:=cutCost) (ord:=ord) (mesh:=b)
+    N stress met c.val (P.inDomain ((R i.val).subset c.property)) (R i.val).tensor_eq
+    (congrFun (R i.val).metric_eq c.val) geo op Subset.rfl Subset.rfl
+    (inside.trans P.inDomain) paidRoom (by omega) le_rfl fit short roomWidth cg g0 rows β ξ right freq
+    (fun _ : Unit↦A) (fun _↦B) (fun _↦a) (fun _↦z) (fun _↦weight)
+    grade solution vals p (high _) (fun _↦χat) (fun _↦profile p)
+    (fun _↦F p.val) (fun _↦H p.val) 1 1 (by norm_num) few bn (fun _↦placed p)
+  simpa [revisitBill,vals,lift] using paid
+
+#print axioms ReachedGaussianPartition.paid_material_return_slow_pairs
+
 /-- Place the weighted first visit and the later unweighted visits of the
 same executed tape. Only the plain first position is also read, on the
 same profiles and the same projection, to account for the change of its
@@ -5654,6 +5761,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
           tsupport (src p.succ : X→K→L[ℝ]ℂ) ⊆
             (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (weighted p.val)) ∧
         (∀ p<ℓ,∀ x∈tsupport (weighted p),weighted (p+1) x=1) ∧
+        (b:ℝ)≤(u:ℝ) ∧ (b:ℝ)≤1 ∧
         (∀ p,tsupport (χ p)⊆Metric.closedBall c (u:ℝ)) ∧
         (∀ (p : Fin (ℓ+1)) y (q : K),
           src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
@@ -5864,7 +5972,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
         (le_max_left _ _) high hk hl step (hgrades _ p.isLt.le) budget bNN paid
       refine bill.trans ?_
       exact mul_le_mul_of_nonneg_right (by simpa only [mul_div_assoc] using entry) bNN)
-  exact ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nestedW,χwide,readback,evolves,allPaid⟩
+  exact ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nestedW,bu,bu.trans uUnit,χwide,readback,evolves,allPaid⟩
 
 #print axioms ReachedGaussianPartition.exists_wide_w1_material_profile_callback
 
@@ -6935,7 +7043,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
     ∃ (inverse action:ℕ→ℕ→Finset (ℕ×ℕ)),
     ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-      (ℓ : ℕ) (grade : ℕ→ℕ) (need pTail : ℕ)
+      (ℓ J : ℕ) (grade : ℕ→ℕ) (need pTail : ℕ)
+      (hiOrder:∀ p,J+1≤grade p) (velOrder:J+2≤need+2)
       (hgrades : ∀ p≤ℓ+1, grade p≤need)
       (ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p)
       (moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β)
@@ -7012,6 +7121,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       PhysicalSourceRowGeometry j₀ site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
         N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E qFrame))
         O (Metric.closedBall c (u:ℝ)) u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+      ∀ (cP Gp Rr Rb Fp Ep τ Δ row invoice:ℝ),0<cP→0≤Gp→(u:ℝ)≤2*τ →
+      PurchasedNormalRowBounds N met (need+2) P.window τ row invoice →
+      PhysicalSourceRowGeometry N.stress site.slope
+        (site.G∘((site.chart (owner i.val)).symm:X→M)) N.frame
+        (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O O u Δ (need+2) cP Gp Rr Rb Fp Ep →
       ∃ (src : Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ))
         (A B : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
         src 0=0 ∧ B 0=0 ∧
@@ -7021,6 +7135,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           tsupport (src p.succ : X→K→L[ℝ]ℂ) ⊆
             (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (weighted p.val)) ∧
         (∀ p<ℓ,∀ x∈tsupport (weighted p),weighted (p+1) x=1) ∧
+        (b:ℝ)≤(u:ℝ) ∧ (b:ℝ)≤1 ∧
         (∀ p,tsupport (χ p)⊆Metric.closedBall c (u:ℝ)) ∧
         (∀ (p : Fin (ℓ+1)) y (q : K),
           src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
@@ -7048,6 +7163,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         let carrier := doubleVisitPhase b c ξ
         let right := field.angular.right pt
         let K₀ := Metric.closedBall c (u:ℝ)
+        let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)
+        let cut := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amp)
+        let lift := registeredFineSlowLiftPrice j₀ qFrame (J+1) cP Gp cut ν V row invoice
         ∃ (F H : ℕ→M→Y) (plainF plainH : M→Y),
           (∀ p:Fin (ℓ+1), ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val) ∧
             ContMDiff IM 𝓘(ℝ,Y) ∞ (H p.val) ∧
@@ -7060,6 +7178,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
             RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame ident e O (χ 0)
               (ordinaryReturnCovectors c b right carrier (A 0) (B 0) (a 0) (z 0))
               carrier 0 0 plainF plainH) ∧
+          (∀ p:Fin (ℓ+1),SlowPair J b c ξ O (F p.val∘(e.symm:X→M)) (H p.val∘(e.symm:X→M))
+            (lift*revisitBill par fee solution h initial p)) ∧
           ∀ y∈O,
             let row := physicalMaterialShapeRow N.stress site.σ G N.frame ident y
             let cov := ordinaryReturnCovectors c b right carrier (A 0) (B 0) (a 0) (z 0)
@@ -7072,7 +7192,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   refine ⟨inverse,action,?_⟩
-  intro stage par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap
+  intro stage par ℓ J grade need pTail hiOrder velOrder hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap
     imm g0 r0 v0 ν0 mk0 ls0
   obtain ⟨initial,fee,solution,enter,init,paid,use⟩ :=
     buy par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap imm g0 r0 v0 ν0 mk0 ls0
@@ -7080,13 +7200,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
   intro site owner R partition trace h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
     step order degree slots arity shape packets halo haloNN Node centers owns zone ratio draw safe std gauss
     band i slot l P N yc key j c atoms t α hc field pt ξ h ε b O χ weighted H₀ Q chirp K physics tests pair U loss
-    hc6 testPaid lossPaid right freq ampCost F₀ E₀ geo
+    hc6 testPaid lossPaid right freq ampCost F₀ E₀ geo cP Gp Rr Rb Fp Ep τ Δ row invoice cg pg wide rows fastGeo
   have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
     packets halo haloNN safe std gauss band i slot l
-  obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,χwide,readback,evolves,sourceFee,profiles⟩ :=
+  obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,χwide,readback,evolves,sourceFee,profiles⟩ :=
     use site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
       i order (step band) slot atoms l (std i) hc6 testPaid lossPaid right freq (gauss i) tape ampCost F₀ E₀ geo
-  refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,χwide,readback,evolves,sourceFee,profiles,?_⟩
+  refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,wideB,unitB,χwide,readback,evolves,sourceFee,profiles,?_⟩
   have inRoom : c∈(R i.val).active :=
     ((partition.buffer i.val).2
       ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
@@ -7107,9 +7227,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       u u (need+2) cG G₀ R₀ R_B F₀ E₀ := by
     rw [(R i.val).tensor_eq]
     exact geo
-  exact partition.place_first_material_return R i par order ℓ need (need+2) h1 j
-    ⟨c,inRoom⟩ d atoms l A B a z O (Metric.closedBall c (u:ℝ))
+  obtain ⟨F,H,plainF,plainH,placed,plain,projection⟩ := partition.place_first_material_return R i par order ℓ need
+    (need+2) h1 j ⟨c,inRoom⟩ d atoms l A B a z O (Metric.closedBall c (u:ℝ))
     Metric.isOpen_ball obs (isCompact_closedBall _ _) inside χwide sameScene
+  refine ⟨F,H,plainF,plainH,placed,plain,?_,projection⟩
+  exact partition.paid_material_return_slow_pairs R i par J (need+2) need velOrder grade hiOrder hgrades
+    order j ⟨c,inRoom⟩ atoms l d u wideB unitB bumps siteSmall fee solution initial
+    (fun p↦(paid p).1.trans (paid p).2) (fun p↦(paid p).1) init
+    cP Gp Rr Rb Fp Ep τ Δ row invoice ν V cg pg wide Metric.isOpen_ball obs Subset.rfl rows
+    A B a z F H freq right fastGeo profiles (fun p↦(placed p).2.2.2.2)
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
