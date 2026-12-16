@@ -21416,6 +21416,49 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepaid_density_obse
 #print axioms OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepaid_density_observer_costs
 
 
+/-- The three native observer tariffs are fixed on the original template,
+before a room, correction amplitude, or carrier scale is selected. -/
+noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.densityObserverTariffs
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    {sampleAll:Bool} (law:quote.AngularStageLaw (anchors:=anchors) sampleAll)
+    (cash:anchors.PrepaidGaussianBounds 3) (J:ℕ) : ℝ×ℝ×ℝ :=
+  let paid:=quote.prepaid_density_observer_costs law cash J
+  (paid.choose,paid.choose_spec.2.choose,paid.choose_spec.2.choose_spec.2.choose)
+
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.density_observer_tariffs_spec
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    {sampleAll:Bool} (law:quote.AngularStageLaw (anchors:=anchors) sampleAll)
+    (cash:anchors.PrepaidGaussianBounds 3) (J:ℕ) :
+    let fees:=quote.densityObserverTariffs law cash J
+    0<fees.1 ∧ 0<fees.2.1 ∧ 0<fees.2.2 ∧
+    MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J fees.1 a) ∧
+    book.GaussianJets δ₁ 3 J fees.2.1 ∧
+    ∀ δread:ℝ,δread≤δ₁→∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody atlas chart i) qFrame met (J+513) δread fees.2.2 := by
+  let paid:=quote.prepaid_density_observer_costs law cash J
+  have raw:=paid.choose_spec
+  have joint:=raw.2.choose_spec
+  have inverse:=joint.2.choose_spec
+  exact ⟨raw.1,joint.1,inverse.1,inverse.2.1,inverse.2.2.1,inverse.2.2.2⟩
+
+/-- The old physical-coordinate padding of the native raw and Gaussian
+prices, with the actually pre-paid reader of the same metric row. -/
+noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.densityObserverBill
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    {sampleAll:Bool} (law:quote.AngularStageLaw (anchors:=anchors) sampleAll)
+    (cash:anchors.PrepaidGaussianBounds 3) (J:ℕ) (R:ℝ) : ℝ×ℝ :=
+  let fees:=quote.densityObserverTariffs law cash J
+  let host:=max (max anchors.stemBudget R) 2
+  (max ((J.factorial:ℝ)*fees.1*(1+((J:ℝ)+1)*host)^J)
+    (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*fees.2.2*(1+((J:ℝ)+1)*R)^J)) 1),
+   (J.factorial:ℝ)*fees.2.1*(1+((J:ℝ)+1)*max (r*max quote.angularCap 1) host)^J)
+
+#print axioms OriginalTerminalTemplates.Anchors.WeakMaterialQuote.density_observer_tariffs_spec
+
+
+
+
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 def OriginalTerminalTemplates.Anchors.FixedMomentQuoteFamily (tol physical γ scalar:ℝ) : Prop :=
@@ -28687,17 +28730,20 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     j₀ basis₀ met eb chart laws bodies r requestCaps guard gpos starts L α₀ tol signed entry entryPos (fun r=>observer r+514) observeSource
   let rowCost := fun j : ℕ => if j=0 then max 1 (tol + quote.Kfast + quote.η) else R
   let inverseCost := fun j : ℕ => if j=0 then quote.K else K j
-  choose hiRaw hiRawPos hiJoint hiJointPos obsInverse obsInvPos
-      hiRawPaid hiJointPaid obsInvPay using fun k : ℕ =>
-    quote.prepaid_density_observer_costs (anchors:=anchors) allStages cash (observer k)
+  let pricesAt:=fun k:ℕ=>quote.densityObserverTariffs (anchors:=anchors) allStages cash (observer k)
+  have tariffs (k:ℕ):=quote.density_observer_tariffs_spec (anchors:=anchors) allStages cash (observer k)
+  let hiRaw:=fun k:ℕ=>(pricesAt k).1
+  let hiJoint:=fun k:ℕ=>(pricesAt k).2.1
+  let obsInverse:=fun k:ℕ=>(pricesAt k).2.2
+  have hiRawPos (k:ℕ):0<hiRaw k:=(tariffs k).1
+  have hiJointPos (k:ℕ):0<hiJoint k:=(tariffs k).2.1
+  have obsInvPos (k:ℕ):0<obsInverse k:=(tariffs k).2.2.1
+  have hiRawPaid (k:ℕ):=(tariffs k).2.2.2.1
+  have hiJointPaid (k:ℕ):=(tariffs k).2.2.2.2.1
+  have obsInvPay (k:ℕ):=(tariffs k).2.2.2.2.2
   let observerCost := fun k:ℕ=>if k=0 then max 1 (tol+quote.Kfast+quote.η) else tol+KfastObs+η
   let densityBill := fun k : ℕ =>
-    let J:=observer k
-    let R:=observerCost k
-    let host:=max (max anchors.stemBudget R) 2
-    (max ((J.factorial:ℝ)*hiRaw k*(1+((J:ℝ)+1)*host)^J)
-      (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*obsInverse k*(1+((J:ℝ)+1)*R)^J)) 1),
-     (J.factorial:ℝ)*hiJoint k*(1+((J:ℝ)+1)*max (r*max quote.angularCap 1) host)^J)
+    quote.densityObserverBill (anchors:=anchors) allStages cash (observer k) (observerCost k)
   refine ⟨rowCost,inverseCost,observerCost,obsInverse,by simp [rowCost],by simp [inverseCost],?_⟩
   intro use
   suffices paid : ∀ keepRows,use keepRows (if keepDensity then some densityBill else none) by
@@ -28808,7 +28854,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       cases keepDensity
       · exact highRows
       · refine ⟨highRows,?_⟩
-        simpa only [densityBill] using W.density_observer_sources anchors hx _ _ _ common positive
+        simpa only [densityBill,OriginalTerminalTemplates.Anchors.WeakMaterialQuote.densityObserverBill,
+          pricesAt,hiRaw,hiJoint,obsInverse] using W.density_observer_sources anchors hx _ _ _ common positive
           (isHaar i) (compact i) stress metric (observer 0) t (observerCost 0) (obsInverse 0)
           (hiRaw 0) (hiJoint 0) (obsInvPos 0).le (hiRawPos 0).le (hiJointPos 0).le
           ((hiRawPaid 0).take angularScale fitsAngle fixed) (hiJointPaid 0) highRows
@@ -28856,7 +28903,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       cases keepDensity
       · exact highRows
       · refine ⟨highRows,?_⟩
-        simpa only [densityBill] using W.density_observer_sources anchors hx _ _ _ common positive
+        simpa only [densityBill,OriginalTerminalTemplates.Anchors.WeakMaterialQuote.densityObserverBill,
+          pricesAt,hiRaw,hiJoint,obsInverse] using W.density_observer_sources anchors hx _ _ _ common positive
           (isHaar i) (compact i) stress metric (observer stage) t (observerCost stage) (obsInverse stage)
           (hiRaw stage) (hiJoint stage) (obsInvPos stage).le (hiRawPos stage).le (hiJointPos stage).le
           ((hiRawPaid stage).take angularScale fitsAngle fixed) (hiJointPaid stage) highRows
