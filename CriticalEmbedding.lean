@@ -9393,6 +9393,103 @@ def chargedReturnedPrimary {I:Type*} [Fintype I]
       fun a↦(W (idx a)).realSmooth (slot (idx a)),
       fun a↦(W (idx a)).wavelength (slot (idx a))⟩,sampledPrimaryLabel⟩
 
+/-- Observe the exact placed real slot in the original chart and sum its
+prices over the same charged support. The two local jets are purchased on
+the placed field, not on a new representative. The raw per-clock totals
+are retained so the one pre-state all-clock budget can be spent once. -/
+theorem charged_retained_slots_readout {I Idx:Type*} [Fintype I] [Fintype Idx] [DecidableEq Idx]
+    (site:MixedPhysicalSite Key Idx n M) (m:ℕ) (F:I→M→Y)
+    (smooth:∀a,ContMDiff IM 𝓘(ℝ,Y) ∞ (F a)) (owner:I→Idx) (body:I→Set M)
+    (support:∀a,tsupport (F a)⊆body a) (window:∀a,body a⊆site.window (owner a))
+    (d b:{r:ℝ // 0<r}) (fit:site.δ≤(d:ℝ)^2) (wider:(d:ℝ)≤b) (unit:(b:ℝ)≤1)
+    (η ν signCost movementCost countFee occupancyFee:ℝ) (non:0≤ν)
+    (nonSign:0≤signCost) (nonMove:0≤movementCost) (nonCount:0≤countFee) (nonOcc:0≤occupancyFee)
+    (mass:I→ℝ) (nonMass:∀a,0≤mass a) :
+    let h:=site.amplitude
+    let ownerFee:=gaussianProjectionFactor site.atlas site.window site.closed site.inside m
+    let movementAtlas:=nativeMotionAtlasPrice site (m+2)
+    let signedTotal:=ownerFee*signCost*Real.sqrt (countFee*occupancyFee)
+    let motionTotal:=movementAtlas*movementCost*Real.sqrt (countFee*occupancyFee)
+    (∀x:M,((Finset.univ.filter (fun a:I↦x∈body a)).card:ℝ)≤countFee*h^(-2*ν)) →
+    (∀x:M,(∑ a∈Finset.univ.filter (fun a:I↦x∈body a),|mass a|)≤occupancyFee*h^(-ν)) →
+    (∀a:I,let e:=site.chart (owner a)
+      ∃O:Set X, (∀x∈body a,e x∈O) ∧
+        (∀u v:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ O O
+          (quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference (F a)))
+          ((Real.sqrt (mass a)*(signCost*h^2))*(‖u‖*‖v‖))) ∧
+        ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ O O
+          (F a ∘ (e.symm:X→M)) ((b:ℝ)^2*(Real.sqrt (mass a)*movementCost*h^(-η)))) →
+    ∃ error value:Idx→X→I→ℝ,
+      (∀ o z a,0≤error o z a) ∧
+      (∀o z,z∈site.obs o→∀k≤m,∀a u v,
+        Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart o) u v
+          (linearStrain (I:=IM) site.σ site.reference (F a))) z k site.δ
+          (error o z a*(‖u‖*‖v‖)))) ∧
+      (∀o z,z∈site.obs o→∀a,
+        NativePacketBound (site.chart o) z (m+2) site.δ (F a) (value o z a)) ∧
+      (∀o z,(∑ a,error o z a)≤signedTotal*h^2*h^(-2*ν)) ∧
+      (∀o z,(∑ a,value o z a)≤motionTotal*h^(-η)*h^(-2*ν)) := by
+  classical
+  intro h ownerFee movementAtlas signedTotal motionTotal count total localRead
+  have hp:0<h:=site.positive
+  let sign:=fun a:I↦Real.sqrt (mass a)*(signCost*h^2)
+  let speed:=fun a:I↦Real.sqrt (mass a)*movementCost*h^(-η)
+  let error:=fun (o:Idx) (z:X) (a:I)↦if (site.chart o).symm z∈body a then ownerFee*sign a else 0
+  let value:=fun (o:Idx) (z:X) (a:I)↦if (site.chart o).symm z∈body a then movementAtlas*speed a else 0
+  have bn:0≤ownerFee:=(gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m).2.1
+  have mn:0≤movementAtlas:=zero_le_one.trans (native_motion_atlas_one site (m+2))
+  have sn (a:I):0≤sign a:=mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg nonSign (sq_nonneg _))
+  have vn (a:I):0≤speed a:=mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) nonMove) (Real.rpow_nonneg hp.le _)
+  have clockFit:site.δ≤(b:ℝ)^2:=fit.trans (pow_le_pow_left₀ d.property.le wider _)
+  have clockOne:(b:ℝ)^2≤1:=pow_le_one₀ b.property.le unit
+  refine ⟨error,value,?_,?_,?_,?_,?_⟩
+  · intro o z a
+    dsimp only [error]
+    split <;> first | exact mul_nonneg bn (sn a) | exact le_rfl
+  · intro o z hz k hk a u v
+    obtain ⟨O,seen,signed,_⟩:=localRead a
+    simpa only [error,ownerFee,sign] using
+      native_charged_observed_strain site (owner a) (F a) (smooth a) (body a)
+        (support a) (window a) O seen m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ fit
+        (sign a) (sn a) signed o z hz k hk u v
+  · intro o z hz a
+    obtain ⟨O,seen,_,motion⟩:=localRead a
+    simpa only [value,movementAtlas,speed] using
+      native_charged_observed_motion site (owner a) (m+2)
+        ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ clockOne clockFit (F a) (smooth a)
+        (body a) (support a) (window a) O seen (speed a) (vn a) motion o z hz
+  · intro o z
+    let x:=(site.chart o).symm z
+    let act:=Finset.univ.filter fun a:I↦x∈body a
+    have cs := charged_return_sqrt_mass act mass nonMass h ν occupancyFee countFee hp site.small
+      non nonOcc nonCount (count x) (total x)
+    have eq : (∑ a:I,error o z a)=ownerFee*signCost*h^2*(∑ a∈act,Real.sqrt (mass a)) := by
+      rw [Finset.mul_sum,Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro a _
+      dsimp only [error,x,sign]
+      split <;> ring
+    rw [eq]
+    exact (mul_le_mul_of_nonneg_left cs (mul_nonneg (mul_nonneg bn nonSign) (sq_nonneg _))).trans_eq
+      (by dsimp only [signedTotal];ring)
+  · intro o z
+    let x:=(site.chart o).symm z
+    let act:=Finset.univ.filter fun a:I↦x∈body a
+    have cs := charged_return_sqrt_mass act mass nonMass h ν occupancyFee countFee hp site.small
+      non nonOcc nonCount (count x) (total x)
+    have eq : (∑ a:I,value o z a)=movementAtlas*movementCost*h^(-η)*(∑ a∈act,Real.sqrt (mass a)) := by
+      rw [Finset.mul_sum,Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro a _
+      dsimp only [value,x,speed]
+      split <;> ring
+    rw [eq]
+    exact (mul_le_mul_of_nonneg_left cs
+      (mul_nonneg (mul_nonneg mn nonMove) (Real.rpow_nonneg hp.le _))).trans_eq
+      (by dsimp only [motionTotal];ring)
+
+#print axioms charged_retained_slots_readout
+
 /-- Signed comparison and motion are two prices on exactly the fields
 selected by the true material tape. No independently normalized band
 enters the stage-zero weight in either price. -/
