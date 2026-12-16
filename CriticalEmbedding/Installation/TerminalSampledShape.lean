@@ -1,3 +1,4 @@
+import CriticalEmbedding.Installation.TerminalSignedTemplates
 import CriticalEmbedding.Installation.TerminalPhysicalOwnerWindows
 import CriticalEmbedding.Installation.TerminalPairedParameters
 import CriticalEmbedding.Installation.TerminalFrameTransport
@@ -656,81 +657,6 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
 local notation "originalPulse" => fun x : M =>
   pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
 
-/-- The projection of bad sphere points is closed. Its complement
-supplies a common collar for all active signed pairs. -/
-private theorem native_prepaid_signed_ray_collar
-    {Idx X S : Type*} {k : ℕ} (Tile : Idx→Type*)
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (jg : S≃ₗ[ℝ]SymmetricSquare Model) (gm : S≃L[ℝ]StrongDual ℝ S)
-    (coords : Module.Basis (Fin n) ℝ Model)
-    (K : ∀ i,Tile i→Set X) (C : Idx→X→S→L[ℝ]CriticalEmbedding.E k)
-    (D₁ : Idx→X→Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k) (E₀ : ∀ i l,(↥(K i l))×S→ℝ)
-    (μ : Idx→ℝ→X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : Idx→ℝ→X×S→∀ d,Set (NativeMarkSource 96 d))
-    (i₀:Idx) (l₀:Tile i₀) (compact:IsCompact (K i₀ l₀))
-    (cn:ContinuousOn (C i₀) (K i₀ l₀)) (cd:ContinuousOn (D₁ i₀) (K i₀ l₀))
-    (ce:Continuous (E₀ i₀ l₀)) (epos:∀ key v,v≠0 → 0<E₀ i₀ l₀ (key,v))
-    (resc:∀ key v (r:ℝ),E₀ i₀ l₀ (key,r•v)=r*r*E₀ i₀ l₀ (key,v))
-    (bought : NativeSignedUnitCellBook jg gm coords
-      (fun p:(Σ i:Idx,Tile i×Bool) =>K p.1 p.2.1) (fun p=>C p.1) (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1)
-      (fun p=>if p.2.2 then (-1:ℝ) else 1)
-      (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :
-  let templates := native_paired_templates_of_same_book Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-    compact cn cd ce epos resc bought
-  let coverAt := templates.choose_spec.choose_spec.2
-  let z := templates.choose
-  let sites := coverAt.choose
-  let tags := coverAt.choose_spec.choose
-  let part := coverAt.choose_spec.choose_spec.choose_spec.choose
-  let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
-  let prices := (Classical.choice bought)
-  let ζ := min prices.ρ prices.δ / 2
-  let rad := prices.r
-  let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-  let tests := fun (site:↥sites) (tag:↥(tags site)) (bit:Bool) =>
-    Metric.ball (z tag.val.val bit).val.2 (rad (addr bit))
-  let Par := X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))
-  let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
-    ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
-  let bases := Prod.fst '' graph
-  ∃ pad:Set Par, IsCompact pad ∧ bases⊆interior pad ∧
-    ∀ w∈pad,∀ site:↥sites,w∈tsupport (part site) →
-      ∀ v:S,v≠0 → w.2.1 v=0 → ∃ (tag:↥(tags site)) (a:ℝ),
-        0<a ∧ ∀ bit:Bool,a • v∈tests site tag bit := by
-    intro templates coverAt z sites tags part info prices ζ rad addr tests Par graph bases
-    classical
-    have compactBases : IsCompact bases :=
-      (native_parameter_kernel_graph (K i₀ l₀) compact (C i₀) (D₁ i₀) cn cd
-        (E₀ i₀ l₀) ce epos resc ζ).image continuous_fst
-    refine native_signed_ray_collar_of_cover (T:=Par) (S:=S) (N:=CriticalEmbedding.E k)
-      (Idx:=↥sites) (Tag:=fun site => ↥(tags site)) bases compactBases
-      (fun w => w.2.1) (continuous_fst.comp continuous_snd)
-      (fun site => tsupport (part site)) (fun site => isClosed_tsupport _)
-      tests (fun _ _ _ => Metric.isOpen_ball) ?_
-    rintro w ⟨⟨w',v₀⟩,⟨hk,_,_,valFit,jetFit⟩,eq⟩ site atSupport v nz ker
-    change w'=w at eq
-    subst w'
-    change w.2.1 v=0 at ker
-    let valE := E₀ i₀ l₀ (⟨w.1,hk⟩,v)
-    let a := (Real.sqrt valE)⁻¹
-    have hE : 0<valE := epos ⟨w.1,hk⟩ v nz
-    have hroot := Real.sqrt_pos.mpr hE
-    have ha : 0<a := inv_pos.mpr hroot
-    have unit : E₀ i₀ l₀ (⟨w.1,hk⟩,a • v)=1 := by
-      rw [resc]
-      change a*a*valE=1
-      calc
-        _ = a^2*(Real.sqrt valE)^2 := by rw [pow_two a,Real.sq_sqrt hE.le]
-        _ = (a*Real.sqrt valE)^2 := (mul_pow _ _ 2).symm
-        _ = 1 := by rw [show a*Real.sqrt valE=1 from inv_mul_cancel₀ hroot.ne',one_pow]
-    have scaled : w.2.1 (a • v)=0 := by simp only [map_smul,ker,smul_zero]
-    have hit : (w,a • v)∈graph := ⟨hk,unit,scaled,valFit,jetFit⟩
-    obtain ⟨t,matchAt⟩ := (info.2.2 site).2.2.2.1 (w,a • v) hit (info.1 site atSupport)
-    exact ⟨t,a,ha,matchAt⟩
-
-#print axioms native_prepaid_signed_ray_collar
-
 private abbrev native_active_template_physical_family
     {Idx X S : Type*} {k : ℕ} (Tile : Idx→Type*)
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -757,16 +683,15 @@ private abbrev native_active_template_physical_family
     (undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
       (∀ v,upd.row y v=u (test y v)) ∧
       ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) :=
-  let templates := native_paired_templates_of_same_book Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
     compact cn cd ce epos resc bought
-  let z := templates.choose
-  let labelAt := templates.choose_spec.choose
-  let coverAt := templates.choose_spec.choose_spec.2
-  let sites := coverAt.choose
-  let tags := coverAt.choose_spec.choose
-  let region := coverAt.choose_spec.choose_spec.choose
-  let part := coverAt.choose_spec.choose_spec.choose_spec.choose
-  let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
+  let z := templates.anchor
+  let labelAt := templates.labelAt
+  let sites := templates.sites
+  let tags := templates.tags
+  let region := templates.region
+  let part := templates.part
+  let info := templates.info
   let centers := (Classical.choice bought).centers
   let cells := (Classical.choice bought).cell
   let prices := (Classical.choice bought)
@@ -809,16 +734,15 @@ abbrev native_prepaid_physical_signed_parameter_window
       (fun p:(Σ i:Idx,Tile i×Bool) =>K p.1 p.2.1) (fun p=>C p.1) (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1)
       (fun p=>if p.2.2 then (-1:ℝ) else 1)
       (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :=
-  let templates := native_paired_templates_of_same_book Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
     compact cn cd ce epos resc bought
-  let z := templates.choose
-  let labelAt := templates.choose_spec.choose
-  let coverAt := templates.choose_spec.choose_spec.2
-  let sites := coverAt.choose
-  let tags := coverAt.choose_spec.choose
-  let region := coverAt.choose_spec.choose_spec.choose
-  let part := coverAt.choose_spec.choose_spec.choose_spec.choose
-  let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
+  let z := templates.anchor
+  let labelAt := templates.labelAt
+  let sites := templates.sites
+  let tags := templates.tags
+  let region := templates.region
+  let part := templates.part
+  let info := templates.info
   let centers := (Classical.choice bought).centers
   let cells := (Classical.choice bought).cell
   let prices := (Classical.choice bought)
@@ -5760,16 +5684,15 @@ private abbrev native_prepaid_template_columns
     (sameStress : upd.stress=jg)
     (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
     (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d)) :=
-  let templates := native_paired_templates_of_same_book Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
     compact cn cd ce epos resc bought
-  let z := templates.choose
-  let labelAt := templates.choose_spec.choose
-  let coverAt := templates.choose_spec.choose_spec.2
-  let sites := coverAt.choose
-  let tags := coverAt.choose_spec.choose
-  let region := coverAt.choose_spec.choose_spec.choose
-  let part := coverAt.choose_spec.choose_spec.choose_spec.choose
-  let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
+  let z := templates.anchor
+  let labelAt := templates.labelAt
+  let sites := templates.sites
+  let tags := templates.tags
+  let region := templates.region
+  let part := templates.part
+  let info := templates.info
   let centers := (Classical.choice bought).centers
   let cells := (Classical.choice bought).cell
   let prices := (Classical.choice bought)
@@ -6899,11 +6822,11 @@ abbrev native_funded_room_exact_spectral_weights
         ((isOpen_extChartAt_target (I:=IM) c).mem_nhds (target k))).comp
         (continuous_fst.comp continuous_subtype_val).continuousAt
     native_original_chart_energy_on (b:=coords) (g:=g) (material:=jg) c foot cont source
-  let templates := fun i (l:Tile i) => native_paired_templates_of_same_book Tile jg gm coords W nom HistFast E₀ μ L
+  let templates := fun i (l:Tile i) => nativePairedMenu Tile jg gm coords W nom HistFast E₀ μ L
     i l (cW i l) (cn i l) (cd i l) (actualE i l).1 (actualE i l).2.1 (actualE i l).2.2 bought
   let count := fun i (l:Tile i) =>
-    let coverAt := (templates i l).choose_spec.choose_spec.2
-    ∑ s : ↥coverAt.choose,(coverAt.choose_spec.choose s).card
+    let menu := templates i l
+    ∑ s : ↥menu.sites,(menu.tags s).card
   let total := ∑ i:Tg.ids,∑ l:Tile i,count i l
   let raw := native_spent_room_raw_parameters
     (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
