@@ -234,15 +234,15 @@ theorem signed_band_high_mean {depth : ℕ}
       (contMDiffAt_symm_of_mem_maximalAtlas chart target)).contDiffAt).of_le (by simp)
   have row (a : NormalIndex family) :
       (v₀:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (f a) z‖ ≤ value a / (v₀:ℝ) := by
-    let D := piece a.1
+    let planRead := piece a.1
     let P := (family a.1).field a.2
     by_cases hit : ob.symm z ∈ body a
-    · have table := RealizedNormalMean.placed_native_velocity (D.chart a.2) (D.source a.2) P
-        (D.kernel a.2) (D.germ a.2)
-      have charge := placedNormalMean_observed site (D.owner a.2) (D.chart a.2) P hv
-        (D.body a.2) (D.support a.2) table b z hz k hk
+    · have table := RealizedNormalMean.placed_native_velocity (planRead.chart a.2) (planRead.source a.2) P
+        (planRead.kernel a.2) (planRead.germ a.2)
+      have charge := placedNormalMean_observed site (planRead.owner a.2) (planRead.chart a.2) P hv
+        (planRead.body a.2) (planRead.support a.2) table b z hz k hk
       simpa only [f,value,normalMeanOccupiedPrice,if_pos hit,mul_div_assoc] using charge
-    · have off : ob.symm z ∉ tsupport P.field := fun h => hit (D.support a.2 h)
+    · have off : ob.symm z ∉ tsupport P.field := fun h => hit (planRead.support a.2 h)
       change (v₀:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (P.field ∘ (ob.symm : X → M)) z‖ ≤ _
       rw [placedNormalMean_zero_off site P b z hz off k,norm_zero,mul_zero]
       simp only [value,normalMeanOccupiedPrice,if_neg hit,zero_div,le_rfl]
@@ -309,7 +309,7 @@ private theorem half_inside {l h : ℕ} (lh : l ≤ h) (a M W : ℝ) (m : 0 ≤ 
 
 section Sources
 
-variable {k : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {k : ℕ} {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
     (R : NormalMeanChart (n:=n) S k F e σ) {J H : ℕ} {v : Pos}
 
 private def read_source (lh : J ≤ H) (src : SourcePrices R H v) : SourcePrices R J v where
@@ -348,30 +348,30 @@ end Sources
 /-- Read fewer derivatives of the very same fields. Charge the lower chart
 transition separately; no monotonicity between two atlas choices is needed. -/
 def LocalNormals.descend {site : Site} {P : PhysicalBand n M} {J H : ℕ} {v : Pos}
-    {fee : ℝ} (D : LocalNormals S site P H v (fee / (normalMeanChartPrice site J:ℝ)))
+    {fee : ℝ} (planRead : LocalNormals S site P H v (fee / (normalMeanChartPrice site J:ℝ)))
     (lh : J ≤ H) : LocalNormals S site P J v fee where
-  owner := D.owner
-  rank := D.rank
-  chart := D.chart
-  body := D.body
-  support := D.support
-  kernel := D.kernel
-  germ := D.germ
-  source l := read_source (D.chart l) lh (D.source l)
+  owner := planRead.owner
+  rank := planRead.rank
+  chart := planRead.chart
+  body := planRead.body
+  support := planRead.support
+  kernel := planRead.kernel
+  germ := planRead.germ
+  source l := read_source (planRead.chart l) lh (planRead.source l)
   price := by
     intro b z hz
     have bp : 0 < (normalMeanChartPrice site J:ℝ) :=
       lt_of_lt_of_le zero_lt_one (one_le_normalMeanChartPrice site J)
-    refine le_trans ?_ ((mul_le_mul_of_nonneg_left (D.price b z hz) bp.le).trans_eq ?_)
+    refine le_trans ?_ ((mul_le_mul_of_nonneg_left (planRead.price b z hz) bp.le).trans_eq ?_)
     · rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun l _ => ?_
-      by_cases hit : (site.chart b).symm z ∈ (site.chart (D.owner l)).symm '' (D.chart l).support
+      by_cases hit : (site.chart b).symm z ∈ (site.chart (planRead.owner l)).symm '' (planRead.chart l).support
       · simp only [normalMeanOccupiedPrice,if_pos hit]
-        have price := (RealizedNormalMean.placed_native_velocity (D.chart l) (D.source l)
-          (P.field l) (D.kernel l) (D.germ l)).budget.2.1
-        have nn : 0 ≤ (D.source l).positionPrice (D.chart l) := by
+        have price := (RealizedNormalMean.placed_native_velocity (planRead.chart l) (planRead.source l)
+          (P.field l) (planRead.kernel l) (planRead.germ l)).budget.2.1
+        have nn : 0 ≤ (planRead.source l).positionPrice (planRead.chart l) := by
           simpa only [zero_mul] using (le_div_iff₀ v.property).mp price
-        exact mul_le_mul_of_nonneg_left ((position_inside (D.chart l) lh (D.source l)).trans
+        exact mul_le_mul_of_nonneg_left ((position_inside (planRead.chart l) lh (planRead.source l)).trans
           (le_mul_of_one_le_left nn (one_le_normalMeanChartPrice site H))) bp.le
       · simp only [normalMeanOccupiedPrice,if_neg hit,mul_zero,le_rfl]
     · rw [← mul_assoc,mul_div_cancel₀ _ bp.ne']
