@@ -499,7 +499,7 @@ theorem fundedNativeStageOneBook_sampling
 consumer tariffs. All data are available before a failed state is supplied. -/
 theorem fundedNativeStageOneBook_receipts
     (offer : RegisteredAtomicTier basis) (nativeCount : ℝ≥0)
-    (positive : 0<offer.C_prim) (floor : 1250≤offer.L_cnt) :
+    (positive : 0<offer.C_prim) (floor : 2≤offer.L_cnt) :
     let m₀ := samplingGrade r
     let K := fundedNativeStageOneBook (q:=q) j dual basis atlas geo r offer nativeCount
     let par := atomicSampling (q:=q) j dual basis atlas geo r offer
@@ -514,7 +514,7 @@ theorem fundedNativeStageOneBook_receipts
     par.η<blockExponent r/400000 := by
   intro m₀ K par N
   have countPaid : nativeCount≤K.primaryCount.coefficient := le_max_right _ _
-  have enough : 2≤K.primaryCount.loss := (by norm_num : (2:ℝ≥0)≤1250).trans floor
+  have enough : 2≤K.primaryCount.loss := floor
   have stageOrder : N = quarticFeedbackOrder m₀ (nativeGridFeedbackDepth n r) := by
     simpa only [N,quarticFeedbackOrder] using
       (quarticFeedbackSourceOrder_values m₀ (nativeGridFeedbackDepth n r)).1
@@ -528,9 +528,31 @@ theorem fundedNativeStageOneBook_receipts
   have bNN : 0≤B := feedbackLossTotal_nonneg Finset.univ losses
   have eq : par = physicalSamplingParameters n r B bNN :=
     atomic_sampling_eq_native_registered_two_tier (q:=q) j dual basis atlas geo r offer
+  let d:=nativeGridFeedbackDepth n r
+  let order:=quarticFeedbackOrder m₀ d
+  have margin : physicalFeedbackMargin r≤(32/10000:ℝ) := by
+    unfold physicalFeedbackMargin
+    exact mul_le_of_le_one_right (by norm_num) (by linarith only [blockExponent_le r])
+  have deep : (1250:ℝ)<(d:ℝ)+1 := by
+    have enough := (nativeGridFeedbackDepth_spec n r).1
+    change 4 < (((d+1:ℕ):ℝ)*physicalFeedbackMargin r) at enough
+    have bound := enough.trans_le (mul_le_mul_of_nonneg_left margin (Nat.cast_nonneg _))
+    push_cast at bound
+    linarith only [bound]
+  have orderPaid : (1250:ℝ)≤(order:ℝ) := by
+    dsimp only [order,quarticFeedbackOrder]
+    push_cast
+    linarith only [deep,Nat.cast_nonneg (α:=ℝ) m₀,Nat.cast_nonneg (α:=ℝ) d]
+  have loss₀ : losses 0=2*(offer.L_cnt:ℝ)+
+      (((offer.L_cnt+(order:ℝ≥0))+(offer.L_cnt+(order:ℝ≥0)):ℝ≥0):ℝ) := by
+    simp only [losses,nativeRegisteredTwoTierLoss,nativeRegisteredReturnLossBook,Fin.val_zero,
+      zero_add,add_zero,max_self,Matrix.cons_val_zero,Nat.cast_ofNat,order,d]
+  have wordPaid : (order:ℝ)≤losses 0 := by
+    rw [loss₀]
+    push_cast
+    linarith only [offer.L_cnt.property,Nat.cast_nonneg (α:=ℝ) order]
   have paid : (1250:ℝ)≤B :=
-    (show (1250:ℝ)≤offer.L_cnt by exact_mod_cast floor).trans
-      (nativeRegisteredTwoTierLoss_count n r m₀ offer.L_cnt)
+    orderPaid.trans (wordPaid.trans (feedbackLossTotal_term Finset.univ losses (Finset.mem_univ _)))
   have den := physicalSamplingParameters_balance n r B bNN
   have enoughDim : (n:ℝ)≤feedbackSamplingDenominator n B := by
     have high := (feedbackSamplingDenominator_bounds n bNN).2.1
