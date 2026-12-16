@@ -140,6 +140,95 @@ theorem history_visit_sum (U : I → ℕ → M → Y) (gain : ℝ) (D₀ : Set M
 /-- Construct both global quadratures at every registered visit. The
 position and strain estimates can use the same representatives because
 the chart germs and support determine the global fields uniquely. -/
+theorem history_registered_placement_at_geometry_with_strain (site : MixedPhysicalSite κ ι₀ n M) (i : ι₀)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z : X) (hz : z ∈ N.domain) (O K : Set X) (op : IsOpen O)
+    (dom : O ⊆ N.domain) (compact : IsCompact K) (buffer : K ⊆ O)
+    (w : Pos) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (χ : I → ℕ → X → ℝ) (gain : ℝ) (A D₁ : I → ℕ → SchwartzMap X ℂ)
+    (a b : I → ℕ → SchwartzMap X (StrongDual ℝ X))
+    (masks : ∀ i, ∀ p : Fin (ℓ+1),
+      ContDiffOn ℝ ∞ (χ i p.val) O ∧ tsupport (χ i p.val) ⊆ K)
+    {Z:Set X} {scale drift cG G₀ R₀ R_B F₀ E₀ : ℝ} :
+    let ob := site.chart i
+    let G := site.reference ∘ (ob.symm : X → M)
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
+    let d := registeredPrimaryWidth w
+    let carrier := doubleVisitPhase d z ξ
+    let body := ob.symm '' K
+    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O Z scale drift order
+      cG G₀ R₀ R_B F₀ E₀ →
+    ∃ U V : I → ℕ → M → Y,
+      let T := ∑ p ∈ Finset.range (ℓ+1), gain • ∑ j, U j p
+      let H := ∑ p ∈ Finset.range (ℓ+1), gain • ∑ j, V j p
+      ContMDiff IM IY ∞ T ∧ ContMDiff IM IY ∞ H ∧
+      tsupport T ⊆ body ∧ tsupport H ⊆ body ∧
+      ∀ j, ∀ p : Fin (ℓ+1),
+        ContMDiff IM IY ∞ (U j p.val) ∧ ContMDiff IM IY ∞ (V j p.val) ∧
+        tsupport (U j p.val) ⊆ body ∧ tsupport (V j p.val) ⊆ body ∧
+        RegisteredSlotRepresentatives N.stress (N.metric z) site.σ G N.frame str ob O (χ j p.val)
+          (ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val))
+          carrier 0 0 (U j p.val) (V j p.val) ∧
+        ∀ x∈O,∀u v:X,
+          let L := physicalMaterialShapeRow N.stress site.σ G N.frame str x
+          let test := N.stress.symm (symmetricSquareProduct X u v)
+          let carried := metricKernelProjection (N.metric z) L test
+          let cov := ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val)
+          let read := fun f:M→Y↦quarticPacketComponent ob u v (linearStrain (I:=IM) site.σ site.reference f) x
+          (read (U j p.val):ℂ)+Complex.I*(read (V j p.val):ℂ)=
+            2*((homogeneousStress N.stress G (fun y↦χ j p.val y • (cov y).1) x carried:ℂ)+
+              Complex.I*(homogeneousStress N.stress G (fun y↦χ j p.val y • (cov y).2) x carried:ℂ)) := by
+  intro ob G str d carrier body geo
+  have good : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have nonzero : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have inside : O ⊆ ob.target := dom.trans N.inside
+  have closed : IsClosed body :=
+    (compact.image_of_continuousOn (ob.continuousOn_symm.mono (buffer.trans inside))).isClosed
+  have phase : ContDiffOn ℝ ∞ carrier O := (history_carrier_smooth w z ξ).contDiffOn
+  have placed (j : I) (p : Fin (ℓ+1)) :
+      ∃ U V : M → Y, ContMDiff IM IY ∞ U ∧ ContMDiff IM IY ∞ V ∧
+        tsupport U ⊆ body ∧ tsupport V ⊆ body ∧
+        RegisteredSlotRepresentatives N.stress (N.metric z) site.σ G N.frame str ob O (χ j p.val)
+          (ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val))
+          carrier 0 0 U V ∧
+        ∀ x∈O,∀u v:X,
+          let L := physicalMaterialShapeRow N.stress site.σ G N.frame str x
+          let test := N.stress.symm (symmetricSquareProduct X u v)
+          let carried := metricKernelProjection (N.metric z) L test
+          let cov := ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val)
+          let read := fun f:M→Y↦quarticPacketComponent ob u v (linearStrain (I:=IM) site.σ site.reference f) x
+          (read U:ℂ)+Complex.I*(read V:ℂ)=
+            2*((homogeneousStress N.stress G (fun y↦χ j p.val y • (cov y).1) x carried:ℂ)+
+              Complex.I*(homogeneousStress N.stress G (fun y↦χ j p.val y • (cov y).2) x carried:ℂ)) := by
+    obtain ⟨U,V,su,sv,ku,kv,germs,strain⟩ :=
+      registeredSlotCovectors_placed site.reference site.smooth ob good N.stress (N.metric z)
+        (N.positive z hz) nonzero z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val)
+        (χ j p.val) 0 0 N.frame str op inside compact buffer (masks j p).2
+        (fun _ _ _ => ⟨rfl,rfl⟩) phase (masks j p).1 contDiffOn_const contDiffOn_const geo
+    refine ⟨U,V,su,sv,ku,kv,germs,?_⟩
+    intro x hx u v
+    simpa only [Pi.zero_apply,sub_zero,Complex.ofReal_zero,mul_zero,add_zero,zero_add] using strain x hx u v
+  choose R H price using placed
+  let index := fun p : ℕ => (⟨p % (ℓ+1),Nat.mod_lt _ (Nat.succ_pos _)⟩ : Fin (ℓ+1))
+  let U := fun j p => R j (index p)
+  let V := fun j p => H j (index p)
+  have index_eq (p : Fin (ℓ+1)) : index p.val = p := Fin.ext (Nat.mod_eq_of_lt p.isLt)
+  have eqU (j : I) (p : Fin (ℓ+1)) : U j p.val = R j p := congrArg (R j) (index_eq p)
+  have eqV (j : I) (p : Fin (ℓ+1)) : V j p.val = H j p := congrArg (H j) (index_eq p)
+  obtain ⟨su,ku⟩ := history_visit_sum (ℓ:=ℓ) U gain body closed (fun j p => by
+    rw [eqU]
+    exact ⟨(price j p).1,(price j p).2.2.1⟩)
+  obtain ⟨sv,kv⟩ := history_visit_sum (ℓ:=ℓ) V gain body closed (fun j p => by
+    rw [eqV]
+    exact ⟨(price j p).2.1,(price j p).2.2.2.1⟩)
+  refine ⟨U,V,su,sv,ku,kv,?_⟩
+  intro j p
+  rw [eqU,eqV]
+  exact price j p
+
+
+/-- The original placement projection, retaining its established interface. -/
 theorem history_registered_placement_at_geometry (site : MixedPhysicalSite κ ι₀ n M) (i : ι₀)
     (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
     (z : X) (hz : z ∈ N.domain) (O K : Set X) (op : IsOpen O)
@@ -170,43 +259,12 @@ theorem history_registered_placement_at_geometry (site : MixedPhysicalSite κ ι
           (ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val))
           carrier 0 0 (U j p.val) (V j p.val) := by
   intro ob G str d carrier body geo
-  have good : ob ∈ maximalAtlas IM ∞ M :=
-    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
-  have nonzero : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
-  have inside : O ⊆ ob.target := dom.trans N.inside
-  have closed : IsClosed body :=
-    (compact.image_of_continuousOn (ob.continuousOn_symm.mono (buffer.trans inside))).isClosed
-  have phase : ContDiffOn ℝ ∞ carrier O := (history_carrier_smooth w z ξ).contDiffOn
-  have placed (j : I) (p : Fin (ℓ+1)) :
-      ∃ U V : M → Y, ContMDiff IM IY ∞ U ∧ ContMDiff IM IY ∞ V ∧
-        tsupport U ⊆ body ∧ tsupport V ⊆ body ∧
-        RegisteredSlotRepresentatives N.stress (N.metric z) site.σ G N.frame str ob O (χ j p.val)
-          (ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val))
-          carrier 0 0 U V := by
-    obtain ⟨U,V,su,sv,ku,kv,germs,_⟩ :=
-      registeredSlotCovectors_placed site.reference site.smooth ob good N.stress (N.metric z)
-        (N.positive z hz) nonzero z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val)
-        (χ j p.val) 0 0 N.frame str op inside compact buffer (masks j p).2
-        (fun _ _ _ => ⟨rfl,rfl⟩) phase (masks j p).1 contDiffOn_const contDiffOn_const geo
-    exact ⟨U,V,su,sv,ku,kv,germs⟩
-  choose R H price using placed
-  let index := fun p : ℕ => (⟨p % (ℓ+1),Nat.mod_lt _ (Nat.succ_pos _)⟩ : Fin (ℓ+1))
-  let U := fun j p => R j (index p)
-  let V := fun j p => H j (index p)
-  have index_eq (p : Fin (ℓ+1)) : index p.val = p := Fin.ext (Nat.mod_eq_of_lt p.isLt)
-  have eqU (j : I) (p : Fin (ℓ+1)) : U j p.val = R j p := congrArg (R j) (index_eq p)
-  have eqV (j : I) (p : Fin (ℓ+1)) : V j p.val = H j p := congrArg (H j) (index_eq p)
-  obtain ⟨su,ku⟩ := history_visit_sum (ℓ:=ℓ) U gain body closed (fun j p => by
-    rw [eqU]
-    exact ⟨(price j p).1,(price j p).2.2.1⟩)
-  obtain ⟨sv,kv⟩ := history_visit_sum (ℓ:=ℓ) V gain body closed (fun j p => by
-    rw [eqV]
-    exact ⟨(price j p).2.1,(price j p).2.2.2.1⟩)
-  refine ⟨U,V,su,sv,ku,kv,?_⟩
-  intro j p
-  rw [eqU,eqV]
-  exact price j p
+  obtain ⟨U,V,su,sv,ku,kv,reads⟩ := history_registered_placement_at_geometry_with_strain site i N z hz O K op dom
+    compact buffer w ξ β χ gain A D₁ a b masks geo
+  exact ⟨U,V,su,sv,ku,kv,fun j p ↦ ⟨(reads j p).1,(reads j p).2.1,(reads j p).2.2.1,
+    (reads j p).2.2.2.1,(reads j p).2.2.2.2.1⟩⟩
 
+#print axioms history_registered_placement_at_geometry_with_strain
 
 theorem history_registered_placement (site : MixedPhysicalSite κ ι₀ n M) (i : ι₀)
     (N : NormalMeanChart S k site.reference (site.chart i) site.σ)

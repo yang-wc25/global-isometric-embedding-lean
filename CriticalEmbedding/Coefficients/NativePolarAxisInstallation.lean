@@ -759,7 +759,7 @@ theorem elect_observer_feedback_polar_history_before_request (shapeOrder : ℕ)
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
       ∃ chosen : PhysicalTransferBlocks atlas,ObservedQuarticBlockPrices chosen comparison velocity ∧
       (∀ r,CorrectionSourceObservation atlas (chosen.block r)
-        (quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+        (max (quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) (observer r))) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
       ∀ ceiling:ℝ,0<ceiling →
