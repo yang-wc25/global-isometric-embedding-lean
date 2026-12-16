@@ -5074,8 +5074,8 @@ theorem ReachedGaussianPartition.place_first_material_return
     let weighted := firstMaterialHistoryMask α χ
     let carrier := doubleVisitPhase w c.val ξ
     (∀ p,tsupport (χ p)⊆K) →
-    ∀ {cG G₀ R₀ R_B F₀ E₁ : ℝ},
-      PhysicalSourceRowGeometry N.stress site.σ G N.frame ident O O w 1 ord cG G₀ R₀ R_B F₀ E₁ →
+    ∀ {Z:Set X} {scale drift cG G₀ R₀ R_B F₀ E₁ : ℝ},
+      PhysicalSourceRowGeometry N.stress site.σ G N.frame ident O Z scale drift ord cG G₀ R₀ R_B F₀ E₁ →
     ∃ (F H : ℕ→M→Y) (plainF plainH : M→Y),
     (∀ p : Fin (nVisits+1), ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val) ∧
       ContMDiff IM 𝓘(ℝ,Y) ∞ (H p.val) ∧ tsupport (F p.val)⊆e.symm '' K ∧
@@ -5095,7 +5095,7 @@ theorem ReachedGaussianPartition.place_first_material_return
       F 0 (e.symm z)=α z • plainF (e.symm z)+proj (cutoffStress N.stress α (fun y ↦ χ 0 y • (cov y).1) z) ∧
       H 0 (e.symm z)=α z • plainH (e.symm z)+proj (cutoffStress N.stress α (fun y ↦ χ 0 y • (cov y).2) z) := by
   classical
-  intro P N e G ident t pt ξ β w α χ weighted carrier held cG G₀ R₀ R_B F₀ E₁ geo
+  intro P N e G ident t pt ξ β w α χ weighted carrier held Z scale drift cG G₀ R₀ R_B F₀ E₁ geo
   have hc := P.inDomain ((R i.val).subset c.property)
   have regA : ContDiff ℝ ∞ α := ((E₀.amplitude_data R).2.2.1 i).1
   have bp := Real.rpow_pos_of_pos site.positive par.β
@@ -5105,11 +5105,11 @@ theorem ReachedGaussianPartition.place_first_material_return
       (site.amplitude^par.β) bp bs
   obtain ⟨support,regWeighted,_,_,_⟩ := first_material_history_mask_receipts α χ
     regA reg compactχ held nVisits nested
-  obtain ⟨F,H,_,_,_,_,placed⟩ := history_registered_placement
+  obtain ⟨F,H,_,_,_,_,placed⟩ := history_registered_placement_at_geometry
     (ℓ:=nVisits) (I:=Unit) site (owner i.val) N c.val hc O K op (obs.trans P.inDomain) compact
     buffer d ξ β (fun _↦weighted) 1 (fun _↦A) (fun _↦D) (fun _↦a) (fun _↦b)
     (fun _ p ↦ ⟨(regWeighted p.val).contDiffOn,(support p.val).trans (held p.val)⟩) geo
-  obtain ⟨P₀,Q₀,_,_,_,_,plain⟩ := history_registered_placement
+  obtain ⟨P₀,Q₀,_,_,_,_,plain⟩ := history_registered_placement_at_geometry
     (ℓ:=0) (I:=Unit) site (owner i.val) N c.val hc O K op (obs.trans P.inDomain) compact
     buffer d ξ β (fun _ _↦χ 0) 1 (fun _ _↦A 0) (fun _ _↦D 0) (fun _ _↦a 0) (fun _ _↦b 0)
     (fun _ _ ↦ ⟨(reg 0).contDiffOn,held 0⟩) geo
@@ -5654,6 +5654,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
           tsupport (src p.succ : X→K→L[ℝ]ℂ) ⊆
             (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (weighted p.val)) ∧
         (∀ p<ℓ,∀ x∈tsupport (weighted p),weighted (p+1) x=1) ∧
+        (∀ p,tsupport (χ p)⊆Metric.closedBall c (u:ℝ)) ∧
         (∀ (p : Fin (ℓ+1)) y (q : K),
           src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
             (A p.val) (B p.val) (a p.val) (z p.val) (weighted p.val)) ∧
@@ -5863,7 +5864,7 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
         (le_max_left _ _) high hk hl step (hgrades _ p.isLt.le) budget bNN paid
       refine bill.trans ?_
       exact mul_le_mul_of_nonneg_right (by simpa only [mul_div_assoc] using entry) bNN)
-  exact ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nestedW,readback,evolves,allPaid⟩
+  exact ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nestedW,χwide,readback,evolves,allPaid⟩
 
 #print axioms ReachedGaussianPartition.exists_wide_w1_material_profile_callback
 
@@ -7020,6 +7021,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
           tsupport (src p.succ : X→K→L[ℝ]ℂ) ⊆
             (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (weighted p.val)) ∧
         (∀ p<ℓ,∀ x∈tsupport (weighted p),weighted (p+1) x=1) ∧
+        (∀ p,tsupport (χ p)⊆Metric.closedBall c (u:ℝ)) ∧
         (∀ (p : Fin (ℓ+1)) y (q : K),
           src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
             (A p.val) (B p.val) (a p.val) (z p.val) (weighted p.val)) ∧
@@ -7037,9 +7039,34 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         let vals := registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
         (∀ i : Fin (ℓ+2),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val) →
           SchwartzMap.seminorm ℝ k l (src i)≤(b:ℝ)^3*vals i.val) ∧
-        ∀ p:Fin (ℓ+1),∀ j≤grade p.val,
+        (∀ p:Fin (ℓ+1),∀ j≤grade p.val,
           RegisteredProfileCosts (grade p.val) j (A p.val) (B p.val) (a p.val) (z p.val)
-            (solution p*h^(-par.η)*((b:ℝ)^3*vals p.val)) := by
+            (solution p*h^(-par.η)*((b:ℝ)^3*vals p.val))) ∧
+        let e := site.chart (owner i.val)
+        let G := site.reference∘(e.symm:X→M)
+        let ident := fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)
+        let carrier := doubleVisitPhase b c ξ
+        let right := field.angular.right pt
+        let K₀ := Metric.closedBall c (u:ℝ)
+        ∃ (F H : ℕ→M→Y) (plainF plainH : M→Y),
+          (∀ p:Fin (ℓ+1), ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val) ∧
+            ContMDiff IM 𝓘(ℝ,Y) ∞ (H p.val) ∧
+            tsupport (F p.val)⊆e.symm '' K₀ ∧ tsupport (H p.val)⊆e.symm '' K₀ ∧
+            RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame ident e O (weighted p.val)
+              (ordinaryReturnCovectors c b right carrier (A p.val) (B p.val) (a p.val) (z p.val))
+              carrier 0 0 (F p.val) (H p.val)) ∧
+          (ContMDiff IM 𝓘(ℝ,Y) ∞ plainF ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ plainH ∧
+            tsupport plainF⊆e.symm '' K₀ ∧ tsupport plainH⊆e.symm '' K₀ ∧
+            RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame ident e O (χ 0)
+              (ordinaryReturnCovectors c b right carrier (A 0) (B 0) (a 0) (z 0))
+              carrier 0 0 plainF plainH) ∧
+          ∀ y∈O,
+            let row := physicalMaterialShapeRow N.stress site.σ G N.frame ident y
+            let cov := ordinaryReturnCovectors c b right carrier (A 0) (B 0) (a 0) (z 0)
+            let proj := fun T:StrongDual ℝ S↦N.frame y
+              ((InnerProductSpace.toDual ℝ (E qFrame)).symm (metricRowCoefficient (N.metric c) row T))
+            F 0 (e.symm y)=α y • plainF (e.symm y)+proj (cutoffStress N.stress α (fun x↦χ 0 x • (cov x).1) y) ∧
+            H 0 (e.symm y)=α y • plainH (e.symm y)+proj (cutoffStress N.stress α (fun x↦χ 0 x • (cov x).2) y) := by
   obtain ⟨inverse,cost,nn,tapes⟩ :=
     bank.prepaid_charged_node_kernel_tapes rp floor cap lower upper
   obtain ⟨action,buy⟩ := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
@@ -7056,8 +7083,33 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     hc6 testPaid lossPaid right freq ampCost F₀ E₀ geo
   have tape := tapes par owner R partition trace enterA sectionNN sectionPay step order degree slots arity shape
     packets halo haloNN safe std gauss band i slot l
-  exact use site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
-    i order (step band) slot atoms l (std i) hc6 testPaid lossPaid right freq (gauss i) tape ampCost F₀ E₀ geo
+  obtain ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,χwide,readback,evolves,sourceFee,profiles⟩ :=
+    use site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth bumps siteSmall
+      i order (step band) slot atoms l (std i) hc6 testPaid lossPaid right freq (gauss i) tape ampCost F₀ E₀ geo
+  refine ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nested,χwide,readback,evolves,sourceFee,profiles,?_⟩
+  have inRoom : c∈(R i.val).active :=
+    ((partition.buffer i.val).2
+      ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
+  have obs : O⊆P.window := by
+    intro y hy
+    apply (R i.val).subset
+    apply Metric.mem_ball.mpr
+    rw [roomWidth]
+    exact (Metric.mem_ball.mp hy).trans (by linarith only [u.property])
+  have inside : Metric.closedBall c (u:ℝ)⊆O := by
+    intro y hy
+    have atRoom := Metric.mem_closedBall.mp hc6
+    have atNode := Metric.mem_closedBall.mp hy
+    exact Metric.mem_ball.mpr ((dist_triangle y c yc).trans_lt (by linarith only [atNode,atRoom,u.property]))
+  have sameScene : PhysicalSourceRowGeometry N.stress site.σ
+      (site.reference∘((site.chart (owner i.val)).symm:X→M)) N.frame
+      (fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)) O (Metric.closedBall c (u:ℝ))
+      u u (need+2) cG G₀ R₀ R_B F₀ E₀ := by
+    rw [(R i.val).tensor_eq]
+    exact geo
+  exact partition.place_first_material_return R i par order ℓ need (need+2) h1 j
+    ⟨c,inRoom⟩ d atoms l A B a z O (Metric.closedBall c (u:ℝ))
+    Metric.isOpen_ball obs (isCompact_closedBall _ _) inside χwide sameScene
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape
 
