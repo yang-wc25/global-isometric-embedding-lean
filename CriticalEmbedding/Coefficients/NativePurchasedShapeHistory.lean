@@ -2788,6 +2788,538 @@ theorem original_fixed_collar_curvature_purchase
     radius L₀ α₀ axisPrice shapeOrder G fund column bill fees high history
 
 
+def MeasuredQuarticTerminalRunWithObserver (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (observer:ℕ→ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
+    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
+  MeasuredTerminalRunFor (keepNormals:=true) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      material radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl seeds base width p e ∧
+  ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n)
+      ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+        width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) j).F
+      ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+        width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) (j+1)).F,
+    OriginalMeasuredFeedbackAtObserver (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+      (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+      (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (analytic:=analytic) (guard:=guard) (hg:=hg) G observer L₀ α₀
+
+/-- The legacy reader uses the same concrete widths and the same paid doors. -/
+theorem MeasuredQuarticTerminalRunWithObserver.to_measured (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (observer:ℕ→ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
+    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale)
+    (paid : MeasuredQuarticTerminalRunWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      material radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl seeds base width p e) :
+    MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      material radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl seeds base width p e := by
+  obtain ⟨run,doors,rows⟩ := paid
+  exact ⟨run,doors,rows.to_measured⟩
+
+
+def PricedQuarticTerminalHistoryWithObserver
+    (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) (packetRadius : ℝ)
+    (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (observer:ℕ→ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
+    let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+      simpa only [←charts i] using atlas.supportCutoff i
+    let rates := fun i => fundedObservationPrices basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun h x => (fields.2.1 h x).2) radius₁ B spray q (chart i) tensor
+      smoothWeight rawSmooth hd hflag hsite solve.2.1 (originalCutoffBody atlas chart i)
+      (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
+    let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
+    ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
+      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
+        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+          (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
+          (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
+            (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
+          MeasuredQuarticTerminalRunWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+            tensor radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl seeds base width p e
+
+theorem OriginalTightFeedbackHistoryWithObserver.spend_terminal
+    (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) (packetRadius : ℝ) (positive : 0<packetRadius)
+    (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (observer:ℕ→ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
+    (one : 1≤shapeOrder) (order : shapeOrder+1≤G) (hx : 0≤axisPrice) (hl : 0<lower) (hc : 0≤column) (hb : 0≤bill)
+    (heldPos : 0<held) (posA : 0<A)
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (unitRatio : τ≤1) (tiny late : ℝ) (reader threshold : ↥rooms.centers→ℝ)
+    (history : OriginalTightFeedbackHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl) :
+    let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+      simpa only [←charts i] using atlas.supportCutoff i
+    let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
+    let early := original_cutoff_ratio («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+      (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=fun _ _ => 1)
+      (baseField:=B) (spray:=spray) (parameter:=q) atlas chart tensor basis₀
+      (fun i x => (fields.2.1 i x).2) smoothWeight rawSmooth hd hflag hsite solve.2.1 valid
+      outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
+    τ<early.choose →
+    let costs := fun a : ↥rooms.centers => fundedShapePrices (fees (rooms.chart a.1)) (hist (rooms.chart a.1))
+      shapeOrder bCount qFrame upper lower hl ⟨column,hc⟩ ⟨bill,hb⟩ ⟨axisPrice,hx⟩ 2
+    (∀ a:↥rooms.centers,ElectedShapeChartRoom
+      («D»:=«D») (seed:=seed) (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight)
+      (weak:=weak) (fields:=fields) (h:=qFrame) tensor (atlas.chart (rooms.chart a.1)) rawSmooth shapeOrder
+      (Metric.closedBall (atlas.chart (rooms.chart a.1) a.1) (rooms.radius a.1/8))
+      (Metric.ball (atlas.chart (rooms.chart a.1) a.1) (rooms.radius a.1/4)) charge radius held (costs a) tiny late) →
+    (∀ a,columnRoom (costs a) (threshold a) (reader a)) →
+    τ*(2*(1+(2:ℝ))*axisPrice)≤1 →
+    (∀ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) → ∀ a : ↥rooms.centers,
+      A*totalRatio τ t≤tiny ∧ cap+τ+A*totalRatio τ t≤late ∧
+      A*totalRatio τ t≤threshold a ∧ (A*totalRatio τ t)*reader a≤1) →
+    PricedQuarticTerminalHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl := by
+  intro valid outputPrice early ratioSmall costs chartRoom columnFit ratioSize actualFees
+  obtain ⟨seeds,chooseBase⟩ := history
+  obtain ⟨_,last,lastPos,allCenters⟩ := seeds.original_terminal_width
+    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
+    tensor basis₀ href imm rawSmooth hd hflag hsite solve.2.1 smoothWeight chart charts
+    outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
+  refine ⟨seeds,last,lastPos,?_⟩
+  intro desiredBound boundPos
+  obtain ⟨base,small,unit,tables,width,p,e,payment,doors,entrance,heightOk,first,feedback,axisAt,
+    error₀,init,fixed,cap,oldBound,reads,starts,components⟩ :=
+    chooseBase (min desiredBound (last/2)) (lt_min boundPos (half_pos lastPos))
+  have prior (j : ℕ) (hj : j≤bCount) : (previousWidth base width j:ℝ)≤base := by
+    induction j with
+    | zero => exact le_rfl
+    | succ j ih =>
+      let l : Fin bCount := ⟨j,by omega⟩
+      rw [show j+1=l.val+1 from rfl,previousWidth_succ]
+      exact (payment.ordinary_nesting l).trans (ih (by omega))
+  have allWidth (l : Fin bCount) : (width l:ℝ)≤base :=
+    (payment.ordinary_nesting l).trans (prior l.val l.isLt.le)
+  have pulse : (p:ℝ)≤base := payment.pulse_nesting.trans (prior bCount le_rfl)
+  have ratio : (e:ℝ)/(p:ℝ)=τ :=
+    (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (col held u pl))
+      (criticalF u) grade t τ (entry/4) A base width p e payment).2.2.2.symm
+  have terminal : (e:ℝ)≤p := by
+    simpa only [one_mul] using (div_le_iff₀ p.property).mp (ratio.trans_le unitRatio)
+  have lastHalf := small.trans (min_le_right _ _)
+  have smaller := lt_of_le_of_lt (terminal.trans (pulse.trans lastHalf)) (half_lt_self lastPos)
+  refine ⟨base,small.trans (min_le_left _ _),unit,lastHalf,tables,width,p,e,allWidth,
+    pulse,terminal,ratio,smaller,allCenters e p (ratio.trans_lt ratioSmall) smaller,?_,⟨doors,feedback⟩⟩
+  refine ⟨payment,doors,entrance,heightOk,first,?_,axisAt,error₀,init,fixed,cap,oldBound,reads,starts,components,?_⟩
+  · intro c
+    obtain ⟨s₁,hi⟩:=feedback.to_measured.2 c
+    exact ⟨s₁,hi.ordinary⟩
+  intro a ha center
+  let k : ↥rooms.centers := ⟨a,ha⟩
+  let i := rooms.chart a
+  let bank := criticalHistoryColumns «D» h₇ (col held u pl)
+  let F := criticalF u
+  let L := A/(base:ℝ)
+  have rates := paid_chart_rate_identities U (recipe held) bank F _ t τ (entry/4) A base width p e payment
+  have preg := original_prefix_smooth_immersions (hh:=hh) (place:=pl)
+    (width:=width) (pulseWidth:=p) (doors:=doors) href imm regular ranged heldPos solve
+    (bCount+1) le_rfl
+  have past := prior bCount le_rfl
+  have amounts := actualFees cap oldBound k
+  obtain ⟨post,cuts⟩ := axisAt a ha
+  have acquired := funded_measured_columns_and_jet_with_normals (hh:=hh) (place:=pl)
+    (width:=width) (pulseWidth:=p) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
+    (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
+    tensor a center (starts i center) shapeOrder one order L upper lower (div_pos posA base.property) hl
+    ⟨column,hc⟩ ⟨bill,hb⟩ ⟨axisPrice,hx⟩ (hist i) (fees i) radius tiny late (threshold k) (reader k)
+    regular ranged outer layer solve heightOk.1 preg.1 preg.2 rates.1 rates.2.1 rates.2.2.1 rates.2.2.2
+    ((payment.pulse_nesting.trans past).trans unit) ratioSize amounts.1 amounts.2.1 amounts.2.2.1 amounts.2.2.2
+    (chartRoom k) (columnFit k) (components i center) (reads i) post cuts
+  exact ⟨⟨acquired.1,acquired.2.1⟩,acquired.2.2⟩
+
+def PricedQuarticTerminalHistoryWithObserverAndCurvature
+    (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) (packetRadius : ℝ)
+    (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (observer:ℕ→ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
+    (J:ℕ) (early late:ℝ) : Prop :=
+    let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+      simpa only [←charts i] using atlas.supportCutoff i
+    let rates := fun i => fundedObservationPrices basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun h x => (fields.2.1 h x).2) radius₁ B spray q (chart i) tensor
+      smoothWeight rawSmooth hd hflag hsite solve.2.1 (originalCutoffBody atlas chart i)
+      (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
+    let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
+    ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
+      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+        RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
+        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+          (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
+          (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
+            (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
+          MeasuredQuarticTerminalRunWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+            tensor radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl seeds base width p e ∧
+          let seq₁:=realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+            width (fun j=>A*prefixRatio t j.castSucc) p (A*pulseR t)
+          ∀ doors₁:∀ j≤bCount,ProjectionDoor (n:=n) (seq₁ j).F (seq₁ (j+1)).F,
+            InstalledReferenceCurvatureAt (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+              (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors₁)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) J early late
+
+theorem PricedQuarticTerminalHistoryWithObserver.with_curvature
+    (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) (packetRadius : ℝ)
+    (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (observer:ℕ→ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
+    (J:ℕ) (early late bmax:ℝ) (bpos:0<bmax)
+    (history:PricedQuarticTerminalHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl)
+    (curvature:∀ (seeds:seedBank held u pl) (base:Scale) (width:Fin bCount→Scale) (p e:Scale),
+      (base:ℝ)≤bmax → (base:ℝ)≤1 →
+      MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+            tensor radius L₀ α₀ axisPrice initialPrice shapeOrder G charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl seeds base width p e →
+      let seq₁:=realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
+        width (fun j=>A*prefixRatio t j.castSucc) p (A*pulseR t)
+      ∀ doors₁:∀ j≤bCount,ProjectionDoor (n:=n) (seq₁ j).F (seq₁ (j+1)).F,
+        InstalledReferenceCurvatureAt (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors₁)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) J early late) :
+    PricedQuarticTerminalHistoryWithObserverAndCurvature (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl J early late := by
+  obtain ⟨seeds,last,lastPos,chooseBase⟩:=history
+  refine ⟨seeds,last,lastPos,?_⟩
+  intro desiredBound boundPos
+  obtain ⟨base,under,unit,lastBound,tables,width,p,e,ordinary,pulse,terminal,ratio,small,comparison,run⟩:=
+    chooseBase (min desiredBound bmax) (lt_min boundPos bpos)
+  refine ⟨base,under.trans (min_le_left _ _),unit,lastBound,tables,width,p,e,
+    ordinary,pulse,terminal,ratio,small,comparison,run,?_⟩
+  exact curvature seeds base width p e (under.trans (min_le_right _ _)) unit (MeasuredQuarticTerminalRunWithObserver.to_measured (material:=tensor)
+     radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+     hist fees held τ t A fee η u pl seeds base width p e run)
+
+theorem original_observer_reference_curvature_history_before_request
+    (tensor:Fibre≃ₗ[ℝ]SymmetricSquare Model) (basis₀:Module.Basis (Fin n) ℝ Model)
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart:«ι»→M) (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (packetRadius:ℝ) (J:ℕ) (charge:ℝ) (cost:0≤charge) :
+    ∃ early>0,∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
+      (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
+      ∀ (held upper lower initialPrice stages:ℝ),0<lower → 0≤initialPrice → 0≤stages →
+      ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
+      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+        (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
+      ∀ (radius L₀ α₀ axisPrice:ℝ) (shapeOrder G:ℕ) (observer:ℕ→ℕ) (fund column bill:ℝ)
+        (fees:«ι»→FundedShapeCaps),J+1≤G →
+      PricedQuarticTerminalHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+      (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl →
+      PricedQuarticTerminalHistoryWithObserverAndCurvature (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+      (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl J early H := by
+  obtain ⟨early,positive,bought⟩:=original_measured_reference_curvature_purchase_before_request
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇)
+    (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
+    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+    (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
+    (U:=U) (names:=names) (rooms:=rooms) (material:=tensor) J charge cost hflag hsite hd solve
+  refine ⟨early,positive,?_⟩
+  intro blocks₁ analytic₁ hα₁ guard₁ hg₁ held upper lower initialPrice stages lo initialNN stagesNN hist
+  obtain ⟨H,hH,rmax,hr,amax,ha,consume⟩:=
+    bought blocks₁ analytic₁ hα₁ guard₁ hg₁ held upper lower initialPrice stages lo initialNN stagesNN hist
+  refine ⟨H,hH,rmax,hr,amax,ha,?_⟩
+  intro τ t ht under rates A fee η aSmall amp u pl radius L₀ α₀ axisPrice shapeOrder G observer fund column bill fees gradeOK history
+  obtain ⟨bmax,hbmax,atBase⟩:=consume τ t ht under rates A fee η aSmall amp u pl
+  apply PricedQuarticTerminalHistoryWithObserver.with_curvature
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+    (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+    tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+    radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+    hist fees held τ t A fee η u pl J early H bmax hbmax history
+  intro seeds base width p e small unit run
+  exact atBase seeds base width p e small unit radius L₀ α₀ axisPrice shapeOrder G fund column bill fees gradeOK run
+
+theorem original_fixed_collar_observer_terminal_purchase
+    (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) (packetRadius : ℝ)
+    (packetPositive:0<packetRadius) (radius:ℝ) (radiusPositive:0<radius)
+    (shapeOrder:ℕ) (shapePositive:1≤shapeOrder) (charge:ℝ) (chargeNonnegative:0≤charge)
+    (regular:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged:∀ i,range (χ i)⊆Icc 0 1)
+    (outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer:∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1}) :
+    ∃ minimum≥(1:ℝ),∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
+      (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
+      ∀ (G:ℕ) (observer:ℕ→ℕ),shapeOrder+1≤G → ∀ held≥minimum,
+      ∀ (L₀ α₀ axisPrice initialPrice upper lower stages column bill fund:ℝ),
+      0≤axisPrice → 0<lower → 0≤column → 0≤bill →
+      ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
+      (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
+        ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+        ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
+          ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          OriginalTightFeedbackHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+          (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+          L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+          hist fees held τ t A fee η u pl) →
+      ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
+        ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+        ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
+          ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          PricedQuarticTerminalHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+      (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl := by
+  classical
+  let Idx:=↥rooms.centers
+  let ec (a:Idx):=atlas.chart (rooms.chart a.1)
+  let K (a:Idx):=Metric.closedBall ((ec a) a.1) (rooms.radius a.1/8)
+  let Ω (a:Idx):=Metric.ball ((ec a) a.1) (rooms.radius a.1/4)
+  have nested (a:Idx):K a⊆Ω a:=
+    Metric.closedBall_subset_ball (by dsimp only [K,Ω]; linarith [rooms.positive a.1])
+  have target (a:Idx):Ω a⊆(ec a).target:=by
+    intro x hx
+    have hr:=rooms.positive a.1
+    have inside:=rooms.supported a.1 x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a.1/4≤rooms.radius a.1 by linarith) hx))
+    exact U.patch_target _ inside.1
+  obtain ⟨minimum,oneMinimum,summer⟩:=exists_elected_shape_atlas_room («D»:=«D») (seed:=seed)
+    (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+    (h:=qFrame) tensor rawSmooth ec (fun a=>atlas.smoothChart (rooms.chart a.1))
+    shapeOrder shapePositive K Ω (fun _=>isCompact_closedBall _ _) (fun _=>Metric.isOpen_ball)
+    nested target (fun _=>charge) (fun _=>radius) (fun _=>chargeNonnegative) (fun _=>radiusPositive)
+  refine ⟨minimum,oneMinimum,?_⟩
+  intro blocks₁ analytic₁ hα₁ guard₁ hg₁ G observer enough held large
+    L₀ α₀ axisPrice initialPrice upper lower stages column bill fund hx hl hc hb hist fees chooseHistory
+  let costs:=fun a:↥rooms.centers=>fundedShapePrices (fees (rooms.chart a.1)) (hist (rooms.chart a.1))
+    shapeOrder bCount qFrame upper lower hl ⟨column,hc⟩ ⟨bill,hb⟩ ⟨axisPrice,hx⟩ 2
+  obtain ⟨tiny,htiny,late,hlate,shape⟩:=summer held large costs
+  obtain ⟨reader,threshold,readerPos,thresholdPos,columnFit,t₀,posT,aMax,posA,_,_,spend⟩:=
+    finite_two_column_schedule (n:=n) (d:=criticalDim n) (p:=criticalDim n) (q:=qFrame)
+      (Reg:=Register n) (Lab:=fullMenu) (Donor:=Fin bCount) (Copy:=Fin 2)
+      costs axisPrice tiny late hx htiny hlate
+  let valid (i:«ι»):tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target:=by
+    simpa only [←charts i] using atlas.supportCutoff i
+  let outputPrice:=completePacketOutputBound bCount ((2*n-1)-n)
+  let ratioPurchase:=original_cutoff_ratio («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=fun _ _=>1)
+    (baseField:=B) (spray:=spray) (parameter:=q) atlas chart tensor basis₀
+    (fun i x=>(fields.2.1 i x).2) smoothWeight rawSmooth hd hflag hsite solve.2.1 valid
+    outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos packetPositive (by norm_num))
+  have ratioPositive:0<ratioPurchase.choose:=ratioPurchase.choose_spec.1
+  intro ratioCap ratioCapPos amplitudeCap amplitudeCapPos
+  obtain ⟨τ,hτ,under,t,ht,maxA,maxAPos,ampUnder,fee,feePos,pickGraph⟩:=
+    chooseHistory (min ratioCap (min t₀ (ratioPurchase.choose/2)))
+      (lt_min ratioCapPos (lt_min posT (half_pos ratioPositive)))
+      (min amplitudeCap aMax) (lt_min amplitudeCapPos posA)
+  have scheduleRatio:τ≤t₀:=under.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have ratioSmall:τ<ratioPurchase.choose:=lt_of_le_of_lt
+    (under.trans ((min_le_right _ _).trans (min_le_right _ _))) (half_lt_self ratioPositive)
+  refine ⟨τ,hτ,under.trans (min_le_left _ _),t,ht,maxA,maxAPos,
+    ampUnder.trans (min_le_left _ _),fee,feePos,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,history⟩:=pickGraph A hA
+  let initialAmplitude:=installedQuarticAmplitude atlas blocks₁ analytic₁ guard₁ hg₁
+  have ampOne:initialAmplitude≤1:=
+    (installedQuarticAmplitude_spec atlas blocks₁ analytic₁ hα₁ guard₁ hg₁).2.1.le
+  have selected (old:ℝ) (bound:old≤τ^2*(initialAmplitude/4)/((bCount:ℝ)+2)):=
+    spend τ A initialAmplitude old t ⟨hτ.1,scheduleRatio⟩
+      ⟨hA.1,(hA.2.le.trans ampUnder).trans (min_le_right _ _)⟩ ht ampOne bound
+  have rate:τ*(2*(1+(2:ℝ))*axisPrice)≤1:=
+    (selected (τ^2*(initialAmplitude/4)/((bCount:ℝ)+2)) le_rfl).1
+  refine ⟨η,hη,u,pl,?_⟩
+  exact OriginalTightFeedbackHistoryWithObserver.spend_terminal
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+    (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+    tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius packetPositive
+    radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+    hist fees held τ t A fee η u pl shapePositive enough hx hl hc hb
+    (zero_lt_one.trans_le (oneMinimum.trans large)) hA.1 regular ranged outer layer
+    hτ.2 tiny late reader threshold history ratioSmall shape columnFit rate
+    (fun old bound=>(selected old bound).2)
+
+theorem original_fixed_collar_observer_curvature_purchase
+    (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model) (basis₀ : Module.Basis (Fin n) ℝ Model)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) (packetRadius : ℝ)
+    (packetPositive:0<packetRadius) (radius:ℝ) (radiusPositive:0<radius)
+    (shapeOrder J:ℕ) (shapePositive:1≤shapeOrder) (charge:ℝ) (chargeNonnegative:0≤charge)
+    (regular:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged:∀ i,range (χ i)⊆Icc 0 1)
+    (outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer:∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1}) :
+    ∃ minimum≥(1:ℝ),∃ early>0,∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
+      (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
+      ∀ (G:ℕ) (observer:ℕ→ℕ),shapeOrder+1≤G → J+1≤G → ∀ held≥minimum,
+      ∀ (L₀ α₀ axisPrice initialPrice upper lower stages column bill fund:ℝ),
+      0≤axisPrice → 0≤initialPrice → 0<lower → 0≤stages → 0≤column → 0≤bill →
+      ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
+      (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
+        ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+        ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
+          ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          OriginalTightFeedbackHistoryWithObserver (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+          (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+          L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+          hist fees held τ t A fee η u pl) →
+      ∃ H>0,
+      ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
+        ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+        ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
+          ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          PricedQuarticTerminalHistoryWithObserverAndCurvature (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks₁) (analytic:=analytic₁)
+      (hα:=hα₁) (guard:=guard₁) (hg:=hg₁) (U:=U) (names:=names) (rooms:=rooms)
+      tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius
+      radius L₀ α₀ axisPrice initialPrice shapeOrder G observer charge fund upper lower stages column bill
+      hist fees held τ t A fee η u pl J early H := by
+  obtain ⟨minimum,oneMinimum,payTerminal⟩:=original_fixed_collar_observer_terminal_purchase
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇)
+    (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
+    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+    (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
+    (U:=U) (names:=names) (rooms:=rooms)
+    tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius packetPositive
+    radius radiusPositive shapeOrder shapePositive charge chargeNonnegative regular ranged outer layer
+  obtain ⟨early,earlyPos,payCurvature⟩:=original_observer_reference_curvature_history_before_request
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (g:=g) (g₀:=g₀) (h₇:=h₇)
+    (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
+    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+    (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
+    (U:=U) (names:=names) (rooms:=rooms)
+    tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius J charge chargeNonnegative
+  refine ⟨minimum,oneMinimum,early,earlyPos,?_⟩
+  intro blocks₁ analytic₁ hα₁ guard₁ hg₁ G observer enough high held large
+    L₀ α₀ axisPrice initialPrice upper lower stages column bill fund hx hi hl hs hc hb hist fees chooseHistory
+  have priced:=payTerminal blocks₁ analytic₁ hα₁ guard₁ hg₁ G observer enough held large
+    L₀ α₀ axisPrice initialPrice upper lower stages column bill fund hx hl hc hb hist fees chooseHistory
+  obtain ⟨H,hH,rmax,hr,amax,ha,curve⟩:=
+    payCurvature blocks₁ analytic₁ hα₁ guard₁ hg₁ held upper lower initialPrice stages hl hi hs hist
+  refine ⟨H,hH,?_⟩
+  intro ratioCap ratioPositive amplitudeCap amplitudePositive
+  obtain ⟨τ,hτ,under,t,ht,maxA,maxAPos,ampUnder,fee,feePos,pickGraph⟩:=
+    priced (min ratioCap rmax) (lt_min ratioPositive hr)
+      (min amplitudeCap (min 1 amax)) (lt_min amplitudePositive (lt_min zero_lt_one ha))
+  refine ⟨τ,hτ,under.trans (min_le_left _ _),t,ht,maxA,maxAPos,
+    ampUnder.trans (min_le_left _ _),fee,feePos,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,history⟩:=pickGraph A hA
+  have unitA:A≤1:=
+    hA.2.le.trans (ampUnder.trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have ampA:A≤amax:=
+    hA.2.le.trans (ampUnder.trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have ratioOne:totalRatio τ t≤1:=
+    (mul_le_of_le_one_right hτ.1.le
+      (Finset.prod_le_one₀ (fun j _=>(ht j).1.le) (fun j _=>(ht j).2))).trans hτ.2
+  have amp:A*termR τ t≤amax:=
+    (mul_le_of_le_one_right hA.1.le ratioOne).trans ampA
+  refine ⟨η,hη,u,pl,?_⟩
+  exact curve τ t hτ (under.trans (min_le_right _ _)) ht A fee η ⟨hA.1,unitA⟩ amp u pl
+    radius L₀ α₀ axisPrice shapeOrder G observer fund column bill fees high history
+
 section FixedFlightReturnBudget
 
 /-- Reserve the actual 514 reader derivatives while retaining a Taylor
