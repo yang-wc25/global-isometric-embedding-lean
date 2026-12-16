@@ -429,6 +429,122 @@ theorem registered_atomic_sampling_window
 
 #print axioms registered_atomic_sampling_window
 
+/-- Fund the original unnormalised finite cover before choosing the state.
+The stored base book is updated along with the outward count field, so that
+neither consumer can accidentally read the pre-funding coefficient. -/
+def fundedNativeStageOneOffer (offer : RegisteredAtomicTier basis) (nativeCount : ℝ≥0) :
+    RegisteredAtomicTier basis :=
+  let paid := max offer.C_cnt nativeCount
+  { offer with
+    C_cnt := paid
+    rawCost₀ := twoTierBaseCost n r (samplingGrade r) offer.C_prim paid offer.L_cnt
+      offer.C_mean0 offer.fee offer.hfee }
+
+@[simp] theorem fundedNativeStageOneOffer_rawRates
+    (offer : RegisteredAtomicTier basis) (nativeCount : ℝ≥0) :
+    (fundedNativeStageOneOffer basis r offer nativeCount).rawRates = offer.rawRates := rfl
+
+/-- Extract the *same* two charged harmonic extras as `atomicSampling`.
+The raised count changes absolute tariffs, not the sampling exponents. -/
+def fundedNativeStageOneBook (offer : RegisteredAtomicTier basis) (nativeCount : ℝ≥0) :
+    NativeGridSeedCosts :=
+  let offer := fundedNativeStageOneOffer basis r offer nativeCount
+  let m₀ := samplingGrade r
+  let rawRates := offer.rawRates
+  let C_prim := offer.C_prim
+  let C_cnt := offer.C_cnt
+  let L_cnt := offer.L_cnt
+  let C_mean0 := offer.C_mean0
+  let C_P := offer.C_P
+  let freq := offer.freq
+  let K_slow := offer.K_slow
+  let fee := offer.fee
+  let hfee := offer.hfee
+  let cost₁ := twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee
+  let depthₛ := nativeGridFeedbackDepth n r
+  let ratesₛ := fun t : Fin 3 => (rawRates t).buffered
+  let cutsₛ := nativeGridCountRate I n
+  let win := geo
+  let pricesOf := fun K : NativeGridSeedCosts =>
+    K.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+  let bookOf := fun K : NativeGridSeedCosts =>
+    prepaidGridBook (κ := Reg) («ι» := I) (q := q) (M := M) j dual basis m₀ depthₛ ratesₛ (pricesOf K) cutsₛ
+  let fixed₀ := prestateHarmonicFixed n r m₀ 0 freq K_slow
+  let fixed₁ := prestateHarmonicFixed n r m₀ 1 freq K_slow
+  let singleCount₀ := historyFineCellRate I n (pricesOf cost₁).primaryCount
+  let src₀ := ((bookOf cost₁).1 0).positiveRate
+  let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ prestateDrivenGrowth
+  let extra₀ := (pricesOf cost₁).chart 0 * (singleCount₀.times rate₀).coefficient
+  let middle₁ := historyFineReturnBook cost₁ 0 extra₀
+  let singleCount₁ := historyFineCellRate I n (pricesOf middle₁).primaryCount
+  let src₁ := ((bookOf middle₁).1 1).positiveRate
+  let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ prestateDrivenGrowth
+  let extra₁ := (pricesOf middle₁).chart 1 * (singleCount₁.times rate₁).coefficient
+  twoTierCost₁Padded (q := q) j dual basis atlas geo r m₀ rawRates cost₁ extra₀ extra₁ C_P
+
+theorem fundedNativeStageOneBook_sampling
+    (offer : RegisteredAtomicTier basis) (nativeCount : ℝ≥0) :
+    pricedGridParameters (κ:=Reg) (q:=q) j dual basis atlas geo r (samplingGrade r)
+      offer.rawRates (fundedNativeStageOneBook (q:=q) j dual basis atlas geo r offer nativeCount) =
+      atomicSampling (q:=q) j dual basis atlas geo r offer := by
+  let funded := fundedNativeStageOneOffer basis r offer nativeCount
+  calc
+    _ = atomicSampling (q:=q) j dual basis atlas geo r funded := by
+      dsimp only [fundedNativeStageOneBook,atomicSampling]
+      exact (twoTier_same_sampling_eq (q:=q) j dual basis atlas geo r (samplingGrade r)
+        funded.rawRates _ _ _ _).1
+    _ = _ := atomic_sampling_loss_congr (q:=q) j dual basis atlas geo r funded offer rfl
+
+/-- Select the concrete first quadratic book and retain its native stage-one
+consumer tariffs. All data are available before a failed state is supplied. -/
+theorem fundedNativeStageOneBook_receipts
+    (offer : RegisteredAtomicTier basis) (nativeCount : ℝ≥0)
+    (positive : 0<offer.C_prim) (floor : 1250≤offer.L_cnt) :
+    let m₀ := samplingGrade r
+    let K := fundedNativeStageOneBook (q:=q) j dual basis atlas geo r offer nativeCount
+    let par := atomicSampling (q:=q) j dual basis atlas geo r offer
+    let N := quarticFeedbackSourceOrder m₀ (nativeGridFeedbackDepth n r) 0
+    pricedGridParameters (κ:=Reg) (q:=q) j dual basis atlas geo r m₀ offer.rawRates K = par ∧
+    nativeCount≤K.primaryCount.coefficient ∧
+    2≤K.primaryCount.loss ∧
+    0<K.primary.coefficient ∧
+    K.primaryCount.loss+(N:ℝ≥0)≤K.primary.loss ∧
+    (K.meanMovement 0:ℝ)≤3 ∧ (K.meanError 0:ℝ)≤3 ∧
+    (n:ℝ)*par.β≤par.η ∧ par.β≤par.η ∧
+    par.η<blockExponent r/400000 := by
+  intro m₀ K par N
+  have countPaid : nativeCount≤K.primaryCount.coefficient := le_max_right _ _
+  have enough : 2≤K.primaryCount.loss := (by norm_num : (2:ℝ≥0)≤1250).trans floor
+  have stageOrder : N = quarticFeedbackOrder m₀ (nativeGridFeedbackDepth n r) := by
+    simpa only [N,quarticFeedbackOrder] using
+      (quarticFeedbackSourceOrder_values m₀ (nativeGridFeedbackDepth n r)).1
+  have priceOrder : K.primaryCount.loss+(N:ℝ≥0)≤K.primary.loss := by
+    rw [stageOrder]
+    exact le_rfl
+  refine ⟨fundedNativeStageOneBook_sampling (q:=q) j dual basis atlas geo r offer nativeCount,
+    countPaid,enough,positive,priceOrder,le_rfl,le_rfl,?_⟩
+  let losses := nativeRegisteredTwoTierLoss n r m₀ offer.L_cnt
+  let B := feedbackLossTotal Finset.univ losses
+  have bNN : 0≤B := feedbackLossTotal_nonneg Finset.univ losses
+  have eq : par = physicalSamplingParameters n r B bNN :=
+    atomic_sampling_eq_native_registered_two_tier (q:=q) j dual basis atlas geo r offer
+  have paid : (1250:ℝ)≤B :=
+    (show (1250:ℝ)≤offer.L_cnt by exact_mod_cast floor).trans
+      (nativeRegisteredTwoTierLoss_count n r m₀ offer.L_cnt)
+  have den := physicalSamplingParameters_balance n r B bNN
+  have enoughDim : (n:ℝ)≤feedbackSamplingDenominator n B := by
+    have high := (feedbackSamplingDenominator_bounds n bNN).2.1
+    linarith only [high,Nat.cast_nonneg (α:=ℝ) n]
+  rw [eq]
+  refine ⟨(mul_le_mul_of_nonneg_right enoughDim (physicalSamplingParameters n r B bNN).beta_pos.le).trans den.symm,
+    (physicalSamplingParameters_separated n r B bNN).le,?_⟩
+  have high : (400000:ℝ)<320*(1+B) := by linarith only [paid]
+  have eta := feedbackSamplingEta_block n r B
+  exact eta.trans_lt (div_lt_div_of_pos_left (blockExponent_pos r) (by norm_num) high)
+
+#print axioms fundedNativeStageOneBook_sampling
+#print axioms fundedNativeStageOneBook_receipts
+
 end AtomicOrder
 
 end CriticalEmbedding.Feedback.RegisteredAtomicBridge
