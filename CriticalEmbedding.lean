@@ -10678,6 +10678,142 @@ theorem charged_retained_slots_readout {I Idx:Type*} [Fintype I] [Fintype Idx] [
 
 #print axioms charged_retained_slots_readout
 
+open scoped Classical in
+/-- Sum the signed and motion reads of the actual retuned quadrature atoms.
+The same original atom, predecessor density and physical support enter the
+square root, the occurrence count, and the owner transfer. In particular,
+a discarded address has an empty support, not a newly chosen position. -/
+noncomputable def ReachedGaussianPartition.charged_scheduled_retuned_readout
+    {L:Type*} [Fintype L] [DecidableEq L] {Hh:L→Type*}
+    {site:MixedPhysicalSite Key L n M} {owner:M→L}
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {tensor:S≃ₗ[ℝ]SymmetricSquare X} {met:S≃L[ℝ]StrongDual ℝ S} {rank:ℕ}
+    {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=rank) (Hh:=Hh (owner x)) site (owner x) tensor met
+      (nativeRadialLaws (fun _ k↦(volume:Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k↦nativeSamplingUnitBall k)) radius x)
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (order p m sourceGrade degree slots:ℕ) (C:ℝ) (fees:ℕ→ℝ×ℝ)
+    (u prev d step:OffsetPos) (bumps:E₀.PhysicalBumps R u)
+    (whole:∀ x,E₀.width x≤16*(u:ℝ)) (spacing:(step:ℝ)=(d:ℝ)*site.amplitude^par.β)
+    (previous:(d:ℝ)≤prev) (mesh:(step:ℝ)≤d) (fit:site.δ≤(d:ℝ)^2)
+    (unit:(registeredPrimaryWidth d:ℝ)≤1) (thin:2*((d:ℝ)/(site.amplitude^par.β))≤u)
+    (collar:∀ i:↥E₀.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆
+      CenteredGaussianMenu.sourceInterior site (owner i.val))
+    (sheets:ℕ) (counted:∀ i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (massCap sheetCap:ℝ≥0) (massBound:∀ i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤↑massCap)
+    (sheetBound:∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (source:∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,∀k≤p,
+      WeightedJetBound (sourceGrade-k) prev (E₀.equation R i).domain
+        (fun y↦(prev:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a y)
+        (fees k).2)
+    (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+    (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+    (packets:∀v:Σi:↥E₀.labels,E₀.chargedGridIndex R i step,
+      RadialFixedMomentPacket (arity v.1) degree slots)
+    (signCost movementCost occupancyFee:ℝ) (signNN:0≤signCost) (moveNN:0≤movementCost)
+    (occupancyPaid:((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+      ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees)≤occupancyFee) :=
+  let h:=site.amplitude
+  let b:=registeredPrimaryWidth d
+  let Station:=Σi:↥E₀.labels,E₀.chargedGridIndex R i step
+  let Address:=Station×Fin slots
+  let own:=fun a:Station↦owner a.1.val
+  let center:=fun a:Station↦physicalLatticeSite (step:ℝ) a.2.2.val
+  let keep:=fun a:Station↦center a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
+  let halo:=2*((d:ℝ)/(h^par.β))
+  let support:=fun a:Station↦if keep a then (site.chart (own a)).symm '' Metric.closedBall (center a) halo else ∅
+  let atoms:=fun a:Station↦E₀.radialSiteMomentAtoms R order a.1 (arity a.1) (shape a.1) (packets a)
+  let jac:=((step:ℝ)/(d:ℝ))^n
+  let density:=fun a:Station↦jac*((R a.1.val).packet.density a.2.1:ℝ)*max 0
+    (E₀.actualStrengthFrom R first order p C a.1 a.2.1 d (center a))
+  let mass:=fun a:Address↦(atoms a.1).weight a.2*density a.1
+  let mag:=fun a:Address↦Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt (density a.1)
+  let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
+  let ν:=(n:ℝ)*par.β
+  fun (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
+      (fields:∀a,tsupport ((replacement a).realField (slot a))⊆support a.1)
+      (localRead:∀ a:Address,keep a.1→
+        let e:=site.chart (own a.1)
+        let O:=Metric.ball (center a.1) (u:ℝ)
+        Metric.closedBall (center a.1) halo⊆O ∧
+        (∀ v w:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ O O
+          (quarticPacketComponent e v w (linearStrain (I:=IM) site.σ site.reference ((replacement a).realField (slot a))))
+          ((mag a*(signCost*h^2))*(‖v‖*‖w‖))) ∧
+        ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ O O
+          ((replacement a).realField (slot a)∘(e.symm:X→M))
+          ((b:ℝ)^2*(mag a*movementCost*h^(-par.η)))) =>
+  have collarAt (a:Station) (ha:keep a):
+      Metric.closedBall (center a) halo⊆CenteredGaussianMenu.sourceInterior site (own a):=by
+    intro y hy
+    have h₁:dist y (center a)≤(u:ℝ):=(Metric.mem_closedBall.mp hy).trans thin
+    have h₂:=Metric.mem_closedBall.mp ha
+    exact collar a.1 (Metric.mem_ball.mpr ((dist_triangle y (center a) (R a.1.val).center).trans_lt
+      (by linarith only [h₁,h₂,u.property])))
+  have target (a:Station) (ha:keep a):Metric.closedBall (center a) halo⊆(site.chart (own a)).target:=
+    fun y hy↦(interior_subset (collarAt a ha hy)).1
+  have owned (a:Station):support a⊆site.window (own a):=by
+    by_cases ha:keep a
+    · rw [support,if_pos ha]
+      rintro x ⟨y,hy,rfl⟩
+      exact (interior_subset (collarAt a ha hy)).2
+    · simp only [support,if_neg ha,empty_subset]
+  have massPrice:=E₀.charged_return_mass_occupancy_from R first par order p C fees u prev d step
+    bumps whole previous mesh thin sheets counted massCap sheetCap massBound sheetBound sourceGrade source atoms keep target
+  have nonMass (a:Address):0≤mass a:=massPrice.1 ⟨a.1,a.2⟩
+  have nonOcc:0≤occupancyFee:=massPrice.2.1.trans occupancyPaid
+  have amount (x:M):(∑ a:Address with x∈support a.1,|mass a|)≤occupancyFee*h^(-ν):=by
+    have read:=massPrice.2.2 x
+    rw [Finset.sum_filter,Fintype.sum_sigma] at read
+    have bound := mul_le_mul_of_nonneg_right occupancyPaid (Real.rpow_nonneg site.positive.le (-ν))
+    have formula:(∑ a:Address with x∈support a.1,|mass a|)≤
+          (((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+            ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees))*h^(-ν):=by
+      rw [Finset.sum_filter,Fintype.sum_prod_type]
+      simpa only [h,ν,neg_mul] using read
+    exact formula.trans bound
+  have count (x:M):((Finset.univ.filter (fun a:Address↦x∈support a.1)).card:ℝ)≤countFee*h^(-2*ν):=by
+    have got:=E₀.charged_return_atom_count R par u d step bumps whole spacing sheets slots counted thin
+      (fun a↦decide (keep a)) (fun a ha↦target a (of_decide_eq_true ha)) x
+    simpa only [countFee,support,decide_eq_true_eq,ν,neg_mul,mul_assoc] using got
+  have exactMass (a:Address):Real.sqrt (mass a)=mag a:=by
+    simpa only [mass,mag] using Real.sqrt_mul ((atoms a.1).positive a.2).le (density a.1)
+  have bWidth:(d:ℝ)≤(b:ℝ):=by
+    apply (sq_le_sq₀ d.property.le b.property.le).mp
+    rw [registeredPrimaryWidth_sq d]
+    linarith only [sq_nonneg (d:ℝ)]
+  charged_retained_slots_readout site m (fun a:Address↦(replacement a).realField (slot a))
+    (fun a↦(replacement a).realSmooth (slot a)) (fun a↦own a.1) (fun a↦support a.1) fields
+    (fun a↦owned a.1) d b fit bWidth unit par.η ν signCost movementCost countFee occupancyFee
+    (mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le) signNN moveNN (by dsimp only [countFee]; positivity)
+    nonOcc mass nonMass count amount (by
+      intro a e
+      by_cases ha:keep a.1
+      · obtain ⟨inside,signed,movement⟩:=localRead a ha
+        refine ⟨Metric.ball (center a.1) (u:ℝ),?_,?_,?_⟩
+        · intro x hx
+          have present:x∈e.symm '' Metric.closedBall (center a.1) halo:=by
+            simpa only [support,if_pos ha] using hx
+          obtain ⟨y,hy,rfl⟩:=present
+          simpa only [e.right_inv (target a.1 ha hy)] using inside hy
+        · simpa only [exactMass a] using signed
+        · simpa only [exactMass a] using movement
+      · refine ⟨∅,?_,?_,?_⟩
+        · intro x hx
+          simpa only [support,if_neg ha] using hx
+        · intro v w
+          exact ⟨by simp,by simp,mul_nonneg
+            (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg signNN (sq_nonneg _)))
+            (mul_nonneg (norm_nonneg _) (norm_nonneg _)),fun _ _ _ hy↦False.elim hy⟩
+        · exact ⟨by simp,by simp,mul_nonneg (sq_nonneg _)
+            (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) moveNN)
+              (Real.rpow_nonneg site.positive.le _)),fun _ _ _ hy↦False.elim hy⟩)
+
+#print axioms ReachedGaussianPartition.charged_scheduled_retuned_readout
+
+
+
 private theorem charged_returned_primary_component {I idx:Type*} [Fintype I] [Fintype idx]
     (site:MixedPhysicalSite Key idx n M) (m:ℕ)
     (W:I→QuarticWeight n M) (slot:∀ a,Fin (W a).count)
