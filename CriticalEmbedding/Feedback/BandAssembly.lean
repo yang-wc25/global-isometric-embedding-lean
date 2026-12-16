@@ -59,6 +59,73 @@ variable [T2Space M] [CompactSpace M]
 information in a layer may depend on the earlier layers. The only
 analytic approximation demanded locally is the new physical defect
 on the next narrower observation width. -/
+private theorem first_mean_at_booked_input_widths
+    {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (positive : 0 < depth) (enough : (9/8:ℝ) ≤ (blockExponent stage/4096)*depth)
+    (order : Fin (depth+1) → ℕ) (C : ℝ)
+    (keep : Fin depth → Tensor → PhysicalBand n M → Prop) (d : Fin (depth+1) → Pos) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := pricedGridParameters (κ:=Key) (q:=q) stress dual basis site.atlas win stage m rates cost
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
+    let h := site.amplitude
+    let r := h^(blockExponent stage/4096)
+    let s := fun i : Fin depth => r^i.val
+    let v : Pos := ⟨Real.sqrt (h^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    d 0 = v → site.δ ≤ (d (Fin.last depth):ℝ) →
+    site.exponent = blockExponent stage + 2*par.β →
+    (cost.mean 0).loss = 0 →
+    ((N+3:ℕ):ℝ≥0) * (cost.mean 0).coefficient ≤ cost.meanMovement 0 →
+    1 ≤ (cost.meanError 0:ℝ) → r ≤ 1/2 → N ≤ order (Fin.last depth) →
+    Priced site site.demand (order 0) v C →
+    (∀ i : Fin depth, ∀ T : Tensor, Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val = 0 then C else 1) →
+      ∃ P : PhysicalBand n M, keep i T P ∧
+        Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2)) ∧
+        Priced site (P.defect site T) (order i.succ) (d i.succ) r) →
+    ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
+      T 0 = site.demand ∧
+      (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+      (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+      let U := total family s
+      ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
+        Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
+          stage m rates cost U V Z (0:Fin 2).castSucc) := by
+  intro win par N h r s v head fine width loss reserve margin small last initial step
+  have rp : 0 < r := Real.rpow_pos_of_pos site.positive _
+  let occupied := fun (i : Fin depth) (T : Tensor) (P : PhysicalBand n M) => keep i T P ∧
+    Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2))
+  obtain ⟨T,family,first,_,good,eq,terminal⟩ :=
+    realize_bands positive site r rp C order d occupied (head.symm ▸ initial) (by
+      intro i Q inRange
+      obtain ⟨P,hp,sp,result⟩ := step i Q inRange
+      exact ⟨P,⟨hp,sp⟩,result⟩)
+  refine ⟨T,family,first,(fun i => (good i).1),eq,?_⟩
+  intro U phase' tune' V Z
+  let paid := fun i => Classical.choice (good i).2
+  obtain ⟨sources⟩ := local_price_total (q:=q) (stage:=stage) (m:=m)
+    stress dual basis site phase' tune' rates cost family s (fun _ => ((cost.mean 0).coefficient:ℝ)/2)
+    (geometric_charge depth rp.le small (cost.mean 0).coefficient.property) loss paid
+  let entry := fun (i : Fin (depth+1)) (a : idx) (u w : X) =>
+    quarticPacketComponent (site.chart a) u w (T i).val
+  apply first_mean_of_bands (stage:=stage) (m:=m) (q:=q)
+    stress dual basis site phase' tune' rates cost family r (d (Fin.last depth)) rp.le fine
+    (band_comparison enough site.positive site.small) margin entry width loss reserve sources _ _ _ V Z
+  · intro a z hz u w
+    simp only [entry,first]
+  · intro i a z hz u w
+    unfold entry
+    rw [eq i]
+    exact update (family i) site _ r rp a z u w
+  · intro a z hz k hk u w
+    exact final_price site _ _ _ terminal a z hz k (hk.trans last) u w
+
 theorem first_mean_by_refinement
     {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -99,38 +166,68 @@ theorem first_mean_by_refinement
         Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
           stage m rates cost U V Z (0:Fin 2).castSucc) := by
   intro win par N h r s v d width loss reserve margin small last initial step
-  have rp : 0 < r := Real.rpow_pos_of_pos site.positive _
   have head : d 0 = v := Subtype.ext (band_endpoints (h:=h) par positive).1
-  let occupied := fun (i : Fin depth) (T : Tensor) (P : PhysicalBand n M) => keep i T P ∧
-    Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2))
-  obtain ⟨T,family,first,_,good,eq,terminal⟩ :=
-    realize_bands positive site r rp C order d occupied (head.symm ▸ initial) (by
-      intro i Q inRange
-      obtain ⟨P,hp,sp,result⟩ := step i Q inRange
-      exact ⟨P,⟨hp,sp⟩,result⟩)
-  refine ⟨T,family,first,(fun i => (good i).1),eq,?_⟩
-  intro U phase' tune' V Z
-  let paid := fun i => Classical.choice (good i).2
-  obtain ⟨sources⟩ := local_price_total (q:=q) (stage:=stage) (m:=m)
-    stress dual basis site phase' tune' rates cost family s (fun _ => ((cost.mean 0).coefficient:ℝ)/2)
-    (geometric_charge depth rp.le small (cost.mean 0).coefficient.property) loss paid
-  let entry := fun (i : Fin (depth+1)) (a : idx) (u w : X) =>
-    quarticPacketComponent (site.chart a) u w (T i).val
   have fine : site.δ ≤ (d (Fin.last depth):ℝ) := by
     unfold MixedPhysicalSite.δ
     rw [width]
     exact (band_range par positive site.positive site.small depth le_rfl).2.1
-  apply first_mean_of_bands (stage:=stage) (m:=m) (q:=q)
-    stress dual basis site phase' tune' rates cost family r (d (Fin.last depth)) rp.le fine
-    (band_comparison enough site.positive site.small) margin entry width loss reserve sources _ _ _ V Z
-  · intro a z hz u w
-    simp only [entry,first]
-  · intro i a z hz u w
-    unfold entry
-    rw [eq i]
-    exact update (family i) site _ r rp a z u w
-  · intro a z hz k hk u w
-    exact final_price site _ _ _ terminal a z hz k (hk.trans last) u w
+  exact first_mean_at_booked_input_widths (q:=q) (m:=m) stress dual basis site rates cost positive enough
+    order C keep d head fine width loss reserve margin small last initial step
+
+/-- In the adaptive read of the already elected band family, the
+current correction runs at physical width dᵢ but its input tensor was
+paid at the preceding dᵢ₋₁. In particular, the exact output defect price
+at dᵢ becomes the next input without pretending a price at dᵢ₊₁
+controls its positive density at the same scale. -/
+theorem first_mean_by_predecessor_refinement
+    {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (positive : 0 < depth) (enough : (9/8:ℝ) ≤ (blockExponent stage/4096)*depth)
+    (order : Fin (depth+1) → ℕ) (C : ℝ)
+    (keep : Fin depth → Tensor → PhysicalBand n M → Prop) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := pricedGridParameters (κ:=Key) (q:=q) stress dual basis site.atlas win stage m rates cost
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
+    let h := site.amplitude
+    let r := h^(blockExponent stage/4096)
+    let s := fun i : Fin depth => r^i.val
+    let v : Pos := ⟨Real.sqrt (h^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := fun i : Fin (depth+1) => (⟨bandWidth par depth h (i.val-1),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+    site.exponent = blockExponent stage + 2*par.β →
+    (cost.mean 0).loss = 0 →
+    ((N+3:ℕ):ℝ≥0) * (cost.mean 0).coefficient ≤ cost.meanMovement 0 →
+    1 ≤ (cost.meanError 0:ℝ) → r ≤ 1/2 → N ≤ order (Fin.last depth) →
+    Priced site site.demand (order 0) v C →
+    (∀ i : Fin depth, ∀ T : Tensor, Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val = 0 then C else 1) →
+      ∃ P : PhysicalBand n M, keep i T P ∧
+        Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2)) ∧
+        Priced site (P.defect site T) (order i.succ) (d i.succ) r) →
+    ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
+      T 0 = site.demand ∧
+      (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+      (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+      let U := total family s
+      ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
+        Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
+          stage m rates cost U V Z (0:Fin 2).castSucc) := by
+  intro win par N h r s v d width loss reserve margin small last initial step
+  have head : d 0 = v := Subtype.ext (band_endpoints (h:=h) par positive).1
+  have fine : site.δ ≤ (d (Fin.last depth):ℝ) := by
+    unfold MixedPhysicalSite.δ
+    rw [width]
+    exact (band_range par positive site.positive site.small (depth-1) (Nat.sub_le _ _)).2.1
+  exact first_mean_at_booked_input_widths (q:=q) (m:=m) stress dual basis site rates cost positive enough
+    order C keep d head fine width loss reserve margin small last initial step
+
+#print axioms first_mean_by_predecessor_refinement
 
 #print axioms first_mean_by_refinement
 
