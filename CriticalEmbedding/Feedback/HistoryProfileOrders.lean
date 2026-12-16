@@ -158,15 +158,44 @@ fixed first and is not increased by the analytic history. -/
 def registeredRoomLayerGrade (n depth N q : ℕ) (t : Fin depth) : ℕ :=
   (historyGrade depth N (fun J => max (J+q+n+1) (N+3)+q)) t.succ
 
-/-- The independent high observer for the very same left-room schedule.
-The finite request family is chosen by the rectangle estimate before the
-station is drawn. The already fixed sampler determines the moment loss
-and the actual number of visits; nothing feeds back into q. -/
+/-- The independent high observer for the actual room schedule, at its
+chosen number of spatial moments. The polynomial grade is unchanged. -/
+def registeredRoomHistoryObserverAtMoments (n stage depth N q moments : ℕ) : ℕ :=
+  Finset.univ.sup fun t : Fin depth =>
+    historyProfileOrder request moments
+      (8*(registeredRoomLayerGrade n depth N q t+1)+1) (2*nativeGridFeedbackDepth n stage+3)+2
+
+theorem registered_room_history_observer_at_moments (n stage depth N q moments : ℕ) (t : Fin depth) :
+    let L := 2*nativeGridFeedbackDepth n stage+1
+    let grade := registeredRoomLayerGrade n depth N q t
+    let base := 8*(grade+1)+1
+    let need := historyProfileOrder request moments base (L+2)
+    let profile := fun p => historyProfileOrder request moments base (L+1-p)
+    let rect := fun p => historyProfileRectangle request (profile p)
+    need+2 ≤ registeredRoomHistoryObserverAtMoments request n stage depth N q moments ∧
+    profile (L+1) = base ∧
+    (∀ p, base ≤ profile p ∧ profile p+1 ≤ need ∧ request (profile p) ⊆ rect p ∧
+      Finset.Iic (profile p,profile p+1) ⊆ rect p) ∧
+    (∀ p < L+1, (rect (p+1)).sup Prod.fst+moments ≤ profile p ∧
+      (rect (p+1)).sup Prod.snd ≤ profile p) ∧
+    (rect 0).sup Prod.fst+moments ≤ need ∧ (rect 0).sup Prod.snd ≤ need ∧
+    ∀ j ≤ base, (0,j) ∈ rect (L+1) := by
+  intro L grade base need profile rect
+  have bound := Finset.le_sup (s:=(Finset.univ : Finset (Fin depth)))
+    (f:=fun t : Fin depth =>
+      historyProfileOrder request moments (8*(registeredRoomLayerGrade n depth N q t+1)+1)
+        (2*nativeGridFeedbackDepth n stage+3)+2) (Finset.mem_univ t)
+  have visits : L+2 = 2*nativeGridFeedbackDepth n stage+3 := by dsimp [L]; omega
+  have bought : need+2 ≤ registeredRoomHistoryObserverAtMoments request n stage depth N q moments := by
+    dsimp only [need,registeredRoomHistoryObserverAtMoments]
+    rw [visits]
+    exact bound
+  exact ⟨bought,history_profile_chain request moments base (L+1)⟩
+
+/-- The original moment-price schedule is a specialization. -/
 def registeredRoomHistoryObserver (par : PhysicalFeedbackParameters n stage)
     (depth N q : ℕ) : ℕ :=
-  Finset.univ.sup fun t : Fin depth =>
-    historyProfileOrder request (historyProfileMoments par)
-      (8*(registeredRoomLayerGrade n depth N q t+1)+1) (2*nativeGridFeedbackDepth n stage+3)+2
+  registeredRoomHistoryObserverAtMoments request n stage depth N q (historyProfileMoments par)
 
 theorem registered_room_history_observer (par : PhysicalFeedbackParameters n stage)
     (depth N q : ℕ) (t : Fin depth) :
@@ -184,18 +213,29 @@ theorem registered_room_history_observer (par : PhysicalFeedbackParameters n sta
     (∀ p < L+1, (rect (p+1)).sup Prod.fst+moments ≤ profile p ∧
       (rect (p+1)).sup Prod.snd ≤ profile p) ∧
     (rect 0).sup Prod.fst+moments ≤ need ∧ (rect 0).sup Prod.snd ≤ need ∧
-    ∀ j ≤ base, (0,j) ∈ rect (L+1) := by
-  intro L moments grade base need profile rect
-  have bound := Finset.le_sup (s:=(Finset.univ : Finset (Fin depth)))
-    (f:=fun t : Fin depth =>
-      historyProfileOrder request moments (8*(registeredRoomLayerGrade n depth N q t+1)+1)
-        (2*nativeGridFeedbackDepth n stage+3)+2) (Finset.mem_univ t)
-  have visits : L+2 = 2*nativeGridFeedbackDepth n stage+3 := by dsimp [L]; omega
-  have bought : need+2 ≤ registeredRoomHistoryObserver request par depth N q := by
-    dsimp only [need,registeredRoomHistoryObserver]
-    rw [visits]
-    exact bound
-  exact ⟨bought,history_profile_chain request moments base (L+1)⟩
+    ∀ j ≤ base, (0,j) ∈ rect (L+1) :=
+  registered_room_history_observer_at_moments request n stage depth N q (historyProfileMoments par) t
+
+/-- The extra thin-tail moment is chosen before the ordinary tape. Its
+radius is h^β, not the inter-layer spacing exponent β/depth. -/
+def registeredRoomThinMoments (stage visits : ℕ) (β η : ℝ) : ℕ :=
+  max (exists_nat_gt ((blockExponent stage/640)/β)).choose ⌈(6+(visits:ℝ)*η)/β⌉₊
+
+theorem registered_room_thin_moments (stage visits : ℕ) (β η : ℝ) (positive : 0 < β) :
+    let p := registeredRoomThinMoments stage visits β η
+    blockExponent stage/640 < (p:ℝ)*β ∧ 6+(visits:ℝ)*η ≤ (p:ℝ)*β := by
+  intro p
+  have base := (exists_nat_gt ((blockExponent stage/640)/β)).choose_spec
+  have small := (div_lt_iff₀ positive).mp base
+  have first : ((exists_nat_gt ((blockExponent stage/640)/β)).choose:ℝ) ≤ p :=
+    Nat.cast_le.mpr (le_max_left _ _)
+  have second : (⌈(6+(visits:ℝ)*η)/β⌉₊:ℝ) ≤ p :=
+    Nat.cast_le.mpr (le_max_right _ _)
+  exact ⟨small.trans_le (mul_le_mul_of_nonneg_right first positive.le),
+    (div_le_iff₀ positive).mp ((Nat.le_ceil _).trans second)⟩
+
+#print axioms registered_room_history_observer_at_moments
+#print axioms registered_room_thin_moments
 
 /-- The high-order request compares the actual pitches only. It does not
 assert equality of samplers, geometric constants or allocation caps. -/
