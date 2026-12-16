@@ -194,6 +194,51 @@ theorem exists_feedback_finite_source_quote (A : BufferedScalarAtlas «ι» n M)
     (installed_maps_smooth F P m s slope raw smooth step m le_rfl)
     μ L α initial sourceCap positive (fun r ↦ (sourcePos r).1) ρ hρ atZero sourceClass
 
+/-- Reserve the original quartic order and a separately requested observer
+on one transfer family, before any term of the installed history is selected.
+In particular the priced block's output grade is not raised to the observer.
+The resulting source quote is used at the original first amplitude. -/
+theorem exists_prepaid_quartic_observer_source_quote
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) (g : MetricData)
+    (depth observer : ℕ → ℕ) :
+    ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
+      ∀ K fee : ℕ → Fin 4 → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B
+          (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent (r+1)))
+            (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        let low := fun r ↦ (B.block (r+1)).grade+5+3*depth r
+        let order := fun r ↦ max (low r) (observer r)
+        (∀ r, CorrectionSourceObservation A (B.block r) (order r)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ radius →
+          ∃ firstCap : ℝ, 0 < firstCap ∧ FeedbackFiniteSourceQuote A B order g L α firstCap ρ hρ := by
+  obtain ⟨L,α,radius,hL,hα,hRadius,unit,buy⟩ := exists_feedback_finite_source_quote A hA g
+  refine ⟨L,α,radius,hL,hα,hRadius,unit,?_⟩
+  intro K fee
+  let returns (r : ℕ) :=
+    max (2+3*depth r) (observer r-(Convergence.Checks.outputGrade (blockExponent (r+1))+3))
+  obtain ⟨B,prices,source⟩ := exists_feedback_quartic_blocks A returns K fee
+  refine ⟨B,prices,?_⟩
+  intro low order
+  have order_eq (r : ℕ) : (B.block (r+1)).grade+3+returns r = order r := by
+    dsimp only [returns,order,low]
+    rw [(prices (r+1)).1]
+    omega
+  have observed (r : ℕ) : CorrectionSourceObservation A (B.block r) (order r) := by
+    rw [← order_eq r]
+    exact source r
+  refine ⟨observed,?_⟩
+  intro ρ hρ within
+  apply buy ρ hρ within B order
+  · intro r
+    rw [(prices r).1,(prices (r+1)).1]
+    exact physicalOutputGrade_mono r
+  · intro r
+    exact (show (B.block (r+1)).grade ≤ low r from by dsimp only [low]; omega).trans
+      (le_max_left _ _)
+  · exact observed
+
+#print axioms exists_prepaid_quartic_observer_source_quote
+
 end Tail
 
 section Reached
