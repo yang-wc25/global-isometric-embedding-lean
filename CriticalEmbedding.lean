@@ -2302,33 +2302,78 @@ private theorem ordinaryTapeDriftPrice_nn (k J:ℕ) (f:SchwartzMap X (StrongDual
     0≤ordinaryTapeDriftPrice k J f :=
   Finset.sum_nonneg fun _ _ ↦ add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
 
-/-- The spatial amplitude is a wide-scale multiplier, not a second
-thin cutoff. Its derivative is paid in the original owner room and the
-physical `χ₀` is then multiplied at its own scale. -/
+/-- The spatial amplitude is differentiated at its own wide scale.
+The actual physical cutoff provides the compact zero germ; no second
+cutoff or extra wide `Π` reserve is required. -/
 theorem first_material_covector_price
     (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (c:X) (d b w:OffsetPos)
     (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (J:ℕ)
-    {O I Z:Set X} (op:IsOpen O) (inside:Z⊆O)
-    (α χ κ:X→ℝ) (A Cχ Cκ H:ℝ)
+    {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ:X→ℝ) (A Cχ H:ℝ)
     (β:StrongDual ℝ X) (q:VG) (Π:X→VG→L[ℝ] VG)
     (amp:ForcingJet (J+1) b univ univ α A)
     (gate:ForcingJet J w univ univ χ Cχ)
-    (holds:tsupport α⊆I) (ext:ForcingJet J b O Z κ Cκ)
-    (compact:tsupport κ⊆Z) (flat:∀x∈I,κ x=1)
-    (proj:ForcingJet J b O Z Π H) :
+    (support:tsupport χ⊆Z) (proj:ForcingJet J b O Z Π H) :
     let x := fun y:X ↦ c+(d:ℝ) • y
     let value := fun y:X ↦ χ (x y)*((d:ℝ)*mixedStressCovector tensor (fderiv ℝ α (x y)) β (Π (x y) q))
-    let C := (2:ℝ)^(3*J)*A*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
+    let C := (2:ℝ)^(2*J)*A*Cχ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
     ForcingJet J ⟨1,zero_lt_one⟩ univ univ value (C*((d:ℝ)/(b:ℝ))*‖β‖*‖q‖) := by
   intro x value C
-  have cut := (measured_ordinary_cut_covector_jet tensor c d b b fit fit J
-    op isOpen_empty inside α κ A Cκ H β q Π amp (by simp) holds ext compact flat proj).1
-  have χJet := ordinary_offset_normalize_jet c d w gateFit gate
-  have paid := ForcingJet.product isOpen_univ (Subset.refl _) χJet cut
-  convert paid using 1
-  dsimp only [C]
-  rw [show 3*J=J+2*J by omega,pow_add]
-  ring
+  let T := contractionKernelCovectorOperator tensor.toLinearMap
+  let eval : (VG→L[ℝ] VG)→L[ℝ] VG := ContinuousLinearMap.apply ℝ VG q
+  let E := (T β).comp eval
+  have eNorm : ‖E‖≤(‖T‖*‖β‖)*‖q‖ := by
+    have ev : ‖eval‖≤‖q‖ := by
+      apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      intro B
+      change ‖B q‖≤‖q‖*‖B‖
+      exact (B.le_opNorm q).trans_eq (mul_comm _ _)
+    exact ((T β).opNorm_comp_le eval).trans
+      (mul_le_mul (T.le_opNorm β) ev (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
+  have lower {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {f:X→V} {z:OffsetPos} {B:ℝ} (width:(d:ℝ)≤(z:ℝ)) (pay:ForcingJet J z O Z f B) :
+      ForcingJet J d O Z f B := by
+    refine ⟨pay.smooth,pay.budget.1,pay.budget.2.1,?_⟩
+    intro k hk v hv
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le width _) (norm_nonneg _)).trans
+      (pay.budget.2.2 k hk v hv)
+  have sg : ForcingJet J b univ univ (fderiv ℝ α) (A/(b:ℝ)) := by
+    apply ForcingJet.derivative isOpen_univ amp.smooth
+      (div_nonneg amp.budget.2.1 b.property.le)
+    intro k hk y _
+    apply (le_div_iff₀ b.property).2
+    calc
+      _ = (b:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) α y‖ := by
+        rw [norm_iteratedFDeriv_fderiv,pow_succ]; ring
+      _ ≤ _ := amp.budget.2.2 (k+1) (by omega) y (mem_univ _)
+  have derivative : ForcingJet J d O Z (fderiv ℝ α) (A/(b:ℝ)) :=
+    lower fit ⟨sg.smooth.mono (subset_univ _),sg.budget.1.mono (subset_univ _),sg.budget.2.1,
+      fun k hk v _ ↦ sg.budget.2.2 k hk v (mem_univ _)⟩
+  have χJet : ForcingJet J d O Z χ Cχ :=
+    lower gateFit ⟨gate.smooth.mono (subset_univ _),gate.budget.1.mono (subset_univ _),gate.budget.2.1,
+      fun k hk v _ ↦ gate.budget.2.2 k hk v (mem_univ _)⟩
+  have col := ForcingJet.linear op inside E (lower fit proj)
+  have pair := ForcingJet.bilinear op inside
+    (ContinuousLinearMap.id ℝ (X→L[ℝ] ℝ))
+    (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=X→L[ℝ] ℝ)) derivative col
+  have compact := ForcingJet.global_product op inside support χJet (ForcingJet.scale op inside (d:ℝ) pair)
+  have zoom := ordinary_offset_normalize_jet c d d le_rfl compact
+  have localCost : (2:ℝ)^J*Cχ*(|(d:ℝ)|*((2:ℝ)^J*(A/(b:ℝ))*(‖E‖*H)))≤
+      C*((d:ℝ)/(b:ℝ))*‖β‖*‖q‖ := by
+    rw [abs_of_nonneg d.property.le]
+    have aNN := amp.budget.2.1
+    have cNN := gate.budget.2.1
+    calc
+      _ ≤ (2:ℝ)^J*Cχ*((d:ℝ)*((2:ℝ)^J*(A/(b:ℝ))*(((‖T‖*‖β‖)*‖q‖)*H))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_right eNorm proj.budget.2.1) (by positivity)) d.property.le)
+          (by positivity)
+      _ = _ := by dsimp only [C,T]; rw [two_mul,pow_add]; ring
+  refine ForcingJet.congr isOpen_univ (Subset.refl _) (zoom.increase localCost) ?_
+  intro y _
+  rfl
 
 /-- Pay all four real-resolved columns of the actual first spatial
 product.  The complex profiles and the complementary section are the
@@ -2337,13 +2382,12 @@ used: the amplitude variation costs d/b in the wide room. -/
 theorem first_material_cross_rectangle
     (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (c:X) (d b w:OffsetPos)
     (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (small:(d:ℝ)≤1) (J:ℕ)
-    {O I Z:Set X} (op:IsOpen O) (inside:Z⊆O)
-    (α χ κ:X→ℝ) (A Cχ Cκ H V:ℝ) (vNN:0≤V)
+    {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ:X→ℝ) (A Cχ H V:ℝ) (vNN:0≤V)
     (β:Fin 2→StrongDual ℝ X) (right:‖β‖≤V) (q:VG)
     (Π:X→VG→L[ℝ] VG)
     (amp:ForcingJet (J+1) b univ univ α A) (gate:ForcingJet J w univ univ χ Cχ)
-    (holds:tsupport α⊆I) (ext:ForcingJet J b O Z κ Cκ)
-    (compact:tsupport κ⊆Z) (flat:∀x∈I,κ x=1) (proj:ForcingJet J b O Z Π H)
+    (support:tsupport χ⊆Z) (proj:ForcingJet J b O Z Π H)
     (A₀ B₀:SchwartzMap X ℂ) (a₀ b₀:SchwartzMap X (StrongDual ℝ X))
     (k l:ℕ) (hl:l≤J) (y:X) :
     let x := fun y:X ↦ c+(d:ℝ) • y
@@ -2353,7 +2397,7 @@ theorem first_material_cross_rectangle
       ((d:ℂ)*(A₀ v*(F v (β 0)+Complex.I*F v (β 1))+
           B₀ v*(F v (β 0)-Complex.I*F v (β 1)))+
         (d:ℂ)^2*(F v (a₀ v)+Complex.I*F v (b₀ v)))
-    let C := (2:ℝ)^(4*J)*A*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
+    let C := (2:ℝ)^(3*J)*A*Cχ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
     let cost := 2*V*(ordinaryTapeComplexPrice k J A₀+ordinaryTapeComplexPrice k J B₀)+
       (n:ℝ)*‖Complex.ofRealCLM‖*(ordinaryTapeRealPrice k (J+1) a₀+ordinaryTapeRealPrice k (J+1) b₀)
     ContDiffAt ℝ l cross y ∧
@@ -2361,24 +2405,26 @@ theorem first_material_cross_rectangle
   intro x F cross C cost
   let W := (1+‖y‖)^k
   have wn : 0≤W := by dsimp only [W]; positivity
-  let rawFee := (2:ℝ)^(3*J)*A*Cχ*Cκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
+  let rawFee := (2:ℝ)^(2*J)*A*Cχ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖
   let scale := (d:ℝ)/(b:ℝ)
   let E := (2:ℝ)^J*rawFee*scale*‖q‖
   have dNN : 0≤rawFee := by
     dsimp only [rawFee]
     have an := amp.budget.2.1
     have cn := gate.budget.2.1
-    have kn := ext.budget.2.1
     have hn := proj.budget.2.1
     positivity
-  have ep : 0≤E := by dsimp only [E,scale]; positivity
+  have ep : 0≤E := by
+    dsimp only [E,scale]
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) dNN)
+      (div_nonneg d.property.le b.property.le)) (norm_nonneg _)
   have orderFee : (2:ℝ)^l≤(2:ℝ)^J := pow_le_pow_right₀ (by norm_num) hl
   let g := fun (r:StrongDual ℝ X) (v:X) ↦
     χ (x v)*((d:ℝ)*mixedStressCovector tensor (fderiv ℝ α (x v)) r (Π (x v) q))
   have jet (r:StrongDual ℝ X) : ForcingJet J ⟨1,zero_lt_one⟩ univ univ (g r)
       (rawFee*scale*‖r‖*‖q‖) :=
-    first_material_covector_price tensor c d b w fit gateFit J op inside α χ κ A Cχ Cκ H r q Π
-      amp gate holds ext compact flat proj
+    first_material_covector_price tensor c d b w fit gateFit J op inside α χ A Cχ H r q Π
+      amp gate support proj
   have complexPrice (r:StrongDual ℝ X) (f:SchwartzMap X ℂ) :
       OrdinaryPaidAt y l W (E*‖r‖*ordinaryTapeComplexPrice k J f) (fun v ⇒ g r v • f v) := by
     have jet₀ := jet r
@@ -2474,7 +2520,7 @@ theorem first_material_cross_rectangle
       add_le_add_left (mul_le_of_le_one_left (mul_nonneg (norm_nonneg _) realPrice) small) _
     _ = _ := by
       dsimp only [E,rawFee,C,cost,scale]
-      rw [show 4*J=J+3*J by omega,pow_add]
+      rw [show 3*J=J+2*J by omega,pow_add]
       ring
 
 #print axioms first_material_cross_rectangle
