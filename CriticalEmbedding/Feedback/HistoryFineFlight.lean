@@ -284,6 +284,44 @@ theorem history_fine_native_tape_gates (n ℓ need:ℕ) :
     fun p ↦ jetsχ p univ,insideχ,fun p ↦ (insideχ p).trans
       (ball_subset_closedBall.trans (closedBall_subset_closedBall (by dsimp only [I]; linarith only [b.property]))),flatχ⟩
 
+/-- The measured Gaussian width fits the wide auxiliary plateau at an
+amplitude fixed before the original sampling. In particular the original
+thin mask is not taken at the width of a different chart. -/
+theorem native_history_wide_clearance (par:PhysicalFeedbackParameters n stage) :
+    ∃ cap:Pos,∀ (h:ℝ) (d₀ b:Pos),0<h→h≤(cap:ℝ)→
+      (d₀:ℝ)≤2*h^(blockExponent stage/2)→
+      (b:ℝ)=33*h^(blockExponent stage/2-blockExponent stage/640)/128 →
+      (d₀:ℝ)/h^par.β≤(b:ℝ)/8 := by
+  let E := blockExponent stage
+  let δ := E/640-par.β
+  have ep : 0<E := blockExponent_pos stage
+  have δp : 0<δ := by
+    dsimp only [δ,E] at *
+    linarith only [par.fine_width,ep]
+  let cap : Pos := ⟨(1/64:ℝ)^δ⁻¹,Real.rpow_pos_of_pos (by norm_num) _⟩
+  refine ⟨cap,?_⟩
+  intro h d₀ b hp small width room
+  have shrink := Real.rpow_le_rpow hp.le small δp.le
+  have eq : (cap:ℝ)^δ=1/64 := by
+    change ((1/64:ℝ)^δ⁻¹)^δ=1/64
+    rw [←Real.rpow_mul (by norm_num : (0:ℝ)≤1/64),inv_mul_cancel₀ δp.ne',Real.rpow_one]
+  have cut : h^δ≤1/64 := shrink.trans_eq eq
+  have split : h^(E/2-par.β)=h^δ*h^(E/2-E/640) := by
+    rw [←Real.rpow_add hp]
+    congr 1
+    dsimp only [δ]
+    ring
+  calc
+    (d₀:ℝ)/h^par.β ≤ (2*h^(E/2))/h^par.β :=
+      div_le_div_of_nonneg_right width (Real.rpow_nonneg hp.le _)
+    _ = 2*h^(E/2-par.β) := by rw [Real.rpow_sub hp,mul_div_assoc]
+    _ = (2*h^δ)*h^(E/2-E/640) := by rw [split]; ring
+    _ ≤ (33/1024:ℝ)*h^(E/2-E/640) :=
+      mul_le_mul_of_nonneg_right (by linarith only [cut]) (Real.rpow_nonneg hp.le _)
+    _ = (b:ℝ)/8 := by rw [room]; change _=33*h^(E/2-E/640)/128/8; ring
+
+#print axioms native_history_wide_clearance
+
 #print axioms history_fine_native_tape_gates
 
 #print axioms historyFineMask

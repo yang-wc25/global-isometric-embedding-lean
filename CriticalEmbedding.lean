@@ -7,6 +7,7 @@ import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.PurchasedDraw
 import CriticalEmbedding.Feedback.FineValues
 import CriticalEmbedding.Feedback.HistoryProfileOrders
+import CriticalEmbedding.Feedback.HistoryFineFlight
 
 noncomputable section
 
@@ -3579,7 +3580,7 @@ theorem exists_ordinary_double_tape_one_step_uniform
         (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
       (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
         (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
-        (J+2) cG G₀ R₀ R_B F₀ E₀)
+        (need+2) cG G₀ R₀ R_B F₀ E₀)
       (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
       (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
       (gate:∀ p, ForcingJet (need+1) bχ univ univ (χ p) Cχ)
@@ -3644,6 +3645,268 @@ theorem exists_ordinary_double_tape_one_step_uniform
   exact bought.trans (by simpa only [Cₛ,dif_pos one] using needBuy)
 
 #print axioms exists_ordinary_double_tape_one_step_uniform
+
+
+/-- Same-slot priced callback for the original W1 room placement. The upstream
+marked tube fixes the two-row inverse and its complementary section before the
+grade ladder. At the booked mark the positive and negative columns are solved
+once, on the physical history mask, and the very same four profiles are priced
+at every visit. -/
+theorem NativeMarkedCell.exists_wide_w1_profile_callback
+    {A₀ P₀ J₀ ι₀ : Type*}
+    [NormedAddCommGroup A₀] [NormedSpace ℝ A₀] [CompleteSpace A₀]
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
+    [NormedAddCommGroup J₀] [NormedSpace ℝ J₀] [FiniteDimensional ℝ J₀]
+    [Fintype ι₀] [DecidableEq ι₀]
+    (cell : NativeMarkedCell 96 A₀ P₀ X VG (E dim₀) (Fin n))
+    (stress : VG ≃ₗ[ℝ] SymmetricSquare X) (met : VG ≃L[ℝ] StrongDual ℝ VG)
+    (positive : ∀ q:VG,q≠0→0<met q q)
+    {C₀ : VG →L[ℝ] E dim₀} {D₀ : X →L[ℝ] VG →L[ℝ] E dim₀}
+    (native : NativeCubicCenter 96 stress met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis C₀ D₀ P₀ J₀ ι₀)
+    {μ : Measure (NativeMarkSource 96 cell.d)} {S : Set (NativeMarkSource 96 cell.d)}
+    {H : Set (A₀ × ((VG →L[ℝ] E dim₀) × (X →L[ℝ] VG →L[ℝ] E dim₀)))}
+    (hH : IsCompact H) (hS : IsCompact S)
+    (works : ∀ w ∈ H, cell.works stress met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis native μ S w)
+    (smooth : cell.smoothOnGuard) (onto : ∀ w ∈ H, Function.Surjective w.2.1)
+    {ρ : ℝ} (hρ : ρ ∈ Icc 0 cell.scale)
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ (inverse action : ℕ→ℕ→Finset (ℕ×ℕ)),
+    ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+      (ℓ : ℕ) (grade : ℕ→ℕ) (need pTail : ℕ)
+      (hgrades : ∀ p≤ℓ+1, grade p≤need)
+      (ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p)
+      (moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β)
+      (cG G₀ R₀ R_B V ν marks lossCap : ℝ)
+      (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (mk0:0≤marks) (ls0:0≤lossCap),
+    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : OffsetPos),
+      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧
+      ∀ {idx : Type*} [Fintype idx] {Host:Type*}
+        {law : Host→∀k,Measure (NativeMarkSource 96 k)} {body : Host→∀k,Set (NativeMarkSource 96 k)}
+        (site : MixedPhysicalSite Key idx n M) (i : idx) (yc : X)
+        (N : NormalMeanChart VG dim₀ site.reference (site.chart i) site.σ)
+        (P : MaterialHaarRoom law body N yc)
+        (stressAt : N.stress=stress) (fixed : N.metric=fun _↦met)
+        (std : P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) (adj : P.samplingRadius≤ρ)
+        (h1 : site.amplitude≤1) (henter : site.amplitude≤(enter:ℝ)) (σpos : 0<site.σ) (σunit : site.σ≤1)
+        (d u : OffsetPos) (uUnit : (u:ℝ)≤1)
+        (clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage))
+        (width : (u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+        (visible : Metric.ball yc (8*(u:ℝ)) ⊆ P.window)
+        (j : Fin P.count) (c : X) (hc : c ∈ P.window) (hc4 : c ∈ Metric.closedBall yc (4*(u:ℝ)))
+        (stem : A₀) (node : body (P.sheet j) (P.arity j) → S)
+        (t : body (P.sheet j) (P.arity j)) (α : ℝ) (ha : 1≤α),
+      let w := (stem,(N.row c,fderiv ℝ N.row c))
+      let point := (w,cell.sectionPoint w+P.samplingRadius • (node t).val)
+      let field := P.original j
+      let pt := (c,field.offset c+P.samplingRadius • t.val)
+      let ξ := field.frequency pt
+      let h := site.amplitude
+      let ε := h^par.η
+      let b := registeredPrimaryWidth d
+      let O := Metric.ball yc (8*(u:ℝ))
+      let χ := historyFineMask ℓ c d (h^par.β)
+      let H₀ := field.angular.hessian pt
+      let Q := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+      let chirp := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+      let K := (N.row c).ker
+      let physics := field.angular.physical pt (field.inside c hc t)
+      let tests := fun r:Fin 2 ↦ (⟨field.angular.left pt r,(physics.2.1 r).1⟩ : K)
+      let pair := nativePhysicalPair N.stress (N.metric c) P.basis (N.row c) (fderiv ℝ N.row c)
+        ξ (field.angular.right pt) (field.angular.left pt)
+      let U := sqrtWeightedColumns (phaseImaginaryWeight H₀) pair.1
+      let loss := (1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
+        (1+(2*(|spectralMinus (gramCross U) (gramDet U)|*ε))⁻¹)
+      w∈H → ξ=α • native.chart (1,cell.angle point) →
+      SpectralSeparated (P.fieldRatio j c t) ε →
+      (∀ r,‖tests r‖≤marks) → loss≤lossCap*(1+ε⁻¹) →
+      ‖field.angular.right pt‖≤V → ‖ξ‖≤ν →
+      P.PolynomialGaussianBounds P.samplingRadius floor cap →
+      H₀.transpose=H₀ → (phaseImaginaryWeight H₀).PosDef →
+      (∀ y:X,floor*‖y‖^2≤Q y y) → ‖Q‖≤cap → ‖chirp‖≤cap →
+      ∀ (F₀ E₀ : ℝ),
+      PhysicalSourceRowGeometry stress site.σ (site.reference∘((site.chart i).symm:X→M))
+        N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
+        O (Metric.closedBall c (u:ℝ)) u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+      ∃ (src : Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ))
+        (A B : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
+        src 0=0 ∧ B 0=0 ∧
+        (∀ y, A 0 y=registeredPrimaryScale b *
+          (physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))) ∧
+        (∀ (p : Fin (ℓ+1)) y (q : K),
+          src p.succ y q = -P.ordinaryDoubleKernelRemainder j c y t q b
+            (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val)) ∧
+        (∀ (p : Fin (ℓ+1)) y (q : K),
+          let x := c+(b:ℝ) • y
+          let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+          let phase := materialIntegerPhase (Finsupp.single () (2:ℤ))
+            (fun _ : Unit ↦ fun v ↦ ξ (v-c)) (fun _ : Unit ↦ (b:ℝ)^2)
+          let columns := ordinaryReturnCovectors c b (field.angular.right pt) phase
+            (A p.val) (B p.val) (a p.val) (z p.val)
+          let G := site.reference∘((site.chart i).symm:X→M)
+          (homogeneousStress N.stress G (fun v ↦ χ p.val v • (columns v).1) x κ : ℂ)+
+            Complex.I*(homogeneousStress N.stress G (fun v ↦ χ p.val v • (columns v).2) x κ : ℂ) =
+              phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
+        let vals := registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
+        (∀ i : Fin (ℓ+2),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val) →
+          SchwartzMap.seminorm ℝ k l (src i)≤(b:ℝ)^3*vals i.val) ∧
+        ∀ p:Fin (ℓ+1),∀ j≤grade p.val,
+          RegisteredProfileCosts (grade p.val) j (A p.val) (B p.val) (a p.val) (z p.val)
+            (solution p*h^(-par.η)*((b:ℝ)^3*vals p.val)) := by
+  classical
+  obtain ⟨inverse,sectionFee,spos,buyTape⟩ :=
+    cell.material_ordinary_kernel_series_on_tube (M:=M) stress met
+      (EuclideanSpace.basisFun (Fin n) ℝ).toBasis native hH hS works smooth onto hρ
+  obtain ⟨abCost,abNN,tapeAt⟩ := buyTape floor cap lower upper
+  obtain ⟨action,actionCost,actionNN,actionAt⟩ :=
+    exists_material_ordinary_kernel_action_rectangle (n:=n) (M:=M) (Vg:=VG) (qFrame:=dim₀)
+  obtain ⟨vac,vaNN,vacAt⟩ := exists_material_ordinary_vacuum_seminorm_price (n:=n) floor cap lower upper
+  refine ⟨inverse,action,?_⟩
+  intro stage par ℓ grade need pTail hgrades ladder moments cG G₀ R₀ R_B V ν marks lossCap imm g0 r0 v0 ν0 mk0 ls0
+  let R := Finset.Iic (grade 0, grade 0+1)
+  let Env := R ∪ R.biUnion (fun p:ℕ×ℕ ↦ action p.1 p.2)
+  let initial : ℝ := ∑ p∈Env, vac p.1 p.2
+  have init : 0≤initial := Finset.sum_nonneg (fun p _ ↦ vaNN p.1 p.2)
+  let sectionCap := (sectionFee/2)*(‖Complex.imCLM‖+‖Complex.reCLM‖)
+  have secNN : 0≤sectionCap := by dsimp only [sectionCap]; positivity
+  obtain ⟨Cχ,Cκ,cχ,cκ,cutoffs⟩ := history_fine_native_tape_gates n ℓ need
+  have cnκ : 0≤Cκ := zero_le_one.trans cκ
+  obtain ⟨C,cn,oneStep⟩ := exists_ordinary_double_tape_one_step_uniform (M:=M) (dim₀:=dim₀) stress met
+    positive need cG G₀ R₀ R_B V ν Cκ Cχ imm g0 r0 v0 ν0 cnκ (zero_le_one.trans cχ)
+  obtain ⟨_,_,D,_,_,Dnn,projAt⟩ := exists_ordinary_offset_wide_room_of_geometry (M:=M) (dim₀:=dim₀)
+    stress met positive need cG G₀ R₀ R_B V ν Cκ imm g0 r0 v0 ν0 cnκ
+  let basis := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let colCap := (2*‖Complex.ofRealCLM‖*‖contractionKernelCovectorOperator stress.toLinearMap‖*V)*
+    ((∑ i,‖(basis.coord i).toContinuousLinearMap‖)+2*ν*D*(∑ i,‖basis i‖))
+  have colNN : 0≤colCap := by
+    dsimp only [colCap]
+    exact mul_nonneg (by positivity) (add_nonneg (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)
+      (mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)))
+  obtain ⟨fee,solution,paid,profiles⟩ := MaterialHaarRoom.exists_native_registered_profiles
+    (M:=M) (VG:=VG) (dim₀:=dim₀) inverse action abCost actionCost abNN actionNN marks lossCap colCap
+    sectionCap mk0 ls0 colNN secNN (ℓ+1) (Nat.zero_lt_succ _) grade need pTail hgrades ladder
+  obtain ⟨capχ,roomFit⟩ := native_history_wide_clearance par
+  obtain ⟨capR,rawGate⟩ := native_ordinary_profile_return_gate (stage:=stage) C ((4:ℝ)^pTail) need cn
+    (by positivity)
+  let enter : OffsetPos := ⟨min (capχ:ℝ) capR,lt_min capχ.property capR.property⟩
+  refine ⟨initial,fee,solution,enter,init,paid,?_⟩
+  intro idx fi Host law body site i yc N P stressAt fixed std adj h1 he σpos σunit d u uUnit clock width visible
+    j c hc hc4 stem node t α ha w point field pt ξ h ε b O χ H₀ Q chirp K physics tests pair U loss hw read
+    sep testPaid lossPaid right freq gauss symm defn floorQ topQ topChirp F₀ E₀ geo
+  have hp : 0<h := site.positive
+  have bp : 0<h^par.β := Real.rpow_pos_of_pos hp _
+  have β1 : h^par.β≤1 := Real.rpow_le_one hp.le h1 par.beta_pos.le
+  have ep : 0<ε := Real.rpow_pos_of_pos hp _
+  have hχ : h≤(capχ:ℝ) := he.trans (min_le_left _ _)
+  have hR : h≤(capR:ℝ) := he.trans (min_le_right _ _)
+  have b2 : (b:ℝ)≤2*(d:ℝ) := by
+    change (registeredPrimaryWidth d:ℝ)≤2*(d:ℝ)
+    nlinarith only [registeredPrimaryWidth_sq d,d.property,sq_nonneg (d:ℝ)]
+  have sqrtClock : Real.sqrt (h^blockExponent stage)=h^(blockExponent stage/2) := by
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1
+    ring
+  have pointBound : (b:ℝ)≤2*h^(blockExponent stage/2) :=
+    b2.trans (mul_le_mul_of_nonneg_left (clock.trans_eq sqrtClock) (by norm_num))
+  have narrow := roomFit h b u hp hχ pointBound width
+  have bu : (b:ℝ)≤(u:ℝ) :=
+    ((le_div_iff₀ bp).mpr (mul_le_of_le_one_right b.property.le β1)).trans
+      (narrow.trans (by linarith only [u.property]))
+  have gainWidth : (b:ℝ)/(u:ℝ)≤8*h^(blockExponent stage/640) := by
+    apply (div_le_iff₀ u.property).2
+    rw [width]
+    have hpow : h^(blockExponent stage/640)*h^(blockExponent stage/2-blockExponent stage/640)=
+        h^(blockExponent stage/2) := by
+      rw [←Real.rpow_add hp]; congr 1 <;> ring
+    have r : (8*h^(blockExponent stage/640))*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)=
+        (33/16:ℝ)*h^(blockExponent stage/2) := by
+      rw [←hpow]; ring
+    rw [r]
+    exact pointBound.trans (mul_le_mul_of_nonneg_right (by norm_num) (Real.rpow_nonneg hp.le _))
+  have inside : Metric.closedBall c (u:ℝ)⊆O := by
+    intro x hx
+    have x1 := Metric.mem_closedBall.mp hx
+    have c1 := Metric.mem_closedBall.mp hc4
+    exact Metric.mem_ball.mpr ((dist_triangle x c yc).trans_lt (by linarith only [x1,c1,u.property]))
+  have op : IsOpen O := Metric.isOpen_ball
+  let I := Metric.ball c ((u:ℝ)/4)
+  let I₀ := Metric.ball c ((b:ℝ)*((1/4:ℝ)*(h^par.β)⁻¹))
+  obtain ⟨κ,hi,hi₀,cI,supp,wide1,cut,χjets,_,χin,χwide,flat⟩ :=
+    cutoffs c d u hp h1 par.beta_pos.le narrow
+  have cutLocal : ForcingJet (need+2) u O (Metric.closedBall c (u:ℝ)) κ Cκ :=
+    ⟨cut.smooth.mono subset_univ,(cut.smooth.of_le (by simp)).mono subset_univ,cnκ,
+      fun k hk x hx ↦ cut.budget.2.2 k hk x trivial⟩
+  have good : c∈Metric.closedBall c (u:ℝ) := Metric.mem_closedBall_self u.property.le
+  obtain ⟨_,jetD,_⟩ := projAt P stressAt j c t (0:K) fixed σpos σunit u F₀ E₀ op hi cI inside
+    (visible.trans P.inDomain) κ supp wide1 cutLocal b b.property bu uUnit right freq geo
+  have dp : ‖fderiv ℝ (fun x ↦ metricKernelProjection (N.metric x) (N.row x)) c‖≤D := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+      using jetD.budget.2.2 0 (Nat.zero_le _) c good
+  have colPaid : P.ordinary_action_column_cost j c t≤colCap := by
+    simpa only [stressAt,colCap,basis] using P.ordinary_action_columns_from_projection
+      j c hc t std V ν D right freq dp
+  obtain ⟨sec,realTape⟩ := tapeAt P std stressAt adj j c hc stem node t α ha hw read ep sep gauss
+  obtain ⟨packed,_,_,_,_,_,_,_,_,_⟩ := (history_fine_masks n ℓ need).choose_spec.2
+    (fun _ ↦ need) (fun _ ↦ le_rfl) c d (h^par.β) bp β1
+  obtain ⟨src,A,B,a,z,srcZero,zero,start,_,ab,evolves,readback,recipe⟩ :=
+    realTape ℓ b (registeredPrimaryScale b) O op (visible.trans P.inDomain) geo.smooth geo.immersion
+      χ (fun p ↦ contDiffOn_univ.mp (χjets p).smooth) packed (fun p ↦ (χwide p).trans inside)
+  have secBound : ‖mixedStressRangeSection N.stress (N.row c) ξ‖≤sectionFee :=
+    sec.trans (mul_le_of_le_one_left spos.le (inv_le_one_of_one_le₀ ha))
+  let T := (4:ℝ)^pTail*h^((pTail:ℝ)*par.β)
+  have tn : 0≤T := by dsimp only [T]; positivity
+  obtain ⟨_,_,tail⟩ := history_fine_native_tail ℓ pTail c d hp h1 par.beta_pos.le
+  have tSmall : T≤(4:ℝ)^pTail*h^(blockExponent stage/640) :=
+    mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp h1 moments) (by positivity)
+  have entry := rawGate h b u T hp hR gainWidth tSmall
+  have measuring (p:Fin (ℓ+1)) (nz:p.val≠0) (k l:ℕ) :=
+    ab p nz k l
+  have ac (p:Fin (ℓ+1)) (k l:ℕ) :
+      SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 (A p.val) (B p.val))≤
+        actionCost k l*colCap*((action k l).sup (schwartzSeminormFamily ℂ X ℂ) (A p.val)+
+          (action k l).sup (schwartzSeminormFamily ℂ X ℂ) (B p.val)) :=
+    (actionAt P j c t (A p.val) (B p.val) k l).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left colPaid (actionNN k l)) (by positivity))
+  have realPiece (p:Fin (ℓ+1)) (k l:ℕ) (E₀:ℝ)
+      (pay:SchwartzMap.seminorm ℝ k l (P.ordinaryKernelAction j c t 2 (A p.val) (B p.val))≤E₀) :
+      SchwartzMap.seminorm ℝ k l (a p.val)+SchwartzMap.seminorm ℝ k l (z p.val)≤
+        sectionCap*(SchwartzMap.seminorm ℝ k l (src p.castSucc)+E₀) := by
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    have opNorm (g:ℂ→L[ℝ] ℝ) :
+        ‖(ContinuousLinearMap.compL ℝ K ℂ ℝ) g‖≤‖g‖ :=
+      ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg g)
+        (fun f ↦ ContinuousLinearMap.opNorm_comp_le g f)
+    have nn : 0≤SchwartzMap.seminorm ℝ k l (src p.castSucc)+E₀ :=
+      add_nonneg (apply_nonneg _ _) ((apply_nonneg _ _).trans pay)
+    have value := P.ordinary_kernel_recipe_input_action_price j c t _ (src p.castSucc)
+      (A p.val) (B p.val) (a p.val) (z p.val) secBound (recipe p) k l pay
+    exact value.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+      (add_le_add (opNorm Complex.imCLM) (opNorm Complex.reCLM)) (by positivity)) nn)
+  have allPaid := profiles P j c t tests testPaid h par.η (7*(blockExponent stage/5120)) initial
+    b u T C loss hp h1 par.eta_pos.le b.property u.property tn cn init lossPaid src srcZero
+    A B a z (by
+      intro k l within
+      have v := vacAt H₀ symm defn floorQ topQ topChirp (registeredPrimaryScale b) (A 0) start k l
+      have c₀ : vac k l≤initial :=
+        Finset.single_le_sum (fun p _ ↦ vaNN p.1 p.2) within
+      rw [zero,map_zero,add_zero] at ⊢
+      apply v.trans
+      have norm : ‖registeredPrimaryScale b‖=(b:ℝ)^3/4 := native_ordinary_tape_physical_scale b
+      rw [norm]
+      exact (mul_le_mul_of_nonneg_left c₀ (by positivity)).trans (by
+        rw [div_mul_eq_mul_div]; exact div_le_self (by positivity) (by norm_num)))
+    (by
+      intro p nz k l
+      simpa only [loss,mul_assoc] using measuring p nz k l)
+    ac realPiece (by
+      intro p J k l first high hk hl
+      exact oneStep P stressAt std j c hc t fixed σpos σunit u F₀ E₀ op hi cI inside visible
+        κ supp wide1 cutLocal b b.property bu uUnit right freq geo ℓ A B a z χ b le_rfl χjets
+        hi₀ flat χin χwide src readback p J k l pTail T first high hk hl tn tail)
+    (by simpa only [mul_div_assoc] using entry)
+  exact ⟨src,A,B,a,z,srcZero,zero,start,readback,evolves,allPaid⟩
+
+#print axioms NativeMarkedCell.exists_wide_w1_profile_callback
 
 end PaidWideOrdinaryOffsets
 
