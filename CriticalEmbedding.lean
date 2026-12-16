@@ -11092,7 +11092,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         (matchedVelocityPrice J (max (scalarFee*nominal) returnFee) (2*returnFee+firstCost+projectionCost) ν)
       let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
         ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
-      let nativeUnit := (Real.sqrt occupancyFee*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee)).toNNReal
+      let clockOccupancy:=fun i:Fin levels=>((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+        ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee (meanDegree i) 0 (sourcePrices i))
+      let occupancyBudget:=∑ i:Fin levels,max 0 (clockOccupancy i)
+      let nativeUnit := (Real.sqrt occupancyBudget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee)).toNNReal
       let nativeChart := returnedVelocityChartPrice (ag.returnedVelocityTransition win.window win.closed win.inside sourceOrder) sourceOrder
       let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
         sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
@@ -11101,8 +11104,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       let ownerFee := gaussianProjectionFactor ag win.window win.closed win.inside m
       let movementAtlas := (∑ j∈Finset.range (m+4),(j.factorial:ℝ))*
         (gaussianProjectionTransition ag win.window win.closed win.inside (m+2))^(m+3)
-      let clockSigns := ownerFee*signCost*Real.sqrt (countFee*occupancyFee)
-      let clockMotion := movementAtlas*movementCost*Real.sqrt (countFee*occupancyFee)
+      let clockSigns := ownerFee*signCost*Real.sqrt (countFee*occupancyBudget)
+      let clockMotion := movementAtlas*movementCost*Real.sqrt (countFee*occupancyBudget)
       let initialTail:=physicalSharedTailPrice (max pLayer (historyOrder 0)) densityFees
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par ∧
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates clockNormalBook=par ∧
@@ -11116,6 +11119,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       (meanOrder:ℝ)*par.β≤blockExponent stage/160 ∧
       ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 ∧
       allCount≤(nativeCost.primaryCount.coefficient:ℝ) ∧
+      (∀i:Fin levels,clockOccupancy i≤occupancyBudget) ∧
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧ 0≤movementCost ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096) ∧
@@ -11637,18 +11641,33 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
     ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
   let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
+  let clockOccupancy:=fun i:Fin levels=>((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+    ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee (meanDegree i) 0 (sourcePrices i))
+  let occupancyBudget:=∑i:Fin levels,max 0 (clockOccupancy i)
+  have clockOccupancyPaid (i:Fin levels) : clockOccupancy i≤occupancyBudget :=
+    (le_max_right _ _).trans
+      (Finset.single_le_sum (fun j _=>le_max_left (0:ℝ) (clockOccupancy j)) (Finset.mem_univ i))
+  let birth : Fin levels := ⟨0,levelsPositive⟩
+  have bornOccupancy : occupancyFee=clockOccupancy birth := by
+    simp [occupancyFee,clockOccupancy,meanDegree,sourcePrices,birth]
+  have birthOccupancyPaid : occupancyFee≤occupancyBudget :=
+    bornOccupancy.le.trans (clockOccupancyPaid birth)
   let ownerFee := gaussianProjectionFactor ag win.window win.closed win.inside m
   have ownerNN : 0≤ownerFee := (gaussianProjectionFactor_spec ag win.window win.closed win.inside m).2.1
   let signedTotal := ownerFee*signCost*Real.sqrt (countFee*occupancyFee)
-  have signedNN : 0≤signedTotal := mul_nonneg (mul_nonneg ownerNN signNN) (Real.sqrt_nonneg _)
+  let signedBudget := ownerFee*signCost*Real.sqrt (countFee*occupancyBudget)
+  have signedNN : 0≤signedBudget := mul_nonneg (mul_nonneg ownerNN signNN) (Real.sqrt_nonneg _)
+  have signedPaid : signedTotal≤signedBudget :=
+    mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt
+      (mul_le_mul_of_nonneg_left birthOccupancyPaid eachCountNN)) (mul_nonneg ownerNN signNN)
   have clocksOne : (1:ℝ)≤levels := by exact_mod_cast (Nat.succ_le_of_lt levelsPositive)
-  obtain ⟨enterSigns,payAllSigns⟩ := native_signed_sum_entry par ((levels:ℝ)*signedTotal)
+  obtain ⟨enterSigns,payAllSigns⟩ := native_signed_sum_entry par ((levels:ℝ)*signedBudget)
     (mul_nonneg (Nat.cast_nonneg _) signedNN)
   have paySigns (h:ℝ) (hp:0<h) (fit:h≤(enterSigns:ℝ)) :
       |Real.sqrt h|*(signedTotal*h^2*h^(-2*((n:ℝ)*par.β)))≤h^(17/8:ℝ)/2 := by
     refine le_trans ?_ (payAllSigns h hp fit)
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (le_mul_of_one_le_left signedNN clocksOne) (sq_nonneg h))
+      (mul_le_mul_of_nonneg_right (signedPaid.trans (le_mul_of_one_le_left signedNN clocksOne)) (sq_nonneg h))
       (Real.rpow_nonneg hp.le _)) (abs_nonneg _)
   let beforeMotion : {v:ℝ // 0<v} := ⟨min (beforeSigns:ℝ) enterSigns,lt_min beforeSigns.property enterSigns.property⟩
   let movementAtlas := (∑ j∈Finset.range (m+4),(j.factorial:ℝ))*
@@ -11657,18 +11676,22 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have pos := (gaussianProjectionFactor_spec ag win.window win.closed win.inside (m+2)).1
     dsimp only [movementAtlas]; positivity
   let motionTotal := movementAtlas*movementCost*Real.sqrt (countFee*occupancyFee)
-  have motionNN : 0≤motionTotal := mul_nonneg (mul_nonneg chartNN moveNN) (Real.sqrt_nonneg _)
-  obtain ⟨enterMotion,payAllMotion⟩:=native_movement_sum_entry par ((levels:ℝ)*motionTotal)
+  let motionBudget := movementAtlas*movementCost*Real.sqrt (countFee*occupancyBudget)
+  have motionNN : 0≤motionBudget := mul_nonneg (mul_nonneg chartNN moveNN) (Real.sqrt_nonneg _)
+  have motionPaid : motionTotal≤motionBudget :=
+    mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt
+      (mul_le_mul_of_nonneg_left birthOccupancyPaid eachCountNN)) (mul_nonneg chartNN moveNN)
+  obtain ⟨enterMotion,payAllMotion⟩:=native_movement_sum_entry par ((levels:ℝ)*motionBudget)
     (mul_nonneg (Nat.cast_nonneg _) motionNN)
   have payMotion (h:ℝ) (hp:0<h) (fit:h≤(enterMotion:ℝ)) :
       |Real.sqrt h|*(motionTotal*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) := by
     refine le_trans ?_ (payAllMotion h hp fit)
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (le_mul_of_one_le_left motionNN clocksOne) (Real.rpow_nonneg hp.le _))
+      (mul_le_mul_of_nonneg_right (motionPaid.trans (le_mul_of_one_le_left motionNN clocksOne)) (Real.rpow_nonneg hp.le _))
       (Real.rpow_nonneg hp.le _)) (abs_nonneg _)
   let basic : {v:ℝ // 0<v} := ⟨min (beforeMotion:ℝ) enterMotion,lt_min beforeMotion.property enterMotion.property⟩
   obtain ⟨enter,gate⟩ := refinement_gate stage (fun _ : Fin 1↦3*εobs+2*commonCost) (fun _↦basic)
-  let nativeUnit := (Real.sqrt occupancyFee*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee)).toNNReal
+  let nativeUnit := (Real.sqrt occupancyBudget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee)).toNNReal
   let nativeChart := returnedVelocityChartPrice (ag.returnedVelocityTransition win.window win.closed win.inside sourceOrder) sourceOrder
   let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
     sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
@@ -11787,7 +11810,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
-    init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_⟩
+    clockOccupancyPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have next : h≤(basic:ℝ):=(spent 0).1
@@ -11820,16 +11843,16 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         rw [eq]
         field_simp [prevPos.ne'] <;> ring
     · intro signed each
-      have total : (∑ i,signed i)≤(levels:ℝ)*signedTotal*h^2*h^(-2*((n:ℝ)*par.β)) := by
+      have total : (∑ i,signed i)≤(levels:ℝ)*signedBudget*h^2*h^(-2*((n:ℝ)*par.β)) := by
         calc
-          _ ≤ ∑ _i:Fin levels,signedTotal*h^2*h^(-2*((n:ℝ)*par.β)) :=
+          _ ≤ ∑ _i:Fin levels,signedBudget*h^2*h^(-2*((n:ℝ)*par.β)) :=
               Finset.sum_le_sum (fun i _=>each i)
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllSigns h hp signs)
     · intro moves each
-      have total : (∑ i,moves i)≤(levels:ℝ)*motionTotal*h^(-par.η)*h^(-2*((n:ℝ)*par.β)) := by
+      have total : (∑ i,moves i)≤(levels:ℝ)*motionBudget*h^(-par.η)*h^(-2*((n:ℝ)*par.β)) := by
         calc
-          _ ≤ ∑ _i:Fin levels,motionTotal*h^(-par.η)*h^(-2*((n:ℝ)*par.β)) :=
+          _ ≤ ∑ _i:Fin levels,motionBudget*h^(-par.η)*h^(-2*((n:ℝ)*par.β)) :=
               Finset.sum_le_sum (fun i _=>each i)
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
@@ -12881,17 +12904,20 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   have chartPaid :
       returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside sourceOrder)
         sourceOrder≤nativeChart := by exact le_rfl
-  have sameFee : Real.sqrt budget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift)=(nativeUnit:ℝ) := by
-    rw [show (nativeUnit:ℝ)=Real.sqrt occupancyFee*
-        ((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee) by
-          dsimp only [nativeUnit]
-          apply Real.coe_toNNReal
-          have nnLift:0≤liftFee:=abs_nonneg _
-          have nnBase:0≤revisitBase par fee solution initial liftFee := by
-            dsimp only [revisitBase]
-            exact mul_nonneg nnLift ((registered_fine_tail_sharp par angle fee solution feeNN
-              (fun q↦(paid q).1) 1 initial one_pos le_rfl init).2.1)
-          exact mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (by positivity) nnBase)] <;> rfl
+  let speedFactor := (1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee
+  have speedFactorNN : 0≤speedFactor := by
+    have nnLift:0≤liftFee:=abs_nonneg _
+    have nnBase:0≤revisitBase par fee solution initial liftFee := by
+      dsimp only [revisitBase]
+      exact mul_nonneg nnLift ((registered_fine_tail_sharp par angle fee solution feeNN
+        (fun q↦(paid q).1) 1 initial one_pos le_rfl init).2.1)
+    exact mul_nonneg (by positivity) nnBase
+  have birthVelocityPaid : Real.sqrt budget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift)
+      ≤(nativeUnit:ℝ) := by
+    change Real.sqrt occupancyFee * speedFactor ≤
+      (((Real.sqrt occupancyBudget * speedFactor).toNNReal:ℝ≥0):ℝ)
+    rw [Real.coe_toNNReal _ (mul_nonneg (Real.sqrt_nonneg _) speedFactorNN)]
+    exact mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt birthOccupancyPaid) speedFactorNN
   have readNative (a:Fin Q.weight.count) :
       let e:=live.chart (cover.source a)
       let tab:=WeightCarrierTable.integer Q.weight Q.label (live.phase (cover.source a)) (live.wavelength (cover.source a))
@@ -12923,22 +12949,24 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           rw [one_smul] <;> rfl)
         B op inside (fun k=>ψ k ∘ ((site.chart (owner a₀.1.1.val)).symm:X→M)) ω Q.label (.inl a.val)
         (by rfl) aff' clock
+      have upgrade := mul_le_mul_of_nonneg_right birthVelocityPaid
+        (Real.rpow_nonneg hp.le (-((n:ℝ)*par.β+par.η)))
       refine ⟨B,op,contained,inside.trans OTarget,?_,?_⟩
-      · have j := jet.1
+      · have j := jet.1.increase upgrade
         refine ⟨?_,?_,?_,?_⟩
         · simpa only [tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq] using j.smooth
         · simpa only [tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq] using j.budget.1
-        · simpa only [price,sameFee] using j.budget.2.1
+        · simpa only [price] using j.budget.2.1
         · intro k hk x hx
-          simpa only [price,tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq,sameFee] using
+          simpa only [price,tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq] using
             j.budget.2.2 k hk x (contained hx)
-      · have j := jet.2
+      · have j := jet.2.increase upgrade
         refine ⟨?_,?_,?_,?_⟩
         · simpa only [tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq] using j.smooth
         · simpa only [tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq] using j.budget.1
-        · simpa only [price,sameFee] using j.budget.2.1
+        · simpa only [price] using j.budget.2.1
         · intro k hk x hx
-          simpa only [price,tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq,sameFee] using
+          simpa only [price,tab,e,live,MixedPhysicalSite.withMaterialPhases,oEq] using
             j.budget.2.2 k hk x (contained hx)
     · have empty : cover.body a=∅ := by rw [bodyEq a,if_neg ha]
       refine ⟨∅,isOpen_empty,(by rw [empty]),Set.empty_subset _,?_,?_⟩ <;>
