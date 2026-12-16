@@ -33044,6 +33044,158 @@ theorem exists_fixed_positive_primary_entry (n stage:ℕ) (par:PhysicalFeedbackP
   exact ⟨spent.trans (mul_le_mul_of_nonneg_right (min_le_left tolerance 1) (Real.rpow_nonneg hh.le _)),
     (div_le_one hw).1 ratio⟩
 
+section NativeEarlyRangeSection
+
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04
+  MeasureTheory Metric
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
+  [FiniteDimensional ℝ Fibre]
+variable {A₁ : Type*} [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
+  [CompleteSpace A₁] [FiniteDimensional ℝ A₁]
+  {h ambient paid : ℕ} {embed : M→CriticalEmbedding.E ambient}
+  {B₁ : Set A₁} {material : A₁→M}
+  {names₁ : Fin h ≃ Fin paid ⊕ (Unit ⊕ Fin (ambient-n))}
+  {room : ReferenceOutputRoom embed B₁ material names₁}
+local notation "Out₁" => CriticalEmbedding.E h
+local notation "Full₁" => (CriticalEmbedding.E (paid+1) × CriticalEmbedding.E ambient)
+local notation "Stem₁" => (A₁ × (Out₁ →L[ℝ] Out₁))
+local notation "Raw₁" => (Stem₁ × ((Fibre →L[ℝ] Out₁) × (Model →L[ℝ] Fibre →L[ℝ] Out₁)))
+
+private theorem native_section_closed_tube {Z:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (S B O:Set Z) (r:ℝ) (pos:0<r) (comp:IsCompact B) (sub:S⊆B) (inside:B⊆O) (op:IsOpen O) :
+    ∃ δ>0,∃ H:Set Z, IsCompact H ∧ H⊆O ∧
+      (∀ w∈H, ∃ z∈S,dist w z ≤ r) ∧ ∀ v∈S,∀w:Z,dist w v≤δ → w∈H := by
+  letI : ProperSpace Z := FiniteDimensional.proper ℝ Z
+  let G:=O ∩ ⋃v:S, Metric.ball (v:Z) r
+  have opened:IsOpen G:=op.inter (isOpen_iUnion fun _ ↦ Metric.isOpen_ball)
+  have shell:closure S ⊆ B:=closure_minimal sub comp.isClosed
+  have covered:closure S ⊆ G:=by
+    intro v hv
+    obtain ⟨q,hq,small⟩:=Metric.mem_closure_iff.mp hv r pos
+    exact ⟨inside (shell hv),mem_iUnion.mpr ⟨⟨q,hq⟩,Metric.mem_ball.mpr small⟩⟩
+  have kc:IsCompact (closure S):=comp.of_isClosed_subset isClosed_closure shell
+  obtain ⟨δ,hδ,extend⟩:=kc.exists_cthickening_subset_open opened covered
+  refine ⟨δ,hδ,Metric.cthickening δ (closure S),kc.cthickening,fun w hw ↦ (extend hw).1,?_,?_⟩
+  · intro w hw
+    obtain ⟨v,nearW⟩:=mem_iUnion.mp (extend hw).2
+    exact ⟨v.val,v.property,(Metric.mem_ball.mp nearW).le⟩
+  · intro v hv w hw
+    exact Metric.mem_cthickening_of_dist_le _ _ _ _ (subset_closure hv) hw
+
+private theorem radial_section_jet_dist {X:Type*} [NormedAddCommGroup X] (x y:X) :
+    dist x y = ‖x-y‖ := dist_eq_norm _ _
+
+/-- Simultaneous section for the whole radial family, at the actual row.
+The closure of a window need not lie in the window; take a closed
+thickening of its image *inside the union* of the paid raw balls. -/
+theorem ReferenceOutputRoom.SamplingTemplate.uniform_radial_section_price
+    {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model} {metric : Fibre≃L[ℝ]StrongDual ℝ Fibre}
+    {basis : Basis (Fin n) ℝ Model}
+    {packet : A₁→Fibre→L[ℝ]Full₁} {angular : A₁→Model→L[ℝ]Fibre→L[ℝ]Full₁}
+    {stress : A₁→Fibre} {sign : A₁→ℝ} {r₀ : ℝ}
+    {law : B₁→∀ d,Measure (NativeMarkSource 96 d)}
+    {body : B₁→∀ d,Set (NativeMarkSource 96 d)}
+    (T : ReferenceOutputRoom.SamplingTemplate room tensor metric basis packet angular stress sign law body r₀)
+    (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
+    (compact : ∀ x d,IsCompact (body x d)) :
+    ∃ δ>0, δ≤r₀ ∧ ∃ C:ℝ, 0≤C ∧ ∀ τ, 0<τ → τ≤δ → ∀ k:T.centers,
+      ∀ w∈nativeRawCoverBody (outputOrbitShape (room.shape packet)) (outputOrbitJet (room.jet angular))
+        (T.window k) τ, ∀ a∈Icc (0:ℝ) r₀,∀ t∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+      ∀ α:ℝ,1≤α →
+        let cell:=T.cell k
+        let u:=(T.source k.val).chart (1,cell.angle (w,cell.sectionPoint w+a • t))
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ Model)
+          (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection tensor w.2.1 (α • u)) ≤ α⁻¹ * C := by
+  classical
+  let anchors := room.core ×ˢ orthogonalOutputActions Out₁
+  let nominal := fun z : Stem₁ =>
+    (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
+  have ck : ContinuousOn (room.shape packet) room.core := room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ Fibre Full₁ Out₁).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have lift (u : Stem₁) (hu : u∈anchors) : u.1∈room.core := hu.1
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn lift)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ Fibre Out₁ Out₁).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn lift)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have kb : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N:=Out₁))).image_of_continuousOn cn
+  have onto : ∀ w∈nominal '' anchors,Surjective w.2.1 := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact (T.source ⟨z,hz⟩).onto
+  let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
+  have each (k:T.centers) :
+      ∃ δ>0, ∃ C:ℝ, 0≤C ∧ ∀ v ∈ family k, ∀ w:Raw₁,dist w v≤δ →
+      ∀ a∈Icc (0:ℝ) r₀, ∀ t∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+      ∀ α:ℝ, 1≤α →
+        let cell:=T.cell k
+        let u:=(T.source k.val).chart (1,cell.angle (w,cell.sectionPoint w+a • t))
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ Model)
+          (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection tensor w.2.1 (α • u)) ≤ α⁻¹ * C := by
+    let cell := T.cell k
+    let src := T.source k.val
+    let x : B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
+    let L := body x cell.d
+    let μ := law x cell.d
+    obtain ⟨_,_,scale,_,og,rg,test⟩ := T.paid k
+    have incl : family k⊆nominal '' anchors := by
+      rintro _ ⟨z,_,rfl⟩
+      exact ⟨z.val,z.property,rfl⟩
+    let O := { w:Raw₁ | Surjective w.2.1 }
+    have opened : IsOpen O :=
+      CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage
+        (continuous_fst.comp continuous_snd)
+    have inO : nominal '' anchors ⊆ O := fun w hw ↦ onto _ hw
+    obtain ⟨δ,hδ,H,hH,extend,close,covered⟩ := native_section_closed_tube (family k) (nominal '' anchors)
+      O r₀ T.positive kb incl inO opened
+    have paid (w:Raw₁) (hw:w∈H) : cell.works tensor metric basis src μ L w := by
+      obtain ⟨_,⟨z,hz,rfl⟩,hw⟩ := close w hw
+      have dp : dist w.1 z.val≤r₀ := (le_max_left _ _).trans hw
+      have dc : ‖w.2.1-outputOrbitShape (room.shape packet) z.val‖≤r₀ := by
+        simpa only [dist_eq_norm] using
+          (show dist w.2.1 (outputOrbitShape (room.shape packet) z.val)≤r₀ from
+            (le_max_left _ _).trans ((le_max_right _ _).trans hw))
+      have dj : ‖w.2.2-outputOrbitJet (room.jet angular) z.val‖≤r₀ := by
+        have hdist := radial_section_jet_dist w.2.2 (outputOrbitJet (room.jet angular) z.val)
+        have h : dist w.2.2 (outputOrbitJet (room.jet angular) z.val) ≤ r₀ :=
+          (le_max_right _ _).trans ((le_max_right _ _).trans hw)
+        with_unfolding_all exact le_trans hdist.symm.le h
+      exact (test z hz w.1 dp w.2.1 dc w.2.2 dj
+        (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) z : Fibre)
+        (by simpa only [sub_self,norm_zero] using T.positive.le) (sign z.val.1)
+        (by simpa only [sub_self,abs_zero] using T.positive.le)).1
+    obtain ⟨C,hC,price⟩ := cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
+      tensor metric basis src (μ:=μ) (L:=L) (H:=H) hH (compact x cell.d) paid rg
+        (fun _ hw ↦ extend hw) (ρ:=r₀) ⟨T.positive.le,scale⟩
+    exact ⟨δ,hδ,C,hC.le,fun v hv w hw a ha t ht α hα =>
+      price w (covered v hv w hw) a ha t ht α hα⟩
+  choose d hd C hC localPrice using each
+  obtain ⟨δ,hδ,small⟩ := positive_floor_on_finset d hd Finset.univ
+  refine ⟨min r₀ δ,lt_min T.positive hδ,min_le_left _ _,∑ k,C k,
+    Finset.sum_nonneg (fun k _ ↦ hC k),?_⟩
+  rintro τ _ fit k w ⟨z,hz,ds,dc,dj⟩ a ha t ht α hα
+  have hw : dist w (nominal z.val)≤τ := by
+    change max (dist w.1 z.val) (max
+      (dist w.2.1 (outputOrbitShape (room.shape packet) z.val))
+      (dist w.2.2 (outputOrbitJet (room.jet angular) z.val))) ≤ τ
+    refine max_le ds (max_le (by rwa [dist_eq_norm]) ?_)
+    with_unfolding_all exact (radial_section_jet_dist w.2.2 _).le.trans dj
+  have price := localPrice k (nominal z.val) ⟨z,hz,rfl⟩ w
+    (hw.trans (fit.trans ((min_le_right _ _).trans (small k (Finset.mem_univ k))))) a
+    ha t ht α hα
+  have pk := Finset.single_le_sum (fun i _ ↦ hC i) (Finset.mem_univ k)
+  exact price.trans (mul_le_mul_of_nonneg_left pk (inv_nonneg.mpr (zero_le_one.trans hα)))
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.uniform_radial_section_price
+
+end NativeEarlyRangeSection
+
 section RegisteredAddressPairs
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
@@ -33069,6 +33221,44 @@ def OriginalTerminalTemplates.Address.directionAt {i:«ι»} {side:Bool} (a:book
 
 /-- Reindex the actual radial sheet into the live cell that controls the
 complete material row on the entire selected window. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet_within
+    {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
+    (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+    {y:Model} {radius:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N₁ y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P radius)
+    {aperture:ℝ} (registered:menu.RegisteredRawWindowWithin anchors hx stamp kernel frames aperture)
+    (j:Fin P.count) :
+    let l:anchors.Label i true:=(menu.index j).val
+    let fz:=anchors.frozen l
+    ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions RegisteredOutput,
+      ∃ member:observer∈(anchors.family i true l.1).window l.2,
+      let live:=anchors.matched l observer member
+      let K:=bodies i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
+      let μ:=laws i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
+      ∃ read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐnativeRadialBody K,
+        MeasurePreserving read
+          (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
+            (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
+          (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
+        ∀z∈P.window,let rawAt:=frozen_mean_jet N₁ (fz.mark,fz.action) z
+          Surjective rawAt.2.1 ∧ _root_.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<aperture ∧
+          ∀t,let draw:=nativeRadialSourceSplit _ (read t).val
+            draw.2=(nativeRadialSourceSplit _ t.val).2 ∧
+            live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
+              fz.directionAt (book:=book) rawAt P.samplingRadius
+                (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val) := by
+  intro l fz
+  obtain ⟨observer,member,close⟩:=registered j
+  obtain ⟨read,law,split⟩:=menu.radial_source_angle anchors hx stamp kernel frames j
+  refine ⟨observer,member,read,law,?_⟩
+  intro z hz rawAt
+  refine ⟨N₁.onto z (P.inDomain hz),close z hz,?_⟩
+  intro t draw
+  exact ⟨congrArg Prod.snd (split t),congrArg (fz.directionAt (book:=book) rawAt P.samplingRadius)
+    (congrArg Prod.fst (split t))⟩
+
+/-- Read the weaker original material window without changing its observer or angular draw. -/
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
     {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
     (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
@@ -33095,17 +33285,151 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
             live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
               fz.directionAt (book:=book) rawAt P.samplingRadius
                 (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val) := by
-  intro l fz
-  obtain ⟨observer,member,close⟩:=registered j
-  obtain ⟨read,law,split⟩:=menu.radial_source_angle anchors hx stamp kernel frames j
-  refine ⟨observer,member,read,law,?_⟩
-  intro z hz rawAt
-  refine ⟨N₁.onto z (P.inDomain hz),close z hz,?_⟩
-  intro t draw
-  exact ⟨congrArg Prod.snd (split t),congrArg (fz.directionAt (book:=book) rawAt P.samplingRadius)
-    (congrArg Prod.fst (split t))⟩
+  exact menu.registered_radial_sheet_within anchors hx stamp kernel frames registered j
 
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet_within
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
+
+/-- The entire prestate book has one aperture and one price. The mark,
+spatial point, row and angular coordinate are all supplied only afterward. -/
+def OriginalTerminalTemplates.RadialSectionPrice (aperture price : ℝ) : Prop :=
+  ∀ i side (a : book.Address i side) (rawAt : RegisteredJet),
+    _root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book) ≤ aperture →
+    ∀ radius ∈ Icc (0 : ℝ) r,
+      ∀ t ∈ bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),
+      ∀ α : ℝ, 1 ≤ α →
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (rawAt.2.1).ker) (F := StrongDual ℝ Model)
+          (σ₁₂ := RingHom.id ℝ)
+          (mixedStressRangeSection j₀ rawAt.2.1 (α • a.directionAt (book:=book) rawAt radius t)) ≤
+            α⁻¹ * price
+
+theorem OriginalTerminalTemplates.whole_radial_section_price_before_amplitude (hr : 0 < r)
+    (cp : ∀ i, ContinuousOn (registeredValues i) (pencilShellAt i))
+    (ca : ∀ i, ContinuousOn (registeredDerivatives i) (pencilShellAt i))
+    (compact : ∀ i l k, IsCompact (bodies i l k)) :
+    ∃ aperture > 0, aperture ≤ r ∧ ∃ price : ℝ, 0 ≤ price ∧
+      book.RadialSectionPrice aperture price := by
+  classical
+  let I := Σ i : «ι», Σ side : Bool, book.rooms i side
+  have each (q : I) := (book.template q.1 q.2.1 q.2.2).uniform_radial_section_price
+    (cp q.1) (ca q.1) (compact q.1)
+  choose δ δpos below price nonneg use using each
+  obtain ⟨small,positive,fit⟩ := positive_floor_on_finset δ δpos Finset.univ
+  let aperture := min r small
+  refine ⟨aperture,lt_min hr positive,min_le_left _ _,∑ q,price q,
+    Finset.sum_nonneg (fun q _ => nonneg q),?_⟩
+  intro i side a rawAt close radius hrad t ht α ha
+  let q : I := ⟨i,side,a.room⟩
+  let T := book.template i side a.room
+  let o : a.room.val.core ×ˢ orthogonalOutputActions RegisteredOutput :=
+    ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
+  have closeRaw : rawAt∈nativeRawCoverBody
+      (outputOrbitShape (a.room.val.shape (registeredValues i)))
+      (outputOrbitJet (a.room.val.jet (registeredDerivatives i))) (T.window a.center) aperture := by
+    obtain ⟨stem,operators⟩ := max_le_iff.mp close
+    obtain ⟨row,deriv⟩ := max_le_iff.mp operators
+    exact ⟨o,a.selected,stem,by simpa only [dist_eq_norm] using row,
+      by simpa only [dist_eq_norm] using deriv⟩
+  have hLocal := use q aperture (lt_min hr positive)
+    ((min_le_right _ _).trans (fit q (Finset.mem_univ q))) a.center rawAt closeRaw radius hrad t ht α ha
+  have add := Finset.single_le_sum (fun q _ => nonneg q) (Finset.mem_univ q)
+  exact hLocal.trans (mul_le_mul_of_nonneg_left add (inv_nonneg.mpr (zero_le_one.trans ha)))
+
+/-- The prepaid native inverse fixes the same aperture before the actual
+Gaussian anchor is selected. -/
+theorem OriginalTerminalTemplates.original_prepaid_gaussian_and_section_prices (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (framePrice:ℝ)
+    (cp : ∀ i, ContinuousOn (registeredValues i) (pencilShellAt i))
+    (ca : ∀ i, ContinuousOn (registeredDerivatives i) (pencilShellAt i)) :
+    ∃ aperture>0, aperture≤r ∧ ∃ fee:ℝ,0≤fee ∧
+      book.RadialSectionPrice aperture fee ∧
+    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      δ₁≤aperture ∧
+      A.PrepaidGaussianBounds framePrice ∧
+        ∀ J:ℕ,∃ cost>0,∀ scale∈Icc 0 r,book.AngularHaarJets δ₁ framePrice scale J cost := by
+  obtain ⟨aperture,ap,fit,fee,feeNN,sectionPay⟩ :=
+    book.whole_radial_section_price_before_amplitude hr cp ca compact
+  obtain ⟨d,dp,small,anchors,enter,cash,angular⟩ :=
+    book.original_prepaid_gaussian_bounds_uniform_below hr charts href imm old regular order
+      rawRadius κ jets total geometry rawPos hk menus geom smooth hf hd hsf hds solved
+      positive haar compact mass framePrice aperture ap
+  exact ⟨aperture,ap,fit,fee,feeNN,sectionPay,d,dp,small,anchors,enter,cash,angular⟩
+
+#print axioms OriginalTerminalTemplates.original_prepaid_gaussian_and_section_prices
+
+/-- Real thin consumer of the early section price, still on the same
+TemplateWindow, original common-pair witness and original radial draw.
+There is no independent choice between the frequency used for the price
+and the one read from the purchased field. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.radial_section_at_draw
+    {i : «ι»} {x : M} (hx : x∈(extChartAt IM (chart i)).source)
+    (stamp : HeldChartMark Model (n/20)) (kernel : Set (Old x))
+    (frames : (a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
+    {F₁ : M→Target} {e₁ : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+    {y : Model} {radius : ℝ} {P : MaterialHaarRoom (laws i) (bodies i) N₁ y}
+    {menu : anchors.HaarMenu hx stamp kernel frames P radius}
+    {nominal : (Vg→L[ℝ]RegisteredOutput) × (Model→L[ℝ]Vg→L[ℝ]RegisteredOutput)}
+    {upper rawCost margin aperture price : ℝ}
+    (W : menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole : W.domain = P.window)
+    (common : menu.CommonPair anchors hx stamp kernel frames nominal)
+    (early : δ₁ ≤ aperture) (paid : book.RadialSectionPrice aperture price)
+    (stress : N₁.stress = j₀) (metric : N₁.metric = fun _ => met) :
+    ∀ j : Fin P.count, ∀ z ∈ P.window,
+      ∀ draw : nativeRadialBody (bodies i (P.sheet j) (P.arity j)),
+        let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
+        let old := P.original j
+        let key := nativeRadialAngularKey _ draw
+        let p := (z,old.offset z+P.samplingRadius • key.val)
+        ‖mixedStressRangeSection N₁.stress (N₁.row z) (α • old.frequency p)‖ ≤ α⁻¹*price := by
+  intro j z hz draw α old key p
+  obtain ⟨observer,member,read,_,matchAt⟩ := menu.registered_radial_sheet_within anchors hx stamp kernel frames
+    (W.registered_section_window anchors hx stamp kernel frames whole common early) j
+  let l : anchors.Label i true := (menu.index j).val
+  let frozen := anchors.frozen l
+  let live := anchors.matched l observer member
+  let raw := frozen_mean_jet N₁ (frozen.mark,frozen.action) z
+  let t := nativeRadialAngularKey _ (read draw)
+  have close := (matchAt z hz).2.1.le.trans (min_le_right δ₁ aperture)
+  have hradius : P.samplingRadius ∈ Icc 0 r := ⟨P.radius_pos.le,menu.radius.le.trans menu.scale_le⟩
+  have ha : 1 ≤ α := by
+    have lower := draw.property.2.1
+    have nonneg : 0 ≤ (nativeRadialSourceSplit _ draw.val).2+1/2 := by linarith
+    exact le_add_of_nonneg_right (mul_nonneg P.radius_pos.le nonneg)
+  have norm := paid i true live raw close P.samplingRadius hradius t.val t.property α ha
+  let ξ := live.directionAt (book:=book) raw P.samplingRadius t.val
+  have tuple := menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j z
+    (congrFun metric z) P.samplingRadius key.val 0
+  have oldRead : old.frequency p =
+      frozen.directionAt (book:=book) raw P.samplingRadius
+        (menu.sourceAngle anchors hx stamp kernel frames j key.val) := by
+    simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+  have freq : old.frequency p = ξ := oldRead.trans ((matchAt z hz).2.2 draw).2.symm
+  change ‖mixedStressRangeSection j₀ (N₁.row z) (α • ξ)‖ ≤ α⁻¹*price at norm
+  rw [stress,freq]
+  exact norm
+
+#print axioms OriginalTerminalTemplates.whole_radial_section_price_before_amplitude
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.radial_section_at_draw
 
 private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Address i side)
     (rawAt:RegisteredJet) (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
@@ -38040,14 +38364,15 @@ belong to this elected radial room, including after the spatial partition. -/
 def OriginalRadialRoomTrace
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
     (R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm) (keepRegistration : Bool := false) : Prop :=
+      (nativeRadialBodies (bodies i)) a xm) (keepRegistration : Bool := false) (keepSection : Bool := false) : Prop :=
   ∃y:Model,∃N:NormalMeanChart Vg qFrame site.reference (site.chart i) site.σ,
   ∃P:MaterialHaarRoom (laws i) (bodies i) N y,∃hx:xm∈(extChartAt IM (chart i)).source,
   ∃stamp kernel frame,∃menu:anchors.HaarMenu hx stamp kernel frame P a,
     MaterialEstimateWithRows keepRegistration
       (Nonempty (menu.WindowReceipt anchors hx stamp kernel frame
         ((integerFeedbackStressRead j₀) ∘ chartTensorField (site.chart i) site.demand.val)))
-      (menu.RegisteredRawWindow anchors hx stamp kernel frame ∧ Convex ℝ P.window) ∧
+      (menu.RegisteredRawWindowWithin anchors hx stamp kernel frame (if keepSection then δ₁ else r) ∧
+        Convex ℝ P.window) ∧
     ∃labels:Fin P.count≃Fin R.packet.count,
       R.center=y ∧ R.normal=N ∧ P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
       (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
@@ -38096,8 +38421,8 @@ def OriginalRadialRoomTrace
 theorem OriginalRadialRoomTrace.to_unregistered
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
     {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm} {keepRegistration:Bool}
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration) :
+      (nativeRadialBodies (bodies i)) a xm} {keepRegistration keepSection:Bool}
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration keepSection) :
     OriginalRadialRoomTrace (δ₁:=δ₁) anchors R := by
   cases keepRegistration
   · exact trace
@@ -38108,6 +38433,20 @@ theorem OriginalRadialRoomTrace.to_unregistered
     intro j
     obtain ⟨read,law,marginal,ratio,marks⟩:=fields j
     exact ⟨read,law,marginal,ratio.1,marks⟩
+
+/-- Erase just the tighter aperture, keeping the opening, field and node reading. -/
+theorem OriginalRadialRoomTrace.forget_section
+    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
+      (nativeRadialBodies (bodies i)) a xm}
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true true) :
+    OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true := by
+  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,roomCenter,normal,reading,window,
+    shape,angular,fields⟩ := trace
+  have raw := OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindowWithin.mono
+    anchors hx stamp kernel frame δsmall receipt.2.1
+  exact ⟨y,N,P,hx,stamp,kernel,frame,menu,⟨receipt.1,raw,receipt.2.2⟩,labels,roomCenter,normal,
+    reading,window,shape,angular,fields⟩
 
 /-- The frequency tested at the reference is the chart frequency of the
 original elected cell. The radial scalar, angular coordinate and original
@@ -38613,6 +38952,101 @@ theorem OriginalRadialRoomTrace.sheet_kernel_dimension
 
 #print axioms OriginalRadialRoomTrace.sheet_kernel_dimension
 
+/-- Read the booked complementary inverse at the same radial point used
+by the first physical position. The narrow receipt was retained before
+the amplitude and before the node were presented. -/
+theorem OriginalRadialRoomTrace.section_price_at_sample
+    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
+      (nativeRadialBodies (bodies i)) a xm}
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true true)
+    {aperture fee:ℝ} (early:δ₁≤aperture) (nonneg:0≤fee)
+    (paid:book.RadialSectionPrice aperture fee)
+    (j:Fin R.packet.count) (z:Model) (hz:z∈R.packet.window)
+    (t:nativeRadialBodies (bodies i) (R.packet.sheet j) (R.packet.arity j)) :
+    let fresh := R.packet.original j
+    let p := (z,fresh.offset z+R.packet.samplingRadius • t.val)
+    ‖mixedStressRangeSection R.normal.stress (R.normal.row z) (fresh.frequency p)‖ ≤ fee := by
+  obtain ⟨y,N,P,hx,stamp,kernel,frames,menu,receipt,labels,_,normal,_,window,_,_,fields⟩ := trace
+  subst N
+  obtain ⟨j,rfl⟩ := labels.surjective j
+  intro fresh p
+  obtain ⟨read,_,_,whole,_⟩ := fields j
+  obtain ⟨observer,member,toLive,_,matched⟩ :=
+    menu.registered_radial_sheet_within anchors hx stamp kernel frames receipt.2.1 j
+  let l : anchors.Label i true := (menu.index j).val
+  let frozen := anchors.frozen l
+  let live := anchors.matched l observer member
+  let raw := frozen_mean_jet R.normal (frozen.mark,frozen.action) z
+  let draw := read.symm t
+  let source := (nativeRadialAngularKey _ draw).val
+  let key := nativeRadialAngularKey _ (toLive draw)
+  let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
+  let ξ := live.directionAt (book:=book) raw P.samplingRadius key.val
+  have hzP : z∈P.window := window ▸ hz
+  have fit := matched z hzP
+  have close := fit.2.1.le.trans early
+  have scale : P.samplingRadius∈Icc 0 r := ⟨P.radius_pos.le,menu.radius.le.trans menu.scale_le⟩
+  have one : 1 ≤ α := by
+    have low := draw.property.2.1
+    have nn : 0≤(nativeRadialSourceSplit _ draw.val).2+1/2 := by linarith
+    exact le_add_of_nonneg_right (mul_nonneg P.radius_pos.le nn)
+  have norm := paid i true live raw close P.samplingRadius scale key.val key.property α one
+  let old := P.original j
+  have tuple := menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j z
+    (show R.normal.metric z=met by rw [R.metric_eq]) P.samplingRadius source 0
+  have value : old.frequency (z,old.offset z+P.samplingRadius • source) =
+      frozen.directionAt (book:=book) raw P.samplingRadius
+        (menu.sourceAngle anchors hx stamp kernel frames j source) := by
+    simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+  have equal : fresh.frequency p = α • ξ := (whole.2.2 z hzP t).trans
+    (congrArg (fun v:StrongDual ℝ Model => α • v) (value.trans (fit.2.2 draw).2.symm))
+  change ‖mixedStressRangeSection j₀ (R.normal.row z) (α • ξ)‖≤α⁻¹*fee at norm
+  rw [R.tensor_eq,equal]
+  apply norm.trans
+  exact mul_le_of_le_one_left nonneg (inv_le_one_of_one_le₀ one)
+
+/-- Before the return visits are installed, buy the native rectangle
+and then its price for the actual Gaussian envelope. The live kernel
+and the complementary section in the returned series read the exact
+same registered physical node. -/
+theorem exists_original_radial_kernel_series_with_section :
+    ∃ s : ℕ→ℕ→Finset (ℕ×ℕ), ∀ floor cap:ℝ,0<floor→0≤cap→
+    ∃ C:ℕ→ℕ→ℝ,(∀ k l,0≤C k l) ∧
+    ∀{i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
+      {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met
+        (nativeRadialLaws (laws i)) (nativeRadialBodies (bodies i)) a xm},
+      OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true true →
+      ∀{aperture fee:ℝ},δ₁≤aperture→0≤fee→ book.RadialSectionPrice aperture fee →
+      R.packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis →
+      ∀ (j:Fin R.packet.count) (z:Model) (hz:z∈R.packet.window)
+        (t:nativeRadialBodies (bodies i) (R.packet.sheet j) (R.packet.arity j)) (ε:ℝ),
+        0<ε→Endpoint.SpectralSeparated (R.packet.fieldRatio j z t) ε →
+        R.packet.PolynomialGaussianBounds R.packet.samplingRadius floor cap →
+        let fresh := R.packet.original j
+        let p := (z,fresh.offset z+R.packet.samplingRadius • t.val)
+        let T := mixedStressRangeSection R.normal.stress (R.normal.row z) (fresh.frequency p)
+        ‖T‖ ≤ fee ∧ MaterialOrdinaryKernelSeriesVisitAt s C R.packet j z hz t ε (some T) := by
+  obtain ⟨s,base⟩ := exists_material_ordinary_kernel_uniform_series_mode
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) true
+  refine ⟨s,?_⟩
+  intro floor cap lower upper
+  obtain ⟨C,feeNN,run⟩ := base floor cap lower upper
+  refine ⟨C,feeNN,?_⟩
+  intro i site xm a R trace aperture fee early paidNN paid std j z hz t ε positive selected geometry fresh p T
+  have rank := OriginalRadialRoomTrace.sheet_kernel_dimension
+    (anchors:=anchors) (OriginalRadialRoomTrace.forget_section (anchors:=anchors) trace) j z hz t
+  have bound := OriginalRadialRoomTrace.section_price_at_sample
+    (anchors:=anchors) trace early paidNN paid j z hz t
+  refine ⟨bound,run R.packet std j z hz t positive selected geometry T ?_⟩
+  intro r annihilates
+  apply apply_mixedStressRangeSection
+  exact R.packet.ordinary_left_annihilator_mem_range j z hz t rank r annihilates
+
+#print axioms OriginalRadialRoomTrace.section_price_at_sample
+#print axioms exists_original_radial_kernel_series_with_section
+
+
 section OriginalMomentWordPrices
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 Metric MeasureTheory
@@ -38923,7 +39357,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
     (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
     (parAt:∀stage,PhysicalFeedbackParameters n stage) (lossAt:ℕ→ℝ)
-    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) : Prop :=
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) : Prop :=
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
     ∃ slow jointCost:ℕ→ℝ,
@@ -38957,7 +39391,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
         (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
         (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
-        (∀xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm) keepRows)
+        (∀xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm) keepRows keepSection)
           (PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t (rowCost stage) (inverseCost stage))) ∧
         ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
         (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
@@ -39864,8 +40298,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
 
 /-- At every installed stage, select the radial room before its partition and
 Gaussian family, and spend the radial first-entry receipt on both physical bands. -/
-theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_row_prices
-    (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ)
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_row_prices_retaining
+    (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ) (keepSection:Bool)
     (grades:PaidMaterialGrades n) (interpolation:Bool) (angularAt:ℕ→ℝ→ℝ)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
@@ -39878,7 +40312,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     (wide:∀stage,(parAt stage).η≤lossAt stage)
     (sampled:∀stage,materialWindowLoss interpolation (parAt stage) (blockExponent stage) (lossAt stage))
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
-    (run:quote.QuarticStagesSelectingWithRowPrices (keepRows:=keepRows) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    (run:quote.QuarticStagesSelectingWithRowPrices (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap)
@@ -39886,7 +40320,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade)
       (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+3
     installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0) →
-    quote.RadialDensityStagesWithRowPrices (keepRows:=keepRows) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
+    quote.RadialDensityStagesWithRowPrices (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
       (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
       (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -39984,7 +40418,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         ((compactMaterialHaar R.packet.commonBody R.packet.commonHaar).real univ≤anchors.productMassFee ∧
           ∀j,(R.packet.density j:ℝ)≤anchors.productMassFee) ∧
         R.packet.PhysicalMeanPrice f site (own xm) J nativeWidth scalar (unit stage:ℝ) true ∧
-        MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRows)
+        MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRows keepSection)
           (PurchasedNormalRowBounds R.normal met J R.packet.window t (rowCost stage) (inverseCost stage)) := by
     let a:=slot xm
     let i:=own xm
@@ -40060,7 +40494,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     · refine radial_estimate_keep_rows keepRows ?_ ?_
       · have convexWindow:Convex ℝ P.window:=by rw [window]; exact convex_ball _ _
         have registered : MaterialEstimateWithRows keepRows _
-            (menu.RegisteredRawWindow anchors (hx xm) _ _ _ ∧ Convex ℝ P.window) :=
+            (menu.RegisteredRawWindowWithin anchors (hx xm) _ _ _ (if keepSection then δ₁ else r) ∧ Convex ℝ P.window) :=
           radial_estimate_keep_rows keepRows receipt
             (fun kept=>⟨(radial_rows_at_purchase rawPrices kept).2,convexWindow⟩)
         refine ⟨y xm,N,P,hx xm,_,_,_,menu,registered,labels,center,sameN,same,win,layout,?_,fieldsAt⟩
@@ -40424,6 +40858,44 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
   exact ⟨R,E₀,width,bumps,bandAdmitted,rest⟩
 
 section DensityStageWindows
+
+
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_row_prices
+    (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ)
+    (grades:PaidMaterialGrades n) (interpolation:Bool) (angularAt:ℕ→ℝ→ℝ)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (compact:∀i l k,IsCompact (bodies i l k)) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
+    (geometry:MixedPriceGeometry atlas) (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (L α₀ guard:ℝ) (hg:0<guard) (request:ℕ→ℝ) (starts:«ι»→Model→Local)
+    (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (lossAt:ℕ→ℝ)
+    (wide:∀stage,(parAt stage).η≤lossAt stage)
+    (sampled:∀stage,materialWindowLoss interpolation (parAt stage) (blockExponent stage) (lossAt stage))
+    (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
+    (run:quote.QuarticStagesSelectingWithRowPrices (keepRows:=keepRows) (rowCost:=rowCost) (inverseCost:=inverseCost)
+      (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+      (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap)
+      (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout request guard hg starts L α₀ (fun _=>32)) :
+    let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade)
+      (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+3
+    installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0) →
+    quote.RadialDensityStagesWithRowPrices (keepRows:=keepRows) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=grades) (angularAt:=angularAt)
+      (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
+      (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks)
+      (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      smoothFout geometry request guard hg slopePos slopeOne parAt lossAt := by
+  exact quote.all_reached_radial_densities_with_row_prices_retaining
+    (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
+    (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+    (seeds:=seeds) keepRows rowCost inverseCost false grades interpolation angularAt charts compact isHaar
+    smoothFout geometry cover L α₀ guard hg request starts slopePos slopeOne parAt lossAt wide sampled
+    comparison velocity ordinary run
 
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09
 open scoped NNReal
@@ -40842,7 +41314,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
     (L α₀:ℝ) (shapeOrder paidGrade:ℕ) (fixedCost:ℝ)
     (history:«ι»→HistoryPrices) (componentCaps:«ι»→FundedShapeCaps)
-    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) : Prop :=
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) : Prop :=
     ∃ runDoors : ∀ k≤bCount,ProjectionDoor (n:=n) (runTrajectory k).F (runTrajectory (k+1)).F,
       ∃ correction : OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
         (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -40879,7 +41351,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
             i a center (starts i center)) ∧
         ∃ rowCost inverseCost : ℕ→ℝ,
           rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
-          quote.RadialDensityStagesWithRowPrices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost)
+          quote.RadialDensityStagesWithRowPrices (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
             (positiveCost:=positiveCost) (grades:=PaidMaterialGrades.fixedFlight n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
           (terminalWidth:=terminalWidth) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors)
           (spray:=spray) (q:=q) (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule)
@@ -40944,7 +41416,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
     (guard:ℝ) (positive:0<guard) (L α₀ axisCost initialCost:ℝ) (shapeOrder paidGrade:ℕ)
     (upper lower stageCost columnCost fixedCost:ℝ) (history:«ι»→HistoryPrices)
     (componentCaps:«ι»→FundedShapeCaps)
-    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) : Prop :=
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) (keepSection:Bool:=false) : Prop :=
     ∃ seeds₁:OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
       pl.smooth hh pl.immersive pl.door rooms names,
       ∃ last>0,∀ requested>0,∃ base:Scale,(base:ℝ)≤requested ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
@@ -40957,7 +41429,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
       (guard:=guard) (hg:=positive) (U:=U) (names:=names) (rooms:=rooms)
         j₀ tol L α₀ axisCost initialCost shapeOrder paidGrade charge fund upper lower stageCost
         columnCost fixedCost history componentCaps strength τ schedule A price η u pl seeds₁ base widths p e ∧
-          quote.RadialDensityRunWithRowPrices (positiveCost:=positiveCost) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          quote.RadialDensityRunWithRowPrices (keepSection:=keepSection) (positiveCost:=positiveCost) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
         (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
@@ -40993,7 +41465,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindows
             geometry parAt angularAt μpos μone requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
-theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows_with_row_prices
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows_retaining
     {tol physical γ scalar:ℝ}
     (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
@@ -41007,11 +41479,12 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps)
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
-    (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (keepSection:Bool)
+    (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (keepSection:=keepSection) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
-    quote.RadialDensityWindowsWithRowPrices (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    quote.RadialDensityWindowsWithRowPrices (keepSection:=keepSection) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       geometry parAt (fun j h=>r*h^(σangle j)) μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
@@ -41035,15 +41508,15 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     applyStages (fun _=>32) (by intro; norm_num) rfl
   refine ⟨rowCost,inverseCost,firstRow,firstInverse,?_⟩
   have selected:=
-    OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angular_radius
+    OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angular_radius_retaining
       (rowCost:=rowCost) (inverseCost:=inverseCost)
       (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors)
       (width:=ws) (pulseWidth:=p) (terminalWidth:=e) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q) (seeds:=chosen)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap₁)
       (τ:=τ) (blocks:=blocks) quote heightOk.1 request guard hg starts L α₀ (fun _=>32)
-      stagesWithRows angularAt allowed
-  exact quote.all_reached_radial_densities_with_row_prices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
+      keepSection stagesWithRows angularAt allowed
+  exact quote.all_reached_radial_densities_with_row_prices_retaining (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
     (interpolation:=true) (angularAt:=angularAt) (anchors:=anchors)
     (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q)
     (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -41054,6 +41527,38 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     L α₀ guard hg request starts μpos μone parAt (fun k=>blockExponent k/640-(parAt k).β)
     (fun k=>(physical_fixed_flight_loss (parAt k)).1) (fun k=>(physical_fixed_flight_loss (parAt k)).2.1)
     comparison velocity ordinary selected entryPaid
+
+
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows_with_row_prices
+    {tol physical γ scalar:ℝ}
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (compact:∀i l k,IsCompact (bodies i l k)) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
+    (geometry:MixedPriceGeometry atlas) (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (σangle:ℕ→ℝ) (nonnegative:∀stage,0≤σangle stage)
+    (μpos:0<A*totalRatio τ schedule)
+    (μone:A*totalRatio τ schedule≤1)
+    (request:ℕ→ℝ) (pos:∀j,0<request j) (guard:ℝ) (hg:0<guard) (L α₀ axis initialCost:ℝ)
+    (shapeOrder paidGrade:ℕ) (upper lower stages column bill:ℝ)
+    (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps)
+    (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
+    (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
+    (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
+    quote.RadialDensityWindowsWithRowPrices (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      geometry parAt (fun j h=>r*h^(σangle j)) μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
+      upper lower stages column bill hist fees := by
+  exact quote.fixed_radial_density_windows_retaining
+    (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
+    (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+    charts compact isHaar geometry cover parAt σangle nonnegative μpos μone request pos guard hg
+    L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees
+    comparison velocity ordinary entryPaid false source
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows
     {tol physical γ scalar:ℝ}
