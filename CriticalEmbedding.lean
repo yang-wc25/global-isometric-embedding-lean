@@ -2758,14 +2758,14 @@ theorem ordinary_finite_tape_two_prices
 /-- In the finite tape estimate, early constants are absorbed once, but
 the true repeated spectral fee changes the power by N η. -/
 theorem ordinary_finite_tape_exponent
-    (N:ℕ) {h:ℝ} (hp:0<h) (h₁:h≤1) (γ η λ ρ U T M A B:ℝ)
+    (N:ℕ) {h:ℝ} (hp:0<h) (h₁:h≤1) (γ η λ ρ U T M A B tailPower:ℝ)
     (ρn:0≤ρ) (ρ₁:ρ≤1) (U₁:1≤U) (Tn:0≤T)
     (Mn:0≤M) (An:0≤A) (Bn:0≤B)
-    (wide:ρ≤h^γ) (inverse:U≤B*h^(-η)) (thin:T≤A*h^6)
+    (wide:ρ≤h^γ) (inverse:U≤B*h^(-η)) (thin:T≤A*h^tailPower)
     (p q:ℕ→ℝ) (q₀:0≤q 0) (p₀:p 0≤M*h^(-λ)) (h₀:q 0≤M*h^(-λ))
     (high:∀ j<N,q (j+1)≤U*q j)
     (low:∀ j<N,p (j+1)≤ρ*p j+T*q j) :
-    p N≤M*h^(γ*(N:ℝ)-λ)+(N:ℝ)*A*B^N*M*h^(6-(N:ℝ)*η-λ) := by
+    p N≤M*h^(γ*(N:ℝ)-λ)+(N:ℝ)*A*B^N*M*h^(tailPower-(N:ℝ)*η-λ) := by
   have u0 := zero_le_one.trans U₁
   have early := ordinary_finite_tape_two_prices N ρ U T p q ρn ρ₁ U₁ Tn q₀ high low
   have fwd : ρ^N≤h^(γ*(N:ℝ)) := by
@@ -2785,14 +2785,14 @@ theorem ordinary_finite_tape_exponent
   apply early.trans
   calc
     _ ≤ h^(γ*(N:ℝ))*(M*h^(-λ))+
-        (N:ℝ)*(A*h^(6:ℝ))*(B^N*h^(-(N:ℝ)*η))*(M*h^(-λ)) := by
+        (N:ℝ)*(A*h^tailPower)*(B^N*h^(-(N:ℝ)*η))*(M*h^(-λ)) := by
       refine add_le_add ?_ ?_
       · apply (mul_le_mul_of_nonneg_left p₀ (pow_nonneg ρn _)).trans
         exact mul_le_mul_of_nonneg_right fwd (mul_nonneg Mn (Real.rpow_nonneg hp.le _))
       · have nN : 0≤(N:ℝ) := by positivity
         have qt : 0≤M*h^(-λ) := mul_nonneg Mn (Real.rpow_nonneg hp.le _)
         have us : 0≤B^N*h^(-(N:ℝ)*η) := mul_nonneg (pow_nonneg Bn _) (Real.rpow_nonneg hp.le _)
-        have th : T≤A*h^(6:ℝ) := by simpa only [Real.rpow_natCast] using thin
+        have th := thin
         have nn : 0≤(N:ℝ)*T*U^N := mul_nonneg (mul_nonneg nN Tn) (pow_nonneg u0 _)
         apply (mul_le_mul_of_nonneg_left h₀ nn).trans
         exact mul_le_mul_of_nonneg_right
@@ -2801,14 +2801,141 @@ theorem ordinary_finite_tape_exponent
     _ = _ := by
       have fwdEq : h^(γ*(N:ℝ)-λ)=h^(γ*(N:ℝ))*h^(-λ) := by
         rw [sub_eq_add_neg,Real.rpow_add hp]
-      have revEq : h^(6-(N:ℝ)*η-λ)=h^(6:ℝ)*h^(-(N:ℝ)*η)*h^(-λ) := by
-        rw [show (6:ℝ)-(N:ℝ)*η-λ=(6:ℝ)+(-(N:ℝ)*η)+(-λ) by ring,
+      have revEq : h^(tailPower-(N:ℝ)*η-λ)=h^tailPower*h^(-(N:ℝ)*η)*h^(-λ) := by
+        rw [show tailPower-(N:ℝ)*η-λ=tailPower+(-(N:ℝ)*η)+(-λ) by ring,
           Real.rpow_add hp,Real.rpow_add hp]
       rw [fwdEq,revEq]
       ring
 
 #print axioms ordinary_finite_tape_two_prices
 #print axioms ordinary_finite_tape_exponent
+
+/-- On the actual W1 width, the same early coefficient and sampled
+spectral fee leave the native visit power. This is the sharper gate needed
+at that visit count; the weaker E/1400 gate is not used here. -/
+theorem native_ordinary_tape_wide_gate {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {h d b B ρ:ℝ} (hp:0<h) (h₁:h≤1)
+    (ηsmall:par.η<blockExponent stage/400000)
+    (bn:0≤B) (db:d≤2*h^(blockExponent stage/2))
+    (bw:b=(33:ℝ)/128*h^(blockExponent stage/2-blockExponent stage/640))
+    (raw:ρ≤B*(1+(h^par.η)⁻¹)*(d/b))
+    (early:16*B*h^(blockExponent stage/5120-par.η)≤1) :
+    ρ≤h^(7*blockExponent stage/5120) := by
+  let E := blockExponent stage
+  have Epos : 0<E := blockExponent_pos stage
+  have bp : 0<b := by rw [bw]; positivity
+  have delta : 0<E/5120-par.η := by dsimp only [E] at *; linarith
+  have width : d/b≤8*h^(E/640) := by
+    apply (div_le_iff₀ bp).2
+    rw [bw]
+    calc
+      _ ≤ 2*h^(E/2) := db
+      _ ≤ (8*(33:ℝ)/128)*h^(E/2) :=
+        mul_le_mul_of_nonneg_right (by norm_num) (Real.rpow_nonneg hp.le _)
+      _ = _ := by
+        change (8*(33:ℝ)/128)*h^(E/2) = 8*h^(E/640)*((33:ℝ)/128*h^(E/2-E/640))
+        have split : h^(E/2)=h^(E/640)*h^(E/2-E/640) := by
+          rw [←Real.rpow_add hp]
+          congr 1 <;> ring
+        rw [split]
+        ring
+  have inv₁ : 1≤h^(-par.η) := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h₁
+      (neg_nonpos.mpr par.eta_pos.le)
+  have loss : 1+(h^par.η)⁻¹≤2*h^(-par.η) := by
+    rw [←Real.rpow_neg hp.le]
+    linarith
+  calc
+    ρ ≤ B*(1+(h^par.η)⁻¹)*(d/b) := raw
+    _ ≤ (B*(2*h^(-par.η)))*(8*h^(E/640)) := by
+      by_cases hd : 0≤d/b
+      · exact mul_le_mul (mul_le_mul_of_nonneg_left loss bn) width hd (by positivity)
+      · exact (mul_nonpos_of_nonneg_of_nonpos (by positivity) (le_of_not_ge hd)).trans (by positivity)
+    _ = (16*B*h^(E/5120-par.η))*h^(7*E/5120) := by
+      have main : h^(-par.η)*h^(E/640)=h^(E/5120-par.η)*h^(7*E/5120) := by
+        rw [←Real.rpow_add hp,←Real.rpow_add hp]
+        congr 1
+        ring
+      calc
+        _ = (16*B)*(h^(-par.η)*h^(E/640)) := by ring
+        _ = _ := by rw [main]; ring
+    _ ≤ _ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) early
+
+
+/-- The strengthened native wide-room gate is an early amplitude threshold,
+not a subsequent choice after reading the measured row. -/
+theorem native_ordinary_tape_wide_cap {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (ηsmall:par.η<blockExponent stage/400000) (B:ℝ) (bn:0≤B) :
+    ∃ cap:OffsetPos,∀ h:ℝ,0<h→h≤(cap:ℝ)→
+      16*B*h^(blockExponent stage/5120-par.η)≤1 := by
+  let E := blockExponent stage
+  let δ := E/5120-par.η
+  let C := max 1 (16*B)
+  have Epos : 0<E := blockExponent_pos stage
+  have dp : 0<δ := by dsimp only [δ,E] at *; linarith
+  have cp : 0<C := zero_lt_one.trans_le (le_max_left _ _)
+  let cap : OffsetPos := ⟨(C⁻¹)^δ⁻¹,Real.rpow_pos_of_pos (inv_pos.mpr cp) _⟩
+  refine ⟨cap,?_⟩
+  intro h hp enter
+  have enabled := Real.rpow_le_rpow hp.le enter dp.le
+  have eq : (cap:ℝ)^δ=C⁻¹ := by
+    change ((C⁻¹)^δ⁻¹)^δ=C⁻¹
+    rw [←Real.rpow_mul (inv_nonneg.mpr cp.le),inv_mul_cancel₀ dp.ne',Real.rpow_one]
+  calc
+    _ ≤ C*h^δ := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hp.le _)
+    _ ≤ C*(cap:ℝ)^δ := mul_le_mul_of_nonneg_left enabled cp.le
+    _ = _ := by rw [eq,mul_inv_cancel₀ cp.ne']
+
+#print axioms native_ordinary_tape_wide_cap
+
+/-- Apply the two-price finite tape estimate to the literal native W1
+visit count. The analytic initial norm is paid on the prescribed
+vacuum; its complex scale stays as an exact exterior multiplier. -/
+theorem native_ordinary_tape_terminal_price
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h) (h₁:h≤1)
+    (ρ U T M A B:ℝ) (scale:ℂ)
+    (ρn:0≤ρ) (ρ₁:ρ≤1) (U₁:1≤U) (Tn:0≤T)
+    (Mn:0≤M) (An:0≤A) (Bn:0≤B) :
+    let N := 2*nativeGridFeedbackDepth n stage+2
+    let γ := 7*blockExponent stage/5120
+    ρ≤h^γ → U≤B*h^(-par.η) → T≤A*h^(6+(N:ℝ)*par.η) →
+    ∀ (p q:ℕ→ℝ),0≤q 0 → p 0≤M*‖scale‖ → q 0≤M*‖scale‖ →
+      (∀ j<N,q (j+1)≤U*q j) → (∀ j<N,p (j+1)≤ρ*p j+T*q j) →
+      p N≤(M*‖scale‖)*(1+(N:ℝ)*A*B^N)*h^(3:ℝ) := by
+  intro N γ wide inverse thin p q q₀ p₀ h₀ high low
+  let d := nativeGridFeedbackDepth n stage
+  have depth : 4<((d+1:ℕ):ℝ)*physicalFeedbackMargin stage :=
+    (nativeGridFeedbackDepth_spec n stage).1
+  have atLeast : 3≤γ*(N:ℝ) := by
+    have h : γ*(N:ℝ)=(875/1024:ℝ)*((d+1:ℕ):ℝ)*physicalFeedbackMargin stage := by
+      dsimp only [γ,N,d,physicalFeedbackMargin]
+      push_cast
+      ring
+    rw [h]
+    linarith only [depth]
+  let S := M*‖scale‖
+  have sn : 0≤S := mul_nonneg Mn (norm_nonneg _)
+  have initP : p 0≤S*h^(-(0:ℝ)) := by simpa only [neg_zero,Real.rpow_zero,mul_one] using p₀
+  have initQ : q 0≤S*h^(-(0:ℝ)) := by simpa only [neg_zero,Real.rpow_zero,mul_one] using h₀
+  have spent := ordinary_finite_tape_exponent N hp h₁ γ par.η 0 ρ U T S A B
+    (6+(N:ℝ)*par.η) ρn ρ₁ U₁ Tn sn An Bn wide inverse thin p q q₀ initP initQ high low
+  apply spent.trans
+  rw [sub_zero,show (6+(N:ℝ)*par.η)-(N:ℝ)*par.η-0=6 by ring]
+  calc
+    _ ≤ S*h^(3:ℝ)+(N:ℝ)*A*B^N*S*h^(3:ℝ) :=
+      add_le_add (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp h₁ atLeast) sn)
+        (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp h₁ (by norm_num)) (by positivity))
+    _ = _ := by dsimp only [S]; ring
+
+theorem native_ordinary_tape_physical_scale (d₀:OffsetPos) :
+    ‖-Complex.I*((d₀:ℝ):ℂ)^3/4‖=(d₀:ℝ)^3/4 := by
+  rw [norm_div,norm_mul,norm_neg,Complex.norm_I,one_mul,norm_pow,
+    Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg d₀.property.le]
+  norm_num
+
+#print axioms native_ordinary_tape_wide_gate
+#print axioms native_ordinary_tape_terminal_price
+#print axioms native_ordinary_tape_physical_scale
 
 end PaidWideOrdinaryOffsets
 

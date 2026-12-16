@@ -141,4 +141,77 @@ theorem history_profile_schedule (par : PhysicalFeedbackParameters n stage)
 #print axioms historyProfileDemand
 #print axioms history_profile_schedule
 
+/-- A thin cutoff can spend one extra moment chosen after the native visit
+depth and sampling parameters are fixed, but before the room is bought.
+It covers every genuine repetition of the sampled spectral inverse. -/
+def historyRetunedTailMoments (par : PhysicalFeedbackParameters n stage) (τ : ℝ) : ℕ :=
+  let L := 2*nativeGridFeedbackDepth n stage+1
+  max (historyProfileMoments par) ⌈(6+((L+1:ℕ):ℝ)*par.η)/τ⌉₊
+
+theorem history_retuned_tail_moment_paid (par : PhysicalFeedbackParameters n stage)
+    (τ : ℝ) (tp : 0<τ) :
+    let L := 2*nativeGridFeedbackDepth n stage+1
+    let p := historyRetunedTailMoments par τ
+    historyProfileMoments par≤p ∧ 6+((L+1:ℕ):ℝ)*par.η≤(p:ℝ)*τ := by
+  intro L p
+  have hi : ⌈(6+((L+1:ℕ):ℝ)*par.η)/τ⌉₊≤p := le_max_right _ _
+  exact ⟨le_max_left _ _,(div_le_iff₀ tp).1 ((Nat.le_ceil _).trans (by exact_mod_cast hi))⟩
+
+
+/-- Spend the configured moment in the actual thin-tail price. The added
+power is read from the previously fixed visit count. -/
+theorem history_retuned_tail_envelope (par : PhysicalFeedbackParameters n stage)
+    (τ : ℝ) (tp : 0<τ) {h : ℝ} (hp : 0<h) (h₁ : h≤1)
+    (A T : ℝ) (An : 0≤A) :
+    let L := 2*nativeGridFeedbackDepth n stage+1
+    let p := historyRetunedTailMoments par τ
+    T≤A*h^((p:ℝ)*τ) → T≤A*h^(6+((L+1:ℕ):ℝ)*par.η) := by
+  intro L p small
+  exact small.trans (mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge hp h₁ (history_retuned_tail_moment_paid par τ tp).2) An)
+
+#print axioms history_retuned_tail_envelope
+
+/-- Enter the stronger thin-tail rectangle through the original extra
+order of the history purchase. The sampler, native visit count and
+already prescribed observation grade do not change. -/
+def historyRetunedTailExtra (par : PhysicalFeedbackParameters n stage)
+    (τ : ℝ) (extra : ℕ → ℕ) (J : ℕ) : ℕ :=
+  let L := 2*nativeGridFeedbackDepth n stage+1
+  max (extra J)
+    (historyProfileOrder request (historyRetunedTailMoments par τ) (8*(J+1)+1) (L+1+1)+1)
+
+theorem history_retuned_tail_schedule (par : PhysicalFeedbackParameters n stage)
+    (τ : ℝ) (tp : 0<τ) (extra : ℕ → ℕ) (N depth : ℕ) :
+    let L := 2*nativeGridFeedbackDepth n stage+1
+    let moments := historyRetunedTailMoments par τ
+    let uplift := historyRetunedTailExtra request par τ extra
+    let demand := historyProfileDemand request par uplift
+    let grade := historyGrade depth N demand
+    ∀ i : Fin depth,
+    let J := grade i.succ
+    let base := 8*(J+1)+1
+    let profile := fun p => historyProfileOrder request moments base (L+1-p)
+    let need := historyProfileOrder request moments base (L+1+1)
+    let rect := fun p => historyProfileRectangle request (profile p)
+    N+3≤grade i.castSucc ∧ extra J≤grade i.castSucc ∧
+    need+1≤grade i.castSucc ∧ grade i.castSucc≤grade 0 ∧
+    6+((L+1:ℕ):ℝ)*par.η≤(moments:ℝ)*τ ∧
+    (∀ p, base≤profile p ∧ profile p+1≤need) ∧
+    (∀ p<L+1,(rect (p+1)).sup Prod.fst+moments≤profile p ∧
+      (rect (p+1)).sup Prod.snd≤profile p) ∧
+    (∀ p,request (profile p)⊆rect p ∧ Finset.Iic (profile p,profile p+1)⊆rect p) ∧
+    (∀ j≤base,(0,j)∈rect (L+1)) := by
+  intro L moments uplift demand grade i J base profile need rect
+  have old := history_profile_schedule request par uplift N depth i
+  have bought : max (extra J) (need+1)≤grade i.castSucc := old.2.1
+  have inner := history_profile_chain request moments base (L+1)
+  exact ⟨old.1,(le_max_left _ _).trans bought,(le_max_right _ _).trans bought,old.2.2.2.1,
+    (history_retuned_tail_moment_paid par τ tp).2,
+    fun p ↦ ⟨(inner.2.1 p).1,(inner.2.1 p).2.1⟩,inner.2.2.1,
+    fun p ↦ (inner.2.1 p).2.2,inner.2.2.2.2.2⟩
+
+#print axioms history_retuned_tail_moment_paid
+#print axioms history_retuned_tail_schedule
+
 end CriticalEmbedding.Feedback.PhysicalBand
