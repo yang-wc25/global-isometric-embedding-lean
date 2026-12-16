@@ -44,8 +44,8 @@ structure NativeSignedUnitSelection
     (j : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S) (e : Module.Basis (Fin n) ℝ Model)
     (K : P→Set X) (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
     (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
-    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d)) where
+    (μ : P→X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : P→X×S→∀ d,Set (NativeMarkSource 96 d)) where
   ell : ∀ i,↥(signedUnitShell (K i) (C i) (E i))→StrongDual ℝ (StrongDual ℝ Model)
   centers : ∀ i (z : signedUnitShell (K i) (C i) (E i)),NativeCubicCenter 96 j gm e (C i z.val.1) (D₁ i z.val.1)
       (ell i z).ker (ell i z).ker (Fin 96)
@@ -98,8 +98,8 @@ abbrev NativeSignedUnitCellBook
     (j : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S) (e : Module.Basis (Fin n) ℝ Model)
     (K : P→Set X) (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
     (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
-    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d)) : Prop :=
+    (μ : P→X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : P→X×S→∀ d,Set (NativeMarkSource 96 d)) : Prop :=
   Nonempty (NativeSignedUnitSelection j gm e K C D₁ E sign μ L)
 
 section Selection
@@ -130,9 +130,9 @@ theorem native_funded_signed_current_cells
     (elect : ∀ i x (hx : x∈K i) (v : (C i x).ker),E i (⟨x,hx⟩,(v:S))=1 →
       InstalledCubicSuccess j gm e (C i x) (D₁ i x) v (sign i))
     (base : P→X×S→M) (reg : ∀ i,ContMDiff 𝓘(ℝ,X×S) IM ∞ (base i))
-    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (μ : P→X×S→∀ d,Measure (NativeMarkSource 96 d))
     (haar : ∀ i z d,(μ i z d).IsAddHaarMeasure)
-    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d)) (hL : ∀ i z d,IsCompact (L i z d)) :
+    (L : P→X×S→∀ d,Set (NativeMarkSource 96 d)) (hL : ∀ i z d,IsCompact (L i z d)) :
     NativeSignedUnitCellBook j gm e K C D₁ E sign μ L := by
   classical
   let B := fun i : P => signedUnitShell (K i) (C i) (E i)
@@ -216,8 +216,8 @@ abbrev native_signed_physical_cell_receipt
     (e : Module.Basis (Fin n) ℝ Model)
     (K : P→Set X) (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
     (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
-    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d))
+    (μ : P→X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : P→X×S→∀ d,Set (NativeMarkSource 96 d))
     (bought : NativeSignedUnitCellBook j gm e K C D₁ E sign μ L)
     (i : P) (O : Set Model) (x : Model) (liftY : Model→X) (key : X)
     (test actual : Model→S→L[ℝ] N) (met : Model→S ≃L[ℝ] StrongDual ℝ S)
@@ -278,8 +278,8 @@ theorem native_signed_owner_window
     (e : Module.Basis (Fin n) ℝ Model) (K : P→Set X)
     (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
     (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
-    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d))
+    (μ : P→X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : P→X×S→∀ d,Set (NativeMarkSource 96 d))
     (bought : NativeSignedUnitCellBook j gm e K C D₁ E sign μ L)
     (i : P) (O : Set Model) (op : IsOpen O) (x : Model) (hx : x∈O)
     (liftY : Model→X) (test : Model→S→L[ℝ] N) (σ : S)
@@ -349,8 +349,8 @@ theorem native_signed_unit_cell_physical_sampling
     (pos₀ : ∀ v:S,v≠0 → 0<gm v v) (e : Module.Basis (Fin n) ℝ Model)
     (K : P→Set X) (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
     (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
-    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d))
+    (μ : P→X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : P→X×S→∀ d,Set (NativeMarkSource 96 d))
     (bought : NativeSignedUnitCellBook j gm e K C D₁ E sign μ L)
     (i : P) (O : Set Model) (op : IsOpen O) (x : Model) (hx : x∈O)
     (liftY : Model→X) (key : X) (hk : key∈K i) (atKey : liftY x=key)
@@ -398,6 +398,7 @@ theorem native_signed_unit_cell_physical_sampling
       (fun y hy => ⟨(named y).symm.toContinuousLinearEquiv,(whole y hy).2.1,(whole y hy).2.2⟩)
   refine ⟨paidNow,?_,openGuard,hit,samples,fee,ownerWindow⟩
   intro a ha hr t ht
+  change r i < c.sampledStress j center.chart (rawY x) σ (sign i) a t
   rw [atRaw]
   exact margin a ha hr t ht
 
