@@ -245,5 +245,158 @@ def registeredSlotProfileFee (N : ℕ) (d : Pos) (β : Fin 2 → StrongDual ℝ 
 #print axioms ordinaryReturnCovectors_placed
 #print axioms registeredSlotProfileFee
 
+open CriticalEmbedding.SignedPencils.P04 in
+/-- Compute the outgoing Schwartz source from the actual placed covectors at
+one visit. The cutoff and carrier stay inside differentiation. No tail
+bound, or equality between independently chosen sources, is used here. -/
+theorem ordinary_outgoing_schwartz_step
+    {F₁ : M → Target} {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    (N : NormalMeanChart Vg qFrame F₁ chart σ₁)
+    (z : Model) (d₀ : Pos) (O : Set Model) (op : IsOpen O) (inside : O ⊆ N.domain)
+    (phase : Model → ℂ) (regPhase : ContDiff ℝ ∞ phase) (phaseNe : ∀ x, phase x ≠ 0)
+    (β : Fin 2 → StrongDual ℝ Model)
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+    (χ : Model → ℝ) (regχ : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    (cut : tsupport χ ⊆ O)
+    (input : SchwartzMap Model ((N.row z).ker →L[ℝ] ℂ)) :
+    let G := F₁ ∘ (chart.symm : Model → M)
+    let cov := ordinaryReturnCovectors z d₀ β phase A B a b
+    ContDiffOn ℝ ∞ G O →
+    (∀ x ∈ O, Function.Injective (fderiv ℝ G x)) →
+    ∃ next : SchwartzMap Model ((N.row z).ker →L[ℝ] ℂ),
+      tsupport (next : Model → (N.row z).ker →L[ℝ] ℂ) ⊆
+        (fun y : Model => z+(d₀:ℝ) • y) ⁻¹' tsupport χ ∧
+      ∀ y (q : (N.row z).ker),
+        let x := z+(d₀:ℝ) • y
+        let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+        (homogeneousStress N.stress G (fun v => χ v • (cov v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ v • (cov v).2) x κ : ℂ) =
+            phase x*((χ x : ℂ)*input y q-next y q) := by
+  intro G cov regular imm
+  let K := (N.row z).ker
+  let sections := fun x : Model =>
+    (metricKernelProjection (N.metric x) (N.row x)).comp K.subtypeL
+  let offset := fun x : Model => (d₀:ℝ)⁻¹ • (x-z)
+  let U := fun x : Model => χ x • (cov x).1
+  let V := fun x : Model => χ x • (cov x).2
+  let read : (Model → Model) → Model → K →L[ℝ] ℂ := fun F x =>
+    (Complex.ofRealCLM.comp (homogeneousStress N.stress G F x)).comp (sections x)
+  let times : ℂ → (K →L[ℝ] ℂ) → K →L[ℝ] ℂ :=
+    fun c L => ((ContinuousLinearMap.mul ℝ ℂ) c).comp L
+  let outgoing : Model → K →L[ℝ] ℂ := fun x => times (χ x : ℂ) (input (offset x)) -
+    times (phase x)⁻¹ (read U x + times Complex.I (read V x))
+  have off : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
+  have sc : ContDiff ℝ ∞ (fun x => (cov x).1) ∧ ContDiff ℝ ∞ (fun x => (cov x).2) := by
+    have sA := A.smooth'.comp off
+    have sB := B.smooth'.comp off
+    have sa := a.smooth'.comp off
+    have sb := b.smooth'.comp off
+    have re := Complex.reCLM.contDiff.comp regPhase
+    have im := Complex.imCLM.contDiff.comp regPhase
+    have plus := regPhase.mul (sA.add sB)
+    have minus := (regPhase.mul (contDiff_const (c := Complex.I))).mul (sA.sub sB)
+    let sharp := (InnerProductSpace.toDual ℝ Model).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    constructor
+    · exact ((((Complex.reCLM.contDiff.comp plus).smul contDiff_const).add
+        ((Complex.reCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+        ((sharp.contDiff.comp ((re.smul sa).sub (im.smul sb))).const_smul ((d₀:ℝ)^2))
+    · exact ((((Complex.imCLM.contDiff.comp plus).smul contDiff_const).add
+        ((Complex.imCLM.contDiff.comp minus).smul contDiff_const)).const_smul (d₀:ℝ)).add
+        ((sharp.contDiff.comp ((re.smul sb).add (im.smul sa))).const_smul ((d₀:ℝ)^2))
+  have project : ContDiffOn ℝ ∞ sections O := by
+    exact ((contDiffOn_metricKernelProjection N.metric N.row N.metricSmooth N.rowSmooth
+      N.positive N.onto).mono inside).clm_comp contDiffOn_const
+  have readSmooth (F : Model → Model) (sF : ContDiff ℝ ∞ F) :
+      ContDiffOn ℝ ∞ (read F) O := by
+    let coe := (ContinuousLinearMap.compL ℝ Vg ℝ ℂ) Complex.ofRealCLM
+    exact (coe.contDiff.comp_contDiffOn
+      (homogeneousStress_smooth N.stress G F op regular imm sF.contDiffOn)).clm_comp project
+  have regU : ContDiff ℝ ∞ U := regχ.smul sc.fst
+  have regV : ContDiff ℝ ∞ V := regχ.smul sc.snd
+  have regInv : ContDiffOn ℝ ∞ (fun x => (phase x)⁻¹) O :=
+    regPhase.contDiffOn.inv (fun x _ => phaseNe x)
+  have mulSmooth (g : Model → ℂ) (L : Model → K →L[ℝ] ℂ)
+      (cg : ContDiffOn ℝ ∞ g O) (cL : ContDiffOn ℝ ∞ L O) :
+      ContDiffOn ℝ ∞ (fun x => times (g x) (L x)) O :=
+    ((ContinuousLinearMap.mul ℝ ℂ).contDiff.comp_contDiffOn cg).clm_comp cL
+  have inp : ContDiffOn ℝ ∞ (fun x => times (χ x : ℂ) (input (offset x))) O :=
+    mulSmooth _ _ (Complex.ofRealCLM.contDiff.comp regχ).contDiffOn
+      (input.smooth'.comp off).contDiffOn
+  have placed : ContDiffOn ℝ ∞
+      (fun x => times (phase x)⁻¹ (read U x + times Complex.I (read V x))) O :=
+    mulSmooth _ _ regInv ((readSmooth U regU).add
+      (mulSmooth _ _ contDiffOn_const (readSmooth V regV)))
+  have smooth : ContDiffOn ℝ ∞ outgoing O := inp.sub placed
+  have vanishes {x : Model} (hx : x ∉ tsupport χ) : outgoing x = 0 := by
+    have nearχ := notMem_tsupport_iff_eventuallyEq.mp hx
+    have kill (w : Model → Model) :
+        homogeneousStress N.stress G (fun v => χ v • w v) x = 0 := by
+      let F := fun v => χ v • w v
+      have germ : F =ᶠ[𝓝 x] fun _ => (0 : Model) :=
+        nearχ.mono (fun v hv => by change χ v = 0 at hv; simp [F,hv])
+      have form : packetLeviCivitaForm G F x = 0 := by
+        ext u v
+        change inner ℝ (fderiv ℝ F x u) v + inner ℝ (fderiv ℝ F x v) u -
+          2 * inner ℝ _ (F x) = 0
+        rw [germ.fderiv_eq,germ.eq_of_nhds]
+        simp
+      change homogeneousStress N.stress G F x = 0
+      simp [homogeneousStress,form]
+    have hz : χ x = 0 := nearχ.eq_of_nhds
+    have hU : homogeneousStress N.stress G U x = 0 := kill (fun v => (cov v).1)
+    have hV : homogeneousStress N.stress G V x = 0 := kill (fun v => (cov v).2)
+    apply ContinuousLinearMap.ext
+    intro q
+    simp only [outgoing,times,read,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.mul_apply',
+      Complex.ofRealCLM_apply,hz,hU,hV,Complex.ofReal_zero,ContinuousLinearMap.zero_apply,
+      zero_mul,mul_zero,add_zero,sub_zero]
+  have globally : ContDiff ℝ ∞ outgoing := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hx : x ∈ O
+    · exact smooth.contDiffAt (op.mem_nhds hx)
+    · have hp : x ∉ tsupport χ := fun h => hx (cut h)
+      have germ : outgoing =ᶠ[𝓝 x] fun _ => (0 : K →L[ℝ] ℂ) :=
+        ((isClosed_tsupport χ).isOpen_compl.mem_nhds hp).mono (fun y hy => vanishes hy)
+      exact contDiffAt_const.congr_of_eventuallyEq germ
+  have supp : tsupport outgoing ⊆ tsupport χ :=
+    closure_minimal (fun x hx => by by_contra offχ; exact hx (vanishes offχ)) (isClosed_tsupport χ)
+  have finite : HasCompactSupport outgoing :=
+    compact.of_isClosed_subset (isClosed_tsupport _) supp
+  let zoom : Model ≃L[ℝ] Model :=
+    { toLinearEquiv := {
+        toFun := fun x => (d₀:ℝ) • x, invFun := fun x => (d₀:ℝ)⁻¹ • x
+        left_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        right_inv := fun x => by simp [smul_smul,d₀.property.ne']
+        map_add' := fun x y => smul_add _ _ _
+        map_smul' := fun a x => smul_comm _ _ _ }
+      continuous_toFun := by fun_prop
+      continuous_invFun := by fun_prop }
+  let next := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ zoom
+    (SchwartzMap.compSubConstCLM ℝ (-z) (finite.toSchwartzMap globally))
+  have atNext (y : Model) : next y = outgoing (z+(d₀:ℝ) • y) := by
+    change outgoing ((d₀:ℝ) • y - -z) = _
+    rw [sub_neg_eq_add,add_comm]
+  refine ⟨next,closure_minimal ?_ ((isClosed_tsupport χ).preimage (by fun_prop)),?_⟩
+  · intro y hy
+    by_contra outside
+    exact hy ((atNext y).trans (vanishes outside))
+  · intro y q x κ
+    have restore : offset x = y := by simp [offset,x,smul_smul,d₀.property.ne']
+    rw [atNext]
+    let stress : ℂ := (homogeneousStress N.stress G U x κ : ℂ) +
+      Complex.I*(homogeneousStress N.stress G V x κ : ℂ)
+    let s : ℂ := (χ x : ℂ)*input y q
+    have value : outgoing x q = s - (phase x)⁻¹ * stress := by
+      simp only [outgoing,times,restore,read,sections,stress,s,κ,
+        ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.mul_apply',Complex.ofRealCLM_apply] <;> rfl
+    change stress = phase x*(s-outgoing x q)
+    rw [value,show s-(s-(phase x)⁻¹*stress)=(phase x)⁻¹*stress by abel,
+      ←mul_assoc,mul_inv_cancel₀ (phaseNe x),one_mul]
+
+#print axioms ordinary_outgoing_schwartz_step
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
