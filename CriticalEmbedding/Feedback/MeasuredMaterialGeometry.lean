@@ -295,7 +295,7 @@ theorem measured_geometry_from_row_slope
         _ ≤ (‖L i‖*C)*(v:ℝ) := by
           rw [←mul_assoc]
           exact mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left (slope.2 k (by omega) x hx) (norm_nonneg _)) v.property.le
+            (mul_le_mul_of_nonneg_left (slope.2 k (by omega) x hx) (L i).opNorm_nonneg) v.property.le
     apply (Finset.sum_le_sum fun i _ ↦ paid i).trans_eq
     simp only [L,cost,Finset.sum_mul]
 
