@@ -1632,26 +1632,22 @@ theorem measured_ordinary_cut_covector_jet
 
 #print axioms measured_ordinary_cut_covector_jet
 
-/-- The extra moment belongs to the original profile, and is used only off
-the plateau. Thus the collar term spends the previously bought decay,
-rather than pretending that the clip width is the wide-room width. -/
-theorem charged_cut_profile_tail_rectangle
-    (J p k l : ℕ) (hl:l≤J) (y:X) (f:SchwartzMap X ℂ)
-    (g:X→ℝ) (C T:ℝ) (paid:ForcingJet J ⟨1,zero_lt_one⟩ univ univ g C)
-    (tNN:0≤T) (plateau:Prop)
-    (dead:plateau → ∀ i≤l,iteratedFDeriv ℝ i g y=0)
-    (tail:¬plateau → 1≤T*(1+‖y‖)^p) :
-    let price := (2:ℝ)^(k+p)*((Finset.Iic (k+p,J)).sup (schwartzSeminormFamily ℂ X ℂ)) f
-    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ g v • f v) y‖ ≤ (2:ℝ)^l*C*T*price := by
+private theorem ordinary_weighted_paid_smul
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J p k l : ℕ) (hl:l≤J) (y:X) (f:X→V) (smooth:ContDiffAt ℝ ∞ f y)
+    (g:X→ℝ) (C T price:ℝ) (paid:ForcingJet J ⟨1,zero_lt_one⟩ univ univ g C)
+    (tNN:0≤T) (pn:0≤price) (plateau:Prop)
+    (dead:plateau→∀ i≤l,iteratedFDeriv ℝ i g y=0)
+    (tail:¬plateau→1≤T*(1+‖y‖)^p)
+    (fine:∀ i≤J,(1+‖y‖)^(k+p)*‖iteratedFDeriv ℝ i f y‖≤price) :
+    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ g v • f v) y‖≤(2:ℝ)^l*C*T*price := by
   classical
-  intro price
   let W := 1+‖y‖
   have wn : 0≤W := by dsimp only [W]; positivity
   have cn := paid.budget.2.1
-  have pn : 0≤price := mul_nonneg (by positivity) (apply_nonneg _ _)
   have nn : 0≤T*price := mul_nonneg tNN pn
   have reg : ContDiffAt ℝ ∞ g y := (contDiffOn_univ.mp paid.smooth).contDiffAt
-  have raw := norm_iteratedFDeriv_smul_le reg f.smooth'.contDiffAt y (n:=l) (by simp)
+  have raw := norm_iteratedFDeriv_smul_le reg smooth y (n:=l) (by simp)
   apply (mul_le_mul_of_nonneg_left raw (pow_nonneg wn _)).trans
   rw [Finset.mul_sum]
   calc
@@ -1664,24 +1660,90 @@ theorem charged_cut_profile_tail_rectangle
           mul_nonneg (show 0≤(l.choose i:ℝ) by positivity) (mul_nonneg cn nn)
       · have cost : ‖iteratedFDeriv ℝ i g y‖≤C := by
           simpa only [one_pow,one_mul] using paid.budget.2.2 i (by omega) y (mem_univ _)
-        have rect : W^(k+p)*‖iteratedFDeriv ℝ (l-i) (f:X→ℂ) y‖≤price :=
-          SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℂ) (m:=(k+p,J)) le_rfl
-            ((Nat.sub_le _ _).trans hl) f y
-        have out : W^k*‖iteratedFDeriv ℝ (l-i) (f:X→ℂ) y‖≤T*price := by
+        have rect := fine (l-i) ((Nat.sub_le _ _).trans hl)
+        have out : W^k*‖iteratedFDeriv ℝ (l-i) f y‖≤T*price := by
           calc
-            _ ≤ (W^k*(T*W^p))*‖iteratedFDeriv ℝ (l-i) (f:X→ℂ) y‖ :=
+            _ ≤ (W^k*(T*W^p))*‖iteratedFDeriv ℝ (l-i) f y‖ :=
               mul_le_mul_of_nonneg_right
                 (by simpa only [mul_one] using mul_le_mul_of_nonneg_left (tail inPlateau) (pow_nonneg wn k))
                 (norm_nonneg _)
-            _ = T*(W^(k+p)*‖iteratedFDeriv ℝ (l-i) (f:X→ℂ) y‖) := by rw [pow_add]; ring
+            _ = T*(W^(k+p)*‖iteratedFDeriv ℝ (l-i) f y‖) := by rw [pow_add]; ring
             _ ≤ _ := mul_le_mul_of_nonneg_left rect tNN
         calc
-          _ = (l.choose i:ℝ)*(‖iteratedFDeriv ℝ i g y‖*(W^k*‖iteratedFDeriv ℝ (l-i) (f:X→ℂ) y‖)) := by ring
+          _ = (l.choose i:ℝ)*(‖iteratedFDeriv ℝ i g y‖*(W^k*‖iteratedFDeriv ℝ (l-i) f y‖)) := by ring
           _ ≤ _ := mul_le_mul_of_nonneg_left
             (mul_le_mul cost out (mul_nonneg (pow_nonneg wn k) (norm_nonneg _)) cn) (by positivity)
     _ = _ := by rw [←Finset.sum_mul,←Nat.cast_sum,Nat.sum_range_choose]; push_cast; ring
 
+/-- The extra moment belongs to the original profile, and is used only off
+the plateau. Thus the collar term spends the previously bought decay,
+rather than pretending that the clip width is the wide-room width. -/
+theorem charged_cut_profile_tail_rectangle
+    (J p k l : ℕ) (hl:l≤J) (y:X) (f:SchwartzMap X ℂ)
+    (g:X→ℝ) (C T:ℝ) (paid:ForcingJet J ⟨1,zero_lt_one⟩ univ univ g C)
+    (tNN:0≤T) (plateau:Prop)
+    (dead:plateau → ∀ i≤l,iteratedFDeriv ℝ i g y=0)
+    (tail:¬plateau → 1≤T*(1+‖y‖)^p) :
+    let price := (2:ℝ)^(k+p)*((Finset.Iic (k+p,J)).sup (schwartzSeminormFamily ℂ X ℂ)) f
+    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ g v • f v) y‖ ≤ (2:ℝ)^l*C*T*price := by
+  intro price
+  refine ordinary_weighted_paid_smul J p k l hl y f f.smooth'.contDiffAt g C T price paid
+    tNN (mul_nonneg (by positivity) (apply_nonneg _ _)) plateau dead tail ?_
+  intro i hi
+  exact SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℂ) (m:=(k+p,J)) le_rfl hi f y
+
 #print axioms charged_cut_profile_tail_rectangle
+
+
+/-- Evaluate the same complementary Schwartz profile and its true
+coordinate derivative. The enlarged rectangle is paid on that profile;
+the coefficient cutoff only spends the explicitly bought extra moments. -/
+theorem ordinary_complement_profile_products
+    (J p k l:ℕ) (hl:l≤J) (y u v:X) (f:SchwartzMap X (StrongDual ℝ X))
+    (g:X→ℝ) (C T:ℝ) (paid:ForcingJet J ⟨1,zero_lt_one⟩ univ univ g C)
+    (tNN:0≤T) (plateau:Prop) (dead:plateau→∀ i≤l,iteratedFDeriv ℝ i g y=0)
+    (tail:¬plateau→1≤T*(1+‖y‖)^p) :
+    let coord := fun z:X ↦ f z u
+    let deriv := fun z:X ↦ fderiv ℝ coord z v
+    let price := (2:ℝ)^(k+p)*((Finset.Iic (k+p,J+1)).sup
+      (schwartzSeminormFamily ℝ X (StrongDual ℝ X))) f
+    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun z ↦ g z*coord z) y‖≤
+      (2:ℝ)^l*C*T*(‖u‖*price) ∧
+    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun z ↦ g z*deriv z) y‖≤
+      (2:ℝ)^l*C*T*(‖v‖*(‖u‖*price)) := by
+  intro coord deriv price
+  let e : (StrongDual ℝ X)→L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ u
+  have sCoord : ContDiff ℝ ∞ coord := e.contDiff.comp f.smooth'
+  have sDeriv : ContDiff ℝ ∞ deriv :=
+    (sCoord.fderiv_right (by simp)).clm_apply contDiff_const
+  have nn : 0≤price := mul_nonneg (by positivity) (apply_nonneg _ _)
+  have fine (i:ℕ) (hi:i≤J+1) :
+      (1+‖y‖)^(k+p)*‖iteratedFDeriv ℝ i coord y‖≤‖u‖*price := by
+    have h := norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=u) (n:=i) (x:=y)
+      f.smooth'.contDiffAt (by simp)
+    have raw := SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℝ) (m:=(k+p,J+1))
+      le_rfl hi f y
+    calc
+      _ ≤ (1+‖y‖)^(k+p)*(‖iteratedFDeriv ℝ i (f:X→StrongDual ℝ X) y‖*‖u‖) :=
+        mul_le_mul_of_nonneg_left h (by positivity)
+      _ = ‖u‖*((1+‖y‖)^(k+p)*‖iteratedFDeriv ℝ i (f:X→StrongDual ℝ X) y‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left raw (norm_nonneg _)
+  have fineDeriv (i:ℕ) (hi:i≤J) :
+      (1+‖y‖)^(k+p)*‖iteratedFDeriv ℝ i deriv y‖≤‖v‖*(‖u‖*price) := by
+    have h := norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=v) (n:=i) (x:=y)
+      ((sCoord.fderiv_right (by simp)).contDiffAt) (by simp)
+    rw [norm_iteratedFDeriv_fderiv] at h
+    calc
+      _ ≤ (1+‖y‖)^(k+p)*(‖iteratedFDeriv ℝ (i+1) coord y‖*‖v‖) :=
+        mul_le_mul_of_nonneg_left h (by positivity)
+      _ = ‖v‖*((1+‖y‖)^(k+p)*‖iteratedFDeriv ℝ (i+1) coord y‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (fine (i+1) (by omega)) (norm_nonneg _)
+  exact ⟨ordinary_weighted_paid_smul J p k l hl y coord sCoord.contDiffAt g C T _ paid
+      tNN (mul_nonneg (norm_nonneg _) nn) plateau dead tail (fun i hi ↦ fine i (by omega)),
+    ordinary_weighted_paid_smul J p k l hl y deriv sDeriv.contDiffAt g C T _ paid
+      tNN (mul_nonneg (norm_nonneg _) (mul_nonneg (norm_nonneg _) nn)) plateau dead tail fineDeriv⟩
+
+#print axioms ordinary_complement_profile_products
 
 /-- The first term of the native kernel remainder uses the actual return
 cutoff. Its price is global even though the uncut coefficients were only
@@ -1989,7 +2051,18 @@ theorem exists_ordinary_double_tape_room_receipts
           ((fun v ↦ d^2*χ p.val (x v)*homogeneousStress N₁.stress G field (x v) (Π (x v) q.val)) =
             fun v ↦ ∑ i, (ca i v*coord i v+∑ l, cb l i v*fderiv ℝ (coord i) v (axis l))) ∧
           ((fun v ↦ d^2*mixedStressCovector N₁.stress (fderiv ℝ (χ p.val) (x v)) (g v) (Π (x v) q.val)) =
-            fun v ↦ d*∑ i, cc i v*coord i v) := by
+            fun v ↦ d*∑ i, cc i v*coord i v) ∧
+          let price := fun pTail:ℕ ↦ (2:ℝ)^(k+pTail)*((Finset.Iic (k+pTail,J+1)).sup
+            (schwartzSeminormFamily ℝ X (StrongDual ℝ X))) g
+          (∀ i, (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ ca i v*coord i v) y‖≤
+            (2:ℝ)^l*(d^2*((2:ℝ)^J*Cχ*((2:ℝ)^J*sp*pp)))*(‖axis i‖*price 0)) ∧
+          (∀ l₀ i, (1+‖y‖)^k*‖iteratedFDeriv ℝ l
+              (fun v ↦ cb l₀ i v*fderiv ℝ (coord i) v (axis l₀)) y‖≤
+            (2:ℝ)^l*(d*((2:ℝ)^J*Cχ*(‖mix l₀ i‖*pp)))*(‖axis l₀‖*(‖axis i‖*price 0))) ∧
+          ∀ (i:Fin n) (pTail:ℕ) (T:ℝ), 0≤T → (x y∉I₀ → 1≤T*(1+‖y‖)^pTail) →
+            (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ cc i v*coord i v) y‖≤
+              (2:ℝ)^l*((2:ℝ)^(2*J)*Cχ*Fκ*H*‖contractionKernelCovectorOperator tensor.toLinearMap‖*
+                ‖InnerProductSpace.toDual ℝ X (axis i)‖*‖q.val‖*(d/(bχ:ℝ)))*T*(‖axis i‖*price pTail) := by
   obtain ⟨K,H,kn,hn,taylor⟩ := exists_ordinary_offset_wide_room_of_geometry
     (M:=M) (dim₀:=dim₀) tensor met positive J cG G₀ R₀ R_B V ν Fκ imm g0 r0 v0 ν0 cutNN
   obtain ⟨MP,mn,complement⟩ := exists_material_ordinary_complement_rectangle
@@ -2059,13 +2132,12 @@ theorem exists_ordinary_double_tape_room_receipts
       fit gateFit J op inside (χ p.val) κ Cχ Fκ H F q.val Π lowGate
       (innerGate p.val) cutLow support flat buy₀.1 scene
     intro cc
-    refine ⟨paid.1,paid.2,?_,?_⟩
-    · intro i rate
-      exact measured_ordinary_cut_covector_jet tensor c ⟨d,hd⟩ b bχ fit gateFit J
-        op op₀ inside (χ p.val) κ Cχ Fκ H (InnerProductSpace.toDual ℝ X (axis i)) q.val Π
-        (gate p.val) (plateau p.val) (innerGate p.val) cutLow support flat buy₀.1
+    have cutAxis (i:Fin n) := measured_ordinary_cut_covector_jet tensor c ⟨d,hd⟩ b bχ fit gateFit J
+      op op₀ inside (χ p.val) κ Cχ Fκ H (InnerProductSpace.toDual ℝ X (axis i)) q.val Π
+      (gate p.val) (plateau p.val) (innerGate p.val) cutLow support flat buy₀.1
+    refine ⟨paid.1,paid.2,fun i ↦ cutAxis i,?_⟩
     · intro g coord lift
-      constructor
+      refine ⟨?_,?_,?_⟩
       · funext v
         have expand := ordinary_complement_strain_offset_coordinate tensor G c d hd g v (Π (x v) q.val)
         rw [stress]
@@ -2098,8 +2170,62 @@ theorem exists_ordinary_double_tape_room_receipts
         intro i _
         dsimp only [cc,ℓ,vq]
         ring
+      · intro price
+        refine ⟨?_,?_,?_⟩
+        · intro i
+          have h := ordinary_complement_profile_products J 0 k l hl y (axis i) (0:X) g
+            (ca i) _ 1 (paid.1 i) zero_le_one False (fun no ↦ False.elim no) (by simp)
+          simpa only [price,Nat.add_zero,mul_one] using h.1
+        · intro l₀ i
+          have h := ordinary_complement_profile_products J 0 k l hl y (axis i) (axis l₀) g
+            (cb l₀ i) _ 1 (paid.2 l₀ i) zero_le_one False (fun no ↦ False.elim no) (by simp)
+          simpa only [price,Nat.add_zero,mul_one] using h.2
+        · intro i pTail T tNN htail
+          exact (ordinary_complement_profile_products J pTail k l hl y (axis i) (0:X) g
+            (cc i) _ T (cutAxis i).1 tNN (x y∈I₀)
+            (fun hit j _ ↦ (cutAxis i).2 y hit j) htail).1
 
 #print axioms exists_ordinary_double_tape_room_receipts
+
+/-- A uniform estimate on the original kernel tests pays the operator
+Schwartz seminorm of that literal tape. In particular no kernel basis,
+new representative, or sum over tests is inserted. -/
+theorem ordinary_dual_tape_seminorm
+    {K:Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (src:SchwartzMap X (K→L[ℝ] ℂ)) (k l:ℕ) (C:ℝ) (nn:0≤C)
+    (beta:∀ (y:X) (q:K),
+      (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ src v q) y‖≤C*‖q‖) :
+    SchwartzMap.seminorm ℝ k l src≤C := by
+  apply SchwartzMap.seminorm_le_bound ℝ k l src nn
+  intro y
+  let w := (1+‖y‖)^k
+  have wp : 0<w := by dsimp only [w]; positivity
+  have sm : ContDiffAt ℝ l (src:X→K→L[ℝ] ℂ) y := src.smooth'.contDiffAt.of_le (by simp)
+  have bd : ‖iteratedFDeriv ℝ l (src:X→K→L[ℝ] ℂ) y‖≤C/w := by
+    apply ContinuousMultilinearMap.opNorm_le_bound (div_nonneg nn wp.le)
+    intro v
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro q
+    let eval : (K→L[ℝ] ℂ)→L[ℝ] ℂ := ContinuousLinearMap.apply ℝ ℂ q
+    have read : iteratedFDeriv ℝ l (src:X→K→L[ℝ] ℂ) y v q =
+        iteratedFDeriv ℝ l (fun z ↦ src z q) y v := by
+      change eval.compContinuousMultilinearMap (iteratedFDeriv ℝ l (src:X→K→L[ℝ] ℂ) y) v =
+        iteratedFDeriv ℝ l (eval ∘ (src:X→K→L[ℝ] ℂ)) y v
+      rw [eval.iteratedFDeriv_comp_left sm le_rfl]
+    have bound : ‖iteratedFDeriv ℝ l (fun z ↦ src z q) y‖≤(C/w)*‖q‖ := by
+      calc
+        _ ≤ (C*‖q‖)/w := (le_div_iff₀ wp).2 (by simpa only [w,mul_comm] using beta y q)
+        _ = _ := by ring
+    rw [read]
+    exact ((iteratedFDeriv ℝ l (fun z ↦ src z q) y).le_opNorm v).trans
+      ((mul_le_mul_of_nonneg_right bound (by positivity)).trans_eq (by ring))
+  calc
+    _ ≤ w*‖iteratedFDeriv ℝ l (src:X→K→L[ℝ] ℂ) y‖ :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (by linarith) k) (norm_nonneg _)
+    _ ≤ w*(C/w) := mul_le_mul_of_nonneg_left bd wp.le
+    _ = _ := by field_simp [wp.ne']
+
+#print axioms ordinary_dual_tape_seminorm
 
 end PaidWideOrdinaryOffsets
 
