@@ -3149,20 +3149,25 @@ theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw
   let C := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*H)
   exact ⟨R,C,bought⟩
 
+/-- The native constant-stress price keeps all geometric powers explicit. -/
+def constantStressPositionPrice (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) (cG G₀:ℝ) : ℝ :=
+  let R := (2:ℝ)^N*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+  ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*G₀)
+
 /-- The observation order itself buys the needed raw Hessian, keeping the
 single width loss explicit in the connection price. The common multiplier
 is fixed before the width and chart are chosen. -/
-theorem PhysicalSourceRowGeometry.constant_stress_jets_from_position
+theorem PhysicalSourceRowGeometry.constant_stress_jets_from_position_exact
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ : ℝ) (hc : 0<cG) (hg : 0≤G₀) :
-    ∃ C : ℝ,0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
+    let C:=constantStressPositionPrice j N cG G₀
+    0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
       ∀ («G» : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X),
       IsOpen O → Z⊆O → ∀ R₀ R_B F₀ E₀ : ℝ,
       PhysicalSourceRowGeometry j μ «G» frame strength O Z b b (N+1) cG G₀ R₀ R_B F₀ E₀ →
       ∀ a : X, ForcingJet N b O Z (homogeneousStress j «G» (fun _ => a)) (C*‖a‖/(b:ℝ)) := by
-  let R := (2:ℝ)^N*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
-  let C := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*G₀)
+  intro C
   have early := tangent_and_constant_stress_exact_price (k:=k) j N cG G₀ G₀ hc hg hg
-  refine ⟨C,early.2.1,?_⟩
+  refine ⟨early.2.1,?_⟩
   intro b μ positive unit «G» frame strength O Z op inside R₀ R_B F₀ E₀ geo a
   have hH : 0≤G₀/(b:ℝ) := div_nonneg hg b.property.le
   have dg : ContDiffOn ℝ ∞ (fderiv ℝ «G») O := geo.smooth.fderiv_of_isOpen op (by simp)
@@ -3179,9 +3184,82 @@ theorem PhysicalSourceRowGeometry.constant_stress_jets_from_position
     j N cG G₀ (G₀/(b:ℝ)) hc hg hH).2.2 b μ positive unit «G» frame strength O Z op inside
       R₀ R_B F₀ E₀ (geo.lower (Nat.le_succ _)) hess
   refine (bought.2 a).increase (le_of_eq ?_)
-  dsimp only [C,R]
+  dsimp only [C,constantStressPositionPrice]
   ring
 
+
+theorem PhysicalSourceRowGeometry.constant_stress_jets_from_position
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ : ℝ) (hc : 0<cG) (hg : 0≤G₀) :
+    ∃ C : ℝ,0≤C ∧ ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 →
+      ∀ («G» : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X),
+      IsOpen O → Z⊆O → ∀ R₀ R_B F₀ E₀ : ℝ,
+      PhysicalSourceRowGeometry j μ «G» frame strength O Z b b (N+1) cG G₀ R₀ R_B F₀ E₀ →
+      ∀ a : X, ForcingJet N b O Z (homogeneousStress j «G» (fun _ => a)) (C*‖a‖/(b:ℝ)) :=
+  ⟨constantStressPositionPrice j N cG G₀,
+    PhysicalSourceRowGeometry.constant_stress_jets_from_position_exact (k:=k) j N cG G₀ hc hg⟩
+
+/-- The Gram inverse majorant loses only the two actual inverse powers
+of the fixed carrier scale. Multiplying by the two original map jets
+cancels that loss, including the base term of the majorant. -/
+private theorem scaled_slowInverseMajorant_bound (N:ℕ) {s b M:ℝ}
+    (hs:0<s) (hunit:s≤1) (hb:0≤b) (hM:0≤M) :
+    s^2*GlobalEmbedding.Continuation.slowInverseMajorant (b/s^2) (s^2*M) N≤
+      GlobalEmbedding.Continuation.slowInverseMajorant b M N := by
+  have hp:0<s^2:=sq_pos_of_pos hs
+  have sm:s^2≤1:=pow_le_one₀ hs.le hunit _
+  induction N with
+  | zero =>
+    simp only [GlobalEmbedding.Continuation.slowInverseMajorant]
+    calc
+      _=s^2+b:=by field_simp [hp.ne'] <;> ring
+      _≤1+b:=add_le_add_right sm _
+  | succ N ih =>
+    let A:=GlobalEmbedding.Continuation.slowInverseMajorant (b/s^2) (s^2*M) N
+    let B:=GlobalEmbedding.Continuation.slowInverseMajorant b M N
+    have aNN:0≤A:=GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (div_nonneg hb hp.le)
+      (mul_nonneg hp.le hM) N
+    simp only [GlobalEmbedding.Continuation.slowInverseMajorant]
+    change s^2*(A+(4:ℝ)^N*A^2*(s^2*M))≤B+(4:ℝ)^N*B^2*M
+    calc
+      _=s^2*A+(4:ℝ)^N*(s^2*A)^2*M:=by ring
+      _≤_:=add_le_add ih (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg hp.le aNN) ih _) (by positivity)) hM)
+
+theorem constantStressPositionPrice_scaled (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) {s cG G₀:ℝ}
+    (hs:0<s) (unit:s≤1) (hc:0<cG) :
+    constantStressPositionPrice j N (s^2*cG) (s*G₀)≤constantStressPositionPrice j N cG G₀ := by
+  have inverse:(s^2*cG)⁻¹=cG⁻¹/s^2:=by
+    field_simp [hs.ne',hc.ne'] <;> ring
+  have top:(2:ℝ)^N*(s*G₀)^2=s^2*((2:ℝ)^N*G₀^2):=by ring
+  have bound:=scaled_slowInverseMajorant_bound N hs unit (inv_nonneg.mpr hc.le)
+    (show 0≤(2:ℝ)^N*G₀^2 from by positivity)
+  simp only [constantStressPositionPrice,inverse,top]
+  let a:=‖integerFeedbackStressRead j‖*(2:ℝ)^N*(2:ℝ)^N*G₀^2
+  have actual:=mul_le_mul_of_nonneg_left bound (show 0≤a from by dsimp only [a]; positivity)
+  exact (le_of_eq (by dsimp only [a]; ring)).trans (actual.trans_eq (by dsimp only [a]; ring))
+
+/-- Pay the original chart's stress before selecting its physical carrier
+scale. No new map is chosen: only the price of the same stress is enlarged,
+and the single observation-width loss remains explicit. -/
+theorem PhysicalSourceRowGeometry.constant_stress_jets_from_prepaid_scale
+    (j:S≃ₗ[ℝ]SymmetricSquare X) (N:ℕ) (cG G₀:ℝ) (hc:0<cG) (hg:0≤G₀) :
+    let C:=constantStressPositionPrice j N cG G₀
+    0≤C ∧ ∀ (s:ℝ),0<s→s≤1→∀ (b:Pos) (μ:ℝ),0<μ→μ≤1→
+      ∀ (G:X→Y) (frame:X→E k→L[ℝ]Y) (strength:X→E k→L[ℝ]E k) (O Z:Set X),
+      IsOpen O→Z⊆O→∀ R₀ R_B F₀ E₀:ℝ,
+      PhysicalSourceRowGeometry j μ G frame strength O Z b b (N+1) (s^2*cG) (s*G₀) R₀ R_B F₀ E₀→
+      ∀ a:X,ForcingJet N b O Z (homogeneousStress j G (fun _=>a)) (C*‖a‖/(b:ℝ)) := by
+  intro C
+  refine ⟨(PhysicalSourceRowGeometry.constant_stress_jets_from_position_exact (k:=k) j N cG G₀ hc hg).1,?_⟩
+  intro s hs hOne b μ μPos μOne G frame strength O Z op inside R₀ R_B F₀ E₀ geo a
+  have same:=(PhysicalSourceRowGeometry.constant_stress_jets_from_position_exact (k:=k) j N (s^2*cG) (s*G₀)
+    (mul_pos (sq_pos_of_pos hs) hc) (mul_nonneg hs.le hg)).2 b μ μPos μOne G frame strength O Z
+    op inside R₀ R_B F₀ E₀ geo a
+  exact same.increase (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (constantStressPositionPrice_scaled j N hs hOne hc) (norm_nonneg a)) b.property.le)
+
+#print axioms constantStressPositionPrice_scaled
+#print axioms PhysicalSourceRowGeometry.constant_stress_jets_from_prepaid_scale
 
 theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ H : ℝ) (hc : 0<cG) (hg : 0≤G₀) (hH : 0≤H) :
