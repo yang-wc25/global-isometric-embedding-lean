@@ -267,6 +267,43 @@ theorem priced_step_with_retained_normals
 
 #print axioms priced_step_with_retained_normals
 
+/-- Consume the actual chartwise signed remainder and the true triangular
+source receipt in one call. The arbitrary normalized target is preserved,
+and the signed read is used at its executed band width. -/
+theorem priced_defect_of_retained_normal
+    {q stage N : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (P : PhysicalBand n M) (T : Tensor) (width : Pos) (r fee : ℝ)
+    {count : ℕ} (fields : Fin count → QuarticMeanField n M)
+    (same : (finiteNormalMean Finset.univ fields).field = P.normal.field)
+    (loss : (raw.mean 0).loss=0) (afford : ((raw.mean 0).coefficient:ℝ)≤fee)
+    (placed : Nonempty (SpatialNormalMeanSources (q:=q) stress dual basis site phase wave
+      stage m rates raw (0:Fin 2).castSucc count fields 0))
+    (signed : idx→X→ChartForm X)
+    (read : ∀ a, EqOn (chartTensorField (site.chart a) (P.defect site T).val)
+      (signed a) (site.chart a).target)
+    (jets : ∀ a, ForcingJet N width (site.chart a).target (site.obs a) (signed a) r) :
+    let Q:=withNormalFields P fields
+    let J₀:=quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+2
+    let v:Pos:=⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    Nonempty (LocalNormals S site Q J₀ v fee) ∧ Priced site (Q.defect site T) N width r := by
+  apply priced_step_with_retained_normals (q:=q) stress dual basis site phase wave rates raw P T
+    width r fee fields same loss afford placed
+  intro a
+  have inside : site.obs a⊆(site.chart a).target :=
+    fun _ hx => nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hx
+  exact (jets a).congr (site.chart a).open_target inside (read a)
+
+#print axioms priced_defect_of_retained_normal
+
+
+
 #print axioms first_mean_by_refinement
 
 end PhysicalBand
