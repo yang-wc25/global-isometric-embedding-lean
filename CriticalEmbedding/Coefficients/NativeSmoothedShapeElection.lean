@@ -19211,6 +19211,87 @@ def originalMeanGeometryFee (stress : S≃ₗ[ℝ] SymmetricSquare Model) (J:ℕ
     (∑ i:Fin h,‖physicalNormalColumnRead stress i‖*rowFee) frameFee *
       ‖normalMeanStressReader stress‖
 
+/-- Re-read the canonical retuned triangular mean at the purchased high
+order. Every summand is the one used in the same physical diagonal, and
+its true row, frame and target/primary jets are paid at the actual width. -/
+theorem ReachedGaussianPartition.retuned_triangleMean_observed_of_material_prices
+    (first:ReachedGaussianTarget R E₀) (order p J ν:ℕ) (C d:ℝ) (hd:0≤d)
+    (v w:{s:ℝ // 0<s}) (one:(v:ℝ)≤1) (within:(v:ℝ)≤w)
+    (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (rowFee frameFee inverseFee:ℝ) (inverseNonnegative:0≤inverseFee)
+    (targetFee primaryFee K:Fin(p+1)→ℝ) (nonnegative:∀j,0≤K j)
+    (rows:∀i:↥E₀.labels,WeightedJetBound (J+1) v (E₀.equation R i).domain
+      (E₀.equation R i).row rowFee)
+    (frames:∀i:↥E₀.labels,WeightedJetBound (J+1) v (E₀.equation R i).domain
+      (E₀.equation R i).frame frameFee)
+    (inverses:∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
+      FullMetricRowJetPrice ((E₀.equation R i).metric z) ν inverseFee ((E₀.equation R i).row z))
+    (targets:∀ (j:Fin(p+1)) (i:↥E₀.labels),
+      WeightedJetBound (J+1) v (E₀.equation R i).domain
+        (fun z=>(v:ℝ)^j.val • (E₀.sharedTargetsFrom R first order C j.val).chartRead i z) (targetFee j))
+    (primary:∀ (j:Fin(p+1)) (i:↥E₀.labels),
+      WeightedJetBound (J+1) v (E₀.equation R i).domain
+        (fun z=>(v:ℝ)^j.val •
+          (E₀.sharedTargetsFrom R first order C j.val).localPrimary R E₀ order j.val 0 C i z) (primaryFee j))
+    (charge:let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+2)
+      ∀ (j:Fin(p+1)) (i:↥E₀.labels),
+        originalMeanGeometryFee (h:=h) (E₀.equation R i).stress J rowFee frameFee inverseFee *
+          ((2:ℝ)^(J+1)*(2^(J+1)*A*A)*targetFee j+
+            ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)≤K j)
+    (o:L) (z:Model) (hz:z∈site.obs o) (t:ℕ) (ht:t≤J) :
+    (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1)
+      ((E₀.triangleMeanFrom R first order p C d).field ∘ ((site.chart o).symm:Model→M)) z‖ ≤
+      (((physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site J:ℝ))/(v:ℝ)) *
+        ∑ j:Fin(p+1),(d/(v:ℝ))^j.val*K j := by
+  apply E₀.spatialGradeSum_observed R p J d hd v w one bumps
+    (E₀.triangleFieldsFrom R first order p C) K nonnegative
+    (E₀.triangleFieldsFrom_support R first order p C)
+  · intro j i
+    let N:=E₀.equation R i
+    let D:=E₀.collarEquation R i
+    let H₁:=E₀.sharedTargetsFrom R first order C j.val
+    let gain:=(v:ℝ)^j.val
+    let row:=fun a:Fin h=>‖physicalNormalColumnRead N.stress a‖*rowFee
+    let upper:=‖bilinearEntries n‖*∑a,row a
+    let lower:=(1+‖materialEntryDecode N.stress‖*inverseFee)⁻¹
+    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+2)
+    let B:=(2:ℝ)^(J+1)*(2^(J+1)*A*A)*targetFee j+
+      ‖integerFeedbackStressRead N.stress‖*primaryFee j
+    let geometry:=normalMeanGeometryPrice n J lower (∑a,row a) frameFee
+    have data:=actual_normal_nb09_fields D J ν v rowFee frameFee inverseFee
+      inverseNonnegative (rows i) (frames i) (inverses i)
+    obtain ⟨lowerPositive,shape,guard,rowJets,frameJets⟩:=data
+    have force:ForcingJet (J+1) v N.domain N.domain
+        (fun z=>gain • (-(E₀.part i ((site.chart (owner i.val)).symm z) •
+          N.materialMeanDifference (E₀.cover R i) (E₀.table R order i)
+            H₁.tensorField (if j.val=0 then C else 0) 0 z))) B :=
+      H₁.scaled_placed_forcing_price R E₀ order j.val (J+1) C gain i w v within bumps siteSmall
+        (targetFee j) (primaryFee j) (targets j i) (primary j i)
+    have native:=H₁.placed_native_from_scaled R E₀ order j.val J C gain
+      (pow_pos v.property _) i v (E₀.triangleFieldsFrom R first order p C j)
+      (E₀.triangleFieldsFrom_germs R first order p C j) upper lower frameFee B row lowerPositive
+      shape guard rowJets frameJets force
+    have price:
+        (geometry*(‖normalMeanStressReader N.stress‖*(gain⁻¹*B)))/(v:ℝ) =
+          (originalMeanGeometryFee (h:=h) N.stress J rowFee frameFee inverseFee*B)/
+            (v:ℝ)^(j.val+1) := by
+      dsimp only [originalMeanGeometryFee,geometry,row,lower,gain]
+      rw [pow_succ]
+      field_simp [v.property.ne'] <;> ring
+    have paid:
+        (geometry*(‖normalMeanStressReader N.stress‖*(gain⁻¹*B)))/(v:ℝ) ≤
+          K j/(v:ℝ)^(j.val+1) := by
+      rw [price]
+      exact div_le_div_of_nonneg_right (charge j i) (pow_nonneg v.property.le _)
+    refine ⟨native.smooth,native.budget.1,
+      div_nonneg (nonnegative j) (pow_nonneg v.property.le _),?_⟩
+    intro k hk x hx
+    exact (native.budget.2.2 k hk x hx).trans paid
+  · exact hz
+  · exact ht
+
+#print axioms ReachedGaussianPartition.retuned_triangleMean_observed_of_material_prices
+
 /-- Actual source and geometry prices pay the derivative of the same
 canonical normal mean that appears in the physical primary balance.
 All room sums use the original physical support multiplicity. -/
@@ -19242,51 +19323,10 @@ theorem ReachedGaussianPartition.triangleMean_observed_of_material_prices
     (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1)
       ((E₀.triangleMean R order p C d).field ∘ ((site.chart o).symm:Model→M)) z‖ ≤
       (((physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site J:ℝ))/(v:ℝ)) *
-        ∑ j:Fin(p+1),(d/(v:ℝ))^j.val*K j := by
-  apply E₀.triangleMean_observed R order p J C d hd v w one bumps K nonnegative
-  · intro j i
-    let N:=E₀.equation R i
-    let D:=E₀.collarEquation R i
-    let H₁:=E₀.sharedTargets R order C j.val
-    let gain:=(v:ℝ)^j.val
-    let row:=fun a:Fin h=>‖physicalNormalColumnRead N.stress a‖*rowFee
-    let upper:=‖bilinearEntries n‖*∑a,row a
-    let lower:=(1+‖materialEntryDecode N.stress‖*inverseFee)⁻¹
-    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+2)
-    let B:=(2:ℝ)^(J+1)*(2^(J+1)*A*A)*targetFee j+
-      ‖integerFeedbackStressRead N.stress‖*primaryFee j
-    let geometry:=normalMeanGeometryPrice n J lower (∑a,row a) frameFee
-    have data:=actual_normal_nb09_fields D J ν v rowFee frameFee inverseFee
-      inverseNonnegative (rows i) (frames i) (inverses i)
-    obtain ⟨lowerPositive,shape,guard,rowJets,frameJets⟩:=data
-    have force:ForcingJet (J+1) v N.domain N.domain
-        (fun z=>gain • (-(E₀.part i ((site.chart (owner i.val)).symm z) •
-          N.materialMeanDifference (E₀.cover R i) (E₀.table R order i)
-            H₁.tensorField (if j.val=0 then C else 0) 0 z))) B :=
-      H₁.scaled_placed_forcing_price R E₀ order j.val (J+1) C gain i w v within bumps siteSmall
-        (targetFee j) (primaryFee j) (targets j i) (primary j i)
-    have native:=H₁.placed_native_from_scaled R E₀ order j.val J C gain
-      (pow_pos v.property _) i v (E₀.triangleFields R order p C j)
-      (E₀.triangleFields_germs R order p C j) upper lower frameFee B row lowerPositive
-      shape guard rowJets frameJets force
-    have price:
-        (geometry*(‖normalMeanStressReader N.stress‖*(gain⁻¹*B)))/(v:ℝ) =
-          (originalMeanGeometryFee (h:=h) N.stress J rowFee frameFee inverseFee*B)/
-            (v:ℝ)^(j.val+1) := by
-      dsimp only [originalMeanGeometryFee,geometry,row,lower,gain]
-      rw [pow_succ]
-      field_simp [v.property.ne'] <;> ring
-    have paid:
-        (geometry*(‖normalMeanStressReader N.stress‖*(gain⁻¹*B)))/(v:ℝ) ≤
-          K j/(v:ℝ)^(j.val+1) := by
-      rw [price]
-      exact div_le_div_of_nonneg_right (charge j i) (pow_nonneg v.property.le _)
-    refine ⟨native.smooth,native.budget.1,
-      div_nonneg (nonnegative j) (pow_nonneg v.property.le _),?_⟩
-    intro k hk x hx
-    exact (native.budget.2.2 k hk x hx).trans paid
-  · exact hz
-  · exact ht
+        ∑ j:Fin(p+1),(d/(v:ℝ))^j.val*K j :=
+  E₀.retuned_triangleMean_observed_of_material_prices R (E₀.initialTarget R) order p J ν C d hd
+    v w one within bumps siteSmall rowFee frameFee inverseFee inverseNonnegative targetFee primaryFee K
+    nonnegative rows frames inverses targets primary charge o z hz t ht
 
 /-- The localized chart is built from the original material row and forcing.
 Its support is the actual partition support, and its position is the given
