@@ -306,5 +306,77 @@ theorem priced_defect_of_retained_normal
 
 #print axioms first_mean_by_refinement
 
+/-- The whole addressed band sequence is supplied by the native polarity
+return at the executed clocks. Each step consumes the exact previous
+target at its earlier width, stores the local normal sources, and only
+then passes the current defect to the verified telescope. -/
+theorem first_mean_by_native_return_transitions
+    {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (positive : 0 < depth) (enough : (9/8:ℝ) ≤ (blockExponent stage/4096)*depth)
+    (order : Fin (depth+1) → ℕ) (C : ℝ)
+    (keep : Fin depth → Tensor → PhysicalBand n M → Prop)
+    (phase : Key → M → ℝ) (wave : Key → ℝ) (normalBook : Fin depth → NativeGridSeedCosts)
+    (bookLoss : ∀ i,((normalBook i).mean 0).loss = 0)
+    (bookPrice : ∀i,(((normalBook i).mean 0).coefficient:ℝ)≤((cost.mean 0).coefficient:ℝ)/2) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := pricedGridParameters (κ:=Key) (q:=q) stress dual basis site.atlas win stage m rates cost
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
+    let h := site.amplitude
+    let r := h^(blockExponent stage/4096)
+    let s := fun i : Fin depth => r^i.val
+    let v : Pos := ⟨Real.sqrt (h^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := fun i : Fin (depth+1) => (⟨bandWidth par depth h (i.val-1),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+    let executed := fun i : Fin depth => (⟨bandWidth par depth h i.val,
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+    site.exponent = blockExponent stage + 2*par.β →
+    (cost.mean 0).loss = 0 →
+    ((N+3:ℕ):ℝ≥0) * (cost.mean 0).coefficient ≤ cost.meanMovement 0 →
+    1 ≤ (cost.meanError 0:ℝ) → r ≤ 1/2 → N ≤ order (Fin.last depth) →
+    Priced site site.demand (order 0) v C →
+    (∀ i : Fin depth, ∀ T : Tensor, Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val = 0 then C else 1) →
+      ∃ (P : PhysicalBand n M) (count : ℕ) (fields : Fin count → QuarticMeanField n M),
+        keep i T (withNormalFields P fields) ∧
+        (finiteNormalMean Finset.univ fields).field=P.normal.field ∧
+        Nonempty (SpatialNormalMeanSources (q:=q) stress dual basis site phase wave
+          stage m rates (normalBook i) (0:Fin 2).castSucc count fields 0) ∧
+        ∃ signed : idx→X→ChartForm X,
+          (∀ a, EqOn (chartTensorField (site.chart a) (P.defect site T).val)
+            (signed a) (site.chart a).target) ∧
+          (∀ a, ForcingJet (order i.succ) (executed i) (site.chart a).target (site.obs a)
+            (signed a) r)) →
+    ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
+      T 0 = site.demand ∧
+      (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+      (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+      let U := total family s
+      ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
+        Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
+          stage m rates cost U V Z (0:Fin 2).castSucc) := by
+  intro win par N h r s v d executed width loss reserve margin small last initial returnAt
+  apply first_mean_by_predecessor_refinement (q:=q) (m:=m) stress dual basis site rates cost positive
+    enough order C keep width loss reserve margin small last initial
+  intro i T bought
+  obtain ⟨P,count,fields,held,normal,sources,signed,read,jets⟩:=returnAt i T bought
+  have step := priced_defect_of_retained_normal (q:=q) stress dual basis site phase wave rates
+    (normalBook i) P T (executed i) r (((cost.mean 0).coefficient:ℝ)/2) fields normal
+    (bookLoss i) (bookPrice i) sources signed read jets
+  have sameWidth : d i.succ = executed i := by
+    apply Subtype.ext
+    change bandWidth par depth h (i.val+1-1)=bandWidth par depth h i.val
+    rw [Nat.add_sub_cancel]
+  refine ⟨withNormalFields P fields,held,step.1,?_⟩
+  exact sameWidth.symm ▸ step.2
+
+#print axioms first_mean_by_native_return_transitions
+
 end PhysicalBand
 end CriticalEmbedding.Feedback
