@@ -8586,6 +8586,78 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
 /-- The independent radial prices and the paid same-node avoidance of the
 common draw yield the native return tape of the actual charged atom. The
 atom is read through the same sheet key; no second draw or inverse is used. -/
+theorem OriginalTerminalTemplates.Anchors.prepaid_charged_scheduled_node_kernel_tapes [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
+    let inverse := ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
+    ∃ (cost:ℕ→ℕ→ℝ),(∀ k l,0≤cost k l) ∧
+    ∀ {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+      {site:MixedPhysicalSite Key L n M} (own:M→L)
+      (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (own x) j₀ met
+        (nativeRadialLaws (ordinaryLaw (own x))) (nativeRadialBodies (ordinaryBody (own x)))
+        (r*site.amplitude^par.β) x)
+      (E₀:ReachedGaussianPartition R)
+      (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
+      {aperture fee:ℝ},δ₁≤aperture→0≤fee→cbk.RadialSectionPrice aperture fee →
+    ∀ {Clock:Type*} [Fintype Clock],∀ (step:Clock→{u:ℝ//0<u}) (order degree slots:ℕ)
+      (arity:∀ i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
+      (packets:∀ t:Clock,∀ v:Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t),
+        RadialFixedMomentPacket (arity v.1) degree slots) (halo:ℝ),0≤halo →
+      let Node:=Σt:Clock,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)×Fin slots
+      let centers:=fun a:Node↦physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+      let owner:=fun a:Node↦own a.2.1.val
+      let zone:=chargedVisibleClusterZone site.chart owner centers (fun a↦(R a.2.1.val).packet.window) halo
+      let ratio:=fun a:Node↦(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (centers a) ∘
+        (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+          (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+      let draw:=fun a:Node↦(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+      (∀ a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η)) →
+      (∀ i:↥E₀.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) →
+      (∀ i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap) →
+      ∀ (band:Clock) (i:↥E₀.labels) (slot:Fin (Fintype.card (E₀.chargedGridIndex R i (step band)))),
+      let key:=(Fintype.equivFin (E₀.chargedGridIndex R i (step band))).symm slot
+      let atoms:=E₀.radialSiteMomentAtoms R order i (arity i) (shape i) (packets band ⟨i,key⟩)
+      ∀ l:Fin slots,
+      let P:=(R i.val).packet
+      let N:=(R i.val).normal
+      let j:=key.1
+      let c:=physicalLatticeSite (step band:ℝ) key.2.val
+      let t:=P.key j (atoms.point l)
+      let pt:=(c,(P.original j).offset c+P.samplingRadius • t.val)
+      let hc:c∈P.window:=(R i.val).subset ((E₀.buffer i.val).2
+        ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
+      let T:=mixedStressRangeSection N.stress (N.row c) ((P.original j).frequency pt)
+      ‖T‖≤fee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse cost P j c hc t (site.amplitude^par.η) (some T) := by
+  classical
+  intro inverse
+  obtain ⟨cost,nn,use⟩ :=
+    (exists_material_ordinary_kernel_uniform_series_mode (n:=n) (M:=M) (Vg:=S) (qFrame:=qFrame) true).choose_spec
+      floor cap lower upper
+  refine ⟨cost,nn,?_⟩
+  intro stage par site own R E₀ trace aperture fee enter feeNN paid Clock _ step order degree slots arity shape packets halo haloNN
+    Node centers owner zone ratio draw safe std gauss band i slot key atoms l P N j c t pt hc T
+  let a:Node:=⟨band,i,key,l⟩
+  have hcTarget : c∈(site.chart (own i.val)).target:=N.inside (P.inDomain hc)
+  have self : a∈zone a := by
+    unfold zone chargedVisibleClusterZone
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,(site.chart (own i.val)).map_target hcTarget,?_,?_⟩
+    · change (site.chart (own i.val)) ((site.chart (own i.val)).symm c)∈P.window
+      rw [(site.chart (own i.val)).right_inv hcTarget]
+      exact hc
+    · change dist c ((site.chart (own i.val)) ((site.chart (own i.val)).symm c))≤halo
+      rwa [(site.chart (own i.val)).right_inv hcTarget,dist_self]
+  have separated : Endpoint.SpectralSeparated (P.fieldRatio j c t) (site.amplitude^par.η) :=
+    Endpoint.spectralSeparated_of_not_failure (safe a self)
+  have paidSection := (trace i.val).section_price_at_sample (anchors:=installedBank) enter feeNN paid j c hc t
+  have rank := OriginalRadialRoomTrace.sheet_kernel_dimension (anchors:=installedBank)
+    (OriginalRadialRoomTrace.forget_section (anchors:=installedBank) (trace i.val)) j c hc t
+  refine ⟨paidSection,use P (std i) j c hc t (Real.rpow_pos_of_pos site.positive _) separated (gauss i) T ?_⟩
+  intro f annihilates
+  apply apply_mixedStressRangeSection
+  exact P.ordinary_left_annihilator_mem_range j c hc t rank f annihilates
+
 theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [DecidableEq L]
     (installedBank:cbk.Anchors δ₁ δpos δsmall)
     (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
@@ -8629,38 +8701,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [Dec
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
       let T:=mixedStressRangeSection N.stress (N.row c) ((P.original j).frequency pt)
       ‖T‖≤fee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse cost P j c hc t (site.amplitude^par.η) (some T) := by
-  classical
   intro inverse
-  obtain ⟨cost,nn,use⟩ :=
-    (exists_material_ordinary_kernel_uniform_series_mode (n:=n) (M:=M) (Vg:=S) (qFrame:=qFrame) true).choose_spec
-      floor cap lower upper
+  obtain ⟨cost,nn,read⟩:=prepaid_charged_scheduled_node_kernel_tapes installedBank floor cap lower upper
   refine ⟨cost,nn,?_⟩
-  intro stage par site own R E₀ trace aperture fee enter feeNN paid step order degree slots arity shape packets halo haloNN
-    Node centers owner zone ratio draw safe std gauss band i slot key atoms l P N j c t pt hc T
-  let a:Node:=⟨band,i,key,l⟩
-  have hcTarget : c∈(site.chart (own i.val)).target:=N.inside (P.inDomain hc)
-  have self : a∈zone a := by
-    unfold zone chargedVisibleClusterZone
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _,(site.chart (own i.val)).map_target hcTarget,?_,?_⟩
-    · change (site.chart (own i.val)) ((site.chart (own i.val)).symm c)∈P.window
-      rw [(site.chart (own i.val)).right_inv hcTarget]
-      exact hc
-    · change dist c ((site.chart (own i.val)) ((site.chart (own i.val)).symm c))≤halo
-      rwa [(site.chart (own i.val)).right_inv hcTarget,dist_self]
-  have separated : Endpoint.SpectralSeparated (P.fieldRatio j c t) (site.amplitude^par.η) :=
-    Endpoint.spectralSeparated_of_not_failure (safe a self)
-  have paidSection := (trace i.val).section_price_at_sample (anchors:=installedBank) enter feeNN paid j c hc t
-  have rank := OriginalRadialRoomTrace.sheet_kernel_dimension (anchors:=installedBank)
-    (OriginalRadialRoomTrace.forget_section (anchors:=installedBank) (trace i.val)) j c hc t
-  refine ⟨paidSection,use P (std i) j c hc t (Real.rpow_pos_of_pos site.positive _) separated (gauss i) T ?_⟩
-  intro f annihilates
-  apply apply_mixedStressRangeSection
-  exact P.ordinary_left_annihilator_mem_range j c hc t rank f annihilates
+  intro stage par site own R E₀ trace aperture fee enter feeNN paid
+  exact read par own R E₀ trace enter feeNN paid (Clock:=Fin 2)
+
+#print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_scheduled_node_kernel_tapes
 
 #print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes
-
-
 
 /-- This independent observer is selected from the actual sampler, the
 canonical block grade, and the two native operator rectangles. There is
@@ -10420,17 +10469,22 @@ theorem ReachedGaussianPartition.charged_band_primary_analytic_clone
       (law (owner x)) (body (owner x)) radius x)
     (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
     (order p:ℕ) (C:ℝ) {stage:ℕ} (par P:PhysicalFeedbackParameters n stage)
-    {x:ℝ} (coarse:blockExponent stage≤x) (scale:2*P.β/blockExponent stage=2*par.β/x)
+    {x y:ℝ} (coarse:blockExponent stage≤x)
+    (band:y=blockExponent stage ∨ y=blockExponent stage+2*P.β) (scale:2*P.β/y=2*par.β/x)
     (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d jac:ℝ) (c:X) :
-    E₀.chargedBandPrimaryFrom R first order p C P (x:=blockExponent stage) (Or.inl rfl) i a d jac c =
+    E₀.chargedBandPrimaryFrom R first order p C P (x:=y) band i a d jac c =
       E₀.chargedBandPrimaryAtExponent R first order p C par coarse i a d jac c := by
   let G:=E₀.gaussian R order i
   have same (a b:ℝ) (equal:a=b) (ap:0<a) (am:a<1) (bp:0<b) (bm:b<1) :
       powerGaussianFamily G a ap am=powerGaussianFamily G b bp bm:=by
     subst b
     rfl
+  have cy:blockExponent stage≤y:=by
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [P.beta_pos]
   unfold ReachedGaussianPartition.chargedBandPrimaryFrom ReachedGaussianPartition.chargedBandPrimaryAtExponent
-  rw [same (2*P.β/blockExponent stage) (2*par.β/x) scale]
+  rw [same (2*P.β/y) (2*par.β/x) scale (physical_band_radius_above_coarse P cy).1
+    (physical_band_radius_above_coarse P cy).2.1 (physical_band_radius_above_coarse par coarse).1
+    (physical_band_radius_above_coarse par coarse).2.1]
 
 /-- The analytic read uses exactly the original physical admission, so
 one does not reopen the angular event or weaken the tube aperture. -/
@@ -10457,24 +10511,27 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
     (inventory:installedBank.RadialAngularInventory degree observer coord angleCost)
     {site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {own:M→L} {stage:ℕ}
-    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    (par physicalPar:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    (radiusEq:r*site.amplitude^physicalPar.β=r*h^par.β)
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
       site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
+      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*site.amplitude^physicalPar.β) xm}
     (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
     (order p N J slots gridOrder:ℕ) (observes:N≤observer stage) (shape:N+p+5≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:L,Fintype.card (installedBank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
     (values:∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
-      (R xm).packet.PolynomialGaussianBounds (r*h^par.β) rate value ∧
+      (R xm).packet.PolynomialGaussianBounds (r*site.amplitude^physicalPar.β) rate value ∧
       (compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤mass ∧
       ∀a,((R xm).packet.density a:ℝ)≤mass)
     (w v:{s:ℝ//0<s}) (withinRoom:(v:ℝ)≤w) (bumps:E₀.PhysicalBumps R w)
     (siteSmall:(site.scale:ℝ)≤1) (one:(w:ℝ)≤1)
     (sources:∀k≤J,∀i:↥E₀.labels,∀a,WeightedJetBound (J-k) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^k • (E₀.sharedTargetsFrom R first order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
-    (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (x xPhys:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (coarse:blockExponent stage≤xPhys) (sameν:2*par.β/x=2*physicalPar.β/xPhys)
+    (clock:h^x=site.amplitude^xPhys)
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
     (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
@@ -10485,7 +10542,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
     (packets:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→
       RadialFixedMomentPacket (arity i) (degree stage) slots)
-    (reserve:(r*h^par.β)^(degree stage+1)*physicalMomentPairFee site.atlas
+    (reserve:(r*site.amplitude^physicalPar.β)^(degree stage+1)*physicalMomentPairFee site.atlas
       ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage)
       (∑o:L,Fintype.card (installedBank.Label o true)) par rate value mass (angleCost stage) coord positive fees
       ≤εobs*h^(9/8:ℝ))
@@ -10504,12 +10561,16 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
       let lattice:=((step:ℝ)/Real.sqrt (h^x))^gridOrder
       material*cont+(material+lattice)*grid≤
          εobs*h^(9/8+(N:ℝ)*(blockExponent stage/2+par.β))) :
-    let d:{v:ℝ//0<v}:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let d:{v:ℝ//0<v}:=⟨Real.sqrt (site.amplitude^xPhys),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let prim:=fun i:↥E₀.labels=>E₀.chargedGridPrimaryFrom R first order p scalar par band i (d:ℝ) step
     let atoms:=fun i l=>E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
-    let Address:=Σ i:↥E₀.labels,Σ l:Fin (Fintype.card (E₀.chargedGridIndex R i step)),
-      Fin (atoms i l).count
-    let original:=fun a:Address=>(atoms a.1 a.2.1).weightField (prim a.1 a.2.1)
+    let ix:=fun i:↥E₀.labels=>Fintype.equivFin (E₀.chargedGridIndex R i step)
+    let Station:=Σ i:↥E₀.labels,E₀.chargedGridIndex R i step
+    let nativeAtoms:=fun a:Station=>atoms a.1 (ix a.1 a.2)
+    let Address:=Σ a:Station,Fin (nativeAtoms a).count
+    let original:=fun a:Address=>(nativeAtoms a.1).weightField
+      (E₀.chargedBandPrimaryAtExponent R first order p scalar physicalPar coarse a.1.1 a.1.2.1
+        d (((step:ℝ)/(d:ℝ))^n) (physicalLatticeSite (step:ℝ) a.1.2.2.val))
       (fun _=>(d:ℝ)^2)
     ∀ (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
       (imag:∀a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a)))
@@ -10517,18 +10578,20 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     (∀o:L,let ob:=site.chart o
       ForcingJet N b ob.target (site.obs o)
         (fun z=>∑a:Address,chartTensorField ob
-          (gramChange (W:=original a) (U:=replacement a) a.2.2 (slot a)) z) changeFee) →
+          (gramChange (W:=original a) (U:=replacement a) a.2 (slot a)) z) changeFee) →
     3*εobs*h^(9/8:ℝ)+changeFee≤total →
     let mean:=E₀.triangleMeanFrom R first order p scalar (d:ℝ)
     let P:=chargedReturnedBand replacement slot imag mean
     PhysicalBand.Priced site (P.defect site first.tensorField) N d total ∧
       PhysicalBand.Priced site (PhysicalBand.renormalize (P.defect site first.tensorField) total) N d 1 := by
   classical
-  intro d prim atoms Address original replacement slot imag b width changeFee total totalPos exactGram spent mean P
-  have earth:=inventory.primary_retuned_return_on_registered_atoms_from_spatial_parts
-    (bank:=installedBank) par hp E₀ first order p N J slots gridOrder observes shape scalar rate value mass positive
+  intro d prim atoms ix Station nativeAtoms Address original replacement slot imag b width changeFee total totalPos exactGram spent mean P
+  have source:=inventory.primary_retuned_return_on_registered_atoms_from_spatial_parts
+    (bank:=installedBank) par hp radiusEq E₀ first order p N J slots gridOrder observes shape scalar rate value mass positive
     εobs fees counted trace values w v withinRoom bumps siteSmall one sources x band admitted floor
     within step mesh arity layout packets reserve joint gaussian massOne hOne charts cover spatial
+  have earth:=source
+  simp only [clock] at earth
   have paid : PhysicalBand.Priced site (P.defect site first.tensorField) N d total := by
     intro o
     let ob:=site.chart o
@@ -10537,22 +10600,34 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     have inside:site.obs o⊆ob.target :=fun _ hz=>(interior_subset (here hz)).1
     let sampled:=fun z:X=>∑i:↥E₀.labels,∑l,(atoms i l).diagonal (prim i l) ob z
     let correction:=fun z:X=>∑a:Address,chartTensorField ob
-      (gramChange (W:=original a) (U:=replacement a) a.2.2 (slot a)) z
-    have originalSum (z:X) :sampled z=∑a:Address,bandGram (original a) a.2.2 ob z := by
+      (gramChange (W:=original a) (U:=replacement a) a.2 (slot a)) z
+    have originalSum (z:X) :sampled z=∑a:Address,bandGram (original a) a.2 ob z := by
       dsimp only [sampled,Address]
+      rw [Fintype.sum_sigma]
+      change (∑i:↥E₀.labels,_)=(∑a:Σ i:↥E₀.labels,E₀.chargedGridIndex R i step,_)
       rw [Fintype.sum_sigma]
       apply Finset.sum_congr rfl
       intro i _
-      rw [Fintype.sum_sigma]
-      apply Finset.sum_congr rfl
-      intro l _
-      unfold OriginalAngularAtoms.diagonal
-      apply Finset.sum_congr rfl
-      intro a _
-      rfl
+      calc
+        _ = ∑a:E₀.chargedGridIndex R i step,(atoms i (ix i a)).diagonal (prim i (ix i a)) ob z :=
+          ((ix i).sum_comp (fun l=>(atoms i l).diagonal (prim i l) ob z)).symm
+        _ = _ := by
+          apply Finset.sum_congr rfl
+          intro a _
+          have samePrim:prim i (ix i a)=E₀.chargedBandPrimaryAtExponent R first order p scalar physicalPar coarse
+              i a.1 d (((step:ℝ)/(d:ℝ))^n) (physicalLatticeSite (step:ℝ) a.2.val):=by
+            dsimp only [prim,ReachedGaussianPartition.chargedGridPrimaryFrom,ix]
+            simp only [Equiv.symm_apply_apply]
+            exact E₀.charged_band_primary_analytic_clone R first order p scalar physicalPar par coarse band sameν
+              i a.1 d (((step:ℝ)/(d:ℝ))^n) (physicalLatticeSite (step:ℝ) a.2.val)
+          rw [samePrim]
+          unfold OriginalAngularAtoms.diagonal
+          apply Finset.sum_congr rfl
+          intro l _
+          rfl
     have changedSum (z:X) :sampled z+correction z=∑a:Address,bandGram (replacement a) (slot a) ob z := by
       have diff:correction z=∑a:Address,(bandGram (replacement a) (slot a) ob z-
-          bandGram (original a) a.2.2 ob z):=by
+          bandGram (original a) a.2 ob z):=by
         simp only [correction,gram_change_formula,Pi.sub_apply]
       rw [originalSum,diff,Finset.sum_sub_distrib]
       abel
