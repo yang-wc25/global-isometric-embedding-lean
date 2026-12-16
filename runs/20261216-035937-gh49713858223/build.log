@@ -1,0 +1,58 @@
+$ lake build CriticalEmbedding.Installation.TerminalChartExtensions
+[exit=0 duration=33.42s]
+⚠ [2564/2635] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2635] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2649/2649] Built CriticalEmbedding.Installation.TerminalChartExtensions (16s)
+warning: CriticalEmbedding/Installation/TerminalChartExtensions.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/TerminalChartExtensions.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/TerminalChartExtensions.lean:79:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_chart_base_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/TerminalChartExtensions.lean:80:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_compact_chart_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2649 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=2.89s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_chart_base_on_ball : ∀ {n : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] (c : M),
+  ∀ a ∈ (extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) c).target,
+    ∃ l > 0,
+      ∃ base,
+        ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤)
+            base ∧
+          Set.EqOn base (↑(extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) c).symm) (Metric.ball a l)
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_chart_base_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_compact_chart_pieces : ∀ {n : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] {X : Type u_2} [inst_3 : TopologicalSpace X]
+  (K : Set X),
+  IsCompact K →
+    ∀ (a : X → CriticalEmbedding.E n),
+      Continuous a →
+        ∀ (c : M),
+          (∀ x ∈ K, a x ∈ (extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) c).target) →
+            ∃ I C base,
+              (∀ (l : ↥I),
+                  IsCompact (C l) ∧
+                    C l ⊆ K ∧
+                      ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                          (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) (base l) ∧
+                        ∀ x ∈ C l,
+                          base l =ᶠ[nhds (a x)] ↑(extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) c).symm) ∧
+                ∀ x ∈ K, ∃ l, x ∈ C l
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_compact_chart_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
