@@ -8300,6 +8300,76 @@ theorem OriginalRadialSheetReading.measurable_momentFrequency
   (reading.reference z₀ hz).2.2.1.comp ((materialSheetKey_continuous _ _ j).measurable.comp
     (radialMomentCommonRead R.packet.sheet R.packet.arity arity shape).measurable)
 
+/-- At the actual lattice center the native sheet comparison has zero
+spatial and Jacobian errors. Its moment frequency is precisely the affine
+covector used in the placed return of that same cubature node. -/
+theorem OriginalRadialSheetReading.momentFrequency_at_paid_center
+    {i:L} {site:MixedPhysicalSite Key L n M} {xm:M} {radius:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+      (nativeRadialBodies (ordinaryBody i)) radius xm} {j:Fin R.packet.count}
+    (reading:OriginalRadialSheetReading (book:=cbk) R j)
+    (arity:Fin R.packet.count→ℕ) (shape:R.packet.arity=fun k↦arity k+1)
+    (node:radialMomentBody arity) {c:X} (active:c∈R.active) (inWindow:c∈R.packet.window) :
+    let θ:=radialMomentCommonRead R.packet.sheet R.packet.arity arity shape node
+    let field:=R.packet.original j
+    let mark:=(c,field.offset c+R.packet.samplingRadius • (R.packet.key j θ).val)
+    ∀part reg cc supplied order (d:ℝ) (width:OffsetPos) (J:ℕ),1≤J→∀rate value fee:ℝ,
+      R.packet.PolynomialGaussianBounds radius rate value →
+      (∀Z⊆R.packet.window,R.packet.JointCoefficientPrice J width Z fee) →
+      (((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency=field.frequency mark ∧
+      field.frequency mark=reading.momentFrequency c arity shape node := by
+  intro θ field mark part reg cc supplied order d width J orderPos rate value fee price joint
+  let idₓ:=ContinuousLinearMap.id ℝ X
+  have paid:=
+    (reading.reference c inWindow).2.2.2 part reg cc supplied order θ d width J orderPos
+      rate value fee price joint c active idₓ idₓ
+  have zero:‖(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency-
+      reading.momentFrequency c arity shape node‖≤0 := by
+    simpa [idₓ,θ,OriginalRadialSheetReading.momentFrequency] using paid
+  have eq:=sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm zero (norm_nonneg _)))
+  have markEq:(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency=
+      field.frequency mark:=
+    (R.divided_mark_at_return part reg cc supplied order j θ ⟨c,active⟩ d).1
+  exact ⟨markEq,markEq.symm.trans eq⟩
+
+#print axioms OriginalRadialSheetReading.momentFrequency_at_paid_center
+
+/-- Apply the one affine mark of the selected slot at its actual paid
+reference point. The transported covector is the gradient in the
+observer's owner chart, not the pencil of a newly read mark. -/
+theorem charged_affine_phase_cotangent {Idx:Type*} [Fintype Idx]
+    (site:MixedPhysicalSite Key Idx n M) (o k:Idx) (c center:X)
+    (phase:M→ℝ) (ξ:StrongDual ℝ X) (B:Set X) (op:IsOpen B)
+    (target:c∈(site.chart o).target)
+    (source:(site.chart o).symm c∈(site.chart k).source)
+    (near:(site.chart k) ((site.chart o).symm c)∈B)
+    (affine:EqOn (phase∘((site.chart k).symm:X→M)) (fun y↦ξ (y-center)) B) :
+    fderiv ℝ (phase∘((site.chart o).symm:X→M)) c=
+      ξ.comp (fderiv ℝ ((site.chart k:M→X)∘((site.chart o).symm:X→M)) c) := by
+  let e:=site.chart o
+  let f:=site.chart k
+  let cross: X→X := (f:M→X)∘(e.symm:X→M)
+  let V:=e.target ∩ (e.symm:X→M) ⁻¹' f.source
+  have openV:IsOpen V:=e.isOpen_inter_preimage_symm f.open_source
+  have inV:c∈V:=⟨target,source⟩
+  have smooth:ContDiffOn ℝ ∞ cross V:=
+    maximalTransition_contDiffOn (original_mixed_chart_maximal (site:=site) k)
+      (original_mixed_chart_maximal (site:=site) o)
+  have diff:DifferentiableAt ℝ cross c:=
+    (smooth.contDiffAt (openV.mem_nhds inV)).differentiableAt (by simp)
+  have compatible:∀ᶠ y in 𝓝 c,cross y∈B:=diff.continuousAt (op.mem_nhds near)
+  have same:(phase∘(e.symm:X→M))=ᶠ[𝓝 c]fun y↦ξ (cross y-center):=by
+    filter_upwards [openV.mem_nhds inV,compatible] with y hy hz
+    have eq:=affine hz
+    change phase (f.symm (f (e.symm y)))=ξ (cross y-center) at eq
+    rwa [f.left_inv hy.2] at eq
+  have atRef:HasFDerivAt (fun y:X↦ξ (y-center)) ξ (cross c):=by
+    simpa only [ContinuousLinearMap.comp_id] using
+      ξ.hasFDerivAt.comp (cross c) ((hasFDerivAt_id (cross c)).sub_const center)
+  exact same.fderiv_eq.trans (atRef.comp c diff.hasFDerivAt).fderiv
+
+#print axioms charged_affine_phase_cotangent
+
 private theorem four_registered_occurrences_mass {Letter : Type*} [DecidableEq Letter]
     (sign : Fin 4 → Fin 3) (letters : Fin 4 → Letter) :
     let word := quarticOccurrenceWord sign letters
@@ -8720,17 +8790,15 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
       (shape : ∀ a,(R a).packet.arity=fun j ↦ arity a j+1)
       (wave : Letter → ℝ)
       (wavePaid:∀ k,wave k∈Icc (h₀^(blockExponent stage+2*par.β)) (h₀^blockExponent stage))
-      (centers : Letter → X) (halo : ℝ)
+      (centers : Letter → X) (centerIn : ∀k,centers k∈(R k).packet.window) (halo : ℝ)
       (coord : Letter → Letter → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X),
       let zone := chargedVisibleClusterZone site.chart own centers (fun a ↦ (R a).packet.window) halo
       let ref := fun a k ↦ (site.chart (own k)) ((site.chart (own a)).symm (centers a))
       let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
       let chartRead := fun a k ↦ if a=k then idv else
         if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
-      let freq := fun a k ↦ if ref a k ∈ (R k).packet.window then
-        fun t : radialMomentBody (arity k) ↦ chartRead a k
-          (((trace k).registered_sheet (anchors:=bank) (sheet k)).momentFrequency (ref a k) (arity k) (shape k) t)
-        else fun _ ↦ 0
+      let freq := fun a k (t:radialMomentBody (arity k)) ↦ chartRead a k
+        (((trace k).registered_sheet (anchors:=bank) (sheet k)).momentFrequency (centers k) (arity k) (shape k) t)
       ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Letter), (some sg,letters) ∈ registeredClusterTests zone →
         let word := quarticOccurrenceWord sg letters
         let coeff := fun l ↦ (word l:ℝ)*(registeredWordWavelength word wave/wave l)
@@ -8751,7 +8819,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
   intro inverseBound gain hbound hg
   obtain ⟨fee,costPos,paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
   refine ⟨fee,costPos,?_⟩
-  intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape wave wavePaid centers halo
+  intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape wave wavePaid centers centerIn halo
     coord zone ref idv chartRead freq sg letters tested word coeff
   have multiple : 1 < word.support.card := (Finset.mem_filter.mp tested).2.2
   obtain ⟨a,ha,b,hb,distinct⟩ := Finset.one_lt_card.mp multiple
@@ -8761,18 +8829,15 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
     obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hk)
     exact (Finset.mem_filter.mp ((Finset.mem_filter.mp tested).2.1 i j)).2.2.1
   have va := visible a a ha ha
-  have vb := visible a b ha hb
+  have centerRead:ref a a=centers a:=
+    (site.chart (own a)).right_inv ((R a).normal.inside ((R a).packet.inDomain (centerIn a)))
   refine ⟨a,ha,b,hb,distinct,va,?_⟩
   intro frame
   refine ⟨?_,?_⟩
   · intro k
-    by_cases whereRead : ref a k ∈ (R k).packet.window
-    · simpa only [freq,if_pos whereRead] using
-        (chartRead a k).continuous.measurable.comp
-          (((trace k).registered_sheet (anchors:=bank) (sheet k)).measurable_momentFrequency
-            (ref a k) whereRead (arity k) (shape k))
-    · simpa only [freq,if_neg whereRead] using
-        (measurable_const : Measurable (fun _ : radialMomentBody (arity k) ↦ (0 : StrongDual ℝ X)))
+    exact (chartRead a k).continuous.measurable.comp
+      (((trace k).registered_sheet (anchors:=bank) (sheet k)).measurable_momentFrequency
+        (centers k) (centerIn k) (arity k) (shape k))
   · intro shift
     have capped : ‖(chartRead a b).symm.toContinuousLinearMap‖ ≤ inverseBound := by
       dsimp only [chartRead]
@@ -8783,10 +8848,15 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
     have weights:=registeredWordWavelength_coefficients word wave pos
       (fun k _=>wavePaid k) (four_registered_occurrences_mass sg letters)
     have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
-      (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
+      (ref a a) va (centers b) (centerIn b) (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
       (coeff a) (coeff b) (weights a ha).1 (weights b hb).1 frame shift
-    simpa only [freq,if_pos va,if_pos vb,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
-      OriginalRadialSheetReading.momentFrequency,map_smul] using raw
+    let readA:=(trace a).registered_sheet (anchors:=bank) (sheet a)
+    have centerJet:
+        frozen_mean_jet (R a).normal (readA.frozen.mark,readA.frozen.action) (centers a)=
+          frozen_mean_jet (R a).normal (readA.frozen.mark,readA.frozen.action) (ref a a) :=
+      congrArg (frozen_mean_jet (R a).normal (readA.frozen.mark,readA.frozen.action)) centerRead.symm
+    simpa only [freq,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
+      OriginalRadialSheetReading.momentFrequency,map_smul,centerJet] using raw
 
 theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets [DecidableEq L]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
@@ -8834,9 +8904,8 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
         let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
         let chartRead := fun a k ↦ if a=k then idv else
           if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
-        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
-          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
-            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let rf := fun a k (t:radialMomentBody (arity k.2.1)) ↦
+          chartRead a k ((reading k).momentFrequency (centers k) (arity k.2.1) (shape k.2.1) t)
         ∃ packets : ∀ t:Clock,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
           let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
           (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
@@ -8867,11 +8936,15 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
   have c₂ : 0 ≤ cost₂ := mul_nonneg pair.property p₂
   let one : ℝ≥0 := ⟨cost₁,c₁⟩
   let two : ℝ≥0 := ⟨cost₂,c₂⟩
+  have centerIn (a:Node):centers a∈(R a.2.1.val).packet.window:=by
+    apply (R a.2.1.val).subset
+    apply ((E₀.buffer a.2.1.val).2 ?_).1
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
   have original (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node)
       (ok : (some sg,letters) ∈ registeredClusterTests zone) :=
     mixedPrice stage par h₀ site.positive site.small thin owner (fun a : Node ↦ a.2.1.val)
       (fun a ↦ R a.2.1.val) (fun a ↦ trace a.2.1.val) ticket (fun a ↦ arity a.2.1)
-      (fun a ↦ shape a.2.1) wave wavePaid centers halo coord sg letters ok
+      (fun a ↦ shape a.2.1) wave wavePaid centers centerIn halo coord sg letters ok
   let first := fun e : QuarticStratumTest Node ↦ match e.1 with
     | none => e.2 0
     | some s => if ok : (some s,e.2) ∈ registeredClusterTests zone then (original s e.2 ok).choose else e.2 0
@@ -8883,18 +8956,11 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
     | none => h₀^blockExponent stage
     | some sg => registeredWordWavelength (quarticOccurrenceWord sg e.2) wave
   have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
-    by_cases vis : ref (first e) k ∈ (R k.2.1.val).packet.window
-    · simpa only [rf,if_pos vis] using (chartRead (first e) k).continuous.measurable.comp
-        ((reading k).measurable_momentFrequency (ref (first e) k) vis (arity k.2.1) (shape k.2.1))
-    · simp only [rf,if_neg vis]
-      exact measurable_const
+    exact (chartRead (first e) k).continuous.measurable.comp
+      ((reading k).measurable_momentFrequency (centers k) (centerIn k) (arity k.2.1) (shape k.2.1))
   have singles (a : Node) : (mass a).real (spectralFailure (ratio a) (h₀^par.η)) ≤ one := by
-    have centerIn : centers a ∈ (R a.2.1.val).packet.window := by
-      apply (R a.2.1.val).subset
-      apply ((E₀.buffer a.2.1.val).2 ?_).1
-      exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
     have paid := (trace a.2.1.val).ordinary_moment_word_cost (bank:=bank) par site.positive site.small
-      rp (ticket a) (arity a.2.1) (shape a.2.1) (centers a) centerIn
+      rp (ticket a) (arity a.2.1) (shape a.2.1) (centers a) (centerIn a)
     have sheetBound := (upper (arity a.2.1) (count a.2.1) (within a.2.1) (ticket a)).1
     have quota : 0 ≤ bank.ordinaryRatioBudget/r :=
       div_nonneg (zero_le_one.trans bank.ordinaryRatioBudget_spec.1) rp.le
@@ -9905,9 +9971,8 @@ def OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw [DecidableEq L]
         let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
         let chartRead := fun a k ↦ if a=k then idv else
           if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
-        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
-          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
-            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let rf := fun a k (t:radialMomentBody (arity k.2.1)) ↦
+          chartRead a k ((reading k).momentFrequency (centers k) (arity k.2.1) (shape k.2.1) t)
         ∃ packets : ∀ t:Clock,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
           let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
           (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
@@ -9978,9 +10043,8 @@ theorem OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw.at_paid_parti
         else ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
       (∀a k,k∈zone a→∀ξ:StrongDual ℝ X,chartRead a k ξ=
         ξ.comp (fderiv ℝ ((site.chart (owner k):M→X) ∘ ((site.chart (owner a)).symm:X→M)) (center a))) ∧
-      let rf:=fun a k↦if ref a k ∈ (R k.2.1.val).packet.window then
-        fun t:radialMomentBody (arity k.2.1)↦chartRead a k
-          ((reading k).momentFrequency (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _↦0
+      let rf:=fun a k (t:radialMomentBody (arity k.2.1))↦chartRead a k
+        ((reading k).momentFrequency (center k) (arity k.2.1) (shape k.2.1) t)
       let wave:=fun a:Node↦h^(x a.1)
       ∃ packets:∀ t:Clock,∀ v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
         let selected:=fun a:Node↦(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
