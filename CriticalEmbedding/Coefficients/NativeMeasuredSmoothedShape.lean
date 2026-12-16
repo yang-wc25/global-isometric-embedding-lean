@@ -28002,13 +28002,30 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 /-- The original marked room retains an independently paid high spatial observation. -/
+/-- The native row payment identifies the exact book used before the
+first physical amplitude. The initial row coefficient is the existing
+quote value, and the order-dependent inverse and joint bill are unchanged
+by reaching a room. -/
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityObserverBaseline
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    (density:Option (ℕ→ℝ×ℝ)) (observeAll:Bool) (rowFee inverseFee:ℕ→ℝ)
+    (order:ℕ→ℕ) : Prop :=
+  match density with
+  | none=>True
+  | some bill =>
+      rowFee 0=max 1 (tol+quote.Kfast+quote.η) ∧
+      ∀ (law:quote.AngularStageLaw (anchors:=anchors) observeAll) (cash:anchors.PrepaidGaussianBounds 3) (k:ℕ),
+        bill k=quote.densityObserverBill law cash (order k) (rowFee k) ∧
+        inverseFee k=(quote.densityObserverTariffs law cash (order k)).2.2
+
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWithRowPricesAndObserver
     (keepRows : Bool) (rowCost inverseCost observerCost observerInverseCost : ℕ → ℝ) (observer : ℕ→ℕ)
     (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
     (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) (keepSection:Bool:=false)
-    (density : Option (ℕ → ℝ × ℝ) := none) : Prop :=
+    (density : Option (ℕ → ℝ × ℝ) := none) (observeAll:Bool:=false) : Prop :=
+    quote.DensityObserverBaseline density observeAll observerCost observerInverseCost observer ∧
     let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
     let R₀:=max 1 (tol+quote.Kfast+quote.η)
     let host₀:=max (max anchors.stemBudget (max R₀ R₀)) 2
@@ -28225,7 +28242,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
     (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ)
     (keepSection:Bool) {density:Option (ℕ→ℝ×ℝ)}
-    (paid:quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    (paid:quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observeAll:=true) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun _ _=>MaterialAngularScales true r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -28233,14 +28250,14 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     smoothFout requestCaps guard gpos starts L α₀ flight)
     (angularAt:ℕ→ℝ→ℝ) (within:∀ j:ℕ,∀ h:ℝ,0<h →
       h≤installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
-    quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observeAll:=true) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
     smoothFout requestCaps guard gpos starts L α₀ flight := by
-  obtain ⟨slow,joint,unit,zeroS,zeroJ,zeroU,slowOne,slot,member,centers⟩:=paid
-  refine ⟨slow,joint,unit,zeroS,zeroJ,zeroU,slowOne,slot,member,?_⟩
+  obtain ⟨samePrice,slow,joint,unit,zeroS,zeroJ,zeroU,slowOne,slot,member,centers⟩:=paid
+  refine ⟨samePrice,slow,joint,unit,zeroS,zeroJ,zeroU,slowOne,slot,member,?_⟩
   intro center
   obtain ⟨small,budget,positive,first,same,table,points⟩:=centers center
   refine ⟨small,budget,positive,first,same,table,?_⟩
@@ -28693,7 +28710,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     ∃ rowCost inverseCost observerCost obsInverse : ℕ → ℝ,
       rowCost 0 = max 1 (tol + quote.Kfast + quote.η) ∧ inverseCost 0 = quote.K ∧
       let use := fun (keepRows:Bool) (density:Option (ℕ → ℝ × ℝ)) =>
-        quote.QuarticStagesSelectingWithRowPricesAndObserver (observerCost:=observerCost) (observerInverseCost:=obsInverse) (observer:=observer)
+        quote.QuarticStagesSelectingWithRowPricesAndObserver (observeAll:=sampleAll) (observerCost:=observerCost) (observerInverseCost:=obsInverse) (observer:=observer)
           (keepRows:=keepRows) (keepSection:=keepSection) (density:=density) (rowCost:=rowCost) (inverseCost:=inverseCost)
           (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
           (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
@@ -28750,7 +28767,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     cases keepDensity
     · exact paid
     · exact ⟨densityBill,paid⟩
-  intro keepRows J₀ R₀ host₀ slow₀ joint₀ valueBound
+  intro keepRows
+  refine ⟨?_,?_⟩
+  · change quote.DensityObserverBaseline (if keepDensity then some densityBill else none)
+      sampleAll observerCost obsInverse observer
+    cases keepDensity
+    · trivial
+    · refine ⟨by simp only [observerCost,if_pos rfl],?_⟩
+      intro candidate candidateCash k
+      exact ⟨rfl,rfl⟩
+  intro J₀ R₀ host₀ slow₀ joint₀ valueBound
   have capNN : 0≤quote.angularCap := (quote.numbers.2.2.2.2.2.2.2.2.2.2.2).le
   let scales:=fun j:ℕ=>if j=0 then slow₀ else slow j
   let joints:=fun j:ℕ=>if j=0 then joint₀ else jointCost j
@@ -29418,7 +29444,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithRowPricesA
             ∃ rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ,
               rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
               MaterialDensitySelection keepDensity (fun density =>
-                quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+                quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observeAll:=sampleAll) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
                 (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
                 (terminalWidth:=terminalWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl)
                 (seed:=seed) (doors:=runDoors) (spray:=spray) (q:=q) (seeds:=chosenSeeds)

@@ -42902,6 +42902,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
     let use := fun (retunedScalar:ℝ) (retunedUnit:ℕ→ℕ→ℝ≥0) =>
+      quote.DensityObserverBaseline density true observerCost observerInverseCost observer ∧
       ∃ slow jointCost:ℕ→ℝ,
       let costs:=fun stage=>quote.radialStageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
       (jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
@@ -44315,7 +44316,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     (sampled:∀stage,materialWindowLoss interpolation (parAt stage) (blockExponent stage) (lossAt stage))
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     {density:Option (ℕ→ℝ×ℝ)}
-    (run:quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    (run:quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observeAll:=true) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap)
@@ -44349,7 +44350,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     cases density
     · exact ready
     · exact ⟨retunedPos,retunedUnit,ready⟩
-  obtain ⟨slow,jointCost,unit,slowZero,jointZero,_,slowOne,slot,slots,states⟩:=run
+  obtain ⟨samePrice,slow,jointCost,unit,slowZero,jointZero,_,slowOne,slot,slots,states⟩:=run
+  refine ⟨samePrice,?_⟩
   let costs:=fun stage=>quote.radialStageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
   have zeroEntry : physicalSharedDensityEntry (parAt 0) 32 atlas.radius (costs 0) (orders 0)=
       quote.initialRadialDensityEntry geometry (parAt 0):=by
@@ -45906,8 +45908,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
   unfold OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPricesAndSceneObserver at selected ⊢
   refine RadialRetunedSelection.map density.isSome quote.retunedDensityScalar ?_ selected
   intro scalarRetuned unitRetuned proved
-  obtain ⟨slow,joint,zero,stagesAt⟩:=proved
-  refine ⟨slow,joint,zero,?_⟩
+  obtain ⟨samePrice,slow,joint,zero,stagesAt⟩:=proved
+  refine ⟨samePrice,slow,joint,zero,?_⟩
   intro ceiling hceiling
   choose entry hentry consume using fun k=>purchase k (slow k) (joint k) (ceiling k) (hceiling k)
   let newCap:=fun k=>min (ceiling k) (entry k)
