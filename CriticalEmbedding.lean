@@ -1543,8 +1543,8 @@ private theorem registered_nominal_onto_of_live_kernel
 /-- The original two Haar sheets price the sublevel event of the receiver's
 physical matrix. Its arbitrary isometric kernel coordinates can be chosen
 after the cubature laws and both inverse prices have been fixed. -/
-variable (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall) in
 theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost_at_pivot
+    (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ F)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
@@ -1797,8 +1797,8 @@ noncomputable def MaterialHaarRoom.actualKernelCoordinates
 /-- A pair of actual leaves of each registered mixed test is purchased on
 the original node product. All other leaf frequencies use the same first
 reference point. The deterministic interferer can contain all those leaves. -/
-variable (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall) in
 theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price_at_pivot
+    (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall)
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
     (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
@@ -1944,8 +1944,8 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
 /-- One choice of the original positive Gaussian moment packets works on both
 charged meshes. Its ordinary ratios and all mixed determinants are evaluated
 on the same cubature nodes and original registered sheet laws. -/
-variable (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall) in
 theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets_at_pivot [DecidableEq L]
+    (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall)
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
     (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
@@ -2274,8 +2274,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_mixed_grid_packets [De
 /-- The native chart, cluster allowance and two clocks are selected on the
 same atlas before the first physical request. The charged room uses the
 caller's original moment strata and Haar law, and chooses a single packet. -/
-variable (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall) in
 theorem OriginalTerminalTemplates.Anchors.charged_packets_on_registered_budget_at_pivot [DecidableEq L]
+    (actualPos : 0 < r) (actualBook : cbk.Anchors δ₁ δpos δsmall)
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
     (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
