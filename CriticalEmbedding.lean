@@ -9393,6 +9393,135 @@ def chargedReturnedPrimary {I:Type*} [Fintype I]
       fun a↦(W (idx a)).realSmooth (slot (idx a)),
       fun a↦(W (idx a)).wavelength (slot (idx a))⟩,sampledPrimaryLabel⟩
 
+/-- Read the actual terminal signed tape and the actual sum of placed
+slow pairs on the same weighted node. This calculation is independent of
+the cardinality or endpoint of the clock list: only the genuine two
+widths, their ordering, and the original field identities enter. -/
+theorem charged_retuned_slot_local_jets
+    {S:Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor:S≃ₗ[ℝ]SymmetricSquare X)
+    {Idx:Type*} [Fintype Idx] (site:MixedPhysicalSite Key Idx n M) (o:Idx)
+    {stage ℓ:ℕ} (par:PhysicalFeedbackParameters n stage) (angle:par.η<blockExponent stage/400000)
+    (m J:ℕ) (enough:m+3≤J+1)
+    (c:X) (d b:{r:ℝ // 0<r}) (fits:(d:ℝ)≤b) (unit:(b:ℝ)≤1)
+    (ξ:StrongDual ℝ X) (freq:ℝ) (bound:‖ξ‖≤freq)
+    (O V:Set X) (openO:IsOpen O) (openV:IsOpen V) (inner:V⊆O)
+    (F D:ℕ→M→Y) (real imag:M→Y)
+    (mag:ℝ) (magNN:0≤mag)
+    (realRead:real=∑p∈Finset.range (ℓ+1),mag • F p)
+    (imagRead:imag=∑p∈Finset.range (ℓ+1),mag • D p)
+    (regular:∀p:Fin(ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val))
+    (fee solution:Fin(ℓ+1)→ℝ) (feeNN:∀p,0≤fee p) (solNN:∀p,0≤solution p)
+    (initial lift:ℝ) (init:0≤initial) (liftNN:0≤lift)
+    (visits:∀ p:Fin(ℓ+1), let e:=site.chart o
+      SlowPair J b c ξ O (F p.val ∘ (e.symm:X→M)) (D p.val ∘ (e.symm:X→M))
+        (lift*revisitBill par fee solution site.amplitude initial p))
+    (K:Submodule ℝ S) (read:X→S→L[ℝ]S) (testFee:ℝ)
+    (control:ForcingJet m b V V read testFee)
+    (kernel:∀y∈V,∀t:S,read y t∈K)
+    (dst:SchwartzMap X (K→L[ℝ]ℂ)) (terminal:ℝ) (terminalNN:0≤terminal)
+    (paidDst:∀k≤m,SchwartzMap.seminorm ℝ 0 k dst≤terminal*site.amplitude^2) :
+    let h:=site.amplitude
+    let e:=site.chart o
+    let carrier:=materialIntegerPhase (Finsupp.single () (2:ℤ))
+      (fun _ : Unit↦fun y=>ξ (y-c)) (fun _ : Unit↦(b:ℝ)^2)
+    let harmonic:=fun k:ℕ↦‖Complex.ofRealCLM‖*(max 1 (2*freq))^k+
+      (2:ℝ)^k*(max 1 (2*freq))^k*‖Complex.I‖
+    let signCost:=2*(‖Complex.reCLM‖*((2:ℝ)^m*harmonic m*((2:ℝ)^m*terminal*testFee)))*
+      ‖nativeStressTestProduct tensor‖
+    let moveCost:=(2:ℝ)^(m+3)*(‖Complex.reCLM‖+‖Complex.imCLM‖)*harmonic (m+3)*
+      ((2:ℝ)^(J+1)*revisitBase par fee solution initial lift)
+    (∀ y∈V,∀u v:X,let t:=tensor.symm (symmetricSquareProduct X u v)
+      ∃k:K,(k:S)=read y t ∧
+        (∑ p:Fin(ℓ+1),(quarticPacketComponent e u v
+          (linearStrain (I:=IM) site.σ site.reference (F p.val)) y:ℂ)+Complex.I*
+          (quarticPacketComponent e u v
+            (linearStrain (I:=IM) site.σ site.reference (D p.val)) y:ℂ))=
+        (-2:ℂ)*(carrier y*dst ((b:ℝ)⁻¹ • (y-c)) k)) →
+    (∀u v:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ V V
+      (quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference real))
+      ((mag*(signCost*h^2))*(‖u‖*‖v‖))) ∧
+    ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ V V (real ∘ (e.symm:X→M))
+      ((b:ℝ)^2*(mag*moveCost*h^(-par.η))) := by
+  intro h e carrier harmonic signCost moveCost fullSigned
+  refine ⟨?_,?_⟩
+  · intro u v
+    let t:=tensor.symm (symmetricSquareProduct X u v)
+    let N:=fun y↦quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference real) y
+    let means:Fin(ℓ+1)→QuarticMeanField n M:=fun p↦⟨F p.val,regular p⟩
+    have fieldEq : real=mag • (finiteNormalMean Finset.univ means).field := by
+      rw [realRead,←Fin.sum_univ_eq_sum_range]
+      simp only [finiteNormalMean,means,Finset.smul_sum]
+    have signal (y:X) (hy:y∈V) :
+        N y=Real.sqrt (mag^2)*(2*-(carrier y*dst ((b:ℝ)⁻¹ • (y-c))
+          ⟨read y t,kernel y hy t⟩).re) := by
+      obtain ⟨Q,Qeq,signed⟩:=fullSigned y hy u v
+      have same : Q=(⟨read y t,kernel y hy t⟩:K):=Subtype.ext Qeq
+      rw [same] at signed
+      have signedReal:=congrArg Complex.re signed
+      rw [Real.sqrt_sq_eq_abs,abs_of_nonneg magNN]
+      change quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference real) y=_
+      rw [fieldEq,primary_strain_smul site.reference _ (finiteNormalMean Finset.univ means).smooth]
+      apply congrArg (fun a:ℝ↦mag*a)
+      have sum := (finite_normal_mean_strain Finset.univ means site.reference site.σ).2
+        (e.symm y) (inverseChartTangent e y u) (inverseChartTangent e y v)
+      refine sum.trans ?_
+      change (∑ p:Fin (ℓ+1),quarticPacketComponent e u v
+        (linearStrain (I:=IM) site.σ site.reference (F p.val)) y)=_
+      norm_num [Complex.re_sum,Complex.add_re,Complex.mul_re] at signedReal ⊢
+      linarith only [signedReal]
+    have scaled:=native_registered_terminal_zoom m b c dst (terminal*h^2)
+      (mul_nonneg terminalNN (sq_nonneg _)) paidDst
+    have measured:=native_terminal_lift K openV c b unit ξ freq bound t read
+      (fun y hy↦kernel y hy t) control dst scaled N signal
+    have thin : (d:ℝ)^2≤(b:ℝ)^2:=pow_le_pow_left₀ d.property.le fits _
+    let width:{r:ℝ // 0<r}:=⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩
+    have retune:=measured.change_width (v:=width) (le_refl m) Subset.rfl Subset.rfl
+    have adjust : (width:ℝ)/(b:ℝ)^2≤1:=(div_le_one (sq_pos_of_pos b.property)).mpr thin
+    simp only [max_eq_left adjust,one_pow,one_mul,Real.sqrt_sq_eq_abs,abs_of_nonneg magNN] at retune
+    apply retune.increase
+    have stressBound : ‖t‖≤‖nativeStressTestProduct tensor‖*(‖u‖*‖v‖):=
+      native_stress_test_bound tensor u v
+    let core:=2*(‖Complex.reCLM‖*((2:ℝ)^m*harmonic m*((2:ℝ)^m*terminal*testFee)))
+    have non : 0≤core := by
+      have testNN:=control.budget.2.1
+      dsimp only [core,harmonic]
+      positivity
+    calc
+      _ = (mag*(core*h^2))*‖t‖ := by dsimp only [core,harmonic];ring
+      _ ≤ (mag*(core*h^2))*(‖nativeStressTestProduct tensor‖*(‖u‖*‖v‖)) :=
+        mul_le_mul_of_nonneg_left stressBound (mul_nonneg magNN (mul_nonneg non (sq_nonneg _)))
+      _ = _ := by dsimp only [core,signCost];ring
+  · have aggregate:=slow_visits par angle fee solution feeNN solNN initial lift init liftNN
+      site.positive site.small e F D b c ξ openO visits
+    have weight : ForcingJet (J+1) b O O (fun _↦mag) mag := by
+      simpa only [Real.norm_eq_abs,abs_of_nonneg magNN] using
+        (ForcingJet.const (N:=J+1) (ell:=b) (U:=O) (Z:=O) mag)
+    have pair:=slowPair_material_scalar openO (fun _↦mag) weight aggregate.2.1
+    have fr : (real ∘ (e.symm:X→M)) =
+        (fun y↦mag • ((∑ p∈Finset.range (ℓ+1),F p) ∘ (e.symm:X→M)) y) := by
+      rw [realRead]
+      funext y
+      simp only [Function.comp_apply,Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
+    have im : (imag ∘ (e.symm:X→M)) =
+        (fun y↦mag • ((∑ p∈Finset.range (ℓ+1),D p) ∘ (e.symm:X→M)) y) := by
+      rw [imagRead]
+      funext y
+      simp only [Function.comp_apply,Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
+    rw [←fr,←im] at pair
+    have result := (native_charged_slow_position (m+3) J enough b unit c ξ freq bound openO
+      (real ∘ (e.symm:X→M)) (imag ∘ (e.symm:X→M)) _ pair).1
+    refine ⟨result.smooth.mono inner,result.budget.1.mono inner,?_,?_⟩
+    · convert result.budget.2.1 using 1
+      dsimp only [moveCost,harmonic]
+      ring
+    · intro k hk y hy
+      refine (result.budget.2.2 k hk y (inner hy)).trans_eq ?_
+      dsimp only [moveCost,harmonic]
+      ring
+
+#print axioms charged_retuned_slot_local_jets
+
 /-- Observe the exact placed real slot in the original chart and sum its
 prices over the same charged support. The two local jets are purchased on
 the placed field, not on a new representative. The raw per-clock totals
