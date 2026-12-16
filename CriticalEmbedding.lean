@@ -5145,57 +5145,426 @@ theorem ReachedGaussianPartition.place_first_material_return
 
 #print axioms ReachedGaussianPartition.place_first_material_return
 
+/-- Charge the actual first outgoing native residual, at the unchanged
+node and with all four profiles from its one frozen solve. The reference
+field is a second read of those profiles, using the old cutoff, not a
+second solution. -/
+theorem MaterialHaarRoom.first_material_actual_outgoing_price
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j)) (d b w:OffsetPos)
+    (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (short:(d:ℝ)≤1)
+    (J k l:ℕ) (hl:l≤J) {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ:X→ℝ) (ampFee cutFee projFee V:ℝ) (nonneg:0≤V)
+    (amp:ForcingJet (J+1) b univ univ α ampFee)
+    (gate:ForcingJet J w univ univ χ cutFee) (support:tsupport χ⊆Z)
+    (proj:ForcingJet J b O Z (fun x↦metricKernelProjection (N.metric x) (N.row x)) projFee)
+    (A B:SchwartzMap X ℂ) (a b₀:SchwartzMap X (StrongDual ℝ X))
+    (plain actual:SchwartzMap X ((N.row c).ker→L[ℝ]ℂ))
+    (readPlain:∀ y q,plain y q= -P.ordinaryDoubleKernelRemainder j c y t q d A B a b₀ χ)
+    (readActual:∀ y q,actual y q= -P.ordinaryDoubleKernelRemainder j c y t q d A B a b₀
+      (fun x↦α x*χ x)) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let β := field.angular.right pt
+    let C := (2:ℝ)^(3*J)*ampFee*cutFee*projFee*‖contractionKernelCovectorOperator N.stress.toLinearMap‖
+    let cost := 2*V*(ordinaryTapeComplexPrice k J A+ordinaryTapeComplexPrice k J B)+
+      (n:ℝ)*‖Complex.ofRealCLM‖*(ordinaryTapeRealPrice k (J+1) a+ordinaryTapeRealPrice k (J+1) b₀)
+    let rect := (2:ℝ)^k*((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X ((N.row c).ker→L[ℝ]ℂ))) plain
+    ‖β‖≤V →
+    SchwartzMap.seminorm ℝ k l actual≤(2:ℝ)^J*ampFee*rect+C*((d:ℝ)/(b:ℝ))*cost := by
+  intro field pt β C cost rect right
+  let Π := fun x ↦ metricKernelProjection (N.metric x) (N.row x)
+  let x := fun y:X ↦ c+(d:ℝ) • y
+  let F := fun (q:(N.row c).ker) (v:X) (r:StrongDual ℝ X) ↦
+    (mixedStressCovector N.stress (fderiv ℝ α (x v)) r (Π (x v) q.val):ℂ)
+  let cross := fun (q:(N.row c).ker) (v:X) ↦ (χ (x v):ℂ) *
+    ((d:ℂ)*(A v*(F q v (β 0)+Complex.I*F q v (β 1))+
+      B v*(F q v (β 0)-Complex.I*F q v (β 1)))+
+      (d:ℂ)^2*(F q v (a v)+Complex.I*F q v (b₀ v)))
+  have billNN : 0≤C*((d:ℝ)/(b:ℝ))*cost := by
+    have aNN := amp.budget.2.1
+    have cNN := gate.budget.2.1
+    have pNN := proj.budget.2.1
+    have dNN := div_nonneg d.property.le b.property.le
+    have nA := ordinaryTapeComplexPrice_nn k J A
+    have nB := ordinaryTapeComplexPrice_nn k J B
+    have na := ordinaryTapeRealPrice_nn k (J+1) a
+    have nb := ordinaryTapeRealPrice_nn k (J+1) b₀
+    dsimp only [C,cost]
+    positivity
+  have lower : ForcingJet J b univ univ α ampFee := by
+    simpa only [max_eq_left (le_refl (1:ℝ)),div_self b.property.ne',one_pow,one_mul] using
+      amp.change_width (v:=b) (Nat.le_succ J) Subset.rfl Subset.rfl
+  have same (y:X) (q:(N.row c).ker) : actual y q=(α (x y):ℂ)*plain y q-cross q y := by
+    have av := (contDiffOn_univ.mp amp.smooth).differentiable (by simp) (x y)
+    have cv := (contDiffOn_univ.mp gate.smooth).differentiable (by simp) (x y)
+    have h := P.ordinary_double_kernel_first_material_remainder j c y t q d A B a b₀ α χ av cv
+    rw [readActual y q,readPlain y q,h]
+    dsimp only [x,cross,F,Π,β,pt,field]
+    ring
+  apply first_material_outgoing_seminorm c d b fit J k l hl α ampFee lower plain actual cross
+    (C*((d:ℝ)/(b:ℝ))*cost) billNN same
+  intro y q
+  exact first_material_cross_rectangle N.stress c d b w fit gateFit short J op inside α χ
+    ampFee cutFee projFee V nonneg β right q.val Π amp gate support proj A B a b₀ k l hl y
 
-/-- Spend the first material visit against the same full profile budget,
-including lower scalar requests in the unweighted proxy rectangle. The
-cost of α is fixed before the state; the thin remainder is not estimated
-using a false monotonicity of individual Schwartz seminorms. -/
-theorem first_material_profile_budget
-    {K:Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
-    (c:X) (d b:OffsetPos) (fit:(d:ℝ)≤(b:ℝ)) (need J k l:ℕ)
-    (jNeed:J≤need) (kJ:k≤J) (lJ:l≤J) (α:X→ℝ) (A Cplain Ccross T R budget:ℝ)
-    (amp:ForcingJet need b univ univ α A)
-    (pNN:0≤Cplain) (cNN:0≤Ccross) (tNN:0≤T) (rNN:0≤R) (bNN:0≤budget)
-    (plain actual:SchwartzMap X (K→L[ℝ] ℂ)) (cross:K→X→ℂ)
-    (same:∀ y q,actual y q=(α (c+(d:ℝ)•y):ℂ)*plain y q-cross q y)
-    (plainPaid:∀ k'≤k,∀ l'≤J,SchwartzMap.seminorm ℝ k' l' plain≤
-      Cplain*((d:ℝ)/b+T)*R*budget)
-    (paid:∀ y q,ContDiffAt ℝ l (cross q) y ∧
-      (1+‖y‖)^k*‖iteratedFDeriv ℝ l (cross q) y‖≤
-        (Ccross*((d:ℝ)/b)*R*budget)*‖q‖) :
+#print axioms MaterialHaarRoom.first_material_actual_outgoing_price
+
+/-- The original physical first cutoff times either covector has width
+power four. Remove the carrier only while reading the prepaid order-zero
+envelopes and rotate the two *same* covectors back at the same point. -/
+theorem first_material_raw_covector_position
+    (c : X) (d : OffsetPos) (β : Fin 2→StrongDual ℝ X) (χ : X→ℝ)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    (phase : X→ℂ) {grade : ℕ} {w : OffsetPos} {O : Set X} {V Cχ bill : ℝ}
+    (op : IsOpen O) (fits : (d:ℝ)≤(w:ℝ)) (small : (d:ℝ)≤1) (right : ‖β‖≤V)
+    (gate : ForcingJet (grade+1) w O O χ Cχ)
+    (profiles : RegisteredProfileCosts grade 0 A B a b ((d:ℝ)^3*bill))
+    (x : X) (hx : x∈O) (unit : ‖phase x‖≤1) :
+    let cov := ordinaryReturnCovectors c d β phase A B a b
+    let price := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+      (registeredFineGatedPrice 0 Cχ ‖(1:ℂ)‖ V*(d:ℝ)^4*bill)
+    ‖χ x • (cov x).1‖ ≤ price ∧ ‖χ x • (cov x).2‖ ≤ price := by
+  intro cov price
+  let slow := ordinaryReturnCovectors c d β (fun _ ↦ 1) A B a b
+  let C := registeredFineGatedPrice 0 Cχ ‖(1:ℂ)‖ V*(d:ℝ)^4*bill
+  obtain ⟨_,pr,pi⟩ := registered_fine_slow_cov c d β χ A B a b
+    (J:=0) op (Nat.zero_le _) fits small right gate profiles
+  have real : ‖χ x • (slow x).1‖≤C := by
+    simpa only [slow,C,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      pr.budget.2.2 0 (by omega) x hx
+  have imag : ‖χ x • (slow x).2‖≤C := by
+    simpa only [slow,C,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      pi.budget.2.2 0 (by omega) x hx
+  have cNN : 0≤C := (norm_nonneg _).trans real
+  have re : |(phase x).re|≤‖Complex.reCLM‖ := by
+    have raw := (Complex.reCLM.le_opNorm (phase x)).trans
+      (mul_le_of_le_one_right (norm_nonneg _) unit)
+    simpa only [Complex.reCLM_apply,Real.norm_eq_abs] using raw
+  have im : |(phase x).im|≤‖Complex.imCLM‖ := by
+    have raw := (Complex.imCLM.le_opNorm (phase x)).trans
+      (mul_le_of_le_one_right (norm_nonneg _) unit)
+    simpa only [Complex.imCLM_apply,Real.norm_eq_abs] using raw
+  have rotate : cov x=((phase x).re • (slow x).1+(-(phase x).im) • (slow x).2,
+      (phase x).im • (slow x).1+(phase x).re • (slow x).2) := by
+    let y := (d:ℝ)⁻¹ • (x-c)
+    exact registered_harmonic_profile_rotation (d:ℝ) (phase x) (A y) (B y) β (a y) (b y)
+  have both (r s R S : ℝ) (u v : X) (hr : |r|≤R) (hs : |s|≤S)
+      (hu : ‖u‖≤C) (hv : ‖v‖≤C) :
+      ‖r • u+s • v‖≤(R+S)*C := by
+    apply (norm_add_le _ _).trans
+    rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,add_mul]
+    exact add_le_add (mul_le_mul hr hu (norm_nonneg _) ((abs_nonneg _).trans hr))
+      (mul_le_mul hs hv (norm_nonneg _) ((abs_nonneg _).trans hs))
+  constructor
+  · have eq : χ x • (cov x).1=(phase x).re • (χ x • (slow x).1)+
+        (-(phase x).im) • (χ x • (slow x).2) := by rw [rotate]; module
+    rw [eq]
+    exact both _ _ _ _ _ _ re (by simpa only [abs_neg] using im) real imag
+  · have eq : χ x • (cov x).2=(phase x).im • (χ x • (slow x).1)+
+        (phase x).re • (χ x • (slow x).2) := by rw [rotate]; module
+    rw [eq]
+    simpa only [add_comm ‖Complex.imCLM‖ ‖Complex.reCLM‖] using
+      both _ _ _ _ _ _ im re real imag
+
+#print axioms first_material_raw_covector_position
+/-- The single-profile view of the ordinary successor price. This is
+used both on the exact plain proxy at the first visit and on the actual
+later visit, without a fictitious all-visit unweighted tape. -/
+theorem exists_ordinary_double_tape_one_step_at_profile
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (met:VG ≃L[ℝ] StrongDual ℝ VG)
+    (positive:∀ u:VG,u≠0→0<met u u)
+    (need:ℕ) (cG G₀ R₀ R_B V ν Fκ Cχ:ℝ)
+    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fκ) (χNN:0≤Cχ) :
+    ∃ C:ℝ,0≤C ∧
+    ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+      {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+      {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+      {yc:X} (P:MaterialHaarRoom law body N₁ yc) (stress:N₁.stress=tensor)
+      (std:P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (slot:Fin P.count) (c:X) (hcP:c∈P.window)
+      (t:body (P.sheet slot) (P.arity slot)) (fixed:N₁.metric=fun _ ↦ met)
+      (σpos:0<σ₁) (σunit:σ₁≤1) (b:OffsetPos) (F₀ E₀:ℝ)
+      {O I:Set X} (op:IsOpen O) (hi:IsOpen I) (hc:c∈I)
+      (inside:closedBall c (b:ℝ)⊆O) (visible:O⊆P.window)
+      (κ:X→ℝ) (support:tsupport κ⊆closedBall c (b:ℝ))
+      (flat:∀x∈I,κ x=1) (cut:ForcingJet (need+2) b O (closedBall c (b:ℝ)) κ Fκ)
+      (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1)
+      (right:‖(P.original slot).angular.right
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
+      (frequency:‖(P.original slot).frequency
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
+        (need+2) cG G₀ R₀ R_B F₀ E₀)
+      (A B:SchwartzMap X ℂ) (a z:SchwartzMap X (StrongDual ℝ X))
+      (χ:X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
+      (gate:ForcingJet (need+1) bχ univ univ χ Cχ)
+      {I₀:Set X} (op₀:IsOpen I₀) (plateau:∀ v∈I₀,χ v=1)
+      (innerGate:tsupport χ⊆I) (wideGate:tsupport χ⊆closedBall c (b:ℝ))
+      (src:SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ)),
+    let G := F₁ ∘ (chart.symm : X → M)
+    let field := P.original slot
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    (∀ y (q:(N₁.row c).ker),
+      src y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A) (B) (a) (z) (χ)) →
+    ∀ (J k l pTail:ℕ) (T:ℝ),
+      1≤J → J≤need → k≤J → l≤J → 0≤T →
+      (∀ v:X,c+d • v∉I₀→1≤T*(1+‖v‖)^pTail) →
+      let wideAB := ordinarySchwartzRectangle n J (A)+ordinarySchwartzRectangle n J (B)
+      let wideC := ordinaryTapeRealPrice k (J+1) (a)+ordinaryTapeRealPrice k (J+1) (z)
+      let driftC := ordinaryTapeDriftPrice k J (a)+ordinaryTapeDriftPrice k J (z)
+      let tailAB := ordinaryTapeComplexPrice (k+pTail) J (A)+ordinaryTapeComplexPrice (k+pTail) J (B)
+      let tailC := ordinaryTapeRealPrice (k+pTail) (J+1) (a)+ordinaryTapeRealPrice (k+pTail) (J+1) (z)
+      SchwartzMap.seminorm ℝ k l src≤C*((d/b)*(wideAB+wideC+driftC)+T*(tailAB+tailC)) := by
+  obtain ⟨C,nn,use⟩ := exists_ordinary_double_tape_one_step_uniform (M:=M) (dim₀:=dim₀)
+    tensor met positive need cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 cutNN χNN
+  refine ⟨C,nn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
+    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    A B a z χ bχ gateFit gate I₀ op₀ plateau innerGate wideGate src G field pt ξ β read
+    J k l pTail T first high hk hl tn tail
+  exact use P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible κ support flat cut
+    d hd fit small right frequency geo 0 (fun _↦A) (fun _↦B) (fun _↦a) (fun _↦z) (fun _↦χ)
+    bχ gateFit (fun _↦gate) op₀ (fun _↦plateau) (fun _↦innerGate) (fun _↦wideGate)
+    (fun _↦src) (fun _↦read) (0:Fin (0+1)) J k l pTail T first high hk hl tn tail
+
+#print axioms exists_ordinary_double_tape_one_step_at_profile
+
+
+/-- The additional startup cost on the original wide room, before choosing
+the node. The real and imaginary derivative slots are both included. -/
+def first_material_return_cost (need:ℕ) (tensor:VG≃ₗ[ℝ]SymmetricSquare X)
+    (amplitude mask projector right : ℝ) : ℝ :=
+  (2:ℝ)^(3*need)*amplitude*mask*projector*‖contractionKernelCovectorOperator tensor.toLinearMap‖*
+    (2*right+(n:ℝ)*‖Complex.ofRealCLM‖)
+
+/-- Price the very first outgoing field of the material tape by reading the
+plain residual of the same four profiles. The cutoff commutator is charged
+only on the actual thin support. No second angular or kernel solve occurs. -/
+theorem MaterialHaarRoom.first_material_return_profile_charge
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j)) (d b w:OffsetPos)
+    (fit:(d:ℝ)≤(b:ℝ)) (gateFit:(d:ℝ)≤(w:ℝ)) (small:(d:ℝ)≤1)
+    (grade need J k l:ℕ) (jG:J+2≤grade) (gN:grade≤need) (kJ:k≤J) (lJ:l≤J)
+    {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (α χ:X→ℝ) (A Cχ H V Cplain T budget:ℝ)
+    (vNN:0≤V) (pNN:0≤Cplain) (tNN:0≤T) (bNN:0≤budget)
+    (amp:ForcingJet (need+1) b univ univ α A) (gate:ForcingJet J w univ univ χ Cχ)
+    (support:tsupport χ⊆Z)
+    (proj:ForcingJet J b O Z (fun x ↦ metricKernelProjection (N.metric x) (N.row x)) H)
+    (A₀ B₀:SchwartzMap X ℂ) (a₀ b₀:SchwartzMap X (StrongDual ℝ X))
+    (paid:∀ j≤grade,RegisteredProfileCosts grade j A₀ B₀ a₀ b₀ budget)
+    (plain actual:SchwartzMap X ((N.row c).ker→L[ℝ] ℂ)) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let R := 4*(2:ℝ)^need+4*((need+1:ℕ):ℝ)
+    ‖field.angular.right pt‖≤V →
+    (∀ y q,plain y q = -P.ordinaryDoubleKernelRemainder j c y t q d A₀ B₀ a₀ b₀ χ) →
+    (∀ y q,actual y q = -P.ordinaryDoubleKernelRemainder j c y t q d A₀ B₀ a₀ b₀
+      (fun x ↦ α x*χ x)) →
+    (∀ k'≤k,∀ l'≤J,SchwartzMap.seminorm ℝ k' l' plain≤Cplain*((d:ℝ)/b+T)*R*budget) →
     SchwartzMap.seminorm ℝ k l actual≤
-      ((2:ℝ)^(2*need)*A*Cplain+Ccross)*((d:ℝ)/b+T)*R*budget := by
+      ((2:ℝ)^(2*need)*A*Cplain+first_material_return_cost need N.stress A Cχ H V)*
+        ((d:ℝ)/b+T)*R*budget := by
+  intro field pt R right plainRead read plainPaid
+  let β := field.angular.right pt
+  let Π := fun x ↦ metricKernelProjection (N.metric x) (N.row x)
+  let D := (2:ℝ)^(3*need)*A*Cχ*H*‖contractionKernelCovectorOperator N.stress.toLinearMap‖
+  let B := 2*V+(n:ℝ)*‖Complex.ofRealCLM‖
   have an := amp.budget.2.1
-  have widthNN : 0≤(d:ℝ)/(b:ℝ) := div_nonneg d.property.le b.property.le
-  have plainNN := mul_nonneg (mul_nonneg (mul_nonneg pNN (add_nonneg widthNN tNN)) rNN) bNN
-  have crossNN := mul_nonneg (mul_nonneg (mul_nonneg cNN widthNN) rNN) bNN
-  have enough : ForcingJet J b univ univ α A :=
-    ⟨amp.smooth,amp.smooth.of_le (by simp),an,fun i hi x hx ↦ amp.budget.2.2 i (hi.trans jNeed) x hx⟩
-  have supPrice : ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain ≤
+  have cn := gate.budget.2.1
+  have hn := proj.budget.2.1
+  have dN : 0≤D := by dsimp only [D]; positivity
+  have bn : 0≤B := by dsimp only [B]; positivity
+  have jN : J≤need := by omega
+  have d0 : 0≤(d:ℝ)/(b:ℝ) := div_nonneg d.property.le b.property.le
+  have amp' : ForcingJet (J+1) b univ univ α A :=
+    ⟨amp.smooth,amp.smooth.of_le (by simp),an,fun p hp x hx ↦ amp.budget.2.2 p (by omega) x hx⟩
+  have raw := P.first_material_actual_outgoing_price j c t d b w fit gateFit small J k l lJ op inside
+    α χ A Cχ H V vNN amp' gate support proj A₀ B₀ a₀ b₀ plain actual plainRead read right
+  apply raw.trans
+  have plainNN := mul_nonneg (mul_nonneg (mul_nonneg pNN (add_nonneg d0 tNN)) (by positivity : 0≤R)) bNN
+  have rect : ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X ((N.row c).ker→L[ℝ]ℂ))) plain≤
       Cplain*((d:ℝ)/b+T)*R*budget := by
     apply Seminorm.finset_sup_apply_le plainNN
     intro q hq
     rcases Finset.mem_Iic.mp hq with ⟨f,g⟩
     exact plainPaid q.1 f q.2 g
-  have initial := first_material_outgoing_seminorm c d b fit J k l lJ α A enough
-    plain actual cross (Ccross*((d:ℝ)/b)*R*budget) crossNN same paid
-  apply initial.trans
-  have factor : (2:ℝ)^J*(2:ℝ)^k≤(2:ℝ)^(2*need) := by
+  have powBound : (2:ℝ)^J*(2:ℝ)^k≤(2:ℝ)^(2*need) := by
     rw [←pow_add]
     exact pow_le_pow_right₀ (by norm_num) (by omega)
-  have plains : (2:ℝ)^J*A*((2:ℝ)^k*
-      ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain)≤
+  have first : (2:ℝ)^J*A*((2:ℝ)^k*
+      ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X ((N.row c).ker→L[ℝ]ℂ))) plain)≤
       (2:ℝ)^(2*need)*A*(Cplain*((d:ℝ)/b+T)*R*budget) := by
     calc
       _ = ((2:ℝ)^J*(2:ℝ)^k)*A*
-        ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain := by ring
-      _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right factor an) supPrice (apply_nonneg _ _) (by positivity)
-  have crossPrice : Ccross*((d:ℝ)/b)*R*budget≤Ccross*((d:ℝ)/b+T)*R*budget :=
-    mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right tNN) cNN) rNN) bNN
-  exact (add_le_add plains crossPrice).trans_eq (by ring)
+        ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X ((N.row c).ker→L[ℝ]ℂ))) plain := by ring
+      _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right powBound an) rect (apply_nonneg _ _) (by positivity)
+  let X₀ := ordinaryTapeComplexPrice k J A₀+ordinaryTapeComplexPrice k J B₀
+  let Y₀ := ordinaryTapeRealPrice k (J+1) a₀+ordinaryTapeRealPrice k (J+1) b₀
+  have xNN : 0≤X₀ := add_nonneg (ordinaryTapeComplexPrice_nn _ _ _) (ordinaryTapeComplexPrice_nn _ _ _)
+  have yNN : 0≤Y₀ := add_nonneg (ordinaryTapeRealPrice_nn _ _ _) (ordinaryTapeRealPrice_nn _ _ _)
+  have sum : X₀+Y₀≤R*budget := by
+    have paid' := (ordinary_native_profile_return_rectangles (J:=J) (k:=k) (pTail:=0) paid (by omega) kJ).2
+    have rowPrice : X₀+Y₀≤(4*(2:ℝ)^grade)*budget := by simpa only [Nat.add_zero,X₀,Y₀] using paid'
+    apply rowPrice.trans
+    apply mul_le_mul_of_nonneg_right _ bNN
+    exact (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) gN) (by norm_num)).trans
+      (le_add_of_nonneg_right (by positivity))
+  have fee : (2:ℝ)^(3*J)*A*Cχ*H*‖contractionKernelCovectorOperator N.stress.toLinearMap‖≤D := by
+    have main : (2:ℝ)^(3*J)≤(2:ℝ)^(3*need) := pow_le_pow_right₀ (by norm_num) (by omega)
+    dsimp only [D]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right main an) cn) hn) (norm_nonneg _)
+  have bracket : 2*V*X₀+(n:ℝ)*‖Complex.ofRealCLM‖*Y₀≤B*(R*budget) := by
+    dsimp only [B]
+    have expand := mul_le_mul_of_nonneg_left sum bn
+    apply le_trans _ expand
+    nlinarith only [mul_nonneg (by positivity : 0≤(n:ℝ)*‖Complex.ofRealCLM‖) xNN,
+      mul_nonneg (by positivity : 0≤2*V) yNN]
+  have plainPrice := mul_le_mul (mul_le_mul_of_nonneg_right fee d0) bracket
+    (by positivity : 0≤2*V*X₀+(n:ℝ)*‖Complex.ofRealCLM‖*Y₀) (mul_nonneg dN d0)
+  have cross : D*((d:ℝ)/b)*(B*(R*budget))≤(D*B)*(((d:ℝ)/b+T)*R*budget) := by
+    rw [show D*((d:ℝ)/b)*(B*(R*budget))=(D*B)*(((d:ℝ)/b)*R*budget) by ring]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right tNN) (by positivity : 0≤R)) bNN) (mul_nonneg dN bn)
+  exact (add_le_add first (plainPrice.trans cross)).trans_eq (by dsimp only [D,B,first_material_return_cost]; ring)
 
-#print axioms first_material_profile_budget
+#print axioms MaterialHaarRoom.first_material_return_profile_charge
+
+
+/-- Pay the true first-material successor and the ordinary later successors
+with one constant obtained before amplitude and angular choice. The plain
+proxy is the zero-input evaluation of the same first four profiles. -/
+theorem exists_paid_first_material_returns
+    (tensor:VG≃ₗ[ℝ]SymmetricSquare X) (met:VG≃L[ℝ]StrongDual ℝ VG)
+    (positive:∀ q:VG,q≠0→0<met q q) (need pTail:ℕ)
+    (cG G₀ R₀ R_B V ν Fκ Cχ αCost:ℝ)
+    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν)
+    (κ0:0≤Fκ) (χ0:0≤Cχ) (α0:0≤αCost) :
+    ∃ C:ℝ,0≤C ∧
+    ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+      {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+      {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N:NormalMeanChart VG dim₀ F₁ chart σ₁}
+      {yc:X} (P:MaterialHaarRoom law body N yc) (stress:N.stress=tensor)
+      (std:P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (slot:Fin P.count) (c:X) (hcP:c∈P.window) (t:body (P.sheet slot) (P.arity slot))
+      (fixed:N.metric=fun _↦met) (σpos:0<σ₁) (σunit:σ₁≤1)
+      (d b:OffsetPos) (fit:(d:ℝ)≤(b:ℝ)) (bUnit:(b:ℝ)≤1)
+      (F₀ E₀:ℝ) {O I I₀:Set X} (op:IsOpen O) (hi:IsOpen I) (hi₀:IsOpen I₀) (hc:c∈I)
+      (inside:closedBall c (b:ℝ)⊆O) (visible:O⊆P.window)
+      (κ:X→ℝ) (supp:tsupport κ⊆closedBall c (b:ℝ))
+      (flat:∀x∈I,κ x=1) (cut:ForcingJet (need+2) b O (closedBall c (b:ℝ)) κ Fκ)
+      (right:‖(P.original slot).angular.right (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
+      (frequency:‖(P.original slot).frequency (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁∘(chart.symm:X→M))
+        N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
+        O (closedBall c (b:ℝ)) b b (need+2) cG G₀ R₀ R_B F₀ E₀)
+      (α:X→ℝ) (amp:ForcingJet (need+1) b univ univ α αCost)
+      (χ:ℕ→X→ℝ) (gate:∀ p,ForcingJet (need+1) d univ univ (χ p) Cχ)
+      (plateau:∀ p,∀ y∈I₀,χ p y=1) (inner:∀ p,tsupport (χ p)⊆I)
+      (wide:∀ p,tsupport (χ p)⊆closedBall c (b:ℝ)) (T:ℝ) (tNN:0≤T)
+      (tail:∀ y:X,c+(d:ℝ)•y∉I₀→1≤T*(1+‖y‖)^pTail)
+      (ℓ:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
+      (src:Fin (ℓ+2)→SchwartzMap X ((N.row c).ker→L[ℝ]ℂ))
+      (plain:SchwartzMap X ((N.row c).ker→L[ℝ]ℂ))
+      (pRead:∀ y q,plain y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A 0) (B 0) (a 0) (z 0) (χ 0))
+      (read:∀ (p:Fin (ℓ+1)) y q,src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A p.val) (B p.val) (a p.val) (z p.val) (firstMaterialHistoryMask α χ p.val)),
+    ∀ (p:Fin (ℓ+1)) (grade J k l:ℕ),1≤J→J≤need→k≤J→l≤J→J+2+pTail≤grade→grade≤need→
+      ∀ budget:ℝ,0≤budget →
+      (∀ s≤grade,RegisteredProfileCosts grade s (A p.val) (B p.val) (a p.val) (z p.val) budget) →
+      SchwartzMap.seminorm ℝ k l (src p.succ)≤
+        C*(4*(2:ℝ)^need+4*((need+1:ℕ):ℝ))*((d:ℝ)/b+T)*budget := by
+  obtain ⟨K,kN,oneStep⟩ := exists_ordinary_double_tape_one_step_at_profile
+    (M:=M) (dim₀:=dim₀) tensor met positive need cG G₀ R₀ R_B V ν Fκ Cχ imm g0 r0 v0 ν0 κ0 χ0
+  obtain ⟨_,Proj,_,_,pN,_,geometry⟩ := exists_ordinary_offset_wide_room_of_geometry
+    (M:=M) (dim₀:=dim₀) tensor met positive need cG G₀ R₀ R_B V ν Fκ imm g0 r0 v0 ν0 κ0
+  let Added := (2:ℝ)^(2*need)*αCost*K+first_material_return_cost need tensor αCost Cχ Proj V
+  have addNN : 0≤Added := by dsimp only [Added,first_material_return_cost]; positivity
+  let C := K+Added
+  refine ⟨C,add_nonneg kN addNN,?_⟩
+  intro Host law body F₁ chart σ₁ N yc P stress std slot c hcP t fixed σpos σunit d b fit bUnit
+    F₀ E₀ O I I₀ op hi hi₀ hc inside visible κ supp flat cut right frequency geo α amp χ gate
+    plateau inner wide T tNN tail ℓ A B a z src plain pRead read p grade J k l jone jNeed kJ lJ atGrade gradeNeed budget bNN profiles
+  let R := 4*(2:ℝ)^need+4*((need+1:ℕ):ℝ)
+  have rNN : 0≤R := by dsimp only [R]; positivity
+  have dNN : 0≤(d:ℝ)/b := div_nonneg d.property.le b.property.le
+  have localPrice (v:ℕ) (output:SchwartzMap X ((N.row c).ker→L[ℝ]ℂ))
+      (read:∀ y q,output y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A v) (B v) (a v) (z v) (χ v))
+      (pay:∀ s≤grade,RegisteredProfileCosts grade s (A v) (B v) (a v) (z v) budget)
+      (j₀ l₀ : ℕ) (h₁:j₀≤J) (h₂:l₀≤J) :
+      SchwartzMap.seminorm ℝ j₀ l₀ output≤K*((d:ℝ)/b+T)*R*budget := by
+    have raw := oneStep P stress std slot c hcP t fixed σpos σunit b F₀ E₀ op hi hc inside visible κ
+      supp flat cut d d.property fit bUnit right frequency geo (A v) (B v) (a v) (z v) (χ v)
+      d le_rfl (gate v) hi₀ (plateau v) (inner v) (wide v) output read J j₀ l₀ pTail T jone jNeed h₁ h₂ tNN tail
+    have receipts := ordinary_native_profile_return_rectangles pay atGrade h₁
+    have widePaid : (4*(2:ℝ)^grade+4*(J+1))*budget≤R*budget := by
+      apply mul_le_mul_of_nonneg_right _ bNN
+      exact add_le_add
+        (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) gradeNeed) (by norm_num))
+        (mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.succ_le_succ jNeed) (by norm_num))
+    have thinPaid : (4*(2:ℝ)^grade)*budget≤R*budget := by
+      apply mul_le_mul_of_nonneg_right _ bNN
+      exact (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) gradeNeed) (by norm_num)).trans
+        (le_add_of_nonneg_right (by positivity))
+    apply raw.trans
+    exact (mul_le_mul_of_nonneg_left (add_le_add
+      (mul_le_mul_of_nonneg_left (receipts.1.trans widePaid) dNN)
+      (mul_le_mul_of_nonneg_left (receipts.2.trans thinPaid) tNN)) kN).trans_eq (by ring)
+  by_cases zero : p.val=0
+  · obtain ⟨proj,_,_⟩ := geometry P stress slot c t (0:(N.row c).ker) fixed σpos σunit b F₀ E₀
+      op hi hc inside (visible.trans P.inDomain) κ supp flat cut d d.property fit bUnit right frequency geo
+    have proj' : ForcingJet J b O (closedBall c (b:ℝ))
+        (fun x↦metricKernelProjection (N.metric x) (N.row x)) Proj :=
+      ⟨proj.smooth,proj.smooth.of_le (by simp),pN,
+        fun i hi x hx ↦ proj.budget.2.2 i (hi.trans jNeed) x hx⟩
+    have χ' : ForcingJet J d univ univ (χ 0) Cχ :=
+      ⟨(gate 0).smooth,(gate 0).smooth.of_le (by simp),χ0,
+        fun i hi x hx ↦ (gate 0).budget.2.2 i (by omega) x hx⟩
+    have paid : ∀ s≤grade,RegisteredProfileCosts grade s (A 0) (B 0) (a 0) (z 0) budget := by
+      simpa only [zero] using profiles
+    have rawRead : ∀ y q,src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A 0) (B 0) (a 0) (z 0) (fun x↦α x*χ 0 x) := by
+      intro y q
+      simpa only [firstMaterialHistoryMask,zero,if_pos rfl] using read p y q
+    have first := P.first_material_return_profile_charge slot c t d b d fit le_rfl
+      (fit.trans bUnit) grade need J k l (by omega) gradeNeed kJ lJ op inside α (χ 0) αCost Cχ Proj V
+      K T budget v0 kN tNN bNN amp χ' (wide 0) proj' (A 0) (B 0) (a 0) (z 0) paid plain
+      (src p.succ) right pRead rawRead (fun j hj l hl ↦ localPrice 0 plain pRead paid j l (hj.trans kJ) hl)
+    have up : Added≤C := le_add_of_nonneg_left kN
+    apply first.trans
+    calc
+      _ = Added*((d:ℝ)/b+T)*(R*budget) := by ring
+      _ ≤ C*((d:ℝ)/b+T)*(R*budget) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right up (add_nonneg dNN tNN)) (mul_nonneg rNN bNN)
+      _ = _ := by ring
+  · have r : ∀ y q,src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+        (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val) := by
+      intro y q
+      simpa only [firstMaterialHistoryMask,if_neg zero] using read p y q
+    have bound := localPrice p.val (src p.succ) r profiles k l kJ lJ
+    have up : K≤C := le_add_of_nonneg_right addNN
+    apply bound.trans
+    calc
+      _ = K*((d:ℝ)/b+T)*(R*budget) := by ring
+      _ ≤ C*((d:ℝ)/b+T)*(R*budget) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right up (add_nonneg dNN tNN)) (mul_nonneg rNN bNN)
+      _ = _ := by ring
+
+#print axioms exists_paid_first_material_returns
 
 end PaidWideOrdinaryOffsets
 
