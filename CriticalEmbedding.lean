@@ -17264,9 +17264,224 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                       if_neg hi,dif_neg hi,billEq,rootEq] using And.intro entry.2.1 (And.intro entry.2.2.1 slots)
                 (first,v,d,pitch,PLift.up (And.intro tensorEq
                   (And.intro sim (And.intro readFits (And.intro dFits bookAt)))))
+              let M₀:=quarticFeedbackBase m (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc
+              let meanGrade:=M₀+2
+              let meanTotal:ℝ≥0:=((M₀+3:ℕ):ℝ≥0)⁻¹
+              let sheets:=∑o:L,Fintype.card (installedBank.Label o true)
+              let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots k:ℕ):ℝ)*(9:ℝ)^n
+              let normalBook:=nativeFundedFirstSplitBook n k m (primary k) ((levelsAt:ℝ)*countFee).toNNReal
+                (countLoss k) (meanTotal/2) (bookFee k) (bookFeeOne k)
+              let mainBook:=nativeFundedFirstSplitBook n k m (primary k) ((levelsAt:ℝ)*countFee).toNNReal
+                (countLoss k) meanTotal (bookFee k) (bookFeeOne k)
+              let massCap:ℝ≥0:=⟨mass,zero_le_one.trans installedBank.productMassFee_one⟩
+              let theory:=groundParameterMenu n quote.λ cap damping
+              let ν:=(1+r)*gramFee
+              let V:=Real.sqrt (Real.sqrt ((1+r)^n))*gramFee
+              let cutCost:=(history_fine_masks n ℓ need).choose
+              let αFee:=fun j=>materialNativeAmplitudePrice atlas
+                (⟨geometry.window,geometry.closed,geometry.inside⟩:MixedPriceGeometry atlas) j
+              let P₀:=registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1)
+                (cutCost*max 1 ((2:ℝ)^(need+1)*αFee (need+1))) ν V (rowFee k) invoice0
+              let nominal:=(2:ℝ)^(J+1)*(theory.positionPrice (J+1):ℝ)
+              let Bmatch:=1+|α₀⁻¹|+|α₀⁻¹*L₀|+|2*invoice0*(1+rowFee k)|+|2*cap|+|cutCost|+|V|+|ν|
+              let firstCost:=positionGatePrice pTail quote.λ (1/4:ℝ) 1
+                (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
+              let projectionCost:=16*2*max 0 invoice0*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
+                αCost (need+1)*((‖Complex.reCLM‖+‖Complex.imCLM‖)*
+                  registeredFineGatedPrice 0 cutCost ‖(1:ℂ)‖ V*(solution 0*initial))
+              let pricedDegree:=fun i:Fin levelsAt=>prepaid.2.2.2.2.2.2.2.2.2.1 i
+              let occupancyAt:=fun (i:Fin levelsAt)=>((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+                ((massCap:ℝ)*(massCap:ℝ)*physicalDensityPolynomialFee (degreeAtClock i) 0 (densityPrice i))
+              let totalOccupancy:=∑ i:Fin levelsAt,max 0 (occupancyAt i)
+              let scalarFee:=fun (i:Fin levelsAt)=> (2:ℝ)^(8*(historyOrder i.succ+1)+1)*
+                max 1 (αFee (8*(historyOrder i.succ+1)+1))
+              let returnFee:=fun (i:Fin levelsAt)=>revisitBase (par k) fee solution initial (scalarFee i*P₀)
+              let gramCost:=fun (i:Fin levelsAt)=>visitOrderMass (historyOrder i.succ)
+                (matchedVelocityPrice (8*(historyOrder i.succ+1)) (max (scalarFee i*nominal) (returnFee i))
+                  (2*returnFee i+firstCost+projectionCost) ν)
+              let clockCompare:=fun (i:Fin levelsAt)=>occupancyAt i*
+                (forcingTransitionPrice (site.transition (historyOrder i.succ)) (historyOrder i.succ)*gramCost i)
+              let commonCost:=∑ i:Fin levelsAt,max 0 (clockCompare i)
+              let formalScale (i:Fin levelsAt):=(max 1 (Real.sqrt (h^blockExponent k)/(readWidth i:ℝ)))^(meanGrade+1)
+              let meanAmp:=αFee (meanGrade+2)
+              let meanPrimary (i:Fin levelsAt) (j:ℕ):=
+                (1+mass*|(densityPrice i j).2|)*nativeMaterialCoefficientPrice n count (meanGrade+1) 0
+                  meanAmp mass jointBill quote.λ cap damping
+              let normalFee (i:Fin levelsAt) (j:Fin(degreeAtClock i+1)):=
+                max 0 (originalMeanGeometryFee (h:=qFrame) j₀ meanGrade (rowFee k) 2 invoice0*
+                  ((2:ℝ)^(meanGrade+1)*((2:ℝ)^(meanGrade+1)*meanAmp*meanAmp)*(densityPrice i j.val).1+
+                  ‖integerFeedbackStressRead j₀‖*meanPrimary i j))*formalScale i
+              let signedAt:=fun (basePoint:M) (standardBasis:eb=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+                  (chartAgreement:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+                  (chartCover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+                  (meanPhase:Key→M→ℝ) (meanWave:Key→ℝ) =>
+                let frozen:=readTape basePoint standardBasis
+                fun (i:Fin levelsAt) (T:SymmetricTensorSection (I:=IM) (M:=M))
+                    (born:i.val=0→T=site.demand)
+                    (bought:PhysicalBand.Priced site T (historyOrder i.castSucc) (previous i)
+                      (if i.val=0 then physicalDemandJetFee atlas k birthDepth else 1)) =>
+                let stepData:=atClock i T born bought
+                let first:=stepData.1
+                let v:=stepData.2.1
+                let d:=stepData.2.2.1
+                let pitch:=stepData.2.2.2.1
+                let already:=stepData.2.2.2.2.down
+                let sim:=already.2.1
+                let prices:=already.2.2.2.2
+                let x:=blockExponent k+2*CriticalEmbedding.Feedback.stepExponent (par k) levelsAt*i.val
+                let P:=CriticalEmbedding.Feedback.commonDrawParameters (par k) (levelsPos k) i.val
+                let time:=h^CriticalEmbedding.Feedback.localPower (par k) levelsAt i.val
+                let degrees:=degreeAtClock i
+                let D:=historyOrder i.succ
+                let N:=needAt i
+                let C:=densityScalar i
+                let sourceFees:=densityPrice i
+                let b:=registeredPrimaryWidth d
+                let old:=fun a l=>packets i ⟨a,(Fintype.equivFin (partition.chargedGridIndex R a pitch)).symm l⟩
+                let receive:=frozen i
+                have lowerClock:8*(D+1)≤J:=tapeLedger.2.2.2.1.2.2.2.2.2.1 i
+                let observedAt:=fun j:ℕ=>if j=k then
+                  nativeRetunedHistoryOrder (par k) (levelsPos k) (terminal k) 1 else angleOrder j
+                have observedClock:D≤observedAt k:=by
+                  dsimp only [observedAt]
+                  simpa only [if_pos rfl] using tapeLedger.2.2.2.1.2.2.2.2.2.2.2.2.1 i
+                let inventoryNow:=tapeLedger.2.2.2.1.2.2.2.2.2.2.2.1
+                have beta:0<h^(par k).β:=Real.rpow_pos_of_pos state.positive _
+                have betaOne:h^(par k).β≤1:=Real.rpow_le_one state.positive.le numeric.1 (par k).beta_pos.le
+                have coarse := (native_scheduled_real_clock_range (par k) (levelsPos k) i).1
+                have upper := (native_scheduled_real_clock_range (par k) (levelsPos k) i).2
+                have dcoarse:(d:ℝ)≤Real.sqrt (h^blockExponent k) :=
+                  Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge state.positive numeric.1 coarse)
+                have wideB:(b:ℝ)≤2*h^(blockExponent k/2):=by
+                  have sq:=registeredPrimaryWidth_sq d
+                  have le:(b:ℝ)≤2*(d:ℝ):=by nlinarith only [sq,b.property,d.property,sq_nonneg (d:ℝ)]
+                  apply le.trans (mul_le_mul_of_nonneg_left (dcoarse.trans_eq _) (by norm_num))
+                  rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
+                  congr 1 <;> ring
+                have thinB:(b:ℝ)/h^(par k).β≤(u:ℝ)/8:=
+                  numeric.2.2.2.2.2.2.2.2.2.2 b u wideB rfl
+                have shortB:(b:ℝ)≤1:=
+                  (((le_div_iff₀ beta).mpr (mul_le_of_le_one_right b.property.le betaOne)).trans
+                    (thinB.trans (by linarith only [u.property]))).trans uUnit
+                have roomRead:Real.sqrt (h^blockExponent k)≤2*(128*(u:ℝ)):=by
+                  have d0:(nativeScheduledClockWidth (par k) h state.positive birth:ℝ)=
+                      Real.sqrt (h^blockExponent k):=
+                    (CriticalEmbedding.Feedback.band_endpoints (h:=h) (par k) (levelsPos k)).1
+                  rw [←d0]
+                  exact ((widthReceipt birth).1.trans (widthReceipt birth).2.1).trans (by linarith only [u.property])
+                have V₀:meanGrade+1≤D:=
+                  (show meanGrade+1≤terminal k by
+                    have hs:meanGrade+1≤quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n k) 0:=by
+                      dsimp only [meanGrade,M₀,quarticFeedbackSourceOrder]; omega
+                    exact hs.trans ((le_max_right _ _).trans (le_max_right _ _))).trans
+                    (native_retuned_history_order_lower (par k) (levelsPos k) (terminal k) i.succ.val)
+                have meanShape:meanGrade+1+degrees≤N:=by have JN:=tapeDegrees i; omega
+                have meanObserver:meanGrade+1≤observer k:=
+                  V₀.trans ((show D≤N by have hND:=tapeDegrees i; omega).trans (sourceOrderFit i))
+                have jointAt := prices.2.1
+                have massAt (a:↥partition.labels):(partition.gaussian R shapeOrder a).law₀.real univ≤mass:=
+                  (sample a.val).2.2.1.1
+                have commonNN:0≤commonCost:=Finset.sum_nonneg (fun _ _=>le_max_left _ _)
+                have normalPay:=
+                  (originAt basePoint).2 own R partition i
+                have liftEq:formalScale i=
+                    (max 1 (Real.sqrt (h^blockExponent k)/(previous i:ℝ)))^(meanGrade+1):=by
+                  by_cases hi:i.val=0
+                  · simpa only [formalScale,readWidth,if_pos hi,previous] using
+                      congrArg (fun x:ℝ=>x^(meanGrade+1)) ((widthReceipt i).2.2 hi)
+                  · simp only [formalScale,readWidth,if_neg hi]
+                have bandFit:site.δ≤h^x:=Real.rpow_le_rpow_of_exponent_ge state.positive numeric.1 upper
+                have expRadius:r*site.amplitude^(par k).β=r*time^P.β:=by rw [sim.2.2.2.1]
+                have mesh:(pitch:ℝ)=Real.sqrt (time^blockExponent k)*time^P.β:=by
+                  simp only [pitch,nativeScheduledClockStep,sim.2.2.1,sim.2.2.2.1]
+                  rfl
+                have tailRatio:Real.sqrt (time^blockExponent k)≤(v:ℝ):=by
+                  rw [sim.2.2.1]
+                  exact already.2.2.2.1
+                have whole (a:M):partition.width a≤16*(u:ℝ):=by rw [congrFun pieces.1 a,roomRadius a]; linarith
+                have collar (a:↥partition.labels):Metric.ball (R a.val).center (8*(u:ℝ))⊆
+                    CenteredGaussianMenu.sourceInterior site (own a.val) ∩ (R a.val).packet.window:=by
+                  refine subset_inter ?_ ?_
+                  · exact (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall
+                      (by rw [roomRadius a.val]; linarith only [u.property]))).trans (held.2.2 a.val).2.2.2
+                  · rw [(layoutAt a.val).2.1]
+                    exact Metric.ball_subset_ball (by linarith only [u.property])
+                have reserve:= tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h state.positive tapeEntered i
+                have gridPay :=
+                  fun (hi:0<i.val)=>tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h state.positive tapeEntered i hi
+                have birthPay:=tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h state.positive tapeEntered
+                have firstClock := (originAt basePoint).1
+                let signCost:=prepaid.2.2.2.2.1
+                let motionCost:=prepaid.2.2.2.2.2.1
+                have age:= tapeLedger.2.2.1
+                let solved:=OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_motion_of_placed_visits
+                  (bank:=installedBank) installedBank inventoryNow P (par k) sim.1 expRadius partition first shapeOrder degrees D N (slots k)
+                  (pricedDegree i) observedClock (tapeDegrees i) C quote.λ cap mass damping (1/8:ℝ) sourceFees
+                  (fun a=>pieces.2.2.2.1 a) (fun a=>(traceAt a).to_unregistered)
+                  (fun a=>⟨(sample a).1,(sample a).2.1,(sample a).2.2.1⟩)
+                  u v already.2.2.1 (wEq ▸ held.1) small uUnit (fun j hj a l=>(prices.1 j hj a).2 l)
+                  (blockExponent k) x (Or.inl rfl) coarse sim.2.2.2.2.1 sim.2.2.1
+                  sim.2.2.2.2.2.2 tailRatio pitch mesh prices.2.2
+                  paid.choose paid.choose_spec.choose old
+                  (by
+                    by_cases hi:i.val=0 <;>
+                      simpa only [degrees,degreeAtClock,sourceFees,densityPrice,needAt,demandBill,densityScalar,if_pos,if_neg,hi]
+                        using reserve)
+                  jointBill jointAt installedBank.productMassFee_one (sim.2.1.trans numeric.1)
+                  chartAgreement chartCover
+                  (by
+                    by_cases hi:i.val=0
+                    · have origin:i=birth:=Fin.ext hi
+                      subst i
+                      have power:=native_predecessor_spatial_allowance (par k) (levelsPos k) h state.positive numeric.1 birth D
+                      have bound:=birthPay.trans (mul_le_mul_of_nonneg_left power.1 (by norm_num : (0:ℝ)≤1/8))
+                      simpa [v,d,pitch,atClock,readWidth,firstClock,birth,degreeAtClock,densityPrice,needAt,demandBill,densityScalar,
+                        CriticalEmbedding.Feedback.commonDrawParameters,CriticalEmbedding.Feedback.localPower,
+                        tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,add_mul,mul_add,mul_comm,mul_left_comm,mul_assoc,add_comm,add_left_comm,add_assoc] using bound
+                    · simpa only [v,d,pitch,atClock,readWidth,if_neg hi,previous,nativeScheduledClockWidth,
+                        nativeScheduledClockStep,sim.2.2.1,sourceFees,densityPrice,needAt,demandBill,densityScalar,
+                        degrees,degreeAtClock,add_mul,mul_add,mul_comm,mul_left_comm,mul_assoc,
+                        add_comm,add_left_comm,add_assoc] using (gridPay (Nat.pos_of_ne_zero hi)).1)
+                  angle whole collar sheets (fun a=>pieces.2.2.2.1 a.val) massCap massCap massAt
+                  (fun a l=>(sample a.val).2.2.1.2 l) sim.2.2.2.2.2.1 ℓ fee solution
+                  (fun p=>(tapeLedger.2.2.2.2.2.2.2.2.2.2.1 p).1.trans (tapeLedger.2.2.2.2.2.2.2.2.2.2.1 p).2) (fun p=>(tapeLedger.2.2.2.2.2.2.2.2.2.2.1 p).1)
+                  initial P₀ nominal firstCost projectionCost ν tapeLedger.2.2.2.2.2.2.2.2.2.1
+                  (by dsimp only [P₀,registeredFineSlowLiftPrice]; exact abs_nonneg _)
+                  (by dsimp only [nominal]; positivity) tapeLedger.2.2.2.2.2.2.2.2.2.2.2.1 tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.1
+                  dual gridBasis meanPhase meanWave m (observer k) (rawRates k) normalBook age.2.1 (rowFee k)
+                  invoice0 (quote.density_observer_tariffs_spec law cash (observer k)).2.2.1.le
+                  (normalFee i) (fun j=>mul_nonneg (le_max_left _ _) (by dsimp only [formalScale]; positivity)) shortB thinB
+                  receive.1 receive.2.1 receive.2.2.1 receive.2.2.2.1
+                  (by
+                    intro a ha
+                    let eqs:=(receive.2.2.2.2 a ha).1.down
+                    let sameFrequency:=eqs.2.2.2.2.1.2.2.2.2.2.1
+                    rw [eqs.1,eqs.2.1,eqs.2.2.1,eqs.2.2.2.1]
+                    simpa only [old,Equiv.symm_apply_apply,sameFrequency] using
+                      ((receive.2.2.2.2 a ha).2 (8*(D+1)) lowerClock).down)
+                  bandFit signCost motionCost totalOccupancy tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.1 tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+                  ((le_max_right _ _).trans (Finset.single_le_sum
+                    (fun j _=>le_max_left _ _) (Finset.mem_univ i)))
+                  (by
+                    intro a ha
+                    let eqs:=(receive.2.2.2.2 a ha).1.down
+                    rw [eqs.1,eqs.2.1]
+                    simpa only [old,Equiv.symm_apply_apply] using eqs.2.2.2.2.2)
+                  meanShape meanObserver roomRead (fun a=>invoiceEq ▸ rows a)
+                  (fun j hj a=>(prices.1 j hj a).1)
+                  (by
+                    by_cases hi:i.val=0 <;>
+                      simpa [normalFee,meanPrimary,meanAmp,liftEq,densityPrice,needAt,demandBill,densityScalar,hi] using normalPay.2.1)
+                  (by
+                    by_cases hi:i.val=0 <;>
+                      simpa [normalFee,meanPrimary,meanAmp,liftEq,densityPrice,needAt,demandBill,densityScalar,hi] using normalPay.2.2)
+                  sim.2.1 (by norm_num) commonCost commonNN
+                  (by simpa only [clockCompare,gramCost,add_assoc] using tapeLedger.2.2.2.2.2.2.2.2.1 i)
+                  (by simpa only [commonCost,clockCompare,gramCost,add_assoc] using numeric.2.2.1)
+                PLift.up (And.intro already.1 solved)
               let stateRead:=And.intro (admitted k state first exit) (And.intro pieces (And.intro entered paid))
               (R, partition, u, halo, PLift.up stateRead, PLift.up (And.intro sourceAt (And.intro analyticAt layoutRead)),
-                readTape, originAt, atClock)
+                readTape, originAt, atClock, signedAt)
             (caps, atState, PLift.up (And.intro small (And.intro reached admitted)))
           (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
             atCenters, reference, PLift.up (And.intro μpos (And.intro μunit (And.intro terminalRun baseline.1))))
