@@ -33,6 +33,8 @@ open Module MeasureTheory Metric Filter IsManifold GlobalEmbedding.Upgrade Criti
   CriticalEmbedding.NewBatch09 CriticalEmbedding.Phase1 Correction.IntegerCarriers Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport
 open scoped BigOperators Classical
 set_option quotPrecheck false
+set_option autoImplicit false
+set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 8192
@@ -61,18 +63,27 @@ section ChargedPhaseObservation
 
 variable {U : MixedPhysicalWeight (ℕ⊕ℕ) n M} {layoutSite : MixedPhysicalSite (ℕ⊕ℕ) L n M}
     {cover : MixedPrimaryCover layoutSite U} {src : Fin U.weight.count → FixedGaussianMaterial site}
-    {geometry : Fin U.weight.count → L × Model × StrongDual ℝ Model}
 
-theorem ChargedPhaseLayout.observer_germ (layout : ChargedPhaseLayout cover src geometry)
+theorem ChargedPhaseLayout.source_chart
+    {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
+    (layout : ChargedPhaseLayout cover src geometry) (a : Fin U.weight.count) :
+    (src a).chart = site.chart (cover.source a) :=
+  congrArg site.chart (layout a).2.1
+
+theorem ChargedPhaseLayout.observer_germ
+    {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
+    (layout : ChargedPhaseLayout cover src geometry)
     (other : (ℕ⊕ℕ)→M→ℝ) (a : Fin U.weight.count) (ob : OpenPartialHomeomorph M Model)
     {z : Model} (hz : z∈ob.target)
     (active : ob.symm z ∈ (site.chart (cover.source a)).symm '' cover.body a) :
     chargedPhaseRegister src other (.inl a.val) ∘ (ob.symm:Model→M) =ᶠ[𝓝 z]
       fun w => (geometry a).2.2 ((site.chart (cover.source a)) (ob.symm w) - (geometry a).2.1) := by
-  obtain ⟨_,matched,center,frequency,inside⟩ := layout a
+  have eq := layout.source_chart a
+  obtain ⟨_,_,center,frequency,inside⟩ := layout a
   obtain ⟨p,hp,back⟩ := active
   have source : (src a).chart.symm p=ob.symm z := by
-    simpa only [FixedGaussianMaterial.chart,matched] using back
+    rw [eq]
+    exact back
   have domain := (src a).target (inside hp)
   have hit : ob.symm z ∈ (src a).chart.source := source ▸ (src a).chart.map_target domain
   have body : (src a).chart (ob.symm z)∈(src a).body := by
@@ -81,9 +92,11 @@ theorem ChargedPhaseLayout.observer_germ (layout : ChargedPhaseLayout cover src 
   have germ := ((src a).extension.observed_germ ob hz hit body).symm
   change (src a).extension.phase ∘ (ob.symm:Model→M) =ᶠ[𝓝 z]
     (fun w => (src a).frequency ((src a).chart (ob.symm w) - (src a).center)) at germ
-  simpa only [chargedPhaseRegister,dite_eq_left a.isLt,FixedGaussianMaterial.chart,matched,center,frequency] using germ
+  simpa only [chargedPhaseRegister,dite_eq_left a.isLt,eq,center,frequency] using germ
 
-theorem ChargedPhaseLayout.observer_jets (layout : ChargedPhaseLayout cover src geometry)
+theorem ChargedPhaseLayout.observer_jets
+    {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
+    (layout : ChargedPhaseLayout cover src geometry)
     (other : (ℕ⊕ℕ)→M→ℝ) (a : Fin U.weight.count) (ob : OpenPartialHomeomorph M Model)
     {z : Model} (hz : z∈ob.target)
     (active : ob.symm z ∈ (site.chart (cover.source a)).symm '' cover.body a) (k : ℕ) :
@@ -91,7 +104,9 @@ theorem ChargedPhaseLayout.observer_jets (layout : ChargedPhaseLayout cover src 
       iteratedFDeriv ℝ k (fun w => (geometry a).2.2 ((site.chart (cover.source a)) (ob.symm w) - (geometry a).2.1)) z :=
   ((layout.observer_germ other a ob hz active).iteratedFDeriv ℝ k).eq_of_nhds
 
-theorem ChargedPhaseLayout.observer_covector (layout : ChargedPhaseLayout cover src geometry)
+theorem ChargedPhaseLayout.observer_covector
+    {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
+    (layout : ChargedPhaseLayout cover src geometry)
     (other : (ℕ⊕ℕ)→M→ℝ) (a : Fin U.weight.count) (o : L)
     {z : Model} (hz : z∈(site.chart o).target)
     (active : (site.chart o).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a) :
@@ -100,11 +115,14 @@ theorem ChargedPhaseLayout.observer_covector (layout : ChargedPhaseLayout cover 
     fderiv ℝ (chargedPhaseRegister src other (.inl a.val) ∘ (ob.symm:Model→M)) z =
       (geometry a).2.2.comp (fderiv ℝ ((e:M→Model) ∘ (ob.symm:Model→M)) z) := by
   intro ob e
-  obtain ⟨_,matched,_,_,inside⟩ := layout a
+  have eq := layout.source_chart a
+  obtain ⟨_,_,_,_,inside⟩ := layout a
   have hit : ob.symm z∈e.source := by
     obtain ⟨p,hp,back⟩ := active
     have target : p∈e.target := by
-      simpa only [e,FixedGaussianMaterial.chart,matched] using (src a).target (inside hp)
+      have member := (src a).target (inside hp)
+      rw [eq] at member
+      exact member
     exact back ▸ e.map_target target
   let φ := (e:M→Model) ∘ (ob.symm:Model→M)
   let Ω := ob.target ∩ (ob.symm:Model→M) ⁻¹' e.source
@@ -117,7 +135,9 @@ theorem ChargedPhaseLayout.observer_covector (layout : ChargedPhaseLayout cover 
 
 /-- At a live letter the early atlas transition fee bounds every positive spatial
 derivative of its original phase on the observation body. -/
-theorem ChargedPhaseLayout.phase_price_of_source_body (layout : ChargedPhaseLayout cover src geometry)
+theorem ChargedPhaseLayout.phase_price_of_source_body
+    {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
+    (layout : ChargedPhaseLayout cover src geometry)
     (other : (ℕ⊕ℕ)→M→ℝ) (a : Fin U.weight.count) (o : L) (z : Model)
     (observed : z∈site.obs o)
     (active : (site.chart o).symm z∈(src a).chart.symm '' (src a).body)
@@ -140,11 +160,14 @@ theorem ChargedPhaseLayout.phase_price_of_source_body (layout : ChargedPhaseLayo
       (contMDiffOn_symm_of_mem_maximalAtlas maximal)).contDiffOn).contDiffAt
         (ob.open_target.mem_nhds target)
   · have jet := ((src a).live_phase_jet o z observed active N).2
-    simpa only [ξ,(layout a).2.2.2.1] using jet
+    rw [(layout a).2.2.2.1] at jet
+    exact jet
 
 /-- At a live letter the early atlas transition fee bounds every positive spatial
 derivative of its original phase on the observation body. -/
-theorem ChargedPhaseLayout.phase_price (layout : ChargedPhaseLayout cover src geometry)
+theorem ChargedPhaseLayout.phase_price
+    {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
+    (layout : ChargedPhaseLayout cover src geometry)
     (other : (ℕ⊕ℕ)→M→ℝ) (a : Fin U.weight.count) (o : L) (z : Model)
     (observed : z∈site.obs o)
     (active : (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a)
@@ -157,11 +180,13 @@ theorem ChargedPhaseLayout.phase_price (layout : ChargedPhaseLayout cover src ge
   refine layout.phase_price_of_source_body other a o z observed ?_ N
   obtain ⟨p,hp,back⟩:=active
   refine ⟨p,(layout a).2.2.2.2 hp,?_⟩
-  simpa only [FixedGaussianMaterial.chart,(layout a).2.1] using back
+  rw [layout.source_chart a]
+  exact back
 
 end ChargedPhaseObservation
 end Observations
 
+#print axioms ChargedPhaseLayout.source_chart
 #print axioms ChargedPhaseLayout.observer_germ
 #print axioms ChargedPhaseLayout.observer_jets
 #print axioms ChargedPhaseLayout.observer_covector
@@ -198,7 +223,9 @@ theorem _root_.CriticalEmbedding.Endpoint.folded_primary_phase_on_body
     (chargedPhaseRegister src other) wave U mask named inside cover x used target a letter
   have hit : e.symm x ∈ (src a).chart.symm '' (src a).body := by
     obtain ⟨y,hy,back⟩ := support
-    exact ⟨y,(layout a).2.2.2.2 hy,by simpa only [FixedGaussianMaterial.chart,(layout a).2.1] using back⟩
+    refine ⟨y,(layout a).2.2.2.2 hy,?_⟩
+    rw [layout.source_chart a]
+    exact back
   refine ⟨layout.observer_germ other a e target support,?_⟩
   intro N k first high
   exact (layout.phase_price_of_source_body other a «D».source x observed hit N).2 k first high
