@@ -36851,6 +36851,65 @@ theorem MaterialHaarRoom.ordinary_double_kernel_path_readback
 
 #print axioms MaterialHaarRoom.ordinary_double_kernel_path_readback
 
+/-- The two complementary profiles on a visit are the prescribed linear
+images of the real and imaginary residual on the same marked kernel. -/
+abbrev MaterialHaarRoom.OrdinaryKernelRecipe
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : Model) (t : body (P.sheet j) (P.arity j))
+    (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ Model)
+    (u : SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ))
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)) : Prop :=
+    let K := (N₁.row c).ker
+    let action := P.ordinaryKernelAction j c t 2 A B
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    let er := SchwartzMap.postcompCLM re u - SchwartzMap.postcompCLM re action
+    let ei := SchwartzMap.postcompCLM im u - SchwartzMap.postcompCLM im action
+    a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+      b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
+
+/-- The original two profiles cost the same section norm in each Schwartz
+seminorm, with no enlargement of the moment or derivative indices. -/
+theorem MaterialHaarRoom.ordinary_kernel_recipe_price
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : Model) (t : body (P.sheet j) (P.arity j))
+    (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ Model)
+    (u : SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ))
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+    {fee : ℝ} (bound : ‖T‖ ≤ fee) (recipe : P.OrdinaryKernelRecipe j c t T u A B a b) :
+
+    let K := (N₁.row c).ker
+    let action := P.ordinaryKernelAction j c t 2 A B
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    let er := SchwartzMap.postcompCLM re u - SchwartzMap.postcompCLM re action
+    let ei := SchwartzMap.postcompCLM im u - SchwartzMap.postcompCLM im action
+    ∀ k l, SchwartzMap.seminorm ℝ k l a ≤ (fee/2) * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ (fee/2) * SchwartzMap.seminorm ℝ k l er := by
+  intro K action re im er ei k l
+  change a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+    b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er at recipe
+  have charge (f : SchwartzMap Model (StrongDual ℝ K)) (s : ℝ) (hs : ‖s‖ = 1/2) :
+      SchwartzMap.seminorm ℝ k l (s • SchwartzMap.postcompCLM T f) ≤
+        (fee/2) * SchwartzMap.seminorm ℝ k l f := by
+    rw [map_smul_eq_mul,hs,show fee/2=1/2*fee by ring,mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    exact (schwartz_seminorm_postcompCLM_le T f k l).trans
+      (mul_le_mul_of_nonneg_right bound (apply_nonneg _ _))
+  constructor
+  · rw [recipe.1]
+    exact charge ei (2:ℝ)⁻¹ (by norm_num [Real.norm_eq_abs])
+  · rw [recipe.2]
+    exact charge er (-(2:ℝ)⁻¹) (by norm_num [Real.norm_eq_abs])
+
 /-- The common output of the actual recurrence, independent of how the
 right section was certified. The angular slot and node stay in its type. -/
 abbrev MaterialOrdinaryKernelSeriesVisitAt
@@ -36861,7 +36920,8 @@ abbrev MaterialOrdinaryKernelSeriesVisitAt
     {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
     {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (c : Model) (hc : c ∈ P.window)
-    (t : body (P.sheet j) (P.arity j)) (ε : ℝ) : Prop :=
+    (t : body (P.sheet j) (P.arity j)) (ε : ℝ)
+    (keepSection : Option (StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ Model) := none) : Prop :=
   let G := F₁ ∘ (chart.symm : Model → M)
   let field := P.original j
   let pt := (c,field.offset c+P.samplingRadius • t.val)
@@ -36907,14 +36967,18 @@ abbrev MaterialOrdinaryKernelSeriesVisitAt
       (homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).1) x κ : ℂ)+
         Complex.I*(homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).2) x κ : ℂ) =
           phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
-    ∀ (p : Fin (L+1)) y (q : K), src p.succ y q =
+    let readback := ∀ (p : Fin (L+1)) y (q : K), src p.succ y q =
       -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val)
+    match keepSection with
+    | none => readback
+    | some T => readback ∧ ∀ p : Fin (L+1),
+        P.OrdinaryKernelRecipe j c t T (src p.castSucc) (A p.val) (B p.val) (a p.val) (b p.val)
 
 /-- The actual signed series: the first visit is the prescribed vacuum;
 each later visit solves the preceding outgoing Schwartz field at the same
 booked sample and with the same complementary section. The source and
 profiles are selected together before either is iterated. -/
-abbrev MaterialOrdinaryKernelSeriesAt
+abbrev MaterialOrdinaryKernelSeriesAtMode (keepSection : Bool)
     (s : ℕ → ℕ → Finset (ℕ × ℕ)) (floor cap : ℝ) : Prop :=
     ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
       ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
@@ -36937,11 +37001,16 @@ abbrev MaterialOrdinaryKernelSeriesAt
           (⟨field.angular.left pt i,(physical.2.1 i).1⟩ : K)
         ∀ (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ Model),
           (∀ r : StrongDual ℝ K, (∀ i, r (tests i)=0) → sym (T r)=r) →
-          MaterialOrdinaryKernelSeriesVisitAt s C P j c hc t ε
+          MaterialOrdinaryKernelSeriesVisitAt s C P j c hc t ε (if keepSection then some T else none)
 
-theorem exists_material_ordinary_kernel_uniform_series :
+/-- The original tape interface, when formulas for the complement are not needed. -/
+abbrev MaterialOrdinaryKernelSeriesAt
+    (s : ℕ → ℕ → Finset (ℕ × ℕ)) (floor cap : ℝ) : Prop :=
+  MaterialOrdinaryKernelSeriesAtMode (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) false s floor cap
+
+theorem exists_material_ordinary_kernel_uniform_series_mode (keepSection : Bool) :
     ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
-      MaterialOrdinaryKernelSeriesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) s floor cap := by
+      MaterialOrdinaryKernelSeriesAtMode (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) keepSection s floor cap := by
   classical
   obtain ⟨s,rate⟩ :=
     exists_physical_double_kernel_uniform_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
@@ -36951,7 +37020,7 @@ theorem exists_material_ordinary_kernel_uniform_series :
   refine ⟨C,nn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P std j c hc t ε pos sel paid field₀ pt₀ ξ₀ K₀ sym physical₀
     tests₀ T sectionRead
-  change MaterialOrdinaryKernelSeriesVisitAt s C P j c hc t ε
+  change MaterialOrdinaryKernelSeriesVisitAt s C P j c hc t ε (if keepSection then some T else none)
   intro G field pt ξ β K physical tests pair U gap L d scale Ω op dom regG imm χ regχ compact held
     φ wave phase Q chirp Xs price
   have phaseExp : phase = fun x => Complex.exp (Complex.I*(((2:ℝ)*ξ (x-c)/(d:ℝ)^2:ℝ):ℂ)) := by
@@ -36974,16 +37043,20 @@ theorem exists_material_ordinary_kernel_uniform_series :
     p=0 → B=0 ∧ ∀ y, A y=scale*(physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))
   have steps (p : ℕ) (f : Xs) :
       ∃ (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)),
-        solution A B a b (if p=0 then 0 else f) ∧ initial p A B ∧ (p≠0 → price A B f) := by
+        solution A B a b (if p=0 then 0 else f) ∧ initial p A B ∧ (p≠0 → price A B f) ∧
+          P.OrdinaryKernelRecipe j c t T (if p=0 then 0 else f) A B a b := by
     by_cases zero : p = 0
-    · obtain ⟨A,a,b,value,exact₀,_⟩ :=
+    · obtain ⟨A,a,b,value,exact₀,recipe⟩ :=
         P.ordinary_double_kernel_start j c hc t scale T sectionRead
-      exact ⟨A,0,a,b,by simpa [solution,zero] using exact₀,fun _ => ⟨rfl,value⟩,fun no => (no zero).elim⟩
-    · obtain ⟨A,B,a,b,fee,_,_,paidHere⟩ :=
+      refine ⟨A,0,a,b,by simpa only [solution,if_pos zero] using exact₀,
+        fun _ => ⟨rfl,value⟩,fun no => (no zero).elim,?_⟩
+      simpa only [if_pos zero] using recipe
+    · obtain ⟨A,B,a,b,fee,aRead,bRead,paidHere⟩ :=
         buy P j c hc t pos sel paid T sectionRead f
       exact ⟨A,B,a,b,by simpa [solution,zero] using paidHere,
-        fun atStart => (zero atStart).elim,fun _ => fee⟩
-  choose retA retB retSmallA retSmallB solve seed cash using steps
+        fun atStart => (zero atStart).elim,fun _ => fee,?_⟩
+      simpa only [if_neg zero] using (show P.OrdinaryKernelRecipe j c t T f A B a b from ⟨aRead,bRead⟩)
+  choose retA retB retSmallA retSmallB solve seed cash recipes using steps
   have outgoing (p : ℕ) (f : Xs) :=
     ordinary_outgoing_schwartz_step N₁ c d Ω op dom phase regPhase phaseNe β
       (retA p f) (retB p f) (retSmallA p f) (retSmallB p f) (χ p)
@@ -36996,13 +37069,13 @@ theorem exists_material_ordinary_kernel_uniform_series :
   let a := fun p => retSmallA p (realSrc p)
   let b := fun p => retSmallB p (realSrc p)
   have atZero := seed 0 (realSrc 0) rfl
+  have actualInput (p : Fin (L+1)) : (if p.val=0 then (0:Xs) else realSrc p.val) = realSrc p.val := by
+    split
+    · rename_i same
+      rw [same] <;> rfl
+    · rfl
   have solved (p : Fin (L+1)) : solution (A p.val) (B p.val) (a p.val) (b p.val) (src p.castSucc) := by
-    have eq : (if p.val=0 then (0:Xs) else realSrc p.val) = realSrc p.val := by
-      split
-      · rename_i same
-        rw [same] <;> rfl
-      · rfl
-    simpa only [A,B,a,b,src,Fin.val_castSucc,eq] using solve p.val (realSrc p.val)
+    simpa only [A,B,a,b,src,Fin.val_castSucc,actualInput p] using solve p.val (realSrc p.val)
   have keep (p : Fin (L+1)) : tsupport (src p.succ : Model → K →L[ℝ] ℂ) ⊆
       (fun y : Model => c+(d:ℝ) • y) ⁻¹' tsupport (χ p.val) :=
     support p.val (realSrc p.val)
@@ -37012,8 +37085,21 @@ theorem exists_material_ordinary_kernel_uniform_series :
     exact cash p.val (realSrc p.val) nonzero
   · intro p
     exact evolves p
-  · exact P.ordinary_double_kernel_path_readback std j c hc t d d.property L A B a b χ regχ src
-      solved evolves
+  · have readback := P.ordinary_double_kernel_path_readback std j c hc t d d.property L A B a b χ regχ src
+        solved evolves
+    cases keepSection
+    · exact readback
+    · refine ⟨readback,?_⟩
+      intro p
+      simpa only [A,B,a,b,src,Fin.val_castSucc,actualInput p] using recipes p.val (realSrc p.val)
+
+theorem exists_material_ordinary_kernel_uniform_series :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
+      MaterialOrdinaryKernelSeriesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) s floor cap :=
+  exists_material_ordinary_kernel_uniform_series_mode (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) false
+
+#print axioms MaterialHaarRoom.ordinary_kernel_recipe_price
+#print axioms exists_material_ordinary_kernel_uniform_series_mode
 
 /-- The old fixed-floor interface projects the uniform series order. -/
 theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
@@ -37095,9 +37181,10 @@ theorem NativeMarkedCell.material_ordinary_kernel_series_on_tube
         ∀ {ε : ℝ}, 0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
         P.PolynomialGaussianBounds P.samplingRadius floor cap →
         ‖mixedStressRangeSection N₁.stress (N₁.row c) ξ‖ ≤ a⁻¹*sectionFee ∧
-          MaterialOrdinaryKernelSeriesVisitAt reg C P j c hc t ε := by
+          MaterialOrdinaryKernelSeriesVisitAt reg C P j c hc t ε
+            (some (mixedStressRangeSection N₁.stress (N₁.row c) ξ)) := by
   obtain ⟨reg,tape⟩ :=
-    exists_material_ordinary_kernel_uniform_series (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+    exists_material_ordinary_kernel_uniform_series_mode (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) true
   obtain ⟨sectionFee,hfee,nativeBound⟩ :=
     cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
       tensor metric basis source hH hS works smooth onto hρ
