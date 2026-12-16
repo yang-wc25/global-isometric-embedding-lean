@@ -206,6 +206,86 @@ theorem history_fine_native_tail
 
 #print axioms history_fine_native_tail
 
+/-- Buy the two genuinely different cutoffs for a native W1 tape. The
+physical cutoff is exactly the original finite history. The auxiliary
+wide cutoff is a deterministic unit history bump used only to extend
+coefficients. Its support lies inside the bought wide ball. -/
+theorem history_fine_native_tape_gates (n ℓ need:ℕ) :
+    ∃ Cχ Cκ:ℝ,1≤Cχ ∧ 1≤Cκ ∧
+    ∀ (z:CriticalEmbedding.E n) (w b:Pos) {h β:ℝ},0<h→h≤1→0≤β→
+    let ρ := h^β
+    let d₀ := registeredPrimaryWidth w
+    let I := ball z ((b:ℝ)/4)
+    let I₀ := ball z ((d₀:ℝ)*((1/4:ℝ)*ρ⁻¹))
+    let χ := historyFineMask ℓ z w ρ
+    (d₀:ℝ)/ρ≤(b:ℝ)/8 →
+    ∃ κ : CriticalEmbedding.E n→ℝ,
+      IsOpen I ∧ IsOpen I₀ ∧ z∈I ∧
+      tsupport κ⊆closedBall z (b:ℝ) ∧ (∀ x∈I,κ x=1) ∧
+      ForcingJet (need+2) b univ univ κ Cκ ∧
+      (∀ p,ForcingJet (need+1) d₀ univ univ (χ p) Cχ) ∧
+      (∀ p,tsupport (χ p)⊆I) ∧ (∀ p,tsupport (χ p)⊆closedBall z (b:ℝ)) ∧
+      ∀ p,∀ x∈I₀,χ p x=1 := by
+  obtain ⟨Cχ,cχ,native⟩ := history_fine_masks n ℓ need
+  obtain ⟨Cκ,cκ,extended⟩ := history_fine_masks n 0 (need+1)
+  refine ⟨Cχ,Cκ,cχ,cκ,?_⟩
+  intro z w b h β hp h1 bNN ρ d₀ I I₀ χ narrow
+  have rp : 0<ρ := Real.rpow_pos_of_pos hp β
+  have r₁ : ρ≤1 := Real.rpow_le_one hp.le h1 bNN
+  obtain ⟨_,supportχ,_,_,jetsχ,_,_,_⟩ :=
+    native (fun _ ↦ need) (fun _ ↦ le_rfl) z w ρ rp r₁
+  let s : Pos := ⟨(b:ℝ)/Real.sqrt 2,div_pos b.property (Real.sqrt_pos.2 (by norm_num))⟩
+  have same : registeredPrimaryWidth s=b := by
+    apply Subtype.ext
+    have ms := registeredPrimaryWidth_sq s
+    have sb : 2*(s:ℝ)^2=(b:ℝ)^2 := by
+      dsimp only [s]
+      rw [div_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤2)]
+      ring
+    have fact : ((registeredPrimaryWidth s:ℝ)-(b:ℝ))*((registeredPrimaryWidth s:ℝ)+(b:ℝ))=0 := by
+      rw [sb] at ms
+      nlinarith only [ms]
+    exact sub_eq_zero.mp ((mul_eq_zero.mp fact).resolve_right (add_pos (registeredPrimaryWidth s).property b.property).ne')
+  let κ := historyFineMask 0 z s 1 0
+  obtain ⟨_,_,_,_,jetsκ,_,_,flatκ,_,_⟩ :=
+    extended (fun _ ↦ need+1) (fun _ ↦ le_rfl) z s 1 zero_lt_one le_rfl
+  have kp : ForcingJet (need+2) b univ univ κ Cκ := by
+    have h := jetsκ 0 univ
+    rw [same] at h
+    exact h
+  have thick (y:CriticalEmbedding.E n) :
+      dist (z+(b:ℝ) • y) z=(b:ℝ)*‖y‖ := by
+    rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg b.property.le]
+  have flatWide (x:CriticalEmbedding.E n) (hx:x∈I) : κ x=1 := by
+    let y := (b:ℝ)⁻¹ • (x-z)
+    have back : z+(b:ℝ) • y=x := by
+      dsimp only [y]
+      rw [smul_smul,mul_inv_cancel₀ b.property.ne',one_smul]
+      abel
+    have hit : (b:ℝ)*‖y‖ < (b:ℝ)*(1/4) := by
+      rw [←back] at hx
+      simpa only [I,mem_ball,thick,div_eq_mul_inv,one_mul] using hx
+    have f := flatκ 0 y (by simpa only [inv_one,mul_one] using (mul_lt_mul_left₀ b.property).1 hit)
+    rw [same,back] at f
+    exact f.eq_of_nhds
+  have insideκ : tsupport κ⊆closedBall z (b:ℝ) := by
+    intro x hx
+    change x∈tsupport (historyVisitMask z s 1 0) at hx
+    have norm := (history_visit_norm z s 1 0 hx).trans (history_visit_radius _).2.1.le
+    rw [same] at norm
+    rw [one_smul,siteOffset,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr b.property.le)] at norm
+    exact mem_closedBall.mpr (by
+      rw [dist_eq_norm]
+      simpa only [mul_one] using (inv_mul_le_iff₀ b.property).1 norm)
+  have insideχ (p:ℕ) : tsupport (χ p)⊆I :=
+    (supportχ p).trans (ball_subset_ball (by dsimp only [I]; linarith only [narrow]))
+  obtain ⟨_,flatχ,_⟩ := history_fine_native_tail ℓ 0 z w hp h1 bNN
+  exact ⟨κ,isOpen_ball,isOpen_ball,mem_ball_self (by positivity),insideκ,flatWide,kp,
+    fun p ↦ jetsχ p univ,insideχ,fun p ↦ (insideχ p).trans
+      (ball_subset_closedBall.trans (closedBall_subset_closedBall (by dsimp only [I]; linarith only [b.property]))),flatχ⟩
+
+#print axioms history_fine_native_tape_gates
+
 #print axioms historyFineMask
 #print axioms history_fine_masks
 
