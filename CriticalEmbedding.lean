@@ -11733,6 +11733,82 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
   refine ⟨replacement,slot,imag,fun a=>⟨(fields a).1,(fields a).2.1,(fields a).2.2.2⟩,
     held.1,meanSource,held.2.1,held.2.2⟩
 
+/-- The angular quote is read on the same physical radius at every
+scheduled clock. The stricter gap is at analytic time, not the older
+single-clock condition. The existing moment degree pays it before h. -/
+theorem native_scheduled_angular_entry [DecidableEq L] {stage levels:ℕ}
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag)
+    (par:PhysicalFeedbackParameters n stage) (levelsPositive:0<levels)
+    (p observer:Fin levels→ℕ) (degree count:ℕ)
+    (degreePaid:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degree)
+    (radius rate value mass cost coord:ℝ) (positive:0<rate) (rr:0≤radius)
+    (fees:Fin levels→ℕ→ℝ×ℝ) (εobs:ℝ) (εpos:0<εobs) :
+    ∃ enter:OffsetPos,(enter:ℝ)≤1 ∧ ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
+      let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+      let t:=h^CriticalEmbedding.Feedback.localPower par levels i.val
+      (radius*h^par.β)^(degree+1)*physicalMomentPairFee ag win (p i) (observer i) degree count
+        P rate value mass cost coord positive (fees i)≤εobs*t^(9/8:ℝ) := by
+  classical
+  let P:=fun i:Fin levels=>CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+  let power:=fun i:Fin levels=>CriticalEmbedding.Feedback.localPower par levels i.val
+  have stepPos:0<CriticalEmbedding.Feedback.stepExponent par levels :=
+    (CriticalEmbedding.Feedback.step_range par levelsPositive).1
+  have stepBeta:CriticalEmbedding.Feedback.stepExponent par levels≤par.β :=
+    (CriticalEmbedding.Feedback.step_range par levelsPositive).2
+  have six:6≤((degree+1:ℕ):ℝ)*par.β := by
+    have ceilPaid:6/CriticalEmbedding.Feedback.stepExponent par levels≤(degree:ℝ) :=
+      (Nat.le_ceil _).trans (by exact_mod_cast degreePaid)
+    have paid:6≤(degree:ℝ)*CriticalEmbedding.Feedback.stepExponent par levels :=
+      (div_le_iff₀ stepPos).mp ceilPaid
+    exact paid.trans ((mul_le_mul_of_nonneg_left stepBeta (Nat.cast_nonneg _)).trans
+      (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_succ degree) par.beta_pos.le))
+  have powerPos (i:Fin levels):0<power i :=
+    zero_lt_one.trans_le (CriticalEmbedding.Feedback.localPower_one par levelsPositive _)
+  have powerBound (i:Fin levels):power i≤2 := by
+    have E:=blockExponent_pos stage
+    have levelsR:0<(levels:ℝ):=by exact_mod_cast levelsPositive
+    have iR:(i.val:ℝ)≤(levels:ℝ):=by exact_mod_cast i.isLt.le
+    have term:2*CriticalEmbedding.Feedback.stepExponent par levels*(i.val:ℝ)≤2*par.β := by
+      unfold CriticalEmbedding.Feedback.stepExponent
+      calc
+        _ ≤ 2*(par.β/(levels:ℝ))*(levels:ℝ) :=
+          mul_le_mul_of_nonneg_left iR (by positivity)
+        _ = _ := by rw [mul_assoc,div_mul_cancel₀ _ levelsR.ne']
+    have upper:(2*CriticalEmbedding.Feedback.stepExponent par levels*(i.val:ℝ))/blockExponent stage≤1 :=
+      (div_le_iff₀ E).mpr (term.trans (by linarith only [par.fine_width,E]))
+    change 1+_≤2
+    linarith only [upper]
+  have gap (i:Fin levels):(9/8:ℝ)<((degree+1:ℕ):ℝ)*(P i).β := by
+    change (9/8:ℝ)<((degree+1:ℕ):ℝ)*(par.β/power i)
+    rw [←mul_div_assoc]
+    exact (lt_div_iff₀ (powerPos i)).mpr (by linarith only [six,powerBound i])
+  have localPaid (i:Fin levels) := exists_fixed_moment_pair_entry ag win (P i) (p i) (observer i)
+    degree count radius rate value mass cost coord positive rr (fees i) εobs εpos (gap i)
+  choose A ap ao spend using localPaid
+  let C:ℝ:=1+∑i:Fin levels,(A i)⁻¹
+  have sumNN:0≤∑i:Fin levels,(A i)⁻¹ :=
+    Finset.sum_nonneg fun i _=>inv_nonneg.mpr (ap i).le
+  have cp:0<C := by dsimp only [C]; positivity
+  let enter:OffsetPos:=⟨1/C,one_div_pos.mpr cp⟩
+  refine ⟨enter,(div_le_one cp).mpr (by dsimp only [C]; linarith),?_⟩
+  intro h hp small i Pᵢ t
+  have payGate:(enter:ℝ)≤A i := by
+    have invPaid:(A i)⁻¹≤C := by
+      have there:(A i)⁻¹≤∑j:Fin levels,(A j)⁻¹ :=
+        Finset.single_le_sum (f:=fun j=>(A j)⁻¹) (fun j _=>inv_nonneg.mpr (ap j).le) (Finset.mem_univ i)
+      dsimp only [C]
+      linarith
+    change 1/C≤A i
+    apply (div_le_iff₀ cp).mpr
+    have m:=mul_le_mul_of_nonneg_left invPaid (ap i).le
+    rwa [mul_inv_cancel₀ (ap i).ne'] at m
+  have clocks:=CriticalEmbedding.Feedback.commonDraw_band par levelsPositive hp
+    (small.trans ((div_le_one cp).mpr (by dsimp only [C]; linarith))) i.val
+  have got:=(spend i t clocks.1 (clocks.2.1.trans (small.trans payGate))).1
+  have radiusEq:t^(P i).β=h^par.β:=clocks.2.2.2.1
+  rw [radiusEq] at got
+  exact got
+
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
