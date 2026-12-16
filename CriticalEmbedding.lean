@@ -9630,6 +9630,102 @@ theorem charged_retuned_slot_local_jets
 
 #print axioms charged_retuned_slot_local_jets
 
+/-- Finish the signed and motion read of an actually placed native tape
+before multiplying it by its current physical atom mass. The terminal
+Schwartz budget is read at Fin.last from the prepaid history and not
+bought again after the target or the mass is known. -/
+theorem charged_retuned_tape_terminal_of_placed_history
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {Idx:Type*} [Fintype Idx] (site:MixedPhysicalSite Key Idx n M) (owner:Idx)
+    {rank:ℕ} (N:NormalMeanChart S rank site.reference (site.chart owner) site.σ)
+    (met:S≃L[ℝ]StrongDual ℝ S) (positive:∀t:S,t≠0→0<met t t)
+    (fixed:∀x:X,N.metric x=met) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (angle:par.η<blockExponent stage/400000)
+    (m J:ℕ) (enough:m+3≤J+1) (grade:ℕ→ℕ)
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ))
+    (c:X) (center:c∈N.domain) (d b u:{r:ℝ // 0<r})
+    (fits:(d:ℝ)≤b) (wide:(b:ℝ)≤u) (unit:(b:ℝ)≤1)
+    (O:Set X) (op:IsOpen O) (live:O⊆N.domain) (inside:Metric.closedBall c (u:ℝ)⊆O)
+    (ξ:StrongDual ℝ X) (freq:ℝ) (bound:‖ξ‖≤freq)
+    (χ:ℕ→X→ℝ) (columns:ℕ→X→(StrongDual ℝ X)×(StrongDual ℝ X))
+    (F D:ℕ→M→Y) :
+    let ℓ:=2*nativeGridFeedbackDepth n stage+1
+    let e:=site.chart owner
+    let G:=site.reference∘((e.symm:X→M))
+    let ident:=fun _ : X↦ContinuousLinearMap.id ℝ (E rank)
+    let K:=(N.row c).ker
+    let carrier:=doubleVisitPhase b c ξ
+    let Π:=fun x↦metricKernelProjection (N.metric x) (N.row x)
+    let V:=Metric.ball c (u:ℝ)
+    let h:=site.amplitude
+    let γ:=7*(blockExponent stage/5120)
+    m≤grade (ℓ+1) →
+    ∀ (fee solution:Fin(ℓ+1)→ℝ), (∀p,0≤fee p) → (∀p,0≤solution p) →
+    ∀ initial lift:ℝ,0≤initial→0≤lift →
+    (∀p:Fin(ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val)) →
+    (∀p:Fin(ℓ+1),SlowPair J b c ξ O (F p.val∘(e.symm:X→M)) (D p.val∘(e.symm:X→M))
+      (lift*revisitBill par fee solution h initial p)) →
+    ∀(src:Fin(ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ)),src 0=0 →
+    (∀p:Fin (ℓ+1),tsupport (src p.succ:X→K→L[ℝ]ℂ)⊆
+      (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (χ p.val)) →
+    (∀p<ℓ,∀x∈tsupport (χ p),χ (p+1) x=1) →
+    ContDiffOn ℝ ∞ G O →
+    (∀p:Fin(ℓ+1),RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame ident e O (χ p.val)
+      (columns p.val) carrier 0 0 (F p.val) (D p.val)) →
+    (∀ (p:Fin (ℓ+1)) y (q:K),let x:=c+(b:ℝ) • y
+      let κ:=Π x q.val
+      (homogeneousStress N.stress G (fun v↦χ p.val v • (columns p.val v).1) x κ:ℂ)+
+        Complex.I*(homogeneousStress N.stress G (fun v↦χ p.val v • (columns p.val v).2) x κ:ℂ) =
+      carrier x*((χ p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) →
+    (∀i:Fin (ℓ+2),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val)→
+      SchwartzMap.seminorm ℝ k l (src i)≤(b:ℝ)^3*registeredFineValues fee h par.η γ initial i.val) →
+    ∀ projectFee derFee testFee:ℝ,
+    ForcingJet m u O (Metric.closedBall c (u:ℝ)) Π projectFee →
+    ForcingJet (m+1) u O (Metric.closedBall c (u:ℝ)) (fderiv ℝ Π) derFee →
+    ((2*projectFee+1)*derFee)*(u:ℝ)≤1/2 →
+    (∀P:X→S→L[ℝ]S,ForcingJet m u V V P projectFee →
+      (∀y∈V,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
+      ForcingJet m u V V (fun y↦(nativeProjectionIntertwiner (P c) (P y)).inverse.comp (P y)) testFee) →
+    let terminalBase:=registeredFineValues fee 1 par.η γ initial (ℓ+1)
+    let harmonic:=fun k:ℕ↦‖Complex.ofRealCLM‖*(max 1 (2*freq))^k+
+      (2:ℝ)^k*(max 1 (2*freq))^k*‖Complex.I‖
+    let signCost:=2*(‖Complex.reCLM‖*((2:ℝ)^m*harmonic m*((2:ℝ)^m*terminalBase*testFee)))*
+      ‖nativeStressTestProduct N.stress‖
+    let moveCost:=(2:ℝ)^(m+3)*(‖Complex.reCLM‖+‖Complex.imCLM‖)*harmonic (m+3)*
+      ((2:ℝ)^(J+1)*revisitBase par fee solution initial lift)
+    ∀ (mag:ℝ),0≤mag→∀ (real imag:M→Y),
+      real=(∑p∈Finset.range (ℓ+1),mag • F p) →
+      imag=(∑p∈Finset.range (ℓ+1),mag • D p) →
+      (∀v w:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ V V
+        (quarticPacketComponent e v w (linearStrain (I:=IM) site.σ site.reference real))
+        ((mag*(signCost*h^2))*(‖v‖*‖w‖))) ∧
+      ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ V V (real∘(e.symm:X→M))
+        ((b:ℝ)^2*(mag*moveCost*h^(-par.η))) := by
+  intro ℓ e G ident K carrier Π V h γ terminalOrder fee solution feeNN solNN initial lift
+    init liftNN regular visits src zero kept nested smooth placed evolves sourceFee
+    projectFee derFee testFee project deriv half testBuy terminalBase harmonic signCost moveCost
+  let dst:=src (Fin.last (ℓ+1))
+  have tail:=native_registered_terminal_prefix par angle fee feeNN h initial site.positive site.small init
+  have terminalNN:0≤terminalBase:=tail.1
+  have paidDst (k:ℕ) (hk:k≤m) : SchwartzMap.seminorm ℝ 0 k dst≤terminalBase*h^2 := by
+    have good:(0,k)∈ordinaryNativeProfileRequest inverse action (grade (ℓ+1)):=
+      Finset.mem_union.mpr (Or.inl (Finset.mem_Iic.mpr
+        ⟨Nat.zero_le _,(hk.trans terminalOrder).trans (Nat.le_succ _)⟩))
+    have own := sourceFee (Fin.last (ℓ+1)) 0 k good
+    refine own.trans ((mul_le_mul_of_nonneg_left tail.2 (pow_nonneg b.property.le _)).trans ?_)
+    exact mul_le_of_le_one_left (mul_nonneg terminalNN (sq_nonneg _)) (pow_le_one₀ b.property.le unit)
+  obtain ⟨control,kernel,signed⟩:=charged_retuned_full_signed_from_evolution site owner N met positive fixed
+    c center b u wide O op live inside m m le_rfl ξ χ columns F D src zero kept nested smooth placed evolves
+    projectFee derFee testFee project deriv half testBuy
+  intro mag magNN real imag realRead imagRead
+  exact charged_retuned_slot_local_jets N.stress site owner par angle m J enough c d b fits unit ξ freq bound
+    O V op Metric.isOpen_ball (Metric.ball_subset_closedBall.trans inside) F D real imag
+    mag magNN realRead imagRead regular fee solution feeNN solNN initial lift init liftNN visits K
+    (fun y↦(nativeProjectionIntertwiner (Π c) (Π y)).inverse.comp (Π y)) testFee
+    control kernel dst terminalBase terminalNN paidDst signed
+
+#print axioms charged_retuned_tape_terminal_of_placed_history
+
 /-- Observe the exact placed real slot in the original chart and sum its
 prices over the same charged support. The two local jets are purchased on
 the placed field, not on a new representative. The raw per-clock totals
