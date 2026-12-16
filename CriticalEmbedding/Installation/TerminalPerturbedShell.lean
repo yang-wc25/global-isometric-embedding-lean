@@ -12,7 +12,7 @@ covers one fiber works throughout a common open neighborhood.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 set_option synthInstance.maxSize 4096
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -31,16 +31,16 @@ theorem native_paid_jet_cell_bounds
     let limitTau := limitE/(Q+1)
     0<η ∧ 0<limitE ∧ 0<limitTau ∧
     ∀ (e τ : ℝ), 0≤τ → e≤limitE → τ≤limitTau →
-    ∀ (Test : X→S→L[ℝ] N) (y:X) (C:S→L[ℝ] N) (D:X→L[ℝ] S→L[ℝ] N),
-      Dist.dist (Test y,fderiv ℝ Test y) (C,D)<4*η+K*(e+τ*Q) →
-      ‖Test y-C‖<min ρ δ ∧ ‖fderiv ℝ Test y-D‖<ρ := by
+    ∀ (Test : X→S→L[ℝ] N) (y:X) (C:S→L[ℝ] N) (jet:X→L[ℝ] S→L[ℝ] N),
+      Dist.dist (Test y,fderiv ℝ Test y) (C,jet)<4*η+K*(e+τ*Q) →
+      ‖Test y-C‖<min ρ δ ∧ ‖fderiv ℝ Test y-jet‖<ρ := by
   intro ζ η limitE limitTau
   have hz : 0<ζ := lt_min hρ hδ
   have dk : 0<8*(K+1) := by positivity
   have dq : 0<Q+1 := by linarith
   have hePos : 0<limitE := div_pos hz dk
   refine ⟨div_pos hz (by norm_num),hePos,div_pos hePos dq,?_⟩
-  intro e τ ht he hτ Test y C D err
+  intro e τ ht he hτ Test y C jet err
   have tbound : τ*Q ≤ limitE :=
     (mul_le_mul_of_nonneg_left (show Q≤Q+1 by linarith) ht).trans ((le_div_iff₀ dq).mp hτ)
   have errSum : e+τ*Q≤2*limitE := by linarith only [he,tbound]
@@ -66,7 +66,8 @@ theorem native_actual_unit_kernel_nonempty
   let L := A.toLinearMap
   have rank := L.finrank_range_add_finrank_ker
   have top : L.range=⊤ := LinearMap.range_eq_top.mpr onto
-  have dimR : Module.finrank ℝ L.range=Module.finrank ℝ N := by simp [top]
+  have dimR : Module.finrank ℝ L.range=Module.finrank ℝ N :=
+    (congrArg (fun T : Submodule ℝ N => Module.finrank ℝ T) top).trans (finrank_top ℝ N)
   rw [dimR,dim] at rank
   have hk : 0<Module.finrank ℝ L.ker := by omega
   obtain ⟨u,hu⟩ := (Module.finrank_pos_iff_exists_ne_zero (R:=ℝ) (M:=L.ker)).mp hk
@@ -84,21 +85,21 @@ theorem native_actual_unit_kernel_nonempty
 #print axioms native_actual_unit_kernel_nonempty
 
 theorem native_common_menu_window_of_compact_tests
-    {X S ι : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace S]
+    {X S Idx : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace S]
     {B : Set (X×S)} (compact : IsCompact B) (x : X)
-    (V : ι → Set X) (openV : ∀ i, IsOpen (V i))
-    (U : ι → Set (X×S)) (openU : ∀ i, IsOpen (U i))
+    (V : Idx → Set X) (openV : ∀ i, IsOpen (V i))
+    (U : Idx → Set (X×S)) (openU : ∀ i, IsOpen (U i))
     (hit : ∀ z∈B,z.1=x → ∃ i,x∈V i ∧ z∈U i) :
-    ∃ (I : Finset {i : ι // x∈V i}) (O : Set X),IsOpen O ∧ x∈O ∧
+    ∃ (I : Finset {i : Idx // x∈V i}) (O : Set X),IsOpen O ∧ x∈O ∧
       (∀ l : ↥I,O⊆V l.val.val) ∧ ∀ z∈B,z.1∈O → ∃ l : ↥I,z∈U l.val.val := by
   classical
   let fiber := B ∩ Prod.fst ⁻¹' ({x} : Set X)
   have cf : IsCompact fiber := compact.inter_right (isClosed_singleton.preimage continuous_fst)
-  have covered : fiber⊆⋃ i : {i : ι // x∈V i},U i.val := by
+  have covered : fiber⊆⋃ i : {i : Idx // x∈V i},U i.val := by
     intro z hz
     obtain ⟨i,hx,hz'⟩ := hit z hz.1 hz.2
     exact mem_iUnion.mpr ⟨⟨i,hx⟩,hz'⟩
-  obtain ⟨I,covI⟩ := cf.elim_finite_subcover (fun i : {i : ι // x∈V i} => U i.val)
+  obtain ⟨I,covI⟩ := cf.elim_finite_subcover (fun i : {i : Idx // x∈V i} => U i.val)
     (fun i => openU i.val) covered
   let W := ⋃ l : ↥I,U l.val.val
   have ow : IsOpen W := isOpen_iUnion (fun l : ↥I => openU l.val.val)
@@ -125,6 +126,45 @@ theorem native_common_menu_window_of_compact_tests
 
 #print axioms native_common_menu_window_of_compact_tests
 
+private theorem compact_set_of_same_points {T : Type*} [TopologicalSpace T] {s t : Set T}
+    (hs : IsCompact s) (same : ∀ x,x∈s ↔ x∈t) : IsCompact t :=
+  (Set.ext same : s=t) ▸ hs
+
+/-- Keep the two closed perturbation balls separate. Translation is
+continuous only on the compact base and no extension of either center
+off the base is needed. -/
+private theorem compact_paired_tube {T A B : Type*} [TopologicalSpace T]
+    [NormedAddCommGroup A] [ProperSpace A] [NormedAddCommGroup B] [ProperSpace B]
+    {H : Set T} (hH : IsCompact H) {f : T → A} {j : T → B}
+    (hf : ContinuousOn f H) (hj : ContinuousOn j H) (r : ℝ) :
+    IsCompact {p : T × (A × B) | p.1∈H ∧ ‖p.2.1-f p.1‖≤r ∧ ‖p.2.2-j p.1‖≤r} := by
+  let d := Metric.closedBall (0:A) r ×ˢ Metric.closedBall (0:B) r
+  let update := fun p : T × (A × B) => (p.1,(p.2.1+f p.1,p.2.2+j p.1))
+  have into : MapsTo Prod.fst (H ×ˢ d) H := fun _ h => h.1
+  have reg : ContinuousOn update (H ×ˢ d) :=
+    continuous_fst.continuousOn.prodMk
+      (((continuous_fst.comp continuous_snd).continuousOn.add
+        (hf.comp continuous_fst.continuousOn into)).prodMk
+       ((continuous_snd.comp continuous_snd).continuousOn.add
+        (hj.comp continuous_fst.continuousOn into)))
+  have hd : IsCompact d := (isCompact_closedBall _ _).prod (isCompact_closedBall _ _)
+  refine compact_set_of_same_points ((hH.prod hd).image_of_continuousOn reg) ?_
+  intro p
+  constructor
+  · rintro ⟨q,hq,rfl⟩
+    refine ⟨hq.1,?_,?_⟩
+    · change ‖q.2.1+f q.1-f q.1‖≤r
+      simpa only [add_sub_cancel_right,Metric.mem_closedBall,dist_zero_right] using hq.2.1
+    · change ‖q.2.2+j q.1-j q.1‖≤r
+      simpa only [add_sub_cancel_right,Metric.mem_closedBall,dist_zero_right] using hq.2.2
+  · rintro ⟨hp,hf',hj'⟩
+    refine ⟨(p.1,(p.2.1-f p.1,p.2.2-j p.1)),⟨hp,?_,?_⟩,?_⟩
+    · exact Metric.mem_closedBall.mpr (by rw [dist_zero_right]; exact hf')
+    · exact Metric.mem_closedBall.mpr (by rw [dist_zero_right]; exact hj')
+    · simp only [update,sub_add_cancel,Prod.mk.eta]
+
+/-- The unit condition refers to the original energy and the kernel
+condition is imposed on the perturbed row itself. -/
 theorem native_early_perturbed_unit_graph
     {X V S N : Type*} [PseudoMetricSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -136,44 +176,35 @@ theorem native_early_perturbed_unit_graph
     IsCompact {p : (X×S)×((S→L[ℝ]N)×(V→L[ℝ]S→L[ℝ]N)) |
       ∃ hk : p.1.1∈K,E₀ (⟨p.1.1,hk⟩,p.1.2)=1 ∧ p.2.1 p.1.2=0 ∧
         ‖p.2.1-C p.1.1‖≤r ∧ ‖p.2.2-D₁ p.1.1‖≤r} := by
-  classical
-  letI : CompactSpace (↥K) := isCompact_iff_compactSpace.mp compact
-  let A := S→L[ℝ]N
-  let B := V→L[ℝ]A
-  let T := (↥K×S)×(A×B)
-  let first := fun w:T => C w.1.1.val+w.2.1
-  let next := fun w:T => D₁ w.1.1.val+w.2.2
-  have c₀ : Continuous (fun k:↥K => C k.val) := continuousOn_iff_continuous_restrict.mp hc
-  have d₀ : Continuous (fun k:↥K => D₁ k.val) := continuousOn_iff_continuous_restrict.mp hd
-  have cf : Continuous first := (c₀.comp (continuous_fst.comp continuous_fst)).add (continuous_fst.comp continuous_snd)
-  have cn : Continuous next := (d₀.comp (continuous_fst.comp continuous_fst)).add (continuous_snd.comp continuous_snd)
-  let read := fun w:T => ((w.1.1.val,w.1.2),(first w,next w))
-  have cr : Continuous read := ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).prodMk
-    (continuous_snd.comp continuous_fst)).prodMk (cf.prodMk cn)
-  let box := ({p:↥K×S | E₀ p=1} ×ˢ (Metric.closedBall (0:A) r ×ˢ Metric.closedBall (0:B) r)) ∩
-    {w:T | first w w.1.2=0}
-  have cb : IsCompact box := ((CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_energy_shell
-    E₀ ce positive scale).prod ((isCompact_closedBall (0:A) r).prod (isCompact_closedBall (0:B) r))).inter_right
-      (isClosed_eq (cf.clm_apply (continuous_snd.comp continuous_fst)) continuous_const)
-  convert cb.image cr using 1
-  ext p
+  let _ : CompactSpace (↥K) := isCompact_iff_compactSpace.mp compact
+  let H := {z : X×S | ∃ hk : z.1∈K, E₀ (⟨z.1,hk⟩,z.2)=1}
+  let forget := fun z : (↥K)×S => (z.1.val,z.2)
+  have ch : IsCompact H := by
+    have cont : Continuous forget := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    refine compact_set_of_same_points ((compact_energy_shell E₀ ce positive scale).image cont) ?_
+    intro z
+    constructor
+    · rintro ⟨w,hw,rfl⟩
+      exact ⟨w.1.property,hw⟩
+    · rintro ⟨hk,unit⟩
+      exact ⟨(⟨z.1,hk⟩,z.2),unit,rfl⟩
+  have into : MapsTo Prod.fst H K := by
+    intro z hz
+    obtain ⟨hk,_⟩ := hz
+    exact hk
+  have tube := compact_paired_tube ch (hc.comp continuous_fst.continuousOn into)
+    (hd.comp continuous_fst.continuousOn into) r
+  let eval := fun p : (X×S)×((S→L[ℝ]N)×(V→L[ℝ]S→L[ℝ]N)) => p.2.1 p.1.2
+  have reg : Continuous eval :=
+    (continuous_fst.comp continuous_snd).clm_apply (continuous_snd.comp continuous_fst)
+  have closed : IsClosed {p | eval p=0} := isClosed_eq reg continuous_const
+  refine compact_set_of_same_points (tube.inter_right closed) ?_
+  intro p
   constructor
-  · rintro ⟨hk,unit,ker,hf,hj⟩
-    have qf : C p.1.1+(p.2.1-C p.1.1)=p.2.1 := by abel
-    have qj : D₁ p.1.1+(p.2.2-D₁ p.1.1)=p.2.2 := by abel
-    refine ⟨((⟨p.1.1,hk⟩,p.1.2),(p.2.1-C p.1.1,p.2.2-D₁ p.1.1)),⟨⟨unit,?_,?_⟩,?_⟩,?_⟩
-    · simpa only [Metric.mem_closedBall,dist_zero_right] using hf
-    · simpa only [Metric.mem_closedBall,dist_zero_right] using hj
-    · simpa only [first,qf] using ker
-    · simp only [read,first,next,qf,qj]
-  · rintro ⟨w,hw,rfl⟩
-    refine ⟨w.1.1.property,hw.1.1,hw.2,?_,?_⟩
-    · change ‖(C w.1.1.val+w.2.1)-C w.1.1.val‖≤r
-      rw [show (C w.1.1.val+w.2.1)-C w.1.1.val=w.2.1 by abel]
-      simpa only [Metric.mem_closedBall,dist_zero_right] using hw.1.2.1
-    · change ‖(D₁ w.1.1.val+w.2.2)-D₁ w.1.1.val‖≤r
-      rw [show (D₁ w.1.1.val+w.2.2)-D₁ w.1.1.val=w.2.2 by abel]
-      simpa only [Metric.mem_closedBall,dist_zero_right] using hw.1.2.2
+  · rintro ⟨⟨⟨hk,hu⟩,hf,hj⟩,ker⟩
+    exact ⟨hk,hu,ker,hf,hj⟩
+  · rintro ⟨hk,hu,ker,hf,hj⟩
+    exact ⟨⟨⟨hk,hu⟩,hf,hj⟩,ker⟩
 
 #print axioms native_early_perturbed_unit_graph
 
