@@ -3642,6 +3642,27 @@ theorem OriginalSpatialSiteRoom.divided_material_price_with_floor {m₀:ℕ} (sl
   exact paid h Nd rfl R.subset _ R.packet.commonBody Ad G pol
     (R.divided_template_readings part₀ regular cc inside slots order)
 
+open GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+/-- Spend the preselected retuned primitive on the exact divided table
+and energy of this original radial room. Its singleton guard is literally
+one, so the reached conclusion does not need a new plateau. -/
+theorem OriginalSpatialSiteRoom.divided_retuned_material_price {m₀:ℕ} (slots:Fin m₀≃Fin R.packet.count)
+    (order J:ℕ) (v:{t:ℝ // 0<t}) (scalar price targetBound targetFee:ℝ)
+    (paid:R.packet.PhysicalRetunedMeanPrice slots site idx J v scalar price targetBound targetFee)
+    (Z:Set Model) (subset:Z⊆Nd.domain) (target:SymmetricTensorSection (I:=IM) (M:=M))
+    (low:∀ z∈Z,‖chartTensorField (site.chart idx) target.val z‖≤targetBound)
+    (high:ForcingJet J v Nd.domain Z (chartTensorField (site.chart idx) target.val) targetFee) :
+    let G:=R.dividedGaussian part₀ regular cc inside order
+    let pol:=R.dividedEnergy part₀ regular cc inside order
+    ForcingJet J v Nd.domain Z (Nd.materialMeanDifference Ad (G.table pol) target scalar 0) price ∧
+    (∀ z:Nd.domain,z.val∈Z→∀ j:Fin R.packet.count,
+      1≤(Ad z).selected 0 scalar (Nd.readGlobalMeanTensor target z.val)
+        (G.labels z j).1 (G.labels z j).2) ∧ price≤price*site.δ^(-1:ℝ) := by
+  intro G pol
+  obtain ⟨budget,floor,reserve⟩:=paid h Nd rfl R.subset _ R.packet.commonBody Ad G pol
+    (R.divided_template_readings part₀ regular cc inside slots order) Z subset target low high
+  exact ⟨budget,fun z hz j=>floor z hz j rfl,reserve⟩
+
 /-- For every intensity and every degree the transformed table reads
 the very same operator. This identifies the full triangular recurrence
 and the selected stress difference in the normalization used for the
@@ -4442,6 +4463,33 @@ private theorem ReachedGaussianTarget.chart_regular (i:↥E₀.labels) :
 def ReachedGaussianTarget.intensities (k:ℕ) (C:ℝ) (i:↥E₀.labels) :
     MeanIntensityField (E₀.cover R i) :=
   fitMeanField (E₀.cover R i) k C (fun z=>(E₀.equation R i).readGlobalMeanTensor H₁.tensorField z.val)
+
+/-- The very tensor just read into the shared partition spends its paid
+value and derivative at the predecessor width on each original radial
+slot. The recurrence uses exactly this guarded first coefficient. -/
+theorem ReachedGaussianTarget.prepaid_zero_floor
+    (order J:ℕ) (v:{r:ℝ // 0<r}) (C unit targetFee:ℝ)
+    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
+    (paid:∀i:↥E₀.labels,
+      (R i.val).packet.PhysicalRetunedMeanPrice (slots i) site (owner i.val) J v C unit targetFee targetFee)
+    (Z:↥E₀.labels→Set Model) (inside:∀i,Z i⊆(E₀.equation R i).domain)
+    (input:∀i:↥E₀.labels,ForcingJet J v (E₀.equation R i).domain (Z i)
+      (chartTensorField (site.chart (owner i.val)) H₁.tensorField.val) targetFee) :
+    ∀(i:↥E₀.labels) (z:(E₀.equation R i).domain),z.val∈Z i→∀a:Fin (R i.val).packet.count,
+      let G:=E₀.gaussian R order i
+      1≤H₁.intensities R E₀ 0 C i z (G.labels z a).1 (G.labels z a).2 := by
+  intro i z hz a G
+  let R₁:=R i.val
+  let part:=materialChartPart (site.chart (owner i.val)) (E₀.part i)
+  have low (x:Model) (hx:x∈Z i) :
+      ‖chartTensorField (site.chart (owner i.val)) H₁.tensorField.val x‖≤targetFee := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      (input i).budget.2.2 0 (Nat.zero_le _) x hx
+  have floor:=
+    (R₁.divided_retuned_material_price part (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1
+      (slots i) order J v C unit targetFee targetFee (paid i) (Z i) (inside i)
+      H₁.tensorField low (input i)).2.1
+  exact floor z hz a
 
 def ReachedGaussianTarget.coefficient (order k:ℕ) (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count) :
     (E₀.gaussian R order i).Coefficients a (H₁.intensities R E₀ k C i) := by
@@ -40881,16 +40929,41 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
             ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
               ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
             ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))) ∧
-          ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
-          let G:=E₀.gaussian R order
-          (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
-            WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
-            ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
-              (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-          ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
-            ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
-            (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
-              ((G i).labels z a).1 ((G i).labels z a).2
+          MaterialEstimateWithRows density.isSome
+            (∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+            let G:=E₀.gaussian R order
+            (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+              WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+              ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+                (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+            ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+              ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+              (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+                ((G i).labels z a).1 ((G i).labels z a).2)
+            (let bill := (density.getD (fun _ => (0,0))) stage
+             let Jhi := observer stage
+             let joint := radialMaterialJointFee n Jhi r quote.gaussianValue bill.2
+             let bound := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+             let price := physicalSolvedSourcePrices atlas geometry j₀ Jhi
+                (∑o:«ι»,Fintype.card (anchors.Label o true)) (‖integerFeedbackStressRead j₀‖*1)
+                anchors.productMassFee joint quote.λ (radialMaterialValueFee n r quote.gaussianValue)
+                bound (γ/2) (max 1 bill.1) retunedScalar
+                (by obtain ⟨_,_,_,_,_,_,_,_,hλ,_⟩:=quote.numbers; exact hλ) (half_pos quote.margin_pos)
+             ∀ (order:ℕ) (v:{t:ℝ // 0<t}),(v:ℝ)≤(w:ℝ) →
+             ∀ (T:SymmetricTensorSection (I:=IM) (M:=M))
+                (reg:∀ (e:OpenPartialHomeomorph M Model),e∈IsManifold.maximalAtlas IM ∞ M →
+                  ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target),
+             (∀o,ForcingJet Jhi v (site.chart o).target (site.obs o)
+                  (chartTensorField (site.chart o) T.val) 1) →
+             let first:=E₀.readTarget R T reg
+             let history:=E₀.sharedTargetsFrom R first order retunedScalar
+             let G:=E₀.gaussian R order
+             (∀(i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain),
+               1≤first.intensities R E₀ 0 retunedScalar i z ((G i).labels z a).1 ((G i).labels z a).2) ∧
+             ∀ k≤Jhi,∀ i:↥E₀.labels,let O:=(E₀.equation R i).domain
+               WeightedJetBound (Jhi-k) v O (fun z=>(v:ℝ)^k • (history k).chartRead i z) (price k).1 ∧
+               ∀ a,WeightedJetBound (Jhi-k) v O
+                 (fun z=>(v:ℝ)^k • (history k).densityRead R E₀ order k retunedScalar i a z) (price k).2)
     if density.isSome then ∃ C>0,∃ unit,use C unit
     else use 0 (fun _=>0)
 
@@ -42489,21 +42562,51 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     exact radial_rows_at_purchase (items x).2.2.2.2.2.2.2.2.2.2 keep v within
   · intro v
     refine ⟨fun x=>⟨cut x,damping x,massBounds x,jointPaid x⟩,?_⟩
-    intro order target G
-    have source:=(exists_physicalMixedSite_demand_forcingJet_bound (κ:=ℕ⊕ℕ)
-      atlas (Checks.outputGrade (blockExponent stage)) J).choose_spec.2
-      geometry centers terminalWidth small (blocks.block stage) grade g Fout smoothFout αt slopePos slopeOne
-      stage par.β par.beta_pos.le par.fine_width state phase wave standard.1 widthArms.2 w actualWidth
-    exact E₀.shared_density_on_larger_scale R order stage J par 32 (by norm_num) w bumps wOne small
-      state.amplitude state.positive baseWidth count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee
-      (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))
-      bound γ (slow stage) scalar ratePos anchors.productMassFee_one quote.margin_pos
-      (slowOne stage) (fun i=>size i.val) (fun i=>slotsOf i.val)
-      (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
-      (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
-      nativeWidth (unit stage:ℝ) (fun i=>mean i.val) (fun i=>observed i.val)
-      (fun i=>normed i.val) (fun i=>margin i.val) (fun i=>rawPrice i.val) (fun i=>jointPaid i.val)
-      source pde
+    refine radial_estimate_keep_rows density.isSome ?_ ?_
+    · intro order target G
+      have source:=(exists_physicalMixedSite_demand_forcingJet_bound (κ:=ℕ⊕ℕ)
+        atlas (Checks.outputGrade (blockExponent stage)) J).choose_spec.2
+        geometry centers terminalWidth small (blocks.block stage) grade g Fout smoothFout αt slopePos slopeOne
+        stage par.β par.beta_pos.le par.fine_width state phase wave standard.1 widthArms.2 w actualWidth
+      exact E₀.shared_density_on_larger_scale R order stage J par 32 (by norm_num) w bumps wOne small
+        state.amplitude state.positive baseWidth count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee
+        (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))
+        bound γ (slow stage) scalar ratePos anchors.productMassFee_one quote.margin_pos
+        (slowOne stage) (fun i=>size i.val) (fun i=>slotsOf i.val)
+        (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
+        (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
+        nativeWidth (unit stage:ℝ) (fun i=>mean i.val) (fun i=>observed i.val)
+        (fun i=>normed i.val) (fun i=>margin i.val) (fun i=>rawPrice i.val) (fun i=>jointPaid i.val)
+        source pde
+    · intro keep bill Jhi joint boundHi price order prev within T reg input first history G
+      have high (i:↥E₀.labels) :=
+        radial_rows_at_purchase (items i.val).2.2.2.2.2.2.2.2.2.2 keep prev within
+      have initial:=E₀.initial_from_retuned_physical_demand R first order Jhi retunedScalar
+        prev 1 (fun i=>observed i.val) input
+      have paid:=E₀.paid_shared_source_jets_from R first order Jhi retunedScalar
+        (‖integerFeedbackStressRead j₀‖*1) w prev within (within.trans wOne) bumps small
+        count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee joint
+        boundHi (γ/2) (max 1 bill.1) ratePos anchors.productMassFee_one
+        (half_pos quote.margin_pos) (le_max_left _ _)
+        (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
+        (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
+        (fun i=>normed i.val) (fun i=>margin i.val) (fun i=>(high i).1) (fun i=>(high i).2.1) initial
+      refine ⟨?_,?_⟩
+      · have localInput (i:↥E₀.labels) :
+            ForcingJet Jhi prev (E₀.equation R i).domain (E₀.equation R i).domain
+              (chartTensorField (site.chart (own i.val)) first.tensorField.val) 1 := by
+          have got:=input (own i.val)
+          have sub: (E₀.equation R i).domain ⊆ (site.chart (own i.val)).target :=
+            (E₀.equation R i).inside
+          refine ⟨got.smooth.mono sub,got.budget.1.mono sub,got.budget.2.1,?_⟩
+          intro k hk z hz
+          exact got.budget.2.2 k hk z (observed i.val hz)
+        have floor:=first.prepaid_zero_floor R E₀ order Jhi prev retunedScalar (retunedUnit stage:ℝ) 1
+          (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2)
+          (fun i=>(E₀.equation R i).domain) (fun _=>Subset.rfl) localInput
+        intro i a z
+        exact floor i z z.property a
+      · exact paid
 
 /-- Use the original early angular moment layout on the packet first selected at
 `r*h^σ`. The count and arities of every reached room satisfy that same layout. -/
