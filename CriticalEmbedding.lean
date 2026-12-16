@@ -16110,9 +16110,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
           ∀ motion:Fin levels→ℝ,
             (∀ i,motion i≤clockMotion*h^(-par.η)*h^(-2*((n:ℝ)*par.β))) →
             |Real.sqrt h|*(∑ i,motion i)≤h^(1/2-1/40:ℝ)) ∧
-        ∀ i:Fin (levels+1),
+        (∀ i:Fin (levels+1),
           meanPreliminary*(max 1 (Real.sqrt (h^blockExponent stage)/CriticalEmbedding.Feedback.bandWidth par levels h i.val))^meanOrder
           ≤ ((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
+        ∀ b u:OffsetPos,(b:ℝ)≤2*h^(blockExponent stage/2) →
+          (u:ℝ)=33*h^(blockExponent stage/2-blockExponent stage/640)/128 →
+          (b:ℝ)/h^par.β≤(u:ℝ)/8) ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
         let pred:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
         let lift:=(max 1 (Real.sqrt (h^blockExponent stage)/pred))^(meanJ+1)
@@ -16605,7 +16608,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         adjacentGate.2.2 h 1 hp adjFit one_pos le_rfl 1 le_rfl tailBudget tailBudgetNN le_rfl
     refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,adjFit,?_,
       ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
-      (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
+      (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2,?_⟩
     · intro i x d prev t P
       let k : Fin (levels+1) := i.castSucc
       obtain ⟨ranged,pitchPos,squared,wavelength⟩ := Endpoint.scheduled_wave_bounds par levelsPositive hp one k
@@ -16642,6 +16645,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
               Finset.sum_le_sum (fun i _=>each i)
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
+    · intro b u bound width
+      have beforeFit:h≤(before:ℝ):=
+        (((next.trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _))
+      exact thinPay h b u hp (beforeFit.trans (min_le_right _ _)) bound width
   · intro h hp entered
     have budget : h≤(tailEntry:ℝ) :=
       ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
@@ -17058,7 +17065,8 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                   (R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis:=
                 (OriginalRadialRoomTrace.basis_eq (anchors:=installedBank)
                   (OriginalRadialRoomTrace.forget_section (anchors:=installedBank) (traceAt i.val))).trans standardBasis
-              let sample:=pieces.2.2.2.2.2.2.2.choose_spec.1
+              let sampleSpec:=pieces.2.2.2.2.2.2.2.choose_spec
+              let sample:=sampleSpec.1
               let layoutRead:=And.intro fitWidth (And.intro uUnit (And.intro layoutAt
                 (And.intro traceAt (And.intro rows (And.intro stdAt sample)))))
               let prepaid:=ticket k (observerRow k)
@@ -17128,9 +17136,137 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                   (fun i=>(sample i.val).1) (pieces.2.2.1 shapeOrder (blockExponent k) (Or.inl rfl)) fitWidth le_rfl
               let originAt := fun (x:M) =>
                 proved.2 state phase wave high stageFit (sourceAt x) standard tapeEntered
+              let site:=physicalMixedSite atlas geometry centers terminalWidth small (chosen.block k) g
+                reference.val reference.property μ μpos μunit k (par k).β (par k).beta_pos.le
+                (par k).fine_width state phase wave
+              let levelsAt:=levels k
+              let historyOrder:=fun i:Fin (levelsAt+1)=>nativeRetunedHistoryOrder (par k) (levelsPos k) (terminal k) i.val
+              let birthDepth:=nativeRetunedBirthDemandOrder (par k) (levelsPos k) m
+              let birthDegree:=(nativeRetunedBirthDegrees (par k) (levelsPos k) m).1
+              let needAt:=fun (i:Fin levelsAt)=>if i.val=0 then birthDepth else historyOrder i.castSucc
+              let degreeAtClock:=fun (i:Fin levelsAt)=>if i.val=0 then birthDegree
+                else nativeRetunedHistoryTaylor (par k) (levelsPos k) (terminal k) i
+              let previous:=fun (i:Fin levelsAt)=>(⟨CriticalEmbedding.Feedback.bandWidth (par k) levelsAt h (i.val-1),
+                Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩:OffsetPos)
+              let readWidth:=fun (i:Fin levelsAt)=>if i.val=0 then u else previous i
+              let densityScalar:=fun (i:Fin levelsAt)=>if i.val=0 then scalar else quote.retunedDensityScalar
+              let highBill:=quote.densityObserverBill law cash (observer k) (rowFee k)
+              have billEq:bill k=highBill:=(baseline.1.2.1 law cash k).1
+              let jointBill:=radialMaterialJointFee n (observer k) r quote.gaussianValue highBill.2
+              let demandBill:=fun (i:Fin levelsAt)=>if i.val=0 then physicalDemandJetFee atlas k birthDepth else 1
+              let count:=∑o:L,Fintype.card (installedBank.Label o true)
+              let mass:=installedBank.productMassFee
+              let bound:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+              let densityPrice:=fun (i:Fin levelsAt) =>
+                physicalSolvedSourcePrices atlas geometry j₀ (needAt i) count
+                  (‖integerFeedbackStressRead j₀‖*demandBill i) mass jointBill quote.λ cap
+                  bound (γ/2) (max 1 highBill.1) (densityScalar i) damping (half_pos quote.margin_pos)
+              let numeric:=tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h state.positive tapeEntered
+              let birth:Fin levelsAt:=⟨0,levelsPos k⟩
+              have wideTail:(Real.sqrt (h^blockExponent k)/(u:ℝ))*
+                  physicalSharedTailPrice birthDepth (densityPrice birth)≤1/2:=by
+                simpa only [birth,needAt,demandBill,densityScalar,Fin.val_zero,if_pos rfl,u] using numeric.2.2.2.2.2.1
+              have widthReceipt (i:Fin levelsAt):=
+                native_scheduled_read_widths_of_birth_tail (par k) (levelsPos k) state.positive numeric.1 u
+                  (show 1≤physicalSharedTailPrice birthDepth (densityPrice birth) from
+                    le_add_of_nonneg_right (Finset.sum_nonneg (fun _ _=>Finset.sum_nonneg (fun _ _=>abs_nonneg _))))
+                  wideTail i
+              have sourceOrderFit (i:Fin levelsAt):needAt i≤observer k:=by
+                by_cases hi:i.val=0
+                · rw [show needAt i=birthDepth from if_pos hi]
+                  exact (le_max_right _ _).trans (observerPaid k)
+                · rw [show needAt i=historyOrder i.castSucc from if_neg hi]
+                  have h:=(tapeLedger.2.2.2.1.2.2.2.2.1 i.castSucc)
+                  exact (show historyOrder i.castSucc≤need+2 by omega).trans observerFit
+              have tapeDegrees (i:Fin levelsAt):historyOrder i.succ+degreeAtClock i+5≤needAt i:=by
+                by_cases hi:i.val=0
+                · have eq:i=birth:=Fin.ext hi
+                  subst i
+                  change historyOrder birth.succ+birthDegree+5≤birthDepth
+                  exact le_max_right _ _
+                · simpa only [needAt,degreeAtClock,if_neg hi,historyOrder] using
+                    (native_retuned_history_order_at_transition (par k) (levelsPos k) (terminal k) i).symm.le
+              let actualDensity:=sampleSpec.2.2
+              let atClock:=fun (i:Fin levelsAt) (T:SymmetricTensorSection (I:=IM) (M:=M))
+                  (born:i.val=0→T=site.demand)
+                  (bought:PhysicalBand.Priced site T (historyOrder i.castSucc) (previous i)
+                    (if i.val=0 then physicalDemandJetFee atlas k birthDepth else 1)) =>
+                let v:=readWidth i
+                let d:=nativeScheduledClockWidth (par k) h state.positive i
+                let pitch:=nativeScheduledClockStep (par k) h state.positive i
+                let x:=blockExponent k+2*CriticalEmbedding.Feedback.stepExponent (par k) levelsAt*i.val
+                let P:=CriticalEmbedding.Feedback.commonDrawParameters (par k) (levelsPos k) i.val
+                let time:=h^CriticalEmbedding.Feedback.localPower (par k) levelsAt i.val
+                let first:=if hi:i.val=0 then partition.initialTarget R else
+                  partition.readTargetOfForcingJet R T bought
+                have tensorEq : first.tensorField=T:=by
+                  by_cases hi:i.val=0
+                  · simpa only [first,dif_pos hi,ReachedGaussianPartition.initialTarget] using (born hi).symm
+                  · simp only [first,dif_neg hi,ReachedGaussianPartition.readTargetOfForcingJet,
+                      ReachedGaussianPartition.readTargetInNativeCharts]
+                have readFits:(v:ℝ)≤u:=by
+                  by_cases hi:i.val=0
+                  · simp only [v,readWidth,if_pos hi,le_refl]
+                  · simpa only [v,readWidth,if_neg hi,previous] using (widthReceipt i).2.1
+                have dFits:(d:ℝ)≤v:=by
+                  by_cases hi:i.val=0
+                  · rw [show v=u from if_pos hi]
+                    exact (widthReceipt i).1.trans (widthReceipt i).2.1
+                  · simpa only [d,nativeScheduledClockWidth,v,readWidth,if_neg hi,previous] using (widthReceipt i).1
+                let J₁:=needAt i
+                let degree:=degreeAtClock i
+                let C:=densityScalar i
+                let price:=densityPrice i
+                let sim:=partition.scheduled_admission_of_coarse (par k) (levelsPos k) shapeOrder i
+                  (pieces.2.2.1 shapeOrder (blockExponent k) (Or.inl rfl))
+                have clockEq:time^blockExponent k=h^x:=sim.2.2.1
+                have depthPaid:degree≤J₁:=by have loc:=tapeDegrees i; omega
+                have bookAt:
+                    (∀ j≤J₁,∀ a:↥partition.labels,let O:=(partition.equation R a).domain
+                      let target:=partition.sharedTargetsFrom R first shapeOrder C j
+                      WeightedJetBound (J₁-j) v O (fun z=>(v:ℝ)^j • target.chartRead a z) (price j).1 ∧
+                      ∀ l,WeightedJetBound (J₁-j) v O
+                        (fun z=>(v:ℝ)^j • target.densityRead R partition shapeOrder j C a l z) (price j).2) ∧
+                    (∀ (a:↥partition.labels) (Z:Set X),Z⊆(R a.val).packet.window →
+                      (R a.val).packet.JointCoefficientPrice J₁ v Z jointBill) ∧
+                    ∀ (a:↥partition.labels) (l:Fin (R a.val).packet.count) (z:(partition.equation R a).domain),
+                      partition.RetunedAdjacentSlot R first shapeOrder degree C P (Or.inl rfl)
+                        (Real.sqrt (time^blockExponent k)) (((pitch:ℝ)/(d:ℝ))^n) a l z:=by
+                  have rootEq:(d:ℝ)=Real.sqrt (time^blockExponent k):=congrArg Real.sqrt clockEq.symm
+                  have nonneg:0≤(((pitch:ℝ)/(d:ℝ))^n):=pow_nonneg (div_nonneg pitch.property.le d.property.le) _
+                  by_cases hi:i.val=0
+                  · have done:i=birth:=Fin.ext hi
+                    subst i
+                    have entry:=(actualDensity.2 birthDepth ((le_max_right _ _).trans (observerPaid k)) shapeOrder)
+                    have ratio:(d:ℝ)/(u:ℝ)*physicalSharedTailPrice birthDepth (densityPrice birth)≤1/2:=by
+                      simpa only [d,nativeScheduledClockWidth,birth,Fin.val_zero,
+                        (CriticalEmbedding.Feedback.band_endpoints (h:=h) (par k) (levelsPos k)).1] using wideTail
+                    have shapeWide:(d:ℝ)≤u:=dFits
+                    have slots:=entry.2.2.2.2 birthDegree depthPaid P (Or.inl rfl) (d:ℝ) _ d.property nonneg
+                      (wEq.symm ▸ shapeWide) (by
+                        simpa only [billEq,←wEq,birth,needAt,demandBill,densityScalar,densityPrice,Fin.val_zero,if_pos rfl] using ratio)
+                    simpa only [J₁,v,first,C,price,degree,readWidth,needAt,degreeAtClock,demandBill,densityScalar,densityPrice,
+                      birth,Fin.val_zero,if_pos rfl,dif_pos rfl,billEq,wEq,rootEq] using
+                      And.intro entry.2.1 (And.intro entry.2.2.2.1 slots)
+                  · have positive:0<i.val:=Nat.pos_of_ne_zero hi
+                    have normalized:PhysicalBand.Priced site T (historyOrder i.castSucc) (previous i) 1:=by
+                      simpa only [if_neg hi] using bought
+                    have prevOK:(previous i:ℝ)≤u:=by simpa only [previous] using (widthReceipt i).2.1
+                    have entry:=actualDensity.1 (historyOrder i.castSucc) (by
+                      simpa only [needAt,if_neg hi] using sourceOrderFit i) shapeOrder (previous i)
+                      (wEq.symm ▸ prevOK) T normalized
+                    have paidRatio:=((numeric.2.2.2.2.2.2.2.1 i).2.2.2.2.2.2.2.2.2.2.2 positive).2
+                    have slots:=entry.2.2.2 (nativeRetunedHistoryTaylor (par k) (levelsPos k) (terminal k) i)
+                      (by simpa only [J₁,needAt,degree,degreeAtClock,if_neg hi] using depthPaid)
+                      P (Or.inl rfl) (d:ℝ) _ d.property nonneg
+                      (by simpa only [d,nativeScheduledClockWidth,previous,billEq,needAt,demandBill,densityScalar,densityPrice,if_neg hi] using paidRatio)
+                    simpa only [J₁,v,first,C,price,degree,readWidth,needAt,degreeAtClock,demandBill,densityScalar,densityPrice,
+                      if_neg hi,dif_neg hi,billEq,rootEq] using And.intro entry.2.1 (And.intro entry.2.2.1 slots)
+                (first,v,d,pitch,PLift.up (And.intro tensorEq
+                  (And.intro sim (And.intro readFits (And.intro dFits bookAt)))))
               let stateRead:=And.intro (admitted k state first exit) (And.intro pieces (And.intro entered paid))
               (R, partition, u, halo, PLift.up stateRead, PLift.up (And.intro sourceAt (And.intro analyticAt layoutRead)),
-                readTape, originAt)
+                readTape, originAt, atClock)
             (caps, atState, PLift.up (And.intro small (And.intro reached admitted)))
           (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
             atCenters, reference, PLift.up (And.intro μpos (And.intro μunit (And.intro terminalRun baseline.1))))
