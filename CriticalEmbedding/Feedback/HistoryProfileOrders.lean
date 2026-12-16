@@ -254,4 +254,41 @@ theorem registered_room_history_observer_of_same_pitch
 #print axioms registeredRoomHistoryObserver
 #print axioms registered_room_history_observer
 
+/-- Spend the actual thin mask estimate at the strengthened moment index.
+The extra exponent cancels the number of genuine inverse visits. -/
+theorem registered_room_thin_tail_envelope
+    (stage visits : ℕ) (β η : ℝ) (positive:0<β)
+    {h:ℝ} (hp:0<h) (h₁:h≤1) (A T:ℝ) (An:0≤A) :
+    let p := registeredRoomThinMoments stage visits β η
+    T≤A*h^((p:ℝ)*β) → T≤A*h^(6+(visits:ℝ)*η) := by
+  intro p bound
+  exact bound.trans (mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge hp h₁ (registered_room_thin_moments stage visits β η positive).2) An)
+
+#print axioms registered_room_thin_tail_envelope
+
+/-- The same observer, computed on the grade function actually received
+by W1. The canonical primary grade is only a specialization of this
+operation; the station processor need not recompute it. -/
+def registeredLayerHistoryObserverAtMoments {depth : ℕ}
+    (n stage : ℕ) (grade : Fin depth → ℕ) (moments : ℕ) : ℕ :=
+  Finset.univ.sup fun t : Fin depth =>
+    historyProfileOrder request moments (8*(grade t+1)+1) (2*nativeGridFeedbackDepth n stage+3)+2
+
+theorem registered_layer_history_observer_le {depth : ℕ}
+    (n stage : ℕ) (grade : Fin depth → ℕ) (moments : ℕ) (t : Fin depth) :
+    historyProfileOrder request moments (8*(grade t+1)+1) (2*nativeGridFeedbackDepth n stage+3)+2 ≤
+      registeredLayerHistoryObserverAtMoments request n stage grade moments :=
+  Finset.le_sup (f:=fun p : Fin depth =>
+    historyProfileOrder request moments (8*(grade p+1)+1) (2*nativeGridFeedbackDepth n stage+3)+2)
+      (Finset.mem_univ t)
+
+theorem registered_layer_history_observer_on_primary (n stage depth N q moments : ℕ) :
+    registeredLayerHistoryObserverAtMoments request n stage
+      (registeredRoomLayerGrade n depth N q) moments =
+      registeredRoomHistoryObserverAtMoments request n stage depth N q moments := rfl
+
+#print axioms registered_layer_history_observer_le
+#print axioms registered_layer_history_observer_on_primary
+
 end CriticalEmbedding.Feedback.PhysicalBand

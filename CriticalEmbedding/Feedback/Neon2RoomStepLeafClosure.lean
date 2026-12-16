@@ -1856,7 +1856,8 @@ theorem paid_rooms_step_data_at
     (hRadNN : 0 ≤ Rad) (hα : 0 < α) (htargetNN : 0 ≤ targetCap)
     (fee : Fin depth → ℝ) (hfeePos : ∀ t, 0 < fee t)
     (q : ℕ) (hqPos : 0 < q)
-    (hqOrd : blockExponent stage/640 ≤ stepExponent par depth*(q:ℝ)) :
+    (hqOrd : blockExponent stage/640 ≤ stepExponent par depth*(q:ℝ))
+    (profileRequest : Option (ℕ → Finset (ℕ × ℕ)) := none) :
     ∃ cap : ℕ, 0 < cap ∧
       ∃ reserve > (0:ℝ),
       (∀ slots ≤ count, ∀ a : Fin slots → ℕ, (∀ j, a j ≤ arityCap) →
@@ -1982,13 +1983,30 @@ theorem paid_rooms_step_data_at
   let fineBill : ℕ → Fin depth → ℝ := fun H t =>
     jointNormalCost stress atlas win kFrame H (grade t) q q count c (max 1 spatial₀)
       (R₀ t) mass targetCap floor hc rowFee inverseFee (partFee (H+3))
-  let needProf : ℕ := max (Finset.univ.sup fun t : Fin depth ↦ 8 * (grade t + 1) + 1) (J_vel + 1)
+  obtain ⟨oldMoments, hOldMoments⟩ := exists_hermite_moment_count par
+  let visits := 2*nativeGridFeedbackDepth n stage+2
+  let moments : ℕ := match profileRequest with
+    | none => oldMoments
+    | some _ => PhysicalBand.registeredRoomThinMoments stage visits par.β par.η
+  have hManyMom : blockExponent stage / 1024 ≤ 2 * par.β * (moments : ℝ) := by
+    cases profileRequest with
+    | none => exact hOldMoments
+    | some request =>
+      have paid := (PhysicalBand.registered_room_thin_moments stage visits par.β par.η par.beta_pos).1
+      change blockExponent stage / 1024 ≤
+        2 * par.β * (PhysicalBand.registeredRoomThinMoments stage visits par.β par.η : ℝ)
+      nlinarith only [paid,blockExponent_pos stage]
+  let observer : ℕ := match profileRequest with
+    | none => 0
+    | some request => PhysicalBand.registeredLayerHistoryObserverAtMoments request n stage grade moments
+  let needProf : ℕ := max (max
+    (Finset.univ.sup fun t : Fin depth ↦ 8 * (grade t + 1) + 1) observer) (J_vel + 1)
   have hNeed8 (t : Fin depth) : 8 * (grade t + 1) + 1 ≤ needProf :=
-    (Finset.le_sup (f := fun i : Fin depth ↦ 8 * (grade i + 1) + 1) (Finset.mem_univ t)).trans (le_max_left _ _)
+    (Finset.le_sup (f := fun i : Fin depth ↦ 8 * (grade i + 1) + 1) (Finset.mem_univ t)).trans
+      ((le_max_left _ _).trans (le_max_left _ _))
   have hNeedVel : J_vel + 1 ≤ needProf := le_max_right _ _
   obtain ⟨initialProf, hinitProfNN, hInitProf⟩ :=
     exists_gaussian_seed_profile_price n needProf c freq hc hfreqNN
-  obtain ⟨moments, hManyMom⟩ := exists_hermite_moment_count par
   let Cχ := (history_fine_masks n 0 needProf).choose
   let B_vis := historyVisitBound L α rowFee inverseFee freq right Cχ
   let bill : Fin depth → ℝ := fun t ↦
