@@ -405,15 +405,15 @@ same selected fields. The fine-price witness is on each original fitted
 plan; neither a second room nor a second mean field is selected. -/
 theorem layer_from_joint_fine_rooms
     (par : PhysicalFeedbackParameters n stage) (angle : par.η < blockExponent stage/400000)
-    (roomBound H D : ℕ) (bill fineFee : ℝ) (fp : 0 < fineFee) :
+    (roomBound H baseOrder : ℕ) (bill fineFee : ℝ) (fp : 0 < fineFee) :
     ∃ limit : Pos, ∀ site : Site,
       site.exponent = blockExponent stage+2*par.β → site.amplitude ≤ (limit:ℝ) →
       let fineWidth : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage+2*par.β)),
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       ∀ {cnt : ℕ} {T : Tensor} {v d : Pos}
-        (P : Fin cnt → NormalPlan.{_,_,0} S site T (D+2) v d)
+        (P : Fin cnt → NormalPlan.{_,_,0} S site T (baseOrder+2) v d)
         (normal fee : ℝ), 0 ≤ normal →
-        (∀ i, (normalMeanChartPrice site (D+2):ℝ)*(P i).price ≤ normal) →
+        (∀ i, (normalMeanChartPrice site (baseOrder+2):ℝ)*(P i).price ≤ normal) →
         (roomBound:ℝ)*normal ≤ fee*site.δ^(-1:ℝ) →
         (∀ i, ∃ src : SourcePrices (P i).fitted (H+2) fineWidth,
           (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice (P i).fitted ≤ |bill|) →
@@ -425,20 +425,20 @@ theorem layer_from_joint_fine_rooms
         (mass : Fin A.count → ℝ) (nn : ∀ i, 0 ≤ mass i)
         (room : Fin A.count → Fin cnt) (sheet angle : Fin A.count → ℕ)
         (index : Fin A.count → Fin n → ℤ) (sheets angles : ℕ)
-        (D₀ : Fin A.count → Set M) (step : Pos) (K R atom E₀ : ℝ)
+        (baseOrder₀ : Fin A.count → Set M) (step : Pos) (K R atom E₀ : ℝ)
         (unique : Injective (fun i => (room i,sheet i,angle i,index i)))
         (ls : ∀ i, sheet i < sheets) (la : ∀ i, angle i < angles)
-        (closed : ∀ i, IsClosed (D₀ i)) (inside : ∀ i, D₀ i ⊆ (P (room i)).region)
-        (old : ∀ i, tsupport (W.realField (j i)) ⊆ D₀ i ∧ tsupport (W.imagField (j i)) ⊆ D₀ i)
-        (live : ∀ i, tsupport (U.realField (l i)) ⊆ D₀ i ∧ tsupport (U.imagField (l i)) ⊆ D₀ i)
+        (closed : ∀ i, IsClosed (baseOrder₀ i)) (inside : ∀ i, baseOrder₀ i ⊆ (P (room i)).region)
+        (old : ∀ i, tsupport (W.realField (j i)) ⊆ baseOrder₀ i ∧ tsupport (W.imagField (j i)) ⊆ baseOrder₀ i)
+        (live : ∀ i, tsupport (U.realField (l i)) ⊆ baseOrder₀ i ∧ tsupport (U.imagField (l i)) ⊆ baseOrder₀ i)
         (fine : (step:ℝ) ≤ d) (small : (d:ℝ) ≤ 1) (nr : 0 ≤ R) (na : 0 ≤ atom)
         (partition : ∀ x, (∑ i, (P i).mask x) = 1)
         (overlap : ∀ x : M, (Finset.univ.filter fun i => x ∈ (P i).region).card ≤ roomBound)
-        (close : ∀ i, ∀ x ∈ D₀ i, ∀ k, |(site.chart (P (room i)).owner x -
+        (close : ∀ i, ∀ x ∈ baseOrder₀ i, ∀ k, |(site.chart (P (room i)).owner x -
             physicalLatticeSite (step:ℝ) (index i)) k| ≤ (d:ℝ)*(R/site.amplitude^par.β))
         (weights : ∀ i, mass i ≤ ((step:ℝ)/d)^n * atom)
         (columns : ∀ i, SolvedColumn.{_,_,_,uVisit} (W:=W) (T:=U) S par N order radius C L α K
-          site d (P (room i)).owner (j i) (l i) (D₀ i))
+          site d (P (room i)).owner (j i) (l i) (baseOrder₀ i))
         (en : 0 ≤ E₀)
         (smooth : ∀ i, ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) (site.chart i).target),
         let r := site.amplitude^(3*blockExponent stage/8192)
@@ -450,20 +450,20 @@ theorem layer_from_joint_fine_rooms
                 mass a • bandGram W (j a) e z) (E₀*r)) →
         ∃ fields : Fin cnt → QuarticMeanField n M, (∀ i, RoomRead (P i) (fields i)) ∧
           let layer := (A.measured U l su mass).withNormals fields
-          Nonempty (LocalNormals S site layer (D+2) v fee) ∧
+          Nonempty (LocalNormals S site layer (baseOrder+2) v fee) ∧
           Nonempty (LocalNormals S site layer (H+2) fineWidth fineFee) ∧
           SolvedGrid.{uVisit,_,_,0} S par N order radius C L α quote site T d layer := by
-  obtain ⟨limit,paid⟩ := joint_fine_assembly_entry (S:=S) (N:=D) (idx:=idx) (M:=M)
+  obtain ⟨limit,paid⟩ := joint_fine_assembly_entry (S:=S) (N:=baseOrder) (idx:=idx) (M:=M)
     par angle roomBound H bill fineFee fp
   refine ⟨limit,?_⟩
   intro site clock entered fineWidth cnt T v d P normal fee hn cap reserve high N order radius C L α quote
-    A W U j l sw su mass nn room sheet slot index sheets angles D₀ step K R atom E₀ unique ls la
+    A W U j l sw su mass nn room sheet slot index sheets angles baseOrder₀ step K R atom E₀ unique ls la
     closed inside old live fine small nr na partition overlap close weights columns en smooth r E₁ budget nominal
   obtain ⟨fields,read,paired⟩ := paid site clock entered P normal fee hn cap overlap reserve high
   obtain ⟨lo,hi⟩ := paired (A.measured U l su mass)
   refine ⟨fields,read,lo,hi,?_⟩
   exact layer_from_placed_fields P par N order radius C L α quote A W U j l sw su
-    mass nn room sheet slot index roomBound sheets angles D₀ step K R atom E₀
+    mass nn room sheet slot index roomBound sheets angles baseOrder₀ step K R atom E₀
     unique ls la closed inside old live fine small nr na partition overlap close weights columns
     en smooth budget nominal fields read
 
