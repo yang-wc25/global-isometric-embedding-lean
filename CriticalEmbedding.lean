@@ -10976,6 +10976,137 @@ noncomputable def nativeRetunedFirstReceiverRequest {stage levels:ℕ}
   let terminal:=max meanN (max m sourceOrder)
   max (sourceOrder+1) (nativeRetunedHistoryOrder par levelsPos terminal 0+1)
 
+/-- Pay an arbitrarily prescribed finite positive power gap before the
+amplitude is chosen. The price here may be the actual evaluated tariff
+after selecting the two integer differentiation depths. -/
+private theorem native_charged_power_price
+    (C e q fee:ℝ) (nn:0≤C) (gap:q<e) (pos:0<fee) :
+    ∃ u:{r:ℝ//0<r}, (u:ℝ)≤1 ∧ ∀ h:ℝ,0<h→h≤(u:ℝ)→C*h^e≤fee*h^q := by
+  let a:=max 1 (C/fee)
+  have ha:0<a := zero_lt_one.trans_le (le_max_left _ _)
+  let w:ℝ:=(a⁻¹)^((e-q)⁻¹)
+  have wp : 0<w := Real.rpow_pos_of_pos (inv_pos.mpr ha) _
+  let u:{r:ℝ//0<r}:=⟨min 1 w,lt_min zero_lt_one wp⟩
+  have mul : w^(e-q)=a⁻¹ := by
+    dsimp only [w]
+    rw [←Real.rpow_mul (inv_nonneg.mpr ha.le),inv_mul_cancel₀ (sub_pos.mpr gap).ne',Real.rpow_one]
+  refine ⟨u,min_le_left _ _,?_⟩
+  intro h hp used
+  have withCost : a*h^(e-q)≤1 := calc
+    _≤a*w^(e-q) := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow hp.le (used.trans (min_le_right _ _)) (sub_nonneg.mpr gap.le)) ha.le
+    _=1 := by rw [mul,mul_inv_cancel₀ ha.ne']
+  have spend : C*h^(e-q)≤fee := calc
+    _≤(fee*a)*h^(e-q) := mul_le_mul_of_nonneg_right
+      (by
+        have t:=mul_le_mul_of_nonneg_left (le_max_right (1:ℝ) (C/fee)) pos.le
+        have same:fee*(C/fee)=C := by field_simp
+        rwa [same] at t) (Real.rpow_nonneg hp.le _)
+    _=fee*(a*h^(e-q)) := by ring
+    _≤fee := mul_le_of_le_one_right pos.le withCost
+  calc
+    _=(C*h^(e-q))*h^q := by rw [mul_assoc,←Real.rpow_add hp]; congr 1 <;> ring
+    _≤_ := mul_le_mul_of_nonneg_right spend (Real.rpow_nonneg hp.le _)
+
+/-- Use the same native two-price expenditure on the executed predecessor
+width. At birth the wide room receives the separate original purchase;
+this clock ratio is valid only after the first returned band. -/
+private theorem native_predecessor_spatial_history_entry {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal:ℕ)
+    (materialPrice latticePrice:Fin levels→ℕ→ℝ)
+    (nonnegMaterial:∀ i G,0≤materialPrice i G) (nonnegLattice:∀ i G,0≤latticePrice i G)
+    (ε:ℝ) (εpos:0<ε) :
+    ∃ gridOrder:Fin levels→ℕ,∃ enter:{x:ℝ//0<x},(enter:ℝ)≤1 ∧
+      ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,0<i.val→
+        let out:=nativeRetunedHistoryOrder par levelsPos terminal (i.val+1)
+        let p:=nativeRetunedHistoryTaylor par levelsPos terminal i
+        let v:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+        let step:=d*h^par.β
+        materialPrice i (gridOrder i)*(d/v)^(p+1)+latticePrice i (gridOrder i)*(step/d)^(gridOrder i)≤
+          ε*h^(nativeRetunedOutputPower par out) := by
+  classical
+  let out:=fun i:Fin levels=>nativeRetunedHistoryOrder par levelsPos terminal (i.val+1)
+  let p:=nativeRetunedHistoryTaylor par levelsPos terminal
+  let gap:=CriticalEmbedding.Feedback.stepExponent par levels
+  have gapPos:0<gap:=(CriticalEmbedding.Feedback.step_range par levelsPos).1
+  choose gridOrder gridPay using fun i:Fin levels=>exists_nat_gt (nativeRetunedOutputPower par (out i)/par.β)
+  have priceMat (i:Fin levels) : nativeRetunedOutputPower par (out i)<gap*((p i+1:ℕ):ℝ) :=
+    (native_retuned_taylor_degree_exists par levelsPos (out i)).choose_spec
+  have priceGrid (i:Fin levels) : nativeRetunedOutputPower par (out i)<par.β*(gridOrder i:ℝ) :=
+    ((div_lt_iff₀ par.beta_pos).mp (gridPay i)).trans_eq (mul_comm _ _)
+  choose matCap matOne payMat using fun i:Fin levels=>
+    native_charged_power_price (materialPrice i (gridOrder i)) (gap*((p i+1:ℕ):ℝ)) (nativeRetunedOutputPower par (out i))
+      (ε/2) (nonnegMaterial i (gridOrder i)) (priceMat i) (half_pos εpos)
+  choose gridCap gridOne payGrid using fun i:Fin levels=>
+    native_charged_power_price (latticePrice i (gridOrder i)) (par.β*(gridOrder i:ℝ)) (nativeRetunedOutputPower par (out i))
+      (ε/2) (nonnegLattice i (gridOrder i)) (priceGrid i) (half_pos εpos)
+  let enter:{x:ℝ//0<x}:= ⟨min 1
+    (CriticalEmbedding.Endpoint.commonHistoryRatio (fun i:Fin levels=>min (matCap i:ℝ) (gridCap i:ℝ))),
+    lt_min one_pos (CriticalEmbedding.Endpoint.common_history_ratio _
+      (fun i=>lt_min (matCap i).property (gridCap i).property)).1⟩
+  have small:(enter:ℝ)≤1:=min_le_left _ _
+  refine ⟨gridOrder,enter,small,?_⟩
+  intro h hp fit i later outAt pAt v d step
+  have chosen := (CriticalEmbedding.Endpoint.common_history_ratio
+    (fun a:Fin levels=>min (matCap a:ℝ) (gridCap a:ℝ))
+    (fun a=>lt_min (matCap a).property (gridCap a).property)).2.2 i
+  have both:h≤min (matCap i:ℝ) (gridCap i:ℝ) :=
+    fit.trans ((min_le_right _ _).trans chosen)
+  have width:(d/v)=h^gap := by
+    have vp:0<v:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+    have index : i.val-1+1=i.val:=Nat.sub_add_cancel (Nat.succ_le_of_lt later)
+    have adj := (CriticalEmbedding.Feedback.band_step par levelsPos hp (fit.trans small) (i.val-1)).2.2.2.2.2
+    rw [index] at adj
+    change CriticalEmbedding.Feedback.bandWidth par levels h i.val/v=h^gap
+    rw [adj]
+    change (v*h^gap)/v=h^gap
+    field_simp [vp.ne'] <;> ring
+  have pitch:step/d=h^par.β := by
+    have dp:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+    dsimp only [step]
+    field_simp [dp.ne']
+  rw [width,pitch,←Real.rpow_mul_natCast hp.le,←Real.rpow_mul_natCast hp.le]
+  exact (add_le_add (payMat i h hp (both.trans (min_le_left _ _)))
+    (payGrid i h hp (both.trans (min_le_right _ _)))).trans_eq (by ring)
+
+/-- Transport only the scalar tail exponent to the analytic clock used by
+the same return. The lattice pitch and determinant still belong to h. -/
+private theorem native_predecessor_spatial_allowance {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    (h:ℝ) (hp:0<h) (small:h≤1) (i:Fin levels) (N:ℕ) :
+    let s:=CriticalEmbedding.Feedback.localPower par levels i.val
+    let t:=h^s
+    let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPos i.val
+    h^(nativeRetunedOutputPower par N)≤t^(9/8+(N:ℝ)*(blockExponent stage/2+P.β)) ∧
+      t^(9/8:ℝ)≤h^(9/8:ℝ) := by
+  intro s t P
+  have Epos:=blockExponent_pos stage
+  have so:1≤s:=CriticalEmbedding.Feedback.localPower_one par levelsPos i.val
+  have sp:0<s:=zero_lt_one.trans_le so
+  have xmax: blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+      ≤blockExponent stage+2*par.β :=
+    (Endpoint.scheduled_wave_bounds par levelsPos hp small i.castSucc).1.2
+  have srange : s≤1+2*par.β/blockExponent stage := by
+    have rest : 2*CriticalEmbedding.Feedback.stepExponent par levels*i.val≤2*par.β := by linarith only [xmax]
+    exact add_le_add_left (div_le_div_of_nonneg_right rest Epos.le) 1
+  have rate : P.β≤par.β := div_le_self par.beta_pos.le so
+  have compare : (9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+P.β)≤
+      (9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+par.β) :=
+    add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_left rate _) (Nat.cast_nonneg _)) _
+  have nonneg:0≤(9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+par.β) := by
+    have beta:=par.beta_pos
+    positivity
+  have analytic : 0<t ∧ t≤h := by
+    refine ⟨Real.rpow_pos_of_pos hp _,?_⟩
+    simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp small so
+  constructor
+  · change h^(nativeRetunedOutputPower par N)≤(h^s)^(9/8+(N:ℝ)*(blockExponent stage/2+P.β))
+    rw [←Real.rpow_mul hp.le]
+    exact Real.rpow_le_rpow_of_exponent_ge hp small
+      ((mul_le_mul_of_nonneg_left compare sp.le).trans (mul_le_mul_of_nonneg_right srange nonneg))
+  · exact Real.rpow_le_rpow analytic.1.le analytic.2 (by norm_num)
+
 /-- Purchase the original second packet's window before the first native draw.
 The backwards observer and the finite aggregate of all motion/sign costs
 are fixed on the same sampler. The coefficient reserved for the first mean
@@ -11079,7 +11210,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val))
     let clockMeanUnit:=fun i:Fin levels=>(physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,slotUnit i j)
     let meanPreliminary:=∑i,clockMeanUnit i
-    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ) (enter : {v:ℝ // 0<v}),
+    let clockPar:=fun i:Fin levels=>CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+    let continuumFee:=fun i:Fin levels=>physicalPositivePrimaryPairFee ag win (historyTaylor i) (historyOrder i.succ)
+      meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+    let latticeFee:=fun (i:Fin levels) (G:ℕ)=>physicalFrozenGridPairFee ag win (historyTaylor i) (historyOrder i.succ)
+      G meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ)
+      (gridOrder:Fin levels→ℕ) (enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
       let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
@@ -11162,6 +11299,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
             ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤fee j) ∧
         (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,fee j)
           ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,0<i.val→
+        let v:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+        let step:=d*h^par.β
+        let t:=h^(CriticalEmbedding.Feedback.localPower par levels i.val)
+        let needed:ℝ:=9/8+((historyOrder i.succ:ℕ):ℝ)*(blockExponent stage/2+(clockPar i).β)
+        (continuumFee i+latticeFee i (gridOrder i))*(d/v)^(historyTaylor i+1)+
+          latticeFee i (gridOrder i)*(step/d)^(gridOrder i)≤(1/8:ℝ)*t^needed ∧
+        t^(9/8:ℝ)≤h^(9/8:ℝ)) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ) (high:ℕ), need+2≤high →
       PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p →
@@ -11514,6 +11660,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
     inventory orderShape observerFit εobs entranceNN
     meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
+    clockPar continuumFee latticeFee
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
   have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
     change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
@@ -11724,7 +11871,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
   let adjacentEntry : {v:ℝ // 0<v} := ⟨_,adjacentGate.1⟩
   let spatialEntry : {v:ℝ // 0<v} := ⟨min (birthCap:ℝ) adjacentEntry,lt_min birthCap.property adjacentEntry.property⟩
-  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) spatialEntry,lt_min meanEntry.property spatialEntry.property⟩
+  have contNN (i:Fin levels) : 0≤continuumFee i := zero_le_one.trans (le_max_left _ _)
+  have gridNN (i:Fin levels) (G:ℕ) : 0≤latticeFee i G := zero_le_one.trans (le_max_left _ _)
+  obtain ⟨gridOrder,gridEntry,gridOne,gridPaid⟩ := native_predecessor_spatial_history_entry par levelsPositive terminal
+    (fun i G=>continuumFee i+latticeFee i G) latticeFee
+    (fun i G=>add_nonneg (contNN i) (gridNN i G)) gridNN (1/8) (by norm_num)
+  let geometryEntry : {v:ℝ // 0<v} := ⟨min (spatialEntry:ℝ) gridEntry,lt_min spatialEntry.property gridEntry.property⟩
+  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) geometryEntry,lt_min meanEntry.property geometryEntry.property⟩
   let fullEntry: {v:ℝ // 0<v} :=
     ⟨min (enter:ℝ) (min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ))),
       lt_min enter.property (lt_min primaryEntry.property (lt_min splitEntry.property tailEntry.property))⟩
@@ -11744,7 +11897,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     calc
       _ = ((128/33:ℝ)*initialTail)*h^(blockExponent stage/640) := by ring
       _ ≤ _ := initialCash
-  refine ⟨initial,fee,solution,signCost,movementCost,fullEntry,?_⟩
+  refine ⟨initial,fee,solution,signCost,movementCost,gridOrder,fullEntry,?_⟩
   dsimp only
 
   have χNN : 0≤(history_fine_masks n ℓ need).choose :=
@@ -11820,7 +11973,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
-    clockOccupancyPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_⟩
+    clockOccupancyPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have next : h≤(basic:ℝ):=(spent 0).1
@@ -11828,7 +11981,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have signs : h≤(enterSigns:ℝ):=(next.trans (min_le_left _ _)).trans (min_le_right _ _)
     have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
     have rest : h≤min (splitEntry:ℝ) (tailEntry:ℝ):=native.trans (min_le_right _ _)
-    have spaceFit:h≤(spatialEntry:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have geoFit:h≤(geometryEntry:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have spaceFit:h≤(spatialEntry:ℝ):=geoFit.trans (min_le_left _ _)
     have birthFit:h≤(birthCap:ℝ):=spaceFit.trans (min_le_left _ _)
     have adjFit:h≤(adjacentEntry:ℝ):=spaceFit.trans (min_le_right _ _)
     have initialFit:h≤(initialEntry:ℝ):=birthFit.trans (min_le_right _ _)
@@ -11873,11 +12027,22 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
               Finset.sum_le_sum (fun i _=>each i)
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
+  · intro h hp entered
+    have budget : h≤(tailEntry:ℝ) :=
+      ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
+    have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
+    have hg : h≤(gridEntry:ℝ):=geometry.trans (min_le_right _ _)
+    intro i later v d step t needed
+    have ordered := gridPaid h hp hg i later
+    have allowance := native_predecessor_spatial_allowance par levelsPositive h hp (hg.trans gridOne)
+      i (historyOrder i.succ)
+    exact ⟨ordered.trans (mul_le_mul_of_nonneg_left allowance.1 (by norm_num)),allowance.2⟩
   intro p phase wave high highFit source standard fullEnter site birthWidth
   have enteredTail : p.amplitude≤(tailEntry:ℝ) :=
     ((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
-  have enteredBirthCap : p.amplitude≤(birthCap:ℝ) :=
-    (enteredTail.trans (min_le_right _ _)).trans (min_le_left _ _)
+  have enteredGeometry : p.amplitude≤(geometryEntry:ℝ) := enteredTail.trans (min_le_right _ _)
+  have enteredSpatial : p.amplitude≤(spatialEntry:ℝ) := enteredGeometry.trans (min_le_left _ _)
+  have enteredBirthCap : p.amplitude≤(birthCap:ℝ) := enteredSpatial.trans (min_le_left _ _)
   have enteredBirth : p.amplitude≤(birthEntry:ℝ) := enteredBirthCap.trans (min_le_left _ _)
   refine ⟨⟨birthNN,birthPaid p phase wave standard enteredBirth⟩,?_⟩
   intro owner R partition trace u uUnit width
