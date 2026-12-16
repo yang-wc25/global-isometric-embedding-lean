@@ -43162,7 +43162,11 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
 continuum already owns its wide price, the angular rule retains the
 true derivative scale, and only the frozen spatial grid spends the
 preselected additional Taylor depth. -/
-theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms_at_refinement_width
+/-- Read the same ambient tensor and selected cubature using the actual
+wide room and finite ordered lattice price. This entry is valid at an
+analytically rescaled amplitude; it does not identify the room's booked
+width with a new function of that amplitude. -/
+theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms_from_spatial_parts
     {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
     (inventory:bank.RadialAngularInventory degree observer coord angleCost)
     {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
@@ -43170,7 +43174,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
       site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
-    (E₀:ReachedGaussianPartition R) (order p J slots:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
+    (E₀:ReachedGaussianPartition R) (order p J slots gridOrder:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
@@ -43199,16 +43203,17 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
     (joint:ℝ) (gaussian:∀i:↥E₀.labels,∀Z⊆(R i.val).packet.window,
       (R i.val).packet.JointCoefficientPrice J w Z joint)
     (massOne:1≤mass) (hOne:h≤1)
-    (scale:(w:ℝ)=(1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128)
     (charts:∀i,(site.atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (cover:∀i,originalCutoffBody site.atlas chart i⊆interior (site.window i))
     (spatial:let count:=∑i:«ι»,Fintype.card (bank.Label i true)
       let geom:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
       let cont:=physicalPositivePrimaryPairFee site.atlas geom p (observer stage) count par mass joint rate value
         positive (fun k=>(fees k).2)
-      let grid:=physicalFrozenGridPairFee site.atlas geom p (observer stage) (fixedPrimaryMeshOrder par p) count par
+      let grid:=physicalFrozenGridPairFee site.atlas geom p (observer stage) gridOrder count par
         mass joint rate value positive (fun k=>(fees k).2)
-      (cont+2*grid)*(Real.sqrt (h^x)/(w:ℝ))^(p+1)≤
+      let material:=(Real.sqrt (h^x)/(w:ℝ))^(p+1)
+      let lattice:=((step:ℝ)/Real.sqrt (h^x))^gridOrder
+      material*cont+(material+lattice)*grid≤
          εobs*h^(9/8+(observer stage:ℝ)*(blockExponent stage/2+par.β))) :
     let d:{v:ℝ//0<v}:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
     let prim:=fun i:↥E₀.labels=>E₀.chargedGridPrimary R order p scalar par band i (d:ℝ) step
@@ -43225,7 +43230,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
   let count:=∑i:«ι»,Fintype.card (bank.Label i true)
   let geometry:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
   let N:=observer stage
-  let orderMesh:=fixedPrimaryMeshOrder par p
+  let orderMesh:=gridOrder
   let loss:ℝ:=(N:ℝ)*(blockExponent stage/2+par.β)
   let cont:=physicalPositivePrimaryPairFee site.atlas geometry p N count par mass joint rate value
     positive (fun j=>(fees j).2)
@@ -43237,28 +43242,22 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
   let sqFee:=eFee*h^loss
   have gridNN:0≤grid:=zero_le_one.trans (le_max_left _ _)
   have contNN:0≤cont:=zero_le_one.trans (le_max_left _ _)
-  have old:(cont+2*grid)*material≤sqFee := by
+  have mn:0≤material := by dsimp only [material]; positivity
+  have ln:0≤lattice := by dsimp only [lattice]; positivity
+  have combined:material*cont+(material+lattice)*grid≤sqFee := by
     dsimp only [sqFee,eFee]
     rw [mul_assoc,←Real.rpow_add hp]
     exact spatial
   have eNN:0≤eFee := by
+    have nn:0≤material*cont+(material+lattice)*grid :=
+      add_nonneg (mul_nonneg mn contNN) (mul_nonneg (add_nonneg mn ln) gridNN)
     by_contra! bad
-    exact (not_lt_of_ge ((mul_nonneg (by positivity) (by dsimp only [material]; positivity)).trans old))
-      (mul_neg_of_neg_of_pos bad (Real.rpow_pos_of_pos hp _))
+    exact (not_lt_of_ge (nn.trans combined)) (mul_neg_of_neg_of_pos bad (Real.rpow_pos_of_pos hp _))
   have lossNN:0≤loss := by dsimp only [loss]; positivity
   have noMore:sqFee≤eFee := mul_le_of_le_one_right eNN (Real.rpow_le_one hp.le hOne lossNN)
-  have first:(cont+2*grid)*(Real.sqrt (h^x)/((1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128))^(p+1)
-      ≤(εobs*h^loss)*h^(9/8:ℝ) := by
-    rw [←scale]
-    exact old.trans_eq (by dsimp only [sqFee,eFee]; ring)
-  have all:=fixed_primary_spatial_budget par p cont grid (εobs*h^loss) gridNN hp hOne band first
-  dsimp only at all
-  rw [←scale,←mesh] at all
-  have fine:(step:ℝ)≤(d:ℝ):=all.2.1
-  have combined:material*cont+(material+lattice)*grid≤sqFee :=
-    all.2.2.2.trans_eq (by dsimp only [sqFee,eFee]; ring)
-  have mn:0≤material := by dsimp only [material]; positivity
-  have ln:0≤lattice := by dsimp only [lattice]; positivity
+  have fine:(step:ℝ)≤(d:ℝ) := by
+    rw [mesh]
+    exact mul_le_of_le_one_right d.property.le (Real.rpow_le_one hp.le hOne par.beta_pos.le)
   have left:(material+lattice)*grid≤sqFee :=
     (le_add_of_nonneg_left (mul_nonneg mn contNN)).trans combined
   have right:material*cont≤eFee :=
@@ -43384,6 +43383,94 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
       ((actualCont.2 k hk z (here hz)).trans (mul_le_mul_of_nonneg_left feeLe mn))).trans right
   exact ⟨oldAcross,(paidCont.neg ob.open_target inside).congr ob.open_target inside (fun z _=>by
     simp only [Pi.sub_apply,Pi.neg_apply,neg_sub])⟩
+
+#print axioms OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms_from_spatial_parts
+
+/-- The old scale-specific entry is the special case of an explicitly
+paid Taylor term and lattice term. -/
+theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms_at_refinement_width
+    {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
+    (inventory:bank.RadialAngularInventory degree observer coord angleCost)
+    {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
+      site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
+    (E₀:ReachedGaussianPartition R) (order p J slots:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
+    (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
+    (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
+    (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
+    (values:∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+      (R xm).packet.PolynomialGaussianBounds (r*h^par.β) rate value ∧
+      (compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤mass ∧
+      ∀a,((R xm).packet.density a:ℝ)≤mass)
+    (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1) (one:(w:ℝ)≤1)
+    (sources:∀k≤J,∀i:↥E₀.labels,∀a,WeightedJetBound (J-k) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
+    (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (admitted:∀i a,E₀.admitsBand R order par x h i a)
+    (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
+      let G:=E₀.gaussian R order i
+      (1/2:ℝ)≤∑k:Fin(p+1),(Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
+        ((G.labels z a).1) ((G.labels z a).2))
+    (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (mesh:(step:ℝ)=Real.sqrt (h^x)*h^par.β)
+    (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+    (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+    (packets:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→
+      RadialFixedMomentPacket (arity i) (degree stage) slots)
+    (reserve:(r*h^par.β)^(degree stage+1)*physicalMomentPairFee site.atlas
+      ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage)
+      (∑o:«ι»,Fintype.card (bank.Label o true)) par rate value mass (angleCost stage) coord positive fees
+      ≤εobs*h^(9/8:ℝ))
+    (joint:ℝ) (gaussian:∀i:↥E₀.labels,∀Z⊆(R i.val).packet.window,
+      (R i.val).packet.JointCoefficientPrice J w Z joint)
+    (massOne:1≤mass) (hOne:h≤1)
+    (scale:(w:ℝ)=(1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128)
+    (charts:∀i,(site.atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (cover:∀i,originalCutoffBody site.atlas chart i⊆interior (site.window i))
+    (spatial:let count:=∑i:«ι»,Fintype.card (bank.Label i true)
+      let geom:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
+      let cont:=physicalPositivePrimaryPairFee site.atlas geom p (observer stage) count par mass joint rate value
+        positive (fun k=>(fees k).2)
+      let grid:=physicalFrozenGridPairFee site.atlas geom p (observer stage) (fixedPrimaryMeshOrder par p) count par
+        mass joint rate value positive (fun k=>(fees k).2)
+      (cont+2*grid)*(Real.sqrt (h^x)/(w:ℝ))^(p+1)≤
+         εobs*h^(9/8+(observer stage:ℝ)*(blockExponent stage/2+par.β))) :
+    let d:{v:ℝ//0<v}:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let prim:=fun i:↥E₀.labels=>E₀.chargedGridPrimary R order p scalar par band i (d:ℝ) step
+    let atoms:=fun i l=>E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
+    ∀o:«ι»,let ob:=site.chart o
+      let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p scalar par band i (d:ℝ)).val z
+      let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i l).diagonal (prim i l) ob z
+      let leading:=chartTensorField ob site.demand.val-chartTensorField ob
+        (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p scalar (d:ℝ)).field)
+      ForcingJet (observer stage) d ob.target (site.obs o) (physical-sampled) (2*εobs*h^(9/8:ℝ)) ∧
+      ForcingJet (observer stage) d ob.target (site.obs o) (leading-physical) (εobs*h^(9/8:ℝ)) := by
+  classical
+  let count:=∑i:«ι»,Fintype.card (bank.Label i true)
+  let geometry:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
+  let N:=observer stage
+  let loss:ℝ:=(N:ℝ)*(blockExponent stage/2+par.β)
+  let cont:=physicalPositivePrimaryPairFee site.atlas geometry p N count par mass joint rate value
+    positive (fun j=>(fees j).2)
+  let gridOrder:=fixedPrimaryMeshOrder par p
+  let grid:=physicalFrozenGridPairFee site.atlas geometry p N gridOrder count par
+    mass joint rate value positive (fun j=>(fees j).2)
+  have gn:0≤grid:=zero_le_one.trans (le_max_left _ _)
+  have power : εobs*h^(9/8+loss)=(εobs*h^loss)*h^(9/8:ℝ) := by
+    rw [Real.rpow_add hp]
+    ring
+  have first:(cont+2*grid)*(Real.sqrt (h^x)/((1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128))^(p+1)
+      ≤(εobs*h^loss)*h^(9/8:ℝ) := by
+    rw [←scale,←power]
+    exact spatial
+  have arms:=fixed_primary_spatial_budget par p cont grid (εobs*h^loss) gn hp hOne band first
+  dsimp only at arms
+  rw [←scale,←mesh] at arms
+  refine inventory.primary_return_on_registered_atoms_from_spatial_parts (bank:=bank) (R:=R) par hp E₀
+    order p J slots gridOrder shape scalar rate value mass positive εobs fees counted trace values w bumps siteSmall one
+    sources x band admitted floor within step mesh arity layout packets reserve joint gaussian massOne hOne charts cover ?_
+  exact arms.2.2.2.trans_eq power.symm
 
 #print axioms OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms_at_refinement_width
 
