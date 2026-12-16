@@ -238,6 +238,74 @@ theorem geometry_of_measured_sections
 
 #print axioms geometry_of_measured_sections
 
+/-- A paid jet table of the actual **row derivative** supplies the extra
+wide factor lost by the ordinary row-value projection. All other geometry
+fields come from the same measured chart. -/
+theorem measured_geometry_from_row_slope
+    {S₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
+    {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ} {h : ℕ}
+    (chart₀ : NormalMeanChart S₁ h F e σ) {O Z : Set Model} (opened : IsOpen O)
+    (domain : O ⊆ chart₀.domain) (inside : Z ⊆ O)
+    (N : ℕ) (v : Pos) {Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+    (slope : WeightedJetBound N v Z (fderiv ℝ chart₀.row) C) :
+    let Fc := F ∘ (e.symm : Model→M)
+    let identity := fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+    let cost := ∑ j : Fin h, ‖physicalNormalColumnRead chart₀.stress j‖
+    PhysicalSourceRowGeometry chart₀.stress σ Fc chart₀.frame identity O Z (v:ℝ) Δ N
+      cG G₀ R₀ R_B F₀ E₀ →
+    PhysicalSourceRowGeometry chart₀.stress σ Fc chart₀.frame identity O Z (v:ℝ) (v:ℝ) N
+      cG G₀ (cost*C) R_B F₀ E₀ := by
+  intro Fc identity cost geo
+  let R := fun l : Fin h ↦ normalizedNormalShapeRow σ Fc (physicalShapeColumns chart₀.frame identity l)
+  let L := fun l : Fin h ↦ physicalNormalColumnRead chart₀.stress l
+  have smooth : ContDiffOn ℝ ∞ (fderiv ℝ chart₀.row) O :=
+    (chart₀.rowSmooth.mono domain).fderiv_of_isOpen opened (m:=∞) (by simp)
+  have book : ForcingJet N v O Z (fderiv ℝ chart₀.row) C :=
+    ⟨smooth,smooth.of_le (by simp),slope⟩
+  have read (l : Fin h) : EqOn (R l) (L l ∘ chart₀.row) O := by
+    intro z hz
+    apply ContinuousLinearMap.ext
+    intro a
+    apply ContinuousLinearMap.ext
+    intro b
+    have value := normalizedNormalShapeRow_frame_apply σ Fc chart₀.frame identity l z a b
+    change normalizedNormalShapeRow σ Fc
+      (fun y ↦ chart₀.frame y (identity y (EuclideanSpace.single l 1))) z a b = _
+    change _ = (chart₀.row z (chart₀.stress.symm (symmetricSquareProduct Model a b))) l
+    rw [value,chart₀.shape z (domain hz),show (identity z).adjoint =
+      ContinuousLinearMap.id ℝ (CriticalEmbedding.E h) by simp only [identity,ContinuousLinearMap.adjoint_id]]
+    change (((chart₀.frame z).adjoint (nativeSecondFormArray Fc z a b)) l) / σ =
+      σ⁻¹*(((chart₀.frame z).adjoint (nativeSecondFormArray Fc z a b)) l)
+    rw [div_eq_mul_inv,mul_comm]
+  have derivative (l : Fin h) :
+      ForcingJet N v O Z (fderiv ℝ (R l)) (‖L l‖*C) := by
+    let L₁ := ContinuousLinearMap.compL ℝ Model (S₁→L[ℝ] CriticalEmbedding.E h)
+      (ChartForm Model) (L l)
+    have norm : ‖L₁‖≤‖L l‖ :=
+      ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun T ↦ ContinuousLinearMap.opNorm_comp_le _ _)
+    have paid := (ForcingJet.linear opened inside L₁ book).increase
+      (mul_le_mul_of_nonneg_right norm slope.1)
+    apply ForcingJet.congr opened inside paid
+    intro z hz
+    rw [((read l).eventuallyEq_of_mem (opened.mem_nhds hz)).fderiv_eq]
+    exact fderiv_comp z (L l).differentiableAt
+      ((chart₀.rowSmooth.contDiffAt (chart₀.openDomain.mem_nhds (domain hz))).differentiableAt (by simp))
+  refine ⟨geo.smooth,geo.immersion,geo.gram,geo.position,geo.rowSmooth,geo.onto,geo.reading,
+    geo.normal,geo.components,?_,geo.frameSmooth,geo.strengthSmooth,geo.inverse,geo.frameJets⟩
+  intro d positive hN x hx
+  cases d with
+  | zero => omega
+  | succ k =>
+    change (∑ i:Fin h,(v:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (R i) x‖)≤(cost*C)*(v:ℝ)
+    have paid (i:Fin h) :
+        (v:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (R i) x‖≤ (‖L i‖*C)*(v:ℝ) := by
+      rw [pow_succ,mul_right_comm,←norm_iteratedFDeriv_fderiv]
+      exact mul_le_mul_of_nonneg_right ((derivative i).budget.2.2 k (by omega) x hx) v.property.le
+    apply (Finset.sum_le_sum fun i _ ↦ paid i).trans_eq
+    simp only [L,cost,Finset.sum_mul]
+
+#print axioms measured_geometry_from_row_slope
+
 theorem measured_material_grid_geometry
     {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
     {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ} {h : ℕ}
