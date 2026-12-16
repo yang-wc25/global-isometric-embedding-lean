@@ -206,11 +206,11 @@ abbrev linkedLargePull := (coupled).fullPull
 
 section LinkedStatements
 
-variable {I₀ J₀ W₀ : Type} [Preorder I₀] [Preorder J₀] [Preorder W₀]
-  (cal : LinkedCalibration I₀ J₀ W₀)
+variable {LinkLabel SmallLabel FullLabel : Type} [Preorder LinkLabel] [Preorder SmallLabel] [Preorder FullLabel]
+  (cal : LinkedCalibration LinkLabel SmallLabel FullLabel)
 
 private abbrev valueOnEveryLink : Prop :=
-  ∀ (l : I₀) (u : (cal.nodes l).val.1),
+  ∀ (l : LinkLabel) (u : (cal.nodes l).val.1),
     (integral cal.c).map
       (parameterArrow cal.τ cal.G cal.nodes cal.τ cal.U
         cal.A cal.r cal.inc cal.good cal.lands l)
@@ -218,7 +218,7 @@ private abbrev valueOnEveryLink : Prop :=
       cal.readFull l ⟨cal.φ u.val,cal.sends l u.property⟩
 
 private abbrev classOnEveryLink : Prop :=
-  ∀ (l : I₀) (σ : Simplex (TopCat.of (cal.nodes l).val.1) 0),
+  ∀ (l : LinkLabel) (σ : Simplex (TopCat.of (cal.nodes l).val.1) 0),
     classOf _ cal.c (atVertex (cal.smallPull l) σ) =
       classOf _ cal.c (atVertex (cal.fullPull l) σ)
 
