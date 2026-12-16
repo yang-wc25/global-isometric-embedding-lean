@@ -19727,6 +19727,50 @@ theorem ReachedGaussianPartition.retuned_triangle_normal_sources
 
 #print axioms ReachedGaussianPartition.retuned_triangle_normal_sources
 
+/-- Spend the true predecessor tensor/density jet on its actual local
+primary at order zero. The geometry and the purchased cutoff remain on
+`w`; coefficient evaluation and all jets use the same predecessor `v`. -/
+theorem ReachedGaussianPartition.retuned_triangle_material_source_pair
+    (first:ReachedGaussianTarget R E₀) (order p J depth:ℕ) (enough:J+1+p≤depth) (C:ℝ)
+    (i:↥E₀.labels) (j:Fin(p+1)) (w v:{s:ℝ//0<s}) (fit:(v:ℝ)≤w) (one:(v:ℝ)≤1)
+    (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (count:ℕ) (counted:(R i.val).packet.count≤count)
+    (cut:(R i.val).ground.cut=physicalGroundCutoff n) (rate value mass joint:ℝ)
+    (positive:0<rate) (early:(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (mpos:1≤mass) (fee:ℕ→ℝ×ℝ) :
+    let N:=E₀.equation R i
+    let T:=E₀.sharedTargetsFrom R first order C j.val
+    let gain:=(v:ℝ)^j.val
+    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1+1)
+    let Dₙ:=(1+mass*|(fee j.val).2|)*nativeMaterialCoefficientPrice n count (J+1) 0
+      A mass joint rate value positive
+    (E₀.gaussian R order i).law₀.real univ≤mass →
+    (∀a,((R i.val).packet.density a:ℝ)≤mass) →
+    (∀Z⊆(R i.val).packet.window,(R i.val).packet.JointCoefficientPrice depth v Z joint) →
+    (WeightedJetBound (depth-j.val) v N.domain (fun z=>gain • T.chartRead i z) (fee j.val).1 ∧
+      ∀a,WeightedJetBound (depth-j.val) v N.domain
+        (fun z=>gain • T.densityRead R E₀ order j.val C i a z) (fee j.val).2) →
+    WeightedJetBound (J+1) v N.domain (fun z=>gain • T.chartRead i z) (fee j.val).1 ∧
+    WeightedJetBound (J+1) v N.domain (fun z=>gain • T.localPrimary R E₀ order j.val 0 C i z) Dₙ := by
+  intro N T gain A Dₙ lawMass sheetMass gaussian paid
+  have leJ:J+1≤depth-j.val := by have hj:=j.isLt; omega
+  refine ⟨⟨paid.1.1,fun k hk=>paid.1.2 k (hk.trans leJ)⟩,?_⟩
+  have absPrice (a:Fin (R i.val).packet.count) :
+      WeightedJetBound (J+1) v N.domain
+        (fun z=>gain • T.densityRead R E₀ order j.val C i a z) |(fee j.val).2| :=
+    ⟨abs_nonneg _,fun k hk z hz=>((paid.2 a).2 k (hk.trans leJ) z hz).trans (le_abs_self _)⟩
+  have get (a:Fin (R i.val).packet.count) := unscale_material_source N.openDomain _
+    (T.densityRead_spec R E₀ order j.val C i a).1.contDiffOn v j.val _ (absPrice a)
+  have gg:∀Z⊆(R i.val).packet.window,(R i.val).packet.JointCoefficientPrice (J+1+0) v Z joint:=by
+    intro Z fits a size field same ix
+    have h₀:=gaussian Z fits a size field same ix
+    exact ⟨h₀.1,fun k hk=>h₀.2 k (hk.trans (by omega))⟩
+  exact T.normalized_native_tensor R E₀ order j.val 0 C i count counted cut rate value positive early
+    (J+1) w v fit one bumps siteSmall mass |(fee j.val).2| joint mpos (abs_nonneg _)
+    lawMass sheetMass get gg
+
+#print axioms ReachedGaussianPartition.retuned_triangle_material_source_pair
+
 /-- The purchased source order prices the same triangular fields and their
 native derivatives, including the actual zeroth order local formula. -/
 private theorem ReachedGaussianPartition.triangle_material_source_pair
@@ -19750,23 +19794,10 @@ private theorem ReachedGaussianPartition.triangle_material_source_pair
       ∀a,WeightedJetBound (depth-j.val) w N.domain
         (fun z=>gain • T.densityRead R E₀ order j.val C i a z) (fee j.val).2) →
     WeightedJetBound (J+1) w N.domain (fun z=>gain • T.chartRead i z) (fee j.val).1 ∧
-    WeightedJetBound (J+1) w N.domain (fun z=>gain • T.localPrimary R E₀ order j.val 0 C i z) Dₙ := by
-  intro N T gain A Dₙ lawMass sheetMass gaussian paid
-  have leJ:J+1≤depth-j.val := by have hj:=j.isLt; omega
-  refine ⟨⟨paid.1.1,fun k hk=>paid.1.2 k (hk.trans leJ)⟩,?_⟩
-  have absPrice (a:Fin (R i.val).packet.count) :
-      WeightedJetBound (J+1) w N.domain
-        (fun z=>gain • T.densityRead R E₀ order j.val C i a z) |(fee j.val).2| :=
-    ⟨abs_nonneg _,fun k hk z hz=>((paid.2 a).2 k (hk.trans leJ) z hz).trans (le_abs_self _)⟩
-  have get (a:Fin (R i.val).packet.count) := unscale_material_source N.openDomain _
-    (T.densityRead_spec R E₀ order j.val C i a).1.contDiffOn w j.val _ (absPrice a)
-  have gg:∀Z⊆(R i.val).packet.window,(R i.val).packet.JointCoefficientPrice (J+1+0) w Z joint:=by
-    intro Z fits a size field same ix
-    have h₀:=gaussian Z fits a size field same ix
-    exact ⟨h₀.1,fun k hk=>h₀.2 k (hk.trans (by omega))⟩
-  exact T.normalized_native_tensor R E₀ order j.val 0 C i count counted cut rate value positive early
-    (J+1) w w le_rfl one bumps siteSmall mass |(fee j.val).2| joint mpos (abs_nonneg _)
-    lawMass sheetMass get gg
+    WeightedJetBound (J+1) w N.domain (fun z=>gain • T.localPrimary R E₀ order j.val 0 C i z) Dₙ :=
+  E₀.retuned_triangle_material_source_pair R (E₀.initialTarget R) order p J depth
+    enough C i j w w le_rfl one bumps siteSmall count counted cut rate value mass joint
+    positive early mpos fee
 
 private theorem ReachedGaussianPartition.triangleField_native_from_room (order p J : ℕ) (C : ℝ)
     (i:↥E₀.labels) (j:Fin(p+1)) (w:{s:ℝ//0<s})
