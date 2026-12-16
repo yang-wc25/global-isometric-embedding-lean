@@ -10952,6 +10952,17 @@ theorem native_retuned_history_order_bound {stage levels:ℕ}
   change ladder (levels-i.val)≤ladder levels
   exact mono (Nat.sub_le _ _)
 
+/-- Pass this request, with the already elected pitch and number of clocks,
+to the native radial observer installer. No coefficient or post-state
+room count occurs in this request. -/
+noncomputable def nativeRetunedFirstReceiverRequest {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (m:ℕ) : ℕ :=
+  let d:=nativeGridFeedbackDepth n stage
+  let sourceOrder:=quarticFeedbackSourceOrder m d 0
+  let meanN:=quarticFeedbackBase m d 0
+  let terminal:=max meanN (max m sourceOrder)
+  max (sourceOrder+1) (nativeRetunedHistoryOrder par levelsPos terminal 0+1)
+
 /-- Purchase the original second packet's window before the first native draw.
 The backwards observer and the finite aggregate of all motion/sign costs
 are fixed on the same sampler. The coefficient reserved for the first mean
@@ -11005,7 +11016,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     let terminal:=max meanN (max m sourceOrder)
     let historyOrder:=fun i:Fin (levels+1)=>nativeRetunedHistoryOrder par levelsPositive terminal i.val
     let historyTaylor:=nativeRetunedHistoryTaylor par levelsPositive terminal
-    let receiver:=max (max J (sourceOrder+1)) (historyOrder 0+1)
+    let receiver:=max J (nativeRetunedFirstReceiverRequest par levelsPositive m)
     let orderPositive:1≤sourceOrder:=by rw [(quarticFeedbackSourceOrder_values _ _).1]; omega
     let primaryPositive:0<nativeCost.primary.coefficient:=hprimary
     let primaryLoss:nativeCost.primaryCount.loss+(sourceOrder:ℝ≥0)≤nativeCost.primary.loss:=by
@@ -11451,8 +11462,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   have velOrder : receiver+2≤need+2 := by
     have high := (hiOrder 0).trans (hgrades 0 (Nat.zero_le _))
     omega
-  have usesSource : sourceOrder+1≤receiver := (le_max_right _ _).trans (le_max_left _ _)
-  have lowRead : J≤receiver := (le_max_left _ _).trans (le_max_left _ _)
+  have sourceRequest : sourceOrder+1≤nativeRetunedFirstReceiverRequest par levelsPositive m :=
+    le_max_left _ _
+  have usesSource : sourceOrder+1≤receiver := sourceRequest.trans (le_max_right _ _)
+  have lowRead : J≤receiver := le_max_left _ _
   have schedule := native_retuned_history_order_bound par levelsPositive terminal
   have past : meanN≤historyOrder (Fin.last levels) := by
     change meanN≤nativeRetunedHistoryOrder par levelsPositive terminal levels
@@ -11462,7 +11475,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     native_retuned_history_order_at_transition par levelsPositive terminal i
   have observedOrder (i:Fin (levels+1)) : historyOrder i+2≤need+2 := by
     have read : historyOrder i≤historyOrder 0 := schedule.2 i
-    have fits : historyOrder 0+1≤receiver := le_max_right _ _
+    have requestFits : historyOrder 0+1≤nativeRetunedFirstReceiverRequest par levelsPositive m :=
+      le_max_right _ _
+    have fits : historyOrder 0+1≤receiver := requestFits.trans (le_max_right _ _)
     have above:=hiOrder 0
     have holds:=hgrades 0 (Nat.zero_le _)
     omega
