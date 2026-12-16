@@ -5213,7 +5213,7 @@ theorem ReachedGaussianPartition.place_first_material_return
       (site.amplitude^par.β) bp bs
   obtain ⟨support,regWeighted,_,_,_⟩ := first_material_history_mask_receipts α χ
     regA reg compactχ held nVisits nested
-  obtain ⟨F,H,_,_,_,_,placed⟩ := history_registered_placement_at_geometry
+  obtain ⟨F,H,_,_,_,_,placed⟩ := history_registered_placement_at_geometry_with_strain
     (ℓ:=nVisits) (I:=Unit) site (owner i.val) N c.val hc O K op (obs.trans P.inDomain) compact
     buffer d ξ β (fun _↦weighted) 1 (fun _↦A) (fun _↦D) (fun _↦a) (fun _↦b)
     (fun _ p ↦ ⟨(regWeighted p.val).contDiffOn,(support p.val).trans (held p.val)⟩) geo
@@ -5223,7 +5223,7 @@ theorem ReachedGaussianPartition.place_first_material_return
     (fun _ _ ↦ ⟨(reg 0).contDiffOn,held 0⟩) geo
   refine ⟨F (),H (),P₀ () 0,Q₀ () 0,placed (),plain () 0,?_⟩
   intro z hz row cov proj
-  have w0 := (placed () (0:Fin (nVisits+1))).2.2.2.2
+  have w0 := (placed () (0:Fin (nVisits+1))).2.2.2.2.1
   have p0 := (plain () (0:Fin (0+1))).2.2.2.2
   have ang := (history_carrier_smooth d c.val ξ).contDiffOn
   have parts := ordinaryReturnCovectors_smooth c.val w β carrier (A 0) (D 0) (a 0) (b 0) ang
@@ -8179,6 +8179,41 @@ private theorem charged_component_defect_sub
       simpa only [add_mul] using add_le_add (add_le_add ll rr) cc
     _ ≤ _ := mul_le_mul_of_nonneg_right spent (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
+/-- The actual middle-source cutoffs are one on the retained preceding
+source. Therefore selecting each placed visit once leaves only the final
+registered kernel source, including the first material commutator. -/
+private theorem native_material_cut_telescope {K:Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (ℓ:ℕ) (χ:ℕ→X→ℝ) (c:X) (b:{x:ℝ // 0<x})
+    (src:Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ)) (zero:src 0=0)
+    (kept:∀ p:Fin (ℓ+1), tsupport (src p.succ:X→K→L[ℝ]ℂ) ⊆
+      (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (χ p.val))
+    (nested:∀ p<ℓ,∀ x∈tsupport (χ p),χ (p+1) x=1) (y:X) (q:K) :
+    (∑ p:Fin (ℓ+1),(χ p.val (c+(b:ℝ) • y):ℂ)*src p.castSucc y q-src p.succ y q)
+      = -src (Fin.last (ℓ+1)) y q := by
+  have paidInput (p:Fin (ℓ+1)) :
+      (χ p.val (c+(b:ℝ) • y):ℂ)*src p.castSucc y q=src p.castSucc y q := by
+    by_cases atZero : p.val=0
+    · have eq : p.castSucc=(0:Fin (ℓ+2)) := Fin.ext atZero
+      rw [eq,zero]
+      simp
+    · by_cases nz : src p.castSucc y q=0
+      · simp only [nz,mul_zero]
+      let prev : Fin (ℓ+1) := ⟨p.val-1,by omega⟩
+      have eq : prev.succ=p.castSucc := Fin.ext (by dsimp only [prev]; omega)
+      have point : y∈tsupport (src p.castSucc : X→K→L[ℝ]ℂ) :=
+        subset_tsupport _ (fun fail ↦ nz (by
+          change src p.castSucc y=0 at fail
+          rw [fail,ContinuousLinearMap.zero_apply]))
+      have touch := kept prev (by simpa only [eq] using point)
+      have value := nested prev.val (by dsimp only [prev]; omega) (c+(b:ℝ) • y) touch
+      have idx : prev.val+1=p.val := by dsimp only [prev]; omega
+      rw [idx,value,Complex.ofReal_one,one_mul]
+  simp only [Finset.sum_sub_distrib,paidInput]
+  have endSum := Fin.sum_univ_castSucc (fun r:Fin (ℓ+2)↦src r y q)
+  have startSum := Fin.sum_univ_succ (fun r:Fin (ℓ+2)↦src r y q)
+  simp only [zero,SchwartzMap.zero_apply,ContinuousLinearMap.zero_apply,zero_add] at startSum
+  linear_combination startSum-endSum
+
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
 tight radial aperture; the selected tape is produced, not postulated. -/
@@ -8758,7 +8793,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       have payG := registeredSlotVector_first_material_price par site.positive h1 angle d u unitB gainWidth
         N.stress (N.metric c) site.σ G N.frame α g y ha freeG 2 (max 0 inverseFee)
         (αCost (need+1)) startupSlot (by norm_num) (le_max_left _ _) (αNN _) slotNN hr ampBound priceG invAt
-      have newRead := (placed (0:Fin (ℓ+1))).2.2.2.2
+      have newRead := (placed (0:Fin (ℓ+1))).2.2.2.2.1
       have base := plain.2.2.2.2
       have fNew := newRead.1 hy
       have hNew := newRead.2 hy
@@ -8779,8 +8814,45 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
         (α₀^2) (max L₀ 1) ((∑ k:Fin qFrame,‖physicalNormalColumnRead N.stress k‖)*rowFee)
         (1+inverseFee) 2 1 (128*(u:ℝ)) 1 rowFee inverseFee ν V (sq_pos_of_pos αpos)
         (zero_le_one.trans (le_max_right _ _)) roomFit Metric.isOpen_ball obs Subset.rfl (purchased i)
-        A B a z F H freq right fastGeo profiles (fun p↦(placed p).2.2.2.2)
-    refine ⟨F,H,plainF,plainH,placed,plain,first,defect,billVisits,projection,?_⟩
+        A B a z F H freq right fastGeo profiles (fun p↦(placed p).2.2.2.2.1)
+    have placedBase (p:Fin (ℓ+1)) :=
+      And.intro (placed p).1 (And.intro (placed p).2.1 (And.intro (placed p).2.2.1
+        (And.intro (placed p).2.2.2.1 (placed p).2.2.2.2.1)))
+    have signed (y:X) (hy:y∈O) (u v:X) (q:K) :
+        let t := N.stress.symm (symmetricSquareProduct X u v)
+        let read := fun f:M→Y↦quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference f) y
+        metricKernelProjection (N.metric y) (N.row y) t=
+          metricKernelProjection (N.metric y) (N.row y) q.val →
+        (∑ p:Fin (ℓ+1),(read (F p.val):ℂ)+Complex.I*(read (H p.val):ℂ)) =
+          -(2:ℂ)*carrier y*src (Fin.last (ℓ+1)) ((b:ℝ)⁻¹ • (y-c)) q := by
+      intro t read liftTest
+      let y₀:=(b:ℝ)⁻¹ • (y-c)
+      have zoom : c+(b:ℝ) • y₀=y := by
+        dsimp only [y₀]
+        rw [smul_smul,mul_inv_cancel₀ b.property.ne',one_smul]
+        abel
+      have regG : ContDiffAt ℝ ∞ G y := sameScene.smooth.contDiffAt (Metric.isOpen_ball.mem_nhds hy)
+      have rowEq : physicalMaterialShapeRow N.stress site.σ G N.frame idn y=N.row y :=
+        (normalChart_physical_shape N y (P.inDomain (obs hy)) regG).symm
+      have metricEq : N.metric c=N.metric y := by rw [congrFun (R i.val).metric_eq c,congrFun (R i.val).metric_eq y]
+      have per (p:Fin (ℓ+1)) :
+          (read (F p.val):ℂ)+Complex.I*(read (H p.val):ℂ)=
+            (2:ℂ)*carrier y*((weighted p.val y:ℂ)*src p.castSucc y₀ q-src p.succ y₀ q) := by
+        have row := (placed p).2.2.2.2.2 y hy u v
+        dsimp only at row
+        rw [rowEq,metricEq,liftTest] at row
+        have step := evolves p y₀ q
+        dsimp only at step
+        rw [zoom] at step
+        dsimp only [carrier,doubleVisitPhase] at row ⊢
+        rw [row,step]
+        ring
+      have terminal := native_material_cut_telescope ℓ weighted c b src srcZero srcSupport nested y₀ q
+      rw [zoom] at terminal
+      simp_rw [per]
+      rw [←Finset.mul_sum,terminal]
+      ring
+    refine ⟨F,H,plainF,plainH,placedBase,plain,first,defect,billVisits,signed,projection,?_⟩
     have sourceSeen : O⊆CenteredGaussianMenu.sourceInterior site (owner i.val) := by
       intro y hy
       apply sourceCollar i.val
@@ -8959,7 +9031,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
       dsimp only at read
       simp only [Equiv.symm_apply_apply] at read
       obtain ⟨src,A₀,B₀,a₀,z₀,srcZero,zero,start,srcSupport,nested,wideB,unitB,startPrice,χwide,readback,evolves,
-        sourceFee,profiles,oldPosition,oldPair,F,Gvisit,plainF,plainH,placed,plain,first,defect,billVisits,projection,
+        sourceFee,profiles,oldPosition,oldPair,F,Gvisit,plainF,plainH,placed,plain,first,defect,billVisits,signed,projection,
         V,k,count,wave,rf,ifield,suppR,suppI,gram⟩ := read ha (admitted a.1) ampPaid
       have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField k) := by
         rw [ifield]
