@@ -24178,6 +24178,20 @@ theorem MaterialEstimateWithRows.of_pair {estimate rows : Prop} (keepRows : Bool
   · exact h
   · exact ⟨h, price⟩
 
+/-- Either pass the ordinary receipt, or retain the actual density tariffs
+bought before the room and stage are visited. -/
+def MaterialDensitySelection (keep : Bool) (use : Option (ℕ→ℝ×ℝ) → Prop) : Prop :=
+  if keep then ∃ bill,use (some bill) else use none
+
+theorem MaterialDensitySelection.map (keep : Bool)
+    {P Q : Option (ℕ→ℝ×ℝ) → Prop}
+    (step : ∀ density,P density → Q density) (paid : MaterialDensitySelection keep P) :
+    MaterialDensitySelection keep Q := by
+  cases keep
+  · exact step none paid
+  · obtain ⟨bill,buy⟩:=paid
+    exact ⟨bill,step (some bill) buy⟩
+
 theorem PurchasedNormalRowBounds.section_at {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
     {N : NormalMeanChart Vg qFrame F e σ} {metric : Vg ≃L[ℝ] StrongDual ℝ Vg}
     {J : ℕ} {room : Set Model} {t R K : ℝ}
@@ -28167,8 +28181,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
     (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ)
-    (keepSection:Bool)
-    (paid:quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    (keepSection:Bool) {density:Option (ℕ→ℝ×ℝ)}
+    (paid:quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun _ _=>MaterialAngularScales true r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -28176,7 +28190,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     smoothFout requestCaps guard gpos starts L α₀ flight)
     (angularAt:ℕ→ℝ→ℝ) (within:∀ j:ℕ,∀ h:ℝ,0<h →
       h≤installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
-    quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+    quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -28642,8 +28656,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
           (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
           (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight
-      if keepDensity then ∃ bill,∀ keepRows,use keepRows (some bill)
-      else ∀ keepRows,use keepRows none := by
+      MaterialDensitySelection keepDensity (fun density=>∀ keepRows,use keepRows density) := by
   classical
   obtain ⟨angularCap,_,η,_,_,_,Kfast,_,KfastObs,_,buy⟩:=
     quote.material_stage_windows_with_rows_and_observer (keepRows:=true) (observer:=observer) (observerPositive:=observerPositive) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
@@ -29318,7 +29331,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithRowPricesA
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (firstFlight:ℝ) (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
     (L α₀:ℝ) (shapeOrder paidGrade:ℕ) (fixedCost:ℝ)
-    (history:«ι»→HistoryPrices) (componentCaps:«ι»→FundedShapeCaps) (keepSection:Bool:=false) : Prop :=
+    (history:«ι»→HistoryPrices) (componentCaps:«ι»→FundedShapeCaps) (keepSection:Bool:=false) (keepDensity:Bool:=false) : Prop :=
     ∃ runDoors : ∀ k≤bCount,ProjectionDoor (n:=n) (runTrajectory k).F (runTrajectory (k+1)).F,
       ∃ correction : OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
         (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -29356,13 +29369,14 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithRowPricesA
         ∀ flight:ℕ→ℝ,(∀ j,0<flight j) → flight 0=firstFlight →
             ∃ rowCost inverseCost observerCost observerInverseCost : ℕ→ℝ,
               rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
-              quote.QuarticStagesSelectingWithRowPricesAndObserver (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
+              MaterialDensitySelection keepDensity (fun density =>
+                quote.QuarticStagesSelectingWithRowPricesAndObserver (density:=density) (observer:=observer) (observerCost:=observerCost) (observerInverseCost:=observerInverseCost) (keepRows:=true) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
                 (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
                 (terminalWidth:=terminalWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl)
                 (seed:=seed) (doors:=runDoors) (spray:=spray) (q:=q) (seeds:=chosenSeeds)
                 (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
                 (fund:=fund) (cap:=savedCap) (τ:=τ) (blocks:=blocks)
-                installedHeight.1 requestCaps guard positive starts L α₀ flight
+                installedHeight.1 requestCaps guard positive starts L α₀ flight)
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithOrders
     (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
@@ -29601,8 +29615,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
         (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
         (max 1 (observer 0+513)) bill H)
-    (keepSection:Bool:=false) :
-    quote.QuarticRunWithRowPricesAndObserver (observer:=observer) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+    (keepSection:Bool:=false) (keepDensity:Bool:=false) :
+    quote.QuarticRunWithRowPricesAndObserver (keepDensity:=keepDensity) (observer:=observer) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
       (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
       (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
@@ -29610,7 +29624,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
   obtain ⟨runDoors,correction,heightOk,first,paidCap,capBound,starts,windows,columns,signed⟩:=run
   refine ⟨runDoors,correction,heightOk,first,paidCap,capBound,starts,windows,columns,?_⟩
   intro flight flightPos sameFlight
-  obtain ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stages⟩ := quote.quartic_iterations_with_row_prices_and_observer (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names)
+  obtain ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stages⟩ := quote.quartic_iterations_with_row_prices_and_observer (keepDensity:=keepDensity) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names)
           (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors) (spray:=spray)
           (q:=q) (seeds:=chosenSeeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
           (U:=U) (fund:=fund) (cap:=paidCap) (τ:=τ) (blocks:=blocks)
@@ -29624,7 +29638,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
         (serve r p st amp entered low).2⟩)
     Λobs entryObs maxμObs entryBeforeObserve μCapObs
     (by simpa only [sameFlight] using observeBand) (observeCurvature runDoors)
-  exact ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,stages true⟩
+  exact ⟨rowCost,inverseCost,observerCost,observerInverseCost,firstRow,firstInverse,
+    MaterialDensitySelection.map keepDensity (fun _ exactStages=>exactStages true) stages⟩
 
 
 include hh rawSmooth in
@@ -29754,7 +29769,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticWindowsWithRowPri
     (firstFlight:ℝ) (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j)
     (guard:ℝ) (positive:0<guard) (L α₀ axisCost initialCost:ℝ) (shapeOrder paidGrade:ℕ) (observer:ℕ→ℕ)
     (upper lower stageCost columnCost fixedCost:ℝ) (history:«ι»→HistoryPrices)
-    (componentCaps:«ι»→FundedShapeCaps) (keepSection : Bool := false) : Prop :=
+    (componentCaps:«ι»→FundedShapeCaps) (keepSection : Bool := false) (keepDensity:Bool:=false) : Prop :=
     ∃ seeds₁:OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
       pl.smooth hh pl.immersive pl.door rooms names,
       ∃ last>0,∀ requested>0,∃ base:Scale,(base:ℝ)≤requested ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
@@ -29767,7 +29782,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticWindowsWithRowPri
       (guard:=guard) (hg:=positive) (U:=U) (names:=names) (rooms:=rooms)
         j₀ tol L α₀ axisCost initialCost shapeOrder paidGrade (fun r=>observer r+514) charge fund upper lower stageCost
         columnCost fixedCost history componentCaps strength τ schedule A price η u pl seeds₁ base widths p e ∧
-          quote.QuarticRunWithRowPricesAndObserver (observer:=observer) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          quote.QuarticRunWithRowPricesAndObserver (keepDensity:=keepDensity) (observer:=observer) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
         (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
@@ -30082,8 +30097,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
         j₀ basis₀ href imm solve hd hsf hds hw chart charts tol tol L α₀ axisCost initialCost
         shapeOrder paidGrade (fun r=>observer r+514) charge fund upper lower stageCost columnCost fixedCost history componentCaps
         strength τ schedule A price η u pl (max (max 1 (J₀+513)) (max 1 (observer 0+513))) bill H)
-    (keepSection : Bool := false) :
-    quote.QuarticWindowsWithRowPricesAndSceneObserver (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (keepSection : Bool := false) (keepDensity:Bool:=false) :
+    quote.QuarticWindowsWithRowPricesAndSceneObserver (keepDensity:=keepDensity) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
       (strength:=strength) (τ:=τ) (A:=A) (price:=price) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -30109,7 +30124,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
     laws bodies r tol fits orbit recovery rank compact mass requestCaps initialCaps guard gpos
     L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost fixedCost
     history componentCaps base μpos μone guarded early stageOrder run fees
-  exact quote.run_of_full_rank_with_row_prices_and_observer (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+  exact quote.run_of_full_rank_with_row_prices_and_observer (keepDensity:=keepDensity) (keepSection:=keepSection) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
       (strength:=strength) (τ:=τ) (A:=A) (price:=price) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
