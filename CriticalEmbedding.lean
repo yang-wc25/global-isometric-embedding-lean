@@ -8301,6 +8301,40 @@ theorem OriginalRadialSheetReading.measurable_momentFrequency
   (reading.reference z₀ hz).2.2.1.comp ((materialSheetKey_continuous _ _ j).measurable.comp
     (radialMomentCommonRead R.packet.sheet R.packet.arity arity shape).measurable)
 
+/-- At the actual lattice center the native sheet comparison has zero
+spatial and Jacobian errors. Its moment frequency is precisely the affine
+covector used in the placed return of that same cubature node. -/
+theorem OriginalRadialSheetReading.momentFrequency_at_paid_center
+    {i:L} {site:MixedPhysicalSite Key L n M} {xm:M} {radius:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+      (nativeRadialBodies (ordinaryBody i)) radius xm} {j:Fin R.packet.count}
+    (reading:OriginalRadialSheetReading (book:=cbk) R j)
+    (arity:Fin R.packet.count→ℕ) (shape:R.packet.arity=fun k↦arity k+1)
+    (node:radialMomentBody arity) {c:X} (active:c∈R.active) (inWindow:c∈R.packet.window) :
+    let θ:=radialMomentCommonRead R.packet.sheet R.packet.arity arity shape node
+    let field:=R.packet.original j
+    let mark:=(c,field.offset c+R.packet.samplingRadius • (R.packet.key j θ).val)
+    ∀part reg cc supplied order (d:ℝ) (width:OffsetPos) (J:ℕ),1≤J→∀rate value fee:ℝ,
+      R.packet.PolynomialGaussianBounds radius rate value →
+      (∀Z⊆R.packet.window,R.packet.JointCoefficientPrice J width Z fee) →
+      (((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency=field.frequency mark ∧
+      field.frequency mark=reading.momentFrequency c arity shape node := by
+  intro θ field mark part reg cc supplied order d width J orderPos rate value fee price joint
+  let idₓ:=ContinuousLinearMap.id ℝ X
+  have paid:=
+    (reading.reference c inWindow).2.2.2 part reg cc supplied order θ d width J orderPos
+      rate value fee price joint c active idₓ idₓ
+  have zero:‖(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency-
+      reading.momentFrequency c arity shape node‖≤0 := by
+    simpa [idₓ,θ,OriginalRadialSheetReading.momentFrequency] using paid
+  have eq:=sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm zero (norm_nonneg _)))
+  have markEq:(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency=
+      field.frequency mark:=
+    (R.divided_mark_at_return part reg cc supplied order j θ ⟨c,active⟩ d).1
+  exact ⟨markEq,markEq.symm.trans eq⟩
+
+#print axioms OriginalRadialSheetReading.momentFrequency_at_paid_center
+
 private theorem four_registered_occurrences_mass {Letter : Type*} [DecidableEq Letter]
     (sign : Fin 4 → Fin 3) (letters : Fin 4 → Letter) :
     let word := quarticOccurrenceWord sign letters
@@ -8721,17 +8755,15 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
       (shape : ∀ a,(R a).packet.arity=fun j ↦ arity a j+1)
       (wave : Letter → ℝ)
       (wavePaid:∀ k,wave k∈Icc (h₀^(blockExponent stage+2*par.β)) (h₀^blockExponent stage))
-      (centers : Letter → X) (halo : ℝ)
+      (centers : Letter → X) (centerIn : ∀k,centers k∈(R k).packet.window) (halo : ℝ)
       (coord : Letter → Letter → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X),
       let zone := chargedVisibleClusterZone site.chart own centers (fun a ↦ (R a).packet.window) halo
       let ref := fun a k ↦ (site.chart (own k)) ((site.chart (own a)).symm (centers a))
       let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
       let chartRead := fun a k ↦ if a=k then idv else
         if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
-      let freq := fun a k ↦ if ref a k ∈ (R k).packet.window then
-        fun t : radialMomentBody (arity k) ↦ chartRead a k
-          (((trace k).registered_sheet (anchors:=bank) (sheet k)).momentFrequency (ref a k) (arity k) (shape k) t)
-        else fun _ ↦ 0
+      let freq := fun a k (t:radialMomentBody (arity k)) ↦ chartRead a k
+        (((trace k).registered_sheet (anchors:=bank) (sheet k)).momentFrequency (centers k) (arity k) (shape k) t)
       ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Letter), (some sg,letters) ∈ registeredClusterTests zone →
         let word := quarticOccurrenceWord sg letters
         let coeff := fun l ↦ (word l:ℝ)*(registeredWordWavelength word wave/wave l)
@@ -8752,7 +8784,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
   intro inverseBound gain hbound hg
   obtain ⟨fee,costPos,paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
   refine ⟨fee,costPos,?_⟩
-  intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape wave wavePaid centers halo
+  intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape wave wavePaid centers centerIn halo
     coord zone ref idv chartRead freq sg letters tested word coeff
   have multiple : 1 < word.support.card := (Finset.mem_filter.mp tested).2.2
   obtain ⟨a,ha,b,hb,distinct⟩ := Finset.one_lt_card.mp multiple
@@ -8762,18 +8794,15 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
     obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hk)
     exact (Finset.mem_filter.mp ((Finset.mem_filter.mp tested).2.1 i j)).2.2.1
   have va := visible a a ha ha
-  have vb := visible a b ha hb
+  have centerRead:ref a a=centers a:=
+    (site.chart (own a)).right_inv ((R a).normal.inside ((R a).packet.inDomain (centerIn a)))
   refine ⟨a,ha,b,hb,distinct,va,?_⟩
   intro frame
   refine ⟨?_,?_⟩
   · intro k
-    by_cases whereRead : ref a k ∈ (R k).packet.window
-    · simpa only [freq,if_pos whereRead] using
-        (chartRead a k).continuous.measurable.comp
-          (((trace k).registered_sheet (anchors:=bank) (sheet k)).measurable_momentFrequency
-            (ref a k) whereRead (arity k) (shape k))
-    · simpa only [freq,if_neg whereRead] using
-        (measurable_const : Measurable (fun _ : radialMomentBody (arity k) ↦ (0 : StrongDual ℝ X)))
+    exact (chartRead a k).continuous.measurable.comp
+      (((trace k).registered_sheet (anchors:=bank) (sheet k)).measurable_momentFrequency
+        (centers k) (centerIn k) (arity k) (shape k))
   · intro shift
     have capped : ‖(chartRead a b).symm.toContinuousLinearMap‖ ≤ inverseBound := by
       dsimp only [chartRead]
@@ -8784,9 +8813,9 @@ theorem OriginalTerminalTemplates.Anchors.charged_scheduled_test_price
     have weights:=registeredWordWavelength_coefficients word wave pos
       (fun k _=>wavePaid k) (four_registered_occurrences_mass sg letters)
     have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
-      (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
+      (ref a a) va (centers b) (centerIn b) (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
       (coeff a) (coeff b) (weights a ha).1 (weights b hb).1 frame shift
-    simpa only [freq,if_pos va,if_pos vb,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
+    simpa only [freq,centerRead,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
       OriginalRadialSheetReading.momentFrequency,map_smul] using raw
 
 theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets [DecidableEq L]
@@ -8835,9 +8864,8 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
         let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
         let chartRead := fun a k ↦ if a=k then idv else
           if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
-        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
-          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
-            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let rf := fun a k (t:radialMomentBody (arity k.2.1)) ↦
+          chartRead a k ((reading k).momentFrequency (centers k) (arity k.2.1) (shape k.2.1) t)
         ∃ packets : ∀ t:Clock,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
           let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
           (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
@@ -8868,11 +8896,15 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
   have c₂ : 0 ≤ cost₂ := mul_nonneg pair.property p₂
   let one : ℝ≥0 := ⟨cost₁,c₁⟩
   let two : ℝ≥0 := ⟨cost₂,c₂⟩
+  have centerIn (a:Node):centers a∈(R a.2.1.val).packet.window:=by
+    apply (R a.2.1.val).subset
+    apply ((E₀.buffer a.2.1.val).2 ?_).1
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
   have original (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node)
       (ok : (some sg,letters) ∈ registeredClusterTests zone) :=
     mixedPrice stage par h₀ site.positive site.small thin owner (fun a : Node ↦ a.2.1.val)
       (fun a ↦ R a.2.1.val) (fun a ↦ trace a.2.1.val) ticket (fun a ↦ arity a.2.1)
-      (fun a ↦ shape a.2.1) wave wavePaid centers halo coord sg letters ok
+      (fun a ↦ shape a.2.1) wave wavePaid centers centerIn halo coord sg letters ok
   let first := fun e : QuarticStratumTest Node ↦ match e.1 with
     | none => e.2 0
     | some s => if ok : (some s,e.2) ∈ registeredClusterTests zone then (original s e.2 ok).choose else e.2 0
@@ -8884,18 +8916,11 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_scheduled_grid_packets 
     | none => h₀^blockExponent stage
     | some sg => registeredWordWavelength (quarticOccurrenceWord sg e.2) wave
   have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
-    by_cases vis : ref (first e) k ∈ (R k.2.1.val).packet.window
-    · simpa only [rf,if_pos vis] using (chartRead (first e) k).continuous.measurable.comp
-        ((reading k).measurable_momentFrequency (ref (first e) k) vis (arity k.2.1) (shape k.2.1))
-    · simp only [rf,if_neg vis]
-      exact measurable_const
+    exact (chartRead (first e) k).continuous.measurable.comp
+      ((reading k).measurable_momentFrequency (centers k) (centerIn k) (arity k.2.1) (shape k.2.1))
   have singles (a : Node) : (mass a).real (spectralFailure (ratio a) (h₀^par.η)) ≤ one := by
-    have centerIn : centers a ∈ (R a.2.1.val).packet.window := by
-      apply (R a.2.1.val).subset
-      apply ((E₀.buffer a.2.1.val).2 ?_).1
-      exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
     have paid := (trace a.2.1.val).ordinary_moment_word_cost (bank:=bank) par site.positive site.small
-      rp (ticket a) (arity a.2.1) (shape a.2.1) (centers a) centerIn
+      rp (ticket a) (arity a.2.1) (shape a.2.1) (centers a) (centerIn a)
     have sheetBound := (upper (arity a.2.1) (count a.2.1) (within a.2.1) (ticket a)).1
     have quota : 0 ≤ bank.ordinaryRatioBudget/r :=
       div_nonneg (zero_le_one.trans bank.ordinaryRatioBudget_spec.1) rp.le
@@ -9906,9 +9931,8 @@ def OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw [DecidableEq L]
         let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
         let chartRead := fun a k ↦ if a=k then idv else
           if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
-        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
-          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
-            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let rf := fun a k (t:radialMomentBody (arity k.2.1)) ↦
+          chartRead a k ((reading k).momentFrequency (centers k) (arity k.2.1) (shape k.2.1) t)
         ∃ packets : ∀ t:Clock,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
           let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
           (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
@@ -9979,9 +10003,8 @@ theorem OriginalTerminalTemplates.Anchors.ChargedScheduledGridDraw.at_paid_parti
         else ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
       (∀a k,k∈zone a→∀ξ:StrongDual ℝ X,chartRead a k ξ=
         ξ.comp (fderiv ℝ ((site.chart (owner k):M→X) ∘ ((site.chart (owner a)).symm:X→M)) (center a))) ∧
-      let rf:=fun a k↦if ref a k ∈ (R k.2.1.val).packet.window then
-        fun t:radialMomentBody (arity k.2.1)↦chartRead a k
-          ((reading k).momentFrequency (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _↦0
+      let rf:=fun a k (t:radialMomentBody (arity k.2.1))↦chartRead a k
+        ((reading k).momentFrequency (center k) (arity k.2.1) (shape k.2.1) t)
       let wave:=fun a:Node↦h^(x a.1)
       ∃ packets:∀ t:Clock,∀ v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
         let selected:=fun a:Node↦(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
@@ -15701,7 +15724,8 @@ theorem native_scheduled_velocity_after_guarded_mean
     (∀ a,(site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a)) →
     cover.countRate≤count.coefficient → (cover.loss:ℝ)≤(count.loss:ℝ)*(par.β+par.η) →
     ∀ (center:Fin U.weight.count→X) (ξ:Fin U.weight.count→StrongDual ℝ X)
-      (compact:∀a,IsCompact (cover.body a)) (target:∀a,cover.body a⊆(site.chart (cover.source a)).target)
+      (phaseBody:Fin U.weight.count→Set X) (inPhase:∀a,cover.body a⊆phaseBody a)
+      (compact:∀a,IsCompact (phaseBody a)) (target:∀a,phaseBody a⊆(site.chart (cover.source a)).target)
       (O:Fin U.weight.count→Set X) (openO:∀a,IsOpen (O a)) (room:∀a,O a⊆(site.chart (cover.source a)).target)
       (visible:∀a,keep (node a).1 (atAddress a)→cover.body a⊆O a)
       (absent:∀a,¬keep (node a).1 (atAddress a)→cover.body a=∅)
@@ -15719,7 +15743,9 @@ theorem native_scheduled_velocity_after_guarded_mean
           ForcingJet (J+1) (b i) (O a) (O a) g price ∧
           ∀ x∈O a,F i p j.val (e.symm x)=(carrier x).re • f x+(-(carrier x).im) • g x ∧
             D i p j.val (e.symm x)=(carrier x).im • f x+(carrier x).re • g x) →
-    let src:=scheduledChargedCoverPhaseSource cover center ξ compact target
+    let src:=fun a:Fin U.weight.count↦scheduledChargedLocalPhase site (cover.source a) (center a) (ξ a)
+      (site.chart (cover.source a)).target (phaseBody a) (site.chart (cover.source a)).open_target
+      Subset.rfl (compact a) (target a)
     let phase:=scheduledChargedPhaseRegister src other
     let wave:=scheduledChargedWaveRegister (fun a:Fin U.weight.count↦d (node a).1) later
     ∀ y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→
@@ -15728,7 +15754,7 @@ theorem native_scheduled_velocity_after_guarded_mean
       (site.withMaterialPhases phase wave).observedVelocityWindow U o N v book (par.β+par.η) 0 z := by
   classical
   intro h s U node atAddress b vals base rawUnit nativeUnit entered cover window many charge
-    center ξ compact target O openO room visible absent mag F D actual src phase wave
+    center ξ phaseBody inPhase compact target O openO room visible absent mag F D actual src phase wave
   let live:=site.withMaterialPhases phase wave
   let cov:=scheduledCoverAtPhases cover phase wave
   let bandExp:=fun i:Fin levels↦blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
@@ -15748,8 +15774,8 @@ theorem native_scheduled_velocity_after_guarded_mean
   have rawNN:0≤rawUnit:=mul_nonneg (Real.sqrt_nonneg _)
     (mul_nonneg (by positivity) (mul_nonneg liftNN baseNN))
   have unitEq:(nativeUnit:ℝ)=rawUnit:=Real.coe_toNNReal _ rawNN
-  obtain ⟨_,_,_,listed⟩:=scheduledChargedCover_phase_windows cover center ξ (fun a↦d (node a).1)
-    compact target other later
+  have listed (a:Fin U.weight.count):=
+    scheduledChargedPhaseRegister_owner_window src other a
   have rows (a:Fin U.weight.count) :
       let e:=live.chart (cov.source a)
       let T:=WeightCarrierTable.integer U.weight U.label (live.phase (cov.source a)) (live.wavelength (cov.source a))
@@ -15762,10 +15788,12 @@ theorem native_scheduled_velocity_after_guarded_mean
     let i:=(node a).1
     let p:=atAddress a
     by_cases ha:keep i p
-    · obtain ⟨waveEq,B,openB,bodyB,_,letter⟩:=listed a
+    · have waveEq:wave (.inl a.val)=(d i:ℝ)^2:=
+        scheduledChargedWaveRegister_at (fun a↦d (node a).1) later a
+      obtain ⟨B,openB,bodyB,_,letter⟩:=listed a
       let V:=B∩O a
       have op:IsOpen V:=openB.inter (openO a)
-      have body:cov.body a⊆V:=fun x hx↦⟨bodyB hx,visible a ha hx⟩
+      have body:cov.body a⊆V:=fun x hx↦⟨bodyB (inPhase a hx),visible a ha hx⟩
       have targetV:V⊆e.target:=inter_subset_right.trans (room a)
       have affine:EqOn ((live.phase (cov.source a)) (.inl a.val)) (fun x↦ξ a (x-center a)) V:=
         letter.mono inter_subset_left
@@ -15819,7 +15847,7 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
     {body:∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
     (R:∀ x:M,OriginalSpatialSiteRoom (h:=rank) site (owner x) tensor met (law (owner x)) (body (owner x)) radius x)
     (E₀:ReachedGaussianPartition R) {stage levels ℓ:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (u:OffsetPos) (bumps:E₀.PhysicalBumps R u) (whole:∀ x,E₀.width x≤16*(u:ℝ))
+    (u:OffsetPos) (uUnit:(u:ℝ)≤1) (bumps:E₀.PhysicalBumps R u) (whole:∀ x,E₀.width x≤16*(u:ℝ))
     (collar:∀ i:↥E₀.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆
       CenteredGaussianMenu.sourceInterior site (owner i.val))
     (sheets slots:ℕ) (counted:∀ i:↥E₀.labels,(R i.val).packet.count≤sheets)
@@ -15862,7 +15890,7 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
         (7*(blockExponent stage/5120)) initial) p.val)))).toNNReal
     h≤((buy_returned_primary_velocity_entry count nativeUnit velocityChart book N
       (by omega) (par.β+par.η) (add_pos par.beta_pos par.eta_pos) coefficient bookLoss).choose:ℝ) →
-    (∀ i,halo i≤(u:ℝ)) → (∀ i,(b i:ℝ)≤1) →
+    (∀ i,halo i≤(u:ℝ)) →
     ∀ (replacement:∀ i,Address i→QuarticWeight n M)
       (slot:∀ i a,Fin (replacement i a).count)
       (imag:∀ i a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement i a).imagField (slot i a))),
@@ -15911,8 +15939,10 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
         cover.primary a=.inl a.val ∧ cover.source a=own v.1 p.1 ∧
         cover.body a=(if keep v.1 p.1 then Metric.closedBall (center v.1 p.1) (halo v.1) else ∅) ∧
         wave (.inl a.val)=U.weight.wavelength a ∧
-        ∃ B:Set X,IsOpen B ∧ cover.body a⊆B ∧ B⊆e.target ∧
-          EqOn (phase (.inl a.val)∘(e.symm:X→M)) (fun y↦ξ v.1 p (y-center v.1 p.1)) B) ∧
+        ∃ B:Set X,IsOpen B ∧
+          (if keep v.1 p.1 then Metric.closedBall (center v.1 p.1) (u:ℝ) else ∅)⊆B ∧ B⊆e.target ∧
+          EqOn (phase (.inl a.val)∘(e.symm:X→M)) (fun y↦ξ v.1 p (y-center v.1 p.1)) B ∧
+          ∀ q∈B,fderiv ℝ (phase (.inl a.val)∘(e.symm:X→M)) q=ξ v.1 p) ∧
       (∀ a,(site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a)) ∧
       cover.countRate≤count.coefficient ∧ (cover.loss:ℝ)≤(count.loss:ℝ)*(par.β+par.η) ∧
       ∀ y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→
@@ -15920,9 +15950,23 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
       let v:OffsetPos:=⟨Real.sqrt (h^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       (site.withMaterialPhases phase wave).observedVelocityWindow U o N v book (par.β+par.η) 0 z := by
   classical
-  intro h d step Station Address own center keep halo support b packets ξ nativeUnit cap thin short
+  intro h d step Station Address own center keep halo support b packets ξ nativeUnit cap thin
   intro replacement slot imag retained clock held error value signedCap motionCap errorNN signed motion
   intro signedSum motionSum paySigns payMotion mag F D actual U
+  have short (i:Fin levels):(b i:ℝ)≤1:=by
+    have positive:0<h^par.β:=Real.rpow_pos_of_pos site.positive _
+    have small:h^par.β≤1:=Real.rpow_le_one site.positive.le site.small par.beta_pos.le
+    have dWide:(d i:ℝ)≤(d i:ℝ)/(h^par.β):=(le_div_iff₀ positive).2
+      (mul_le_of_le_one_right (d i).property.le small)
+    have twice:2*(d i:ℝ)≤1 :=
+      ((mul_le_mul_of_nonneg_left dWide (by norm_num:0≤(2:ℝ))).trans (thin i)).trans uUnit
+    have once:(d i:ℝ)≤1:=by linarith only [twice,(d i).property.le]
+    apply (sq_le_sq₀ (b i).property.le (show (0:ℝ)≤1 by norm_num)).mp
+    rw [show (b i:ℝ)^2=2*(d i:ℝ)^2 from registeredPrimaryWidth_sq (d i)]
+    calc
+      _=(2*(d i:ℝ))*(d i:ℝ):=by ring
+      _≤1*1:=mul_le_mul twice once (d i).property.le zero_le_one
+      _=(1:ℝ)^2:=by norm_num
   have component:=native_scheduled_component_after_guarded_mean (stage:=stage) site m family replacement slot imag
     retained d clock error value errorNN signed motion signedCap motionCap signedSum motionSum paySigns payMotion
   refine ⟨component,rfl,fun _↦rfl,?_⟩
@@ -15951,39 +15995,58 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
   have absent (a:Fin U.weight.count) (miss:¬keep (node a).1 (addr a).1):C.body a=∅:=by
     change oldCover.body a=∅
     rw [(data a).2.2.1,if_neg miss]
-  have compact (a:Fin U.weight.count):IsCompact (C.body a):=by
-    change IsCompact (oldCover.body a)
-    rw [(data a).2.2.1]
+  let phaseBody:=fun a:Fin U.weight.count↦
+    if keep (node a).1 (addr a).1 then Metric.closedBall (c a) (u:ℝ) else ∅
+  have inPhase (a:Fin U.weight.count):C.body a⊆phaseBody a:=by
+    by_cases hit:keep (node a).1 (addr a).1
+    · change oldCover.body a⊆phaseBody a
+      rw [(data a).2.2.1,if_pos hit,phaseBody,if_pos hit]
+      exact Metric.closedBall_subset_closedBall (thin (node a).1)
+    · rw [absent a hit]
+      exact empty_subset _
+  have compact (a:Fin U.weight.count):IsCompact (phaseBody a):=by
+    dsimp only [phaseBody]
     split
     · exact isCompact_closedBall _ _
     · exact isCompact_empty
-  have target (a:Fin U.weight.count):C.body a⊆(site.chart (C.source a)).target:=by
+  have phaseRoom (a:Fin U.weight.count):phaseBody a⊆O a:=by
     by_cases hit:keep (node a).1 (addr a).1
-    · exact (visible a hit).trans (room a)
-    · rw [absent a hit]
+    · rw [phaseBody,if_pos hit]
+      intro y hy
+      exact Metric.mem_ball.mpr ((dist_triangle y (c a) (R (addr a).1.1.val).center).trans_lt
+        (by linarith only [Metric.mem_closedBall.mp hy,Metric.mem_closedBall.mp hit,u.property]))
+    · rw [phaseBody,if_neg hit]
       exact empty_subset _
+  have target (a:Fin U.weight.count):phaseBody a⊆(site.chart (C.source a)).target:=
+    (phaseRoom a).trans (room a)
   have window (a:Fin U.weight.count):
       (site.chart (C.source a)).symm '' C.body a⊆site.window (C.source a):=(data a).2.2.2.1
   have countPaid:C.countRate≤count.coefficient:=by
     exact_mod_cast countEq.trans_le fundedCount
   have lossPaid:(C.loss:ℝ)≤(count.loss:ℝ)*(par.β+par.η):=lossEq.trans_le fundedLoss
-  let src:=scheduledChargedCoverPhaseSource C c f compact target
+  let src:=fun a:Fin U.weight.count↦scheduledChargedLocalPhase site (C.source a) (c a) (f a)
+    (site.chart (C.source a)).target (phaseBody a) (site.chart (C.source a)).open_target
+    Subset.rfl (compact a) (target a)
   let phase:=scheduledChargedPhaseRegister src other
   let wave:=scheduledChargedWaveRegister (fun a:Fin U.weight.count↦d (node a).1) later
   let cover:=scheduledCoverAtPhases C phase wave
   refine ⟨index,phase,wave,cover,canonical,same,?_,window,countPaid,lossPaid,?_⟩
   · intro a t p e
-    obtain ⟨_,buf,opened,contains,inside,mark⟩:=
-      (scheduledChargedCover_phase_windows C c f (fun a↦d (node a).1) compact target other later).2.2.2 a
+    obtain ⟨buf,opened,contains,inside,mark⟩:=scheduledChargedPhaseRegister_owner_window src other a
     exact ⟨(data a).1,(data a).2.1,(data a).2.2.1,
       (scheduledChargedWaveRegister_at _ later a).trans (data a).2.2.2.2.symm,
-      buf,opened,contains,inside,mark⟩
+      buf,opened,contains,inside,mark,?_⟩
+    intro q hq
+    have affine:HasFDerivAt (fun y:X↦ξ t.1 p (y-center t.1 p.1)) (ξ t.1 p) q:=by
+      simpa only [ContinuousLinearMap.comp_id] using
+        (ξ t.1 p).hasFDerivAt.comp q ((hasFDerivAt_id q).sub_const (center t.1 p.1))
+    exact (mark.eventuallyEq_of_mem (opened.mem_nhds hq)).fderiv_eq.trans affine.fderiv
   have widths (i:Fin levels):(d i:ℝ)=Real.sqrt (h^(blockExponent stage+
       2*CriticalEmbedding.Feedback.stepExponent par levels*i.val)):=rfl
   apply native_scheduled_velocity_after_guarded_mean site par family
     (fun i a↦index i a) replacement slot same (fun i a↦keep i a.1) d widths short N J grade order meshLoss pitch
     fee solution feeNN solNN initial lift freq occupancy init liftNN freqNN occNN count book velocityChart
-    coefficient bookLoss transfer other later cap C window countPaid lossPaid c f compact target O
+    coefficient bookLoss transfer other later cap C window countPaid lossPaid c f phaseBody inPhase compact target O
     (fun _↦Metric.isOpen_ball) room visible absent mag F D
   intro a hit
   let i:=(node a).1
