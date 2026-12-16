@@ -305,4 +305,102 @@ theorem charged_closed_return_common_reference
 #print axioms charged_closed_return_common_reference
 #print axioms original_charged_chart_displacement_near
 #print axioms original_charged_chart_displacement
+/-- The native register for a returned slot carries only its original
+affine phase and actual chart body. No new Gaussian profile is bought
+to extend the phase across the thin retained body. -/
+def scheduledChargedLocalPhase (site:MixedPhysicalSite (ℕ⊕ℕ) L n M)
+    (owner:L) (center:Model) (ξ:StrongDual ℝ Model)
+    (room body:Set Model) (op:IsOpen room)
+    (target:room⊆(site.chart owner).target) (compact:IsCompact body) (within:body⊆room) :
+    LocalMaterialPhase n M where
+  chart:=site.chart owner
+  smoothChart:=nativeChart_mem_maximalAtlas (site.atlas.smoothChart owner) _ _
+  domain:=room
+  openDomain:=op
+  inChart:=target
+  body:=body
+  compactBody:=compact
+  bodyIn:=within
+  phase:=fun y↦ξ (y-center)
+  regular:=(ξ.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
+
+def scheduledChargedPhaseRegister {k:ℕ} (src:Fin k→LocalMaterialPhase n M)
+    (other:(ℕ⊕ℕ)→M→ℝ) : (ℕ⊕ℕ)→M→ℝ
+  | .inl j => if h:j<k then (extendMaterialPhase (src ⟨j,h⟩)).phase else other (.inl j)
+  | .inr j => other (.inr j)
+
+def scheduledChargedWaveRegister {k:ℕ} (width:Fin k→{v:ℝ//0<v})
+    (other:(ℕ⊕ℕ)→ℝ) : (ℕ⊕ℕ)→ℝ
+  | .inl j => if h:j<k then ((width ⟨j,h⟩:ℝ)^2) else other (.inl j)
+  | .inr j => other (.inr j)
+
+@[simp] theorem scheduledChargedWaveRegister_at {k:ℕ} (width:Fin k→{v:ℝ//0<v})
+    (other:(ℕ⊕ℕ)→ℝ) (j:Fin k) :
+    scheduledChargedWaveRegister width other (.inl j.val)=((width j:ℝ)^2) := by
+  simp only [scheduledChargedWaveRegister,dif_pos j.isLt]
+
+/-- Read the original affine mark on an open neighborhood of the whole
+actual body, in its original owner chart. The extension is the same
+one later used in the mixed material register. -/
+theorem scheduledChargedPhaseRegister_owner_window {k:ℕ}
+    (src:Fin k→LocalMaterialPhase n M) (other:(ℕ⊕ℕ)→M→ℝ) (j:Fin k) :
+    let e:=(src j).chart
+    ∃ B:Set Model,IsOpen B ∧ (src j).body⊆B ∧ B⊆(src j).domain ∧
+      EqOn (scheduledChargedPhaseRegister src other (.inl j.val)∘(e.symm:Model→M)) (src j).phase B := by
+  intro e
+  let ext:=extendMaterialPhase (src j)
+  refine ⟨ext.buffer,ext.openBuffer,ext.bodyIn,ext.domainIn,?_⟩
+  intro x hx
+  simpa only [Function.comp_apply,e,scheduledChargedPhaseRegister,dif_pos j.isLt,ext] using ext.agrees hx
+
+#print axioms scheduledChargedPhaseRegister_owner_window
+
+/-- Change no owner, body, label, or count when the actual phase of each
+already covered scheduled address is installed. -/
+def scheduledCoverAtPhases {U:MixedPhysicalWeight (ℕ⊕ℕ) n M}
+    (cover:MixedPrimaryCover site U) (phase:(ℕ⊕ℕ)→M→ℝ) (wave:(ℕ⊕ℕ)→ℝ) :
+    MixedPrimaryCover (site.withMaterialPhases phase wave) U :=
+  ⟨cover.source,cover.body,cover.primary,cover.closed,cover.realBody,cover.imagBody,
+    cover.label,cover.countRate,cover.loss,cover.count⟩
+
+/-- The literal phase source of a selected covered address. Its compact
+body is the placed band's body, not the support of a different
+unretuned Gaussian amplitude. -/
+def scheduledChargedCoverPhaseSource {U:MixedPhysicalWeight (ℕ⊕ℕ) n M}
+    (cover:MixedPrimaryCover site U) (center:Fin U.weight.count→Model)
+    (frequency:Fin U.weight.count→StrongDual ℝ Model)
+    (compact:∀ a,IsCompact (cover.body a))
+    (target:∀ a,cover.body a⊆(site.chart (cover.source a)).target)
+    (a:Fin U.weight.count) : LocalMaterialPhase n M :=
+  scheduledChargedLocalPhase site (cover.source a) (center a) (frequency a)
+    (site.chart (cover.source a)).target (cover.body a)
+    (site.chart (cover.source a)).open_target Subset.rfl (compact a) (target a)
+
+/-- A whole scheduled register is constructed once from the original
+addresses. For every live address the demodulation window and wavelength
+are those of this register, while unused register entries are untouched. -/
+theorem scheduledChargedCover_phase_windows {U:MixedPhysicalWeight (ℕ⊕ℕ) n M}
+    (cover:MixedPrimaryCover site U) (center:Fin U.weight.count→Model)
+    (frequency:Fin U.weight.count→StrongDual ℝ Model)
+    (width:Fin U.weight.count→{v:ℝ//0<v})
+    (compact:∀ a,IsCompact (cover.body a))
+    (target:∀ a,cover.body a⊆(site.chart (cover.source a)).target)
+    (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) :
+    let src:=scheduledChargedCoverPhaseSource cover center frequency compact target
+    let phase:=scheduledChargedPhaseRegister src other
+    let wave:=scheduledChargedWaveRegister width later
+    let C:=scheduledCoverAtPhases cover phase wave
+    (∀ a,C.source a=cover.source a ∧ C.body a=cover.body a) ∧
+    C.countRate=cover.countRate ∧ C.loss=cover.loss ∧
+    ∀ a,let e:=site.chart (cover.source a)
+      wave (.inl a.val)=((width a:ℝ)^2) ∧
+      ∃ B:Set Model,IsOpen B ∧ cover.body a⊆B ∧ B⊆e.target ∧
+        EqOn (phase (.inl a.val)∘(e.symm:Model→M)) (fun y↦frequency a (y-center a)) B := by
+  intro src phase wave C
+  refine ⟨fun _↦⟨rfl,rfl⟩,rfl,rfl,?_⟩
+  intro a e
+  exact ⟨scheduledChargedWaveRegister_at width later a,scheduledChargedPhaseRegister_owner_window src other a⟩
+
+#print axioms scheduledChargedCover_phase_windows
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

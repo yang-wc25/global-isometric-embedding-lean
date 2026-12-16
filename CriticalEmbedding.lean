@@ -11,6 +11,7 @@ import CriticalEmbedding.Feedback.BandResidual
 import CriticalEmbedding.Feedback.BandSchedule
 import CriticalEmbedding.Feedback.PhysicalHistoryWidth
 import CriticalEmbedding.Feedback.FineValues
+import CriticalEmbedding.Feedback.FineVelocity
 import CriticalEmbedding.Feedback.HistoryProfileOrders
 import CriticalEmbedding.Feedback.HistoryFineFlight
 import CriticalEmbedding.Feedback.MatchedVisits
@@ -12396,6 +12397,157 @@ def chargedReturnedBand {I:Type*} [Fintype I]
       fun a↦(W (r a)).imagField (slot (r a)),
       fun a↦(W (r a)).realSmooth (slot (r a)),fun a↦imag (r a)⟩,
       fun a↦(W (r a)).wavelength (slot (r a)),1,fun _↦mean⟩
+
+/-- Read stage zero's demodulated velocity on the actual guarded total,
+with the phases of the very same charged addresses. Neither the upper
+width nor the adaptive normal proof selects another packet. -/
+theorem native_scheduled_velocity_after_guarded_mean
+    {L:Type*} [Fintype L] [DecidableEq L]
+    (site:MixedPhysicalSite Key L n M)
+    {stage levels ℓ:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (family:Fin levels→PhysicalBand n M)
+    {Address:Fin levels→Type*}
+    (index:∀ i,Fin (family i).count→Address i)
+    (replacement:∀ i,Address i→QuarticWeight n M)
+    (slot:∀ i a,Fin (replacement i a).count)
+    (same:∀ i a,
+      (family i).primary.realPosition a=(replacement i (index i a)).realField (slot i (index i a)) ∧
+      (family i).primary.imagPosition a=(replacement i (index i a)).imagField (slot i (index i a)))
+    (keep:∀i,Address i→Prop)
+    (d:Fin levels→OffsetPos)
+    (widthEq:∀ i,(d i:ℝ)=Real.sqrt (site.amplitude^(blockExponent stage+
+      2*CriticalEmbedding.Feedback.stepExponent par levels*i.val)))
+    (short:∀ i,(registeredPrimaryWidth (d i):ℝ)≤1)
+    (N J:ℕ) (grade:4≤N) (order:N≤J)
+    (meshLoss:(n:ℝ)*par.β≤par.η) (pitch:par.β≤par.η)
+    (fee solution:Fin (ℓ+1)→ℝ) (feeNN:∀ p,0≤fee p) (solNN:∀ p,0≤solution p)
+    (initial lift freq occupancy:ℝ) (init:0≤initial) (liftNN:0≤lift) (freqNN:0≤freq) (occNN:0≤occupancy)
+    (count book:ForcingSeedRate)
+    (velocityChart:ℝ≥0) (coefficient:0<book.coefficient)
+    (bookLoss:count.loss+(N:ℝ≥0)≤book.loss)
+    (transfer:returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N≤velocityChart)
+    (other:Key→M→ℝ) (later:Key→ℝ) :
+    let h:=site.amplitude
+    let s:=fun i:Fin levels↦(h^(blockExponent stage/4096))^i.val
+    let U:=PhysicalBand.total family s
+    let node:=fun a:Fin U.weight.count↦PhysicalBand.read family a
+    let atAddress:=fun a:Fin U.weight.count↦index (node a).1 (node a).2
+    let b:=fun i:Fin levels↦registeredPrimaryWidth (d i)
+    let vals:=registeredFineValues fee h par.η (7*(blockExponent stage/5120)) initial
+    let base:=∑ p:Fin (ℓ+1),solution p*(registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial) p.val
+    let rawUnit:=Real.sqrt occupancy*((1+(2:ℝ)^(J+1)*(2*freq))*(lift*base))
+    let nativeUnit:=rawUnit.toNNReal
+    h≤((buy_returned_primary_velocity_entry count nativeUnit velocityChart book N
+      (by omega) (par.β+par.η) (add_pos par.beta_pos par.eta_pos) coefficient bookLoss).choose:ℝ) →
+    ∀ (cover:MixedPrimaryCover site U),
+    (∀ a,(site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a)) →
+    cover.countRate≤count.coefficient → (cover.loss:ℝ)≤(count.loss:ℝ)*(par.β+par.η) →
+    ∀ (center:Fin U.weight.count→X) (ξ:Fin U.weight.count→StrongDual ℝ X)
+      (compact:∀a,IsCompact (cover.body a)) (target:∀a,cover.body a⊆(site.chart (cover.source a)).target)
+      (O:Fin U.weight.count→Set X) (openO:∀a,IsOpen (O a)) (room:∀a,O a⊆(site.chart (cover.source a)).target)
+      (visible:∀a,keep (node a).1 (atAddress a)→cover.body a⊆O a)
+      (absent:∀a,¬keep (node a).1 (atAddress a)→cover.body a=∅)
+      (mag:∀ i,Address i→ℝ) (F D:∀ i,Address i→ℕ→M→Y),
+    (∀a,keep (node a).1 (atAddress a)→
+      let i:=(node a).1
+      let p:=atAddress a
+      let e:=site.chart (cover.source a)
+      let carrier:=doubleVisitPhase (b i) (center a) (ξ a)
+      ‖ξ a‖≤freq ∧ 0≤mag i p ∧ (mag i p)^2≤occupancy*h^(-((n:ℝ)*par.β)) ∧
+      (replacement i p).realField (slot i p)=∑ j∈Finset.range (ℓ+1),mag i p • F i p j ∧
+      (replacement i p).imagField (slot i p)=∑ j∈Finset.range (ℓ+1),mag i p • D i p j ∧
+      ∀ j:Fin (ℓ+1),let price:=lift*(b i:ℝ)^2*(solution j*h^(-par.η)*vals j.val)
+        ∃ f g:X→Y,ForcingJet (J+1) (b i) (O a) (O a) f price ∧
+          ForcingJet (J+1) (b i) (O a) (O a) g price ∧
+          ∀ x∈O a,F i p j.val (e.symm x)=(carrier x).re • f x+(-(carrier x).im) • g x ∧
+            D i p j.val (e.symm x)=(carrier x).im • f x+(carrier x).re • g x) →
+    let src:=scheduledChargedCoverPhaseSource cover center ξ compact target
+    let phase:=scheduledChargedPhaseRegister src other
+    let wave:=scheduledChargedWaveRegister (fun a:Fin U.weight.count↦d (node a).1) later
+    ∀ y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→
+    ∀ o z,z∈site.obs o →
+      let v:OffsetPos:=⟨Real.sqrt (h^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      (site.withMaterialPhases phase wave).observedVelocityWindow U o N v book (par.β+par.η) 0 z := by
+  classical
+  intro h s U node atAddress b vals base rawUnit nativeUnit entered cover window many charge
+    center ξ compact target O openO room visible absent mag F D actual src phase wave
+  let live:=site.withMaterialPhases phase wave
+  let cov:=scheduledCoverAtPhases cover phase wave
+  let bandExp:=fun i:Fin levels↦blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+  have bandBound (i:Fin levels):blockExponent stage≤bandExp i ∧ bandExp i≤blockExponent stage+2*par.β:=by
+    have pos:0<levels:=lt_of_le_of_lt (Nat.zero_le _) i.isLt
+    exact (Endpoint.scheduled_wave_bounds par pos site.positive site.small i.castSucc).1
+  have db (i:Fin levels):(d i:ℝ)≤(b i:ℝ):=by
+    apply (sq_le_sq₀ (d i).property.le (b i).property.le).mp
+    rw [show (b i:ℝ)^2=2*(d i:ℝ)^2 from registeredPrimaryWidth_sq (d i)]
+    linarith only [sq_nonneg (d i:ℝ)]
+  have scales (i:Fin levels):0≤s i:=pow_nonneg (Real.rpow_nonneg site.positive.le _) _
+  have unit (i:Fin levels):s i≤1:=pow_le_one₀ (Real.rpow_nonneg site.positive.le _)
+    (Real.rpow_le_one site.positive.le site.small (div_nonneg (blockExponent_pos stage).le (by norm_num))) _
+  have baseNN:0≤base:=Finset.sum_nonneg fun j _↦
+    mul_nonneg (solNN j) ((registered_fine_prefix fee feeNN 1 par.η (7*(blockExponent stage/5120))
+      initial init j.val le_rfl).1)
+  have rawNN:0≤rawUnit:=mul_nonneg (Real.sqrt_nonneg _)
+    (mul_nonneg (by positivity) (mul_nonneg liftNN baseNN))
+  have unitEq:(nativeUnit:ℝ)=rawUnit:=Real.coe_toNNReal _ rawNN
+  obtain ⟨_,_,_,listed⟩:=scheduledChargedCover_phase_windows cover center ξ (fun a↦d (node a).1)
+    compact target other later
+  have rows (a:Fin U.weight.count) :
+      let e:=live.chart (cov.source a)
+      let T:=WeightCarrierTable.integer U.weight U.label (live.phase (cov.source a)) (live.wavelength (cov.source a))
+      ∃ B:Set X,IsOpen B ∧ cov.body a⊆B ∧ B⊆e.target ∧
+        ForcingJet N (b (node a).1) B (cov.body a) (fun x=>(fullIntegerVelocityOperators T e x (some a)).1)
+          ((nativeUnit:ℝ)*h^(-((n:ℝ)*par.β+par.η))) ∧
+        ForcingJet N (b (node a).1) B (cov.body a) (fun x=>(fullIntegerVelocityOperators T e x (some a)).2)
+          ((nativeUnit:ℝ)*h^(-((n:ℝ)*par.β+par.η))) := by
+    intro e T
+    let i:=(node a).1
+    let p:=atAddress a
+    by_cases ha:keep i p
+    · obtain ⟨waveEq,B,openB,bodyB,_,letter⟩:=listed a
+      let V:=B∩O a
+      have op:IsOpen V:=openB.inter (openO a)
+      have body:cov.body a⊆V:=fun x hx↦⟨bodyB hx,visible a ha hx⟩
+      have targetV:V⊆e.target:=inter_subset_right.trans (room a)
+      have affine:EqOn ((live.phase (cov.source a)) (.inl a.val)) (fun x↦ξ a (x-center a)) V:=
+        letter.mono inter_subset_left
+      have chartMax:e∈maximalAtlas IM ∞ M:=
+        nativeChart_mem_maximalAtlas (site.atlas.smoothChart (cover.source a)) _ _
+      obtain ⟨freqBound,magNN,massBound,realRead,imagRead,tape⟩:=actual a ha
+      let ρ:=Real.sqrt (s i)
+      have nonρ:0≤ρ:=Real.sqrt_nonneg _
+      have oneρ:ρ≤1:=(Real.sqrt_le_sqrt (unit i)).trans_eq Real.sqrt_one
+      have re:U.weight.realField a=ρ • (replacement i p).realField (slot i p):=by
+        funext x
+        change ((fixedLabelCells (Fintype.card (PhysicalBand.Label family))).positions
+          (primaryAtomicLaw (PhysicalBand.mass family s)) id (PhysicalBand.raw family)).realPosition a x=_
+        rw [PhysicalBand.positions family s scales]
+        exact congrFun (congrArg (fun f:M→Y↦ρ • f) (same i (node a).2).1) x
+      have im:U.weight.imagField a=ρ • (replacement i p).imagField (slot i p):=by
+        funext x
+        change ((fixedLabelCells (Fintype.card (PhysicalBand.Label family))).positions
+          (primaryAtomicLaw (PhysicalBand.mass family s)) id (PhysicalBand.raw family)).imagPosition a x=_
+        rw [PhysicalBand.positions family s scales]
+        exact congrFun (congrArg (fun f:M→Y↦ρ • f) (same i (node a).2).2) x
+      have paid:=registered_scheduled_clock_velocity par N order fee solution feeNN solNN initial init lift freq liftNN
+        h site.positive site.small occupancy occNN (mag i p) magNN massBound e chartMax (F i p) (D i p)
+        (d i) (b i) (short i) (registeredPrimaryWidth_sq (d i)) (center a) (ξ a) freqBound op inter_subset_right targetV
+        (slot i p) a ρ nonρ oneρ realRead imagRead re im (live.phase (cov.source a)) (live.wavelength (cov.source a))
+        U.label (.inl a.val) rfl affine waveEq tape
+      refine ⟨V,op,body,targetV,?_,?_⟩
+      · exact ⟨paid.1.smooth,paid.1.budget.1,(by simpa only [unitEq] using paid.1.budget.2.1),
+          fun k hk x hx↦by simpa only [unitEq] using paid.1.budget.2.2 k hk x (body hx)⟩
+      · exact ⟨paid.2.smooth,paid.2.budget.1,(by simpa only [unitEq] using paid.2.budget.2.1),
+          fun k hk x hx↦by simpa only [unitEq] using paid.2.budget.2.2 k hk x (body hx)⟩
+    · have empty:cov.body a=∅:=absent a ha
+      refine ⟨∅,isOpen_empty,(by simp only [empty,empty_subset]),empty_subset _,?_,?_⟩ <;>
+        rw [empty] <;> exact ⟨contDiffOn_empty,contDiffOn_empty,by positivity,by simp⟩
+  exact returned_primary_velocity_on_scheduled_charged_bands site phase wave U cov rfl window
+    N grade stage par meshLoss pitch count nativeUnit velocityChart book coefficient bookLoss entered many charge transfer
+    (fun a↦b (node a).1) (fun a↦bandExp (node a).1) (fun a↦bandBound (node a).1)
+    (fun a↦by rw [←widthEq (node a).1]; exact db (node a).1) rows
+
+#print axioms native_scheduled_velocity_after_guarded_mean
 
 /-- The returned band's intrinsic defect has exactly the measured chart
 reading, not the old Gaussian diagonal. Its normal term is the actual
