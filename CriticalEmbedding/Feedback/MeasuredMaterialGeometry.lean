@@ -258,10 +258,6 @@ theorem measured_geometry_from_row_slope
   intro Fc identity cost geo
   let R := fun l : Fin h ↦ normalizedNormalShapeRow σ Fc (physicalShapeColumns chart₀.frame identity l)
   let L := fun l : Fin h ↦ physicalNormalColumnRead chart₀.stress l
-  have smooth : ContDiffOn ℝ ∞ (fderiv ℝ chart₀.row) O :=
-    (chart₀.rowSmooth.mono domain).fderiv_of_isOpen opened (m:=∞) (by simp)
-  have book : ForcingJet N v O Z (fderiv ℝ chart₀.row) C :=
-    ⟨smooth,smooth.of_le (by simp),slope⟩
   have read (l : Fin h) : EqOn (R l) (L l ∘ chart₀.row) O := by
     intro z hz
     apply ContinuousLinearMap.ext
@@ -277,19 +273,6 @@ theorem measured_geometry_from_row_slope
     change (((chart₀.frame z).adjoint (nativeSecondFormArray Fc z a b)) l) / σ =
       σ⁻¹*(((chart₀.frame z).adjoint (nativeSecondFormArray Fc z a b)) l)
     rw [div_eq_mul_inv,mul_comm]
-  have derivative (l : Fin h) :
-      ForcingJet N v O Z (fderiv ℝ (R l)) (‖L l‖*C) := by
-    let L₁ := ContinuousLinearMap.compL ℝ Model (S₁→L[ℝ] CriticalEmbedding.E h)
-      (ChartForm Model) (L l)
-    have norm : ‖L₁‖≤‖L l‖ :=
-      ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun T ↦ ContinuousLinearMap.opNorm_comp_le _ _)
-    have paid := (ForcingJet.linear opened inside L₁ book).increase
-      (mul_le_mul_of_nonneg_right norm slope.1)
-    apply ForcingJet.congr opened inside paid
-    intro z hz
-    rw [((read l).eventuallyEq_of_mem (opened.mem_nhds hz)).fderiv_eq]
-    exact fderiv_comp z (L l).differentiableAt
-      ((chart₀.rowSmooth.contDiffAt (chart₀.openDomain.mem_nhds (domain hz))).differentiableAt (by simp))
   refine ⟨geo.smooth,geo.immersion,geo.gram,geo.position,geo.rowSmooth,geo.onto,geo.reading,
     geo.normal,geo.components,?_,geo.frameSmooth,geo.strengthSmooth,geo.inverse,geo.frameJets⟩
   intro d positive hN x hx
@@ -299,8 +282,20 @@ theorem measured_geometry_from_row_slope
     change (∑ i:Fin h,(v:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (R i) x‖)≤(cost*C)*(v:ℝ)
     have paid (i:Fin h) :
         (v:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (R i) x‖≤ (‖L i‖*C)*(v:ℝ) := by
-      rw [pow_succ,mul_right_comm,←norm_iteratedFDeriv_fderiv]
-      exact mul_le_mul_of_nonneg_right ((derivative i).budget.2.2 k (by omega) x hx) v.property.le
+      have regular := chart₀.rowSmooth.contDiffAt (chart₀.openDomain.mem_nhds (domain (inside hx)))
+      rw [(((read i).eventuallyEq_of_mem (opened.mem_nhds (inside hx))).iteratedFDeriv ℝ (k+1)).eq_of_nhds]
+      have row := (L i).norm_iteratedFDeriv_comp_left regular
+        (by simp : ((k+1 : ℕ):ℕ∞ω)≤∞)
+      calc
+        _ ≤ (v:ℝ)^(k+1)*(‖L i‖*‖iteratedFDeriv ℝ (k+1) chart₀.row x‖) :=
+          mul_le_mul_of_nonneg_left row (pow_nonneg v.property.le _)
+        _ = ‖L i‖*(((v:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ chart₀.row) x‖)*(v:ℝ)) := by
+          rw [pow_succ,norm_iteratedFDeriv_fderiv]
+          ring
+        _ ≤ _ := by
+          rw [mul_assoc]
+          apply mul_le_mul_of_nonneg_right _ v.property.le
+          exact mul_le_mul_of_nonneg_left (slope.2 k (by omega) x hx) (norm_nonneg _)
     apply (Finset.sum_le_sum fun i _ ↦ paid i).trans_eq
     simp only [L,cost,Finset.sum_mul]
 
