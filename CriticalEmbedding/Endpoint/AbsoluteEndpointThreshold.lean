@@ -304,36 +304,6 @@ theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
   exact ⟨narrow, fun weights ↦ evaluator ρ hρ within analytic β positive hβ₀ hβ F smooth c e narrow
     μ hμ hμ₁ h seed.1 seed.2.1 entrance height weights⟩
 
-
-/-- On the same normalized map the feedback Hessian of order k is a position
-derivative of order k+2. The original second and third rows handle k=0,1. -/
-private theorem native_feedback_hessian_of_position {n : ℕ} {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
-    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (e : {r : ℝ // 0 < r})
-    (F : M → E (criticalDim n)) (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
-    {h ε : ℝ} (hunit : h ≤ 1) (hε : 0 ≤ ε) {N G : ℕ} (enough : N+1 ≤ G)
-    (low : NativeReferenceSecondThird A c e (1/2) F)
-    (positiveRows : ∀ i, ∀ y ∈ A.observationSet c e i, ∀ j : ℕ, 1 ≤ j → j ≤ G →
-      ‖iteratedFDeriv ℝ (j+1) (nativePosition (F ∘ ((A.chart i).symm : E n → M)) (c i) e) y‖ ≤ 1/2) :
-    FeedbackReferenceTables A c e F h ε N := by
-  intro a w ha small hw hw1 i y hy j hj
-  have unit : w*a^ε ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg ha.le _) hw1).trans
-    (Real.rpow_le_one ha.le (small.trans hunit) hε)
-  have factor : (w*a^ε)^(j-1) ≤ 1 := pow_le_one₀ (mul_nonneg hw.le (Real.rpow_nonneg ha.le _)) unit
-  constructor
-  · intro htwo
-    rw [norm_iteratedFDeriv_fderiv,nativeReferenceMap_eq_centered_jet A c e F smooth i y hy (j+1) (by omega)]
-    exact (mul_le_of_le_one_left (norm_nonneg _) factor).trans (positiveRows i y hy j (by omega) (by omega))
-  · change (w*a^ε)^(j-1)*‖iteratedFDeriv ℝ j (fderiv ℝ (fderiv ℝ
-        (nativePosition (F ∘ ((A.chart i).symm : E n → M)) (c i) e))) y‖ ≤ _
-    rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
-    apply (mul_le_of_le_one_left (norm_nonneg _) factor).trans
-    rcases lt_or_ge j 2 with smaller | _
-    · rcases (show j = 0 ∨ j = 1 by omega) with rfl | rfl
-      · exact (low i y hy).1
-      · exact (low i y hy).2
-    · exact positiveRows i y hy (j+1) (by omega) (by omega)
-
 end FiniteEntrance
 
 /-- Choose the dimension before the manifold, metric, finite atlas and
@@ -589,7 +559,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continu
   have hessian : FeedbackReferenceTables atlas c terminalWidth F h (blocks.block 0).ε
       (allQuarticOrders blocks depth 0) :=
     Endpoint.native_feedback_hessian_of_position atlas c terminalWidth F smooth spec.2.1.le
-      (blocks.block 0).ε_pos.le extra (data.firstTable c).1 (data.feedback.1 c)
+      (blocks.block 0).ε_pos.le extra (data.feedback.1 c)
   have prepared : FeedbackPricedSourcePreparation atlas blocks (allQuarticOrders blocks depth) g F αt
       c terminalWidth narrow K fee analytic (fun r ↦ (sampling r).β) hα guard hg L₀ α₀ := by
     obtain ⟨budget,under,atZero,same,reference,order⟩ :=
@@ -946,9 +916,9 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
   have normNom (i : Tg.ids) (key) (hk : key ∈ Tg.K i) : ‖nom i key‖ ≤ nominalPrice :=
     (nominalBound i key hk).trans ((le_max_right 0 (per i)).trans
       (Finset.single_le_sum (fun a _ ↦ le_max_left 0 (per a)) (Finset.mem_univ i)))
-  let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  let tol := min radii.choose radii.choose_spec.2.choose / 2
-  have hTol : 0 ≤ tol := (half_pos (lt_min radii.choose_spec.1 radii.choose_spec.2.choose_spec.1)).le
+  let radii := (Classical.choice bought)
+  let tol := min radii.ρ radii.δ / 2
+  have hTol : 0 ≤ tol := (half_pos (lt_min radii.hρ radii.hδ)).le
   let reserve := (exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
     (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
   let guard := min radius reserve.choose
