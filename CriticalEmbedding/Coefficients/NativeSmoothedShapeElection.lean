@@ -35869,6 +35869,97 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     dsimp only [fee]; ring
 
 
+/-- Finish the full doubled kernel equation for the original incoming
+Schwartz source. The two paid rows see the actual two stress tests of the
+sample. The complementary solve uses the section supplied for that
+same pencil, not a section chosen after the scalar profiles are found. -/
+theorem exists_physical_double_kernel_rectangle (floor cap : ℝ)
+    (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∃ C : ℕ → ℕ → ℝ,
+      (∀ k l, 0 ≤ C k l) ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+        {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+        {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+        (j : Fin P.count) (c : Model) (hc : c ∈ P.window)
+        (t : body (P.sheet j) (P.arity j)) {ε : ℝ},
+        0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
+        P.PolynomialGaussianBounds P.samplingRadius floor cap →
+        let field := P.original j
+        let pt := (c,field.offset c+P.samplingRadius • t.val)
+        let ξ := field.frequency pt
+        let β := field.angular.right pt
+        let K := (N₁.row c).ker
+        let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+        let physical := field.angular.physical pt (field.inside c hc t)
+        let tests := fun i : Fin 2 =>
+          (⟨field.angular.left pt i,(physical.2.1 i).1⟩ : K)
+        let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c)
+          (fderiv ℝ N₁.row c) ξ β (field.angular.left pt)
+        let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
+        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        ∀ (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ Model),
+          (∀ r : StrongDual ℝ K, (∀ i, r (tests i)=0) → sym (T r)=r) →
+          ∀ F : SchwartzMap Model (K →L[ℝ] ℂ),
+          let input := fun i : Fin 2 =>
+            SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) F
+          let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+          let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+          ∃ (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)),
+            let action := P.ordinaryKernelAction j c t 2 A B
+            let er := SchwartzMap.postcompCLM re F - SchwartzMap.postcompCLM re action
+            let ei := SchwartzMap.postcompCLM im F - SchwartzMap.postcompCLM im action
+            (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+              C k l*(1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
+                (1+gap⁻¹)*∑ i : Fin 2,
+                  ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ)) (input i)) ∧
+            a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+            b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
+            ∀ y q, action y q+Complex.I*2*
+              ((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q := by
+  obtain ⟨s,C,nonneg,buy⟩ :=
+    exists_physical_double_rows_rectangle (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+      floor cap lower upper
+  refine ⟨s,C,nonneg,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P j c hc t ε pos selected paid field pt ξ β K sym
+    physical tests pair U gap T sectionRead F input re im
+  obtain ⟨A,B,rows,price⟩ := buy P j c hc t pos selected paid input
+  let action := P.ordinaryKernelAction j c t 2 A B
+  let er := SchwartzMap.postcompCLM re F - SchwartzMap.postcompCLM re action
+  let ei := SchwartzMap.postcompCLM im F - SchwartzMap.postcompCLM im action
+  have reading (i : Fin 2) (y : Model) : action y (tests i) = F y (tests i) := by
+    have cols := ordinaryColumnsOnKernel_read N₁.stress (N₁.metric c) P.basis
+      (N₁.row c) (fderiv ℝ N₁.row c) ξ β (field.angular.left pt)
+      (fun l => (physical.2.1 l).1)
+    have h := rows i y
+    simp only [action,MaterialHaarRoom.ordinaryKernelAction,SchwartzMap.add_apply,
+      ContinuousLinearMap.add_apply,ordinaryFullRow_read,ContinuousLinearMap.comp_apply,
+      (show ∀v:ℂ,Complex.conjCLE v=conj v from fun _ => rfl),
+      fun k => (cols k i).1,fun k => (cols k i).2]
+    exact h
+  have erZero (y : Model) (i : Fin 2) : er y (tests i)=0 := by
+    change (F y (tests i)).re-(action y (tests i)).re=0
+    rw [reading,sub_self]
+  have eiZero (y : Model) (i : Fin 2) : ei y (tests i)=0 := by
+    change (F y (tests i)).im-(action y (tests i)).im=0
+    rw [reading,sub_self]
+  let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei
+  let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
+  have once (y : Model) : (-2:ℝ) • sym (b y)=er y ∧ (2:ℝ) • sym (a y)=ei y := by
+    constructor <;> norm_num [a,b,SchwartzMap.postcompCLM_apply,map_smul,smul_smul,
+      sectionRead (er y) (erZero y),sectionRead (ei y) (eiZero y)]
+  refine ⟨A,B,a,b,price,rfl,rfl,?_⟩
+  intro y q
+  have br := DFunLike.congr_fun (once y).1 q
+  have bi := DFunLike.congr_fun (once y).2 q
+  change (-2:ℝ)*(sym (b y) q)=(F y q).re-(action y q).re at br
+  change (2:ℝ)*(sym (a y) q)=(F y q).im-(action y q).im at bi
+  change action y q+Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=F y q
+  apply Complex.ext <;> simp <;> linarith only [br,bi]
+
+#print axioms exists_physical_double_kernel_rectangle
+
 /-- Exact error in the two first-order columns and the complementary
 displacement, after pulling out the selected Fourier character. -/
 def MaterialHaarRoom.ordinaryDoubleKernelRemainder
