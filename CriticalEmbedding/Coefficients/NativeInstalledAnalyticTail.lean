@@ -414,6 +414,73 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
   exact buy room pos within B orders increasing enough
     (fun r c e hs i z hz ↦ (highObs r c e hs i z hz).lower_grade (limit r))
 
+/-- The ordinary feedback price and an independent observer price are both paid
+at the same reached states, on one analytic tail. Restricting the request
+precedes the installed graph, and neither bound is obtained by decreasing
+the quoted comparison price of the other. -/
+theorem prepaid_installed_feedback_refinement_pair {i₀ : Type*} [Fintype i₀]
+    (atlas : BufferedScalarAtlas i₀ n M) (unit : ∀ i w,|atlas.cutoff i w|≤1)
+    (g : Draft.Metric n M) :
+    ∃ L α radius:ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+    ∀ room:ℝ,∀ pos:0<room,room≤radius → ∀ (B:PhysicalTransferBlocks atlas) (lowOrder highOrder:ℕ→ℕ),
+       (∀ r,(B.block r).grade≤(B.block (r+1)).grade) →
+       (∀ r,(B.block (r+1)).grade≤lowOrder r) →
+       (∀ r,lowOrder r≤highOrder r) →
+       (∀ r,CorrectionSourceObservation atlas (B.block r) (highOrder r)) →
+       ∃ cap>0,WeightMetricAllowance g atlas cap ∧
+      ∀ (initial:ℕ→ℝ) (paid:∀ r,0 < initial r),initial 0≤cap →
+      ∀ (F:M→Target) (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (μ:ℝ),
+        0<μ → μ≤1 → ContMDiff IM 𝓘(ℝ,Target) ∞ F →
+        let h:=installedQuarticAmplitude atlas B initial room pos
+        let seed:=installedQuarticAmplitude_spec atlas B initial paid room pos
+        let start:=PhysicalIterationState.first (n:=n) (M:=M) h seed.1 seed.2.1
+        BlockEntrance (PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ))
+          PhysicalIterationState.amplitude (PhysicalIterationState.low atlas c e) 0
+          (finiteExitCap atlas B initial room pos) room 0 start →
+        NativeReferenceSecondThird atlas c e (1/2) F →
+        (∀ i j,2≤j → j≤highOrder 0 →
+          ∀ y∈atlas.observationSet c e i,
+          ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c e F i)) y‖≤1/2) →
+        ∃ tail:ℕ→ℝ,(∀ r,0<tail r ∧ tail r≤initial r) ∧ tail 0=initial 0 ∧
+           installedQuarticAmplitude atlas B tail room pos=h ∧
+           EndpointReferenceTable atlas B c e F tail room pos ∧
+           ∀ r (p:State), PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ) r p →
+             p.amplitude≤h → p.amplitude≤finiteExitCap atlas B tail room pos r → ‖p.low atlas c e‖≤room →
+             PhysicalCorrectionOrderAt atlas c e B.block g F μ L α room r (lowOrder r) p ∧
+             PhysicalCorrectionOrderAt atlas c e B.block g F μ L α room r (highOrder r) p := by
+  obtain ⟨L,α,radius,hL,hα,hrad,radiusUnit,buy⟩ :=
+    prepaid_installed_feedback_refinement_at_orders atlas unit g
+  refine ⟨L,α,radius,hL,hα,hrad,radiusUnit,?_⟩
+  intro room pos within B lowOrder highOrder increasing enough expand observed
+  have lowObs (r:ℕ) : CorrectionSourceObservation atlas (B.block r) (lowOrder r) :=
+    fun c e hs i z hz ↦ (observed r c e hs i z hz).lower_grade (expand r)
+  obtain ⟨capLow,posLow,metricLow,lower⟩ :=
+    buy room pos within B lowOrder increasing enough lowObs
+  obtain ⟨capHigh,posHigh,_,higher⟩ :=
+    buy room pos within B highOrder increasing (fun r ↦ (enough r).trans (expand r)) observed
+  refine ⟨min capLow capHigh,lt_min posLow posHigh,?_,?_⟩
+  · intro c e hs family F μ hμ hμ1 r p st fee
+    exact metricLow c e hs family F μ hμ hμ1 r p st (fee.trans (min_le_left _ _))
+  intro initial paid entry F c e small μ hμ hμ1 smooth h seed start entrance low first
+  obtain ⟨tailLow,lowPaid,lowZero,_,lowTable,readLow⟩ :=
+    lower initial paid (entry.trans (min_le_left _ _)) F c e small μ hμ hμ1 smooth entrance low
+      (fun i j hj hJ z hz ↦ first i j hj (hJ.trans (expand 0)) z hz)
+  obtain ⟨tailHigh,highPaid,highZero,_,_,readHigh⟩ :=
+    higher initial paid (entry.trans (min_le_right _ _)) F c e small μ hμ hμ1 smooth entrance low first
+  let tail (r:ℕ) := min (tailLow r) (tailHigh r)
+  have toLow (r:ℕ) : tail r ≤ tailLow r := min_le_left _ _
+  have toHigh (r:ℕ) : tail r ≤ tailHigh r := min_le_right _ _
+  have atZero : tail 0 = initial 0 := by simp only [tail,lowZero,highZero,min_self]
+  refine ⟨tail,fun r ↦ ⟨lt_min (lowPaid r).1 (highPaid r).1,(toLow r).trans (lowPaid r).2⟩,atZero,
+    installedQuarticAmplitude_initial_congr atlas B tail initial room pos atZero,?_,?_⟩
+  · intro r amp u ha inside hu hu1 i j hj hJ z hz
+    exact lowTable r amp u ha (inside.trans (finiteExitCap_mono atlas B tail tailLow room pos toLow (r+1)))
+      hu hu1 i j hj hJ z hz
+  · intro r p st smallAmp entry lowPaid
+    exact ⟨readLow r p st smallAmp (entry.trans (finiteExitCap_mono atlas B tail tailLow room pos toLow r)) lowPaid,
+      readHigh r p st smallAmp (entry.trans (finiteExitCap_mono atlas B tail tailHigh room pos toHigh r)) lowPaid⟩
+
 #print axioms prepaid_installed_feedback_refinement_at_orders
+#print axioms prepaid_installed_feedback_refinement_pair
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
