@@ -10952,6 +10952,19 @@ theorem native_retuned_history_order_bound {stage levels:ℕ}
   change ladder (levels-i.val)≤ladder levels
   exact mono (Nat.sub_le _ _)
 
+theorem native_retuned_history_order_lower {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal i:ℕ) :
+    terminal≤nativeRetunedHistoryOrder par levelsPos terminal i := by
+  let ladder := fun fuel:ℕ=>Nat.rec terminal
+    (fun _ out=>out+(native_retuned_taylor_degree_exists par levelsPos out).choose+5) fuel
+  have bought (k:ℕ) : terminal≤ladder k := by
+    induction k with
+    | zero => exact le_rfl
+    | succ k previous =>
+      change terminal≤ladder k+(native_retuned_taylor_degree_exists par levelsPos (ladder k)).choose+5
+      omega
+  exact bought (levels-i)
+
 /-- Pass this request, with the already elected pitch and number of clocks,
 to the native radial observer installer. No coefficient or post-state
 room count occurs in this request. -/
@@ -10988,7 +11001,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       (primary countLoss:ℝ≥0) (hprimary:0<primary) (hloss:2≤countLoss)
       (bookFee:ℝ) (bookFeeOne:1≤bookFee) (sheets densityOrder pLayer slots levels:ℕ)
       (levelsPositive:0<levels) (depthPaid:(9/8:ℝ)≤(blockExponent stage/4096)*levels)
-      (meanPreliminary:ℝ) (meanNN:0≤meanPreliminary)
       (birthGrade:(blocks stage).grade=Checks.outputGrade (blockExponent stage))
       (birthExponent:(blocks stage).ε=blockExponent stage/2048),
     let m:=Checks.outputGrade (blockExponent (stage+1))
@@ -11016,6 +11028,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     let terminal:=max meanN (max m sourceOrder)
     let historyOrder:=fun i:Fin (levels+1)=>nativeRetunedHistoryOrder par levelsPositive terminal i.val
     let historyTaylor:=nativeRetunedHistoryTaylor par levelsPositive terminal
+    let meanDegree:=fun i:Fin levels=>if i.val=0 then pLayer else historyTaylor i
     let receiver:=max J (nativeRetunedFirstReceiverRequest par levelsPositive m)
     let orderPositive:1≤sourceOrder:=by rw [(quarticFeedbackSourceOrder_values _ _).1]; omega
     let primaryPositive:0<nativeCost.primary.coefficient:=hprimary
@@ -11042,9 +11055,29 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     let nominal := (2:ℝ)^(receiver+1)*((groundParameterMenu n floor cap lower).positionPrice (receiver+1):ℝ)
     ∀ (massCap sheetCap : ℝ≥0) (densityFees : ℕ→ℝ×ℝ)
         (degreeAt observerAt : ℕ→ℕ) (coord : ℝ) (angularFee : ℕ→ℝ)
+        (rate value mass joint:ℝ) (ratePos:0<rate) (massOne:1≤mass)
+        (meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint:ℝ) (meanMarginPos:0<meanMargin)
         (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
         (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : m≤observerAt stage)
         (εobs : ℝ), 0≤εobs →
+    let meanJ:=meanN+2
+    let meanCount:=∑o:L,Fintype.card (installedBank.Label o true)
+    let normalAtlas:=returnedVelocityChartPrice
+      (ag.returnedVelocityTransition win.window win.closed win.inside meanJ) meanJ
+    let retunedPrices:=physicalSolvedSourcePrices ag win j₀ (need+2) meanCount
+      (‖integerFeedbackStressRead j₀‖*1) mass retunedJoint rate value meanBound meanMargin meanSlow meanScalar ratePos meanMarginPos
+    let sourcePrices:=fun i:Fin levels=>if i.val=0 then densityFees else retunedPrices
+    let meanJoint:=fun i:Fin levels=>if i.val=0 then joint else retunedJoint
+    let Amean:=materialNativeAmplitudePrice ag win (meanJ+2)
+    let primaryPrice:=fun (i:Fin levels) (j:ℕ)=>
+      (1+mass*|(sourcePrices i j).2|)*nativeMaterialCoefficientPrice n meanCount (meanJ+1) 0
+        Amean mass (meanJoint i) rate value ratePos
+    let slotUnit:=fun (i:Fin levels) (j:Fin (meanDegree i+1))=>
+      max 0 (originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+        ((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+          ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val))
+    let clockMeanUnit:=fun i:Fin levels=>(physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,slotUnit i j)
+    let meanPreliminary:=∑i,clockMeanUnit i
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ) (enter : {v:ℝ // 0<v}),
       let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
         registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
@@ -11078,7 +11111,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         1≤(nativeCost.meanError 0:ℝ)) ∧
       ((9/8:ℝ)≤(blockExponent stage/4096)*levels ∧ 0<floor ∧ meanN≤historyOrder (Fin.last levels) ∧
         (∀ i:Fin levels, historyOrder i.castSucc=historyOrder i.succ+historyTaylor i+5) ∧
-        ∀ i:Fin (levels+1), historyOrder i+2≤need+2) ∧
+        (∀ i:Fin (levels+1), historyOrder i+2≤need+2) ∧
+        ∀i:Fin levels,0<i.val→meanJ+1+meanDegree i≤historyOrder i.castSucc) ∧
       (meanOrder:ℝ)*par.β≤blockExponent stage/160 ∧
       ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 ∧
       allCount≤(nativeCost.primaryCount.coefficient:ℝ) ∧
@@ -11111,6 +11145,16 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         ∀ i:Fin (levels+1),
           meanPreliminary*(max 1 (Real.sqrt (h^blockExponent stage)/CriticalEmbedding.Feedback.bandWidth par levels h i.val))^meanOrder
           ≤ ((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
+        let pred:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let lift:=(max 1 (Real.sqrt (h^blockExponent stage)/pred))^(meanJ+1)
+        let fee:=fun j:Fin (meanDegree i+1)=>slotUnit i j*lift
+        (∀j,0≤fee j) ∧
+        (∀j,originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤fee j) ∧
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,fee j)
+          ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ) (high:ℕ), need+2≤high →
       PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p →
@@ -11155,7 +11199,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
       (packets:∀ t:Fin 2,∀ v:Σi:↥partition.labels,partition.chargedGridIndex R i (step t),
         RadialFixedMomentPacket (arity v.1) (degreeAt stage) slots)
-       (rate value mass joint:ℝ) (ratePos:0<rate) (massOne:1≤mass)
        (countedBook:∀ y:M,(R y).packet.count≤∑o:L,Fintype.card (installedBank.Label o true))
        (oldValues:∀ y:M,(R y).ground.cut=physicalGroundCutoff n ∧
          (R y).packet.PolynomialGaussianBounds (r*site.amplitude^par.β) rate value ∧
@@ -11446,11 +11489,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   have buy := ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (M:=M) (dim₀:=qFrame) j₀ met positive inverse cost nn sectionFee sectionNN αCost αNN floor cap lower upper
   intro stage rawRates primary countLoss hprimary hloss bookFee bookFeeOne sheets densityOrder pLayer slots levels
-    levelsPositive depthPaid meanPreliminary meanNN birthGrade birthExponent
+    levelsPositive depthPaid birthGrade birthExponent
     m par meanN meanOrder mean₀ meanPos meanPitch countFee allCount nativeCost clockMean clockNormalBook
-    ℓ J sourceOrder terminal historyOrder historyTaylor receiver orderPositive primaryPositive primaryLoss pTail request grade need
+    ℓ J sourceOrder terminal historyOrder historyTaylor meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityFees degreeAt observerAt coord angularFee
+    rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
     inventory orderShape observerFit εobs entranceNN
+    meanJ meanCount normalAtlas retunedPrices sourcePrices meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
   have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
     change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
@@ -11493,6 +11538,16 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have fits : historyOrder 0+1≤receiver := requestFits.trans (le_max_right _ _)
     have above:=hiOrder 0
     have holds:=hgrades 0 (Nat.zero_le _)
+    omega
+  have budgetOrder (i:Fin levels) (later:0<i.val) : meanJ+1+meanDegree i≤historyOrder i.castSucc := by
+    have minimum : terminal≤historyOrder i.succ :=
+      native_retuned_history_order_lower par levelsPositive terminal i.succ.val
+    have base : meanJ+1≤sourceOrder := by
+      dsimp only [meanJ,meanN,sourceOrder,quarticFeedbackSourceOrder]
+      omega
+    have point : sourceOrder≤terminal := (le_max_right _ _).trans (le_max_right _ _)
+    have h := descending i
+    have p : meanDegree i=historyTaylor i := if_neg (Nat.ne_of_gt later)
     omega
   have normalPar :
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates clockNormalBook=par :=
@@ -11607,6 +11662,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
     sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
   let splitEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+  have slotUnitNN (i:Fin levels) (j:Fin (meanDegree i+1)) : 0≤slotUnit i j := le_max_left _ _
+  have clockMeanUnitNN (i:Fin levels) : 0≤clockMeanUnit i :=
+    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) normalAtlas.property)
+      (Finset.sum_nonneg (fun j _=>slotUnitNN i j))
+  have meanNN : 0≤meanPreliminary := Finset.sum_nonneg (fun i _=>clockMeanUnitNN i)
   obtain ⟨meanEntry,meanPaid⟩ := Endpoint.history_normal_promotion_entry par levelsPositive meanOrder
     meanPitch meanPreliminary ((mean₀:ℝ)/2) meanNN meanPos
   obtain ⟨birthNN,birthEntry,birthPaid⟩ := exists_physicalDemandJetFee_at_history_birth ag win centers scale scaleSmall
@@ -11679,8 +11739,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
     positivity
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
-    ⟨depthPaid,lower,past,descending,observedOrder⟩,meanPitch,meanMotion,allCountPaid,
-    init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_⟩
+    ⟨depthPaid,lower,past,descending,observedOrder,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
+    init,paid,firstNN,projectionNN,signNN,moveNN,?_,?_,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
     have next : h≤(basic:ℝ):=(spent 0).1
@@ -11726,6 +11786,32 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
               Finset.sum_le_sum (fun i _=>each i)
           _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
+  · intro h hp small i pred lift feeAt
+    have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
+    have hmean : h≤(meanEntry:ℝ):=
+      ((native.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _)
+    let k : Fin (levels+1) := ⟨i.val-1,(Nat.sub_le _ _).trans_lt (i.isLt.trans (Nat.lt_succ_self _))⟩
+    have paid := (meanPaid h hp hmean).2 k
+    have liftNN : 0≤lift := by dsimp only [lift]; positivity
+    have each (j:Fin (meanDegree i+1)) :
+        originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤feeAt j := by
+      change _≤slotUnit i j*lift
+      rw [←mul_assoc]
+      exact mul_le_mul_of_nonneg_right (le_max_right _ _) liftNN
+    have priceSum : clockMeanUnit i≤meanPreliminary :=
+      Finset.single_le_sum (fun j _=>clockMeanUnitNN j) (Finset.mem_univ i)
+    have spends : meanPreliminary*lift≤((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ) := paid
+    refine ⟨fun j=>mul_nonneg (slotUnitNN i j) liftNN,each,?_⟩
+    rw [clockPrice]
+    calc
+      _ = clockMeanUnit i*lift := by
+        dsimp only [feeAt,clockMeanUnit]
+        rw [←Finset.sum_mul]
+        ring
+      _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
+      _ ≤ _ := spends
   intro p phase wave high highFit source standard fullEnter site birthWidth
   have enteredBirth : p.amplitude≤(birthEntry:ℝ) :=
     (((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
@@ -11734,7 +11820,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   intro owner R partition trace u uUnit width
     roomWidth partitionWidthEq bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order
     densityFee counted lawPaid densityPaid baseStrength arity shape packets
-    rate value mass joint ratePos massOne countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
+    countedBook oldValues oldJoint chartId chartCover halo haloNN Node centers owns zone ratio draw bandAdmitted safe std gauss nodeReceipt
   have partitionExact (x:M) : partition.width x=16*(u:ℝ) := by
     rw [congrFun partitionWidthEq x,roomWidth]
     ring
