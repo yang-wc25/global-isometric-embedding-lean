@@ -8857,7 +8857,7 @@ def OriginalTerminalTemplates.Anchors.ChargedMixedGridDraw [DecidableEq L]
 observer. The continuation is executed now, before any amplitude, on its
 entire fixed sampler. The draw receipt is the original producer's actual
 callback, not a new source inferred from equality of exponents. -/
-theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observer_for
+theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observer_for_at_orders
     [DecidableEq L]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
@@ -8865,7 +8865,8 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observe
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
     (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain)
     (countBefore : ℕ → ℝ≥0) (shapeOrder : ℕ)
-    (requested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ)
+    (spatialRequested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ)
+    (positive : ∀ k P,1≤spatialRequested k P)
     (Ready : (∀k,PhysicalFeedbackParameters n k) → ℕ → (ℕ→ℕ) → Prop)
     (install : ∀ par jobs, (∀ k,1≤jobs k) → Ready par shapeOrder jobs) :
     ∃ ε₀ > (0:ℝ), ∃ probeOrder dᵥ : ℕ, 0 < probeOrder ∧ 0 < dᵥ ∧
@@ -8875,7 +8876,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observe
       let countLoss := fun r=>countBefore r+reserveLoss+1250
       let parAt := fun r=>nativeRegisteredTwoTierSampling n r
         (Checks.outputGrade (blockExponent (r+1))) (countLoss r)
-      let observer := fun r=>ordinaryChargedReturnObserverFor (M:=M) S qFrame (parAt r) (requested r (parAt r))
+      let observer := fun r=>spatialRequested r (parAt r)
       (∀r,(parAt r).η<blockExponent r/400000) ∧
       (∀r,12*(n:ℝ)*((parAt r).β+(parAt r).β+(parAt r).β) <
         min ((parAt r).η-(parAt r).β) ((exponent:ℝ)*(parAt r).η-2*(dᵥ:ℝ)*(parAt r).β)) ∧
@@ -8909,14 +8910,42 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observe
     apply (lt_div_iff₀ (by norm_num : (0:ℝ)<400000)).mpr
     have strict : (400000:ℝ)<320*(1+total) := by linarith only [enough]
     exact (mul_lt_mul_of_pos_left strict (parAt k).eta_pos).trans_le h
-  refine ⟨angle,?_,install parAt observer (fun k =>
-    ordinaryChargedReturnObserverFor_positive (M:=M) S qFrame (parAt k) (requested k (parAt k))),draw⟩
+  refine ⟨angle,?_,install parAt observer (fun k=>positive k (parAt k)),draw⟩
   intro k
   have price := nativeRegisteredTwoTierSampling_halo n k (Checks.outputGrade (blockExponent (k+1))) d 1
     (show 1≤n by omega) exponent exponent_le (countLoss k) (paid k)
   rw [show 12*(n:ℝ)*((parAt k).β+(parAt k).β+(parAt k).β) =
     12*((n:ℝ)*((1:ℝ)+2)*(parAt k).β) by ring]
   exact lt_min price.1 price.2
+
+theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observer_for
+    [DecidableEq L]
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (pivot : ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r))
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
+    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain)
+    (countBefore : ℕ → ℝ≥0) (shapeOrder : ℕ)
+    (requested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ)
+    (Ready : (∀k,PhysicalFeedbackParameters n k) → ℕ → (ℕ→ℕ) → Prop)
+    (install : ∀ par jobs, (∀ k,1≤jobs k) → Ready par shapeOrder jobs) :
+    ∃ ε₀ > (0:ℝ), ∃ probeOrder dᵥ : ℕ, 0 < probeOrder ∧ 0 < dᵥ ∧
+    ∃ exponent:{v:ℝ//0<v}, (exponent:ℝ)=min (1/(2*(probeOrder:ℝ))) (1/(4*(n:ℝ))) ∧
+    ∃ single pair : ℝ≥0,
+      let reserveLoss := spectralCalibration n (dᵥ+6*n*(1+2)) exponent
+      let countLoss := fun r=>countBefore r+reserveLoss+1250
+      let parAt := fun r=>nativeRegisteredTwoTierSampling n r
+        (Checks.outputGrade (blockExponent (r+1))) (countLoss r)
+      let observer := fun r=>ordinaryChargedReturnObserverFor (M:=M) S qFrame (parAt r) (requested r (parAt r))
+      (∀r,(parAt r).η<blockExponent r/400000) ∧
+      (∀r,12*(n:ℝ)*((parAt r).β+(parAt r).β+(parAt r).β) <
+        min ((parAt r).η-(parAt r).β) ((exponent:ℝ)*(parAt r).η-2*(dᵥ:ℝ)*(parAt r).β)) ∧
+      Ready parAt shapeOrder observer ∧
+      bank.ChargedMixedGridDraw dual basis ε₀ dᵥ exponent sheets arityCap inverseBound gain single pair := by
+  exact bank.charged_mixed_grid_with_native_observer_for_at_orders rp dual basis windows pivot smoothShape spatial
+    sheets arityCap inverseBound gain boundOne gainNN countBefore shapeOrder
+    (fun k par=>ordinaryChargedReturnObserverFor (M:=M) S qFrame par (requested k par))
+    (fun k par=>ordinaryChargedReturnObserverFor_positive (M:=M) S qFrame par (requested k par)) Ready install
 
 theorem OriginalTerminalTemplates.Anchors.charged_mixed_grid_with_native_observer
     [DecidableEq L]
@@ -9036,7 +9065,7 @@ theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularO
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2≤n)
     (inverseBound gain : ℝ) (boundOne : 1≤inverseBound) (gainNN : 0≤gain)
     (countBefore : ℕ→ℝ≥0) (shapeOrder : ℕ)
-    (requested angleRequested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ) :
+    (requested extraSpatial angleRequested : (k:ℕ) → PhysicalFeedbackParameters n k → ℕ) :
     ∃ book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
       (fields:=fields) j₀ basis₀ chart met eb (fun i=>ordinaryLaw i) (fun i=>ordinaryBody i) r,
     ∃ δ : ℝ,∃ hd : 0<δ,∃ small : δ≤r,∃ bank : book.Anchors δ hd small,
@@ -9054,7 +9083,8 @@ theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularO
       let countLoss := fun k=>countBefore k+reserveLoss+1250
       let parAt := fun k=>nativeRegisteredTwoTierSampling n k
         (Checks.outputGrade (blockExponent (k+1))) (countLoss k)
-      let observer := fun k=>ordinaryChargedReturnObserverFor (M:=M) S qFrame (parAt k) (requested k (parAt k))
+      let observer := fun k=>max (ordinaryChargedReturnObserverFor (M:=M) S qFrame (parAt k) (requested k (parAt k)))
+        (extraSpatial k (parAt k))
       (∀k,(parAt k).η<blockExponent k/400000) ∧
       (∀k,12*(n:ℝ)*((parAt k).β+(parAt k).β+(parAt k).β) <
         min ((parAt k).η-(parAt k).β) ((exponent:ℝ)*(parAt k).η-2*(dᵥ:ℝ)*(parAt k).β)) ∧
@@ -9068,9 +9098,11 @@ theorem OriginalRadialDensityInstallationWithRowPricesAndSceneObserverAtAngularO
     cap₂,hcap₂,capOne,smoothed,serve⟩ := installation
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,pivot,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap₂,capOne,smoothed,?_⟩
-  exact bank.charged_mixed_grid_with_native_observer_for rPos dual basis cash.2 pivot smoothShape spatial
+  exact bank.charged_mixed_grid_with_native_observer_for_at_orders rPos dual basis cash.2 pivot smoothShape spatial
     (∑ i, Fintype.card (bank.Label i true)) bank.momentArityBound inverseBound gain boundOne gainNN
-    countBefore shapeOrder requested
+    countBefore shapeOrder
+    (fun k par=>max (ordinaryChargedReturnObserverFor (M:=M) S qFrame par (requested k par)) (extraSpatial k par))
+    (fun k par=>(ordinaryChargedReturnObserverFor_positive (M:=M) S qFrame par (requested k par)).trans (le_max_left _ _))
     (fun par ord J => OriginalRadialDensityObserverFlightAtAngularOrder (tol:=tol) (q:=parameter) (hh:=hh)
         (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
       (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂
