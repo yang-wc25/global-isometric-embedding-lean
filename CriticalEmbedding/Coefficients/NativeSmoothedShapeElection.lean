@@ -42938,7 +42938,11 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
         let own:=fun xm:M=>rooms.chart (slot xm)
         ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) (angularAt stage state.amplitude) xm,
         ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
-          E₀.PhysicalBumps R (t/128) ∧
+          MaterialEstimateWithRows density.isSome (E₀.PhysicalBumps R (t/128))
+            ((t/128≤state.width*state.amplitude^(blocks.block stage).ε) ∧
+             ∀xm:M,(R xm).radius=t/4 ∧ (R xm).packet.window=Metric.ball (R xm).center t ∧
+               (R xm).active⊆site.obs (own xm) ∧
+               Metric.closedBall (R xm).center (2*(R xm).radius)⊆CenteredGaussianMenu.sourceInterior site (own xm)) ∧
           (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
             ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
           (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
@@ -44438,7 +44442,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   have individual (xm:M):
       ∃ R:OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) (angularAt stage state.amplitude) xm,
       R.radius=t/4 ∧ Metric.closedBall R.center (2*R.radius)⊆CenteredGaussianMenu.sourceInterior site (own xm) ∧
-      R.ground.cut=physicalGroundCutoff n ∧ R.active⊆site.obs (own xm) ∧
+      R.ground.cut=physicalGroundCutoff n ∧ (R.active⊆site.obs (own xm) ∧
+        R.packet.window=Metric.ball R.center t) ∧
       ∃ m:ℕ,∃ f:Fin m≃Fin R.packet.count,m≤count ∧
         (∀z∈R.active,‖R.packet.templateRaw f z‖≤bound) ∧
         (∀z∈R.active,∀a:Fin m,∀u:Model,‖u‖=1→let p:=R.packet.templateRaw f z a
@@ -44510,7 +44515,9 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     have cap:P.samplingRadius≤r:=menu.radius.le.trans menu.scale_le
     have originalMass:=menu.product_mass_bounds anchors (hx xm) _ _ _ (fun j=>isHaar i _ _) (fun j=>compact i _ _)
     have massEq:=P.radial_product_masses (fun j=>isHaar i _ _) (fun j=>compact i _ _) room.packet labels layout
-    refine ⟨room,radius,collar,cut,obs,_,f.trans labels,card.le.trans (menu.count_uniform anchors (hx xm) _ _ _),
+    have originalWindow:room.packet.window=Metric.ball room.center t:=by
+      rw [win,window,center]
+    refine ⟨room,radius,collar,cut,⟨obs,originalWindow⟩,_,f.trans labels,card.le.trans (menu.count_uniform anchors (hx xm) _ _ _),
       ?_,?_,?_,?_,?_,?_,?_,?_,info.2.1,?_⟩
     · intro z hz
       rw [raw (sub hz)]
@@ -44581,7 +44588,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   have radii (x:M):=(facts x).1
   have collar (x:M):=(facts x).2.1
   have cut (x:M):=(facts x).2.2.1
-  have observed (x:M):=(facts x).2.2.2.1
+  have observed (x:M):=(facts x).2.2.2.1.1
+  have actualWindow (x:M):=(facts x).2.2.2.1.2
   let data:=fun x:M=>(facts x).2.2.2.2
   let size:=fun x:M=>(data x).choose
   let slotsOf:=fun x:M=>(data x).choose_spec.choose
@@ -44602,7 +44610,14 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     have card:=Fintype.card_congr (slotsOf xm)
     rw [Fintype.card_fin,Fintype.card_fin] at card
     exact card.ge.trans (number xm)
-  refine ⟨R,E₀,kept,bumps,?_,counts,traces,positionAt,?_,w.property,?_⟩
+  have heldScene:MaterialEstimateWithRows density.isSome (E₀.PhysicalBumps R (t/128))
+      ((t/128≤state.width*state.amplitude^(blocks.block stage).ε) ∧
+        ∀xm:M,(R xm).radius=t/4 ∧ (R xm).packet.window=Metric.ball (R xm).center t ∧
+          (R xm).active⊆site.obs (own xm) ∧
+          Metric.closedBall (R xm).center (2*(R xm).radius)⊆CenteredGaussianMenu.sourceInterior site (own xm)) :=
+    MaterialEstimateWithRows.of_pair density.isSome bumps
+      ⟨actualWidth,fun xm=>⟨radii xm,actualWindow xm,observed xm,collar xm⟩⟩
+  refine ⟨R,E₀,kept,heldScene,?_,counts,traces,positionAt,?_,w.property,?_⟩
   · intro order x band i a
     have ex:blockExponent stage≤x:=by rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
     have pos:0<x:=lt_of_lt_of_le (blockExponent_pos stage) ex
