@@ -7065,7 +7065,7 @@ theorem ReachedGaussianPartition.charged_return_mass_occupancy_from
     (J : ℕ)
     (source : ∀ i:↥E₀.labels,∀ a:Fin (R i.val).packet.count,∀ k≤p,
       WeightedJetBound (J-k) v (E₀.equation R i).domain
-        (fun y↦(w:ℝ)^k • (E₀.sharedTargetsFrom R first order densityFee k).densityRead R E₀ order k densityFee i a y)
+        (fun y↦(v:ℝ)^k • (E₀.sharedTargetsFrom R first order densityFee k).densityRead R E₀ order k densityFee i a y)
         (fees k).2) :
     let Station := Σ i:↥E₀.labels,E₀.chargedGridIndex R i step
     let center := fun a:Station↦physicalLatticeSite (step:ℝ) a.2.2.val
@@ -7201,7 +7201,6 @@ theorem ReachedGaussianPartition.charged_return_mass_occupancy_from
       ring
 
 #print axioms ReachedGaussianPartition.charged_return_mass_occupancy
-
 
 theorem ReachedGaussianPartition.charged_return_mass_occupancy
     {L : Type*} [Fintype L] [DecidableEq L] {Hh : L→Type*}
@@ -9812,10 +9811,10 @@ theorem native_retuned_history_order_bound {stage levels:ℕ}
 width, and the lattice error using the unchanged pitch relative to the
 new width. Both degrees are computed before sampling from the output
 order. The original wide room is not rescaled. -/
-theorem native_retuned_spatial_history_entry {stage levels:ℕ}
+theorem native_retuned_spatial_history_entry_with_ordered_fees {stage levels:ℕ}
     (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal:ℕ)
-    (materialPrice latticePrice:Fin levels→ℝ)
-    (nonnegMaterial:∀ i,0≤materialPrice i) (nonnegLattice:∀ i,0≤latticePrice i)
+    (materialPrice latticePrice:Fin levels→ℕ→ℝ)
+    (nonnegMaterial:∀ i G,0≤materialPrice i G) (nonnegLattice:∀ i G,0≤latticePrice i G)
     (ε:ℝ) (εpos:0<ε) :
     ∃ gridOrder:Fin levels→ℕ,∃ enter:{x:ℝ//0<x},(enter:ℝ)≤1 ∧
       ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
@@ -9824,7 +9823,7 @@ theorem native_retuned_spatial_history_entry {stage levels:ℕ}
         let v:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
         let d:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val+1)
         let step:=d*h^par.β
-        materialPrice i*(d/v)^(p+1)+latticePrice i*(step/d)^(gridOrder i)≤
+        materialPrice i (gridOrder i)*(d/v)^(p+1)+latticePrice i (gridOrder i)*(step/d)^(gridOrder i)≤
           ε*h^(nativeRetunedOutputPower par out) := by
   classical
   let out:=fun i:Fin levels=>nativeRetunedHistoryOrder par levelsPos terminal (i.val+1)
@@ -9837,11 +9836,11 @@ theorem native_retuned_spatial_history_entry {stage levels:ℕ}
   have priceGrid (i:Fin levels) : nativeRetunedOutputPower par (out i)<par.β*(gridOrder i:ℝ) :=
     ((div_lt_iff₀ par.beta_pos).mp (gridPay i)).trans_eq (mul_comm _ _)
   choose matCap matOne payMat using fun i:Fin levels=>
-    native_charged_power_price (materialPrice i) (gap*((p i+1:ℕ):ℝ)) (nativeRetunedOutputPower par (out i))
-      (ε/2) (nonnegMaterial i) (priceMat i) (half_pos εpos)
+    native_charged_power_price (materialPrice i (gridOrder i)) (gap*((p i+1:ℕ):ℝ)) (nativeRetunedOutputPower par (out i))
+      (ε/2) (nonnegMaterial i (gridOrder i)) (priceMat i) (half_pos εpos)
   choose gridCap gridOne payGrid using fun i:Fin levels=>
-    native_charged_power_price (latticePrice i) (par.β*(gridOrder i:ℝ)) (nativeRetunedOutputPower par (out i))
-      (ε/2) (nonnegLattice i) (priceGrid i) (half_pos εpos)
+    native_charged_power_price (latticePrice i (gridOrder i)) (par.β*(gridOrder i:ℝ)) (nativeRetunedOutputPower par (out i))
+      (ε/2) (nonnegLattice i (gridOrder i)) (priceGrid i) (half_pos εpos)
   let enter:{x:ℝ//0<x}:= ⟨min 1
     (CriticalEmbedding.Endpoint.commonHistoryRatio (fun i:Fin levels=>min (matCap i:ℝ) (gridCap i:ℝ))),
     lt_min one_pos (CriticalEmbedding.Endpoint.common_history_ratio _
@@ -9867,6 +9866,85 @@ theorem native_retuned_spatial_history_entry {stage levels:ℕ}
   rw [width,pitch,←Real.rpow_mul_natCast hp.le,←Real.rpow_mul_natCast hp.le]
   exact (add_le_add (payMat i h hp (both.trans (min_le_left _ _)))
     (payGrid i h hp (both.trans (min_le_right _ _)))).trans_eq (by ring)
+
+theorem native_retuned_spatial_history_entry {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal:ℕ)
+    (materialPrice latticePrice:Fin levels→ℝ)
+    (nonnegMaterial:∀ i,0≤materialPrice i) (nonnegLattice:∀ i,0≤latticePrice i)
+    (ε:ℝ) (εpos:0<ε) :
+    ∃ gridOrder:Fin levels→ℕ,∃ enter:{x:ℝ//0<x},(enter:ℝ)≤1 ∧
+      ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
+        let out:=nativeRetunedHistoryOrder par levelsPos terminal (i.val+1)
+        let p:=nativeRetunedHistoryTaylor par levelsPos terminal i
+        let v:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+        let d:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val+1)
+        let step:=d*h^par.β
+        materialPrice i*(d/v)^(p+1)+latticePrice i*(step/d)^(gridOrder i)≤
+          ε*h^(nativeRetunedOutputPower par out) := by
+  exact native_retuned_spatial_history_entry_with_ordered_fees par levelsPos terminal
+    (fun i _=>materialPrice i) (fun i _=>latticePrice i)
+    (fun i _=>nonnegMaterial i) (fun i _=>nonnegLattice i) ε εpos
+
+/-- The two analytic quadrature targets transported from the genuine
+pre-h physical clock. No installed row radius is changed by this read. -/
+theorem native_retuned_analytic_allowance {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    (h:ℝ) (hp:0<h) (small:h≤1) (i:Fin (levels+1)) (N:ℕ) :
+    let s:=CriticalEmbedding.Feedback.localPower par levels i.val
+    let t:=h^s
+    let P:=nativeRefinementParameters par s
+      (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+    h^(nativeRetunedOutputPower par N)≤t^(9/8+(N:ℝ)*(blockExponent stage/2+P.β)) ∧
+      t^(9/8:ℝ)≤h^(9/8:ℝ) := by
+  intro s t P
+  have band:=native_refinement_band_geometry par levelsPos h hp small i
+  have so:1≤s:=CriticalEmbedding.Feedback.localPower_one par levelsPos i.val
+  have sp:0<s:=zero_lt_one.trans_le so
+  have stepPrice:P.β≤par.β:=by
+    change par.β/s≤par.β
+    exact (div_le_iff₀ sp).mpr (le_mul_of_one_le_right par.beta_pos.le so)
+  have compare:9/8+(N:ℝ)*(blockExponent stage/2+P.β)≤
+      9/8+(N:ℝ)*(blockExponent stage/2+par.β):=by
+    exact add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_left stepPrice _) (Nat.cast_nonneg _)) _
+  have originalNN:0≤9/8+(N:ℝ)*(blockExponent stage/2+par.β):=by
+    have e:=blockExponent_pos stage
+    have bp:=par.beta_pos
+    positivity
+  constructor
+  · change h^(nativeRetunedOutputPower par N)≤(h^s)^(9/8+(N:ℝ)*(blockExponent stage/2+P.β))
+    rw [←Real.rpow_mul hp.le]
+    apply Real.rpow_le_rpow_of_exponent_ge hp small
+    exact (mul_le_mul_of_nonneg_left compare sp.le).trans
+      (mul_le_mul_of_nonneg_right band.2.2.2.2.1 originalNN)
+  · exact Real.rpow_le_rpow band.1.le band.2.1 (by norm_num)
+
+
+/-- Compare the physical Gaussian bandwidth exponent with the analytic
+coarse call, at precisely the original positive width and cutoff. -/
+theorem native_retuned_analytic_band_read {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    (h:ℝ) (hp:0<h) (i:Fin (levels+1)) :
+    let s:=CriticalEmbedding.Feedback.localPower par levels i.val
+    let t:=h^s
+    let P:=nativeRefinementParameters par s
+      (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+    let x:=s*blockExponent stage
+    blockExponent stage≤x ∧ t^blockExponent stage=h^x ∧
+      t^(blockExponent stage/2-P.β)=h^(x/2-par.β) ∧ 2*P.β/blockExponent stage=2*par.β/x := by
+  intro s t P x
+  have so:1≤s:=CriticalEmbedding.Feedback.localPower_one par levelsPos i.val
+  have sp:0<s:=zero_lt_one.trans_le so
+  have ep:=blockExponent_pos stage
+  refine ⟨le_mul_of_one_le_left ep.le so, ?_, ?_, ?_⟩
+  · change (h^s)^blockExponent stage=h^(s*blockExponent stage)
+    rw [←Real.rpow_mul hp.le]
+  · change (h^s)^(blockExponent stage/2-par.β/s)=h^(x/2-par.β)
+    rw [←Real.rpow_mul hp.le]
+    congr 1
+    dsimp only [x]
+    field_simp [sp.ne'] <;> ring
+  · change 2*(par.β/s)/blockExponent stage=2*par.β/(s*blockExponent stage)
+    field_simp [sp.ne',ep.ne'] <;> ring
 
 /-- For the same physical slot, spend just the purchased extra amplitude
 power; the actual order and the original derivative remain unchanged. -/
@@ -10007,6 +10085,170 @@ private theorem charged_returned_band_defect_read {I idx:Type*} [Fintype I] [Fin
   have gramReg (a:I) : ContDiffOn ℝ ∞ (fun y↦bandGram (W a) (slot a) e y) e.target :=
     (oneSlot (W a) (slot a) (imag a)).chartMean_smooth e he ()
   exact ((reg.sub strain).sub (ContDiffOn.sum fun a _↦gramReg a)).congr equal
+
+/-- The signed tape's old field and the analytic charged cubature use
+one and the same Gaussian family, not just the same centre or mass. -/
+theorem ReachedGaussianPartition.charged_band_primary_analytic_clone
+    {Hh:L→Type*} {site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner:M→L}
+    {law:∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+      (law (owner x)) (body (owner x)) radius x)
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
+    (order p:ℕ) (C:ℝ) {stage:ℕ} (par P:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (coarse:blockExponent stage≤x) (scale:2*P.β/blockExponent stage=2*par.β/x)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d jac:ℝ) (c:X) :
+    E₀.chargedBandPrimaryFrom R first order p C P (x:=blockExponent stage) (Or.inl rfl) i a d jac c =
+      E₀.chargedBandPrimaryAtExponent R first order p C par coarse i a d jac c := by
+  let G:=E₀.gaussian R order i
+  have same (a b:ℝ) (equal:a=b) (ap:0<a) (am:a<1) (bp:0<b) (bm:b<1) :
+      powerGaussianFamily G a ap am=powerGaussianFamily G b bp bm:=by
+    subst b
+    rfl
+  unfold ReachedGaussianPartition.chargedBandPrimaryFrom ReachedGaussianPartition.chargedBandPrimaryAtExponent
+  rw [same (2*P.β/blockExponent stage) (2*par.β/x) scale]
+
+/-- The analytic read uses exactly the original physical admission, so
+one does not reopen the angular event or weaken the tube aperture. -/
+theorem ReachedGaussianPartition.charged_admits_at_analytic_clock
+    {Hh:L→Type*} {site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner:M→L}
+    {law:∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+      (law (owner x)) (body (owner x)) radius x) (E₀:ReachedGaussianPartition R)
+    (order:ℕ) {stage:ℕ} (par P:PhysicalFeedbackParameters n stage) {h t x:ℝ}
+    (window:t^blockExponent stage=h^x)
+    (cut:t^(blockExponent stage/2-P.β)=h^(x/2-par.β))
+    (held:∀i a,E₀.admitsBand R order par x h i a) :
+    ∀i a,E₀.admitsBand R order P (blockExponent stage) t i a := by
+  intro i a
+  simpa only [ReachedGaussianPartition.admitsBand,window,cut] using held i a
+
+/-- A single adjacent transition consumes the original radial cubature,
+the exact signed Gram change for its returned representatives, and the
+retuned triangular normal field. The receiver is priced at the executed
+width, so it can be the literal target of the next transition. -/
+theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_defect_on_original_atoms [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
+    (inventory:installedBank.RadialAngularInventory degree observer coord angleCost)
+    {site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {own:M→L} {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
+      site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
+    (order p N J slots gridOrder:ℕ) (observes:N≤observer stage) (shape:N+p+5≤J) (scalar:ℝ)
+    (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
+    (counted:∀xm:M,(R xm).packet.count≤∑o:L,Fintype.card (installedBank.Label o true))
+    (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
+    (values:∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+      (R xm).packet.PolynomialGaussianBounds (r*h^par.β) rate value ∧
+      (compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤mass ∧
+      ∀a,((R xm).packet.density a:ℝ)≤mass)
+    (w v:{s:ℝ//0<s}) (withinRoom:(v:ℝ)≤w) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (one:(w:ℝ)≤1)
+    (sources:∀k≤J,∀i:↥E₀.labels,∀a,WeightedJetBound (J-k) v (E₀.equation R i).domain
+      (fun z=>(v:ℝ)^k • (E₀.sharedTargetsFrom R first order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
+    (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (admitted:∀i a,E₀.admitsBand R order par x h i a)
+    (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
+      let G:=E₀.gaussian R order i
+      (1/2:ℝ)≤∑k:Fin(p+1),(Real.sqrt (h^x))^k.val*(E₀.sharedTargetsFrom R first order scalar k.val).intensities R E₀ k.val scalar i z
+        ((G.labels z a).1) ((G.labels z a).2))
+    (within:Real.sqrt (h^x)≤(v:ℝ)) (step:{s:ℝ//0<s}) (mesh:(step:ℝ)=Real.sqrt (h^x)*h^par.β)
+    (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+    (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+    (packets:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→
+      RadialFixedMomentPacket (arity i) (degree stage) slots)
+    (reserve:(r*h^par.β)^(degree stage+1)*physicalMomentPairFee site.atlas
+      ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage)
+      (∑o:L,Fintype.card (installedBank.Label o true)) par rate value mass (angleCost stage) coord positive fees
+      ≤εobs*h^(9/8:ℝ))
+    (joint:ℝ) (gaussian:∀i:↥E₀.labels,∀Z⊆(R i.val).packet.window,
+      (R i.val).packet.JointCoefficientPrice J v Z joint)
+    (massOne:1≤mass) (hOne:h≤1)
+    (charts:∀i,(site.atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (cover:∀i,originalCutoffBody site.atlas chart i⊆interior (site.window i))
+    (spatial:let count:=∑i:L,Fintype.card (installedBank.Label i true)
+      let geom:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
+      let cont:=physicalPositivePrimaryPairFee site.atlas geom p N count par mass joint rate value
+        positive (fun k=>(fees k).2)
+      let grid:=physicalFrozenGridPairFee site.atlas geom p N gridOrder count par
+        mass joint rate value positive (fun k=>(fees k).2)
+      let material:=(Real.sqrt (h^x)/(v:ℝ))^(p+1)
+      let lattice:=((step:ℝ)/Real.sqrt (h^x))^gridOrder
+      material*cont+(material+lattice)*grid≤
+         εobs*h^(9/8+(N:ℝ)*(blockExponent stage/2+par.β))) :
+    let d:{v:ℝ//0<v}:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let prim:=fun i:↥E₀.labels=>E₀.chargedGridPrimaryFrom R first order p scalar par band i (d:ℝ) step
+    let atoms:=fun i l=>E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
+    let Address:=Σ i:↥E₀.labels,Σ l:Fin (Fintype.card (E₀.chargedGridIndex R i step)),
+      Fin (atoms i l).count
+    let original:=fun a:Address=>(atoms a.1 a.2.1).weightField (prim a.1 a.2.1)
+      (fun _=>(d:ℝ)^2)
+    ∀ (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
+      (imag:∀a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a)))
+      (b:OffsetPos) (width:(d:ℝ)≤b) (changeFee total:ℝ) (totalPos:0<total),
+    (∀o:L,let ob:=site.chart o
+      ForcingJet N b ob.target (site.obs o)
+        (fun z=>∑a:Address,chartTensorField ob
+          (gramChange (W:=original a) (U:=replacement a) a.2.2 (slot a)) z) changeFee) →
+    3*εobs*h^(9/8:ℝ)+changeFee≤total →
+    let mean:=E₀.triangleMeanFrom R first order p scalar (d:ℝ)
+    let P:=chargedReturnedBand replacement slot imag mean
+    PhysicalBand.Priced site (P.defect site first.tensorField) N d total ∧
+      PhysicalBand.Priced site (PhysicalBand.renormalize (P.defect site first.tensorField) total) N d 1 := by
+  classical
+  intro d prim atoms Address original replacement slot imag b width changeFee total totalPos exactGram spent mean P
+  have earth:=inventory.primary_retuned_return_on_registered_atoms_from_spatial_parts
+    (bank:=installedBank) par hp E₀ first order p N J slots gridOrder observes shape scalar rate value mass positive
+    εobs fees counted trace values w v withinRoom bumps siteSmall one sources x band admitted floor
+    within step mesh arity layout packets reserve joint gaussian massOne hOne charts cover spatial
+  have paid : PhysicalBand.Priced site (P.defect site first.tensorField) N d total := by
+    intro o
+    let ob:=site.chart o
+    have maxOb:=original_mixed_chart_maximal (site:=site) o
+    have here:=observed_inside_physical_source site chart charts cover o
+    have inside:site.obs o⊆ob.target :=fun _ hz=>(interior_subset (here hz)).1
+    let sampled:=fun z:X=>∑i:↥E₀.labels,∑l,(atoms i l).diagonal (prim i l) ob z
+    let correction:=fun z:X=>∑a:Address,chartTensorField ob
+      (gramChange (W:=original a) (U:=replacement a) a.2.2 (slot a)) z
+    have originalSum (z:X) :sampled z=∑a:Address,bandGram (original a) a.2.2 ob z := by
+      dsimp only [sampled,Address]
+      rw [Fintype.sum_sigma]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Fintype.sum_sigma]
+      apply Finset.sum_congr rfl
+      intro l _
+      unfold OriginalAngularAtoms.diagonal
+      apply Finset.sum_congr rfl
+      intro a _
+      rfl
+    have changedSum (z:X) :sampled z+correction z=∑a:Address,bandGram (replacement a) (slot a) ob z := by
+      have diff:correction z=∑a:Address,(bandGram (replacement a) (slot a) ob z-
+          bandGram (original a) a.2.2 ob z):=by
+        simp only [correction,gram_change_formula,Pi.sub_apply]
+      rw [originalSum,diff,Finset.sum_sub_distrib]
+      abel
+    have changeAtD:ForcingJet N d ob.target (site.obs o) correction changeFee:=by
+      simpa only [max_eq_left ((div_le_one b.property).mpr width),one_pow,one_mul] using
+        ((exactGram o).change_width (v:=d) (le_refl N) Subset.rfl Subset.rfl)
+    have combine:=((((earth o).2.add ob.open_target inside (earth o).1).sub ob.open_target inside changeAtD).increase
+      (show εobs*h^(9/8:ℝ)+2*εobs*h^(9/8:ℝ)+changeFee≤total by
+        calc
+          _=3*εobs*h^(9/8:ℝ)+changeFee:=by ring
+          _≤total:=spent))
+    have read:=(charged_returned_band_defect_read site first.tensorField replacement slot imag mean ob maxOb).1
+    apply combine.congr ob.open_target inside
+    intro z hz
+    rw [read hz]
+    simp only [Pi.sub_apply,Pi.add_apply]
+    change _ - (∑a:Address,bandGram (replacement a) (slot a) ob z) = _ - _ + (_-sampled z) - correction z
+    rw [←changedSum z]
+    abel
+  exact ⟨paid,PhysicalBand.reduce_price site (P.defect site first.tensorField) N d total totalPos paid⟩
 
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
