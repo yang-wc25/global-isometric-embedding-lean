@@ -157,4 +157,77 @@ theorem reached_owner_geometry
 
 #print axioms reached_owner_geometry
 
+/-- The precise wide observation receipt for the native tape. The position
+comes from the same reached correction source, but the row reduction uses
+the already purchased derivative rather than paying the row values again.
+In particular the row scale and the small factor are both `v`. -/
+theorem reached_reference_wide_geometry
+    (atlas : BufferedScalarAtlas ι₀ n M) (win : MixedPriceGeometry atlas)
+    (centers : ι₀ → X) (scale : Pos) (hs : (scale:ℝ) ≤ 1)
+    (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+    (F₀ : M → Y) (sm : ContMDiff IM IY ∞ F₀)
+    (μ L α ρ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1) (floor : 0 < α)
+    (r : ℕ) (p : PhysicalIterationState (n:=n) (M:=M))
+    (par : PhysicalFeedbackParameters n r)
+    (phase : ι₀ → κ → X → ℝ) (tune : ι₀ → κ → ℝ)
+    (ord : ℕ)
+    (source : PhysicalCorrectionOrderAt atlas centers scale blocks g F₀ μ L α ρ r ord p) :
+    let site := physicalMixedSite atlas win centers scale hs (blocks r) g F₀ sm μ positive unit r
+      par.β par.beta_pos.le par.fine_width p phase tune
+    ∀ (i : ι₀) (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+      (met : S ≃L[ℝ] StrongDual ℝ S) (room O Z : Set X),
+    IsOpen O → Z ⊆ O → O ⊆ room → room ⊆ N.domain → O ⊆ site.obs i →
+    ∀ t B K : ℝ, PurchasedNormalRowBounds N met ord room t B K →
+    ∀ v : Pos, (v:ℝ) ≤ 2*t → (v:ℝ) ≤ p.width*p.amplitude^(blocks r).ε →
+    let F := site.reference ∘ ((site.chart i).symm : X → M)
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
+    let fee := ∑ j : Fin k, ‖physicalNormalColumnRead N.stress j‖
+    PhysicalSourceRowGeometry N.stress site.σ F N.frame str O Z v v ord
+      ((scale:ℝ)^2*α^2) ((scale:ℝ)*max L 1) (fee*B) (1+K) 2 1 := by
+  intro site i N met room O Z op sampled sub dom seen t B K purchased v fit window F str fee
+  let G := site.G ∘ ((site.chart i).symm : X → M)
+  have mapPrice := source.carrier_map_prices hs floor i O Z sampled seen (v:ℝ)
+    v.property.le window
+  change ContDiffOn ℝ ∞ G O ∧ (∀ x ∈ O,Injective (fderiv ℝ G x)) ∧
+    (∀ x ∈ Z,∀ u : X, α^2*‖u‖^2 ≤ ‖fderiv ℝ G x u‖^2) ∧
+    (∀ j ≤ ord,∀ x ∈ Z,(v:ℝ)^j*‖iteratedFDeriv ℝ (j+1) G x‖ ≤ max L 1) at mapPrice
+  let s := (scale:ℝ)
+  have sp : 0 < s := scale.property
+  have same : F = s • G := by
+    funext x
+    exact (smul_inv_smul₀ sp.ne' (F x)).symm
+  have deriv (x : X) : fderiv ℝ F x = s • fderiv ℝ G x := by
+    rw [same,fderiv_const_smul_field]
+    all_goals rfl
+  have regular : ContDiffOn ℝ ∞ F O := by
+    rw [same]
+    exact mapPrice.1.const_smul s
+  have immersion (x : X) (hx : x ∈ O) : Injective (fderiv ℝ F x) := by
+    intro a b eq
+    rw [deriv,smul_apply,smul_apply] at eq
+    apply mapPrice.2.1 x hx
+    simpa only [inv_smul_smul₀ sp.ne'] using congrArg (fun y : Y => s⁻¹ • y) eq
+  have gram (x : X) (hx : x ∈ Z) (a : X) :
+      s^2*α^2*‖a‖^2 ≤ ‖fderiv ℝ F x a‖^2 := by
+    rw [deriv,ContinuousLinearMap.smul_apply,norm_smul,Real.norm_of_nonneg sp.le,
+      mul_pow,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (mapPrice.2.2.1 x hx a) (sq_nonneg _)
+  have position (j : ℕ) (hj : j ≤ ord) (x : X) (hx : x ∈ Z) :
+      (v:ℝ)^j*‖iteratedFDeriv ℝ (j+1) F x‖ ≤ s*max L 1 := by
+    have smooth := mapPrice.1.contDiffAt (op.mem_nhds (sampled hx))
+    rw [same,iteratedFDeriv_const_smul_apply (smooth.of_le (by simp)),norm_smul,
+      Real.norm_of_nonneg sp.le,mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (mapPrice.2.2.2 j hj x hx) sp.le
+  obtain ⟨rows,der,frame⟩ := purchased.2 v fit Z (sampled.trans sub)
+  have sections (x : X) (hx : x ∈ Z) : ∃ R : CriticalEmbedding.E k →L[ℝ] S,
+      Function.RightInverse R (N.row x) ∧ ‖R‖ ≤ K := by
+    have price := purchased.1 x (sub (sampled hx))
+    exact ⟨_,price.2.1,price.2.2.1⟩
+  have original := geometry_of_measured_sections N O Z op (sub.trans dom) sampled ord v v 1
+    (s^2*α^2) (s*max L 1) B B 2 K v.property.le le_rfl ((div_le_one v.property).mpr le_rfl)
+    (measured_first_row rows der) rows frame sections regular immersion gram position
+  exact measured_geometry_from_row_slope N op (sub.trans dom) sampled ord v der original.2.2
+
+#print axioms reached_reference_wide_geometry
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
