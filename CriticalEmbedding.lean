@@ -1052,6 +1052,26 @@ private theorem charged_centered_affine_jet
 /-- Buy the ordinary remainder on its actual observation window. The global
 coefficients used for the oscillator estimate are the compactly supported
 deficits, not the raw coefficients or an unbounded affine extension. -/
+private theorem ordinary_localized_offset_smooth
+    (c:X) (d m:ℝ) (A:X→ℂ) (dir:Fin n→X→ℂ) (Γ:X→ℂ) (f:SchwartzMap X ℂ)
+    (sa:ContDiff ℝ ∞ A) (sd:∀ i,ContDiff ℝ ∞ (dir i)) (sg:ContDiff ℝ ∞ Γ) :
+    ContDiff ℝ ∞ (ordinaryOffsetRemainder d m c A dir Γ f) := by
+  let x : X → X := fun y ↦ c+d • y
+  have smoothX : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul d)
+  have second : ContDiff ℝ ∞ (materialSecondDifference d c A) :=
+    (((sa.comp smoothX).sub contDiff_const).sub ((fderiv ℝ A c).contDiff.const_smul d)).const_smul _
+  have directions (i:Fin n) : ContDiff ℝ ∞ (materialFirstDifference d c (dir i)) :=
+    (((sd i).comp smoothX).sub contDiff_const).const_smul _
+  let g : X → X →L[ℝ] ℂ := fderiv ℝ (f:X→ℂ)
+  have gs : ContDiff ℝ ∞ g := f.smooth'.fderiv_right (by simp)
+  have phase : ContDiff ℝ ∞ (fun y ↦ (Complex.I*(m:ℂ))*materialSecondDifference d c A y*f y) :=
+    (contDiff_const.mul second).mul f.smooth'
+  have drift := (sg.comp smoothX).mul f.smooth'
+  have gradient : ContDiff ℝ ∞ (fun y : X ↦ ∑ i : Fin n,
+      materialFirstDifference d c (dir i) y * g y (EuclideanSpace.single i (1:ℝ))) :=
+    ContDiff.sum (s:=Finset.univ) fun i _ ↦ (directions i).mul (gs.clm_apply contDiff_const)
+  exact contDiff_const.mul ((phase.add gradient).add drift)
+
 private theorem charged_ordinary_offset_rectangle
     {O I : Set X} (ho : IsOpen O) (hi : IsOpen I)
     (c : X) (b : OffsetPos) (hc : c ∈ I) (sub : closedBall c (b:ℝ) ⊆ O)
@@ -1132,6 +1152,10 @@ private theorem charged_ordinary_offset_rectangle
     have gHere : Γ' (c+d • z) = Γ (c+d • z) := by simp only [Γ',flat _ hz,one_smul]
     simp only [ordinaryOffsetRemainder,materialSecondDifference,materialFirstDifference,
       aHere,dHere,gHere,ac,dc,da,ContinuousLinearMap.zero_apply,sub_zero,smul_zero]
+  have smooth := ordinary_localized_offset_smooth c d m A' dir' Γ' f
+    (contDiffOn_univ.mp ga.smooth) (fun i ↦ contDiffOn_univ.mp (gd i).smooth)
+    (contDiffOn_univ.mp gg.smooth)
+  refine ⟨smooth.contDiffAt.congr_of_eventuallyEq germ.symm,?_⟩
   rw [←(germ.iteratedFDeriv ℝ l).eq_of_nhds]
   exact ordinaryOffsetRemainder_rectangle c d b m hd fit unit J price hp A' dir' Γ'
     (contDiffOn_univ.mp ga.smooth) (fun i ↦ contDiffOn_univ.mp (gd i).smooth)
@@ -1371,6 +1395,7 @@ theorem MaterialHaarRoom.ordinary_offset_wide_room_rectangles
       let neg := P.ordinaryOffsetSymbols j c t q (-1)
       let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
       let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
+      ContDiffAt ℝ ∞ rem₁ y ∧ ContDiffAt ℝ ∞ rem₂ y ∧
       (1+‖y‖)^k*(‖iteratedFDeriv ℝ l rem₁ y‖+‖iteratedFDeriv ℝ l rem₂ y‖) ≤
         (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*(K*‖q.val‖)*
           (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
@@ -1386,7 +1411,8 @@ theorem MaterialHaarRoom.ordinary_offset_wide_room_rectangles
   have minus := charged_ordinary_offset_rectangle op hi c b hc inside d 2 hd fit small J
     neg.1 neg.2.1 neg.2.2 sr₂ sd₂ κ Fχ total nn support flat cut aq dq gq B hk hl y hy
   have priceEq : (2:ℝ)^(J+2)*Fχ*total = K*‖q.val‖ := by dsimp only [total,K]; ring
-  simpa only [rem₁,rem₂,priceEq,mul_add] using add_le_add plus minus
+  refine ⟨plus.1,minus.1,?_⟩
+  simpa only [rem₁,rem₂,priceEq,mul_add] using add_le_add plus.2 minus.2
 
 
 /-- Consume the original paid physical shape, rather than a separately
@@ -1422,6 +1448,7 @@ theorem exists_ordinary_offset_wide_room_of_geometry
       let neg := P.ordinaryOffsetSymbols slot c t q (-1)
       let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
       let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
+      ContDiffAt ℝ ∞ rem₁ y ∧ ContDiffAt ℝ ∞ rem₂ y ∧
       (1+‖y‖)^k*(‖iteratedFDeriv ℝ l rem₁ y‖+‖iteratedFDeriv ℝ l rem₂ y‖) ≤
         (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*(K*‖q.val‖)*
           (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
@@ -1471,6 +1498,205 @@ theorem exists_ordinary_offset_wide_room_of_geometry
 #print axioms exists_ordinary_offset_wide_room_of_geometry
 
 #print axioms MaterialHaarRoom.ordinary_offset_wide_room_rectangles
+
+/-- Read the actual physical cutoff in the same offset coordinates; unlike
+the auxiliary extension, this multiplier really occurs in the return. -/
+private theorem ordinary_actual_cut_dilated_norm (c:X) (d:ℝ) (hd:0≤d)
+    (J:ℕ) (χ:X→ℝ) (bχ:OffsetPos) (fit:d≤(bχ:ℝ)) (Cχ:ℝ)
+    (gate:ForcingJet J bχ univ univ χ Cχ) (y:X) (l:ℕ) (hl:l≤J) :
+    ‖iteratedFDeriv ℝ l (fun z ↦ χ (c+d • z)) y‖≤Cχ := by
+  let shift : X → ℝ := fun z ↦ χ (c+z)
+  have regular := contDiffOn_univ.mp gate.smooth
+  have reg : ContDiff ℝ l shift :=
+    (regular.of_le (by simp)).comp (contDiff_const.add contDiff_id)
+  have scaled := congrFun (iteratedFDeriv_comp_const_smul d reg) y
+  change ‖iteratedFDeriv ℝ l (fun z ↦ shift (d • z)) y‖≤Cχ
+  rw [scaled,norm_smul,norm_pow,Real.norm_of_nonneg hd]
+  calc
+    _ = d^l*‖iteratedFDeriv ℝ l χ (c+d • y)‖ :=
+      congrArg (fun A ↦ d^l*‖A‖) (iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=χ) l c (d • y))
+    _ ≤ (bχ:ℝ)^l*‖iteratedFDeriv ℝ l χ (c+d • y)‖ :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hd fit l) (norm_nonneg _)
+    _ ≤ Cχ := gate.budget.2.2 l hl _ (mem_univ _)
+
+/-- The first term of the native kernel remainder uses the actual return
+cutoff. Its price is global even though the uncut coefficients were only
+bought in the wide observation window. -/
+theorem charged_double_taylor_cut_rectangle
+    (c:X) (d:ℝ) (hd:0≤d) (J:ℕ) (χ:X→ℝ) (bχ:OffsetPos) (fit:d≤(bχ:ℝ))
+    (Cχ T:ℝ) (tNN:0≤T) (gate:ForcingJet J bχ univ univ χ Cχ)
+    {I:Set X} (support:tsupport χ⊆I) (R₁ R₂:X→ℂ) (k:ℕ) (y:X)
+    (paid:c+d • y∈I → ContDiffAt ℝ ∞ R₁ y ∧ ContDiffAt ℝ ∞ R₂ y ∧
+      ∀ l≤J,(1+‖y‖)^k*(‖iteratedFDeriv ℝ l R₁ y‖+‖iteratedFDeriv ℝ l R₂ y‖)≤T)
+    (l:ℕ) (hl:l≤J) :
+    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun z ↦ (χ (c+d • z):ℂ)*(R₁ z+R₂ z)) y‖≤
+      (2:ℝ)^l*Cχ*T := by
+  let a : X → ℝ := fun z ↦ χ (c+d • z)
+  let r : X → ℂ := fun z ↦ R₁ z+R₂ z
+  let W := 1+‖y‖
+  have nw : 0≤W^k := by dsimp only [W]; positivity
+  have χ₀ := gate.budget.2.1
+  have xreg : ContDiff ℝ ∞ (fun z:X ↦ c+d • z) := contDiff_const.add (contDiff_id.const_smul d)
+  have cutReg : ContDiff ℝ ∞ a := (contDiffOn_univ.mp gate.smooth).comp xreg
+  change W^k*‖iteratedFDeriv ℝ l (fun z ↦ a z • r z) y‖≤_
+  by_cases live : c+d • y∈tsupport χ
+  · obtain ⟨s₁,s₂,bought⟩ := paid (support live)
+    have rr : ContDiffAt ℝ ∞ r y := s₁.add s₂
+    have nr (i:ℕ) (hi:i≤J) : W^k*‖iteratedFDeriv ℝ i r y‖≤T := by
+      change W^k*‖iteratedFDeriv ℝ i (R₁+R₂) y‖≤T
+      rw [iteratedFDeriv_add_apply (s₁.of_le (by simp)) (s₂.of_le (by simp))]
+      exact (mul_le_mul_of_nonneg_left (norm_add_le _ _) nw).trans (bought i hi)
+    have raw := norm_iteratedFDeriv_smul_le cutReg.contDiffAt rr y (n:=l) (by simp)
+    apply (mul_le_mul_of_nonneg_left raw nw).trans
+    rw [Finset.mul_sum]
+    calc
+      _ ≤ ∑ i∈Finset.range (l+1),(l.choose i:ℝ)*(Cχ*T) := by
+        refine Finset.sum_le_sum fun i hi ↦ ?_
+        have h := Finset.mem_range.mp hi
+        have nc : ‖iteratedFDeriv ℝ i a y‖≤Cχ :=
+          ordinary_actual_cut_dilated_norm c d hd J χ bχ fit Cχ gate y i (by omega)
+        calc
+          _ = (l.choose i:ℝ)*(‖iteratedFDeriv ℝ i a y‖*(W^k*‖iteratedFDeriv ℝ (l-i) r y‖)) := by ring
+          _ ≤ _ := mul_le_mul_of_nonneg_left
+            (mul_le_mul nc (nr _ ((Nat.sub_le _ _).trans hl))
+              (mul_nonneg nw (norm_nonneg _)) χ₀) (by positivity)
+      _ = _ := by
+        rw [←Finset.sum_mul,←Nat.cast_sum,Nat.sum_range_choose]
+        push_cast
+        ring
+  · have vanish := (notMem_tsupport_iff_eventuallyEq.mp live).comp_tendsto
+      xreg.continuous.continuousAt
+    have zero : (fun z ↦ a z • r z) =ᶠ[𝓝 y] (0:X→ℂ) := by
+      filter_upwards [vanish] with z hz
+      change a z=0 at hz
+      simp only [hz,zero_smul,Pi.zero_apply]
+    rw [((zero.iteratedFDeriv ℝ l).eq_of_nhds)]
+    have zn := (ForcingJet.zero (N:=J) (ell:=bχ) (U:=(univ:Set X)) (Z:=univ) (V:=ℂ)).budget.2.2
+      l hl y (mem_univ _)
+    have dz : ‖iteratedFDeriv ℝ l (0:X→ℂ) y‖≤0 :=
+      le_of_not_gt (fun pz ↦ (not_lt_of_ge zn) (mul_pos (pow_pos bχ.property l) pz))
+    exact (mul_nonpos_of_nonneg_of_nonpos nw dz).trans (mul_nonneg (mul_nonneg (by positivity) χ₀) tNN)
+
+#print axioms charged_double_taylor_cut_rectangle
+
+/-- On the actual solved tape, identify the successor source and pay its
+Taylor and complementary projection contributions at the same node. The
+explicit native remainder still contains the cutoff derivative and the
+complementary strain; the statement does not hide those costs. -/
+theorem exists_ordinary_double_tape_room_receipts
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (met:VG ≃L[ℝ] StrongDual ℝ VG)
+    (positive:∀ u:VG,u≠0→0<met u u)
+    (J:ℕ) (first:1≤J) (cG G₀ R₀ R_B V ν Fκ Cχ:ℝ)
+    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fκ) :
+    ∃ K MP:ℝ,0≤K ∧ 0≤MP ∧
+    ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+      {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+      {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+      {yc:X} (P:MaterialHaarRoom law body N₁ yc) (stress:N₁.stress=tensor)
+      (std:P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (slot:Fin P.count) (c:X) (hcP:c∈P.window)
+      (t:body (P.sheet slot) (P.arity slot)) (fixed:N₁.metric=fun _ ↦ met)
+      (σpos:0<σ₁) (σunit:σ₁≤1) (b:OffsetPos) (F₀ E₀:ℝ)
+      {O I:Set X} (op:IsOpen O) (hi:IsOpen I) (hc:c∈I)
+      (inside:closedBall c (b:ℝ)⊆O) (visible:O⊆P.window)
+      (κ:X→ℝ) (support:tsupport κ⊆closedBall c (b:ℝ))
+      (flat:∀x∈I,κ x=1) (cut:ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ Fκ)
+      (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1)
+      (right:‖(P.original slot).angular.right
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
+      (frequency:‖(P.original slot).frequency
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M)) N₁.frame
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)) O (closedBall c (b:ℝ)) b b
+        (J+2) cG G₀ R₀ R_B F₀ E₀)
+      (L:ℕ) (A B:ℕ→SchwartzMap X ℂ) (a z:ℕ→SchwartzMap X (StrongDual ℝ X))
+      (χ:ℕ→X→ℝ) (bχ:OffsetPos) (gateFit:d≤(bχ:ℝ))
+      (gate:∀ p, ForcingJet J bχ univ univ (χ p) Cχ)
+      (innerGate:∀ p,tsupport (χ p)⊆I) (wideGate:∀ p,tsupport (χ p)⊆closedBall c (b:ℝ))
+      (src:Fin (L+1+1)→SchwartzMap X ((N₁.row c).ker→L[ℝ] ℂ)),
+    let G := F₁ ∘ (chart.symm : X → M)
+    let field := P.original slot
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let φ := fun _ : Unit => fun x => ξ (x-c)
+    let wave := fun _ : Unit => d^2
+    let w := Finsupp.single () (2:ℤ)
+    let phase := materialIntegerPhase w φ wave
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let cv := fun p => ordinaryReturnCovectors c d β phase (A p) (B p) (a p) (z p)
+    (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
+      P.ordinaryKernelAction slot c t 2 (A p.val) (B p.val) y q+
+        Complex.I*2*((sym (a p.val y) q : ℂ)+Complex.I*(sym (z p.val y) q : ℂ)) =
+          src p.castSucc y q) →
+    (∀ (p:Fin (L+1)) y (q:(N₁.row c).ker),
+      let x := c+d • y
+      let Q := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+      (homogeneousStress N₁.stress G (fun v => χ p.val v • (cv p.val v).1) x Q : ℂ)+
+        Complex.I*(homogeneousStress N₁.stress G (fun v => χ p.val v • (cv p.val v).2) x Q : ℂ) =
+          phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) →
+    ∀ (p:Fin (L+1)) (q:(N₁.row c).ker) (y:X) (k l:ℕ), k≤J → l≤J →
+      let x := fun v : X ↦ c+d • v
+      let pos := P.ordinaryOffsetSymbols slot c t q 1
+      let neg := P.ordinaryOffsetSymbols slot c t q (-1)
+      let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 (A p.val)
+      let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 (B p.val)
+      let rect := ordinarySchwartzRectangle n J (A p.val)+ordinarySchwartzRectangle n J (B p.val)
+      let axis := EuclideanSpace.basisFun (Fin n) ℝ
+      let read := fun i => mixedStressCovector tensor ξ (InnerProductSpace.toDual ℝ X (axis i))
+      let drift := fun (g:SchwartzMap X (StrongDual ℝ X)) v =>
+        χ p.val (x v) * mixedStressCovector tensor ξ (g v)
+          (metricKernelProjection (N₁.metric (x v)) (N₁.row (x v)) q.val-q.val)
+      let driftPrice := fun (g:SchwartzMap X (StrongDual ℝ X)) i =>
+        (2:ℝ)^J*((max 1 (d/(bχ:ℝ)))^J*Cχ)*
+          (‖read i‖*((2:ℝ)^J*MP*(d/(b:ℝ))*‖axis i‖*∑ s ∈ Finset.range (J+1),
+            (SchwartzMap.seminorm ℝ k s g+SchwartzMap.seminorm ℝ (k+1) s g)))
+      src p.succ y q = -P.ordinaryDoubleKernelRemainder slot c y t q d
+          (A p.val) (B p.val) (a p.val) (z p.val) (χ p.val) ∧
+        (1+‖y‖)^k*‖iteratedFDeriv ℝ l (fun v ↦ (χ p.val (x v):ℂ)*(rem₁ v+rem₂ v)) y‖≤
+          (2:ℝ)^l*Cχ*((d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^J*(K*‖q.val‖)*rect) ∧
+        ∀ g : SchwartzMap X (StrongDual ℝ X), ‖y‖^k*‖iteratedFDeriv ℝ l (drift g) y‖ ≤
+          (∑ i, driftPrice g i)*‖q.val‖ := by
+  obtain ⟨K,kn,taylor⟩ := exists_ordinary_offset_wide_room_of_geometry
+    (M:=M) (dim₀:=dim₀) tensor met positive J cG G₀ R₀ R_B V ν Fκ imm g0 r0 v0 ν0 cutNN
+  obtain ⟨MP,mn,complement⟩ := exists_material_ordinary_complement_rectangle
+    (M:=M) (qFrame:=dim₀) tensor met positive R₀ R_B r0 J first
+  refine ⟨K,MP,kn,mn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P stress std slot c hcP t fixed σpos σunit b F₀ E₀ O I
+    op hi hc inside visible κ support flat cut d hd fit small right frequency geo
+    L A B a z χ bχ gateFit gate innerGate wideGate src G field pt ξ β φ wave w phase sym cv complete path
+    p q y k l hk hl x pos neg rem₁ rem₂ rect axis read drift driftPrice
+  have value := P.ordinary_double_kernel_path_readback std slot c hcP t d hd L A B a z χ
+    (fun p ↦ contDiffOn_univ.mp (gate p).smooth) src complete path p y q
+  refine ⟨value,?_,?_⟩
+  · have buy := taylor P stress slot c t q fixed σpos σunit b F₀ E₀ op hi hc inside
+      (fun v hv ↦ P.inDomain (visible hv)) κ support flat cut d hd fit small right frequency geo
+    let D := (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)
+    have dNN : 0≤D := by dsimp only [D]; positivity
+    have rectNN : 0≤rect := by
+      change 0≤ordinarySchwartzRectangle n J (A p.val)+ordinarySchwartzRectangle n J (B p.val)
+      unfold ordinarySchwartzRectangle
+      exact add_nonneg (mul_nonneg (by positivity) (apply_nonneg _ _))
+        (mul_nonneg (by positivity) (apply_nonneg _ _))
+    have Kq := mul_nonneg kn (norm_nonneg q.val)
+    apply charged_double_taylor_cut_rectangle c d hd.le J (χ p.val) bχ gateFit Cχ _ ?_
+      (gate p.val) (innerGate p.val) rem₁ rem₂ k y ?_ l hl
+    · exact mul_nonneg (mul_nonneg (mul_nonneg dNN (by positivity)) Kq) rectNN
+    · intro hit
+      have now := buy (A p.val) (B p.val) k hk l hl y hit
+      refine ⟨now.1,now.2.1,?_⟩
+      intro s hs
+      have raw := (buy (A p.val) (B p.val) k hk s hs y hit).2.2
+      exact raw.trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hs) dNN) Kq) rectNN)
+  · intro g
+    exact complement P stress b O (closedBall c (b:ℝ)) b cG G₀ F₀ E₀ op
+      (convex_closedBall c _) inside visible (fun v _ ↦ congrFun fixed v) small
+      (geo.lower (show J≤J+2 by omega)) slot c (mem_closedBall_self b.property.le) t d hd fit
+      (χ p.val) bχ Cχ (gate p.val) (wideGate p.val) g k q y l hl
+
+#print axioms exists_ordinary_double_tape_room_receipts
 
 end PaidWideOrdinaryOffsets
 
