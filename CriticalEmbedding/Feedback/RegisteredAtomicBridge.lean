@@ -229,6 +229,103 @@ theorem atomic_sampling_loss_congr
 
 #print axioms atomic_sampling_loss_congr
 
+/-- Recover the exponent table from the actual native prepaid book.
+The word loss is proved by its paid return; no geometric amplitude
+coefficient is equated to its numerical specialization. -/
+private theorem prepaid_loss_book_exact
+    (R : Fin 3 → MixedInverseRates) (U : NativeGridSeedCosts) :
+    let B := book₀ R U
+    let N := nativeRegisteredReturnLossBook n r m U.primary.loss U.primaryCount.loss
+      (U.mean 0).loss (U.mean 1).loss
+    (∀ i,(B.1 i).loss=N.1 i) ∧ ∀ i,(B.2 i).loss=N.2 i := by
+  intro B N
+  let word : Fin 2 → ℝ≥0 := fun i =>
+    (prepaidGridReturn (κ:=Reg) («ι»:=I) (q:=q) (M:=M) j dual basis
+      (R i.castSucc).buffered (quarticFeedbackBase m d₀ i.castSucc) d₀
+      ((prices₀ U).det i.castSucc)).2.loss
+  have wt (i:Fin 2) : word i = ((quarticFeedbackBase m d₀ i.castSucc+2:ℕ):ℝ≥0) :=
+    (prepaidGridReturn_spec (κ:=Reg) («ι»:=I) (q:=q) (M:=M) j dual basis
+      (R i.castSucc).buffered (quarticFeedbackBase m d₀ i.castSucc) d₀
+      ((prices₀ U).det i.castSucc)).2
+  let p := U.primary.loss
+  let c := U.primaryCount.loss
+  let pair := fun a b : ℝ≥0 => max (0+a+b) (0+b+a)
+  let both := fun a : ℝ≥0 => (0+0)+max a a
+  let recost := fun (i : ℕ) (old x w : ℝ≥0) => max old ((0+(i:ℝ≥0)*c)+(0+(x+w)))
+  have f₀ : (B.1 0).loss=N.1 0 := rfl
+  have v₁ : (B.2 1).loss=N.2 1 := by
+    change recost 2 (U.mean 0).loss (B.1 0).loss (word 0) =
+      recost 2 (U.mean 0).loss (N.1 0) _
+    rw [f₀,wt 0]
+  have f₁ : (B.1 1).loss=N.1 1 :=
+    congrArg (fun z => both (pair p z)) v₁
+  have v₂ : (B.2 2).loss=N.2 2 := by
+    change recost 3 (U.mean 1).loss (B.1 1).loss (word 1) =
+      recost 3 (U.mean 1).loss (N.1 1) _
+    rw [f₁,wt 1]
+  have f₂ : (B.1 2).loss=N.1 2 :=
+    congrArg₂ (fun y z => both (max (pair p z) (0+y+y))) v₁ v₂
+  exact ⟨by intro i; fin_cases i; exact f₀; exact f₁; exact f₂,
+    by intro i; fin_cases i; rfl; exact v₁; exact v₂⟩
+
+/-- The Q232 physical sampler, including its determinant exponent, is
+the numerical two-tier sampler on the same locked count loss. -/
+theorem atomic_sampling_eq_native_registered_two_tier (offer : RegisteredAtomicTier basis) :
+    atomicSampling (q:=q) j dual basis atlas geo r offer =
+      nativeRegisteredTwoTierSampling n r (samplingGrade r) offer.L_cnt := by
+  let c := offer.L_cnt
+  let m := samplingGrade r
+  let d := nativeGridFeedbackDepth n r
+  let U := twoTierBaseCost n r m offer.C_prim offer.C_cnt c offer.C_mean0 offer.fee offer.hfee
+  let R := offer.rawRates
+  have exactInventory (x₀ x₁ P : ℝ≥0) :
+      nativeGridParameterLoss (κ:=Reg) («ι»:=I) (q:=q) (M:=M) j dual basis r m
+        (fun i => (R i).buffered)
+        ((twoTierCost₂ (q:=q) j dual basis atlas geo r m R U x₀ x₁ P).physicalAtlasPrices
+          atlas geo.window geo.closed geo.inside r m) (nativeGridCountRate I n) =
+      nativeRegisteredTwoTierLoss n r m c := by
+    let A := historyFineReturnBook U 0 x₀
+    let B := historyFineReturnBook A 1 x₁
+    let C := twoTierCost₂ (q:=q) j dual basis atlas geo r m R U x₀ x₁ P
+    let p := c + ((quarticFeedbackOrder m d : ℕ) : ℝ≥0)
+    let w : ℝ≥0 := ((8*(quarticFeedbackBase m d 0+3):ℕ):ℝ≥0)
+    let N := nativeRegisteredReturnLossBook n r m p c 0 w
+    have u := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R U
+    have a := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R A
+    have b := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R B
+    have l_A₁ : (A.mean 1).loss=w := rfl
+    have l_A₀ : (A.mean 0).loss=0 := by simp [A,historyFineReturnBook,U,twoTierBaseCost]
+    have l_B₀ : (B.mean 0).loss=0 := by simpa [B,historyFineReturnBook] using l_A₀
+    have l_B₁ : (B.mean 1).loss=w := by simpa [B,historyFineReturnBook] using l_A₁
+    have base₁ := u.1 2
+    have mid₁ := a.2 1
+    have last₂ := b.2 2
+    dsimp only at base₁ mid₁ last₂
+    rw [l_A₀,l_A₁] at mid₁
+    rw [l_B₀,l_B₁] at last₂
+    have hC₀ : (C.mean 0).loss = max (N.2 1) (p+(N.1 2/2+1)) := by
+      simp only [C,twoTierCost₂,if_pos rfl,twoTierAuxPrimaryLoss,twoTierTightLoss]
+      rw [mid₁,base₁]
+    have hC₁ : (C.mean 1).loss = max (N.2 2) w := by
+      simp only [C,twoTierCost₂,show (1:Fin 2)≠0 by decide,if_false]
+      rw [last₂]
+    have paid := prepaid_loss_book_exact (q:=q) j dual basis atlas geo r m R C
+    funext i
+    have e := paid.1 i
+    dsimp only at e
+    rw [hC₀,hC₁] at e
+    change ((i.val+2:ℕ):ℝ)*(c:ℝ)+(((book₀ R C).1 i).loss:ℝ) = _
+    rw [e]
+    rfl
+  unfold atomicSampling
+  try dsimp only
+  apply congrArg (fun x : Fin 3 → ℝ =>
+    physicalSamplingParameters n r (feedbackLossTotal Finset.univ x)
+      (feedbackLossTotal_nonneg Finset.univ x))
+  apply exactInventory
+
+#print axioms atomic_sampling_eq_native_registered_two_tier
+
 /-- The count loss is determined by the finite spectral calibration, not
 by the number of selected cells or the size of the W1 velocities. -/
 def calibratedCountLoss {J : Type*} [Fintype J] (n : ℕ) (dv : J → ℕ) (power : J → Pos) : ℝ≥0 :=
