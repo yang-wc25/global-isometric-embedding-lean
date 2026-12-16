@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49719277494",
+  "timestamp_utc": "2026-12-16T05:18:42Z",
+  "commit_sha": "4048a166b8d348400f47e7465f95e9543eee8d2b",
+  "worker_session": "gh-actions-49719277494",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.TerminalPairedParameters"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_early_open_signed_owner",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_early_paired_parameter_windows",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_parameter_kernel_graph",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_same_book_parameter_partition_prices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_paired_templates_of_same_book",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_open_kernel_stress_rays",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_prepaid_signed_ray_collar"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/TerminalPairedParameters.lean": {
+      "bytes": 24599,
+      "git_blob_sha": "34c635381d13fb275db4a08f593e4f7cef127007"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2408.41,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.TerminalPairedParameters",
+      "exit_code": 124,
+      "duration_sec": 2400.11,
+      "output_bytes": 2383067
+    }
+  ]
+}
