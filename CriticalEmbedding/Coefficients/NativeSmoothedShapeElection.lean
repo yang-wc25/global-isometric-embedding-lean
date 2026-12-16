@@ -3267,6 +3267,32 @@ def OriginalSpatialSiteRoom.dividedGaussian (order:ℕ) :
     offsets:=G.offsets,radius:=G.radius,plan:=G.plan,shrink:=G.shrink,order:=G.order }
 
 
+/-- The native divided family carries the same ground mark that is
+consumed by the return, including both covectors and both Hessian
+forms. The cutoff is removed only on its original active ball. -/
+theorem OriginalSpatialSiteRoom.divided_mark_at_return
+    (order:ℕ) (j:Fin R.packet.count) (θ:R.packet.commonBody) (z:R.active) (d:ℝ) :
+    let G:=R.dividedGaussian part₀ regular cc inside order
+    let field:=R.packet.original j
+    let p:=(z.val,field.offset z.val+R.packet.samplingRadius • (R.packet.key j θ).val)
+    let mk:PolynomialMark (Fin 1) n (criticalDim n):=(G.menu j).mark θ (d,z.val)
+    let β:=field.angular.right p
+    let H:=field.angular.hessian p
+    mk.frequency=field.frequency p ∧
+      mk.damping=markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
+      mk.chirp=markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM ∧
+      mk.realCoeff 0=R.normal.groundVector z.val mk.frequency (β 0) ∧
+      mk.imagCoeff 0=R.normal.groundVector z.val mk.frequency (β 1) := by
+  intro G field p mk β H
+  have same : mk=R.packet.sheetPolynomial j 1 p d := by
+    change R.packet.sheetPolynomial j (R.ground.gate z.val) p d=_
+    rw [(R.ground.plateau z.val (subset_closure z.property)).eq_of_nhds]
+  rw [same]
+  refine ⟨?_,?_,?_,?_,?_⟩ <;>
+    simp only [MaterialHaarRoom.sheetPolynomial,one_smul] <;> rfl
+
+#print axioms OriginalSpatialSiteRoom.divided_mark_at_return
+
 /-- The two frequencies are evaluated on the same mark of the same divided
 Gaussian family. Both transition derivatives appear because the chart can
 move between the physical lattice site and the registered reference. -/
@@ -25550,6 +25576,34 @@ theorem radialMomentCommonRead_law {k:ℕ} {H₀:Type*} (sheet:Fin k→H₀) (ac
       (compactMaterialHaar K (Measure.pi (fun j=>law (sheet j) (actual j)))) := by
   subst actual
   exact MeasurePreserving.id _
+
+/-- The rule on the native material product has the same nodes and
+weights as the registered rule. Changing the arity index does not
+solve the moment system twice or exchange the angular measure. -/
+def RadialFixedMomentPacket.original_common_rule {k:ℕ} {H₀:Type*}
+    (sheet:Fin k→H₀) (actual old:Fin k→ℕ) (selected:actual=fun j=>old j+1)
+    {degree slots:ℕ} (packet:RadialFixedMomentPacket old degree slots) :
+    let law:=nativeRadialLaws (H:=H₀) (fun _ k=>(volume:Measure (NativeMarkSource 96 k)))
+    let K:=materialProductBody actual (fun j=>
+      nativeRadialBodies (fun (_:H₀) k=>nativeSamplingUnitBall k) (sheet j) (actual j))
+    let ν:=compactMaterialHaar K (Measure.pi (fun j=>law (sheet j) (actual j)))
+    let V:=(j:Fin k)→NativeMarkSource 96 (actual j)
+    PositiveMomentRule (samplingProbability ν)
+      (polynomialMoments (polynomialMomentExponent (σ:=Fin (finrank ℝ V)) degree)
+        (fun θ:K => (Module.finBasis ℝ V).equivFun θ.val)) slots := by
+  subst actual
+  exact packet.rule
+
+theorem RadialFixedMomentPacket.original_common_rule_node_weight {k:ℕ} {H₀:Type*}
+    (sheet:Fin k→H₀) (actual old:Fin k→ℕ) (selected:actual=fun j=>old j+1)
+    {degree slots:ℕ} (packet:RadialFixedMomentPacket old degree slots) :
+    let rule:=packet.original_common_rule sheet actual old selected
+    rule.node=(radialMomentCommonRead sheet actual old selected) ∘ packet.rule.node ∧
+      rule.weight=packet.rule.weight := by
+  subst actual
+  exact ⟨rfl,rfl⟩
+
+#print axioms RadialFixedMomentPacket.original_common_rule_node_weight
 
 /-- Reading the original purchased sheet succession preserves the entire product
 measure, including the independent radial interval in each selected sheet. -/
