@@ -5490,6 +5490,47 @@ theorem feedbackComponents_of_terminal_solve
   · exact fourth
 
 #print axioms feedbackComponents_of_terminal_solve
+
+/-- These are the normalized coefficients used to fund the observed
+blocks, not the raw fees of the four constructions. The raw fees are
+spent in their corresponding entry bounds before the state is selected. -/
+def registeredNativeComponentSlots : Fin 4 → ℝ≥0 :=
+  Fin.cases 1 (fun _ ↦ 5)
+
+/-- Consume the exact witnessed primary, quadratic, cubic and terminal
+fields at the predeclared normalized rates. Different already-paid
+quadratic and cubic books do not change the returned weights or clocks. -/
+theorem feedbackComponents_of_paid_native_terminal
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (raw₂ raw₃ : Fin 3 → MixedInverseRates) (cost₂ cost₃ : NativeGridSeedCosts)
+    {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃]
+    (U : MixedPhysicalWeight κ n M)
+    (first : QuarticComponentSolve site.chart site.obs 0 0 site.reference m
+      (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1 {U.weight})
+    (second : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₂ cost₂ U U U 0 C₂)
+    (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw₃ cost₃ U second.output U 1 C₃)
+    (last : QuarticWeight n M)
+    (fourth : QuarticComponentSolve (site.withMaterialPhases phase wave).chart
+      (site.withMaterialPhases phase wave).obs 3
+      (mixedLowerForcing (site.withMaterialPhases phase wave).demand U.weight
+        second.output.weight third.output.weight 2)
+      (site.withMaterialPhases phase wave).reference m (Real.sqrt site.amplitude) site.σ
+      site.amplitude site.δ 5 5 {last}) :
+    ∃ parts : FeedbackComponentWeights (site.withMaterialPhases phase wave) m
+      registeredNativeComponentSlots registeredNativeComponentSlots,
+      parts.weights = ![U.weight,second.output.weight,third.output.weight,last] := by
+  apply feedbackComponents_of_fixed_weights
+  intro i
+  fin_cases i
+  · exact first
+  · exact second.solve
+  · exact third.solve
+  · exact fourth
+
+#print axioms feedbackComponents_of_paid_native_terminal
+
 end CriticalEmbedding.Convergence
 end
 
@@ -6817,6 +6858,42 @@ theorem buy_quadratic_split_entry
     (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) nn).trans enough,
     used.trans (min_le_right _ _)⟩
 
+
+/-- The registered mixed normalization bill is spent before choosing a site
+or its Fourier partition. The tariff uses all three actual raw inverse and
+seed-table prices and the booked primary count. -/
+theorem buy_prepaid_split_discounts
+    (atlas₀ : BufferedScalarAtlas «ι» n M) (win₀ : MixedPriceGeometry atlas₀)
+    (r m : ℕ) (raw : Fin 3→MixedInverseRates) (K : NativeGridSeedCosts) :
+    let depth:=nativeGridFeedbackDepth n r
+    let rates:=fun i:Fin 3↦(raw i).buffered
+    let prices:=K.physicalAtlasPrices atlas₀ win₀.window win₀.closed win₀.inside r m
+    let par:=pricedGridParameters (κ:=κ) (q:=q) j β basis atlas₀ win₀ r m raw K
+    let booked:=prepaidGridRates (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis r m depth rates prices
+      (nativeGridCountRate «ι» n) par
+    let early:=earlyMixedWeightPrices (κ:=κ) (q:=q) j β basis atlas₀ win₀ m depth rates booked
+      K.primaryCount.coefficient
+    let amount:=∑ i:Fin 3,((early i).1^2+(early i).2^2)
+    ∃ enter:{v:ℝ // 0<v},(enter:ℝ)≤1 ∧
+      ∀ h:ℝ,0<h→h≤(enter:ℝ)→
+       ∀ c gain:ℝ,c≤amount→(1/40:ℝ)≤gain→c*h^gain≤1 := by
+  intro depth rates prices par booked early amount
+  have nn : 0≤amount := Finset.sum_nonneg fun i _=>add_nonneg (sq_nonneg _) (sq_nonneg _)
+  let cap:=fixedSourceThreshold amount (1/40:ℝ) 1
+  have gate:=fixedSourceThreshold_spec nn (by norm_num : (0:ℝ)<1/40) zero_lt_one
+  refine ⟨⟨cap,gate.1⟩,gate.2.1.le,?_⟩
+  intro h hp entered c gain paid above
+  have hOne:h≤1:=entered.trans gate.2.1.le
+  have spent : amount*h^(1/40:ℝ)≤1 := by
+    simpa only [one_mul,mul_one,pow_one,mul_comm] using
+      gate.2.2 h 1 hp entered one_pos le_rfl 1 le_rfl amount nn le_rfl
+  calc
+    _≤amount*h^gain:=mul_le_mul_of_nonneg_right paid (Real.rpow_nonneg hp.le _)
+    _≤amount*h^(1/40:ℝ):=mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hp hOne above) nn
+    _≤1:=spent
+
+#print axioms buy_prepaid_split_discounts
 
 theorem exists_quadratic_split_on_original_entry
     (mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m₀ rawRates cost U U U 0)
