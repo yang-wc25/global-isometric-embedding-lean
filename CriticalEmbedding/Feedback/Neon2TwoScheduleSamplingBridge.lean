@@ -1637,6 +1637,75 @@ private theorem scheduled_common_sources
       (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth 2))
       (mkWord l hmany hmass ⟨y,hy,htouch⟩)
 
+/-- A returned lower field does not acquire new primary letters on its support.
+The condition is on its actual two real fields, not on the whole solving cell. -/
+def SignedLeftSupport (site : MixedPhysicalSite Reg L n M)
+    {U : MixedPhysicalWeight Reg n M} (cover : MixedPrimaryCover site U)
+    (W : MixedPhysicalWeight Reg n M) (degree : ℕ) : Prop :=
+  W.hasLetterOrder degree ∧
+    ∀ a, ∀ p ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a),
+      ∀ j ∈ (W.label a).support, ∃ b, cover.primary b = j ∧
+        p ∈ (site.chart (cover.source b)).symm '' cover.body b
+
+private theorem signed_selected_left_contact
+    (site : MixedPhysicalSite Reg L n M) (U V Z : MixedPhysicalWeight Reg n M)
+    (cover : MixedPrimaryCover site U) (i : Fin 3)
+    (hV : 1 ≤ i.val → SignedLeftSupport site cover V 2)
+    (hZ : 2 ≤ i.val → SignedLeftSupport site cover Z 3)
+    (o : L) {pal : Finset Reg} {mask : Set X} {l : Reg →₀ ℤ}
+    (selected : l ∈ selectedReturnWordSet pal (i.val + 2) mask (site.forcing U V Z i o)) :
+    ∃ z ∈ mask, ∀ j ∈ l.support, ∃ b, cover.primary b = j ∧
+      (site.chart o).symm z ∈ (site.chart (cover.source b)).symm '' cover.body b := by
+  classical
+  obtain ⟨_,_,_,z,hz,u,v,folded⟩ := selectedReturnWordSet_spec selected
+  let p := (site.chart o).symm z
+  let B := {p}
+  let P := occupiedFeedbackPalette U V Z i B
+  have native := occupied_integer_feedback site U V Z i cover.hasLetterOrder
+    (fun h => (hV h).1) (fun h => (hZ h).1) B o z u v (by simp [B,p])
+  have word : l ∈ integerPrimaryWords P (i.val + 2) := by
+    by_contra absent
+    have opposite : -l ∉ integerPrimaryWords P (i.val + 2) := fun yes =>
+      absent (by simpa using integerPrimaryWords_neg yes)
+    obtain ⟨p₁,q₁⟩ := native _ absent
+    obtain ⟨p₂,q₂⟩ := native _ opposite
+    have present := (foldedIntegerSource_ne_zero_iff _ _).1 folded
+    simp [p₁,p₂,q₁,q₂] at present
+  have primary (a : Fin U.weight.count) (x : M)
+      (here : x ∈ tsupport (U.weight.realField a) ∪ tsupport (U.weight.imagField a))
+      (j : Reg) (key : j ∈ (U.label a).support) :
+      ∃ b, cover.primary b = j ∧ x ∈ (site.chart (cover.source b)).symm '' cover.body b := by
+    refine ⟨a,?_,here.elim (fun h => cover.realBody a h) (fun h => cover.imagBody a h)⟩
+    by_contra ne
+    apply (Finsupp.mem_support_iff.mp key)
+    rcases cover.label a with h | h
+    · rw [h,Finsupp.single_eq_of_ne (Ne.symm ne)]
+    · rw [h,Finsupp.single_eq_of_ne (Ne.symm ne)]
+  refine ⟨z,hz,?_⟩
+  intro j hj
+  have used : j ∈ occupiedFeedbackPalette U V Z i B := (integerPrimaryWords_support_mass word).1 hj
+  have atKey (W : MixedPhysicalWeight Reg n M)
+      (preserve : ∀ a, ∀ x ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a),
+        ∀ l ∈ (W.label a).support, ∃ b, cover.primary b = l ∧
+          x ∈ (site.chart (cover.source b)).symm '' cover.body b)
+      (hit : j ∈ W.occupiedLetters B) :
+      ∃ b, cover.primary b = j ∧ p ∈ (site.chart (cover.source b)).symm '' cover.body b := by
+    obtain ⟨a,ha,key⟩ := Finset.mem_biUnion.mp hit
+    obtain ⟨x,hx,live⟩ := (Finset.mem_filter.mp ha).2
+    have same : x = p := hx
+    subst x
+    exact preserve a p live j key
+  unfold occupiedFeedbackPalette at used
+  rcases Finset.mem_union.mp used with uv | hz'
+  · rcases Finset.mem_union.mp uv with hu | hv
+    · exact atKey U primary hu
+    · split_ifs at hv with yes
+      · exact atKey V (hV yes).2 hv
+      · simp at hv
+  · split_ifs at hz' with yes
+    · exact atKey Z (hZ yes).2 hz'
+    · simp at hz'
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxRecDepth 5000 in
 set_option synthInstance.maxSize 4096 in
@@ -1849,9 +1918,11 @@ theorem twoSchedule_signed_room_carriers_with_old_and_contact
         Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates 1) (kernels 1)
           (quarticFeedbackSourceOrder m₀ depth 1) o l z
           (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det)))) ∧
-      (∀ (i : Fin 3) (l : Reg →₀ ℤ), 2 ≤ l.support.card → (∑ a ∈ l.support, |(l a : ℝ)|) ≤ 4 →
-        (∃ y ∈ mask, ∀ j ∈ l.support, ∃ a, coverU.primary a = j ∧
-          (site.chart o).symm y ∈ (site.chart (coverU.source a)).symm '' coverU.body a) →
+      (∀ (i : Fin 3) (V Z : MixedPhysicalWeight Reg n M),
+        (1 ≤ i.val → SignedLeftSupport site coverU V 2) →
+        (2 ≤ i.val → SignedLeftSupport site coverU Z 3) →
+        ∀ l ∈ selectedReturnWordSet palU (i.val + 2) mask (site.forcing U V Z i o),
+        2 ≤ l.support.card →
         Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis (rawRates i) (kernels i)
           (quarticFeedbackSourceOrder m₀ depth i) o l z
           (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det))) ∧
@@ -2086,8 +2157,11 @@ theorem twoSchedule_signed_room_carriers_with_old_and_contact
     refine ⟨(scheduled_common_sources (k := k) site U emptyR coverU vacant o palU ∅ mask
       hMaskIn tensor dual basis request quote m₀ depth z (materialGridRadius n mesh)
       (e + 2 * par.β) (materialCenterReserve h par.detLoss det) early).1, ?_⟩
-    intro i l many mass common
-    obtain ⟨y, hy, touch⟩ := common
+    intro i V Z hV hZ l selected many
+    have mass : (∑ a ∈ l.support, |(l a : ℝ)|) ≤ 4 :=
+      (selectedReturnWordSet_spec selected).2.2.1.trans
+        (by exact_mod_cast (show i.val + 2 ≤ 4 by omega))
+    obtain ⟨y, hy, touch⟩ := signed_selected_left_contact site U V Z coverU i hV hZ o selected
     exact Nonempty.map
       (materialGridCarrierSource_lower_order (quarticFeedbackSourceOrder_le m₀ depth i))
       (early l many mass ⟨y, hy, fun b hb => Or.inl (touch b hb)⟩)
