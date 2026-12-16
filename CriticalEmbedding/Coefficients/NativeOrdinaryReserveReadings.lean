@@ -39,6 +39,12 @@ local notation "Tang" => (plane ⊓ p.ker : Submodule ℝ X)
 local notation "Two" => (Fin 2 → ℝ)
 local notation "Rows" => (Two →ₗ[ℝ] Matrix I (Fin 2) ℝ)
 
+private theorem transfer_reserve {P V P' V' : ℝ × ℝ → Rows}
+    {b : Fin 2 → Two} {g : ℝ × ℝ → Prop} {r : ℝ}
+    (hp : P = P') (hv : V = V') (h : OriginalOpeningReserve P V b g r) :
+    OriginalOpeningReserve P' V' b g r :=
+  hp ▸ hv ▸ h
+
 set_option maxHeartbeats 900000 in
 /-- Buy the gain radius and the interval simultaneously. The witness on
 the central axis uses the same ordered stresses as the elected high group. -/
@@ -95,9 +101,14 @@ theorem reserve_of_physical_opening
                let F := columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1))
                9 ≤ ((phaseRowGram T F).map Complex.re).rank ∧
                  ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms T F i v)) := by
-    dsimp only [e₂,T₀,V₀,ref]
-    rw [(high 0).1, (high 1).1, (high 0).2, (high 1).2]
-    exact good
+    let wins := fun z : (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ) =>
+      let T := columnsOfRealImag (z.1 0) (z.1 1)
+      let F := columnsOfRealImag (z.2 0) (z.2 1)
+      9 ≤ ((phaseRowGram T F).map Complex.re).rank ∧
+        ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms T F i v)
+    have eq : (fun i => T₀ (e₂ i), fun i => V₀ (e₂ i)) = pair :=
+      Prod.ext (funext fun i => (high i).1) (funext fun i => (high i).2)
+    exact Eq.mpr (congrArg wins eq) good
   obtain ⟨d₂,hd₂,a,c₀,c₁,ind,cross⟩ := elect_original_crossing_rows T₀ V₀ rank
   let oriented : Fin 2 → Two := ![Pi.single 0 (1:ℝ),d₂]
   obtain ⟨ψ,r,l,center,centralL,nearby⟩ := openRows a c₀ c₁ ind
@@ -129,8 +140,7 @@ theorem reserve_of_physical_opening
   refine ⟨ψ,r,l,d₂,hd₂,center,a,c₀,c₁,rr,gain,ind,hrr,pg,low,⟨axis,frameBall⟩,?_⟩
   intro α hα
   change OriginalOpeningReserve (fun y => (tab y).1) (fun y => (tab y).2) oriented _ (min α rr)
-  rw [← peq,← veq]
-  refine buy _ ?_ α hα
+  refine transfer_reserve peq veq (buy _ ?_ α hα)
   have zero : ψ ((0,0):ℝ × ℝ) = 0 := by
     apply Subtype.ext
     have h : u + ((ψ ((0,0):ℝ × ℝ)):X) = u + (0:X) := by
