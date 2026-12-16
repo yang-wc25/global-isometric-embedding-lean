@@ -221,46 +221,42 @@ theorem native_original_chart_energy_on
     Continuous E ∧ (∀ x (v : Str),v≠0 → 0<E (x,v)) ∧
       ∀ x (v : Str) (r : ℝ), E (x,r • v)=r*r*E (x,v) := by
   intro E
-  obtain ⟨J,read⟩ := native_room_fixed_stress_coordinates (b:=b) material c
-  let T := trivializationAt (SymmetricSquare Model) (fun x : M => Old x) c
-  have base (x : X) : foot x∈T.baseSet := spectral_stress_base (source x)
-  let s := fun z : X×Str => TotalSpace.mk' (SymmetricSquare Model) (foot z.1)
-    ((originalChartTensorEquiv (M:=M) (n:=n) material (source z.1)).symm z.2)
-  let e := NativeStress.coordinateEquiv b
-  let f := fun z : X×Str => (foot z.1,e.symm (J z.2))
-  have reps (z : X×Str) : T (s z)=f z := by
-    have src : s z∈T.source := T.mem_source.mpr (base z.1)
-    apply Prod.ext (T.coe_fst src)
-    let tr := T.continuousLinearEquivAt ℝ (foot z.1) (base z.1)
-    change tr ((originalChartTensorEquiv (M:=M) (n:=n) material (source z.1)).symm z.2)=e.symm (J z.2)
-    rw [←read (foot z.1) (source z.1) z.2]
-    change tr (tr.symm (e.symm (J z.2)))=e.symm (J z.2)
-    exact tr.apply_symm_apply _
-  have back : T.toOpenPartialHomeomorph.symm ∘ f=s := by
-    funext z
-    change T.toOpenPartialHomeomorph.symm (f z)=s z
-    rw [←reps]
-    exact T.left_inv (T.mem_source.mpr (base z.1))
-  have cont : Continuous s := by
-    rw [←back]
-    have cf' : Continuous f :=
-      (cf.comp continuous_fst).prodMk
-        (e.symm.continuous.comp (J.toContinuousLinearEquiv.continuous.comp continuous_snd))
-    apply continuous_iff_continuousAt.mpr
-    intro z
-    have member : f z∈T.target := T.mem_target.mpr (base z.1)
-    exact (T.toOpenPartialHomeomorph.symm.continuousOn.continuousAt
-      (T.toOpenPartialHomeomorph.open_target.mem_nhds member)).comp cf'.continuousAt
-  refine ⟨(originalStressEnergy_continuous g).comp cont,?_,?_⟩
+  obtain ⟨J,frame⟩ := native_room_fixed_stress_coordinates (b:=b) material c
+  let j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare Model :=
+    (NativeStress.coordinateEquiv b).symm.toLinearEquiv
+  let T := chartMaterialStressFrame j b c
+  let L := J.trans T
+  let pos₀ := fun x : X => extChartAt IM c (foot x)
+  let coord := fun z : X×Str => (pos₀ z.1,L z.2)
+  let read := nominalChartEnergy b c j g
+  have inChart (x : X) : pos₀ x ∈ (extChartAt IM c).target :=
+    (extChartAt IM c).map_source (source x)
+  have idAt (x : X) (v : Str) : E (x,v) = read (pos₀ x,L v) := by
+    have same : (originalChartTensorEquiv j (source x)).symm (L v) =
+        (originalChartTensorEquiv material (source x)).symm v := by
+      rw [chartMaterialStressFrame_inverse j b (source x)]
+      change originalStressFrame b c (foot x) (source x) (T.symm (T (J v)))=_
+      rw [T.symm_apply_apply]
+      exact frame (foot x) (source x) v
+    have eq := nominalChartEnergy_original b c j g (foot x) (source x) (L v)
+    rw [same] at eq
+    exact eq.symm
+  refine ⟨?_,?_,?_⟩
+  · have cc : Continuous pos₀ :=
+      (continuousOn_extChartAt (I:=IM) c).comp_continuous cf source
+    have reg : Continuous coord :=
+      (cc.comp continuous_fst).prodMk (L.toContinuousLinearEquiv.continuous.comp continuous_snd)
+    have cr : Continuous (read ∘ coord) :=
+      (nominalChartEnergy_continuousOn b c j g).comp_continuous reg
+        (fun z => ⟨inChart z.1,Set.mem_univ _⟩)
+    have eq : E=read ∘ coord := funext (fun z => idAt z.1 z.2)
+    exact eq.symm ▸ cr
   · intro x v hv
-    apply stressMetricForm_pos
-    exact fun h => hv ((originalChartTensorEquiv (M:=M) (n:=n) material (source x)).symm.injective (h.trans (map_zero _).symm))
+    rw [idAt]
+    exact (nominalChartEnergy_quadratic b c j g (inChart x) (L v)).1 (L.map_ne_zero_iff.mpr hv)
   · intro x v r
-    dsimp only [E]
-    rw [map_smul]
-    change stressMetricCLM g (foot x) (r • _) (r • _)=r*r*stressMetricCLM g (foot x) _ _
-    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
-    ring
+    rw [idAt,idAt,map_smul]
+    exact (nominalChartEnergy_quadratic b c j g (inChart x) (L v)).2 r
 
 #print axioms native_original_chart_energy_on
 
