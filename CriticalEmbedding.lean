@@ -9534,7 +9534,19 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
                NativePacketBound (site.chart o) z (m+2) site.δ
                  ((replacement a).realField (slot a)) (move o z a)) ∧
            QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt h) site.σ h site.δ 1 1
-             {(chargedReturnedPrimary replacement slot).weight}) := by
+             {(chargedReturnedPrimary replacement slot).weight} ∧
+           (∀ (phase':Key→M→ℝ) (wave':Key→ℝ),
+             let Q:=chargedReturnedPrimary replacement slot
+             let ix:Fin Q.weight.count≃Address:=(Fintype.equivFin Address).symm
+             ∃ cover : MixedPrimaryCover (site.withMaterialPhases phase' wave') Q,
+               (∀ a,cover.primary a=Sum.inl a.val ∧
+                 cover.source a=owner (ix a).1.1.val ∧
+                 (site.chart (cover.source a)).symm '' cover.body a=support (ix a).1 ∧
+                 support (ix a).1⊆site.window (cover.source a) ∧
+                 ContMDiff IM 𝓘(ℝ,Y) ∞ (Q.weight.imagField a) ∧
+                 Q.weight.wavelength a=(d:ℝ)^2) ∧
+               (cover.countRate:ℝ)=(((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n) ∧
+               (cover.loss:ℝ)=2*(n:ℝ)*par.β)) := by
   intro inverse action
   obtain ⟨cost,nn,tapes⟩ :=
     installedBank.prepaid_charged_node_kernel_tapes floor cap lower upper
@@ -10448,7 +10460,79 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape 
     exact charged_returned_primary_component site m replacement slot
       (fun a↦by rw [exactWave a]; exact (sq_pos_of_pos d.property).ne')
       move error native strain movement comparison
-  refine ⟨?_,actualSigns,actualMotion,actualStageZero⟩
+  have actualCover (phase':Key→M→ℝ) (wave':Key→ℝ) :
+      let Q:=chargedReturnedPrimary replacement slot
+      let ix:Fin Q.weight.count≃Address:=(Fintype.equivFin Address).symm
+      ∃ cover : MixedPrimaryCover (site.withMaterialPhases phase' wave') Q,
+        (∀ a,cover.primary a=Sum.inl a.val ∧
+          cover.source a=owner (ix a).1.1.val ∧
+          (site.chart (cover.source a)).symm '' cover.body a=support (ix a).1 ∧
+          support (ix a).1⊆site.window (cover.source a) ∧
+          ContMDiff IM 𝓘(ℝ,Y) ∞ (Q.weight.imagField a) ∧
+          Q.weight.wavelength a=(d:ℝ)^2) ∧
+        (cover.countRate:ℝ)=(((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n) ∧
+        (cover.loss:ℝ)=2*(n:ℝ)*par.β := by
+    intro Q ix
+    let src := fun a:Fin Q.weight.count↦owner (ix a).1.1.val
+    let body := fun a:Fin Q.weight.count↦if keep (ix a).1 then
+      Metric.closedBall (c (ix a).1) (2*((d:ℝ)/(h^par.β))) else ∅
+    have supportEq (a:Fin Q.weight.count) :
+        (site.chart (src a)).symm '' body a=support (ix a).1 := by
+      by_cases ha:keep (ix a).1
+      · simp only [body,src,support,if_pos ha]
+      · simp only [body,src,support,if_neg ha,Set.image_empty]
+    let count : ℝ≥0 := countFee.toNNReal
+    let loss : ℝ≥0 := (2*(n:ℝ)*par.β).toNNReal
+    have countEq : (count:ℝ)=countFee :=
+      Real.coe_toNNReal _ (by dsimp only [countFee]; positivity)
+    have lossEq : (loss:ℝ)=2*(n:ℝ)*par.β :=
+      Real.coe_toNNReal _ (by positivity)
+    have countedCover (o:L) (z:X) :
+        ((activeIntegerPacketModes site.chart src body o z).card:ℝ)≤
+          (count:ℝ)*h^(-(loss:ℝ)) := by
+      let used := activeIntegerPacketModes site.chart src body o z
+      let native := Finset.univ.filter fun a:Address↦(site.chart o).symm z∈support a.1
+      have mapEq : used.map ix.toEmbedding=native := by
+        ext a
+        constructor
+        · intro ha
+          obtain ⟨l,hl,rfl⟩:=Finset.mem_map.mp ha
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
+          change (site.chart o).symm z∈support (ix l).1
+          rw [←supportEq l]
+          exact (Finset.mem_filter.mp hl).2
+        · intro ha
+          refine Finset.mem_map.mpr ⟨ix.symm a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,ix.apply_symm_apply a⟩
+          change (site.chart o).symm z∈(site.chart (src (ix.symm a))).symm '' body (ix.symm a)
+          rw [supportEq,ix.apply_symm_apply]
+          exact (Finset.mem_filter.mp ha).2
+      have cardEq : used.card=native.card := by rw [←mapEq,Finset.card_map]
+      have original := partition.charged_return_atom_count R par u d (step band) bumps partitionWidth
+        (spacing band) sheets slots counted thinRad (fun a↦decide (keep a))
+        (fun a aTrue↦target a (of_decide_eq_true aTrue)) ((site.chart o).symm z)
+      change (used.card:ℝ)≤_
+      rw [cardEq,countEq,lossEq]
+      simpa only [native,keep,support,countFee,decide_eq_true_eq,neg_mul,mul_assoc] using original
+    let cover : MixedPrimaryCover (site.withMaterialPhases phase' wave') Q :=
+      { source:=src, body:=body, primary:=fun a↦Sum.inl a.val
+        closed:=fun a↦by
+          change IsClosed ((site.chart (src a)).symm '' body a)
+          rw [supportEq]
+          exact close (ix a)
+        realBody:=fun a↦by
+          change tsupport (Q.weight.realField a)⊆(site.chart (src a)).symm '' body a
+          rw [supportEq]
+          exact realSupport (ix a)
+        imagBody:=fun a↦by
+          change tsupport (Q.weight.imagField a)⊆(site.chart (src a)).symm '' body a
+          rw [supportEq]
+          exact imagSupport (ix a)
+        label:=fun _↦Or.inl rfl
+        countRate:=count,loss:=loss,count:=fun o z _↦countedCover o z }
+    refine ⟨cover,?_,countEq,lossEq⟩
+    intro a
+    exact ⟨rfl,rfl,supportEq a,owned (ix a),smooth (ix a),exactWave (ix a)⟩
+  refine ⟨?_,actualSigns,actualMotion,actualStageZero,actualCover⟩
   · have joined := charged_gram_owner_sum par angle m site (fun a:Address↦owner a.1.1.val) (fun a↦U a.1)
       replacement (fun a↦a.2) slot regular smooth (fun a↦support a.1) close owned previous
       (fun a↦⟨realSupport a,imagSupport a⟩) b (fit.trans uUnit) atomMass massNN H budget hH massPrice.2.1 amount rows
