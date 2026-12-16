@@ -1,0 +1,32 @@
+$ lake build CriticalEmbedding.Installation.TerminalChartExtensions
+[exit=1 duration=48.22s]
+⚠ [2565/2649] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2649] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2649/2649] Building CriticalEmbedding.Installation.TerminalChartExtensions (20s)
+warning: CriticalEmbedding/Installation/TerminalChartExtensions.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/TerminalChartExtensions.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Installation/TerminalChartExtensions.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TerminalChartExtensions.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TerminalChartExtensions.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Installation/TerminalChartExtensions.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Installation/TerminalChartExtensions.setup.json --json
+error: CriticalEmbedding/Installation/TerminalChartExtensions.lean:27:44: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun t => a + ↑b t • (t - a)`
+
+Issues:
+  No theorems found for `b` in order to prove `ContDiff ℝ ∞ fun a_1 => ↑b a_1`
+  No theorems found for `ContDiffBump.mk` in order to prove `ContDiff ℝ ∞ fun a_1 => ↑{ rIn := r / 3, rOut := 2 * r / 3, rIn_pos := ⋯, rIn_lt_rOut := ⋯ } a_1`
+error: CriticalEmbedding/Installation/TerminalChartExtensions.lean:31:11: Unknown identifier `_root_.dist`
+info: CriticalEmbedding/Installation/TerminalChartExtensions.lean:78:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_chart_base_on_ball' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/TerminalChartExtensions.lean:79:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.native_compact_chart_pieces' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Installation.TerminalChartExtensions
+error: build failed
