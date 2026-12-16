@@ -28176,6 +28176,52 @@ theorem quartic_fastest_coefficients {Key:Type*} [DecidableEq Key] (m:Key→₀�
 
 
 
+/-- The fastest surviving wavelength is determined by the scheduled clocks,
+not the angle draw, and applies to an arbitrary finite family of stations. -/
+def registeredWordWavelength {Key:Type*} [DecidableEq Key] (m:Key→₀ℤ) (wave:Key→ℝ) : ℝ :=
+  if active : m.support.Nonempty then m.support.inf' active wave else 1
+
+theorem registeredWordWavelength_coefficients {Key:Type*} [DecidableEq Key]
+    (m:Key→₀ℤ) (wave:Key→ℝ) {h e β₀:ℝ} (hp:0<h)
+    (limits:∀a∈m.support,wave a∈Icc (h^(e+2*β₀)) (h^e))
+    (mass:(∑a∈m.support,|(m a:ℝ)|)≤4) :
+    ∀a∈m.support,
+      let c:=(m a:ℝ)*(registeredWordWavelength m wave / wave a)
+      h^(2*β₀)≤|c| ∧ |c|≤4 := by
+  intro a ha c
+  let active:m.support.Nonempty:=⟨a,ha⟩
+  have low:h^(e+2*β₀)≤registeredWordWavelength m wave:=by
+    rw [registeredWordWavelength,dif_pos active]
+    exact Finset.le_inf' _ fun b hb=>(limits b hb).1
+  have high:registeredWordWavelength m wave≤wave a:=by
+    rw [registeredWordWavelength,dif_pos active]
+    exact Finset.inf'_le _ ha
+  have wavePos:0<wave a:=(Real.rpow_pos_of_pos hp _).trans_le (limits a ha).1
+  have minNN:0≤registeredWordWavelength m wave:=(Real.rpow_nonneg hp.le _).trans low
+  have ratioLow:h^(2*β₀)≤registeredWordWavelength m wave / wave a:=by
+    apply (le_div_iff₀ wavePos).2
+    calc
+      _ ≤ h^(2*β₀)*h^e:=mul_le_mul_of_nonneg_left (limits a ha).2 (Real.rpow_nonneg hp.le _)
+      _ = h^(e+2*β₀):=by rw [mul_comm,←Real.rpow_add hp]
+      _ ≤ _ := low
+  have ratioNN:0≤registeredWordWavelength m wave / wave a:=div_nonneg minNN wavePos.le
+  have ratioHigh:registeredWordWavelength m wave / wave a≤1:=(div_le_one wavePos).2 high
+  have minInt:1≤|(m a:ℝ)|:=by
+    have nz:=Finsupp.mem_support_iff.mp ha
+    rcases lt_or_gt_of_ne nz with neg|pos
+    · rw [abs_of_neg (by exact_mod_cast neg)]
+      exact_mod_cast (show 1≤ -(m a) by omega)
+    · rw [abs_of_pos (by exact_mod_cast pos)]
+      exact_mod_cast (show 1≤m a by omega)
+  have maxInt:|(m a:ℝ)|≤4:=(Finset.single_le_sum
+    (f:=fun b:Key=>|(m b:ℝ)|) (fun b _=>abs_nonneg _) ha).trans mass
+  dsimp only [c]
+  rw [abs_mul,abs_of_nonneg ratioNN]
+  exact ⟨ratioLow.trans (le_mul_of_one_le_left ratioNN minInt),
+    (mul_le_of_le_one_right (abs_nonneg _) ratioHigh).trans maxInt⟩
+
+#print axioms registeredWordWavelength_coefficients
+
 /-- The nominal mixed covector is the signed sum in the same physical
 wavelengths as the registered word. At diagonal draws all occurrences of
 one raw label use its one selected coordinate. -/
@@ -40621,8 +40667,6 @@ variable {cbk:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (sp
     (fields:=fields) j₀ basis₀ chart met eb (fun i=>ordinaryLaw i) (fun i=>ordinaryBody i) r}
     (bank:cbk.Anchors δ₁ δpos δsmall)
 
-/-- Both surviving letters are read on the full, independent site moment laws. Their
-integer coefficients retain the ratio of the two actual band wavelengths. -/
 /-- The two registered leaves only need the actual magnitude gate.
 Thus the original paired sublevel cost remains valid for any two elected
 wavelengths in the old interval, even if the lattice has many levels. -/
@@ -40717,6 +40761,8 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_pair_cost_at_coeffic
     (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
 
 
+/-- Both surviving letters are read on the full, independent site moment laws. Their
+integer coefficients retain the ratio of the two actual band wavelengths. -/
 theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
     (windows:∀i side room,(cbk.template i side room).QuadraticWindows)
     (rp:0<r) (spatial:2≤n) :
