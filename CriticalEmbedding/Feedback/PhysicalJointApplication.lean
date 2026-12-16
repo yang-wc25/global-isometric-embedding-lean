@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.PhysicalJointNormal
+import CriticalEmbedding.Feedback.LayerFromRooms
 
 /-! Apply the purchased law to a registered tuple, then give the resulting
 coefficients and raw estimates directly to the reference normal
@@ -392,4 +393,82 @@ theorem realize_joint_room (par : PhysicalFeedbackParameters n stage)
   exact ⟨same,moments,active,plan,owner,maskEq,region,low,data⟩
 
 #print axioms realize_joint_room
+section ChosenFineLayer
+
+local notation "Y" => E (criticalDim n)
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
+universe uVisit
+variable [BoundarylessManifold 𝓘(ℝ,E n) M]
+
+/-- The early joint normal receipt and the solved grid use exactly the
+same selected fields. The fine-price witness is on each original fitted
+plan; neither a second room nor a second mean field is selected. -/
+theorem layer_from_joint_fine_rooms
+    (par : PhysicalFeedbackParameters n stage) (angle : par.η < blockExponent stage/400000)
+    (roomBound H D : ℕ) (bill fineFee : ℝ) (fp : 0 < fineFee) :
+    ∃ limit : Pos, ∀ site : Site,
+      site.exponent = blockExponent stage+2*par.β → site.amplitude ≤ (limit:ℝ) →
+      let fineWidth : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage+2*par.β)),
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      ∀ {cnt : ℕ} {T : Tensor} {v d : Pos}
+        (P : Fin cnt → NormalPlan.{_,_,0} S site T (D+2) v d)
+        (normal fee : ℝ), 0 ≤ normal →
+        (∀ i, (normalMeanChartPrice site (D+2):ℝ)*(P i).price ≤ normal) →
+        (roomBound:ℝ)*normal ≤ fee*site.δ^(-1:ℝ) →
+        (∀ i, ∃ src : SourcePrices (P i).fitted (H+2) fineWidth,
+          (normalMeanChartPrice site (H+2):ℝ)*src.positionPrice (P i).fitted ≤ |bill|) →
+      ∀ (N order : ℕ) (radius C L α quote : ℝ)
+        (A : PhysicalBand n M) (W U : QuarticWeight n M)
+        (j : Fin A.count → Fin W.count) (l : Fin A.count → Fin U.count)
+        (sw : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField (j i)))
+        (su : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (U.imagField (l i)))
+        (mass : Fin A.count → ℝ) (nn : ∀ i, 0 ≤ mass i)
+        (room : Fin A.count → Fin cnt) (sheet angle : Fin A.count → ℕ)
+        (index : Fin A.count → Fin n → ℤ) (sheets angles : ℕ)
+        (D₀ : Fin A.count → Set M) (step : Pos) (K R atom E₀ : ℝ)
+        (unique : Injective (fun i => (room i,sheet i,angle i,index i)))
+        (ls : ∀ i, sheet i < sheets) (la : ∀ i, angle i < angles)
+        (closed : ∀ i, IsClosed (D₀ i)) (inside : ∀ i, D₀ i ⊆ (P (room i)).region)
+        (old : ∀ i, tsupport (W.realField (j i)) ⊆ D₀ i ∧ tsupport (W.imagField (j i)) ⊆ D₀ i)
+        (live : ∀ i, tsupport (U.realField (l i)) ⊆ D₀ i ∧ tsupport (U.imagField (l i)) ⊆ D₀ i)
+        (fine : (step:ℝ) ≤ d) (small : (d:ℝ) ≤ 1) (nr : 0 ≤ R) (na : 0 ≤ atom)
+        (partition : ∀ x, (∑ i, (P i).mask x) = 1)
+        (overlap : ∀ x : M, (Finset.univ.filter fun i => x ∈ (P i).region).card ≤ roomBound)
+        (close : ∀ i, ∀ x ∈ D₀ i, ∀ k, |(site.chart (P (room i)).owner x -
+            physicalLatticeSite (step:ℝ) (index i)) k| ≤ (d:ℝ)*(R/site.amplitude^par.β))
+        (weights : ∀ i, mass i ≤ ((step:ℝ)/d)^n * atom)
+        (columns : ∀ i, SolvedColumn.{_,_,_,uVisit} (W:=W) (T:=U) S par N order radius C L α K
+          site d (P (room i)).owner (j i) (l i) (D₀ i))
+        (en : 0 ≤ E₀)
+        (smooth : ∀ i, ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) (site.chart i).target),
+        let r := site.amplitude^(3*blockExponent stage/8192)
+        let E₁ := (roomBound:ℝ)*(forcingTransitionPrice (site.transition N) N * E₀)
+        gridCoefficient n N K roomBound sheets angles R atom E₁ (site.transition N) ≤ quote →
+        (∀ i, let e := site.chart (P i).owner
+          ForcingJet N d (P i).chart.domain (P i).chart.support
+            ((P i).nominal - fun z => ∑ a : Fin A.count with room a = i,
+                mass a • bandGram W (j a) e z) (E₀*r)) →
+        ∃ fields : Fin cnt → QuarticMeanField n M, (∀ i, RoomRead (P i) (fields i)) ∧
+          let layer := (A.measured U l su mass).withNormals fields
+          Nonempty (LocalNormals S site layer (D+2) v fee) ∧
+          Nonempty (LocalNormals S site layer (H+2) fineWidth fineFee) ∧
+          SolvedGrid.{uVisit,_,_,0} S par N order radius C L α quote site T d layer := by
+  obtain ⟨limit,paid⟩ := joint_fine_assembly_entry (S:=S) (N:=D) (idx:=idx) (M:=M)
+    par angle roomBound H bill fineFee fp
+  refine ⟨limit,?_⟩
+  intro site clock entered fineWidth cnt T v d P normal fee hn cap reserve high N order radius C L α quote
+    A W U j l sw su mass nn room sheet slot index sheets angles D₀ step K R atom E₀ unique ls la
+    closed inside old live fine small nr na partition overlap close weights columns en smooth r E₁ budget nominal
+  obtain ⟨fields,read,paired⟩ := paid site clock entered P normal fee hn cap overlap reserve high
+  obtain ⟨lo,hi⟩ := paired (A.measured U l su mass)
+  refine ⟨fields,read,lo,hi,?_⟩
+  exact layer_from_placed_fields P par N order radius C L α quote A W U j l sw su
+    mass nn room sheet slot index roomBound sheets angles D₀ step K R atom E₀
+    unique ls la closed inside old live fine small nr na partition overlap close weights columns
+    en smooth budget nominal fields read
+
+#print axioms layer_from_joint_fine_rooms
+
+end ChosenFineLayer
+
 end CriticalEmbedding.Feedback.PhysicalBand
