@@ -153,6 +153,64 @@ theorem common_draw_history_entry {n stage levels : ℕ}
 
 #print axioms common_draw_history_entry
 
+/-- The wider comparison window spends J actual powers of the ratio of
+widths. The retained loss slice leaves a positive reserve, so even a small
+prescribed first-mean coefficient is adequate before h and the rooms. -/
+theorem history_normal_promotion_entry {n stage levels : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (levelsPositive : 0 < levels)
+    (J : ℕ) (pitch : (J:ℝ)*par.β≤blockExponent stage/160)
+    (cost fee : ℝ) (costNN : 0≤cost) (feePos : 0<fee) :
+    ∃ entry : {r : ℝ // 0 < r}, ∀ h : ℝ, 0<h → h≤(entry:ℝ) → h≤1 ∧
+      ∀ i : Fin (levels+1),
+      cost*(max 1 (Real.sqrt (h^blockExponent stage)/bandWidth par levels h i.val))^J
+        ≤ fee*(h^(blockExponent stage+2*par.β))^(-1:ℝ) := by
+  let e:=blockExponent stage
+  have ep:0<e:=blockExponent_pos stage
+  have book:=fixedSourceThreshold_spec costNN (half_pos ep) feePos
+  refine ⟨⟨_,book.1⟩,?_⟩
+  intro h hp enter
+  have hOne:h≤1:=enter.trans book.2.1.le
+  have charged:cost*h^(e/2)≤fee:=by
+    simpa only [one_mul,mul_one,pow_one,mul_comm] using
+      book.2.2 h 1 hp enter one_pos le_rfl 1 le_rfl cost costNN le_rfl
+  refine ⟨hOne,?_⟩
+  intro i
+  let x:=e+2*stepExponent par levels*i.val
+  let d:=bandWidth par levels h i.val
+  have actual:=scheduled_wave_bounds par levelsPositive hp hOne i
+  have halfClock : Real.sqrt (h^e)=h^(e/2) := by
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le];congr 1;ring
+  have halfLocal : d=h^(x/2) := by
+    change Real.sqrt (h^x)=_
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le];congr 1;ring
+  have ceiling : x≤e+2*par.β := actual.1.2
+  have ratio : Real.sqrt (h^e)/d≤h^(-par.β) := by
+    rw [halfClock,halfLocal,←Real.rpow_sub hp]
+    exact Real.rpow_le_rpow_of_exponent_ge hp hOne (by linarith only [ceiling])
+  have one : 1≤h^(-par.β) := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp hOne
+      (show -par.β≤0 from neg_nonpos.mpr par.beta_pos.le)
+  have lift : (max 1 (Real.sqrt (h^e)/d))^J≤h^(-((J:ℝ)*par.β)) := calc
+    _ ≤ (h^(-par.β))^J := pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) (max_le one ratio) _
+    _ = _ := by rw [←Real.rpow_mul_natCast hp.le];congr 1;ring
+  have δpos : 0<h^(e+2*par.β) := Real.rpow_pos_of_pos hp _
+  change cost*(max 1 (Real.sqrt (h^e)/d))^J≤fee*(h^(e+2*par.β))^(-1:ℝ)
+  rw [Real.rpow_neg_one,←div_eq_mul_inv]
+  apply (le_div_iff₀ δpos).2
+  calc
+    _ ≤ (cost*h^(-((J:ℝ)*par.β)))*h^(e+2*par.β) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left lift costNN) δpos.le
+    _ = cost*h^(e+2*par.β-(J:ℝ)*par.β) := by
+      rw [mul_assoc,←Real.rpow_add hp]
+      congr 2
+      ring
+    _ ≤ cost*h^(e/2) := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hp hOne
+        (by linarith only [pitch,ep,par.beta_pos])) costNN
+    _ ≤ _ := charged
+
+#print axioms history_normal_promotion_entry
+
 #print axioms common_history_ratio
 #print axioms common_history_band_entry
 #print axioms history_band_tail_entry
