@@ -34847,7 +34847,7 @@ theorem MaterialHaarRoom.two_column_offset_residual
   rw [ordinaryOffsetOperator_eq d m hd.ne',ordinaryOffsetOperator_eq d m hd.ne',paid,pz,nz]
   ring
 
-private theorem ordinaryReturnCovectors_smooth (c : Model) (d : ℝ)
+theorem ordinaryReturnCovectors_smooth (c : Model) (d : ℝ)
     (β : Fin 2 → StrongDual ℝ Model) (carrier : Model → ℂ) (A B : SchwartzMap Model ℂ)
     (a b : SchwartzMap Model (StrongDual ℝ Model)) {Ω : Set Model}
     (phase : ContDiffOn ℝ ∞ carrier Ω) :
