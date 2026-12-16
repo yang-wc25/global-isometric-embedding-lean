@@ -2933,6 +2933,27 @@ theorem native_ordinary_tape_physical_scale (d₀:OffsetPos) :
     Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg d₀.property.le]
   norm_num
 
+/-- The remaining factor of h pays the final prescribed unit price. The
+threshold is early and does not depend on the selected vacuum scale. -/
+theorem native_ordinary_tape_h2_gate (C budget : ℝ) (cn:0≤C) (pos:0<budget) :
+    ∃ cap:OffsetPos,∀ (h:ℝ) (scale:ℂ),0<h→h≤(cap:ℝ)→
+      C*‖scale‖*h^(3:ℝ)≤budget*‖scale‖*h^(2:ℝ) := by
+  have one : 0<1+C := by linarith
+  let cap : OffsetPos := ⟨min 1 (budget/(1+C)),lt_min zero_lt_one (div_pos pos one)⟩
+  refine ⟨cap,?_⟩
+  intro h scale hp hl
+  have paid : h*(1+C)≤budget := (le_div_iff₀ one).mp (hl.trans (min_le_right _ _))
+  have charge : h*C≤budget := (mul_le_mul_of_nonneg_left (by linarith) hp.le).trans paid
+  calc
+    _ = (h*C)*(‖scale‖*h^(2:ℝ)) := by
+      rw [show (3:ℝ)=1+2 by norm_num,Real.rpow_add hp,Real.rpow_one]
+      ring
+    _ ≤ budget*(‖scale‖*h^(2:ℝ)) := mul_le_mul_of_nonneg_right charge
+      (mul_nonneg (norm_nonneg _) (Real.rpow_nonneg hp.le _))
+    _ = _ := by ring
+
+#print axioms native_ordinary_tape_h2_gate
+
 #print axioms native_ordinary_tape_wide_gate
 #print axioms native_ordinary_tape_terminal_price
 #print axioms native_ordinary_tape_physical_scale
