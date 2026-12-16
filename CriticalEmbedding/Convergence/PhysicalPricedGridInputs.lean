@@ -65,6 +65,242 @@ def pricedGridParameters (A : BufferedScalarAtlas «ι» n M) (windows : MixedPr
     (fun i ↦ (rates i).buffered) (raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m)
     (nativeGridCountRate «ι» n)
 
+/-- A numerical early loss book expressed as sums and two maxima,
+independently of the real atlas coefficients of the priced book. -/
+private theorem nativeRegisteredReturnLossBook_scalar (n r m:ℕ) (p c a b:ℝ≥0) :
+    let d:=nativeGridFeedbackDepth n r
+    let g₀:ℝ≥0:=((quarticFeedbackBase m d 0+2:ℕ):ℝ≥0)
+    let g₁:ℝ≥0:=((quarticFeedbackBase m d 1+2:ℕ):ℝ≥0)
+    let y:=max a (2*c+(p+p+g₀))
+    let z:=max b (3*c+(p+y+g₁))
+    nativeRegisteredReturnLossBook n r m p c a b =
+      (![p+p,p+y,max (p+z) (y+y)],![p,y,z]) := by
+  intro d g₀ g₁ y z
+  simp [nativeRegisteredReturnLossBook,d,g₀,g₁,y,z,add_assoc,add_left_comm,add_comm]
+
+private def nativeRegisteredLossInvoice (count:ℝ≥0) (word:Fin 3→ℝ≥0) : Fin 3→ℝ :=
+  fun i=>((i.val+2:ℕ):ℝ)*(count:ℝ)+(word i:ℝ)
+
+private theorem nativeRegisteredLossInvoice_total (count:ℝ≥0) (word:Fin 3→ℝ≥0) :
+    feedbackLossTotal Finset.univ (nativeRegisteredLossInvoice count word) =
+      9*(count:ℝ)+(word 0:ℝ)+(word 1:ℝ)+(word 2:ℝ) := by
+  have nonneg (i:Fin 3) : 0≤nativeRegisteredLossInvoice count word i := by
+    dsimp only [nativeRegisteredLossInvoice]
+    positivity
+  unfold feedbackLossTotal
+  rw [Fin.sum_univ_three, max_eq_right (nonneg 0), max_eq_right (nonneg 1), max_eq_right (nonneg 2)]
+  change (2*(count:ℝ)+(word 0:ℝ))+(3*(count:ℝ)+(word 1:ℝ))+
+    (4*(count:ℝ)+(word 2:ℝ))=_
+  ring
+
+/-- There is a concrete first-book padding before the actual atlas or
+physical return is chosen. It equalizes the same *total* loss, not the
+three individual word prices; the first two words retain their base rows. -/
+theorem exists_native_registered_first_padding (n r m:ℕ) (c:ℝ≥0) :
+    let d:=nativeGridFeedbackDepth n r
+    let p:=c+((quarticFeedbackOrder m d:ℕ):ℝ≥0)
+    ∃ pad:ℝ≥0,
+      ((8*(quarticFeedbackBase m d 0+3):ℕ):ℝ≥0)≤pad ∧
+      feedbackLossTotal Finset.univ
+        (nativeRegisteredLossInvoice c (nativeRegisteredReturnLossBook n r m p c 0 pad).1) =
+        feedbackLossTotal Finset.univ (nativeRegisteredTwoTierLoss n r m c) := by
+  intro d p
+  let w:ℝ≥0:=((8*(quarticFeedbackBase m d 0+3):ℕ):ℝ≥0)
+  let j₀:ℝ≥0:=((quarticFeedbackBase m d 0+2:ℕ):ℝ≥0)
+  let j₁:ℝ≥0:=((quarticFeedbackBase m d 1+2:ℕ):ℝ≥0)
+  let y:ℝ≥0:=2*c+(p+p+j₀)
+  let z:ℝ≥0:=max w (3*c+(p+y+j₁))
+  let y':ℝ≥0:=max y (p+(max (p+z) (y+y)/2+1))
+  let z':ℝ≥0:=max (max z w) (3*c+(p+y'+j₁))
+  let top:ℝ≥0:=max (p+z') (y'+y')
+  let pad:ℝ≥0:=(y'-y)+(top-p)
+  have firstBook : nativeRegisteredReturnLossBook n r m p c 0 w =
+      (![p+p,p+y,max (p+z) (y+y)],![p,y,z]) := by
+    simpa only [d,j₀,j₁,y,z,max_eq_right (zero_le (2*c+(p+p+j₀)))]
+      using nativeRegisteredReturnLossBook_scalar n r m p c 0 w
+  have yInc : y≤y' := le_max_left _ _
+  have lastBook : nativeRegisteredReturnLossBook n r m p c y' (max z w) =
+      (![p+p,p+y',top],![p,y',z']) := by
+    simpa only [d,j₀,j₁,y,z',top,max_eq_left yInc] using
+      nativeRegisteredReturnLossBook_scalar n r m p c y' (max z w)
+  have topBound : p≤top:=(le_add_of_nonneg_right (zero_le z')).trans (le_max_left _ _)
+  have topEq : p+(top-p)=top := add_tsub_cancel_of_le topBound
+  have topPad : top≤p+pad := calc
+    top=p+(top-p):=topEq.symm
+    _≤p+pad:=add_le_add_left (le_add_of_nonneg_left (zero_le (y'-y))) p
+  have zInc : z≤z' := (le_max_left _ _).trans (le_max_left _ _)
+  have below : z'≤top-p := by
+    apply (add_le_add_iff_left p).mp
+    rw [topEq]
+    exact le_max_left _ _
+  have fits : z≤pad := zInc.trans (below.trans (le_add_of_nonneg_left (zero_le _)))
+  have padBound : 3*c+(p+y+j₁)≤pad := (le_max_right _ _).trans fits
+  have twoY : y+y≤p+pad :=
+    (add_le_add yInc yInc).trans ((le_max_right _ _).trans topPad)
+  have padBook : nativeRegisteredReturnLossBook n r m p c 0 pad =
+      (![p+p,p+y,p+pad],![p,y,pad]) := by
+    simpa only [d,j₀,j₁,y,max_eq_right (zero_le (2*c+(p+p+j₀))),
+      max_eq_left padBound,max_eq_left twoY]
+      using nativeRegisteredReturnLossBook_scalar n r m p c 0 pad
+  have invoice :
+      nativeRegisteredTwoTierLoss n r m c=nativeRegisteredLossInvoice c ![p+p,p+y',top] := by
+    let B:=nativeRegisteredReturnLossBook n r m p c 0 w
+    change nativeRegisteredLossInvoice c
+      (nativeRegisteredReturnLossBook n r m p c
+        (max (B.2 1) (p+(B.1 2/2+1))) (max (B.2 2) w)).1=_
+    rw [show B= _ from firstBook]
+    change nativeRegisteredLossInvoice c
+      (nativeRegisteredReturnLossBook n r m p c y' (max z w)).1=_
+    rw [lastBook]
+  refine ⟨pad,(le_max_left _ _).trans fits,?_⟩
+  rw [padBook,invoice,nativeRegisteredLossInvoice_total,nativeRegisteredLossInvoice_total]
+  change 9*(c:ℝ)+((p+p:ℝ≥0):ℝ)+((p+y:ℝ≥0):ℝ)+((p+pad:ℝ≥0):ℝ)=
+    9*(c:ℝ)+((p+p:ℝ≥0):ℝ)+((p+y':ℝ≥0):ℝ)+(top:ℝ)
+  have yEq : y+(y'-y)=y':=add_tsub_cancel_of_le yInc
+  have costSum : y+(p+pad)=y'+top := calc
+    _=(y+(y'-y))+(p+(top-p)) := by dsimp only [pad]; ring
+    _=_:=by rw [yEq,topEq]
+  have realSum := congrArg (fun v:ℝ≥0=>(v:ℝ)) costSum
+  push_cast at realSum ⊢
+  linarith only [realSum]
+
+/-- The first native quadratic tariff is funded once. The native geometry
+uses the same numerical exponents as the unified later return, with the
+original mean, mask, and determinant types. -/
+def nativeFundedFirstSplitBook (n r m:ℕ) (primary nativeCount countLoss mean:ℝ≥0)
+    (det:ℝ) (detOne:1≤det) : NativeGridSeedCosts where
+  mask := fun _=>ForcingSeedRate.fixed 1
+  primary := ⟨primary,countLoss+((quarticFeedbackOrder m (nativeGridFeedbackDepth n r):ℕ):ℝ≥0)⟩
+  primaryCount := ⟨max 2 nativeCount,countLoss⟩
+  mean := fun i=>if i=0 then ⟨mean,0⟩ else ⟨1,(exists_native_registered_first_padding n r m countLoss).choose⟩
+  chart := fun _=>1
+  determinant := fun _=>⟨2*det,by linarith only [detOne]⟩
+  meanMovement := fun _=>3
+  meanError := fun _=>3
+
+private theorem nativeActualPrepaidLossBook
+    (A:BufferedScalarAtlas «ι» n M) (win:MixedPriceGeometry A)
+    (r m:ℕ) (R:Fin 3→MixedInverseRates) (U:NativeGridSeedCosts) :
+    let d:=nativeGridFeedbackDepth n r
+    let P:=U.physicalAtlasPrices A win.window win.closed win.inside r m
+    let R':=fun i:Fin 3=>(R i).buffered
+    let B:=prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m d R' P (nativeGridCountRate «ι» n)
+    let N := nativeRegisteredReturnLossBook n r m U.primary.loss U.primaryCount.loss
+      (U.mean 0).loss (U.mean 1).loss
+    (∀ i,(B.1 i).loss=N.1 i) ∧ ∀ i,(B.2 i).loss=N.2 i := by
+  intro d P R' B N
+  let word : Fin 2 → ℝ≥0 := fun i =>
+    (prepaidGridReturn (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis
+      (R i.castSucc).buffered (quarticFeedbackBase m d i.castSucc ) d
+      (P.det i.castSucc)).2.loss
+  have wt (i:Fin 2) : word i = ((quarticFeedbackBase m d i.castSucc+2:ℕ):ℝ≥0) :=
+    (prepaidGridReturn_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis
+      (R i.castSucc).buffered (quarticFeedbackBase m d i.castSucc ) d
+      (P.det i.castSucc)).2
+  let p := U.primary.loss
+  let c := U.primaryCount.loss
+  let pair := fun a b : ℝ≥0 => max (0+a+b) (0+b+a)
+  let both := fun a : ℝ≥0 => (0+0)+max a a
+  let recost := fun (i : ℕ) (old x w : ℝ≥0) => max old ((0+(i:ℝ≥0)*c)+(0+(x+w)))
+  have f₀ : (B.1 0).loss=N.1 0 := rfl
+  have v₁ : (B.2 1).loss=N.2 1 := by
+    change recost 2 (U.mean 0).loss (B.1 0).loss (word 0) =
+      recost 2 (U.mean 0).loss (N.1 0) _
+    rw [f₀,wt 0]
+  have f₁ : (B.1 1).loss=N.1 1 :=
+    congrArg (fun z => both (pair p z)) v₁
+  have v₂ : (B.2 2).loss=N.2 2 := by
+    change recost 3 (U.mean 1).loss (B.1 1).loss (word 1) =
+      recost 3 (U.mean 1).loss (N.1 1) _
+    rw [f₁,wt 1]
+  have f₂ : (B.1 2).loss=N.1 2 :=
+    congrArg₂ (fun y z => both (max (pair p z) (0+y+y))) v₁ v₂
+  exact ⟨by intro i; fin_cases i; exact f₀; exact f₁; exact f₂,
+    by intro i; fin_cases i; rfl; exact v₁; exact v₂⟩
+
+/-- The root reads the same numerical sampler from the actual first split
+book. Changing an absolute rate, the chart constants, or the funded count
+coefficient cannot change a previously installed physical width. -/
+theorem pricedGridParameters_nativeFundedFirstSplitBook
+    (A:BufferedScalarAtlas «ι» n M) (win:MixedPriceGeometry A)
+    (r m:ℕ) (rates:Fin 3→MixedInverseRates) (primary nativeCount countLoss mean:ℝ≥0)
+    (det:ℝ) (detOne:1≤det) :
+    pricedGridParameters (κ:=κ) (q:=q) j β basis A win r m rates
+        (nativeFundedFirstSplitBook n r m primary nativeCount countLoss mean det detOne) =
+      nativeRegisteredTwoTierSampling n r m countLoss := by
+  let K:=nativeFundedFirstSplitBook n r m primary nativeCount countLoss mean det detOne
+  let P:=K.physicalAtlasPrices A win.window win.closed win.inside r m
+  let rates' := fun i:Fin 3=>(rates i).buffered
+  let count:=nativeGridCountRate «ι» n
+  have book := nativeActualPrepaidLossBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis A win r m rates K
+  have inventory : nativeGridParameterLoss (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rates' P count =
+      nativeRegisteredLossInvoice countLoss
+        (nativeRegisteredReturnLossBook n r m (countLoss+((quarticFeedbackOrder m (nativeGridFeedbackDepth n r):ℕ):ℝ≥0))
+          countLoss 0 (exists_native_registered_first_padding n r m countLoss).choose).1 := by
+    funext i
+    change ((i.val+2:ℕ):ℝ)*(K.primaryCount.loss:ℝ)+
+      (((prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m
+        (nativeGridFeedbackDepth n r) rates' P count).1 i).loss:ℝ)=_
+    rw [book.1 i]
+    rfl
+  have total := (exists_native_registered_first_padding n r m countLoss).choose_spec.2
+  unfold pricedGridParameters nativeGridFeedbackParameters nativeRegisteredTwoTierSampling
+  dsimp only
+  apply congrArg (fun x : {p:ℝ//0≤p} => physicalSamplingParameters n r x.val x.property)
+  apply Subtype.ext
+  exact (congrArg (feedbackLossTotal Finset.univ) inventory).trans total
+
+#print axioms pricedGridParameters_nativeFundedFirstSplitBook
+
+/-- The stage-one profile recurrence reads the already paid angular
+contraction. Its strict angle cap follows from the genuine feedback depth,
+not a newly imposed lower bound on the room coefficient. -/
+theorem nativeRegisteredTwoTierAngularBounds (n r m:ℕ) (countLoss:ℝ≥0) :
+    let par:=nativeRegisteredTwoTierSampling n r m countLoss
+    (n:ℝ)*par.β≤par.η ∧ par.β≤par.η ∧ par.η<blockExponent r/400000 := by
+  intro par
+  let d:=nativeGridFeedbackDepth n r
+  let order:=quarticFeedbackOrder m d
+  let losses:=nativeRegisteredTwoTierLoss n r m countLoss
+  let B:=feedbackLossTotal Finset.univ losses
+  have bNN:0≤B:=feedbackLossTotal_nonneg Finset.univ losses
+  have margin : physicalFeedbackMargin r≤(32/10000:ℝ) := by
+    unfold physicalFeedbackMargin
+    exact mul_le_of_le_one_right (by norm_num) (by linarith only [blockExponent_le r])
+  have deep : (1250:ℝ)<(d:ℝ)+1 := by
+    have enough := (nativeGridFeedbackDepth_spec n r).1
+    change 4 < (((d+1:ℕ):ℝ)*physicalFeedbackMargin r) at enough
+    have bound := enough.trans_le (mul_le_mul_of_nonneg_left margin (Nat.cast_nonneg _))
+    push_cast at bound
+    linarith only [bound]
+  have orderPaid : (1250:ℝ)≤(order:ℝ) := by
+    dsimp only [order,quarticFeedbackOrder]
+    push_cast
+    linarith only [deep,(Nat.cast_nonneg m:0≤(m:ℝ)),(Nat.cast_nonneg d:0≤(d:ℝ))]
+  have loss₀ : losses 0=2*(countLoss:ℝ)+
+      (((countLoss+(order:ℝ≥0))+(countLoss+(order:ℝ≥0)):ℝ≥0):ℝ) := by
+    simp only [losses,nativeRegisteredTwoTierLoss,nativeRegisteredReturnLossBook,Fin.val_zero,
+      zero_add,add_zero,max_self,Matrix.cons_val_zero,Nat.cast_ofNat,order,d]
+  have wordPaid : (order:ℝ)≤losses 0 := by
+    rw [loss₀]
+    push_cast
+    linarith only [countLoss.property,(Nat.cast_nonneg order:0≤(order:ℝ))]
+  have paid : (1250:ℝ)≤B :=
+    orderPaid.trans (wordPaid.trans (feedbackLossTotal_term Finset.univ losses (Finset.mem_univ _)))
+  have den := physicalSamplingParameters_balance n r B bNN
+  have enoughDim : (n:ℝ)≤feedbackSamplingDenominator n B := by
+    have high := (feedbackSamplingDenominator_bounds n bNN).2.1
+    linarith only [high,(Nat.cast_nonneg n:0≤(n:ℝ))]
+  change (n:ℝ)*(physicalSamplingParameters n r B bNN).β≤_ ∧ _∧_
+  refine ⟨(mul_le_mul_of_nonneg_right enoughDim (physicalSamplingParameters n r B bNN).beta_pos.le).trans den.symm,
+    (physicalSamplingParameters_separated n r B bNN).le,?_⟩
+  have high : (400000:ℝ)<320*(1+B) := by linarith only [paid]
+  have eta := feedbackSamplingEta_block n r B
+  exact eta.trans_lt (div_lt_div_of_pos_left (blockExponent_pos r) (by norm_num) high)
+
+#print axioms nativeRegisteredTwoTierAngularBounds
+
 /-- Buy the low geometric fraction of the grid and both unit gains
 under a single positive amplitude cap, with the newly selected rates. -/
 def pricedGridAmplitudeCap (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
