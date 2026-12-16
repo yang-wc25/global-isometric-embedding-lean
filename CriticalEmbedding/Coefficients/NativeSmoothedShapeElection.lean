@@ -41207,7 +41207,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
             (let bill := (density.getD (fun _ => (0,0))) stage
              let joint := radialMaterialJointFee n (observer stage) r quote.gaussianValue bill.2
              let bound := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
-             ∀ depth≤observer stage,
+             (∀ depth≤observer stage,
              let price := physicalSolvedSourcePrices atlas geometry j₀ depth
                 (∑o:«ι»,Fintype.card (anchors.Label o true)) (‖integerFeedbackStressRead j₀‖*1)
                 anchors.productMassFee joint quote.λ (radialMaterialValueFee n r quote.gaussianValue)
@@ -41234,7 +41234,25 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
                d/(v:ℝ)≤state.amplitude^gain →
                state.amplitude≤fixedSourceThreshold (physicalSharedTailPrice depth price) gain (min 1 (1/2)) →
                ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:(E₀.equation R i).domain),
-                 E₀.RetunedAdjacentSlot R first order p retunedScalar schedulePar band d space i a c)
+                 E₀.RetunedAdjacentSlot R first order p retunedScalar schedulePar band d space i a c) ∧
+             ∀ depth≤observer stage,
+             let demandFee:=physicalDemandJetFee atlas stage depth
+             let birthPrice:=physicalSolvedSourcePrices atlas geometry j₀ depth
+               (∑o:«ι»,Fintype.card (anchors.Label o true)) (‖integerFeedbackStressRead j₀‖*demandFee)
+               anchors.productMassFee joint quote.λ (radialMaterialValueFee n r quote.gaussianValue)
+               bound (γ/2) (max 1 bill.1) scalar
+               (by obtain ⟨_,_,_,_,_,_,_,_,hλ,_⟩:=quote.numbers; exact hλ) (half_pos quote.margin_pos)
+             ∀ order:ℕ,
+             let target:=E₀.sharedTargets R order scalar
+             let G:=E₀.gaussian R order
+             (∀o,ForcingJet depth w (site.chart o).target (site.obs o)
+                  (chartTensorField (site.chart o) site.demand.val) demandFee) ∧
+             (∀ k≤depth,∀ i:↥E₀.labels,let O:=(E₀.equation R i).domain
+               WeightedJetBound (depth-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (birthPrice k).1 ∧
+               ∀ a,WeightedJetBound (depth-k) w O
+                 (fun z=>(w:ℝ)^k • (target k).densityRead R E₀ order k scalar i a z) (birthPrice k).2) ∧
+             ∀ (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(E₀.equation R i).domain),
+               1≤(target 0).intensities R E₀ 0 scalar i z ((G i).labels z a).1 ((G i).labels z a).2)
     RadialRetunedSelection density.isSome use
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithOrders
@@ -42850,66 +42868,103 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         nativeWidth (unit stage:ℝ) (fun i=>mean i.val) (fun i=>observed i.val)
         (fun i=>normed i.val) (fun i=>margin i.val) (fun i=>rawPrice i.val) (fun i=>jointPaid i.val)
         source pde
-    · intro keep bill joint boundHi depth spent price order prev within T reg input first history G
-      have high (i:↥E₀.labels) :=
-        radial_rows_at_purchase (items i.val).2.2.2.2.2.2.2.2.2.2 keep prev within
-      have rawLow (i:↥E₀.labels) :
-          WeightedJetBound depth prev (E₀.equation R i).domain ((R i.val).packet.templateRaw (slotsOf i.val))
-            (max 1 bill.1) :=
-        ⟨(high i).1.1,fun k hk=>(high i).1.2 k (hk.trans spent)⟩
-      have jointLow (i:↥E₀.labels) (Z:Set Model) (sub:Z⊆(R i.val).packet.window) :
-          (R i.val).packet.JointCoefficientPrice depth prev Z joint := by
-        intro j count coeff same l
-        have paid := (high i).2.1 Z sub j count coeff same l
-        exact ⟨paid.1,fun k hk=>paid.2 k (hk.trans spent)⟩
-      have initial:=E₀.initial_from_retuned_physical_demand R first order depth retunedScalar
-        prev 1 (fun i=>observed i.val) input
-      have paid:=E₀.paid_shared_source_jets_from R first order depth retunedScalar
-        (‖integerFeedbackStressRead j₀‖*1) w prev within (within.trans wOne) bumps small
-        count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee joint
-        boundHi (γ/2) (max 1 bill.1) ratePos anchors.productMassFee_one
-        (half_pos quote.margin_pos) (le_max_left _ _)
-        (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
-        (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
-        (fun i=>normed i.val) (fun i=>margin i.val) rawLow jointLow initial
-      have localInput (i:↥E₀.labels) :
-            ForcingJet depth prev (E₀.equation R i).domain (E₀.equation R i).domain
-              (chartTensorField (site.chart (own i.val)) first.tensorField.val) 1 := by
-          have got:=input (own i.val)
-          have sub: (E₀.equation R i).domain ⊆ (site.chart (own i.val)).target :=
-            (E₀.equation R i).inside
-          refine ⟨got.smooth.mono sub,got.budget.1.mono sub,got.budget.2.1,?_⟩
-          intro k hk z hz
-          exact got.budget.2.2 k hk z (observed i.val hz)
-      have floor:=first.prepaid_zero_floor R E₀ order depth prev retunedScalar (retunedUnit stage depth:ℝ) 1
-        (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2 depth spent)
-        (fun i=>(E₀.equation R i).domain) (fun _=>Subset.rfl) localInput
-      refine ⟨fun i a z=>floor i z z.property a,paid,?_⟩
-      intro p hp schedulePar x band d space gain dp spaceNN gainPos ratio entered i a c
-      let tail:=physicalSharedTailPrice depth price
-      let current:=fun s:Fin p=>(price (s.val+1)).2
-      have fitsTail:1+(∑s:Fin p,|current s|)≤tail:=physicalSharedTailPrice_prefix depth price hp
-      have tOne:1≤tail:=(le_add_of_nonneg_right
-        (Finset.sum_nonneg (fun s _=>abs_nonneg (current s)))).trans fitsTail
-      have nn:0≤tail:=zero_le_one.trans tOne
-      have pre:=fixedSourceThreshold_spec nn gainPos
-        (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
-      have cash:state.amplitude^gain*tail≤min 1 (1/2:ℝ):=by
-        simpa only [one_mul,mul_one,pow_one] using
-          pre.2.2 state.amplitude 1 state.positive entered one_pos le_rfl 1 le_rfl tail nn le_rfl
-      have ratioNN:0≤d/(prev:ℝ):=div_nonneg dp.le prev.property.le
-      have spend:(d/(prev:ℝ))*tail≤min 1 (1/2:ℝ):=
-        (mul_le_mul_of_nonneg_right ratio nn).trans cash
-      have dFits:d≤(prev:ℝ):=(div_le_one prev.property).1
-        ((le_mul_of_one_le_right ratioNN tOne).trans (spend.trans (min_le_left _ _)))
-      have actual:(d/(prev:ℝ))*(∑s:Fin p,|current s|)≤1/2:=
-        (mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans fitsTail) ratioNN).trans
-          (spend.trans (min_le_right _ _))
-      exact E₀.charged_retuned_slot_of_paid_adjacent_band R first order p retunedScalar schedulePar band
-        prev d space dp spaceNN dFits (fun s=>depth-(s.val+1)) current actual
-        (fun i=>(E₀.equation R i).domain) (fun i a z hz=>floor i z hz a)
-        (fun s i a=>(paid (s.val+1) ((Nat.succ_le_of_lt s.isLt).trans hp) i).2 a)
-        i a c c.property
+    · intro keep bill joint boundHi
+      constructor
+      · intro depth spent price order prev within T reg input first history G
+        have high (i:↥E₀.labels) :=
+          radial_rows_at_purchase (items i.val).2.2.2.2.2.2.2.2.2.2 keep prev within
+        have rawLow (i:↥E₀.labels) :
+            WeightedJetBound depth prev (E₀.equation R i).domain ((R i.val).packet.templateRaw (slotsOf i.val))
+              (max 1 bill.1) :=
+          ⟨(high i).1.1,fun k hk=>(high i).1.2 k (hk.trans spent)⟩
+        have jointLow (i:↥E₀.labels) (Z:Set Model) (sub:Z⊆(R i.val).packet.window) :
+            (R i.val).packet.JointCoefficientPrice depth prev Z joint := by
+          intro j count coeff same l
+          have paid := (high i).2.1 Z sub j count coeff same l
+          exact ⟨paid.1,fun k hk=>paid.2 k (hk.trans spent)⟩
+        have initial:=E₀.initial_from_retuned_physical_demand R first order depth retunedScalar
+          prev 1 (fun i=>observed i.val) input
+        have paid:=E₀.paid_shared_source_jets_from R first order depth retunedScalar
+          (‖integerFeedbackStressRead j₀‖*1) w prev within (within.trans wOne) bumps small
+          count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee joint
+          boundHi (γ/2) (max 1 bill.1) ratePos anchors.productMassFee_one
+          (half_pos quote.margin_pos) (le_max_left _ _)
+          (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
+          (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
+          (fun i=>normed i.val) (fun i=>margin i.val) rawLow jointLow initial
+        have localInput (i:↥E₀.labels) :
+              ForcingJet depth prev (E₀.equation R i).domain (E₀.equation R i).domain
+                (chartTensorField (site.chart (own i.val)) first.tensorField.val) 1 := by
+            have got:=input (own i.val)
+            have sub: (E₀.equation R i).domain ⊆ (site.chart (own i.val)).target :=
+              (E₀.equation R i).inside
+            refine ⟨got.smooth.mono sub,got.budget.1.mono sub,got.budget.2.1,?_⟩
+            intro k hk z hz
+            exact got.budget.2.2 k hk z (observed i.val hz)
+        have floor:=first.prepaid_zero_floor R E₀ order depth prev retunedScalar (retunedUnit stage depth:ℝ) 1
+          (fun i=>size i.val) (fun i=>slotsOf i.val) (fun i=>(high i).2.2 depth spent)
+          (fun i=>(E₀.equation R i).domain) (fun _=>Subset.rfl) localInput
+        refine ⟨fun i a z=>floor i z z.property a,paid,?_⟩
+        intro p hp schedulePar x band d space gain dp spaceNN gainPos ratio entered i a c
+        let tail:=physicalSharedTailPrice depth price
+        let current:=fun s:Fin p=>(price (s.val+1)).2
+        have fitsTail:1+(∑s:Fin p,|current s|)≤tail:=physicalSharedTailPrice_prefix depth price hp
+        have tOne:1≤tail:=(le_add_of_nonneg_right
+          (Finset.sum_nonneg (fun s _=>abs_nonneg (current s)))).trans fitsTail
+        have nn:0≤tail:=zero_le_one.trans tOne
+        have pre:=fixedSourceThreshold_spec nn gainPos
+          (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
+        have cash:state.amplitude^gain*tail≤min 1 (1/2:ℝ):=by
+          simpa only [one_mul,mul_one,pow_one] using
+            pre.2.2 state.amplitude 1 state.positive entered one_pos le_rfl 1 le_rfl tail nn le_rfl
+        have ratioNN:0≤d/(prev:ℝ):=div_nonneg dp.le prev.property.le
+        have spend:(d/(prev:ℝ))*tail≤min 1 (1/2:ℝ):=
+          (mul_le_mul_of_nonneg_right ratio nn).trans cash
+        have dFits:d≤(prev:ℝ):=(div_le_one prev.property).1
+          ((le_mul_of_one_le_right ratioNN tOne).trans (spend.trans (min_le_left _ _)))
+        have actual:(d/(prev:ℝ))*(∑s:Fin p,|current s|)≤1/2:=
+          (mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left zero_le_one).trans fitsTail) ratioNN).trans
+            (spend.trans (min_le_right _ _))
+        exact E₀.charged_retuned_slot_of_paid_adjacent_band R first order p retunedScalar schedulePar band
+          prev d space dp spaceNN dFits (fun s=>depth-(s.val+1)) current actual
+          (fun i=>(E₀.equation R i).domain) (fun i a z hz=>floor i z hz a)
+          (fun s i a=>(paid (s.val+1) ((Nat.succ_le_of_lt s.isLt).trans hp) i).2 a)
+          i a c c.property
+      · intro depth H demandFee birthPrice order target G
+        have high (i:↥E₀.labels) :=
+          radial_rows_at_purchase (items i.val).2.2.2.2.2.2.2.2.2.2 keep w le_rfl
+        have rawLow (i:↥E₀.labels) :
+            WeightedJetBound depth w (E₀.equation R i).domain ((R i.val).packet.templateRaw (slotsOf i.val))
+              (max 1 bill.1) :=
+          ⟨(high i).1.1,fun k hk=>(high i).1.2 k (hk.trans H)⟩
+        have jointLow (i:↥E₀.labels) (Z:Set Model) (sub:Z⊆(R i.val).packet.window) :
+            (R i.val).packet.JointCoefficientPrice depth w Z joint := by
+          intro j count coeff same l
+          have paid := (high i).2.1 Z sub j count coeff same l
+          exact ⟨paid.1,fun k hk=>paid.2 k (hk.trans H)⟩
+        have demand:= (exists_physicalMixedSite_demand_forcingJet_bound (κ:=ℕ⊕ℕ)
+          atlas (Checks.outputGrade (blockExponent stage)) depth).choose_spec.2
+          geometry centers terminalWidth small (blocks.block stage) grade g Fout smoothFout αt slopePos slopeOne
+          stage par.β par.beta_pos.le par.fine_width state phase wave standard.1 widthArms.2 w actualWidth
+        have initial:=E₀.initial_from_physical_demand R order depth scalar w demandFee (fun i=>observed i.val) demand
+        have paid:=E₀.paid_shared_source_jets R order depth scalar (‖integerFeedbackStressRead j₀‖*demandFee)
+          w w le_rfl wOne bumps small count quote.λ (radialMaterialValueFee n r quote.gaussianValue)
+          anchors.productMassFee joint boundHi (γ/2) (max 1 bill.1) ratePos anchors.productMassFee_one
+          (half_pos quote.margin_pos) (le_max_left _ _) (fun i=>size i.val) (fun i=>slotsOf i.val)
+          (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
+          (fun i=>(massBounds i.val).1) (fun i=>(massBounds i.val).2)
+          (fun i=>normed i.val) (fun i=>margin i.val) rawLow jointLow initial
+        refine ⟨demand,paid,?_⟩
+        intro i a z
+        let part:=materialChartPart (site.chart (own i.val)) (E₀.part i)
+        have primitive:=(R i.val).divided_material_price_with_floor part (E₀.charts i).1 (E₀.charts i).2.1
+          (E₀.charts i).2.2.1 (slotsOf i.val) order J nativeWidth scalar (unit stage:ℝ) (mean i.val)
+        let N:=E₀.equation R i
+        let A:=E₀.cover R i
+        change 1≤(A z).selected 0 scalar (N.readGlobalMeanTensor (target 0).tensorField z.val)
+          ((G i).labels z a).1 ((G i).labels z a).2
+        rw [E₀.sharedTargets_zero R order scalar]
+        exact primitive.2.1 z (observed i.val z.property) a rfl
 
 /-- Use the original early angular moment layout on the packet first selected at
 `r*h^σ`. The count and arities of every reached room satisfy that same layout. -/
