@@ -158,6 +158,54 @@ theorem history_fine_masks (n ℓ need : ℕ) :
   · have hv := (flat 0 0 (by rw [norm_zero]; positivity)).eq_of_nhds
     simpa only [smul_zero,add_zero] using hv
 
+/-- On the original W1 masks the thin tail uses the sampling beta
+itself, not a band-to-band step exponent. The same plateau serves all
+visits, including the constantly extended prefix. -/
+theorem history_fine_native_tail
+    (ℓ p : ℕ) (z : X) (w : Pos) {h β : ℝ}
+    (hp : 0<h) (h₁ : h≤1) (bNN : 0≤β) :
+    let ρ := h^β
+    let d₀ := registeredPrimaryWidth w
+    let I := ball z ((d₀:ℝ)*((1/4:ℝ)*ρ⁻¹))
+    IsOpen I ∧
+      (∀ j,∀ x∈I,historyFineMask ℓ z w ρ j x=1) ∧
+      ∀ y:X,z+(d₀:ℝ) • y∉I→1≤((4:ℝ)^p*h^((p:ℝ)*β))*(1+‖y‖)^p := by
+  intro ρ d₀ I
+  have rp : 0<ρ := Real.rpow_pos_of_pos hp β
+  have r₁ : ρ≤1 := Real.rpow_le_one hp.le h₁ bNN
+  obtain ⟨_,_,_,_,_,_,_,flat,_,_⟩ :=
+    (history_fine_masks n ℓ 0).choose_spec.2 (fun _ ↦ 0) (fun _ ↦ le_rfl) z w ρ rp r₁
+  have distNorm (y:X) : dist (z+(d₀:ℝ) • y) z=(d₀:ℝ)*‖y‖ := by
+    rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg d₀.property.le]
+  refine ⟨isOpen_ball,?_,?_⟩
+  · intro j x hx
+    let y := (d₀:ℝ)⁻¹ • (x-z)
+    have back : z+(d₀:ℝ) • y=x := by
+      dsimp only [y]
+      rw [smul_smul,mul_inv_cancel₀ d₀.property.ne',one_smul]
+      abel
+    rw [←back] at hx ⊢
+    have hit : (d₀:ℝ)*‖y‖<(d₀:ℝ)*((1/4:ℝ)*ρ⁻¹) := by
+      simpa only [I,mem_ball,distNorm] using hx
+    exact (flat j y ((mul_lt_mul_left₀ d₀.property).1 hit)).eq_of_nhds
+  · intro y miss
+    have far : (1/4:ℝ)*ρ⁻¹≤‖y‖ := by
+      have h := not_lt.mp (show ¬ (d₀:ℝ)*‖y‖<(d₀:ℝ)*((1/4:ℝ)*ρ⁻¹) from by
+        simpa only [I,mem_ball,distNorm] using miss)
+      exact (mul_le_mul_left₀ d₀.property).1 h
+    have product := mul_le_mul_of_nonneg_right far rp.le
+    rw [show ((1/4:ℝ)*ρ⁻¹)*ρ=1/4 by field_simp [rp.ne']] at product
+    have one : 1≤4*ρ*(1+‖y‖) := by nlinarith only [product,rp]
+    have result : 1≤(4*ρ*(1+‖y‖))^p := one_le_pow₀ one
+    rw [mul_pow,mul_pow] at result
+    have power : ρ^p=h^((p:ℝ)*β) := by
+      dsimp only [ρ]
+      rw [←Real.rpow_natCast,←Real.rpow_mul hp.le]
+      congr 1 <;> ring
+    simpa only [power] using result
+
+#print axioms history_fine_native_tail
+
 #print axioms historyFineMask
 #print axioms history_fine_masks
 
