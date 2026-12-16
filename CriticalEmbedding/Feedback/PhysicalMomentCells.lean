@@ -78,6 +78,33 @@ private theorem product_origin (inside : ∀ k, (0:Y k) ∈ interior (K k))
     (continuous_apply i).continuousAt.eventually (mem_interior_iff_mem_nhds.mp (inside (a i)))
   exact (Filter.eventually_all.mpr part).mono fun x hx i _ => hx i
 
+/-- Buy the joint windows at the order already selected by the schedule. -/
+theorem joint_product_cells_at (q count arityCap : ℕ)
+    (compact : ∀ k, IsCompact (K k)) (convex : ∀ k, Convex ℝ (K k))
+    (inside : ∀ k, (0:Y k) ∈ interior (K k)) :
+    ∃ cap : ℕ, 0 < cap ∧ ∃ reserve > (0:ℝ), ∀ s ≤ count, ∀ a : Fin s → ℕ, (∀ i, a i ≤ arityCap) →
+      let body := Set.univ.pi fun i => K (a i)
+      let law := compactMaterialHaar body (Measure.pi fun i => μ (a i))
+      ∃ L : ℕ, 0 < L ∧ L ≤ cap ∧ ∃ cells : Fin L → Set body,
+        (∀ i, IsOpen (cells i) ∧ reserve ≤ law.real (cells i)) ∧
+        JointMomentCells body law q L cells := by
+  let Layout := Σ s : Fin (count+1), Fin s.val → Fin (arityCap+1)
+  let shape := fun l : Layout => fun i : Fin l.1.val => (l.2 i).val
+  letI : Nonempty Layout := ⟨⟨⟨0,Nat.zero_lt_succ _⟩,fun _ => ⟨0,Nat.zero_lt_succ _⟩⟩⟩
+  choose size nonzero cells amount live valid exactness using fun l : Layout =>
+    joint_moment_cells (Measure.pi fun i => μ (shape l i)) (Set.univ.pi fun i => K (shape l i))
+      (isCompact_univ_pi (fun i => compact _)) (convex_pi (fun i _ => convex _))
+      (product_origin K inside (shape l)) q
+  obtain ⟨p,_,least⟩ := Finset.exists_min_image Finset.univ amount Finset.univ_nonempty
+  obtain ⟨t,_,greatest⟩ := Finset.exists_max_image Finset.univ size Finset.univ_nonempty
+  refine ⟨size t,nonzero t,amount p,live p,?_⟩
+  intro s hs a ha body law
+  let l : Layout := ⟨⟨s,Nat.lt_succ_of_le hs⟩,fun i => ⟨a i,Nat.lt_succ_of_le (ha i)⟩⟩
+  refine ⟨size l,nonzero l,greatest l (Finset.mem_univ _),cells l,?_,exactness l⟩
+  exact fun i => ⟨(valid l i).1,(least l (Finset.mem_univ _)).trans (valid l i).2⟩
+
+#print axioms joint_product_cells_at
+
 /-- The caps range over a finite list of possible arities, independent
 of the eventual atlas, history, room count and set of charged sites. -/
 theorem joint_product_cells {n stage levels : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -92,20 +119,7 @@ theorem joint_product_cells {n stage levels : ℕ} (par : PhysicalFeedbackParame
         (∀ i, IsOpen (cells i) ∧ reserve ≤ law.real (cells i)) ∧
         JointMomentCells body law q L cells := by
   obtain ⟨q,hq,order⟩ := stencil_order par positive
-  let Layout := Σ s : Fin (count+1), Fin s.val → Fin (arityCap+1)
-  let shape := fun l : Layout => fun i : Fin l.1.val => (l.2 i).val
-  letI : Nonempty Layout := ⟨⟨⟨0,Nat.zero_lt_succ _⟩,fun _ => ⟨0,Nat.zero_lt_succ _⟩⟩⟩
-  choose size nonzero cells amount live valid exactness using fun l : Layout =>
-    joint_moment_cells (Measure.pi fun i => μ (shape l i)) (Set.univ.pi fun i => K (shape l i))
-      (isCompact_univ_pi (fun i => compact _)) (convex_pi (fun i _ => convex _))
-      (product_origin K inside (shape l)) q
-  obtain ⟨p,_,least⟩ := Finset.exists_min_image Finset.univ amount Finset.univ_nonempty
-  obtain ⟨t,_,greatest⟩ := Finset.exists_max_image Finset.univ size Finset.univ_nonempty
-  refine ⟨q,hq,order,size t,nonzero t,amount p,live p,?_⟩
-  intro s hs a ha body law
-  let l : Layout := ⟨⟨s,Nat.lt_succ_of_le hs⟩,fun i => ⟨a i,Nat.lt_succ_of_le (ha i)⟩⟩
-  refine ⟨size l,nonzero l,greatest l (Finset.mem_univ _),cells l,?_,exactness l⟩
-  exact fun i => ⟨(valid l i).1,(least l (Finset.mem_univ _)).trans (valid l i).2⟩
+  exact ⟨q,hq,order,joint_product_cells_at μ K q count arityCap compact convex inside⟩
 
 #print axioms joint_product_cells
 end Product
