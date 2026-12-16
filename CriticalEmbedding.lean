@@ -13512,7 +13512,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       let nativeChart := returnedVelocityChartPrice (ag.returnedVelocityTransition win.window win.closed win.inside sourceOrder) sourceOrder
       let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
         sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
-      let splitEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+      let quadraticEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+      let discountEntry := (buy_prepaid_split_discounts (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+      let splitEntry : OffsetPos :=
+        ⟨min (quadraticEntry:ℝ) discountEntry,lt_min quadraticEntry.property discountEntry.property⟩
       let clockCompare:=fun i:Fin levels=>clockOccupancy i*
         (forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside (historyOrder i.succ))
           (historyOrder i.succ)*gramCost i)
@@ -13527,7 +13530,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates clockNormalBook=par ∧
       ((nativeCost.mean 0).loss=0 ∧ (clockNormalBook.mean 0).loss=0 ∧
         ((clockNormalBook.mean 0).coefficient:ℝ)=(mean₀:ℝ)/2 ∧
-        1≤(nativeCost.meanError 0:ℝ)) ∧
+        1≤(nativeCost.meanError 0:ℝ) ∧
+        (∀ i:Fin 3,(nativeCost.meanMovement i:ℝ)≤3 ∧ (nativeCost.meanError i:ℝ)≤3)) ∧
       ((9/8:ℝ)≤(blockExponent stage/4096)*levels ∧ 0<floor ∧ meanN≤historyOrder (Fin.last levels) ∧
         (∀ i:Fin levels, historyOrder i.castSucc=historyOrder i.succ+historyTaylor i+5) ∧
         (∀ i:Fin (levels+1), historyOrder i+2≤need+2) ∧
@@ -13544,7 +13548,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧ 0≤movementCost ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096) ∧
-        h≤(primaryEntry:ℝ) ∧ h≤(splitEntry:ℝ) ∧
+        h≤(primaryEntry:ℝ) ∧ h≤(quadraticEntry:ℝ) ∧ h≤(discountEntry:ℝ) ∧
         (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
           *initialTail≤1/2 ∧
         h≤fixedSourceThreshold tailBudget (CriticalEmbedding.Feedback.stepExponent par levels) (min 1 (1/2:ℝ)) ∧
@@ -13761,6 +13765,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     simp [clockNormalBook,nativeFundedFirstSplitBook,clockMean]
   have mainError : 1≤(nativeCost.meanError 0:ℝ) := by
     norm_num [nativeCost,nativeFundedFirstSplitBook]
+  have meanUpper (i:Fin 3) : (nativeCost.meanMovement i:ℝ)≤3 ∧ (nativeCost.meanError i:ℝ)≤3 := by
+    constructor <;> norm_num [nativeCost,nativeFundedFirstSplitBook]
   have lowerPair {b:OffsetPos} {c:X} {ξ:StrongDual ℝ X} {O:Set X} {F H:X→Y} {C:ℝ}
       (price:SlowPair receiver b c ξ O F H C) : SlowPair J b c ξ O F H C := by
     obtain ⟨A,B,pa,pb,read⟩:=price
@@ -13890,7 +13896,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   let nativeChart := returnedVelocityChartPrice (ag.returnedVelocityTransition win.window win.closed win.inside sourceOrder) sourceOrder
   let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
     sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
-  let splitEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+  let quadraticEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+  let discountEntry := (buy_prepaid_split_discounts (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+  let splitEntry : OffsetPos :=
+    ⟨min (quadraticEntry:ℝ) discountEntry,lt_min quadraticEntry.property discountEntry.property⟩
   have slotUnitNN (i:Fin levels) (j:Fin (meanDegree i+1)) : 0≤slotUnit i j := le_max_left _ _
   have clockMeanUnitNN (i:Fin levels) : 0≤clockMeanUnit i :=
     mul_nonneg (mul_nonneg (Nat.cast_nonneg _) normalAtlas.property)
@@ -14042,7 +14051,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         ring
       _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
       _ ≤ _ := spends
-  refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
+  refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError,meanUpper⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthObserverFit,sameInventory,angularCover,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
     clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,?_,
     ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
@@ -14062,7 +14071,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have adjCash : h^(CriticalEmbedding.Feedback.stepExponent par levels)*tailBudget≤min 1 (1/2:ℝ) := by
       simpa only [one_mul,mul_one,pow_one] using
         adjacentGate.2.2 h 1 hp adjFit one_pos le_rfl 1 le_rfl tailBudget tailBudgetNN le_rfl
-    refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,adjFit,?_,
+    have mixed : h≤(splitEntry:ℝ):=rest.trans (min_le_left _ _)
+    refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),
+      mixed.trans (min_le_left _ _),mixed.trans (min_le_right _ _),initialFloorCash,adjFit,?_,
       ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
       (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
     · intro i x d prev t P
