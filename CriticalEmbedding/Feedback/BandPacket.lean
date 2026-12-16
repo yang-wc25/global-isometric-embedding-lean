@@ -69,6 +69,114 @@ theorem positions (positive : ∀ i, 0 ≤ s i) :
   rw [weights]
   rfl
 
+/-- The total positive field uses the original address at each clock.
+Enumerating its modes does not draw, merge, or change any occupied slot. -/
+def totalAddress (Stations : I→Type*) (slot : ∀i,Fin (family i).count≃Stations i) :
+    Fin (total family s).weight.count ≃ (Σ i,Stations i) :=
+  (read family).trans (Equiv.sigmaCongrRight slot)
+
+theorem total_uses_original_addresses (positive : ∀i,0≤s i)
+    (Stations : I→Type*) (slot : ∀i,Fin (family i).count≃Stations i)
+    (clock : I→ℝ) (clockEq : ∀i j,(family i).wavelength j=clock i)
+    (body : (Σi,Stations i)→Set M)
+    (realSupport : ∀i j,tsupport ((family i).primary.realPosition j)⊆body ⟨i,slot i j⟩)
+    (imagSupport : ∀i j,tsupport ((family i).primary.imagPosition j)⊆body ⟨i,slot i j⟩) :
+    let U:=total family s
+    let addr:=totalAddress family s Stations slot
+    ∀a:Fin U.weight.count,
+      U.label a=sampledPrimaryLabel a ∧
+      U.weight.wavelength a=clock (addr a).1 ∧
+      tsupport (U.weight.realField a) ∪ tsupport (U.weight.imagField a)⊆body (addr a) := by
+  intro U addr a
+  let p:=read family a
+  have sameReal (x:M) : U.weight.realField a x=
+      Real.sqrt (s p.1) • (family p.1).primary.realPosition p.2 x := by
+    change ((fixedLabelCells (Fintype.card (Label family))).positions
+      (primaryAtomicLaw (mass family s)) id (raw family)).realPosition a x=_
+    rw [positions family s positive]
+    rfl
+  have sameImag (x:M) : U.weight.imagField a x=
+      Real.sqrt (s p.1) • (family p.1).primary.imagPosition p.2 x := by
+    change ((fixedLabelCells (Fintype.card (Label family))).positions
+      (primaryAtomicLaw (mass family s)) id (raw family)).imagPosition a x=_
+    rw [positions family s positive]
+    rfl
+  have supported {f g : M→Y} (same : ∀x,f x=Real.sqrt (s p.1) • g x) :
+      tsupport f⊆tsupport g := by
+    apply closure_mono
+    intro x hx
+    change f x≠0 at hx
+    change g x≠0
+    intro zero
+    exact hx ((same x).trans (by rw [zero,smul_zero]))
+  refine ⟨rfl,clockEq p.1 p.2,union_subset ?_ ?_⟩
+  · exact (supported sameReal).trans (realSupport p.1 p.2)
+  · exact (supported sameImag).trans (imagSupport p.1 p.2)
+
+#print axioms total_uses_original_addresses
+
+/-- Put the original per-clock closed bodies on the actual total positive
+field. The active count is a sum over the same addresses, so the common
+power of the amplitude is unchanged, and there is no extra room choice. -/
+theorem total_cover_of_original_bodies {idx:Type*} [Fintype idx]
+    (site:MixedPhysicalSite Key idx n M) (positive:∀i,0≤s i)
+    (clock:I→ℝ) (clockEq:∀i j,(family i).wavelength j=clock i)
+    (owner:∀i,Fin (family i).count→idx) (body:∀i,Fin (family i).count→Set X)
+    (closed:∀i j,IsClosed ((site.chart (owner i j)).symm '' body i j))
+    (inside:∀i j,(site.chart (owner i j)).symm '' body i j⊆site.window (owner i j))
+    (realSupport:∀i j,tsupport ((family i).primary.realPosition j)⊆
+      (site.chart (owner i j)).symm '' body i j)
+    (imagSupport:∀i j,tsupport ((family i).primary.imagPosition j)⊆
+      (site.chart (owner i j)).symm '' body i j)
+    (rate:I→ℝ≥0) (loss:ℝ≥0)
+    (paid:∀i o z,z∈site.obs o→
+      ((activeIntegerPacketModes site.chart (owner i) (body i) o z).card:ℝ)≤
+        (rate i:ℝ)*site.amplitude^(-(loss:ℝ))) :
+    let U:=total family s
+    ∃cover:MixedPrimaryCover site U,
+      (∀a:Fin U.weight.count,let b:=read family a
+        cover.primary a=Sum.inl a.val ∧ cover.source a=owner b.1 b.2 ∧
+        cover.body a=body b.1 b.2 ∧
+        (site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a) ∧
+        U.weight.wavelength a=clock b.1) ∧
+      cover.countRate=∑i,rate i ∧ cover.loss=loss := by
+  classical
+  intro U
+  let own (a:Fin U.weight.count):=owner (read family a).1 (read family a).2
+  let hull (a:Fin U.weight.count):=body (read family a).1 (read family a).2
+  let carrier (b:Label family):=(site.chart (owner b.1 b.2)).symm '' body b.1 b.2
+  have fields := total_uses_original_addresses family s positive
+    (fun i↦Fin (family i).count) (fun i↦Equiv.refl (Fin (family i).count))
+    clock clockEq carrier realSupport imagSupport
+  have indicator {A:Type*} [Fintype A] (test:A→Prop) :
+      ((Finset.univ.filter test).card:ℝ)=∑ a,if test a then (1:ℝ) else 0 := by
+    rw [←Finset.sum_filter]
+    simp
+  have count (o:idx) (z:X) (hz:z∈site.obs o) :
+      ((activeIntegerPacketModes site.chart own hull o z).card:ℝ)≤
+        ((∑i,rate i:ℝ≥0):ℝ)*site.amplitude^(-(loss:ℝ)) := by
+    have enumerated :
+        ((activeIntegerPacketModes site.chart own hull o z).card:ℝ)=
+        ∑i,((activeIntegerPacketModes site.chart (owner i) (body i) o z).card:ℝ) := by
+      let hit (b:Label family):Prop:=(site.chart o).symm z∈carrier b
+      change ((Finset.univ.filter (fun a:Fin U.weight.count↦hit (read family a))).card:ℝ)=_
+      rw [indicator, (read family).sum_comp (fun b↦if hit b then (1:ℝ) else 0), Fintype.sum_sigma]
+      apply Finset.sum_congr rfl
+      intro i _
+      exact (indicator (fun j:Fin (family i).count↦hit ⟨i,j⟩)).symm
+    rw [enumerated,NNReal.coe_sum,Finset.sum_mul]
+    exact Finset.sum_le_sum fun i _↦paid i o z hz
+  let cover:MixedPrimaryCover site U :=
+    { source:=own, body:=hull, primary:=fun a↦Sum.inl a.val
+      closed:=fun a↦closed (read family a).1 (read family a).2
+      realBody:=fun a↦(subset_union_left.trans (fields a).2.2)
+      imagBody:=fun a↦(subset_union_right.trans (fields a).2.2)
+      label:=fun _↦Or.inl rfl
+      countRate:=∑ i,rate i, loss:=loss, count:=count }
+  exact ⟨cover,fun a↦⟨rfl,rfl,rfl,inside (read family a).1 (read family a).2,(fields a).2.1⟩,rfl,rfl⟩
+
+#print axioms total_cover_of_original_bodies
+
 def energy (b : PhysicalBand n M) (e : OpenPartialHomeomorph M X) (z u v : X) : ℝ :=
   ∑ l, b.primary.chartMean e l z u v
 
