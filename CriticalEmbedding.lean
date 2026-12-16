@@ -11229,7 +11229,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           let mag:=Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt
             (jac*(P.density j:ℝ)*max 0 (partition.actualStrength R order pLayer densityFee room j d z))
           let price:=Real.sqrt budget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift)*h^(-((n:ℝ)*par.β+par.η))
-          ∀ {V : QuarticWeight n M} (l : Fin V.count), V.realField l=W.realField k → V.imagField l=W.imagField k →
+          ∀ {V : QuarticWeight n M} (l : Fin V.count) (ρ:ℝ), 0≤ρ → ρ≤1 →
+            V.realField l=ρ • W.realField k → V.imagField l=ρ • W.imagField k →
             ∀ B:Set X,IsOpen B→B⊆O→
             ∀ (φ : Key→X→ℝ) (wave : Key→ℝ) (label : Fin V.count→Key→₀ℤ) (key:Key),
               label l=Finsupp.single key 1 → EqOn (φ key) (fun y=>ξ (y-z)) B → wave key=(d:ℝ)^2 →
@@ -12090,7 +12091,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       refine ⟨V,k,count,wave,smooth,?_,?_,?_,?_⟩
       · simpa only [support,if_pos ha] using suppR
       · simpa only [support,if_pos ha] using suppI
-      · intro _ room o e P j θ field z ξ O mag price V' l eqR eqI B opO Bsub φ wave' label key named affine time
+      · intro _ room o e P j θ field z ξ O mag price V' l ρ ρNN ρOne eqR eqI B opO Bsub φ wave' label key named affine time
         have hf : ‖ξ‖≤ν := freqRead
         have targetO:B⊆e.target:=by
           intro y hy
@@ -12117,11 +12118,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         have liftNN : 0≤lift := abs_nonneg _
         have magNN:0≤mag:=mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
         have maxChart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
-        have exactR : V'.realField l=∑ p∈Finset.range (ℓ+1),mag • F p:=eqR.trans rf
-        have exactI : V'.imagField l=∑ p∈Finset.range (ℓ+1),mag • H p:=eqI.trans ifield
+        let retainedMass := ρ*mag
+        have retainedNonnegative:0≤retainedMass:=mul_nonneg ρNN magNN
+        have exactR : V'.realField l=∑ p∈Finset.range (ℓ+1),retainedMass • F p:=by
+          rw [eqR,rf,Finset.smul_sum] <;> simp only [retainedMass,smul_smul]
+        have exactI : V'.imagField l=∑ p∈Finset.range (ℓ+1),retainedMass • H p:=by
+          rw [eqI,ifield,Finset.smul_sum] <;> simp only [retainedMass,smul_smul]
         have read:=registered_weighted_return_velocity (J:=receiver+1) par fee solution
           (fun p=>(paid p).1.trans (paid p).2) (fun p=>(paid p).1) initial init lift ν liftNN h hp site.small
-          e maxChart F H d b (fit.trans uUnit) clockB z ξ hf opO targetO mag magNN
+          e maxChart F H d b (fit.trans uUnit) clockB z ξ hf opO targetO retainedMass retainedNonnegative
           l φ wave' label key named affine time exactR exactI rows
         have atomLive : (site.chart o).symm z∈support a.1 := by
           rw [support,if_pos ha]
@@ -12152,10 +12157,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
           exact atomPrice.trans (mul_le_mul_of_nonneg_left extra massPrice.2.1)
         let C:=(1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial lift
         have Cnn:0≤C:=read.1
-        have cost : mag*C*h^(-par.η)≤price := by
+        have retainedPaid : retainedMass≤Real.sqrt budget*h^(-(n:ℝ)*par.β) :=
+          (mul_le_of_le_one_left magNN ρOne).trans magPaid
+        have cost : retainedMass*C*h^(-par.η)≤price := by
           calc
             _≤(Real.sqrt budget*h^(-(n:ℝ)*par.β))*C*h^(-par.η):=
-              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right magPaid Cnn) (Real.rpow_nonneg hp.le _)
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right retainedPaid Cnn) (Real.rpow_nonneg hp.le _)
             _=price:=by
               dsimp only [price,C]
               rw [show -((n:ℝ)*par.β+par.η)=(-(n:ℝ)*par.β)+(-par.η) by ring,Real.rpow_add hp]
@@ -12543,8 +12550,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       rw [readAddress a₀] at aff
       have aff' := aff
       rw [oEq] at aff'
-      have jet := readRows a₀ ha a (show Q.weight.realField a=(replacement a₀).realField (slot a₀) from rfl)
-        (show Q.weight.imagField a=(replacement a₀).imagField (slot a₀) from rfl)
+      have jet := readRows a₀ ha a 1 zero_le_one le_rfl
+        (show Q.weight.realField a=(1:ℝ) • (replacement a₀).realField (slot a₀) by
+          rw [one_smul] <;> rfl)
+        (show Q.weight.imagField a=(1:ℝ) • (replacement a₀).imagField (slot a₀) by
+          rw [one_smul] <;> rfl)
         B op inside (fun k=>ψ k ∘ ((site.chart (owner a₀.1.1.val)).symm:X→M)) ω Q.label (.inl a.val)
         (by rfl) aff' clock
       refine ⟨B,op,contained,inside.trans OTarget,?_,?_⟩
