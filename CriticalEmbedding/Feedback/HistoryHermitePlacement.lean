@@ -140,7 +140,7 @@ theorem history_visit_sum (U : I → ℕ → M → Y) (gain : ℝ) (D₀ : Set M
 /-- Construct both global quadratures at every registered visit. The
 position and strain estimates can use the same representatives because
 the chart germs and support determine the global fields uniquely. -/
-theorem history_registered_placement (site : MixedPhysicalSite κ ι₀ n M) (i : ι₀)
+theorem history_registered_placement_at_geometry (site : MixedPhysicalSite κ ι₀ n M) (i : ι₀)
     (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
     (z : X) (hz : z ∈ N.domain) (O K : Set X) (op : IsOpen O)
     (dom : O ⊆ N.domain) (compact : IsCompact K) (buffer : K ⊆ O)
@@ -149,14 +149,14 @@ theorem history_registered_placement (site : MixedPhysicalSite κ ι₀ n M) (i 
     (a b : I → ℕ → SchwartzMap X (StrongDual ℝ X))
     (masks : ∀ i, ∀ p : Fin (ℓ+1),
       ContDiffOn ℝ ∞ (χ i p.val) O ∧ tsupport (χ i p.val) ⊆ K)
-    {cG G₀ R₀ R_B F₀ E₀ : ℝ} :
+    {Z:Set X} {scale drift cG G₀ R₀ R_B F₀ E₀ : ℝ} :
     let ob := site.chart i
     let G := site.reference ∘ (ob.symm : X → M)
     let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
     let d := registeredPrimaryWidth w
     let carrier := doubleVisitPhase d z ξ
     let body := ob.symm '' K
-    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O O d 1 order
+    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O Z scale drift order
       cG G₀ R₀ R_B F₀ E₀ →
     ∃ U V : I → ℕ → M → Y,
       let T := ∑ p ∈ Finset.range (ℓ+1), gain • ∑ j, U j p
@@ -206,6 +206,42 @@ theorem history_registered_placement (site : MixedPhysicalSite κ ι₀ n M) (i 
   intro j p
   rw [eqU,eqV]
   exact price j p
+
+
+theorem history_registered_placement (site : MixedPhysicalSite κ ι₀ n M) (i : ι₀)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z : X) (hz : z ∈ N.domain) (O K : Set X) (op : IsOpen O)
+    (dom : O ⊆ N.domain) (compact : IsCompact K) (buffer : K ⊆ O)
+    (w : Pos) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (χ : I → ℕ → X → ℝ) (gain : ℝ) (A D₁ : I → ℕ → SchwartzMap X ℂ)
+    (a b : I → ℕ → SchwartzMap X (StrongDual ℝ X))
+    (masks : ∀ i, ∀ p : Fin (ℓ+1),
+      ContDiffOn ℝ ∞ (χ i p.val) O ∧ tsupport (χ i p.val) ⊆ K)
+    {cG G₀ R₀ R_B F₀ E₀ : ℝ} :
+    let ob := site.chart i
+    let G := site.reference ∘ (ob.symm : X → M)
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
+    let d := registeredPrimaryWidth w
+    let carrier := doubleVisitPhase d z ξ
+    let body := ob.symm '' K
+    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O O d 1 order
+      cG G₀ R₀ R_B F₀ E₀ →
+    ∃ U V : I → ℕ → M → Y,
+      let T := ∑ p ∈ Finset.range (ℓ+1), gain • ∑ j, U j p
+      let H := ∑ p ∈ Finset.range (ℓ+1), gain • ∑ j, V j p
+      ContMDiff IM IY ∞ T ∧ ContMDiff IM IY ∞ H ∧
+      tsupport T ⊆ body ∧ tsupport H ⊆ body ∧
+      ∀ j, ∀ p : Fin (ℓ+1),
+        ContMDiff IM IY ∞ (U j p.val) ∧ ContMDiff IM IY ∞ (V j p.val) ∧
+        tsupport (U j p.val) ⊆ body ∧ tsupport (V j p.val) ⊆ body ∧
+        RegisteredSlotRepresentatives N.stress (N.metric z) site.σ G N.frame str ob O (χ j p.val)
+          (ordinaryReturnCovectors z d β carrier (A j p.val) (D₁ j p.val) (a j p.val) (b j p.val))
+          carrier 0 0 (U j p.val) (V j p.val) := by
+  intro ob G str d carrier body geo
+  exact history_registered_placement_at_geometry site i N z hz O K op dom compact buffer
+    w ξ β χ gain A D₁ a b masks geo
+
+#print axioms history_registered_placement_at_geometry
 
 #print axioms history_registered_placement
 
