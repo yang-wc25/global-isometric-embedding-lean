@@ -334,6 +334,44 @@ theorem fresh_joint_directional_increment (coord:Θ→σ→ℝ) (q j m N p l:ℕ
   exact (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (s.property.le.trans sw) m)).trans
     (by rw [mul_add]; exact add_le_add ang.2 step)
 
+/-- The centre density is a constant for both the observation and the
+angular jet. All rays of a vanished masked site cost exactly zero.
+In particular, a signed Picard difference is not passed to a square root
+or differentiated in the angular variable. -/
+theorem fresh_grid_directional_factor (E : T₀ → ℝ) (g χ : X₀ → ℝ)
+    (h d w : ℝ) (z Y : X₀) (k ℓ : ℕ) (u : V) (τ C : ℝ)
+    (smooth : ContDiff ℝ ∞ (freshGridSheet E (fun _=>1) χ h d)) :
+    let read := fun f v =>
+      frozenSiteTensor (fun q=>freshGridSheet E f χ h d (w • v,q)) k (z,Y)
+    (g z ≠ 0 →
+      ‖iteratedDeriv ℓ (lineProfile (read (fun _=>1)) 0 u) τ‖ ≤ C) →
+    ‖iteratedDeriv ℓ (lineProfile (read g) 0 u) τ‖ ≤ ‖g z‖*C := by
+  intro read paid
+  let S := fun v : V × X₀ => freshGridSheet E (fun _=>1) χ h d (w • v.1,(z,v.2))
+  have sr : ContDiff ℝ ∞ S :=
+    smooth.comp ((contDiff_fst.const_smul _).prodMk (contDiff_const.prodMk contDiff_snd))
+  have native : ContDiff ℝ ∞ (read (fun _=>1)) :=
+    (spatial_slice_jet_smooth S sr k).comp (contDiff_id.prodMk contDiff_const)
+  have factor (v : V) : read g v = g z • read (fun _=>1) v := by
+    let J := fun y => S (v,y)
+    have sj : ContDiff ℝ ∞ J := sr.comp (contDiff_const.prodMk contDiff_id)
+    have same : (fun y=>freshGridSheet E g χ h d (w • v,(z,y))) = g z • J := by
+      funext y
+      simp only [J,S,Pi.smul_apply,smul_eq_mul,freshGridSheet,one_mul]
+      ring
+    change iteratedFDeriv ℝ k (fun y=>freshGridSheet E g χ h d (w • v,(z,y))) Y = _
+    rw [same,iteratedFDeriv_const_smul_apply' (sj.contDiffAt.of_le (by simp))] <;> rfl
+  have onRay : lineProfile (read g) 0 u = g z • lineProfile (read (fun _=>1)) 0 u := by
+    funext v
+    exact factor _
+  by_cases live : g z = 0
+  · rw [onRay,live,zero_smul] <;> simp
+  have sp := lineProfile_contDiff native 0 u
+  rw [onRay,iteratedDeriv_eq_iteratedFDeriv,iteratedFDeriv_const_smul_apply'
+    (sp.contDiffAt.of_le (by simp)),ContinuousMultilinearMap.smul_apply,norm_smul]
+  exact mul_le_mul_of_nonneg_left (by
+    simpa only [iteratedDeriv_eq_iteratedFDeriv] using paid live) (norm_nonneg _)
+
 /-- Put the original signed density path into the masked measurement
 before estimating its angular part. Only the physical lattice term is
 split into Picard increments. The angular rule at each address is fixed
@@ -367,7 +405,7 @@ theorem fresh_grid_signed_terminal_split {o : X₀} {t₀ : ℝ}
           (∑ i,(Q u).weight i • H term (key ((Q u).node i),(pos u,siteOffset d y (pos u)))) -
             Haar term (pos u,siteOffset d y (pos u)))
       let spatial := fun f => physicalLatticeError S step d (Haar f)
-      ContDiff ℝ ∞ (H term) ∧ ContDiff ℝ ∞ (H first) ∧
+      ContDiff ℝ ∞ (H (fun _=>1)) ∧ ContDiff ℝ ∞ (H term) ∧ ContDiff ℝ ∞ (H first) ∧
       (∀ j < q,ContDiff ℝ ∞ (H (delta j))) ∧
       freshMixedGrid a (bill q) E₀ h w r step S count Q =ᶠ[𝓝 x]
         (fun y => angular y + (spatial first y + ∑ j ∈ Finset.range q,spatial (delta j) y)) := by
@@ -449,12 +487,13 @@ theorem fresh_grid_signed_terminal_split {o : X₀} {t₀ : ℝ}
       rw [Finset.sum_comm (s:=S) (t:=Finset.range q)]
     simp only [spatial,physicalLatticeError,int,finite,smul_add,Finset.smul_sum,Finset.sum_sub_distrib]
     abel
-  refine ⟨sh _ st,sh _ sfirst,fun j hj=>sh _ (sdelta j hj),?_⟩
+  refine ⟨sheetOne,sh _ st,sh _ sfirst,fun j hj=>sh _ (sdelta j hj),?_⟩
   filter_upwards [unit,op.mem_nhds hx] with y hy hyO
   have unclip := fresh_grid_masked_unclip (a:=a) (f:=bill q) small st.continuous support
     plateau r step h c A hh an cp S count Q hc mark y χ hy (regular y hyO) (bound y hyO)
   exact unclip.trans (congrArg (_ + ·) (spatialLinear y))
 
+#print axioms fresh_grid_directional_factor
 #print axioms fresh_grid_signed_terminal_split
 #print axioms fresh_rule_directional_average
 #print axioms fresh_grid_directional_site
