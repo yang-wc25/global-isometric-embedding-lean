@@ -90,6 +90,37 @@ theorem history_band_tail_entry {n stage levels : ℕ}
     Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
   exact ⟨(div_le_one width).mp bill.1,bill.2⟩
 
+/-- The labelled wavelengths and lattice pitches are the actual scheduled
+ones. This supplies the closed price interval of the full product, not a
+Bool label reconstructed after the angle draw. -/
+theorem scheduled_wave_bounds {n stage levels : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (levelsPositive : 0 < levels)
+    {h : ℝ} (hp : 0 < h) (small : h ≤ 1) (i : Fin (levels+1)) :
+    let x := blockExponent stage+2*stepExponent par levels*i.val
+    let d := bandWidth par levels h i.val
+    x∈Icc (blockExponent stage) (blockExponent stage+2*par.β) ∧
+    0<d*h^par.β ∧ d^2=h^x ∧
+    d^2∈Icc (h^(blockExponent stage+2*par.β)) (h^blockExponent stage) := by
+  intro x d
+  have maxIndex : (i.val:ℝ)≤levels := by
+    exact_mod_cast (Nat.le_of_lt_succ i.isLt)
+  have stepNN : 0≤stepExponent par levels := (step_range par levelsPositive).1.le
+  have flight : stepExponent par levels*(i.val:ℝ)≤par.β := calc
+    _ ≤ stepExponent par levels*(levels:ℝ) := mul_le_mul_of_nonneg_left maxIndex stepNN
+    _ = par.β := by unfold stepExponent; exact div_mul_cancel₀ _ (by exact_mod_cast levelsPositive.ne')
+  have range : x∈Icc (blockExponent stage) (blockExponent stage+2*par.β) := by
+    dsimp only [x]
+    constructor
+    · exact le_add_of_nonneg_right (by positivity)
+    · nlinarith only [flight]
+  have size : 0<d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have square : d^2=h^x := Real.sq_sqrt (Real.rpow_nonneg hp.le _)
+  exact ⟨range,mul_pos size (Real.rpow_pos_of_pos hp _),square,square.symm ▸
+    ⟨Real.rpow_le_rpow_of_exponent_ge hp small range.2,
+      Real.rpow_le_rpow_of_exponent_ge hp small range.1⟩⟩
+
+#print axioms scheduled_wave_bounds
+
 /-- The entry for retuning uses the original finite schedule twice:
 the consecutive price controls the change of the density, and the
 original local entry pays the same signed return at each attained width.
