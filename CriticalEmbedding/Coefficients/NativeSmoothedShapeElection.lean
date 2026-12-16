@@ -29417,6 +29417,127 @@ def chargedReferenceJacobianPrice {L₁:Type*} [Fintype L₁]
     (compact_material_native_transition_price atlas.chart atlas.smoothChart windows.window
       (fun i=>(windows.closed i).isCompact) windows.inside 2).choose
 
+
+/-- The actual cotangent read at a shared owner reference. Its inverse is
+the derivative in the reverse charts on the very same physical point. The
+constant is the existing early owner-transition price. -/
+theorem charged_owner_cotangent_at_reference
+    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M) (o i : L) (z : Model)
+    (target : z ∈ (site.chart o).target)
+    (common : (site.chart o).symm z ∈ site.window i ∩ site.window o) :
+    let ob := site.chart o
+    let own := site.chart i
+    let back : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+    let reverse : Model → Model := (ob : M → Model) ∘ (own.symm : Model → M)
+    let B := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    ∃ transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      ‖transport.toContinuousLinearMap‖ ≤ B ∧ ‖transport.symm.toContinuousLinearMap‖ ≤ B ∧
+      (∀ ξ, transport ξ = ξ.comp (fderiv ℝ back z)) ∧
+      (∀ ξ, transport.symm ξ = ξ.comp (fderiv ℝ reverse (back z))) := by
+  intro ob own back reverse B
+  let windows : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+  let booked := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart
+    windows.window (fun k ↦ (windows.closed k).isCompact) windows.inside 2
+  have hbook : booked.choose ≤ B := le_max_right _ _
+  have source : ob.symm z ∈ own.source := site.inside i common.1
+  have ownTarget : back z ∈ own.target := own.map_source source
+  have same : own.symm (back z) = ob.symm z := own.left_inv source
+  have backPt : own.symm (back z) ∈ ob.source := by rw [same]; exact ob.map_target target
+  have backTarget : reverse (back z) = z := by
+    change ob (own.symm (back z)) = z
+    rw [same, ob.right_inv target]
+  have ho := original_mixed_chart_maximal (site:=site) o
+  have hi := original_mixed_chart_maximal (site:=site) i
+  let D := fderiv ℝ back z
+  let Dinv := fderiv ℝ reverse (back z)
+  have right : D.comp Dinv = ContinuousLinearMap.id ℝ Model :=
+    material_chart_jacobian_right_inverse ob own ho hi z target source
+  have left : Dinv.comp D = ContinuousLinearMap.id ℝ Model := by
+    have eq := material_chart_jacobian_right_inverse own ob hi ho (back z) ownTarget backPt
+    change Dinv.comp (fderiv ℝ back (reverse (back z))) = _ at eq
+    rw [backTarget] at eq
+    exact eq
+  have forwardPaid : ‖D‖ ≤ B := by
+    have cost := booked.choose_spec.2 i o (site.center i) (site.center o) site.scale site.smallScale
+      1 le_rfl (by decide) z target common
+    exact (by simpa only [D,back,ob,own,norm_iteratedFDeriv_one,pow_one] using cost :
+      ‖D‖ ≤ booked.choose).trans hbook
+  have backwardPaid : ‖Dinv‖ ≤ B := by
+    have both : own.symm (back z) ∈ windows.window o ∩ windows.window i := by
+      rw [same]
+      exact ⟨common.2,common.1⟩
+    have cost := booked.choose_spec.2 o i (site.center o) (site.center i) site.scale site.smallScale
+      1 le_rfl (by decide) (back z) ownTarget both
+    exact (by simpa only [Dinv,reverse,ob,own,norm_iteratedFDeriv_one,pow_one] using cost :
+      ‖Dinv‖ ≤ booked.choose).trans hbook
+  let pull : StrongDual ℝ Model →L[ℝ] StrongDual ℝ Model :=
+    (ContinuousLinearMap.compL ℝ Model Model ℝ).flip D
+  let push : StrongDual ℝ Model →L[ℝ] StrongDual ℝ Model :=
+    (ContinuousLinearMap.compL ℝ Model Model ℝ).flip Dinv
+  let transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model :=
+    { toLinearEquiv :=
+        { toFun := pull
+          invFun := push
+          map_add' := pull.map_add
+          map_smul' := pull.map_smul
+          left_inv := fun ξ ↦ by
+            apply ContinuousLinearMap.ext
+            intro v
+            change ξ (D (Dinv v)) = ξ v
+            exact congrArg (fun t : Model ↦ ξ t) (DFunLike.congr_fun right v)
+          right_inv := fun ξ ↦ by
+            apply ContinuousLinearMap.ext
+            intro v
+            change ξ (Dinv (D v)) = ξ v
+            exact congrArg (fun t : Model ↦ ξ t) (DFunLike.congr_fun left v) }
+      continuous_toFun := pull.continuous
+      continuous_invFun := push.continuous }
+  have Bnonneg : 0≤B := (norm_nonneg D).trans forwardPaid
+  refine ⟨transport,?_,?_,fun _↦rfl,fun _↦rfl⟩
+  · refine ContinuousLinearMap.opNorm_le_bound _ Bnonneg (fun ξ ↦ ?_)
+    change ‖ξ.comp D‖ ≤ B*‖ξ‖
+    rw [mul_comm]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left forwardPaid (norm_nonneg _))
+  · refine ContinuousLinearMap.opNorm_le_bound _ Bnonneg (fun ξ ↦ ?_)
+    change ‖ξ.comp Dinv‖ ≤ B*‖ξ‖
+    rw [mul_comm]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left backwardPaid (norm_nonneg _))
+
+/-- A retained pair of real lattice letters reads both cotangent directions
+at the first lattice center. The membership used to buy the derivatives is
+the original closed carrier buffer in each chart. -/
+theorem ReachedGaussianPartition.charged_lattice_cotangent_at_reference
+    {p : M} (i j : ↥E₀.labels) {c₁ c₂ : Model} {w t₁ t₂ cut₁ cut₂ δ A : ℝ}
+    (first : ChargedLatticeLetterAt site (owner i.val) (R i.val).center c₁ w t₁ cut₁ p)
+    (second : ChargedLatticeLetterAt site (owner j.val) (R j.val).center c₂ w t₂ cut₂ p)
+    (center : c₁∈Metric.closedBall (R i.val).center (E₀.width i.val))
+    (wide : 8*w≤E₀.width j.val) (hA : 0≤A)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (collar : (site.scale:ℝ)*(t₁+cut₁)≤δ) (fit : A*(t₁+cut₁)+t₂≤4*w) :
+    let ob := site.chart (owner i.val)
+    let own := site.chart (owner j.val)
+    let back : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+    let reverse : Model → Model := (ob : M → Model) ∘ (own.symm : Model → M)
+    let B := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    ∃ transport : StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+      ‖transport.toContinuousLinearMap‖ ≤ B ∧ ‖transport.symm.toContinuousLinearMap‖ ≤ B ∧
+      (∀ ξ, transport ξ = ξ.comp (fderiv ℝ back c₁)) ∧
+      (∀ ξ, transport.symm ξ = ξ.comp (fderiv ℝ reverse (back c₁))) := by
+  intro ob own back reverse B
+  obtain ⟨visible,_,active,_,_,_⟩ :=
+    E₀.charged_lattice_reference_window R first second hA compare collar fit wide
+  have firstIn := (E₀.buffer i.val).2 center
+  have firstWindow := (interior_subset ((R i.val).source (subset_closure firstIn.1))).2
+  have secondWindow := (interior_subset ((R j.val).source (subset_closure active))).2
+  change own.symm (own (ob.symm c₁)) ∈ site.window (owner j.val) at secondWindow
+  rw [own.left_inv visible] at secondWindow
+  exact charged_owner_cotangent_at_reference site (owner i.val) (owner j.val) c₁ firstIn.2
+    ⟨secondWindow,firstWindow⟩
+
+#print axioms ReachedGaussianPartition.charged_lattice_cotangent_at_reference
+
 /-- Freeze the change between the two owners at the first registered center.
 The observer-to-first-owner map is evaluated at its actual point. The Hessian
 of the change between owners is paid along the segment inside both original
