@@ -94,6 +94,37 @@ theorem ChargedPhaseLayout.observer_germ
     (fun w => (src a).frequency ((src a).chart (ob.symm w) - (src a).center)) at germ
   simpa only [chargedPhaseRegister,dite_eq_left a.isLt,eq,center,frequency] using germ
 
+
+/-- Keep the original affine phase on an open neighborhood of the entire
+returned owner body inside its paid slot window. The phase and frequency
+come from the original registered layout, not from a second phase choice. -/
+theorem ChargedPhaseLayout.owner_affine_neighborhood
+    {geometry : Fin U.weight.count → L × Model × StrongDual ℝ Model}
+    (layout : ChargedPhaseLayout cover src geometry)
+    (other : Key→M→ℝ) (a : Fin U.weight.count) (O : Set Model) (op : IsOpen O)
+    (body : cover.body a ⊆ O) (target : O ⊆ (site.chart (cover.source a)).target) :
+    let e := site.chart (cover.source a)
+    ∃ B:Set Model, IsOpen B ∧ cover.body a⊆B ∧ B⊆O ∧
+      EqOn (chargedPhaseRegister src other (.inl a.val) ∘ (e.symm:Model→M))
+        (fun y=>(geometry a).2.2 (y-(geometry a).2.1)) B := by
+  intro e
+  let f := chargedPhaseRegister src other (.inl a.val) ∘ (e.symm:Model→M)
+  let g := fun y:Model=>(geometry a).2.2 (y-(geometry a).2.1)
+  let K := {x:Model | x∈O ∧ f x=g x}
+  refine ⟨interior K,isOpen_interior,?_,fun x hx=>(interior_subset hx).1,
+    fun x hx=>(interior_subset hx).2⟩
+  intro x hx
+  have inO:=body hx
+  have inside:x∈e.target:=target inO
+  have active : e.symm x∈(site.chart (cover.source a)).symm '' cover.body a :=
+    ⟨x,hx,rfl⟩
+  have read:=layout.observer_germ other a e inside active
+  apply mem_interior_iff_mem_nhds.mpr
+  filter_upwards [op.mem_nhds inO,read] with y hy eq
+  refine ⟨hy,?_⟩
+  change f y=(geometry a).2.2 (y-(geometry a).2.1)
+  simpa only [f,Function.comp_apply,e.right_inv (target hy)] using eq
+
 theorem ChargedPhaseLayout.observer_jets
     {geometry : Fin U.weight.count → L × CriticalEmbedding.E n × StrongDual ℝ (CriticalEmbedding.E n)}
     (layout : ChargedPhaseLayout cover src geometry)
