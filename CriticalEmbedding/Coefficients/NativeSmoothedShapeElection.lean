@@ -4624,14 +4624,18 @@ private theorem ReachedGaussianTarget.total_regular (order k grade:ℕ) (C:ℝ)
     ContDiffOn ℝ ∞ (chartTensorField ob (H₁.totalCoefficient R E₀ order k grade C).val) ob.target :=
   materialTensorSum_regular 1 _ ob (fun i=>H₁.contribution_regular R E₀ order k grade C i ob atlas)
 
-private def materialResidualStep (order:ℕ) (C:ℝ) (k:ℕ)
+private def materialResidualStepFrom (first : ReachedGaussianTarget R E₀) (order:ℕ) (C:ℝ) (k:ℕ)
     (previous:(m:ℕ)→m<k→ReachedGaussianTarget R E₀) : ReachedGaussianTarget R E₀ :=
-  if hk:k=0 then E₀.initialTarget R else
+  if hk:k=0 then first else
     let lower := fun j:Fin k=>k-(j.val+1)
     let prev := fun j:Fin k=>previous (lower j) (by dsimp only [lower]; have := j.isLt; omega)
     let terms := fun j:Fin k=>(prev j).totalCoefficient R E₀ order (lower j) (j.val+1) C
     E₀.readTarget R (materialTensorSum (-1) terms) (fun e atlas=>
       materialTensorSum_regular (-1) terms e (fun j=>(prev j).total_regular R E₀ order (lower j) (j.val+1) C e atlas))
+
+private def materialResidualStep (order:ℕ) (C:ℝ) (k:ℕ)
+    (previous:(m:ℕ)→m<k→ReachedGaussianTarget R E₀) : ReachedGaussianTarget R E₀ :=
+  materialResidualStepFrom R E₀ (E₀.initialTarget R) order C k previous
 
 /-- The single global triangular recursion. Every earlier stage contributes
 a full intrinsic tensor first. All current rooms read the negative of this
@@ -4642,7 +4646,7 @@ def ReachedGaussianPartition.sharedTargets (order:ℕ) (C:ℝ) (k:ℕ) : Reached
 theorem ReachedGaussianPartition.sharedTargets_zero (order:ℕ) (C:ℝ) :
     (E₀.sharedTargets R order C 0).tensorField = site.demand := by
   rw [ReachedGaussianPartition.sharedTargets,Nat.strongRecOn_eq]
-  simp only [materialResidualStep,dif_pos rfl,ReachedGaussianPartition.initialTarget]
+  simp only [materialResidualStep,materialResidualStepFrom,dif_pos rfl,ReachedGaussianPartition.initialTarget]
 
 theorem ReachedGaussianPartition.sharedTargets_succ (order k:ℕ) (C:ℝ) :
     let stages := E₀.sharedTargets R order C
@@ -4652,7 +4656,32 @@ theorem ReachedGaussianPartition.sharedTargets_succ (order k:ℕ) (C:ℝ) :
   intro stages
   change (Nat.strongRecOn (k+1) (materialResidualStep R E₀ order C)).tensorField=_
   rw [Nat.strongRecOn_eq]
-  simp only [materialResidualStep,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget] <;> rfl
+  simp only [materialResidualStep,materialResidualStepFrom,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget] <;> rfl
+
+/-- Reprice a true new target in the already assigned rooms. The
+chosen partition, shapes, angular laws and charts are unchanged. -/
+def ReachedGaussianPartition.sharedTargetsFrom (first : ReachedGaussianTarget R E₀)
+    (order:ℕ) (C:ℝ) (k:ℕ) : ReachedGaussianTarget R E₀ :=
+  Nat.strongRecOn k (materialResidualStepFrom R E₀ first order C)
+
+theorem ReachedGaussianPartition.sharedTargetsFrom_zero (first : ReachedGaussianTarget R E₀)
+    (order:ℕ) (C:ℝ) : E₀.sharedTargetsFrom R first order C 0=first := by
+  rw [ReachedGaussianPartition.sharedTargetsFrom,Nat.strongRecOn_eq]
+  simp only [materialResidualStepFrom,dif_pos rfl]
+
+theorem ReachedGaussianPartition.sharedTargetsFrom_initial (order:ℕ) (C:ℝ) :
+    E₀.sharedTargetsFrom R (E₀.initialTarget R) order C = E₀.sharedTargets R order C := rfl
+
+theorem ReachedGaussianPartition.sharedTargetsFrom_succ (first : ReachedGaussianTarget R E₀) (order k:ℕ) (C:ℝ) :
+    let stages := E₀.sharedTargetsFrom R first order C
+    (stages (k+1)).tensorField = materialTensorSum (-1) (fun j:Fin (k+1) =>
+      let lower := (k+1)-(j.val+1)
+      (stages lower).totalCoefficient R E₀ order lower (j.val+1) C) := by
+  intro stages
+  change (Nat.strongRecOn (k+1) (materialResidualStepFrom R E₀ first order C)).tensorField=_
+  rw [Nat.strongRecOn_eq]
+  simp only [materialResidualStepFrom,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget] <;> rfl
+
 
 /-- At every global stage one actual, compactly supported normal field
 per old room pays the new tensor, and the power-series density on that
@@ -10670,6 +10699,24 @@ theorem ReachedGaussianPartition.succ_read_previous (order j:ℕ) (C:ℝ) (i:↥
   simp only [Function.comp_apply,ReachedGaussianPartition.previousMaterialRows,materialTensorSum_chart,
     ReachedGaussianTarget.totalCoefficient,one_smul,neg_one_smul,map_neg,map_sum]
 
+def ReachedGaussianPartition.previousMaterialRowsFrom (first : ReachedGaussianTarget R E₀) (order:ℕ) (C:ℝ) (j:ℕ) (i:↥E₀.labels) (z:Model) :
+    StrongDual ℝ S :=
+  let stage:=E₀.sharedTargetsFrom R first order C
+  -∑b:Fin(j+1),∑l:↥E₀.labels,
+    integerFeedbackStressRead (E₀.equation R i).stress
+      (chartTensorField (site.chart (owner i.val))
+        ((stage ((j+1)-(b.val+1))).contribution R E₀ order ((j+1)-(b.val+1)) (b.val+1) C l).val z)
+
+theorem ReachedGaussianPartition.succ_read_previous_from (first : ReachedGaussianTarget R E₀) (order j:ℕ) (C:ℝ) (i:↥E₀.labels)
+    {z:Model} (hz:z∈(E₀.equation R i).domain) :
+    (E₀.sharedTargetsFrom R first order C (j+1)).chartRead i z=E₀.previousMaterialRowsFrom R first order C j i z := by
+  classical
+  rw [(E₀.sharedTargetsFrom R first order C (j+1)).same i hz,
+    (E₀.equation R i).readGlobalMeanTensor_eq_fixedStressRead,E₀.sharedTargetsFrom_succ R first order j C]
+  simp only [Function.comp_apply,ReachedGaussianPartition.previousMaterialRowsFrom,materialTensorSum_chart,
+    ReachedGaussianTarget.totalCoefficient,one_smul,neg_one_smul,map_neg,map_sum]
+
+
 /-- The matrix response is the very one used by the elected label at
 every positive stage. Its offset occurs only in the zeroth intensity. -/
 def ReachedGaussianPartition.actualResponse (order:ℕ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
@@ -12553,13 +12600,13 @@ private theorem ReachedGaussianTarget.sum_observed_contributions (order j k:ℕ)
 /-- The next target reads the negative of the same transported tensor
 sum. All chart changes in the hypothesis refer to precisely the earlier
 summands that entered the global recursion and to their actual supports. -/
-theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:ℝ)
+theorem ReachedGaussianPartition.feedback_from_observed_rows_from (first : ReachedGaussianTarget R E₀) (order j:ℕ) (C:ℝ)
     (i:↥E₀.labels) (w v:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (J:ℕ)
     (fee:Fin (j+1)→ℝ) (nn:∀b,0≤fee b) :
     let O:=(E₀.equation R i).domain
     let ob:=site.chart (owner i.val)
     let read:=integerFeedbackStressRead (E₀.equation R i).stress
-    let stages:=E₀.sharedTargets R order C
+    let stages:=E₀.sharedTargetsFrom R first order C
     let before:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
     let gain:=(v:ℝ)^(j+1)
     (∀b:Fin(j+1),∀l:↥E₀.labels,∀z∈O,ob.symm z∈tsupport (E₀.amplitude R l) →
@@ -12594,11 +12641,27 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
   intro p hp z hz
   have «near»:(fun y=>gain • (stages (j+1)).chartRead i y)=ᶠ[𝓝 z] negRead ∘ all:=by
     filter_upwards [openO.mem_nhds hz] with y hy
-    rw [E₀.succ_read_previous R order j C i hy]
-    simp only [ReachedGaussianPartition.previousMaterialRows,Function.comp_apply,read,negRead,all,
+    rw [E₀.succ_read_previous_from R first order j C i hy]
+    simp only [ReachedGaussianPartition.previousMaterialRowsFrom,Function.comp_apply,read,negRead,all,
       row,before,stages,map_sum,map_smul,ContinuousLinearMap.neg_apply,Finset.smul_sum,smul_neg]
   rw [(«near».iteratedFDeriv ℝ p).eq_of_nhds]
   exact charged.2 p hp z hz
+
+theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:ℝ)
+    (i:↥E₀.labels) (w v:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (J:ℕ)
+    (fee:Fin (j+1)→ℝ) (nn:∀b,0≤fee b) :
+    let O:=(E₀.equation R i).domain
+    let ob:=site.chart (owner i.val)
+    let read:=integerFeedbackStressRead (E₀.equation R i).stress
+    let stages:=E₀.sharedTargets R order C
+    let before:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
+    let gain:=(v:ℝ)^(j+1)
+    (∀b:Fin(j+1),∀l:↥E₀.labels,∀z∈O,ob.symm z∈tsupport (E₀.amplitude R l) →
+      ∀p≤J,(v:ℝ)^p*‖iteratedFDeriv ℝ p (fun y=>gain • chartTensorField ob
+        ((stages (before b)).contribution R E₀ order (before b) (b.val+1) C l).val y) z‖≤fee b) →
+    WeightedJetBound J v O (fun z=>gain • (stages (j+1)).chartRead i z)
+      (‖read‖*((physicalMaterialOverlap (n:=n) M L:ℝ)*∑b,fee b)) :=
+  E₀.feedback_from_observed_rows_from R (E₀.initialTarget R) order j C i w v bumps J fee nn
 
 
 /-- The actual native-coordinate transition at every active support
@@ -13150,7 +13213,7 @@ private theorem unscale_material_source {V₀:Type*} [NormedAddCommGroup V₀] [
 coordinates. The previous density in degree j−b contributes to width
 degree b+1. The two exponents add to j+1 before moving either slot
 to the observing chart. -/
-theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) (C:ℝ)
+theorem ReachedGaussianPartition.feedback_from_native_densities_from (first : ReachedGaussianTarget R E₀) (order j J:ℕ) (C:ℝ)
     (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1) (bumps:E₀.PhysicalBumps R w)
     (siteSmall:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint:ℝ) (positive:0<rate) (mpos:1≤mass)
     (counts:∀i:↥E₀.labels,(R i.val).packet.count≤count)
@@ -13158,7 +13221,7 @@ theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) 
     (damping:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
     (density:Fin (j+1)→ℝ) (nn:∀b,0≤density b) :
     let o:=fun i:↥E₀.labels=>(E₀.equation R i).domain
-    let stages:=E₀.sharedTargets R order C
+    let stages:=E₀.sharedTargetsFrom R first order C
     let prev:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
     let A:=(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
       (fun l=>(site.closed l).isCompact) site.inside (J+1)).choose
@@ -13188,7 +13251,7 @@ theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) 
   have read:‖integerFeedbackStressRead tensor‖=‖integerFeedbackStressRead (E₀.equation R observer).stress‖:=
     congrArg (fun t:S≃ₗ[ℝ]SymmetricSquare Model=>‖integerFeedbackStressRead t‖) stress.symm
   rw [read]
-  apply E₀.feedback_from_observed_rows R order j C observer w v bumps J bill cost
+  apply E₀.feedback_from_observed_rows_from R first order j C observer w v bumps J bill cost
   intro b i z hz live p hp
   let Hᵢ:=stages (prev b)
   let k:=b.val+1
@@ -13211,6 +13274,32 @@ theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) 
   have result:=Hᵢ.active_pullback_price R E₀ order (prev b) k C i (owner observer.val) w v bumps
     siteSmall one ((v:ℝ)^(j+1)) J _ native z obs live
   exact result.2 p hp z (mem_singleton z)
+
+theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) (C:ℝ)
+    (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint:ℝ) (positive:0<rate) (mpos:1≤mass)
+    (counts:∀i:↥E₀.labels,(R i.val).packet.count≤count)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (damping:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (density:Fin (j+1)→ℝ) (nn:∀b,0≤density b) :
+    let o:=fun i:↥E₀.labels=>(E₀.equation R i).domain
+    let stages:=E₀.sharedTargets R order C
+    let prev:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
+    let A:=(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+      (fun l=>(site.closed l).isCompact) site.inside (J+1)).choose
+    let ampFee:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
+    let bill:=fun b:Fin(j+1)=>materialTensorPullbackPrice J A*((1+mass*density b)*
+      nativeMaterialCoefficientPrice n count J (b.val+1) ampFee mass joint rate value positive)
+    (∀i,(E₀.gaussian R order i).law₀.real univ≤mass) →
+    (∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤mass) →
+    (∀(b:Fin(j+1)) (i:↥E₀.labels) a,WeightedJetBound (J+(b.val+1)) v (o i)
+      (fun z=>(v:ℝ)^(prev b) • (stages (prev b)).densityRead R E₀ order (prev b) C i a z) (density b)) →
+    (∀(i:↥E₀.labels) K,K⊆(R i.val).packet.window→(R i.val).packet.JointCoefficientPrice (J+(j+1)) v K joint) →
+    ∀i:↥E₀.labels,WeightedJetBound J v (o i)
+      (fun z=>(v:ℝ)^(j+1) • (stages (j+1)).chartRead i z)
+      (‖integerFeedbackStressRead tensor‖*((physicalMaterialOverlap (n:=n) M L:ℝ)*∑b,bill b)) :=
+  E₀.feedback_from_native_densities_from R (E₀.initialTarget R) order j J C w v within one bumps
+    siteSmall count rate value mass joint positive mpos counts cut damping density nn
 
 
 /-- The signed density responds linearly to the actual target. Normalizing
@@ -13292,7 +13381,7 @@ private theorem materialFeedbackPrice_succ (initial mass reader:ℝ) (sheet:ℕ�
 actual signed sheet intensities. The derivative order drops by exactly
 the consumed width degree. No price here depends on a reached point,
 a stem, a choice of active subset, an observation length or a mesh. -/
-theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C initial:ℝ)
+theorem ReachedGaussianPartition.paid_shared_source_jets_from (first : ReachedGaussianTarget R E₀) (order depth:ℕ) (C initial:ℝ)
     (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1) (bumps:E₀.PhysicalBumps R w)
     (small:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint M₀ γ slow:ℝ)
     (positive:0<rate) (mpos:1≤mass) (hγ:0<γ) (oneSlow:1≤slow)
@@ -13301,7 +13390,7 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
     (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
     (damping:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value) :
     let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
-    let stages:=E₀.sharedTargets R order C
+    let stages:=E₀.sharedTargetsFrom R first order C
     let A:=fun k=>(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
       (fun l=>(site.closed l).isCompact) site.inside (k+1)).choose
     let ampFee:=fun k=>materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
@@ -13375,7 +13464,7 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
         have g:∀(l:↥E₀.labels) K,K⊆(R l.val).packet.window →
             (R l.val).packet.JointCoefficientPrice (J+(j+1)) v K joint:=by
           simpa only [total] using gaussian
-        have actual:=E₀.feedback_from_native_densities R order j J C w v within one bumps small count
+        have actual:=E₀.feedback_from_native_densities_from R first order j J C w v within one bumps small count
           rate value mass joint positive mpos size cut damping dens dn angular masses lower g i
         have priceEq:price (j+1)=reader*∑b:Fin(j+1),tensorFee J (b.val+1)*(1+mass*dens b):=
           materialFeedbackPrice_succ initial mass reader sheet tensorFee C depth j
@@ -13391,6 +13480,42 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
           Finset.sum_congr rfl (fun b _=>by ring)
         simpa only [eqn,mul_assoc] using actual
     exact ⟨source,getSheet k i source⟩
+
+theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C initial:ℝ)
+    (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1) (bumps:E₀.PhysicalBumps R w)
+    (small:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint M₀ γ slow:ℝ)
+    (positive:0<rate) (mpos:1≤mass) (hγ:0<γ) (oneSlow:1≤slow)
+    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
+    (number:∀i,m₀ i≤count)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (damping:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value) :
+    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
+    let stages:=E₀.sharedTargets R order C
+    let A:=fun k=>(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+      (fun l=>(site.closed l).isCompact) site.inside (k+1)).choose
+    let ampFee:=fun k=>materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
+    let sheet:=fun k:ℕ=>(2:ℝ)^k*((k.factorial:ℝ)*materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
+    let tensorFee:=fun k b=>materialTensorPullbackPrice k (A k)*
+      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
+    let reader:=‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
+    let price:=materialFeedbackPrice initial mass reader sheet tensorFee C depth
+    (∀i,(E₀.gaussian R order i).law₀.real univ≤mass) →
+    (∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤mass) →
+    (∀(i:↥E₀.labels) z,z∈O i→‖(R i.val).packet.templateRaw (slots i) z‖≤M₀) →
+    (∀(i:↥E₀.labels) z,z∈O i→∀a:Fin (m₀ i),∀u:Model,‖u‖=1→
+      let p:=(R i.val).packet.templateRaw (slots i) z a
+      ∃q,γ≤inner ℝ (p.2.1 (p.1 q)) u) →
+    (∀i,WeightedJetBound depth v (O i) ((R i.val).packet.templateRaw (slots i)) slow) →
+    (∀(i:↥E₀.labels) K,K⊆(R i.val).packet.window→(R i.val).packet.JointCoefficientPrice depth v K joint) →
+    (∀i,WeightedJetBound depth v (O i) ((stages 0).chartRead i) initial) →
+    ∀k≤depth,∀i:↥E₀.labels,
+      WeightedJetBound (depth-k) v (O i) (fun z=>(v:ℝ)^k • (stages k).chartRead i z) (price k) ∧
+      ∀a,WeightedJetBound (depth-k) v (O i)
+        (fun z=>(v:ℝ)^k • (stages k).densityRead R E₀ order k C i a z)
+        (sheet (depth-k)*max ‖C‖ (price k)) :=
+  E₀.paid_shared_source_jets_from R (E₀.initialTarget R) order depth C initial w v within one bumps
+    small count rate value mass joint M₀ γ slow positive mpos hγ oneSlow m₀ slots number cut damping
+
 
 /-- The two columns of the early price are the actual tensor
 and signed density. They depend on the fixed atlas and its original
@@ -13533,18 +13658,18 @@ theorem physicalDemandJetFee_at_entry {I:Type*} [Fintype I] (base:BufferedScalar
 
 /-- The initial reader is the fixed stress-coordinate read of the
 actual physical demand on every original selected room. -/
-theorem ReachedGaussianPartition.initial_from_physical_demand (order J:ℕ) (C:ℝ)
+theorem ReachedGaussianPartition.initial_from_retuned_physical_demand (first : ReachedGaussianTarget R E₀) (order J:ℕ) (C:ℝ)
     (v:{s:ℝ//0<s}) (fee:ℝ)
     (observed:∀i:↥E₀.labels,(E₀.equation R i).domain⊆site.obs (owner i.val))
     (tensorPaid:∀o:L,ForcingJet J v (site.chart o).target (site.obs o)
-      (chartTensorField (site.chart o) site.demand.val) fee) :
+      (chartTensorField (site.chart o) first.tensorField.val) fee) :
     ∀i:↥E₀.labels,WeightedJetBound J v (E₀.equation R i).domain
-      ((E₀.sharedTargets R order C 0).chartRead i) (‖integerFeedbackStressRead tensor‖*fee) := by
+      ((E₀.sharedTargetsFrom R first order C 0).chartRead i) (‖integerFeedbackStressRead tensor‖*fee) := by
   intro i
   let O:=(E₀.equation R i).domain
   let read:=integerFeedbackStressRead tensor
   let e:=site.chart (owner i.val)
-  let T:=chartTensorField e site.demand.val
+  let T:=chartTensorField e first.tensorField.val
   have seen:=tensorPaid (owner i.val)
   have wj:WeightedJetBound J v O T fee:=
     ⟨seen.budget.2.1,fun l hl z hz=>seen.budget.2.2 l hl z (observed i hz)⟩
@@ -13552,14 +13677,26 @@ theorem ReachedGaussianPartition.initial_from_physical_demand (order J:ℕ) (C:�
     (E₀.equation R i).inside v J le_rfl wj
   refine ⟨full.1,?_⟩
   intro l hl z hz
-  have same:(E₀.sharedTargets R order C 0).chartRead i=ᶠ[𝓝 z] (read ∘ T):=by
+  have same:(E₀.sharedTargetsFrom R first order C 0).chartRead i=ᶠ[𝓝 z] (read ∘ T):=by
     filter_upwards [(E₀.equation R i).openDomain.mem_nhds hz] with x hx
-    rw [(E₀.sharedTargets R order C 0).same i hx,E₀.sharedTargets_zero R order C,
+    rw [(E₀.sharedTargetsFrom R first order C 0).same i hx,E₀.sharedTargetsFrom_zero R first order C,
       (E₀.equation R i).readGlobalMeanTensor_eq_fixedStressRead]
     change integerFeedbackStressRead (R i.val).normal.stress (T x)=read (T x)
     rw [(R i.val).tensor_eq]
   rw [(same.iteratedFDeriv ℝ l).eq_of_nhds]
   exact full.2 l hl z hz
+
+theorem ReachedGaussianPartition.initial_from_physical_demand (order J:ℕ) (C:ℝ)
+    (v:{s:ℝ//0<s}) (fee:ℝ)
+    (observed:∀i:↥E₀.labels,(E₀.equation R i).domain⊆site.obs (owner i.val))
+    (tensorPaid:∀o:L,ForcingJet J v (site.chart o).target (site.obs o)
+      (chartTensorField (site.chart o) site.demand.val) fee) :
+    ∀i:↥E₀.labels,WeightedJetBound J v (E₀.equation R i).domain
+      ((E₀.sharedTargets R order C 0).chartRead i) (‖integerFeedbackStressRead tensor‖*fee) :=
+  E₀.initial_from_retuned_physical_demand R (E₀.initialTarget R) order J C v fee observed tensorPaid
+
+#print axioms ReachedGaussianPartition.initial_from_retuned_physical_demand
+#print axioms ReachedGaussianPartition.paid_shared_source_jets_from
 
 
 /-- Both physical bands fit the same prior observation length. The
