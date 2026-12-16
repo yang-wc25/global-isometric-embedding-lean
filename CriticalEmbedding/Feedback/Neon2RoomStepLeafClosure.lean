@@ -717,6 +717,113 @@ private theorem single_room_unit_coefficients
   choose unit hUnitThick hUnitBuf hUnitDens hUnitSubW hUnitGerm using hUnitAll
   exact ⟨unit, hUnitThick, hUnitBuf, hUnitDens, hUnitSubW, hUnitGerm⟩
 
+/-- Identify the actual measured slot before solving any visit. The selected
+product angle gives both its exact covector and both of its ground columns. -/
+private theorem single_room_native_mark_at
+    {stage kFrame : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (par : PhysicalFeedbackParameters n stage)
+    (μ₀ : ∀ k, Measure (NativeMarkSource 96 k)) [∀ k, (μ₀ k).IsAddHaarMeasure]
+    (K₀ : ∀ k, Set (NativeMarkSource 96 k))
+    (c freq right : ℝ)
+    (site : Site) (u d : Pos) (i : idx) (center : X)
+    (N : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
+    {Host : Type}
+    (P : MaterialHaarRoom (fun (_ : Host) ↦ μ₀) (fun (_ : Host) ↦ K₀) N center)
+    (h24_sub_win : ball center (24 * (u : ℝ)) ⊆ P.window)
+    (hPoly : ∀ z ∈ P.window, ∀ a : Fin P.count, ∀ t₀ ∈ Icc (0 : ℝ) P.samplingRadius, ∀ θ : K₀ (P.arity a),
+      let sh := (P.original a).angular.physicalShape (P.original a).offset z (t₀ • θ.val)
+      (∀ y : X, c * ‖y‖ ^ 2 ≤ sh.2.1 y y) ∧ ‖sh‖ ≤ freq)
+    (hRight : ∀ a, ∀ z ∈ P.window, ∀ θ : K₀ (P.arity a),
+      ‖(P.original a).angular.right (z, (P.original a).offset z + P.samplingRadius • θ.val)‖ ≤ right)
+    (D₀ : NormalMeanChart S kFrame site.reference (site.chart i) site.σ)
+    (hD₀_dom : D₀.domain = ball center (24 * (u : ℝ)))
+    (A_cov : (z : D₀.domain) → PhysicalMeanCover D₀ z.1 z.2 (univ.pi fun a : Fin P.count ↦ K₀ (P.arity a)))
+    (G : SpatialGaussianFamily (site := site) (i := i) A_cov (Fin P.count))
+    (gate : X → ℝ) (hGateSm : ContDiff ℝ ∞ gate) (hGateSupp : tsupport gate ⊆ P.window)
+    (hGateOne : ∀ z ∈ closure D₀.domain, gate z = 1)
+    (hInsideGuard : ∀ a : Fin P.count, ∀ x ∈ P.window, ∀ θ : (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j)),
+      (x, (P.original a).offset x + P.samplingRadius • (ContinuousLinearMap.proj (R := ℝ) a) θ.val) ∈
+        (P.original a).angular.guard)
+    (hGmenuAt : ∀ a : Fin P.count,
+      G.menu a = ((P.original a).angular).physicalNativeMenu ((P.original a).offset) P.window
+        P.openWindow ((P.original a).offsetSmooth) (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j))
+        (ContinuousLinearMap.proj (R := ℝ) a) P.samplingRadius (hInsideGuard a)
+        gate hGateSm hGateSupp)
+    (a : Fin P.count) (z : X) (hz4 : z ∈ closedBall center (4 * (u : ℝ)))
+    (θ : (univ.pi fun j : Fin P.count ↦ K₀ (P.arity j))) :
+    let mk := singleHistoryMark ((G.menu a).mark θ ((d:ℝ),z)) (by rw [hGmenuAt a]; rfl)
+    let pt := (z,(P.original a).offset z+P.samplingRadius • θ.val a)
+    let H := (P.original a).angular.hessian pt
+    let β := (P.original a).angular.right pt
+    broadEntries 0 mk = (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • θ.val a) ∧
+    (∀ y, c*‖y‖^2 ≤ mk.damping y y) ∧ ‖broadEntries 0 mk‖≤freq ∧
+    mk.frequency=(P.original a).frequency pt ∧
+    mk.damping=markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
+    mk.chirp=markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM ∧
+    ‖β‖≤right ∧
+    mk.realCoeff 0=N.groundVector z mk.frequency (β 0) ∧
+    mk.imagCoeff 0=N.groundVector z mk.frequency (β 1) ∧
+    H.transpose=H ∧ (phaseImaginaryWeight H).PosDef ∧
+    ‖mk.damping‖≤freq ∧ ‖mk.chirp‖≤freq := by
+  intro mk pt H β
+  let Θ := (j : Fin P.count) → NativeMarkSource 96 (P.arity j)
+  let Kθ : Set Θ := univ.pi fun j : Fin P.count ↦ K₀ (P.arity j)
+  let read : ∀ j : Fin P.count, Θ →L[ℝ] NativeMarkSource 96 (P.arity j) :=
+    fun j ↦ ContinuousLinearMap.proj (R := ℝ) j
+  have hu : 0 < (u : ℝ) := u.property
+  have hzD₀ : z ∈ D₀.domain := by
+    rw [hD₀_dom]; exact closedBall_subset_ball (by linarith only [hu]) hz4
+  have hzWin : z ∈ P.window := h24_sub_win (by rwa [← hD₀_dom])
+  have hentry := ((P.original a).angular).physical_native_entry ((P.original a).offset) P.window
+    P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
+    gate hGateSm hGateSupp z hzWin (hGateOne z (subset_closure hzD₀)) θ (d : ℝ)
+  have hmkEq : mk = ((P.original a).angular.physicalNativeMenu ((P.original a).offset) P.window
+      P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
+      gate hGateSm hGateSupp).mark θ ((d : ℝ), z) := by
+    dsimp only [mk]
+    generalize_proofs hs1
+    revert hs1
+    rw [hGmenuAt a]
+    intro hs1
+    rfl
+  have hptIn := hInsideGuard a z hzWin θ
+  have hphys := (P.original a).angular.physical _ hptIn
+  have hpolyAt := hPoly z hzWin a P.samplingRadius ⟨P.radius_pos.le, le_rfl⟩
+    ⟨θ.val a, θ.property a (mem_univ a)⟩
+  have hdampEq : mk.damping = markHessianForm ((P.original a).angular.hessian
+      (z, (P.original a).offset z + P.samplingRadius • read a θ.val))
+      (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
+    rw [hmkEq]; exact hentry.2.2.2.1
+  have hchirpEq : mk.chirp = markHessianForm ((P.original a).angular.hessian
+      (z, (P.original a).offset z + P.samplingRadius • read a θ.val))
+      (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM := by
+    rw [hmkEq]; exact hentry.2.2.2.2.1
+  have hbe : broadEntries 0 mk =
+      (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • θ.val a) := by
+    rw [hmkEq]
+    simp only [broadEntries, NativeAngularField.physicalShape, hentry.2.2.1, hentry.2.2.2.1,
+      hentry.2.2.2.2.1, hentry.2.2.2.2.2.1, hentry.2.2.2.2.2.2.1]
+    rfl
+  have hbroadLe : ‖broadEntries 0 mk‖ ≤ freq := by
+    rw [hbe]
+    exact hpolyAt.2
+  have hdampLo : ∀ y, c * ‖y‖ ^ 2 ≤ mk.damping y y := by
+    intro y; rw [hdampEq]; exact hpolyAt.1 y
+  have hQimNorm : ‖mk.damping‖ ≤ freq := by
+    have h2 := hbroadLe; simp only [broadEntries, Prod.norm_def, max_le_iff] at h2; exact h2.2.1
+  have hQreNorm : ‖mk.chirp‖ ≤ freq := by
+    have h2 := hbroadLe; simp only [broadEntries, Prod.norm_def, max_le_iff] at h2; exact h2.2.2.1
+  have hβbd : ‖β‖≤right := hRight a z hzWin ⟨θ.val a,θ.property a (mem_univ a)⟩
+  refine ⟨hbe,hdampLo,hbroadLe,?_,hdampEq,hchirpEq,hβbd,?_,?_,hphys.2.2.1,hphys.2.2.2.2.1,
+    hQimNorm,hQreNorm⟩
+  · rw [hmkEq]
+    exact hentry.2.2.1
+  · rw [hmkEq]
+    exact hentry.2.2.2.2.2.1
+  · rw [hmkEq]
+    exact hentry.2.2.2.2.2.2.1
+
 /-- Helper (Part 2 of per-room assembly): verifies the pointwise broad-mark + `ℓ = 0` Gaussian seed profile
 certificate at one active lattice point `(a, j, l)`. -/
 private theorem single_room_broad_at
@@ -789,64 +896,19 @@ private theorem single_room_broad_at
           RegisteredProfileCosts needProf w' (A₁ p'.val) (D₁ p'.val) (a₁ p'.val) (b₁ p'.val)
             ((1 : ℝ) * h ^ (-par.η) * ((registeredPrimaryWidth d : ℝ) ^ 3 * vals p'.val)) := by
   intro h vals mk
-  let Θ := (j : Fin P.count) → NativeMarkSource 96 (P.arity j)
-  let Kθ : Set Θ := univ.pi fun j : Fin P.count ↦ K₀ (P.arity j)
-  let read : ∀ j : Fin P.count, Θ →L[ℝ] NativeMarkSource 96 (P.arity j) :=
-    fun j ↦ ContinuousLinearMap.proj (R := ℝ) j
-  have hu : 0 < (u : ℝ) := u.property
-  have hzD₀ : z ∈ D₀.domain := by
-    rw [hD₀_dom]; exact closedBall_subset_ball (by linarith only [hu]) hz4
-  have hzWin : z ∈ P.window := h24_sub_win (by rwa [← hD₀_dom])
-  have hentry := ((P.original a).angular).physical_native_entry ((P.original a).offset) P.window
-    P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
-    gate hGateSm hGateSupp z hzWin (hGateOne z (subset_closure hzD₀)) θ (d : ℝ)
-  have hmkEq : mk = ((P.original a).angular.physicalNativeMenu ((P.original a).offset) P.window
-      P.openWindow ((P.original a).offsetSmooth) Kθ (read a) P.samplingRadius (hInsideGuard a)
-      gate hGateSm hGateSupp).mark θ ((d : ℝ), z) := by
-    dsimp only [mk]
-    generalize_proofs hs1
-    revert hs1
-    rw [hGmenuAt a]
-    intro hs1
-    rfl
-  have hptIn := hInsideGuard a z hzWin θ
-  have hphys := (P.original a).angular.physical _ hptIn
-  have hpolyAt := hPoly z hzWin a P.samplingRadius ⟨P.radius_pos.le, le_rfl⟩
-    ⟨θ.val a, θ.property a (mem_univ a)⟩
-  have hdampEq : mk.damping = markHessianForm ((P.original a).angular.hessian
-      (z, (P.original a).offset z + P.samplingRadius • read a θ.val))
-      (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
-    rw [hmkEq]; exact hentry.2.2.2.1
-  have hchirpEq : mk.chirp = markHessianForm ((P.original a).angular.hessian
-      (z, (P.original a).offset z + P.samplingRadius • read a θ.val))
-      (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM := by
-    rw [hmkEq]; exact hentry.2.2.2.2.1
-  have hbe : broadEntries 0 mk =
-      (P.original a).angular.physicalShape (P.original a).offset z (P.samplingRadius • θ.val a) := by
-    rw [hmkEq]
-    simp only [broadEntries, NativeAngularField.physicalShape, hentry.2.2.1, hentry.2.2.2.1,
-      hentry.2.2.2.2.1, hentry.2.2.2.2.2.1, hentry.2.2.2.2.2.2.1]
-    rfl
-  have hbroadLe : ‖broadEntries 0 mk‖ ≤ freq := by
-    rw [hbe]
-    exact hpolyAt.2
-  have hdampLo : ∀ y, c * ‖y‖ ^ 2 ≤ mk.damping y y := by
-    intro y; rw [hdampEq]; exact hpolyAt.1 y
-  have hQimNorm : ‖mk.damping‖ ≤ freq := by
-    have h2 := hbroadLe; simp only [broadEntries, Prod.norm_def, max_le_iff] at h2; exact h2.2.1
-  have hQreNorm : ‖mk.chirp‖ ≤ freq := by
-    have h2 := hbroadLe; simp only [broadEntries, Prod.norm_def, max_le_iff] at h2; exact h2.2.2.1
-  obtain ⟨A₁, D₁, a₁, b₁, hD0, hA0, hProf⟩ :=
-    hInitProf ((P.original a).angular.hessian (z, (P.original a).offset z + P.samplingRadius • read a θ.val))
-      hphys.2.2.1 hphys.2.2.2.2.1 (by rwa [← hdampEq]) (by rwa [← hdampEq]) (by rwa [← hchirpEq])
+  let pt := (z,(P.original a).offset z+P.samplingRadius • θ.val a)
+  let H := (P.original a).angular.hessian pt
+  let β := (P.original a).angular.right pt
+  obtain ⟨same,damp,bound,_,dampEq,chirpEq,βBound,realRead,imagRead,symmetric,positive,imBound,reBound⟩ :=
+    single_room_native_mark_at par μ₀ K₀ c freq right site u d i center N P h24_sub_win hPoly hRight
+      D₀ hD₀_dom A_cov G gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt a z hz4 θ
+  obtain ⟨A₁,D₁,a₁,b₁,zero,vacuum,paid⟩ :=
+    hInitProf H symmetric positive (by rwa [←dampEq]) (by rwa [←dampEq]) (by rwa [←chirpEq])
       (registeredPrimaryWidth d)
-  have hβbd : ‖(P.original a).angular.right (z, (P.original a).offset z + P.samplingRadius • read a θ.val)‖ ≤ right :=
-    hRight a z hzWin ⟨θ.val a, θ.property a (mem_univ a)⟩
-  refine ⟨hbe, hdampLo, hbroadLe, (P.original a).angular.right _, hβbd, ?_, ?_,
-    A₁, D₁, a₁, b₁, ⟨hβbd, hProf⟩, hD0, ?_, hProf⟩
-  · rw [hmkEq]; exact hentry.2.2.2.2.2.1
-  · rw [hmkEq]; exact hentry.2.2.2.2.2.2.1
-  · intro y; rw [hdampEq, hchirpEq]; exact hA0 y
+  refine ⟨same,damp,bound,β,βBound,realRead,imagRead,A₁,D₁,a₁,b₁,⟨βBound,paid⟩,zero,?_,paid⟩
+  intro y
+  rw [dampEq,chirpEq]
+  exact vacuum y
 
 /-- The actual slot rule at each original room station, on its unmodified product law. -/
 abbrev RoomStationRules {cnt : ℕ}
@@ -1984,15 +2046,14 @@ theorem paid_rooms_step_data_at
     jointNormalCost stress atlas win kFrame H (grade t) q q count c (max 1 spatial₀)
       (R₀ t) mass targetCap floor hc rowFee inverseFee (partFee (H+3))
   obtain ⟨oldMoments, hOldMoments⟩ := exists_hermite_moment_count par
-  let visits := 2*nativeGridFeedbackDepth n stage+2
   let moments : ℕ := match profileRequest with
     | none => oldMoments
-    | some _ => PhysicalBand.registeredRoomThinMoments stage visits par.β par.η
+    | some _ => PhysicalBand.registeredRoomThinVisitMoments n stage par.β par.η
   have hManyMom : blockExponent stage / 1024 ≤ 2 * par.β * (moments : ℝ) := by
     cases profileRequest with
     | none => exact hOldMoments
     | some request =>
-      have paid := (PhysicalBand.registered_room_thin_moments stage visits par.β par.η par.beta_pos).1
+      have paid := (PhysicalBand.registered_room_thin_visit_moments n stage par.β par.η par.beta_pos).1
       change blockExponent stage / 1024 ≤
         2 * par.β * (PhysicalBand.registeredRoomThinMoments stage visits par.β par.η : ℝ)
       nlinarith only [paid,blockExponent_pos stage]

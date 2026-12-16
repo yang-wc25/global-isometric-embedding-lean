@@ -291,4 +291,22 @@ theorem registered_layer_history_observer_on_primary (n stage depth N q moments 
 #print axioms registered_layer_history_observer_le
 #print axioms registered_layer_history_observer_on_primary
 
+/-- To pay the legacy cost at every actual visit rather than just its
+final defect, reserve the full low prefix exponent in the thin tail.
+The same scalar pitch and original layer grade still determine the
+observer; this reserve does not feed back into the stencil. -/
+def registeredRoomThinVisitMoments (n stage : ℕ) (β η : ℝ) : ℕ :=
+  registeredRoomThinMoments stage (2*nativeGridFeedbackDepth n stage+2) β
+    (η+7*(blockExponent stage/5120))
+
+theorem registered_room_thin_visit_moments (n stage : ℕ) (β η : ℝ) (positive:0<β) :
+    let visits := 2*nativeGridFeedbackDepth n stage+2
+    let p := registeredRoomThinVisitMoments n stage β η
+    blockExponent stage/640 < (p:ℝ)*β ∧
+      6+(visits:ℝ)*(η+7*(blockExponent stage/5120)) ≤ (p:ℝ)*β :=
+  registered_room_thin_moments stage (2*nativeGridFeedbackDepth n stage+2) β
+    (η+7*(blockExponent stage/5120)) positive
+
+#print axioms registered_room_thin_visit_moments
+
 end CriticalEmbedding.Feedback.PhysicalBand
