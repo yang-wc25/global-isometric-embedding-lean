@@ -32,6 +32,13 @@ open scoped AtlasParameterInstances
 
 namespace MatchedEnergyRoom
 
+/-- Transfer a generator witness before expanding the physical costalk. -/
+private theorem primitiveOfReading {G : Type*} [AddCommGroup G] {v w : G}
+    (read : v = w) (primitive : ∃ r : G ≃+ ℤ, r w = 1) :
+    ∃ r : G ≃+ ℤ, r v = 1 := by
+  obtain ⟨r,hr⟩ := primitive
+  exact ⟨r,(congrArg r read).trans hr⟩
+
 private theorem linkedPositiveDegree (m : ℕ) : 0 < m+1-m/20 := by omega
 
 open CategoryTheory FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSlicePatches
@@ -176,6 +183,8 @@ local notation "υ" => fullFlip full μ
 namespace MatchedEnergyRoom
 
 set_option backward.isDefEq.respectTransparency true
+-- The two selected primitive maps are opaque during the vertex calculation.
+attribute [local irreducible] smallEnergyPrimitive fullEnergyPrimitive
 
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
@@ -234,12 +243,12 @@ the class of the primitive pulled back from the full orientation cover. -/
 theorem linked_small_vertex_primitive (σ : Simplex Xloc 0) :
     ∃ r : NormalChains.Group (region τ smallGood (smallN (getM l))) cDim ≃+ ℤ,
       r (classOf _ cDim (atVertex entry σ)) = 1 := by
-  obtain ⟨r,hr⟩ := small_class_primitive (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l
-    (CostalkFlagProducts.vertexPoint σ)
-  have read := small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l) σ
-  exact ⟨r,(congrArg r read).trans hr⟩
+  exact primitiveOfReading
+    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l) σ)
+    (small_class_primitive (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l
+      (CostalkFlagProducts.vertexPoint σ))
 
 /-- The actual rectangle of the matched label and its tangent-sheet
 coordinates give the integral homology isomorphism in every degree. -/
