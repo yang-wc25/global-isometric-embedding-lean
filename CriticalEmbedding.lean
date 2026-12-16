@@ -7,6 +7,7 @@ import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.PurchasedDraw
 import CriticalEmbedding.Feedback.BandResidual
+import CriticalEmbedding.Feedback.BandSchedule
 import CriticalEmbedding.Feedback.FineValues
 import CriticalEmbedding.Feedback.HistoryProfileOrders
 import CriticalEmbedding.Feedback.HistoryFineFlight
@@ -9207,6 +9208,109 @@ private theorem charged_returned_primary_component {I idx:Type*} [Fintype I] [Fi
   have same : pack.selected=U := by simp only [pack,PrimaryFeedbackComponents.of_homogeneous_bounds_selected]
   simpa only [same] using pack.componentSolve
 
+
+/-- Rescale only the analytic exponent in a native return. Neither the
+installed state nor its window is transported by this reparametrization. -/
+def nativeRefinementParameters {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (s:ℝ) (one:1≤s) : PhysicalFeedbackParameters n stage :=
+  have sp:0<s:=zero_lt_one.trans_le one
+  have b:par.β/s≤par.β:=div_le_self par.beta_pos.le one
+  have e:par.η/s≤par.η:=div_le_self par.eta_pos.le one
+  ⟨par.β/s,par.η/s,div_pos par.beta_pos sp,div_pos par.eta_pos sp,
+    (mul_le_mul_of_nonneg_left b (by norm_num)).trans par.fine_width,
+    (add_le_add e (mul_le_mul_of_nonneg_left b (by positivity))).trans par.determinant_loss⟩
+
+/-- The true intermediate widths can be read as coarse bands in the
+analytic Gaussian theorem, which takes an independent amplitude.
+The perturbation, actual lattice ratio, spectral/determinant margins,
+and the collar are compared with the original installed values. -/
+theorem native_refinement_band_geometry {stage levels:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (levelsPos:0<levels) (h:ℝ) (hp:0<h) (small:h≤1) (i:Fin (levels+1)) :
+    let s:=CriticalEmbedding.Feedback.localPower par levels i.val
+    let t:=h^s
+    let P:=nativeRefinementParameters par s (CriticalEmbedding.Feedback.localPower_one par levelsPos i.val)
+    let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+    let d₀:=Real.sqrt (h^blockExponent stage)
+    let step:=d*h^par.β
+    0<t ∧ t≤h ∧ 0<d ∧ d≤d₀ ∧
+    s≤1+2*par.β/blockExponent stage ∧
+    t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss ∧
+    d=Real.sqrt (t^blockExponent stage) ∧
+    t^(blockExponent stage/2-P.β)=d/(h^par.β) ∧
+    step/d=t^P.β ∧ 2*(d/(h^par.β))≤2*(d₀/(h^par.β)) := by
+  intro s t P d d₀ step
+  have one:1≤s:=CriticalEmbedding.Feedback.localPower_one par levelsPos i.val
+  have sp:0<s:=zero_lt_one.trans_le one
+  have stateRange:=CriticalEmbedding.Feedback.band_range par levelsPos hp small i.val (by omega)
+  have bandClock:=CriticalEmbedding.Feedback.band_step par levelsPos hp small i.val
+  have βeq : t^P.β=h^par.β := by
+    change (h^s)^(par.β/s)=_
+    rw [←Real.rpow_mul hp.le,mul_div_cancel₀ _ sp.ne']
+  have ηeq : t^P.η=h^par.η := by
+    change (h^s)^(par.η/s)=_
+    rw [←Real.rpow_mul hp.le,mul_div_cancel₀ _ sp.ne']
+  have nativeDet:s*P.detLoss=par.detLoss := by
+    change s*(par.η/s+2*(n:ℝ)*(par.β/s))=par.η+2*(n:ℝ)*par.β
+    rw [mul_add,mul_div_cancel₀ _ sp.ne']
+    field_simp [sp.ne'] <;> ring
+  have detEq : t^P.detLoss=h^par.detLoss := by
+    change (h^s)^P.detLoss=_
+    rw [←Real.rpow_mul hp.le,nativeDet]
+  have tp:0<t:=bandClock.1
+  have half:(t^(blockExponent stage/2-P.β))=d/(h^par.β) := by
+    rw [Real.rpow_sub tp,βeq,show d=Real.sqrt (t^blockExponent stage) from bandClock.2.2.2.1]
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul tp.le]
+    congr 2 <;> ring
+  have clock:step/d=t^P.β := by
+    rw [βeq]
+    dsimp only [step]
+    field_simp [stateRange.1.ne'] <;> ring
+  have top:s≤1+2*par.β/blockExponent stage := by
+    have pos:(0:ℝ)<levels := by exact_mod_cast levelsPos
+    have loc:(i.val:ℝ)≤levels := by exact_mod_cast (show i.val≤levels by omega)
+    have mid:(par.β/(levels:ℝ))*(i.val:ℝ)≤par.β := calc
+      _≤(par.β/(levels:ℝ))*(levels:ℝ) :=
+        mul_le_mul_of_nonneg_left loc (div_nonneg par.beta_pos.le pos.le)
+      _=_ := div_mul_cancel₀ _ pos.ne'
+    have ex:=blockExponent_pos stage
+    change 1+2*(par.β/(levels:ℝ))*(i.val:ℝ)/blockExponent stage≤_
+    rw [mul_assoc]
+    exact add_le_add_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left mid (by norm_num)) ex.le) _
+  exact ⟨tp,bandClock.2.1,stateRange.1,stateRange.2.2.1,top,βeq,ηeq,detEq,bandClock.2.2.2.1,half,clock,
+    mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right stateRange.2.2.1 (Real.rpow_nonneg hp.le _)) (by norm_num)⟩
+
+/-- No new room admission is needed for an intermediate scale: its
+actual radius is bounded by that of the original coarse packet. -/
+theorem ReachedGaussianPartition.admits_native_refinement_band
+    {L:Type*} [Fintype L] {H:L→Type*} {site:MixedPhysicalSite Key L n M}
+    {owner:M→L} {S:Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {tensor:S≃ₗ[ℝ]SymmetricSquare X} {met:S≃L[ℝ]StrongDual ℝ S} {dim₀:ℕ}
+    {law:∀ i,H i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i,H i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) tensor met (law (owner x)) (body (owner x)) radius x)
+    (partition:ReachedGaussianPartition R) {stage levels:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (levelsPos:0<levels) (h:ℝ) (hp:0<h) (small:h≤1) (level:Fin(levels+1))
+    (order:ℕ) (i:↥partition.labels) (a:Fin (R i.val).packet.count)
+    (coarse:partition.admitsBand R order par (blockExponent stage) h i a) :
+    let s:=CriticalEmbedding.Feedback.localPower par levels level.val
+    let t:=h^s
+    let P:=nativeRefinementParameters par s (CriticalEmbedding.Feedback.localPower_one par levelsPos level.val)
+    partition.admitsBand R order P (blockExponent stage) t i a := by
+  intro s t P
+  obtain ⟨_,_,_,width,_,_,_,_,clock,radiusEq,_,hull⟩:=
+    native_refinement_band_geometry par levelsPos h hp small level
+  have bound:t^(blockExponent stage/2-P.β)≤h^(blockExponent stage/2-par.β) := by
+
+    have law := (physical_band_radius par (Or.inl rfl :
+      blockExponent stage=blockExponent stage ∨ blockExponent stage=blockExponent stage+2*par.β)).2.2 h hp
+    calc
+      _=CriticalEmbedding.Feedback.bandWidth par levels h level.val/(h^par.β) := radiusEq
+      _≤Real.sqrt (h^blockExponent stage)/(h^par.β) :=
+        div_le_div_of_nonneg_right width (Real.rpow_nonneg hp.le _)
+      _=_ := by rw [←law.1]; exact law.2
+  have flat : Real.sqrt (t^blockExponent stage)≤Real.sqrt (h^blockExponent stage) := clock.symm.le.trans width
+  exact ⟨flat.trans coarse.1,flat.trans coarse.2.1,bound.trans coarse.2.2.1,
+     (mul_le_mul_of_nonneg_right bound (zero_le_one.trans (materialCutoffBound_one _ _))).trans coarse.2.2.2⟩
 
 /-- Pay an arbitrarily prescribed finite positive power gap before the
 amplitude is chosen. The price here may be the actual evaluated tariff
