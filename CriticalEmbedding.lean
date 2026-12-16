@@ -4358,6 +4358,108 @@ theorem ReachedGaussianPartition.first_material_return_tape
 #print axioms ReachedGaussianPartition.first_material_return_tape
 
 
+/-- The material amplitude commutes with the tangential part of an ordinary
+slot, but not with its normal coefficient. The correction is precisely the
+right section applied to the original product-rule covector. -/
+theorem registeredSlotVector_first_material
+    (j : VG≃ₗ[ℝ]SymmetricSquare X) (met : VG≃L[ℝ]StrongDual ℝ VG)
+    (μ : ℝ) (G : X→Y) (frame : X→E dim₀→L[ℝ]Y)
+    (strength : X→E dim₀→L[ℝ]E dim₀) (α : X→ℝ) (cut : X→X) (x : X)
+    (ha : DifferentiableAt ℝ α x) (hc : DifferentiableAt ℝ cut x) :
+    let row := physicalMaterialShapeRow j μ G frame strength x
+    let correction := frame x (strength x ((InnerProductSpace.toDual ℝ (E dim₀)).symm
+      (metricRowCoefficient met row (cutoffStress j α cut x))))
+    registeredSlotVector j met μ G frame strength (fun v ↦ α v • cut v) 0 x =
+      α x • registeredSlotVector j met μ G frame strength cut 0 x+correction := by
+  intro row correction
+  have add (r s : StrongDual ℝ VG) :
+      metricRowCoefficient met row (r+s)=metricRowCoefficient met row r+metricRowCoefficient met row s := by
+    ext u
+    simp only [metricRowCoefficient,ContinuousLinearMap.comp_apply,ContinuousLinearMap.add_apply]
+  have scale (t : ℝ) (r : StrongDual ℝ VG) :
+      metricRowCoefficient met row (t • r)=t • metricRowCoefficient met row r := by
+    ext u
+    simp only [metricRowCoefficient,ContinuousLinearMap.comp_apply,ContinuousLinearMap.smul_apply]
+  have stress := homogeneousStress_cutoff j G α cut ha hc
+  simp only [registeredSlotVector,Pi.zero_apply,smul_zero,sub_zero,show physicalMaterialShapeRow
+    j μ G frame strength x=row from rfl,stress,add,scale,map_add,map_smul,smul_smul,smul_add,correction]
+  rw [mul_comm μ (α x)]
+  abel
+
+/-- Buy the first-position discrepancy for the actual weighted projection.
+The full row inverse and derivative of the wide amplitude are both used;
+the resulting position price is of order d^4/w, not d^2. -/
+theorem registeredSlotVector_first_material_price
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {h : ℝ}
+    (hp : 0<h) (unit : h≤1) (angle : par.η<blockExponent stage/400000)
+    (d w : OffsetPos) (short : (registeredPrimaryWidth d:ℝ)≤1)
+    (ratio : (registeredPrimaryWidth d:ℝ)/(w:ℝ)≤8*h^(blockExponent stage/640))
+    (j : VG≃ₗ[ℝ]SymmetricSquare X) (met : VG≃L[ℝ]StrongDual ℝ VG)
+    (μ : ℝ) (G : X→Y) (frame : X→E dim₀→L[ℝ]Y)
+    (α : X→ℝ) (cut : X→X) (x : X)
+    (ha : DifferentiableAt ℝ α x) (hc : DifferentiableAt ℝ cut x)
+    (Frame Inv Amplitude Profile : ℝ) (nn : 0≤Frame) (iv : 0≤Inv) (an : 0≤Amplitude)
+    (pn : 0≤Profile) (fr : ‖frame x‖≤Frame)
+    (da : ‖fderiv ℝ α x‖≤Amplitude/(w:ℝ))
+    (slots : ‖cut x‖≤Profile*((registeredPrimaryWidth d:ℝ)^4*h^(-par.η))) :
+    let ident := fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)
+    let row := physicalMaterialShapeRow j μ G frame ident x
+    ‖metricRowRightInverse met row‖≤Inv →
+    ‖registeredSlotVector j met μ G frame ident (fun y ↦ α y • cut y) 0 x -
+      α x • registeredSlotVector j met μ G frame ident cut 0 x‖ ≤
+      (16*Frame*Inv*‖contractionKernelCovectorOperator j.toLinearMap‖*Amplitude*Profile)*
+        (d:ℝ)^2*h^(blockExponent stage/1024) := by
+  intro ident row inverse
+  let contract := contractionKernelCovectorOperator j.toLinearMap
+  let b := registeredPrimaryWidth d
+  let C := Frame*Inv*‖contract‖*Amplitude*Profile
+  have nonnegative : 0≤C := by dsimp only [C]; positivity
+  have product := registeredSlotVector_first_material j met μ G frame ident α cut x ha hc
+  rw [product,add_sub_cancel_left]
+  let f := cutoffStress j α cut x
+  have force : ‖f‖≤(Amplitude/(w:ℝ))*(‖contract‖*(Profile*((b:ℝ)^4*h^(-par.η)))) := by
+    change ‖cutoffStress j α cut x‖≤_
+    rw [cutoffStress_eq_mixed]
+    let q := InnerProductSpace.toDual ℝ X (cut x)
+    change ‖(fderiv ℝ α x).comp (contract q)‖≤_
+    have qn : ‖q‖≤Profile*((b:ℝ)^4*h^(-par.η)) := by simpa only [q,LinearIsometryEquiv.norm_map] using slots
+    have col := (contract.le_opNorm q).trans (mul_le_mul_of_nonneg_left qn (norm_nonneg _))
+    exact ((fderiv ℝ α x).opNorm_comp_le _).trans
+      (mul_le_mul da col (norm_nonneg _) (div_nonneg an w.property.le))
+  have coeff : ‖metricRowCoefficient met row f‖≤
+      ((Amplitude/(w:ℝ))*(‖contract‖*(Profile*((b:ℝ)^4*h^(-par.η)))))*Inv := by
+    change ‖f.comp (metricRowRightInverse met row)‖≤_
+    exact (f.opNorm_comp_le _).trans
+      (mul_le_mul force inverse (norm_nonneg _) ((norm_nonneg _).trans force))
+  have price := (frame x).le_opNorm ((InnerProductSpace.toDual ℝ (E dim₀)).symm (metricRowCoefficient met row f))
+  rw [LinearIsometryEquiv.norm_map] at price
+  change ‖frame x ((InnerProductSpace.toDual ℝ (E dim₀)).symm (metricRowCoefficient met row f))‖≤_
+  apply price.trans
+  have mulPrice := mul_le_mul fr coeff (norm_nonneg _) nn
+  have order : blockExponent stage/1024≤blockExponent stage/640-par.η := by
+    linarith only [angle,blockExponent_pos stage]
+  have hg : h^(blockExponent stage/640)*h^(-par.η)≤h^(blockExponent stage/1024) := by
+    rw [←Real.rpow_add hp,show blockExponent stage/640 + -par.η=blockExponent stage/640-par.η by ring]
+    exact Real.rpow_le_rpow_of_exponent_ge hp unit order
+  have b2 : (b:ℝ)^2=2*(d:ℝ)^2 := registeredPrimaryWidth_sq d
+  calc
+    _ ≤ Frame * (((Amplitude/(w:ℝ))*(‖contract‖*(Profile*((b:ℝ)^4*h^(-par.η)))))*Inv) := mulPrice
+    _ = C*((b:ℝ)^2*((b:ℝ)*((b:ℝ)/(w:ℝ)))*h^(-par.η)) := by dsimp only [C]; ring
+    _ ≤ C*((b:ℝ)^2*(8*h^(blockExponent stage/640))*h^(-par.η)) := by
+      have gap := (mul_le_of_le_one_left (div_nonneg b.property.le w.property.le) short).trans ratio
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left gap (sq_nonneg _)) (Real.rpow_nonneg hp.le _)) nonnegative
+    _ ≤ 16*C*(d:ℝ)^2*h^(blockExponent stage/1024) := by
+      rw [b2]
+      calc
+        _ = (16*C*(d:ℝ)^2)*(h^(blockExponent stage/640)*h^(-par.η)) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left hg (by positivity)
+    _ = _ := by dsimp only [C,contract]; ring
+
+#print axioms registeredSlotVector_first_material
+#print axioms registeredSlotVector_first_material_price
+
+
 private theorem slowPair_material_scalar
     {J : ℕ} {d : OffsetPos} {c : X} {ξ : StrongDual ℝ X} {O : Set X}
     (op : IsOpen O) {F H : X→Y} {K C : ℝ}
@@ -4377,9 +4479,9 @@ private theorem slowPair_material_scalar
 
 /-- Use the actual W1 replacement and its actual predecessor in the
 existing gram-change consumer. The old atom and only visit zero carry the
-same spatial amplitude. Its derivative is included in the paid slow
-envelopes, and the initial position error is multiplied by the literal
-value of the amplitude at the observation point. -/
+same spatial amplitude. The already placed weighted representative has
+the true normal-projection defect in addition to the weighted plain
+position; its own slow envelope is the one used in the Gram estimate. -/
 theorem ReachedGaussianPartition.paid_material_return_gram
     {L : Type*} [Fintype L] {Hh : L→Type*} {site : MixedPhysicalSite Key L n M}
     {owner : M→L} {stress : VG≃ₗ[ℝ]SymmetricSquare X} {met : VG≃L[ℝ]StrongDual ℝ VG}
@@ -4396,7 +4498,8 @@ theorem ReachedGaussianPartition.paid_material_return_gram
     (bumps : E₀.PhysicalBumps R w) (scaleSmall : (site.scale:ℝ)≤1) (unit : site.amplitude≤1)
     (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l : Fin atoms.count)
     (fee solution : Fin (ℓ+1)→ℝ) (feeNN : ∀ p,0≤fee p) (solNN : ∀ p,0≤solution p)
-    (initial P₀ nominal firstCost freq : ℝ) (init : 0≤initial) (p0 : 0≤P₀) (f0 : 0≤firstCost)
+    (initial P₀ nominal firstCost projectionCost freq : ℝ)
+    (init : 0≤initial) (p0 : 0≤P₀) (f0 : 0≤firstCost) (pr0 : 0≤projectionCost)
     {W V : QuarticWeight n M} (iw : Fin W.count) (iv : Fin V.count)
     (sw : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField iw)) (sv : ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField iv))
     (S : Set M) (closed : IsClosed S) (own : S ⊆ (site.chart (owner i.val)).source)
@@ -4405,7 +4508,7 @@ theorem ReachedGaussianPartition.paid_material_return_gram
     {O : Set X} (op : IsOpen O) (incl : (site.chart (owner i.val)) '' S⊆O)
     (target : O⊆(site.chart (owner i.val)).target)
     (observed : O⊆CenteredGaussianMenu.sourceInterior site (owner i.val))
-    (F H : ℕ→M→Y) :
+    (F H : ℕ→M→Y) (plainF plainH : M→Y) (defectR defectI : X→Y) :
     let h := site.amplitude
     let b := registeredPrimaryWidth d
     let e := site.chart (owner i.val)
@@ -4419,13 +4522,13 @@ theorem ReachedGaussianPartition.paid_material_return_gram
     let α := E₀.amplitude R i
     let mag := Real.sqrt (atoms.weight l)*Real.sqrt
       (jac*(P.density j:ℝ)*max 0 (E₀.actualStrength R order p C i j d c.val))
-    let pack := fun (f:ℕ→M→Y) p y ↦ (mag*(if p=0 then α y else 1)) • f p y
+    let pack := fun (f:ℕ→M→Y) p y ↦ mag • f p y
     let k := 8*(J+1)
     let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
     let scale := (2:ℝ)^(k+1)*(mag*(max 1 amp))
     let output := matchedVelocityPrice k
       (max (scale*nominal) (revisitBase par fee solution initial (scale*P₀)))
-      (2*revisitBase par fee solution initial (scale*P₀)+mag*firstCost) freq
+      (2*revisitBase par fee solution initial (scale*P₀)+mag*(firstCost+projectionCost)) freq
     ‖ξ‖≤freq →
     (∀ y, W.realField iw y=(mag*α y) • orig.realPosition θ y) →
     (∀ y, W.imagField iw y=(mag*α y) • orig.imagPosition θ y) →
@@ -4436,8 +4539,12 @@ theorem ReachedGaussianPartition.paid_material_return_gram
     (∀ q:Fin (ℓ+1),SlowPair k b c.val ξ O (F q.val∘(e.symm:X→M)) (H q.val∘(e.symm:X→M))
       (P₀*revisitBill par fee solution h initial q)) →
     (∀ z∈e '' S,
-      ‖F 0 (e.symm z)-orig.realPosition θ (e.symm z)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
-      ‖H 0 (e.symm z)-orig.imagPosition θ (e.symm z)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024)) →
+      F 0 (e.symm z)=α (e.symm z) • plainF (e.symm z)+defectR z ∧
+      H 0 (e.symm z)=α (e.symm z) • plainH (e.symm z)+defectI z ∧
+      ‖plainF (e.symm z)-orig.realPosition θ (e.symm z)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+      ‖plainH (e.symm z)-orig.imagPosition θ (e.symm z)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+      ‖defectR z‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+      ‖defectI z‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024)) →
     ForcingJet J b e.target (e '' S) (chartTensorField e (gramChange (W:=W) (U:=V) iw iv))
       (visitOrderMass J output*h^incomingExponent par) := by
   classical
@@ -4476,27 +4583,37 @@ theorem ReachedGaussianPartition.paid_material_return_gram
   have adjusted (q₀:Fin (ℓ+1)) :
       SlowPair k b c.val ξ O (pack F q₀.val∘(e.symm:X→M)) (pack H q₀.val∘(e.symm:X→M))
         ((scale*P₀)*revisitBill par fee solution h initial q₀) := by
-    by_cases pzero:q₀.val=0
-    · simpa only [pack,pzero,if_pos rfl,q,Function.comp_apply,scale,mul_assoc] using
-        slowPair_material_scalar op _ firstAmp (visits q₀)
-    · simpa only [pack,if_neg pzero,Function.comp_apply,mul_one,scale,mul_assoc] using
-        slowPair_material_scalar op _ otherAmp (visits q₀)
+    simpa only [pack,Function.comp_apply,scale,mul_assoc] using
+      slowPair_material_scalar op _ otherAmp (visits q₀)
   have first (z:X) (hz:z∈e '' S) :
-      ‖pack F 0 (e.symm z)-W.realField iw (e.symm z)‖≤(mag*firstCost)*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
-      ‖pack H 0 (e.symm z)-W.imagField iw (e.symm z)‖≤(mag*firstCost)*(d:ℝ)^2*h^(blockExponent stage/1024) := by
+      ‖pack F 0 (e.symm z)-W.realField iw (e.symm z)‖≤
+        (mag*(firstCost+projectionCost))*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+      ‖pack H 0 (e.symm z)-W.imagField iw (e.symm z)‖≤
+        (mag*(firstCost+projectionCost))*(d:ℝ)^2*h^(blockExponent stage/1024) := by
     have αle := ((E₀.amplitude_data R).1 i).2.1 (e.symm z)
-    have shrink (v:Y) : ‖(mag*α (e.symm z)) • v‖≤mag*‖v‖ := by
-      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg magNN αle.1),mul_assoc]
-      exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_left (norm_nonneg _) αle.2) magNN
-    obtain ⟨delta,cross⟩ := entrance z hz
+    have point (v u : Y) (p0 : ‖v‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024))
+        (p1 : ‖u‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024)) :
+        ‖mag • (α (e.symm z) • v+u)‖≤(mag*(firstCost+projectionCost))*(d:ℝ)^2*h^(blockExponent stage/1024) := by
+      have shrink : ‖α (e.symm z) • v‖≤‖v‖ := by
+        rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg αle.1]
+        exact mul_le_of_le_one_left (norm_nonneg _) αle.2
+      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg magNN]
+      exact (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add (shrink.trans p0) p1))
+        magNN).trans_eq (by ring)
+    obtain ⟨fr,fi,dr,di,pr,pi⟩ := entrance z hz
     rw [real,imag]
-    simp only [pack,if_pos rfl,←smul_sub]
-    exact ⟨(shrink _).trans ((mul_le_mul_of_nonneg_left delta magNN).trans_eq (by ring)),
-      (shrink _).trans ((mul_le_mul_of_nonneg_left cross magNN).trans_eq (by ring))⟩
+    refine ⟨?_,?_⟩
+    · change ‖mag • F 0 (e.symm z)-(mag*α (e.symm z)) • orig.realPosition θ (e.symm z)‖≤_
+      rw [fr,←smul_smul,←smul_sub,add_sub_right_comm,←smul_sub]
+      exact point _ _ dr pr
+    · change ‖mag • H 0 (e.symm z)-(mag*α (e.symm z)) • orig.imagPosition θ (e.symm z)‖≤_
+      rw [fi,←smul_smul,←smul_sub,add_sub_right_comm,←smul_sub]
+      exact point _ _ di pi
   have atlas : e∈maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val)) (site.center (owner i.val)) site.scale
   exact PhysicalBand.matched_visits par angle J fee solution feeNN solNN initial
-    (scale*P₀) (scale*nominal) (mag*firstCost) init (mul_nonneg scaleNN p0) (mul_nonneg magNN f0)
+    (scale*P₀) (scale*nominal) (mag*(firstCost+projectionCost)) init (mul_nonneg scaleNN p0)
+    (mul_nonneg magNN (add_nonneg f0 pr0))
     site.positive unit d width short c.val ξ hf e atlas iw iv sw sv S closed own old new O op incl target
     (pack F) (pack H) Fsum Hsum oldWeighted adjusted first
 
