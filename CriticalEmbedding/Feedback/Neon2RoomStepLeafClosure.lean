@@ -719,7 +719,7 @@ private theorem single_room_unit_coefficients
 
 /-- Identify the actual measured slot before solving any visit. The selected
 product angle gives both its exact covector and both of its ground columns. -/
-private theorem single_room_native_mark_at
+theorem native_mark_at_room_station
     {stage kFrame : ℕ} {S : Type}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (par : PhysicalFeedbackParameters n stage)
@@ -902,7 +902,7 @@ private theorem single_room_broad_at
   let H := (P.original a).angular.hessian pt
   let β := (P.original a).angular.right pt
   obtain ⟨same,damp,bound,_,dampEq,chirpEq,βBound,realRead,imagRead,symmetric,positive,imBound,reBound⟩ :=
-    single_room_native_mark_at par μ₀ K₀ c freq right site u d i center N P h24_sub_win hPoly hRight
+    native_mark_at_room_station par μ₀ K₀ c freq right site u d i center N P h24_sub_win hPoly hRight
       D₀ hD₀_dom A_cov G gate hGateSm hGateSupp hGateOne hInsideGuard hGmenuAt a z hz4 θ
   obtain ⟨A₁,D₁,a₁,b₁,zero,vacuum,paid⟩ :=
     hInitProf H symmetric positive (by rwa [←dampEq]) (by rwa [←dampEq]) (by rwa [←chirpEq])
@@ -1257,7 +1257,7 @@ theorem room_placements_of_paid_profiles
         let θ := node a j l
         have inside := hPosχ z hzχ hcutz
         obtain ⟨_,damp,tuple,_,_,_,rightPaid,re,im,_,_,_,_⟩ :=
-          single_room_native_mark_at par μ₀ K₀ c freq right site u d i center
+          native_mark_at_room_station par μ₀ K₀ c freq right site u d i center
             N P h24_sub_win hPoly hRight D₀ hD₀_dom A_cov G gate hGateSm hGateSupp hGateOne
             hInsideGuard hGmenuAt a z inside θ
         obtain ⟨A,D,b₁,b₂,retain,zero,lead,paid⟩ := hProfiles a j l inside hcutz
@@ -1272,7 +1272,7 @@ theorem room_placements_of_paid_profiles
     rw [← hzCode]; exact hCutActive pt
   have hz4 : physicalLatticeSite (step : ℝ) j.val ∈ closedBall center (4 * (u : ℝ)) :=
     hPosχ _ hzχ hcutz
-  have hB := single_room_native_mark_at par μ₀ K₀ c freq right site u d i center
+  have hB := native_mark_at_room_station par μ₀ K₀ c freq right site u d i center
     N P h24_sub_win hPoly hRight D₀ hD₀_dom A_cov G gate hGateSm hGateSupp hGateOne hInsideGuard
     hGmenuAt a (physicalLatticeSite (step : ℝ) j.val) hz4 (node a j l)
   have hRet' : PlacedReturn (site := site) (i := i) N ℓ (h ^ par.β) (ball center (8 * (u : ℝ)))
