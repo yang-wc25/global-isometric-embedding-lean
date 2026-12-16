@@ -8,6 +8,7 @@ import CriticalEmbedding.Feedback.PhysicalAssignedPurchase
 import CriticalEmbedding.Feedback.PhysicalNativeFamily
 import CriticalEmbedding.Feedback.PhysicalGridGeometry
 import CriticalEmbedding.Feedback.HistoryOwnerEnvelope
+import CriticalEmbedding.Feedback.HistoryProfileOrders
 import CriticalEmbedding.Coefficients.PhysicalHermiteWhitening
 import CriticalEmbedding.Coefficients.PhysicalHermiteDecay
 
@@ -3000,7 +3001,7 @@ theorem stage0_primary_layer_and_draw_of_paid_rooms
       hinvNN hvisPos hc hfreqNN hRadNN hα (zero_le_one.trans htarget1)
       (fun _ ↦ ((cost.mean 0).coefficient : ℝ) / 2) hFeePos
   let need : ℕ → ℕ := fun J₀ ↦ max (J₀ + q_st + n + 1) (N + 3) + q_st
-  let gradeOut : Fin depth → ℕ := fun t ↦ (historyGrade depth N need) t.succ
+  let gradeOut : Fin depth → ℕ := fun t ↦ PhysicalBand.registeredRoomLayerGrade n depth N q_st t
   let material : ℕ := historyMaterialDepth n q_st N gradeOut (fun _ ↦ q_st)
   let angularOrder : ℕ := Finset.univ.sup fun t : Fin depth ↦ gradeOut t + q_st + n + 1
   obtain ⟨bill, atom, error, normal, ratio, slowBase, credit, old, limLeaf,

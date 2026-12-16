@@ -141,4 +141,77 @@ theorem history_profile_schedule (par : PhysicalFeedbackParameters n stage)
 #print axioms historyProfileDemand
 #print axioms history_profile_schedule
 
+/-- All Cartesian profile input requests incurred by the two physical
+rows up to the chosen local order, before any room or slot is drawn. -/
+def registeredRoomKernelRequest (rectangles : ℕ → ℕ → Finset (ℕ × ℕ)) (J : ℕ) :
+    Finset (ℕ × ℕ) :=
+  (Finset.Iic (J+2,J+1)).biUnion fun p => rectangles p.1 p.2
+
+theorem registered_room_kernel_request (rectangles : ℕ → ℕ → Finset (ℕ × ℕ))
+    {J k l : ℕ} (hk : k ≤ J+2) (hl : l ≤ J+1) :
+    rectangles k l ⊆ registeredRoomKernelRequest rectangles J := by
+  intro p hp
+  exact Finset.mem_biUnion.mpr ⟨(k,l),Finset.mem_Iic.mpr ⟨hk,hl⟩,hp⟩
+
+/-- The actual left-room layer grade. The physical stencil degree is
+fixed first and is not increased by the analytic history. -/
+def registeredRoomLayerGrade (n depth N q : ℕ) (t : Fin depth) : ℕ :=
+  (historyGrade depth N (fun J => max (J+q+n+1) (N+3)+q)) t.succ
+
+/-- The independent high observer for the very same left-room schedule.
+The finite request family is chosen by the rectangle estimate before the
+station is drawn. The already fixed sampler determines the moment loss
+and the actual number of visits; nothing feeds back into q. -/
+def registeredRoomHistoryObserver (par : PhysicalFeedbackParameters n stage)
+    (depth N q : ℕ) : ℕ :=
+  Finset.univ.sup fun t : Fin depth =>
+    historyProfileOrder request (historyProfileMoments par)
+      (8*(registeredRoomLayerGrade n depth N q t+1)+1) (2*nativeGridFeedbackDepth n stage+3)+2
+
+theorem registered_room_history_observer (par : PhysicalFeedbackParameters n stage)
+    (depth N q : ℕ) (t : Fin depth) :
+    let L := 2*nativeGridFeedbackDepth n stage+1
+    let moments := historyProfileMoments par
+    let grade := registeredRoomLayerGrade n depth N q t
+    let base := 8*(grade+1)+1
+    let need := historyProfileOrder request moments base (L+2)
+    let profile := fun p => historyProfileOrder request moments base (L+1-p)
+    let rect := fun p => historyProfileRectangle request (profile p)
+    need+2 ≤ registeredRoomHistoryObserver request par depth N q ∧
+    profile (L+1) = base ∧
+    (∀ p, base ≤ profile p ∧ profile p+1 ≤ need ∧ request (profile p) ⊆ rect p ∧
+      Finset.Iic (profile p,profile p+1) ⊆ rect p) ∧
+    (∀ p < L+1, (rect (p+1)).sup Prod.fst+moments ≤ profile p ∧
+      (rect (p+1)).sup Prod.snd ≤ profile p) ∧
+    (rect 0).sup Prod.fst+moments ≤ need ∧ (rect 0).sup Prod.snd ≤ need ∧
+    ∀ j ≤ base, (0,j) ∈ rect (L+1) := by
+  intro L moments grade base need profile rect
+  have bound := Finset.le_sup (s:=(Finset.univ : Finset (Fin depth)))
+    (f:=fun t : Fin depth =>
+      historyProfileOrder request moments (8*(registeredRoomLayerGrade n depth N q t+1)+1)
+        (2*nativeGridFeedbackDepth n stage+3)+2) (Finset.mem_univ t)
+  have visits : L+2 = 2*nativeGridFeedbackDepth n stage+3 := by dsimp [L]; omega
+  have bought : need+2 ≤ registeredRoomHistoryObserver request par depth N q := by
+    dsimp only [need,registeredRoomHistoryObserver]
+    rw [visits]
+    exact bound
+  exact ⟨bought,history_profile_chain request moments base (L+1)⟩
+
+/-- The high-order request compares the actual pitches only. It does not
+assert equality of samplers, geometric constants or allocation caps. -/
+theorem registered_room_history_observer_of_same_pitch
+    (par other : PhysicalFeedbackParameters n stage) (pitch : par.β = other.β)
+    (depth N q : ℕ) :
+    registeredRoomHistoryObserver request par depth N q =
+      registeredRoomHistoryObserver request other depth N q := by
+  have moments : historyProfileMoments par = historyProfileMoments other := by
+    simp only [historyProfileMoments,pitch]
+  simp only [registeredRoomHistoryObserver,moments]
+
+#print axioms registered_room_kernel_request
+#print axioms registered_room_history_observer_of_same_pitch
+#print axioms registeredRoomLayerGrade
+#print axioms registeredRoomHistoryObserver
+#print axioms registered_room_history_observer
+
 end CriticalEmbedding.Feedback.PhysicalBand
