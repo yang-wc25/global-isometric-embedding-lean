@@ -4469,7 +4469,7 @@ value and derivative at the predecessor width on each original radial
 slot. The recurrence uses exactly this guarded first coefficient. -/
 theorem ReachedGaussianTarget.prepaid_zero_floor
     (order J:ℕ) (v:{r:ℝ // 0<r}) (C unit targetFee:ℝ)
-    (slots:∀i:↥E₀.labels,Fin (R i.val).packet.count≃Fin (R i.val).packet.count)
+    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
     (paid:∀i:↥E₀.labels,
       (R i.val).packet.PhysicalRetunedMeanPrice (slots i) site (owner i.val) J v C unit targetFee targetFee)
     (Z:↥E₀.labels→Set Model) (inside:∀i,Z i⊆(E₀.equation R i).domain)
