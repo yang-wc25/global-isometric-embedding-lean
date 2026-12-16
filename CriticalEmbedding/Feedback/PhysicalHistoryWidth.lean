@@ -318,7 +318,9 @@ theorem scheduled_quartic_cluster_sampling_entry {n stage:ℕ} (par:PhysicalFeed
       _ = (((weight*ordinary:ℝ≥0):ℝ)*h^(par.η-par.β)+
           ((weight*mixed:ℝ≥0):ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β))*
           (1+(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β)))) := by
-        dsimp only [p,weight]; push_cast; ring
+        have hweight : (weight:ℝ)=Real.exp 1:=rfl
+        simp only [NNReal.coe_mul,hweight,p]
+        ring
       _ ≤ 1/4 := reserve
   apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
