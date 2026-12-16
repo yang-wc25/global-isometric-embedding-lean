@@ -6853,6 +6853,75 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
 
 #print axioms OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets
 
+
+/-- The independent radial prices and the paid same-node avoidance of the
+common draw yield the native return tape of the actual charged atom. The
+atom is read through the same sheet key; no second draw or inverse is used. -/
+theorem OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes [DecidableEq L]
+    (floor cap:ℝ) (lower:0<floor) (upper:0≤cap) :
+    ∃ (inverse:ℕ→ℕ→Finset (ℕ×ℕ)) (cost:ℕ→ℕ→ℝ),(∀ k l,0≤cost k l) ∧
+    ∀ {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+      {site:MixedPhysicalSite Key L n M} (own:M→L)
+      (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (own x) j₀ met
+        (nativeRadialLaws (ordinaryLaw (own x))) (nativeRadialBodies (ordinaryBody (own x)))
+        ((r/2)*site.amplitude^par.β) x)
+      (E₀:ReachedGaussianPartition R)
+      (trace:∀ x,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R x) true true)
+      {aperture fee:ℝ},δ₁≤aperture→0≤fee→(cbk.halfRadius rp).RadialSectionPrice aperture fee →
+    ∀ (step:Fin 2→{u:ℝ//0<u}) (order degree slots:ℕ)
+      (arity:∀ i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀ i,(R i.val).packet.arity=fun j↦arity i j+1)
+      (packets:∀ t:Fin 2,∀ v:Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t),
+        RadialFixedMomentPacket (arity v.1) degree slots) (halo:ℝ),0≤halo →
+      let Node:=Σt:Fin 2,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)×Fin slots
+      let centers:=fun a:Node↦physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+      let owner:=fun a:Node↦own a.2.1.val
+      let zone:=chargedVisibleClusterZone site.chart owner centers (fun a↦(R a.2.1.val).packet.window) halo
+      let ratio:=fun a:Node↦(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (centers a) ∘
+        (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+          (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+      let draw:=fun a:Node↦(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+      (∀ a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η)) →
+      (∀ i:↥E₀.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) →
+      (∀ i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap) →
+      ∀ (band:Fin 2) (i:↥E₀.labels) (slot:Fin (Fintype.card (E₀.chargedGridIndex R i (step band)))),
+      let key:=(Fintype.equivFin (E₀.chargedGridIndex R i (step band))).symm slot
+      let atoms:=E₀.radialSiteMomentAtoms R order i (arity i) (shape i) (packets band ⟨i,key⟩)
+      ∀ l:Fin slots,
+      let P:=(R i.val).packet
+      let N:=(R i.val).normal
+      let j:=key.1
+      let c:=physicalLatticeSite (step band:ℝ) key.2.val
+      let t:=P.key j (atoms.point l)
+      let pt:=(c,(P.original j).offset c+P.samplingRadius • t.val)
+      let hc:c∈P.window:=(R i.val).subset ((E₀.buffer i.val).2
+        ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step band) _).mp key.2.property)).1
+      let T:=mixedStressRangeSection N.stress (N.row c) ((P.original j).frequency pt)
+      ‖T‖≤fee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse cost P j c hc t (site.amplitude^par.η) (some T) := by
+  classical
+  obtain ⟨inverse,buy⟩ := exists_original_radial_kernel_series_with_section (anchors:=bank)
+  obtain ⟨cost,nn,use⟩ := buy floor cap lower upper
+  refine ⟨inverse,cost,nn,?_⟩
+  intro stage par site own R E₀ trace aperture fee enter feeNN paid step order degree slots arity shape packets halo haloNN
+    Node centers owner zone ratio draw safe std gauss band i slot key atoms l P N j c t pt hc T
+  let a:Node:=⟨band,i,key,l⟩
+  have hcTarget : c∈(site.chart (own i.val)).target:=N.inside (P.inDomain hc)
+  have self : a∈zone a := by
+    unfold zone chargedVisibleClusterZone
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,(site.chart (own i.val)).map_target hcTarget,?_,?_⟩
+    · change (site.chart (own i.val)) ((site.chart (own i.val)).symm c)∈P.window
+      rw [(site.chart (own i.val)).right_inv hcTarget]
+      exact hc
+    · change dist c ((site.chart (own i.val)) ((site.chart (own i.val)).symm c))≤halo
+      rwa [(site.chart (own i.val)).right_inv hcTarget,dist_self]
+  have separated : Endpoint.SpectralSeparated (P.fieldRatio j c t) (site.amplitude^par.η) :=
+    Endpoint.spectralSeparated_of_not_failure (safe a self)
+  exact use (trace i.val) enter feeNN paid (std i) j c hc t
+    (site.amplitude^par.η) (Real.rpow_pos_of_pos site.positive _) separated (gauss i)
+
+#print axioms OriginalTerminalTemplates.Anchors.prepaid_charged_node_kernel_tapes
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
