@@ -26908,16 +26908,20 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
 /-- The enlarged cluster and the two physical meshes share one amplitude ceiling.
 The spatial packing and all rounded incidence counts are paid before choosing
 any of the grid points. -/
-theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+/-- The pre-h neighborhood count is the sum over the already fixed
+clock family. Its common loss still comes from the same original
+two endpoints; only the finite multiplier in the rounded cap changes. -/
+theorem exists_scheduled_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {Clock:Type*} [Fintype Clock] (exponent:Clock→ℝ)
+    (ranged:∀t,exponent t∈Icc (blockExponent stage) (blockExponent stage+2*par.β))
     (c:ℝ) (dv roomCap sheets slots:ℕ) (span ordinary mixed:ℝ≥0)
     (gap:12*(n:ℝ)*(par.β+par.β+par.β)<min (par.η-par.β) (c*par.η-2*(dv:ℝ)*par.β)) :
     let e:=blockExponent stage
     ∃ entry>0,entry≤1 ∧ ∀h:ℝ,0<h→h≤entry→
       let halo:=(span:ℝ)*h^(e/2-par.β)
       let w:=33*h^(e/2-e/640)/128
-      let exponent:=fun t:Fin 2=>if t=0 then e else e+2*par.β
-      let step:=fun t:Fin 2=>Real.sqrt (h^(exponent t))*h^par.β
-      let localBound:=∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n
+      let step:=fun t:Clock=>Real.sqrt (h^(exponent t))*h^par.β
+      let localBound:=∑t:Clock,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n
       let m:=⌈localBound⌉₊
       let p:=(ordinary:ℝ)*h^(par.η-par.β)+(mixed:ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β)
       0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧ Real.exp 1*p*
@@ -26925,7 +26929,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   intro e
   let tags:ℕ:=roomCap*sheets*slots
   let shapes:ℕ:=Fintype.card (Option (Fin 4→Fin 3))
-  let C:ℝ≥0:=2*(tags:ℝ≥0)*(2*span+5)^n+1
+  let C:ℝ≥0:=(Fintype.card Clock:ℝ≥0)*(tags:ℝ≥0)*(2*span+5)^n+1
   let dep:ℝ≥0:=4*shapes*C^4
   let weight:ℝ≥0:=⟨Real.exp 1,(Real.exp_pos _).le⟩
   obtain ⟨cap,pos,small,paid⟩:=exists_sampling_power_cap par c dv gap (weight*ordinary) (weight*mixed) dep
@@ -26937,7 +26941,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   let flight:=fixedSourceThreshold (128*(span:ℝ)) (e/640-par.β) 33
   have bought:=fixedSourceThreshold_spec (show 0≤128*(span:ℝ) by positivity) gain (by norm_num:(0:ℝ)<33)
   refine ⟨min cap flight,lt_min pos bought.1,(min_le_left _ _).trans small.le,?_⟩
-  intro h hp under halo w exponent step localBound m p
+  intro h hp under halo w step localBound m p
   have h1:h≤1 := (under.trans (min_le_left _ _)).trans small.le
   have first:=bought.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
     (128*(span:ℝ)) (by positivity) le_rfl
@@ -26948,34 +26952,35 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
     dsimp only [halo,w]
     rw [partial]
     nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg hp.le (e/2-e/640))]
-  have stepEq(t:Fin 2):step t=h^(exponent t/2+par.β):=by
+  have stepEq(t:Clock):step t=h^(exponent t/2+par.β):=by
     dsimp only [step]
     rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le,←Real.rpow_add hp]
     congr 1
     ring
-  have stepPos(t:Fin 2):0<step t:=by rw [stepEq];exact Real.rpow_pos_of_pos hp _
+  have stepPos(t:Clock):0<step t:=by rw [stepEq];exact Real.rpow_pos_of_pos hp _
   let A:=h^(-(par.β+par.β+par.β))
   have Aone:1≤A:=by
     simpa only [A,Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1
       (show -(par.β+par.β+par.β)≤0 by linarith only [par.beta_pos])
-  have ratio (t:Fin 2):halo/step t≤(span:ℝ)*A:=by
+  have ratio (t:Clock):halo/step t≤(span:ℝ)*A:=by
     rw [stepEq]
     change (span:ℝ)*h^(e/2-par.β)/h^(exponent t/2+par.β)≤_
     rw [mul_div_assoc,←Real.rpow_sub hp]
     apply mul_le_mul_of_nonneg_left _ span.property
     apply Real.rpow_le_rpow_of_exponent_ge hp h1
-    by_cases ht:t=0 <;> dsimp only [exponent] <;> simp only [ht,if_true,if_false] <;> linarith only [par.beta_pos]
-  have sNN(t:Fin 2):0≤2*(halo/step t)+5:=by
+    have bounded:exponent t≤e+2*par.β:=(ranged t).2
+    linarith only [bounded,par.beta_pos]
+  have sNN(t:Clock):0≤2*(halo/step t)+5:=by
     have hp₀:0≤halo:=mul_nonneg span.property (Real.rpow_nonneg hp.le _)
     positivity
-  have size:localBound≤2*(tags:ℝ)*(2*(span:ℝ)+5)^n*A^n:=by
+  have size:localBound≤(Fintype.card Clock:ℝ)*(tags:ℝ)*(2*(span:ℝ)+5)^n*A^n:=by
     calc
-      _ ≤ ∑ _t:Fin 2,(tags:ℝ)*((2*(span:ℝ)+5)*A)^n := Finset.sum_le_sum (by
+      _ ≤ ∑ _t:Clock,(tags:ℝ)*((2*(span:ℝ)+5)*A)^n := Finset.sum_le_sum (by
         intro t _
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg tags)
         apply pow_le_pow_left₀ (sNN t) _ n
         nlinarith only [ratio t,Aone])
-      _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_pow];ring
+      _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_pow];ring
   have localNN:0≤localBound:=Finset.sum_nonneg (fun t _=>mul_nonneg (Nat.cast_nonneg tags) (pow_nonneg (sNN t) n))
   have An:1≤A^n:=one_le_pow₀ Aone
   have integer:(m:ℝ)≤(C:ℝ)*A^n:=by
@@ -27010,6 +27015,32 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
   simpa only [add_comm] using add_le_add_right neighbor 1
+
+theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (c:ℝ) (dv roomCap sheets slots:ℕ) (span ordinary mixed:ℝ≥0)
+    (gap:12*(n:ℝ)*(par.β+par.β+par.β)<min (par.η-par.β) (c*par.η-2*(dv:ℝ)*par.β)) :
+    let e:=blockExponent stage
+    ∃ entry>0,entry≤1 ∧ ∀h:ℝ,0<h→h≤entry→
+      let halo:=(span:ℝ)*h^(e/2-par.β)
+      let w:=33*h^(e/2-e/640)/128
+      let exponent:=fun t:Fin 2=>if t=0 then e else e+2*par.β
+      let step:=fun t:Fin 2=>Real.sqrt (h^(exponent t))*h^par.β
+      let localBound:=∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n
+      let m:=⌈localBound⌉₊
+      let p:=(ordinary:ℝ)*h^(par.η-par.β)+(mixed:ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β)
+      0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧ Real.exp 1*p*
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 := by
+  intro e
+  let exponent:=fun t:Fin 2=>if t=0 then blockExponent stage else blockExponent stage+2*par.β
+  have ranged (t:Fin 2) : exponent t∈Icc (blockExponent stage) (blockExponent stage+2*par.β) := by
+    have below:blockExponent stage≤blockExponent stage+2*par.β:=by linarith only [par.beta_pos]
+    by_cases first:t=0 <;> simp only [exponent,first,if_true,if_false]
+    · exact ⟨le_rfl,below⟩
+    · exact ⟨below,le_rfl⟩
+  exact exists_scheduled_quartic_cluster_sampling_entry par exponent ranged c dv roomCap sheets slots
+    span ordinary mixed gap
+
+#print axioms exists_scheduled_quartic_cluster_sampling_entry
 
 /-- On the distinguished coordinates, undoing the normalization of the
 chosen strata recovers precisely the restriction of the original product law. -/
