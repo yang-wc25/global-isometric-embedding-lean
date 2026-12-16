@@ -5,8 +5,8 @@ import CriticalEmbedding.Convergence.PhysicalLowNeighbourhood
 /-!
 # A single squared partition for all terminal observations
 
-The room centers and physical charts are fixed before a native origin or
-scale is chosen. The support in any such chart stays inside the eighth-radius
+Only the set of selected centers needs to be finite. The physical charts
+are fixed before a native origin or scale is chosen. The support in any such chart stays inside the eighth-radius
 ball on which the original cutoff equals one. A second partition may refine
 the force separately on each of these compact supports.
 -/
@@ -23,7 +23,7 @@ open Installation Installation.FiniteInstallationFamily Convergence Convergence.
 variable {n m : ℕ} {M «ι» A : Type*} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype «ι»]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas m} {patches : A → Set M}
   (rooms : FundedPolarChartCover atlas U patches)
 
@@ -33,7 +33,6 @@ local notation "Scale" => {s : ℝ // 0 < s}
 local notation:max "roomBase" a:arg =>
   Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a / 8)
 
-omit [Fintype «ι»] in
 /-- A finite partition is supported in the actual open funded rooms for every
 native rescaling of their charts. -/
 theorem native_funded_room_partition_support :
@@ -143,7 +142,7 @@ theorem native_funded_room_sampling_domains :
 #print axioms native_funded_room_sampling_domains
 
 omit [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Model) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,Model) M] [Fintype «ι»]
+  [BoundarylessManifold 𝓘(ℝ,Model) M]
 
 /-- Splitting the complete old forcing preserves its value, including every
 component, and sends each active summand to its own funded room. -/
