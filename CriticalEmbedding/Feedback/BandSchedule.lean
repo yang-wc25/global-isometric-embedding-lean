@@ -103,6 +103,51 @@ theorem band_step (par : PhysicalFeedbackParameters n stage)
     rw [step,Real.rpow_add hp,sq,Real.sqrt_mul (Real.rpow_nonneg hp.le _),
       Real.sqrt_sq (Real.rpow_nonneg hp.le _)]
 
+/-- The same geometric scheduler has a second useful reading: use every
+position as a coarse native band while retaining the original draw radius
+and both original prices. Only the analytic time is reparametrized. -/
+def commonDrawParameters (par : PhysicalFeedbackParameters n stage)
+    {levels : ℕ} (pos : 0 < levels) (i : ℕ) : PhysicalFeedbackParameters n stage := by
+  let power := localPower par levels i
+  have one : 1≤power := localPower_one par pos i
+  have positive : 0<power := zero_lt_one.trans_le one
+  have beta : par.β/power≤par.β := div_le_self par.beta_pos.le one
+  have eta : par.η/power≤par.η := div_le_self par.eta_pos.le one
+  exact ⟨par.β/power,par.η/power,div_pos par.beta_pos positive,div_pos par.eta_pos positive,
+    (mul_le_mul_of_nonneg_left beta (by norm_num)).trans par.fine_width,
+    (add_le_add eta (mul_le_mul_of_nonneg_left beta (by positivity))).trans par.determinant_loss⟩
+
+theorem commonDraw_band (par : PhysicalFeedbackParameters n stage)
+    {levels : ℕ} (pos : 0 < levels) {h : ℝ} (hp : 0 < h) (small : h ≤ 1) (i : ℕ) :
+    let t := h^localPower par levels i
+    let P := commonDrawParameters par pos i
+    0<t ∧ t≤h ∧ bandWidth par levels h i=Real.sqrt (t^blockExponent stage) ∧
+      t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss := by
+  intro t P
+  let power := localPower par levels i
+  have hl : 0<power := zero_lt_one.trans_le (localPower_one par pos i)
+  have clock : 0<t := Real.rpow_pos_of_pos hp _
+  have beta : power*P.β=par.β := by
+    change power*(par.β/power)=par.β
+    exact mul_div_cancel₀ _ hl.ne'
+  have eta : power*P.η=par.η := by
+    change power*(par.η/power)=par.η
+    exact mul_div_cancel₀ _ hl.ne'
+  have det : power*P.detLoss=par.detLoss := by
+    unfold PhysicalFeedbackParameters.detLoss
+    calc
+      _ = power*P.η+2*(n:ℝ)*(power*P.β) := by ring
+      _ = _ := by rw [beta,eta]
+  refine ⟨clock,(band_step par pos hp small i).2.1,(band_step par pos hp small i).2.2.2.1,?_,?_,?_⟩
+  · change (h^power)^P.β=h^par.β
+    rw [←Real.rpow_mul hp.le,beta]
+  · change (h^power)^P.η=h^par.η
+    rw [←Real.rpow_mul hp.le,eta]
+  · change (h^power)^P.detLoss=h^par.detLoss
+    rw [←Real.rpow_mul hp.le,det]
+
+#print axioms commonDraw_band
+
 #print axioms refinement_depth
 #print axioms step_range
 #print axioms localPower_one
