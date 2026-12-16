@@ -5570,11 +5570,11 @@ theorem exists_paid_first_material_returns
 /-- The actual wide W1 profile payment with the material amplitude in
 the initial residual. The same canonical tape supplies all the emitted
 Schwartz fields and every registered visit's profile bill. -/
-theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
+theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
     (stress : VG ≃ₗ[ℝ] SymmetricSquare X) (met : VG ≃L[ℝ] StrongDual ℝ VG)
     (positive : ∀ q:VG,q≠0→0<met q q)
     (inverse:ℕ→ℕ→Finset (ℕ×ℕ)) (abCost:ℕ→ℕ→ℝ) (abNN:∀ k l,0≤abCost k l)
-    (sectionFee αCost:ℝ) (sectionNN:0≤sectionFee) (αNN:0≤αCost)
+    (sectionFee:ℝ) (sectionNN:0≤sectionFee) (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
     (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
     ∃ (action : ℕ→ℕ→Finset (ℕ×ℕ)),
     ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -5586,20 +5586,33 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
       (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (mk0:0≤marks) (ls0:0≤lossCap),
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (enter : OffsetPos),
       0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧
-      ∀ {idx : Type*} [Fintype idx] {Host:Type*}
-        {law : Host→∀k,Measure (NativeMarkSource 96 k)} {body : Host→∀k,Set (NativeMarkSource 96 k)}
-        (site : MixedPhysicalSite Key idx n M) (i : idx) (yc : X)
-        (N : NormalMeanChart VG dim₀ site.reference (site.chart i) site.σ)
-        (P : MaterialHaarRoom law body N yc)
-        (stressAt : N.stress=stress) (fixed : N.metric=fun _↦met)
-        (std : P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
-        (h1 : site.amplitude≤1) (henter : site.amplitude≤(enter:ℝ)) (σpos : 0<site.σ) (σunit : site.σ≤1)
+      ∀ {idx : Type*} [Fintype idx] {Host:idx→Type*}
+        {law : ∀ i,Host i→∀k,Measure (NativeMarkSource 96 k)}
+        {body : ∀ i,Host i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+        (site : MixedPhysicalSite Key idx n M) (owner:M→idx)
+        (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+        (partition:ReachedGaussianPartition R)
+        (h1 : site.amplitude≤1) (henter : site.amplitude≤(enter:ℝ))
+        (σpos : 0<site.σ) (σunit : site.σ≤1)
         (d u : OffsetPos) (uUnit : (u:ℝ)≤1)
         (clock : (d:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage))
         (width : (u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
-        (visible : Metric.ball yc (8*(u:ℝ)) ⊆ P.window)
-        (j : Fin P.count) (c : X) (hc : c ∈ P.window) (hc4 : c ∈ Metric.closedBall yc (4*(u:ℝ)))
-        (t : body (P.sheet j) (P.arity j)) (α:X→ℝ),
+        (roomWidth:∀ x:M,(R x).radius=32*(u:ℝ))
+        (bumps:partition.PhysicalBumps R u) (siteSmall:(site.scale:ℝ)≤1)
+        (i : ↥partition.labels) (order : ℕ) (step : OffsetPos)
+        (slot : Fin (Fintype.card (partition.chargedGridIndex R i step)))
+        (atoms : OriginalAngularAtoms (partition.gaussian R order i).law₀)
+        (l : Fin atoms.count),
+      let P := (R i.val).packet
+      let N := (R i.val).normal
+      let yc := (R i.val).center
+      let key := (Fintype.equivFin (partition.chargedGridIndex R i step)).symm slot
+      let j := key.1
+      let c := physicalLatticeSite (step:ℝ) key.2.val
+      let t := P.key j (atoms.point l)
+      let α := materialChartPart (site.chart (owner i.val)) (partition.amplitude R i)
+      let hc : c∈P.window := (R i.val).subset ((partition.buffer i.val).2
+        ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp key.2.property)).1
       let field := P.original j
       let pt := (c,field.offset c+P.samplingRadius • t.val)
       let ξ := field.frequency pt
@@ -5620,14 +5633,16 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
       let U := sqrtWeightedColumns (phaseImaginaryWeight H₀) pair.1
       let loss := (1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
         (1+(2*(|spectralMinus (gramCross U) (gramDet U)|*ε))⁻¹)
+      P.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis →
+      c∈Metric.closedBall yc (6*(u:ℝ)) →
       (∀ r,‖tests r‖≤marks) → loss≤lossCap*(1+ε⁻¹) →
       ‖field.angular.right pt‖≤V → ‖ξ‖≤ν →
       P.PolynomialGaussianBounds P.samplingRadius floor cap →
       (let T := mixedStressRangeSection N.stress (N.row c) ξ
        ‖T‖ ≤ sectionFee ∧ MaterialOrdinaryKernelSeriesVisitAt inverse abCost P j c hc t ε (some T)) →
-      ForcingJet (need+1) u univ univ α αCost →
+      materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1) →
       ∀ (F₀ E₀ : ℝ),
-      PhysicalSourceRowGeometry stress site.σ (site.reference∘((site.chart i).symm:X→M))
+      PhysicalSourceRowGeometry stress site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
         N.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
         O (Metric.closedBall c (u:ℝ)) u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
       ∃ (src : Fin (ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ))
@@ -5649,7 +5664,7 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
             (fun _ : Unit ↦ fun v ↦ ξ (v-c)) (fun _ : Unit ↦ (b:ℝ)^2)
           let columns := ordinaryReturnCovectors c b (field.angular.right pt) phase
             (A p.val) (B p.val) (a p.val) (z p.val)
-          let G := site.reference∘((site.chart i).symm:X→M)
+          let G := site.reference∘((site.chart (owner i.val)).symm:X→M)
           (homogeneousStress N.stress G (fun v ↦ weighted p.val v • (columns v).1) x κ : ℂ)+
             Complex.I*(homogeneousStress N.stress G (fun v ↦ weighted p.val v • (columns v).2) x κ : ℂ) =
               phase x*((weighted p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
@@ -5675,7 +5690,7 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
   obtain ⟨Cχ,Cκ,cχ,cκ,cutoffs⟩ := history_fine_native_tape_gates n ℓ need
   have cnκ : 0≤Cκ := zero_le_one.trans cκ
   obtain ⟨C,cn,oneStep⟩ := exists_paid_first_material_returns (M:=M) (dim₀:=dim₀) stress met
-    positive need pTail cG G₀ R₀ R_B V ν Cκ Cχ αCost imm g0 r0 v0 ν0 cnκ (zero_le_one.trans cχ) αNN
+    positive need pTail cG G₀ R₀ R_B V ν Cκ Cχ (αCost (need+1)) imm g0 r0 v0 ν0 cnκ (zero_le_one.trans cχ) (αNN (need+1))
   obtain ⟨_,_,D,_,_,Dnn,projAt⟩ := exists_ordinary_offset_wide_room_of_geometry (M:=M) (dim₀:=dim₀)
     stress met positive need cG G₀ R₀ R_B V ν Cκ imm g0 r0 v0 ν0 cnκ
   let basis := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
@@ -5693,9 +5708,23 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
     (by positivity)
   let enter : OffsetPos := ⟨min (capχ:ℝ) capR,lt_min capχ.property capR.property⟩
   refine ⟨initial,fee,solution,enter,init,paid,?_⟩
-  intro idx fi Host law body site i yc N P stressAt fixed std h1 he σpos σunit d u uUnit clock width visible
-    j c hc hc4 t α field pt ξ h ε b O χ weighted H₀ Q chirp K physics tests pair U loss
-    testPaid lossPaid right freq gauss tape amp F₀ E₀ geo
+  intro idx fi Host law body radius site owner R partition h1 he σpos σunit d u uUnit clock width roomWidth
+    bumps siteSmall i order step slot atoms l P N yc key j c t α hc field pt ξ h ε b O χ weighted H₀ Q chirp K
+    physics tests pair U loss std hc6 testPaid lossPaid right freq gauss tape ampCost F₀ E₀ geo
+  have stressAt : N.stress=stress := (R i.val).tensor_eq
+  have fixed : N.metric=fun _↦met := (R i.val).metric_eq
+  have visible : O⊆P.window := by
+    intro y hy
+    apply (R i.val).subset
+    apply Metric.mem_ball.mpr
+    rw [roomWidth]
+    exact (Metric.mem_ball.mp hy).trans (by linarith only [u.property])
+  obtain ⟨uPos,_,originalAmp⟩ := partition.owner_amplitude_forcing_jet R (u:ℝ) bumps siteSmall (need+1) i
+  have sameWidth : (⟨(u:ℝ),uPos⟩ : OffsetPos)=u := Subtype.ext rfl
+  rw [sameWidth] at originalAmp
+  have amp : ForcingJet (need+1) u univ univ α (αCost (need+1)) :=
+    ⟨originalAmp.smooth,originalAmp.smooth.of_le (by simp),originalAmp.budget.2.1.trans ampCost,
+      fun k hk y hy ↦ (originalAmp.budget.2.2 k hk y hy).trans ampCost⟩
   let mark := P.sheetPolynomial j 1 pt 0
   have damp : mark.damping=Q := by simp [mark,MaterialHaarRoom.sheetPolynomial,Q,H₀,field,pt]
   have chirpEq : mark.chirp=chirp := by simp [mark,MaterialHaarRoom.sheetPolynomial,chirp,H₀,field,pt]
@@ -5742,7 +5771,7 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
   have inside : Metric.closedBall c (u:ℝ)⊆O := by
     intro x hx
     have x1 := Metric.mem_closedBall.mp hx
-    have c1 := Metric.mem_closedBall.mp hc4
+    have c1 := Metric.mem_closedBall.mp hc6
     exact Metric.mem_ball.mpr ((dist_triangle x c yc).trans_lt (by linarith only [x1,c1,u.property]))
   have op : IsOpen O := Metric.isOpen_ball
   let I := Metric.ball c ((u:ℝ)/4)
@@ -5836,7 +5865,7 @@ theorem MaterialHaarRoom.exists_wide_w1_material_profile_callback
       exact mul_le_mul_of_nonneg_right (by simpa only [mul_div_assoc] using entry) bNN)
   exact ⟨src,A,B,a,z,srcZero,zero,start,srcSupport,nestedW,readback,evolves,allPaid⟩
 
-#print axioms MaterialHaarRoom.exists_wide_w1_material_profile_callback
+#print axioms ReachedGaussianPartition.exists_wide_w1_material_profile_callback
 
 end PaidWideOrdinaryOffsets
 
