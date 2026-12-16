@@ -83,7 +83,7 @@ theorem native_early_open_signed_owner
   have rp := (prices.radii i).1
   have op : IsOpen O := open_parameter_box z.val.1 (C i z.val.1) (D₁ i z.val.1) (r i)
   refine ⟨op,⟨by simpa only [zx,dist_self] using rp,nearF,nearD⟩,Metric.isOpen_ball,?_,?_⟩
-  · simpa only [Metric.mem_ball,dist_eq_norm] using nearV
+  · simpa only [testSet,Metric.mem_ball,dist_eq_norm] using nearV
   · intro w hw
     have keyDist : Dist.dist (w.1,z.val.2) z.val≤r i := by
       rw [Prod.dist_eq,dist_self,max_eq_left dist_nonneg]
@@ -93,7 +93,7 @@ theorem native_early_open_signed_owner
     have sameSign : |sg i-sg i|≤r i := by simpa only [sub_self,abs_zero] using rp.le
     refine ⟨(use z.val.2 (by simpa only [sub_self,norm_zero] using rp.le) (sg i) sameSign).1,?_⟩
     intro v' hv
-    have vv : ‖v'-z.val.2‖<r i := by simpa only [Metric.mem_ball,dist_eq_norm] using hv
+    have vv : ‖v'-z.val.2‖<r i := by simpa only [testSet,Metric.mem_ball,dist_eq_norm] using hv
     exact (use v' vv.le (sg i) sameSign).2
 
 #print axioms native_early_open_signed_owner
@@ -204,6 +204,14 @@ theorem native_same_book_parameter_partition_prices
 
 #print axioms native_same_book_parameter_partition_prices
 
+private theorem partition_on_compact_parameters {T Site : Type*}
+    [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
+    {K : Set T} (compact : IsCompact K) (U : Site → Set T) (op : ∀ i,IsOpen (U i))
+    (hit : ∀ x∈K, ∃ i, x∈U i) :
+    ∃ part : SmoothPartitionOfUnity Site 𝓘(ℝ,T) T K,part.IsSubordinate U :=
+  SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ,T) compact.isClosed U op
+    (fun x hx => mem_iUnion.mpr (hit x hx))
+
 theorem native_paired_templates_of_same_book
     {Idx X S N : Type*} (Tile : Idx→Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [FiniteDimensional ℝ X] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -275,9 +283,8 @@ theorem native_paired_templates_of_same_book
     ⟨⟨q,hq⟩,fun b=>⟨(properties ⟨q,hq⟩ b).2.1,(properties ⟨q,hq⟩ b).2.2.2.1⟩⟩
   obtain ⟨sites,tags,W,info,covered⟩ := native_early_paired_parameter_windows graph compactGraph O tests
     (fun t b=>(properties t b).1) (fun t b=>(properties t b).2.2.1) hit
-  obtain ⟨part,subPart⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ,Par)
-    (compactGraph.image continuous_fst).isClosed W (fun p=>(info p).1)
-    (fun x hx=>mem_iUnion.mpr (covered x hx))
+  obtain ⟨part,subPart⟩ := partition_on_compact_parameters (T:=Par) (K:=bases)
+    (compactGraph.image continuous_fst) W (fun p=>(info p).1) covered
   refine ⟨sites,tags,W,part,subPart,covered,?_⟩
   intro p
   obtain ⟨op,mid,alive,access,matchAt⟩ := info p
@@ -337,98 +344,52 @@ theorem native_open_kernel_stress_rays
 
 #print axioms native_open_kernel_stress_rays
 
-/-- The projection of bad sphere points is closed. Its complement
-supplies a common collar for all active signed pairs. -/
-theorem native_prepaid_signed_ray_collar
-    {Idx X S : Type*} {k : ℕ} (Tile : Idx→Type*)
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (jg : S≃ₗ[ℝ]SymmetricSquare Model) (gm : S≃L[ℝ]StrongDual ℝ S)
-    (coords : Module.Basis (Fin n) ℝ Model)
-    (K : ∀ i,Tile i→Set X) (C : Idx→X→S→L[ℝ]CriticalEmbedding.E k)
-    (D₁ : Idx→X→Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k) (E₀ : ∀ i l,(↥(K i l))×S→ℝ)
-    (μ : Idx→ℝ→X×S→∀ d,Measure (NativeMarkSource 96 d))
-    (L : Idx→ℝ→X×S→∀ d,Set (NativeMarkSource 96 d))
-    (i₀:Idx) (l₀:Tile i₀) (compact:IsCompact (K i₀ l₀))
-    (cn:ContinuousOn (C i₀) (K i₀ l₀)) (cd:ContinuousOn (D₁ i₀) (K i₀ l₀))
-    (ce:Continuous (E₀ i₀ l₀)) (epos:∀ key v,v≠0 → 0<E₀ i₀ l₀ (key,v))
-    (resc:∀ key v (r:ℝ),E₀ i₀ l₀ (key,r•v)=r*r*E₀ i₀ l₀ (key,v))
-    (bought : NativeSignedUnitCellBook jg gm coords
-      (fun p:(Σ i:Idx,Tile i×Bool) =>K p.1 p.2.1) (fun p=>C p.1) (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1)
-      (fun p=>if p.2.2 then (-1:ℝ) else 1)
-      (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :
-  let templates := native_paired_templates_of_same_book Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-    compact cn cd ce epos resc bought
-  let coverAt := templates.choose_spec.choose_spec.2
-  let z := templates.choose
-  let sites := coverAt.choose
-  let tags := coverAt.choose_spec.choose
-  let part := coverAt.choose_spec.choose_spec.choose_spec.choose
-  let info := coverAt.choose_spec.choose_spec.choose_spec.choose_spec
-  let prices := (Classical.choice bought)
-  let ζ := min prices.ρ prices.δ / 2
-  let rad := prices.r
-  let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-  let tests := fun (site:↥sites) (tag:↥(tags site)) (bit:Bool) =>
-    Metric.ball (z tag.val.val bit).val.2 (rad (addr bit))
-  let Par := X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))
-  let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
-    ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
-  let bases := Prod.fst '' graph
-  ∃ pad:Set Par, IsCompact pad ∧ bases⊆interior pad ∧
-    ∀ w∈pad,∀ site:↥sites,w∈tsupport (part site) →
-      ∀ v:S,v≠0 → w.2.1 v=0 → ∃ (tag:↥(tags site)) (a:ℝ),
-        0<a ∧ ∀ bit:Bool,a • v∈tests site tag bit := by
-    intro templates coverAt z sites tags part info prices ζ rad addr tests Par graph bases
-    classical
-    let rays (site:↥sites) := native_open_kernel_stress_rays (N:=CriticalEmbedding.E k)
-      (fun t:↥(tags site)=>tests site t false∩tests site t true)
-      (fun t => Metric.isOpen_ball.inter Metric.isOpen_ball)
-    let gate := ⋂ site:↥sites,(tsupport (part site))ᶜ ∪ (fun w:Par=>w.2.1) ⁻¹' (rays site).choose
-    have og : IsOpen gate := isOpen_iInter_of_finite fun site =>
-      (isClosed_tsupport _).isOpen_compl.union
-        ((rays site).choose_spec.1.preimage (continuous_fst.comp continuous_snd))
-    have follow : bases⊆gate := by
-      rintro w ⟨⟨w',v₀⟩,⟨hk,_,_,valFit,jetFit⟩,eq⟩
-      change w'=w at eq
-      subst w'
-      apply mem_iInter.mpr
-      intro site
-      by_cases atSupport : w∈tsupport (part site)
-      · right
-        apply ((rays site).choose_spec.2 w.2.1).mpr
-        intro v nz ker
-        let valE := E₀ i₀ l₀ (⟨w.1,hk⟩,v)
-        let a := (Real.sqrt valE)⁻¹
-        have hE : 0<valE := epos ⟨w.1,hk⟩ v nz
-        have hroot := Real.sqrt_pos.mpr hE
-        have ha : 0<a := inv_pos.mpr hroot
-        have unit : E₀ i₀ l₀ (⟨w.1,hk⟩,a • v)=1 := by
-          rw [resc]
-          change a*a*valE=1
-          calc
-            _ = a^2*(Real.sqrt valE)^2 := by rw [pow_two a,Real.sq_sqrt hE.le]
-            _ = (a*Real.sqrt valE)^2 := (mul_pow _ _ 2).symm
-            _ = 1 := by rw [show a*Real.sqrt valE=1 from inv_mul_cancel₀ hroot.ne',one_pow]
-        have scaled : w.2.1 (a • v)=0 := by simp only [map_smul,ker,smul_zero]
-        have hit : (w,a • v)∈graph := ⟨hk,unit,scaled,valFit,jetFit⟩
-        obtain ⟨t,matchAt⟩ := (info.2.2 site).2.2.2.1 (w,a • v) hit (info.1 site atSupport)
-        exact ⟨t,a,ha,matchAt false,matchAt true⟩
-      · exact Or.inl atSupport
-    have compactBases : IsCompact bases :=
-      (native_parameter_kernel_graph (K i₀ l₀) compact (C i₀) (D₁ i₀) cn cd
-        (E₀ i₀ l₀) ce epos resc ζ).image continuous_fst
-    obtain ⟨pad,cpad,inside,sub⟩ := exists_compact_between compactBases og follow
-    refine ⟨pad,cpad,inside,?_⟩
-    intro w hw site hs v nz ker
-    have live := (mem_iInter.mp (sub hw) site).resolve_left (fun h => h hs)
-    obtain ⟨t,a,ha,h⟩ := ((rays site).choose_spec.2 w.2.1).mp live v nz ker
+/-- Project away the sphere variable before taking the finite
+intersection of open conditions. Every active site keeps its own tags,
+and both signs use one positive scale on a given ray. -/
+theorem native_signed_ray_collar_of_cover
+    {T S N Idx : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [NormedSpace ℝ N] [Fintype Idx]
+    {Tag : Idx → Type*} (base : Set T) (compact : IsCompact base)
+    (row : T → S →L[ℝ] N) (cont : Continuous row)
+    (active : Idx → Set T) (closed : ∀ i,IsClosed (active i))
+    (tests : ∀ i,Tag i → Bool → Set S) (op : ∀ i j b,IsOpen (tests i j b))
+    (hit : ∀ w∈base, ∀ i,w∈active i → ∀ v:S,v≠0 → row w v=0 →
+      ∃ (t : Tag i) (a:ℝ),0<a ∧ ∀ b:Bool,a • v∈tests i t b) :
+    ∃ pad:Set T, IsCompact pad ∧ base⊆interior pad ∧
+      ∀ w∈pad, ∀ i,w∈active i → ∀ v:S,v≠0 → row w v=0 →
+        ∃ (t : Tag i) (a:ℝ),0<a ∧ ∀ b:Bool,a • v∈tests i t b := by
+  classical
+  let rays (i : Idx) := native_open_kernel_stress_rays (N:=N)
+    (fun t : Tag i => tests i t false ∩ tests i t true)
+    (fun t => (op i t false).inter (op i t true))
+  let gate := ⋂ i : Idx,(active i)ᶜ ∪ row ⁻¹' (rays i).choose
+  have og : IsOpen gate := isOpen_iInter_of_finite fun i =>
+    (closed i).isOpen_compl.union ((rays i).choose_spec.1.preimage cont)
+  have follow : base ⊆ gate := by
+    intro w hw
+    apply mem_iInter.mpr
+    intro i
+    by_cases live : w∈active i
+    · right
+      apply ((rays i).choose_spec.2 (row w)).mpr
+      intro v nz ker
+      obtain ⟨t,a,ha,matchAt⟩ := hit w hw i live v nz ker
+      exact ⟨t,a,ha,matchAt false,matchAt true⟩
+    · exact Or.inl live
+  obtain ⟨pad,cpad,inside,sub⟩ := exists_compact_between compact og follow
+  refine ⟨pad,cpad,inside,?_⟩
+  intro w hw i hi v nz ker
+  rcases mem_iInter.mp (sub hw) i with off|live
+  · exact (off hi).elim
+  · obtain ⟨t,a,ha,h⟩ := ((rays i).choose_spec.2 (row w)).mp live v nz ker
     refine ⟨t,a,ha,?_⟩
-    intro bit
-    cases bit with
+    intro b
+    cases b with
     | false => exact h.1
     | true => exact h.2
 
-#print axioms native_prepaid_signed_ray_collar
+#print axioms native_signed_ray_collar_of_cover
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
