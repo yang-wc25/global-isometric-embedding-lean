@@ -203,6 +203,35 @@ theorem product (ho : IsOpen U) (hz : Z ⊆ U) {s : X → ℝ} (a : ForcingJet N
     simp only [norm_smul,one_mul,le_rfl]
   exact bilinear ho hz L one a b
 
+/-- Outside the support of the cutoff the product has the zero germ. Thus a
+local field can be cut to a global smooth field with exactly its local
+product price, even when no regularity is available on the exterior. -/
+theorem global_product (ho : IsOpen U) (hz : Z ⊆ U) {s : X → ℝ}
+    (supported : tsupport s ⊆ Z)
+    (a : ForcingJet N ell U Z s «D») (b : ForcingJet N ell U Z f C) :
+    ForcingJet N ell univ univ (fun x ↦ s x • f x) ((2:ℝ)^N*«D»*C) := by
+  let g : X → V := fun x ↦ s x • f x
+  have paid : ForcingJet N ell U Z g ((2:ℝ)^N*«D»*C) := product ho hz a b
+  have vanish (x : X) (hx : x ∉ tsupport s) : g =ᶠ[𝓝 x] (0 : X → V) := by
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hx] with y hy
+    change s y = 0 at hy
+    change s y • f y = (0:V)
+    rw [hy,zero_smul]
+  have reg : ContDiff ℝ ∞ g := by
+    apply contDiff_iff_contDiffAt.2
+    intro x
+    by_cases here : x ∈ U
+    · exact paid.smooth.contDiffAt (ho.mem_nhds here)
+    · exact contDiffAt_const.congr_of_eventuallyEq (vanish x (fun h ↦ here (hz (supported h))))
+  refine ⟨reg.contDiffOn,reg.contDiffOn.of_le (by simp),paid.budget.2.1,?_⟩
+  intro k hk x _
+  by_cases live : x ∈ tsupport s
+  · exact paid.budget.2.2 k hk x (supported live)
+  · rw [((vanish x live).iteratedFDeriv ℝ k).eq_of_nhds]
+    exact ((ForcingJet.zero (N:=N) (ell:=ell) (U:=univ) (Z:=univ) (V:=V)).budget.2.2 k hk x (Set.mem_univ x)).trans paid.budget.2.1
+
+#print axioms global_product
+
 end ForcingJet
 
 #print axioms ForcingJet.bilinear_component
