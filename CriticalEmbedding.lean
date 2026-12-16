@@ -13211,6 +13211,59 @@ private theorem native_predecessor_spatial_allowance {stage levels:ℕ}
   · exact Real.rpow_le_rpow analytic.1.le analytic.2 (by norm_num)
 
 
+/-- At the birth the original target is read at its paid wide-room
+scale, not at the previous clock (there is no previous clock). Buy its
+Taylor degree from the requested output order, then the independent
+lattice degree, and only then spend the actual early tariffs. -/
+theorem native_retuned_birth_spatial_entry_ordered {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (N:ℕ) :
+    ∃ p G:ℕ,∀ (materialPrice latticePrice:ℕ→ℕ→ℝ),
+      (∀ p G,0≤materialPrice p G) → (∀ p G,0≤latticePrice p G) → ∀ (ε:ℝ),0<ε →
+      ∃ enter:{x:ℝ//0<x},(enter:ℝ)≤1 ∧
+      ∀h:ℝ,0<h→h≤(enter:ℝ)→
+      let d:=Real.sqrt (h^blockExponent stage)
+      let u:=33*h^(blockExponent stage/2-blockExponent stage/640)/128
+      let step:=d*h^par.β
+      materialPrice p G*(d/u)^(p+1)+latticePrice p G*(step/d)^G≤ε*h^(nativeRetunedOutputPower par N) := by
+  let τ:=blockExponent stage/640
+  let exponent:=nativeRetunedOutputPower par N
+  have τp:0<τ:=div_pos (blockExponent_pos stage) (by norm_num)
+  obtain ⟨p,ap⟩:=exists_nat_gt (exponent/τ)
+  obtain ⟨G,aG⟩:=exists_nat_gt (exponent/par.β)
+  have paidP:exponent<τ*((p+1:ℕ):ℝ):=
+    ((div_lt_iff₀ τp).mp ap).trans_le (by
+      rw [mul_comm (p:ℝ)]
+      exact mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.le_succ p) τp.le)
+  have paidG:exponent<par.β*(G:ℝ):=by
+    simpa only [mul_comm (G:ℝ) par.β] using (div_lt_iff₀ par.beta_pos).mp aG
+  refine ⟨p,G,?_⟩
+  intro materialPrice latticePrice nonnegMaterial nonnegLattice ε εpos
+  let pref:ℝ:=128/33
+  have prefNN:0≤pref:=by dsimp only [pref]; norm_num
+  obtain ⟨A,Aone,mat⟩:=native_charged_power_price
+    (materialPrice p G*pref^(p+1)) (τ*((p+1:ℕ):ℝ)) exponent (ε/2)
+    (mul_nonneg (nonnegMaterial _ _) (pow_nonneg prefNN _)) paidP (half_pos εpos)
+  obtain ⟨B,Bone,grid⟩:=native_charged_power_price
+    (latticePrice p G) (par.β*(G:ℝ)) exponent (ε/2)
+    (nonnegLattice _ _) paidG (half_pos εpos)
+  let enter:{x:ℝ//0<x}:=⟨min (A:ℝ) (B:ℝ),lt_min A.property B.property⟩
+  refine ⟨enter,(min_le_left _ _).trans Aone,?_⟩
+  intro h hp fits d u step
+  have hs:d=h^(blockExponent stage/2):=by
+    dsimp only [d]
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+    congr 1 <;> ring
+  have width:d/u=pref*h^τ:=by
+    dsimp only [u,τ,pref]
+    rw [hs,Real.rpow_sub hp]
+    field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/640)).ne',
+      (Real.rpow_pos_of_pos hp (blockExponent stage/2)).ne'] <;> ring
+  have dp:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have mesh:step/d=h^par.β:=by dsimp only [step]; field_simp [dp.ne']
+  rw [width,mesh,mul_pow,←mul_assoc,←Real.rpow_mul_natCast hp.le,←Real.rpow_mul_natCast hp.le]
+  exact (add_le_add (mat h hp (fits.trans (min_le_left _ _))) (grid h hp (fits.trans (min_le_right _ _)))).trans_eq
+    (by dsimp only [exponent]; ring)
+
 /-- Purchase the original second packet's window before the first native draw.
 The backwards observer and the finite aggregate of all motion/sign costs
 are fixed on the same sampler. The coefficient reserved for the first mean
@@ -13234,7 +13287,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let action := ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
     ∀ {stage : ℕ} (rawRates:Fin 3→MixedInverseRates)
       (primary countLoss:ℝ≥0) (hprimary:0<primary) (hloss:2≤countLoss)
-      (bookFee:ℝ) (bookFeeOne:1≤bookFee) (sheets densityOrder pLayer slots levels:ℕ)
+      (bookFee:ℝ) (bookFeeOne:1≤bookFee) (sheets slots levels:ℕ)
       (levelsPositive:0<levels) (depthPaid:(9/8:ℝ)≤(blockExponent stage/4096)*levels)
       (birthGrade:(blocks stage).grade=Checks.outputGrade (blockExponent stage))
       (birthExponent:(blocks stage).ε=blockExponent stage/2048),
@@ -13264,6 +13317,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let historyOrder:=fun i:Fin (levels+1)=>nativeRetunedHistoryOrder par levelsPositive terminal i.val
     let historyTaylor:=nativeRetunedHistoryTaylor par levelsPositive terminal
     let birthN:=historyOrder (⟨0,levelsPositive⟩ : Fin levels).succ
+    ∃ pLayer birthGrid:ℕ,
     let birthOrder:=max (historyOrder 0) (birthN+pLayer+5)
     let meanDegree:=fun i:Fin levels=>if i.val=0 then pLayer else historyTaylor i
     let receiver:=max J (nativeRetunedFirstReceiverRequest par levelsPositive m)
@@ -13290,7 +13344,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let firstCost := positionGatePrice pTail floor (1/4:ℝ) 1
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
     let nominal := (2:ℝ)^(receiver+1)*((groundParameterMenu n floor cap lower).positionPrice (receiver+1):ℝ)
-    ∀ (massCap sheetCap : ℝ≥0) (densityFees : ℕ→ℝ×ℝ)
+    ∀ (massCap sheetCap : ℝ≥0) (densityOrder:ℕ) (densityFees : ℕ→ℝ×ℝ)
         (degreeAt observerAt : ℕ→ℕ) (coord : ℝ) (angularFee : ℕ→ℝ)
         (rate value mass joint:ℝ) (ratePos:0<rate) (massOne:1≤mass)
         (meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint:ℝ) (meanMarginPos:0<meanMargin)
@@ -13321,6 +13375,10 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
     let latticeFee:=fun (i:Fin levels) (G:ℕ)=>physicalFrozenGridPairFee ag win (historyTaylor i) (historyOrder i.succ)
       G meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+    let birthContinuum:=fun p=>physicalPositivePrimaryPairFee ag win p birthN
+      meanCount par mass joint rate value ratePos (fun k=>(densityFees k).2)
+    let birthLattice:=fun p G=>physicalFrozenGridPairFee ag win p birthN
+      G meanCount par mass joint rate value ratePos (fun k=>(densityFees k).2)
     ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ)
       (projectFee derivativeFee testFee:ℝ)
       (gridOrder:Fin levels→ℕ) (profileEnter enter : {v:ℝ // 0<v}),
@@ -13414,6 +13472,13 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
             ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤fee j) ∧
         (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,fee j)
           ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
+      gridOrder ⟨0,levelsPositive⟩=birthGrid ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→
+        let d:=Real.sqrt (h^blockExponent stage)
+        let u:=33*h^(blockExponent stage/2-blockExponent stage/640)/128
+        let step:=d*h^par.β
+        (birthContinuum pLayer+birthLattice pLayer birthGrid)*(d/u)^(pLayer+1)+
+          birthLattice pLayer birthGrid*(step/d)^birthGrid≤(1/8:ℝ)*h^(nativeRetunedOutputPower par birthN)) ∧
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,0<i.val→
         let v:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
         let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
@@ -13477,15 +13542,18 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
           ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*site.δ^(-1:ℝ)
       actualMeanTrade := by
   intro inverse action
-  intro stage rawRates primary countLoss hprimary hloss bookFee bookFeeOne sheets densityOrder pLayer slots levels
+  intro stage rawRates primary countLoss hprimary hloss bookFee bookFeeOne sheets slots levels
     levelsPositive depthPaid birthGrade birthExponent
     m par meanN meanOrder mean₀ meanPos meanPitch countFee allCount nativeCost clockMean clockNormalBook
-    ℓ J sourceOrder terminal historyOrder historyTaylor birthN birthOrder meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
-    cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityFees degreeAt observerAt coord angularFee
+    ℓ J sourceOrder terminal historyOrder historyTaylor birthN
+  obtain ⟨pLayer,birthGrid,payBirth⟩:=native_retuned_birth_spatial_entry_ordered par birthN
+  refine ⟨pLayer,birthGrid,?_⟩
+  intro birthOrder meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
+    cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityOrder densityFees degreeAt observerAt coord angularFee
     rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
     inventory orderShape observerFit εobs entranceNN
     meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
-    clockPar continuumFee latticeFee
+    clockPar continuumFee latticeFee birthContinuum birthLattice
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
   have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
     change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
@@ -13711,10 +13779,20 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   let spatialEntry : {v:ℝ // 0<v} := ⟨min (birthCap:ℝ) adjacentEntry,lt_min birthCap.property adjacentEntry.property⟩
   have contNN (i:Fin levels) : 0≤continuumFee i := zero_le_one.trans (le_max_left _ _)
   have gridNN (i:Fin levels) (G:ℕ) : 0≤latticeFee i G := zero_le_one.trans (le_max_left _ _)
-  obtain ⟨gridOrder,gridEntry,gridOne,gridPaid⟩ := native_predecessor_spatial_history_entry par levelsPositive terminal
+  obtain ⟨laterGrid,gridEntry,gridOne,gridPaid⟩ := native_predecessor_spatial_history_entry par levelsPositive terminal
     (fun i G=>continuumFee i+latticeFee i G) latticeFee
     (fun i G=>add_nonneg (contNN i) (gridNN i G)) gridNN (1/8) (by norm_num)
-  let geometryEntry : {v:ℝ // 0<v} := ⟨min (spatialEntry:ℝ) gridEntry,lt_min spatialEntry.property gridEntry.property⟩
+  have birthContNN (p:ℕ):0≤birthContinuum p:=zero_le_one.trans (le_max_left _ _)
+  have birthLatticeNN (p G:ℕ):0≤birthLattice p G:=zero_le_one.trans (le_max_left _ _)
+  obtain ⟨birthGridEntry,birthGridOne,birthGridPaid⟩ := payBirth
+    (fun p G=>birthContinuum p+birthLattice p G) birthLattice
+    (fun p G=>add_nonneg (birthContNN p) (birthLatticeNN p G)) birthLatticeNN (1/8) (by norm_num)
+  let gridOrder:=fun i:Fin levels=>if i.val=0 then birthGrid else laterGrid i
+  have gridAtBirth : gridOrder ⟨0,levelsPositive⟩=birthGrid:=if_pos rfl
+  let signedGridEntry : {v:ℝ // 0<v}:=
+    ⟨min (gridEntry:ℝ) birthGridEntry,lt_min gridEntry.property birthGridEntry.property⟩
+  let geometryEntry : {v:ℝ // 0<v} :=
+    ⟨min (spatialEntry:ℝ) signedGridEntry,lt_min spatialEntry.property signedGridEntry.property⟩
   let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) geometryEntry,lt_min meanEntry.property geometryEntry.property⟩
   let fullEntry: {v:ℝ // 0<v} :=
     ⟨min (enter:ℝ) (min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ))),
@@ -13820,7 +13898,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
     ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthOrderFit,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
-    clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_,
+    clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,
     ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
   · intro h hp small
     obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
@@ -13879,11 +13957,19 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have budget : h≤(tailEntry:ℝ) :=
       ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
     have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
-    have hg : h≤(gridEntry:ℝ):=geometry.trans (min_le_right _ _)
+    have hg : h≤(birthGridEntry:ℝ):=(geometry.trans (min_le_right _ _)).trans (min_le_right _ _)
+    exact birthGridPaid h hp hg
+  · intro h hp entered
+    have budget : h≤(tailEntry:ℝ) :=
+      ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
+    have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
+    have hg : h≤(gridEntry:ℝ):=(geometry.trans (min_le_right _ _)).trans (min_le_left _ _)
     intro i later v d step t needed
     have ordered := gridPaid h hp hg i later
     have allowance := native_predecessor_spatial_allowance par levelsPositive h hp (hg.trans gridOne)
       i (historyOrder i.succ)
+    have same : gridOrder i=laterGrid i:=if_neg (Nat.ne_of_gt later)
+    rw [same]
     exact ⟨ordered.trans (mul_le_mul_of_nonneg_left allowance.1 (by norm_num)),allowance.2⟩
   · intro u small σ₁ F₀ E₀ G frame strength O K op inside geo
     exact projectBuy u small σ₁ cG G₀ F₀ E₀ G frame strength O K op inside geo
