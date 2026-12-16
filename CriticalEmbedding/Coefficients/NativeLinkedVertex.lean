@@ -234,6 +234,32 @@ local notation "ne₂" => evaluationFullNear (f := f) (lo := lo) (hi := hi) (cod
 local notation "read₁" => small_reads (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
+include S in
+private abbrev linkedReadingOnSmall (l : L) (w : (smallN (getM l)).val.1) :
+    NormalChains.Group (region τ smallGood (smallN (getM l))) cDim :=
+  CostalkFlagProducts.value (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet)
+    smallGood π₁ cDim prim₁ w.val (smallN (getM l)).val.2 (ne₁ (getM l) w)
+
+include S in
+private abbrev linkedReadingOnFull (l : L) (w : (fullN (getF l)).val.1) :
+    NormalChains.Group (linkRegion l) cDim :=
+  CostalkFlagProducts.value (X := TopCat.of X₂) (P := TopCat.of remaining)
+    trueGood π₂ cDim prim₂ w.val (fullN (getF l)).val.2 (ne₂ (getF l) w)
+
+local notation "onSmall" => linkedReadingOnSmall (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "onFull" => linkedReadingOnFull (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+/-- The link can land in a full room strictly larger than the matched
+target. Push the value into this full region at the same lifted point. -/
+theorem linked_value_square (l : L) (u : (N l).val.1) :
+    (integral cDim).map (p₁ l) (onSmall l (v₁ l u)) = onFull l (v₂ l u) :=
+  value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+    (getM l) (N l).val.2 (land₁ l) (v₁ l u) (ne₂ (getF l) (v₂ l u))
+
 /-- Push the small primitive into the region of the full label. The equality
 holds on every singular vertex of the common cover. -/
 theorem linked_vertex_read (l : L) (σ : Simplex (TopCat.of (N l).val.1) 0) :
@@ -247,21 +273,12 @@ theorem linked_vertex_read (l : L) (σ : Simplex (TopCat.of (N l).val.1) 0) :
     (δ := SignedSubspaceChains.deck υ (fullN (getF l)).val.1 (fullN (getF l)).property)
     (v₁ l) (v₂ l) (commv₁ l) (commv₂ l)
     (p₁ l) (p₂ l) (TopCat.ext fun _ => rfl) (ent₁ (getM l)) (ent₂ (getF l))
-    (fun w => CostalkFlagProducts.value (X := TopCat.of X₁) (P := TopCat.of ↥retainedZeroSet)
-      smallGood π₁ cDim prim₁ (Subtype.val w)
-      (smallN (getM l)).val.2 (ne₁ (getM l) w))
-    (fun w => CostalkFlagProducts.value (X := TopCat.of X₂) (P := TopCat.of remaining)
-      trueGood π₂ cDim prim₂ (Subtype.val w)
-      (fullN (getF l)).val.2 (ne₂ (getF l) w))
+    (onSmall l) (onFull l)
     (read₁ (getM l))
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getF l))
-    -- This link lands in its full room, which may exceed the matched target.
-    -- Read the same primitive at the same lifted point in that actual room.
-    (fun u => value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-      (getM l) (N l).val.2 (land₁ l) (v₁ l u) (ne₂ (getF l) (v₂ l u))) σ
+    (linked_value_square (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l) σ
 
 /-- The free deck action and vanishing above the normal degree extend
 the actual vertex equality to the signed chain comparison. -/
@@ -275,6 +292,7 @@ def linkedVertex (l : L) : Comparison (entry₁ l) (entry₂ l) := by
 
 end MatchedEnergyRoom
 
+#print axioms MatchedEnergyRoom.linked_value_square
 #print axioms MatchedEnergyRoom.linked_vertex_read
 #print axioms MatchedEnergyRoom.linkedVertex
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
