@@ -13340,6 +13340,902 @@ noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.
     raw band a.1.1 (eqFin a.1.2) a.2
 
 
+
+
+noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryPlacedAddresses [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (gramFee:ℝ) (αCost:ℕ→ℝ) (floor cap:ℝ) (lower:0<floor)
+    {stage levels:ℕ} (levelsPos:0<levels)
+    (par:PhysicalFeedbackParameters n stage) (ℓ J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (row invoice:ℝ)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+    (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
+    (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀)
+    (initial:ℝ) (fee solution:Fin (ℓ+1)→ℝ) (enter:OffsetPos)
+    (read:installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ J grade need pTail
+      ((scale:ℝ)^2*α₀^2) ((scale:ℝ)*max L₀ 1)
+      ((∑j:Fin qFrame,‖physicalNormalColumnRead j₀ j‖)*row) (1+invoice)
+      (α₀^2) (max L₀ 1) ((∑j:Fin qFrame,‖physicalNormalColumnRead j₀ j‖)*row) (1+invoice)
+      row invoice ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution enter)
+    (p:PhysicalIterationState (n:=n) (M:=M)) (phase:L→Key→X→ℝ) (wave:L→Key→ℝ)
+    (analytic:PhysicalAnalyticState ag centers scale blocks metric Fstar μ L₀ α₀ guard stage p)
+    (entered:p.amplitude≤(enter:ℝ))
+    (high:ℕ) (ord:need+2≤high)
+    (source:PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p) :=
+  let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
+    par.β par.beta_pos.le par.fine_width p phase wave
+  let d:Fin levels→OffsetPos:=nativeScheduledClockWidth par site.amplitude site.positive
+  let step:Fin levels→OffsetPos:=nativeScheduledClockStep par site.amplitude site.positive
+  let bandExp:=fun i:Fin levels=>blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+  have coarse (i:Fin levels):blockExponent stage≤bandExp i :=
+    (Endpoint.scheduled_wave_bounds par levelsPos site.positive site.small i.castSucc).1.1
+  have width (i:Fin levels):(d i:ℝ)≤Real.sqrt (site.amplitude^blockExponent stage) :=
+    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (coarse i))
+  fun (owner:M→L)
+      (R:∀x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+        (r*site.amplitude^par.β) x)
+      (partition:ReachedGaussianPartition R)
+      (trace:∀x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
+      (u:OffsetPos) (uUnit:(u:ℝ)≤1)
+      (roomScale:(u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+      (roomWidth:∀x:M,(R x).radius=32*(u:ℝ))
+      (bumps:partition.PhysicalBumps R u)
+      (rows:∀i:↥partition.labels,
+        PurchasedNormalRowBounds (R i.val).normal met (need+2) (R i.val).packet.window (128*(u:ℝ)) row invoice)
+      (order degree slots:ℕ)
+      (arity:∀i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+      (packets:∀i:Fin levels,∀v:Σo:↥partition.labels,partition.chargedGridIndex R o (step i),
+        RadialFixedMomentPacket (arity v.1) degree slots)
+      (halo:ℝ) (haloNN:0≤halo) =>
+  let Node:=Σi:Fin levels,Σo:↥partition.labels,partition.chargedGridIndex R o (step i)×Fin slots
+  let center:=fun a:Node=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+  let own:=fun a:Node=>owner a.2.1.val
+  let zone:=chargedVisibleClusterZone site.chart own center (fun a=>(R a.2.1.val).packet.window) halo
+  let ratio:=fun a:Node=>(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (center a) ∘
+    (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+      (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+  let draw:=fun a:Node=>(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+  fun (safe:∀a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η))
+      (std:∀i:↥partition.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (gauss:∀i:↥partition.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap)
+      (cut:∀i:↥partition.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+      (coarseAdmission:∀i:↥partition.labels,∀a,
+        partition.admitsBand R order par (blockExponent stage) site.amplitude i a) =>
+  let cG:=(scale:ℝ)^2*α₀^2
+  let G₀:=(scale:ℝ)*max L₀ 1
+  let R₀:=(∑j:Fin qFrame,‖physicalNormalColumnRead j₀ j‖)*row
+  let R_B:=1+invoice
+  let raw:=OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryAddresses installedBank
+    gramFee αCost floor cap lower levelsPos par ℓ J grade need pTail
+    cG G₀ R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B row invoice ag win centers scale scaleSmall blocks metric Fstar smooth
+    μ L₀ α₀ guard μpos μunit initial fee solution enter read p phase wave analytic entered
+    owner R partition trace u uUnit roomScale roomWidth bumps rows order degree slots arity shape packets halo haloNN
+    safe std gauss cut coarseAdmission
+  fun (fitWidth:(u:ℝ)≤p.width*p.amplitude^(blocks stage).ε)
+      (roomAt:∀i:↥partition.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆(R i.val).packet.window)
+      (observedAt:∀i:↥partition.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆site.obs (owner i.val))
+      (amp:materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1))
+      (band:Fin levels) (address:(Σi:↥partition.labels,partition.chargedGridIndex R i (step band))×Fin slots) =>
+  let i:=address.1.1
+  let c:=physicalLatticeSite (step band:ℝ) address.1.2.2.val
+  let N:=(R i.val).normal
+  let P:=(R i.val).packet
+  let O:=Metric.ball (R i.val).center (8*(u:ℝ))
+  let plate:=Metric.closedBall c (u:ℝ)
+  fun (kept:c∈Metric.closedBall (R i.val).center (6*(u:ℝ))) =>
+  have into:plate⊆O:=by
+    intro y hy
+    have h₁:=Metric.mem_closedBall.mp hy
+    have h₂:=Metric.mem_closedBall.mp kept
+    exact Metric.mem_ball.mpr ((dist_triangle y c (R i.val).center).trans_lt
+      (by linarith only [h₁,h₂,u.property]))
+  have fit:(u:ℝ)≤2*(128*(u:ℝ)):=by linarith only [u.property]
+  have reference:=reached_reference_wide_geometry_at_source_order ag win centers scale scaleSmall blocks metric Fstar smooth
+    μ L₀ α₀ guard μpos μunit αpos stage p par phase wave high (need+2) ord source (owner i.val) N met P.window O plate
+    Metric.isOpen_ball into (roomAt i) P.inDomain (observedAt i)
+    (128*(u:ℝ)) row invoice (rows i) u fit fitWidth
+  have divided:=reached_owner_geometry_at_source_order ag win centers scale scaleSmall blocks metric Fstar smooth
+    μ L₀ α₀ guard μpos μunit αpos stage p par phase wave high (need+2) ord source (owner i.val) N met P.window O
+    Metric.isOpen_ball (roomAt i) P.inDomain (observedAt i)
+    (128*(u:ℝ)) row invoice (rows i) u fit fitWidth
+  have refGeo:PhysicalSourceRowGeometry j₀ site.σ (site.reference∘((site.chart (owner i.val)).symm:X→M))
+    N.frame (fun _ : X=>ContinuousLinearMap.id ℝ (E qFrame)) O plate u u (need+2) cG G₀ R₀ R_B 2 1:=by
+    simpa only [cG,G₀,R₀,R_B,(R i.val).tensor_eq] using reference
+  have fastGeo:PhysicalSourceRowGeometry N.stress site.slope (site.G∘((site.chart (owner i.val)).symm:X→M))
+    N.frame (fun _ : X=>ContinuousLinearMap.id ℝ (E qFrame)) O O u 1 (need+2) (α₀^2) (max L₀ 1) R₀ R_B 2 1:=by
+    simpa only [R₀,R_B,(R i.val).tensor_eq] using divided
+  have result:=raw band address
+  dsimp only [i,c,O,P] at kept
+  simp only [Equiv.symm_apply_apply] at result
+  And.intro refGeo (And.intro fastGeo (result kept amp (roomAt i) (observedAt i) 2 1 refGeo fastGeo))
+
+
+theorem native_retuned_history_order_lower {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal i:ℕ) :
+    terminal≤nativeRetunedHistoryOrder par levelsPos terminal i := by
+  let ladder := fun fuel:ℕ=>Nat.rec terminal
+    (fun _ out=>out+(native_retuned_taylor_degree_exists par levelsPos out).choose+5) fuel
+  have bought (k:ℕ) : terminal≤ladder k := by
+    induction k with
+    | zero => exact le_rfl
+    | succ k previous =>
+      change terminal≤ladder k+(native_retuned_taylor_degree_exists par levelsPos (ladder k)).choose+5
+      omega
+  exact bought (levels-i)
+
+noncomputable def nativeRetunedFirstReceiverRequest {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (m:ℕ) : ℕ :=
+  let d:=nativeGridFeedbackDepth n stage
+  let sourceOrder:=quarticFeedbackSourceOrder m d 0
+  let meanN:=quarticFeedbackBase m d 0
+  let terminal:=max meanN (max m sourceOrder)
+  max (sourceOrder+1) (8*(nativeRetunedHistoryOrder par levelsPos terminal 0+1))
+
+private theorem native_predecessor_spatial_history_entry {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (terminal:ℕ)
+    (materialPrice latticePrice:Fin levels→ℕ→ℝ)
+    (nonnegMaterial:∀ i G,0≤materialPrice i G) (nonnegLattice:∀ i G,0≤latticePrice i G)
+    (ε:ℝ) (εpos:0<ε) :
+    ∃ gridOrder:Fin levels→ℕ,∃ enter:{x:ℝ//0<x},(enter:ℝ)≤1 ∧
+      ∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,0<i.val→
+        let out:=nativeRetunedHistoryOrder par levelsPos terminal (i.val+1)
+        let p:=nativeRetunedHistoryTaylor par levelsPos terminal i
+        let v:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+        let step:=d*h^par.β
+        materialPrice i (gridOrder i)*(d/v)^(p+1)+latticePrice i (gridOrder i)*(step/d)^(gridOrder i)≤
+          ε*h^(nativeRetunedOutputPower par out) := by
+  classical
+  let out:=fun i:Fin levels=>nativeRetunedHistoryOrder par levelsPos terminal (i.val+1)
+  let p:=nativeRetunedHistoryTaylor par levelsPos terminal
+  let gap:=CriticalEmbedding.Feedback.stepExponent par levels
+  have gapPos:0<gap:=(CriticalEmbedding.Feedback.step_range par levelsPos).1
+  choose gridOrder gridPay using fun i:Fin levels=>exists_nat_gt (nativeRetunedOutputPower par (out i)/par.β)
+  have priceMat (i:Fin levels) : nativeRetunedOutputPower par (out i)<gap*((p i+1:ℕ):ℝ) :=
+    (native_retuned_taylor_degree_exists par levelsPos (out i)).choose_spec
+  have priceGrid (i:Fin levels) : nativeRetunedOutputPower par (out i)<par.β*(gridOrder i:ℝ) :=
+    ((div_lt_iff₀ par.beta_pos).mp (gridPay i)).trans_eq (mul_comm _ _)
+  choose matCap matOne payMat using fun i:Fin levels=>
+    native_charged_power_price (materialPrice i (gridOrder i)) (gap*((p i+1:ℕ):ℝ)) (nativeRetunedOutputPower par (out i))
+      (ε/2) (nonnegMaterial i (gridOrder i)) (priceMat i) (half_pos εpos)
+  choose gridCap gridOne payGrid using fun i:Fin levels=>
+    native_charged_power_price (latticePrice i (gridOrder i)) (par.β*(gridOrder i:ℝ)) (nativeRetunedOutputPower par (out i))
+      (ε/2) (nonnegLattice i (gridOrder i)) (priceGrid i) (half_pos εpos)
+  let enter:{x:ℝ//0<x}:= ⟨min 1
+    (CriticalEmbedding.Endpoint.commonHistoryRatio (fun i:Fin levels=>min (matCap i:ℝ) (gridCap i:ℝ))),
+    lt_min one_pos (CriticalEmbedding.Endpoint.common_history_ratio _
+      (fun i=>lt_min (matCap i).property (gridCap i).property)).1⟩
+  have small:(enter:ℝ)≤1:=min_le_left _ _
+  refine ⟨gridOrder,enter,small,?_⟩
+  intro h hp fit i later outAt pAt v d step
+  have chosen := (CriticalEmbedding.Endpoint.common_history_ratio
+    (fun a:Fin levels=>min (matCap a:ℝ) (gridCap a:ℝ))
+    (fun a=>lt_min (matCap a).property (gridCap a).property)).2.2 i
+  have both:h≤min (matCap i:ℝ) (gridCap i:ℝ) :=
+    fit.trans ((min_le_right _ _).trans chosen)
+  have width:(d/v)=h^gap := by
+    have vp:0<v:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+    have index : i.val-1+1=i.val:=Nat.sub_add_cancel (Nat.succ_le_of_lt later)
+    have adj := (CriticalEmbedding.Feedback.band_step par levelsPos hp (fit.trans small) (i.val-1)).2.2.2.2.2
+    rw [index] at adj
+    change CriticalEmbedding.Feedback.bandWidth par levels h i.val/v=h^gap
+    rw [adj]
+    change (v*h^gap)/v=h^gap
+    field_simp [vp.ne'] <;> ring
+  have pitch:step/d=h^par.β := by
+    have dp:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+    dsimp only [step]
+    field_simp [dp.ne']
+  rw [width,pitch,←Real.rpow_mul_natCast hp.le,←Real.rpow_mul_natCast hp.le]
+  exact (add_le_add (payMat i h hp (both.trans (min_le_left _ _)))
+    (payGrid i h hp (both.trans (min_le_right _ _)))).trans_eq (by ring)
+
+private theorem native_predecessor_spatial_allowance {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels)
+    (h:ℝ) (hp:0<h) (small:h≤1) (i:Fin levels) (N:ℕ) :
+    let s:=CriticalEmbedding.Feedback.localPower par levels i.val
+    let t:=h^s
+    let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPos i.val
+    h^(nativeRetunedOutputPower par N)≤t^(9/8+(N:ℝ)*(blockExponent stage/2+P.β)) ∧
+      t^(9/8:ℝ)≤h^(9/8:ℝ) := by
+  intro s t P
+  have Epos:=blockExponent_pos stage
+  have so:1≤s:=CriticalEmbedding.Feedback.localPower_one par levelsPos i.val
+  have sp:0<s:=zero_lt_one.trans_le so
+  have xmax: blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+      ≤blockExponent stage+2*par.β :=
+    (Endpoint.scheduled_wave_bounds par levelsPos hp small i.castSucc).1.2
+  have srange : s≤1+2*par.β/blockExponent stage := by
+    have rest : 2*CriticalEmbedding.Feedback.stepExponent par levels*i.val≤2*par.β := by linarith only [xmax]
+    exact add_le_add_left (div_le_div_of_nonneg_right rest Epos.le) 1
+  have rate : P.β≤par.β := div_le_self par.beta_pos.le so
+  have compare : (9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+P.β)≤
+      (9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+par.β) :=
+    add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_left rate _) (Nat.cast_nonneg _)) _
+  have nonneg:0≤(9/8:ℝ)+(N:ℝ)*(blockExponent stage/2+par.β) := by
+    have beta:=par.beta_pos
+    positivity
+  have analytic : 0<t ∧ t≤h := by
+    refine ⟨Real.rpow_pos_of_pos hp _,?_⟩
+    simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp small so
+  constructor
+  · change h^(nativeRetunedOutputPower par N)≤(h^s)^(9/8+(N:ℝ)*(blockExponent stage/2+P.β))
+    rw [←Real.rpow_mul hp.le]
+    exact Real.rpow_le_rpow_of_exponent_ge hp small
+      ((mul_le_mul_of_nonneg_left compare sp.le).trans (mul_le_mul_of_nonneg_right srange nonneg))
+  · exact Real.rpow_le_rpow analytic.1.le analytic.2 (by norm_num)
+
+theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_quadratic_receiver [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (gridBasis : Module.Basis (Fin n) ℝ X)
+    (rPos:0<r) (positive:∀ q:S,q≠0→0<met q q) {aperture sectionFee gramFee:ℝ}
+    (enterA:δ₁≤aperture) (sectionNN:0≤sectionFee)
+    (sectionPay:cbk.RadialSectionPrice aperture sectionFee)
+    (gramNN:0≤gramFee) (gramPay:cbk.RadialOrdinaryPrice aperture gramFee true)
+    (αCost:ℕ→ℝ) (αNN:∀ J,0≤αCost J)
+    (floor cap:ℝ) (lower:0<floor) (upper:0≤cap)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+    (scale:{v:ℝ // 0<v}) (scaleSmall:(scale:ℝ)≤1)
+    (blocks:ℕ→TransferBlock) (metric:Reference.Draft.Metric n M)
+    (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀)
+    (rowFee inverseFee:ℝ) (rowNN:0≤rowFee) :
+    let inverse := ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
+    let action := ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
+    ∀ {stage : ℕ} (rawRates:Fin 3→MixedInverseRates)
+      (primary countLoss:ℝ≥0) (hprimary:0<primary) (hloss:2≤countLoss)
+      (bookFee:ℝ) (bookFeeOne:1≤bookFee) (sheets densityOrder pLayer slots levels:ℕ)
+      (levelsPositive:0<levels) (depthPaid:(9/8:ℝ)≤(blockExponent stage/4096)*levels)
+      (birthGrade:(blocks stage).grade=Checks.outputGrade (blockExponent stage))
+      (birthExponent:(blocks stage).ε=blockExponent stage/2048),
+    let m:=Checks.outputGrade (blockExponent (stage+1))
+    let par:=nativeRegisteredTwoTierSampling n stage m countLoss
+    let meanN:=quarticFeedbackBase m (nativeGridFeedbackDepth n stage) 0
+    let meanOrder:=meanN+3
+    let mean₀:ℝ≥0 := ((meanOrder:ℕ):ℝ≥0)⁻¹
+    let meanPos:0<(mean₀:ℝ)/2:=by
+      dsimp only [mean₀,NNReal.coe_inv,NNReal.coe_natCast]
+      exact half_pos (inv_pos.mpr (by dsimp only [meanOrder]; positivity))
+    let meanPitch:(meanOrder:ℝ)*par.β≤blockExponent stage/160:=by
+      obtain ⟨_,_,angle,paidPitch⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
+      have fit : meanOrder≤quarticFeedbackOrder m (nativeGridFeedbackDepth n stage) :=
+        (Nat.le_add_right (quarticFeedbackBase m (nativeGridFeedbackDepth n stage) 0+3) _).trans
+          (quarticFeedbackSourceOrder_le m (nativeGridFeedbackDepth n stage) 0)
+      exact (paidPitch meanOrder fit).trans (by linarith only [angle,blockExponent_pos stage])
+    let countFee:=((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*(9:ℝ)^n
+    let allCount:=(levels:ℝ)*countFee
+    let nativeCost:=nativeFundedFirstSplitBook n stage m primary allCount.toNNReal countLoss mean₀ bookFee bookFeeOne
+    let clockMean:ℝ≥0:=mean₀/2
+    let clockNormalBook:=nativeFundedFirstSplitBook n stage m primary allCount.toNNReal countLoss clockMean bookFee bookFeeOne
+    let ℓ:=2*nativeGridFeedbackDepth n stage+1
+    let J:=8*(m+1)
+    let sourceOrder:=quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n stage) 0
+    let terminal:=max meanN (max m sourceOrder)
+    let historyOrder:=fun i:Fin (levels+1)=>nativeRetunedHistoryOrder par levelsPositive terminal i.val
+    let historyTaylor:=nativeRetunedHistoryTaylor par levelsPositive terminal
+    let meanDegree:=fun i:Fin levels=>if i.val=0 then pLayer else historyTaylor i
+    let receiver:=max J (nativeRetunedFirstReceiverRequest par levelsPositive m)
+    let orderPositive:1≤sourceOrder:=by rw [(quarticFeedbackSourceOrder_values _ _).1]; omega
+    let primaryPositive:0<nativeCost.primary.coefficient:=hprimary
+    let primaryLoss:nativeCost.primaryCount.loss+(sourceOrder:ℝ≥0)≤nativeCost.primary.loss:=by
+      change countLoss+((sourceOrder:ℕ):ℝ≥0)≤countLoss+
+        ((quarticFeedbackOrder m (nativeGridFeedbackDepth n stage):ℕ):ℝ≥0)
+      exact add_le_add_left (by exact_mod_cast
+        (quarticFeedbackSourceOrder_le m (nativeGridFeedbackDepth n stage) 0)) countLoss
+    let pTail:=registeredRoomThinMoments stage (ℓ+1) par.β (par.η+7*(blockExponent stage/5120))
+    let request:=ordinaryNativeProfileLadder inverse action
+    let grade:=fun p:ℕ↦historyProfileOrder request pTail (receiver+1) (ℓ+1-p)
+    let need:=historyProfileOrder request pTail (receiver+1) (ℓ+2)
+    let cG := (scale:ℝ)^2*α₀^2
+    let G₀ := (scale:ℝ)*max L₀ 1
+    let R₀ := (∑ k:Fin qFrame,‖physicalNormalColumnRead j₀ k‖)*rowFee
+    let R_B := 1+inverseFee
+    let marks := (1+r)^2*gramFee
+    let V := Real.sqrt (Real.sqrt ((1+r)^n))*gramFee
+    let ν := (1+r)*gramFee
+    let Bmatch := 1+|α₀⁻¹|+|α₀⁻¹*L₀|+|2*inverseFee*(1+rowFee)|+|2*cap|+
+      |(history_fine_masks n ℓ need).choose|+|V|+|ν|
+    let firstCost := positionGatePrice pTail floor (1/4:ℝ) 1
+      (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
+    let nominal := (2:ℝ)^(receiver+1)*((groundParameterMenu n floor cap lower).positionPrice (receiver+1):ℝ)
+    ∀ (massCap sheetCap : ℝ≥0) (densityFees : ℕ→ℝ×ℝ)
+        (degreeAt observerAt : ℕ→ℕ) (coord : ℝ) (angularFee : ℕ→ℝ)
+        (rate value mass joint:ℝ) (ratePos:0<rate) (massOne:1≤mass)
+        (meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint:ℝ) (meanMarginPos:0<meanMargin)
+        (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
+        (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : m≤observerAt stage)
+        (εobs : ℝ), 0≤εobs →
+    let meanJ:=meanN+2
+    let meanCount:=∑o:L,Fintype.card (installedBank.Label o true)
+    let normalAtlas:=returnedVelocityChartPrice
+      (ag.returnedVelocityTransition win.window win.closed win.inside meanJ) meanJ
+    let retunedPrices:=physicalSolvedSourcePrices ag win j₀ (need+2) meanCount
+      (‖integerFeedbackStressRead j₀‖*1) mass retunedJoint rate value meanBound meanMargin meanSlow meanScalar ratePos meanMarginPos
+    let sourcePrices:=fun i:Fin levels=>if i.val=0 then densityFees else retunedPrices
+    let retunedTail:=physicalSharedTailPrice (need+2) retunedPrices
+    let meanJoint:=fun i:Fin levels=>if i.val=0 then joint else retunedJoint
+    let Amean:=materialNativeAmplitudePrice ag win (meanJ+2)
+    let primaryPrice:=fun (i:Fin levels) (j:ℕ)=>
+      (1+mass*|(sourcePrices i j).2|)*nativeMaterialCoefficientPrice n meanCount (meanJ+1) 0
+        Amean mass (meanJoint i) rate value ratePos
+    let slotUnit:=fun (i:Fin levels) (j:Fin (meanDegree i+1))=>
+      max 0 (originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+        ((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+          ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val))
+    let clockMeanUnit:=fun i:Fin levels=>(physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,slotUnit i j)
+    let meanPreliminary:=∑i,clockMeanUnit i
+    let clockPar:=fun i:Fin levels=>CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+    let continuumFee:=fun i:Fin levels=>physicalPositivePrimaryPairFee ag win (historyTaylor i) (historyOrder i.succ)
+      meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+    let latticeFee:=fun (i:Fin levels) (G:ℕ)=>physicalFrozenGridPairFee ag win (historyTaylor i) (historyOrder i.succ)
+      G meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+    ∃ (initial : ℝ) (fee solution : Fin (ℓ+1)→ℝ) (signCost movementCost:ℝ)
+      (projectFee derivativeFee testFee:ℝ)
+      (gridOrder:Fin levels→ℕ) (profileEnter enter : {v:ℝ // 0<v}),
+      let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+        registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
+      let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
+        αCost (need+1)*startupSlot
+      let amplitudeFee := fun k:ℕ↦materialNativeAmplitudePrice ag ⟨win.window,win.closed,win.inside⟩ k
+      let gateFee := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amplitudeFee (need+1))
+      let liftFee := registeredFineSlowLiftPrice j₀ qFrame (receiver+1) (α₀^2) (max L₀ 1) gateFee ν V rowFee inverseFee
+      let scalarFee := (2:ℝ)^(J+1)*max 1 (amplitudeFee (J+1))
+      let returnFee := revisitBase par fee solution initial (scalarFee*liftFee)
+      let gramCost := visitOrderMass m
+        (matchedVelocityPrice J (max (scalarFee*nominal) returnFee) (2*returnFee+firstCost+projectionCost) ν)
+      let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+        ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
+      let clockOccupancy:=fun i:Fin levels=>((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+        ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee (meanDegree i) 0 (sourcePrices i))
+      let occupancyBudget:=∑ i:Fin levels,max 0 (clockOccupancy i)
+      let nativeUnit := (Real.sqrt occupancyBudget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee)).toNNReal
+      let nativeChart := returnedVelocityChartPrice (ag.returnedVelocityTransition win.window win.closed win.inside sourceOrder) sourceOrder
+      let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
+        sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
+      let splitEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+      let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
+      let ownerFee := gaussianProjectionFactor ag win.window win.closed win.inside m
+      let movementAtlas := (∑ j∈Finset.range (m+4),(j.factorial:ℝ))*
+        (gaussianProjectionTransition ag win.window win.closed win.inside (m+2))^(m+3)
+      let clockSigns := ownerFee*signCost*Real.sqrt (countFee*occupancyBudget)
+      let clockMotion := movementAtlas*movementCost*Real.sqrt (countFee*occupancyBudget)
+      let initialTail:=physicalSharedTailPrice (max pLayer (historyOrder 0)) densityFees
+      pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par ∧
+      pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates clockNormalBook=par ∧
+      ((nativeCost.mean 0).loss=0 ∧ (clockNormalBook.mean 0).loss=0 ∧
+        ((clockNormalBook.mean 0).coefficient:ℝ)=(mean₀:ℝ)/2 ∧
+        1≤(nativeCost.meanError 0:ℝ)) ∧
+      ((9/8:ℝ)≤(blockExponent stage/4096)*levels ∧ 0<floor ∧ meanN≤historyOrder (Fin.last levels) ∧
+        (∀ i:Fin levels, historyOrder i.castSucc=historyOrder i.succ+historyTaylor i+5) ∧
+        (∀ i:Fin (levels+1), historyOrder i+2≤need+2) ∧
+        (∀ i:Fin levels,8*(historyOrder i.succ+1)≤receiver) ∧
+        ∀i:Fin levels,0<i.val→meanJ+1+meanDegree i≤historyOrder i.castSucc) ∧
+      (meanOrder:ℝ)*par.β≤blockExponent stage/160 ∧
+      ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 ∧
+      allCount≤(nativeCost.primaryCount.coefficient:ℝ) ∧
+      (∀i:Fin levels,clockOccupancy i≤occupancyBudget) ∧
+      0≤initial ∧ (∀ p,0≤solution p ∧ solution p≤fee p) ∧ 0≤firstCost ∧ 0≤projectionCost ∧ 0≤signCost ∧ 0≤movementCost ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
+        (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096) ∧
+        h≤(primaryEntry:ℝ) ∧ h≤(splitEntry:ℝ) ∧
+        (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
+          *initialTail≤1/2 ∧
+        h≤fixedSourceThreshold retunedTail (CriticalEmbedding.Feedback.stepExponent par levels) (min 1 (1/2:ℝ)) ∧
+        (∀ i:Fin levels,
+          let x:=blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+          let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+          let prev:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+          let t:=h^(CriticalEmbedding.Feedback.localPower par levels i.val)
+          let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+          x∈Icc (blockExponent stage) (blockExponent stage+2*par.β) ∧
+          0<d*h^par.β ∧ d^2=h^x ∧ d^2∈Icc (h^(blockExponent stage+2*par.β)) (h^blockExponent stage) ∧
+          0<t ∧ t≤h ∧ d=Real.sqrt (t^blockExponent stage) ∧
+          t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss ∧
+          (i.val=0→d/prev=1) ∧ (0<i.val→d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels ∧
+            (d/prev)*retunedTail≤min 1 (1/2:ℝ))) ∧
+        ((∀ gain:ℝ,0<gain→0<gain*h^par.detLoss) ∧
+          |Real.sqrt h|*(((levels:ℝ)*clockSigns)*h^2*h^(-2*((n:ℝ)*par.β)))≤h^(17/8:ℝ)/2 ∧
+          |Real.sqrt h|*(((levels:ℝ)*clockMotion)*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) ∧
+          (∀ signed:Fin levels→ℝ,
+            (∀ i,signed i≤clockSigns*h^2*h^(-2*((n:ℝ)*par.β))) →
+            |Real.sqrt h|*(∑ i,signed i)≤h^(17/8:ℝ)/2) ∧
+          ∀ motion:Fin levels→ℝ,
+            (∀ i,motion i≤clockMotion*h^(-par.η)*h^(-2*((n:ℝ)*par.β))) →
+            |Real.sqrt h|*(∑ i,motion i)≤h^(1/2-1/40:ℝ)) ∧
+        ∀ i:Fin (levels+1),
+          meanPreliminary*(max 1 (Real.sqrt (h^blockExponent stage)/CriticalEmbedding.Feedback.bandWidth par levels h i.val))^meanOrder
+          ≤ ((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,
+        let pred:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let lift:=(max 1 (Real.sqrt (h^blockExponent stage)/pred))^(meanJ+1)
+        let fee:=fun j:Fin (meanDegree i+1)=>slotUnit i j*lift
+        (∀j,0≤fee j) ∧
+        (∀j,originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤fee j) ∧
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,fee j)
+          ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→∀ i:Fin levels,0<i.val→
+        let v:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+        let step:=d*h^par.β
+        let t:=h^(CriticalEmbedding.Feedback.localPower par levels i.val)
+        let needed:ℝ:=9/8+((historyOrder i.succ:ℕ):ℝ)*(blockExponent stage/2+(clockPar i).β)
+        (continuumFee i+latticeFee i (gridOrder i))*(d/v)^(historyTaylor i+1)+
+          latticeFee i (gridOrder i)*(step/d)^(gridOrder i)≤(1/8:ℝ)*t^needed ∧
+        t^(9/8:ℝ)≤h^(9/8:ℝ)) ∧
+      (0≤projectFee ∧ 0≤derivativeFee ∧ 0≤testFee ∧
+        let terminalBase:=registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial (ℓ+1)
+        let phaseFee:=‖Complex.ofRealCLM‖*(max 1 (2*ν))^m+(2:ℝ)^m*(max 1 (2*ν))^m*‖Complex.I‖
+        signCost=(2*(‖Complex.reCLM‖*((2:ℝ)^m*phaseFee*((2:ℝ)^m*terminalBase*testFee))))*
+          ‖nativeStressTestProduct j₀‖) ∧
+      (∀ h:ℝ,0<h→h≤(enter:ℝ)→
+        ((2*projectFee+1)*derivativeFee)*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2) ∧
+      (∀ (u:OffsetPos), (u:ℝ)≤1→∀ (σ₁ F₀ E₀:ℝ) (G:X→Y)
+        (frame:X→E qFrame→L[ℝ]Y) (strength:X→E qFrame→L[ℝ]E qFrame)
+        (O K:Set X), IsOpen O→K⊆O →
+        PhysicalSourceRowGeometry j₀ σ₁ G frame strength O K u u (need+2) cG G₀ R₀ R_B F₀ E₀ →
+        let P:=fun y↦metricKernelProjection met (physicalMaterialShapeRow j₀ σ₁ G frame strength y)
+        ForcingJet (need+1) u O K P projectFee ∧
+          ForcingJet (need+2) u O K (fderiv ℝ P) derivativeFee) ∧
+      (∀ b:OffsetPos,∀ {O:Set X},IsOpen O→∀ c∈O,
+        ∀ P:X→S→L[ℝ]S,ForcingJet m b O O P projectFee →
+        (∀ y∈O,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
+        ForcingJet m b O O (fun y↦(nativeProjectionIntertwiner (P c) (P y)).inverse.comp (P y)) testFee) ∧
+      (enter:ℝ)≤(profileEnter:ℝ) ∧
+      installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par ℓ receiver grade need pTail
+        cG G₀ R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee ag win centers scale scaleSmall blocks metric
+        Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution profileEnter ∧
+      ∀ (p:PhysicalIterationState (n:=n) (M:=M))
+        (phase:L→Key→X→ℝ) (wave:L→Key→ℝ) (high:ℕ), need+2≤high →
+      PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p →
+      PhysicalIterationStandard ag centers scale scaleSmall blocks metric Fstar ((scale:ℝ)*μ) stage p →
+      p.amplitude≤(enter:ℝ) →
+      let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
+        par.β par.beta_pos.le par.fine_width p phase wave
+      let birthWidth:OffsetPos:=⟨Real.sqrt (p.amplitude^blockExponent stage),
+        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos p.positive _)⟩
+      (0≤physicalDemandJetFee ag stage (historyOrder 0) ∧
+        ∀ o,ForcingJet (historyOrder 0) birthWidth (site.chart o).target (site.obs o)
+          (chartTensorField (site.chart o) site.demand.val) (physicalDemandJetFee ag stage (historyOrder 0))) ∧
+      ∀ (owner:M→L)
+        (R:∀ x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+          (r*site.amplitude^par.β) x)
+        (partition:ReachedGaussianPartition R),
+      let actualMeanTrade := ∀ i:Fin levels,
+        let pred:=CriticalEmbedding.Feedback.bandWidth par levels site.amplitude (i.val-1)
+        let lift:=(max 1 (Real.sqrt (site.amplitude^blockExponent stage)/pred))^(meanJ+1)
+        let fee:=fun j:Fin (meanDegree i+1)=>slotUnit i j*lift
+        (∀j,0≤fee j) ∧
+        (∀j (room:↥partition.labels),
+          originalMeanGeometryFee (h:=qFrame) (partition.equation R room).stress meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead (partition.equation R room).stress‖*primaryPrice i j.val)*lift)≤fee j) ∧
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site meanJ:ℝ)*(∑j,fee j)
+          ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*site.δ^(-1:ℝ)
+      actualMeanTrade := by
+  intro inverse action
+  intro stage rawRates primary countLoss hprimary hloss bookFee bookFeeOne sheets densityOrder pLayer slots levels
+    levelsPositive depthPaid birthGrade birthExponent
+    m par meanN meanOrder mean₀ meanPos meanPitch countFee allCount nativeCost clockMean clockNormalBook
+    ℓ J sourceOrder terminal historyOrder historyTaylor meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
+    cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityFees degreeAt observerAt coord angularFee
+    rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
+    inventory orderShape observerFit εobs entranceNN
+    meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
+    clockPar continuumFee latticeFee
+  obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
+  have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
+    change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
+    rw [mul_inv_cancel₀ (by dsimp only [meanOrder]; positivity)] <;> norm_num
+  have countLossTwo:2≤nativeCost.primaryCount.loss:=hloss
+  have eachCountNN:0≤countFee:=by dsimp only [countFee]; positivity
+  have allCountPaid:allCount≤(nativeCost.primaryCount.coefficient:ℝ) := by
+    have cp:0≤allCount:=mul_nonneg (Nat.cast_nonneg _) eachCountNN
+    change allCount≤((max 2 allCount.toNNReal:ℝ≥0):ℝ)
+    exact (Real.coe_toNNReal allCount cp).symm.le.trans (NNReal.coe_le_coe.mpr (le_max_right _ _))
+  have countFits:countFee≤(nativeCost.primaryCount.coefficient:ℝ) :=
+    (le_mul_of_one_le_left eachCountNN (by exact_mod_cast (Nat.succ_le_of_lt levelsPositive))).trans allCountPaid
+  have parPaid:pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par :=
+    pricedGridParameters_nativeFundedFirstSplitBook (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates
+      primary allCount.toNNReal countLoss mean₀ bookFee bookFeeOne
+  have paidOrders := ordinary_native_profile_ladder_paid inverse action pTail (receiver+1) (ℓ+1)
+  have hgrades (p:ℕ) (_:p≤ℓ+1) : grade p≤need := paidOrders.1 p
+  have ladder : ∀ p<ℓ+1, ordinaryNativeProfileSourceOrder inverse action (grade (p+1))+2+pTail≤grade p :=
+    paidOrders.2
+  have chain := history_profile_chain request pTail (receiver+1) (ℓ+1)
+  have hiOrder (p:ℕ) : receiver+1≤grade p := (chain.2.1 p).1
+  have velOrder : receiver+2≤need+2 := by
+    have high := (hiOrder 0).trans (hgrades 0 (Nat.zero_le _))
+    omega
+  have sourceRequest : sourceOrder+1≤nativeRetunedFirstReceiverRequest par levelsPositive m :=
+    le_max_left _ _
+  have usesSource : sourceOrder+1≤receiver := sourceRequest.trans (le_max_right _ _)
+  have lowRead : J≤receiver := le_max_left _ _
+  have schedule := native_retuned_history_order_bound par levelsPositive terminal
+  have past : meanN≤historyOrder (Fin.last levels) := by
+    change meanN≤nativeRetunedHistoryOrder par levelsPositive terminal levels
+    rw [schedule.1]
+    exact le_max_left _ _
+  have descending (i:Fin levels) : historyOrder i.castSucc=historyOrder i.succ+historyTaylor i+5 :=
+    native_retuned_history_order_at_transition par levelsPositive terminal i
+  have wholeRequest : 8*(historyOrder 0+1)≤nativeRetunedFirstReceiverRequest par levelsPositive m :=
+    le_max_right _ _
+  have clockOrders (i:Fin levels) : 8*(historyOrder i.succ+1)≤receiver := by
+    have old := schedule.2 i.succ
+    have quoted := wholeRequest.trans (le_max_right J (nativeRetunedFirstReceiverRequest par levelsPositive m))
+    omega
+  have observedOrder (i:Fin (levels+1)) : historyOrder i+2≤need+2 := by
+    have read : historyOrder i≤historyOrder 0 := schedule.2 i
+    have fits := wholeRequest.trans (le_max_right J (nativeRetunedFirstReceiverRequest par levelsPositive m))
+    have above:=hiOrder 0
+    have holds:=hgrades 0 (Nat.zero_le _)
+    omega
+  have budgetOrder (i:Fin levels) (later:0<i.val) : meanJ+1+meanDegree i≤historyOrder i.castSucc := by
+    have minimum : terminal≤historyOrder i.succ :=
+      native_retuned_history_order_lower par levelsPositive terminal i.succ.val
+    have base : meanJ+1≤sourceOrder := by
+      dsimp only [meanJ,meanN,sourceOrder,quarticFeedbackSourceOrder]
+      omega
+    have point : sourceOrder≤terminal := (le_max_right _ _).trans (le_max_right _ _)
+    have h := descending i
+    have p : meanDegree i=historyTaylor i := if_neg (Nat.ne_of_gt later)
+    omega
+  have normalPar :
+      pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates clockNormalBook=par :=
+    pricedGridParameters_nativeFundedFirstSplitBook (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates
+      primary allCount.toNNReal countLoss clockMean bookFee bookFeeOne
+  have mainLoss : (nativeCost.mean 0).loss=0 := by simp [nativeCost,nativeFundedFirstSplitBook]
+  have clockLoss : (clockNormalBook.mean 0).loss=0 := by simp [clockNormalBook,nativeFundedFirstSplitBook]
+  have clockPrice : ((clockNormalBook.mean 0).coefficient:ℝ)=(mean₀:ℝ)/2 := by
+    simp [clockNormalBook,nativeFundedFirstSplitBook,clockMean]
+  have mainError : 1≤(nativeCost.meanError 0:ℝ) := by
+    norm_num [nativeCost,nativeFundedFirstSplitBook]
+  have lowerPair {b:OffsetPos} {c:X} {ξ:StrongDual ℝ X} {O:Set X} {F H:X→Y} {C:ℝ}
+      (price:SlowPair receiver b c ξ O F H C) : SlowPair J b c ξ O F H C := by
+    obtain ⟨A,B,pa,pb,read⟩:=price
+    have lower {f:X→Y} (ticket:ForcingJet (receiver+1) b O O f ((b:ℝ)^2*C)) :
+        ForcingJet (J+1) b O O f ((b:ℝ)^2*C) :=
+      ⟨ticket.smooth,ticket.smooth.of_le (by simp),ticket.budget.2.1,
+        fun j hj x hx=>ticket.budget.2.2 j (hj.trans (Nat.succ_le_succ lowRead)) x hx⟩
+    exact ⟨A,B,lower pa,lower pb,read⟩
+  have moments : blockExponent stage/640 ≤ (pTail:ℝ)*par.β :=
+    (registered_room_thin_moments stage (ℓ+1) par.β
+      (par.η+7*(blockExponent stage/5120)) par.beta_pos).1.le
+  have imm:0<cG := mul_pos (sq_pos_of_pos scale.property) (sq_pos_of_pos αpos)
+  have g0:0≤G₀ := mul_nonneg scale.property.le (zero_le_one.trans (le_max_right _ _))
+  have r0:0≤R₀ := mul_nonneg (Finset.sum_nonneg fun _ _↦norm_nonneg _) rowNN
+  have nnV : 0≤V := mul_nonneg (Real.sqrt_nonneg _) gramNN
+  have nnν : 0≤ν := mul_nonneg (by linarith only [rPos]) gramNN
+  have nmarks : 0≤marks := mul_nonneg (sq_nonneg _) gramNN
+  obtain ⟨projectFee,derFee,projectNN,derNN,projectBuy⟩ :=
+    Convergence.ReachedNormal.exists_paid_material_projection_jets
+      (q:=qFrame) j₀ met positive (need+1) R₀ R_B r0
+  obtain ⟨enterProject,projectEntry⟩ := native_return_projection_entry stage ((2*projectFee+1)*derFee)
+    (mul_nonneg (by linarith only [projectNN]) derNN)
+  obtain ⟨initial,fee,solution,profileEnter,init,paid,profileRead⟩ :=
+    installedBank.prepaid_scheduled_charged_profile_nodes rPos positive enterA sectionNN sectionPay gramNN gramPay
+      αCost αNN floor cap lower upper par angle ℓ receiver grade need pTail hiOrder hgrades ladder moments
+      cG G₀ R₀ R_B (α₀^2) (max L₀ 1) R₀ R_B rowFee inverseFee imm g0 r0 (sq_pos_of_pos αpos)
+      (zero_le_one.trans (le_max_right _ _)) ag win centers scale scaleSmall blocks metric Fstar smooth
+      μ L₀ α₀ guard μpos μunit αpos
+  obtain ⟨testFee,testNN,testBuy⟩ := exists_native_return_test_jets (S:=S) (n:=n) m projectFee projectNN
+  let terminalBase := registeredFineValues fee 1 par.η (7*(blockExponent stage/5120)) initial (ℓ+1)
+  have feeNN (p:Fin (ℓ+1)) : 0≤fee p := (paid p).1.trans (paid p).2
+  have terminalNN : 0≤terminalBase :=
+    (registered_fine_prefix fee feeNN 1 par.η (7*(blockExponent stage/5120)) initial init (ℓ+1) le_rfl).1
+  let phaseFee := ‖Complex.ofRealCLM‖*(max 1 (2*ν))^m+
+    (2:ℝ)^m*(max 1 (2*ν))^m*‖Complex.I‖
+  let unsignedCost := 2*(‖Complex.reCLM‖*((2:ℝ)^m*phaseFee*((2:ℝ)^m*terminalBase*testFee)))
+  let signCost := unsignedCost*‖nativeStressTestProduct j₀‖
+  have unsignedNN : 0≤unsignedCost := by dsimp only [unsignedCost,phaseFee]; positivity
+  have signNN : 0≤signCost := mul_nonneg unsignedNN (norm_nonneg _)
+  obtain ⟨enterThin,thinPay⟩:=native_history_wide_clearance par
+  let before : {v:ℝ // 0<v} := ⟨min (profileEnter:ℝ) enterThin,lt_min profileEnter.property enterThin.property⟩
+  let beforeSigns : {v:ℝ // 0<v} := ⟨min (before:ℝ) enterProject,lt_min before.property enterProject.property⟩
+  let amplitudeFee:=fun k:ℕ↦materialNativeAmplitudePrice ag ⟨win.window,win.closed,win.inside⟩ k
+  let gateFee := (history_fine_masks n ℓ need).choose*max 1 ((2:ℝ)^(need+1)*amplitudeFee (need+1))
+  let liftFee := registeredFineSlowLiftPrice j₀ qFrame (receiver+1) (α₀^2) (max L₀ 1) gateFee ν V rowFee inverseFee
+  let movementPhase := ‖Complex.ofRealCLM‖*(max 1 (2*ν))^(m+3)+
+    (2:ℝ)^(m+3)*(max 1 (2*ν))^(m+3)*‖Complex.I‖
+  let movementFactor := (2:ℝ)^(m+3)*(‖Complex.reCLM‖+‖Complex.imCLM‖)*movementPhase
+  let core := revisitBase par fee solution initial liftFee
+  let movementCost := movementFactor*((2:ℝ)^(J+1)*core)
+  have moveNN : 0≤movementCost := by
+    have liftNN : 0≤liftFee := by dsimp only [liftFee,registeredFineSlowLiftPrice]; exact abs_nonneg _
+    have coreNN := (registered_fine_tail_sharp par angle fee solution feeNN (fun q↦(paid q).1) 1 initial
+      one_pos le_rfl init).2.1
+    dsimp only [movementCost,movementFactor,movementPhase,core,revisitBase]
+    exact mul_nonneg (by positivity) (mul_nonneg (by positivity) (mul_nonneg liftNN coreNN))
+  let scalarFee := (2:ℝ)^(J+1)*max 1 (amplitudeFee (J+1))
+  let returnFee := revisitBase par fee solution initial (scalarFee*liftFee)
+  let startupSlot := (‖Complex.reCLM‖+‖Complex.imCLM‖)*
+    registeredFineGatedPrice 0 (history_fine_masks n ℓ need).choose ‖(1:ℂ)‖ V*(solution 0*initial)
+  let projectionCost := 16*2*max 0 inverseFee*‖contractionKernelCovectorOperator j₀.toLinearMap‖*
+    αCost (need+1)*startupSlot
+  let gramCost := visitOrderMass m
+    (matchedVelocityPrice J (max (scalarFee*nominal) returnFee) (2*returnFee+firstCost+projectionCost) ν)
+  let occupancyFee := ((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+    ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee pLayer 0 densityFees)
+  let commonCost := occupancyFee*(forcingTransitionPrice (ag.integerPacketTransitionCost win.window win.closed win.inside m) m*gramCost)
+  let clockOccupancy:=fun i:Fin levels=>((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+    ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee (meanDegree i) 0 (sourcePrices i))
+  let occupancyBudget:=∑i:Fin levels,max 0 (clockOccupancy i)
+  have clockOccupancyPaid (i:Fin levels) : clockOccupancy i≤occupancyBudget :=
+    (le_max_right _ _).trans
+      (Finset.single_le_sum (fun j _=>le_max_left (0:ℝ) (clockOccupancy j)) (Finset.mem_univ i))
+  let birth : Fin levels := ⟨0,levelsPositive⟩
+  have bornOccupancy : occupancyFee=clockOccupancy birth := by
+    simp [occupancyFee,clockOccupancy,meanDegree,sourcePrices,birth]
+  have birthOccupancyPaid : occupancyFee≤occupancyBudget :=
+    bornOccupancy.le.trans (clockOccupancyPaid birth)
+  let ownerFee := gaussianProjectionFactor ag win.window win.closed win.inside m
+  have ownerNN : 0≤ownerFee := (gaussianProjectionFactor_spec ag win.window win.closed win.inside m).2.1
+  let signedTotal := ownerFee*signCost*Real.sqrt (countFee*occupancyFee)
+  let signedBudget := ownerFee*signCost*Real.sqrt (countFee*occupancyBudget)
+  have signedNN : 0≤signedBudget := mul_nonneg (mul_nonneg ownerNN signNN) (Real.sqrt_nonneg _)
+  have signedPaid : signedTotal≤signedBudget :=
+    mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt
+      (mul_le_mul_of_nonneg_left birthOccupancyPaid eachCountNN)) (mul_nonneg ownerNN signNN)
+  have clocksOne : (1:ℝ)≤levels := by exact_mod_cast (Nat.succ_le_of_lt levelsPositive)
+  obtain ⟨enterSigns,payAllSigns⟩ := native_signed_sum_entry par ((levels:ℝ)*signedBudget)
+    (mul_nonneg (Nat.cast_nonneg _) signedNN)
+  have paySigns (h:ℝ) (hp:0<h) (fit:h≤(enterSigns:ℝ)) :
+      |Real.sqrt h|*(signedTotal*h^2*h^(-2*((n:ℝ)*par.β)))≤h^(17/8:ℝ)/2 := by
+    refine le_trans ?_ (payAllSigns h hp fit)
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (signedPaid.trans (le_mul_of_one_le_left signedNN clocksOne)) (sq_nonneg h))
+      (Real.rpow_nonneg hp.le _)) (abs_nonneg _)
+  let beforeMotion : {v:ℝ // 0<v} := ⟨min (beforeSigns:ℝ) enterSigns,lt_min beforeSigns.property enterSigns.property⟩
+  let movementAtlas := (∑ j∈Finset.range (m+4),(j.factorial:ℝ))*
+    (gaussianProjectionTransition ag win.window win.closed win.inside (m+2))^(m+3)
+  have chartNN : 0≤movementAtlas := by
+    have pos := (gaussianProjectionFactor_spec ag win.window win.closed win.inside (m+2)).1
+    dsimp only [movementAtlas]; positivity
+  let motionTotal := movementAtlas*movementCost*Real.sqrt (countFee*occupancyFee)
+  let motionBudget := movementAtlas*movementCost*Real.sqrt (countFee*occupancyBudget)
+  have motionNN : 0≤motionBudget := mul_nonneg (mul_nonneg chartNN moveNN) (Real.sqrt_nonneg _)
+  have motionPaid : motionTotal≤motionBudget :=
+    mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt
+      (mul_le_mul_of_nonneg_left birthOccupancyPaid eachCountNN)) (mul_nonneg chartNN moveNN)
+  obtain ⟨enterMotion,payAllMotion⟩:=native_movement_sum_entry par ((levels:ℝ)*motionBudget)
+    (mul_nonneg (Nat.cast_nonneg _) motionNN)
+  have payMotion (h:ℝ) (hp:0<h) (fit:h≤(enterMotion:ℝ)) :
+      |Real.sqrt h|*(motionTotal*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) := by
+    refine le_trans ?_ (payAllMotion h hp fit)
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (motionPaid.trans (le_mul_of_one_le_left motionNN clocksOne)) (Real.rpow_nonneg hp.le _))
+      (Real.rpow_nonneg hp.le _)) (abs_nonneg _)
+  let basic : {v:ℝ // 0<v} := ⟨min (beforeMotion:ℝ) enterMotion,lt_min beforeMotion.property enterMotion.property⟩
+  obtain ⟨enter,gate⟩ := refinement_gate stage (fun _ : Fin 1↦3*εobs+2*commonCost) (fun _↦basic)
+  let nativeUnit := (Real.sqrt occupancyBudget*((1+(2:ℝ)^(receiver+1)*(2*ν))*revisitBase par fee solution initial liftFee)).toNNReal
+  let nativeChart := returnedVelocityChartPrice (ag.returnedVelocityTransition win.window win.closed win.inside sourceOrder) sourceOrder
+  let primaryEntry := (buy_returned_primary_velocity_entry nativeCost.primaryCount nativeUnit nativeChart nativeCost.primary
+    sourceOrder orderPositive (par.β+par.η) (add_pos par.beta_pos par.eta_pos) primaryPositive primaryLoss).choose
+  let splitEntry := (buy_quadratic_split_entry (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost).choose
+  have slotUnitNN (i:Fin levels) (j:Fin (meanDegree i+1)) : 0≤slotUnit i j := le_max_left _ _
+  have clockMeanUnitNN (i:Fin levels) : 0≤clockMeanUnit i :=
+    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) normalAtlas.property)
+      (Finset.sum_nonneg (fun j _=>slotUnitNN i j))
+  have meanNN : 0≤meanPreliminary := Finset.sum_nonneg (fun i _=>clockMeanUnitNN i)
+  obtain ⟨meanEntry,meanPaid⟩ := Endpoint.history_normal_promotion_entry par levelsPositive meanOrder
+    meanPitch meanPreliminary ((mean₀:ℝ)/2) meanNN meanPos
+  obtain ⟨birthNN,birthEntry,birthPaid⟩ := exists_physicalDemandJetFee_at_history_birth ag win centers scale scaleSmall
+    blocks metric Fstar smooth μ μpos μunit stage (historyOrder 0) par 32 (by norm_num) densityFees
+    birthGrade birthExponent
+  let initialTail:=physicalSharedTailPrice (max pLayer (historyOrder 0)) densityFees
+  have initialTailNN : 0≤initialTail := zero_le_one.trans (by
+    simpa using physicalSharedTailPrice_prefix (max pLayer (historyOrder 0)) densityFees (p:=0) (Nat.zero_le _))
+  have wideGain : 0<blockExponent stage/640 := div_pos (blockExponent_pos _) (by norm_num)
+  have initialGate:=fixedSourceThreshold_spec (show 0≤(128/33:ℝ)*initialTail by positivity)
+    wideGain (by norm_num : (0:ℝ)<1/2)
+  let initialEntry : {v:ℝ // 0<v} := ⟨_,initialGate.1⟩
+  let birthCap : {v:ℝ // 0<v} := ⟨min (birthEntry:ℝ) initialEntry,lt_min birthEntry.property initialEntry.property⟩
+  have retunedTailNN : 0≤retunedTail := zero_le_one.trans (by
+    simpa using physicalSharedTailPrice_prefix (need+2) retunedPrices (p:=0) (Nat.zero_le _))
+  have adjacentPitch := (CriticalEmbedding.Feedback.step_range par levelsPositive).1
+  have adjacentGate:=fixedSourceThreshold_spec retunedTailNN adjacentPitch
+    (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
+  let adjacentEntry : {v:ℝ // 0<v} := ⟨_,adjacentGate.1⟩
+  let spatialEntry : {v:ℝ // 0<v} := ⟨min (birthCap:ℝ) adjacentEntry,lt_min birthCap.property adjacentEntry.property⟩
+  have contNN (i:Fin levels) : 0≤continuumFee i := zero_le_one.trans (le_max_left _ _)
+  have gridNN (i:Fin levels) (G:ℕ) : 0≤latticeFee i G := zero_le_one.trans (le_max_left _ _)
+  obtain ⟨gridOrder,gridEntry,gridOne,gridPaid⟩ := native_predecessor_spatial_history_entry par levelsPositive terminal
+    (fun i G=>continuumFee i+latticeFee i G) latticeFee
+    (fun i G=>add_nonneg (contNN i) (gridNN i G)) gridNN (1/8) (by norm_num)
+  let geometryEntry : {v:ℝ // 0<v} := ⟨min (spatialEntry:ℝ) gridEntry,lt_min spatialEntry.property gridEntry.property⟩
+  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) geometryEntry,lt_min meanEntry.property geometryEntry.property⟩
+  let fullEntry: {v:ℝ // 0<v} :=
+    ⟨min (enter:ℝ) (min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ))),
+      lt_min enter.property (lt_min primaryEntry.property (lt_min splitEntry.property tailEntry.property))⟩
+  have paidBirthDensity (h:ℝ) (hp:0<h) (initialFit:h≤(initialEntry:ℝ)) :
+      (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
+        *initialTail≤1/2 := by
+    have initialCash:((128/33:ℝ)*initialTail)*h^(blockExponent stage/640)≤1/2 := by
+      simpa only [one_mul,pow_one,mul_one,mul_comm] using
+        initialGate.2.2 h 1 hp initialFit one_pos le_rfl 1 le_rfl _ (by positivity) le_rfl
+    have trueRatio:Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128)=
+        (128/33:ℝ)*h^(blockExponent stage/640) := by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+      rw [show blockExponent stage*(1/2:ℝ)=
+        (blockExponent stage/2-blockExponent stage/640)+(blockExponent stage/640) by ring,Real.rpow_add hp]
+      field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
+    rw [trueRatio]
+    calc
+      _ = ((128/33:ℝ)*initialTail)*h^(blockExponent stage/640) := by ring
+      _ ≤ _ := initialCash
+  refine ⟨initial,fee,solution,signCost,movementCost,projectFee,derFee,testFee,gridOrder,profileEnter,fullEntry,?_⟩
+  have capBefore : (enter:ℝ)≤(basic:ℝ) := ((gate enter enter.property le_rfl).2.2 0).1
+  have signsLimit : (fullEntry:ℝ)≤(beforeSigns:ℝ) :=
+    ((((min_le_left (enter:ℝ) _).trans capBefore).trans (min_le_left _ _)).trans (min_le_left _ _))
+  have profileLimit : (fullEntry:ℝ)≤(profileEnter:ℝ) :=
+    (signsLimit.trans (min_le_left _ _)).trans (min_le_left _ _)
+  have projectLimit : (fullEntry:ℝ)≤(enterProject:ℝ) := signsLimit.trans (min_le_right _ _)
+  have projectSmall (h:ℝ) (hp:0<h) (entered:h≤(fullEntry:ℝ)):
+      ((2*projectFee+1)*derFee)*(33*h^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2 :=
+    projectEntry h hp (entered.trans projectLimit)
+  dsimp only
+
+  have χNN : 0≤(history_fine_masks n ℓ need).choose :=
+    zero_le_one.trans (history_fine_masks n ℓ need).choose_spec.1
+  have slotNN : 0≤startupSlot := by
+    dsimp only [startupSlot,registeredFineGatedPrice,registeredFineCovectorPrice]
+    have solutionNN := (paid 0).1
+    positivity
+  have projectionNN : 0≤projectionCost := by
+    dsimp only [projectionCost]
+    have paidA:=αNN (need+1)
+    positivity
+  have oneMatch : 1≤Bmatch := by
+    dsimp only [Bmatch]; linarith only [abs_nonneg α₀⁻¹,abs_nonneg (α₀⁻¹*L₀),
+      abs_nonneg (2*inverseFee*(1+rowFee)),abs_nonneg (2*cap),
+      abs_nonneg ((history_fine_masks n ℓ need).choose),abs_nonneg V,abs_nonneg ν]
+  have boundMatch (a b c d e f g : ℝ) : let total := 1+|a|+|b|+|c|+|d|+|e|+|f|+|g|
+      a≤total ∧ b≤total ∧ c≤total ∧ d≤total ∧ e≤total ∧ f≤total ∧ g≤total := by
+    intro total
+    dsimp only [total]
+    have ha := le_abs_self a
+    have hb := le_abs_self b
+    have hc := le_abs_self c
+    have hd := le_abs_self d
+    have he := le_abs_self e
+    have hf := le_abs_self f
+    have hg := le_abs_self g
+    refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;>
+      linarith [abs_nonneg a,abs_nonneg b,abs_nonneg c,abs_nonneg d,abs_nonneg e,abs_nonneg f,abs_nonneg g]
+  obtain ⟨invMatch,gradMatch,feeMatch,capMatch,cutMatch,rightMatch,freqMatch⟩ :=
+    boundMatch α₀⁻¹ (α₀⁻¹*L₀) (2*inverseFee*(1+rowFee)) (2*cap)
+      (history_fine_masks n ℓ need).choose V ν
+  have firstNN : 0≤firstCost := by
+    have mNN : 0≤max Bmatch (complementaryPrice Bmatch) := (zero_le_one.trans oneMatch).trans (le_max_left _ _)
+    have bNN : 0≤Bmatch := zero_le_one.trans oneMatch
+    dsimp only [firstCost,positionGatePrice,gaussianCutPrice,symbolErrorCost]
+    positivity
+  have clockTrades : (∀ h:ℝ,0<h→h≤(fullEntry:ℝ)→∀ i:Fin levels,
+        let pred:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+        let lift:=(max 1 (Real.sqrt (h^blockExponent stage)/pred))^(meanJ+1)
+        let fee:=fun j:Fin (meanDegree i+1)=>slotUnit i j*lift
+        (∀j,0≤fee j) ∧
+        (∀j,originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤fee j) ∧
+        (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalAtlas:ℝ)*(∑j,fee j)
+          ≤ ((clockNormalBook.mean 0).coefficient:ℝ)*(h^(blockExponent stage+2*par.β))^(-1:ℝ)) := by
+    intro h hp small i pred lift feeAt
+    have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
+    have hmean : h≤(meanEntry:ℝ):=
+      ((native.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _)
+    let k : Fin (levels+1) := ⟨i.val-1,(Nat.sub_le _ _).trans_lt (i.isLt.trans (Nat.lt_succ_self _))⟩
+    have paid := (meanPaid h hp hmean).2 k
+    have liftNN : 0≤lift := by dsimp only [lift]; positivity
+    have each (j:Fin (meanDegree i+1)) :
+        originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
+          (((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
+            ‖integerFeedbackStressRead j₀‖*primaryPrice i j.val)*lift)≤feeAt j := by
+      change _≤slotUnit i j*lift
+      rw [←mul_assoc]
+      exact mul_le_mul_of_nonneg_right (le_max_right _ _) liftNN
+    have priceSum : clockMeanUnit i≤meanPreliminary :=
+      Finset.single_le_sum (fun j _=>clockMeanUnitNN j) (Finset.mem_univ i)
+    have spends : meanPreliminary*lift≤((mean₀:ℝ)/2)*(h^(blockExponent stage+2*par.β))^(-1:ℝ) := paid
+    refine ⟨fun j=>mul_nonneg (slotUnitNN i j) liftNN,each,?_⟩
+    rw [clockPrice]
+    calc
+      _ = clockMeanUnit i*lift := by
+        dsimp only [feeAt,clockMeanUnit]
+        rw [←Finset.sum_mul]
+        ring
+      _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
+      _ ≤ _ := spends
+  refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
+    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
+    clockOccupancyPaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,?_,
+    ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
+  · intro h hp small
+    obtain ⟨one,half,spent⟩:=gate h hp (small.trans (min_le_left _ _))
+    have next : h≤(basic:ℝ):=(spent 0).1
+    have motion : h≤(enterMotion:ℝ):=next.trans (min_le_right _ _)
+    have signs : h≤(enterSigns:ℝ):=(next.trans (min_le_left _ _)).trans (min_le_right _ _)
+    have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
+    have rest : h≤min (splitEntry:ℝ) (tailEntry:ℝ):=native.trans (min_le_right _ _)
+    have geoFit:h≤(geometryEntry:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have spaceFit:h≤(spatialEntry:ℝ):=geoFit.trans (min_le_left _ _)
+    have birthFit:h≤(birthCap:ℝ):=spaceFit.trans (min_le_left _ _)
+    have adjFit:h≤(adjacentEntry:ℝ):=spaceFit.trans (min_le_right _ _)
+    have initialFit:h≤(initialEntry:ℝ):=birthFit.trans (min_le_right _ _)
+    have initialFloorCash:=paidBirthDensity h hp initialFit
+    have adjCash : h^(CriticalEmbedding.Feedback.stepExponent par levels)*retunedTail≤min 1 (1/2:ℝ) := by
+      simpa only [one_mul,mul_one,pow_one] using
+        adjacentGate.2.2 h 1 hp adjFit one_pos le_rfl 1 le_rfl retunedTail retunedTailNN le_rfl
+    refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,adjFit,?_,
+      ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
+      (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
+    · intro i x d prev t P
+      let k : Fin (levels+1) := i.castSucc
+      obtain ⟨ranged,pitchPos,squared,wavelength⟩ := Endpoint.scheduled_wave_bounds par levelsPositive hp one k
+      obtain ⟨tpos,tle,clock,beta,eta,det⟩ :=
+        CriticalEmbedding.Feedback.commonDraw_band par levelsPositive hp one i.val
+      have prevPos : 0<prev := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+      refine ⟨ranged,pitchPos,squared,wavelength,tpos,tle,clock,beta,eta,det,?_,?_⟩
+      · intro birth
+        have widths : d=prev := by simp only [d,prev,birth,Nat.zero_sub]
+        rw [widths,div_self prevPos.ne']
+      · intro later
+        have index : i.val-1+1=i.val := Nat.sub_add_cancel (Nat.succ_le_of_lt later)
+        have path := (CriticalEmbedding.Feedback.band_step par levelsPositive hp one (i.val-1)).2.2.2.2.2
+        have eq : d=prev*h^CriticalEmbedding.Feedback.stepExponent par levels := by
+          rw [index] at path
+          exact path
+        have ratio : d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels := by
+          rw [eq]
+          field_simp [prevPos.ne'] <;> ring
+        exact ⟨ratio,ratio.symm ▸ adjCash⟩
+    · intro signed each
+      have total : (∑ i,signed i)≤(levels:ℝ)*signedBudget*h^2*h^(-2*((n:ℝ)*par.β)) := by
+        calc
+          _ ≤ ∑ _i:Fin levels,signedBudget*h^2*h^(-2*((n:ℝ)*par.β)) :=
+              Finset.sum_le_sum (fun i _=>each i)
+          _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
+      exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllSigns h hp signs)
+    · intro moves each
+      have total : (∑ i,moves i)≤(levels:ℝ)*motionBudget*h^(-par.η)*h^(-2*((n:ℝ)*par.β)) := by
+        calc
+          _ ≤ ∑ _i:Fin levels,motionBudget*h^(-par.η)*h^(-2*((n:ℝ)*par.β)) :=
+              Finset.sum_le_sum (fun i _=>each i)
+          _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
+      exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
+  · intro h hp entered
+    have budget : h≤(tailEntry:ℝ) :=
+      ((entered.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
+    have geometry : h≤(geometryEntry:ℝ) := budget.trans (min_le_right _ _)
+    have hg : h≤(gridEntry:ℝ):=geometry.trans (min_le_right _ _)
+    intro i later v d step t needed
+    have ordered := gridPaid h hp hg i later
+    have allowance := native_predecessor_spatial_allowance par levelsPositive h hp (hg.trans gridOne)
+      i (historyOrder i.succ)
+    exact ⟨ordered.trans (mul_le_mul_of_nonneg_left allowance.1 (by norm_num)),allowance.2⟩
+  · intro u small σ₁ F₀ E₀ G frame strength O K op inside geo
+    exact projectBuy u small σ₁ cG G₀ F₀ E₀ G frame strength O K op inside geo
+  intro p phase wave high highFit source standard fullEnter site birthWidth
+  have enteredTail : p.amplitude≤(tailEntry:ℝ) :=
+    ((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_right _ _)
+  have enteredGeometry : p.amplitude≤(geometryEntry:ℝ) := enteredTail.trans (min_le_right _ _)
+  have enteredSpatial : p.amplitude≤(spatialEntry:ℝ) := enteredGeometry.trans (min_le_left _ _)
+  have enteredBirthCap : p.amplitude≤(birthCap:ℝ) := enteredSpatial.trans (min_le_left _ _)
+  have enteredBirth : p.amplitude≤(birthEntry:ℝ) := enteredBirthCap.trans (min_le_left _ _)
+  refine ⟨⟨birthNN,birthPaid p phase wave standard enteredBirth⟩,?_⟩
+  intro owner R partition actualMeanTrade i pred lift fee
+  have paid := clockTrades site.amplitude site.positive fullEnter i
+  refine ⟨paid.1,?_,?_⟩
+  · intro j room
+    have stress : (partition.equation R room).stress=j₀ := (R room.val).tensor_eq
+    simpa only [stress] using paid.2.1 j
+  · simpa only [normalMeanChartPrice,normalAtlas] using paid.2.2
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
