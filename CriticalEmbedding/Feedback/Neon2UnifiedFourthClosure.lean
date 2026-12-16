@@ -1445,29 +1445,14 @@ private lemma stage2_blanks_of_carrier_opaque
       site.amplitude ^ par.detLoss ≤ (cost.buffered.det 2 : ℝ) * W.determinant ∧
       W.samples = G.body (mixedGridCell G.labels a) := by
   intro live keep
-  have hwords := history_fine_words (q := q) G j β basis
-    rawRates kernels cost par origin mesh idx hcells hmasks
-    hcarry hcollar hdetRadius hOrder
   have hres := materialCenterReserve_spec site.positive site.small
     (show 0 ≤ par.detLoss from add_nonneg par.eta_pos.le
       (mul_nonneg (by positivity) par.beta_pos.le)) hfee
   have hfloor : site.amplitude ^ par.detLoss ≤
       (cost.det 2 : ℝ) * materialCenterReserve site.amplitude par.detLoss fee :=
     hres.2.2.1.le.trans (mul_le_mul_of_nonneg_right hdetCharge hres.1.le)
-  have hraw := hwords (by
-    intro a ha hseen
-    have hsel : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
-      (mixedGridIndex G.labels a).2.property
-    refine ⟨materialCenterReserve site.amplitude par.detLoss fee, hres.2.1, hfloor, ?_⟩
-    exact hcarrier (mixedGridCell G.labels a) hseen (mixedGridLabel G.labels a) hsel ha)
-  rcases hraw with hpure | ⟨shape, hshape⟩
-  · exact Or.inl hpure
-  · refine Or.inr ⟨shape, fun a ha => ?_⟩
-    have hrow := hshape a ha
-    refine ⟨?_, hrow.2⟩
-    have h1 := hrow.1
-    rw [stable2] at h1
-    exact h1
+  exact history_fine_blanks_of_paid_carrier (q:=q) G j β basis rawRates kernels stable2
+    cost par origin mesh idx hcells hmasks hcarry hcollar hdetRadius hOrder hres.2.1 hfloor hcarrier
 
 /-- A bound on h bought before installation, not at a realized cell. -/
 private theorem retained_aperture_power_le {h a p : ℝ}
