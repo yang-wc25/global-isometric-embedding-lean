@@ -32844,8 +32844,8 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_wi
     observerPositive Λobs entryObs maxμObs hObs μmaxObs firstObs grade receipt
 
 include hh rawSmooth in
-theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows
-    {sampleAll quadratic:Bool} {tol:ℝ} (sample:OriginalMaterialQuoteSamplingAtWithPivot (sampleAll:=sampleAll)
+theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows
+    {sampleAll quadratic:Bool} {tol:ℝ} (sample:OriginalMaterialQuoteSamplingAt (sampleAll:=sampleAll)
       (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
       (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
       (fields:=fields) r tol quadratic) (tolPos:0<tol)
@@ -32931,7 +32931,7 @@ theorem OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows
                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
                 32 initial hp room positive L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees
       if allowCap then ∀ upperBound>0,accept upperBound else accept 1 := by
-  exact OriginalMaterialQuoteSamplingAtWithPivot.fixed_flight_quartic_windows_with_row_prices (keepRows:=false)
+  exact OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_prices (keepRows:=false)
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (sampleAll:=sampleAll) (quadratic:=quadratic) (tol:=tol) (sample:=sample) (tolPos:=tolPos)
     (charts:=charts) (compact:=compact) (metricPos:=metricPos) (isHaar:=isHaar) (mass:=mass)
