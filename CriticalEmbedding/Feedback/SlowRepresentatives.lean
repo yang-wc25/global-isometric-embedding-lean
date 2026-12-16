@@ -1,4 +1,4 @@
-import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
+import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 import CriticalEmbedding.NewBatch09.GramOperators
 
 /-! Sum and differentiate the slow representatives using the same double carrier. -/
