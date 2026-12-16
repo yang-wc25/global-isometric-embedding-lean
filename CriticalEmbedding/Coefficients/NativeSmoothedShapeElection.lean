@@ -3642,6 +3642,27 @@ theorem OriginalSpatialSiteRoom.divided_material_price_with_floor {m₀:ℕ} (sl
   exact paid h Nd rfl R.subset _ R.packet.commonBody Ad G pol
     (R.divided_template_readings part₀ regular cc inside slots order)
 
+open GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+/-- Spend the preselected retuned primitive on the exact divided table
+and energy of this original radial room. Its singleton guard is literally
+one, so the reached conclusion does not need a new plateau. -/
+theorem OriginalSpatialSiteRoom.divided_retuned_material_price {m₀:ℕ} (slots:Fin m₀≃Fin R.packet.count)
+    (order J:ℕ) (v:{t:ℝ // 0<t}) (scalar price targetBound targetFee:ℝ)
+    (paid:R.packet.PhysicalRetunedMeanPrice slots site idx J v scalar price targetBound targetFee)
+    (Z:Set Model) (subset:Z⊆Nd.domain) (target:SymmetricTensorSection (I:=IM) (M:=M))
+    (low:∀ z∈Z,‖chartTensorField (site.chart idx) target.val z‖≤targetBound)
+    (high:ForcingJet J v Nd.domain Z (chartTensorField (site.chart idx) target.val) targetFee) :
+    let G:=R.dividedGaussian part₀ regular cc inside order
+    let pol:=R.dividedEnergy part₀ regular cc inside order
+    ForcingJet J v Nd.domain Z (Nd.materialMeanDifference Ad (G.table pol) target scalar 0) price ∧
+    (∀ z:Nd.domain,z.val∈Z→∀ j:Fin R.packet.count,
+      1≤(Ad z).selected 0 scalar (Nd.readGlobalMeanTensor target z.val)
+        (G.labels z j).1 (G.labels z j).2) ∧ price≤price*site.δ^(-1:ℝ) := by
+  intro G pol
+  obtain ⟨budget,floor,reserve⟩:=paid h Nd rfl R.subset _ R.packet.commonBody Ad G pol
+    (R.divided_template_readings part₀ regular cc inside slots order) Z subset target low high
+  exact ⟨budget,fun z hz j=>floor z hz j rfl,reserve⟩
+
 /-- For every intensity and every degree the transformed table reads
 the very same operator. This identifies the full triangular recurrence
 and the selected stress difference in the normalization used for the
@@ -4442,6 +4463,33 @@ private theorem ReachedGaussianTarget.chart_regular (i:↥E₀.labels) :
 def ReachedGaussianTarget.intensities (k:ℕ) (C:ℝ) (i:↥E₀.labels) :
     MeanIntensityField (E₀.cover R i) :=
   fitMeanField (E₀.cover R i) k C (fun z=>(E₀.equation R i).readGlobalMeanTensor H₁.tensorField z.val)
+
+/-- The very tensor just read into the shared partition spends its paid
+value and derivative at the predecessor width on each original radial
+slot. The recurrence uses exactly this guarded first coefficient. -/
+theorem ReachedGaussianTarget.prepaid_zero_floor
+    (order J:ℕ) (v:{r:ℝ // 0<r}) (C unit targetFee:ℝ)
+    (slots:∀i:↥E₀.labels,Fin (R i.val).packet.count≃Fin (R i.val).packet.count)
+    (paid:∀i:↥E₀.labels,
+      (R i.val).packet.PhysicalRetunedMeanPrice (slots i) site (owner i.val) J v C unit targetFee targetFee)
+    (Z:↥E₀.labels→Set Model) (inside:∀i,Z i⊆(E₀.equation R i).domain)
+    (input:∀i:↥E₀.labels,ForcingJet J v (E₀.equation R i).domain (Z i)
+      (chartTensorField (site.chart (owner i.val)) H₁.tensorField.val) targetFee) :
+    ∀(i:↥E₀.labels) (z:(E₀.equation R i).domain),z.val∈Z i→∀a:Fin (R i.val).packet.count,
+      let G:=E₀.gaussian R order i
+      1≤H₁.intensities R E₀ 0 C i z (G.labels z a).1 (G.labels z a).2 := by
+  intro i z hz a G
+  let R₁:=R i.val
+  let part:=materialChartPart (site.chart (owner i.val)) (E₀.part i)
+  have low (x:Model) (hx:x∈Z i) :
+      ‖chartTensorField (site.chart (owner i.val)) H₁.tensorField.val x‖≤targetFee := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      (input i).budget.2.2 0 (Nat.zero_le _) x hx
+  have floor:=
+    (R₁.divided_retuned_material_price part (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1
+      (slots i) order J v C unit targetFee targetFee (paid i) (Z i) (inside i)
+      H₁.tensorField low (input i)).2.1
+  exact floor z hz a
 
 def ReachedGaussianTarget.coefficient (order k:ℕ) (C:ℝ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count) :
     (E₀.gaussian R order i).Coefficients a (H₁.intensities R E₀ k C i) := by
