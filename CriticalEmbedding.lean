@@ -5999,6 +5999,106 @@ theorem ReachedGaussianPartition.exists_wide_w1_material_profile_callback
 /-- A far charged station is truly inactive, even though the common lattice
 enumerates its address. The two original material positions and the first
 weighted return mask vanish without deleting or resampling that address. -/
+theorem ReachedGaussianPartition.far_charged_material_return_zero_from
+    {idx:Type*} [Fintype idx] {Host:idx→Type*}
+    {site:MixedPhysicalSite Key idx n M} {owner:M→idx}
+    {stress:VG≃ₗ[ℝ]SymmetricSquare X} {met:VG≃L[ℝ]StrongDual ℝ VG}
+    {law:∀ i,Host i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i,Host i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀) (i:↥E₀.labels) (order p ℓ:ℕ) (C:ℝ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (coarse:blockExponent stage≤x)
+    (h1:site.amplitude≤1) (u:OffsetPos) (bumps:E₀.PhysicalBumps R u) (scaleSmall:(site.scale:ℝ)≤1)
+    (j:Fin (R i.val).packet.count) (cut:(R i.val).ground.cut=physicalGroundCutoff n)
+    (admitted:E₀.admitsBand R order par x site.amplitude i j)
+    (c:X) (live:c∈(E₀.equation R i).domain) (jac:ℝ)
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l:Fin atoms.count) :
+    let h:=site.amplitude
+    let d:OffsetPos:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let b:=registeredPrimaryWidth d
+    let α:=materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let χ:=historyFineMask ℓ c d (h^par.β)
+    let U:=atoms.positions (E₀.chargedBandPrimaryAtExponent R first order p C par coarse i j d jac c)
+    (b:ℝ)/(h^par.β)≤(u:ℝ)/8 →
+    c∉Metric.closedBall (R i.val).center (6*(u:ℝ)) →
+    (U.realPosition l=(0:M→Y)) ∧ (U.imagPosition l=(0:M→Y)) ∧
+      firstMaterialHistoryMask α χ 0=(0:X→ℝ) := by
+  classical
+  intro h d b α χ U fit far
+  let e:=site.chart (owner i.val)
+  let yc:=(R i.val).center
+  let ρ:=h^par.β
+  have ρpos:0<ρ:=Real.rpow_pos_of_pos site.positive _
+  obtain ⟨_,supportα,_⟩ := E₀.owner_amplitude_forcing_jet R (u:ℝ) bumps scaleSmall 0 i
+  have source : tsupport (E₀.amplitude R i)⊆e.source := by
+    rw [((E₀.amplitude_data R).1 i).2.2.1]
+    exact (E₀.subordinate i).trans inter_subset_left
+  have farDist (z:X) (ht:z∈tsupport α) (hx:dist z c≤(u:ℝ)) : False := by
+    apply far
+    have a := Metric.mem_closedBall.mp (supportα ht)
+    have b := dist_triangle c z yc
+    rw [dist_comm c z] at b
+    exact Metric.mem_closedBall.mpr (b.trans (by linarith only [hx,a,u.property]))
+  let K:=E₀.chargedGridBody R order par (x:=x) site.positive i j c
+  have placed := E₀.charged_grid_position_body_at_exponent R first order p C par coarse site.positive i j admitted c live jac atoms l
+  have pre : tsupport (fun y:X↦physicalGroundCutoff n (ρ • y)) ⊆ {y|‖ρ • y‖≤2} := by
+    apply closure_minimal _ (isClosed_le ((continuous_const_smul ρ).norm) continuous_const)
+    intro y hy
+    let bump : ContDiffBump (0:X) := ⟨1,2,one_pos,by norm_num⟩
+    have hit : ρ • y ∈ Function.support (bump : X→ℝ) := hy
+    rw [bump.support_eq,Metric.mem_ball,dist_zero_right] at hit
+    exact hit.le
+  have nearK (z:X) (hz:z∈K) : dist z c≤(u:ℝ) := by
+    have hK : z∈primaryCutoffBody (fun y:X↦physicalGroundCutoff n (ρ • y)) c d := by
+      have hold : z∈primaryCutoffBody (fun y:X↦(R i.val).ground.cut (ρ • y)) c d := hz.1
+      rwa [cut] at hold
+    rw [primaryCutoffBody_offset] at hK
+    have s : ρ*(d:ℝ)⁻¹*dist z c≤2 := by
+      simpa only [GaussianPrimary.offset,norm_smul,Real.norm_eq_abs,abs_of_pos ρpos,
+        abs_of_pos (inv_pos.mpr d.property),dist_eq_norm,mul_assoc] using pre hK
+    have dB : (d:ℝ)≤(b:ℝ) := by
+      apply (sq_le_sq₀ d.property.le b.property.le).mp
+      rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
+      linarith only [sq_nonneg (d:ℝ)]
+    calc
+      dist z c = ((d:ℝ)/ρ)*(ρ*(d:ℝ)⁻¹*dist z c) := by
+        field_simp [ρpos.ne',d.property.ne'] <;> ring
+      _ ≤ 2*((d:ℝ)/ρ) := by
+        simpa only [mul_comm (2:ℝ)] using mul_le_mul_of_nonneg_left s (div_nonneg d.property.le ρpos.le)
+      _ ≤ 2*((b:ℝ)/ρ) := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right dB ρpos.le) (by norm_num)
+      _ ≤ 2*((u:ℝ)/8) := mul_le_mul_of_nonneg_left fit (by norm_num)
+      _ ≤ (u:ℝ) := by linarith only [u.property]
+  have empty (z:X) (hz:z∈K) : False := by
+    have hTarget : z∈e.target := placed.2.1 hz
+    have ha : z∈tsupport α := by
+      change z∈tsupport (materialChartPart e (E₀.amplitude R i))
+      rw [materialChartPart_tsupport e _ source]
+      exact ⟨e.symm z,hz.2,e.right_inv hTarget⟩
+    exact farDist z ha (nearK z hz)
+  have posZero (f:M→Y) (bound:tsupport f⊆e.symm '' K) : f=0 := by
+    funext y
+    by_contra active
+    have hit : y∈tsupport f := subset_tsupport _ (show y∈Function.support f from active)
+    obtain ⟨z,hz,_⟩ := bound hit
+    exact empty z hz
+  refine ⟨posZero _ placed.2.2.1,posZero _ placed.2.2.2.1,?_⟩
+  obtain ⟨_,_,masks⟩ := history_fine_masks n ℓ 0
+  have ρunit : ρ≤1 := Real.rpow_le_one site.positive.le h1 par.beta_pos.le
+  have suppχ:= (masks (fun _↦0) (fun _↦le_rfl) c d ρ ρpos ρunit).2.1
+  funext z
+  by_cases ha : α z=0
+  · simp [firstMaterialHistoryMask,ha]
+  · have ha' : z∈tsupport α := subset_tsupport _ ha
+    have hz : χ 0 z=0 := by
+      by_contra live
+      have hit : z∈tsupport (χ 0) := subset_tsupport _ live
+      have hn := Metric.mem_ball.mp (suppχ 0 hit)
+      exact farDist z ha' (hn.le.trans (by linarith only [fit,u.property]))
+    simp [firstMaterialHistoryMask,hz]
+
+#print axioms ReachedGaussianPartition.far_charged_material_return_zero
+
 theorem ReachedGaussianPartition.far_charged_material_return_zero
     {idx:Type*} [Fintype idx] {Host:idx→Type*}
     {site:MixedPhysicalSite Key idx n M} {owner:M→idx}
@@ -7324,6 +7424,230 @@ theorem charged_gram_owner_sum {L I : Type*} [Fintype L] [DecidableEq L] [Fintyp
 
 
 
+
+
+/-- Actual per-atom native returns, including the silent far atoms, on
+one retuned clock. The true angular weights are charged once, using the
+predecessor density and the thin support of the very same placed slots. -/
+theorem ReachedGaussianPartition.charged_retuned_owner_from_placed_visits
+    {L:Type*} [Fintype L] [DecidableEq L] {Hh:L→Type*}
+    {site:MixedPhysicalSite Key L n M} {owner:M→L}
+    {stress:VG≃ₗ[ℝ]SymmetricSquare X} {met:VG≃L[ℝ]StrongDual ℝ VG}
+    {law:∀ i:L,Hh i→∀k,Measure (NativeMarkSource 96 k)}
+    {body:∀ i:L,Hh i→∀k,Set (NativeMarkSource 96 k)} {radius:ℝ}
+    (R:∀ x:M,OriginalSpatialSiteRoom (h:=dim₀) site (owner x) stress met (law (owner x)) (body (owner x)) radius x)
+    (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (angle:par.η<blockExponent stage/400000)
+    {x:ℝ} (coarse:blockExponent stage≤x) (order p J ℓ sourceGrade:ℕ)
+    (C:ℝ) (fees:ℕ→ℝ×ℝ) (u v step:OffsetPos) (bumps:E₀.PhysicalBumps R u)
+    (scaleSmall:(site.scale:ℝ)≤1)
+    (whole:∀y:M,E₀.width y≤16*(u:ℝ))
+    (collar:∀i:↥E₀.labels,
+      Metric.ball (R i.val).center (8*(u:ℝ))⊆
+        CenteredGaussianMenu.sourceInterior site (owner i.val) ∩ (R i.val).packet.window)
+    (sheets:ℕ) (counted:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (massCap sheetCap:ℝ≥0) (massBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤↑massCap)
+    (sheetBound:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (source:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀k≤p,
+      WeightedJetBound (sourceGrade-k) v (E₀.equation R i).domain
+        (fun y=>(v:ℝ)^k • (E₀.sharedTargetsFrom R first order C k).densityRead R E₀ order k C i a y)
+        (fees k).2)
+    (admitted:∀i:↥E₀.labels,∀a,E₀.admitsBand R order par x site.amplitude i a)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (fee solution:Fin (ℓ+1)→ℝ) (feeNN:∀q,0≤fee q) (solNN:∀q,0≤solution q)
+    (initial P₀ nominal firstCost projectionCost freq:ℝ)
+    (init:0≤initial) (p0:0≤P₀) (nomNN:0≤nominal) (f0:0≤firstCost) (pr0:0≤projectionCost) :
+    let h:=site.amplitude
+    let d:OffsetPos:=⟨Real.sqrt (h^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let b:=registeredPrimaryWidth d
+    let Station:=Σ i:↥E₀.labels,E₀.chargedGridIndex R i step
+    let center:=fun a:Station=>physicalLatticeSite (step:ℝ) a.2.2.val
+    let own:=fun a:Station=>owner a.1.val
+    let keep:=fun a:Station=>center a∈Metric.closedBall (R a.1.val).center (6*(u:ℝ))
+    let O:=fun a:Station=>Metric.ball (R a.1.val).center (8*(u:ℝ))
+    let halo:=2*((d:ℝ)/(h^par.β))
+    let support:=fun a:Station=>if keep a then (site.chart (own a)).symm '' Metric.closedBall (center a) halo else ∅
+    let jac:=((step:ℝ)/(d:ℝ))^n
+    let prim:=fun a:Station=>E₀.chargedBandPrimaryAtExponent R first order p C par coarse
+      a.1 a.2.1 d jac (center a)
+    let k:=8*(J+1)
+    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
+    let scale:=(2:ℝ)^(k+1)*(max 1 A)
+    let total:=revisitBase par fee solution initial (scale*P₀)
+    let H:=visitOrderMass J
+      (matchedVelocityPrice k (max (scale*nominal) total) (2*total+(firstCost+projectionCost)) freq)
+    let budget:=((materialClusterRoomPrice (n:=n) M L*sheets:ℕ):ℝ)*(9:ℝ)^n*
+      ((massCap:ℝ)*(sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees)
+    (d:ℝ)≤Real.sqrt (h^blockExponent stage) → (d:ℝ)≤v → (step:ℝ)≤d →
+    (b:ℝ)≤1 → (b:ℝ)/(h^par.β)≤(u:ℝ)/8 →
+    ∀ (atoms:∀ a:Station,OriginalAngularAtoms (E₀.gaussian R order a.1).law₀),
+    let Address:=Σ a:Station,Fin (atoms a).count
+    let original:=fun a:Address=>(atoms a.1).weightField (prim a.1) (fun _=>(d:ℝ)^2)
+    let mag:=fun a:Address=>Real.sqrt ((atoms a.1).weight a.2)*
+      Real.sqrt (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*max 0
+        (E₀.actualStrengthFrom R first order p C a.1.1 a.1.2.1 d (center a.1)))
+    ∀ (F D:Address→ℕ→M→Y) (plainF plainD:Address→M→Y),
+    (∀a:Address,keep a.1 →
+      let G:=E₀.gaussian R order a.1.1
+      let Q:=powerGaussianFamily G (2*par.β/x)
+        (physical_band_radius_above_coarse par coarse).1 (physical_band_radius_above_coarse par coarse).2.1
+      let θ:=(atoms a.1).point a.2
+      let c:=center a.1
+      let old:=(Q.plan a.1.2.1).family d c
+      let ξ:=((Q.menu a.1.2.1).mark θ ((d:ℝ),c)).frequency
+      let e:=site.chart (own a.1)
+      let α:=materialChartPart e (E₀.amplitude R a.1.1)
+      ‖ξ‖≤freq ∧
+        (∀q:Fin (ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (F a q.val) ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ (D a q.val) ∧
+          tsupport (F a q.val)⊆support a.1 ∧ tsupport (D a q.val)⊆support a.1) ∧
+        SlowPair k b c ξ (O a.1) (old.realPosition θ∘(e.symm:X→M)) (old.imagPosition θ∘(e.symm:X→M)) nominal ∧
+        (∀q:Fin (ℓ+1),SlowPair k b c ξ (O a.1) (F a q.val∘(e.symm:X→M)) (D a q.val∘(e.symm:X→M))
+          (P₀*revisitBill par fee solution h initial q)) ∧
+        (∀ y∈O a.1,
+          ‖plainF a (e.symm y)-old.realPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+          ‖plainD a (e.symm y)-old.imagPosition θ (e.symm y)‖≤firstCost*(d:ℝ)^2*h^(blockExponent stage/1024)) ∧
+        (∀ y∈O a.1,
+          ‖F a 0 (e.symm y)-α y • plainF a (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024) ∧
+          ‖D a 0 (e.symm y)-α y • plainD a (e.symm y)‖≤projectionCost*(d:ℝ)^2*h^(blockExponent stage/1024))) →
+    ∃ (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count),
+      (∀a,(replacement a).count=1 ∧ (replacement a).wavelength (slot a)=(d:ℝ)^2 ∧
+        ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a)) ∧
+        tsupport ((replacement a).realField (slot a))⊆support a.1 ∧
+        tsupport ((replacement a).imagField (slot a))⊆support a.1 ∧
+        (keep a.1 →
+          ((replacement a).realField (slot a)=∑q∈Finset.range (ℓ+1),mag a • F a q) ∧
+          ((replacement a).imagField (slot a)=∑q∈Finset.range (ℓ+1),mag a • D a q))) ∧
+      ∀o:L,let e:=site.chart o
+        ForcingJet J b e.target (site.obs o)
+          (fun z=>∑a:Address,chartTensorField e
+            (gramChange (W:=original a) (U:=replacement a) a.2 (slot a)) z)
+          ((budget*(forcingTransitionPrice (site.transition J) J*H))*h^(3*blockExponent stage/8192)) := by
+  classical
+  intro h d b Station center own keep O halo support jac prim k A scale total H budget
+    width dw mesh short thin atoms Address original mag F D plainF plainD node
+  have βp:0<h^par.β:=Real.rpow_pos_of_pos site.positive _
+  have ds:(d:ℝ)≤b:=by
+    apply (sq_le_sq₀ d.property.le b.property.le).mp
+    rw [registeredPrimaryWidth_sq d]
+    linarith only [sq_nonneg (d:ℝ)]
+  have thinHalo:halo≤(u:ℝ):=by
+    dsimp only [halo]
+    have comp: (d:ℝ)/(h^par.β)≤(u:ℝ)/8:=
+      (div_le_div_of_nonneg_right ds βp.le).trans thin
+    linarith only [comp,u.property]
+  have inBall (a:Station) (ha:keep a):Metric.closedBall (center a) (u:ℝ)⊆O a:=by
+    intro y hy
+    have h₁:=Metric.mem_closedBall.mp hy
+    have h₂:=Metric.mem_closedBall.mp ha
+    exact Metric.mem_ball.mpr ((dist_triangle y (center a) (R a.1.val).center).trans_lt
+      (by linarith only [h₁,h₂,u.property]))
+  have reading (a:Station) (ha:keep a) :
+      Metric.closedBall (center a) halo⊆CenteredGaussianMenu.sourceInterior site (own a):=
+    ((Metric.closedBall_subset_closedBall thinHalo).trans (inBall a ha)).trans
+      ((collar a.1).trans inter_subset_left)
+  have target (a:Station) (ha:keep a) :Metric.closedBall (center a) halo⊆(site.chart (own a)).target:=
+    fun y hy=>(interior_subset (reading a ha hy)).1
+  have owned (a:Station) :support a⊆site.window (own a):=by
+    by_cases ha:keep a
+    · rw [support,if_pos ha]
+      rintro _ ⟨y,hy,rfl⟩
+      exact (interior_subset (reading a ha hy)).2
+    · rw [support,if_neg ha]
+      exact empty_subset _
+  have closed (a:Station) :IsClosed (support a):=by
+    by_cases ha:keep a
+    · rw [support,if_pos ha]
+      exact ((isCompact_closedBall _ _).image_of_continuousOn
+        ((site.chart (own a)).continuousOn_symm.mono (target a ha))).isClosed
+    · rw [support,if_neg ha]
+      exact isClosed_empty
+  have live (a:Station) : center a∈(R a.1.val).active:=
+    ((E₀.buffer a.1.val).2
+      ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp a.2.2.property)).1
+  have clean (a:Address) : ContMDiff IM 𝓘(ℝ,Y) ∞ ((original a).imagField a.2):=
+    ((atoms a.1).positions (prim a.1)).imagSmooth a.2
+  have prior (a:Address) :
+      tsupport ((original a).realField a.2)⊆support a.1 ∧ tsupport ((original a).imagField a.2)⊆support a.1:=by
+    by_cases ha:keep a.1
+    · let K:=E₀.chargedGridBody R order par (x:=x) site.positive a.1.1 a.1.2.1 (center a.1)
+      have row:=E₀.charged_grid_position_body_at_exponent R first order p C par coarse site.positive
+        a.1.1 a.1.2.1 (admitted _ _) _ (live a.1) jac (atoms a.1) a.2
+      have ballFit :K⊆Metric.closedBall (center a.1) halo:=by
+        intro y hy
+        have hy₀:y∈primaryCutoffBody
+            (fun w:X=>physicalGroundCutoff n ((h^par.β) • w)) (center a.1) d:=by
+          have old:y∈primaryCutoffBody
+              (fun w:X=>(R a.1.1.val).ground.cut ((h^par.β) • w)) (center a.1) d:=hy.1
+          rwa [cut] at old
+        exact charged_ground_thin_support (center a.1) d βp hy₀
+      rw [support,if_pos ha]
+      exact ⟨row.2.2.1.trans (image_mono ballFit),row.2.2.2.1.trans (image_mono ballFit)⟩
+    · have zero:=E₀.far_charged_material_return_zero_from R first a.1.1 order p ℓ C par coarse site.small
+        u bumps scaleSmall a.1.2.1 (cut _) (admitted _ _) _ (live a.1) jac (atoms a.1) a.2 thin ha
+      change tsupport (((atoms a.1).positions (prim a.1)).realPosition a.2)⊆_ ∧
+        tsupport (((atoms a.1).positions (prim a.1)).imagPosition a.2)⊆_
+      rw [zero.1,zero.2.1,tsupport_zero,tsupport_zero]
+      exact ⟨empty_subset _,empty_subset _⟩
+  let mass:=fun a:Address=>(atoms a.1).weight a.2 *
+    (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*
+      max 0 (E₀.actualStrengthFrom R first order p C a.1.1 a.1.2.1 d (center a.1)))
+  have massPaid:=E₀.charged_return_mass_occupancy_from R first par order p C fees u v d step
+    bumps whole dw mesh thinHalo sheets counted massCap sheetCap massBound sheetBound sourceGrade source atoms keep target
+  have Hnn:0≤H:=by dsimp only [H,visitOrderMass,visitGramPrice]; positivity
+  have per(a:Address):∃(V:QuarticWeight n M)(l:Fin V.count),
+      V.count=1 ∧ V.wavelength l=(d:ℝ)^2 ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField l) ∧
+      tsupport (V.realField l)⊆support a.1 ∧ tsupport (V.imagField l)⊆support a.1 ∧
+      (keep a.1 →
+        (V.realField l=∑q∈Finset.range (ℓ+1),mag a • F a q) ∧
+        (V.imagField l=∑q∈Finset.range (ℓ+1),mag a • D a q)) ∧
+      let e:=site.chart (own a.1)
+      ForcingJet J b e.target (e '' support a.1)
+        (chartTensorField e (gramChange (W:=original a) (U:=V) a.2 l)) (mass a*(H*h^incomingExponent par)):=by
+    by_cases ha:keep a.1
+    · obtain ⟨fBound,supp,oldPair,visits,start,projected⟩:=node a ha
+      have placed:=E₀.charged_return_atom_gram_from R first a.1.1 par angle coarse order p J ℓ C
+        a.1.2.1 ⟨center a.1,live a.1⟩ u bumps scaleSmall (atoms a.1) a.2 jac
+        (pow_nonneg (div_nonneg step.property.le d.property.le) _) (admitted _ _) (cut _)
+        fee solution feeNN solNN initial P₀ nominal firstCost projectionCost freq init p0 nomNN f0 pr0
+        (O:=O a.1) Metric.isOpen_ball ((collar a.1.1).trans inter_subset_left)
+        ((collar a.1.1).trans inter_subset_right) (inBall a.1 ha) (F a) (D a) (plainF a) (plainD a)
+      obtain ⟨V,l,count,wave,rf,im,rs,is,paid⟩:=placed width short thin fBound
+        (fun q=>by simpa only [support,if_pos ha] using supp q) oldPair visits start projected
+      have smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField l):=by
+        rw [im]
+        exact ContMDiff.sum (fun q hq=>
+          ((supp ⟨q,Finset.mem_range.mp hq⟩).2.1).const_smul _)
+      have gainEq:
+          (Real.sqrt ((atoms a.1).weight a.2)*Real.sqrt
+            (jac*((R a.1.1.val).packet.density a.1.2.1:ℝ)*max 0
+              (E₀.actualStrengthFrom R first order p C a.1.1 a.1.2.1 d (center a.1))))^2=mass a:=by
+        rw [mul_pow,Real.sq_sqrt ((atoms a.1).positive a.2).le,Real.sq_sqrt]
+        · rfl
+        · dsimp only [jac]; positivity
+      refine ⟨V,l,count,wave,smooth,?_,?_,fun _=>⟨rf,im⟩,?_⟩
+      · simpa only [support,if_pos ha] using rs
+      · simpa only [support,if_pos ha] using is
+      · rw [gainEq] at paid
+        simpa only [support,if_pos ha,original,prim,H,k,A,scale,total,own,halo] using paid
+    · let V:QuarticWeight n M:=⟨1,0,fun _=>0,fun _=>0,contMDiff_const,fun _=>contMDiff_const,fun _=>(d:ℝ)^2⟩
+      let l:Fin V.count:=0
+      have ns:tsupport (V.realField l)⊆support a.1 ∧ tsupport (V.imagField l)⊆support a.1:=by
+        simp only [V,tsupport_zero,empty_subset,and_self]
+      let e:=site.chart (own a.1)
+      have he:=original_mixed_chart_maximal (site:=site) (own a.1)
+      have state:=gram_change_chart a.2 l (clean a) (show ContMDiff IM 𝓘(ℝ,Y) ∞ (V.imagField l) from contMDiff_const)
+        e he (support a.1) (closed a.1) (prior a) ns
+      have nn:0≤mass a*(H*h^incomingExponent par):=
+        mul_nonneg (massPaid.1 a) (mul_nonneg Hnn (Real.rpow_nonneg site.positive.le _))
+      refine ⟨V,l,rfl,rfl,contMDiff_const,ns.1,ns.2,fun h=>False.elim (ha h),⟨state.1,state.1.of_le (by simp),nn,?_⟩⟩
+      intro q hq y hy
+      exfalso
+      simpa only [support,if_neg ha,Set.image_empty,Set.mem_empty_iff_false] using hy
+  choose replacement slot sameCount clock smooth realSupport imagSupport positions rows using per
+  refine ⟨replacement,slot,fun a=>⟨sameCount a,clock a,smooth a,realSupport a,imagSupport a,positions a⟩,?_⟩
+  exact charged_gram_owner_sum par angle J site (fun a:Address=>own a.1) original replacement (fun a=>a.2) slot
+    clean smooth (fun a=>support a.1) (fun a=>closed a.1) (fun a=>owned a.1) prior
+    (fun a=>⟨realSupport a,imagSupport a⟩) b short mass massPaid.1 H budget Hnn massPaid.2.1 massPaid.2.2 rows
 
 end PaidWideOrdinaryOffsets
 
