@@ -44398,6 +44398,7 @@ def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:
       tol≤δ₁/8 ∧ bank.sampledBookPrices true ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
       (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
       ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
+      ∀ (parAt : ∀ r,PhysicalFeedbackParameters n r),
       ∀ (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ), (∀ r,1≤spatialObserver r) →
        let fullOrder:=max shapeOrder (max (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1) (spatialObserver 0+514))
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
@@ -44418,7 +44419,7 @@ def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:
       let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
-      ∃ early>0,∀ (parAt:∀k,PhysicalFeedbackParameters n k) (degrees:ℕ→ℕ),
+      ∃ early>0,∀ (degrees:ℕ→ℕ),
       let par:=parAt 0
       ∃ slots:ℕ→ℕ,∃ reserve velocity:ℕ→ℝ,
         (∀k,0<slots k ∧ 0<reserve k ∧ 0<velocity k ∧ ∀c≤∑i:«ι»,Fintype.card (bank.Label i true),
@@ -44866,14 +44867,14 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities_with_r
       unitCutoff refSmooth refImm rad geom rot regular ranged hsf hds hd outer layer firsts hn hz solved prices
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,?_⟩
-  intro shapeOrder spatialObserver observerPositive fullOrder
+  intro parAt shapeOrder spatialObserver observerPositive fullOrder
   obtain ⟨L,α,limit,hL,hα,hl,leOne,leSmooth,select⟩:=serve shapeOrder spatialObserver observerPositive
   refine ⟨L,α,limit,hL,hα,hl,leOne,leSmooth,?_⟩
   intro guard hg roomFit comparison velocity
   obtain ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,all,depthPaid,readerPaid,early,hEarly,entries⟩:=
     select guard hg roomFit comparison velocity
   refine ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,all,depthPaid,readerPaid,early,hEarly,?_⟩
-  intro parAt degrees par
+  intro degrees par
   choose slots hslots reserves hres velocities hvel layouts using fun k:ℕ =>
     finite_radial_moment_layouts (∑i:«ι»,Fintype.card (bank.Label i true)) bank.momentArityBound (degrees k)
   refine ⟨slots,reserves,velocities,fun k=>⟨hslots k,hres k,hvel k,layouts k⟩,?_⟩
