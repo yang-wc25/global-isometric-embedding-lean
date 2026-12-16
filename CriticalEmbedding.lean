@@ -10489,6 +10489,102 @@ theorem charged_retuned_slot_local_jets
 
 #print axioms charged_retuned_slot_local_jets
 
+/-- Finish the signed and motion read of an actually placed native tape
+before multiplying it by its current physical atom mass. The terminal
+Schwartz budget is read at Fin.last from the prepaid history and not
+bought again after the target or the mass is known. -/
+theorem charged_retuned_tape_terminal_of_placed_history
+    {S:Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {Idx:Type*} [Fintype Idx] (site:MixedPhysicalSite Key Idx n M) (owner:Idx)
+    {rank:ℕ} (N:NormalMeanChart S rank site.reference (site.chart owner) site.σ)
+    (met:S≃L[ℝ]StrongDual ℝ S) (positive:∀t:S,t≠0→0<met t t)
+    (fixed:∀x:X,N.metric x=met) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (angle:par.η<blockExponent stage/400000)
+    (m J:ℕ) (enough:m+3≤J+1) (grade:ℕ→ℕ)
+    (inverse action:ℕ→ℕ→Finset (ℕ×ℕ))
+    (c:X) (center:c∈N.domain) (d b u:{r:ℝ // 0<r})
+    (fits:(d:ℝ)≤b) (wide:(b:ℝ)≤u) (unit:(b:ℝ)≤1)
+    (O:Set X) (op:IsOpen O) (live:O⊆N.domain) (inside:Metric.closedBall c (u:ℝ)⊆O)
+    (ξ:StrongDual ℝ X) (freq:ℝ) (bound:‖ξ‖≤freq)
+    (χ:ℕ→X→ℝ) (columns:ℕ→X→(StrongDual ℝ X)×(StrongDual ℝ X))
+    (F D:ℕ→M→Y) :
+    let ℓ:=2*nativeGridFeedbackDepth n stage+1
+    let e:=site.chart owner
+    let G:=site.reference∘((e.symm:X→M))
+    let ident:=fun _ : X↦ContinuousLinearMap.id ℝ (E rank)
+    let K:=(N.row c).ker
+    let carrier:=doubleVisitPhase b c ξ
+    let Π:=fun x↦metricKernelProjection (N.metric x) (N.row x)
+    let V:=Metric.ball c (u:ℝ)
+    let h:=site.amplitude
+    let γ:=7*(blockExponent stage/5120)
+    m≤grade (ℓ+1) →
+    ∀ (fee solution:Fin(ℓ+1)→ℝ), (∀p,0≤fee p) → (∀p,0≤solution p) →
+    ∀ initial lift:ℝ,0≤initial→0≤lift →
+    (∀p:Fin(ℓ+1),ContMDiff IM 𝓘(ℝ,Y) ∞ (F p.val)) →
+    (∀p:Fin(ℓ+1),SlowPair J b c ξ O (F p.val∘(e.symm:X→M)) (D p.val∘(e.symm:X→M))
+      (lift*revisitBill par fee solution h initial p)) →
+    ∀(src:Fin(ℓ+2)→SchwartzMap X (K→L[ℝ]ℂ)),src 0=0 →
+    (∀p:Fin (ℓ+1),tsupport (src p.succ:X→K→L[ℝ]ℂ)⊆
+      (fun y:X↦c+(b:ℝ) • y) ⁻¹' tsupport (χ p.val)) →
+    (∀p<ℓ,∀x∈tsupport (χ p),χ (p+1) x=1) →
+    ContDiffOn ℝ ∞ G O →
+    (∀p:Fin(ℓ+1),RegisteredSlotRepresentatives N.stress (N.metric c) site.σ G N.frame ident e O (χ p.val)
+      (columns p.val) carrier 0 0 (F p.val) (D p.val)) →
+    (∀ (p:Fin (ℓ+1)) y (q:K),let x:=c+(b:ℝ) • y
+      let κ:=Π x q.val
+      (homogeneousStress N.stress G (fun v↦χ p.val v • (columns p.val v).1) x κ:ℂ)+
+        Complex.I*(homogeneousStress N.stress G (fun v↦χ p.val v • (columns p.val v).2) x κ:ℂ) =
+      carrier x*((χ p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) →
+    (∀i:Fin (ℓ+2),∀ k l,(k,l)∈ordinaryNativeProfileRequest inverse action (grade i.val)→
+      SchwartzMap.seminorm ℝ k l (src i)≤(b:ℝ)^3*registeredFineValues fee h par.η γ initial i.val) →
+    ∀ projectFee derFee testFee:ℝ,
+    ForcingJet m u O (Metric.closedBall c (u:ℝ)) Π projectFee →
+    ForcingJet (m+1) u O (Metric.closedBall c (u:ℝ)) (fderiv ℝ Π) derFee →
+    ((2*projectFee+1)*derFee)*(u:ℝ)≤1/2 →
+    (∀P:X→S→L[ℝ]S,ForcingJet m u V V P projectFee →
+      (∀y∈V,‖P y-P c‖*(2*‖P c‖+1)≤1/2) →
+      ForcingJet m u V V (fun y↦(nativeProjectionIntertwiner (P c) (P y)).inverse.comp (P y)) testFee) →
+    let terminalBase:=registeredFineValues fee 1 par.η γ initial (ℓ+1)
+    let harmonic:=fun k:ℕ↦‖Complex.ofRealCLM‖*(max 1 (2*freq))^k+
+      (2:ℝ)^k*(max 1 (2*freq))^k*‖Complex.I‖
+    let signCost:=2*(‖Complex.reCLM‖*((2:ℝ)^m*harmonic m*((2:ℝ)^m*terminalBase*testFee)))*
+      ‖nativeStressTestProduct N.stress‖
+    let moveCost:=(2:ℝ)^(m+3)*(‖Complex.reCLM‖+‖Complex.imCLM‖)*harmonic (m+3)*
+      ((2:ℝ)^(J+1)*revisitBase par fee solution initial lift)
+    ∀ (mag:ℝ),0≤mag→∀ (real imag:M→Y),
+      real=(∑p∈Finset.range (ℓ+1),mag • F p) →
+      imag=(∑p∈Finset.range (ℓ+1),mag • D p) →
+      (∀v w:X,ForcingJet m ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩ V V
+        (quarticPacketComponent e v w (linearStrain (I:=IM) site.σ site.reference real))
+        ((mag*(signCost*h^2))*(‖v‖*‖w‖))) ∧
+      ForcingJet (m+3) ⟨(b:ℝ)^2,sq_pos_of_pos b.property⟩ V V (real∘(e.symm:X→M))
+        ((b:ℝ)^2*(mag*moveCost*h^(-par.η))) := by
+  intro ℓ e G ident K carrier Π V h γ terminalOrder fee solution feeNN solNN initial lift
+    init liftNN regular visits src zero kept nested smooth placed evolves sourceFee
+    projectFee derFee testFee project deriv half testBuy terminalBase harmonic signCost moveCost
+  let dst:=src (Fin.last (ℓ+1))
+  have tail:=native_registered_terminal_prefix par angle fee feeNN h initial site.positive site.small init
+  have terminalNN:0≤terminalBase:=tail.1
+  have paidDst (k:ℕ) (hk:k≤m) : SchwartzMap.seminorm ℝ 0 k dst≤terminalBase*h^2 := by
+    have good:(0,k)∈ordinaryNativeProfileRequest inverse action (grade (ℓ+1)):=
+      Finset.mem_union.mpr (Or.inl (Finset.mem_Iic.mpr
+        ⟨Nat.zero_le _,(hk.trans terminalOrder).trans (Nat.le_succ _)⟩))
+    have own := sourceFee (Fin.last (ℓ+1)) 0 k good
+    refine own.trans ((mul_le_mul_of_nonneg_left tail.2 (pow_nonneg b.property.le _)).trans ?_)
+    exact mul_le_of_le_one_left (mul_nonneg terminalNN (sq_nonneg _)) (pow_le_one₀ b.property.le unit)
+  obtain ⟨control,kernel,signed⟩:=charged_retuned_full_signed_from_evolution site owner N met positive fixed
+    c center b u wide O op live inside m m le_rfl ξ χ columns F D src zero kept nested smooth placed evolves
+    projectFee derFee testFee project deriv half testBuy
+  intro mag magNN real imag realRead imagRead
+  exact charged_retuned_slot_local_jets N.stress site owner par angle m J enough c d b fits unit ξ freq bound
+    O V op Metric.isOpen_ball (Metric.ball_subset_closedBall.trans inside) F D real imag
+    mag magNN realRead imagRead regular fee solution feeNN solNN initial lift init liftNN visits K
+    (fun y↦(nativeProjectionIntertwiner (Π c) (Π y)).inverse.comp (Π y)) testFee
+    control kernel dst terminalBase terminalNN paidDst signed
+
+#print axioms charged_retuned_tape_terminal_of_placed_history
+
 theorem charged_retained_slots_readout {I Idx:Type*} [Fintype I] [Fintype Idx] [DecidableEq Idx]
     (site:MixedPhysicalSite Key Idx n M) (m:ℕ) (F:I→M→Y)
     (smooth:∀a,ContMDiff IM 𝓘(ℝ,Y) ∞ (F a)) (owner:I→Idx) (body:I→Set M)
@@ -13451,6 +13547,226 @@ noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.
   dsimp only [i,c,O,P] at kept
   simp only [Equiv.symm_apply_apply] at result
   And.intro refGeo (And.intro fastGeo (result kept amp (roomAt i) (observedAt i) 2 1 refGeo fastGeo))
+
+
+/-- Spend the original signed and motion quote at the selected history
+address. The two geometries, original tape and both placed arrays are
+retained. Only the norm bound of the same arrays is restricted to the
+packet order; the observer, clock and moment atom are not re-elected. -/
+noncomputable def OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryPaidSignedAddresses [DecidableEq L]
+    (installedBank:cbk.Anchors δ₁ δpos δsmall)
+    (gramFee:ℝ) (αCost:ℕ→ℝ) (floor cap:ℝ) (lower:0<floor)
+    {stage levels:ℕ} (levelsPos:0<levels)
+    (par:PhysicalFeedbackParameters n stage) (m J:ℕ) (grade:ℕ→ℕ) (need pTail:ℕ)
+    (angle:par.η<blockExponent stage/400000) (lowerSlow:8*(m+1)≤J)
+    (mNeed:m≤need) (terminalOrder:m≤grade (2*nativeGridFeedbackDepth n stage+1+1))
+    (row invoice:ℝ)
+    (ag:BufferedScalarAtlas L n M) (win:MixedPriceGeometry ag) (centers:L→X)
+    (scale:OffsetPos) (scaleSmall:(scale:ℝ)≤1) (blocks:ℕ→TransferBlock)
+    (metric:Reference.Draft.Metric n M) (Fstar:M→Y) (smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ L₀ α₀ guard:ℝ) (μpos:0<μ) (μunit:μ≤1) (αpos:0<α₀)
+    (initial:ℝ) (fee solution:Fin (2*nativeGridFeedbackDepth n stage+1+1)→ℝ) (enter:OffsetPos)
+    (positive:∀ x:S,x≠0→0<met x x) (init:0≤initial) (paid:∀ p,0≤solution p ∧ solution p≤fee p)
+    (read:installedBank.ScheduledChargedProfileRead gramFee αCost floor cap lower par (2*nativeGridFeedbackDepth n stage+1) J grade need pTail
+      ((scale:ℝ)^2*α₀^2) ((scale:ℝ)*max L₀ 1)
+      ((∑j:Fin qFrame,‖physicalNormalColumnRead j₀ j‖)*row) (1+invoice)
+      (α₀^2) (max L₀ 1) ((∑j:Fin qFrame,‖physicalNormalColumnRead j₀ j‖)*row) (1+invoice)
+      row invoice ag win centers scale scaleSmall blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution enter)
+    (p:PhysicalIterationState (n:=n) (M:=M)) (phase:L→Key→X→ℝ) (wave:L→Key→ℝ)
+    (analytic:PhysicalAnalyticState ag centers scale blocks metric Fstar μ L₀ α₀ guard stage p)
+    (entered:p.amplitude≤(enter:ℝ))
+    (high:ℕ) (ord:need+2≤high)
+    (source:PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p)
+    (projectFee derivativeFee testFee:ℝ)
+    (projectSmall:((2*projectFee+1)*derivativeFee)*
+      (33*p.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)≤1/2)
+    (projectAt:∀ (u:OffsetPos), (u:ℝ)≤1→∀ (σ₁ F₀ E₀:ℝ) (G:X→Y)
+      (frame:X→E qFrame→L[ℝ]Y) (strength:X→E qFrame→L[ℝ]E qFrame)
+      (O K:Set X),IsOpen O→K⊆O→
+      PhysicalSourceRowGeometry j₀ σ₁ G frame strength O K u u (need+2)
+        ((scale:ℝ)^2*α₀^2) ((scale:ℝ)*max L₀ 1)
+        ((∑ k:Fin qFrame,‖physicalNormalColumnRead j₀ k‖)*row) (1+invoice) F₀ E₀ →
+      let Π:=fun x↦metricKernelProjection met (physicalMaterialShapeRow j₀ σ₁ G frame strength x)
+      ForcingJet (need+1) u O K Π projectFee ∧
+        ForcingJet (need+1) u O K (fderiv ℝ Π) derivativeFee)
+    (testAt:∀ b:OffsetPos,∀ {O:Set X},IsOpen O→∀ c∈O,
+      ∀ Π:X→S→L[ℝ]S,ForcingJet m b O O Π projectFee →
+      (∀ y∈O,‖Π y-Π c‖*(2*‖Π c‖+1)≤1/2) →
+      ForcingJet m b O O (fun y↦(nativeProjectionIntertwiner (Π c) (Π y)).inverse.comp (Π y)) testFee) :=
+  let ℓ:=2*nativeGridFeedbackDepth n stage+1
+  let site:=physicalMixedSite ag win centers scale scaleSmall (blocks stage) metric Fstar smooth μ μpos μunit stage
+    par.β par.beta_pos.le par.fine_width p phase wave
+  let d:Fin levels→OffsetPos:=nativeScheduledClockWidth par site.amplitude site.positive
+  let step:Fin levels→OffsetPos:=nativeScheduledClockStep par site.amplitude site.positive
+  fun (owner:M→L)
+      (R:∀x:M,OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+        (r*site.amplitude^par.β) x)
+      (partition:ReachedGaussianPartition R)
+      (trace:∀x,OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true)
+      (u:OffsetPos) (uUnit:(u:ℝ)≤1)
+      (roomScale:(u:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+      (roomWidth:∀x:M,(R x).radius=32*(u:ℝ))
+      (bumps:partition.PhysicalBumps R u)
+      (rows:∀i:↥partition.labels,
+        PurchasedNormalRowBounds (R i.val).normal met (need+2) (R i.val).packet.window (128*(u:ℝ)) row invoice)
+      (order degree slots:ℕ)
+      (arity:∀i:↥partition.labels,Fin (R i.val).packet.count→ℕ)
+      (shape:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
+      (packets:∀i:Fin levels,∀v:Σo:↥partition.labels,partition.chargedGridIndex R o (step i),
+        RadialFixedMomentPacket (arity v.1) degree slots)
+      (halo:ℝ) (haloNN:0≤halo) =>
+  let Node:=Σi:Fin levels,Σo:↥partition.labels,partition.chargedGridIndex R o (step i)×Fin slots
+  let center:=fun a:Node=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+  let own:=fun a:Node=>owner a.2.1.val
+  let zone:=chargedVisibleClusterZone site.chart own center (fun a=>(R a.2.1.val).packet.window) halo
+  let ratio:=fun a:Node=>(R a.2.1.val).packet.fieldRatio a.2.2.1.1 (center a) ∘
+    (R a.2.1.val).packet.key a.2.2.1.1 ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+      (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+  let draw:=fun a:Node=>(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+  fun (safe:∀a,a∈zone a→draw a∉spectralFailure (ratio a) (site.amplitude^par.η))
+      (std:∀i:↥partition.labels,(R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (gauss:∀i:↥partition.labels,(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius floor cap)
+      (cut:∀i:↥partition.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+      (coarseAdmission:∀i:↥partition.labels,∀a,
+        partition.admitsBand R order par (blockExponent stage) site.amplitude i a) =>
+  let placedAt:=OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryPlacedAddresses installedBank
+    gramFee αCost floor cap lower levelsPos par ℓ J grade need pTail row invoice ag win centers scale scaleSmall
+    blocks metric Fstar smooth μ L₀ α₀ guard μpos μunit αpos initial fee solution enter read p phase wave
+    analytic entered high ord source owner R partition trace u uUnit roomScale roomWidth bumps rows order degree
+    slots arity shape packets halo haloNN safe std gauss cut coarseAdmission
+  fun (fitWidth:(u:ℝ)≤p.width*p.amplitude^(blocks stage).ε)
+      (roomAt:∀i:↥partition.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆(R i.val).packet.window)
+      (observedAt:∀i:↥partition.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆site.obs (owner i.val))
+      (amp:materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1)≤αCost (need+1))
+      (band:Fin levels) (address:(Σi:↥partition.labels,partition.chargedGridIndex R i (step band))×Fin slots) =>
+  let i:=address.1.1
+  let c:=physicalLatticeSite (step band:ℝ) address.1.2.2.val
+  let N:=(R i.val).normal
+  let P:=(R i.val).packet
+  let O:=Metric.ball (R i.val).center (8*(u:ℝ))
+  let plate:=Metric.closedBall c (u:ℝ)
+  fun (kept:c∈Metric.closedBall (R i.val).center (6*(u:ℝ))) =>
+  let got:=placedAt fitWidth roomAt observedAt amp band address kept
+  let e:=site.chart (owner i.val)
+  let G:=site.reference∘(e.symm:X→M)
+  let ident:=fun _ : X↦ContinuousLinearMap.id ℝ (E qFrame)
+  let h:=site.amplitude
+  let v:=d band
+  let b:=registeredPrimaryWidth v
+  let j:=address.1.2.1
+  let atoms:=partition.radialSiteMomentAtoms R order i (arity i) (shape i) (packets band address.1)
+  let θ:=atoms.point address.2
+  let t:=P.key j θ
+  let field:=P.original j
+  let pt:=(c,field.offset c+P.samplingRadius • t.val)
+  let ξ:=field.frequency pt
+  let χ:=historyFineMask ℓ c v (h^par.β)
+  let α:=materialChartPart e (partition.amplitude R i)
+  let weighted:=firstMaterialHistoryMask α χ
+  let carrier:=doubleVisitPhase b c ξ
+  let inverse:=ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame
+  let action:=ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame
+  let ν:=(1+r)*gramFee
+  let Vscale:=Real.sqrt (Real.sqrt ((1+r)^n))*gramFee
+  let cutCost:=(history_fine_masks n ℓ need).choose*
+    max 1 ((2:ℝ)^(need+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (need+1))
+  let lift:=registeredFineSlowLiftPrice j₀ qFrame (J+1) (α₀^2) (max L₀ 1) cutCost ν Vscale row invoice
+  have into:plate⊆O:=by
+    intro y hy
+    have h₁:=Metric.mem_closedBall.mp hy
+    have h₂:=Metric.mem_closedBall.mp kept
+    exact Metric.mem_ball.mpr ((dist_triangle y c (R i.val).center).trans_lt
+      (by linarith only [h₁,h₂,u.property]))
+  have domain:O⊆N.domain:=fun y hy↦P.inDomain (roomAt i hy)
+  have hc:c∈N.domain:=domain (into (Metric.mem_closedBall_self u.property.le))
+  have fixed (y:X):N.metric y=met:=congrFun (R i.val).metric_eq y
+  let Π:=fun x↦metricKernelProjection (N.metric x) (N.row x)
+  let Π₀:=fun x↦metricKernelProjection met (physicalMaterialShapeRow j₀ site.σ G N.frame ident x)
+  have sameΠ:EqOn Π Π₀ O:=by
+    intro y hy
+    have localRow:=normalChart_physical_shape N y (domain hy)
+      (got.1.smooth.contDiffAt (Metric.isOpen_ball.mem_nhds hy))
+    change metricKernelProjection (N.metric y) (N.row y)=_
+    rw [fixed y,localRow,(R i.val).tensor_eq]
+  have proj:=projectAt u uUnit site.σ 2 1 G N.frame ident O plate Metric.isOpen_ball into got.1
+  have proj₀:ForcingJet m u O plate Π₀ projectFee :=
+    ⟨proj.1.smooth,proj.1.budget.1,proj.1.budget.2.1,fun k hk y hy↦
+      proj.1.budget.2.2 k (hk.trans (mNeed.trans (Nat.le_succ _))) y hy⟩
+  have deriv₀:ForcingJet (m+1) u O plate (fderiv ℝ Π₀) derivativeFee :=
+    ⟨proj.2.smooth,proj.2.budget.1,proj.2.budget.2.1,fun k hk y hy↦
+      proj.2.budget.2.2 k (hk.trans (Nat.succ_le_succ mNeed)) y hy⟩
+  have boughtΠ:=ForcingJet.congr Metric.isOpen_ball into proj₀ sameΠ
+  have boughtD:=ForcingJet.congr Metric.isOpen_ball into deriv₀ (fun y hy↦
+    (sameΠ.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hy)).fderiv_eq)
+  have half:((2*projectFee+1)*derivativeFee)*(u:ℝ)≤1/2:=by
+    rw [roomScale]
+    exact projectSmall
+  have fit:(v:ℝ)≤(b:ℝ):=by
+    apply (sq_le_sq₀ v.property.le b.property.le).mp
+    rw [show (b:ℝ)^2=2*(v:ℝ)^2 from registeredPrimaryWidth_sq v]
+    linarith only [sq_nonneg (v:ℝ)]
+  have liftNN:0≤lift:=by dsimp only [lift,registeredFineSlowLiftPrice]; exact abs_nonneg _
+  have feeNN:∀ k,0≤fee k:=fun k↦(paid k).1.trans (paid k).2
+  have lowerOrder:m+3≤8*(m+1)+1:=by omega
+  -- Change only the observer order: the price, profile, and physical clock are unchanged.
+  let lowerPair:=fun (F H:ℕ→M→Y) (k:Fin (ℓ+1))
+      (gotPair:SlowPair J b c ξ O (F k.val∘(e.symm:X→M)) (H k.val∘(e.symm:X→M))
+        (lift*revisitBill par fee solution h initial k)) =>
+    show SlowPair (8*(m+1)) b c ξ O (F k.val∘(e.symm:X→M)) (H k.val∘(e.symm:X→M))
+      (lift*revisitBill par fee solution h initial k) from by
+      obtain ⟨a₁,a₂,paid₁,paid₂,readPair⟩:=gotPair
+      refine ⟨a₁,a₂,?_,?_,readPair⟩
+      · exact ⟨paid₁.smooth,paid₁.budget.1,paid₁.budget.2.1,fun k hk y hy↦
+          paid₁.budget.2.2 k (hk.trans (Nat.succ_le_succ lowerSlow)) y hy⟩
+      · exact ⟨paid₂.smooth,paid₂.budget.1,paid₂.budget.2.1,fun k hk y hy↦
+          paid₂.budget.2.2 k (hk.trans (Nat.succ_le_succ lowerSlow)) y hy⟩
+  -- Map the one existential read. The terminal receipt and the owner both use these arrays.
+  And.intro got.1 (And.intro got.2.1 <|
+    got.2.2.imp fun src hsrc↦hsrc.imp fun A hA↦hA.imp fun B hB↦hB.imp fun a ha↦ha.imp fun z tape↦
+      let zeroSrc:=tape.1
+      let zeroSecond:=tape.2.1
+      let startField:=tape.2.2.1
+      let srcSupport:=tape.2.2.2.1
+      let nested:=tape.2.2.2.2.1
+      let wideB:=tape.2.2.2.2.2.1
+      let unitB:=tape.2.2.2.2.2.2.1
+      let thinB:=tape.2.2.2.2.2.2.2.1
+      let gainB:=tape.2.2.2.2.2.2.2.2.1
+      let χWide:=tape.2.2.2.2.2.2.2.2.2.1
+      let readBack:=tape.2.2.2.2.2.2.2.2.2.2.1
+      let evolves:=tape.2.2.2.2.2.2.2.2.2.2.2.1
+      let sourceFee:=tape.2.2.2.2.2.2.2.2.2.2.2.2.1
+      let paidProfiles:=tape.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+      let receipts:=And.intro zeroSrc <| And.intro zeroSecond <| And.intro startField <|
+        And.intro srcSupport <| And.intro nested <| And.intro wideB <| And.intro unitB <|
+        And.intro thinB <| And.intro gainB <| And.intro χWide <| And.intro readBack <|
+        And.intro evolves <| And.intro sourceFee paidProfiles
+      let placed:=tape.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+      let columns:=fun k↦ordinaryReturnCovectors c b (field.angular.right pt) carrier (A k) (B k) (a k) (z k)
+      let thinInside:Metric.closedBall c (2*((v:ℝ)/(h^par.β)))⊆Metric.ball c (u:ℝ):=by
+        intro y hy
+        have beta:0<h^par.β:=Real.rpow_pos_of_pos site.positive _
+        have narrow:(b:ℝ)/(h^par.β)≤(u:ℝ)/8:=thinB
+        exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hy).trans_lt (calc
+          2*((v:ℝ)/(h^par.β))≤2*((b:ℝ)/(h^par.β)) :=
+            mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right fit beta.le) (by norm_num)
+          _≤2*((u:ℝ)/8):=mul_le_mul_of_nonneg_left narrow (by norm_num)
+          _<(u:ℝ):=by linarith only [u.property]))
+      And.intro receipts <|
+        placed.imp fun F hF↦hF.imp fun H hH↦hH.imp fun plainF hf↦hf.imp fun plainH actual↦
+          let terminal:=charged_retuned_tape_terminal_of_placed_history site (owner i.val) N met positive fixed
+            par angle m (8*(m+1)) lowerOrder grade inverse action c hc v b u fit wideB unitB
+            O Metric.isOpen_ball domain into ξ ν actual.2.2.2.2.1 weighted columns F H terminalOrder
+            fee solution feeNN (fun k↦(paid k).1) initial lift init liftNN
+            (fun k↦(actual.1 k).1) (fun k↦lowerPair F H k (actual.2.2.2.2.2.2.2.2.1 k)) src zeroSrc
+            srcSupport nested got.1.smooth
+            (fun k↦(actual.1 k).2.2.2.2) evolves sourceFee
+            projectFee derivativeFee testFee boughtΠ boughtD half
+            (testAt u Metric.isOpen_ball c (Metric.mem_ball_self u.property))
+          And.intro actual (And.intro thinInside terminal))
+
+#print axioms OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryPaidSignedAddresses
 
 
 theorem native_retuned_history_order_lower {stage levels:ℕ}
