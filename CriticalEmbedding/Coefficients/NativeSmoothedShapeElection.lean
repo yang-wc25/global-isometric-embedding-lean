@@ -44526,16 +44526,14 @@ def OriginalRadialDensityInstallationWithRowPrices {tol:ℝ} (r:ℝ) : Prop :=
                 geometry parAt (fun k h=>r*h^(parAt k).β) μpos μone initial hp room positive L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees
       ∀ upperBound>0,accept upperBound
 
-def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:ℝ) (keepSection : Bool) : Prop :=
-    ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
-        (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
-      ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
-      tol≤δ₁/8 ∧ bank.sampledBookPrices true ∧
-      (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
-      (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
-      ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
-      ∀ (parAt : ∀ r,PhysicalFeedbackParameters n r),
-      ∀ (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ), (∀ r,1≤spatialObserver r) →
+/-- Remaining installation on the already selected book and physical geometry.
+Supplying a fixed schedule here does not purchase another book, sheet or room. -/
+def OriginalRadialDensityObserverFlight {tol r δ₁:ℝ}
+    {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r}
+    {hδ:0<δ₁} {small:δ₁≤r} (bank:book.Anchors δ₁ hδ small)
+    (physical γ scalar cap₂:ℝ) (geometry:MixedPriceGeometry atlas) (keepSection:Bool)
+    (parAt:∀k,PhysicalFeedbackParameters n k) (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ) : Prop :=
        let fullOrder:=max shapeOrder (max (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1) (spatialObserver 0+514))
       ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
       ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -44620,6 +44618,20 @@ def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:
                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
                 geometry parAt (fun k h=>r*h^(parAt k).β) μpos μone initial hp room positive L α axisPrice initialPrice fullOrder G spatialObserver upper lower stages column bill hist fees
       ∀ upperBound>0,accept upperBound
+
+def OriginalRadialDensityInstallationWithRowPricesAndSceneObserver {tol:ℝ} (r:ℝ) (keepSection : Bool) : Prop :=
+    ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+        (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
+      ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ bank:book.Anchors δ₁ hδ small,
+      tol≤δ₁/8 ∧ bank.sampledBookPrices true ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*r)) ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ geometry:MixedPriceGeometry atlas,
+      (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
+      ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
+      ∀ (parAt : ∀ r,PhysicalFeedbackParameters n r),
+      ∀ (shapeOrder:ℕ) (spatialObserver:ℕ→ℕ), (∀ r,1≤spatialObserver r) →
+      OriginalRadialDensityObserverFlight (tol:=tol) (q:=q) (hh:=hh) (seed:=seed)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) bank physical γ scalar cap₂ geometry keepSection
+        parAt shapeOrder spatialObserver
 
 def OriginalRadialDensityInstallation {tol:ℝ} (r:ℝ) : Prop :=
     ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)

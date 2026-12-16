@@ -181,6 +181,84 @@ theorem nativeGridFeedbackDepth_spec (n r : ℕ) :
       3 ≤ physicalFeedbackGain r*((nativeGridFeedbackDepth n r+1:ℕ):ℝ) :=
   ⟨(exists_seed_feedback_parameters n r).choose_spec.1,(exists_seed_feedback_parameters n r).choose_spec.2.1⟩
 
+/-- The exponent-only book underlying the registered two-tier return.
+The two word losses are the native purchased word grades plus two. The
+constant chart and cutoff coefficients contribute no loss in this table. -/
+def nativeRegisteredReturnLossBook (n r m : ℕ) (p c μ₀ μ₁ : ℝ≥0) :
+    (Fin 3 → ℝ≥0) × (Fin 3 → ℝ≥0) :=
+  let d := nativeGridFeedbackDepth n r
+  let w₀ : ℝ≥0 := ((quarticFeedbackBase m d 0 + 2 : ℕ) : ℝ≥0)
+  let w₁ : ℝ≥0 := ((quarticFeedbackBase m d 1 + 2 : ℕ) : ℝ≥0)
+  let pair := fun a b : ℝ≥0 => max (0+a+b) (0+b+a)
+  let both := fun a : ℝ≥0 => (0+0)+max a a
+  let recost := fun (i : ℕ) (old x w : ℝ≥0) => max old ((0+(i:ℝ≥0)*c)+(0+(x+w)))
+  let f := both (pair p p)
+  let y := recost 2 μ₀ f w₀
+  let f₁ := both (pair p y)
+  let z := recost 3 μ₁ f₁ w₁
+  let f₂ := both (max (pair p z) (0+y+y))
+  (![f,f₁,f₂],![p,y,z])
+
+/-- Close the numerical half-mean charge in the same three-stage book
+before choosing either exponent. No geometric rate or room is selected. -/
+def nativeRegisteredTwoTierLoss (n r m : ℕ) (count : ℝ≥0) : Fin 3 → ℝ :=
+  let d := nativeGridFeedbackDepth n r
+  let p := count + ((quarticFeedbackOrder m d : ℕ) : ℝ≥0)
+  let μ₁ : ℝ≥0 := ((8 * (quarticFeedbackBase m d 0 + 3) : ℕ) : ℝ≥0)
+  let first := nativeRegisteredReturnLossBook n r m p count 0 μ₁
+  let last := nativeRegisteredReturnLossBook n r m p count
+    (max (first.2 1) (p+(first.1 2/2+1))) (max (first.2 2) μ₁)
+  fun i => ((i.val+2:ℕ):ℝ)*(count:ℝ)+(last.1 i:ℝ)
+
+def nativeRegisteredTwoTierSampling (n r m : ℕ) (count : ℝ≥0) :
+    PhysicalFeedbackParameters n r :=
+  let loss := nativeRegisteredTwoTierLoss n r m count
+  physicalSamplingParameters n r (feedbackLossTotal Finset.univ loss)
+    (feedbackLossTotal_nonneg Finset.univ loss)
+
+theorem nativeRegisteredTwoTierLoss_count (n r m : ℕ) (count : ℝ≥0) :
+    (count:ℝ) ≤ feedbackLossTotal Finset.univ (nativeRegisteredTwoTierLoss n r m count) := by
+  have h := feedbackLossTotal_term Finset.univ (nativeRegisteredTwoTierLoss n r m count)
+    (i:=0) (Finset.mem_univ _)
+  apply le_trans _ h
+  unfold nativeRegisteredTwoTierLoss
+  simp only [Fin.val_zero,zero_add,Nat.cast_ofNat]
+  exact (show (count:ℝ) ≤ 2*(count:ℝ) by linarith only [count.property]).trans
+    (le_add_of_nonneg_right NNReal.coe_nonneg)
+
+/-- The pad buys the true aperture exponent, not a replacement angular
+dimension. Both losses refer to the same single early sampler. -/
+theorem nativeRegisteredTwoTierSampling_halo (n r m d aperture : ℕ) (hn : 1 ≤ n)
+    (exponent : {s:ℝ // 0<s}) (exponent_le : (exponent:ℝ) ≤ 1)
+    (count : ℝ≥0)
+    (paid : spectralCalibration n (d+6*n*(aperture+2)) exponent ≤ count) :
+    let P := nativeRegisteredTwoTierSampling n r m count
+    let haloLoss := (n:ℝ)*((aperture:ℝ)+2)*P.β
+    12*haloLoss < P.η-P.β ∧
+      12*haloLoss < (exponent:ℝ)*P.η-2*(d:ℝ)*P.β := by
+  intro P haloLoss
+  let loss := nativeRegisteredTwoTierLoss n r m count
+  let K := feedbackLossTotal Finset.univ loss
+  let nn : 0≤K := feedbackLossTotal_nonneg Finset.univ loss
+  have calibration : (36*(n:ℝ)+2*((d+6*n*(aperture+2):ℕ):ℝ))/(exponent:ℝ) ≤ K :=
+    (NNReal.coe_le_coe.mpr paid).trans (nativeRegisteredTwoTierLoss_count n r m count)
+  have gap := physicalSamplingParameters_spectral_gap n r K nn exponent exponent.property
+    (d+6*n*(aperture+2)) calibration
+  change 12*(n:ℝ)*(P.β+P.β+P.β) <
+    min (P.η-P.β) ((exponent:ℝ)*P.η-2*((d+6*n*(aperture+2):ℕ):ℝ)*P.β) at gap
+  have mixed := (lt_min_iff.mp gap).2
+  push_cast at mixed
+  have hn' : (1:ℝ) ≤ (n:ℝ) := by exact_mod_cast hn
+  have b := P.beta_pos
+  have a : 0 ≤ ((d:ℝ)*P.β) := mul_nonneg (Nat.cast_nonneg _) b.le
+  have c : 0 ≤ ((36*(n:ℝ)-1)*P.β) := mul_nonneg (by linarith only [hn']) b.le
+  have upper := mul_le_mul_of_nonneg_right exponent_le P.eta_pos.le
+  dsimp only [haloLoss]
+  constructor <;> nlinarith only [mixed,a,c,upper,b]
+
+#print axioms nativeRegisteredTwoTierLoss_count
+#print axioms nativeRegisteredTwoTierSampling_halo
+
 /-- The complete three-stage finite loss inventory is known before
 either sampling exponent or the amplitude is chosen. -/
 def nativeGridParameterLoss (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
