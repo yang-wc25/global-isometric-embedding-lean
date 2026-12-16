@@ -15823,6 +15823,8 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
     (collar:∀ i:↥E₀.labels,Metric.ball (R i.val).center (8*(u:ℝ))⊆
       CenteredGaussianMenu.sourceInterior site (owner i.val))
     (sheets slots:ℕ) (counted:∀ i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (plantOrder degree:ℕ) (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
+    (shape:∀i,(R i.val).packet.arity=fun j↦arity i j+1)
     (family:Fin levels→PhysicalBand n M)
     (m N J:ℕ) (grade:4≤N) (order:N≤J)
     (meshLoss:(n:ℝ)*par.β≤par.η) (pitch:par.β≤par.η)
@@ -15846,6 +15848,15 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
     let support:=fun (i:Fin levels) (a:Station i)↦if keep i a then
       (site.chart (own i a)).symm '' Metric.closedBall (center i a) (halo i) else ∅
     let b:=fun i:Fin levels↦registeredPrimaryWidth (d i)
+    ∀ packets:∀ i:Fin levels,∀ a:Station i,RadialFixedMomentPacket (arity a.1) degree slots,
+    let ξ:=fun i (a:Address i)↦
+      let P:=(R a.1.1.val).packet
+      let atoms:=E₀.radialSiteMomentAtoms R plantOrder a.1.1 (arity a.1.1) (shape a.1.1) (packets i a.1)
+      let j:=a.1.2.1
+      let c:=center i a.1
+      let t:=P.key j (atoms.point a.2)
+      let field:=P.original j
+      field.frequency (c,field.offset c+P.samplingRadius • t.val)
     let nativeUnit:ℝ≥0:=(Real.sqrt occupancy*((1+(2:ℝ)^(J+1)*(2*freq))*(lift*
       (∑ p:Fin (ℓ+1),solution p*(registeredFineValues fee 1 par.η
         (7*(blockExponent stage/5120)) initial) p.val)))).toNNReal
@@ -15874,8 +15885,7 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
       |Real.sqrt h|*(∑ i,a i)≤h^(17/8:ℝ)/2) →
     (∀ a:Fin levels→ℝ,(∀ i,a i≤motionCap)→
       |Real.sqrt h|*(∑ i,a i)≤h^(1/2-1/40:ℝ)) →
-    ∀ (ξ:∀ i,Address i→StrongDual ℝ X)
-      (mag:∀ i,Address i→ℝ) (F D:∀ i,Address i→ℕ→M→Y),
+    ∀ (mag:∀ i,Address i→ℝ) (F D:∀ i,Address i→ℕ→M→Y),
     (∀ i a,keep i a.1→
       ‖ξ i a‖≤freq ∧ 0≤mag i a ∧ (mag i a)^2≤occupancy*h^(-((n:ℝ)*par.β)) ∧
       (replacement i a).realField (slot i a)=∑ j∈Finset.range (ℓ+1),mag i a • F i a j ∧
@@ -15889,8 +15899,20 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
     QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt h)
       site.σ h site.δ 1 1 {U.weight} ∧
     U.weight.mean=0 ∧ (∀a,U.label a=Finsupp.single (.inl a.val) 1) ∧
-    ∃ (phase:Key→M→ℝ) (wave:Key→ℝ) (cover:MixedPrimaryCover (site.withMaterialPhases phase wave) U),
-      (∀ a,cover.primary a=.inl a.val ∧ wave (.inl a.val)=U.weight.wavelength a) ∧
+    ∃ (index:∀ i,Fin (family i).count≃Address i)
+      (phase:Key→M→ℝ) (wave:Key→ℝ) (cover:MixedPrimaryCover (site.withMaterialPhases phase wave) U),
+      (∀ i,∃ size:(family i).count=Fintype.card (Address i),
+        index i=(finCongr size).trans (Fintype.equivFin (Address i)).symm) ∧
+      (∀ i a,(family i).primary.realPosition a=(replacement i (index i a)).realField (slot i (index i a)) ∧
+        (family i).primary.imagPosition a=(replacement i (index i a)).imagField (slot i (index i a))) ∧
+      (∀ a,let v:=PhysicalBand.read family a
+        let p:=index v.1 v.2
+        let e:=site.chart (cover.source a)
+        cover.primary a=.inl a.val ∧ cover.source a=own v.1 p.1 ∧
+        cover.body a=(if keep v.1 p.1 then Metric.closedBall (center v.1 p.1) (halo v.1) else ∅) ∧
+        wave (.inl a.val)=U.weight.wavelength a ∧
+        ∃ B:Set X,IsOpen B ∧ cover.body a⊆B ∧ B⊆e.target ∧
+          EqOn (phase (.inl a.val)∘(e.symm:X→M)) (fun y↦ξ v.1 p (y-center v.1 p.1)) B) ∧
       (∀ a,(site.chart (cover.source a)).symm '' cover.body a⊆site.window (cover.source a)) ∧
       cover.countRate≤count.coefficient ∧ (cover.loss:ℝ)≤(count.loss:ℝ)*(par.β+par.η) ∧
       ∀ y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→
@@ -15898,13 +15920,13 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
       let v:OffsetPos:=⟨Real.sqrt (h^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       (site.withMaterialPhases phase wave).observedVelocityWindow U o N v book (par.β+par.η) 0 z := by
   classical
-  intro h d step Station Address own center keep halo support b nativeUnit cap thin short
+  intro h d step Station Address own center keep halo support b packets ξ nativeUnit cap thin short
   intro replacement slot imag retained clock held error value signedCap motionCap errorNN signed motion
-  intro signedSum motionSum paySigns payMotion ξ mag F D actual U
+  intro signedSum motionSum paySigns payMotion mag F D actual U
   have component:=native_scheduled_component_after_guarded_mean (stage:=stage) site m family replacement slot imag
     retained d clock error value errorNN signed motion signedCap motionCap signedSum motionSum paySigns payMotion
   refine ⟨component,rfl,fun _↦rfl,?_⟩
-  obtain ⟨index,oldCover,_,same,data,countEq,lossEq⟩:=
+  obtain ⟨index,oldCover,canonical,same,data,countEq,lossEq⟩:=
     E₀.charged_scheduled_total_cover_after_guarded_mean R par u bumps whole collar sheets slots counted family
       other later thin replacement slot imag retained clock held
   let C:MixedPrimaryCover site U :=
@@ -15949,9 +15971,13 @@ theorem ReachedGaussianPartition.charged_scheduled_component_and_velocity
   let phase:=scheduledChargedPhaseRegister src other
   let wave:=scheduledChargedWaveRegister (fun a:Fin U.weight.count↦d (node a).1) later
   let cover:=scheduledCoverAtPhases C phase wave
-  refine ⟨phase,wave,cover,?_,window,countPaid,lossPaid,?_⟩
-  · intro a
-    exact ⟨(data a).1,(scheduledChargedWaveRegister_at _ later a).trans (data a).2.2.2.2.symm⟩
+  refine ⟨index,phase,wave,cover,canonical,same,?_,window,countPaid,lossPaid,?_⟩
+  · intro a t p e
+    obtain ⟨_,buf,opened,contains,inside,mark⟩:=
+      (scheduledChargedCover_phase_windows C c f (fun a↦d (node a).1) compact target other later).2.2.2 a
+    exact ⟨(data a).1,(data a).2.1,(data a).2.2.1,
+      (scheduledChargedWaveRegister_at _ later a).trans (data a).2.2.2.2.symm,
+      buf,opened,contains,inside,mark⟩
   have widths (i:Fin levels):(d i:ℝ)=Real.sqrt (h^(blockExponent stage+
       2*CriticalEmbedding.Feedback.stepExponent par levels*i.val)):=rfl
   apply native_scheduled_velocity_after_guarded_mean site par family
