@@ -11523,7 +11523,13 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
     (physicalAdmitted:∀i:↥E₀.labels,∀a,E₀.admitsBand R order physicalPar xPhys site.amplitude i a)
     (ℓ:ℕ) (fee solution:Fin (ℓ+1)→ℝ) (feeNN:∀q,0≤fee q) (solNN:∀q,0≤solution q)
     (initial P₀ nominal firstCost projectionCost freq:ℝ)
-    (init:0≤initial) (p0:0≤P₀) (nomNN:0≤nominal) (f0:0≤firstCost) (pr0:0≤projectionCost) :
+    (init:0≤initial) (p0:0≤P₀) (nomNN:0≤nominal) (f0:0≤firstCost) (pr0:0≤projectionCost)
+    {BIdx F₀:Type*} [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
+    (dual:Module.Basis BIdx ℝ (StrongDual ℝ X)) (basis:Module.Basis BIdx ℝ F₀)
+    (phase:Key→M→ℝ) (wave:Key→ℝ) (gradeOut ν₀:ℕ) (rates:Fin 3→MixedInverseRates)
+    (normalBook:NativeGridSeedCosts) (loss:(normalBook.mean 0).loss=0)
+    (rowFee frameFee inverseFee:ℝ) (inverseNN:0≤inverseFee)
+    (normalFee:Fin(p+1)→ℝ) (normalNN:∀j,0≤normalFee j) :
     let d:{v:ℝ//0<v}:=⟨Real.sqrt (site.amplitude^xPhys),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let prim:=fun i:↥E₀.labels=>E₀.chargedGridPrimaryFrom R first order p scalar par band i (d:ℝ) step
     let atoms:=fun i l=>E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
@@ -11580,6 +11586,28 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
         (∀ y∈O a.1,
           ‖F a 0 (e.symm y)-α y • plainF a (e.symm y)‖≤projectionCost*(d:ℝ)^2*h₀^(blockExponent stage/1024) ∧
           ‖D a 0 (e.symm y)-α y • plainD a (e.symm y)‖≤projectionCost*(d:ℝ)^2*h₀^(blockExponent stage/1024))) →
+    let Jm:=quarticFeedbackBase gradeOut (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc+2
+    let v₀:OffsetPos:=⟨Real.sqrt (site.amplitude^blockExponent stage),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let count:=∑o:L,Fintype.card (installedBank.Label o true)
+    let ampMean:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (Jm+2)
+    let primaryFee:=fun j:Fin(p+1)=>(1+mass*|(fees j.val).2|)*nativeMaterialCoefficientPrice n count
+      (Jm+1) 0 ampMean mass joint rate value positive
+    let lift:=(max 1 ((v₀:ℝ)/(v:ℝ)))^(Jm+1)
+    Jm+1+p≤J →
+    (∀i:↥E₀.labels,WeightedJetBound (Jm+1) v₀ (E₀.equation R i).domain
+      (E₀.equation R i).row rowFee) →
+    (∀i:↥E₀.labels,WeightedJetBound (Jm+1) v₀ (E₀.equation R i).domain
+      (E₀.equation R i).frame frameFee) →
+    (∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
+      FullMetricRowJetPrice ((E₀.equation R i).metric z) ν₀ inverseFee ((E₀.equation R i).row z)) →
+    (∀k≤J,∀i:↥E₀.labels,WeightedJetBound (J-k) v (E₀.equation R i).domain
+      (fun z=>(v:ℝ)^k • (E₀.sharedTargetsFrom R first order scalar k).chartRead i z) (fees k).1) →
+    (∀ (j:Fin(p+1)) (i:↥E₀.labels),
+      originalMeanGeometryFee (h:=qFrame) (E₀.equation R i).stress Jm rowFee frameFee inverseFee*
+        (((2:ℝ)^(Jm+1)*(2^(Jm+1)*ampMean*ampMean)*(fees j.val).1+
+          ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)*lift)≤normalFee j) →
+    (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site Jm:ℝ)*
+      (∑j:Fin(p+1),normalFee j)≤((normalBook.mean 0).coefficient:ℝ)*site.δ^(-1:ℝ) →
     ∀(total:ℝ),0<total → 3*εobs*h^(9/8:ℝ)+changeFee≤total →
     ∃ (replacement:Address→QuarticWeight n M) (slot:∀a,Fin (replacement a).count)
       (imag:∀a,ContMDiff IM 𝓘(ℝ,Y) ∞ ((replacement a).imagField (slot a))),
@@ -11592,13 +11620,16 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
       let mean:=E₀.triangleMeanFrom R first order p scalar (d:ℝ)
       let P:=chargedReturnedBand replacement slot imag mean
       (finiteNormalMean Finset.univ (E₀.retunedMeanFields R first order p scalar (d:ℝ))).field=P.normal.field ∧
+      Nonempty (SpatialNormalMeanSources (q:=qFrame) j₀ dual basis site phase wave stage gradeOut rates normalBook
+        (0:Fin 2).castSucc (Fintype.card (Fin(p+1)×↥E₀.labels)) (E₀.retunedMeanFields R first order p scalar (d:ℝ)) 0) ∧
       PhysicalBand.Priced site (P.defect site first.tensorField) N d total ∧
       ∃ next:ReachedGaussianTarget R E₀,
         next.tensorField=PhysicalBand.renormalize (P.defect site first.tensorField) total ∧
         PhysicalBand.Priced site next.tensorField N d 1 := by
   classical
   intro d prim atoms ix Station nativeAtoms Address original h₀ b center owner keep O halo support jac k A scale
-    returnFee H budget changeFee mag short thin F D plainF plainD nodes total totalPos spent
+    returnFee H budget changeFee mag short thin F D plainF plainD nodes
+    Jm v₀ count ampMean primaryFee lift meanOrder meanRows meanFrame meanInverse targets meanCosts meanBudget total totalPos spent
   have dWidth:(d:ℝ)≤Real.sqrt (h₀^blockExponent stage):=
     Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small coarse)
   have dPrev:(d:ℝ)≤v:=by simpa only [clock] using within
@@ -11621,7 +11652,17 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.retuned_signed_
       apply (sq_le_sq₀ d.property.le b.property.le).mp
       rw [show (b:ℝ)^2=2*(d:ℝ)^2 from registeredPrimaryWidth_sq d]
       linarith only [sq_nonneg (d:ℝ)]) changeFee total totalPos gram spent
-  refine ⟨replacement,slot,imag,fun a=>⟨(fields a).1,(fields a).2.1,(fields a).2.2.2⟩,held⟩
+  have sourcePair (i:↥E₀.labels) (j:Fin(p+1)):=
+    E₀.retuned_triangle_material_source_pair R first order p Jm J meanOrder scalar i j
+      w v withinRoom (withinRoom.trans one) bumps siteSmall count (counted i.val) (values i.val).1 rate value mass joint
+      positive (values i.val).2.1 massOne fees (values i.val).2.2.1 (values i.val).2.2.2 (gaussian i)
+      ⟨targets j.val (by have hj:=j.isLt;omega) i,fun a=>sources j.val (by have hj:=j.isLt;omega) i a⟩
+  have meanSource:=E₀.retuned_triangle_normal_sources R dual basis phase wave first stage gradeOut order p ν₀
+    scalar rates normalBook w v d d.property.le bumps siteSmall rowFee frameFee inverseFee inverseNN
+    (fun j=>(fees j.val).1) primaryFee normalFee normalNN withinRoom dPrev loss meanRows meanFrame meanInverse
+    (fun j i=>(sourcePair i j).1) (fun j i=>(sourcePair i j).2) meanCosts meanBudget
+  refine ⟨replacement,slot,imag,fun a=>⟨(fields a).1,(fields a).2.1,(fields a).2.2.2⟩,
+    held.1,meanSource,held.2.1,held.2.2⟩
 
 /-- Close the measured profile recurrence at each occupied address of the
 actual joint positive draw. The inverse bound is prepaid on the original
