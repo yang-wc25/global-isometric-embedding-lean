@@ -134,6 +134,46 @@ theorem final_price (site : Site) (T : Tensor) (N : ℕ) (d : Pos)
 /-- Local prices are for an arbitrary normalized *global* tensor at
 the preceding width. The same physical band has to pass the remaining
 tests and produce the next tensor. -/
+/-- The actual first step is at the prescribed demand. Later steps run
+on the normalized defect of the already chosen predecessor. -/
+theorem realize_bands_from_origin {depth : ℕ} (positive : 0 < depth) (site : Site)
+    (r : ℝ) (pos : 0 < r) (C : ℝ)
+    (order : Fin (depth+1) → ℕ) (width : Fin (depth+1) → Pos)
+    (keep : Fin depth → Tensor → PhysicalBand n M → Prop)
+    (initial : Priced site site.demand (order 0) (width 0) C)
+    (step : ∀ i : Fin depth, ∀ T : Tensor,
+      (i.val=0 → T=site.demand) →
+      Priced site T (order i.castSucc) (width i.castSucc) (if i.val = 0 then C else 1) →
+      ∃ P : PhysicalBand n M, keep i T P ∧
+        Priced site (P.defect site T) (order i.succ) (width i.succ) r) :
+    ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
+    T 0 = site.demand ∧
+    (∀ i, Priced site (T i) (order i) (width i) (if i.val = 0 then C else 1)) ∧
+    (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+    (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+    Priced site (T (Fin.last depth)) (order (Fin.last depth)) (width (Fin.last depth)) 1 := by
+  let State := fun i : Fin (depth+1) =>
+    {T : Tensor // (i.val=0 → T=site.demand) ∧
+      Priced site T (order i) (width i) (if i.val = 0 then C else 1)}
+  have run (i : Fin depth) (state : State i.castSucc) :=
+    step i state.val state.property.1 state.property.2
+  choose band charge using run
+  let next := fun (i : Fin depth) (state : State i.castSucc) =>
+    (⟨renormalize ((band i state).defect site state.val) r,by
+      refine ⟨fun bad ↦ (Nat.succ_ne_zero i.val bad).elim,?_⟩
+      simp only [Fin.val_succ,Nat.succ_ne_zero,if_false]
+      exact reduce_price _ _ _ _ _ pos (charge i state).2⟩ : State i.succ)
+  let seq := Fin.induction (motive:=State) ⟨site.demand,fun _↦rfl,by simpa using initial⟩ next
+  let T := fun i => (seq i).val
+  let family := fun i : Fin depth => band i (seq i.castSucc)
+  refine ⟨T,family,rfl,(fun i => (seq i).property.2),fun i => (charge i (seq i.castSucc)).1,?_,?_⟩
+  · intro i
+    change (seq i.succ).val = (next i (seq i.castSucc)).val
+    simp only [seq,Fin.induction_succ]
+  · simpa only [Fin.val_last,positive.ne',if_false] using (seq (Fin.last depth)).property.2
+
+#print axioms realize_bands_from_origin
+
 theorem realize_bands {depth : ℕ} (positive : 0 < depth) (site : Site)
     (r : ℝ) (pos : 0 < r) (C : ℝ)
     (order : Fin (depth+1) → ℕ) (width : Fin (depth+1) → Pos)
@@ -148,23 +188,9 @@ theorem realize_bands {depth : ℕ} (positive : 0 < depth) (site : Site)
     (∀ i, Priced site (T i) (order i) (width i) (if i.val = 0 then C else 1)) ∧
     (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
     (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
-    Priced site (T (Fin.last depth)) (order (Fin.last depth)) (width (Fin.last depth)) 1 := by
-  let State := fun i : Fin (depth+1) =>
-    {T : Tensor // Priced site T (order i) (width i) (if i.val = 0 then C else 1)}
-  have run (i : Fin depth) (state : State i.castSucc) := step i state.val state.property
-  choose band charge using run
-  let next := fun (i : Fin depth) (state : State i.castSucc) =>
-    (⟨renormalize ((band i state).defect site state.val) r,by
-      simp only [Fin.val_succ,Nat.succ_ne_zero,if_false]
-      exact reduce_price _ _ _ _ _ pos (charge i state).2⟩ : State i.succ)
-  let seq := Fin.induction (motive:=State) ⟨site.demand,by simpa using initial⟩ next
-  let T := fun i => (seq i).val
-  let family := fun i : Fin depth => band i (seq i.castSucc)
-  refine ⟨T,family,rfl,(fun i => (seq i).property),fun i => (charge i (seq i.castSucc)).1,?_,?_⟩
-  · intro i
-    change (seq i.succ).val = (next i (seq i.castSucc)).val
-    simp only [seq,Fin.induction_succ]
-  · simpa only [Fin.val_last,positive.ne',if_false] using (seq (Fin.last depth)).property
+    Priced site (T (Fin.last depth)) (order (Fin.last depth)) (width (Fin.last depth)) 1 :=
+  realize_bands_from_origin positive site r pos C order width keep initial
+    (fun i T _ paid↦step i T paid)
 
 #print axioms realize_bands
 

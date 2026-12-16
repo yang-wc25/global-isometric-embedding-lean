@@ -84,7 +84,8 @@ private theorem first_mean_at_booked_input_widths
     ((N+3:ℕ):ℝ≥0) * (cost.mean 0).coefficient ≤ cost.meanMovement 0 →
     1 ≤ (cost.meanError 0:ℝ) → r ≤ 1/2 → N ≤ order (Fin.last depth) →
     Priced site site.demand (order 0) v C →
-    (∀ i : Fin depth, ∀ T : Tensor, Priced site T (order i.castSucc) (d i.castSucc)
+    (∀ i : Fin depth, ∀ T : Tensor, (i.val=0 → T=site.demand) →
+      Priced site T (order i.castSucc) (d i.castSucc)
         (if i.val = 0 then C else 1) →
       ∃ P : PhysicalBand n M, keep i T P ∧
         Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2)) ∧
@@ -102,9 +103,9 @@ private theorem first_mean_at_booked_input_widths
   let occupied := fun (i : Fin depth) (T : Tensor) (P : PhysicalBand n M) => keep i T P ∧
     Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2))
   obtain ⟨T,family,first,_,good,eq,terminal⟩ :=
-    realize_bands positive site r rp C order d occupied (head.symm ▸ initial) (by
-      intro i Q inRange
-      obtain ⟨P,hp,sp,result⟩ := step i Q inRange
+    realize_bands_from_origin positive site r rp C order d occupied (head.symm ▸ initial) (by
+      intro i Q birth inRange
+      obtain ⟨P,hp,sp,result⟩ := step i Q birth inRange
       exact ⟨P,⟨hp,sp⟩,result⟩)
   refine ⟨T,family,first,(fun i => (good i).1),eq,?_⟩
   intro U phase' tune' V Z
@@ -172,13 +173,65 @@ theorem first_mean_by_refinement
     rw [width]
     exact (band_range par positive site.positive site.small depth le_rfl).2.1
   exact first_mean_at_booked_input_widths (q:=q) (m:=m) stress dual basis site rates cost positive enough
-    order C keep d head fine width loss reserve margin small last initial step
+    order C keep d head fine width loss reserve margin small last initial
+    (fun i T _ paid↦step i T paid)
 
 /-- In the adaptive read of the already elected band family, the
 current correction runs at physical width dᵢ but its input tensor was
 paid at the preceding dᵢ₋₁. In particular, the exact output defect price
 at dᵢ becomes the next input without pretending a price at dᵢ₊₁
 controls its positive density at the same scale. -/
+theorem first_mean_by_predecessor_refinement_from_origin
+    {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (positive : 0 < depth) (enough : (9/8:ℝ) ≤ (blockExponent stage/4096)*depth)
+    (order : Fin (depth+1) → ℕ) (C : ℝ)
+    (keep : Fin depth → Tensor → PhysicalBand n M → Prop) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := pricedGridParameters (κ:=Key) (q:=q) stress dual basis site.atlas win stage m rates cost
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
+    let h := site.amplitude
+    let r := h^(blockExponent stage/4096)
+    let s := fun i : Fin depth => r^i.val
+    let v : Pos := ⟨Real.sqrt (h^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := fun i : Fin (depth+1) => (⟨bandWidth par depth h (i.val-1),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+    site.exponent = blockExponent stage + 2*par.β →
+    (cost.mean 0).loss = 0 →
+    ((N+3:ℕ):ℝ≥0) * (cost.mean 0).coefficient ≤ cost.meanMovement 0 →
+    1 ≤ (cost.meanError 0:ℝ) → r ≤ 1/2 → N ≤ order (Fin.last depth) →
+    Priced site site.demand (order 0) v C →
+    (∀ i : Fin depth, ∀ T : Tensor, (i.val=0 → T=site.demand) →
+      Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val = 0 then C else 1) →
+      ∃ P : PhysicalBand n M, keep i T P ∧
+        Nonempty (LocalNormals S site P (N+2) v (((cost.mean 0).coefficient:ℝ)/2)) ∧
+        Priced site (P.defect site T) (order i.succ) (d i.succ) r) →
+    ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
+      T 0 = site.demand ∧
+      (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+      (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+      let U := total family s
+      ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
+        Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
+          stage m rates cost U V Z (0:Fin 2).castSucc) := by
+  intro win par N h r s v d width loss reserve margin small last initial step
+  have head : d 0 = v := Subtype.ext (band_endpoints (h:=h) par positive).1
+  have fine : site.δ ≤ (d (Fin.last depth):ℝ) := by
+    unfold MixedPhysicalSite.δ
+    rw [width]
+    exact (band_range par positive site.positive site.small (depth-1) (Nat.sub_le _ _)).2.1
+  exact first_mean_at_booked_input_widths (q:=q) (m:=m) stress dual basis site rates cost positive enough
+    order C keep d head fine width loss reserve margin small last initial step
+
+#print axioms first_mean_by_predecessor_refinement_from_origin
+
 theorem first_mean_by_predecessor_refinement
     {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -217,15 +270,11 @@ theorem first_mean_by_predecessor_refinement
       let U := total family s
       ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
         Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
-          stage m rates cost U V Z (0:Fin 2).castSucc) := by
-  intro win par N h r s v d width loss reserve margin small last initial step
-  have head : d 0 = v := Subtype.ext (band_endpoints (h:=h) par positive).1
-  have fine : site.δ ≤ (d (Fin.last depth):ℝ) := by
-    unfold MixedPhysicalSite.δ
-    rw [width]
-    exact (band_range par positive site.positive site.small (depth-1) (Nat.sub_le _ _)).2.1
-  exact first_mean_at_booked_input_widths (q:=q) (m:=m) stress dual basis site rates cost positive enough
-    order C keep d head fine width loss reserve margin small last initial step
+          stage m rates cost U V Z (0:Fin 2).castSucc) :=
+  fun width loss reserve margin small last initial step ↦
+    first_mean_by_predecessor_refinement_from_origin (q:=q) (m:=m) stress dual basis site rates cost
+      positive enough order C keep width loss reserve margin small last initial
+      (fun i T _ paid↦step i T paid)
 
 #print axioms first_mean_by_predecessor_refinement
 
@@ -310,6 +359,89 @@ theorem priced_defect_of_retained_normal
 return at the executed clocks. Each step consumes the exact previous
 target at its earlier width, stores the local normal sources, and only
 then passes the current defect to the verified telescope. -/
+theorem first_mean_by_native_return_transitions_from_origin
+    {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (site : Site)
+    (rates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (positive : 0 < depth) (enough : (9/8:ℝ) ≤ (blockExponent stage/4096)*depth)
+    (order : Fin (depth+1) → ℕ) (C : ℝ)
+    (keep : Fin depth → Tensor → PhysicalBand n M → Prop)
+    (phase : Key → M → ℝ) (wave : Key → ℝ) (normalBook : Fin depth → NativeGridSeedCosts)
+    (bookLoss : ∀ i,((normalBook i).mean 0).loss = 0)
+    (bookPrice : ∀i,(((normalBook i).mean 0).coefficient:ℝ)≤((cost.mean 0).coefficient:ℝ)/2) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := pricedGridParameters (κ:=Key) (q:=q) stress dual basis site.atlas win stage m rates cost
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
+    let h := site.amplitude
+    let r := h^(blockExponent stage/4096)
+    let s := fun i : Fin depth => r^i.val
+    let v : Pos := ⟨Real.sqrt (h^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := fun i : Fin (depth+1) => (⟨bandWidth par depth h (i.val-1),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+    let executed := fun i : Fin depth => (⟨bandWidth par depth h i.val,
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+    site.exponent = blockExponent stage + 2*par.β →
+    (cost.mean 0).loss = 0 →
+    ((N+3:ℕ):ℝ≥0) * (cost.mean 0).coefficient ≤ cost.meanMovement 0 →
+    1 ≤ (cost.meanError 0:ℝ) → r ≤ 1/2 → N ≤ order (Fin.last depth) →
+    Priced site site.demand (order 0) v C →
+    (∀ i : Fin depth, ∀ T : Tensor, (i.val=0 → T=site.demand) →
+      Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val = 0 then C else 1) →
+      ∃ (P : PhysicalBand n M) (count : ℕ) (fields : Fin count → QuarticMeanField n M),
+        keep i T (withNormalFields P fields) ∧
+        (finiteNormalMean Finset.univ fields).field=P.normal.field ∧
+        Nonempty (SpatialNormalMeanSources (q:=q) stress dual basis site phase wave
+          stage m rates (normalBook i) (0:Fin 2).castSucc count fields 0) ∧
+        ∃ signed : idx→X→ChartForm X,
+          (∀ a, EqOn (chartTensorField (site.chart a) (P.defect site T).val)
+            (signed a) (site.chart a).target) ∧
+          (∀ a, ForcingJet (order i.succ) (executed i) (site.chart a).target (site.obs a)
+            (signed a) r)) →
+    ∃ T : Fin (depth+1) → Tensor, ∃ family : Fin depth → PhysicalBand n M,
+      T 0 = site.demand ∧
+      (∀ i : Fin depth, keep i (T i.castSucc) (family i)) ∧
+      (∀ i : Fin depth, Nonempty (LocalNormals S site (family i) (N+2) v
+        (((cost.mean 0).coefficient:ℝ)/2))) ∧
+      (∀ i : Fin depth, T i.succ = renormalize ((family i).defect site (T i.castSucc)) r) ∧
+      let U := total family s
+      ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
+        Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
+          stage m rates cost U V Z (0:Fin 2).castSucc) := by
+  intro win par N h r s v d executed width loss reserve margin small last initial returnAt
+  let fee : ℝ := ((cost.mean 0).coefficient:ℝ)/2
+  let keep' (i:Fin depth) (T:Tensor) (P:PhysicalBand n M) :=
+    keep i T P ∧ Nonempty (LocalNormals S site P (N+2) v fee)
+  have transition (i:Fin depth) (T:Tensor)
+      (birth : i.val=0 → T=site.demand)
+      (bought : Priced site T (order i.castSucc) (d i.castSucc)
+        (if i.val=0 then C else 1)) :
+      ∃ P : PhysicalBand n M, keep' i T P ∧
+        Nonempty (LocalNormals S site P (N+2) v fee) ∧
+        Priced site (P.defect site T) (order i.succ) (d i.succ) r := by
+    obtain ⟨P,count,fields,held,normal,sources,signed,read,jets⟩:=returnAt i T birth bought
+    have step := priced_defect_of_retained_normal (q:=q) stress dual basis site phase wave rates
+      (normalBook i) P T (executed i) r fee fields normal
+      (bookLoss i) (bookPrice i) sources signed read jets
+    have sameWidth : d i.succ = executed i := by
+      apply Subtype.ext
+      change bandWidth par depth h (i.val+1-1)=bandWidth par depth h i.val
+      rw [Nat.add_sub_cancel]
+    refine ⟨withNormalFields P fields,⟨held,step.1⟩,step.1,?_⟩
+    rw [sameWidth]
+    exact step.2
+  obtain ⟨T,family,first,retained,recur,mean⟩:=
+    first_mean_by_predecessor_refinement_from_origin (q:=q) (m:=m) stress dual basis site rates cost positive
+      enough order C keep' width loss reserve margin small last initial transition
+  exact ⟨T,family,first,fun i=>(retained i).1,fun i=>(retained i).2,recur,mean⟩
+
+#print axioms first_mean_by_native_return_transitions_from_origin
+
 theorem first_mean_by_native_return_transitions
     {q stage depth : ℕ} {J F : Type*} {S : Type} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -362,32 +494,11 @@ theorem first_mean_by_native_return_transitions
       let U := total family s
       ∀ (phase' : Key → M → ℝ) (tune' : Key → ℝ) (V Z : Weight),
         Nonempty (MaterialGridMeanData (q:=q) stress dual basis site phase' tune'
-          stage m rates cost U V Z (0:Fin 2).castSucc) := by
-  intro win par N h r s v d executed width loss reserve margin small last initial returnAt
-  let fee : ℝ := ((cost.mean 0).coefficient:ℝ)/2
-  let keep' (i:Fin depth) (T:Tensor) (P:PhysicalBand n M) :=
-    keep i T P ∧ Nonempty (LocalNormals S site P (N+2) v fee)
-  have transition (i:Fin depth) (T:Tensor)
-      (bought : Priced site T (order i.castSucc) (d i.castSucc)
-        (if i.val=0 then C else 1)) :
-      ∃ P : PhysicalBand n M, keep' i T P ∧
-        Nonempty (LocalNormals S site P (N+2) v fee) ∧
-        Priced site (P.defect site T) (order i.succ) (d i.succ) r := by
-    obtain ⟨P,count,fields,held,normal,sources,signed,read,jets⟩:=returnAt i T bought
-    have step := priced_defect_of_retained_normal (q:=q) stress dual basis site phase wave rates
-      (normalBook i) P T (executed i) r fee fields normal
-      (bookLoss i) (bookPrice i) sources signed read jets
-    have sameWidth : d i.succ = executed i := by
-      apply Subtype.ext
-      change bandWidth par depth h (i.val+1-1)=bandWidth par depth h i.val
-      rw [Nat.add_sub_cancel]
-    refine ⟨withNormalFields P fields,⟨held,step.1⟩,step.1,?_⟩
-    rw [sameWidth]
-    exact step.2
-  obtain ⟨T,family,first,retained,recur,mean⟩:=
-    first_mean_by_predecessor_refinement (q:=q) (m:=m) stress dual basis site rates cost positive
-      enough order C keep' width loss reserve margin small last initial transition
-  exact ⟨T,family,first,fun i=>(retained i).1,fun i=>(retained i).2,recur,mean⟩
+          stage m rates cost U V Z (0:Fin 2).castSucc) :=
+  fun width loss reserve margin small last initial returnAt ↦
+    first_mean_by_native_return_transitions_from_origin (q:=q) (m:=m)
+      stress dual basis site rates cost positive enough order C keep phase wave normalBook bookLoss bookPrice
+      width loss reserve margin small last initial (fun i T _ paid↦returnAt i T paid)
 
 #print axioms first_mean_by_native_return_transitions
 
