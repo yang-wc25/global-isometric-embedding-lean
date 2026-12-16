@@ -73,14 +73,14 @@ theorem broad_native_visit_power (par : PhysicalFeedbackParameters n stage)
     let ℓ := 2*nativeGridFeedbackDepth n stage+1
     2 ≤ (-par.η+7*(blockExponent stage/5120))*((ℓ+1:ℕ):ℝ) := by
   intro ℓ
-  let D := nativeGridFeedbackDepth n stage
+  let depth₀ := nativeGridFeedbackDepth n stage
   have spent := (nativeGridFeedbackDepth_spec n stage).1
-  change 4 < ((D+1:ℕ):ℝ)*physicalFeedbackMargin stage at spent
+  change 4 < ((depth₀+1:ℕ):ℝ)*physicalFeedbackMargin stage at spent
   have price : physicalFeedbackMargin stage/4 ≤ -par.η+7*(blockExponent stage/5120) := by
     unfold physicalFeedbackMargin
     linarith only [smallAngle,blockExponent_pos stage]
-  have total := mul_le_mul_of_nonneg_right price (Nat.cast_nonneg (D+1))
-  change 2 ≤ (-par.η+7*(blockExponent stage/5120))*((2*D+1+1:ℕ):ℝ)
+  have total := mul_le_mul_of_nonneg_right price (Nat.cast_nonneg (depth₀+1))
+  change 2 ≤ (-par.η+7*(blockExponent stage/5120))*((2*depth₀+1+1:ℕ):ℝ)
   push_cast at spent total ⊢
   nlinarith only [spent,total]
 
