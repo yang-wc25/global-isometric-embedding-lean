@@ -4249,7 +4249,7 @@ theorem MaterialHaarRoom.exists_wide_w1_profile_callback_of_tape
   obtain ⟨secBound,realTape⟩ := tape
   obtain ⟨packed,_,_,_,_,_,_,_,_,_⟩ := (history_fine_masks n ℓ need).choose_spec.2
     (fun _ ↦ need) (fun _ ↦ le_rfl) c d (h^par.β) bp β1
-  obtain ⟨src,A,B,a,z,srcZero,zero,start,_,ab,evolves,readback,recipe⟩ :=
+  obtain ⟨src,A,B,a,z,srcZero,zero,start,_,ab,evolves,readback,recipe,_⟩ :=
     realTape ℓ b (registeredPrimaryScale b) O op (visible.trans P.inDomain) geo.smooth geo.immersion
       χ (fun p ↦ contDiffOn_univ.mp (χjets p).smooth) packed (fun p ↦ (χwide p).trans inside)
   let T := (4:ℝ)^pTail*h^((pTail:ℝ)*par.β)
@@ -4639,6 +4639,7 @@ theorem ReachedGaussianPartition.first_material_return_tape
     (j : Fin (R i.val).packet.count) (c : ↥(R i.val).active) (d : OffsetPos)
     (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l : Fin atoms.count)
     (unit : site.amplitude≤1)
+    (std : (R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
     (inverse : ℕ→ℕ→Finset (ℕ×ℕ)) (abCost : ℕ→ℕ→ℝ) {O : Set X}
     (op : IsOpen O) (visible : O ⊆ (R i.val).packet.window) :
     let P := (R i.val).packet
@@ -4675,7 +4676,9 @@ theorem ReachedGaussianPartition.first_material_return_tape
     ‖(mass:ℂ)*registeredPrimaryScale b‖=mass*(b:ℝ)^3/4 ∧
     (∀ p<nVisits,∀z∈tsupport (weighted p),weighted (p+1) z=1) ∧
     ∃ (src : Fin (nVisits+2)→SchwartzMap X (K→L[ℝ]ℂ))
-      (A D : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X)),
+      (A D : ℕ→SchwartzMap X ℂ) (a z : ℕ→SchwartzMap X (StrongDual ℝ X))
+      (plain : SchwartzMap X (K→L[ℝ]ℂ)),
+      (∀ y q,plain y q= -P.ordinaryDoubleKernelRemainder j c.val y t q b (A 0) (D 0) (a 0) (z 0) (χ 0)) ∧
       src 0=0 ∧ D 0=0 ∧
       (∀ y,A 0 y=registeredPrimaryScale b *
         (physicalSchwartzChirp 2 0 B y*(Real.exp (-Q y y):ℂ))) ∧
@@ -4720,11 +4723,20 @@ theorem ReachedGaussianPartition.first_material_return_tape
     (history_fine_masks n nVisits need).choose_spec.2 (fun _↦need) (fun _↦le_rfl) c.val d (h^par.β) bp bs
   obtain ⟨support,regWeighted,compactWeighted,heldWeighted,nestedWeighted⟩ :=
     first_material_history_mask_receipts α χ regA reg compact held nVisits nested
-  obtain ⟨src,A,D,a,z,zero,negative,initial,kept,priced,evolves,readback,recipe⟩ :=
+  obtain ⟨src,A,D,a,z,zero,negative,initial,kept,priced,evolves,readback,recipe,solved⟩ :=
     series nVisits b (registeredPrimaryScale b) O op (visible.trans P.inDomain) regG imm
       weighted regWeighted compactWeighted heldWeighted
+  have firstSolved (y : X) (q : K) :
+      P.ordinaryKernelAction j c.val t 2 (A 0) (D 0) y q+
+        Complex.I*2*((mixedStressPencil N.stress (N.row c.val) ξ (a 0 y) q : ℂ)+
+          Complex.I*(mixedStressPencil N.stress (N.row c.val) ξ (z 0 y) q : ℂ))=0 := by
+    have eq : (0:Fin (nVisits+1)).castSucc=(0:Fin (nVisits+2)) := Fin.ext rfl
+    simpa only [Fin.val_zero,eq,zero,SchwartzMap.zero_apply,ContinuousLinearMap.zero_apply] using
+      solved (0:Fin (nVisits+1)) y q
+  obtain ⟨plain,_,plainRead⟩ := P.ordinary_zero_input_residual_read std j c.val hc t b (A 0) (D 0)
+    (a 0) (z 0) (χ 0) (reg 0) (compact 0) O op (visible.trans P.inDomain) (held 0) regG imm firstSolved
   have nonnegative : 0≤mass := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  refine ⟨?_,nestedWeighted,src,A,D,a,z,zero,negative,initial,?_,recipe,
+  refine ⟨?_,nestedWeighted,src,A,D,a,z,plain,plainRead,zero,negative,initial,?_,recipe,
     fun p ↦ (kept p).trans (Set.preimage_mono (support p.val)),readback,?_,evolves,?_⟩
   · rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg nonnegative,
       show ‖registeredPrimaryScale b‖=(b:ℝ)^3/4 from native_ordinary_tape_physical_scale b]
@@ -5132,6 +5144,58 @@ theorem ReachedGaussianPartition.place_first_material_return
       Pi.zero_apply,smul_zero,zero_add,proj,ident,ContinuousLinearMap.id_apply] using a₂
 
 #print axioms ReachedGaussianPartition.place_first_material_return
+
+
+/-- Spend the first material visit against the same full profile budget,
+including lower scalar requests in the unweighted proxy rectangle. The
+cost of α is fixed before the state; the thin remainder is not estimated
+using a false monotonicity of individual Schwartz seminorms. -/
+theorem first_material_profile_budget
+    {K:Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (c:X) (d b:OffsetPos) (fit:(d:ℝ)≤(b:ℝ)) (need J k l:ℕ)
+    (jNeed:J≤need) (kJ:k≤J) (lJ:l≤J) (α:X→ℝ) (A Cplain Ccross T R budget:ℝ)
+    (amp:ForcingJet need b univ univ α A)
+    (pNN:0≤Cplain) (cNN:0≤Ccross) (tNN:0≤T) (rNN:0≤R) (bNN:0≤budget)
+    (plain actual:SchwartzMap X (K→L[ℝ] ℂ)) (cross:K→X→ℂ)
+    (same:∀ y q,actual y q=(α (c+(d:ℝ)•y):ℂ)*plain y q-cross q y)
+    (plainPaid:∀ k'≤k,∀ l'≤J,SchwartzMap.seminorm ℝ k' l' plain≤
+      Cplain*((d:ℝ)/b+T)*R*budget)
+    (paid:∀ y q,ContDiffAt ℝ l (cross q) y ∧
+      (1+‖y‖)^k*‖iteratedFDeriv ℝ l (cross q) y‖≤
+        (Ccross*((d:ℝ)/b)*R*budget)*‖q‖) :
+    SchwartzMap.seminorm ℝ k l actual≤
+      ((2:ℝ)^(2*need)*A*Cplain+Ccross)*((d:ℝ)/b+T)*R*budget := by
+  have an := amp.budget.2.1
+  have widthNN : 0≤(d:ℝ)/(b:ℝ) := div_nonneg d.property.le b.property.le
+  have plainNN := mul_nonneg (mul_nonneg (mul_nonneg pNN (add_nonneg widthNN tNN)) rNN) bNN
+  have crossNN := mul_nonneg (mul_nonneg (mul_nonneg cNN widthNN) rNN) bNN
+  have enough : ForcingJet J b univ univ α A :=
+    ⟨amp.smooth,amp.smooth.of_le (by simp),an,fun i hi x hx ↦ amp.budget.2.2 i (hi.trans jNeed) x hx⟩
+  have supPrice : ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain ≤
+      Cplain*((d:ℝ)/b+T)*R*budget := by
+    apply Seminorm.finset_sup_apply_le plainNN
+    intro q hq
+    rcases Finset.mem_Iic.mp hq with ⟨f,g⟩
+    exact plainPaid q.1 f q.2 g
+  have initial := first_material_outgoing_seminorm c d b fit J k l lJ α A enough
+    plain actual cross (Ccross*((d:ℝ)/b)*R*budget) crossNN same paid
+  apply initial.trans
+  have factor : (2:ℝ)^J*(2:ℝ)^k≤(2:ℝ)^(2*need) := by
+    rw [←pow_add]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  have plains : (2:ℝ)^J*A*((2:ℝ)^k*
+      ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain)≤
+      (2:ℝ)^(2*need)*A*(Cplain*((d:ℝ)/b+T)*R*budget) := by
+    calc
+      _ = ((2:ℝ)^J*(2:ℝ)^k)*A*
+        ((Finset.Iic (k,J)).sup (schwartzSeminormFamily ℝ X (K→L[ℝ] ℂ))) plain := by ring
+      _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right factor an) supPrice (apply_nonneg _ _) (by positivity)
+  have crossPrice : Ccross*((d:ℝ)/b)*R*budget≤Ccross*((d:ℝ)/b+T)*R*budget :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right tNN) cNN) rNN) bNN
+  exact (add_le_add plains crossPrice).trans_eq (by ring)
+
+#print axioms first_material_profile_budget
 
 end PaidWideOrdinaryOffsets
 

@@ -36768,6 +36768,78 @@ theorem MaterialHaarRoom.ordinary_double_kernel_path_readback
 
 #print axioms MaterialHaarRoom.ordinary_double_kernel_path_readback
 
+/-- In order to price the material-amplitude commutator, read the plain
+first residual with the very same four solved profiles. This is evaluation
+with a different multiplier inside differentiation, not a new solve. The
+frozen zero equation is the one retained by the native tape. -/
+theorem MaterialHaarRoom.ordinary_zero_input_residual_read
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : Model) (hc : c ∈ P.window)
+    (t : body (P.sheet j) (P.arity j)) (d : {v : ℝ // 0 < v})
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+    (χ : Model → ℝ) (reg : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    (O : Set Model) (op : IsOpen O) (dom : O ⊆ N₁.domain) (held : tsupport χ ⊆ O) :
+    let G := F₁ ∘ (chart.symm : Model → M)
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    ContDiffOn ℝ ∞ G O → (∀ x ∈ O, Function.Injective (fderiv ℝ G x)) →
+    (∀ y (q : (N₁.row c).ker),
+      P.ordinaryKernelAction j c t 2 A B y q+
+        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))=0) →
+    ∃ plain : SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ),
+      tsupport (plain : Model → (N₁.row c).ker →L[ℝ] ℂ) ⊆
+        (fun y : Model ↦ c+(d:ℝ) • y) ⁻¹' tsupport χ ∧
+      ∀ y (q : (N₁.row c).ker), plain y q=
+        -P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ := by
+  intro G field pt ξ sym regG imm solved
+  let φ := fun _ : Unit ↦ fun x : Model ↦ ξ (x-c)
+  let wave := fun _ : Unit ↦ (d:ℝ)^2
+  let phase := materialIntegerPhase (Finsupp.single () (2:ℤ)) φ wave
+  have phaseExp : phase = fun x => Complex.exp (Complex.I*(((2:ℝ)*ξ (x-c)/(d:ℝ)^2:ℝ):ℂ)) := by
+    funext x
+    have read := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
+      (Finsupp.single () (2:ℤ)) φ wave) x
+    simpa [phase,materialIntegerPhase,Finsupp.prod,φ,wave] using read
+  have regPhase : ContDiff ℝ ∞ phase := by
+    rw [phaseExp]
+    have aff := ξ.contDiff.comp (contDiff_id.sub contDiff_const)
+    exact (contDiff_const.mul (Complex.ofRealCLM.contDiff.comp
+      ((contDiff_const.mul aff).div_const _))).cexp
+  have phaseNe (x : Model) : phase x ≠ 0 := by
+    rw [phaseExp]
+    exact Complex.exp_ne_zero _
+  let β := field.angular.right pt
+  let cov := ordinaryReturnCovectors c d β phase A B a b
+  obtain ⟨plain,support,placed⟩ :=
+    ordinary_outgoing_schwartz_step N₁ c d O op dom phase regPhase phaseNe β
+      A B a b χ reg compact held 0 regG imm
+  refine ⟨plain,support,?_⟩
+  intro y q
+  let x := c+(d:ℝ) • y
+  let κ := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+  let H := (homogeneousStress N₁.stress G (fun v => χ v • (cov v).1) x κ : ℂ)+
+    Complex.I*(homogeneousStress N₁.stress G (fun v => χ v • (cov v).2) x κ : ℂ)
+  let rem := P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
+  have native := P.ordinary_double_kernel_strain_error std j c y hc t q d d.property
+    A B a b χ () φ wave c rfl Filter.EventuallyEq.rfl (reg.differentiable (by simp) x)
+  change H-phase x*(χ x : ℂ)*(P.ordinaryKernelAction j c t 2 A B y q+
+    Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)))=phase x*rem at native
+  rw [solved y q,mul_zero,sub_zero] at native
+  have actual : H=phase x*(-plain y q) := by
+    simpa only [SchwartzMap.zero_apply,ContinuousLinearMap.zero_apply,mul_zero,zero_sub] using placed y q
+  have zero : phase x*(plain y q+rem)=0 := by linear_combination actual-native
+  have eq : plain y q+rem=0 := (mul_eq_zero.mp zero).resolve_left (phaseNe x)
+  change plain y q = -rem
+  linear_combination eq
+
+#print axioms MaterialHaarRoom.ordinary_zero_input_residual_read
+
 abbrev MaterialHaarRoom.OrdinaryKernelRecipe
     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
@@ -37033,8 +37105,13 @@ abbrev MaterialOrdinaryKernelSeriesVisitAt
       -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val)
     match keepSection with
     | none => readback
-    | some T => readback ∧ ∀ p : Fin (L+1),
-        P.OrdinaryKernelRecipe j c t T (src p.castSucc) (A p.val) (B p.val) (a p.val) (b p.val)
+    | some T => readback ∧
+      (∀ p : Fin (L+1),
+        P.OrdinaryKernelRecipe j c t T (src p.castSucc) (A p.val) (B p.val) (a p.val) (b p.val)) ∧
+      (∀ (p : Fin (L+1)) y (q : K),
+        let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+        P.ordinaryKernelAction j c t 2 (A p.val) (B p.val) y q+
+          Complex.I*2*((sym (a p.val y) q : ℂ)+Complex.I*(sym (b p.val y) q : ℂ))=src p.castSucc y q)
 
 /-- The actual signed series: the first visit is the prescribed vacuum;
 each later visit solves the preceding outgoing Schwartz field at the same
@@ -37151,7 +37228,7 @@ theorem exists_material_ordinary_kernel_uniform_series_mode (keepSection : Bool)
         solved evolves
     cases keepSection
     · exact readback
-    · refine ⟨readback,?_⟩
+    · refine ⟨readback,?_,solved⟩
       intro p
       simpa only [A,B,a,b,src,Fin.val_castSucc,actualInput p] using recipes p.val (realSrc p.val)
 
