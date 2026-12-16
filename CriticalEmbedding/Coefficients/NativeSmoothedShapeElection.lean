@@ -44229,16 +44229,17 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
     {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
     (inventory:bank.RadialAngularInventory degree observer coord angleCost)
     {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
-    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    (par:PhysicalFeedbackParameters n stage) {h sampleRadius:ℝ} (hp:0<h)
+    (radiusEq:sampleRadius=r*h^par.β)
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
       site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
+      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) sampleRadius xm}
     (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀) (order p J slots:ℕ) (fit:p≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
     (values:∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
-      (R xm).packet.PolynomialGaussianBounds (r*h^par.β) rate value ∧
+      (R xm).packet.PolynomialGaussianBounds sampleRadius rate value ∧
       (compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤mass ∧
       ∀a,((R xm).packet.density a:ℝ)≤mass)
     (w v:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1) (one:(w:ℝ)≤1)
@@ -44255,7 +44256,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
     (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
     (packets:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→
       RadialFixedMomentPacket (arity i) (degree stage) slots)
-    (reserve:(r*h^par.β)^(degree stage+1)*physicalMomentPairFee site.atlas
+    (reserve:sampleRadius^(degree stage+1)*physicalMomentPairFee site.atlas
       ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage)
       (∑o:«ι»,Fintype.card (bank.Label o true)) par rate value mass (angleCost stage) coord positive fees
       ≤εobs*h^(9/8:ℝ)) :
@@ -44274,9 +44275,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
     inventory.2.1 _ (counted i.val) (fun j=>arity i j+1)
       (fun j=>(congrFun (layout i).symm j).le.trans (OriginalRadialRoomTrace.arity_le (anchors:=bank) (trace i.val) j))
   have charged (i:↥E₀.labels) (k:ℕ) (hk:k≤observer stage) :=
-    inventory.2.2.2 stage (own i.val) site i.val (r*h^par.β) (R i.val) (trace i.val)
+    inventory.2.2.2 stage (own i.val) site i.val sampleRadius (R i.val) (trace i.val)
       (fun _ _=>Subset.rfl) k hk
-  have rad:0≤r*h^par.β:=mul_nonneg (δpos.le.trans δsmall) (Real.rpow_nonneg hp.le _)
+  have rad:0≤sampleRadius:=by rw [radiusEq]; exact mul_nonneg (δpos.le.trans δsmall) (Real.rpow_nonneg hp.le _)
   have output:=E₀.radial_site_moment_observer_error_at_spatial_width_from R first order p (observer stage) J (degree stage) slots count fit scalar par band hp
     rate value mass (angleCost stage) coord positive rad (fun i=>counted i.val)
     (fun i=>(values i.val).1) (fun i=>(values i.val).2.1)
@@ -44466,17 +44467,18 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_retuned
     {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
     (inventory:bank.RadialAngularInventory degree observer coord angleCost)
     {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
-    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    (par:PhysicalFeedbackParameters n stage) {h sampleRadius:ℝ} (hp:0<h)
+    (radiusEq:sampleRadius=r*h^par.β)
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
       site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
+      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) sampleRadius xm}
     (E₀:ReachedGaussianPartition R) (first:ReachedGaussianTarget R E₀)
     (order p N J slots gridOrder:ℕ) (observes:N≤observer stage) (shape:N+p+5≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
     (values:∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
-      (R xm).packet.PolynomialGaussianBounds (r*h^par.β) rate value ∧
+      (R xm).packet.PolynomialGaussianBounds sampleRadius rate value ∧
       (compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤mass ∧
       ∀a,((R xm).packet.density a:ℝ)≤mass)
     (w v:{s:ℝ//0<s}) (withinRoom:(v:ℝ)≤w) (bumps:E₀.PhysicalBumps R w)
@@ -44494,7 +44496,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_retuned
     (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
     (packets:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→
       RadialFixedMomentPacket (arity i) (degree stage) slots)
-    (reserve:(r*h^par.β)^(degree stage+1)*physicalMomentPairFee site.atlas
+    (reserve:sampleRadius^(degree stage+1)*physicalMomentPairFee site.atlas
       ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage)
       (∑o:«ι»,Fintype.card (bank.Label o true)) par rate value mass (angleCost stage) coord positive fees
       ≤εobs*h^(9/8:ℝ))
@@ -44565,7 +44567,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_retuned
     let q:(E₀.equation R i).domain:=⟨z,(E₀.buffer i.val).2.trans inter_subset_left hz⟩
     rw [E₀.actualStrength_eq_from R first order p scalar i a d q]
     exact (by norm_num : (0:ℝ)≤1/2).trans (floor i a q)
-  have angle := inventory.observer_estimate_retuned_at_spatial_width (bank:=bank) par hp E₀ first order p J slots
+  have angle := inventory.observer_estimate_retuned_at_spatial_width (bank:=bank) par hp radiusEq E₀ first order p J slots
     (by omega) scalar rate value mass positive εobs fees counted trace values w v bumps siteSmall one
     sources x band admitted floor (within.trans withinRoom) within step fine arity layout packets reserve
   have wp : (d:ℝ)≤1 := within.trans (withinRoom.trans one)
