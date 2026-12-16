@@ -20237,6 +20237,50 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.raw_spatial_pr
     rowPaid derivativePaid framePaid inverse
   exact P.templateRaw_weighted _ (obs.trans W.subset) v J col reader (fun j=>(columns j).1) readerFee
 
+/-- Spend the high-order receipts on the original registered material
+packet. Its common pair, nominal branch, fitted normal, window and
+sheet law are shared by the spatial table and the joint coefficient
+price. In particular the normal inverse alone is not substituted for
+the full mean-reader jet. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.density_observer_sources
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost γ:ℝ}
+    (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost γ)
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀ u:Vg,u≠0→0<met u u) (haar:∀ l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ l k,IsCompact (bodies i l k)) (stress:N.stress=j₀)
+    (metric:N.metric=(fun _=>met)) (J:ℕ) (t B K rawPrice jointPrice:ℝ)
+    (Knn:0≤K) (rawNN:0≤rawPrice) (jointNN:0≤jointPrice)
+    (raw:book.WholeHaarPrice δ₁ upper J rawPrice angularScale)
+    (joint:book.GaussianJets δ₁ upper J jointPrice)
+    (paid:PurchasedNormalRowBounds N met J W.domain t B K)
+    (mean:∀ z∈W.domain,FullMeanReaderJetPrice met (J+513) K (N.row z))
+    (cap:ℝ) (capNN:0≤cap) (angles:∀ l:anchors.Label i true,let a:=anchors.frozen l
+      ∀ q∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),‖q‖≤cap) :
+    let host:=max (max anchors.stemBudget B) 2
+    let slow:=max ((J.factorial:ℝ)*rawPrice*(1+((J:ℝ)+1)*host)^J)
+      (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*B)^J)) 1)
+    let jointFee:=(J.factorial:ℝ)*jointPrice*(1+((J:ℝ)+1)*max (r*max cap 1) host)^J
+    ∀ (v:{s:ℝ//0<s}), (v:ℝ)≤2*t → (v:ℝ)≤1 → ∀ Z⊆W.domain,
+      WeightedJetBound J v Z (P.templateRaw (menu.slots anchors hx stamp kernel frames)) slow ∧
+      P.JointCoefficientPrice J v Z jointFee := by
+  intro host slow jointFee v fit small Z sub
+  obtain ⟨rows,der,frame⟩:=paid.2 v fit Z sub
+  have inverse (z:Model) (hz:z∈Z):FullMeanReaderJetPrice met J K (N.row z) := by
+    have read:=mean z (sub hz)
+    exact ⟨read.1,fun k hk=>read.2.1 k (by omega),read.2.2.1,fun k hk=>read.2.2.2 k (by omega)⟩
+  refine ⟨?_,?_⟩
+  · simpa only [max_self,host,slow] using W.raw_spatial_price anchors hx stamp kernel frames registered positive haar compact
+      stress (fun z _=>congrFun metric z) sub v J B B 2 K rawPrice Knn rawNN raw rows der frame inverse
+  · simpa only [max_self,host,jointFee] using menu.common_coefficient_price anchors hx stamp kernel frames nominal
+      registered positive metric (sub.trans (W.subset.trans P.inDomain))
+        (fun z hz=>W.row_near z (sub hz)) upper (fun z hz=>W.frame_bound z (sub hz))
+        v small J B B 2 jointPrice jointNN joint rows der frame cap capNN angles
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.density_observer_sources
+
+
 open GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 /-- The scalar is selected from the finite anchor layouts before the
@@ -21347,6 +21391,30 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.AngularStageLaw.pric
     intro k
     obtain ⟨cost,hcost,fee⟩:=all k
     exact ⟨cost,hcost,fun a ha=>book.whole_price_at_scale (fee a ⟨ha.1.le,ha.2⟩)⟩
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+/-- Buy all three observer tariffs on the already selected tube, at a
+derivative order independent of the low sample grade and before an
+angular scale or a reached state is inserted. -/
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepaid_density_observer_costs
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    {sampleAll:Bool} (law:quote.AngularStageLaw (anchors:=anchors) sampleAll) (cash:anchors.PrepaidGaussianBounds 3) (J:ℕ) :
+    ∃ rawPrice>0,∃ jointPrice>0,∃ inversePrice>0,
+      MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J rawPrice a) ∧
+      book.GaussianJets δ₁ 3 J jointPrice ∧
+      ∀ δread:ℝ,δread≤δ₁ → ∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met (J+513) δread inversePrice := by
+  obtain ⟨_,_,_,_,_,orders⟩:=law.prices (anchors:=anchors) cash
+  obtain ⟨rawPrice,rawPos,raw⟩:=orders J
+  obtain ⟨inversePrice,inversePos,inverse⟩:=cash.1 (J+513)
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,gaussian⟩:=cash
+  obtain ⟨jointPrice,jointPos,joint⟩:=gaussian J
+  exact ⟨rawPrice,rawPos,jointPrice,jointPos,inversePrice,inversePos,raw,joint,inverse⟩
+
+#print axioms OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepaid_density_observer_costs
+
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
@@ -27882,7 +27950,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
     (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) (keepSection:Bool:=false) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) (keepSection:Bool:=false)
+    (density : Option (ℕ → ℝ × ℝ) := none) : Prop :=
     let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
     let R₀:=max 1 (tol+quote.Kfast+quote.η)
     let host₀:=max (max anchors.stemBudget (max R₀ R₀)) 2
@@ -27990,8 +28059,14 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
                     let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
                       Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
                     P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit stage:ℝ) true) ∧
-                  PurchasedNormalRowBounds N met (observer stage) W.domain t
-                    (observerCost stage) (observerInverseCost stage)
+                  MaterialEstimateWithRows density.isSome
+                    (PurchasedNormalRowBounds N met (observer stage) W.domain t
+                      (observerCost stage) (observerInverseCost stage))
+                    (let bill := (density.getD (fun _ => (0,0))) stage
+                     ∀ (v:{t:ℝ // 0<t}),(v:ℝ)≤2*t → (v:ℝ)≤1 → ∀ Z⊆W.domain,
+                       WeightedJetBound (observer stage) v Z
+                         (P.templateRaw (menu.slots anchors hx _ _ _)) bill.1 ∧
+                       P.JointCoefficientPrice (observer stage) v Z bill.2)
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
@@ -28557,15 +28632,18 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
       (max 1 (observer 0+513)) bill H)
-    (keepSection:Bool:=false) :
+    (keepSection:Bool:=false) (keepDensity:Bool:=false) :
     ∃ rowCost inverseCost observerCost obsInverse : ℕ → ℝ,
       rowCost 0 = max 1 (tol + quote.Kfast + quote.η) ∧ inverseCost 0 = quote.K ∧
-      ∀ keepRows : Bool, quote.QuarticStagesSelectingWithRowPricesAndObserver (observerCost:=observerCost) (observerInverseCost:=obsInverse) (observer:=observer)
-      (keepRows:=keepRows) (keepSection:=keepSection) (rowCost:=rowCost) (inverseCost:=inverseCost)
-      (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
-      (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
-      (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight := by
+      let use := fun (keepRows:Bool) (density:Option (ℕ → ℝ × ℝ)) =>
+        quote.QuarticStagesSelectingWithRowPricesAndObserver (observerCost:=observerCost) (observerInverseCost:=obsInverse) (observer:=observer)
+          (keepRows:=keepRows) (keepSection:=keepSection) (density:=density) (rowCost:=rowCost) (inverseCost:=inverseCost)
+          (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+          (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
+          (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight
+      if keepDensity then ∃ bill,∀ keepRows,use keepRows (some bill)
+      else ∀ keepRows,use keepRows none := by
   classical
   obtain ⟨angularCap,_,η,_,_,_,Kfast,_,KfastObs,_,buy⟩:=
     quote.material_stage_windows_with_rows_and_observer (keepRows:=true) (observer:=observer) (observerPositive:=observerPositive) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
@@ -28596,11 +28674,25 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     j₀ basis₀ met eb chart laws bodies r requestCaps guard gpos starts L α₀ tol signed entry entryPos (fun r=>observer r+514) observeSource
   let rowCost := fun j : ℕ => if j=0 then max 1 (tol + quote.Kfast + quote.η) else R
   let inverseCost := fun j : ℕ => if j=0 then quote.K else K j
-  obtain ⟨allReaders,_⟩:=cash
-  choose obsInverse obsInvPos obsInvPay using fun k : ℕ=>allReaders (observer k+513)
+  choose hiRaw hiRawPos hiJoint hiJointPos obsInverse obsInvPos
+      hiRawPaid hiJointPaid obsInvPay using fun k : ℕ =>
+    quote.prepaid_density_observer_costs (anchors:=anchors) allStages cash (observer k)
   let observerCost := fun k:ℕ=>if k=0 then max 1 (tol+quote.Kfast+quote.η) else tol+KfastObs+η
+  let densityBill := fun k : ℕ =>
+    let J:=observer k
+    let R:=observerCost k
+    let host:=max (max anchors.stemBudget R) 2
+    (max ((J.factorial:ℝ)*hiRaw k*(1+((J:ℝ)+1)*host)^J)
+      (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*obsInverse k*(1+((J:ℝ)+1)*R)^J)) 1),
+     (J.factorial:ℝ)*hiJoint k*(1+((J:ℝ)+1)*max (r*max quote.angularCap 1) host)^J)
   refine ⟨rowCost,inverseCost,observerCost,obsInverse,by simp [rowCost],by simp [inverseCost],?_⟩
+  intro use
+  suffices paid : ∀ keepRows,use keepRows (if keepDensity then some densityBill else none) by
+    cases keepDensity
+    · exact paid
+    · exact ⟨densityBill,paid⟩
   intro keepRows J₀ R₀ host₀ slow₀ joint₀ valueBound
+  have capNN : 0≤quote.angularCap := (quote.numbers.2.2.2.2.2.2.2.2.2.2.2).le
   let scales:=fun j:ℕ=>if j=0 then slow₀ else slow j
   let joints:=fun j:ℕ=>if j=0 then joint₀ else jointCost j
   let units:=fun j:ℕ=>if j=0 then quote.unit else unit j
@@ -28663,6 +28755,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       y inner xm hx target inverse ranked.2 «near»
     let exponent:=band-2*par.β-2*loss
     have fitBand:sampledFeedbackBand true par exponent:=materialWindowLoss.band par bandOK lossBound
+    let t:=(1+flight 0)*Real.sqrt (state.amplitude^exponent)
     have coarse:exponent≤blockExponent 0:=by
       rcases bandOK with h | h <;> dsimp only [exponent] <;> rw [h] <;> linarith only [lossPos,par.beta_pos]
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
@@ -28687,16 +28780,27 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
     · intro win slopePos slopeOne fine finePos fineBound phase wave
       simpa only [units,if_pos rfl] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices 0).1
-    · refine ⟨?_,?_⟩
-      · intro z hz
-        refine (purchasedInverse (N.row z) ?_).1
-        rw [←dist_eq_norm]
-        exact ((le_max_left _ _).trans_lt (W.row_near z hz)).le
-      · simpa only [observerCost,if_pos rfl,R₀] using observe (observer 0) Λobs entryObs maxμObs
+    · have atRow (z:Model) (hz:z∈W.domain) :=
+        purchasedInverse (N.row z) (by
+          rw [←dist_eq_norm]
+          exact ((le_max_left _ _).trans_lt (W.row_near z hz)).le)
+      have highRows : PurchasedNormalRowBounds N met (observer 0) W.domain t
+          (observerCost 0) (obsInverse 0) := by
+        refine ⟨fun z hz=>(atRow z hz).1,?_⟩
+        simpa only [observerCost,if_pos rfl,R₀] using observe (observer 0) Λobs entryObs maxμObs
           (by have h := le_max_right
                   (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
                   (observer 0+514); omega)
           (h₀.trans entryBeforeObserve) μCapObs observeBand observeCurvature
+      cases keepDensity
+      · exact highRows
+      · refine ⟨highRows,?_⟩
+        simpa only [densityBill] using W.density_observer_sources anchors hx _ _ _ common positive
+          (isHaar i) (compact i) stress metric (observer 0) t (observerCost 0) (obsInverse 0)
+          (hiRaw 0) (hiJoint 0) (obsInvPos 0).le (hiRawPos 0).le (hiJointPos 0).le
+          ((hiRawPaid 0).take angularScale fitsAngle fixed) (hiJointPaid 0) highRows
+          (fun z hz=>(atRow z hz).2)
+          quote.angularCap capNN (quote.angular i)
   · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
     have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
       (starts i (centers i)) small state guard standard source highSource (ordinary.prices stage).2.1 below
@@ -28704,6 +28808,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     intro par band loss bandOK lossPos lossBound
     apply MaterialAngularScales.prove (δpos.trans_le δsmall)
     intro angularScale fitsAngle fixed
+    let exponent:=band-2*par.β-2*loss
+    let t:=(1+flight stage)*Real.sqrt (state.amplitude^exponent)
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,⟨rawFee,rowBounds⟩,polynomial,coefficient,mean,observe⟩:=MaterialAngularScales.take (supply par band loss bandOK lossPos lossBound) angularScale fitsAngle fixed
     have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
@@ -28726,12 +28832,23 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
     · intro win slopePos slopeOne fine finePos fineBound phase wave
       simpa only [units,if_neg initial] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices stage).1
-    · refine ⟨?_,?_⟩
-      · intro z hz
-        refine (purchasedInverse (N.row z) ?_).1
-        rw [←dist_eq_norm]
-        exact ((le_max_left _ _).trans_lt (W.row_near z hz)).le
-      · simpa only [observerCost,if_neg initial] using observe
+    · have atRow (z:Model) (hz:z∈W.domain) :=
+        purchasedInverse (N.row z) (by
+          rw [←dist_eq_norm]
+          exact ((le_max_left _ _).trans_lt (W.row_near z hz)).le)
+      have highRows : PurchasedNormalRowBounds N met (observer stage) W.domain t
+          (observerCost stage) (obsInverse stage) := by
+        refine ⟨fun z hz=>(atRow z hz).1,?_⟩
+        simpa only [observerCost,if_neg initial] using observe
+      cases keepDensity
+      · exact highRows
+      · refine ⟨highRows,?_⟩
+        simpa only [densityBill] using W.density_observer_sources anchors hx _ _ _ common positive
+          (isHaar i) (compact i) stress metric (observer stage) t (observerCost stage) (obsInverse stage)
+          (hiRaw stage) (hiJoint stage) (obsInvPos stage).le (hiRawPos stage).le (hiJointPos stage).le
+          ((hiRawPaid stage).take angularScale fitsAngle fixed) (hiJointPaid stage) highRows
+          (fun z hz=>(atRow z hz).2)
+          quote.angularCap capNN (quote.angular i)
 
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
