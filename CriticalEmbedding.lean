@@ -971,6 +971,335 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_priced_charged_double_normal_mo
 
 #print axioms CriticalEmbedding.Endpoint.exists_priced_charged_double_normal_mode
 
+section PaidWideOrdinaryOffsets
+
+open Metric
+local notation "OffsetPos" => {t : ℝ // 0 < t}
+variable {VG : Type} [NormedAddCommGroup VG] [InnerProductSpace ℝ VG] [FiniteDimensional ℝ VG]
+  {dim₀ : ℕ}
+
+/-- Before cutting, subtract the center value of the actual coefficient. The
+zero-order estimate is from the same derivative ticket on the whole segment,
+not from an assumed global bound on the coefficient. -/
+private theorem charged_centered_difference_jet
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {O : Set X} (ho : IsOpen O) (c : X) (b : OffsetPos)
+    (sub : closedBall c (b:ℝ) ⊆ O)
+    {N : ℕ} (f : X → V) (reg : ContDiffOn ℝ ∞ f O) {K : ℝ}
+    (cost : ForcingJet N b O (closedBall c (b:ℝ)) (fderiv ℝ f) K) :
+    ForcingJet (N+1) b O (closedBall c (b:ℝ)) (fun z ↦ f z-f c) ((b:ℝ)*K) := by
+  have sf : ContDiffOn ℝ ∞ (fun z ↦ f z-f c) O := reg.sub contDiffOn_const
+  refine ⟨sf,sf.of_le (by simp),mul_nonneg b.property.le cost.budget.2.1,?_⟩
+  intro k hk x hx
+  cases k with
+  | zero =>
+      rw [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+      have hg := (convex_closedBall c (b:ℝ)).norm_image_sub_le_of_norm_fderiv_le
+        (fun y hy ↦ (reg.contDiffAt (ho.mem_nhds (sub hy))).differentiableAt (by simp))
+        (fun y hy ↦ by
+          simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+            cost.budget.2.2 0 (Nat.zero_le _) y hy)
+        (mem_closedBall_self b.property.le) hx
+      exact hg.trans (by rw [mul_comm (b:ℝ) K]; exact
+        mul_le_mul_of_nonneg_left (by simpa only [dist_eq_norm] using mem_closedBall.mp hx)
+          cost.budget.2.1)
+  | succ k =>
+      have hf := (reg.contDiffAt (ho.mem_nhds (sub hx))).of_le
+        (by simp : ((k+1:ℕ):ℕ∞ω) ≤ ∞)
+      change (b:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (f-(fun _ : X ↦ f c)) x‖ ≤ _
+      rw [iteratedFDeriv_sub_apply hf contDiffAt_const,
+        iteratedFDeriv_const_of_ne (by omega : k+1≠0) (f c),Pi.zero_apply,sub_zero,
+        ← norm_iteratedFDeriv_fderiv]
+      calc
+        _ = (b:ℝ)*((b:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ f) x‖) := by rw [pow_succ]; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left (cost.budget.2.2 k (by omega) x hx) b.property.le
+
+/-- The first difference of the actual derivative prices the second
+centered deficit. The affine jet is retained separately for the native solve. -/
+private theorem charged_centered_affine_jet
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {O : Set X} (ho : IsOpen O) (c : X) (b : OffsetPos)
+    (sub : closedBall c (b:ℝ) ⊆ O)
+    {N : ℕ} (f : X → V) (reg : ContDiffOn ℝ ∞ f O) {K : ℝ}
+    (cost : ForcingJet N b O (closedBall c (b:ℝ)) (fderiv ℝ (fderiv ℝ f)) (K/(b:ℝ))) :
+    let R := fun x ↦ f x-f c-fderiv ℝ f c (x-c)
+    EqOn (fderiv ℝ R) (fun x ↦ fderiv ℝ f x-fderiv ℝ f c) O ∧
+    ForcingJet (N+2) b O (closedBall c (b:ℝ)) R ((b:ℝ)*K) := by
+  intro R
+  have sf := reg.fderiv_of_isOpen ho (by simp)
+  have first := charged_centered_difference_jet ho c b sub (fderiv ℝ f) sf cost
+  have first' : ForcingJet (N+1) b O (closedBall c (b:ℝ))
+      (fun x ↦ fderiv ℝ f x-fderiv ℝ f c) K := by
+    rw [show (b:ℝ)*(K/(b:ℝ))=K by field_simp [b.property.ne']] at first
+    exact first
+  have affreg : ContDiff ℝ ∞ (fun x : X ↦ fderiv ℝ f c (x-c)) :=
+    (fderiv ℝ f c).contDiff.comp (contDiff_id.sub contDiff_const)
+  have regR : ContDiffOn ℝ ∞ R O := (reg.sub contDiffOn_const).sub affreg.contDiffOn
+  have co : EqOn (fderiv ℝ R) (fun x ↦ fderiv ℝ f x-fderiv ℝ f c) O := by
+    intro x hx
+    have dh := (reg.contDiffAt (ho.mem_nhds hx)).differentiableAt (by simp)
+    have affine : HasFDerivAt (fun y ↦ fderiv ℝ f c (y-c)) (fderiv ℝ f c) x := by
+      simpa only [ContinuousLinearMap.comp_id] using
+        (fderiv ℝ f c).hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const c)
+    exact ((dh.hasFDerivAt.sub_const (f c)).sub affine).fderiv
+  have returned := charged_centered_difference_jet ho c b sub R regR
+    (ForcingJet.congr ho sub first' co)
+  have zero : R c = 0 := by simp [R]
+  rw [zero] at returned
+  exact ⟨co, by simpa only [sub_zero] using returned⟩
+
+
+/-- Buy the ordinary remainder on its actual observation window. The global
+coefficients used for the oscillator estimate are the compactly supported
+deficits, not the raw coefficients or an unbounded affine extension. -/
+private theorem charged_ordinary_offset_rectangle
+    {O I : Set X} (ho : IsOpen O) (hi : IsOpen I)
+    (c : X) (b : OffsetPos) (hc : c ∈ I) (sub : closedBall c (b:ℝ) ⊆ O)
+    (d m : ℝ) (hd : 0 < d) (fit : d ≤ (b:ℝ)) (unit : (b:ℝ) ≤ 1)
+    (J : ℕ) (A : X → ℂ) (dir : Fin n → X → ℂ) (Γ : X → ℂ)
+    (Areg : ContDiffOn ℝ ∞ A O) (dreg : ∀ i, ContDiffOn ℝ ∞ (dir i) O)
+    (κ : X → ℝ) (C K : ℝ) (nn : 0 ≤ K)
+    (tail : tsupport κ ⊆ closedBall c (b:ℝ)) (flat : ∀ x ∈ I, κ x = 1)
+    (cut : ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ C)
+    (ahead : ForcingJet J b O (closedBall c (b:ℝ)) (fderiv ℝ (fderiv ℝ A)) (K/(b:ℝ)))
+    (directions : ∀ i, ForcingJet J b O (closedBall c (b:ℝ)) (fderiv ℝ (dir i)) K)
+    (connection : ForcingJet J b O (closedBall c (b:ℝ)) Γ (K/(b:ℝ)))
+    (f : SchwartzMap X ℂ) {k l : ℕ} (hk : k ≤ J) (hl : l ≤ J)
+    (y : X) (hy : c+d • y ∈ I) :
+    let price := (2:ℝ)^(J+2)*C*K
+    (1+‖y‖)^k*‖iteratedFDeriv ℝ l (ordinaryOffsetRemainder d m c A dir Γ f) y‖ ≤
+      (d/b)*((n+2:ℕ):ℝ)*(1+|m|)*(2:ℝ)^l*price*ordinarySchwartzRectangle n J f := by
+  intro price
+  let R := fun x : X ↦ A x-A c-fderiv ℝ A c (x-c)
+  let B := fun (i : Fin n) (x : X) ↦ dir i x-dir i c
+  let A' := fun x : X ↦ κ x • R x
+  let dir' := fun (i : Fin n) (x : X) ↦ κ x • B i x
+  let Γ' := fun x : X ↦ κ x • Γ x
+  have hn := cut.budget.2.1
+  have hp : 0 ≤ price := mul_nonneg (mul_nonneg (by positivity) hn) nn
+  have hcO : c ∈ O := sub (mem_closedBall_self b.property.le)
+  have lower (j : ℕ) (hj : j ≤ J+2) : ForcingJet j b O (closedBall c (b:ℝ)) κ C :=
+    ⟨cut.smooth,cut.smooth.of_le (by simp),hn,
+      fun k hk x hx ↦ cut.budget.2.2 k (hk.trans hj) x hx⟩
+  obtain ⟨dR,locA⟩ := charged_centered_affine_jet ho c b sub A Areg ahead
+  have ga : ForcingJet (J+2) b univ univ A' (price*(b:ℝ)) := by
+    have out := ForcingJet.global_product ho sub tail cut locA
+    convert out using 1 <;> dsimp only [price] <;> ring
+  have gd (i : Fin n) : ForcingJet (J+1) b univ univ (dir' i) (price*(b:ℝ)) := by
+    have out := ForcingJet.global_product ho sub tail (lower (J+1) (by omega))
+      (charged_centered_difference_jet ho c b sub (dir i) (dreg i) (directions i))
+    refine out.increase ?_
+    calc
+      _ ≤ (2:ℝ)^(J+2)*C*((b:ℝ)*K) := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (by omega)) hn)
+        (mul_nonneg b.property.le nn)
+      _ = _ := by dsimp only [price]; ring
+  have gg : ForcingJet J b univ univ Γ' (price/(b:ℝ)) := by
+    have out := ForcingJet.global_product ho sub tail (lower J (by omega)) connection
+    refine out.increase ?_
+    calc
+      _ ≤ (2:ℝ)^(J+2)*C*(K/(b:ℝ)) := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (by omega)) hn)
+        (div_nonneg nn b.property.le)
+      _ = _ := by dsimp only [price]; ring
+  have globallyPaid : OrdinaryOffsetCoefficientPrice b J price A' dir' Γ' := by
+    refine ⟨?_,?_,fun k hk x ↦ gg.budget.2.2 k hk x (mem_univ x)⟩
+    · intro k hk x
+      apply (le_div_iff₀ b.property).2
+      apply (mul_le_mul_right₀ b.property).mp
+      calc
+        _ = (b:ℝ)^(k+2)*‖iteratedFDeriv ℝ (k+2) A' x‖ := by rw [pow_add, pow_two]; ring
+        _ ≤ _ := ga.budget.2.2 (k+2) (by omega) x (mem_univ x)
+    · intro i k hk x
+      apply (mul_le_mul_right₀ b.property).mp
+      calc
+        _ = (b:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (dir' i) x‖ := by rw [pow_succ]; ring
+        _ ≤ _ := (gd i).budget.2.2 (k+1) (by omega) x (mem_univ x)
+  have ac : A' c = 0 := by simp [A',R]
+  have dc (i : Fin n) : dir' i c = 0 := by simp [dir',B]
+  have da : fderiv ℝ A' c = 0 := by
+    have same : EqOn A' R I := fun x hx ↦ by simp only [A',flat x hx,one_smul]
+    rw [(same.eventuallyEq_of_mem (hi.mem_nhds hc)).fderiv_eq,dR hcO,sub_self]
+  have moved : ∀ᶠ z in 𝓝 y, c+d • z ∈ I :=
+    (continuous_const.add (continuous_id.const_smul d)).continuousAt.preimage_mem_nhds (hi.mem_nhds hy)
+  have germ : ordinaryOffsetRemainder d m c A' dir' Γ' f =ᶠ[𝓝 y]
+      ordinaryOffsetRemainder d m c A dir Γ f := by
+    filter_upwards [moved] with z hz
+    have aHere : A' (c+d • z) = A (c+d • z)-A c-d • fderiv ℝ A c z := by
+      simp only [A',R,flat _ hz,one_smul,add_sub_cancel_left,map_smul]
+    have dHere (i : Fin n) : dir' i (c+d • z) = dir i (c+d • z)-dir i c := by
+      simp only [dir',B,flat _ hz,one_smul]
+    have gHere : Γ' (c+d • z) = Γ (c+d • z) := by simp only [Γ',flat _ hz,one_smul]
+    simp only [ordinaryOffsetRemainder,materialSecondDifference,materialFirstDifference,
+      aHere,dHere,gHere,ac,dc,da,ContinuousLinearMap.zero_apply,sub_zero,smul_zero]
+  rw [←(germ.iteratedFDeriv ℝ l).eq_of_nhds]
+  exact ordinaryOffsetRemainder_rectangle c d b m hd fit unit J price hp A' dir' Γ'
+    (contDiffOn_univ.mp ga.smooth) (fun i ↦ contDiffOn_univ.mp (gd i).smooth)
+    (contDiffOn_univ.mp gg.smooth) globallyPaid f hk hl y
+
+
+/-- Read the two envelope columns on the literal measured kernel, at the
+actual center and angle. Its already paid derivative is not obtained by a
+new division by the spatial width. -/
+private theorem measured_ordinary_jet_at_wide_room
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j)) (q:(N₁.row c).ker)
+    (sign:ℝ) {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (b:{s:ℝ // 0<s}) (J:ℕ) (H D C:ℝ) :
+    let field := P.original j
+    let point := (c,field.offset c+P.samplingRadius • t.val)
+    let β := field.angular.right point
+    let proj := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
+    let G := F₁ ∘ (chart.symm : X → M)
+    let slot := fun i : Fin 2 ↦ homogeneousStress N₁.stress G
+      (fun _ ↦ (InnerProductSpace.toDual ℝ X).symm (β i))
+    ForcingJet J b O Z proj H → ForcingJet (J+1) b O Z (fderiv ℝ proj) D →
+    (∀ i, ForcingJet J b O Z (slot i) (C/(b:ℝ))) →
+    let sym := P.ordinaryOffsetSymbols j c t q sign
+    ContDiffOn ℝ ∞ sym.1 O ∧ (∀ i, ContDiffOn ℝ ∞ (sym.2.1 i) O) ∧
+    ∃ K : ℝ, 0≤K ∧
+      ForcingJet J b O Z (fderiv ℝ (fderiv ℝ sym.1)) (K/(b:ℝ)) ∧
+      (∀ i, ForcingJet J b O Z (fderiv ℝ (sym.2.1 i)) K) ∧
+      ForcingJet J b O Z sym.2.2 (K/(b:ℝ)) := by
+  intro field point β proj G slot pj dp cov sym
+  let eval : (VG →L[ℝ] VG) →L[ℝ] VG := ContinuousLinearMap.apply ℝ VG q.val
+  let R (ζ : StrongDual ℝ X) : VG →L[ℝ] ℂ :=
+    Complex.ofRealCLM.comp (mixedStressCovector N₁.stress ζ (β 0)) +
+      (Complex.I*(sign:ℂ)) • Complex.ofRealCLM.comp (mixedStressCovector N₁.stress ζ (β 1))
+  let post (ζ : StrongDual ℝ X) :
+      (X →L[ℝ] VG →L[ℝ] VG) →L[ℝ] (X →L[ℝ] ℂ) :=
+    ContinuousLinearMap.compL ℝ X (VG →L[ℝ] VG) ℂ ((R ζ).comp eval)
+  let letter (ζ : StrongDual ℝ X) := (R ζ).comp eval ∘ proj
+  have regular (ζ : StrongDual ℝ X) : ContDiffOn ℝ ∞ (letter ζ) O :=
+    ((R ζ).comp eval).contDiff.comp_contDiffOn pj.smooth
+  have dirPrice (ζ : StrongDual ℝ X) :
+      ForcingJet (J+1) b O Z (fderiv ℝ (letter ζ)) (‖post ζ‖*D) := by
+    apply ForcingJet.congr op inside (ForcingJet.linear op inside (post ζ) dp)
+    intro x hx
+    exact fderiv_comp x (((R ζ).comp eval).differentiableAt)
+      ((pj.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
+  have ca : sym.1 = letter (field.frequency point) := rfl
+  have cd (i : Fin n) : sym.2.1 i = letter (EuclideanSpace.proj i) := rfl
+  let symbolPrice := ‖post (field.frequency point)‖*D
+  have symbolPaid : ForcingJet (J+1) b O Z (fderiv ℝ sym.1) symbolPrice := by
+    rw [ca]; exact dirPrice (field.frequency point)
+  have ah : ForcingJet J b O Z (fderiv ℝ (fderiv ℝ sym.1)) (symbolPrice/(b:ℝ)) := by
+    apply ForcingJet.derivative op symbolPaid.smooth
+      (div_nonneg symbolPaid.budget.2.1 b.property.le)
+    intro k hk x hx
+    apply (le_div_iff₀ b.property).2
+    calc
+      _ = (b:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (fderiv ℝ sym.1) x‖ := by
+        rw [norm_iteratedFDeriv_fderiv,pow_succ]; ring
+      _ ≤ _ := symbolPaid.budget.2.2 (k+1) (by omega) x hx
+  let scalar : Fin 2 → (VG →L[ℝ] ℝ) →L[ℝ] (VG →L[ℝ] ℂ) :=
+    ![ContinuousLinearMap.compL ℝ VG ℝ ℂ Complex.ofRealCLM,
+       ContinuousLinearMap.compL ℝ VG ℝ ℂ ((Complex.I*(sign:ℂ)) • Complex.ofRealCLM)]
+  have fieldPay := ForcingJet.linear op inside eval pj
+  let connection (i : Fin 2) : ℝ := ‖scalar i‖*((2:ℝ)^J*C*(‖eval‖*H))
+  have oneRow (i : Fin 2) : ForcingJet J b O Z
+      (fun x ↦ scalar i (slot i x) (eval (proj x))) (connection i/(b:ℝ)) := by
+    have read := ForcingJet.linear op inside (scalar i) (cov i)
+    have product := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (VG →L[ℝ] ℂ))
+      (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=VG →L[ℝ] ℂ)) read fieldPay
+    refine product.increase (le_of_eq ?_)
+    dsimp only [connection]; ring
+  let GPrice := connection 0+connection 1
+  have gamma : ForcingJet J b O Z sym.2.2 (GPrice/(b:ℝ)) := by
+    have both := ForcingJet.add op inside (oneRow 0) (oneRow 1)
+    rw [←add_div] at both
+    exact both
+  let K := symbolPrice+GPrice+∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D
+  have dpn := dp.budget.2.1
+  have extra : 0≤∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D :=
+    Finset.sum_nonneg fun i _ ↦ mul_nonneg (norm_nonneg _) dpn
+  have cb : 0≤C := by
+    have h := (le_div_iff₀ b.property).mp (cov 0).budget.2.1
+    simpa only [zero_mul] using h
+  have gn (i : Fin 2) : 0≤connection i :=
+    mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg (by positivity) cb)
+      (mul_nonneg (norm_nonneg _) pj.budget.2.1))
+  have gp : 0≤GPrice := add_nonneg (gn 0) (gn 1)
+  have sp : 0≤symbolPrice := symbolPaid.budget.2.1
+  have aFit : symbolPrice≤K := by dsimp only [K]; linarith
+  have gFit : GPrice≤K := by dsimp only [K]; linarith
+  refine ⟨by rw [ca]; exact regular _,fun i ↦ by rw [cd]; exact regular _,
+    K,sp.trans aFit,ah.increase (div_le_div_of_nonneg_right aFit b.property.le),?_,
+    gamma.increase (div_le_div_of_nonneg_right gFit b.property.le)⟩
+  intro i
+  rw [cd]
+  have d₁ := dirPrice (EuclideanSpace.proj i)
+  refine ⟨d₁.smooth,d₁.smooth.of_le (by simp),(mul_nonneg (norm_nonneg _) dpn).trans ?_,?_⟩
+  · have h := Finset.single_le_sum (fun k (_ : k∈Finset.univ) ↦
+      mul_nonneg (norm_nonneg (post (EuclideanSpace.proj k))) dpn) (Finset.mem_univ i)
+    exact h.trans (by dsimp only [K]; linarith)
+  · intro k hk x hx
+    apply (d₁.budget.2.2 k (hk.trans (Nat.le_succ _)) x hx).trans
+    have h := Finset.single_le_sum (fun k (_ : k∈Finset.univ) ↦
+      mul_nonneg (norm_nonneg (post (EuclideanSpace.proj k))) dpn) (Finset.mem_univ i)
+    exact h.trans (by dsimp only [K]; linarith)
+
+
+/-- The selected original mark supplies both signed remainders on one
+already paid wide room. In particular neither the raw coefficients outside
+that room nor a different measured kernel are used. -/
+theorem MaterialHaarRoom.ordinary_offset_wide_room_rectangles
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
+    (t:body (P.sheet j) (P.arity j)) (q:(N₁.row c).ker)
+    (b:{s:ℝ // 0<s}) (J:ℕ) (H D C:ℝ) {O I:Set X} (op:IsOpen O) (hi:IsOpen I)
+    (hc:c∈I) (inside:Metric.closedBall c (b:ℝ)⊆O)
+    (κ:X→ℝ) (Fχ:ℝ) (support:tsupport κ⊆Metric.closedBall c (b:ℝ))
+    (flat:∀x∈I,κ x=1) (cut:ForcingJet (J+2) b O (Metric.closedBall c (b:ℝ)) κ Fχ)
+    (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1) :
+    let field := P.original j
+    let point := (c,field.offset c+P.samplingRadius • t.val)
+    let β := field.angular.right point
+    let proj := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
+    let G := F₁ ∘ (chart.symm : X → M)
+    let slot := fun i : Fin 2 ↦ homogeneousStress N₁.stress G
+      (fun _ ↦ (InnerProductSpace.toDual ℝ X).symm (β i))
+    let Z := Metric.closedBall c (b:ℝ)
+    ForcingJet J b O Z proj H → ForcingJet (J+1) b O Z (fderiv ℝ proj) D →
+    (∀ i, ForcingJet J b O Z (slot i) (C/(b:ℝ))) →
+    ∃ K:ℝ,0≤K ∧ ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
+      let pos := P.ordinaryOffsetSymbols j c t q 1
+      let neg := P.ordinaryOffsetSymbols j c t q (-1)
+      let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
+      let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
+      (1+‖y‖)^k*(‖iteratedFDeriv ℝ l rem₁ y‖+‖iteratedFDeriv ℝ l rem₂ y‖) ≤
+        (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K*
+          (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
+  intro field point β proj G slot Z hproj hdiff hslot
+  obtain ⟨sr₁,sd₁,p,pn,ap,dp,gp⟩ := measured_ordinary_jet_at_wide_room P j c t q 1 op inside
+    b J H D C hproj hdiff hslot
+  obtain ⟨sr₂,sd₂,q',qn,aq,dq,gq⟩ := measured_ordinary_jet_at_wide_room P j c t q (-1) op inside
+    b J H D C hproj hdiff hslot
+  let total := max p q'
+  have tn : 0≤total := pn.trans (le_max_left _ _)
+  refine ⟨(2:ℝ)^(J+2)*Fχ*total,
+    mul_nonneg (mul_nonneg (by positivity) cut.budget.2.1) tn,?_⟩
+  intro A B k hk l hl y hy pos neg rem₁ rem₂
+  have pFit : p/(b:ℝ)≤total/(b:ℝ) := div_le_div_of_nonneg_right (le_max_left _ _) b.property.le
+  have qFit : q'/(b:ℝ)≤total/(b:ℝ) := div_le_div_of_nonneg_right (le_max_right _ _) b.property.le
+  have plus := charged_ordinary_offset_rectangle op hi c b hc inside d 2 hd fit small J
+    pos.1 pos.2.1 pos.2.2 sr₁ sd₁ κ Fχ total tn support flat cut
+    (ap.increase pFit) (fun i ↦ (dp i).increase (le_max_left _ _)) (gp.increase pFit) A hk hl y hy
+  have minus := charged_ordinary_offset_rectangle op hi c b hc inside d 2 hd fit small J
+    neg.1 neg.2.1 neg.2.2 sr₂ sd₂ κ Fχ total tn support flat cut
+    (aq.increase qFit) (fun i ↦ (dq i).increase (le_max_right _ _)) (gq.increase qFit) B hk hl y hy
+  simpa only [rem₁,rem₂,mul_add] using add_le_add plus minus
+
+
+#print axioms MaterialHaarRoom.ordinary_offset_wide_room_rectangles
+
+end PaidWideOrdinaryOffsets
+
 end SampledPureReturn
 
 section RegisteredMixedCenterPlacement
