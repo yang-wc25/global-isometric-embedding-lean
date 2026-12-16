@@ -85,8 +85,8 @@ theorem broad_signed_gate {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 the comparison slot needed by `SampledPrimaryCosts` and carries no
 additional primary density or layer weight. The only signed analytic
 input is the actual path on the selected ordinary profile. -/
-theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
-    (length : broadVisitOrder stage ≤ ℓ+1)
+theorem broad_signed_packet_of_power (par : PhysicalFeedbackParameters n stage)
+    (powerPaid : 2 ≤ (-par.η+7*(blockExponent stage/5120))*((ℓ+1:ℕ):ℝ))
     (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p, 0 ≤ fee p)
     (initial : ℝ) (start : 0 ≤ initial)
      (site : Site₀) (i : idx)
@@ -179,11 +179,11 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
       Complex.ofReal_im,mul_zero,zero_mul,sub_zero,add_zero] using congrArg Complex.re edge
   obtain ⟨dst,paid,slot⟩ := issue ready
   have last : ForcingJet m d₀ univ univ (fun x => dst ((d₀:ℝ)⁻¹ • (x-z))) tail := paid
-  have endJet := last.increase (broad_visit_decay par length fee nf site.amplitude initial
+  have endJet := last.increase (broad_visit_decay_of_power par powerPaid fee nf site.amplitude initial
     site.positive site.small start).2
   let C := Real.sqrt mass * (2*(‖Complex.reCLM‖ *
       ((2:ℝ)^m*carrierFee*((2:ℝ)^m*(base*site.amplitude^2)*(‖pair‖*K)))))
-  have nn : 0 ≤ base := (broad_visit_decay par length fee nf _ initial site.positive site.small start).1
+  have nn : 0 ≤ base := (broad_visit_decay_of_power par powerPaid fee nf _ initial site.positive site.small start).1
   have kn : 0 ≤ K := jets.budget.2.1
   have cp : 0 ≤ carrierFee := by unfold carrierFee power; positivity
   have cn : 0 ≤ C := by unfold C; positivity
@@ -221,6 +221,80 @@ theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
     · rfl
   rw [←eq]
   exact result
+
+#print axioms broad_signed_packet_of_power
+
+/-- The original visit-count interface is a sufficient specialization;
+the native schedule can instead pay the exact exponent. -/
+theorem broad_signed_packet (par : PhysicalFeedbackParameters n stage)
+    (length : broadVisitOrder stage ≤ ℓ+1)
+    (fee : Fin (ℓ+1) → ℝ) (nf : ∀ p, 0 ≤ fee p)
+    (initial : ℝ) (start : 0 ≤ initial)
+     (site : Site₀) (i : idx)
+    (N : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (z center : X₀) (d : Pos₀) {ρ u : ℝ} (pos : 0 < ρ) (thin : ρ ≤ 1) (up : 0 < u)
+    (nearby : z ∈ closedBall center (4*u)) (flight : (d:ℝ)*(2/ρ) ≤ u)
+    (dom : ball center (8*u) ⊆ N.domain)
+    (mk : PolynomialMark (Fin 1) n (criticalDim n)) (trace : BroadTrace n)
+    (f f' : M → Y₀) (mass : ℝ)
+    (freq : ℝ) (hf : ‖mk.frequency‖ ≤ freq)
+    (pair : X₀ →L[ℝ] X₀ →L[ℝ] S)
+    (same : ∀ y w, pair y w = N.stress.symm (symmetricSquareProduct X₀ y w))
+    (body : Set M) (win : body ⊆ site.window i)
+    (within : ∀ p ∈ body, site.chart i p ∈ ball center (8*u))
+    (support : tsupport (Real.sqrt mass • f) ⊆ body)
+    (smooth : ContMDiff IM₀ IY₀ ∞ (Real.sqrt mass • f))
+    {cG G₀ R₀ R_B F₀ E₀ : ℝ} :
+    let e := site.chart i
+    let O := ball center (8*u)
+    let G := site.reference ∘ (e.symm : X₀ → M)
+    let str := fun _ : X₀ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E k)
+    let d₀ := registeredPrimaryWidth d
+    let χ := historyFineMask ℓ z d ρ
+    let carrier := doubleVisitPhase d₀ z mk.frequency
+    let row := physicalMaterialShapeRow N.stress site.σ G N.frame str
+    PhysicalSourceRowGeometry N.stress site.σ G N.frame str O O d₀ 1 ord
+      cG G₀ R₀ R_B F₀ E₀ →
+    PlacedReturn (site:=site) (i:=i) N ℓ ρ O z d mk trace f f' →
+    ∀ (L : X₀ → S →L[ℝ] S)
+      (lifts : ∀ x∈O,∀ t, L x t ∈ (N.row z).ker ∧
+        metricKernelProjection (N.metric z) (N.row x) (L x t) =
+          metricKernelProjection (N.metric z) (N.row x) t),
+    d₀.val ≤ 1 → site.δ ≤ d₀.val^2 →
+    ∀ (K : ℝ), ForcingJet m d₀ O O L K →
+    let γ := 7*(blockExponent stage/5120)
+    let base := registeredFineValues fee 1 par.η γ initial (ℓ+1)
+    let tail := registeredFineValues fee site.amplitude par.η γ initial (ℓ+1)
+    let bill := fun F : SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ) =>
+      ForcingJet m d₀ univ univ (fun x => F ((d₀:ℝ)⁻¹ • (x-z))) tail
+    (∀ β A B a b, trace β A B a b →
+      let read := fun p =>
+        ordinaryReturnCovectors z d₀ β carrier (A p) (B p) (a p) (b p)
+      ∃ src : Fin (ℓ+1+1) → SchwartzMap X₀ ((N.row z).ker →L[ℝ] ℂ),
+        src 0 = 0 ∧ bill (src (Fin.last (ℓ+1))) ∧
+        (∀ p : Fin (ℓ+1), tsupport (src p.succ : X₀ → (N.row z).ker →L[ℝ] ℂ) ⊆
+          (fun y => z+(d₀:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+        ∀ p : Fin (ℓ+1), ∀ y : X₀, ∀ q : (N.row z).ker,
+          let x := z+(d₀:ℝ) • y
+          let κ := metricKernelProjection (N.metric x) (N.row x) q.val
+          (homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).1) x κ : ℂ) +
+          Complex.I*(homogeneousStress N.stress G (fun v => χ p.val v • (read p.val v).2) x κ : ℂ) =
+            carrier x*((χ p.val x:ℂ)*src p.castSucc y q-src p.succ y q)) →
+    (∀ x∈O,N.metric x=N.metric z) →
+    let power := (max 1 (2*freq))^m
+    let carrierFee := ‖Complex.ofRealCLM‖*power+(2:ℝ)^m*power*‖Complex.I‖
+    let atlasFee := gaussianProjectionFactor site.atlas site.window site.closed site.inside m
+    let cost := atlasFee * (2*(‖Complex.reCLM‖ *
+      ((2:ℝ)^m*carrierFee*((2:ℝ)^m*base*(‖pair‖*K)))))
+    ∀ b x, x ∈ site.obs b → ∀ l ≤ m, ∀ y w : X₀,
+      let error := if (site.chart b).symm x ∈ body then
+        Real.sqrt mass*(cost*site.amplitude^2) else 0
+      Nonempty (QuarticComponentJet (quarticPacketComponent (site.chart b) y w
+        (linearStrain (I:=IM₀) site.σ site.reference (Real.sqrt mass • f)))
+        x l site.δ (error*(‖y‖*‖w‖))) :=
+  broad_signed_packet_of_power (m:=m) (ord:=ord) par
+    (broad_visit_order_power par length) fee nf initial start site i N z center d
+    pos thin up nearby flight dom mk trace f f' mass freq hf pair same body win within support smooth
 
 #print axioms broad_signed_packet
 
