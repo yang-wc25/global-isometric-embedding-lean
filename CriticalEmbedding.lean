@@ -11070,6 +11070,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
         (gaussianProjectionTransition ag win.window win.closed win.inside (m+2))^(m+3)
       let clockSigns := ownerFee*signCost*Real.sqrt (countFee*occupancyFee)
       let clockMotion := movementAtlas*movementCost*Real.sqrt (countFee*occupancyFee)
+      let initialTail:=physicalSharedTailPrice (max pLayer (historyOrder 0)) densityFees
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates nativeCost=par ∧
       pricedGridParameters (κ:=Key) (q:=qFrame) j₀ dual gridBasis ag win stage m rawRates clockNormalBook=par ∧
       ((nativeCost.mean 0).loss=0 ∧ (clockNormalBook.mean 0).loss=0 ∧
@@ -11085,6 +11086,19 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       (∀ h:ℝ,0<h→h≤(enter:ℝ)→h≤1 ∧ h^(blockExponent stage/4096)≤1/2 ∧
         (3*εobs+2*commonCost)*h^(3*blockExponent stage/8192)≤h^(blockExponent stage/4096) ∧
         h≤(primaryEntry:ℝ) ∧ h≤(splitEntry:ℝ) ∧
+        (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
+          *initialTail≤1/2 ∧
+        (∀ i:Fin levels,
+          let x:=blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
+          let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
+          let prev:=CriticalEmbedding.Feedback.bandWidth par levels h (i.val-1)
+          let t:=h^(CriticalEmbedding.Feedback.localPower par levels i.val)
+          let P:=CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
+          x∈Icc (blockExponent stage) (blockExponent stage+2*par.β) ∧
+          0<d*h^par.β ∧ d^2=h^x ∧ d^2∈Icc (h^(blockExponent stage+2*par.β)) (h^blockExponent stage) ∧
+          0<t ∧ t≤h ∧ d=Real.sqrt (t^blockExponent stage) ∧
+          t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss ∧
+          (i.val=0→d/prev=1) ∧ (0<i.val→d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels)) ∧
         ((∀ gain:ℝ,0<gain→0<gain*h^par.detLoss) ∧
           |Real.sqrt h|*(((levels:ℝ)*clockSigns)*h^2*h^(-2*((n:ℝ)*par.β)))≤h^(17/8:ℝ)/2 ∧
           |Real.sqrt h|*(((levels:ℝ)*clockMotion)*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) ∧
@@ -11599,7 +11613,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
   obtain ⟨birthNN,birthEntry,birthPaid⟩ := exists_physicalDemandJetFee_at_history_birth ag win centers scale scaleSmall
     blocks metric Fstar smooth μ μpos μunit stage (historyOrder 0) par 32 (by norm_num) densityFees
     birthGrade birthExponent
-  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) birthEntry,lt_min meanEntry.property birthEntry.property⟩
+  let initialTail:=physicalSharedTailPrice (max pLayer (historyOrder 0)) densityFees
+  have initialTailNN : 0≤initialTail := zero_le_one.trans (by
+    simpa using physicalSharedTailPrice_prefix (max pLayer (historyOrder 0)) densityFees (p:=0) (Nat.zero_le _))
+  have wideGain : 0<blockExponent stage/640 := div_pos (blockExponent_pos _) (by norm_num)
+  have initialGate:=fixedSourceThreshold_spec (show 0≤(128/33:ℝ)*initialTail by positivity)
+    wideGain (by norm_num : (0:ℝ)<1/2)
+  let initialEntry : {v:ℝ // 0<v} := ⟨_,initialGate.1⟩
+  let birthCap : {v:ℝ // 0<v} := ⟨min (birthEntry:ℝ) initialEntry,lt_min birthEntry.property initialEntry.property⟩
+  let tailEntry : {v:ℝ // 0<v} := ⟨min (meanEntry:ℝ) birthCap,lt_min meanEntry.property birthCap.property⟩
   let fullEntry: {v:ℝ // 0<v} :=
     ⟨min (enter:ℝ) (min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ))),
       lt_min enter.property (lt_min primaryEntry.property (lt_min splitEntry.property tailEntry.property))⟩
@@ -11651,9 +11673,45 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
     have signs : h≤(enterSigns:ℝ):=(next.trans (min_le_left _ _)).trans (min_le_right _ _)
     have native : h≤min (primaryEntry:ℝ) (min (splitEntry:ℝ) (tailEntry:ℝ)):=small.trans (min_le_right _ _)
     have rest : h≤min (splitEntry:ℝ) (tailEntry:ℝ):=native.trans (min_le_right _ _)
-    exact ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),
+    have birthFit:h≤(birthCap:ℝ):=(rest.trans (min_le_right _ _)).trans (min_le_right _ _)
+    have initialFit:h≤(initialEntry:ℝ):=birthFit.trans (min_le_right _ _)
+    have initialCash:((128/33:ℝ)*initialTail)*h^(blockExponent stage/640)≤1/2 := by
+      simpa only [one_mul,pow_one,mul_one,mul_comm] using
+        initialGate.2.2 h 1 hp initialFit one_pos le_rfl 1 le_rfl _ (by positivity) le_rfl
+    have trueRatio:Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128)=
+        (128/33:ℝ)*h^(blockExponent stage/640) := by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
+      rw [show blockExponent stage*(1/2:ℝ)=
+        (blockExponent stage/2-blockExponent stage/640)+(blockExponent stage/640) by ring,Real.rpow_add hp]
+      field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
+    have initialFloorCash :
+        (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
+          *initialTail≤1/2 := by
+      rw [trueRatio]
+      calc
+        _ = ((128/33:ℝ)*initialTail)*h^(blockExponent stage/640) := by ring
+        _ ≤ _ := initialCash
+    refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,?_,
       ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
       (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
+    · intro i x d prev t P
+      let k : Fin (levels+1) := i.castSucc
+      obtain ⟨ranged,pitchPos,squared,wavelength⟩ := Endpoint.scheduled_wave_bounds par levelsPositive hp one k
+      obtain ⟨tpos,tle,clock,beta,eta,det⟩ :=
+        CriticalEmbedding.Feedback.commonDraw_band par levelsPositive hp one i.val
+      have prevPos : 0<prev := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+      refine ⟨ranged,pitchPos,squared,wavelength,tpos,tle,clock,beta,eta,det,?_,?_⟩
+      · intro birth
+        have widths : d=prev := by simp only [d,prev,birth,Nat.zero_sub]
+        rw [widths,div_self prevPos.ne']
+      · intro later
+        have index : i.val-1+1=i.val := Nat.sub_add_cancel (Nat.succ_le_of_lt later)
+        have path := (CriticalEmbedding.Feedback.band_step par levelsPositive hp one (i.val-1)).2.2.2.2.2
+        have eq : d=prev*h^CriticalEmbedding.Feedback.stepExponent par levels := by
+          rw [index] at path
+          exact path
+        rw [eq]
+        field_simp [prevPos.ne']
     · intro signed each
       have total : (∑ i,signed i)≤(levels:ℝ)*signedTotal*h^2*h^(-2*((n:ℝ)*par.β)) := by
         calc
@@ -11670,8 +11728,8 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_charged_material_profile_tape_
       exact (mul_le_mul_of_nonneg_left total (abs_nonneg _)).trans (payAllMotion h hp motion)
   intro p phase wave high highFit source standard fullEnter site birthWidth
   have enteredBirth : p.amplitude≤(birthEntry:ℝ) :=
-    ((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
-      (min_le_right _ _)).trans (min_le_right _ _))
+    (((((fullEnter.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
+      (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _))
   refine ⟨⟨birthNN,birthPaid p phase wave standard enteredBirth⟩,?_⟩
   intro owner R partition trace u uUnit width
     roomWidth partitionWidthEq bumps cutEq observed sourceCollar fitWidth purchased x bandLaw step spacing order
