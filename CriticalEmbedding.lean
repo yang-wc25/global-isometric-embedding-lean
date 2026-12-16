@@ -1138,6 +1138,34 @@ private theorem charged_ordinary_offset_rectangle
     (contDiffOn_univ.mp gg.smooth) globallyPaid f hk hl y
 
 
+/-- The coefficient for both measured signs. It depends only on the installed
+tensor and bought caps, not the sample, center, spatial width or test. -/
+def ordinaryWideRoomJetPrice (tensor : VG ≃ₗ[ℝ] SymmetricSquare X)
+    (J : ℕ) (H D C V ν : ℝ) : ℝ :=
+  let column := 2*‖Complex.ofRealCLM‖*‖contractionKernelCovectorOperator tensor.toLinearMap‖*V
+  let connection := ‖Complex.ofRealCLM‖*((2:ℝ)^J*C*H)
+  column*ν*D+(connection+connection)+∑ i : Fin n, column*‖EuclideanSpace.proj i‖*D
+
+private theorem ordinaryWideRoomJetPrice_nonneg (tensor : VG ≃ₗ[ℝ] SymmetricSquare X)
+    (J : ℕ) {H D C V ν : ℝ} (hH : 0≤H) (hD : 0≤D) (hC : 0≤C)
+    (hV : 0≤V) (hν : 0≤ν) : 0≤ordinaryWideRoomJetPrice tensor J H D C V ν := by
+  unfold ordinaryWideRoomJetPrice
+  dsimp only
+  have col : 0≤2*‖Complex.ofRealCLM‖*‖contractionKernelCovectorOperator tensor.toLinearMap‖*V := by
+    positivity
+  have con : 0≤‖Complex.ofRealCLM‖*((2:ℝ)^J*C*H) := by positivity
+  exact add_nonneg (add_nonneg (mul_nonneg (mul_nonneg col hν) hD) (add_nonneg con con))
+    (Finset.sum_nonneg fun i _ ↦ mul_nonneg (mul_nonneg col (norm_nonneg _)) hD)
+
+private theorem measured_mixed_covector_norm
+    (tensor : VG ≃ₗ[ℝ] SymmetricSquare X) (ξ β : StrongDual ℝ X) :
+    ‖mixedStressCovector tensor ξ β‖ ≤
+      ‖ξ‖*(‖contractionKernelCovectorOperator tensor.toLinearMap‖*‖β‖) := by
+  let T := contractionKernelCovectorOperator tensor.toLinearMap
+  change ‖ξ.comp (T β)‖ ≤ ‖ξ‖*(‖T‖*‖β‖)
+  exact (ξ.opNorm_comp_le _).trans
+    (mul_le_mul_of_nonneg_left (T.le_opNorm _) (norm_nonneg _))
+
 /-- Read the two envelope columns on the literal measured kernel, at the
 actual center and angle. Its already paid derivative is not obtained by a
 new division by the spatial width. -/
@@ -1147,8 +1175,8 @@ private theorem measured_ordinary_jet_at_wide_room
     {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
     {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
     (t:body (P.sheet j) (P.arity j)) (q:(N₁.row c).ker)
-    (sign:ℝ) {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
-    (b:{s:ℝ // 0<s}) (J:ℕ) (H D C:ℝ) :
+    (sign:ℝ) (unitSign:|sign|=1) {O Z:Set X} (op:IsOpen O) (inside:Z⊆O)
+    (b:{s:ℝ // 0<s}) (J:ℕ) (H D C V ν:ℝ) :
     let field := P.original j
     let point := (c,field.offset c+P.samplingRadius • t.val)
     let β := field.angular.right point
@@ -1158,13 +1186,15 @@ private theorem measured_ordinary_jet_at_wide_room
       (fun _ ↦ (InnerProductSpace.toDual ℝ X).symm (β i))
     ForcingJet J b O Z proj H → ForcingJet (J+1) b O Z (fderiv ℝ proj) D →
     (∀ i, ForcingJet J b O Z (slot i) (C/(b:ℝ))) →
+    ‖β‖≤V → ‖field.frequency point‖≤ν →
     let sym := P.ordinaryOffsetSymbols j c t q sign
     ContDiffOn ℝ ∞ sym.1 O ∧ (∀ i, ContDiffOn ℝ ∞ (sym.2.1 i) O) ∧
-    ∃ K : ℝ, 0≤K ∧
+    let K := ordinaryWideRoomJetPrice N₁.stress J H D C V ν*‖q.val‖
+    0≤K ∧
       ForcingJet J b O Z (fderiv ℝ (fderiv ℝ sym.1)) (K/(b:ℝ)) ∧
       (∀ i, ForcingJet J b O Z (fderiv ℝ (sym.2.1 i)) K) ∧
       ForcingJet J b O Z sym.2.2 (K/(b:ℝ)) := by
-  intro field point β proj G slot pj dp cov sym
+  intro field point β proj G slot pj dp cov right frequency sym K
   let eval : (VG →L[ℝ] VG) →L[ℝ] VG := ContinuousLinearMap.apply ℝ VG q.val
   let R (ζ : StrongDual ℝ X) : VG →L[ℝ] ℂ :=
     Complex.ofRealCLM.comp (mixedStressCovector N₁.stress ζ (β 0)) +
@@ -1212,7 +1242,7 @@ private theorem measured_ordinary_jet_at_wide_room
     have both := ForcingJet.add op inside (oneRow 0) (oneRow 1)
     rw [←add_div] at both
     exact both
-  let K := symbolPrice+GPrice+∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D
+  let raw := symbolPrice+GPrice+∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D
   have dpn := dp.budget.2.1
   have extra : 0≤∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D :=
     Finset.sum_nonneg fun i _ ↦ mul_nonneg (norm_nonneg _) dpn
@@ -1224,23 +1254,90 @@ private theorem measured_ordinary_jet_at_wide_room
       (mul_nonneg (norm_nonneg _) pj.budget.2.1))
   have gp : 0≤GPrice := add_nonneg (gn 0) (gn 1)
   have sp : 0≤symbolPrice := symbolPaid.budget.2.1
-  have aFit : symbolPrice≤K := by dsimp only [K]; linarith
-  have gFit : GPrice≤K := by dsimp only [K]; linarith
+  have sg : ‖Complex.I*(sign:ℂ)‖=1 := by
+    rw [norm_mul,Complex.norm_I,Complex.norm_real,Real.norm_eq_abs,unitSign,one_mul]
+  have vNN := (norm_nonneg β).trans right
+  have νNN := (norm_nonneg (field.frequency point)).trans frequency
+  let col := 2*‖Complex.ofRealCLM‖*‖contractionKernelCovectorOperator N₁.stress.toLinearMap‖*V
+  let gamma := ‖Complex.ofRealCLM‖*((2:ℝ)^J*C*H)
+  have colNN : 0≤col := by dsimp only [col]; positivity
+  have boundβ (i : Fin 2) : ‖β i‖≤V := (norm_le_pi_norm β i).trans right
+  have normEval : ‖eval‖ ≤ ‖q.val‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    intro z
+    change ‖z q.val‖≤‖q.val‖*‖z‖
+    exact (z.le_opNorm q.val).trans_eq (mul_comm _ _)
+  have oneMixed (ζ : StrongDual ℝ X) (i : Fin 2) :
+      ‖Complex.ofRealCLM.comp (mixedStressCovector N₁.stress ζ (β i))‖ ≤
+        ‖Complex.ofRealCLM‖*(‖ζ‖*
+          (‖contractionKernelCovectorOperator N₁.stress.toLinearMap‖*V)) := by
+    apply (ContinuousLinearMap.opNorm_comp_le _ _).trans
+    apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+    exact (measured_mixed_covector_norm N₁.stress ζ (β i)).trans
+      (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (boundβ i) (norm_nonneg _)) (norm_nonneg _))
+  have readR (ζ : StrongDual ℝ X) : ‖R ζ‖≤col*‖ζ‖ := by
+    dsimp only [R,col]
+    apply (norm_add_le _ _).trans
+    rw [norm_smul,sg,one_mul]
+    have h := add_le_add (oneMixed ζ 0) (oneMixed ζ 1)
+    apply h.trans
+    exact le_of_eq (by ring)
+  have readPost (ζ : StrongDual ℝ X) : ‖post ζ‖≤col*‖ζ‖*‖q.val‖ := by
+    calc
+      ‖post ζ‖ ≤ ‖ContinuousLinearMap.compL ℝ X (VG →L[ℝ] VG) ℂ‖*‖(R ζ).comp eval‖ :=
+        (ContinuousLinearMap.compL ℝ X (VG →L[ℝ] VG) ℂ).le_opNorm _
+      _ ≤ ‖(R ζ).comp eval‖ :=
+        mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_compL_le _ _ _ _)
+      _ ≤ ‖R ζ‖*‖eval‖ := (R ζ).opNorm_comp_le eval
+      _ ≤ _ := mul_le_mul (readR ζ) normEval (norm_nonneg _) (mul_nonneg colNN (norm_nonneg _))
+  have normScalar (i : Fin 2) : ‖scalar i‖ ≤ ‖Complex.ofRealCLM‖ := by
+    fin_cases i
+    · change ‖ContinuousLinearMap.compL ℝ VG ℝ ℂ Complex.ofRealCLM‖ ≤ ‖Complex.ofRealCLM‖
+      exact ((ContinuousLinearMap.compL ℝ VG ℝ ℂ).le_opNorm _).trans
+        (mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_compL_le _ _ _ _))
+    · change ‖ContinuousLinearMap.compL ℝ VG ℝ ℂ ((Complex.I*(sign:ℂ)) • Complex.ofRealCLM)‖ ≤ _
+      apply ((ContinuousLinearMap.compL ℝ VG ℝ ℂ).le_opNorm _).trans
+      rw [norm_smul,sg,one_mul]
+      exact mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_compL_le _ _ _ _)
+  have hp (ζ : StrongDual ℝ X) : ‖post ζ‖*D≤(col*‖ζ‖*D)*‖q.val‖ := by
+    exact (mul_le_mul_of_nonneg_right (readPost ζ) dpn).trans_eq (by ring)
+  have symBound : symbolPrice≤(col*ν*D)*‖q.val‖ := by
+    exact (hp _).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left frequency colNN) dpn) (norm_nonneg _))
+  have gammaBound (i : Fin 2) : connection i≤gamma*‖q.val‖ := by
+    dsimp only [connection,gamma]
+    apply (mul_le_mul (normScalar i)
+      (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right normEval pj.budget.2.1)
+        (mul_nonneg (by positivity) cb))
+      (mul_nonneg (mul_nonneg (by positivity) cb)
+        (mul_nonneg (norm_nonneg _) pj.budget.2.1)) (norm_nonneg _)).trans_eq
+    ring
+  have rawBound : raw≤K := by
+    change symbolPrice+GPrice+(∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D) ≤
+      (col*ν*D+(gamma+gamma)+(∑ i : Fin n, col*‖EuclideanSpace.proj i‖*D))*‖q.val‖
+    simpa only [add_mul,Finset.sum_mul] using
+      (add_le_add (add_le_add symBound (add_le_add (gammaBound 0) (gammaBound 1)))
+        (Finset.sum_le_sum (s:=Finset.univ) fun i _ ↦ hp (EuclideanSpace.proj i)))
+  have aFit : symbolPrice≤raw := by dsimp only [raw]; linarith
+  have gFit : GPrice≤raw := by dsimp only [raw]; linarith
   refine ⟨by rw [ca]; exact regular _,fun i ↦ by rw [cd]; exact regular _,
-    K,sp.trans aFit,ah.increase (div_le_div_of_nonneg_right aFit b.property.le),?_,
-    gamma.increase (div_le_div_of_nonneg_right gFit b.property.le)⟩
+    sp.trans (aFit.trans rawBound),
+    ah.increase (div_le_div_of_nonneg_right (aFit.trans rawBound) b.property.le),?_,
+    gamma.increase (div_le_div_of_nonneg_right (gFit.trans rawBound) b.property.le)⟩
   intro i
   rw [cd]
   have d₁ := dirPrice (EuclideanSpace.proj i)
-  refine ⟨d₁.smooth,d₁.smooth.of_le (by simp),(mul_nonneg (norm_nonneg _) dpn).trans ?_,?_⟩
-  · have h := Finset.single_le_sum (fun k (_ : k∈Finset.univ) ↦
-      mul_nonneg (norm_nonneg (post (EuclideanSpace.proj k))) dpn) (Finset.mem_univ i)
-    exact h.trans (by dsimp only [K]; linarith)
-  · intro k hk x hx
-    apply (d₁.budget.2.2 k (hk.trans (Nat.le_succ _)) x hx).trans
+  have priceBound : ‖post (EuclideanSpace.proj i)‖*D≤K := by
     have h := Finset.single_le_sum (fun k (_ : k∈Finset.univ) ↦
       mul_nonneg (norm_nonneg (post (EuclideanSpace.proj k))) dpn) (Finset.mem_univ i)
-    exact h.trans (by dsimp only [K]; linarith)
+    have adding : (∑ i : Fin n, ‖post (EuclideanSpace.proj i)‖*D)≤raw := by
+      dsimp only [raw]; linarith
+    exact h.trans (adding.trans rawBound)
+  exact ⟨d₁.smooth,d₁.smooth.of_le (by simp),
+    le_trans (mul_nonneg (norm_nonneg _) dpn) priceBound,
+    fun k hk x hx ↦ (d₁.budget.2.2 k (hk.trans (Nat.le_succ _)) x hx).trans priceBound⟩
 
 
 /-- The selected original mark supplies both signed remainders on one
@@ -1252,7 +1349,7 @@ theorem MaterialHaarRoom.ordinary_offset_wide_room_rectangles
     {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
     {yc:X} (P:MaterialHaarRoom law body N₁ yc) (j:Fin P.count) (c:X)
     (t:body (P.sheet j) (P.arity j)) (q:(N₁.row c).ker)
-    (b:{s:ℝ // 0<s}) (J:ℕ) (H D C:ℝ) {O I:Set X} (op:IsOpen O) (hi:IsOpen I)
+    (b:{s:ℝ // 0<s}) (J:ℕ) (H D C V ν:ℝ) {O I:Set X} (op:IsOpen O) (hi:IsOpen I)
     (hc:c∈I) (inside:Metric.closedBall c (b:ℝ)⊆O)
     (κ:X→ℝ) (Fχ:ℝ) (support:tsupport κ⊆Metric.closedBall c (b:ℝ))
     (flat:∀x∈I,κ x=1) (cut:ForcingJet (J+2) b O (Metric.closedBall c (b:ℝ)) κ Fχ)
@@ -1267,101 +1364,111 @@ theorem MaterialHaarRoom.ordinary_offset_wide_room_rectangles
     let Z := Metric.closedBall c (b:ℝ)
     ForcingJet J b O Z proj H → ForcingJet (J+1) b O Z (fderiv ℝ proj) D →
     (∀ i, ForcingJet J b O Z (slot i) (C/(b:ℝ))) →
-    ∃ K:ℝ,0≤K ∧ ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
+    ‖β‖≤V → ‖field.frequency point‖≤ν →
+    let K := (2:ℝ)^(J+2)*Fχ*ordinaryWideRoomJetPrice N₁.stress J H D C V ν
+    ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
       let pos := P.ordinaryOffsetSymbols j c t q 1
       let neg := P.ordinaryOffsetSymbols j c t q (-1)
       let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
       let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
       (1+‖y‖)^k*(‖iteratedFDeriv ℝ l rem₁ y‖+‖iteratedFDeriv ℝ l rem₂ y‖) ≤
-        (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K*
+        (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*(K*‖q.val‖)*
           (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
-  intro field point β proj G slot Z hproj hdiff hslot
-  obtain ⟨sr₁,sd₁,p,pn,ap,dp,gp⟩ := measured_ordinary_jet_at_wide_room P j c t q 1 op inside
-    b J H D C hproj hdiff hslot
-  obtain ⟨sr₂,sd₂,q',qn,aq,dq,gq⟩ := measured_ordinary_jet_at_wide_room P j c t q (-1) op inside
-    b J H D C hproj hdiff hslot
-  let total := max p q'
-  have tn : 0≤total := pn.trans (le_max_left _ _)
-  refine ⟨(2:ℝ)^(J+2)*Fχ*total,
-    mul_nonneg (mul_nonneg (by positivity) cut.budget.2.1) tn,?_⟩
+  intro field point β proj G slot Z hproj hdiff hslot right frequency K
+  obtain ⟨sr₁,sd₁,nn,ap,dp,gp⟩ := measured_ordinary_jet_at_wide_room P j c t q 1 (by norm_num)
+    op inside b J H D C V ν hproj hdiff hslot right frequency
+  obtain ⟨sr₂,sd₂,_,aq,dq,gq⟩ := measured_ordinary_jet_at_wide_room P j c t q (-1) (by norm_num)
+    op inside b J H D C V ν hproj hdiff hslot right frequency
+  let total := ordinaryWideRoomJetPrice N₁.stress J H D C V ν*‖q.val‖
   intro A B k hk l hl y hy pos neg rem₁ rem₂
-  have pFit : p/(b:ℝ)≤total/(b:ℝ) := div_le_div_of_nonneg_right (le_max_left _ _) b.property.le
-  have qFit : q'/(b:ℝ)≤total/(b:ℝ) := div_le_div_of_nonneg_right (le_max_right _ _) b.property.le
   have plus := charged_ordinary_offset_rectangle op hi c b hc inside d 2 hd fit small J
-    pos.1 pos.2.1 pos.2.2 sr₁ sd₁ κ Fχ total tn support flat cut
-    (ap.increase pFit) (fun i ↦ (dp i).increase (le_max_left _ _)) (gp.increase pFit) A hk hl y hy
+    pos.1 pos.2.1 pos.2.2 sr₁ sd₁ κ Fχ total nn support flat cut ap dp gp A hk hl y hy
   have minus := charged_ordinary_offset_rectangle op hi c b hc inside d 2 hd fit small J
-    neg.1 neg.2.1 neg.2.2 sr₂ sd₂ κ Fχ total tn support flat cut
-    (aq.increase qFit) (fun i ↦ (dq i).increase (le_max_right _ _)) (gq.increase qFit) B hk hl y hy
-  simpa only [rem₁,rem₂,mul_add] using add_le_add plus minus
+    neg.1 neg.2.1 neg.2.2 sr₂ sd₂ κ Fχ total nn support flat cut aq dq gq B hk hl y hy
+  have priceEq : (2:ℝ)^(J+2)*Fχ*total = K*‖q.val‖ := by dsimp only [total,K]; ring
+  simpa only [rem₁,rem₂,priceEq,mul_add] using add_le_add plus minus
 
 
 /-- Consume the original paid physical shape, rather than a separately
 asserted projector or connection window. The output is still the remainder
 of the registered measured slot. -/
-theorem MaterialHaarRoom.ordinary_offset_wide_room_of_geometry
-    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
-    {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
-    {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
-    {yc:X} (P:MaterialHaarRoom law body N₁ yc) (slot:Fin P.count) (c:X)
-    (t:body (P.sheet slot) (P.arity slot)) (q:(N₁.row c).ker)
-    (met:VG ≃L[ℝ] StrongDual ℝ VG) (fixed:N₁.metric = fun _ ↦ met)
+theorem exists_ordinary_offset_wide_room_of_geometry
+    (tensor:VG ≃ₗ[ℝ] SymmetricSquare X) (met:VG ≃L[ℝ] StrongDual ℝ VG)
     (positive:∀ u:VG,u≠0→0<met u u)
-    (σpos:0<σ₁) (σunit:σ₁≤1)
-    (b:OffsetPos) (J:ℕ) (cG G₀ R₀ R_B F₀ E₀ V:ℝ)
-    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V)
-    {O I:Set X} (op:IsOpen O) (hi:IsOpen I) (hc:c∈I)
-    (inside:closedBall c (b:ℝ)⊆O) (domain:O⊆N₁.domain)
-    (κ:X→ℝ) (Fχ:ℝ) (support:tsupport κ⊆closedBall c (b:ℝ))
-    (flat:∀x∈I,κ x=1) (cut:ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ Fχ)
-    (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1)
-    (right:‖(P.original slot).angular.right
-      (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
-    (geo:PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm:X→M))
-      N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
-      O (closedBall c (b:ℝ)) b b (J+2) cG G₀ R₀ R_B F₀ E₀) :
-    ∃ K:ℝ,0≤K ∧ ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
+    (J:ℕ) (cG G₀ R₀ R_B V ν Fχ:ℝ)
+    (imm:0<cG) (g0:0≤G₀) (r0:0≤R₀) (v0:0≤V) (ν0:0≤ν) (cutNN:0≤Fχ) :
+    ∃ K:ℝ,0≤K ∧
+    ∀ {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+      {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Y}
+      {chart:OpenPartialHomeomorph M X} {σ₁:ℝ} {N₁:NormalMeanChart VG dim₀ F₁ chart σ₁}
+      {yc:X} (P:MaterialHaarRoom law body N₁ yc) (stress:N₁.stress=tensor)
+      (slot:Fin P.count) (c:X)
+      (t:body (P.sheet slot) (P.arity slot)) (q:(N₁.row c).ker)
+      (fixed:N₁.metric = fun _ ↦ met) (σpos:0<σ₁) (σunit:σ₁≤1)
+      (b:OffsetPos) (F₀ E₀:ℝ) {O I:Set X} (op:IsOpen O) (hi:IsOpen I) (hc:c∈I)
+      (inside:closedBall c (b:ℝ)⊆O) (domain:O⊆N₁.domain)
+      (κ:X→ℝ) (support:tsupport κ⊆closedBall c (b:ℝ))
+      (flat:∀x∈I,κ x=1) (cut:ForcingJet (J+2) b O (closedBall c (b:ℝ)) κ Fχ)
+      (d:ℝ) (hd:0<d) (fit:d≤(b:ℝ)) (small:(b:ℝ)≤1)
+      (right:‖(P.original slot).angular.right
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤V)
+      (frequency:‖(P.original slot).frequency
+        (c,(P.original slot).offset c+P.samplingRadius • t.val)‖≤ν)
+      (geo:PhysicalSourceRowGeometry tensor σ₁ (F₁ ∘ (chart.symm:X→M))
+        N₁.frame (fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀))
+        O (closedBall c (b:ℝ)) b b (J+2) cG G₀ R₀ R_B F₀ E₀),
+    ∀ A B:SchwartzMap X ℂ, ∀ k≤J,∀ l≤J,∀ y:X,c+d • y∈I →
       let pos := P.ordinaryOffsetSymbols slot c t q 1
       let neg := P.ordinaryOffsetSymbols slot c t q (-1)
       let rem₁ := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
       let rem₂ := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
       (1+‖y‖)^k*(‖iteratedFDeriv ℝ l rem₁ y‖+‖iteratedFDeriv ℝ l rem₂ y‖) ≤
-        (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K*
+        (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*(K*‖q.val‖)*
           (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
+  obtain ⟨H,D,hH,hD,buy⟩ := Convergence.ReachedNormal.exists_paid_material_projection_jets
+    (q:=dim₀) tensor met positive (J+1) R₀ R_B r0
+  obtain ⟨C,hC,conn⟩ := PhysicalSourceRowGeometry.constant_stress_jets_from_position
+    (k:=dim₀) tensor J cG G₀ imm g0
+  let K := (2:ℝ)^(J+2)*Fχ*ordinaryWideRoomJetPrice tensor J H D (C*V) V ν
+  have kn : 0≤K := mul_nonneg (mul_nonneg (by positivity) cutNN)
+    (ordinaryWideRoomJetPrice_nonneg tensor J hH hD (mul_nonneg hC v0) v0 ν0)
+  refine ⟨K,kn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P stress slot c t q fixed σpos σunit b F₀ E₀ O I
+    op hi hc inside domain κ support flat cut d hd fit small right frequency geo
   let G := F₁ ∘ (chart.symm:X→M)
   let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (E dim₀)
-  let B := physicalMaterialShapeRow N₁.stress σ₁ G N₁.frame str
+  let B := physicalMaterialShapeRow tensor σ₁ G N₁.frame str
   let Z := closedBall c (b:ℝ)
   let proj := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x)
   let trueProj := fun x ↦ metricKernelProjection met (B x)
-  obtain ⟨H,D,hH,hD,buy⟩ := Convergence.ReachedNormal.exists_paid_material_projection_jets
-    (q:=dim₀) N₁.stress met positive (J+1) R₀ R_B r0
   have scene := buy b small σ₁ cG G₀ F₀ E₀ G N₁.frame str O Z op inside geo
   have same : EqOn proj trueProj O := by
     intro x hx
     have row := normalChart_physical_shape N₁ x (domain hx)
       (geo.smooth.contDiffAt (op.mem_nhds hx))
     change metricKernelProjection (N₁.metric x) (N₁.row x) = metricKernelProjection met (B x)
-    rw [show N₁.metric x=met from congrFun fixed x,show N₁.row x=B x from row]
+    rw [show N₁.metric x=met from congrFun fixed x]
+    have eq : N₁.row x=B x := by simpa only [B,stress] using row
+    rw [eq]
   have projJ : ForcingJet J b O Z proj H :=
     ForcingJet.congr op inside ⟨scene.1.smooth,scene.1.smooth.of_le (by simp),hH,
       fun l hl x hx ↦ scene.1.budget.2.2 l (hl.trans (Nat.le_succ _)) x hx⟩ same
   have projD : ForcingJet (J+1) b O Z (fderiv ℝ proj) D :=
     ForcingJet.congr op inside scene.2 fun x hx ↦ (same.eventuallyEq_of_mem (op.mem_nhds hx)).fderiv_eq
-  obtain ⟨C,hC,conn⟩ := PhysicalSourceRowGeometry.constant_stress_jets_from_position
-    (k:=dim₀) N₁.stress J cG G₀ imm g0
   let β := (P.original slot).angular.right (c,(P.original slot).offset c+P.samplingRadius • t.val)
   have paid (i : Fin 2) : ForcingJet J b O Z (homogeneousStress N₁.stress G
       (fun _ ↦ (InnerProductSpace.toDual ℝ X).symm (β i))) ((C*V)/(b:ℝ)) := by
     have original := conn b σ₁ σpos σunit G N₁.frame str O Z op inside R₀ R_B F₀ E₀
       (geo.lower (Nat.le_succ _)) ((InnerProductSpace.toDual ℝ X).symm (β i))
+    rw [stress]
     refine original.increase (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hC) b.property.le)
     rw [LinearIsometryEquiv.norm_map]
     exact (norm_le_pi_norm β i).trans right
-  exact P.ordinary_offset_wide_room_rectangles slot c t q b J H D (C*V) op hi hc inside κ Fχ
-    support flat cut d hd fit small projJ projD paid
+  have bought := P.ordinary_offset_wide_room_rectangles slot c t q b J H D (C*V) V ν
+    op hi hc inside κ Fχ support flat cut d hd fit small projJ projD paid right frequency
+  simpa only [K,stress] using bought
 
-#print axioms MaterialHaarRoom.ordinary_offset_wide_room_of_geometry
+#print axioms exists_ordinary_offset_wide_room_of_geometry
 
 #print axioms MaterialHaarRoom.ordinary_offset_wide_room_rectangles
 
