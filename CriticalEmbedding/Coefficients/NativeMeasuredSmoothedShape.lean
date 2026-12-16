@@ -19703,6 +19703,50 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.raw_spatial_pr
     rowPaid derivativePaid framePaid inverse
   exact P.templateRaw_weighted _ (obs.trans W.subset) v J col reader (fun j=>(columns j).1) readerFee
 
+/-- Spend the high-order receipts on the original registered material
+packet. Its common pair, nominal branch, fitted normal, window and
+sheet law are shared by the spatial table and the joint coefficient
+price. In particular the normal inverse alone is not substituted for
+the full mean-reader jet. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.density_observer_sources
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost γ:ℝ}
+    (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost γ)
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀ u:Vg,u≠0→0<met u u) (haar:∀ l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ l k,IsCompact (bodies i l k)) (stress:N.stress=j₀)
+    (metric:N.metric=(fun _=>met)) (J:ℕ) (t B K rawPrice jointPrice:ℝ)
+    (Knn:0≤K) (rawNN:0≤rawPrice) (jointNN:0≤jointPrice)
+    (raw:book.WholeHaarPrice δ₁ upper J rawPrice angularScale)
+    (joint:book.GaussianJets δ₁ upper J jointPrice)
+    (paid:PurchasedNormalRowBounds N met J W.domain t B K)
+    (mean:∀ z∈W.domain,FullMeanReaderJetPrice met (J+513) K (N.row z))
+    (cap:ℝ) (capNN:0≤cap) (angles:∀ l:anchors.Label i true,let a:=anchors.frozen l
+      ∀ q∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),‖q‖≤cap) :
+    let host:=max (max anchors.stemBudget B) 2
+    let slow:=max ((J.factorial:ℝ)*rawPrice*(1+((J:ℝ)+1)*host)^J)
+      (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*B)^J)) 1)
+    let jointFee:=(J.factorial:ℝ)*jointPrice*(1+((J:ℝ)+1)*max (r*max cap 1) host)^J
+    ∀ (v:{s:ℝ//0<s}), (v:ℝ)≤2*t → (v:ℝ)≤1 → ∀ Z⊆W.domain,
+      WeightedJetBound J v Z (P.templateRaw (menu.slots anchors hx stamp kernel frames)) slow ∧
+      P.JointCoefficientPrice J v Z jointFee := by
+  intro host slow jointFee v fit small Z sub
+  obtain ⟨rows,der,frame⟩:=paid.2 v fit Z sub
+  have inverse (z:Model) (hz:z∈Z):FullMeanReaderJetPrice met J K (N.row z) := by
+    have read:=mean z (sub hz)
+    exact ⟨read.1,fun k hk=>read.2.1 k (by omega),read.2.2.1,fun k hk=>read.2.2.2 k (by omega)⟩
+  refine ⟨?_,?_⟩
+  · simpa only [max_self,host,slow] using W.raw_spatial_price anchors hx stamp kernel frames registered positive haar compact
+      stress (fun z _=>congrFun metric z) sub v J B B 2 K rawPrice Knn rawNN raw rows der frame inverse
+  · simpa only [max_self,host,jointFee] using menu.common_coefficient_price anchors hx stamp kernel frames nominal
+      registered positive metric (sub.trans (W.subset.trans P.inDomain))
+        (fun z hz=>W.row_near z (sub hz)) upper (fun z hz=>W.frame_bound z (sub hz))
+        v small J B B 2 jointPrice jointNN joint rows der frame cap capNN angles
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.density_observer_sources
+
+
 open GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 /-- The scalar is selected from the finite anchor layouts before the
@@ -20751,6 +20795,30 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.AngularStageLaw.pric
     intro k
     obtain ⟨cost,hcost,fee⟩:=all k
     exact ⟨cost,hcost,fun a ha=>book.whole_price_at_scale (fee a ⟨ha.1.le,ha.2⟩)⟩
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+/-- Buy all three observer tariffs on the already selected tube, at a
+derivative order independent of the low sample grade and before an
+angular scale or a reached state is inserted. -/
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepaid_density_observer_costs
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    (law:quote.AngularStageLaw (anchors:=anchors) true) (cash:anchors.PrepaidGaussianBounds 3) (J:ℕ) :
+    ∃ rawPrice>0,∃ jointPrice>0,∃ inversePrice>0,
+      MaterialAngularScales true r (fun a=>book.WholeHaarPrice δ₁ 3 J rawPrice a) ∧
+      book.GaussianJets δ₁ 3 J jointPrice ∧
+      ∀ δread:ℝ,δread≤δ₁ → ∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met (J+513) δread inversePrice := by
+  obtain ⟨_,_,_,_,_,orders⟩:=law.prices (anchors:=anchors) cash
+  obtain ⟨rawPrice,rawPos,raw⟩:=orders J
+  obtain ⟨inversePrice,inversePos,inverse⟩:=cash.1 (J+513)
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,gaussian⟩:=cash
+  obtain ⟨jointPrice,jointPos,joint⟩:=gaussian J
+  exact ⟨rawPrice,rawPos,jointPrice,jointPos,inversePrice,inversePos,raw,joint,inverse⟩
+
+#print axioms OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepaid_density_observer_costs
+
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
