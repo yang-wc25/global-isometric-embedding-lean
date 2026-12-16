@@ -10989,15 +10989,20 @@ theorem ReachedGaussianPartition.actualStrength_eq (order p:ℕ) (C:ℝ) (i:↥E
   intro G stages
   exact Finset.sum_congr rfl fun j _=>congrArg (d^j.val*·) (((stages j.val).densityRead_spec R E₀ order j.val C i a).2 z)
 
-def ReachedGaussianPartition.positiveBandMean (order p:ℕ) (C:ℝ) {stage:ℕ} (P:PhysicalFeedbackParameters n stage)
+def ReachedGaussianPartition.positiveBandMeanFrom (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ} (P:PhysicalFeedbackParameters n stage)
     {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*P.β) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (u v:Model) (d:ℝ) (z:Model) : ℝ:=
   let G:=E₀.gaussian R order i
   let Q:=powerGaussianFamily G (2*P.β/x) (physical_band_radius P band).1 (physical_band_radius P band).2.1
   let U₀:=powerGaussianCoefficients G (2*P.β/x) (physical_band_radius P band).1
     (physical_band_radius P band).2.1 (E₀.unitPacket R order i a)
-  ∫y:Model,∫θ,reachedPositiveHermitianRead Q a U₀ (E₀.actualStrength R order p C i a d)
+  ∫y:Model,∫θ,reachedPositiveHermitianRead Q a U₀ (E₀.actualStrengthFrom R first order p C i a d)
     (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1 u v d z y θ ∂Q.law₀
+
+def ReachedGaussianPartition.positiveBandMean (order p:ℕ) (C:ℝ) {stage:ℕ} (P:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*P.β) (i:↥E₀.labels)
+    (a:Fin (R i.val).packet.count) (u v:Model) (d:ℝ) (z:Model) : ℝ :=
+  E₀.positiveBandMeanFrom R (E₀.initialTarget R) order p C P band i a u v d z
 
 /-- The difference actually observed at positive width, with the
 positive real/imaginary pair placed once per source and the shared
@@ -14586,20 +14591,21 @@ theorem ReachedGaussianPartition.admitted_shared_plan_remainder (order p:ℕ) (C
 
 /-- At an admitted amplitude, the signed stages sum to the same real
 positive Hermitian positions once per label. -/
-theorem ReachedGaussianPartition.positiveBandMean_admitted (order p:ℕ) (C:ℝ) {stage:ℕ}
+theorem ReachedGaussianPartition.positiveBandMean_admitted_from
+    (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (P:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*P.β)
     (i:↥E₀.labels) (a:Fin (R i.val).packet.count) :
     let G:=E₀.gaussian R order i
-    let stages:=E₀.sharedTargets R order C
+    let stages:=E₀.sharedTargetsFrom R first order C
     let K:=closedBall (R i.val).center (E₀.width i.val)
     let Q:=powerGaussianFamily G (2*P.β/x) (physical_band_radius P band).1 (physical_band_radius P band).2.1
     ∀h₀:ℝ,0<h₀→E₀.admitsBand R order P x h₀ i a→
       let d:=Real.sqrt (h₀^x)
-      let strength:=E₀.actualStrength R order p C i a d
+      let strength:=E₀.actualStrengthFrom R first order p C i a d
       (∀z∈K,0≤strength z)→∀z∈ball (R i.val).center (E₀.width i.val/2),∀(u v:Model) (test:Fin n),
         (∀y:Model,(Q.radius a d)•y∈tsupport (Q.menu a).cutoff→z-d•y∈K ∧
           max 0 (strength (z-d•y))=strength (z-d•y)) ∧
-        E₀.positiveBandMean R order p C P band i a u v d z=
+        E₀.positiveBandMeanFrom R first order p C P band i a u v d z=
           ∑j:Fin(p+1),d^j.val*bandHermitianMean G P band a ((stages j.val).coefficient R E₀ order j.val C i a)
             (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1 u v d z := by
   classical
@@ -14665,6 +14671,23 @@ theorem ReachedGaussianPartition.positiveBandMean_admitted (order p:ℕ) (C:ℝ)
   rw [integral_finsetSum _ (fun j _=>(int j).const_mul (d^j.val))]
   exact Finset.sum_congr rfl fun j _=>integral_const_mul _ _
 
+theorem ReachedGaussianPartition.positiveBandMean_admitted (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (P:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*P.β)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) :
+    let G:=E₀.gaussian R order i
+    let stages:=E₀.sharedTargets R order C
+    let K:=closedBall (R i.val).center (E₀.width i.val)
+    let Q:=powerGaussianFamily G (2*P.β/x) (physical_band_radius P band).1 (physical_band_radius P band).2.1
+    ∀h₀:ℝ,0<h₀→E₀.admitsBand R order P x h₀ i a→
+      let d:=Real.sqrt (h₀^x)
+      let strength:=E₀.actualStrength R order p C i a d
+      (∀z∈K,0≤strength z)→∀z∈ball (R i.val).center (E₀.width i.val/2),∀(u v:Model) (test:Fin n),
+        (∀y:Model,(Q.radius a d)•y∈tsupport (Q.menu a).cutoff→z-d•y∈K ∧
+          max 0 (strength (z-d•y))=strength (z-d•y)) ∧
+        E₀.positiveBandMean R order p C P band i a u v d z=
+          ∑j:Fin(p+1),d^j.val*bandHermitianMean G P band a ((stages j.val).coefficient R E₀ order j.val C i a)
+            (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1 u v d z :=
+  E₀.positiveBandMean_admitted_from R (E₀.initialTarget R) order p C P band i a
 
 /-- The powered plan on an admitted physical band integrates to the
 four finite-width terms of the original mark with the purchased cutoff.
@@ -16525,6 +16548,29 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
 /-- The original center volume has density `d⁻ⁿ` in both physical bands.
 The angular law and the two global positions are unchanged by this
 change of integration variable. -/
+theorem ReachedGaussianPartition.positiveBandMean_fixed_centers_from (first:ReachedGaussianTarget R E₀)
+    (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (u v:Model) {d:ℝ} (hd:0<d) (z:Model) :
+    let G:=E₀.gaussian R order i
+    let ν:=2*par.β/x
+    let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let unit:=powerGaussianCoefficients G ν (physical_band_radius par band).1
+      (physical_band_radius par band).2.1 (E₀.unitPacket R order i a)
+    let α:=E₀.amplitude R i
+    let sm:=((E₀.amplitude_data R).1 i).1
+    let strength:=E₀.actualStrengthFrom R first order p C i a d
+    E₀.positiveBandMeanFrom R first order p C par band i a u v d z=
+      (d^n)⁻¹ • ∫c:Model,∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ ∂Q.law₀ := by
+  intro G ν Q unit α sm strength
+  let body:=fun q:Model×Model=>∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d
+    (q.1+d•q.2) q.2 θ ∂Q.law₀
+  have slot(c:Model):c+d•siteOffset d z c=z:=by
+    simp only [siteOffset,smul_smul,mul_inv_cancel₀ hd.ne',one_smul]
+    abel
+  simpa only [ReachedGaussianPartition.positiveBandMeanFrom,shiftedBanachSource,body,sub_add_cancel,slot]
+    using shiftedBanachSource_original_volume body hd z
+
 theorem ReachedGaussianPartition.positiveBandMean_fixed_centers
     (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
@@ -16538,20 +16584,13 @@ theorem ReachedGaussianPartition.positiveBandMean_fixed_centers
     let sm:=((E₀.amplitude_data R).1 i).1
     let strength:=E₀.actualStrength R order p C i a d
     E₀.positiveBandMean R order p C par band i a u v d z=
-      (d^n)⁻¹ • ∫c:Model,∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ ∂Q.law₀ := by
-  intro G ν Q unit α sm strength
-  let body:=fun q:Model×Model=>∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d
-    (q.1+d•q.2) q.2 θ ∂Q.law₀
-  have slot(c:Model):c+d•siteOffset d z c=z:=by
-    simp only [siteOffset,smul_smul,mul_inv_cancel₀ hd.ne',one_smul]
-    abel
-  simpa only [ReachedGaussianPartition.positiveBandMean,shiftedBanachSource,body,sub_add_cancel,slot]
-    using shiftedBanachSource_original_volume body hd z
+      (d^n)⁻¹ • ∫c:Model,∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ ∂Q.law₀ :=
+  E₀.positiveBandMean_fixed_centers_from R (E₀.initialTarget R) order p C par band i a u v hd z
 
 /-- Exchange all observer derivatives with the original angular Haar law
 and the center volume on the very same closed occupied ball. Positivity
 is used only for the values of the center density. -/
-theorem ReachedGaussianPartition.positiveBandMean_center_receipt
+theorem ReachedGaussianPartition.positiveBandMean_center_receipt_from (first:ReachedGaussianTarget R E₀)
     (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
     (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
@@ -16564,19 +16603,19 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
     let d:=Real.sqrt (h^x)
     let α:=E₀.amplitude R i
     let sm:=((E₀.amplitude_data R).1 i).1
-    let strength:=E₀.actualStrength R order p C i a d
+    let strength:=E₀.actualStrengthFrom R first order p C i a d
     let K:=closedBall (R i.val).center (E₀.width i.val)
     let O:=ball (R i.val).center (E₀.width i.val/2)
     (∀c∈K,0≤strength c) →
       (∀z∈O,
         let V:=fun c θ=>reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ
-        E₀.positiveBandMean R order p C par band i a u v d z=(d^n)⁻¹ • ∫c in K,∫θ,V c θ ∂Q.law₀) ∧
+        E₀.positiveBandMeanFrom R first order p C par band i a u v d z=(d^n)⁻¹ • ∫c in K,∫θ,V c θ ∂Q.law₀) ∧
       (∀z∈O,∀c∈K,Continuous (fun θ=>reachedPositiveHermitianRead Q a unit strength α sm u v d z
         (siteOffset d z c) θ)) ∧
       (∀z∈O,ContinuousOn (fun c=>∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d z
         (siteOffset d z c) θ ∂Q.law₀) K) ∧
-      ContDiffOn ℝ ∞ (E₀.positiveBandMean R order p C par band i a u v d) O ∧
-      ∀ z∈O,∀k:ℕ,iteratedFDeriv ℝ k (E₀.positiveBandMean R order p C par band i a u v d) z =
+      ContDiffOn ℝ ∞ (E₀.positiveBandMeanFrom R first order p C par band i a u v d) O ∧
+      ∀ z∈O,∀k:ℕ,iteratedFDeriv ℝ k (E₀.positiveBandMeanFrom R first order p C par band i a u v d) z =
         (d^n)⁻¹ • ∫c in K,∫θ,iteratedFDeriv ℝ k
           (fun q:Model=>reachedPositiveHermitianRead Q a unit strength α sm u v d q (siteOffset d q c) θ) z ∂Q.law₀ := by
   classical
@@ -16594,7 +16633,7 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
   have hd:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
   have legal:d∈Ioc (0:ℝ) (Q.plan a).cap:=⟨hd,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
   have sr:ContDiff ℝ ∞ strength:=ContDiff.sum fun j _=>contDiff_const.mul
-    (((E₀.sharedTargets R order C j.val).densityRead_spec R E₀ order j.val C i a).1)
+    (((E₀.sharedTargetsFrom R first order C j.val).densityRead_spec R E₀ order j.val C i a).1)
   have sa:ContDiff ℝ ∞ α₀:=((E₀.amplitude_data R).2.2.1 i).1
   have sv:ContDiff ℝ ∞ V:=by
     apply (sr.comp (contDiff_fst.comp contDiff_snd)).mul
@@ -16632,9 +16671,9 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
   have sresult:ContDiff ℝ ∞ result:=angularIntegral_smooth _ _ continuous_subtype_val G₀ sg
   have target:O⊆e.target:=fun q hq=>(E₀.equation R i).inside (into
     (closedBall_subset_closedBall (half_le_self (E₀.buffer i.val).1.le) (ball_subset_closedBall hq)))
-  have physical:EqOn (E₀.positiveBandMean R order p C par band i a u v d) ((d^n)⁻¹ • result) O:=by
+  have physical:EqOn (E₀.positiveBandMeanFrom R first order p C par band i a u v d) ((d^n)⁻¹ • result) O:=by
     intro q hq
-    have covered:=(E₀.positiveBandMean_admitted R order p C par band i a h hp admitted funded q hq u v test).1
+    have covered:=(E₀.positiveBandMean_admitted_from R first order p C par band i a h hp admitted funded q hq u v test).1
     have off(c:Model)(hc:c∉K):(∫θ,F θ c q ∂Q.law₀)=0:=by
       have miss:(Q.radius a d)•siteOffset d q c∉tsupport (Q.menu a).cutoff:=by
         intro hit
@@ -16645,7 +16684,7 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
         dsimp only [F]
         rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead_off Q a unit α sm test u v legal q _ (target hq) miss θ,mul_zero]
       simp only [no,integral_zero]
-    rw [E₀.positiveBandMean_fixed_centers R order p C par band i a u v hd q]
+    rw [E₀.positiveBandMean_fixed_centers_from R first order p C par band i a u v hd q]
     apply congrArg ((d^n)⁻¹ • ·)
     change (∫c:Model,∫θ,F θ c q ∂Q.law₀) = ∫c:K,G₀ (c.val,q) ∂μc
     rw [μc,integral_subtype_comap ck.measurableSet (fun c:Model=>G₀ (c,q)),←setIntegral_eq_integral_of_forall_compl_eq_zero off]
@@ -16690,6 +16729,37 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
     (e.open_target.mem_nhds (target hz))).iteratedFDeriv ℝ k).eq_of_nhds.symm)
 
 /-- Smoothness and all observer derivatives of the same compact-center integral. -/
+
+theorem ReachedGaussianPartition.positiveBandMean_center_receipt
+    (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
+    (test:Fin n) (u v:Model) :
+    let G:=E₀.gaussian R order i
+    let ν:=2*par.β/x
+    let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let unit:=powerGaussianCoefficients G ν (physical_band_radius par band).1
+      (physical_band_radius par band).2.1 (E₀.unitPacket R order i a)
+    let d:=Real.sqrt (h^x)
+    let α:=E₀.amplitude R i
+    let sm:=((E₀.amplitude_data R).1 i).1
+    let strength:=E₀.actualStrength R order p C i a d
+    let K:=closedBall (R i.val).center (E₀.width i.val)
+    let O:=ball (R i.val).center (E₀.width i.val/2)
+    (∀c∈K,0≤strength c) →
+      (∀z∈O,
+        let V:=fun c θ=>reachedPositiveHermitianRead Q a unit strength α sm u v d z (siteOffset d z c) θ
+        E₀.positiveBandMean R order p C par band i a u v d z=(d^n)⁻¹ • ∫c in K,∫θ,V c θ ∂Q.law₀) ∧
+      (∀z∈O,∀c∈K,Continuous (fun θ=>reachedPositiveHermitianRead Q a unit strength α sm u v d z
+        (siteOffset d z c) θ)) ∧
+      (∀z∈O,ContinuousOn (fun c=>∫θ,reachedPositiveHermitianRead Q a unit strength α sm u v d z
+        (siteOffset d z c) θ ∂Q.law₀) K) ∧
+      ContDiffOn ℝ ∞ (E₀.positiveBandMean R order p C par band i a u v d) O ∧
+      ∀ z∈O,∀k:ℕ,iteratedFDeriv ℝ k (E₀.positiveBandMean R order p C par band i a u v d) z =
+        (d^n)⁻¹ • ∫c in K,∫θ,iteratedFDeriv ℝ k
+          (fun q:Model=>reachedPositiveHermitianRead Q a unit strength α sm u v d q (siteOffset d q c) θ) z ∂Q.law₀ :=
+  E₀.positiveBandMean_center_receipt_from R (E₀.initialTarget R) order p C par band hp i a admitted test u v
+
 theorem ReachedGaussianPartition.positiveBandMean_center_jets
     (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
@@ -17945,11 +18015,11 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
 
 end ReachedPositivePacketSampling
 
-private theorem ReachedGaussianPartition.positive_mean_symmetric (order p:ℕ) (C:ℝ) {stage:ℕ}
+private theorem ReachedGaussianPartition.positive_mean_symmetric_from (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d:ℝ) (z u v:Model) :
-    E₀.positiveBandMean R order p C par band i a u v d z =
-      E₀.positiveBandMean R order p C par band i a v u d z := by
+    E₀.positiveBandMeanFrom R first order p C par band i a u v d z =
+      E₀.positiveBandMeanFrom R first order p C par band i a v u d z := by
   apply integral_congr_ae
   filter_upwards [] with y
   apply integral_congr_ae
@@ -17962,12 +18032,19 @@ private theorem ReachedGaussianPartition.positive_mean_symmetric (order p:ℕ) (
   apply congrArg ((1/2:ℝ) * ·)
   exact congrArg₂ (·+·) (real_inner_comm _ _) (real_inner_comm _ _)
 
-private theorem ReachedGaussianPartition.positive_mean_off (order p:ℕ) (C:ℝ) {stage:ℕ}
+private theorem ReachedGaussianPartition.positive_mean_symmetric (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d:ℝ) (z u v:Model) :
+    E₀.positiveBandMean R order p C par band i a u v d z =
+      E₀.positiveBandMean R order p C par band i a v u d z :=
+  E₀.positive_mean_symmetric_from R (E₀.initialTarget R) order p C par band i a d z u v
+
+private theorem ReachedGaussianPartition.positive_mean_off_from (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d:ℝ) (z u v:Model)
     (hz:z∈(site.chart (owner i.val)).target)
     (off:(site.chart (owner i.val)).symm z∉tsupport (E₀.amplitude R i)) :
-    E₀.positiveBandMean R order p C par band i a u v d z=0 := by
+    E₀.positiveBandMeanFrom R first order p C par band i a u v d z=0 := by
   let e:=site.chart (owner i.val)
   let α:=E₀.amplitude R i
   let sm:=((E₀.amplitude_data R).1 i).1
@@ -17982,17 +18059,30 @@ private theorem ReachedGaussianPartition.positive_mean_off (order p:ℕ) (C:ℝ)
       (materialAmplitudePrimary V α sm).chartMean e θ z u v=0:=by
     rw [materialAmplitudePrimary_mean V α sm e (original_mixed_chart_maximal (site:=site) _) θ hz]
     simp [zero,dz]
-  unfold ReachedGaussianPartition.positiveBandMean
+  unfold ReachedGaussianPartition.positiveBandMeanFrom
   simp_rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead,cut]
   simp
 
+private theorem ReachedGaussianPartition.positive_mean_off (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (d:ℝ) (z u v:Model)
+    (hz:z∈(site.chart (owner i.val)).target)
+    (off:(site.chart (owner i.val)).symm z∉tsupport (E₀.amplitude R i)) :
+    E₀.positiveBandMean R order p C par band i a u v d z=0 :=
+  E₀.positive_mean_off_from R (E₀.initialTarget R) order p C par band i a d z u v hz off
+
 /-- The continuous positive primary in one physical room, reconstructed
 from both native basis slots of the original angular and volume integral. -/
+def ReachedGaussianPartition.integratedRoomFormFrom (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (d:ℝ) (z:Model) : ChartForm Model :=
+  materialSlotForm (fun ab:Fin n×Fin n=>∑a,E₀.positiveBandMeanFrom R first order p C par band i a
+    (nativeSlotBasis n ab.1) (nativeSlotBasis n ab.2) d z)
+
 def ReachedGaussianPartition.integratedRoomForm (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (d:ℝ) (z:Model) : ChartForm Model :=
-  materialSlotForm (fun ab:Fin n×Fin n=>∑a,E₀.positiveBandMean R order p C par band i a
-    (nativeSlotBasis n ab.1) (nativeSlotBasis n ab.2) d z)
+  E₀.integratedRoomFormFrom R (E₀.initialTarget R) order p C par band i d z
 
 /-- Evaluation on arbitrary directions commutes with both integrals forming
 the native positive tensor. The scalar integrals are evaluated on precisely
@@ -18088,49 +18178,67 @@ theorem ReachedGaussianPartition.integrated_room_directions (order p:ℕ) (C:ℝ
     simp [ReachedGaussianPartition.positiveBandMean,reachedPositiveHermitianRead]
 
 
+private theorem ReachedGaussianPartition.integrated_room_symmetric_from (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (d:ℝ) (z u v:Model) :
+    E₀.integratedRoomFormFrom R first order p C par band i d z u v=E₀.integratedRoomFormFrom R first order p C par band i d z v u := by
+  apply materialSlotForm_symmetric
+  intro a b
+  exact Finset.sum_congr rfl (fun k _=>E₀.positive_mean_symmetric_from R first order p C par band i k d z _ _)
+
 private theorem ReachedGaussianPartition.integrated_room_symmetric (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (d:ℝ) (z u v:Model) :
-    E₀.integratedRoomForm R order p C par band i d z u v=E₀.integratedRoomForm R order p C par band i d z v u := by
-  apply materialSlotForm_symmetric
-  intro a b
-  exact Finset.sum_congr rfl (fun k _=>E₀.positive_mean_symmetric R order p C par band i k d z _ _)
+    E₀.integratedRoomForm R order p C par band i d z u v=E₀.integratedRoomForm R order p C par band i d z v u :=
+  E₀.integrated_room_symmetric_from R (E₀.initialTarget R) order p C par band i d z u v
 
 /-- The integrated room has both original tangent slots and is extended
 by zero outside the source of its physical chart. -/
-def ReachedGaussianPartition.integratedRoomTensor (order p:ℕ) (C:ℝ) {stage:ℕ}
+def ReachedGaussianPartition.integratedRoomTensorFrom (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (d:ℝ) : SymmetricTensorSection (I:=IM) (M:=M) :=
-  materialPatchTensor (site.chart (owner i.val)) (E₀.integratedRoomForm R order p C par band i d)
-    (E₀.integrated_room_symmetric R order p C par band i d)
+  materialPatchTensor (site.chart (owner i.val)) (E₀.integratedRoomFormFrom R first order p C par band i d)
+    (E₀.integrated_room_symmetric_from R first order p C par band i d)
+
+def ReachedGaussianPartition.integratedRoomTensor (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (d:ℝ) : SymmetricTensorSection (I :=
+  E₀.integratedRoomTensorFrom R (E₀.initialTarget R) order p C par band i d
+
+private theorem ReachedGaussianPartition.integrated_room_off_from (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (i:↥E₀.labels) (d:ℝ) (z:Model) (hz:z∈(site.chart (owner i.val)).target)
+    (off:(site.chart (owner i.val)).symm z∉tsupport (E₀.amplitude R i)) :
+    E₀.integratedRoomFormFrom R first order p C par band i d z=0 := by
+  apply chartForm_eq_of_slots
+  intro a b
+  change materialSlotForm _ _ _=0
+  rw [materialSlotForm_read]
+  exact Finset.sum_eq_zero (fun k _=>E₀.positive_mean_off_from R first order p C par band i k d z _ _ hz off)
 
 private theorem ReachedGaussianPartition.integrated_room_off (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (d:ℝ) (z:Model) (hz:z∈(site.chart (owner i.val)).target)
     (off:(site.chart (owner i.val)).symm z∉tsupport (E₀.amplitude R i)) :
-    E₀.integratedRoomForm R order p C par band i d z=0 := by
-  apply chartForm_eq_of_slots
-  intro a b
-  change materialSlotForm _ _ _=0
-  rw [materialSlotForm_read]
-  exact Finset.sum_eq_zero (fun k _=>E₀.positive_mean_off R order p C par band i k d z _ _ hz off)
+    E₀.integratedRoomForm R order p C par band i d z=0 :=
+  E₀.integrated_room_off_from R (E₀.initialTarget R) order p C par band i d z hz off
 
-private theorem ReachedGaussianPartition.integrated_room_smooth (order p:ℕ) (C:ℝ) {stage:ℕ}
+private theorem ReachedGaussianPartition.integrated_room_smooth_from (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (hh:0<h) (i:↥E₀.labels) (admitted:∀a,E₀.admitsBand R order par x h i a)
-    (paid:∀a,∀c∈closedBall (R i.val).center (E₀.width i.val),0≤E₀.actualStrength R order p C i a (Real.sqrt (h^x)) c) :
+    (paid:∀a,∀c∈closedBall (R i.val).center (E₀.width i.val),0≤E₀.actualStrengthFrom R first order p C i a (Real.sqrt (h^x)) c) :
     let d:=Real.sqrt (h^x)
     let V:=ball (R i.val).center (E₀.width i.val/2)
-    ContDiffOn ℝ ∞ (E₀.integratedRoomForm R order p C par band i d) V ∧
-      ContDiffOn ℝ ∞ (E₀.integratedRoomForm R order p C par band i d) (site.chart (owner i.val)).target := by
+    ContDiffOn ℝ ∞ (E₀.integratedRoomFormFrom R first order p C par band i d) V ∧
+      ContDiffOn ℝ ∞ (E₀.integratedRoomFormFrom R first order p C par band i d) (site.chart (owner i.val)).target := by
   intro d V
   let e:=site.chart (owner i.val)
   let α:=E₀.amplitude R i
-  have localSmooth:ContDiffOn ℝ ∞ (E₀.integratedRoomForm R order p C par band i d) V:=by
+  have localSmooth:ContDiffOn ℝ ∞ (E₀.integratedRoomFormFrom R first order p C par band i d) V:=by
     apply materialSlotForm_smooth
     intro a b
-    exact ContDiffOn.sum (s:=Finset.univ) (fun k _=>(E₀.positiveBandMean_center_jets R order p C par
-      band hh i k (admitted k) a (nativeSlotBasis n a) (nativeSlotBasis n b) (paid k)).1)
+    exact ContDiffOn.sum (s:=Finset.univ) (fun k _=>(E₀.positiveBandMean_center_receipt_from R first order p C par
+      band hh i k (admitted k) a (nativeSlotBasis n a) (nativeSlotBasis n b) (paid k)).2.2.2.1)
   refine ⟨localSmooth,?_⟩
   intro z hz
   by_cases live:e.symm z∈tsupport α
@@ -18140,11 +18248,20 @@ private theorem ReachedGaussianPartition.integrated_room_smooth (order p:ℕ) (C
   · have gone:∀ᶠ t in 𝓝 z,e.symm t∉tsupport α:=
       (e.symm.continuousOn.continuousAt (e.open_target.mem_nhds hz)).preimage_mem_nhds
         ((isClosed_tsupport _).isOpen_compl.mem_nhds live)
-    have field:E₀.integratedRoomForm R order p C par band i d=ᶠ[𝓝 z] 0:=by
+    have field:E₀.integratedRoomFormFrom R first order p C par band i d=ᶠ[𝓝 z] 0:=by
       filter_upwards [gone,e.open_target.mem_nhds hz] with y off inside
-      exact E₀.integrated_room_off R order p C par band i d y inside off
+      exact E₀.integrated_room_off_from R first order p C par band i d y inside off
     exact (contDiffAt_const.congr_of_eventuallyEq field).contDiffWithinAt
 
+private theorem ReachedGaussianPartition.integrated_room_smooth (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (hh:0<h) (i:↥E₀.labels) (admitted:∀a,E₀.admitsBand R order par x h i a)
+    (paid:∀a,∀c∈closedBall (R i.val).center (E₀.width i.val),0≤E₀.actualStrength R order p C i a (Real.sqrt (h^x)) c) :
+    let d:=Real.sqrt (h^x)
+    let V:=ball (R i.val).center (E₀.width i.val/2)
+    ContDiffOn ℝ ∞ (E₀.integratedRoomForm R order p C par band i d) V ∧
+      ContDiffOn ℝ ∞ (E₀.integratedRoomForm R order p C par band i d) (site.chart (owner i.val)).target :=
+  E₀.integrated_room_smooth_from R (E₀.initialTarget R) order p C par band hh i admitted paid
 
 def physicalTriangleBasisFee (p N count:ℕ) (u₀ u₁:Fin n) (A mass joint rate value ν:ℝ)
     (hr:0<rate) (hν:0<ν) (prices:ℕ→ℝ) : ℝ :=
@@ -19967,14 +20084,21 @@ abbrev ReachedGaussianPartition.chargedGridIndex (i:↥E₀.labels) (step:{s:ℝ
     (isCompact_closedBall _ _) step)
 
 /-- Enumerate the positive physical positions once, retaining their center and sheet. -/
-def ReachedGaussianPartition.chargedGridPrimary (order p:ℕ) (C:ℝ) {stage:ℕ}
+def ReachedGaussianPartition.chargedGridPrimaryFrom (first:ReachedGaussianTarget R E₀) (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ}
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (i:↥E₀.labels)
     (d:ℝ) (step:{s:ℝ//0<s}) (l:Fin (Fintype.card (E₀.chargedGridIndex R i step))) :
     GlobalSamplingPrimary ((R i.val).packet.commonBody) n M :=
   let a:=((Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l)
-  E₀.chargedBandPrimary R order p C par band i a.1 d (((step:ℝ)/d)^n)
+  E₀.chargedBandPrimaryFrom R first order p C par band i a.1 d (((step:ℝ)/d)^n)
     (physicalLatticeSite (step:ℝ) a.2.val)
+
+def ReachedGaussianPartition.chargedGridPrimary (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (i:↥E₀.labels)
+    (d:ℝ) (step:{s:ℝ//0<s}) (l:Fin (Fintype.card (E₀.chargedGridIndex R i step))) :
+    GlobalSamplingPrimary ((R i.val).packet.commonBody) n M :=
+  E₀.chargedGridPrimaryFrom R (E₀.initialTarget R) order p C par band i d step l
 
 /-- Reindexing the actual centers also reindexes their continuum angular integrals. -/
 private theorem ReachedGaussianPartition.charged_grid_reindex (order p:ℕ) (C:ℝ) {stage:ℕ}
@@ -25170,7 +25294,7 @@ private theorem ReachedGaussianPartition.observer_moment_price_from_charged_site
   have each(i:↥E₀.labels)(l:Fin (Fintype.card (E₀.chargedGridIndex R i step)))
       (z:Model)(inside:z∈ball (R i.val).center (E₀.width i.val/2)) :
       let c:=physicalLatticeSite (step:ℝ) (((Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l).2.val)
-      ∀k≤N,(h₀^x)^k*‖iteratedFDeriv ℝ k (chargedAngularDifference (atoms i l) (prim i l)
+      ∀k≤N,(δ:ℝ)^k*‖iteratedFDeriv ℝ k (chargedAngularDifference (atoms i l) (prim i l)
         (site.chart (owner i.val))) z‖≤((step:ℝ)/d)^n*(r^(degree+1)*localFee)*phi (siteOffset d z c) := by
     intro c
     let key:=(Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
