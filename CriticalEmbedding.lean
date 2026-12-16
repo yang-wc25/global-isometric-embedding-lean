@@ -13447,28 +13447,31 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let firstCost := positionGatePrice pTail floor (1/4:ℝ) 1
       (symbolErrorCost ‖integerFeedbackStressRead j₀‖ (max Bmatch (complementaryPrice Bmatch))) Bmatch Bmatch Bmatch
     let nominal := (2:ℝ)^(receiver+1)*((groundParameterMenu n floor cap lower).positionPrice (receiver+1):ℝ)
-    ∀ (massCap sheetCap : ℝ≥0) (densityOrder:ℕ) (densityFees : ℕ→ℝ×ℝ)
-        (degreeAt observerAt : ℕ→ℕ) (coord : ℝ) (angularFee : ℕ→ℝ)
+    ∀ (massCap sheetCap : ℝ≥0) (degreeAt observerAt : ℕ→ℕ) (coord : ℝ) (angularFee : ℕ→ℝ)
         (rate value mass joint:ℝ) (ratePos:0<rate) (massOne:1≤mass)
-        (meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint:ℝ) (meanMarginPos:0<meanMargin)
+        (meanBound meanMargin rawSlow birthScalar meanScalar meanFrame:ℝ) (meanMarginPos:0<meanMargin)
         (inventory : installedBank.RadialAngularInventory degreeAt observerAt coord angularFee)
-        (orderShape : observerAt stage+pLayer+5≤densityOrder) (observerFit : birthN≤observerAt stage)
-        (degreePaid:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degreeAt stage)
-        (εobs : ℝ), 0<εobs →
+        (observerFit : birthN≤observerAt stage)
+        (degreePaid:⌈6/CriticalEmbedding.Feedback.stepExponent par levels⌉₊≤degreeAt stage),
+    let εobs:ℝ:=1/8
     let birthObserver:=fun k:ℕ=>if k=stage then birthN else observerAt k
     let meanJ:=meanN+2
     let meanCount:=∑o:L,Fintype.card (installedBank.Label o true)
     let normalAtlas:=returnedVelocityChartPrice
       (ag.returnedVelocityTransition win.window win.closed win.inside meanJ) meanJ
-    let retunedPrices:=physicalSolvedSourcePrices ag win j₀ (need+2) meanCount
-      (‖integerFeedbackStressRead j₀‖*1) mass retunedJoint rate value meanBound meanMargin meanSlow meanScalar ratePos meanMarginPos
-    let sourcePrices:=fun i:Fin levels=>if i.val=0 then densityFees else retunedPrices
-    let retunedTail:=physicalSharedTailPrice (need+2) retunedPrices
-    let meanJoint:=fun i:Fin levels=>if i.val=0 then joint else retunedJoint
+    let meanSlow:=max 1 rawSlow
+    let densityFees:=physicalSolvedSourcePrices ag win j₀ birthOrder meanCount
+      (‖integerFeedbackStressRead j₀‖*physicalDemandJetFee ag stage birthOrder) mass joint rate value
+      meanBound meanMargin meanSlow birthScalar ratePos meanMarginPos
+    let retunedPrices:=fun i:Fin levels=>physicalSolvedSourcePrices ag win j₀ (historyOrder i.castSucc) meanCount
+      (‖integerFeedbackStressRead j₀‖*1) mass joint rate value meanBound meanMargin meanSlow meanScalar ratePos meanMarginPos
+    let sourcePrices:=fun i:Fin levels=>if i.val=0 then densityFees else retunedPrices i
+    let retunedTail:=fun i:Fin levels=>physicalSharedTailPrice (historyOrder i.castSucc) (sourcePrices i)
+    let tailBudget:=∑i:Fin levels,max 0 (retunedTail i)
     let Amean:=materialNativeAmplitudePrice ag win (meanJ+2)
     let primaryPrice:=fun (i:Fin levels) (j:ℕ)=>
       (1+mass*|(sourcePrices i j).2|)*nativeMaterialCoefficientPrice n meanCount (meanJ+1) 0
-        Amean mass (meanJoint i) rate value ratePos
+        Amean mass joint rate value ratePos
     let slotUnit:=fun (i:Fin levels) (j:Fin (meanDegree i+1))=>
       max 0 (originalMeanGeometryFee (h:=qFrame) j₀ meanJ rowFee meanFrame inverseFee*
         ((2:ℝ)^(meanJ+1)*((2:ℝ)^(meanJ+1)*Amean*Amean)*(sourcePrices i j.val).1+
@@ -13477,9 +13480,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let meanPreliminary:=∑i,clockMeanUnit i
     let clockPar:=fun i:Fin levels=>CriticalEmbedding.Feedback.commonDrawParameters par levelsPositive i.val
     let continuumFee:=fun i:Fin levels=>physicalPositivePrimaryPairFee ag win (historyTaylor i) (historyOrder i.succ)
-      meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+      meanCount (clockPar i) mass joint rate value ratePos (fun k=>(sourcePrices i k).2)
     let latticeFee:=fun (i:Fin levels) (G:ℕ)=>physicalFrozenGridPairFee ag win (historyTaylor i) (historyOrder i.succ)
-      G meanCount (clockPar i) mass (meanJoint i) rate value ratePos (fun k=>(sourcePrices i k).2)
+      G meanCount (clockPar i) mass joint rate value ratePos (fun k=>(sourcePrices i k).2)
     let birthContinuum:=fun p=>physicalPositivePrimaryPairFee ag win p birthN
       meanCount par mass joint rate value ratePos (fun k=>(densityFees k).2)
     let birthLattice:=fun p G=>physicalFrozenGridPairFee ag win p birthN
@@ -13529,7 +13532,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         (∀ i:Fin levels, historyOrder i.castSucc=historyOrder i.succ+historyTaylor i+5) ∧
         (∀ i:Fin (levels+1), historyOrder i+2≤need+2) ∧
         (∀ i:Fin levels,8*(historyOrder i.succ+1)≤receiver) ∧
-        birthN+pLayer+5≤densityOrder ∧
         birthObserver stage+pLayer+5≤birthOrder ∧
         installedBank.RadialAngularInventory degreeAt birthObserver coord angularFee ∧
         (∀i:Fin levels,historyOrder i.succ≤birthObserver stage) ∧
@@ -13545,7 +13547,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         h≤(primaryEntry:ℝ) ∧ h≤(splitEntry:ℝ) ∧
         (Real.sqrt (h^blockExponent stage)/(33*h^(blockExponent stage/2-blockExponent stage/640)/128))
           *initialTail≤1/2 ∧
-        h≤fixedSourceThreshold retunedTail (CriticalEmbedding.Feedback.stepExponent par levels) (min 1 (1/2:ℝ)) ∧
+        h≤fixedSourceThreshold tailBudget (CriticalEmbedding.Feedback.stepExponent par levels) (min 1 (1/2:ℝ)) ∧
         (∀ i:Fin levels,
           let x:=blockExponent stage+2*CriticalEmbedding.Feedback.stepExponent par levels*i.val
           let d:=CriticalEmbedding.Feedback.bandWidth par levels h i.val
@@ -13557,7 +13559,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
           0<t ∧ t≤h ∧ d=Real.sqrt (t^blockExponent stage) ∧
           t^P.β=h^par.β ∧ t^P.η=h^par.η ∧ t^P.detLoss=h^par.detLoss ∧
           (i.val=0→d/prev=1) ∧ (0<i.val→d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels ∧
-            (d/prev)*retunedTail≤min 1 (1/2:ℝ))) ∧
+            (d/prev)*retunedTail i≤min 1 (1/2:ℝ))) ∧
         ((∀ gain:ℝ,0<gain→0<gain*h^par.detLoss) ∧
           |Real.sqrt h|*(((levels:ℝ)*clockSigns)*h^2*h^(-2*((n:ℝ)*par.β)))≤h^(17/8:ℝ)/2 ∧
           |Real.sqrt h|*(((levels:ℝ)*clockMotion)*h^(-par.η)*h^(-2*((n:ℝ)*par.β)))≤h^(1/2-1/40:ℝ) ∧
@@ -13660,10 +13662,11 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     m par meanN meanOrder mean₀ meanPos meanPitch countFee allCount nativeCost clockMean clockNormalBook
     ℓ J sourceOrder terminal historyOrder historyTaylor birthN pLayer birthGrid birthOrder
     meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
-    cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityOrder densityFees degreeAt observerAt coord angularFee
-    rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
-    inventory orderShape observerFit degreePaid εobs εobsPos
-    birthObserver meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
+    cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap degreeAt observerAt coord angularFee
+    rate value mass joint ratePos massOne meanBound meanMargin rawSlow birthScalar meanScalar meanFrame meanMarginPos
+    inventory observerFit degreePaid εobs
+    birthObserver meanJ meanCount normalAtlas meanSlow densityFees retunedPrices sourcePrices retunedTail tailBudget
+    Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
     clockPar continuumFee latticeFee birthContinuum birthLattice
   let plan := native_retuned_birth_spatial_entry_ordered par birthN
   have payBirth := plan.choose_spec.choose_spec
@@ -13714,7 +13717,6 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have above:=hiOrder 0
     have holds:=hgrades 0 (Nat.zero_le _)
     omega
-  have birthOrderFit : birthN+pLayer+5≤densityOrder := by omega
   have birthObserverFit : birthObserver stage+pLayer+5≤birthOrder := by
     rw [show birthObserver stage=birthN from if_pos rfl]
     change birthN+pLayer+5≤max (historyOrder 0) (birthN+pLayer+5)
@@ -13907,10 +13909,12 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     wideGain (by norm_num : (0:ℝ)<1/2)
   let initialEntry : {v:ℝ // 0<v} := ⟨_,initialGate.1⟩
   let birthCap : {v:ℝ // 0<v} := ⟨min (birthEntry:ℝ) initialEntry,lt_min birthEntry.property initialEntry.property⟩
-  have retunedTailNN : 0≤retunedTail := zero_le_one.trans (by
-    simpa using physicalSharedTailPrice_prefix (need+2) retunedPrices (p:=0) (Nat.zero_le _))
+  have tailBudgetNN : 0≤tailBudget:=Finset.sum_nonneg (fun i _=>le_max_left (0:ℝ) (retunedTail i))
+  have tailPaid (i:Fin levels) : retunedTail i≤tailBudget :=
+    (le_max_right _ _).trans
+      (Finset.single_le_sum (fun j _=>le_max_left (0:ℝ) (retunedTail j)) (Finset.mem_univ i))
   have adjacentPitch := (CriticalEmbedding.Feedback.step_range par levelsPositive).1
-  have adjacentGate:=fixedSourceThreshold_spec retunedTailNN adjacentPitch
+  have adjacentGate:=fixedSourceThreshold_spec tailBudgetNN adjacentPitch
     (lt_min one_pos (by norm_num : (0:ℝ)<1/2))
   let adjacentEntry : {v:ℝ // 0<v} := ⟨_,adjacentGate.1⟩
   let spatialEntry : {v:ℝ // 0<v} := ⟨min (birthCap:ℝ) adjacentEntry,lt_min birthCap.property adjacentEntry.property⟩
@@ -13928,7 +13932,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   have gridAtBirth : gridOrder ⟨0,levelsPositive⟩=birthGrid:=if_pos rfl
   obtain ⟨angularEntry,angularOne,angularPaid⟩ := native_scheduled_angular_entry ag win par levelsPositive
     meanDegree (fun i=>historyOrder i.succ) (degreeAt stage) meanCount degreePaid
-    r rate value mass (angularFee stage) coord ratePos rPos.le sourcePrices εobs εobsPos
+    r rate value mass (angularFee stage) coord ratePos rPos.le sourcePrices εobs (by dsimp only [εobs]; norm_num)
   let nativeGridEntry : {v:ℝ // 0<v}:=
     ⟨min (gridEntry:ℝ) birthGridEntry,lt_min gridEntry.property birthGridEntry.property⟩
   let signedGridEntry : {v:ℝ // 0<v}:=
@@ -14039,7 +14043,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
       _ ≤ meanPreliminary*lift := mul_le_mul_of_nonneg_right priceSum liftNN
       _ ≤ _ := spends
   refine ⟨parPaid,normalPar,⟨mainLoss,clockLoss,clockPrice,mainError⟩,
-    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthOrderFit,birthObserverFit,sameInventory,angularCover,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
+    ⟨depthPaid,lower,past,descending,observedOrder,clockOrders,birthObserverFit,sameInventory,angularCover,budgetOrder⟩,meanPitch,meanMotion,allCountPaid,
     clockOccupancyPaid,clockComparePaid,init,paid,firstNN,projectionNN,signNN,moveNN,?_,clockTrades,gridAtBirth,?_,?_,?_,
     ⟨projectNN,derNN,testNN,rfl⟩,projectSmall,?_,testBuy,profileLimit,profileRead,?_⟩
   · intro h hp small
@@ -14055,9 +14059,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     have adjFit:h≤(adjacentEntry:ℝ):=spaceFit.trans (min_le_right _ _)
     have initialFit:h≤(initialEntry:ℝ):=birthFit.trans (min_le_right _ _)
     have initialFloorCash:=paidBirthDensity h hp initialFit
-    have adjCash : h^(CriticalEmbedding.Feedback.stepExponent par levels)*retunedTail≤min 1 (1/2:ℝ) := by
+    have adjCash : h^(CriticalEmbedding.Feedback.stepExponent par levels)*tailBudget≤min 1 (1/2:ℝ) := by
       simpa only [one_mul,mul_one,pow_one] using
-        adjacentGate.2.2 h 1 hp adjFit one_pos le_rfl 1 le_rfl retunedTail retunedTailNN le_rfl
+        adjacentGate.2.2 h 1 hp adjFit one_pos le_rfl 1 le_rfl tailBudget tailBudgetNN le_rfl
     refine ⟨one,half,(spent 0).2,native.trans (min_le_left _ _),rest.trans (min_le_left _ _),initialFloorCash,adjFit,?_,
       ⟨fun gain hg=>mul_pos hg (Real.rpow_pos_of_pos hp _),payAllSigns h hp signs,payAllMotion h hp motion,?_,?_⟩,
       (meanPaid h hp ((rest.trans (min_le_right _ _)).trans (min_le_left _ _))).2⟩
@@ -14080,7 +14084,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         have ratio : d/prev=h^CriticalEmbedding.Feedback.stepExponent par levels := by
           rw [eq]
           field_simp [prevPos.ne'] <;> ring
-        exact ⟨ratio,ratio.symm ▸ adjCash⟩
+        refine ⟨ratio,?_⟩
+        rw [ratio]
+        exact (mul_le_mul_of_nonneg_left (tailPaid i) (Real.rpow_nonneg hp.le _)).trans adjCash
     · intro signed each
       have total : (∑ i,signed i)≤(levels:ℝ)*signedBudget*h^2*h^(-2*((n:ℝ)*par.β)) := by
         calc
