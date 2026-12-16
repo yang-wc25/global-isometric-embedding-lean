@@ -13770,6 +13770,30 @@ theorem ReachedGaussianPartition.fixed_positive_density_from_paid_jets (order p 
   exact E₀.fixed_positive_density_on_larger_scale R order p stage C floor fp P b bnn v h₀ hp
     length.ge degree price tail enough
 
+/-- The constant term at birth is the current stored target, not a
+normalized target from a later clock. Its unit floor reads the same
+purchased physical-mean table before any tail is evaluated. -/
+theorem ReachedGaussianPartition.shared_initial_density_floor
+    (order J:ℕ) (scalar unit:ℝ) (nativeWidth:{t:ℝ//0<t})
+    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
+    (mtj:∀i:↥E₀.labels,(R i.val).packet.PhysicalMeanPrice (slots i) site (owner i.val)
+      J nativeWidth scalar unit (keepFloor:=true))
+    (observed:∀i:↥E₀.labels,(E₀.equation R i).domain⊆site.obs (owner i.val)) :
+    let target:=E₀.sharedTargets R order scalar
+    let G:=E₀.gaussian R order
+    ∀i a (z:(E₀.equation R i).domain),
+      1≤(target 0).intensities R E₀ 0 scalar i z ((G i).labels z a).1 ((G i).labels z a).2 := by
+  intro target G i a z
+  let part:=materialChartPart (site.chart (owner i.val)) (E₀.part i)
+  have primitive:=(R i.val).divided_material_price_with_floor part (E₀.charts i).1 (E₀.charts i).2.1
+    (E₀.charts i).2.2.1 (slots i) order J nativeWidth scalar unit (mtj i)
+  let N:=E₀.equation R i
+  let A:=E₀.cover R i
+  change 1≤(A z).selected 0 scalar (N.readGlobalMeanTensor (target 0).tensorField z.val)
+    ((G i).labels z a).1 ((G i).labels z a).2
+  rw [E₀.sharedTargets_zero R order scalar]
+  exact primitive.2.1 z (observed i z.property) a rfl
+
 /-- Use the purchased room data on the first installed state at its prescribed
 amplitude. The physical target, its selected density and its positive constant
 term are taken from the same table in each room. -/
@@ -13820,17 +13844,7 @@ theorem ReachedGaussianPartition.shared_density_on_larger_scale (order stage J:�
     (half_pos marginPos) slowOne m₀ slots size cut damping angular density normed margin raw gaussian first
   refine ⟨paid,?_⟩
   intro p hpJ
-  have floorOne (i:↥E₀.labels) a (z:(E₀.equation R i).domain):
-      1≤(target 0).intensities R E₀ 0 scalar i z ((G i).labels z a).1 ((G i).labels z a).2:=by
-    let part:=materialChartPart (site.chart (owner i.val)) (E₀.part i)
-    have primitive:=(R i.val).divided_material_price_with_floor part (E₀.charts i).1 (E₀.charts i).2.1
-      (E₀.charts i).2.2.1 (slots i) order J nativeWidth scalar unit (mtj i)
-    let N:=E₀.equation R i
-    let A:=E₀.cover R i
-    change 1≤(A z).selected 0 scalar (N.readGlobalMeanTensor (target 0).tensorField z.val)
-      ((G i).labels z a).1 ((G i).labels z a).2
-    rw [E₀.sharedTargets_zero R order scalar]
-    exact primitive.2.1 z (observed i z.property) a rfl
+  have floorOne := E₀.shared_initial_density_floor R order J scalar unit nativeWidth m₀ slots mtj observed
   exact E₀.fixed_positive_density_on_larger_scale R order p stage scalar 1 one_pos P flight hf w amplitude hp
     length (fun s=>J-(s.val+1)) (fun s=>(fee (s.val+1)).2) (physicalSharedTailPrice J fee)
     (physicalSharedTailPrice_prefix J fee hpJ) floorOne
