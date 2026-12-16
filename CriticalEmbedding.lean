@@ -13264,6 +13264,32 @@ theorem native_retuned_birth_spatial_entry_ordered {stage:ℕ}
   exact (add_le_add (mat h hp (fits.trans (min_le_left _ _))) (grid h hp (fits.trans (min_le_right _ _)))).trans_eq
     (by dsimp only [exponent]; ring)
 
+/-- Fix both birth degrees as projections of the pure, already selected
+prestate powers. These projections are shared by the spatial observer and
+the birth pricing callback. -/
+noncomputable def nativeRetunedBirthDegrees {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (m:ℕ) : ℕ×ℕ :=
+  let depth:=nativeGridFeedbackDepth n stage
+  let terminal:=max (quarticFeedbackBase m depth 0) (max m (quarticFeedbackSourceOrder m depth 0))
+  let birthN:=nativeRetunedHistoryOrder par levelsPos terminal 1
+  let plan:=native_retuned_birth_spatial_entry_ordered par birthN
+  (plan.choose,plan.choose_spec.choose)
+
+noncomputable def nativeRetunedBirthDemandOrder {stage levels:ℕ}
+    (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (m:ℕ) : ℕ :=
+  let depth:=nativeGridFeedbackDepth n stage
+  let terminal:=max (quarticFeedbackBase m depth 0) (max m (quarticFeedbackSourceOrder m depth 0))
+  let order:=nativeRetunedHistoryOrder par levelsPos terminal
+  max (order 0) (order 1+(nativeRetunedBirthDegrees par levelsPos m).1+5)
+
+/-- Both spatial order requests are evaluated on the same pre-amplitude
+sampler. The shape/pivot order and material stencil are not increased. -/
+noncomputable def nativeRetunedInstalledObserver (Vg:Type) [NormedAddCommGroup Vg]
+    [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg] (frame:ℕ)
+    {stage levels:ℕ} (par:PhysicalFeedbackParameters n stage) (levelsPos:0<levels) (m:ℕ) : ℕ :=
+  max (nativeRetunedSpatialObserver (M:=M) Vg frame par levelsPos m)
+    (nativeRetunedBirthDemandOrder par levelsPos m)
+
 /-- Purchase the original second packet's window before the first native draw.
 The backwards observer and the finite aggregate of all motion/sign costs
 are fixed on the same sampler. The coefficient reserved for the first mean
@@ -13317,8 +13343,9 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
     let historyOrder:=fun i:Fin (levels+1)=>nativeRetunedHistoryOrder par levelsPositive terminal i.val
     let historyTaylor:=nativeRetunedHistoryTaylor par levelsPositive terminal
     let birthN:=historyOrder (⟨0,levelsPositive⟩ : Fin levels).succ
-    ∃ pLayer birthGrid:ℕ,
-    let birthOrder:=max (historyOrder 0) (birthN+pLayer+5)
+    let pLayer:=(nativeRetunedBirthDegrees par levelsPositive m).1
+    let birthGrid:=(nativeRetunedBirthDegrees par levelsPositive m).2
+    let birthOrder:=nativeRetunedBirthDemandOrder par levelsPositive m
     let meanDegree:=fun i:Fin levels=>if i.val=0 then pLayer else historyTaylor i
     let receiver:=max J (nativeRetunedFirstReceiverRequest par levelsPositive m)
     let orderPositive:1≤sourceOrder:=by rw [(quarticFeedbackSourceOrder_values _ _).1]; omega
@@ -13515,7 +13542,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
         Fstar smooth μ L₀ α₀ guard μpos μunit initial fee solution profileEnter ∧
       ∀ (p:PhysicalIterationState (n:=n) (M:=M))
         (phase:L→Key→X→ℝ) (wave:L→Key→ℝ) (high:ℕ),
-       nativeRetunedSpatialObserver (M:=M) S qFrame par levelsPositive m≤high →
+       nativeRetunedInstalledObserver (M:=M) S qFrame par levelsPositive m≤high →
       PhysicalCorrectionOrderAt ag centers scale blocks metric Fstar μ L₀ α₀ guard stage high p →
       PhysicalIterationStandard ag centers scale scaleSmall blocks metric Fstar ((scale:ℝ)*μ) stage p →
       p.amplitude≤(enter:ℝ) →
@@ -13548,15 +13575,15 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   intro stage rawRates primary countLoss hprimary hloss bookFee bookFeeOne sheets slots levels
     levelsPositive depthPaid birthGrade birthExponent
     m par meanN meanOrder mean₀ meanPos meanPitch countFee allCount nativeCost clockMean clockNormalBook
-    ℓ J sourceOrder terminal historyOrder historyTaylor birthN
-  obtain ⟨pLayer,birthGrid,payBirth⟩:=native_retuned_birth_spatial_entry_ordered par birthN
-  refine ⟨pLayer,birthGrid,?_⟩
-  intro birthOrder meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
+    ℓ J sourceOrder terminal historyOrder historyTaylor birthN pLayer birthGrid birthOrder
+    meanDegree receiver orderPositive primaryPositive primaryLoss pTail request grade need
     cG G₀ R₀ R_B marks V ν Bmatch firstCost nominal massCap sheetCap densityOrder densityFees degreeAt observerAt coord angularFee
     rate value mass joint ratePos massOne meanBound meanMargin meanSlow meanScalar meanFrame retunedJoint meanMarginPos
     inventory orderShape observerFit εobs entranceNN
     birthObserver meanJ meanCount normalAtlas retunedPrices sourcePrices retunedTail meanJoint Amean primaryPrice slotUnit clockMeanUnit meanPreliminary
     clockPar continuumFee latticeFee birthContinuum birthLattice
+  let plan := native_retuned_birth_spatial_entry_ordered par birthN
+  have payBirth := plan.choose_spec.choose_spec
   obtain ⟨meshLoss,pitch,angle,_⟩:=nativeRegisteredTwoTierAngularBounds n stage m countLoss
   have meanMotion : ((meanOrder:ℕ):ℝ≥0)*(nativeCost.mean 0).coefficient≤nativeCost.meanMovement 0 := by
     change ((meanOrder:ℕ):ℝ≥0)*(((meanOrder:ℕ):ℝ≥0)⁻¹)≤3
@@ -13607,6 +13634,7 @@ theorem OriginalTerminalTemplates.Anchors.prepaid_scheduled_profile_tape_for_qua
   have birthOrderFit : birthN+pLayer+5≤densityOrder := by omega
   have birthObserverFit : birthObserver stage+pLayer+5≤birthOrder := by
     rw [show birthObserver stage=birthN from if_pos rfl]
+    change birthN+pLayer+5≤max (historyOrder 0) (birthN+pLayer+5)
     exact le_max_right _ _
   have sameInventory : installedBank.RadialAngularInventory degreeAt birthObserver coord angularFee := by
     refine ⟨inventory.1,inventory.2.1,inventory.2.2.1,?_⟩
