@@ -1104,6 +1104,182 @@ theorem twoScale_fine_pencil {J : Type*} [Fintype J] [DecidableEq J]
   rw [hSum1, ← hSum2]
   exact det
 
+theorem twoScale_observed_letters_at_aperture
+    (atlas : BufferedScalarAtlas L n M) (window : L → Set M)
+    (closed : ∀ i, IsClosed (window i)) (inside : ∀ i, window i ⊆ (atlas.chart i).source)
+    (carried : ∀ i, tsupport (atlas.part i) ⊆ window i)
+    (collar : MaterialPhaseCollar atlas window)
+    {A ε fee value : ℝ} (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) :
+    let span := historyCenterSpan n A
+    ∃ B : ℝ, 1 ≤ B ∧ ∃ T : ℝ, 1 ≤ T ∧
+    ∀ (aperture : PhysicalFeedbackParameters n stage),
+    ∃ limit : Pos,
+    ∀ site : MixedPhysicalSite Reg L n M, site.atlas = atlas → site.window = window →
+    site.amplitude ≤ (limit : ℝ) →
+    (∀ (i j : L) (p y : M),
+      p ∈ site.window j → p ∈ site.window i → y ∈ (site.chart i).source →
+      (site.scale : ℝ) * dist (site.chart i y) (site.chart i p) ≤ ε →
+      y ∈ (site.chart j).source ∧
+        dist (site.chart j y) (site.chart j p) ≤ A * dist (site.chart i y) (site.chart i p)) →
+    let h := site.amplitude
+    let e := blockExponent stage
+    let reach := h ^ (e / 2 - aperture.β)
+    let u := 33 * h ^ (e / 2 - e / 640) / 128
+    ∀ (origins : L → X) (mesh : Pos), (mesh : ℝ) ≤ reach →
+    ∀ (o : L) (m : Fin n → ℤ) (y : X),
+      y ∈ physicalGridSourceBody site.atlas site.center site.scale origins mesh o m →
+    let z := nativeGridCenter (origins o) mesh m
+    let Z := closedBall z (materialGridRadius n mesh)
+    let ob := site.chart o
+    Z ⊆ site.obs o →
+    ∀ (word : Reg →₀ ℤ) (owner : Reg → L) (point center : Reg → X)
+      (letter : Reg → Cov) (offset : Reg → ℝ) (draw : Reg → X → Cov),
+    let chart := fun k => site.chart (owner k)
+    let phase := fun k => (collar.affine site.center site.scale (owner k) (letter k) (offset k)).phase
+      ∘ (ob.symm : X → M)
+    (∀ k ∈ word.support,
+      closedBall (center k) (8 * u) ⊆ (chart k).target ∩ (chart k).symm ⁻¹' site.window (owner k) ∧
+      point k ∈ closedBall (center k) (4 * u) ∧ ob.symm y ∈ site.window (owner k) ∧
+      dist (chart k (ob.symm y)) (point k) ≤ 2 * reach ∧
+      ∀ ref ∈ closedBall (center k) (8 * u), ‖draw k ref‖ ≤ value ∧
+        ‖letter k - draw k ref‖ ≤ (fee / u) * dist (point k) ref) →
+    0 < u ∧ u ≤ 1 ∧ 2 * materialGridRadius n mesh ≤ (collar.radius : ℝ) ∧
+    ∀ a ∈ word.support,
+    let own := chart a
+    let back := (own : M → X) ∘ (ob.symm : X → M)
+    let J := fderiv ℝ back z
+    let frozen := fun k =>
+      let cross := ((chart k) : M → X) ∘ (own.symm : X → M)
+      (draw k (cross (point a))).comp (fderiv ℝ cross (point a))
+    (∀ x ∈ Z, ob.symm x ∈ own.source ∧ ob.symm x ∈ site.window (owner a) ∧
+      back x ∈ closedBall (center a) (8 * u) ∧ dist (back x) (point a) ≤ span * reach) ∧
+    ∀ k ∈ word.support,
+      ‖frozen k‖ ≤ value * B ∧ ‖(frozen k).comp J‖ ≤ value * B * T ∧
+      dist (fderiv ℝ (phase k) z) ((frozen k).comp J) ≤
+        historyDriftFee A B T span fee value * (reach / u) := by
+  intro span
+  obtain ⟨B, bp, crossing⟩ := history_center_pair atlas window closed inside
+  obtain ⟨T, tp, observer⟩ := history_observer_reading (Key := Reg) atlas window closed inside
+  refine ⟨B, bp, T, tp, ?_⟩
+  intro aperture
+  obtain ⟨sp, limit, flight⟩ := history_center_span aperture (lt_min ep collar.radius.property) big
+  refine ⟨limit, ?_⟩
+  intro site same paid small compare h e reach u origins mesh width o m y hit z Z ob seen
+    word owner point center letter offset draw chart phase live
+  obtain ⟨up, unit, _, narrow, short, wide, _⟩ := flight h site.positive site.small small
+  have an : 0 ≤ A := zero_le_one.trans big
+  have size : 2 * materialGridRadius n mesh ≤ 2 * (Real.sqrt (n : ℝ) + 1) * reach := by
+    unfold materialGridRadius
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_left width (by positivity)
+  have cap : A * (2 * materialGridRadius n mesh) + 2 * reach ≤ span * reach := by
+    refine (add_le_add (mul_le_mul_of_nonneg_left size an) le_rfl).trans_eq ?_
+    unfold span historyCenterSpan
+    ring
+  have diameter : 2 * materialGridRadius n mesh ≤ min ε (collar.radius : ℝ) := by
+    have rn : 0 ≤ 2 * materialGridRadius n mesh := by
+      exact mul_nonneg (by norm_num) (materialGridRadius_pos n mesh).le
+    have hn : 0 ≤ 2 * reach := mul_nonneg (by norm_num)
+      (Real.rpow_nonneg site.positive.le _)
+    exact (le_mul_of_one_le_left rn big).trans
+      ((le_add_of_nonneg_right hn).trans (cap.trans narrow))
+  have actual (i : L) : tsupport (site.atlas.part i) ⊆ site.window i := by
+    rw [same, paid]
+    exact carried i
+  have target (x : X) (hx : x ∈ Z) : x ∈ ob.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ (seen hx)
+  have placed (a : Reg) (ha : a ∈ word.support) (x : X) (hx : x ∈ Z) :
+      ob.symm x ∈ (chart a).source ∧ ob.symm x ∈ site.window (owner a) ∧
+      chart a (ob.symm x) ∈ closedBall (center a) (8 * u) ∧
+      dist (chart a (ob.symm x)) (point a) ≤ span * reach := by
+    obtain ⟨src, inner, visit, close, _⟩ := live a ha
+    obtain ⟨valid, belongs, room, _, motion⟩ := (history_center_placement site an compare actual
+      origins mesh o m short (diameter.trans (min_le_left _ _))
+      cap inner src hit visit close).2.2 x hx (target x hx)
+    exact ⟨valid, belongs, room, motion⟩
+  refine ⟨up, unit, diameter.trans (min_le_right _ _), ?_⟩
+  intro a ha own back J frozen
+  refine ⟨placed a ha, ?_⟩
+  have centerMem : z ∈ Z := mem_closedBall_self (materialGridRadius_pos n mesh).le
+  obtain ⟨_, first, root, moved⟩ := placed a ha z centerMem
+  have Jcap := (observer site same paid o (owner a) z (seen centerMem) first).2.2.1
+  intro k hk
+  obtain ⟨_, second, _, nearby⟩ := placed k hk z centerMem
+  obtain ⟨source, inner, _, _, cost⟩ := live k hk
+  obtain ⟨ref, travel, bound, drift⟩ := crossing site same paid o (owner a) (owner k)
+    A ε (span * reach) u an up (narrow.trans (min_le_left _ _)) wide (compare _ _)
+    (center a) (center k) (point a) (point k) z (target z centerMem)
+    (live a ha).1 source (live a ha).2.1 inner first second root moved nearby
+  obtain ⟨size, changeFee⟩ := cost _ ref
+  exact history_frequency_drift (zero_le_one.trans bp) fnn (zero_le_one.trans sp)
+    (show 0 ≤ reach from Real.rpow_nonneg site.positive.le _) up unit atlas window collar
+    site same paid o (owner a) (owner k) z (point a) (point k) (seen centerMem) second
+    (letter k) _ (offset k) Jcap travel bound (drift _ _) size changeFee
+
+theorem twoScale_retained_visibility_at_aperture (par aperture : PhysicalFeedbackParameters n stage)
+    {δ A : ℝ} (dp : 0 < δ) (big : 1 ≤ A) :
+    ∃ entry : Pos, ∀ site : MixedPhysicalSite Reg L n M, site.amplitude ≤ (entry : ℝ) →
+    (∀ (i j : L) (p y : M),
+      p ∈ site.window j → p ∈ site.window i → y ∈ (site.chart i).source →
+      (site.scale : ℝ) * dist (site.chart i y) (site.chart i p) ≤ δ →
+      y ∈ (site.chart j).source ∧
+        dist (site.chart j y) (site.chart j p) ≤ A * dist (site.chart i y) (site.chart i p)) →
+    let h := site.amplitude
+    let e := blockExponent stage
+    let halo := ((A + 1) * 2) * h ^ (e / 2 - aperture.β)
+    ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
+    ∀ {levelsL levelsR : ℕ}, 0 < levelsL → 0 < levelsR →
+    ∀ (familyL : Fin levelsL → PhysicalBand n M)
+      (familyR : Fin levelsR → PhysicalBand n M)
+      {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
+      [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
+      (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
+      (slotR : ∀ t, Fin (familyR t).count ↪ BankR t),
+    let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
+    let idx := twoScaleRetainedIndex familyL familyR slotL slotR
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
+    ∀ (owner : Key → L) (center point : Key → X) (window : Key → Set X),
+    let zone := historyVisibleZone site.chart owner point window halo
+    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ window a) →
+    ∀ (p : M) (m : (Fin (Fintype.card (PhysicalBand.Label familyL)) ⊕
+                    Fin (Fintype.card (PhysicalBand.Label familyR))) →₀ ℤ),
+    2 ≤ m.support.card → (∑ i ∈ m.support, |(m i : ℝ)|) ≤ 4 →
+    (∀ i ∈ m.support, let a := idx i
+      point a ∈ (site.chart (owner a)).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+      p ∈ site.window (owner a) ∧
+      ‖site.chart (owner a) p - point a‖ ≤ 2 * h ^ (e / 2 - aperture.β)) →
+    let full := m.embDomain idx
+    2 ≤ full.support.card ∧ (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 ∧
+    (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) ∧
+    (∀ a ∈ full.support, ∃ i ∈ m.support, idx i = a) ∧
+    (∀ i, full (idx i) = m i) := by
+  obtain ⟨entry, gate⟩ := history_cluster_collar aperture dp A big
+  refine ⟨entry, ?_⟩
+  intro site entered compare h e halo u scale levelsL levelsR posL posR familyL familyR
+    BankL BankR _ _ slotL slotR Key idx width owner center point window zone inside p m
+    multiple mass active full
+  obtain ⟨collar, room, identity, _⟩ := gate h site.positive entered
+  let reach := 2 * h ^ (e / 2 - aperture.β)
+  have fits : A * reach + reach ≤ (u : ℝ) := identity.symm.le.trans (room.trans_eq scale.symm)
+  have close (i) (hi : i ∈ m.support) :
+      dist (site.chart (owner (idx i)) p) (point (idx i)) ≤ reach := by
+    rw [dist_eq_norm]
+    exact (active i hi).2.2.2
+  have supp : full.support = m.support.map idx := rfl
+  have same (i) : full (idx i) = m i := by simp [full]
+  have pre (a) (ha : a ∈ full.support) : ∃ i ∈ m.support, idx i = a :=
+    Finset.mem_map.mp (supp ▸ ha)
+  refine ⟨by rw [supp, Finset.card_map]; exact multiple, ?_, ?_, pre, same⟩
+  · rw [supp, Finset.sum_map]
+    simpa only [same] using mass
+  · intro a ha b hb
+    obtain ⟨i, hi, rfl⟩ := pre a ha
+    obtain ⟨j, hj, rfl⟩ := pre b hb
+    obtain ⟨src, seen, nearby⟩ := history_visible_pair site (zero_le_one.trans big) collar fits
+      u.property compare (active i hi).1 (active i hi).2.2.1 (active j hj).2.2.1
+      (close i hi) (close j hj) (active j hj).2.1
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, src, inside _ seen, nearby.trans_eq identity.symm⟩
+
 end NonCircularObserverAndPencil
 
 /-! ## Section 4: Universal Two-Register Paid Carrier & Simultaneous All-Four-Stages Producer -/
@@ -1854,6 +2030,349 @@ theorem twoScale_visible_carrier_all_four_stages
   refine ⟨fun _ => request, fun _ => quote, fun _ => stable, det, one, ?_⟩
   intro par
   exact build request quote (mixedInverseRates_paidBy_refl request) le_rfl le_rfl le_rfl par
+
+/-- Read the same joint determinant on a wider paid mesh without changing any wave. -/
+theorem twoScale_visible_carrier_paid_at_aperture
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
+    (atlas : BufferedScalarAtlas L n M) (win : MixedPriceGeometry atlas)
+    (carried : ∀ i, tsupport (atlas.part i) ⊆ win.window i)
+    (collar : MaterialPhaseCollar atlas win.window)
+    (posL : 0 < levelsL) (posR : 0 < levelsR)
+    (J : ℕ) (jp : 1 ≤ J)
+    {A ε fee value graph row inverse α feeG : ℝ}
+    (big : 1 ≤ A) (ep : 0 < ε) (fnn : 0 ≤ fee) (vn : 0 ≤ value)
+    (hg : 1 ≤ graph) (rn : 0 ≤ row) (up : 0 ≤ inverse) (ap : 0 < α) :
+    ∃ request : MixedInverseRates, ∃ quote : MaterialGridKernelCosts,
+    MaterialGridKernelCosts.rates basis request = request ∧
+    ∃ det : ℝ, 1 ≤ det ∧
+    ∀ (rates : MixedInverseRates) (kernel : MaterialGridKernelCosts),
+    request.PaidBy rates → quote.angles ≤ kernel.angles →
+    quote.rowSlope ≤ kernel.rowSlope → quote.hessian ≤ kernel.hessian →
+    ∀ (par aperture : PhysicalFeedbackParameters n stage),
+    par.β ≤ aperture.β → aperture.detLoss = par.detLoss →
+    ∃ limit : Pos,
+    ∀ base : MixedPhysicalSite Reg L n M, base.atlas = atlas → base.window = win.window →
+    base.amplitude ≤ (limit : ℝ) →
+    (∀ (i j : L) (p y : M),
+      p ∈ base.window j → p ∈ base.window i → y ∈ (base.chart i).source →
+      (base.scale : ℝ) * dist (base.chart i y) (base.chart i p) ≤ ε →
+      y ∈ (base.chart j).source ∧
+        dist (base.chart j y) (base.chart j p) ≤ A * dist (base.chart i y) (base.chart i p)) →
+    let h := base.amplitude
+    let e := blockExponent stage
+    let halo := ((A + 1) * 2) * h ^ (e / 2 - aperture.β)
+    let ref := h ^ (e + 2 * par.β)
+    ∀ u : Pos, (u : ℝ) = 33 * h ^ (e / 2 - e / 640) / 128 →
+    ∀ (familyL : Fin levelsL → PhysicalBand n M)
+      (familyR : Fin levelsR → PhysicalBand n M)
+      (sL : Fin levelsL → ℝ) (sR : Fin levelsR → ℝ)
+      {BankL : Fin levelsL → Type*} {BankR : Fin levelsR → Type*}
+      [∀ t, Fintype (BankL t)] [∀ t, Fintype (BankR t)]
+      (slotL : ∀ t, Fin (familyL t).count ↪ BankL t)
+      (slotR : ∀ t, Fin (familyR t).count ↪ BankR t),
+    let Key := (Σ t, BankL t) ⊕ (Σ t, BankR t)
+    let idx := twoScaleRetainedIndex familyL familyR slotL slotR
+    let width := twoScaleKeyWidth par h (BankL := BankL) (BankR := BankR)
+    let U := PhysicalBand.total familyL sL
+    let P₀ := relabelToRight (PhysicalBand.total familyR sR)
+    ∀ (owner : Key → L) (center point : Key → X) (active : Key → Set X)
+      (pencil : Key → Cov → Matrix (Fin n) (Fin n) ℝ) (draw : Key → X → Cov),
+    let zone := historyVisibleZone base.chart owner point active halo
+    let chart := fun a => base.chart (owner a)
+    let frozen := fun a b =>
+      let cross := ((chart b) : M → X) ∘ ((chart a).symm : X → M)
+      (draw b (cross (point a))).comp (fderiv ℝ cross (point a))
+    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆ active a) →
+    (∀ a, closedBall (center a) (8 * (u : ℝ)) ⊆
+      (chart a).target ∩ (chart a).symm ⁻¹' base.window (owner a)) →
+    (∀ t j, (familyL t).wavelength j = (bandWidth par levelsL h (t.val + 1)) ^ 2) →
+    (∀ t j, (familyR t).wavelength j = (bandWidth par levelsR h (t.val + 1)) ^ 2) →
+    (∀ full : Key →₀ ℤ, 2 ≤ full.support.card → (∑ a ∈ full.support, |(full a : ℝ)|) ≤ 4 →
+      (∀ a ∈ full.support, ∀ b ∈ full.support, b ∈ zone a) →
+      ∃ a ∈ full.support,
+        let coeff := fun b : Key => (full b : ℝ) * (ref / (width b) ^ 2)
+        h ^ par.detLoss < |(pencil a (∑ b ∈ full.support, coeff b • frozen a b)).det|) →
+    let srcL := fun j => owner (idx (Sum.inl j))
+    let srcR := fun j => owner (idx (Sum.inr j))
+    let letterL := fun j => draw (idx (Sum.inl j)) (point (idx (Sum.inl j)))
+    let letterR := fun j => draw (idx (Sum.inr j)) (point (idx (Sum.inr j)))
+    let offsetL := fun j => -(letterL j (point (idx (Sum.inl j))))
+    let offsetR := fun j => -(letterR j (point (idx (Sum.inr j))))
+    let φ := twoScalePad
+      (fun j => (collar.affine base.center base.scale (srcL j) (letterL j) (offsetL j)).phase)
+      (fun j => (collar.affine base.center base.scale (srcR j) (letterR j) (offsetR j)).phase) 0
+    let tune := twoScalePad (PhysicalBand.wave familyL) (PhysicalBand.wave familyR) 1
+    let site := base.withMaterialPhases φ tune
+    ∀ (coverU : MixedPrimaryCover site U) (coverP : MixedPrimaryCover site P₀),
+    (∀ j, let a := idx (Sum.inl j)
+      point a ∈ (chart a).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+      (∀ x ∈ (site.chart (coverU.source j)).symm '' coverU.body j,
+        x ∈ site.window (owner a) ∧ ‖chart a x - point a‖ ≤ 2 * h ^ (e / 2 - aperture.β)) ∧
+      ∀ p ∈ closedBall (center a) (8 * (u : ℝ)), ‖draw a p‖ ≤ value ∧
+        ‖letterL j - draw a p‖ ≤ (fee / (u : ℝ)) * dist (point a) p) →
+    (∀ j, let a := idx (Sum.inr j)
+      point a ∈ (chart a).target ∧ point a ∈ closedBall (center a) (4 * (u : ℝ)) ∧
+      (∀ x ∈ (site.chart (coverP.source j)).symm '' coverP.body j,
+        x ∈ site.window (owner a) ∧ ‖chart a x - point a‖ ≤ 2 * h ^ (e / 2 - aperture.β)) ∧
+      ∀ p ∈ closedBall (center a) (8 * (u : ℝ)), ‖draw a p‖ ≤ value ∧
+        ‖letterR j - draw a p‖ ≤ (fee / (u : ℝ)) * dist (point a) p) →
+    ∀ {order Q : ℕ}, J ≤ order → J ≤ Q →
+    ∀ (N : ∀ a, NormalMeanChart S k base.reference (chart a) base.σ)
+      (metric : S ≃L[ℝ] StrongDual ℝ S) (domain : Key → Set X),
+    (∀ a, (N a).stress = tensor ∧
+      PurchasedNormalRowBounds (N a) metric order (domain a) (128 * (u : ℝ)) row inverse ∧
+      closedBall (center a) (8 * (u : ℝ)) ⊆ domain a ∧ domain a ⊆ (N a).domain) →
+    (∀ a : Key,
+      ∃ old : ((N a).row (point a)).ker ≃ₗᵢ[ℝ] X, ∀ ξ : Cov,
+        |(pencil a ξ).det| ≤ graph * |(materialGridCenterMatrix tensor dual basis
+          ((N a).row (point a)) old ξ).det|) →
+    (∀ o : L, let G := site.G ∘ ((site.chart o).symm : X → M)
+      (∀ z ∈ site.obs o, ∀ w : X, α ^ 2 * ‖w‖ ^ 2 ≤ ‖fderiv ℝ G z w‖ ^ 2) ∧
+      (∀ j ≤ Q, ∀ z ∈ site.obs o, (Real.sqrt ref) ^ j * ‖iteratedFDeriv ℝ (j + 1) G z‖ ≤ feeG)) →
+    ∀ (origins : L → X) (mesh : Pos), (mesh : ℝ) ≤ h ^ (e / 2 - aperture.β) →
+    ∀ (o : L) (cell : Fin n → ℤ),
+    let z := nativeGridCenter (origins o) mesh cell
+    let ball₀ := closedBall z (materialGridRadius n mesh)
+    let mask := physicalGridSourceBody site.atlas site.center site.scale origins mesh o cell
+    ball₀ ⊆ site.obs o →
+    ∀ (l : Reg →₀ ℤ), 2 ≤ l.support.card → (∑ a ∈ l.support, |(l a : ℝ)|) ≤ 4 →
+    (∃ y ∈ mask, ∀ j ∈ l.support,
+      (∃ a, coverU.primary a = j ∧ (site.chart o).symm y ∈ (site.chart (coverU.source a)).symm '' coverU.body a) ∨
+      (∃ a, coverP.primary a = j ∧ (site.chart o).symm y ∈ (site.chart (coverP.source a)).symm '' coverP.body a)) →
+    Nonempty (MaterialGridCarrierSource (q := k) site tensor dual basis rates kernel J o l z
+      (materialGridRadius n mesh) (e + 2 * par.β) (materialCenterReserve h par.detLoss det)) := by
+  let levelsLR := levelsL * levelsR
+  have posLR : 0 < levelsLR := Nat.mul_pos posL posR
+  obtain ⟨B, bp, T, tp, observePre⟩ := twoScale_observed_letters_at_aperture (stage := stage)
+    atlas win.window win.closed win.inside carried collar (value := value) big ep fnn
+  let drift := historyDriftFee A B T (historyCenterSpan n A) fee value
+  have cn : 0 ≤ value * B := mul_nonneg vn (zero_le_one.trans bp)
+  have kn : 0 ≤ value * B * T := mul_nonneg cn (zero_le_one.trans tp)
+  obtain ⟨request, quote, stable, det, one, realizePaid⟩ :=
+    history_grid_carrier_paid_at_aperture (k := k) (stage := stage) (levels := levelsLR) tensor dual basis atlas win collar
+      J jp graph (value * B) (value * B * T) value row inverse α feeG hg cn kn vn rn up ap
+  refine ⟨request, quote, stable, det, one, ?_⟩
+  intro rates kernel pay anglePay rowPay hessPay par aperture pitch sameFloor
+  obtain ⟨limObs, observe⟩ := observePre aperture
+  obtain ⟨limVis, visible⟩ := twoScale_retained_visibility_at_aperture (L := L) (M := M) par aperture ep big
+  obtain ⟨limReal, realize⟩ := realizePaid rates kernel pay anglePay rowPay hessPay par aperture pitch sameFloor posLR A drift big
+  refine ⟨⟨min limObs (min limVis limReal), lt_min limObs.property (lt_min limVis.property limReal.property)⟩, ?_⟩
+  intro base same aligned entered compare h e halo ref u scale
+    familyL familyR sL sR BankL BankR _ _ slotL slotR Key idx width U P₀
+    owner center point active pencil draw zone chart frozen room fits schedL schedR tests
+    srcL srcR letterL letterR offsetL offsetR φ tune site coverU coverP heldL heldR
+    order Q high hj N metric domain rows frames mapPrice
+    origins mesh wide o cell z ball₀ mask seen l many mass witness
+  obtain ⟨y, hy, touch⟩ := witness
+  obtain ⟨m, signed, mcard, mmass, touchL, touchR⟩ :
+      ∃ m : (Fin (Fintype.card (PhysicalBand.Label familyL)) ⊕
+             Fin (Fintype.card (PhysicalBand.Label familyR))) →₀ ℤ,
+        m.embDomain (twoScaleRegister _ _) = l ∧ m.support.card = l.support.card ∧
+        (∑ a ∈ m.support, |(m a : ℝ)|) ≤ 4 ∧
+        (∀ i, Sum.inl i ∈ m.support →
+          (site.chart o).symm y ∈ (site.chart (coverU.source i)).symm '' coverU.body i) ∧
+        (∀ j, Sum.inr j ∈ m.support →
+          (site.chart o).symm y ∈ (site.chart (coverP.source j)).symm '' coverP.body j) :=
+    twoScale_restrict_word site U P₀ coverU coverP (fun _ => rfl) (fun _ => rfl) o y l mass touch
+  obtain ⟨fullMany, fullMass, fullVis, _, _⟩ := visible site
+    (entered.trans ((min_le_right _ _).trans (min_le_left _ _))) compare u scale posL posR
+    familyL familyR slotL slotR owner center point active room ((site.chart o).symm y) m
+    (many.trans_eq mcard.symm) mmass (by
+      rintro (j₁ | j₂) hj
+      · have hbody := touchL j₁ hj
+        have hloc := (heldL j₁).2.2.1 _ hbody
+        exact ⟨(heldL j₁).1, (heldL j₁).2.1, hloc.1, hloc.2⟩
+      · have hbody := touchR j₂ hj
+        have hloc := (heldR j₂).2.2.1 _ hbody
+        exact ⟨(heldR j₂).1, (heldR j₂).2.1, hloc.1, hloc.2⟩)
+  obtain ⟨anchor, hAnchor, hDet⟩ := twoScale_fine_pencil par h familyL familyR slotL slotR
+    schedL schedR pencil frozen m l signed tune
+    (fun i => twoScalePad_inl_read _ _ _ i)
+    (fun j => twoScalePad_inr_read _ _ _ j)
+    (tests _ fullMany fullMass fullVis)
+  let gradeL : Fin (Fintype.card (PhysicalBand.Label familyL)) → ℕ :=
+    fun j => ((PhysicalBand.read familyL j).1.val + 1) * levelsR
+  let gradeR : Fin (Fintype.card (PhysicalBand.Label familyR)) → ℕ :=
+    fun j => ((PhysicalBand.read familyR j).1.val + 1) * levelsL
+  let level : Reg → ℕ := twoScalePad gradeL gradeR 0
+  have hHighL (j) : gradeL j ≤ levelsLR :=
+    Nat.mul_le_mul_right levelsR (PhysicalBand.read familyL j).1.isLt
+  have hHighR (j) : gradeR j ≤ levelsLR :=
+    (Nat.mul_le_mul_right levelsL (PhysicalBand.read familyR j).1.isLt).trans_eq (Nat.mul_comm _ _)
+  have hWidthL (j) : width (idx (Sum.inl j)) = bandWidth par levelsLR h (gradeL j) :=
+    (bandWidth_mul_right par posL posR h ((PhysicalBand.read familyL j).1.val + 1)).symm
+  have hWidthR (j) : width (idx (Sum.inr j)) = bandWidth par levelsLR h (gradeR j) :=
+    (bandWidth_mul_left par posL posR h ((PhysicalBand.read familyR j).1.val + 1)).symm
+  obtain ⟨suppEq, _, _, _⟩ := twoScale_register_support m l signed
+  have hWritten (j) (hj : j ∈ m.support) : twoScaleRegister _ _ j ∈ l.support :=
+    (suppEq _).mpr ⟨j, hj, rfl⟩
+  let ownerPad := twoScalePad srcL srcR o
+  let pointPad := twoScalePad (fun j => point (idx (Sum.inl j))) (fun j => point (idx (Sum.inr j))) 0
+  let centerPad := twoScalePad (fun j => center (idx (Sum.inl j))) (fun j => center (idx (Sum.inr j))) 0
+  let letterPad := twoScalePad letterL letterR 0
+  let offsetPad := twoScalePad offsetL offsetR 0
+  let drawPad := twoScalePad (fun j => draw (idx (Sum.inl j))) (fun j => draw (idx (Sum.inr j))) 0
+  have hscale : (u : ℝ) = 33 * base.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 := scale
+  obtain ⟨up, uShort, diam, readings⟩ := observe base same aligned
+    (entered.trans (min_le_left _ _)) compare origins mesh wide o cell y hy seen
+    l ownerPad pointPad centerPad letterPad offsetPad drawPad (by
+      intro b hb
+      obtain ⟨j, hj, rfl⟩ := (suppEq b).mp hb
+      cases j with
+      | inl j₁ =>
+        simp only [ownerPad, pointPad, centerPad, letterPad, drawPad,
+          twoScalePad_register, Sum.elim_inl]
+        have hbody := touchL j₁ hj
+        have hloc := (heldL j₁).2.2.1 _ hbody
+        refine ⟨?_, ?_, hloc.1, ?_, ?_⟩
+        · simpa only [← hscale] using fits (idx (Sum.inl j₁))
+        · simpa only [← hscale] using (heldL j₁).2.1
+        · rw [dist_eq_norm]; exact hloc.2
+        · intro r hr
+          simpa only [← hscale] using (heldL j₁).2.2.2 r (by simpa only [← hscale] using hr)
+      | inr j₂ =>
+        simp only [ownerPad, pointPad, centerPad, letterPad, drawPad,
+          twoScalePad_register, Sum.elim_inr]
+        have hbody := touchR j₂ hj
+        have hloc := (heldR j₂).2.2.1 _ hbody
+        refine ⟨?_, ?_, hloc.1, ?_, ?_⟩
+        · simpa only [← hscale] using fits (idx (Sum.inr j₂))
+        · simpa only [← hscale] using (heldR j₂).2.1
+        · rw [dist_eq_norm]; exact hloc.2
+        · intro r hr
+          simpa only [← hscale] using (heldR j₂).2.2.2 r (by simpa only [← hscale] using hr))
+  have uLeOne : (u : ℝ) ≤ 1 := by simpa only [← hscale] using uShort
+  have hAnchorMem : twoScaleRegister _ _ anchor ∈ l.support := hWritten anchor hAnchor
+  have hAnchorRead := readings (twoScaleRegister _ _ anchor) hAnchorMem
+  let aKey := idx anchor
+  have hOwnerAnchor : ownerPad (twoScaleRegister _ _ anchor) = owner aKey := by
+    cases anchor <;> simp [ownerPad, aKey, srcL, srcR]
+  have hPointAnchor : pointPad (twoScaleRegister _ _ anchor) = point aKey := by
+    cases anchor <;> simp [pointPad, aKey]
+  have hCenterAnchor : centerPad (twoScaleRegister _ _ anchor) = center aKey := by
+    cases anchor <;> simp [centerPad, aKey]
+  have hAffine : φ = fun b => (collar.affine base.center base.scale
+      (ownerPad b) (letterPad b) (offsetPad b)).phase :=
+    twoScale_affine_pad base collar srcL letterL offsetL srcR letterR offsetR o
+  have hFastest : ref = (bandWidth par levelsLR h levelsLR) ^ 2 := by
+    rw [(band_endpoints (h := h) par posLR).2, Real.sq_sqrt (Real.rpow_nonneg base.positive.le _)]
+  have hValid := nativeGridPaletteWindow_spec site origins mesh o cell
+  have hyBall : y ∈ ball₀ :=
+    ball_subset_closedBall (nativeGridPaletteWindow_subset_receiver site origins mesh o cell (hValid.2.2 hy))
+  have hLabels : ∀ b ∈ l.support, level b ≤ levelsLR ∧
+      tune b = (bandWidth par levelsLR h (level b)) ^ 2 ∧ ref ≤ tune b ∧
+      ‖letterPad b‖ ≤ value ∧ ∃ y' ∈ ball₀, (site.chart o).symm y' ∈ win.window (ownerPad b) := by
+    intro b hb
+    obtain ⟨j, hj, rfl⟩ := (suppEq b).mp hb
+    cases j with
+    | inl j₁ =>
+      have hhi := hHighL j₁
+      have hwave : tune (Sum.inl j₁.val) = (bandWidth par levelsLR h (gradeL j₁)) ^ 2 := by
+        refine (twoScalePad_inl_read _ _ _ j₁).trans ?_
+        exact (schedL (PhysicalBand.read familyL j₁).1 (PhysicalBand.read familyL j₁).2).trans
+          (congrArg (· ^ 2) (hWidthL j₁))
+      have htop := history_wave_ratio par posLR base.positive base.small hhi le_rfl
+      have hrefLe : ref ≤ tune (Sum.inl j₁.val) :=
+        hFastest.trans_le (((div_le_one htop.1).mp htop.2.2.2).trans_eq hwave.symm)
+      have hpt : point (idx (Sum.inl j₁)) ∈ closedBall (center (idx (Sum.inl j₁))) (8 * (u : ℝ)) :=
+        closedBall_subset_closedBall (by linarith only [u.property] : 4 * (u : ℝ) ≤ 8 * (u : ℝ))
+          (heldL j₁).2.1
+      have hlet : ‖letterL j₁‖ ≤ value := (heldL j₁).2.2.2 _ hpt |>.1
+      have hvis : (site.chart o).symm y ∈ win.window (srcL j₁) := by
+        rw [← aligned]
+        exact ((heldL j₁).2.2.1 _ (touchL j₁ hj)).1
+      simpa only [level, letterPad, ownerPad, twoScalePad_register, Sum.elim_inl] using
+        ⟨hhi, hwave, hrefLe, hlet, y, hyBall, hvis⟩
+    | inr j₂ =>
+      have hhi := hHighR j₂
+      have hwave : tune (Sum.inr j₂.val) = (bandWidth par levelsLR h (gradeR j₂)) ^ 2 := by
+        refine (twoScalePad_inr_read _ _ _ j₂).trans ?_
+        exact (schedR (PhysicalBand.read familyR j₂).1 (PhysicalBand.read familyR j₂).2).trans
+          (congrArg (· ^ 2) (hWidthR j₂))
+      have htop := history_wave_ratio par posLR base.positive base.small hhi le_rfl
+      have hrefLe : ref ≤ tune (Sum.inr j₂.val) :=
+        hFastest.trans_le (((div_le_one htop.1).mp htop.2.2.2).trans_eq hwave.symm)
+      have hpt : point (idx (Sum.inr j₂)) ∈ closedBall (center (idx (Sum.inr j₂))) (8 * (u : ℝ)) :=
+        closedBall_subset_closedBall (by linarith only [u.property] : 4 * (u : ℝ) ≤ 8 * (u : ℝ))
+          (heldR j₂).2.1
+      have hlet : ‖letterR j₂‖ ≤ value := (heldR j₂).2.2.2 _ hpt |>.1
+      have hvis : (site.chart o).symm y ∈ win.window (srcR j₂) := by
+        rw [← aligned]
+        exact ((heldR j₂).2.2.1 _ (touchR j₂ hj)).1
+      simpa only [level, letterPad, ownerPad, twoScalePad_register, Sum.elim_inr] using
+        ⟨hhi, hwave, hrefLe, hlet, y, hyBall, hvis⟩
+  have hVisits : ∀ x ∈ ball₀, (site.chart o).symm x ∈ site.window (owner aKey) ∧
+      chart aKey ((site.chart o).symm x) ∈ closedBall (center aKey) (8 * (u : ℝ)) ∧
+      dist (chart aKey ((site.chart o).symm x)) (point aKey) ≤
+        historyCenterSpan n A * h ^ (e / 2 - aperture.β) := by
+    intro x hx
+    have hv := hAnchorRead.1 x hx
+    dsimp only at hv
+    rw [hOwnerAnchor, hCenterAnchor, hPointAnchor] at hv
+    have hv1 := hv.2.2.1
+    rw [← hscale] at hv1
+    exact ⟨hv.2.1, hv1, hv.2.2.2⟩
+  let frozenPad : Reg → Cov :=
+    twoScalePad (fun j => frozen aKey (idx (Sum.inl j))) (fun j => frozen aKey (idx (Sum.inr j))) 0
+  have hMeasured : ∀ b ∈ l.support,
+      ‖frozenPad b‖ ≤ value * B ∧
+      ‖(frozenPad b).comp (fderiv ℝ (((chart aKey) : M → X) ∘ ((site.chart o).symm : X → M)) z)‖ ≤
+        value * B * T ∧
+      dist (fderiv ℝ (site.phase o b) z)
+        ((frozenPad b).comp (fderiv ℝ (((chart aKey) : M → X) ∘ ((site.chart o).symm : X → M)) z)) ≤
+        drift * (h ^ (e / 2 - aperture.β) / (u : ℝ)) := by
+    intro b hb
+    obtain ⟨j, hj, rfl⟩ := (suppEq b).mp hb
+    have hstep := hAnchorRead.2 (twoScaleRegister _ _ j) hb
+    dsimp only at hstep
+    have hOwnerJ : ownerPad (twoScaleRegister _ _ j) = owner (idx j) := by
+      cases j <;> simp [ownerPad, srcL, srcR]
+    have hDrawJ : drawPad (twoScaleRegister _ _ j) = draw (idx j) := by
+      cases j <;> simp [drawPad]
+    have hFrozenEq :
+        (drawPad (twoScaleRegister _ _ j)
+          (((base.chart (ownerPad (twoScaleRegister _ _ j)) : M → X) ∘
+            ((base.chart (ownerPad (twoScaleRegister _ _ anchor))).symm : X → M))
+            (pointPad (twoScaleRegister _ _ anchor)))).comp
+          (fderiv ℝ (((base.chart (ownerPad (twoScaleRegister _ _ j)) : M → X) ∘
+            ((base.chart (ownerPad (twoScaleRegister _ _ anchor))).symm : X → M)))
+            (pointPad (twoScaleRegister _ _ anchor))) =
+        frozenPad (twoScaleRegister _ _ j) := by
+      rw [hOwnerAnchor, hPointAnchor, hOwnerJ, hDrawJ]
+      cases j <;> simp [frozenPad, frozen, chart]
+    have hPhaseEq :
+        site.phase o (twoScaleRegister _ _ j) =
+        (collar.affine base.center base.scale
+          (ownerPad (twoScaleRegister _ _ j))
+          (letterPad (twoScaleRegister _ _ j))
+          (offsetPad (twoScaleRegister _ _ j))).phase ∘ ((base.chart o).symm : X → M) := by
+      change (φ (twoScaleRegister _ _ j)) ∘ ((base.chart o).symm : X → M) = _
+      rw [hAffine]
+    rw [hFrozenEq, hOwnerAnchor, ← hscale] at hstep
+    rw [hPhaseEq]
+    exact hstep
+  obtain ⟨old, charge⟩ := frames aKey
+  have hDetAt : h ^ par.detLoss < |(pencil aKey (materialSignedReading l ref tune frozenPad)).det| := by
+    refine hDet frozenPad ?_
+    intro j _
+    cases j <;> simp only [frozenPad, twoScalePad_register, Sum.elim_inl, Sum.elim_inr] <;> rfl
+  have rad : 0 ≤ materialGridRadius n mesh := by
+    unfold materialGridRadius
+    have := mesh.property
+    positivity
+  exact realize base same aligned
+    (entered.trans ((min_le_right _ _).trans (min_le_right _ _))) u scale uLeOne
+    ownerPad letterPad offsetPad tune φ hAffine
+    o (owner aKey) l level z (materialGridRadius n mesh) rad diam seen mass hLabels high hj
+    (N aKey) metric (domain aKey) (center aKey) (point aKey)
+    (rows aKey).1 (rows aKey).2.1 (rows aKey).2.2.1 (rows aKey).2.2.2
+    (by cases anchor with
+      | inl j₁ => exact (heldL j₁).2.1
+      | inr j₂ => exact (heldR j₂).2.1)
+    hVisits (mapPrice o).1 (mapPrice o).2 frozenPad hMeasured old _ hDetAt (charge _)
+
+#print axioms twoScale_visible_carrier_paid_at_aperture
 
 end TwoScaleVisibleCarrier
 
