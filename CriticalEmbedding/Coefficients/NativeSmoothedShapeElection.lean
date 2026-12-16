@@ -36567,6 +36567,65 @@ theorem MaterialHaarRoom.ordinary_double_kernel_path_readback
 
 #print axioms MaterialHaarRoom.ordinary_double_kernel_path_readback
 
+/-- The common output of the actual recurrence, independent of how the
+right section was certified. The angular slot and node stay in its type. -/
+abbrev MaterialOrdinaryKernelSeriesVisitAt
+    (s : ℕ → ℕ → Finset (ℕ × ℕ)) (C : ℕ → ℕ → ℝ)
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : Model) (hc : c ∈ P.window)
+    (t : body (P.sheet j) (P.arity j)) (ε : ℝ) : Prop :=
+  let G := F₁ ∘ (chart.symm : Model → M)
+  let field := P.original j
+  let pt := (c,field.offset c+P.samplingRadius • t.val)
+  let ξ := field.frequency pt
+  let β := field.angular.right pt
+  let K := (N₁.row c).ker
+  let physical := field.angular.physical pt (field.inside c hc t)
+  let tests := fun i : Fin 2 => (⟨field.angular.left pt i,(physical.2.1 i).1⟩ : K)
+  let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c)
+    (fderiv ℝ N₁.row c) ξ β (field.angular.left pt)
+  let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
+  let gap := 2*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+  ∀ (L : ℕ) (d : {v : ℝ // 0 < v}) (scale : ℂ) (Ω : Set Model),
+  IsOpen Ω → Ω ⊆ N₁.domain → ContDiffOn ℝ ∞ G Ω →
+  (∀ x ∈ Ω, Function.Injective (fderiv ℝ G x)) →
+  ∀ (χ : ℕ → Model → ℝ), (∀ p, ContDiff ℝ ∞ (χ p)) →
+  (∀ p, HasCompactSupport (χ p)) → (∀ p, tsupport (χ p) ⊆ Ω) →
+  let φ := fun _ : Unit => fun x => ξ (x-c)
+  let wave := fun _ : Unit => (d:ℝ)^2
+  let phase := materialIntegerPhase (Finsupp.single () (2:ℤ)) φ wave
+  let Q := markHessianForm (field.angular.hessian pt)
+    (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+  let chirp := markHessianForm (field.angular.hessian pt)
+    (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+  let Xs := SchwartzMap Model (K →L[ℝ] ℂ)
+  let price := fun (A B : SchwartzMap Model ℂ) (u : Xs) =>
+    ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      C k l*(1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
+        (1+gap⁻¹)*∑ i : Fin 2, ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ))
+          (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) u)
+  ∃ (src : Fin (L+1+1) → Xs) (A B : ℕ → SchwartzMap Model ℂ)
+    (a b : ℕ → SchwartzMap Model (StrongDual ℝ Model)),
+    src 0 = 0 ∧ B 0 = 0 ∧
+    (∀ y, A 0 y=scale*(physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))) ∧
+    (∀ (p : Fin (L+1)),
+      tsupport (src p.succ : Model → K →L[ℝ] ℂ) ⊆
+        (fun y : Model => c+(d:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
+    (∀ (p : Fin (L+1)), p.val ≠ 0 → price (A p.val) (B p.val) (src p.castSucc)) ∧
+    (∀ (p : Fin (L+1)) y (q : K),
+      let x := c+(d:ℝ) • y
+      let κ := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+      let v := ordinaryReturnCovectors c d β phase (A p.val) (B p.val) (a p.val) (b p.val)
+      (homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).1) x κ : ℂ)+
+        Complex.I*(homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).2) x κ : ℂ) =
+          phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
+    ∀ (p : Fin (L+1)) y (q : K), src p.succ y q =
+      -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val)
+
 /-- The actual signed series: the first visit is the prescribed vacuum;
 each later visit solves the preceding outgoing Schwartz field at the same
 booked sample and with the same complementary section. The source and
@@ -36584,57 +36643,17 @@ abbrev MaterialOrdinaryKernelSeriesAt
         (t : body (P.sheet j) (P.arity j)) {ε : ℝ},
         0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
         P.PolynomialGaussianBounds P.samplingRadius floor cap →
-        let G := F₁ ∘ (chart.symm : Model → M)
         let field := P.original j
         let pt := (c,field.offset c+P.samplingRadius • t.val)
         let ξ := field.frequency pt
-        let β := field.angular.right pt
         let K := (N₁.row c).ker
         let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
         let physical := field.angular.physical pt (field.inside c hc t)
         let tests := fun i : Fin 2 =>
           (⟨field.angular.left pt i,(physical.2.1 i).1⟩ : K)
-        let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c)
-          (fderiv ℝ N₁.row c) ξ β (field.angular.left pt)
-        let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
-        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)|*ε)
         ∀ (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ Model),
           (∀ r : StrongDual ℝ K, (∀ i, r (tests i)=0) → sym (T r)=r) →
-          ∀ (L : ℕ) (d : {v : ℝ // 0 < v}) (scale : ℂ) (Ω : Set Model),
-          IsOpen Ω → Ω ⊆ N₁.domain → ContDiffOn ℝ ∞ G Ω →
-          (∀ x ∈ Ω, Function.Injective (fderiv ℝ G x)) →
-          ∀ (χ : ℕ → Model → ℝ), (∀ p, ContDiff ℝ ∞ (χ p)) →
-          (∀ p, HasCompactSupport (χ p)) → (∀ p, tsupport (χ p) ⊆ Ω) →
-          let φ := fun _ : Unit => fun x => ξ (x-c)
-          let wave := fun _ : Unit => (d:ℝ)^2
-          let phase := materialIntegerPhase (Finsupp.single () (2:ℤ)) φ wave
-          let Q := markHessianForm (field.angular.hessian pt)
-            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
-          let chirp := markHessianForm (field.angular.hessian pt)
-            (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
-          let Xs := SchwartzMap Model (K →L[ℝ] ℂ)
-          let price := fun (A B : SchwartzMap Model ℂ) (u : Xs) =>
-            ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
-              C k l*(1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*
-                (1+gap⁻¹)*∑ i : Fin 2, ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ))
-                  (SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) u)
-          ∃ (src : Fin (L+1+1) → Xs) (A B : ℕ → SchwartzMap Model ℂ)
-            (a b : ℕ → SchwartzMap Model (StrongDual ℝ Model)),
-            src 0 = 0 ∧ B 0 = 0 ∧
-            (∀ y, A 0 y=scale*(physicalSchwartzChirp 2 0 chirp y*(Real.exp (-Q y y):ℂ))) ∧
-            (∀ (p : Fin (L+1)),
-              tsupport (src p.succ : Model → K →L[ℝ] ℂ) ⊆
-                (fun y : Model => c+(d:ℝ) • y) ⁻¹' tsupport (χ p.val)) ∧
-            (∀ (p : Fin (L+1)), p.val ≠ 0 → price (A p.val) (B p.val) (src p.castSucc)) ∧
-            (∀ (p : Fin (L+1)) y (q : K),
-              let x := c+(d:ℝ) • y
-              let κ := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
-              let v := ordinaryReturnCovectors c d β phase (A p.val) (B p.val) (a p.val) (b p.val)
-              (homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).1) x κ : ℂ)+
-                Complex.I*(homogeneousStress N₁.stress G (fun z => χ p.val z • (v z).2) x κ : ℂ) =
-                  phase x*((χ p.val x : ℂ)*src p.castSucc y q-src p.succ y q)) ∧
-            ∀ (p : Fin (L+1)) y (q : K), src p.succ y q =
-              -P.ordinaryDoubleKernelRemainder j c y t q d (A p.val) (B p.val) (a p.val) (b p.val) (χ p.val)
+          MaterialOrdinaryKernelSeriesVisitAt s C P j c hc t ε
 
 theorem exists_material_ordinary_kernel_uniform_series :
     ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
@@ -36646,8 +36665,11 @@ theorem exists_material_ordinary_kernel_uniform_series :
   intro floor cap lower upper
   obtain ⟨C,nn,buy⟩ := rate floor cap lower upper
   refine ⟨C,nn,?_⟩
-  intro Host law body F₁ chart σ₁ N₁ yc P std j c hc t ε pos sel paid G field pt ξ β K sym physical
-    tests pair U gap T sectionRead L d scale Ω op dom regG imm χ regχ compact held φ wave phase Q chirp Xs price
+  intro Host law body F₁ chart σ₁ N₁ yc P std j c hc t ε pos sel paid field₀ pt₀ ξ₀ K₀ sym physical₀
+    tests₀ T sectionRead
+  change MaterialOrdinaryKernelSeriesVisitAt s C P j c hc t ε
+  intro G field pt ξ β K physical tests pair U gap L d scale Ω op dom regG imm χ regχ compact held
+    φ wave phase Q chirp Xs price
   have phaseExp : phase = fun x => Complex.exp (Complex.I*(((2:ℝ)*ξ (x-c)/(d:ℝ)^2:ℝ):ℂ)) := by
     funext x
     have read := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
@@ -36719,6 +36741,127 @@ theorem exists_material_ordinary_kernel_series (floor cap : ℝ)
 
 #print axioms exists_material_ordinary_kernel_uniform_series
 #print axioms exists_material_ordinary_kernel_series
+
+/-- A residual that vanishes on the two left stresses of this very sample
+belongs to the range of the measured pencil. The existence of a temporary
+linear section is used only to witness membership, never to solve a visit. -/
+theorem MaterialHaarRoom.ordinary_left_annihilator_mem_range
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j)) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let A := mixedStressPencil N₁.stress (N₁.row c) (field.frequency pt)
+    let physical := field.angular.physical pt (field.inside c hc t)
+    let tests := fun i : Fin 2 => (⟨field.angular.left pt i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    finrank ℝ A.ker = 2 →
+    ∀ r : StrongDual ℝ (N₁.row c).ker, (∀ i, r (tests i) = 0) → r ∈ A.range := by
+  intro field pt A physical tests rank r annihilates
+  obtain ⟨T₀,right,_⟩ := P.pure_draw_complementary_section j c hc t rank
+  exact ⟨T₀ r,(right r).mp annihilates⟩
+
+/-- The original tape is built with the native range section on the same
+marked tube. The rectangle degrees and section norm are bought before the
+Gaussian envelope and before selecting the room, slot and angular node.
+The booked node supplies its marked coordinate and radial multiplier;
+this result neither chooses a second node nor assumes an operator bound.
+The constant rank used by the recurrence is read from the marked
+incidence on the original, unscaled angular point. -/
+theorem NativeMarkedCell.material_ordinary_kernel_series_on_tube
+    {A₀ P₀ J₀ ι₀ : Type*}
+    [NormedAddCommGroup A₀] [NormedSpace ℝ A₀] [CompleteSpace A₀]
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
+    [NormedAddCommGroup J₀] [NormedSpace ℝ J₀] [FiniteDimensional ℝ J₀]
+    [Fintype ι₀] [DecidableEq ι₀]
+    (cell : NativeMarkedCell 96 A₀ P₀ Model Vg (CriticalEmbedding.E qFrame) (Fin n))
+    (tensor : Vg ≃ₗ[ℝ] SymmetricSquare Model) (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (basis : Basis (Fin n) ℝ Model)
+    {C₀ : Vg →L[ℝ] CriticalEmbedding.E qFrame}
+    {D₀ : Model →L[ℝ] Vg →L[ℝ] CriticalEmbedding.E qFrame}
+    (source : NativeCubicCenter 96 tensor metric basis C₀ D₀ P₀ J₀ ι₀)
+    {μ : Measure (NativeMarkSource 96 cell.d)} {S : Set (NativeMarkSource 96 cell.d)}
+    {H : Set (A₀ × ((Vg →L[ℝ] CriticalEmbedding.E qFrame) ×
+      (Model →L[ℝ] Vg →L[ℝ] CriticalEmbedding.E qFrame)))}
+    (hH : IsCompact H) (hS : IsCompact S)
+    (works : ∀ w ∈ H, cell.works tensor metric basis source μ S w)
+    (smooth : cell.smoothOnGuard) (onto : ∀ w ∈ H, Function.Surjective w.2.1)
+    {ρ : ℝ} (hρ : ρ ∈ Icc 0 cell.scale) :
+    ∃ (reg : ℕ → ℕ → Finset (ℕ × ℕ)) (sectionFee : ℝ), 0 < sectionFee ∧
+      ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
+      ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ}
+        {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+        {yc : Model} (P : MaterialHaarRoom law body N₁ yc),
+        P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis →
+        N₁.stress = tensor → P.samplingRadius ≤ ρ →
+        ∀ (j : Fin P.count) (c : Model) (hc : c ∈ P.window)
+          (stem : A₀) (node : body (P.sheet j) (P.arity j) → S)
+          (t : body (P.sheet j) (P.arity j)) (a : ℝ), 1 ≤ a →
+        let w := (stem,(N₁.row c,fderiv ℝ N₁.row c))
+        let p := (w,cell.sectionPoint w+P.samplingRadius • (node t).val)
+        let field := P.original j
+        let pt := (c,field.offset c+P.samplingRadius • t.val)
+        let ξ := field.frequency pt
+        w ∈ H → ξ = a • source.chart (1,cell.angle p) →
+        ∀ {ε : ℝ}, 0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
+        P.PolynomialGaussianBounds P.samplingRadius floor cap →
+        ‖mixedStressRangeSection N₁.stress (N₁.row c) ξ‖ ≤ a⁻¹*sectionFee ∧
+          MaterialOrdinaryKernelSeriesVisitAt reg C P j c hc t ε := by
+  obtain ⟨reg,tape⟩ :=
+    exists_material_ordinary_kernel_uniform_series (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+  obtain ⟨sectionFee,hfee,nativeBound⟩ :=
+    cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
+      tensor metric basis source hH hS works smooth onto hρ
+  refine ⟨reg,sectionFee,hfee,?_⟩
+  intro floor cap lower upper
+  obtain ⟨C,nn,run⟩ := tape floor cap lower upper
+  refine ⟨C,nn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P std stress fit j c hc stem node t a ha w p field pt ξ hw read
+    ε pos separated paid
+  have scale : P.samplingRadius ∈ Icc 0 ρ := ⟨P.radius_pos.le,fit⟩
+  have normBound := nativeBound w hw P.samplingRadius scale (node t).val (node t).property a ha
+  change ‖mixedStressRangeSection tensor (N₁.row c) (a • source.chart (1,cell.angle p))‖ ≤
+    a⁻¹*sectionFee at normBound
+  rw [←stress,←read] at normBound
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,incidence,fiber⟩ := works w hw
+  have guard : p ∈ cell.guard :=
+    (fiber P.samplingRadius P.radius_pos (fit.trans hρ.2)).1 (node t).property
+  obtain ⟨angleIn,_,invRead⟩ := incidence p guard
+  let ζ : StrongDual ℝ Model := source.chart (1,cell.angle p)
+  have rankZero : finrank ℝ (mixedStressPencil tensor (N₁.row c) ζ).ker = 2 :=
+    ((invRead (cell.angle p) angleIn).mpr rfl).1
+  have projected : projectedMixedStressPencil tensor (N₁.row c) (a • ζ) =
+      a • projectedMixedStressPencil tensor (N₁.row c) ζ := by
+    unfold projectedMixedStressPencil
+    rw [(ambientMixedAngularPencil tensor).map_smul a ζ]
+    exact ContinuousLinearMap.comp_smul _ _ _
+  have nonzero : a ≠ 0 := (zero_lt_one.trans_le ha).ne'
+  have ker :
+      (mixedStressPencil tensor (N₁.row c) (a • ζ)).ker =
+      (mixedStressPencil tensor (N₁.row c) ζ).ker := by
+    rw [←projectedMixedStressPencil_ker,←projectedMixedStressPencil_ker,projected]
+    ext u
+    change a • (projectedMixedStressPencil tensor (N₁.row c) ζ u) = 0 ↔
+      projectedMixedStressPencil tensor (N₁.row c) ζ u = 0
+    simp [smul_eq_zero,nonzero]
+  have rank : finrank ℝ (mixedStressPencil N₁.stress (N₁.row c) ξ).ker = 2 := by
+    rw [stress,read]
+    change finrank ℝ (mixedStressPencil tensor (N₁.row c) (a • ζ)).ker = 2
+    rw [ker]
+    exact rankZero
+  let T := mixedStressRangeSection N₁.stress (N₁.row c) ξ
+  refine ⟨normBound,run P std j c hc t pos separated paid T ?_⟩
+  intro r zero
+  exact apply_mixedStressRangeSection N₁.stress (N₁.row c) ξ r
+    (P.ordinary_left_annihilator_mem_range j c hc t rank r zero)
+
+#print axioms MaterialHaarRoom.ordinary_left_annihilator_mem_range
+#print axioms NativeMarkedCell.material_ordinary_kernel_series_on_tube
 
 /-- Reprojecting the frozen test formed from the live kernel vector has an
 error with two vanishing factors, the change of projection and of original row. -/
