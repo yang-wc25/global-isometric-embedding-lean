@@ -44942,6 +44942,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
   obtain ⟨R,E₀,width,bumps,bandAdmitted,_,rest⟩:=reached stage state standard initial exit low phase wave
   exact ⟨R,E₀,width,bumps,bandAdmitted,rest⟩
 
+/-- The smooth reference read by the density flight is the literal terminal
+map of those same paid doors, widths, and named axes. -/
+noncomputable def OriginalInstalledHeight.native_return_reference
+    (paid : OriginalInstalledHeight (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)) :
+    {F:M→Target // ContMDiff IM 𝓘(ℝ,Target) ∞ F} :=
+  ⟨Fout,paid.1⟩
+
 section DensityStageWindows
 
 

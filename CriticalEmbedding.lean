@@ -16806,6 +16806,7 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
     (max (grade k) (quarticFeedbackSourceOrder (grade k) (nativeGridFeedbackDepth n k) 0))
   fun (paidOrder:∀k,nativeRetunedHistoryOrder (par k) (levelsPos k) (terminal k) 1≤angleOrder k)
       (paidDegree:∀k,⌈6/CriticalEmbedding.Feedback.stepExponent (par k) (levels k)⌉₊≤degreeAt k)
+      (observerPaid:∀k,nativeRetunedInstalledObserver (M:=M) S qFrame (par k) (levelsPos k) (grade k)≤observer k)
       (gap:∀k,12*(n:ℝ)*((par k).β+(par k).β+(par k).β) <
         min ((par k).η-(par k).β) ((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β)) =>
     let L₀:=flight.choose
@@ -16904,6 +16905,9 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
         let fee:=chargeAt.choose
         let installed:=chargeAt.choose_spec.2 A activeA
         let graph:=installed.choose_spec.2.choose_spec
+        let μ:=A*totalRatio τ t
+        have μpos:0<μ:=graph.choose_spec.choose
+        have μunit:μ≤1:=graph.choose_spec.choose_spec.choose
         let slope:=graph.choose_spec.choose_spec.choose_spec
         let windows:=slope.2
         let atScale:=fun (requested:ℝ) (requestedPos:0<requested) =>
@@ -16915,6 +16919,8 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
           let terminalWidth:=scales.choose_spec.choose_spec.choose
           let terminalRun:=scales.choose_spec.choose_spec.choose_spec.2.2.2.2.2
           let nativeRun:=terminalRun.2
+          let installedHeight:=nativeRun.choose_spec.choose_spec.choose
+          let reference:=OriginalInstalledHeight.native_return_reference installedHeight
           let saved:=nativeRun.choose_spec.choose_spec.choose_spec.2
           let starts:=saved.choose_spec.2
           let rowBill:=starts.choose_spec.2.2
@@ -16928,27 +16934,34 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
           let slow:=baseline.2.choose
           let joint:=baseline.2.choose_spec.choose
           let claim:=baseline.2.choose_spec.choose_spec.2
-          let late:=fun (k:ℕ) (_later:k≠0) =>
+          let observerRow := fun k:ℕ => (⟨rowFee k,baseline.1.2.2 k⟩:{fee:ℝ//0≤fee})
+          let quoteFor:=fun k:ℕ=>fun row:{fee:ℝ//0≤fee} =>
             let buy:=OriginalTerminalTemplates.Anchors.WeakMaterialQuote.prepay_scheduled_receiver_from_observer
               installedBank quote law cash native dual gridBasis rPos positive geometry chosen.block L₀ α₀ room
-              roomData.2.1 (observer k) (rowFee k) (baseline.1.2.2 k)
-            let ordered:=buy (stage:=k) (rawRates k) (primary k) (countLoss k) (hprimary k) (lossPaid k)
+              roomData.2.1 (observer k) row.val row.property
+            buy (stage:=k) (rawRates k) (primary k) (countLoss k) (hprimary k) (lossPaid k)
               (bookFee k) (bookFeeOne k) (∑ o:L,Fintype.card (installedBank.Label o true)) (slots k)
               (levels k) (levelsPos k) (depthPaid k) (chosenData.1.prices k).1 (chosenData.1.prices k).2.1
               degreeAt angleOrder coord angleFee angularData.1 (paidOrder k) (paidDegree k)
-            let a₁:=ordered.choose_spec
-            let a₂:=a₁.choose_spec
-            let a₃:=a₂.choose_spec
-            let a₄:=a₃.choose_spec
-            let a₅:=a₄.choose_spec
-            let a₆:=a₅.choose_spec
-            let a₇:=a₆.choose_spec
-            let a₈:=a₇.choose_spec
-            let a₉:=a₈.choose_spec
-            let a₁₀:=a₉.choose_spec
-            let lateEntry:=a₁₀.choose
-            (lateEntry, ordered.choose, a₁.choose, a₂.choose, a₃.choose, a₄.choose, a₅.choose, a₆.choose,
-              a₇.choose, a₈.choose, a₉.choose, PLift.up a₁₀.choose_spec)
+          let ticket:=fun k:ℕ=>fun row:{fee:ℝ//0≤fee} =>
+            let ordered:=quoteFor k row
+            let a1:=ordered.choose_spec
+            let a2:=a1.choose_spec
+            let a3:=a2.choose_spec
+            let a4:=a3.choose_spec
+            let a5:=a4.choose_spec
+            let a6:=a5.choose_spec
+            let a7:=a6.choose_spec
+            let a8:=a7.choose_spec
+            let a9:=a8.choose_spec
+            let a10:=a9.choose_spec
+            (a10.choose, ordered.choose, a1.choose, a2.choose, a3.choose, a4.choose, a5.choose, a6.choose,
+              a7.choose, a8.choose, a9.choose, PLift.up a10.choose_spec)
+          let late:=fun (k:ℕ) (_later:k≠0)=>ticket k (observerRow k)
+          have rowBorn : observerRow 0=⟨max 1 (tol+quote.Kfast+quote.η),zero_le_one.trans (le_max_left _ _)⟩:=
+            Subtype.ext baseline.1.1
+          have entryBorn : (ticket 0 (observerRow 0)).1=entry:=
+            congrArg (fun row=> (ticket 0 row).1) rowBorn
           let ceiling:=fun k:ℕ=>if born:k=0 then (entry:ℝ) else ((late k born).1:ℝ)
           have ceilingPos (k:ℕ):0<ceiling k:=by
             dsimp only [ceiling]
@@ -17015,11 +17028,112 @@ noncomputable def OriginalRadialDensityObserverFlightAtAngularOrder.spend_native
                 (fun i=>pieces.2.2.2.1 i.val)
                 (by simpa only [reserveEq] using (radial.1 k).2.2.2) halo invOne chartPaid
                 ⟨entered.2.1,entered.2.2.1,wEq ▸ entered.2.2.2.1,entered.2.2.2.2.2⟩
-              (R, partition, u, halo, PLift.up (And.intro (admitted k state first exit)
-                (And.intro pieces (And.intro entered paid))))
+              let own:=fun x:M=>nativeRooms.chart (selected.choose x)
+              let high:=max
+                (quarticFeedbackOrder (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k))
+                (observer k+514)
+              have sourceAt (x:M):PhysicalCorrectionOrderAt atlas centers terminalWidth chosen.block g
+                  reference.val μ L₀ α₀ room k high state:=pieces.2.2.2.2.2.1 x
+              have analyticAt (x:M):PhysicalAnalyticState atlas centers terminalWidth chosen.block g
+                  reference.val μ L₀ α₀ room k state:=(sourceAt x).1
+              have fitWidth:(u:ℝ)≤state.width*state.amplitude^(chosen.block k).ε:=wEq ▸ held.2.1
+              have uUnit:(u:ℝ)≤1:=fitWidth.trans
+                ((mul_le_of_le_one_right state.width_pos.le
+                  (Real.rpow_le_one state.positive.le state.small.le (chosen.block k).ε_pos.le)).trans state.width_le_one)
+              have layoutAt (x:M):(R x).radius=32*(u:ℝ) ∧
+                  (R x).packet.window=Metric.ball (R x).center (128*(u:ℝ)) ∧
+                  (R x).active⊆(physicalMixedSite atlas geometry centers terminalWidth small (chosen.block k) g
+                    reference.val reference.property μ μpos μunit k (par k).β (par k).beta_pos.le
+                    (par k).fine_width state phase wave).obs (own x):=by
+                refine ⟨roomRadius x,?_,(held.2.2 x).2.2.1⟩
+                rw [←wEq,(held.2.2 x).2.1]
+                congr 2 <;> ring
+              have traceAt (x:M):OriginalRadialRoomTrace (δ₁:=δ₁) installedBank (R x) true true:=
+                (pieces.2.2.2.2.1 x).1
+              have rows (i:↥partition.labels):PurchasedNormalRowBounds (R i.val).normal met (observer k)
+                  (R i.val).packet.window (128*(u:ℝ)) (rowFee k) (inverseFee k):=by
+                rw [←wEq]
+                convert (pieces.2.2.2.2.2.2.1 i.val).1 using 1 <;> ring
+              have stdAt (standardBasis:eb=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) (i:↥partition.labels):
+                  (R i.val).packet.basis=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis:=
+                (OriginalRadialRoomTrace.basis_eq (anchors:=installedBank)
+                  (OriginalRadialRoomTrace.forget_section (anchors:=installedBank) (traceAt i.val))).trans standardBasis
+              let sample:=pieces.2.2.2.2.2.2.2.choose_spec.1
+              let layoutRead:=And.intro fitWidth (And.intro uUnit (And.intro layoutAt
+                (And.intro traceAt (And.intro rows (And.intro stdAt sample)))))
+              let prepaid:=ticket k (observerRow k)
+              have tapeEntered : h≤(prepaid.1:ℝ):=by
+                by_cases born:k=0
+                · subst k
+                  dsimp only [prepaid]
+                  rw [entryBorn]
+                  simpa only [ceiling,dif_pos rfl] using admitted 0 state first exit
+                · exact (admitted k state first exit).trans_eq (dif_neg born)
+              let tapeLedger:=prepaid.2.2.2.2.2.2.2.2.2.2.2.down
+              let m:=grade k
+              let ℓ:=2*nativeGridFeedbackDepth n k+1
+              let J:=max (8*(m+1)) (nativeRetunedFirstReceiverRequest (par k) (levelsPos k) m)
+              let pTail:=registeredRoomThinMoments k (ℓ+1) (par k).β ((par k).η+7*(blockExponent k/5120))
+              let request:=ordinaryNativeProfileLadder
+                (ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame)
+                (ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame)
+              let profileGrade:=fun q:ℕ=>historyProfileOrder request pTail (J+1) (ℓ+1-q)
+              let need:=historyProfileOrder request pTail (J+1) (ℓ+2)
+              let profileEnter:=prepaid.2.2.2.2.2.2.2.2.2.2.1
+              let fee:=prepaid.2.2.1
+              let solution:=prepaid.2.2.2.1
+              let initial:=prepaid.2.1
+              let projectFee:=prepaid.2.2.2.2.2.2.1
+              let derivativeFee:=prepaid.2.2.2.2.2.2.2.1
+              let testFee:=prepaid.2.2.2.2.2.2.2.2.1
+              have angle:(par k).η<blockExponent k/400000:=
+                (nativeRegisteredTwoTierAngularBounds n k m (countLoss k)).2.2.1
+              have lowerSlow:8*(m+1)≤J:=le_max_left _ _
+              have mTerminal : m≤profileGrade (ℓ+1):=by
+                simp only [profileGrade,Nat.sub_self,historyProfileOrder]
+                omega
+              have mNeed:m≤need:=mTerminal.trans
+                ((ordinary_native_profile_ladder_paid
+                  (ordinaryEarlyInverseRequest (n:=n) (M:=M) S qFrame)
+                  (ordinaryEarlyActionRequest (n:=n) (M:=M) S qFrame) pTail (J+1) (ℓ+1)).1 (ℓ+1))
+              have observerFit:need+2≤observer k:=
+                (le_max_left (nativeRetunedSpatialObserver (M:=M) S qFrame (par k) (levelsPos k) m)
+                  (nativeRetunedBirthDemandOrder (par k) (levelsPos k) m)).trans (observerPaid k)
+              have stageFit:nativeRetunedInstalledObserver (M:=M) S qFrame (par k) (levelsPos k) m≤high:=
+                ((observerPaid k).trans (Nat.le_add_right _ _)).trans (le_max_right _ _)
+              have profileOK:h≤(profileEnter:ℝ):=tapeEntered.trans tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+              let invoice0:=(quote.densityObserverTariffs law cash (observer k)).2.2
+              have invoiceEq:inverseFee k=invoice0:=(baseline.1.2.1 law cash k).2
+              let αCost:=fun j=>materialNativeAmplitudePrice atlas geometry j
+              let gramFee:=native.choose_spec.choose
+              let cap:=radialMaterialValueFee n r quote.gaussianValue
+              have damping:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+              let proved:=tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 centers terminalWidth small g reference.val reference.property μ μpos μunit
+              let part:=paid.choose_spec.choose_spec
+              let bankQ:=part.2.2.choose_spec.2.2
+              let packets:=bankQ.choose
+              let readTape:=fun (x:M) (standardBasis:eb=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis) =>
+                OriginalTerminalTemplates.Anchors.ScheduledChargedProfileRead.onHistoryFrozenTapeArrays installedBank
+                  gramFee αCost quote.λ cap damping (levelsPos k) (par k) m J profileGrade need pTail angle lowerSlow
+                  mNeed mTerminal (rowFee k) invoice0 atlas geometry centers terminalWidth small chosen.block g
+                  reference.val reference.property μ L₀ α₀ room μpos μunit roomData.2.1 initial fee solution profileEnter
+                  positive tapeLedger.2.2.2.2.2.2.2.2.2.1 tapeLedger.2.2.2.2.2.2.2.2.2.2.1 proved.1 state phase wave (analyticAt x) profileOK
+                  high ((observerFit.trans (Nat.le_add_right _ _)).trans (le_max_right _ _)) (sourceAt x)
+                  projectFee derivativeFee testFee (tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h state.positive tapeEntered)
+                  (tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 terminalWidth) tapeLedger.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+                  own R partition traceAt u uUnit rfl layoutAt (wEq ▸ held.1) (observer k) observerFit
+                  (fun i=>invoiceEq ▸ rows i) shapeOrder (degreeAt k) (slots k) paid.choose paid.choose_spec.choose
+                  packets halo entered.2.2.1 bankQ.choose_spec.1 (stdAt standardBasis)
+                  (fun i=>by simpa only [(R i.val).sample_eq] using (sample i.val).2.1)
+                  (fun i=>(sample i.val).1) (pieces.2.2.1 shapeOrder (blockExponent k) (Or.inl rfl)) fitWidth le_rfl
+              let originAt := fun (x:M) =>
+                proved.2 state phase wave high stageFit (sourceAt x) standard tapeEntered
+              let stateRead:=And.intro (admitted k state first exit) (And.intro pieces (And.intro entered paid))
+              (R, partition, u, halo, PLift.up stateRead, PLift.up (And.intro sourceAt (And.intro analyticAt layoutRead)),
+                readTape, originAt)
             (caps, atState, PLift.up (And.intro small (And.intro reached admitted)))
           (base, widths, pulse, terminalWidth, rowFee, inverseFee, bill, unit, slow, joint, late, ceiling, selected.choose,
-            atCenters, PLift.up (And.intro terminalRun baseline.1))
+            atCenters, reference, PLift.up (And.intro μpos (And.intro μunit (And.intro terminalRun baseline.1))))
         (held, τ, t, A, fee, atScale, PLift.up installed)
       (h₀, atGraph, PLift.up (And.intro paidToTape launched))
     let ticket:=(bought.choose, q₁.choose, q₂.choose, q₃.choose, q₄.choose, q₅.choose, q₆.choose,
