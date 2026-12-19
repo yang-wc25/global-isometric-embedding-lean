@@ -49,6 +49,7 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoBandSplitWithGerm
@@ -56,6 +57,13 @@ open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2TwoScale
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance sabDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance sabDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance sabChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance sabChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)

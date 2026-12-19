@@ -1,4 +1,3 @@
-import CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourthBridge
 import CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 import CriticalEmbedding.Feedback.HistoryFineReturnRead
 
@@ -57,7 +56,6 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
-open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -1000,16 +998,6 @@ theorem enlargedBand0HighOrderModeRate_eq_pre
       ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates cost t
       R_harm J₂ fixed growth mixedRate := rfl
 
-/-- Exact definitional identification: setting `L_std := ((bookₛ cost₁).1 2).loss` makes
-`coarseFourthTightLoss L_std` literally equal `twoTierTightLoss ... cost₁`, and
-`coarseFourthTightScale h δ τ L_std` literally equal `Neon2DrivenPhaseClosure`'s `A_tight`! -/
-theorem twoTier_coarseFourthTightScale_eq (cost₁ : NativeGridSeedCosts) (h δ τ : ℝ) :
-    let L_std := ((bookₛ cost₁).1 2).loss
-    coarseFourthTightLoss L_std = twoTierTightLoss (q := q) j β basis atlas win r m₀ rawRates cost₁ ∧
-    coarseFourthTightScale h δ τ L_std =
-      δ ^ (-3 : ℝ) * h ^ (-2 * ((twoTierTightLoss (q := q) j β basis atlas win r m₀ rawRates cost₁ : ℝ≥0) : ℝ) * τ) := by
-  exact ⟨rfl, rfl⟩
-
 /-- **Zero-`J₂`-Growth Fourth-Order Gram Loss Bound**:
 For ANY `J₂ : ℕ`, if Band-0 high-order rates `P₁, P₂, P₃` have losses bounded by
 `((bookₛ cost₁).2 0).loss`, `((bookₛ cost₁).2 1).loss`, and `((bookₛ cost₁).2 2).loss`, then
@@ -1020,7 +1008,12 @@ theorem twoTier_highOrder_gram_loss_le (cost₁ : NativeGridSeedCosts) (J₂ : �
     (h2 : P₂.loss ≤ ((bookₛ cost₁).2 1).loss)
     (h3 : P₃.loss ≤ ((bookₛ cost₁).2 2).loss) :
     (quarticGramSeedRate J₂ P₁ P₂ P₃ 2).loss ≤ ((bookₛ cost₁).1 2).loss := by
-  rw [quarticGramSeedRate_loss_eq]
+  have hgram :
+      (quarticGramSeedRate J₂ P₁ P₂ P₃ 2).loss =
+        max (max (P₁.loss + P₃.loss) (P₃.loss + P₁.loss)) (P₂.loss + P₂.loss) := by
+    change max (max ((0 + P₁.loss) + P₃.loss) ((0 + P₃.loss) + P₁.loss)) ((0 + P₂.loss) + P₂.loss) = _
+    simp only [zero_add]
+  rw [hgram]
   have hS2 : ((bookₛ cost₁).1 2).loss =
       max (((bookₛ cost₁).2 0).loss + ((bookₛ cost₁).2 2).loss)
           (((bookₛ cost₁).2 1).loss + ((bookₛ cost₁).2 1).loss) := by
@@ -1053,7 +1046,6 @@ end TwoTierIdentification
 #print axioms enlarged_band0_highOrder_return_modeVelocityWindow
 #print axioms enlarged_history_fine_return_loss
 #print axioms enlargedBand0HighOrderModeRate_loss_le
-#print axioms twoTier_coarseFourthTightScale_eq
 #print axioms twoTier_highOrder_gram_loss_le
 
 end CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
