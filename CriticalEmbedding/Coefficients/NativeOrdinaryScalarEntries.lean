@@ -1,8 +1,9 @@
-import CriticalEmbedding.Coefficients.NativeOrdinaryElectedSnd
+import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
+import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 
-/-! The two elected Gaussian tables on the physical high-group kernel.
-This leaf computes both contraction tables on the original physical mark,
-without opening the Schur reserve or constructing a second output basis. -/
+/-! Pure scalar linearity of the elected position and velocity entry readings.
+Exposes only `ℝ`-valued linearity equations so downstream callers never carry
+nested `ContinuousLinearMap` operator-norm towers across module boundaries. -/
 
 noncomputable section
 set_option synthInstance.maxSize 4096
@@ -96,21 +97,13 @@ section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
-set_option diagnostics true
-set_option diagnostics.threshold 40
 set_option maxHeartbeats 120000
-private abbrev covNorm : NormedAddCommGroup Cov :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private abbrev covSpace : NormedSpace ℝ Cov :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance 2500] covNorm covSpace
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.gaussianLeftTensor MaterialKernelPatch.gaussianNormalRead
-  MaterialKernelPatch.movingGaussianMatrices MaterialKernelPatch.openedReadTables
-  originalOpeningRiesz cubicKernelCoordinatesEquiv physicalFastCovector
-  openingReadTable
+  MaterialKernelPatch.gaussianNormalRead originalOpeningRiesz
+  cubicKernelCoordinatesEquiv physicalFastCovector
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -125,79 +118,68 @@ local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 
-open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-open scoped ComplexOrder Matrix.Norms.Elementwise
-
-/-- One pair of multilinear maps simultaneously represents the 96 original
-high-group columns and every two-column reading along the opening.
-The normal coefficient is evaluated at the current angular covector. -/
-theorem MaterialKernelPatch.ordinary_elected_tables
-    (q : Parameter) (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
+/-- Scalar bilinear/trilinear laws of the physical position and velocity entry
+readings, derived once from `opening_gaussian_entries` with matching `2100`
+instances so no caller ever needs to unify `ContinuousLinearMap` towers. -/
+theorem MaterialKernelPatch.opening_entries_scalar_linear
     (p : Parameter) (x : ChartSpace) (hx : (p,x) ∈ P.rawSource)
     (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
     (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (y : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ y).1.1)
-    (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
-    (u : Cov) (right : Fin 2 → Cov)
-    (left : Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker) :
+    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1)) :
     let Y := CubicKernelCoordinates (Module.Dual ℝ (AtCompression p x hx imm).ker)
     let R := originalOpeningRiesz (Forms b P (MarkAt p x)) (AtCompression p x hx imm)
-    let vec (i : Fin 96) := P.varyingStressEquiv b q a ha p x hx imm
-      ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm (left i))
-    let ref : Fin 96 → Y := fun i => R (vec i)
-    let pair := P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right left
-    ∃ (X : Fin n → Cov →L[ℝ] Y →L[ℝ] ℝ) (V : Fin n → Cov →L[ℝ] Cov →L[ℝ] Y →L[ℝ] ℝ),
-      (∀ ν : Fin 2, openingReadTable (I := Fin n) (K := Fin 96) (Y := Y) (A := Cov) X right ref (Pi.single ν 1) = pair.1 ν ∧
-        openingReadTable (I := Fin n) (K := Fin 96) (Y := Y) (A := Cov) (fun i => V i u) right ref (Pi.single ν 1) = pair.2 ν) ∧
-      ∀ (ξ : Cov) (r : Fin 2 → Cov) (l : Fin 2 → Y),
-        let tab := P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l
-        openingReadTable (I := Fin n) (K := Fin 2) (Y := Y) (A := Cov) X r l = tab.1 ∧
-          openingReadTable (I := Fin n) (K := Fin 2) (Y := Y) (A := Cov) (fun i => V i ξ) r l = tab.2 := by
-  intro Y R vec ref pair
-  let k := μ x
-  let cot := P.cotangentReindex (MarkAt p x)
-    (P.within_support (materialRawDecode (n := n) p,x) hx)
-  let T (y : Y) := (P.intrinsicStressAtMark b p x hx imm (R.symm y)).val
-  let row (i : Fin n) (v : Cov) (Q : Old k.1.1) :=
-    (basis x).coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 Q (cot v))
-  let speed (i : Fin n) (ξ v : Cov) (Q : Old k.1.1) :=
-    physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
-      (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
-      (P.gaussianNormalRead p x hx names (normal x) ξ v) (basis x i)
-  have entries : ∃ (X : Fin n → Cov →L[ℝ] Y →L[ℝ] ℝ) (V : Fin n → Cov →L[ℝ] Cov →L[ℝ] Y →L[ℝ] ℝ),
-      ∀ (i : Fin n) (ξ v : Cov) (l : Y),
-        X i v l = row i v (T l) ∧ V i ξ v l = speed i ξ v (T l) := by
-    obtain ⟨X₀, V₀, h₀⟩ := P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x)
-    have hf₀ : ∀ i v l, X₀ i v l = row i v (T l) := fun i v l => (h₀ i 0 v l).1
-    have hg₀ : ∀ i ξ v l, V₀ i ξ v l = speed i ξ v (T l) := fun i ξ v l => (h₀ i ξ v l).2
-    refine OrdinarySpectrumWindow.rebuild_bilinear_trilinear (fun i v l => row i v (T l))
-      (fun i ξ v l => speed i ξ v (T l)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · intro i u₁ u₂ l; rw [← hf₀, ← hf₀, ← hf₀, (X₀ i).map_add]; rfl
-    · intro i c u l; rw [← hf₀, ← hf₀, (X₀ i).map_smul]; rfl
-    · intro i u l₁ l₂; rw [← hf₀, ← hf₀, ← hf₀, (X₀ i u).map_add]
-    · intro i c u l; rw [← hf₀, ← hf₀, (X₀ i u).map_smul]; rfl
-    · intro i ξ₁ ξ₂ v l; rw [← hg₀, ← hg₀, ← hg₀, (V₀ i).map_add]; rfl
-    · intro i c ξ v l; rw [← hg₀, ← hg₀, (V₀ i).map_smul]; rfl
-    · intro i ξ v₁ v₂ l; rw [← hg₀, ← hg₀, ← hg₀, (V₀ i ξ).map_add]; rfl
-    · intro i c ξ v l; rw [← hg₀, ← hg₀, (V₀ i ξ).map_smul]; rfl
-    · intro i ξ v l₁ l₂; rw [← hg₀, ← hg₀, ← hg₀, (V₀ i ξ v).map_add]
-    · intro i c ξ v l; rw [← hg₀, ← hg₀, (V₀ i ξ v).map_smul]; rfl
-  exact OrdinarySpectrumWindow.common_tables_eq (I := Fin n) (K := Fin 96) (A := Cov)
-    (Y := Y) (S := Old k.1.1) T row speed u right ref
-    (fun t => P.gaussianLeftTensor b q a ha imm p x hx (left t))
-    pair.1 pair.2
-    (fun ξ r l => (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).1)
-    (fun ξ r l => (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).2)
-    (fun t => P.ordinary_original_tensor b q a ha p x hx imm (left t))
-    entries
-    (fun ν => P.elected_pair_fst_eq b q a ha p x hx imm names normal basis u right left ν)
-    (fun ν => P.elected_pair_snd_eq b q a ha p x hx imm names normal basis u right left ν)
-    (fun ξ r l => P.elected_opened_fst_eq b p x hx imm names normal basis ξ r l)
-    (fun ξ r l => P.elected_opened_snd_eq b p x hx imm names normal basis ξ r l)
+    let k := μ x
+    let cot := P.cotangentReindex (MarkAt p x)
+      (P.within_support (materialRawDecode (n := n) p,x) hx)
+    let T (y : Y) := (P.intrinsicStressAtMark b p x hx imm (R.symm y)).val
+    let row (i : Fin n) (v : Cov) (l : Y) :=
+      basis.coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 (T l) (cot v))
+    let speed (i : Fin n) (ξ v : Cov) (l : Y) :=
+      physicalFastCovector «D» raw z sf d ds δ C code k.1.1 (T l) k.2
+        (gaussianValueColumn (f := f) ord radius B k p) names normal
+        (P.gaussianNormalRead p x hx names normal ξ v) (basis i)
+    (∀ i u₁ u₂ l, row i (u₁ + u₂) l = row i u₁ l + row i u₂ l) ∧
+    (∀ i (c : ℝ) u l, row i (c • u) l = c * row i u l) ∧
+    (∀ i u l₁ l₂, row i u (l₁ + l₂) = row i u l₁ + row i u l₂) ∧
+    (∀ i (c : ℝ) u l, row i u (c • l) = c * row i u l) ∧
+    (∀ i ξ₁ ξ₂ v l, speed i (ξ₁ + ξ₂) v l = speed i ξ₁ v l + speed i ξ₂ v l) ∧
+    (∀ i (c : ℝ) ξ v l, speed i (c • ξ) v l = c * speed i ξ v l) ∧
+    (∀ i ξ v₁ v₂ l, speed i ξ (v₁ + v₂) l = speed i ξ v₁ l + speed i ξ v₂ l) ∧
+    (∀ i (c : ℝ) ξ v l, speed i ξ (c • v) l = c * speed i ξ v l) ∧
+    (∀ i ξ v l₁ l₂, speed i ξ v (l₁ + l₂) = speed i ξ v l₁ + speed i ξ v l₂) ∧
+    (∀ i (c : ℝ) ξ v l, speed i ξ v (c • l) = c * speed i ξ v l) := by
+  intro Y R k cot T row speed
+  obtain ⟨X₀, V₀, h₀⟩ := P.opening_gaussian_entries b hf p x hx imm names normal basis
+  have hf₀ : ∀ i v l, X₀ i v l = row i v l := fun i v l => (h₀ i 0 v l).1
+  have hg₀ : ∀ i ξ v l, V₀ i ξ v l = speed i ξ v l := fun i ξ v l => (h₀ i ξ v l).2
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i u₁ u₂ l
+    rw [← hf₀, ← hf₀, ← hf₀, (X₀ i).map_add, ContinuousLinearMap.add_apply]
+  · intro i c u l
+    rw [← hf₀, ← hf₀, (X₀ i).map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  · intro i u l₁ l₂
+    rw [← hf₀, ← hf₀, ← hf₀, (X₀ i u).map_add]
+  · intro i c u l
+    rw [← hf₀, ← hf₀, (X₀ i u).map_smul, smul_eq_mul]
+  · intro i ξ₁ ξ₂ v l
+    rw [← hg₀, ← hg₀, ← hg₀, (V₀ i).map_add, ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.add_apply]
+  · intro i c ξ v l
+    rw [← hg₀, ← hg₀, (V₀ i).map_smul, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.smul_apply, smul_eq_mul]
+  · intro i ξ v₁ v₂ l
+    rw [← hg₀, ← hg₀, ← hg₀, (V₀ i ξ).map_add, ContinuousLinearMap.add_apply]
+  · intro i c ξ v l
+    rw [← hg₀, ← hg₀, (V₀ i ξ).map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  · intro i ξ v l₁ l₂
+    rw [← hg₀, ← hg₀, ← hg₀, (V₀ i ξ v).map_add]
+  · intro i c ξ v l
+    rw [← hg₀, ← hg₀, (V₀ i ξ v).map_smul, smul_eq_mul]
 
 end MaterialPatchProofs
 
-#print axioms MaterialKernelPatch.ordinary_elected_tables
+#print axioms MaterialKernelPatch.opening_entries_scalar_linear
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

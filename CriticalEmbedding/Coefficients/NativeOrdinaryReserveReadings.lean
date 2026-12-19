@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeGroupOpeningReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryCommonTables
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
 
 /-!
@@ -163,6 +164,79 @@ theorem reserve_of_physical_opening
   obtain ⟨_,_,_,inPlane,gauge,positive,rights,rightAll,leftAll,sur,two⟩ := hy
   exact hyTest _ ⟨inPlane,gauge,positive,two nz,rights,rightAll,leftAll,sur⟩
 
+/-- Scalar-entry wrapper around `reserve_of_physical_opening`.
+Rebuilds the bilinear/trilinear operator tables inside this low-parameter module
+so callers with large context never mention `openingReadTable` or nested
+`ContinuousLinearMap` towers. -/
+theorem reserve_of_physical_opening_from_scalar
+    (injective : Injective nat)
+    (opened : physicalOpeningReadings W C cot nat polar squareRead plane p u τ sign r₀ selected)
+    (pair : (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ))
+    (tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows)
+    {S : Type*} (read : Y → S) (row : I → X → S → ℝ) (speed : I → X → X → S → ℝ)
+    (original : Fin 96 → S)
+    (same : ∀ t, read (R (selected t)) = original t)
+    (hlin :
+      (∀ i u₁ u₂ l, row i (u₁ + u₂) (read l) = row i u₁ (read l) + row i u₂ (read l)) ∧
+      (∀ i (c : ℝ) u l, row i (c • u) (read l) = c * row i u (read l)) ∧
+      (∀ i u l₁ l₂, row i u (read (l₁ + l₂)) = row i u (read l₁) + row i u (read l₂)) ∧
+      (∀ i (c : ℝ) u l, row i u (read (c • l)) = c * row i u (read l)) ∧
+      (∀ i ξ₁ ξ₂ v l, speed i (ξ₁ + ξ₂) v (read l) = speed i ξ₁ v (read l) + speed i ξ₂ v (read l)) ∧
+      (∀ i (c : ℝ) ξ v l, speed i (c • ξ) v (read l) = c * speed i ξ v (read l)) ∧
+      (∀ i ξ v₁ v₂ l, speed i ξ (v₁ + v₂) (read l) = speed i ξ v₁ (read l) + speed i ξ v₂ (read l)) ∧
+      (∀ i (c : ℝ) ξ v l, speed i ξ (c • v) (read l) = c * speed i ξ v (read l)) ∧
+      (∀ i ξ v l₁ l₂, speed i ξ v (read (l₁ + l₂)) = speed i ξ v (read l₁) + speed i ξ v (read l₂)) ∧
+      (∀ i (c : ℝ) ξ v l, speed i ξ v (read (c • l)) = c * speed i ξ v (read l)))
+    (hp₁ : ∀ ν, Matrix.of (fun i t => row i (r₀ ν) (original t)) = pair.1 ν)
+    (hp₂ : ∀ ν, Matrix.of (fun i t => speed i u (r₀ ν) (original t)) = pair.2 ν)
+    (ht₁ : ∀ ξ r l, (Pi.basisFun ℝ (Fin 2)).constr ℝ
+      (fun ν => Matrix.of (fun i t => row i (r ν) (read (l t)))) = (tables ξ r l).1)
+    (ht₂ : ∀ ξ r l, (Pi.basisFun ℝ (Fin 2)).constr ℝ
+      (fun ν => Matrix.of (fun i t => speed i ξ (r ν) (read (l t)))) = (tables ξ r l).2)
+    (test : ↥Tang → Prop → Prop)
+    (keep : ∀ᶠ v in 𝓝 (0:Tang), ∀ g : Prop, g → test v g)
+    (good : let P := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let F := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9 ≤ ((phaseRowGram P F).map Complex.re).rank ∧
+        ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms P F i v)) :
+    ∃ (ψ : ℝ × ℝ → ↥Tang) (r : ℝ × ℝ → Fin 2 → X) (l : ℝ × ℝ → Fin 2 → Y)
+      (d₂ : Two), (d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1) ∧
+      let ξ (y : ℝ × ℝ) := u + (ψ y : X)
+      let right (y : ℝ × ℝ) := (rightAt W C (ξ y)).map cot.toLinearMap
+      let left (y : ℝ × ℝ) (i : Fin 2) := nat ((R).symm (l y i))
+      let tab (y : ℝ × ℝ) := tables (ξ y) (r y) (l y)
+      (∀ t, ξ (0,t) = u ∧ r (0,t) = r₀) ∧
+      ∃ (a c₀ c₁ : Fin 96 → ℝ) (radius gain : ℝ),
+        LinearIndependent ℝ ![a,c₀] ∧ 0 < radius ∧ 0 < gain ∧
+        (∀ t : ℝ, |t| ≤ radius → ∀ v : Fin 2 → ℝ, ‖v‖ = 1 →
+          gain ≤ ‖∑ i,v i • ![a,c₀+t • c₁] i‖) ∧
+        ((∀ t : ℝ,
+          let ref := fun i => R (selected i)
+          l (0,t) = ![∑ i,a i • ref i,∑ i,(c₀+t • c₁) i • ref i]) ∧
+         (∀ y ∈ Metric.ball ((0,0):ℝ × ℝ) radius,
+           ContDiffAt ℝ ∞ ψ y ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+             (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+             (∀ i,cot (r y i) ∈ right y) ∧
+             ∀ i η, polar (cot (ξ y)) η (left y i) = 0)) ∧
+        ∀ α : ℝ, 0 < α → OriginalOpeningReserve (fun y => (tab y).1) (fun y => (tab y).2)
+          ![Pi.single 0 (1:ℝ),d₂] (fun y => test (ψ y) (ξ y ∈ plane ∧ p (ξ y) = 1 ∧
+            0 < sign * squareRead (cot (ξ y)) (nat τ) ∧ finrank ℝ (right y) = 2 ∧
+            (∀ i,cot (r y i) ∈ right y) ∧ (∀ η, η ∈ right y ↔ ∀ Q : K, polar (cot (ξ y)) η Q = 0) ∧
+            (∀ i η, polar (cot (ξ y)) η (left y i) = 0) ∧
+            Surjective (intrinsicTerminalSchur W Tang C (ξ y)))) (min α radius) := by
+  have entries := OrdinarySpectrumWindow.rebuild_bilinear_trilinear
+    (fun i v l => row i v (read l)) (fun i ξ v l => speed i ξ v (read l))
+    hlin.1 hlin.2.1 hlin.2.2.1 hlin.2.2.2.1 hlin.2.2.2.2.1
+    hlin.2.2.2.2.2.1 hlin.2.2.2.2.2.2.1 hlin.2.2.2.2.2.2.2.1
+    hlin.2.2.2.2.2.2.2.2.1 hlin.2.2.2.2.2.2.2.2.2
+  have compat := OrdinarySpectrumWindow.common_tables_eq read row speed u r₀
+    (fun i => R (selected i)) original pair.1 pair.2
+    (fun ξ r l => (tables ξ r l).1) (fun ξ r l => (tables ξ r l).2)
+    same entries hp₁ hp₂ ht₁ ht₂
+  exact reserve_of_physical_opening W C cot nat polar squareRead plane p u τ sign r₀ selected
+    injective opened pair tables compat test keep good
+
 #print axioms reserve_of_physical_opening
+#print axioms reserve_of_physical_opening_from_scalar
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

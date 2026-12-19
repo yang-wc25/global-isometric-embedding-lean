@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOrdinaryReserveReadings
-import CriticalEmbedding.Coefficients.NativeOrdinaryElectedTables
+import CriticalEmbedding.Coefficients.NativeOrdinaryElectedSnd
+import CriticalEmbedding.Coefficients.NativeOrdinaryScalarEntries
 import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
 
 /-!
@@ -110,18 +111,14 @@ set_option profiler true
 set_option profiler.threshold 50
 set_option diagnostics true
 set_option diagnostics.threshold 40
-private abbrev covNorm : NormedAddCommGroup Cov :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private abbrev covSpace : NormedSpace ℝ Cov :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance 2500] covNorm covSpace
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
   intrinsicTerminalSchur MaterialKernelPatch.gaussianLeftTensor
   MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
-  physicalFastCovector OriginalOpeningReserve openingReadTable
+  physicalFastCovector OriginalOpeningReserve
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -183,7 +180,7 @@ private theorem winning_pair_transport {I J : Type*}
   subst d'
   exact h
 
-set_option maxHeartbeats 120000 in
+set_option maxHeartbeats 200000 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
@@ -201,6 +198,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   intro u τnow native cot k K
+  let km := μ w.1.2
   let enc := cubicKernelCoordinatesEquiv (C₀).ker
   let frame := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
   let selected := fun i => frame (enc.symm (L.left j w i))
@@ -211,22 +209,35 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   let pair := P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
     u (L.right j w) (L.left j w)
   let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  let read := fun (y : Y_at w hx) => (native ((RieszAt w hx).symm y)).val
+  let row := fun (i : Fin n) (v : Cov) (s : Old km.1.1) =>
+    (basis w.1.2).coord i (gaussianPolarTangent (n := n) (M := M) km.1.1 s (cot v))
+  let speed := fun (i : Fin n) (ξ v : Cov) (s : Old km.1.1) =>
+    physicalFastCovector «D» raw z sf d ds δ C code km.1.1 s km.2
+      (gaussianValueColumn (f := f) ord radius B km w.1.1) names (normal w.1.2)
+      (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) ξ v) (basis w.1.2 i)
+  let original := fun t => P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w t)
   have equal : L.gaussianMatrices b P names normal basis w j = pair := by
     unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
     exact dite_eq_left hx
-  have tables := P.ordinary_elected_tables b q a ha w.1.1 w.1.2 hx imm hf
-    names normal basis u (L.right j w) (L.left j w)
   have opening : physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
       (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) (W_at w) (C_at w hx) cot native polar sq
       plane pivot.read u τnow sign (L.right j w) selected :=
     L.ordinary_opening_of_schur w hw hx j schur
   obtain ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩ :=
-    reserve_of_physical_opening (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
+    reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
       (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
       (W_at w) (C_at w hx) cot native polar sq plane pivot.read
       u τnow sign (L.right j w) selected
-      native.injective opening pair tab tables test keep
-      (winning_pair_transport equal good)
+      native.injective opening pair tab
+      read row speed original
+      (fun t => P.ordinary_original_tensor b q a ha w.1.1 w.1.2 hx imm (L.left j w t))
+      (P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm hf names (normal w.1.2) (basis w.1.2))
+      (P.elected_pair_fst_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w))
+      (P.elected_pair_snd_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w))
+      (P.elected_opened_fst_eq b w.1.1 w.1.2 hx imm names normal basis)
+      (P.elected_opened_snd_eq b w.1.1 w.1.2 hx imm names normal basis)
+      test keep (winning_pair_transport equal good)
   exact ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩
 
 end Program
