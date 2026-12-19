@@ -136,6 +136,10 @@ open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
+  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
+  originalIntegerHeld originalMaskedOptional originalFourierResidual
+  angularPolynomialValue solvedScalarFamily
+  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization

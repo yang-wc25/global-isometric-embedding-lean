@@ -75,9 +75,6 @@ local notation "inclP" => rectangleZeroInclusion (n := n) (M := M) (pos := pos) 
 namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
-set_option profiler true
-set_option diagnostics true
-set_option diagnostics.threshold 500
 open NestedEvaluationVertices
 
 attribute [local irreducible]
@@ -85,21 +82,6 @@ attribute [local irreducible]
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
   Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
-
-private theorem retainedZero_def :
-    retainedZeroSet = (({a : Sphere | (Subtype.val a,(0:Pol))∈except})ᶜ : Set Sphere) := rfl
-
-private theorem remaining_def :
-    remaining = (({p : Sphere×Pol | (Subtype.val (Prod.fst p),Prod.snd p)∈except})ᶜ : Set (Sphere×Pol)) := rfl
-
-private theorem ambientGood_def :
-    ambientGood = prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R
-      (ContinuousLinearMap.id ℝ Pol) := rfl
-
-private theorem smallGood_def :
-    smallG = prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R := rfl
 
 local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h)
 local notation "slicePair" => NestedEvaluationNaturality.ambientPair trueGood smallGood inclP pres

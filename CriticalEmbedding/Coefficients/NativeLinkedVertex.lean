@@ -160,6 +160,11 @@ local notation "υ" => fullFlip full μ
 namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
+attribute [local irreducible]
+  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
+  originalIntegerHeld originalMaskedOptional originalFourierResidual
+  angularPolynomialValue solvedScalarFamily
+  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner

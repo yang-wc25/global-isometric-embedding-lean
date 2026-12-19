@@ -240,6 +240,10 @@ attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTang
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
+  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
+  originalIntegerHeld originalMaskedOptional originalFourierResidual
+  angularPolynomialValue solvedScalarFamily
+  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone

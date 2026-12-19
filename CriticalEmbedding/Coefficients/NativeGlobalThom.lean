@@ -154,6 +154,12 @@ local notation "ν" => ContinuousMap.comp μ inclD
 local notation "τ" => fullFlip full ν
 local notation "υ" => fullFlip full μ
 
+attribute [local irreducible]
+  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
+  originalIntegerHeld originalMaskedOptional originalFourierResidual
+  angularPolynomialValue solvedScalarFamily
+  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
+
 namespace GlobalThom
 set_option linter.unusedSectionVars false
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
