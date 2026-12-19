@@ -329,7 +329,6 @@ theorem twoTierSampling_eq_pure
     rw [hb2.2.2.2.2.2, hb2.2.2.2.2.1, hb2.2.2.2.1, hb2.2.2.1, hb2.2.1,
       hmean0_K2, hmean1_K2, hb1.2.2.2.2.2, hb1.2.2.2.2.1, hb1.2.2.2.1, hb1.2.2.1,
       hCeq, hPeq, hP1eq, hC1eq, hM0_1, hM1_1]
-    simp only [depthₛ]
   have htotR : feedbackLossTotal Finset.univ
       (nativeGridParameterLoss (κ := Reg) («ι» := «ι») (q := q) (M := M)
         j β basis r m₀ ratesₛ (pricesOf K₂) cutsₛ) =
