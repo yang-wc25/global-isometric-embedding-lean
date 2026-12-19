@@ -1,0 +1,62 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50473192018",
+  "timestamp_utc": "2026-12-19T10:02:02Z",
+  "commit_sha": "2ba1131805d659984ca6064b6149c16fa15f7878",
+  "worker_session": "gh-actions-50473192018",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 31,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge.twoTierSampling_eq_pure",
+    "CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge.twoTierSamplingPure_spectral_gap",
+    "CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge.stageBook16_satisfied",
+    "CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge.twoScale_stage2_palette_pullback",
+    "CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge.roomPaletteBound_of_union"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2PreStateBudgetBridge.lean": {
+      "bytes": 47832,
+      "git_blob_sha": "4f1c7f25eb032151a34567bafd726374be3f9f4e"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 223.82,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge",
+      "exit_code": 1,
+      "duration_sec": 221.0,
+      "output_bytes": 2267289
+    }
+  ]
+}
