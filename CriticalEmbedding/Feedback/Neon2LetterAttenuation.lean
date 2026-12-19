@@ -50,9 +50,17 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Feedback.Neon2TwoScale
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance laDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance laDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance laChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance laChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -236,7 +244,10 @@ private lemma atten_fullIntegerVelocityOperators_scale
   have hvelI : actualVelocity (I := 𝓘(ℝ, E n)) (weightImagSlot (scaleQuarticWeight W.weight c) i) (e.symm z) =
       c • actualVelocity (I := 𝓘(ℝ, E n)) (weightImagSlot W.weight i) (e.symm z) := by
     cases i with
-    | none => simp [weightImagSlot, scaleQuarticWeight, atten_actualVelocity_zero]
+    | none =>
+      change actualVelocity (I := 𝓘(ℝ, E n)) (0 : M → E (criticalDim n)) (e.symm z) =
+        c • actualVelocity (I := 𝓘(ℝ, E n)) (0 : M → E (criticalDim n)) (e.symm z)
+      rw [atten_actualVelocity_zero, smul_zero]
     | some j => exact ambientDerivative_const_rescale (W.weight.imagField j) (hImag j) c (e.symm z)
   unfold fullIntegerVelocityOperators
   dsimp only [scaleMixedWeight]
@@ -318,8 +329,8 @@ theorem LetterAttenuatedVelocityWindow.append
       have hMeanEq : (appendMixedWeight W₁ W₂).weight.mean = W₁.weight.mean := by
         change W₁.weight.mean + W₂.weight.mean = W₁.weight.mean
         rw [hmean₂, add_zero]
-      have h1 := (htab₁ none).1.restrict_domain Set.inter_subset_left
-      have h2 := (htab₁ none).2.restrict_domain Set.inter_subset_left
+      have h1 := (htab₁ none).1.restrict_domain (Set.inter_subset_left (s := O₁) (t := O₂))
+      have h2 := (htab₁ none).2.restrict_domain (Set.inter_subset_left (s := O₁) (t := O₂))
       have hEq (y : E n) :
           fullIntegerVelocityOperators tabA (L.chart o) y none =
             fullIntegerVelocityOperators tab₁ (L.chart o) y none := by
@@ -332,8 +343,8 @@ theorem LetterAttenuatedVelocityWindow.append
       | inl a =>
         have hfeeEq : fees (some j) = f₁ (some a) := by simp [fees, hj]
         rw [hfeeEq]
-        have h1 := (htab₁ (some a)).1.restrict_domain Set.inter_subset_left
-        have h2 := (htab₁ (some a)).2.restrict_domain Set.inter_subset_left
+        have h1 := (htab₁ (some a)).1.restrict_domain (Set.inter_subset_left (s := O₁) (t := O₂))
+        have h2 := (htab₁ (some a)).2.restrict_domain (Set.inter_subset_left (s := O₁) (t := O₂))
         have hEq (y : E n) :
             fullIntegerVelocityOperators tabA (L.chart o) y (some j) =
               fullIntegerVelocityOperators tab₁ (L.chart o) y (some a) := by
@@ -344,8 +355,8 @@ theorem LetterAttenuatedVelocityWindow.append
       | inr b =>
         have hfeeEq : fees (some j) = f₂ (some b) := by simp [fees, hj]
         rw [hfeeEq]
-        have h1 := (htab₂ (some b)).1.restrict_domain Set.inter_subset_right
-        have h2 := (htab₂ (some b)).2.restrict_domain Set.inter_subset_right
+        have h1 := (htab₂ (some b)).1.restrict_domain (Set.inter_subset_right (s := O₁) (t := O₂))
+        have h2 := (htab₂ (some b)).2.restrict_domain (Set.inter_subset_right (s := O₁) (t := O₂))
         have hEq (y : E n) :
             fullIntegerVelocityOperators tabA (L.chart o) y (some j) =
               fullIntegerVelocityOperators tab₂ (L.chart o) y (some b) := by
@@ -357,9 +368,13 @@ theorem LetterAttenuatedVelocityWindow.append
     rw [Fintype.sum_option, Fintype.sum_option, Fintype.sum_option]
     have hsplit : ∑ j : Fin (W₁.weight.count + W₂.weight.count), fees (some j) =
         (∑ a : Fin W₁.weight.count, f₁ (some a)) + (∑ b : Fin W₂.weight.count, f₂ (some b)) := by
-      have hre := Equiv.sum_comp finSumFinEquiv.symm
-        (Sum.elim (fun a => f₁ (some a)) (fun b => f₂ (some b)))
-      simpa only [fees, Fintype.sum_sum_type] using hre
+      have hre : ∑ j : Fin (W₁.weight.count + W₂.weight.count),
+          Sum.elim (fun a => f₁ (some a)) (fun b => f₂ (some b)) (finSumFinEquiv.symm j) =
+          ∑ x : Fin W₁.weight.count ⊕ Fin W₂.weight.count,
+            Sum.elim (fun a => f₁ (some a)) (fun b => f₂ (some b)) x :=
+        Equiv.sum_comp finSumFinEquiv.symm (Sum.elim (fun a => f₁ (some a)) (fun b => f₂ (some b)))
+      rw [Fintype.sum_sum_type] at hre
+      exact hre
     rw [hsplit]
     have hnone2 : 0 ≤ f₂ none := (htab₂ none).1.budget.2.1
     linarith only [hnone2]
@@ -368,19 +383,33 @@ theorem LetterAttenuatedVelocityWindow.append
   have hpaysAll : (rate₁.plus rate₂).Pays L.amplitude L.δ τ prior (∑ i, fees i) :=
     (hpays₁.add L.positive L.small hδPos hτ hpays₂).down hsumNN hsumAll
   have hsumAtt :
-      (∑ j ∈ Finset.univ.filter (fun j : Fin (W₁.weight.count + W₂.weight.count) =>
+      (∑ j ∈ Finset.univ.filter (fun j : Fin (appendMixedWeight W₁ W₂).weight.count =>
           key ∈ ((appendMixedWeight W₁ W₂).label j).support), fees (some j)) =
       (∑ a ∈ Finset.univ.filter (fun a : Fin W₁.weight.count => key ∈ (W₁.label a).support), f₁ (some a)) +
       (∑ b ∈ Finset.univ.filter (fun b : Fin W₂.weight.count => key ∈ (W₂.label b).support), f₂ (some b)) := by
     rw [Finset.sum_filter, Finset.sum_filter, Finset.sum_filter]
-    have hre := Equiv.sum_comp finSumFinEquiv.symm
-      (Sum.elim
-        (fun a : Fin W₁.weight.count => if key ∈ (W₁.label a).support then f₁ (some a) else 0)
-        (fun b : Fin W₂.weight.count => if key ∈ (W₂.label b).support then f₂ (some b) else 0))
+    have hre : ∑ j : Fin (W₁.weight.count + W₂.weight.count),
+        Sum.elim
+          (fun a : Fin W₁.weight.count => if key ∈ (W₁.label a).support then f₁ (some a) else 0)
+          (fun b : Fin W₂.weight.count => if key ∈ (W₂.label b).support then f₂ (some b) else 0)
+          (finSumFinEquiv.symm j) =
+        ∑ x : Fin W₁.weight.count ⊕ Fin W₂.weight.count,
+          Sum.elim
+            (fun a : Fin W₁.weight.count => if key ∈ (W₁.label a).support then f₁ (some a) else 0)
+            (fun b : Fin W₂.weight.count => if key ∈ (W₂.label b).support then f₂ (some b) else 0) x :=
+      Equiv.sum_comp finSumFinEquiv.symm _
     rw [Fintype.sum_sum_type] at hre
-    rw [← hre]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    cases hj : finSumFinEquiv.symm j <;> simp [fees, appendMixedWeight, hj]
+    calc
+      (∑ j : Fin (W₁.weight.count + W₂.weight.count),
+          if key ∈ ((appendMixedWeight W₁ W₂).label j).support then fees (some j) else 0)
+          = ∑ j : Fin (W₁.weight.count + W₂.weight.count),
+              Sum.elim
+                (fun a : Fin W₁.weight.count => if key ∈ (W₁.label a).support then f₁ (some a) else 0)
+                (fun b : Fin W₂.weight.count => if key ∈ (W₂.label b).support then f₂ (some b) else 0)
+                (finSumFinEquiv.symm j) := by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            cases hj : finSumFinEquiv.symm j <;> simp [fees, appendMixedWeight, hj]
+      _ = _ := hre
   have hplusVal :
       rate₁.value L.amplitude L.δ τ prior + rate₂.value L.amplitude L.δ τ prior ≤
         (rate₁.plus rate₂).value L.amplitude L.δ τ prior := by
@@ -504,7 +533,19 @@ theorem integerGramSourcePrice_attenuated_le
         ≤ ∑ i : I, ∑ j : I, (2 * (2 : ℝ) ^ N) * (Patt i * Q j + P i * Qatt j) :=
           Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => one i j
     _ = (2 * (2 : ℝ) ^ N) * ((∑ i : I, Patt i) * (∑ j : I, Q j) + (∑ i : I, P i) * (∑ j : I, Qatt j)) := by
-          simp only [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum]
+          have hpull : ∑ i : I, ∑ j : I, (2 * (2 : ℝ) ^ N) * (Patt i * Q j + P i * Qatt j) =
+              (2 * (2 : ℝ) ^ N) * ∑ i : I, ∑ j : I, (Patt i * Q j + P i * Qatt j) := by
+            simp only [← Finset.mul_sum]
+          rw [hpull]
+          congr 1
+          calc
+            ∑ i : I, ∑ j : I, (Patt i * Q j + P i * Qatt j)
+                = (∑ i : I, ∑ j : I, Patt i * Q j) + (∑ i : I, ∑ j : I, P i * Qatt j) := by
+                  simp only [Finset.sum_add_distrib]
+            _ = (∑ i : I, Patt i * ∑ j : I, Q j) + (∑ i : I, P i * ∑ j : I, Qatt j) := by
+                  simp only [← Finset.mul_sum]
+            _ = (∑ i : I, Patt i) * (∑ j : I, Q j) + (∑ i : I, P i) * (∑ j : I, Qatt j) := by
+                  simp only [← Finset.sum_mul]
     _ = _ := by rw [lsum, rsum, lsumAtt, rsumAtt]
 
 private lemma integerGramSourcePrice_attenuated_pays
@@ -1139,12 +1180,16 @@ theorem returned_velocity_attenuated_mode_window
   have htimesVal :
       ((ForcingSeedRate.fixed chart).times modeRate).value site.amplitude site.δ τ degree =
         (chart : ℝ) * modeRate.value site.amplitude site.δ τ degree := by
-    rw [show degree = 0 + degree from (zero_add _).symm,
-      ForcingSeedRate.value_times _ modeRate site.positive hδPos τ 0 degree, hfixedVal]
+    have h1 := ForcingSeedRate.value_times (ForcingSeedRate.fixed chart) modeRate site.positive hδPos τ 0 degree
+    rw [zero_add, hfixedVal] at h1
+    exact h1
   refine ⟨O, list, openO, hit, inside, fun a => paid (some a), ?_, ?_⟩
   · have hsupp : (∑ a, list a) = (chart : ℝ) * (∑ a ∈ active, fee a) := by
       have h1 : (∑ a, list a) = ∑ a ∈ active, price a :=
-        (Finset.sum_subset (Finset.subset_univ active) (fun a _ ha => by simp [list, ha])).symm
+        calc
+          ∑ a, list a = ∑ a ∈ active, list a :=
+            (Finset.sum_subset (Finset.subset_univ active) (fun a _ ha => if_neg ha)).symm
+          _ = ∑ a ∈ active, price a := Finset.sum_congr rfl fun a ha => if_pos ha
       rw [h1, ← Finset.mul_sum]
     rw [hsupp]
     have hchPays : (ForcingSeedRate.fixed chart).Pays site.amplitude site.δ τ 0 (chart : ℝ) :=
@@ -1156,10 +1201,13 @@ theorem returned_velocity_attenuated_mode_window
       rw [Finset.sum_filter, Finset.sum_filter, Finset.mul_sum]
       have h1 :
           (∑ a : Fin W.weight.count, if key ∈ (W.label a).support then list a else 0) =
-          (∑ a ∈ active, if key ∈ (W.label a).support then price a else 0) := by
-        symm
-        refine Finset.sum_subset (Finset.subset_univ active) (fun a _ ha => ?_)
-        simp [list, ha]
+          (∑ a ∈ active, if key ∈ (W.label a).support then price a else 0) :=
+        calc
+          (∑ a : Fin W.weight.count, if key ∈ (W.label a).support then list a else 0)
+              = ∑ a ∈ active, if key ∈ (W.label a).support then list a else 0 :=
+                (Finset.sum_subset (Finset.subset_univ active) (fun a _ ha => by simp [list, ha])).symm
+          _ = ∑ a ∈ active, if key ∈ (W.label a).support then price a else 0 :=
+                Finset.sum_congr rfl fun a ha => by simp [list, ha]
       rw [h1]
       refine Finset.sum_congr rfl fun a _ => ?_
       by_cases hk : key ∈ (W.label a).support <;> simp [hk, price]
