@@ -62,7 +62,7 @@ set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -3619,7 +3619,7 @@ private theorem native_funded_rooms_from_tight_history
     let qRad := radialTicket.choose
     let rRad := radialTicket.choose_spec.2.choose
     let limitTau := limitE/(qRad+1)
-    ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+    ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2 ≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
     ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
     ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
     ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
@@ -4837,13 +4837,13 @@ private abbrev native_prepaid_template_columns
   let radial := Metric.isOpen_iff.mp coreRoom.choose_spec.1 y coreRoom.choose_spec.2.1
   let radius := radial.choose/2
   let positiveRadius : 0<radius := half_pos radial.choose_spec.1
-  let K₀ := closedBall y radius
+  let K₀ := Metric.closedBall y radius
   let buffered : K₀⊆coreRoom.choose :=
-    (closedBall_subset_ball (half_lt_self radial.choose_spec.1)).trans radial.choose_spec.2
+    (Metric.closedBall_subset_ball (half_lt_self radial.choose_spec.1)).trans radial.choose_spec.2
   let inW : K₀⊆neighborhood := buffered.trans coreRoom.choose_spec.2.2.1
   let cutoff := Classical.choice (PrimaryGaussianTransport.exists_nativeMaterialBuffer
-    (closedBall (0:Model) 1) (ball 0 2) (isCompact_closedBall _ _) isOpen_ball
-    (closedBall_subset_ball (by norm_num : (1:ℝ)<2)))
+    (Metric.closedBall (0:Model) 1) (Metric.ball 0 2) (isCompact_closedBall _ _) Metric.isOpen_ball
+    (Metric.closedBall_subset_ball (by norm_num : (1:ℝ)<2)))
   let materials := fun (s:↥participants) (t:↥(tags s.val)) =>
     (elected s).1.1.2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
       cutoff.cutoff cutoff.smooth cutoff.compact t
@@ -4864,7 +4864,7 @@ private abbrev native_prepaid_template_columns
       (θ:NativeMarkSource 96 (cells (addr false) (labelAt t.val.val false)).d) (ht:θ∈srcBody s t) (d:ℝ) (hd:d∈Icc (0:ℝ) 1) (v:Model) =>
     (mul_le_mul_of_nonneg_right (below s t) (sq_nonneg ‖v‖)).trans ((materials s t).2.2.1 x hx θ ht d hd v)
   let buffer := And.intro positiveRadius (And.intro buffered (And.intro cutoff.compact
-    (And.intro cutoff.smooth (fun x (hx:x∈closedBall (0:Model) 1)=>cutoff.plateau (cutoff.includes hx)))))
+    (And.intro cutoff.smooth (fun x (hx:x∈Metric.closedBall (0:Model) 1)=>cutoff.plateau (cutoff.includes hx)))))
   let ground := And.intro buffer (And.intro materials (And.intro floorPos common))
   let tube := Classical.choice (exists_gaussianSourceTube K₀ (tsupport cutoff.cutoff) coreRoom.choose
     (isCompact_closedBall _ _) cutoff.compact coreRoom.choose_spec.1 buffered)
@@ -5026,7 +5026,7 @@ private abbrev native_prepaid_template_columns
         (profileCost J (name i).1 (name i).2:ℝ)*(1+(2:ℝ)^J*max 0 (frequency (name i)).choose)
     let withWeights := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (short:(d:ℝ)≤1)
         (ρ:ℝ) (positive:0<ρ) (unit:ρ≤1) (small:|(d:ℝ)/ρ|≤tube.cap) (J:ℕ)
-        (intensity upper:Fin m→ℝ) (bright:∀ i,0<intensity i) (capped:∀ i,intensity i≤upper i) =>
+        (intensity upper:Fin m→ℝ) (bright:∀ i,0 < intensity i) (capped:∀ i,intensity i≤upper i) =>
       let Ω := Σ s:↥participants,Σ t:↥(tags s.val),↥(srcBody s t)
       let atTag := fun i:Fin m => nodes x hx (name i).1 (name i).2
       let pick : Fin m→Ω := fun i=>⟨(name i).1,(name i).2,(atTag i).2.1.choose⟩
@@ -5065,7 +5065,7 @@ private abbrev native_prepaid_template_columns
         (ρ:ℝ) (positive:0<ρ) (unit:ρ≤1) (small:|(d:ℝ)/ρ|≤tube.cap) (J:ℕ)
         (C:ℝ) (enough:commonPositive.choose≤C) =>
       let intensity := fun i:Fin m=>(rows (name i).1).intensity C x (name i).2
-      let bright (i:Fin m) : 0<intensity i :=
+      let bright (i:Fin m) : 0 < intensity i :=
         zero_lt_one.trans ((commonPositive.choose_spec.2.choose_spec.2.2.2 C enough).1
           (name i).1 (name i).2 x (buffered hx))
       let upper := fun i:Fin m=>max 0 (magnitude C (name i)).choose
@@ -5134,11 +5134,11 @@ private abbrev native_prepaid_template_columns
       (And.intro (And.intro sectionPrice atSection) (And.intro radial sampledMean))
     let primarySlot : ↥participants := ⟨primary,Finset.mem_filter.mpr
       ⟨Finset.mem_univ _,subset_tsupport _ selected.choose_spec.ne'⟩⟩
-    let pointRoom := ball y radius∩(V∩par ⁻¹' interior pad)
-    let roomOpen : IsOpen pointRoom := isOpen_ball.inter (rawOn.continuousOn.isOpen_inter_preimage openV isOpen_interior)
+    let pointRoom := Metric.ball y radius∩(V∩par ⁻¹' interior pad)
+    let roomOpen : IsOpen pointRoom := Metric.isOpen_ball.inter (rawOn.continuousOn.isOpen_inter_preimage openV isOpen_interior)
     let atOrigin : y∈pointRoom := ⟨Metric.mem_ball_self positiveRadius,hy,ray.choose_spec.2.1 base⟩
     let exactNodes := fun (x:Model) (belongs:x∈pointRoom) =>
-      let hx : x∈K₀ := ball_subset_closedBall belongs.1
+      let hx : x∈K₀ := Metric.ball_subset_closedBall belongs.1
       let hxD := onD belongs.2.1
       let fiber := (upd.row x).ker
       let coord := (stdOrthonormalBasis ℝ fiber).repr.toContinuousLinearEquiv
@@ -5150,7 +5150,7 @@ private abbrev native_prepaid_template_columns
       let hit : par x∈tsupport (part primary) := subset_tsupport _ (inW hx).1.2.ne'
       let cover := (elected primarySlot).2.2.2 x (subWindow primarySlot (inW hx))
         (interior_subset belongs.2.2) hit
-      let signs (u) (nu:u≠0) := show ∃ i,0<inner ℝ (vector i) u from by
+      let signs (u) (nu:u≠0) := show ∃ i,0 < inner ℝ (vector i) u from by
         obtain ⟨v,nonzero,tested⟩ := native_kernel_metric_test upd hxD coord u nu
         obtain ⟨t,observed⟩ := cover v nonzero
         let k : Active := ⟨primarySlot,t⟩
@@ -6172,7 +6172,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
             let qRad := radialTicket.choose
             let rRad := radialTicket.choose_spec.2.choose
             let limitTau := limitE/(qRad+1)
-            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2 ≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
             ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
             ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
             ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
@@ -6225,7 +6225,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
   classical
   intro gm coords μ L
   have gmPos (v : Fibre) (hv : v≠0) : 0<gm v v := by
-    change 0<inner ℝ v v
+    change 0 < inner ℝ v v
     exact real_inner_self_pos.mpr hv
   have fiberCount : Module.finrank ℝ Fibre=qFrame+n :=
     (jg.trans (NativeStress.coordinateEquiv coords).toLinearEquiv).finrank_eq.trans
@@ -6547,7 +6547,7 @@ theorem native_grouped_cell_book_and_funded_history
             let qRad := radialTicket.choose
             let rRad := radialTicket.choose_spec.2.choose
             let limitTau := limitE/(qRad+1)
-            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2 ≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
             ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
             ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
             ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
