@@ -1218,10 +1218,9 @@ private theorem OriginalSpatialSiteRoom.divided_operator_eq (order:ℕ) :
     apply mk_eq rfl _ rfl rfl _ _ rfl
     · funext t' x
       unfold MaterialPrimarySource.siteIntensity
-      change (match spatialMaterialName (A := Ad) G₀.labels a x with
-        | none => 0 | some p => t' p.1 p.2.1 p.2.2) =
-        (match spatialMaterialName (A := Aₚ) G₀.labels a x with
-        | none => 0 | some p => t' p.1 p.2.1 p.2.2)
+      have hSite₁ : (T.source z i j).site x = spatialMaterialName (A := Ad) G₀.labels a x := rfl
+      have hSite₂ : (old.source z i j).site x = spatialMaterialName (A := Aₚ) G₀.labels a x := rfl
+      rw [hSite₁, hSite₂]
       by_cases hx : x ∈ (Nd).domain
       · have hx' : x ∈ (Nₚ).domain := hx
         simp only [spatialMaterialName, dif_pos hx, dif_pos hx']
@@ -1229,10 +1228,9 @@ private theorem OriginalSpatialSiteRoom.divided_operator_eq (order:ℕ) :
         simp only [spatialMaterialName, dif_neg hx, dif_neg hx']
     · funext x
       unfold MaterialPrimarySource.siteLaw
-      change (match spatialMaterialName (A := Ad) G₀.labels a x with
-        | none => 0 | some p => ((Ad p.1).menu p.2.1).law p.2.2) =
-        (match spatialMaterialName (A := Aₚ) G₀.labels a x with
-        | none => 0 | some p => ((Aₚ p.1).menu p.2.1).law p.2.2)
+      have hSite₁ : (T.source z i j).site x = spatialMaterialName (A := Ad) G₀.labels a x := rfl
+      have hSite₂ : (old.source z i j).site x = spatialMaterialName (A := Aₚ) G₀.labels a x := rfl
+      rw [hSite₁, hSite₂]
       by_cases hx : x ∈ (Nd).domain
       · have hx' : x ∈ (Nₚ).domain := hx
         simp only [spatialMaterialName, dif_pos hx, dif_pos hx']
