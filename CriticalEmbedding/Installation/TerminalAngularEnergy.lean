@@ -46,8 +46,9 @@ open scoped ComplexOrder MatrixOrder
 variable {k : ℕ} {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {Fbar : M→CriticalEmbedding.E (criticalDim n)}
   {scale : ℝ} (N : NormalMeanChart Fibre k Fbar ep scale)
 
-attribute [local irreducible] compactMaterialHaar NativeAngularField.unitColumn
-  nativeMeanGraphRead nativeMeanResponse PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
+attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeAngularSlot nativeAngularMass
+  compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
+  PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
 private theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [Nonempty T]
     {O : Set Model} (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
@@ -162,18 +163,15 @@ theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       (EuclideanSpace.equiv (Fin n) ℝ) frame 1
     let z := fun t => (⟨0,one_pos⟩ : Fin (menu t).count)
     let column := fun t => frame (N.projectMean y (onD hy) ((menu t).column (z t)))
-    let H := fun (x:Model) (t:T) =>
-      ∫ θ:body t,(G t).unitColumn (x,offset t x+a • θ.val) ∂compactMaterialHaar (body t) (law t)
+    let H := nativeAngularColumn N d body law G offset a
     let book := PrimaryGaussianTransport.exists_native_kernel_graph N y (onD hy)
     let c := book.choose
     let model := (c.fiberEquiv y c.center_mem).trans frame
     let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
     let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
     let U := O∩c.domain
-    let localMenu := fun x (hx:x∈U) (t:T) => (G t).fiberMenu (μ:=law t) (body t) (compact t)
-      x (onD hx.1) (offset t x) a (maps t x hx.1) (fun _=>(1:ℝ≥0)) continuous_const
-      (fun _=>(1:ℝ)) continuous_const (EuclideanSpace.equiv (Fin n) ℝ) (moving x hx.2) 1
-    let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
+    let localMenu := nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model
+    let slot := nativeAngularSlot N O onD y d body law compact G offset a maps c model
     let spatial := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c
     let patch := spatial.choose
     let menus := spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2
@@ -193,7 +191,7 @@ theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ (vector x t) v) ∧
       (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
       (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
-        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ) ∧
+        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*nativeAngularMass d body law t) ∧
       ∀ x∈W,∃ hx:x∈U,
         (∀ t,H x t=(localMenu x hx t).column (slot x hx t)) ∧
         (∀ t,vector x t=moving x hx.2 (N.projectMean x (onD hx.1) (H x t))) ∧
@@ -212,7 +210,7 @@ theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
   have seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
     (fun t=>offset t y) a (fun t=>maps t y hy) signed
   have hfr := native_angular_menu_forcing_of_spatial N onD y c model H
-    (fun t => (compactMaterialHaar (body t) (law t)).real univ) mask maskReg localMenu slot spatial
+    (nativeAngularMass d body law) mask maskReg localMenu slot spatial
   exact ⟨seed, spatial, hfr.1, hfr.2⟩
 
 #print axioms native_angular_menu_on_room

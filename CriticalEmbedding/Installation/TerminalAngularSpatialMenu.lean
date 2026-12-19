@@ -46,6 +46,58 @@ open scoped ComplexOrder MatrixOrder
 variable {k : ℕ} {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {Fbar : M→CriticalEmbedding.E (criticalDim n)}
   {scale : ℝ} (N : NormalMeanChart Fibre k Fbar ep scale)
 
+/-- Named (non-`let`) angular column integral for O(1) kernel pointer equality. -/
+def nativeAngularColumn {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (x : Model) (t : T) : StrongDual ℝ Fibre :=
+  ∫ θ : body t, (G t).unitColumn (x, offset t x + a • θ.val) ∂compactMaterialHaar (body t) (law t)
+
+/-- Named (non-`let`) local fiber menu for O(1) kernel pointer equality. -/
+def nativeAngularLocalMenu {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
+    (O : Set Model) (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
+    (compact : ∀ t, IsCompact (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (c : KernelAtlasChart N.row (N.row y).ker y)
+    (model : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (x : Model) (hx : x ∈ O ∩ c.domain) (t : T) : PhysicalMeanMenu N x (onD hx.1) (body t) :=
+  (G t).fiberMenu (μ := law t) (body t) (compact t) x (onD hx.1) (offset t x) a (maps t x hx.1)
+    (fun _ => (1 : ℝ≥0)) continuous_const (fun _ => (1 : ℝ)) continuous_const
+    (EuclideanSpace.equiv (Fin n) ℝ) ((c.fiberEquiv x hx.2).symm.trans model) 1
+
+/-- Named (non-`let`) canonical slot index `0` on `nativeAngularLocalMenu`. -/
+def nativeAngularSlot {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
+    (O : Set Model) (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
+    (compact : ∀ t, IsCompact (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (c : KernelAtlasChart N.row (N.row y).ker y)
+    (model : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (x : Model) (hx : x ∈ O ∩ c.domain) (t : T) :
+    Fin (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model x hx t).count :=
+  ⟨0, one_pos⟩
+
+/-- Named (non-`let`) total Haar mass of each compact angular body. -/
+def nativeAngularMass {T : Type*}
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) (t : T) : ℝ :=
+  (compactMaterialHaar (body t) (law t)).real univ
+
 theorem native_angular_menu_spatial {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
     (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
@@ -62,27 +114,42 @@ theorem native_angular_menu_spatial {T : Type*} [Fintype T] [Nonempty T]
       let p := (y,offset t y+a • θ)
       0<mixedStressCovector N.stress (ξ t p) (ξ t p) v)
     (c : KernelAtlasChart N.row (N.row y).ker y) :
-    let H := fun (x:Model) (t:T) =>
-      ∫ θ:body t,(G t).unitColumn (x,offset t x+a • θ.val) ∂compactMaterialHaar (body t) (law t)
-    let model := (c.fiberEquiv y c.center_mem).trans frame
-    let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
-    let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
-    let U := O∩c.domain
-    let localMenu := fun x (hx:x∈U) (t:T) => (G t).fiberMenu (μ:=law t) (body t) (compact t)
-      x (onD hx.1) (offset t x) a (maps t x hx.1) (fun _=>(1:ℝ≥0)) continuous_const
-      (fun _=>(1:ℝ)) continuous_const (EuclideanSpace.equiv (Fin n) ℝ) (moving x hx.2) 1
-    let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
-    ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
-      (∀ t,ContDiffOn ℝ ∞ (fun x=>H x t) W ∧ ContDiffOn ℝ ∞ (fun x=>vector x t) W) ∧
-      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ (vector x t) v) ∧
-      (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
+    ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆O∩c.domain ∧ ∃ r>0,
+      (∀ t,ContDiffOn ℝ ∞ (fun x=>nativeAngularColumn N d body law G offset a x t) W ∧
+        ContDiffOn ℝ ∞ (fun x=>nativeMeanGraphRead N c ((c.fiberEquiv y c.center_mem).trans frame) x
+          (nativeAngularColumn N d body law G offset a x t)) W) ∧
+      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ
+        (nativeMeanGraphRead N c ((c.fiberEquiv y c.center_mem).trans frame) x
+          (nativeAngularColumn N d body law G offset a x t)) v) ∧
+      (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (fun t =>
+        nativeMeanGraphRead N c ((c.fiberEquiv y c.center_mem).trans frame) x
+          (nativeAngularColumn N d body law G offset a x t)))) ∧
       (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
-        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ) ∧
-      ∀ x∈W,∃ hx:x∈U,
-        (∀ t,H x t=(localMenu x hx t).column (slot x hx t)) ∧
-        (∀ t,vector x t=moving x hx.2 (N.projectMean x (onD hx.1) (H x t))) ∧
-        NativeTaggedMeanMenu N (onD hx.1) (moving x hx.2) (localMenu x hx) (slot x hx) := by
-  intro H model moving vector U localMenu slot
+        ‖iteratedFDeriv ℝ k (fun p=>nativeAngularColumn N d body law G offset a p t) x‖≤
+          C*nativeAngularMass d body law t) ∧
+      ∀ x∈W,∃ hx:x∈O∩c.domain,
+        (∀ t,nativeAngularColumn N d body law G offset a x t=
+          (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c
+            ((c.fiberEquiv y c.center_mem).trans frame) x hx t).column
+            (nativeAngularSlot N O onD y d body law compact G offset a maps c
+              ((c.fiberEquiv y c.center_mem).trans frame) x hx t)) ∧
+        (∀ t,nativeMeanGraphRead N c ((c.fiberEquiv y c.center_mem).trans frame) x
+            (nativeAngularColumn N d body law G offset a x t)=
+          ((c.fiberEquiv x hx.2).symm.trans ((c.fiberEquiv y c.center_mem).trans frame))
+            (N.projectMean x (onD hx.1) (nativeAngularColumn N d body law G offset a x t))) ∧
+        NativeTaggedMeanMenu N (onD hx.1)
+          ((c.fiberEquiv x hx.2).symm.trans ((c.fiberEquiv y c.center_mem).trans frame))
+          (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c
+            ((c.fiberEquiv y c.center_mem).trans frame) x hx)
+          (nativeAngularSlot N O onD y d body law compact G offset a maps c
+            ((c.fiberEquiv y c.center_mem).trans frame) x hx) := by
+  let H := nativeAngularColumn N d body law G offset a
+  let model := (c.fiberEquiv y c.center_mem).trans frame
+  let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
+  let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
+  let U := O∩c.domain
+  let localMenu := nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model
+  let slot := nativeAngularSlot N O onD y d body law compact G offset a maps c model
   have seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
     (fun t=>offset t y) a (fun t=>maps t y hy) signed
   have source (t:T) := native_fixed_body_spatial_column N (G t) (body t) (compact t) (law t)
@@ -118,7 +185,7 @@ theorem native_angular_menu_spatial {T : Type*} [Fintype T] [Nonempty T]
     y ⟨hy,cy⟩ atCenter
   have price (K:Set Model) (compactK:IsCompact K) (inK:K⊆W) (J:ℕ) :
       ∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
-        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ := by
+        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*nativeAngularMass d body law t := by
     choose C nonneg bound using fun t:T=>(source t).2.2 K compactK (inK.trans (sub.trans inter_subset_left)) J
     refine ⟨∑ t,C t,Finset.sum_nonneg (fun t _=>nonneg t),?_⟩
     intro t k hk x hx
