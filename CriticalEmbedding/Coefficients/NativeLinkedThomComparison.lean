@@ -128,6 +128,9 @@ open NestedEvaluationVertices RetainedThomHomology
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
+  MatchedRoomEntryTransport.ReadingSquare.packetA
+  MatchedRoomEntryTransport.ReadingSquare.systemA
+  NestedFlagTransport.elected
 
 local notation "Z" => MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames

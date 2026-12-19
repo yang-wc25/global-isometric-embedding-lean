@@ -133,6 +133,9 @@ open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
+  MatchedRoomEntryTransport.ReadingSquare.packetA
+  MatchedRoomEntryTransport.ReadingSquare.systemA
+  NestedFlagTransport.elected linkedFullSystem
 
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
@@ -149,12 +152,16 @@ local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
-def linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
-  ⟨sys₁, sys₂,
-    smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S),
-    linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S⟩
+def linkedEvaluations : LinkedCalibration.Evaluations (wire) := by
+  refine ⟨sys₁, sys₂, ?_, ?_⟩
+  · intro k v
+    unfold calibratedSmallSystem
+    exact smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) k v
+  · exact linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+attribute [local irreducible] linkedEvaluations
 
 local notation "both" => linkedEvaluations (f:=f) (lo:=lo) (hi:=hi) (code:=code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
@@ -175,8 +182,11 @@ theorem actual_pair : slicePair=retainedSubsetPairArrow (n := n) (M := M) (pos :
 theorem original_linked_square (k : ℕ) :
     (both).agreesOn (retainedSubsetPairArrow (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
       (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R) k :=
-  (both).homology_at _ (actual_pair (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
-    (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R) k
+  (both).homology_at
+    (retainedSubsetPairArrow (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
+      (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R)
+    (actual_pair (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
+      (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R) k
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.linkedEvaluations
