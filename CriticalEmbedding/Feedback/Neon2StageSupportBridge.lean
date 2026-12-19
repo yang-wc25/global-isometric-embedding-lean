@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2KeySupportGeometry
+import CriticalEmbedding.Feedback.SpatialProjectedMask
 import CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
 
 /-!
@@ -58,6 +59,7 @@ variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ] [Fintype «ι»]
 
 /-- Two `MixedPrimaryCover`s with matching `(count, source, body, primary)` induce the exact same
 `fourierCellPrimaryPalette` on every chart window `O`, independently of the mode fields! -/
+omit [Fintype «ι»] in
 theorem fourierCellPrimaryPalette_eq_of_cover_data
     (live : MixedPhysicalSite κ «ι» n M)
     {W₁ W₂ : MixedPhysicalWeight κ n M}
@@ -152,10 +154,8 @@ theorem crossStage_palette_hit_support
     have htri := dist_triangle (site.chart o₀ y) z₀ (site.chart o₀ p₀)
     rw [dist_comm z₀ (site.chart o₀ p₀)] at htri
     linarith only [htri, hyDistO0, hp₀DistO0]
-  have hdistP0Y : dist (site.chart o₀ p₀) (site.chart o₀ y) ≤ 2 * r_cell := by
-    rw [dist_comm]; exact hdistYO0
   have hstep := hCmp site.center site.scale o₀ o p₀ y y hp₀WinO hyWinO0 hySrcO0 hp₀SrcO0
-    ((mul_le_mul_of_nonneg_left hdistP0Y site.scale.property.le).trans hCollarCell)
+    ((mul_le_mul_of_nonneg_left hdistYO0 site.scale.property.le).trans hCollarCell)
     ((mul_le_mul_of_nonneg_left hdistYO0 site.scale.property.le).trans hCollarCell)
   refine ⟨site.chart o y, Metric.mem_closedBall.mpr ?_, (site.chart o).left_inv hstep.1⟩
   have htri := dist_triangle (site.chart o y) (site.chart o p₀) c
@@ -210,9 +210,9 @@ theorem crossStage_output_keyCenteredSupport
     have hcell : 2 * A_cmp * materialGridRadius n coarse ≤
         2 * A_cmp * (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-β) := by
       unfold materialGridRadius
-      have hnn : 0 ≤ 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) := by
-        have hA0 : 0 ≤ A_cmp := zero_le_one.trans hAcmp
-        positivity
+      have hnn : 0 ≤ 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) :=
+        mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans hAcmp))
+          (mul_nonneg (by positivity) coarse.property.le)
       calc
         2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ))
             = (2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ))) * 1 := (mul_one _).symm
@@ -306,7 +306,7 @@ theorem stage_singleLetter_room_geometry
     rw [← hmask cell]
   have hHitMask : ∃ p₀ ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)),
       p₀ ∈ e.symm '' Metric.closedBall c (R_in_c * sc) := by
-    rwa [← hPartEq]
+    simpa only [sc, mul_assoc, ← hPartEq] using hHit
   have hCollarSum : (site.scale : ℝ) * (R_in_c * sc + 8 * R_supp_c * sc) ≤ δ_cmp := by
     have heq : R_in_c * sc + 8 * R_supp_c * sc = (R_in_c + 8 * R_supp_c) * (coarse : ℝ) * site.amplitude ^ (-β) := by
       dsimp only [sc]; ring
@@ -319,7 +319,8 @@ theorem stage_singleLetter_room_geometry
     hCollarCell hCollarSum hHitMask
   have hcellLe : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * sc := by
     unfold materialGridRadius
-    have hnn : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := by positivity
+    have hnn : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) :=
+      mul_nonneg (by positivity) coarse.property.le
     calc
       (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) = ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * 1 := (mul_one _).symm
       _ ≤ ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * site.amplitude ^ (-β) := mul_le_mul_of_nonneg_left hpow1 hnn
