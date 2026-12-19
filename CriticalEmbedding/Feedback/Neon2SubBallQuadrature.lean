@@ -441,7 +441,7 @@ theorem addHaar_closedBall_diff_ball_eq_zero {V : Type*}
       have hMap : μ ((c⁻¹ • ·) ⁻¹' closedBall (0 : V) 1) =
           ENNReal.ofReal (c ^ Module.finrank ℝ V) * μ (closedBall (0 : V) 1) := by
         have hMeas : Measurable (fun x : V => c⁻¹ • x) := measurable_const_smul c⁻¹
-        have hM := Measure.map_apply hMeas measurableSet_closedBall (μ := μ)
+        have hM := Measure.map_apply (μ := μ) hMeas (s := closedBall (0 : V) 1) measurableSet_closedBall
         rw [Measure.map_addHaar_smul μ (inv_ne_zero hcpos.ne')] at hM
         have hNorm : |((c⁻¹) ^ Module.finrank ℝ V)⁻¹| = c ^ Module.finrank ℝ V := by
           rw [inv_pow, inv_inv, abs_of_pos (pow_pos hcpos _)]
@@ -459,10 +459,11 @@ theorem addHaar_closedBall_diff_ball_eq_zero {V : Type*}
         exact tendsto_const_nhds.div_atTop hInf
       have hPow : Tendsto (fun k : ℕ => (1 - 1 / ((k : ℝ) + 2)) ^ Module.finrank ℝ V) atTop (𝓝 1) := by
         simpa only [sub_zero, one_pow] using hBase.pow (Module.finrank ℝ V)
-      simpa only [ENNReal.ofReal_one] using ENNReal.continuous_ofReal.continuousAt.tendsto.comp hPow
+      have hComp := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hPow
+      simpa only [Function.comp_def, ENNReal.ofReal_one] using hComp
     rw [one_mul] at hTend
-    exact ge_of_tendsto hTend (Eventually.of_forall hSeq)
-  rw [measure_diff ball_subset_closedBall measurableSet_ball.nullMeasurableSet
+    exact le_of_tendsto hTend (Eventually.of_forall hSeq)
+  rw [measure_sdiff ball_subset_closedBall measurableSet_ball.nullMeasurableSet
     ((measure_mono ball_subset_closedBall).trans_lt hFin.lt_top).ne, hEq, tsub_self]
 
 /-- Exact add-Haar measure scaling of `subBallProdAffine` on `Measure.pi (fun j => (μ j).prod volume)`:
@@ -507,35 +508,52 @@ theorem subBallProdAffine_pi_measure_image {m : ℕ} {V : Fin m → Type*}
         rw [inv_pow, inv_inv, abs_of_pos (pow_pos hρpos _)]
       rw [hNorm]
     have hφMeas : Measurable φj := (continuous_const.smul (continuous_id.sub continuous_const)).measurable
-    have hProdEq : (hj j : V j × ℝ → V j × ℝ) = Prod.map φj id := rfl
-    rw [hProdEq, ← Measure.map_prod_map (μ j) (volume : Measure ℝ) hφMeas measurable_id]
-    rw [hMapV, Measure.map_id, Measure.smul_prod]
+    let cj : ℝ≥0∞ := ENNReal.ofReal (ρ ^ Module.finrank ℝ (V j))
+    have hcj0 : cj ≠ 0 := (ENNReal.ofReal_pos.mpr (pow_pos hρpos _)).ne'
+    have hcjTop : cj ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
+    have hInvEq : (μ j).prod (volume : Measure ℝ) =
+        cj⁻¹ • Measure.map (hj j) ((μ j).prod (volume : Measure ℝ)) := by
+      refine Measure.prod_eq fun s t hs ht => ?_
+      rw [Measure.smul_apply, smul_eq_mul, Measure.map_apply (hj j).continuous.measurable (hs.prod ht)]
+      have hPreCoord : (hj j) ⁻¹' (s ×ˢ t) = (φj ⁻¹' s) ×ˢ t := by ext p; rfl
+      rw [hPreCoord, Measure.prod_prod]
+      have hV : μ j (φj ⁻¹' s) = cj * μ j s := by
+        have h1 := congrArg (fun ν : Measure (V j) => ν s) hMapV
+        rw [Measure.map_apply hφMeas hs, Measure.smul_apply, smul_eq_mul] at h1
+        exact h1
+      rw [hV, ← mul_assoc, ENNReal.inv_mul_cancel hcj0 hcjTop, one_mul]
+    have hMul := congrArg (cj • ·) hInvEq
+    rw [smul_smul, ENNReal.mul_inv_cancel hcj0 hcjTop, one_smul] at hMul
+    exact hMul.symm
   -- Apply `Measure.pi_eq` to identify the two measures on measurable rectangles!
   have hSymmEq : (H.symm : (∀ j, V j × ℝ) → (∀ j, V j × ℝ)) = fun t j => hj j (t j) := rfl
-  have hFinConst : ENNReal.ofReal (ρ ^ ∑ j : Fin m, Module.finrank ℝ (V j)) ≠ (⊤ : ℝ≥0∞) :=
-    ENNReal.ofReal_ne_top
-  symm
-  refine Measure.pi_eq (fun s hs => ?_)
-  rw [Measure.map_apply H.symm.continuous.measurable (MeasurableSet.univ_pi hs)]
-  have hPre : H.symm ⁻¹' Set.univ.pi s = Set.univ.pi (fun j => (hj j) ⁻¹' s j) := by
-    ext t; simp [hSymmEq]
-  rw [hPre]
-  dsimp only [μ_prod]
-  rw [Measure.pi_pi]
-  have hEach (j : Fin m) :
-      ((μ j).prod (volume : Measure ℝ)) ((hj j) ⁻¹' s j) =
-        ENNReal.ofReal (ρ ^ Module.finrank ℝ (V j)) * ((μ j).prod (volume : Measure ℝ)) (s j) := by
-    have h1 := congrArg (fun ν : Measure (V j × ℝ) => ν (s j)) (hMapCoord j)
-    rw [Measure.map_apply (hj j).continuous.measurable (hs j), Measure.smul_apply, smul_eq_mul] at h1
-    exact h1
-  simp_rw [hEach]
-  rw [Finset.prod_mul_distrib]
-  have hProdPow : (∏ j : Fin m, ENNReal.ofReal (ρ ^ Module.finrank ℝ (V j))) =
-      ENNReal.ofReal (ρ ^ ∑ j : Fin m, Module.finrank ℝ (V j)) := by
-    rw [← ENNReal.ofReal_prod_of_nonneg (fun j _ => pow_nonneg hρpos.le _)]
-    congr 1
-    rw [Finset.prod_pow_eq_pow_sum]
-  rw [hProdPow, Measure.smul_apply, smul_eq_mul, Measure.pi_pi]
+  let cAll : ℝ≥0∞ := ENNReal.ofReal (ρ ^ ∑ j : Fin m, Module.finrank ℝ (V j))
+  have hcAll0 : cAll ≠ 0 := (ENNReal.ofReal_pos.mpr (pow_pos hρpos _)).ne'
+  have hcAllTop : cAll ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
+  have hInvPi : μ_prod = cAll⁻¹ • Measure.map H.symm μ_prod := by
+    refine Measure.pi_eq fun s hs => ?_
+    rw [Measure.smul_apply, smul_eq_mul, Measure.map_apply H.symm.continuous.measurable (MeasurableSet.univ_pi hs)]
+    have hPre : H.symm ⁻¹' Set.univ.pi s = Set.univ.pi (fun j => (hj j) ⁻¹' s j) := by
+      ext t; simp [hSymmEq]
+    rw [hPre]
+    dsimp only [μ_prod]
+    rw [Measure.pi_pi]
+    have hEach (j : Fin m) :
+        ((μ j).prod (volume : Measure ℝ)) ((hj j) ⁻¹' s j) =
+          ENNReal.ofReal (ρ ^ Module.finrank ℝ (V j)) * ((μ j).prod (volume : Measure ℝ)) (s j) := by
+      have h1 := congrArg (fun ν : Measure (V j × ℝ) => ν (s j)) (hMapCoord j)
+      rw [Measure.map_apply (hj j).continuous.measurable (hs j), Measure.smul_apply, smul_eq_mul] at h1
+      exact h1
+    simp_rw [hEach]
+    rw [Finset.prod_mul_distrib]
+    have hProdPow : (∏ j : Fin m, ENNReal.ofReal (ρ ^ Module.finrank ℝ (V j))) = cAll := by
+      rw [← ENNReal.ofReal_prod_of_nonneg (fun j _ => pow_nonneg hρpos.le _)]
+      congr 1
+      rw [Finset.prod_pow_eq_pow_sum]
+    rw [hProdPow, ← mul_assoc, ENNReal.inv_mul_cancel hcAll0 hcAllTop, one_mul]
+  have hFinal := congrArg (cAll • ·) hInvPi
+  rw [smul_smul, ENNReal.mul_inv_cancel hcAll0 hcAllTop, one_smul] at hFinal
+  exact hFinal.symm
 
 /-- Exact measure scaling of `subBallProdSubtype` on `compactMaterialHaar (subBallProdBody V) μ_prod`:
 intersecting an open stratum `U` with `subBallProdInterior V` preserves its full measure and
@@ -581,9 +599,10 @@ theorem subBallProdSubtype_measure_image_interior {m : ℕ} {V : Fin m → Type*
     simp only [↓reduceIte, Measure.prod_prod]
     rw [addHaar_closedBall_diff_ball_eq_zero (μ j), zero_mul]
   -- Pull `ν` to `μ_prod` via `Subtype.val`
-  haveI (j : Fin m) : ((μ j).prod (volume : Measure ℝ)).IsAddHaarMeasure :=
+  have (j : Fin m) : ((μ j).prod (volume : Measure ℝ)).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure (μ j) volume
-  haveI : μ_prod.IsAddHaarMeasure := Measure.pi.instIsAddHaarMeasure _
+  have : μ_prod.IsAddHaarMeasure :=
+    inferInstanceAs (Measure.pi fun j => (μ j).prod (volume : Measure ℝ)).IsAddHaarMeasure
   have hNuVal (S : Set (subBallProdBody V)) (hS : MeasurableSet S) :
       ν S = μ_prod (((↑) : subBallProdBody V → ∀ j, V j × ℝ) '' S) := by
     have hEmb : MeasurableEmbedding ((↑) : subBallProdBody V → ∀ j, V j × ℝ) :=
@@ -774,7 +793,7 @@ theorem exists_rescaled_joint_angular_spatial_price
     χ (c₀ + (w : ℝ) • trip.1.2) • F ((trip.1.1, c₀ + (w : ℝ) • trip.1.2), trip.2)
   have sFunit : ContDiff ℝ ∞ F_unit := by
     have hAff : ContDiff ℝ ∞ (fun trip : Wide => c₀ + (w : ℝ) • trip.1.2) :=
-      contDiff_const.add (contDiff_const.smul (contDiff_snd.comp contDiff_fst))
+      contDiff_const.add ((contDiff_snd.comp contDiff_fst).const_smul (w : ℝ))
     exact (sχ.comp hAff).smul
       (sF.comp (((contDiff_fst.comp contDiff_fst).prodMk hAff).prodMk contDiff_snd))
   -- Any `u` with `c₀ + w • u ∈ tsupport χ` lies in `ball 0 R_box`, hence `η u = 1`
@@ -790,7 +809,8 @@ theorem exists_rescaled_joint_angular_spatial_price
         _ ≤ R_cut * (w : ℝ) + Real.sqrt (n : ℝ) * (w : ℝ) := add_le_add hmem hDistW
         _ = (R_cut + Real.sqrt (n : ℝ)) * (w : ℝ) := by ring
     have hNormU : ‖u‖ < R_box := by
-      have hLe : ‖u‖ ≤ R_cut + Real.sqrt (n : ℝ) := le_of_mul_le_mul_right hNormW hwpos
+      have hLe : ‖u‖ ≤ R_cut + Real.sqrt (n : ℝ) :=
+        le_of_mul_le_mul_left (by linarith only [hNormW]) hwpos
       dsimp only [R_box]; linarith
     exact (η.eventuallyEq_one_of_mem_ball (by rw [mem_ball, dist_zero_right]; exact hNormU)).eq_of_nhds
   have hEtaZeroMul (u : X) : η u * χ (c₀ + (w : ℝ) • u) = χ (c₀ + (w : ℝ) • u) := by
@@ -834,7 +854,7 @@ theorem exists_rescaled_joint_angular_spatial_price
     dsimp only [angularSiteSample]
     rw [hRatioEq]
     congr 1
-    rw [Finset.sum_coe_sort sites_u, Finset.sum_coe_sort sites]
+    simp only [Finset.univ_eq_attach]
     have hSumFilter :
         (∑ m' ∈ sites_u,
           if hm : m' ∈ sites_u then
@@ -934,7 +954,7 @@ theorem exists_rescaled_joint_angular_spatial_price
       rw [Measure.map_addHaar_smul volume hwpos.ne', integral_smul_measure,
         ENNReal.toReal_ofReal (abs_nonneg _), finrank_euclideanSpace, Fintype.card_fin,
         abs_of_pos (inv_pos.mpr (pow_pos hwpos n))] at h1
-      rw [← h1, integral_add_left_eq_self g volume c₀]
+      rw [← h1, integral_add_left_eq_self g c₀]
     change ((d_u : ℝ) ^ n)⁻¹ • (∫ z' : X, g (c₀ + (w : ℝ) • z')) = ((d : ℝ) ^ n)⁻¹ • ∫ z : X, g z
     rw [hMapScale, smul_smul]
     congr 1
@@ -953,7 +973,7 @@ theorem exists_rescaled_joint_angular_spatial_price
   have hSmoothOrig : ContDiff ℝ ∞ diffOrig := by
     have hck : Continuous key := continuous_const.add ((angularVector_continuous coords cc).const_smul ρ)
     have hSampSmooth : ContDiff ℝ ∞ (angularSiteSample sites (r : ℝ) (d : ℝ) R key χ F) := by
-      dsimp only [angularSiteSample]
+      unfold angularSiteSample
       refine ContDiff.const_smul _ (ContDiff.sum fun i _ => ContDiff.const_smul _ (ContDiff.sum fun l _ => ?_))
       refine ContDiff.const_smul _ (sF.comp (contDiff_const.prodMk ?_))
       exact (contDiff_id.sub contDiff_const).const_smul (d : ℝ)⁻¹

@@ -132,7 +132,7 @@ theorem divided_hessian_forcingJet_of_reference_and_guard
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
       ∀ (μ : ℝ) (b : {r : ℝ // 0 < r}), 0 < μ → (b : ℝ) ≤ 1 → 2 * (b : ℝ) ≤ A.radius →
-      ∀ (F W : M → Y) (hF : ContMDiff IM IY ∞ F) (hW : ContMDiff IM IY ∞ W)
+      ∀ (F W : M → Y) (_hF : ContMDiff IM IY ∞ F) (hW : ContMDiff IM IY ∞ W)
         (guard P : ℝ), 0 ≤ P → ‖A.lowPosition c s W hW‖ ≤ guard →
       ∀ («D» : SymmetricTensorSection (I := IM) (M := M)) (i : «ι») (O : Set X),
         IsOpen O → O ⊆ A.observationSet c s i →
@@ -377,17 +377,19 @@ theorem physicalShapeRowSource_of_normalChart_inverse_bound
         have h1 := synthesis_pair «D» x (hOsub hx) z b a
         have h2 := synthesis_pair «D» x (hOsub hx) z a b
         have hcol : physicalShapeColumns «D».frame (fun _ => ContinuousLinearMap.id ℝ Q) =
-            fun i y => «D».frame y (EuclideanSpace.basisFun (Fin k) ℝ i) := by
-          funext i y; simp [physicalShapeColumns, EuclideanSpace.basisFun_apply]
+            fun i y => «D».frame y (EuclideanSpace.single i 1) := by
+          funext i y; simp [physicalShapeColumns]
         change normalRowSynthesis μ (F ∘ (e.symm : X → M))
           (physicalShapeColumns «D».frame (fun _ => ContinuousLinearMap.id ℝ Q)) x z b a =
           normalRowSynthesis μ (F ∘ (e.symm : X → M))
             (physicalShapeColumns «D».frame (fun _ => ContinuousLinearMap.id ℝ Q)) x z a b
         rw [hcol, h1, h2, symmetricSquareProduct_comm]
       rw [hSymm]
+      have hHalf : (syn a b + syn a b) / 2 = syn a b := by ring
+      rw [hHalf]
       have hcol : physicalShapeColumns «D».frame (fun _ => ContinuousLinearMap.id ℝ Q) =
-          fun i y => «D».frame y (EuclideanSpace.basisFun (Fin k) ℝ i) := by
-        funext i y; simp [physicalShapeColumns, EuclideanSpace.basisFun_apply]
+          fun i y => «D».frame y (EuclideanSpace.single i 1) := by
+        funext i y; simp [physicalShapeColumns]
       change inner ℝ z («D».row x («D».stress.symm (symmetricSquareProduct X a b))) =
         normalRowSynthesis μ (F ∘ (e.symm : X → M))
           (physicalShapeColumns «D».frame (fun _ => ContinuousLinearMap.id ℝ Q)) x z a b
@@ -400,7 +402,8 @@ theorem physicalShapeRowSource_of_normalChart_inverse_bound
     intro s
     have hVal := DFunLike.congr_fun hQuot («D».stress s)
     change lhs («D».stress.symm («D».stress s)) = rhs («D».stress.symm («D».stress s)) at hVal
-    simpa only [LinearEquiv.symm_apply_apply] using hVal
+    dsimp only [lhs, rhs] at hVal
+    rwa [LinearEquiv.symm_apply_apply] at hVal
   have hSq : ‖z‖ ^ 2 ≤ (‖integerFeedbackStressRead «D».stress‖ * ‖syn‖) * (R_riesz * ‖z‖) := by
     calc
       ‖z‖ ^ 2 = inner ℝ z z := (real_inner_self_eq_norm_sq z).symm
@@ -412,9 +415,9 @@ theorem physicalShapeRowSource_of_normalChart_inverse_bound
       _ ≤ (‖integerFeedbackStressRead «D».stress‖ * ‖syn‖) * (R_riesz * ‖z‖) :=
           mul_le_mul ((integerFeedbackStressRead «D».stress).le_opNorm syn)
             ((R₀.le_opNorm z).trans (mul_le_mul_of_nonneg_right (hRieszBound x hx) (norm_nonneg z)))
-            (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+            (norm_nonneg _) (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) (norm_nonneg _))
   by_cases hz0 : z = 0
-  · subst hz0; simp [norm_nonneg]
+  · subst hz0; simp
   · have hzPos : 0 < ‖z‖ := norm_pos_iff.mpr hz0
     have hNorm : ‖z‖ ≤ R_riesz * (‖integerFeedbackStressRead j‖ + 1) * ‖syn‖ := by
       subst hj
@@ -461,8 +464,8 @@ theorem physicalSourceRowGeometry_of_normalChart_room
   intro F e μ «D» hj O opO hOsub b N cG G₀ R_fderiv R_B F₀ hRf hRB hF0 hGsm hImm hGram hPos hRowFderiv hFrame hInv G str R₀
   have hRowEq : EqOn (physicalMaterialShapeRow «D».stress μ G «D».frame str) «D».row O := fun x hx =>
     (PhysicalRowReading.eq_material (fun a b => by
-      simpa only [str, ContinuousLinearMap.comp_id, nativeSecondFormArray, firstJetNormal] using
-        «D».shape x (hOsub hx) a b)
+      simp only [str, ContinuousLinearMap.comp_id]
+      exact «D».shape x (hOsub hx) a b)
       (hGsm.contDiffAt («D».openDomain.mem_nhds (hOsub hx)))).symm
   have hColEq : physicalShapeColumns «D».frame str =
       fun i y => «D».frame y (EuclideanSpace.basisFun (Fin k) ℝ i) := by
@@ -566,7 +569,7 @@ theorem physicalSourceRowGeometry_of_normalChart_room
             mul_le_mul_of_nonneg_left hLin (pow_nonneg b.property.le _)
         _ ≤ (b : ℝ) ^ (l + 1) * (‖normalMeanStressReader «D».stress‖ * ‖iteratedFDeriv ℝ (l + 1) «D».row x‖) :=
             mul_le_mul_of_nonneg_left
-              (mul_le_mul_of_nonneg_left (hProjNorm i) (norm_nonneg _)) (pow_nonneg b.property.le _)
+              (mul_le_mul_of_nonneg_left (hProjNorm i) (ContinuousLinearMap.opNorm_nonneg _)) (pow_nonneg b.property.le _)
         _ = ‖normalMeanStressReader «D».stress‖ * (((b : ℝ) ^ l * ‖iteratedFDeriv ℝ l (fderiv ℝ «D».row) x‖) * (b : ℝ)) := by
             rw [hShift, pow_succ]; ring
         _ ≤ ‖normalMeanStressReader «D».stress‖ * (R_fderiv * (b : ℝ)) :=
@@ -593,6 +596,7 @@ variable {n : ℕ} {I B M_sp : Type*} [Fintype I]
 
 local notation "X" => E n
 
+omit [Fintype I] in
 /-- Iterates an exact depth-0 algebraic solver `Solve` (`T = L_mean M + Φ₀ t`) against a 1-derivative-loss
 continuum transport shift `R_cont` (`‖R_cont t‖_{j, w} ≤ C_R * θ * ‖t‖_{j+1, w}`) for `K` steps.
 Produces exact telescoping residual `-R_cont t_{K-1}` bounded by `(C_R * C_S * θ)^K * B₀`, plus
@@ -836,6 +840,7 @@ variable {n : ℕ} {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [Compl
 
 local notation "X" => E n
 
+omit [CompleteSpace B] in
 private lemma scalar_smul_weighted_jet {J : ℕ} {w : {r : ℝ // 0 < r}}
     {t : X → ℝ} {f : X → B} {B_t B_f : ℝ}
     (htSm : ContDiff ℝ ∞ t) (hfSm : ContDiff ℝ ∞ f)
@@ -852,8 +857,8 @@ private lemma scalar_smul_weighted_jet {J : ℕ} {w : {r : ℝ // 0 < r}}
 transport shift `Φ_d(x) - Φ_0(x)` loses only 1 derivative on `t` and gains a full factor `d / w`! -/
 theorem continuum_transport_shift_jet (J : ℕ) {c : ℝ} (hc : 0 < c) :
     ∃ C_shift : ℝ, 0 ≤ C_shift ∧
-      ∀ (H : ℝ → X → X → B) (hHsm : ContDiff ℝ ∞ (fun p : (ℝ × X) × X => H p.1.1 p.1.2 p.2))
-        (t : X → ℝ) (htSm : ContDiff ℝ ∞ t)
+      ∀ (H : ℝ → X → X → B) (_hHsm : ContDiff ℝ ∞ (fun p : (ℝ × X) × X => H p.1.1 p.1.2 p.2))
+        (t : X → ℝ) (_htSm : ContDiff ℝ ∞ t)
         (w d : {r : ℝ // 0 < r}), (d : ℝ) ≤ (w : ℝ) →
         ∀ (M_F M_r B_t : ℝ), 0 ≤ M_F → 0 ≤ M_r → 0 ≤ B_t →
         (∀ r ∈ Icc (0 : ℝ) 1, ∀ y : X, ∀ k ≤ J + 1, ∀ x : X,
