@@ -33,25 +33,6 @@ private abbrev linkedFullOperatorOf {X P : TopCat.{0}} {τ : X ⟶ X} {«G» : S
     {nbd : ∀ i (x : (N i).val.1), (N i).val.2 ∈ 𝓝 (foot x.val)}
     {op : ∀ i : I, Operator (SignedSubspaceChains.deck τ (N i).val.1 (N i).property) c (region τ «G» (N i))}
     (_ok : Calibrated τ «G» foot c ν N nbd op) := op
-
-private abbrev linkedFullSystemOf {X M : TopCat.{0}} {υ : X ⟶ X} {«G» : Set M}
-    {I : Type} [Preorder I] {N : I →o Carrier υ M} {c : ℕ}
-    {entry : ∀ i : I, Operator (SignedSubspaceChains.deck υ (N i).val.1 (N i).property) c (region υ «G» (N i))}
-    (rs : ∀ (i j : I) (h : i ≤ j), Comparison (upperEdge υ «G» N entry h) (lowerEdge υ «G» N entry h))
-    (sq : ∀ x, υ (υ x) = x) (fr : ∀ x, υ x ≠ x)
-    (off : ∀ i k, c < k → IsZero (NormalChains.Group (region υ «G» (N i)) k)) :=
-  NestedFlagTransport.elected υ «G» N sq fr entry rs off
-
-private theorem linkedFullVertexOf {X M : TopCat.{0}} {υ : X ⟶ X} {«G» : Set M}
-    {I : Type} [Preorder I] {N : I →o Carrier υ M} {c : ℕ}
-    {entry : ∀ i : I, Operator (SignedSubspaceChains.deck υ (N i).val.1 (N i).property) c (region υ «G» (N i))}
-    (rs : ∀ (i j : I) (h : i ≤ j), Comparison (upperEdge υ «G» N entry h) (lowerEdge υ «G» N entry h))
-    (sq : ∀ x, υ (υ x) = x) (fr : ∀ x, υ x ≠ x)
-    (off : ∀ i k, c < k → IsZero (NormalChains.Group (region υ «G» (N i)) k))
-    (k : ℕ) (v : Flag I 0) :
-    (linkedFullSystemOf rs sq fr off).value 0 k (c + k) rfl v =
-      ModuleCat.ofHom ((entry (v 0)).value k) :=
-  NestedFlagTransport.elected_vertex υ «G» N sq fr entry rs off k v
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
@@ -196,13 +177,16 @@ local notation "ent₂" => linkedFullOperator (f := f) (lo := lo) (hi := hi) (co
 local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 include S in
-abbrev linkedFullSystem := linkedFullSystemOf rs₂ (fullFlip_squared full μ) (fullFlip_free full μ) off₂
+def linkedFullSystem := NestedFlagTransport.elected
+  (X := TopCat.of X₂) (M := TopCat.of remaining) (I := JJ) (c := cDim) υ trueGood fullN
+  (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂
 
 local notation "sys₂" => linkedFullSystem (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 theorem linked_full_vertex (k : ℕ) (v : Flag JJ 0) :
     (sys₂).value 0 k (cDim+k) rfl v = ModuleCat.ofHom ((ent₂ (v 0)).value k) :=
-  linkedFullVertexOf rs₂ (fullFlip_squared full μ) (fullFlip_free full μ) off₂ k v
+  NestedFlagTransport.elected_vertex (X:=TopCat.of X₂) (M:=TopCat.of remaining)
+    (I:=JJ) (c:=cDim) υ trueGood fullN (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂ k v
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.linked_full_vertex
