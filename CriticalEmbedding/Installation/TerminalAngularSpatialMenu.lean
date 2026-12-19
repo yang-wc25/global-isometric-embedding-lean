@@ -96,7 +96,10 @@ theorem native_angular_menu_spatial {T : Type*} [Fintype T] [Nonempty T]
   obtain ⟨ε,r₀,hε,hr₀,stable⟩ := seed.2.2.1
   have unitMargin := (stable (vector y) (fun t=>by
     dsimp only
-    rw [center t,(source t).2.1 y hy frame,sub_self,norm_zero]
+    have hyt : H y t = ((G t).fiberMenu (μ:=law t) (body t) (compact t) y (onD hy) (offset t y) a
+        (maps t y hy) (fun _ => (1:ℝ≥0)) continuous_const (fun _ => (1:ℝ)) continuous_const
+        (EuclideanSpace.equiv (Fin n) ℝ) frame 1).column ⟨0, one_pos⟩ := (source t).2.1 y hy frame
+    rw [center t, hyt, sub_self, norm_zero]
     exact hε.le)).1
   have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0 < inner ℝ (vector y t) v := by
     have normPos := norm_pos_iff.mpr nv
