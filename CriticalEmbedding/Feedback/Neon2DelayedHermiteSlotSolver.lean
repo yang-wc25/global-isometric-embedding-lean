@@ -214,7 +214,7 @@ private theorem physicalSourceRowGeometry_mono_sample_order
   inverse := fun x hx ↦ geo.inverse x (hZ hx)
   frameJets := fun j hj x hx ↦ geo.frameJets j (hj.trans hord) x (hZ hx)
 
-omit [TopologicalSpace M] [T2Space M] [CompactSpace M]
+omit [T2Space M] [CompactSpace M]
   [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- Restricting the domain `Z` of `PurchasedNormalRowBounds` to any subset `Z' ⊆ Z`. -/
@@ -348,7 +348,7 @@ private theorem forcingJet_rotate_real_imag
     (ForcingJet.add opΩ hZ (hsc ζ.im him1 hR) (hsc ζ.re hre1 hI)).increase (le_of_eq (by ring)),
     fun x ⟨hr, hi⟩ ↦ by simp [R_rot, I_rot, hr, hi],
     fun x v ↦ ?_⟩
-  simp only [R_rot, I_rot, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+  simp only [R_rot, I_rot, _root_.add_apply, _root_.smul_apply, smul_eq_mul,
     Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_neg]
   conv_rhs => rw [← Complex.re_add_im ζ]
   ring_nf
@@ -382,7 +382,7 @@ private theorem enlarged_history_fine_return_cells_beta
   intro rad cells coeff
   have hβpowGe1 : 1 ≤ site.amplitude ^ (-β_val) := by
     rw [Real.rpow_neg site.positive.le]
-    exact one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)
+    exact (one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)).mpr
       (Real.rpow_le_one site.positive.le site.small hβ)
   have hrad_nn : 0 ≤ (R_harm : ℝ) * site.amplitude ^ (-β_val) :=
     mul_nonneg R_harm.property (Real.rpow_nonneg site.positive.le _)
@@ -460,7 +460,7 @@ private theorem nativePacketBound_zero
     NativePacketBound e z m δ (0 : M → Y) 0 := by
   refine ⟨by simp, fun j _ ↦ ?_⟩
   have h0 : ((0 : M → Y) ∘ (e.symm : X → M)) = (0 : X → Y) := rfl
-  rw [h0, iteratedFDerivWithin_zero, norm_zero, mul_zero]
+  rw [h0, iteratedFDerivWithin_zero]; simp
 
 omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
@@ -479,8 +479,10 @@ private theorem nativePacketBound_finset_sum
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     have hfa := hsm a (Finset.mem_insert_self a s)
-    have hfs : ContMDiff IM IY ∞ (∑ b ∈ s, f b) :=
-      ContMDiff.sum fun b hb ↦ hsm b (Finset.mem_insert_of_mem hb)
+    have hfs : ContMDiff IM IY ∞ (∑ b ∈ s, f b) := by
+      have hEq : (∑ b ∈ s, f b) = fun x ↦ ∑ b ∈ s, f b x := funext fun x ↦ Finset.sum_apply x s f
+      rw [hEq]
+      exact ContMDiff.sum fun b hb ↦ hsm b (Finset.mem_insert_of_mem hb)
     have hP := hbd a (Finset.mem_insert_self a s)
     have hR := ih (fun b hb ↦ hsm b (Finset.mem_insert_of_mem hb))
       (fun b hb ↦ hbd b (Finset.mem_insert_of_mem hb))
@@ -507,7 +509,7 @@ private theorem forcingJet_finset_sum
   induction s using Finset.induction_on with
   | empty =>
     simpa only [Finset.sum_empty] using
-      (ForcingJet.const (0 : W) (L := L) (δ := d) (Ω := Ω) (Z := Z)).increase (by simp)
+      (ForcingJet.const (0 : W) (n := L) (δ := d) (Ω := Ω) (Z := Z)).increase (by simp)
   | @insert a s ha ih =>
     have hsum_eq : (fun x ↦ ∑ b ∈ insert a s, f b x) = fun x ↦ f a x + ∑ b ∈ s, f b x := by
       funext x; exact Finset.sum_insert ha
@@ -526,7 +528,10 @@ private theorem quarticPacketComponent_linearStrain_finset_sum
     {y : X} (hy : y ∈ e.target) (v₁ v₂ : X) :
     quarticPacketComponent e v₁ v₂ (linearStrain (I := IM) σ F (∑ a ∈ s, U a)) y =
       ∑ a ∈ s, quarticPacketComponent e v₁ v₂ (linearStrain (I := IM) σ F (U a)) y := by
-  have hsumSm : ContMDiff IM IY ∞ (∑ a ∈ s, U a) := ContMDiff.sum hU
+  have hsumSm : ContMDiff IM IY ∞ (∑ a ∈ s, U a) := by
+    have hEq : (∑ a ∈ s, U a) = fun x ↦ ∑ a ∈ s, U a x := funext fun x ↦ Finset.sum_apply x s U
+    rw [hEq]
+    exact ContMDiff.sum hU
   have hcr (W : M → Y) (hW : ContMDiff IM IY ∞ W) :
       quarticPacketComponent e v₁ v₂ (linearStrain (I := IM) σ F W) y =
         σ⁻¹ * (inner ℝ (fderiv ℝ (F ∘ (e.symm : X → M)) y v₁) (fderiv ℝ (W ∘ (e.symm : X → M)) y v₂) +
@@ -537,6 +542,7 @@ private theorem quarticPacketComponent_linearStrain_finset_sum
         (actualVelocity (I := IM) F (e.symm y) (inverseChartTangent e y v₂))) = _
     simp only [fderiv_chart_repr_apply F e he hy (hF.contMDiffAt.mdifferentiableAt (by simp)),
       fderiv_chart_repr_apply W e he hy (hW.contMDiffAt.mdifferentiableAt (by simp))]
+    rfl
   rw [hcr _ hsumSm]
   have hcomp : ((∑ a ∈ s, U a) ∘ (e.symm : X → M)) = fun z ↦ ∑ a ∈ s, (U a ∘ (e.symm : X → M)) z := by
     funext z; simp [Finset.sum_apply]
@@ -565,7 +571,7 @@ private theorem integerReturnPrincipal_mask_finset_sum
     (s : Finset Idx) (ψ : Idx → X → ℝ) (v₁ v₂ y : X) :
     integerReturnPrincipal j (quarticFoldedSourceRows j ka kb kc e ob row i (fun z ↦ ∑ a ∈ s, ψ a z)) v₁ v₂ y =
       ∑ a ∈ s, integerReturnPrincipal j (quarticFoldedSourceRows j ka kb kc e ob row i (ψ a)) v₁ v₂ y := by
-  simp only [integerReturnPrincipal, quarticFoldedSourceRows, ContinuousLinearMap.smul_apply,
+  simp only [integerReturnPrincipal, quarticFoldedSourceRows, _root_.smul_apply,
     smul_eq_mul, Finset.sum_mul, Complex.ofReal_sum, Complex.ofReal_mul, Finset.mul_sum,
     Finset.sum_add_distrib]
 
@@ -600,7 +606,7 @@ private theorem enlarged_raw_movement_bill_of_margin
   have h3τ : 3 * τ ≤ blockExponent stage / 300 := by
     have hβ : par.β ≤ blockExponent stage / 8192 := by linarith [par.fine_width]
     have hη : par.η ≤ blockExponent stage / 1250 := by
-      have : 0 ≤ 2 * (n : ℝ) * par.β := by positivity
+      have : 0 ≤ 2 * (n : ℝ) * par.β := mul_nonneg (by positivity) par.beta_pos.le
       linarith
     dsimp only [τ]; linarith
   have hmargin : -(Lcnt * τ) - n_mul * par.β + -(3 * τ) + -(Lsrc * τ) ≥ -(1 / 80 : ℝ) := by
@@ -616,7 +622,7 @@ private theorem enlarged_raw_movement_bill_of_margin
         _ = Real.sqrt 2 * u := by rw [Real.sqrt_sq hu.le]
     have hcube : (Real.sqrt δ) ^ 3 ≤ 3 * u ^ 3 := by
       calc (Real.sqrt δ) ^ 3 ≤ (Real.sqrt 2 * u) ^ 3 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt_le 3
-        _ = (2 * Real.sqrt 2) * u ^ 3 := by rw [mul_pow, pow_succ, Real.sq_sqrt (by norm_num)]; ring
+        _ = (2 * Real.sqrt 2) * u ^ 3 := by rw [mul_pow, pow_succ, Real.sq_sqrt (by norm_num)]
         _ ≤ 3 * u ^ 3 := mul_le_mul_of_nonneg_right h2sq (pow_nonneg hu.le 3)
     rw [inv_le_iff_one_le_mul₀ (pow_pos hu 3)]
     have hδrpow : δ ^ (-(3 : ℝ) / 2) = ((Real.sqrt δ) ^ 3)⁻¹ := by
@@ -670,7 +676,8 @@ private theorem enlarged_single_letter_error_bill_of_margin
     rw [Real.sq_sqrt hh.le]
     have hpow : h * h ^ (-Lcnt * τ - nβ) * h ^ γ_err =
         h ^ (γ_err - 9 / 8 - Lcnt * τ - nβ) * h ^ (2 + 1 / 8 : ℝ) := by
-      conv_lhs => rw [← Real.rpow_one h]
+      rw [show h * h ^ (-Lcnt * τ - nβ) * h ^ γ_err = h ^ (1 : ℝ) * h ^ (-Lcnt * τ - nβ) * h ^ γ_err by
+        rw [Real.rpow_one]]
       rw [← Real.rpow_add hh, ← Real.rpow_add hh, ← Real.rpow_add hh]
       congr 1; ring
     calc
@@ -782,7 +789,7 @@ def prestateSlotMomentFactor (atlas : BufferedScalarAtlas idx n M) (win : MixedP
   let factor := 4 * ((n : ℝ) + 1) * (1 + 1 * (1 * 2 + 2))
   1 + (4 * A₀ + 2 * 1 * factor) * ((n : ℝ) + 1) + 2 * Real.sqrt (n : ℝ)
 
-omit [Fintype Cut] [DecidableEq Cut] in
+omit [DecidableEq idx] [Fintype Cut] [DecidableEq Cut] in
 theorem prestateSlotMomentFactor_ge_one (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas) :
     1 ≤ prestateSlotMomentFactor atlas win := by
   have hA₀ : 1 ≤ (original_charged_chart_displacement_near atlas win).choose_spec.2.choose :=
@@ -798,7 +805,7 @@ def prestateOptionBSeedFactor (atlas : BufferedScalarAtlas idx n M) (win : Mixed
   let A₀ := (original_charged_chart_displacement_near atlas win).choose_spec.2.choose
   max 1 (4 * A₀ * ((n : ℝ) + 1))
 
-omit [Fintype Cut] [DecidableEq Cut] in
+omit [DecidableEq idx] [Fintype Cut] [DecidableEq Cut] in
 theorem prestateOptionBSeedFactor_ge_one (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas) :
     1 ≤ prestateOptionBSeedFactor atlas win :=
   le_max_left _ _
@@ -981,7 +988,7 @@ theorem slot_nested_gates_and_clock
       have h1 : (bχ : ℝ) ≤ 16 * R_seed * h ^ (e / 2 - par.β) := by
         refine hbχ_le_mesh.trans_eq ?_
         change 16 * R_seed * (meshPos : ℝ) * h ^ (-par.β) = _
-        rw [hmesh_rpow, mul_assoc, ← Real.rpow_add hh]; congr 2; ring
+        rw [hmesh_rpow, mul_assoc, ← Real.rpow_add hh]; congr 2
       refine h1.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
       exact Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith)
     have hw_pos : 0 < (w : ℝ) := w.property
@@ -994,7 +1001,6 @@ theorem slot_nested_gates_and_clock
         rw [hrpow_split, hscaleW']
         have hpos' : h ^ (e / 2 - e / 640) ≠ 0 := (Real.rpow_pos_of_pos hh _).ne'
         field_simp [hpos']
-        ring
   have h2bχ_lt_w2 : 2 * (bχ : ℝ) < (w : ℝ) / 2 := by
     have h8 : 8 * ((bχ : ℝ) / (w : ℝ)) ≤ 1 := by
       have hsp := (fixedSourceThreshold_spec (K := (128 * 128 / 33 : ℝ) * R_seed) (ε := e / 5120)
@@ -1095,7 +1101,7 @@ theorem slot_nested_gates_and_clock
     | succ k ih => exact ih.trans (history_visit_radius k).2.2.le
   have hgate_ann (m : ℕ) (x : X) (hx : x ∈ tsupport (fderiv ℝ (gate m))) : (R_ann : ℝ) ≤ dist x c := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hnorm_lt : ‖ρ • siteOffset d₀ x c‖ < 1 / 4 := by
       rw [siteOffset, norm_smul, norm_smul, Real.norm_of_nonneg hρ_pos.le,
         Real.norm_of_nonneg (inv_nonneg.mpr d₀.property.le), ← mul_assoc, ← dist_eq_norm]
@@ -1139,7 +1145,6 @@ theorem slot_nested_gates_and_clock
           have hRp : 0 < R_seed := by linarith
           have hs2p : 0 < Real.sqrt 2 := by positivity
           field_simp [hRp.ne', hs2p.ne', u.property.ne', hρ_pos.ne']
-          ring
         _ ≤ (1 / 8 : ℝ) * 1 := mul_le_mul_of_nonneg_left hρ_le1 (by norm_num)
         _ < 1 / 4 := by norm_num
     have hx_ball : x ∈ closedBall c (bχ : ℝ) := by
@@ -1162,7 +1167,7 @@ theorem slot_nested_gates_and_clock
 
 /-! ### 4.3 Deliverable 2B — Alignment 3 Local `EqOn` Phase & Ball Retune (`owner_retuned_strain_on_ball`) -/
 
-omit [Fintype Cut] [DecidableEq Cut] in
+omit [BoundarylessManifold IM M] [DecidableEq idx] [Fintype Cut] [DecidableEq Cut] in
 /-- **Alignment 3 Local Phase Lemma (`local_phase_eq_of_eqOn_collar`)**:
 Relaxes global `phase key = (rim.affine ...).phase` to agreement on `e.symm '' closedBall c r_out`
 (`Set.EqOn`), handling BOTH Band-0 (`rim.affine`) AND Band-1 (`wideGaussianLocalPhase`) single letters! -/
@@ -1254,7 +1259,7 @@ theorem owner_retuned_strain_on_ball
   intro e L O_room δ row carrier carrier₀ kU kV kZ rows proj price strain total hident
   have hO_cb : O_room ⊆ closedBall c (2 * (bχ : ℝ)) := ball_subset_closedBall
   have hO_win : O_room ⊆ P.window := hO_cb.trans hballWin
-  have hc_cb : c ∈ closedBall c (2 * (bχ : ℝ)) := mem_closedBall_self (by positivity)
+  have hc_cb : c ∈ closedBall c (2 * (bχ : ℝ)) := mem_closedBall_self (mul_nonneg (by norm_num) bχ.property.le)
   have hc_win : c ∈ P.window := hballWin hc_cb
   -- 1. Moving kernel test on `O_room` via `registered_terminal_projection`
   let C_proj := registeredActualProjectionPrice n (J + 1) B_row I_row
@@ -1265,7 +1270,8 @@ theorem owner_retuned_strain_on_ball
     registered_actual_projection_price site o P metricEq paid (J + 1) order w fitW
       P.window P.openWindow Subset.rfl
   have hmoving : ForcingJet J δ O_room O_room proj C_proj := by
-    simpa only [max_eq_left ((div_le_one w.property).mpr hδw), one_pow, one_mul] using
+    have hδw' : (δ : ℝ) / (w : ℝ) ≤ 1 := (div_le_one w.property).mpr hδw
+    simpa only [max_eq_left hδw', one_pow, one_mul] using
       hproj_jet.change_width (v := δ) (Nat.le_succ J) hO_win hO_win
   have hfixed : ‖proj c‖ ≤ C_proj := by
     simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using
@@ -1322,7 +1328,7 @@ theorem owner_retuned_strain_on_ball
       (O := O_room) isOpen_ball rows carrier (J := J) d hprice0 hlastJet.budget.2.1 (by
         intro a b v
         refine registered_terminal_retuned_jet hJm isOpen_ball c d u hd1 hi hpulse proj v dst
-          carrier₀ carrier₀ _ gate hkept (EqOn.refl _) hlastJet ?_ hmodel (htest v)
+          carrier₀ carrier₀ _ gate hkept (fun _ _ ↦ rfl) hlastJet ?_ hmodel (htest v)
         intro y hy q hq
         have hread := hident y hy a b
         rw [stress] at hread
@@ -1454,7 +1460,7 @@ theorem delayed_placement_to_ownerStrainError_on_ball
   have he : e ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
   have hσ_ne : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
-  have hcenterWin : c ∈ P.window := hballWin (mem_closedBall_self (by positivity))
+  have hcenterWin : c ∈ P.window := hballWin (mem_closedBall_self (mul_nonneg (by norm_num) bχ.property.le))
   have hmetConst : ∀ y ∈ P.window ∩ e.target, N₁.metric y = N₁.metric c := fun y _ ↦ by rw [metricEq]
   have hcar₀Sm : ContDiffOn ℝ ∞ carrier₀ (P.window ∩ e.target) := by
     let η_pos : Pos := ⟨(u : ℝ) ^ 2, sq_pos_of_pos u.property⟩
@@ -1519,7 +1525,8 @@ theorem delayed_placement_to_ownerStrainError_on_ball
     rw [e.right_inv (hballTgt hx_cb2)]
     exact mem_ball.mpr ((mem_closedBall.mp hx).trans_lt (by linarith [bχ.property]))
   have herrRoom : ForcingJet J δ O_room (e '' room) err total := by
-    simpa only [div_self δ.property.ne', max_self, one_pow, one_mul] using
+    have hdd : (δ : ℝ) / (d : ℝ) ^ 2 = 1 := div_self (sq_pos_of_pos d.property).ne'
+    simpa only [hdd, max_self, one_pow, one_mul] using
       herrJet.change_width (v := δ) le_rfl Subset.rfl hroom_in_O
   exact ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
     hUsumSm, hVsumSm, err, hdef, herrRoom⟩
@@ -1585,7 +1592,8 @@ private theorem extend_ball_strain_error_to_target
       obtain ⟨x, hx, heq⟩ := hUsupp hmem
       have hyx : y = x := by
         have := congrArg e heq
-        rwa [e.right_inv (hcb1_tgt hx), e.right_inv hyTgt] at this
+        rw [e.right_inv (hcb1_tgt hx), e.right_inv hyTgt] at this
+        exact this.symm
       exact hout (hyx ▸ hx)
     have hψ0 : ψ y = 0 := image_eq_zero_of_notMem_tsupport fun hm ↦ hout (hψSupp hm)
     have hlin0 : quarticPacketComponent e v₁ v₂ (linearStrain (I := IM) site.σ site.reference U_fld) y = 0 := by
@@ -1614,7 +1622,7 @@ private theorem extend_ball_strain_error_to_target
       quarticPacketComponent e v₁ v₂ (linearStrain (I := IM) site.σ site.reference U_fld) y -
         (carrier y * integerReturnPrincipal j rows v₁ v₂ y).re = err_ext y v₁ v₂ := by
     by_cases hmem : y ∈ O_room
-    · simp only [err_ext, ite_eq_left hmem]; exact hdef y hmem v₁ v₂
+    · simp only [err_ext, if_pos hmem]; exact hdef y hmem v₁ v₂
     · have hout : y ∉ K_ball := fun hk ↦
         hmem (mem_ball.mpr ((mem_closedBall.mp hk).trans_lt (by linarith [bχ.property])))
       rw [herr_zero_off y hy hout, hvan_off y hy hout v₁ v₂]; rfl
@@ -1623,7 +1631,7 @@ private theorem extend_ball_strain_error_to_target
     by_cases hmem : y ∈ O_room
     · have hev : err_ext =ᶠ[𝓝 y] err := by
         filter_upwards [isOpen_ball.mem_nhds hmem] with z hz
-        simp only [err_ext, ite_eq_left hz]
+        exact if_pos hz
       exact ((hjet.smooth.contDiffAt (isOpen_ball.mem_nhds hmem)).congr_of_eventuallyEq hev).contDiffWithinAt
     · have hout : y ∉ K_ball := fun hk ↦
         hmem (mem_ball.mpr ((mem_closedBall.mp hk).trans_lt (by linarith [bχ.property])))
@@ -1638,7 +1646,7 @@ private theorem extend_ball_strain_error_to_target
     · have hmem : y ∈ O_room := mem_ball.mpr ((mem_closedBall.mp hk).trans_lt (by linarith [bχ.property]))
       have hev : err_ext =ᶠ[𝓝 y] err := by
         filter_upwards [isOpen_ball.mem_nhds hmem] with z hz
-        simp only [err_ext, ite_eq_left hz]
+        exact if_pos hz
       rw [(hev.iteratedFDeriv ℝ l).eq_of_nhds]
       exact hjet.budget.2.2 l hl y (himg_eq.symm ▸ hk)
     · have hev : err_ext =ᶠ[𝓝 y] (0 : X → ChartForm X) := by
@@ -2026,14 +2034,8 @@ theorem raw_driven_subpiece_of_room_and_mask_source
     reference_hermite_geometry site o N₁ (registeredStressCoordinateMetric n)
       (P.window ∩ e.target) (P.window ∩ e.target) (P.openWindow.inter e.open_target)
       Subset.rfl (inter_subset_left.trans P.inDomain) hpaid_Ω w fitW geo
-  have hgeoRef_cb2 : PhysicalSourceRowGeometry j site.σ (site.reference ∘ (e.symm : X → M))
-      N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
-      (P.window ∩ e.target) (closedBall c (2 * (bχ : ℝ))) w 1 (hgrade 0 + 1)
-      ((s_scale : ℝ) ^ 2 * cG) ((s_scale : ℝ) * G₀)
-      ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead N₁.stress l‖) * B_row)
-      (1 + I_row) 2 1 := by
-    rw [← stress, ← hscale]
-    exact physicalSourceRowGeometry_mono_sample_order hgeoRef_full hcb2_P hord
+  have hgeoRef_cb2 := physicalSourceRowGeometry_mono_sample_order hgeoRef_full hcb2_P hord
+  rw [stress, hscale] at hgeoRef_cb2
   have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
   have hsrc0 : 0 ≤ src_val := src.value_nonneg site.positive.le hδpos.le _ i.val
   have hM_ext0 : 0 ≤ C_row_u * src_val := mul_nonneg hCrow_u0 hsrc0
@@ -2055,7 +2057,7 @@ theorem raw_driven_subpiece_of_room_and_mask_source
     hiter par P metricEq stress j_slot c hc t site.positive site.small cond hord paid w bχ u R_ann
       fitW hw1 huw hubχ hu1 hu_over_w hu_over_Rann_pow hcb2_P hgeoRef_cb2 hfreq hbeta
       gate hgateReg hgateComp hgate_cb2 hgateNested hgateJet (fun m ↦ hgateAnn m.val)
-      O_room isOpen_ball hO_P ψ hψ_cb2 hψ_O hψ_flat R_rot I_rot hRrot_d.smooth hIrot_d.smooth
+      (O_dom := O_room) isOpen_ball hO_P ψ hψ_cb2 hψ_O hψ_flat R_rot I_rot hRrot_d.smooth hIrot_d.smooth
       hrotZero hM_ext0 hRrot_u hIrot_u le_rfl hmoment_ψ hbeta_eta0
       () (2 : ℤ) (by norm_num) (fun _ : Unit ↦ fun y ↦ ξ (y - c)) (fun _ : Unit ↦ (u : ℝ) ^ 2) c
       (by norm_num) (fun _ _ ↦ Filter.EventuallyEq.rfl)
@@ -2439,8 +2441,12 @@ theorem raw_driven_ownerSolve_of_room_and_folded_source
       rintro _ ⟨pt, ⟨x, hx, rfl⟩, rfl⟩
       have hx_tgt : x ∈ e.target := hO_tgt (hsample_O hx)
       rwa [e.right_inv hx_tgt]
-    simpa only [div_self (sq_pos_of_pos d.property).ne', max_self, one_pow, one_mul] using
-      herrJet_ext.change_width (v := ⟨(d : ℝ) ^ 2, sq_pos_of_pos d.property⟩) le_rfl hO_tgt hroom_tgt
+    have hratio : (d : ℝ) ^ 2 / Real.sqrt (site.amplitude ^ x_exp) ^ 2 = 1 := by
+      rw [Real.sq_sqrt (Real.rpow_nonneg site.positive.le _), ← hwave]
+      exact div_self (sq_pos_of_pos d.property).ne'
+    have h1 := herrJet_ext.change_width (v := ⟨(d : ℝ) ^ 2, sq_pos_of_pos d.property⟩) le_rfl hO_tgt hroom_tgt
+    rw [hratio, max_self, one_pow, one_mul] at h1
+    simpa only [hpar_eq, hbook_eq, depthG, γ_err] using h1
   refine ⟨{
     owner := o, key := key, k := k, hk_pos := hk_pos, hk_le := hk_le, orient := horient
     d := d, u := u, hd1 := hd1, hu1 := hu1, hwave := hwave, hdelta := hdelta,
@@ -2631,7 +2637,7 @@ def rawDrivenOwnerSolve_to_enlargedDrivenSlotSolve
     have h1 : (1 : ℝ) ≤ (C_sub : ℝ) := by exact_mod_cast hCsub
     have h2 : (1 : ℝ) ≤ site.amplitude ^ (-sub_exp * par.β) := by
       rw [neg_mul, Real.rpow_neg site.positive.le]
-      exact one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)
+      exact (one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)).mpr
         (Real.rpow_le_one site.positive.le site.small (mul_nonneg hsub0 par.beta_pos.le))
     nlinarith
   have hwin : S₁.room ⊆ site.window S₁.owner :=
@@ -2804,8 +2810,12 @@ theorem raw_driven_subpartition_to_enlargedDrivenSlotSolve
     simp only [V_piece, dite_eq_left hm]; exact (hpm ⟨m, hm⟩).2.2.2.2.2.1
   let U_tot : M → Y := ∑ m ∈ S_sub, U_piece m
   let V_tot : M → Y := ∑ m ∈ S_sub, V_piece m
-  have hU_tot_sm : ContMDiff IM IY ∞ U_tot := ContMDiff.sum hU_sm
-  have hV_tot_sm : ContMDiff IM IY ∞ V_tot := ContMDiff.sum hV_sm
+  have hU_tot_sm : ContMDiff IM IY ∞ U_tot := by
+    have hEq : U_tot = fun x ↦ ∑ m ∈ S_sub, U_piece m x := funext fun x ↦ Finset.sum_apply x S_sub U_piece
+    rw [hEq]; exact ContMDiff.sum hU_sm
+  have hV_tot_sm : ContMDiff IM IY ∞ V_tot := by
+    have hEq : V_tot = fun x ↦ ∑ m ∈ S_sub, V_piece m x := funext fun x ↦ Finset.sum_apply x S_sub V_piece
+    rw [hEq]; exact ContMDiff.sum hV_sm
   have hsupp_U : tsupport U_tot ⊆ room := by
     refine closure_minimal (fun y hy ↦ ?_) hcompRoom.isClosed
     by_contra hout
@@ -2913,6 +2923,7 @@ theorem raw_driven_subpartition_to_enlargedDrivenSlotSolve
             (Z.carriers (L.phase o) (L.wavelength o)) e e row i (ψ m)) v₁ v₂ y := by
       rw [← integerReturnPrincipal_mask_finset_sum]
       simp only [rows, integerReturnPrincipal, quarticFoldedSourceRows, hsumMask y hy]
+      rfl
     rw [hlin, hprin, Finset.mul_sum, Complex.re_sum, ← Finset.sum_sub_distrib]
     dsimp only [err_tot]
     simp only [sum_apply]
@@ -3316,6 +3327,8 @@ theorem enlarged_driven_stage_of_slot_solves
         have h1 : ((i.succ.val - 1 : ℕ) : ℝ) = (i.succ.val : ℝ) - 1 := by
           rw [Nat.cast_sub (by simp only [Fin.val_succ]; omega), Nat.cast_one]
         rw [h1]; ring
+      change (Real.sqrt site.amplitude) ^ (i.succ.val + 1) * ((active.card : ℝ) * priceMov) ≤
+        site.amplitude ^ (((i.succ.val : ℝ) + 1) / 2 - 1 / 40) * site.δ ^ (-(3 : ℝ) * (i.succ.val : ℝ) / 2)
       rw [hsq_exp, hrhs_eq, mul_assoc ((Real.sqrt site.amplitude) ^ 2), mul_comm ((Real.sqrt site.amplitude) ^ 2),
         mul_assoc, mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (Real.sqrt_nonneg _) _)
@@ -3558,7 +3571,7 @@ theorem raw_driven_enlarged_harmonic_receipts
     have h3 : (prestateDrivenGrowth : ℝ) = 3 := rfl
     rw [h3]
     dsimp only [fee, speed, speedRaw, prestateHarmonicFixed, grade₀, depth]
-    push_cast; field_simp [hu0]; ring
+    push_cast; field_simp [hu0]
   refine ⟨S₁.owner, S₁.domain, S₁.sample, S₁.u, fee,
     S₁.openDomain, S₁.sampleSub, S₁.targetSub,
     (Set.image_mono S₁.sampleSub).trans S₁.domainInWindow, ?_, hsuppA.trans S₁.roomInSample,
@@ -3684,7 +3697,7 @@ theorem raw_driven_enlarged_band0_highOrder_receipts
     have h3 : (prestateDrivenGrowth : ℝ) = 3 := rfl
     rw [h3]
     dsimp only [fee, speed, speedRaw, prestateHarmonicFixedOfOrder]
-    push_cast; field_simp [hu0]; ring
+    push_cast; field_simp [hu0]
   refine ⟨S₁.owner, S₁.domain, S₁.sample, S₁.u, fee,
     S₁.openDomain, S₁.sampleSub, S₁.targetSub,
     (Set.image_mono S₁.sampleSub).trans S₁.domainInWindow, ?_, hsuppA.trans S₁.roomInSample,
@@ -3760,7 +3773,8 @@ theorem exists_prestate_enlarged_harmonic_cap
   have hLfee : ((prices.primaryCount.loss : ℝ) + (src.loss : ℝ)) * (par.β + par.η) ≤ 1 / 160 :=
     (mul_le_mul_of_nonneg_right hLsum_le (add_nonneg par.beta_pos.le par.eta_pos.le)).trans
       (physicalSamplingParameters_total_fee n r Ktot hK0)
-  have hgap := raw_late_exponent_beats_error_bill par i (NNReal.coe_nonneg prices.primaryCount.loss)
+  have hgap := raw_late_exponent_beats_error_bill par (rfl : depth = 2 * depthG + 1) i
+    (NNReal.coe_nonneg prices.primaryCount.loss)
     (NNReal.coe_nonneg src.loss) hLfee (le_rfl : (1 / 16 : ℝ) ≤ 1 / 16)
   have hdet := par.determinant_loss
   unfold physicalFeedbackMargin at hdet
