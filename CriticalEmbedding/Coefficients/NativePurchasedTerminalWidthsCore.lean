@@ -104,8 +104,6 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
 
 local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
-  seed (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B spray (materialRawDecode q) pulse
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
@@ -116,7 +114,6 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
   (u : M → ReferenceAmbient n)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Th" t:arg => Tread B spray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -150,7 +147,6 @@ local notation "carry" => realize_carries innerData graphCols initialRef width a
 local notation "prior" => realSt bCount
 local notation "speed" => incomingPulseMark innerData graphCols initialRef prior graphColsValid carry pulseWidth
 local notation "pulseTime" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
-local notation "table₀" => Th pulseTime
 local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
   (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
     place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
@@ -164,15 +160,11 @@ variable (rawSmooth : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
 local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
-local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
-  table₀ lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 local notation "paidCols" => criticalHistoryColumns «D» h₇ graphCols
 local notation "preHist" => historyMap (n := n) innerData paidCols (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width alphaRatios pulseWidth αp (bCount+1)
-local notation "FoutMap" => terminalInstalledMap table₀ H₁ (fun x => terminalWeakReader (lastLift x))
-  (fun i x => terminalNamedAxis (lastLift x) i) invoice preHist terminalWidth αt strength
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 local notation "pull" i:arg => ((atlas.chart i).symm : CriticalEmbedding.E n → M)
