@@ -662,10 +662,10 @@ theorem gaussian_positionAmplitude_attenuated_jet (n P L : ℕ) :
 When every primary mode `a : ι` carries a distinct single-letter label `Finsupp.single (keyOf a) 1`,
 the filter `{a | key ∈ (label a).support}` has cardinality at most `1` — ZERO `h ^ (-2*n*β)`
 overlap blowup! -/
-theorem single_letter_filter_card_le_one {ι Key : Type*} [Fintype ι] [DecidableEq Key]
-    (keyOf : ι → Key) (hInj : Function.Injective keyOf)
-    (label : ι → Key →₀ ℕ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1) (key : Key) :
-    (Finset.univ.filter (fun a : ι => key ∈ (label a).support)).card ≤ 1 := by
+theorem single_letter_filter_card_le_one {«ι» Key : Type*} [Fintype «ι»] [DecidableEq Key]
+    (keyOf : «ι» → Key) (hInj : Function.Injective keyOf)
+    (label : «ι» → Key →₀ ℕ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1) (key : Key) :
+    (Finset.univ.filter (fun a : «ι» => key ∈ (label a).support)).card ≤ 1 := by
   classical
   refine Finset.card_le_one.mpr ?_
   intro a ha b hb
@@ -681,14 +681,14 @@ theorem single_letter_filter_card_le_one {ι Key : Type*} [Fintype ι] [Decidabl
 For any injective single-letter primary label, the attenuated sum over
 `Finset.univ.filter (fun a => key ∈ (label a).support)` inherits the exact per-mode bound `B`
 with factor `1` (ZERO overlap penalty!). -/
-theorem single_letter_attenuated_sum_le {ι Key : Type*} [Fintype ι] [DecidableEq Key]
-    (keyOf : ι → Key) (hInj : Function.Injective keyOf)
-    (label : ι → Key →₀ ℕ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1)
-    (key : Key) (w B : ℝ) (hB : 0 ≤ B) (fee : ι → ℝ)
-    (hEach : ∀ a : ι, key ∈ (label a).support → w * fee a ≤ B) :
-    w * (∑ a ∈ Finset.univ.filter (fun a : ι => key ∈ (label a).support), fee a) ≤ B := by
+theorem single_letter_attenuated_sum_le {«ι» Key : Type*} [Fintype «ι»] [DecidableEq Key]
+    (keyOf : «ι» → Key) (hInj : Function.Injective keyOf)
+    (label : «ι» → Key →₀ ℕ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1)
+    (key : Key) (w B : ℝ) (hB : 0 ≤ B) (fee : «ι» → ℝ)
+    (hEach : ∀ a : «ι», key ∈ (label a).support → w * fee a ≤ B) :
+    w * (∑ a ∈ Finset.univ.filter (fun a : «ι» => key ∈ (label a).support), fee a) ≤ B := by
   classical
-  let S := Finset.univ.filter (fun a : ι => key ∈ (label a).support)
+  let S := Finset.univ.filter (fun a : «ι» => key ∈ (label a).support)
   have hCard : S.card ≤ 1 := single_letter_filter_card_le_one keyOf hInj label hLab key
   rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hCard with h0 | h1
   · have hEmpty : S = ∅ := Finset.card_eq_zero.mp h0

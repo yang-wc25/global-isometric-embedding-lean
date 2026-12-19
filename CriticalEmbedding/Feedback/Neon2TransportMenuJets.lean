@@ -52,47 +52,47 @@ section CutSpaceJets
 
 variable {n : ℕ}
 
-/-- Coefficient vector in `CutSpace n D` associated to any multivariate polynomial `p`. -/
-def polyCutVec (D : ℕ) (p : MvPolynomial (Fin n) ℂ) : CutSpace n D :=
-  WithLp.toLp 2 (fun e : CutExp n D => p.coeff (cutExpToFinsupp e))
+/-- Coefficient vector in `CutSpace n dDeg` associated to any multivariate polynomial `p`. -/
+def polyCutVec (dDeg : ℕ) (p : MvPolynomial (Fin n) ℂ) : CutSpace n dDeg :=
+  WithLp.toLp 2 (fun e : CutExp n dDeg => p.coeff (cutExpToFinsupp e))
 
-@[simp] theorem polyCutVec_apply (D : ℕ) (p : MvPolynomial (Fin n) ℂ) (e : CutExp n D) :
-    polyCutVec D p e = p.coeff (cutExpToFinsupp e) := rfl
+@[simp] theorem polyCutVec_apply (dDeg : ℕ) (p : MvPolynomial (Fin n) ℂ) (e : CutExp n dDeg) :
+    polyCutVec dDeg p e = p.coeff (cutExpToFinsupp e) := rfl
 
-theorem norm_polyCutVec (D : ℕ) (p : MvPolynomial (Fin n) ℂ) :
-    ‖polyCutVec D p‖ = polyCutNorm D p := rfl
+theorem norm_polyCutVec (dDeg : ℕ) (p : MvPolynomial (Fin n) ℂ) :
+    ‖polyCutVec dDeg p‖ = polyCutNorm dDeg p := rfl
 
-theorem cutSpaceEquiv_polyCutVec {D : ℕ} {p : MvPolynomial (Fin n) ℂ} (hp : p.totalDegree ≤ D) :
-    (cutSpaceEquiv n D (polyCutVec D p)).val = p := by
-  have hMem : p ∈ restrictTotalDegree (Fin n) ℂ D := (mem_restrictTotalDegree _ _ _).mpr hp
-  have hEq : polyCutVec D p = (cutSpaceEquiv n D).symm ⟨p, hMem⟩ := rfl
+theorem cutSpaceEquiv_polyCutVec {dDeg : ℕ} {p : MvPolynomial (Fin n) ℂ} (hp : p.totalDegree ≤ dDeg) :
+    (cutSpaceEquiv n dDeg (polyCutVec dDeg p)).val = p := by
+  have hMem : p ∈ restrictTotalDegree (Fin n) ℂ dDeg := (mem_restrictTotalDegree _ _ _).mpr hp
+  have hEq : polyCutVec dDeg p = (cutSpaceEquiv n dDeg).symm ⟨p, hMem⟩ := rfl
   rw [hEq, LinearEquiv.apply_symm_apply]
 
-theorem polyCutVec_cutSpaceEquiv (D : ℕ) (v : CutSpace n D) :
-    polyCutVec D (cutSpaceEquiv n D v).val = v :=
-  (cutSpaceEquiv n D).symm_apply_apply v
+theorem polyCutVec_cutSpaceEquiv (dDeg : ℕ) (v : CutSpace n dDeg) :
+    polyCutVec dDeg (cutSpaceEquiv n dDeg v).val = v :=
+  (cutSpaceEquiv n dDeg).symm_apply_apply v
 
-theorem polyCutVec_zero (D : ℕ) : polyCutVec (n := n) D 0 = 0 := by
+theorem polyCutVec_zero (dDeg : ℕ) : polyCutVec (n := n) dDeg 0 = 0 := by
   ext e; simp [polyCutVec]
 
-theorem polyCutVec_add (D : ℕ) (p q : MvPolynomial (Fin n) ℂ) :
-    polyCutVec D (p + q) = polyCutVec D p + polyCutVec D q := by
-  ext e; simp [polyCutVec, MvPolynomial.coeff_add]
+theorem polyCutVec_add (dDeg : ℕ) (p q : MvPolynomial (Fin n) ℂ) :
+    polyCutVec dDeg (p + q) = polyCutVec dDeg p + polyCutVec dDeg q := by
+  ext e; simp [polyCutVec, AddMonoidAlgebra.coeff_add]
 
-theorem polyCutVec_sub (D : ℕ) (p q : MvPolynomial (Fin n) ℂ) :
-    polyCutVec D (p - q) = polyCutVec D p - polyCutVec D q := by
-  ext e; simp [polyCutVec, MvPolynomial.coeff_sub]
+theorem polyCutVec_sub (dDeg : ℕ) (p q : MvPolynomial (Fin n) ℂ) :
+    polyCutVec dDeg (p - q) = polyCutVec dDeg p - polyCutVec dDeg q := by
+  ext e; simp [polyCutVec, AddMonoidAlgebra.coeff_sub]
 
-theorem polyCutVec_smul_complex (D : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
-    polyCutVec D (c • p) = c • polyCutVec D p := by
-  ext e; simp [polyCutVec, MvPolynomial.coeff_smul]
+theorem polyCutVec_smul_complex (dDeg : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
+    polyCutVec dDeg (c • p) = c • polyCutVec dDeg p := by
+  ext e; simp [polyCutVec, AddMonoidAlgebra.coeff_smul]
 
-theorem polyCutVec_C_mul (D : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
-    polyCutVec D (C c * p) = c • polyCutVec D p := by
-  rw [← smul_eq_C_mul]; exact polyCutVec_smul_complex D c p
+theorem polyCutVec_C_mul (dDeg : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
+    polyCutVec dDeg (C c * p) = c • polyCutVec dDeg p := by
+  rw [← smul_eq_C_mul]; exact polyCutVec_smul_complex dDeg c p
 
-theorem polyCutVec_sum {ι : Type*} (s : Finset ι) (D : ℕ) (f : ι → MvPolynomial (Fin n) ℂ) :
-    polyCutVec D (∑ i ∈ s, f i) = ∑ i ∈ s, polyCutVec D (f i) := by
+theorem polyCutVec_sum {«ι» : Type*} (s : Finset «ι») (dDeg : ℕ) (f : «ι» → MvPolynomial (Fin n) ℂ) :
+    polyCutVec dDeg (∑ i ∈ s, f i) = ∑ i ∈ s, polyCutVec dDeg (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp [polyCutVec_zero]
@@ -182,21 +182,21 @@ theorem polyMulBilin_apply (D₁ D₂ : ℕ) (u : CutSpace n D₁) (v : CutSpace
     ((mem_restrictTotalDegree _ _ _).mp (cutSpaceEquiv n D₁ u).property)
     ((mem_restrictTotalDegree _ _ _).mp (cutSpaceEquiv n D₂ v).property)))
 
-/-- Partial derivative `pderiv i` as a real CLM `CutSpace n (D + 1) →L[ℝ] CutSpace n D`. -/
-def polyPderivCLM (D : ℕ) (i : Fin n) : CutSpace n (D + 1) →L[ℝ] CutSpace n D :=
+/-- Partial derivative `pderiv i` as a real CLM `CutSpace n (dDeg + 1) →L[ℝ] CutSpace n dDeg`. -/
+def polyPderivCLM (dDeg : ℕ) (i : Fin n) : CutSpace n (dDeg + 1) →L[ℝ] CutSpace n dDeg :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun v => polyCutVec D (pderiv i (cutSpaceEquiv n (D + 1) v).val)
+    { toFun := fun v => polyCutVec dDeg (pderiv i (cutSpaceEquiv n (dDeg + 1) v).val)
       map_add' := fun u v => by rw [map_add, Submodule.coe_add, map_add, polyCutVec_add]
       map_smul' := fun c v => by
         rw [RingHom.id_apply, ← Complex.coe_smul c v, map_smul, Submodule.coe_smul_of_tower,
           map_smul, polyCutVec_smul_complex, Complex.coe_smul] }
 
-theorem polyPderivCLM_apply (D : ℕ) (i : Fin n) (v : CutSpace n (D + 1)) :
-    (cutSpaceEquiv n D (polyPderivCLM D i v)).val = pderiv i (cutSpaceEquiv n (D + 1) v).val := by
+theorem polyPderivCLM_apply (dDeg : ℕ) (i : Fin n) (v : CutSpace n (dDeg + 1)) :
+    (cutSpaceEquiv n dDeg (polyPderivCLM dDeg i v)).val = pderiv i (cutSpaceEquiv n (dDeg + 1) v).val := by
   simp only [polyPderivCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  have hDeg : (pderiv i (cutSpaceEquiv n (D + 1) v).val).totalDegree ≤ D := by
-    have h1 := totalDegree_pderiv_le (cutSpaceEquiv n (D + 1) v).val i
-    have h2 := (mem_restrictTotalDegree _ _ _).mp (cutSpaceEquiv n (D + 1) v).property
+  have hDeg : (pderiv i (cutSpaceEquiv n (dDeg + 1) v).val).totalDegree ≤ dDeg := by
+    have h1 := totalDegree_pderiv_le (cutSpaceEquiv n (dDeg + 1) v).val i
+    have h2 := (mem_restrictTotalDegree _ _ _).mp (cutSpaceEquiv n (dDeg + 1) v).property
     omega
   exact cutSpaceEquiv_polyCutVec hDeg
 
@@ -379,17 +379,17 @@ theorem jetBudget_prodMk {E_dom V₁ V₂ : Type*}
   rw [hEq]
   exact jetBudget_increase hSum (by linarith)
 
-theorem jetBudget_pi {E_dom : Type*} {ι : Type*} [Fintype ι] {V : Type*}
+theorem jetBudget_pi {E_dom : Type*} {«ι» : Type*} [Fintype «ι»] {V : Type*}
     [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     {K : ℕ} {w : {r : ℝ // 0 < r}} {Ω Z : Set E_dom}
     (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω)
-    (f : ι → E_dom → V) (M : ℝ) (hM : 0 ≤ M)
-    (hf : ∀ i : ι, JetBudget K w Ω Z (f i) M) :
-    JetBudget K w Ω Z (fun x i => f i x) ((Fintype.card ι : ℝ) * M) := by
+    (f : «ι» → E_dom → V) (M : ℝ) (hM : 0 ≤ M)
+    (hf : ∀ i : «ι», JetBudget K w Ω Z (f i) M) :
+    JetBudget K w Ω Z (fun x i => f i x) ((Fintype.card «ι» : ℝ) * M) := by
   classical
-  let inj (i : ι) : V →L[ℝ] (ι → V) := ContinuousLinearMap.single ℝ (fun _ : ι => V) i
-  have hInjNorm (i : ι) : ‖inj i‖ ≤ 1 := by
+  let inj (i : «ι») : V →L[ℝ] («ι» → V) := ContinuousLinearMap.single ℝ (fun _ : «ι» => V) i
+  have hInjNorm (i : «ι») : ‖inj i‖ ≤ 1 := by
     refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
     rw [one_mul, pi_norm_le_iff_of_nonneg (norm_nonneg v)]
     intro j
@@ -400,7 +400,7 @@ theorem jetBudget_pi {E_dom : Type*} {ι : Type*} [Fintype ι] {V : Type*}
   have hSum := jetBudget_sum opΩ hZΩ Finset.univ (fun i x => inj i (f i x)) (fun _ => M) fun i _ =>
     jetBudget_increase (jetBudget_clm opΩ hZΩ (inj i) (hf i))
       ((mul_le_mul_of_nonneg_right (hInjNorm i) hM).trans_eq (one_mul M))
-  have hEq : (fun x i => f i x) = fun x => ∑ i : ι, inj i (f i x) := by
+  have hEq : (fun x i => f i x) = fun x => ∑ i : «ι», inj i (f i x) := by
     funext x i
     simp [inj, Finset.sum_apply, Pi.single_apply]
   rw [hEq]

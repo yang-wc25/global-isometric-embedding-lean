@@ -61,54 +61,54 @@ private lemma l2_le_sum_norm {α : Type*} [Fintype α] (v : EuclideanSpace ℂ �
   nlinarith [norm_nonneg v, Finset.sum_nonneg (fun i (_ : i ∈ (Finset.univ : Finset α)) => norm_nonneg (v i))]
 
 private lemma l2_le_card_mul_sup {α : Type*} [Fintype α] (v : EuclideanSpace ℂ α) {M : ℝ}
-    (hM : 0 ≤ M) (h : ∀ i : α, ‖v i‖ ≤ M) :
+    (_hM : 0 ≤ M) (h : ∀ i : α, ‖v i‖ ≤ M) :
     ‖v‖ ≤ (Fintype.card α : ℝ) * M := by
   calc
     ‖v‖ ≤ ∑ i : α, ‖v i‖ := l2_le_sum_norm v
     _ ≤ ∑ _i : α, M := Finset.sum_le_sum fun i _ => h i
     _ = (Fintype.card α : ℝ) * M := by simp
 
-theorem polyCutNorm_zero (D : ℕ) : polyCutNorm (n := n) D 0 = 0 := by
+theorem polyCutNorm_zero (dDeg : ℕ) : polyCutNorm (n := n) dDeg 0 = 0 := by
   unfold polyCutNorm
-  have h0 : WithLp.toLp 2 (fun e : CutExp n D => (0 : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e)) = 0 := by
+  have h0 : WithLp.toLp 2 (fun e : CutExp n dDeg => (0 : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e)) = 0 := by
     ext e; simp
   rw [h0, norm_zero]
 
-theorem polyCutNorm_neg (D : ℕ) (p : MvPolynomial (Fin n) ℂ) :
-    polyCutNorm D (-p) = polyCutNorm D p := by
+theorem polyCutNorm_neg (dDeg : ℕ) (p : MvPolynomial (Fin n) ℂ) :
+    polyCutNorm dDeg (-p) = polyCutNorm dDeg p := by
   unfold polyCutNorm
-  have hNeg : WithLp.toLp 2 (fun e : CutExp n D => (-p).coeff (cutExpToFinsupp e)) =
-      -WithLp.toLp 2 (fun e : CutExp n D => p.coeff (cutExpToFinsupp e)) := by
+  have hNeg : WithLp.toLp 2 (fun e : CutExp n dDeg => (-p).coeff (cutExpToFinsupp e)) =
+      -WithLp.toLp 2 (fun e : CutExp n dDeg => p.coeff (cutExpToFinsupp e)) := by
     ext e; simp
   rw [hNeg, norm_neg]
 
-theorem polyCutNorm_add_le (D : ℕ) (p q : MvPolynomial (Fin n) ℂ) :
-    polyCutNorm D (p + q) ≤ polyCutNorm D p + polyCutNorm D q := by
+theorem polyCutNorm_add_le (dDeg : ℕ) (p q : MvPolynomial (Fin n) ℂ) :
+    polyCutNorm dDeg (p + q) ≤ polyCutNorm dDeg p + polyCutNorm dDeg q := by
   unfold polyCutNorm
-  have hAdd : WithLp.toLp 2 (fun e : CutExp n D => (p + q).coeff (cutExpToFinsupp e)) =
-      WithLp.toLp 2 (fun e : CutExp n D => p.coeff (cutExpToFinsupp e)) +
-      WithLp.toLp 2 (fun e : CutExp n D => q.coeff (cutExpToFinsupp e)) := by
+  have hAdd : WithLp.toLp 2 (fun e : CutExp n dDeg => (p + q).coeff (cutExpToFinsupp e)) =
+      WithLp.toLp 2 (fun e : CutExp n dDeg => p.coeff (cutExpToFinsupp e)) +
+      WithLp.toLp 2 (fun e : CutExp n dDeg => q.coeff (cutExpToFinsupp e)) := by
     ext e; simp
   rw [hAdd]
   exact norm_add_le _ _
 
-theorem polyCutNorm_smul (D : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
-    polyCutNorm D (c • p) = ‖c‖ * polyCutNorm D p := by
+theorem polyCutNorm_smul (dDeg : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
+    polyCutNorm dDeg (c • p) = ‖c‖ * polyCutNorm dDeg p := by
   unfold polyCutNorm
-  have hSmul : WithLp.toLp 2 (fun e : CutExp n D => (c • p).coeff (cutExpToFinsupp e)) =
-      c • WithLp.toLp 2 (fun e : CutExp n D => p.coeff (cutExpToFinsupp e)) := by
+  have hSmul : WithLp.toLp 2 (fun e : CutExp n dDeg => (c • p).coeff (cutExpToFinsupp e)) =
+      c • WithLp.toLp 2 (fun e : CutExp n dDeg => p.coeff (cutExpToFinsupp e)) := by
     ext e; simp
   rw [hSmul, norm_smul]
 
-theorem polyCutNorm_C_mul (D : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
-    polyCutNorm D (C c * p) = ‖c‖ * polyCutNorm D p := by
+theorem polyCutNorm_C_mul (dDeg : ℕ) (c : ℂ) (p : MvPolynomial (Fin n) ℂ) :
+    polyCutNorm dDeg (C c * p) = ‖c‖ * polyCutNorm dDeg p := by
   rw [← smul_eq_C_mul, polyCutNorm_smul]
 
-theorem polyCutNorm_one (D : ℕ) : polyCutNorm (n := n) D 1 = 1 := by
+theorem polyCutNorm_one (dDeg : ℕ) : polyCutNorm (n := n) dDeg 1 = 1 := by
   unfold polyCutNorm
-  let e0 : CutExp n D := ⟨fun _ => ⟨0, Nat.succ_pos D⟩, by simp⟩
+  let e0 : CutExp n dDeg := ⟨fun _ => ⟨0, Nat.succ_pos dDeg⟩, by simp⟩
   have h0 : cutExpToFinsupp e0 = 0 := by ext i; rfl
-  have hSq : ‖WithLp.toLp 2 (fun e : CutExp n D => (1 : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e))‖ ^ 2 = 1 := by
+  have hSq : ‖WithLp.toLp 2 (fun e : CutExp n dDeg => (1 : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e))‖ ^ 2 = 1 := by
     rw [EuclideanSpace.norm_sq_eq]
     rw [Finset.sum_eq_single e0]
     · simp [h0, coeff_one]
@@ -116,16 +116,16 @@ theorem polyCutNorm_one (D : ℕ) : polyCutNorm (n := n) D 1 = 1 := by
       have hne0 : cutExpToFinsupp e ≠ 0 := fun h => hne (cutExpToFinsupp_injective (h.trans h0.symm))
       simp [coeff_one, hne0.symm]
     · intro h; exact (h (Finset.mem_univ e0)).elim
-  nlinarith [norm_nonneg (WithLp.toLp 2 (fun e : CutExp n D => (1 : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e)))]
+  nlinarith [norm_nonneg (WithLp.toLp 2 (fun e : CutExp n dDeg => (1 : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e)))]
 
-theorem polyCutNorm_sum_le {ι : Type*} (s : Finset ι) (D : ℕ) (f : ι → MvPolynomial (Fin n) ℂ) :
-    polyCutNorm D (∑ i ∈ s, f i) ≤ ∑ i ∈ s, polyCutNorm D (f i) := by
+theorem polyCutNorm_sum_le {«ι» : Type*} (s : Finset «ι») (dDeg : ℕ) (f : «ι» → MvPolynomial (Fin n) ℂ) :
+    polyCutNorm dDeg (∑ i ∈ s, f i) ≤ ∑ i ∈ s, polyCutNorm dDeg (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp [polyCutNorm_zero]
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact (polyCutNorm_add_le D _ _).trans (add_le_add_left ih _)
+    exact (polyCutNorm_add_le dDeg _ _).trans (add_le_add_left ih _)
 
 theorem polyCutNorm_eq_of_deg {D₁ D₂ : ℕ} (h : D₁ ≤ D₂) {p : MvPolynomial (Fin n) ℂ}
     (hp : p.totalDegree ≤ D₁) :
@@ -167,7 +167,7 @@ theorem polyCutNorm_eq_of_deg {D₁ D₂ : ℕ} (h : D₁ ≤ D₂) {p : MvPolyn
   nlinarith [norm_nonneg (WithLp.toLp 2 (fun e : CutExp n D₂ => p.coeff (cutExpToFinsupp e))),
     norm_nonneg (WithLp.toLp 2 (fun e : CutExp n D₁ => p.coeff (cutExpToFinsupp e)))]
 
-theorem polyCutNorm_mono_le {D₁ D₂ : ℕ} (h : D₁ ≤ D₂) {p : MvPolynomial (Fin n) ℂ}
+theorem polyCutNorm_mono_le {D₁ D₂ : ℕ} (_h : D₁ ≤ D₂) {p : MvPolynomial (Fin n) ℂ}
     (hp : p.totalDegree ≤ D₁) :
     polyCutNorm D₂ p ≤ (Fintype.card (CutExp n D₂) : ℝ) * polyCutNorm D₁ p := by
   unfold polyCutNorm
@@ -214,7 +214,9 @@ theorem polyCutNorm_mul_le (D₁ D₂ : ℕ) {p q : MvPolynomial (Fin n) ℂ}
           ext i; exact congrArg (fun c : CutExp n D₁ => (c.val i).val) hEq
         have hxSum : x.1 + x.2 = cutExpToFinsupp e := Finset.mem_antidiagonal.mp (Finset.mem_filter.mp hx).1
         have hySum : y.1 + y.2 = cutExpToFinsupp e := Finset.mem_antidiagonal.mp (Finset.mem_filter.mp hy).1
-        have hSnd : x.2 = y.2 := add_left_cancel (hxSum.trans (by rw [← hFst]; exact hySum.symm))
+        have hSnd : x.2 = y.2 := by
+          rw [hFst] at hxSum
+          exact add_left_cancel (hxSum.trans hySum.symm)
         exact Prod.ext hFst hSnd
       calc
         S.card = (S.image mapS).card := (Finset.card_image_of_injOn hInjOn).symm
@@ -235,72 +237,73 @@ theorem polyCutNorm_mul_le (D₁ D₂ : ℕ) {p q : MvPolynomial (Fin n) ℂ}
     ‖WithLp.toLp 2 (fun e : CutExp n (D₁ + D₂) => (p * q).coeff (cutExpToFinsupp e))‖
       ≤ (Fintype.card (CutExp n (D₁ + D₂)) : ℝ) *
           ((Fintype.card (CutExp n D₁) : ℝ) * polyCutNorm D₁ p * polyCutNorm D₂ q) :=
-        l2_le_card_mul_sup _ (by positivity) hEntry
+        l2_le_card_mul_sup _
+          (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (polyCutNorm_nonneg D₁ p)) (polyCutNorm_nonneg D₂ q)) hEntry
     _ = (Fintype.card (CutExp n (D₁ + D₂)) : ℝ) * (Fintype.card (CutExp n D₁) : ℝ) *
           polyCutNorm D₁ p * polyCutNorm D₂ q := by ring
 
-theorem polyCutNorm_pderiv_le (D : ℕ) (i : Fin n) {p : MvPolynomial (Fin n) ℂ}
-    (hp : p.totalDegree ≤ D) :
-    polyCutNorm D (pderiv i p) ≤
-      (Fintype.card (CutExp n D) : ℝ) * ((D : ℝ) + 1) * polyCutNorm D p := by
+theorem polyCutNorm_pderiv_le (dDeg : ℕ) (i : Fin n) {p : MvPolynomial (Fin n) ℂ}
+    (hp : p.totalDegree ≤ dDeg) :
+    polyCutNorm dDeg (pderiv i p) ≤
+      (Fintype.card (CutExp n dDeg) : ℝ) * ((dDeg : ℝ) + 1) * polyCutNorm dDeg p := by
   unfold polyCutNorm
-  have hEntry (e : CutExp n D) :
-      ‖(pderiv i p).coeff (cutExpToFinsupp e)‖ ≤ ((D : ℝ) + 1) * polyCutNorm D p := by
+  have hEntry (e : CutExp n dDeg) :
+      ‖(pderiv i p).coeff (cutExpToFinsupp e)‖ ≤ ((dDeg : ℝ) + 1) * polyCutNorm dDeg p := by
     rw [coeff_pderiv, norm_mul]
     have hCoeff := coeff_norm_le_polyCutNorm_of_deg hp (cutExpToFinsupp e + Finsupp.single i 1)
-    have hEi : ((cutExpToFinsupp e i : ℝ) + 1) ≤ (D : ℝ) + 1 := by
-      have h1 : (e.val i).val ≤ D := Nat.lt_succ_iff.mp (e.val i).isLt
+    have hEi : ((cutExpToFinsupp e i : ℝ) + 1) ≤ (dDeg : ℝ) + 1 := by
+      have h1 : (e.val i).val ≤ dDeg := Nat.lt_succ_iff.mp (e.val i).isLt
       exact_mod_cast Nat.add_le_add_right h1 1
-    have hNormCast : ‖((cutExpToFinsupp e i : ℂ) + 1)‖ ≤ (D : ℝ) + 1 := by
+    have hNormCast : ‖((cutExpToFinsupp e i : ℂ) + 1)‖ ≤ (dDeg : ℝ) + 1 := by
       have hEq : ((cutExpToFinsupp e i : ℂ) + 1) = (((cutExpToFinsupp e i : ℝ) + 1 : ℝ) : ℂ) := by push_cast; rfl
       rw [hEq, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
       exact hEi
     calc
       ‖p.coeff (cutExpToFinsupp e + Finsupp.single i 1)‖ * ‖((cutExpToFinsupp e i : ℂ) + 1)‖
-        ≤ polyCutNorm D p * ((D : ℝ) + 1) := mul_le_mul hCoeff hNormCast (norm_nonneg _) (polyCutNorm_nonneg D p)
-      _ = ((D : ℝ) + 1) * polyCutNorm D p := mul_comm _ _
+        ≤ polyCutNorm dDeg p * ((dDeg : ℝ) + 1) := mul_le_mul hCoeff hNormCast (norm_nonneg _) (polyCutNorm_nonneg dDeg p)
+      _ = ((dDeg : ℝ) + 1) * polyCutNorm dDeg p := mul_comm _ _
   calc
-    ‖WithLp.toLp 2 (fun e : CutExp n D => (pderiv i p).coeff (cutExpToFinsupp e))‖
-      ≤ (Fintype.card (CutExp n D) : ℝ) * (((D : ℝ) + 1) * polyCutNorm D p) :=
-        l2_le_card_mul_sup _ (by positivity) hEntry
-    _ = (Fintype.card (CutExp n D) : ℝ) * ((D : ℝ) + 1) * polyCutNorm D p := by ring
+    ‖WithLp.toLp 2 (fun e : CutExp n dDeg => (pderiv i p).coeff (cutExpToFinsupp e))‖
+      ≤ (Fintype.card (CutExp n dDeg) : ℝ) * (((dDeg : ℝ) + 1) * polyCutNorm dDeg p) :=
+        l2_le_card_mul_sup _ (mul_nonneg (by positivity) (polyCutNorm_nonneg dDeg p)) hEntry
+    _ = (Fintype.card (CutExp n dDeg) : ℝ) * ((dDeg : ℝ) + 1) * polyCutNorm dDeg p := by ring
 
-theorem polyCutNorm_X_le (D : ℕ) (hD : 1 ≤ D) (i : Fin n) :
-    polyCutNorm (n := n) D (X i) ≤ (Fintype.card (CutExp n D) : ℝ) := by
+theorem polyCutNorm_X_le (dDeg : ℕ) (_hD : 1 ≤ dDeg) (i : Fin n) :
+    polyCutNorm (n := n) dDeg (X i) ≤ (Fintype.card (CutExp n dDeg) : ℝ) := by
   unfold polyCutNorm
-  have h1 := l2_le_card_mul_sup (WithLp.toLp 2 (fun e : CutExp n D => (X i : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e)))
+  have h1 := l2_le_card_mul_sup (WithLp.toLp 2 (fun e : CutExp n dDeg => (X i : MvPolynomial (Fin n) ℂ).coeff (cutExpToFinsupp e)))
     zero_le_one fun e => by
       simp only [WithLp.ofLp_toLp, coeff_X']
       split_ifs <;> simp
   simpa only [mul_one] using h1
 
-theorem polyCutNorm_X_mul_le (D : ℕ) (i : Fin n) {p : MvPolynomial (Fin n) ℂ}
-    (hp : p.totalDegree ≤ D) :
-    polyCutNorm (D + 1) (X i * p) ≤
-      (Fintype.card (CutExp n (D + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) *
-        (Fintype.card (CutExp n 1) : ℝ) * polyCutNorm D p := by
+theorem polyCutNorm_X_mul_le (dDeg : ℕ) (i : Fin n) {p : MvPolynomial (Fin n) ℂ}
+    (hp : p.totalDegree ≤ dDeg) :
+    polyCutNorm (dDeg + 1) (X i * p) ≤
+      (Fintype.card (CutExp n (dDeg + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) *
+        (Fintype.card (CutExp n 1) : ℝ) * polyCutNorm dDeg p := by
   have hXdeg : (X i : MvPolynomial (Fin n) ℂ).totalDegree ≤ 1 := by rw [totalDegree_X]
-  have hMul := polyCutNorm_mul_le 1 D hXdeg hp
-  have hComm : 1 + D = D + 1 := Nat.add_comm 1 D
+  have hMul := polyCutNorm_mul_le 1 dDeg hXdeg hp
+  have hComm : 1 + dDeg = dDeg + 1 := Nat.add_comm 1 dDeg
   rw [hComm] at hMul
   have hXnorm := polyCutNorm_X_le (n := n) 1 le_rfl i
   calc
-    polyCutNorm (D + 1) (X i * p)
-      ≤ (Fintype.card (CutExp n (D + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) *
-          polyCutNorm 1 (X i) * polyCutNorm D p := hMul
-    _ ≤ (Fintype.card (CutExp n (D + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) *
-          (Fintype.card (CutExp n 1) : ℝ) * polyCutNorm D p := by
-        refine mul_le_mul_of_nonneg_right ?_ (polyCutNorm_nonneg D p)
+    polyCutNorm (dDeg + 1) (X i * p)
+      ≤ (Fintype.card (CutExp n (dDeg + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) *
+          polyCutNorm 1 (X i) * polyCutNorm dDeg p := hMul
+    _ ≤ (Fintype.card (CutExp n (dDeg + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) *
+          (Fintype.card (CutExp n 1) : ℝ) * polyCutNorm dDeg p := by
+        refine mul_le_mul_of_nonneg_right ?_ (polyCutNorm_nonneg dDeg p)
         exact mul_le_mul_of_nonneg_left hXnorm (by positivity)
 
 theorem polyCutNorm_envelopeRow_le (H : Matrix (Fin n) (Fin n) ℂ) {M_H : ℝ} (hMH : 0 ≤ M_H)
-    (hH : ∀ a l, ‖H a l‖ ≤ M_H) (D : ℕ) (i : Fin n) {p : MvPolynomial (Fin n) ℂ}
-    (hp : p.totalDegree ≤ D) :
-    let cP := (Fintype.card (CutExp n (D + 1)) : ℝ)
+    (hH : ∀ a l, ‖H a l‖ ≤ M_H) (dDeg : ℕ) (i : Fin n) {p : MvPolynomial (Fin n) ℂ}
+    (hp : p.totalDegree ≤ dDeg) :
+    let cP := (Fintype.card (CutExp n (dDeg + 1)) : ℝ)
     let c1 := (Fintype.card (CutExp n 1) : ℝ)
-    polyCutNorm (D + 1) (envelopeRow 1 H i p) ≤
-      (Real.sqrt 2 * cP * (Fintype.card (CutExp n D) : ℝ) * ((D : ℝ) + 1) +
-        (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * cP * c1 ^ 2) * polyCutNorm D p := by
+    polyCutNorm (dDeg + 1) (envelopeRow 1 H i p) ≤
+      (Real.sqrt 2 * cP * (Fintype.card (CutExp n dDeg) : ℝ) * ((dDeg : ℝ) + 1) +
+        (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * cP * c1 ^ 2) * polyCutNorm dDeg p := by
   intro cP c1
   unfold envelopeRow
   have hSq2 : ‖(Real.sqrt (2 * 1) : ℂ)‖ = Real.sqrt 2 := by
@@ -308,7 +311,7 @@ theorem polyCutNorm_envelopeRow_le (H : Matrix (Fin n) (Fin n) ℂ) {M_H : ℝ} 
   have hSq2Inv : ‖Complex.I * (Real.sqrt (2 * 1) : ℂ)⁻¹‖ = (Real.sqrt 2)⁻¹ := by
     rw [mul_one, norm_mul, Complex.norm_I, one_mul, norm_inv, Complex.norm_real,
       Real.norm_of_nonneg (Real.sqrt_nonneg 2)]
-  have hPderivDeg : (pderiv i p).totalDegree ≤ D := by
+  have hPderivDeg : (pderiv i p).totalDegree ≤ dDeg := by
     apply Finset.sup_le; intro e he
     have hnz : (pderiv i p).coeff e ≠ 0 := mem_support_iff.mp he
     rw [coeff_pderiv] at hnz
@@ -318,39 +321,39 @@ theorem polyCutNorm_envelopeRow_le (H : Matrix (Fin n) (Fin n) ℂ) {M_H : ℝ} 
     have hShift : (∑ j : Fin n, (e + Finsupp.single i 1 : Fin n →₀ ℕ) j) = (∑ j, e j) + 1 := by
       simp [Finset.sum_add_distrib, Finsupp.single_apply]
     omega
-  have hT1 : polyCutNorm (D + 1) (C (Real.sqrt (2 * 1) : ℂ) * pderiv i p) ≤
-      Real.sqrt 2 * cP * (Fintype.card (CutExp n D) : ℝ) * ((D : ℝ) + 1) * polyCutNorm D p := by
+  have hT1 : polyCutNorm (dDeg + 1) (C (Real.sqrt (2 * 1) : ℂ) * pderiv i p) ≤
+      Real.sqrt 2 * cP * (Fintype.card (CutExp n dDeg) : ℝ) * ((dDeg : ℝ) + 1) * polyCutNorm dDeg p := by
     rw [polyCutNorm_C_mul, hSq2]
-    have hMono := polyCutNorm_mono_le (Nat.le_succ D) hPderivDeg
-    have hPd := polyCutNorm_pderiv_le D i hp
+    have hMono := polyCutNorm_mono_le (Nat.le_succ dDeg) hPderivDeg
+    have hPd := polyCutNorm_pderiv_le dDeg i hp
     calc
-      Real.sqrt 2 * polyCutNorm (D + 1) (pderiv i p)
-        ≤ Real.sqrt 2 * (cP * ((Fintype.card (CutExp n D) : ℝ) * ((D : ℝ) + 1) * polyCutNorm D p)) :=
+      Real.sqrt 2 * polyCutNorm (dDeg + 1) (pderiv i p)
+        ≤ Real.sqrt 2 * (cP * ((Fintype.card (CutExp n dDeg) : ℝ) * ((dDeg : ℝ) + 1) * polyCutNorm dDeg p)) :=
           mul_le_mul_of_nonneg_left (hMono.trans (mul_le_mul_of_nonneg_left hPd (by positivity))) (Real.sqrt_nonneg 2)
-      _ = Real.sqrt 2 * cP * (Fintype.card (CutExp n D) : ℝ) * ((D : ℝ) + 1) * polyCutNorm D p := by ring
-  have hT2 : polyCutNorm (D + 1) (C (Complex.I * (Real.sqrt (2 * 1) : ℂ)⁻¹) * linearPhaseRow (H i) * p) ≤
-      (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm D p := by
+      _ = Real.sqrt 2 * cP * (Fintype.card (CutExp n dDeg) : ℝ) * ((dDeg : ℝ) + 1) * polyCutNorm dDeg p := by ring
+  have hT2 : polyCutNorm (dDeg + 1) (C (Complex.I * (Real.sqrt (2 * 1) : ℂ)⁻¹) * linearPhaseRow (H i) * p) ≤
+      (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm dDeg p := by
     rw [mul_assoc, polyCutNorm_C_mul, hSq2Inv]
     have hExp : linearPhaseRow (H i) * p = ∑ j : Fin n, C (H i j) * (X j * p) := by
       unfold linearPhaseRow
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl fun j _ => by ring
     rw [hExp]
-    have hSum : polyCutNorm (D + 1) (∑ j : Fin n, C (H i j) * (X j * p)) ≤
-        (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm D p := by
+    have hSum : polyCutNorm (dDeg + 1) (∑ j : Fin n, C (H i j) * (X j * p)) ≤
+        (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm dDeg p := by
       calc
-        polyCutNorm (D + 1) (∑ j : Fin n, C (H i j) * (X j * p))
-          ≤ ∑ j : Fin n, polyCutNorm (D + 1) (C (H i j) * (X j * p)) := polyCutNorm_sum_le _ _ _
-        _ ≤ ∑ _j : Fin n, M_H * (cP * c1 * c1 * polyCutNorm D p) := Finset.sum_le_sum fun j _ => by
+        polyCutNorm (dDeg + 1) (∑ j : Fin n, C (H i j) * (X j * p))
+          ≤ ∑ j : Fin n, polyCutNorm (dDeg + 1) (C (H i j) * (X j * p)) := polyCutNorm_sum_le _ _ _
+        _ ≤ ∑ _j : Fin n, M_H * (cP * c1 * c1 * polyCutNorm dDeg p) := Finset.sum_le_sum fun j _ => by
             rw [polyCutNorm_C_mul]
-            exact mul_le_mul (hH i j) (polyCutNorm_X_mul_le D j hp) (polyCutNorm_nonneg _ _) hMH
-        _ = (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm D p := by simp; ring
+            exact mul_le_mul (hH i j) (polyCutNorm_X_mul_le dDeg j hp) (polyCutNorm_nonneg _ _) hMH
+        _ = (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm dDeg p := by simp; ring
     calc
-      (Real.sqrt 2)⁻¹ * polyCutNorm (D + 1) (∑ j : Fin n, C (H i j) * (X j * p))
-        ≤ (Real.sqrt 2)⁻¹ * ((n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm D p) :=
+      (Real.sqrt 2)⁻¹ * polyCutNorm (dDeg + 1) (∑ j : Fin n, C (H i j) * (X j * p))
+        ≤ (Real.sqrt 2)⁻¹ * ((n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm dDeg p) :=
           mul_le_mul_of_nonneg_left hSum (inv_nonneg.mpr (Real.sqrt_nonneg 2))
-      _ = (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm D p := by ring
-  exact (polyCutNorm_add_le (D + 1) _ _).trans (by linarith)
+      _ = (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * cP * c1 ^ 2 * polyCutNorm dDeg p := by ring
+  exact (polyCutNorm_add_le (dDeg + 1) _ _).trans (by linarith)
 
 theorem polyCutNorm_entryTaylor_le (a : E n → ℂ) (z : E n) (k : ℕ) {M : ℝ} (hM : 0 ≤ M)
     (ha : ‖iteratedFDeriv ℝ k a z‖ ≤ M) :
@@ -448,15 +451,15 @@ theorem exists_normalizedStress_opNorm_bound (n : ℕ) (κ : Type*) [Fintype κ]
   let c1 : ℝ := (Fintype.card (CutExp n 1) : ℝ) + 1
   have hCbox : 1 ≤ Cbox := by dsimp only [Cbox]; linarith [Nat.cast_nonneg (α := ℝ) (Fintype.card (CutExp n Dmax))]
   have hc1 : 1 ≤ c1 := by dsimp only [c1]; linarith [Nat.cast_nonneg (α := ℝ) (Fintype.card (CutExp n 1))]
-  have hCardLe (D : ℕ) (hD : D ≤ Dmax) : (Fintype.card (CutExp n D) : ℝ) ≤ Cbox := by
-    let lift : CutExp n D → CutExp n Dmax := fun e =>
+  have hCardLe (dDeg : ℕ) (hD : dDeg ≤ Dmax) : (Fintype.card (CutExp n dDeg) : ℝ) ≤ Cbox := by
+    let lift : CutExp n dDeg → CutExp n Dmax := fun e =>
       ⟨fun i => ⟨(e.val i).val, Nat.lt_succ_of_le ((Nat.lt_succ_iff.mp (e.val i).isLt).trans hD)⟩,
         e.property.trans hD⟩
     have hInj : Function.Injective lift := by
       intro e₁ e₂ h; apply Subtype.ext; funext i; apply Fin.ext
       exact congrArg (fun e : CutExp n Dmax => (e.val i).val) h
-    have hLe : Fintype.card (CutExp n D) ≤ Fintype.card (CutExp n Dmax) := Fintype.card_le_of_injective lift hInj
-    have hCast : (Fintype.card (CutExp n D) : ℝ) ≤ (Fintype.card (CutExp n Dmax) : ℝ) := by exact_mod_cast hLe
+    have hLe : Fintype.card (CutExp n dDeg) ≤ Fintype.card (CutExp n Dmax) := Fintype.card_le_of_injective lift hInj
+    have hCast : (Fintype.card (CutExp n dDeg) : ℝ) ≤ (Fintype.card (CutExp n Dmax) : ℝ) := by exact_mod_cast hLe
     dsimp only [Cbox]; linarith
   -- Bound `firstStress` (`k = 1`) and `higherStress r` (`k = r + 2`, `r ≤ S`)
   let M_env : ℝ := Real.sqrt 2 * Cbox * Cbox * ((Dmax : ℝ) + 1) +
@@ -888,14 +891,14 @@ theorem exists_normalizedCoefficients_opNorm_bound (n : ℕ) (κ : Type*) [Finty
   have hCpairPos : 0 < C_pair := zero_lt_one.trans_le (le_max_left _ _)
   let Dmax : ℕ := 3 * S + 3
   let Cbox : ℝ := (Fintype.card (CutExp n Dmax) : ℝ) + 1
-  have hCardLe (D : ℕ) (hD : D ≤ Dmax) : (Fintype.card (CutExp n D) : ℝ) ≤ Cbox := by
-    let lift : CutExp n D → CutExp n Dmax := fun e =>
+  have hCardLe (dDeg : ℕ) (hD : dDeg ≤ Dmax) : (Fintype.card (CutExp n dDeg) : ℝ) ≤ Cbox := by
+    let lift : CutExp n dDeg → CutExp n Dmax := fun e =>
       ⟨fun i => ⟨(e.val i).val, Nat.lt_succ_of_le ((Nat.lt_succ_iff.mp (e.val i).isLt).trans hD)⟩,
         e.property.trans hD⟩
     have hInj : Function.Injective lift := by
       intro e₁ e₂ h; apply Subtype.ext; funext i; apply Fin.ext
       exact congrArg (fun e : CutExp n Dmax => (e.val i).val) h
-    have hCast : (Fintype.card (CutExp n D) : ℝ) ≤ (Fintype.card (CutExp n Dmax) : ℝ) :=
+    have hCast : (Fintype.card (CutExp n dDeg) : ℝ) ≤ (Fintype.card (CutExp n Dmax) : ℝ) :=
       by exact_mod_cast Fintype.card_le_of_injective lift hInj
     dsimp only [Cbox]; linarith
   -- Per-step multiplicative growth factor `G_step`
@@ -1268,43 +1271,39 @@ theorem exists_normalizeHistory_transportCoefficients_bound (n : ℕ) (κ : Type
   refine ⟨C_hist, hChist1, ?_⟩
   intro H hH z b hb hb1 car con dir hCarSm hCar hDir hCon M R L B U gap
     hR hL hB hUnorm hGram hLow hgap hFloor P vs normH
+  have hPolyApply (M₀ : Matrix κ (Fin n) (MvPolynomial (Fin n) ℂ)) (a : ℂ)
+      (f : Fin n → MvPolynomial (Fin n) ℂ) :
+      polyApply M₀ (a • f) = a • polyApply M₀ f := by
+    funext r
+    simp only [polyApply, Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_C_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun l _ => by ring
   have hScale : ∀ (k : ℕ) (a : ℂ) (f : Fin n → MvPolynomial (Fin n) ℂ), P k (a • f) = a • P k f := by
     intro k a f
     cases k with
-    | zero =>
-      funext r
-      simp only [P, stressOperators, polyApply, constMatrix, Matrix.mulVec, dotProduct,
-        Pi.smul_apply, smul_eq_C_mul, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun l _ => by ring
+    | zero => exact hPolyApply _ a f
     | succ k' =>
       cases k' with
       | zero =>
+        have hPd (i : Fin n) : (fun j => pderiv i ((a • f) j)) = a • (fun j => pderiv i (f j)) := by
+          funext j
+          simp only [Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
+        dsimp only [P, stressOperators, firstStress]
+        simp_rw [hPd, hPolyApply]
         funext r
-        simp only [P, stressOperators, firstStress, polyApply, constMatrix, Matrix.mulVec, dotProduct,
-          Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul,
+        simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_C_mul, smul_eq_mul,
           Finset.mul_sum, mul_add]
         congr 1
-        · refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun l _ => by ring
-        · refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun l _ => by ring
+        · exact Finset.sum_congr rfl fun i _ => by ring
+        · exact Finset.sum_congr rfl fun i _ => by ring
       | succ r =>
-        funext q
-        have hEnvSmul (l : Fin n) (p : MvPolynomial (Fin n) ℂ) :
-            envelopeRow 1 H l (C a * p) = C a * envelopeRow 1 H l p := by
-          simp only [envelopeRow, pderiv_C_mul]; ring
-        simp only [P, stressOperators, higherStress, polyApply, Matrix.mulVec, dotProduct,
-          Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_C_mul, hEnvSmul,
-          Finset.mul_sum, mul_add]
-        congr 1
-        · congr 1
-          · refine Finset.sum_congr rfl fun l _ => by ring
-          · refine Finset.sum_congr rfl fun i _ => ?_
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun l _ => by ring
-        · refine Finset.sum_congr rfl fun l _ => by ring
+        have hEnv (i : Fin n) :
+            (fun j => envelopeRow 1 H i ((a • f) j)) = a • (fun j => envelopeRow 1 H i (f j)) := by
+          funext j
+          simp only [envelopeRow, Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
+          ring
+        dsimp only [P, stressOperators, higherStress]
+        simp_rw [hEnv, hPolyApply]
+        rw [← Finset.smul_sum, ← smul_add, ← smul_add]
   have hEqRaw : normalizedCoefficients (normalizedOperator (b : ℂ) P) R L B 1 U (b : ℂ) S = normH :=
     normalizedCoefficients_eq_raw P hScale R M L B 1 U (b : ℂ) S
   have hBnorm : ‖(b : ℂ)‖ ≤ 1 := by

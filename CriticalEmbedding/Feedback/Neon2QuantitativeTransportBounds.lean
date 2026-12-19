@@ -1020,7 +1020,7 @@ private lemma gAdj_smul_col {n : ℕ} (c : ℝ) (u : Mat2Vec n) (j : Fin 2) (f :
 
 /-- Quantitative Stage-A operator-norm bound on `cartesianPrimitive` and `transportPair`
 at fixed `m = 1`: linear in `1 + gap⁻¹`! -/
-theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 0 ≤ M_U) (hcU : 0 < c_U) :
+theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (_hMU : 0 ≤ M_U) (hcU : 0 < c_U) :
     ∃ C_pair : ℝ, 0 < C_pair ∧
       ∀ (U : Matrix (Fin n) (Fin 2) ℂ),
         ‖vecOfMat2 U‖ ≤ M_U →
@@ -1207,7 +1207,7 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
           have hSub (x y z w : MvPolynomial (Fin n) ℂ) : (x + y) - (z + w) = (x - z) + (y - w) := by
             abel
           rw [hSub, hSliceAdd]
-          simp only [MvPolynomial.coeff_add]
+          simp only [AddMonoidAlgebra.coeff_add]
           ring
         map_smul' := fun c p => by
           ext e
@@ -1316,7 +1316,7 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         (fun u => sliceCoordinate 1 (dualMat u) 1) _ (hColCont 1) (hCoordCont 1) hSub
       dsimp only [primCLM, primCut, cartesianPrimitive, LinearMap.coe_toContinuousLinearMap',
         LinearMap.coe_mk, AddHom.coe_mk]
-      simp only [MvPolynomial.coeff_add]
+      simp only [AddMonoidAlgebra.coeff_add]
       exact (hA _).add (hB _)
     have hMapCont : ContinuousOn primCLM K_U := by
       let bas := Module.finBasis ℝ (CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1))
@@ -1464,6 +1464,7 @@ theorem norm_metricRowGram_inverse_le {V W : Type*}
           (mul_le_mul_of_nonneg_left (R.le_opNorm w) (ContinuousLinearMap.opNorm_nonneg _)) (by positivity)
     _ = ‖A.toContinuousLinearMap‖ * ‖R‖ ^ 2 * ‖w‖ * ‖u‖ := by ring
 
+omit [T2Space M] [DecidableEq κ] in
 /-- **Pre-State Moving-Kernel & Dual-Frame `ForcingJet` Bounds (`room_kernel_dual_forcingJet`)**:
 Replaces the late-room `IsCompact A` constants `P₁` in `exists_ordinary_pivot_outer_metric_jets`
 with 100% pre-state constants `(C_rows, C_dual)` computed strictly from `(J, met, M_row, R_B, B_ker)`
