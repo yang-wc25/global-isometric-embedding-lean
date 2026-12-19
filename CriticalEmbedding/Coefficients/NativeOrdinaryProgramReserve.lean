@@ -108,6 +108,13 @@ section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
+set_option diagnostics true
+set_option diagnostics.threshold 40
+private abbrev covNorm : NormedAddCommGroup Cov :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private abbrev covSpace : NormedSpace ℝ Cov :=
+  ContinuousLinearMap.toNormedSpace
+attribute [local instance 2500] covNorm covSpace
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -176,7 +183,7 @@ private theorem winning_pair_transport {I J : Type*}
   subst d'
   exact h
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 120000 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ

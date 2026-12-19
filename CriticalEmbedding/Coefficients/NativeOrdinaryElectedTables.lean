@@ -97,8 +97,13 @@ set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
 set_option diagnostics true
-set_option diagnostics.threshold 20
-set_option maxHeartbeats 30000
+set_option diagnostics.threshold 40
+set_option maxHeartbeats 120000
+private abbrev covNorm : NormedAddCommGroup Cov :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private abbrev covSpace : NormedSpace ℝ Cov :=
+  ContinuousLinearMap.toNormedSpace
+attribute [local instance 2500] covNorm covSpace
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -143,11 +148,12 @@ theorem MaterialKernelPatch.ordinary_elected_tables
     let ref : Fin 96 → Y := fun i => R (vec i)
     let pair := P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right left
     ∃ (X : Fin n → Cov →L[ℝ] Y →L[ℝ] ℝ) (V : Fin n → Cov →L[ℝ] Cov →L[ℝ] Y →L[ℝ] ℝ),
-      (∀ ν : Fin 2, openingReadTable X right ref (Pi.single ν 1) = pair.1 ν ∧
-        openingReadTable (fun i => V i u) right ref (Pi.single ν 1) = pair.2 ν) ∧
+      (∀ ν : Fin 2, openingReadTable (I := Fin n) (K := Fin 96) (Y := Y) (A := Cov) X right ref (Pi.single ν 1) = pair.1 ν ∧
+        openingReadTable (I := Fin n) (K := Fin 96) (Y := Y) (A := Cov) (fun i => V i u) right ref (Pi.single ν 1) = pair.2 ν) ∧
       ∀ (ξ : Cov) (r : Fin 2 → Cov) (l : Fin 2 → Y),
         let tab := P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l
-        openingReadTable X r l = tab.1 ∧ openingReadTable (fun i => V i ξ) r l = tab.2 := by
+        openingReadTable (I := Fin n) (K := Fin 2) (Y := Y) (A := Cov) X r l = tab.1 ∧
+          openingReadTable (I := Fin n) (K := Fin 2) (Y := Y) (A := Cov) (fun i => V i ξ) r l = tab.2 := by
   intro Y R vec ref pair
   let k := μ x
   let cot := P.cotangentReindex (MarkAt p x)
