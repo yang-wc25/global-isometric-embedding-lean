@@ -427,6 +427,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             (_hangInv : bank.RadialAngularInventory degrees
               (fun k => quarticFeedbackBase (chosen.block (k + 1)).grade (nativeGridFeedbackDepth n k)
                 (0 : Fin 2).castSucc) coord angular)
+            {K_reader : ℕ → ℝ} (_hK_readerPos : ∀ k, 0 < K_reader k)
             {early₂ slowFee₂_0 jointFee₂_0 : ℝ} (_hEarly₂ : 0 < early₂) (_hslow₂_0 : 1 ≤ slowFee₂_0),
             -- Stage B: Pre-`request` choices (with Stage-0 Band-1 fees & `early₂` ALREADY known!).
             ∃ (K : ℝ) (_hK : 0 ≤ K) (epsAt : ℕ → ℝ) (_heps : ∀ k, 0 < epsAt k)
@@ -502,6 +503,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                   (∀ _xm : M, FirstArrayOrderAt atlas centers eScale chosen.block g Fout μ L α guard stage
                     (J₂ stage + 514) state) ∧
                   (∀ xm : M, (R xm).packet.window = Metric.ball (R xm).center t ∧
+                    PurchasedNormalRowBounds (R xm).normal met (J₂ stage) (R xm).packet.window t
+                      (R_row₂ stage) (K_reader stage) ∧
                     ∃ h2t : 0 < 2 * t,
                       WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
                         (R xm).normal.row (R_row₂ stage) ∧
@@ -676,7 +679,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   -- 7. Stage B: Ask the caller for `(K, epsAt, costs, charges, upperBound, request, centers)`.
   obtain ⟨K, hK, epsAt, heps, costs, charges, upperBound, hupper, request, hreq, centers, hAfterStageB⟩ :=
     hAfterStageA hguard hL hα chosen hobs hsrc quote allStages
-      (fun k => ⟨hslots k, hresSlot k, hvelSlot k, hlayoutStrata k⟩) hangInv hEarly₂ hslow₂_0
+      (fun k => ⟨hslots k, hresSlot k, hvelSlot k, hlayoutStrata k⟩) hangInv hK_readerPos hEarly₂ hslow₂_0
   -- 8. Pre-request curvature purchase (Band-0 at `max 1 (J₀ + 513)`)
   --    plus Stage-0 Band-1 row/frame entry, Stage-0 FirstArray perturbation cap, and Stage-0 wide cap!
   let depth₀ := nativeGridFeedbackDepth n 0
@@ -1085,6 +1088,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         (∀ _xm : M, FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage
           (J₂ stage + 514) state) ∧
         (∀ xm : M, (R xm).packet.window = Metric.ball (R xm).center t ∧
+          PurchasedNormalRowBounds (R xm).normal met (J₂ stage) (R xm).packet.window t
+            (R_row₂ stage) (K_reader stage) ∧
           ∃ h2t : 0 < 2 * t,
             WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
               (R xm).normal.row (R_row₂ stage) ∧
@@ -1189,6 +1194,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         R.active ⊆ site.obs (own xm) ∧
         FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage (J₂ stage + 514) state ∧
         (R.packet.window = Metric.ball R.center t ∧
+          PurchasedNormalRowBounds R.normal met (J₂ stage) R.packet.window t (R_row₂ stage) (K_reader stage) ∧
           ∃ h2t : 0 < 2 * t,
             WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall R.center (2 * t)) R.normal.row (R_row₂ stage) ∧
             WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall R.center (2 * t)) (fderiv ℝ R.normal.row) (R_row₂ stage) ∧
@@ -1394,6 +1400,27 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         hRowDerivFrame.1 hRowDerivFrame.2.1 hRowDerivFrame.2.2 hReaderAtWindow hWholeHaarAt damping
         (hGaussJets₂ stage)
       have hWinBallEq : room.packet.window = Metric.ball room.center t := by rw [win, window, center]
+      have hRowBounds₂ : PurchasedNormalRowBounds room.normal met (J₂ stage) room.packet.window t
+          (R_row₂ stage) (K_reader stage) := by
+        rw [sameN, win]
+        refine ⟨fun z hz => ?_, fun v hv Z hZ => ?_⟩
+        · have hNearZ := W.row_near z (equals.symm ▸ hz)
+          have hDistZ : ‖N.row z - originalPolarTerminalModel (width := widths) (pulseWidth := pScale)
+              (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar) (seed := seed)
+              (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
+              (terminalWidth := eScale) j₀ i a (centers i) (y xm)‖ ≤ δ₁ := by
+            rw [← dist_eq_norm]
+            exact (le_max_left _ _).trans hNearZ.le
+          exact (hCenterReader (N.row z) hDistZ).1
+        · have hZsub : Z ⊆ Metric.closedBall (y xm) (2 * t) :=
+            hZ.trans (by rw [window]; exact Metric.ball_subset_closedBall.trans
+              (Metric.closedBall_subset_closedBall (by linarith only [ht])))
+          have hR := weightedJetBound_mono_scale hv hRowDerivFrame.1
+          have hD := weightedJetBound_mono_scale hv hRowDerivFrame.2.1
+          have hF := weightedJetBound_mono_scale hv hRowDerivFrame.2.2
+          exact ⟨⟨hR.1, fun k hk z hz => hR.2 k hk z (hZsub hz)⟩,
+            ⟨hD.1, fun k hk z hz => hD.2 k hk z (hZsub hz)⟩,
+            ⟨hF.1, fun k hk z hz => hF.2 k hk z (hZsub hz)⟩⟩
       have hRowAtRoom :
           ∃ h2t : 0 < 2 * t,
             WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall room.center (2 * t)) room.normal.row (R_row₂ stage) ∧
@@ -1402,7 +1429,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         refine ⟨by positivity, ?_⟩
         rw [center, sameN]
         exact hRowDerivFrame
-      refine ⟨room, radEq, collarBall, cut, obs, hFAStage, ⟨hWinBallEq, hRowAtRoom⟩, _, f.trans labels,
+      refine ⟨room, radEq, collarBall, cut, obs, hFAStage, ⟨hWinBallEq, hRowBounds₂, hRowAtRoom⟩, _, f.trans labels,
         card.le.trans (menu.count_uniform bank (hx xm) _ _ _),
         ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hHighOrderRoom.1, hHighOrderRoom.2.1,
         hHighOrderRoom.2.2.1, hHighOrderRoom.2.2.2⟩
