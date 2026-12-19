@@ -92,25 +92,38 @@ theorem normalizedCoefficients_get_eq_head {«ι» ν κ : Type*} [Fintype «ι�
         ⟨t.val, by rw [normalizedCoefficients_length]; exact t.isLt⟩ =
       (normalizedCoefficients Q R L B m U b (S - t.val)).get
         ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩ := by
-  induction S generalizing t with
+  have hHeadCongr {k₁ k₂ : ℕ} (hk : k₁ = k₂) :
+      (normalizedCoefficients Q R L B m U b k₁).get
+          ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩ =
+        (normalizedCoefficients Q R L B m U b k₂).get
+          ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩ := by
+    subst hk; rfl
+  induction S with
   | zero =>
     have ht0 : t.val = 0 := Nat.lt_one_iff.mp t.isLt
-    simp only [ht0, Nat.sub_zero]
+    have hLhs : (normalizedCoefficients Q R L B m U b 0).get
+        ⟨t.val, by rw [normalizedCoefficients_length]; exact t.isLt⟩ =
+        (normalizedCoefficients Q R L B m U b 0).get
+        ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩ := by
+      congr 1; exact Fin.ext ht0
+    exact hLhs.trans (hHeadCongr (by omega))
   | succ S ih =>
     rcases Nat.eq_zero_or_pos t.val with ht0 | htPos
-    · simp only [ht0, Nat.sub_zero]
+    · have hLhs : (normalizedCoefficients Q R L B m U b (S + 1)).get
+          ⟨t.val, by rw [normalizedCoefficients_length]; exact t.isLt⟩ =
+          (normalizedCoefficients Q R L B m U b (S + 1)).get
+          ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩ := by
+        congr 1; exact Fin.ext ht0
+      exact hLhs.trans (hHeadCongr (by omega))
     · obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero htPos.ne'
       have hkLt : k < S + 1 := by omega
-      have hSub : S + 1 - t.val = S - k := by omega
       have hStep :
           (normalizedCoefficients Q R L B m U b (S + 1)).get
               ⟨t.val, by rw [normalizedCoefficients_length]; exact t.isLt⟩ =
             (normalizedCoefficients Q R L B m U b S).get
               ⟨k, by rw [normalizedCoefficients_length]; exact hkLt⟩ := by
         simp only [normalizedCoefficients, List.get_eq_getElem, hk, List.getElem_cons_succ]
-      have hSub' : S - k = S + 1 - t.val := by omega
-      rw [hStep, ih ⟨k, hkLt⟩]
-      simp only [hSub']
+      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by omega)))
 
 /-- **Grade-Matched Parameter-Space Jet Bound for `normalizedCoefficients`**:
 Upgrades `exists_normalizedCoefficients_jet_bound` so entry `t : Fin (S + 1)` carries exact factor
@@ -160,48 +173,72 @@ theorem exists_normalizedCoefficients_gradeMatched_jet_bound {E_dom : Type*}
   let liftCut (j : Fin (S + 1)) : CutSpace n (3 * j.val) →L[ℝ] CutSpace n (3 * S) :=
     LinearMap.toContinuousLinearMap
       { toFun := fun v => WithLp.toLp 2 (fun α : CutExp n (3 * S) =>
-          if h : α.val.sum (fun _ k => k) ≤ 3 * j.val then v ⟨α.val, h⟩ else 0)
+          if h : ∑ i : Fin n, (α.val i).val ≤ 3 * j.val then
+            v ⟨fun i => ⟨(α.val i).val,
+              Nat.lt_succ_of_le ((Finset.single_le_sum (fun l _ => Nat.zero_le (α.val l).val)
+                (Finset.mem_univ i)).trans h)⟩, h⟩
+          else 0)
         map_add' := fun u v => by
           apply PiLp.ext; intro α
-          simp only [PiLp.add_apply, WithLp.ofLp_toLp]; split_ifs <;> simp
+          simp only [PiLp.add_apply]; split_ifs <;> simp
         map_smul' := fun c v => by
           apply PiLp.ext; intro α
-          simp only [PiLp.smul_apply, WithLp.ofLp_toLp, RingHom.id_apply, smul_eq_mul]
-          split_ifs <;> simp }
+          simp only [PiLp.smul_apply, RingHom.id_apply]; split_ifs <;> simp }
   have hLiftNorm (j : Fin (S + 1)) : ‖liftCut j‖ ≤ 1 := by
     refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
     rw [one_mul]
     have hSq : ‖liftCut j v‖ ^ 2 ≤ ‖v‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
-      let ι : CutExp n (3 * j.val) → CutExp n (3 * S) := fun β => ⟨β.val, β.property.trans (by omega)⟩
-      have hInj : Injective ι := fun a b hab => Subtype.ext (congrArg Subtype.val hab)
+      let emb : CutExp n (3 * j.val) → CutExp n (3 * S) := fun β =>
+        ⟨fun i => ⟨(β.val i).val, by have := (β.val i).isLt; omega⟩, β.property.trans (by omega)⟩
+      have hInj : Injective emb := fun a b hab => by
+        apply Subtype.ext; funext i; apply Fin.ext
+        exact congrArg (fun x : CutExp n (3 * S) => (x.val i).val) hab
       have hImg : ∑ α : CutExp n (3 * S), ‖liftCut j v α‖ ^ 2 =
-          ∑ α ∈ Finset.univ.image ι, ‖liftCut j v α‖ ^ 2 := by
+          ∑ α ∈ Finset.univ.image emb, ‖liftCut j v α‖ ^ 2 := by
         symm
         refine Finset.sum_subset (Finset.subset_univ _) fun α _ hNot => ?_
-        have hNotLe : ¬ α.val.sum (fun _ k => k) ≤ 3 * j.val := by
+        have hNotLe : ¬ ∑ i : Fin n, (α.val i).val ≤ 3 * j.val := by
           intro hLe
-          exact hNot (Finset.mem_image.mpr ⟨⟨α.val, hLe⟩, Finset.mem_univ _, Subtype.ext rfl⟩)
-        change ‖(if h : α.val.sum (fun _ k => k) ≤ 3 * j.val then v ⟨α.val, h⟩ else 0)‖ ^ 2 = 0
+          let β : CutExp n (3 * j.val) :=
+            ⟨fun i => ⟨(α.val i).val,
+              Nat.lt_succ_of_le ((Finset.single_le_sum (fun l _ => Nat.zero_le (α.val l).val)
+                (Finset.mem_univ i)).trans hLe)⟩, hLe⟩
+          have hEmbEq : emb β = α := by
+            apply Subtype.ext; funext i; exact Fin.ext rfl
+          exact hNot (Finset.mem_image.mpr ⟨β, Finset.mem_univ _, hEmbEq⟩)
+        change ‖(if h : ∑ i : Fin n, (α.val i).val ≤ 3 * j.val then _ else (0 : ℂ))‖ ^ 2 = 0
         simp [hNotLe]
       rw [hImg, Finset.sum_image (fun a _ b _ h => hInj h)]
       refine le_of_eq (Finset.sum_congr rfl fun β _ => ?_)
-      change ‖(if h : β.val.sum (fun _ k => k) ≤ 3 * j.val then v ⟨β.val, h⟩ else 0)‖ ^ 2 = ‖v β‖ ^ 2
-      simp only [β.property, ↓reduceDIte]
+      have hProp : ∑ i : Fin n, ((emb β).val i).val ≤ 3 * j.val := β.property
+      change ‖(if h : ∑ i : Fin n, ((emb β).val i).val ≤ 3 * j.val then
+        v ⟨fun i => ⟨((emb β).val i).val, _⟩, h⟩ else 0)‖ ^ 2 = ‖v β‖ ^ 2
+      simp only [hProp, ↓reduceDIte]
+      have hβEq : (⟨fun i => ⟨((emb β).val i).val,
+          Nat.lt_succ_of_le ((Finset.single_le_sum (fun l _ => Nat.zero_le ((emb β).val l).val)
+            (Finset.mem_univ i)).trans hProp)⟩, hProp⟩ : CutExp n (3 * j.val)) = β := by
+        apply Subtype.ext; funext i; exact Fin.ext rfl
+      rw [hβEq]
     nlinarith [norm_nonneg (liftCut j v), norm_nonneg v]
   have hLiftPoly (j : Fin (S + 1)) (p : MvPolynomial (Fin n) ℂ) (hp : p.totalDegree ≤ 3 * j.val) :
       liftCut j (polyCutVec (3 * j.val) p) = polyCutVec (3 * S) p := by
     apply PiLp.ext; intro α
-    change (if h : α.val.sum (fun _ k => k) ≤ 3 * j.val then p.coeff α.val else 0) = p.coeff α.val
+    change (if h : ∑ i : Fin n, (α.val i).val ≤ 3 * j.val then
+      p.coeff (cutExpToFinsupp (D₀ := 3 * j.val) ⟨fun i => ⟨(α.val i).val, _⟩, h⟩) else 0) =
+      p.coeff (cutExpToFinsupp α)
     split_ifs with h
-    · rfl
+    · congr 1; ext i; rfl
     · symm
       by_contra hne
-      have hMem : α.val ∈ p.support := Finsupp.mem_support_iff.mpr hne
-      have hLe : α.val.sum (fun _ k => k) ≤ p.totalDegree := Finset.le_sup hMem
+      have hMem : cutExpToFinsupp α ∈ p.support := Finsupp.mem_support_iff.mpr hne
+      have hLe : (cutExpToFinsupp α).sum (fun _ k => k) ≤ p.totalDegree := Finset.le_sup hMem
+      have hSumEq : (cutExpToFinsupp α).sum (fun _ k => k) = ∑ i : Fin n, (α.val i).val := by
+        rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]; rfl
+      rw [hSumEq] at hLe
       exact h (hLe.trans hp)
   obtain ⟨C_max, hCmax⟩ := (Set.finite_range C_sub).bddAbove
-  let C_histJet : ℝ := max 1 C_max
+  let C_histJet : ℝ := max 1 ((2 : ℝ) ^ K * C_max)
   have hChist1 : 1 ≤ C_histJet := le_max_left _ _
   refine ⟨C_histJet, hChist1, ?_⟩
   intro Ω Z opΩ hZ w b gap hb hgap hgap1 Q Q_cut R L B U hQ hR hL hB hUs hGpd hGlow hFloor hUn hUd vs
@@ -225,22 +262,37 @@ theorem exists_normalizedCoefficients_gradeMatched_jet_bound {E_dom : Type*}
     have hGr := hSub.1 x hx
     have hDeg : (((normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val).get
         ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩) a).totalDegree ≤ 3 * jIdx.val := by
-      have hG0 := hGr ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩ a
       have hLen : (normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val).length =
           jIdx.val + 1 := normalizedCoefficients_length _ _ _ _ _ _ _ _
-      simpa only [hLen, Nat.add_sub_cancel, Nat.sub_zero] using hG0
-    rw [hLiftPoly jIdx _ hDeg, ← normalizedCoefficients_get_eq_head (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b S t]
-  have hApplied := jetBudget_congr opΩ hZ hEqFun
-    (jetBudget_clm_apply opΩ hZ (liftCut jIdx) hJet0)
-  have hBoundLe : ‖liftCut jIdx‖ * (C_sub jIdx * (1 + gap⁻¹) ^ jIdx.val) ≤
+      generalize hList : normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val = l at hGr hLen ⊢
+      cases l with
+      | nil => simp at hLen
+      | cons hd tl =>
+        have hTl : tl.length = jIdx.val := by simp at hLen; exact hLen
+        have hRow : RowDegree (3 * tl.length) hd := hGr.1
+        rw [hTl] at hRow
+        exact hRow a
+    change (liftCut jIdx) (polyCutVec (3 * jIdx.val)
+      (((normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val).get
+        ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩) a)) = _
+    rw [hLiftPoly jIdx _ hDeg]
+    exact congrArg (fun f => polyCutVec (3 * S) (f a))
+      (normalizedCoefficients_get_eq_head (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b S t).symm
+  have hLiftBudget : JetBudget K w Ω Z (fun _ : E_dom => liftCut jIdx) 1 := by
+    refine ⟨contDiffOn_const, zero_le_one, fun k _ x _ => ?_⟩
+    cases k with
+    | zero => simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hLiftNorm jIdx
+    | succ k' => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k')]
+  have hApplied := jetBudget_congr opΩ hZ
+    (jetBudget_clm_apply opΩ hZ hLiftBudget hJet0) hEqFun
+  have hBoundLe : (2 : ℝ) ^ K * 1 * (C_sub jIdx * (1 + gap⁻¹) ^ jIdx.val) ≤
       C_histJet * (1 + gap⁻¹) ^ (S - t.val) := by
-    have hC : C_sub jIdx ≤ C_histJet := (hCmax ⟨jIdx, rfl⟩).trans (le_max_right _ _)
+    have hC : (2 : ℝ) ^ K * C_sub jIdx ≤ C_histJet :=
+      (mul_le_mul_of_nonneg_left (hCmax ⟨jIdx, rfl⟩) (by positivity)).trans (le_max_right _ _)
     have hGapNN : 0 ≤ (1 + gap⁻¹) ^ (S - t.val) := by positivity
     calc
-      ‖liftCut jIdx‖ * (C_sub jIdx * (1 + gap⁻¹) ^ jIdx.val)
-          ≤ 1 * (C_sub jIdx * (1 + gap⁻¹) ^ (S - t.val)) :=
-            mul_le_mul_of_nonneg_right (hLiftNorm jIdx) (mul_nonneg (zero_le_one.trans (hCsub1 jIdx)) hGapNN)
-      _ = C_sub jIdx * (1 + gap⁻¹) ^ (S - t.val) := one_mul _
+      (2 : ℝ) ^ K * 1 * (C_sub jIdx * (1 + gap⁻¹) ^ jIdx.val)
+          = ((2 : ℝ) ^ K * C_sub jIdx) * (1 + gap⁻¹) ^ (S - t.val) := by dsimp only [jIdx]; ring
       _ ≤ C_histJet * (1 + gap⁻¹) ^ (S - t.val) := mul_le_mul_of_nonneg_right hC hGapNN
   exact ⟨hApplied.1, by positivity, fun j hj x hx => (hApplied.2.2 j hj x hx).trans hBoundLe⟩
 
@@ -307,7 +359,8 @@ theorem exists_normalizeHistory_gradeMatched_bound (n : ℕ) (κ : Type*) [Finty
         have hPd (i : Fin n) : (fun j => pderiv i ((c • f) j)) = c • (fun j => pderiv i (f j)) := by
           funext j; simp only [Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
         dsimp only [P, stressOperators, firstStress]
-        simp_rw [hPd, hPA]
+        simp_rw [hPd]
+        simp_rw [hPA]
         funext r
         simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_C_mul, smul_eq_mul,
           Finset.mul_sum, mul_add]
@@ -316,10 +369,14 @@ theorem exists_normalizeHistory_gradeMatched_bound (n : ℕ) (κ : Type*) [Finty
         · exact Finset.sum_congr rfl fun i _ => by ring
       | succ r =>
         have hEnv (i : Fin n) :
-            (fun j => envelopeRow 1 H i ((c • f) j)) = c • (fun j => envelopeRow 1 H i (f j)) := by
-          funext j; simp only [envelopeRow, Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]; ring
+            (fun j => PrimaryGaussianTransport.envelopeRow 1 H i ((c • f) j)) =
+              c • (fun j => PrimaryGaussianTransport.envelopeRow 1 H i (f j)) := by
+          funext j
+          simp only [PrimaryGaussianTransport.envelopeRow, Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
+          ring
         dsimp only [P, stressOperators, higherStress]
-        simp_rw [hEnv, hPA]
+        simp_rw [hEnv]
+        simp_rw [hPA]
         rw [← Finset.smul_sum, ← smul_add, ← smul_add]
   have htLt : t.val < S + 1 := hLenS ▸ t.isLt
   let gIdx : Fin (S + 1) := ⟨S - t.val, by omega⟩
@@ -387,13 +444,17 @@ theorem globalNativeTaylorMark_mem_compactMarkBox_weighted
   have hpBody : p ∈ T.body := T.includes hp
   have hExt (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) :
       T.extend f p = f p := (T.extend_germ f hpBody).self_of_nhds
+  let M_raw : ℝ := ∑ u : NativeFrozenSlot J n dDeg q, ∑ a : Fin (criticalDim n),
+    ‖nativeTaylorCoefficient q dDeg rows z p u a‖
+  have hMrawNN : 0 ≤ M_raw :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
+  have hRawBd (u : NativeFrozenSlot J n dDeg q) (a : Fin (criticalDim n)) :
+      ‖nativeTaylorCoefficient q dDeg rows z p u a‖ ≤ M_raw :=
+    (Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ a)).trans
+      (Finset.single_le_sum (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ u))
   have hBase := globalNativeTaylorMark_mem_compactMarkBox q dDeg T
-    (fun _ _ _ => (0 : MvPolynomial (Fin n) ℂ)) z grade buf weight ξ H
-    M_wt M_H c_pd M_ξ 0 _hMwt hMH _hMξ le_rfl h hh p hp hBuf hWt hSymm hHX
-    (fun u a => by
-      have hZ : nativeTaylorCoefficient q dDeg (fun _ _ _ => (0 : MvPolynomial (Fin n) ℂ)) z p u a = 0 := by
-        unfold nativeTaylorCoefficient; simp
-      rw [hZ, norm_zero])
+    rows z grade buf weight ξ H M_wt M_H c_pd M_ξ M_raw _hMwt hMH _hMξ hMrawNN
+    h hh p hp hBuf hWt hSymm hHX hRawBd
   have hCoeffPart (im : Bool) :
       ‖if im then m.imagCoeff else m.realCoeff‖ ≤ Real.sqrt (criticalDim n : ℝ) * M_coeff := by
     rw [pi_norm_le_iff_of_nonneg (by positivity)]
@@ -602,7 +663,7 @@ theorem transport_gap_absorption_cap (n stage m : ℕ) (par : PhysicalFeedbackPa
         ((128 / 33 : ℝ) * (2 / c₀)) * h ^ (e / 640 - par.β) := by
       have h1 := mul_le_mul hRatioHi (h1g.trans_eq hInvEq) (by positivity) (by positivity)
       have hAdd : h ^ (e / 640) * h ^ (-par.β) = h ^ (e / 640 - par.β) := by
-        rw [← Real.rpow_add hh]; congr 1; ring
+        rw [← Real.rpow_add hh]; rfl
       calc
         ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
             ≤ ((128 / 33 : ℝ) * h ^ (e / 640)) * ((2 / c₀) * h ^ (-par.β)) := h1
@@ -620,6 +681,8 @@ theorem transport_gap_absorption_cap (n stage m : ℕ) (par : PhysicalFeedbackPa
       _ = (((128 / 33 : ℝ) * (2 / c₀)) * h ^ (e / 5120)) * h ^ (3 * e / 5120) := by rw [hSplit]; ring
       _ ≤ 1 * h ^ (3 * e / 5120) := mul_le_mul_of_nonneg_right (hC3 h hh hle3) (Real.rpow_nonneg hh.le _)
       _ = h ^ (3 * e / 5120) := one_mul _
+  have hdbNN : 0 ≤ (d : ℝ) / (b : ℝ) := div_nonneg d.property.le b.property.le
+  have hPairNN : 0 ≤ ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹) := mul_nonneg hdbNN (by positivity)
   have hPair1 : ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹) ≤ 1 :=
     hPairPow.trans (Real.rpow_le_one hh.le hh1 (by positivity))
   have hStrain : C_hist * (d : ℝ) ^ 2 * (((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)) ^ S_ord ≤ h ^ (2 : ℝ) := by
@@ -635,7 +698,7 @@ theorem transport_gap_absorption_cap (n stage m : ℕ) (par : PhysicalFeedbackPa
       calc
         (((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)) ^ S_ord
             ≤ (h ^ (3 * e / 5120)) ^ S_ord :=
-              pow_le_pow_left₀ (by positivity) hPairPow S_ord
+              pow_le_pow_left₀ hPairNN hPairPow S_ord
         _ = h ^ ((S_ord : ℝ) * (3 * e / 5120)) := by
               rw [← Real.rpow_natCast, ← Real.rpow_mul hh.le]; congr 1; ring
         _ ≤ h ^ (3 : ℝ) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hSge3
@@ -646,7 +709,7 @@ theorem transport_gap_absorption_cap (n stage m : ℕ) (par : PhysicalFeedbackPa
     calc
       C_hist * (d : ℝ) ^ 2 * (((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)) ^ S_ord
           ≤ C_hist * 1 * h ^ (3 : ℝ) :=
-            mul_le_mul (mul_le_mul_of_nonneg_left hD2 hCh) hPowS (by positivity) (by positivity)
+            mul_le_mul (mul_le_mul_of_nonneg_left hD2 hCh) hPowS (pow_nonneg hPairNN S_ord) (mul_nonneg hCh zero_le_one)
       _ = (C_hist * h ^ (1 : ℝ)) * h ^ (2 : ℝ) := by rw [mul_one, hH3]; ring
       _ ≤ 1 * h ^ (2 : ℝ) := mul_le_mul_of_nonneg_right hCh1 (Real.rpow_nonneg hh.le _)
       _ = h ^ (2 : ℝ) := one_mul _
@@ -670,14 +733,14 @@ theorem transport_gap_absorption_cap (n stage m : ℕ) (par : PhysicalFeedbackPa
       calc
         ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1 - S_ord)
             ≤ (h ^ (e / 1280)) ^ (Q_ord + 1 - S_ord) :=
-              pow_le_pow_left₀ (by positivity) hRatioHalf _
+              pow_le_pow_left₀ hdbNN hRatioHalf _
         _ = h ^ (((Q_ord + 1 - S_ord : ℕ) : ℝ) * (e / 1280)) := by
               rw [← Real.rpow_natCast, ← Real.rpow_mul hh.le]; congr 1; ring
         _ ≤ h ^ (e + 2 * par.β) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpGe
         _ ≤ (d : ℝ) ^ 2 := hD2Ge
     have hSplitQ : Q_ord + 1 = S_ord + (Q_ord + 1 - S_ord) := by dsimp only [Q_ord]; omega
     rw [hSplitQ, pow_add]
-    exact mul_le_mul_of_nonneg_left hDiffLe (by positivity)
+    exact mul_le_mul_of_nonneg_left hDiffLe (pow_nonneg hdbNN S_ord)
   have hCutRes : (h ^ par.β) ^ (N_cut + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord := by
     have hRatioLo : h ^ (e / 640 + par.β) ≤ (d : ℝ) / (b : ℝ) := by
       have hBle : (b : ℝ) ≤ h ^ (e / 2 - e / 640) := by
@@ -744,7 +807,7 @@ theorem exists_multiSheet_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
   classical
   rcases Nat.eq_zero_or_pos k with rfl | hkPos
   · refine ⟨1, 1 / 2, 1, zero_lt_one, by norm_num, le_rfl, zero_lt_one,
-      fun _ _ _ _ _ _ _ _ _ _ _ _ _ => ⟨Fin.elim0, fun j => j.elim0,
+      fun _ _ _ _ _ _ _ _ _ _ _ _ _ => ⟨fun j => j.elim0, fun j => j.elim0,
         fun _ _ _ => ⟨fun j => j.elim0, fun j => j.elim0⟩⟩⟩
   have hBallPos (j : Fin k) : 0 < (μ j).real (closedBall (0 : V j) (1 / 2)) := by
     have hOpen : 0 < (μ j) (ball (0 : V j) (1 / 2)) :=
@@ -779,7 +842,7 @@ theorem exists_multiSheet_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
       linarith only [hHalf, hmMinPos, hmMinLe j]
     exact exists_spectralSeparated_in_closedBall (μ j) (fun θ => ratio j (z₀, θ))
       (div_nonneg hBord.le ha.le) (mul_nonneg hcSepPos.le ha.le)
-      (by rwa [hEqFail]) hLt
+      (by rw [hEqFail]; exact hFail j) hLt
   choose θ₀ hθ₀Mem hθ₀Sep using hPick
   refine ⟨θ₀, hθ₀Mem, fun ρ_sub hρPos hρLe => ?_⟩
   have hSubUnit (j : Fin k) : closedBall (θ₀ j) ρ_sub ⊆ closedBall (0 : V j) 1 := by
@@ -803,11 +866,15 @@ theorem exists_multiSheet_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
         (L_θ * a) * ρ_sub
             ≤ (L_θ * a) * (c_sep / (4 * (L_θ + 1) * ((B_res : ℝ) + 1) ^ 3)) :=
               mul_le_mul_of_nonneg_left hSub2 (by positivity)
-        _ = (L_θ / (L_θ + 1)) * ((c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3)) := by ring
+        _ = (L_θ / (L_θ + 1)) * ((c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3)) := by
+              field_simp [(by positivity : (0 : ℝ) < L_θ + 1).ne',
+                (by positivity : (0 : ℝ) < ((B_res : ℝ) + 1) ^ 3).ne']
         _ ≤ 1 * ((c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3)) :=
               mul_le_mul_of_nonneg_right hDiv (by positivity)
         _ = (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) := one_mul _
-    linarith only [hLz, hAng]
+    have hHalfSum : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) + (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) =
+        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by ring
+    linarith only [hLz, hAng, hHalfSum]
   have hRes := resonanceFree_subBall_uniform_floor z₀ t (θ₀ j) ρ_sub (ratio j) (plus j) (minus j)
     (M_minus := M_minus) (ε := c_sep * a) (L_z := L_z) (L_θ := L_θ * a) B_res
     hMpos (mul_pos hcSepPos ha) (hθ₀Sep j)
@@ -815,7 +882,7 @@ theorem exists_multiSheet_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     (fun z hz θ hθ => by
       have hθSub : θ ∈ closedBall (θ₀ j) c_sub := closedBall_subset_closedBall hρLe hθ
       exact (hLip j z hz (θ₀ j) (hθ₀Mem j) θ hθSub).trans
-        (add_le_add_left (mul_le_mul_of_nonneg_left (mem_closedBall.mp hθ) (by positivity)) _))
+        (add_le_add_left (mul_le_mul_of_nonneg_left (mem_closedBall.mp hθ) (mul_nonneg hLθ ha.le)) (L_z * t)))
     hSmall
   intro p hp u hu v hv
   have hEq : M_minus * (c_sep * a / (2 * ((B_res : ℝ) + 1) ^ 2)) = c_gap * a := by
@@ -841,20 +908,20 @@ theorem subBall_openStrata_reserve_and_pullback {m slots : ℕ} {V : Fin m → T
     let φ := subBallProdSubtype θ₀ hθ hρpos hρle
     let U_sub : Fin slots → Set (subBallProdBody V) :=
       fun s => φ '' (U_base s ∩ {t | t.val ∈ subBallProdInterior V})
-    let D : ℕ := ∑ j : Fin m, Module.finrank ℝ (V j)
+    let dimTotal : ℕ := ∑ j : Fin m, Module.finrank ℝ (V j)
     (∀ s, IsOpen (U_sub s)) ∧
-    (∀ s, ENNReal.ofReal (ρ ^ D * r_base) ≤ ν (U_sub s)) ∧
+    (∀ s, ENNReal.ofReal (ρ ^ dimTotal * r_base) ≤ ν (U_sub s)) ∧
     (∀ s, ∀ y ∈ U_sub s, ∀ j, (y.val j).1 ∈ closedBall (θ₀ j) ρ) ∧
     (∀ node : Fin slots → subBallProdBody V, (∀ s, node s ∈ U_sub s) →
       ∃ draw_base : Fin slots → subBallProdBody V,
         ∀ s, draw_base s ∈ U_base s ∧ (node s).val = subBallProdAffine θ₀ ρ (draw_base s).val) := by
-  intro μ_prod ν φ U_sub D
+  intro μ_prod ν φ U_sub dimTotal
   have hSpec (s : Fin slots) :=
     subBallProdSubtype_isOpen_image_interior θ₀ hθ hρpos hρle (U_base s) (hOpen s)
   have hMeas (s : Fin slots) :=
     subBallProdSubtype_measure_image_interior μ θ₀ hθ hρpos hρle (U_base s) (hOpen s).measurableSet
   refine ⟨fun s => (hSpec s).1, fun s => ?_, fun s => (hSpec s).2.1, fun node hNode => ?_⟩
-  · rw [hMeas s, ENNReal.ofReal_mul (pow_nonneg hρpos.le D)]
+  · rw [hMeas s, ENNReal.ofReal_mul (pow_nonneg hρpos.le dimTotal)]
     exact mul_le_mul' le_rfl (hMass s)
   · choose draw_base hDraw hEq using fun s => (hSpec s).2.2 (node s) (hNode s)
     exact ⟨draw_base, fun s => ⟨hDraw s, (congrArg Subtype.val (hEq s)).symm⟩⟩
@@ -971,6 +1038,7 @@ def transport_stage0_materialGridMeanData_of_neumann_and_quadrature
       (Real.rpow_pos_of_pos site.positive _).le
     have hMax : max 1 (w : ℝ)⁻¹ = (w : ℝ)⁻¹ :=
       max_eq_right ((one_le_inv₀ w.property).mpr hw1)
+    dsimp only [MixedPhysicalSite.withMaterialPhases]
     simpa only [hMax] using weightedJetBound_to_meanObservationPrice (hTotJet a) hδ0 hδw hz
   remaining := hRem
   paidPosition := fun a z _ => by
@@ -987,7 +1055,7 @@ def transport_stage0_materialGridMeanData_of_neumann_and_quadrature
       have hVal := congrArg Fin.val hl
       simpa only [Fin.val_castSucc, Fin.val_zero] using hVal)
     subst hl0
-    let Lᵖ := site.withMaterialPhases phase wave
+    let Lsite := site.withMaterialPhases phase wave
     let active := Finset.univ.filter (fun u : Fin count => (site.chart a).symm z ∈ tsupport (summands u).field)
     let fee : Fin count → ℝ := fun u => if u ∈ active then B_room * (w : ℝ)⁻¹ else 0
     refine ⟨fee, ?_, ?_⟩
@@ -1028,14 +1096,14 @@ def transport_stage0_materialGridMeanData_of_neumann_and_quadrature
       calc
         (active.card : ℝ) * (B_room * (w : ℝ)⁻¹)
             = ((active.card : ℝ) * B_room) * (w : ℝ)⁻¹ := by ring
-        _ ≤ ((overlap : ℝ) * B_room) * Lᵖ.δ ^ (-3 / 2 : ℝ) :=
+        _ ≤ ((overlap : ℝ) * B_room) * Lsite.δ ^ (-3 / 2 : ℝ) :=
               mul_le_mul (mul_le_mul_of_nonneg_right hCardLe hBroom0) hwInvLe
                 (inv_nonneg.mpr w.property.le) (mul_nonneg (Nat.cast_nonneg _) hBroom0)
-        _ ≤ ((rawCost.mean 0).coefficient : ℝ) * Lᵖ.δ ^ (-3 / 2 : ℝ) :=
+        _ ≤ ((rawCost.mean 0).coefficient : ℝ) * Lsite.δ ^ (-3 / 2 : ℝ) :=
               mul_le_mul_of_nonneg_right hMeanCoeff (Real.rpow_nonneg (Real.rpow_pos_of_pos site.positive _).le _)
-        _ = ((rawCost.mean 0).coefficient : ℝ) * 1 * Lᵖ.δ ^ (-3 / 2 : ℝ) := by ring
+        _ = ((rawCost.mean 0).coefficient : ℝ) * 1 * Lsite.δ ^ (-3 / 2 : ℝ) := by ring
         _ ≤ ((rawCost.mean 0).coefficient : ℝ) *
-              site.amplitude ^ (-((rawCost.mean 0).loss : ℝ) * _) * Lᵖ.δ ^ (-3 / 2 : ℝ) :=
+              site.amplitude ^ (-((rawCost.mean 0).loss : ℝ) * _) * Lsite.δ ^ (-3 / 2 : ℝ) :=
               mul_le_mul_of_nonneg_right
                 (mul_le_mul_of_nonneg_left hLossGe1 (NNReal.coe_nonneg _))
                 (Real.rpow_nonneg (Real.rpow_pos_of_pos site.positive _).le _)
@@ -1150,6 +1218,7 @@ private theorem transport_three_halves_beta_bounds {stage : ℕ}
     linarith only [hdet, hblk, par.eta_pos, par.beta_pos]
   exact ⟨by linarith only [hsmall], by linarith only [hsmall], by linarith only [hsmall]⟩
 
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] in
 private theorem transport_zero_native (e : OpenPartialHomeomorph M X) (z : X) (m : ℕ) (δ : ℝ) :
     NativePacketBound e z m δ (0 : M → Y) 0 := by
   refine ⟨by simp, ?_⟩
@@ -1235,7 +1304,7 @@ private def transport_homogeneous_slot
   let P : QuarticMeanField n M := ⟨W.mean, W.meanSmooth⟩
   let V : Fin W.count → QuarticModeField n M := fun a =>
     ⟨W.realField a, W.imagField a, W.realSmooth a⟩
-  let D : QuarticComponentData n «ι» W.count :=
+  let Ddata : QuarticComponentData n «ι» W.count :=
     { wavelength := W.wavelength
       carrier := fun _ _ _ => (1 : ℂ)
       principal := fun _ _ _ _ _ => 0
@@ -1243,15 +1312,15 @@ private def transport_homogeneous_slot
       packetValue := fun _ _ _ => 0
       meanError := fun _ _ _ => 0
       packetError := fun _ _ _ a => err a }
-  have hFromEq : QuarticWeight.fromComponents D.wavelength P V = W := by cases W; rfl
+  have hFromEq : QuarticWeight.fromComponents Ddata.wavelength P V = W := by cases W; rfl
   have hMeanJet : QuarticComponentJet (fun y =>
       quarticPacketComponent (site.chart b) u v (0 : Tensor) y -
       quarticPacketComponent (site.chart b) u v (linearStrain (I := IM) site.σ site.reference P.field) y -
-      ∑ a, (D.carrier b a y * D.principal b a u v y).re) z k site.δ (D.meanError b z k * (‖u‖ * ‖v‖)) := by
+      ∑ a, (Ddata.carrier b a y * Ddata.principal b a u v y).re) z k site.δ (Ddata.meanError b z k * (‖u‖ * ‖v‖)) := by
     have hEq : (fun y =>
         quarticPacketComponent (site.chart b) u v (0 : Tensor) y -
         quarticPacketComponent (site.chart b) u v (linearStrain (I := IM) site.σ site.reference P.field) y -
-        ∑ a, (D.carrier b a y * D.principal b a u v y).re) = fun _ : X => (0 : ℝ) := by
+        ∑ a, (Ddata.carrier b a y * Ddata.principal b a u v y).re) = fun _ : X => (0 : ℝ) := by
       funext y
       change quarticPacketComponent (site.chart b) u v 0 y -
         quarticPacketComponent (site.chart b) u v (linearStrain (I := IM) site.σ site.reference W.mean) y -
@@ -1259,18 +1328,18 @@ private def transport_homogeneous_slot
       rw [hMean, transport_zero_strain site.reference site.smooth site.σ]
       simp [quarticPacketComponent]
     rw [hEq]
-    simpa only [D, zero_mul] using (transport_zero_jet z k site.δ).some
+    simpa only [Ddata, zero_mul] using (transport_zero_jet z k site.δ).some
   have hσNe : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
   have hModes (a : Fin W.count) :
-      QuarticModeGerm (V a) site.reference (site.chart b) u v z k site.σ site.δ (D.wavelength a)
-        (D.packetError b z k a * (‖u‖ * ‖v‖)) (D.carrier b a) (D.principal b a u v) :=
+      QuarticModeGerm (V a) site.reference (site.chart b) u v z k site.σ site.δ (Ddata.wavelength a)
+        (Ddata.packetError b z k a * (‖u‖ * ‖v‖)) (Ddata.carrier b a) (Ddata.principal b a u v) :=
     (primaryModeGerm_of_homogeneous_strain (V a) site.reference site.smooth (site.chart b) u v z k
       site.σ site.δ (W.wavelength a) (err a * (‖u‖ * ‖v‖)) hσNe (hWaveNe a)
       (fun _ => (1 : ℂ)) (fun _ => one_ne_zero) (hStrain a u v).some).some
-  have hSlot := quarticWeightSlot_of_componentGerms D b (0 : Tensor)
+  have hSlot := quarticWeightSlot_of_componentGerms Ddata b (0 : Tensor)
     site.reference (site.chart b) site.σ site.δ u v z k P V hMeanJet hModes
   rw [hFromEq] at hSlot
-  simpa only [D, zero_add] using hSlot
+  simpa only [Ddata, zero_add] using hSlot
 
 /-- **Zero-`Coefficients/` Band-0 `QuarticWeightPrices 0 0 ... 1 1` Assembler** for transported primaries. -/
 def transport_quarticWeightPrices_stage0 {stage : ℕ}

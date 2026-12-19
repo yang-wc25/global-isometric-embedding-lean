@@ -371,7 +371,7 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
   classical
   rcases Nat.eq_zero_or_pos k with rfl | hkPos
   · refine ⟨1, 1 / 2, 1, zero_lt_one, by norm_num, le_rfl, zero_lt_one,
-      fun _ _ _ _ _ _ _ _ _ _ _ _ _ => ⟨Fin.elim0, fun j => j.elim0,
+      fun _ _ _ _ _ _ _ _ _ _ _ _ _ => ⟨fun j => j.elim0, fun j => j.elim0,
         fun _ _ _ => ⟨fun j => j.elim0, fun j => j.elim0⟩⟩⟩
   let ν := fun j : Fin k => compactMaterialHaar (K j) (μ j)
   let Hsub := fun j : Fin k => {θ : K j | θ.val ∈ (1 / 2 : ℝ) • K j}
@@ -383,7 +383,6 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
       exact hKconv j hu (interior_subset (hKzero j)) (by norm_num) (by norm_num) (by norm_num)
     have hCompHalf : IsCompact ((1 / 2 : ℝ) • K j) :=
       (hKcomp j).image (continuous_const_smul (1 / 2 : ℝ))
-    have hMeasH : MeasurableSet (Hsub j) := hCompHalf.isClosed.measurableSet.preimage continuous_subtype_val.measurable
     have hPush := (compactMaterialHaar_spec (K j) (μ j) (hKcomp j)).2
     have hEmb : MeasurableEmbedding (Subtype.val : K j → W j) := MeasurableEmbedding.subtypeVal (hKcomp j).measurableSet
     have hVal : ν j (Hsub j) = μ j ((1 / 2 : ℝ) • K j) := by
@@ -453,7 +452,9 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
           = (L_t * M_K) * a * ρ_sub := by ring
       _ ≤ (L_t * M_K) * a * (c_sep / (4 * (L_t * M_K + 1) * ((B_res : ℝ) + 1) ^ 3)) :=
             mul_le_mul_of_nonneg_left hSub2 (by positivity)
-      _ = ((L_t * M_K) / (L_t * M_K + 1)) * ((c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3)) := by ring
+      _ = ((L_t * M_K) / (L_t * M_K + 1)) * ((c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3)) := by
+            field_simp [(by positivity : (0 : ℝ) < L_t * M_K + 1).ne',
+              (by positivity : (0 : ℝ) < ((B_res : ℝ) + 1) ^ 3).ne']
       _ ≤ 1 * ((c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3)) :=
             mul_le_mul_of_nonneg_right hDiv (by positivity)
       _ = (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) := one_mul _
@@ -461,7 +462,9 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     have h1 := hLip j z hz (t₀ j) (ht₀Mem j) θ hθK
     have h2 : L_t * a * dist θ (t₀ j) ≤ L_t * a * (ρ_sub * M_K) :=
       mul_le_mul_of_nonneg_left hDist (by positivity)
-    linarith only [h1, h2, hLz, hAngSmall]
+    have hHalfSum : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) + (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) =
+        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by ring
+    linarith only [h1, h2, hLz, hAngSmall, hHalfSum]
   have hMod := hModel j (z, θ) ⟨hz, hθK⟩
   have hDenPos : 0 < (u₁ : ℝ) + 1 := by positivity
   have hqPos : 0 < u₁ + 1 := Nat.succ_pos u₁
