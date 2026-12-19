@@ -683,13 +683,35 @@ local notation "X" => CriticalEmbedding.E n
 local notation "Word" => MixedIntegerWord Reg «ι» S (CriticalEmbedding.E n) n q
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
+/-- Order-independent loss formula for `foldedPhysicalSeedRate` at Stage 0 (`i = 0`). -/
+theorem foldedPhysicalSeedRate_loss_zero
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (T : ℝ≥0)
+    (maskRate P₁ P₂ P₃ : ForcingSeedRate) :
+    (foldedPhysicalSeedRate j N T maskRate P₁ P₂ P₃ 0).loss =
+      maskRate.loss + (P₁.loss + P₁.loss) := by
+  change (0 + maskRate.loss) + max (0 + P₁.loss + P₁.loss) (0 + P₁.loss + P₁.loss) = _
+  simp
+
+/-- Order-independent loss formula for `foldedPhysicalSeedRate` at Stage 1 (`i = 1`). -/
+theorem foldedPhysicalSeedRate_loss_one
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (T : ℝ≥0)
+    (maskRate P₁ P₂ P₃ : ForcingSeedRate) :
+    (foldedPhysicalSeedRate j N T maskRate P₁ P₂ P₃ 1).loss =
+      maskRate.loss + (P₁.loss + P₂.loss) := by
+  change (0 + maskRate.loss) +
+    max (max (0 + P₁.loss + P₂.loss) (0 + P₂.loss + P₁.loss))
+        (max (0 + P₁.loss + P₂.loss) (0 + P₂.loss + P₁.loss)) = _
+  simp [add_comm P₂.loss P₁.loss]
+
 /-- **Arbitrary-Order `J₂` Band-0 Multi-Letter Receipts from Position Germ**:
 Given `A : RegisteredSplitStage` whose multi-letter modes carry the exact position germ
-from `exists_twoBand_split_stage_with_germ` and whose Band-0 folded words (`exponent = blockExponent r`)
-satisfy high-order regularity `R_high.words ... (J₂ + 3 + depthₛ)`, directly produces
+from `exists_twoBand_split_stage_with_germ`, accepts ANY high-order folded source rates
+`(maskRate, P₁, P₂, P₃)` at `N_src := J₂ + 3 + depthₛ` (`D₀_high := base.prepaidMaterialCell ...
+(J₂ + 3 + depthₛ) maskRate P₁ P₂ P₃ tauₛ`, which shares identical `forcing`, `domain`, `samples`,
+`body`, `geometry`, and `envelopes` with `D₀` by `rfl`!) and produces
 `Band0HighOrderMultiReceipts ... A J₂ mixedRate` with:
-- **`mixedRate.loss = ((bookₛ.1 t.castSucc).positiveRate).loss ≤ ((sourceₛ).times (offerₛ).2).loss`**
-  (**ZERO `J₂`-growth in `h`-exponent!**), and
+- **`mixedRate.loss = (foldedPhysicalSeedRate j (J₂ + 3 + depthₛ) 1 maskRate P₁ P₂ P₃ t.castSucc).loss`**
+  (**100% independent of `J₂` — ZERO `J₂`-growth in `h`-exponent!**), and
 - pure pre-state gain cap `gain * (det : ℝ) * h ^ (physicalFeedbackGain r) ≤ 1`! -/
 theorem band0_highOrder_multiReceipts_of_germ
     (j : S ≃ₗ[ℝ] SymmetricSquare X)
@@ -698,32 +720,29 @@ theorem band0_highOrder_multiReceipts_of_germ
     (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
     {U V Z : Weight} {t : Fin 2}
     (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U V Z t.castSucc Cut)
-    (geometry : Cut → (Reg →₀ ℤ) → Word) (R_high : MixedInverseRates) (J₂ : ℕ) :
+    (geometry : Cut → (Reg →₀ ℤ) → Word) (R_high : MixedInverseRates) (J₂ : ℕ)
+    (maskRate P₁ P₂ P₃ : ForcingSeedRate) :
     let live := site.withMaterialPhases phase wave
     let depthₛ := nativeGridFeedbackDepth n r
-    let orderₛ := quarticFeedbackSourceOrder m₀ depthₛ t.castSucc
-    let ratesₛ := fun s : Fin 3 => (rawRates s).buffered
+    let N_src := J₂ + 3 + depthₛ
     let windowsₛ : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
     let pricesₛ := cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀
     let parsₛ := pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas windowsₛ r m₀ rawRates cost
     let tauₛ := parsₛ.β + parsₛ.η
-    let bookₛ := prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
-      m₀ depthₛ ratesₛ pricesₛ (nativeGridCountRate «ι» n)
-    let sourceₛ := (bookₛ.1 t.castSucc).positiveRate
+    let seedRate := (foldedPhysicalSeedRate j N_src 1 maskRate P₁ P₂ P₃ t.castSucc).positiveRate
     let buy := exists_rawWord_native_velocity_price_of_germ (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis R_high J₂ depthₛ (pricesₛ.det t.castSucc)
     let gain := buy.choose
     let slotCoeff := buy.choose_spec.choose.coefficient
-    let mixedRate : ForcingSeedRate := sourceₛ.times (ForcingSeedRate.fixed slotCoeff)
+    let mixedRate : ForcingSeedRate := seedRate.times (ForcingSeedRate.fixed slotCoeff)
     site.exponent = blockExponent r + 2 * parsₛ.β →
     gain * ((pricesₛ.det t.castSucc : ℝ) * site.amplitude ^ (physicalFeedbackGain r)) ≤ 1 →
     (∀ a : Fin A.spectrum.count, 2 ≤ (mixedGridLabel A.spectrum.labels a).support.card →
       let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
       let mask := fun y : X => A.spectrum.partition (mixedGridCell A.spectrum.labels a)
         ((site.chart base.source).symm y)
-      let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask orderₛ
-        (pricesₛ.mask t.castSucc) (bookₛ.2 0) (bookₛ.2 1) (bookₛ.2 2) tauₛ
-      R_high.words j β basis D₀ (site.chart D₀.source) site.G site.slope site.amplitude (J₂ + 3 + depthₛ) ∧
+      let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask N_src maskRate P₁ P₂ P₃ tauₛ
+      R_high.words j β basis D₀ (site.chart D₀.source) site.G site.slope site.amplitude N_src ∧
       base.domain ∩ tsupport mask ⊆ base.outerBody ∧
       (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
       base.exponent = blockExponent r ∧
@@ -737,20 +756,20 @@ theorem band0_highOrder_multiReceipts_of_germ
           Complex.I * ((A.modes a).imagField ((site.chart D₀.source).symm x) c : ℂ)) =ᶠ[𝓝 y]
           fun x => materialIntegerPhase D₀.label D₀.phase D₀.wavelength x *
             integerComplexEnvelope (∑ d, envA d) (∑ d, envB d) c x)) →
-    mixedRate.loss = sourceₛ.loss ∧
+    mixedRate.loss = (foldedPhysicalSeedRate j N_src 1 maskRate P₁ P₂ P₃ t.castSucc).loss ∧
     Band0HighOrderMultiReceipts (q := q) j β basis site phase wave r m₀ rawRates cost A J₂ mixedRate := by
-  intro live depthₛ orderₛ ratesₛ windowsₛ pricesₛ parsₛ tauₛ bookₛ sourceₛ buy gain slotCoeff
+  intro live depthₛ N_src windowsₛ pricesₛ parsₛ tauₛ seedRate buy gain slotCoeff
     mixedRate width hgainCap hwords
-  have hlossEq : mixedRate.loss = sourceₛ.loss := by
-    change sourceₛ.loss + 0 = sourceₛ.loss; exact add_zero _
+  have hlossEq : mixedRate.loss = (foldedPhysicalSeedRate j N_src 1 maskRate P₁ P₂ P₃ t.castSucc).loss := by
+    change (foldedPhysicalSeedRate j N_src 1 maskRate P₁ P₂ P₃ t.castSucc).loss + 0 = _
+    exact add_zero _
   refine ⟨hlossEq, ?_⟩
   intro d₀ a ha
   let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
   let c := mixedGridCell A.spectrum.labels a
   let e := site.chart base.source
   let mask := fun y : X => A.spectrum.partition c (e.symm y)
-  let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask orderₛ
-    (pricesₛ.mask t.castSucc) (bookₛ.2 0) (bookₛ.2 1) (bookₛ.2 2) tauₛ
+  let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask N_src maskRate P₁ P₂ P₃ tauₛ
   let T := WeightCarrierTable.integer A.output.weight A.output.label (live.phase D₀.source) (live.wavelength D₀.source)
   obtain ⟨hraw, houter, hinside, hexp, hfloor, hcarried, hgerm⟩ := hwords a ha
   have hdelta : site.δ = site.amplitude ^ (blockExponent r + 2 * parsₛ.β) :=
@@ -791,13 +810,8 @@ theorem band0_highOrder_multiReceipts_of_germ
     exact killed y (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (houter ⟨hy, h⟩))).eq_of_nhds
   have target : D₀.body ⊆ e.target :=
     placed.trans (hraw.sampledBody.trans (hraw.sample.trans hraw.inChart))
-  have hseedEq : D₀.seed = sourceₛ.value site.amplitude site.δ tauₛ t.val := by
-    rw [prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pricesₛ
-      (nativeGridCountRate «ι» n) t.castSucc]
-    rfl
-  have hseedPays : sourceₛ.Pays site.amplitude site.δ tauₛ t.val D₀.seed := by
-    rw [hseedEq]
-    exact ⟨sourceₛ.value_nonneg site.positive.le hdp.le tauₛ t.val, le_rfl⟩
+  have hseedPays : seedRate.Pays site.amplitude site.δ tauₛ t.val D₀.seed :=
+    ⟨seedRate.value_nonneg site.positive.le hdp.le tauₛ t.val, le_rfl⟩
   have hfeePays : mixedRate.Pays site.amplitude site.δ tauₛ (t.val + 1) fee := by
     refine hseedPays.mul_slot site.positive hdp hfeeNN ?_
     calc
@@ -818,6 +832,8 @@ end HighOrderMultiReceipts
 #print axioms twoBand_words_of_carrier
 #print axioms twoBand_tables_of_words
 #print axioms exists_twoBand_split_stage_with_germ
+#print axioms foldedPhysicalSeedRate_loss_zero
+#print axioms foldedPhysicalSeedRate_loss_one
 #print axioms band0_highOrder_multiReceipts_of_germ
 
 end CriticalEmbedding.Feedback.Neon2TwoBandSplitWithGerm

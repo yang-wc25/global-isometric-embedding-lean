@@ -974,6 +974,32 @@ local notation:max "pricesₛ" K:arg =>
 local notation:max "bookₛ" K:arg =>
   (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ (pricesₛ K) cutsₛ)
 
+/-- Pure pre-state version of `enlargedBand0HighOrderModeRate` depending ONLY on `(atlas, win)`
+(ZERO dependence on `p : PhysicalIterationState` or `site`!), definitionally equal to
+`enlargedBand0HighOrderModeRate` whenever `atlas = site.atlas` and
+`win = ⟨site.window, site.closed, site.inside⟩`. -/
+def enlargedBand0HighOrderModeRatePre (cost : NativeGridSeedCosts) (t : Fin 2)
+    (R_harm : ℝ≥0) (J₂ : ℕ) (fixed growth : ℝ≥0) (mixedRate : ForcingSeedRate) : ForcingSeedRate :=
+  let chartJ₂ : ℝ≥0 := returnedVelocityChartPrice
+    (atlas.returnedVelocityTransition win.window win.closed win.inside J₂) J₂
+  let cellCount := enlargedHistoryCellRate «ι» n R_harm (pricesₛ cost).primaryCount
+  let sourceₛ := ((bookₛ cost).1 t.castSucc).positiveRate
+  let single := band0HighOrderSingleRate sourceₛ J₂ fixed growth
+  let combined := (cellCount.times single).plus
+    (mixedActiveSeedRate (t.val + 2) (pricesₛ cost).primaryCount (ForcingSeedRate.fixed cutsₛ) mixedRate)
+  (ForcingSeedRate.fixed chartJ₂).times combined
+
+/-- Exact definitional identification between `enlargedBand0HighOrderModeRate` and its pure
+pre-state form `enlargedBand0HighOrderModeRatePre`. -/
+theorem enlargedBand0HighOrderModeRate_eq_pre
+    (site : MixedPhysicalSite Reg «ι» n M) (cost : NativeGridSeedCosts) (t : Fin 2)
+    (R_harm : ℝ≥0) (J₂ : ℕ) (fixed growth : ℝ≥0) (mixedRate : ForcingSeedRate) :
+    enlargedBand0HighOrderModeRate (q := q) (t := t) j β basis site r m₀ rawRates cost
+      R_harm J₂ fixed growth mixedRate =
+    enlargedBand0HighOrderModeRatePre (q := q) j β basis site.atlas
+      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates cost t
+      R_harm J₂ fixed growth mixedRate := rfl
+
 /-- Exact definitional identification: setting `L_std := ((bookₛ cost₁).1 2).loss` makes
 `coarseFourthTightLoss L_std` literally equal `twoTierTightLoss ... cost₁`, and
 `coarseFourthTightScale h δ τ L_std` literally equal `Neon2DrivenPhaseClosure`'s `A_tight`! -/
@@ -998,9 +1024,14 @@ theorem twoTier_highOrder_gram_loss_le (cost₁ : NativeGridSeedCosts) (J₂ : �
   have hS2 : ((bookₛ cost₁).1 2).loss =
       max (((bookₛ cost₁).2 0).loss + ((bookₛ cost₁).2 2).loss)
           (((bookₛ cost₁).2 1).loss + ((bookₛ cost₁).2 1).loss) := by
-    change max (0 + ((bookₛ cost₁).2 0).loss + ((bookₛ cost₁).2 2).loss)
-      (0 + ((bookₛ cost₁).2 1).loss + ((bookₛ cost₁).2 1).loss) = _
-    simp
+    change (0 + 0) + max
+      (max (max (0 + ((bookₛ cost₁).2 0).loss + ((bookₛ cost₁).2 2).loss)
+                (0 + ((bookₛ cost₁).2 2).loss + ((bookₛ cost₁).2 0).loss))
+           (0 + ((bookₛ cost₁).2 1).loss + ((bookₛ cost₁).2 1).loss))
+      (max (max (0 + ((bookₛ cost₁).2 0).loss + ((bookₛ cost₁).2 2).loss)
+                (0 + ((bookₛ cost₁).2 2).loss + ((bookₛ cost₁).2 0).loss))
+           (0 + ((bookₛ cost₁).2 1).loss + ((bookₛ cost₁).2 1).loss)) = _
+    simp [add_comm ((bookₛ cost₁).2 2).loss ((bookₛ cost₁).2 0).loss]
   rw [hS2]
   have h13 : P₁.loss + P₃.loss ≤ ((bookₛ cost₁).2 0).loss + ((bookₛ cost₁).2 2).loss :=
     add_le_add h1 h3
