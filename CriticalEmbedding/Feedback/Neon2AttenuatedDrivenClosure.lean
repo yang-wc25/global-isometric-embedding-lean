@@ -310,11 +310,16 @@ structure EnlargedBand0AttenuatedStage
     (origin : «ι» → X) (mesh : Pos) (cellIdx : Cut → Fin n → ℤ)
     (R_harm : ℝ≥0)
     (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos) (P_mom : ℕ)
+    (R_key : ℝ)
     (N_out : ℕ) (fixed_hi growth : ℝ≥0)
     {U V Z : Weight} {t : Fin 2}
     (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z t.castSucc Cut)
     (windows : Cut → Set M)
     extends EnlargedDrivenStage site phase wave r m₀ G windows where
+  hsingleKeySupp : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 →
+    ∀ key ∈ (mixedGridLabel G.labels a).support,
+      tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
+        (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) R_key
   hreceiptAtt : ∀ (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K_actual U V Z t.castSucc Cut),
     A.spectrum = G →
     (∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1 →
@@ -673,6 +678,91 @@ private theorem att_historyFineReturnBook_loss_eq
   · exact ⟨hsrc1, hslot1⟩
   · exact ⟨hsrc2, hslot2⟩
 
+/-- Non-circular single/multi support decomposition of a Band-0 split stage output `A.output`,
+directly matching `Neon2StageSupportBridge.keyCenteredSupport_of_stage_decomp`:
+- single-letter modes (`card ≤ 1`) inherit `hsingleKeySupp` at `R_key`,
+- multi-letter modes (`2 ≤ card`) lie inside `tsupport (G.partition cell)` via
+  `mixedWordBody_subset_material_support` with ZERO dependence on enlarged `R_harm`. -/
+private theorem stage_output_single_multi_decomp
+    {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
+    {site : MixedPhysicalSite Reg «ι» n M} {phase : Reg → M → ℝ} {wave : Reg → ℝ}
+    {r m₀ : ℕ} {rawRates : Fin 3 → MixedInverseRates} {K : NativeGridSeedCosts}
+    {U V Z : Weight} {t : Fin 2}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z t.castSucc Cut)
+    (A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K U V Z t.castSucc Cut)
+    (hspec : A.spectrum = G)
+    (keyOwner : Reg → «ι») (keyCenter : Reg → X) (R_key : ℝ)
+    (p : Fin G.count → QuarticModeField n M)
+    (hsingleKeySupp : ∀ b : Fin G.count, (mixedGridLabel G.labels b).support.card ≤ 1 →
+      ∀ key ∈ (mixedGridLabel G.labels b).support,
+        tsupport (p b).realField ∪ tsupport (p b).imagField ⊆
+          (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) R_key)
+    (hret : ∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1 →
+      ∃ b : Fin G.count, mixedGridCell A.spectrum.labels a = mixedGridCell G.labels b ∧
+        mixedGridLabel A.spectrum.labels a = mixedGridLabel G.labels b ∧
+        A.modes a = p b)
+    (ord : ℕ) (mR r0 r1 r2 : ForcingSeedRate) (τ : ℝ)
+    (hmulti :
+      let live := site.withMaterialPhases phase wave
+      (∀ a : Fin A.spectrum.count, (mixedGridLabel A.spectrum.labels a).support.card ≤ 1) ∨
+      ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q,
+        ∀ a : Fin A.spectrum.count, 2 ≤ (mixedGridLabel A.spectrum.labels a).support.card →
+          let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
+          let mask := fun y : X => A.spectrum.partition (mixedGridCell A.spectrum.labels a)
+            ((site.chart base.source).symm y)
+          let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask ord mR r0 r1 r2 τ
+          ((rawRates t.castSucc).buffered.words j β basis ({base.blank with seed := 1})
+              (site.chart base.source) site.G site.slope site.amplitude ord ∧
+            base.domain ∩ tsupport mask ⊆ base.outerBody) ∧
+          tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body) :
+    (∀ a : Fin A.output.weight.count, (A.output.label a).support.card ≤ 1 →
+      ∀ key ∈ (A.output.label a).support,
+        tsupport (A.output.weight.realField a) ∪ tsupport (A.output.weight.imagField a) ⊆
+          (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) R_key) ∧
+    (∀ a : Fin A.output.weight.count, 2 ≤ (A.output.label a).support.card →
+      ∃ cell : Cut, (A.output.label a).support ⊆ G.palette cell ∧
+        tsupport (A.output.weight.realField a) ∪ tsupport (A.output.weight.imagField a) ⊆
+          tsupport (G.partition cell)) := by
+  constructor
+  · intro a ha key hkey
+    obtain ⟨b, _, hlab, hmode⟩ := hret a ha
+    change tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ _
+    rw [hmode]
+    exact hsingleKeySupp b (by rw [← hlab]; exact ha) key (by rw [← hlab]; exact hkey)
+  · intro a ha
+    rcases hmulti with hpure | ⟨geometry, hgeom⟩
+    · exact False.elim (Nat.not_succ_le_self 1 (ha.trans (hpure a)))
+    · let live := site.withMaterialPhases phase wave
+      let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
+      let c := mixedGridCell A.spectrum.labels a
+      let e := site.chart base.source
+      let mask := fun y : X => A.spectrum.partition c (e.symm y)
+      let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask ord mR r0 r1 r2 τ
+      obtain ⟨⟨hblank, houter⟩, hcarried⟩ := hgeom a ha
+      have killed (y : X) (dead : mask y = 0) : D₀.forcing.1 y = 0 ∧ D₀.forcing.2 y = 0 := by
+        simp only [D₀, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource,
+          quarticFoldedSourceRows, dead, zero_smul, and_self]
+      have placed : D₀.body ⊆ D₀.outerBody := by
+        apply mixedWordBody_subset D₀.forcing hblank.compact.isClosed
+        intro y hy outside
+        exact killed y (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (houter ⟨hy, h⟩))).eq_of_nhds
+      have htarget : D₀.body ⊆ e.target := placed.trans (hblank.sampledBody.trans (hblank.sample.trans hblank.inChart))
+      have hmaskSupp : e.symm '' D₀.body ⊆ tsupport (A.spectrum.partition c) :=
+        mixedWordBody_subset_material_support e D₀ (A.spectrum.partition c) htarget
+          (fun y _ zero => killed y zero)
+      have hsubA : (A.output.label a).support ⊆ A.spectrum.palette c :=
+        (selectedReturnWordSet_spec (mixedGridIndex A.spectrum.labels a).2.property).2.1
+      have hGeq : A.spectrum.palette c = G.palette c ∧
+          tsupport (A.spectrum.partition c) = tsupport (G.partition c) := by
+        have htr : ∀ (G' : RegisteredGridSpectrum live U V Z t.castSucc Cut), G' = G →
+            G'.palette c = G.palette c ∧ tsupport (G'.partition c) = tsupport (G.partition c) := by
+          rintro _ rfl; exact ⟨rfl, rfl⟩
+        exact htr A.spectrum hspec
+      refine ⟨c, hGeq.1 ▸ hsubA, ?_⟩
+      change tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ tsupport (G.partition c)
+      rw [← hGeq.2]
+      exact hcarried.trans hmaskSupp
+
 /-- **Stage-0 Attenuated Split Driver (`tb_attenuated_stage0`)**:
 Produces `A₀` (`Y_w`) with standard `order₁`/`order₂` velocity windows AND arbitrary-order `N_Y`
 `LetterAttenuatedVelocityWindow` at `P_Y_hi := attenuatedStage0RatePre ...` (`loss ≤ ((bookOf cost₁).2 1).loss`)! -/
@@ -689,6 +779,7 @@ private theorem tb_attenuated_stage0
     (P₁_hi meanRate₀_hi : ForcingSeedRate)
     (hP1Loss : P₁_hi.loss ≤ cost₁.primary.loss) (hMean0Loss : meanRate₀_hi.loss = 0)
     (keyOwner_L : Reg → «ι») (keyCenter_L : Reg → X) (keyScale_L : Reg → Pos) (P_mom : ℕ)
+    (R_key : ℝ)
     {C_U : ℝ} (hCU0 : 0 ≤ C_U)
     (origin : «ι» → X) (coarse : Pos) (idx : Cut → Fin n → ℤ)
     {U : Weight} (coverU : MixedPrimaryCover (site.withMaterialPhases φ_L tune_L) U)
@@ -732,7 +823,7 @@ private theorem tb_attenuated_stage0
     ∀ (G₀ : RegisteredGridSpectrum live_L U U U 0 Cut) (win₀ : Cut → Set M)
       (mean₀ : MaterialGridMeanData (q := q) j β basis site φ_L tune_L r m₀ rawRates K₁p U U U 0)
       (pkg₀ : EnlargedBand0AttenuatedStage (q := q) (t := 0) j β basis site φ_L tune_L r m₀
-        rawRates K₁p origin coarse idx R_harm keyOwner_L keyCenter_L keyScale_L P_mom
+        rawRates K₁p origin coarse idx R_harm keyOwner_L keyCenter_L keyScale_L P_mom R_key
         N_Y fixed₀_hi twoBandDrivenGrowth G₀ win₀),
       (L' : ℝ) ≤ (cost₁.primaryCount.loss : ℝ) * τ →
       site.exponent = fine →
@@ -776,6 +867,14 @@ private theorem tb_attenuated_stage0
           A₀.spectrum = G₀ ∧
           A₀.output.hasLetterOrder 2 ∧
           A₀.output.carriedByRooms win₀ G₀.palette ∧
+          (∀ a : Fin A₀.output.weight.count, (A₀.output.label a).support.card ≤ 1 →
+            ∀ key ∈ (A₀.output.label a).support,
+              tsupport (A₀.output.weight.realField a) ∪ tsupport (A₀.output.weight.imagField a) ⊆
+                (site.chart (keyOwner_L key)).symm '' Metric.closedBall (keyCenter_L key) R_key) ∧
+          (∀ a : Fin A₀.output.weight.count, 2 ≤ (A₀.output.label a).support.card →
+            ∃ cell : Cut, (A₀.output.label a).support ⊆ G₀.palette cell ∧
+              tsupport (A₀.output.weight.realField a) ∪ tsupport (A₀.output.weight.imagField a) ⊆
+                tsupport (G₀.partition cell)) ∧
           HasOnlyLeftLabels A₀.output ∧
           (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow A₀.output a order₁ coarse ((bookOf middle₁).2 1) τ 1 z) ∧
           (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow A₀.output a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z) ∧
@@ -805,7 +904,7 @@ private theorem tb_attenuated_stage0
     hbody₀ hmask₀ hcarry hcollar hdetAll hfee hdet0 le_rfl hcarrier0
   have hvelU₀_K1p : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow U a order₀ coarse ((bookOf K₁p).2 0) τ 0 z := by
-    rw [hearly.2.1]; exact hvelU₀
+    rw [hearly.1]; exact hvelU₀
   have hA₀pack :
       ∃ A₀ : RegisteredSplitStage (q := q) j β basis site φ_L tune_L r m₀ rawRates K₁p U U U 0 Cut,
         A₀.spectrum = G₀ ∧ A₀.mean = mean₀ ∧ A₀.output.hasLetterOrder 2 ∧
@@ -888,8 +987,8 @@ private theorem tb_attenuated_stage0
       refine ⟨A₀, hspec, hmeanEq, hord, hcar win₀ hpartWin₀ pkg₀.hwin, hret,
         Or.inr ⟨geom₀, fun a ha => ?_⟩⟩
       have hs := hslots a ha
-      exact ⟨htransAll A₀.spectrum hspec a ha, hs.1, hs.2.1,
-        prepaid_slot_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparK1p) hs.2.2⟩
+      exact ⟨htransAll A₀.spectrum hspec a ha,
+        prepaid_slot_germ_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparK1p) hs⟩
   obtain ⟨A₀, hA₀spec, hA₀mean, hA₀ord, hA₀car, hret₀, hactual₀⟩ := hA₀pack
   have hleftY : HasOnlyLeftLabels A₀.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₀.spectrum ?_ A₀.output rfl (fun _ => rfl)
@@ -911,12 +1010,16 @@ private theorem tb_attenuated_stage0
     (enlargedBand0AttenuatedHarmonicReceipts_lower_order (le_max_left _ N_Y) hrecFull)
   have hrecNY := enlargedBand0AttenuatedHarmonicReceipts_lower_order (le_max_right _ N_Y) hrecFull
   -- Standard Stage-0 velocity windows (`order₁` on `coarse`, `order₂` on `meshFine`)
-  have hbookUp₀ := history_fine_return_book (q := q) j β basis site.atlas win r m₀ rawRates K₁p 0 cellCount₀ rate₀
+  let cellCount₀_K1p := enlargedHistoryCellRate «ι» n R_harm (pricesOf K₁p).primaryCount
+  let rate₀_K1p := historyFineSingleRate (((bookOf K₁p).1 0).positiveRate) (quarticFeedbackBase m₀ depthₛ 0)
+    fixed₀_hi twoBandDrivenGrowth
+  have hbookUp₀ := history_fine_return_book (q := q) j β basis site.atlas win r m₀ rawRates K₁p 0
+    cellCount₀_K1p rate₀_K1p
   have hloss₀ := enlarged_history_fine_return_loss (q := q) (t := (0 : Fin 2)) j β basis site
     r m₀ rawRates K₁p hCnt R_harm hgrowth
   have hfeeEq₀ :
       (K₁p.mean 0).plus ((ForcingSeedRate.fixed ((pricesOf K₁p).chart 0)).times
-        ((cellCount₀.times rate₀).plus
+        ((cellCount₀_K1p.times rate₀_K1p).plus
           (mixedActiveSeedRate 2 (pricesOf K₁p).primaryCount (ForcingSeedRate.fixed cutsₛ)
             (((bookOf K₁p).1 0).positiveRate.times
               (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
@@ -924,8 +1027,11 @@ private theorem tb_attenuated_stage0
       (bookOf middle₁).2 1 := by
     have h1 := (hbookUp₀.2.2.2 hloss₀).symm
     have hchartEq : (pricesOf K₁p).chart 0 = (pricesOf cost₁).chart 0 := rfl
-    have hextraEq : (pricesOf K₁p).chart 0 * (cellCount₀.times rate₀).coefficient = extra₀ := by
-      dsimp only [extra₀]; rw [hchartEq]
+    have hcellEq : cellCount₀_K1p = cellCount₀ := rfl
+    have hrateEq : rate₀_K1p = rate₀ := by
+      dsimp only [rate₀_K1p, rate₀, src₀]; rw [hearly.2.1]
+    have hextraEq : (pricesOf K₁p).chart 0 * (cellCount₀_K1p.times rate₀_K1p).coefficient = extra₀ := by
+      dsimp only [extra₀]; rw [hchartEq, hcellEq, hrateEq]
     rw [hextraEq] at h1
     exact h1.trans hearly.2.2.2.2.2.1
   have hactualStd :
@@ -966,22 +1072,7 @@ private theorem tb_attenuated_stage0
       r m₀ rawRates K₁p A₀ (by dsimp only; rw [hparK1p]; exact hactualStd) coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
       (by rw [hparK1p]; exact hwidth) R_harm fixed₀_hi twoBandDrivenGrowth hrecStd₀ k hk a z hz
-    have hfeeMatch :
-        (K₁p.mean 0).plus ((ForcingSeedRate.fixed ((pricesOf K₁p).chart 0)).times
-          (((enlargedHistoryCellRate «ι» n R_harm (pricesOf K₁p).primaryCount).times
-            (historyFineSingleRate (((bookOf K₁p).1 0).positiveRate) (quarticFeedbackBase m₀ depthₛ 0)
-              fixed₀_hi twoBandDrivenGrowth)).plus
-            (mixedActiveSeedRate 2 (pricesOf K₁p).primaryCount (ForcingSeedRate.fixed cutsₛ)
-              (((bookOf K₁p).1 0).positiveRate.times
-                (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
-                  (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesOf K₁p).det 0)).2)))) =
-        (bookOf middle₁).2 1 := by
-      have hcellEq : enlargedHistoryCellRate «ι» n R_harm (pricesOf K₁p).primaryCount = cellCount₀ := rfl
-      have hrateEq : historyFineSingleRate (((bookOf K₁p).1 0).positiveRate) (quarticFeedbackBase m₀ depthₛ 0)
-          fixed₀_hi twoBandDrivenGrowth = rate₀ := by
-        dsimp only [rate₀, src₀]; rw [hearly.2.1]
-      rw [hcellEq, hrateEq]; exact hfeeEq₀
-    exact observedVelocityWindow_congr_params hcoarsePos hfeeMatch (congrArg (fun p => p.β + p.η) hparK1p) hraw
+    exact observedVelocityWindow_congr_params hcoarsePos hfeeEq₀ (congrArg (fun p => p.β + p.η) hparK1p) hraw
   have hvelY₁_d0 := hvelY_k 1 (by decide)
   have hvelY₂_fine : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₀.output a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z :=
@@ -1047,7 +1138,15 @@ private theorem tb_attenuated_stage0
       (fun h => absurd h (by decide))
     rw [enlargedBand0HighOrderModeRate_eq_pre] at h1
     exact h1.trans_eq (congrArg ForcingSeedRate.loss hearly.2.2.1)
-  exact ⟨A₀, hA₀spec, hA₀ord, hA₀car, hleftY, hvelY₁_d0, hvelY₂_fine, hYatt, hPYLoss⟩
+  have hDecomp₀ := stage_output_single_multi_decomp (q := q) (t := (0 : Fin 2)) j β basis G₀ A₀ hA₀spec
+    keyOwner_L keyCenter_L R_key pkg₀.p pkg₀.hsingleKeySupp
+    (fun a ha => let ⟨b, h1, h2, h3, _⟩ := hret₀ a ha; ⟨b, h1, h2, h3⟩)
+    order₀ ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) τ
+    (by
+      rcases hactualStd with hp | ⟨g, hg⟩
+      · exact Or.inl hp
+      · exact Or.inr ⟨g, fun a ha => ⟨⟨(hg a ha).1.1, (hg a ha).1.2.1⟩, (hg a ha).2.1⟩⟩)
+  exact ⟨A₀, hA₀spec, hA₀ord, hA₀car, hDecomp₀.1, hDecomp₀.2, hleftY, hvelY₁_d0, hvelY₂_fine, hYatt, hPYLoss⟩
 
 /-- **Stage-1 Attenuated Split Driver (`tb_attenuated_stage1`)**:
 Produces zero-mean `A₁` (`Z_w`) with UNPADDED `order₂` fine velocity window AND arbitrary-order `N_Z`
@@ -1065,6 +1164,7 @@ private theorem tb_attenuated_stage1
     (P₁_hi P_Y_hi : ForcingSeedRate)
     (hP1Loss : P₁_hi.loss ≤ cost₁.primary.loss)
     (keyOwner_L : Reg → «ι») (keyCenter_L : Reg → X) (keyScale_L : Reg → Pos) (P_mom : ℕ)
+    (R_key : ℝ)
     {C_U C_Y : ℝ} (hCU0 : 0 ≤ C_U) (hCY0 : 0 ≤ C_Y)
     (origin : «ι» → X) (coarse : Pos) (idx : Cut → Fin n → ℤ)
     {U : Weight} (coverU : MixedPrimaryCover (site.withMaterialPhases φ_L tune_L) U)
@@ -1111,7 +1211,7 @@ private theorem tb_attenuated_stage1
       (hleftY : HasOnlyLeftLabels A₀.output)
       (G₁ : RegisteredGridSpectrum live_L U A₀.output U 1 Cut) (win₀ : Cut → Set M)
       (pkg₁ : EnlargedBand0AttenuatedStage (q := q) (t := 1) j β basis site φ_L tune_L r m₀
-        rawRates mid₁p origin coarse idx R_harm keyOwner_L keyCenter_L keyScale_L P_mom
+        rawRates mid₁p origin coarse idx R_harm keyOwner_L keyCenter_L keyScale_L P_mom R_key
         N_Z fixed₁_hi twoBandDrivenGrowth G₁ win₀),
       (L' : ℝ) ≤ (cost₁.primaryCount.loss : ℝ) * τ →
       site.exponent = fine →
@@ -1155,6 +1255,14 @@ private theorem tb_attenuated_stage1
           A₁.spectrum = G₁ ∧
           A₁.output.hasLetterOrder 3 ∧
           A₁.output.carriedByRooms win₀ G₁.palette ∧
+          (∀ a : Fin A₁.output.weight.count, (A₁.output.label a).support.card ≤ 1 →
+            ∀ key ∈ (A₁.output.label a).support,
+              tsupport (A₁.output.weight.realField a) ∪ tsupport (A₁.output.weight.imagField a) ⊆
+                (site.chart (keyOwner_L key)).symm '' Metric.closedBall (keyCenter_L key) R_key) ∧
+          (∀ a : Fin A₁.output.weight.count, 2 ≤ (A₁.output.label a).support.card →
+            ∃ cell : Cut, (A₁.output.label a).support ⊆ G₁.palette cell ∧
+              tsupport (A₁.output.weight.realField a) ∪ tsupport (A₁.output.weight.imagField a) ⊆
+                tsupport (G₁.partition cell)) ∧
           HasOnlyLeftLabels A₁.output ∧
           (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow A₁.output a order₂ meshFine ((bookOf last₁).2 2) τ 2 z) ∧
           (∀ key : Reg, ∀ a z, z ∈ site.obs a →
@@ -1285,8 +1393,8 @@ private theorem tb_attenuated_stage1
       refine ⟨A₁, hspec, hcnt, hord, hcar win₀ hpartWin₁ pkg₁.hwin, hret,
         Or.inr ⟨geom₁, fun a ha => ?_⟩⟩
       have hs := hslots a ha
-      exact ⟨htransAll A₁.spectrum hspec a ha, hs.1, hs.2.1,
-        prepaid_slot_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparMid) hs.2.2⟩
+      exact ⟨htransAll A₁.spectrum hspec a ha,
+        prepaid_slot_germ_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparMid) hs⟩
   obtain ⟨A₁, hA₁spec, hA₁cnt, hA₁ord, hA₁car, hret₁, hactual₁⟩ := hA₁pack
   have hleftZ : HasOnlyLeftLabels A₁.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₁.spectrum ?_ A₁.output rfl (fun _ => rfl)
@@ -1434,7 +1542,15 @@ private theorem tb_attenuated_stage1
     rw [enlargedBand0HighOrderModeRate_eq_pre] at h1
     rw [hPZEq]
     exact h1.trans_eq (att_historyFineReturnBook_loss_eq (q := q) j β basis site.atlas win r m₀ rawRates cost₁ 0 extra₀ 2).2
-  exact ⟨A₁, hA₁spec, hA₁ord, hA₁car, hleftZ, hvelZ₂_fine, hZatt, hPZLoss⟩
+  have hDecomp₁ := stage_output_single_multi_decomp (q := q) (t := (1 : Fin 2)) j β basis G₁ A₁ hA₁spec
+    keyOwner_L keyCenter_L R_key pkg₁.p pkg₁.hsingleKeySupp
+    (fun a ha => let ⟨b, h1, h2, h3, _⟩ := hret₁ a ha; ⟨b, h1, h2, h3⟩)
+    order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ
+    (by
+      rcases hactualStd with hp | ⟨g, hg⟩
+      · exact Or.inl hp
+      · exact Or.inr ⟨g, fun a ha => ⟨⟨(hg a ha).1.1, (hg a ha).1.2.1⟩, (hg a ha).2.1⟩⟩)
+  exact ⟨A₁, hA₁spec, hA₁ord, hA₁car, hDecomp₁.1, hDecomp₁.2, hleftZ, hvelZ₂_fine, hZatt, hPZLoss⟩
 
 /-- **Cross-Stage Attenuated Driver (`tb_attenuated_cross`)**:
 Constructs zero-mean `A_R` on `live_both` (`K₂`) with BOTH standard `order₂` (`(bookOf K₂).2 2`)
@@ -1811,9 +1927,11 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
     (hLcnt : (n : ℝ≥0) + (nativeGridFeedbackDepth n r : ℝ≥0) ≤ L_cnt)
     (rawCost₀ : NativeGridSeedCosts)
     (fraction : Pos) {fee : ℝ} (hfee : 1 ≤ fee)
-    (J₂ L₂_stage2 N_Y N_Z P_mom : ℕ)
+    (J₂ L₂_stage2 N_Y N_Z P_U P_Y P_Z : ℕ)
     (hJ₂Z : J₂ ≤ N_Z) (hL₂Z : L₂_stage2 ≤ N_Z)
     (hNZY : N_Z + 3 + nativeGridFeedbackDepth n r ≤ N_Y)
+    (hPZY : P_Z ≤ P_Y) (hPYU : P_Y ≤ P_U)
+    (R_key0 R_key1 : ℝ)
     (P₁_hi meanRate₀_hi P_P0_hi : ForcingSeedRate)
     (hP1Loss : P₁_hi.loss ≤ (twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee).primary.loss)
     (hMean0Loss : meanRate₀_hi.loss = 0)
@@ -1889,10 +2007,10 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
         Nonempty (QuarticWeightPrices 0 0 U.weight site.reference (site.chart a) z (B.block (r + 1)).grade
           (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1)) →
       (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-        LetterAttenuatedVelocityWindow live_L U a order₀ P_mom coarse ((bookOf cost₁).2 0) τ 0
+        LetterAttenuatedVelocityWindow live_L U a order₀ P_U coarse ((bookOf cost₁).2 0) τ 0
           keyOwner_L keyCenter_L keyScale_L key C_U z) →
       (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-        LetterAttenuatedVelocityWindow live_L U a N_U P_mom coarse P₁_hi τ 0
+        LetterAttenuatedVelocityWindow live_L U a N_U P_U coarse P₁_hi τ 0
           keyOwner_L keyCenter_L keyScale_L key C_U z) →
       ∀ (CU CP LU LP C L' : ℝ≥0)
         (hCU : coverU.countRate ≤ C) (hLU : coverU.loss ≤ L'),
@@ -1928,8 +2046,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
               (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
           Nonempty (EnlargedBand0AttenuatedStage (q := q) (t := 0) j β basis site φ_L tune_L r m₀
             rawRates K₁p origin coarse (fun c : Cuts => c.val.2) R_harm
-            keyOwner_L keyCenter_L keyScale_L P_mom N_Y fixed₀_hi twoBandDrivenGrowth G₀ win₀)) →
-        -- Stage 1 (`G₁ = thirdPriceGrid`) oracles (receives attenuated `Y_w` at `N_Y`!)
+            keyOwner_L keyCenter_L keyScale_L P_Y R_key0 N_Y fixed₀_hi twoBandDrivenGrowth G₀ win₀)) →
+        -- Stage 1 (`G₁ = thirdPriceGrid`) oracles (receives attenuated `Y_w` at `(N_Y, P_Y)` + single/multi support!)
         (∀ (box : Finset (Fin n → ℤ))
             (enough : ∀ a x, x ∈ tsupport (A.part a) →
               gridCardinalStencil (nativeChart (site.chart a) (origin a) coarse x) ⊆ box),
@@ -1944,9 +2062,17 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
           ∀ (Y_w : Weight) (hYord : Y_w.hasLetterOrder 2),
             HasOnlyLeftLabels Y_w →
             Y_w.carriedByRooms win₀ G₀.palette →
+            (∀ a : Fin Y_w.weight.count, (Y_w.label a).support.card ≤ 1 →
+              ∀ key ∈ (Y_w.label a).support,
+                tsupport (Y_w.weight.realField a) ∪ tsupport (Y_w.weight.imagField a) ⊆
+                  (site.chart (keyOwner_L key)).symm '' Metric.closedBall (keyCenter_L key) R_key0) →
+            (∀ a : Fin Y_w.weight.count, 2 ≤ (Y_w.label a).support.card →
+              ∃ cell : Cuts, (Y_w.label a).support ⊆ G₀.palette cell ∧
+                tsupport (Y_w.weight.realField a) ∪ tsupport (Y_w.weight.imagField a) ⊆
+                  tsupport (part cell)) →
             P_Y_hi.loss ≤ ((bookOf cost₁).2 1).loss →
             (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-              LetterAttenuatedVelocityWindow live_L Y_w a N_Y P_mom coarse P_Y_hi τ 1
+              LetterAttenuatedVelocityWindow live_L Y_w a N_Y P_Y coarse P_Y_hi τ 1
                 keyOwner_L keyCenter_L keyScale_L key C_Y z) →
             let G₁ := thirdPriceGrid live_L U Y_w coverU hYord (fun c : Cuts => c.val.1) part
               (physicalGridPartition_in_chart live_L origin coarse box enough)
@@ -1961,9 +2087,9 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
                 (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
             Nonempty (EnlargedBand0AttenuatedStage (q := q) (t := 1) j β basis site φ_L tune_L r m₀
               rawRates mid₁p origin coarse (fun c : Cuts => c.val.2) R_harm
-              keyOwner_L keyCenter_L keyScale_L P_mom N_Z fixed₁_hi twoBandDrivenGrowth G₁ win₀)) →
-        -- Stage-2 Band-1 producer (consumes unit `ForcingJet J₂ coarse` on `T_unit`, returns attenuated `P₀`,
-        -- and receives loss-bounded attenuated `(U, V₂, Z₂)` at `L₂_stage2` for Stage-2 `EnlargedDrivenStage`!)
+              keyOwner_L keyCenter_L keyScale_L P_Z R_key1 N_Z fixed₁_hi twoBandDrivenGrowth G₁ win₀)) →
+        -- Stage-2 Band-1 producer (consumes unit `ForcingJet J₂ coarse` on `T_unit` + single/multi support of `Y_w, Z_w`,
+        -- returns attenuated `P₀` at `P_Z`, and receives loss-bounded attenuated `(U, V₂, Z₂)` at `(L₂_stage2, P_Z)`!)
         (∀ (box : Finset (Fin n → ℤ))
             (enough : ∀ a x, x ∈ tsupport (A.part a) →
               gridCardinalStencil (nativeChart (site.chart a) (origin a) coarse x) ⊆ box),
@@ -1978,9 +2104,25 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
           ∀ (Y_w Z_w : Weight) (hYord : Y_w.hasLetterOrder 2) (hZord : Z_w.hasLetterOrder 3),
             HasOnlyLeftLabels Y_w → HasOnlyLeftLabels Z_w →
             Y_w.carriedByRooms win₀ G₀.palette →
+            (∀ a : Fin Y_w.weight.count, (Y_w.label a).support.card ≤ 1 →
+              ∀ key ∈ (Y_w.label a).support,
+                tsupport (Y_w.weight.realField a) ∪ tsupport (Y_w.weight.imagField a) ⊆
+                  (site.chart (keyOwner_L key)).symm '' Metric.closedBall (keyCenter_L key) R_key0) →
+            (∀ a : Fin Y_w.weight.count, 2 ≤ (Y_w.label a).support.card →
+              ∃ cell : Cuts, (Y_w.label a).support ⊆ G₀.palette cell ∧
+                tsupport (Y_w.weight.realField a) ∪ tsupport (Y_w.weight.imagField a) ⊆
+                  tsupport (part cell)) →
             let G₁ := thirdPriceGrid live_L U Y_w coverU hYord (fun c : Cuts => c.val.1) part
               (physicalGridPartition_in_chart live_L origin coarse box enough)
             Z_w.carriedByRooms win₀ G₁.palette →
+            (∀ a : Fin Z_w.weight.count, (Z_w.label a).support.card ≤ 1 →
+              ∀ key ∈ (Z_w.label a).support,
+                tsupport (Z_w.weight.realField a) ∪ tsupport (Z_w.weight.imagField a) ⊆
+                  (site.chart (keyOwner_L key)).symm '' Metric.closedBall (keyCenter_L key) R_key1) →
+            (∀ a : Fin Z_w.weight.count, 2 ≤ (Z_w.label a).support.card →
+              ∃ cell : Cuts, (Z_w.label a).support ⊆ G₁.palette cell ∧
+                tsupport (Z_w.weight.realField a) ∪ tsupport (Z_w.weight.imagField a) ⊆
+                  tsupport (part cell)) →
             let T := mixedFourthZeroTensor live_L U Y_w Z_w
             let T_unit := smulSymTensor A_tight⁻¹ T
             (∀ o : «ι», ForcingJet J₂ coarse (site.chart o).target (site.obs o)
@@ -2014,10 +2156,10 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
                   Nonempty (Stage0MarginPrices P₀.weight site.reference (site.chart a) z (B.block (r + 1)).grade
                     site.σ site.amplitude site.δ K_P0 L_P0 ε₀)) ∧
                 (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-                  LetterAttenuatedVelocityWindow live_both P₀ a order₁ P_mom meshFine ⟨C_P, cost₁.primary.loss⟩ τ 0
+                  LetterAttenuatedVelocityWindow live_both P₀ a order₁ P_Z meshFine ⟨C_P, cost₁.primary.loss⟩ τ 0
                     keyOwner_both keyCenter_both keyScale_both key C_P0 z) ∧
                 (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-                  LetterAttenuatedVelocityWindow live_both P₀ a N_P P_mom meshFine P_P0_hi τ 0
+                  LetterAttenuatedVelocityWindow live_both P₀ a N_P P_Z meshFine P_P0_hi τ 0
                     keyOwner_both keyCenter_both keyScale_both key C_P0 z) ∧
                 ∃ (mean₀ : MaterialGridMeanData (q := q) j β basis
                     ({ site with demand := T_unit })
@@ -2064,13 +2206,13 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
                     P_V2_hi.loss ≤ ((bookOf K₂f).2 1).loss →
                     P_Z2_hi.loss ≤ ((bookOf K₂f).2 2).loss →
                     (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-                      LetterAttenuatedVelocityWindow live_both U a L₂_stage2 P_mom meshFine P₁_hi τ 0
+                      LetterAttenuatedVelocityWindow live_both U a L₂_stage2 P_Z meshFine P₁_hi τ 0
                         keyOwner_both keyCenter_both keyScale_both key C_U z) →
                     (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-                      LetterAttenuatedVelocityWindow live_both V₂ a L₂_stage2 P_mom meshFine P_V2_hi τ 1
+                      LetterAttenuatedVelocityWindow live_both V₂ a L₂_stage2 P_Z meshFine P_V2_hi τ 1
                         keyOwner_both keyCenter_both keyScale_both key (max C_Y C_P0) z) →
                     (∀ key : Reg, ∀ a z, z ∈ site.obs a →
-                      LetterAttenuatedVelocityWindow live_both Z₂ a L₂_stage2 P_mom meshFine P_Z2_hi τ 2
+                      LetterAttenuatedVelocityWindow live_both Z₂ a L₂_stage2 P_Z meshFine P_Z2_hi τ 2
                         keyOwner_both keyCenter_both keyScale_both key (max C_Z C_R) z) →
                     roomPaletteBound site φ_both tune_both G₂ coverXP_both ∧
                     (∀ c : Cuts,
@@ -2133,37 +2275,37 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
   have hvelU₁_d0 : ∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow U a order₁ coarse ((bookOf cost₁).2 0) τ 0 z :=
     fun a z hz => observedVelocityWindow_lower_order hord10 (hvelU₀_d0 a z hz)
   have hUatt_ord1_fine : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_L U a order₁ P_mom meshFine ((bookOf cost₁).2 0) τ 0
+      LetterAttenuatedVelocityWindow live_L U a order₁ P_Z meshFine ((bookOf cost₁).2 0) τ 0
         keyOwner_L keyCenter_L keyScale_L key C_U z :=
-    fun key a z hz => ((hUatt_ord0 key a z hz).lower_order hord10).mono_width hfitsFine
+    fun key a z hz => (((hUatt_ord0 key a z hz).lower_order hord10).lower_moment (hPZY.trans hPYU)).mono_width hfitsFine
   have hUatt_in0 : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_L U a N_in0 P_mom coarse P₁_hi τ 0
+      LetterAttenuatedVelocityWindow live_L U a N_in0 P_Y coarse P₁_hi τ 0
         keyOwner_L keyCenter_L keyScale_L key C_U z :=
-    fun key a z hz => (hUatt_NU key a z hz).lower_order ((le_max_left N_in0 N_inR).trans (le_max_right order₀ _))
+    fun key a z hz => ((hUatt_NU key a z hz).lower_order ((le_max_left N_in0 N_inR).trans (le_max_right order₀ _))).lower_moment hPYU
   have hUatt_in1 : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_L U a N_in1 P_mom coarse P₁_hi τ 0
+      LetterAttenuatedVelocityWindow live_L U a N_in1 P_Z coarse P₁_hi τ 0
         keyOwner_L keyCenter_L keyScale_L key C_U z :=
-    fun key a z hz => (hUatt_in0 key a z hz).lower_order (by dsimp only [N_in0, N_in1]; omega)
+    fun key a z hz => ((hUatt_in0 key a z hz).lower_order (by dsimp only [N_in0, N_in1]; omega)).lower_moment hPZY
   have hUatt_inR_fine : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_L U a N_inR P_mom meshFine P₁_hi τ 0
+      LetterAttenuatedVelocityWindow live_L U a N_inR P_Z meshFine P₁_hi τ 0
         keyOwner_L keyCenter_L keyScale_L key C_U z :=
-    fun key a z hz => ((hUatt_NU key a z hz).lower_order ((le_max_right N_in0 N_inR).trans (le_max_right order₀ _))).mono_width hfitsFine
+    fun key a z hz => (((hUatt_NU key a z hz).lower_order ((le_max_right N_in0 N_inR).trans (le_max_right order₀ _))).lower_moment (hPZY.trans hPYU)).mono_width hfitsFine
   have hvelU₂_fine : ∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow U a order₂ meshFine ((bookOf cost₁).2 0) τ 0 z :=
     fun a z hz => ((hUatt_ord1_fine (Sum.inl 0) a z hz).lower_order hord21).to_observedVelocityWindow
   have hinjCuts : Injective (fun c : Cuts => (c.val.1, c.val.2)) := fun c₁ c₂ h => by
     apply Subtype.ext; exact Prod.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
-  -- 1. Stage 0 (`G₀ = secondPriceGrid`) + attenuated `Y_w` at `N_Y`
+  -- 1. Stage 0 (`G₀ = secondPriceGrid`) + attenuated `Y_w` at `(N_Y, P_Y)` + non-circular support decomp
   let G₀ := secondPriceGrid live_L U coverU (fun c : Cuts => c.val.1) part
     (physicalGridPartition_in_chart live_L origin coarse box enough)
   have hG₀spec := RegisteredGridSpectrum.on_rooms_spec live_L U U U 0 coverU.hasLetterOrder
     (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
     (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
   obtain ⟨hrooms₀, hpartWin₀, hcarrier0, ⟨pkg₀⟩⟩ := hStage0Oracles box enough
-  obtain ⟨A₀, _, hA₀ord, hA₀car, hleftY, hvelY₁_d0, hvelY₂_fine, hYatt_NY, hPYLoss⟩ :=
+  obtain ⟨A₀, _, hA₀ord, hA₀car, hYsingle, hYmulti, hleftY, hvelY₁_d0, hvelY₂_fine, hYatt_NY, hPYLoss⟩ :=
     tb_attenuated_stage0 (q := q) j β basis site φ_L tune_L r m₀ rawRates kernels (hstable 0)
       cost₁ hLcnt (le_of_eq (hinv.2.2.2.1 0)) (le_of_eq (hinv.2.2.2.2.1 0)) hfee (hinv.2.2.2.2.2 0)
       R_harm fixed₀_hi fixed₁_hi C_P fraction N_Y P₁_hi meanRate₀_hi hP1Loss hMean0Loss
-      keyOwner_L keyCenter_L keyScale_L P_mom hCU0 origin coarse (fun c : Cuts => c.val.2) coverU
+      keyOwner_L keyCenter_L keyScale_L P_Y R_key0 hCU0 origin coarse (fun c : Cuts => c.val.2) coverU
       hleftLabelsU hCU hLU hmany G₀ win₀ mean₀_stage0 pkg₀ hloss rfl rfl hmeshSize hfitsFine
       hcarry hcollar hdetAll (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hAK1p (hsiteFull.trans hEK1p) hgain0Cap hinjCuts hpartSpec.2.2.1
@@ -2172,23 +2314,23 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
         change G₀.palette c = U.occupiedLetters (tsupport (part c))
         simpa [occupiedFeedbackPalette] using (hG₀spec.2.2 c).2)
       hpartWin₀ hrooms₀ hcarrier0 hvelU₀_d0 hUatt_in0 hMean0_hi
-  -- 2. Stage 1 (`G₁ = thirdPriceGrid`, zero-mean) + attenuated `Z_w` at `N_Z`
+  -- 2. Stage 1 (`G₁ = thirdPriceGrid`, zero-mean) + attenuated `Z_w` at `(N_Z, P_Z)` + non-circular support decomp
   let G₁ := thirdPriceGrid live_L U A₀.output coverU hA₀ord (fun c : Cuts => c.val.1) part
     (physicalGridPartition_in_chart live_L origin coarse box enough)
   have hG₁spec := RegisteredGridSpectrum.on_rooms_spec live_L U A₀.output U 1 coverU.hasLetterOrder
     (fun _ => hA₀ord) (fun h => absurd h (by decide))
     (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
   obtain ⟨hrooms₁, hcarrier1, ⟨pkg₁⟩⟩ :=
-    hStage1Oracles box enough A₀.output hA₀ord hleftY hA₀car hPYLoss hYatt_NY
+    hStage1Oracles box enough A₀.output hA₀ord hleftY hA₀car hYsingle hYmulti hPYLoss hYatt_NY
   have hYatt_in1 : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_L A₀.output a N_in1 P_mom coarse P_Y_hi τ 1
+      LetterAttenuatedVelocityWindow live_L A₀.output a N_in1 P_Z coarse P_Y_hi τ 1
         keyOwner_L keyCenter_L keyScale_L key C_Y z :=
-    fun key a z hz => (hYatt_NY key a z hz).lower_order hNZY
-  obtain ⟨A₁, _, hA₁ord, hA₁car, hleftZ, hvelZ₂_fine, hZatt_NZ, hPZLoss⟩ :=
+    fun key a z hz => ((hYatt_NY key a z hz).lower_order hNZY).lower_moment hPZY
+  obtain ⟨A₁, _, hA₁ord, hA₁car, hZsingle, hZmulti, hleftZ, hvelZ₂_fine, hZatt_NZ, hPZLoss⟩ :=
     tb_attenuated_stage1 (q := q) j β basis site φ_L tune_L r m₀ rawRates kernels (hstable 1)
       cost₁ hLcnt (le_of_eq (hinv.2.2.2.1 1)) (le_of_eq (hinv.2.2.2.2.1 1)) hfee (hinv.2.2.2.2.2 1)
       R_harm fixed₀_hi fixed₁_hi C_P fraction N_Z P₁_hi P_Y_hi hP1Loss
-      keyOwner_L keyCenter_L keyScale_L P_mom hCU0 hCY0 origin coarse (fun c : Cuts => c.val.2) coverU
+      keyOwner_L keyCenter_L keyScale_L P_Z R_key1 hCU0 hCY0 origin coarse (fun c : Cuts => c.val.2) coverU
       hzeroU hleftLabelsU hCU hLU hmany hPYLoss A₀ hleftY G₁ win₀ pkg₁ hloss rfl rfl hmeshSize hfitsFine
       hcarry hcollar hdetAll (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hAmid1p (hsiteFull.trans hEmid1p) hgain1Cap hinjCuts hpartSpec.2.2.1
@@ -2212,7 +2354,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
   obtain ⟨φ_R, tune_R, keyOwner_R, keyCenter_R, keyScale_R, P₀, V₀, Z₀, coverP₀, K_P0, L_P0, ε₀,
     hKP0, hKP0_11, hLP0, hLP0_11, hε₀, hP₀mean, hP₀imag, hP₀right, hrightP₀, hroomU_both, hroomP₀,
     hMarginP₀, hP₀att1, hP₀attNP, mean₀_R, hval₀, hcarrierR, hstage2Oracles⟩ :=
-    hStage2Producer box enough A₀.output A₁.output hA₀ord hA₁ord hleftY hleftZ hA₀car hA₁car hTunitJet
+    hStage2Producer box enough A₀.output A₁.output hA₀ord hA₁ord hleftY hleftZ hA₀car hYsingle hYmulti hA₁car hZsingle hZmulti hTunitJet
   let φ_both := mergeLeftRightPhases φ_L φ_R
   let tune_both := mergeLeftRightWaves tune_L tune_R
   let keyOwner_both := mergeLeftRightKeys keyOwner_L keyOwner_R
@@ -2224,41 +2366,41 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
   let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
   let coverP := scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
   have hPmean : P.weight.mean = 0 := scaleMixedWeight_mean_zero P₀ (Real.sqrt A_tight) hP₀mean
-  -- 5. Transport left-register attenuated & standard windows to `live_both` and promote `P₀ → P`
+  -- 5. Transport left-register attenuated & standard windows to `live_both` (at `P_Z`) and promote `P₀ → P`
   have hUatt1_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both U a order₁ P_mom meshFine ((bookOf K₂).2 0) τ 0
+      LetterAttenuatedVelocityWindow live_both U a order₁ P_Z meshFine ((bookOf K₂).2 0) τ 0
         keyOwner_both keyCenter_both keyScale_both key C_U z := fun key a z hz => by
     rw [hdom.1]
     exact letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R U hleftLabelsU
-      a order₁ P_mom meshFine ((bookOf cost₁).2 0) τ 0 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+      a order₁ P_Z meshFine ((bookOf cost₁).2 0) τ 0 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
       keyScale_L keyScale_R hCU0 z (fun k => hUatt_ord1_fine k a z hz) key
   have hUatt_inR_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both U a N_inR P_mom meshFine P₁_hi τ 0
+      LetterAttenuatedVelocityWindow live_both U a N_inR P_Z meshFine P₁_hi τ 0
         keyOwner_both keyCenter_both keyScale_both key C_U z := fun key a z hz =>
     letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R U hleftLabelsU
-      a N_inR P_mom meshFine P₁_hi τ 0 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+      a N_inR P_Z meshFine P₁_hi τ 0 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
       keyScale_L keyScale_R hCU0 z (fun k => hUatt_inR_fine k a z hz) key
   have hUatt_L2_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both U a L₂_stage2 P_mom meshFine P₁_hi τ 0
+      LetterAttenuatedVelocityWindow live_both U a L₂_stage2 P_Z meshFine P₁_hi τ 0
         keyOwner_both keyCenter_both keyScale_both key C_U z := fun key a z hz =>
     (hUatt_inR_both key a z hz).lower_order (by dsimp only [N_inR, N_R]; omega)
   have hYatt_L2_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both A₀.output a L₂_stage2 P_mom meshFine P_Y_hi τ 1
+      LetterAttenuatedVelocityWindow live_both A₀.output a L₂_stage2 P_Z meshFine P_Y_hi τ 1
         keyOwner_both keyCenter_both keyScale_both key C_Y z := fun key a z hz =>
     letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R A₀.output hleftY
-      a L₂_stage2 P_mom meshFine P_Y_hi τ 1 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
-      keyScale_L keyScale_R hCY0 z (fun k => ((hYatt_NY k a z hz).lower_order (by omega)).mono_width hfitsFine) key
+      a L₂_stage2 P_Z meshFine P_Y_hi τ 1 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+      keyScale_L keyScale_R hCY0 z (fun k => (((hYatt_NY k a z hz).lower_order (by omega)).lower_moment hPZY).mono_width hfitsFine) key
   have hZatt_L2_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both A₁.output a L₂_stage2 P_mom meshFine P_Z_hi τ 2
+      LetterAttenuatedVelocityWindow live_both A₁.output a L₂_stage2 P_Z meshFine P_Z_hi τ 2
         keyOwner_both keyCenter_both keyScale_both key C_Z z := fun key a z hz =>
     letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R A₁.output hleftZ
-      a L₂_stage2 P_mom meshFine P_Z_hi τ 2 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+      a L₂_stage2 P_Z meshFine P_Z_hi τ 2 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
       keyScale_L keyScale_R hCZ0 z (fun k => ((hZatt_NZ k a z hz).lower_order hL₂Z).mono_width hfitsFine) key
   have hPatt1_pack := twoTier_attenuated_scale_P (q := q) j β basis site φ_both tune_both r m₀ rawRates
-    cost₁ extra₀ extra₁ C_P rfl P₀ hP₀imag order₁ P_mom ⟨C_P, cost₁.primary.loss⟩ le_rfl
+    cost₁ extra₀ extra₁ C_P rfl P₀ hP₀imag order₁ P_Z ⟨C_P, cost₁.primary.loss⟩ le_rfl
     keyOwner_both keyCenter_both keyScale_both hCP0 hP₀att1
   have hPatt1_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both P a order₁ P_mom meshFine ((bookOf K₂).2 1) τ 1
+      LetterAttenuatedVelocityWindow live_both P a order₁ P_Z meshFine ((bookOf K₂).2 1) τ 1
         keyOwner_both keyCenter_both keyScale_both key C_P0 z := fun key a z hz => by
     have h1 := hPatt1_pack.2 key a z hz
     have hrateEq : (⟨C_P, cost₁.primary.loss⟩ : ForcingSeedRate).times ⟨1, L_A⟩ =
@@ -2267,18 +2409,18 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
     rw [hrateEq] at h1
     exact h1.mono_rate hdom.2.2.2.2.2.2.2.1 hdom.2.2.2.2.2.2.2.2.1 hτnn
   have hPattNP_pack := twoTier_attenuated_scale_P (q := q) j β basis site φ_both tune_both r m₀ rawRates
-    cost₁ extra₀ extra₁ C_P rfl P₀ hP₀imag N_P P_mom P_P0_hi hPP0Loss
+    cost₁ extra₀ extra₁ C_P rfl P₀ hP₀imag N_P P_Z P_P0_hi hPP0Loss
     keyOwner_both keyCenter_both keyScale_both hCP0 hP₀attNP
   have hPPLoss : P_P_hi.loss ≤ ((bookOf K₂).2 1).loss := hPattNP_pack.1
   have hPatt_inR_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both P a N_inR P_mom meshFine P_P_hi τ 1
+      LetterAttenuatedVelocityWindow live_both P a N_inR P_Z meshFine P_P_hi τ 1
         keyOwner_both keyCenter_both keyScale_both key C_P0 z := fun key a z hz =>
     (hPattNP_pack.2 key a z hz).lower_order (le_max_right order₁ N_inR)
   have hPatt_L2_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both P a L₂_stage2 P_mom meshFine P_P_hi τ 1
+      LetterAttenuatedVelocityWindow live_both P a L₂_stage2 P_Z meshFine P_P_hi τ 1
         keyOwner_both keyCenter_both keyScale_both key C_P0 z := fun key a z hz =>
     (hPatt_inR_both key a z hz).lower_order (by dsimp only [N_inR, N_R]; omega)
-  -- 6. Cross-Stage `A_R` on `live_both` (`K₂`) with BOTH standard `order₂` and high-order `L₂_stage2` attenuated windows!
+  -- 6. Cross-Stage `A_R` on `live_both` (`K₂`) with BOTH standard `order₂` and high-order `(L₂_stage2, P_Z)` attenuated windows!
   have hP1Loss_K2 : P₁_hi.loss ≤ ((bookOf K₂).2 0).loss := by
     rw [hdom.1]; exact hP1Loss
   obtain ⟨A_R, _, hRmean, hRright, hRord, hRcar, hvelR_2, hRatt_L2, hPRLoss⟩ :=
@@ -2288,10 +2430,10 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
       hzeroU hPmean hleftU hrightP₀ CU CP LU LP C L' hroomU_both hroomP₀ hCU hLU hCsum hLU' hLP'
       hmany fraction (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hcarry hmeshSize hcollar hfee (hinv.2.2.2.2.2 1) N_R P₁_hi P_P_hi
-      keyOwner_both keyCenter_both keyScale_both P_mom hCU0 hCP0
+      keyOwner_both keyCenter_both keyScale_both P_Z hCU0 hCP0
       hloss hAK2 (hsiteFull.trans hEK2) rfl hfitsFine hgainRStdCap hgainRCap hP1Loss_K2 hPPLoss
       hdetCross hcarrierR hUatt1_both hPatt1_both hUatt_inR_both hPatt_inR_both
-  -- 7. Appended attenuated windows on `V₂ = Y_w + P` and `Z₂ = Z_w + R` at `L₂_stage2` (loss-bounded by `K₂f`!)
+  -- 7. Appended attenuated windows on `V₂ = Y_w + P` and `Z₂ = Z_w + R` at `(L₂_stage2, P_Z)` (loss-bounded by `K₂f`!)
   let V₂ := appendMixedWeight A₀.output P
   let Z₂ := appendMixedWeight A₁.output A_R.output
   let hV₂ord : V₂.hasLetterOrder 2 :=
@@ -2299,11 +2441,11 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
   let hZ₂ord : Z₂.hasLetterOrder 3 :=
     hasLetterOrder_append_mono hA₁ord hRord le_rfl le_rfl
   have hV2att_L2 : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both V₂ a L₂_stage2 P_mom meshFine P_V2_hi τ 1
+      LetterAttenuatedVelocityWindow live_both V₂ a L₂_stage2 P_Z meshFine P_V2_hi τ 1
         keyOwner_both keyCenter_both keyScale_both key (max C_Y C_P0) z := fun key a z hz =>
     (hYatt_L2_both key a z hz).append hPmean hτnn hCY0 hCP0 (hPatt_L2_both key a z hz)
   have hZ2att_L2 : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
-      LetterAttenuatedVelocityWindow live_both Z₂ a L₂_stage2 P_mom meshFine P_Z2_hi τ 2
+      LetterAttenuatedVelocityWindow live_both Z₂ a L₂_stage2 P_Z meshFine P_Z2_hi τ 2
         keyOwner_both keyCenter_both keyScale_both key (max C_Z C_R) z := fun key a z hz =>
     (hZatt_L2_both key a z hz).append hRmean hτnn hCZ0 hCR0 (hRatt_L2 key a z hz)
   have hP1Loss_K2f : P₁_hi.loss ≤ ((bookOf K₂f).2 0).loss := by rw [hdom.2.1]; exact hP1Loss
