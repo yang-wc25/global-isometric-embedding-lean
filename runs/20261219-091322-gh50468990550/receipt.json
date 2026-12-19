@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50468990550",
+  "timestamp_utc": "2026-12-19T09:14:04Z",
+  "commit_sha": "078b092bba1ff5ba2886a4b80c359aef0210cf95",
+  "worker_session": "gh-actions-50468990550",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 30,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.carrierCokernelGram_posDef",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.canonicalCarrierRightInverse_section",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.canonicalCarrierRightInverse_smoothOn",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.canonical_transport_cancellations",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.canonical_whitened_material_smooth",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.purchasedGlobalKernelGraph",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.exists_global_room_kernel_coordinates",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.globalNativeTaylorMark_zero_ground",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.exists_global_room_transport_menu",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.canonical_transport_outer_metric_jet",
+    "CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu.global_transport_sourceProjection_jet"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2ContinuumTransportMenu.lean": {
+      "bytes": 88430,
+      "git_blob_sha": "5168e398503da99ea28fbc925651f8b3b58f04e2"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 42.73,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu",
+      "exit_code": 1,
+      "duration_sec": 33.45,
+      "output_bytes": 2425697
+    }
+  ]
+}
