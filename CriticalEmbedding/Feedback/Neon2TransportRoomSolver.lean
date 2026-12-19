@@ -123,7 +123,7 @@ theorem normalizedCoefficients_get_eq_head {«ι» ν κ : Type*} [Fintype «ι�
             (normalizedCoefficients Q R L B m U b S).get
               ⟨k, by rw [normalizedCoefficients_length]; exact hkLt⟩ := by
         simp only [normalizedCoefficients, List.get_eq_getElem, hk, List.getElem_cons_succ]
-      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by simp only [Fin.val_mk]; omega)))
+      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by omega)))
 
 /-- **Grade-Matched Parameter-Space Jet Bound for `normalizedCoefficients`**:
 Upgrades `exists_normalizedCoefficients_jet_bound` so entry `t : Fin (S + 1)` carries exact factor
@@ -347,47 +347,8 @@ theorem exists_normalizeHistory_gradeMatched_bound (n : ℕ) (κ : Type*) [Finty
     hR hL hB hUnorm hGram hLow hgap hFloor P vs normH
   have hLenS : normH.length = S + 1 := by simp [normH, vs]
   refine ⟨hLenS, fun t a => ?_⟩
-  have hScale : ∀ (k : ℕ) (c : ℂ) (f : Fin n → MvPolynomial (Fin n) ℂ), P k (c • f) = c • P k f := by
-    intro k c f
-    have hPA (M₀ : Matrix κ (Fin n) (MvPolynomial (Fin n) ℂ)) :
-        polyApply M₀ (c • f) = c • polyApply M₀ f := by
-      funext r
-      simp only [polyApply, Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_C_mul, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun l _ => by ring
-    cases k with
-    | zero => exact hPA _
-    | succ k' =>
-      cases k' with
-      | zero =>
-        have hPd (i : Fin n) : (fun j => pderiv i ((c • f) j)) = c • (fun j => pderiv i (f j)) := by
-          funext j; simp only [Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
-        dsimp only [P, stressOperators, firstStress]
-        simp_rw [hPd]
-        have hSumEq : (∑ i : Fin n, (Real.sqrt 2 : ℂ) • polyApply (constMatrix (dir i z)) (c • fun j => pderiv i (f j))) =
-            ∑ i : Fin n, (Real.sqrt 2 : ℂ) • (c • polyApply (constMatrix (dir i z)) (fun j => pderiv i (f j))) :=
-          Finset.sum_congr rfl fun i _ => congrArg ((Real.sqrt 2 : ℂ) • ·) (hPA _)
-        rw [hPA, hSumEq]
-        funext r
-        simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_C_mul, smul_eq_mul,
-          Finset.mul_sum, mul_add]
-        congr 1
-        · exact Finset.sum_congr rfl fun i _ => by ring
-        · exact Finset.sum_congr rfl fun i _ => by ring
-      | succ r =>
-        have hEnv (i : Fin n) :
-            (fun j => PrimaryGaussianTransport.envelopeRow 1 H i ((c • f) j)) =
-              c • (fun j => PrimaryGaussianTransport.envelopeRow 1 H i (f j)) := by
-          funext j
-          simp only [PrimaryGaussianTransport.envelopeRow, Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
-          ring
-        dsimp only [P, stressOperators, higherStress]
-        simp_rw [hEnv]
-        have hSumEq : (∑ x : Fin n, polyApply (matrixTaylor 1 (dir x) z (r + 1))
-              (c • fun j => PrimaryGaussianTransport.envelopeRow 1 H x (f j))) =
-            ∑ x : Fin n, c • polyApply (matrixTaylor 1 (dir x) z (r + 1))
-              (fun j => PrimaryGaussianTransport.envelopeRow 1 H x (f j)) :=
-          Finset.sum_congr rfl fun x _ => hPA _
-        rw [hPA, hPA, hSumEq, ← Finset.smul_sum, ← smul_add, ← smul_add]
+  have hScale : ∀ (k : ℕ) (c : ℂ) (f : Fin n → MvPolynomial (Fin n) ℂ), P k (c • f) = c • P k f :=
+    stressOperators_scale 1 H z car con dir
   have htLt : t.val < S + 1 := hLenS ▸ t.isLt
   let gIdx : Fin (S + 1) := ⟨S - t.val, by omega⟩
   have hGradeEq : positiveGrade normH t = gIdx.val := by

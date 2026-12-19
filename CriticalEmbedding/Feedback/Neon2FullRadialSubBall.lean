@@ -159,8 +159,6 @@ theorem convex_subBall_open_and_measure (μ : Measure A) [μ.IsAddHaarMeasure]
     (∀ y ∈ U_sub, ∃ x ∈ U, y = φ x) := by
   intro ν hMaps φ U_sub
   let H : A ≃ₜ A := (Homeomorph.smulOfNeZero ρ hρpos.ne').trans (Homeomorph.addLeft t₀)
-  have hHval (x : A) : H x = t₀ + ρ • x := rfl
-  have hMapsInt := (convex_half_subBall_mapsTo hConv (interior_subset hZero) ht₀ hρpos hρle).2
   obtain ⟨W, hWopen, hWpre⟩ := isOpen_induced_iff.mp hUopen
   have hIntOpen : IsOpen (W ∩ interior K) := hWopen.inter isOpen_interior
   have hImgOpen : IsOpen (H '' (W ∩ interior K)) := H.isOpenMap _ hIntOpen
@@ -181,15 +179,17 @@ theorem convex_subBall_open_and_measure (μ : Measure A) [μ.IsAddHaarMeasure]
   have hMapInv : Measure.map H.symm μ = ENNReal.ofReal (ρ ^ Module.finrank ℝ A) • μ := by
     have hComp : (H.symm : A → A) = (fun x : A => ρ⁻¹ • x) ∘ (fun x : A => x + (-t₀)) := by
       funext x
-      change ρ⁻¹ • (-t₀ + x) = ρ⁻¹ • (x + -t₀)
-      rw [add_comm]
+      exact H.symm_apply_eq.mpr (by
+        change x = t₀ + ρ • (ρ⁻¹ • (x + -t₀))
+        rw [smul_inv_smul₀ hρpos.ne']
+        abel)
     rw [hComp, ← Measure.map_map (measurable_const_smul ρ⁻¹) (measurable_add_const (-t₀)),
       map_add_right_eq_self μ (-t₀), Measure.map_addHaar_smul μ (inv_ne_zero hρpos.ne')]
     have hNorm : |((ρ⁻¹) ^ Module.finrank ℝ A)⁻¹| = ρ ^ Module.finrank ℝ A := by
       rw [inv_pow, inv_inv, abs_of_pos (pow_pos hρpos _)]
     rw [hNorm]
   have hPush := (compactMaterialHaar_spec K μ hK).2
-  have hEmbed : MeasurableEmbedding (Subtype.val : K → A) := MeasurableEmbedding.subtypeVal hK.measurableSet
+  have hEmbed : MeasurableEmbedding (Subtype.val : K → A) := MeasurableEmbedding.subtype_coe hK.measurableSet
   have hNuVal (S : Set K) (hSmeas : MeasurableSet S) : ν S = μ ((Subtype.val : K → A) '' S) := by
     have h1 := congrArg (fun m : Measure A => m ((Subtype.val : K → A) '' S)) hPush
     rw [Measure.map_apply hEmbed.measurable (hEmbed.measurableSet_image.mpr hSmeas),
@@ -254,7 +254,7 @@ theorem convex_subBall_integral_eq {E_out : Type*}
   let c : ℝ≥0∞ := ENNReal.ofReal (ρ ^ Module.finrank ℝ A)
   have hcPos : 0 < c := ENNReal.ofReal_pos.mpr (pow_pos hρpos _)
   have hcFin : c ≠ ⊤ := ENNReal.ofReal_ne_top
-  have hEmbed : MeasurableEmbedding (Subtype.val : K → A) := MeasurableEmbedding.subtypeVal hK.measurableSet
+  have hEmbed : MeasurableEmbedding (Subtype.val : K → A) := MeasurableEmbedding.subtype_coe hK.measurableSet
   have hPush := (compactMaterialHaar_spec K μ hK).2
   have hNuVal (S : Set K) (hSmeas : MeasurableSet S) : ν S = μ ((Subtype.val : K → A) '' S) := by
     have h1 := congrArg (fun m : Measure A => m ((Subtype.val : K → A) '' S)) hPush
@@ -272,7 +272,11 @@ theorem convex_subBall_integral_eq {E_out : Type*}
   have hKsubMeas : MeasurableSet K_sub := hKsubComp.isClosed.measurableSet
   have hMapInv : Measure.map H.symm μ = c • μ := by
     have hComp : (H.symm : A → A) = (fun x : A => ρ⁻¹ • x) ∘ (fun x : A => x + (-t₀)) := by
-      funext x; change ρ⁻¹ • (-t₀ + x) = ρ⁻¹ • (x + -t₀); rw [add_comm]
+      funext x
+      exact H.symm_apply_eq.mpr (by
+        change x = t₀ + ρ • (ρ⁻¹ • (x + -t₀))
+        rw [smul_inv_smul₀ hρpos.ne']
+        abel)
     rw [hComp, ← Measure.map_map (measurable_const_smul ρ⁻¹) (measurable_add_const (-t₀)),
       map_add_right_eq_self μ (-t₀), Measure.map_addHaar_smul μ (inv_ne_zero hρpos.ne')]
     have hNorm : |((ρ⁻¹) ^ Module.finrank ℝ A)⁻¹| = ρ ^ Module.finrank ℝ A := by
@@ -384,7 +388,7 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     have hCompHalf : IsCompact ((1 / 2 : ℝ) • K j) :=
       (hKcomp j).image (continuous_const_smul (1 / 2 : ℝ))
     have hPush := (compactMaterialHaar_spec (K j) (μ j) (hKcomp j)).2
-    have hEmb : MeasurableEmbedding (Subtype.val : K j → W j) := MeasurableEmbedding.subtypeVal (hKcomp j).measurableSet
+    have hEmb : MeasurableEmbedding (Subtype.val : K j → W j) := MeasurableEmbedding.subtype_coe (hKcomp j).measurableSet
     have hVal : ν j (Hsub j) = μ j ((1 / 2 : ℝ) • K j) := by
       have h1 := congrArg (fun m : Measure (W j) => m ((1 / 2 : ℝ) • K j)) hPush
       rw [Measure.map_apply hEmb.measurable hCompHalf.measurableSet,
@@ -416,7 +420,7 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     have hLt : ν j (spectralFailure (fun θ : K j => ratio j (z₀, θ.val)) (c_sep * a)) < ν j (Hsub j) := by
       have hHalf : B_ord * c_sep = m_min / 2 := by dsimp only [c_sep]; field_simp [hBord.ne']
       have hFinH : ν j (Hsub j) ≠ ⊤ := by
-        have hI := (compactMaterialHaar_spec (K j) (μ j) (hKcomp j)).1
+        haveI := (compactMaterialHaar_spec (K j) (μ j) (hKcomp j)).1
         exact measure_ne_top _ _
       have hLtReal : B_ord * c_sep < (ν j).real (Hsub j) := by linarith only [hHalf, hmMinPos, hmMinLe j]
       have hOfReal : ENNReal.ofReal (B_ord * c_sep) < ν j (Hsub j) := by

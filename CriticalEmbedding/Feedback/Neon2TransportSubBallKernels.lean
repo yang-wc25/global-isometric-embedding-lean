@@ -486,7 +486,7 @@ theorem univGrowingMenu_cutSlot_and_tail_price {n : ℕ} {J : Type*} [Fintype J]
   classical
   intro U eb
   choose C_s hCsPos hCsSpec using fun p : Fin n × Fin n =>
-    U.fullSlot_mixed_price plateauχ (eb p.1) (eb p.2) N
+    fullSlot_mixed_price U plateauχ (eb p.1) (eb p.2) N
   choose C_t hCtPos _ _ _ hCtSpec using fun p : Fin n × Fin n =>
     finite_polynomial_growing_tail U.mark U.smoothMark χ compactχ smoothχ plateauχ
       coord grade powers (eb p.1) (eb p.2) U.parameters U.compactParameters hc_pd U.coercive N k_tail

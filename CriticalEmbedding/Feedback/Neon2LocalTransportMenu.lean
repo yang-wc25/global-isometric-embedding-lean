@@ -61,45 +61,67 @@ theorem canonical_whitened_material_smooth_unconditional {n : ℕ} {Z κ ν : Ty
     let R := fun p => canonicalCarrierRightInverse (Complex.I • car p (center p)) (L p)
     let U := fun p => nativeProjectedColumn (H p) (center p) (dir p) (L p) (B p)
     ∀ j ≤ s, ∀ f ∈ materialCoefficients Q R L B 1 U b j, SmoothColumnOn Ω f := by
-  intro Q R U j hj f hf i e p₀ hp₀
+  intro Q R U
+  have hR : ∀ i a, ContDiffOn ℝ ∞ (fun p => R p i a) Ω :=
+    canonicalCarrierRightInverse_smoothOn
+      (fun a i => contDiffOn_const.mul
+        ((sc a i).comp (contDiffOn_id.prodMk hc) (fun p hp => ⟨hp, original hp⟩)))
+      hL hRange
+  have hU (i a) := nativeProjectedColumn_smoothOn Ω O H center dir L B hH hc original symm pos sd hL hB i a
   have hFwdSm : ContDiffOn ℝ ∞ (fun p => nativeForwardPoint (H p) (center p)) Ω :=
     (nativeCoordinatePoint_smoothOn Ω H center hH hc symm pos).1
   have hBackSm : ContDiffOn ℝ ∞ (fun q : Z × E n => nativeBackPoint (H q.1) q.2) (Ω ×ˢ univ) :=
     (nativeCoordinatePoint_joint Ω H hH symm pos).2
-  let y₀ : E n := nativeForwardPoint (H p₀) (center p₀)
-  have hBackAt : nativeBackPoint (H p₀) y₀ = center p₀ :=
-    nativeBackPoint_forward (H p₀) (symm p₀ hp₀) (pos p₀ hp₀)
-  have hContBack : ContinuousAt (fun q : Z × E n => nativeBackPoint (H q.1) q.2) (p₀, y₀) :=
-    (hBackSm.contDiffAt ((opΩ.prod isOpen_univ).mem_nhds ⟨hp₀, mem_univ y₀⟩)).continuousAt
-  have hPreO : (fun q : Z × E n => nativeBackPoint (H q.1) q.2) ⁻¹' O ∈ 𝓝 (p₀, y₀) :=
-    hContBack.preimage_mem_nhds (opO.mem_nhds (hBackAt ▸ original hp₀))
-  rw [nhds_prod_eq, Filter.mem_prod_iff] at hPreO
-  obtain ⟨U₁raw, hU₁raw, V₁raw, hV₁raw, hProdSub⟩ := hPreO
-  obtain ⟨U₁, hU₁sub, hU₁open, hp₀U₁⟩ := _root_.mem_nhds_iff.mp hU₁raw
-  obtain ⟨V₁, hV₁sub, hV₁open, hy₀V₁⟩ := _root_.mem_nhds_iff.mp hV₁raw
-  have hContFwd : ContinuousAt (fun p => nativeForwardPoint (H p) (center p)) p₀ :=
-    (hFwdSm.contDiffAt (opΩ.mem_nhds hp₀)).continuousAt
-  obtain ⟨U₂, hU₂sub, hU₂open, hp₀U₂⟩ :=
-    _root_.mem_nhds_iff.mp (hContFwd.preimage_mem_nhds (hV₁open.mem_nhds hy₀V₁))
-  let U₀ : Set Z := Ω ∩ (U₁ ∩ U₂)
-  have hU₀open : IsOpen U₀ := opΩ.inter (hU₁open.inter hU₂open)
-  have hp₀U₀ : p₀ ∈ U₀ := ⟨hp₀, hp₀U₁, hp₀U₂⟩
-  have hU₀Ω : U₀ ⊆ Ω := inter_subset_left
-  have hCentered : MapsTo (fun p => nativeForwardPoint (H p) (center p)) U₀ V₁ :=
-    fun p hp => hU₂sub hp.2.2
-  have hInside : ∀ p ∈ U₀, ∀ y ∈ V₁, nativeBackPoint (H p) y ∈ O :=
-    fun p hp y hy => hProdSub ⟨hU₁sub hp.2.1, hV₁sub hy⟩
-  have hLoc := canonical_whitened_material_smooth U₀ hU₀open O V₁ hV₁open s H center car conn dir L B b
-    (fun a b' => (hH a b').mono hU₀Ω) (hc.mono hU₀Ω)
-    (fun p hp => symm p (hU₀Ω hp)) (fun p hp => pos p (hU₀Ω hp))
-    hCentered hInside
-    (fun a b' => (sc a b').mono (prod_mono hU₀Ω Subset.rfl))
-    (fun a b' => (sg a b').mono (prod_mono hU₀Ω Subset.rfl))
-    (fun l a b' => (sd l a b').mono (prod_mono hU₀Ω Subset.rfl))
-    (fun a b' => (hL a b').mono hU₀Ω) (fun a => (hB a).mono hU₀Ω) (hb.mono hU₀Ω)
-    (fun p hp => hRange p (hU₀Ω hp)) (fun p hp => positive p (hU₀Ω hp))
-    (fun p hp => reserve p (hU₀Ω hp)) j hj f hf
-  exact ((hLoc i e).contDiffAt (hU₀open.mem_nhds hp₀U₀)).contDiffWithinAt
+  have hQ (j : ℕ) (f : Z → (ν → MvPolynomial (Fin n) ℂ)) (hf : SmoothColumnOn Ω f) :
+      SmoothColumnOn Ω (fun p => Q p j (f p)) := by
+    intro i e p₀ hp₀
+    let y₀ : E n := nativeForwardPoint (H p₀) (center p₀)
+    have hBackAt : nativeBackPoint (H p₀) y₀ = center p₀ :=
+      nativeBackPoint_forward (H p₀) (symm p₀ hp₀) (pos p₀ hp₀) (center p₀)
+    have hy₀Mem : nativeBackPoint (H p₀) y₀ ∈ O := by rw [hBackAt]; exact original hp₀
+    have hContBack : ContinuousAt (fun q : Z × E n => nativeBackPoint (H q.1) q.2) (p₀, y₀) :=
+      (hBackSm.contDiffAt ((opΩ.prod isOpen_univ).mem_nhds ⟨hp₀, mem_univ y₀⟩)).continuousAt
+    have hPreO : (fun q : Z × E n => nativeBackPoint (H q.1) q.2) ⁻¹' O ∈ 𝓝 (p₀, y₀) :=
+      hContBack.preimage_mem_nhds (opO.mem_nhds hy₀Mem)
+    rw [nhds_prod_eq, Filter.mem_prod_iff] at hPreO
+    obtain ⟨U₁raw, hU₁raw, V₁raw, hV₁raw, hProdSub⟩ := hPreO
+    obtain ⟨U₁, hU₁sub, hU₁open, hp₀U₁⟩ := _root_.mem_nhds_iff.mp hU₁raw
+    obtain ⟨V₁, hV₁sub, hV₁open, hy₀V₁⟩ := _root_.mem_nhds_iff.mp hV₁raw
+    have hContFwd : ContinuousAt (fun p => nativeForwardPoint (H p) (center p)) p₀ :=
+      (hFwdSm.contDiffAt (opΩ.mem_nhds hp₀)).continuousAt
+    obtain ⟨U₂, hU₂sub, hU₂open, hp₀U₂⟩ :=
+      _root_.mem_nhds_iff.mp (hContFwd.preimage_mem_nhds (hV₁open.mem_nhds hy₀V₁))
+    let U₀ : Set Z := Ω ∩ (U₁ ∩ U₂)
+    have hU₀open : IsOpen U₀ := opΩ.inter (hU₁open.inter hU₂open)
+    have hp₀U₀ : p₀ ∈ U₀ := ⟨hp₀, hp₀U₁, hp₀U₂⟩
+    have hU₀Ω : U₀ ⊆ Ω := inter_subset_left
+    have hCentered : MapsTo (fun p => nativeForwardPoint (H p) (center p)) U₀ V₁ :=
+      fun p hp => hU₂sub hp.2.2
+    have hInside : ∀ p ∈ U₀, ∀ y ∈ V₁, nativeBackPoint (H p) y ∈ O :=
+      fun p hp y hy => hProdSub ⟨hU₁sub hp.2.1, hV₁sub hy⟩
+    have hLoc : SmoothColumnOn U₀ (fun p => Q p j (f p)) :=
+      nativeMaterialOperator_smoothOn U₀ V₁ hU₀open hV₁open 1
+        (fun p => whitenedHessian (H p))
+        (fun p => nativeForwardPoint (H p) (center p))
+        (fun p => nativeSource (H p) (car p))
+        (fun p => nativeSource (H p) (conn p))
+        (fun p => nativeDirections (H p) (dir p)) b
+        (whitenedHessian_material_entries H U₀ (fun a b' => (hH a b').mono hU₀Ω)
+          (fun p hp => symm p (hU₀Ω hp)) (fun p hp => pos p (hU₀Ω hp)))
+        (hFwdSm.mono hU₀Ω) hCentered
+        (nativeSource_joint U₀ O V₁ H car (fun a b' => (hH a b').mono hU₀Ω)
+          (fun p hp => symm p (hU₀Ω hp)) (fun p hp => pos p (hU₀Ω hp))
+          (fun a b' => (sc a b').mono (prod_mono hU₀Ω Subset.rfl)) hInside)
+        (nativeSource_joint U₀ O V₁ H conn (fun a b' => (hH a b').mono hU₀Ω)
+          (fun p hp => symm p (hU₀Ω hp)) (fun p hp => pos p (hU₀Ω hp))
+          (fun a b' => (sg a b').mono (prod_mono hU₀Ω Subset.rfl)) hInside)
+        (nativeDirections_joint U₀ O V₁ H dir (fun a b' => (hH a b').mono hU₀Ω)
+          (fun p hp => symm p (hU₀Ω hp)) (fun p hp => pos p (hU₀Ω hp))
+          (fun l a b' => (sd l a b').mono (prod_mono hU₀Ω Subset.rfl)) hInside)
+        (hb.mono hU₀Ω) j f (fun a' e' => (hf a' e').mono hU₀Ω)
+    exact ((hLoc i e).contDiffAt (hU₀open.mem_nhds hp₀U₀)).contDiffWithinAt
+  exact materialCoefficients_smooth s Q R L B 1 zero_lt_one U b
+    (fun j _ _ f hf => hQ j f hf) hR hL hB hU hb positive (by simpa only [Fintype.card_fin] using reserve)
 
 /-- **`V`-Free Global Room Transport Menu (`exists_global_room_transport_menu_unconditional`)**:
 Applies directly on ANY open `O ×ˢ Ω_ang` containing `K_room ×ˢ K_ang` with ZERO `(V, Ω_core,
