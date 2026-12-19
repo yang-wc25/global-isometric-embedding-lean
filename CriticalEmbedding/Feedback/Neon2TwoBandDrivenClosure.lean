@@ -1566,7 +1566,7 @@ private theorem tb_stage0_split_and_velocities
     rw [enlargedBand0HighOrderModeRate_eq_pre] at hmodeLoss
     have hslot1Eq : ((bookOf K₁p).2 1).loss = ((bookOf cost₁).2 1).loss := congrArg ForcingSeedRate.loss hearly.2.2.1
     change max meanRate₀_J₂₁.loss modeRate₀_J₂₁.loss ≤ _
-    rw [hMean0Loss, max_eq_right (zero_le _), ← hslot1Eq]
+    rw [hMean0Loss, max_eq_right bot_le, ← hslot1Eq]
     exact hmodeLoss
   exact ⟨A₀, hA₀spec, hA₀ord, hA₀car, hleftY, hvelY₁_d0, hvelY₂_fine, hvelY_J₂₁_d0, hP₂Loss⟩
 

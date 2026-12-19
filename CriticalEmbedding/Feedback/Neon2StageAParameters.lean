@@ -123,6 +123,9 @@ structure TwoBandStageALadder (n stage : ℕ) where
   grade_hi₀ : ℕ
   P_U : ℕ
   L₂_stage0 : ℕ
+  H_row0 : ℕ
+  H_row1 : ℕ
+  H_row2 : ℕ
   N_R : ℕ
   N_in0 : ℕ
   N_in1 : ℕ
@@ -170,12 +173,16 @@ structure TwoBandStageALadder (n stage : ℕ) where
   hgrade0_le_root : grade_hi₀ + 2 ≤ J_root
   hgrade1_le_root : grade_hi₁ + 2 ≤ J_root
   hgrade2_le_root : grade₂ + 2 ≤ J_root
+  hHrow0_le_root : H_row0 + 1 ≤ J_root
+  hHrow1_le_root : H_row1 + 1 ≤ J_root
+  hHrow2_le_root : H_row2 + 1 ≤ J_root
 
 /-- Construct the Stage-A descending 3-moment & order ladder backwards from pure Stage-A
 integer moment/order requirement functions `(reqMoment, reqOrder)` (W3) and `J₂_Tunit` (W1). -/
 def mkTwoBandStageALadder (n stage : ℕ)
     (reqMoment : Fin 3 → ℕ → ℕ → ℕ)
     (reqOrder : Fin 3 → ℕ → ℕ → ℕ)
+    (reqRowOrd : Fin 3 → ℕ → ℕ → ℕ)
     (J₂_Tunit : ℕ) : TwoBandStageALadder n stage :=
   let m₀ := Convergence.Checks.outputGrade (blockExponent (stage + 1))
   let depthₛ := nativeGridFeedbackDepth n stage
@@ -187,14 +194,17 @@ def mkTwoBandStageALadder (n stage : ℕ)
   let order₂ := quarticFeedbackSourceOrder m₀ depthₛ 2
   let P_Z := reqMoment 2 grade₂ 0
   let L₂_stage2 := reqOrder 2 grade₂ 0
+  let H_row2 := reqRowOrd 2 grade₂ 0
   let N_Z := max L₂_stage2 J₂_Tunit
   let grade_hi₁ := max grade₁ N_Z
   let P_Y := max P_Z (reqMoment 1 grade_hi₁ P_Z)
   let L₂_stage1 := reqOrder 1 grade_hi₁ P_Z
+  let H_row1 := reqRowOrd 1 grade_hi₁ P_Z
   let N_Y := max (N_Z + 3 + depthₛ) L₂_stage1
   let grade_hi₀ := max grade₀ N_Y
   let P_U := max P_Y (reqMoment 0 grade_hi₀ P_Y)
   let L₂_stage0 := reqOrder 0 grade_hi₀ P_Y
+  let H_row0 := reqRowOrd 0 grade_hi₀ P_Y
   let N_R := L₂_stage2
   let N_in0 := N_Y + 3 + depthₛ
   let N_in1 := N_Z + 3 + depthₛ
@@ -202,7 +212,8 @@ def mkTwoBandStageALadder (n stage : ℕ)
   let N_U := max order₀ (max N_in0 N_inR)
   let N_P := max order₁ N_inR
   let J_root := max (max (max grade_hi₀ grade_hi₁) grade₂ + 2)
-    (max (max L₂_stage0 L₂_stage1) (max (max N_U N_P) (max order₂ N_in1))) + 20
+    (max (max (max L₂_stage0 L₂_stage1) (max (max H_row0 H_row1) H_row2 + 1))
+      (max (max N_U N_P) (max order₂ N_in1))) + 20
   { m₀ := m₀
     depthₛ := depthₛ
     grade₀ := grade₀
@@ -222,6 +233,9 @@ def mkTwoBandStageALadder (n stage : ℕ)
     grade_hi₀ := grade_hi₀
     P_U := P_U
     L₂_stage0 := L₂_stage0
+    H_row0 := H_row0
+    H_row1 := H_row1
+    H_row2 := H_row2
     N_R := N_R
     N_in0 := N_in0
     N_in1 := N_in1
@@ -268,21 +282,28 @@ def mkTwoBandStageALadder (n stage : ℕ)
     hord2_le_root := by omega
     hgrade0_le_root := by omega
     hgrade1_le_root := by omega
-    hgrade2_le_root := by omega }
+    hgrade2_le_root := by omega
+    hHrow0_le_root := by omega
+    hHrow1_le_root := by omega
+    hHrow2_le_root := by omega }
 
 theorem mkTwoBandStageALadder_reqs (n stage : ℕ)
     (reqMoment : Fin 3 → ℕ → ℕ → ℕ)
     (reqOrder : Fin 3 → ℕ → ℕ → ℕ)
+    (reqRowOrd : Fin 3 → ℕ → ℕ → ℕ)
     (J₂_Tunit : ℕ) :
-    let L := mkTwoBandStageALadder n stage reqMoment reqOrder J₂_Tunit
+    let L := mkTwoBandStageALadder n stage reqMoment reqOrder reqRowOrd J₂_Tunit
     reqMoment 2 L.grade₂ 0 ≤ L.P_Z ∧
     reqMoment 1 L.grade_hi₁ L.P_Z ≤ L.P_Y ∧
     reqMoment 0 L.grade_hi₀ L.P_Y ≤ L.P_U ∧
     L.L₂_stage2 = reqOrder 2 L.grade₂ 0 ∧
     L.L₂_stage1 = reqOrder 1 L.grade_hi₁ L.P_Z ∧
-    L.L₂_stage0 = reqOrder 0 L.grade_hi₀ L.P_Y := by
+    L.L₂_stage0 = reqOrder 0 L.grade_hi₀ L.P_Y ∧
+    L.H_row2 = reqRowOrd 2 L.grade₂ 0 ∧
+    L.H_row1 = reqRowOrd 1 L.grade_hi₁ L.P_Z ∧
+    L.H_row0 = reqRowOrd 0 L.grade_hi₀ L.P_Y := by
   dsimp only [mkTwoBandStageALadder]
-  exact ⟨le_rfl, le_max_right _ _, le_max_right _ _, rfl, rfl, rfl⟩
+  exact ⟨le_rfl, le_max_right _ _, le_max_right _ _, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end DescendingLadder
 
