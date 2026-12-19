@@ -18,7 +18,7 @@ set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
@@ -56,6 +56,8 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (VectorBundleCore.Fibe
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E n)))
+private local instance stressCoreSmooth : (stressBundleCore IM M).IsContMDiff IM ∞ :=
+  stressBundleCore_isContMDiff IM M
 
 variable {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
   (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
@@ -225,8 +227,9 @@ theorem registeredUnitKernel_exists (b₀ : Basis (Fin n) ℝ Model) (x : M) {c 
     simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
     change a*(a*energy)=1
     rwa [←mul_assoc]
-  exact ⟨co T,(registeredUnitKernel_mem co read (stressMetricCLM g x) _).2 (by
-    simpa only [co.symm_apply_apply] using And.intro ker unit)⟩
+  exact ⟨co T,(registeredUnitKernel_mem co read (stressMetricCLM g x) _).2
+    ⟨by simpa only [co.symm_apply_apply] using ker,
+     by rw [co.symm_apply_apply]; exact unit⟩⟩
 
 /-- Riesz identification on the fixed Euclidean space of registered
 stress coordinates used by the finite-dimensional spectral reader. -/
@@ -436,7 +439,7 @@ variable {Fibre W X : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ F
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 local notation "MaterialTotal" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x)
-local notation "MaterialTotalModel" => IM.prod 𝓘(ℝ,SymmetricSquare Model)
+local notation "MaterialTotalModel" => ModelWithCorners.prod 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,SymmetricSquare (CriticalEmbedding.E n))
 
 /-- The total-space lift of material chart coordinates, using the original
 bundle trivialization and the chosen material tensor coordinates. -/
@@ -553,7 +556,7 @@ theorem actual_row_local_unit_section (b₀ : Basis (Fin n) ℝ Model) (c : M)
         stressMetricForm g (chart.symm (point z))
           ((originalChartTensorEquiv tensor (chart.map_target (inside h))).symm v)
           ((originalChartTensorEquiv tensor (chart.map_target (inside h))).symm v) := by
-    simpa only [chart.right_inv (inside h)] using
+    simpa only [(extChartAt IM c).right_inv (inside h)] using
       nominalChartEnergy_original b₀ c tensor g (chart.symm (point z)) (chart.map_target (inside h)) v
   have se : ContDiffOn ℝ k energy Ω :=
     ((localMaterialEnergy_smooth (g:=g) b₀ c tensor).of_le order).comp ((hp.mono subset).prodMk sp)
@@ -672,7 +675,9 @@ theorem physical_menu_coordinate_floor
   let q : Fibre := a • (v:Fibre)
   have uq : ‖q‖≤U₀ := unitPrice q energy
   let w := P₀.coordinates.symm u
-  have wu : ‖(w:Fibre)‖≤G₀ := by simpa only [w,unitU,mul_one] using liftPrice u
+  have wu : ‖(w:Fibre)‖≤G₀ := by
+    change ‖w‖≤G₀
+    simpa only [w,unitU,mul_one] using liftPrice u
   have readOne : N.metric y (w:Fibre) (v:Fibre)=1 := by
     rw [dual,show P₀.coordinates w=u from P₀.coordinates.apply_symm_apply u,
       real_inner_self_eq_norm_sq,unitU,one_pow]
@@ -728,7 +733,6 @@ theorem original_cutoff_coordinate_margin_all
   have hm : 0<cost := zero_lt_one.trans_le (le_max_left _ _)
   refine ⟨physicalMargin/(cost*2*cap),div_pos hp (mul_pos (mul_pos hm (by norm_num)) hc),?_⟩
   intro Ω₁ measurable i x hx h₁ F₁ e₁ σ₁ N₁ z hz P₁ same coords pay
-  haveI : MeasurableSpace Ω₁ := measurable
   refine physical_menu_coordinate_floor P₁ tensor g₀ x (inside i hx) physicalMargin
     cap 2 cost hp hc (by norm_num) hm ?_ coords ?_ pay
   · rw [same]
