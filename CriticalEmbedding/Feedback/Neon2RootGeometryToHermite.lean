@@ -144,7 +144,7 @@ def rescaleNormalMeanChartToSiteG
     rw [hcomp, hprojEq (congrArg Submodule.orthogonal (normal_range_const_smul N₁.openDomain hf hs hz))]
     have h2 : fderiv ℝ (fderiv ℝ (fun y => (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart o).symm : X → M)) y)) z =
         (site.scale : ℝ)⁻¹ • fderiv ℝ (fderiv ℝ (site.reference ∘ ((site.chart o).symm : X → M))) z := by
-      have h1 := (hfdEq.eventuallyEq_of_mem (N₁.openDomain.mem_nhds hz)).fderiv_eq
+      have h1 := Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) (hfdEq.eventuallyEq_of_mem (N₁.openDomain.mem_nhds hz))
       have hhd := ((hfdSmooth.contDiffAt (N₁.openDomain.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
       exact h1.trans (hhd.const_smul (site.scale : ℝ)⁻¹).fderiv
     rw [h2]
@@ -155,7 +155,7 @@ def rescaleNormalMeanChartToSiteG
     rw [map_smul, map_smul, smul_smul,
       show site.slope⁻¹ * (site.scale : ℝ)⁻¹ = site.σ⁻¹ by
         change site.slope⁻¹ * (site.scale : ℝ)⁻¹ = ((site.scale : ℝ) * site.slope)⁻¹
-        rw [mul_inv]]
+        rw [mul_inv, mul_comm]]
     exact N₁.shape z hz v w
 
 /-- **Exact `PhysicalSourceRowGeometry` Constructor for W3's Weighted Hermite Solver**:
@@ -209,6 +209,8 @@ theorem physicalSourceRowGeometry_of_normalMeanChart
     · have hd0 := hDerW.2 0 (Nat.zero_le _) z hz
       rw [pow_zero, one_mul, norm_iteratedFDeriv_zero] at hd0
       rw [pow_one, norm_iteratedFDeriv_one]
+      change (1 : ℝ) * ‖fderiv ℝ N_G.row z‖ ≤ B_row
+      rw [one_mul]
       exact hd0
   have hInv : ∀ z ∈ Ω, ∃ R : CriticalEmbedding.E qFrame →L[ℝ] S,
       Function.RightInverse R (N_G.row z) ∧ ‖R‖ ≤ I_row := fun z hz =>
@@ -325,6 +327,7 @@ local notation "X" => E n
 /-- Discharges all three ball containment hypotheses (`hballP`, `hballWin`, `hballRim`) of W3's
 `raw_driven_weighted_ownerSolve_of_room_and_folded_source` from observation-set inclusion
 `P_win ⊆ site.obs o`, `site.obs o ⊆ sourceInterior` (i.e. `hObsWin`), and `closedBall c (w / 2) ⊆ P_win`. -/
+omit [Fintype «ι»] in
 theorem hermite_room_balls_of_observed
     (site : MixedPhysicalSite κ «ι» n M)
     (rim : MaterialPhaseCollar site.atlas site.window)

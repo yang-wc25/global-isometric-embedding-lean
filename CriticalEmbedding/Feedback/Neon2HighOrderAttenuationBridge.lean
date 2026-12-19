@@ -468,6 +468,7 @@ theorem quarticFoldedSourceRows_attenuated_for_weighted_hermite
     have hself := sameChart_seed_transition e O_x (hsubΩ.trans hΩtgt)
     let R_id := (e : M → X) ∘ (e.symm : X → M)
     have him : R_id '' ({x} : Set X) = {x} := by
+      dsimp only [R_id]
       rw [Set.image_singleton, (hself.2.2 x hxOx).1]
     rw [hwEq] at hattU
     have hfold := quarticFoldedSourceRows_attenuated_seed j kU kV kZ e e hkeyMem i (G.ownerMask cell o)
@@ -652,6 +653,7 @@ theorem unattenuated_multiLetter_velocity_of_germ_highOrder
   have hself := sameChart_seed_transition e O_all (hsubDom.trans hraw.inChart)
   let R_id := (e : M → X) ∘ (e.symm : X → M)
   have him : R_id '' ({z_a} : Set X) = {z_a} := by
+    dsimp only [R_id]
     rw [Set.image_singleton, (hself.2.2 z_a hzAll).1]
   let ku := U.carriers (live.phase D_hi.source) (live.wavelength D_hi.source)
   let kv := V.carriers (live.phase D_hi.source) (live.wavelength D_hi.source)
@@ -815,6 +817,7 @@ theorem attenuated_multiLetter_velocity_of_germ_highOrder
   have hself := sameChart_seed_transition e O_all (hsubDom.trans hraw.inChart)
   let R_id := (e : M → X) ∘ (e.symm : X → M)
   have him : R_id '' ({z_a} : Set X) = {z_a} := by
+    dsimp only [R_id]
     rw [Set.image_singleton, (hself.2.2 z_a hzAll).1]
   let ku := U.carriers (live.phase D_hi.source) (live.wavelength D_hi.source)
   let kv := V.carriers (live.phase D_hi.source) (live.wavelength D_hi.source)
@@ -1273,7 +1276,10 @@ theorem stage_band0_highOrder_attenuated_return_window
               (by rw [hd₀Eq]; exact hUatt key D_hi.source z_a hseenZ)
               (fun h1 => by rw [hd₀Eq]; exact hVatt h1 key D_hi.source z_a hseenZ)
               (fun h2 => absurd h2 (by omega))
-          rw [hz_eq] at hPaysAtt
+          have hsymmEq : (site.chart D_hi.source).symm z_a = p := hz_eq
+          change mixedRate.Pays site.amplitude site.δ tauₛ (t.val + 1)
+            (((keyAttenWeight site keyOwner keyCenter keyScale key ((site.chart D_hi.source).symm z_a)) ^ P_mom / C_high) * fee_z) at hPaysAtt
+          rw [hsymmEq] at hPaysAtt
           refine ⟨D_hi.source, D_hi.domain, D_hi.samples, D_hi.body, fee_z, hgeom, ?_,
             fun h => False.elim (hs h), ?_⟩
           · intro _
@@ -1652,7 +1658,10 @@ theorem stage_cross_highOrder_attenuated_return_window
             (by rw [hfineEq]; exact hUatt key D_hi.source z_a hseenZ)
             (fun _ => by rw [hfineEq]; exact hPatt key D_hi.source z_a hseenZ)
             (fun h2 => absurd h2 (by decide))
-        rw [hz_eq] at hPaysAtt
+        have hsymmEq : (site.chart D_hi.source).symm z_a = p := hz_eq
+        change mixedRate_R.Pays site.amplitude site.δ tauₛ 2
+          (((keyAttenWeight site keyOwner keyCenter keyScale key ((site.chart D_hi.source).symm z_a)) ^ P_mom / C_high_R) * fee_z) at hPaysAtt
+        rw [hsymmEq] at hPaysAtt
         refine ⟨D_hi.source, D_hi.domain, D_hi.samples, D_hi.body, fee_z, hgeom, ?_, ?_⟩
         · intro _
           rw [hepEq]
@@ -1688,7 +1697,7 @@ theorem stage_cross_highOrder_attenuated_return_window
       cases r with
       | mk c l =>
         change (⟨(0 : ℝ≥0) * 0 + c, max ((0 : ℝ≥0) + 0) l⟩ : ForcingSeedRate) = ⟨c, l⟩
-        simp only [mul_zero, zero_add, max_eq_right (zero_le l)]
+        simp only [mul_zero, zero_add, max_eq_right bot_le]
     exact hzero many_R
   have spent : many_R.Pays site.amplitude site.δ tauₛ 2 (∑ a ∈ active, feeA a) := by
     rw [← hcombEq]
@@ -1717,9 +1726,7 @@ theorem stage_cross_highOrder_attenuated_return_window
       chartN le_rfl many_R tauₛ 2 b z hz key feeA
       (fun a ha => (rows a).2.1 (occupied a ha)) spent hAttSum
   have hmeanZero : A_R.output.weight.mean = 0 := by
-    change (finiteNormalMean Finset.univ A_R.mean.summands).field = 0
-    ext y
-    simp only [finiteNormalMean, Finset.sum_apply, Pi.zero_apply]
+    change (∑ i ∈ (Finset.univ : Finset (Fin A_R.mean.count)), (A_R.mean.summands i).field) = 0
     have hE : IsEmpty (Fin A_R.mean.count) := by rw [hcount]; infer_instance
     exact Finset.sum_eq_zero fun i _ => IsEmpty.elim hE i
   have hmeanJet :

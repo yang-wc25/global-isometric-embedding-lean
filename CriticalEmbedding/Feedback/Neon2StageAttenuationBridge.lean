@@ -391,6 +391,7 @@ theorem attenuated_multiLetter_velocity_of_germ
   have hself := sameChart_seed_transition e O_all (hsubDom.trans hraw.inChart)
   let R_id := (e : M → X) ∘ (e.symm : X → M)
   have him : R_id '' ({z_a} : Set X) = {z_a} := by
+    dsimp only [R_id]
     rw [Set.image_singleton, (hself.2.2 z_a hzAll).1]
   let ku := U.carriers (live.phase D₀.source) (live.wavelength D₀.source)
   let kv := V.carriers (live.phase D₀.source) (live.wavelength D₀.source)
@@ -960,19 +961,23 @@ theorem stage_band0_attenuated_return_window
         have hreAttN : ForcingJet N d₀ D₀.domain {z_a}
             (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f_att := by
           have h1 := (hd₀Eq ▸ hreAtt).change_width (v := d₀) hbelow Subset.rfl Subset.rfl
-          simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h1
+          rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h1
+          exact h1
         have himAttN : ForcingJet N d₀ D₀.domain {z_a}
             (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f_att := by
           have h1 := (hd₀Eq ▸ himAtt).change_width (v := d₀) hbelow Subset.rfl Subset.rfl
-          simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h1
+          rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h1
+          exact h1
         have hstdSing1 : ForcingJet N d₀ D₀.domain {z_a}
             (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f_std := by
           have h1 := hstdJets.1.change_width (v := d₀) le_rfl Subset.rfl (Set.singleton_subset_iff.mpr hz_samp)
-          simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h1
+          rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h1
+          exact h1
         have hstdSing2 : ForcingJet N d₀ D₀.domain {z_a}
             (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f_std := by
           have h1 := hstdJets.2.change_width (v := d₀) le_rfl Subset.rfl (Set.singleton_subset_iff.mpr hz_samp)
-          simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h1
+          rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h1
+          exact h1
         let f_min := min f_std f_att
         have hminPays : (sourceₛ.times offerₛ.2).Pays site.amplitude site.δ tauₛ (t.val + 1) f_min :=
           hstdPays.down (le_min hf0 hf_att0) (min_le_left _ _)
@@ -981,7 +986,9 @@ theorem stage_band0_attenuated_return_window
           dsimp only [sourceₛ]
           rw [prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
             j β basis m₀ depthₛ ratesₛ pricesₛ (nativeGridCountRate «ι» n) t.castSucc]
-        rw [hz_eq, hsrcEq] at hattBound
+        have hsymmEq : (site.chart D₀.source).symm z_a = p := hz_eq
+        change (keyAttenWeight site keyOwner keyCenter keyScale key ((site.chart D₀.source).symm z_a)) ^ P_mom * f_att ≤ _ at hattBound
+        rw [hsymmEq, hsrcEq] at hattBound
         have hminAttPays := min_fee_attenuated_pays site.positive site.small hδPos htauNN hwPos.le
           hCU hCV le_rfl hf0 hf_att0 sourceₛ offerₛ.2 ret.2.coefficient t.val hstdPays hattBound
         refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f_min, hgeom, ?_,
@@ -1063,9 +1070,7 @@ theorem stage_band0_attenuated_return_window
     exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le (∑ u, meanFee u)
       hmeanJet paidMean hO hit hsub hmodes hmodesPays hmodesAtt
   · have hmeanZero : A.output.weight.mean = 0 := by
-      change (finiteNormalMean Finset.univ A.mean.summands).field = 0
-      ext y
-      simp only [finiteNormalMean, Finset.sum_apply, Pi.zero_apply]
+      change (∑ i ∈ (Finset.univ : Finset (Fin A.mean.count)), (A.mean.summands i).field) = 0
       have hE : IsEmpty (Fin A.mean.count) := by rw [hcnt0]; infer_instance
       exact Finset.sum_eq_zero fun i _ => IsEmpty.elim hE i
     have hmeanJet :
@@ -1383,19 +1388,23 @@ theorem stage_cross_attenuated_return_window
       have hreAttN : ForcingJet order₂ meshFine D₀.domain {z_a}
           (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f_att := by
         have h1 := (hfineEq ▸ hreAtt).change_width (v := meshFine) hbelow Subset.rfl Subset.rfl
-        simpa only [div_self meshFine.property.ne', max_self, one_pow, one_mul] using h1
+        rw [div_self meshFine.property.ne', max_self, one_pow, one_mul] at h1
+        exact h1
       have himAttN : ForcingJet order₂ meshFine D₀.domain {z_a}
           (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f_att := by
         have h1 := (hfineEq ▸ himAtt).change_width (v := meshFine) hbelow Subset.rfl Subset.rfl
-        simpa only [div_self meshFine.property.ne', max_self, one_pow, one_mul] using h1
+        rw [div_self meshFine.property.ne', max_self, one_pow, one_mul] at h1
+        exact h1
       have hstdSing1 : ForcingJet order₂ meshFine D₀.domain {z_a}
           (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f_std := by
         have h1 := hstdJets.1.change_width (v := meshFine) le_rfl Subset.rfl (Set.singleton_subset_iff.mpr hz_samp)
-        simpa only [div_self meshFine.property.ne', max_self, one_pow, one_mul] using h1
+        rw [div_self meshFine.property.ne', max_self, one_pow, one_mul] at h1
+        exact h1
       have hstdSing2 : ForcingJet order₂ meshFine D₀.domain {z_a}
           (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f_std := by
         have h1 := hstdJets.2.change_width (v := meshFine) le_rfl Subset.rfl (Set.singleton_subset_iff.mpr hz_samp)
-        simpa only [div_self meshFine.property.ne', max_self, one_pow, one_mul] using h1
+        rw [div_self meshFine.property.ne', max_self, one_pow, one_mul] at h1
+        exact h1
       let f_min := min f_std f_att
       have hminPays : (sourceₛ.times offer₁.2).Pays site.amplitude site.δ tauₛ 2 f_min :=
         hstdPays.down (le_min hf0 hf_att0) (min_le_left _ _)
@@ -1404,7 +1413,9 @@ theorem stage_cross_attenuated_return_window
         dsimp only [sourceₛ]
         rw [prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
           j β basis m₀ depthₛ ratesₛ pricesₛ (nativeGridCountRate «ι» n) 1]
-      rw [hz_eq, hsrcEq] at hattBound
+      have hsymmEq : (site.chart D₀.source).symm z_a = p := hz_eq
+      change (keyAttenWeight site keyOwner keyCenter keyScale key ((site.chart D₀.source).symm z_a)) ^ P_mom * f_att ≤ _ at hattBound
+      rw [hsymmEq, hsrcEq] at hattBound
       have hminAttPays := min_fee_attenuated_pays site.positive site.small hδPos htauNN hwPos.le
         hCU hCP le_rfl hf0 hf_att0 sourceₛ offer₁.2 ret.2.coefficient 1 hstdPays hattBound
       refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f_min, hgeom, ?_, ?_⟩
@@ -1437,7 +1448,7 @@ theorem stage_cross_attenuated_return_window
       cases r with
       | mk c l =>
         change (⟨(0 : ℝ≥0) * 0 + c, max ((0 : ℝ≥0) + 0) l⟩ : ForcingSeedRate) = ⟨c, l⟩
-        simp only [mul_zero, zero_add, max_eq_right (zero_le l)]
+        simp only [mul_zero, zero_add, max_eq_right bot_le]
     exact hzero manyₛ
   have spent : manyₛ.Pays site.amplitude site.δ tauₛ 2 (∑ a ∈ active, feeA a) := by
     rw [← hcombEq]
@@ -1468,9 +1479,7 @@ theorem stage_cross_attenuated_return_window
       (fun a ha => (rows a).2.1 (occupied a ha)) spent hAttSum
   -- Zero-mean `A_R.mean.count = 0` gives `0` mean jet paid by `cost.mean 1`!
   have hmeanZero : A_R.output.weight.mean = 0 := by
-    change (finiteNormalMean Finset.univ A_R.mean.summands).field = 0
-    ext y
-    simp only [finiteNormalMean, Finset.sum_apply, Pi.zero_apply]
+    change (∑ i ∈ (Finset.univ : Finset (Fin A_R.mean.count)), (A_R.mean.summands i).field) = 0
     have hE : IsEmpty (Fin A_R.mean.count) := by rw [hcount]; infer_instance
     exact Finset.sum_eq_zero fun i _ => IsEmpty.elim hE i
   have hmeanJet :
@@ -1493,10 +1502,17 @@ theorem stage_cross_attenuated_return_window
   have hmeanPays : (cost.mean 1).Pays site.amplitude site.δ tauₛ 2 0 :=
     ⟨le_rfl, (cost.mean 1).value_nonneg site.positive.le hδPos.le tauₛ 2⟩
   have hbookEq : (cost.mean 1).plus ((ForcingSeedRate.fixed (pricesₛ.chart 1)).times manyₛ) = bookₛ.2 2 := by
-    dsimp only [bookₛ, prepaidGridBook, quarticSuccessiveSeedRates, manyₛ, sourceₛ, offer₁,
-      NativeGridSeedCosts.physicalAtlasPrices]
-    ext <;> simp [ForcingSeedRate.plus, ForcingSeedRate.times, ForcingSeedRate.fixed,
-      mixedActiveSeedRate] <;> ring
+    have hmk : ∀ {a b : ForcingSeedRate}, a.coefficient = b.coefficient → a.loss = b.loss → a = b := by
+      rintro ⟨_, _⟩ ⟨_, _⟩ rfl rfl; rfl
+    apply hmk
+    · dsimp only [bookₛ, prepaidGridBook, quarticSuccessiveSeedRates, manyₛ, sourceₛ, offer₁,
+        NativeGridSeedCosts.physicalAtlasPrices, ForcingSeedRate.plus, ForcingSeedRate.times,
+        ForcingSeedRate.fixed, mixedActiveSeedRate]
+      ring
+    · dsimp only [bookₛ, prepaidGridBook, quarticSuccessiveSeedRates, manyₛ, sourceₛ, offer₁,
+        NativeGridSeedCosts.physicalAtlasPrices, ForcingSeedRate.plus, ForcingSeedRate.times,
+        ForcingSeedRate.fixed, mixedActiveSeedRate]
+      simp only [zero_add]
   rw [← hbookEq]
   exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le 0
     hmeanJet hmeanPays hO hit hsub hmodes hmodesPays hmodesAtt
