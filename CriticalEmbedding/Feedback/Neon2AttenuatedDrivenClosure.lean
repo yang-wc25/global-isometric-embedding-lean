@@ -985,7 +985,8 @@ private theorem tb_attenuated_stage0
             base.samples = G'.body (mixedGridCell G'.labels a) := by
         rintro _ rfl a ha
         exact ⟨(hmixed₀ a ha).1, (hmixed₀ a ha).2.1, (hmixed₀ a ha).2.2.2.1,
-          (hmixed₀ a ha).2.2.2.2.1, by rw [hparK1p]; exact (hmixed₀ a ha).2.2.2.2.2.1, (hmixed₀ a ha).2.2.2.2.2.2⟩
+          (hmixed₀ a ha).2.2.2.2.1, by dsimp only [parK1p]; rw [hparK1p]; exact (hmixed₀ a ha).2.2.2.2.2.1,
+          (hmixed₀ a ha).2.2.2.2.2.2⟩
       refine ⟨A₀, hspec, hmeanEq, hord, hcar win₀ hpartWin₀ pkg₀.hwin, hret,
         Or.inr ⟨geom₀, fun a ha => ⟨htransAll A₀.spectrum hspec a ha, hslots a ha⟩⟩⟩
   obtain ⟨A₀, hA₀spec, hA₀mean, hA₀ord, hA₀car, hret₀, hactual₀⟩ := hA₀pack
@@ -1389,7 +1390,8 @@ private theorem tb_attenuated_stage1
             base.samples = G'.body (mixedGridCell G'.labels a) := by
         rintro _ rfl a ha
         exact ⟨(hmixed₁ a ha).1, (hmixed₁ a ha).2.1, (hmixed₁ a ha).2.2.2.1,
-          (hmixed₁ a ha).2.2.2.2.1, by rw [hparMid]; exact (hmixed₁ a ha).2.2.2.2.2.1, (hmixed₁ a ha).2.2.2.2.2.2⟩
+          (hmixed₁ a ha).2.2.2.2.1, by dsimp only [parMid]; rw [hparMid]; exact (hmixed₁ a ha).2.2.2.2.2.1,
+          (hmixed₁ a ha).2.2.2.2.2.2⟩
       refine ⟨A₁, hspec, hcnt, hord, hcar win₀ hpartWin₁ pkg₁.hwin, hret,
         Or.inr ⟨geom₁, fun a ha => ⟨htransAll A₁.spectrum hspec a ha, hslots a ha⟩⟩⟩
   obtain ⟨A₁, hA₁spec, hA₁cnt, hA₁ord, hA₁car, hret₁, hactual₁⟩ := hA₁pack
@@ -1430,7 +1432,7 @@ private theorem tb_attenuated_stage1
             (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
             base.exponent = e) ∧
           let D₀ := base.prepaidMaterialCell j live_L U A₀.output U 1 mask order₁
-            ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ
+            ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) tauMid
           let T := WeightCarrierTable.integer A₁.output.weight A₁.output.label (live_L.phase D₀.source) (live_L.wavelength D₀.source)
           tsupport (A₁.modes a).realField ∪ tsupport (A₁.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
           ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed * offer₁.2.value site.amplitude site.δ 0 1 ∧
@@ -1442,31 +1444,17 @@ private theorem tb_attenuated_stage1
     rcases hactual₁ with hp | ⟨g, hg⟩
     · exact Or.inl hp
     · refine Or.inr ⟨g, fun a ha => ?_⟩
-      obtain ⟨⟨hw, h1, h2, h3, _, _⟩, h4, _, ⟨f, hf0, hfle, hjets⟩⟩ := hg a ha
-      have hseedEq :
-          ((mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).prepaidMaterialCell j live_L U A₀.output U 1
-            (fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
-              ((site.chart (mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).source).symm y))
-            order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) tauMid).seed =
-          ((mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).prepaidMaterialCell j live_L U A₀.output U 1
-            (fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
-              ((site.chart (mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).source).symm y))
-            order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ).seed :=
-        congrArg (fun t => ((mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).prepaidMaterialCell j live_L U A₀.output U 1
-            (fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
-              ((site.chart (mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).source).symm y))
-            order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) t).seed)
-          (congrArg (fun p => p.β + p.η) hparMid)
-      exact ⟨⟨MixedIntegerWord.Raw.forcingOrder hw (le_max_left order₁ N_in1), h1, h2, h3⟩,
-        h4, ⟨f, hf0, hseedEq ▸ hfle, hjets⟩⟩
+      obtain ⟨⟨hw, h1, h2, h3, _, _⟩, h4, _, h6⟩ := hg a ha
+      exact ⟨⟨MixedIntegerWord.Raw.forcingOrder hw (le_max_left order₁ N_in1), h1, h2, h3⟩, h4, h6⟩
   have hvelZ₂_d0 : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₁.output a order₂ coarse ((bookOf last₁).2 2) τ 2 z := by
     intro a z hz
     have hraw := enlarged_zeroMean_stage1_return_window (q := q) j β basis site φ_L tune_L r m₀ rawRates
-      mid₁p middle₁ samp hparMid hearly.2.2.2.2.2.2.1 rfl rfl rfl hCnt R_harm fixed₁_hi twoBandDrivenGrowth
-      hgrowth A₁ hA₁cnt hactualStd coverXP_L hroomsA₁ hovA₁ hmany hloss origin coarse idx hinjA₁ hsrcBodyA₁
-      hwidth hrecStd₁ a z hz
-    exact observedVelocityWindow_congr_params hcoarsePos rfl rfl hraw
+      mid₁p middle₁ parMid rfl hearly.2.2.2.2.2.2.1 rfl rfl rfl hCnt R_harm fixed₁_hi twoBandDrivenGrowth
+      hgrowth A₁ hA₁cnt hactualStd coverXP_L hroomsA₁ hovA₁ hmany
+      (by dsimp only [parMid]; rw [hparMid]; exact hloss) origin coarse idx hinjA₁ hsrcBodyA₁
+      (by dsimp only [parMid]; rw [hparMid]; exact hwidth) hrecStd₁ a z hz
+    exact observedVelocityWindow_congr_params hcoarsePos rfl (congrArg (fun p => p.β + p.η) hparMid) hraw
   have hvelZ₂_fine : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₁.output a order₂ meshFine ((bookOf last₁).2 2) τ 2 z :=
     fun a z hz => observedVelocityWindow_mono_width live_L A₁.output a order₂ hfitsFine _ τ 2 z (hvelZ₂_d0 a z hz)
@@ -1556,7 +1544,7 @@ private theorem tb_attenuated_stage1
   have hDecomp₁ := stage_output_single_multi_decomp (q := q) (t := (1 : Fin 2)) j β basis G₁ A₁ hA₁spec
     keyOwner_L keyCenter_L R_key pkg₁.p pkg₁.hsingleKeySupp
     (fun a ha => let ⟨b, h1, h2, h3, _⟩ := hret₁ a ha; ⟨b, h1, h2, h3⟩)
-    order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ
+    order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) tauMid
     (by
       rcases hactualStd with hp | ⟨g, hg⟩
       · exact Or.inl hp
