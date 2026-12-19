@@ -320,6 +320,144 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
     rw [(hEv2.iteratedFDeriv ℝ k).eq_of_nhds]
     exact h2.budget.2.2 k hk z (mem_singleton z)
 
+/-- Promote any `observedVelocityWindow` of a primary weight `W` (e.g. Band-0 `U` or Band-1 `P₀`)
+whose active letters are supported in `(L.chart (keyOwner key)).symm '' (closedBall (keyCenter key)
+(R_rad * keyScale key) ∩ target)` to a `LetterAttenuatedVelocityWindow` of arbitrary moment `P : ℕ`
+with pure constant `C_att = (1 + R_rad) ^ P` and ZERO extra loss. -/
+omit [Fintype «ι»] in
+theorem letterAttenuatedVelocityWindow_of_observed_and_keySupport
+    (L : MixedPhysicalSite Reg «ι» n M)
+    (W : MixedPhysicalWeight Reg n M)
+    (o : «ι») (N P : ℕ) (ell : Pos) (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ)
+    (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
+    (R_rad : ℝ) (hR : 0 ≤ R_rad)
+    (hsupp : ∀ a : Fin W.weight.count, ∀ key ∈ (W.label a).support,
+      tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+        (L.chart (keyOwner key)).symm ''
+          (Metric.closedBall (keyCenter key) (R_rad * (keyScale key : ℝ)) ∩
+            (L.chart (keyOwner key)).target))
+    (key : Reg) (z : X)
+    (h : L.observedVelocityWindow W o N ell rate τ prior z) :
+    LetterAttenuatedVelocityWindow L W o N P ell rate τ prior
+      keyOwner keyCenter keyScale key ((1 + R_rad) ^ P) z := by
+  obtain ⟨O, fees, hO, hz, hsub, htab, hpays⟩ := h
+  let e := L.chart o
+  let T := WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
+  let active : Fin W.weight.count → Prop := fun a ↦
+    e.symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a)
+  let fees' : Option (Fin W.weight.count) → ℝ := fun i ↦
+    match i with
+    | none => fees none
+    | some a => if active a then fees (some a) else 0
+  have hfeesNN : ∀ i, 0 ≤ fees i := fun i ↦ (htab i).1.budget.2.1
+  have hfees'NN : ∀ i, 0 ≤ fees' i := fun i ↦ by
+    cases i with
+    | none => exact hfeesNN none
+    | some a =>
+      dsimp only [fees']
+      split_ifs
+      · exact hfeesNN (some a)
+      · exact le_rfl
+  have hfees'Le : ∀ i, fees' i ≤ fees i := fun i ↦ by
+    cases i with
+    | none => exact le_rfl
+    | some a =>
+      dsimp only [fees']
+      split_ifs
+      · exact le_rfl
+      · exact hfeesNN (some a)
+  have hmodeNbhd : ∀ a : Fin W.weight.count,
+      ∃ U : Set X, IsOpen U ∧ z ∈ U ∧ U ⊆ O ∧
+        (¬ active a → ∀ y ∈ U, fullIntegerVelocityOperators T e y (some a) = (0, 0)) := by
+    intro a
+    by_cases hact : active a
+    · exact ⟨O, hO, hz, Subset.rfl, fun hna ↦ (hna hact).elim⟩
+    · let S_c : Set M := (tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a))ᶜ
+      have hSc_op : IsOpen S_c := ((isClosed_tsupport _).union (isClosed_tsupport _)).isOpen_compl
+      let U : Set X := O ∩ (e.target ∩ (e.symm ⁻¹' S_c))
+      have hUop : IsOpen U := hO.inter (e.isOpen_inter_preimage_symm hSc_op)
+      refine ⟨U, hUop, ⟨hz, hsub hz, hact⟩, inter_subset_left, fun _ y hy ↦ ?_⟩
+      have hyNot : e.symm y ∉ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) := hy.2.2
+      have hre0 : actualVelocity (I := IM) (weightRealSlot W.weight (some a)) (e.symm y) = 0 :=
+        actualVelocity_eq_zero_of_notMem_tsupport (fun h ↦ hyNot (Or.inl h))
+      have him0 : actualVelocity (I := IM) (weightImagSlot W.weight (some a)) (e.symm y) = 0 :=
+        actualVelocity_eq_zero_of_notMem_tsupport (fun h ↦ hyNot (Or.inr h))
+      unfold fullIntegerVelocityOperators
+      dsimp only
+      rw [hre0, him0, ContinuousLinearMap.zero_comp]
+      apply Prod.ext <;> (ext v; simp)
+  choose U hUop hzU hUsub hUzero using hmodeNbhd
+  let O' : Set X := O ∩ ⋂ a : Fin W.weight.count, U a
+  have hO'op : IsOpen O' := hO.inter (isOpen_iInter_of_finite hUop)
+  have hzO' : z ∈ O' := ⟨hz, Set.mem_iInter.mpr hzU⟩
+  have hO'subO : O' ⊆ O := inter_subset_left
+  refine ⟨O', fees', hO'op, hzO', hO'subO.trans hsub, fun i ↦ ?_,
+    ⟨Finset.sum_nonneg fun i _ ↦ hfees'NN i,
+      (Finset.sum_le_sum fun i _ ↦ hfees'Le i).trans hpays.2⟩, ?_⟩
+  · have h1 := (htab i).1.change_width (v := ell) le_rfl hO'subO Subset.rfl
+    have h2 := (htab i).2.change_width (v := ell) le_rfl hO'subO Subset.rfl
+    simp only [div_self ell.property.ne', max_self, one_pow, one_mul] at h1 h2
+    cases i with
+    | none => exact ⟨h1, h2⟩
+    | some a =>
+      by_cases hact : active a
+      · simpa only [fees', if_pos hact] using And.intro h1 h2
+      · have hZeroOn : ∀ y ∈ O', fullIntegerVelocityOperators T e y (some a) = (0, 0) :=
+          fun y hy ↦ hUzero a hact y (Set.mem_iInter.mp hy.2 a)
+        have hEv1 : (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).1) =ᶠ[𝓝 z] (fun _ ↦ 0) :=
+          Filter.eventually_of_mem (hO'op.mem_nhds hzO') fun y hy ↦ congrArg Prod.fst (hZeroOn y hy)
+        have hEv2 : (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).2) =ᶠ[𝓝 z] (fun _ ↦ 0) :=
+          Filter.eventually_of_mem (hO'op.mem_nhds hzO') fun y hy ↦ congrArg Prod.snd (hZeroOn y hy)
+        simp only [fees', if_neg hact]
+        constructor
+        · refine ⟨h1.smooth, h1.budget.1, le_rfl, fun k _ x hx ↦ ?_⟩
+          rw [mem_singleton_iff.mp hx]
+          change (ell : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).1) z‖ ≤ 0
+          rw [(hEv1.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_zero_fun, norm_zero, mul_zero]
+        · refine ⟨h2.smooth, h2.budget.1, le_rfl, fun k _ x hx ↦ ?_⟩
+          rw [mem_singleton_iff.mp hx]
+          change (ell : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).2) z‖ ≤ 0
+          rw [(hEv2.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_zero_fun, norm_zero, mul_zero]
+  · let w := keyAttenWeight L keyOwner keyCenter keyScale key (e.symm z)
+    have hterm : ∀ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
+        w ^ P * fees' (some a) ≤ (1 + R_rad) ^ P * fees' (some a) := by
+      intro a ha
+      have hkeyMem : key ∈ (W.label a).support := (Finset.mem_filter.mp ha).2
+      by_cases hact : active a
+      · obtain ⟨u, ⟨huBall, huTgt⟩, huEq⟩ := hsupp a key hkeyMem hact
+        have hwLe : w ≤ 1 + R_rad := by
+          dsimp only [w]
+          rw [← huEq, keyAttenWeight_self L keyOwner keyCenter keyScale key huTgt]
+          have hdist : dist u (keyCenter key) ≤ R_rad * (keyScale key : ℝ) := Metric.mem_closedBall.mp huBall
+          have hdiv : dist u (keyCenter key) / (keyScale key : ℝ) ≤ R_rad :=
+            (div_le_iff₀ (keyScale key).property).mpr hdist
+          linarith only [hdiv]
+        have hpowLe : w ^ P ≤ (1 + R_rad) ^ P :=
+          pow_le_pow_left₀ (keyAttenWeight_pos L keyOwner keyCenter keyScale key _).le hwLe P
+        exact mul_le_mul_of_nonneg_right hpowLe (hfees'NN (some a))
+      · simp only [fees', if_neg hact, mul_zero, le_rfl]
+    calc
+      w ^ P * (∑ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
+          fees' (some a))
+        = ∑ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
+            w ^ P * fees' (some a) := Finset.mul_sum _ _ _
+      _ ≤ ∑ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
+            (1 + R_rad) ^ P * fees' (some a) := Finset.sum_le_sum hterm
+      _ = (1 + R_rad) ^ P * (∑ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
+            fees' (some a)) := (Finset.mul_sum _ _ _).symm
+      _ ≤ (1 + R_rad) ^ P * (∑ a : Fin W.weight.count, fees' (some a)) :=
+          mul_le_mul_of_nonneg_left
+            (Finset.sum_le_univ_sum_of_nonneg fun a ↦ hfees'NN (some a))
+            (pow_nonneg (by linarith only [hR]) P)
+      _ ≤ (1 + R_rad) ^ P * (∑ i : Option (Fin W.weight.count), fees' i) := by
+          apply mul_le_mul_of_nonneg_left _ (pow_nonneg (by linarith only [hR]) P)
+          rw [Fintype.sum_option]
+          linarith only [hfees'NN none]
+      _ ≤ (1 + R_rad) ^ P * rate.value L.amplitude L.δ τ prior :=
+          mul_le_mul_of_nonneg_left
+            ((Finset.sum_le_sum fun i _ ↦ hfees'Le i).trans hpays.2)
+            (pow_nonneg (by linarith only [hR]) P)
+
 end VelocityWindowGermTransport
 
 #print axioms contMDiff_comp_chart_symm_contDiffOn
@@ -327,5 +465,6 @@ end VelocityWindowGermTransport
 #print axioms rim_affine_germ_eq_extendMaterialPhase
 #print axioms materialGridCarrierSource_congr_germ
 #print axioms letterAttenuatedVelocityWindow_congr_phase_germ
+#print axioms letterAttenuatedVelocityWindow_of_observed_and_keySupport
 
 end CriticalEmbedding.Feedback.Neon2PhaseAndCarrierGlue
