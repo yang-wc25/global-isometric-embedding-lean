@@ -66,7 +66,7 @@ theorem exists_spectralSeparated_in_closedBall {V : Type*}
     (hLt : B_price * ε < μ.real (closedBall (0 : V) r_half)) :
     ∃ θ₀ ∈ closedBall (0 : V) r_half, SpectralSeparated (Φ θ₀) ε := by
   by_contra hAll
-  push_neg at hAll
+  push Not at hAll
   have hSub : closedBall (0 : V) r_half ⊆ spectralFailure Φ ε ∩ closedBall (0 : V) r_half := by
     intro θ hθ
     refine ⟨?_, hθ⟩
@@ -74,7 +74,7 @@ theorem exists_spectralSeparated_in_closedBall {V : Type*}
     exact hAll θ hθ (spectralSeparated_of_not_failure hNotFail)
   have hLe : μ (closedBall (0 : V) r_half) ≤ ENNReal.ofReal (B_price * ε) :=
     (measure_mono hSub).trans hFail
-  have hFin : μ (closedBall (0 : V) r_half) ≠ ∞ :=
+  have hFin : μ (closedBall (0 : V) r_half) ≠ (⊤ : ℝ≥0∞) :=
     (isCompact_closedBall (0 : V) r_half).measure_lt_top.ne
   have hReal : μ.real (closedBall (0 : V) r_half) ≤ B_price * ε := by
     rw [Measure.real, ← ENNReal.toReal_ofReal (mul_nonneg hB hε)]
@@ -145,7 +145,7 @@ theorem resonanceFree_subBall_uniform_floor
           ≤ ((B : ℝ) + 1) * (ε / (2 * ((B : ℝ) + 1) ^ 3)) :=
             mul_le_mul huLe hL (abs_nonneg _) hBpos.le
       _ = ε / (2 * ((B : ℝ) + 1) ^ 2) := by
-            field_simp [hBpos.ne']; ring
+            field_simp [hBpos.ne']
   have hCenterB : ε / ((B : ℝ) + 1) ^ 2 ≤ |((u : ℝ) + 1) * ratio (z₀, θ₀) - ((v : ℝ) + 1)| :=
     (div_le_div_of_nonneg_left hε.le (pow_pos huPos 2) (pow_le_pow_left₀ huPos.le huLe 2)).trans hCenter
   have hTri :
@@ -207,7 +207,7 @@ theorem subBall_exponent_reserve {n stage : ℕ} (par : PhysicalFeedbackParamete
     (0 < ρ_sub ∧ ρ_sub ≤ 1 / 2) ∧
     ρ_sub ^ (P + 1) ≤ h ^ (9 / 4 : ℝ) ∧
     (9 / 8 : ℝ) < ((P : ℝ) + 1) * par.β ∧
-    ∀ D ≤ D_max, c_sub ^ D_max * h ^ (par.β / 4) ≤ ρ_sub ^ D := by
+    ∀ d_dim ≤ D_max, c_sub ^ D_max * h ^ (par.β / 4) ≤ ρ_sub ^ d_dim := by
   intro γ ρ_sub P
   have hβ : 0 < par.β := par.beta_pos
   have hDpos : (0 : ℝ) < 4 * ((D_max : ℝ) + 1) := by positivity
@@ -250,31 +250,31 @@ theorem subBall_exponent_reserve {n stage : ℕ} (par : PhysicalFeedbackParamete
     have hlt : ((P : ℝ) + 1) * γ < ((P : ℝ) + 1) * par.β := mul_lt_mul_of_pos_left hγlt hPpos
     linarith
   refine ⟨⟨hγpos, hγlt⟩, ⟨hρpos, hρle⟩, hρPow, hPβ, ?_⟩
-  intro D hD
+  intro d_dim hD
   have hc1 : c_sub ≤ 1 := hchalf.trans (by norm_num)
-  have hcMono : c_sub ^ D_max ≤ c_sub ^ D := pow_le_pow_of_le_one hcpos.le hc1 hD
-  have hExpLe : (D : ℝ) * γ ≤ par.β / 4 := by
-    have hDle : (D : ℝ) ≤ (D_max : ℝ) + 1 := by
-      have : (D : ℝ) ≤ (D_max : ℝ) := Nat.cast_le.mpr hD
+  have hcMono : c_sub ^ D_max ≤ c_sub ^ d_dim := pow_le_pow_of_le_one hcpos.le hc1 hD
+  have hExpLe : (d_dim : ℝ) * γ ≤ par.β / 4 := by
+    have hDle : (d_dim : ℝ) ≤ (D_max : ℝ) + 1 := by
+      have : (d_dim : ℝ) ≤ (D_max : ℝ) := Nat.cast_le.mpr hD
       linarith
     have hDivPos : (0 : ℝ) < (D_max : ℝ) + 1 := by positivity
     calc
-      (D : ℝ) * γ = ((D : ℝ) / ((D_max : ℝ) + 1)) * (par.β / 4) := by
+      (d_dim : ℝ) * γ = ((d_dim : ℝ) / ((D_max : ℝ) + 1)) * (par.β / 4) := by
         dsimp only [γ]; field_simp [hDivPos.ne']
       _ ≤ 1 * (par.β / 4) := by
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         exact (div_le_one hDivPos).mpr hDle
       _ = par.β / 4 := one_mul _
-  have hPowGe : h ^ (par.β / 4) ≤ (h ^ γ) ^ D := by
+  have hPowGe : h ^ (par.β / 4) ≤ (h ^ γ) ^ d_dim := by
     rw [← Real.rpow_natCast (h ^ γ), ← Real.rpow_mul hh.le]
-    have hEq : γ * (D : ℝ) = (D : ℝ) * γ := mul_comm _ _
+    have hEq : γ * (d_dim : ℝ) = (d_dim : ℝ) * γ := mul_comm _ _
     rw [hEq]
     exact Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpLe
   calc
     c_sub ^ D_max * h ^ (par.β / 4)
-        ≤ c_sub ^ D * (h ^ γ) ^ D :=
+        ≤ c_sub ^ d_dim * (h ^ γ) ^ d_dim :=
           mul_le_mul hcMono hPowGe (Real.rpow_nonneg hh.le _) (pow_nonneg hcpos.le _)
-    _ = ρ_sub ^ D := (mul_pow _ _ _).symm
+    _ = ρ_sub ^ d_dim := (mul_pow _ _ _).symm
 
 end ResonanceFreeSubBall
 
@@ -375,7 +375,7 @@ theorem subBallProdSubtype_isOpen_image_interior {m : ℕ} {V : Fin m → Type*}
   let W_ball : Set (∀ j, V j × ℝ) :=
     W ∩ Set.univ.pi (fun j => ball (0 : V j) 1 ×ˢ (univ : Set ℝ))
   have hWballOpen : IsOpen W_ball :=
-    hWopen.inter (isOpen_univ_pi fun j => (isOpen_ball.prod isOpen_univ))
+    hWopen.inter (isOpen_set_pi Set.finite_univ fun j _ => (isOpen_ball.prod isOpen_univ))
   have hImgOpen : IsOpen (H '' W_ball) := H.isOpenMap W_ball hWballOpen
   have hPreEq : ((↑) : subBallProdBody V → ∀ j, V j × ℝ) ⁻¹' (H '' W_ball) = φ '' U_int := by
     ext y
@@ -412,7 +412,7 @@ theorem addHaar_closedBall_diff_ball_eq_zero {V : Type*}
     [FiniteDimensional ℝ V]
     (μ : Measure V) [μ.IsAddHaarMeasure] :
     μ (closedBall (0 : V) 1 \ ball (0 : V) 1) = 0 := by
-  have hFin : μ (closedBall (0 : V) 1) ≠ ∞ :=
+  have hFin : μ (closedBall (0 : V) 1) ≠ (⊤ : ℝ≥0∞) :=
     (isCompact_closedBall (0 : V) 1).measure_lt_top.ne
   have hEq : μ (ball (0 : V) 1) = μ (closedBall (0 : V) 1) := by
     apply le_antisymm (measure_mono ball_subset_closedBall)
@@ -483,8 +483,14 @@ theorem subBallProdAffine_pi_measure_image {m : ℕ} {V : Fin m → Type*}
   let hj : ∀ j : Fin m, (V j × ℝ) ≃ₜ (V j × ℝ) := fun j =>
     { toFun := fun p => (ρ⁻¹ • (p.1 - θ₀ j), p.2)
       invFun := fun p => (θ₀ j + ρ • p.1, p.2)
-      left_inv := fun p => by apply Prod.ext; · rw [smul_inv_smul₀ hρpos.ne', add_sub_cancel]; · rfl
-      right_inv := fun p => by apply Prod.ext; · rw [add_sub_cancel_left, inv_smul_smul₀ hρpos.ne']; · rfl
+      left_inv := fun p => by
+        apply Prod.ext
+        · dsimp only; rw [smul_inv_smul₀ hρpos.ne', add_sub_cancel]
+        · rfl
+      right_inv := fun p => by
+        apply Prod.ext
+        · dsimp only; rw [add_sub_cancel_left, inv_smul_smul₀ hρpos.ne']
+        · rfl
       continuous_toFun := (continuous_const.smul (continuous_fst.sub continuous_const)).prodMk continuous_snd
       continuous_invFun := (continuous_const.add (continuous_const.smul continuous_fst)).prodMk continuous_snd }
   have hMapCoord (j : Fin m) :
@@ -495,18 +501,18 @@ theorem subBallProdAffine_pi_measure_image {m : ℕ} {V : Fin m → Type*}
       have hComp : φj = (fun x : V j => ρ⁻¹ • x) ∘ (fun x : V j => x + (-θ₀ j)) := by
         funext x; simp [φj, sub_eq_add_neg]
       rw [hComp, ← Measure.map_map (measurable_const_smul ρ⁻¹) (measurable_add_const (-θ₀ j))]
-      rw [Measure.map_add_right_eq_self (μ j) (-θ₀ j)]
+      rw [map_add_right_eq_self (μ j) (-θ₀ j)]
       rw [Measure.map_addHaar_smul (μ j) (inv_ne_zero hρpos.ne')]
       have hNorm : |((ρ⁻¹) ^ Module.finrank ℝ (V j))⁻¹| = ρ ^ Module.finrank ℝ (V j) := by
         rw [inv_pow, inv_inv, abs_of_pos (pow_pos hρpos _)]
       rw [hNorm]
+    have hφMeas : Measurable φj := (continuous_const.smul (continuous_id.sub continuous_const)).measurable
     have hProdEq : (hj j : V j × ℝ → V j × ℝ) = Prod.map φj id := rfl
-    rw [hProdEq, ← Measure.map_prod_map (μ j) (volume : Measure ℝ)
-      ((continuous_const.smul (continuous_id.sub continuous_const)).measurable) measurable_id]
+    rw [hProdEq, ← Measure.map_prod_map (μ j) (volume : Measure ℝ) hφMeas measurable_id]
     rw [hMapV, Measure.map_id, Measure.smul_prod]
   -- Apply `Measure.pi_eq` to identify the two measures on measurable rectangles!
   have hSymmEq : (H.symm : (∀ j, V j × ℝ) → (∀ j, V j × ℝ)) = fun t j => hj j (t j) := rfl
-  have hFinConst : ENNReal.ofReal (ρ ^ ∑ j : Fin m, Module.finrank ℝ (V j)) ≠ ∞ :=
+  have hFinConst : ENNReal.ofReal (ρ ^ ∑ j : Fin m, Module.finrank ℝ (V j)) ≠ (⊤ : ℝ≥0∞) :=
     ENNReal.ofReal_ne_top
   symm
   refine Measure.pi_eq (fun s hs => ?_)
@@ -563,6 +569,7 @@ theorem subBallProdSubtype_measure_image_interior {m : ℕ} {V : Fin m → Type*
       refine mem_iUnion.mpr ⟨j, fun i _ => ?_⟩
       by_cases hij : i = j
       · subst hij
+        simp only [↓reduceIte]
         have hBi := hxB i (mem_univ i)
         refine ⟨⟨hBi.1, fun hIn => hjNot ⟨hIn, hBi.2⟩⟩, hBi.2⟩
       · simp only [hij, ↓reduceIte]
@@ -574,6 +581,9 @@ theorem subBallProdSubtype_measure_image_interior {m : ℕ} {V : Fin m → Type*
     simp only [↓reduceIte, Measure.prod_prod]
     rw [addHaar_closedBall_diff_ball_eq_zero (μ j), zero_mul]
   -- Pull `ν` to `μ_prod` via `Subtype.val`
+  haveI (j : Fin m) : ((μ j).prod (volume : Measure ℝ)).IsAddHaarMeasure :=
+    Measure.prod.instIsAddHaarMeasure (μ j) volume
+  haveI : μ_prod.IsAddHaarMeasure := Measure.pi.instIsAddHaarMeasure _
   have hNuVal (S : Set (subBallProdBody V)) (hS : MeasurableSet S) :
       ν S = μ_prod (((↑) : subBallProdBody V → ∀ j, V j × ℝ) '' S) := by
     have hEmb : MeasurableEmbedding ((↑) : subBallProdBody V → ∀ j, V j × ℝ) :=
@@ -593,7 +603,12 @@ theorem subBallProdSubtype_measure_image_interior {m : ℕ} {V : Fin m → Type*
   let H := subBallProdHomeomorph θ₀ hρpos.ne'
   have hImgCoe : ((↑) : subBallProdBody V → ∀ j, V j × ℝ) '' (φ '' U_int) =
       H '' (((↑) : subBallProdBody V → ∀ j, V j × ℝ) '' U_int) := by
-    ext x; simp [φ, subBallProdSubtype, H, subBallProdHomeomorph]
+    ext x
+    constructor
+    · rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩
+      exact ⟨t.val, ⟨t, ht, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩
+      exact ⟨φ t, ⟨t, ht, rfl⟩, rfl⟩
   have hPhiImgMeas : MeasurableSet (φ '' U_int) := by
     have hHImg : MeasurableSet (H '' (((↑) : subBallProdBody V → ∀ j, V j × ℝ) '' U_int)) :=
       H.toMeasurableEquiv.measurableEmbedding.measurableSet_image.mpr
@@ -654,9 +669,9 @@ end ProductSubBallPushforward
 section RescaledJointQuadrature
 
 variable {n : ℕ} {Θ σ B : Type*}
-  [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ]
+  [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
   [Fintype σ] [DecidableEq σ]
-  [NormedAddCommGroup B] [NormedSpace ℝ B]
+  [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
 
 local notation "X" => E n
 local notation "Ix" => Fin n → ℤ
@@ -664,26 +679,28 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Ang" => EuclideanSpace ℝ σ
 local notation "Wide" => (Ang × X) × X
 
-/-- Nearest lattice point `m₀ i = ⌊c i / r⌋` lies within `√n * r` of `c`. -/
+/-- Nearest lattice point `m₀ i = ⌊-(c i / r)⌋` lies within `√n * r` of `c`
+(recall `physicalLatticeSite r m = (-r) • nativeIntegerPoint m`). -/
 theorem dist_nearest_physicalLatticeSite_le (c : X) (r : Pos) :
-    let m₀ : Ix := fun i => ⌊c i / (r : ℝ)⌋
+    let m₀ : Ix := fun i => ⌊-(c i / (r : ℝ))⌋
     ‖c - physicalLatticeSite (r : ℝ) m₀‖ ≤ Real.sqrt (n : ℝ) * (r : ℝ) := by
   intro m₀
   have hr : 0 < (r : ℝ) := r.property
   rw [EuclideanSpace.norm_eq]
   have hEach (i : Fin n) : ‖(c - physicalLatticeSite (r : ℝ) m₀) i‖ ^ 2 ≤ (r : ℝ) ^ 2 := by
-    have hfl := Int.floor_le (c i / (r : ℝ))
-    have hlt := Int.lt_floor_add_one (c i / (r : ℝ))
-    have hCoord : (c - physicalLatticeSite (r : ℝ) m₀) i = c i - (r : ℝ) * (m₀ i : ℝ) := by
-      simp [physicalLatticeSite, PiLp.sub_apply]
+    have hfl := Int.floor_le (-(c i / (r : ℝ)))
+    have hlt := Int.lt_floor_add_one (-(c i / (r : ℝ)))
+    have hCoord : (c - physicalLatticeSite (r : ℝ) m₀) i = c i + (r : ℝ) * (m₀ i : ℝ) := by
+      simp only [physicalLatticeSite, nativeIntegerPoint, PiLp.sub_apply, PiLp.smul_apply,
+        smul_eq_mul, neg_mul, sub_neg_eq_add]
     rw [hCoord, Real.norm_eq_abs, sq_abs]
-    have h1 : 0 ≤ c i - (r : ℝ) * (m₀ i : ℝ) := by
+    have h1 : c i + (r : ℝ) * (m₀ i : ℝ) ≤ 0 := by
       have := mul_le_mul_of_nonneg_left hfl hr.le
-      rw [mul_div_cancel₀ _ hr.ne'] at this
+      rw [mul_neg, mul_div_cancel₀ _ hr.ne'] at this
       linarith
-    have h2 : c i - (r : ℝ) * (m₀ i : ℝ) ≤ (r : ℝ) := by
+    have h2 : -(r : ℝ) ≤ c i + (r : ℝ) * (m₀ i : ℝ) := by
       have := mul_le_mul_of_nonneg_left hlt.le hr.le
-      rw [mul_div_cancel₀ _ hr.ne', mul_add, mul_one] at this
+      rw [mul_neg, mul_div_cancel₀ _ hr.ne', mul_add, mul_one] at this
       linarith
     nlinarith
   have hSum : ∑ i : Fin n, ‖(c - physicalLatticeSite (r : ℝ) m₀) i‖ ^ 2 ≤ (n : ℝ) * (r : ℝ) ^ 2 := by
@@ -713,7 +730,7 @@ theorem exists_rescaled_joint_angular_spatial_price
       ∀ (F : Wide → B), ContDiff ℝ ∞ F →
       ∀ M ≥ (0 : ℝ),
       (∀ p ∈ contractedAngularBody coords a cap, ∀ u : X, ∀ y : X, ∀ q ≤ max (P + 1 + J) (J + N + n + 1),
-        let m₀ : Ix := fun i => ⌊c i / (r : ℝ)⌋
+        let m₀ : Ix := fun i => ⌊-(c i / (r : ℝ))⌋
         let c₀ : X := physicalLatticeSite (r : ℝ) m₀
         let F_unit : Wide → B := fun trip => χ (c₀ + (w : ℝ) • trip.1.2) • F ((trip.1.1, c₀ + (w : ℝ) • trip.1.2), trip.2)
         ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M * Real.exp (-c_gauss * ‖y‖ ^ 2)) →
@@ -740,7 +757,7 @@ theorem exists_rescaled_joint_angular_spatial_price
       (η : X → ℝ) hηSmooth hηCompact c_gauss hc P N J
   refine ⟨A, hA, E, hE, ?_⟩
   intro c w d r hrd hdw χ sχ cχ hχSub F sF M hM hFjet sites L R R_def ρ hρ key x k hk
-  let m₀ : Ix := fun i => ⌊c i / (r : ℝ)⌋
+  let m₀ : Ix := fun i => ⌊-(c i / (r : ℝ))⌋
   let c₀ : X := physicalLatticeSite (r : ℝ) m₀
   have hwpos : 0 < (w : ℝ) := w.property
   have hrpos : 0 < (r : ℝ) := r.property
@@ -785,8 +802,8 @@ theorem exists_rescaled_joint_angular_spatial_price
   have hLatEq (m : Ix) :
       c₀ + (w : ℝ) • physicalLatticeSite (r_u : ℝ) (m - m₀) = physicalLatticeSite (r : ℝ) m := by
     ext i
-    simp only [c₀, physicalLatticeSite, r_u, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
-      Pi.sub_apply, Int.cast_sub]
+    simp only [c₀, physicalLatticeSite, nativeIntegerPoint, r_u, PiLp.add_apply, PiLp.smul_apply,
+      smul_eq_mul, Pi.sub_apply, Int.cast_sub]
     field_simp [hwpos.ne']
     ring
   have hLatEqAdd (m' : Ix) :

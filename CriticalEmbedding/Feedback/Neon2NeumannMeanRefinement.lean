@@ -200,6 +200,7 @@ theorem divided_hessian_forcingJet_of_reference_and_guard
       have hdU2 : DifferentiableAt ℝ (fderiv ℝ U) x :=
         ((hUsm.fderiv_of_isOpen (m := (∞ : WithTop ℕ∞)) opO (by simp)).contDiffAt
           (opO.mem_nhds hx)).differentiableAt (by simp)
+      change fderiv ℝ (fderiv ℝ (nativeReferenceMap A c s F i) + μ • fderiv ℝ U) x = _
       rw [fderiv_add hdF2 (hdU2.const_smul μ), fderiv_const_smul hdU2]
     change μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s Fbar i) x =
       μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s F i) x + ShapeResponse.rawHessian U x
@@ -306,7 +307,7 @@ def normalMeanChartRescale {F : M → Y} {e : OpenPartialHomeomorph M X}
           («D».openDomain.mem_nhds hz)).differentiableAt (by simp))
         (s : ℝ)⁻¹
     dsimp only
-    rw [hComp, hN, hD2]
+    simp only [hComp, hN, hD2]
     have hApply : (((s : ℝ)⁻¹ • fderiv ℝ (fderiv ℝ Fc) z) v) w = (s : ℝ)⁻¹ • fderiv ℝ (fderiv ℝ Fc) z v w := rfl
     rw [hApply, map_smul, map_smul, smul_smul]
     have hInv : μ⁻¹ * (s : ℝ)⁻¹ = ((s : ℝ) * μ)⁻¹ := by field_simp [s.property.ne', hμ]
@@ -345,7 +346,7 @@ theorem physicalShapeRowSource_of_normalChart_inverse_bound
   intro F e μ «D» hj O hOsub hGsm R_B hRB hInv R_riesz α
   have hRrieszPos : 0 < R_riesz := mul_pos (by linarith) hRB
   have hDenPos : 0 < R_riesz * (‖integerFeedbackStressRead j‖ + 1) :=
-    mul_pos hRrieszPos (add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one)
+    mul_pos hRrieszPos (add_pos_of_nonneg_of_pos (ContinuousLinearMap.opNorm_nonneg _) zero_lt_one)
   have hαPos : 0 < α := inv_pos.mpr hDenPos
   have hRieszBound : ∀ x ∈ O,
       ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row x)‖ ≤ R_riesz := by
@@ -460,7 +461,8 @@ theorem physicalSourceRowGeometry_of_normalChart_room
   intro F e μ «D» hj O opO hOsub b N cG G₀ R_fderiv R_B F₀ hRf hRB hF0 hGsm hImm hGram hPos hRowFderiv hFrame hInv G str R₀
   have hRowEq : EqOn (physicalMaterialShapeRow «D».stress μ G «D».frame str) «D».row O := fun x hx =>
     (PhysicalRowReading.eq_material (fun a b => by
-      simpa only [str, ContinuousLinearMap.comp_id] using «D».shape x (hOsub hx) a b)
+      simpa only [str, ContinuousLinearMap.comp_id, nativeSecondFormArray, firstJetNormal] using
+        «D».shape x (hOsub hx) a b)
       (hGsm.contDiffAt («D».openDomain.mem_nhds (hOsub hx)))).symm
   have hColEq : physicalShapeColumns «D».frame str =
       fun i y => «D».frame y (EuclideanSpace.basisFun (Fin k) ℝ i) := by
@@ -478,9 +480,8 @@ theorem physicalSourceRowGeometry_of_normalChart_room
     change normalizedNormalShapeRow μ G (physicalShapeColumns «D».frame str i) x v w =
       («D».row x («D».stress.symm (symmetricSquareProduct X v w))) i
     rw [«D».shape x (hOsub hx) v w]
-    change normalizedNormalShapeRow μ G (physicalShapeColumns «D».frame str i) x v w =
+    change normalizedNormalShapeRow μ G (fun y => «D».frame y (str y (EuclideanSpace.single i 1))) x v w =
       μ⁻¹ * (((«D».frame x).adjoint (nativeSecondFormArray G x v w)) i)
-    dsimp only [physicalShapeColumns]
     rw [hVal]
     simp only [str, ContinuousLinearMap.adjoint_id, ContinuousLinearMap.id_apply, div_eq_mul_inv, mul_comm]
   refine
@@ -514,7 +515,7 @@ theorem physicalSourceRowGeometry_of_normalChart_room
     have hlN : l ≤ N := by omega
     have hProjNorm (i : Fin k) :
         ‖iteratedFDeriv ℝ (l + 1) (gRow i) x‖ ≤ ‖iteratedFDeriv ℝ (l + 1) «D».row x‖ := by
-      apply ContinuousMultilinearMap.opNorm_le_bound _ (norm_nonneg _)
+      apply ContinuousMultilinearMap.opNorm_le_bound (norm_nonneg _)
       intro v
       apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (Finset.prod_nonneg fun _ _ => norm_nonneg _))
       intro s
@@ -570,7 +571,8 @@ theorem physicalSourceRowGeometry_of_normalChart_room
             rw [hShift, pow_succ]; ring
         _ ≤ ‖normalMeanStressReader «D».stress‖ * (R_fderiv * (b : ℝ)) :=
             mul_le_mul_of_nonneg_left
-              (mul_le_mul_of_nonneg_right (hRowFderiv.2 l hlN x hx) b.property.le) (norm_nonneg _)
+              (mul_le_mul_of_nonneg_right (hRowFderiv.2 l hlN x hx) b.property.le)
+              (ContinuousLinearMap.opNorm_nonneg _)
     calc
       (∑ i : Fin k, (b : ℝ) ^ (l + 1) * ‖iteratedFDeriv ℝ (l + 1)
           (normalizedNormalShapeRow μ G (physicalShapeColumns «D».frame str i)) x‖)
@@ -719,7 +721,7 @@ theorem neumann_depth0_transport_mean_solve
       by_cases hN0 : N = 0
       · subst hN0
         simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton]
-        have h0 := hExact T₀ hT₀Smooth x hx
+        have h0 : T₀ x = L_mean (M_seq 0) x + Φ₀ (t_seq 0) x := hExact T₀ hT₀Smooth x hx
         change T₀ x - (L_mean (M_seq 0) x + (Φ₀ (t_seq 0) x + R_cont (t_seq 0) x)) = -(R_cont (t_seq 0) x)
         rw [h0]
         abel
@@ -839,42 +841,11 @@ private lemma scalar_smul_weighted_jet {J : ℕ} {w : {r : ℝ // 0 < r}}
     (htSm : ContDiff ℝ ∞ t) (hfSm : ContDiff ℝ ∞ f)
     (ht : WeightedJetBound J w univ t B_t) (hf : WeightedJetBound J w univ f B_f) :
     WeightedJetBound J w univ (fun x => t x • f x) ((2 : ℝ) ^ J * B_t * B_f) := by
-  have hBt : 0 ≤ B_t := ht.1
-  have hBf : 0 ≤ B_f := hf.1
-  refine ⟨by positivity, ?_⟩
-  intro k hk x _
-  have hLeib := norm_iteratedFDeriv_smul_le (𝕜 := ℝ) (n := k)
-    (htSm.of_le (by simp)) (hfSm.of_le (by simp)) x (by simp)
-  have hTerm (i : ℕ) (hi : i ∈ Finset.range (k + 1)) :
-      (w : ℝ) ^ k * ((k.choose i : ℝ) * ‖iteratedFDeriv ℝ i t x‖ * ‖iteratedFDeriv ℝ (k - i) f x‖) ≤
-        (k.choose i : ℝ) * (B_t * B_f) := by
-    have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    have hPow : (w : ℝ) ^ k = (w : ℝ) ^ i * (w : ℝ) ^ (k - i) := by
-      rw [← pow_add, Nat.add_sub_of_le hik]
-    calc
-      (w : ℝ) ^ k * ((k.choose i : ℝ) * ‖iteratedFDeriv ℝ i t x‖ * ‖iteratedFDeriv ℝ (k - i) f x‖)
-          = (k.choose i : ℝ) * (((w : ℝ) ^ i * ‖iteratedFDeriv ℝ i t x‖) *
-              ((w : ℝ) ^ (k - i) * ‖iteratedFDeriv ℝ (k - i) f x‖)) := by rw [hPow]; ring
-      _ ≤ (k.choose i : ℝ) * (B_t * B_f) := by
-            apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-            exact mul_le_mul (ht.2 i (hik.trans hk) x (mem_univ x))
-              (hf.2 (k - i) ((Nat.sub_le k i).trans hk) x (mem_univ x))
-              (mul_nonneg (pow_nonneg w.property.le _) (norm_nonneg _)) hBt
-  have h2k : (2 : ℝ) ^ k ≤ (2 : ℝ) ^ J := pow_le_pow_right₀ (by norm_num) hk
-  calc
-    (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y => t y • f y) x‖
-        ≤ (w : ℝ) ^ k * ∑ i ∈ Finset.range (k + 1),
-            (k.choose i : ℝ) * ‖iteratedFDeriv ℝ i t x‖ * ‖iteratedFDeriv ℝ (k - i) f x‖ :=
-          mul_le_mul_of_nonneg_left hLeib (pow_nonneg w.property.le k)
-    _ = ∑ i ∈ Finset.range (k + 1),
-          (w : ℝ) ^ k * ((k.choose i : ℝ) * ‖iteratedFDeriv ℝ i t x‖ * ‖iteratedFDeriv ℝ (k - i) f x‖) :=
-          Finset.mul_sum _ _ _
-    _ ≤ ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * (B_t * B_f) := Finset.sum_le_sum hTerm
-    _ = ((∑ i ∈ Finset.range (k + 1), k.choose i : ℕ) : ℝ) * (B_t * B_f) := by
-          rw [← Finset.sum_mul]; push_cast; rfl
-    _ = (2 : ℝ) ^ k * (B_t * B_f) := by rw [Nat.sum_range_choose]; push_cast; rfl
-    _ ≤ (2 : ℝ) ^ J * (B_t * B_f) := mul_le_mul_of_nonneg_right h2k (mul_nonneg hBt hBf)
-    _ = (2 : ℝ) ^ J * B_t * B_f := by ring
+  have hJet := CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.smul
+    isOpen_univ Subset.rfl
+    ⟨htSm.contDiffOn.of_le (by simp : (J : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)), ht⟩
+    ⟨hfSm.contDiffOn.of_le (by simp : (J : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)), hf⟩
+  exact hJet.2
 
 /-- MVT continuum transport shift bound: for a smooth width-parameterized Gaussian kernel
 `H : ℝ → X → X → B` and smooth compactly-supported scalar intensity `t : X → ℝ`, the continuum
@@ -921,10 +892,12 @@ theorem continuum_transport_shift_jet (J : ℕ) {c : ℝ} (hc : 0 < c) :
     dsimp only [Φ_0, g]
     rw [integral_smul]
   have hInt_d (x : X) : Integrable (fun y : X => g r₀ (x - (d : ℝ) • y) y) volume := by
+    have hShiftC : Continuous (fun y : X => x - (d : ℝ) • y) :=
+      continuous_const.sub ((continuous_const : Continuous fun _ : X => (d : ℝ)).smul continuous_id)
     have hCont : Continuous (fun y : X => g r₀ (x - (d : ℝ) • y) y) := by
       change Continuous (fun y : X => t (x - (d : ℝ) • y) • H r₀ (x - (d : ℝ) • y) y)
-      exact (htSm.continuous.comp (continuous_const.sub (continuous_const.smul continuous_id))).smul
-        (hHsm.continuous.comp ((continuous_const.prodMk (continuous_const.sub (continuous_const.smul continuous_id))).prodMk continuous_id))
+      exact (htSm.continuous.comp hShiftC).smul
+        (hHsm.continuous.comp ((continuous_const.prodMk hShiftC).prodMk continuous_id))
     refine ((integrable_floor_gaussian n hc).const_mul (B_t * M_F)).mono' hCont.aestronglyMeasurable
       (ae_of_all _ fun y => ?_)
     have ht0 : ‖t (x - (d : ℝ) • y)‖ ≤ B_t := by
@@ -965,7 +938,8 @@ theorem continuum_transport_shift_jet (J : ℕ) {c : ℝ} (hc : 0 < c) :
           iteratedFDeriv ℝ k (fun u => g 0 u y) x := by
       change iteratedFDeriv ℝ k ((fun q => g r₀ (q - (d : ℝ) • y) y) - (fun q => g 0 q y)) x = _
       rw [iteratedFDeriv_sub_apply (hSmShift.contDiffAt.of_le (by simp))
-        ((hgSlice 0 y).contDiffAt.of_le (by simp)), iteratedFDeriv_comp_sub]
+        ((hgSlice 0 y).contDiffAt.of_le (by simp))]
+      exact congrArg (· - _) (iteratedFDeriv_comp_sub (f := fun u => g r₀ u y) k ((d : ℝ) • y) x)
     rw [hSubD]
     -- Split into spatial shift + width-parameter shift
     let A := iteratedFDeriv ℝ k (fun u => g r₀ u y) (x - (d : ℝ) • y) -
@@ -985,8 +959,8 @@ theorem continuum_transport_shift_jet (J : ℕ) {c : ℝ} (hc : 0 < c) :
         (2 : ℝ) ^ (J + 1) * b1 * M_F * r₀ * B_t * Real.exp (-(c / 2) * ‖y‖ ^ 2) := by
       let ψ := fun u => iteratedFDeriv ℝ k (fun v => g r₀ v y) u
       have hψDiff : ∀ u ∈ (univ : Set X), DifferentiableAt ℝ ψ u := fun u _ =>
-        ((hgSlice r₀ y).contDiffAt.differentiableAt_iteratedFDeriv
-          (by simp : (k : WithTop ℕ∞) < (∞ : WithTop ℕ∞)))
+        (((hgSlice r₀ y).of_le (show ((k + 1 : ℕ) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) by simp)).contDiffAt.differentiableAt_iteratedFDeriv
+          (by exact_mod_cast Nat.lt_succ_self k))
       let M_sl : ℝ := ((w : ℝ) ^ (k + 1))⁻¹ * ((2 : ℝ) ^ (J + 1) * B_t * (M_F * Real.exp (-c * ‖y‖ ^ 2)))
       have hψBound : ∀ u ∈ (univ : Set X), ‖fderiv ℝ ψ u‖ ≤ M_sl := by
         intro u _
