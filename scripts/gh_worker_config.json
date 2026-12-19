@@ -1,5 +1,5 @@
 {
-  "auto_shard": true,
+  "auto_shard": false,
   "max_target_lines": 1200,
   "shard_div": 3,
   "shard_remainders": [

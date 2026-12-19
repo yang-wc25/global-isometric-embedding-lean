@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Actions Lean 4.35.0 Native Build Worker for queue #592 and final acceptance #217.
+"""GitHub Actions Lean 4.35.0 Native Build Worker for queue #778 and final acceptance #217.
 
 Produces the exact same receipt schema (`colab.lean.build.receipt.v3`),
 `colab-builds` branch commits (`runs/<run_id>/receipt.json` & `build.log`),
@@ -28,7 +28,7 @@ from lean_targets import lake_target, lean_name
 
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "yang-wc25/global-isometric-embedding-lean")
 BUILD_BRANCH = "colab-builds"
-ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "592"))
+ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "778"))
 ACCEPTANCE_ISSUE = 217
 
 TOP_LEVEL_GUARDED_TARGETS = {
@@ -800,6 +800,19 @@ def cmd_route(args):
     })
 
 
+def lake_build_timeout(kind, req, extended=False):
+    """Time limit in seconds for Lake, independent of the axiom and acceptance gates."""
+    if kind == "issues":
+        return 11100
+    if kind == "workflow_dispatch" and extended:
+        targets = req.get("targets") or []
+        if (len(targets) != 1 or req.get("files") or req.get("overlays")
+                or not re.fullmatch(r"\+?CriticalEmbedding(?:\.[\w-]+)+", targets[0])):
+            raise ValueError("Extended builds require exactly one CriticalEmbedding submodule")
+        return 9000
+    return 2400
+
+
 def cmd_build(args):
     t0 = time.time()
     repo = Path(args.repo).resolve()
@@ -825,6 +838,7 @@ def cmd_build(args):
             post_issue_comment(ISSUE_NUM, f"### ⛔ REJECTED (Build Policy) — `#issuecomment-{cid}`\n\n{policy_err}")
         raise SystemExit(f"REJECTED by policy: {policy_err}")
 
+    lake_timeout = lake_build_timeout(kind, req, os.environ.get("GH_EXTENDED_BUILD") == "true")
     extra_paths = list(req.get("files") or []) + [ov["src"] for ov in (req.get("overlays") or [])]
     written, removed, root_prov = checkout_source_preserving_lake(repo, commit_sha, extra_paths=extra_paths)
     print(f"[gh-worker] Source synced to {commit_sha[:10]} in {repo} (written={written}, removed={removed})", flush=True)
@@ -877,7 +891,7 @@ def cmd_build(args):
                     data = p.read_bytes()
                     compiled_inputs[p.relative_to(repo).as_posix()] = {"bytes": len(data), "git_blob_sha": blob_sha(data)}
             cmd = "lake build " + " ".join(map(lake_target, safe_targets))
-            res = sh_budget(cmd, repo, deadline, timeout=11100 if final else 2400)
+            res = sh_budget(cmd, repo, deadline, timeout=lake_timeout)
             steps.append(res)
             if res["exit_code"] != 0:
                 overall_ok = False
