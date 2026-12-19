@@ -3195,8 +3195,12 @@ private theorem single_step_hermite_empty
     have := mem_closedBall.mp (hχ_supp hx); linarith [dist_nonneg (x := x) (y := c)]
   have hsrc0 : src = 0 := by
     ext y q
-    have hq := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
-    simpa only [hχ0, zero_smul, ContinuousLinearMap.zero_apply, SchwartzMap.zero_apply] using hq.symm
+    have h1 : (0 : (N₁.row c).ker →L[ℝ] ℂ) = src y := by
+      have hy := hkept y
+      rw [hχ0, zero_smul] at hy
+      exact hy
+    rw [← h1]
+    rfl
   have hsupp0 : tsupport ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆
       (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport χ := by
     rw [show ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → _) = 0 from rfl, tsupport_zero]
@@ -3210,8 +3214,8 @@ private theorem single_step_hermite_empty
         (materialIntegerPhase (Finsupp.single l_key k_harm) φ wave) 0 0 0 0 z).2) = fun _ ↦ 0 := by
       funext z; rw [hχ0, zero_smul]
     dsimp only
-    rw [h0, h1, hsrc0, homogeneousStress_zero, homogeneousStress_zero]
-    simp only [ContinuousLinearMap.zero_apply, Complex.ofReal_zero, mul_zero, add_zero, sub_self]
+    rw [h0, h1, hsrc0, homogeneousStress_zero]
+    simp only [zero_apply, Complex.ofReal_zero, mul_zero, add_zero, sub_self]
   · intro deg _
     have hbill0 : 0 ≤ C_prof * ε⁻¹ * V := mul_nonneg (mul_nonneg hCprof0 hεinv0) hV0
     refine ⟨?_, fun l _ ↦ ?_⟩
