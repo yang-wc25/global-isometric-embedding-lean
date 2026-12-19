@@ -24,7 +24,7 @@
 
 ### 取用方法
 
-1. 先查同一目标在 #625、#592 的最新候选和原始回执。按下表的提交运行 `git show -s --format=%B <提交>`，`Scope` 给出本组文件，`Direct preceding packages` 给出去掉传递冗余后的前置。需要复查真实 import 时以文件为准。已合入的前置按当前主线复核。
+1. 先查同一目标在 #625、#778（历史记录见 #592/#217）的最新候选和原始回执。按下表的提交运行 `git show -s --format=%B <提交>`，`Scope` 给出本组文件，`Direct preceding packages` 给出去掉传递冗余后的前置。需要复查真实 import 时以文件为准。已合入的前置按当前主线复核。
 2. 各组可以同步核对类型、写局部证明。正式验证按各自前置放行，**无需等同层其他组收工**。在自己的干净候选分支只取本组路径，保留上游后来修复。遇到同路径有新改动先比较差分。不要在共享工作目录覆盖他人的文件。
 3. 同一组内有多个模块时，逐模块编译和查询。变更导入方向的文件一起合入，确保原根锥没有被切断。组装提交与原候选提交不同，锥内 blob 相同且已有有效回执时复用原回执。
 4. 已有修订改变了表面依赖。ReferenceNormalWindow 依赖 FourDirectionPulsePacket，InstalledBlockElection 依赖 SignedGraphElection，OriginalOrdinarySpectrum 需要 OrdinaryGaussianReadings 和 GaussianUnitElection。勿从主线暂缺的 import 推断它们已可直接编译。
@@ -89,7 +89,7 @@
 ## 编译与合入
 
 - 交接请写在 #625。每次实质交接不超过六行，写明提交、模块、原始回执和下一阻塞。只取最新留言或从上次时间增量读取，避免耗尽接口额度。请勿重读 #1、#3、#4。
-- GitHub 已将 #217 的评论数封顶在 2500。常规原生队列已续至 #592，#217 保留原始记录与正式终验。提交 `/colab-build`，另起行给出 `commit: <40 位完整提交>`、`targets: <单个模块>` 和 `axioms: <要逐一检查的声明全名>`。显式选择 `runner: github` 或 `runner: colab` 时只投一份。重型任务优先高内存 Colab。查看 `colab-builds` 原始日志，勿凭工作流颜色判断。
+- GitHub 已将 #217 与 #592 的评论数均封顶在 2500。常规原生队列已续至 #778（#217 保留原始记录与正式终验，#592 保留只读历史记录）。默认优先走 Colab CPU 池：提交 `/colab-build`，另起行给出 `runner: colab`（默认走 Colab；仅需 GitHub Actions 备用时显式写 `runner: github` 或 `/gh-build`）、`commit: <40 位完整提交>`、`targets: <单个模块>` 和 `axioms: <要逐一检查的声明全名>`，只投一份。查看 `colab-builds` 原始日志，勿凭工作流颜色判断。
 - 从候选的实际 import 和首错排序。每条常规请求只验一个模块。不得重复提交同一已知失败版本。根库、根模块、NativeSmoothedShapeElection 和 AbsoluteEndpointThreshold 等到直接前置通过后再由负责席位用 `allow-top: true` 放行。
 - 所有者授权按真实依赖拆分生产 Lean 模块，须保留导入可达性、接口语义与原定理强度。禁止增建审计包、查询文件或旁路证明。不另算 SHA-256。保留所有生产模块和公开数学义务。禁止弱化命题、额外假设、占位符和新公理。合并前复查依赖、声明与原始回执，合并后回读主线 blob。禁止强推。
 - 只报告严格传递锥验证数。对每个文件，必须存在一份有效 PASS，使它及全部传递依赖的路径和 Git blob 同时匹配当前主线。只报根锥，注明主线提交与分母。缓存、不同回执拼接、失败构建中的局部成功都不能计入。
@@ -98,6 +98,6 @@
 
 `CriticalEmbedding.PrescribedMetricTarget` 是命题定义。需导出对任意流形宇宙成立的实际无条件 theorem，类型恰为这个命题。对该定理执行 `#print axioms`，结果恰为 `[propext, Classical.choice, Quot.sound]`。
 
-直接前置全部验证后，由总控在 #217 正文独立一行写入 `/lean-final <40 位 main 提交> <无条件定理全名>`。仅限仓库所有者编辑触发。保留原始记录，勿重发在途任务。原始回执与日志保存在同一个 `colab-builds` 提交，通知发至 #592。
+直接前置全部验证后，由总控在 #217 正文独立一行写入 `/lean-final <40 位 main 提交> <无条件定理全名>`。仅限仓库所有者编辑触发。保留原始记录，勿重发在途任务。原始回执与日志保存在同一个 `colab-builds` 提交，通知发至 #778。
 
 在当时的 `origin/main` 精确提交上，经 #217 获得 Lean 4.35.0 的同一份原生回执。命令须为 `lake build CriticalEmbedding`，退出码 0，`overall_ok=true`，`sorry_or_axiom_scan=[]`，原始日志无 `sorryAx`。由总控复核无条件定理的类型、全部公理及整库结果后宣布完成。
