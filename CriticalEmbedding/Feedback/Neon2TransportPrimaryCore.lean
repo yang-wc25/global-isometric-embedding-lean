@@ -57,7 +57,32 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAcceler
 open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup ContinuousLinearMap.toNormedSpace
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev tpcMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev tpcMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev tpcMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] tpcMapNorm tpcMapSeminorm tpcMapSpace
+
+private abbrev tpcMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev tpcMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := tpcMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] tpcMapOpNorm tpcMapTopology
 
 local notation "Pos" => {r : ℝ // 0 < r}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
