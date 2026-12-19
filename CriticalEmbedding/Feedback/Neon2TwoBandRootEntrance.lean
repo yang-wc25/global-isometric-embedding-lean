@@ -402,6 +402,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           {physical γ scalar : ℝ} (_hphys : 0 < physical) (_hγ : 0 < γ) (_hscalar : 0 < scalar)
           (geometry : MixedPriceGeometry atlas)
           (_hcover : ∀ i, originalCutoffBody atlas (fun i : indices => (i : M)) i ⊆ interior (geometry.window i))
+          (_hpartCarry : ∀ a, tsupport (atlas.part a) ⊆ geometry.window a)
           {cap₂ : ℝ} (_hcap₂ : 0 < cap₂) (_hcap₂One : cap₂ ≤ 1)
           (_hsmooth₂ : OriginalTwoColumnSmoothing (q := criticalDim n - n) g atlas j₀ tolerance cap₂),
           -- Stage A: Pre-`shapeOrder` choices (ZERO circularity!).
@@ -499,10 +500,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                   -- Shared room geometry & high-order first-array / row-frame bounds
                   (∀ xm : M, (R xm).radius = t / 4) ∧
                   (∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius) ∧
-                  (∀ xm : M, (R xm).active ⊆ site.obs (own xm)) ∧
+                  ((∀ xm : M, (R xm).active ⊆ site.obs (own xm)) ∧
+                    (∀ o : indices, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)) ∧
                   (∀ _xm : M, FirstArrayOrderAt atlas centers eScale chosen.block g Fout μ L α guard stage
                     (J₂ stage + 514) state) ∧
                   (∀ xm : M, (R xm).packet.window = Metric.ball (R xm).center t ∧
+                    (R xm).packet.window ⊆ site.obs (own xm) ∧
                     PurchasedNormalRowBounds (R xm).normal met (J₂ stage) (R xm).packet.window t
                       (R_row₂ stage) (K_reader stage) ∧
                     ∃ h2t_big : 0 < 2 * t_big,
@@ -625,10 +628,22 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   obtain ⟨_price, _hprice, fixedEndpoint⟩ := exists_fixed_reached_packet_endpoint g g atlas unitCutoff
   obtain ⟨reserve, hreserve, _, _, runEndpoint⟩ :=
     fixedEndpoint (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
+  have hpartCarry : ∀ a : indices, tsupport (atlas.part a) ⊆ geometry.window a := by
+    intro a x hx
+    have hone : atlas.cutoff a (atlas.chart a x) = 1 :=
+      atlas.plateau a x hx (Metric.mem_ball_self atlas.radius_pos)
+    have hts : atlas.chart a x ∈ tsupport (atlas.cutoff a) :=
+      subset_tsupport _ (by rw [hone]; exact one_ne_zero)
+    have hmem : x ∈ originalCutoffBody atlas (fun i : indices => (i : M)) a := by
+      refine ⟨atlas.chart a x, hts, ?_⟩
+      change (extChartAt 𝓘(ℝ, E n) (a : M)).symm ((atlas.chart a) x) = x
+      rw [← charts a]
+      exact (atlas.chart a).left_inv (atlas.subordinate a hx)
+    exact interior_subset (hcover a hmem)
   -- 4. Stage A: Ask the caller for `(comparison, velocity, parAt, degrees, J₂)` BEFORE `shapeOrder`!
   obtain ⟨comparison, velocity, parAt, degrees, J₂, hJ₂, hAfterStageA⟩ :=
     hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape
-      cbk hquadFull bank htolLe cash hphys hγ hscalar geometry hcover hcap₂ hcap₂One hsmooth₂
+      cbk hquadFull bank htolLe cash hphys hγ hscalar geometry hcover hpartCarry hcap₂ hcap₂One hsmooth₂
   let shapeOrder : ℕ := max 1 (J₂ 0 + 513) + 1
   let fullOrder : ℕ := max shapeOrder (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0) + 1)
   have hfullPos : 1 ≤ fullOrder := (show 1 ≤ shapeOrder by omega).trans (le_max_left _ _)
@@ -1098,10 +1113,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           ((radius / 2) * state.amplitude ^ par.β) xm,
         (∀ xm : M, (R xm).radius = t / 4) ∧
         (∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius) ∧
-        (∀ xm : M, (R xm).active ⊆ site.obs (own xm)) ∧
+        ((∀ xm : M, (R xm).active ⊆ site.obs (own xm)) ∧
+          (∀ o : indices, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)) ∧
         (∀ _xm : M, FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage
           (J₂ stage + 514) state) ∧
         (∀ xm : M, (R xm).packet.window = Metric.ball (R xm).center t ∧
+          (R xm).packet.window ⊆ site.obs (own xm) ∧
           PurchasedNormalRowBounds (R xm).normal met (J₂ stage) (R xm).packet.window t
             (R_row₂ stage) (K_reader stage) ∧
           ∃ h2t_big : 0 < 2 * t_big,
@@ -1224,6 +1241,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         R.active ⊆ site.obs (own xm) ∧
         FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage (J₂ stage + 514) state ∧
         (R.packet.window = Metric.ball R.center t ∧
+          R.packet.window ⊆ site.obs (own xm) ∧
           PurchasedNormalRowBounds R.normal met (J₂ stage) R.packet.window t (R_row₂ stage) (K_reader stage) ∧
           ∃ h2t_big : 0 < 2 * t_big,
             WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) R.normal.row (R_row₂ stage) ∧
@@ -1290,6 +1308,11 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         rw [active] at hz
         exact (observed ((Metric.ball_subset_closedBall.trans
           (Metric.closedBall_subset_closedBall (by linarith only [ht] : t / 4 ≤ 2 * t))) hz)).1
+      have winObs : room.packet.window ⊆ site.obs i := by
+        intro z hz
+        rw [win, window] at hz
+        exact (observed ((Metric.ball_subset_closedBall.trans
+          (Metric.closedBall_subset_closedBall (by linarith only [ht] : t ≤ 2 * t))) hz)).1
       have collarBall : Metric.closedBall room.center (2 * room.radius) ⊆ CenteredGaussianMenu.sourceInterior site i := by
         rwa [center, radEq, show 2 * (t / 4) = t / 2 by ring]
       let f := menu.slots bank (hx xm) _ _ _
@@ -1472,7 +1495,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         refine ⟨by positivity, ?_⟩
         rw [center, sameN]
         exact hRowDerivFrameBig
-      refine ⟨room, radEq, collarBall, cut, obs, hFAStage, ⟨hWinBallEq, hRowBounds₂, hRowAtRoom⟩, _, f.trans labels,
+      refine ⟨room, radEq, collarBall, cut, obs, hFAStage, ⟨hWinBallEq, winObs, hRowBounds₂, hRowAtRoom⟩, _, f.trans labels,
         card.le.trans (menu.count_uniform bank (hx xm) _ _ _),
         ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hHighOrderRoom.1, hHighOrderRoom.2.1,
         hHighOrderRoom.2.2.1, hHighOrderRoom.2.2.2⟩
@@ -1539,7 +1562,9 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       have card := Fintype.card_congr (slotsOf xm)
       rw [Fintype.card_fin, Fintype.card_fin] at card
       exact card.ge.trans (number xm)
-    refine ⟨R, radii, hWideR, obsAt, faAt, rowFrameAt, ?_, ?_, ?_⟩
+    have hObsInWin : ∀ o : indices, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o := fun o z hz =>
+      (interior_subset (observed_inside_physical_source site (fun l : indices => (l : M)) charts hcover o hz)).2
+    refine ⟨R, radii, hWideR, ⟨obsAt, hObsInWin⟩, faAt, rowFrameAt, ?_, ?_, ?_⟩
     -- Band-0 partition `E₀` and full Band-0 certificates
     · refine ⟨E₀, kept, bumps, ?_, counts, traces, w.property, ?_⟩
       · intro order x band i aIdx
