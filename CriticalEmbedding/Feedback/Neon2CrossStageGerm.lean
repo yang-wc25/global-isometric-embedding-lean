@@ -86,8 +86,7 @@ private lemma transport_cross_mean_zero
   refine ⟨hcount0, ?_⟩
   ext y
   simp only [finiteNormalMean, Pi.zero_apply]
-  haveI : IsEmpty (Fin M'.count) := by rw [hcount0]; infer_instance
-  exact Finset.sum_eq_zero fun i _ => IsEmpty.elim inferInstance i
+  exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero _ (hcount0 ▸ i.isLt))
 
 /-- **Germ-exposing, attenuated two-scale Cross-Response Stage (`R` solving `-2 G(dU, dP)`)**:
 Constructs `A : RegisteredSplitStage ... U P U 1 Cuts` via `exists_twoBand_split_stage_with_germ`
@@ -191,7 +190,7 @@ theorem exists_twoScale_cross_response_stage_attenuated
     ∃ A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U P U 1 Cuts,
       A.spectrum = G ∧
       A.output.weight.mean = 0 ∧
-      HasSomeRightLabel A.output ∧
+      Neon2TwoScale.HasSomeRightLabel A.output ∧
       (∀ a, 2 ≤ (A.output.label a).support.card) ∧
       A.output.hasLetterOrder 3 ∧
       A.output.carriedByRooms (fun c : Cuts => tsupport (G.partition c)) G.palette ∧
@@ -215,6 +214,7 @@ theorem exists_twoScale_cross_response_stage_attenuated
     intro a
     have hmem : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
       (mixedGridIndex G.labels a).2.property
+    unfold RegisteredGridSpectrum.labels at hmem
     exact twoScaleCross_selected_labels live U P coverU coverP hzeroU hzeroP hleftU hrightP
       (G.origin (mixedGridCell G.labels a)) (G.palette (mixedGridCell G.labels a))
       (G.body (mixedGridCell G.labels a)) hmem
@@ -269,6 +269,7 @@ theorem exists_twoScale_cross_response_stage_attenuated
       intro a ha hseen
       have hsel : mixedGridLabel G.labels a ∈ G.labels (mixedGridCell G.labels a) :=
         (mixedGridIndex G.labels a).2.property
+      unfold RegisteredGridSpectrum.labels at hsel
       refine ⟨materialCenterReserve site.amplitude par.detLoss fee, hres.2.1, hfloor, ?_⟩
       exact hcarrier (G.origin (mixedGridCell G.labels a)) (mixedGridCell G.labels a).val.2
         hseen (mixedGridLabel G.labels a) hsel ha)
@@ -284,6 +285,7 @@ theorem exists_twoScale_cross_response_stage_attenuated
     have hmem : mixedGridLabel A.spectrum.labels a ∈
         A.spectrum.labels (mixedGridCell A.spectrum.labels a) :=
       (mixedGridIndex A.spectrum.labels a).2.property
+    unfold RegisteredGridSpectrum.labels at hmem
     exact twoScaleCross_selected_labels live U P coverU coverP hzeroU hzeroP hleftU hrightP
       (A.spectrum.origin (mixedGridCell A.spectrum.labels a))
       (A.spectrum.palette (mixedGridCell A.spectrum.labels a))
@@ -310,7 +312,7 @@ theorem exists_twoScale_cross_response_stage_attenuated
         hmany hloss (cap := cap) (u := 1) le_rfl hpaid hfits hwidth fraction hsmall
         hspec.2.1 origin mesh (fun c => c.val.2)
         (fun c => (hspec.2.2 c).2.1) (fun c => (hspec.2.2 c).2.2.1)
-        hmeshSize hfitsFine hblanksPure hvelU (fun _ => hvelP) (fun h => by omega)
+        hmeshSize hfitsFine hblanksPure hvelU (fun _ => hvelP) (fun h => absurd h (by decide))
     obtain ⟨hAcount, hAmeanZero⟩ :=
       transport_cross_mean_zero j β basis site phase wave r m₀ rawRates cost U P hmean0Count hAmean
     have hAlabels := extractLabels A hAspec

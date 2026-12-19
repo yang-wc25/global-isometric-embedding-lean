@@ -1,6 +1,7 @@
 import CriticalEmbedding.Feedback.ChargedAtlasComparison
 import CriticalEmbedding.Convergence.PhysicalMaterialGridGeometry
 import CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
+import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 
 /-!
 # Key-Centered Support Invariant & Exact Stage-0/1/2 W3 Ball Geometry (`Neon2KeySupportGeometry`)
@@ -43,6 +44,7 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -87,7 +89,7 @@ theorem keyCenteredSupport_of_primaryCover
     rcases cover.label a with hpos | hneg
     · rw [hpos] at hk
       exact Finset.mem_singleton.mp (Finsupp.support_single_subset hk)
-    · rw [hneg, Finsupp.support_neg] at hk
+    · rw [hneg] at hk
       exact Finset.mem_singleton.mp (Finsupp.support_single_subset hk)
   rw [hkeyEq, hown a]
   exact Set.union_subset
@@ -125,6 +127,7 @@ theorem keyCenteredSupport_append
     simp only [hj, Sum.elim_inr] at hk ⊢
     exact (h₂ j key hk).trans (Set.image_mono (Metric.closedBall_subset_closedBall (le_max_right R₁ R₂)))
 
+omit [Fintype «ι»] in
 /-- Stage output propagation: if every single-letter mode of `W` is supported in
 `closedBall (keyCenter key) R_single` and every multi-letter mode of `W` is carried by a cell `c`
 whose support lies in `closedBall (keyCenter key) R_cell`, then `W` satisfies
@@ -150,6 +153,7 @@ theorem keyCenteredSupport_of_single_and_multi
     exact (hsupp.trans (hCell c key (hpal hk))).trans
       (Set.image_mono (Metric.closedBall_subset_closedBall (le_max_right R_single R_cell)))
 
+omit [Fintype «ι»] in
 /-- Extracting a hit point `p₀ ∈ B` from `key ∈ W.occupiedLetters B` when `W` has `KeyCenteredSupport`. -/
 theorem exists_hit_point_of_mem_occupiedLetters
     {site : MixedPhysicalSite Reg «ι» n M} {keyOwner : Reg → «ι»} {keyCenter : Reg → X}
@@ -174,6 +178,7 @@ variable {«ι» M : Type*} {n : ℕ}
 
 local notation "X" => E n
 
+omit [BoundarylessManifold 𝓘(ℝ, X) M] in
 /-- **Master Two-Chart Cell-Hit Geometry**:
 Given a physical grid cell `(o₀, idx)` (`mask := physicalGridMask ... origin coarse o₀ idx`,
 `z₀ := nativeGridCenter (origin o₀) coarse idx`, `r_cell := materialGridRadius n coarse`) containing
@@ -360,9 +365,9 @@ theorem exists_keySupport_collar_cap (n stage : ℕ) (par : PhysicalFeedbackPara
     let R1 := twoBandSuppCoeff1 n A_cmp
     let R2 := twoBandSuppCoeff2 n A_cmp
     ∃ cap : Pos, (cap : ℝ) ≤ 1 ∧
-      ∀ (h s : ℝ), 0 < h → h ≤ (cap : ℝ) → 0 < s → s ≤ 1 →
+      ∀ (h s : ℝ) (hh : 0 < h), h ≤ (cap : ℝ) → 0 < s → s ≤ 1 →
         let e := blockExponent stage
-        let coarse : Pos := ⟨Real.sqrt (h ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos ‹0 < h› _)⟩
+        let coarse : Pos := ⟨Real.sqrt (h ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)⟩
         let w : ℝ := 33 * h ^ (e / 2 - e / 640) / 128
         s * (2 * materialGridRadius n coarse) ≤ δ_cmp ∧
         s * ((8 * R1 + 8 * R2) * (coarse : ℝ) * h ^ (-par.β)) ≤ δ_cmp ∧
@@ -402,8 +407,7 @@ theorem exists_keySupport_collar_cap (n stage : ℕ) (par : PhysicalFeedbackPara
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hh.le]
     congr 1; ring
   have hprodEq : (coarse : ℝ) * h ^ (-par.β) = h ^ (e / 2 - par.β) := by
-    rw [hcoarseEq, ← Real.rpow_add hh]
-    congr 1; ring
+    rw [hcoarseEq, ← Real.rpow_add hh, sub_eq_add_neg]
   have hpow1 : h ^ (e / 2) ≤ h ^ γ :=
     Real.rpow_le_rpow_of_exponent_ge hh hh1 (by dsimp only [γ]; linarith only [hePos])
   have hpow2 : h ^ (e / 2 - par.β) ≤ h ^ γ :=
@@ -426,14 +430,18 @@ theorem exists_keySupport_collar_cap (n stage : ℕ) (par : PhysicalFeedbackPara
       have h3 : 2 * (Real.sqrt (n : ℝ) + 1) * h ^ (e / 2) ≤ 2 * (Real.sqrt (n : ℝ) + 1) * h ^ γ :=
         mul_le_mul_of_nonneg_left hpow1 (by positivity)
       linarith only [h2, h3]
-    exact (mul_le_of_le_one_left (by positivity) hs1).trans h1
+    have hradNN : 0 ≤ 2 * materialGridRadius n coarse := by
+      unfold materialGridRadius; positivity
+    exact (mul_le_of_le_one_left hradNN hs1).trans h1
   · have h1 : (8 * R1 + 8 * R2) * (coarse : ℝ) * h ^ (-par.β) ≤ δ_cmp := by
       rw [mul_assoc, hprodEq]
       have h2 : ((8 * R1 + 8 * R2) / δ_cmp) * h ^ γ ≤ 1 :=
         (mul_le_mul_of_nonneg_right hMout (Real.rpow_nonneg hh.le _)).trans hMpow
       rw [div_mul_eq_mul_div, div_le_one hδ] at h2
       exact (mul_le_mul_of_nonneg_left hpow2 (by positivity)).trans h2
-    exact (mul_le_of_le_one_left (by positivity) hs1).trans h1
+    have hradNN : 0 ≤ 2 * materialGridRadius n coarse := by
+      unfold materialGridRadius; positivity
+    exact (mul_le_of_le_one_left hradNN hs1).trans h1
   · rw [mul_assoc, hprodEq]
     have hsplit : h ^ (e / 2 - par.β) = h ^ (e / 640 - par.β) * h ^ (e / 2 - e / 640) := by
       rw [← Real.rpow_add hh]; congr 1; ring

@@ -110,7 +110,7 @@ theorem forcingJet_comp_chart {V : Type*} [NormedAddCommGroup V] [NormedSpace �
     exact (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one v.property.le hv hp) (norm_nonneg _)).trans
       (src.budget.2.2 p (hp.trans hk) _ sample)
   have bound := norm_iteratedFDerivWithin_comp_le src.smooth reg (n := k) (by simp)
-    openO.uniqueDiffOn openU.uniqueDiffOn maps center (C := B) (D := (T : ℝ)) outer
+    openO.uniqueDiffOn openU.uniqueDiffOn maps center (C := B) («D» := (T : ℝ)) outer
     (fun p h1 hp => by
       rw [iteratedFDerivWithin_of_isOpen p openU center]
       exact tr p h1 (hp.trans hk))
@@ -212,13 +212,17 @@ theorem ownerMask_forcingJet_at_any_owner
     have h1 : G.ownerMask c o y = G.partition c (e_o.symm y) :=
       (hlocEq y (hΩtgt hy.1)).eq_of_nhds
     have h2 : e_s.symm (R y) = e_o.symm y := e_s.left_inv hy.2
-    rw [h1, hmask c]
-    simp only [comp_apply, h2]
+    change G.ownerMask c o y =
+      physicalGridMask site.atlas site.center site.scale origin mesh s (cellIdx c) (e_s.symm (R y))
+    rw [h1, hmask c, h2]
   have hMaskU := hPull.congr hUopen (Set.singleton_subset_iff.mpr hxU) hEqOn
   have hPriceEq : ((∑ k ∈ Finset.range (N + 1), (k.factorial : ℝ≥0) * T ^ k : ℝ≥0) : ℝ) *
       (carrierObservationCutoffPrice site.atlas N : ℝ) = (P_mask : ℝ) := by
     dsimp only [P_mask, ownerMaskPullbackPrice, T]
     push_cast; rfl
+  change ForcingJet N d U_loc {x} (G.ownerMask c o)
+    (((∑ k ∈ Finset.range (N + 1), (k.factorial : ℝ≥0) * T ^ k : ℝ≥0) : ℝ) *
+      (carrierObservationCutoffPrice site.atlas N : ℝ)) at hMaskU
   rw [hPriceEq] at hMaskU
   -- Lift `ForcingJet` from open neighborhood `U_loc` to `Ω` (global smoothness from `ownerMask_geometry`)
   refine ⟨hsmGlobal.contDiffOn, (hsmGlobal.contDiffOn).of_le (by simp), P_mask.2, ?_⟩
@@ -293,7 +297,7 @@ theorem foldedPhysicalSeedRate_loss_le
   change (0 + cut.loss) + max (quarticGramSeedRate L₂ P₁ P₂ P₃ i).loss (quarticGramSeedRate L₂ P₁ P₂ P₃ i).loss ≤
     (0 + cut'.loss) + max (quarticGramSeedRate N R₁ R₂ R₃ i).loss (quarticGramSeedRate N R₁ R₂ R₃ i).loss
   rw [hcut, zero_add, zero_add, max_self, max_self]
-  exact le_add_of_nonneg_of_le (zero_le _) hgram
+  exact le_add_of_nonneg_of_le (zero_le : (0 : ℝ≥0) ≤ cut'.loss) hgram
 
 /-- Pure pre-state folded-source row constant `C_row` matching W3's
 `raw_driven_weighted_ownerSolve_of_room_and_folded_source`! -/
@@ -305,6 +309,7 @@ def weightedHermiteFoldedSourceCoeff
   let rate := foldedPhysicalSeedRate j L₂ 1 cut P_U P_V P_Z i
   (2 * max C_U (max C_V C_Z)) * (rate.coefficient : ℝ)
 
+omit [T2Space M] [CompactSpace M] in
 theorem weightedHermiteFoldedSourceCoeff_nonneg
     (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
@@ -422,12 +427,15 @@ theorem quarticFoldedSourceRows_attenuated_for_weighted_hermite
     have hMaskPays : cut.Pays site.amplitude site.δ τ 0 (P_mask : ℝ) :=
       ForcingSeedRate.fixed_pays P_mask.2 le_rfl
     let w_x : ℝ := (1 + dist x c / (d : ℝ)) ^ P_req
-    have hwPos : 0 < w_x := pow_pos (by positivity) P_req
-    have hwEq : (keyAttenWeight site keyOwner keyCenter keyScale key (e.symm x)) ^ P_req = w_x := by
+    have hwPos : 0 < w_x := pow_pos (by
+      have h0 : 0 ≤ dist x c / (d : ℝ) := div_nonneg dist_nonneg d.property.le
+      linarith) P_req
+    have hwEq : (keyAttenWeight live keyOwner keyCenter keyScale key ((live.chart o).symm x)) ^ P_req = w_x := by
       unfold keyAttenWeight
-      have hsrc : e.symm x ∈ (site.chart (keyOwner key)).source := by
+      have hsrc : (live.chart o).symm x ∈ (live.chart (keyOwner key)).source := by
         rw [hkeyOwn]; exact e.map_target hxTgt
-      simp only [hsrc, ↓reduceIte, hkeyOwn, hkeyCtr, hkeyScl, e.right_inv hxTgt, w_x]
+      have hright : (live.chart o) ((live.chart o).symm x) = x := e.right_inv hxTgt
+      simp only [hsrc, ↓reduceIte, hkeyOwn, hkeyCtr, hkeyScl, hright, w_x]
     obtain ⟨O_U, f_U, hOU, hxU, _, htabU, hpaysU, hattU⟩ := hUatt x hxSupp
     have hVpack : ∃ (O_V : Set X) (f_V : Option (Fin V.weight.count) → ℝ),
         IsOpen O_V ∧ x ∈ O_V ∧
@@ -695,19 +703,21 @@ theorem unattenuated_multiLetter_velocity_of_germ_highOrder
       (ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ) := by
     unfold ForcingSeedRate.value
     simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one, Nat.cast_one]
-    ring_nf
   have hPays : multiRate.Pays site.amplitude site.δ τ (i.val + 1) fee_z := by
     have h1 : (⟨ret.2.coefficient, 0⟩ : ForcingSeedRate).Pays site.amplitude site.δ τ 1
         ((ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ)) :=
       ⟨mul_nonneg ret.2.coefficient.2 (Real.rpow_nonneg hdp.le _), hslotEq.ge⟩
     have hmul := hfold.2.mul site.positive hdp h1
+    change multiRate.Pays site.amplitude site.δ τ (i.val + 1)
+      (seedZ * ((ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ))) at hmul
     have hcomm : seedZ * ((ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ)) = fee_z := by
       dsimp only [fee_z]; ring
     rw [hcomm] at hmul
     exact hmul
   have h1 := hjets.1.change_width (v := ell) (Nat.le_add_right N_out 2) Subset.rfl Subset.rfl
   have h2 := hjets.2.change_width (v := ell) (Nat.le_add_right N_out 2) Subset.rfl Subset.rfl
-  simp only [div_self ell.property.ne', max_self, one_pow, one_mul] at h1 h2
+  have hdiv : (ell : ℝ) / Real.sqrt (site.amplitude ^ D_hi.exponent) = 1 := div_self ell.property.ne'
+  rw [hdiv, max_self, one_pow, one_mul] at h1 h2
   exact ⟨fee_z, hPays, h1, h2⟩
 
 /-- **Attenuated Arbitrary-Order `N_out` Multi-Letter Germ Reader**:
@@ -862,12 +872,13 @@ theorem attenuated_multiLetter_velocity_of_germ_highOrder
       (ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ) := by
     unfold ForcingSeedRate.value
     simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one, Nat.cast_one]
-    ring_nf
   have hslotPays : (⟨ret.2.coefficient, 0⟩ : ForcingSeedRate).Pays site.amplitude site.δ τ 1
       ((ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ)) :=
     ⟨mul_nonneg ret.2.coefficient.2 (Real.rpow_nonneg hdp.le _), hslotEq.ge⟩
   have hPays : multiRate.Pays site.amplitude site.δ τ (i.val + 1) fee_z := by
     have hmul := hfold.2.1.mul site.positive hdp hslotPays
+    change multiRate.Pays site.amplitude site.δ τ (i.val + 1)
+      (seedZ * ((ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ))) at hmul
     have hcomm : seedZ * ((ret.2.coefficient : ℝ) * site.δ ^ (-3 / 2 : ℝ)) = fee_z := by
       dsimp only [fee_z]; ring
     rw [hcomm] at hmul
@@ -889,7 +900,8 @@ theorem attenuated_multiLetter_velocity_of_germ_highOrder
     exact hmul
   have h1 := hjets.1.change_width (v := ell) (Nat.le_add_right N_out 2) Subset.rfl Subset.rfl
   have h2 := hjets.2.change_width (v := ell) (Nat.le_add_right N_out 2) Subset.rfl Subset.rfl
-  simp only [div_self ell.property.ne', max_self, one_pow, one_mul] at h1 h2
+  have hdiv : (ell : ℝ) / Real.sqrt (site.amplitude ^ D_hi.exponent) = 1 := div_self ell.property.ne'
+  rw [hdiv, max_self, one_pow, one_mul] at h1 h2
   exact ⟨fee_z, hPays, hPaysAtt, h1, h2⟩
 
 private lemma band0_highOrder_home_attenuated_clean
@@ -1162,7 +1174,7 @@ theorem stage_band0_highOrder_attenuated_return_window
           rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h1 h2
           exact ⟨h1, h2⟩
         · intro _ touched
-          obtain ⟨x, hx, eq⟩ := touched
+          have ⟨x, hx, eq⟩ := touched
           have present : p ∈ held := by rw [← eq]; exact hx.2
           exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, active, ball p present⟩, spent,
             fun hkeyIn => False.elim (hhit ⟨touched, hkeyIn⟩)⟩
@@ -1240,7 +1252,7 @@ theorem stage_band0_highOrder_attenuated_return_window
               change live.observedVelocityWindow V base.source N_in
                 ⟨Real.sqrt (site.amplitude ^ base.exponent), _⟩ R_V tauₛ 1 z'
               rw [hd₀Eq]; exact (hVatt h1 key _ z' hseen').to_observedVelocityWindow)
-            (fun h2 => absurd h2 (by omega))
+            (fun h2 => absurd h2 (by have := t.isLt; simp only [Fin.val_castSucc]; omega))
         have hoffMask (y : X) (hy : y ∈ base.domain) (miss : y ∉ base.outerBody) : mask y = 0 :=
           (notMem_tsupport_iff_eventuallyEq.mp (fun h => miss (houter ⟨hy, h⟩))).eq_of_nhds
         have hraw : (ratesₛ t.castSucc).words j β basis D_hi e site.G site.slope site.amplitude N_in :=
@@ -1275,7 +1287,7 @@ theorem stage_band0_highOrder_attenuated_return_window
               (by rw [hd₀Eq]; exact hMaskJet) hMaskSpec.2
               (by rw [hd₀Eq]; exact hUatt key D_hi.source z_a hseenZ)
               (fun h1 => by rw [hd₀Eq]; exact hVatt h1 key D_hi.source z_a hseenZ)
-              (fun h2 => absurd h2 (by omega))
+              (fun h2 => absurd h2 (by have := t.isLt; simp only [Fin.val_castSucc]; omega))
           have hsymmEq : (site.chart D_hi.source).symm z_a = p := hz_eq
           change mixedRate.Pays site.amplitude site.δ tauₛ (t.val + 1)
             (((keyAttenWeight site keyOwner keyCenter keyScale key ((site.chart D_hi.source).symm z_a)) ^ P_mom / C_high) * fee_z) at hPaysAtt
@@ -1283,7 +1295,8 @@ theorem stage_band0_highOrder_attenuated_return_window
           refine ⟨D_hi.source, D_hi.domain, D_hi.samples, D_hi.body, fee_z, hgeom, ?_,
             fun h => False.elim (hs h), ?_⟩
           · intro _
-            rw [hepEq]
+            have hsingEq : ({(site.chart D_hi.source) p} : Set X) = {z_a} := congrArg singleton hepEq
+            rw [hsingEq]
             exact ⟨hd₀Eq ▸ hreAtt, hd₀Eq ▸ himAtt⟩
           · intro _ touched
             exact ⟨hmaskSupp touched, hPays, fun _ => hPaysAtt⟩
@@ -1297,11 +1310,12 @@ theorem stage_band0_highOrder_attenuated_return_window
               (by rw [hd₀Eq]; exact hMaskJet) hMaskSpec.2
               (by rw [hd₀Eq]; exact (hUatt key D_hi.source z_a hseenZ).to_observedVelocityWindow)
               (fun h1 => by rw [hd₀Eq]; exact (hVatt h1 key D_hi.source z_a hseenZ).to_observedVelocityWindow)
-              (fun h2 => absurd h2 (by omega))
+              (fun h2 => absurd h2 (by have := t.isLt; simp only [Fin.val_castSucc]; omega))
           refine ⟨D_hi.source, D_hi.domain, D_hi.samples, D_hi.body, fee_z, hgeom, ?_,
             fun h => False.elim (hs h), ?_⟩
           · intro _
-            rw [hepEq]
+            have hsingEq : ({(site.chart D_hi.source) p} : Set X) = {z_a} := congrArg singleton hepEq
+            rw [hsingEq]
             exact ⟨hd₀Eq ▸ hreU, hd₀Eq ▸ himU⟩
           · intro _ touched
             exact ⟨hmaskSupp touched, hPays, fun hk => False.elim (hkeyIn hk)⟩
@@ -1404,7 +1418,8 @@ theorem band0HighOrderAttenuatedRate_loss_le
         j β basis m₀ depthₛ ratesₛ pricesₛ (nativeGridCountRate «ι» n) t.castSucc]
       exact foldedPhysicalSeedRate_loss_le j N_in (quarticFeedbackSourceOrder m₀ depthₛ t.castSucc)
         cut_in (pricesₛ.mask t.castSucc) R_U R_V (ForcingSeedRate.fixed 0)
-        (bookₛ.2 0) (bookₛ.2 1) (bookₛ.2 2) t.castSucc rfl hRU hRV (fun h => absurd h (by omega))
+        (bookₛ.2 0) (bookₛ.2 1) (bookₛ.2 2) t.castSucc rfl hRU hRV
+          (fun h => absurd h (by have := t.isLt; simp only [Fin.val_castSucc]; omega))
     exact hIn.trans (le_add_of_nonneg_right bot_le)
   have hModeLe : modeRate.loss ≤ (bookₛ.2 t.succ).loss :=
     enlargedBand0HighOrderModeRate_loss_le (q := q) (t := t) j β basis site r m₀ rawRates cost
@@ -1664,7 +1679,8 @@ theorem stage_cross_highOrder_attenuated_return_window
         rw [hsymmEq] at hPaysAtt
         refine ⟨D_hi.source, D_hi.domain, D_hi.samples, D_hi.body, fee_z, hgeom, ?_, ?_⟩
         · intro _
-          rw [hepEq]
+          have hsingEq : ({(site.chart D_hi.source) p} : Set X) = {z_a} := congrArg singleton hepEq
+          rw [hsingEq]
           exact ⟨hfineEq ▸ hreAtt, hfineEq ▸ himAtt⟩
         · intro touched
           exact ⟨hmaskSupp touched, hPays, fun _ => hPaysAtt⟩
@@ -1681,7 +1697,8 @@ theorem stage_cross_highOrder_attenuated_return_window
             (fun h2 => absurd h2 (by decide))
         refine ⟨D_hi.source, D_hi.domain, D_hi.samples, D_hi.body, fee_z, hgeom, ?_, ?_⟩
         · intro _
-          rw [hepEq]
+          have hsingEq : ({(site.chart D_hi.source) p} : Set X) = {z_a} := congrArg singleton hepEq
+          rw [hsingEq]
           exact ⟨hfineEq ▸ hreU, hfineEq ▸ himU⟩
         · intro touched
           exact ⟨hmaskSupp touched, hPays, fun hk => False.elim (hkeyIn hk)⟩
@@ -1692,13 +1709,9 @@ theorem stage_cross_highOrder_attenuated_return_window
   have occupied (a) (ha : a ∈ active) : p ∈ (site.chart (owner a)).symm '' body a :=
     (Finset.mem_filter.mp ha).2
   have hcombEq : (zeroRate.times zeroRate).plus many_R = many_R := by
-    have hzero : ∀ r : ForcingSeedRate, (zeroRate.times zeroRate).plus r = r := by
-      intro r
-      cases r with
-      | mk c l =>
-        change (⟨(0 : ℝ≥0) * 0 + c, max ((0 : ℝ≥0) + 0) l⟩ : ForcingSeedRate) = ⟨c, l⟩
-        simp only [mul_zero, zero_add, max_eq_right bot_le]
-    exact hzero many_R
+    cases many_R with
+    | mk c l =>
+      ext <;> simp [zeroRate, ForcingSeedRate.times, ForcingSeedRate.plus]
   have spent : many_R.Pays site.amplitude site.δ tauₛ 2 (∑ a ∈ active, feeA a) := by
     rw [← hcombEq]
     exact history_fine_return_active (i := (1 : Fin 3)) site phase wave A_R.spectrum cover rooms overlap

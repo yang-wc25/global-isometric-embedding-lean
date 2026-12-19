@@ -202,6 +202,7 @@ theorem band0_coarse_return_slots
       ⟨sourceₛ.value_nonneg site.positive.le dp.le _ _, le_rfl⟩
     have proportional : f ≤ sourceₛ.value site.amplitude site.δ tauₛ t.val *
         offerₛ.2.value site.amplitude site.δ 0 1 := by
+      dsimp only [sourceₛ, bookₛ]
       rw [prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
         j β basis m₀ depthₛ ratesₛ pricesₛ (nativeGridCountRate «ι» n) t.castSucc]
       exact bound
@@ -377,12 +378,14 @@ theorem enlarged_band0_coarse_return_read
           (WeightCarrierTable.integer A.output.weight A.output.label (live.phase owner) (live.wavelength owner))
           e x (some a)).1) pay := by
         have h := first.change_width (v := d₀) below Subset.rfl Subset.rfl
-        simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h
+        rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h
+        exact h
       have hsecondN : ForcingJet N d₀ D₀ B₀ (fun x => (fullIntegerVelocityOperators
           (WeightCarrierTable.integer A.output.weight A.output.label (live.phase owner) (live.wavelength owner))
           e x (some a)).2) pay := by
         have h := second.change_width (v := d₀) below Subset.rfl Subset.rfl
-        simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h
+        rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h
+        exact h
       refine ⟨owner, D₀, B₀, body, pay,
         ⟨⟨op, inter_subset_left, inside, target, (Set.image_mono inter_subset_left).trans window⟩, supported⟩,
         ⟨hfirstN, hsecondN⟩, ?_, fun h => False.elim (Nat.not_succ_le_self 1 (h.trans hs))⟩
@@ -614,19 +617,22 @@ theorem enlarged_zeroMean_stage1_return_window
         exact ⟨x, ⟨hx, hy⟩, rfl⟩
       have hamount : (u : ℝ) ^ 3 * f ≤ src₁.value site.amplitude site.δ (samp.β + samp.η) 1 *
           site.amplitude ^ (-(growth₁ : ℝ) * (samp.β + samp.η)) * (fixed₁ : ℝ) := by
-        simpa only [hparEq, hsrcPos] using amount
+        rw [hparEq, hsrcPos] at amount
+        exact amount
       obtain ⟨pay, first, second, spent⟩ :=
         band0_highOrder_home site.positive hδPos hd₀SqPos hδLe span src₁ fixed₁ growth₁ re im hamount
       have hfirstN : ForcingJet N d₀ D₀ B₀ (fun x => (fullIntegerVelocityOperators
           (WeightCarrierTable.integer A₁.output.weight A₁.output.label (live.phase owner) (live.wavelength owner))
           e x (some a)).1) pay := by
         have h := first.change_width (v := d₀) hbelow Subset.rfl Subset.rfl
-        simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h
+        rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h
+        exact h
       have hsecondN : ForcingJet N d₀ D₀ B₀ (fun x => (fullIntegerVelocityOperators
           (WeightCarrierTable.integer A₁.output.weight A₁.output.label (live.phase owner) (live.wavelength owner))
           e x (some a)).2) pay := by
         have h := second.change_width (v := d₀) hbelow Subset.rfl Subset.rfl
-        simpa only [div_self d₀.property.ne', max_self, one_pow, one_mul] using h
+        rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h
+        exact h
       refine ⟨owner, D₀, B₀, body, pay,
         ⟨⟨op, inter_subset_left, inside, target, (Set.image_mono inter_subset_left).trans window⟩, supported⟩,
         ⟨hfirstN, hsecondN⟩, ?_, fun h => False.elim (Nat.not_succ_le_self 1 (h.trans hs))⟩
@@ -635,11 +641,14 @@ theorem enlarged_zeroMean_stage1_return_window
       have present : p ∈ held := by rw [← eq]; exact hx.2
       have hball' : site.chart (A₁.spectrum.origin c) p ∈
           closedBall (nativeGridCenter (origin (A₁.spectrum.origin c)) mesh (idx c)) rad := by
-        simpa only [hparEq] using ball p present
+        have hb := ball p present
+        rw [hparEq] at hb
+        exact hb
       exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, active, hball'⟩, spent⟩
     · obtain ⟨o, D₀, S₀, B₀, f, geo, supp, mask, paid, rows⟩ := hmixed a (Nat.lt_of_not_ge hs)
       have hpaid' : (src₁.times offer₁.2).Pays site.amplitude site.δ (samp.β + samp.η) 2 f := by
-        simpa only [hparEq, hsrcPos, hofferEq] using paid
+        rw [hparEq, hsrcPos, hofferEq] at paid
+        exact paid
       exact ⟨o, D₀, S₀, B₀, f, ⟨geo, supp⟩, rows,
         fun h => False.elim (hs h), fun _ h => ⟨mask h, hpaid'⟩⟩
   choose owner domain samples body feeA rows using per
@@ -659,9 +668,8 @@ theorem enlarged_zeroMean_stage1_return_window
   have hzeroMean : A₁.output.weight.mean = 0 := by
     change (finiteNormalMean Finset.univ A₁.mean.summands).field = 0
     ext x
-    change (∑ u : Fin A₁.mean.count, (A₁.mean.summands u).field x) = 0
-    have hEmpty : IsEmpty (Fin A₁.mean.count) := ⟨fun u => absurd (hcount ▸ u.isLt) (Nat.not_lt_zero _)⟩
-    simp
+    change (∑ u ∈ (Finset.univ : Finset (Fin A₁.mean.count)), (A₁.mean.summands u).field x) = 0
+    exact Finset.sum_eq_zero (fun u _ => False.elim (Nat.not_lt_zero _ (hcount ▸ u.isLt)))
   have hzeroPays : (K_unpad.mean 1).Pays site.amplitude site.δ (samp.β + samp.η) 2 0 :=
     ⟨le_rfl, (K_unpad.mean 1).value_nonneg site.positive.le hδPos.le _ _⟩
   have hzeroJets : ∀ l ≤ N, (d₀ : ℝ) ^ l *
@@ -713,34 +721,39 @@ theorem physicalGridPartition_in_chart
     (physicalGridMask_tsupport L.atlas L.center L.scale origin mesh c.val.1 c.val.2 hx)
 
 theorem hasLetterOrder_mono {κ : Type*} [DecidableEq κ] {W : MixedPhysicalWeight κ n M}
-    {k₁ k₂ : ℕ} (h : W.hasLetterOrder k₁) (hle : k₁ ≤ k₂) : W.hasLetterOrder k₂ :=
-  fun a => (h a).trans (Nat.cast_le.mpr hle)
+    {k₁ k₂ : ℕ} (h : W.hasLetterOrder k₁) (hle : k₁ ≤ k₂) : W.hasLetterOrder k₂ := by
+  intro a
+  obtain ⟨P, word⟩ := h a
+  refine ⟨P, ?_⟩
+  have hadd := integerPrimaryWords_add word (integerPrimaryWords_zero_mem P (k₂ - k₁))
+  rw [add_zero, Nat.add_sub_of_le hle] at hadd
+  exact hadd
 
 theorem hasLetterOrder_append_mono {κ : Type*} [DecidableEq κ] {W₁ W₂ : MixedPhysicalWeight κ n M}
     {k₁ k₂ k : ℕ} (h₁ : W₁.hasLetterOrder k₁) (h₂ : W₂.hasLetterOrder k₂)
-    (hle₁ : k₁ ≤ k) (hle₂ : k₂ ≤ k) : (appendMixedWeight W₁ W₂).hasLetterOrder k := by
-  intro a
-  dsimp only [appendMixedWeight, QuarticWeight.append]
-  cases e : finSumFinEquiv.symm a with
-  | inl a₁ => exact (h₁ a₁).trans (Nat.cast_le.mpr hle₁)
-  | inr a₂ => exact (h₂ a₂).trans (Nat.cast_le.mpr hle₂)
+    (hle₁ : k₁ ≤ k) (hle₂ : k₂ ≤ k) : (appendMixedWeight W₁ W₂).hasLetterOrder k :=
+  (MixedPhysicalWeight.order_and_letters_of_sum W₁ W₂ (appendMixedWeight W₁ W₂)
+    (hasLetterOrder_mono h₁ hle₁) (hasLetterOrder_mono h₂ hle₂)
+    finSumFinEquiv.symm (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)).1
 
 theorem hasOnlyLeftLabels_of_stage_palette
     {L : MixedPhysicalSite Reg «ι» n M} {U V Z : Weight} {i : Fin 3}
     (G : RegisteredGridSpectrum L U V Z i Cut)
     (hpalLeft : ∀ c, ∀ l ∈ G.palette c, ∃ k, l = Sum.inl k)
-    (W : Weight) (hlab : W.label = mixedGridLabel G.labels) :
+    (W : Weight) (hcnt : W.weight.count = G.count)
+    (hlab : ∀ a : Fin W.weight.count, W.label a = mixedGridLabel G.labels ⟨a.val, hcnt ▸ a.isLt⟩) :
     Neon2TwoScale.HasOnlyLeftLabels W := by
   intro a k
-  have hsel : mixedGridLabel G.labels a ∈
-      selectedReturnWordSet (G.palette (mixedGridCell G.labels a)) (i.val + 2)
-        (G.body (mixedGridCell G.labels a)) (L.forcing U V Z i (G.origin (mixedGridCell G.labels a))) :=
-    (mixedGridIndex G.labels a).2.property
+  let a' : Fin G.count := ⟨a.val, hcnt ▸ a.isLt⟩
+  have hsel : mixedGridLabel G.labels a' ∈
+      selectedReturnWordSet (G.palette (mixedGridCell G.labels a')) (i.val + 2)
+        (G.body (mixedGridCell G.labels a')) (L.forcing U V Z i (G.origin (mixedGridCell G.labels a'))) :=
+    (mixedGridIndex G.labels a').2.property
   have hsupp := (selectedReturnWordSet_spec hsel).2.1
-  rw [hlab]
+  rw [hlab a]
   by_contra hne
-  have hmem : Sum.inr k ∈ (mixedGridLabel G.labels a).support := Finsupp.mem_support_iff.mpr hne
-  obtain ⟨k', hk'⟩ := hpalLeft (mixedGridCell G.labels a) (Sum.inr k) (hsupp hmem)
+  have hmem : Sum.inr k ∈ (mixedGridLabel G.labels a').support := Finsupp.mem_support_iff.mpr hne
+  obtain ⟨k', hk'⟩ := hpalLeft (mixedGridCell G.labels a') (Sum.inr k) (hsupp hmem)
   exact Sum.inr_ne_inl hk'
 
 theorem occupiedLetters_left_of_hasOnlyLeftLabels {W : Weight}
@@ -1072,16 +1085,16 @@ private lemma tb_band0_multiReceipts_of_split_germ
     (fun a ha => (hblanks a ha).1) (fun a ha => (hblanks a ha).2.2.2.1) (fun a ha => (hblanks a ha).2.2.2.2.2)
     N_src P₁ P₂ P₃ tauₛ
     (fun a z hz => by
-      have hposEq : (⟨Real.sqrt (site.amplitude ^ e),
-          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
+      have hposEq : (⟨Real.sqrt (live.amplitude ^ e),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos live.positive _)⟩ : Pos) = coarse :=
         Subtype.ext hcoarseEq.symm
       rw [hposEq]; exact hvelU a z hz)
     (fun ht a z hz => by
-      have hposEq : (⟨Real.sqrt (site.amplitude ^ e),
-          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
+      have hposEq : (⟨Real.sqrt (live.amplitude ^ e),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos live.positive _)⟩ : Pos) = coarse :=
         Subtype.ext hcoarseEq.symm
       rw [hposEq]; exact hvelV ht a z hz)
-    (fun ht => by omega)
+    (fun ht => by have := t.isLt; simp only [Fin.val_castSucc] at ht; omega)
   have htrans : ∀ (G' : RegisteredGridSpectrum live U V Z t.castSucc Cut), G' = G →
       ∀ a : Fin G'.count, 2 ≤ (mixedGridLabel G'.labels a).support.card →
         let base := mixedGridWord live G'.labels G'.origin geom a
@@ -1278,14 +1291,14 @@ private theorem tb_stage0_split_and_velocities
     · have hlow₀ : ∀ a, 2 ≤ (mixedGridLabel G₀.labels a).support.card →
           (ratesₛ 0).words j β basis ({(mixedGridWord live_L G₀.labels G₀.origin geom₀ a).blank with seed := 1})
             (site.chart (mixedGridWord live_L G₀.labels G₀.origin geom₀ a).source) site.G site.slope site.amplitude order₀ :=
-        fun a ha => (hmixed₀ a ha).1.lower (le_max_left order₀ J₂₀)
+        fun a ha => MixedInverseRates.words_lower (ratesₛ 0) (le_max_left order₀ J₂₀) (hmixed₀ a ha).1
       have hpts₀ := twoBand_tables_of_words (q := q) j β basis G₀ origin coarse idx
         hbody₀ hmask₀ e hmeshSize hfitsCoarse geom₀ (ratesₛ 0) order₀
         hlow₀ (fun a ha => (hmixed₀ a ha).2.2.2.2.1) (fun a ha => (hmixed₀ a ha).2.2.2.2.2.2)
         order₀ ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) τ
         (fun a z hz => by
-          have hposEq : (⟨Real.sqrt (site.amplitude ^ e),
-              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
+          have hposEq : (⟨Real.sqrt (live_L.amplitude ^ e),
+              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos live_L.positive _)⟩ : Pos) = coarse :=
             Subtype.ext hcoarseEq.symm
           rw [hposEq]; exact hvelU₀_K1p a z hz)
         (fun h => by omega) (fun h => by omega)
@@ -1295,7 +1308,7 @@ private theorem tb_stage0_split_and_velocities
           mean₀ hmove0 herr0 pkg₀.harm pkg₀.p pkg₀.hsingle pkg₀.hbill coverXP_L hrooms₀ hmany
           (by rw [hparK1p]; exact hloss)
           (cap := cap) (u := 1) le_rfl hGate hQuote (by rw [hparK1p]; exact hwidth) fraction hsmall hov₀
-          hlow₀ (fun a ha => (hmixed₀ a ha).2.1) (by simpa only [hparK1p] using hpts₀)
+          hlow₀ (fun a ha => (hmixed₀ a ha).2.1) (by rw [hparK1p]; exact hpts₀)
           (fun a ha => (hmixed₀ a ha).2.2.1) (fun a ha => (hmixed₀ a ha).2.2.2.1)
           (fun a ha => Or.inl (hmixed₀ a ha).2.2.2.2.1)
           (fun a ha => by rw [hparK1p]; exact (hmixed₀ a ha).2.2.2.2.2.1)
@@ -1304,10 +1317,10 @@ private theorem tb_stage0_split_and_velocities
         refine tb_band0_multiReceipts_of_split_germ (q := q) (t := (0 : Fin 2)) j β basis A₀ G₀ hspec
           geom₀ origin coarse idx hbody₀ hmask₀ hmeshSize J₂₁ P₁_J₂₀ ((bookOf K₁p).2 1) ((bookOf K₁p).2 2)
           (by rw [hparK1p]; exact hwidth) hgain0Cap hcoarseEq
-          (fun a ha => ⟨(hmixed₀ a ha).1.lower (le_max_right order₀ J₂₀), (hmixed₀ a ha).2.1,
+          (fun a ha => ⟨MixedInverseRates.words_lower (ratesₛ 0) (le_max_right order₀ J₂₀) (hmixed₀ a ha).1, (hmixed₀ a ha).2.1,
             (hmixed₀ a ha).2.2.2.1, (hmixed₀ a ha).2.2.2.2.1,
             by rw [hparK1p]; exact (hmixed₀ a ha).2.2.2.2.2.1, (hmixed₀ a ha).2.2.2.2.2.2⟩)
-          (by simpa only [hparK1p] using hvelU_J₂₀) (fun h => by omega)
+          (by rw [hparK1p]; exact hvelU_J₂₀) (fun h => by omega)
           (fun a ha => ⟨(hslots a ha).1, (hslots a ha).2.1⟩)
       have htransStd : ∀ (G' : RegisteredGridSpectrum live_L U U U 0 Cut), G' = G₀ →
           ∀ a : Fin G'.count, 2 ≤ (mixedGridLabel G'.labels a).support.card →
@@ -1324,11 +1337,11 @@ private theorem tb_stage0_split_and_velocities
       refine ⟨A₀, hspec, hmean, hord, hcar win₀ hpartWin₀ pkg₀.hwin, hret,
         Or.inr ⟨geom₀, fun a ha => ?_⟩, hmultiJ₂₁⟩
       have hs := hslots a ha
-      exact ⟨htransStd A₀.spectrum hspec a ha, hs.1, by simpa only [hparK1p] using hs.2.2⟩
+      exact ⟨htransStd A₀.spectrum hspec a ha, hs.1, by have h22 := hs.2.2; rw [hparK1p] at h22; exact h22⟩
   obtain ⟨A₀, hA₀spec, hA₀mean, hA₀ord, hA₀car, hret₀, hactual₀, hmultiJ₂₁⟩ := hA₀pack
   have hparK1p : pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas win r m₀ rawRates K₁p = samp := hparEq.1
   have hleftY : Neon2TwoScale.HasOnlyLeftLabels A₀.output := by
-    refine hasOnlyLeftLabels_of_stage_palette A₀.spectrum ?_ A₀.output rfl
+    refine hasOnlyLeftLabels_of_stage_palette A₀.spectrum ?_ A₀.output rfl (fun _ => rfl)
     rw [hA₀spec]
     intro c l hl
     rw [hpal₀ c] at hl
@@ -1352,9 +1365,12 @@ private theorem tb_stage0_split_and_velocities
               (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
                 (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesOf K₁p).det 0)).2)))) =
       (bookOf middle₁).2 1 := by
-    have hmidEq : (bookOf (historyFineReturnBook K₁p 0 extra₀)).2 1 = (bookOf middle₁).2 1 := hearly.2.2.2.2.2.1
-    rw [← hmidEq]
-    exact (hbookUp₀.2.2.2 hloss₀).symm
+    have h1 := (hbookUp₀.2.2.2 hloss₀).symm
+    have hchartEq : (pricesOf K₁p).chart 0 = (pricesOf cost₁).chart 0 := rfl
+    have hextraEq : (pricesOf K₁p).chart 0 * (cellCount₀.times rate₀).coefficient = extra₀ := by
+      dsimp only [extra₀]; rw [hchartEq]
+    rw [hextraEq] at h1
+    exact h1.trans hearly.2.2.2.2.2.1
   have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ e),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
     Subtype.ext hcoarseEq.symm
@@ -1364,10 +1380,12 @@ private theorem tb_stage0_split_and_velocities
           ((bookOf middle₁).2 1) τ 1 z := by
     intro a z hz
     have hraw := enlarged_band0_coarse_return_read (q := q) (t := (0 : Fin 2)) j β basis site φ_L tune_L
-      r m₀ rawRates K₁p A₀ (by simpa only [hparK1p] using hactual₀) coverXP_L hroomsA₀ hovA₀ hmany
+      r m₀ rawRates K₁p A₀ (by rw [hparK1p]; exact hactual₀) coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
       (by rw [hparK1p]; exact hwidth) R_harm fixed₀ twoBandDrivenGrowth hrecStd₀ k hk a z hz
-    simpa only [hparK1p, hcoarsePos, hfeeEq₀] using hraw
+    dsimp only at hraw
+    rw [hparK1p, hcoarsePos, hfeeEq₀] at hraw
+    exact hraw
   have hvelY₁_d0 := hvelY_k 1 (by decide)
   have hvelY₂_fine : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₀.output a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z :=
@@ -1608,19 +1626,19 @@ private theorem tb_stage1_split_and_velocities
     · have hlow₁ : ∀ a, 2 ≤ (mixedGridLabel G₁.labels a).support.card →
           (ratesₛ 1).words j β basis ({(mixedGridWord live_L G₁.labels G₁.origin geom₁ a).blank with seed := 1})
             (site.chart (mixedGridWord live_L G₁.labels G₁.origin geom₁ a).source) site.G site.slope site.amplitude order₁ :=
-        fun a ha => (hmixed₁ a ha).1.lower (le_max_left order₁ J₂₁)
+        fun a ha => MixedInverseRates.words_lower (ratesₛ 1) (le_max_left order₁ J₂₁) (hmixed₁ a ha).1
       have hpts₁ := twoBand_tables_of_words (q := q) j β basis G₁ origin coarse idx
         hbody₁ hmask₁ e hmeshSize hfitsCoarse geom₁ (ratesₛ 1) order₁
         hlow₁ (fun a ha => (hmixed₁ a ha).2.2.2.2.1) (fun a ha => (hmixed₁ a ha).2.2.2.2.2.2)
         order₁ ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ
         (fun a z hz => by
-          have hposEq : (⟨Real.sqrt (site.amplitude ^ e),
-              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
+          have hposEq : (⟨Real.sqrt (live_L.amplitude ^ e),
+              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos live_L.positive _)⟩ : Pos) = coarse :=
             Subtype.ext hcoarseEq.symm
           rw [hposEq]; exact hvelU₁_mid1p a z hz)
         (fun _ a z hz => by
-          have hposEq : (⟨Real.sqrt (site.amplitude ^ e),
-              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
+          have hposEq : (⟨Real.sqrt (live_L.amplitude ^ e),
+              Real.sqrt_pos.mpr (Real.rpow_pos_of_pos live_L.positive _)⟩ : Pos) = coarse :=
             Subtype.ext hcoarseEq.symm
           rw [hposEq]; exact hvelY₁_mid1p a z hz)
         (fun h => by omega)
@@ -1629,7 +1647,7 @@ private theorem tb_stage1_split_and_velocities
           mean₁ hmove1 herr1 pkg₁.harm pkg₁.p pkg₁.hsingle pkg₁.hbill coverXP_L hrooms₁ hmany
           (by rw [hparMid]; exact hloss)
           (cap := cap) (u := 1) le_rfl hGate hQuote (by rw [hparMid]; exact hwidth) fraction hsmall hov₁
-          hlow₁ (fun a ha => (hmixed₁ a ha).2.1) (by simpa only [hparMid] using hpts₁)
+          hlow₁ (fun a ha => (hmixed₁ a ha).2.1) (by rw [hparMid]; exact hpts₁)
           (fun a ha => (hmixed₁ a ha).2.2.1) (fun a ha => (hmixed₁ a ha).2.2.2.1)
           (fun a ha => Or.inl (hmixed₁ a ha).2.2.2.2.1)
           (fun a ha => by rw [hparMid]; exact (hmixed₁ a ha).2.2.2.2.2.1)
@@ -1639,10 +1657,10 @@ private theorem tb_stage1_split_and_velocities
         refine tb_band0_multiReceipts_of_split_germ (q := q) (t := (1 : Fin 2)) j β basis A₁ G₁ hspec
           geom₁ origin coarse idx hbody₁ hmask₁ hmeshSize J₂ P₁_J₂₀ P₂_J₂₁ ((bookOf mid₁p).2 2)
           (by rw [hparMid]; exact hwidth) hgain1Cap hcoarseEq
-          (fun a ha => ⟨(hmixed₁ a ha).1.lower (le_max_right order₁ J₂₁), (hmixed₁ a ha).2.1,
+          (fun a ha => ⟨MixedInverseRates.words_lower (ratesₛ 1) (le_max_right order₁ J₂₁) (hmixed₁ a ha).1, (hmixed₁ a ha).2.1,
             (hmixed₁ a ha).2.2.2.1, (hmixed₁ a ha).2.2.2.2.1,
             by rw [hparMid]; exact (hmixed₁ a ha).2.2.2.2.2.1, (hmixed₁ a ha).2.2.2.2.2.2⟩)
-          (by simpa only [hparMid] using hvelU_J₂₁) (fun _ => by simpa only [hparMid] using hvelY_J₂₁)
+          (by rw [hparMid]; exact hvelU_J₂₁) (fun _ => by rw [hparMid]; exact hvelY_J₂₁)
           (fun a ha => ⟨(hslots a ha).1, (hslots a ha).2.1⟩)
       have htransStd : ∀ (G' : RegisteredGridSpectrum live_L U A₀.output U 1 Cut), G' = G₁ →
           ∀ a : Fin G'.count, 2 ≤ (mixedGridLabel G'.labels a).support.card →
@@ -1659,10 +1677,10 @@ private theorem tb_stage1_split_and_velocities
       refine ⟨A₁, hspec, hcnt, hord, hcar win₀ hpartWin₁ pkg₁.hwin, hret,
         Or.inr ⟨geom₁, fun a ha => ?_⟩, hmultiJ₂⟩
       have hs := hslots a ha
-      exact ⟨htransStd A₁.spectrum hspec a ha, hs.1, by simpa only [hparMid] using hs.2.2⟩
+      exact ⟨htransStd A₁.spectrum hspec a ha, hs.1, by have h22 := hs.2.2; rw [hparMid] at h22; exact h22⟩
   obtain ⟨A₁, hA₁spec, hA₁cnt, hA₁ord, hA₁car, hret₁, hactual₁, hmultiJ₂⟩ := hA₁pack
   have hleftZ : Neon2TwoScale.HasOnlyLeftLabels A₁.output := by
-    refine hasOnlyLeftLabels_of_stage_palette A₁.spectrum ?_ A₁.output rfl
+    refine hasOnlyLeftLabels_of_stage_palette A₁.spectrum ?_ A₁.output rfl (fun _ => rfl)
     rw [hA₁spec]
     intro c l hl
     rw [hpal₁ c, Finset.mem_union] at hl
@@ -1823,6 +1841,40 @@ private theorem tb_stage2_split_enlarged
       (fun a ha => Or.inr (hmixed₂ a ha).2.2.2.2.1) (fun a ha => (hmixed₂ a ha).2.2.2.2.2.1)
     exact ⟨A_U4⟩
 
+/-- Concrete pre-state base book `NativeGridSeedCosts` satisfying ALL two-tier book invariants
+unconditionally (`hzero`, `hinit`, `hreserve`, `hmove*`, `herr*`, `hdet*`). Defined locally here
+to avoid importing `Neon2TwoTierAtomicClosure` (and its `Coefficients/` cone). -/
+def twoTierBaseCost (n r m₀ : ℕ) (C_prim C_cnt L_cnt C_mean0 : ℝ≥0)
+    (fee : ℝ) (hfee : 1 ≤ fee) : NativeGridSeedCosts where
+  mask := fun _ => ForcingSeedRate.fixed 1
+  primary := ⟨C_prim, L_cnt + ((quarticFeedbackOrder m₀ (nativeGridFeedbackDepth n r) : ℕ) : ℝ≥0)⟩
+  primaryCount := ⟨C_cnt, L_cnt⟩
+  mean := fun t =>
+    if t = 0 then ⟨C_mean0, 0⟩
+    else ⟨1, ((8 * (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) 0 + 3) : ℕ) : ℝ≥0)⟩
+  chart := fun _ => 1
+  determinant := fun _ => ⟨2 * fee, by linarith⟩
+  meanMovement := fun _ => 3
+  meanError := fun _ => 3
+
+theorem twoTierBaseCost_invariants (n r m₀ : ℕ) (C_prim C_cnt L_cnt C_mean0 : ℝ≥0)
+    (fee : ℝ) (hfee : 1 ≤ fee) :
+    let K := twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee
+    let depthₛ := nativeGridFeedbackDepth n r
+    (K.mean 0).loss = 0 ∧
+    K.primary.loss = K.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0) ∧
+    ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (K.mean 1).loss ∧
+    (∀ i : Fin 3, (K.meanMovement i : ℝ) = 3) ∧
+    (∀ i : Fin 3, (K.meanError i : ℝ) = 3) ∧
+    (∀ i : Fin 3, 2 * fee ≤ (K.det i : ℝ)) := by
+  intro K depthₛ
+  refine ⟨rfl, rfl, ?_, fun _ => by norm_num [K, twoTierBaseCost],
+    fun _ => by norm_num [K, twoTierBaseCost], fun _ => le_rfl⟩
+  change ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤
+    ((if (1 : Fin 2) = 0 then _ else _ : ForcingSeedRate)).loss
+  simp only [show (1 : Fin 2) ≠ 0 by decide, ite_false]
+  exact le_rfl
+
 /-- **Complete Enlarged-Room Two-Band Driven Closure**:
 Takes Band-0 `U` (Stage 0) + Band-0 `x = e` carriers (high order `max order_i J₂_i`)
 + enlarged-room single-letter harmonic stages (`EnlargedBand0ReceiptStage` at Stages 0–1,
@@ -1917,8 +1969,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
           (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1)) →
       (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow U a order₀ coarse ((bookOf cost₁).2 0) τ 0 z) →
       (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow U a J₂₀ coarse P₁_J₂₀ τ 0 z) →
-      ∀ (CU CP LU LP C L' : ℝ≥0),
-        coverU.countRate ≤ C → coverU.loss ≤ L' →
+      ∀ (CU CP LU LP C L' : ℝ≥0)
+        (hCU : coverU.countRate ≤ C) (hLU : coverU.loss ≤ L'),
         CU + CP ≤ C → LU ≤ L' → LP ≤ L' →
         C ≤ C_cnt → (L' : ℝ) ≤ (L_cnt : ℝ) * τ →
         -- Stage-0 mean data (`K₁p`) + arbitrary-order `J₂₁` mean derivative bound
@@ -1935,7 +1987,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
           let part := physicalGridPartition A site.center site.scale origin coarse box enough
           let G₀ := secondPriceGrid live_L U coverU (fun c : Cuts => c.val.1) part
             (physicalGridPartition_in_chart live_L origin coarse box enough)
-          let coverXP_L := enlargePrimaryCover live_L coverU C L' ‹coverU.countRate ≤ C› ‹coverU.loss ≤ L'›
+          let coverXP_L := enlargePrimaryCover live_L coverU C L' hCU hLU
           let win₀ : Cuts → Set M := fun c =>
             { y : M | y ∈ (site.chart c.val.1).source ∧
               site.chart c.val.1 y ∈ closedBall (nativeGridCenter (origin c.val.1) coarse c.val.2)
@@ -1971,7 +2023,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
             (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow Y_w a J₂₁ coarse P₂_J₂₁ τ 1 z) →
             let G₁ := thirdPriceGrid live_L U Y_w coverU hYord (fun c : Cuts => c.val.1) part
               (physicalGridPartition_in_chart live_L origin coarse box enough)
-            let coverXP_L := enlargePrimaryCover live_L coverU C L' ‹coverU.countRate ≤ C› ‹coverU.loss ≤ L'›
+            let coverXP_L := enlargePrimaryCover live_L coverU C L' hCU hLU
             roomPaletteBound site φ_L tune_L G₁ coverXP_L ∧
             (∀ c : Cuts,
               let z := nativeGridCenter (origin c.val.1) coarse c.val.2
@@ -2076,7 +2128,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
                     let G₂ := fourthPriceGrid live_both U V₂ Z₂ coverU_both hV₂ord hZ₂ord
                       (fun c : Cuts => c.val.1) part
                       (physicalGridPartition_in_chart live_both origin coarse box enough)
-                    let coverXP_both := enlargePrimaryCover live_both coverU_both C L' ‹coverU.countRate ≤ C› ‹coverU.loss ≤ L'›
+                    let coverXP_both := enlargePrimaryCover live_both coverU_both C L' hCU hLU
                     roomPaletteBound site φ_both tune_both G₂ coverXP_both ∧
                     (∀ c : Cuts,
                       let z := nativeGridCenter (origin c.val.1) coarse c.val.2
