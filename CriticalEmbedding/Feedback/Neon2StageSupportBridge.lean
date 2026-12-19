@@ -419,31 +419,34 @@ theorem keyCenteredSupport_of_stage_decomp
     have heq : R_in_c * sc + R_in_c * sc = (R_in_c + R_in_c) * (coarse : ℝ) * site.amplitude ^ (-β) := by
       dsimp only [sc]; ring
     rw [heq]; exact hCollar2In
-  refine keyCenteredSupport_of_single_and_multi site keyOwner keyCenter
-    (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)) W hSingle ?_
-  intro a ha key hkey
-  obtain ⟨cell, hpal, hsupp⟩ := hMulti a ha
-  have hPartEq : tsupport (G.partition cell) =
-      tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)) := by
-    rw [← hmask cell]
-  have hHitMask : ∃ p₀ ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)),
-      p₀ ∈ (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_in_c * sc) := by
-    simpa only [sc, mul_assoc, ← hPartEq] using hPalHit cell key (hpal hkey)
-  have hTgt : Metric.closedBall (keyCenter key) (R_in_c * sc) ⊆ (site.chart (keyOwner key)).target := by
-    simpa only [sc, mul_assoc] using hRinTgt key
-  have hWin : (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_in_c * sc) ⊆
-      site.window (keyOwner key) := by
-    simpa only [sc, mul_assoc] using hRinWin key
-  obtain ⟨hsrc, hball, _⟩ := cell_hit_support_and_grid_ball site origin coarse (G.origin cell) (keyOwner key)
-    (cellIdx cell) (keyCenter key) (R_in_c * sc) (R_in_c * sc) hAcmp hCmp hcarry
-    hTgt hWin hTgt hCollarCell hCollarSum hHitMask
-  intro y hy
-  have hyMask : y ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse
-      (G.origin cell) (cellIdx cell)) := by
-    rw [← hPartEq]; exact hsupp hy
-  refine ⟨site.chart (keyOwner key) y, ?_, (site.chart (keyOwner key)).left_inv (hsrc hyMask)⟩
-  refine Metric.closedBall_subset_closedBall ?_ (hball ⟨y, hyMask, rfl⟩)
-  simpa only [sc, mul_assoc] using hballRad
+  have hCell : ∀ (cell : Cut) (key : Reg), key ∈ G.palette cell →
+      tsupport (G.partition cell : M → ℝ) ⊆
+        (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)) := by
+    intro cell key hkey
+    have hPartEq : tsupport (G.partition cell) =
+        tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)) := by
+      rw [← hmask cell]
+    have hHitMask : ∃ p₀ ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)),
+        p₀ ∈ (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_in_c * sc) := by
+      simpa only [sc, mul_assoc, ← hPartEq] using hPalHit cell key hkey
+    have hTgt : Metric.closedBall (keyCenter key) (R_in_c * sc) ⊆ (site.chart (keyOwner key)).target := by
+      simpa only [sc, mul_assoc] using hRinTgt key
+    have hWin : (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_in_c * sc) ⊆
+        site.window (keyOwner key) := by
+      simpa only [sc, mul_assoc] using hRinWin key
+    obtain ⟨hsrc, hball, _⟩ := cell_hit_support_and_grid_ball site origin coarse (G.origin cell) (keyOwner key)
+      (cellIdx cell) (keyCenter key) (R_in_c * sc) (R_in_c * sc) hAcmp hCmp hcarry
+      hTgt hWin hTgt hCollarCell hCollarSum hHitMask
+    intro y hy
+    have hyMask : y ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse
+        (G.origin cell) (cellIdx cell)) := by
+      rw [← hPartEq]; exact hy
+    refine ⟨site.chart (keyOwner key) y, ?_, (site.chart (keyOwner key)).left_inv (hsrc hyMask)⟩
+    refine Metric.closedBall_subset_closedBall ?_ (hball ⟨y, hyMask, rfl⟩)
+    simpa only [sc, mul_assoc] using hballRad
+  simpa only [max_self] using keyCenteredSupport_of_single_and_multi site keyOwner keyCenter
+    (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)) (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)) W
+    (fun c => (G.partition c : M → ℝ)) G.palette hSingle hMulti hCell
 
 end SingleLetterRoomGeometry
 
