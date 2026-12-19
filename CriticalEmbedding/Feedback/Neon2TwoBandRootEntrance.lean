@@ -441,7 +441,6 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (_hellipFout : CurrentPhysicalEllipticity g Fout)
               {eScale : {v : ℝ // 0 < v}} (hsmallE : (eScale : ℝ) ≤ 1)
               {μ : ℝ} (hμ : 0 < μ) (hμ1 : μ ≤ 1)
-              {H₂ : ℝ} (_hH₂ : 0 < H₂)
               {initial : ℕ → ℝ} (_hinitPos : ∀ k, 0 < initial k)
               {rowCost inverseCost slow jointCost R_row₂ slowFee₂ jointFee₂ : ℕ → ℝ}
               (_hrow0 : rowCost 0 = max 1 (tolerance + quote.Kfast + quote.η))
@@ -488,7 +487,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                 (stage = 0 → ∀ i z, z ∈ atlas.observationSet centers eScale i → ∀ k ≤ J₂ 0 + 2,
                   ‖iteratedFDeriv ℝ (k + 2)
                     (nativePosition (Fout ∘ ((atlas.chart i).symm : E n → M)) (centers i) eScale) z‖ ≤
-                    μ * (early₂ + 1 + if k = 0 then H₂ else 1)) →
+                    early₂ + 2) →
                 (∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
                   let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
                     hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave
@@ -796,14 +795,15 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   -- Intersect ratio and amplitude ceilings so ONE single `(τ, tSched, A, fee, η, u, pl)` serves BOTH bands!
   obtain ⟨τ, hτ, hτCap, tSched, htSched, maxA, hmaxA, hAmax, fee, hfee, pick⟩ :=
     priced₁ (min 1 rmax₂) (lt_min zero_lt_one hrmax₂)
-      (min 1 (min maxμ₁ (min maxμ₂ amax₂))) (lt_min zero_lt_one (lt_min hmaxμ₁ (lt_min hmaxμ₂ hamax₂)))
+      (min 1 (min maxμ₁ (min maxμ₂ (min amax₂ (1 / H₂)))))
+      (lt_min zero_lt_one (lt_min hmaxμ₁ (lt_min hmaxμ₂ (lt_min hamax₂ (one_div_pos.mpr hH₂)))))
   obtain ⟨η, hη, u, pl, receipt₁⟩ := pick (maxA / 2) ⟨half_pos hmaxA, half_lt_self hmaxA⟩
   have hRatioPos : 0 < totalRatio τ tSched := mul_pos hτ.1 (Finset.prod_pos (fun i _ => (htSched i).1))
   have hRatioOne : totalRatio τ tSched ≤ 1 :=
     (mul_le_of_le_one_right hτ.1.le
       (Finset.prod_le_one₀ (fun j _ => (htSched j).1.le) (fun j _ => (htSched j).2))).trans hτ.2
   have hAmpHalfPos : 0 < maxA / 2 := half_pos hmaxA
-  have hAmpHalfLe : maxA / 2 ≤ min 1 (min maxμ₁ (min maxμ₂ amax₂)) :=
+  have hAmpHalfLe : maxA / 2 ≤ min 1 (min maxμ₁ (min maxμ₂ (min amax₂ (1 / H₂)))) :=
     (half_lt_self hmaxA).le.trans hAmax
   let μ : ℝ := (maxA / 2) * totalRatio τ tSched
   have μpos : 0 < μ := mul_pos hAmpHalfPos hRatioPos
@@ -813,7 +813,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   have μmax₂ : μ ≤ maxμ₂ :=
     hμLeAmp.trans (hAmpHalfLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
   have μamax₂ : μ ≤ amax₂ :=
-    hμLeAmp.trans (hAmpHalfLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))
+    hμLeAmp.trans (hAmpHalfLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans (min_le_left _ _)))))
+  have μinvH₂ : μ ≤ 1 / H₂ :=
+    hμLeAmp.trans (hAmpHalfLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans (min_le_right _ _)))))
+  have hμH₂ : μ * H₂ ≤ 1 := (le_div_iff₀ hH₂).mp μinvH₂
   obtain ⟨bmax₂, hbmax₂, atBase₂⟩ := consume₂ τ tSched hτ (hτCap.trans (min_le_right _ _)) htSched
     (maxA / 2) fee η ⟨hAmpHalfPos, hAmpHalfLe.trans (min_le_left _ _)⟩ μamax₂ u pl
   -- 11. Run `quote.windows_of_priced_history_with_row_prices` on `receipt₁` and choose `base ≤ min 1 bmax₂`!
@@ -901,7 +906,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   -- 13. Stage C: Receive caller's post-`Fout` `extraCap` for `stage ≥ 1`.
   obtain ⟨extraCap, hExtraPos, hSolveFail⟩ :=
     hAfterStageB installedHeight.1 hHeightAndClosed.2 hHeightAndClosed.1 hellipFout
-      hsmallE μpos μone hH₂ hinitPos hRow0Eq hInv0Eq hSlow0Eq hJoint0Eq hRrow₂0Eq hSlow₂0Eq hJoint₂0Eq hSlow₂Ge1
+      hsmallE μpos μone hinitPos hRow0Eq hInv0Eq hSlow0Eq hJoint0Eq hRrow₂0Eq hSlow₂0Eq hJoint₂0Eq hSlow₂Ge1
   -- Build Band-0 later-stage caps (`pdeEntry`, `angleCap`, `rowCap`, `chargeCap`) and fold everything into `caps' (k + 1)`!
   let ordersBand0 : ℕ → ℕ := fun k =>
     quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k (chosen.block (k + 1)).grade)
@@ -1060,12 +1065,19 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   have hStage0CurvBound : stage = 0 → ∀ i z, z ∈ atlas.observationSet centers eScale i → ∀ k ≤ J₂ 0 + 2,
       ‖iteratedFDeriv ℝ (k + 2)
         (nativePosition (_ ∘ ((atlas.chart i).symm : E n → M)) (centers i) eScale) z‖ ≤
-        μ * (early₂ + 1 + if k = 0 then H₂ else 1) := by
+        early₂ + 2 := by
     intro _ i z hz k hk
     have hraw := hCurv₂ i (centers i) z hz k (by omega : k ≤ max 1 (J₂ 0 + 513))
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr μpos)] at hraw
     have hmul := mul_le_mul_of_nonneg_left hraw μpos.le
-    rwa [← mul_assoc, mul_inv_cancel₀ μpos.ne', one_mul] at hmul
+    rw [← mul_assoc, mul_inv_cancel₀ μpos.ne', one_mul] at hmul
+    refine hmul.trans ?_
+    by_cases hk0 : k = 0
+    · simp only [if_pos hk0]
+      have h1 : μ * (early₂ + 1) ≤ early₂ + 1 := by nlinarith only [μone, hEarly₂]
+      linarith only [h1, hμH₂]
+    · simp only [if_neg hk0]
+      nlinarith only [μone, hEarly₂]
   -- 15. Construct ONE shared room family `R` + Band-0 `E₀` + Band-1 `E₀c` + arbitrary-order `J₂ stage` room jets!
   have hRoomsTwoBand :
       ∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
