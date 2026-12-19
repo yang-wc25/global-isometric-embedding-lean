@@ -44,7 +44,7 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+open CriticalEmbedding.Feedback.Neon2TwoScale
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -68,6 +68,7 @@ def KeyCenteredSupport
     tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
       (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) R_rad
 
+omit [Fintype «ι»] in
 theorem keyCenteredSupport_mono
     {site : MixedPhysicalSite Reg «ι» n M} {keyOwner : Reg → «ι»} {keyCenter : Reg → X}
     {R₁ R₂ : ℝ} {W : Weight} (hR : R₁ ≤ R₂)
@@ -75,6 +76,7 @@ theorem keyCenteredSupport_mono
     KeyCenteredSupport site keyOwner keyCenter R₂ W :=
   fun a key hk => (h a key hk).trans (Set.image_mono (Metric.closedBall_subset_closedBall hR))
 
+omit [Fintype «ι»] in
 /-- Any single-letter primary cover whose bodies lie in `closedBall (keyCenter (primary a)) R_rad`
 immediately satisfies `KeyCenteredSupport`. -/
 theorem keyCenteredSupport_of_primaryCover
@@ -96,6 +98,7 @@ theorem keyCenteredSupport_of_primaryCover
     ((cover.realBody a).trans (Set.image_mono (hbody a)))
     ((cover.imagBody a).trans (Set.image_mono (hbody a)))
 
+omit [Fintype «ι»] in
 /-- Scaling a `MixedPhysicalWeight` preserves `KeyCenteredSupport` (zero radius change). -/
 theorem keyCenteredSupport_scale
     {site : MixedPhysicalSite Reg «ι» n M} {keyOwner : Reg → «ι»} {keyCenter : Reg → X}
@@ -110,6 +113,7 @@ theorem keyCenteredSupport_scale
   · refine Set.Subset.trans ?_ Set.subset_union_right
     exact tsupport_smul_subset_right (fun _ : M => c) (W.weight.imagField a)
 
+omit [Fintype «ι»] in
 /-- Appending two weights preserves `KeyCenteredSupport` at radius `max R₁ R₂`. -/
 theorem keyCenteredSupport_append
     {site : MixedPhysicalSite Reg «ι» n M} {keyOwner : Reg → «ι»} {keyCenter : Reg → X}
@@ -439,9 +443,7 @@ theorem exists_keySupport_collar_cap (n stage : ℕ) (par : PhysicalFeedbackPara
         (mul_le_mul_of_nonneg_right hMout (Real.rpow_nonneg hh.le _)).trans hMpow
       rw [div_mul_eq_mul_div, div_le_one hδ] at h2
       exact (mul_le_mul_of_nonneg_left hpow2 (by positivity)).trans h2
-    have hradNN : 0 ≤ 2 * materialGridRadius n coarse := by
-      unfold materialGridRadius; positivity
-    exact (mul_le_of_le_one_left hradNN hs1).trans h1
+    exact (mul_le_of_le_one_left (by positivity) hs1).trans h1
   · rw [mul_assoc, hprodEq]
     have hsplit : h ^ (e / 2 - par.β) = h ^ (e / 640 - par.β) * h ^ (e / 2 - e / 640) := by
       rw [← Real.rpow_add hh]; congr 1; ring

@@ -116,7 +116,7 @@ theorem forcingJet_comp_chart {V : Type*} [NormedAddCommGroup V] [NormedSpace �
       exact tr p h1 (hp.trans hk))
   have price : (k.factorial : ℝ) * (T : ℝ) ^ k ≤ (A : ℝ) := by
     have h1 := Finset.single_le_sum (f := fun p : ℕ => (p.factorial : ℝ≥0) * T ^ p)
-      (fun _ _ => zero_le _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))
+      (fun _ _ => zero_le) (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))
     exact_mod_cast h1
   calc
     (v : ℝ) ^ k * ‖iteratedFDeriv ℝ k (f ∘ R) z‖
@@ -125,7 +125,7 @@ theorem forcingJet_comp_chart {V : Type*} [NormedAddCommGroup V] [NormedSpace �
     _ ≤ (v : ℝ) ^ k * ((k.factorial : ℝ) * B * (T : ℝ) ^ k) :=
           mul_le_mul_of_nonneg_left bound pos.le
     _ = ((k.factorial : ℝ) * (T : ℝ) ^ k) * C := by
-          dsimp only [B]; field_simp [pos.ne']; ring
+          dsimp only [B]; field_simp [pos.ne']
     _ ≤ (A : ℝ) * C := mul_le_mul_of_nonneg_right price src.budget.2.1
 
 /-- Pure pre-state (`loss = 0`) cutoff pullback price for `G.ownerMask c o` in any owner chart `o`. -/
@@ -297,7 +297,7 @@ theorem foldedPhysicalSeedRate_loss_le
   change (0 + cut.loss) + max (quarticGramSeedRate L₂ P₁ P₂ P₃ i).loss (quarticGramSeedRate L₂ P₁ P₂ P₃ i).loss ≤
     (0 + cut'.loss) + max (quarticGramSeedRate N R₁ R₂ R₃ i).loss (quarticGramSeedRate N R₁ R₂ R₃ i).loss
   rw [hcut, zero_add, zero_add, max_self, max_self]
-  exact le_add_of_nonneg_of_le (zero_le : (0 : ℝ≥0) ≤ cut'.loss) hgram
+  exact le_add_of_nonneg_of_le bot_le hgram
 
 /-- Pure pre-state folded-source row constant `C_row` matching W3's
 `raw_driven_weighted_ownerSolve_of_room_and_folded_source`! -/
@@ -434,8 +434,9 @@ theorem quarticFoldedSourceRows_attenuated_for_weighted_hermite
       unfold keyAttenWeight
       have hsrc : (live.chart o).symm x ∈ (live.chart (keyOwner key)).source := by
         rw [hkeyOwn]; exact e.map_target hxTgt
+      rw [if_pos hsrc, hkeyOwn, hkeyCtr, hkeyScl]
       have hright : (live.chart o) ((live.chart o).symm x) = x := e.right_inv hxTgt
-      simp only [hsrc, ↓reduceIte, hkeyOwn, hkeyCtr, hkeyScl, hright, w_x]
+      rw [hright]
     obtain ⟨O_U, f_U, hOU, hxU, _, htabU, hpaysU, hattU⟩ := hUatt x hxSupp
     have hVpack : ∃ (O_V : Set X) (f_V : Option (Fin V.weight.count) → ℝ),
         IsOpen O_V ∧ x ∈ O_V ∧
@@ -1711,7 +1712,8 @@ theorem stage_cross_highOrder_attenuated_return_window
   have hcombEq : (zeroRate.times zeroRate).plus many_R = many_R := by
     cases many_R with
     | mk c l =>
-      ext <;> simp [zeroRate, ForcingSeedRate.times, ForcingSeedRate.plus]
+      unfold zeroRate ForcingSeedRate.times ForcingSeedRate.plus
+      congr 1 <;> simp
   have spent : many_R.Pays site.amplitude site.δ tauₛ 2 (∑ a ∈ active, feeA a) := by
     rw [← hcombEq]
     exact history_fine_return_active (i := (1 : Fin 3)) site phase wave A_R.spectrum cover rooms overlap
@@ -1764,6 +1766,7 @@ theorem stage_cross_highOrder_attenuated_return_window
   exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le 0
     hmeanJet hmeanPays hO hit hsub hmodes hmodesPays hmodesAtt
 
+omit [CompactSpace M] in
 /-- **Zero-`N_out`-growth loss bound for `stage_cross_highOrder_attenuated_return_window`**:
 Whenever `R_U.loss ≤ (bookₛ.2 0).loss` and `R_P.loss ≤ (bookₛ.2 1).loss`, the arbitrary-order
 Cross-Stage output rate satisfies `outRate_R.loss ≤ (bookₛ.2 2).loss`! -/
