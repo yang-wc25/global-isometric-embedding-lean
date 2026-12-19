@@ -2074,14 +2074,16 @@ theorem raw_driven_subpiece_of_room_and_mask_source
   have htail1 : ForcingJet grade₀ u univ univ (fun y ↦ inc (depth - 1) ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
     rw [hinc_t1, zero_mul]
-    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
+    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) =
+        (0 : X → (N₁.row c).ker →L[ℝ] ℂ) := rfl
     rw [h0]
     exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
       rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have htail2 : ForcingJet grade₀ u univ univ (fun y ↦ inc depth ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
     rw [hinc_t2, zero_mul]
-    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
+    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) =
+        (0 : X → (N₁.row c).ker →L[ℝ] ℂ) := rfl
     rw [h0]
     exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
       rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
