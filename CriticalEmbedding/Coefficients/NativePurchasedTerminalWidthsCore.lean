@@ -430,16 +430,16 @@ theorem OriginalMeasuredShapeHistoryFor.select_terminal_widths {keepNormals : Bo
   obtain ⟨base,small,unit,tables,width,p,e,run⟩ :=
     chooseBase (min desiredBound (last/2)) (lt_min boundPos (half_pos lastPos))
   have payment := run.1
-  have prior (j : ℕ) (hj : j≤bCount) : (previousWidth base width j:ℝ)≤base := by
-    induction j with
+  have priorWidth (k : ℕ) (hk : k ≤ bCount) : (previousWidth base width k : ℝ) ≤ base := by
+    induction k with
     | zero => exact le_rfl
-    | succ j ih =>
-      let l : Fin bCount := ⟨j,by omega⟩
-      rw [show j+1=l.val+1 from rfl,previousWidth_succ]
+    | succ k ih =>
+      let l : Fin bCount := ⟨k, by omega⟩
+      rw [show k + 1 = l.val + 1 from rfl, previousWidth_succ]
       exact (payment.ordinary_nesting l).trans (ih (by omega))
-  have allWidth (l : Fin bCount) : (width l:ℝ)≤base :=
-    (payment.ordinary_nesting l).trans (prior l.val l.isLt.le)
-  have pulse : (p:ℝ)≤base := payment.pulse_nesting.trans (prior bCount le_rfl)
+  have allWidth (l : Fin bCount) : (width l : ℝ) ≤ base :=
+    (payment.ordinary_nesting l).trans (priorWidth l.val l.isLt.le)
+  have pulse : (p : ℝ) ≤ base := payment.pulse_nesting.trans (priorWidth bCount le_rfl)
   have ratio : (e:ℝ)/(p:ℝ)=τ :=
     (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (col held u pl))
       (criticalF u) grade t τ (entry/4) A base width p e payment).2.2.2.symm
@@ -716,16 +716,16 @@ theorem OriginalTightFeedbackHistory.spend_terminal
   obtain ⟨base,small,unit,tables,width,p,e,payment,doors,entrance,heightOk,first,feedback,axisAt,
     error₀,init,fixed,cap,oldBound,reads,starts,components⟩ :=
     chooseBase (min desiredBound (last/2)) (lt_min boundPos (half_pos lastPos))
-  have prior (j : ℕ) (hj : j≤bCount) : (previousWidth base width j:ℝ)≤base := by
-    induction j with
+  have priorWidth (k : ℕ) (hk : k ≤ bCount) : (previousWidth base width k : ℝ) ≤ base := by
+    induction k with
     | zero => exact le_rfl
-    | succ j ih =>
-      let l : Fin bCount := ⟨j,by omega⟩
-      rw [show j+1=l.val+1 from rfl,previousWidth_succ]
+    | succ k ih =>
+      let l : Fin bCount := ⟨k, by omega⟩
+      rw [show k + 1 = l.val + 1 from rfl, previousWidth_succ]
       exact (payment.ordinary_nesting l).trans (ih (by omega))
-  have allWidth (l : Fin bCount) : (width l:ℝ)≤base :=
-    (payment.ordinary_nesting l).trans (prior l.val l.isLt.le)
-  have pulse : (p:ℝ)≤base := payment.pulse_nesting.trans (prior bCount le_rfl)
+  have allWidth (l : Fin bCount) : (width l : ℝ) ≤ base :=
+    (payment.ordinary_nesting l).trans (priorWidth l.val l.isLt.le)
+  have pulse : (p : ℝ) ≤ base := payment.pulse_nesting.trans (priorWidth bCount le_rfl)
   have ratio : (e:ℝ)/(p:ℝ)=τ :=
     (paid_chart_rate_identities U (recipe held) (criticalHistoryColumns «D» h₇ (col held u pl))
       (criticalF u) grade t τ (entry/4) A base width p e payment).2.2.2.symm
@@ -1523,7 +1523,7 @@ theorem originalCompleteMatrixRows (co : V≃ₗ[ℝ](Fin columns→ℝ)) (names
     OriginalCompleteMatrixRows co names frame G R := by
   let full := completePacketOperator names frame G R
   have rank := originalReadingMatrix_rank co full (completePacketOperator_onto names frame G R hG hR)
-  refine ⟨?_,?_,?_,?_,rank,(real_matrix_complexification_rank _).trans rank,?_⟩
+  refine ⟨?_,?_,?_,?_,rank,(SignedPencils.P03.real_matrix_complexification_rank _).trans rank,?_⟩
   · intro i j
     rw [originalReadingMatrix_entry,originalReadingMatrix_entry]
     simp [completePacketOperator]
