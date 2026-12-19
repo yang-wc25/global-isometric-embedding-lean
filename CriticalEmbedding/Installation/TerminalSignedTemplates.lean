@@ -123,28 +123,44 @@ theorem native_prepaid_signed_ray_collar
       (fun p:(Σ i:Idx,Tile i×Bool) =>K p.1 p.2.1) (fun p=>C p.1) (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1)
       (fun p=>if p.2.2 then (-1:ℝ) else 1)
       (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :
-  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-    compact cn cd ce epos resc bought
-  let z := templates.anchor
-  let sites := templates.sites
-  let tags := templates.tags
-  let part := templates.part
-  let info := templates.info
-  let prices := (Classical.choice bought)
-  let ζ := min prices.ρ prices.δ / 2
-  let rad := prices.r
-  let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-  let tests := fun (site:↥sites) (tag:↥(tags site)) (bit:Bool) =>
-    Metric.ball (z tag.val.val bit).val.2 (rad (addr bit))
-  let Par := X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))
-  let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
-    ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
-  let bases := Prod.fst '' graph
-  ∃ pad:Set Par, IsCompact pad ∧ bases⊆interior pad ∧
-    ∀ w∈pad,∀ site:↥sites,w∈tsupport (part site) →
-      ∀ v:S,v≠0 → w.2.1 v=0 → ∃ (tag:↥(tags site)) (a:ℝ),
-        0<a ∧ ∀ bit:Bool,a • v∈tests site tag bit := by
-    intro templates z sites tags part info prices ζ rad addr tests Par graph bases
+  ∃ pad : Set (X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))),
+    let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+      compact cn cd ce epos resc bought
+    let z := templates.anchor
+    let sites := templates.sites
+    let tags := templates.tags
+    let part := templates.part
+    let prices := (Classical.choice bought)
+    let ζ := min prices.ρ prices.δ / 2
+    let rad := prices.r
+    let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
+    let tests := fun (site:↥sites) (tag:↥(tags site)) (bit:Bool) =>
+      Metric.ball (z tag.val.val bit).val.2 (rad (addr bit))
+    let Par := X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))
+    let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
+      ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
+    let bases := Prod.fst '' graph
+    IsCompact pad ∧ bases⊆interior pad ∧
+      ∀ w∈pad,∀ site:↥sites,w∈tsupport (part site) →
+        ∀ v:S,v≠0 → w.2.1 v=0 → ∃ (tag:↥(tags site)) (a:ℝ),
+          0<a ∧ ∀ bit:Bool,a • v∈tests site tag bit := by
+    let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+      compact cn cd ce epos resc bought
+    let z := templates.anchor
+    let sites := templates.sites
+    let tags := templates.tags
+    let part := templates.part
+    let info := templates.info
+    let prices := (Classical.choice bought)
+    let ζ := min prices.ρ prices.δ / 2
+    let rad := prices.r
+    let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
+    let tests := fun (site:↥sites) (tag:↥(tags site)) (bit:Bool) =>
+      Metric.ball (z tag.val.val bit).val.2 (rad (addr bit))
+    let Par := X×((S→L[ℝ]CriticalEmbedding.E k)×(Model→L[ℝ]S→L[ℝ]CriticalEmbedding.E k))
+    let graph := {q:Par×S | ∃ h:q.1.1∈K i₀ l₀,E₀ i₀ l₀ (⟨q.1.1,h⟩,q.2)=1 ∧ q.1.2.1 q.2=0 ∧
+      ‖q.1.2.1-C i₀ q.1.1‖≤ζ ∧ ‖q.1.2.2-D₁ i₀ q.1.1‖≤ζ}
+    let bases := Prod.fst '' graph
     classical
     have compactBases : IsCompact bases :=
       (native_parameter_kernel_graph (K i₀ l₀) compact (C i₀) (D₁ i₀) cn cd
