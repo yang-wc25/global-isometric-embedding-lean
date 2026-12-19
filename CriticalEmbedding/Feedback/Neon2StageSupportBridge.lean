@@ -57,9 +57,9 @@ section PaletteCongruence
 variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ] [Fintype «ι»]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
 
+omit [Fintype «ι»] in
 /-- Two `MixedPrimaryCover`s with matching `(count, source, body, primary)` induce the exact same
 `fourierCellPrimaryPalette` on every chart window `O`, independently of the mode fields! -/
-omit [Fintype «ι»] in
 theorem fourierCellPrimaryPalette_eq_of_cover_data
     (live : MixedPhysicalSite κ «ι» n M)
     {W₁ W₂ : MixedPhysicalWeight κ n M}
@@ -359,11 +359,98 @@ theorem stage_singleLetter_room_geometry
     fun x hx => hPwinObs (hsuppInWin hx).1
   exact ⟨hpartSrc, hpartBall, hballGrid, hsuppInWin, hsuppObs⟩
 
+/-- **Stage Output `KeyCenteredSupport` Closure (`keyCenteredSupport_of_stage_decomp`)**:
+Combines single-letter room support (`card ≤ 1`, from W3's `modeSupp`) with multi-letter cell
+support (`2 ≤ card`, from `mixedWordBody_subset_material_support`) into `KeyCenteredSupport` of
+`W` (`Y_w` at Stage 0 with `8 * R_supp0`, `Z_w` at Stage 1 with `8 * R_supp1`)! -/
+theorem keyCenteredSupport_of_stage_decomp
+    {U V Z W : Weight} {i : Fin 3}
+    (site : MixedPhysicalSite Reg «ι» n M) {φ : Reg → M → ℝ} {tune : Reg → ℝ}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases φ tune) U V Z i Cut)
+    (origin : «ι» → X) (coarse : Pos) (cellIdx : Cut → Fin n → ℤ)
+    (hmask : ∀ c, (G.partition c : M → ℝ) =
+      physicalGridMask site.atlas site.center site.scale origin coarse (G.origin c) (cellIdx c))
+    (keyOwner : Reg → «ι») (keyCenter : Reg → X)
+    {δ_cmp A_cmp : ℝ} (hAcmp : 1 ≤ A_cmp)
+    (hCmp : ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩ δ_cmp A_cmp)
+    (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    {β R_in_c R_supp_c R_out_c : ℝ} (hβ : 0 ≤ β)
+    (hLadder1 : R_in_c + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1) ≤ R_supp_c)
+    (hSuppLeOut : R_supp_c ≤ R_out_c)
+    (hCollarCell : (site.scale : ℝ) * (2 * materialGridRadius n coarse) ≤ δ_cmp)
+    (hCollar2In : (site.scale : ℝ) * ((R_in_c + R_in_c) * (coarse : ℝ) * site.amplitude ^ (-β)) ≤ δ_cmp)
+    (hRinTgt : ∀ key, Metric.closedBall (keyCenter key) (R_in_c * (coarse : ℝ) * site.amplitude ^ (-β)) ⊆
+      (site.chart (keyOwner key)).target)
+    (hRinWin : ∀ key, (site.chart (keyOwner key)).symm ''
+        Metric.closedBall (keyCenter key) (R_in_c * (coarse : ℝ) * site.amplitude ^ (-β)) ⊆
+      site.window (keyOwner key))
+    (hPalHit : ∀ (cell : Cut) (key : Reg), key ∈ G.palette cell →
+      ∃ p₀ ∈ tsupport (G.partition cell),
+        p₀ ∈ (site.chart (keyOwner key)).symm ''
+          Metric.closedBall (keyCenter key) (R_in_c * (coarse : ℝ) * site.amplitude ^ (-β)))
+    (hSingle : ∀ a : Fin W.weight.count, (W.label a).support.card ≤ 1 →
+      ∀ key ∈ (W.label a).support,
+        tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+          (site.chart (keyOwner key)).symm ''
+            Metric.closedBall (keyCenter key) (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)))
+    (hMulti : ∀ a : Fin W.weight.count, 2 ≤ (W.label a).support.card →
+      ∃ cell : Cut, (W.label a).support ⊆ G.palette cell ∧
+        tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆ tsupport (G.partition cell)) :
+    KeyCenteredSupport site keyOwner keyCenter (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)) W := by
+  let sc : ℝ := (coarse : ℝ) * site.amplitude ^ (-β)
+  have hscNN : 0 ≤ sc := mul_nonneg coarse.property.le (Real.rpow_nonneg site.positive.le _)
+  have hpow1 : (1 : ℝ) ≤ site.amplitude ^ (-β) := by
+    simpa only [Real.rpow_zero] using
+      Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_nonpos.mpr hβ)
+  have hcellLe : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * sc := by
+    unfold materialGridRadius
+    have hnn : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) :=
+      mul_nonneg (by positivity) coarse.property.le
+    calc
+      (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) = ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * 1 := (mul_one _).symm
+      _ ≤ ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * site.amplitude ^ (-β) := mul_le_mul_of_nonneg_left hpow1 hnn
+      _ = (Real.sqrt (n : ℝ) + 1) * sc := by dsimp only [sc]; ring
+  have hballRad : R_in_c * sc + 2 * A_cmp * materialGridRadius n coarse ≤ R_out_c * sc := by
+    have hA0 : 0 ≤ A_cmp := zero_le_one.trans hAcmp
+    have h1 := mul_le_mul_of_nonneg_left hcellLe (by linarith only [hA0] : 0 ≤ 2 * A_cmp)
+    have h2 := mul_le_mul_of_nonneg_right (hLadder1.trans hSuppLeOut) hscNN
+    linarith only [h1, h2]
+  have hCollarSum : (site.scale : ℝ) * (R_in_c * sc + R_in_c * sc) ≤ δ_cmp := by
+    have heq : R_in_c * sc + R_in_c * sc = (R_in_c + R_in_c) * (coarse : ℝ) * site.amplitude ^ (-β) := by
+      dsimp only [sc]; ring
+    rw [heq]; exact hCollar2In
+  refine keyCenteredSupport_of_single_and_multi site keyOwner keyCenter
+    (R_out_c * (coarse : ℝ) * site.amplitude ^ (-β)) W hSingle ?_
+  intro a ha key hkey
+  obtain ⟨cell, hpal, hsupp⟩ := hMulti a ha
+  have hPartEq : tsupport (G.partition cell) =
+      tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)) := by
+    rw [← hmask cell]
+  have hHitMask : ∃ p₀ ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell)),
+      p₀ ∈ (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_in_c * sc) := by
+    simpa only [sc, mul_assoc, ← hPartEq] using hPalHit cell key (hpal hkey)
+  have hTgt : Metric.closedBall (keyCenter key) (R_in_c * sc) ⊆ (site.chart (keyOwner key)).target := by
+    simpa only [sc, mul_assoc] using hRinTgt key
+  have hWin : (site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) (R_in_c * sc) ⊆
+      site.window (keyOwner key) := by
+    simpa only [sc, mul_assoc] using hRinWin key
+  obtain ⟨hsrc, hball, _⟩ := cell_hit_support_and_grid_ball site origin coarse (G.origin cell) (keyOwner key)
+    (cellIdx cell) (keyCenter key) (R_in_c * sc) (R_in_c * sc) hAcmp hCmp hcarry
+    hTgt hWin hTgt hCollarCell hCollarSum hHitMask
+  intro y hy
+  have hyMask : y ∈ tsupport (physicalGridMask site.atlas site.center site.scale origin coarse
+      (G.origin cell) (cellIdx cell)) := by
+    rw [← hPartEq]; exact hsupp hy
+  refine ⟨site.chart (keyOwner key) y, ?_, (site.chart (keyOwner key)).left_inv (hsrc hyMask)⟩
+  refine Metric.closedBall_subset_closedBall ?_ (hball ⟨y, hyMask, rfl⟩)
+  simpa only [sc, mul_assoc] using hballRad
+
 end SingleLetterRoomGeometry
 
 #print axioms fourierCellPrimaryPalette_eq_of_cover_data
 #print axioms crossStage_palette_hit_support
 #print axioms crossStage_output_keyCenteredSupport
 #print axioms stage_singleLetter_room_geometry
+#print axioms keyCenteredSupport_of_stage_decomp
 
 end CriticalEmbedding.Feedback.Neon2StageSupportBridge
