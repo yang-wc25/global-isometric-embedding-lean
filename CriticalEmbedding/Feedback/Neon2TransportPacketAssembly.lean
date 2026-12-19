@@ -900,6 +900,178 @@ theorem transport_neumann_and_quadrature_cap
     (subBall_exponent_reserve par D_max hcPos hcHalf hh hh1).2.2.2.2
   exact ⟨hContr, hNeuRes, hQuadRes, hSubFloor⟩
 
+/-- **General-Ratio Continuum Neumann + Joint Angular-Spatial Quadrature Cap**:
+Identical to `transport_neumann_and_quadrature_cap` for ANY wavelength-to-width ratio
+`(d : ℝ) / (b : ℝ) ≤ C_rat * h ^ θ_exp` (`C_rat > 0`, `θ_exp > 0`), simultaneously covering:
+- **Band 0**: `d = d₀`, `b = (33/128) * h^(e/2 - e/640)`, `C_rat = 128/33`, `θ_exp = e/640`, and
+- **Band 1**: `d = d₁ = √(h^(e + 2*β))`, `b = d₀ = √(h^e)`, `C_rat = 1`, `θ_exp = par.β`! -/
+theorem transport_neumann_and_quadrature_cap_any_ratio
+    (n stage D_max : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (C_rat θ_exp α_tgt c_sub C_R C_S B₀ M_quad A_q E_q : ℝ)
+    (hCrat : 0 < C_rat) (hθ : 0 < θ_exp)
+    (hα : 0 < α_tgt) (hcPos : 0 < c_sub) (hcHalf : c_sub ≤ 1 / 2)
+    (hCR : 0 ≤ C_R) (hCS : 0 ≤ C_S) (hB₀ : 0 ≤ B₀) (hMq : 0 ≤ M_quad)
+    (hAq : 0 ≤ A_q) (hEq : 0 ≤ E_q) :
+    let γ : ℝ := par.β / (4 * ((D_max : ℝ) + 1))
+    let K_neu : ℕ := Nat.ceil (α_tgt / (θ_exp / 2)) + 1
+    let P_tgt : ℕ := Nat.ceil (α_tgt / γ) + 1
+    let N_sp : ℕ := Nat.ceil (α_tgt / par.β) + 1
+    1 ≤ K_neu ∧
+    ∃ cap_nq : Pos, (cap_nq : ℝ) ≤ 1 ∧
+      ∀ (h : ℝ), 0 < h → h ≤ (cap_nq : ℝ) →
+      ∀ (d b : Pos), (d : ℝ) / (b : ℝ) ≤ C_rat * h ^ θ_exp →
+        let ρ_sub : ℝ := c_sub * h ^ γ
+        C_R * C_S * ((d : ℝ) / (b : ℝ)) ≤ 1 / 2 ∧
+        (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu * B₀ ≤ (1 / 2 : ℝ) * h ^ α_tgt ∧
+        A_q * M_quad * ρ_sub ^ (P_tgt + 1) + E_q * M_quad * (h ^ par.β) ^ N_sp ≤
+          (1 / 2 : ℝ) * h ^ α_tgt ∧
+        ∀ d_dim ≤ D_max, c_sub ^ D_max * h ^ (par.β / 4) ≤ ρ_sub ^ d_dim := by
+  intro γ K_neu P_tgt N_sp
+  have hθ2 : 0 < θ_exp / 2 := half_pos hθ
+  have hβPos : 0 < par.β := par.beta_pos
+  have hγPos : 0 < γ := by dsimp only [γ]; positivity
+  have hK1 : 1 ≤ K_neu := by dsimp only [K_neu]; omega
+  have mkCap (C α : ℝ) (hαPos : 0 < α) :
+      ∃ c : Pos, (c : ℝ) ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ (c : ℝ) → C * h ^ α ≤ 1 := by
+    let B : ℝ := max 1 C
+    have hB1 : 1 ≤ B := le_max_left 1 C
+    have hBpos : 0 < B := zero_lt_one.trans_le hB1
+    let cv : ℝ := B⁻¹ ^ (α⁻¹)
+    have hcvPos : 0 < cv := Real.rpow_pos_of_pos (inv_pos.mpr hBpos) _
+    have hcv1 : cv ≤ 1 :=
+      Real.rpow_le_one (inv_nonneg.mpr hBpos.le) (inv_le_one_of_one_le₀ hB1) (inv_nonneg.mpr hαPos.le)
+    refine ⟨⟨cv, hcvPos⟩, hcv1, fun h hh hle => ?_⟩
+    have hPow : h ^ α ≤ B⁻¹ := by
+      calc
+        h ^ α ≤ cv ^ α := Real.rpow_le_rpow hh.le hle hαPos.le
+        _ = (B⁻¹) ^ (α⁻¹ * α) := by dsimp only [cv]; rw [← Real.rpow_mul (inv_nonneg.mpr hBpos.le)]
+        _ = B⁻¹ := by rw [inv_mul_cancel₀ hαPos.ne', Real.rpow_one]
+    exact (mul_le_mul_of_nonneg_right (le_max_right 1 C) (Real.rpow_nonneg hh.le _)).trans
+      ((mul_le_mul_of_nonneg_left hPow hBpos.le).trans_eq (mul_inv_cancel₀ hBpos.ne'))
+  obtain ⟨c1, hc1, hC1⟩ := mkCap (C_rat * max 1 (C_R * C_S)) (θ_exp / 2) hθ2
+  obtain ⟨c2, hc2, hC2⟩ := mkCap (2 : ℝ) (θ_exp / 2) hθ2
+  obtain ⟨c3, hc3, hC3⟩ := mkCap (2 * B₀) (θ_exp / 2) hθ2
+  obtain ⟨c4, hc4, hC4⟩ := mkCap (4 * (A_q * M_quad)) γ hγPos
+  obtain ⟨c5, hc5, hC5⟩ := mkCap (4 * (E_q * M_quad)) par.β hβPos
+  let capV : ℝ := min (min (min (min (c1 : ℝ) (c2 : ℝ)) (c3 : ℝ)) (c4 : ℝ)) (c5 : ℝ)
+  have hCapPos : 0 < capV := by
+    dsimp only [capV]
+    exact lt_min (lt_min (lt_min (lt_min c1.property c2.property) c3.property) c4.property) c5.property
+  have hCapLe1 : capV ≤ 1 :=
+    ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _)).trans hc1
+  refine ⟨hK1, ⟨capV, hCapPos⟩, hCapLe1, fun h hh hle d b hFrac ρ_sub => ?_⟩
+  have hle1 : h ≤ (c1 : ℝ) := hle.trans ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _))
+  have hle2 : h ≤ (c2 : ℝ) := hle.trans ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_right _ _))
+  have hle3 : h ≤ (c3 : ℝ) := hle.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _))
+  have hle4 : h ≤ (c4 : ℝ) := hle.trans ((min_le_left _ _).trans (min_le_right _ _))
+  have hle5 : h ≤ (c5 : ℝ) := hle.trans (min_le_right _ _)
+  have hh1 : h ≤ 1 := hle.trans hCapLe1
+  have hThetaLe : C_R * C_S * ((d : ℝ) / (b : ℝ)) ≤ h ^ (θ_exp / 2) := by
+    have hSplit : h ^ θ_exp = h ^ (θ_exp / 2) * h ^ (θ_exp / 2) := by
+      rw [← Real.rpow_add hh]; congr 1; ring
+    have hM1 := hC1 h hh hle1
+    calc
+      C_R * C_S * ((d : ℝ) / (b : ℝ))
+          ≤ max 1 (C_R * C_S) * (C_rat * h ^ θ_exp) :=
+            mul_le_mul (le_max_right 1 _) hFrac (div_nonneg d.property.le b.property.le) (by positivity)
+      _ = (C_rat * max 1 (C_R * C_S) * h ^ (θ_exp / 2)) * h ^ (θ_exp / 2) := by
+            rw [hSplit]; ring
+      _ ≤ 1 * h ^ (θ_exp / 2) :=
+            mul_le_mul_of_nonneg_right hM1 (Real.rpow_nonneg hh.le _)
+      _ = h ^ (θ_exp / 2) := one_mul _
+  have hContr : C_R * C_S * ((d : ℝ) / (b : ℝ)) ≤ 1 / 2 := by
+    have hM2 := hC2 h hh hle2
+    linarith
+  have hNeuRes : (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu * B₀ ≤ (1 / 2 : ℝ) * h ^ α_tgt := by
+    have hKGe : α_tgt / (θ_exp / 2) + 1 ≤ (K_neu : ℝ) := by
+      dsimp only [K_neu]; push_cast
+      linarith [Nat.le_ceil (α_tgt / (θ_exp / 2))]
+    have hExpK : α_tgt + θ_exp / 2 ≤ (K_neu : ℝ) * (θ_exp / 2) := by
+      have hMul := mul_le_mul_of_nonneg_right hKGe hθ2.le
+      calc
+        α_tgt + θ_exp / 2 = (α_tgt / (θ_exp / 2) + 1) * (θ_exp / 2) := by
+          field_simp [hθ2.ne']
+        _ ≤ (K_neu : ℝ) * (θ_exp / 2) := hMul
+    have hPowK : (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu ≤ h ^ α_tgt * h ^ (θ_exp / 2) := by
+      calc
+        (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu
+            ≤ (h ^ (θ_exp / 2)) ^ K_neu :=
+              pow_le_pow_left₀ (by positivity) hThetaLe K_neu
+        _ = h ^ ((K_neu : ℝ) * (θ_exp / 2)) := by
+              rw [← Real.rpow_natCast (h ^ (θ_exp / 2)), ← Real.rpow_mul hh.le, mul_comm]
+        _ ≤ h ^ (α_tgt + θ_exp / 2) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpK
+        _ = h ^ α_tgt * h ^ (θ_exp / 2) := Real.rpow_add hh α_tgt (θ_exp / 2)
+    have hM3 := hC3 h hh hle3
+    calc
+      (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu * B₀
+          ≤ (h ^ α_tgt * h ^ (θ_exp / 2)) * B₀ := mul_le_mul_of_nonneg_right hPowK hB₀
+      _ = (1 / 2 : ℝ) * ((2 * B₀ * h ^ (θ_exp / 2)) * h ^ α_tgt) := by ring
+      _ ≤ (1 / 2 : ℝ) * (1 * h ^ α_tgt) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hM3 (Real.rpow_nonneg hh.le _)) (by norm_num)
+      _ = (1 / 2 : ℝ) * h ^ α_tgt := by ring
+  have hQuadRes :
+      A_q * M_quad * ρ_sub ^ (P_tgt + 1) + E_q * M_quad * (h ^ par.β) ^ N_sp ≤
+        (1 / 2 : ℝ) * h ^ α_tgt := by
+    have hTermA : A_q * M_quad * ρ_sub ^ (P_tgt + 1) ≤ (1 / 4 : ℝ) * h ^ α_tgt := by
+      have hc1Le : c_sub ≤ 1 := hcHalf.trans (by norm_num)
+      have hcPow : c_sub ^ (P_tgt + 1) ≤ 1 := pow_le_one₀ hcPos.le hc1Le
+      have hPGe : α_tgt / γ + 1 ≤ ((P_tgt + 1 : ℕ) : ℝ) := by
+        dsimp only [P_tgt]; push_cast
+        linarith [Nat.le_ceil (α_tgt / γ)]
+      have hExpP : α_tgt + γ ≤ ((P_tgt + 1 : ℕ) : ℝ) * γ := by
+        have hMul := mul_le_mul_of_nonneg_right hPGe hγPos.le
+        calc
+          α_tgt + γ = (α_tgt / γ + 1) * γ := by field_simp [hγPos.ne']
+          _ ≤ ((P_tgt + 1 : ℕ) : ℝ) * γ := hMul
+      have hρPow : ρ_sub ^ (P_tgt + 1) ≤ h ^ α_tgt * h ^ γ := by
+        calc
+          ρ_sub ^ (P_tgt + 1)
+              = c_sub ^ (P_tgt + 1) * (h ^ γ) ^ (P_tgt + 1) := mul_pow _ _ _
+          _ ≤ 1 * (h ^ γ) ^ (P_tgt + 1) :=
+                mul_le_mul_of_nonneg_right hcPow (pow_nonneg (Real.rpow_nonneg hh.le _) _)
+          _ = h ^ (((P_tgt + 1 : ℕ) : ℝ) * γ) := by
+                rw [one_mul, ← Real.rpow_natCast (h ^ γ), ← Real.rpow_mul hh.le, mul_comm]
+          _ ≤ h ^ (α_tgt + γ) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpP
+          _ = h ^ α_tgt * h ^ γ := Real.rpow_add hh α_tgt γ
+      have hM4 := hC4 h hh hle4
+      calc
+        A_q * M_quad * ρ_sub ^ (P_tgt + 1)
+            ≤ A_q * M_quad * (h ^ α_tgt * h ^ γ) :=
+              mul_le_mul_of_nonneg_left hρPow (mul_nonneg hAq hMq)
+        _ = (1 / 4 : ℝ) * ((4 * (A_q * M_quad) * h ^ γ) * h ^ α_tgt) := by ring
+        _ ≤ (1 / 4 : ℝ) * (1 * h ^ α_tgt) :=
+              mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hM4 (Real.rpow_nonneg hh.le _)) (by norm_num)
+        _ = (1 / 4 : ℝ) * h ^ α_tgt := by ring
+    have hTermE : E_q * M_quad * (h ^ par.β) ^ N_sp ≤ (1 / 4 : ℝ) * h ^ α_tgt := by
+      have hNGe : α_tgt / par.β + 1 ≤ (N_sp : ℝ) := by
+        dsimp only [N_sp]; push_cast
+        linarith [Nat.le_ceil (α_tgt / par.β)]
+      have hExpN : α_tgt + par.β ≤ (N_sp : ℝ) * par.β := by
+        have hMul := mul_le_mul_of_nonneg_right hNGe hβPos.le
+        calc
+          α_tgt + par.β = (α_tgt / par.β + 1) * par.β := by field_simp [hβPos.ne']
+          _ ≤ (N_sp : ℝ) * par.β := hMul
+      have hβPow : (h ^ par.β) ^ N_sp ≤ h ^ α_tgt * h ^ par.β := by
+        calc
+          (h ^ par.β) ^ N_sp
+              = h ^ ((N_sp : ℝ) * par.β) := by
+                rw [← Real.rpow_natCast (h ^ par.β), ← Real.rpow_mul hh.le, mul_comm]
+          _ ≤ h ^ (α_tgt + par.β) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpN
+          _ = h ^ α_tgt * h ^ par.β := Real.rpow_add hh α_tgt par.β
+      have hM5 := hC5 h hh hle5
+      calc
+        E_q * M_quad * (h ^ par.β) ^ N_sp
+            ≤ E_q * M_quad * (h ^ α_tgt * h ^ par.β) :=
+              mul_le_mul_of_nonneg_left hβPow (mul_nonneg hEq hMq)
+        _ = (1 / 4 : ℝ) * ((4 * (E_q * M_quad) * h ^ par.β) * h ^ α_tgt) := by ring
+        _ ≤ (1 / 4 : ℝ) * (1 * h ^ α_tgt) :=
+              mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hM5 (Real.rpow_nonneg hh.le _)) (by norm_num)
+        _ = (1 / 4 : ℝ) * h ^ α_tgt := by ring
+    linarith
+  have hSubFloor : ∀ d_dim ≤ D_max, c_sub ^ D_max * h ^ (par.β / 4) ≤ ρ_sub ^ d_dim :=
+    (subBall_exponent_reserve par D_max hcPos hcHalf hh hh1).2.2.2.2
+  exact ⟨hContr, hNeuRes, hQuadRes, hSubFloor⟩
+
 end NeumannAndQuadratureCap
 
 #print axioms universal_transport_sourceProjection_jet
@@ -912,5 +1084,6 @@ end NeumannAndQuadratureCap
 #print axioms single_letter_filter_card_le_one
 #print axioms single_letter_attenuated_sum_le
 #print axioms transport_neumann_and_quadrature_cap
+#print axioms transport_neumann_and_quadrature_cap_any_ratio
 
 end CriticalEmbedding.Feedback.Neon2TransportPacketAssembly

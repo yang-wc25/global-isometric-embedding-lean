@@ -27,8 +27,8 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 2200000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 120000
 set_option synthInstance.maxSize 4096
 
 open Set Function Filter Metric MvPolynomial Matrix
@@ -554,13 +554,17 @@ private lemma gram2CutOp_inv_entry {u : Mat2Vec n} {c_U : ℝ} (hcU : 0 < c_U)
           _ ≤ ‖inner ℂ v (gram2CutOp u v)‖ := Complex.re_le_norm _
           _ ≤ ‖v‖ * ‖gram2CutOp u v‖ := norm_inner_le_norm v (gram2CutOp u v)
       have hSq := (hLow v).trans hInn
-      nlinarith
+      exact le_of_mul_le_mul_right (by calc
+        c_U * ‖v‖ * ‖v‖ = c_U * ‖v‖ ^ 2 := by ring
+        _ ≤ ‖v‖ * ‖gram2CutOp u v‖ := hSq
+        _ = ‖gram2CutOp u v‖ * ‖v‖ := mul_comm _ _) hvPos
   have hInj : Function.Injective (gram2CutOp u) := by
     intro v₁ v₂ h
     have hSub : gram2CutOp u (v₁ - v₂) = 0 := by rw [map_sub, h, sub_self]
     have h0 := hCoerc (v₁ - v₂)
     rw [hSub, norm_zero] at h0
-    exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm (by nlinarith) (norm_nonneg _)))
+    have hLe0 : ‖v₁ - v₂‖ ≤ 0 := nonpos_of_mul_nonpos_right h0 hcU
+    exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hLe0 (norm_nonneg _)))
   have hSurj : Function.Surjective (gram2CutOp u).toLinearMap :=
     LinearMap.injective_iff_surjective.mp hInj
   let eLin : EuclideanSpace ℂ (Fin 2) ≃ₗ[ℝ] EuclideanSpace ℂ (Fin 2) :=
@@ -621,17 +625,6 @@ theorem exists_dualMat_jet_bound {E_dom : Type*}
           c_U * ‖v‖ ^ 2 ≤ (star (fun j => v j) ⬝ᵥ twoColumnGram (mat2OfVec (U x)) *ᵥ (fun j => v j)).re) →
         ∀ (i : Fin 2) (j : Fin n),
           JetBudget K w Ω Z (fun x => ((twoColumnGram (mat2OfVec (U x)))⁻¹ * (mat2OfVec (U x))ᴴ) i j) C_dual := by
-  let : NormedAddCommGroup (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2)) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace ℝ (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2)) := inferInstance
-  let : NormedAddCommGroup (Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace ℝ (Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
-    inferInstance
-  let : NormedAddCommGroup (Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace ℝ (Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
-    inferInstance
   let B := gram2CutBilin n
   let M_G : ℝ := (‖B‖ + 1) * ((2 : ℝ) ^ K * M_U * M_U)
   let M_T : ℝ := M_G * c_U⁻¹
@@ -768,6 +761,313 @@ private lemma cartesianPrimitive_deg_le {n : ℕ} (D₀ : ℕ)
   have hP2 := cartesianPrimitive_part1_deg D₀ U V 1 _ hSub
   exact (totalDegree_add _ _).trans (max_le hP1 hP2)
 
+private def cpNormX (n : ℕ) : ℝ :=
+  ∑ i : Fin n, ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖
+
+private def cpCoordConst (n K : ℕ) (C_dual : ℝ) : ℝ :=
+  (Real.sqrt 2)⁻¹ * ((2 : ℝ) ^ K * C_dual * cpNormX n) + 1
+
+private lemma cpCoordConst_pos (n K : ℕ) {C_dual : ℝ} (hC : 0 ≤ C_dual) :
+    0 < cpCoordConst n K C_dual := by
+  dsimp only [cpCoordConst, cpNormX]; positivity
+
+private def cpPderNorm (n d : ℕ) : ℝ :=
+  ∑ i : Fin n, ‖polyPderivCLM (n := n) d i‖
+
+private def cpGderConst (n K : ℕ) (M_U : ℝ) (d : ℕ) : ℝ :=
+  Real.sqrt 2 * ((2 : ℝ) ^ K * M_U * cpPderNorm n d) + 1
+
+private lemma cpGderConst_pos (n K : ℕ) {M_U : ℝ} (hM : 0 ≤ M_U) (d : ℕ) :
+    0 < cpGderConst n K M_U d := by
+  dsimp only [cpGderConst, cpPderNorm]; positivity
+
+private def cpBmul (n d₁ d₂ : ℕ) : ℝ :=
+  ‖polyMulBilin (n := n) d₁ d₂‖ + 1
+
+private def cpCoordPowCap (n K : ℕ) (C_coord : ℝ) : ℕ → ℝ
+  | 0 => ‖polyCutVec (n := n) 0 (1 : MvPolynomial (Fin n) ℂ)‖ + 1
+  | r + 1 => cpBmul n r 1 * ((2 : ℝ) ^ K * cpCoordPowCap n K C_coord r * C_coord)
+
+private lemma cpCoordPowCap_pos (n K : ℕ) {C_coord : ℝ} (hC : 0 < C_coord) :
+    ∀ r, 0 < cpCoordPowCap n K C_coord r
+  | 0 => by dsimp only [cpCoordPowCap]; positivity
+  | r + 1 => by
+    have ih := cpCoordPowCap_pos n K hC r
+    dsimp only [cpCoordPowCap, cpBmul]; positivity
+
+private def cpSliceFactor (n D₀ K : ℕ) (C_coord M_U : ℝ) : ℕ → ℕ → ℝ
+  | 0, _ => 1
+  | N + 1, k =>
+    let d_rem := D₀ + 1 - k
+    let m1 := cpBmul n (k + 1) d_rem * ((2 : ℝ) ^ K * cpCoordPowCap n K C_coord (k + 1))
+    let e1 : ℝ := if hLe : (k + 1) + d_rem ≤ D₀ + 2 then ‖cutEmbed (n := n) hLe‖ + 1 else 1
+    let m2 := cpSliceFactor n D₀ K C_coord M_U N (k + 1) * cpGderConst n K M_U (d_rem - 1)
+    e1 * m1 + m2 + 1
+
+private lemma cpSliceFactor_pos (n D₀ K : ℕ) {C_coord M_U : ℝ} (hC : 0 < C_coord) (hMU : 0 ≤ M_U) :
+    ∀ N k, 0 < cpSliceFactor n D₀ K C_coord M_U N k
+  | 0, _ => zero_lt_one
+  | N + 1, k => by
+    have h1 := cpCoordPowCap_pos n K hC (k + 1)
+    have h2 := cpSliceFactor_pos n D₀ K hC hMU N (k + 1)
+    have h3 := cpGderConst_pos n K hMU (D₀ + 1 - k - 1)
+    dsimp only [cpSliceFactor, cpBmul]
+    split_ifs <;> positivity
+
+private lemma cp_sliceCoordinate_deg {n : ℕ} (M : Matrix (Fin 2) (Fin n) ℂ) (j : Fin 2) :
+    (sliceCoordinate 1 M j).totalDegree ≤ 1 := by
+  dsimp only [sliceCoordinate]; rw [smul_eq_C_mul]
+  refine (totalDegree_mul _ _).trans ?_; rw [totalDegree_C, zero_add]
+  refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
+  exact (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add, totalDegree_X])
+
+private lemma cp_sliceCoordinate_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n K : ℕ} {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω)
+    {w : {r : ℝ // 0 < r}} {C_dual : ℝ} (hCdual : 0 ≤ C_dual)
+    {dualM : E_dom → Matrix (Fin 2) (Fin n) ℂ}
+    (hDual : ∀ j i, JetBudget K w Ω Z (fun x => dualM x j i) C_dual) (j : Fin 2) :
+    JetBudget K w Ω Z (fun x => polyCutVec 1 (sliceCoordinate 1 (dualM x) j)) (cpCoordConst n K C_dual) := by
+  have hTerm (i : Fin n) :
+      JetBudget K w Ω Z (fun x => (dualM x j i) • polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ))
+        ((2 : ℝ) ^ K * C_dual * ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖) :=
+    JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n 1)) norm_complexSmulBilin_le_one
+      (hDual j i) (jetBudget_const K w Ω Z _)
+  have hSum := jetBudget_sum opΩ hZΩ Finset.univ
+    (fun i x => (dualM x j i) • polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ))
+    (fun i => (2 : ℝ) ^ K * C_dual * ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖)
+    (fun i _ => hTerm i)
+  have hSumEq : ∑ i : Fin n, (2 : ℝ) ^ K * C_dual * ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖ =
+      (2 : ℝ) ^ K * C_dual * cpNormX n := by
+    dsimp only [cpNormX]; rw [← Finset.mul_sum]
+  rw [hSumEq] at hSum
+  let scCLM : CutSpace n 1 →L[ℝ] CutSpace n 1 :=
+    complexSmulBilin (((Real.sqrt (2 * 1) : ℝ) : ℂ)⁻¹)
+  have hScNorm : ‖scCLM‖ ≤ (Real.sqrt 2)⁻¹ := by
+    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    rw [show scCLM v = (((Real.sqrt (2 * 1) : ℝ) : ℂ)⁻¹) • v from rfl, norm_smul, norm_inv,
+      Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_one]
+  have hScaled := jetBudget_increase (jetBudget_clm opΩ hZΩ scCLM hSum) (by
+    calc
+      ‖scCLM‖ * ((2 : ℝ) ^ K * C_dual * cpNormX n)
+        ≤ (Real.sqrt 2)⁻¹ * ((2 : ℝ) ^ K * C_dual * cpNormX n) :=
+          mul_le_mul_of_nonneg_right hScNorm (by dsimp only [cpNormX]; positivity)
+      _ ≤ cpCoordConst n K C_dual := by dsimp only [cpCoordConst]; linarith)
+  refine jetBudget_congr opΩ hZΩ hScaled fun x _ => ?_
+  change (((Real.sqrt (2 * 1) : ℝ) : ℂ)⁻¹) • ∑ i : Fin n, dualM x j i • polyCutVec 1 (X i) =
+    polyCutVec 1 (sliceCoordinate 1 (dualM x) j)
+  simp only [sliceCoordinate, polyCutVec_smul_complex, polyCutVec_sum, polyCutVec_C_mul]
+
+private lemma cp_sliceCoordinate_pow_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n K : ℕ} {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω)
+    {w : {r : ℝ // 0 < r}} {C_coord : ℝ}
+    {dualM : E_dom → Matrix (Fin 2) (Fin n) ℂ}
+    (hCoord : ∀ j, JetBudget K w Ω Z (fun x => polyCutVec 1 (sliceCoordinate 1 (dualM x) j)) C_coord)
+    (j : Fin 2) :
+    ∀ r : ℕ, JetBudget K w Ω Z (fun x => polyCutVec r ((sliceCoordinate 1 (dualM x) j) ^ r))
+      (cpCoordPowCap n K C_coord r)
+  | 0 => by
+    simpa only [pow_zero] using
+      jetBudget_increase (jetBudget_const K w Ω Z (polyCutVec (n := n) 0 (1 : MvPolynomial (Fin n) ℂ)))
+        (by dsimp only [cpCoordPowCap]; linarith)
+  | r + 1 => by
+    have ih := cp_sliceCoordinate_pow_jet opΩ hZΩ hCoord j r
+    have hBil := jetBudget_bilinear_any opΩ hZΩ (polyMulBilin (n := n) r 1) ih (hCoord j)
+    refine jetBudget_congr opΩ hZΩ hBil fun x _ => ?_
+    have hDeg1 := cp_sliceCoordinate_deg (dualM x) j
+    have hDegR : ((sliceCoordinate 1 (dualM x) j) ^ r).totalDegree ≤ r := by
+      simpa only [mul_one] using (totalDegree_pow _ r).trans (Nat.mul_le_mul_left r hDeg1)
+    have hDegR1 : ((sliceCoordinate 1 (dualM x) j) ^ (r + 1)).totalDegree ≤ r + 1 := by
+      simpa only [mul_one] using (totalDegree_pow _ (r + 1)).trans (Nat.mul_le_mul_left (r + 1) hDeg1)
+    apply (cutSpaceEquiv n (r + 1)).injective; apply Subtype.ext
+    rw [polyMulBilin_apply, cutSpaceEquiv_polyCutVec hDegR, cutSpaceEquiv_polyCutVec hDeg1,
+      ← pow_succ, cutSpaceEquiv_polyCutVec hDegR1]
+
+private lemma cp_gaussianPolyDeriv_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n K : ℕ} {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω)
+    {w : {r : ℝ // 0 < r}} {U : E_dom → Mat2Vec n} {M_U : ℝ} (hMU : 0 ≤ M_U)
+    (hUbud : JetBudget K w Ω Z U M_U)
+    (j : Fin 2) (d : ℕ) (f : E_dom → MvPolynomial (Fin n) ℂ) (M_f : ℝ) (hMf : 0 ≤ M_f)
+    (hDegF : ∀ x ∈ Ω, (f x).totalDegree ≤ d + 1)
+    (hfBud : JetBudget K w Ω Z (fun x => polyCutVec (d + 1) (f x)) M_f) :
+    JetBudget K w Ω Z
+      (fun x => polyCutVec d (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x)))
+      (cpGderConst n K M_U d * M_f) := by
+  have hTerm (i : Fin n) :
+      JetBudget K w Ω Z
+        (fun x => U x (i, j) • polyPderivCLM d i (polyCutVec (d + 1) (f x)))
+        ((2 : ℝ) ^ K * M_U * (‖polyPderivCLM (n := n) d i‖ * M_f)) := by
+    have hUi : JetBudget K w Ω Z (fun x => U x (i, j)) M_U :=
+      jetBudget_increase (jetBudget_clm opΩ hZΩ
+        ((EuclideanSpace.proj (𝕜 := ℂ) (i, j) : Mat2Vec n →L[ℂ] ℂ).restrictScalars ℝ) hUbud) (by
+        have hP : ‖((EuclideanSpace.proj (𝕜 := ℂ) (i, j) : Mat2Vec n →L[ℂ] ℂ).restrictScalars ℝ)‖ ≤ 1 :=
+          ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by
+            rw [one_mul]; exact PiLp.norm_apply_le u (i, j)
+        exact (mul_le_mul_of_nonneg_right hP hMU).trans_eq (one_mul _))
+    exact JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n d)) norm_complexSmulBilin_le_one
+      hUi (jetBudget_clm opΩ hZΩ (polyPderivCLM d i) hfBud)
+  have hSum := jetBudget_sum opΩ hZΩ Finset.univ
+    (fun i x => U x (i, j) • polyPderivCLM d i (polyCutVec (d + 1) (f x)))
+    (fun i => (2 : ℝ) ^ K * M_U * (‖polyPderivCLM (n := n) d i‖ * M_f))
+    (fun i _ => hTerm i)
+  have hSumEq : ∑ i : Fin n, (2 : ℝ) ^ K * M_U * (‖polyPderivCLM (n := n) d i‖ * M_f) =
+      ((2 : ℝ) ^ K * M_U * cpPderNorm n d) * M_f := by
+    dsimp only [cpPderNorm]; rw [Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => by ring
+  rw [hSumEq] at hSum
+  let scCLM : CutSpace n d →L[ℝ] CutSpace n d := complexSmulBilin ((Real.sqrt (2 * 1) : ℝ) : ℂ)
+  have hScNorm : ‖scCLM‖ ≤ Real.sqrt 2 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _) fun v => ?_
+    rw [show scCLM v = ((Real.sqrt (2 * 1) : ℝ) : ℂ) • v from rfl, norm_smul,
+      Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_one]
+  have hScaled := jetBudget_increase (jetBudget_clm opΩ hZΩ scCLM hSum) (by
+    have h1 : Real.sqrt 2 * ((2 : ℝ) ^ K * M_U * cpPderNorm n d) ≤ cpGderConst n K M_U d := by
+      dsimp only [cpGderConst]; linarith
+    calc
+      ‖scCLM‖ * (((2 : ℝ) ^ K * M_U * cpPderNorm n d) * M_f)
+        ≤ Real.sqrt 2 * (((2 : ℝ) ^ K * M_U * cpPderNorm n d) * M_f) :=
+          mul_le_mul_of_nonneg_right hScNorm (by dsimp only [cpPderNorm]; positivity)
+      _ = (Real.sqrt 2 * ((2 : ℝ) ^ K * M_U * cpPderNorm n d)) * M_f := by ring
+      _ ≤ cpGderConst n K M_U d * M_f := mul_le_mul_of_nonneg_right h1 hMf)
+  refine jetBudget_congr opΩ hZΩ hScaled fun x hx => ?_
+  have hEqP (i : Fin n) : polyPderivCLM d i (polyCutVec (d + 1) (f x)) = polyCutVec d (pderiv i (f x)) := by
+    simp only [polyPderivCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+      cutSpaceEquiv_polyCutVec (hDegF x hx)]
+  change ((Real.sqrt (2 * 1) : ℝ) : ℂ) • ∑ i : Fin n, U x (i, j) • polyPderivCLM d i (polyCutVec (d + 1) (f x)) = _
+  simp_rw [hEqP]
+  simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk, mat2OfVec, Matrix.col_apply,
+    polyCutVec_smul_complex, polyCutVec_sum, polyCutVec_C_mul]
+
+private lemma cp_slicePrimitive_zero {n : ℕ} (D : MvPolynomial (Fin n) ℂ →ₗ[ℂ] MvPolynomial (Fin n) ℂ)
+    (coord : MvPolynomial (Fin n) ℂ) :
+    ∀ M_n k_n, slicePrimitive D coord M_n k_n 0 = 0
+  | 0, _ => rfl
+  | M_n + 1, k_n => by simp [slicePrimitive, map_zero, cp_slicePrimitive_zero D coord M_n]
+
+private lemma cp_slicePrimitive_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n D₀ K : ℕ} {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω)
+    {w : {r : ℝ // 0 < r}} {U : E_dom → Mat2Vec n} {dualM : E_dom → Matrix (Fin 2) (Fin n) ℂ}
+    {C_coord M_U : ℝ} (hCcoord : 0 < C_coord) (hMU : 0 ≤ M_U)
+    (hUbud : JetBudget K w Ω Z U M_U)
+    (hCoord : ∀ j, JetBudget K w Ω Z (fun x => polyCutVec 1 (sliceCoordinate 1 (dualM x) j)) C_coord) :
+    ∀ (N : ℕ) (j : Fin 2) (k : ℕ) (f : E_dom → MvPolynomial (Fin n) ℂ) (M_f : ℝ),
+      0 ≤ M_f →
+      (∀ x ∈ Ω, (f x).totalDegree ≤ D₀ + 1 - k) →
+      JetBudget K w Ω Z (fun x => polyCutVec (D₀ + 1 - k) (f x)) M_f →
+      (k + N ≤ D₀ + 2) →
+      JetBudget K w Ω Z (fun x =>
+        polyCutVec (D₀ + 2) (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j))
+          (sliceCoordinate 1 (dualM x) j) N k (f x)))
+        (cpSliceFactor n D₀ K C_coord M_U N k * M_f)
+  | 0, j, k, f, M_f, hMf, _, _, _ => by
+    simp only [slicePrimitive, cpSliceFactor, one_mul]
+    simpa only [polyCutVec_zero] using
+      jetBudget_increase (jetBudget_const K w Ω Z (0 : CutSpace n (D₀ + 2))) (by rw [norm_zero]; exact hMf)
+  | N + 1, j, k, f, M_f, hMf, hDegF, hfBud, hkN => by
+    let d_rem := D₀ + 1 - k
+    have hLeD2 : (k + 1) + d_rem ≤ D₀ + 2 := by dsimp only [d_rem]; omega
+    have hMul := jetBudget_bilinear_any opΩ hZΩ (polyMulBilin (n := n) (k + 1) d_rem)
+      (cp_sliceCoordinate_pow_jet opΩ hZΩ hCoord j (k + 1)) hfBud
+    have hEmb1 := jetBudget_clm opΩ hZΩ (cutEmbed (n := n) hLeD2) hMul
+    have hTerm1Eq : EqOn (fun x => cutEmbed hLeD2
+          (polyMulBilin (k + 1) d_rem (polyCutVec (k + 1) ((sliceCoordinate 1 (dualM x) j) ^ (k + 1)))
+            (polyCutVec d_rem (f x))))
+        (fun x => polyCutVec (D₀ + 2) ((sliceCoordinate 1 (dualM x) j) ^ (k + 1) * f x)) Ω := by
+      intro x hx
+      have hDeg1 := cp_sliceCoordinate_deg (dualM x) j
+      have hDegK1 : ((sliceCoordinate 1 (dualM x) j) ^ (k + 1)).totalDegree ≤ k + 1 := by
+        simpa only [mul_one] using (totalDegree_pow _ (k + 1)).trans (Nat.mul_le_mul_left (k + 1) hDeg1)
+      have hDegProd : ((sliceCoordinate 1 (dualM x) j) ^ (k + 1) * f x).totalDegree ≤ (k + 1) + d_rem :=
+        (totalDegree_mul _ _).trans (Nat.add_le_add hDegK1 (hDegF x hx))
+      apply (cutSpaceEquiv n (D₀ + 2)).injective; apply Subtype.ext
+      rw [cutEmbed_apply, polyMulBilin_apply, cutSpaceEquiv_polyCutVec hDegK1,
+        cutSpaceEquiv_polyCutVec (hDegF x hx), cutSpaceEquiv_polyCutVec (hDegProd.trans hLeD2)]
+    have hTerm1 := jetBudget_congr opΩ hZΩ hEmb1 hTerm1Eq
+    have hTerm2 : JetBudget K w Ω Z (fun x =>
+        polyCutVec (D₀ + 2) (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j))
+          (sliceCoordinate 1 (dualM x) j) N (k + 1)
+          (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x))))
+        (cpSliceFactor n D₀ K C_coord M_U N (k + 1) * cpGderConst n K M_U (d_rem - 1) * M_f) := by
+      by_cases hkLim : k ≤ D₀
+      · have hdEq : D₀ + 1 - k = (D₀ + 1 - (k + 1)) + 1 := by omega
+        have hdSub : d_rem - 1 = D₀ + 1 - (k + 1) := by dsimp only [d_rem]; omega
+        have hDegF' : ∀ x ∈ Ω, (f x).totalDegree ≤ (D₀ + 1 - (k + 1)) + 1 := fun x hx => by
+          rw [← hdEq]; exact hDegF x hx
+        have hfBud' : JetBudget K w Ω Z (fun x => polyCutVec ((D₀ + 1 - (k + 1)) + 1) (f x)) M_f := by
+          simpa only [← hdEq] using hfBud
+        have hDer := cp_gaussianPolyDeriv_jet opΩ hZΩ hMU hUbud j (D₀ + 1 - (k + 1)) f M_f hMf hDegF' hfBud'
+        have hDegDer : ∀ x ∈ Ω, (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x)).totalDegree ≤
+            D₀ + 1 - (k + 1) := fun x hx =>
+          (mem_restrictTotalDegree _ _ _).mp
+            (gaussian_derivative_mem _ 1 _ ((mem_restrictTotalDegree _ _ _).mpr (hDegF' x hx)))
+        have hRec := cp_slicePrimitive_jet opΩ hZΩ hCcoord hMU hUbud hCoord N j (k + 1) _
+          (cpGderConst n K M_U (D₀ + 1 - (k + 1)) * M_f)
+          (mul_nonneg (cpGderConst_pos n K hMU _).le hMf) hDegDer hDer (by omega)
+        rw [hdSub]
+        exact jetBudget_increase hRec (by rw [mul_assoc])
+      · have hd0 : D₀ + 1 - k = 0 := by omega
+        have hZeroDer (x : E_dom) (hx : x ∈ Ω) :
+            gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x) = 0 := by
+          have hDeg0 : (f x).totalDegree = 0 := Nat.eq_zero_of_le_zero (hd0 ▸ hDegF x hx)
+          rw [totalDegree_eq_zero_iff_eq_C.mp hDeg0]
+          simp [gaussianPolynomialDerivative, pderiv_C]
+        refine jetBudget_congr opΩ hZΩ (jetBudget_increase (jetBudget_const K w Ω Z (0 : CutSpace n (D₀ + 2)))
+          (by rw [norm_zero]
+              exact mul_nonneg (mul_nonneg (cpSliceFactor_pos n D₀ K hCcoord hMU N (k + 1)).le
+                (cpGderConst_pos n K hMU _).le) hMf)) ?_
+        intro x hx; rw [hZeroDer x hx, cp_slicePrimitive_zero, polyCutVec_zero]
+    have hDiff := jetBudget_sub opΩ hZΩ hTerm1 hTerm2
+    let invK : CutSpace n (D₀ + 2) →L[ℝ] CutSpace n (D₀ + 2) :=
+      complexSmulBilin ((((k + 1 : ℕ) : ℂ))⁻¹)
+    have hInvKNorm : ‖invK‖ ≤ 1 := by
+      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
+      rw [show invK v = ((((k + 1 : ℕ) : ℂ))⁻¹) • v from rfl, norm_smul, norm_inv,
+        Complex.norm_natCast, one_mul]
+      have hGe1 : (1 : ℝ) ≤ (k + 1 : ℕ) := by exact_mod_cast Nat.succ_pos k
+      exact mul_le_of_le_one_left (norm_nonneg v) (inv_le_one_of_one_le₀ hGe1)
+    have hFinal := jetBudget_clm opΩ hZΩ invK hDiff
+    have hBd : ‖invK‖ * (‖cutEmbed (n := n) hLeD2‖ *
+          ((‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * cpCoordPowCap n K C_coord (k + 1) * M_f)) +
+          cpSliceFactor n D₀ K C_coord M_U N (k + 1) * cpGderConst n K M_U (d_rem - 1) * M_f) ≤
+        cpSliceFactor n D₀ K C_coord M_U (N + 1) k * M_f := by
+      let m1 := cpBmul n (k + 1) d_rem * ((2 : ℝ) ^ K * cpCoordPowCap n K C_coord (k + 1))
+      let m2 := cpSliceFactor n D₀ K C_coord M_U N (k + 1) * cpGderConst n K M_U (d_rem - 1)
+      have hm1NN : 0 ≤ m1 := by
+        dsimp only [m1, cpBmul]
+        have := cpCoordPowCap_pos n K hCcoord (k + 1); positivity
+      have hm2NN : 0 ≤ m2 :=
+        mul_nonneg (cpSliceFactor_pos n D₀ K hCcoord hMU N (k + 1)).le (cpGderConst_pos n K hMU _).le
+      have hRewrite : ‖cutEmbed (n := n) hLeD2‖ *
+          ((‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * cpCoordPowCap n K C_coord (k + 1) * M_f)) +
+          cpSliceFactor n D₀ K C_coord M_U N (k + 1) * cpGderConst n K M_U (d_rem - 1) * M_f =
+          (‖cutEmbed (n := n) hLeD2‖ * m1 + m2) * M_f := by
+        dsimp only [m1, m2, cpBmul]; ring
+      have hStepEq : cpSliceFactor n D₀ K C_coord M_U (N + 1) k =
+          (‖cutEmbed (n := n) hLeD2‖ + 1) * m1 + m2 + 1 := by
+        unfold cpSliceFactor
+        dsimp only [m1, m2, d_rem]
+        rw [dif_pos hLeD2]
+      rw [hRewrite, hStepEq]
+      have hCoeLe : ‖cutEmbed (n := n) hLeD2‖ * m1 + m2 ≤ (‖cutEmbed (n := n) hLeD2‖ + 1) * m1 + m2 + 1 := by
+        linarith only [hm1NN]
+      have hProdNN : 0 ≤ (‖cutEmbed (n := n) hLeD2‖ * m1 + m2) * M_f :=
+        mul_nonneg (add_nonneg (mul_nonneg (norm_nonneg _) hm1NN) hm2NN) hMf
+      calc
+        ‖invK‖ * ((‖cutEmbed (n := n) hLeD2‖ * m1 + m2) * M_f)
+          ≤ 1 * ((‖cutEmbed (n := n) hLeD2‖ * m1 + m2) * M_f) :=
+            mul_le_mul_of_nonneg_right hInvKNorm hProdNN
+        _ = (‖cutEmbed (n := n) hLeD2‖ * m1 + m2) * M_f := one_mul _
+        _ ≤ ((‖cutEmbed (n := n) hLeD2‖ + 1) * m1 + m2 + 1) * M_f :=
+            mul_le_mul_of_nonneg_right hCoeLe hMf
+    refine jetBudget_congr opΩ hZΩ (jetBudget_increase hFinal hBd) fun x _ => ?_
+    dsimp only [slicePrimitive, invK, complexSmulBilin, LinearMap.coe_toContinuousLinearMap',
+      LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.coe_restrictScalars',
+      ContinuousLinearMap.lsmul_apply]
+    rw [← polyCutVec_sub, ← polyCutVec_smul_complex]
+
 /-- **Quantitative Parameter-Space Jet Bound for `cartesianPrimitive`**:
 If `U` satisfies `WeightedJetBound K w Z U M_U` and uniform Gram coercivity `c_U`, and `g₁, g₂`
 satisfy `JetBudget K w Ω Z` bounded by `M_g`, then `cartesianPrimitive` satisfies `JetBudget K w Ω Z`
@@ -790,286 +1090,39 @@ theorem exists_cartesianPrimitive_jet_bound {E_dom : Type*}
             ((twoColumnGram (mat2OfVec (U x)))⁻¹ * (mat2OfVec (U x))ᴴ) (g₁ x) (g₂ x))) (C_prim * M_g) := by
   classical
   obtain ⟨C_dual, hCdual, hDualJet⟩ := exists_dualMat_jet_bound (E_dom := E_dom) n K M_U c_U hMU hcU
-  -- Helper 1: coordinate polynomial `sliceCoordinate 1 (dualMat x) j` in `CutSpace n 1`
-  let normX : ℝ := ∑ i : Fin n, ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖
-  let C_coord : ℝ := (Real.sqrt 2)⁻¹ * ((2 : ℝ) ^ K * C_dual * normX) + 1
-  have hCcoordPos : 0 < C_coord := by dsimp only [C_coord, normX]; positivity
-  -- Helper 2: `gaussianPolynomialDerivative 1 (col j)` on `CutSpace n (d + 1) → CutSpace n d`
-  let C_pder (d : ℕ) : ℝ := ∑ i : Fin n, ‖polyPderivCLM (n := n) d i‖
-  let C_gder (d : ℕ) : ℝ := Real.sqrt 2 * ((2 : ℝ) ^ K * M_U * C_pder d) + 1
-  have hCgderPos (d : ℕ) : 0 < C_gder d := by dsimp only [C_gder, C_pder]; positivity
-  -- Helper 3: `slicePrimitive` multiplicative factor for `N` steps from degree `d` and start `k`
-  let Bmul (d₁ d₂ : ℕ) : ℝ := ‖polyMulBilin (n := n) d₁ d₂‖ + 1
-  let coordPowCap : ℕ → ℝ := Nat.rec
-    (‖polyCutVec (n := n) 0 (1 : MvPolynomial (Fin n) ℂ)‖ + 1)
-    (fun r prev => Bmul r 1 * ((2 : ℝ) ^ K * prev * C_coord))
-  have hCoordPowPos : ∀ r, 0 < coordPowCap r := by
-    intro r; induction r with
-    | zero => dsimp only [coordPowCap]; positivity
-    | succ r ih => dsimp only [coordPowCap, Bmul]; positivity
-  -- For `slicePrimitive ... (D₀ + 2) 0 f` with `f.totalDegree ≤ D₀ + 1`, EVERY intermediate term
-  -- `(coord)^(k+1) * (D^k f)` has totalDegree ≤ `(k + 1) + (D₀ + 1 - k) = D₀ + 2`,
-  -- so EVERY step lands directly in `CutSpace n (D₀ + 2)`.
-  let sliceFactor : ℕ → ℕ → ℝ := Nat.rec (fun _ => 1) fun N ih k =>
-    let d_rem := D₀ + 1 - k
-    let m1 := Bmul (k + 1) d_rem * ((2 : ℝ) ^ K * coordPowCap (k + 1))
-    let e1 : ℝ := if hLe : (k + 1) + d_rem ≤ D₀ + 2 then ‖cutEmbed (n := n) hLe‖ + 1 else 1
-    let m2 := ih (k + 1) * C_gder (d_rem - 1)
-    e1 * m1 + m2 + 1
-  have hSlicePos : ∀ N k, 0 < sliceFactor N k := by
-    intro N; induction N with
-    | zero => intro k; exact zero_lt_one
-    | succ N ih =>
-      intro k
-      dsimp only [sliceFactor, Bmul]
-      have h1 := hCoordPowPos (k + 1)
-      have h2 := ih (k + 1)
-      have h3 := hCgderPos (D₀ + 1 - k - 1)
-      split_ifs <;> positivity
-  let C_sub : ℝ := 1 + C_gder (D₀ + 1) * sliceFactor (D₀ + 2) 0
-  let C_prim : ℝ := sliceFactor (D₀ + 2) 0 + sliceFactor (D₀ + 2) 0 * C_sub + 1
-  have hCprimPos : 0 < C_prim := by
-    have := hSlicePos (D₀ + 2) 0
-    have := hCgderPos (D₀ + 1)
-    dsimp only [C_prim, C_sub]; positivity
+  let C_coord := cpCoordConst n K C_dual
+  have hCcoordPos : 0 < C_coord := cpCoordConst_pos n K hCdual.le
+  let S_fac := cpSliceFactor n D₀ K C_coord M_U (D₀ + 2) 0
+  have hSfacPos : 0 < S_fac := cpSliceFactor_pos n D₀ K hCcoordPos hMU (D₀ + 2) 0
+  have hGderPos : 0 < cpGderConst n K M_U (D₀ + 1) := cpGderConst_pos n K hMU (D₀ + 1)
+  let C_sub : ℝ := 1 + cpGderConst n K M_U (D₀ + 1) * S_fac
+  have hCsubPos : 0 < C_sub := by dsimp only [C_sub]; positivity
+  let C_prim : ℝ := S_fac + S_fac * C_sub + 1
+  have hCprimPos : 0 < C_prim := by dsimp only [C_prim]; positivity
   refine ⟨C_prim, hCprimPos, ?_⟩
   intro Ω Z opΩ hZΩ w U hUsm hUjet hLow g₁ g₂ M_g hMg hDeg hg₁ hg₂
   have hUbud : JetBudget K w Ω Z U M_U := ⟨hUsm.of_le (by simp), hUjet⟩
   let dualM (x : E_dom) : Matrix (Fin 2) (Fin n) ℂ :=
     (twoColumnGram (mat2OfVec (U x)))⁻¹ * (mat2OfVec (U x))ᴴ
-  -- Step A: `sliceCoordinate 1 (dualM x) j` in `CutSpace n 1`
   have hCoordBud (j : Fin 2) :
-      JetBudget K w Ω Z (fun x => polyCutVec 1 (sliceCoordinate 1 (dualM x) j)) C_coord := by
-    have hTerm (i : Fin n) :
-        JetBudget K w Ω Z (fun x => (dualM x j i) • polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ))
-          ((2 : ℝ) ^ K * C_dual * ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖) :=
-      JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n 1)) norm_complexSmulBilin_le_one
-        (hDualJet opΩ hZΩ w U hUsm hUjet hLow j i) (jetBudget_const K w Ω Z _)
-    have hSum := jetBudget_sum opΩ hZΩ Finset.univ
-      (fun i x => (dualM x j i) • polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ))
-      (fun i => (2 : ℝ) ^ K * C_dual * ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖)
-      (fun i _ => hTerm i)
-    have hSumEq : ∑ i : Fin n, (2 : ℝ) ^ K * C_dual * ‖polyCutVec 1 (X i : MvPolynomial (Fin n) ℂ)‖ =
-        (2 : ℝ) ^ K * C_dual * normX := by rw [← Finset.mul_sum]
-    rw [hSumEq] at hSum
-    let scCLM : CutSpace n 1 →L[ℝ] CutSpace n 1 :=
-      complexSmulBilin (((Real.sqrt (2 * 1) : ℝ) : ℂ)⁻¹)
-    have hScNorm : ‖scCLM‖ ≤ (Real.sqrt 2)⁻¹ := by
-      refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-      rw [show scCLM v = (((Real.sqrt (2 * 1) : ℝ) : ℂ)⁻¹) • v from rfl, norm_smul, norm_inv,
-        Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_one]
-    have hScaled := jetBudget_increase (jetBudget_clm opΩ hZΩ scCLM hSum) (by
-      calc
-        ‖scCLM‖ * ((2 : ℝ) ^ K * C_dual * normX)
-          ≤ (Real.sqrt 2)⁻¹ * ((2 : ℝ) ^ K * C_dual * normX) :=
-            mul_le_mul_of_nonneg_right hScNorm (by dsimp only [normX]; positivity)
-        _ ≤ C_coord := by dsimp only [C_coord]; linarith)
-    refine jetBudget_congr opΩ hZΩ hScaled fun x _ => ?_
-    change (((Real.sqrt (2 * 1) : ℝ) : ℂ)⁻¹) • ∑ i : Fin n, dualM x j i • polyCutVec 1 (X i) =
-      polyCutVec 1 (sliceCoordinate 1 (dualM x) j)
-    simp only [sliceCoordinate, polyCutVec_smul_complex, polyCutVec_sum, polyCutVec_C_mul]
-  -- Step B: powers `(sliceCoordinate 1 (dualM x) j) ^ r` in `CutSpace n r`
-  have hCoordPow (j : Fin 2) (r : ℕ) :
-      JetBudget K w Ω Z (fun x => polyCutVec r ((sliceCoordinate 1 (dualM x) j) ^ r)) (coordPowCap r) := by
-    induction r with
-    | zero =>
-      simpa only [pow_zero] using
-        jetBudget_increase (jetBudget_const K w Ω Z (polyCutVec (n := n) 0 (1 : MvPolynomial (Fin n) ℂ)))
-          (by dsimp only [coordPowCap]; linarith)
-    | succ r ih =>
-      have hBil := jetBudget_bilinear_any opΩ hZΩ (polyMulBilin (n := n) r 1) ih (hCoordBud j)
-      refine jetBudget_congr opΩ hZΩ hBil fun x _ => ?_
-      have hDeg1 : (sliceCoordinate 1 (dualM x) j).totalDegree ≤ 1 := by
-        dsimp only [sliceCoordinate]
-        rw [smul_eq_C_mul]
-        refine (totalDegree_mul _ _).trans ?_
-        rw [totalDegree_C, zero_add]
-        refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
-        exact (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add, totalDegree_X])
-      have hDegR : ((sliceCoordinate 1 (dualM x) j) ^ r).totalDegree ≤ r := by
-        simpa only [mul_one] using (totalDegree_pow _ r).trans (Nat.mul_le_mul_left r hDeg1)
-      apply (cutSpaceEquiv n (r + 1)).injective; apply Subtype.ext
-      rw [polyMulBilin_apply, cutSpaceEquiv_polyCutVec hDegR, cutSpaceEquiv_polyCutVec hDeg1,
-        ← pow_succ, cutSpaceEquiv_polyCutVec (by simpa only [mul_one] using (totalDegree_pow _ (r + 1)).trans (Nat.mul_le_mul_left (r + 1) hDeg1))]
-  -- Step C: `gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j)` from `d + 1` to `d`
-  have hGDerBud (j : Fin 2) (d : ℕ) (f : E_dom → MvPolynomial (Fin n) ℂ) (M_f : ℝ) (hMf : 0 ≤ M_f)
-      (hDegF : ∀ x ∈ Ω, (f x).totalDegree ≤ d + 1)
-      (hfBud : JetBudget K w Ω Z (fun x => polyCutVec (d + 1) (f x)) M_f) :
-      JetBudget K w Ω Z
-        (fun x => polyCutVec d (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x)))
-        (C_gder d * M_f) := by
-    have hTerm (i : Fin n) :
-        JetBudget K w Ω Z
-          (fun x => U x (i, j) • polyPderivCLM d i (polyCutVec (d + 1) (f x)))
-          ((2 : ℝ) ^ K * M_U * (‖polyPderivCLM (n := n) d i‖ * M_f)) := by
-      have hUi : JetBudget K w Ω Z (fun x => U x (i, j)) M_U :=
-        jetBudget_increase (jetBudget_clm opΩ hZΩ
-          ((EuclideanSpace.proj (𝕜 := ℂ) (i, j) : Mat2Vec n →L[ℂ] ℂ).restrictScalars ℝ) hUbud) (by
-          have hP : ‖((EuclideanSpace.proj (𝕜 := ℂ) (i, j) : Mat2Vec n →L[ℂ] ℂ).restrictScalars ℝ)‖ ≤ 1 :=
-            ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by
-              rw [one_mul]; exact PiLp.norm_apply_le u (i, j)
-          exact (mul_le_mul_of_nonneg_right hP hMU).trans_eq (one_mul _))
-      exact JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n d)) norm_complexSmulBilin_le_one
-        hUi (jetBudget_clm opΩ hZΩ (polyPderivCLM d i) hfBud)
-    have hSum := jetBudget_sum opΩ hZΩ Finset.univ
-      (fun i x => U x (i, j) • polyPderivCLM d i (polyCutVec (d + 1) (f x)))
-      (fun i => (2 : ℝ) ^ K * M_U * (‖polyPderivCLM (n := n) d i‖ * M_f))
-      (fun i _ => hTerm i)
-    have hSumEq : ∑ i : Fin n, (2 : ℝ) ^ K * M_U * (‖polyPderivCLM (n := n) d i‖ * M_f) =
-        ((2 : ℝ) ^ K * M_U * C_pder d) * M_f := by
-      dsimp only [C_pder]; rw [Finset.mul_sum, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun i _ => by ring
-    rw [hSumEq] at hSum
-    let scCLM : CutSpace n d →L[ℝ] CutSpace n d := complexSmulBilin ((Real.sqrt (2 * 1) : ℝ) : ℂ)
-    have hScNorm : ‖scCLM‖ ≤ Real.sqrt 2 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _) fun v => ?_
-      rw [show scCLM v = ((Real.sqrt (2 * 1) : ℝ) : ℂ) • v from rfl, norm_smul,
-        Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_one]
-    have hScaled := jetBudget_increase (jetBudget_clm opΩ hZΩ scCLM hSum) (by
-      calc
-        ‖scCLM‖ * (((2 : ℝ) ^ K * M_U * C_pder d) * M_f)
-          ≤ Real.sqrt 2 * (((2 : ℝ) ^ K * M_U * C_pder d) * M_f) :=
-            mul_le_mul_of_nonneg_right hScNorm (by dsimp only [C_pder]; positivity)
-        _ ≤ C_gder d * M_f := by
-            have : Real.sqrt 2 * ((2 : ℝ) ^ K * M_U * C_pder d) ≤ C_gder d := by dsimp only [C_gder]; linarith
-            nlinarith)
-    refine jetBudget_congr opΩ hZΩ hScaled fun x hx => ?_
-    have hEqP (i : Fin n) : polyPderivCLM d i (polyCutVec (d + 1) (f x)) = polyCutVec d (pderiv i (f x)) := by
-      simp only [polyPderivCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-        cutSpaceEquiv_polyCutVec (hDegF x hx)]
-    change ((Real.sqrt (2 * 1) : ℝ) : ℂ) • ∑ i : Fin n, U x (i, j) • polyPderivCLM d i (polyCutVec (d + 1) (f x)) = _
-    simp_rw [hEqP]
-    simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk, mat2OfVec, Matrix.col_apply,
-      polyCutVec_smul_complex, polyCutVec_sum, polyCutVec_C_mul]
-  -- Step D: Induction on `N` for `slicePrimitive ... N k f` landing in `CutSpace n (D₀ + 2)`!
-  have hSliceBud : ∀ (N : ℕ) (j : Fin 2) (k : ℕ) (f : E_dom → MvPolynomial (Fin n) ℂ) (M_f : ℝ),
-      0 ≤ M_f →
-      (∀ x ∈ Ω, (f x).totalDegree ≤ D₀ + 1 - k) →
-      JetBudget K w Ω Z (fun x => polyCutVec (D₀ + 1 - k) (f x)) M_f →
-      (k + N ≤ D₀ + 2) →
-      JetBudget K w Ω Z (fun x =>
-        polyCutVec (D₀ + 2) (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j))
-          (sliceCoordinate 1 (dualM x) j) N k (f x))) (sliceFactor N k * M_f) := by
-    intro N
-    induction N with
-    | zero =>
-      intro j k f M_f hMf _ _ _
-      simp only [slicePrimitive, sliceFactor, one_mul]
-      simpa only [polyCutVec_zero] using
-        jetBudget_increase (jetBudget_const K w Ω Z (0 : CutSpace n (D₀ + 2))) (by rw [norm_zero]; exact hMf)
-    | succ N ih =>
-      intro j k f M_f hMf hDegF hfBud hkN
-      let d_rem := D₀ + 1 - k
-      -- Term 1: `coord^(k+1) * f` embedded into `CutSpace n (D₀ + 2)`
-      have hMul := jetBudget_bilinear_any opΩ hZΩ (polyMulBilin (n := n) (k + 1) d_rem)
-        (hCoordPow j (k + 1)) hfBud
-      have hEmb1 := jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show (k + 1) + d_rem ≤ D₀ + 2 by omega)) hMul
-      have hTerm1Eq : EqOn (fun x => cutEmbed (show (k + 1) + d_rem ≤ D₀ + 2 by omega)
-            (polyMulBilin (k + 1) d_rem (polyCutVec (k + 1) ((sliceCoordinate 1 (dualM x) j) ^ (k + 1)))
-              (polyCutVec d_rem (f x))))
-          (fun x => polyCutVec (D₀ + 2) ((sliceCoordinate 1 (dualM x) j) ^ (k + 1) * f x)) Ω := by
-        intro x hx
-        have hDeg1 : (sliceCoordinate 1 (dualM x) j).totalDegree ≤ 1 := by
-          dsimp only [sliceCoordinate]; rw [smul_eq_C_mul]
-          refine (totalDegree_mul _ _).trans ?_; rw [totalDegree_C, zero_add]
-          refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
-          exact (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add, totalDegree_X])
-        have hDegK1 : ((sliceCoordinate 1 (dualM x) j) ^ (k + 1)).totalDegree ≤ k + 1 := by
-          simpa only [mul_one] using (totalDegree_pow _ (k + 1)).trans (Nat.mul_le_mul_left (k + 1) hDeg1)
-        have hDegProd : ((sliceCoordinate 1 (dualM x) j) ^ (k + 1) * f x).totalDegree ≤ (k + 1) + d_rem :=
-          (totalDegree_mul _ _).trans (Nat.add_le_add hDegK1 (hDegF x hx))
-        apply (cutSpaceEquiv n (D₀ + 2)).injective; apply Subtype.ext
-        rw [cutEmbed_apply, polyMulBilin_apply, cutSpaceEquiv_polyCutVec hDegK1,
-          cutSpaceEquiv_polyCutVec (hDegF x hx), cutSpaceEquiv_polyCutVec (hDegProd.trans (by omega))]
-      have hTerm1 := jetBudget_congr opΩ hZΩ hEmb1 hTerm1Eq
-      -- Term 2: `slicePrimitive ... N (k + 1) (gD f)`
-      have hTerm2 : JetBudget K w Ω Z (fun x =>
-          polyCutVec (D₀ + 2) (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j))
-            (sliceCoordinate 1 (dualM x) j) N (k + 1)
-            (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x))))
-          (sliceFactor N (k + 1) * C_gder (d_rem - 1) * M_f) := by
-        by_cases hkLim : k ≤ D₀
-        · have hdEq : D₀ + 1 - k = (D₀ + 1 - (k + 1)) + 1 := by omega
-          have hdSub : d_rem - 1 = D₀ + 1 - (k + 1) := by dsimp only [d_rem]; omega
-          have hDegF' : ∀ x ∈ Ω, (f x).totalDegree ≤ (D₀ + 1 - (k + 1)) + 1 := fun x hx => by
-            rw [← hdEq]; exact hDegF x hx
-          have hfBud' : JetBudget K w Ω Z (fun x => polyCutVec ((D₀ + 1 - (k + 1)) + 1) (f x)) M_f := by
-            simpa only [← hdEq] using hfBud
-          have hDer := hGDerBud j (D₀ + 1 - (k + 1)) f M_f hMf hDegF' hfBud'
-          have hDegDer : ∀ x ∈ Ω, (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x)).totalDegree ≤
-              D₀ + 1 - (k + 1) := fun x hx =>
-            (mem_restrictTotalDegree _ _ _).mp (gaussian_derivative_mem _ 1 _ ((mem_restrictTotalDegree _ _ _).mpr (hDegF' x hx)))
-          have hRec := ih j (k + 1) _ (C_gder (D₀ + 1 - (k + 1)) * M_f)
-            (mul_nonneg (hCgderPos _).le hMf) hDegDer hDer (by omega)
-          rw [hdSub]
-          exact jetBudget_increase hRec (by ring_nf; exact le_rfl)
-        · -- `k = D₀ + 1` or larger, so `d_rem = 0`, `f x` is constant, `gaussianPolynomialDerivative 1 _ (f x) = 0`!
-          have hd0 : D₀ + 1 - k = 0 := by omega
-          have hZeroDer (x : E_dom) (hx : x ∈ Ω) :
-              gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j) (f x) = 0 := by
-            have hDeg0 : (f x).totalDegree = 0 := Nat.eq_zero_of_le_zero (hd0 ▸ hDegF x hx)
-            have hConst : f x = C (f x).constantCoeff := totalDegree_eq_zero_iff_eq_C.mp hDeg0
-            rw [hConst]
-            simp [gaussianPolynomialDerivative, pderiv_C]
-          have hSlice0 : ∀ M_n k_n (x : E_dom),
-              slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col j))
-                (sliceCoordinate 1 (dualM x) j) M_n k_n 0 = 0 := by
-            intro M_n; induction M_n with
-            | zero => intro _ _; rfl
-            | succ M_n ihM => intro k_n x; simp [slicePrimitive, map_zero, ihM]
-          refine jetBudget_congr opΩ hZΩ (jetBudget_increase (jetBudget_const K w Ω Z (0 : CutSpace n (D₀ + 2)))
-            (by rw [norm_zero]; exact mul_nonneg (mul_nonneg (hSlicePos N (k + 1)).le (hCgderPos _).le) hMf)) ?_
-          intro x hx; rw [hZeroDer x hx, hSlice0, polyCutVec_zero]
-      have hDiff := jetBudget_sub opΩ hZΩ hTerm1 hTerm2
-      let invK : CutSpace n (D₀ + 2) →L[ℝ] CutSpace n (D₀ + 2) :=
-        complexSmulBilin ((((k + 1 : ℕ) : ℂ))⁻¹)
-      have hInvKNorm : ‖invK‖ ≤ 1 := by
-        refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
-        rw [show invK v = ((((k + 1 : ℕ) : ℂ))⁻¹) • v from rfl, norm_smul, norm_inv,
-          Complex.norm_natCast, one_mul]
-        have hGe1 : (1 : ℝ) ≤ (k + 1 : ℕ) := by exact_mod_cast Nat.succ_pos k
-        exact mul_le_of_le_one_left (norm_nonneg v) (inv_le_one_of_one_le₀ hGe1)
-      have hFinal := jetBudget_clm opΩ hZΩ invK hDiff
-      have hBd : ‖invK‖ * (‖cutEmbed (n := n) (show (k + 1) + d_rem ≤ D₀ + 2 by omega)‖ *
-            ((‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * coordPowCap (k + 1) * M_f)) +
-            sliceFactor N (k + 1) * C_gder (d_rem - 1) * M_f) ≤ sliceFactor (N + 1) k * M_f := by
-        have hNN : 0 ≤ ‖cutEmbed (n := n) (show (k + 1) + d_rem ≤ D₀ + 2 by omega)‖ *
-            ((‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * coordPowCap (k + 1) * M_f)) +
-            sliceFactor N (k + 1) * C_gder (d_rem - 1) * M_f := by
-          have := hCoordPowPos (k + 1); have := hSlicePos N (k + 1); have := hCgderPos (d_rem - 1); positivity
-        have h1 := (mul_le_mul_of_nonneg_right hInvKNorm hNN).trans_eq (one_mul _)
-        refine h1.trans ?_
-        have hM1nn : 0 ≤ (‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * coordPowCap (k + 1)) * M_f := by
-          have := hCoordPowPos (k + 1); positivity
-        have hE1 : ‖cutEmbed (n := n) (show (k + 1) + d_rem ≤ D₀ + 2 by omega)‖ *
-            ((‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * coordPowCap (k + 1) * M_f)) ≤
-            (‖cutEmbed (n := n) (show (k + 1) + d_rem ≤ D₀ + 2 by omega)‖ + 1) *
-            ((‖polyMulBilin (n := n) (k + 1) d_rem‖ + 1) * ((2 : ℝ) ^ K * coordPowCap (k + 1))) * M_f := by
-          nlinarith
-        dsimp only [sliceFactor, Bmul, d_rem] at hE1 ⊢
-        rw [dif_pos (show (k + 1) + (D₀ + 1 - k) ≤ D₀ + 2 by omega)]
-        nlinarith
-      refine jetBudget_congr opΩ hZΩ (jetBudget_increase hFinal hBd) fun x _ => ?_
-      dsimp only [slicePrimitive, invK, complexSmulBilin, LinearMap.coe_toContinuousLinearMap',
-        LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.coe_restrictScalars',
-        ContinuousLinearMap.lsmul_apply]
-      rw [← polyCutVec_sub, ← polyCutVec_smul_complex]
-  -- Step E: Combine `part₁` and `part₂` of `cartesianPrimitive`
-  have hPart1 := hSliceBud (D₀ + 2) 0 0 g₁ M_g hMg (fun x hx => by simpa using (hDeg x hx).1)
+      JetBudget K w Ω Z (fun x => polyCutVec 1 (sliceCoordinate 1 (dualM x) j)) C_coord :=
+    cp_sliceCoordinate_jet opΩ hZΩ hCdual.le (fun j' i' => hDualJet opΩ hZΩ w U hUsm hUjet hLow j' i') j
+  have hPart1 := cp_slicePrimitive_jet opΩ hZΩ hCcoordPos hMU hUbud hCoordBud
+    (D₀ + 2) 0 0 g₁ M_g hMg (fun x hx => by simpa using (hDeg x hx).1)
     (by simpa using hg₁) (by omega)
   have hDegPart1 : ∀ x ∈ Ω, (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col 0))
       (sliceCoordinate 1 (dualM x) 0) (D₀ + 2) 0 (g₁ x)).totalDegree ≤ D₀ + 2 :=
     fun x hx => cartesianPrimitive_part1_deg D₀ (mat2OfVec (U x)) (dualM x) 0 (g₁ x) (hDeg x hx).1
-  have hDerP1 := hGDerBud 1 (D₀ + 1) _ (sliceFactor (D₀ + 2) 0 * M_g)
-    (mul_nonneg (hSlicePos (D₀ + 2) 0).le hMg) hDegPart1 hPart1
+  have hDerP1 := cp_gaussianPolyDeriv_jet opΩ hZΩ hMU hUbud 1 (D₀ + 1) _ (S_fac * M_g)
+    (mul_nonneg hSfacPos.le hMg) hDegPart1 hPart1
   have hSub := jetBudget_sub opΩ hZΩ hg₂ hDerP1
-  have hSubBd : M_g + C_gder (D₀ + 1) * (sliceFactor (D₀ + 2) 0 * M_g) ≤ C_sub * M_g := by
-    dsimp only [C_sub]; nlinarith
+  have hSubEq : M_g + cpGderConst n K M_U (D₀ + 1) * (S_fac * M_g) = C_sub * M_g := by
+    dsimp only [C_sub]; ring
   have hSub' : JetBudget K w Ω Z (fun x => polyCutVec (D₀ + 1)
       (g₂ x - gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col 1)
         (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col 0))
           (sliceCoordinate 1 (dualM x) 0) (D₀ + 2) 0 (g₁ x)))) (C_sub * M_g) :=
-    jetBudget_congr opΩ hZΩ (jetBudget_increase hSub hSubBd) fun x _ => (polyCutVec_sub _ _ _).symm
+    jetBudget_congr opΩ hZΩ (jetBudget_increase hSub (le_of_eq hSubEq)) fun x _ => (polyCutVec_sub _ _ _).symm
   have hDegSub : ∀ x ∈ Ω, (g₂ x - gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col 1)
       (slicePrimitive (gaussianPolynomialDerivative 1 ((mat2OfVec (U x)).col 0))
         (sliceCoordinate 1 (dualM x) 0) (D₀ + 2) 0 (g₁ x))).totalDegree ≤ D₀ + 1 := by
@@ -1077,11 +1130,15 @@ theorem exists_cartesianPrimitive_jet_bound {E_dom : Type*}
     refine (totalDegree_sub _ _).trans (max_le (hDeg x hx).2 ?_)
     exact (mem_restrictTotalDegree _ _ _).mp
       (gaussian_derivative_mem (D₀ + 1) 1 _ ((mem_restrictTotalDegree _ _ _).mpr (hDegPart1 x hx)))
-  have hPart2 := hSliceBud (D₀ + 2) 1 0 _ (C_sub * M_g)
-    (mul_nonneg (by have := hSlicePos (D₀ + 2) 0; have := hCgderPos (D₀ + 1); dsimp only [C_sub]; positivity) hMg)
+  have hPart2 := cp_slicePrimitive_jet opΩ hZΩ hCcoordPos hMU hUbud hCoordBud
+    (D₀ + 2) 1 0 _ (C_sub * M_g) (mul_nonneg hCsubPos.le hMg)
     (fun x hx => by simpa using hDegSub x hx) (by simpa using hSub') (by omega)
   have hTot := jetBudget_add opΩ hZΩ hPart1 hPart2
-  refine jetBudget_congr opΩ hZΩ (jetBudget_increase hTot (by dsimp only [C_prim]; nlinarith)) fun x _ => ?_
+  have hTotBd : S_fac * M_g + S_fac * (C_sub * M_g) ≤ C_prim * M_g := by
+    have hEq : S_fac * M_g + S_fac * (C_sub * M_g) = (S_fac + S_fac * C_sub) * M_g := by ring
+    rw [hEq]
+    exact mul_le_mul_of_nonneg_right (by dsimp only [C_prim]; linarith) hMg
+  refine jetBudget_congr opΩ hZΩ (jetBudget_increase hTot hTotBd) fun x _ => ?_
   exact (polyCutVec_add _ _ _).symm
 
 end GramAndPrimitiveJets
@@ -1332,7 +1389,12 @@ theorem exists_transportPair_jet_bound {E_dom : Type*}
   have hRhsCap : M_g + B_adj * gap⁻¹ * M_g ≤ (1 + B_adj) * (1 + gap⁻¹) * M_g := by
     have hBnn : 0 ≤ B_adj := by dsimp only [B_adj, K_y, B_der]; positivity
     have hInvPos : 0 < gap⁻¹ := inv_pos.mpr hgap
-    nlinarith
+    have hCoe : 1 + B_adj * gap⁻¹ ≤ (1 + B_adj) * (1 + gap⁻¹) := by
+      have : (1 + B_adj) * (1 + gap⁻¹) - (1 + B_adj * gap⁻¹) = B_adj + gap⁻¹ := by ring
+      linarith only [this, hBnn, hInvPos]
+    calc
+      M_g + B_adj * gap⁻¹ * M_g = (1 + B_adj * gap⁻¹) * M_g := by ring
+      _ ≤ (1 + B_adj) * (1 + gap⁻¹) * M_g := mul_le_mul_of_nonneg_right hCoe hMg
   have hDegRhs : ∀ x ∈ Ω,
       (g₁ x + gaussianPolynomialAdjoint 1 ((mat2OfVec (U x)).col 0) (sol x).2).totalDegree ≤ D₀ + 1 ∧
       (g₂ x + gaussianPolynomialAdjoint 1 ((mat2OfVec (U x)).col 1) (sol x).2).totalDegree ≤ D₀ + 1 := by
@@ -1399,6 +1461,302 @@ private lemma coefficientRow_eq_sum {n : ℕ} {κ : Type*}
     rw [show s + 1 + t.val = s + (t.val + 1) by omega]
     rfl
 
+private lemma nc_coeffRow_deg {n : ℕ} {κ : Type*} {S j : ℕ} (hjS : j + 1 ≤ S)
+    {E_dom : Type*} {Ω : Set E_dom}
+    {Q : E_dom → ℕ → (Fin n → MvPolynomial (Fin n) ℂ) → (κ → MvPolynomial (Fin n) ℂ)}
+    {prev : E_dom → List (Fin n → MvPolynomial (Fin n) ℂ)}
+    (hPrevLen : ∀ x, (prev x).length = j + 1)
+    (hPrevGr : ∀ x ∈ Ω, GradedCoefficients (prev x))
+    (hQdeg : ∀ k, 1 ≤ k → k ≤ S + 2 → ∀ d ≤ 3 * S,
+      ∀ x ∈ Ω, ∀ f : Fin n → MvPolynomial (Fin n) ℂ, RowDegree d f → RowDegree (k + d) (Q x k f))
+    (s : ℕ) (hs1 : 1 ≤ s) (hs2 : s ≤ 2) (x : E_dom) (hx : x ∈ Ω) :
+    RowDegree (3 * j + s) (coefficientRow (Q x) s (prev x)) := by
+  intro a
+  rw [coefficientRow_eq_sum]
+  refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun t _ => ?_)
+  have htLt : t.val < j + 1 := by have := t.isLt; rwa [hPrevLen x] at this
+  have hPrevD : RowDegree (3 * (j - t.val)) ((prev x).get t) := by
+    have hG := gradedCoefficients_get_deg (prev x) (hPrevGr x hx) t
+    have hEqDeg : 3 * ((prev x).length - 1 - t.val) = 3 * (j - t.val) := by rw [hPrevLen x]; omega
+    rwa [hEqDeg] at hG
+  have hQt := hQdeg (s + t.val) (by omega) (by omega) (3 * (j - t.val)) (by omega) x hx ((prev x).get t) hPrevD
+  exact (hQt a).trans (by omega)
+
+private lemma nc_coeffRow_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n : ℕ} {κ : Type*} [Fintype κ] {S K j : ℕ} (hjS : j + 1 ≤ S)
+    {M_Q K_row M_prev : ℝ} (hMQ : 0 ≤ M_Q) (hMprev : 0 ≤ M_prev)
+    (hKrow : K_row = ((S : ℝ) + 1) * ((2 : ℝ) ^ K * M_Q * (n : ℝ)))
+    {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω) {w : {r : ℝ // 0 < r}}
+    {Q : E_dom → ℕ → (Fin n → MvPolynomial (Fin n) ℂ) → (κ → MvPolynomial (Fin n) ℂ)}
+    {Q_cut : ∀ (k d : ℕ), E_dom → (Fin n → CutSpace n d) →L[ℝ] (κ → CutSpace n (k + d))}
+    {prev : E_dom → List (Fin n → MvPolynomial (Fin n) ℂ)}
+    (hPrevLen : ∀ x, (prev x).length = j + 1)
+    (hPrevGr : ∀ x ∈ Ω, GradedCoefficients (prev x))
+    (hQ : ∀ k, 1 ≤ k → k ≤ S + 2 → ∀ d ≤ 3 * S,
+      JetBudget K w Ω Z (Q_cut k d) M_Q ∧
+      ∀ x ∈ Ω, ∀ f : Fin n → MvPolynomial (Fin n) ℂ, RowDegree d f →
+        RowDegree (k + d) (Q x k f) ∧
+        ∀ a : κ, Q_cut k d x (fun l => polyCutVec d (f l)) a = polyCutVec (k + d) (Q x k f a))
+    (hPrevJet : ∀ t : Fin (j + 1), ∀ a : Fin n,
+      JetBudget K w Ω Z
+        (fun x => polyCutVec (3 * (j - t.val)) (((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) a))
+        M_prev)
+    (s : ℕ) (hs1 : 1 ≤ s) (hs2 : s ≤ 2) (a : κ) :
+    JetBudget K w Ω Z (fun x => polyCutVec (3 * j + s) (coefficientRow (Q x) s (prev x) a))
+      (K_row * M_prev) := by
+  have hEach (t : Fin (j + 1)) :
+      JetBudget K w Ω Z
+        (fun x => polyCutVec (3 * j + s)
+          (Q x (s + t.val) ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) a))
+        ((2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev)) := by
+    let d_t := 3 * (j - t.val)
+    have hPi := jetBudget_pi opΩ hZΩ
+      (fun l x => polyCutVec d_t ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩ l))
+      M_prev hMprev (fun l => hPrevJet t l)
+    have hQSpec := hQ (s + t.val) (by omega) (by omega) d_t (by omega)
+    have hApp := jetBudget_clm_apply opΩ hZΩ hQSpec.1 hPi
+    let projA : (κ → CutSpace n ((s + t.val) + d_t)) →L[ℝ] CutSpace n ((s + t.val) + d_t) :=
+      ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : κ => CutSpace n ((s + t.val) + d_t)) a
+    have hProjNorm : ‖projA‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+      rw [one_mul]; exact norm_le_pi_norm v a
+    have hAtA := jetBudget_increase (jetBudget_clm opΩ hZΩ projA hApp)
+      ((mul_le_mul_of_nonneg_right hProjNorm hApp.2.1).trans_eq (one_mul _))
+    have hEmb := jetBudget_increase
+      (jetBudget_clm opΩ hZΩ
+        (cutEmbed (n := n) (show (s + t.val) + d_t ≤ 3 * j + s by dsimp only [d_t]; omega)) hAtA)
+      ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) hAtA.2.1).trans_eq (one_mul _))
+    refine jetBudget_congr opΩ hZΩ hEmb fun x hx => ?_
+    have hPrevD : RowDegree d_t ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) := by
+      have hG := gradedCoefficients_get_deg (prev x) (hPrevGr x hx) ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩
+      have hEqDeg : 3 * ((prev x).length - 1 - t.val) = d_t := by dsimp only [d_t]; rw [hPrevLen x]; omega
+      rwa [hEqDeg] at hG
+    have hQeq := (hQSpec.2 x hx _ hPrevD).2 a
+    have hQdeg := (hQSpec.2 x hx _ hPrevD).1 a
+    change cutEmbed _ (Q_cut (s + t.val) d_t x _ a) = _
+    rw [hQeq, cutEmbed_polyCutVec _ hQdeg]
+  have hSum := jetBudget_sum opΩ hZΩ Finset.univ
+    (fun t : Fin (j + 1) => fun x => polyCutVec (3 * j + s)
+      (Q x (s + t.val) ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) a))
+    (fun _ => (2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev)) (fun t _ => hEach t)
+  have hSumBd : ∑ _t : Fin (j + 1), (2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev) ≤ K_row * M_prev := by
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    have hJle : ((j + 1 : ℕ) : ℝ) ≤ (S : ℝ) + 1 := by
+      exact_mod_cast Nat.add_le_add_right (Nat.le_of_succ_le hjS) 1
+    have hNN : 0 ≤ (2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev) := by positivity
+    calc
+      ((j + 1 : ℕ) : ℝ) * ((2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev))
+        ≤ ((S : ℝ) + 1) * ((2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev)) :=
+          mul_le_mul_of_nonneg_right hJle hNN
+      _ = K_row * M_prev := by rw [hKrow]; ring
+  refine jetBudget_congr opΩ hZΩ (jetBudget_increase hSum hSumBd) fun x _ => ?_
+  rw [← polyCutVec_sum, coefficientRow_eq_sum]
+  congr 1
+  exact Fintype.sum_equiv (finCongr (hPrevLen x).symm) _ _ (fun _ => rfl)
+
+private lemma nc_imFn_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n : ℕ} {κ : Type*} [Fintype κ] {K j : ℕ}
+    {M_R K_row K_im M_prev : ℝ} (hKim : K_im = (Fintype.card κ : ℝ) * ((2 : ℝ) ^ K * M_R * K_row))
+    {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω) {w : {r : ℝ // 0 < r}}
+    {R : E_dom → Matrix (Fin n) κ ℂ} {row1 : E_dom → κ → MvPolynomial (Fin n) ℂ}
+    (hR : ∀ a l, JetBudget K w Ω Z (fun x => R x a l) M_R)
+    (hRow1 : ∀ l, JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 1) (row1 x l)) (K_row * M_prev))
+    (a : Fin n) :
+    JetBudget K w Ω Z
+      (fun x => polyCutVec (3 * j + 1) ((-(polyApply (constMatrix (R x)) (row1 x))) a))
+      (K_im * M_prev) := by
+  have hTerm (l : κ) :
+      JetBudget K w Ω Z
+        (fun x => R x a l • polyCutVec (3 * j + 1) (row1 x l))
+        ((2 : ℝ) ^ K * M_R * (K_row * M_prev)) :=
+    JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * j + 1))) norm_complexSmulBilin_le_one
+      (hR a l) (hRow1 l)
+  have hSum := jetBudget_sum opΩ hZΩ Finset.univ
+    (fun l x => R x a l • polyCutVec (3 * j + 1) (row1 x l))
+    (fun _ => (2 : ℝ) ^ K * M_R * (K_row * M_prev)) (fun l _ => hTerm l)
+  have hNeg := jetBudget_clm opΩ hZΩ (-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 1))) hSum
+  have hNegNorm : ‖-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 1))‖ ≤ 1 := by
+    rw [norm_neg]; exact ContinuousLinearMap.norm_id_le
+  have hNeg' := jetBudget_increase hNeg (by
+    have h1 := (mul_le_mul_of_nonneg_right hNegNorm hSum.2.1).trans_eq (one_mul _)
+    refine h1.trans (le_of_eq ?_)
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [hKim]; ring)
+  refine jetBudget_congr opΩ hZΩ hNeg' fun x _ => ?_
+  change -(∑ l : κ, R x a l • polyCutVec (3 * j + 1) (row1 x l)) =
+    polyCutVec (3 * j + 1) (-(∑ l : κ, C (R x a l) * row1 x l))
+  simp_rw [← polyCutVec_C_mul]
+  rw [← polyCutVec_sum]
+  ext e; simp [polyCutVec, MvPolynomial.coeff_neg]
+
+private lemma nc_rhsG_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n : ℕ} {κ : Type*} [Fintype κ] {S K j : ℕ} (hjS : j + 1 ≤ S)
+    {M_Q M_L K_row K_im K_qim K_g M_prev : ℝ}
+    (hKimNN : 0 ≤ K_im) (hMprevNN : 0 ≤ M_prev)
+    (hKqim : K_qim = (2 : ℝ) ^ K * M_Q * ((n : ℝ) * K_im))
+    (hKg : K_g = (Fintype.card κ : ℝ) * ((2 : ℝ) ^ K * M_L * (K_qim + K_row)))
+    {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω) {w : {r : ℝ // 0 < r}}
+    {b : ℂ} (hb1 : ‖b‖ ≤ 1)
+    {Q : E_dom → ℕ → (Fin n → MvPolynomial (Fin n) ℂ) → (κ → MvPolynomial (Fin n) ℂ)}
+    {Q_cut : ∀ (k d : ℕ), E_dom → (Fin n → CutSpace n d) →L[ℝ] (κ → CutSpace n (k + d))}
+    {L : E_dom → Matrix (Fin 2) κ ℂ}
+    {imFn : E_dom → Fin n → MvPolynomial (Fin n) ℂ}
+    {row2 : E_dom → κ → MvPolynomial (Fin n) ℂ}
+    (hQ : ∀ k, 1 ≤ k → k ≤ S + 2 → ∀ d ≤ 3 * S,
+      JetBudget K w Ω Z (Q_cut k d) M_Q ∧
+      ∀ x ∈ Ω, ∀ f : Fin n → MvPolynomial (Fin n) ℂ, RowDegree d f →
+        RowDegree (k + d) (Q x k f) ∧
+        ∀ a : κ, Q_cut k d x (fun l => polyCutVec d (f l)) a = polyCutVec (k + d) (Q x k f a))
+    (hL : ∀ a l, JetBudget K w Ω Z (fun x => L x a l) M_L)
+    (hImDeg : ∀ x ∈ Ω, RowDegree (3 * j + 1) (imFn x))
+    (hImJet : ∀ a, JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 1) (imFn x a)) (K_im * M_prev))
+    (hRow2 : ∀ a, JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 2) (row2 x a)) (K_row * M_prev))
+    (i : Fin 2) :
+    JetBudget K w Ω Z
+      (fun x => polyCutVec (3 * j + 2) (-(polyApply (constMatrix (L x)) (b • Q x 1 (imFn x) + row2 x) i)))
+      (K_g * M_prev) := by
+  have hQimJet (a : κ) :
+      JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 2) (b • Q x 1 (imFn x) a)) (K_qim * M_prev) := by
+    have hPi := jetBudget_pi opΩ hZΩ (fun l x => polyCutVec (3 * j + 1) (imFn x l))
+      (K_im * M_prev) (mul_nonneg hKimNN hMprevNN) hImJet
+    have hQ1Spec := hQ 1 le_rfl (by omega) (3 * j + 1) (by omega)
+    have hApp := jetBudget_clm_apply opΩ hZΩ hQ1Spec.1 hPi
+    let projA : (κ → CutSpace n (1 + (3 * j + 1))) →L[ℝ] CutSpace n (1 + (3 * j + 1)) :=
+      ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : κ => CutSpace n (1 + (3 * j + 1))) a
+    have hProjNorm : ‖projA‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+      rw [one_mul]; exact norm_le_pi_norm v a
+    have hAtA := jetBudget_increase (jetBudget_clm opΩ hZΩ projA hApp) (by
+      have h1 := (mul_le_mul_of_nonneg_right hProjNorm hApp.2.1).trans_eq (one_mul _)
+      refine h1.trans (le_of_eq ?_); rw [hKqim]; ring)
+    have hCast : 1 + (3 * j + 1) = 3 * j + 2 := by omega
+    have hAtA' : JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 2) (Q x 1 (imFn x) a)) (K_qim * M_prev) := by
+      refine jetBudget_congr opΩ hZΩ (by simpa only [hCast] using hAtA) fun x hx => ?_
+      have hEq := (hQ1Spec.2 x hx (imFn x) (hImDeg x hx)).2 a
+      simpa only [hCast] using hEq
+    let bCLM : CutSpace n (3 * j + 2) →L[ℝ] CutSpace n (3 * j + 2) := complexSmulBilin b
+    have hBnorm : ‖bCLM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+      rw [show bCLM v = b • v from rfl, norm_smul, one_mul]
+      exact mul_le_of_le_one_left (norm_nonneg v) hb1
+    refine jetBudget_congr opΩ hZΩ (jetBudget_increase (jetBudget_clm opΩ hZΩ bCLM hAtA')
+      ((mul_le_mul_of_nonneg_right hBnorm hAtA'.2.1).trans_eq (one_mul _))) fun x _ => ?_
+    exact (polyCutVec_smul_complex (3 * j + 2) b _).symm
+  have hCombJet (a : κ) :
+      JetBudget K w Ω Z
+        (fun x => polyCutVec (3 * j + 2) (b • Q x 1 (imFn x) a + row2 x a))
+        ((K_qim + K_row) * M_prev) := by
+    have hAdd := jetBudget_add opΩ hZΩ (hQimJet a) (hRow2 a)
+    refine jetBudget_congr opΩ hZΩ (jetBudget_increase hAdd (le_of_eq (by ring))) fun x _ => ?_
+    exact (polyCutVec_add _ _ _).symm
+  have hTerm (a : κ) :
+      JetBudget K w Ω Z
+        (fun x => L x i a • polyCutVec (3 * j + 2) (b • Q x 1 (imFn x) a + row2 x a))
+        ((2 : ℝ) ^ K * M_L * ((K_qim + K_row) * M_prev)) :=
+    JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * j + 2))) norm_complexSmulBilin_le_one
+      (hL i a) (hCombJet a)
+  have hSum := jetBudget_sum opΩ hZΩ Finset.univ
+    (fun a x => L x i a • polyCutVec (3 * j + 2) (b • Q x 1 (imFn x) a + row2 x a))
+    (fun _ => (2 : ℝ) ^ K * M_L * ((K_qim + K_row) * M_prev)) (fun a _ => hTerm a)
+  have hNeg := jetBudget_clm opΩ hZΩ (-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 2))) hSum
+  have hNegNorm : ‖-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 2))‖ ≤ 1 := by
+    rw [norm_neg]; exact ContinuousLinearMap.norm_id_le
+  have hNeg' := jetBudget_increase hNeg (by
+    have h1 := (mul_le_mul_of_nonneg_right hNegNorm hSum.2.1).trans_eq (one_mul _)
+    refine h1.trans (le_of_eq ?_)
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [hKg]; ring)
+  refine jetBudget_congr opΩ hZΩ hNeg' fun x _ => ?_
+  dsimp only [polyApply, constMatrix, Matrix.mulVec, dotProduct, Pi.neg_apply,
+    ContinuousLinearMap.neg_apply, ContinuousLinearMap.id_apply]
+  simp_rw [← polyCutVec_C_mul]
+  rw [← polyCutVec_sum]
+  ext e; simp [polyCutVec, MvPolynomial.coeff_neg]
+
+private lemma nc_head_jet {E_dom : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    {n K j : ℕ}
+    {M_B C_pair C_p_j K_im K_g G_step M_prev gap : ℝ}
+    (hMB : 0 ≤ M_B) (hKimNN : 0 ≤ K_im) (hKgNN : 0 ≤ K_g) (hMprev : 0 < M_prev)
+    (hgap : 0 < gap) (hCpLe : C_p_j ≤ C_pair)
+    (hGstep : K_im + 2 * ((2 : ℝ) ^ K * M_B * (C_pair * K_g)) ≤ G_step)
+    {Ω Z : Set E_dom} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω) {w : {r : ℝ // 0 < r}}
+    {b : ℂ} (hb1 : ‖b‖ ≤ 1)
+    {B : E_dom → Fin n → ℂ} {imFn : E_dom → Fin n → MvPolynomial (Fin n) ℂ}
+    {sol1 sol2 : E_dom → MvPolynomial (Fin n) ℂ}
+    (hB : ∀ l, JetBudget K w Ω Z (fun x => B x l) M_B)
+    (hImDeg : ∀ x ∈ Ω, ∀ a, (imFn x a).totalDegree ≤ 3 * j + 1)
+    (hSol1Deg : ∀ x ∈ Ω, (sol1 x).totalDegree ≤ 3 * j + 3)
+    (hSol2Deg : ∀ x ∈ Ω, (sol2 x).totalDegree ≤ 3 * j + 1)
+    (hImJet : ∀ a, JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 1) (imFn x a)) (K_im * M_prev))
+    (hSol1Jet : JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 3) (sol1 x)) (C_p_j * (1 + gap⁻¹) * (K_g * M_prev)))
+    (hSol2Jet : JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 1) (sol2 x)) (C_p_j * (1 + gap⁻¹) * (K_g * M_prev)))
+    (a : Fin n) :
+    JetBudget K w Ω Z
+      (fun x => polyCutVec (3 * (j + 1)) (b • imFn x a + (C (B x a) * sol1 x + C (conj (B x a)) * sol2 x)))
+      (G_step * ((1 + gap⁻¹) * M_prev)) := by
+  have hGap1 : 1 ≤ 1 + gap⁻¹ := by linarith [inv_pos.mpr hgap]
+  have hImEmb := jetBudget_increase
+    (jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show 3 * j + 1 ≤ 3 * (j + 1) by omega)) (hImJet a))
+    ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) (hImJet a).2.1).trans_eq (one_mul _))
+  let bCLM : CutSpace n (3 * (j + 1)) →L[ℝ] CutSpace n (3 * (j + 1)) := complexSmulBilin b
+  have hBnorm : ‖bCLM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+    rw [show bCLM v = b • v from rfl, norm_smul, one_mul]
+    exact mul_le_of_le_one_left (norm_nonneg v) hb1
+  have hBIm := jetBudget_increase (jetBudget_clm opΩ hZΩ bCLM hImEmb)
+    ((mul_le_mul_of_nonneg_right hBnorm hImEmb.2.1).trans_eq (one_mul _))
+  have hSol2Emb := jetBudget_increase
+    (jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show 3 * j + 1 ≤ 3 * (j + 1) by omega)) hSol2Jet)
+    ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) hSol2Jet.2.1).trans_eq (one_mul _))
+  have hSol1Emb := jetBudget_increase
+    (jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show 3 * j + 3 ≤ 3 * (j + 1) by omega)) hSol1Jet)
+    ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) hSol1Jet.2.1).trans_eq (one_mul _))
+  have hBconj : JetBudget K w Ω Z (fun x => conj (B x a)) M_B := by
+    have hCN : ‖Complex.conjCLE.toContinuousLinearMap‖ ≤ 1 :=
+      ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c => by simp [Complex.conjCLE_apply]
+    exact jetBudget_increase (jetBudget_clm opΩ hZΩ Complex.conjCLE.toContinuousLinearMap (hB a))
+      ((mul_le_mul_of_nonneg_right hCN hMB).trans_eq (one_mul _))
+  have hBsol1 := JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * (j + 1))))
+    norm_complexSmulBilin_le_one (hB a) hSol1Emb
+  have hBsol2 := JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * (j + 1))))
+    norm_complexSmulBilin_le_one hBconj hSol2Emb
+  have hHeadSum := jetBudget_add opΩ hZΩ hBIm (jetBudget_add opΩ hZΩ hBsol1 hBsol2)
+  have hHeadBd :
+      K_im * M_prev +
+        ((2 : ℝ) ^ K * M_B * (C_p_j * (1 + gap⁻¹) * (K_g * M_prev)) +
+          (2 : ℝ) ^ K * M_B * (C_p_j * (1 + gap⁻¹) * (K_g * M_prev))) ≤
+        G_step * ((1 + gap⁻¹) * M_prev) := by
+    have hProdPos : 0 < (1 + gap⁻¹) * M_prev := mul_pos (zero_lt_one.trans_le hGap1) hMprev
+    have hT1 : K_im * M_prev ≤ K_im * ((1 + gap⁻¹) * M_prev) :=
+      mul_le_mul_of_nonneg_left (le_mul_of_one_le_left hMprev.le hGap1) hKimNN
+    have hT2 : (2 : ℝ) ^ K * M_B * (C_p_j * (1 + gap⁻¹) * (K_g * M_prev)) ≤
+        (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) := by
+      have hA := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCpLe (by positivity))
+        (mul_nonneg hKgNN hMprev.le)
+      calc
+        (2 : ℝ) ^ K * M_B * _ ≤ (2 : ℝ) ^ K * M_B * (C_pair * (1 + gap⁻¹) * (K_g * M_prev)) :=
+          mul_le_mul_of_nonneg_left hA (by positivity)
+        _ = (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) := by ring
+    have hSumLe : K_im * ((1 + gap⁻¹) * M_prev) +
+        ((2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) +
+          (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev)) =
+        (K_im + 2 * ((2 : ℝ) ^ K * M_B * (C_pair * K_g))) * ((1 + gap⁻¹) * M_prev) := by ring
+    calc
+      K_im * M_prev + _
+        ≤ K_im * ((1 + gap⁻¹) * M_prev) +
+            ((2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) +
+              (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev)) :=
+          add_le_add hT1 (add_le_add hT2 hT2)
+      _ = (K_im + 2 * ((2 : ℝ) ^ K * M_B * (C_pair * K_g))) * ((1 + gap⁻¹) * M_prev) := hSumLe
+      _ ≤ G_step * ((1 + gap⁻¹) * M_prev) := mul_le_mul_of_nonneg_right hGstep hProdPos.le
+  refine jetBudget_congr opΩ hZΩ (jetBudget_increase hHeadSum hHeadBd) fun x hx => ?_
+  dsimp only [bCLM, complexSmulBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
+    AddHom.coe_mk, ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.lsmul_apply,
+    Complex.conjCLE_apply]
+  rw [cutEmbed_polyCutVec _ (hImDeg x hx a), cutEmbed_polyCutVec _ (hSol1Deg x hx),
+    cutEmbed_polyCutVec _ (hSol2Deg x hx), ← polyCutVec_smul_complex,
+    ← polyCutVec_C_mul, ← polyCutVec_C_mul, ← polyCutVec_add, ← polyCutVec_add]
+
 private lemma normalizedCoefficients_succ_jet {E_dom : Type*}
     [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
     {n : ℕ} {κ : Type*} [Fintype κ] {S K j : ℕ} (hjS : j + 1 ≤ S)
@@ -1459,68 +1817,12 @@ private lemma normalizedCoefficients_succ_jet {E_dom : Type*}
     normalizedCoefficients_length (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b j
   let M_prev : ℝ := B₀ * G_step ^ j * (1 + gap⁻¹) ^ j
   have hMprevPos : 0 < M_prev := by dsimp only [M_prev]; positivity
-  have hPrevDeg (x : E_dom) (hx : x ∈ Ω) (t : Fin (j + 1)) :
-      RowDegree (3 * (j - t.val)) ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) := by
-    have hG := gradedCoefficients_get_deg (prev x) (hPrevGr x hx) ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩
-    have hEqDeg : 3 * ((prev x).length - 1 - t.val) = 3 * (j - t.val) := by rw [hPrevLen x]; omega
-    rwa [hEqDeg] at hG
   have hCoeffRowDeg (s : ℕ) (hs1 : 1 ≤ s) (hs2 : s ≤ 2) (x : E_dom) (hx : x ∈ Ω) :
-      RowDegree (3 * j + s) (coefficientRow (Q x) s (prev x)) := by
-    intro a
-    rw [coefficientRow_eq_sum]
-    refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun t _ => ?_)
-    have htLt : t.val < j + 1 := by have := t.isLt; rwa [hPrevLen x] at this
-    have hQt := (hQ (s + t.val) (by omega) (by omega) (3 * (j - t.val)) (by omega)).2 x hx
-      ((prev x).get t) (hPrevDeg x hx ⟨t.val, htLt⟩)
-    exact (hQt.1 a).trans (by omega)
-  have hCoeffRowJet (s : ℕ) (hs1 : 1 ≤ s) (hs2 : s ≤ 2) (a : κ) :
-      JetBudget K w Ω Z (fun x => polyCutVec (3 * j + s) (coefficientRow (Q x) s (prev x) a))
-        (K_row * M_prev) := by
-    have hEach (t : Fin (j + 1)) :
-        JetBudget K w Ω Z
-          (fun x => polyCutVec (3 * j + s)
-            (Q x (s + t.val) ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) a))
-          ((2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev)) := by
-      let d_t := 3 * (j - t.val)
-      have hPi := jetBudget_pi opΩ hZΩ
-        (fun l x => polyCutVec d_t ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩ l))
-        M_prev hMprevPos.le (fun l => hPrevJet t l)
-      have hQSpec := hQ (s + t.val) (by omega) (by omega) d_t (by omega)
-      have hApp := jetBudget_clm_apply opΩ hZΩ hQSpec.1 hPi
-      let projA : (κ → CutSpace n ((s + t.val) + d_t)) →L[ℝ] CutSpace n ((s + t.val) + d_t) :=
-        ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : κ => CutSpace n ((s + t.val) + d_t)) a
-      have hProjNorm : ‖projA‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-        rw [one_mul]; exact norm_le_pi_norm v a
-      have hAtA := jetBudget_increase (jetBudget_clm opΩ hZΩ projA hApp)
-        ((mul_le_mul_of_nonneg_right hProjNorm hApp.2.1).trans_eq (one_mul _))
-      have hEmb := jetBudget_increase
-        (jetBudget_clm opΩ hZΩ
-          (cutEmbed (n := n) (show (s + t.val) + d_t ≤ 3 * j + s by dsimp only [d_t]; omega)) hAtA)
-        ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) hAtA.2.1).trans_eq (one_mul _))
-      refine jetBudget_congr opΩ hZΩ hEmb fun x hx => ?_
-      have hQeq := (hQSpec.2 x hx ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) (hPrevDeg x hx t)).2 a
-      have hQdeg := (hQSpec.2 x hx ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) (hPrevDeg x hx t)).1 a
-      change cutEmbed _ (Q_cut (s + t.val) d_t x _ a) = _
-      rw [hQeq, cutEmbed_polyCutVec _ hQdeg]
-    have hSum := jetBudget_sum opΩ hZΩ Finset.univ
-      (fun t : Fin (j + 1) => fun x => polyCutVec (3 * j + s)
-        (Q x (s + t.val) ((prev x).get ⟨t.val, by rw [hPrevLen x]; exact t.isLt⟩) a))
-      (fun _ => (2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev)) (fun t _ => hEach t)
-    have hSumBd : ∑ _t : Fin (j + 1), (2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev) ≤ K_row * M_prev := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      have hJle : ((j + 1 : ℕ) : ℝ) ≤ (S : ℝ) + 1 := by
-        exact_mod_cast Nat.add_le_add_right (Nat.le_of_succ_le hjS) 1
-      have hNN : 0 ≤ (2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev) := by positivity
-      calc
-        ((j + 1 : ℕ) : ℝ) * ((2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev))
-          ≤ ((S : ℝ) + 1) * ((2 : ℝ) ^ K * M_Q * ((n : ℝ) * M_prev)) :=
-            mul_le_mul_of_nonneg_right hJle hNN
-        _ = K_row * M_prev := by rw [hKrow]; ring
-    refine jetBudget_congr opΩ hZΩ (jetBudget_increase hSum hSumBd) fun x _ => ?_
-    rw [← polyCutVec_sum, coefficientRow_eq_sum]
-    congr 1
-    exact Fintype.sum_equiv (finCongr (hPrevLen x).symm) _ _ (fun _ => rfl)
-  -- Step 2: `imFn(x) = -polyApply (constMatrix (R x)) (coefficientRow (Q x) 1 (prev x))`
+      RowDegree (3 * j + s) (coefficientRow (Q x) s (prev x)) :=
+    nc_coeffRow_deg hjS hPrevLen hPrevGr (fun k hk1 hk2 d hd x hx f hf => ((hQ k hk1 hk2 d hd).2 x hx f hf).1)
+      s hs1 hs2 x hx
+  have hCoeffRowJet (s : ℕ) (hs1 : 1 ≤ s) (hs2 : s ≤ 2) (a : κ) :=
+    nc_coeffRow_jet hjS hMQ hMprevPos.le hKrow opΩ hZΩ hPrevLen hPrevGr hQ hPrevJet s hs1 hs2 a
   let imFn (x : E_dom) : Fin n → MvPolynomial (Fin n) ℂ :=
     -(polyApply (constMatrix (R x)) (coefficientRow (Q x) 1 (prev x)))
   have hImDeg (x : E_dom) (hx : x ∈ Ω) : RowDegree (3 * j + 1) (imFn x) := by
@@ -1529,65 +1831,7 @@ private lemma normalizedCoefficients_succ_jet {E_dom : Type*}
     rw [totalDegree_neg]
     refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun l _ => ?_)
     exact (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact hCoeffRowDeg 1 le_rfl (by omega) x hx l)
-  have hImJet (a : Fin n) :
-      JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 1) (imFn x a)) (K_im * M_prev) := by
-    have hTerm (l : κ) :
-        JetBudget K w Ω Z
-          (fun x => R x a l • polyCutVec (3 * j + 1) (coefficientRow (Q x) 1 (prev x) l))
-          ((2 : ℝ) ^ K * M_R * (K_row * M_prev)) :=
-      JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * j + 1))) norm_complexSmulBilin_le_one
-        (hR a l) (hCoeffRowJet 1 le_rfl (by omega) l)
-    have hSum := jetBudget_sum opΩ hZΩ Finset.univ
-      (fun l x => R x a l • polyCutVec (3 * j + 1) (coefficientRow (Q x) 1 (prev x) l))
-      (fun _ => (2 : ℝ) ^ K * M_R * (K_row * M_prev)) (fun l _ => hTerm l)
-    have hNeg := jetBudget_clm opΩ hZΩ (-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 1))) hSum
-    have hNegNorm : ‖-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 1))‖ ≤ 1 := by
-      rw [norm_neg]; exact ContinuousLinearMap.norm_id_le
-    have hNeg' := jetBudget_increase hNeg (by
-      have h1 := (mul_le_mul_of_nonneg_right hNegNorm hSum.2.1).trans_eq (one_mul _)
-      refine h1.trans (le_of_eq ?_)
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      rw [hKim]; ring)
-    refine jetBudget_congr opΩ hZΩ hNeg' fun x _ => ?_
-    change -(∑ l : κ, R x a l • polyCutVec (3 * j + 1) (coefficientRow (Q x) 1 (prev x) l)) =
-      polyCutVec (3 * j + 1) (-(∑ l : κ, C (R x a l) * coefficientRow (Q x) 1 (prev x) l))
-    simp_rw [← polyCutVec_C_mul]
-    rw [← polyCutVec_sum]
-    ext e; simp [polyCutVec, MvPolynomial.coeff_neg]
-  -- Step 3: `b • Q x 1 (imFn x) + coefficientRow (Q x) 2 (prev x)`
-  have hQimJet (a : κ) :
-      JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 2) (b • Q x 1 (imFn x) a)) (K_qim * M_prev) := by
-    have hPi := jetBudget_pi opΩ hZΩ (fun l x => polyCutVec (3 * j + 1) (imFn x l))
-      (K_im * M_prev) (mul_nonneg hKimNN hMprevPos.le) hImJet
-    have hQ1Spec := hQ 1 le_rfl (by omega) (3 * j + 1) (by omega)
-    have hApp := jetBudget_clm_apply opΩ hZΩ hQ1Spec.1 hPi
-    let projA : (κ → CutSpace n (1 + (3 * j + 1))) →L[ℝ] CutSpace n (1 + (3 * j + 1)) :=
-      ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : κ => CutSpace n (1 + (3 * j + 1))) a
-    have hProjNorm : ‖projA‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-      rw [one_mul]; exact norm_le_pi_norm v a
-    have hAtA := jetBudget_increase (jetBudget_clm opΩ hZΩ projA hApp) (by
-      have h1 := (mul_le_mul_of_nonneg_right hProjNorm hApp.2.1).trans_eq (one_mul _)
-      refine h1.trans (le_of_eq ?_); rw [hKqim]; ring)
-    have hCast : 1 + (3 * j + 1) = 3 * j + 2 := by omega
-    have hAtA' : JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 2) (Q x 1 (imFn x) a)) (K_qim * M_prev) := by
-      refine jetBudget_congr opΩ hZΩ (by simpa only [hCast] using hAtA) fun x hx => ?_
-      have hEq := (hQ1Spec.2 x hx (imFn x) (hImDeg x hx)).2 a
-      simpa only [hCast] using hEq
-    let bCLM : CutSpace n (3 * j + 2) →L[ℝ] CutSpace n (3 * j + 2) := complexSmulBilin b
-    have hBnorm : ‖bCLM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-      rw [show bCLM v = b • v from rfl, norm_smul, one_mul]
-      exact mul_le_of_le_one_left (norm_nonneg v) hb1
-    refine jetBudget_congr opΩ hZΩ (jetBudget_increase (jetBudget_clm opΩ hZΩ bCLM hAtA')
-      ((mul_le_mul_of_nonneg_right hBnorm hAtA'.2.1).trans_eq (one_mul _))) fun x _ => ?_
-    exact (polyCutVec_smul_complex (3 * j + 2) b _).symm
-  have hCombJet (a : κ) :
-      JetBudget K w Ω Z
-        (fun x => polyCutVec (3 * j + 2) (b • Q x 1 (imFn x) a + coefficientRow (Q x) 2 (prev x) a))
-        ((K_qim + K_row) * M_prev) := by
-    have hAdd := jetBudget_add opΩ hZΩ (hQimJet a) (hCoeffRowJet 2 (by omega) le_rfl a)
-    refine jetBudget_congr opΩ hZΩ (jetBudget_increase hAdd (by ring_nf; exact le_rfl)) fun x _ => ?_
-    exact (polyCutVec_add _ _ _).symm
-  -- Step 4: `rhsG`
+  have hImJet (a : Fin n) := nc_imFn_jet hKim opΩ hZΩ hR (hCoeffRowJet 1 le_rfl (by omega)) a
   let rhsG (x : E_dom) (i : Fin 2) : MvPolynomial (Fin n) ℂ :=
     -(polyApply (constMatrix (L x)) (b • Q x 1 (imFn x) + coefficientRow (Q x) 2 (prev x)) i)
   have hGdeg (x : E_dom) (hx : x ∈ Ω) (i : Fin 2) : (rhsG x i).totalDegree ≤ 3 * j + 2 := by
@@ -1602,34 +1846,9 @@ private lemma normalizedCoefficients_succ_jet {E_dom : Type*}
       have h1 := ((hQ 1 le_rfl (by omega) (3 * j + 1) (by omega)).2 x hx (imFn x) (hImDeg x hx)).1 a
       omega
     · exact hCoeffRowDeg 2 (by omega) le_rfl x hx a
-  have hGjet (i : Fin 2) :
-      JetBudget K w Ω Z (fun x => polyCutVec (3 * j + 2) (rhsG x i)) (K_g * M_prev) := by
-    have hTerm (a : κ) :
-        JetBudget K w Ω Z
-          (fun x => L x i a • polyCutVec (3 * j + 2)
-            (b • Q x 1 (imFn x) a + coefficientRow (Q x) 2 (prev x) a))
-          ((2 : ℝ) ^ K * M_L * ((K_qim + K_row) * M_prev)) :=
-      JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * j + 2))) norm_complexSmulBilin_le_one
-        (hL i a) (hCombJet a)
-    have hSum := jetBudget_sum opΩ hZΩ Finset.univ
-      (fun a x => L x i a • polyCutVec (3 * j + 2)
-        (b • Q x 1 (imFn x) a + coefficientRow (Q x) 2 (prev x) a))
-      (fun _ => (2 : ℝ) ^ K * M_L * ((K_qim + K_row) * M_prev)) (fun a _ => hTerm a)
-    have hNeg := jetBudget_clm opΩ hZΩ (-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 2))) hSum
-    have hNegNorm : ‖-ContinuousLinearMap.id ℝ (CutSpace n (3 * j + 2))‖ ≤ 1 := by
-      rw [norm_neg]; exact ContinuousLinearMap.norm_id_le
-    have hNeg' := jetBudget_increase hNeg (by
-      have h1 := (mul_le_mul_of_nonneg_right hNegNorm hSum.2.1).trans_eq (one_mul _)
-      refine h1.trans (le_of_eq ?_)
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      rw [hKg]; ring)
-    refine jetBudget_congr opΩ hZΩ hNeg' fun x _ => ?_
-    dsimp only [rhsG, polyApply, constMatrix, Matrix.mulVec, dotProduct, Pi.neg_apply,
-      ContinuousLinearMap.neg_apply, ContinuousLinearMap.id_apply]
-    simp_rw [← polyCutVec_C_mul]
-    rw [← polyCutVec_sum]
-    ext e; simp [polyCutVec, MvPolynomial.coeff_neg]
-  -- Step 5: Apply `hPairSpec`
+  have hGjet (i : Fin 2) :=
+    nc_rhsG_jet hjS hKimNN hMprevPos.le hKqim hKg opΩ hZΩ hb1 hQ hL hImDeg hImJet
+      (hCoeffRowJet 2 (by omega) le_rfl) i
   have hPair := hPairSpec (fun x => rhsG x 0) (fun x => rhsG x 1) (K_g * M_prev)
     (mul_nonneg hKgNN hMprevPos.le) (fun x hx => ⟨hGdeg x hx 0, hGdeg x hx 1⟩) (hGjet 0) (hGjet 1)
   let sol (x : E_dom) := transportPair (3 * j + 1) 1 (mat2OfVec (U x)) (rhsG x 0) (rhsG x 1)
@@ -1670,60 +1889,12 @@ private lemma normalizedCoefficients_succ_jet {E_dom : Type*}
   cases ht : t.val with
   | zero =>
     simp only [Nat.sub_zero]
-    have hImEmb := jetBudget_increase
-      (jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show 3 * j + 1 ≤ 3 * (j + 1) by omega)) (hImJet a))
-      ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) (hImJet a).2.1).trans_eq (one_mul _))
-    let bCLM : CutSpace n (3 * (j + 1)) →L[ℝ] CutSpace n (3 * (j + 1)) := complexSmulBilin b
-    have hBnorm : ‖bCLM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-      rw [show bCLM v = b • v from rfl, norm_smul, one_mul]
-      exact mul_le_of_le_one_left (norm_nonneg v) hb1
-    have hBIm := jetBudget_increase (jetBudget_clm opΩ hZΩ bCLM hImEmb)
-      ((mul_le_mul_of_nonneg_right hBnorm hImEmb.2.1).trans_eq (one_mul _))
-    have hSol2Emb := jetBudget_increase
-      (jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show 3 * j + 1 ≤ 3 * (j + 1) by omega)) hPair.1)
-      ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) hPair.1.2.1).trans_eq (one_mul _))
-    have hSol1Emb := jetBudget_increase
-      (jetBudget_clm opΩ hZΩ (cutEmbed (n := n) (show 3 * j + 3 ≤ 3 * (j + 1) by omega)) hPair.2)
-      ((mul_le_mul_of_nonneg_right (norm_cutEmbed_le_one _) hPair.2.2.1).trans_eq (one_mul _))
-    have hBconj : JetBudget K w Ω Z (fun x => conj (B x a)) M_B := by
-      have hCN : ‖Complex.conjCLE.toContinuousLinearMap‖ ≤ 1 :=
-        ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c => by simp [Complex.conjCLE_apply]
-      exact jetBudget_increase (jetBudget_clm opΩ hZΩ Complex.conjCLE.toContinuousLinearMap (hB a))
-        ((mul_le_mul_of_nonneg_right hCN hMB).trans_eq (one_mul _))
-    have hBsol1 := JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * (j + 1))))
-      norm_complexSmulBilin_le_one (hB a) hSol1Emb
-    have hBsol2 := JetBudget.bilinear opΩ hZΩ (complexSmulBilin (V := CutSpace n (3 * (j + 1))))
-      norm_complexSmulBilin_le_one hBconj hSol2Emb
-    have hHeadSum := jetBudget_add opΩ hZΩ hBIm (jetBudget_add opΩ hZΩ hBsol1 hBsol2)
-    have hHeadBd :
-        K_im * M_prev +
-          ((2 : ℝ) ^ K * M_B * (C_p_j * (1 + gap⁻¹) * (K_g * M_prev)) +
-            (2 : ℝ) ^ K * M_B * (C_p_j * (1 + gap⁻¹) * (K_g * M_prev))) ≤
-          B₀ * G_step ^ (j + 1) * (1 + gap⁻¹) ^ (j + 1) := by
-      have hT1 : K_im * M_prev ≤ K_im * ((1 + gap⁻¹) * M_prev) := by nlinarith [mul_nonneg hKimNN hMprevPos.le]
-      have hT2 : (2 : ℝ) ^ K * M_B * (C_p_j * (1 + gap⁻¹) * (K_g * M_prev)) ≤
-          (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) := by
-        have hA := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCpLe (by positivity))
-          (mul_nonneg hKgNN hMprevPos.le)
-        calc
-          (2 : ℝ) ^ K * M_B * _ ≤ (2 : ℝ) ^ K * M_B * (C_pair * (1 + gap⁻¹) * (K_g * M_prev)) :=
-            mul_le_mul_of_nonneg_left hA (by positivity)
-          _ = (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) := by ring
-      have hStepEq : G_step * ((1 + gap⁻¹) * M_prev) = B₀ * G_step ^ (j + 1) * (1 + gap⁻¹) ^ (j + 1) := by
-        dsimp only [M_prev]; rw [pow_succ, pow_succ]; ring
-      have hTot : K_im * ((1 + gap⁻¹) * M_prev) +
-          ((2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev) +
-            (2 : ℝ) ^ K * M_B * (C_pair * K_g) * ((1 + gap⁻¹) * M_prev)) ≤
-          G_step * ((1 + gap⁻¹) * M_prev) := by
-        nlinarith [mul_pos (zero_lt_one.trans_le hGap1) hMprevPos]
-      linarith
-    refine jetBudget_congr opΩ hZΩ (jetBudget_increase hHeadSum hHeadBd) fun x hx => ?_
-    dsimp only [bCLM, complexSmulBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
-      AddHom.coe_mk, ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.lsmul_apply,
-      Complex.conjCLE_apply]
-    rw [cutEmbed_polyCutVec _ (hImDeg x hx a), cutEmbed_polyCutVec _ (hSolDeg x hx).2,
-      cutEmbed_polyCutVec _ (hSolDeg x hx).1, ← polyCutVec_smul_complex,
-      ← polyCutVec_C_mul, ← polyCutVec_C_mul, ← polyCutVec_add, ← polyCutVec_add]
+    have hHead := nc_head_jet hMB hKimNN hKgNN hMprevPos hgap hCpLe hGstep opΩ hZΩ hb1
+      hB hImDeg (fun x hx => (hSolDeg x hx).2) (fun x hx => (hSolDeg x hx).1)
+      hImJet hPair.2 hPair.1 a
+    have hStepEq : G_step * ((1 + gap⁻¹) * M_prev) = B₀ * G_step ^ (j + 1) * (1 + gap⁻¹) ^ (j + 1) := by
+      dsimp only [M_prev]; rw [pow_succ, pow_succ]; ring
+    refine jetBudget_congr opΩ hZΩ (jetBudget_increase hHead (le_of_eq hStepEq)) fun x _ => ?_
     congr 1
     have hGet0 : (vs x).get ⟨0, by rw [normalizedCoefficients_length]; exact Nat.zero_lt_succ _⟩ a =
         (normalizedParts (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b (prev x)).2 a := rfl
@@ -1735,8 +1906,8 @@ private lemma normalizedCoefficients_succ_jet {E_dom : Type*}
     rw [hSubEq]
     have hPrev := hPrevJet ⟨t', htLt⟩ a
     have hGrow : B₀ * G_step ^ j * (1 + gap⁻¹) ^ j ≤ B₀ * G_step ^ (j + 1) * (1 + gap⁻¹) ^ (j + 1) := by
-      have hCs : B₀ * G_step ^ j ≤ B₀ * G_step ^ (j + 1) := by
-        rw [pow_succ]; nlinarith [hB01, one_le_pow₀ hGstep1 (n := j)]
+      have hCs : B₀ * G_step ^ j ≤ B₀ * G_step ^ (j + 1) :=
+        mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hGstep1 (Nat.le_succ j)) (zero_le_one.trans hB01)
       have hGp : (1 + gap⁻¹) ^ j ≤ (1 + gap⁻¹) ^ (j + 1) := pow_le_pow_right₀ hGap1 (Nat.le_succ j)
       exact mul_le_mul hCs hGp (by positivity) (by positivity)
     refine jetBudget_congr opΩ hZΩ (jetBudget_increase hPrev hGrow) fun x _ => ?_
@@ -1807,8 +1978,7 @@ theorem exists_normalizedCoefficients_jet_bound {E_dom : Type*}
   let C_histJet : ℝ := C_step S
   have hChist1 : 1 ≤ C_histJet := by
     dsimp only [C_histJet, C_step]
-    have := one_le_pow₀ hGstep1 (n := S)
-    nlinarith
+    exact one_le_mul_of_one_le_of_one_le hB01 (one_le_pow₀ hGstep1)
   refine ⟨C_histJet, hChist1, ?_⟩
   intro Ω Z opΩ hZΩ w b gap hb1 hgap hgap1 Q Q_cut R L B U hQ hR hL hB hUsm hGram hLow hFloor hU0 hUd
   have hGap1 : 1 ≤ 1 + gap⁻¹ := by linarith [inv_pos.mpr hgap]
