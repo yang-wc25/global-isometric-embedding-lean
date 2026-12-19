@@ -361,10 +361,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
-set_option profiler true
-set_option profiler.threshold 50
-set_option maxHeartbeats 120000
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 200000
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
