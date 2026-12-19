@@ -59,31 +59,6 @@ open CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-private abbrev tpcMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev tpcMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev tpcMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] tpcMapNorm tpcMapSeminorm tpcMapSpace
-
-private abbrev tpcMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev tpcMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := tpcMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] tpcMapOpNorm tpcMapTopology
-
 local notation "Pos" => {r : ℝ // 0 < r}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Key" => (ℕ ⊕ ℕ)
@@ -222,17 +197,21 @@ theorem markParamToPolynomialMark_smooth :
     (matToBilin n).comp ((ContinuousLinearMap.fst ℝ M M).comp pMid)
   let fChirp : MarkParam J n →L[ℝ] (E n →L[ℝ] E n →L[ℝ] ℝ) :=
     (matToBilin n).comp ((ContinuousLinearMap.snd ℝ M M).comp pMid)
-  exact
+  have hDamp : (fun p : MarkParam J n => (markParamToPolynomialMark p).damping) = ⇑fDamp := rfl
+  have hChirp : (fun p : MarkParam J n => (markParamToPolynomialMark p).chirp) = ⇑fChirp := rfl
+  refine
     { width := contDiff_fst.comp contDiff_fst
       weight := contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
       frequency := (InnerProductSpace.toDual ℝ (E n)).toContinuousLinearMap.contDiff.comp
         (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
-      damping := fDamp.contDiff
-      chirp := fChirp.contDiff
+      damping := ?_
+      chirp := ?_
       realCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
         (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
       imagCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
         (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)) }
+  · rw [hDamp]; exact ContinuousLinearMap.contDiff fDamp
+  · rw [hChirp]; exact ContinuousLinearMap.contDiff fChirp
 
 /-- Pure Stage-A compact parameter box in `MarkParam J n`. -/
 def compactMarkBox (J : Type*) [Fintype J] (n : ℕ)
@@ -564,7 +543,7 @@ theorem primary_attenuated_observed_velocity_of_native_jets
       have hMul : (returnedVelocityChartPrice T N : ℝ) * cLoc ≤ (chart : ℝ) * cLoc :=
         mul_le_mul_of_nonneg_right hC jr.budget.2.1
       have hEq : (chart : ℝ) * cLoc = modeFee i := by
-        dsimp only [modeFee, oneFee, cLoc]; rw [hWval, mul_div_assoc]
+        dsimp only [modeFee, oneFee, cLoc, baseC]; rw [hWval]; ring
       exact hMul.trans_eq hEq
     exact ⟨O, op, mem, re.increase payment, im.increase payment⟩
   have off (i : Fin W.weight.count) (outside : i ∉ active) :
