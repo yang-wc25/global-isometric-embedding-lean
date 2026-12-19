@@ -68,6 +68,7 @@ private theorem rank_of_column_pair {J : Type*} [Fintype J] [DecidableEq J]
   exact good
 
 set_option maxHeartbeats 900000 in
+omit [FiniteDimensional ℝ E₀] in
 /-- Buy the gain radius and the interval simultaneously. The witness on
 the central axis uses the same ordered stresses as the elected high group. -/
 theorem reserve_of_physical_opening
