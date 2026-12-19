@@ -189,29 +189,28 @@ theorem markParamToPolynomialMark_polynomialMarkToParam (m : PolynomialMark J n 
 
 theorem markParamToPolynomialMark_smooth :
     PolynomialMarkSmooth (markParamToPolynomialMark (J := J) (n := n)) := by
-  let M := EuclideanSpace ℝ (Fin n × Fin n)
-  let C := (J → E (criticalDim n)) × (J → E (criticalDim n))
-  let pMid : MarkParam J n →L[ℝ] M × M :=
-    (ContinuousLinearMap.fst ℝ (M × M) C).comp (ContinuousLinearMap.snd ℝ (ℝ × ℝ × E n) ((M × M) × C))
-  let fDamp : MarkParam J n →L[ℝ] (E n →L[ℝ] E n →L[ℝ] ℝ) :=
-    (matToBilin n).comp ((ContinuousLinearMap.fst ℝ M M).comp pMid)
-  let fChirp : MarkParam J n →L[ℝ] (E n →L[ℝ] E n →L[ℝ] ℝ) :=
-    (matToBilin n).comp ((ContinuousLinearMap.snd ℝ M M).comp pMid)
-  have hDamp : (fun p : MarkParam J n => (markParamToPolynomialMark p).damping) = ⇑fDamp := rfl
-  have hChirp : (fun p : MarkParam J n => (markParamToPolynomialMark p).chirp) = ⇑fChirp := rfl
-  refine
+  have hMatEq : (fun M : EuclideanSpace ℝ (Fin n × Fin n) => matToBilin n M) =
+      materialHessianPart (fun M i j => (M (i, j) : ℂ)) Complex.reCLM := by
+    funext M; apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
+    rw [matToBilin_apply, materialHessianPart, markHessianForm_apply, materialPhaseBilinear_apply]
+    simp only [dotProduct, Matrix.mulVec, EuclideanSpace.equiv_apply, Finset.mul_sum,
+      map_sum, Complex.reCLM_apply, ← Complex.ofReal_mul, Complex.ofReal_re]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have hMatSmooth : ContDiff ℝ ∞ (fun M : EuclideanSpace ℝ (Fin n × Fin n) => matToBilin n M) := by
+    rw [hMatEq, ← contDiffOn_univ]
+    exact materialHessianPart_smooth (fun M i j => (M (i, j) : ℂ)) Complex.reCLM univ fun i j =>
+      (Complex.ofRealCLM.contDiff.comp (EuclideanSpace.proj (i, j)).contDiff).contDiffOn
+  exact
     { width := contDiff_fst.comp contDiff_fst
       weight := contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
       frequency := (InnerProductSpace.toDual ℝ (E n)).toContinuousLinearMap.contDiff.comp
         (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
-      damping := ?_
-      chirp := ?_
+      damping := hMatSmooth.comp (contDiff_fst.comp (contDiff_fst.comp contDiff_snd))
+      chirp := hMatSmooth.comp (contDiff_snd.comp (contDiff_fst.comp contDiff_snd))
       realCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
         (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
       imagCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
         (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)) }
-  · rw [hDamp]; exact ContinuousLinearMap.contDiff fDamp
-  · rw [hChirp]; exact ContinuousLinearMap.contDiff fChirp
 
 /-- Pure Stage-A compact parameter box in `MarkParam J n`. -/
 def compactMarkBox (J : Type*) [Fintype J] (n : ℕ)
@@ -441,6 +440,7 @@ theorem univGrowingMenu_attenuated_native_velocity {J : Type*} [Fintype J]
     (C_att / (1 + dist x center / (d : ℝ)) ^ P_mom)
     (fun _ _ => mem_univ _) hLetter hRePos hImPos hRealP hImagP
 
+omit [T2Space M] in
 /-- **Pointwise Attenuated Observed Velocity Table for Injective Single-Letter Primaries**:
 Exact attenuated upgrade of `primary_observed_velocity_of_native_jets`:
 produces `(O, fees)` satisfying `FullVelocityJetTable`, total fee paid by
