@@ -11,9 +11,10 @@ preserving exact namespaces and signatures.
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
+set_option maxRecDepth 8192
+set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms

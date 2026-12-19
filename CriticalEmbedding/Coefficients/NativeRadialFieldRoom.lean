@@ -24,9 +24,10 @@ preserving exact namespaces and signatures.
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
+set_option maxRecDepth 8192
+set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -172,7 +173,15 @@ def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
   have bs : ContDiff ℝ ∞ base := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
   have asmo : ContDiff ℝ ∞ a := contDiff_const.add (contDiff_snd.comp contDiff_snd)
   have maps : MapsTo base O G.guard := fun _ hp => hp.1
-  refine
+  have hFace : ContDiffOn ℝ ∞ (fun p => a p • ξ₀ (base p)) O :=
+    asmo.contDiffOn.smul (G.face.comp bs.contDiffOn maps)
+  have hRight (l : Fin 2) : ContDiffOn ℝ ∞ (fun p => coeff p • G.right (base p) l) O :=
+    reg.smul ((G.smoothRight l).comp bs.contDiffOn maps)
+  have hLeft (l : Fin 2) : ContDiffOn ℝ ∞ (fun p => (coeff p)⁻¹ • G.left (base p) l) O :=
+    (reg.inv nz).smul ((G.smoothLeft l).comp bs.contDiffOn maps)
+  have hHess : ContDiffOn ℝ ∞ (fun p => a p • G.hessian (base p)) O :=
+    asmo.contDiffOn.smul (G.smoothHessian.comp bs.contDiffOn maps)
+  exact
     { guard := O
       isOpen_guard := (G.isOpen_guard.preimage bs.continuous).inter (isOpen_lt continuous_const asmo.continuous)
       anchor := ⟨G.anchor, by show (0 : ℝ) < 1 + 0; norm_num⟩
@@ -180,10 +189,10 @@ def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
       right := fun p l => coeff p • G.right (base p) l
       left := fun p l => (coeff p)⁻¹ • G.left (base p) l
       hessian := fun p => a p • G.hessian (base p)
-      face := asmo.contDiffOn.smul (G.face.comp bs.contDiffOn maps)
-      smoothRight := fun l => reg.smul ((G.smoothRight l).comp bs.contDiffOn maps)
-      smoothLeft := fun l => (reg.inv nz).smul ((G.smoothLeft l).comp bs.contDiffOn maps)
-      smoothHessian := asmo.contDiffOn.smul (G.smoothHessian.comp bs.contDiffOn maps)
+      face := hFace
+      smoothRight := hRight
+      smoothLeft := hLeft
+      smoothHessian := hHess
       physical := fun p hp => (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1)
         (dRow p.1) _ _ _ _ (G.physical _ hp.1) (a p) (coeff p) hp.2 (nz p hp)).1 }
 
@@ -1186,7 +1195,7 @@ theorem MaterialHaarRoom.prescribed_stress_margins (atCenter : (P.menu y P.atCen
     by_cases hit : N.row p.1 p.2=0
     · exact add_pos_of_nonneg_of_pos (norm_nonneg _) ((pkPos p hp hit).trans_le (le_max_right _ _))
     · exact add_pos_of_pos_of_nonneg (norm_pos_iff.mpr hit) (le_max_left _ _)
-  have cm : ContinuousOn margin Z := (rowC.norm.add (ContinuousOn.max continuousOn_const peakC)).div
+  have cm : ContinuousOn margin Z := (rowC.norm.add (ContinuousOn.sup continuousOn_const peakC)).div
     (Real.continuous_sqrt.comp_continuousOn cE) (fun p hp => (Real.sqrt_pos.mpr (enPos p hp)).ne')
   obtain ⟨a,ha,floor⟩ : ∃ a>0,∀ p∈Z,a<margin p := by
     by_cases available : Z.Nonempty
@@ -1628,7 +1637,7 @@ theorem buffered_spatial_moment (a : L) (t : MeanIntensityField A₁)
     have each (θ : Kθ) : ‖iteratedFDeriv ℝ k J ((θ.val,x),y)‖≤b₀*Real.exp (-(c/2)*‖y‖^2) := by
       apply (materialWidthCoefficient_price j k U su _).trans
       have bd := paid (θ.val,((0:ℝ),x)) ⟨θ.property,by simp,interior_subset hx⟩ y (k+j) (by omega)
-      exact (mul_le_mul_of_nonneg_left bd (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+      exact (mul_le_mul_of_nonneg_left bd (ContinuousLinearMap.opNorm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
     have bd := angularIntegral_jet_price G.law₀ ((↑) : Kθ→Θ) continuous_subtype_val J sj
       (x,y) k (ae_of_all _ each)
     simpa only [b₁,mul_right_comm] using bd

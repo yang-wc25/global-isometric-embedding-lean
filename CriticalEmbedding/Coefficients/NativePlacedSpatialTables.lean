@@ -11,9 +11,10 @@ preserving exact namespaces and signatures.
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
+set_option maxRecDepth 8192
+set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -630,7 +631,7 @@ variable (N : NormalMeanChart S₀ qFrame F (site.chart idx) σN)
   (covered : ∀ z∈N.domain,part ((site.chart idx).symm z)≠0→z∈K)
 local notation "bothₚ" => (fun x : M => gridMaskₚ x * part x)
 local notation "areaₚ" => ((N.domain∩gridBodyₚ)∩K)
-local notation "paidChartₚ" w hw => materialCollarDifferenceChart N K compact inner bothₚ
+local notation "paidChartₚ" w:arg hw:arg => materialCollarDifferenceChart N K compact inner bothₚ
   ((physicalGridMask_smooth site.atlas site.center site.scale offset gridWidth idx cell).mul regular)
   (nativeChart_mem_maximalAtlas (site.atlas.smoothChart idx) _ _)
   (fun z hz nz => covered z hz (fun null => nz (by simp only [null,mul_zero]))) w hw
