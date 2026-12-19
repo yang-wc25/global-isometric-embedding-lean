@@ -300,7 +300,7 @@ theorem ReachedGaussianPartition.physical_amplitude_observer (w:ℝ)
   intro i z hz live k positive enough
   let x:=(site.chart o).symm z
   have atObserver:z∈(site.chart o).target ∧ x∈site.window o:=
-    CenteredGaussianMenu.sourceInterior_mem (observed hz)
+    ⟨(interior_subset (observed hz)).1,(interior_subset (observed hz)).2⟩
   have inOwner:=materialPhysicalBump_support_read (chartOf i.val) (coreOf i.val) scale
     ((inner i).trans inter_subset_right) live
   have active:(chartOf i.val) x∈activeOf i.val:=(inner i (Metric.mem_closedBall.mpr inOwner.2)).1
