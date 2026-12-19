@@ -41,6 +41,20 @@ set_option quotPrecheck false
 
 local notation "Key" => (ℕ ⊕ ℕ)
 local notation "Pos" => {s : ℝ // 0 < s}
+
+private def evalRowAt {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (tests : Fin 2 → V) (F : SchwartzMap (CriticalEmbedding.E n) (V →L[ℝ] ℂ)) (i : Fin 2) :
+    SchwartzMap (CriticalEmbedding.E n) ℂ :=
+  SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) F
+
+private lemma registeredFineReading_evalRowAt {n : ℕ} {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {rect : Finset (ℕ × ℕ)} {tests : Fin 2 → V}
+    {F : SchwartzMap (CriticalEmbedding.E n) (V →L[ℝ] ℂ)} {val : ℝ}
+    (h : RegisteredFineReading rect tests F val) (i : Fin 2) :
+    (rect.sup (schwartzSeminormFamily ℂ (CriticalEmbedding.E n) ℂ)) (evalRowAt tests F i) ≤
+      ‖ContinuousLinearMap.apply ℝ ℂ (tests i)‖ * val :=
+  h.2.1 i
 /-! ## Section 3: Deliverable 1 — Single-Step Delayed Hermite Solver & Finite Iteration -/
 
 section Section3DelayedHermiteStepSolver
@@ -832,8 +846,11 @@ private theorem ordinaryKernelAction_seminorm_le
     have hb1 : ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 term1 y‖ ≤
         (n : ℝ) * (2 * Bβ * C_mix) * ‖q.val‖ * Sf := by
       have hsum := iteratedFDeriv_fun_sum_apply (n := z.2) (x := y)
+        (f := fun (a : Fin n) (w : X) ↦ sy.2.1 a c * fderiv ℝ (f : X → ℂ) w (axisₛ a))
         (fun a (_ : a ∈ (Finset.univ : Finset (Fin n))) ↦
-          (contDiff_const.mul ((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply contDiff_const)).contDiffAt.of_le (by simp))
+          ((contDiff_const (c := sy.2.1 a c)).mul
+            ((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply
+              (contDiff_const (c := axisₛ a)))).contDiffAt.of_le (by simp))
       change ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 (fun w ↦ ∑ a : Fin n, sy.2.1 a c * fderiv ℝ (f : X → ℂ) w (axisₛ a)) y‖ ≤ _
       rw [hsum]
       calc
@@ -1501,7 +1518,7 @@ private theorem complement_stress_and_cut_eval_bound
     exact (mul_le_mul_of_nonneg_left hle (pow_nonneg (norm_nonneg _) _)).trans
       ((SchwartzMap.le_seminorm ℝ p s h_cov y).trans
         (Seminorm.le_finset_sup_apply (p := schwartzSeminormFamily ℝ X (StrongDual ℝ X))
-          (x := h_cov) (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hp, (hs.trans hl).trans (Nat.le_succ _)⟩)))
+          (x := h_cov) (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hp, (hs.trans hl).trans (Nat.le_succ _)⟩))))
   have hf1_bd_M (i : Fin n) (s : ℕ) (hs : s ≤ l) (y : X) :
       ‖y‖ ^ (p + M_ann) * ‖iteratedFDeriv ℝ s (f1 i) y‖ ≤ S_cov := by
     have h1 := Complex.ofRealCLM.norm_iteratedFDeriv_comp_left
@@ -1930,8 +1947,9 @@ theorem exists_single_step_hermite_solver
   · have hχ0 : ∀ x, χ x = 0 := fun x ↦ image_eq_zero_of_notMem_tsupport fun hx ↦ by
       have := mem_closedBall.mp (hχ_supp hx); linarith [dist_nonneg (x := x) (y := c)]
     have hsrc0 : src = 0 := by
-      ext y q; have := hkept y; simp only [hχ0, zero_smul] at this
-      exact congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) this.symm
+      ext y q
+      have hq := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
+      exact (by simpa [hχ0] using hq).symm
     refine ⟨0, 0, 0, 0, 0, by simp [tsupport_zero], ?_, ?_, ?_⟩
     · intro y q
       have h0 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
@@ -1991,8 +2009,7 @@ theorem exists_single_step_hermite_solver
   have hproj_jet : ForcingJet J_in b Ω (closedBall c R) proj C_proj :=
     hproj_fee b Ω (closedBall c R) N₁.row opΩ hball (fun x hx ↦ N₁.onto x (hΩdom hx))
       (N₁.rowSmooth.mono hΩdom) hrow_pos hinv_row
-  let g_rows : Fin 2 → SchwartzMap X ℂ := fun i ↦
-    SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) src
+  let g_rows : Fin 2 → SchwartzMap X ℂ := evalRowAt tests src
   obtain ⟨A, B, heqn_AB, hcost_AB⟩ := dbl.choose_spec.choose_spec.2 P j_slot c hc t hε_pos cond.hsep cond.hgauss g_rows
   have hAB_box : ∀ z ∈ box_big,
       SchwartzMap.seminorm ℂ z.1 z.2 A + SchwartzMap.seminorm ℂ z.1 z.2 B ≤ K_AB * ε⁻¹ * V := by
@@ -2010,7 +2027,7 @@ theorem exists_single_step_hermite_solver
           ≤ ∑ i : Fin 2, ((rect_in.sup (schwartzSeminormFamily ℂ X ℂ)) (g_rows i)) :=
             Finset.sum_le_sum fun i _ ↦ Finset.sup_mono hgrid_sub (g_rows i)
         _ ≤ ∑ i : Fin 2, ‖ContinuousLinearMap.apply ℝ ℂ (tests i)‖ * V :=
-            Finset.sum_le_sum fun i _ ↦ hread.2.1 i
+            Finset.sum_le_sum fun i _ ↦ registeredFineReading_evalRowAt hread i
         _ ≤ ∑ _i : Fin 2, B_left * V := by
             refine Finset.sum_le_sum fun i _ ↦ ?_
             rw [opNorm_apply_eq]
@@ -3048,7 +3065,8 @@ theorem exists_seed_from_folded_rows
     by_cases hy : c + (u : ℝ) • y ∈ Ω
     · have haff : ContDiffAt ℝ ∞ (fun z : X ↦ c + (u : ℝ) • z) y :=
         contDiffAt_const.add (contDiffAt_id.const_smul (u : ℝ))
-      have hpr := ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const).comp y haff
+      have hpr : ContDiffAt ℝ ∞ (fun z : X ↦ proj (c + (u : ℝ) • z) q.val) y :=
+        ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))).comp y haff
       have hR' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hRsm.contDiffAt (opΩ.mem_nhds hy)).comp y haff).clm_apply hpr)
       have hI' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hIsm.contDiffAt (opΩ.mem_nhds hy)).comp y haff).clm_apply hpr)
       exact (hR'.add (contDiffAt_const.mul hI')).div_const 2
@@ -3381,23 +3399,24 @@ theorem exists_finite_delayed_hermite_iteration
         tsupport (bal i.succ : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆
           (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport (gate i.val)) ∧
       (∀ i : Fin k, ∀ y (q : (N₁.row c).ker),
-        let m : Fin (depth + 1) := ⟨i.val, by omega⟩
         let x := c + (u : ℝ) • y
         let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier (A_k i) (B_k i) (a_k i) (b_k i)
         let kv := proj x q.val
         (homogeneousStress N₁.stress G_map (fun z ↦ gate i.val z • (cov z).1) x kv : ℂ) +
           Complex.I * (homogeneousStress N₁.stress G_map (fun z ↦ gate i.val z • (cov z).2) x kv : ℂ) =
-          carrier x * (bal i.castSucc y q + (pref m.succ y q - pref m.castSucc y q) - bal i.succ y q)) ∧
+          carrier x * (bal i.castSucc y q +
+            (pref (⟨i.val, by omega⟩ : Fin (depth + 1)).succ y q -
+              pref (⟨i.val, by omega⟩ : Fin (depth + 1)).castSucc y q) - bal i.succ y q)) ∧
       (∀ i : Fin k, ∀ value : ℝ,
-        let m : Fin (depth + 1) := ⟨i.val, by omega⟩
-        RegisteredFineReading (rect m.castSucc) tests (bal i.castSucc + (pref m.succ - pref m.castSucc)) value →
-        RegisteredFineReading (rect m.succ) tests (bal i.succ)
-          (cost_d m * h ^ (-par.η) * h ^ (7 * (blockExponent stage / 5120)) * value)) ∧
-      (∀ i : Fin k,
-        let m : Fin (depth + 1) := ⟨i.val, by omega⟩
-        ∀ deg ≤ hgrade i.val,
-          RegisteredProfileCosts (hgrade i.val) deg (A_k i) (B_k i) (a_k i) (b_k i)
-            (C_prof_max * (unit_M i.val + feed_M m) * h ^ (-(3 : ℝ) * par.η))) }
+        RegisteredFineReading (rect (⟨i.val, by omega⟩ : Fin (depth + 1)).castSucc) tests
+          (bal i.castSucc +
+            (pref (⟨i.val, by omega⟩ : Fin (depth + 1)).succ -
+              pref (⟨i.val, by omega⟩ : Fin (depth + 1)).castSucc)) value →
+        RegisteredFineReading (rect (⟨i.val, by omega⟩ : Fin (depth + 1)).succ) tests (bal i.succ)
+          (cost_d ⟨i.val, by omega⟩ * h ^ (-par.η) * h ^ (7 * (blockExponent stage / 5120)) * value)) ∧
+      (∀ i : Fin k, ∀ deg ≤ hgrade i.val,
+        RegisteredProfileCosts (hgrade i.val) deg (A_k i) (B_k i) (a_k i) (b_k i)
+          (C_prof_max * (unit_M i.val + feed_M ⟨i.val, by omega⟩) * h ^ (-(3 : ℝ) * par.η))) }
   have hbuild : ∀ (k : ℕ) (hk : k ≤ depth + 1), Nonempty (StepData k hk) := by
     intro k
     induction k with
@@ -3422,7 +3441,8 @@ theorem exists_finite_delayed_hermite_iteration
         have hbal_kept : gate k (c + (u : ℝ) • y) • bal (Fin.last k) y = bal (Fin.last k) y := by
           cases k with
           | zero =>
-            change gate 0 (c + (u : ℝ) • y) • bal 0 y = bal 0 y
+            ext q
+            change (gate 0 (c + (u : ℝ) • y) • bal 0 y) q = (bal 0 y) q
             rw [hbal0_k]; simp
           | succ k' =>
             have hlast : (Fin.last (k' + 1) : Fin (k' + 1 + 1)) = (Fin.last k').succ := rfl
@@ -3432,12 +3452,12 @@ theorem exists_finite_delayed_hermite_iteration
             · have hnot : y ∉ tsupport (bal (Fin.last k').succ : X → (N₁.row c).ker →L[ℝ] ℂ) :=
                 fun hm ↦ hit (hsupp_k (Fin.last k') hm)
               have hz0 : bal (Fin.last k').succ y = 0 := image_eq_zero_of_notMem_tsupport hnot
-              rw [hz0, smul_zero]
+              ext q; simp [hz0]
         have hpref_kept (i_p : Fin (depth + 1 + 1)) : gate k (c + (u : ℝ) • y) • pref i_p y = pref i_p y := by
           by_cases hit : c + (u : ℝ) • y ∈ tsupport mask
           · rw [hgateFlat k _ hit, one_smul]
           · have hmz : mask (c + (u : ℝ) • y) = 0 := image_eq_zero_of_notMem_tsupport hit
-            rw [hprefZero y hmz i_p, smul_zero]
+            ext q; simp [hprefZero y hmz i_p]
         change gate k (c + (u : ℝ) • y) • (bal (Fin.last k) y + (pref m.succ y - pref m.castSucc y)) =
           bal (Fin.last k) y + (pref m.succ y - pref m.castSucc y)
         rw [smul_add, smul_sub, hbal_kept, hpref_kept m.succ, hpref_kept m.castSucc]
@@ -3468,7 +3488,7 @@ theorem exists_finite_delayed_hermite_iteration
           frameJets := fun j hj ↦ geoRef.frameJets j (hj.trans (Nat.succ_le_succ (hcap_ord k))) }
       have hrect_eq_m : rect m.castSucc =
           registeredPrimaryRequest grid (registeredPrimarySectionSlots grid) (hgrade k) := by
-        dsimp only [rect, registeredPrimaryRectangles, hgrade, m]
+        dsimp only [rect, registeredPrimaryRectangles, hgrade, m]; rfl
       let V_opt : ℝ := sInf {v : ℝ | RegisteredFineReading (rect m.castSucc) tests src_m v}
       obtain ⟨hVopt_read, hVopt_le⟩ := registeredFineReading_sInf hsrc_read
       have hVopt_le_in : V_opt ≤ V_in := hVopt_le V_in hsrc_read
@@ -3480,7 +3500,7 @@ theorem exists_finite_delayed_hermite_iteration
       have hfit_succ : (rect m.succ).sup Prod.fst + max 1 M_ann ≤ hgrade k ∧ (rect m.succ).sup Prod.snd ≤ hgrade k := by
         have hst := hstep_ord k (by omega)
         have hreq_eq : rect m.succ = registeredPrimaryRequest grid (registeredPrimarySectionSlots grid) (hgrade (k + 1)) := by
-          dsimp only [rect, registeredPrimaryRectangles, hgrade, m]
+          dsimp only [rect, registeredPrimaryRectangles, hgrade, m]; rfl
         rw [hreq_eq]
         dsimp only [hgrade] at hst ⊢
         exact ⟨by have h1 := hst.1; omega, hst.2.1⟩
@@ -3561,9 +3581,13 @@ theorem exists_finite_delayed_hermite_iteration
           _ ≤ C_prof_max * ((unit_M k + feed_M m) * h ^ (-(3 : ℝ) * par.η)) :=
               mul_le_mul_of_nonneg_left hpow_le hCpmax0
           _ = _ := by ring
-      refine ⟨⟨(Fin.snoc bal nextBal, Fin.snoc A_k A_m, Fin.snoc B_k B_m, Fin.snoc a_k a_m, Fin.snoc b_k b_m),
+      refine ⟨⟨(Fin.snoc (α := fun _ ↦ SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) bal nextBal,
+          Fin.snoc (α := fun _ ↦ SchwartzMap X ℂ) A_k A_m,
+          Fin.snoc (α := fun _ ↦ SchwartzMap X ℂ) B_k B_m,
+          Fin.snoc (α := fun _ ↦ SchwartzMap X (StrongDual ℝ X)) a_k a_m,
+          Fin.snoc (α := fun _ ↦ SchwartzMap X (StrongDual ℝ X)) b_k b_m),
         ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
-      · change Fin.snoc bal nextBal (0 : Fin (k + 1)).castSucc = 0
+      · change Fin.snoc (α := fun _ ↦ SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) bal nextBal (0 : Fin (k + 1)).castSucc = 0
         rw [Fin.snoc_castSucc]; exact hbal0_k
       · intro i
         refine Fin.lastCases ?_ ?_ i
