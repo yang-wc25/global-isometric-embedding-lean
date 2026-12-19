@@ -129,6 +129,17 @@ theorem OriginalOpeningSpectrum.map {P V : AngularTime → TwoRows →ₗ[ℝ] M
 end Spectrum
 
 section MaterialPatchProofs
+set_option backward.isDefEq.respectTransparency true
+set_option profiler true
+set_option profiler.threshold 50
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  intrinsicTerminalSchur MaterialKernelPatch.gaussianLeftTensor
+  MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
+  MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
+  physicalFastCovector OriginalOpeningReserve openingReadTable
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -148,6 +159,8 @@ local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordin
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
+
+attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag
 
 section Program
 
