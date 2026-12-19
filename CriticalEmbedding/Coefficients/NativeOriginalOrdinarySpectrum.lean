@@ -18,7 +18,7 @@ angular chart of the original compression. -/
 noncomputable section
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 260000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -143,7 +143,7 @@ local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordin
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
 
-attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag
+attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 
 section Program
 
@@ -177,10 +177,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_from_germ
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
-    (good : let pair := L.gaussianMatrices b P names normal basis w j
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinarySpectrumWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   exact L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) test
     (L.ordinary_reserve_from_germ w hw hx j hf names normal basis schur test keep good)
@@ -192,10 +189,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
     (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
-    (good : let pair := L.gaussianMatrices b P names normal basis w j
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinarySpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
   exact L.ordinary_spectrum_from_germ w hw hx j hf names normal basis schur (fun _ g => g)
     (.of_forall fun _ _ h => h) good
@@ -210,10 +204,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_inside
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (U : Set ↥Tang) (hU : U ∈ 𝓝 (0:Tang))
-    (good : let pair := L.gaussianMatrices b P names normal basis w j
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinarySpectrumWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g => v∈U ∧ g) := by
   exact L.ordinary_spectrum_from_germ w hw hx j hf names normal basis schur (fun v g => v∈U ∧ g)
     (by filter_upwards [hU] with v hv; exact fun _ hg => ⟨hv,hg⟩) good
@@ -226,10 +217,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_inside
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (U : Set ↥Tang) (hU : U ∈ 𝓝 (0:Tang))
-    (good : let pair := L.gaussianMatrices b P names normal basis w j
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g => v∈U ∧ g) := by
   exact L.ordinary_reserve_from_germ w hw hx j hf names normal basis schur (fun v g => v∈U ∧ g)
     (by filter_upwards [hU] with v hv; exact fun _ hg => ⟨hv,hg⟩) good
@@ -246,10 +234,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (U : Set ↥Tang) (hU : U ∈ 𝓝 (0:Tang))
-    (good : let pair := L.gaussianMatrices b P names normal basis w j
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g =>
       v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
   classical
@@ -277,13 +262,12 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
   intro y «near» geom
   have inBall := Metric.ball_subset_ball ((min_le_right α cap).trans (min_le_right radius ε')) «near»
   have separated := weakOn inBall
-  let cot := Cot w hx
-  let K := rightAt (W_at w) (C_at w hx) (ξ y)
-  have rank : finrank ℝ K=2 :=
-    (K.equivMapOfInjective cot.toLinearMap cot.injective).finrank_eq.trans geom.2.2.2.2.1
-  have right (i : Fin 2) : r y i∈K := by
+  have rank : finrank ℝ (rightAt (W_at w) (C_at w hx) (ξ y)) = 2 :=
+    ((rightAt (W_at w) (C_at w hx) (ξ y)).equivMapOfInjective
+      (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans geom.2.2.2.2.1
+  have right (i : Fin 2) : r y i ∈ rightAt (W_at w) (C_at w hx) (ξ y) := by
     obtain ⟨v,hv,eq⟩ := geom.2.2.2.2.2.1 i
-    have he : v = r y i := cot.injective eq
+    have he : v = r y i := (Cot w hx).injective eq
     exact he ▸ hv
   exact ⟨geom.1,geom.2,P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
     (ξ y) (r y) rank right separated⟩
@@ -292,6 +276,15 @@ end Program
 end MaterialPatchProofs
 
 section PhysicalMarks
+
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+set_option backward.isDefEq.respectTransparency true
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex intrinsicTerminalSchur
+  MaterialKernelPatch.RawSignedProgram.gaussianMatrices
+  phaseRowGram physicalReadingForms columnsOfRealImag
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {base : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {sign : ℝ}

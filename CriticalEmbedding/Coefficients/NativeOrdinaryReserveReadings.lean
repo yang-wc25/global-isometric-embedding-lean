@@ -166,6 +166,7 @@ theorem reserve_of_physical_opening
   obtain ⟨_,_,_,inPlane,gauge,positive,rights,rightAll,leftAll,sur,two⟩ := hy
   exact hyTest _ ⟨inPlane,gauge,positive,two nz,rights,rightAll,leftAll,sur⟩
 
+omit [FiniteDimensional ℝ E₀] in
 /-- Scalar-entry wrapper around `reserve_of_physical_opening`.
 Rebuilds the bilinear/trilinear operator tables inside this low-parameter module
 so callers with large context never mention `openingReadTable` or nested

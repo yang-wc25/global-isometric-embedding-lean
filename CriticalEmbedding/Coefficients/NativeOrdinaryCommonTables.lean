@@ -123,11 +123,11 @@ theorem rebuild_bilinear_trilinear {I A Y : Type*}
       { toFun := vMid i
         map_add' := fun ξ₁ ξ₂ => ContinuousLinearMap.ext fun v =>
           ContinuousLinearMap.ext fun l => by
-            simp only [ContinuousLinearMap.add_apply]
+            simp only [_root_.add_apply]
             exact hg_add₁ i ξ₁ ξ₂ v l
         map_smul' := fun c ξ => ContinuousLinearMap.ext fun v =>
           ContinuousLinearMap.ext fun l => by
-            simp only [ContinuousLinearMap.smul_apply, RingHom.id_apply, smul_eq_mul]
+            simp only [_root_.smul_apply, RingHom.id_apply, smul_eq_mul]
             exact hg_smul₁ i c ξ v l }
   exact ⟨X, V, fun _ _ _ _ => ⟨rfl, rfl⟩⟩
 

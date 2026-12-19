@@ -125,6 +125,17 @@ local notation "Two" => (Fin 2 → ℝ)
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
 
+/-- Rank and linear-independence condition on a pair of elected Gaussian tables,
+written without `let` bindings so Lean's `let-to-have` pass does not traverse
+program contexts. Definitionally equal to the `let pair / X / V` form. -/
+def GoodGaussianPair {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    (pair : (Fin 2 → Matrix I J ℝ) × (Fin 2 → Matrix I J ℝ)) : Prop :=
+  9 ≤ ((phaseRowGram (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1))).map Complex.re).rank ∧
+    ∃ v : J → ℝ, LinearIndependent ℝ
+      (fun i => physicalReadingForms (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1)) i v)
+
 attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag
 
 /-- Program-independent statement of the ordinary reserve at one marked group,
@@ -199,11 +210,7 @@ theorem MaterialKernelPatch.groupReserveAt_of_opening
     (opening : P.groupOpeningAt b q a ha p x hx imm v sign plane pivot u right₀ left₀)
     (test : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov) → Prop → Prop)
     (keep : ∀ᶠ z in 𝓝 (0 : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov)), ∀ g : Prop, g → test z g)
-    (good : let pair := P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right₀ left₀
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9 ≤ ((phaseRowGram X V).map Complex.re).rank ∧
-        ∃ c : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X V i c)) :
+    (good : GoodGaussianPair (P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right₀ left₀)) :
     P.groupReserveAt b q a ha p x hx imm v sign plane pivot u right₀ left₀
       names (normal x) (basis x) test := by
   unfold MaterialKernelPatch.groupReserveAt
