@@ -57,7 +57,7 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.Feedback.Neon2TwoScale
-open CriticalEmbedding.Feedback.Neon2TwoScaleCrossResponse
+open CriticalEmbedding.Feedback.Neon2TwoScaleCrossResponse hiding HasOnlyLeftLabels HasSomeRightLabel
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
 open CriticalEmbedding.Feedback.Neon2LeftRightPhases
@@ -207,6 +207,7 @@ theorem letterAttenuatedVelocityWindow_mergeLeftRight_left
     rw [hempty, Finset.sum_empty, mul_zero]
     exact mul_nonneg hCnn (rate.value_nonneg site.positive.le (Real.rpow_pos_of_pos site.positive _).le τ prior)
 
+omit [CompactSpace M] in
 /-- Lower derivative order `J' ≤ J` on `EnlargedBand0AttenuatedHarmonicReceipts` with ZERO rate change! -/
 theorem enlargedBand0AttenuatedHarmonicReceipts_lower_order
     [DecidableEq Cut] [Fintype Cut]
@@ -639,7 +640,9 @@ private theorem att_historyFineReturnBook_loss_eq
     intro s; by_cases h : s = t <;> simp [K', historyFineReturnBook, h]
   have hprim : K'.primary.loss = cost.primary.loss := rfl
   have hcnt : K'.primaryCount.loss = cost.primaryCount.loss := rfl
-  have hdet : ∀ s : Fin 3, K'.det s = cost.det s := fun _ => rfl
+  have hdetP : ∀ s : Fin 3,
+      (K'.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).det s =
+        (cost.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).det s := fun _ => rfl
   have hslot0 : ((bookOf K').2 0).loss = ((bookOf cost).2 0).loss := hprim
   have hsrc0 : ((bookOf K').1 0).loss = ((bookOf cost).1 0).loss := by
     change (0 + 0) + max (0 + K'.primary.loss + K'.primary.loss) (0 + K'.primary.loss + K'.primary.loss) =
@@ -648,7 +651,7 @@ private theorem att_historyFineReturnBook_loss_eq
   have hslot1 : ((bookOf K').2 1).loss = ((bookOf cost).2 1).loss := by
     change max (K'.mean 0).loss ((0 + (2 : ℕ) * K'.primaryCount.loss) + (0 + (((bookOf K').1 0).loss + _))) =
       max (cost.mean 0).loss ((0 + (2 : ℕ) * cost.primaryCount.loss) + (0 + (((bookOf cost).1 0).loss + _)))
-    rw [hmean 0, hcnt, hsrc0, hdet 0]
+    rw [hmean 0, hcnt, hsrc0, hdetP 0]
   have hsrc1 : ((bookOf K').1 1).loss = ((bookOf cost).1 1).loss := by
     change (0 + 0) + max
       (max (0 + K'.primary.loss + ((bookOf K').2 1).loss) (0 + ((bookOf K').2 1).loss + K'.primary.loss))
@@ -660,7 +663,7 @@ private theorem att_historyFineReturnBook_loss_eq
   have hslot2 : ((bookOf K').2 2).loss = ((bookOf cost).2 2).loss := by
     change max (K'.mean 1).loss ((0 + (3 : ℕ) * K'.primaryCount.loss) + (0 + (((bookOf K').1 1).loss + _))) =
       max (cost.mean 1).loss ((0 + (3 : ℕ) * cost.primaryCount.loss) + (0 + (((bookOf cost).1 1).loss + _)))
-    rw [hmean 1, hcnt, hsrc1, hdet 1]
+    rw [hmean 1, hcnt, hsrc1, hdetP 1]
   have hsrc2 : ((bookOf K').1 2).loss = ((bookOf cost).1 2).loss := by
     change (0 + 0) + max
       (max (max (0 + K'.primary.loss + ((bookOf K').2 2).loss) (0 + ((bookOf K').2 2).loss + K'.primary.loss))
@@ -762,6 +765,50 @@ private theorem stage_output_single_multi_decomp
       change tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ tsupport (G.partition c)
       rw [← hGeq.2]
       exact hcarried.trans hmaskSupp
+
+/-- Opaque `τ`-transport for prepaid slot germ + velocity bounds, preventing `isDefEq` unfolding
+of `prepaidGridBook` / `twoTierCost₁Padded`. -/
+private lemma att_slot_germ_congr_tau
+    {site : MixedPhysicalSite Reg «ι» n M} {U V Z : Weight} {i : Fin 3}
+    (base : MixedIntegerWord Reg «ι» S X n q) (mask : X → ℝ) (ord : ℕ)
+    (mR r0 r1 r2 : ForcingSeedRate) {τ₁ τ₂ : ℝ} (hτ : τ₁ = τ₂)
+    (T : WeightCarrierTable Reg n M) (a : Fin T.weight.count)
+    (mode : QuarticModeField n M) (depthₛ grade : ℕ) (offerVal : ℝ)
+    (h :
+      let D := base.prepaidMaterialCell j site U V Z i mask ord mR r0 r1 r2 τ₁
+      tsupport mode.realField ∪ tsupport mode.imagField ⊆ (site.chart D.source).symm '' D.body ∧
+      (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
+        let geo := D.geometry j (site.chart D.source) site.G site.slope site.amplitude
+        let envA := fun d : Fin (depthₛ + 1) => (geo.envelopes D.forcing d.val).1
+        let envB := fun d : Fin (depthₛ + 1) => (geo.envelopes D.forcing d.val).2
+        (fun x => (mode.realField ((site.chart D.source).symm x) c : ℂ) +
+          Complex.I * (mode.imagField ((site.chart D.source).symm x) c : ℂ)) =ᶠ[𝓝 y]
+          fun x => materialIntegerPhase D.label D.phase D.wavelength x *
+            integerComplexEnvelope (∑ d, envA d) (∑ d, envB d) c x) ∧
+      ∃ f : ℝ, 0 ≤ f ∧ f ≤ D.seed * offerVal ∧
+        ∀ N ≤ grade + 2, ∀ v : Pos,
+          let fee := (max 1 ((v : ℝ) / Real.sqrt (site.amplitude ^ D.exponent))) ^ N * f
+          let e_ch := site.chart D.source
+          ForcingJet N v D.domain D.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).1) fee ∧
+          ForcingJet N v D.domain D.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).2) fee) :
+    let D := base.prepaidMaterialCell j site U V Z i mask ord mR r0 r1 r2 τ₂
+    tsupport mode.realField ∪ tsupport mode.imagField ⊆ (site.chart D.source).symm '' D.body ∧
+    (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
+      let geo := D.geometry j (site.chart D.source) site.G site.slope site.amplitude
+      let envA := fun d : Fin (depthₛ + 1) => (geo.envelopes D.forcing d.val).1
+      let envB := fun d : Fin (depthₛ + 1) => (geo.envelopes D.forcing d.val).2
+      (fun x => (mode.realField ((site.chart D.source).symm x) c : ℂ) +
+        Complex.I * (mode.imagField ((site.chart D.source).symm x) c : ℂ)) =ᶠ[𝓝 y]
+        fun x => materialIntegerPhase D.label D.phase D.wavelength x *
+          integerComplexEnvelope (∑ d, envA d) (∑ d, envB d) c x) ∧
+    ∃ f : ℝ, 0 ≤ f ∧ f ≤ D.seed * offerVal ∧
+      ∀ N ≤ grade + 2, ∀ v : Pos,
+        let fee := (max 1 ((v : ℝ) / Real.sqrt (site.amplitude ^ D.exponent))) ^ N * f
+        let e_ch := site.chart D.source
+        ForcingJet N v D.domain D.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).1) fee ∧
+        ForcingJet N v D.domain D.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).2) fee := by
+  subst hτ
+  exact h
 
 /-- **Stage-0 Attenuated Split Driver (`tb_attenuated_stage0`)**:
 Produces `A₀` (`Y_w`) with standard `order₁`/`order₂` velocity windows AND arbitrary-order `N_Y`
@@ -988,7 +1035,10 @@ private theorem tb_attenuated_stage0
         Or.inr ⟨geom₀, fun a ha => ?_⟩⟩
       have hs := hslots a ha
       exact ⟨htransAll A₀.spectrum hspec a ha,
-        prepaid_slot_germ_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparK1p) hs⟩
+        att_slot_germ_congr_tau (q := q) j _ _ order₀ ((pricesOf K₁p).mask 0)
+          ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2)
+          (congrArg (fun p => p.β + p.η) hparK1p) _ a (A₀.modes a) depthₛ
+          (quarticFeedbackBase m₀ depthₛ 0) _ hs⟩
   obtain ⟨A₀, hA₀spec, hA₀mean, hA₀ord, hA₀car, hret₀, hactual₀⟩ := hA₀pack
   have hleftY : HasOnlyLeftLabels A₀.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₀.spectrum ?_ A₀.output rfl (fun _ => rfl)
@@ -1394,7 +1444,10 @@ private theorem tb_attenuated_stage1
         Or.inr ⟨geom₁, fun a ha => ?_⟩⟩
       have hs := hslots a ha
       exact ⟨htransAll A₁.spectrum hspec a ha,
-        prepaid_slot_germ_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparMid) hs⟩
+        att_slot_germ_congr_tau (q := q) j _ _ order₁ ((pricesOf mid₁p).mask 1)
+          ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2)
+          (congrArg (fun p => p.β + p.η) hparMid) _ a (A₁.modes a) depthₛ
+          (quarticFeedbackBase m₀ depthₛ 1) _ hs⟩
   obtain ⟨A₁, hA₁spec, hA₁cnt, hA₁ord, hA₁car, hret₁, hactual₁⟩ := hA₁pack
   have hleftZ : HasOnlyLeftLabels A₁.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₁.spectrum ?_ A₁.output rfl (fun _ => rfl)
@@ -1699,6 +1752,8 @@ private theorem tb_attenuated_cross
     intro a ha; exact hnoSingle a (Finset.mem_filter.mp ha).2
   have hone : quarticModeBill live (1 : Fin 3).succ (quarticFeedbackBase m₀ depthₛ 1) dummyHarm
       (fun a => (mixedGridLabel G.labels a).support.card ≤ 1) := by
+    have hampP : 0 < live.amplitude := live.positive
+    have hδP : 0 < live.δ := Real.rpow_pos_of_pos live.positive _
     intro b z _; constructor
     · rw [hfiltEmpty, Finset.sum_empty, mul_zero]; positivity
     · intro k _; rw [hfiltEmpty, Finset.sum_empty, mul_zero]; positivity
@@ -1739,12 +1794,12 @@ private theorem tb_attenuated_cross
     obtain ⟨hAcnt, hAmeanZero⟩ := hMeanZeroOf A hAmean
     have hAlab := extractLabels A hAspec
     have hAttStd := stage_cross_attenuated_return_window (q := q) (Cut := Cuts) j β basis site phase wave
-      r m₀ rawRates K₂ U P A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
+      r m₀ rawRates K₂ A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
       (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.1) (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.2.1)
       (Or.inl hApure) coverXP (by rw [hAspec]; exact hrooms) (by rw [hAspec]; exact hspec.2.1)
       hmany hloss hwidth keyOwner keyCenter keyScale P_mom hCU0 hCP0 hgainStd hUatt1 hPatt1
     have hAttHi := stage_cross_highOrder_attenuated_return_window (q := q) (Cut := Cuts) j β basis site phase wave
-      r m₀ rawRates K₂ U P A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
+      r m₀ rawRates K₂ A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
       (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.1) (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.2.1)
       N_R R_U R_P (Or.inl hApure) coverXP (by rw [hAspec]; exact hrooms) (by rw [hAspec]; exact hspec.2.1)
       hmany hloss hwidth keyOwner keyCenter keyScale P_mom hCU0 hCP0 hgainHi hUattHi hPattHi
@@ -1773,7 +1828,7 @@ private theorem tb_attenuated_cross
       (fun a ha => (hshape' a ha).2.2.2.2.1) (fun a ha => (hshape' a ha).2.2.2.2.2.2)
       order₁ (book.2 0) (book.2 1) (book.2 2) τ
       (fun a z hz => (hUatt1 (Sum.inl 0) a z hz).to_observedVelocityWindow)
-      (fun _ a z hz => (hPatt1 (Sum.inl 0) a z hz).to_observedVelocityWindow) (fun h => by decide)
+      (fun _ a z hz => (hPatt1 (Sum.inl 0) a z hz).to_observedVelocityWindow) (fun h => absurd h (by decide))
     obtain ⟨A, hAspec, hAmean, hAord, hAcarFn, _, hAgerm⟩ :=
       exists_twoBand_split_stage_with_germ (q := q) (Cut := Cuts) (i := (1 : Fin 3))
         j β basis site phase wave G geom r m₀ rawRates K₂
@@ -1798,7 +1853,7 @@ private theorem tb_attenuated_cross
       rintro _ rfl a ha; have hr := hshape' a ha
       exact ⟨hr.1, hr.2.1, hr.2.2.2.1, hr.2.2.2.2.1, hr.2.2.2.2.2.1, hr.2.2.2.2.2.2⟩
     have hAttStd := stage_cross_attenuated_return_window (q := q) (Cut := Cuts) j β basis site phase wave
-      r m₀ rawRates K₂ U P A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
+      r m₀ rawRates K₂ A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
       (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.1) (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.2.1)
       (Or.inr ⟨geom, fun a ha =>
         let hs := hshapeA A.spectrum hAspec a ha
@@ -1806,7 +1861,7 @@ private theorem tb_attenuated_cross
       coverXP (by rw [hAspec]; exact hrooms) (by rw [hAspec]; exact hspec.2.1)
       hmany hloss hwidth keyOwner keyCenter keyScale P_mom hCU0 hCP0 hgainStd hUatt1 hPatt1
     have hAttHi := stage_cross_highOrder_attenuated_return_window (q := q) (Cut := Cuts) j β basis site phase wave
-      r m₀ rawRates K₂ U P A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
+      r m₀ rawRates K₂ A hAcnt (fun a => (hAlab a).1) origin mesh (fun c => c.val.2) hmeshSize hfitsFine
       (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.1) (by rw [hAspec]; exact fun c => (hspec.2.2 c).2.2.1)
       N_R R_U R_P
       (Or.inr ⟨geom, fun a ha =>
@@ -2403,9 +2458,10 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
       LetterAttenuatedVelocityWindow live_both P a order₁ P_Z meshFine ((bookOf K₂).2 1) τ 1
         keyOwner_both keyCenter_both keyScale_both key C_P0 z := fun key a z hz => by
     have h1 := hPatt1_pack.2 key a z hz
-    have hrateEq : (⟨C_P, cost₁.primary.loss⟩ : ForcingSeedRate).times ⟨1, L_A⟩ =
+    have hrateEq : (⟨C_P, cost₁.primary.loss⟩ : ForcingSeedRate).times
+        ⟨1, twoTierTightLoss (q := q) j β basis site.atlas ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates cost₁⟩ =
         ⟨C_P, twoTierAuxPrimaryLoss (q := q) j β basis A win r m₀ rawRates cost₁⟩ := by
-      unfold ForcingSeedRate.times; simp [twoTierAuxPrimaryLoss, L_A]
+      unfold ForcingSeedRate.times; simp [twoTierAuxPrimaryLoss]
     rw [hrateEq] at h1
     exact h1.mono_rate hdom.2.2.2.2.2.2.2.1 hdom.2.2.2.2.2.2.2.2.1 hτnn
   have hPattNP_pack := twoTier_attenuated_scale_P (q := q) j β basis site φ_both tune_both r m₀ rawRates
@@ -2455,7 +2511,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
     have hP_K2f : P_P_hi.loss ≤ ((bookOf K₂f).2 1).loss :=
       hPPLoss.trans_eq (congrArg ForcingSeedRate.loss hdom.2.2.1)
     have hY_K2f : P_Y_hi.loss ≤ ((bookOf K₂f).2 1).loss :=
-      hY_mid.trans ((le_max_left _ _).trans hdom.2.2.2.2.2.2.2.2.2.2.1)
+      (hY_mid.trans hdom.2.2.2.2.2.2.1).trans_eq (congrArg ForcingSeedRate.loss hdom.2.2.1.symm)
     exact max_le hY_K2f hP_K2f
   have hPZ2Loss_K2f : P_Z2_hi.loss ≤ ((bookOf K₂f).2 2).loss := by
     have hZ_mid : P_Z_hi.loss ≤ ((bookOf middle₁).2 2).loss :=
