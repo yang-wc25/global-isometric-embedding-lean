@@ -1015,7 +1015,9 @@ section FrozenRoomResponses
 
 variable {qFrame : ℕ}
   {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
-  {Fₙ : M → Target} {eₙ : OpenPartialHomeomorph M Model} {scaleₙ : ℝ} {y : Model}
+  {Fₙ : M → CriticalEmbedding.E (criticalDim n)}
+  {eₙ : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+  {scaleₙ : ℝ} {y : CriticalEmbedding.E n}
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 
 /-- At each fixed material center the full Gaussian parameter tuple is

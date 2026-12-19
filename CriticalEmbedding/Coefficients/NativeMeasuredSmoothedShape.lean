@@ -9285,6 +9285,8 @@ theorem finite_normal_material_partition {ι₀ : Type*} [Fintype ι₀]
   have union : (univ:Set M)⊆⋃ i,U i := fun p _ => mem_iUnion.mpr (cover p)
   obtain ⟨part,inside⟩ := SmoothPartitionOfUnity.exists_isSubordinate IM isClosed_univ U
     (fun i => native_normal_patch_open _ _ _) union
+  exact ⟨part,inside,fun p => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ p)⟩
+
 theorem place_masked_normal_row (N : NormalMeanChart Fibre qFrame F eN σN)
     (maximal : eN∈IsManifold.maximalAtlas IM ∞ M)
     (mask : M→ℝ) (hmask : ContMDiff IM 𝓘(ℝ,ℝ) ∞ mask)

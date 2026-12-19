@@ -42,9 +42,7 @@ local notation "IM" => 𝓘(ℝ, Model)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 
-  exact ⟨part,inside,fun p => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ p)⟩
-
-private theorem native_weight_image_support (N : NormalMeanChart Fibre qFrame F eN σN)
+theorem native_weight_image_support (N : NormalMeanChart Fibre qFrame F eN σN)
     (mask : M→ℝ) :
     eN.symm '' (N.support ∩ tsupport (mask ∘ (eN.symm : Model→M))) ⊆ tsupport mask := by
   rintro _ ⟨z,hz,rfl⟩
@@ -616,15 +614,15 @@ open GlobalEmbedding.Offline IsManifold Installation.NativeAccelerationJets
 
 variable [DecidableEq «ι»] {S₀ : Type} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀]
   [FiniteDimensional ℝ S₀]
-variable (site : MixedPhysicalSite (ℕ⊕ℕ) «ι» n M) (offset : «ι»→Model)
+variable (site : MixedPhysicalSite (ℕ⊕ℕ) «ι» n M) (offset : «ι» → CriticalEmbedding.E n)
   (gridWidth : {s:ℝ // 0<s}) (idx : «ι») (cell : Fin n→ℤ)
 local notation "chartₚ" => site.chart idx
 local notation "gridMaskₚ" => physicalGridMask site.atlas site.center site.scale offset gridWidth idx cell
 local notation "gridBodyₚ" => physicalGridSourceBody site.atlas site.center site.scale offset gridWidth idx cell
-variable (N : NormalMeanChart S₀ qFrame F chartₚ σN)
-  (K : Set Model) (compact : IsCompact K) (inner : K⊆N.domain)
-  (part : M→ℝ) (regular : ContMDiff IM 𝓘(ℝ,ℝ) ∞ part)
-  (covered : ∀ z∈N.domain,part (chartₚ.symm z)≠0→z∈K)
+variable (N : NormalMeanChart S₀ qFrame F (site.chart idx) σN)
+  (K : Set (CriticalEmbedding.E n)) (compact : IsCompact K) (inner : K⊆N.domain)
+  (part : M→ℝ) (regular : ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ part)
+  (covered : ∀ z∈N.domain,part ((site.chart idx).symm z)≠0→z∈K)
 local notation "bothₚ" => (fun x : M => gridMaskₚ x * part x)
 local notation "areaₚ" => ((N.domain∩gridBodyₚ)∩K)
 local notation "paidChartₚ" w hw => materialCollarDifferenceChart N K compact inner bothₚ

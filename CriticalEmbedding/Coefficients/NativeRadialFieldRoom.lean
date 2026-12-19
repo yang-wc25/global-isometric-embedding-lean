@@ -98,7 +98,8 @@ section FundedRadialRoom
 
 variable {«ι» : Type*} [Fintype «ι»] {qFrame : ℕ}
   {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
-  {Fₙ : M → Target} {eₙ : OpenPartialHomeomorph M Model} {scaleₙ : ℝ}
+  {Fₙ : M → CriticalEmbedding.E (criticalDim n)}
+  {eₙ : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {scaleₙ : ℝ}
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 
 /-- Packages an estimate with the tensor estimate transported by the same room.
@@ -139,8 +140,11 @@ section RadialField
 
 variable {Z₀ : Type*} [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀] [FiniteDimensional ℝ Z₀]
   [MeasurableSpace Z₀] [BorelSpace Z₀]
-  {eb₀ : Basis (Fin n) ℝ Model} {dRow : Model → Model →L[ℝ] Vg →L[ℝ] ObsOut}
-  {ξ₀ : Model × Z₀ → StrongDual ℝ Model} {o₀ : Model × Z₀}
+  (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
+  {eb₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+  {dRow : CriticalEmbedding.E n → CriticalEmbedding.E n →L[ℝ] Vg →L[ℝ] CriticalEmbedding.E qFrame}
+  {ξ₀ : CriticalEmbedding.E n × Z₀ → StrongDual ℝ (CriticalEmbedding.E n)}
+  {o₀ : CriticalEmbedding.E n × Z₀}
 
 private abbrev radialBasePoint (p : Model × (Z₀ × ℝ)) : Model × Z₀ := (p.1,p.2.1)
 
@@ -307,18 +311,21 @@ theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ 
 
 end RadialField
 
-private theorem radialHessianForm_smul (α:ℝ) (H:Matrix (Fin n) (Fin n) ℂ)
-    (part:ℂ→L[ℝ]ℝ) :
+private theorem radialHessianForm_smul (α : ℝ) (H : Matrix (Fin n) (Fin n) ℂ)
+    (part : ℂ →L[ℝ] ℝ) :
     markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) part =
       α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
   ext u v
-  simp only [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, ContinuousLinearMap.smul_apply,
-    smul_eq_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun i _ => ?_
-  have hSm : (α • H x i) * ((v : Fin n → ℝ) i : ℂ) = α • (H x i * ((v : Fin n → ℝ) i : ℂ)) := by
-    rw [Complex.real_smul, Complex.real_smul]; ring
+  change part (materialPhaseBilinear (α • H) _ _) = α * part (materialPhaseBilinear H _ _)
+  rw [materialPhaseBilinear_apply, materialPhaseBilinear_apply]
+  have hSm : (fun i => ((EuclideanSpace.equiv (Fin n) ℝ u) i : ℂ)) ⬝ᵥ
+      ((α • H) *ᵥ fun j => ((EuclideanSpace.equiv (Fin n) ℝ v) j : ℂ)) =
+      α • ((fun i => ((EuclideanSpace.equiv (Fin n) ℝ u) i : ℂ)) ⬝ᵥ
+        (H *ᵥ fun j => ((EuclideanSpace.equiv (Fin n) ℝ v) j : ℂ))) := by
+    simp only [dotProduct, Matrix.mulVec, Matrix.smul_apply, Complex.real_smul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
   rw [hSm, map_smul, smul_eq_mul]
-  ring
 
 def nativeRadialAngularKey {k : ℕ} (K : Set (NativeMarkSource 96 k)) (t : nativeRadialBody K) : K :=
   ⟨(nativeRadialSourceSplit k t.val).1,t.property.1⟩
@@ -544,8 +551,8 @@ theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
 
 section ReadMaterialRoom
 
-variable {H : Type*} {μ : H → ∀ k,Measure (NativeMarkSource 96 k)}
-  {body : H → ∀ k,Set (NativeMarkSource 96 k)} {y : Model}
+variable {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
+  {body : H → ∀ k, Set (NativeMarkSource 96 k)} {y : CriticalEmbedding.E n}
   {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
   (P : MaterialHaarRoom μ body N y)
 
@@ -566,7 +573,8 @@ def MaterialHaarRoom.vector (z : Model) (j : Fin P.count) : CriticalEmbedding.E 
 
 theorem MaterialHaarRoom.vector_eq (z : Model) (hz : z∈P.window) (j : Fin P.count) :
     P.vector z j=(P.menu z hz).vector j := by
-  rw [MaterialHaarRoom.vector,←P.menu_column z hz]
+  unfold MaterialHaarRoom.vector
+  rw [← P.menu_column z hz]
   exact nativeMeanGraphRead_menu N P.graph z (P.inDomain hz) (P.inGraph hz) (P.menu z hz)
     P.coordinates rfl j
 
@@ -595,9 +603,9 @@ theorem MaterialHaarRoom.signed_cover (atCenter : (P.menu y P.atCenter).Signed) 
     intro u hu
     obtain ⟨j,hj⟩ := atCenter u hu
     exact ⟨j,(P.vector_eq y P.atCenter j).symm ▸ hj⟩
-  obtain ⟨O,op,yo,sub,a,ha,_,hull,signed⟩ :=
+  obtain ⟨O, op, yo, sub, a, ha, _, hHull, signed⟩ :=
     exists_nativeMean_signed_window P.window P.openWindow P.vector P.vector_smooth y P.atCenter atY
-  refine ⟨O,op,yo,sub,a,ha,hull,fun j => positive_mean_weights_smooth_on O op P.vector
+  refine ⟨O, op, yo, sub, a, ha, hHull, fun j => positive_mean_weights_smooth_on O op P.vector
     (fun l => (P.vector_smooth l).mono sub) signed j,?_⟩
   intro z hz
   have hz' := sub hz
@@ -626,7 +634,7 @@ theorem MaterialHaarRoom.templateRaw_smooth {m:ℕ} (slots:Fin m≃Fin P.count) 
   intro _
   exact (contDiffOn_pi.mpr (fun j=>P.regular (slots j))).prodMk
     (((nativeMeanGraphRead_smooth N P.graph P.coordinates).mono P.inDomain).prodMk
-      (contDiffOn_const.prodMk contDiffOn_const))
+      ((contDiffOn_const (c := (1 : ℝ))).prodMk (contDiffOn_const (c := (1 : ℝ)))))
 
 /-- The same physical Gaussian family and its selected source labels read
 the finite template through the actual kernel coordinates of its equation. -/
@@ -771,17 +779,17 @@ theorem MaterialHaarRoom.radial_purchase_with_parameters
     apply lawOld k equation stress sub angle K₁ covers family energy
     refine ⟨reads.coordinate, reads.enumeration, reads.label, ?_, ?_, ?_, ?_⟩
     · intro z a j
-      have rec := congrFun (rawEq slots (sub z.property)) a
-      exact (congrArg (fun u => u.1 j) rec).symm.trans (reads.column z a j)
+      have hrec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.1 j) hrec).symm.trans (reads.column z a j)
     · intro z a H₀
-      have rec := congrFun (rawEq slots (sub z.property)) a
-      exact (congrArg (fun u => u.2.1 H₀) rec).symm.trans (reads.read z a H₀)
+      have hrec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.2.1 H₀) hrec).symm.trans (reads.read z a H₀)
     · intro z a
-      have rec := congrFun (rawEq slots (sub z.property)) a
-      exact (congrArg (fun u => u.2.2.1) rec).symm.trans (reads.mask z a)
+      have hrec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.2.2.1) hrec).symm.trans (reads.mask z a)
     · intro z a
-      have rec := congrFun (rawEq slots (sub z.property)) a
-      exact (congrArg (fun u => u.2.2.2) rec).symm.trans (reads.guard z a)
+      have hrec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.2.2.2) hrec).symm.trans (reads.guard z a)
   · intro j
     exact ⟨MeasurableEquiv.refl _,MeasurePreserving.id _,reading j⟩
 
@@ -1424,11 +1432,21 @@ theorem MaterialHaarRoom.unit_spatial_coefficients_with_support_prices
   have sm : PolynomialMarkSmooth lifted :=
     ⟨smooth.width,smooth.weight,smooth.frequency,smooth.damping,smooth.chirp,
       fun _=>smooth.realCoeff 0,fun _=>smooth.imagCoeff 0⟩
-  refine ⟨{buffer:=(Prod.snd : ℝ×Model→Model) ⁻¹' D₁.domain,
-    openBuffer:=D₁.openDomain.preimage continuous_snd,centers:=fun _ hz => hz,inside:=fun _ hz=>hz,
-    placed:=fun _ hz=>(G.plan a).tube.centers (placed hz),raw:=lifted,smooth:=sm,
-    marks:=?_,density:=fun _=>density,smoothDensity:=contDiff_const,certified:=?_,
-    compactCenters:=large,compact:=buffer.compact,contains:=subset_closure.trans (broad.trans interior_subset),definite:=?_},broad,rfl,rfl,buffer.supported,?_,?_⟩
+  refine ⟨{ buffer := (Prod.snd : ℝ × Model → Model) ⁻¹' D₁.domain,
+    openBuffer := D₁.openDomain.preimage continuous_snd,
+    centers := fun _ hz => hz,
+    inside := fun _ hz => hz,
+    placed := fun _ hz => (G.plan a).tube.centers (placed hz),
+    raw := lifted,
+    smooth := sm,
+    marks := ?_,
+    density := fun _ => density,
+    smoothDensity := contDiff_const,
+    certified := ?_,
+    compactCenters := large,
+    compact := buffer.compact,
+    contains := subset_closure.trans (broad.trans interior_subset),
+    definite := ?_ }, broad, rfl, rfl, buffer.supported, ?_, ?_⟩
   · rintro ⟨d,z⟩ hz θ
     change repeatGroundCoefficient (G.menu a).size (raw (θ.val,(d,z)))=_
     rw [(same θ.val θ.property z (interior_subset (broad (subset_closure hz))) d).self_of_nhds,read θ z hz d]
