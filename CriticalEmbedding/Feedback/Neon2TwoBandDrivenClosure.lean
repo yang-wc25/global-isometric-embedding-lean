@@ -1273,7 +1273,7 @@ private theorem tb_stage0_split_and_velocities
         history_pure_split (q := q) j β basis site φ_L tune_L G₀ r m₀ rawRates K₁p
           mean₀ hmove0 herr0 pkg₀.harm pkg₀.p pkg₀.hsingle pkg₀.hbill hpure
       refine ⟨A₀, hspec, hmean, hord, hcar win₀ hpartWin₀ pkg₀.hwin, fun a _ => hret a, Or.inl hallPure, ?_⟩
-      intro d₀ a ha
+      intro a ha
       exact False.elim (Nat.not_succ_le_self 1 (ha.trans (hallPure a)))
     · have hlow₀ : ∀ a, 2 ≤ (mixedGridLabel G₀.labels a).support.card →
           (ratesₛ 0).words j β basis ({(mixedGridWord live_L G₀.labels G₀.origin geom₀ a).blank with seed := 1})
@@ -1603,7 +1603,7 @@ private theorem tb_stage1_split_and_velocities
           mean₁ hmove1 herr1 pkg₁.harm pkg₁.p pkg₁.hsingle pkg₁.hbill hpure
       have hcnt : A₁.mean.count = 0 := by rw [hmeanEq]; rfl
       refine ⟨A₁, hspec, hcnt, hord, hcar win₀ hpartWin₁ pkg₁.hwin, fun a _ => hret a, Or.inl hallPure, ?_⟩
-      intro d₀ a ha
+      intro a ha
       exact False.elim (Nat.not_succ_le_self 1 (ha.trans (hallPure a)))
     · have hlow₁ : ∀ a, 2 ≤ (mixedGridLabel G₁.labels a).support.card →
           (ratesₛ 1).words j β basis ({(mixedGridWord live_L G₁.labels G₁.origin geom₁ a).blank with seed := 1})

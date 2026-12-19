@@ -46,7 +46,6 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
-open CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -166,7 +165,9 @@ theorem twoBand_words_of_carrier
     have eq : hit.choose = a := mixedGridCell_label_injective G.labels hit.choose_spec.2
     have same : geometry (cut a) (key a) = pick a ha := by
       simp only [geometry, dif_pos hit]
-      exact congrArg (fun u : {u // many u} => pick u.val u.property) (Subtype.ext eq)
+      have hsub : (⟨hit.choose, hit.choose_spec.1⟩ : {u : Fin G.count // many u}) = ⟨a, ha⟩ :=
+        Subtype.ext eq
+      exact congrArg (fun u : {u : Fin G.count // many u} => pick u.val u.property) hsub
     obtain ⟨reg, raw, supp, inside, window, kind, floor, samples⟩ := (get a ha).choose_spec
     have installed : W = pick a ha := by
       change ({geometry (cut a) (key a) with
@@ -219,12 +220,16 @@ theorem twoBand_tables_of_words
     funext y; exact congrFun (mask (cell a)) ((L.chart (own a)).symm y)
   have fit : Real.sqrt (L.amplitude ^ (base a).exponent) ≤ (mesh : ℝ) := by
     rw [exponent a ha]; exact fits
+  have hsrcEq : (base a).source = own a := rfl
+  have hvEq : (⟨Real.sqrt (L.amplitude ^ (base a).exponent),
+      Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩ : Pos) = v :=
+    Subtype.ext (by simp only [v, exponent a ha])
   rw [native]
   apply (base a).observedGridPointTable L o mesh (index (cell a)) N small fit
     geom.openDomain geom.inChart z (geom.sample hz.1) source U V Z i primary second third τ
-  · simpa only [exponent a ha] using pa _ _ seen
-  · intro h; simpa only [exponent a ha] using pb h _ _ seen
-  · intro h; simpa only [exponent a ha] using pc h _ _ seen
+  · rw [hsrcEq, hvEq]; exact pa _ _ seen
+  · intro h; rw [hsrcEq, hvEq]; exact pb h _ _ seen
+  · intro h; rw [hsrcEq, hvEq]; exact pc h _ _ seen
 
 end BandWordsAndTables
 
@@ -251,20 +256,20 @@ private theorem filtered_charges_local {N : ℕ} (I : Finset (Fin N)) (W : Fin N
       v ≤ w ∧ w ≤ 1 ∧ 0 < (W a).determinant ∧ v ^ (1 / 2 : ℝ) ≤ c * (W a).determinant ∧
         w / (Real.sqrt w * (W a).determinant) ≤ c * h ^ g)
     (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ) (b : «ι») (z : X) :
-    let D := mixedComponentData W j chart L m μ h C K T v meanValue meanError
+    let D_comp := mixedComponentData W j chart L m μ h C K T v meanValue meanError
     let active := I.filter (fun a => (chart b).symm z ∈ (chart (W a).source).symm '' (W a).body)
-    (∑ a ∈ I, D.packetValue b z a) ≤ mixedMovementPrice T c K m L * v ^ (-3 / 2 : ℝ) * (∑ a ∈ active, (W a).seed) ∧
-    ∀ k ≤ m, (∑ a ∈ I, D.packetError b z k a) ≤
+    (∑ a ∈ I, D_comp.packetValue b z a) ≤ mixedMovementPrice T c K m L * v ^ (-3 / 2 : ℝ) * (∑ a ∈ active, (W a).seed) ∧
+    ∀ k ≤ m, (∑ a ∈ I, D_comp.packetError b z k a) ≤
       mixedLastPrice T C c K m L * h ^ (g * ((L + 1 : ℕ) : ℝ)) * (∑ a ∈ active, (W a).seed) := by
   classical
-  intro D active
+  intro D_comp active
   have pos : 0 ≤ packetTransitionPrice T (m + 2) := by unfold packetTransitionPrice; positivity
   have tensor (k : ℕ) : 0 ≤ packetTransportPrice T k := by unfold packetTransportPrice; positivity
   have charges (a : Fin N) (ha : a ∈ I) := (W a).charges L hh hv hC hK hc (seed a ha) (band a ha).1
     (band a ha).2.1 (band a ha).2.2.1 (band a ha).2.2.2.1 (band a ha).2.2.2.2 small (μ := μ)
   have width (a : Fin N) (ha : a ∈ I) := integerModeWidthCost_of_le (hv.trans_le (band a ha).1) (band a ha).1 (m + 2)
   have unit : |μ| * K + K ≤ 2 * K := by nlinarith [mul_le_mul_of_nonneg_right hμ hK]
-  dsimp only [D, mixedComponentData, integerPacketComponentData]
+  dsimp only [D_comp, mixedComponentData, integerPacketComponentData]
   constructor
   · rw [← Finset.sum_filter, Finset.mul_sum]
     apply Finset.sum_le_sum
@@ -338,18 +343,8 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
   {U V Z : Weight} {i : Fin 3} (site : MixedPhysicalSite Reg «ι» n M)
   (phase : Reg → M → ℝ) (wave : Reg → ℝ)
 
-local notation "live" => site.withMaterialPhases phase wave
-
-/-- **Prepaid Two-Band Split Stage Exposing Multi-Letter Position Germs**:
-Works under `roomPaletteBound` (ZERO `live.uses` required!), accepts multi-letter words on
-EITHER Band 0 (`blockExponent r`) OR Band 1 (`blockExponent r + 2 * par.β`), and returns:
-- `A : RegisteredSplitStage` with `A.spectrum = G`, `A.mean = mean`,
-- `A.output.carriedByRooms windows G.palette` (for enlarged single-letter harmonic windows!),
-- `TwoBandMixedReceipts` (for standard fine-width velocity return), AND
-- the **exact multi-letter envelope germ** `position_germ` for every `2 ≤ (lab a).support.card`,
-  which feeds directly into `exists_rawWord_native_velocity_price_of_germ` at ANY arbitrary `J₂`! -/
 theorem exists_twoBand_split_stage_with_germ
-    (G : RegisteredGridSpectrum live U V Z i Cut)
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
     (geometry : Cut → (Reg →₀ ℤ) → Word)
     (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
     (mean : MaterialGridMeanData (q := q) j β basis site phase wave r m₀ rawRates cost U V Z i)
@@ -358,9 +353,9 @@ theorem exists_twoBand_split_stage_with_germ
     (single : ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
       G.reads harm a ∧ harm.ModeReady site.chart site.obs site.reference site.σ site.δ
         (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) i) a (p a))
-    (one : quarticModeBill live i.succ (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) i)
+    (one : quarticModeBill (site.withMaterialPhases phase wave) i.succ (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) i)
       harm (fun a => (mixedGridLabel G.labels a).support.card ≤ 1))
-    (cover : MixedPrimaryCover live U)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
     (rooms : roomPaletteBound site phase wave G cover)
     (many : cover.countRate ≤ cost.primaryCount.coefficient)
     (loss : (cover.loss : ℝ) ≤ (cost.primaryCount.loss : ℝ) *
@@ -388,6 +383,7 @@ theorem exists_twoBand_split_stage_with_germ
     (small : site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
       ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates cost fraction)
     (overlap : ∀ x, (G.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) :
+    let live := site.withMaterialPhases phase wave
     let depthₛ := nativeGridFeedbackDepth n r
     let grade₀ := quarticFeedbackBase m₀ depthₛ i
     let orderₛ := quarticFeedbackSourceOrder m₀ depthₛ i
@@ -447,7 +443,7 @@ theorem exists_twoBand_split_stage_with_germ
             ForcingJet N v D₀.domain D₀.samples (fun x => (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
             ForcingJet N v D₀.domain D₀.samples (fun x => (fullIntegerVelocityOperators T e x (some a)).2) fee := by
   classical
-  intro depthₛ grade₀ orderₛ ratesₛ windowsₛ pricesₛ parsₛ tauₛ bookₛ offerₛ
+  intro live depthₛ grade₀ orderₛ ratesₛ windowsₛ pricesₛ parsₛ tauₛ bookₛ offerₛ
     cell baseWord maskAt keep shape support points inside inWindow kind floor
   let L := live
   let countₛ := nativeGridCountRate «ι» n
@@ -573,7 +569,11 @@ theorem exists_twoBand_split_stage_with_germ
           exact integerPatchActive_subset _ _ _ _
         exact integerPrimaryWords_mono_palette ownerP _ (sub (mixedGridIndex G.labels a).2.property)
     obtain ⟨tight, _, _, discount⟩ := price
-    have sums (k : ℕ) (hk : k ≤ grade₀) := by
+    have sums (k : ℕ) (hk : k ≤ grade₀) :
+        (Real.sqrt L.amplitude) ^ (i.succ.val + 1) * (∑ a ∈ I, mixed.packetValue b z a) ≤
+          1 * (L.amplitude ^ (((i.succ.val : ℝ) + 1) / 2 - 1 / 40) * L.δ ^ (-3 * (i.succ.val : ℝ) / 2)) ∧
+        (Real.sqrt L.amplitude) ^ (i.succ.val + 1) * (∑ a ∈ I, mixed.packetError b z k a) ≤
+          1 * L.amplitude ^ (2 + 1 / 8 : ℝ) := by
       have C₀ : 0 ≤ fees.1 := zero_le_one.trans spec.1
       have K₀ : 0 ≤ fees.2 := spec.2.1
       have hT : 0 ≤ L.transition grade₀ :=
@@ -764,7 +764,9 @@ theorem band0_highOrder_multiReceipts_of_germ
     change (foldedPhysicalSeedRate j N_src 1 maskRate P₁ P₂ P₃ t.castSucc).loss + 0 = _
     exact add_zero _
   refine ⟨hlossEq, ?_⟩
-  intro d₀ a ha
+  intro a ha
+  let d₀ : Pos := ⟨Real.sqrt (site.amplitude ^ blockExponent r),
+    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
   let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
   let c := mixedGridCell A.spectrum.labels a
   let e := site.chart base.source

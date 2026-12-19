@@ -50,7 +50,6 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.Phase1
-open CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoBandSplitWithGerm
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
