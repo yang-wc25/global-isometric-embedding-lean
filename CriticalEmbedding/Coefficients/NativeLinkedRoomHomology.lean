@@ -46,6 +46,37 @@ open CategoryTheory FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSli
   SingularSubdivision.Realization SignedSingular NormalChains LocalRelativeHomology
 
 
+private theorem linkedRoomIso {V Y : Type}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] {F : V → Y} {a : V} {O : Set V}
+    (H : ResidualCoordinates F a O) (G : Set V) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0)
+    (i : RadiusPair H) {P : TopPair.{0}} (R : originalPair H G i.s i.r ≅ P)
+    {X : TopCat.{0}} (τ : X ⟶ X)
+    (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y = c)
+    (e : X ≃ₜ Base (F := F) (a := a) i.s × Sheet) (de : ∀ x,e (τ x)=((e x).1,IntegralOrientationCover.flip (e x).2))
+    (A : Operator τ c P)
+    (primitive : ∀ σ : Simplex X 0, ∃ r : NormalChains.Group P c ≃+ ℤ,
+      r (classOf P c (atVertex A σ)) = 1)
+    (k : ℕ) :
+    IsIso (NormalProductHomology.induced A k) := by
+  let b : Module.Basis (Fin c) ℝ Y := (Module.finBasis ℝ Y).reindex (finCongr dim)
+  -- On this chart the deck map acts only on the sheet. Both its
+  -- involution law and freeness follow without a separate lift calculation.
+  have round : τ ≫ τ = 𝟙 X := by
+    apply TopCat.ext
+    intro w
+    change τ (τ w) = w
+    apply e.injective
+    rw [de (τ w), de w]
+    exact Prod.ext rfl (IntegralOrientationCover.flip_flip (e w).2)
+  have free (w : X) : τ w ≠ w := by
+    intro h
+    have deck := de w
+    rw [h] at deck
+    exact IntegralOrientationCover.flip_ne (e w).2 (congrArg Prod.snd deck.symm)
+  exact PrimitiveRectangleHomology.induced_isIso H G good i R τ round free c pos b e de
+    A primitive k
+
 section CalibratedRoom
 
 open NestedNormalFlags MatchedNormalCarriers MatchedRoomEntryTransport
@@ -80,40 +111,22 @@ private theorem generators_from_calibration (reads : d₀.readA) (i : d₀.label
     Generates (smallEntryFromRead reads i) :=
   fun σ => primitiveOfReading (reads i σ) (point (CostalkFlagProducts.vertexPoint σ))
 
-end CalibratedRoom
-
--- Fix the normal basis in the actual coordinate model. The signed
--- operator itself supplies the continuity and deck sign of its vertex classes.
-private theorem linkedRoomIso {V Y : Type}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+private theorem linkedRoomIso_of_reading (reads : d₀.readA) (i : d₀.labels)
+    {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] {F : V → Y} {a : V} {O : Set V}
     (H : ResidualCoordinates F a O) (G : Set V) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0)
-    (i : RadiusPair H) {P : TopPair.{0}} (R : originalPair H G i.s i.r ≅ P)
-    {X : TopCat.{0}} (τ : X ⟶ X)
-    (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y = c)
-    (e : X ≃ₜ Base (F := F) (a := a) i.s × Sheet) (de : ∀ x,e (τ x)=((e x).1,IntegralOrientationCover.flip (e x).2))
-    (A : Operator τ c P)
-    (primitive : ∀ σ : Simplex X 0, ∃ r : NormalChains.Group P c ≃+ ℤ,
-      r (classOf P c (atVertex A σ)) = 1)
-    (k : ℕ) :
-    IsIso (NormalProductHomology.induced A k) := by
-  let b : Module.Basis (Fin c) ℝ Y := (Module.finBasis ℝ Y).reindex (finCongr dim)
-  -- On this chart the deck map acts only on the sheet. Both its
-  -- involution law and freeness follow without a separate lift calculation.
-  have round : τ ≫ τ = 𝟙 X := by
-    apply TopCat.ext
-    intro w
-    change τ (τ w) = w
-    apply e.injective
-    rw [de (τ w), de w]
-    exact Prod.ext rfl (IntegralOrientationCover.flip_flip (e w).2)
-  have free (w : X) : τ w ≠ w := by
-    intro h
-    have deck := de w
-    rw [h] at deck
-    exact IntegralOrientationCover.flip_ne (e w).2 (congrArg Prod.snd deck.symm)
-  exact PrimitiveRectangleHomology.induced_isIso H G good i R τ round free c pos b e de
-    A primitive k
+    (rad : RadiusPair H)
+    (R : originalPair H G rad.s rad.r ≅ region d₀.τ d₀.G (nodes₀ i))
+    (pos : 0 < d₀.k) (dim : Module.finrank ℝ Y = d₀.k)
+    (e : TopCat.of ↥((nodes₀ i).val.1) ≃ₜ Base (F := F) (a := a) rad.s × Sheet)
+    (de : ∀ x, e (SignedSubspaceChains.deck d₀.τ (nodes₀ i).val.1 (nodes₀ i).property x) =
+      ((e x).1, IntegralOrientationCover.flip (e x).2))
+    (prim : Generates (smallEntryFromRead reads i)) (k : ℕ) :
+    ProductIso (smallEntryFromRead reads i) k :=
+  linkedRoomIso H G good rad R (SignedSubspaceChains.deck d₀.τ (nodes₀ i).val.1 (nodes₀ i).property)
+    d₀.k pos dim e de (smallEntryFromRead reads i) prim k
+
+end CalibratedRoom
 
 end MatchedEnergyRoom
 
@@ -225,6 +238,7 @@ set_option linter.unusedSectionVars false
 
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
+attribute [local irreducible] normalEnergyProduct
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
@@ -287,11 +301,11 @@ theorem linked_small_vertex_primitive : Generates entry :=
 /-- The actual rectangle of the matched label and its tangent-sheet
 coordinates give the integral homology isomorphism in every degree. -/
 theorem linked_small_room_homology (k : ℕ) : ProductIso entry k := by
-  exact linkedRoomIso (P := region τ smallGood (smallN (getM l))) (X := Xloc)
-    (H₀).small g₀ (H₀).source_good src actualIso d₁
-    cDim (linkedPositiveDegree n) (H₀).dimension chart
+  exact linkedRoomIso_of_reading linkReading (getM l)
+    (H₀).small g₀ (H₀).source_good src actualIso
+    (linkedPositiveDegree n) (H₀).dimension chart
     (smallTangentSheet_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l)
-    entry (linked_small_vertex_primitive (f := f) (lo := lo) (hi := hi) (code := code)
+    (linked_small_vertex_primitive (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l) k
 
 theorem linked_small_room_chain_isIso (k : ℕ) : TruncatedIso entry k :=

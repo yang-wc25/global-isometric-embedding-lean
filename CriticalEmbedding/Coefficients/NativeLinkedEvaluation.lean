@@ -28,6 +28,11 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
+private theorem smallSystem_first {d₀ : MatchedRoomEntryTransport.ReadingSquare}
+    (_ : d₀.readA) (k : ℕ) (v : NestedNormalFlags.Flag d₀.labels 0) :
+    d₀.systemA.value 0 k (d₀.k + k) rfl v = ModuleCat.ofHom ((d₀.packetA.val (v 0)).value k) :=
+  rfl
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -143,9 +148,11 @@ local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
-abbrev linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
-  ⟨sys₁,sys₂,(fun _ _ => rfl),
-    linked_full_vertex (f:=f) (lo:=lo) (hi:=hi) (code:=code)
+def linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
+  ⟨sys₁, sys₂,
+    smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S),
+    linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S⟩
 
 local notation "both" => linkedEvaluations (f:=f) (lo:=lo) (hi:=hi) (code:=code)
