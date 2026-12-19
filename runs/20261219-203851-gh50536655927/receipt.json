@@ -1,0 +1,66 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50536655927",
+  "timestamp_utc": "2026-12-19T20:41:36Z",
+  "commit_sha": "e09d5fb939d4765e22ab3d771081558672240aa1",
+  "worker_session": "gh-actions-50536655927",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 13,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeAngularMomentLayouts",
+    "CriticalEmbedding.Coefficients.NativePlacedSpatialTables"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialHaarRoom.RadialGaussianReadings.frozen_angular_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialHaarRoom.FrozenAngularJets.radial_moment_response",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_grid_part_forcing_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.finite_material_observer_lattice_window"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeAngularMomentLayouts.lean": {
+      "bytes": 81921,
+      "git_blob_sha": "c5c9d66e6f28fae29bac3cef119ec77e105da946"
+    },
+    "CriticalEmbedding/Coefficients/NativePlacedSpatialTables.lean": {
+      "bytes": 82349,
+      "git_blob_sha": "887fe47a9f5f715c57f9684d7103331753d0ba2e"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 164.58,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeAngularMomentLayouts CriticalEmbedding.Coefficients.NativePlacedSpatialTables",
+      "exit_code": 1,
+      "duration_sec": 161.41,
+      "output_bytes": 4425413
+    }
+  ]
+}
