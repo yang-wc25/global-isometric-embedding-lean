@@ -115,6 +115,7 @@ theorem addHaar_convex_diff_interior_eq_zero (μ : Measure A) [μ.IsAddHaarMeasu
   rw [measure_sdiff interior_subset isOpen_interior.measurableSet.nullMeasurableSet
     ((measure_mono interior_subset).trans_lt hFin.lt_top).ne, hEq, tsub_self]
 
+omit [FiniteDimensional ℝ A] [MeasurableSpace A] [BorelSpace A] in
 /-- Full-coordinate affine shrink `x ↦ t₀ + ρ • x` maps any convex `K` with `0 ∈ K` into `K`
 (and `interior K` into `interior K`) whenever `t₀ ∈ (1 / 2 : ℝ) • K` and `0 < ρ ≤ 1 / 2`. -/
 theorem convex_half_subBall_mapsTo {K : Set A} (hConv : Convex ℝ K) (hZero : (0 : A) ∈ K)
@@ -480,7 +481,8 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
       |ratio j (z₀, t₀ j) - ((v₁ : ℝ) + 1) / ((u₁ : ℝ) + 1)| := by
     have hMul : ((u₁ + 1 : ℕ) : ℝ) * |ratio j (z₀, t₀ j) - ((v₁ : ℝ) + 1) / ((u₁ : ℝ) + 1)| =
         |((u₁ + 1 : ℕ) : ℝ) * ratio j (z₀, t₀ j) - (((v₁ + 1 : ℕ) : ℤ) : ℝ)| := by
-      rw [← abs_of_pos (show (0 : ℝ) < ((u₁ + 1 : ℕ) : ℝ) by positivity), ← abs_mul]
+      conv_lhs =>
+        rw [← abs_of_pos (show (0 : ℝ) < ((u₁ + 1 : ℕ) : ℝ) by positivity), ← abs_mul]
       congr 1
       push_cast
       field_simp [hDenPos.ne']
@@ -516,8 +518,7 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     rw [hMod.2.2, div_mul_cancel₀ _ hAbsMinPos.ne']
   have hLinEq : ((u₁ : ℝ) + 1) * plus j (z, θ) + ((v₁ : ℝ) + 1) * minus j (z, θ) =
       ((u₁ : ℝ) + 1) * |minus j (z, θ)| * (ratio j (z, θ) - ((v₁ : ℝ) + 1) / ((u₁ : ℝ) + 1)) := by
-    have hSubM : minus j (z, θ) = -|minus j (z, θ)| := by linarith only [hAbsMin]
-    conv_lhs => rw [hPlusEq, hSubM]
+    rw [hPlusEq, hAbsMin]
     field_simp [hDenPos.ne']
     ring
   have hBound : c_gap * a ≤ |((u₁ : ℝ) + 1) * plus j (z, θ) + ((v₁ : ℝ) + 1) * minus j (z, θ)| := by
