@@ -499,7 +499,7 @@ private theorem localMaterialEnergy_smooth (b₀ : Basis (Fin n) ℝ Model) (c :
   have foot : ContMDiffOn 𝓘(ℝ,Model×Fibre) IM ∞ (fun p => (carrier p).proj) Ω :=
     fun p hp => (Bundle.contMDiffWithinAt_totalSpace.mp (lift p hp)).1
   have metric := (contMDiff_stressMetricCLM g).comp_contMDiffOn foot
-  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (IM.prod 𝓘(ℝ,ℝ)) ∞
+  have value : ContMDiffOn 𝓘(ℝ,Model×Fibre) (ModelWithCorners.prod IM 𝓘(ℝ,ℝ)) ∞
       (fun p => TotalSpace.mk' ℝ (E:=fun _ : M => ℝ) (carrier p).proj
         (stressMetricCLM g (carrier p).proj (carrier p).snd (carrier p).snd)) Ω :=
     metric.clm_bundle_apply₂ lift lift
@@ -556,8 +556,9 @@ theorem actual_row_local_unit_section (b₀ : Basis (Fin n) ℝ Model) (c : M)
         stressMetricForm g (chart.symm (point z))
           ((originalChartTensorEquiv tensor (chart.map_target (inside h))).symm v)
           ((originalChartTensorEquiv tensor (chart.map_target (inside h))).symm v) := by
-    simpa only [(extChartAt IM c).right_inv (inside h)] using
-      nominalChartEnergy_original b₀ c tensor g (chart.symm (point z)) (chart.map_target (inside h)) v
+    have hOrig := nominalChartEnergy_original b₀ c tensor g (chart.symm (point z)) (chart.map_target (inside h)) v
+    dsimp only [chart] at hOrig ⊢
+    rwa [(extChartAt IM c).right_inv (inside h)] at hOrig
   have se : ContDiffOn ℝ k energy Ω :=
     ((localMaterialEnergy_smooth (g:=g) b₀ c tensor).of_le order).comp ((hp.mono subset).prodMk sp)
       (fun _ h => ⟨inside (subset h),mem_univ _⟩)
