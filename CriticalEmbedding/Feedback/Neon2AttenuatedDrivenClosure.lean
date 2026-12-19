@@ -763,52 +763,6 @@ private theorem stage_output_single_multi_decomp
       rw [← hGeq.2]
       exact hcarried.trans hmaskSupp
 
-/-- Opaque `τ`-transport for prepaid slot germ + velocity bounds, preventing `isDefEq` unfolding
-of `prepaidGridBook` / `twoTierCost₁Padded`. -/
-private lemma att_slot_germ_congr_tau
-    {live : MixedPhysicalSite Reg «ι» n M} {U V Z : Weight} {i : Fin 3}
-    (base : MixedIntegerWord Reg «ι» S X n q) (mask : X → ℝ) (ord : ℕ)
-    (mR r0 r1 r2 : ForcingSeedRate) {τ₁ τ₂ : ℝ} (hτ : τ₁ = τ₂)
-    (W : Weight) (a : Fin W.weight.count)
-    (mode : QuarticModeField n M) (depthₛ grade : ℕ) (offerVal : ℝ)
-    (h :
-      let cell := base.prepaidMaterialCell j live U V Z i mask ord mR r0 r1 r2 τ₁
-      let T := WeightCarrierTable.integer W.weight W.label (live.phase cell.source) (live.wavelength cell.source)
-      tsupport mode.realField ∪ tsupport mode.imagField ⊆ (live.chart cell.source).symm '' cell.body ∧
-      (∀ y ∈ cell.domain, ∀ c : Fin (criticalDim n),
-        let geo := cell.geometry j (live.chart cell.source) live.G live.slope live.amplitude
-        let envA := fun d : Fin (depthₛ + 1) => (geo.envelopes cell.forcing d.val).1
-        let envB := fun d : Fin (depthₛ + 1) => (geo.envelopes cell.forcing d.val).2
-        (fun x => (mode.realField ((live.chart cell.source).symm x) c : ℂ) +
-          Complex.I * (mode.imagField ((live.chart cell.source).symm x) c : ℂ)) =ᶠ[𝓝 y]
-          fun x => materialIntegerPhase cell.label cell.phase cell.wavelength x *
-            integerComplexEnvelope (∑ d, envA d) (∑ d, envB d) c x) ∧
-      ∃ f : ℝ, 0 ≤ f ∧ f ≤ cell.seed * offerVal ∧
-        ∀ N ≤ grade + 2, ∀ v : Pos,
-          let fee := (max 1 ((v : ℝ) / Real.sqrt (live.amplitude ^ cell.exponent))) ^ N * f
-          let e_ch := live.chart cell.source
-          ForcingJet N v cell.domain cell.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).1) fee ∧
-          ForcingJet N v cell.domain cell.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).2) fee) :
-    let cell := base.prepaidMaterialCell j live U V Z i mask ord mR r0 r1 r2 τ₂
-    let T := WeightCarrierTable.integer W.weight W.label (live.phase cell.source) (live.wavelength cell.source)
-    tsupport mode.realField ∪ tsupport mode.imagField ⊆ (live.chart cell.source).symm '' cell.body ∧
-    (∀ y ∈ cell.domain, ∀ c : Fin (criticalDim n),
-      let geo := cell.geometry j (live.chart cell.source) live.G live.slope live.amplitude
-      let envA := fun d : Fin (depthₛ + 1) => (geo.envelopes cell.forcing d.val).1
-      let envB := fun d : Fin (depthₛ + 1) => (geo.envelopes cell.forcing d.val).2
-      (fun x => (mode.realField ((live.chart cell.source).symm x) c : ℂ) +
-        Complex.I * (mode.imagField ((live.chart cell.source).symm x) c : ℂ)) =ᶠ[𝓝 y]
-        fun x => materialIntegerPhase cell.label cell.phase cell.wavelength x *
-          integerComplexEnvelope (∑ d, envA d) (∑ d, envB d) c x) ∧
-    ∃ f : ℝ, 0 ≤ f ∧ f ≤ cell.seed * offerVal ∧
-      ∀ N ≤ grade + 2, ∀ v : Pos,
-        let fee := (max 1 ((v : ℝ) / Real.sqrt (live.amplitude ^ cell.exponent))) ^ N * f
-        let e_ch := live.chart cell.source
-        ForcingJet N v cell.domain cell.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).1) fee ∧
-        ForcingJet N v cell.domain cell.samples (fun x => (fullIntegerVelocityOperators T e_ch x (some a)).2) fee := by
-  subst hτ
-  exact h
-
 /-- **Stage-0 Attenuated Split Driver (`tb_attenuated_stage0`)**:
 Produces `A₀` (`Y_w`) with standard `order₁`/`order₂` velocity windows AND arbitrary-order `N_Y`
 `LetterAttenuatedVelocityWindow` at `P_Y_hi := attenuatedStage0RatePre ...` (`loss ≤ ((bookOf cost₁).2 1).loss`)! -/
@@ -937,6 +891,8 @@ private theorem tb_attenuated_stage0
   have hearly := twoTier_padded_preserves_early_stages (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hgrowth : twoBandDrivenGrowth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0) := twoBandDrivenGrowth_le_budget n r
   have hparK1p : pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas win r m₀ rawRates K₁p = samp := hparEq.1
+  let parK1p := pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas win r m₀ rawRates K₁p
+  let tauK1p := parK1p.β + parK1p.η
   let coverXP_L := enlargePrimaryCover live_L coverU C L' hCU hLU
   have hfitsCoarse : Real.sqrt (site.amplitude ^ e) ≤ (coarse : ℝ) := hcoarseEq.ge
   have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ blockExponent r),
@@ -966,14 +922,14 @@ private theorem tb_attenuated_stage0
             let mask := fun y : X => A₀.spectrum.partition (mixedGridCell A₀.spectrum.labels a)
               ((site.chart base.source).symm y)
             let D₀ := base.prepaidMaterialCell j live_L U U U 0 mask order₀
-              ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) τ
+              ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) tauK1p
             let T := WeightCarrierTable.integer A₀.output.weight A₀.output.label (live_L.phase D₀.source) (live_L.wavelength D₀.source)
             ((ratesₛ 0).words j β basis ({base.blank with seed := 1})
                 (site.chart base.source) site.G site.slope site.amplitude (max order₀ N_in0) ∧
               base.domain ∩ tsupport mask ⊆ base.outerBody ∧
               (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
               base.exponent = e ∧
-              site.amplitude ^ samp.detLoss ≤ ((pricesOf K₁p).det 0 : ℝ) * base.determinant ∧
+              site.amplitude ^ parK1p.detLoss ≤ ((pricesOf K₁p).det 0 : ℝ) * base.determinant ∧
               base.samples = A₀.spectrum.body (mixedGridCell A₀.spectrum.labels a)) ∧
             tsupport (A₀.modes a).realField ∪ tsupport (A₀.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
             (∀ y ∈ D₀.domain, ∀ c : Fin (criticalDim n),
@@ -1025,19 +981,13 @@ private theorem tb_attenuated_stage0
             base.domain ∩ tsupport mask ⊆ base.outerBody ∧
             (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
             base.exponent = e ∧
-            site.amplitude ^ samp.detLoss ≤ ((pricesOf K₁p).det 0 : ℝ) * base.determinant ∧
+            site.amplitude ^ parK1p.detLoss ≤ ((pricesOf K₁p).det 0 : ℝ) * base.determinant ∧
             base.samples = G'.body (mixedGridCell G'.labels a) := by
         rintro _ rfl a ha
         exact ⟨(hmixed₀ a ha).1, (hmixed₀ a ha).2.1, (hmixed₀ a ha).2.2.2.1,
-          (hmixed₀ a ha).2.2.2.2.1, (hmixed₀ a ha).2.2.2.2.2.1, (hmixed₀ a ha).2.2.2.2.2.2⟩
+          (hmixed₀ a ha).2.2.2.2.1, by rw [hparK1p]; exact (hmixed₀ a ha).2.2.2.2.2.1, (hmixed₀ a ha).2.2.2.2.2.2⟩
       refine ⟨A₀, hspec, hmeanEq, hord, hcar win₀ hpartWin₀ pkg₀.hwin, hret,
-        Or.inr ⟨geom₀, fun a ha => ?_⟩⟩
-      have hs := hslots a ha
-      exact ⟨htransAll A₀.spectrum hspec a ha,
-        att_slot_germ_congr_tau (q := q) j _ _ order₀ ((pricesOf K₁p).mask 0)
-          ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2)
-          (congrArg (fun p => p.β + p.η) hparK1p) A₀.output a (A₀.modes a) depthₛ
-          (quarticFeedbackBase m₀ depthₛ 0) _ hs⟩
+        Or.inr ⟨geom₀, fun a ha => ⟨htransAll A₀.spectrum hspec a ha, hslots a ha⟩⟩⟩
   obtain ⟨A₀, hA₀spec, hA₀mean, hA₀ord, hA₀car, hret₀, hactual₀⟩ := hA₀pack
   have hleftY : HasOnlyLeftLabels A₀.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₀.spectrum ?_ A₀.output rfl (fun _ => rfl)
@@ -1098,7 +1048,7 @@ private theorem tb_attenuated_stage0
             (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
             base.exponent = e) ∧
           let D₀ := base.prepaidMaterialCell j live_L U U U 0 mask order₀
-            ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) τ
+            ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) tauK1p
           let T := WeightCarrierTable.integer A₀.output.weight A₀.output.label (live_L.phase D₀.source) (live_L.wavelength D₀.source)
           tsupport (A₀.modes a).realField ∪ tsupport (A₀.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
           ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed * offer₀.2.value site.amplitude site.δ 0 1 ∧
@@ -1118,7 +1068,7 @@ private theorem tb_attenuated_stage0
           ((bookOf middle₁).2 1) τ 1 z := by
     intro a z hz
     have hraw := enlarged_band0_coarse_return_read (q := q) (t := (0 : Fin 2)) j β basis site φ_L tune_L
-      r m₀ rawRates K₁p A₀ (by dsimp only; rw [hparK1p]; exact hactualStd) coverXP_L hroomsA₀ hovA₀ hmany
+      r m₀ rawRates K₁p A₀ hactualStd coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
       (by rw [hparK1p]; exact hwidth) R_harm fixed₀_hi twoBandDrivenGrowth hrecStd₀ k hk a z hz
     exact observedVelocityWindow_congr_params hcoarsePos hfeeEq₀ (congrArg (fun p => p.β + p.η) hparK1p) hraw
@@ -1141,9 +1091,9 @@ private theorem tb_attenuated_stage0
             base.domain ∩ tsupport mask ⊆ base.outerBody ∧
             (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
             base.exponent = e ∧
-            site.amplitude ^ samp.detLoss ≤ ((pricesOf K₁p).det 0 : ℝ) * base.determinant ∧
+            site.amplitude ^ parK1p.detLoss ≤ ((pricesOf K₁p).det 0 : ℝ) * base.determinant ∧
             base.samples = A₀.spectrum.body (mixedGridCell A₀.spectrum.labels a)) ∧
-          let D_hi := base.prepaidMaterialCell j live_L U U U 0 mask N_in0 cut_in P₁_hi (ForcingSeedRate.fixed 0) (ForcingSeedRate.fixed 0) τ
+          let D_hi := base.prepaidMaterialCell j live_L U U U 0 mask N_in0 cut_in P₁_hi (ForcingSeedRate.fixed 0) (ForcingSeedRate.fixed 0) tauK1p
           tsupport (A₀.modes a).realField ∪ tsupport (A₀.modes a).imagField ⊆ (site.chart D_hi.source).symm '' D_hi.body ∧
           (∀ y ∈ D_hi.domain, ∀ c : Fin (criticalDim n),
             let geo := D_hi.geometry j (site.chart D_hi.source) site.G site.slope site.amplitude
@@ -1166,8 +1116,7 @@ private theorem tb_attenuated_stage0
     intro key a z hz
     have hraw := stage_band0_highOrder_attenuated_return_window (q := q) (t := (0 : Fin 2))
       j β basis site φ_L tune_L r m₀ rawRates K₁p A₀ origin coarse idx hmeshSize hfitsCoarse
-      hbodyA₀ hmaskA₀ N_Y P₁_hi (ForcingSeedRate.fixed 0)
-      (by dsimp only; rw [hparK1p]; exact hactualHi)
+      hbodyA₀ hmaskA₀ N_Y P₁_hi (ForcingSeedRate.fixed 0) hactualHi
       coverXP_L hroomsA₀ hovA₀ hmany (by rw [hparK1p]; exact hloss)
       hinjA₀ hsrcBodyA₀ (by rw [hparK1p]; exact hwidth) R_harm fixed₀_hi twoBandDrivenGrowth
       keyOwner_L keyCenter_L keyScale_L P_mom hrecNY hCU0 le_rfl meanRate₀_hi hgain0Cap
@@ -1190,7 +1139,7 @@ private theorem tb_attenuated_stage0
   have hDecomp₀ := stage_output_single_multi_decomp (q := q) (t := (0 : Fin 2)) j β basis G₀ A₀ hA₀spec
     keyOwner_L keyCenter_L R_key pkg₀.p pkg₀.hsingleKeySupp
     (fun a ha => let ⟨b, h1, h2, h3, _⟩ := hret₀ a ha; ⟨b, h1, h2, h3⟩)
-    order₀ ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) τ
+    order₀ ((pricesOf K₁p).mask 0) ((bookOf K₁p).2 0) ((bookOf K₁p).2 1) ((bookOf K₁p).2 2) tauK1p
     (by
       rcases hactualStd with hp | ⟨g, hg⟩
       · exact Or.inl hp
@@ -1327,6 +1276,8 @@ private theorem tb_attenuated_stage1
   have hearly := twoTier_padded_preserves_early_stages (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hgrowth : twoBandDrivenGrowth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0) := twoBandDrivenGrowth_le_budget n r
   have hparMid : pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas win r m₀ rawRates mid₁p = samp := hparEq.2.1
+  let parMid := pricedGridParameters (κ := Reg) (q := q) j β basis site.atlas win r m₀ rawRates mid₁p
+  let tauMid := parMid.β + parMid.η
   let coverXP_L := enlargePrimaryCover live_L coverU C L' hCU hLU
   have hfitsCoarse : Real.sqrt (site.amplitude ^ e) ≤ (coarse : ℝ) := hcoarseEq.ge
   have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ blockExponent r),
@@ -1372,14 +1323,14 @@ private theorem tb_attenuated_stage1
             let mask := fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
               ((site.chart base.source).symm y)
             let D₀ := base.prepaidMaterialCell j live_L U A₀.output U 1 mask order₁
-              ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ
+              ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) tauMid
             let T := WeightCarrierTable.integer A₁.output.weight A₁.output.label (live_L.phase D₀.source) (live_L.wavelength D₀.source)
             ((ratesₛ 1).words j β basis ({base.blank with seed := 1})
                 (site.chart base.source) site.G site.slope site.amplitude (max order₁ N_in1) ∧
               base.domain ∩ tsupport mask ⊆ base.outerBody ∧
               (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
               base.exponent = e ∧
-              site.amplitude ^ samp.detLoss ≤ ((pricesOf mid₁p).det 1 : ℝ) * base.determinant ∧
+              site.amplitude ^ parMid.detLoss ≤ ((pricesOf mid₁p).det 1 : ℝ) * base.determinant ∧
               base.samples = A₁.spectrum.body (mixedGridCell A₁.spectrum.labels a)) ∧
             tsupport (A₁.modes a).realField ∪ tsupport (A₁.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
             (∀ y ∈ D₀.domain, ∀ c : Fin (criticalDim n),
@@ -1434,19 +1385,13 @@ private theorem tb_attenuated_stage1
             base.domain ∩ tsupport mask ⊆ base.outerBody ∧
             (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
             base.exponent = e ∧
-            site.amplitude ^ samp.detLoss ≤ ((pricesOf mid₁p).det 1 : ℝ) * base.determinant ∧
+            site.amplitude ^ parMid.detLoss ≤ ((pricesOf mid₁p).det 1 : ℝ) * base.determinant ∧
             base.samples = G'.body (mixedGridCell G'.labels a) := by
         rintro _ rfl a ha
         exact ⟨(hmixed₁ a ha).1, (hmixed₁ a ha).2.1, (hmixed₁ a ha).2.2.2.1,
-          (hmixed₁ a ha).2.2.2.2.1, (hmixed₁ a ha).2.2.2.2.2.1, (hmixed₁ a ha).2.2.2.2.2.2⟩
+          (hmixed₁ a ha).2.2.2.2.1, by rw [hparMid]; exact (hmixed₁ a ha).2.2.2.2.2.1, (hmixed₁ a ha).2.2.2.2.2.2⟩
       refine ⟨A₁, hspec, hcnt, hord, hcar win₀ hpartWin₁ pkg₁.hwin, hret,
-        Or.inr ⟨geom₁, fun a ha => ?_⟩⟩
-      have hs := hslots a ha
-      exact ⟨htransAll A₁.spectrum hspec a ha,
-        att_slot_germ_congr_tau (q := q) j _ _ order₁ ((pricesOf mid₁p).mask 1)
-          ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2)
-          (congrArg (fun p => p.β + p.η) hparMid) A₁.output a (A₁.modes a) depthₛ
-          (quarticFeedbackBase m₀ depthₛ 1) _ hs⟩
+        Or.inr ⟨geom₁, fun a ha => ⟨htransAll A₁.spectrum hspec a ha, hslots a ha⟩⟩⟩
   obtain ⟨A₁, hA₁spec, hA₁cnt, hA₁ord, hA₁car, hret₁, hactual₁⟩ := hA₁pack
   have hleftZ : HasOnlyLeftLabels A₁.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₁.spectrum ?_ A₁.output rfl (fun _ => rfl)
@@ -1497,8 +1442,23 @@ private theorem tb_attenuated_stage1
     rcases hactual₁ with hp | ⟨g, hg⟩
     · exact Or.inl hp
     · refine Or.inr ⟨g, fun a ha => ?_⟩
-      obtain ⟨⟨hw, h1, h2, h3, _, _⟩, h4, _, h6⟩ := hg a ha
-      exact ⟨⟨MixedIntegerWord.Raw.forcingOrder hw (le_max_left order₁ N_in1), h1, h2, h3⟩, h4, h6⟩
+      obtain ⟨⟨hw, h1, h2, h3, _, _⟩, h4, _, ⟨f, hf0, hfle, hjets⟩⟩ := hg a ha
+      have hseedEq :
+          ((mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).prepaidMaterialCell j live_L U A₀.output U 1
+            (fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
+              ((site.chart (mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).source).symm y))
+            order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) tauMid).seed =
+          ((mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).prepaidMaterialCell j live_L U A₀.output U 1
+            (fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
+              ((site.chart (mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).source).symm y))
+            order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) τ).seed :=
+        congrArg (fun t => ((mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).prepaidMaterialCell j live_L U A₀.output U 1
+            (fun y : X => A₁.spectrum.partition (mixedGridCell A₁.spectrum.labels a)
+              ((site.chart (mixedGridWord live_L A₁.spectrum.labels A₁.spectrum.origin g a).source).symm y))
+            order₁ ((pricesOf mid₁p).mask 1) ((bookOf mid₁p).2 0) ((bookOf mid₁p).2 1) ((bookOf mid₁p).2 2) t).seed)
+          (congrArg (fun p => p.β + p.η) hparMid)
+      exact ⟨⟨MixedIntegerWord.Raw.forcingOrder hw (le_max_left order₁ N_in1), h1, h2, h3⟩,
+        h4, ⟨f, hf0, hseedEq ▸ hfle, hjets⟩⟩
   have hvelZ₂_d0 : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₁.output a order₂ coarse ((bookOf last₁).2 2) τ 2 z := by
     intro a z hz
@@ -1524,9 +1484,9 @@ private theorem tb_attenuated_stage1
             base.domain ∩ tsupport mask ⊆ base.outerBody ∧
             (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
             base.exponent = e ∧
-            site.amplitude ^ samp.detLoss ≤ ((pricesOf mid₁p).det 1 : ℝ) * base.determinant ∧
+            site.amplitude ^ parMid.detLoss ≤ ((pricesOf mid₁p).det 1 : ℝ) * base.determinant ∧
             base.samples = A₁.spectrum.body (mixedGridCell A₁.spectrum.labels a)) ∧
-          let D_hi := base.prepaidMaterialCell j live_L U A₀.output U 1 mask N_in1 cut_in P₁_hi P_Y_hi (ForcingSeedRate.fixed 0) τ
+          let D_hi := base.prepaidMaterialCell j live_L U A₀.output U 1 mask N_in1 cut_in P₁_hi P_Y_hi (ForcingSeedRate.fixed 0) tauMid
           tsupport (A₁.modes a).realField ∪ tsupport (A₁.modes a).imagField ⊆ (site.chart D_hi.source).symm '' D_hi.body ∧
           (∀ y ∈ D_hi.domain, ∀ c : Fin (criticalDim n),
             let geo := D_hi.geometry j (site.chart D_hi.source) site.G site.slope site.amplitude
@@ -1551,8 +1511,7 @@ private theorem tb_attenuated_stage1
     have hδPos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
     have hraw := stage_band0_highOrder_attenuated_return_window (q := q) (t := (1 : Fin 2))
       j β basis site φ_L tune_L r m₀ rawRates mid₁p A₁ origin coarse idx hmeshSize hfitsCoarse
-      hbodyA₁ hmaskA₁ N_Z P₁_hi P_Y_hi
-      (by dsimp only; rw [hparMid]; exact hactualHi)
+      hbodyA₁ hmaskA₁ N_Z P₁_hi P_Y_hi hactualHi
       coverXP_L hroomsA₁ hovA₁ hmany (by rw [hparMid]; exact hloss)
       hinjA₁ hsrcBodyA₁ (by rw [hparMid]; exact hwidth) R_harm fixed₁_hi twoBandDrivenGrowth
       keyOwner_L keyCenter_L keyScale_L P_mom hrecNZ hCU0 hCY0 (middle₁.mean 1) hgain1Cap
