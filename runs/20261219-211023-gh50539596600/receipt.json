@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50539596600",
+  "timestamp_utc": "2026-12-19T21:16:39Z",
+  "commit_sha": "194c0d52937f7b162386ad6f7d847ec4e9f224f3",
+  "worker_session": "gh-actions-50539596600",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeSpatialSiteRoom",
+    "CriticalEmbedding.Coefficients.NativeReachedGaussianTables"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialHaarRoom.prepare_spatial_tables",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalSpatialSiteRoom.ofFirstBall",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.observed_flight_ball_source"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeSpatialSiteRoom.lean": {
+      "bytes": 67341,
+      "git_blob_sha": "22d8f0a4d9c700b83b9cb8612f7466f9be13e16f"
+    },
+    "CriticalEmbedding/Coefficients/NativeReachedGaussianTables.lean": {
+      "bytes": 72570,
+      "git_blob_sha": "731e824403c43a4852bd8d5f532774acd1b19866"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 376.73,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeSpatialSiteRoom CriticalEmbedding.Coefficients.NativeReachedGaussianTables",
+      "exit_code": 1,
+      "duration_sec": 367.69,
+      "output_bytes": 4630779
+    }
+  ]
+}
