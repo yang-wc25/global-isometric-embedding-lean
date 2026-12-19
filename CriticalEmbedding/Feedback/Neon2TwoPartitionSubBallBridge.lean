@@ -1558,6 +1558,318 @@ theorem twoPartition_carrier_transfer_to_subpalettes
 
 end TransportPaletteTransfer
 
+/-! ## Section 5: Enlarged-Window Solving-Ball Membership & Affine Phase Germ Companion -/
+
+section SolvingBallMembership
+
+private theorem subBall_cover_primary_eq_inl {n : ℕ} {L M : Type*} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M}
+    (cover : MixedPrimaryCover site U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1) (a : Fin U.weight.count) :
+    cover.primary a = Sum.inl a.val := by
+  rcases cover.label a with hpos | hneg
+  · have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (cover.primary a)) (hpos.symm.trans (named a))
+    simp only [Finsupp.single_eq_same, Finsupp.single_apply] at h1
+    by_contra hne
+    simp [Ne.symm hne] at h1
+  · have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (cover.primary a)) (hneg.symm.trans (named a))
+    simp only [Finsupp.single_eq_same, Finsupp.single_apply] at h1
+    by_cases heq : Sum.inl a.val = cover.primary a
+    · simp [heq] at h1
+    · simp [heq] at h1
+
+private theorem subBall_cover_primary_eq_inr {n : ℕ} {L M : Type*} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {P : MixedPhysicalWeight (ℕ ⊕ ℕ) n M}
+    (cover : MixedPrimaryCover site P)
+    (named : ∀ k, P.label k = Finsupp.single (Sum.inr k.val) 1) (k : Fin P.weight.count) :
+    cover.primary k = Sum.inr k.val := by
+  rcases cover.label k with hpos | hneg
+  · have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (cover.primary k)) (hpos.symm.trans (named k))
+    simp only [Finsupp.single_eq_same, Finsupp.single_apply] at h1
+    by_contra hne
+    simp [Ne.symm hne] at h1
+  · have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (cover.primary k)) (hneg.symm.trans (named k))
+    simp only [Finsupp.single_eq_same, Finsupp.single_apply] at h1
+    by_cases heq : Sum.inr k.val = cover.primary k
+    · simp [heq] at h1
+    · simp [heq] at h1
+
+/-- **Enlarged-Window Solving-Ball Membership & Affine Phase Germ Companion**:
+For every active letter `l ∈ m.support` (`m.support ⊆ pal₀ ∪ pal₁` on `twoPartitionEnlargedWindow`)
+and every point `z ∈ Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b)`,
+exposes:
+- `z ∈ (site.chart o).target`,
+- for Band-0 (`l = .inl u`): `(site.chart o).symm z ∈ (src₀ u).chart.source`,
+  `(site.chart o).symm z ∈ site.window (src₀ u).source`,
+  `(src₀ u).chart ((site.chart o).symm z) ∈ (src₀ u).body`,
+  `(src₀ u).chart ((site.chart o).symm z) ∈ Metric.closedBall (R₀ (room₀ u).val).center (8 * (w₀ : ℝ))`,
+  and exact affine phase germ `installed.phase o l =ᶠ[𝓝 z] fun y => (src₀ u).frequency ((src₀ u).chart ((site.chart o).symm y) - (src₀ u).center)`;
+- for Band-1 (`l = .inr k`): `(site.chart o).symm z ∈ (src₁ k).chart.source`,
+  `(site.chart o).symm z ∈ site.window (src₁ k).source`,
+  `(src₁ k).chart ((site.chart o).symm z) ∈ Metric.closedBall (R₁ (room₁ k).val).center (8 * (w₀ : ℝ))`,
+  and exact affine phase germ `installed.phase o l =ᶠ[𝓝 z] fun y => (src₁ k).frequency ((src₁ k).chart ((site.chart o).symm y) - (src₁ k).center)`.
+
+Directly discharges the germ-agreement premise of `materialGridCarrierSource_congr_germ` when
+transporting carriers onto a shared global `rim.affine` phase register! -/
+theorem twoPartition_enlarged_support_membership
+    {n h₀ h₁ : ℕ} {L M : Type*} {H₀ H₁ : L → Type*} {S : Type}
+    [Fintype L] [DecidableEq L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {owner₀ owner₁ : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {laws₀ : ∀ i, H₀ i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies₀ : ∀ i, H₀ i → ∀ k, Set (NativeMarkSource 96 k)} {r₀ : ℝ}
+    {laws₁ : ∀ i, H₁ i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies₁ : ∀ i, H₁ i → ∀ k, Set (NativeMarkSource 96 k)} {r₁ : ℝ}
+    (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₀) site (owner₀ xm) tensor metric
+      (laws₀ (owner₀ xm)) (bodies₀ (owner₀ xm)) r₀ xm)
+    (E₀ : ReachedGaussianPartition R₀)
+    (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) site (owner₁ xm) tensor metric
+      (laws₁ (owner₁ xm)) (bodies₁ (owner₁ xm)) r₁ xm)
+    (E₁ : ReachedGaussianPartition R₁)
+    {U₀ P₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M}
+    (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
+    (geom₀ : Fin U₀.weight.count → L × E n × StrongDual ℝ (E n))
+    (room₀ : Fin U₀.weight.count → ↥E₀.labels)
+    (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
+    (geom₁ : Fin P₀.weight.count → L × E n × StrongDual ℝ (E n))
+    (room₁ : Fin P₀.weight.count → ↥E₁.labels)
+    (w₀ w₁ : {t : ℝ // 0 < t}) (hwLe : (w₁ : ℝ) ≤ (w₀ : ℝ))
+    (bumps₀ : E₀.PhysicalBumps R₀ w₀) (wide₀ : ∀ i : ↥E₀.labels, 8 * (w₀ : ℝ) ≤ E₀.width i.val)
+    (bumps₁ : E₁.PhysicalBumps R₁ w₁)
+    (coarseWin₁ : ∀ j : ↥E₁.labels,
+      Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆ (R₁ j.val).packet.window ∧
+      (site.chart (owner₁ j.val)).symm '' Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆
+        site.window (owner₁ j.val))
+    (hSrc₁ : ∀ k, (src₁ k).source = owner₁ (room₁ k).val)
+    (other : (ℕ ⊕ ℕ) → M → ℝ) (waves : (ℕ ⊕ ℕ) → ℝ) :
+    let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
+    let installed := site.withMaterialPhases (twoPartitionPhaseRegister src₀ phase₁ other) waves
+    ∀ (cover₀ : MixedPrimaryCover installed U₀)
+      (layout₀ : E₀.ChargedBufferedLayout R₀ cover₀ src₀ geom₀ room₀)
+      (named₀ : ∀ a, U₀.label a = Finsupp.single (Sum.inl a.val) 1)
+      (cover₁ : MixedPrimaryCover installed P₀)
+      (layout₁ : E₁.ChargedBufferedLayout R₁ cover₁ src₁ geom₁ room₁)
+      (named₁ : ∀ k, P₀.label k = Finsupp.single (Sum.inr k.val) 1)
+      (δ A : ℝ), 1 ≤ A →
+      ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩ δ A →
+      (∀ o : L, tsupport (site.atlas.part o) ⊆ site.window o) →
+      ∀ (origins : L → E n) (b : {t : ℝ // 0 < t}) (o : L) (idx : Fin n → ℤ) (R_hit : ℝ),
+        (site.scale : ℝ) * (((n : ℝ) + 1) * (b : ℝ) + R_hit) ≤ δ →
+        A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) ≤ 4 * (w₀ : ℝ) →
+        (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+        2 * materialGridRadius n b ≤ site.atlas.radius →
+      let obs := site.chart o
+      let O := twoPartitionEnlargedWindow site origins b o idx R_hit
+      let pal₀ := fourierCellPrimaryPalette installed U₀ cover₀ o O
+      let pal₁ := fourierCellPrimaryPalette installed P₀ cover₁ o O
+      let c := nativeGridCenter (origins o) b idx
+      ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ → ∀ l ∈ m.support,
+        ∀ z ∈ Metric.closedBall c (materialGridRadius n b),
+          z ∈ obs.target ∧
+          ((∃ u : Fin U₀.weight.count, l = .inl u.val ∧
+              obs.symm z ∈ (src₀ u).chart.source ∧
+              obs.symm z ∈ site.window (src₀ u).source ∧
+              (src₀ u).chart (obs.symm z) ∈ (src₀ u).body ∧
+              (src₀ u).chart (obs.symm z) ∈ Metric.closedBall (R₀ (room₀ u).val).center (8 * (w₀ : ℝ)) ∧
+              (installed.phase o l =ᶠ[𝓝 z]
+                fun y => (src₀ u).frequency ((src₀ u).chart (obs.symm y) - (src₀ u).center))) ∨
+            (∃ k : Fin P₀.weight.count, l = .inr k.val ∧
+              obs.symm z ∈ (src₁ k).chart.source ∧
+              obs.symm z ∈ site.window (src₁ k).source ∧
+              (src₁ k).chart (obs.symm z) ∈ Metric.closedBall (R₁ (room₁ k).val).center (8 * (w₀ : ℝ)) ∧
+              (installed.phase o l =ᶠ[𝓝 z]
+                fun y => (src₁ k).frequency ((src₁ k).chart (obs.symm y) - (src₁ k).center)))) := by
+  classical
+  intro phase₁ installed cover₀ layout₀ named₀ cover₁ layout₁ named₁ δ A hA compare carried
+    origins b o idx R_hit collar mesh liveCell observation obs O pal₀ pal₁ c m hSupp l hl z hz
+  have seen : z ∈ site.obs o := physicalGrid_closedBall_observed site origins b o idx liveCell observation hz
+  have visible : z ∈ obs.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ seen
+  refine ⟨visible, ?_⟩
+  rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
+  · left
+    change l ∈ ((Finset.univ : Finset (Fin U₀.weight.count)).filter (fun u =>
+      ∃ y ∈ O, obs.symm y ∈ (installed.chart (cover₀.source u)).symm '' cover₀.body u)).image cover₀.primary at hl₀
+    obtain ⟨u, hu, eqn⟩ := Finset.mem_image.mp hl₀
+    rw [subBall_cover_primary_eq_inl cover₀ named₀ u] at eqn
+    subst l
+    obtain ⟨inSource, inBody, inWinOwner, germ, v, hv, nearV⟩ := twoPartition_left_enlarged_support_anchor R₀ E₀
+      (twoPartitionPhaseRegister src₀ phase₁ other) waves cover₀ src₀ geom₀ room₀ layout₀
+      w₀ bumps₀ wide₀ δ A hA compare carried origins b o idx R_hit collar mesh u (Finset.mem_filter.mp hu).2
+      liveCell observation z hz
+    obtain ⟨srcEq, _, supported⟩ := layout₀.2 u
+    obtain ⟨ge, matched, cov, frequency, inMat⟩ := layout₀.1 u
+    have inWinSrc : obs.symm z ∈ site.window (src₀ u).source := by
+      rw [srcEq]; exact inWinOwner
+    let i := room₀ u
+    let own := site.chart (owner₀ i.val)
+    have vTarget : v ∈ own.target := by
+      have access := (src₀ u).target (inMat hv)
+      simpa only [own, i, FixedGaussianMaterial.chart, srcEq] using access
+    have support : own.symm v ∈ tsupport (E₀.amplitude R₀ i) :=
+      supported ⟨v, hv, by simp only [own, i, FixedGaussianMaterial.chart, srcEq]⟩
+    obtain ⟨_, _, inner, _, _, supports, _⟩ := bumps₀
+    have used : own.symm v ∈ tsupport (materialPhysicalBump own (R₀ i.val).center w₀) := by
+      rw [← supports i, ← materialSquareAmplitude_tsupport E₀.amplitudeBase i]
+      exact support
+    have four : dist v (R₀ i.val).center ≤ 4 * (w₀ : ℝ) := by
+      have h4 := (materialPhysicalBump_support_read own (R₀ i.val).center w₀
+        ((inner i).trans inter_subset_right) used).2
+      rwa [own.right_inv vTarget] at h4
+    have inEight : (src₀ u).chart (obs.symm z) ∈ Metric.closedBall (R₀ i.val).center (8 * (w₀ : ℝ)) := by
+      apply Metric.mem_closedBall.mpr
+      have tri := dist_triangle ((src₀ u).chart (obs.symm z)) v (R₀ i.val).center
+      linarith only [tri, nearV, four, mesh]
+    have hEqPhase : installed.phase o (.inl u.val) = (src₀ u).extension.phase ∘ (obs.symm : E n → M) := by
+      change twoPartitionPhaseRegister src₀ phase₁ other (.inl u.val) ∘ (obs.symm : E n → M) = _
+      simp only [twoPartitionPhaseRegister, dif_pos u.isLt]
+    have hGerm : installed.phase o (.inl u.val) =ᶠ[𝓝 z]
+        fun y => (src₀ u).frequency ((src₀ u).chart (obs.symm y) - (src₀ u).center) := by
+      rw [hEqPhase]
+      simpa only [FixedGaussianMaterial.chart, matched, ge, cov, frequency] using germ
+    exact ⟨u, rfl, inSource, inWinSrc, inBody, inEight, hGerm⟩
+  · right
+    change l ∈ ((Finset.univ : Finset (Fin P₀.weight.count)).filter (fun k =>
+      ∃ y ∈ O, obs.symm y ∈ (installed.chart (cover₁.source k)).symm '' cover₁.body k)).image cover₁.primary at hl₁
+    obtain ⟨k, hk, eqn⟩ := Finset.mem_image.mp hl₁
+    rw [subBall_cover_primary_eq_inr cover₁ named₁ k] at eqn
+    subst l
+    obtain ⟨inSource, inWide, inWinOwner, germ, _⟩ := twoPartition_right_letter_support_anchor R₁ E₁
+      (twoPartitionPhaseRegister src₀ phase₁ other) waves cover₁ src₁ geom₁ room₁ layout₁
+      w₀ w₁ hwLe bumps₁ coarseWin₁ δ A hA compare carried origins b o idx R_hit collar mesh k
+      (Finset.mem_filter.mp hk).2 liveCell observation z hz
+    obtain ⟨ge, matched, cov, frequency, _⟩ := layout₁.1 k
+    have inWinSrc : obs.symm z ∈ site.window (src₁ k).source := by
+      rw [hSrc₁ k]; exact inWinOwner
+    let j := room₁ k
+    let wideBody := Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ))
+    have wideTarget : wideBody ⊆ (src₁ k).chart.target := by
+      have hsub := ((coarseWin₁ j).1.trans (R₁ j.val).packet.inDomain).trans (R₁ j.val).normal.inside
+      simpa only [FixedGaussianMaterial.chart, hSrc₁ k] using hsub
+    let ext := extendMaterialPhase (wideGaussianLocalPhase (src₁ k) wideBody (isCompact_closedBall _ _) wideTarget)
+    have hEqPhase : installed.phase o (.inr k.val) = ext.phase ∘ (obs.symm : E n → M) := by
+      change twoPartitionPhaseRegister src₀ phase₁ other (.inr k.val) ∘ (obs.symm : E n → M) = _
+      simp only [twoPartitionPhaseRegister, dif_pos k.isLt, phase₁, twoPartitionWideBand1Phase, ext, wideBody, j]
+    have hGerm : installed.phase o (.inr k.val) =ᶠ[𝓝 z]
+        fun y => (src₁ k).frequency ((src₁ k).chart (obs.symm y) - (src₁ k).center) := by
+      rw [hEqPhase]
+      simpa only [ext, wideBody, j, FixedGaussianMaterial.chart, matched, ge, cov, frequency] using germ
+    exact ⟨k, rfl, inSource, inWinSrc, inWide, hGerm⟩
+
+/-- Pre-state threshold wrapper for `twoPartition_enlarged_support_membership`: discharges `collar`
+and `mesh` automatically from a single pre-state amplitude cap `entry > 0` depending only on
+`(atlas, windows, par, C_cell_0, C_cell_1)`! -/
+theorem twoPartition_enlarged_support_membership_of_span_entry
+    {n stage : ℕ} {L M : Type*} [Fintype L] [DecidableEq L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    (atlas : BufferedScalarAtlas L n M) (windows : MixedPriceGeometry atlas)
+    (par : PhysicalFeedbackParameters n stage)
+    (C_cell_0 C_cell_1 : ℝ) (hC0 : 0 ≤ C_cell_0) (hC1 : 0 ≤ C_cell_1) :
+    let C_hit : ℝ := max ((n : ℝ) + 1) (max C_cell_0 C_cell_1)
+    ∃ entry > 0, entry ≤ 1 ∧
+      ∀ {h₀ h₁ : ℕ} {H₀ H₁ : L → Type*} {S : Type}
+        [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
+        (hCmpSite : ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩
+          (original_charged_chart_displacement_near atlas windows).choose
+          (original_charged_chart_displacement_near atlas windows).choose_spec.2.choose)
+        (siteSmall : (site.scale : ℝ) ≤ 1)
+        (hAmp : site.amplitude ≤ entry)
+        {owner₀ owner₁ : M → L}
+        {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {metric : S ≃L[ℝ] StrongDual ℝ S}
+        {laws₀ : ∀ i, H₀ i → ∀ k, Measure (NativeMarkSource 96 k)}
+        {bodies₀ : ∀ i, H₀ i → ∀ k, Set (NativeMarkSource 96 k)} {r₀ : ℝ}
+        {laws₁ : ∀ i, H₁ i → ∀ k, Measure (NativeMarkSource 96 k)}
+        {bodies₁ : ∀ i, H₁ i → ∀ k, Set (NativeMarkSource 96 k)} {r₁ : ℝ}
+        (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₀) site (owner₀ xm) tensor metric
+          (laws₀ (owner₀ xm)) (bodies₀ (owner₀ xm)) r₀ xm)
+        (E₀ : ReachedGaussianPartition R₀)
+        (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) site (owner₁ xm) tensor metric
+          (laws₁ (owner₁ xm)) (bodies₁ (owner₁ xm)) r₁ xm)
+        (E₁ : ReachedGaussianPartition R₁)
+        {U₀ P₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M}
+        (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
+        (geom₀ : Fin U₀.weight.count → L × E n × StrongDual ℝ (E n))
+        (room₀ : Fin U₀.weight.count → ↥E₀.labels)
+        (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
+        (geom₁ : Fin P₀.weight.count → L × E n × StrongDual ℝ (E n))
+        (room₁ : Fin P₀.weight.count → ↥E₁.labels)
+        (w₀ w₁ : {t : ℝ // 0 < t})
+        (width₀ : (w₀ : ℝ) = 33 * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128)
+        (hwLe : (w₁ : ℝ) ≤ (w₀ : ℝ))
+        (bumps₀ : E₀.PhysicalBumps R₀ w₀) (wide₀ : ∀ i : ↥E₀.labels, 8 * (w₀ : ℝ) ≤ E₀.width i.val)
+        (bumps₁ : E₁.PhysicalBumps R₁ w₁)
+        (coarseWin₁ : ∀ j : ↥E₁.labels,
+          Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆ (R₁ j.val).packet.window ∧
+          (site.chart (owner₁ j.val)).symm '' Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆
+            site.window (owner₁ j.val))
+        (hSrc₁ : ∀ k, (src₁ k).source = owner₁ (room₁ k).val)
+        (other : (ℕ ⊕ ℕ) → M → ℝ) (waves : (ℕ ⊕ ℕ) → ℝ),
+        let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
+        let installed := site.withMaterialPhases (twoPartitionPhaseRegister src₀ phase₁ other) waves
+        ∀ (cover₀ : MixedPrimaryCover installed U₀)
+          (layout₀ : E₀.ChargedBufferedLayout R₀ cover₀ src₀ geom₀ room₀)
+          (named₀ : ∀ a, U₀.label a = Finsupp.single (Sum.inl a.val) 1)
+          (cover₁ : MixedPrimaryCover installed P₀)
+          (layout₁ : E₁.ChargedBufferedLayout R₁ cover₁ src₁ geom₁ room₁)
+          (named₁ : ∀ k, P₀.label k = Finsupp.single (Sum.inr k.val) 1)
+          (carried : ∀ o : L, tsupport (site.atlas.part o) ⊆ site.window o)
+          (origins : L → E n) (o : L) (idx : Fin n → ℤ),
+          let d₀ : {u : ℝ // 0 < u} := ⟨Real.sqrt (site.amplitude ^ blockExponent stage),
+            Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          let R_hit := C_hit * site.amplitude ^ (blockExponent stage / 2 - par.β)
+          (physicalGridSourceBody site.atlas site.center site.scale origins d₀ o idx).Nonempty →
+          2 * materialGridRadius n d₀ ≤ site.atlas.radius →
+          let obs := site.chart o
+          let O := twoPartitionEnlargedWindow site origins d₀ o idx R_hit
+          let pal₀ := fourierCellPrimaryPalette installed U₀ cover₀ o O
+          let pal₁ := fourierCellPrimaryPalette installed P₀ cover₁ o O
+          let c := nativeGridCenter (origins o) d₀ idx
+          ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ → ∀ l ∈ m.support,
+            ∀ z ∈ Metric.closedBall c (materialGridRadius n d₀),
+              z ∈ obs.target ∧
+              ((∃ u : Fin U₀.weight.count, l = .inl u.val ∧
+                  obs.symm z ∈ (src₀ u).chart.source ∧
+                  obs.symm z ∈ site.window (src₀ u).source ∧
+                  (src₀ u).chart (obs.symm z) ∈ (src₀ u).body ∧
+                  (src₀ u).chart (obs.symm z) ∈ Metric.closedBall (R₀ (room₀ u).val).center (8 * (w₀ : ℝ)) ∧
+                  (installed.phase o l =ᶠ[𝓝 z]
+                    fun y => (src₀ u).frequency ((src₀ u).chart (obs.symm y) - (src₀ u).center))) ∨
+                (∃ k : Fin P₀.weight.count, l = .inr k.val ∧
+                  obs.symm z ∈ (src₁ k).chart.source ∧
+                  obs.symm z ∈ site.window (src₁ k).source ∧
+                  (src₁ k).chart (obs.symm z) ∈ Metric.closedBall (R₁ (room₁ k).val).center (8 * (w₀ : ℝ)) ∧
+                  (installed.phase o l =ᶠ[𝓝 z]
+                    fun y => (src₁ k).frequency ((src₁ k).chart (obs.symm y) - (src₁ k).center)))) := by
+  classical
+  intro C_hit
+  have hC_hit : 0 ≤ C_hit := le_trans (by positivity) (le_max_left _ _)
+  let cmp := original_charged_chart_displacement_near atlas windows
+  let δc := cmp.choose
+  have hδc : 0 < δc := cmp.choose_spec.1
+  let Ac := cmp.choose_spec.2.choose
+  have hAc : 1 ≤ Ac := cmp.choose_spec.2.choose_spec.1
+  obtain ⟨entry, hPos, hOne, hPaid⟩ := exists_enlarged_lattice_reference_entry_with_span par Ac δc 0 1 C_hit
+    hAc hδc le_rfl one_pos hC_hit
+  refine ⟨entry, hPos, hOne, ?_⟩
+  intro h₀ h₁ H₀ H₁ S _ _ _ site hCmpSite siteSmall hAmp owner₀ owner₁ tensor metric
+    laws₀ bodies₀ r₀ laws₁ bodies₁ r₁ R₀ E₀ R₁ E₁ U₀ P₀ src₀ geom₀ room₀ src₁ geom₁ room₁
+    w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other waves phase₁ installed
+    cover₀ layout₀ named₀ cover₁ layout₁ named₁ carried origins o idx d₀ R_hit liveCell observation
+  have hBase := hPaid site.amplitude site.positive hAmp (site.scale : ℝ) site.scale.property.le siteSmall
+    (blockExponent stage) (blockExponent stage) (Or.inl rfl) (Or.inl rfl)
+  exact twoPartition_enlarged_support_membership R₀ E₀ R₁ E₁ src₀ geom₀ room₀ src₁ geom₁ room₁
+    w₀ w₁ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other waves cover₀ layout₀ named₀
+    cover₁ layout₁ named₁ δc Ac hAc hCmpSite carried origins d₀ o idx R_hit
+    hBase.2.2.1 (by rw [width₀]; exact hBase.2.2.2.1) liveCell observation
+
+end SolvingBallMembership
+
 #print axioms radialMomentHaar_univ_pos
 #print axioms radialFixedMomentPacket_of_subBall_weights
 #print axioms radialSiteMomentAtoms_of_subBall_weights_spec
@@ -1569,5 +1881,7 @@ end TransportPaletteTransfer
 #print axioms fourierCellPrimaryPalette_subset_of_body_subset
 #print axioms fourierCellPrimaryPalette_subset_of_same_count_body_subset
 #print axioms twoPartition_carrier_transfer_to_subpalettes
+#print axioms twoPartition_enlarged_support_membership
+#print axioms twoPartition_enlarged_support_membership_of_span_entry
 
 end CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
