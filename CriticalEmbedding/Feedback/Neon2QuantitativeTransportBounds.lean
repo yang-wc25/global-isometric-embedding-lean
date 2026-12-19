@@ -1204,11 +1204,7 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
               congr 1; abel
           simp only [primCut, cartesianPrimitive, Prod.fst_add, Prod.snd_add, map_add,
             Submodule.coe_add, hSliceAdd, PiLp.add_apply]
-          have hSub : (cutSpaceEquiv n (D₀ + 1) p.2).val + (cutSpaceEquiv n (D₀ + 1) q.2).val -
-              (gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) _ +
-                gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) _) =
-              ((cutSpaceEquiv n (D₀ + 1) p.2).val - gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) _) +
-              ((cutSpaceEquiv n (D₀ + 1) q.2).val - gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) _) := by
+          have hSub (x y z w : MvPolynomial (Fin n) ℂ) : (x + y) - (z + w) = (x - z) + (y - w) := by
             abel
           rw [hSub, hSliceAdd]
           simp only [MvPolynomial.coeff_add]
@@ -1661,7 +1657,7 @@ theorem room_kernel_dual_forcingJet
         rw [pow_zero, one_mul, norm_iteratedFDeriv_zero]
         exact ContinuousLinearMap.norm_id_le
       | succ j =>
-        rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j), norm_zero, mul_zero]
+        rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j), Pi.zero_apply, norm_zero, mul_zero]
         exact zero_le_one
     exact ForcingJet.sub opO hZO hIdJet hRBJet
   have hMetPos : ∀ v : S, v ≠ 0 → 0 < met v v := fun v hv => by
