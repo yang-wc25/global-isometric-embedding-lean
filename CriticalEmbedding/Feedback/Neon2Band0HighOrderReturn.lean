@@ -332,14 +332,14 @@ theorem band0_highOrder_return_modeVelocityWindow
   exact ⟨O, fees, op, hit, target, observed, total⟩
 
 /-- Exact loss bound for `band0HighOrderModeRate`: when `mixedRate.loss ≤ ((sourceₛ).times (offerₛ).2).loss`
-and `growth ≤ 2 * depthₛ + 2` (with standard `cost` loss invariants), `band0HighOrderModeRate.loss`
+and `growth ≤ 2 * depthₛ + 3` (with standard `cost` loss invariants), `band0HighOrderModeRate.loss`
 is bounded by `((bookₛ cost).2 (t.val + 1)).loss` — **100% independent of `J₂`!** -/
 theorem band0HighOrderModeRate_loss_le
     (hzero : (cost.mean 0).loss = 0)
-    (hinit : (pricesₛ).primary.loss = (pricesₛ).primaryCount.loss + quarticFeedbackOrder m₀ depthₛ)
-    (hreserve : (pricesₛ).primaryCount.loss ≤ 2 * depthₛ + 2)
+    (hinit : cost.primary.loss = cost.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0))
+    (hreserve : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (cost.mean 1).loss)
     (J₂ : ℕ) (fixed growth : ℝ≥0) (mixedRate : ForcingSeedRate)
-    (hgrowth : growth ≤ 2 * depthₛ + 2)
+    (hgrowth : growth ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
     (hmixed : mixedRate.loss ≤ ((sourceₛ).times (offerₛ).2).loss) :
     (band0HighOrderModeRate j β basis site r m₀ rawRates cost (t := t) J₂ fixed growth mixedRate).loss ≤
       ((bookₛ cost).2 (t.val + 1)).loss := by
@@ -374,6 +374,580 @@ theorem band0HighOrderModeRate_loss_le
     (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤ _
   rw [zero_add]
   exact max_le hSingleLoss (hMixedLoss.trans (le_max_right _ _))
+
+/-! ### Section 2B: Enlarged Single-Letter Cell Counting (`R_harm * d₀ * h ^ (-par.β)`)
+
+When W3's single-letter Hermite rooms use `ρ = h ^ par.β` (`HistoryFineFlight.history_fine_radius`),
+each harmonic mode `A.modes a` is supported inside an enlarged cell ball of radius
+`R_harm * mesh * h ^ (-par.β)`. Counting active grid cells within that radius costs only an
+extra `h ^ (-n * par.β)` factor (loss `+ n`), which fits cleanly inside `many.loss` whenever
+`n + depthₛ ≤ primaryCount.loss`, with **ZERO change** to `par`, `book`, or `A_tight`. -/
+
+/-- Enlarged single-letter cell count rate for harmonic rooms of radius `R_harm * mesh * h ^ (-β)`. -/
+def enlargedHistoryCellRate («ι» : Type*) [Fintype «ι»] (n : ℕ) (R_harm : ℝ≥0)
+    (primary : ForcingSeedRate) : ForcingSeedRate :=
+  let factor : ℝ≥0 := ⟨8 * ((Fintype.card «ι» : ℝ) * (2 * (R_harm : ℝ) + 5) ^ n), by positivity⟩
+  (⟨factor, (n : ℝ≥0)⟩ : ForcingSeedRate).times primary
+
+theorem enlargedHistoryCellRate_loss («ι» : Type*) [Fintype «ι»] (n : ℕ) (R_harm : ℝ≥0)
+    (primary : ForcingSeedRate) :
+    (enlargedHistoryCellRate «ι» n R_harm primary).loss = (n : ℝ≥0) + primary.loss := rfl
+
+/-- Enlarged-ball analogue of `history_fine_return_cells` at radius `R_harm * mesh * h ^ (-β)`. -/
+theorem enlarged_history_fine_return_cells
+    {G : RegisteredGridSpectrum live U V Z t.castSucc Cut}
+    (cover : MixedPrimaryCover live U) (rooms : roomPaletteBound site phase wave G cover)
+    (β_val τ : ℝ) (hβ : 0 ≤ β_val) (hβLe : β_val ≤ τ) (R_harm : ℝ≥0)
+    (primary : ForcingSeedRate)
+    (charged : cover.countRate ≤ primary.coefficient)
+    (loss : (cover.loss : ℝ) ≤ (primary.loss : ℝ) * τ)
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (unique : Injective (fun c => (G.origin c, idx c)))
+    (p : M) :
+    let rad := (R_harm : ℝ) * (mesh : ℝ) * site.amplitude ^ (-β_val)
+    let cells := Finset.univ.filter (fun c : Cut =>
+      (tsupport (G.partition c)).Nonempty ∧
+      site.chart (G.origin c) p ∈ closedBall (nativeGridCenter (origin (G.origin c)) mesh (idx c)) rad)
+    (enlargedHistoryCellRate «ι» n R_harm primary).Pays site.amplitude site.δ τ 0
+      ((∑ c ∈ cells, 8 * (G.palette c).card : ℕ) : ℝ) := by
+  intro rad cells
+  have hβpowGe1 : 1 ≤ site.amplitude ^ (-β_val) := by
+    rw [Real.rpow_neg site.positive.le]
+    exact one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)
+      (Real.rpow_le_one site.positive.le site.small hβ)
+  have hrad_nn : 0 ≤ (R_harm : ℝ) * site.amplitude ^ (-β_val) :=
+    mul_nonneg R_harm.property (Real.rpow_nonneg site.positive.le _)
+  have hits (c : Cut) (h : c ∈ cells) := (Finset.mem_filter.mp h).2
+  have cnt := primary_grid_card_of_real_coordinate_bounds cells G.origin idx unique
+    (fun o k => nativeChart (site.chart o) (origin o) mesh p k) hrad_nn (by
+      intro c hc k
+      let o := G.origin c
+      let z := nativeGridCenter (origin o) mesh (idx c)
+      have close : dist (site.chart o p) z ≤ rad := mem_closedBall.mp (hits c hc).2
+      rw [dist_eq_norm] at close
+      have coord : |(site.chart o p - z) k| ≤ rad := by
+        simpa only [Real.norm_eq_abs] using (PiLp.norm_apply_le (site.chart o p - z) k).trans close
+      rw [← nativeGridChart_coord]
+      change |(((mesh : ℝ)⁻¹ • (site.chart o p - z)) : X) k| ≤ _
+      rw [PiLp.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr mesh.property)]
+      refine (inv_mul_le_iff₀ mesh.property).mpr ?_
+      exact coord.trans_eq (by dsimp only [rad]; ring))
+  have hPowPull : (2 * ((R_harm : ℝ) * site.amplitude ^ (-β_val)) + 5) ^ n ≤
+      (2 * (R_harm : ℝ) + 5) ^ n * site.amplitude ^ (-((n : ℝ) * τ)) := by
+    have hBase : 2 * ((R_harm : ℝ) * site.amplitude ^ (-β_val)) + 5 ≤
+        (2 * (R_harm : ℝ) + 5) * site.amplitude ^ (-β_val) := by
+      nlinarith only [hβpowGe1, R_harm.property]
+    have h1 := pow_le_pow_left₀ (by positivity) hBase n
+    rw [mul_pow, ← Real.rpow_mul_natCast site.positive.le] at h1
+    refine h1.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+    exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (by nlinarith only [hβLe, Nat.cast_nonneg (α := ℝ) n])
+  let factor : ℝ≥0 := ⟨8 * ((Fintype.card «ι» : ℝ) * (2 * (R_harm : ℝ) + 5) ^ n), by positivity⟩
+  have cardinal : (⟨factor, (n : ℝ≥0)⟩ : ForcingSeedRate).Pays site.amplitude site.δ τ 0
+      (8 * (cells.card : ℝ)) := by
+    refine ⟨by positivity, ?_⟩
+    unfold ForcingSeedRate.value
+    simp only [Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one, NNReal.coe_natCast]
+    have hNeg : -((n : ℝ) * τ) = -(n : ℝ) * τ := by ring
+    rw [← hNeg]
+    calc
+      8 * (cells.card : ℝ) ≤ 8 * ((Fintype.card «ι» : ℝ) *
+          (2 * ((R_harm : ℝ) * site.amplitude ^ (-β_val)) + 5) ^ n) :=
+        mul_le_mul_of_nonneg_left cnt (by norm_num)
+      _ ≤ 8 * ((Fintype.card «ι» : ℝ) * ((2 * (R_harm : ℝ) + 5) ^ n *
+          site.amplitude ^ (-((n : ℝ) * τ)))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hPowPull (Nat.cast_nonneg _)) (by norm_num)
+      _ = (factor : ℝ) * site.amplitude ^ (-((n : ℝ) * τ)) := by
+        dsimp only [factor]; ring
+  let B := primary.value site.amplitude site.δ τ 0
+  have one : primary.Pays site.amplitude site.δ τ 0 B :=
+    ⟨primary.value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _) _ _, le_rfl⟩
+  have each (c : Cut) (hc : c ∈ cells) : ((G.palette c).card : ℝ) ≤ B := by
+    obtain ⟨x, hx⟩ := (hits c hc).1
+    obtain ⟨pool, hpool, sub⟩ := rooms x
+    have limit : ((G.palette c).card : ℝ) ≤ pool.card := by
+      exact_mod_cast Finset.card_le_card (sub c hx)
+    refine limit.trans (hpool.trans ?_)
+    simpa [B, ForcingSeedRate.value] using mul_le_mul (by exact_mod_cast charged :
+      (cover.countRate : ℝ) ≤ primary.coefficient)
+      (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        (by linarith only [loss] : -(primary.loss : ℝ) * τ ≤ -(cover.loss : ℝ)))
+      (Real.rpow_nonneg site.positive.le _) primary.coefficient.2
+  apply (cardinal.mul site.positive (Real.rpow_pos_of_pos site.positive _) one).down (Nat.cast_nonneg _)
+  push_cast
+  calc
+    _ ≤ ∑ _c ∈ cells, (8 : ℝ) * B := Finset.sum_le_sum
+      (fun c hc => mul_le_mul_of_nonneg_left (each c hc) (by norm_num))
+    _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]; ring
+
+/-- Enlarged-radius single-letter harmonic receipts (`R_harm * mesh * h ^ (-par.β)`) at standard
+feedback grade `grade₀ + 2`, compatible with W3's `ρ = h ^ par.β` Hermite rooms. -/
+def EnlargedHistoryHarmonicReceipts (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (R_harm fixed growth : ℝ≥0) : Prop :=
+  ∀ a : Index, (lab a).support.card ≤ 1 →
+    let c := cut a
+    let o := A.spectrum.origin c
+    ∃ (owner : «ι») (domain sample : Set X) (u : Pos) (f : ℝ),
+      let e := site.chart owner
+      let T := tabₛ owner
+      IsOpen domain ∧ sample ⊆ domain ∧ domain ⊆ e.target ∧
+      e.symm '' sample ⊆ site.window owner ∧
+      (∀ y ∈ tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField,
+        site.chart o y ∈ closedBall (nativeGridCenter (origin o) mesh (idx c))
+          ((R_harm : ℝ) * (mesh : ℝ) * site.amplitude ^ (-(parsₛ).β))) ∧
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' sample ∧
+      site.δ ≤ 2 * (u : ℝ) ^ 2 ∧
+      ForcingJet (grade₀ + 2) u domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
+      ForcingJet (grade₀ + 2) u domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f ∧
+      (u : ℝ) ^ 3 * f ≤ (sourceₛ).value site.amplitude site.δ tauₛ t.val *
+        site.amplitude ^ (-(growth : ℝ) * tauₛ) * (fixed : ℝ)
+
+/-- Enlarged-radius arbitrary-order `J₂` Band-0 single-letter harmonic receipts at `d₀`. -/
+def EnlargedBand0HighOrderHarmonicReceipts (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (R_harm : ℝ≥0) (J₂ : ℕ) (fixed growth : ℝ≥0) : Prop :=
+  ∀ a : Index, (lab a).support.card ≤ 1 →
+    let c := cut a
+    let o := A.spectrum.origin c
+    ∃ (owner : «ι») (domain sample : Set X) (u : Pos) (f : ℝ),
+      let e := site.chart owner
+      let T := tabₛ owner
+      IsOpen domain ∧ sample ⊆ domain ∧ domain ⊆ e.target ∧
+      e.symm '' sample ⊆ site.window owner ∧
+      (∀ y ∈ tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField,
+        site.chart o y ∈ closedBall (nativeGridCenter (origin o) mesh (idx c))
+          ((R_harm : ℝ) * (mesh : ℝ) * site.amplitude ^ (-(parsₛ).β))) ∧
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' sample ∧
+      site.amplitude ^ blockExponent r ≤ 2 * (u : ℝ) ^ 2 ∧
+      ForcingJet J₂ u domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
+      ForcingJet J₂ u domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f ∧
+      (u : ℝ) ^ 3 * f ≤ (sourceₛ).value site.amplitude site.δ tauₛ t.val *
+        site.amplitude ^ (-(growth : ℝ) * tauₛ) * (fixed : ℝ)
+
+/-- Combined arbitrary-order `J₂` Band-0 mode velocity rate using `enlargedHistoryCellRate`. -/
+def enlargedBand0HighOrderModeRate (R_harm : ℝ≥0) (J₂ : ℕ) (fixed growth : ℝ≥0)
+    (mixedRate : ForcingSeedRate) : ForcingSeedRate :=
+  let chartJ₂ : ℝ≥0 := returnedVelocityChartPrice
+    (site.atlas.returnedVelocityTransition site.window site.closed site.inside J₂) J₂
+  let cellCount := enlargedHistoryCellRate «ι» n R_harm (pricesₛ).primaryCount
+  let single := band0HighOrderSingleRate sourceₛ J₂ fixed growth
+  let combined := (cellCount.times single).plus
+    (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ) mixedRate)
+  (ForcingSeedRate.fixed chartJ₂).times combined
+
+/-- Two-band analogue of `HistoryFineReceipts` allowing multi-letter words on EITHER Band 0
+(`base.exponent = blockExponent r`) OR Band 1 (`base.exponent = blockExponent r + 2 * (parsₛ).β`). -/
+def TwoBandMixedReceipts : Prop :=
+  ((∀ a : Index, (lab a).support.card ≤ 1) ∨
+  ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S (CriticalEmbedding.E n) n q,
+    ∀ a : Index, 2 ≤ (lab a).support.card →
+      let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
+      let mask := fun y : X => A.spectrum.partition (cut a) ((site.chart base.source).symm y)
+      let orderₛ := quarticFeedbackSourceOrder m₀ depthₛ ii
+      ((ratesₛ ii).words j β basis ({base.blank with seed := 1} : MixedIntegerWord Reg «ι» S X n q)
+          (site.chart base.source) site.G site.slope site.amplitude orderₛ ∧
+        base.domain ∩ tsupport mask ⊆ base.outerBody ∧
+        (site.chart base.source).symm '' base.outerBody ⊆ site.window base.source ∧
+        (base.exponent = blockExponent r ∨ base.exponent = blockExponent r + 2 * (parsₛ).β)) ∧
+      let D₀ := base.prepaidMaterialCell j live U V Z ii mask orderₛ
+        ((pricesₛ).mask ii) ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ
+      let T := WeightCarrierTable.integer A.output.weight A.output.label (live.phase D₀.source) (live.wavelength D₀.source)
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ (site.chart D₀.source).symm '' D₀.body ∧
+      ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed * (offerₛ).2.value site.amplitude site.δ 0 1 ∧
+        ∀ N ≤ grade₀ + 2, ∀ v : Pos,
+          let fee := (max 1 ((v : ℝ) / Real.sqrt (site.amplitude ^ D₀.exponent))) ^ N * f
+          let e := site.chart D₀.source
+          ForcingJet N v D₀.domain D₀.samples (fun x => (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
+          ForcingJet N v D₀.domain D₀.samples (fun x => (fullIntegerVelocityOperators T e x (some a)).2) fee)
+
+/-- Two-band analogue of `history_fine_return_slots`: at fine width `v = √(h ^ (e + 2β))`,
+`v / √(h ^ D₀.exponent) ≤ 1` holds for BOTH `D₀.exponent = e` and `D₀.exponent = e + 2β`,
+so `max 1 (...) = 1` with ZERO extra loss! -/
+theorem twoBand_return_slots
+    (actual : TwoBandMixedReceipts j β basis site phase wave r m₀ rawRates cost A)
+    (k : Fin 3) (later : ii < k) :
+    let N := quarticFeedbackSourceOrder m₀ depthₛ k
+    let fineₛ := blockExponent r + 2 * (parsₛ).β
+    let v : Pos := ⟨Real.sqrt (site.amplitude ^ fineₛ),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ a : Index, 2 ≤ (lab a).support.card →
+    ∃ (src : «ι») (domain samples body : Set X) (f : ℝ),
+      let e := site.chart src
+      let T := tabₛ src
+      (IsOpen domain ∧ body ⊆ samples ∧ samples ⊆ domain ∧
+        domain ⊆ e.target ∧ e.symm '' body ⊆ site.window src) ∧
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' body ∧
+      e.symm '' body ⊆ tsupport (A.spectrum.partition (cut a)) ∧
+      ((sourceₛ).times (offerₛ).2).Pays site.amplitude site.δ tauₛ (t.val + 1) f ∧
+      ForcingJet N v domain samples (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
+      ForcingJet N v domain samples (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f := by
+  intro N fineₛ v a ha
+  rcases actual with pure | ⟨geometry, rows⟩
+  · exact False.elim (Nat.not_succ_le_self 1 (ha.trans (pure a)))
+  let base := mixedGridWord live A.spectrum.labels A.spectrum.origin geometry a
+  let c := cut a
+  let e := site.chart base.source
+  let mask := fun y : X => A.spectrum.partition c (e.symm y)
+  let orderₛ := quarticFeedbackSourceOrder m₀ depthₛ ii
+  let D₀ := base.prepaidMaterialCell j live U V Z ii mask orderₛ
+    ((pricesₛ).mask ii) ((bookₛ).2 0) ((bookₛ).2 1) ((bookₛ).2 2) tauₛ
+  obtain ⟨⟨geom, outer, inside, width⟩, carried, f, nn, bound, read⟩ := rows a ha
+  have killed (y : X) (dead : mask y = 0) :
+      D₀.forcing.1 y = 0 ∧ D₀.forcing.2 y = 0 := by
+    simp only [D₀, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource,
+      quarticFoldedSourceRows, dead, zero_smul, and_self]
+  have placed : D₀.body ⊆ D₀.outerBody := by
+    apply mixedWordBody_subset D₀.forcing geom.compact.isClosed
+    intro y hy outside
+    exact killed y
+      (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (outer ⟨hy, h⟩))).eq_of_nhds
+  have target : D₀.body ⊆ e.target :=
+    placed.trans (geom.sampledBody.trans (geom.sample.trans geom.inChart))
+  refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f,
+    ⟨geom.openDomain, placed.trans geom.sampledBody, geom.sample, geom.inChart,
+      (Set.image_mono placed).trans inside⟩, carried, ?_, ?_, ?_⟩
+  · exact mixedWordBody_subset_material_support e D₀ (A.spectrum.partition c) target
+      (fun y _ zero => killed y zero)
+  · have dp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+    have paid : (sourceₛ).Pays site.amplitude site.δ tauₛ t.val
+        ((sourceₛ).value site.amplitude site.δ tauₛ t.val) :=
+      ⟨(sourceₛ).value_nonneg site.positive.le dp.le _ _, le_rfl⟩
+    have proportional : f ≤ (sourceₛ).value site.amplitude site.δ tauₛ t.val *
+        (offerₛ).2.value site.amplitude site.δ 0 1 := by
+      rw [prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
+        j β basis m₀ depthₛ ratesₛ pricesₛ countₛ ii]
+      exact bound
+    apply paid.mul_slot site.positive dp nn
+    refine proportional.trans (mul_le_mul_of_nonneg_left ?_ paid.nonneg)
+    apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg dp.le _)
+    apply mul_le_mul_of_nonneg_left _ (offerₛ).2.coefficient.2
+    exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (mul_le_mul_of_nonpos_left (add_nonneg (parsₛ).beta_pos.le (parsₛ).eta_pos.le)
+        (neg_nonpos.mpr (offerₛ).2.loss.2))
+  · have below : N ≤ grade₀ + 2 := quarticFeedback_earlier_order m₀ depthₛ ii k later
+    have hExpLe : D₀.exponent ≤ fineₛ := by
+      have hW : D₀.exponent = base.exponent := rfl
+      rw [hW]
+      rcases width with h0 | h1
+      · rw [h0]; exact le_add_of_nonneg_right (mul_nonneg (by norm_num) (parsₛ).beta_pos.le)
+      · exact h1.le
+    have hPowLe : site.amplitude ^ fineₛ ≤ site.amplitude ^ D₀.exponent :=
+      Real.rpow_le_rpow_of_exponent_ge site.positive site.small hExpLe
+    have hDenPos : 0 < Real.sqrt (site.amplitude ^ D₀.exponent) :=
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)
+    have hDivLe : (v : ℝ) / Real.sqrt (site.amplitude ^ D₀.exponent) ≤ 1 :=
+      (div_le_one hDenPos).mpr (Real.sqrt_le_sqrt hPowLe)
+    have ratio : max 1 ((v : ℝ) / Real.sqrt (site.amplitude ^ D₀.exponent)) = 1 :=
+      max_eq_left hDivLe
+    have jets := read N below v
+    dsimp only at jets
+    rw [ratio, one_pow, one_mul] at jets
+    exact jets
+
+/-- Two-band fine-width return reader using `TwoBandMixedReceipts` +
+`EnlargedHistoryHarmonicReceipts` + `enlargedHistoryCellRate`. Works seamlessly whether
+multi-letter words sit on Band 0 (`blockExponent r`) OR Band 1 (`blockExponent r + 2 * β`)! -/
+theorem enlarged_twoBand_return_read
+    (actual : TwoBandMixedReceipts j β basis site phase wave r m₀ rawRates cost A)
+    (cover : MixedPrimaryCover live U)
+    (rooms : roomPaletteBound site phase wave A.spectrum cover)
+    (overlap : ∀ x, (A.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n)
+    (charged : cover.countRate ≤ (pricesₛ).primaryCount.coefficient)
+    (loss : (cover.loss : ℝ) ≤ ((pricesₛ).primaryCount.loss : ℝ) * tauₛ)
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (unique : Injective (fun c => (A.spectrum.origin c, idx c)))
+    (sourceBody : ∀ c, A.spectrum.body c =
+      site.chart (A.spectrum.origin c) '' tsupport (A.spectrum.partition c))
+    (width : site.exponent = blockExponent r + 2 * (parsₛ).β)
+    (R_harm fixed growth : ℝ≥0)
+    (one : EnlargedHistoryHarmonicReceipts j β basis site phase wave r m₀ rawRates cost A
+      origin mesh idx R_harm fixed growth) :
+    let finePower := site.amplitude ^ (blockExponent r + 2 * (parsₛ).β)
+    let meshFine : Pos := ⟨Real.sqrt finePower,
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let cellCount := enlargedHistoryCellRate «ι» n R_harm (pricesₛ).primaryCount
+    let rate := historyFineSingleRate sourceₛ grade₀ fixed growth
+    let manyₛ := mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ)
+      ((sourceₛ).times (offerₛ).2)
+    let combined := (cellCount.times rate).plus manyₛ
+    let fee := (cost.mean t).plus ((ForcingSeedRate.fixed ((pricesₛ).chart t)).times combined)
+    ∀ k : Fin 3, ii < k → ∀ b z, z ∈ site.obs b →
+      live.observedVelocityWindow A.output b (quarticFeedbackSourceOrder m₀ depthₛ k)
+        meshFine fee tauₛ (t.val + 1) z := by
+  classical
+  intro finePower meshFine cellCount rate manyₛ combined fee k later b z hz
+  let N := quarticFeedbackSourceOrder m₀ depthₛ k
+  let p := (site.chart b).symm z
+  let rad := (R_harm : ℝ) * (mesh : ℝ) * site.amplitude ^ (-(parsₛ).β)
+  let cells := Finset.univ.filter (fun c : Cut =>
+    (tsupport (A.spectrum.partition c)).Nonempty ∧
+    site.chart (A.spectrum.origin c) p ∈ closedBall
+      (nativeGridCenter (origin (A.spectrum.origin c)) mesh (idx c)) rad)
+  have bill := enlarged_history_fine_return_cells (q := q) (t := t) site phase wave cover rooms
+    (parsₛ).β tauₛ (parsₛ).beta_pos.le (le_add_of_nonneg_right (parsₛ).eta_pos.le) R_harm
+    (pricesₛ).primaryCount charged loss origin mesh idx unique p
+  have below := quarticFeedback_earlier_order m₀ depthₛ ii k later
+  have mixed := twoBand_return_slots j β basis site phase wave r m₀ rawRates cost A actual k later
+  have per (a : Index) :
+      ∃ (o : «ι») (domain sample body : Set X) (f : ℝ),
+        let e := site.chart o
+        let T := tabₛ o
+        ((IsOpen domain ∧ body ⊆ sample ∧ sample ⊆ domain ∧
+          domain ⊆ e.target ∧ e.symm '' body ⊆ site.window o) ∧
+          tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' body) ∧
+        (ForcingJet N meshFine domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
+          ForcingJet N meshFine domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f) ∧
+        ((lab a).support.card ≤ 1 → p ∈ e.symm '' body →
+          cut a ∈ cells ∧ rate.Pays site.amplitude site.δ tauₛ (t.val + 1) f) ∧
+        (2 ≤ (lab a).support.card → p ∈ e.symm '' body →
+          p ∈ tsupport (A.spectrum.partition (cut a)) ∧
+          ((sourceₛ).times (offerₛ).2).Pays site.amplitude site.δ tauₛ (t.val + 1) f) := by
+    by_cases hs : (lab a).support.card ≤ 1
+    · let c := cut a
+      have active : (tsupport (A.spectrum.partition c)).Nonempty := by
+        have selected : lab a ∈ A.spectrum.labels c := (mixedGridIndex A.spectrum.labels a).2.property
+        unfold RegisteredGridSpectrum.labels at selected
+        obtain ⟨_, _, _, w, hw, _⟩ := selectedReturnWordSet_spec selected
+        rw [sourceBody] at hw
+        obtain ⟨x, hx, _⟩ := hw
+        exact ⟨x, hx⟩
+      obtain ⟨owner, D₀, B₀, u, f, op, inside, target, window, ball, carried, span, re, im, amount⟩ :=
+        one a hs
+      let e := site.chart owner
+      let held := tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField
+      let body := B₀ ∩ e.symm ⁻¹' held
+      have supported : held ⊆ e.symm '' body := by
+        intro y hy
+        obtain ⟨x, hx, rfl⟩ := carried hy
+        exact ⟨x, ⟨hx, hy⟩, rfl⟩
+      have delta : site.δ = finePower := by unfold MixedPhysicalSite.δ; rw [width]
+      have clock : finePower ≤ 2 * (u : ℝ) ^ 2 := by rw [← delta]; exact span
+      have price : (u : ℝ) ^ 3 * f ≤ (sourceₛ).value site.amplitude finePower tauₛ t.val *
+          site.amplitude ^ (-(growth : ℝ) * tauₛ) * (fixed : ℝ) := by rw [← delta]; exact amount
+      obtain ⟨pay, first, second, spent⟩ := history_fine_return_home site.positive
+        (Real.rpow_pos_of_pos site.positive _) clock sourceₛ fixed growth below re im price
+      refine ⟨owner, D₀, B₀, body, pay, ⟨⟨op, inter_subset_left, inside, target,
+          (Set.image_mono inter_subset_left).trans window⟩, supported⟩, ⟨first, second⟩, ?_,
+          fun h => False.elim (Nat.not_succ_le_self 1 (h.trans hs))⟩
+      intro _ touched
+      obtain ⟨x, hx, eq⟩ := touched
+      have present : p ∈ held := by rw [← eq]; exact hx.2
+      exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, active, ball p present⟩, by rw [delta]; exact spent⟩
+    · obtain ⟨o, D₀, S₀, B₀, f, geo, support, mask, paid, rows⟩ := mixed a (Nat.lt_of_not_ge hs)
+      exact ⟨o, D₀, S₀, B₀, f, ⟨geo, support⟩, rows,
+        fun h => False.elim (hs h), fun _ h => ⟨mask h, paid⟩⟩
+  choose owner domain samples body fee rows using per
+  let active := activeIntegerPacketModes site.chart owner body b z
+  have occupied (a) (ha : a ∈ active) : p ∈ (site.chart (owner a)).symm '' body a :=
+    (Finset.mem_filter.mp ha).2
+  have tauNN : 0 ≤ tauₛ := add_nonneg (parsₛ).beta_pos.le (parsₛ).eta_pos.le
+  have spent : combined.Pays site.amplitude site.δ tauₛ (t.val + 1) (∑ a ∈ active, fee a) :=
+    history_fine_return_active site phase wave A.spectrum cover rooms overlap
+      tauₛ tauNN (pricesₛ).primaryCount cellCount rate ((sourceₛ).times (offerₛ).2) charged loss
+      p active fee cells bill (fun a ha h => (rows a).2.2.1 h (occupied a ha))
+        (fun a ha h => (rows a).2.2.2 h (occupied a ha))
+  have smaller : (meshFine : ℝ) ≤ Real.sqrt (site.amplitude ^ blockExponent r) :=
+    Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (le_add_of_nonneg_right (mul_nonneg (by norm_num) (parsₛ).beta_pos.le)))
+  have unit : (meshFine : ℝ) ≤ 1 :=
+    smaller.trans ((Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small
+      (blockExponent_pos r).le)).trans_eq Real.sqrt_one)
+  have transition := (cost.physicalAtlasPrices_spec live r m₀).2.2 t k
+  obtain ⟨O, f, op, hit, target, observed, total⟩ :=
+    MixedPhysicalWeight.returned_velocity_mode_window A.output site phase wave N meshFine unit
+      owner domain samples body (fun a => (rows a).1.1) (fun a => (rows a).1.2)
+      fee (fun a => (rows a).2.1) ((pricesₛ).chart t) transition combined tauₛ (t.val + 1) b z hz spent
+  obtain ⟨meanFee, paidMean, derivatives⟩ := A.mean.jets t rfl b z hz
+  obtain ⟨fees, table, price⟩ := MixedPhysicalWeight.returned_velocity_window_of_modes
+    A.output site phase wave N meshFine (cost.mean t) ((ForcingSeedRate.fixed ((pricesₛ).chart t)).times combined)
+    tauNN (t.val + 1) b z (∑ u, meanFee u) paidMean
+    (fun l hl => finiteNormalMean_observed_jet live A.mean.summands b z hz l _ _
+      meshFine.property.le smaller meanFee (fun u => derivatives u l (hl.trans below)))
+    O f op hit target observed total
+  exact ⟨O, fees, op, hit, target, table, price⟩
+
+/-- Arbitrary-order `J₂` Band-0 `d₀` mode velocity window using `EnlargedBand0HighOrderHarmonicReceipts`
++ `enlargedHistoryCellRate`. -/
+theorem enlarged_band0_highOrder_return_modeVelocityWindow
+    (cover : MixedPrimaryCover live U)
+    (rooms : roomPaletteBound site phase wave A.spectrum cover)
+    (overlap : ∀ x, (A.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n)
+    (charged : cover.countRate ≤ (pricesₛ).primaryCount.coefficient)
+    (loss : (cover.loss : ℝ) ≤ ((pricesₛ).primaryCount.loss : ℝ) * tauₛ)
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (unique : Injective (fun c => (A.spectrum.origin c, idx c)))
+    (sourceBody : ∀ c, A.spectrum.body c =
+      site.chart (A.spectrum.origin c) '' tsupport (A.spectrum.partition c))
+    (width : site.exponent = blockExponent r + 2 * (parsₛ).β)
+    (R_harm : ℝ≥0) (J₂ : ℕ) (fixed growth : ℝ≥0) (mixedRate : ForcingSeedRate)
+    (hSingle : EnlargedBand0HighOrderHarmonicReceipts j β basis site phase wave r m₀ rawRates cost A
+      origin mesh idx R_harm J₂ fixed growth)
+    (hMulti : Band0HighOrderMultiReceipts j β basis site phase wave r m₀ rawRates cost A
+      J₂ mixedRate) :
+    let d₀ : Pos := ⟨Real.sqrt (site.amplitude ^ blockExponent r),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let outRate := enlargedBand0HighOrderModeRate j β basis site r m₀ rawRates cost (t := t)
+      R_harm J₂ fixed growth mixedRate
+    ∀ b z, z ∈ site.obs b →
+      ModeVelocityWindow live A.output b J₂ d₀ outRate tauₛ (t.val + 1) z := by
+  classical
+  intro d₀ outRate b z hz
+  let p := (site.chart b).symm z
+  let rad := (R_harm : ℝ) * (mesh : ℝ) * site.amplitude ^ (-(parsₛ).β)
+  let cells := Finset.univ.filter (fun c : Cut =>
+    (tsupport (A.spectrum.partition c)).Nonempty ∧
+    site.chart (A.spectrum.origin c) p ∈ closedBall
+      (nativeGridCenter (origin (A.spectrum.origin c)) mesh (idx c)) rad)
+  have bill := enlarged_history_fine_return_cells (q := q) (t := t) site phase wave cover rooms
+    (parsₛ).β tauₛ (parsₛ).beta_pos.le (le_add_of_nonneg_right (parsₛ).eta_pos.le) R_harm
+    (pricesₛ).primaryCount charged loss origin mesh idx unique p
+  have hd₀SqPos : 0 < site.amplitude ^ blockExponent r := Real.rpow_pos_of_pos site.positive _
+  have hδPos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have hδLe : site.δ ≤ site.amplitude ^ blockExponent r := by
+    change site.amplitude ^ site.exponent ≤ site.amplitude ^ blockExponent r
+    rw [width]
+    exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (le_add_of_nonneg_right (mul_nonneg (by norm_num) (parsₛ).beta_pos.le))
+  have hd₀Le1 : (d₀ : ℝ) ≤ 1 :=
+    (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small (blockExponent_pos r).le)).trans_eq
+      Real.sqrt_one
+  let cellCount := enlargedHistoryCellRate «ι» n R_harm (pricesₛ).primaryCount
+  let single := band0HighOrderSingleRate sourceₛ J₂ fixed growth
+  let combined := (cellCount.times single).plus
+    (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ) mixedRate)
+  have per (a : Index) :
+      ∃ (o : «ι») (domain sample body : Set X) (f : ℝ),
+        let e := site.chart o
+        let T := tabₛ o
+        ((IsOpen domain ∧ body ⊆ sample ∧ sample ⊆ domain ∧
+          domain ⊆ e.target ∧ e.symm '' body ⊆ site.window o) ∧
+          tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' body) ∧
+        (ForcingJet J₂ d₀ domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).1) f ∧
+          ForcingJet J₂ d₀ domain sample (fun x => (fullIntegerVelocityOperators T e x (some a)).2) f) ∧
+        ((lab a).support.card ≤ 1 → p ∈ e.symm '' body →
+          cut a ∈ cells ∧ single.Pays site.amplitude site.δ tauₛ (t.val + 1) f) ∧
+        (2 ≤ (lab a).support.card → p ∈ e.symm '' body →
+          p ∈ tsupport (A.spectrum.partition (cut a)) ∧
+          mixedRate.Pays site.amplitude site.δ tauₛ (t.val + 1) f) := by
+    by_cases hs : (lab a).support.card ≤ 1
+    · let c := cut a
+      have active : (tsupport (A.spectrum.partition c)).Nonempty := by
+        have selected : lab a ∈ A.spectrum.labels c := (mixedGridIndex A.spectrum.labels a).2.property
+        unfold RegisteredGridSpectrum.labels at selected
+        obtain ⟨_, _, _, w, hw, _⟩ := selectedReturnWordSet_spec selected
+        rw [sourceBody] at hw
+        obtain ⟨x, hx, _⟩ := hw
+        exact ⟨x, hx⟩
+      obtain ⟨owner, D₀, B₀, u, f, op, inside, target, window, ball, carried, span, re, im, amount⟩ :=
+        hSingle a hs
+      let e := site.chart owner
+      let held := tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField
+      let body := B₀ ∩ e.symm ⁻¹' held
+      have supported : held ⊆ e.symm '' body := by
+        intro y hy
+        obtain ⟨x, hx, rfl⟩ := carried hy
+        exact ⟨x, ⟨hx, hy⟩, rfl⟩
+      obtain ⟨pay, first, second, spent⟩ :=
+        band0_highOrder_home site.positive hδPos hd₀SqPos hδLe span sourceₛ fixed growth re im amount
+      refine ⟨owner, D₀, B₀, body, pay,
+        ⟨⟨op, inter_subset_left, inside, target, (Set.image_mono inter_subset_left).trans window⟩, supported⟩,
+        ⟨first, second⟩, ?_, fun h => False.elim (Nat.not_succ_le_self 1 (h.trans hs))⟩
+      intro _ touched
+      obtain ⟨x, hx, eq⟩ := touched
+      have present : p ∈ held := by rw [← eq]; exact hx.2
+      exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, active, ball p present⟩, spent⟩
+    · have hge2 : 2 ≤ (lab a).support.card := Nat.lt_of_not_ge hs
+      obtain ⟨src, D₀, S₀, B₀, f, geo, supp, mask, paid, re, im⟩ := hMulti a hge2
+      exact ⟨src, D₀, S₀, B₀, f, ⟨geo, supp⟩, ⟨re, im⟩,
+        fun h => False.elim (hs h), fun _ hp => ⟨mask hp, paid⟩⟩
+  choose owner domain samples body fee rows using per
+  let active := activeIntegerPacketModes site.chart owner body b z
+  have occupied (a) (ha : a ∈ active) : p ∈ (site.chart (owner a)).symm '' body a :=
+    (Finset.mem_filter.mp ha).2
+  have tauNN : 0 ≤ tauₛ := add_nonneg (parsₛ).beta_pos.le (parsₛ).eta_pos.le
+  have spent : combined.Pays site.amplitude site.δ tauₛ (t.val + 1) (∑ a ∈ active, fee a) :=
+    history_fine_return_active site phase wave A.spectrum cover rooms overlap
+      tauₛ tauNN (pricesₛ).primaryCount cellCount single mixedRate charged loss p active fee cells
+      bill (fun a ha h => (rows a).2.2.1 h (occupied a ha))
+        (fun a ha h => (rows a).2.2.2 h (occupied a ha))
+  let chartJ₂ : ℝ≥0 := returnedVelocityChartPrice
+    (site.atlas.returnedVelocityTransition site.window site.closed site.inside J₂) J₂
+  obtain ⟨O, fees, op, hit, target, observed, total⟩ :=
+    MixedPhysicalWeight.returned_velocity_mode_window A.output site phase wave J₂ d₀ hd₀Le1
+      owner domain samples body (fun a => (rows a).1.1) (fun a => (rows a).1.2)
+      fee (fun a => (rows a).2.1) chartJ₂ le_rfl combined tauₛ (t.val + 1) b z hz spent
+  exact ⟨O, fees, op, hit, target, observed, total⟩
+
+/-- Pure pre-state loss arithmetic for `enlargedHistoryCellRate`: whenever
+`(n : ℝ≥0) + (depthₛ : ℝ≥0) ≤ cost.primaryCount.loss` and `growth ≤ 2 * depthₛ + 3`,
+the enlarged single-letter loss `((n + C) + (src.loss + growth))` fits directly inside `many.loss`
+for BOTH `t = 0` and `t = 1` — with ZERO change to `par`, `book`, or `A_tight`! -/
+theorem enlarged_history_fine_return_loss
+    (hCnt : (n : ℝ≥0) + (depthₛ : ℝ≥0) ≤ cost.primaryCount.loss)
+    (R_harm : ℝ≥0) {growth : ℝ≥0} (hgrowth : growth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0)) :
+    let cellCount := enlargedHistoryCellRate «ι» n R_harm (pricesₛ).primaryCount
+    let manyₛ := mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ)
+      ((sourceₛ).times (offerₛ).2)
+    cellCount.loss + (sourceₛ.loss + growth) ≤ max (cost.mean t).loss manyₛ.loss := by
+  intro cellCount manyₛ
+  have hword : (offerₛ).2.loss = ((grade₀ + 2 : ℕ) : ℝ≥0) :=
+    (prepaidGridReturn_spec (κ := Reg) («ι» := «ι») (q := q) (M := M)
+      j β basis (ratesₛ ii) grade₀ depthₛ ((pricesₛ).det ii)).2
+  apply le_trans _ (le_max_right _ _)
+  change ((n : ℝ≥0) + cost.primaryCount.loss) + (sourceₛ.loss + growth) ≤
+    (0 + ((t.val + 2 : ℕ) : ℝ≥0) * cost.primaryCount.loss) + (0 + (sourceₛ.loss + (offerₛ).2.loss))
+  rw [zero_add, zero_add, hword]
+  have hCntR : (n : ℝ) + (depthₛ : ℝ) ≤ (cost.primaryCount.loss : ℝ) := by exact_mod_cast hCnt
+  have hGrR : (growth : ℝ) ≤ 2 * (depthₛ : ℝ) + 3 := by
+    have := NNReal.coe_le_coe.mpr hgrowth
+    push_cast at this
+    exact this
+  fin_cases t
+  · have hg0 : quarticFeedbackBase m₀ depthₛ 0 = m₀ + 2 * (depthₛ + 1) :=
+      (quarticFeedbackBase_values m₀ depthₛ).1
+    apply NNReal.coe_le_coe.mp
+    dsimp only [Fin.val_zero, zero_add]
+    rw [hg0]
+    push_cast
+    linarith only [hCntR, hGrR, Nat.cast_nonneg (α := ℝ) m₀, Nat.cast_nonneg (α := ℝ) depthₛ]
+  · have hg1 : quarticFeedbackBase m₀ depthₛ 1 = m₀ + (depthₛ + 1) :=
+      (quarticFeedbackBase_values m₀ depthₛ).2.1
+    apply NNReal.coe_le_coe.mp
+    dsimp only [Fin.val_one]
+    rw [hg1]
+    push_cast
+    linarith only [hCntR, hGrR, Nat.cast_nonneg (α := ℝ) m₀, Nat.cast_nonneg (α := ℝ) depthₛ,
+      Nat.cast_nonneg (α := ℝ) n]
+
+/-- Exact loss bound for `enlargedBand0HighOrderModeRate`: **100% independent of `J₂`** and
+bounded by `((bookₛ cost).2 (t.val + 1)).loss`! -/
+theorem enlargedBand0HighOrderModeRate_loss_le
+    (hCnt : (n : ℝ≥0) + (depthₛ : ℝ≥0) ≤ cost.primaryCount.loss)
+    (R_harm : ℝ≥0) (J₂ : ℕ) (fixed growth : ℝ≥0) (mixedRate : ForcingSeedRate)
+    (hgrowth : growth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0))
+    (hmixed : mixedRate.loss ≤ ((sourceₛ).times (offerₛ).2).loss) :
+    (enlargedBand0HighOrderModeRate j β basis site r m₀ rawRates cost (t := t)
+      R_harm J₂ fixed growth mixedRate).loss ≤
+      ((bookₛ cost).2 (t.val + 1)).loss := by
+  have hSingle := enlarged_history_fine_return_loss (q := q) j β basis site r m₀ rawRates cost
+    (t := t) hCnt R_harm hgrowth
+  have hMixedLoss :
+      (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤
+      (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ)
+        ((sourceₛ).times (offerₛ).2)).loss := by
+    change ((0 + ((t.val + 2 : ℕ) : ℝ≥0) * (pricesₛ).primaryCount.loss) + (0 + mixedRate.loss)) ≤
+      ((0 + ((t.val + 2 : ℕ) : ℝ≥0) * (pricesₛ).primaryCount.loss) + (0 + ((sourceₛ).times (offerₛ).2).loss))
+    exact add_le_add le_rfl (add_le_add le_rfl hmixed)
+  have hBookSlot : ((bookₛ cost).2 (t.val + 1)).loss =
+      max (cost.mean t).loss
+        (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ)
+          ((sourceₛ).times (offerₛ).2)).loss := by
+    fin_cases t <;> rfl
+  rw [hBookSlot]
+  change 0 + max ((enlargedHistoryCellRate «ι» n R_harm (pricesₛ).primaryCount).loss + (sourceₛ.loss + growth))
+    (mixedActiveSeedRate (t.val + 2) (pricesₛ).primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤ _
+  rw [zero_add]
+  exact max_le hSingle (hMixedLoss.trans (le_max_right _ _))
 
 end Band0ReturnWindow
 
@@ -442,6 +1016,12 @@ end TwoTierIdentification
 #print axioms band0_highOrder_home
 #print axioms band0_highOrder_return_modeVelocityWindow
 #print axioms band0HighOrderModeRate_loss_le
+#print axioms enlarged_history_fine_return_cells
+#print axioms twoBand_return_slots
+#print axioms enlarged_twoBand_return_read
+#print axioms enlarged_band0_highOrder_return_modeVelocityWindow
+#print axioms enlarged_history_fine_return_loss
+#print axioms enlargedBand0HighOrderModeRate_loss_le
 #print axioms twoTier_coarseFourthTightScale_eq
 #print axioms twoTier_highOrder_gram_loss_le
 
