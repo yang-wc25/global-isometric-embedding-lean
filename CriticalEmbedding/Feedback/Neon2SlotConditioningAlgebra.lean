@@ -491,8 +491,15 @@ private theorem continuous_norm_markHessianForm {n : ℕ} (part : ℂ →L[ℝ] 
   have htri : |‖markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part‖ -
       ‖markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) part‖| ≤
       ‖markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part -
-        markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) part‖ :=
-    abs_norm_sub_norm_le _ _
+        markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) part‖ := by
+    set A := markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part
+    set B := markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) part
+    have h1 : ‖A‖ ≤ ‖A - B‖ + ‖B‖ := by
+      simpa only [sub_add_cancel] using ContinuousLinearMap.opNorm_add_le (A - B) B
+    have h2 : ‖B‖ ≤ ‖A - B‖ + ‖A‖ := by
+      have := ContinuousLinearMap.opNorm_add_le (-(A - B)) A
+      simpa only [neg_sub, sub_add_cancel, ContinuousLinearMap.opNorm_neg] using this
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
   exact htri.trans_lt ((norm_markHessianForm_sub_le H H₀ part).trans_lt hH)
 
 /-- Compact half-radius conditioning bounds for ONE template cell `k : T.centers` of a
@@ -577,7 +584,7 @@ theorem cell_halfRadius_conditioning_bounds
     rcases a with ⟨⟨a1, a2⟩, a3, a4⟩
     rcases b with ⟨⟨b1, b2⟩, b3, b4⟩
     change dist ((a1, a2), (a3, a4)) ((b1, b2), (b3, b4)) = ‖((a1, a2), (a3, a4)) - ((b1, b2), (b3, b4))‖
-    simp only [Prod.dist_eq, Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
+    simp only [Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
   have hr : 0 < r := T.positive
   have ck : ContinuousOn (room.shape packet) room.core :=
     room.continuousCarrier.clm_comp (cp.mono room.subset)
@@ -874,8 +881,10 @@ theorem cell_halfRadius_conditioning_bounds
             have hproj : Continuous (fun q : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ q.1.2.1) :=
               continuous_fst.comp (continuous_snd.comp continuous_fst)
             exact fun p hp ↦
-              ((metricRowRightInverse_smooth met hmet_pos p.1.2.1 (htube_onto p.1 hp.1)).continuousAt.comp
-                (hproj.continuousAt : ContinuousAt _ p)).continuousWithinAt
+              (ContinuousAt.comp (f := metricRowRightInverse met)
+                (g := fun q : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ q.1.2.1)
+                (metricRowRightInverse_smooth met hmet_pos p.1.2.1 (htube_onto p.1 hp.1)).continuousAt
+                hproj.continuousAt).continuousWithinAt
           apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
           change ContinuousOn (fun p ↦ (mixedStressCovector j (src.chart (1, cell.angle (ptOf p)))
             (cell.right (ptOf p) i)) (metricRowRightInverse met p.1.2.1 (p.1.2.2 (eb a) (cell.left (ptOf p) l)))) domI
@@ -921,20 +930,23 @@ theorem cell_halfRadius_conditioning_bounds
         have hconj {M_mat : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin n) (Fin 2) ℂ}
             (hM : ContinuousOn M_mat domI) : ContinuousOn (fun p ↦ (M_mat p)ᴴ) domI :=
           continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-            Complex.continuous_conj.comp_continuousOn (hent M_mat hM l i)
+            (Complex.continuous_conj.comp_continuousOn (hent (α := Fin n) (β := Fin 2) M_mat hM l i)).congr
+              fun _ _ ↦ rfl
         have hmul {A_m : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin 2) (Fin n) ℂ}
             {B_m : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin n) (Fin 2) ℂ}
             (hA : ContinuousOn A_m domI) (hB : ContinuousOn B_m domI) :
             ContinuousOn (fun p ↦ A_m p * B_m p) domI :=
           continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
             (continuousOn_finsetSum Finset.univ fun m _ ↦
-              (hent A_m hA i m).mul (hent B_m hB m l)).congr fun p _ ↦ by
-                simp only [Matrix.mul_apply, dotProduct]
+              (hent (α := Fin 2) (β := Fin n) A_m hA i m).mul
+                (hent (α := Fin n) (β := Fin 2) B_m hB m l)).congr fun p _ ↦ by
+                  simp only [Matrix.mul_apply, dotProduct]
         have hdiff := (hmul (hconj h1) h2).sub (hmul (hconj h2) h1)
         exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-          ((continuousOn_const (c := (2 * Complex.I)⁻¹)).mul (hent _ hdiff i l)).congr fun p _ ↦ rfl
+          ((continuousOn_const (c := (2 * Complex.I)⁻¹)).mul
+            (hent (α := Fin 2) (β := Fin 2) _ hdiff i l)).congr fun p _ ↦ rfl
       exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-        hα_I.smul (hent _ hgram_cont i l)
+        (hα_I.smul (hent (α := Fin 2) (β := Fin 2) _ hgram_cont i l)).congr fun _ _ ↦ rfl
     have hG_pos : MapsTo G_map domI {G : Matrix (Fin 2) (Fin 2) ℂ | G.PosDef} := fun p hp ↦ by
       have hp' : p ∈ dom := hdomI_sub hp
       have hpd : (phaseRowGram
@@ -953,7 +965,6 @@ theorem cell_halfRadius_conditioning_bounds
         simp only [Matrix.conjTranspose_apply, Matrix.smul_apply, Complex.real_smul, star_mul',
           Complex.star_def, Complex.conj_ofReal]
         rw [← Complex.star_def, hpd.1.apply a b]
-        ring
       · intro v hv
         have hvp := Complex.pos_iff.mp (hpd.dotProduct_mulVec_pos hv)
         have hmul : star v ⬝ᵥ ((p.2.2 • G₀) *ᵥ v) = (p.2.2 : ℂ) * (star v ⬝ᵥ (G₀ *ᵥ v)) := by
