@@ -441,7 +441,7 @@ theorem band0HighOrderModeRate_loss_le
           (sourceₛ.times offerₛ.2)).loss := by
     fin_cases t <;>
       (change max (cost.mean _).loss (0 + _ * _ + (0 + _)) =
-        max (cost.mean _).loss (0 + _ * _ + _); simp only [zero_add])
+        max (cost.mean _).loss (0 + _ * _ + _); simp only [zero_add]; rfl)
   rw [hBookSlot]
   change 0 + max (singleCount.times (band0HighOrderSingleRate sourceₛ J₂ fixed growth)).loss
     (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤ _
@@ -1206,7 +1206,7 @@ theorem enlargedBand0HighOrderModeRate_loss_le
           (sourceₛ.times offerₛ.2)).loss := by
     fin_cases t <;>
       (change max (cost.mean _).loss (0 + _ * _ + (0 + _)) =
-        max (cost.mean _).loss (0 + _ * _ + _); simp only [zero_add])
+        max (cost.mean _).loss (0 + _ * _ + _); simp only [zero_add]; rfl)
   rw [hBookSlot]
   change 0 + max ((enlargedHistoryCellRate «ι» n R_harm pricesₛ.primaryCount).loss + (sourceₛ.loss + growth))
     (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤ _
