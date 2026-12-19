@@ -42,15 +42,59 @@ At polynomial degree `0`, `PolynomialMomentIndex σ 0` is **empty** (`IsEmpty`),
 
 noncomputable section
 
-open Set Function Filter Manifold MeasureTheory
-open CriticalEmbedding.Installation
-open CriticalEmbedding.Coefficients.FlagStarRows
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
-open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
-open scoped Classical BigOperators ContDiff Topology NNReal ENNReal
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 250000
+set_option synthInstance.maxSize 4096
+
+open Set Function Filter Manifold Bundle Topology MeasureTheory Metric Matrix Module
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
+open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
+
+open CriticalEmbedding.Phase1
+open CriticalEmbedding.Reference
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
+open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Stress CriticalEmbedding.Coefficients.NativeStress
+open CriticalEmbedding.Coefficients.FlagStarRows CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SprayComparison
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint
+open CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
+open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint.UniformEndpoint
+open CriticalEmbedding.Coefficients.AngularPolynomial
+open CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy
+open CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport
+open CriticalEmbedding.Coefficients.FlagStarRows.FrozenNormal
+open CriticalEmbedding.Coefficients.FlagStarRows.ProbeRetraction
+open CriticalEmbedding.Coefficients.FlagStarRows.EnlargedEndpoint
+open CriticalEmbedding.Coefficients.FlagStarRows.PolynomialEndpoint
+open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.OldClassification
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.PhysicalRegister
+open CriticalEmbedding.Incidence.FundedInventory CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.Incidence.FundedBaseline CriticalEmbedding.Incidence.BaselineBlocks
+open CriticalEmbedding.Incidence.SharpBaseline CriticalEmbedding.Incidence.DetectorElection
+open CriticalEmbedding.Incidence.ActualCopies
+open CriticalEmbedding.Coefficients.DenseFundedCharacters CriticalEmbedding.Coefficients.DenseRewrittenFunding
+open CriticalEmbedding.Coefficients.FundedInertia CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmonics
+open CriticalEmbedding.Installation.MasterSeparationWindow
+open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
+open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
+open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
+open scoped AtlasParameterInstances
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 universe u v
 
@@ -937,7 +981,14 @@ theorem twoPartition_subBall_carrier_of_covers
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
         (μ low : ℝ) (hμ : 0 < μ) (one : μ ≤ 1) (state : PhysicalIterationState (n := n) (M := M)),
-        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        (PhysicalAnalyticState atlas c s blocks g₁ F μ L₀ α₀ low stage state ∧
+          ∀ i z, z ∈ atlas.observationSet c s i →
+            ∀ j : ℕ, 2 ≤ j → j ≤ J →
+              (state.width * state.amplitude ^ (blocks stage).ε) ^ (j - 1) *
+                ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray atlas c s (blocks stage).grade
+                  (state.width * state.amplitude ^ (blocks stage).ε) μ F state.position
+                  (originalTransferDemand g₁ (installedPosition F state.position ((s : ℝ) * μ))
+                    ((s : ℝ) * μ) state.amplitude) i) z‖ ≤ 1) →
         PhysicalIterationStandard atlas c s small blocks g₁ F ((s : ℝ) * μ) stage state →
         (blocks stage).ε = blockExponent stage / 2048 →
         state.amplitude ≤ entry →
@@ -1202,7 +1253,14 @@ theorem twoPartition_subBall_carrier_of_atoms
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
         (μ low : ℝ) (hμ : 0 < μ) (one : μ ≤ 1) (state : PhysicalIterationState (n := n) (M := M)),
-        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        (PhysicalAnalyticState atlas c s blocks g₁ F μ L₀ α₀ low stage state ∧
+          ∀ i z, z ∈ atlas.observationSet c s i →
+            ∀ j : ℕ, 2 ≤ j → j ≤ J →
+              (state.width * state.amplitude ^ (blocks stage).ε) ^ (j - 1) *
+                ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray atlas c s (blocks stage).grade
+                  (state.width * state.amplitude ^ (blocks stage).ε) μ F state.position
+                  (originalTransferDemand g₁ (installedPosition F state.position ((s : ℝ) * μ))
+                    ((s : ℝ) * μ) state.amplitude) i) z‖ ≤ 1) →
         PhysicalIterationStandard atlas c s small blocks g₁ F ((s : ℝ) * μ) stage state →
         (blocks stage).ε = blockExponent stage / 2048 →
         state.amplitude ≤ entry →

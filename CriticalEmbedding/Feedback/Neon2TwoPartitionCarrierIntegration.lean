@@ -1200,6 +1200,98 @@ theorem twoPartition_material_grid_source
     exact (mul_le_mul width (cap.trans higher) (norm_nonneg _) ((Real.sqrt_nonneg _).trans fits)).trans_eq
       (mul_comm Δ _)
 
+private theorem firstArray_carrier_map_prices
+    {n : ℕ} {M : Type u} {«ι» : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+    {A : BufferedScalarAtlas «ι» n M} {c : «ι» → E n}
+    {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock}
+    {g : Reference.Draft.Metric n M} {F : M → E (criticalDim n)}
+    {μ L α ρ : ℝ} {r N : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
+    (hα : 0 < α)
+    (source : PhysicalAnalyticState A c s B g F μ L α ρ r p ∧
+      ∀ i z, z ∈ A.observationSet c s i →
+        ∀ j : ℕ, 2 ≤ j → j ≤ N →
+          (p.width * p.amplitude ^ (B r).ε) ^ (j - 1) *
+            ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray A c s (B r).grade
+              (p.width * p.amplitude ^ (B r).ε) μ F p.position
+              (originalTransferDemand g (installedPosition F p.position ((s : ℝ) * μ))
+                ((s : ℝ) * μ) p.amplitude) i) z‖ ≤ 1)
+    (i : «ι») (Ω Z : Set (E n)) (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i)
+    (ell : ℝ) (hell : 0 ≤ ell) (window : ell ≤ p.width * p.amplitude ^ (B r).ε) :
+    let b := p.width * p.amplitude ^ (B r).ε
+    let σ := (s : ℝ) * μ
+    let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
+    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position «D»
+    let Fbar := installedPosition F Q.1 σ
+    let globalG := (s : ℝ)⁻¹ • Fbar
+    let localG := globalG ∘ ((G.chart i).symm : E n → M)
+    ContDiffOn ℝ ∞ localG Ω ∧ (∀ z ∈ Ω, Function.Injective (fderiv ℝ localG z)) ∧
+      (∀ z ∈ Z, ∀ v : E n, α ^ 2 * ‖v‖ ^ 2 ≤ ‖fderiv ℝ localG z v‖ ^ 2) ∧
+      ∀ j ≤ N, ∀ z ∈ Z, ell ^ j * ‖iteratedFDeriv ℝ (j + 1) localG z‖ ≤ max L 1 := by
+  intro b σ «D» G Q Fbar globalG localG
+  let physical := smoothedCorrectionPair (B r).grade ((s : ℝ) * b) A.part A.chart A.cutoff p.position «D»
+  have hbPos : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have pair : Q = physical := smoothedCorrectionPair_eq_physical A c s (B r).grade hbPos p.position «D»
+  have placement : Fbar = installedPosition F physical.1 σ := by
+    change installedPosition F Q.1 σ = _
+    rw [pair]
+  have geo := source.1.2.1
+  have hFbarSmooth : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fbar := by
+    rw [placement]
+    exact geo.comparisonSmooth
+  let centered := nativePosition (Fbar ∘ ((A.chart i).symm : E n → M)) (c i) s
+  have smooth (z : E n) (hz : z ∈ Ω) : ContDiffAt ℝ ∞ localG z :=
+    nativeReferenceMap_smooth A c s Fbar hFbarSmooth i z (hΩ hz)
+  have equal (z : E n) (hz : z ∈ Ω) : fderiv ℝ centered z = fderiv ℝ localG z := by
+    let k := (s : ℝ)⁻¹ • Fbar ((A.chart i).symm (c i))
+    have sub : centered = localG - fun _ => k := by
+      funext y
+      change (s : ℝ)⁻¹ • (Fbar ((A.chart i).symm (c i + (s : ℝ) • y)) - Fbar ((A.chart i).symm (c i))) =
+        (s : ℝ)⁻¹ • Fbar ((A.chart i).symm (c i + (s : ℝ) • y)) - (s : ℝ)⁻¹ • Fbar ((A.chart i).symm (c i))
+      rw [smul_sub]
+    rw [sub]
+    exact (((smooth z hz).differentiableAt (by simp)).hasFDerivAt.sub_const k).fderiv
+  have hCentEq : centered = nativePosition (installedPosition F physical.1 σ ∘ ((A.chart i).symm : E n → M)) (c i) s := by
+    dsimp only [centered]
+    rw [placement]
+  have floor (z : E n) (hz : z ∈ Ω) (v : E n) : α * ‖v‖ ≤ ‖fderiv ℝ localG z v‖ := by
+    rw [← equal z hz, hCentEq]
+    exact (geo.comparisonFirst i z (hΩ hz)).2 v
+  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (B r).ε_pos.le)
+  have he1 : ell ≤ 1 := window.trans hb1
+  refine ⟨fun z hz => (smooth z hz).contDiffWithinAt, ?_, ?_, ?_⟩
+  · intro z hz v w eq
+    have vzero := floor z hz (v - w)
+    rw [map_sub, eq, sub_self, norm_zero] at vzero
+    apply sub_eq_zero.mp
+    apply norm_eq_zero.mp
+    by_contra hne
+    exact (not_lt_of_ge vzero) (mul_pos hα (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hne)))
+  · intro z hz v
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (mul_nonneg hα.le (norm_nonneg _)) (floor z (hZ hz) v) 2
+  · intro j hj z hz
+    have hObs : z ∈ A.observationSet c s i := hΩ (hZ hz)
+    have hSame : iteratedFDeriv ℝ (j + 1) localG z = iteratedFDeriv ℝ (j + 1) centered z :=
+      nativeReferenceMap_eq_centered_jet A c s Fbar hFbarSmooth i z hObs (j + 1) (Nat.succ_ne_zero j)
+    by_cases hlow : j ≤ 1
+    · have hArr : ‖iteratedFDeriv ℝ j (fderiv ℝ centered) z‖ ≤ L := by
+        rw [hCentEq]
+        exact geo.array i z hObs j (by omega)
+      rw [norm_iteratedFDeriv_fderiv] at hArr
+      rw [hSame]
+      exact ((mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hell he1)).trans hArr).trans (le_max_left _ _)
+    · have hHigh : b ^ (j - 1) * ‖iteratedFDeriv ℝ j (fderiv ℝ centered) z‖ ≤ 1 := by
+        rw [hCentEq]
+        exact source.2 i z hObs j (by omega) hj
+      rw [norm_iteratedFDeriv_fderiv] at hHigh
+      rw [hSame]
+      have factor : ell ^ j ≤ b ^ (j - 1) := (pow_le_pow_left₀ hell window _).trans
+        (pow_le_pow_of_le_one (hell.trans window) hb1 (by omega))
+      exact ((mul_le_mul_of_nonneg_right factor (norm_nonneg _)).trans hHigh).trans (le_max_right _ _)
+
 /-- **Two-Partition Band-0 ⊕ Band-1 Grid Carrier from Paid Rows**:
 Generalizes `charged_grid_carrier_from_registered_bands` to TWO INDEPENDENT PARTITIONS (`R₀, E₀, w₀` on
 `Sum.inl` ⊕ `R₁, E₁, w₁` on `Sum.inr`), taking an active anchor letter `anchor` from EITHER Band 0
@@ -1225,7 +1317,14 @@ theorem twoPartition_grid_carrier_from_paid_rows
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
         (μ low : ℝ) (hμ : 0 < μ) (one : μ ≤ 1) (state : PhysicalIterationState (n := n) (M := M)),
-        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        (PhysicalAnalyticState atlas c s blocks g₁ F μ L₀ α₀ low stage state ∧
+          ∀ i z, z ∈ atlas.observationSet c s i →
+            ∀ j : ℕ, 2 ≤ j → j ≤ J →
+              (state.width * state.amplitude ^ (blocks stage).ε) ^ (j - 1) *
+                ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray atlas c s (blocks stage).grade
+                  (state.width * state.amplitude ^ (blocks stage).ε) μ F state.position
+                  (originalTransferDemand g₁ (installedPosition F state.position ((s : ℝ) * μ))
+                    ((s : ℝ) * μ) state.amplitude) i) z‖ ≤ 1) →
         PhysicalIterationStandard atlas c s small blocks g₁ F ((s : ℝ) * μ) stage state →
         (blocks stage).ε = blockExponent stage / 2048 →
         state.amplitude ≤ originalChargedGridRowCap par C →
@@ -1341,7 +1440,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
       (half_le_self hpΔ.le))
   let Z := Metric.closedBall center (materialGridRadius n b)
   have hSeenZ : Z ⊆ site.obs o := physicalGrid_closedBall_observed site origins b o idx occupied seen
-  have mapPrice := source.carrier_map_prices small α₀.property o Z Z Subset.rfl hSeenZ ell
+  have mapPrice := firstArray_carrier_map_prices small α₀.property source o Z Z Subset.rfl hSeenZ ell
     (Real.sqrt_nonneg _) windows₀.2.2.1
   have regG : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ site.G :=
     (show ContDiff ℝ ∞ (fun u : E (criticalDim n) => (site.scale : ℝ)⁻¹ • u) from
@@ -2843,7 +2942,14 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
         (μ low : ℝ) (hμ : 0 < μ) (one : μ ≤ 1) (state : PhysicalIterationState (n := n) (M := M)),
-        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        (PhysicalAnalyticState atlas c s blocks g₁ F μ L₀ α₀ low stage state ∧
+          ∀ i z, z ∈ atlas.observationSet c s i →
+            ∀ j : ℕ, 2 ≤ j → j ≤ J →
+              (state.width * state.amplitude ^ (blocks stage).ε) ^ (j - 1) *
+                ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray atlas c s (blocks stage).grade
+                  (state.width * state.amplitude ^ (blocks stage).ε) μ F state.position
+                  (originalTransferDemand g₁ (installedPosition F state.position ((s : ℝ) * μ))
+                    ((s : ℝ) * μ) state.amplitude) i) z‖ ≤ 1) →
         PhysicalIterationStandard atlas c s small blocks g₁ F ((s : ℝ) * μ) stage state →
         (blocks stage).ε = blockExponent stage / 2048 →
         state.amplitude ≤ entry →
@@ -3988,7 +4094,14 @@ theorem twoPartition_carrier_from_joint_packets
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
         (μ low : ℝ) (hμ : 0 < μ) (one : μ ≤ 1) (state : PhysicalIterationState (n := n) (M := M)),
-        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        (PhysicalAnalyticState atlas c s blocks g₁ F μ L₀ α₀ low stage state ∧
+          ∀ i z, z ∈ atlas.observationSet c s i →
+            ∀ j : ℕ, 2 ≤ j → j ≤ J →
+              (state.width * state.amplitude ^ (blocks stage).ε) ^ (j - 1) *
+                ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray atlas c s (blocks stage).grade
+                  (state.width * state.amplitude ^ (blocks stage).ε) μ F state.position
+                  (originalTransferDemand g₁ (installedPosition F state.position ((s : ℝ) * μ))
+                    ((s : ℝ) * μ) state.amplitude) i) z‖ ≤ 1) →
         PhysicalIterationStandard atlas c s small blocks g₁ F ((s : ℝ) * μ) stage state →
         (blocks stage).ε = blockExponent stage / 2048 →
         state.amplitude ≤ entry →
