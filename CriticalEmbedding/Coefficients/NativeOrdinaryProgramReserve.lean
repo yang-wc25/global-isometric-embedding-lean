@@ -109,7 +109,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
   physicalFastCovector OriginalOpeningReserve
 attribute [local irreducible] materialCompression originalIntegerHeld
-  retainedPlaneExponent originalSquare materialSpray
+  retainedPlaneExponent originalSquare materialSpray materialCubicForm
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -164,7 +164,9 @@ private theorem winning_pair_transport {I J : Type*}
   subst d'
   exact h
 
-set_option maxHeartbeats 200000 in
+set_option maxHeartbeats 40000 in
+set_option diagnostics true in
+set_option diagnostics.threshold 300 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ

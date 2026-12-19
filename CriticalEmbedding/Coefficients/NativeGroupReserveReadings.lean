@@ -107,7 +107,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
   physicalFastCovector OriginalOpeningReserve
 attribute [local irreducible] materialCompression originalIntegerHeld
-  retainedPlaneExponent originalSquare materialSpray
+  retainedPlaneExponent originalSquare materialSpray materialCubicForm
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -184,9 +184,7 @@ def MaterialKernelPatch.groupReserveAt
             (∀ i η, packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η (left y i).val = 0) ∧
             Surjective (intrinsicTerminalSchur W' Tang C' (ξ y)))) (min α gainRadius)
 
-set_option maxHeartbeats 40000 in
-set_option diagnostics true in
-set_option diagnostics.threshold 300 in
+set_option maxHeartbeats 200000 in
 /-- Buy the ordinary opening reserve at one marked group using pure scalar
 entry linearity and the pre-proved elected matrix identifications. -/
 theorem MaterialKernelPatch.groupReserveAt_of_opening
